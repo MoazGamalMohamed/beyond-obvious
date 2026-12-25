@@ -2,7 +2,8 @@
 // softBack(k, motif) returns a function with the same call as rays(g, x, y, t, [colour]).
 import * as E from './engine.js'; const { W, H, rng } = E, PI = Math.PI, TAU = PI * 2;
 export function softBack(k, motifs) {
-  const glow = k.glow19 || ((g, x, y, r, c, a) => { const q = g.createRadialGradient(x, y, r * .05, x, y, r); q.addColorStop(0, `rgba(${c},${a})`); q.addColorStop(1, `rgba(${c},0)`); g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); g.restore(); }), base = c => c.replace(/,\s*[\d.]+\)$/, '').replace(/^rgba?\(/, '');
+  // light without a visible edge (an edge looks like a sun or a halo)
+  const glow = (g, x, y, r, c, a) => { const q = g.createRadialGradient(x, y, 0, x, y, r * 1.25); for (const [p, v] of [[0, 1], [.18, .86], [.36, .58], [.54, .31], [.72, .12], [.88, .03], [1, 0]]) q.addColorStop(p, `rgba(${c},${a * v})`); g.save(); g.globalCompositeOperation = 'lighter'; g.translate(x, y); g.scale(1.9, .8); g.translate(-x, -y); g.fillStyle = q; g.fillRect(x - r * 1.25, y - r * 1.25, r * 2.5, r * 2.5); g.restore(); }, base = c => c.replace(/,\s*[\d.]+\)$/, '').replace(/^rgba?\(/, '');
   const now = t => { const L = k.TL.lines; let i = 0; while (i + 1 < L.length && L[i + 1].t0 - .1 <= t) i++; return i; };
   const kinds = [
     // wide bands, all parallel, drifting slowly
@@ -27,7 +28,7 @@ export const MOT = {
   kernels: (g, r) => { for (let i = 0; i < 9; i++) { g.beginPath(); g.roundRect((i % 3 - 1.5) * r * .6, (Math.floor(i / 3) - 1.5) * r * .6, r * .5, r * .5, r * .18); g.fill(); } },
   sprout: (g, r) => { g.beginPath(); g.moveTo(0, r); g.quadraticCurveTo(r * .1, 0, 0, -r * .1); g.lineCap = 'round'; g.stroke(); circ(g, -r * .42, -r * .34, r * .34); circ(g, r * .42, -r * .5, r * .36); },
   spark: (g, r) => { g.lineCap = 'round'; for (let i = 0; i < 5; i++) { const a = i / 5 * PI + .2; g.beginPath(); g.moveTo(-Math.cos(a) * r * .7, -Math.sin(a) * r * .7); g.lineTo(Math.cos(a) * r * .7, Math.sin(a) * r * .7); g.stroke(); } },
-  zig: (g, r) => { g.lineJoin = g.lineCap = 'round'; g.beginPath(); for (let i = 0; i <= 6; i++) g.lineTo((i / 3 - 1) * r, (i % 2 ? .3 : -.3) * r); g.stroke(); },
+  zig: (g, r) => { g.lineCap = 'round'; [.25, .6, 1, .45, .7, .2].forEach((h, i) => { g.beginPath(); g.moveTo((i / 2.5 - 1) * r, -h * r * .6); g.lineTo((i / 2.5 - 1) * r, h * r * .6); g.stroke(); }); }, // bars of a shaking needle (a zigzag reads as the letters W, M, N)
   dash: (g, r) => { g.lineCap = 'round'; g.setLineDash([r * .5, r * .42]); g.beginPath(); g.arc(0, r * .6, r * 1.1, PI * 1.2, PI * 1.8); g.stroke(); g.setLineDash([]); },
   cloud: (g, r) => { circ(g, -r * .5, .1 * r, r * .38); circ(g, 0, -.12 * r, r * .52); circ(g, r * .55, .1 * r, r * .4); g.beginPath(); g.roundRect(-r * .85, r * .06, r * 1.8, r * .44, r * .2); g.fill(); },
   bird: (g, r) => { g.lineCap = 'round'; g.beginPath(); g.moveTo(-r, -r * .2); g.quadraticCurveTo(-r * .4, -r * .6, 0, 0); g.quadraticCurveTo(r * .4, -r * .6, r, -r * .2); g.stroke(); },

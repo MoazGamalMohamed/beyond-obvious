@@ -11,12 +11,20 @@ export function openHand(g, x, y, s, d, skin, t = 0, rot = 0) {
   g.strokeStyle = 'rgba(26,8,56,.28)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-16, 6); g.quadraticCurveTo(2, 14, 20, 2); g.stroke();
   g.restore();
 }
-// A relaxed closed hand of the same size as the old round one: folded fingers and a thumb.
+// A closed hand that really looks like one: four folded fingers side by side, knuckles away from the arm, the thumb across them. Same size and place as the old round one.
+// rot = 0: the arm comes from above (the knuckles point down); held rods lie across the fingers.
 export function closedHand(g, x, y, d, skin, r = 34, rot = 0) {
-  const s = r / 34; g.save(); g.translate(x, y); g.rotate(rot); g.scale(s * d, s); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = INK; g.fillStyle = skin;
-  g.lineWidth = 12; g.beginPath(); g.ellipse(0, 0, 36, 33, 0, 0, 7); g.fill(); g.stroke();
-  g.lineWidth = 5; g.strokeStyle = 'rgba(26,8,56,.55)'; for (const [a, b] of [[-9, 30], [3, 31], [15, 27]]) { g.beginPath(); g.moveTo(a + 6, b); g.lineTo(a + 8, b - 17); g.stroke(); }
-  g.strokeStyle = INK; g.lineWidth = 9; g.beginPath(); g.ellipse(-24, -10, 13, 21, .5, 0, 7); g.fillStyle = skin; g.fill(); g.stroke(); g.restore();
+  const s = r / 34; g.save(); g.translate(x, y); g.rotate(rot); g.scale(s * d, s); g.lineCap = g.lineJoin = 'round';
+  const F = [[-27, 25], [-9, 32], [9, 31], [26, 23]];                                  // the four fingers: place, how far the knuckle reaches
+  const back = () => { g.beginPath(); g.moveTo(-25, -30); g.quadraticCurveTo(0, -38, 25, -30); g.lineTo(34, 2); g.lineTo(-36, 2); g.closePath(); };
+  g.strokeStyle = INK; g.lineWidth = 13; back(); g.stroke();
+  for (const [a, l] of F) { g.lineWidth = 32; g.beginPath(); g.moveTo(a, -6); g.lineTo(a, l - 8); g.stroke(); }
+  g.fillStyle = g.strokeStyle = skin; g.lineWidth = 1; back(); g.fill();
+  for (const [a, l] of F) { g.lineWidth = 19; g.beginPath(); g.moveTo(a, -6); g.lineTo(a, l - 8); g.stroke(); }
+  g.strokeStyle = 'rgba(26,8,56,.6)'; g.lineWidth = 4.5; for (const [a, b] of [[-18, 26], [0, 31], [18, 26]]) { g.beginPath(); g.moveTo(a, b); g.lineTo(a, 2); g.stroke(); }
+  // the thumb lies over the first fingers
+  const th = () => { g.beginPath(); g.moveTo(-34, -14); g.quadraticCurveTo(-30, 4, -6, 5); };
+  g.strokeStyle = INK; g.lineWidth = 27; th(); g.stroke(); g.strokeStyle = skin; g.lineWidth = 16; th(); g.stroke(); g.restore();
 }
 // The hand at the end of a drawn arm: open when it is lifted, closed (relaxed) when it hangs or holds something. h = hand, S = shoulder, d = side (1 right, -1 left), r = size.
 export function autoHand(g, h, S, d, skin, r = 34, t = 0) {
