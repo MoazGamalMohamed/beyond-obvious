@@ -102,18 +102,18 @@ def shot(c, i, u, d, t):
         k = smooth(seg(u, 0.05 * d, 0.6 * d))
         cam(c, 1.3, 420, 1250, t=t); kitchen(c, t)
         if k < 0.6:
-            x = 380; kk = k / 0.6; hp = (x, lerp(FL - LEG * PS, FL - 70, kk))
+            kk = k / 0.6; x = lerp(380, 470, kk); hp = (x, lerp(FL - LEG * PS, FL - 70, kk))
             figure(c, hp, PS, t, 1.0, facing=1, lean=lerp(0, 50, kk), fear=1.0, knee=(1, 1),
                    feet=((x - 30, FL), (x + 40, FL)), hands=(point(hp, PS, 1, lerp(0, 50, kk), 30, -200), point(hp, PS, 1, lerp(0, 50, kk), 40, -190)))
             fire(c, x + 60, hp[1] - 120, 70, 110, t)
         else:
-            lying(c, 320, t)
-            fire(c, 400, FL - 70, 80, 90, t)
+            lying(c, 470, t)
+            fire(c, 550, FL - 70, 80, 90, t)
         check(c, 760, 960, 45, seg(u, 0.75 * d, 0.92 * d))
     elif i == 8:                                 # three: roll on the floor until the fire is out
         k = seg(u, 0.0, 0.9 * d)
         cam(c, 1.3, 500, 1250, t=t); kitchen(c, t)
-        x = 470 + 90 * math.sin(k * math.pi * 3)
+        x = 510 + 60 * math.sin(k * math.pi * 3)
         lying(c, x, t, roll=k * 4 * math.pi)
         fire(c, x + 80, FL - 70, 80, 90 * (1 - smooth(k)), t)
         check(c, 760, 960, 45, seg(u, 0.85 * d, d))
@@ -125,9 +125,9 @@ def shot(c, i, u, d, t):
         p = skia.Path(); p.moveTo(*sp)
         for m in range(1, 11): p.lineTo(sp[0] + 3 * math.sin(t * 20 + m), lerp(sp[1], 1060, m / 10))
         stroke(c, p, WARM, 16, 1.0, glow=1.0)
-        forearm(c, (80, 1150), (500, 1080), 1.3)
+        forearm(c, (-160, 1190), (500, 1080), 1.3)
         glow_blob(c, 420, 1090, 100, RED, 0.35 * (1 - k))
-        ring(c, 800, 1260, 130, k, ar_num(20), CYAN)
+        ring(c, 800, 1260, 130, k, ar_num(20), CYAN); tx(c, "دقيقة", 800, 1460, 56, CYAN, 1.0, 1, maxw=260)
     else:
         outro(c, u, d, i, t)
     c.restore()
@@ -141,7 +141,7 @@ def shot(c, i, u, d, t):
     elif i == 6: step(c, u, 1); C("اقف مكانك… ما تجريش", 0.3, color=GREEN, px=100)
     elif i == 7: step(c, u, 2); C("انزل على الأرض… وغطي وشك", 0.3, color=GREEN, px=88)
     elif i == 8: step(c, u, 3); C("اتقلب لحد ما النار تطفى", 0.3, color=GREEN, px=96)
-    elif i == 9: C("برد الحرق عشرين دقيقة", 0.0, color=CYAN, px=96)
+    elif i == 9: C("برد الحرق تلت ساعة", 0.0, color=CYAN, px=96)
 
 
 def cfg():

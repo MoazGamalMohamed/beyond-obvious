@@ -97,16 +97,26 @@ def shot(c, i, u, d, t):
         pp = skia.Path(); pp.moveTo(310, 720); pp.lineTo(310, 640); pp.lineTo(620, 640); pp.lineTo(620, 760); stroke(c, pp, HOT, 12, 1.0, glow=0.9)
         thermo(c, 800, 1460, 720, 0.6 * k, "", HOT)
         tx(c, deg(60), 930, 1460 - 690 * 0.6 * k, 84, HOT, 1.0, 1, maxw=200)   # beside the tube, not on it
-    elif i == 4:                                 # at that heat, adult skin burns deep in five seconds
+    elif i == 4:                                 # at that heat, your hand burns deep in five seconds
         cam(c, 1.0, CX, 1060, t=t); dark(c)
         k = seg(u, 0.1 * d, 0.95 * d)
-        layers(c, 120, 960, 900, 520, k)
-        stream_y = 900
-        for j in range(5):
-            ph = (t * 2 + j * 0.2) % 1.0; x = 260 + 140 * j
-            stroke(c, line((x, 620 + 200 * ph), (x, 680 + 200 * ph)), HOT, 8, 1 - ph, glow=0.8)
+        hx, hy = 540, 800                        # the hand under the hot water, and its skin seen close up below
+        p = skia.Path(); p.moveTo(hx, 560)
+        for m in range(1, 11): p.lineTo(hx + 3 * math.sin(t * 20 + m), lerp(560, hy - 26, m / 10))
+        stroke(c, p, HOT, 16, 1.0, glow=1.0); stroke(c, p, WHITE, 4, 0.5, glow=0)
+        stroke(c, line((820, 530), (hx + 10, 530)), WHITE, 14, 1.0); stroke(c, line((hx + 10, 530), (hx, 570)), WHITE, 14, 1.0)
+        from rig import _limb
+        _limb(c, (-160, hy + 60), (110, hy + 32), (hx - 100, hy + 2), 72, WHITE, 1.0)
+        palm(c, hx - 120, hy, 1.6, ang=0)
+        glow_blob(c, hx, hy - 10, 120, RED, 0.25 + 0.6 * k)
+        for j in range(6):
+            ph = (t * 1.5 + j / 6) % 1.0
+            c.drawCircle(hx + 120 * (j / 5 - 0.5) * 2, hy + 40 + 90 * ph, 7, skia.Paint(AntiAlias=True, Color=col(HOT, 1 - ph)))
+        z = seg(u, 0.05 * d, 0.2 * d)
+        for x0, x1 in ((hx - 30, 160), (hx + 30, 920)): stroke(c, line((x0, hy + 20), (x1, 1010)), WHITE, 3, 0.6 * z, glow=0, dash=(14, 10))
+        layers(c, 160, 920, 1010, 420, k, z)
         n = min(5, 1 + int(k * 5))
-        ring(c, CX, 1620, 110, k, ar_num(n), YEL)
+        ring(c, CX, 1590, 100, k, ar_num(n), YEL)
     elif i == 5:                                 # a child's skin is much thinner, so it burns faster
         cam(c, 1.0, CX, 1060, t=t); dark(c)
         k = seg(u, 0.15 * d, 0.95 * d)
@@ -159,6 +169,8 @@ def shot(c, i, u, d, t):
         p = skia.Path(); p.moveTo(*sp)
         for m in range(1, 11): p.lineTo(sp[0] + 3 * math.sin(t * 20 + m), lerp(sp[1], 1080, m / 10))
         stroke(c, p, WARM, 16, 1.0, glow=1.0)
+        from rig import _limb
+        _limb(c, (-160, 1180), (0, 1146), (320, 1112), 72, WHITE, 1.0)
         palm(c, 300, 1110, 1.6, ang=0)
         glow_blob(c, 420, 1100, 90, RED, 0.35 * (1 - k))
         for j in range(6):
@@ -173,7 +185,7 @@ def shot(c, i, u, d, t):
     elif i == 1: C("مد إيده… قبل ما تجرب المية", 0.0, color=RED, px=86)
     elif i == 2: C("في ثانية… جلده اتحرق", 0.0, color=RED, px=100)
     elif i == 3: C("السخان: مية على " + deg(60), 0.0, color=YEL, px=96)
-    elif i == 4: C("حرق عميق في خمس ثواني", 0.0, color=RED, px=96)
+    elif i == 4: C("إيدك تتحرق في خمس ثواني", 0.0, color=RED, px=96)
     elif i == 5: C("جلد الطفل أرق… بيتحرق أسرع", 0.0, color=YEL, px=84)
     elif i == 6: step(c, u, 1); C("البارد الأول… وبعدين السخن", 0.3, color=GREEN, px=86)
     elif i == 7: step(c, u, 2); C("جرب المية بكوعك", 0.3, color=GREEN, px=100)
