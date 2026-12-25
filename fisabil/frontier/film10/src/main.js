@@ -29,7 +29,7 @@ function caps(t) {
 const SIM = (t, T, y = 150) => tag('محاكاة', LX(), y, fade(t, T.a + .2, T.e + 1), { size: 36, al: 'left' });
 const OV = {
   climb10(t, T) { SIM(t, T); },
-  twoclocks10(t, T, r) { const [x, y] = PS(r.c, 2.5, 3.55, .5), [u, v] = PS(r.c, -2.5, 1, .9); txt('زمن أسرع', x, y + 220, { size: 56, a: fade(t, T.t, T.e + 1), fill: AMB, st: 10 }); txt('زمن أبطأ', u, v + 190, { size: 56, a: fade(t, T.t + .3, T.e + 1), fill: TEAL, st: 10 }); },
+  twoclocks10(t, T, r) { const [x, y] = PS(r.c, 2.5, 3.55, .5), [u, v] = PS(r.c, -2.5, 1.75, .9); txt('زمن أسرع', x, y + 220, { size: 56, a: fade(t, T.t, T.e + 1), fill: AMB, st: 10 }); txt('زمن أبطأ', u, v + 190, { size: 56, a: fade(t, T.t + .3, T.e + 1), fill: TEAL, st: 10 }); },
   shells10(t, T) { SIM(t, T); tag('أينشتاين، 1907', RX(), 150, fade(t, T.a + .3, T.e + 1), { size: 44, col: AMB }); },
   ticket10(t, T) { tag('أكتوبر 1971', RX(), 150, fade(t, T.a + .3, T.e + 1), { size: 46, col: AMB }); },
   fly10(t, T) { SIM(t, T); },
@@ -39,7 +39,7 @@ const OV = {
   beams10(t, T) { SIM(t, T); }, pockets10(t, T) { SIM(t, T); tag('ذرات السترونشيوم', RX(), 150, fade(t, T.s, T.e + 1), { size: 44, col: AMB }); },
   count10(t, T) { const n = 429 * io(lin(T.a + .1, T.n + .9, t)); txt(num(n) + ' تريليون دقة', W / 2, 262, { size: 120, fam: 'Lalezar', w: 400, fill: AMB, a: fade(t, T.a + .1, T.e + 1), st: 16 }); },
   cosmos10(t, T) { SIM(t, T); const n = 13.8 * io(lin(T.a, T.d + .3, t)); txt(n.toFixed(1) + ' مليار سنة', W / 2, 250, { size: 110, fam: 'Lalezar', w: 400, fill: AMB, a: fade(t, T.a + .3, T.e + 1), st: 16 }); },
-  lift10(t, T) { tag('+33 سنتيمترًا', RX(), 150, fade(t, T.u - .1, T.e + 1), { size: 48, col: AMB }); tag('2010', LX(), 150, fade(t, T.a + .3, T.e + 1), { size: 48, al: 'left' }); },
+  lift10(t, T) { tag('أعلى بـ 33 سنتيمترًا', RX(), 150, fade(t, T.u - .1, T.e + 1), { size: 48, col: AMB }); tag('2010', LX(), 150, fade(t, T.a + .3, T.e + 1), { size: 48, al: 'left' }); },
   mm10(t, T) { txt('1 مليمتر', W / 2, 262, { size: 130, fam: 'Lalezar', w: 400, fill: AMB, a: fade(t, T.m, T.e + 1), st: 16 }); },
   rice10(t, T) { SIM(t, T); const n = 100000 * io(lin(T.a + .1, T.n + .8, t)); txt(num(Math.round(n / 100) * 100) + ' ذرة', W / 2, 250, { size: 116, fam: 'Lalezar', w: 400, fill: AMB, a: fade(t, T.a + .1, T.e + 1), st: 16 }); },
   wait10(t, T) { const n = 90 * lin(T.a + .1, T.e - .3, t); txt(num(n) + ' ساعة', W / 2, 250, { size: 120, fam: 'Lalezar', w: 400, fill: AMB, a: fade(t, T.a + .1, T.e + 1), st: 16 }); },
