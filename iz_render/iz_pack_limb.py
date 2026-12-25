@@ -128,13 +128,13 @@ def paint_back(ctx, t, act, Pp):
             ctx.restore()
     else:
         C.stars(ctx, t, beat, n=14, y1=700, seed=2)
-        x0, y0, w, h = 790, 860, 250, 190                               # the scoreboard
+        x0, y0, w, h = 768, 860, 232, 190     # the scoreboard (Dec 25: was 790/250, its edge met the frame under the push-in)
         ctx.rectangle(x0 + w / 2 - 12, y0 + h, 24, GROUND_Y - y0 - h); D.fill_stroke(ctx, (0.40, 0.42, 0.48), lw=5)
         D.rrect(ctx, x0, y0, w, h, 16); D.fill_stroke(ctx, (0.14, 0.16, 0.22), lw=7)
-        D.text(ctx, "US", x0 + 62, y0 + 44, 34, color=(1.0, 0.86, 0.30), sw=0)
-        D.text(ctx, "THEM", x0 + 186, y0 + 44, 34, color=WHITE, sw=0)
-        D.text(ctx, "3", x0 + 62, y0 + 122, 84, color=(1.0, 0.86, 0.30), sw=0)
-        D.text(ctx, "1", x0 + 186, y0 + 122, 84, color=WHITE, sw=0)
+        D.text(ctx, "US", x0 + 60, y0 + 44, 34, color=(1.0, 0.86, 0.30), sw=0)
+        D.text(ctx, "THEM", x0 + 170, y0 + 44, 34, color=WHITE, sw=0)
+        D.text(ctx, "3", x0 + 60, y0 + 122, 84, color=(1.0, 0.86, 0.30), sw=0)
+        D.text(ctx, "1", x0 + 170, y0 + 122, 84, color=WHITE, sw=0)
         F.confetti(ctx, t, x0=600, x1=1080, y0=820, y1=1300, n=14)
 
 

@@ -83,12 +83,18 @@ def paint_back(ctx, t, act, Pp):
             D.text(ctx, "NO", 0, 50, 150, WHITE, stroke=INK, sw=10)
             ctx.restore()
     else:
-        C.wall_window(ctx, 760, 420, 260, 240, sky=(0.12, 0.14, 0.32))
+        # Dec 25: the night window and the 20 s clock sat under the recap card (only a dark tab peeked out at its edge)
         D.rrect(ctx, 60, GROUND_Y - 260, 360, 120, 30); D.fill_stroke(ctx, (0.70, 0.80, 0.98), lw=7)      # the bed
         for k in range(3):
             R.pillow(ctx, 130 + 110 * k, GROUND_Y - 300 - 30 * (k % 2), 0.8, rot=0.2 * (k - 1))
-        V.placard(ctx, 930, GROUND_Y - 10, 230, 120, "NOT SLEEPY", size=38)   # Dec 22: was cut at the right edge
-        P.clock20(ctx, 560, 640, 80, 0.75)
+        # Dec 25: a one-line board either touched the right edge (x 930, payoff push-in) or hid behind Kiki's arm
+        # (x 885), so the sign is a narrow two-line board right of Kiki
+        ctx.save(); ctx.translate(975, GROUND_Y - 10)
+        ctx.rectangle(-8, -250, 16, 250); D.fill_stroke(ctx, (0.74, 0.54, 0.30), lw=5)
+        D.rrect(ctx, -76, -262, 152, 136, 14); D.fill_stroke(ctx, WHITE, lw=6)
+        D.text(ctx, "NOT", 0, -208, 38, color=INK, sw=0)
+        D.text(ctx, "SLEEPY", 0, -152, 34, color=INK, sw=0)
+        ctx.restore()
 
 
 def stage_duo(ctx, t, act, beat):

@@ -109,18 +109,19 @@ def paint_back(ctx, t, act, Pp):
         h0 = E._TL.act_start("explain") or 0.0
         sp = next(((a, t0, t1) for a, t0, t1 in E._TL.spans if a == "explain"), None)
         mid = h0 + (0.5 * (sp[2] - sp[1]) if sp else 3.0)
-        for (cx, word, sub, note, t0) in ((300, "LOSE", "ONE O", "DON'T WIN", h0), (775, "LOOSE", "TWO O'S", "NOT TIGHT", mid)):
+        # Dec 25: cards moved in from the frame edge (the LOSE card touched it in the top/exp shots)
+        for (cx, word, sub, note, t0) in ((335, "LOSE", "ONE O", "DON'T WIN", h0), (745, "LOOSE", "TWO O'S", "NOT TIGHT", mid)):
             a = min(1.0, max(0.0, (t - t0 + 0.1) / 0.5))
             if a <= 0.02:
                 continue
             s = 0.6 + 0.4 * a
             ctx.save(); ctx.translate(cx, 760); ctx.scale(s, s)
-            D.rrect(ctx, -165, -200, 330, 400, 26); D.fill_stroke(ctx, WHITE, lw=7)
+            D.rrect(ctx, -150, -200, 300, 400, 26); D.fill_stroke(ctx, WHITE, lw=7)
             D.text(ctx, word, 0, -145, 76, color=INK, sw=0)
             D.label(ctx, sub, 0, -75, 36, WHITE, (0.30, 0.66, 0.32))
             if word == "LOSE":
-                F.trophy(ctx, 0, 40, 0.65)
-                P.cross(ctx, 60, -10, 0.7)
+                F.trophy(ctx, 0, 92, 0.52)                      # Dec 25: was at y 40 and hid the ONE O label
+                P.cross(ctx, 52, 44, 0.6)
             else:
                 Q.sneaker(ctx, -20, 70, 1.0, flip=1, letter=None, col=SHOE)
                 ctx.move_to(-10, 22)                                    # the untied lace wiggles
