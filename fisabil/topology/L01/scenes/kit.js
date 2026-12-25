@@ -57,3 +57,10 @@ export function shepherd(x, y, s, o = {}) {                                  // 
 }
 export const idea = (n, m, id, f, y = 940) => { wr(m, 960, y, 118, id, f, { al: 'c', c: K.y }); };
 export const forbid = (x, y, w, h, a = 1) => { alpha(a, () => B.clip(x, y, w, h, () => { for (let i = -h; i < w; i += 22) line([[x + i, y + h], [x + i + h, y]], { c: K.r, w: 3, a: .7 }); })); };
+
+export function grain(x, y, r, o = {}) {                                      // an impurity: orange grain with a frown (or a sad mouth)
+  const g = B.g, G = g.createRadialGradient(-r * .35, -r * .4, r * .1, 0, 0, r); G.addColorStop(0, '#ffd9a8'); G.addColorStop(1, '#c9692a'); g.save(); g.translate(x, y); if (o.rot) g.rotate(o.rot); g.fillStyle = G; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill();
+  for (const k of [-1, 1]) { dot(k * r * .34, -r * .16, r * .19, '#fff'); dot(k * r * .34 - r * .05, -r * .14, r * .09, '#1b1512'); if (!o.sad) line([[k * r * .58, -r * .52], [k * r * .16, -r * .36]], { c: '#5b2c10', w: r * .1 }); } g.strokeStyle = '#5b2c10'; g.lineWidth = r * .1; g.lineCap = 'round'; g.beginPath(); g.arc(0, r * .62, r * .26, PI * 1.2, PI * 1.8); g.stroke(); g.restore();
+}
+// box round the glyphs of a formula that are written in colour c
+export const spanC = (m, x, y, z, c) => { let b = [1e9, 1e9, -1e9, -1e9]; B.D[m.k][m.s].g.forEach((q, i) => { if (q[3] !== c) return; const k = B.span(m, x, y, z, i); b = [Math.min(b[0], k[0]), Math.min(b[1], k[1]), Math.max(b[2], k[2]), Math.max(b[3], k[3])]; }); return b; };
