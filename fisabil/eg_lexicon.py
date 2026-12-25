@@ -1308,3 +1308,6 @@ LEX.update({"شَبَه": ("شَبَه", "looks like (moaz Dec 24 A19 «شبه �
 FIRST_MODE["شَبَه"] = "diac"
 
 LEX.update({"الجاية": ("الجَايَة", "next (f.): moaz reads ig-gaaya, long aa, single y (his recording, T010 L9 Dec 25)", "moaz")})
+
+# moaz Dec 25 08:50Z (P040 «وعرقك»): sweat = «عَرَق», FATHA on ع (never damma, never the vein reading عِرْق)
+LEX.update({"عرق": ("عَرَق", "sweat (moaz)", "moaz"), "العرق": ("العَرَق", "the sweat (moaz)", "moaz"), "بالعرق": ("بِالعَرَق", "with sweat", "moaz"), "عرقك": ("عَرَقَك", "your sweat (moaz)", "moaz"), "وعرقك": ("وِعَرَقَك", "and your sweat (moaz)", "moaz"), "عرقه": ("عَرَقُه", "his sweat", "moaz"), "عرقها": ("عَرَقْهَا", "her sweat", "moaz")})
