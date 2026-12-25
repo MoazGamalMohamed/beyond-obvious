@@ -357,7 +357,7 @@ def s_seller(S, T):
     r = random.Random(7)
     ct = K.pbr("h_cot", (.17, .115, .045), .95, bump=.8, bscale=40)
     for q in (-1, 1):
-        e = K.empty("cot", (q * .20, -.10, 0), f.o)
+        e = K.empty("cot", (q * .20, -.10, 0), f.R)
         K.mesh("cot", [(0, 0, 1.02), (q * .40, 0, .98), (q * .54, 0, .10), (0, 0, .10)], [(0, 1, 2, 3)], ct, e, smooth=False).modifiers.new("s", "SOLIDIFY").thickness = .05
         for i in range(5):
             for j in range(3):
@@ -375,7 +375,7 @@ def s_seller(S, T):
         DR.rotation_euler = (0, 0, 2.0 * o + .02 * math.sin(50 * t) * (u < .07))
         g = ease(seg(u, .22, .44))
         c = Vector((.55, lerp(8.05, 6.15, g), .02 + .03 * abs(math.sin(8 * t)) * (0 < g < 1)))
-        f.o.location, f.o.rotation_euler = c, (0, 0, -.10)
+        f.R.location, f.R.rotation_euler = c, (0, 0, -.10)
         op = ease(seg(u, .50, .62))
         f.pose(t, (.8 * math.sin(3.4 * t) * (u > .4), 0), .9, (-.5, .6)[u > .5], yaw=.25 * math.sin(3.4 * t) * (u > .4), talk=.8 * max(0, math.sin(9 * t)) * (u > .45), blink=lt - 4.4, a=(.24 + .42 * op, -.24, .95), b=(-.24 - .42 * op, -.24, .95))
         for q, e in CO_:

@@ -294,7 +294,7 @@ def s_seesaw(S, T):
             f.pose(t, (-q * .6, .0), 1.0 + .2 * g, b_ if st > .5 else .1, yaw=(.35 * math.sin(15 * t) if q < 0 else 0) * g, nod=(.25 * math.sin(15 * t) if q > 0 else 0) * g, talk=.9 * g, blink=lt - 2.6 - q, a=(.22 + .15 * (1 - g), -.32, 1.0 + .45 * (1 - g)), b=(-.22 - .15 * (1 - g), -.32, 1.0 + .45 * (1 - g)))
         eg.location = (.012 * math.sin(9 * t) * st, 0, .11)
         eg.rotation_euler = (0, -a * 1.2 + .10 * math.sin(9 * t) * st, 0)
-        SL.o.location, SL.o.rotation_euler = (.75, 4.75, -.02), (0, .10 * math.sin(1.3 * t), .2)
+        SL.R.location, SL.R.rotation_euler = (.75, 4.75, -.02), (0, .10 * math.sin(1.3 * t), .2)
         SL.pose(t, (0, -.6), .06, .2, nod=.35 + .04 * math.sin(2 * t), tilt=.18, talk=0, blink=.05, a=(.14, -.24, .66), b=(-.14, -.24, .66))
         for p_, q in zip(PF, (-1, 1)):
             p_.put((ph / (2 * PI) - .25 * q) % 1 * 1.6 if st > .5 else 1.2, (.15 + q * 1.55, 5.7, .12), .35)
