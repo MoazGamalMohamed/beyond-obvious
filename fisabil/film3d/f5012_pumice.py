@@ -226,6 +226,7 @@ def s_volcano(S, T):
     r_ = .42 + 2.9 * q ** 1.25
     z_ = 1.35 * (1 - q) ** 1.5 + .10 * np.sin(6 * a + 3 * q) * q + .05 * np.sin(13 * a - 5 * q)
     K.mesh("vol", np.stack([.55 + r_ * np.cos(a), 7.2 + .8 * r_ * np.sin(a), z_ - .3], -1).reshape(-1, 3), OK.grid(n, k), K.pbr("a_vol", (.075, .080, .045), .95, bump=1.6, bscale=6), None)
+    hb(K.pbr("a_flr", (.045, .10, .070), .95, bump=1.2, bscale=4), None, (0, 12, -.40), (14, 11, .16), bevel=0)
     cyl(LAV(1.), None, (.55, 7.2, .88), .43, .10, n=60)
     for i in range(7):
         w = PI + PI * (i + .5) / 7
@@ -438,7 +439,7 @@ def s_gather(S, T):
     ra = random.Random(9)
     L_ = []
     ms = [PUM(i) for i in range(3)]
-    while len(L_) < 760:
+    while len(L_) < 1150:
         x, y = ra.uniform(-1, 1), ra.uniform(-1, 1)
         w = math.atan2(y, x) % (2 * PI)
         if math.hypot(x, y) > .92 * float(np.interp(w, a, r)) / .46 or math.hypot(x, y) < .17:

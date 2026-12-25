@@ -530,7 +530,7 @@ def s_trapped(S, T):
         BR.rotation_euler = (0, -PI * .62 + .02 * math.sin(25 * t) * seg(u, .3, .5), 0)
         k = seg(u, .02, .56)
         st = 4 * k
-        x = lerp(-1.75, -.30, (int(st) + ease(st % 1)) / 4 if k < 1 else 1)
+        x = lerp(-1.95, -.75, (int(st) + ease(st % 1)) / 4 if k < 1 else 1)
         fz = seg(u, .66, .70)
         bu(T, t, lt, b, x, 5.55, .75 - .45 * fz, z=.20 + .09 * abs(math.sin(PI * st)) * (k < 1), look=(lerp(.8, .5, fz), lerp(-.3, .95, fz)), wide=1.1 + .4 * fz, brow=.6 + .7 * fz, tilt=.10 * math.sin(PI * st), arms=(1.75, 1.4), blink=lt - 1.5 if fz < .5 else 9)
         CH.put((x - .42, 5.75, .98), PI / 2, .95, .85, (0, -PI / 2 - .15))

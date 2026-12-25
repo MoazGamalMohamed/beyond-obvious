@@ -73,7 +73,7 @@ def snow(z=0., seed=1, y=(.8, 24), x=(-13, 13), amp=.10):
 
     def hh(a, b):
         return z + amp * (np.sin(.8 * a + .5 * b + seed) * np.cos(.45 * b) + .35 * np.sin(2.3 * a - .9 * b + seed))
-    K.mesh("sno", np.stack([X, Y, hh(X, Y)], -1).reshape(-1, 3), OK.grid(n, k), K.pbr("a_sno", (.80, .74, .54), .75, bump=.5, bscale=9, sss=.15), None)
+    K.mesh("sno", np.stack([X, Y, hh(X, Y)], -1).reshape(-1, 3), OK.grid(n, k), K.pbr("a_sno", (.70, .60, .36), .75, bump=.5, bscale=9, sss=.15), None)
     r = random.Random(seed)
     for i in range(6):
         a, b = r.uniform(-7, 7), r.uniform(6, 15)
@@ -118,7 +118,7 @@ class Sled:
 
 def peaks(seed=3, y=20., n=9, k=1.):
     """The mountains of a mirage: tall soft golden towers that hang over the horizon. Returns (material, mesh, put(t, a, shift))."""
-    m = K.pbr("a_mir", (.86, .62, .30), .9, alpha=.8, emit=(.98, .66, .30), es=.45)
+    m = K.pbr("a_mir", (.80, .34, .07), .9, alpha=.85, emit=(.95, .38, .07), es=.50)
     x = np.linspace(-9, 9, 150)
     r = np.random.default_rng(seed)
     top = np.zeros_like(x) + .5
@@ -133,8 +133,8 @@ def peaks(seed=3, y=20., n=9, k=1.):
         tp = z + np.maximum(.3, top * (1 - .75 * tear)) + w * (1 + 2 * tear) + tear * 1.4
         A.put(o, np.concatenate([np.stack([x + .15 * np.sin(2 * t + x), 0 * x + y, b], -1), np.stack([x, 0 * x + y, np.maximum(tp, b)], -1)]))
         B = m.node_tree.nodes["Principled BSDF"].inputs
-        B["Alpha"].default_value = .80 * a
-        B["Emission Strength"].default_value = .45 * a
+        B["Alpha"].default_value = .88 * a
+        B["Emission Strength"].default_value = .50 * a
     return put
 
 
@@ -305,7 +305,7 @@ def s_price(S, T):
         K.tube("tgs", [(-.33, 0, 0), (-.40, 0, 1.2), (-.38, 0, 3.4)], .012, LEATHER(), E)
         TG.append((E, i))
     MT = K.empty("mtn", (0, 0, 0))
-    mm = K.pbr("a_mi2", (.90, .64, .30), .9, alpha=.75, emit=(.98, .66, .30), es=.35)
+    mm = K.pbr("a_mi2", (.85, .40, .09), .9, alpha=.8, emit=(.95, .42, .08), es=.40)
     CN = [K.prim("cone", "mtn", mm, MT, loc=((-.42, 0, .40)[k], .05 * k, (.38, .60, .34)[k]), radius1=(.42, .56, .40)[k], radius2=.02, depth=(.76, 1.2, .68)[k], vertices=10) for k in range(3)]
     RP = K.tube("rop", [(0, 0, .1 * k) for k in range(8)], .014, LEATHER(), None)
     b = owner()
@@ -352,7 +352,7 @@ def s_mist(S, T):
     PK = peaks(4, 21.)
     g = fur("clerk2", 1.06, col=(.40, .27, .12))
     f = fur("clerk1", 1.02)
-    mm = K.pbr("a_mi3", (.94, .74, .42), .9, alpha=.6, emit=(1, .74, .38), es=.35)
+    mm = K.pbr("a_mi3", (.92, .56, .18), .9, alpha=.7, emit=(1, .55, .16), es=.45)
     BR = [K.prim("cone", "brm", mm, None, loc=(0, 0, -9), radius1=.17, radius2=.012, depth=.42, vertices=10) for _ in range(5)]
     PF = [(ball(mm, None, (0, 0, -9), .1), i / 14, i) for i in range(14)]
     S1 = Sled()
@@ -541,12 +541,12 @@ def s_fifth(S, T):
     def anim(t, lt, u):
         SK(t)
         for E, i in FN:
-            E.rotation_euler = (1.75 * ease(seg(u, .06 + .09 * i, .11 + .09 * i)), 0, 0)
-        op = ease(seg(u, .50, .62))
+            E.rotation_euler = (1.75 * ease(seg(u, .02 + .055 * i, .055 + .055 * i)), 0, 0)
+        op = ease(seg(u, .30, .42))
         g, h = np.meshgrid(np.linspace(-1, 1, 40), np.linspace(-1, 1, 6))
         x = -.84 + (g + 1) * .84 * (1 - .92 * op)
         A.put(FR, np.stack([x, 4.42 - .05 * np.abs(np.sin(9 * g)) * op - .02 * np.sin(3 * h + 2 * g), 1.25 + .84 * h], -1).reshape(-1, 3))
-        pr = ease(seg(u, .62, .74))
+        pr = ease(seg(u, .44, .58))
         bu(T, t, lt, b, .02, lerp(6.4, 5.02, pr), .08 * math.sin(3 * t), z=float(hh(0, 5)) - .02 + .04 * abs(math.sin(6 * t)), look=(.8 * math.sin(3 * t) * pr, .0), wide=1.5, brow=1.3, tilt=.10 * math.sin(2.2 * t), arms=(2.2, 2.2), blink=lt - 2.6)
         dolly(u, (.55, 1.0, 1.75), (-.25, 1.55, 1.30), (.0, 4.5, 1.72), (.0, 4.8, 1.32), lerp(26, 31, u), (.05, -.04))
         return {}
