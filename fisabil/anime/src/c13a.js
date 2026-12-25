@@ -20,7 +20,7 @@ export function build(k) {
   k.peg = (g, x, y, s, rot = 0) => at(g, x, y, s, rot, g => { for (const d of [-1, 1]) poly(g, [[d * 6, -90], [d * 34, -90], [d * 26, 70], [d * 4, 60]], '#e8b45a', INK, 10); circ(g, 0, -14, 17, '#d8dcd0', 8); });
   const cloche = k.cloche = (g, x, y, s, rot = 0) => at(g, x, y, s, rot, g => { path13(g, g => { g.moveTo(-330, 100); g.bezierCurveTo(-330, -220, 330, -220, 330, 100); g.closePath(); }, lin(g, -300, -150, 300, 100, '#fffaf0', '#c8d8cc', '#8aa49a'), 17); rr(g, -350, 92, 700, 34, 16, '#dfe8dc', 14); circ(g, 0, -160, 30, '#e8ac3e', 13); line(g, [[-210, 30], [-170, -70], [-90, -110]], 'rgba(255,255,255,.9)', 20); });
   // foul air: soft olive wisps
-  const smell = k.smell = (g, t, x, y, n = 5, s = 1, a = .7) => { for (let i = 0; i < n; i++) { const v = (t * .42 + i / n) % 1, X = x + (i - (n - 1) / 2) * 90 * s; g.beginPath(); for (let j = 0; j <= 14; j++) { const q = j / 14; g[j ? 'lineTo' : 'moveTo'](X + 34 * s * Math.sin(q * 7 + t * 3 + i), y - (v * 260 + q * 170) * s); } g.strokeStyle = `rgba(150,150,40,${a * Math.sin(v * PI)})`; g.lineWidth = 26 * s; g.lineCap = 'round'; g.stroke(); } };
+  const smell = k.smell = (g, t, x, y, n = 5, s = 1, a = .7) => { for (let i = 0; i < n; i++) { const v = (t * .42 + i / n) % 1, X = x + (i - (n - 1) / 2) * 90 * s; g.beginPath(); for (let j = 0; j <= 48; j++) { const q = j / 48; g[j ? 'lineTo' : 'moveTo'](X + 21 * s * Math.sin(q * 17.6 + t * 3 + i), y - (v * 240 + q * 250) * s); } g.strokeStyle = `rgba(150,150,40,${a * Math.sin(v * PI)})`; g.lineWidth = 22 * s; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); } };
 
   // ===== scene 1
   // yesterday this meat was clean: the silver cover rises, the slab shines
