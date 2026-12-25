@@ -5,7 +5,7 @@ export const TEAL = ['#2f8a86', '#0e3e46'], RUST = ['#cc6a3a', '#5a2412'], AMB =
 export function build(k) {
   const { st, lab, Y, Fo, L, A, B, wA, wB, shot3, rays, flash, add, INK, poly, line, act, L3, circ, rr, fillBg, stickers, inF, inR, inL, cw, cut, confetti, spot, qm, el, limb, star8, at, path13: path, tayf, glow19: glow, lin, rad, eye2, mouth, P2 } = k; const { kb35: kb, wi35: wi, ea35: ea, vi35: vi, floor35: floor, house35: house, rope35: rope } = k;
   const pt = HAND.open, op = HAND.open, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
-  k.GUYS = [0, 1, 2, 5, 3, 4].map((i, n) => ({ ...k.MEN[i], beard: null, long: 0, tash: n % 2 ? k.MEN[i].hair : null }));
+  k.GUYS = [0, 1, 2, 5, 3, 4].map((i, n) => ({ ...k.MEN[i], beard: null, long: 0, tash: n == 2 ? k.MEN[i].hair : null, hs: ['part', 'curl', 0, 'part', 'curl', 'part'][n] }));
   const sh = k.sh = (i, fn, o = {}) => add(A(i) - .1, (o.e ?? A(i + 1)) - .1, (t, f, u) => fn(t, f, u, (o.e ?? A(i + 1)) - A(i)), { foot: 1, ...o });
   const cuts = k.cuts = (i, ws, fns, o = {}) => { const T0 = [A(i) - .1, ...ws.map(w => cut(i, w)), (o.e ?? A(i + 1)) - .1]; fns.forEach((fn, j) => add(T0[j], T0[j + 1], (t, f, u) => { fn(t, f, u, T0[j + 1] - T0[j]); if (j) flash(t, T0[j], .08); }, { foot: 1 })); };
   const two = k.two = (i, w, f1, f2, o) => cuts(i, [w], [f1, f2], o);
