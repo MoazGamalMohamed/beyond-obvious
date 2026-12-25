@@ -559,7 +559,7 @@ def s_candle(S, T):
         C.act(t, T.amp(t, "B"), look=(.8 * math.sin(lt * 2.4), .15), wide=.8, brow=.2, tilt=.08 * math.sin(lt * 2), nod=.02, arms=(1.15, 1.15), blink=lt - 1.0)
         bpy.context.view_layer.update()
         h = [bpy.data.objects[q].matrix_world.translation.copy() for q in ("b_hand.1", "b_hand.-1")]
-        E.location = min(h, key=lambda p: p.y) + Vector((0, -.05, .04))
+        E.location = h[1] + Vector((0, -.05, .04))                                       # always the same claw
         fl.scale = (.018, .018, .042 * (1 + .25 * math.sin(t * 21)))
         L.data.energy = 14 * (1 + .14 * math.sin(t * 17) + .08 * math.sin(t * 29))
         for J, e, a, p in EY:

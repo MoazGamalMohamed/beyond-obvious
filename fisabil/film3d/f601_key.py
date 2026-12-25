@@ -447,7 +447,7 @@ def s_ash(S, T):
         e = 1 - ease(seg(lt, 1.5, 1.9))
         p = Vector((.30, -.48, lerp(1.10, .92 + .42 * hit, e)))
         hands(z, HANG, ((p.x, p.y, p.z, -.2, .2), (-.32, -.36, 1.08, .2, .4)), 1)
-        c2.location, c2.rotation_euler = p + Vector((.05, -.12, -.06)), (.5 + .5 * hit * e, .1, .2)
+        c2.location, c2.rotation_euler = p + Vector((.05, .44, -.06)), (.5 + .5 * hit * e, .1, .2)
         K.face(z, brows=.6, lids=0, jaw=T.amp(t, "Z"), yaw=.05, pitch=lerp(.18, .02, 1 - e), lean=-.05, blink=lt - 1.7)
         for o in S3.HATS[z.name][0].children_recursive:
             o.hide_render = True
@@ -461,7 +461,7 @@ def s_hot(S, T):
     A = office(1.2, .9)
     b = W.burghi()
     place(b, 0, .30, 0, 0)
-    bk = K.pbr("sot", (.015, .013, .014), .9, bump=.4, bscale=30)
+    bk = K.pbr("sot", (.02, .30, .32), .7, bump=.4, bscale=30, col2=(.10, .13, .14), cscale=5)      # grey dust on teal
     H = bpy.data.objects["b_head"]
     for o in H.children:                                                                 # soot on the head, never on the eyes
         if o.type == "MESH" and o.data.materials and o.dimensions.x > .4:

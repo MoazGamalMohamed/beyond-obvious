@@ -134,7 +134,8 @@ def s_orrery(S, T):
         else:
             G = globe((r, 0, z + .06), rad, A)
         AR.append((A, v))
-    GR = K.empty("gr", (.62, -1.05, .80))
+    GR = K.empty("gr", (.74, .92, .80))
+    GR.rotation_euler.z = PI                                                            # the crank is on his side of the table
     K.tube("o", [(0, .3, 0), (0, 0, 0), (0, 0, .14), (0, -.12, .14)], .014, go, GR)
     b = W.burghi()
     K.light("AREA", (-2.4, -2.6, 2.6), 60, (.45, .55, 1), 1., (0, 0, 1))
