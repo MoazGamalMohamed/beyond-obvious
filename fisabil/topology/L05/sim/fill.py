@@ -1,6 +1,6 @@
 """fill.py OUT : why a full ring of electrons carries no current (Lecture 5).
 Forty atoms (wells of wells.py) on a closed ring, n electrons of one spin direction in the n cheapest states of the ring. Then a push F is switched on gently and the Schroedinger equation is solved for
-every electron:   i d psi/dT = [ (p + S)^2/2 + V(x) ] psi,  S = int F dT       (hbar = mass = 1; the push stands in the momentum, so the ring stays closed)
+every electron:   i d psi/d tau = [ (p + S)^2/2 + V(x) ] psi,  S = int F d tau       (hbar = mass = 1; the push stands in the momentum, so the ring stays closed)
   current   sum of the mean speeds of all electrons until the push has given h/a, for n = 10, 20, 30, 40 (40 = every place of the first band taken) and for 50 (second band begun)
   sum       largest current against the filling, compared with the slope of the band summed over the taken places
 Electrons do not feel each other here; two electrons never share a state, because the states stay orthogonal. The program knows no band, no place and no rule about full rings."""

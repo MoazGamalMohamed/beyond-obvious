@@ -1,7 +1,7 @@
 """push.py OUT : a constant push and nobody runs away (Lecture 5; Ben Dahan, Peik, Reichel, Castin and Salomon, Phys. Rev. Lett. 76, 4508 (1996)).
 A caesium atom in a standing wave of light (wavelength 852 nm: one valley every a = 426 nm, depth 2.3 recoil energies), pushed by F = M x 0.85 m/s^2. The Schroedinger equation
-   i hbar d psi/dT = [ p^2/2M + U sin^2(pi x/a) - F x ] psi
-is solved by split steps; the push is put into the momentum (p -> p + F T), so the ring of valleys has no edge. The atom starts as a wide wave at rest, the light is switched on slowly, then the push begins.
+   i hbar d psi/d tau = [ p^2/2M + U sin^2(pi x/a) - F x ] psi
+is solved by split steps; the push is put into the momentum (p -> p + F tau), so the ring of valleys has no edge. The atom starts as a wide wave at rest, the light is switched on slowly, then the push begins.
   speed    mean speed of the atom during three periods; its period against h/(F a); the speed against the slope of the energy band, taken from a separate calculation of the band (table of plane waves)
   peaks    how much of the atom has which momentum, at nine moments of one period: the peak walks to +hbar pi/a, fades, and a second one comes up at -hbar pi/a
   free     the same push without light: the speed grows for ever
