@@ -2,8 +2,14 @@
 Real cuttings from the arXiv versions: Neubauer et al. 2009 (0902.1933), Muehlbauer et al. 2009 (0902.1968), Ritz et al. 2013 (1404.3734), Pham et al. 2024 (2404.13017), Jin et al. 2024 (2407.03959) and the
 comment on it, Bechler and Masell 2026 (2610.22486). Papers without a free PDF: the sentence itself, word for word, set in type with its full reference. The marked words are the ones the lecture talks about.
 The pictures are not kept in the repository; put the PDFs in $PDFS/l3 and run this again."""
-import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../engine')); from cards import *
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../engine')); from cards import *; import cards as C
 
+
+def column(k, pdf, parts, phrases, lo, hi, **o):                         # a passage in one column of a page: only the words between lo and hi (shares of the width)
+    w = C.words; C.words = lambda f, p: [x for x in w(f, p) if lo < x[1] < hi]; passage(k, pdf, parts, phrases, **o); C.words = w
+
+
+HALF = lambda f, p, ph: (0, .5) if lines_of(words(f'l3/{f}.pdf', p), ph)[0][0] < .5 else (.5, 1)      # the column in which a sentence begins
 quote('ktnot', 13, 'J. Phys. C: Solid State Physics 6, 1181', '1973', 'Ordering, metastability and phase transitions in two-dimensional systems', 'J. M. Kosterlitz and D. J. Thouless',
       'This type of phase transition cannot occur in a superconductor nor in a Heisenberg ferromagnet.', ['nor in a Heisenberg ferromagnet'])
 quote('skyrme', 13, 'Nuclear Physics 31, 556', '1962', '', 'T. H. R. Skyrme', 'A Unified Field Theory of Mesons and Baryons', ['Mesons and Baryons'])
@@ -13,4 +19,7 @@ passage('cone', 'l3/0902.1968.pdf', (8, 'One also has to take into account', 'al
 YU = ('Nature 465, 901', '17 June 2010', 'Real-space observation of a two-dimensional skyrmion crystal', 'X. Z. Yu, Y. Onose, N. Kanazawa, J. H. Park, J. H. Han, Y. Matsui, N. Nagaosa and Y. Tokura')
 quote('yu', 13, *YU, 'With a magnetic field of 50--70 mT applied normal to the film, we observe skyrmions in the form of a hexagonal arrangement of swirling spin textures, with a lattice spacing of 90 nm.', ['we observe skyrmions', 'a lattice spacing of 90 nm'])
 quote('yu2', 13, *YU, 'In this two-dimensional case, the skyrmion crystal seems very stable and appears over a wide range of the phase diagram, including near zero temperature.', ['appears over a wide range of the phase diagram'])
+column('hallsign', 'l3/0902.1933.pdf', (3, 'The key features of', 'opposite to the normal Hall effect'), ['the sign of the signal is opposite to the normal Hall effect'], *HALF('0902.1933', 3, 'The key features of'))
+column('ritz', 'l3/1404.3734.pdf', (4, 'We note that the same expression', 'was stated in this'), ['due to an unfortunate calculational mistake', ('a five times', 'smaller value for'), '2.5 T'], *HALF('1404.3734', 4, 'We note that the same expression'))
+column('ritz13', 'l3/1404.3734.pdf', (4, 'and one obtains for MnSi', 'to the physical magnetic field'), ['13.15 T', 'antiparallel to the physical magnetic field'], *HALF('1404.3734', 4, 'and one obtains for MnSi'))
 finish()
