@@ -37,7 +37,7 @@ if __name__ == '__main__':
         s = winding(b, np.roll(a, -1), 96 if n < 4 else 192)[0]; D.append([n, float(np.log(q / p) / n), w, s, g])                                            # cells one atom later: b[j], a[j+1]
     D = np.array(D); rule = (D[:, 1] > 0) * 1.; sg = np.sign(D[:, 2] + 1e-9); R['winding'] = np.round(D, 6).tolist()
     print('%d chains by dice, 1 to 12 cells: number from the states is 0 or 1 within %.0e; equal to the rule of the products in %d; cells begun one atom later: 1 - w in %d; smallest gap %.3f' % (N, abs(D[:, 2] - np.round(D[:, 2])).max(), int((np.round(D[:, 2]) == rule).sum()), int((np.round(D[:, 3]) == 1 - rule).sum()), D[:, 4].min()))
-    way = 60 if quick else 300; S = np.linspace(0, 1, 201); kk = 2 * PI * np.arange(180) / 180; kf = 2 * PI * np.arange(4000) / 4000; least = []; least_m = []
+    way = 60 if quick else 300; S = np.linspace(0, 1, 201); kk = 2 * PI * np.arange(180) / 180; kf = 2 * PI * np.arange(4000) / 4000; least = []; least_m = []; show = []
     for r in range(way):                                                                                                   # three bridges on the way: h = t1 + t2 e^{ik} + t3 e^{2ik}; both ends fixed
         c = rng.normal(size=(3, 3)) * .6; bump = lambda s: sum(c[j][:, None] * np.sin((j + 1) * PI * s) for j in range(3)); f = lambda s: np.array([1.5 - s, .5 + s, 0 * s]) + bump(s); h = lambda s, q: (lambda t: t[0][:, None] + t[1][:, None] * np.exp(1j * q) + t[2][:, None] * np.exp(2j * q))(f(s))
         g = abs(h(S, kk)); turns = lambda s: np.round(np.angle(np.roll(h(s, kf), -1, 1) / h(s, kf)).sum(1) / 2 / PI); v = turns(S); i = np.flatnonzero(np.diff(v))[0]; lo, hi, a0 = S[i], S[i + 1], v[i]    # the number along the way: where does it change first?
@@ -45,7 +45,8 @@ if __name__ == '__main__':
         q0, dq = kf[abs(h(np.array([lo]), kf)).argmin()], kf[1]
         for _ in range(16): q = q0 + dq * np.linspace(-1, 1, 21); e = abs(h(np.array([lo]), q)); q0, dq = q[e.argmin()], dq * .25
         least.append(2 * float(e.min())); m = lambda s: np.sin(PI * s)[:, None]; least_m.append(2 * float(np.sqrt(g ** 2 + m(S) ** 2).min()))
-    R['guard'] = dict(paper=least, lifted=least_m); print('ways from the first chain to the second: on the paper the gap closes where the number changes, on %d of %d (largest gap there %.0e); with different atoms on the way the gap stays open on %d of %d, smallest %.2f' % (sum(x < 1e-5 for x in least), way, max(least), sum(x > .02 for x in least_m), way, min(least_m)))
+        if r < 12: show.append(dict(paper=(2 * g.min(1))[::4].tolist(), lifted=(2 * np.sqrt(g ** 2 + m(S) ** 2).min(1))[::4].tolist(), at=float(lo)))                 # the gap along the first twelve ways, for the picture
+    R['guard'] = dict(paper=least, lifted=least_m, show=show); print('ways from the first chain to the second: on the paper the gap closes where the number changes, on %d of %d (largest gap there %.0e); with different atoms on the way the gap stays open on %d of %d, smallest %.2f' % (sum(x < 1e-5 for x in least), way, max(least), sum(x > .02 for x in least_m), way, min(least_m)))
     q = 2 * PI * np.arange(400) / 400; two = lambda a, b, m=0.: loop_phase(ring([a], [b], q, m)); x = np.linspace(0, 1, 21); P = [[float(v), two(1 - v / 2, .5 + v / 2)] for v in x if abs(v - .5) > .01]; M = [[float(v), two(1, .5, v), two(.5, 1, v)] for v in np.linspace(0, 1, 11)]
     R['phase'] = dict(way=P, atoms=M); print('phase of the ring of k in units of pi: first chain %.6f, second %.6f; with different atoms (m = 0.5) %.3f and %.3f' % (two(1, .5) / PI, abs(two(.5, 1)) / PI, two(1, .5, .5) / PI, two(.5, 1, .5) / PI))
     json.dump(R, open(OUT + '.json', 'w'), default=float); print('%.0f s' % (time.time() - t0))

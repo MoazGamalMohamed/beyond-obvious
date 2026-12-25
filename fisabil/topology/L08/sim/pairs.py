@@ -44,12 +44,12 @@ def best(f, a, b):
 if __name__ == '__main__':
     t0 = time.time(); R = {}; rng = np.random.default_rng(1967); n = 40; zig = (-1.) ** np.arange(n); runs = 40 if quick else 200; steps = 260 if quick else 500; way = []; film = None
     for r in range(runs):
-        u = rng.normal(size=n) * 1e-3; u -= u.mean(); P = [u.copy()]
-        for _ in range(steps): e, f, E = energy(u); u = u + .012 * f; u -= u.mean(); P.append(u.copy())
+        u = rng.normal(size=n) * 1e-3; u -= u.mean(); P = [u.copy()]; G = []
+        for _ in range(steps): e, f, E = energy(u); G.append([e / n, E[n // 2] - E[n // 2 - 1]]); u = u + .012 * f; u -= u.mean(); P.append(u.copy())
         q = u * zig; way.append([float(q.mean()), float(q.min()), float(q.max())])
-        if r == 0: film = np.array(P); gap = E[n // 2] - E[n // 2 - 1]
+        if r == 0: film = np.array(P); gap = E[n // 2] - E[n // 2 - 1]; G.append(G[-1]); along = np.array(G)                            # energy per atom and gap at every picture; the first 60 steps are the film (afterwards nothing moves)
     way = np.array(way); same = way[:, 1] * way[:, 2] > 0; up, down, wall = int((same & (way[:, 0] > 0)).sum()), int((same & (way[:, 0] < 0)).sum()), int((~same).sum()); size = abs(way[same, 0]).mean()
-    R['relax'] = dict(up=up, down=down, wall=wall, size=size, gap=gap, film=np.round(film[::4], 5).tolist()); print('%d rings of %d atoms from dice: all pairs one way %d, the other way %d, still with walls %d; shift %.4f A, gap %.2f eV' % (runs, n, up, down, wall, size, gap))
+    R['relax'] = dict(up=up, down=down, wall=wall, size=size, gap=gap, film=np.round(film[:61], 5).tolist(), energy=np.round(along[:61, 0] - along[0, 0], 5).tolist(), gaps=np.round(along[:61, 1], 4).tolist(), kinds=[int(np.sign(w[0])) for w in way]); print('%d rings of %d atoms from dice: all pairs one way %d, the other way %d, still with walls %d; shift %.4f A, gap %.2f eV' % (runs, n, up, down, wall, size, gap))
     N = 100 if quick else 400; Z = (-1.) ** np.arange(N); U = np.linspace(-.08, .08, 33); ring = [energy(v * Z, force=False) / N for v in U]; line = [formula(2 * ALPHA * v) for v in U]
     R['valleys'] = dict(u=U.tolist(), ring=ring, formula=line); print('whole energy per atom against the shift: ring and formula differ by at most %.0e eV; depth of the valleys %.4f eV per atom' % (max(abs(np.array(ring) - line)), formula(0) - min(line)))
     D = T * 10. ** np.linspace(-6, -.3, 20 if quick else 58); q = lambda d: np.array([formula(x, 0.) for x in d]); gain = (formula(0, 0.) - q(D)) / D ** 2; low = np.log(1 + PI * T / 2 ** .5 / D) / PI / T; Nbig = 200000 if quick else 2000000; k = (np.arange(Nbig) + .5) / Nbig * PI - PI / 2; c, s = np.cos(k), np.sin(k)

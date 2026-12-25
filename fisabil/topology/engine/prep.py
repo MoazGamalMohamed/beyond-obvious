@@ -1,7 +1,7 @@
 """prep.py OUT.json FILE.js ... : every formula M`...` and every piece of Arabic writing A`...` used in the scenes -> outlines of its glyphs.
 Formulas: LaTeX with the Euler fonts (eulervm), then dvisvgm; Arabic: HarfBuzz with Aref Ruqaa, whose Latin letters are Euler too, so both look like one hand.
 Units: 1 = one em, baseline at y = 0, y grows downwards. Item: {w, u, d, g: [[path, x, y, colour, scale]...] in writing order, r: rules [[x, y, w, h, colour]...]}
-Arabic markup {y|...} colours a part (y yellow, c cyan, r red, g green, s grey, o orange, p purple)."""
+Arabic markup {y|...} colours a part (y yellow, c cyan, r red, g green, s grey, o orange, p purple, t teal)."""
 import sys, re, json, os, subprocess, tempfile, hashlib
 import xml.etree.ElementTree as ET
 import uharfbuzz as hb
@@ -19,8 +19,8 @@ def pid(d):
 # ---------- formulas ----------
 PRE = r'''\documentclass[10pt]{article}\usepackage{amsmath,amssymb,xcolor}\usepackage[euler-digits]{eulervm}\usepackage[T1]{fontenc}\usepackage{euler}
 \renewcommand{\rmdefault}{eur}\DeclareSymbolFont{operators}{U}{eur}{m}{n}\AtBeginDocument{\renewcommand{\hbar}{\mathord{\rlap{\kern.02em\raise.53em\hbox{\vrule width.34em height.045em depth0pt}}h}}}
-\definecolor{y}{HTML}{FFD24A}\definecolor{c}{HTML}{5CC8EA}\definecolor{r}{HTML}{FF6A5C}\definecolor{g}{HTML}{86D98F}\definecolor{s}{HTML}{8EA3AE}\definecolor{o}{HTML}{FFAB5E}\definecolor{p}{HTML}{C7A2FF}\definecolor{w}{HTML}{F4F1E6}\definecolor{k}{HTML}{FF9FC6}
-\newcommand{\Y}[1]{{\color{y}#1}}\newcommand{\Cy}[1]{{\color{c}#1}}\newcommand{\Rd}[1]{{\color{r}#1}}\newcommand{\Gr}[1]{{\color{g}#1}}\newcommand{\Sl}[1]{{\color{s}#1}}\newcommand{\Or}[1]{{\color{o}#1}}\newcommand{\Pu}[1]{{\color{p}#1}}\newcommand{\Pk}[1]{{\color{k}#1}}\newcommand{\Wh}[1]{{\color{w}#1}}
+\definecolor{y}{HTML}{FFD24A}\definecolor{c}{HTML}{5CC8EA}\definecolor{r}{HTML}{FF6A5C}\definecolor{g}{HTML}{86D98F}\definecolor{s}{HTML}{8EA3AE}\definecolor{o}{HTML}{FFAB5E}\definecolor{p}{HTML}{C7A2FF}\definecolor{w}{HTML}{F4F1E6}\definecolor{k}{HTML}{FF9FC6}\definecolor{t}{HTML}{1FD1A7}
+\newcommand{\Y}[1]{{\color{y}#1}}\newcommand{\Cy}[1]{{\color{c}#1}}\newcommand{\Rd}[1]{{\color{r}#1}}\newcommand{\Gr}[1]{{\color{g}#1}}\newcommand{\Sl}[1]{{\color{s}#1}}\newcommand{\Or}[1]{{\color{o}#1}}\newcommand{\Pu}[1]{{\color{p}#1}}\newcommand{\Pk}[1]{{\color{k}#1}}\newcommand{\Wh}[1]{{\color{w}#1}}\newcommand{\Te}[1]{{\color{t}#1}}
 \newcommand{\dd}{\mathrm{d}}\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\un}[1]{\,\mathrm{#1}}
 \DeclareMathOperator{\sgn}{sgn}\DeclareMathOperator{\Ree}{Re}
 \pagestyle{empty}\hoffset=-1in\voffset=-1in\newbox\q\newwrite\W\immediate\openout\W=w.txt
@@ -94,7 +94,7 @@ def bbox(d):
 F, MATH = None, {}
 def arabic(s):
     global F
-    F = F or [Font('ArefRuqaa-1.ttf'), Font('ArefRuqaa-2.ttf')]; f = F[1] if s.startswith('*') else F[0]; body = s.lstrip('*'); COL = dict(y='#ffd24a', c='#5cc8ea', r='#ff6a5c', g='#86d98f', s='#8ea3ae', o='#ffab5e', p='#c7a2ff', w='#f4f1e6')
+    F = F or [Font('ArefRuqaa-1.ttf'), Font('ArefRuqaa-2.ttf')]; f = F[1] if s.startswith('*') else F[0]; body = s.lstrip('*'); COL = dict(y='#ffd24a', c='#5cc8ea', r='#ff6a5c', g='#86d98f', s='#8ea3ae', o='#ffab5e', p='#c7a2ff', w='#f4f1e6', t='#1fd1a7')
     runs = []
     for t, c in split(body):
         if c == 'm': runs.append((t, c, False)); continue
