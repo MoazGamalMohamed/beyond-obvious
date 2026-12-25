@@ -89,7 +89,7 @@ const minus = () => {                                                     // 216
 };
 // ---- 217-218: the name ----
 const named = () => {
-  const t = B.T; page(P1, null); const V = view(585, 640, 150, -.4 + .25 * (t - at('217')) * .5, .62); alpha(fade('217', -.05), () => small(V)); wr(A`السكيرميون`, 1850, 470, 170, '217', 'w4', { c: K.y }); wr(A`the skyrmion`, 1850, 650, 118, '9217', -.05, { c: K.c });
+  const t = B.T; page(P1, null); const V = view(585, 640, 150, -.4 + .25 * (t - at('217')) * .5, .62); alpha(fade('217', -.05), () => small(V)); wr(A`السكيرميون`, 1850, 470, 170, '217', 'w3', { c: K.y }); wr(A`the skyrmion`, 1850, 650, 118, '9217', -.05, { c: K.c });
 };
 const skyrme = () => {
   const t = B.T; page(P1, null); const V = view(430, 600, 262, .3 * t, .32), n = 60; alpha(fade('218', -.05), () => { const S = []; for (let i = 0; i < n; i++) { const z = 1 - (i + .5) / n * 2, h = i * 2.39996, m = sph(Math.acos(z), h); S.push([V.p(m)[2], () => arrow3(V, m.map(v => v * .72), m, .62, { foot: 1, w: .55 })]); } S.push([0, () => ball3(V, O0, .72, { solid: 1, grid: 0 })]); paint(S); }); wr(A`البروتون: عقدة؟`, 430, 1010, 84, '218', 'w6', { al: 'c' }); card('skyrme', 1310, 520, 1010, fade('218', 'w3'), { sweep: q('218', 'w6', 1.2, u => u) }); wr(A`توني سكيرم`, 1850, 900, 92, '218', 'w3', { c: K.y });
