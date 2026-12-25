@@ -14,7 +14,7 @@ const defin = () => { const t = B.T; page(P5, A`نريد: التعريف كما 
 
 // ---- 516: a symmetry cuts islands into more islands ----
 const ISL2 = [[330, 560, 170, 130, 5], [560, 800, 170, 100, 31], [1010, 460, 190, 110, 9], [900, 860, 165, 82, 21], [1400, 590, 150, 110, 14], [1660, 820, 130, 120, 37], [1290, 850, 110, 80, 41]];
-const symm = () => { const u = ss(0, 1, linT(w('516', 5) - .2, w('516', 7) + .3)); page(P5, A`نريد: ماذا يضيف التناظر؟`); sea(1); if (u > 0) sea(u, { isl: ISL2 }); const a = fade('516', 'w4', .5); if (a > 0) alpha(a, () => lab(A`التناظر: جزر أكثر`, 960, 290, 110, { al: 'c', c: K.y })); const b = fade('516', 'w12', .5); if (b > 0) alpha(b, () => lab(A`المحاضرة 19`, 250, 1005, 84, { al: 'c', c: K.w })); };
+const symm = () => { const u = ss(0, 1, linT(w('516', 5) - .2, w('516', 7) + .3)); page(P5, A`نريد: ماذا يضيف التناظر؟`); sea(1); if (u > 0) sea(u, { isl: ISL2 }); const a = fade('516', 'w4', .5); if (a > 0) alpha(a, () => lab(A`التناظر: جزر أكثر`, 960, 290, 110, { al: 'c', c: K.y })); const b = fade('516', 'w12', .5); if (b > 0) alpha(b, () => lab(A`المحاضرة 8`, 250, 1005, 84, { al: 'c', c: K.w })); };
 
 // ---- 517-518: 300 materials thrown with dice; the computer pulls each one apart ----
 const die = (x, y, s, n, rot) => group(x, y, s, () => { const g = B.g; g.rotate(rot); rrect(-60, -60, 120, 120, 22, '#f6efdf', { s: '#8a7a58', w: 5 }); const D = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, 1], [1, -1], [-1, 1]], 5: [[-1, -1], [1, 1], [1, -1], [-1, 1], [0, 0]], 6: [[-1, -1], [1, 1], [1, -1], [-1, 1], [-1, 0], [1, 0]] }[n]; D.forEach(([a, b]) => dot(a * 32, b * 32, 11, '#a0401f')); });
