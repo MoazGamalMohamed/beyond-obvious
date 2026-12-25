@@ -82,6 +82,10 @@ def shaddas(tg):
     return out
 
 
+# moaz Dec 25 22:22Z (P067 «بتعجّز»): shaddas he named, checked even on letters the listener hears unreliably.
+MOAZ_SHADDA = {"بتعجز": "ج", "بيعجز": "ج", "تعجز": "ج", "يعجز": "ج", "وبتعجز": "ج"}
+
+
 def has_shadda(tg):
     return bool(shaddas(tg))
 
@@ -108,6 +112,9 @@ def check(tok, tg, per, pause=False):
         return out
     for c in shadda_hard(tg, per):
         out.append(f"shadda on {c} not heard")
+    for c in MOAZ_SHADDA.get(b, ()):                  # moaz named this shadda: hard even on a 'soft' letter
+        if c not in SH_HARD and not _heard2(c, per):
+            out.append(f"{b}: moaz wants shadda on {c} ({' '.join(per)})")
     # moaz Dec 20: «أسماء» = sukun at the end (asmaaʔ, no vowel after the hamza); «طريق» skimmed = its ii + ء must be heard
     if g.endswith("اء") and len(per) >= 2 and per[-1] in VOW and per[-2] == "<" and not pause:
         out.append("final hamza followed by a vowel (sukun at the end)")
@@ -228,6 +235,8 @@ for _w, _rules in {
         "أهرش": [("ر", "u")], "وأهرش": [("ر", "u")], "اهرش": [("ر", "u")],
         "للجلد": [("ج", "i")], "الجلد": [("ج", "i")], "بالجلد": [("ج", "i")], "جلد": [("ج", "i")],
         "هتعدي": [("ت", "0")],
+        "حط": [("ح", "u")], "وحط": [("ح", "u")], "فحط": [("ح", "u")],
+        "بتكبر": [("ك", "0")], "وبتكبر": [("ك", "0")], "تكبر": [("ك", "0")], "بيكبر": [("ك", "0")],
         "كور": [("ك", "u")], "مسلة": [("م", "i")], "طرة": [("ط", "u")], "بيرش": [("ر", "u")],
         "فرق": [("ر", "0")], "متر": [("ت", "0")], "امسك": [("س", "i"), ("ك", "0")],
         # moaz Dec 21 «بيبعت» + Dec 24 04:07Z «الموز بيبرد» (B20): sukun on the stem ب (bi-yib-rad, bi-yib-3at).

@@ -1317,3 +1317,8 @@ LEX.update({"لوحدها": ("لُوحْدَهَا", "by itself (f.), moaz luHda
 
 LEX.update({"وجلدك": ("وِجِلْدَك", "and your skin", "author")})
 LEX.update({"ومبلول": ("وِمَبْلُول", "and wet", "author")})
+
+# moaz Dec 25 22:22Z (P067, Mar 7): imperative «حط» = «حُطّ» (moaz: "حط needs damma"; huTT, not haTTa); «بتكبر» (a mole grows)
+# = «بِتِكْبَر» sukun ك (not «بِتْكَبَّر» = enlarges); «بتعجّز» keeps shadda on ج.
+LEX.update({"حط": ("حُطّ", "", "moaz"), "فحط": ("فَحُطّ", "", "moaz"),
+            "بتكبر": ("بِتِكْبَر", "", "moaz"), "وبتكبر": ("وِبِتِكْبَر", "", "moaz"), "تكبر": ("تِكْبَر", "", "moaz")})

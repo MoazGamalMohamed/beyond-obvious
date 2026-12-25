@@ -1,5 +1,5 @@
 {
- "shards": 4,
+ "shards": 6,
  "jobs": [
   {
    "code": "FS-P067",
@@ -9,7 +9,7 @@
    "k": 12,
    "min_clean": 1,
    "keep_top": 2,
-   "why": "moaz Dec 25 21:27Z asked errors in P067 (Mar 7): L2 الإزاز unlike moaz"
+   "why": "moaz Dec 25 P067: L2 الإزاز unlike moaz"
   },
   {
    "code": "FS-P067",
@@ -19,7 +19,7 @@
    "k": 12,
    "min_clean": 1,
    "keep_top": 2,
-   "why": "moaz Dec 25 21:27Z asked errors in P067 (Mar 7): L3 الجلد fatha (kasra rule)"
+   "why": "moaz Dec 25 P067: L3 الجلد kasra"
   },
   {
    "code": "FS-P067",
@@ -29,7 +29,32 @@
    "k": 12,
    "min_clean": 1,
    "keep_top": 2,
-   "why": "moaz Dec 25 21:27Z asked errors in P067 (Mar 7): L5 الجلد fatha + final د dropped"
+   "why": "moaz Dec 25 P067: L5 الجلد kasra + final د + بتعجّز shadda ج (moaz 22:22Z)"
+  },
+  {
+   "code": "FS-P067",
+   "base": "gpu_takes_d16/FS-P067",
+   "line": 6,
+   "words": "*",
+   "k": 12,
+   "min_clean": 1,
+   "keep_top": 2,
+   "why": "moaz Dec 25 P067: L6 حُطّ damma (moaz 22:22Z)"
+  },
+  {
+   "code": "FS-P067",
+   "base": "gpu_takes_d16/FS-P067",
+   "line": 8,
+   "words": "*",
+   "k": 12,
+   "min_clean": 1,
+   "keep_top": 2,
+   "why": "moaz Dec 25 P067: L8 third voice (moaz 22:22Z) -> ref own L0+L1",
+   "ref": {
+    "wav": "refs_ep/P067_P_L0L1.wav",
+    "text": "سنين بتسوق، ودراعك الشمال جنب الشباك. ولاحظت إن جلده بقى أغمق وأكبر من اليمين.",
+    "who": "P"
+   }
   },
   {
    "code": "FS-P067",
@@ -39,7 +64,7 @@
    "k": 12,
    "min_clean": 1,
    "keep_top": 2,
-   "why": "moaz Dec 25 21:27Z asked errors in P067 (Mar 7): L9 جلدية said jalbiyyat construct"
+   "why": "moaz Dec 25 P067: L9 جلدية + بتكبر sukun ك (moaz 22:22Z)"
   }
  ]
 }
