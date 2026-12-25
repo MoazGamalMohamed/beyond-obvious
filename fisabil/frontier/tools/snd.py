@@ -14,7 +14,7 @@ def env(t,a,d): return np.minimum(1,t/a)*np.exp(-np.maximum(0,t-a)/d)
 def put(t,x,g=1,pan=0.,rv=.15):
     a=int(t*S)
     if a<0: x=x[-a:];a=0
-    x=x[:max(0,len(fx)-a)].astype(np.float32);p=np.broadcast_to(np.asarray(pan,np.float32)[:len(x)] if np.ndim(pan) else pan,x.shape);q=np.stack([x*np.sqrt((1-p)/2),x*np.sqrt((1+p)/2)],1)*g*1.414;fx[a:a+len(x)]+=q;wet[a:a+len(x)]+=q*rv
+    x=x[:max(0,len(fx)-a)].astype(np.float32);p=np.broadcast_to(np.asarray(pan,np.float32)[:len(x)] if np.ndim(pan) else pan,x.shape);p=np.clip(p,-1,1);q=np.stack([x*np.sqrt((1-p)/2),x*np.sqrt((1+p)/2)],1)*g*1.414;fx[a:a+len(x)]+=q;wet[a:a+len(x)]+=q*rv
 def sweep(d,f0,f1,p=1.,w=0): t=ar(d);f=f0*(f1/f0)**((t/d)**p);return np.sin(2*np.pi*np.cumsum(f)/S)*(1-w)+w*2/np.pi*np.arcsin(np.sin(2*np.pi*np.cumsum(f)/S))
 def moving(d,f0,f1,bw=.5):      # noise whose colour slides from f0 to f1
     x=nz(d);n=1024;h=256;w=np.hanning(n);y=np.zeros(len(x)+n);fr=np.fft.rfftfreq(n,1/S)
