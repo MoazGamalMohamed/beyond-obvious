@@ -1,6 +1,6 @@
 """cards.py OUT.json : the cuttings and pictures shown on the board of Lecture 6 (card.js).
 Free of copyright by age: Nature 51, 22 November 1894, pages 79, 80, 81 (Foucault's pendulum, Marey's falling cat) and Abu al-Fida, Taqwim al-buldan, Paris 1840, pages 3 and 4 (archive.org).
-Tonomura and Nomura 2006 (Proc. Japan Acad. B 82, 45), figure 2: Creative Commons BY. Small cuttings: Berry 1984 (pages 49 and 55), Xiao, Chang and Niu (arXiv 0907.2021), Leek et al. 2007 (0711.0218),
+Tonomura 2006 (Proc. Japan Acad. B 82, 45), figure 2: Creative Commons BY. Small cuttings: Berry 1984 (pages 49 and 55), Xiao, Chang and Niu (arXiv 0907.2021), Leek et al. 2007 (0711.0218),
 Overstreet et al. 2022, Atala et al. 2013 (1212.0572), Barge et al. 2026 (2605.16559). Aharonov and Bohm 1959 and Tonomura et al. 1986 are not free: their titles are set in type with the full reference.
 The marked words are the ones the lecture talks about. The pictures are not kept in the repository; put the files in $PDFS/L6 and run this again."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../engine')); from cards import *
@@ -31,7 +31,7 @@ def berry(k, page, box, marks): W, H = 888, 1247; cut(k, 'L6/berry84.pdf', page,
 berry('box', 11, (286, 190, 790, 258), [(488, 207, 568, 242)]); berry('pleasant', 6, (80, 943, 782, 1108), [(150, 991, 303, 1017), (300, 1045, 558, 1080)])
 berry('history', 12, (90, 171, 784, 335), [(501, 196, 776, 220), (98, 220, 242, 243), (166, 267, 546, 291)])
 # ---------- the other papers ----------
-passage('fock', 'L6/xiao.pdf', (5, 'This observation has led Fock', 'the theoretical treatment'), ['led Fock 1928', 'long been deemed unimportant'], xr=(0, .52))
+passage('fock', 'L6/xiao.pdf', (5, 'This observation has led Fock', 'the theoretical treatment'), ['led Fock 1928', 'long been deemed unimportant'], xr=(0, .52), top=.0042)
 passage('zurich', 'L6/leek.pdf', (1, 'Observation of Berrys Phase in', 'Solid State Qubit'), ['Berrys Phase'])
 cut('zline', 'L6/leek.pdf', 3, (.562, .060, .895, .352), [])
 passage('leaky', 'L6/cx.pdf', (1, 'Measurement and Control of the', 'Quantum System'), ['Complex Berry Phase'])

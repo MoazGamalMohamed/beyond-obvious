@@ -59,7 +59,7 @@ const beam = () => {
 
 // ---- 008: the picture itself ----
 const real86 = () => {
-  B.board(); const S = .744, h = 900, wd = h * ratio('hitachi') * S, x0 = 70, y0 = 90, X = v => x0 + v / 549 * wd, Y = v => y0 + v / 361 * h, a = fade('008', .0, .5); alpha(a, () => { rrect(x0 - 12, y0 - 12, wd + 24, h + 24, 8, '#dfe5e2'); photo('hitachi', .0, 0, S, 1, x0, y0, wd, h); }); put(A`{m|\text{Tonomura, Nomura 2006 (CC BY)}}`, x0, 1050, 34, { al: 'l', c: K.s, a });
+  B.board(); const S = .744, h = 900, wd = h * ratio('hitachi') * S, x0 = 70, y0 = 90, X = v => x0 + v / 549 * wd, Y = v => y0 + v / 361 * h, a = fade('008', .0, .5); alpha(a, () => { rrect(x0 - 12, y0 - 12, wd + 24, h + 24, 8, '#dfe5e2'); photo('hitachi', .0, 0, S, 1, x0, y0, wd, h); }); put(A`{m|\text{Tonomura 2006 (CC BY)}}`, x0, 1050, 34, { al: 'l', c: K.s, a });
   const p = q('008', 'w4', .7), r = q('008', 'w8', 1.0); for (const y of [153, 193]) { line([[X(240), Y(y - 10)], [X(320), Y(y - 10)], [X(320), Y(y + 11)], [X(240), Y(y + 11)], [X(240), Y(y - 10)]], { c: K.y, w: 6, p }); line([[X(238), Y(y)], [X(8), Y(y)]], { c: K.y, w: 5, p: r, dash: [22, 14] }); line([[X(322), Y(y)], [X(541), Y(y)]], { c: K.y, w: 5, p: r, dash: [22, 14] }); }
   wr(A`في الثقب: مضيء`, 1860, 330, 70, '008', 'w4', { c: K.y }); wr(A`في الخارج: مظلم`, 1860, 440, 70, '008', 'w11', { c: K.w }); wr(A`كيف عرف`, 1860, 680, 84, '008', 'w15', { c: K.c }); wr(A`مجالًا`, 1860, 790, 84, '008', 'w18', { c: K.c }); wr(A`لم يلمسه؟`, 1860, 900, 84, '008', 'w19', { c: K.c });
 };

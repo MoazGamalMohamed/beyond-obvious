@@ -21,7 +21,7 @@ const row = (y, s, a, p) => { if (a <= 0) return; alpha(a, () => { const x0 = 90
 const munich = () => {
   page(4, A`نريد: هل قيس هذا الطور؟`); card('munich', 960, 330, 1500, fade('516', 'w2', .5), { sweep: q('516', 'w7', 1.4, u => u) }); put(A`{m|\text{Atala et al., Nature Physics 9, 795 (2013)}}`, 960, 465, 46, { al: 'c', c: K.s, a: fade('516', 'w4') });
   const a = fade('516', 'w12', .5), p = q('516', 'w13', .8); row(600, 1, a, p); row(870, 0, a, p); const h = io(linT(w('516', 14), w('516', 17))), ph = [RN.chains[0], RN.chains[1]]; clock(1010, 595, 105, .9, ph[0] * h, K.w, { a }); clock(1010, 870, 105, .9, ph[1] * h, K.w, { a }); if (h > 0) arc(1010, 870, 52, PI / 2, PI / 2 + ph[1] * h, { c: RC, w: 10 });
-  wr(A`الفرق: نصف دورة`, 1850, 620, 100, '516', 'w16', { c: RC }); wr(M`\Gr{\gamma_2}-\Gr{\gamma_1}=0.97(2)\,\pi`, 1850, 775, 78, '516', 'w19', { al: 'r' }); wr(A`وسرّ هذا النصف`, 1850, 920, 80, '516', 'w23', { c: K.y }); wr(A`في المحاضرة {m|8}`, 1850, 1015, 80, '516', 'w27', { c: K.y });
+  wr(A`الفرق: نصف دورة`, 1850, 620, 100, '516', 'w16', { c: RC }); wr(M`\Gr{\gamma_2}-\Gr{\gamma_1}=0.97(2)\,\pi`, 1850, 775, 78, '516', 'w19', { al: 'r' }); wr(A`وسرّ هذا النصف`, 1850, 912, 76, '516', 'w23', { c: K.y }); wr(A`في المحاضرة {m|8}`, 1850, 1018, 76, '516', 'w27', { c: K.y });
 };
 
 // ---- 517: two momenta: go round in the first, note the phase, move the second a little ----
@@ -39,7 +39,7 @@ const twoK = () => {
 const panel = (X, G, u, a, tint) => { if (a <= 0) return; alpha(a, () => { const P = plotBox(X - 320, 520, 640, 370, [0, TAU], [-.18, 1.12]); P.frame({}); for (const v of [0, 1]) line([[P.x(0), P.y(v)], [P.x(TAU), P.y(v)]], { c: '#5f7f8c', w: 3, dash: [10, 10] }); put(M`0`, X - 338, P.y(0) + 18, 54, { al: 'r', c: K.s }); put(M`1`, X - 338, P.y(1) + 18, 54, { al: 'r', c: K.s }); put(M`0`, P.x(0), 950, 54, { al: 'c', c: K.s }); put(M`2\pi`, P.x(TAU), 950, 54, { al: 'c', c: K.s }); put(M`k_x a`, X, 958, 62, { al: 'c', c: K.c }); const n = Math.max(1, Math.round(144 * u)), Q = Array.from({ length: n + 1 }, (_, i) => { const x = TAU * u * i / n; return [P.x(x), P.y(G(x) / TAU)]; }); line(Q, { c: tint, w: 10 }); const e = Q[n]; dot(e[0], e[1], 15, K.w); const g = G(TAU * u); clock(X - 215, 338, 98, .9, g, K.w, {}); if (Math.abs(g) > .02) arc(X - 215, 338, 49, PI / 2, PI / 2 + g, { c: tint, w: 10 }); }); };
 const twoMat = () => {
   page(4, A`نريد: الطور والزخم الثاني يتمّ حلقته`); const a1 = fade('518', .02, .4), a2 = fade('518', 'w8', .4), u1 = linT(w('518', 4) - .2, w('518', 7) + .5), u2 = linT(w('518', 10) - .1, w('518', 12) + .7); panel(1470, G0, u1, a1, RC); panel(500, G1, u2, a2, NC); put(A`الطور {m|\gamma}، بالدورات`, 1150, 500, 58, { al: 'l', c: RC, a: a1 }); put(A`الطور {m|\gamma}، بالدورات`, 180, 500, 58, { al: 'l', c: RC, a: a2 });
-  wr(A`يعود`, 1790, 370, 110, '518', 'w7', { c: RC }); wr(A`دورة كاملة`, 820, 370, 100, '518', 'w11', { c: NC }); wr(M`Q=0`, 1470, 1050, 96, '518', 'w16', { al: 'c', c: K.s }); wr(M`Q=1`, 500, 1050, 96, '518', 'w16', { al: 'c', c: NC });
+  wr(A`يعود`, 1790, 370, 110, '518', 'w7', { c: RC }); wr(A`دورة كاملة`, 820, 370, 100, '518', 'w11', { c: NC }); wr(M`Q=0`, 1470, 1044, 88, '518', 'w16', { al: 'c', c: K.s }); wr(M`Q=1`, 500, 1044, 88, '518', 'w16', { al: 'c', c: NC });
 };
 
 // ---- 519: Lecture 1 meets Lecture 3: the loops sweep the ball once, the phase winds once ----
