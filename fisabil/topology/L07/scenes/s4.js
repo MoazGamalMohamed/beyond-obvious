@@ -2,7 +2,7 @@
 import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rrect } from 'board'; import sim from 'sim';
 import { wr, pop, fade, page, term, under, view, sph, ball3, cloth3, arrow3, paint, add, uni, len, knob, bulb, shell3, dent, inDent, beams, FIB, layer, card, photo, ratio, blend, FC, EC, NC, SC, XC } from './kit.js'; import { linT, w } from './s3.js';
 export const RAY = '#ffe28a', SHADE = '#e6c48a'; const seg3 = (V, a, b, c, W, al = 1) => { const p = V.p(a), r = V.p(b); line([[p[0], p[1]], [r[0], r[1]]], { c, w: W, a: al }); };
-export const axes3 = (V, l, a = 1, lab = 1) => { if (a <= 0) return; alpha(a, () => { [[[1, 0, 0], M`d_x`, [30, 24]], [[0, 1, 0], M`d_y`, [16, -8]], [[0, 0, 1], M`d_z`, [34, 6]]].forEach(([e, m, o]) => { const p = V.p(e.map(x => -x * l * .5)), r = V.p(e.map(x => x * l)); arrow(p[0], p[1], r[0], r[1], { c: K.s, w: 5, h: 26 }); if (lab) put(m, r[0] + o[0], r[1] + o[1], 62, { al: 'c', c: K.s }); }); }); };
+export const axes3 = (V, l, a = 1, lab = 1) => { if (a <= 0) return; alpha(a, () => { [[[1, 0, 0], M`d_x`], [[0, 1, 0], M`d_y`], [[0, 0, 1], M`d_z`]].forEach(([e, m]) => { const p = V.p(e.map(x => -x * l * .5)), r = V.p(e.map(x => x * l)); arrow(p[0], p[1], r[0], r[1], { c: K.s, w: 5, h: 26 }); const u = r[0] - p[0], v = r[1] - p[1], g = Math.hypot(u, v) || 1; if (lab) put(m, r[0] + u / g * 50, r[1] + v / g * 40, 62, { al: 'c', c: K.s }); }); }); };
 
 // ---- 401: back to the three knobs ----
 const knobs = () => {
