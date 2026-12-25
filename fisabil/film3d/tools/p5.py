@@ -1,0 +1,20 @@
+p='m003_whale.py';s=open(p).read()
+def r(a,b):
+    global s
+    assert a in s,a
+    s=s.replace(a,b)
+r('K.light("AREA", (-.8, -2.0, 2.2), 34,','K.light("AREA", (-.8, -1.6, 2.5), 15,')
+r('K.light("AREA", (.9, -2.0, 2.45), 60, (1, .85, .6), .5, (0, -3.4, 1.7))\n    K.light("AREA", (-.8, -2.1, .9), 26, (.2, .7, 1), .5, (0, -3.4, 1.7))','K.light("AREA", (.5, -2.45, 3.1), 85, (1, .85, .65), .5, (0, -3.3, 1.7))\n    K.light("AREA", (-.6, -2.45, .3), 45, (.2, .7, 1), .5, (0, -3.3, 1.6))')
+r('sub.location = (-3.0, -5.0, -1.0 + .06 * math.sin(t * 2))','sub.location = (-2.7, -2.4, -2.5 + .06 * math.sin(t * 2))')
+r('cam((lerp(-6.0, -13.5, e), lerp(-9.5, -15.5, e), lerp(-1.4, -2.0, e)), (lerp(-2.2, .2, e), lerp(-4, -1.8, e), lerp(-.5, .2, e)), lerp(30, 25, e), roll=.04)','cam((lerp(-8.5, -17.5, e), lerp(-6.0, -9.0, e), lerp(-2.9, -2.2, e)), (lerp(-2.0, 1.8, e), lerp(-2.8, .4 - 2.2 * lt * .5, e), lerp(-1.5, .0, e)), 27, roll=.04)')
+r('emit=col, es=5)\n        rings.append(K.prim("torus", "rg", m, None, rot=(PI / 2, 0, 0), major_radius=1, minor_radius=.022','emit=col, es=2.2)\n        rings.append(K.prim("torus", "rg", m, None, rot=(PI / 2, 0, 0), major_radius=1, minor_radius=.013')
+r('-18.5 + 2.2 * u, lerp(-3.0, -1.2, u)','-14.2 + 1.2 * u, lerp(-2.6, -1.0, u)'); r('(1.0, -7, lerp(.2, .4, u)), 27, roll','(.9, -7, lerp(.0, .3, u)), 24, roll')
+r('p0 = T.w(9, 3) - T.w(9) + .1','p0 = .35')
+r('cam((9.5 * math.sin(a), -9.5 * math.cos(a), z), (.6, -.4, lerp(-1.0, -5.5, ease(u))), 24','cam((13 * math.sin(a), -13 * math.cos(a), z), (.8, -.4, lerp(-1.5, -5.0, ease(u))), 21')
+r('emit=col, es=3.2)','emit=col, es=1.7)')
+r('26, (1, .45, .15), .6, (-.4, .2, 1.4)','75, (1, .55, .25), .6, (-.5, .1, 1.5)'); r('55, (.15, 1, .45), 1.4','90, (.15, 1, .45), 1.4')
+r('K.world((.02, .34, .52), 1.)\n    fog = K.Fog(16, 70, (.03, .36, .55), .8)','K.world((.01, .20, .38), 1.)\n    fog = K.Fog(18, 80, (.015, .30, .50), .22)')
+r('emit=(.55, .95, 1), es=2.2, bump','emit=(.35, .85, 1), es=.55, bump'); r('(.75, 1, 1), .16, 1.2','(.6, 1, 1), .07, 1.2')
+r('90, (.25, .95, 1), .9','45, (.55, .88, 1), .9'); r('sk.data.energy = 95','sk.data.energy = 48')
+r('K.light("AREA", (.6, -2.0, 2.1), 38','K.light("AREA", (.6, -1.5, 2.6), 15')
+open(p,'w').write(s)

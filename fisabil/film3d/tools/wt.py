@@ -1,0 +1,13 @@
+import sys; sys.path.insert(0,'/home/user/film3d')
+import bpy,math,kit as K,sea,cast as C
+scn=K.new_scene((960,540),14)
+def sh(n): scn.render.filepath='/tmp/film/M003/'+n; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True)
+K.world((.05,.12,.22),1);K.Fog(60,100,(.02,.08,.18),.2)
+w=sea.whale();w['jaw'].rotation_euler=(.35,0,0);f=sea.bendable(w);sea.swim_whale(f,1.2)
+K.light('AREA',(-8,-10,12),4000,(.6,.85,1),8,(0,-2,0));K.light('AREA',(-9,-6,-4),900,(1,.4,.6),6,(0,-2,0))
+K.cam((-15,-11,1.5),(0,-.6,-.2),32);sh('w1.png')
+K.cam((-5.2,-11.5,-1.2),(0,-5.5,-.2),30);sh('w2.png')
+scn=K.new_scene((960,540),14);K.world((.05,.10,.2),1);K.Fog(60,100,(0,0,0),.2)
+e=sea.big_eye();sea.lids(e,1.);K.light('AREA',(-2,4,2.5),260,(1,.85,.7),2,(0,0,0));K.light('AREA',(3,3,-1),120,(.2,.6,1),2,(0,0,0));K.cam((.6,5.2,.2),(0,0,0),35);sh('e1.png')
+scn=K.new_scene((960,540),14);K.world((.9,.3,.5),.6);K.Fog(60,100,(0,0,0),.2)
+s=sea.squid();sea.wave_squid(s,1.);K.light('AREA',(-3,-6,6),500,(1,.95,.9),3,(0,0,0));K.cam((-1,-9,2.5),(-.6,0,0),35);sh('s1.png')
