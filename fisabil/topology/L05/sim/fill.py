@@ -3,6 +3,7 @@ Forty atoms (wells of wells.py) on a closed ring, n electrons of one spin direct
 every electron:   i d psi/d tau = [ (p + S)^2/2 + V(x) ] psi,  S = int F d tau       (hbar = mass = 1; the push stands in the momentum, so the ring stays closed)
   current   sum of the mean speeds of all electrons until the push has given h/a, for n = 10, 20, 30, 40 (40 = every place of the first band taken) and for 50 (second band begun)
   sum       largest current against the filling, compared with the slope of the band summed over the taken places
+States that run left and right have equal energy; the start takes their even and odd sums, so the answer does not depend on how the computer picks one of the two.
 Electrons do not feel each other here; two electrons never share a state, because the states stay orthogonal. The program knows no band, no place and no rule about full rings."""
 import sys, json, time, numpy as np
 from scipy.linalg import eigh
@@ -14,7 +15,9 @@ def ring(N, a, s): M = N * s; dx = a / s; x = np.arange(M) * dx; return x, dx, s
 
 
 def start(V, p, n):                                                                             # the n cheapest states of the closed ring, in plane waves
-    M = len(V); W = np.fft.fft(V) / M; i = np.arange(M); H = W[(i[:, None] - i[None, :]) % M] + np.diag(p ** 2 / 2); E, S = eigh(H, subset_by_index=(0, n - 1)); return E, np.fft.ifft(S, axis=0) * np.sqrt(M)
+    M = len(V); W = np.fft.fft(V) / M; i = np.arange(M); H = W[(i[:, None] - i[None, :]) % M] + np.diag(p ** 2 / 2); E, S = eigh(H, subset_by_index=(0, n))
+    for j in np.flatnonzero(np.diff(E) < 1e-9 * np.ptp(E)): g = S[:, j:j + 2]; S[:, j:j + 2] = g @ eigh(g.conj().T @ g[-i % M])[1]      # two states of equal energy: take the even and the odd one, which stand still before the push
+    return E[:n], np.fft.ifft(S[:, :n], axis=0) * np.sqrt(M)
 
 
 if __name__ == '__main__':
