@@ -1,21 +1,23 @@
 {
  "k": 5,
- "path": "/tmp/takes/FS-P070/L07.c1.wav",
- "score": 1,
+ "score": 4,
  "ear_bad": [],
- "sound": [
-  [
-   "الحِزَام",
-   "not_like_moaz",
-   "said [U l H a z aa m m], he says [l H i z aa m] (distance 1.2)"
-  ]
+ "sound": [],
+ "pauses": [
+  {
+   "after": "اتنين،",
+   "gap": 0.3,
+   "at": 0.43,
+   "kind": "after punctuation"
+  }
  ],
- "pauses": [],
  "voice_bad": [],
  "same": [],
  "vowel": [],
  "heavy_bad": [],
- "hes": [],
+ "hes": [
+  "shadda on و not confirmed: جوه"
+ ],
  "unref": [
   "اِرْكَب",
   "الكَابِينَة",
@@ -23,11 +25,11 @@
  ],
  "heard": {
   "W": "اتنين اركب جوه الكابينة واربط الحزام",
-  "E": "اتنين اركب جوه الكابينه واربط الحزام",
-  "C": "اتنين اركب جوه الكبينة وقربط الحزام"
+  "E": "اتنين اركب جوها الكابينه واربط الحزام",
+  "C": "اتنين اركب جوه الكبينة واربط الحزام"
  },
- "phones": "< i t n ii n a r k a b g uu w a l k a b ii n a t i w a < u r b U T U l H a z aa m m",
- "ipa": "i t ɲ iː n i r k e ɡ oː a l k e b iː n a w u o r b u t a l h e z eː m",
+ "phones": "< i t n ii n a r k a b g uu w h a l k a b ii n a w a < uu r b U T U l H i z aa m i",
+ "ipa": "n iː i r k a b ɡ uː h a l k a b iː n aʊ o r b u t u l ħ e z e m",
  "words": [
   [
    "اتنين،",
@@ -37,37 +39,53 @@
   [
    "اركب",
    0.51,
-   1.0
+   1.11
   ],
   [
    "جوه",
-   1.0,
-   1.24
+   1.11,
+   1.43
   ],
   [
    "الكابينة،",
-   1.24,
-   1.78
+   1.43,
+   2.03
   ],
   [
    "واربط",
-   1.78,
-   2.4
+   2.07,
+   2.51
   ],
   [
    "الحزام.",
-   2.4,
-   2.9
+   2.51,
+   2.99
   ]
  ],
- "say": "اِتْنِين: اِرْكَب جوه الكَابِينَة، وِاُرْبُط الحزام.",
+ "say": "اِتْنِين: اِرْكَب جُوَّه الكابينة، وِاُرْبُط الحزام.",
  "i": 7,
  "text": "اتنين: اركب جوه الكابينة، واربط الحزام.",
- "takes": 2,
- "sec": 123,
+ "takes": 8,
+ "sec": 493,
  "all_scores": [
-  3,
-  1
+  5,
+  5,
+  4,
+  8,
+  5,
+  8,
+  5,
+  12
  ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-P070_L07_line/L07.wav",
+   "say": "اِتْنِين: اِرْكَب جُوَّه الكابينة، وِاُرْبُط الحزام.",
+   "pace": 0.09
+  }
+ ]
 }
