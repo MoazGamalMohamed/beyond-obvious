@@ -8,5 +8,5 @@ window.shoot = (f, q) => { const k = K0, { st, INK, hs, ost26, whis26, num26, ca
   st.ov(g => { ost26(g, 330, 330, 1.5, t, { talk: 0, look: [.9, 0], brow: .1, hands: [[-150, 250], [215, 30]] }); });
   hs(t, { turn: 1.05, head: -.16, mouth: .55, look: [-.35, .1], lid: 0, brow: -.25, ears: .5 }, [17, [-.2, 1.74, 5.4], [-.2, 1.66, 0]], [.52, 0, Math.PI]);
   st.ov(g => { whis26(g, [560, 300], [830, 330], t, { n: 4, bow: -50, s: 1.25, al: .8 }); at2(g); E.text(g, 'من يهمس للحصان؟', 960, 935, 220, { rot: -.02, grad: ['#fff7b0', '#ffd21a', '#ff9a1a'], st: [[64, INK], [30, '#8a3416']] }); });
-  function at2(g) { card26(g, 1640, 330, 1.05, 8, { rot: .1 }); }
+  function at2(g) { card26(g, 1600, 320, 1.05, 8, { rot: .06 }); k.heldArm(g, 1720, 480, 2300, 1000, { r: 66, sl: '#5a9a68', sk: '#ffc09a' }); }
   return st.cv.toDataURL('image/jpeg', q); };

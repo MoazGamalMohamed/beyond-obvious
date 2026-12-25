@@ -3,7 +3,7 @@ cd /home/user/anim; IDS=$(python3 - "$2/$3" "$5" <<'P'
 import json,sys
 L=sorted(json.load(open(sys.argv[1]))['lines'],key=lambda l:l['t0']);w=set(map(int,sys.argv[2].split()));r=[]
 for i,l in enumerate(L):
-    if l['i'] in w: r.append(f"{l['t0']-.15:.3f}:{(L[i+1]['t0'] if i+1<len(L) else 1e9)-.15:.3f}")
+    if l['i'] in w: r.append(f"{(l['t0']-.15 if i else -1):.3f}:{(L[i+1]['t0'] if i+1<len(L) else 1e9)-.15:.3f}")
 print(' '.join(r))
 P
 ); cat > /tmp/stlt.js <<'J'

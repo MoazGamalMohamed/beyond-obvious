@@ -1,6 +1,7 @@
 // Drawn things of case 28: the two racing cups, Granny Fridge, the sure teacher, the laughing class, a small drawn Mpemba, the suspects (steam with his suitcase, the frost rug, the whirl), the first crystal,
 // the race track with its temperature signs, the crowd of the fridge (egg, tomato, lemon, cheese, jar), ice cream, the hills with the school.
-import { softBack, MOT } from './bgm.js'; import { autoHand } from './hand.js'; import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; const { W, H, out3, in3, ease, seg, back, rng, noise, text } = E; const PI = Math.PI, TAU = PI * 2;
+import { softBack, MOT } from './bgm.js'; import { autoHand as autoH } from './hand.js'; import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; const { W, H, out3, in3, ease, seg, back, rng, noise, text } = E; const PI = Math.PI, TAU = PI * 2;
+const autoHand = (g, h, S, d, sk, r, t) => { if (h[2] === 'hold' && h[3]) { g.save(); g.translate(h[0], h[1]); h[3](g); g.restore(); } autoH(g, h[2] ? h : [h[0], h[1], 'dn'], S, d, sk, r, t); };
 const GOLD = '#f0b040', TEALC = '#2f7f84', RUST = '#c8562c', CRM = '#fff2d4', GRN = '#2f8a60', LAL = "'LalezarL'", HOTC = '#e8602c', CLD = '#58b8c4';
 const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), mixc = (a, b, q) => { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], clamp(q))).toString(16).padStart(2, '0')).join(''); };
 export function tools28(k) { k.rays = softBack(k, [MOT.drop, MOT.bubble, MOT.dots, MOT.tile1]); const { st, INK, line, poly, circ, rr, lin, rad, el, at, limb, path13: path, mouth, eye2, env, fillBg, starsN, glow19: glow } = k; const hot = (f, l) => f != null ? clamp(env(l, f) * 1.15) : 0;
