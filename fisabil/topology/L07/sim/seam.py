@@ -2,9 +2,9 @@
 Lower level of the crystal of tiles.py (knob delta), state n(k) = two hands a, b.
   whirls   the zero of the clock is fixed by a test state v: the number <v|n(k)> is made real and positive at every momentum. Where it vanishes the choice fails: the hands whirl round this point. Position and direction of turning of every whirl, for 200 test states by dice and three crystals
   dice     the same for 40 random crystals with three levels, every level: sum of the whirls against the number from the tiles
-  film     the test state goes from (1, 0) to (0, 1), that is from the rule "hand a points up" to the rule "hand b points up": the whirls run, are born in pairs and vanish in pairs; the sum stays
+  film     the crystal of the article of 2023 (Yi et al.; knob -0.2, bridges 0.18 and 0.10 in its unit of energy): the test state goes from (1, 0) to (0, 1), that is from the rule "hand a points up" to the rule "hand b points up": the whirls run, are born in pairs and vanish in pairs; the sum stays
   clean    a crystal with number zero: a test state without any whirl
-  seam     two choices, "hand a points up" and "hand b points up": along the line where both hands have the same length the angle between the two choices is followed
+  seam     the same crystal, two choices, "hand a points up" and "hand b points up": along the line where both hands have the same length the angle between the two choices is followed
   picture  the article of 2023: phase between the two hands on the momentum surface, the four points where one of the hands vanishes"""
 import sys, json, time, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -46,14 +46,13 @@ if __name__ == '__main__':
         H = dice(3, rng); V = states(H, *net(72, .1))[1]
         for l in range(3): v = rng.normal(size=3) + 1j * rng.normal(size=3); w = whirls(V[..., l], v / np.linalg.norm(v)); good += int(w.sum()) == int(np.round(tiles(V[..., l:l + 1]).sum() / 2 / PI)); tot += 1
     R['dice'] = [good, tot]; print('random crystals with three levels: sum of the whirls = number from the tiles in %d of %d cases' % (good, tot))
-    H = sheet(-1.); F = []; M = 60 if quick else 240                                                                     # the crystal of the article: from the rule "hand a points up" (th = 0) to the rule "hand b points up" (th = pi)
+    H = sheet(-.2, .18, .1); F = []; M = 60 if quick else 240                                                            # the crystal of the article: from the rule "hand a points up" (th = 0) to the rule "hand b points up" (th = pi)
     for i in range(M + 1): u = i / M; v = state(PI * u, .6 + 2.4 * PI * u); F.append([exact(H, v, *q) for q in places(H, v, 90)])
     R['film'] = F; s = {sum(q[2] for q in f) for f in F}; print('film: %d steps from the first rule to the second, sums %s, whirls at one moment %d to %d, largest hand length left at a whirl %.0e' % (M, sorted(s), min(map(len, F)), max(map(len, F)), max(q[3] for f in F for q in f)))
-    x = np.linspace(0, 2 * PI, 721); H = sheet(-1.); th = x                                                              # the line d_z = 0: cos kx + cos ky = 1/2 round the point (0, 0)
-    ky = np.array([(lambda c: c)(q) for q in x]); r = []
+    x = np.linspace(0, 2 * PI, 721); r = []                                                                              # the same crystal: the line d_z = 0 round the point (0, 0)
     for q in x:                                                                                                           # radius of the line in the direction q
         lo, hi = 0., PI
-        for _ in range(50): m = (lo + hi) / 2; lo, hi = (m, hi) if -.5 + np.cos(m * np.cos(q)) + np.cos(m * np.sin(q)) > 0 else (lo, m)
+        for _ in range(50): m = (lo + hi) / 2; lo, hi = (m, hi) if H.d(m * np.cos(q), m * np.sin(q))[2] > 0 else (lo, m)
         r.append(lo)
     r = np.array(r); n = low(H, r * np.cos(x), r * np.sin(x)); chi = np.unwrap(np.angle(n[:, 1] / n[:, 0])); R['seam'] = dict(angle=x[::6].tolist(), chi=(chi - chi[0])[::6].tolist(), radius=r[::6].tolist(), same=float(abs(abs(n[:, 0]) - abs(n[:, 1])).max()), turns=float((chi[-1] - chi[0]) / 2 / PI)); C = tiles(low(H, *net(24, .1))[..., None]).sum() / 2 / PI
     print('seam (both hands equally long within %.0e): the angle between the two choices turns by %+.6f turns; number from the tiles %+.6f' % (R['seam']['same'], R['seam']['turns'], C))

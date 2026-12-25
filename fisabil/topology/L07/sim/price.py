@@ -47,6 +47,7 @@ if __name__ == '__main__':
     R['article'] = h; j = int(np.argmin(abs(D + .2))); print('crystal of the article, delta = %.2f: number %.3f, volume %.3f, metric / 2 pi %.3f; volume at least |C|: %s' % (*h[j], all(q[2] > abs(q[1]) - .02 for q in h))); R['room'] = {}; L = 48
     for d in (.5, 1., 2., 3., 4.6, 5., 6., 8.):
         H = sheet(d); p, r2, s = room(H, L); C = tiles(states(H, *net(48, .1))[1])[..., 0].sum() / 2 / PI; x, y = net(L); gx, gy, _ = metric(H, x, y); R['room'][str(d)] = dict(C=float(C), disc=PI * r2, total=s, metric=float((gx + gy).sum() * (2 * PI / L) ** 2 / 2 / PI), near=np.round(p[np.ix_(np.arange(-5, 6), np.arange(-5, 6))], 6).tolist()); q = R['room'][str(d)]; print('room, delta = %.1f: number %.0f, empty disc %.3f cells (from the metric %.3f), one electron missing: %.6f' % (d, abs(q['C']), q['disc'], q['metric'], s))
+    R['line'] = [[float(d), float(sum(z.sum() for z in metric(sheet(d), *net(48, .1))[:2]) * (2 * PI / 48) ** 2 / 2 / PI)] for d in np.linspace(.4, 8, 20 if quick else 77)]                        # the same area from the metric alone, for a line
     M = 24; n = 6 if quick else 12; a = (np.arange(n) + .5) * 2 * PI / n; kx, ky = (z.ravel() for z in np.meshgrid(a, a)); c = []; base = [(1, 0), (0, 1), (1, 1), (1, -1), (2, 0), (0, 2)]
     for i in range(12 if quick else 120):
         amp = rng.uniform(0, 1.2); u = rng.normal(size=6) + 1j * rng.normal(size=6); u *= amp / np.linalg.norm(u); V = {}

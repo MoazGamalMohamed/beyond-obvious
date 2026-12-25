@@ -7,6 +7,7 @@ A state is known at the corners of the tiles only. The phase of a tile is the ph
   dice     random crystals with 2, 3 and 4 levels, bridges by dice up to the second neighbour: whole number of every level from the tiles, against the curvature added up from the formula with the energy gaps; sum over the levels
   halves   one tile of a crystal with three levels, its side cut in half again and again: phase / area against the curvature from the formula at its middle
   hands    the zero of the clock chosen by dice at every corner: change of the tile phases
+  enough   how coarse may the tiles be? For every net the smallest |<n|n'>|^2 between any two points of one tile is found; is the number right whenever it is above 1/2?
   push     Schroedinger's equation: the state of a crystal with three levels is led slowly round every one of 8 x 8 tiles; phase after the loop less the clock part, added over all tiles"""
 import sys, json, time, os
 os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
@@ -62,6 +63,12 @@ def nearest(H, n=48, best=6):
     return np.array(out)
 
 
+def closest(H, n, m=4):
+    """for a net of n x n tiles: numbers of the levels from the corners alone, and the smallest |<n|n'>|^2 between any two points of one tile (m + 1 points on every side, rim included)"""
+    V = states(H, *net(n * m, .1))[1]; c = tiles(V[::m, ::m]).sum((0, 1)) / 2 / PI; k = np.r_[np.arange(n * m), 0]; W = np.moveaxis(np.lib.stride_tricks.sliding_window_view(V[np.ix_(k, k)], (m + 1, m + 1), axis=(0, 1))[::m, ::m], 3, 2)   # tile, tile, level, component, point, point
+    W = W.reshape(W.shape[:4] + (-1,)); o = abs(np.einsum('...ci,...cj->...ij', W.conj(), W)) ** 2; return c, o.min((0, 1, 3, 4))
+
+
 def dsheet(H, h=1e-5): return lambda x, y, d: (H(x + h * (d == 0), y + h * (d == 1)) - H(x - h * (d == 0), y - h * (d == 1))) / 2 / h
 
 
@@ -97,6 +104,13 @@ if __name__ == '__main__':
         D.append(dict(levels=lv, C=[float(c) for c in C], f=[float(c) for c in f], gap=float(g), n=n)); bad += abs(C - f).max() >= .01
     allC = np.concatenate([d['C'] for d in D]); R['dice'] = D; print('%d random crystals (%d thrown again), %d levels: distance of the tile sums from whole numbers at most %.0e; numbers from %d to %d; ordinary sum agrees within %.3f; sum over the levels of one crystal at most %.0e; not decided: %d' % (N, thrown, len(allC), abs(allC - np.round(allC)).max(), allC.min().round(), allC.max().round(), max(np.abs(np.array(d['C']) - d['f']).max() for d in D), max(abs(sum(d['C'])) for d in D), bad))
     H = dice(3, rng); x, y = net(8, .2); V = two(H, x, y); g = tiles(V); w = tiles(V * np.exp(1j * rng.uniform(0, 2 * PI, V.shape[:2] + (1, 3)))); R['hands'] = float(abs(g - w).max()); print('zero of the clock by dice at every corner: tile phases change by at most %.0e' % R['hands'])
+    r2 = np.random.default_rng(74); met = [0, 0]; other = [0, 0]                                                        # own dice, so that the parts below stay the same
+    for k in range(90 if quick else 900):
+        lv = 2 + k % 3; H = dice(lv, r2)
+        if np.diff(np.linalg.eigvalsh(H(*net(48, .1))), axis=-1).min() < .3: continue
+        C = np.round(tiles(two(H, *net(72, .1))).sum((0, 1)) / 2 / PI)
+        for n in (4, 6, 8, 12, 16, 24): c, o = closest(H, n); ok = np.round(c) == C; met[0] += int((o > .5).sum()); met[1] += int(ok[o > .5].sum()); other[0] += int((o <= .5).sum()); other[1] += int(ok[o <= .5].sum())
+    R['enough'] = dict(met=met, other=other); print('states of one tile closer than |<n|n\'>|^2 = 1/2: number right in %d of %d nets; other nets: %d of %d' % (met[1], met[0], other[1], other[0]))
     H = dice(3, np.random.default_rng(8)); c = (3.865, 2.818); f = float(curvature(H, np.array([c[0]]), np.array([c[1]]), H)[0][0, 0]); r = [[1.6 / 2 ** j, one_tile(H, *c, 1.6 / 2 ** j) / (1.6 / 2 ** j) ** 2] for j in range(8)]; R['halves'] = dict(at=c, formula=f, points=r); print('one tile, side cut in half: phase / area', ' '.join('%.3f' % q[1] for q in r), '; formula %.3f' % f)
     x, y = net(8, .2); o = tiles(two(H, x, y)); gap = np.diff(states(H, *net(200, .2))[0], axis=-1).min((0, 1)); R['push'] = dict(gap=gap.tolist())
     for level in (0, 1):
