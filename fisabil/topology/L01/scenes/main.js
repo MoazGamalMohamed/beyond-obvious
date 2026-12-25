@@ -9,6 +9,7 @@ export async function init(s = 1) {
   B.setData(GL, TLJ); S.forEach((x, i) => { x.a = i && x.from ? B.at(x.from) - (x.lead ?? .5) : 0; }); S.forEach((x, i) => { x.b = i < S.length - 1 ? S[i + 1].a : TLJ.dur; });
 }
 export const layout = t => { B.spy.on = 1; B.spy.L = []; draw(t); B.spy.on = 0; const k = new Map(); for (const a of ['M', 'A']) for (const [n, i] of Object.entries(GL[a])) if (!k.has(i)) k.set(i, n); return B.spy.L.map(([i, b, a, p]) => [k.get(i) || '?', b.map(Math.round), +a.toFixed(2), +p.toFixed(2)]); };      // for engine/layout.js
+export const mute = v => { B.spy.mute = v; };                                      // for engine/over.js
 export const list = () => S.map(x => [x.n, x.a, x.b]);
 const X = .45;                                                                    // seconds of cross-fade between two pages
 export function draw(t) {

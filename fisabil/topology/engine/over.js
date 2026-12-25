@@ -1,0 +1,15 @@
+// node over.js [step] [from] [to] [min] : finds writing that a line or an edge of a drawing runs through (layout.js only knows about writing on writing).
+// Every moment is drawn twice, with and without writing. Where the two differ there are letters; if the picture without writing has a sharp edge under them, the letters are reported.
+const { chromium } = require('playwright'); const [st = '1', from = '0', to = '0', mn = '10'] = process.argv.slice(2), B = process.env.BUILD || '/home/user/work/eng/dist', S0 = .5;
+(async () => {
+  const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await br.newPage(); p.on('pageerror', e => console.log('[err]', e.message.slice(0, 500)));
+  await p.goto('file://' + B + '/index.html'); await p.addScriptTag({ path: B + '/main.js' }); await p.evaluate(s => LEC.init(s), S0); const S = await p.evaluate(() => LEC.list()), dur = await p.evaluate(() => LEC.dur), seen = new Map(), skip = /3d/;
+  await p.evaluate(() => { window.overAt = (t, sc) => {
+    const cv = document.getElementById('c'), c = cv.getContext('2d', { willReadFrequently: true }), w = cv.width, h = cv.height, L = LEC.layout(t).filter(q => q[2] > .45 && q[3] > .5); LEC.draw(t); const a = c.getImageData(0, 0, w, h).data; LEC.mute(1); LEC.draw(t); const b = c.getImageData(0, 0, w, h).data; LEC.mute(0); const Y = i => .3 * b[4 * i] + .59 * b[4 * i + 1] + .11 * b[4 * i + 2], out = [];
+    for (const [n, bx, al] of L) { let hit = 0, ink = 0, sx = 0, sy = 0; const x0 = Math.max(2, bx[0] * sc | 0), x1 = Math.min(w - 3, bx[2] * sc + 1 | 0), y0 = Math.max(2, bx[1] * sc | 0), y1 = Math.min(h - 3, bx[3] * sc + 1 | 0);
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const i = y * w + x, d = Math.abs(a[4 * i] - b[4 * i]) + Math.abs(a[4 * i + 1] - b[4 * i + 1]) + Math.abs(a[4 * i + 2] - b[4 * i + 2]); if (d < 60) continue; ink++; if (Math.max(Math.abs(Y(i + 1) - Y(i - 1)), Math.abs(Y(i + w) - Y(i - w))) > 34) { hit++; sx += x; sy += y; } }
+      if (hit) out.push([n, hit, ink, Math.round(sx / hit / sc), Math.round(sy / hit / sc)]); }
+    return out; }; });
+  for (let t = +from; t < (+to || dur); t += +st) { const s = S.find(q => t >= q[1] && t < q[2]); if (!s || skip.test(s[0]) || t < s[1] + .5) continue; for (const [n, hit, ink, x, y] of await p.evaluate(([t, sc]) => overAt(t, sc), [t, S0])) if (hit >= +mn) { const k = s[0] + ' ' + n, o = seen.get(k); if (!o) seen.set(k, { t, e: t, n: 1, sc: s[0], w: n, hit, ink, x, y, at: t }); else { o.e = t; o.n++; if (hit > o.hit) Object.assign(o, { hit, ink, x, y, at: t }); } } }
+  for (const o of [...seen.values()].sort((a, b) => a.t - b.t)) console.log(`${o.sc.padEnd(9)} ${o.t.toFixed(1)}-${o.e.toFixed(1)} (${o.n})  worst =${o.at.toFixed(1)}: ${o.hit} of ${o.ink} px at ${o.x},${o.y}   ${o.w}`); console.log(seen.size, 'reports'); await br.close();
+})().catch(e => { console.log('[stop]', e.message.slice(0, 600)); process.exit(1); });

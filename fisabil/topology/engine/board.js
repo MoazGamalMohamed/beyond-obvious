@@ -22,16 +22,16 @@ export const during = (a, b) => T >= at(a) && T < at(b, 'e');
 // ---------- writing ----------
 const P2 = [], LEN = []; const pth = i => { if (!P2[i]) { let s = D.P[i]; if (s[0] === 'A') s = s.slice(1); P2[i] = new Path2D(s); const e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('d', s); LEN[i] = e.getTotalLength(); } return P2[i]; };
 const flip = i => D.P[i][0] === 'A';                                 // font outlines have y upwards
-export const spy = { on: 0, L: [] };                                 // layout.js: the box of everything that is written, in picture coordinates
+export const spy = { on: 0, L: [], mute: 0 };                        // layout.js: the box of everything that is written, in picture coordinates; mute = draw without writing (over.js)
 const watch = (it, x, y, z, o) => { let b = [1e9, 1e9, -1e9, -1e9]; const m = g.getTransform(), S = m.a && g.canvas.width / W; for (const q of it.g) { const r = D.B[q[0]], s = q[4] * z, f = flip(q[0]) ? -1 : 1, X = x + q[1] * z, Y = y + q[2] * z; for (const [u, v] of [[r[0], r[1]], [r[2], r[1]], [r[0], r[3]], [r[2], r[3]]]) { const a = X + u * s, c = Y + f * v * s, A = (m.a * a + m.c * c + m.e) / S, C = (m.b * a + m.d * c + m.f) / S; b = [Math.min(b[0], A), Math.min(b[1], C), Math.max(b[2], A), Math.max(b[3], C)]; } } spy.L.push([it, b, g.globalAlpha * (o.a ?? 1), o.p ?? 1]); };
-export function ink(it, x, y, z, o = {}) { if (spy.on && (o.p ?? 1) > 0 && it.g.length) watch(it, x, y, z, o);                            // it = item, x y = start of the baseline, z = size of one em in px
+export function ink(it, x, y, z, o = {}) { if (spy.mute) return; if (spy.on && (o.p ?? 1) > 0 && it.g.length) watch(it, x, y, z, o);                            // it = item, x y = start of the baseline, z = size of one em in px
   const p = o.p ?? 1; if (p <= 0) return; const G = it.g, n = G.length, lag = Math.max(2.5, n * .18), old = g.globalAlpha, a0 = old * cl(o.a ?? 1); if (a0 <= 0) return;
   for (let i = 0; i < n + it.r.length; i++) {
     const R = i >= n ? it.r[i - n] : null; let u; if (p >= 1) u = 1; else { const k = R ? firstRight(it, R) : i; u = cl((p * (n + lag) - k) / lag); } if (u <= 0) continue;
     if (R) { g.globalAlpha = a0; g.fillStyle = R[4] || o.c || K.w; g.fillRect(x + R[0] * z, y + R[1] * z, R[2] * z * io(u), Math.max(1.6, R[3] * z)); continue; }
     const q = G[i], c = (!o.mono && q[3]) || o.c || K.w, s = q[4] * z; g.save(); g.translate(x + q[1] * z, y + q[2] * z); g.scale(s, flip(q[0]) ? -s : s); const P = pth(q[0]);
     if (u < 1) { const L = LEN[q[0]]; g.globalAlpha = a0; g.strokeStyle = c; g.lineWidth = 1.7 / s; g.lineJoin = 'round'; const m = cl(u / .72); g.setLineDash([L * m, L]); g.stroke(P); g.setLineDash([]); g.globalAlpha = a0 * ss(.45, 1, u); } else g.globalAlpha = a0;
-    g.fillStyle = c; g.fill(P); if (o.b) { g.strokeStyle = c; g.lineWidth = o.b / s; g.stroke(P); } g.restore();
+    g.fillStyle = c; g.fill(P); if (o.b) { g.strokeStyle = c; g.lineWidth = o.b / s; g.lineJoin = 'round'; g.stroke(P); } g.restore();
   } g.globalAlpha = old;
 }
 const firstRight = (it, R) => { let k = 0; it.g.forEach((q, i) => { if (q[1] < R[0] + .02) k = i; }); return k; };
@@ -44,6 +44,8 @@ export const span = (m, x, y, z, i, j = i) => { const G = get(m.k, m.s).g; if (i
 export const wd = (m, z) => get(m.k, m.s).w * z;
 // put(m, x, y, size, {p: progress, al: 'l'|'c'|'r', c: colour, a: alpha}); Arabic starts at the right by default
 export function put(m, x, y, z, o = {}) { const it = get(m.k, m.s), al = o.al ?? (m.k === 'A' ? 'r' : 'l'), w = it.w * z; const X = al === 'l' ? x : al === 'c' ? x - w / 2 : x - w; ink(it, X, y, z, o); return [X, X + w]; }
+// a label that may lie on lines: a dark rim is drawn first, so the lines stop before the letters
+export function lab(m, x, y, z, o = {}) { put(m, x, y, z, { ...o, c: '#111e25', mono: 1, b: o.rim ?? 16 }); return put(m, x, y, z, o); }
 // a number that changes: digits taken from the formula font
 const DG = {}; export const digits = { '0': 0 };
 export function num(s, x, y, z, o = {}) { s = String(s).replace(/-/g, '−'); let w = 0; const it = [...s].map(ch => { const m = ch === '−' ? NUMS.minus : NUMS[ch]; const i = get('M', m.s); return i; }); const gap = .02; it.forEach(i => { w += i.w + gap; }); let X = (o.al ?? 'l') === 'l' ? x : o.al === 'c' ? x - w * z / 2 : x - w * z; it.forEach(i => { ink(i, X, y, z, o); X += (i.w + gap) * z; }); return w * z; }
