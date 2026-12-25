@@ -12,7 +12,7 @@ def lufs(p,f):
     r=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',p,'-af',f+',ebur128=framelog=verbose','-f','null','-'],capture_output=True,text=True).stderr;return float(re.findall(r'I:\s+(-[\d.]+)',r)[-1])
 out=[]
 for i,k in PICK.items():
-    x,s=sf.read(fFF+'/raw/{i:03d}_{k}.wav',dtype='float32');n=int(.01*s);e=np.sqrt(np.convolve(x**2,np.ones(n)/n,'same'));on=np.where(e>max(.012,e.max()*.028))[0];a=max(0,on[0]-int(.03*s));b=min(len(x),on[-1]+int(.09*s));x=x[a:b]
+    x,s=sf.read(FF+f'/raw/{i:03d}_{k}.wav',dtype='float32');n=int(.01*s);e=np.sqrt(np.convolve(x**2,np.ones(n)/n,'same'));on=np.where(e>max(.012,e.max()*.028))[0];a=max(0,on[0]-int(.03*s));b=min(len(x),on[-1]+int(.09*s));x=x[a:b]
     # shorten pauses longer than .42 s
     e=e[a:b];q=e<.008;out_x=[];st=0;j=0
     while j<len(x):
@@ -22,7 +22,7 @@ for i,k in PICK.items():
             if m-j>.42*s: c=(j+m)//2;h=int(.21*s);out_x.append(x[st:j+h]);st=m-h
             j=m
         else: j+=1
-    out_x.append(x[st:]);x=np.concatenate(out_x);f=int(.012*s);x[:f]*=np.linspace(0,1,f);g=int(.05*s);x[-g:]*=np.linspace(1,0,g);x=np.pad(x,(int(.02*s),int(.06*s)));t=fFF+'/ln/_t{os.getpid()}.wav';sf.write(t,x,s);I=lufs(t,F);o=fFF+'/ln/{i:02d}.wav'
+    out_x.append(x[st:]);x=np.concatenate(out_x);f=int(.012*s);x[:f]*=np.linspace(0,1,f);g=int(.05*s);x[-g:]*=np.linspace(1,0,g);x=np.pad(x,(int(.02*s),int(.06*s)));t=FF+f'/ln/_t{os.getpid()}.wav';sf.write(t,x,s);I=lufs(t,F);o=FF+f'/ln/{i:02d}.wav'
     subprocess.run(['ffmpeg','-v','error','-y','-i',t,'-af',f'{F},volume={-15.5-I-(0 if J[i][1]=="N" else 1)}dB,alimiter=limit=0.84:level=false:attack=3:release=60','-ar','48000','-ac','1',o],check=True)
     y,_=sf.read(o,dtype='float32');d=len(y)/48000;z=librosa.resample(y,orig_sr=48000,target_sr=16000)
     with torch.no_grad(): lp=M(**P(z,sampling_rate=16000,return_tensors='pt')).logits.log_softmax(-1)
