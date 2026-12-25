@@ -1,0 +1,27 @@
+# Lecture 5: «من الذرّة إلى البلّورة» (from the atom to the crystal)
+
+Question: where do bands come from, and when are two insulators the same?
+
+Chain of the lecture (head of every page): صفّ من النوّاسات ← زاوية الخطوة ← الزخم حلقة ← ممتلئ أو ناقص ← متى يتساوى عازلان؟
+
+Puzzle: Paris 1996. Caesium atoms in an egg box made of light, a constant push of 0.85 m/s^2. They do not run away: they speed up, stop, turn back and start again every 8.2 ms (measured and computed periods agree to better than 1 percent; mean position swings by 2.3 micrometres, 5.5 sites). Nothing pushes them back.
+Second paradox, in the words of Bloch (Memories of electrons in crystals, 1980): "a metal wire with all its densely packed ions is far from being a hollow tube"; he remembered a row of equal coupled pendula where the motion "was seen to migrate along the rod from pendulum to pendulum"; "By straight Fourier analysis I found to my delight that the solutions of the Schroedinger equation differed from the de Broglie wave of a free particle only by a modulation with the period of the potential."
+
+Steps
+1. One atom, two, a row. Two pendula: one frequency becomes two. Two atoms = the table of Lecture 4 with the bridge -t: E_0 -+ t, the electron walks to the neighbour and back (precession). N atoms: N levels, never outside a strip of width 4t, because every atom has only two neighbours (proof with the largest amplitude). Simulation: wells on a line, Schroedinger equation, no bridge put in.
+2. The angle per step. Bend the row to a ring; the shift by one atom changes nothing; so a state of one energy comes back up to a common phase (Lecture 4: not visible). Every hand is ahead of its neighbour by the same angle ka. N atoms: N allowed angles. E(k) = E_0 - 2 t cos ka in one line. The electron is equally at home on every atom: the paradox is gone (Bloch's theorem).
+3. Momentum is a ring. An angle is only defined up to a full turn: the wheel in a film that seems to turn backwards. The push: atom n has the energy -F a n, so its hand turns faster than its neighbour's by Fa/hbar: the angle per step grows at a constant rate, runs round the ring and comes back: T_B = h/(Fa). Puzzle solved. Speed v = (1/hbar) dE/dk from E(k) - F x = const. Two directions: two angles, a torus (the snake game).
+4. Full or not. Two electrons per place (Pauli). A push moves the whole crowd round the ring. Ring half full: more go one way than the other. Ring full: everybody takes the next seat, nothing has changed. Second level of the atom: second band; gap; diamond 5.5 eV against 0.026 eV of heat: exp(-106). Bloch himself had missed it, Wilson 1931 saw it. How one sees a band: light throws electrons out (ARPES), the twisting microscope of 2023.
+5. When are two insulators the same? Colour, hardness, size of the gap do not matter: the same if one can be changed into the other without closing the gap. Map of islands, water = metal. For two bands the energy is an arrow d(k) (Lecture 4) on a closed torus: covering number Q (Lecture 3). Different Q: every road crosses water, because two momenta and the road itself are three knobs. Island of the atoms: pull the atoms apart, bridges vanish, d does not depend on k, Q = 0. Topological insulator: cannot be pulled apart into atoms without closing the gap. Definition 1 of Bradlyn et al. 2017, word for word. Catalogue of 2022: 96,196 entries, 52.65 percent topological at the Fermi level, 87.99 percent with at least one topological band.
+
+Debts: paid: nothing new is owed from Lecture 4 about knobs; "the full ring is silent" holds only along the push (sideways: Lecture 13). The two ends of the row were joined; the ends will speak in Lecture 9. The angle per step makes a full round: what does the state remember? Lecture 6. Symmetries in the definition: Lectures 19 to 21 and 28.
+Notation: a = distance of neighbours again (Lecture 2), t = bridge (hopping), time = tau, k with ka the angle per step (hbar k = crystal momentum), E_0 level of one atom, F push, T_B period, v speed, Q coverings, d arrow of the energy, N atoms.
+
+Simulations (none knows the formulas)
+- wells.py: N wells on a line and on a ring, finite differences; levels against distance; E_0 and t measured with two wells only, then the prediction for N wells; angle between neighbours of every state; momentum picture (what ARPES sees).
+- pendulum.py: row of coupled pendula, Newton's equation; the walk of the motion; two frequencies, N frequencies.
+- push.py: the Paris experiment: Schroedinger equation of a caesium atom in the light lattice with the push; mean speed, momentum peaks; period against h/(Fa), speed against the slope of the exact band.
+- fill.py: many electrons on the ring of wells, pushed: current against the filling.
+- roads.py: two orbitals per site on a square lattice, 1000 random roads between insulators and the search for the best road: open when Q agrees, always closed when it does not.
+
+Papers: Bloch, Z. Phys. 52, 555 (1929); Bloch, Proc. R. Soc. Lond. A 371, 24 (1980), doi 10.1098/rspa.1980.0052; Ben Dahan, Peik, Reichel, Castin, Salomon, PRL 76, 4508 (1996); Raizen, Salomon, Niu, Physics Today 50(7), 30 (1997); Wilson, Proc. R. Soc. Lond. A 133, 458 (1931); Sobota, He, Shen, RMP 93, 025006 (2021); Inbar et al., Nature 614, 682 (2023), arXiv 2208.05492; Bradlyn et al., Nature 547, 298 (2017), arXiv 1703.02050; Vergniory et al., Science 376, eabg9094 (2022), arXiv 2105.09954.
