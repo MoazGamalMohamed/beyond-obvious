@@ -38,6 +38,7 @@ export function tools(k) {
   // an orbit seen from the side and a little above
   const orbit = k.orbit = (g, cx, cy, a, b, col, w = 10, o = {}) => { g.save(); g.translate(cx, cy); g.rotate(o.rot || 0); if (o.dash) { g.setLineDash(o.dash); g.lineDashOffset = o.off || 0; } g.globalAlpha *= o.a ?? 1; g.lineWidth = w; g.strokeStyle = col; g.beginPath(); g.ellipse(0, 0, a, b, 0, o.from ?? 0, o.to ?? 6.2832); g.stroke(); g.restore(); };
   const onOrb = k.onOrb = (cx, cy, a, b, e, rot = 0) => { const X = Math.cos(e) * a, Y0 = Math.sin(e) * b; return [cx + X * Math.cos(rot) - Y0 * Math.sin(rot), cy + X * Math.sin(rot) + Y0 * Math.cos(rot)]; };
-  const zz = k.zz = (g, x, y, t) => { for (let i = 0; i < 3; i++) { const q = (t * .5 + i / 3) % 1; g.save(); g.globalAlpha = Math.sin(q * 3.14); g.translate(x + 90 * q + 14 * Math.sin(t * 3 + i), y - 220 * q); g.scale(.6 + q, .6 + q); line(g, [[-24, -26], [24, -26], [-24, 26], [24, 26]], INK, 22); line(g, [[-24, -26], [24, -26], [-24, 26], [24, 26]], '#fff3d4', 10); g.restore(); } };
+  // a sleeper gets small bubbles, no Latin letters (moaz: "arabic only")
+  const zz = k.zz = (g, x, y, t) => { for (let i = 0; i < 3; i++) { const q = (t * .4 + i / 3) % 1; circ(g, x + 40 * Math.sin(q * 5 + i), y + 90 - 170 * q, Math.max(.1, (12 + 16 * q) * Math.sin(q * Math.PI)), '#dff6ee', 8); } };
   const dash = k.dash = (g, x, y, r, t, n = 7) => { for (let i = 0; i < n; i++) { const v = (t * 2 + i / n) % 1, a = i / n * 6.283; line(g, [[x + Math.cos(a) * r * (1.1 + .5 * v), y + Math.sin(a) * r * (1.1 + .5 * v)], [x + Math.cos(a) * r * (1.25 + .5 * v), y + Math.sin(a) * r * (1.25 + .5 * v)]], '#fff', 12, { a: 1 - v }); } };
 }

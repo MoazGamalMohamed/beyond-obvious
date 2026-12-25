@@ -1,8 +1,8 @@
 // Case 24, scenes 1-4: a man on the ceiling of a dark room; the boy who does not believe easily; the first suspect, the ray that leaves the eye; the light that hurts.
-import * as E from './engine.js'; import { lerp, clamp } from './cast.js';
+import { guard } from './guard.js'; import * as E from './engine.js'; import { lerp, clamp } from './cast.js';
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export const SKY = ['#4aa8b0', '#fbe8b8'], TEAL = ['#2f8a8a', '#0e3e46'], RUST = ['#c8602e', '#54200f'], NIGHT = ['#12303f', '#071620'], AMB = ['#f6b850', '#cc5a22'], DUSK = ['#f2a850', '#7a3418'], OLIVE = ['#c0ba5c', '#566c34'], CREAM = ['#fff2d0', '#ecc484'], SLATE = ['#5c8a94', '#1c3a48'], ROOM = ['#1c3e46', '#0a181e'], BRICK = ['#d8743c', '#6a2614'];
-export function build(k) {
+export function build(k) { guard(k);
   const { st, lab, Y, Hy, T, L, A, B, wA, wB, V3, env, shot3, shake, rays, flash, add, P2, INK, poly, line, lin, rad, act, L3, hold, circ, rr, fillBg, starsN, cloud, sparks, stickers, inB, inH, cw, cut, poof, confetti, vig, spot, qm, zz, mouth, eye2, el, limb, star8, at, path13: path, tayf, glow19: glow, str24, pic24, tree24, hand24, arm24, big24, card24, face24, eyes24, cut24, ha24, hole24, lent24, page24, earth21 } = k;
   const pt = HAND.open, op = HAND.open, fi = HAND.soft, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const sh = k.sh = (i, fn, o = {}) => add(A(i) - .1, (o.e ?? A(i + 1)) - .1, (t, f, u) => fn(t, f, u, (o.e ?? A(i + 1)) - A(i)), { foot: 1, ...o });

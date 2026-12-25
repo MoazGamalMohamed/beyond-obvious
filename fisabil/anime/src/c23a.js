@@ -1,8 +1,8 @@
 // Case 23, scenes 1-3: a letter where no letter can arrive; the girl and the floor that moved; the machine that writes when the ground shakes.
-import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; import { quake } from './lab23.js';
+import { guard } from './guard.js'; import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; import { quake } from './lab23.js';
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export const SKY = ['#4aa8b0', '#fbe8b8'], TEAL = ['#2f8a8a', '#0e3e46'], RUST = ['#c8602e', '#54200f'], NIGHT = ['#12303f', '#071620'], AMB = ['#f6b850', '#cc5a22'], DUSK = ['#f2a850', '#7a3418'], OLIVE = ['#c0ba5c', '#566c34'], CREAM = ['#fff2d0', '#ecc484'], SLATE = ['#5c8a94', '#1c3a48'], EARTHY = ['#a8602f', '#4a2212'];
-export function build(k) {
+export function build(k) { guard(k);
   const { st, lab, Y, In, T, L, A, B, wA, wB, V3, env, shot3, shake, rays, flash, add, P2, INK, poly, line, lin, rad, act, L3, hold, circ, rr, fillBg, starsN, cloud, sparks, stickers, inB, inH, cw, cut, poof, confetti, vig, spot, qm, lens2, zz, mouth, eye2, el, limb, cake, star8, at, path13: path, tayf, glow19: glow, earth21, fast23, slow23, nuc23, slice23, sei23, strip23, let23, card23, inge23, bike23, street23, shield23, gard23, oat22, fe22, curt22 } = k;
   const pt = HAND.open, op = HAND.open, fi = HAND.soft, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const sh = k.sh = (i, fn, o = {}) => add(A(i) - .1, (o.e ?? A(i + 1)) - .1, (t, f, u) => fn(t, f, u, (o.e ?? A(i + 1)) - A(i)), { foot: 1, ...o });
