@@ -488,9 +488,9 @@ def s_you(S, T):
         W = T.we(7) - T.w(7) + .3
         k = ease(seg(lt, .2, 1.0))
         q = ease(seg(lt, W - 1.2, W - .3))                               # he offers the quill, feather first
-        p = Vector((.30, -.42, 1.12)).lerp(Vector((.12, -.80, 1.18)), q)
+        p = Vector((.30, -.42, 1.12)).lerp(Vector((.16, -.62, 1.22)), q)
         hands(z, HANG, ((p.x, p.y, p.z, .5, .7), (-.26, -.42, .98, .2, .5)), k)
-        QL.location, QL.rotation_euler = p + Vector((.0, -.10, -.04)), (lerp(.2, .9, q), .15, 0)
+        QL.location, QL.rotation_euler = p + Vector((.0, .30, -.04)), (lerp(.2, .9, q), .15, 0)
         QL.scale = (k * 1.05 + 1e-3,) * 3
         K.face(z, brows=.35, lids=0, jaw=T.amp(t, "Z"), yaw=0, pitch=lerp(.05, .0, u), blink=lt - 1.)
         sc.rotation_euler = (.03, .06 * math.sin(lt * 2), 0)

@@ -1,8 +1,8 @@
-# redraw.py PREFIX LETTER FILM(F4) CAP [skip=scene.shot,...] : one run that draws again only the shots named in grips.json
+# redraw.py PREFIX LETTER FILM(F4) CAP [skip=scene.shot,...]; EXTRA="scene.shot ..." adds shots without a grip : one run that draws again only the shots named in grips.json
 import json,re,sys,math,glob,os
 pre,let,film,cap=sys.argv[1:5]; skip=set(sys.argv[5].split(',')) if len(sys.argv)>5 else set()
 R='/home/user/beyond-obvious/fisabil/film3d/'; G=json.load(open('/home/user/film3d/grips.json')); base={j['code']:j for j in json.load(open(R+f'jobs/{film}/render_list.json'))}; J=[]; out=[]
-for k in sorted(G):
+for k in sorted(set(G)|set(os.environ.get('EXTRA','').split())):
     sc,sh=k.split('.'); m=re.match(r'f%s(\d\d)_'%pre,sc)
     if not m or k in skip: continue
     code=let+m[1]; L=json.load(open(f'/tmp/film/{code}/final/timeline.json'))

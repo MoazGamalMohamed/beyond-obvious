@@ -116,13 +116,12 @@ def palm(loc, s=1., par=None, lean=.25, seed=0):
 
 
 def hat(par=None, s=1., loc=(0, 0, 0)):
-    """The straw cone of a rice farmer."""
+    """A round straw sun hat: a dome with a wide flat brim."""
     E = K.empty("hat", loc, par)
     E.scale = (s,) * 3
     st = K.pbr("strw", (.80, .56, .22), .85, bump=.8, bscale=30, col2=(.62, .38, .12), cscale=6)
-    V.lathe("h0", [(0, .26), (.05, .235), (.20, .13), (.36, .02), (.385, 0), (.36, .005), (.19, .11), (0, .20)], st, E, n=48)
-    for z, r in ((.17, .145), (.09, .265)):
-        K.prim("torus", "h1", K.pbr("strd", (.45, .24, .08), .85), E, loc=(0, 0, z), major_radius=r, minor_radius=.007, major_segments=60)
+    V.lathe("h0", [(0, .215), (.07, .210), (.135, .185), (.180, .130), (.195, .060), (.205, .030), (.26, .015), (.36, .022), (.385, .012), (.36, .006), (.21, .004), (.185, .060), (.165, .125), (.12, .172), (0, .200)], st, E, n=60)
+    K.prim("cylinder", "h1", K.pbr("strd", (.45, .10, .04), .85), E, loc=(0, 0, .050), radius=.203, depth=.040, vertices=60, bevel=.008)
     return E
 
 

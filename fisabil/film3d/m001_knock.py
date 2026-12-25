@@ -80,6 +80,7 @@ def live(f):
 
         def anim(t, lt, u):
             NOW[0], AMP[0] = t, lambda q: T.amp(q, "Z")
+            GR.reset()
             d = a(t, lt, u)
             GR.run(f.__module__ if f.__module__ != "sc" else os.path.basename(f.__code__.co_filename)[:-3], f.__name__, lt)
             return d

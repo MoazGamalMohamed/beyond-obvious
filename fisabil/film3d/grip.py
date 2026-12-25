@@ -9,6 +9,7 @@ A scene (or grips.json, "scene_file.shot") names its grips, each a dict:
 import json
 import math
 import os
+import sys
 
 try:
     import bpy
@@ -153,6 +154,7 @@ def do_b(g, o, k, key):
     if (key, "b") not in MEM:
         pt = lambda c: [tuple(q.co) for q in c.data.splines[0].bezier_points]
         MEM[(key, "b")] = (H.matrix_basis.copy(), pt(hose), [pt(c) for c in claws])
+        MEM.setdefault("hands", []).append((H, H.matrix_basis.copy()))
     H0, h0, c0 = MEM[(key, "b")]
     a = (P - MA.translation).normalized()                      # the way the arm comes
     if how == "rod":
@@ -210,6 +212,18 @@ def shift(o, off, key):
     bpy.context.view_layer.update()
 
 
+def worn(rig):
+    """What Ziad wears but the rig does not carry: the scarf at his feet's origin, the hat of the scene."""
+    if (rig.name, "worn") not in MEM:
+        L = [o for o in bpy.data.objects if o.name.startswith("zsc") and not o.parent and (o.location - rig.location).length < .05]
+        for m in list(sys.modules.values()):
+            h = getattr(m, "HATS", None)
+            if isinstance(h, dict) and rig.name in h and isinstance(h[rig.name], tuple) and h[rig.name][0] not in L:
+                L.append(h[rig.name][0])
+        MEM[(rig.name, "worn")] = L
+    return MEM[(rig.name, "worn")]
+
+
 def root_of(o):
     while o.parent:
         o = o.parent
@@ -218,6 +232,16 @@ def root_of(o):
 
 def rig_of(g):
     return sorted((q for q in bpy.data.objects if q.type == "ARMATURE" and q.name.startswith("RIG")), key=lambda q: q.name)[g.get("n", 0)]
+
+
+def reset():
+    """Before a picture is posed: the claws go home, for scenes that hang a thing on "wherever the claw is"."""
+    for H, M in MEM.get("hands", ()):
+        try:
+            H.matrix_basis = M.copy()
+        except ReferenceError:                                 # the shot before this one: its robot is gone
+            MEM.clear()
+            return
 
 
 def run(scene, shot, lt):
@@ -237,7 +261,9 @@ def run(scene, shot, lt):
             o.rotation_euler = [a if r is None else r for a, r in zip(o.rotation_euler, g["rot"])]
             bpy.context.view_layer.update()
         if g.get("body"):                                      # the character steps closer to it
-            shift(rig_of(g) if g["who"] == "Z" else root_of(b_parts(g)[1]), g["body"], (i, "body"))
+            who = rig_of(g) if g["who"] == "Z" else root_of(b_parts(g)[1])
+            for q in [who] + (worn(who) if g["who"] == "Z" else []):
+                shift(q, g["body"], (i, "body", q.name))
         e, k = g.get("ease", .35), 1.
         if "t0" in g:
             k = K.ease(K.seg(lt, g["t0"] - e, g["t0"]))
