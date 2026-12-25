@@ -16,6 +16,7 @@ try:
     import rogue as U
     import strata as S0
     import taiga as A
+    import taxi as T0
     import villa as V
     from milpa import glow
     from milky import BRAS, IVOR, OLIV, STEEL
@@ -410,21 +411,32 @@ class Whale:
         x = -1.35 + 2.7 * a
         z = -.62 + r * np.sin(w) * np.where(np.sin(w) < 0, .86, 1) + .30 * a ** 3
         K.mesh("whl", np.stack([x, .92 * r * np.cos(w), z], -1).reshape(-1, 3), OK.grid(n, m), K.pbr("a_whl", (.050, .135, .125), .45, coat=.3, bump=.3, bscale=6), E)
-        for k in range(7):
-            g = .16 * (k - 3)
-            K.tube("whl", [(-1.22 + .11 * i, .55 * math.sin(g) - .02, -1.10 - .015 * math.sin(PI * i / 8)) for i in range(9)], .018, IVOR(), E, [.3] + [1] * 7 + [.3])
+        a, w = np.meshgrid(np.linspace(.004, .80, 30), np.linspace(PI + .42, 2 * PI - .42, 18))      # the pale belly
+        r = 1.012 * (.62 * np.sin(PI * a ** .62) ** .62 * (1 - .72 * a ** 2.2) + .012)
+        K.mesh("whl", np.stack([-1.35 + 2.7 * a, .92 * r * np.cos(w), -.62 + .86 * r * np.sin(w) + .30 * a ** 3], -1).reshape(-1, 3), OK.grid(30, 18), IVOR(), E)
+
+        def side(x, z, o=.012):
+            """The y of the skin (near side) at (x, z)."""
+            a = (x + 1.35) / 2.7
+            r = .62 * math.sin(PI * a ** .62) ** .62 * (1 - .72 * a ** 2.2) + .012
+            h = (z + .62 - .30 * a ** 3) / (r * (.86 if z < -.62 else 1))
+            return -.92 * r * math.sqrt(max(0, 1 - h * h)) - o
+        for k in range(5):
+            g = PI + .62 + .13 * k
+            K.tube("whl", [(x, side(x, -.62 + .86 * .58 * math.sin(g) * (.80 + .20 * math.sin(PI * i / 8)), .006), -.62 + .86 * .58 * math.sin(g) * (.80 + .20 * math.sin(PI * i / 8))) for i, x in enumerate(np.linspace(-1.02, -.05, 9))], .009, K.pbr("a_whl", (.050, .135, .125), .45, coat=.3, bump=.3, bscale=6), E, [.3] + [1] * 7 + [.3])
         self.T = T = K.empty("whl", (1.30, 0, -.33), E)
         for q in (-1, 1):
             a, f = np.meshgrid(np.linspace(0, 1, 9), np.linspace(-1, 1, 7))
             K.mesh("whl", np.stack([.05 + .42 * a + .16 * f * np.sin(PI * np.clip(a * .9 + .1, 0, 1)), q * .52 * a ** .8, .16 * a], -1).reshape(-1, 3), OK.grid(9, 7), K.pbr("a_whl", (.050, .135, .125), .45, coat=.3, bump=.3, bscale=6), T).modifiers.new("s", "SOLIDIFY").thickness = .05
         self.e = []
         for q in (-1, 1):
-            e = K.empty("whl", (-.92, q * .46, -.52), E)
+            e = K.empty("whl", (-.92, -q * side(-.92, -.50, -.035), -.50), E)
+            e.scale = (1.3,) * 3
             ball(IVOR(), e, (0, 0, 0), (.095, .05, .095))
             p = ball(INK(), e, (0, q * .040, 0), (.045, .022, .050))
             l_ = ball(K.pbr("a_whl", (.050, .135, .125), .45, coat=.3, bump=.3, bscale=6), e, (0, 0, .10), (.115, .066, .075))
             self.e.append((p, l_, q))
-        K.tube("whl", [(-1.33, -.12, -.72), (-1.16, -.36, -.76), (-.92, -.50, -.74), (-.72, -.555, -.66)], .014, INK(), E, [.6, 1, 1, .4])
+        K.tube("whl", [(x, side(x, z), z) for x, z in ((-1.29, -.72), (-1.22, -.755), (-1.12, -.775), (-1.0, -.78), (-.88, -.765), (-.78, -.73), (-.70, -.68))], .016, INK(), E, [.6, 1, 1, 1, 1, .8, .4])
 
     def put(self, t, loc=(0, 0, 0), rot=0., s=1., tail=.3, blink=0., look=(0, 0), sad=0.):
         self.E.location, self.E.rotation_euler, self.E.scale = loc, (0, .03 * math.sin(1.2 * t), rot), (s,) * 3
@@ -489,3 +501,17 @@ def mapsky(y=23., seed=1, n=5, sun=True, z0=.6, warm=False):
             C.location.x = (x + v * t + 15) % 30 - 15
     put(0)
     return put
+
+
+def town(par=None, loc=(0, 0, 0), s=1., n=7, seed=1):
+    """A tiny town of paper houses on a round plate. Returns (E, houses)."""
+    E = K.empty("twn", loc, par)
+    E.scale = (s,) * 3
+    r = random.Random(seed)
+    HS = []
+    for i in range(n):
+        a = 2 * PI * i / n
+        q = .0 if i == 0 else r.uniform(.32, .55)
+        h, _ = T0.house((q * math.cos(a), q * math.sin(a), 0), r.uniform(.26, .36), i % 3, r.uniform(-.4, .4), 1., E)
+        HS.append((h, i))
+    return E, HS

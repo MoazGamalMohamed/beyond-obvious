@@ -209,8 +209,8 @@ def s_city(S, T):
     a, rr = M0.coast(0, 60)
     f = np.linspace(0, 1, 10)
     R_ = np.outer(1 - f ** 1.6, rr) / .46
-    I_ = K.mesh("isl", np.stack([2.32 * R_ * np.cos(a), .62 * R_ * np.sin(a), np.repeat(.34 * np.sin(PI / 2 * f)[:, None], 60, 1) - .06], -1).reshape(-1, 3), [(j * 60 + i, j * 60 + (i + 1) % 60, (j + 1) * 60 + (i + 1) % 60, (j + 1) * 60 + i) for j in range(9) for i in range(60)], SND(), None)
-    PM = [palm(I_, (q, .0, .16), .62, .2 * (-1) ** i, i) for i, q in enumerate((-1.5, -.2, .4, 1.6))]
+    I_ = K.mesh("isl", np.stack([2.32 * R_ * np.cos(a), .62 * R_ * np.sin(a), np.repeat(1.0 * np.sin(PI / 2 * f)[:, None], 60, 1) - .06], -1).reshape(-1, 3), [(j * 60 + i, j * 60 + (i + 1) % 60, (j + 1) * 60 + (i + 1) % 60, (j + 1) * 60 + i) for j in range(9) for i in range(60)], SND(), None)
+    PM = [palm(I_, (q, .0, .62), .62, .2 * (-1) ** i, i) for i, q in enumerate((-1.5, -.2, .4, 1.6))]
     B_ = Y0.Boat(False, False)
     z = ziad((0, 0, 0))
     keylight(1.15, (0, 2.8, 1.5))
@@ -224,12 +224,12 @@ def s_city(S, T):
             E.rotation_euler = (-(1 - q) * PI / 2, 0, 0)
             E.scale = (1, 1, max(.01, q))
         g = ease(seg(u, .36, .72))
-        I_.location, I_.scale = (lerp(1.2, 2.15, g), 6.9, .04 + .02 * math.sin(1.5 * t + 1)), (max(.02, g), max(.02, .5 + .5 * g) * (g > .01), max(.02, g))
+        I_.location, I_.scale = (lerp(1.4, 2.6, g), 6.9, .04 + .02 * math.sin(1.5 * t + 1)), (max(.02, g), max(.02, .5 + .5 * g) * (g > .01), max(.02, g))
         for i, o in enumerate(PM):
             o.scale = (.62 / max(.05, g) * g * ease(seg(u, .60 + .04 * i, .72 + .04 * i)) + .001,) * 3
         h = float(Se.h(0, 4.7, t))
-        B_.put(t, (.1, 4.7, h + .02), .06, 1, 0, .04)
-        z.location = (0, 4.65, h + .13)
+        B_.put(t, (-.35, 4.7, h + .02), .06, 1, 0, .04)
+        z.location = (-.40, 4.65, h + .13)
         zi(T, t, z, (lerp(.34, .60, g), -.30, 1.10 + .10 * g, .1, .3), (-.52, -.30, 1.22, -.1, .3), 1, yaw=lerp(-.5, .55, ease(seg(u, .30, .5))), pitch=.02, lean=.02, brows=.9, blink=lt - 1.6)
         dolly(u, (-.75, -.2, 1.7), (.75, -.6, 1.9), (-.6, 6.2, 1.05), (.7, 6.2, .95), lerp(22, 21, u), (.04, -.04))
         return {}
@@ -276,11 +276,11 @@ def s_years(S, T):
     """A very long chart unrolls through a tunnel of time: along it the tomato island drives on as if on rails, past a sailing ship, a steam engine, an aeroplane, a rocket, all of paper; it gets a birthday candle with each of them."""
     P.air("map50", 1.2)
     SK = mapsky(24., 17)
-    hb(CHRT(), None, (6, 5.9, -.03), (18, 1.1, .02), bevel=0)
-    for q in (-1, 1):
+    hb(CHRT(), None, (6, 4.9, -.03), (18, 2.1, .02), bevel=0)
+    for q in (-2.75, 1):
         hb(PAP(), None, (6, 5.9 + q * 1.15, -.02), (18, .10, .03), bevel=.01)
     for i in range(26):
-        for q in (-.7, 0, .7):
+        for q in (-2.4, -1.6, -.7, 0, .7):
             x = -10 + 1.25 * i + .4 * q
             K.tube("wav", [(x - .12, 5.9 + q, 0), (x - .06, 5.94 + q, 0), (x, 5.9 + q, 0), (x + .06, 5.94 + q, 0), (x + .12, 5.9 + q, 0)], .008, IVOR(), None)
     I_ = isle(None, (0, 5.9, .06), .85, 1)
@@ -389,13 +389,13 @@ def s_refund(S, T):
 def s_thread(S, T):
     """Ziad pulls at a red thread that hangs out of the island on a chart: the thread runs through chart after chart, back and back in time, each one browner than the one before; all of them flap as the thread goes taut."""
     P.air("room50", 1.3)
-    hb(O.WOOD(0), None, (0, 9, -.06), (7, 10, .05), bevel=0)
+    hb(O.WOOD(0), None, (0, 9, -.06), (20, 10, .05), bevel=0)
     CS = [Chart(1.7, 1.2, 0, i + 20) for i in range(8)]
     PS = [Vector((1.05 + .55 * i * (.9 if i % 2 else .45) * (1 if i % 2 else -1) * .8, 5.6 + 1.35 * i, 1.55 + .22 * i)) for i in range(8)]
     TH = K.tube("thr", [(0, 0, k * .1) for k in range(60)], .016, glow("a_thr", (.92, .14, .035), .7), None)
     for i in range(8):
         ball(glow("a_lmp", (1, .74, .36), 1.5), None, ((-1) ** i * 2.9, 5.0 + 1.5 * i, 2.9), .12)
-    hb(K.pbr("a_hw", (.16, .085, .035), .85, bump=.3, bscale=5), None, (0, 17.8, 3), (8, .1, 3.2), bevel=0)
+    hb(K.pbr("a_hw", (.16, .085, .035), .85, bump=.3, bscale=5), None, (0, 17.8, 5), (20, .1, 6), bevel=0)
     z = ziad((0, 0, 0))
     b = owner()
     CH = Chair()
@@ -434,7 +434,7 @@ def s_walk(S, T):
     SK = mapsky(24., 23, warm=True)
     cyl(glow("a_bsn", (1, .56, .18), 1.05), None, (.6, 21, 3.4), 3.6, .1, (PI / 2, 0, 0), n=100)
     n = 80
-    X, Y = np.meshgrid(np.linspace(-9, 9, n), np.linspace(3, 17, 40))
+    X, Y = np.meshgrid(np.linspace(-9, 9, n), np.linspace(-1, 17, 40))
 
     def hh(x, y):
         return 1.15 * np.exp(-((x - .4) / 2.0) ** 2) * np.exp(-((y - 7) / 4.5) ** 2) + .10 * np.abs(((x + .4 * y) / 1.6) % 2 - 1) + .10 * np.abs(((x - .5 * y) / 2.1) % 2 - 1) - .05
@@ -454,7 +454,7 @@ def s_walk(S, T):
 
     def anim(t, lt, u):
         SK(t)
-        zx = lerp(-2.2, 1.55, ease(seg(u, 0, .9)))
+        zx = lerp(-2.2, 1.75, ease(seg(u, 0, .55)))
         z.location = (zx, 6.6, float(hh(zx, 6.6)))
         s = math.sin(7 * t)
         zi(T, t, z, (.30, -.10 - .18 * s, .86, .1, .1), (-.30, -.10 + .18 * s, .86, -.1, .1), 1, yaw=.35 - .9 * seg(u, .6, .75), pitch=-.02, lean=.04, brows=.7, blink=lt - 1.2)
