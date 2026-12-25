@@ -86,7 +86,7 @@ def magnet(par=None, s=1.):
 def trolley(par=None):
     """A ghost with a shopping trolley."""
     G = K.empty("gh", (0, 0, 0), par)
-    m, bk, st = K.pbr("shw", (.95, .90, .76), .7, bump=.15, bscale=8, sss=.2), K.pbr("5k", (.012, .012, .02), .3, coat=.6), K.pbr("5s", (.75, .78, .80), .15, 1.)
+    m, bk, st = K.pbr("shw", (.05, .42, .52), .7, bump=.15, bscale=8, sss=.2), K.pbr("5k", (.012, .012, .02), .3, coat=.6), K.pbr("5s", (.75, .78, .80), .15, 1.)
     n, prof = 72, [(.0, 1.05), (.12, 1.03), (.20, .95), (.24, .80), (.28, .50), (.34, .22), (.40, .06)]
     v = []
     for j, (r, z_) in enumerate(prof):
