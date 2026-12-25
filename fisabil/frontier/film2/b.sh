@@ -1,0 +1,1 @@
+cd /tmp/w/r4 && node -e "for(const n of (process.env.N||'test,main').split(','))require('esbuild').buildSync({entryPoints:['src/'+n+'.js'],bundle:true,outfile:'dist/'+n+'.js',format:'iife',logLevel:'error'})"
