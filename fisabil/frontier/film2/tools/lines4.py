@@ -3,7 +3,8 @@ import json,os,sys,re,subprocess,numpy as np,soundfile as sf,librosa,torch,torch
 sys.path.insert(0,'/tmp/w/src/fisabil/howpuzzle');import ear
 from transformers import Wav2Vec2ForCTC,Wav2Vec2Processor
 PICK={int(a.split("=")[0]):int(a.split("=")[1]) for a in open("/tmp/w/f3/picks.txt").read().split()}
-PICK.update({int(a.split('=')[0]):int(a.split('=')[1]) for a in sys.argv[1:]})
+OLD=[]
+if sys.argv[1:]: PICK={int(a.split('=')[0]):int(a.split('=')[1]) for a in sys.argv[1:]};OLD=[] if os.environ.get('OUTF') else [o for o in json.load(open('/tmp/w/f3/lines.json')) if o['i'] not in PICK]      # only these lines; the others stay as they are
 J={l[0]:l for l in json.load(open('/tmp/w/f3/full.json'))['lines']};P=Wav2Vec2Processor.from_pretrained(ear.REPO2);M=Wav2Vec2ForCTC.from_pretrained(ear.REPO2).eval();V=P.tokenizer.get_vocab();blank=V.get('[PAD]',V.get('<pad>'))
 F="highpass=f=70,equalizer=f=170:t=q:w=0.9:g=-3,equalizer=f=2200:t=q:w=0.8:g=1.5,acompressor=threshold=-22dB:ratio=2.2:attack=12:release=160:makeup=3"
 def lufs(p,f):
@@ -20,7 +21,7 @@ for i,k in PICK.items():
             if m-j>.42*s: c=(j+m)//2;h=int(.21*s);out_x.append(x[st:j+h]);st=m-h
             j=m
         else: j+=1
-    out_x.append(x[st:]);x=np.concatenate(out_x);f=int(.012*s);x[:f]*=np.linspace(0,1,f);g=int(.05*s);x[-g:]*=np.linspace(1,0,g);x=np.pad(x,(int(.02*s),int(.06*s)));t='/tmp/w/f3/ln/_t.wav';sf.write(t,x,s);I=lufs(t,F);o=f'/tmp/w/f3/ln/{i:02d}.wav'
+    out_x.append(x[st:]);x=np.concatenate(out_x);f=int(.012*s);x[:f]*=np.linspace(0,1,f);g=int(.05*s);x[-g:]*=np.linspace(1,0,g);x=np.pad(x,(int(.02*s),int(.06*s)));t=f'/tmp/w/f3/ln/_t{os.getpid()}.wav';sf.write(t,x,s);I=lufs(t,F);o=f'/tmp/w/f3/ln/{i:02d}.wav'
     subprocess.run(['ffmpeg','-v','error','-y','-i',t,'-af',f'{F},volume={-15.5-I-(0 if J[i][1]=="N" else 1)}dB,alimiter=limit=0.84:level=false:attack=3:release=60','-ar','48000','-ac','1',o],check=True)
     y,_=sf.read(o,dtype='float32');d=len(y)/48000;z=librosa.resample(y,orig_sr=48000,target_sr=16000)
     with torch.no_grad(): lp=M(**P(z,sampling_rate=16000,return_tensors='pt')).logits.log_softmax(-1)
@@ -34,4 +35,4 @@ for i,k in PICK.items():
     W=[]
     for kk in range(len(ws)): zz=[c for c,oo in zip(sp,own) if oo==kk];W.append([round(max(0,zz[0].start*st-.03),3),round(zz[-1].end*st+.04,3)])
     out.append({'i':i,'who':J[i][1],'d':round(d,3),'show':sh,'w':W});print(i,round(d,2),' '.join(f'{a}@{b[0]:.2f}' for a,b in zip(sh,W)))
-json.dump(out,open('/tmp/w/f3/lines.json','w'),ensure_ascii=False);print('sum',sum(o['d'] for o in out))
+out=sorted(out+OLD,key=lambda o:o['i']);json.dump(out,open(os.environ.get('OUTF','/tmp/w/f3/lines.json'),'w'),ensure_ascii=False);print('sum',sum(o['d'] for o in out))
