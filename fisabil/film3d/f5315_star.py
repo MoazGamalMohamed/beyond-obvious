@@ -487,7 +487,7 @@ def s_parade(S, T):
         q = 9 * t
         BE[0].location = p + Vector((-1.75, -.10, .10 * abs(math.sin(q))))
         BE[0].rotation_euler = (.10, .07 * math.sin(q), .55)
-        bear_arms(BE, (.42, -.42, 1.0 + .1 * math.sin(q)), (-.42, -.42, 1.0 - .1 * math.sin(q)))
+        bear_arms(BE[4], (.42, -.42, 1.0 + .1 * math.sin(q)), (-.42, -.42, 1.0 - .1 * math.sin(q)))
         BE[2].put((.6, .1), 1.0, lt - 2.4, .6)
         CT.put(t, (x + .75, 4.75, .02 + .06 * abs(math.sin(11 * t))), 1.2, .95, (.2, 0), .9, lt - 2.9, .5, 0, 0, 0, 0)
         bu(T, t, lt, b, x - .55 - .35 * math.sin(1.3 * t), 4.80, .15, z=.02, look=(0, .05), wide=1.1, brow=.8, tilt=.12 * math.sin(4 * t), arms=(2.2 + .4 * math.sin(8 * t), 1.6 + .4 * math.cos(8 * t)), blink=lt - 2.1)
