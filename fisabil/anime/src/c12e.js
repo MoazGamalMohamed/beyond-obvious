@@ -1,4 +1,5 @@
 // Case 12, scenes 11-13: the fastest camera was in your own eye; the call before dawn; the film of the cake.
+import { squareFrame } from './hold.js';
 import * as THREE from 'three'; import * as E from './engine.js'; import { lerp, clamp, C } from './cast.js'; import { TEAL, AMB, NIGHT, WINE, SAND, ICE, DARK } from './c12a.js';
 const { W, H, ease, out3, in3, back, seg, noise, text, speed, halftone, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export function build(k) {
@@ -94,7 +95,7 @@ export function build(k) {
   // it wasn't me; but is it tasty?
   sh(140, (t, f, u, d) => { const w = wA(140, 2); st.ov(g => { fillBg(g, '#7a8a3a', '#2c3a18'); jar(g, 1290, 560, 1.25, t, { worms: 1 }); }); tayf(f, t, { pos: [-.38, .74, .1], ry: t < w ? .1 : .8, sc: 1.85, m: t < w ? ['shock'] : ['happy'], arms: t < w ? [[-2.8, 0, .3], [-2.8, 0, -.3]] : [[-1.7, 0, .1], [-2.0, 0, -.4]], pupil: t < w ? .25 : .6, head: [0, t < w ? .25 * Math.sin(t * 13) : .1, 0], tongue: t > B(140) - .3 ? .4 : 0 }); tst(); });
   // follow us, to catch who did it
-  sh(141, (t, f, u, d) => { const x = lerp(300, 1500, u / d); st.ov(g => { fillBg(g, '#0e2c34', '#040f14'); for (let i = 0; i < 7; i++) { const X = 200 + i * 260, Y0 = 660 - 60 * (i % 2); g.save(); g.translate(X, Y0); g.rotate(.9); el(g, 0, 0, 30, 46, '#1c4a50', 0); el(g, 8, -56, 22, 22, '#1c4a50', 0); g.restore(); } g.save(); g.beginPath(); g.arc(x, 480, 235, 0, 7); g.clip(); fillBg(g, '#ffe0a0', '#e8a04a'); for (let i = 0; i < 7; i++) { const X = 200 + i * 260, Y0 = 660 - 60 * (i % 2); worm(g, X, Y0 - 120 - 40 * (i % 2), 1.2, t, { sd: i, look: [0, -.5], up: .4 }); } g.restore(); lens2(g, x, 480, 235, .7); }); });
+  sh(141, (t, f, u, d) => { const x = lerp(300, 1500, u / d); st.ov(g => { fillBg(g, '#0e2c34', '#040f14'); for (let i = 0; i < 7; i++) { const X = 200 + i * 260, Y0 = 660 - 60 * (i % 2); g.save(); g.translate(X, Y0); g.rotate(.9); el(g, 0, 0, 30, 46, '#1c4a50', 0); el(g, 8, -56, 22, 22, '#1c4a50', 0); g.restore(); } g.save(); g.beginPath(); g.roundRect(x - 216, 264, 432, 432, 78); g.clip(); fillBg(g, '#ffe0a0', '#e8a04a'); for (let i = 0; i < 7; i++) { const X = 200 + i * 260, Y0 = 660 - 60 * (i % 2); worm(g, X, Y0 - 120 - 40 * (i % 2), 1.2, t, { sd: i, look: [0, -.5], up: .4 }); } g.restore(); squareFrame(g, x, 480, 235, .7); }); });
   // the evidence never sleeps, and neither do I
   sh(142, (t, f, u, d) => { st.ov(g => { fillBg(g, '#e8843a', '#6a1e1c'); sunb(g, 960, 520, t, 'rgba(255,226,140,.28)'); }); act(Y, f, t, { x: 0, z: .1, ry: lerp(-.35, 0, ease(seg(u, 0, .5))), lk: [0, 1.45, 3], r: L3([-.26, 1.1, .2, fi], [-.13, 1.55, .2, pi], ease(seg(u, .2, .6))), rp: [-1, -.4, 0], l: [.3, 1.02, .06, fi], lp: LP, f: { happy: .8 } }); st3(30, 1.26); });
   // the last word: Sodium is back once more, to say that he is leaving
