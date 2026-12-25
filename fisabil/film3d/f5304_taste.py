@@ -95,7 +95,7 @@ def s_dome(S, T):
 
     def anim(t, lt, u):
         o = ease(seg(u, .22, .38))
-        DM.location, DM.rotation_euler = Vector((0, 4.75, .75)).lerp(Vector((.48, 4.72, 1.45)), o), (0, .5 * o, 0)
+        DM.location, DM.rotation_euler = Vector((0, 4.75, .75)).lerp(Vector((.12, 4.80, 1.50)), o), (0, -.25 * o, 0)
         LI.data.energy = 42 * o * (1 - .5 * seg(u, .5, .7))
         bd, bk = ease(seg(u, .40, .52)), ease(seg(u, .64, .72))
         z.location = (.85, 5.45, .02)

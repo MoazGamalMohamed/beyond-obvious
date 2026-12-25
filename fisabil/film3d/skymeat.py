@@ -738,13 +738,13 @@ def mjar(kind=3, par=None, s=1., lid=True, m=None):
     """A jar .36 high with a piece of meat in honey-coloured spirit. Returns (E, piece)."""
     E = K.empty("mjr", (0, 0, 0), par)
     E.scale = (s,) * 3
-    V.lathe("mjr", [(0, .004), (.125, .004), (.135, .03), (.135, .27), (.105, .32), (.105, .345)], K.pbr("g_jar", (.80, .86, .64), .04, coat=1., alpha=.15), E, n=60)
-    cyl(m or K.pbr("g_spr", (.76, .56, .20), .05, alpha=.28, coat=1.), E, (0, 0, .135), .127, .24)
-    p = steak(kind, E, .40)
+    V.lathe("mjr", [(0, .004), (.125, .004), (.135, .03), (.135, .27), (.105, .32), (.105, .345)], K.pbr("g_jar", (.80, .86, .64), .04, coat=1., alpha=.07), E, n=60)
+    cyl(m or K.pbr("g_spr", (.76, .50, .14), .05, alpha=.13, coat=1.), E, (0, 0, .135), .127, .24)
+    p = steak(kind, E, .62)
     p.location = (0, .02, .14)
     if lid:
         V.lathe("crk", [(0, .335), (.095, .335), (.105, .40), (0, .405)], K.pbr("g_crk", (.52, .34, .15), .9, bump=1.2, bscale=40), E, n=40)
-    hb(L0.PAPR(), E, (0, -.137, .12), (.070, .003, .045), bevel=.001)
+    hb(L0.PAPR(), E, (0, -.137, .045), (.060, .003, .025), bevel=.001)
     return E, p
 
 
