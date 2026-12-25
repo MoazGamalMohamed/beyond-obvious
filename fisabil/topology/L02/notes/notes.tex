@@ -71,7 +71,7 @@ $E_0$ طاقة الأسهم المتوازية، ولن نكتبها بعد ال
 \subsection{أين نجد هذه الأسهم}
 في المائع الفائق تتقاسم الذرّات موجة واحدة $\psi=|\psi|e^{i\theta}$، و$|\psi|^2$ عدد الذرّات المنزلقة في وحدة المساحة (هذا مكتوب في سجلّ الديون منذ المحاضرة 1). طاقة الحركة هي $\int(\hbar^2/2m)|\nabla\psi|^2\,\dd^2r$. حين يكون $|\psi|$ ثابتًا تصير هذه الطاقة هي \eqref{eq:cont} نفسها، وفيها
 \begin{equation}J=\frac{\hbar^2|\psi|^2}{m}=\Big(\frac{\hbar}{m}\Big)^2\rho_s,\qquad \mathbf v=\frac{\hbar}{m}\nabla\theta .\label{eq:map}\end{equation}
-$\mathbf v$ سرعة المائع، والطاقة هي $\tfrac12\rho_s\int v^2$. فصلابة الأسهم والكتلة المنزلقة شيء واحد بوحدتين مختلفتين. وفي مغناطيس رقيق تفضّل مغانط ذرّاته أن تبقى في المستوى، يكون السهم هو اتّجاه مغناطيس الذرّة.
+$\mathbf v$ سرعة المائع، والطاقة هي $\tfrac12\rho_s\int v^2$. فصلابة الأسهم والكتلة المنزلقة شيء واحد بوحدتين مختلفتين. وفي مغناطيس رقيق تفضّل مغانط ذرّاته أن تبقى في المستوى، يكون السهم هو اتّجاه مغناطيس الذرّة. مثاله طبقة واحدة من $\mathrm{CrCl_3}$: وصفها أصحابها بأنّها \en{``a nearly ideal easy-plane system''}، ورأوا فيها الانتقال الذي ندرسه اليوم \cite{bedoya}.
 
 \subsection{أمواج رخيصة}
 نكتب $\theta(\mathbf r)=\sum_{\mathbf k}\theta_{\mathbf k}e^{i\mathbf k\cdot\mathbf r}$ على مربّع ضلعه $L$ تلتقي حافّاته. لأنّ $\theta$ حقيقيّ، $\theta_{-\mathbf k}=\theta_{\mathbf k}^*$، فتصير الطاقة
@@ -103,9 +103,9 @@ $\mathbf v$ سرعة المائع، والطاقة هي $\tfrac12\rho_s\int v^2$
 \[\big|\langle e^{i(\theta_0-\theta_x)}\rangle\big|\le e^{-(b_0-b_x)}\,\frac1Z\int\prod_j\dd\theta_j\exp\Big[\beta J\sum_{\langle jk\rangle}\cos(\theta_j-\theta_k)\cosh(b_j-b_k)\Big].\]
 لأنّ $\cos u\cosh v\le\cos u+(\cosh v-1)$، يخرج من التكامل عامل واحد ويبقى $Z$:
 \begin{equation}\big|\langle e^{i(\theta_0-\theta_x)}\rangle\big|\le\exp\Big[-(b_0-b_x)+\beta J\sum_{\langle jk\rangle}\big(\cosh(b_j-b_k)-1\big)\Big].\label{eq:shift}\end{equation}
-نختار الآن $b_j=\lambda[G(j-0)-G(j-x)]$، حيث $G$ دالّة غرين على الشبكة: مجموع الفروق بين $G(j)$ وجيرانه الأربعة يساوي 1 عند الصفر و0 في غيره (وهي معرّفة إلى ثابت، ولا نحتاج إلّا إلى الفروق). فرق $G$ بين جارين لا يزيد على $1/4$، إذن $|b_j-b_k|\le\lambda/2$. ونعرّف $D(x)=G(0)-G(x)$، وهي تكبر كاللوغاريتم: $D(x)=\frac1{2\pi}\big(\ln|x|+c\big)+O(|x|^{-2})$. من التعريف نجد
-\[b_0-b_x=2\lambda D(x),\qquad\sum_{\langle jk\rangle}(b_j-b_k)^2=\lambda(b_0-b_x)=2\lambda^2D(x).\]
-ولأنّ $\cosh v-1\le\tfrac12v^2\cosh v$، يصير الأسّ في \eqref{eq:shift} أصغر من $-2\lambda D+\beta J\cosh(\lambda/2)\,\lambda^2D$. إذا كان $\lambda$ صغيرًا بما يكفي كان المعامل سالبًا عند أيّ حرارة، و$D$ لوغاريتم، فنحصل على \eqref{eq:ms}. وحين تصغر $T$ نأخذ $\lambda=k_BT/J$، فيصير الأسّ $-\lambda D(1+O(\lambda^2))$، أي $\eta'\to k_BT/2\pi J$.
+نختار الآن $b_j=\zeta[G(j-0)-G(j-x)]$، حيث $G$ دالّة غرين على الشبكة: مجموع الفروق بين $G(j)$ وجيرانه الأربعة يساوي 1 عند الصفر و0 في غيره (وهي معرّفة إلى ثابت، ولا نحتاج إلّا إلى الفروق). فرق $G$ بين جارين لا يزيد على $1/4$، إذن $|b_j-b_k|\le\zeta/2$. ونعرّف $D(x)=G(0)-G(x)$، وهي تكبر كاللوغاريتم: $D(x)=\frac1{2\pi}\big(\ln|x|+c\big)+O(|x|^{-2})$. من التعريف نجد
+\[b_0-b_x=2\zeta D(x),\qquad\sum_{\langle jk\rangle}(b_j-b_k)^2=\zeta(b_0-b_x)=2\zeta^2D(x).\]
+ولأنّ $\cosh v-1\le\tfrac12v^2\cosh v$، يصير الأسّ في \eqref{eq:shift} أصغر من $-2\zeta D+\beta J\cosh(\zeta/2)\,\zeta^2D$. إذا كان $\zeta$ صغيرًا بما يكفي كان المعامل سالبًا عند أيّ حرارة، و$D$ لوغاريتم، فنحصل على \eqref{eq:ms}. وحين تصغر $T$ نأخذ $\zeta=k_BT/J$، فيصير الأسّ $-\zeta D(1+O(\zeta^2))$، أي $\eta'\to k_BT/2\pi J$.
 \end{proof}
 
 معنى البرهان الفيزيائيّ: لا نحتاج إلى قلب الأسهم مرّة واحدة. يكفي أن نوزّع الدوران على مسافات طويلة، وفي البعدين يصير ثمن هذا التوزيع صغيرًا كما نشاء.
@@ -230,6 +230,8 @@ $\mathbf v$ سرعة المائع، والطاقة هي $\tfrac12\rho_s\int v^2$
 \quo{either the experiment is wrong or the whole theory is wrong. To our great relief and pleasure the key experiment by Bishop and Reppy was done in 1978}
 أي: إمّا أنّ التجربة خاطئة وإمّا أنّ النظريّة كلّها خاطئة. وقد وقعت النقاط على الخطّ.
 
+الدوّامات نفسها تُرى اليوم مباشرة. في غاز مسطّح من الذرّات الباردة ظهرت في صور التداخل \cite{hadzibabic}. وفي أكسفورد شُطرت سحابة كهذه نصفين، فقلّت كثافتها فجأة ووجدت نفسها في الجهة الأخرى من الحدّ، فأخذت الأزواج تنفكّ أمام الباحثين \cite{sunami}. ثمّ قيس توزيع الاتّفاق على جانبي الحدّ \cite{beregi}.
+
 %%FIG stiffness
 
 \nextstep{بقي من المحاضرة 1 دين: قلنا إنّ التيّار لا يسير في عمق الموصل الفائق. الموصل الفائق مادّة من أسهم أيضًا، لكنّ لموجتها شحنة. فماذا تغيّر الشحنة؟}
@@ -261,6 +263,8 @@ $\mathbf v$ سرعة المائع، والطاقة هي $\tfrac12\rho_s\int v^2$
 
 الثمن المحدود يستطيع المجال الخارجيّ $H$ أن يدفعه: كلّ دوّامة تدخل توفّر $H\Phi_0$ لوحدة الطول. فتدخل الدوّامات حين
 \begin{equation}H>H_{c1}=\frac{\varepsilon}{\Phi_0}=\frac{\Phi_0}{4\pi\mu_0\lambda^2}\Big(\ln\frac\lambda{\xi_0}+0.497\Big).\label{eq:hc1}\end{equation}
+وللثمن المحدود نتيجة ثانية. في الخطوة الثالثة كان اللوغاريتم بلا نهاية هو الذي يمنع الدوّامة المفردة في البرد. هنا يقف عند $\lambda$، فتوجد عند كلّ حرارة فوق الصفر دوّامات حرّة قليلة، ولا يبقى انتقال حادّ. هذا معنى الجملة الأخيرة في ملخّص \en{Kosterlitz} و\en{Thouless}: \en{``This type of phase transition cannot occur in a superconductor nor in a Heisenberg ferromagnet''} \cite{kt1973}. لكنّ الغشاء الرقيق حالة خاصّة: إذا كان سُمكه $d_s\ll\lambda$ صنع التيّار فيه مجالًا ضعيفًا، ولم يُلغَ التدرّج إلّا بعد المسافة $\Lambda=2\lambda^2/d_s$ (\en{Pearl length} \cite{pearl}). هذه المسافة قد تزيد على حجم العيّنة، فيعود اللوغاريتم كاملًا ويُرى الانتقال \cite{beasley}. أمّا الشقّ الثاني من الجملة، وهو المغناطيس الذي يستطيع سهمه أن يخرج من المستوى، فهو موضوع المحاضرة 3.
+
 الدوّامات المتشابهة تتنافر فتصطفّ في شبكة مثلّثات. تنبّأ بها أبريكوسوف \cite{abrikosov}، ثمّ صُوّرت بمجهر نفقيّ \cite{hess}.
 
 %%FIG sheet
@@ -319,8 +323,12 @@ $\mathbf v$ سرعة المائع، والطاقة هي $\tfrac12\rho_s\int v^2$
 \bibitem{london} F. London, H. London, Proc. R. Soc. Lond. A \textbf{149}, 71 (1935). \href{https://doi.org/10.1098/rspa.1935.0048}{doi:10.1098/rspa.1935.0048}
 \bibitem{abrikosov} A. A. Abrikosov, Sov. Phys. JETP \textbf{5}, 1174 (1957).
 \bibitem{hu} C.-R. Hu, Phys. Rev. B \textbf{6}, 1756 (1972). \href{https://doi.org/10.1103/PhysRevB.6.1756}{doi:10.1103/PhysRevB.6.1756}
+\bibitem{pearl} J. Pearl, Appl. Phys. Lett. \textbf{5}, 65 (1964). \href{https://doi.org/10.1063/1.1754056}{doi:10.1063/1.1754056}
+\bibitem{beasley} M. R. Beasley, J. E. Mooij, T. P. Orlando, Phys. Rev. Lett. \textbf{42}, 1165 (1979). \href{https://doi.org/10.1103/PhysRevLett.42.1165}{doi:10.1103/PhysRevLett.42.1165}
 \bibitem{hess} H. F. Hess et al., Phys. Rev. Lett. \textbf{62}, 214 (1989). \href{https://doi.org/10.1103/PhysRevLett.62.214}{doi:10.1103/PhysRevLett.62.214}
 \bibitem{hadzibabic} Z. Hadzibabic et al., Nature \textbf{441}, 1118 (2006). \href{https://doi.org/10.1038/nature04851}{doi:10.1038/nature04851}
+\bibitem{sunami} S. Sunami et al., Science \textbf{382}, 443 (2023). \href{https://doi.org/10.1126/science.abq6753}{doi:10.1126/science.abq6753}
+\bibitem{beregi} A. Beregi, E. Chang, E. Rydow, C. J. Foot, S. Sunami, \emph{Universal non-Gaussian order parameter statistics in 2D superfluids}, \href{https://arxiv.org/abs/2601.16204}{arXiv:2601.16204} (2026).
 \bibitem{bedoya} A. Bedoya-Pinto et al., Science \textbf{374}, 616 (2021). \href{https://doi.org/10.1126/science.abd5146}{doi:10.1126/science.abd5146}
 \end{english}\end{thebibliography}
 \end{document}
