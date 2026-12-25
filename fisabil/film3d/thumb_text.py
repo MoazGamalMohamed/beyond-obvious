@@ -4,8 +4,7 @@ import sys
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-F = next(p for p in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "howpuzzle", "fonts", "Lalezar-Regular.ttf"),
-                     "/tmp/wt/l6/fisabil/howpuzzle/fonts/Lalezar-Regular.ttf") if os.path.exists(p))
+F = next(p for p in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "Lalezar-Regular.ttf"),) if os.path.exists(p))
 Y = float(sys.argv[4]) if len(sys.argv) > 4 else .85
 im = Image.open(sys.argv[1]).convert("RGBA")
 W, H = im.size

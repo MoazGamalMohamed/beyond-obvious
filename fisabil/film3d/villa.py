@@ -518,7 +518,7 @@ def snowlight(k=1., tgt=(0, 0, 1.)):
 def digits(txt, mat, size=1., depth=.12, bevel=.03, par=None, loc=(0, 0, 0)):
     """Solid letters or digits that stand up and face -y."""
     import os
-    F = next(p for p in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "howpuzzle", "fonts", "Lalezar-Regular.ttf"), "/tmp/wt/l6/fisabil/howpuzzle/fonts/Lalezar-Regular.ttf") if os.path.exists(p))
+    F = next(p for p in (os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "Lalezar-Regular.ttf"),) if os.path.exists(p))
     c = bpy.data.curves.new("dgt", "FONT")
     c.font = bpy.data.fonts.load(F, check_existing=True)
     c.body, c.size, c.extrude, c.bevel_depth, c.bevel_resolution, c.align_x = txt, size, depth, bevel, 4, "CENTER"
