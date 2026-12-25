@@ -1306,3 +1306,5 @@ LEX.update({"تتحرق": ("تِتْحِرِق", "gets burned (f.)", "author")})
 
 LEX.update({"شَبَه": ("شَبَه", "looks like (moaz Dec 24 A19 «شبه فروع الشجر»: fatha on ش and ب)", "moaz")})
 FIRST_MODE["شَبَه"] = "diac"
+
+LEX.update({"الجاية": ("الجَايَة", "next (f.): moaz reads ig-gaaya, long aa, single y (his recording, T010 L9 Dec 25)", "moaz")})
