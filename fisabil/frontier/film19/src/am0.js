@@ -1,0 +1,38 @@
+// am0.js (film 19, the parcel that must not be touched): the twins (golden matter, sea-green antimatter), the flash, the truck, the trap, its field lines
+import * as L from './lib.js'; import * as N from './nat.js'; import { dust } from './s3.js'; import { splat } from './c1.js'; import { stage } from './deep.js'; import { dark } from './w1.js'; import * as X from './cos.js'; import { electron } from './chars.js'; import { vista } from './t0.js'; import { tiny, swarm, dial } from './tu0.js';
+const { THREE, V, C, PI, TAU, cl, lerp, ss, lin, io, out, back, bump, n1, rng, mesh, phys, glow, Ribbon } = L;
+export const AMB = 0xffb42c, TEAL = 0x35d8cc, GOLD = 0xf0a030;
+export const talk = (t, a, b, sm = .6, f = 10) => t > a && t < b ? { open: .15 + .6 * Math.abs(Math.sin((t - a) * f)), sm } : { open: .05, sm };
+export const OPT = { ex: 1.0, bloom: .30, vg: .55, sat: 1.12, con: .15, streak: .06, stc: 0xbff0ff }, WARM = { ...OPT, stc: 0xffd8a0 };
+export const anti = () => electron({ col: 0x2cc8c0, lid: 0x1a8f8e, em: 0x06605e, rim: 0xd8fffa, halo: 0x0d4a48 });
+export const matter = () => tiny();
+// two that meet leave only light: flash, two rings, sparks. set(place, seconds since they met)
+export function poof(s, k = 1, cs = [0xfff2d0, 0xffc060, 0x7ff4e8]) {
+  const h = splat(s, 0xffffff), h2 = splat(s, cs[1]), R = [0, 1].map(i => { const x = new Ribbon(80, cs[1 + i], { k: 1.4, core: .9 }); s.add(x.o); return x; }), q = rng(7), S = [...Array(26)].map((_, i) => { const x = new Ribbon(10, cs[i % 3], { k: 1.6, core: .9 }), a = q() * TAU, y = q() * 2 - 1, w = Math.sqrt(1 - y * y); s.add(x.o); x.d = V(Math.cos(a) * w, y, Math.sin(a) * w); x.v = 2.2 + 3.4 * q(); return x; }), pl = L.point(s, 0xffe0a8, 0, [0, 0, 0], 26 * k, 1.2);
+  return { pl, set(p, y, cam) { const on = y >= 0 && y < 2.2, e = Math.exp(-Math.max(0, y) * 3.4); [h, h2].forEach((x, i) => { x.visible = on; x.position.copy(p); x.scale.setScalar(k * (i ? 9 : 3.4) * (.7 + .6 * out(y * 3))); x.material.color.set(i ? cs[1] : 0xffffff).multiplyScalar(i ? .55 * e : 1.5 * Math.exp(-Math.max(0, y) * 5)); }); pl.position.copy(p); pl.intensity = on ? 90 * k * e : 0; R.forEach((x, i) => { x.o.visible = on; if (on) x.set(u => { const a = u * TAU, r = k * (.2 + 5.2 * out((y - i * .10) / 1.4, 2)); return [p.x + Math.cos(a) * r, p.y + Math.sin(a) * r * .9, p.z, y > i * .1 ? .8 * Math.exp(-(y - i * .1) * 3) : 0]; }, .05 * k, cam); }); S.forEach(x => { x.o.visible = on; if (on) x.set(u => { const r = k * x.v * out(y / 1.2, 2.4) * .8, r0 = Math.max(0, r - .55 * k * Math.exp(-y * 2) * (1 - u)); return [p.x + x.d.x * r0, p.y + x.d.y * r0, p.z + x.d.z * r0, u * Math.exp(-y * 2.8)]; }, .035 * k, cam); }); } };
+}
+// the truck: K.go(x, t) rolls it to x; K.BX = the box, K.win = its round window
+export function truck(o = {}) {
+  const K = new THREE.Group(), cr = phys(0xf0e4cc, { roughness: .35, clearcoat: .9 }), tl = phys(0x1c7a84, { roughness: .4, clearcoat: .8 }), or = phys(0xf0902a, { roughness: .35, clearcoat: .8 }), dk = phys(0x1a2228, { roughness: .7 }), gs = new THREE.MeshPhysicalMaterial({ color: 0x9fdce8, roughness: .08, clearcoat: 1, metalness: .2 }), st = phys(0xc8d2d6, { roughness: .3, metalness: .6 });
+  mesh(new L.RoundedBoxGeometry(5.6, .30, 2.1, 4, .08), dk, [-.3, .85, 0], { to: K }); mesh(new L.RoundedBoxGeometry(1.7, 1.75, 2.1, 7, .26), or, [2.05, 1.75, 0], { to: K }); mesh(new L.RoundedBoxGeometry(.95, .72, 2.14, 5, .12), gs, [2.32, 2.12, 0], { to: K }); mesh(new L.RoundedBoxGeometry(.10, .72, 1.6, 4, .04), gs, [2.88, 2.12, 0], { to: K }); mesh(new L.RoundedBoxGeometry(.8, .28, 2.2, 4, .10), cr, [2.6, 1.02, 0], { to: K }); K.hl = [-1, 1].map(k => mesh(new THREE.SphereGeometry(.17, 24, 18), glow(0xfff0c0, 3, { transparent: false }), [2.92, 1.32, k * .72], { to: K, cast: false }));
+  const WH = [[-2.2, 1], [-2.2, -1], [2.0, 1], [2.0, -1], [-1.1, 1], [-1.1, -1]].map(([x, k]) => { const g = new THREE.Group(); mesh(new THREE.CylinderGeometry(.55, .55, .36, 44).rotateX(PI / 2), dk, null, { to: g }); mesh(new THREE.CylinderGeometry(.28, .28, .40, 30).rotateX(PI / 2), cr, null, { to: g }); for (let i = 0; i < 5; i++) mesh(new THREE.SphereGeometry(.045, 12, 8), dk, [Math.cos(i * TAU / 5) * .18, Math.sin(i * TAU / 5) * .18, .20 * k], { to: g, cast: false }); g.position.set(x, .55, k * .95); K.add(g); return g; });
+  const BX = K.BX = box(); K.add(BX); K.WH = WH;
+  K.go = (x, t, mv = 1) => { K.position.x = x; WH.forEach(g => { g.rotation.z = -x / .55; }); BX.position.set(-1.05, 1.95 + mv * (.035 * Math.sin(t * 13) + .02 * n1(t * 5)), 0); BX.rotation.z = mv * .012 * Math.sin(t * 11); BX.shine(t); };
+  return K;
+}
+// the one-ton box with its glowing window
+export function box() {
+  const BX = new THREE.Group(), tl = phys(0x1c7a84, { roughness: .4, clearcoat: .8 }), or = phys(0xf0902a, { roughness: .35, clearcoat: .8 }), st = phys(0xc8d2d6, { roughness: .3, metalness: .6 }); mesh(new L.RoundedBoxGeometry(2.7, 1.75, 1.75, 6, .14), st, null, { to: BX }); [-1.0, 0, 1.0].forEach(x => mesh(new L.RoundedBoxGeometry(.20, 1.86, 1.86, 4, .06), tl, [x, 0, 0], { to: BX })); mesh(new THREE.TorusGeometry(.30, .055, 14, 50), or, [.5, .1, .90], { to: BX }); const wn = mesh(new THREE.CircleGeometry(.29, 40), glow(0x7ff4e8, 1.6, { transparent: false }), [.5, .1, .892], { to: BX, cast: false }); [-1, 1].forEach(k => mesh(new THREE.TorusGeometry(.16, .04, 12, 30), st, [k * 1.0, 1.02, 0], { to: BX }));
+  BX.hl = splat(BX, 0x8ff4ea); BX.hl.position.set(.5, .1, 1.1); BX.shine = (t, k = 1) => { const gl = k * (.7 + .3 * Math.sin(t * 6)); wn.material.color.setRGB(.5, .96, .91).multiplyScalar(.6 + 1.2 * gl); BX.hl.scale.setScalar(2.4); BX.hl.material.color.setRGB(.5, .95, .9).multiplyScalar(.5 * gl); }; return BX;
+}
+export const TZ = -1;
+export const roadway = (s, w = 5.4) => { mesh(new THREE.PlaneGeometry(260, w).rotateX(-PI / 2), phys(0x4a5458, { roughness: .9, clearcoat: 0 }), [0, .02, 0], { to: s, cast: false }); for (let i = -22; i < 22; i++) mesh(new THREE.PlaneGeometry(1.5, .13).rotateX(-PI / 2), phys(0xf4ecd8, { roughness: .8, clearcoat: 0 }), [i * 3.4, .035, 1.6], { to: s, cast: false }); };
+// inside the trap: rings of gold-plated copper along x, field lines that hold the thing in the middle
+export function trap(s, o = {}) {
+  const G = new THREE.Group(), cu = phys(0xf0b060, { roughness: .24, metalness: .85 }), st = phys(0x9ab0b8, { roughness: .3, metalness: .7 }), n = o.n ?? 4, R0 = o.R ?? 2.15; s.add(G); G.rg = []; for (let i = -n; i <= n; i++) if (i || o.mid) G.rg.push(mesh(new THREE.TorusGeometry(R0, .15, 22, 100).rotateY(PI / 2), i % 2 ? cu : st, [i * 1.05, 0, 0], { to: G })); if (o.wall !== false) mesh(new THREE.CylinderGeometry(R0 + .27, R0 + .27, 2.7 * n + 1.2, 90, 1, true).rotateZ(PI / 2), phys(0x1c4a56, { roughness: .4, side: THREE.BackSide }), null, { to: G, cast: false });
+  const FL = [...Array(o.fl ?? 14)].map((_, i) => { const x = new Ribbon(70, i % 2 ? 0x7ff0e4 : 0xffc860, { k: .8, core: .3 }); s.add(x.o); return x; }); G.FL = FL;
+  G.field = (t, cam, a0 = 1, sq = 0, rr = 1.15) => FL.forEach((x, i) => { x.o.visible = a0 > .01; if (a0 > .01) x.set(u => { const a = i / FL.length * TAU + .1 * Math.sin(t + i), X0 = (u - .5) * (2.2 * n + .2), r0 = rr + .5 * Math.pow(Math.abs(u - .5) * 2, 2) - sq * Math.exp(-X0 * X0); return [X0, Math.cos(a) * r0, Math.sin(a) * r0, a0 * (.20 + .35 * Math.exp(-Math.pow((u - (t * .35 + i * .17) % 1.2) * 8, 2)))]; }, .025, cam); });
+  return G;
+}
+export const room = (f, o = {}) => dark(f, { k: 2.4, sk: .25, st: .45, ei: .85, p: [5, 8, 8], sh: 9, ...o });
+export { splat, stage, dust, dark, vista, swarm, dial, N, X };
