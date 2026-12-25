@@ -47,7 +47,7 @@ try:
     import skymeat as M3
     import tailor as M4
     from skymeat import Puff, cloud, doctor, meadow, postman, prof, tree
-    from tailor import FC, FELT, FUR, PAPER, THR, Beaver, Duck, Hen, Mach, Moth, Otter, Plat, Sciss, Viper, baby, bench, burghi, button, cushion, egg, flow, moon, needle, patch, pin, ribbon, shop, spool, stitches, thimble, threadriver, ziad
+    from tailor import FC, FELT, FUR, PAPER, THR, Beaver, Duck, Hen, Mach, Moth, Otter, Plat, Sciss, Viper, baby, bench, burghi, button, cushion, egg, flow, moon, needle, patch, pin, ribbon, shop, shrimp, spool, stitches, thimble, threadriver, ziad
     import milky as Y0
     from atlas import coast, palm
     from lostprop import carton, crate, dbell, hammer, person
@@ -441,7 +441,7 @@ def s_icebox(S, T):
 
 
 def s_rudder(S, T):
-    """On the river of threads: the animal as a small ship; Ziad rides on his back in a paper boat hat, at the tail like at a helm: tail left, he curves left, round a spool like a buoy; tail right, round the next; a bow wave of cord on both sides."""
+    """On the river of threads: the animal as a small ship; Ziad rides on his back at the tail like at a helm: tail left, he curves left, round a spool like a buoy; tail right, round the next; a bow wave of cord on both sides."""
     P.air("day54", 1.9)
     h = patch(-.35, 77, y=(9.5, 28), amp=.55, flat=11)
     n, m = 90, 44
@@ -450,9 +450,7 @@ def s_rudder(S, T):
     TL = [K.tube("wtl", [(0, 0, .1 * i) for i in range(40)], .030, THR((6, 2, 4, 2, 6)[j % 5]), None) for j in range(13)]
     BY = [(spool(None, (0, 0, 0), .80, i), x, y) for i, (x, y) in enumerate(((-1.35, 5.6), (1.25, 6.6)))]
     p = Plat()
-    z = ziad(hat=False)
-    HT = K.empty("pht", (0, 0, 0))
-    K.mesh("pht", [(-.30, 0, .06), (.30, 0, .06), (0, 0, .34), (0, -.17, .0), (0, .17, .0)], [(0, 3, 2), (3, 1, 2), (1, 4, 2), (4, 0, 2)], PAPER(), HT, smooth=False)
+    z = ziad()
     WK = [K.tube("wke", [(0, 0, .1 * i) for i in range(8)], .045, THR(4), None, [1.3, 1.2, 1.1, 1, .8, .6, .4, .2]) for _ in range(2)]
     keylight(1.4, (0, 1.6, 1.8))
     xs = np.linspace(-9, 9, 40)
@@ -485,8 +483,6 @@ def s_rudder(S, T):
         w = max(-1, min(1, cv))
         zi(T, t, z, (.36, -.10, 1.05 + .05 * w, -.2, .4), (-.36, -.10, 1.05 - .05 * w, -.2, .4), 1, yaw=.4 * math.sin(hd), pitch=.05, brows=.8, blink=lt - 2.9)
         z.location.z = .42 + zz
-        HT.location = z.matrix_basis @ Vector((0, .0, 1.76))
-        HT.rotation_euler = z.rotation_euler
         nz = c - bk * .95
         for q, o in zip((-1, 1), WK):
             sd = Vector((-bk.y, bk.x, 0)) * q
