@@ -203,12 +203,10 @@ def do_b(g, o, k, key):
     LOG.append(("B", s, round(e.length, 3), .6))
 
 
-def shift(o, off, key):
-    """Move it by off, once, whether the scene sets its place in every picture or only at the start."""
-    was = MEM.get(key)
-    if was is None or (o.location - was).length > 1e-6:
-        o.location = o.location + Vector(off)
-    MEM[key] = o.location.copy()
+def shift(o, off):
+    """Move it by off. reset() puts it back before the next picture, so that nothing is moved twice."""
+    MEM.setdefault("back", []).append((o, o.location.copy()))
+    o.location = o.location + Vector(off)
     bpy.context.view_layer.update()
 
 
@@ -235,13 +233,17 @@ def rig_of(g):
 
 
 def reset():
-    """Before a picture is posed: the claws go home, for scenes that hang a thing on "wherever the claw is"."""
-    for H, M in MEM.get("hands", ()):
-        try:
+    """Before a picture is posed: the claws go home and what was moved goes back, for scenes that hang a thing on "wherever the claw is"."""
+    try:
+        for H, M in MEM.get("hands", ()):
             H.matrix_basis = M.copy()
-        except ReferenceError:                                 # the shot before this one: its robot is gone
-            MEM.clear()
-            return
+        back = MEM.pop("back", ())
+        for o, at in reversed(back):
+            o.location = at
+        if back:
+            bpy.context.view_layer.update()
+    except ReferenceError:                                     # the shot before this one: its people are gone
+        MEM.clear()
 
 
 def run(scene, shot, lt):
@@ -256,14 +258,14 @@ def run(scene, shot, lt):
     for i, g in enumerate(G):
         o = thing(g["obj"]) if not g.get("world") else None
         if o and g.get("off"):
-            shift(o, g["off"], (i, "off"))
+            shift(o, g["off"])
         if o and "rot" in g:                                   # a held thing does not turn by itself (None = leave this axis)
             o.rotation_euler = [a if r is None else r for a, r in zip(o.rotation_euler, g["rot"])]
             bpy.context.view_layer.update()
         if g.get("body"):                                      # the character steps closer to it
             who = rig_of(g) if g["who"] == "Z" else root_of(b_parts(g)[1])
             for q in [who] + (worn(who) if g["who"] == "Z" else []):
-                shift(q, g["body"], (i, "body", q.name))
+                shift(q, g["body"])
         e, k = g.get("ease", .35), 1.
         if "t0" in g:
             k = K.ease(K.seg(lt, g["t0"] - e, g["t0"]))
