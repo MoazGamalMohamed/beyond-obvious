@@ -2,12 +2,13 @@
 Energy  E = -J sum m_i.m_j - D sum e_ij.(m_i x m_j) - b sum m_z - K sum m_z^2      |m_i| = 1, J = 1, lattice spacing a = 1, e_ij = unit vector of the bond
 For smooth arrows this is  E = int [ (J/2)|grad m|^2 + D m.(curl m) + b(1 - m_z) ] d^2r + const.   Natural length J/D, natural field D^2/J, pitch of the screw L_D = 2 pi J/D.
 Modes (every number is printed next to its formula):
-  count    Q of random arrows is an integer; the lift of a polynomial of degree k covers the ball k times; half a ball for a vortex with an upright core
+  count    Q of random arrows is an integer, the same for the area and for the layers over single points of the ball; the lift of a polynomial of degree k covers the ball k times; half a ball for a vortex with an upright core
   profile  one skyrmion: radius and energy against the field, on the lattice and from the radial equation
   bound    only J: energy of the solution of Belavin and Polyakov against 4 pi J, and its slow collapse on the lattice
   relax    from random arrows to the lattice of skyrmions by slow cooling, Q at every picture, and its diffraction pattern
+  phases   energy per area of the screw, of the lattice of skyrmions and of the arrows all up: the two fields between which the skyrmions are cheapest
   death    the field on one skyrmion is raised until it dies"""
-import sys, json, numpy as np
+import sys, json, time, numpy as np
 from numba import njit
 from scipy.integrate import solve_bvp
 MODE, OUT = (sys.argv[1:3] + ['check', '/tmp/magnet'])[:2] if len(sys.argv) > 2 else (sys.argv[1] if len(sys.argv) > 1 else 'count', '/tmp/magnet')
@@ -19,6 +20,12 @@ def charge(m, open_=False):                                              # Berg 
     for u, v, w in ((a, b, c), (a, c, d)): q += 2 * np.arctan2(dot(u, np.cross(v, w)), 1 + dot(u, v) + dot(v, w) + dot(w, u))
     if open_: q = q[:-1, :-1]
     return q / (4 * np.pi)
+
+
+def layers(m, p):                                                        # how many times the sheet lies over the point p of the ball: +1 for a triangle that shows its face, -1 for its back
+    b = np.roll(m, -1, 1); d = np.roll(m, -1, 0); c = np.roll(b, -1, 0); n = 0; dot = lambda u, v: (u * v).sum(-1)
+    for u, v, w in ((m, b, c), (m, c, d)): s = np.sign(dot(u, np.cross(v, w))); n += (s * ((s * (np.cross(v, w) @ p) > 0) & (s * (np.cross(w, u) @ p) > 0) & (s * (np.cross(u, v) @ p) > 0))).sum()
+    return int(n)
 
 
 @njit(cache=True)
@@ -111,10 +118,74 @@ def radial(h, guess=None):                                               # conti
     return dict(h=h, R=float(np.interp(0, np.cos(be), r)), E=float(sum(I)), Ex=float(I[0]), ED=float(I[1]), Eb=float(I[2])), s.sol
 
 
-if __name__ == '__main__' and MODE == 'count':
-    g = np.random.default_rng(1); worst = 0
-    for _ in range(2000): m = g.normal(size=(24, 24, 3)); m /= np.linalg.norm(m, axis=-1, keepdims=True); q = charge(m).sum(); worst = max(worst, abs(q - round(q)))
-    print('2000 sheets of random arrows (edges joined): largest distance of Q from an integer = %.1e' % worst)
-    x, y = grid(801); z = (x + 1j * y) / 60; r = np.random.default_rng(5)
-    for k in (1, 2, 3, 5): p = np.poly(r.normal(size=k) + 1j * r.normal(size=k)); q = charge(lift(np.polyval(p, z)), True).sum(); print('polynomial of degree %d: Q = %.4f    formula: -%d + (part of the ball left outside the sheet)' % (k, q, k))
-    x, y = grid(401); r_ = np.hypot(x, y); mz = 1 / np.cosh(r_ / 8); t = np.arctan2(y, x); m = np.stack([np.sqrt(1 - mz ** 2) * np.cos(t), np.sqrt(1 - mz ** 2) * np.sin(t), mz], -1); print('vortex with an upright core (meron): Q = %.5f    formula 1/2' % charge(m, True).sum())
+def settle(m, J, D, b, K=0., tol=1e-6, dt=.12, most=400):
+    for _ in range(most):
+        if slide(m, J, D, b, K, dt, 250) < tol: break
+    return m
+
+
+def screw(p, h, J=1.):                                                   # the screw state under a field, one period of n sites, n chosen for the lowest energy per site
+    D = J * np.tan(2 * np.pi / p); best = 0
+    for n in range(int(.9 * p), int(2.1 * p)): m = np.zeros((2, n, 3)); q = 2 * np.pi * np.arange(n) / n; m[..., 1] = -np.sin(q); m[..., 2] = np.cos(q); settle(m, J, D, h * D * D / J); best = min(best, energy(m, J, D, h * D * D / J, 0.) / (2 * n))
+    return best
+
+
+def crystal(p, h, J=1.):                                                 # lattice of skyrmions: two in a cell of n x (about sqrt(3) n) sites, n chosen for the lowest energy per site
+    D = J * np.tan(2 * np.pi / p); b = h * D * D / J; seen = {}
+    def e(n):
+        if n in seen: return seen[n]
+        M = 2 * round(n * 3 ** .5 / 2); y, x = np.mgrid[0:M, 0:n].astype(float); m = np.zeros((M, n, 3)); m[..., 2] = 1
+        for cx, cy in ((0, 0), (n / 2, M / 2)): X = (x - cx + n / 2) % n - n / 2; Y = (y - cy + M / 2) % M - M / 2; r = np.hypot(X, Y); be = np.pi * np.exp(-(r / (.24 * n)) ** 1.6 * np.log(2)); t = np.arctan2(Y, X) + np.pi / 2; k = r < n / 2 + .01; m[k] = np.stack([np.sin(be) * np.cos(t), np.sin(be) * np.sin(t), np.cos(be)], -1)[k]
+        settle(m, J, D, b, tol=1e-5, most=60); seen[n] = energy(m, J, D, b, 0.) / (M * n) if round(charge(m).sum()) == -2 else 9.; return seen[n]
+    a = range(int(.95 * p), int(2.4 * p), max(1, p // 6)); n = min(a, key=e); n = min(range(n - p // 6 + 1, n + p // 6), key=e)
+    return e(n), n
+
+
+if __name__ == '__main__':
+    t0 = time.time(); quick = 'quick' in sys.argv; out = {}
+    if MODE == 'count':
+        g = np.random.default_rng(1); worst = 0; same = 0; ps = g.normal(size=(20, 3)); ps /= np.linalg.norm(ps, axis=1, keepdims=True); ps[0] = (1e-9, 2e-9, -1); T = 200 if quick else 2000
+        for _ in range(T): m = g.normal(size=(24, 24, 3)); m /= np.linalg.norm(m, axis=-1, keepdims=True); q = charge(m).sum(); worst = max(worst, abs(q - round(q))); same += all(layers(m, p) == round(q) for p in ps)
+        print('%d sheets of random arrows (edges joined): largest distance of Q from an integer = %.1e;  the number of layers over 20 points of the ball is this same Q in %d of them' % (T, worst, same)); out.update(sheets=T, worst=worst, same=same)
+        x, y = grid(801); z = (x + 1j * y) / 60; r = np.random.default_rng(5); out['poly'] = []
+        for k in (1, 2, 3, 5): p = np.poly(r.normal(size=k) + 1j * r.normal(size=k)); m = lift(np.polyval(p, z)); q = charge(m, True).sum(); out['poly'].append([k, float(q)]); print('polynomial of degree %d: Q = %.4f    formula: -%d + (part of the ball left outside the sheet)' % (k, q, k))
+        x, y = grid(401); r_ = np.hypot(x, y); mz = 1 / np.cosh(r_ / 8); t = np.arctan2(y, x); m = np.stack([np.sqrt(1 - mz ** 2) * np.cos(t), np.sqrt(1 - mz ** 2) * np.sin(t), mz], -1); out['meron'] = float(charge(m, True).sum()); print('vortex with an upright core (meron): Q = %.5f    formula 1/2' % out['meron'])
+    if MODE == 'profile':
+        p, N = (24, 96) if quick else (40, 180); D = np.tan(2 * np.pi / p); LD = 2 * np.pi / D; out = dict(p=p, D=D, lattice=[], curve=[], shape=[]); g = None; m = one(N, .22 * p)
+        for h in (.6, .8, 1., 1.25, 1.6, 2., 2.5): 
+            settle(m, 1., D, h * D * D); q = charge(m).sum(); R = radius(m); E = energy(m, 1., D, h * D * D, 0.); ex, ed, eb = energy(m, 1., 0., 0., 0.), energy(m, 0., D, 0., 0.), energy(m, 0., 0., h * D * D, 0.)
+            c, g = radial(h, g); out['lattice'].append(dict(h=h, R=R / LD, E=E, Ex=ex, ED=ed, Eb=eb, Q=float(q))); print('h = b J/D^2 = %.2f:  R/L_D = %.4f (radial equation %.4f)   E/J = %.3f (%.3f)   Q = %.6f   screw + 2 field = %.3f (formula 0)' % (h, R / LD, c['R'] / 2 / np.pi, E, c['E'], q, ed + 2 * eb))
+            if h == .8: i = N // 2; mid = np.unravel_index(m[..., 2].argmin(), (N, N)); r = np.arange(0, N // 2 - 1); out['shape'] = dict(r=(r / LD).tolist(), mz=m[mid[0], (mid[1] + r) % N, 2].tolist(), rc=np.linspace(1e-3, 14, 300).tolist(), mzc=np.cos(g(np.linspace(1e-3, 14, 300))[0]).tolist())
+        g = None
+        for h in np.linspace(.6, 2.5, 39): c, g = radial(float(h), g); out['curve'].append(c)
+    if MODE == 'bound':
+        out = dict(size=[], cloud=[]); x, y = grid(600); B = lambda a: sum(((np.roll(a, -1, k) - 2 * a + np.roll(a, 1, k))[1:-1, 1:-1] ** 2).sum() for k in (0, 1))
+        c = B(lift((x + 1j * y) / 40)) * 40 ** 2 / 24 / (4 * np.pi)                                                 # next term of the lattice energy: -(J/24) int |d_x^2 m|^2 + |d_y^2 m|^2, for size 1
+        for l in (1.5, 2, 3, 4, 6, 8, 12, 16, 24, 32): m = lift((x + 1j * y) / l); E = ((1 - (m[:, 1:] * m[:, :-1]).sum(-1)).sum() + (1 - (m[1:] * m[:-1]).sum(-1)).sum()) / 4 / np.pi; q = -charge(m, True).sum(); out['size'].append([l, float(E / q)]); print('size %4.1f a: E/(4 pi J |Q|) = %.5f    formula 1 - %.3f (a/size)^2 = %.5f' % (l, E / q, c, 1 - c / l / l))
+        out['c'] = float(c); r = np.random.default_rng(3); low = 9
+        for s in range(6 if quick else 24):                                                                         # random arrows run downhill, only J acts: every picture gives a point (|Q|, E)
+            m = r.normal(size=(64, 64, 3)); m /= np.linalg.norm(m, axis=-1, keepdims=True)
+            for k in range(60): slide(m, 1., 0., 0., 0., .1, 25 if k < 30 else 100); q = abs(round(charge(m).sum())); E = energy(m, 1., 0., 0., 0.); out['cloud'].append([s, q, E]); low = min(low, E / (4 * np.pi * q) if q else 9)
+        print('lowest E/(4 pi J |Q|) in %d pictures of arrows that run downhill from chaos: %.3f   (bound for smooth arrows: 1)' % (len(out['cloud']), low))
+        N = 72; x, y = grid(N); w = (x + 1j * y) / 4 * np.exp(1j * np.pi / 2); m = lift(w); k = np.clip((np.hypot(x, y) - 24) / 11, 0, 1)[..., None]; m = m * (1 - k) + np.array([0, 0, 1.]) * k; m /= np.linalg.norm(m, axis=-1, keepdims=True); film = []; line = []; t = 0
+        while t < 3000 and len(line) < 2000:                                                                          # one covering with only J on the lattice: it shrinks and falls between the atoms
+            q = charge(m).sum(); line.append([t, radius(m), energy(m, 1., 0., 0., 0.) / 4 / np.pi, float(q)]); film.append(m.astype(np.float32).copy()); R = radius(m); n = 5 if R < 1.8 else 20 if R < 3 else 60; spin(m, 1., 0., 0., 0., .5, .05, n); t += n * .05
+            if round(q) == 0 and len(line) > 25 and round(line[-20][3]) == 0: break
+        out['fall'] = line; np.savez_compressed(OUT + '_fall.npz', m=np.array(film)[:, 12:60, 12:60], line=np.array(line)); print('one covering on the lattice, only J: radius %.1f a at the start, gone after t = %.0f; energy before the fall %.3f x 4 pi J' % (line[0][1], next((l[0] for l in line if round(l[3]) == 0), -1), next((a[2] for a, b_ in zip(line, line[1:]) if round(b_[3]) == 0), -1)))
+    if MODE == 'relax':
+        p, N, h, S = 12, 72, .5, int(next((a[4:] for a in sys.argv if a.startswith('seed')), 4)); D = np.tan(2 * np.pi / p); b = h * D * D; seed(S); g = np.random.default_rng(S); m = g.normal(size=(N, N, 3)); m /= np.linalg.norm(m, axis=-1, keepdims=True); fr = 240; per = 6 if quick else 60; Ts = np.geomspace(1.6, .03, fr); F = []; Q = []; E = []
+        for T in Ts: bath(m, T, 1., D, b, per); F.append(m.astype(np.float32).copy()); q = charge(m).sum(); assert abs(q - round(q)) < 1e-6; Q.append(int(round(q))); E.append(energy(m, 1., D, b, 0.) / N / N)
+        settle(m, 1., D, b); q = round(charge(m).sum()); k = abs(np.fft.fftshift(np.fft.fft2(m[..., 2] - m[..., 2].mean()))) ** 2; np.savez_compressed(OUT + '.npz', m=np.array(F, np.float16), Q=np.array(Q), T=Ts, E=np.array(E), last=m, S=k, p=p, h=h); i = np.unravel_index(k.argmax(), k.shape)
+        print('cooling from chaos: Q in the pictures from %d over %d to %d; at rest Q = %d; the strongest spot of the Fourier transform at |k| = %.3f (2 pi/p = %.3f)' % (Q[0], Q[len(Q) // 2], Q[-1], q, 2 * np.pi / N * np.hypot(i[0] - N // 2, i[1] - N // 2), 2 * np.pi / p)); out = dict(Q=Q, T=Ts.tolist(), E=E)
+    if MODE == 'phases':
+        p = 12 if quick else 20; D = np.tan(2 * np.pi / p); out = dict(p=p, rows=[]); hs = (.2, .3, .5, .7, .8, .9) if quick else (.15, .2, .25, .3, .4, .5, .6, .7, .75, .8, .85, .9)
+        for h in hs: a, (c, n) = screw(p, h) / D ** 2, crystal(p, h); out['rows'].append([h, a, c / D ** 2, n / p]); print('h = %.2f: energy per area in D^2/J:  screw %.4f   skyrmions %.4f (distance %.2f L_D)   all up 0' % (h, a, c / D ** 2, n / p))
+        R = np.array(out['rows']); z = lambda d: next(R[i, 0] + (R[i + 1, 0] - R[i, 0]) * d[i] / (d[i] - d[i + 1]) for i in range(len(d) - 1) if d[i] * d[i + 1] < 0); out['h1'], out['h2'] = float(z(R[:, 1] - R[:, 2])), float(z(R[:, 2])); print('skyrmions are cheapest between h = %.3f and %.3f' % (out['h1'], out['h2']))
+    if MODE == 'death':
+        p, N = 16, 64; D = np.tan(2 * np.pi / p); LD = 2 * np.pi / D; h = .8; m = settle(one(N, .22 * p), 1., D, h * D * D); film = []; line = []
+        while len(line) < 400:
+            R = radius(m); q = charge(m).sum(); line.append([h, R / LD, energy(m, 1., D, h * D * D, 0.), float(q)]); film.append(m.astype(np.float32).copy())
+            if round(q) == 0: break
+            h *= 1.015; settle(m, 1., D, h * D * D, tol=1e-5, most=30)
+        np.savez_compressed(OUT + '.npz', m=np.array(film), line=np.array(line)); out = dict(p=p, line=line); print('one skyrmion in a growing field: Q = %d until h = %.2f, radius there %.2f a, then Q = 0' % (round(line[0][3]), line[-2][0], line[-2][1] * LD))
+    json.dump(out, open(OUT + '.json', 'w')); print('%.0f s' % (time.time() - t0))
