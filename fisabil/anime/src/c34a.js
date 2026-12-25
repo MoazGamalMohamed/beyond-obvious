@@ -1,8 +1,8 @@
 // Case 34, scenes 1-3: the needle that turns by itself, the lecture hall in Copenhagen with the current and the magnet who do not speak to each other, the small movement nobody noticed.
-import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; import { openHand } from './hand.js';
+import { guard, calmHands } from './guard.js'; import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; import { openHand } from './hand.js';
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export const TEAL = ['#2f8a86', '#0e3e46'], RUST = ['#cc6a3a', '#5a2412'], AMB = ['#f6be58', '#cc6a26'], CREAM = ['#fff2d0', '#ecc88c'], SLATE = ['#5c8c94', '#1c3c48'], PINE = ['#4a8a6c', '#173c36'], LEAF = ['#8cc46a', '#2f6a44'], SAND = ['#f0d498', '#c8904c'], MINT = ['#bfe0d0', '#7ab8a4'], NAVY = ['#2c5a88', '#0e2346'], DARK = ['#24424c', '#0c1a22'];
-export function build(k) {
+export function build(k) { guard(k);
   const { st, lab, Y, Or, Am, L, A, B, wA, wB, shot3, rays, flash, add, INK, poly, line, act, L3, circ, rr, fillBg, stickers, inF, inR, cw, cut, confetti, spot, qm, el, limb, star8, at, path13: path, tayf, glow19: glow, lin, rad, eye2, mouth, P2 } = k; const { ndl34: ndl, cur34: cur, bat34: bat, mag34: mag, comp34: comp, wire34: wire, spoon34: spoon, stu34: stu, dial34: dial } = k;
   const pt = HAND.open, op = HAND.open, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   k.GUYS = [0, 1, 2, 5, 3, 4].map((i, n) => ({ ...k.MEN[i], beard: null, long: 0, tash: n == 2 ? k.MEN[i].hair : null, hs: ['part', 'curl', 0, 'part', 'curl', 'part'][n] }));
@@ -11,7 +11,7 @@ export function build(k) {
   const two = k.two = (i, w, f1, f2, o) => cuts(i, [w], [f1, f2], o);
   const st3 = k.st3 = (z = 27, y = 1.33, dz = 3, r = 0) => stickers(cam(z, [0, y + .05, dz], [0, y, 0], r)); const tst = k.tst = () => stickers(cam(29, [0, 1.07, 3], [0, 1.01, 0]));
   const pop = k.pop = (t, a, d = .3) => back(seg(t, a, a + d)); const RP = k.RP = [-1, -.5, 0], LP = k.LP = [1, -.5, 0]; const sunb = k.sunb = (g, x, y, t, c = 'rgba(255,240,180,.2)') => rays(g, x, y, t, [c, 'rgba(0,0,0,0)'], 16, .25);
-  const yq = k.yq = (f, t, o) => act(Y, f, t, o), or = k.or = (f, t, o) => act(Or, f, t, o), am = k.am = (f, t, o) => act(Am, f, t, o); const T0 = k.T0 = (x, y, z, h) => { lab.stool(k.S(), x, h, z); return [x, y, z]; };
+  const calm = calmHands(HAND), yq = k.yq = (f, t, o) => act(Y, f, t, calm(o)), or = k.or = (f, t, o) => act(Or, f, t, calm(o)), am = k.am = (f, t, o) => act(Am, f, t, calm(o)); const T0 = k.T0 = (x, y, z, h) => { lab.stool(k.S(), x, h, z); return [x, y, z]; };
   const tun = k.tun34 = (g, x, y, r, a = .75) => { const q = g.createRadialGradient(x, y, r * .5, x, y, r); q.addColorStop(0, 'rgba(6,14,20,0)'); q.addColorStop(1, `rgba(6,14,20,${a})`); g.fillStyle = q; g.fillRect(-60, -60, W + 120, H + 120); };
   // the table from above: warm planks, a soft pool of candle light
   const desk = k.desk34 = (g, t, o = {}) => { const { x = 960, y = 470, a = .55, c = ['#a8703e', '#9c6636', '#b07a46'] } = o; for (let i = 0; i < 7; i++) { g.fillStyle = c[i % 3]; g.fillRect(-60, -40 + i * 172, W + 120, 172); g.fillStyle = 'rgba(70,38,18,.45)'; g.fillRect(-60, -40 + i * 172, W + 120, 7); } const R = rng(71); for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(90,52,26,.14)'; g.fillRect(R() * W, R() * H, 160 + 300 * R(), 5); } glow(g, x, y, 820 + 26 * Math.sin(t * 9), '255,206,120', .3); tun(g, x, y, 1350, a); };

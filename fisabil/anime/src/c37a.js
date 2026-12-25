@@ -1,8 +1,8 @@
 // Case 37, scenes 1-2: the doctor lifts a cup with a billion suspects and drinks it, somebody in his belly says hello; Perth, the kangaroo, the stomach whose wall burns, her sticky coat, and the hole in it.
-import * as THREE from 'three'; import * as E from './engine.js'; import { lerp, clamp, T as toon, outline } from './cast.js'; import { openHand } from './hand.js'; import { gum } from './lab37.js';
+import * as THREE from 'three'; import { guard, calmHands } from './guard.js'; import * as E from './engine.js'; import { lerp, clamp, T as toon, outline } from './cast.js'; import { openHand } from './hand.js'; import { gum } from './lab37.js';
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export const TEAL = ['#2f8a86', '#0e3e46'], RUST = ['#cc6a3a', '#5a2412'], AMB = ['#f6be58', '#cc6a26'], CREAM = ['#fff2d0', '#ecc88c'], SLATE = ['#5c8c94', '#1c3c48'], PINE = ['#4a8a6c', '#173c36'], LEAF = ['#8cc46a', '#2f6a44'], SAND = ['#f0d498', '#c8904c'], MINT = ['#bfe0d0', '#7ab8a4'], NAVY = ['#1c3e6e', '#0e2346'], SKY = ['#5cb4cc', '#fdf0c8'], EARTH = ['#d88a54', '#8a4228'];
-export function build(k) {
+export function build(k) { guard(k);
   const { st, lab, Y, Bm, L, A, B, wA, wB, shot3, rays, flash, add, INK, poly, line, act, circ, rr, fillBg, stickers, inF, inR, cw, cut, confetti, el, star8, at, path13: path, tayf, glow19: glow, lin, rad, eye2, mouth, cloud, warn } = k;
   const { ge37: ge, mini37: mini, sto37: sto, ac37: ac, pep37: pep, bk37: bk, in37: inn } = k; const pt = HAND.open, op = HAND.open, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const sh = k.sh = (i, fn, o = {}) => add(A(i) - .1, (o.e ?? A(i + 1)) - .1, (t, f, u) => fn(t, f, u, (o.e ?? A(i + 1)) - A(i)), { foot: 1, ...o });
@@ -10,7 +10,7 @@ export function build(k) {
   const two = k.two = (i, w, f1, f2, o) => cuts(i, [w], [f1, f2], o);
   const st3 = k.st3 = (z = 27, y = 1.33, dz = 3, r = 0) => stickers(cam(z, [0, y + .05, dz], [0, y, 0], r)); const tst = k.tst = () => stickers(cam(29, [0, 1.07, 3], [0, 1.01, 0]));
   const pop = k.pop = (t, a, d = .3) => back(seg(t, a, a + d)); const RP = k.RP = [-1, -.5, 0], LP = k.LP = [1, -.5, 0]; const sunb = k.sunb = (g, x, y, t, c = 'rgba(255,240,180,.2)') => rays(g, x, y, t, [c, 'rgba(0,0,0,0)'], 16, .25);
-  const yq = k.yq = (f, t, o) => act(Y, f, t, o), bq = k.bq = (f, t, o) => act(Bm, f, t, o);
+  const calm = calmHands(HAND), yq = k.yq = (f, t, o) => act(Y, f, t, calm(o)), bq = k.bq = (f, t, o) => act(Bm, f, t, calm(o));
   // the cup: straight laboratory glass, cloudy green broth, little curved ones float in it
   const cup = k.cup37 = new THREE.Group(); { const gl = new THREE.MeshPhysicalMaterial({ color: '#e8f8f4', transparent: true, opacity: .38, roughness: .1, side: THREE.DoubleSide }); const b = outline(new THREE.Mesh(new THREE.CylinderGeometry(.058, .052, .16, 26, 1, true), gl), .0024); cup.add(b); const w = cup.liq = new THREE.Mesh(new THREE.CylinderGeometry(.051, .047, 1, 26), toon('#c4d08a')); cup.add(w); for (let i = 0; i < 3; i++) { const q = new THREE.Mesh(new THREE.BoxGeometry(.018, .003, .002), toon('#1a0838')); q.position.set(0, -.03 + i * .03, .056); cup.add(q); } cup.set = v => { w.visible = v > .02; w.scale.y = .142 * v; w.position.y = -.074 + .071 * v; }; cup.set(.86); k.more(cup); }
   const up = k.up37 = (o, ch, side, off = [0, 0, 0], rz = 0, s = 1) => { E.LIFE.held.add(ch.name + side); const p = k.wp(ch, side + 'Hand', [0, 0, 0]); o.visible = true; if (o.parent !== k.S()) k.S().add(o); o.position.set(p.x + off[0], p.y + off[1], p.z + off[2]); o.rotation.set(0, 0, rz); o.scale.setScalar(s); };

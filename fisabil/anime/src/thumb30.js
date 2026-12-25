@@ -6,7 +6,7 @@ window.boot = async (sc, tl) => { const TL = await (await fetch('/ep30/' + tl)).
 window.shoot = (f, q) => { const k = K0, { st, INK, glow19: glow, rr, line, rays, street30: street, meat30: meat, rz30: rz, flies30: flies } = k; const t = 2.1; k.hide(); k.clear();
   st.ov(g => { street(g, t, { seed: 21 }); g.fillStyle = 'rgba(20,40,60,.4)'; g.fillRect(-20, -20, W + 40, H + 40); glow(g, 1230, 600, 640, '255,226,140', .55);
     flies(g, 1230, 380, 7, 620, t, 1.7);
-    rz(g, 400, 1130, 2.25, t, { look: [.9, -.5], wide: .6, brow: -.25, note: 0, hands: [[-128, -110], [215, -330]] });
+    rz(g, 400, 1130, 2.25, t, { look: [.9, -.5], wide: .6, brow: -.25, note: 0, hands: [[-128, -110], [120, -230]] });
     meat(g, 1250, 60, 1.75, t, { string: 200, spec: 1, hat: 1, laugh: 0, hands: [[-215, 345], [235, 90]], sw: .06, look: [-.6, .1] });
     rr(g, -40, 812, W + 80, 400, 0, '#1a1420', 0);
     E.text(g, 'هذا اللحم جاسوس!', 960, 936, 232, { rot: -.015, grad: ['#fff7b0', '#ffd21a', '#ff9a1a'], st: [[62, INK], [28, '#8a3416']] }); });

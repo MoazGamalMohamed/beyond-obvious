@@ -1,8 +1,8 @@
 // Case 35, scenes 1-2: the ball that knocks over the sticks one by one in Yaqzan's loft; the cellar in Paris after midnight, the thread burnt by a candle, the chalk line she leaves behind.
-import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; import { openHand } from './hand.js';
+import { guard, calmHands } from './guard.js'; import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; import { openHand } from './hand.js';
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export const TEAL = ['#2f8a86', '#0e3e46'], RUST = ['#cc6a3a', '#5a2412'], AMB = ['#f6be58', '#cc6a26'], CREAM = ['#fff2d0', '#ecc88c'], SLATE = ['#5c8c94', '#1c3c48'], PINE = ['#4a8a6c', '#173c36'], LEAF = ['#8cc46a', '#2f6a44'], SAND = ['#f0d498', '#c8904c'], MINT = ['#bfe0d0', '#7ab8a4'], NAVY = ['#2c5a88', '#0e2346'], DARK = ['#24424c', '#0c1a22'], SKY = ['#8fd0dc', '#fbf0cc'];
-export function build(k) {
+export function build(k) { guard(k);
   const { st, lab, Y, Fo, L, A, B, wA, wB, shot3, rays, flash, add, INK, poly, line, act, L3, circ, rr, fillBg, stickers, inF, inR, inL, cw, cut, confetti, spot, qm, el, limb, star8, at, path13: path, tayf, glow19: glow, lin, rad, eye2, mouth, P2 } = k; const { kb35: kb, wi35: wi, ea35: ea, vi35: vi, floor35: floor, house35: house, rope35: rope } = k;
   const pt = HAND.open, op = HAND.open, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   k.GUYS = [0, 1, 2, 5, 3, 4].map((i, n) => ({ ...k.MEN[i], beard: null, long: 0, tash: n == 2 ? k.MEN[i].hair : null, hs: ['part', 'curl', 0, 'part', 'curl', 'part'][n] }));
@@ -11,7 +11,7 @@ export function build(k) {
   const two = k.two = (i, w, f1, f2, o) => cuts(i, [w], [f1, f2], o);
   const st3 = k.st3 = (z = 27, y = 1.33, dz = 3, r = 0) => stickers(cam(z, [0, y + .05, dz], [0, y, 0], r)); const tst = k.tst = () => stickers(cam(29, [0, 1.07, 3], [0, 1.01, 0]));
   const pop = k.pop = (t, a, d = .3) => back(seg(t, a, a + d)); const RP = k.RP = [-1, -.5, 0], LP = k.LP = [1, -.5, 0]; const sunb = k.sunb = (g, x, y, t, c = 'rgba(255,240,180,.2)') => rays(g, x, y, t, [c, 'rgba(0,0,0,0)'], 16, .25);
-  const yq = k.yq = (f, t, o) => act(Y, f, t, o), fo = k.fo = (f, t, o) => act(Fo, f, t, o); const T0 = k.T0 = (x, y, z, h) => { lab.stool(k.S(), x, h, z); return [x, y, z]; };
+  const calm = calmHands(HAND), yq = k.yq = (f, t, o) => act(Y, f, t, calm(o)), fo = k.fo = (f, t, o) => act(Fo, f, t, calm(o)); const T0 = k.T0 = (x, y, z, h) => { lab.stool(k.S(), x, h, z); return [x, y, z]; };
   // the ball on her long wire: one swing takes 4 s in the loft and the hall, 3 s in the cellar
   const sw = k.sw35 = (t, a, T = 3) => a * Math.sin(t * TAU / T);
   const way = k.way35 = F => -(.12 + (F / 2 - .3) * TAU / 24); // the way of the ball when F sticks have fallen

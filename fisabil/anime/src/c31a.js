@@ -1,8 +1,8 @@
 // Case 31, scenes 1-3: a sweet melts in a pocket though nothing near it is hot; the pocket as a crime scene; Percy Spencer, the glowing tube, and the man who said "this is ordinary".
-import * as E from './engine.js'; import { lerp, clamp } from './cast.js';
+import { guard, calmHands } from './guard.js'; import * as E from './engine.js'; import { lerp, clamp } from './cast.js';
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export const TEAL = ['#2f8a86', '#0e3e46'], RUST = ['#cc6a3a', '#5a2412'], NIGHT = ['#143844', '#071a22'], AMB = ['#f6be58', '#cc6a26'], CREAM = ['#fff2d0', '#ecc88c'], SLATE = ['#5c8c94', '#1c3c48'], PINE = ['#4a8a6c', '#173c36'], SKY = ['#5cb8bc', '#fff0c4'], BRICK = ['#b8562e', '#4a1e10'], SAND = ['#f0d498', '#c8904c'], MINT = ['#bfe0d0', '#7ab8a4'], DEEP = ['#1f5a62', '#0a2830'];
-export function build(k) {
+export function build(k) { guard(k);
   const { st, lab, Y, Sp, L, A, B, wA, wB, shot3, rays, flash, add, INK, poly, line, act, L3, circ, rr, fillBg, stickers, inB, inH, inT, cw, cut, confetti, spot, qm, el, limb, star8, at, path13: path, tayf, glow19: glow, cross, lin, starsN, eye2, mouth, P2 } = k; const { candy31: candy, wave31: wave, wl31: wl, mol31: mol, ice31: ice, egg31: egg, man31: man, hat31: hat, oven31: oven, sq31: sq, kern31: kern, pop31: corn, tube31: tube, room31: room, kit31: kit, pock31: pock, plat31: plat, ket31: ket, net31: net, choc31: choc, num31: num } = k;
   const pt = HAND.open, op = HAND.open, fi = HAND.soft, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const sh = k.sh = (i, fn, o = {}) => add(A(i) - .1, (o.e ?? A(i + 1)) - .1, (t, f, u) => fn(t, f, u, (o.e ?? A(i + 1)) - A(i)), { foot: 1, ...o });
@@ -11,7 +11,7 @@ export function build(k) {
   const st3 = k.st3 = (z = 27, y = 1.33, dz = 3, r = 0) => stickers(cam(z, [0, y + .05, dz], [0, y, 0], r)); const tst = k.tst = () => stickers(cam(29, [0, 1.16, 3], [0, 1.1, 0]));
   const pop = k.pop = (t, a, d = .3) => back(seg(t, a, a + d)); const RP = k.RP = [-1, -.5, 0], LP = k.LP = [1, -.5, 0]; const sunb = k.sunb = (g, x, y, t, c = 'rgba(255,240,180,.2)') => rays(g, x, y, t, [c, 'rgba(0,0,0,0)'], 16, .25);
   k.shakeV = (t, t0, a, d = .4) => { const v = t - t0; if (v < 0 || v > d) return; const q = a * (1 - v / d); k.zoom(1.05, .5 + q / 1000 * Math.sin(t * 70), .5 + q / 700 * Math.cos(t * 61)); };
-  const sq_ = k.spq = (f, t, o) => act(Sp, f, t, o), yq = k.yq = (f, t, o) => act(Y, f, t, o); const rq = sq_;
+  const calm = calmHands(HAND), sq_ = k.spq = (f, t, o) => act(Sp, f, t, calm(o)), yq = k.yq = (f, t, o) => act(Y, f, t, calm(o)); const rq = sq_;
   const shade = k.shade31 = (g, a, c = '8,24,30') => { g.fillStyle = `rgba(${c},${a})`; g.fillRect(-60, -60, W + 120, H + 120); };
   const tun = k.tun31 = (g, x, y, r, a = .75) => { const q = g.createRadialGradient(x, y, r * .5, x, y, r); q.addColorStop(0, 'rgba(8,24,30,0)'); q.addColorStop(1, `rgba(8,24,30,${a})`); g.fillStyle = q; g.fillRect(-60, -60, W + 120, H + 120); };
   // a big loupe over the picture, and three suspects drawn small: fire, sun, stove

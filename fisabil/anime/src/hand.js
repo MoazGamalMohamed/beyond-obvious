@@ -21,5 +21,5 @@ export function closedHand(g, x, y, d, skin, r = 34, rot = 0) {
 // The hand at the end of a drawn arm: open when it is lifted, closed (relaxed) when it hangs or holds something. h = hand, S = shoulder, d = side (1 right, -1 left), r = size.
 export function autoHand(g, h, S, d, skin, r = 34, t = 0) {
   const ex = (S[0] + h[0]) / 2 + d * 34, ey = (S[1] + h[1]) / 2 + 40, dx = h[0] - ex, dy = h[1] - ey;
-  if (h[1] < S[1] + 10 && h[2] !== 'cl') openHand(g, h[0], h[1], r / 34 * .74, d, skin, t, d * Math.atan2(dx, -dy)); else closedHand(g, h[0], h[1], d, skin, r, Math.atan2(dy, dx) - Math.PI / 2);
+  if ((h[1] < S[1] + 10 || h[2] === 'dn' || h[2] === 'up') && h[2] !== 'cl' && h[2] !== 'hold') openHand(g, h[0], h[1], r / 34 * .74, d, skin, t, d * Math.atan2(dx, -dy)); else closedHand(g, h[0], h[1], d, skin, r, Math.atan2(dy, dx) - Math.PI / 2);
 }

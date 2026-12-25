@@ -1,8 +1,8 @@
 // Case 33, scenes 1-4: the cloud that does not move, the roof in Isfahan, every picture drawn twice, the blotch before the mouth of the big fish.
-import * as E from './engine.js'; import { lerp, clamp } from './cast.js';
+import { guard, calmHands } from './guard.js'; import * as E from './engine.js'; import { lerp, clamp } from './cast.js';
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export const TEAL = ['#2f8a86', '#0e3e46'], RUST = ['#cc6a3a', '#5a2412'], AMB = ['#f6be58', '#cc6a26'], CREAM = ['#fff2d0', '#ecc88c'], SLATE = ['#5c8c94', '#1c3c48'], PINE = ['#4a8a6c', '#173c36'], LEAF = ['#8cc46a', '#2f6a44'], SAND = ['#f0d498', '#c8904c'], MINT = ['#bfe0d0', '#7ab8a4'], NAVY = ['#2c5a94', '#0c1c4c'], DAWN = ['#5cb8bc', '#fff0c4'];
-export function build(k) {
+export function build(k) { guard(k);
   const { st, lab, Y, Su, Hu, Le, L, A, B, wA, wB, shot3, rays, flash, add, INK, poly, line, act, L3, circ, rr, fillBg, stickers, inF, inR, inH, cw, cut, confetti, spot, qm, el, limb, star8, at, path13: path, tayf, glow19: glow, cross, lin, rad, starsN, eye2, mouth, P2 } = k; const { gal33: gal, nsky33: nsky, puff33: puff, fish33: fish, glo33: glo, bst33: bst, man33: man, map33: map, lan33: lan, plt33: plt, pag33: pag, dome33: dome, badge33: badge, jar33: jar, days33: days, tape21: tape } = k;
   const pt = HAND.open, op = HAND.open, fi = HAND.soft, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   k.GUYS = [0, 1, 2, 5, 3, 4].map((i, n) => ({ ...k.MEN[i], beard: null, long: 0, hs: ['part', 'curl', 0, 'part', 'curl', 'part'][n], tash: n == 2 ? k.MEN[i].hair : null }));
@@ -11,7 +11,7 @@ export function build(k) {
   const two = k.two = (i, w, f1, f2, o) => cuts(i, [w], [f1, f2], o);
   const st3 = k.st3 = (z = 27, y = 1.33, dz = 3, r = 0) => stickers(cam(z, [0, y + .05, dz], [0, y, 0], r)); const tst = k.tst = () => stickers(cam(29, [0, 1.07, 3], [0, 1.01, 0]));
   const pop = k.pop = (t, a, d = .3) => back(seg(t, a, a + d)); const RP = k.RP = [-1, -.5, 0], LP = k.LP = [1, -.5, 0]; const sunb = k.sunb = (g, x, y, t, c = 'rgba(255,240,180,.2)') => rays(g, x, y, t, [c, 'rgba(0,0,0,0)'], 16, .25);
-  const yq = k.yq = (f, t, o) => act(Y, f, t, o), su = k.su = (f, t, o) => act(Su, f, t, o), hu = k.hu = (f, t, o) => act(Hu, f, t, o), le = k.le = (f, t, o) => act(Le, f, t, o);
+  const calm = calmHands(HAND), yq = k.yq = (f, t, o) => act(Y, f, t, calm(o)), su = k.su = (f, t, o) => act(Su, f, t, calm(o)), hu = k.hu = (f, t, o) => act(Hu, f, t, calm(o)), le = k.le = (f, t, o) => act(Le, f, t, calm(o));
   const tun = k.tun33 = (g, x, y, r, a = .75) => { const q = g.createRadialGradient(x, y, r * .5, x, y, r); q.addColorStop(0, 'rgba(8,16,40,0)'); q.addColorStop(1, `rgba(8,16,40,${a})`); g.fillStyle = q; g.fillRect(-60, -60, W + 120, H + 120); };
   // wind: long soft strokes; kk 0..1 strength; d = direction
   const wind = k.wind33 = (g, t, kk = 1, d = 1, n = 12, y1 = 780) => { const R = rng(17); for (let i = 0; i < n; i++) { const y = 60 + R() * y1, v = ((t * (1.1 + R()) + R() * 3) % 1.6) / 1.6, x = d > 0 ? lerp(-500, W + 300, v) : lerp(W + 300, -500, v); line(g, [0, 1, 2, 3, 4].map(j => [x + d * j * 90, y + 16 * Math.sin(j * 1.2 + i)]), `rgba(236,246,252,${.55 * kk * Math.sin(v * PI)})`, 9); } };

@@ -5,6 +5,8 @@ export function guard(k) { if (k.guarded) return; k.guarded = 1;
   k.zz = (g, x, y, t) => { for (let i = 0; i < 3; i++) { const q = (t * .4 + i / 3) % 1; k.circ(g, x + 40 * Math.sin(q * 5 + i), y + 90 - 170 * q, (12 + 16 * q) * Math.sin(q * Math.PI), '#dff6ee', 8); } };
   k.poof = (g, x, y, q, s = 1) => { if (q <= 0 || q >= 1) return; const r = Math.pow(Math.sin(Math.min(1, q * 1.02) * Math.PI), .55), e = .74 + .26 * q, P = [[-86, 24, 62], [70, -34, 72], [16, 66, 54], [-22, -58, 60], [112, 50, 42]]; for (const [a, b, R] of P) k.circ(g, x + a * s * e, y + b * s * e, R * s * r + 9 * Math.min(1, r * 4), k.INK); for (const [a, b, R] of P) k.circ(g, x + a * s * e, y + b * s * e, R * s * r, '#fff6dc'); };
 }
+// hands of the small 2D characters: h = hand, S = shoulder, d = side; a hand above the shoulder comes down in front of the body ([x, y, 'up'] stays)
+export const dn = (h, S, d) => h[2] == 'up' || h[2] == 'hold' || h[1] >= S[1] + 12 ? h : [S[0] + d * Math.max(30, Math.min(130, d * (h[0] - S[0]))), S[1] + 56 + .15 * (h[1] - S[1]), h[2] || 'dn'];
 // the same for the 3D people: hands above the chest come down in front of the body and open, unless the scene says up: 1
 export function calmHands(HAND) { const lerp = (a, b, q) => a + (b - a) * q, RP = [-1, -.5, 0], LP = [1, -.5, 0];
   const low = (h, d) => { if (!h || h[1] <= 1.16) return h; const w = Math.min(1, (h[1] - 1.16) / .14); return [lerp(h[0], d * .38, w), Math.min(h[1], 1.17), lerp(h[2], .34, w), w > .5 ? HAND.open : h[3]]; };

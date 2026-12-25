@@ -1,8 +1,8 @@
 // Case 32, scenes 1-3: an ear full of spots, the field by the sea, the three suspects.
-import * as E from './engine.js'; import { lerp, clamp } from './cast.js';
+import { guard, calmHands } from './guard.js'; import * as E from './engine.js'; import { lerp, clamp } from './cast.js';
 const { W, H, ease, out3, in3, back, seg, noise, text, cam, HAND, rng } = E; const PI = Math.PI, TAU = PI * 2;
 export const TEAL = ['#2f8a86', '#0e3e46'], RUST = ['#cc6a3a', '#5a2412'], NIGHT = ['#143844', '#071a22'], AMB = ['#f6be58', '#cc6a26'], CREAM = ['#fff2d0', '#ecc88c'], SLATE = ['#5c8c94', '#1c3c48'], PINE = ['#4a8a6c', '#173c36'], SKY = ['#5cb8bc', '#fff0c4'], LEAF = ['#8cc46a', '#2f6a44'], SAND = ['#f0d498', '#c8904c'], MINT = ['#bfe0d0', '#7ab8a4'], DEEP = ['#1f5a62', '#0a2830'], AUB = ['#4a3468', '#1c1230'];
-export function build(k) {
+export function build(k) { guard(k);
   const { st, lab, Y, Ba, L, A, B, wA, wB, shot3, rays, flash, add, INK, poly, line, act, L3, circ, rr, fillBg, stickers, inF, inR, inH, cw, cut, confetti, spot, qm, el, limb, star8, at, path13: path, tayf, glow19: glow, cross, lin, starsN, eye2, mouth, P2 } = k; const { ker32: ker, kr32: kr, cob32: cob, jmp32: jmp, cch32: cch, dah32: dah, prof32: prof, beads32: beads, rad32: rad, cell32: cell, skin32: skin, strip32: strip, thr32: thr, hall32: hall, plant32: plant, field32: field, bug32: bug, fly32: fly, bac32: bac, flw32: flw, nut32: nut, book32: book, heads32: heads, card32: card, whi32: whi, num31: num, brush32: brush } = k;
   const pt = HAND.open, op = HAND.open, fi = HAND.soft, so = HAND.soft, gr = HAND.grip, pi = HAND.pinch;
   const sh = k.sh = (i, fn, o = {}) => add(A(i) - .1, (o.e ?? A(i + 1)) - .1, (t, f, u) => fn(t, f, u, (o.e ?? A(i + 1)) - A(i)), { foot: 1, ...o });
@@ -10,7 +10,7 @@ export function build(k) {
   const two = k.two = (i, w, f1, f2, o) => cuts(i, [w], [f1, f2], o);
   const st3 = k.st3 = (z = 27, y = 1.33, dz = 3, r = 0) => stickers(cam(z, [0, y + .05, dz], [0, y, 0], r)); const tst = k.tst = () => stickers(cam(29, [0, 1.16, 3], [0, 1.1, 0]));
   const pop = k.pop = (t, a, d = .3) => back(seg(t, a, a + d)); const RP = k.RP = [-1, -.5, 0], LP = k.LP = [1, -.5, 0]; const sunb = k.sunb = (g, x, y, t, c = 'rgba(255,240,180,.2)') => rays(g, x, y, t, [c, 'rgba(0,0,0,0)'], 16, .25);
-  const bq = k.bq = (f, t, o) => { Ba.old(o.old); act(Ba, f, t, o); }, yq = k.yq = (f, t, o) => act(Y, f, t, o);
+  const calm = calmHands(HAND), bq = k.bq = (f, t, o) => { Ba.old(o.old); act(Ba, f, t, calm(o)); }, yq = k.yq = (f, t, o) => act(Y, f, t, calm(o));
   const shade = k.shade32 = (g, a, c = '8,24,30') => { g.fillStyle = `rgba(${c},${a})`; g.fillRect(-60, -60, W + 120, H + 120); };
   const tun = k.tun32 = (g, x, y, r, a = .75) => { const q = g.createRadialGradient(x, y, r * .5, x, y, r); q.addColorStop(0, 'rgba(8,24,30,0)'); q.addColorStop(1, `rgba(8,24,30,${a})`); g.fillStyle = q; g.fillRect(-60, -60, W + 120, H + 120); };
   const loupe = k.loupe32 = (g, x, y, r, rot = .7) => { at(g, x, y, 1, rot, g => { line(g, [[r + 6, 0], [r * 2.1, 0]], INK, 74); line(g, [[r + 20, 0], [r * 2.1, 0]], '#8a5a32', 48); }); circ(g, x, y, r, 'rgba(230,250,244,.12)', 0); g.beginPath(); g.arc(x, y, r, 0, 7); g.lineWidth = 46; g.strokeStyle = INK; g.stroke(); g.lineWidth = 24; g.strokeStyle = '#e8b03c'; g.stroke(); };
