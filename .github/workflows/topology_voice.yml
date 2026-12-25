@@ -1,0 +1,37 @@
+# Records the lines of the topology lectures on a free Kaggle graphics card. Started by a change of fisabil/topology/voice_job.json on the course branch.
+name: topology_voice
+on:
+  push:
+    branches: ["claude/project-thread-ugoeus"]
+    paths: ["fisabil/topology/voice_job.json"]
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            fisabil/topology/engine
+            fisabil/topology/voice_job.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet kaggle six
+      - name: Record, listen, choose
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: python fisabil/topology/engine/voice/kaggle/job.py fisabil/topology/voice_job.json out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voice
+          path: out
+          retention-days: 30
+          compression-level: 0

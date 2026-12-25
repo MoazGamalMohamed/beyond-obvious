@@ -50,7 +50,7 @@ const RL = 34, race = () => {                                             // 306
 };
 const bracket = () => {                                                   // 307
   page(P3, A`نريد: من يغلب؟`); wr(A`الثمن ناقص الحرارة في الإنتروبيا`, 1850, 270, 72, '307', 'w3', { c: K.w }); wr(M`F=\Or{\pi J\,\ln\frac{L}{a}}-\Rd{T}\cdot\Rd{2k_B\,\ln\frac{L}{a}}`, 220, 475, 116, '307', 'w3', { d: 2.2 });
-  wr(M`F=\big(\Or{\pi J}-\Rd{2k_BT}\big)\,\ln\frac{L}{a}`, 220, 765, 124, '307', 'w8', { d: 1.6 }); term(A`الطاقة الحرّة {m|F}`, A`free energy`, 1850, 960, 72, '307', .55, { c: K.w }); note(A`هي ما يبقى على الصفر أن يدفعه`, 1850, 1035, '307', .7, { z: 48 });
+  wr(M`F=\big(\Or{\pi J}-\Rd{2k_BT}\big)\,\ln\frac{L}{a}`, 220, 765, 124, '307', 'w8', { d: 1.6 }); term(A`الطاقة الحرّة {m|F}`, A`free energy`, 1850, 960, 72, '307', 'w14', { c: K.w }); note(A`هي ما يبقى على الصفر أن يدفعه`, 1850, 1035, '307', 'w15', { z: 48 });
 };
 // ---- 308-310: the bracket and its sign ----
 const Tu = t => { const c = .5, lo = .2; if (t < w('309', 1) - .2) return lo + .02 * Math.sin(t * 2); if (t < w('310', 1)) return lerp(lo, .86, io(lin(w('309', 1) - .2, w('309', 4) + .4, t))); return lerp(.86, c, io(lin(w('310', 1), w('310', 5), t))); };
@@ -65,12 +65,12 @@ const sign = () => {
 };
 const names = () => {                                                     // 311
   page(P3, null); card('kt', 480, 420, 760, fade('311', 0), { sweep: q('311', 'w4', 2.4, u => u) }); card('free', 1390, 350, 840, fade('311', 'w7'), { sweep: q('311', 'w8', 2, u => u) }); note(A`من محاضرة نوبل لكوسترليتز، صفحة 92 ، و {m|K_0=J/k_BT}`, 1810, 532, '311', 'w7', { z: 44 });
-  card('berez', 1390, 660, 840, fade('311', 'w11'), { sweep: q('311', 'w12', 1.6, u => u) }); note(A`والصفحة 89`, 1810, 780, '311', 'w11', { z: 44 }); wr(A`كوسترليتز وثاولس، 1973`, 480, 710, 72, '311', 'w4', { al: 'c' }); wr(A`بيريزينسكي، 1971`, 1180, 860, 72, '311', 'w15', { al: 'c' }); wr(A`the Berezinskii-Kosterlitz-Thouless transition`, 960, 985, 84, '9311', 0, { al: 'c', c: K.c });
+  card('berez', 1390, 660, 840, fade('311', 'w11'), { sweep: q('311', 'w12', 1.6, u => u) }); note(A`والصفحة 89`, 1810, 780, '311', 'w11', { z: 44 }); wr(A`كوسترليتز وثاولس، 1973`, 480, 710, 72, '311', 'w4', { al: 'c' }); wr(A`بيريزينسكي، 1971`, 1390, 858, 72, '311', 'w15', { al: 'c' }); wr(A`تحوّل بيريزينسكي وكوسترليتز وثاولس`, 960, 968, 72, '311', 'w16', { al: 'c', c: K.y }); wr(A`the Berezinskii-Kosterlitz-Thouless transition`, 960, 1046, 62, '9311', 0, { al: 'c', c: K.c });
 };
 const decay = () => {                                                     // 312: the agreement below and above the border
-  page(P3, null); const S = SIM.corr, a = axes(150, 220, 900, 700, [0, 21, 0, 1], { p: q('312', -.05, .5) }); alpha(fade('312', -.05), () => { put(A`المسافة {m|r/a}`, 1050, 1000, 58, { c: K.s }); put(A`الاتّفاق {m|C(r)}`, 170, 190, 58, { al: 'l', c: K.s }); });
+  page(P3, null); const S = SIM.corr, a = axes(150, 220, 900, 700, [0, 21, 0, 1], { p: q('312', -.05, .5) }); alpha(fade('312', -.05), () => { put(A`المسافة {m|r/a}`, 1050, 1000, 58, { c: K.s }); put(A`الارتباط {m|C(r)}`, 170, 190, 58, { al: 'l', c: K.s }); });
   if (S) { const cold = S.T.findIndex(T => T > .6), hot = S.T.length - 1; [[cold, K.g, 'w5', 1.6], [hot, K.r, 'w9', 1]].forEach(([i, c, cue, d]) => { const p = q('312', cue, d, u => u); S.r.forEach((r, j) => { if (r < 21 && r / 21 <= p) dot(a.X(r), a.Y(S.C[i][j]), 13, c); }); const f = i === hot ? r => S.A[i] * Math.exp(-r / S.xi[i]) / Math.sqrt(r) : r => S.A[i] * r ** -S.eta[i], A0 = i === hot ? 1 : S.C[i][3] * S.r[3] ** S.eta[i] / S.A[i]; line(Array.from({ length: 80 }, (_, k) => { const r = 1 + 20 * k / 79 * p; return [a.X(r), a.Y(A0 * f(r))]; }), { c, w: 5, dash: [16, 10], a: p > 0 ? 1 : 0 }); }); }
-  wr(A`قبل الحدّ: على مهل`, 1850, 320, 80, '312', 'w1', { c: K.g }); wr(M`C\sim\Big(\frac{a}{r}\Big)^{\eta}`, 1500, 480, 84, '312', 'w7', { al: 'c', d: .8 }); wr(A`بعد الحدّ: سريعًا`, 1850, 660, 80, '312', 'w8', { c: K.r }); wr(M`C\sim\ee^{-r/\xi}`, 1500, 800, 88, '312', 'w10', { al: 'c', d: .8 }); note(A`{m|\xi} : طول الترابط، correlation length`, 1850, 890, '312', .72, { z: 48 }); wr(A`وفي الحالين لا نظام`, 1850, 1010, 80, '312', 'w12', { c: K.y });
+  wr(A`قبل الحدّ: على مهل`, 1850, 320, 80, '312', 'w1', { c: K.g }); wr(M`C\sim\Big(\frac{a}{r}\Big)^{\eta}`, 1500, 480, 84, '312', 'w7', { al: 'c', d: .8 }); wr(A`بعد الحدّ: سريعًا`, 1850, 660, 80, '312', 'w8', { c: K.r }); wr(M`C\sim\ee^{-r/\xi}`, 1500, 800, 88, '312', 'w10', { al: 'c', d: .8 }); note(A`{m|\xi} : طول الارتباط، correlation length`, 1850, 890, '312', .72, { z: 48 }); wr(A`وفي الحالين لا نظام`, 1850, 1010, 80, '312', 'w12', { c: K.y });
 };
 
 // ---- 313-314: the dance hall from above. Gold turns with us (counter-clockwise), blue against us ----

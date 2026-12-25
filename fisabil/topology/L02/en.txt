@@ -23,23 +23,24 @@
 106|When the two arrows are parallel, the price is as low as it can be. And the larger J is, the stiffer the field.
 107|The arrow never leaves the plane, the plane of x and y. This is where the name comes from.
 108|And where do we find it in nature? In superfluid helium the arrow is the phase of the wave, as it was in the ring.
-109|And in thin magnets, the arrow is the magnet of the atom itself.
+109|And in thin magnets, the arrow is the magnetic moment of the atom.
+1091|Its source is a property that every electron carries, like its charge: spin.
 110|Neighbours do not differ much. So we use the small-angle approximation of the cosine.
 111|The price becomes the square of the gradient. And the gradient is how much the arrow turns with every step we walk.
 112|Keep this line. Everything that is left of today will come out of it.
-113|Now we heat. Heat shakes the ears, and waves run through the field.
+113|Now we heat. Heat shakes the ears, and waves run through the field. They are called spin waves.
 114|Does the arrow here know where the far arrow points?
 115|It is the whispering game: every neighbour whispers to the next, and with every whisper the words change a little.
 116|In a single row the error grows with the distance until the words are lost.
 117|In three dimensions the news arrives from all sides, and the parts correct one another.
 118|In two dimensions we are exactly on the border. So let us calculate.
-119|Heat is fair: it gives every wave the same share, half k T. This is the law of equal distribution.
+119|Heat is fair: it gives every wave the same share, half k T. This is the equipartition theorem.
 120|But a long wave is cheap, so it rises higher: the square of its height grows as the square of its length.
 121|We add up all the waves: from the shortest one to the one that fills the distance between the two arrows. And in two dimensions the logarithm appears.
 122|Its meaning: every time we double the distance, the error grows by the same amount.
 123|The error grows slowly, but it does not stop. So in a field without end there is no order.
 124|This is the theorem of Mermin and Wagner. Its full proof is in the written notes.
-125|And yet the agreement is not lost all at once. It weakens as a power of the distance. It is not order, and it is not chaos.
+125|But the agreement of two distant arrows, called correlation, is not lost all at once. It weakens as a power of the distance. It is not order, and it is not chaos. It is quasi-long-range order.
 126|But look: waves always spoil the order, in the cold and in the heat. So they do not make the jump.
 127|And a wave is smooth. We iron it like a shirt and it is gone. So what is it that never goes away?
 201|What do we want now? We want to know the price of a zero when it appears in the middle of the field.
@@ -57,7 +58,7 @@
 213|And we add up all the rings, from the first neighbour to the end of the field. This is the logarithm again!
 214|Read it like this: every time we double the field, the price grows by the same amount.
 215|In a field without end, the price of the zero has no end. So is it forbidden?
-216|Alone, yes. But look at two opposite zeros: this one turns with us, and that one turns the other way.
+216|Alone, yes. But look at two opposite zeros: this one turns with us, and that one turns the other way. So it is the antivortex.
 217|From far away we see one minus one. So the far arrows do not feel them.
 218|The price does not depend on the size of the field, but only on the distance between the two.
 219|The farther apart they are, the higher the price. As if a rope pulled each towards the other.
@@ -72,12 +73,12 @@
 304|So in how many places can the zero stand? We count all the squares of the field.
 305|Their number is the square of the length of the field. And the logarithm of a square is twice the logarithm.
 306|Did you see? The price is a logarithm, and the entropy is a logarithm. Both grow together, at the same speed!
-307|Now we subtract: the price minus the temperature times the entropy. The logarithm comes out of the bracket.
+307|Now we subtract: the price minus the temperature times the entropy. The logarithm comes out of the bracket. And this is the free energy.
 308|The whole answer is in this bracket. If it is positive, the price of the single zero grows with the field. We will not see it.
 309|If it becomes negative, the single zero gets cheaper as the field grows. Zeros break loose everywhere.
 310|Between the two there is a temperature at which the bracket is zero. There the whole material turns over.
-311|This is what Kosterlitz and Thouless wrote in 1973. Before them, Berezinskii had reached the idea.
-312|Below this border the agreement weakens slowly, and above it, it collapses fast. In both cases there is no order.
+311|This is what Kosterlitz and Thouless wrote in 1973. Before them, Berezinskii had reached the idea. And the transition carries their names.
+312|Below this border the correlation weakens slowly, and above it, it collapses fast. In both cases there is no order.
 313|What changed is the pairs. Imagine a ballroom: in the cold, every dancer holds the hand of a partner.
 314|And when the heat rises, the hands slip, and every dancer walks alone.
 315|We see it in the computer. Gold turns with us, and blue turns the other way.
@@ -90,14 +91,14 @@
 401|What do we want now? We want to know what really jumped in the experiment.
 402|We hold the field at its two ends and twist one of them. The field resists. This is the stiffness.
 403|In helium, the gradient of the phase is the velocity. We saw this in the ring whose current never stops.
-404|So the stiffness here means: how much of the mass slides without friction. And this is exactly what the cylinder measured.
+404|So the stiffness here means: how much of the mass slides without friction. And this is exactly what the cylinder measured. Its name is the superfluid density.
 405|Now let one vortex loose in a twisted field. When it crosses the whole field, it wipes out one full turn.
 406|This is the slip we met in our first meeting: the winding changes only when the zero crosses.
 407|So if there are many free ones, everything we twisted is lost. No stiffness is left.
 408|This is above the border. How large is the stiffness just below it? The bracket answers.
 409|Exactly at the border, pi J equals two k T. So the stiffness falls from this value to zero.
 410|And J here is the stiffness that we measure, after the pairs have weakened it. The full calculation is in the written notes.
-411|We write it in the language of helium: the sliding mass, divided by the temperature at the border.
+411|We write it in the language of helium: the superfluid density, divided by the temperature at the border.
 412|Look for the thickness. You will not find it! Nor will we find the surface that carries the helium. We find only the mass of the atom and two constants.
 413|For this reason one line gathers all the films.
 414|These are the points of the experiment, and this is the line of the theory. There is no number in the line that we tune by hand.
@@ -109,24 +110,25 @@
 420|At twice the temperature. The ratio is one and the same. If this doubles, that doubles.
 421|We still owe a debt from our first meeting, and the vortex is the one that will help us pay it.
 501|What do we want now? We want to prove what we borrowed: no current flows deep inside a superconductor.
-502|What is new here? The pairs have a charge. And a charge that flows makes a magnetic field.
-503|We write the current as we wrote it in the ring: the gradient of the phase, minus the magnetic potential.
+502|What is new here? The pairs of electrons, the Cooper pairs, have a charge. And a charge that flows makes a magnetic field.
+503|We write the current as we wrote it in the ring: the gradient of the phase, minus the vector potential. The curl of the vector potential gives the field.
 504|And we ask for the curl of this current. The gradient has no curl, so only the field is left.
 505|This is the equation of the London brothers.
 506|And we have Ampere's law: the current is what makes the field.
 507|So the field makes a current that opposes it. We join the two lines, and the field puts itself out.
 508|The solution is the exponential: every time we go one lambda deeper, the field drops to about one third.
-509|In metals lambda is tens of nanometres. So deep inside there is no field and no current. The debt is paid!
+509|Lambda is called the penetration depth, and in metals it is tens of nanometres.
+5091|So deep inside there is no field and no current. This is the Meissner effect. The debt is paid!
 510|Now put the vortex here. The arrow makes a full turn around it, however far we go.
 511|But far away there is no current. So the field has to cancel this gradient completely.
 512|We walk around the far circle and add up. Out comes the flux: Planck's constant over the charge of the pair.
-513|So the vortex here is a thread of field that carries one unit of flux. Not half of it, and not a quarter.
+513|So the vortex here is a thread of field that carries one flux quantum. Not half of it, and not a quarter.
 514|And the price is no longer endless. The arrows pay only out to the distance lambda.
 515|And if the price is finite, a field from outside can pay it.
 516|Watch: we raise the field around a square of superconductor. The vortices enter from the edges, one after another.
-517|They repel one another, so they line up. This is what Abrikosov predicted, and this is what the microscope showed later.
+517|They repel one another, so they line up in a lattice. This is what Abrikosov predicted, and this is what the microscope showed later.
 518|And remember: a vortex that crosses wipes out one turn of the current. So when the vortices move, resistance appears.
-519|Then how does the magnet in a hospital work? With impurities! We put them in on purpose, and they hold the vortices in place.
+519|Then how does the magnet in a hospital work? With impurities! We put them in on purpose, and they hold the vortices in place. This is flux pinning.
 520|The enemy we started with has become a guard.
 601|This is the whole board. On it are the three ideas we want to stay with you.
 602|First: waves spoil the order in two dimensions, but they do not make the jump. Remember the field of wheat.

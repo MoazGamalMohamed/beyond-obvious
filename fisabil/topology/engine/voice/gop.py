@@ -8,6 +8,7 @@ sys.path.insert(0, os.environ.get('HOWPUZZLE', os.path.dirname(os.path.abspath(_
 import ear
 torch.set_num_threads(int(os.environ.get('TH', '2')))
 from transformers import Wav2Vec2BertForCTC, Wav2Vec2BertProcessor, Wav2Vec2ForCTC, Wav2Vec2Processor
+EARDEV = os.environ.get('EARDEV', 'cpu')   # cuda:0 = the recognisers run on a graphics card
 SKIP = ("|", "[UNK]", "[PAD]", "<s>", "</s>", "sil")
 
 class Ear:
@@ -20,14 +21,14 @@ class Ear:
         for t, i in voc.items(): s.map[i] = 0 if t in SKIP else s.ix[ear.fold(t)]
     @property
     def m(s):
-        if s._m is None: s._m = (Wav2Vec2BertForCTC.from_pretrained(ear.REPO) if s.k == 0 else Wav2Vec2ForCTC.from_pretrained(ear.REPO2)).eval()
+        if s._m is None: s._m = (Wav2Vec2BertForCTC.from_pretrained(ear.REPO) if s.k == 0 else Wav2Vec2ForCTC.from_pretrained(ear.REPO2)).eval().to(EARDEV)
         return s._m
     def emit(s, a):
         d = os.environ.get('EMC', '/tmp/emc'); os.makedirs(d, exist_ok=True); f = f"{d}/{s.k}_{hashlib.md5(np.ascontiguousarray(a, dtype='float32').tobytes()).hexdigest()}.npy"
         if os.path.exists(f): return torch.from_numpy(np.load(f))
         E = s.emit0(a); np.save(f + f'.{os.getpid()}.npy', E.numpy()); os.replace(f + f'.{os.getpid()}.npy', f); return E
     def emit0(s, a):
-        with torch.no_grad(): lg = s.m(**s.f(a, sampling_rate=16000, return_tensors='pt')).logits[0]
+        with torch.no_grad(): lg = s.m(**{k: v.to(EARDEV) for k, v in s.f(a, sampling_rate=16000, return_tensors='pt').items()}).logits[0].float().cpu()
         pr = lg.softmax(-1)[:, :len(s.map)]; out = torch.zeros(len(pr), len(s.ph) + 1).index_add_(1, s.map[:pr.shape[1]], pr); return (out + 1e-8).log()
     def ll(s, E, seqs):
         n = len(seqs); L = torch.tensor([len(q) for q in seqs]); T = len(E); pad = torch.zeros(n, max(L), dtype=torch.long)
