@@ -6,8 +6,8 @@ Colours as before: gold = the integer (Q), cyan = curve and English names, red =
 One name per object: السهم **m**, كرة الجهات ball of directions, الارتفاع m_z, التغطية covering, عدد التغطيات Q, العقدة the knot (skyrmion), الصلابة J, اللولب D (Dzyaloshinskii-Moriya), المجال B, المجال الناشئ B_e.
 
 ## Symbols (film, notes, code)
-m unit vector of the arrow; θ in-plane angle; β angle from the vertical (m_z = cos β); r, φ place; n turns of the shadow; Q covering number; J stiffness; D screw; b = MB price of the field per area; h = bJ/D²;
-L_D = 2πJ/D pitch of the screw; R radius (circle with m_z = 0); Ω area on the ball; γ phase; Φ flux; B_e emergent field; R_0 normal Hall constant; P polarization; p_y sideways momentum; W width of the wave; V velocity of the knot;
+m unit vector of the arrow; θ in-plane angle; β angle from the vertical (m_z = cos β); r, φ place; n turns of the shadow; Q covering number; J stiffness; D screw; b = price of the field per area (b = D²/J at B = B_D, the natural field);
+L_D = 2πJ/D pitch of the screw; R radius (circle with m_z = 0); Ω area on the ball; γ phase; Φ flux; B_e emergent field; R_0 normal Hall constant; P polarization; p_y sideways momentum; L_y width of the wave; V velocity of the knot;
 α damping; G = ∫(∂_x m)²; F push; a lattice spacing.
 
 | Lines | Picture | Source |
@@ -27,17 +27,18 @@ L_D = 2πJ/D pitch of the screw; R radius (circle with m_z = 0); Ω area on the 
 | 230-231 | triangles on the ball; film: chaos cooled, Q in every picture | magnet.py relax |
 | 232-234 | half: core up, rim in the plane; hem on the equator | board |
 | 301-308 | E = (J/2)∫…; quarter turn, square ≥ 0, opened: E ≥ 4πJ|Q|; compare with the logarithm of the vortex | board |
+| 3081-3082 | film: arrows from chaos with only J; the price against time next to |Q|, it rests at 4πJ × 2 and 4πJ × 1, each knot that disappears is one step down | magnet.py bound (staircase) |
 | 309-312 | twice as large: slope half, square quarter, area four times; film: it shrinks and falls between four atoms; curve E(size) = 4πJ(1 − a²/6 size²) | magnet.py bound |
 | 313-318 | hand and mirror hand, spiral staircase; +R, −R², tug of war with the goat; one cheapest size | board |
 | 319-323 | film: cooling into the lattice; Fourier transform = six spots; card of the electron microscope (90 nm); cone against knots, thick crystal and thin film; radius against field: points on the curve of the radial equation, Q flat | magnet.py relax, profile; Yu 2010 |
 | 401-407 | electron with its arrow as a compass needle; loop on the ball; pen carried over an octant turns a quarter turn; γ = Ω/2; ledger: Lecture 5 | 3D, electron.py turn |
 | 408-412 | flux around a loop (Lecture 1); 2π = eΦ/ħ → Φ = h/e; B_e = (h/e)/cell = 13 T against 3 T | board |
 | 413-418 | pocket = knots = field; core against the field: minus; cards: 2.5 T and its correction (−13.15 T, factor 5); flux protected, resistance not | arXiv:1404.3734 |
-| 419-424 | film: wave over the knot, deflected; p_y W/h against Q: −2, −1, 0, 1 on one line; knot in an opposite knot: 0 | electron.py kick, look |
+| 419-424 | film: wave over the knot, deflected; p_y L_y/h against Q: −2, −1, 0, 1 on one line; knot in an opposite knot: 0 | electron.py kick, look |
 | 501-504 | reaction; spinning top; F = 4πQ V sideways; free kick in football; sign of Q chooses the side | cartoon, move.py |
 | 505-507 | wire with an edge; two layers, straight; card of the Grenoble paper (900 m/s) | move.py, Science 384, 307 |
 | 508-514 | crystal from the side: thread, cut, zero at the cut, arrows in all directions; zip on the surface | 3D, Science 340, 1076 |
 | 515-517 | film: the field rises, R falls, Q flat, then one jump | magnet.py death |
 | 601-623 | whole board, three ideas, ledger, three questions, four papers (the fourth with its comment and our mesh test), ball with two poles: next lecture | board, move.py mesh |
 
-Notes: every proof with its conditions (integer by layers and by the variation, lower bound, no size without a screw, radial equation, phase = half the area by the sphere's triangles as a borrowed line with the lattice identity, kick = hQ/W, Thiele equation, mesh error).
+Notes: every proof with its conditions (integer by layers and by the variation, lower bound, no size without a screw, radial equation, phase = half the area by the sphere's triangles as a borrowed line with the lattice identity, kick = hQ/L_y, Thiele equation, mesh error).
