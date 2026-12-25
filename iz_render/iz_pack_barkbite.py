@@ -86,8 +86,8 @@ def stage_duo(ctx, t, act, beat):
         E.kiki(ctx, t, "happy", "chin", (0.4, 0), dx=-80, dy=20, scale=0.66)
     elif act == "payoff":
         C.rest(ctx, t, act, beat)
-        hx, hy = C.bruno_at(t, 0, -330)
-        R.puppy(ctx, hx - 20, hy - 120, 1.0, col=PUP)
-        C.zzz(ctx, t, hx + 60, hy - 140, n=2, size=34)
+        # Dec 25: the sleeping puppy was on Bruno's head, hidden behind the recap card; now it naps on the grass
+        R.puppy(ctx, 930, GROUND_Y - 100, 1.0, col=PUP)
+        C.zzz(ctx, t, 975, GROUND_Y - 250, n=3, size=50)
     else:
         C.rest(ctx, t, act, beat)

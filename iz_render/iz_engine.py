@@ -128,7 +128,8 @@ FRAMES = {                      # (scale, centre x, centre y) of the visible win
     "cu_k": (1.52, KIKI_X, 960),
     "mid_b": (1.30, BRUNO_X, 900),
     "mid_k": (1.30, KIKI_X, 900),
-    "top":  (1.24, W / 2, 760),
+    # Dec 25: was (1.24, W / 2, 760), which put the caption bar across both faces in every explain opening
+    "top":  (1.12, W / 2, 880),
     # Dec 7: explain shots stay near the centre so wide signs/diagrams are never cropped (VIRAL E2)
     "exp_k": (1.16, 590, 960),
     "exp_b": (1.16, 490, 960),

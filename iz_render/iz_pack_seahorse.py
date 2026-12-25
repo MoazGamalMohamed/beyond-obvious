@@ -1,7 +1,7 @@
 """IZ-130 'Seahorse dads have the babies' (animal fact) - gag: an underwater baby party with a CONGRATS, MOM! banner;
 Bruno in a bubble helmet waits by the sea-sponge couch, then a cloud of tiny seahorses bursts from the DAD's pouch
 and Bruno flops onto the couch. Explain: Mom gives Dad the eggs, they grow in his pouch, up to 1,000 babies.
-Payoff: the banner now says CONGRATS, DAD! with babies swirling round."""
+Payoff: babies swirling round under the recap card (the banner was dropped Dec 25: it hid behind the card)."""
 import math
 import iz_engine as E
 from iz_engine import W, H, GROUND_Y
@@ -104,8 +104,7 @@ def paint_back(ctx, t, act, Pp):
             D.label(ctx, "UP TO 1,000", 285, 100, 34, (1.0, 0.86, 0.30), INK)
             ctx.restore()
     else:
-        sea_floor(ctx, t)
-        banner(ctx, t, "DAD")
+        sea_floor(ctx, t)    # Dec 25: no banner in the payoff; it sat behind the recap card with only its bunting ends showing
 
 
 def stage_duo(ctx, t, act, beat):

@@ -61,7 +61,7 @@ def paint_back(ctx, t, act, Pp):
         ctx.move_to(0, GROUND_Y + 60); ctx.curve_to(300, GROUND_Y + 20, 700, GROUND_Y + 90, W, GROUND_Y + 40)
         ctx.set_source_rgba(0.86, 0.72, 0.48, 0.8); ctx.set_line_width(60); ctx.stroke()            # the path
     elif act == "hook":
-        F.bounce_row(ctx, t, beat, lambda x, y, i: P.banana(ctx, x, y + 50, 1.0, rot=0.4 * math.sin(t * 3 + i)), amp=150)
+        F.bounce_row(ctx, t, beat, lambda x, y, i: R.big_eye(ctx, x, y + 50, 50, look=(math.sin(t * 2.4 + i), 0.15), vein=False), amp=150)   # Dec 25: eyes, not yellow-on-yellow bananas
     elif act == "explain":
         C.sign(ctx, t, "WATCH CAREFULLY", (0.30, 0.62, 0.36))
         a = C.pop(t)
