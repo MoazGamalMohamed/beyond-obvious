@@ -122,10 +122,10 @@ class Shower:
             if q <= 0:
                 o.location = (0, 0, -40)
             elif q < 1:
-                o.location, o.rotation_euler = (x + .25 * math.sin(3 * q + a), y, lerp(self.top, z0, q ** 1.4)), (w * 2 * (1 - q) + PI / 2, a + w * (1 - q), a)
+                o.location, o.rotation_euler = (x + .25 * math.sin(3 * q + a), y, lerp(self.top, z0, q ** 1.4)), (w * 2 * (1 - q) - PI / 2, 0, a + w * (1 - q))
             else:
                 b = .14 * abs(math.sin(9 * (q - 1) * fall)) * math.exp(-4 * (q - 1) * fall)
-                o.location, o.rotation_euler = (x + .25 * math.sin(3 + a), y, z0 + b), (PI / 2, a, a)
+                o.location, o.rotation_euler = (x + .25 * math.sin(3 + a), y, z0 + b), (-PI / 2, 0, a)
 
 
 # ---------------------------------------------------------------- the two of them
@@ -848,3 +848,99 @@ def cloud(par=None, s=1., seed=1, m=None):
         x = -1.05 + .21 * i
         ball(m, E, (x, r.uniform(-.2, .2), r.uniform(-.08, .10)), r.uniform(.24, .34) * (1.45 - .9 * abs(x)))
     return E
+
+
+def sheep(par=None, s=1.):
+    """A sheep like a small cloud on four sticks, faces -y. Returns (E, eyes)."""
+    E = K.empty("shp", (0, 0, 0), par)
+    E.scale = (s,) * 3
+    w = K.pbr("g_wol", (.80, .70, .48), .95, bump=1.2, bscale=18)
+    r = random.Random(6)
+    for i in range(34):
+        a, b = r.uniform(0, 2 * PI), r.uniform(-.9, 1.3)
+        ball(w, E, (.36 * math.cos(a) * math.cos(b), .42 * math.sin(a) * math.cos(b) + .05, .62 + .28 * math.sin(b)), r.uniform(.13, .19))
+    d = K.pbr("g_shd", (.24, .135, .060), .8, bump=.4, bscale=30)
+    ball(d, E, (0, -.44, .74), (.125, .16, .165), (.35, 0, 0))
+    for q in (-1, 1):
+        ball(d, E, (q * .17, -.36, .80), (.09, .03, .045), (0, q * .5, 0))
+        for y in (-.18, .30):
+            cyl(d, E, (q * .17, y, .19), .042, .38)
+    for i in range(5):
+        ball(w, E, (.05 * (i - 2), -.38, .93 - .01 * abs(i - 2)), .062)
+    ey = Eyes(E, (0, -.555, .80), .62, .10)
+    return E, ey
+
+
+def deer(par=None, s=1.):
+    """A deer, faces -y, 1.5 high with its antlers. Returns (E, head, eyes)."""
+    E = K.empty("der", (0, 0, 0), par)
+    E.scale = (s,) * 3
+    m, c = K.pbr("g_der", (.42, .215, .070), .9, bump=.6, bscale=40), K.pbr("g_dec", (.76, .62, .38), .9, bump=.5, bscale=40)
+    ball(m, E, (0, .12, .66), (.20, .38, .20))
+    ball(c, E, (0, -.12, .62), (.13, .17, .15))
+    for q in (-1, 1):
+        for y in (-.12, .38):
+            K.tube("der", [(q * .10, y, .56), (q * .11, y + .02, .28), (q * .11, y, .03)], .038, m, E, [1.3, .8, .8])
+    K.tube("der", [(0, -.16, .72), (0, -.27, .92), (0, -.31, 1.08)], .085, m, E, [1.3, 1, .9])
+    H = K.empty("drh", (0, -.33, 1.14), E)
+    ball(m, H, (0, 0, 0), (.115, .125, .12))
+    K.tube("der", [(0, -.05, -.02), (0, -.17, -.055), (0, -.24, -.065)], .068, m, H, [1.1, .85, .7])
+    ball(INK(), H, (0, -.285, -.045), (.034, .024, .026))
+    for q in (-1, 1):
+        ball(m, H, (q * .17, .04, .06), (.10, .025, .050), (0, -q * .35, 0))
+        K.tube("ant", [(q * .05, .03, .10), (q * .14, .05, .26), (q * .13, .04, .44)], .020, BONEW(), H, [1.2, 1, .5])
+        K.tube("ant", [(q * .125, .05, .23), (q * .23, .03, .32), (q * .25, .02, .42)], .015, BONEW(), H, [1, 1, .5])
+    ey = Eyes(H, (0, -.105, .030), .52, .115)
+    return E, H, ey
+
+
+def bear(par=None, s=1.):
+    """A bear that stands on its hind legs, faces -y, 1.9 high. Returns (E, head, eyes, jaw, arms); arms = [(q, tube, paw)]."""
+    E = K.empty("ber", (0, 0, 0), par)
+    E.scale = (s,) * 3
+    m, c = K.pbr("g_ber", (.155, .080, .034), .95, bump=1.3, bscale=24), K.pbr("g_bec", (.46, .29, .13), .9, bump=.8, bscale=30)
+    ball(m, E, (0, .05, .82), (.46, .40, .60))
+    ball(c, E, (0, -.17, .80), (.30, .22, .40))
+    for q in (-1, 1):
+        ball(m, E, (q * .24, .0, .24), (.19, .21, .28))
+        ball(m, E, (q * .25, -.13, .07), (.14, .20, .075))
+    H = K.empty("beh", (0, -.05, 1.50), E)
+    ball(m, H, (0, 0, .08), (.31, .28, .28))
+    ball(c, H, (0, -.24, .0), (.145, .15, .115))
+    ball(INK(), H, (0, -.385, .055), (.052, .035, .038))
+    J = ball(K.pbr("f_mth", (.14, .020, .004), .7), H, (0, -.335, -.055), (.07, .035, .012))
+    for q in (-1, 1):
+        ball(m, H, (q * .23, .04, .30), (.095, .05, .095))
+        ball(c, H, (q * .23, .0, .30), (.055, .03, .055))
+    ey = Eyes(H, (0, -.235, .155), .78, .12, brow=INK())
+    R_ = [(q, K.tube("ber", [(0, 0, .1 * i) for i in range(4)], .125, m, E, [1.1, 1.05, 1., 1.]), ball(m, E, (0, 0, 0), (.135, .12, .14))) for q in (-1, 1)]
+    return E, H, ey, J, R_
+
+
+def bear_arms(R_, a, b):
+    """a, b = the paws (screen right, screen left) in the bear's own space."""
+    for (q, o, p), e in zip(R_, (b, a)):
+        s, e = Vector((q * .36, -.02, 1.12)), Vector(e)
+        A.pts(o, [s, s.lerp(e, .35) + Vector((q * .08, 0, 0)), s.lerp(e, .7) + Vector((q * .06, 0, -.02)), e])
+        p.location = e
+
+
+def frog(par=None, s=1., m=0):
+    """A round pond frog for a choir, faces -y, .5 high. Returns (E, eyes, sac, mouth)."""
+    E = K.empty("frg", (0, 0, 0), par)
+    E.scale = (s,) * 3
+    g = K.pbr("g_frg%d" % (m % 3), ((.16, .30, .045), (.30, .33, .050), (.095, .235, .105))[m % 3], .35, coat=.7, bump=.3, bscale=26)
+    c = K.pbr("g_frc", (.72, .62, .30), .4, coat=.5)
+    ball(g, E, (0, .03, .20), (.24, .21, .19))
+    ball(c, E, (0, -.075, .17), (.19, .14, .155))
+    ball(g, E, (0, -.05, .33), (.215, .17, .115))
+    for q in (-1, 1):
+        ball(g, E, (q * .20, .04, .10), (.12, .17, .095))
+        K.tube("frg", [(q * .13, -.15, .14), (q * .16, -.21, .03)], .034, g, E)
+        for k in (-1, 0, 1):
+            ball(g, E, (q * .16 + .045 * k, -.255 + .01 * abs(k), .016), (.020, .034, .014))
+        ball(g, E, (q * .105, -.055, .435), (.072, .062, .068))
+    ey = Eyes(E, (0, -.095, .450), .62, .17)
+    sac = ball(c, E, (0, -.185, .225), .02)
+    mo = K.tube("frm", [(-.14, -.165, .335), (0, -.215, .305), (.14, -.165, .335)], .007, INK(), E, [.4, 1, .4])
+    return E, ey, sac, mo

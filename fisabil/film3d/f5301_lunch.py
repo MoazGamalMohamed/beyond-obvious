@@ -102,11 +102,11 @@ def s_drop(S, T):
         NP.location, NP.rotation_euler = (0, 4.855, .92), (-.15, 0, .06 * math.sin(3 * t))
         top = Vector((0, 5.05, 1.70))
         if u < .30:
-            SK.location, SK.rotation_euler = top + Vector((0, 0, 4.2 * (1 - h * h))), (PI / 2, 0, 5 * (1 - h))
+            SK.location, SK.rotation_euler = top + Vector((0, 0, 4.2 * (1 - h * h))), (-PI / 2, 0, 5 * (1 - h))
         else:
             a = top.lerp(Vector((.02, 4.72, 1.22)), sl)
             c = a.lerp(Vector((0, 4.25, .72)), dn ** 2)
-            SK.location, SK.rotation_euler = c + Vector((0, 0, -.05 * sq + .06 * (dn >= 1) * abs(math.sin(26 * (u - .76))) * math.exp(-20 * max(0, u - .76)))), (lerp(PI / 2, .35, sl) if dn < 1 else PI / 2 - .05, .25 * sl * (1 - dn), .1)
+            SK.location, SK.rotation_euler = c + Vector((0, 0, -.05 * sq + .06 * (dn >= 1) * abs(math.sin(26 * (u - .76))) * math.exp(-20 * max(0, u - .76)))), (lerp(-PI / 2, -.25, sl) if dn < 1 else -PI / 2 + .05, .25 * sl * (1 - dn), .1)
         SK.scale = (.95 * (1 + .22 * abs(sq)), .95 * (1 + .22 * abs(sq)), .95 * (1 - .15 * abs(sq)))
         PF.put(seg(u, .30, .44), (0, 5.0, 1.62), .8, .3)
         PL.location.z = .605 + .012 * math.sin(60 * u) * math.exp(-25 * max(0, u - .76)) * (u > .76)
@@ -368,7 +368,8 @@ def s_cloudk(S, T):
     """Is there a kitchen above the clouds? Up there, on one fat cloud, stands a stove with three steaming pots, a chimney, a line with dish cloths, a chair; nobody is there; a pan turns a chop over by itself; it flies too far and drops through a hole in the cloud."""
     P.air("high53", 1.8)
     CL = [cloud(None, s, i) for i, s in enumerate((2.6, 1.5, 1.8, 1.2, 2.2, 1.4))]
-    LO = ((0, 6.8, -.55), (-5.4, 13, -1.6), (5.6, 14, -.2), (-3.6, 9, -2.2), (2.5, 18, -2.8), (-8, 20, 1.2))
+    LO = ((0, 6.8, -.66), (-5.4, 13, -1.6), (5.6, 14, -.2), (-3.6, 9, -2.2), (2.5, 18, -2.8), (-8, 20, 1.2))
+    CL[0].scale.z = 1.35
     ST = K.empty("stv", (0, 0, 0))
     hb(PETR(), ST, (0, 0, .42), (.72, .34, .40), bevel=.05)
     hb(K.pbr("f_blk", (.030, .028, .020), .6), ST, (0, 0, .84), (.78, .38, .030), bevel=.015)

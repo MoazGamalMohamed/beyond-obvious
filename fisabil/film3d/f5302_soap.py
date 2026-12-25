@@ -88,7 +88,7 @@ def s_wheel(S, T):
         for tx, rz in ((c, 0), (a, PI)):
             F = K.empty("brf", (0, 0, 0), E)
             F.rotation_euler.x = rz
-            V.digits(tx, INK(), .62, .012, .004, F, (0, -.045, -.21))
+            V.digits(tx, INK(), .95, .012, .004, F, (0, -.045, -.30))
         BD.append(E)
     VN = Van(1.0)
     z, b = None, burghi()
@@ -103,7 +103,7 @@ def s_wheel(S, T):
         g = seg(u, .66, 1.0) ** 1.5
         y = lerp(3.2, 5.6, ease(d)) + 5.5 * g
         VN.put((lerp(-2.4, 0, ease(d)) + .05, y, .02), PI / 2 - .55 * (1 - ease(d)), t, y * 1.2, -.06 * math.sin(PI * seg(u, .24, .34)), 1.1)
-        bu(T, t, lt, b, lerp(-2.4, .05, ease(d)), y - .55, .0, z=1.38 + .02 * math.sin(20 * t), look=(.2 * math.sin(2 * t), .7), wide=1.3, brow=1.0, tilt=.05 * math.sin(3 * t), arms=(1.8, 1.8 + .6 * math.sin(9 * t) * (u > .6)), blink=lt - 2.0)
+        bu(T, t, lt, b, lerp(-2.4, .05, ease(d)), y - 1.30, .0, z=.24 + .02 * math.sin(20 * t), look=(.2 * math.sin(2 * t), .7), wide=1.3, brow=1.0, tilt=.05 * math.sin(3 * t), arms=(1.8, 1.8 + .6 * math.sin(9 * t) * (u > .6)), blink=lt - 2.0)
         for i, p in enumerate(PF):
             p.put((1.4 * t + i / 2) % 1 if (d < 1 or g > 0) else 0, (lerp(-2.4, 0, ease(d)), y - 1.2, .1), .6, .6)
         dolly(ease(u), (.75, -.6, 1.25), (-.30, .1, 1.75), (0, 7, 1.65), (0, 7, 1.85), lerp(21, 23, u), (.05, -.03))
@@ -129,7 +129,7 @@ def s_sip(S, T):
         p = KT.top(st)
         f.R.location = (1.45, 5.95, .0)
         R0 = Vector(f.R.location)
-        h1, h2 = p - R0 + Vector((0, -.02, -.15)), p - R0 + Vector((0, -.02, -.42))
+        h1, h2 = p - R0 + Vector((.03, -.02, -.50)), p - R0 + Vector((.03, -.02, -.72))
         f.pose(t, look=(-.9, -.3) if u < .4 else (-1, .2), wide=.8 + .3 * (u > .5), brow=.3 + .5 * (u > .5), yaw=-.35, blink=lt - 2.3, b=tuple(h1), a=tuple(h2))
         dp, sp, hc = ease(seg(u, .04, .16)), ease(seg(u, .20, .34)), [seg(u, .50 + .13 * i, .56 + .13 * i) for i in range(4)]
         j = sum(math.sin(PI * q) for q in hc)
@@ -235,7 +235,7 @@ def s_first(S, T):
             w = max(0, u - a)
             s = math.exp(-30 * w) * math.cos(70 * w) * (w > 0)
             o.location = (x, y, .06 + 3.6 * (1 - q * q) + .06 * abs(s)) if q > 0 else (0, 0, -30)
-            o.rotation_euler = (PI / 2 - .25 if q >= 1 else 6 * q, 0, x * 4)
+            o.rotation_euler = (-PI / 2 + .25 if q >= 1 else 6 * q, 0, x * 1.2)
             p.put(seg(u, a, a + .13), (x, y, .05), .45, .6)
         aw = seg(u, .20, .24)
         CT.put(t, (-.95, 3.35, .0), .45, 1.05, (.6, -.7) if u < .5 else (.3, -.8), .35 if u < .20 else 1.35, 0.05 if u < .20 else lt - 1.9, .3 if u > .2 else -.3, .30 * (1 - aw), 0, 0, .1 * aw)
@@ -348,7 +348,7 @@ def s_palm(S, T):
     cyl(LEATHER(), None, (0, 5.0, .28), .52, .60, n=70, bevel=.02)
     cyl(K.pbr("g_stp", (.64, .44, .20), .85, bump=.4, bscale=30), None, (0, 5.0, .585), .50, .012, n=70)
     H_ = K.empty("plm", (0, 5.0, .62))
-    wd = O.WOOD(2)
+    wd = K.pbr("g_plm", (.66, .46, .20), .6, coat=.3, bump=.4, bscale=12)
     V.lathe("plm", [(.16, -.02), (.15, .10), (.19, .20)], wd, H_, n=40, sy=.6)
     ball(wd, H_, (0, 0, .42), (.31, .085, .32))
     FN = []
@@ -446,7 +446,7 @@ def s_tape(S, T):
     for i in range(110):
         x, y = r.uniform(-9, 9), r.uniform(5.2, 14.6)
         o = steak((3, 3, 3, 0)[i % 4], None, r.uniform(.55, 1.15))
-        o.location, o.rotation_euler = (x, y, h(x, y) + .04), (PI / 2, 0, r.uniform(0, 6))
+        o.location, o.rotation_euler = (x, y, h(x, y) + .04), (-PI / 2, 0, r.uniform(0, 6))
     VN = Van(.9)
     z, b = ziad(), burghi()
     RL_ = K.empty("rel", (0, 0, 0))
