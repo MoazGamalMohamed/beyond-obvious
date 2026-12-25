@@ -5,7 +5,8 @@
 \usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
 \usepackage{polyglossia}
 \setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
-\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=/usr/share/fonts/opentype/fonts-hosny-amiri/]{Amiri-Regular.ttf}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
 \newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
 \renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
 \newcommand{\en}[1]{\textenglish{#1}}
@@ -263,9 +264,9 @@ $\mathbf v$ سرعة المائع، والطاقة هي $\tfrac12\rho_s\int v^2$
 
 الثمن المحدود يستطيع المجال الخارجيّ $H$ أن يدفعه: كلّ دوّامة تدخل توفّر $H\Phi_0$ لوحدة الطول. فتدخل الدوّامات حين
 \begin{equation}H>H_{c1}=\frac{\varepsilon}{\Phi_0}=\frac{\Phi_0}{4\pi\mu_0\lambda^2}\Big(\ln\frac\lambda{\xi_0}+0.497\Big).\label{eq:hc1}\end{equation}
-وللثمن المحدود نتيجة ثانية. في الخطوة الثالثة كان اللوغاريتم بلا نهاية هو الذي يمنع الدوّامة المفردة في البرد. هنا يقف عند $\lambda$، فتوجد عند كلّ حرارة فوق الصفر دوّامات حرّة قليلة، ولا يبقى انتقال حادّ. هذا معنى الجملة الأخيرة في ملخّص \en{Kosterlitz} و\en{Thouless}: \en{``This type of phase transition cannot occur in a superconductor nor in a Heisenberg ferromagnet''} \cite{kt1973}. لكنّ الغشاء الرقيق حالة خاصّة: إذا كان سُمكه $d_s\ll\lambda$ صنع التيّار فيه مجالًا ضعيفًا، ولم يُلغَ التدرّج إلّا بعد المسافة $\Lambda=2\lambda^2/d_s$ (\en{Pearl length} \cite{pearl}). هذه المسافة قد تزيد على حجم العيّنة، فيعود اللوغاريتم كاملًا ويُرى الانتقال \cite{beasley}. أمّا الشقّ الثاني من الجملة، وهو المغناطيس الذي يستطيع سهمه أن يخرج من المستوى، فهو موضوع المحاضرة 3.
+وللثمن المحدود نتيجة ثانية. في الخطوة الثالثة كان اللوغاريتم بلا نهاية هو الذي يمنع الدوّامة المفردة في البرد. هنا يقف عند $\lambda$، فتوجد عند كلّ حرارة فوق الصفر دوّامات حرّة قليلة، ولا يبقى انتقال حادّ. هذا معنى الجملة الأخيرة في ملخّص \en{Kosterlitz} و\en{Thouless}: \en{``This type of phase transition cannot occur in a superconductor nor in a Heisenberg ferromagnet''} \cite{kt1973}. لكنّ الغشاء الرقيق حالة خاصّة: إذا كان سُمكه $d_s\ll\lambda$ صنع التيّار فيه مجالًا ضعيفًا، ولم يُلغَ التدرّج إلّا بعد المسافة $\Lambda=2\lambda^2/d_s$ (\en{Pearl length} \cite{pearl}). هذه المسافة قد تزيد على حجم العيّنة، فيعود اللوغاريتم كاملًا ويُرى الانتقال \cite{beasley,leggett}. أمّا الشقّ الثاني من الجملة، وهو المغناطيس الذي يستطيع سهمه أن يخرج من المستوى، فهو موضوع المحاضرة 3.
 
-الدوّامات المتشابهة تتنافر فتصطفّ في شبكة مثلّثات. تنبّأ بها أبريكوسوف \cite{abrikosov}، ثمّ صُوّرت بمجهر نفقيّ \cite{hess}.
+الدوّامات المتشابهة تتنافر فتصطفّ في شبكة مثلّثات. تنبّأ بها أبريكوسوف \cite{abrikosov}، ثمّ رآها \en{Essmann} و\en{Träuble} سنة 1967: رشّا على السطح حبيبات مغناطيسيّة دقيقة تتجمّع حيث يخرج المجال، وصوّراها بمجهر إلكترونيّ \cite{essmann}. وبعد عشرين سنة صوّر المجهر النفقيّ القلب نفسه \cite{hess}.
 
 %%FIG sheet
 
@@ -325,6 +326,8 @@ $\mathbf v$ سرعة المائع، والطاقة هي $\tfrac12\rho_s\int v^2$
 \bibitem{hu} C.-R. Hu, Phys. Rev. B \textbf{6}, 1756 (1972). \href{https://doi.org/10.1103/PhysRevB.6.1756}{doi:10.1103/PhysRevB.6.1756}
 \bibitem{pearl} J. Pearl, Appl. Phys. Lett. \textbf{5}, 65 (1964). \href{https://doi.org/10.1063/1.1754056}{doi:10.1063/1.1754056}
 \bibitem{beasley} M. R. Beasley, J. E. Mooij, T. P. Orlando, Phys. Rev. Lett. \textbf{42}, 1165 (1979). \href{https://doi.org/10.1103/PhysRevLett.42.1165}{doi:10.1103/PhysRevLett.42.1165}
+\bibitem{essmann} U. Essmann, H. Träuble, Phys. Lett. A \textbf{24}, 526 (1967). \href{https://doi.org/10.1016/0375-9601(67)90819-5}{doi:10.1016/0375-9601(67)90819-5}
+\bibitem{leggett} A. J. Leggett, \emph{Experimental tests of the BKT theory}, Lecture 12 of PHYS 598PTD, University of Illinois (2016). \href{https://courses.physics.illinois.edu/phys598ptd/fa2016/L12.pdf}{courses.physics.illinois.edu}
 \bibitem{hess} H. F. Hess et al., Phys. Rev. Lett. \textbf{62}, 214 (1989). \href{https://doi.org/10.1103/PhysRevLett.62.214}{doi:10.1103/PhysRevLett.62.214}
 \bibitem{hadzibabic} Z. Hadzibabic et al., Nature \textbf{441}, 1118 (2006). \href{https://doi.org/10.1038/nature04851}{doi:10.1038/nature04851}
 \bibitem{sunami} S. Sunami et al., Science \textbf{382}, 443 (2023). \href{https://doi.org/10.1126/science.abq6753}{doi:10.1126/science.abq6753}
