@@ -2,7 +2,7 @@
   turn   a spin 1/2 is carried once round a closed path by a slowly turning field; the Schroedinger equation is solved step by step. The phase that remains after the
          energy phase is taken off is compared with half the area of the path on the ball. Paths: cones of many openings, and the path pole - equator - quarter turn - pole
   kick   a wave of electrons runs over a magnet: i hbar d psi/dt = [p^2/2m_e - (Delta/2) m(r).sigma] psi with two components, split steps with Fourier transforms.
-         The program knows no magnetic field, only arrows. Afterwards: mean sideways momentum times the width W of the wave, compared with h Q
+         The program knows no magnetic field, only arrows. Afterwards: mean sideways momentum p_y times the width L_y of the wave, compared with h Q (h = Planck's constant = 2 pi here)
   look   the same with a narrow wave, for the pictures
 Units: hbar = m_e = 1, lengths in grid steps. The arrows look down in the middle and up far away; n = number of turns around the middle, Q = -n."""
 import sys, json, time, numpy as np
@@ -57,12 +57,15 @@ if __name__ == '__main__':
         print('17 cones: largest distance of the phase from half the area = %.4f rad (falls like hbar/(gap T); smallest overlap %.4f)' % (worst, min(c[3] for c in out['cones'])))
         a = np.linspace(0, np.pi / 2, N // 3); o = 0 * a; p = np.concatenate([np.stack([np.sin(a), o, np.cos(a)], 1), np.stack([np.cos(a), np.sin(a), o], 1)[1:], np.stack([o, np.sin(a), np.cos(a)], 1)[::-1][1:]]); g, c = carry(p, 1., 1600.); print('pole - equator - quarter turn - pole: area %.5f (pi/2 = %.5f), phase %.4f, half the area %.4f' % (area(p), np.pi / 2, abs(g), np.pi / 4)); out['octant'] = [area(p), abs(g)]
     if MODE in ('kick', 'look'):
-        W, Nx, R, w, k, gap = (72, 256, 16., 6., 1.2, 1.2) if quick else (120, 432, 26., 10., 1.2, 1.2); x0 = -Nx * .3; X, Y = np.meshgrid(np.arange(Nx) - Nx / 2 + .5, np.arange(W) - W / 2 + .5, indexing='ij'); T = .6 * Nx / k; dt = .1
+        Ly, Nx, R, w, k, gap = (72, 256, 16., 6., 1.2, 1.2) if quick else (120, 432, 26., 10., 1.2, 1.2); x0 = -Nx * .3; X, Y = np.meshgrid(np.arange(Nx) - Nx / 2 + .5, np.arange(Ly) - Ly / 2 + .5, indexing='ij'); T = .6 * Nx / k; dt = .1
         if MODE == 'kick':
             for name, a in (('one knot', dict(n=1)), ('knot turned the other way', dict(n=-1)), ('double knot', dict(n=2)), ('knot inside an opposite knot', dict(n=1, ring=True)), ('all up', dict(n=0))):
-                m = texture(X, Y, R, a['n'], w, a.get('ring', False)); Q = covering(m).sum(); r = wave(m, k, gap, T, dt, x0, Nx / 18); r.pop('film'); r.update(Q=float(Q), kick=r['ky'] * W / 2 / np.pi); out[name] = r; print('%-30s Q = %+.4f   sideways momentum x W / h = %+.4f   (sent back %.1e, spin left behind %.1e)' % (name, Q, r['kick'], r['back'], r['flip']), flush=True)
-        else:
-            W = 128 if quick else 240; X, Y = np.meshgrid(np.arange(Nx) - Nx / 2 + .5, np.arange(W) - W / 2 + .5, indexing='ij'); films = {}
-            for name, a in (('minus', dict(n=1)), ('plus', dict(n=-1)), ('ring', dict(n=1, ring=True))): m = texture(X, Y, R, a['n'], w, a.get('ring', False)); r = wave(m, k, gap, T, dt, x0, Nx / 18, sy=R * .45, film=60); films[name] = r['film']; films['m_' + name] = m.astype(np.float32); out[name] = r['ky']; print(name, 'mean sideways momentum %.4f, angle %.1f degrees' % (r['ky'], np.degrees(np.arctan2(r['ky'], k))), flush=True)
+                m = texture(X, Y, R, a['n'], w, a.get('ring', False)); Q = covering(m).sum(); r = wave(m, k, gap, T, dt, x0, Nx / 18); r.pop('film'); r.update(Q=float(Q), kick=r['ky'] * Ly / 2 / np.pi); out[name] = r; print('%-30s Q = %+.4f   p_y L_y / h = %+.4f   (sent back %.1e, spin left behind %.1e)' % (name, Q, r['kick'], r['back'], r['flip']), flush=True)
+        else:                                                                # pictures: a narrow wave on one knot and on its opposite; a wave over the whole width on a knot inside an opposite knot
+            films = {}; B = lambda F: (np.sqrt(F / F.max()) * 255).astype(np.uint8)
+            for name, a, Ly, R, w, k, sy in (('minus', dict(n=1), 200, 16., 6., .8, 7.), ('plus', dict(n=-1), 200, 16., 6., .8, 7.), ('ring', dict(n=1, ring=True), 120, 26., 10., 1.2, None)):
+                if len(sys.argv) > 3 and name not in sys.argv[3:] and not quick: continue
+                Nx = 320 if sy else 432; X, Y = np.meshgrid(np.arange(Nx) - Nx / 2 + .5, np.arange(Ly) - Ly / 2 + .5, indexing='ij'); m = texture(X, Y, R, a['n'], w, a.get('ring', False)); r = wave(m, k, gap, .66 * Nx / k, dt, -Nx * .3, Nx / 18, sy=sy, film=30 if quick else 100)
+                films[name] = B(r['film']); films['m_' + name] = m.astype(np.float32); out[name] = dict(ky=r['ky'], angle=float(np.degrees(np.arctan2(r['ky'], k))), Ly=Ly, R=R); print(name, 'mean sideways momentum %.4f, angle %.1f degrees' % (r['ky'], out[name]['angle']), flush=True)
             np.savez_compressed(OUT + '.npz', **films)
     json.dump(out, open(OUT + '.json', 'w')); print('%.0f s' % (time.time() - t0))
