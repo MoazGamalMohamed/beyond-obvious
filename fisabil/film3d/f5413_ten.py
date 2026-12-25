@@ -514,7 +514,7 @@ def s_unroll(S, T):
     hb(O.WOOD(1), None, (0, 4.5, -.05), (6, 1.9, .05), bevel=0)
     for q in (-1, 1):
         hb(O.WOOD(1), None, (.35 + q * 1.55, 6.5, 1.6), (.14, .25, 1.65), bevel=.03)
-        hb(FELT(7), None, (.35 + q * 4.7, 6.6, 1.7), (3.0, .10, 1.8), bevel=0)
+        hb(FELT(7), None, (.35 + q * 4.7, 6.6, 1.7), (3.0, .10, 1.7), bevel=0)
     hb(O.WOOD(1), None, (.35, 6.5, 3.3), (1.70, .28, .14), bevel=.02)
     hb(FELT(7), None, (.35, 6.6, 4.4), (8, .10, 1.0), bevel=0)
     PTS = [(.35 + .55 * math.sin(.32 * i) * min(1, i / 6), 5.0 + .62 * i, .03 + (.0 if i < 3 else -.03 - .22 * min(1, (i - 2) / 3) + .02 * math.sin(i))) for i in range(34)]

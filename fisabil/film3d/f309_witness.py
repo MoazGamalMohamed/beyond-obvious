@@ -154,12 +154,12 @@ def s_needle(S, T):
 
 
 def s_ghost(S, T):
-    """A handkerchief of snow with two holes rises behind him. It is only the wind. There is no wind here."""
+    """A green jelly ghost rises behind him. It is only the wind. There is no wind here."""
     g, h, F = field(62., sat=(-16, 50, 12))
     b = S3.burghi()
     b.location, b.rotation_euler = (-.35, -.2, h(-.35, -.2)), (0, 0, .2)
     n, m = 90, 50
-    gm = K.pbr("gh", (.90, .95, 1), .6, sss=.4, emit=(.35, .55, 1), es=.25)
+    gm = K.pbr("gh", (.34, .82, .30), .5, sss=.4, emit=(.25, .95, .30), es=.35)
     G = K.mesh("ghost", [(0, 0, 0)] * (n * m), [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(m - 1) for i in range(n)], gm, None)
     dk = K.pbr("gk", (.01, .01, .03), .5)
     EY = [K.prim("uv_sphere", "ge", dk, None, scale=(.09, .05, .14), segments=36, ring_count=24) for _ in range(2)]

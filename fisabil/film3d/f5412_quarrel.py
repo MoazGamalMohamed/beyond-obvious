@@ -123,7 +123,7 @@ def s_panel(S, T):
         no = seg(u, .66, .70)
         for i, f in enumerate(PR):
             x = -.72 + .97 * i
-            f.o.location, f.o.rotation_euler = (x, 6.45, .02), (0, 0, (.25, 0, -.25)[i])
+            f.R.location, f.R.rotation_euler = (x, 6.45, .02), (0, 0, (.25, 0, -.25)[i])
             hx = .25 + (x - .25) * .55
             f.pose(t, (((.25 - x) * .4, -.6) if no < .5 else (.6 * math.sin(2 * t + 2 * i), 0)), 1.0 + .3 * bn, (.4, -.3, .5)[i], yaw=(.45 * math.sin((7, 5.2, 8.6)[i] * t) if no > .5 else 0), nod=.30 * bn, lean=.30 * bn, talk=0, blink=lt - 4.5 - .2 * i, a=(.25, -.42, 1.05 + .15 * bn), b=(-.25, -.36, .95))
             LN[i].location = (hx, 5.55, h + .62 + .03 * math.sin(3 * t + i)) if bn > .3 else (0, 0, -30)
@@ -184,7 +184,7 @@ def s_years(S, T):
         for i, f in enumerate(PR):
             x = (-1.25, .15, 1.50)[i]
             y = (5.7, 6.75, 5.7)[i]
-            f.o.location, f.o.rotation_euler = (x, y, .02), (0, 0, (.9, 0, -.9)[i])
+            f.R.location, f.R.rotation_euler = (x, y, .02), (0, 0, (.9, 0, -.9)[i])
             s = max(0, math.sin(4.2 * t + 2.1 * i))
             f.pose(t, ((.5, 0), (.7 * math.sin(3 * t), -.1), (-.5, 0))[i], 1.0, -.9, yaw=.15 * math.sin(4 * t + i), nod=.10 * s, lean=.12 * s, talk=s, blink=lt - 2.0 - .7 * i, a=(.20, -.30 - .18 * s, 1.0 + .25 * s), b=(-.20, -.30, .92))
         for o, i in BE:
@@ -289,8 +289,8 @@ def s_seesaw(S, T):
         for f, q, b_ in ((A1, -1, -.9), (A2, 1, .7)):
             g = max(0, q * a) / .24
             c = BD.matrix_basis @ Vector((q * 1.55, 0, .035))
-            f.o.location = c + Vector((0, 0, .10 * max(0, -q * a) / .24))
-            f.o.rotation_euler = (0, a * .6, -q * .35)
+            f.R.location = c + Vector((0, 0, .10 * max(0, -q * a) / .24))
+            f.R.rotation_euler = (0, a * .6, -q * .35)
             f.pose(t, (-q * .6, .0), 1.0 + .2 * g, b_ if st > .5 else .1, yaw=(.35 * math.sin(15 * t) if q < 0 else 0) * g, nod=(.25 * math.sin(15 * t) if q > 0 else 0) * g, talk=.9 * g, blink=lt - 2.6 - q, a=(.22 + .15 * (1 - g), -.32, 1.0 + .45 * (1 - g)), b=(-.22 - .15 * (1 - g), -.32, 1.0 + .45 * (1 - g)))
         eg.location = (.012 * math.sin(9 * t) * st, 0, .11)
         eg.rotation_euler = (0, -a * 1.2 + .10 * math.sin(9 * t) * st, 0)
@@ -337,7 +337,7 @@ def s_phone(S, T):
         bx = px - 1.05
         bu(T, t, lt, b, bx + .15 * ease(seg(u, .26, .34)), 5.15, .75, z=.02, look=(.8, .1), wide=1.1, brow=.1 + .7 * math.sin(2.4 * t) * (u > .4), tilt=.08 * math.sin(5 * t), arms=(1.5, 1.8 + .3 * (u > .28)), blink=lt - 2.9)
         fx, fy = 1.35, 5.45
-        f.o.location, f.o.rotation_euler = (fx, fy, .02), (0, 0, -.20)
+        f.R.location, f.R.rotation_euler = (fx, fy, .02), (0, 0, -.20)
         k = 0 if u < .46 else (1 if u < .64 else 2)
         ear = Vector((fx - .28, fy - .16, 1.42))
         kn = Vector((fx - .16, fy - .30, .50))
@@ -408,13 +408,13 @@ def s_ears(S, T):
             o.scale = (.085 - .010 * i, .07 - .008 * i, .11 + .04 * k)
         LI.data.energy = 30 + 8 * math.sin(11 * t)
         for k, (g, x, y, ro) in enumerate(((PL[0], -2.45, 5.55, .75), (PL[1], -.70, 5.95, -.35))):
-            g.o.location, g.o.rotation_euler = (x, y, h(x, y) + .03), (0, 0, ro)
+            g.R.location, g.R.rotation_euler = (x, y, h(x, y) + .03), (0, 0, ro)
             g.pose(t, ((.4, -.2), (-.3, -.3))[k], .9, .3, yaw=.10 * math.sin(1.5 * t + k), nod=.10 + .05 * math.sin(3 * t + k), talk=.6 * max(0, math.sin(5 * t)) * (k == 0) * (u < .4), blink=lt - 2.4 - k, a=(.25, -.30 - .08 * math.sin(2 * t), .92), b=(-.22, -.34, .95 + .10 * math.sin(2.4 * t)))
         p.put(t, (-1.85, 4.55, .02), .55, 1.15, (.3, .2), .8, lt - 3.1, .5, tail=.4, nod=-.1)
-        f.o.location, f.o.rotation_euler = (2.45, 6.55, .08), (0, 0, -.45)
+        f.R.location, f.R.rotation_euler = (2.45, 6.55, .08), (0, 0, -.45)
         f.pose(t, (-.2, .7) if u < .8 else (0, .8), .8, -.5, yaw=.08 * math.sin(2 * t), nod=-.08, talk=0, blink=lt - 3.9, a=(.30, -.06, 1.42), b=(-.30, -.06, 1.42))
         cz = ease(seg(u, .02, .14))
-        hh = f.o.matrix_basis @ Vector((0, .0, 1.60))
+        hh = f.R.matrix_basis @ Vector((0, .0, 1.60))
         CO_.location = hh + Vector((0, 0, .35 * (1 - cz) + .02))
         for e, W_, i in LT:
             a_ = .06 + .105 * i
@@ -535,10 +535,10 @@ def s_boat(S, T):
         c = c.lerp(Vector((.85, 5.0, .02)), w)
         ln = ease(seg(u, .54, .60)) * (1 - ease(seg(u, .72, .77)))
         dn = seg(u, .77, .80)
-        f.o.location = c + Vector((-.15 * dn, -.15 * dn, .10 * abs(math.sin(9 * t)) * dn + .05 * abs(math.sin(11 * t)) * (0 < w < 1)))
-        f.o.rotation_euler = (1.05 * ln, 0, lerp(.5, 1.9, w) * (1 - dn) + dn * (.15 + .5 * math.sin(4.5 * t)) if ln < .01 or dn > 0 else 1.9)
+        f.R.location = c + Vector((-.15 * dn, -.15 * dn, .10 * abs(math.sin(9 * t)) * dn + .05 * abs(math.sin(11 * t)) * (0 < w < 1)))
+        f.R.rotation_euler = (1.05 * ln, 0, lerp(.5, 1.9, w) * (1 - dn) + dn * (.15 + .5 * math.sin(4.5 * t)) if ln < .01 or dn > 0 else 1.9)
         f.pose(t, (.3, 0) if u < .5 else (0, -.2 + .4 * dn), 1.0 + .4 * (u > .62), .5 + .4 * dn, yaw=.1 * math.sin(3 * t), talk=.9 * dn, blink=lt - 3.3, a=(.10 + .12 * (1 - dn), -.34, .95 + .75 * dn), b=(-.10 - .12 * (1 - dn), -.34, .95 + .75 * dn))
-        e.location = f.o.matrix_basis @ Vector((0, -.36, 1.86)) if dn > .3 else (0, 0, -30)
+        e.location = f.R.matrix_basis @ Vector((0, -.36, 1.86)) if dn > .3 else (0, 0, -30)
         for o, i in GL:
             a = 2 * PI * i / 7 + 1.2 * t
             q = (1.1 * t + i / 7) % 1
