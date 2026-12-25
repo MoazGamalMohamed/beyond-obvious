@@ -5,6 +5,9 @@
       {"act": "status", "sessions": ["fs-draw-1", ...]}
       {"act": "fetch",  "sessions": ["fs-draw-1", ...]}    finished sessions only, into ./kg/<name>/
 
+A session may also be {"voice": [["F13", 0, 2, null], ["F12", 2, 6, [1, 3, 7]], ...]} = film, first take, number of takes, lines (null = all):
+it records on the two T4 cards (from Dec 26, 30 hours a week, one such session at a time) and leaves one v-<FILM>.zip of FLAC files a film.
+
 A session works through its list in parts of 60 frames; every finished part is one m-<CODE>-<first frame>.zip, the same
 content as a part of the GitHub run (every second frame drawn, the ones between made by tween.py)."""
 import json
@@ -60,6 +63,34 @@ for f in {out}-r/c_*.png; do tail -c 8 "$f" | grep -q IEND && cp "$f" {out}/; do
         print(code, a, b, len(glob.glob(out + "/c_*.png")), "pictures", int(time.time() - t), "s", flush=True)
 '''
 
+VOICE = r'''
+import glob, json, os, subprocess, sys, time, zipfile
+T0, WORK, SHA = time.time(), json.loads(r"""__WORK__"""), "__SHA__"
+W = "/tmp/w"
+subprocess.run(["bash", "-c", f"set -e; nvidia-smi -L; mkdir -p {W}; cd {W}; git init -q bo; cd bo; git remote add origin https://github.com/MoazGamalMohamed/beyond-obvious.git; "
+                f"git sparse-checkout set fisabil/film3d; git fetch -q --depth 1 --filter=blob:none origin {SHA}; git checkout -q FETCH_HEAD; pip install -q voxcpm 2>&1 | tail -1"], check=True)
+F = W + "/bo/fisabil/film3d"
+CARDS = max(1, subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout.count("GPU "))
+for film, first, takes, only in WORK:
+    if time.time() - T0 > 10.2 * 3600:
+        print("time is up before", film, flush=True)
+        break
+    J = json.load(open(f"{F}/jobs/{film}/voice_job.json", encoding="utf-8"))
+    L = [q for q in J["lines"] if only is None or q[0] - (0 if q[0] < 1000 else 1001) in only]
+    P, out = [], f"{W}/v/{film}"
+    for c in range(CARDS):
+        p = f"{W}/{film}_{c}.json"
+        json.dump({"lines": L[c::CARDS], "first": first}, open(p, "w"))
+        P.append(subprocess.Popen([sys.executable, F + "/colab_voice.py", p, out, str(takes)], env={**os.environ, "CUDA_VISIBLE_DEVICES": str(c), "HF_HUB_DISABLE_PROGRESS_BARS": "1"}))
+    print(film, len(L), "lines", [p.wait() for p in P], int(time.time() - T0), "s", flush=True)
+    import soundfile as sf
+    with zipfile.ZipFile(f"/kaggle/working/v-{film}.zip", "w") as z:
+        for p in sorted(glob.glob(out + "/*.wav")):
+            x, r = sf.read(p)
+            sf.write(p[:-3] + "flac", x, r)
+            z.write(p[:-3] + "flac", os.path.basename(p)[:-3] + "flac")
+'''
+
 
 def run(*c):
     r = subprocess.run(c, capture_output=True, text=True)
@@ -86,8 +117,10 @@ def main():
         if J["act"] == "push":
             d = f"/tmp/k/{name}"
             os.makedirs(d, exist_ok=True)
-            open(d + "/draw.py", "w").write(KERNEL.replace("__WORK__", json.dumps(J["sessions"][name])).replace("__SHA__", J["sha"]))
-            json.dump(dict(id=kid, title=name, code_file="draw.py", language="python", kernel_type="script", is_private=True, enable_gpu=False, enable_internet=True,
+            work = J["sessions"][name]
+            gpu = isinstance(work, dict)
+            open(d + "/draw.py", "w").write((VOICE if gpu else KERNEL).replace("__WORK__", json.dumps(work["voice"] if gpu else work)).replace("__SHA__", J["sha"]))
+            json.dump(dict(id=kid, title=name, code_file="draw.py", language="python", kernel_type="script", is_private=True, enable_gpu=gpu, enable_internet=True, **({"machine_shape": "NvidiaTeslaT4"} if gpu else {}),
                            dataset_sources=[], kernel_sources=[], competition_sources=[]), open(d + "/kernel-metadata.json", "w"))
             print(name, run("kaggle", "kernels", "push", "-p", d)[-300:], flush=True)
             continue
