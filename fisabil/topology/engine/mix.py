@@ -1,6 +1,6 @@
 """mix.py LECTURE_DIR tl.json LINES_DIR MUSIC_DIR OUT.wav : the sound of a lecture. Voice in the middle and always on top; a little music only where LECTURE_DIR/sound.json asks for it; a few soft bells made here from sines.
 sound.json: {"music": [[track, from, to, start second in the track, level in dB under the voice, fade in, fade out], ...], "bells": [[time, [frequencies], level in dB], ...]};
-times are written "ID" (start of a line), "ID:e" (its end), "ID:.4" (share of it), "ID:w3" (its 3rd word, from 0), with "+1.2" / "-.5" behind it if wanted; "0" and "end" also work."""
+times are written "ID" (start of a line), "ID:e" (its end), "ID:.4" (share of it), "ID:w3" (its 3rd word), with "+1.2" / "-.5" behind it if wanted; "0" and "end" also work."""
 import json, re, subprocess, sys
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -14,7 +14,7 @@ def at(t):
     l = TL['lines'][str(int(a))]
     if f is None: return l['s'] + o
     if f == 'e': return l['e'] + o
-    if f[0] == 'w': return l['w'][int(f[1:])][0] + o
+    if f[0] == 'w': return l['w'][int(f[1:]) - 1][0] + o
     return l['s'] + (l['e'] - l['s']) * float(f) + o
 
 

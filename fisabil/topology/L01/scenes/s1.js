@@ -20,7 +20,7 @@ const define = () => {                                                    // 112
   wr(M`x=r\cos\Y{\varphi}`, 1130, 300, 78, '113', .35); wr(M`y=r\sin\Y{\varphi}`, 1130, 400, 78, '113', .7);
   wr(M`\dd\varphi`, 1130, 540, 84, '114', .4, { c: K.y }); note(A`ما دار السهم في خطوة واحدة`, 1840, 538, '114', .5);
   const m = M`\Y{W}=\frac{1}{2\pi}\oint\dd\varphi`; wr(m, 1130, 760, 118, '115', .3, { d: 2.4 }); term(A`عدد اللفّ`, A`winding number`, 1840, 950, 78, '116', .1, { id2: '9116', f2: 0 });
-  if (on('116', .4)) { const b = B.span(m, 1130, 760, 118, 5); ring((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 62, { c: K.r, w: 5, p: q('116', .4, .7) }); wr(A`الطريق مغلق`, 1840, 622, 52, '116', .6, { c: K.r }); }
+  if (on('116', .4)) { const b = B.span(m, 1130, 760, 118, 5); ring((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 62, { c: K.r, w: 5, p: q('116', .4, .7) }); wr(A`الطريق مغلق`, 1876, 612, 52, '116', .6, { c: K.r }); }
 };
 
 const ambig = () => {                                                     // 117-122: the angle is ambiguous, its change is not
@@ -82,9 +82,9 @@ const idea1 = () => {                                                     // 145
 };
 
 const walkSim = () => {                                                   // 148-150: the goat walks, the sum is drawn
-  page(1, null); const a = at('148', .35), b = at('150', .62), u = linT(a, b); plane(X0, Y0 - 20, 420, 420, { lab: false }); group(0, -20, 1, () => { curve(0, 1, { a: .2, w: 3, dash: [2, 12] }); if (u > 0) curve(0, u); arrowTo(u, { c: K.w, w: 4, h: 18 }); pole(X0, Y0); const p = walk(u), p1 = walk(Math.min(1, u + .003)); goat(X0 + p[0] * S, Y0 - p[1] * S - 16, 1, p1[0] - p[0] >= 0 ? 1 : -1, u * 190, { still: u <= 0 || u >= 1 }); });
+  page(1, null); const a = at('148', .35), b = at('150', 'w7'), u = linT(a, b); plane(X0, Y0 - 20, 420, 420, { lab: false }); group(0, -20, 1, () => { curve(0, 1, { a: .2, w: 3, dash: [2, 12] }); if (u > 0) curve(0, u); arrowTo(u, { c: K.w, w: 4, h: 18 }); pole(X0, Y0); const p = walk(u), p1 = walk(Math.min(1, u + .003)); goat(X0 + p[0] * S, Y0 - p[1] * S - 16, 1, p1[0] - p[0] >= 0 ? 1 : -1, u * 190, { still: u <= 0 || u >= 1 }); });
   const { X, Y } = axes(1120, 250, 720, 620, [0, 1, -.5, 2.6], { yt: [[0, M`0`], [1, M`1`], [2, M`2`]], xt: [[0, M`0`], [1, M`2\pi`]], z: 44 }); [0, 1, 2].forEach(v => line([[X(0), Y(v)], [X(1), Y(v)]], { c: K.d, w: 2, dash: [8, 10] })); put(M`t`, 1480, 916, 48, { al: 'c', c: K.s }); put(A`المجموع حتّى اللحظة {w|t}`, 1840, 215, 50, { c: K.s });
-  const f0 = walk(0)[3], P = []; for (let i = 0; i <= 500 * u; i++) { const v = i / 500; P.push([X(v), Y((walk(v)[3] - f0) / TAU)]); } line(P, { c: K.y, w: 6 }); if (P.length) dot(...P[P.length - 1], 10, K.y, { glow: 3 }); const w = (walk(u)[3] - f0) / TAU; num(u >= 1 ? '2' : w.toFixed(2), 1180, 340, u >= 1 ? 110 : 80, { c: K.y }); if (u >= 1) ring(X(1), Y(2), 30, { c: K.y, w: 5, p: q('150', .65, .6) });
+  const f0 = walk(0)[3], P = []; for (let i = 0; i <= 500 * u; i++) { const v = i / 500; P.push([X(v), Y((walk(v)[3] - f0) / TAU)]); } line(P, { c: K.y, w: 6 }); if (P.length) dot(...P[P.length - 1], 10, K.y, { glow: 3 }); const w = (walk(u)[3] - f0) / TAU; num(u >= 1 ? '2' : w.toFixed(2), 1180, 340, u >= 1 ? 110 : 80, { c: K.y }); if (u >= 1) ring(X(1), Y(2), 30, { c: K.y, w: 5, p: q('150', 'w7', .6) });
 };
 
 const count = () => {                                                     // 151-154: how the computer counts

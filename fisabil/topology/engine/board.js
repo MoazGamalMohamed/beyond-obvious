@@ -22,7 +22,9 @@ export const during = (a, b) => T >= at(a) && T < at(b, 'e');
 // ---------- writing ----------
 const P2 = [], LEN = []; const pth = i => { if (!P2[i]) { let s = D.P[i]; if (s[0] === 'A') s = s.slice(1); P2[i] = new Path2D(s); const e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('d', s); LEN[i] = e.getTotalLength(); } return P2[i]; };
 const flip = i => D.P[i][0] === 'A';                                 // font outlines have y upwards
-export function ink(it, x, y, z, o = {}) {                            // it = item, x y = start of the baseline, z = size of one em in px
+export const spy = { on: 0, L: [] };                                 // layout.js: the box of everything that is written, in picture coordinates
+const watch = (it, x, y, z, o) => { let b = [1e9, 1e9, -1e9, -1e9]; const m = g.getTransform(), S = m.a && g.canvas.width / W; for (const q of it.g) { const r = D.B[q[0]], s = q[4] * z, f = flip(q[0]) ? -1 : 1, X = x + q[1] * z, Y = y + q[2] * z; for (const [u, v] of [[r[0], r[1]], [r[2], r[1]], [r[0], r[3]], [r[2], r[3]]]) { const a = X + u * s, c = Y + f * v * s, A = (m.a * a + m.c * c + m.e) / S, C = (m.b * a + m.d * c + m.f) / S; b = [Math.min(b[0], A), Math.min(b[1], C), Math.max(b[2], A), Math.max(b[3], C)]; } } spy.L.push([it, b, g.globalAlpha * (o.a ?? 1), o.p ?? 1]); };
+export function ink(it, x, y, z, o = {}) { if (spy.on && (o.p ?? 1) > 0 && it.g.length) watch(it, x, y, z, o);                            // it = item, x y = start of the baseline, z = size of one em in px
   const p = o.p ?? 1; if (p <= 0) return; const G = it.g, n = G.length, lag = Math.max(2.5, n * .18), old = g.globalAlpha, a0 = old * cl(o.a ?? 1); if (a0 <= 0) return;
   for (let i = 0; i < n + it.r.length; i++) {
     const R = i >= n ? it.r[i - n] : null; let u; if (p >= 1) u = 1; else { const k = R ? firstRight(it, R) : i; u = cl((p * (n + lag) - k) / lag); } if (u <= 0) continue;
