@@ -253,9 +253,10 @@ def s_bucket(S, T):
         bpy.context.view_layer.update()
         p, q = bpy.data.objects["b_hand.-1"].matrix_world.translation, bpy.data.objects["b_hand.1"].matrix_world.translation
         m = (p + q) / 2
-        up = Vector((m.x * .3 - .10, m.y - .28, m.z + .20)).lerp(Vector((.0, -.08, 1.95)), lk)
-        BK.location = up.lerp(Vector((.0, -.03, 1.62 + .04 * abs(math.sin(lt * 14)) * (lt < d * .95))), c)
+        up = Vector((m.x * .3 - .10, m.y - .28, m.z + .20)).lerp(Vector((.0, -.20, 1.80)), lk)
+        BK.location = up.lerp(Vector((.0, -.03, 1.86 + .04 * abs(math.sin(lt * 14)) * (lt < d * .95))), c)
         BK.rotation_euler = (.25 * (1 - lk), PI * a, .2 * math.sin(lt * 3))
+        BK.scale = (1 + .22 * c, 1 + .22 * c, 1)                                         # wide enough for his cap
         cam((lerp(1.5, -.4, ease(u)), lerp(-3.0, -2.6, u), lerp(.75, 1.35, u)), (lerp(.05, -.02, u), 0, lerp(1.05, 1.18, u)), 25, roll=lerp(.08, -.05, u))
         return {}
     return anim

@@ -298,7 +298,7 @@ def s_ghost(S, T):
     R.lake("night", seed=28)
     R.groove([(x, -.3) for x in np.linspace(-9, .1, 60)], .19)
     G = K.empty("gh", (0, 0, 0))
-    m = K.pbr("ghm", (.75, 1, .85), .4, alpha=.62, emit=(.25, .85, .55), es=.55)
+    m = K.pbr("ghm", (.06, .55, .50), .4, alpha=.72, emit=(.02, .60, .50), es=.45)
     n, prof = 72, [(.0, .62), (.16, .60), (.27, .52), (.33, .38), (.36, .22), (.42, .04), (.48, -.10)]
     base = [(r, z_, 2 * PI * i / n) for r, z_ in prof for i in range(n)]
     o = K.mesh("gh", [(r * math.cos(a), r * math.sin(a), z_) for r, z_, a in base], [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(len(prof) - 1) for i in range(n)], m, G)
