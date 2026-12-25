@@ -283,7 +283,7 @@ def tastones():
 
 def tasparks():
     """Every creature writes in gold."""
-    return _seq(4.2, [*[(.2 + .5 * i, _ping((330, 392, 440, 523)[i % 4]), .3) for i in range(8)], *[(.4 + .6 * i, _bub(), .3) for i in range(6)]])
+    return _seq(4.2, [*[(.2 + .5 * i, _one((330, 392, 440, 523)[i % 4], .5), .3) for i in range(8)], *[(.4 + .6 * i, _bub(), .3) for i in range(6)]])
 
 
 def taradio():
@@ -293,7 +293,7 @@ def taradio():
 
 def tasweep():
     """A bill swings over the mud like a scythe."""
-    return _seq(4.0, [*[(.1 + .6 * i, _swish(.55, 180, 480), .5) for i in range(5)], (2.6, _ping(440), .4), (3.0, _crunch(), .4), (3.3, _bub(), .4)])
+    return _seq(4.0, [*[(.1 + .6 * i, _swish(.55, 180, 480), .5) for i in range(5)], (2.6, _one(440, .5), .4), (3.0, _crunch(), .4), (3.3, _bub(), .4)])
 
 
 def tasocks():
@@ -473,7 +473,7 @@ def tashoes():
 
 def taspurs():
     """A lamp goes along a row of feet."""
-    return _seq(3.8, [*[(.1 + .5 * i, _paws(1), .4) for i in range(6)], (.8, _ping(587), .4), (2.2, _ping(587), .4), (1.0, _pop49(300), .4), (2.4, _pop49(300), .4), (3.2, _pshh54(.4), .2)])
+    return _seq(3.8, [*[(.1 + .5 * i, _paws(1), .4) for i in range(6)], (.8, _one(587, .5), .4), (2.2, _one(587, .5), .4), (1.0, _pop49(300), .4), (2.4, _pop49(300), .4), (3.2, _pshh54(.4), .2)])
 
 
 def tatarget():
@@ -543,7 +543,7 @@ def tabottles():
 
 def tasun():
     """A quiet meadow, a fan, small pearls."""
-    return _seq(4.0, [(.0, _cric(), .15), *[(.3 + .5 * i, _swish(.4, 260, 480), .3) for i in range(6)], *[(1.4 + .4 * i, _ping(440 + 40 * i), .25) for i in range(5)]])
+    return _seq(4.0, [(.0, _cric(), .15), *[(.3 + .5 * i, _swish(.4, 260, 480), .3) for i in range(6)], *[(1.4 + .4 * i, _one(440 + 40 * i, .5), .25) for i in range(5)]])
 
 
 def taoil():
@@ -553,7 +553,7 @@ def taoil():
 
 def tadew():
     """Pearls climb the hairs like dew."""
-    return _seq(4.2, [*[(.2 + .36 * i, _ping((330, 392, 440, 494)[i % 4]), .25) for i in range(9)], *[(1.0 + .5 * i, _slosh(.18), .3) for i in range(6)]])
+    return _seq(4.2, [*[(.2 + .36 * i, _one((330, 392, 440, 494)[i % 4], .5), .25) for i in range(9)], *[(1.0 + .5 * i, _slosh(.18), .3) for i in range(6)]])
 
 
 def tacow():
