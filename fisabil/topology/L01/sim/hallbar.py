@@ -1,21 +1,21 @@
 """hallbar.py: Hall resistance of a dirty six-contact bar, calculated from the Schroedinger equation alone.
 
-Model     electrons of GaAs (m = 0.067 m_e) on a square grid of step a = 5 nm, hopping t = hbar^2/(2 m a^2),
+Model     electrons of GaAs (m = 0.067 m_e) on a square grid of step a = 5 nm, hopping t0 = hbar^2/(2 m a^2),
           magnetic field B through the phase of every hop (Peierls), random dirt U(r) = sum of Gaussian bumps of both signs.
 Contacts  six perfect, infinitely long leads of the same material in the same field: 0 left, 1 right (carry the current I),
           2 3 on the upper edge, 4 5 on the lower edge (measure voltage, carry no current).
 Answer    transmission T_pq = Tr[Gamma_p G Gamma_q G+] between contacts, then the voltages from I_p = (2e^2/h) sum_q (T_qp V_p - T_pq V_q).
-          R_H = (V_2 - V_4)/I, longitudinal R = (V_2 - V_3)/I.
+          R_H = (V_2 - V_4)/I, longitudinal R_xx = (V_2 - V_3)/I.
 Nothing about integers, Landau levels or topology is put in.
-   python hallbar.py run OUT.npz      three chips (three patterns of dirt), R_H and R against B
+   python hallbar.py run OUT.npz      three chips (three patterns of dirt), R_H and R_xx against B
    python hallbar.py gate OUT.npz     the same three chips at fixed B = 5 T while electrons are added (E_F rises), as in Grenoble
    python hallbar.py check            current conservation, field uniformity, clean limit
 """
 import sys, numpy as np, scipy.linalg as sl
 from multiprocessing import Pool
 HBAR, ME, QE = 1.054571817e-34, 9.1093837139e-31, 1.602176634e-19
-RK = 25812.80745                                   # h/e^2 in ohm (exact in the 2019 SI)
-a = 5e-9; m = 0.067 * ME; t = HBAR**2 / (2 * m * a**2) / QE      # eV
+RK = 6.62607015e-34 / 1.602176634e-19**2             # h/e^2 in ohm (h and e are exact in the 2019 SI)
+a = 5e-9; m = 0.067 * ME; t0 = HBAR**2 / (2 * m * a**2) / QE      # eV
 EF = 10.7e-3                                       # Fermi energy in eV (electron density about 3e11 per cm^2)
 L, Wd = 180, 56                                    # sites along and across the bar (0.9 um x 0.28 um)
 PW = 22                                            # width of a voltage contact in sites
@@ -42,8 +42,8 @@ def surface(h, v, E, eta=1e-9, it=200):
 
 
 def solve(B, U, E=EF):
-    """T[p, q] = transmission from contact q to contact p, energies in units of t"""
-    b = beta(B); e = E / t; y = np.arange(Wd); n = L * Wd
+    """T[p, q] = transmission from contact q to contact p, energies in units of t0"""
+    b = beta(B); e = E / t0; y = np.arange(Wd); n = L * Wd
     hy = lambda k: np.diag(np.full(k, 4.0)) - np.eye(k, k=1) - np.eye(k, k=-1)
     fx = -np.exp(1j * b * y)                       # hop (x,y) -> (x+1,y): gauge A = (-B y, 0)
     # left and right leads (same gauge, so the same hop all along x)
@@ -51,7 +51,7 @@ def solve(B, U, E=EF):
     gR = surface(H0, V.conj().T, e); SR = V.conj().T @ gR @ V                 # lead to the right: outward hop is <x+1|H|x>
     gL = surface(H0, V, e); SL = V @ gL @ V.conj().T
     # banded matrix (E - H - Sigma_L - Sigma_R); site number = x*Wd + y, bandwidth Wd
-    A = np.zeros((2 * Wd + 1, n), complex); u = U / t; d = e - 4 - u.reshape(-1); A[Wd] = d
+    A = np.zeros((2 * Wd + 1, n), complex); u = U / t0; d = e - 4 - u.reshape(-1); A[Wd] = d
     off = np.ones(n); off[Wd - 1::Wd] = 0
     A[Wd - 1, 1:] = off[:-1]; A[Wd + 1, :-1] = off[:-1]
     A[2 * Wd, :n - Wd] = -np.tile(fx, L - 1); A[0, Wd:] = -np.tile(fx.conj(), L - 1)      # -(hop)
@@ -82,7 +82,7 @@ def solve(B, U, E=EF):
 
 
 def resist(T):
-    """R_H and R (ohm) from the transmissions, spin counted twice"""
+    """R_H and R_xx (ohm) from the transmissions, spin counted twice"""
     M = np.diag(T.sum(0)) - T; I = np.array([1., -1, 0, 0, 0, 0]); k = [0, 2, 3, 4, 5]
     V = np.zeros(6); V[k] = np.linalg.solve(M[np.ix_(k, k)], I[k])
     return RK / 2 * np.array([V[2] - V[4], V[2] - V[3]])
@@ -96,7 +96,7 @@ if __name__ == '__main__':
     if sys.argv[1] == 'check':
         for B, s in ((6., 0), (6., 1), (3.3, 0), (3.3, 2)):
             T = solve(B, dirt(s) if s else np.zeros((L, Wd))); r = resist(T); N = 1 if B > 4.1 else 2
-            print(f'B={B} chip={s} conservation {abs(T.sum(0) - T.sum(1)).max():.1e} T_max {T.max():.6f}  R_H {r[0]:.4f} ohm, h/(2 N e^2) {RK / 2 / N:.4f}, relative {r[0] / (RK / 2 / N) - 1:+.1e}, R {r[1]:.2e}')
+            print(f'B={B} chip={s} conservation {abs(T.sum(0) - T.sum(1)).max():.1e} T_max {T.max():.6f}  R_H {r[0]:.4f} ohm, h/(2 N e^2) {RK / 2 / N:.4f}, relative {r[0] / (RK / 2 / N) - 1:+.1e}, R_xx {r[1]:.2e}')
     elif sys.argv[1] == 'gate':
         B = 5.0; Es = np.round(np.arange(2.0, 30.01, float(sys.argv[3]) if len(sys.argv) > 3 else .2), 4) * 1e-3; chips = (1, 2, 3)
         with Pool(4) as p: R = np.array(p.map(one, [(B, s, E) for s in chips for E in Es], chunksize=4)).reshape(3, len(Es), 2)

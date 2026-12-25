@@ -1,0 +1,51 @@
+% sketch.tex: the five drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathmorphing,calc,patterns}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+\begin{document}
+% 1 Hall bar
+\begin{tikzpicture}
+\fill[B!12] (0,0) rectangle (7,2.4); \draw[K] (0,0) rectangle (7,2.4);
+\foreach \x in {1.1,3.5,5.9} \foreach \y in {1.95} { \draw[G] (\x,\y) circle (.12); \fill[G] (\x,\y) circle (.035); }
+\node[G] at (6.35,1.98) {$\mathbf B$};
+\draw[->,B,line width=1.3pt] (-1.2,1.2) -- (-.1,1.2) node[midway,above] {$I$}; \draw[->,B,line width=1.3pt] (7.1,1.2) -- (8.2,1.2) node[midway,above] {$I$};
+\foreach \x in {.7,1.4,...,6.6} \fill[K] (\x,.14) circle (.055);
+\filldraw[fill=white,draw=K] (4.2,1.2) circle (.13) node[scale=.7] {$-$}; \draw[->] (4.05,1.2) -- (3.05,1.2) node[left] {$\mathbf v$}; \draw[->,O] (4.2,1.05) -- (4.2,.42) node[right,pos=.75] {$-e\,\mathbf v\times\mathbf B$};
+\draw[dotted] (7,0) -- (8.75,0) (7,2.4) -- (8.75,2.4); \draw[<->] (8.6,0) -- (8.6,2.4) node[midway,right] {$w$};
+\draw (1.6,2.4) -- (1.6,3.0) -- (-1.8,3.0) -- (-1.8,1.62); \draw (1.6,0) -- (1.6,-.6) -- (-1.8,-.6) -- (-1.8,.78); \draw (-1.8,1.2) circle (.42) node {$V_H$};
+\end{tikzpicture}
+% 2 turn of the arrow
+\begin{tikzpicture}
+\draw[->,K!60] (-.6,0) -- (5.6,0) node[below] {$x$}; \draw[->,K!60] (0,-.6) -- (0,4.4) node[left] {$y$};
+\coordinate (a) at (28:4.6); \coordinate (b) at (49:4.9); \fill[O!16] (0,0) -- (a) -- (b) -- cycle;
+\draw[B,line width=1.4pt] plot[smooth,tension=.8] coordinates {(4.75,.7) (28:4.6) (3.75,2.95) (49:4.9) (2.6,4.35)};
+\draw[->,line width=1.2pt] (0,0) -- (a) node[pos=.62,below right=-1pt] {$z(t)$}; \draw[->,line width=1.2pt] (0,0) -- (b) node[pos=.66,above left=-1pt] {$z(t+dt)$}; \draw[->,O,line width=1.2pt] (a) -- (b) node[midway,right=2pt] {$dz$};
+\draw (0:.95) arc (0:28:.95) node[midway,right] {$\varphi$}; \draw[O] (28:1.55) arc (28:49:1.55) node[midway,above right=-2pt] {$d\varphi$};
+\end{tikzpicture}
+% 3 shepherd and goat
+\begin{tikzpicture}
+\draw[B,line width=1.5pt] plot[domain=0:360,samples=181,smooth cycle] ({(2.25+.18*cos(2*\x))*cos(\x)+.35},{(2.0+.18*cos(2*\x))*sin(\x)});
+\draw[O,line width=1.2pt,dashed] plot[domain=0:360,samples=241,smooth cycle] ({(2.25+.18*cos(2*\x)+.42*sin(5*\x)+.25*cos(3*\x+40))*cos(\x)+.35},{(2.0+.18*cos(2*\x)+.42*sin(5*\x)+.25*cos(3*\x+40))*sin(\x)});
+\fill (0,0) circle (.075) node[left=3pt] {$0$}; \pgfmathsetmacro{\q}{52}
+\coordinate (z) at ({(2.25+.18*cos(2*\q))*cos(\q)+.35},{(2.0+.18*cos(2*\q))*sin(\q)}); \coordinate (w) at ({(2.25+.18*cos(2*\q)+.42*sin(5*\q)+.25*cos(3*\q+40))*cos(\q)+.35},{(2.0+.18*cos(2*\q)+.42*sin(5*\q)+.25*cos(3*\q+40))*sin(\q)});
+\draw[->] (0,0) -- (z) node[pos=.50,above left=-1pt] {$z$}; \draw[->,O] (z) -- (w); \draw[O!70,line width=.5pt] ($(z)!.5!(w)$) -- (2.75,2.35) node[above right=-3pt] {$\delta z$}; \fill[B] (z) circle (.06);
+\draw[<->,G,line width=1.1pt] (0,.0) -- (0,-1.80) node[pos=.6,left=2pt] {$\Delta$};
+\end{tikzpicture}
+% 4 forced zero
+\begin{tikzpicture}
+\draw[B,line width=1.4pt] (0,0) circle (2.4);
+\foreach \a in {0,20,...,340} \draw[->,K] (\a:2.4) -- ++({\a+75}:.62);
+\foreach \r/\n in {1.65/14,1.0/9} \foreach \k in {1,...,\n} { \pgfmathsetmacro{\a}{\k*360/\n} \pgfmathsetmacro{\px}{\r*cos(\a)} \pgfmathsetmacro{\py}{\r*sin(\a)} \pgfmathsetmacro{\dx}{\px-.35} \pgfmathsetmacro{\dy}{\py-.25} \pgfmathsetmacro{\d}{veclen(\dx,\dy)} \pgfmathsetmacro{\g}{atan2(\dy,\dx)+75} \draw[->,K!55,line width=.7pt] (\px,\py) -- ++({\g}:{min(.5,.36*\d)}); }
+\draw[G,dashed] (0,0) circle (1.32); \draw[G,dashed] (0,0) circle (.62); \fill[O] (.35,.25) circle (.085); \draw[O!80,line width=.5pt] (.42,.31) -- (2.95,1.75) node[right=-1pt] {$f=0$}; \draw[G!90!black,line width=.5pt] ({1.32*cos(-28)},{1.32*sin(-28)}) -- (2.95,-1.15) node[right=-1pt] {$\rho$}; \draw[B,line width=.5pt] ({2.4*cos(-48)},{2.4*sin(-48)}) -- (2.95,-2.3) node[right=-1pt] {$\rho=1$};
+\end{tikzpicture}
+% 5 ring
+\begin{tikzpicture}
+\fill[B!12,even odd rule] (0,0) circle (2.6) (0,0) circle (1.25); \fill[B!38,even odd rule] (0,0) circle (1.42) (0,0) circle (1.25); \draw[K] (0,0) circle (2.6) (0,0) circle (1.25);
+\draw[O,dashed,line width=1.1pt,postaction={decorate},decoration={markings,mark=at position .10 with {\arrow{Stealth[length=7pt]}}}] (0,0) circle (2.0); \draw[O!80,line width=.5pt] ({2.0*cos(157)},{2.0*sin(157)}) -- (-3.0,1.35) node[left=-1pt] {$C$};
+\foreach \a in {0,45,...,315} { \begin{scope}[shift={(\a+22:2.0)}] \fill[white] (0,0) circle (.27); \draw[K!45,line width=.6pt] (0,0) circle (.27); \draw[->,line width=.9pt] ({\a+22+180}:.2) -- ({\a+22}:.24); \end{scope} }
+\foreach \p in {(-.45,.35),(.4,.45),(0,-.05),(-.35,-.55),(.5,-.45)} { \draw[G] \p circle (.11); \fill[G] \p circle (.032); } \node[G] at (.05,-.88) {$\Phi$}; \draw[<->] (1.25,0) -- (2.6,0) node[pos=.86,above=-1pt] {$d$}; \draw[K!70,line width=.5pt] ({2.2*cos(67)},{2.2*sin(67)}) -- (1.55,2.85) node[right=-1pt] {$\psi=|\psi|e^{i\theta}$};
+\draw[B,line width=.5pt] ({1.335*cos(200)},{1.335*sin(200)}) -- (-3.0,-.95) node[left=-1pt] {$\lambda$};
+\end{tikzpicture}
+\end{document}
