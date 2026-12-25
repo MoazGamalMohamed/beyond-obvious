@@ -1,0 +1,38 @@
+"""tl11.py: film 9's clock (the ship that touched the Sun): tempo, silence between lines, every shot's cues -> r11/timeline.json + p9/voice.wav.  FAKE=1: made-up word times"""
+import json,os,re
+src=open('/tmp/w/tools/tl9.py').read()
+src=src.replace("tl9.py: film 7's clock","tl10.py").replace("F='/tmp/w/s7g'","F='/tmp/w/p9'").replace("K={'N':1.07,'G':1.05,'E':1.03}","K={'N':1.07,'S':1.03}").replace("/tmp/w/r9/timeline.json","/tmp/w/r11/timeline.json")
+G='G=[0.7,0.9,1.0,4.4,0.5,1.3,1.2,1.2,1.5,0.7,1.7,1.0,1.4,0.5,1.1,0.8,1.2,1.0,1.2,1.6,1.7,1.8,1.9,1.9,3.0,1.6,1.4,1.3,1.7,1.9,0.4,2.6];'
+src=re.sub(r"G=\[[^\]]*\];",lambda m:G,src,1)
+SH='''
+sh('rush9',s(2)-.3,n=w(1,4),s=w(1,5)-.05)
+sh('map9',s(3)-.45,r=w(2,5)-.05,h=w(2,8))
+sh('crown9',s(4)-.45,m=w(3,4)-.05)
+sh('brave9',e(4)+.6,q=s(4),q2=e(4))
+sh('title9',s(5)-.5)
+sh('young9',s(7)-.6,p=w(5,5)-.05,w=w(6,2)-.05)
+sh('library9',s(8)-.5,l=w(7,5)-.05,r=w(7,7)-.05)
+sh('check9',s(9)-.5,f=w(8,3)-.05,n=w(8,5)-.05)
+sh('pin9',s(10)-.5,w=w(9,3)-.05,r=w(9,6))
+sh('where9',s(12)-.8,b=w(10,2),l=w(11,3))
+sh('nope9',s(13)-.45,w=w(12,1)-.02)
+sh('melt9',s(14)-.55,m=w(13,1)-.05,n=w(13,2))
+sh('oven9',s(16)-.45,h=w(15,1)-.05,w=w(15,5)-.05)
+sh('parts9',s(17)-.4,f=w(16,3)-.05)
+sh('thin9',s(18)-.5,p=w(17,2)-.05)
+sh('shield9',s(19)-.45,f=w(18,3)-.05,b=w(18,6)-.05)
+sh('cool9',s(20)-.45,q=s(19),q2=e(19))
+sh('tilt9',s(21)-.7,b=w(20,3)-.05,s=w(20,6)-.05)
+sh('launch9',s(22)-.7,l=w(21,3)-.05,y=w(21,4)-.05)
+sh('dive9',s(23)-.6,q=w(22,6)-.05)
+sh('wait9',s(24)-.8,d1=w(23,1)-.05,d2=w(23,3)-.05)
+sh('fine9',s(25)-.8,q=s(24),q2=e(24))
+sh('fall9',s(27)-.6,c=w(25,0)+.3,x=e(25)+.4,l=s(26))
+sh('jets9',s(28)-.5,j=w(27,3)-.05,m=w(27,6)-.05)
+sh('aurora9',s(29)-.5,p=w(28,4)-.05)
+sh('rounds9',s(30)-.7,p=w(29,2)-.05,f=w(29,5)-.05)
+sh('finale9',s(31)-.7,y=w(30,5)-.05,b=w(30,8)-.05)
+sh('next9',E,c=w(31,2)-.05,h=w(32,2)-.05,f=w(32,5)-.05)
+'''
+a=src.index("sh('flood'");b=src.index("V=np.zeros(int(E*48000)");src=src[:a]+SH.lstrip()+src[b:]
+exec(compile(src,'tl11','exec'))
