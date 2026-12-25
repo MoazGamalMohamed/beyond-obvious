@@ -1311,3 +1311,6 @@ LEX.update({"الجاية": ("الجَايَة", "next (f.): moaz reads ig-gaaya
 
 # moaz Dec 25 08:50Z (P040 «وعرقك»): sweat = «عَرَق», FATHA on ع (never damma, never the vein reading عِرْق)
 LEX.update({"عرق": ("عَرَق", "sweat (moaz)", "moaz"), "العرق": ("العَرَق", "the sweat (moaz)", "moaz"), "بالعرق": ("بِالعَرَق", "with sweat", "moaz"), "عرقك": ("عَرَقَك", "your sweat (moaz)", "moaz"), "وعرقك": ("وِعَرَقَك", "and your sweat (moaz)", "moaz"), "عرقه": ("عَرَقُه", "his sweat", "moaz"), "عرقها": ("عَرَقْهَا", "her sweat", "moaz")})
+
+# Dec 25: align with moaz's own readings (his recordings): luHdaha, biyuuSal
+LEX.update({"لوحدها": ("لُوحْدَهَا", "by itself (f.), moaz luHdaha", "moaz"), "بيوصل": ("بِيُوصَل", "arrives, moaz biyuuSal", "moaz")})
