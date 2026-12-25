@@ -37,7 +37,7 @@ export function penAt(x, y, s) { const g = B.g; g.save(); g.translate(x, y); g.s
 
 // the recorder paper: Hall resistance falls while electrons are added, then stands still
 // shape after the 1980 curves: R = 1/nu, and one flat piece at nu = 4
-const PEN = u => { const nu = 2.95 + 2.1 * u, d = nu - 4, a = Math.abs(d), f = a < .34 ? 0 : a > 1 ? a : a * ss(.3, 1, a); return 1 / (4 + Math.sign(d) * f); };
+export const PEN = u => { const nu = 2.95 + 2.1 * u, d = nu - 4, a = Math.abs(d), f = a < .34 ? 0 : a > 1 ? a : a * ss(.3, 1, a); return 1 / (4 + Math.sign(d) * f); };
 const pen = () => {                                                       // 012-014
   const t = B.T; bare(null); const X0 = 200, Y0 = 190, W = 1150, H = 720; B.rrect(X0 - 40, Y0 - 40, W + 80, H + 80, 10, '#efe8d2'); for (let i = 0; i <= 46; i++) line([[X0 + i * 25, Y0], [X0 + i * 25, Y0 + H]], { c: '#c98f7a', w: i % 5 ? 1 : 2.4, a: i % 5 ? .35 : .6 }); for (let i = 0; i <= 28; i++) line([[X0, Y0 + i * 25.7], [X0 + W, Y0 + i * 25.7]], { c: '#c98f7a', w: i % 5 ? 1 : 2.4, a: i % 5 ? .35 : .6 });
   const V = on('012', .5) ? lerp(.36, .655, linT(at('012', .5), at('013', .95))) : lerp(.02, .36, linT(at('012', 0) - .4, at('012', .5))), PX = u => X0 + 40 + u * (W - 80), PY = u => Y0 + 60 + (.345 - PEN(u)) / (.345 - .195) * (H - 120); const P = []; for (let i = 0; i <= 400; i++) { const u = i / 400; if (u > V) break; P.push([PX(u), PY(u)]); } if (P.length > 1) line(P, { c: '#1f3f8f', w: 7 }); const e = [PX(V), PY(V)]; line([[e[0], Y0 - 40], [e[0], Y0 + H + 40]], { c: '#7b8a90', w: 14, a: .9 }); B.rrect(e[0] - 34, e[1] - 92, 68, 70, 10, '#4b5a61'); poly([[e[0] - 10, e[1] - 24], [e[0] + 10, e[1] - 24], [e[0], e[1]]], '#1f3f8f');
