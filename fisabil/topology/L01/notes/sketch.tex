@@ -30,7 +30,7 @@
 \draw[O,line width=1.2pt,dashed] plot[domain=0:360,samples=241,smooth cycle] ({(2.25+.18*cos(2*\x)+.42*sin(5*\x)+.25*cos(3*\x+40))*cos(\x)+.35},{(2.0+.18*cos(2*\x)+.42*sin(5*\x)+.25*cos(3*\x+40))*sin(\x)});
 \fill (0,0) circle (.075) node[left=3pt] {$0$}; \pgfmathsetmacro{\q}{52}
 \coordinate (z) at ({(2.25+.18*cos(2*\q))*cos(\q)+.35},{(2.0+.18*cos(2*\q))*sin(\q)}); \coordinate (w) at ({(2.25+.18*cos(2*\q)+.42*sin(5*\q)+.25*cos(3*\q+40))*cos(\q)+.35},{(2.0+.18*cos(2*\q)+.42*sin(5*\q)+.25*cos(3*\q+40))*sin(\q)});
-\draw[->] (0,0) -- (z) node[pos=.50,above left=-1pt] {$z$}; \draw[->,O] (z) -- (w); \draw[O!70,line width=.5pt] ($(z)!.5!(w)$) -- (2.75,2.35) node[above right=-3pt] {$\delta z$}; \fill[B] (z) circle (.06);
+\draw[->] (0,0) -- (z) node[pos=.50,above left=-1pt] {$z_0$}; \draw[->,O] (z) -- (w); \draw[O!70,line width=.5pt] ($(z)!.5!(w)$) -- (2.75,2.35) node[above right=-3pt] {$\delta z$}; \fill[B] (z) circle (.06);
 \draw[<->,G,line width=1.1pt] (0,.0) -- (0,-1.80) node[pos=.6,left=2pt] {$\Delta$};
 \end{tikzpicture}
 % 4 forced zero

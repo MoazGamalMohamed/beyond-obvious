@@ -1,6 +1,6 @@
 % notes.tex: written notes of Lecture 1 (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
 \documentclass[11.5pt,a4paper]{extarticle}
-\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
 \usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
 \usepackage{polyglossia}
@@ -9,7 +9,7 @@
 \newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
 \renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
 \newcommand{\en}[1]{\textenglish{#1}}
-\newcommand{\dd}{\mathrm{d}}\newcommand{\sgn}{\operatorname{sgn}}\newcommand{\Arg}{\operatorname{Arg}}\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\dd}{\mathrm{d}}\newcommand{\sgn}{\operatorname{sgn}}\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
 \relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
 \linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
 \newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
@@ -20,6 +20,7 @@
 \newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
 \lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
 \pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{المادّة الطوبولوجيّة، المحاضرة 1}}\fancyhead[L]{\small\textarabic{العدد الذي لا يخطئ}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
 \begin{document}
 \renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
 \begin{center}{\LARGE\bfseries العدد الذي لا يخطئ}\\[7pt]{\large المادّة الطوبولوجيّة (\en{Topological matter})، المحاضرة 1: البراهين والمحاكاة والمسائل}\end{center}
@@ -54,7 +55,7 @@
 \begin{equation}R_H=\frac{h}{\nu e^2},\qquad \nu=1,2,3,\dots,\qquad \frac{h}{e^2}=25\,812.807\ \Omega ,\label{eq:plateau}\end{equation}
 حيث $h$ ثابت بلانك (\en{Planck constant}). في الورقة الأصليّة \cite{klitzing1980} كانت أفضل قيمة للهضبة $\nu=4$ هي $6453.17\pm0.02\ \Omega$، والقيمة الدقيقة اليوم $h/4e^2=6453.20\ \Omega$. ويقول ملخّص الورقة إنّ مقاومة هول
 \quo{has fixed values which depend only on the fine-structure constant and speed of light, and is insensitive to the geometry of the device.}
-أي إنّ قيمها ثابتة لا تتعلّق إلّا بثابت البنية الدقيقة وسرعة الضوء (وهما هنا $h/e^2$ مكتوبًا بصيغة أخرى)، ولا تتأثّر بشكل الشريحة. والشكل 10 في محاضرة نوبل \cite{nobel1985} يبيّن ذلك مباشرة: شريحتان مختلفتان في الطول والعرض ($L=260$، $W=400$ و$L=1000$، $W=40$ ميكرومترًا)، تفترق مقاومتاهما خارج الهضبة، وتتطابقان عليها.
+أي إنّ قيمها ثابتة لا تتعلّق إلّا بثابت البنية الدقيقة وسرعة الضوء (وهما هنا $h/e^2$ مكتوبًا بصيغة أخرى)، ولا تتأثّر بشكل الشريحة. والشكل 10 في محاضرة نوبل \cite{nobel1985} يبيّن ذلك مباشرة: شريحتان مختلفتان في الطول $L$ والعرض $w$ ($L=260$ و$w=400$ ميكرومترًا، ثمّ $L=1000$ و$w=40$)، تفترق مقاومتاهما خارج الهضبة، وتتطابقان عليها.
 
 \subsection{لماذا هذا غريب}
 لا توجد شريحة خالية من الشوائب (\en{impurities}): ذرّات ناقصة، وذرّات دخيلة، وسطح غير مستوٍ. والشوائب تغيّر خواصّ الموادّ عادةً: قليل من الكربون يجعل الحديد فولاذًا. وقد كتب كليتسنغ في محاضرة نوبل \cite[ص.~316]{nobel1985}:
@@ -95,26 +96,30 @@
 \subsection{بالأعداد المركّبة}
 نجمع الموقع في عدد مركّب واحد $z=x+iy=re^{i\varphi}$. نقسم تغيّره عليه:
 \begin{equation}\frac{\dd z}{z}=\frac{\dd r}{r}+i\,\dd\varphi .\label{eq:dz}\end{equation}
-الإطالة في الجزء الحقيقيّ، والدوران في الجزء التخيّليّ. وعلى الطريق المغلق يعود الطول كما كان، فيكون $\oint\dd r/r=\ln r(2\pi)-\ln r(0)=0$، ومنه
+الإطالة في الجزء الحقيقيّ، والدوران في الجزء التخيّليّ. وعلى الطريق المغلق يعود الطول كما كان:
+\[\oint\frac{\dd r}{r}=\ln r(2\pi)-\ln r(0)=0,\]
+ومنه
 \begin{equation}W=\frac1{2\pi i}\oint\frac{\dd z}{z}.\label{eq:Wz}\end{equation}
 
 \subsection{البرهان على أنّه عدد صحيح}
 أن نقول إنّ الحبل عاد إلى اتّجاهه وصف جميل، وليس برهانًا. هذا هو البرهان.
 \begin{thm}\label{thm:int}إذا كان $z(t)$ مغلقًا وقابلًا للاشتقاق على قطع ولا ينعدم، فإنّ $W$ في \eqref{eq:Wz} عدد صحيح.\end{thm}
-\begin{proof}نعرّف ما تراكم حتّى اللحظة $t$ بالمقدار $S(t)=\int_0^t\dot z/z\,\dd t'$، وننظر في $F(t)=z(t)\,e^{-S(t)}$. مشتقّته
-\begin{equation}\dot F=\Big(\dot z-z\,\frac{\dot z}{z}\Big)e^{-S}=0 ,\end{equation}
-فهو ثابت على كلّ قطعة، ومتّصل، إذن ثابت على الطريق كلّه: $z(t)\,e^{-S(t)}=z(0)$. نضع $t=2\pi$ ونستعمل الإغلاق مرّة واحدة، $z(2\pi)=z(0)$، فنحصل على $e^{S(2\pi)}=1$. ولا تساوي الدالّة الأسّيّة واحدًا إلّا إذا كان $S(2\pi)=2\pi i\,W$ و$W$ عدد صحيح.\end{proof}
+\begin{proof}نعرّف ما تراكم حتّى اللحظة $t$ بالمقدار $G(t)=\int_0^t\dot z/z\,\dd t'$، وننظر في الجداء $z(t)\,e^{-G(t)}$. مشتقّته
+\begin{equation}\frac{\dd}{\dd t}\Big[z\,e^{-G}\Big]=\Big(\dot z-z\,\frac{\dot z}{z}\Big)e^{-G}=0 ,\end{equation}
+فهو ثابت على كلّ قطعة، ومتّصل، إذن ثابت على الطريق كلّه: $z(t)\,e^{-G(t)}=z(0)$. نضع $t=2\pi$ ونستعمل الإغلاق مرّة واحدة، $z(2\pi)=z(0)$، فنحصل على $e^{G(2\pi)}=1$. ولا تساوي الدالّة الأسّيّة واحدًا إلّا إذا كان $G(2\pi)=2\pi i\,W$ و$W$ عدد صحيح.\end{proof}
 لم يستعمل البرهان شكل الطريق ولا طوله ولا السرعة عليه. استعمل أمرين: أنّ الطريق مغلق، وأنّ $z$ لا تنعدم.
 
-\begin{lem}\label{lem:prod}إذا كان $z_1$ و$z_2$ منحنيين مغلقين لا ينعدمان، فإنّ $W(z_1z_2)=W(z_1)+W(z_2)$، و$W(1/z_1)=W(\bar z_1)=-W(z_1)$، حيث الخطّ فوق الحرف هو المرافق المركّب.\end{lem}
+\begin{lem}\label{lem:prod}إذا كان $z_1$ و$z_2$ منحنيين مغلقين لا ينعدمان، فإنّ
+\[W(z_1z_2)=W(z_1)+W(z_2),\qquad W(1/z_1)=W(\bar z_1)=-W(z_1),\]
+حيث الخطّ فوق الحرف هو المرافق المركّب.\end{lem}
 \begin{proof}من قاعدة اشتقاق الجداء: $\dfrac{(z_1z_2)^{\boldsymbol\cdot}}{z_1z_2}=\dfrac{\dot z_1}{z_1}+\dfrac{\dot z_2}{z_2}$، ونكامل. و$z_1\cdot(1/z_1)=1$ لا يدور، و$z_1\bar z_1=r_1^2$ حقيقيّ موجب لا يدور.\end{proof}
 
 \subsection{كيف يعدّ الحاسوب}
-لا يعرف الحاسوب المنحنى، بل يعرف $P$ نقطة عليه: $z_0,z_1,\dots,z_{P-1}$، وبعد الأخيرة نعود إلى الأولى: $z_P=z_0$. ليكن $\Arg$ الزاوية بين $-\pi$ و$\pi$. نحسب
-\begin{equation}W_P=\frac1{2\pi}\sum_{j=0}^{P-1}\Arg\frac{z_{j+1}}{z_j}.\label{eq:WP}\end{equation}
-\begin{thm}\label{thm:disc}(أ) $W_P$ عدد صحيح تمامًا، مهما كان عدد النقاط. (ب) إذا كان السهم لا يدور بين كلّ نقطتين متتاليتين نصف دورة أو أكثر، فإنّ $W_P=W$.\end{thm}
-\begin{proof}(أ) في جداء النسب $\prod_j z_{j+1}/z_j$ تظهر كلّ نقطة مرّة في البسط ومرّة في المقام، فالجداء يساوي $1$. زاويته هي مجموع الزوايا، فلا بدّ أن يكون المجموع من مضاعفات $2\pi$. (ب) الدوران الفعليّ بين نقطتين متتاليتين يساوي $\Arg(z_{j+1}/z_j)$ زائد مضاعفًا لـ$2\pi$. فإذا كان أصغر من $\pi$ بالقيمة المطلقة كان المضاعف صفرًا، ومجموع الدورانات الفعليّة هو $2\pi W$.\end{proof}
-فالخطأ في هذا الحساب لا يكون صغيرًا: إمّا أن يكون الجواب صحيحًا تمامًا، وإمّا أن يخطئ بعدد صحيح لأنّ النقاط قليلة. ويكفي أن يبقى المنحنى بين كلّ نقطتين متتاليتين أقرب إلى الأولى منهما من الفجوة. فإذا كانت أكبر سرعة على المنحنى $\max|\dot z|$ والفجوة $\Delta=\min|z|$، كفى أن نأخذ $P>2\pi\max|\dot z|/\Delta$ نقطة. كلّما صغرت الفجوة احتجنا إلى نقاط أكثر.
+لا يعرف الحاسوب المنحنى، بل يعرف $N$ نقطة عليه: $z_1,z_2,\dots,z_N$، وبعد الأخيرة نعود إلى الأولى: $z_{N+1}=z_1$. ليكن $\arg$ زاوية العدد المركّب، مأخوذة بين $-\pi$ و$\pi$. نحسب
+\begin{equation}W_N=\frac1{2\pi}\sum_{j=1}^{N}\arg\frac{z_{j+1}}{z_j}.\label{eq:WP}\end{equation}
+\begin{thm}\label{thm:disc}(أ) $W_N$ عدد صحيح تمامًا، مهما كان عدد النقاط. (ب) إذا كان السهم لا يدور بين كلّ نقطتين متتاليتين نصف دورة أو أكثر، فإنّ $W_N=W$.\end{thm}
+\begin{proof}(أ) في جداء النسب $\prod_j z_{j+1}/z_j$ تظهر كلّ نقطة مرّة في البسط ومرّة في المقام، فالجداء يساوي $1$. زاويته هي مجموع الزوايا، فلا بدّ أن يكون المجموع من مضاعفات $2\pi$. (ب) الدوران الفعليّ بين نقطتين متتاليتين يساوي $\arg(z_{j+1}/z_j)$ زائد مضاعفًا لـ$2\pi$. فإذا كان أصغر من $\pi$ بالقيمة المطلقة كان المضاعف صفرًا، ومجموع الدورانات الفعليّة هو $2\pi W$.\end{proof}
+فالخطأ في هذا الحساب لا يكون صغيرًا: إمّا أن يكون الجواب صحيحًا تمامًا، وإمّا أن يخطئ بعدد صحيح لأنّ النقاط قليلة. ويكفي أن يبقى المنحنى بين كلّ نقطتين متتاليتين أقرب إلى الأولى منهما من الفجوة. فإذا كانت أكبر سرعة على المنحنى $\max|\dot z|$ والفجوة $\Delta=\min|z|$، كفى أن نأخذ $N>2\pi\max|\dot z|/\Delta$ نقطة. كلّما صغرت الفجوة احتجنا إلى نقاط أكثر.
 
 وهذه القاعدة تعرّف $W$ أيضًا لمنحنًى متّصل لا مشتقّة له: نأخذ نقاطًا متقاربة إلى الحدّ المذكور، ثمّ نستعمل \eqref{eq:WP}. وإضافة نقاط جديدة لا تغيّر المجموع، لأنّ كلّ قطعة تبقى في نصف مستوٍ لا يحوي الصفر، فتُجمع زواياها الصغيرة جمعًا عاديًّا.
 
@@ -127,7 +132,7 @@
 \subsection{التغيير المتّصل لا يغيّر شيئًا}
 لتكن $z_s(t)$ عائلة من المنحنيات المغلقة، و$s$ من $0$ إلى $1$ مقدار التشويه: $z_0$ المنحنى النظيف، و$z_1$ الملوّث.
 \begin{thm}\label{thm:hom}إذا كانت $z_s(t)$ متّصلة في $s$ و$t$، ولم تنعدم من أجل أيّ $s$ وأيّ $t$، فإنّ $W(z_0)=W(z_1)$.\end{thm}
-\begin{proof}[البرهان الأوّل، بالاتّصال]لأنّ $z_s(t)$ متّصلة ولا تنعدم، يوجد عدد موجب أصغر من $|z_s(t)|$ من أجل كلّ $s$ و$t$. فإذا كانت $\partial_tz_s$ متّصلة أيضًا، كان ما تحت التكامل في \eqref{eq:W} متّصلًا في $s$، فتكون $W(s)$ دالّة متّصلة. وهي لا تأخذ إلّا قيمًا صحيحة. ولكي تنتقل من عدد صحيح إلى آخر يجب أن تمرّ بكلّ ما بينهما، وهذا ممنوع. إذن هي ثابتة. وإذا لم تكن للمنحنيات مشتقّة عددنا بالنقاط: يوجد عدد نقاط واحد $P$ يكفي من أجل كلّ $s$، والمجموع \eqref{eq:WP} متّصل في $s$ لأنّ كلّ زاوية فيه تبقى أصغر من $\pi/2$.\end{proof}
+\begin{proof}[البرهان الأوّل، بالاتّصال]لأنّ $z_s(t)$ متّصلة ولا تنعدم، يوجد عدد موجب أصغر من $|z_s(t)|$ من أجل كلّ $s$ و$t$. فإذا كانت $\partial_tz_s$ متّصلة أيضًا، كان ما تحت التكامل في \eqref{eq:W} متّصلًا في $s$، فتكون $W(s)$ دالّة متّصلة. وهي لا تأخذ إلّا قيمًا صحيحة. ولكي تنتقل من عدد صحيح إلى آخر يجب أن تمرّ بكلّ ما بينهما، وهذا ممنوع. إذن هي ثابتة. وإذا لم تكن للمنحنيات مشتقّة عددنا بالنقاط: يوجد عدد نقاط واحد $N$ يكفي من أجل كلّ $s$، والمجموع \eqref{eq:WP} متّصل في $s$ لأنّ كلّ زاوية فيه تبقى أصغر من $\pi/2$.\end{proof}
 \begin{proof}[البرهان الثاني، بالتفاضل]إذا كانت المشتقّات متّصلة، نشتقّ ما تحت التكامل في \eqref{eq:Wz} بالنسبة إلى $s$:
 \begin{equation}\partial_s\Big(\frac{\partial_tz}{z}\Big)=\frac{\partial_s\partial_tz}{z}-\frac{\partial_tz\,\partial_sz}{z^2}=\partial_t\Big(\frac{\partial_sz}{z}\Big),\label{eq:total}\end{equation}
 لأنّ الطرفين متماثلان عند تبديل $s$ و$t$. وتكامل المشتقّة هو الفرق بين النهاية والبداية، والنهاية هي البداية:
@@ -138,35 +143,35 @@
 
 \subsection{كم من التشويه يحتمل؟}
 راعٍ يدور حول العمود، وقد ربط العنزة به هو. تسبقه وتتأخّر عنه، وتميل يمينًا وشمالًا. إذا كان الحبل بينهما أقصر دائمًا من بعد الراعي عن العمود، فلن يدخل العمود بينهما، وكما دار الراعي دارت عنزته. هذه هي مبرهنة روشيه (\en{Rouché's theorem})، والشكل \ref{fig:leash} يرسمها.
-\begin{thm}\label{thm:leash}إذا كان $|\delta z(t)|<|z(t)|$ من أجل كلّ $t$، فإنّ $W(z+\delta z)=W(z)$.\end{thm}
-\begin{proof}نكتب المنحنى الملوّث: $z+\delta z=z\,(1+\delta z/z)$. من التمهيديّة \ref{lem:prod}، $W(z+\delta z)=W(z)+W(1+\delta z/z)$. والقوس $1+\delta z/z$ يبعد عن الواحد أقلّ من واحد، فجزؤه الحقيقيّ موجب دائمًا، وزاويته تبقى بين $-\pi/2$ و$\pi/2$، فلا يدور حول الصفر.\end{proof}
-\fig{.42}{sketch3}{الراعي وعنزته. الخطّ المتّصل هو المنحنى الأصليّ $z(t)$ (الراعي)، والمتقطّع هو الملوّث $z+\delta z$ (العنزة)، والنقطة $0$ هي العمود. الفجوة $\Delta$ أقصر بعد بين المنحنى الأصليّ والصفر. ما دام $|\delta z|<\Delta$ بقي عدد اللفّ كما هو.}{fig:leash}
+\begin{thm}\label{thm:leash}ليكن $z_0(t)$ منحنى الراعي و$\delta z(t)$ الحبل. إذا كان $|\delta z(t)|<|z_0(t)|$ من أجل كلّ $t$، فإنّ $W(z_0+\delta z)=W(z_0)$.\end{thm}
+\begin{proof}نكتب منحنى العنزة: $z_0+\delta z=z_0\,(1+\delta z/z_0)$. من التمهيديّة \ref{lem:prod}، $W(z_0+\delta z)=W(z_0)+W(1+\delta z/z_0)$. والقوس $1+\delta z/z_0$ يبعد عن الواحد أقلّ من واحد، فجزؤه الحقيقيّ موجب دائمًا، وزاويته تبقى بين $-\pi/2$ و$\pi/2$، فلا يدور حول الصفر.\end{proof}
+\fig{.42}{sketch3}{الراعي وعنزته. الخطّ المتّصل هو المنحنى الأصليّ $z_0(t)$ (الراعي)، والمتقطّع هو الملوّث $z=z_0+\delta z$ (العنزة)، والنقطة $0$ هي العمود. الفجوة $\Delta$ أقصر بعد بين المنحنى الأصليّ والصفر. ما دام $|\delta z|<\Delta$ بقي عدد اللفّ كما هو.}{fig:leash}
 وأبسط صيغة للشرط تستعمل الفجوة:
-\begin{equation}\max_t|\delta z(t)|<\Delta\equiv\min_t|z(t)|\quad\Longrightarrow\quad W(z+\delta z)=W(z).\label{eq:gap}\end{equation}
+\begin{equation}\max_t|\delta z(t)|<\Delta\equiv\min_t|z_0(t)|\quad\Longrightarrow\quad W(z_0+\delta z)=W(z_0).\label{eq:gap}\end{equation}
 ولا يمكن تحسين هذا الحدّ: إذا سمحنا بتشويه قدره $\Delta$ بالضبط، استطعنا أن ندفع أقرب نقطة من المنحنى إلى الصفر، فيفقد العدد معناه.
 
 \subsection{هل يكفي هذا العدد لوصف المنحنى؟}
 \begin{thm}\label{thm:class}إذا كان $W(z_1)=W(z_2)$، أمكن تحويل أحد المنحنيين إلى الآخر بالتدريج من غير المرور بالصفر.\end{thm}
 \begin{proof}نكتب $z_k=r_ke^{i\varphi_k}$، و$\varphi_k(t)$ الزاوية المتّصلة على طول الطريق، وهي تزيد في الدورة الكاملة بالمقدار $2\pi W$ نفسه للمنحنيين. والعائلة
 \begin{equation}z_s=r_1^{\,1-s}\,r_2^{\,s}\;e^{\,i[(1-s)\varphi_1+s\varphi_2]}\end{equation}
-لا تنعدم، وتبدأ بـ$z_1$ وتنتهي بـ$z_2$. وهي مغلقة من أجل كلّ $s$ لأنّ زاويتها تزيد في الدورة بالمقدار $(1-s)2\pi W+s\,2\pi W=2\pi W$.\end{proof}
+لا تنعدم، وتبدأ بـ$z_1$ وتنتهي بـ$z_2$. وهي مغلقة من أجل كلّ $s$ لأنّ زاويتها تزيد في الدورة بالمقدار $2\pi W$، أيًّا كانت $s$.\end{proof}
 فالمنحنيات التي لا تمرّ بالصفر تنقسم إلى أصناف، صنف لكلّ عدد صحيح. يكتب الرياضيّون ذلك $\pi_1(\mathbb C\setminus\{0\})=\mathbb Z$، ويسمّون الطرف الأيسر المجموعة الأساسيّة (\en{fundamental group}).
 
 \subsection{الاختبار: عشرون ألف منحنًى ملوّث}\label{sec:noise}
-نلوّث الدائرة بضجيج عشوائيّ ناعم مؤلّف من $2N+1$ موجة:
-\begin{equation}z(t)=e^{it}+\frac{\sigma}{\sqrt{2N+1}}\sum_{n=-N}^{N}c_n\,e^{int},\label{eq:noise}\end{equation}
+نلوّث الدائرة بضجيج عشوائيّ ناعم مؤلّف من $2M+1$ موجة:
+\begin{equation}z(t)=e^{it}+\frac{\sigma}{\sqrt{2M+1}}\sum_{n=-M}^{M}c_n\,e^{int},\label{eq:noise}\end{equation}
 حيث $c_n$ أعداد مركّبة عشوائيّة طبيعيّة مستقلّة، متوسّط مربّع كلّ منها $1$، فيكون متوسّط $|\delta z|^2$ هو $\sigma^2$. نولّد $20\,000$ منحنًى لكلّ قيمة من $\sigma$، ونعدّ $W$ بالصيغة \eqref{eq:WP}. النتائج في الشكل \ref{fig:noise}، ونقارنها بثلاث صيغ نشتقّها الآن.
 
-\textit{حين $N=0$} يكون الضجيج إزاحة ثابتة $\sigma c_0$، والعدد يبقى $1$ ما دام $|\sigma c_0|<1$. ولأنّ $|c_0|^2$ يتوزّع توزيعًا أسّيًّا:
+\textit{حين $M=0$} يكون الضجيج إزاحة ثابتة $\sigma c_0$، والعدد يبقى $1$ ما دام $|\sigma c_0|<1$. ولأنّ $|c_0|^2$ يتوزّع توزيعًا أسّيًّا:
 \begin{equation}P(W=1)=1-e^{-1/\sigma^2}.\label{eq:P0}\end{equation}
-\textit{وحين $N>0$} نستعمل المبرهنة \ref{thm:leash} مع متباينة كوشي وشفارتز (\en{Cauchy--Schwarz}): $\max_t|\delta z|\le\sigma\big(\sum_n|c_n|^2\big)^{1/2}$. والمجموع يتوزّع توزيع غاما من الرتبة $2N+1$، فيكون
-\begin{equation}P(W=1)\ \ge\ 1-e^{-u}\sum_{k=0}^{2N}\frac{u^k}{k!},\qquad u=\frac1{\sigma^2}.\label{eq:bound}\end{equation}
+\textit{وحين $M>0$} نستعمل المبرهنة \ref{thm:leash} مع متباينة كوشي وشفارتز (\en{Cauchy--Schwarz}): $\max_t|\delta z|\le\sigma\big(\sum_n|c_n|^2\big)^{1/2}$. والمجموع يتوزّع توزيع غاما من الرتبة $2M+1$، فيكون
+\begin{equation}P(W=1)\ \ge\ 1-e^{-u}\sum_{k=0}^{2M}\frac{u^k}{k!},\qquad u=\frac1{\sigma^2}.\label{eq:bound}\end{equation}
 الفرق عن الواحد أصغر من أيّ قوّة لـ$\sigma$ حين تصغر $\sigma$. هذه هي الهضبة: بداية مسطّحة، لا ميل فيها ولا انحناء.
 
-\textit{وأمّا المساحة}، فمساحة المنحنى $\sum_na_ne^{int}$ هي $A=\pi\sum_nn|a_n|^2$، وهنا $a_n=\delta_{n1}+\sigma_1c_n$ و$\sigma_1=\sigma/\sqrt{2N+1}$. إذن $A/\pi=1+2\sigma_1\Re c_1+\sigma_1^2\sum_nn|c_n|^2$، ومتوسّطها $1$ لأنّ $\sum_nn=0$، وانحرافها المعياريّ
+\textit{وأمّا المساحة}، فمساحة المنحنى $\sum_na_ne^{int}$ هي $A=\pi\sum_nn|a_n|^2$، وهنا $a_n=\delta_{n1}+\sigma_1c_n$ و$\sigma_1=\sigma/\sqrt{2M+1}$. إذن $A/\pi=1+2\sigma_1\Re c_1+\sigma_1^2\sum_nn|c_n|^2$، ومتوسّطها $1$ لأنّ $\sum_nn=0$، وانحرافها المعياريّ
 \begin{equation}\frac{\delta A}{\pi}=\sqrt{2\sigma_1^2+\sigma_1^4\sum_{n}n^2},\qquad \sum_{n=-6}^{6}n^2=182 .\label{eq:dA}\end{equation}
 المساحة تتبعثر من أوّل لحظة، وتبعثرها يتناسب مع $\sigma$. والعدد لا يتحرّك حتّى تصل بعض المنحنيات إلى الصفر.
-\fig{.60}{noise}{الدائرة الملوّثة \eqref{eq:noise}. (\en{a}) احتمال أن يبقى عدد اللفّ واحدًا، $P(W=1)$، مع شدّة الضجيج $\sigma$: المعدود (\en{counted}) لموجة واحدة ($N=0$) ولثلاث عشرة موجة ($N=6$)، والصيغة الدقيقة \eqref{eq:P0}، والحدّ الأدنى المبرهن \eqref{eq:bound} (\en{lower bound}). (\en{b}) الانحراف المعياريّ للمساحة $\delta A$ مقسومًا على $\pi$: المعدود، والصيغة \eqref{eq:dA}.}{fig:noise}
+\fig{.60}{noise}{الدائرة الملوّثة \eqref{eq:noise}. (\en{a}) احتمال أن يبقى عدد اللفّ واحدًا، $P(W=1)$، مع شدّة الضجيج $\sigma$: المعدود (\en{counted}) لموجة واحدة ($M=0$) ولثلاث عشرة موجة ($M=6$)، والصيغة الدقيقة \eqref{eq:P0}، والحدّ الأدنى المبرهن \eqref{eq:bound} (\en{lower bound}). (\en{b}) الانحراف المعياريّ للمساحة $\delta A$ مقسومًا على $\pi$: المعدود، والصيغة \eqref{eq:dA}.}{fig:noise}
 
 \subsection*{المعنى الفيزيائيّ}
 الذي يحمي العدد هو الفجوة. وما دام التشويه أصغر منها فلا أثر له، مهما طال الزمن ومهما كثرت الشوائب. وهذا يشبه هضبة كليتسنغ: قيمة ثابتة، ثمّ انهيار حين يكبر التلوّث. سنثبت في المحاضرة 12 أنّ الشبه حقيقيّ.
@@ -189,7 +194,7 @@
 نكبّر المنطقة القريبة من أقرب نقطة إلى الصفر، $t=\pi$. نكتب $\varepsilon=1-m$ و$t=\pi+t'$، وكلاهما صغير، فيصير الحدّ الثاني في \eqref{eq:speed}
 \begin{equation}\frac12\,\frac{1-m^2}{1+m^2+2m\cos t}\ \approx\ \frac{\varepsilon}{\varepsilon^2+t'^2},\qquad \int_{-\infty}^{\infty}\frac{\varepsilon\,\dd t'}{\varepsilon^2+t'^2}=\pi\,\sgn\varepsilon .\label{eq:lorentz}\end{equation}
 ارتفاع القمّة $1/\varepsilon$ وعرضها $|\varepsilon|$، فمساحتها لا تتعلّق بـ$\varepsilon$، وإشارتها تنقلب عندما تعبر $m$ الواحد. الفرق بين المساحتين $2\pi$: دورة كاملة. الشكل \ref{fig:shift} يبيّن ذلك. ومن يمرّ بجانب عمود وهو ينظر إليه يعرف هذا الإحساس: كلّما اقترب منه دار رأسه أسرع.
-\fig{.60}{shift}{الدائرة المزاحة \eqref{eq:shift}. (\en{a}) عدد اللفّ $W$ مع الإزاحة $m$: الصيغة \eqref{eq:Wm} (\en{formula})، والتكامل \eqref{eq:W} محسوبًا عدديًّا (\en{integral})، والعدّ بالنقاط \eqref{eq:WP} (\en{counted}). عند $|m|=1$ يعطي التكامل $\tfrac12$، والعدّ غير معرّف. (\en{b}) سرعة الدوران $\dd\varphi/\dd t$ قبل القفزة ($m=0.9$) وبعدها ($m=1.1$).}{fig:shift}
+\fig{.60}{shift}{الدائرة المزاحة \eqref{eq:shift}. (\en{a}) عدد اللفّ $W$ مع الإزاحة $m$: الصيغة \eqref{eq:Wm} (\en{formula})، والتكامل \eqref{eq:W} محسوبًا عدديًّا (\en{integral})، والعدّ بالنقاط \eqref{eq:WP} (\en{counted}). عند $|m|=1$ يعطي التكامل $\tfrac12$، والعدّ غير معرّف. (\en{b}) سرعة الدوران $\dd\varphi/\dd t$ قبل القفزة ($m=0.88$) وبعدها ($m=1.12$).}{fig:shift}
 
 \subsection{قانون القفزة}
 \begin{thm}\label{thm:jump}لتكن $z_s(t)$ عائلة قابلة للاشتقاق، تنعدم من أجل $s=s_0$ عند لحظة واحدة $t_0$، وليكن $D=\Im\big(\overline{\partial_sz}\;\partial_tz\big)$ محسوبًا عندها مختلفًا عن الصفر. حين يعبر $s$ القيمة $s_0$ وهو يزداد، يتغيّر عدد اللفّ بالمقدار $\Delta W=\sgn D$.\end{thm}
@@ -212,9 +217,9 @@
 لم نبحث عن الصفر ولم نحسب مكانه. العدد على الحافّة فرضه. ومن هنا دوّامة الشعر في مؤخّر الرأس: يستطيع المشط أن ينقلها، ولا يستطيع أن يزيلها.
 
 \subsection{لماذا يوجد للمعادلات الجبريّة حلّ}
-لتكن $p(z)=z^{N_0}+a_{N_0-1}z^{N_0-1}+\dots+a_0$ كثيرة حدود درجتها $N_0\ge1$. حاول غاوس (\en{Gauss}) أن يبرهن في رسالة الدكتوراه عام 1799 أنّ لها جذرًا دائمًا، وبقيت في برهانه ثغرة تتعلّق بالاتّصال \cite{basu2017}. وبعدد اللفّ يصير البرهان سطرين.
+لتكن $p(z)=z^{K}+a_{K-1}z^{K-1}+\dots+a_0$ كثيرة حدود درجتها $K\ge1$. حاول غاوس (\en{Gauss}) أن يبرهن في رسالة الدكتوراه عام 1799 أنّ لها جذرًا دائمًا، وبقيت في برهانه ثغرة تتعلّق بالاتّصال \cite{basu2017}. وبعدد اللفّ يصير البرهان سطرين.
 
-نمشي على دائرة نصف قطرها $\rho$. إذا كان $\rho>1+\sum_k|a_k|$ فإنّ $|z^{N_0}|=\rho^{N_0}$ أكبر من مجموع الحدود الباقية: الحدّ الأعلى هو الراعي، والباقي عنزة، فيكون $W=N_0$. وإذا صغرت $\rho$ كثيرًا بقي الحدّ الثابت وحده، فيكون $W=0$ (إلّا إذا كان $a_0=0$، وعندها $z=0$ جذر). العددان مختلفان، إذن مرّ المنحنى بالصفر عند $\rho$ ما، وهناك جذر. ونستطيع أن نقول أكثر:
+نمشي على دائرة نصف قطرها $\rho$. إذا كان $\rho>1+\sum_k|a_k|$ فإنّ $|z^{K}|=\rho^{K}$ أكبر من مجموع الحدود الباقية: الحدّ الأعلى هو الراعي، والباقي عنزة، فيكون $W=K$. وإذا صغرت $\rho$ كثيرًا بقي الحدّ الثابت وحده، فيكون $W=0$ (إلّا إذا كان $a_0=0$، وعندها $z=0$ جذر). العددان مختلفان، إذن مرّ المنحنى بالصفر عند $\rho$ ما، وهناك جذر. ونستطيع أن نقول أكثر:
 \begin{thm}\label{thm:arg}إذا لم يقع أيّ جذر على الدائرة التي نصف قطرها $\rho$، فإنّ $W$ عليها يساوي عدد الجذور داخلها، وكلّ جذر بتكراره.\end{thm}
 \begin{proof}نحلّل $p(z)=\prod_k(z-z_k)$، و$z_k$ الجذور. من التمهيديّة \ref{lem:prod}، $W$ هو مجموع أعداد لفّ العوامل. والعامل $\rho e^{it}-z_k=\rho\,(e^{it}-z_k/\rho)$ دائرة مزاحة، عدد لفّها $1$ إذا كان $|z_k|<\rho$ و$0$ إذا كان $|z_k|>\rho$، من \eqref{eq:Wm} (والزاوية المركّبة للإزاحة تدير الدائرة كلّها فقط).\end{proof}
 هذا هو مبدأ الزاوية (\en{argument principle}). والشكل \ref{fig:poly} يختبره على $p(z)=z^3+z+1$: يقفز العدد من $0$ إلى $1$ إلى $3$ عند بعدي الجذور عن الصفر، $0.682$ و$1.211$. القفزة الثانية بمقدار اثنين، لأنّ جذرين مترافقين يقعان على البعد نفسه.
@@ -348,7 +353,7 @@ $s_k$ هو معدّل النموّ الأكبر. تنمو الموجة إذا ك
 \item \textit{إحماء.} احسب عدد اللفّ من غير تكامل: (أ) $3e^{-2it}$. (ب) $2+e^{3it}$. (ج) $e^{it}(2+\cos5t)$. (د) $\cos t+2i\sin t$. (هـ) ضع على المنحنى $e^{2it}$ ثلاث نقاط فقط، $t=0,\,2\pi/3,\,4\pi/3$، واحسب \eqref{eq:WP}. لماذا أخطأ الحاسوب، وكم نقطة تكفي؟
 \item \textit{أصفار وأقطاب.} لتكن $f(z)=\prod_k(z-z_k)\big/\prod_l(z-w_l)$. برهن أنّ عدد لفّ $f$ على دائرة لا تمرّ بأيّ $z_k$ أو $w_l$ يساوي عدد الأصفار $z_k$ داخلها ناقص عدد الأقطاب $w_l$ داخلها.
 \item \textit{قفزة بثلاثة.} للمنحنى $z(t)=e^{2it}+\alpha e^{-it}$ و$\alpha\ge0$: جد $W$ من أجل $\alpha<1$ و$\alpha>1$. ثمّ جد اللحظات التي يمرّ فيها بالصفر عند $\alpha=1$، وطبّق المبرهنة \ref{thm:jump} على كلّ منها.
-\item \textit{ما لا تحميه الفجوة.} (أ) برهن أنّ مساحة المنحنى $\sum_na_ne^{int}$ هي $\pi\sum_nn|a_n|^2$. (ب) اشتقّ \eqref{eq:dA}. (ج) من أجل $N=6$ و$\sigma=0.2$ قدّر $\delta A/\pi$، وقدّر من \eqref{eq:bound} الاحتمال الأكبر لأن يتغيّر $W$.
+\item \textit{ما لا تحميه الفجوة.} (أ) برهن أنّ مساحة المنحنى $\sum_na_ne^{int}$ هي $\pi\sum_nn|a_n|^2$. (ب) اشتقّ \eqref{eq:dA}. (ج) من أجل $M=6$ و$\sigma=0.2$ قدّر $\delta A/\pi$، وقدّر من \eqref{eq:bound} الاحتمال الأكبر لأن يتغيّر $W$.
 \item \textit{أرقام الحلقة.} (أ) مغناطيس جهاز رنين: مجاله $1.5$ تسلا، ومساحة ملفّه $0.5\ \mathrm m^2$. كم $n$؟ وبأيّ نسبة ينقص المجال إذا نقص $n$ واحدًا؟ (ب) اشتقّ \eqref{eq:thin}. (ج) أسطوانة رقيقة: $R=1\ \mu\mathrm m$ و$d=20\ \mathrm{nm}$ و$\lambda=60\ \mathrm{nm}$. كم يصير ارتفاع الدرجة؟
 \item \textit{أكبر تيّار.} (أ) من \eqref{eq:J} جد أكبر تيّار تحمله الحالة المنتظمة، وقيمة $Q$ التي يحدث عندها. (ب) اشتقّ \eqref{eq:Qc} من \eqref{eq:growth}، وبيّن أنّ القيمتين تتّفقان في الحلقة الطويلة. (ج) فسّر هذا الاتّفاق بلا حساب.
 \end{enumerate}
@@ -379,7 +384,7 @@ def winding(z):                                   # z: points on a closed curve,
     return np.angle(np.roll(z, -1) / z).sum() / (2 * np.pi)
 
 t = np.linspace(0, 2 * np.pi, 400, endpoint=False)
-for m in (0.0, 0.9, 1.1):
+for m in (0.0, 0.88, 1.12):
     print(m, winding(m + np.exp(1j * t)))         # 1, 1, 0
 \end{lstlisting}\end{english}
 

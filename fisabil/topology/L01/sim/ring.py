@@ -12,9 +12,10 @@ import sys, json, numpy as np
 dt = .02
 
 
-def ring(L_, P_):
-    global L, P, x, k
-    L, P = L_, P_; x = np.arange(P) * L / P; k = 2 * np.pi * np.fft.fftfreq(P, L / P)
+def ring(L_, N_):
+    """circumference L, N points"""
+    global L, N, x, k
+    L, N = L_, N_; x = np.arange(N) * L / N; k = 2 * np.pi * np.fft.fftfreq(N, L / N)
 
 
 count = lambda p: np.angle(np.roll(p, -1) / p).sum() / (2 * np.pi)
@@ -25,7 +26,7 @@ def step(p, kA, h, r, eps=1e-5):
     """half step of the local part (exact for constant phase), full step of the kinetic part (exact), half step of the local part"""
     g = 1 - h; loc = lambda p: p * np.sqrt(np.where(abs(g) > 1e-9, g, 1e-9) / (abs(p)**2 + (np.where(abs(g) > 1e-9, g, 1e-9) - abs(p)**2) * np.exp(-g * dt)))
     p = loc(p); p = np.fft.ifft(np.exp(-(k - kA)**2 * dt) * np.fft.fft(p)); p = loc(p)
-    return p + eps * np.sqrt(dt) * (r.standard_normal(P) + 1j * r.standard_normal(P))
+    return p + eps * np.sqrt(dt) * (r.standard_normal(N) + 1j * r.standard_normal(N))
 
 
 if __name__ == '__main__':
@@ -35,15 +36,15 @@ if __name__ == '__main__':
     for f in fs:
         kA = k1 * f; A = np.sqrt(1 - kA * kA); p = A * (1 + 1e-6 * np.exp(1j * k1 * x)); d = []
         for i in range(1501):
-            if i in (500, 1500): c = np.fft.fft(p) / P; d.append(np.hypot(abs(c[1]), abs(c[-1])))
+            if i in (500, 1500): c = np.fft.fft(p) / N; d.append(np.hypot(abs(c[1]), abs(c[-1])))
             p = step(p, kA, 0., r, 0.)
         got.append(float(np.log(d[1] / d[0]) / (1000 * dt))); exact.append(float(-(k1**2 + A * A) + np.sqrt(4 * kA * kA * k1 * k1 + A**4)))
     fc = Qcrit() * L / (2 * np.pi); f0 = float(np.interp(0, got, fs)); print('growth rate: counted - formula, largest', max(abs(np.array(got) - exact)), ' limit of stability: formula %.4f, simulation %.4f' % (fc, f0))
     out['growth'] = dict(L=L, flux=fs.tolist(), rate=got, exact=exact, fc=fc)
     # slow ramp of the flux
-    p = np.ones(P, complex); T = 4000.; N = int(T / dt); rec = dict(flux=[], n=[], J=[], amin=[]); slips = []; n0 = 0; top = 5.
-    for i in range(N):
-        f = top * i / N; kA = 2 * np.pi / L * f; p = step(p, kA, 0., r, 1e-3)
+    p = np.ones(N, complex); T = 4000.; steps = int(T / dt); rec = dict(flux=[], n=[], J=[], amin=[]); slips = []; n0 = 0; top = 5.
+    for i in range(steps):
+        f = top * i / steps; kA = 2 * np.pi / L * f; p = step(p, kA, 0., r, 1e-3)
         if i % 25 == 0:
             n = round(count(p))
             if n != n0: slips.append(f); n0 = n

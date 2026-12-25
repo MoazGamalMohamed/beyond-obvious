@@ -19,9 +19,9 @@ def area(z):
     n = np.roll(z, -1, -1); return .5 * (z.real * n.imag - z.imag * n.real).sum(-1)
 
 
-def noise(sig, N, curves, P=360, seed=0):
-    """z = e^{it} + sigma sum_{n=-N}^{N} c_n e^{int}/sqrt(2N+1), c_n independent complex normal numbers of mean square 1, so <|dz|^2> = sigma^2"""
-    r = np.random.default_rng(seed); t = np.arange(P) * 2 * np.pi / P; n = np.arange(-N, N + 1); F = np.exp(1j * np.outer(n, t)).astype(np.complex64); out = []
+def noise(sig, M, curves, N=360, seed=0):
+    """z = e^{it} + sigma sum_{n=-M}^{M} c_n e^{int}/sqrt(2M+1), c_n independent complex normal numbers of mean square 1, so <|dz|^2> = sigma^2; N points on every curve"""
+    r = np.random.default_rng(seed); t = np.arange(N) * 2 * np.pi / N; n = np.arange(-M, M + 1); F = np.exp(1j * np.outer(n, t)).astype(np.complex64); out = []
     for k in range(0, curves, 5000):
         c = (r.standard_normal((min(5000, curves - k), len(n))) + 1j * r.standard_normal((min(5000, curves - k), len(n)))) / np.sqrt(2)
         z = np.exp(1j * t).astype(np.complex64) + sig / np.sqrt(len(n)) * (c.astype(np.complex64) @ F); w = W_count(z); out.append((w, area(z) / np.pi, abs(z).min(-1)))
@@ -32,8 +32,8 @@ if __name__ == '__main__':
     R = {}; C = 20000; sg = np.round(np.arange(0, 1.0001, .05), 3)
     rows = {k: [] for k in ('sigma', 'P1', 'P1shift', 'P1shift_theory', 'Astd', 'Astd_theory', 'Amean', 'notint')}
     for s in sg:
-        N = 6; w, A, g = noise(s, N, C, seed=int(s * 1000)); s1 = s / np.sqrt(2 * N + 1); n = np.arange(-N, N + 1)
-        w0, _, _ = noise(s, 0, C, P=1440, seed=int(s * 1000) + 7)
+        M = 6; w, A, g = noise(s, M, C, seed=int(s * 1000)); s1 = s / np.sqrt(2 * M + 1); n = np.arange(-M, M + 1)
+        w0, _, _ = noise(s, 0, C, N=1440, seed=int(s * 1000) + 7)
         rows['sigma'].append(float(s)); rows['P1'].append(float((np.rint(w) == 1).mean())); rows['notint'].append(float(abs(w - np.rint(w)).max()))
         rows['P1shift'].append(float((np.rint(w0) == 1).mean())); rows['P1shift_theory'].append(float(1 - np.exp(-1 / s**2)) if s else 1.)
         rows['Astd'].append(float(A.std())); rows['Astd_theory'].append(float(np.sqrt(2 * s1**2 + s1**4 * (n**2).sum()))); rows['Amean'].append(float(A.mean()))
@@ -42,7 +42,7 @@ if __name__ == '__main__':
     for k in range(0, 21, 2): print(*(f"{rows[q][k]:.4f}" for q in ('sigma', 'P1', 'P1shift', 'P1shift_theory', 'Astd', 'Astd_theory')))
     print('largest distance of any counted W from a whole number', max(rows['notint']))
     # shifted circle
-    P = 4000; t = (np.arange(P) + .5) * 2 * np.pi / P; ms = np.round(np.arange(-2, 2.0001, .1), 3); wc, wi = [], []
+    N = 4000; t = (np.arange(N) + .5) * 2 * np.pi / N; ms = np.round(np.arange(-2, 2.0001, .1), 3); wc, wi = [], []
     for m in ms:
         z = m + np.exp(1j * t); f = (1 + m * np.cos(t)) / (1 + m * m + 2 * m * np.cos(t)); wi.append(float(f.mean()))
         wc.append(float(W_count(z)) if abs(abs(m) - 1) > 1e-9 else None)
