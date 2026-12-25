@@ -6,7 +6,8 @@ k = (k_x a, k_y a) are the two angles per step, both on a circle: a torus. The l
           Which materials end as single atoms? Only afterwards the arrow d/|d| is followed over the torus and its coverings Q of the ball are counted (signed area of the triangles / 4 pi), at the start and at the end
   walls   roads between materials of different Q: Newton's method finds the place (k_x, k_y, s) where the gap is zero; how many of all roads have one
   straight the same without detours: all bridges shrink to zero together. Is there a place without a gap on the way?
-  map     a flat cut through the space of materials, 240 x 135 of them: the gap and Q of each; Q of neighbours differs only where the gap between them closes
+  map     a flat cut through the space of materials, 240 x 135 of them: the bridges are the same everywhere, the arrow c_0 of the atoms alone changes from place to place (its x part to the right, its y part upwards).
+          The gap and Q of each; far from the middle the atoms win. Q of neighbours differs only where the gap between them closes
 The program draws tables and measures gaps; it knows no theorem."""
 import sys, json, time, base64, numpy as np
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/roads'; quick = 'quick' in sys.argv; Rs = [(1, 0), (0, 1), (1, 1), (1, -1)]; n = 1 + 2 * len(Rs)
@@ -51,6 +52,18 @@ def pull(C, W, SL, h, steps, frames, want=1.5):
     return c, D, F
 
 
+def chart(nx, ny, seed=52, fine=48):                                                              # the map: gap and Q of nx x ny materials that share their bridges; the gap is followed from the best grid point down to its bottom (Gauss-Newton)
+    rg = np.random.default_rng(seed); c = rg.normal(size=(n - 1, 3)) * .5; c /= np.sqrt((c ** 2).sum() / 2); X, Y = np.linspace(-2, 2, nx), np.linspace(-1.125, 1.125, ny); G, K = np.zeros((ny, nx)), np.zeros((ny, nx), int)
+    q = torus(fine); part = (q[0] // (np.pi / 2) * 4 + q[1] // (np.pi / 2)).astype(int); b, bf = [(waves(*g)[:, 1:] @ c).astype(np.float32) for g in (torus(24), q)]
+    for j in range(ny):
+        P = np.stack([X, np.full(nx, Y[j]), 0 * X], -1)[:, None].astype(np.float32); K[j] = cover(b + P, 24).round(); r = np.linalg.norm(bf + P, axis=-1); r = np.where(part[None] == np.arange(16)[:, None, None], r[None], 9).argmin(-1).ravel(); P, x, y, best = np.tile(P, (16, 1, 1)), q[0][r], q[1][r], np.full(16 * nx, 9.)      # one start in each of 16 parts of the torus
+        for _ in range(7):
+            d = waves(x, y)[:, 1:] @ c + P[:, 0]; best = np.minimum(best, np.linalg.norm(d, axis=-1)); J = np.stack([g[:, 1:] @ c for g in slopes(x, y)], -1); A = np.einsum('kiu,kiv->kuv', J, J) + 1e-6 * np.eye(2); st = -np.linalg.solve(A, np.einsum('kiu,ki->ku', J, d)[..., None])[..., 0]; st *= np.minimum(1, .1 / np.maximum(np.abs(st).max(-1), 1e-9))[:, None]; x, y = x + st[:, 0], y + st[:, 1]
+        G[j] = 2 * best.reshape(16, nx).min(0)
+    b64 = lambda a: base64.b64encode(np.asarray(a, np.uint8).tobytes()).decode(); coast = max(np.minimum(G[:, 1:], G[:, :-1])[K[:, 1:] != K[:, :-1]].max(), np.minimum(G[1:], G[:-1])[K[1:] != K[:-1]].max())
+    return dict(nx=nx, ny=ny, X=2.0, Y=1.125, gap=b64(np.clip(G, 0, 1) * 255), Q=b64(K + 8)), 'map: %d materials, Q from %d to %d, shares %s; gap where neighbours differ in Q: at most %.2f (whole map: up to %.2f)' % (nx * ny, K.min(), K.max(), {int(v): round(float((K == v).mean()), 3) for v in np.unique(K)}, coast, G.max())
+
+
 if __name__ == '__main__':
     t0 = time.time(); clock = []; rg = np.random.default_rng(5); N = 40; kx, ky = torus(N); W = waves(kx, ky); SL = slopes(kx, ky); h = np.pi / N * np.sqrt(2); want = 100 if quick else 300; weight = np.r_[.42, np.full(n - 1, .5)][:, None]; C = []; tries = 0; slope1 = lambda c: np.sqrt(sum(((s @ c) ** 2).sum(-1) for s in SL)).max() * 1.03
     while len(C) < want:
@@ -70,7 +83,5 @@ if __name__ == '__main__':
     tab = {}
     for i in range(want): c = C[i].copy(); c[1:] = 0; v, s = near(D[i], np.broadcast_to(c[0], D[i].shape)); hit = any((lambda z: z[0] < 1e-9 and 0 <= z[1] <= 1)(zero(C[i], c, kx[k], ky[k], s[k])) for k in np.argsort(v)[:200:8]); tab.setdefault(abs(int(Q[i])), [0, 0]); tab[abs(int(Q[i]))][0] += int(hit); tab[abs(int(Q[i]))][1] += 1
     print('atoms pulled straight apart: the gap closes on the way: ' + '; '.join('|Q| = %d: %d of %d' % (k, *v) for k, v in sorted(tab.items()))); R['straight'] = {str(k): v for k, v in tab.items()}
-    nx, ny = (120, 68) if quick else (240, 135); n0 = 24; a, b = torus(n0); w = waves(a, b); pick = [int(np.nonzero(Q[:want] == v)[0][0]) for v in (0, 1, -1)]; o = C[pick].mean(0); e1 = C[pick[1]] - C[pick[0]]; e2 = C[pick[2]] - C[pick[0]]; e1 = e1 / np.linalg.norm(e1); e2 = e2 - (e2 * e1).sum() * e1; e2 = e2 / np.linalg.norm(e2); X = np.linspace(-6.2, 6.2, nx); Y = np.linspace(-3.5, 3.5, ny)
-    d = np.einsum('kn,yxni->yxki', w, o + X[None, :, None, None] * e1 + Y[:, None, None, None] * e2).astype(np.float32); G = 2 * np.linalg.norm(d, axis=-1).min(-1); K = cover(d, n0).round().astype(int); b64 = lambda a: base64.b64encode(np.asarray(a, np.uint8).tobytes()).decode()
-    R['map'] = dict(nx=nx, ny=ny, gap=b64(np.clip(G / 2.5, 0, 1) * 255), Q=b64(K + 8)); print('map: %d materials, Q from %d to %d, shares %s; gap where neighbours differ in Q: at most %.2f (whole map: up to %.2f)' % (nx * ny, K.min(), K.max(), {int(v): round(float((K == v).mean()), 3) for v in np.unique(K)}, max(np.minimum(G[:, 1:], G[:, :-1])[K[:, 1:] != K[:, :-1]].max(), np.minimum(G[1:], G[:-1])[K[1:] != K[:-1]].max()), G.max()))
+    R['map'], line = chart(120 if quick else 240, 68 if quick else 135); print(line); clock.append('map %.0f s' % (time.time() - t0))
     print(' '.join(clock)); json.dump(R, open(OUT + '.json', 'w')); print('%.0f s' % (time.time() - t0))
