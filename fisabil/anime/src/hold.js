@@ -19,6 +19,9 @@ export function squareFrame(g, x, y, r, rot = .7, o = {}) {
   if (o.arm === 0) { g.save(); g.translate(...H); bar(g); g.restore(); } else heldArm(g, H[0], H[1], F[0], F[1], { ...o, thing: bar });
   g.save(); g.translate(x, y); frame(g, q, 48, INK); frame(g, q, 25, o.c || '#e8b03c'); g.restore();
 }
+// a square magnifier in the hand (hx, hy) of a person who stands there already: the handle ends in the closed fingers; rot = direction from the glass to the hand
+export const frameAt = (hx, hy, r, rot) => { const q = r * .92, c = Math.cos(rot), s = Math.sin(rot), h = Math.min(q * 1.3, q / Math.max(Math.abs(c), Math.abs(s))) + Math.max(120, r * .55); return [hx - c * h, hy - s * h]; };
+export function inHand(g, hx, hy, r, rot, sk = '#a86a40', o = {}) { const [x, y] = frameAt(hx, hy, r, rot); squareFrame(g, x, y, r, rot, { ...o, arm: 0 }); closedHand(g, hx, hy, Math.cos(rot) < 0 ? -1 : 1, sk, o.hr || 42, rot + Math.PI / 2); return [x, y]; }
 // replaces the old round k.lens(x, y, r, zoom, direction)
 export function squareLens(k, o0 = {}) { const st = k.st; let c;
   k.lens = (x, y, r, z, rot = .7, o = {}) => { if (r < 12) return; const s = st.sc, q = r * .92; c ||= document.createElement('canvas'); c.width = c.height = Math.ceil(2 * q * s); c.getContext('2d').drawImage(st.cv, (x - q / z) * s, (y - q / z) * s, 2 * q / z * s, 2 * q / z * s, 0, 0, c.width, c.height);

@@ -14,6 +14,7 @@ for a in sorted(sys.argv[7:],key=lambda a:D[int(a.split('=')[0])]['t0']):
     i,raw=a.split('=');i=int(i);l=[x for x in J['lines'] if x[0]==i][0];w=f'/tmp/fx_{C}_{i}';shutil.rmtree(w,ignore_errors=True);os.makedirs(w+'/w0')
     shutil.copy(raw,f'{w}/w0/raw_{i:02d}.wav');json.dump({'lines':[l],'scene':[],'order':[0]},open(w+'/full.json','w'),ensure_ascii=False);json.dump(dict(take={},lead=D[i]['t0'],g=0,gap={},tail=1,mus0=0),open(w+'/picks.json','w'))
     subprocess.run([PY,os.path.abspath('ep1/tl.py'),'picks.json'],cwd=w,check=True,stdout=subprocess.DEVNULL,env=dict(os.environ,LINES='full.json',FEM=FEM,WP='w',OUT='final',TL='tl.json'))
+    if 'old_ep' in raw: shutil.copy(raw,f'{w}/final/{i:02d}.wav')  # a clip taken back from a finished film has the voice effect already: never apply it twice (8:1 came out 2 semitones too high)
     t=json.load(open(w+'/tl.json'));n=t['lines'][0];o=D[i];k=[x['i'] for x in O].index(i);nx=O[k+1]['t0'] if k+1<len(O) else T['end'];assert abs(n['t0']-o['t0'])<.002
     keep=min(.34,nx-o['t1'])
     if n['t1']>nx-keep+.002 and os.environ.get('MOVE'):
@@ -23,7 +24,7 @@ for a in sorted(sys.argv[7:],key=lambda a:D[int(a.split('=')[0])]['t0']):
         for l_ in O[k+1:]: l_['t0']=round(l_['t0']+sec,3);l_['t1']=round(l_['t1']+sec,3);l_['words']=[[round(a_+sec,3),round(b_+sec,3)] for a_,b_ in l_['words']]
         T['end']=round(T['end']+sec,3);nx+=sec;print(i,'moves the rest by',q,'frames')
     assert n['t1']<=nx-.04,(i,'does not fit',n['t1'],nx)
-    x,s=sf.read(f'{w}/final/{i:02d}.wav',dtype='float32');assert s==S;y,_=sf.read(f'{C}/{VOD}/{i:02d}.wav',dtype='float32');cor=lambda a:float((vo[a:a+len(y)]*y).sum()/np.sqrt((vo[a:a+len(y)]**2).sum()*(y**2).sum()+1e-9));a0=max(range(int(o['t0']*S)-60,int(o['t0']*S)+61),key=cor);r=cor(a0)  # times are rounded to 1 ms
+    x,s=sf.read(f'{w}/final/{i:02d}.wav',dtype='float32');assert s==S;y,_=sf.read(f'{C}/{VOD}/{i:02d}.wav',dtype='float32');cor=lambda a:float((vo[a:a+len(y)]*y).sum()/np.sqrt((vo[a:a+len(y)]**2).sum()*(y**2).sum()+1e-9));a0=max(range(int(o['t0']*S)-300,int(o['t0']*S)+301),key=cor);r=cor(a0)  # times are rounded to 1 ms
     print(i,'old clip found in vo.wav %.2f'%r,'old',round(o['t1']-o['t0'],2),'new',round(n['t1']-n['t0'],2),'free after',round(nx-n['t1'],2));assert r>.98
     vo[a0:a0+len(y)]=0;vo[a0:a0+len(x)]+=x;who=o['who'];z0,z1=int(o['t0']*24),int(max(o['t1'],n['t1'])*24)+1
     for e in ('env','vis'):
