@@ -80,7 +80,7 @@ def s_yacht(S, T):
         A.put(WV, np.stack([-1.2 + 2.9 * aa, 4.0 + 1.0 * ff, .47 + k * (.13 + .06 * np.sin(5 * aa * 2.9 - 3 * t) + .02 * np.sin(11 * aa + 2 * t)) * np.sin(PI * aa) ** .5], -1).reshape(-1, 3))
         Y_.put(t, (x, 4.45, .50 + .15 * k + .03 * math.sin(2 * t)), .0, .62 * max(.01, k), look=1.)
         bl = seg(u, .22, .34) * (1 - seg(u, .52, .62))
-        zi(T, t, z, (lerp(.34, .22, bl), lerp(-.28, -.40, bl), lerp(1.05, 1.42, bl), .1, .3), (-.28, -.24, 1.0, -.1, .4), 1, yaw=.72, pitch=.10, lean=.14 * bl, brows=lerp(.6, 1.0, bl), blink=lt - 2.1)
+        zi(T, t, z, (lerp(.34, .22, bl), lerp(-.28, -.40, bl), lerp(1.05, 1.42, bl), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.72, pitch=.10, lean=.14 * bl, brows=lerp(.6, 1.0, bl), blink=lt - 2.1)
         dolly(u, (-.25, -.45, 1.55), (.35, -.35, 1.35), (.0, 4.4, .85), (.15, 4.4, .95), 26, (-.05, .05))
         return {}
     return anim
@@ -155,7 +155,7 @@ def s_sudden(S, T):
             o.location = (x + 1.5 - 2.6 * f, 5.55 - .5 * q * f, .02 + .10 * r * math.sin(PI * f))
             o.scale = (.018 * on * math.sin(PI * f) + .0001,) * 3
         z.location = (-1.45, 3.12, .08)
-        zi(T, t, z, (lerp(.32, .52, on), lerp(-.28, -.02, on), lerp(1.0, 1.42, on), .1, .3), (-.28, -.24, 1.0, -.1, .4), 1, yaw=.75, brows=lerp(.5, 1.3, on), blink=lt - 2.)
+        zi(T, t, z, (lerp(.32, .52, on), lerp(-.28, -.02, on), lerp(1.0, 1.42, on), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.75, brows=lerp(.5, 1.3, on), blink=lt - 2.)
         dolly(u, (-.35, -.95, 1.45), (.25, -.65, 1.65), (.0, 5.2, 1.15), (.20, 5.2, 1.20), 26, (-.05, .05))
         return {}
     return anim
@@ -238,7 +238,7 @@ def s_log(S, T):
         A.put(WV, np.stack([x + .56 + .05 * (1 - np.abs(aa)) + r * np.sin(th) * .9, 4.42 + .20 * aa, .80 + r * (1 - np.cos(th)) * (1 - .5 * aa ** 2)], -1).reshape(-1, 3))
         w = seg(u, .02, .30)
         QU.location, QU.rotation_euler = (-.35 + 1.6 * w, 4.12 + .02 * math.sin(26 * t) * (w < 1), .82 + .25 * seg(u, .30, .36)), (-.2, .15 + .10 * math.sin(13 * t) * (w < 1), 0)
-        zi(T, t, z, (lerp(.34, .55, k), lerp(-.28, -.10, k), lerp(1.05, 1.22, k), .1, .3), (-.28, -.24, 1.0, -.1, .4), 1, yaw=.70, pitch=.14, brows=lerp(.5, 1.1, k), blink=lt - 2.2)
+        zi(T, t, z, (lerp(.34, .55, k), lerp(-.28, -.10, k), lerp(1.05, 1.22, k), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.70, pitch=.14, brows=lerp(.5, 1.1, k), blink=lt - 2.2)
         dolly(u, (-.25, .05, 1.65), (.35, .35, 1.55), (.05, 4.5, .98), (.22, 4.5, .98), 27, (.05, -.05))
         return {}
     return anim
@@ -311,7 +311,7 @@ def s_eight(S, T):
         SK.rotation_euler = (0, -.9 * n / 8, 0)
         dm.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = .8 * seg(u, .72, .98)
         g = seg(u, .02, .12)
-        zi(T, t, z, (lerp(.32, .54, g), lerp(-.28, -.04, g), 1.22 + .08 * math.sin(1.2 * t), .1, .3), (-.28, -.24, 1.0, -.1, .4), 1, yaw=.70, pitch=.05, brows=.8, blink=lt - 1.5)
+        zi(T, t, z, (lerp(.32, .54, g), lerp(-.28, -.04, g), 1.22 + .08 * math.sin(1.2 * t), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.70, pitch=.05, brows=.8, blink=lt - 1.5)
         dolly(u, (-.35, -.65, 2.35), (.25, -.35, 2.55), (.10, 5.6, .45), (.20, 5.6, .55), 26, (-.05, .05))
         return {}
     return anim
@@ -389,7 +389,7 @@ def s_wire(S, T):
         zz = 1.65 + .05 * math.sin(1.6 * t)
         BG.location.z = ll.location.z = zz
         a = lerp(2.6, -2.4, ease(seg(u, .10, .80)))
-        zi(T, t, z, (.62 + .30 * math.cos(a), -.05, 1.52 + .36 * math.sin(a), .1, .3), (-.28, -.24, 1.0, -.1, .4), 1, yaw=.60, pitch=-.06, brows=.9 + .3 * math.sin(2 * t), blink=lt - 2.2)
+        zi(T, t, z, (.62 + .30 * math.cos(a), -.05, 1.52 + .36 * math.sin(a), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.60, pitch=-.06, brows=.9 + .3 * math.sin(2 * t), blink=lt - 2.2)
         dolly(u, (-.45, -.05, 1.25), (.35, -.30, 1.45), (.10, 4.8, 1.32), (.25, 4.8, 1.35), 27, (-.05, .05))
         return {}
     return anim

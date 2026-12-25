@@ -157,7 +157,7 @@ def s_alone(S, T):
         rb.location, rb.rotation_euler = (1.05, 3.25, .02 + w), (0, .04 * math.sin(1.3 * t), -.9)
         z.location = (1.05, 3.2, .12 + w)
         s = math.sin(5 * t)
-        zi(T, t, z, (.26, -.26, 1.0, .1, .1), (-.40, -.18, 1.42 + .10 * s, -.3, .9), 1, yaw=-.45, brows=.4, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.40, -.18, 1.42 + .10 * s, -.3, .9), 1, yaw=-.45, brows=.4, blink=lt - .8)
         dolly(u, (.55, -1.45, 1.55), (.15, -1.75, 1.75), (.0, 5, 1.0), (.25, 5, 1.05), 25, (.03, -.03))
         return {}
     LP_ = tuple(LP.scale)
@@ -606,7 +606,7 @@ def s_dream(S, T):
             o.location = s0.lerp(c + q * (1 + .1 * up), e) + Vector((.25 * math.sin(PI * e) * math.sin(3 * i), 0, 0)) if e > 0 else (0, 0, -9)
         z.location = (1.02, 3.3, -.10 + .05 * math.sin(1.5 * t))
         s = math.sin(4 * t)
-        zi(T, t, z, (.28, -.26, 1.0, .1, .1), (-.34, -.20, 1.40 + .08 * s, -.3 + .2 * s, .9), 1, yaw=-.55, pitch=-.10 * up, tilt=.04 * math.sin(1.5 * t), brows=.8, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.34, -.20, 1.40 + .08 * s, -.3 + .2 * s, .9), 1, yaw=-.55, pitch=-.10 * up, tilt=.04 * math.sin(1.5 * t), brows=.8, blink=lt - .8)
         dolly(u, (-.35, -.95, 1.25), (.05, -1.25, 1.55), (.05, 5, 1.05), (.08, 5, 1.35), 26, (-.03, .03))
         return {}
     return anim

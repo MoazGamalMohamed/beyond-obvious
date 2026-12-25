@@ -232,7 +232,7 @@ def s_layers(S, T):
         LP.location.z, KL.location.z = z0 + .8, z0 + 1.6
         bu(T, t, lt, b, .50, 3.3, -.25, z=z0 - .55, look=(-.5, -.3 + .5 * math.sin(2 * t)), wide=.8 + .4 * k, brow=.8, tilt=sw * 2, arms=(1.2, 1.5), blink=lt - 1.)
         z.location = (-.52, 3.3, z0 - .55)
-        zi(T, t, z, (.26, -.30, 1.0, .1, .1), (-.62, -.10, 1.42, -.6, .4), ease(seg(u, .05, .2)), yaw=.35, brows=.6, tilt=sw * 2, blink=lt - .7)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.62, -.10, 1.42, -.6, .4), ease(seg(u, .05, .2)), yaw=.35, brows=.6, tilt=sw * 2, blink=lt - .7)
         b.scale = (.72,) * 3
         for o in NM:
             o.location.x = -2.05 + .06 * math.sin(2 * t)

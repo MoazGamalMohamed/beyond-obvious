@@ -154,7 +154,7 @@ def s_because(S, T):
         for e_, i, j in D_:
             e_.rotation_euler.z = -1.9 * (1 - ease(seg(u, .15, .55))) if (i, j) == (2, 1) else 0
         k = ease(seg(u, .10, .50))
-        zi(T, t, z, (lerp(.66, .50, k), lerp(-.50, -.35, k), 1.18, -.6, .2), (-.30, -.20, .95, -.2, .6), 1, yaw=lerp(.45, .05, seg(u, .55, .75)), brows=.6, blink=lt - .8)
+        zi(T, t, z, (lerp(.66, .50, k), lerp(-.50, -.35, k), 1.18, -.6, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.45, .05, seg(u, .55, .75)), brows=.6, blink=lt - .8)
         cam((lerp(-.65, .20, ease(u)), lerp(.25, .45, u), lerp(1.45, 1.38, u)), (-.10, 2.4, 1.28), 23, roll=lerp(-.04, .04, u))
         return {}
     return anim
@@ -245,7 +245,7 @@ def s_unknown(S, T):
     def anim(t, lt, u):
         k = lerp(-.32, .32, .5 - .5 * math.cos(PI * 1.6 * seg(u, .35, 1.)))
         tr.location, tr.rotation_euler = (.12, 1.55, 1.12), (0, 0, -.25 - .5 * k)
-        zi(T, t, z, (.50, -.42, 1.10, -.4, .2), (-.30, -.20, .95, -.2, .6), 1, yaw=lerp(.05, .5, seg(u, .3, .45)), pitch=.03, brows=-.2, tilt=.05, blink=lt - .8)
+        zi(T, t, z, (.50, -.42, 1.10, -.4, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.05, .5, seg(u, .3, .45)), pitch=.03, brows=-.2, tilt=.05, blink=lt - .8)
         cam((lerp(-.50, .30, ease(u)), lerp(-.60, -.25, u), lerp(1.50, 1.40, u)), (.10, 2.4, 1.40), 21, roll=lerp(.04, -.04, u))
         return {}
     return anim

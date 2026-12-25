@@ -368,7 +368,7 @@ def s_dome(S, T):
         LL.data.energy = 1500 * k
         g = math.sin(lt * 2)
         z.location, z.rotation_euler = (-.55, 2.5, 0), (0, 0, PI - .2)
-        zi(T, t, z, (.30, -.24, 1.05, .1, .2), (-.30, -.24, 1.05 + .02 * g, .1, .2), 1, yaw=0, pitch=-.30, brows=.8, blink=9)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.30, -.24, 1.05 + .02 * g, .1, .2), 1, yaw=0, pitch=-.30, brows=.8, blink=9)
         bu(T, t, lt, b, .35, 2.55, PI + .2, z=.03, look=(0, .8), wide=1, nod=-.35, arms=(1.2 + .6 * k, 1.2 + .6 * k), blink=9)
         cam((lerp(.6, -.2, u), lerp(-2.3, -1.6, u), lerp(.55, .75, u)), (0, 3.2, lerp(2.0, 2.7, ease(u))), lerp(16, 17, u), roll=lerp(-.10, .06, u))
         return {}

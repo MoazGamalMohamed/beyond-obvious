@@ -103,7 +103,7 @@ def s_dial(S, T):
         x = lerp(-2.15, .95, k)
         ND.location = (x, 4.72, 0)
         z.location = (x - .52, 4.15, .015 * abs(math.sin(9 * t)))
-        zi(T, t, z, (.42, -.10, 1.02, .1, .2) if u < .72 else (.60, -.20, 1.12, .1, .3), (.02, -.36, .98, .1, .2), 1, yaw=.75, lean=.12 * (1 - seg(u, .66, .74)), brows=lerp(.4, 1.3, seg(u, .7, .78)), blink=lt - 1.7)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35) if u < .72 else (.60, -.20, 1.12, .1, .3), (.02, -.36, .98, .1, .2), 1, yaw=.75, lean=.12 * (1 - seg(u, .66, .74)), brows=lerp(.4, 1.3, seg(u, .7, .78)), blink=lt - 1.7)
         for E, i in BN:
             E.location.z = .20 + .08 * abs(math.sin(9 * t + i)) * math.exp(-abs(E.location.x - x))
         g = seg(u, .66, .80)
@@ -200,7 +200,7 @@ def s_hydro(S, T):
             o.location = (2.5 * s * math.cos(4 * t + p), 2.5 * s * math.sin(4 * t + p), 0)
         g = seg(u, .28, .42)
         assert w >= 0
-        zi(T, t, z, (lerp(.52, .36, g), lerp(-.02, -.30, g), lerp(1.12, 1.25, g), .1, .2), (-.26, -.26, 1.0, -.1, .3), 1, yaw=lerp(.85, .55, g), pitch=lerp(0, -.16, g), brows=lerp(.5, 1.2, g), blink=lt - 1.6)
+        zi(T, t, z, (lerp(.52, .36, g), lerp(-.02, -.30, g), lerp(1.12, 1.25, g), .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.85, .55, g), pitch=lerp(0, -.16, g), brows=lerp(.5, 1.2, g), blink=lt - 1.6)
         dolly(u, (.15, 1.35, 1.35), (-.20, -.35, 1.15), (.12, 4.0, 1.20), (.05, 4.4, 1.55), 27, (.04, -.05))
         return {}
     return anim
@@ -291,7 +291,7 @@ def s_greet(S, T):
         s = .3 + .7 * seg(u, .22, .36)
         BI.scale = (s, s, s)
         lt3.data.energy = 60 * seg(u, .78, .88)
-        zi(T, t, z, (.26, -.30, 1.0, .1, .2), (-.42, -.10, 1.42, -.1, .3), 1, yaw=-.6, pitch=-.10, brows=.9, blink=lt - 2.4)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.42, -.10, 1.42, -.1, .3), 1, yaw=-.6, pitch=-.10, brows=.9, blink=lt - 2.4)
         dolly(u, (-.70, .45, 1.10), (.35, -.55, 1.50), (-.75, 4.4, 1.0), (.10, 4.7, 1.35), 27, (-.05, .05))
         return {}
     return anim

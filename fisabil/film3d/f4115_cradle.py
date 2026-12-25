@@ -135,7 +135,7 @@ def s_little(S, T):
                 p, s, r = Vector((-.15 + 1.10 * math.cos(a), 2.35 - .35 * math.sin(a), 1.20 + .45 * math.sin(1.3 * a + i))), .15 + .02 * (i % 3), (0, .3 * math.sin(a), a + PI / 2 if False else (PI if math.sin(a) > 0 else 0))
             l_.set(tuple(p + Vector((.012 * math.sin(3 * t + i), 0, .015 * math.sin(2.3 * t + i)))), t + i, 0, r, s, look=(-.4 if i == 0 else .2, .1), wide=1., blink=(lt - .35 * i) % 2.5)
         z.location = (1.15, 3.0, -.02 - fl)
-        zi(T, t, z, (.30, -.34, 1.06, .2, .2), (-.34, -.46, 1.24 + .04 * math.sin(2 * t), -.2, .3), ease(seg(u, .3, .5)), yaw=-.45, pitch=.05, brows=.7, tilt=.08, blink=lt - .9)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.34, -.46, 1.24 + .04 * math.sin(2 * t), -.2, .3), ease(seg(u, .3, .5)), yaw=-.45, pitch=.05, brows=.7, tilt=.08, blink=lt - .9)
         dolly(u, (.30, -.05, 1.25), (-.20, .25, 1.40), (.05, 2.8, 1.22), (.0, 2.8, 1.30), 26, (.03, -.03))
         return {}
     return anim
@@ -199,7 +199,7 @@ def s_current(S, T):
         bx, by = at(.115, .55)
         BT.location, BT.rotation_euler = (float(bx) + .1, float(by), .05 + .04 * math.sin(2 * t)), (.05 * math.sin(1.7 * t), .05 * math.sin(2.1 * t), .35)
         z.location = (float(bx) + .42, float(by) + .10, .06)
-        zi(T, t, z, (.30, -.34, 1.08, .1, .2), (-.50, -.06, 1.34, -.5, .5), ease(seg(u, .1, .3)), yaw=.05, brows=.6, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.50, -.06, 1.34, -.5, .5), ease(seg(u, .1, .3)), yaw=.05, brows=.6, blink=lt - .8)
         bu(T, t, lt, b, float(bx) - .30, float(by) - .10, .15, z=.14 + .04 * math.sin(2 * t), look=(-.4, .3), wide=.8, brow=.9, tilt=.05, arms=(1.45, .9), blink=lt - 1.2)
         dolly(u, (-.85, -1.55, 1.75), (.25, -1.35, 2.15), (.20, 5, .95), (-.10, 5, 1.05), 21, (-.05, .05))
         return {}
@@ -462,7 +462,7 @@ def s_address(S, T):
         A.pts(CS[0], [w(.30 + .03 * math.sin(2.1 * j), -.22 + .049 * j, -.008) for j in range(10)])
         A.pts(CS[1], [w(-.31 + .025 * math.sin(1.7 * j + 1), -.22 + .049 * j, -.008) for j in range(10)])
         z.location = (lerp(1.35, .28 + (x + .9) * .8, ease(seg(u, .42, .58))), 3.12, 0)
-        zi(T, t, z, (.26, -.34, 1.02, .1, .1), (-.44, -.34, 1.46, -.4, .5), ease(seg(u, .44, .58)), yaw=-.45, brows=.7, tilt=.10, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.44, -.34, 1.46, -.4, .5), ease(seg(u, .44, .58)), yaw=-.45, brows=.7, tilt=.10, blink=lt - .8)
         dolly(u, (.55, -.80, 1.10), (-.35, -.65, 1.40), (.10, 3.0, 1.05), (-.05, 3.0, 1.10), 22, (.05, -.05))
         return {}
     return anim
@@ -560,7 +560,7 @@ def s_thief(S, T):
         LN.location, LN.rotation_euler = (-.88, 2.20, .98), (0, .10 * math.sin(2.4 * t), 0)
         LN.scale = (.25 + .75 * on,) * 3
         z.location = (1.72, 3.0, 0)
-        zi(T, t, z, (.26, -.34, 1.02, .1, .1), (-.14, -.46, 1.38, .0, .5), ease(seg(u, .46, .60)), yaw=-.45, brows=.5, tilt=.06, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.14, -.46, 1.38, .0, .5), ease(seg(u, .46, .60)), yaw=-.45, brows=.5, tilt=.06, blink=lt - .8)
         dolly(u, (.65, -.95, 1.35), (-.15, -.30, 1.20), (.0, 3.4, .88), (.02, 3.3, .72), 22, (.05, -.04))
         return {}
     return anim

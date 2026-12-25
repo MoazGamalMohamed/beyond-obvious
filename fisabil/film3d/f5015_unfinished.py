@@ -96,7 +96,7 @@ def s_colour(S, T):
         x2, y2 = W_[min(n - 1, j + 2)]
         dn = seg(u, .62, .70)
         bu(T, t, lt, b, x, y - .02, lerp(1.0 * (1 if x2 > x else -1), 0, dn) * .7, z=.0, look=(lerp(.4 * (1 if x2 > x else -1), -.7, dn), lerp(-.5, .2, dn)), wide=1.1, brow=1.0, tilt=lerp(.14 * (1 if x2 > x else -1), .0, dn), arms=(1.7 + .5 * dn, 1.7 + .5 * dn), blink=lt - 1.8)
-        zi(T, t, z, (.34, -.26, 1.0, .1, .3), (-.32, -.28, 1.12, -.1, .3), 1, yaw=.45, pitch=.08, lean=.03, brows=.6 + .4 * dn, blink=lt - 1.2)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.32, -.28, 1.12, -.1, .3), 1, yaw=.45, pitch=.08, lean=.03, brows=.6 + .4 * dn, blink=lt - 1.2)
         dolly(ease(u), (-.75, 1.0, 1.15), (.35, .3, 3.0), (-.15, 5.8, .85), (.0, 7.2, .75), lerp(25, 21, u), (.05, -.05))
         return {}
     return anim
@@ -153,7 +153,7 @@ def s_quarter(S, T):
         kn = (.42 < u < .58)
         s = ease(seg(u, .30, .42))
         z.location = (lerp(-2.05, -1.95, s), lerp(5.4, 4.62, s), 0)
-        zi(T, t, z, (lerp(.52, .70, s), lerp(-.10, -.20, s), 1.10 - .06 * abs(math.sin(18 * t)) * kn, .1, .1), (-.32, -.26, 1.0, -.1, .3), 1, yaw=.55, pitch=.12, lean=.10, brows=.8, blink=lt - 1.7)
+        zi(T, t, z, (lerp(.52, .70, s), lerp(-.10, -.20, s), 1.10 - .06 * abs(math.sin(18 * t)) * kn, .1, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, pitch=.12, lean=.10, brows=.8, blink=lt - 1.7)
         bu(T, t, lt, b, 2.05, 4.45, .85 - .3 * seg(u, .6, .7), z=0, look=(-.6, -.4), wide=1.1 + .4 * o, brow=.7 + .5 * o, tilt=-.10 * o, arms=(1.75 + .3 * o, 1.4), blink=lt - 2.6)
         dolly(u, (-.65, 1.0, 2.55), (.55, .85, 2.15), (-.05, 5.6, .95), (.25, 5.5, .92), lerp(23, 25, u), (.05, -.05))
         return {}
@@ -260,7 +260,7 @@ def s_valley(S, T):
         PR.rotation_euler = (14 * t, 0, 0)
         z.location = (x + .12, y - .72, h + .52)
         z.location = (x - .08, y + .02, h + .98)
-        zi(T, t, z, (.46, -.26, 1.22, .1, .2), (-.30, -.26, 1.0, -.1, .3), 1, yaw=.35, pitch=-.03, lean=.03, brows=1.0, blink=lt - 1.5)
+        zi(T, t, z, (.46, -.26, 1.22, .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.35, pitch=-.03, lean=.03, brows=1.0, blink=lt - 1.5)
         L_.location = (x + .92, y + .24, h + .70)
         L_.rotation_euler = (Vector((.8, 16, 1.2)) - L_.location).to_track_quat("-Z", "Y").to_euler()
         pu = .5 + .5 * math.sin(2.2 * t)
@@ -365,7 +365,7 @@ def s_away(S, T):
         B_.put(t, (-1.45, 5.15, h2 + .02), .06, 1, 0, .05)
         z.location = (-1.25, 5.05, h2 + .13)
         tr = ease(seg(u, .22, .34))
-        zi(T, t, z, (lerp(.34, .62, tr), lerp(-.32, -.10, tr), lerp(1.02, 1.32, tr), .1, .2), (-.32, -.28, 1.02, -.1, .3), 1, yaw=lerp(.05, .75, tr), pitch=.0, lean=.03, brows=1.0, blink=lt - 1.1)
+        zi(T, t, z, (lerp(.34, .62, tr), lerp(-.32, -.10, tr), lerp(1.02, 1.32, tr), .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.05, .75, tr), pitch=.0, lean=.03, brows=1.0, blink=lt - 1.1)
         for j, o in enumerate(WK):
             A.pts(o, [(x - 1.5 - .16 * i, y - .4 - .11 * i + (j - 1) * (.18 + .05 * i), float(Se.h(x - 1.5 - .16 * i, y - .4 - .11 * i, t)) + .03) for i in range(16)] if u > .12 else [(0, 0, -9 - .01 * i) for i in range(16)])
         dolly(u, (-.95, .85, 1.35), (.35, .95, 1.65), (-.35, 6.5, 1.12), (.35, 7.5, 1.12), lerp(24, 23, u), (.05, -.05))
@@ -489,7 +489,7 @@ def s_twice(S, T):
             o.scale = (.012 + .03 * r,) * 3
         z.location = (-1.15, 4.75, 0)
         up = ease(seg(u, .0, .10))
-        zi(T, t, z, (.44, -.36, lerp(1.0, 1.42, up) + .02 * math.sin(3 * t), .1, .2), (-.34, -.30, 1.05, -.1, .3), 1, yaw=.12 + .3 * math.sin(PI * seg(u, .1, .4)), pitch=-.02, lean=.03, brows=1.0, blink=lt - 1.4)
+        zi(T, t, z, (.44, -.36, lerp(1.0, 1.42, up) + .02 * math.sin(3 * t), .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.12 + .3 * math.sin(PI * seg(u, .1, .4)), pitch=-.02, lean=.03, brows=1.0, blink=lt - 1.4)
         LP.location = (-.70, 4.36, lerp(.78, 1.20, up) + .02 * math.sin(3 * t))
         LG.location = (-.60, 4.55, lerp(1.0, 1.5, up))
         LG.data.energy = 190 + 20 * math.sin(11 * t) * math.sin(7 * t)

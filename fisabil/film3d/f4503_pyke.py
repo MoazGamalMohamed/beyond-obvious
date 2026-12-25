@@ -125,7 +125,7 @@ def s_ideas(S, T):
             E.rotation_euler = (2 * f * v, 5 * f * v, 6 * f)
         d = .16 * max(0, math.sin(5.2 * t))
         z.location = (-.95, 2.95, -d)
-        zi(T, t, z, (.30, -.22, 1.36 + .1 * d, .1, .6), (-.26, -.22, 1.02, -.1, .2), 1, yaw=.45, pitch=-.05 + .5 * d, brows=.9, blink=lt - .8)
+        zi(T, t, z, (.30, -.22, 1.36 + .1 * d, .1, .6), (-.30, -.19, .98, 1.05, .35), 1, yaw=.45, pitch=-.05 + .5 * d, brows=.9, blink=lt - .8)
         dolly(u, (-.35, -1.05, 1.35), (.25, -.75, 1.45), (-.10, 3.4, 1.18), (-.05, 3.4, 1.22), 27, (-.05, .05))
         return {}
     return anim
@@ -425,7 +425,7 @@ def s_scale(S, T):
         g = ease(seg(u, .30, .50))
         z.location = (.32, 3.35, 0)
         h = (lerp(.34, .36, g), lerp(-.28, -.34, g), lerp(1.0, 1.32, g))
-        zi(T, t, z, (*h, .2, .6), (-.40, -.24, 1.05, -.2, .5), 1, yaw=lerp(-.45, .35, g), brows=.9, blink=lt - .8)
+        zi(T, t, z, (*h, .2, .6), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(-.45, .35, g), brows=.9, blink=lt - .8)
         ONE.location = z.location + Vector((h[0] + .02, h[1] - .08, h[2] + .08)) if g > .02 else (.95, 3.75, .28)
         ONE.rotation_euler = (t, .6 * t, 0)
         ey.put(look=(-.7, .1 + .3 * g), wide=.95, blink=lt - 1.4, brow=.6)

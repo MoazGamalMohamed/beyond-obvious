@@ -204,7 +204,7 @@ def s_moon(S, T):
         x.set(.9 + .1 * t, 2.2, 0)
         k = seg(u, .25, 1.)
         m.rotation_euler.z = PI - 2.2 * k
-        zi(T, t, z, (.60 + .06 * math.sin(5 * lt) * k, -.52, 1.10, -.4, .1), (-.30, -.20, .95, -.2, .6), 1, yaw=.40, pitch=.05, brows=.6, blink=lt - .9)
+        zi(T, t, z, (.60 + .06 * math.sin(5 * lt) * k, -.52, 1.10, -.4, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=.40, pitch=.05, brows=.6, blink=lt - .9)
         cam((lerp(.55, -.15, ease(u)), lerp(-.75, -.45, u), lerp(1.40, 1.32, u)), (.02, 1.6, 1.22), 23, roll=lerp(.04, -.04, u))
         return {}
     return anim
@@ -292,7 +292,7 @@ def s_planets(S, T):
         x.set(.9 + .15 * t, 2.2 + .8 * t, 0)
         r(1.1 * t, seg(u, .05, .70))
         tw(t)
-        zi(T, t, z, (.55, -.32, 1.45, -.7, .4), (-.30, -.20, .95, -.2, .6), 1, yaw=.45, pitch=-.08, brows=.8, blink=lt - 1.3)
+        zi(T, t, z, (.55, -.32, 1.45, -.7, .4), (-.30, -.19, .98, 1.05, .35), 1, yaw=.45, pitch=-.08, brows=.8, blink=lt - 1.3)
         bu(T, t, lt, b, .85, 1.15, -.5, look=(-.5 + .5 * math.sin(2.2 * t), .8), wide=.9, brow=.6, tilt=.12 * math.sin(2.2 * t), arms=(1.3, 1.3), blink=lt - 2.)
         cam((lerp(.70, -.55, ease(u)), lerp(-1.9, -1.65, u), lerp(.90, 1.45, u)), (0, 2.2, 1.45), 20, roll=lerp(.05, -.04, u))
         return {}

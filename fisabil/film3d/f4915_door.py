@@ -311,7 +311,7 @@ def s_pardon(S, T):
         in_ = ease(seg(u, .56, .68)) - ease(seg(u, .80, .92))
         C2.put(t, Vector((3.0, 4.6, 2.6)).lerp(Vector((1.16, 4.72, .80)), in_), -.9, .92, (-.6, 0), .6, .3 * (.7 < u < .78), 0, 0, 0, 0, .9, 1., 13 * t)
         th = ease(seg(u, .40, .54))
-        zi(T, t, z, (.34, -.26, 1.0, .1, .2), (-.36, -.30, lerp(1.0, 1.34, th), -.3, .1), 1, yaw=-.55, pitch=-.02, tilt=.08 * math.sin(1.6 * t), brows=.9, blink=lt - 1.1)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.36, -.30, lerp(1.0, 1.34, th), -.3, .1), 1, yaw=-.55, pitch=-.02, tilt=.08 * math.sin(1.6 * t), brows=.9, blink=lt - 1.1)
         dolly(u, (-.55, .35, 1.35), (.55, .65, 1.45), (.35, 5.4, 1.32), (.55, 5.3, 1.32), 24.5, (.03, -.03))
         return {}
     return anim
@@ -520,7 +520,7 @@ def s_mapshop(S, T):
         PA.scale = (1.0 if d2 > 0 else .001,) * 3
         j = .12 * abs(math.sin(6 * t)) * (u > .6)
         bu(T, t, lt, b, lerp(min(x1 - .45, 1.4) * (1 if u < .28 else 1), -.42, ease(seg(u, .28, .42))), 4.75, lerp(.9, .45, seg(u, .3, .5)), z=.01 + j, look=(.4, -.3 + .4 * (u > .6)), wide=1.15, brow=1.2, tilt=.10 * math.sin(4 * t) * (u > .5), arms=(2.3, lerp(1.7, 2.5, seg(u, .5, .6))), blink=lt - 2.2)
-        zi(T, t, z, (.34, -.24, 1.0, .1, .2), (-.22, -.32, 1.34, -.1, .2), 1, yaw=-.55, pitch=.12, tilt=.08, brows=.4 + 1.0 * seg(u, .7, .8), blink=lt - 1.6)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.22, -.32, 1.34, -.1, .2), 1, yaw=-.55, pitch=.12, tilt=.08, brows=.4 + 1.0 * seg(u, .7, .8), blink=lt - 1.6)
         dolly(ease(u), (-.65, .95, 2.35), (.35, .85, 2.05), (.0, 5.4, .72), (.25, 5.4, .82), lerp(23, 25, u), (-.03, .03))
         return {}
     return anim

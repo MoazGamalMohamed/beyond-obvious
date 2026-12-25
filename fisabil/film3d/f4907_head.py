@@ -282,7 +282,7 @@ def s_boxes(S, T):
             c.put(t, (JX[1] + .30 * math.cos(a), 4.5 + .32 * math.sin(a), lerp(2.7, .75 + .30 * (i // 4), e ** 2)) if e > 0 else (0, 0, -9), 0, (.3 * math.sin(2 * t + i), .2), 0, .8, .9, 1.4)
         l = ease(seg(u, .84, .94))
         LI.location = (lerp(1.05, 1.05, l), 4.5, lerp(2.5, 1.70, l) + .02 * math.sin(30 * t) * (l == 1)) if u > .78 else (0, 0, -9)
-        zi(T, t, z, (.54, -.20, lerp(1.25, 1.45, .5 + .5 * math.sin(3 * t)), .1, .2), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.75 + .1 * math.sin(2 * t), pitch=.03, brows=.6 + .5 * seg(u, .5, .6), blink=lt - 1.7)
+        zi(T, t, z, (.54, -.20, lerp(1.25, 1.45, .5 + .5 * math.sin(3 * t)), .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.75 + .1 * math.sin(2 * t), pitch=.03, brows=.6 + .5 * seg(u, .5, .6), blink=lt - 1.7)
         dolly(u, (-.55, .25, 1.55), (.55, .35, 1.65), (-.10, 4.6, 1.15), (.40, 4.6, 1.22), lerp(25, 29, u), (.04, -.04))
         return {}
     return anim
@@ -576,7 +576,7 @@ def s_room(S, T):
         z.location, z.rotation_euler = (-.72, y, .015 * abs(math.sin(6 * t))), (0, 0, PI * .72)
         tg = Vector((lerp(-2.2, 0, ease(seg(u, .40, .55))), lerp(6.3, 9.9, ease(seg(u, .40, .55))), 1.7 + .1 * math.sin(2 * t)))
         h = Vector((-.55, y + .35, 1.25))
-        zi(T, t, z, (.24, -.42, 1.22, .1, .1), (-.28, -.22, 1.0, -.1, .3), 1, yaw=.35 * math.sin(1.4 * t), brows=.7, blink=lt - 1.2)
+        zi(T, t, z, (.24, -.42, 1.22, .1, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=.35 * math.sin(1.4 * t), brows=.7, blink=lt - 1.2)
         d = (tg - h).normalized()
         tc.location, tc.rotation_euler = h, d.to_track_quat("-Z", "Y").to_euler()
         bu(T, t, lt, b, .55, y - .35, PI * .80 - .9 * seg(u, .72, .80), z=0, look=(.3, .4), wide=1.5, brow=1.2, tilt=.05 * math.sin(24 * t), arms=(1.6, 1.6), blink=lt - 9)

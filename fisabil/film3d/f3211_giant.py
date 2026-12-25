@@ -231,7 +231,7 @@ def s_silent(S, T):
 
     def anim(t, lt, u):
         g.set(t, .6)
-        zi(T, t, z, (.30, -.30, 1.02, .1, .8), RR, 1, yaw=.50, pitch=.20, brows=-.2, blink=lt - 1.)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), RR, 1, yaw=.50, pitch=.20, brows=-.2, blink=lt - 1.)
         m.set(t, (.46, 2.25, .36), (-.2, .3 - .6 * u), .95, lt - 1.4, lerp(.3, 1., ease(u)), lerp(.55, .10, u), roll=.25 * ease(u))
         dolly(u, (.45, -1.05, 1.0), (.12, -.55, .92), (-.05, 2.4, .95), (.05, 2.4, .85), 21, (.03, -.03))
         return {}

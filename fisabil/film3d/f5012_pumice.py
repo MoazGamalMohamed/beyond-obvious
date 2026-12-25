@@ -164,7 +164,7 @@ def s_seat(S, T):
         h2 = float(Se.h(-1.6, 5.2, t))
         B_.put(t, (-1.75, 5.35, h2 + .02), .06, 1, 0, .05)
         z.location = (-1.20, 5.25, h2 + .13)
-        zi(T, t, z, (.55, -.36, lerp(1.30, .72, ease(seg(u, .2, .4))), .1, .2), (-.32, -.26, 1.0, -.1, .3), 1, yaw=.60, pitch=.12, lean=.12, brows=.9, blink=lt - 1.4)
+        zi(T, t, z, (.55, -.36, lerp(1.30, .72, ease(seg(u, .2, .4))), .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.60, pitch=.12, lean=.12, brows=.9, blink=lt - 1.4)
         cam((lerp(-.35, .55, u), lerp(1.15, 1.9, ease(u)), lerp(1.95, .75, ease(u))), (lerp(.0, .30, u), 4.8, lerp(1.70, .42, ease(seg(u, .15, .75)))), lerp(30, 27, u), roll=lerp(-.05, .05, u))
         return {}
     return anim
@@ -316,7 +316,7 @@ def s_sink(S, T):
             o.location = (-.40 + .20 * x + .04 * math.sin(9 * t + 9 * p), 5.35, min(1.66, bz + .9 + 1.0 * e)) if si > .1 else (0, 0, -9)
             o.scale = (.018 + .03 * abs(x),) * 3
         wh = seg(u, .12, .16) * (1 - seg(u, .22, .26))
-        zi(T, t, z, (.46, -.30, 1.10 + .55 * wh, .1, .3), (-.30, -.26, 1.0, -.1, .3), 1, yaw=.65, pitch=.02, lean=.03, brows=.9, blink=lt - 1.3)
+        zi(T, t, z, (.46, -.30, 1.10 + .55 * wh, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.65, pitch=.02, lean=.03, brows=.9, blink=lt - 1.3)
         dolly(u, (.85, .75, 2.05), (-.45, 1.25, 1.35), (-.15, 5.7, 1.45), (-.15, 5.7, 1.12), lerp(23, 25, u), (.05, -.04))
         return {}
     return anim

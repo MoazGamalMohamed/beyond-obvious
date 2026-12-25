@@ -379,7 +379,7 @@ def s_tooth(S, T):
         me.put((-.5, -.4), 1.4, lt - 4.4, -1.2)
         z.location = (-1.75, 4.9, 0)
         P1 = (lerp(.50, .66, sw), -.36, lerp(1.10, 1.44, sw))
-        zi(T, t, z, P1 + (.1, .3), (-.36, -.28, 1.05, -.1, .3), 1, yaw=.45, pitch=-.03, lean=.04, brows=.8, blink=lt - 1.3)
+        zi(T, t, z, P1 + (.1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.45, pitch=-.03, lean=.04, brows=.8, blink=lt - 1.3)
         p = Vector(z.location) + Vector(P1)
         LP.location = p + Vector((.02, -.04, -.42))
         LP.rotation_euler = (0, .10 * math.sin(3 * t), 0)

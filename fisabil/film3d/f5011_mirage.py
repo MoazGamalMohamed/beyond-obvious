@@ -180,7 +180,7 @@ def s_accuse(S, T):
         L_.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
         LP.rotation_euler = (0, -math.atan2(d.z, math.hypot(d.x, d.y)), math.atan2(d.y, d.x))
         z.location = (-1.45, 5.25, .30)
-        zi(T, t, z, (.42, -.32, 1.30, .1, .3), (-.30, -.26, 1.0, -.1, .3), 1, yaw=.3 + .35 * k, pitch=.05, lean=.06, brows=.8, blink=lt - 1.6)
+        zi(T, t, z, (.42, -.32, 1.30, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.3 + .35 * k, pitch=.05, lean=.06, brows=.8, blink=lt - 1.6)
         CH.put((2.5, 6.6, float(hh(2.5, 6.6))), .2, 1.2, 0)
         f = seg(u, .60, .66)
         bu(T, t, lt, b, 1.15, 4.85, -.05 - .3 * (1 - f), z=float(hh(1.15, 4.85)) + .03, look=(lerp(.7, .95 * math.sin(5 * t), f), lerp(.2, .1, f)), wide=1.0 + .6 * f, brow=lerp(.2, 1.3, f), tilt=.06 * math.sin(9 * t) * f, arms=(1.2 + 1.0 * f, 1.2 + 1.0 * f), blink=lt - 1. if f < .5 else 9)
@@ -338,7 +338,7 @@ def s_price(S, T):
         CH.put((-.02, 5.55, float(hh(0, 5.5))), .2, 1.05, 0)
         h = Vector((x - .42, 4.85, .98))
         A.pts(RP, [tuple(h.lerp(m + Vector((.35, 0, .45)), k / 7) + Vector((0, 0, -.14 * math.sin(PI * k / 7)))) for k in range(8)] if va <= 0 else [tuple(h + Vector((-.05 * k, .02 * k, -.10 * k))) for k in range(8)])
-        zi(T, t, z, (.34, -.24, 1.0, -.1, .3), (-.40, -.32, 1.18 + .04 * math.sin(3 * t), .1, .3), 1, yaw=-.55, pitch=.03, lean=.03, brows=.8, blink=lt - 1.)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.40, -.32, 1.18 + .04 * math.sin(3 * t), .1, .3), 1, yaw=-.55, pitch=.03, lean=.03, brows=.8, blink=lt - 1.)
         dolly(u, (.85, .15, 1.25), (-.65, .35, 1.55), (.15, 6.2, 1.35), (-.15, 6.2, 1.25), lerp(21, 23, u), (-.05, .05))
         return {}
     return anim

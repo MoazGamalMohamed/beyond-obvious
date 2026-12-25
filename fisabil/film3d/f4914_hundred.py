@@ -208,7 +208,7 @@ def s_scales(S, T):
         bu(T, t, lt, b, bx, 5.25, ro, z=max(0, bz), look=(.1 + .5 * (u > .8), .7), wide=1.4, brow=1.3, tilt=-.20 * pl * (u < .66) + .1 * math.sin(9 * t) * math.exp(-4 * sp) * (u > .8), arms=(2.95, 2.95) if u < .66 else (1.9, 1.9), blink=lt - 9)
         C1.put(t, (cx - .86, 5.92, cz - .20), .10, .92, (.3, -.1), 1., .22, 0, 0, .08 * math.sin(2 * t), 0, .8)
         C2.put(t, (cx + .86, 5.92, cz - .20), -.10, .92, (-.3, -.1), -1., 0, 0, .10, 0, 0, .55)
-        zi(T, t, z, (.36, -.26, 1.08, .1, .2), (-.24, -.30, 1.36 + .02 * math.sin(3 * t), -.1, .2), 1, yaw=-.55, pitch=-.12, tilt=.10 * math.sin(1.4 * t), brows=.9, blink=lt - 1.4)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.24, -.30, 1.36 + .02 * math.sin(3 * t), -.1, .2), 1, yaw=-.55, pitch=-.12, tilt=.10 * math.sin(1.4 * t), brows=.9, blink=lt - 1.4)
         dolly(u, (.55, -.35, 1.45), (-.15, .15, 1.65), (.45, 5.8, 1.72), (.35, 5.8, 1.70), 22.5, (.03, -.03))
         return {}
     return anim
@@ -392,7 +392,7 @@ def s_little(S, T):
         g = .45 + .55 * (k > 4.2)
         bu(T, t, lt, b, -1.05, 4.75, .85, z=-.0, look=(.75, -.6), wide=1.1 + .4 * (k > 3), brow=1.2, tilt=.012 * math.sin(30 * t) * (k > 3), nod=.10, arms=(1.4, 1.75), blink=lt - 9)
         N_.location = (-.52, 4.38, .32)
-        zi(T, t, z, (.40, -.30, 1.02, .1, .3), (-.52, -.30, 1.18 + .03 * math.sin(4 * t), -.2, .1), 1, yaw=-.75, pitch=.14, lean=.10, brows=1.1, blink=lt - 1.5)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.52, -.30, 1.18 + .03 * math.sin(4 * t), -.2, .1), 1, yaw=-.75, pitch=.14, lean=.10, brows=1.1, blink=lt - 1.5)
         dolly(ease(u), (.35, 1.65, .55), (-.55, 1.85, .72), (.20, 5.1, .55), (-.25, 5.1, .56), 25, (.05, -.04))
         assert g
         return {}
@@ -512,7 +512,7 @@ def s_chest(S, T):
         kn = seg(u, .52, .92) * 3
         st = math.sin(PI * min(1, (kn % 1) * 2)) if 0 < kn < 3 else 0
         hx = lerp(.55, .84, st)
-        zi(T, t, z, (.38, -.22, 1.02, .1, .2), (-hx + .12, -.20, 1.24 - .04 * st, -.1, .2), 1, yaw=-.70, pitch=-.02, brows=.8 + .5 * st, blink=lt - 1.3)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-hx + .12, -.20, 1.24 - .04 * st, -.1, .2), 1, yaw=-.70, pitch=-.02, brows=.8 + .5 * st, blink=lt - 1.3)
         HM.location, HM.rotation_euler = (1.35 - hx + .02, 4.44, 1.32), (0, -.35 - .85 * st, 0)
         for o, q, p in NO:
             e = (p + 1.1 * t) % 1

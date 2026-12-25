@@ -165,7 +165,7 @@ def s_try(S, T):
         hd = KY.matrix_world @ Vector((-.30, 0, .13))
         z.location = (-.55, 3.25, 0)
         h = hd - z.location
-        zi(T, t, z, (min(.46, h.x + .02), h.y - .05, h.z, .1, .5), (-.28, -.24, 1.0, -.1, .1), 1, yaw=.55, lean=.05, brows=.9, blink=lt - .8)
+        zi(T, t, z, (min(.46, h.x + .02), h.y - .05, h.z, .1, .5), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, lean=.05, brows=.9, blink=lt - .8)
         bu(T, t, lt, b, .43, 3.60, .35, z=.52 + sh, look=(-.3, -.1), wide=1.3, brow=.8, tilt=.05 * math.sin(20 * t) * u, arms=(1.8, 1.8), blink=lt - 1.)
         ts.put(t, 0)
         dolly(u, (-.45, -1.35, 1.35), (.25, -1.05, 1.25), (.05, 3.6, .98), (.10, 3.6, 1.0), 27, (-.04, .05))

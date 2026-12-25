@@ -151,7 +151,7 @@ def s_bigger(S, T):
             q = ease(seg(u, .12 + .16 * i, .36 + .16 * i))
             E.location.x = lerp(2.9, (-.35, .45, 1.45)[i], q)
             E.rotation_euler.y = .12 * math.sin(lt * 3 + i) * (1.3 - q)
-        zi(T, t, z, (.46, -.34, 1.40, -.8, .3), (-.34, -.2, 1.0, .1, .4), ease(seg(lt, .1, .5)), brows=.5, yaw=.45, blink=lt - .9)
+        zi(T, t, z, (.46, -.34, 1.40, -.8, .3), (-.30, -.19, .98, 1.05, .35), ease(seg(lt, .1, .5)), brows=.5, yaw=.45, blink=lt - .9)
         cam((lerp(-.6, .5, u), lerp(-3.9, -3.5, u), 1.4), (lerp(0, .35, u), 0, 1.32), 26, roll=lerp(.03, -.05, u))
         return {}
     return anim

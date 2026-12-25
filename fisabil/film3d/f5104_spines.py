@@ -147,7 +147,7 @@ def s_close(S, T):
         sq = math.exp(-6 * max(0, u - .56) * 3) * (u > .55)
         CU.location, CU.scale = (lerp(-1.2, .05, c), lerp(5.6, 5.20, c), lerp(1.15, .80, c)), (.38 + .08 * sq, .24, .10 - .05 * sq)
         z.location = (-1.05, 6.05, 0)
-        zi(T, t, z, (lerp(.35, .72, c), lerp(-.30, -.62, c), lerp(1.15, .92, c), .1, .3), (-.34, -.26, 1.0, -.1, .3), 1, yaw=.38, pitch=.14 * c, lean=.10 * c, brows=lerp(1.1, .3, c), blink=lt - 2.9)
+        zi(T, t, z, (lerp(.35, .72, c), lerp(-.30, -.62, c), lerp(1.15, .92, c), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.38, pitch=.14 * c, lean=.10 * c, brows=lerp(1.1, .3, c), blink=lt - 2.9)
         bu(T, t, lt, b, 1.15, 4.55, -.55, z=.70 + .25 * math.sin(PI * seg(u, .48, .56)), look=(-.6, lerp(.4, -.6, dn)), wide=1.2, brow=lerp(.7, 1.3, seg(u, .58, .66)), tilt=.20 * math.sin(a) * (1 - dn), arms=(1.6, lerp(2.5, 1.2, dn)), blink=lt - 1.0)
         for o, q, v, s in FE:
             e = seg(u, .56, 1.15)
@@ -335,7 +335,7 @@ def s_parts(S, T):
         z.location = (-2.35, 4.7, 0)
         m = .10 * math.sin(k)
         P1 = (.62 + .28 * math.sin(k / 6), -.34, 1.22 + m)
-        zi(T, t, z, P1 + (.1, .1), (-.34, -.28, 1.05, -.1, .3), 1, yaw=.55, pitch=-.08, lean=.04, brows=1., blink=lt - 1.6)
+        zi(T, t, z, P1 + (.1, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, pitch=-.08, lean=.04, brows=1., blink=lt - 1.6)
         ML.location, ML.rotation_euler = Vector(z.location) + Vector((P1[0], P1[1] - .02, P1[2])), (-.3, .5 + 2 * m, 0)
         dolly(ease(u), (-1.0, .7, 1.55), (.55, .1, 1.55), (-.95, 5.8, 1.75), (.30, 6, 1.75), lerp(26, 22, u), (.05, -.05))
         return {}

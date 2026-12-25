@@ -167,7 +167,7 @@ def s_field(S, T):
         e = (t / 1.33 + .02) % 1
         for i, o in enumerate(RG):
             o.location, o.scale = (1.32, 3.35, .95 + .3 * e + .05 * i) if u > .3 else (0, 0, -9), (.06 + .22 * e,) * 3
-        zi(T, t, z, (.30, -.32, 1.0 + .04 * (1 - c), .1, .2), (-.34, -.26, 1.05, -.1, .3), 1, yaw=-.35, brows=.8, blink=lt - 2.1)
+        zi(T, t, z, (.30, -.32, 1.0 + .04 * (1 - c), .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=-.35, brows=.8, blink=lt - 2.1)
         dolly(u, (-.65, .75, 1.15), (.35, -.35, 1.45), (-.25, 4.0, .85), (.15, 4.0, .92), 27, (.05, -.04))
         return {}
     return anim
@@ -275,7 +275,7 @@ def s_joke(S, T):
         x = lerp(-1.25, 1.0, seg(u, .02, .50))
         bk = seg(u, .54, .62)
         z.location = (lerp(x - .30, .92, bk), lerp(5.0, 4.6, bk), 0)
-        zi(T, t, z, (lerp(.36, .28, bk), lerp(.30, -.30, bk), lerp(1.42, 1.05, bk), .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=lerp(2.1, .25, bk) if u < .54 or bk < 1 else .25, brows=lerp(.5, 1.1, seg(u, .75, .8)), blink=lt - 2.6)
+        zi(T, t, z, (lerp(.36, .28, bk), lerp(.30, -.30, bk), lerp(1.42, 1.05, bk), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(2.1, .25, bk) if u < .54 or bk < 1 else .25, brows=lerp(.5, 1.1, seg(u, .75, .8)), blink=lt - 2.6)
         q = 1 - seg(u, .76, .80)
         for f, j in FO:
             f.R.location, f.R.rotation_euler = ((-1.55, -.75)[j], (4.0, 4.35)[j], .05 * q * abs(math.sin(11 * t + j))), (0, 0, (.35, .2)[j])
@@ -383,7 +383,7 @@ def s_light(S, T):
         SP.location, SP.rotation_euler = (lerp(-2.4, -1.9, u), 9.5, .05 + .05 * math.sin(1.6 * t)), (0, .06 * math.sin(1.3 * t), 0)
         es.put(look=(.5, .4), wide=.8 + .9 * c, blink=t if c < .3 else 9., brow=1.2 * c)
         z.location = (-.62, 3.6, .0)
-        zi(T, t, z, (lerp(.36, .46, k), -.12, lerp(1.1, 1.52, k), .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.65, pitch=-.16, brows=.9, blink=lt - 1.7)
+        zi(T, t, z, (lerp(.36, .46, k), -.12, lerp(1.1, 1.52, k), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.65, pitch=-.16, brows=.9, blink=lt - 1.7)
         dolly(u, (-.35, -.55, 1.15), (.25, -.35, 1.75), (.0, 5.6, 1.35), (.05, 5.6, 1.95), 25, (.05, -.05))
         return {}
     return anim
@@ -468,7 +468,7 @@ def s_never(S, T):
         zx = lerp(-1.75, .85, ease(seg(u, .05, .95)))
         z.location = (zx, 3.75, 0)
         g = seg(u, .62, .72)
-        zi(T, t, z, (lerp(.34, .30, g), lerp(.10, -.30, g), lerp(1.42, 1.02, g), .1, .3), (-.26, -.26, 1.0, -.1, .3), 1, yaw=lerp(.9, .15, g), brows=lerp(.8, 1.0, g), blink=lt - 1.9)
+        zi(T, t, z, (lerp(.34, .30, g), lerp(.10, -.30, g), lerp(1.42, 1.02, g), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.9, .15, g), brows=lerp(.8, 1.0, g), blink=lt - 1.9)
         dolly(u, (lerp(-1.6, .4, u), .25, 1.25), (lerp(-1.6, .4, u) + .3, .05, 1.40), (lerp(-1.45, .4, u), 5.0, 1.28), (lerp(-1.45, .4, u), 5.0, 1.28), 26, (.05, -.05))
         return {}
     return anim

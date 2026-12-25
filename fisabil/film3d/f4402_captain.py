@@ -222,7 +222,7 @@ def s_log(S, T):
         cp.pose(t, look=(.1, -.8), wide=.7, brow=-.2, yaw=.05, nod=.22, tilt=.05 * math.sin(1.3 * t), lean=.12, talk=0, blink=lt - 1.1, a=tuple(h), b=(-.34, -.62, .86), bob=.005)
         IK.location = (-.82 + .10 * math.sin(1.9 * t - .4), 2.75, .79)
         z.location = (-1.02, 3.62, 0)
-        zi(T, t, z, (.36, -.30, 1.08, .2, .2), (-.15, -.10, 1.60, .1, .9), 1, yaw=.45, pitch=.15, brows=.9, tilt=.06, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.15, -.10, 1.60, .1, .9), 1, yaw=.45, pitch=.15, brows=.9, tilt=.06, blink=lt - .8)
         dolly(u, (.75, -.10, 1.75), (-.15, -.25, 1.95), (.05, 3.1, 1.12), (.02, 3.1, 1.15), 25, (.05, -.05))
         return {}
     return anim

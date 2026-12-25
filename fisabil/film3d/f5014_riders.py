@@ -186,7 +186,7 @@ def s_cabin(S, T):
             q.location = (H_[1][0] + .15 * math.sin(3 * i), -.08, fl(1)[2] + .15 + .35 * e)
             q.scale = (.015 + .02 * e,) * 3
         E.rotation_euler = (0, .02 * math.sin(1.4 * t), .05 * math.sin(.8 * t))
-        zi(T, t, z, (lerp(.62, .50, o), -.40, 1.25, .1, .2), (-.32, -.26, 1.0, -.1, .3), 1, yaw=.55, pitch=.0, lean=.04, brows=1.0, blink=lt - 1.4)
+        zi(T, t, z, (lerp(.62, .50, o), -.40, 1.25, .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, pitch=.0, lean=.04, brows=1.0, blink=lt - 1.4)
         bu(T, t, lt, b, 1.75, 4.55, .75, z=0, look=(-.7, .3 * math.sin(2 * t)), wide=1.3, brow=1.0, tilt=.10 * math.sin(3 * t), arms=(1.9, 1.6), blink=lt - 2.)
         dolly(u, (-.85, .75, 1.65), (.45, 2.0, 1.30), (.0, 6.0, 1.30), (.10, 6.0, 1.42), lerp(24, 28, u), (.05, -.05))
         return {}
@@ -331,7 +331,7 @@ def s_line(S, T):
             A.pts(o, [tuple(P0[i].lerp(P0[i + 1], j / 3) - Vector((0, 0, .03 * math.sin(PI * j / 3)))) for j in range(4)])
         up = ease(seg(u, .06, .16))
         SG.rotation_euler = (0, .1 - .8 * up, 0)
-        zi(T, t, z, (.50, -.26, lerp(1.10, 1.36, up), .1, .2), (-.32, -.26, 1.0, -.1, .3), 1, yaw=.45, pitch=.0, lean=.03, brows=1.0, blink=lt - 1.6)
+        zi(T, t, z, (.50, -.26, lerp(1.10, 1.36, up), .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.45, pitch=.0, lean=.03, brows=1.0, blink=lt - 1.6)
         bu(T, t, lt, b, 1.85, 5.0, .55, z=.05, look=(lerp(-.8, .2, k), -.1), wide=1.25, brow=1.0, tilt=.10 * math.sin(3 * t), arms=(1.6, 1.9), blink=lt - 2.4)
         dolly(u, (-.95, -.1, 1.55), (.55, .55, 1.85), (-.30, 7.5, 1.0), (.30, 7.5, 1.02), lerp(23, 24, u), (.05, -.05))
         return {}
@@ -447,7 +447,7 @@ def s_moons(S, T):
         z.location = (-1.85, 5.05, h + .13)
         w = 5 * t
         CK.location, CK.rotation_euler = (-1.18, 4.75, h + 1.12), (0, w, 0)
-        zi(T, t, z, (.62 + .16 * math.cos(w), -.38, .99 - .16 * math.sin(w), .1, .2), (-.32, -.26, .98, -.1, .3), 1, yaw=.45, pitch=-.08, lean=.04, brows=.9, blink=lt - 1.6)
+        zi(T, t, z, (.62 + .16 * math.cos(w), -.38, .99 - .16 * math.sin(w), .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.45, pitch=-.08, lean=.04, brows=.9, blink=lt - 1.6)
         dolly(u, (-.75, -.35, 1.25), (.55, -.05, 1.45), (-.25, 7, 1.75), (.35, 7, 1.75), lerp(21, 22, u), (.05, -.05))
         return {}
     return anim

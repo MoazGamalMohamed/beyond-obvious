@@ -105,7 +105,7 @@ def s_neck(S, T):
         x = lerp(.1, 2.2, k)
         z.location = (x, .1, .35 + .06 * math.sin(lt * 2.4))
         z.rotation_euler.z = .55
-        zi(T, t, z, (.52, -.30, 1.52, -1.0, .6), (-.34, -.10, 1.05, .1, .4), 1., brows=.4, yaw=.3, blink=lt - .8)
+        zi(T, t, z, (.52, -.30, 1.52, -1.0, .6), (-.30, -.19, .98, 1.05, .35), 1., brows=.4, yaw=.3, blink=lt - .8)
         LN.location = (x + .62, .05, 1.88 + .06 * math.sin(lt * 2.4))
         cam((x + lerp(-1.6, .1, k), lerp(-3.6, -3.0, u), lerp(1.4, 1.75, u)), (x + lerp(.1, .55, k), .8, 1.62), 26, roll=lerp(.05, -.05, u))
         return {}
@@ -310,7 +310,7 @@ def s_years(S, T):
     def anim(t, lt, u):
         bb(t)
         W_.set((.9, 0), .55)
-        zi(T, t, z, (.30, -.58, 1.46, -1.4, .1), (-.34, -.12, 1.0, .1, .4), ease(seg(lt, .0, .6)), brows=.4, yaw=.1, blink=lt - 1.1)
+        zi(T, t, z, (.30, -.58, 1.46, -1.4, .1), (-.30, -.19, .98, 1.05, .35), ease(seg(lt, .0, .6)), brows=.4, yaw=.1, blink=lt - 1.1)
         for i, o in enumerate(RG):
             k = (lt * .30 + i / 7) % 1
             o.scale = (.08 + 1.9 * k, .08 + 1.9 * k, 1.)

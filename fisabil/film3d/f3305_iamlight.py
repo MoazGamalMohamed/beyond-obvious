@@ -167,7 +167,7 @@ def s_with(S, T):
 
     def anim(t, lt, u):
         oc.set(t, .03)
-        zi(T, t, z, RL, (-.30, -.30, 1.02, .1, .1), 1, yaw=.12, pitch=-.12, tilt=.10 * ease(seg(u, .3, .6)), brows=lerp(-.2, 1.2, ease(seg(u, .2, .7))), blink=lt - .7)
+        zi(T, t, z, RL, (-.30, -.19, .98, 1.05, .35), 1, yaw=.12, pitch=-.12, tilt=.10 * ease(seg(u, .3, .6)), brows=lerp(-.2, 1.2, ease(seg(u, .2, .7))), blink=lt - .7)
         hands_up(F, t, 0)
         F.H.rotation_euler.y = .16 * ease(seg(u, .4, .75))
         dolly(u, (.30, .2, 1.45), (.05, .55, 1.50), (.05, 3, 1.42), (.05, 3, 1.44), 21, (.04, -.04))

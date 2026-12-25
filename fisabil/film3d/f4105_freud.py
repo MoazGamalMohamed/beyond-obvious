@@ -125,7 +125,7 @@ def s_smell(S, T):
         q = math.sin(14 * t) * (0 < sn < 1)
         bu(T, t, lt, b, lerp(-1.65, -1.20, ease(sn)), 2.42, .75, z=.02, look=(.6, -.5), wide=.5, brow=.4 + .4 * q, tilt=.10 + .02 * q, nod=.18 * ease(sn) + .03 * q, arms=(.6, 1.0), blink=lt - 1.3)
         z.location = (-2.15, 3.2, 0)
-        zi(T, t, z, (.34, -.34, 1.08, .2, .2), (.02, -.36, 1.46, .1, .5), ease(seg(u, .3, .5)), yaw=.6, brows=.4, blink=lt - .6)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (.02, -.36, 1.46, .1, .5), ease(seg(u, .3, .5)), yaw=.6, brows=.4, blink=lt - .6)
         for i, E in enumerate(CT):
             E.location.z = 1.22 + .03 * abs(math.sin(5 * t + i))
             E.rotation_euler.y = .08 * math.sin(4 * t + 2 * i)
@@ -252,7 +252,7 @@ def s_ladies(S, T):
             h = .98 - .04 * i + .02 * math.sin(4 * t + i)
             q.put(S0.even([(x, y - .02, h), (x - .02, y + .02, h - .25), (x - .06, y + .06, .40), (x - .20, y + .12, .09), (x - .02, y + .30, .07), (x + .20, y + .22, .07)], 40), t, look=(.6, .1 * math.sin(3 * t + i)), wide=.4, yaw=.5 + .3 * math.sin(1.7 * t + 2 * i), tilt=.10 * math.sin(2 * t + i), blink=(lt - .3 * i) % 2.5, brow=.3 * (-1) ** i)
         z.location = (2.55, 2.9, 0)
-        zi(T, t, z, (.36, -.30, 1.06, .2, .2), (-.42, -.40, 1.22 + .05 * math.sin(4 * t), -.3, .3), ease(seg(u, .05, .25)), yaw=-.6, brows=.6, tilt=.08, blink=lt - .7)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.42, -.40, 1.22 + .05 * math.sin(4 * t), -.3, .3), ease(seg(u, .05, .25)), yaw=-.6, brows=.6, tilt=.08, blink=lt - .7)
         bu(T, t, lt, b, -2.35, 2.55, .6, z=.0, look=(.6, .0), wide=.8, brow=.6, tilt=-.08, arms=(.8, .9), blink=lt - 1.2)
         dolly(u, (-.85, -.80, 1.30), (.55, -.65, 1.50), (-.15, 3.1, 1.0), (.20, 3.1, 1.05), 21, (-.05, .05))
         return {}

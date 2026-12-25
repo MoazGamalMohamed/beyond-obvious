@@ -115,7 +115,7 @@ def s_long(S, T):
         PL.location, PL.rotation_euler = (x, 5.2, h), (.10 * math.sin(1.7 * t), -.05, .05)
         bu(T, t, lt, b, x - .55, 5.12, -.2, z=h + .16, look=(.2, -.7), wide=1.35, brow=1.1, tilt=.08 * math.sin(3 * t), arms=(2.4, 2.4), blink=lt - 2.)
         z.location = (x + .22, 5.25, h + .02)
-        zi(T, t, z, (.55, -.26, 1.15 + .04 * math.sin(4 * t), .1, .2), (-.40, -.30, 1.02, -.1, .2), 1, yaw=.15, pitch=.05, lean=.06, brows=1.0, blink=lt - 1.4)
+        zi(T, t, z, (.55, -.26, 1.15 + .04 * math.sin(4 * t), .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.15, pitch=.05, lean=.06, brows=1.0, blink=lt - 1.4)
         s = np.linspace(0, 1, 80)
         L_ = 1.2 + 6 * k
         X = x - 1.2 - L_ * s
@@ -217,7 +217,7 @@ def s_sand(S, T):
         rv = ease(seg(u, .60, .74))
         h = float(Se.h(.9, 8.2, t)) + .30
         z.location = (.95, 8.1, h - 1.75 * (1 - rv))
-        zi(T, t, z, (.32, -.30, 1.05, .1, .2), (-.42, -.28, 1.30, .1, .1), 1, yaw=-.1, pitch=.0, lean=.0, tilt=.06 * math.sin(2 * t), brows=1.0, blink=lt - 2.)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.42, -.28, 1.30, .1, .1), 1, yaw=-.1, pitch=.0, lean=.0, tilt=.06 * math.sin(2 * t), brows=1.0, blink=lt - 2.)
         BR.location, BR.rotation_euler = (.55, 7.85, h - 1.75 * (1 - rv) + .85), (0, .10 * math.sin(1.4 * t) - .08, .3 * t * rv)
         if rv < .02:
             BR.location = (.55, 7.85, h - .45)
@@ -342,7 +342,7 @@ def s_road(S, T):
         IS.rotation_euler = (0, 0, .04 * math.sin(14 * t) * (.38 < k < .62))
         hd = way(1.15 * k + .04)
         z.location = (lerp(-1.35, .75, k), 6.78, 0)
-        zi(T, t, z, (.30, -.34, 1.02, .1, .2), (max(-.6, min(.4, hd.x - z.location.x)), -.62, 1.06, -.1, .2), 1, yaw=.12, pitch=.14, lean=.12, brows=.8, blink=lt - 1.6)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (max(-.6, min(.4, hd.x - z.location.x)), -.62, 1.06, -.1, .2), 1, yaw=.12, pitch=.14, lean=.12, brows=.8, blink=lt - 1.6)
         dn = ease(seg(u, .30, .46))
         bu(T, t, lt, b, lerp(1.95, 1.55, dn), 4.25, .75, z=.10 - .10 * dn, look=(-.7, -.1 - .3 * dn), wide=1.1 + .35 * dn, brow=.9, tilt=.12 * dn, nod=.16 * dn, arms=(1.8, 1.4), blink=lt - 1.)
         dolly(u, (-1.0, 1.1, 2.15), (.25, 1.25, 1.65), (-.35, 5.4, .98), (.30, 5.4, .98), lerp(24, 26, u), (.05, -.05))
@@ -559,7 +559,7 @@ def s_piece(S, T):
         PC.rotation_euler = (0, lerp(.5, .05, g) + .05 * math.sin(20 * t) * tr, 0)
         q = PC.location - z.location
         rel = seg(u, .80, .90)
-        zi(T, t, z, (.36, -.22, .95, .1, .3), (lerp(max(-.72, q.x + .1), -.34, rel), lerp(min(-.06, max(-.50, q.y - .18)), -.26, rel), lerp(q.z - .06, 1.0, rel), .0, .2), 1, yaw=lerp(-.55, -.25, rel), pitch=.02, lean=.04, brows=.8, blink=lt - 1.5)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(max(-.72, q.x + .1), -.34, rel), lerp(min(-.06, max(-.50, q.y - .18)), -.26, rel), lerp(q.z - .06, 1.0, rel), .0, .2), 1, yaw=lerp(-.55, -.25, rel), pitch=.02, lean=.04, brows=.8, blink=lt - 1.5)
         LG.data.energy = 120 - 60 * g + 14 * math.sin(3 * t)
         bu(T, t, lt, b, -.85, 5.3, .35, z=0, look=(.6, .5), wide=1.15, brow=.8, tilt=.12 * math.sin(1.5 * t), arms=(1.5, 1.6 + .5 * g), blink=lt - 1.9)
         dolly(ease(u), (-.75, .75, 1.35), (.45, 1.75, 1.62), (.05, 6.2, 1.38), (.18, 6.4, 1.50), lerp(23, 27, u), (.05, -.03))

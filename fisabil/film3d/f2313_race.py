@@ -278,7 +278,7 @@ def s_small(S, T):
             r = seg(q, .50, .95)
             o.location = (P1.x, P1.y, zw + .008)
             o.scale = (.42 * r + .01, .27 * r + .01, .5 * (1 - r) + .01)
-        zi(T, t, z, (.42, -.40, .98, .1, .3), (-.24, -.36, .92, .1, .3), 1, yaw=.15 * math.sin(lt * 1.5), pitch=.22, brows=.7, blink=lt - 1.2)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.24, -.36, .92, .1, .3), 1, yaw=.15 * math.sin(lt * 1.5), pitch=.22, brows=.7, blink=lt - 1.2)
         cam((lerp(.95, -.25, ease(u)), lerp(-1.65, -1.85, u), lerp(1.05, 1.25, u)), (lerp(.02, .05, u), .7, lerp(.45, .48, u)), 21, roll=lerp(.05, -.05, u))
         return {}
     return anim

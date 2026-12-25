@@ -653,7 +653,7 @@ def s_teeth(S, T):
         LL.location = TH.location + Vector((0, -.15, .05))
         LL.data.energy = 3 + 5 * seg(u, .66, .80)
         c = ease(seg(u, .74, .86))
-        zi(T, t, z, (.36, -.38, 1.04, .1, .5), (lerp(-.24, -.09, c), lerp(-.28, -.24, c), lerp(1.05, 1.50, c), lerp(-.1, .1, c), lerp(.1, .8, c)), 1, yaw=.15 * math.sin(.8 * t) * (1 - f) + .12, pitch=.10 * f, brows=lerp(.2, 1., seg(u, .70, .82)), blink=lt - 1.1)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(-.24, -.09, c), lerp(-.28, -.24, c), lerp(1.05, 1.50, c), lerp(-.1, .1, c), lerp(.1, .8, c)), 1, yaw=.15 * math.sin(.8 * t) * (1 - f) + .12, pitch=.10 * f, brows=lerp(.2, 1., seg(u, .70, .82)), blink=lt - 1.1)
         dolly(u, (-.55, -.05, 1.50), (.18, .55, 1.62), (-.05, 2.9, 1.32), (-.02, 2.85, 1.42), 28, (-.04, .03))
         return {}
     return anim

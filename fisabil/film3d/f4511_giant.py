@@ -160,7 +160,7 @@ def s_long(S, T):
         yz = yc + 3.9
         s = math.sin(13 * t)
         z.location = (-1.30, yz, .915 + .04 * abs(s))
-        zi(T, t, z, (.30, -.26 - .12 * s, 1.10 + .10 * s, .1, .2), (-.28, .26, 1.0, -.2, .2), 1, yaw=.35, lean=.12, tilt=.03 * s, brows=1., blink=lt - .8)
+        zi(T, t, z, (.30, -.26 - .12 * s, 1.10 + .10 * s, .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.35, lean=.12, tilt=.03 * s, brows=1., blink=lt - .8)
         SP.location, SP.rotation_euler = (-1.0, yz - .30 - .12 * s, 2.02 + .10 * s), (20 * t, 0, 0)
         TP.location, TP.scale = (-1.30, (yz + 1.6) / 2, .935), (.03, max(.01, (yz - 1.6) / 2), .003)
         dolly(u, (.55, yc, 2.6), (.10, yc, 2.45), (-.45, yc + 6, .95), (-.35, yc + 5.2, 1.15), 25, (.06, -.05))
@@ -394,7 +394,7 @@ def s_pour(S, T):
         z.location = (-.95, 3.33, .31)
         pour = ease(seg(u, .08, .18)) * (1 - ease(seg(u, .54, .60)))
         hx = lerp(.52, .92 + .14 * s, g)
-        zi(T, t, z, (lerp(.52, .78, g), lerp(-.14, .06, g), lerp(1.36, .98 + .10 * s, g), .3, .4), (-.28, -.24, 1.0, -.1, .1), 1, yaw=.55, lean=.05, brows=.9, blink=lt - .8)
+        zi(T, t, z, (lerp(.52, .78, g), lerp(-.14, .06, g), lerp(1.36, .98 + .10 * s, g), .3, .4), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, lean=.05, brows=.9, blink=lt - .8)
         CN.location, CN.rotation_euler = (lerp(-.35, -.62, g), lerp(3.12, 3.05, g), lerp(1.58, 1.05, g)), (0, .75 * pour, 0)
         if g > .5:
             CN.location = (-1.22, 3.20, .31)

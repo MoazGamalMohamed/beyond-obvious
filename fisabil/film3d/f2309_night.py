@@ -173,7 +173,7 @@ def s_alaska(S, T):
         AU.set(t, 1.15)
         g = math.sin(lt * 1.5)
         z.location, z.rotation_euler = (-.50, 6.3, h(-.5, 6.3)), (0, 0, .5)
-        zi(T, t, z, (.42, -.20, 1.45, .1, .3), (-.26, -.26, 1.05, .2, .3), 1, yaw=.1, pitch=-.1, brows=.6, blink=9)
+        zi(T, t, z, (.42, -.20, 1.45, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.1, pitch=-.1, brows=.6, blink=9)
         bu(T, t, lt, b, .48, 6.3, -.4, z=h(.5, 6.3), look=(0, .4), wide=.6, brow=.8, tilt=.05 * g, arms=(1., 1.), blink=9)
         cam((lerp(-1.6, .6, ease(u)), lerp(.2, -1.4, u), lerp(1.2, 3.0, ease(u))), (0, 7., lerp(2.2, 3.4, u)), 20, roll=lerp(-.05, .03, u))
         return {}
@@ -363,7 +363,7 @@ def s_dont(S, T):
         mv(t)
         k = ease(seg(u, .10, .38))
         z.location, z.rotation_euler = (-.52, .25, h(-.5, .2)), (0, 0, lerp(-.3, .55, k))
-        zi(T, t, z, (lerp(.28, .50, k), lerp(-.26, -.36, k), lerp(1.05, 1.36, k), .0, .1), (-.26, -.26, 1.05, .2, .3), 1, yaw=lerp(0, .3, k), pitch=.02, brows=1, blink=lt - .6)
+        zi(T, t, z, (lerp(.28, .50, k), lerp(-.26, -.36, k), lerp(1.05, 1.36, k), .0, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(0, .3, k), pitch=.02, brows=1, blink=lt - .6)
         q = ease(seg(u, .35, .62))
         bu(T, t, lt, b, .40, .35, .75, z=h(.4, .3), look=(.3, -.2), wide=.6 + .4 * seg(u, .62, .7), brow=lerp(.2, 1, q), tilt=.03, arms=(1.0, 1.1), blink=9)
         bpy.context.view_layer.update()

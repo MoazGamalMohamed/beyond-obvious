@@ -438,7 +438,7 @@ def s_ask(S, T):
         bu(T, t, lt, b, -.78, 3.95, .05, z=.22, look=(.3 * math.sin(3 * t) if u < .72 else .6, -.7 if u < .72 else .5), wide=lerp(1.0, 1.5, seg(u, .7, .8)), brow=.9, tilt=.10 * math.sin(2 * t), nod=.10 * (u < .72), arms=(1.7, 1.8), blink=lt - 1.1)
         sh.put((.18, 4.25, .012), (0, 0, .3), 1.35, (1.8 * t) % 7)
         z.location = (1.05, 3.9, .0)
-        zi(T, t, z, (.26, -.30, 1.0, .1, .2), (-.34, -.34, 1.12, -.1, .2), 1, yaw=-.4, pitch=lerp(.12, -.12, seg(u, .70, .8)), brows=1., blink=lt - .9)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.34, -.34, 1.12, -.1, .2), 1, yaw=-.4, pitch=lerp(.12, -.12, seg(u, .70, .8)), brows=1., blink=lt - .9)
         for o, x, zz, f in QM:
             k = seg(u, .52 + .22 * f, .62 + .22 * f)
             o.location = (.18 + x * k + .01 * math.sin(3 * t + 9 * f), 4.25, lerp(.35, 1.45 + zz * 1.15, ease(k))) if k > 0 else (0, 0, -9)

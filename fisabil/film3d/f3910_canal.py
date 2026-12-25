@@ -276,7 +276,7 @@ def s_fall(S, T):
         rv(t, -3 * t)
         for i, o in enumerate(MI):
             o.location.z = -12.2 + .4 * math.sin(.8 * t + i)
-        zi(T, t, z, (.42, -.30, 1.35, 1., .2), (-.32, -.2, .98, .1, .5), 1, yaw=.5, brows=.8, blink=lt - 1.3)
+        zi(T, t, z, (.42, -.30, 1.35, 1., .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.5, brows=.8, blink=lt - 1.3)
         bu(T, t, lt, b, -4.1, 16.9, .4, z=.28, wide=1., look=(.7, -.4), brow=-.5, arms=(1.8, 1.8), blink=lt - 1.)
         k = ease(u)
         cam((lerp(-4.2, 1.6, k), lerp(5.2, 1.0, k), lerp(2.2, -5.4, k)), (lerp(-1.6, 0, k), 18, lerp(-.6, -6.6, k)), lerp(26, 20, k), roll=lerp(.06, -.06, u))
@@ -358,7 +358,7 @@ def s_medal(S, T):
         for i, o in enumerate(fl):
             o.scale = (.016, .016, .036 * (1 + .25 * math.sin(17 * t + 2 * i)))
         ck.location.z = .02 + .10 * abs(math.sin(5 * t)) * (u > .6)
-        zi(T, t, z, (.46, -.36, 1.32 + .05 * math.sin(6 * t), .9, .2), (-.32, -.2, .98, .1, .5), ease(seg(lt, .1, .5)), yaw=.45 - .65 * seg(u, .5, .65), brows=.8, blink=lt - 1.9)
+        zi(T, t, z, (.46, -.36, 1.32 + .05 * math.sin(6 * t), .9, .2), (-.30, -.19, .98, 1.05, .35), ease(seg(lt, .1, .5)), yaw=.45 - .65 * seg(u, .5, .65), brows=.8, blink=lt - 1.9)
         dolly(u, (1.5, -1.6, 1.0), (-.6, -1.35, 1.35), (-.10, 3.5, 1.45), (-.35, 3.5, 1.40), 21, (.05, -.05))
         return {}
     return anim
@@ -432,7 +432,7 @@ def s_wet(S, T):
         v = (q[:, 0] + 1.2 * t) % 1
         dr.set(np.column_stack([.72 + .75 * (q[:, 1] - .5), 2.72 + .3 * q[:, 2], 1.05 - 1.05 * v * v]), .013 * (.4 + q[:, 3]) * w)
         fl = math.sin(16 * t)
-        zi(T, t, z, (.26, -.48, 1.38 + .02 * fl, .9, .4), (-.32, -.2, .98, .1, .5), ease(seg(lt, .4, .8)), yaw=.38 * seg(u, .3, .45), pitch=.05, brows=.8, blink=lt - 1.2)
+        zi(T, t, z, (.26, -.48, 1.38 + .02 * fl, .9, .4), (-.30, -.19, .98, 1.05, .35), ease(seg(lt, .4, .8)), yaw=.38 * seg(u, .3, .45), pitch=.05, brows=.8, blink=lt - 1.2)
         ph.location, ph.rotation_euler = (-.85 + .30, 2.55 - .60, 1.50 + .02 * fl), (.1, .35 * fl, .1)
         ph.scale = (ease(seg(lt, .5, .8)) + .001,) * 3
         dolly(u, (.6, -.8, 1.15), (.05, -.35, 1.25), (0, 2.8, 1.12), (-.02, 2.8, 1.20), 22, (.04, -.04))

@@ -93,7 +93,7 @@ def s_table(S, T):
         dn = .24 * ease(seg(u, .45, .60))
         S0.ride(C_, e, t, h=.42 - dn, look=(.7, .1), wide=.8, yaw=.9, tilt=.05 * math.sin(3 * t), blink=lt - 1.4, brow=.9, smile=.2)
         z.location = (1.95, 3.0, 0)
-        zi(T, t, z, (.36, -.20, 1.06, .2, .2), (-.40, -.46, 1.20 + .04 * math.sin(5 * t), -.3, .3), ease(seg(u, .06, .25)), yaw=-.50, pitch=.10, tilt=.05, brows=.5, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.40, -.46, 1.20 + .04 * math.sin(5 * t), -.3, .3), ease(seg(u, .06, .25)), yaw=-.50, pitch=.10, tilt=.05, brows=.5, blink=lt - .8)
         dolly(u, (-1.15, -.75, 1.75), (.45, -.55, 1.45), (0, 3.1, 1.02), (.10, 3.1, 1.10), 22, (-.04, .05))
         return {}
     return anim
@@ -232,7 +232,7 @@ def s_pram(S, T):
         TR.location = (-.60, 2.28, 1.42 - .75 * f * f)
         TR.scale = tuple(q * min(1, 5 * f) for q in (.022, .022, .032))
         z.location = (1.75, 3.3, 0)
-        zi(T, t, z, (.20, -.30, 1.10, .2, .2), (-.30, -.34, 1.06, -.2, .2), ease(seg(u, .2, .4)), yaw=-.5, pitch=.15, tilt=.1, brows=.6, blink=lt - 1.5)
+        zi(T, t, z, (.20, -.30, 1.10, .2, .2), (-.30, -.19, .98, 1.05, .35), ease(seg(u, .2, .4)), yaw=-.5, pitch=.15, tilt=.1, brows=.6, blink=lt - 1.5)
         dolly(u, (.55, -.70, 1.30), (-.30, -.45, 1.35), (-.05, 2.6, .90), (.0, 2.6, .98), 24, (-.05, .05))
         return {}
     return anim

@@ -114,7 +114,7 @@ def s_horns(S, T):
         mv = ease(seg(u, .36, .52))
         z.location = (lerp(-1.25, -.15, mv), lerp(4.25, 3.85, mv), 0)
         kn = math.sin(PI * seg(u, .22, .28)) + math.sin(PI * seg(u, .52, .58))
-        zi(T, t, z, (lerp(.52, .62, mv), lerp(.18, .30, kn), 1.02 + .10 * kn, .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=lerp(.7, .5, mv), brows=.7 + .5 * kn, blink=lt - 1.9)
+        zi(T, t, z, (lerp(.52, .62, mv), lerp(.18, .30, kn), 1.02 + .10 * kn, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.7, .5, mv), brows=.7 + .5 * kn, blink=lt - 1.9)
         dolly(u, (-.65, .0, 1.05), (.35, -.55, 1.35), (.05, 5.0, .98), (.20, 5.0, 1.08), 27, (.05, -.05))
         return {}
     return anim
@@ -222,7 +222,7 @@ def s_pass(S, T):
         SG.rotation_euler = (0, PI * ease(seg(u, .30, .38)), 0)
         s1.scale, s2.scale = (.06, .06, .012 + .034 * f), (.06, .06, .046 - .034 * f)
         w = math.sin(PI * seg(u, .02, .12)) + math.sin(PI * seg(u, .30, .42)) + math.sin(PI * seg(u, .74, .86))
-        zi(T, t, z, (.44, -.18, 1.20 + .28 * w, .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.60, brows=.7 + .3 * w, blink=lt - 1.6)
+        zi(T, t, z, (.44, -.18, 1.20 + .28 * w, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.60, brows=.7 + .3 * w, blink=lt - 1.6)
         FL.location, FL.rotation_euler = (-1.55 + .46, 3.75 - .24, 1.22 + .28 * w), (0, .3 * math.sin(7 * t) * w, .2)
         dolly(u, (-.65, .45, 1.10), (.45, .15, 1.35), (-.35, 4.6, .98), (.30, 4.6, 1.0), 27, (.05, -.05))
         return {}
@@ -528,7 +528,7 @@ def s_two(S, T):
         w = .5 + .5 * math.sin(1.3 * t)
         TS.rotation_euler = (.42, 0, lerp(.18, -.02, w))
         g = seg(u, .22, .34)
-        zi(T, t, z, (lerp(.42, .46, g), lerp(-.05, -.18, g), lerp(1.05, 1.42, g), .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.60, pitch=lerp(.08, -.14, g), brows=lerp(.4, .9, g), blink=lt - 1.8)
+        zi(T, t, z, (lerp(.42, .46, g), lerp(-.05, -.18, g), lerp(1.05, 1.42, g), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.60, pitch=lerp(.08, -.14, g), brows=lerp(.4, .9, g), blink=lt - 1.8)
         dolly(u, (-.35, .15, 1.35), (.25, -.65, 1.35), (.05, 4.6, 1.02), (.15, 5.6, 1.62), 25, (.05, -.05))
         return {}
     return anim

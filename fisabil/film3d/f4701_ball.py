@@ -103,7 +103,7 @@ def s_enter(S, T):
             a = 2 * PI * j / 12
             o.location = (.35 + (.3 + .8 * q) * math.cos(a), y - .1 + .3 * math.sin(a), zz + .10 + .25 * q)
             o.scale = (.020 * (1 - q) * k + .0003,) * 3
-        zi(T, t, z, (.34, -.30, 1.15, .1, .3), (-.28, -.26, 1.0, -.1, .3), 1, yaw=lerp(.2, .75, ease(seg(u, .1, .3))), pitch=-.10, brows=1.1, blink=lt - 2.)
+        zi(T, t, z, (.34, -.30, 1.15, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.2, .75, ease(seg(u, .1, .3))), pitch=-.10, brows=1.1, blink=lt - 2.)
         dolly(u, (-.55, .0, 1.25), (-.15, .75, 1.55), (-.05, 5.2, 1.35), (.12, 5.6, 1.42), 27, (.03, -.03))
         return {}
     return anim
@@ -161,7 +161,7 @@ def s_dance(S, T):
         k = 1 - ease(seg(u, .70, .84))
         ld.put(t, (.95 * math.sin(a) - .15, 3.9 + .55 * math.cos(a), .02 + .5 * (1 - k)), 1.05, max(.0, k), turn=2.4 * t, arms=.7)
         g = ease(seg(u, .72, .84))
-        zi(T, t, z, (.30, -.28, 1.05, .1, .2), (lerp(-.32, -.52, g), -.34, lerp(1.10, 1.28, g), -.1, .1), 1, yaw=lerp(-.55, -.35, g), brows=lerp(.8, 1.4, g), blink=lt - 1.3)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(-.32, -.52, g), -.34, lerp(1.10, 1.28, g), -.1, .1), 1, yaw=lerp(-.55, -.35, g), brows=lerp(.8, 1.4, g), blink=lt - 1.3)
         dolly(u, (.0, .15, 3.05), (.05, -.75, 1.75), (.0, 4.2, .85), (.05, 4.4, 1.35), 26, (.10, -.02))
         return {}
     return anim
@@ -231,7 +231,7 @@ def s_who(S, T):
         g = ease(seg(u, .56, .66))
         bu(T, t, lt, b, lerp(-.55, -.25, g), 3.05, lerp(.15, .55, g), look=(lerp(.35, .75, g), lerp(-.4, .1, g)), wide=lerp(1.0, 1.5, g), brow=lerp(.4, 1.3, g), tilt=.16 * (1 - g) + j, arms=(1.9, 2.15 + j), blink=lt - 1.6)
         sh.put((lerp(-.10, .18, g) + j, 2.72, 1.12 + .03 * math.sin(3 * t)), (.25, 0, lerp(-1.3, -.8, g)), 1.05, 5 * abs(math.sin(2 * t)))
-        zi(T, t, z, (.28, -.26, 1.0, .1, .3), (lerp(-.28, -.34, g), -.30, lerp(.95, 1.12, g), -.1, .2), 1, yaw=-.50, tilt=.05, brows=.7, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(-.28, -.34, g), -.30, lerp(.95, 1.12, g), -.1, .2), 1, yaw=-.50, tilt=.05, brows=.7, blink=lt - .8)
         dolly(u, (.30, .15, 1.25), (-.10, .45, 1.40), (.12, 3.4, 1.20), (.12, 3.4, 1.22), 27, (-.03, .04))
         return {}
     return anim
@@ -271,7 +271,7 @@ def s_years(S, T):
             o.location, o.rotation_euler = (lerp(-3, 3, f), 5.2 - 1.6 * ((i * .618) % 1), 1.6 + .8 * math.sin(3 * f + i)), (3 * t + i, 2 * t, i)
         a = lerp(-.55, .55, ease(u))
         z.location = (-.95 + .35 * u, 3.1 + .1 * math.sin(a), 0)
-        zi(T, t, z, (.42, -.32, 1.12, .1, .4), (-.28, -.24, .98, -.1, .3), 1, yaw=.55, pitch=.05, brows=.5, blink=lt - 1.2)
+        zi(T, t, z, (.42, -.32, 1.12, .1, .4), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, pitch=.05, brows=.5, blink=lt - 1.2)
         LA.location = Vector(z.location) + Vector((.44, -.38, .90))
         dolly(u, (.55, -.05, 1.35), (-.25, .30, 1.30), (.0, 3.8, 1.12), (.0, 3.8, 1.10), 27, (.05, -.05))
         return {}

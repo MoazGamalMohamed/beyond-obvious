@@ -249,7 +249,7 @@ def s_drawers(S, T):
         p0, p1 = Vector((ax + .10, 3.1, az - .20)), Vector((1.36, 2.92, 1.12))
         A.pts(LS_, [tuple(p0.lerp(p1, j / 9) - Vector((0, 0, .22 * math.sin(PI * j / 9)))) for j in range(10)])
         z.location = (1.66, 3.3, .0)
-        zi(T, t, z, (.30, -.34, 1.02, .2, .2), (-.28, -.38, 1.10, -.2, .2), 1, yaw=-.45, brows=.6, tilt=.08, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.28, -.38, 1.10, -.2, .2), 1, yaw=-.45, brows=.6, tilt=.08, blink=lt - .8)
         e.put(S0.even([(-1.95, 2.55, 1.10 + .02 * math.sin(3 * t)), (-1.98, 2.7, .82), (-2.1, 2.9, .4), (-1.85, 2.9, .11), (-1.4, 2.6, .10), (-1.75, 2.4, .10), (-2.2, 2.5, .10)]), t, look=(.7, .0), wide=.3, lids=.2, yaw=.6, blink=lt - 1.4, brow=.7)
         dolly(u, (.55, -.55, 1.15), (-.40, -.35, 1.45), (-.05, 3.1, 1.02), (-.05, 3.1, 1.08), 22, (.05, -.05))
         return {}
@@ -480,7 +480,7 @@ def s_zigzag(S, T):
         bu(T, t, lt, b, b_x, 2.75, .9 + .0, z=-.33, look=(.7, .1), wide=.9, brow=.9, tilt=.10 * math.sin(2 * t), nod=.12 * math.sin(2 * PI * 2.4 * u), arms=(1.0, 1.35), blink=lt - 1.0)
         z.location = (1.62, 3.05, -.35)
         q = lerp(.2, -.5, u)
-        zi(T, t, z, (.30, -.30, 1.02, .2, .2), (-.50, .04, 1.42 + .10 * math.sin(2 * PI * 2.4 * u), -.4, .5), 1, yaw=-.35, brows=.7, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.50, .04, 1.42 + .10 * math.sin(2 * PI * 2.4 * u), -.4, .5), 1, yaw=-.35, brows=.7, blink=lt - .8)
         del q
         dolly(u, (-1.1, -1.1, 1.05), (.75, -.95, 1.40), (-.55, 4, 1.18), (.35, 4, 1.20), 21, (-.05, .05))
         return {}
@@ -518,7 +518,7 @@ def s_tired(S, T):
         A.pts(TG, [tuple(a + Vector((.012 * j, -.02 - .010 * j, -.045 * j + .010 * math.sin(3 * t + j)))) for j in range(6)])
         r = P_[62]
         z.location = (float(r[0]) - .35, float(r[1]) + .55, float(r[2]) - .55)
-        zi(T, t, z, (.28, -.36, .98, .1, .1), (-.24, -.30, .92, -.1, .1), 1, yaw=.25, pitch=.32 + .03 * math.sin(1.6 * t), tilt=.22, brows=.1, blink=lt % .12)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.24, -.30, .92, -.1, .1), 1, yaw=.25, pitch=.32 + .03 * math.sin(1.6 * t), tilt=.22, brows=.1, blink=lt % .12)
         for i, o in enumerate(ZZ):
             f = (.35 * t + i / 7) % 1
             o.location = (z.location.x + .1 + .25 * f * math.sin(5 * f + i), z.location.y - .4, z.location.z + 1.62 + .9 * f)
@@ -544,7 +544,7 @@ def s_silent(S, T):
         cl = math.sin(PI * seg(u, .48, .78))
         e.put(P_, t, look=(.45, .15), wide=.4 * (1 - cl), lids=.92 * cl, yaw=.35, tilt=.05 * math.sin(1.2 * t), blink=9, brow=.5, smile=.9)
         z.location = (.85, 3.15, -.05 + .05 * math.sin(1.4 * t))
-        zi(T, t, z, (.26, -.36, 1.02, .1, .2), (-.12, -.38, 1.12, -.1, .3), ease(seg(u, .1, .35)), yaw=-.55, pitch=.10, brows=.7, tilt=.10, blink=lt - .7)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.12, -.38, 1.12, -.1, .3), ease(seg(u, .1, .35)), yaw=-.55, pitch=.10, brows=.7, tilt=.10, blink=lt - .7)
         bu(T, t, lt, b, -1.75, 4.1, .55, z=1.05 + .04 * math.sin(2 * t), look=(.7, .0), wide=.6, brow=1., tilt=.12, arms=(.7, .7), blink=lt - 1.1)
         for i, o in enumerate(BB):
             f = (q[i, 0] + .30 * t) % 1

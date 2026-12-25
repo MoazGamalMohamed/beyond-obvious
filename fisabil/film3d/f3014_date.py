@@ -188,7 +188,7 @@ def s_arrive(S, T):
             o.location, o.scale = (.42, 2.7, 1.45), (r, r, r)
             OK.ES(o.data.materials[0], 2.0 * (1 - j) * (j > 0))
             o.hide_render = j <= 0 or j >= 1
-        zi(T, t, z, (lerp(.50, .62, g_), -.36, lerp(1.0, 1.42, g_), -.7, .3), (-.30, -.20, .95, -.2, .6), 1, yaw=.45, pitch=-.05, brows=.9, blink=lt - .9)
+        zi(T, t, z, (lerp(.50, .62, g_), -.36, lerp(1.0, 1.42, g_), -.7, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.45, pitch=-.05, brows=.9, blink=lt - .9)
         cam((lerp(-.45, .30, ease(u)), lerp(-.55, -.80, u), lerp(1.50, 1.30, u)), (.0, 2.2, 1.35), 21, roll=lerp(.05, -.04, u))
         return {}
     return anim

@@ -322,7 +322,7 @@ def s_threads(S, T):
         w = Vector((.50, -.30, hz)) + Vector(z.location)
         g = Vector((1.55, 3.4, -.02))
         A.pts(HD, [g.lerp(w, f * q) + Vector((0, 0, .55 * math.sin(PI * f) * q)) + Vector((.05 * math.sin(9 * f + 3 * t), 0, 0)) * (1 - f) for f in np.linspace(0, 1, 20)])
-        zi(T, t, z, (lerp(.34, .50, q), -.30, lerp(1.2, hz, q), .1, .35), (-.28, -.26, 1.05, -.1, .7), 1, yaw=.30, pitch=lerp(.0, .08, q), brows=1.1, blink=lt - .9)
+        zi(T, t, z, (lerp(.34, .50, q), -.30, lerp(1.2, hz, q), .1, .35), (-.30, -.19, .98, 1.05, .35), 1, yaw=.30, pitch=lerp(.0, .08, q), brows=1.1, blink=lt - .9)
         dolly(u, (-.40, .35, .95), (.25, .25, 1.20), (.10, 3.9, 1.05), (.0, 3.9, 1.02), 28, (.05, -.04))
         return {}
     return anim
@@ -416,7 +416,7 @@ def s_gel(S, T):
         hx = lerp(.48 + .10 * tp, .42, le)
         c = Vector(z.location) + Vector((hx, -.12, lerp(1.10, 1.30, le)))
         SP.location, SP.rotation_euler = c, (0, lerp(.9 + .4 * tp, .2, le), 0)
-        zi(T, t, z, (hx, -.12, lerp(1.10, 1.30, le), .1, .3), (-.28, -.26, 1.05, -.1, .6), 1, yaw=.50, tilt=.10 * le, lean=.06 * le, brows=.8, blink=lt - 1.2)
+        zi(T, t, z, (hx, -.12, lerp(1.10, 1.30, le), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.50, tilt=.10 * le, lean=.06 * le, brows=.8, blink=lt - 1.2)
         dolly(u, (-.40, -.15, 1.45), (.30, .15, 1.15), (.0, 4.0, .95), (.05, 4.0, .92), 28, (.04, -.04))
         return {}
     return anim

@@ -203,7 +203,7 @@ def s_behind(S, T):
         d = ease(seg(u, .15, .55))
         z.location, z.rotation_euler = (-1.15, 1.75, 0), (0, 0, lerp(.9, .5, d))
         h = (-.10, -.46, lerp(1.10, .70, d) + .015 * g)
-        zi(T, t, z, (.26, -.30, 1.06, -.2, .2), (h[0], h[1], h[2], .1, .8), 1, yaw=.25 - .2 * d, pitch=.12 + .20 * d, brows=.8 * d, blink=lt - 1.2)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (h[0], h[1], h[2], .1, .8), 1, yaw=.25 - .2 * d, pitch=.12 + .20 * d, brows=.8 * d, blink=lt - 1.2)
         q = z.matrix_basis @ Vector((h[0], h[1] - .03, h[2] - .42))
         LT.location, LT.rotation_euler = q, (.12 * g, 0, .3)
         LL.location = q + Vector((.05, -.12, .13))
@@ -294,7 +294,7 @@ def s_signs(S, T):
         rc = ease(seg(u, .42, .52)) * (1 - seg(u, .55, .58))
         B.set(t, .22, .34 + .10 * hop, (.10 * c, .05 * rc - .08 * hop), ((lerp(-.24, -.24, rc), lerp(-.06, .28, rc), .32 + .06 * rc + .22 * hop), (.26, -.06, .34 + .03 * g + .22 * hop)), .14, pw=3.)
         z.location, z.rotation_euler = (1.55, 2.6, 0), (0, 0, -.45)
-        zi(T, t, z, (.30, -.30, 1.04, .1, .2), (-.46, -.40, .98 + .03 * g, .3, .3), 1, yaw=-.2, pitch=.24, brows=.6, blink=lt - 2.2)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.46, -.40, .98 + .03 * g, .3, .3), 1, yaw=-.2, pitch=.24, brows=.6, blink=lt - 2.2)
         cam((lerp(-1.5, 1.0, ease(u)), lerp(-1.9, -1.7, u), lerp(.42, .95, u)), (lerp(-.6, .75, ease(u)), 1.0, lerp(.30, .62, u)), 22, roll=lerp(.07, -.05, u))
         return {}
     return anim

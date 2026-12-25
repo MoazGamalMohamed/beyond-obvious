@@ -184,7 +184,7 @@ def s_where(S, T):
         g = math.sin(lt * 1.7)
         k = ease(seg(u, .30, .6))
         z.location, z.rotation_euler = (-.42, .10, h(-.4, .1)), (0, 0, lerp(-.15, .35, k))
-        zi(T, t, z, (.26, -.26, 1.04, .2, .3), (lerp(-.10, -.20, k), lerp(-.34, -.36, k), lerp(1.36, 1.12, k) + .006 * g, .0, .3), 1, yaw=lerp(0, .45, k), pitch=.03, brows=lerp(.2, .9, k), blink=lt - .5)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(-.10, -.20, k), lerp(-.34, -.36, k), lerp(1.36, 1.12, k) + .006 * g, .0, .3), 1, yaw=lerp(0, .45, k), pitch=.03, brows=lerp(.2, .9, k), blink=lt - .5)
         bpy.context.view_layer.update()
         CU.location = z.matrix_world @ Vector((lerp(-.10, -.20, k) + .01, lerp(-.34, -.36, k) - .055, lerp(1.36, 1.12, k) - .02))
         f = (r_[:, 0] + lt * .5) % 1
@@ -598,7 +598,7 @@ def s_weight(S, T):
         bu(T, t, lt, b, .35, .38, lerp(-.15, -.45, a_), z=h(.3, .3) + lerp(.03, -.09, k) + .06 * abs(s), look=(-.55, .1), wide=lerp(.5, 1, a_), brow=lerp(.6, -1, a_), tilt=.05 * s, arms=(lerp(1.2, 1.9, a_), lerp(1.2, 1.9, a_)), blink=lt - .9)
         g = math.sin(lt * 1.7)
         z.location, z.rotation_euler = (-.60, .35, h(-.6, .3) - .22), (0, 0, .50)
-        zi(T, t, z, (.28, -.30, 1.02, .2, .4), (-.12, -.30, 1.27 + .006 * g, .0, .8), 1, yaw=.25, pitch=lerp(.18, .02, a_), brows=.8, blink=lt - 2.)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.12, -.30, 1.27 + .006 * g, .0, .8), 1, yaw=.25, pitch=lerp(.18, .02, a_), brows=.8, blink=lt - 2.)
         FX.set(t, look=(.2, .25 * a_), sit=1)
         cam((lerp(-.75, .35, ease(u)), lerp(-1.95, -1.65, u), lerp(1.0, 1.15, u)), (lerp(-.08, .05, u), .4, lerp(1.02, 1.06, u)), 22, roll=lerp(-.05, .05, u))
         return {}

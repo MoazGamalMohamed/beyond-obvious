@@ -182,7 +182,7 @@ def s_water(S, T):
     def anim(t, lt, u):
         p = ease(seg(u, .26, .40)) * (1 - ease(seg(u, .93, 1)))
         z.location = (.42, 4.18, .0)
-        zi(T, t, z, (.42, -.30, 1.08, .1, .5), (-.34, -.42, 1.56 + .10 * p, -.1, .6), 1, yaw=-.10 - .15 * p, pitch=.05, brows=.8, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.34, -.42, 1.56 + .10 * p, -.1, .6), 1, yaw=-.10 - .15 * p, pitch=.05, brows=.8, blink=lt - .8)
         JG.location, JG.rotation_euler = (.16, 3.66, 1.42 + .10 * p), (0, -1.25 * p, 0)
         a = Vector((.16 - .34 * p, 3.66, 1.52 + .10 * p))
         lv = .03 + .20 * ease(seg(u, .36, .95))

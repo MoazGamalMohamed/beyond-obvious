@@ -143,7 +143,7 @@ def s_heart(S, T):
         st(lambda r, d: .45 + .5 * p)
         g = math.sin(lt * 1.6)
         z.location, z.rotation_euler = (-.42, .9, 0), (0, 0, PI - .1)
-        zi(T, t, z, (.30, -.28, 1.08 + .01 * g, .2, .3), (-.27, -.24, 1.04, .2, .3), 1, yaw=.05, pitch=-.15, brows=.6, blink=9)
+        zi(T, t, z, (.30, -.28, 1.08 + .01 * g, .2, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.05, pitch=-.15, brows=.6, blink=9)
         bu(T, t, lt, b, .42, .95, PI + .12, look=(0, .5), wide=1, brow=1, tilt=.03, arms=(1.0, 1.0), blink=9)
         cam((lerp(.75, -.15, ease(u)), lerp(-1.6, -3.0, ease(u)), lerp(.55, 1.35, ease(u)) + .015 * p), (0, 5., lerp(2.5, 2.55, u)), 19, roll=lerp(-.06, .03, u))
         return {}
@@ -197,7 +197,7 @@ def s_time(S, T):
         LH.data.energy = 14 + 130 * p
         g = math.sin(lt * 1.6)
         z.location, z.rotation_euler = (0, .1, 0), (0, 0, -.45)
-        zi(T, t, z, (.26, -.26, 1.04 + .01 * g, .2, .3), (-.26, -.25, 1.03, .2, .3), 1, yaw=lerp(-.25, .15, u), pitch=lerp(-.12, .04, u), brows=.35, blink=lt - .6)
+        zi(T, t, z, (.26, -.26, 1.04 + .01 * g, .2, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(-.25, .15, u), pitch=lerp(-.12, .04, u), brows=.35, blink=lt - .6)
         cam((lerp(-.55, .30, ease(u)), lerp(-1.25, -1.05, u), lerp(1.42, 1.52, u)), (.0, .05, lerp(1.48, 1.50, u)), 32, roll=lerp(-.04, .04, u))
         return {}
     return anim
@@ -243,7 +243,7 @@ def s_count(S, T):
         k = ease(seg(u, .60, .74))
         g = math.sin(lt * 1.6)
         z.location, z.rotation_euler = (-.42, .30, 0), (0, 0, .30)
-        zi(T, t, z, (.26, -.27, 1.04, .2, .3), (lerp(-.26, -.26, k), lerp(-.25, -.36, k), lerp(1.04, 1.50 + .01 * g, k), .0, -.2), 1, yaw=lerp(.35, .10, k), pitch=.03, brows=.5, blink=lt - 1.1)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(-.26, -.26, k), lerp(-.25, -.36, k), lerp(1.04, 1.50 + .01 * g, k), .0, -.2), 1, yaw=lerp(.35, .10, k), pitch=.03, brows=.5, blink=lt - 1.1)
         bu(T, t, lt, b, .40, .35, -.25, look=(-.5, .1), wide=.8, brow=1, tilt=.06, arms=(1.1, 1.1), blink=lt - 1.6)
         cam((lerp(.8, .05, ease(u)), lerp(-2.3, -1.8, u), lerp(1.0, 1.25, u)), (0, .6, lerp(1.38, 1.40, u)), 21, roll=lerp(.05, -.03, u))
         return {}
@@ -341,7 +341,7 @@ def s_night(S, T):
         k = ease(seg(u, .0, .45))
         w_ = math.sin(lt * 6) * (1 - k)
         z.location, z.rotation_euler = (lerp(-1.5, -.42, k), .62, .01 * abs(w_)), (0, 0, lerp(PI / 2 + .3, PI - .05, k))
-        zi(T, t, z, (.26, -.26, 1.05, .2, .3), (lerp(-.26, -.58, k), lerp(-.25, -.02, k), lerp(1.05, 1.18, k), .0, .1), 1, yaw=-.12 * k, pitch=-.08, brows=.3, blink=9)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(-.26, -.58, k), lerp(-.25, -.02, k), lerp(1.05, 1.18, k), .0, .1), 1, yaw=-.12 * k, pitch=-.08, brows=.3, blink=9)
         bu(T, t, lt, b, .20, .60, PI, look=(0, .3), wide=.4, brow=1, tilt=-.10 * k, arms=(.8, .8), blink=9)
         cam((lerp(.7, -.10, ease(u)), lerp(-1.6, -2.1, u), lerp(1.0, 1.35, u)), (0, 1.6, lerp(1.55, 1.75, u)), 21, roll=lerp(-.04, .03, u))
         return {}
@@ -388,7 +388,7 @@ def s_stop(S, T):
         EM.data.energy = (4 + 3 * g) * k
         EB.scale = (max(.01, k),) * 3
         z.location, z.rotation_euler = (-.62, .30, 0), (0, 0, .75)
-        zi(T, t, z, (.42, lerp(-.28, -.20, k), 1.30, .0, -.1), (-.26, -.26, 1.05, .2, .3), 1, yaw=lerp(.15, .45, k), pitch=.04, brows=.7, blink=lt - 1.2)
+        zi(T, t, z, (.42, lerp(-.28, -.20, k), 1.30, .0, -.1), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.15, .45, k), pitch=.04, brows=.7, blink=lt - 1.2)
         bu(T, t, lt, b, .10, .42, lerp(-.55, .45, k), look=(lerp(-.4, .4, k), .12), wide=lerp(.5, .9, k), brow=1, tilt=lerp(.10, -.02, k), arms=(1., 1.), blink=lt - 2.)
         cam((lerp(-.75, .15, ease(u)), lerp(-1.75, -1.5, u), lerp(1.2, 1.3, u)), (lerp(-.20, .10, u), .6, lerp(1.25, 1.30, u)), 23, roll=lerp(-.05, .03, u))
         return {}

@@ -128,7 +128,7 @@ def s_up(S, T):
         sw = .04 * math.sin(1.8 * t)
         E.location, E.rotation_euler = (.15 * math.sin(t) * k, y0, h), (0, sw, 0)
         z.location = (E.location.x - .36, y0 + .04, h + .02)
-        zi(T, t, z, (.46, -.42, 1.35 + .10 * math.sin(3 * t), 1.2, .1), (-.42, -.30, .98, .1, .2), 1, yaw=.25, pitch=lerp(-.05, .25, k), brows=.5, blink=lt - 1.)
+        zi(T, t, z, (.46, -.42, 1.35 + .10 * math.sin(3 * t), 1.2, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=.25, pitch=lerp(-.05, .25, k), brows=.5, blink=lt - 1.)
         bu(T, t, lt, b, E.location.x + .38, y0, -.15, z=h + .10, look=(-.2, lerp(.2, -.8, seg(u, .4, .6))), wide=lerp(1.0, 1.45, seg(u, .35, .5)), brow=.9, tilt=sw * 2, arms=(1.8, 1.8), blink=9)
         cam((lerp(-.7, .8, u), lerp(-1.6, -.9, u), h * .92 + lerp(1.0, 3.2, k)), (lerp(.0, .1, u), y0, h + lerp(1.35, .75, k)), lerp(21, 20, u), roll=lerp(-.05, .05, u))
         return {}

@@ -110,7 +110,7 @@ def s_touch(S, T):
     def anim(t, lt, u):
         st(.35 * t)
         k = ease(seg(u, .55, .72))
-        zi(T, t, z, (.40, -.44, 1.42, -.9, .1), (-.32, -.22, .98, -.2, .5), 1, yaw=.30, pitch=.04, brows=-.4, blink=lt - .8)
+        zi(T, t, z, (.40, -.44, 1.42, -.9, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=.30, pitch=.04, brows=-.4, blink=lt - .8)
         bu(T, t, lt, b, .62, 1.95, lerp(2.4, .1, k), look=(0, .2), wide=.4 + .5 * k, brow=.8 - 1.4 * k, tilt=.1 * (1 - k), arms=(1.9 - .7 * k, 1.9 - .7 * k), blink=lt - 1.4)
         cam((lerp(.45, -.25, u), lerp(-.95, -.70, u), lerp(1.55, 1.35, u)), (.08, 1.75, 1.18), 22, roll=lerp(-.04, .04, u))
         return {}
@@ -226,7 +226,7 @@ def s_year(S, T):
         a = -.35 + .30 * u
         g_.rotation_euler.y = a
         g2.rotation_euler.y = -a * 112 / 27 + .06
-        zi(T, t, z, (.55, -.34, 1.52, -.8, .2), (-.30, -.20, .95, -.2, .6), 1, yaw=.45, pitch=-.12, brows=.6, blink=lt - 1.)
+        zi(T, t, z, (.55, -.34, 1.52, -.8, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.45, pitch=-.12, brows=.6, blink=lt - 1.)
         bu(T, t, lt, b, .95, 1.75, -.35, look=(-.5, .9), wide=.7, brow=.4, tilt=-.10, arms=(1.2, 1.3), blink=lt - 1.6)
         cam((lerp(-.75, .55, ease(u)), lerp(-1.65, -1.30, u), lerp(.95, 1.35, u)), (.02, 2.4, 1.38), 20, roll=lerp(-.05, .04, u))
         return {}
@@ -305,7 +305,7 @@ def s_ruler(S, T):
         g_.rotation_euler.y = .02 * math.floor(2 * t)
         k = ease(seg(u, .05, .45))
         rc.location, rc.rotation_euler = (lerp(-.06, .30, k), 1.56, lerp(1.55, 1.36, k)), (0, lerp(.8, .05, k), 0)
-        zi(T, t, z, (lerp(.52, .85, k), -.36, lerp(1.45, 1.30, k), -.6, .1), (-.30, -.20, .95, -.2, .6), 1, yaw=.45, pitch=.10, brows=.7, blink=lt - .8)
+        zi(T, t, z, (lerp(.52, .85, k), -.36, lerp(1.45, 1.30, k), -.6, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=.45, pitch=.10, brows=.7, blink=lt - .8)
         bu(T, t, lt, b, 1.35, 1.6, -.55, look=(-.8, .2), wide=.5, brow=-.3, tilt=-.14, arms=(1.2, 1.9), blink=lt - 1.1)
         cam((lerp(-.45, .35, ease(u)), lerp(-1.05, -.45, ease(u)), lerp(1.60, 1.48, u)), (.18, 1.8, 1.24), 22, roll=lerp(.05, -.04, u))
         return {}

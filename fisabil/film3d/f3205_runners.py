@@ -213,7 +213,7 @@ def s_mud(S, T):
         A.put(o, w)
         for i, q in enumerate(r):
             q.set(t * .45 + .5 * i, (*P_[i], -.20 + .05 * math.sin(2 * t + i)), .7, .7, (.1, .1), .15 * math.sin(1.5 * t + i), (lt + .5 * i) % 2.1, 1.05)
-        zi(T, t, z, (.46, -.34, .98, .1, .8), RR, 1, yaw=.7, pitch=.18, brows=.8, blink=lt - 1.2)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), RR, 1, yaw=.7, pitch=.18, brows=.8, blink=lt - 1.2)
         st.location, st.rotation_euler = (-.98, 2.12, -.10 + .05 * math.sin(3 * t)), (.05, -.12, 0)
         dolly(u, (.95, -1.4, 1.35), (.15, -1.55, 1.1), (-.05, 3, .75), (.0, 3, .85), 21, (.05, -.06))
         return {}

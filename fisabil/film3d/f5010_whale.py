@@ -159,7 +159,7 @@ def s_idea(S, T):
             o.scale = (.02 + .03 * p,) * 3
         hd = ease(seg(u, .40, .54))
         z.location = (-.55, 5.0, 0)
-        zi(T, t, z, (lerp(.34, .62, hd), lerp(-.20, .62, hd), lerp(1.0, 1.42, hd), .1, .3), (-.32, -.24, 1.0, -.1, .3), 1, yaw=lerp(.5, 1.15, hd) - .6 * seg(u, .80, .88), pitch=-.05, lean=.03, brows=1.0, blink=lt - 1.4)
+        zi(T, t, z, (lerp(.34, .62, hd), lerp(-.20, .62, hd), lerp(1.0, 1.42, hd), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.5, 1.15, hd) - .6 * seg(u, .80, .88), pitch=-.05, lean=.03, brows=1.0, blink=lt - 1.4)
         dolly(u, (-.65, .75, 1.45), (.45, 1.15, 1.35), (.05, 5.9, 1.35), (.15, 5.9, 1.35), lerp(24, 28, u), (.05, -.04))
         return {}
     return anim
@@ -268,7 +268,7 @@ def s_book(S, T):
         WP.rotation_euler = (0, .14 * math.sin(.7 * s + 1), 0)
         CR.rotation_euler = (0, s, 0)
         z.location = (2.15, 5.55, 0)
-        zi(T, t, z, (.34, -.24, 1.0, -.1, .3), (-.53 + .22 * math.sin(s) * .9, -.30, .86 + .22 * math.cos(s), .1, .2), 1, yaw=-.60, pitch=.14, lean=.10, brows=.7, blink=lt - 1.2)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.53 + .22 * math.sin(s) * .9, -.30, .86 + .22 * math.cos(s), .1, .2), 1, yaw=-.60, pitch=.14, lean=.10, brows=.7, blink=lt - 1.2)
         bu(T, t, lt, b, -1.35, 5.2, .55, z=.0, look=(.7, -.1), wide=1.35, brow=1.1, tilt=.08 * math.sin(2 * t), arms=(1.5, 1.3), blink=lt - 1.9)
         for o, x, p in DU:
             e = (.25 * t + p) % 1
@@ -384,7 +384,7 @@ def s_atlas(S, T):
         SN.location = (lerp(-.95, 1.25, u), 5.98, 2.77 + .008 * math.sin(6 * t))
         SN.scale = (1 + .10 * math.sin(6 * t), 1, 1)
         k = .16 * math.sin(4 * t)
-        zi(T, t, z, (.50, -.25 + .5 * k, 1.36 + k, .1, .3), (-.30, -.26, 1.0, -.1, .3), 1, yaw=.60, pitch=-.02, lean=.03, brows=.7, blink=lt - 1.3)
+        zi(T, t, z, (.50, -.25 + .5 * k, 1.36 + k, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.60, pitch=-.02, lean=.03, brows=.7, blink=lt - 1.3)
         dolly(u, (-.95, .55, 1.15), (.65, .85, 1.65), (-.20, 5.8, 1.45), (.05, 5.8, 1.50), lerp(23, 25, u), (-.05, .05))
         return {}
     return anim
@@ -477,7 +477,7 @@ def s_ruler(S, T):
             E.scale = (max(.001, ease(q)),) * 2 + (max(.001, ease(q) * (1 + .5 * math.sin(PI * q))),)
         x = -2.05 + .255 * min(25, n)
         z.location = (lerp(-2.4, 1.9, ease(seg(u, .10, .84))), 6.55, 0)
-        zi(T, t, z, (max(.1, min(.62, x - z.location.x + .1)), -.44, 1.05 + .06 * abs(math.sin(9 * t)), .1, .2), (-.36, -.36, 1.02, -.1, .3), 1, yaw=.45, pitch=.20, lean=.08, brows=.7, blink=lt - 1.3)
+        zi(T, t, z, (max(.1, min(.62, x - z.location.x + .1)), -.44, 1.05 + .06 * abs(math.sin(9 * t)), .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.45, pitch=.20, lean=.08, brows=.7, blink=lt - 1.3)
         bu(T, t, lt, b, lerp(-.3, 2.6, ease(seg(u, .2, .9))), 4.55, .2, z=.02, look=(.7, -.3), wide=1.25, brow=1.0, tilt=-.10 + .05 * math.sin(4 * t), arms=(1.4, 1.5), blink=lt - 2.)
         c = ease(seg(u, .08, .92))
         cam((lerp(-2.0, 1.55, c), 1.35, lerp(1.65, 1.95, u)), (lerp(-1.75, 2.0, c), 5.7, lerp(.98, 1.0, u)), lerp(28, 24, u), roll=lerp(-.04, .05, u))

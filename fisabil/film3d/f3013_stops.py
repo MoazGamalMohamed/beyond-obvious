@@ -199,7 +199,7 @@ def s_model(S, T):
         for i, m in enumerate(M_):
             OK.ES(m, 1.5 * seg(u, .22 + .14 * i, .27 + .14 * i))
         OK.ES(lm, 1.6 if u < .72 else 1.1 + .7 * (math.sin(16 * t) > 0))
-        zi(T, t, z, (.56, -.30, lerp(1.25, 1.40, ease(seg(u, .1, .3))), -.7, .3), (-.30, -.20, .95, -.2, .6), 1, yaw=lerp(.5, .1, seg(u, .74, .84)), brows=.6, blink=lt - 1.2)
+        zi(T, t, z, (.56, -.30, lerp(1.25, 1.40, ease(seg(u, .1, .3))), -.7, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.5, .1, seg(u, .74, .84)), brows=.6, blink=lt - 1.2)
         cam((lerp(-.75, .35, ease(u)), lerp(-1.0, -.75, u), lerp(1.25, 1.45, u)), (.10, 2.4, 1.40), 20, roll=lerp(.04, -.04, u))
         return {}
     return anim
@@ -351,7 +351,7 @@ def s_push(S, T):
         a = .05 * k + .5 * max(0, u - .75) ** 2 * 8
         g_.rotation_euler.y = a
         st(1.1 + a)
-        zi(T, t, z, (lerp(.45, .52, k), lerp(-.52, -.50, k), lerp(1.15, 1.22, k), -.4, .1), (-.30, -.20, .95, -.2, .6), 1, yaw=.45, pitch=.04, brows=.8, blink=lt - .4)
+        zi(T, t, z, (lerp(.45, .52, k), lerp(-.52, -.50, k), lerp(1.15, 1.22, k), -.4, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=.45, pitch=.04, brows=.8, blink=lt - .4)
         bu(T, t, lt, b, -.78, 2.05, .5, look=(.9, .1), wide=.9, brow=-.6, tilt=.04 * math.sin(20 * t), arms=(1.75, 1.75), blink=9)
         cam((lerp(-.55, .10, ease(u)), lerp(-.95, -.70, u), lerp(1.45, 1.32, u)), (.08, 1.8, 1.18), 21, roll=lerp(-.04, .03, u))
         return {}

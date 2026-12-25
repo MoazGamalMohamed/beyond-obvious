@@ -166,7 +166,7 @@ def s_beads(S, T):
             c.put(t, (.75 + .55 * i, 5.72, 2.23 + .05 * i), -.2, .95, (-.3, -.4), .2, .95 * (abs((n % 1) - .1) < .14) * ((int(n) + i) % 3 == 0), .3, 0, 0, -.2, .85)
         w = ease(seg(n % 1, .0, .4))
         ls = u > .84
-        zi(T, t, z, (lerp(.42, .62, w) if not ls else .32, -.30, .99 if not ls else 1.15, .1, .1), (-.28, -.24, 1.02, -.1, .4), 1, yaw=.65, pitch=.06 - .25 * (n % 1 < .3), brows=.7 + .5 * ls, blink=lt - 2.1)
+        zi(T, t, z, (lerp(.42, .62, w) if not ls else .32, -.30, .99 if not ls else 1.15, .1, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=.65, pitch=.06 - .25 * (n % 1 < .3), brows=.7 + .5 * ls, blink=lt - 2.1)
         dolly(u, (-.75, .25, 1.35), (.65, .35, 1.45), (-.10, 4.8, 1.12), (.25, 4.8, 1.18), lerp(25, 28, u), (-.04, .04))
         return {}
     return anim
@@ -295,7 +295,7 @@ def s_show(S, T):
             bx = -.55 + .78 * ((n - 1) if n < 4 else 1)
             o.put((bx + .34, 4.55 + .02 * i, 1.42 + .27 * i), on * .85)
         pt = .5 + .5 * math.sin(2 * PI * g) if g >= 0 else 0
-        zi(T, t, z, (.42, -.12, 1.25 + .14 * pt, .1, .4), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.55, pitch=-.06, brows=.7 + .3 * pt, blink=lt - 2.4)
+        zi(T, t, z, (.42, -.12, 1.25 + .14 * pt, .1, .4), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, pitch=-.06, brows=.7 + .3 * pt, blink=lt - 2.4)
         dolly(u, (-.55, -.25, 1.45), (.45, .35, 1.55), (-.10, 5, 1.38), (.15, 5, 1.42), lerp(23, 26, u), (.04, -.04))
         return {}
     return anim
@@ -413,7 +413,7 @@ def s_steps(S, T):
         tip = Vector((1.95, lerp(5.6, 4.95, r_), lerp(1.7, .12, r_)))
         d = (tip - hd).normalized()
         UM.location, UM.rotation_euler = hd + d * .55, d.to_track_quat("-Z", "Y").to_euler()
-        zi(T, t, z, (.26, -.22, 1.0, .1, .3), (hd.x - 2.15, hd.y - 6.35, hd.z - .04, -.1, .1), 1, yaw=-.55, pitch=.12, brows=.6 + .4 * r_, blink=lt - 1.9)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (hd.x - 2.15, hd.y - 6.35, hd.z - .04, -.1, .1), 1, yaw=-.55, pitch=.12, brows=.6 + .4 * r_, blink=lt - 1.9)
         dolly(u, (-.65, .35, 1.25), (.55, .15, 1.45), (-.35, 5.1, .62), (.65, 5.1, .75), lerp(26, 24, u), (.04, -.04))
         return {}
     return anim

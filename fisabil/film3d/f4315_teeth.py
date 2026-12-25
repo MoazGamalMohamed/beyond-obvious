@@ -265,7 +265,7 @@ def s_hall(S, T):
             w = (9.4 - y) / 10.4
             o.location = (2.4 * x * w + .06 * math.sin(t + 9 * p), y, 3.5 - (.7 + 1.1 * p) * w + .05 * math.sin(1.2 * t + 7 * p))
         z.location = (-.98, 2.35, 0)
-        zi(T, t, z, (.44, -.56, 1.36 + .02 * math.sin(3 * t), .2, .3), (-.26, -.30, 1.08, -.1, .1), 1, yaw=.12, lean=.06, brows=.9, blink=lt - .8)
+        zi(T, t, z, (.44, -.56, 1.36 + .02 * math.sin(3 * t), .2, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.12, lean=.06, brows=.9, blink=lt - .8)
         dolly(u, (.55, -.75, 1.35), (-.35, -.45, 1.55), (.05, 3.2, 1.22), (.10, 3.2, 1.30), 25, (.05, -.05))
         return {}
     return anim
@@ -362,7 +362,7 @@ def s_written(S, T):
         PN.location = FU[k - 1]
         PN.rotation_euler = (.35, .55 + .1 * math.sin(30 * t) * (g < 1), 0)
         z.location = (2.08, 2.85, 0)
-        zi(T, t, z, (.30, -.28, 1.08, .1, .1), (-.42, -.46, 1.20 + .02 * math.sin(5 * t), -.2, .3), 1, yaw=-.35, brows=.7, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.42, -.46, 1.20 + .02 * math.sin(5 * t), -.2, .3), 1, yaw=-.35, brows=.7, blink=lt - .8)
         dolly(u, (-2.3, -.30, 1.05), (1.15, -.55, 1.45), (-1.9, 3.5, .78), (.95, 3.4, 1.08), 27, (-.06, .05))
         return {}
     return anim
@@ -439,7 +439,7 @@ def s_heavy(S, T):
         bu(T, t, lt, b, .42, 2.55, lerp(.7, -.55, seg(u, .28, .38)), look=(-.5, lerp(.4, -.7, sk)), wide=lerp(.9, 1.4, sk), brow=lerp(.7, 1.2, sk), tilt=.04 * math.sin(4 * t) + .05 * sk * math.sin(26 * t), nod=.55 * sk, arms=(lerp(1.6, .55, sk), lerp(1.6, .55, sk)), blink=lt - 1.)
         z.location = (-.95, 2.75, 0)
         rt = seg(u, .58, .66)
-        zi(T, t, z, (lerp(.22, .44, gv) * (1 - rt) + .34 * rt, lerp(.10, -.36, gv) * (1 - rt) - .26 * rt, lerp(1.0, 1.18, gv), .3, .3), (-.26, -.24, 1.08, -.1, .2), 1, yaw=.35, brows=.9, tilt=.05 * rt, blink=lt - .8)
+        zi(T, t, z, (lerp(.22, .44, gv) * (1 - rt) + .34 * rt, lerp(.10, -.36, gv) * (1 - rt) - .26 * rt, lerp(1.0, 1.18, gv), .3, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.35, brows=.9, tilt=.05 * rt, blink=lt - .8)
         k = ease(seg(u, .54, .60))
         q = hd if k < .01 else hd.lerp(Vector((.38, 2.14, 1.02)), k)
         q = Vector(q)
@@ -517,7 +517,7 @@ def s_scream(S, T):
         h2 = float(h(np.array(-.25), np.array(3.9)))
         BT.location, BT.rotation_euler = (-.30, 3.0, -.02 + hb_), (.8 * (h2 - hb_), .05 * math.sin(1.5 * t), .10)
         z.location = (-.85, 3.05, .06 + hb_)
-        zi(T, t, z, (.42, -.34, 1.20, .3, .3), (-.28, -.28, 1.08, -.2, .2), 1, yaw=.10, brows=.8, tilt=.03 * math.sin(1.5 * t), blink=lt - .8)
+        zi(T, t, z, (.42, -.34, 1.20, .3, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.10, brows=.8, tilt=.03 * math.sin(1.5 * t), blink=lt - .8)
         bu(T, t, lt, b, .25, 3.05, lerp(PI - .5, .25, ease(seg(u, .36, .48))), z=.08 + hb_, look=(.2, .2), wide=lerp(.8, 1.45, sc), brow=lerp(.4, 1.2, sc), tilt=.05 * math.sin(30 * t) * sc, arms=(lerp(1., 2.75, ease(seg(u, .36, .46))),) * 2, blink=lt - 1.)
         ho_ = .02 * math.sin(44 * t) * sc * (1 - seg(u, .5, .8))
         dolly(u, (-.95, -1.10 , 1.25 + ho_), (.25, -1.35, 1.55 + ho_), (.10, 4., 1.35), (.35, 4., 1.55), 25, (-.05, .05))

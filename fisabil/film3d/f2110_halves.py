@@ -175,7 +175,7 @@ def s_wait(S, T):
         c = Vector((-.22, .38, .94)).lerp(Vector((-.50, .62, 1.25)), 1 - k)
         p = i @ (c + Vector((0, .02, .10)))
         rel = ease(seg(u, .36, .50))
-        zi(T, t, z, (lerp(p.x, .32, rel), lerp(p.y, -.34, rel), lerp(p.z, 1.14, rel), -.4 * rel, .5), (-.26, -.24, 1.03, .1, .3), 1, yaw=.15 * (1 - rel), pitch=.22, brows=.5, blink=lt - 1.2)
+        zi(T, t, z, (lerp(p.x, .32, rel), lerp(p.y, -.34, rel), lerp(p.z, 1.14, rel), -.4 * rel, .5), (-.30, -.19, .98, 1.05, .35), 1, yaw=.15 * (1 - rel), pitch=.22, brows=.5, blink=lt - 1.2)
         EG.location = c - Vector((0, 0, .14 * (1)))
         HD.rotation_euler.z = -lt * 1.2 * (u > .3)
         g = math.sin(lt * 3)
@@ -381,7 +381,7 @@ def s_spray(S, T):
         k = ease(seg(u, .05, .30))
         c = Vector((-.30, .44, 1.20)).lerp(Vector((-.44, .62, 1.02)), 1 - k)
         p = i @ (c + Vector((0, .03, -.02)))
-        zi(T, t, z, (p.x, p.y, p.z - .02 * ps, .0, 1.0), (-.26, -.24, 1.03, .1, .3), 1, yaw=.22, pitch=.22, brows=.5, blink=lt - 1.4)
+        zi(T, t, z, (p.x, p.y, p.z - .02 * ps, .0, 1.0), (-.30, -.19, .98, 1.05, .35), 1, yaw=.22, pitch=.22, brows=.5, blink=lt - 1.4)
         BT.location, BT.rotation_euler = c, (0, .35 + .06 * ps, 0)
         d = 1 - .45 * ease(seg(u, t1 + .05, t1 + .18)) - .55 * ease(seg(u, t2 + .06, .92))
         w_ = ease(seg(u, .82, .97))
@@ -466,7 +466,7 @@ def s_month(S, T):
                 q[1].scale = (.042,) * 3
         s = math.sin(lt * 2)
         z.location, z.rotation_euler = (-1.35, 1.75, 0), (0, 0, .30)
-        zi(T, t, z, (.42, -.30, 1.36 + .03 * s, -.9, .1), (-.26, -.24, 1.03, .1, .3), 1, yaw=.30, pitch=-.12, brows=.7, blink=lt - 2.6)
+        zi(T, t, z, (.42, -.30, 1.36 + .03 * s, -.9, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=.30, pitch=-.12, brows=.7, blink=lt - 2.6)
         cam((lerp(-1.5, .5, ease(u)), lerp(-1.0, -.65, u), lerp(1.1, 1.9, u)), (lerp(-.7, .0, ease(u)), 2.3, lerp(1.45, 2.15, ease(u))), 22, roll=lerp(-.07, .05, u))
         return {}
     return anim

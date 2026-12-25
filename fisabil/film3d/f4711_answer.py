@@ -119,7 +119,7 @@ def s_writes(S, T):
             o.rotation_euler = (0, .3 * math.sin(13 * t + i) * (1 - g), 0)
         r = seg(u, .0, .60)
         z.location = (lerp(-1.75, -.82, ease(r)), lerp(3.2, 3.55, r), .03 * abs(math.sin(10 * t)) * (r < 1))
-        zi(T, t, z, (lerp(.44, .36, g), lerp(-.10, -.22, g), lerp(1.10, 1.0, g), .1, .2), (-.28, -.24, 1.0, -.1, .3), 1, yaw=lerp(.75, .4, g), pitch=-.16 * g, brows=lerp(.6, 1.1, g), blink=lt - 2.1)
+        zi(T, t, z, (lerp(.44, .36, g), lerp(-.10, -.22, g), lerp(1.10, 1.0, g), .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.75, .4, g), pitch=-.16 * g, brows=lerp(.6, 1.1, g), blink=lt - 2.1)
         CN.location, CN.rotation_euler = Vector(z.location) + Vector((lerp(.50, .42, g), lerp(-.14, -.26, g), lerp(1.02, .84, g))), (0, lerp(.45 + .1 * math.sin(6 * t), 0, g), .1)
         dolly(u, (-.65, .35, 1.25), (.10, -.55, 1.85), (.05, 5.2, .92), (.10, 5.4, 1.10), 26, (.05, -.05))
         return {}
@@ -551,7 +551,7 @@ def s_flying(S, T):
         for i, o in enumerate(RO):
             a, c = Vector((-.40, 3.9, .62 + sw)), Vector(BI[21 - i][0].location)
             A.pts(o, [tuple(a.lerp(c, q) - Vector((0, 0, .10 * math.sin(PI * q)))) for q in np.linspace(0, 1, 8)])
-        zi(T, t, z, (.36, -.26, 1.28 + .03 * math.sin(2 * t), .1, .3), (-.30, -.26, 1.02, -.1, .3), 1, yaw=.55, lean=.05, brows=.8, blink=lt - 2.1)
+        zi(T, t, z, (.36, -.26, 1.28 + .03 * math.sin(2 * t), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, lean=.05, brows=.8, blink=lt - 2.1)
         LA.location = Vector(z.location) + Vector((.38, -.30, 1.02))
         ll.location = Vector(LA.location) + Vector((0, -.1, .1))
         for o, y, zz, p in DS:

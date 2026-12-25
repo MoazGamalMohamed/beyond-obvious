@@ -140,7 +140,7 @@ def s_yet(S, T):
             E.location, E.scale = (p.x + .2 * math.sin(3 * i), p.y, p.z - .2 - .4 * f) if fly > 0 else (0, 0, -9), (1 - f,) * 3
         ln = max(seg(u, .26, .32) * (1 - seg(u, .38, .42)), seg(u, .42, .47) * (1 - seg(u, .54, .58)))
         z.location = (lerp(-.45, -.10, seg(u, .22, .32)), 3.80, 0)
-        zi(T, t, z, (lerp(.30, .55, ln), lerp(-.28, -.02, ln), lerp(1.02 + .3 * fly, .95, ln), .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.60, pitch=.08 * (1 - fly) - .08 * fly, brows=.9, lean=.08 * ln, blink=lt - 1.6)
+        zi(T, t, z, (lerp(.30, .55, ln), lerp(-.28, -.02, ln), lerp(1.02 + .3 * fly, .95, ln), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.60, pitch=.08 * (1 - fly) - .08 * fly, brows=.9, lean=.08 * ln, blink=lt - 1.6)
         dolly(u, (-.45, .05, 1.05), (.25, -.25, 1.35), (.05, 4.4, .82), (.22, 4.4, 1.10), 27, (.05, -.05))
         return {}
     return anim
@@ -217,7 +217,7 @@ def s_listen(S, T):
             w = .16 * math.sin(1.5 * t + 2 * a + .3 * p)
             H_.rotation_euler, H_.scale = (.18 + w, .5 * w, 0), (max(.02, k),) * 3
         g = seg(u, .20, .30)
-        zi(T, t, z, (lerp(.32, .26, g), lerp(-.28, -.10, g), lerp(1.0, 1.52, g), .1, .4), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.30, tilt=-.10 * g, pitch=-.05 * g, brows=.7, blink=.05 if u > .34 else lt - .8)
+        zi(T, t, z, (lerp(.32, .26, g), lerp(-.28, -.10, g), lerp(1.0, 1.52, g), .1, .4), (-.30, -.19, .98, 1.05, .35), 1, yaw=.30, tilt=-.10 * g, pitch=-.05 * g, brows=.7, blink=.05 if u > .34 else lt - .8)
         LF.location, LF.rotation_euler = Vector(z.location) + Vector((.27, -.02, 1.60 - .2 * (1 - g))), (0, .3, 0)
         LF.scale = (max(.01, g),) * 3
         for i, o in enumerate(WV):
@@ -307,7 +307,7 @@ def s_write(S, T):
             PN[i].location, PN[i].rotation_euler, PN[i].scale = (p[0] + .36, p[1] - .22, (p[2] + h - .3) if k > 0 else -9), (PI * 0 + .1, lerp(.25, .0, up) + .06 * math.sin(7 * t + i), 0), (.75,) * 3
         g = ease(seg(u, .56, .64))
         w = .03 * math.sin(7 * t)
-        zi(T, t, z, (lerp(.34, .42, g), lerp(-.26, -.14, g), lerp(1.12, 1.52, g) + w, .1, .3), (-.26, -.28, 1.0, -.1, .3), 1, yaw=.55, pitch=-.06 * g, brows=lerp(.7, 1.1, g), blink=lt - 1.9)
+        zi(T, t, z, (lerp(.34, .42, g), lerp(-.26, -.14, g), lerp(1.12, 1.52, g) + w, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, pitch=-.06 * g, brows=lerp(.7, 1.1, g), blink=lt - 1.9)
         PN[5].scale = (1.9,) * 3
         PN[5].location, PN[5].rotation_euler = Vector(z.location) + Vector((lerp(.30, .44, g), lerp(-.30, -.18, g), lerp(.62, .92, g) + w)), (.1, lerp(-.55, .05, g), 0)
         dolly(u, (-.55, .05, .85), (.35, -.55, 1.35), (-.05, 5.0, 1.05), (.12, 5.0, 1.18), 26, (.05, -.05))
@@ -473,7 +473,7 @@ def s_next(S, T):
             o.location = (.3 + 2.6 * math.cos(a) * ((i % 9) / 9 + .1), 5.4 + 1.3 * math.sin(a), .06 + .9 * f)
             o.scale = (.016 * math.sin(PI * f) + .001,) * 3
         e = seg(u, .05, .15)
-        zi(T, t, z, (lerp(.32, .50, e), lerp(-.26, .0, e), lerp(1.0, 1.36, e), .1, .4), (-.30, -.24, 1.0, -.1, .4), 1, yaw=.55, brows=1.1, blink=lt - 2.6)
+        zi(T, t, z, (lerp(.32, .50, e), lerp(-.26, .0, e), lerp(1.0, 1.36, e), .1, .4), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, brows=1.1, blink=lt - 2.6)
         dolly(u, (-.25, -.95, 1.35), (.20, -.45, 1.55), (.15, 4.6, 1.02), (.15, 4.6, 1.10), 25, (-.05, .05))
         return {}
     return anim

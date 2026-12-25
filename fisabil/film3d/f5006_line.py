@@ -89,7 +89,7 @@ def s_velocity(S, T):
         hb_ = float(Se.h(bx, 5.4, t))
         B_.put(t, (bx, 5.4, hb_ + .02), -.12, 1, 0, .07)
         z.location = (bx + .35, 5.35, hb_ + .13)
-        zi(T, t, z, (.44, -.30, 1.40, .1, .3), (-.30, -.28, 1.0, -.1, .3), 1, yaw=.65, pitch=-.12, lean=-.05, brows=.9, blink=lt - 1.1)
+        zi(T, t, z, (.44, -.30, 1.40, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.65, pitch=-.12, lean=-.05, brows=.9, blink=lt - 1.1)
         bu(T, t, lt, b, bx - .55, 5.3, .5, z=hb_ + .15 + .08 * abs(math.sin(5 * t)), look=(.8, .5), wide=1.3, brow=1.1, tilt=.12 * math.sin(3 * t), arms=(2.3 + .2 * math.sin(6 * t), 1.6), blink=lt - 2.)
         p0, p1 = Vector((bx + 1.25, 5.3, hb_ + .55)), Vector((x - 2.2, 6.6, h + .85))
         A.pts(TH, [tuple(p0.lerp(p1, k / 23) + Vector((0, 0, -.12 * math.sin(PI * k / 23) + .03 * math.sin(k + 7 * t)))) for k in range(24)])
@@ -500,7 +500,7 @@ def s_growline(S, T):
             fl.scale = (.020 * (1 + .5 * bl), .020 * (1 + .5 * bl), .042 * (1 + .6 * bl + .15 * math.sin(11 * t + 2 * i)))
         L_.data.energy = 90 * seg(u, .42, .72) * (1 + .5 * bl) + 1
         z.location = (-1.95, 5.6, 0)
-        zi(T, t, z, (.42 - .2 * bl, -.34, 1.16 + .14 * bl, .1, .3), (-.30, -.28, 1.05, -.1, .3), 1, yaw=.70, pitch=.12, lean=.05 + .16 * bl, brows=.9, blink=lt - 1.6)
+        zi(T, t, z, (.42 - .2 * bl, -.34, 1.16 + .14 * bl, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.70, pitch=.12, lean=.05 + .16 * bl, brows=.9, blink=lt - 1.6)
         dolly(u, (.75, .9, 3.1), (-.55, .55, 1.75), (.15, 6.3, .25), (-.10, 6.3, .75), lerp(23, 24, u), (-.05, .05))
         return {}
     return anim

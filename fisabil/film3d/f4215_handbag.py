@@ -102,7 +102,7 @@ def s_inside(S, T):
         q1, q2, q3 = ease(seg(u, .06, .22)), ease(seg(u, .18, .34)), ease(seg(u, .30, .46))
         v.put(t, (.05, 4.65, lerp(-1.2, .28, q1)), 0, look=(0, -.8), wide=.7, blink=lt - .9, brow=.9, nod=.45, head=(0, -.10, -.05), wing=.05, tilt=.08 * math.sin(1.5 * t))
         z.location = (-1.32, 4.25, lerp(-1.2, .18, q2))
-        zi(T, t, z, (.36, -.40, .98, .2, .2), (-.24, -.30, 1.0, -.1, .1), 1, yaw=.45, pitch=.38, lean=.14, brows=.8, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.24, -.30, 1.0, -.1, .1), 1, yaw=.45, pitch=.38, lean=.14, brows=.8, blink=lt - .8)
         bu(T, t, lt, b, 1.30, 4.15, -.45, z=lerp(-1.2, .30, q3), look=(-.6, -.7), wide=1.2, brow=1.2, nod=.22, tilt=.06, arms=(1.4, 1.6), blink=lt - 1.2)
         dolly(u, (.25, .75, 1.85), (-.10, .85, 2.0), (.0, 3.4, 1.05), (.0, 3.4, 1.02), 23, (.05, -.05))
         return {}

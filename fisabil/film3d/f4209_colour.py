@@ -264,7 +264,7 @@ def s_shell(S, T):
         A.put(LQ, np.stack([rr * np.cos(ag), rr * np.sin(ag), zz + .004], -1).reshape(-1, 3))
         z.location = (-.02, 3.15, .10)
         hz = PP.location.z + .92
-        zi(T, t, z, (.50, -.22, hz - .10, .4, .5), (-.26, -.24, 1.0, -.1, .1), 1, yaw=.42, pitch=.25 * (1 - ri), brows=.7, lean=.05, blink=lt - .8)
+        zi(T, t, z, (.50, -.22, hz - .10, .4, .5), (-.30, -.19, .98, 1.05, .35), 1, yaw=.42, pitch=.25 * (1 - ri), brows=.7, lean=.05, blink=lt - .8)
         f = (t * .12 + qq[:, 0]) % 1
         PF.set(np.stack([-4 + 8 * qq[:, 1], 2.5 + 8 * qq[:, 2], -.1 + 2.6 * f], 1), .012 * np.sin(PI * f))
         dolly(u, (-.95, -1.55, 1.75), (.55, -.95, 1.35), (.15, 3.6, .72), (.25, 3.5, .95), 23, (-.06, .05))

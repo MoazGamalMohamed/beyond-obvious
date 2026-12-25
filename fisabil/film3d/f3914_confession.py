@@ -147,7 +147,7 @@ def s_sink(S, T):
 
     def anim(t, lt, u):
         k = ease(seg(u, .30, .42))
-        zi(T, t, z, (.44, -.34, lerp(1.32, 1.22, k), .8, .3), (-.32, -.22, 1.0, .1, .5), ease(seg(lt, .05, .35)), yaw=.40, pitch=.18, brows=.8 - .5 * k, blink=lt - 1.9)
+        zi(T, t, z, (.44, -.34, lerp(1.32, 1.22, k), .8, .3), (-.30, -.19, .98, 1.05, .35), ease(seg(lt, .05, .35)), yaw=.40, pitch=.18, brows=.8 - .5 * k, blink=lt - 1.9)
         a = Vector((-.02, 2.60, 1.42))
         p.E.location = tuple(a.lerp(Vector((.55, 2.85, .635)), k) + Vector((0, 0, .22 * math.sin(PI * k))))
         p.E.rotation_euler = (lerp(.9, 0, k), 0, lt * .8)

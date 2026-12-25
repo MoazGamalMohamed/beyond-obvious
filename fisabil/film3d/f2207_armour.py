@@ -190,7 +190,7 @@ def s_grow(S, T):
         g = math.sin(lt * 2)
         x = lerp(1.35, -.75, ease(u))
         z.location, z.rotation_euler = (x, .45, 0), (0, 0, PI - .35)
-        zi(T, t, z, (.26, -.26, 1.05, -.2, .3), (-.20, -.52, 1.24 + .03 * g, .2, .6), 1, yaw=-.7, pitch=.16, brows=.8, blink=lt - 2.4)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.20, -.52, 1.24 + .03 * g, .2, .6), 1, yaw=-.7, pitch=.16, brows=.8, blink=lt - 2.4)
         cam((lerp(2.7, -1.9, ease(u)), lerp(-1.6, -1.3, u), lerp(2.0, 1.75, u)), (lerp(1.0, -.6, ease(u)), 1.7, lerp(.98, 1.02, u)), 23, roll=lerp(.08, -.06, u))
         return {}
     return anim

@@ -365,7 +365,7 @@ def s_heap(S, T):
             o.scale = (.085, .068, .062) if k > 0 else (.0001,) * 3
         l.data.energy = 6 + 60 * u
         U.ES(m, .4 + .7 * u)
-        zi(T, t, z, (.32, -.30, 1.08, -.6, .3), (-.28, -.16, .95, -.2, .5), 1, yaw=.40, pitch=lerp(.15, -.08, u), brows=.6, blink=lt - 1.2)
+        zi(T, t, z, (.32, -.30, 1.08, -.6, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.40, pitch=lerp(.15, -.08, u), brows=.6, blink=lt - 1.2)
         cam((lerp(.65, -.15, ease(u)), lerp(-1.05, -1.25, u), lerp(.65, 1.25, u)), (lerp(.1, -.05, u), 2.2, lerp(.60, .92, u)), 20, roll=lerp(.05, -.04, u))
         return {}
     return anim

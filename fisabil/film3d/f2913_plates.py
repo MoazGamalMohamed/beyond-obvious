@@ -234,7 +234,7 @@ def s_stayed(S, T):
         D_.set(X0 + .022 * np.column_stack([np.sin(1.4 * t + F_[:, 0]), 0 * F_[:, 0], np.cos(1.2 * t + F_[:, 1])]), .015 * (.6 + .5 * np.sin(F_[:, 2])))
         k = ease(seg(u, .30, .55))
         rl.location, rl.rotation_euler = (lerp(-.30, .06, k), lerp(1.35, 1.95, k), lerp(1.05, 1.22, k)), (0, lerp(.6, .05, k), 0)
-        zi(T, t, z, (lerp(.42, .62, k), lerp(-.42, -.22, k), lerp(1.04, 1.18, k), -.5, .4), (-.28, -.18, .95, -.2, .5), 1, yaw=.5, pitch=.10, brows=.6, blink=lt - 1.3)
+        zi(T, t, z, (lerp(.42, .62, k), lerp(-.42, -.22, k), lerp(1.04, 1.18, k), -.5, .4), (-.30, -.19, .98, 1.05, .35), 1, yaw=.5, pitch=.10, brows=.6, blink=lt - 1.3)
         cam((lerp(-.60, .30, ease(u)), lerp(-.90, -.35, ease(u)), lerp(1.40, 1.25, u)), (lerp(-.15, .12, u), 2.0, 1.18), 21, roll=lerp(-.05, .05, u))
         return {}
     return anim

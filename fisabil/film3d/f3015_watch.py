@@ -137,7 +137,7 @@ def s_watch(S, T):
         w(t)
         a = (q[:, 0] + 1.2 * t) % 1
         D.set(np.column_stack([.12 + .08 * (q[:, 1] - .5), 1.16 + .04 * (q[:, 2] - .5), zz - .15 - (zz - 1.05) * a ** 2]), .009 * (.3 + q[:, 3]) * (zz > 1.1) * (1 - .8 * u))
-        zi(T, t, z, (.56, -.62, zz + .26, .2, .1), (-.30, -.20, .95, -.2, .6), 1, yaw=lerp(.40, .05, seg(u, .55, .7)), brows=.5, tilt=.05, blink=lt - 1.)
+        zi(T, t, z, (.56, -.62, zz + .26, .2, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.40, .05, seg(u, .55, .7)), brows=.5, tilt=.05, blink=lt - 1.)
         cam((lerp(-.35, .25, ease(u)), lerp(-.60, -.35, u), lerp(1.55, 1.42, u)), (.0, 1.5, lerp(1.10, 1.26, u)), 23, roll=lerp(.04, -.04, u))
         return {}
     return anim
@@ -191,7 +191,7 @@ def s_buy(S, T):
         s = .008 * math.sin(40 * t)
         m.location.x = .62 + s
         k = ease(seg(u, .10, .30)) * (1 - ease(seg(u, .55, .72)))
-        zi(T, t, z, (lerp(.36, .10, k), lerp(-.30, -.24, k), lerp(1.05, 1.60, k), -1., .1), (-.30, -.20, .95, -.2, .6), 1, yaw=.12, pitch=.10 * k, tilt=.06, brows=-.3 + .9 * (1 - k), blink=lt - 1.)
+        zi(T, t, z, (lerp(.36, .10, k), lerp(-.30, -.24, k), lerp(1.05, 1.60, k), -1., .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=.12, pitch=.10 * k, tilt=.06, brows=-.3 + .9 * (1 - k), blink=lt - 1.)
         cam((lerp(-.45, .25, ease(u)), lerp(-.95, -.70, u), lerp(1.45, 1.32, u)), (.12, 1.8, 1.08), 21, roll=lerp(.04, -.04, u))
         return {}
     return anim

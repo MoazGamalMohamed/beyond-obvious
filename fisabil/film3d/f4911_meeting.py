@@ -87,7 +87,7 @@ def s_still(S, T):
         ar = ease(seg(u, .26, .36))
         x = lerp(-3.4, -1.75, s)
         bu(T, t, lt, b, x, 4.15, -.5 * (1 - ar) - .1 * ar, z=.10 * ar, look=(.5, .2), wide=1.0 + .6 * ar, brow=lerp(.2, 1.3, ar), tilt=-.10 * ar, arms=(lerp(1.6, 2.1, ar), lerp(1.6, 2.1, ar)), blink=lt - 9)
-        zi(T, t, z, (.26, -.18, 1.02, .1, .3), (lerp(-.28, -.52, ar), lerp(-.24, -.22, ar), lerp(1.0, 1.10, ar), -.2, .5), 1, yaw=lerp(.5, .15, ar), brows=.9, blink=lt - 2.0)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(-.28, -.52, ar), lerp(-.24, -.22, ar), lerp(1.0, 1.10, ar), -.2, .5), 1, yaw=lerp(.5, .15, ar), brows=.9, blink=lt - 2.0)
         for i, (c, p) in enumerate(zip(F_.C, PL)):
             yw, lk = aim(p, 0, (.8, 5.6, .0))
             c.put(t * .3, p, 0, .92, lk, .3, 0, 0, .15, 0, yw, .7)

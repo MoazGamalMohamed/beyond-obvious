@@ -206,7 +206,7 @@ def s_lens(S, T):
         g = .40 * ease(seg(u, .14, .34))
         J.E.scale = (max(1e-3, g),) * 3
         J.E.location = (.42 + .02 * math.sin(lt * 1.1), -.60, 1.38 - .012 * math.cos(t * 3.4))
-        zi(T, t, z, (.44, -.42, 1.02, -.6, .5), (-.34, -.2, 1.0, .1, .4), k, brows=.6, yaw=.25, pitch=.10, blink=lt - .8)
+        zi(T, t, z, (.44, -.42, 1.02, -.6, .5), (-.30, -.19, .98, 1.05, .35), k, brows=.6, yaw=.25, pitch=.10, blink=lt - .8)
         cam((lerp(.3, .55, u), lerp(-3.2, -2.5, ease(u)), lerp(1.5, 1.42, u)), (lerp(.0, .28, ease(u)), 0, 1.36), 27, roll=lerp(-.03, .05, u))
         return {}
     return anim
@@ -246,7 +246,7 @@ def s_easy(S, T):
         J.E.location = (.62, -.50, 1.08 + .02 * math.sin(t * 3.4))
         e = ease(seg(u, .15, .5))
         k_.location, k_.rotation_euler = (lerp(.62, .34, e), -.66, lerp(.80, .92, e)), (-.1, .10 * math.sin(lt * 2), -.12)
-        zi(T, t, z, (.36, -.42, 1.16, -.9, .5), (-.30, -.24, 1.05, .1, .4), ease(seg(lt, .1, .6)), brows=.5, yaw=.32, pitch=.10, blink=lt - .7)
+        zi(T, t, z, (.36, -.42, 1.16, -.9, .5), (-.30, -.19, .98, 1.05, .35), ease(seg(lt, .1, .6)), brows=.5, yaw=.32, pitch=.10, blink=lt - .7)
         cam((lerp(.9, .4, u), lerp(-2.9, -2.4, u), lerp(1.2, 1.1, u)), (.14, -.1, .98), 26, roll=lerp(.05, -.03, u))
         return {}
     return anim
@@ -290,7 +290,7 @@ def s_how(S, T):
 
     def anim(t, lt, u):
         bb(t)
-        zi(T, t, z, (.20, -.36, 1.40, -1.2, .8), (-.30, -.22, 1.08, .1, .5), ease(seg(lt, .1, .7)), brows=.9, yaw=.35 * math.sin(lt * .9), pitch=-.05, blink=lt - .6)
+        zi(T, t, z, (.20, -.36, 1.40, -1.2, .8), (-.30, -.19, .98, 1.05, .35), ease(seg(lt, .1, .7)), brows=.9, yaw=.35 * math.sin(lt * .9), pitch=-.05, blink=lt - .6)
         for i, (E, F, L) in enumerate(P):
             a = lt * .9 + 2 * PI * i / 5
             E.location = (.95 * math.cos(a), .15 + .8 * math.sin(a), 1.25 + .14 * math.sin(a * 2 + i))

@@ -481,7 +481,7 @@ def s_let(S, T):
         g = math.sin(lt * 5)
         bu(T, t, lt, b, .55, y + .1, PI - .25 + .9 * math.sin(PI * seg(u, .45, .85)), z=h(.55, y), look=(-.4, -.3), wide=.3, brow=.9, tilt=.05 * g, arms=(.9, 1.0), blink=lt - 1.)
         z.location, z.rotation_euler = (-.10, y, h(-.1, y) + .012 * abs(g)), (0, 0, PI - .1 + .02 * g)
-        zi(T, t, z, (-.34, -.20, 1.16, 0, .3), (-.32, -.12, .98, .2, .3), 1, yaw=.10, pitch=.05, brows=.4, blink=9)
+        zi(T, t, z, (-.34, -.20, 1.16, 0, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.10, pitch=.05, brows=.4, blink=9)
         bpy.context.view_layer.update()
         CL.location = z.matrix_world @ Vector((-.36, -.16, .56))
         cam((lerp(-.65, .25, ease(u)), lerp(-1.9, -1.65, u), lerp(.42, .34, u)), (lerp(-.10, .12, u), .4, lerp(.55, .52, u)), 22, roll=lerp(-.05, .04, u))

@@ -233,7 +233,7 @@ def s_you(S, T):
         g = math.sin(lt * 1.6)
         z.location, z.rotation_euler = (.03 * g, lerp(1.1, .25, k), h(0, lerp(1.1, .25, k)) + .010 * abs(math.sin(lt * 5)) * (u < .55)), (0, 0, .04 * g)
         q = ease(seg(u, .55, .75))
-        zi(T, t, z, (lerp(.26, .24, q), lerp(-.20, -.46, q), lerp(.98, 1.20, q), .0, .05), (-.26, -.22, 1.0, .2, .4), 1, yaw=lerp(-.25, .0, k), pitch=lerp(.05, -.02, k), brows=.8, blink=lt - 1.5)
+        zi(T, t, z, (lerp(.26, .24, q), lerp(-.20, -.46, q), lerp(.98, 1.20, q), .0, .05), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(-.25, .0, k), pitch=lerp(.05, -.02, k), brows=.8, blink=lt - 1.5)
         cam((lerp(-.45, .10, ease(u)), lerp(-1.65, -1.50, u), lerp(1.30, 1.42, u)), (0, .3, lerp(1.24, 1.38, u)), 25, roll=lerp(-.04, .03, u))
         return {}
     return anim
@@ -432,7 +432,7 @@ def s_dark(S, T):
             A.pts(o, [(-.62, -.04, (j - .5) * .12), (-.85, -.10, (j - .5) * .3), (-1.05, -.06 + .1 * a, (j - .5) * .5), (-1.25, .02 + .2 * a, (j - .5) * .6)])
         g = math.sin(lt * 1.5)
         z.location, z.rotation_euler = (.02, .42, 0), (0, 0, .10)
-        zi(T, t, z, (.34, -.40, .98, .2, .4), (-.25, -.28, 1.08 + .02 * g, .2, .4), 1, yaw=lerp(.05, -.25, seg(u, .72, .85)), pitch=.02, brows=lerp(.4, 1, u), blink=lt - 1.1)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.25, -.28, 1.08 + .02 * g, .2, .4), 1, yaw=lerp(.05, -.25, seg(u, .72, .85)), pitch=.02, brows=lerp(.4, 1, u), blink=lt - 1.1)
         cam((lerp(.45, -.15, ease(u)), lerp(-1.40, -1.20, u), lerp(1.30, 1.38, u)), (lerp(.02, -.06, u), .3, lerp(1.30, 1.36, u)), 24, roll=lerp(.05, -.04, u))
         return {}
     return anim

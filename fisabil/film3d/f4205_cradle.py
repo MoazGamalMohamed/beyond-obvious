@@ -232,7 +232,7 @@ def s_inside(S, T):
         bu(T, t, lt, b, x, 2.95, .55, z=h, look=(.8, .4), wide=1.1, brow=1., tilt=.10 * math.sin(4 * t), arms=(1.35, 1.85), blink=lt - 1.1)
         SK[0].location, SK[1].location = (x, 2.92, h + .15), (x, 2.92, h + .31)
         z.location = (lerp(1.75, 1.45, u), 3.15, 0)
-        zi(T, t, z, (.30, -.30, .98, .2, .2), (-.12, -.46, 1.62, .1, .9), ease(seg(u, .1, .3)), yaw=-.35, brows=.6, tilt=-.08, lean=-.05, blink=lt - .7)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.12, -.46, 1.62, .1, .9), ease(seg(u, .1, .3)), yaw=-.35, brows=.6, tilt=-.08, lean=-.05, blink=lt - .7)
         dolly(u, (-.65, -.75, 1.55), (.30, -.45, 1.25), (.05, 3.8, 1.30), (.10, 3.8, 1.28), 23, (-.05, .05))
         return {}
     return anim

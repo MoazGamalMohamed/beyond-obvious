@@ -274,7 +274,7 @@ def s_twins(S, T):
     def anim(t, lt, u):
         s1.set(0, t)
         s2.set(lerp(-.6, 0, ease(seg(u, .0, .55))), t)
-        zi(T, t, z, (.55, -.25, 1.45, -.6, .4), (-.30, -.10, .95, -.2, .6), 1, yaw=.15, blink=9)
+        zi(T, t, z, (.55, -.25, 1.45, -.6, .4), (-.30, -.19, .98, 1.05, .35), 1, yaw=.15, blink=9)
         bu(T, t, lt, b, .42, 1.85, PI + .15, z=.29, look=(.4, .6), arms=(1.4, 1.4), tilt=.10 * math.sin(3 * t), blink=9)
         cam((lerp(.45, -.30, ease(u)), lerp(-1.55, -1.85, u), lerp(1.10, 1.35, u)), (0, 3., lerp(1.60, 1.75, u)), 21, roll=lerp(.04, -.03, u))
         return {}

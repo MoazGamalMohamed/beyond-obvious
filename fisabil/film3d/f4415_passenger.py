@@ -179,7 +179,7 @@ def s_where(S, T):
         MG.location, MG.rotation_euler = (-.32 + .06 * w, 2.45, 1.28), (0, .3 + .2 * w, .3)
         PN.scale = (max(.001, ease(k) * (1 + .5 * math.sin(PI * k))),) * 3
         z.location = (1.62, 3.35, .04)
-        zi(T, t, z, (.26, -.24, 1.0, .1, .2), (lerp(-.26, -.62, ease(seg(u, .40, .55))), lerp(-.3, -.42, ease(seg(u, .40, .55))), 1.10, -.1, .5), 1, yaw=-.5, brows=.8, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(-.26, -.62, ease(seg(u, .40, .55))), lerp(-.3, -.42, ease(seg(u, .40, .55))), 1.10, -.1, .5), 1, yaw=-.5, brows=.8, blink=lt - .8)
         dolly(u, (.45, -1.15, 1.45), (-.25, -.95, 1.45), (.18, 3.3, 1.08), (.28, 3.3, 1.12), 26, (.05, -.05))
         return {}
     return anim

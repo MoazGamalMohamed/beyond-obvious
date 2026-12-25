@@ -124,7 +124,7 @@ def s_thick(S, T):
             e_.location = (0, -.002 * i, .15 * i)
             e_.rotation_euler.y = 2.9 * (1 - k)
             e_.scale = (1 if k > 0 else .001,) * 3
-        zi(T, t, z, (.34, -.38, 1.12 + .05 * (math.sin(14 * lt) > .3) * (u > .65), -.6, .3), (-.28, -.16, .95, -.2, .5), 1, yaw=.35, pitch=.08, brows=.5, blink=lt - 1.0)
+        zi(T, t, z, (.34, -.38, 1.12 + .05 * (math.sin(14 * lt) > .3) * (u > .65), -.6, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.35, pitch=.08, brows=.5, blink=lt - 1.0)
         cam((lerp(-.75, .30, ease(u)), lerp(-1.0, -.65, u), lerp(1.05, 1.42, u)), (lerp(-.05, -.12, u), 1.7, 1.12), 20, roll=lerp(-.05, .04, u))
         return {}
     return anim
@@ -252,7 +252,7 @@ def s_poison(S, T):
             sn = max(sn, math.exp(-((a - .90) / .06) ** 2))
         Q.set(X_, D_, K_)
         UP.rotation_euler.x = -.65 * (1 - sn) * (1 - k) - .1 * k
-        zi(T, t, z, (lerp(.34, lerp(.62, .40, c), seg(u, .35, .52)), -.42, lerp(1.0, lerp(1.22, 1.45, k), seg(u, .35, .52)), -.7, .3), (-.30, -.16, .95, -.2, .5), 1, yaw=.30, pitch=.10, brows=lerp(.6, -.3, k), blink=lt - .9)
+        zi(T, t, z, (lerp(.34, lerp(.62, .40, c), seg(u, .35, .52)), -.42, lerp(1.0, lerp(1.22, 1.45, k), seg(u, .35, .52)), -.7, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.30, pitch=.10, brows=lerp(.6, -.3, k), blink=lt - .9)
         cam((lerp(.75, -.05, ease(u)), lerp(-.75, -.45, u), lerp(1.45, 1.38, u)), (lerp(.15, .02, u), 1.7, 1.18), 22, roll=lerp(.05, -.04, u))
         return {}
     return anim
@@ -303,7 +303,7 @@ def s_water(S, T):
         o.hide_render = k <= .01
         L_.rotation_euler.z = -PI * ease(seg(u, .20, .48))
         B_.set(t, (.03, .98, .02), k > .9)
-        zi(T, t, z, (lerp(.60, .34, seg(u, .4, .55)), -.40, lerp(1.24, 1.12, seg(u, .4, .55)), -.7, .3), (-.28, -.16, .95, -.2, .5), 1, yaw=.40, pitch=.03, brows=lerp(.3, 1, seg(u, .5, .65)), blink=lt - 1.0)
+        zi(T, t, z, (lerp(.60, .34, seg(u, .4, .55)), -.40, lerp(1.24, 1.12, seg(u, .4, .55)), -.7, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.40, pitch=.03, brows=lerp(.3, 1, seg(u, .5, .65)), blink=lt - 1.0)
         cam((lerp(-.65, .20, ease(u)), lerp(-.70, -.85, u), lerp(1.45, 1.30, u)), (lerp(-.10, .0, u), 1.6, lerp(1.22, 1.08, u)), 21, roll=lerp(-.05, .05, u))
         return {}
     return anim

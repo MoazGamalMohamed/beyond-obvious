@@ -277,7 +277,7 @@ def s_climb(S, T):
         BK.location = (-1.35, 3.6, zz - .95 + .06 * math.sin(1.5 * t))
         BK.rotation_euler = (0, .04 * math.sin(1.3 * t), .2 * math.sin(.6 * t))
         z.location = (0, 0, .06)
-        zi(T, t, z, (.44, -.18, 1.42 + .04 * math.sin(3 * t), .1, .2), (-.40, -.24, .98, -.1, .1), 1, yaw=.6, pitch=-.05, brows=.8, blink=lt - .8)
+        zi(T, t, z, (.44, -.18, 1.42 + .04 * math.sin(3 * t), .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.6, pitch=-.05, brows=.8, blink=lt - .8)
         for i, (E, TL) in enumerate(KT):
             E.location.x = (-2.2, 2.3)[i] + .25 * math.sin(1.1 * t + 2 * i)
             E.rotation_euler = (0, .25 * math.sin(1.6 * t + i), 0)

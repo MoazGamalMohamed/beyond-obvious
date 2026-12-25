@@ -267,7 +267,7 @@ def s_land(S, T):
             o.location = (x, y, h(x, y) + .012) if ease(seg(u, .34, .64)) > q else (0, 0, -9)
         z.location = (-1.35, 3.45, h(-1.35, 3.45))
         pl = 1 - k
-        zi(T, t, z, (.36, -.20, 1.0, .1, .2), (.14, -.28, .95, .1, .2), 1, yaw=.55 - .3 * u, lean=-.12 * pl, brows=.6, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (.14, -.28, .95, .1, .2), 1, yaw=.55 - .3 * u, lean=-.12 * pl, brows=.6, blink=lt - .8)
         a, e = Vector((-1.08, 3.2, 1.0)), Vector((bx + .35 * math.cos(1.15) + .3, by + 1.15, .42))
         A.pts(RP, [a.lerp(e, q) + Vector((0, 0, -.30 * math.sin(PI * q) * (1 - .8 * pl))) for q in np.linspace(0, 1, 10)])
         dolly(u, (-.65, -1.15, 1.55), (.35, -.95, 1.65), (.0, 4.2, .98), (.10, 4.4, 1.02), 24, (-.05, .05))

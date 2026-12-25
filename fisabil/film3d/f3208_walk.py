@@ -81,7 +81,7 @@ def s_gem(S, T):
     K.light("AREA", (-1.6, -1.2, 2.4), 60, (1, .84, .58), 1., (-.4, 2., 1.2)).visible_glossy = False
 
     def anim(t, lt, u):
-        zi(T, t, z, (.46, -.46, 1.40, .1, .4), (-.36, -.24, 1.0, .1, .6), 1, yaw=.42, pitch=.0, brows=.7, blink=lt - 1.4)
+        zi(T, t, z, (.46, -.46, 1.40, .1, .4), (-.30, -.19, .98, 1.05, .35), 1, yaw=.42, pitch=.0, brows=.7, blink=lt - 1.4)
         c.location, c.rotation_euler = (.03, 1.50, 1.28), (.18, .25, 1.6 * t)
         l.location = (.05, 1.75, 1.6)
         l.data.energy = 12 + 5 * math.sin(3 * t)

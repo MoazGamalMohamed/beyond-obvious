@@ -474,7 +474,7 @@ def s_sun(S, T):
             hot = k * (LD is None)
             d.put(0, (.012 * math.sin(33 * t + i) * hot * (u > .6), 0, -.14), 0, tun=1., s=.42, rot=(0, 0, -1.1))
         z.location = (-1.15, 3.35, -.04)
-        zi(T, t, z, (lerp(.30, .22, k), -.30, lerp(1.0, 1.66, k), .1, .5), (-.28, -.24, 1.0, -.1, .4), 1, yaw=lerp(.45, .75, k), tilt=-.05 * k, brows=lerp(.8, -.1, k), blink=lt - 1.)
+        zi(T, t, z, (lerp(.30, .22, k), -.30, lerp(1.0, 1.66, k), .1, .5), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.45, .75, k), tilt=-.05 * k, brows=lerp(.8, -.1, k), blink=lt - 1.)
         dolly(u, (.30, .05, 1.30), (-.30, -.20, 1.25), (-.10, 4.0, 1.15), (.0, 4.4, 1.28), 28, (.05, -.05))
         return {}
     return anim

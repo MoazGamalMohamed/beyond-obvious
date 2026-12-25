@@ -262,7 +262,7 @@ def s_wall(S, T):
         d.put(t, (.44, 4.13, 1.045), -.05, up=.95, wave=1., look=(0, .1), wide=1.15, brow=.5, s=.085 * ease(seg(u, .30, .55)) + .0005, blink=lt - 2.7, jaw=.4 * seg(u, .7, .8))
         z.location = (-.55, 3.55, 0)
         g = ease(seg(u, .08, .24))
-        zi(T, t, z, (lerp(.30, .68, g), lerp(-.2, .30, g), lerp(1.05, 1.18, g), .1, .1), (-.28, -.26, 1.0, -.1, .4), 1, yaw=lerp(.3, .75, g), pitch=.14 * g, lean=.08 * g, brows=.8, blink=lt - 1.)
+        zi(T, t, z, (lerp(.30, .68, g), lerp(-.2, .30, g), lerp(1.05, 1.18, g), .1, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.3, .75, g), pitch=.14 * g, lean=.08 * g, brows=.8, blink=lt - 1.)
         cam_a, cam_b = Vector((-.30, -.10, 1.45)), Vector((.44, 3.58, 1.13))
         l_a, l_b = Vector((.02, 4.2, 1.10)), Vector((.44, 4.13, 1.095))
         p, q = cam_a.lerp(cam_b, k), l_a.lerp(l_b, ease(seg(u, .15, .7)))
@@ -518,7 +518,7 @@ def s_signal(S, T):
         CR.location, CR.scale = (p + Vector((0, -.03, 0)) if c > .01 else Vector((0, 0, -9))), (.13 * c + .001, .24 * c + .001, 1)
         z.location = (1.25, 3.60, 0)
         g = ease(seg(u, .60, .72))
-        zi(T, t, z, (.26, -.24, 1.0, .1, .4), (lerp(-.30, -.40, g), -.30, lerp(1.0, 1.10, g), -.1, .3), 1, yaw=lerp(-.35, -.60, g), pitch=lerp(-.12, .18, g), brows=lerp(.8, 1.2, g), blink=lt - 1.1)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(-.30, -.40, g), -.30, lerp(1.0, 1.10, g), -.1, .3), 1, yaw=lerp(-.35, -.60, g), pitch=lerp(-.12, .18, g), brows=lerp(.8, 1.2, g), blink=lt - 1.1)
         bu(T, t, lt, b, .30, 3.85, lerp(-.05, -.25, g), look=(lerp(-.2, -.5, g), lerp(.7, -.6, g)), wide=lerp(1.2, 1.6, g), brow=1.1, tilt=.06 * math.sin(1.6 * t), arms=(1.5, lerp(1.6, 2.4, seg(u, .15, .3) * (1 - g))), blink=lt - 1.5)
         dolly(u, (-.25, .55, 1.05), (.10, -.55, 1.45), (.05, 4.0, 1.15), (.15, 5.0, 1.55), 27, (-.04, .03))
         return {}

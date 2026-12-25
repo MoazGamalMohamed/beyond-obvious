@@ -363,7 +363,7 @@ def s_secret(S, T):
         f.scale.z = .045 * g
         l.data.energy = 9 * g
         q = ease(seg(u, .15, .35))
-        zi(T, t, z, (.44, -.20, 1.02, .1, .3), (lerp(-.36, -.05, q), lerp(-.22, -.42, q), lerp(1.0, 1.50, q), .3, .9), 1, yaw=.10, pitch=.02, brows=.7, blink=lt - 1.4)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(-.36, -.05, q), lerp(-.22, -.42, q), lerp(1.0, 1.50, q), .3, .9), 1, yaw=.10, pitch=.02, brows=.7, blink=lt - 1.4)
         dolly(u, (.65, -.95, 1.35), (-.15, -.55, 1.45), (.0, 1.7, 1.25), (-.18, 1.7, 1.36), 21, (.05, -.05))
         return {}
     return anim

@@ -138,7 +138,7 @@ def s_enter(S, T):
             f.R.location, f.R.rotation_euler = (x, yy, 0), (0, 0, -q * .55)
             f.pose(t, look=(max(-.8, min(.8, .8 * yaw)), 0), wide=1. + .2 * k, brow=.4 + .4 * (i % 2), yaw=.5 * yaw + q * .3, nod=0, tilt=.03 * math.sin(2 * t + i), lean=0, talk=.4 * (i % 3 == 0) * abs(math.sin(9 * t + i)) * (1 - k), blink=lt - .7 - .23 * i, a=(.22, -.32, 1.0 + .03 * math.sin(3 * t + i)), b=(-.24, -.28, .92), bob=.01)
         z.location = (-.72, 2.65, 0)
-        zi(T, t, z, (.42, -.12, 1.28, .3, .8), (-.28, -.26, 1.0, -.1, .1), 1, yaw=.75, brows=.8, blink=lt - .8)
+        zi(T, t, z, (.42, -.12, 1.28, .3, .8), (-.30, -.19, .98, 1.05, .35), 1, yaw=.75, brows=.8, blink=lt - .8)
         dolly(u, (-.65, -1.85, 1.65), (.25, -1.05, 1.50), (.0, 4.4, 1.18), (.02, 3.8, 1.12), 26, (-.05, .04))
         return {}
     return anim

@@ -68,6 +68,11 @@ def shots(T):
             dict(t0=w(8) - .3, f=live(s_short))]
 
 
+def PLUM():
+    """The stone of the hill: plum with a breath of rust."""
+    return K.pbr("b_plm", (.125, .036, .052), .92, bump=1.1, bscale=7, col2=(.20, .070, .048), cscale=2.2)
+
+
 def jeep(par=None, m=None):
     """An old field car, nose to +x, 2.2 long; returns (E, wheels)."""
     E = K.empty("jep", (0, 0, 0), par)
@@ -100,7 +105,7 @@ def hill(seed=1, y=9.5, k=1., x0=0.):
     pr = 3.4 * k * np.clip(1.25 - np.abs(X) ** 2.2 * 1.25, 0, 1)
     zz = np.minimum(V_ * 3.4 * k, pr) + .05 * np.sin(9 * X + seed) * V_
     yy = y - 1.6 * (1 - V_) ** 1.3 + .10 * np.sin(11 * X + 3 * V_ + seed)
-    K.mesh("hil", np.stack([x0 + 6.4 * X, yy, zz], -1).reshape(-1, 3), OK.grid(n, m), PURP(0), None)
+    K.mesh("hil", np.stack([x0 + 6.4 * X, yy, zz], -1).reshape(-1, 3), OK.grid(n, m), PLUM(), None)
     for i in range(5):
         v = .16 + .17 * i
         pts = []
@@ -184,7 +189,7 @@ def s_bribe(S, T):
     ring(BRAS(), TR, (0, 0, .015), .52, .018)
     GP = K.empty("gra", (0, 0, .06), TR)
     r = random.Random(4)
-    gm = K.pbr("b_grp", (.26, .055, .10), .15, coat=1.)
+    gm = K.pbr("b_grp", (.10, .018, .040), .22, coat=1.)
     for j in range(5):
         for i in range(6 - j):
             a = 2 * PI * i / max(1, 6 - j) + .4 * j
@@ -307,6 +312,7 @@ def s_climb(S, T):
 
     def path(q):
         """The way up over the front of the hill."""
+        q = max(0., q)
         return Vector((-3.9 + 5.2 * q, 7.35 + 1.25 * q, .10 + 2.95 * q ** 1.1))
 
     def anim(t, lt, u):
@@ -327,7 +333,7 @@ def s_climb(S, T):
         p = path(max(-.1, q0 - .52))
         z.scale = (.78,) * 3
         z.location = p + Vector((0, -.10, .03 * abs(math.sin(st))))
-        zi(T, t, z, (.40, -.30, 1.10 + .06 * math.sin(st), .1, .3), (-.30, -.36, .98, -.1, .3), 1, yaw=.55, pitch=-.12, lean=.12, brows=.9, blink=lt - 1.9)
+        zi(T, t, z, (.40, -.30, 1.10 + .06 * math.sin(st), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, pitch=-.12, lean=.12, brows=.9, blink=lt - 1.9)
         P_.append(p + Vector((0, -.34, .80)))
         w = math.sin(3.4 * t)
         e = path(max(-.15, q0 - .72)) + Vector((-.25, -.65, .25 + .10 * w))
@@ -347,21 +353,21 @@ def s_climb(S, T):
     return anim
 
 
-def wall(y=7.6, seed=3):
+def wall(y=7.6, seed=3, W_=6.5, H_=5.0):
     """The wall of the hole: plum stone in blocks, thick yellow veins, a pit before it."""
     n, m = 90, 40
-    X, Z_ = np.meshgrid(np.linspace(-6.5, 6.5, n), np.linspace(-.3, 5.0, m))
+    X, Z_ = np.meshgrid(np.linspace(-W_, W_, n), np.linspace(-.3, H_, m))
     Y = y + .16 * np.sin(1.7 * X + seed) * np.cos(1.3 * Z_) + .10 * np.sin(4.1 * X + 2.2 * Z_) + .07 * np.sin(9 * Z_ + X)
-    K.mesh("wll", np.stack([X, Y, Z_], -1).reshape(-1, 3), OK.grid(n, m), PURP(0), None)
+    K.mesh("wll", np.stack([X, Y, Z_], -1).reshape(-1, 3), OK.grid(n, m), PLUM(), None)
 
     def f(x, z_):
         return y + .16 * math.sin(1.7 * x + seed) * math.cos(1.3 * z_) + .10 * math.sin(4.1 * x + 2.2 * z_) + .07 * math.sin(9 * z_ + x)
     r = random.Random(seed)
     VN = []
-    for i in range(9):
+    for i in range(int(H_ * 1.8)):
         z0, a = .35 + .50 * i, r.uniform(-.20, .20)
         pts = []
-        for x in np.linspace(-6.2, 6.2, 34):
+        for x in np.linspace(-W_, W_, 40):
             z_ = z0 + a * x * .5 + .11 * math.sin(1.3 * x + i) + .05 * math.sin(4 * x + 2 * i)
             pts.append((x, f(x, z_) - .015, z_))
         VN.append(K.tube("vei", pts, .042 + .020 * (i % 3), K.pbr("b_vei", (.78, .50, .085), .6, coat=.3, emit=(.8, .45, .06), es=.12), None, [.3, 1, .5, 1.2, .7, 1, .4]))
@@ -372,7 +378,7 @@ def s_hole(S, T):
     """The man draws away a mat of palm leaves like a curtain: behind it the wall glows in the slanting light, plum with golden veins; everybody's faces turn gold; Ziad lays a hand on a vein and follows it along."""
     P.air("dusk51", 1.6)
     wall()
-    dunes(0, 91, (1.2, 7.6), (-7, 7), .04, PURP(0))
+    dunes(0, 91, (1.2, 7.6), (-7, 7), .04, PLUM())
     n, k = 40, 20
     X, Z_ = np.meshgrid(np.linspace(0, 1, n), np.linspace(0, 1, k))
     MT = K.mesh("mat", np.zeros((n * k, 3)), OK.grid(n, k), K.pbr("b_mtt", (.44, .33, .12), .95, bump=1.4, bscale=34, col2=(.30, .22, .075), cscale=5), None)
@@ -399,7 +405,7 @@ def s_hole(S, T):
         n_.pose(t, (.2, .4), 1. * ga, .9 * ga, 0, -.10 * ga, 0, 0, .6 * ga, lt - 9, a=(.40, -.30, lerp(.62, 1.1, ga)), b=(-.40, -.30, lerp(.62, 1.1, ga)))
         zx = lerp(-1.35, .55, ease(seg(u, .46, .95)))
         z.location = (zx, 6.55, .02)
-        zi(T, t, z, (.56, -.02, 1.30 + .11 * math.sin(1.3 * zx), .1, .1), (-.36, -.28, 1.0, -.1, .3), 1, yaw=.50, pitch=-.04, lean=.02, brows=1.0, blink=lt - 2.2)
+        zi(T, t, z, (.56, -.02, 1.30 + .11 * math.sin(1.3 * zx), .1, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=.50, pitch=-.04, lean=.02, brows=1.0, blink=lt - 2.2)
         for o, dx, p, y in DU:
             e = (.12 * t + p) % 1
             o.location = (dx + .3 * math.sin(5 * e), y, .2 + 2.8 * e) if op > .5 else (0, 0, -9)
@@ -412,7 +418,7 @@ def s_home(S, T):
     """Burghi holds the stone from the box against the wall: it fits into a gap, click; he hangs up a door plate, puts down a mat, a flower pot; rings; the customer behind him cries with joy into a handkerchief as big as a sheet."""
     P.air("dusk51", 1.6)
     wall(7.4, 5)
-    dunes(0, 93, (1.2, 7.4), (-7, 7), .04, PURP(0))
+    dunes(0, 93, (1.2, 7.4), (-7, 7), .04, PLUM())
     PT = purple(None, (0, 0, 0), .30, 21)
     ball(INK(), None, (-1.0, 7.20, 1.42), (.33, .05, .25))
     PL = K.empty("plt", (0, 0, 0))
@@ -459,8 +465,8 @@ def s_home(S, T):
 def s_dig(S, T):
     """The pit works like an orchestra: picks, brushes, buckets go from hand to hand in time; earth flies in arcs; out of the ground comes a claw, a toe, a hip bone, each rises into the light and bows; Ziad conducts with a brush."""
     P.air("sand51", 1.6)
-    wall(9.2, 7)
-    h = dunes(.0, 95, (1.2, 9.2), (-8, 8), .04, PURP(0))
+    wall(9.2, 7, 10, 7.5)
+    h = dunes(.0, 95, (1.2, 9.2), (-11, 11), .04, PLUM())
     ps = [nizar(.95, bag=False), friend(.95), tashman(.98)]
     PK, SH = K.empty("pck", (0, 0, 0)), K.empty("shv", (0, 0, 0))
     K.tube("pck", [(0, 0, -.40), (0, 0, .36)], .024, O.WOOD(2), PK)
@@ -616,7 +622,7 @@ def s_short(S, T):
         by = seg(u, .66, .72)
         Sp.put(t, (2.35, 6.3, .02), PI, 1.40, .05 + .04 * by, (.56, .46, lerp(-.12, .02, by)), .2 * (u > .7), (-.6, .1), 1.1, lt - 1.5, .9, .10, 0, None, ((lerp(.30, .52, sh) + .1 * by, lerp(-.30, .02, max(sh, 0)) + w * 1.0 * (sh >= 1) / 1.4 + by * (.34 + 1.5 * w)), (.34, -.34)))
         z.location = (3.95, 4.9, .02)
-        zi(T, t, z, (.36, -.28, 1.02, .1, .3), (-.52, -.24, 1.22 + .05 * math.sin(2.2 * t), -.1, .3), 1, yaw=-.42, pitch=-.02, lean=.0, brows=.9, blink=lt - 1.9)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.52, -.24, 1.22 + .05 * math.sin(2.2 * t), -.1, .3), 1, yaw=-.42, pitch=-.02, lean=.0, brows=.9, blink=lt - 1.9)
         dolly(ease(u), (.55, -.25, 1.15), (-.45, .15, 1.45), (.25, 6.4, 1.25), (.55, 6.4, 1.20), lerp(22, 22, u), (.05, -.05))
         return {}
     return anim

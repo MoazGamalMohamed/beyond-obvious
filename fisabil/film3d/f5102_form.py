@@ -152,7 +152,7 @@ def s_thorn(S, T):
         LN.location = (lerp(1.7, .35, ease(seg(u, .05, .35))) + .05 * math.sin(1.5 * t), 4.30, 1.42)
         z.location = (-1.35, 5.75, 0)
         g = seg(u, .28, .36)
-        zi(T, t, z, (.40 + .16 * g, -.42, 1.12 + .16 * g, .1, .3), (-.30, -.30, 1.02, -.1, .3), 1, yaw=.35, pitch=.12, lean=.04, brows=.9, blink=lt - 2.1)
+        zi(T, t, z, (.40 + .16 * g, -.42, 1.12 + .16 * g, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.35, pitch=.12, lean=.04, brows=.9, blink=lt - 2.1)
         dolly(ease(u), (.75, 1.35, 1.45), (-.05, 1.95, 1.35), (-.15, 5, 1.20), (.02, 5, 1.20), lerp(24, 27, u), (.05, -.04))
         return {}
     return anim
@@ -238,7 +238,7 @@ def s_bus(S, T):
             o.location.x = x if x <= x1 else 99
         BL.location = (3.75, 4.6, 3.30 + (.10 * abs(math.sin(16 * t)) * math.exp(-4 * max(0, u - .74)) if u > .74 else 0)) if k > 0 else (0, 0, -9)
         z.location = (2.7, 3.7, 0)
-        zi(T, t, z, (.30, -.28, 1.05, .1, .2), (-.56, -.24, 1.30 + .12 * math.sin(2 * t), -.1, .3), 1, yaw=-.35, pitch=-.05, lean=.03, brows=1., blink=lt - 1.4)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.56, -.24, 1.30 + .12 * math.sin(2 * t), -.1, .3), 1, yaw=-.35, pitch=-.05, lean=.03, brows=1., blink=lt - 1.4)
         dolly(u, (-1.1, -2.2, 1.5), (.7, -2.5, 2.1), (-.7, 7, 1.7), (-.55, 7, 1.7), lerp(25, 24, u), (-.05, .04))
         return {}
     return anim

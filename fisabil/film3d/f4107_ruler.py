@@ -265,7 +265,7 @@ def s_far(S, T):
         l_.set((.34, 3.0, h + 2.02 + .04 * math.sin(3 * t)), t, 0, (.3, .15 * math.sin(4 * t), .2), 1.05, look=(.3, .1), wide=1.1, blink=lt - 1.4, amp=1.2)
         z.location = (.95, 3.75, h - .10)
         z.rotation_euler = (0, 0, 0)
-        zi(T, t, z, (.30, -.30, 1.06, .2, .2), (.44, -.40, 1.44, .4, .5), ease(seg(u, .3, .5)), yaw=.55, pitch=.0, brows=.6, blink=lt - .7)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (.44, -.40, 1.44, .4, .5), ease(seg(u, .3, .5)), yaw=.55, pitch=.0, brows=.6, blink=lt - .7)
         TL.location, TL.rotation_euler = (-.50, 3.10, h + 1.68), (0, 0, .25)
         dolly(u, (-.75, -.35, 1.35), (.35, -.15, 1.50), (.30, 4.0, 1.25), (.55, 4.0, 1.30), 24, (-.06, .06))
         return {}
@@ -390,7 +390,7 @@ def s_first(S, T):
         k = ease(seg(u, .26, .42))
         f.pose(t, look=(.5, -.6), lean=.22 * k, yaw=.15, nod=.16, brow=.8 * k, wide=.9 * k, a=(.34, -.54, 1.10), b=(-.28, -.50, 1.0), blink=lt - .9)
         z.location = (.35, 3.75, 0)
-        zi(T, t, z, (.30, -.36, 1.08, .2, .2), (-.18, -.52, 1.12, -.2, .3), ease(seg(u, .3, .45)), yaw=-.10, pitch=.26, lean=.10, brows=.8, blink=lt - .6)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.18, -.52, 1.12, -.2, .3), ease(seg(u, .3, .45)), yaw=-.10, pitch=.26, lean=.10, brows=.8, blink=lt - .6)
         bu(T, t, lt, b, 1.45, 3.05, -.65, z=.04, look=(-.6, -.5), wide=.9, brow=.7, tilt=.08, nod=.10, arms=(1.35, .7), blink=lt - 1.6)
         dolly(u, (.70, -.40, 1.65), (-.35, .15, 1.50), (.05, 3.0, 1.12), (.02, 2.95, 1.08), 24, (.05, -.04))
         return {}

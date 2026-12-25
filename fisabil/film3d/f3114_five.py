@@ -313,7 +313,7 @@ def s_doors(S, T):
             h.rotation_euler.z = -1.75 * (1 - k * k)
             w.rotation_euler.y = 6 * ease(seg(u, .14 + .16 * j, .30 + .16 * j))
         g = seg(u, .66, 1.)
-        zi(T, t, z, (.40, -.26, 1.05, .1, .3), (-.44, -.40, 1.04 + .12 * math.sin(7 * t) * g, .3, .8), 1, yaw=-.1, pitch=0, brows=.3, blink=9)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.44, -.40, 1.04 + .12 * math.sin(7 * t) * g, .3, .8), 1, yaw=-.1, pitch=0, brows=.3, blink=9)
         bg = sum(math.exp(-60 * max(0, u - (.14 + .16 * j)) ** 1.) * (u > .14 + .16 * j) for j in range(5))
         s = .012 * bg * math.sin(60 * t)
         cam((lerp(-.55, -.35, u) + s, lerp(-.9, -1.35, u), 1.45 + s), (.12, 4, 1.18), 19, roll=lerp(.04, -.04, u) + s)

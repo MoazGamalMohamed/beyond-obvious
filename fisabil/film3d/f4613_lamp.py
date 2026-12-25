@@ -349,7 +349,7 @@ def s_body(S, T):
         d.put(t, (-.02, 3.72, .40), -.1, up=.85, look=(.4, .2), wide=.9, brow=.9, s=.62, wave=.1, blink=lt - 1.4)
         z.location = (-.98, 3.25, 0)
         f = ease(seg(u, .56, .68))
-        zi(T, t, z, (lerp(.46, .20, f), lerp(-.24, -.24, f), lerp(1.35, 1.62, f), .1, .3), (-.28, -.26, 1.0, -.1, .4), 1, yaw=lerp(.55, .25, f), pitch=.05 * f, brows=.8, blink=lt - 1.1)
+        zi(T, t, z, (lerp(.46, .20, f), lerp(-.24, -.24, f), lerp(1.35, 1.62, f), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.55, .25, f), pitch=.05 * f, brows=.8, blink=lt - 1.1)
         dolly(u, (-.40, .0, 1.35), (.25, .15, 1.45), (.0, 4.0, 1.22), (.12, 4.0, 1.25), 27, (.04, -.04))
         return {}
     return anim

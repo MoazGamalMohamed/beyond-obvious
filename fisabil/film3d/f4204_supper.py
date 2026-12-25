@@ -115,7 +115,7 @@ def s_ceiling(S, T):
         v.put(t, (.0, 3.1, 0), 0, look=(.25 * math.sin(1.2 * t), .5), wide=1.1, blink=lt - 1., brow=.9, nod=-1.05, head=(0, -.02, .02), tilt=.08 * math.sin(1.5 * t))
         k1, k2 = ease(seg(u, .18, .30)), ease(seg(u, .40, .52))
         z.location = (-1.02, 3.0, 0)
-        zi(T, t, z, (.24, -.30, 1.0, .1, .1), (-.26, -.30, 1.0, -.1, .1), 1, yaw=.12, pitch=-.55 * k1, brows=.8, tilt=.05, blink=lt - .7)
+        zi(T, t, z, (.24, -.30, 1.0, .1, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=.12, pitch=-.55 * k1, brows=.8, tilt=.05, blink=lt - .7)
         bu(T, t, lt, b, 1.02, 2.95, -.12, z=0, look=(-.1, lerp(-.2, .9, k2)), wide=1.1, brow=1., nod=-.42 * k2, tilt=.05, arms=(1.1, 1.1), blink=lt - 1.2)
         b.rotation_euler.x = -.30 * k2
         zs = lerp(2.75, 2.12, ease(seg(u, .48, .8))) + .02 * math.sin(3 * t)

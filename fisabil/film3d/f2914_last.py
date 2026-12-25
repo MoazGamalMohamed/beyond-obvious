@@ -110,7 +110,7 @@ def s_drip(S, T):
         ps = [(.9 * lt + .33 * i) % 1 for i in range(3)]
         D_.set([(x, y, 2.1 - 2.07 * min(1, (p / .35)) ** 2) for (x, y), p in zip(((-.35, 1.5), (.25, 1.9), (.0, 1.15)), ps)], np.array([.018 * (p < .35) for p in ps]))
         y = lerp(8.5, 4.6, u)
-        zi(T, t, z, (.36, -.32, 1.1, -.5, .4), (-.28, -.18, .95, -.2, .5), 1, brows=.3, blink=lt - 1.0)
+        zi(T, t, z, (.36, -.32, 1.1, -.5, .4), (-.30, -.19, .98, 1.05, .35), 1, brows=.3, blink=lt - 1.0)
         z.location.y = y
         bu(T, t, lt, b, .38, y - .1, .0, wide=.6, brow=-.4, arms=(1.4, 1.6), blink=lt - .7)
         cam((lerp(-.45, .10, u), lerp(-.35, .15, u), lerp(.45, .80, u)), (.0, 3.5, lerp(.70, .92, u)), 20, roll=lerp(-.07, .04, u))
@@ -163,7 +163,7 @@ def s_took(S, T):
             E.location = (.05, y, .012 * abs(math.sin(17 * lt + i)))
             E.rotation_euler.y = .02 * math.sin(13 * lt + i)
             o.heat(max(0, seg(y, 1.0, 5.0)) * (.8 + .2 * math.sin(9 * t + i)))
-        zi(T, t, z, (.42, -.34, lerp(1.15, 1.45, seg(u, .3, .5)) + .06 * math.sin(9 * lt) * (u > .5), -.9, .2), (-.28, -.18, .95, -.2, .5), 1, yaw=.35, brows=-.2, blink=lt - 1.0)
+        zi(T, t, z, (.42, -.34, lerp(1.15, 1.45, seg(u, .3, .5)) + .06 * math.sin(9 * lt) * (u > .5), -.9, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.35, brows=-.2, blink=lt - 1.0)
         cam((lerp(.85, .35, u), lerp(-1.0, -1.25, u), lerp(1.35, 1.20, u)), (lerp(-.10, -.25, u), 2.6, .95), 19, roll=lerp(.05, -.05, u))
         return {}
     return anim
@@ -326,7 +326,7 @@ def s_twelve(S, T):
             q.hide_render = .27 * (i + 1) > L_
         p = seg(u, .70, .85)
         o.set(t, p * (.8 + .2 * math.sin(6 * t)), 0, 0)
-        zi(T, t, z, (.44, -.30, lerp(1.1, .85, seg(u, .05, .2)), .5, .3), (-.28, -.18, .95, -.2, .5), 1, yaw=.30, pitch=.15, brows=.7, blink=lt - .8)
+        zi(T, t, z, (.44, -.30, lerp(1.1, .85, seg(u, .05, .2)), .5, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.30, pitch=.15, brows=.7, blink=lt - .8)
         bu(T, t, lt, b, .30, 2.95, .0, look=(-.2, -.8), wide=.9, brow=-.6, arms=(1.6, 1.6), blink=lt - .5)
         c = ease(seg(u, .18, .80))
         cam((lerp(.55, -.20, u), lerp(-1.0, -1.5, c), lerp(1.25, -2.55, c)), (lerp(.0, .08, u), 2.6, lerp(.95, -2.85, c)), 20, roll=lerp(.05, -.05, u))
@@ -392,7 +392,7 @@ def s_museum(S, T):
             f.R.location.x = (-1.9 + .9 * lt * .5) if i == 0 else (1.9 - .8 * lt * .5)
             f.pose(t, look=(.4 * (-1) ** i, 0), nod=.05 * math.sin(2 * lt), bob=.02)
         k = ease(seg(u, .10, .32))
-        zi(T, t, z, (lerp(.38, .56, k), -.28, lerp(1.0, 1.20, k), -.4, .7), (-.28, -.18, .95, -.2, .5), 1, yaw=lerp(.5, .1, seg(u, .4, .6)), pitch=.05, brows=.6, blink=lt - 1.2)
+        zi(T, t, z, (lerp(.38, .56, k), -.28, lerp(1.0, 1.20, k), -.4, .7), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.5, .1, seg(u, .4, .6)), pitch=.05, brows=.6, blink=lt - 1.2)
         cam((lerp(-.75, .30, ease(u)), lerp(-1.0, -.55, u), lerp(1.25, 1.35, u)), (lerp(-.08, .08, u), 2.0, 1.22), 21, roll=lerp(-.04, .04, u))
         return {}
     return anim

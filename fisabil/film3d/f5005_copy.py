@@ -334,7 +334,7 @@ def s_tenth(S, T):
             hop = ease(seg(j, .15, .55)) if i >= 9 else 0
             p.scale = (max(.001, .72 * hop * (1 + .3 * math.sin(PI * min(1, hop)))),) * 3
         z.location = (-.95, 6.75, 0)
-        zi(T, t, z, (.42 + .10 * math.sin(2.5 * t), -.44, 1.22 + .05 * abs(math.sin(5 * t)), .1, .2), (-.42, -.30, 1.05, -.1, .3), 1, yaw=.35, pitch=.18, lean=.10, brows=.8, blink=lt - 1.3)
+        zi(T, t, z, (.42 + .10 * math.sin(2.5 * t), -.44, 1.22 + .05 * abs(math.sin(5 * t)), .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.35, pitch=.18, lean=.10, brows=.8, blink=lt - 1.3)
         bu(T, t, lt, b, 1.65, 6.75, -.35, z=.35 + .10 * abs(math.sin(5 * t)) * seg(u, .72, .78), look=(-.4 + .6 * u, -.6), wide=1.3, brow=1.1, tilt=.06 * math.sin(4 * t), arms=(1.5 + 1.2 * seg(u, .74, .82), 1.5 + 1.2 * seg(u, .74, .82)), blink=lt - 2.)
         dolly(u, (-1.05, 1.0, 1.75), (.75, 1.45, 1.65), (.05, 5.7, .98), (.55, 5.7, .95), lerp(23, 26, u), (-.05, .04))
         return {}
@@ -458,7 +458,7 @@ def s_feed(S, T):
         g = seg(u, .54, .95)
         B2.put(t, (lerp(.95, 2.35, g), 5.65, .95 + 1.05 * g * g) if g > 0 else (0, 0, -9), .2, .95 * min(1, 4 * g + .1), .6, (.6, .4), 1.2, .2 * math.sin(10 * t), .7)
         z.location = (-1.65, 4.7, 0)
-        zi(T, t, z, (.44, -.28, 1.36 + .04 * math.sin(3 * t), .1, .3), (-.30, -.24, 1.0, -.1, .3), 1, yaw=.55, pitch=.0, lean=.03, brows=.6, blink=lt - 1.2)
+        zi(T, t, z, (.44, -.28, 1.36 + .04 * math.sin(3 * t), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, pitch=.0, lean=.03, brows=.6, blink=lt - 1.2)
         dolly(u, (-1.5, .45, 1.55), (1.05, .6, 1.45), (-.75, 5.8, 1.05), (.85, 5.8, 1.25), lerp(22, 23, u), (.05, -.05))
         return {}
     return anim

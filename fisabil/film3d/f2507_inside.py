@@ -416,7 +416,7 @@ def s_hold(S, T):
         P1.set(t, .15, (-.3, 0), .8, 1, 9, brow=.6)
         P1.E.location.y = lerp(2.5, 1.9, k)
         z.location, z.rotation_euler = (-.05, .55, 0), (0, .10 + .05 * math.sin(5 * lt), .10)
-        zi(T, t, z, (.50, -.05, 1.42, .1, .2), (-.40, -.36, 1.02, -.2, .9), .95, yaw=-.15, pitch=.05, brows=.2, lids=.4, blink=lt - .9)
+        zi(T, t, z, (.50, -.05, 1.42, .1, .2), (-.30, -.19, .98, 1.05, .35), .95, yaw=-.15, pitch=.05, brows=.2, lids=.4, blink=lt - .9)
         bu(T, t, lt, b, -.52, .32, .35, z=.04 + .02 * math.sin(20 * lt), look=(.6, .4), wide=1, brow=-.9, tilt=-.10 + .04 * math.sin(15 * lt), arms=(1.4, 1.9), blink=9)
         for (o, r), p in zip(L, q):
             a = (p[0] + .7 * lt) % 1

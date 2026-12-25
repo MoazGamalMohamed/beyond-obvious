@@ -534,7 +534,7 @@ def s_oneday(S, T):
         P.set(t, 1, 1.2)
         sp(t, .35, P.E.location.y if up == 0 else -40, -4.)
         z.location, z.rotation_euler = (-.55, .75, 0), (0, 0, PI - .25)
-        zi(T, t, z, (.26, -.18, .98, .2, .3), (-.42, -.18, lerp(1.0, 1.50, ease(seg(u, .3, .6))), .1, .3), 1, yaw=lerp(.0, -.35, seg(u, .35, .6)), pitch=-.12 - .1 * u, brows=.6, blink=9)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.42, -.18, lerp(1.0, 1.50, ease(seg(u, .3, .6))), .1, .3), 1, yaw=lerp(.0, -.35, seg(u, .35, .6)), pitch=-.12 - .1 * u, brows=.6, blink=9)
         bu(T, t, lt, b, .42, .78, PI + .3, z=0, look=(0, .3), wide=.7, brow=.8, tilt=.05 * math.sin(lt * 1.6), arms=(1.9, 1.0), blink=9)
         bpy.context.view_layer.update()
         c = claw(-1)

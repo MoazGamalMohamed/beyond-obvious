@@ -267,7 +267,7 @@ def s_milk(S, T):
         k = ease(seg(u, .14, .46))
         z.location = (-.55, 3.80, z0 + .05)
         hd = (lerp(.42, .40, k), lerp(-.40, -.36, k), lerp(.72, 1.62, k))
-        zi(T, t, z, (*hd, .1, .3), (-.30, -.26, 1.02, -.1, .4), 1, yaw=.35, pitch=lerp(.25, -.22, k), lean=.10 * (1 - k), brows=.9, blink=lt - 2.4)
+        zi(T, t, z, (*hd, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.35, pitch=lerp(.25, -.22, k), lean=.10 * (1 - k), brows=.9, blink=lt - 2.4)
         GL.location = Vector(z.location) + Vector((hd[0] + .02, hd[1] - .08, hd[2] - .06))
         GL.rotation_euler = (0, .06 * math.sin(2 * t), .4 * t)
         d = math.sin(PI * seg(u, .30, .62))
@@ -358,7 +358,7 @@ def s_pay(S, T):
         BI.rotation_euler = (-.15, .10 * math.sin(5 * t) + 2 * PI * mv * (i == 3), .1)
         z.location = (-.90, 3.80, z0 + .06)
         g = seg(u, .74, .86)
-        zi(T, t, z, (lerp(.32, .46, g), lerp(-.28, -.34, g), lerp(1.02, 1.16, g), .1, .3), (-.30, -.24, 1.0, -.1, .4), 1, yaw=lerp(.75, .35, g), pitch=.06, brows=.8, tilt=.10 * math.sin(PI * g), blink=lt - 2.3)
+        zi(T, t, z, (lerp(.32, .46, g), lerp(-.28, -.34, g), lerp(1.02, 1.16, g), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.75, .35, g), pitch=.06, brows=.8, tilt=.10 * math.sin(PI * g), blink=lt - 2.3)
         dolly(u, (2.1, .35, .52), (1.3, -.25, .75), (.10, 4.4, .95), (.10, 4.4, .98), 24, (-.05, .05))
         return {}
     return anim

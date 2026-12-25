@@ -151,7 +151,7 @@ def s_single(S, T):
         for i, (o, a, q, h) in enumerate(SK):
             o.location = (9 * (a - .5) + .15 * math.sin(.4 * t + i), 2.6 + 11 * q, 5.5 * h - 1.2 + .15 * math.sin(.5 * t + 2 * i))
         z.location = (-.62, 4.2, .05 + .05 * math.sin(.9 * t))
-        zi(T, t, z, (lerp(.34, .52, ease(seg(u, .05, .2))), -.24, 1.16, .1, .3), (-.30, -.22, 1.02, -.1, .4), 1, yaw=.62, pitch=.06, brows=.8, blink=lt - 2.5)
+        zi(T, t, z, (lerp(.34, .52, ease(seg(u, .05, .2))), -.24, 1.16, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.62, pitch=.06, brows=.8, blink=lt - 2.5)
         k = ease(seg(u, .30, 1))
         dolly(k, (.55, 1.05, 1.35), (-.45, -3.2, 2.2), (.35, 4, 1.32), (.15, 4.6, 1.30), lerp(27, 24, k), (.04, -.06))
         return {}
@@ -242,7 +242,7 @@ def s_ask(S, T):
             c.put(t, (x + (.10 if h else 0), 4.98 - .16 * h, zz + .13 + .02 * math.sin(2 * t + j)), 1.25 if h else 1.12, (0, (.12 * math.sin(2 * t) if h else .35 * (0 if up else 1) * (-1) ** j), 0), .10 * h, ((p.x - x) * .8, (p.z - zz - .4) * .8) if (h or up) else (0, 0), 1.1 if h else 1.2 if up else .06, .8 * (h and .08 < u < .30), .8)
         z.location = (1.45, 3.75, .20 + .05 * math.sin(1.1 * t))
         bl = seg(u, .38, .50) * (1 - seg(u, .70, .80))
-        zi(T, t, z, (.32, -.26, 1.02, .1, .3), (lerp(-.34, -.24, bl), lerp(-.28, -.42, bl), lerp(1.12, 1.44, bl), -.1, .4), 1, yaw=-.62, pitch=lerp(.0, -.16, go), brows=.8, blink=lt - 3.2)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(-.34, -.24, bl), lerp(-.28, -.42, bl), lerp(1.12, 1.44, bl), -.1, .4), 1, yaw=-.62, pitch=lerp(.0, -.16, go), brows=.8, blink=lt - 3.2)
         PG.location = Vector(z.location) + Vector((.22, -.18, .82))
         for j, o in enumerate(TR):
             e = (.9 * t + j / 10) % 1

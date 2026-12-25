@@ -108,7 +108,7 @@ def s_fork(S, T):
         pl = ease(seg(u, .50, .64))
         x = lerp(-.95, -.55, pl) + .03 * math.sin(16 * t) * (1 - pl)
         bu(T, t, lt, b, x, 4.55, lerp(-.95, .85, pl), z=.02 * abs(math.sin(16 * t)) * (1 - pl), look=(lerp(-.7, .8, pl), .1), wide=lerp(1.4, 1.1, pl), brow=1.2, tilt=lerp(.26, -.04, pl), arms=(lerp(2.3, 1.6, pl) + .3 * math.sin(16 * t) * (1 - pl), 2.2), blink=lt - 9)
-        zi(T, t, z, (.58, -.15, 1.32 + .04 * math.sin(3 * t), -.1, .3), (-.46, -.22, 1.02, .1, .1), 1, yaw=lerp(-.6, .35, pl), pitch=-.04, lean=-.06 * (1 - pl), brows=.9, blink=lt - 1.6)
+        zi(T, t, z, (.58, -.15, 1.32 + .04 * math.sin(3 * t), -.1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(-.6, .35, pl), pitch=-.04, lean=-.06 * (1 - pl), brows=.9, blink=lt - 1.6)
         a, f = np.meshgrid(np.linspace(0, 1, 20), np.linspace(-1, 1, 3))
         p, q = Vector((x + .16, 4.45, .47)), Vector((.62 - .44, 4.40, 1.02))
         sag = .02 + .22 * pl

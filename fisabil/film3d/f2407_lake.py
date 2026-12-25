@@ -314,7 +314,7 @@ def s_seasons(S, T):
             M_.arm(s_, (s_ * lerp(.40, .10, wi), -.25, lerp(1.55, 1.05, wi)))
         M_.look(0, .1, mouth=1 - wi)
         z.location, z.rotation_euler = (-.05, .70, -3.30), (0, 0, .15)
-        zi(T, t, z, (.30, -.24, 1.05, -.2, .4), None, 1, yaw=.10, pitch=.0, brows=.5, blink=lt - 1.2)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), None, 1, yaw=.10, pitch=.0, brows=.5, blink=lt - 1.2)
         cam((lerp(-.7, .55, ease(u)), lerp(-4.9, -5.3, u), lerp(-.7, -.95, u)), (0, .2, lerp(-.98, -1.05, u)), 21, roll=lerp(.04, -.04, u))
         return {}
     return anim

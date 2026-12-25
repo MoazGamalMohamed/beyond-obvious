@@ -130,7 +130,7 @@ def s_what(S, T):
         zz = lerp(.62, 1.22, k)
         E.location, E.rotation_euler = (.40, 1.40, zz), (0, .3 * math.sin(3 * lt), .5 * math.sin(1.7 * lt))
         cd.location = (.40, 1.40, zz + .18)
-        zi(T, t, z, (.60, -.62, lerp(1.22, 1.58, k), -.6, .3), (-.26, -.18, .95, -.2, .5), 1, yaw=.45, pitch=.10, brows=.7, blink=lt - 1.0)
+        zi(T, t, z, (.60, -.62, lerp(1.22, 1.58, k), -.6, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.45, pitch=.10, brows=.7, blink=lt - 1.0)
         cam((lerp(-.50, .20, ease(u)), lerp(-.85, -.60, u), lerp(1.55, 1.40, u)), (.10, 1.5, 1.20), 21, roll=lerp(-.04, .04, u))
         return {}
     return anim
@@ -368,7 +368,7 @@ def s_age(S, T):
             g_.rotation_euler.y = .3 * s * r
         a = (Q_[:, 0] + .9 * t) % 1
         D_.set(np.column_stack([.02 + .72 * Q_[:, 1], .98 - .05 * Q_[:, 2], .70 + .9 * (1 - a) * Q_[:, 3]]), .009 * (.4 + Q_[:, 2]))
-        zi(T, t, z, (.50, -.44, 1.26, -.6, .3), (-.28, -.18, .95, -.2, .5), 1, yaw=.45, pitch=.06, brows=.8, blink=lt - .8)
+        zi(T, t, z, (.50, -.44, 1.26, -.6, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.45, pitch=.06, brows=.8, blink=lt - .8)
         cam((lerp(-.30, .30, u), lerp(-.70, -.45, u), lerp(1.45, 1.35, u)), (.10, 1.4, 1.22), 21, roll=lerp(-.04, .04, u))
         return {}
     return anim

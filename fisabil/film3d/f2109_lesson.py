@@ -175,7 +175,7 @@ def s_salt(S, T):
         z.location, z.rotation_euler = (-.62, 1.28, 0), (0, 0, .55)
         i = Matrix.Rotation(-.55, 4, "Z") @ Matrix.Translation((.62, -1.28, 0))
         p = i @ Vector((-.12 + .02 * g, y + .02, 1.24))
-        zi(T, t, z, (p.x, p.y, p.z, -.1, .9), (-.26, -.24, 1.02, .1, .3), 1, yaw=.20, pitch=.24, brows=.4, blink=lt - 1.9)
+        zi(T, t, z, (p.x, p.y, p.z, -.1, .9), (-.30, -.19, .98, 1.05, .35), 1, yaw=.20, pitch=.24, brows=.4, blink=lt - 1.9)
         f = (q[:, 0] + lt * 2.2) % 1
         DU.set(np.column_stack([-.10 + (q[:, 1] - .5) * .05, y + (q[:, 2] - .5) * .05, 1.18 - .26 * f * f]), (.004 + .005 * q[:, 3]) * (0 < k < 1) + 1e-6)
         fr = ease(seg(u, .25, .5))
@@ -233,7 +233,7 @@ def s_there(S, T):
         k = ease(seg(u, .62, .95))
         a = ease(seg(u, .02, .14)) * (1 - .6 * ease(seg(u, .60, .72)))
         z.location, z.rotation_euler = (.10, 1.42, 0), (0, 0, -.06)
-        zi(T, t, z, (.26, -.26, 1.04, .1, .2), (lerp(-.24, -.42, a), lerp(-.26, -.38, a), lerp(1.04, 1.42, a) + .02 * g, .7 * a, .1), 1, yaw=lerp(-.3, .1, seg(u, .5, .7)), pitch=.18, brows=.6, blink=lt - 2.4)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(-.24, -.42, a), lerp(-.26, -.38, a), lerp(1.04, 1.42, a) + .02 * g, .7 * a, .1), 1, yaw=lerp(-.3, .1, seg(u, .5, .7)), pitch=.18, brows=.6, blink=lt - 2.4)
         lay = 1 - ease(seg(u, .40, .56))
         B1.set(t, lerp(.20, .24, lay), lerp(.32, .22, lay), (.05 * k, 0), ((-.26, lerp(-.04, .02, lay), lerp(.30, .34, lay)), (lerp(.24, .30, k), lerp(-.06, -.03, k), lerp(.30, .28, k) + .03 * g)), .14, pw=3.)
         tr = math.sin(lt * 30) * .004

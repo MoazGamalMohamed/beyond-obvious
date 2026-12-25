@@ -129,7 +129,7 @@ def s_spark(S, T):
         B_.set(t, (x, 1.65, zz), 1.)
         U.ES(m, .15)
         r.rotation_euler = (.05 * math.sin(2 * t), .06 * math.sin(1.4 * t), -.35)
-        zi(T, t, z, (lerp(.10, .50, k), -.42, 1.28, -.9, .2), (-.28, -.16, .95, -.2, .5), 1, yaw=lerp(-.1, .5, k), brows=.6, blink=lt - 1.0)
+        zi(T, t, z, (lerp(.10, .50, k), -.42, 1.28, -.9, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(-.1, .5, k), brows=.6, blink=lt - 1.0)
         cam((lerp(-.75, .15, ease(u)), lerp(-1.0, -.55, u), lerp(1.25, 1.42, u)), (lerp(-.35, .05, u), 2.0, 1.32), 22, roll=lerp(-.06, .04, u))
         return {}
     return anim
@@ -317,7 +317,7 @@ def s_calm(S, T):
         for i, b_ in enumerate(B_):
             b_.set(t, (-1.4 + .95 * i, 2.5, -.2), seg(u, .25 + .1 * i, .6 + .1 * i))
         k = ease(seg(u, .35, .58))
-        zi(T, t, z, (lerp(.08, .46, k), lerp(-.26, -.20, k), lerp(1.42, 1.56, k), -1.1, .1), (-.28, -.16, .95, -.2, .5), 1, yaw=lerp(.0, .35, k), pitch=-.12 * k, brows=.3, blink=lt - .8)
+        zi(T, t, z, (lerp(.08, .46, k), lerp(-.26, -.20, k), lerp(1.42, 1.56, k), -1.1, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.0, .35, k), pitch=-.12 * k, brows=.3, blink=lt - .8)
         cam((lerp(-.45, .10, u), lerp(-.55, -.45, u), 1.42), (lerp(-.15, .08, u), 1.8, lerp(1.35, 1.48, u)), 22, roll=lerp(-.04, .03, u))
         return {}
     return anim
@@ -389,7 +389,7 @@ def s_out(S, T):
         k = seg(u, .40, 1.)
         x, zz = lerp(-1.5, 2.4, k), 1.62 + .10 * math.sin(9 * k)
         Q.set([(x, 1.18, zz)], [(1, 0, 0)], 1. if k > 0 else 0.)
-        zi(T, t, z, (lerp(.30, .44, u), -.30, lerp(1.0, 1.16, u), -.5, .6), (-.28, -.16, .95, -.2, .5), 1, yaw=lerp(-.35, .55, seg(u, .42, .85)), pitch=-.04, brows=.4, blink=lt - 1.2)
+        zi(T, t, z, (lerp(.30, .44, u), -.30, lerp(1.0, 1.16, u), -.5, .6), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(-.35, .55, seg(u, .42, .85)), pitch=-.04, brows=.4, blink=lt - 1.2)
         cam((lerp(-.65, .20, ease(u)), lerp(-.75, -.40, u), 1.40), (lerp(-.15, .08, u), 1.9, 1.32), 21, roll=lerp(-.05, .03, u))
         return {}
     return anim

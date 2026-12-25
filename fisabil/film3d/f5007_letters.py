@@ -158,7 +158,7 @@ def s_letters(S, T):
         zx = x - 1.75
         z.location = (zx, 5.5, 0)
         s = 5 * t * (u < .4)
-        zi(T, t, z, (.42 + .12 * math.sin(s), -.32, 1.12 + .12 * math.cos(s), .1, .2), (-.30, -.26, 1.0, -.1, .3), 1, yaw=.60, pitch=.10, lean=.10, brows=.8, blink=lt - 1.3)
+        zi(T, t, z, (.42 + .12 * math.sin(s), -.32, 1.12 + .12 * math.cos(s), .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.60, pitch=.10, lean=.10, brows=.8, blink=lt - 1.3)
         WL.location, WL.rotation_euler = (zx + .44, 5.12, 1.12), (0, -s, 0)
         dolly(u, (-1.35, .9, 2.2), (.55, 1.35, 1.75), (-1.35, 6.2, 1.05), (.45, 6.2, .62), lerp(23, 34, u), (.04, -.05))
         return {}
@@ -258,7 +258,7 @@ def s_doubt(S, T):
         B_.put(t, (-1.55, 5.0, h + .02), .08, 1, 0, .05)
         z.location = (-1.75, 4.95, h + .13)
         pl = ease(seg(u, .16, .30))
-        zi(T, t, z, (.44, -.34, lerp(1.45, 1.10, pl), .1, .3), (-.36, -.30, 1.05, -.1, .3), 1, yaw=.60 - .5 * seg(u, .74, .82), pitch=.0, lean=.03, brows=.9, blink=lt - 1.5)
+        zi(T, t, z, (.44, -.34, lerp(1.45, 1.10, pl), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.60 - .5 * seg(u, .74, .82), pitch=.0, lean=.03, brows=.9, blink=lt - 1.5)
         for E, i in LT:
             q = ease(seg(u, .08 + .05 * i, .22 + .05 * i))
             E.location = (-.45 + .72 * i, 5.6, 1.62 + .06 * math.sin(3 * t + i) + 1.2 * (1 - q))

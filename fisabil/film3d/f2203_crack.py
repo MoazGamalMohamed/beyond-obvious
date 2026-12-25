@@ -170,7 +170,7 @@ def s_breathe(S, T):
     def anim(t, lt, u):
         z.location, z.rotation_euler = (0, .35, 0), (0, 0, 0)
         k = ease(seg(u, .45, .60))
-        zi(T, t, z, (.26, -.26, 1.06, .1, .3), (lerp(-.24, -.05, k), lerp(-.26, -.26, k), lerp(1.06, 1.50, k), .5, .4), 1, yaw=.10 * math.sin(lt * 2), pitch=-.10, brows=1., blink=9)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(-.24, -.05, k), lerp(-.26, -.26, k), lerp(1.06, 1.50, k), .5, .4), 1, yaw=.10 * math.sin(lt * 2), pitch=-.10, brows=1., blink=9)
         for m, q in zip(MN, (1, -1)):
             m.look(.3 * q, .5, 1.25, 0)
             m.arm(q, (.06 * q, -.24, lerp(.9, 1.46, k)))

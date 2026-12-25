@@ -613,7 +613,7 @@ def s_garden(S, T):
             E.rotation_euler = (0, .12 * math.sin(lt * 6.5 + p), -.75)
             E.scale = (1.15, 1.15, 1.15 * (.94 + .10 * j))
         s = math.sin(lt * 3.4)
-        zi(T, t, z, (.46, -.26, 1.34 + .10 * s, -1.5, .7), (-.42, -.10, 1.04, .0, .3), 1., yaw=.40 - .55 * seg(u, .45, .6), brows=.5, blink=lt - 1.3)
+        zi(T, t, z, (.46, -.26, 1.34 + .10 * s, -1.5, .7), (-.30, -.19, .98, 1.05, .35), 1., yaw=.40 - .55 * seg(u, .45, .6), brows=.5, blink=lt - 1.3)
         for i, o in enumerate(PA):
             g = (lt * .42 + i / 9) % 1
             o.location = (-1.6 + 2.6 * g + .2 * math.sin(i), 2.5 + .5 * math.sin(i * 2), .85 + 2.2 * g + .15 * math.sin(lt * 5 + i))

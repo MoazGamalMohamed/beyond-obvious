@@ -164,7 +164,7 @@ def s_same(S, T):
         B_.location, B_.rotation_euler = (lerp(.55, 0, k), 1.27, 1.42), (0, .0, -.10 * (1 - k))
         U.ES(a, 1.2 + 3 * f * (u > .44)), U.ES(b_, .7 + 3 * f * (u > .44))
         bl.data.energy = 16 * f * (u > .44)
-        zi(T, t, z, (.38, -.30, 1.22, -.6, .3), (-.28, -.16, .95, -.2, .5), 1, yaw=.4, brows=.9, blink=lt - .8)
+        zi(T, t, z, (.38, -.30, 1.22, -.6, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.4, brows=.9, blink=lt - .8)
         bu(T, t, lt, b, 1.05, 2.05, -.5, look=(-.8, .15), wide=1., brow=.2, arms=(1.6, 1.2), blink=lt - 1.1)
         cam((lerp(.35, .0, u), lerp(-.55, -.05, ease(u)), 1.42), (0, 1.6, lerp(1.35, 1.42, u)), 21, roll=lerp(-.06, .03, u))
         return {}

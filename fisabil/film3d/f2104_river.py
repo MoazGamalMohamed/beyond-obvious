@@ -403,7 +403,7 @@ def s_centimetre(S, T):
         z.location, z.rotation_euler = (lerp(-1.6, .9, ease(seg(u, .3, 1))), 1.45, .015 * abs(math.sin(lt * 6))), (0, 0, .1)
         q = math.sin(lt * 5)
         g = (.42, -.22, 1.38 + .05 * q * f, -.9, .3)
-        zi(T, t, z, g, (-.36, -.20, 1.06, -.2, .4), ease(seg(u, 0, .08)), yaw=-.3 + .4 * f, pitch=.10, brows=.7, blink=lt - 1.2)
+        zi(T, t, z, g, (-.30, -.19, .98, 1.05, .35), ease(seg(u, 0, .08)), yaw=-.3 + .4 * f, pitch=.10, brows=.7, blink=lt - 1.2)
         bpy.context.view_layer.update()
         FG.location = z.matrix_basis @ Vector((.44, -.27, 1.42 + .05 * q * f))
         FG.rotation_euler = (0, .3 * q * f, 0)

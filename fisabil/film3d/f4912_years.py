@@ -376,7 +376,7 @@ def s_rings17(S, T):
         c1 = lerp(.02, .9, o)
         C_.e.put((-.5 * o, -.6 * o), c1, blink=0 if o < .3 else 9, brow=.6)
         h = Vector((min(.62, p.x - .12 - (-1.60)), -.10, min(1.55, p.z - .02)))
-        zi(T, t, z, (min(.60, h.x), h.y, h.z, .1, .1), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.8, pitch=-.05, brows=.7 + .4 * o, blink=lt - 1.9)
+        zi(T, t, z, (min(.60, h.x), h.y, h.z, .1, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=.8, pitch=-.05, brows=.7 + .4 * o, blink=lt - 1.9)
         dolly(ease(u), (.15, 1.35, 1.35), (-.15, .15, 1.45), (.15, 5.1, 1.15), (.0, 5.1, 1.35), lerp(28, 25, u), (-.03, .04))
         return {}
     return anim

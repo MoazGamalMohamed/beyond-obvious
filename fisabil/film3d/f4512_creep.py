@@ -361,7 +361,7 @@ def s_creep(S, T):
         SN.scale = (1 + .06 * math.sin(9 * t), 1, 1 - .05 * math.sin(9 * t))
         LF.location, LF.rotation_euler = ((sx - .45, 3.2, .42) if d < 0 else (0, 0, -9)), (0, .4 + .1 * math.sin(4 * t), 0)
         z.location = (.75, 4.35, 0)
-        zi(T, t, z, (.26, -.26, 1.0, .1, .1), (-.16, -.34, 1.30, -.2, .6), 1, yaw=-.15, pitch=.10, tilt=.04 * math.sin(t), brows=lerp(1., .2, u), blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.16, -.34, 1.30, -.2, .6), 1, yaw=-.15, pitch=.10, tilt=.04 * math.sin(t), brows=lerp(1., .2, u), blink=lt - .8)
         WT.location = (.57, 3.93, 1.38)
         WH.rotation_euler = (0, 6 * lt, 0)
         g = ease(seg(u, .50, .60))

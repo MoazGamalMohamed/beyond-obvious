@@ -325,7 +325,7 @@ def s_all(S, T):
             s = 1 + (.12 * (.5 + .5 * math.sin(6 * t)) * seg(u, .35, .5) if i == 4 else 0)
             e_.scale = (s, s, s)
         a = -1.8 * t
-        zi(T, t, z, (.60 + .07 * math.sin(a), -.45, 1.20 + .07 * math.cos(a), -.8, .2), (-.30, -.20, .95, -.2, .6), 1, yaw=.40, brows=.7, blink=lt - 1.)
+        zi(T, t, z, (.60 + .07 * math.sin(a), -.45, 1.20 + .07 * math.cos(a), -.8, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.40, brows=.7, blink=lt - 1.)
         cam((lerp(-.35, .45, ease(u)), lerp(-.60, -.35, u), lerp(1.45, 1.50, u)), (.16, 2.1, 1.50), 21, roll=lerp(.05, -.04, u))
         return {}
     return anim

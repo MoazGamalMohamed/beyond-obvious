@@ -209,7 +209,7 @@ def s_billion(S, T):
         g = ease(seg(u, .48, .60))
         pull = max(math.sin(PI * c) for c in cv)
         L_ = (lerp(.44, .36, g), lerp(-.22, -.40, g), lerp(1.42 - .35 * pull, 1.14, g))
-        zi(T, t, z, (*L_, .1, .3), (-.28, -.24, 1.0, -.1, .4), 1, yaw=lerp(.75, .40, g), pitch=lerp(-.05, .20, g), brows=.8, blink=lt - 4.)
+        zi(T, t, z, (*L_, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.75, .40, g), pitch=lerp(-.05, .20, g), brows=.8, blink=lt - 4.)
         p = Vector(z.location) + Vector((L_[0] + .03, L_[1] - .08, L_[2] + .13 + .02 * math.sin(3 * t)))
         GR_.location = p if g > .1 else (0, 0, -9)
         GR_.scale = (.022 * g + .0001,) * 3
@@ -538,7 +538,7 @@ def s_wide(S, T):
             o.rotation_euler = (.03 * math.sin(1.3 * t + i) * k, .03 * math.sin(1.1 * t + i) * k, 0)
         Y_.put(t, (.25, 4.75, lerp(1.35, .09, dr ** 2) + .03 * math.sin(2 * t) * k), .35 + .3 * u, .42, look=k)
         ll.data.energy = 60 * k
-        zi(T, t, z, (lerp(.52, .44, dr), lerp(-.05, -.24, dr), lerp(1.32, 1.10, dr), .1, .3), (-.28, -.24, 1.0, -.1, .4), 1, yaw=lerp(.55, .35, k), pitch=lerp(.22, .02, k), brows=.7 + .5 * k, blink=lt - 3.1)
+        zi(T, t, z, (lerp(.52, .44, dr), lerp(-.05, -.24, dr), lerp(1.32, 1.10, dr), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.55, .35, k), pitch=lerp(.22, .02, k), brows=.7 + .5 * k, blink=lt - 3.1)
         dolly(u, (.05, -.35, 1.85), (.35, -1.45, 2.75), (-.10, 4.6, .85), (.05, 5.2, .80), 24, (-.05, .04))
         return {}
     return anim

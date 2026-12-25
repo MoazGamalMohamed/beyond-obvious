@@ -93,7 +93,7 @@ def s_back(S, T):
         dk.location, dk.rotation_euler = (.12, 3.30, zh + .06), (0, .08 * math.sin(3 * t), -.7 + .15 * math.sin(2 * t))
         c.location, c.rotation_euler = (-.75, 3.2, zz + .02 + float(pd.h(-.75, 3.2, t))), (.03 * math.sin(2 * t), .03 * math.sin(1.7 * t), .15)
         z.location.z = zz + .10
-        zi(T, t, z, (.42, -.42, 1.10 + .10 * math.sin(4 * t), .8, .2), (-.32, -.25, 1.0, .1, .5), ease(seg(lt, .1, .5)), yaw=.40, brows=.6, blink=lt - 1.8)
+        zi(T, t, z, (.42, -.42, 1.10 + .10 * math.sin(4 * t), .8, .2), (-.30, -.19, .98, 1.05, .35), ease(seg(lt, .1, .5)), yaw=.40, brows=.6, blink=lt - 1.8)
         dolly(u, (1.1, -1.5, zz + 1.35), (-.35, -1.2, zz + 1.25), (-.10, 3.4, zz + .85), (-.10, 3.4, zz + .85), 23, (.04, -.04))
         return {}
     return anim
@@ -348,7 +348,7 @@ def s_nine(S, T):
             Z5.look(ey, -.4 + .9 * seg(u, .62, .7), -.6 * seg(u, .62, .7), .085, (lt - .3 * i) % 2.6, .4 + .6 * up)
         s = seg(u, .66, .74)
         a = .5 + .35 * math.sin(9 * lt) * (1 - s)
-        zi(T, t, z, (.55, -.44, lerp(1.35, .98, s) + .12 * math.sin(14 * lt) * (1 - s), .8 + .2 * a, .2), (-.32, -.2, .98, .1, .5), ease(seg(lt, .05, .4)), yaw=.5, pitch=.14 * s, brows=.8 - 1.0 * s, blink=lt - 1.9)
+        zi(T, t, z, (.55, -.44, lerp(1.35, .98, s) + .12 * math.sin(14 * lt) * (1 - s), .8 + .2 * a, .2), (-.30, -.19, .98, 1.05, .35), ease(seg(lt, .05, .4)), yaw=.5, pitch=.14 * s, brows=.8 - 1.0 * s, blink=lt - 1.9)
         for i, e in enumerate(CH):
             e.rotation_euler = (0, .02 * math.sin(20 * t) * s, 0)
         dolly(u, (-1.1, -1.6, 1.9), (.65, -1.0, 1.35), (-.15, 4.4, 1.15), (.0, 4.2, .98), 25, (-.04, .04))

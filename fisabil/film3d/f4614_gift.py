@@ -244,7 +244,7 @@ def s_dream(S, T):
         k = ease(seg(u, .0, .30))
         z.location = (lerp(-1.7, -1.02, k), 3.12, .03 * abs(math.sin(5 * t)) * (k < 1))
         q = ease(seg(u, .40, .54)) * (1 - ease(seg(u, .78, .88)))
-        zi(T, t, z, (lerp(.10, .56, q), lerp(-.26, .05, q), lerp(1.50, .92, q), .1, .1), (-.30, -.22, 1.0, -.1, .5), 1, yaw=lerp(.30, .60, q), pitch=.10 + .10 * q, lean=.08 * q, brows=.6, blink=lt - 1.2)
+        zi(T, t, z, (lerp(.10, .56, q), lerp(-.26, .05, q), lerp(1.50, .92, q), .1, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.30, .60, q), pitch=.10 + .10 * q, lean=.08 * q, brows=.6, blink=lt - 1.2)
         dolly(u, (-.40, .05, 1.60), (.30, .30, 1.45), (.05, 3.9, 1.10), (.20, 3.9, 1.08), 28, (.04, -.03))
         return {}
     return anim
@@ -357,7 +357,7 @@ def s_wake(S, T):
             o.location = (.13 * math.cos(2.4 * i) * (1 - .3 * g), .13 * math.sin(2.4 * i), .05 + .36 * g) if k > .3 else (0, 0, -9)
         z.location = (-.62, 3.35, 0)
         h = PP.location + Vector((-.03, -.02, .10)) - Vector(z.location)
-        zi(T, t, z, (min(.66, h.x), max(-.3, min(.2, h.y)), min(1.85, h.z - .3), .1, .1), (-.28, -.26, 1.0, -.1, .5), 1, yaw=.50, pitch=.04, brows=lerp(.6, 1.1, k), blink=lt - 1.3)
+        zi(T, t, z, (min(.66, h.x), max(-.3, min(.2, h.y)), min(1.85, h.z - .3), .1, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=.50, pitch=.04, brows=lerp(.6, 1.1, k), blink=lt - 1.3)
         dolly(u, (-.35, .05, 1.65), (.30, .75, 1.30), (.0, 3.7, 1.22), (.22, 3.7, 1.10), 28, (.04, -.03))
         return {}
     return anim
@@ -456,7 +456,7 @@ def s_small(S, T):
         PG.rotation_euler = (0, .18 * math.sin(PI * seg(u, .70, .90)), 0)
         z.location = (-.68, 3.45, 0)
         s = 1 - ease(seg(u, .28, .38))
-        zi(T, t, z, (lerp(.52, .44, s), lerp(-.18, -.26, s), lerp(1.22, 1.40, s), .1, .3 + .4 * s), (-.30, -.26, 1.0, -.1, .4), 1, yaw=lerp(.12, .50, s), pitch=-.02, brows=.8, blink=lt - 1.1)
+        zi(T, t, z, (lerp(.52, .44, s), lerp(-.18, -.26, s), lerp(1.22, 1.40, s), .1, .3 + .4 * s), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.12, .50, s), pitch=-.02, brows=.8, blink=lt - 1.1)
         dolly(u, (-.35, -.35, 1.20), (.25, .25, 1.40), (.05, 4.0, 1.20), (.08, 4.0, 1.30), 28, (.04, -.04))
         return {}
     return anim

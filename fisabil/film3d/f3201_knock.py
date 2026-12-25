@@ -174,7 +174,7 @@ def s_curtain(S, T):
         cl[1](.12 + .02 * math.sin(9 * t), t * 1.6)
         k = ease(seg(u, .45, .75))
         m.set(t, (lerp(.72, .16, k), 1.52 + .22 * (1 - k), .27 + .012 * abs(math.sin(9 * t))), (-.8, .5), .9, lt - 2.0, .8, .55 + .1 * math.sin(6 * t), roll=-1.4 * (1 - k) * 0 + .10 * math.sin(8 * t), yaw=-.35)
-        zi(T, t, z, (.44, -.30, 1.06, 0, .5), RR, 1, yaw=.75, pitch=.22, brows=.7 * seg(u, .4, .6), blink=lt - .5)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), RR, 1, yaw=.75, pitch=.22, brows=.7 * seg(u, .4, .6), blink=lt - .5)
         dolly(u, (-.35, -1.65, .75), (.15, -1.35, .65), (-.10, 1.6, .92), (.0, 1.6, .70), 21, (.05, -.05))
         return {}
     return anim

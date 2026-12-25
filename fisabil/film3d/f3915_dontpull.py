@@ -124,7 +124,7 @@ def s_window(S, T):
         dr.set(np.column_stack([.35 + .5 * (q[:, 1] - .5) * (.4 + v), 4.05 - .2 * q[:, 2], 1.4 - 1.5 * v * v]), .020 * (.3 + q[:, 3]))
         E.rotation_euler = (.10 + .02 * math.sin(t), .02 * math.sin(1.3 * t), .12 * t)
         E.location.z = 2.30 + .03 * math.sin(1.4 * t)
-        zi(T, t, z, (.50, -.36, 1.18 + .05 * math.sin(3 * t), .8, .2), (-.32, -.2, .98, .1, .5), ease(seg(lt, .1, .5)), yaw=.45, pitch=-.12 * math.sin(1.5 * lt), brows=.5, blink=lt - 2.1)
+        zi(T, t, z, (.50, -.36, 1.18 + .05 * math.sin(3 * t), .8, .2), (-.30, -.19, .98, 1.05, .35), ease(seg(lt, .1, .5)), yaw=.45, pitch=-.12 * math.sin(1.5 * lt), brows=.5, blink=lt - 2.1)
         dolly(u, (-1.1, -1.7, 2.6), (.8, -1.35, 1.45), (-.05, 4.0, 1.65), (-.05, 4.0, 1.42), 28, (-.05, .05))
         return {}
     return anim

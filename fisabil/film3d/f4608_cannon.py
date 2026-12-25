@@ -256,7 +256,7 @@ def s_bullet(S, T):
             o.location = (lerp(.62, 1.28, f_), 3.55, 1.28 + .30 * math.sin(PI * f_) - .20 * f_) if k > f_ and k > 0 else (0, 0, -9)
         z.location = (-1.05, 3.05, 0)
         q = ease(seg(u, .50, .62))
-        zi(T, t, z, (lerp(.50, .60, q), -.10, 1.18 + .15 * math.sin(PI * k), .1, .25), (-.28, -.28, 1.0, -.1, .5), 1, yaw=.55, pitch=.03, brows=.7, blink=lt - 1.0)
+        zi(T, t, z, (lerp(.50, .60, q), -.10, 1.18 + .15 * math.sin(PI * k), .1, .25), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, pitch=.03, brows=.7, blink=lt - 1.0)
         dolly(u, (-.25, .55, 1.45), (.40, .35, 1.35), (.0, 3.8, 1.12), (.20, 3.8, 1.10), 29, (.04, -.04))
         return {}
     return anim

@@ -232,7 +232,7 @@ def s_guess(S, T):
         bo = math.sin(PI * seg(u, .74, .95))
         bu(T, t, lt, b, 1.15, 4.8, .55 - 1.0 * seg(u, .4, .6), z=.05 * abs(math.sin(5 * t)), look=(-.6 + .6 * u, .5 - .5 * u), wide=1.2, brow=1., tilt=.08 * math.sin(3 * t), nod=.35 * bo, arms=(lerp(1.3, 2.4, seg(u, .3, .5)), 1.6 + .2 * math.sin(6 * t)), blink=lt - 1.8)
         CH.put((1.62, 5.1, .76), PI / 2, .95, .85, (0, -PI / 2 - .1))
-        zi(T, t, z, (.30, -.30, 1.30, .1, .3), (-.30, -.28, 1.0, -.1, .3), 1, yaw=.55, pitch=.02, tilt=.12, lean=.03, brows=-.2 + .6 * u, blink=lt - 1.)
+        zi(T, t, z, (.30, -.30, 1.30, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, pitch=.02, tilt=.12, lean=.03, brows=-.2 + .6 * u, blink=lt - 1.)
         dolly(u, (.75, .55, 1.15), (-.25, .85, 1.45), (-.05, 5.6, 1.30), (-.05, 5.6, 1.30), lerp(22, 25, u), (-.04, .03))
         return {}
     return anim

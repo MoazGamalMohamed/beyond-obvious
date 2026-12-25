@@ -440,7 +440,7 @@ def s_spin(S, T):
             a = 2 * PI * i / 7 + 4.2 * t
             E.location = (.25 + .72 * math.cos(a), 5.0 + .42 * math.sin(a), 1.72 + .06 * math.sin(3 * a)) if w > .15 else (0, 0, -9)
         CH.put((.95, 5.6, .02), .3, 1.1, .0)
-        zi(T, t, z, (.46, -.30, 1.25 + .05 * math.sin(3 * t), .1, .3), (-.34, -.26, 1.0, -.1, .3), 1, yaw=.55, pitch=.02, lean=.04, brows=.9, blink=lt - 1.2)
+        zi(T, t, z, (.46, -.30, 1.25 + .05 * math.sin(3 * t), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, pitch=.02, lean=.04, brows=.9, blink=lt - 1.2)
         dolly(u, (.75, .75, 1.95), (-.45, 1.15, 1.35), (-.05, 5.2, 1.12), (.0, 5.2, 1.10), lerp(23, 27, u), (.10, -.06))
         return {}
     return anim
@@ -488,7 +488,7 @@ def s_lunch(S, T):
             e = (.9 * t + i / 12) % 1
             o.location = (.88 + .12 * math.sin(5 * i), 5.38, 1.05 - .30 * e) if fz < .5 else (.80 + .035 * i, 5.42 - .02 * (i % 3), .70)
         li = ease(seg(u, .16, .34))
-        zi(T, t, z, (lerp(.36, .40, li), -.34, lerp(.92, 1.46, li) + .02 * math.sin(4 * t), .1, .2), (-.32, -.26, 1.02, -.1, .3), 1, yaw=.60 - .15 * math.sin(2 * t) * li, pitch=.10 - .06 * li, tilt=.06, lean=.05, brows=.4 + .6 * li, blink=lt - 1.6)
+        zi(T, t, z, (lerp(.36, .40, li), -.34, lerp(.92, 1.46, li) + .02 * math.sin(4 * t), .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.60 - .15 * math.sin(2 * t) * li, pitch=.10 - .06 * li, tilt=.06, lean=.05, brows=.4 + .6 * li, blink=lt - 1.6)
         g, h = np.meshgrid(np.linspace(-1, 1, 6), np.linspace(0, 1, 6))
         A.put(WR, np.stack([-1.15 + lerp(.36, .42, li) + .16 * g * (.35 + .65 * h), 4.92 + .03 * np.sin(5 * g + 4 * t) + .02 * h, lerp(.95, 1.46, li) - .34 * h + .02 * np.sin(6 * h + 3 * t)], -1).reshape(-1, 3))
         dolly(u, (-.55, .95, 1.65), (.55, 1.25, 1.35), (-.05, 5.2, 1.08), (.0, 5.2, 1.05), lerp(25, 28, u), (-.05, .04))
@@ -604,7 +604,7 @@ def s_trust(S, T):
             on = seg(k, .10 * i, .10 * i + .12)
             m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.5 * on + .06
         px = lerp(-.95, .97, k)
-        zi(T, t, z, (max(-.1, min(.62, px + .95)), -.52, 1.0, .1, .1), (-.36, -.36, .98, -.1, .2), 1, yaw=lerp(.1, .5, k), pitch=.22, lean=.16, brows=.6, blink=lt - 1.4)
+        zi(T, t, z, (max(-.1, min(.62, px + .95)), -.52, 1.0, .1, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.1, .5, k), pitch=.22, lean=.16, brows=.6, blink=lt - 1.4)
         f.pose(t, (-.5, lerp(-.7, .4, seg(u, .6, .7))), 1., .5, .15 * math.sin(1.3 * t), .16 * (1 - seg(u, .6, .7)), 0, .08, blink=lt - 2., a=(.32, -.45, 1.0), b=(-.34, -.45, 1.0))
         dolly(u, (.95, .9, 1.75), (-.55, 1.15, 2.05), (.05, 6.0, 1.25), (.0, 6.6, 1.35), lerp(23, 24, u), (-.06, .06))
         return {}

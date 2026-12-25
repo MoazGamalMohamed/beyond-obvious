@@ -362,7 +362,7 @@ def s_mind(S, T):
         pl = math.sin(PI * seg(u, .40, .56))
         h = Vector((-1.22 + .42, 3.85 - .10, 1.40 - .30 * pl))
         A.pts(CO_, [tuple(h.lerp(Vector((-.45, 5.2, 1.75)), q)) for q in np.linspace(0, 1, 6)])
-        zi(T, t, z, (.42, -.10, 1.38 - .30 * pl, .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.60, brows=lerp(.6, 1.0, k), blink=lt - 1.7)
+        zi(T, t, z, (.42, -.10, 1.38 - .30 * pl, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.60, brows=lerp(.6, 1.0, k), blink=lt - 1.7)
         dolly(u, (-.35, .15, 1.25), (.35, .35, 1.35), (.0, 5.0, 1.15), (.15, 5.0, 1.12), 27, (.05, -.05))
         return {}
     return anim

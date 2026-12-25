@@ -169,7 +169,7 @@ def s_shaker(S, T):
             hp = max(0, math.sin(3.1 * t + 2.1 * i))
             a = .9 * t + 2.1 * i
             f.set((.75 * math.cos(a), 3.0 + .5 * math.sin(a), .27 + .22 * hp), t, a + PI / 2)
-        zi(T, t, z, (.50, -.38, 1.20 + .22 * k, .8, .2), (-.30, -.22, 1.0, .1, .5), ease(seg(lt, .1, .4)), yaw=.45, pitch=.08, brows=.7, blink=lt - 1.6)
+        zi(T, t, z, (.50, -.38, 1.20 + .22 * k, .8, .2), (-.30, -.19, .98, 1.05, .35), ease(seg(lt, .1, .4)), yaw=.45, pitch=.08, brows=.7, blink=lt - 1.6)
         dolly(u, (1.0, -1.3, 1.9), (-.65, -1.0, 1.55), (-.15, 3.0, .92), (-.25, 3.0, .95), 24, (.04, -.04))
         return {}
     return anim
@@ -475,7 +475,7 @@ def s_house(S, T):
         r = .02 * math.sin(1.7 * t)
         c.location, c.rotation_euler = (-1.05, 3.4, .03 + r), (.02 * math.sin(2 * t), .02 * math.sin(1.5 * t), .25)
         z.location.z = .10 + r
-        zi(T, t, z, (.50, -.42, 1.25, .8, .2), (-.32, -.25, 1.0, .1, .5), ease(seg(lt, .1, .4)), yaw=.35, pitch=.05, brows=.6, blink=lt - 1.2)
+        zi(T, t, z, (.50, -.42, 1.25, .8, .2), (-.30, -.19, .98, 1.05, .35), ease(seg(lt, .1, .4)), yaw=.35, pitch=.05, brows=.6, blink=lt - 1.2)
         for i, f in enumerate(F):
             if i < 3:
                 f.set((-.65 + .75 * i, 6.55 + .1 * math.sin(t + i), -2.75 + .10 * math.sin(2 * t + 2 * i)), t + i, .3 * math.sin(t + i) + (PI if i == 2 else 0), 5.)

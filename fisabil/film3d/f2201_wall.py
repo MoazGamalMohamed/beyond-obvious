@@ -282,7 +282,7 @@ def s_who(S, T):
     def anim(t, lt, u):
         g = math.sin(lt * 2.4)
         z.location, z.rotation_euler = (-.35, .35, 0), (0, 0, -.1 + .3 * g)
-        zi(T, t, z, (.30, -.24, 1.04, .1, .2), (-.10, -.30, 1.60, .4, .1), 1, yaw=.5 * g, pitch=-.03, brows=.6, blink=lt - .9)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.10, -.30, 1.60, .4, .1), 1, yaw=.5 * g, pitch=-.03, brows=.6, blink=lt - .9)
         k = ease(seg(u, .35, 1.))
         for i, E in enumerate(PN):
             E.location.x = .95 - .035 * i * i * k - .02 * math.sin(lt * 5 + i * .6) * k * i

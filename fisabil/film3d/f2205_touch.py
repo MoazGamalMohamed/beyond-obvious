@@ -343,7 +343,7 @@ def s_knows(S, T):
     def anim(t, lt, u):
         g = math.sin(lt * 1.6)
         z.location, z.rotation_euler = (-2.95, .45, -.34), (0, 0, PI - .85)
-        zi(T, t, z, (.26, -.24, 1.04, -.2, .3), (-.20, -.36, 1.02 + .01 * g, .3, .5), 1, yaw=.12, pitch=.10, brows=.5, blink=lt - 1.6)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.20, -.36, 1.02 + .01 * g, .3, .5), 1, yaw=.12, pitch=.10, brows=.5, blink=lt - 1.6)
         sp.data.energy = 170 * lerp(1, .55, u)
         cam((lerp(-1.4, -1.8, ease(u)), lerp(-1.25, -.75, u), lerp(1.25, 1.05, u)), (lerp(-2.35, -2.25, u), 1.1, lerp(.92, .88, u)), 27, roll=lerp(-.05, .04, u))
         return {}

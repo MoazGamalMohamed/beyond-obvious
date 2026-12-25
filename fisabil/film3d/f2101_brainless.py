@@ -261,7 +261,7 @@ def s_iron(S, T):
         D_.set(9.5, t)
         z.location, z.rotation_euler = (-.62, .75, 0), (0, 0, .40)
         s = math.sin(lt * 2.4)
-        zi(T, t, z, (.40, -.30, 1.26 + .03 * s, -.6, .4), (-.32, -.20, 1.08, -.2, .5), ease(seg(u, .04, .16)), yaw=.40, brows=.5, blink=lt - 1.6)
+        zi(T, t, z, (.40, -.30, 1.26 + .03 * s, -.6, .4), (-.30, -.19, .98, 1.05, .35), ease(seg(u, .04, .16)), yaw=.40, brows=.5, blink=lt - 1.6)
         bu(T, t, lt, b, .55, .55, -.45, z=.03, look=(-.7, .3), wide=.4, brow=-.4, tilt=.05 * s, arms=(.5, .5), blink=lt - .8)
         k = ease(seg(u, .30, .95))
         B.set(t, .32, .30, (0, 0), [(lerp(.0, -.04, k), lerp(-.2, -.50, k), lerp(.35, 1.72, k) + .03 * math.sin(lt * 5))], .15)

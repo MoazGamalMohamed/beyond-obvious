@@ -144,7 +144,7 @@ def s_comet(S, T):
             p0 = Vector((x - .05, 3.75, .72))
             o.location = p0 + Vector((-1.4 * f * (.5 + .5 * ((i * .37) % 1)) + .2 * math.cos(a) * f, -.6 * f * ((i * .61) % 1), .45 * math.sin(a) * f + .5 * f - 1.1 * f * f)) if 0 < f < 1 else (0, 0, -9)
         g = seg(u, .74, .84)
-        zi(T, t, z, (lerp(.26, .16, g), -.30, lerp(1.0, 1.35, g), .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.62, lean=.10 * seg(u, .30, .40) * (1 - s), brows=lerp(.5, 1.1, s), blink=.05 if 0 < f < .4 else lt - 1.6)
+        zi(T, t, z, (lerp(.26, .16, g), -.30, lerp(1.0, 1.35, g), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.62, lean=.10 * seg(u, .30, .40) * (1 - s), brows=lerp(.5, 1.1, s), blink=.05 if 0 < f < .4 else lt - 1.6)
         dolly(u, (-.55, -.35, 1.05), (.10, .0, 1.35), (.10, 4.0, .95), (.02, 3.9, 1.05), 27, (.05, -.05))
         return {}
     return anim
@@ -228,7 +228,7 @@ def s_scale(S, T):
         si = max(s1, s2)
         cm.put(t, (1.12, 4.05, 0), -.15, 1.05 * (1 + .10 * si), look=(-.4, lerp(.1, .9, k)), wide=lerp(1.0, .5, si) if k == 0 else 1.7, brow=lerp(.3, 1.2, max(si, k)), talk=si if k == 0 else .8, tail=.5, blink=9. if si > .3 else lt - 1.7)
         cm.E.rotation_euler = (.12 * si * math.sin(24 * t), .10 * si * math.sin(20 * t), -.15)
-        zi(T, t, z, (lerp(.30, .40, g), lerp(-.30, -.20, g), lerp(1.0, 1.48, g), .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=lerp(.7, .5, g), pitch=-.12 * k, brows=lerp(.4, 1.1, g), blink=lt - 2.2)
+        zi(T, t, z, (lerp(.30, .40, g), lerp(-.30, -.20, g), lerp(1.0, 1.48, g), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.7, .5, g), pitch=-.12 * k, brows=lerp(.4, 1.1, g), blink=lt - 2.2)
         sh.put((-1.05 + lerp(.34, .46, g), 3.6 - lerp(.34, .24, g), lerp(1.03, 1.56, g)), (0, 0, -.5), .85, 6.9 * seg(u, .70, .82) if u > .70 else -1)
         f = seg(u, .82, .98)
         for o, i in ST:
@@ -310,7 +310,7 @@ def s_paths(S, T):
         g = seg(u, .66, .84)
         a, c = f1(1.) + Vector((.0, -.1, .06)), f2(1.) + Vector((0, -.1, .10))
         A.pts(TM, [tuple(a.lerp(a.lerp(c, ease(g)), i / 11)) for i in range(12)] if g > 0 else [(0, 0, -9)] * 12)
-        zi(T, t, z, (lerp(.34, .44, k1), -.10, lerp(1.1, 1.50, k1) - .2 * g, .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.62, pitch=-.06, brows=lerp(.4, 1.0, g), blink=lt - 2.)
+        zi(T, t, z, (lerp(.34, .44, k1), -.10, lerp(1.1, 1.50, k1) - .2 * g, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.62, pitch=-.06, brows=lerp(.4, 1.0, g), blink=lt - 2.)
         dolly(u, (-.35, .15, 1.0), (.25, -.35, 1.45), (.05, 4.3, 1.10), (.15, 4.3, 1.30), 27, (.05, -.05))
         return {}
     return anim

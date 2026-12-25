@@ -273,7 +273,7 @@ def s_cow(S, T):
             o.location.x = p + .030 * lk * (1 - us)
         bu(T, t, lt, b, -1.62, 2.95, .55, z=0, look=(.6, -.2 + .3 * us), wide=1.0, brow=1., tilt=.08 * math.sin(3 * t), arms=(1.2, 1.35), blink=lt - 1.3)
         z.location = (2.10, 3.2, 0)
-        zi(T, t, z, (.26, -.36, 1.06, .1, .2), (-.12, -.44, 1.42, -.05, .6), ease(seg(u, .35, .5)), yaw=-.45, brows=.7, tilt=.10, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.12, -.44, 1.42, -.05, .6), ease(seg(u, .35, .5)), yaw=-.45, brows=.7, tilt=.10, blink=lt - .8)
         dolly(u, (-.65, -.75, 1.0), (.35, -.55, 1.40), (.05, 3.2, .95), (.20, 3.3, 1.05), 22, (-.05, .05))
         return {}
     return anim
@@ -511,7 +511,7 @@ def s_farewell(S, T):
         upx = np.clip(1 - s / .6, 0, 1) ** 1.4
         e.put(np.stack([-2.05 - .0 * s + .9 * s * .8, 2.35 + .10 * np.sin(4 * s - 4 * t) + .35 * s * .3, .085 + .55 * upx], 1), t, look=(.7, .3), wide=.3, lids=.1, yaw=.75, blink=lt - 1.5, brow=1., smile=.9)
         z.location = (1.95, 3.5, 0)
-        zi(T, t, z, (.26, -.36, 1.04, .1, .2), (-.36, -.34, 1.40 + .08 * math.sin(5 * t), -.3, .6), 1, yaw=-.45, brows=.6, tilt=.08, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.36, -.34, 1.40 + .08 * math.sin(5 * t), -.3, .6), 1, yaw=-.45, brows=.6, tilt=.08, blink=lt - .8)
         dolly(u, (-.60, -.75, 1.15), (.40, -.35, 1.45), (.05, 3.2, 1.08), (.25, 3.3, 1.15), 22, (-.05, .05))
         return {}
     return anim

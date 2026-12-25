@@ -137,7 +137,7 @@ def s_science(S, T):
             on = ease(seg(u, .35 + .1 * i, .5 + .1 * i))
             f.pose(t, (q * .7, lerp(.8, .1, on)), 1.0 + .3 * on, .6 + .4 * on, q * .3, 0, .06 * math.sin(2 * t + i), .05, blink=lt - 1.3 * i, a=hnd(1, lerp(.5, 2.0 - i * .9, on), -.25), b=hnd(-1, lerp(.5, 1.1 + i * .9, on), -.25))
         z.location = (-.35, 4.55, 0)
-        zi(T, t, z, (.46, -.26, 1.44 + .04 * math.sin(3 * t), .1, .3), (-.30, -.26, 1.0, -.1, .3), 1, yaw=.45 * math.sin(1.2 * t), pitch=-.10, lean=.02, brows=.7, blink=lt - 1.4)
+        zi(T, t, z, (.46, -.26, 1.44 + .04 * math.sin(3 * t), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.45 * math.sin(1.2 * t), pitch=-.10, lean=.02, brows=.7, blink=lt - 1.4)
         dolly(u, (.95, .2, .95), (-.65, -.1, 1.55), (.0, 5.6, 1.6), (.0, 5.6, 1.55), lerp(22, 23, u), (-.05, .04))
         return {}
     return anim

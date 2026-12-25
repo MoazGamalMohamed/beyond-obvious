@@ -401,7 +401,7 @@ def s_pay(S, T):
             o.location = (m.x + x * min(1, .25 + f * 1.6), m.y - .12 + y * min(1, .25 + f * 1.6), max(g, zz))
             o.rotation_euler = (d * 9 + 5 * f, x * 9, y * 9) if zz > g else (d * .3, x * .3, y * 9)
         z.location, z.rotation_euler = (-1.25, 1.05, 0), (0, 0, .75)
-        zi(T, t, z, (.36, -.30, 1.02, -.2, .5), None, ease(seg(u, .02, .12)) * (1 - ease(seg(u, .3, .4))), yaw=.35, brows=.7, blink=lt - .6)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), None, ease(seg(u, .02, .12)) * (1 - ease(seg(u, .3, .4))), yaw=.35, brows=.7, blink=lt - .6)
         cam((lerp(-1.1, .7, ease(u)), lerp(-2.2, -1.9, u), lerp(1.5, 1.25, u)), (lerp(-.45, -.15, u), .9, lerp(1.10, 1.22, u)), 23, roll=lerp(-.05, .06, u))
         return {}
     T_len = [T.w(11) * 0 + (T.we(10) + .1) - (T.w(9) - .3)]
@@ -450,7 +450,7 @@ def s_anyone(S, T):
 
     def anim(t, lt, u):
         z.location, z.rotation_euler = (-.55, -.30, 0), (0, 0, lerp(.9, .25, ease(seg(u, .1, .5))))
-        zi(T, t, z, (.22, -.36, 1.38, -1.4, .9), (-.36, -.20, 1.05, -.2, .5), ease(seg(u, .06, .3)), yaw=.30, pitch=.04, brows=1., blink=lt - .5)
+        zi(T, t, z, (.22, -.36, 1.38, -1.4, .9), (-.30, -.19, .98, 1.05, .35), ease(seg(u, .06, .3)), yaw=.30, pitch=.04, brows=1., blink=lt - .5)
         s = math.sin(lt * 9)
         bu(T, t, lt, b, .10, .55, .1, z=-.42 + .04 * abs(s), look=(-.5, .3), wide=1., brow=-1, tilt=.05 * s, arms=(.4, .4), shake=.8, blink=9)
         b.location.z = -.02

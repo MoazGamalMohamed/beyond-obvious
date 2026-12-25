@@ -204,7 +204,7 @@ def s_andnow(S, T):
     def anim(t, lt, u):
         g = math.sin(lt * 1.8)
         z.location, z.rotation_euler = (-2.95, .55, -.03 + .01 * g), (.10, .0, .40)
-        zi(T, t, z, (.30, -.30, 1.02, -.2, .3), (-.06, -.24, 1.30 + .01 * g, .0, .9), 1, yaw=lerp(.25, -.10, seg(u, .3, .5)), pitch=.03, tilt=.08, brows=.9, blink=lt - .9)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.06, -.24, 1.30 + .01 * g, .0, .9), 1, yaw=lerp(.25, -.10, seg(u, .3, .5)), pitch=.03, tilt=.08, brows=.9, blink=lt - .9)
         cam((lerp(-2.1, -2.75, ease(u)), lerp(-1.35, -1.1, u), lerp(1.25, 1.4, u)), (lerp(-2.6, -2.75, u), .8, lerp(1.22, 1.28, u)), 26, roll=lerp(-.05, .05, u))
         return {}
     return anim
@@ -284,7 +284,7 @@ def s_eyelid(S, T):
         D_.set(np.column_stack([-2.36 + .06 * r_[:, 1], 1.22 + .03 * r_[:, 2], .84 - .5 * f * f]), .0032 * (f > 0) * (f < 1) + 1e-5)
         g = math.sin(lt * 1.6)
         z.location, z.rotation_euler = (-2.95, .72, -.36), (.14, 0, 1.15)
-        zi(T, t, z, (.26, -.30, 1.02, -.2, .3), (-.20, -.30, 1.06 + .01 * g, .0, .4), 1, yaw=lerp(.15, -.25, seg(u, .0, .2)) if u < .5 else lerp(-.25, .15, seg(u, .5, .56)), pitch=.16, brows=1., blink=9)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.20, -.30, 1.06 + .01 * g, .0, .4), 1, yaw=lerp(.15, -.25, seg(u, .0, .2)) if u < .5 else lerp(-.25, .15, seg(u, .5, .56)), pitch=.16, brows=1., blink=9)
         cam((lerp(-1.9, -2.15, ease(u)), lerp(-.65, -.35, u), lerp(1.15, 1.02, u)), (lerp(-2.45, -2.50, u), 1.0, lerp(1.08, 1.02, u)), 24, roll=lerp(.05, -.04, u))
         return {}
     return anim
@@ -326,7 +326,7 @@ def s_you(S, T):
         g = math.sin(lt * 5)
         q = ease(seg(u, .10, .35))
         z.location, z.rotation_euler = (lerp(-.7, -.05, k), lerp(.2, -.75, k), .012 * abs(g) * (k < 1)), (0, 0, lerp(-.9, .02, seg(u, 0, .3)))
-        zi(T, t, z, (.27, -.24, 1.05, -.2, .3), (lerp(-.26, -.12, q), lerp(-.26, -.60, q), lerp(1.05, 1.24 + .01 * g, q), .0, .1), 1, yaw=lerp(-.4, 0, seg(u, 0, .3)), pitch=.0, brows=.7, blink=lt - 1.9)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(-.26, -.12, q), lerp(-.26, -.60, q), lerp(1.05, 1.24 + .01 * g, q), .0, .1), 1, yaw=lerp(-.4, 0, seg(u, 0, .3)), pitch=.0, brows=.7, blink=lt - 1.9)
         cam((lerp(.8, .02, ease(u)), lerp(-3.2, -2.5, u), lerp(1.2, 1.38, u)), (lerp(-.2, .0, u), 0, lerp(1.20, 1.27, u)), 25, roll=lerp(.05, -.04, u))
         return {}
     return anim

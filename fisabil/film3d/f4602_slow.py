@@ -172,7 +172,7 @@ def s_slow(S, T):
         sn.location = (lerp(-1.9, 1.05, k), 2.75, 0)
         sn.scale = (1 + .06 * math.sin(6 * t), 1, 1 - .04 * math.sin(6 * t))
         z.location = (1.95, 4.0, 0)
-        zi(T, t, z, (.26, -.26, 1.0, .1, .3), (-.40, -.28, .92 + .03 * math.sin(3 * t), -.2, .6), 1, yaw=-.40, pitch=.12, brows=.6, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.40, -.28, .92 + .03 * math.sin(3 * t), -.2, .6), 1, yaw=-.40, pitch=.12, brows=.6, blink=lt - .8)
         dolly(u, (-.75, -.15, .85), (.15, -.65, 1.05), (.15, 3.6, .62), (.20, 3.7, .74), 31, (.04, -.03))
         return {}
     return anim
@@ -251,7 +251,7 @@ def s_morning(S, T):
         d.put(.35 * t, (-.10 + .12 * u, 3.7, 0), .45, walk=1.1, look=(0, .1), wide=1.1, blink=lt - 1.4, s=.72, brow=lerp(.4, .9, u))
         z.location = (.98, 3.55, 0)
         c = seg(u, .7, .8)
-        zi(T, t, z, (.26, -.28, 1.0, .1, .2), (lerp(-.35, -.20, c), -.30, lerp(1.10, 1.42, c), -.1, .5), 1, yaw=-.35, pitch=.10 * c, brows=lerp(.8, .2, c), blink=lt - .8 if c <= 0 else (lt * 1.1) % 1.6 - .7)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(-.35, -.20, c), -.30, lerp(1.10, 1.42, c), -.1, .5), 1, yaw=-.35, pitch=.10 * c, brows=lerp(.8, .2, c), blink=lt - .8 if c <= 0 else (lt * 1.1) % 1.6 - .7)
         dolly(u, (.55, -.75, 1.05), (-.15, -.95, 1.30), (.15, 4.4, .90), (.10, 4.8, 1.05), 31, (.04, -.03))
         return {}
     return anim

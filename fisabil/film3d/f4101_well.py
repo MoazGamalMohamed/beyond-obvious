@@ -98,7 +98,7 @@ def s_rope(S, T):
         A_[:, 0] += .03 * (1 - s) * math.sin(2 * t) * k
         e.put(A_[::-1] if False else A_, t, blink=.09)
         z.location = (1.45, 3.45, .0)
-        zi(T, t, z, (.34, -.28, 1.05, .2, .2), (-.32, -.42, 1.32, -.3, .3), ease(seg(u, .1, .4)), yaw=-.35, pitch=.12, tilt=.06, brows=.8, blink=lt - 1.0)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.32, -.42, 1.32, -.3, .3), ease(seg(u, .1, .4)), yaw=-.35, pitch=.12, tilt=.06, brows=.8, blink=lt - 1.0)
         dolly(u, (-1.0, -.65, 1.05), (.10, -.95, 1.35), (.10, 2.9, .95), (.25, 2.9, 1.08), 24, (.05, -.05))
         return {}
     return anim

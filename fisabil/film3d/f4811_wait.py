@@ -264,7 +264,7 @@ def s_socotra(S, T):
         Se.put(t, k=.25 + .75 * seg(u, .1, .5))
         z.location = (-.95, 4.55, 2.05)
         pt = seg(u, .45, .56)
-        zi(T, t, z, (lerp(.32, .56, pt), lerp(-.26, -.20, pt), lerp(1.0, 1.02 - .1 * pt, pt), .1, .4), (-.30, -.20, 1.0, -.1, .4), 1, yaw=.45, pitch=.14, brows=.8, blink=lt - 3.3)
+        zi(T, t, z, (lerp(.32, .56, pt), lerp(-.26, -.20, pt), lerp(1.0, 1.02 - .1 * pt, pt), .1, .4), (-.30, -.19, .98, 1.05, .35), 1, yaw=.45, pitch=.14, brows=.8, blink=lt - 3.3)
         for E, i in WL:
             g = .5 * t + 1.3 * i
             E.location = (.4 + 2.6 * math.cos(g), 6 + 1.6 * math.sin(g), 2.7 + .25 * math.sin(2 * g + i))
@@ -511,7 +511,7 @@ def s_stories(S, T):
         h = Vector(p).lerp(Vector(p2), g)
         hl = Vector((1.05 + h.x, 3.92, 1.55 + h.z)) - Vector(z.location)
         d = min(1, .80 / max(.01, math.hypot(hl.x - .15, hl.z - 1.25)))
-        zi(T, t, z, (.15 + (hl.x - .15) * d, lerp(.05, .18, .5), 1.25 + (hl.z - 1.25) * d, .1, .3), (-.30, -.24, 1.0, -.1, .4), 1, yaw=.70, pitch=-.04, brows=.7, blink=lt - 2.8)
+        zi(T, t, z, (.15 + (hl.x - .15) * d, lerp(.05, .18, .5), 1.25 + (hl.z - 1.25) * d, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.70, pitch=-.04, brows=.7, blink=lt - 2.8)
         dolly(u, (-.75, -.45, 1.55), (.40, -.30, 1.45), (-.05, 4.8, 1.10), (.30, 4.6, 1.22), lerp(23, 25, u), (.05, -.05))
         return {}
     return anim

@@ -137,7 +137,7 @@ def s_market(S, T):
         g_.R.location, g_.R.rotation_euler.z = (-1.15, 5.9, .02), .55
         g_.pose(t, (.5, -.5), .5 + .7 * ln, .5 + .4 * ln, 0, .10 * ln, 0, .16 * ln, 0, lt - 1.3, a=(.40, -.34, .72), b=(-.32, -.34, .74))
         z.location = (-2.35, 5.0, 0)
-        zi(T, t, z, (.58, -.20, 1.22 + .05 * math.sin(2 * t), .1, .3), (-.34, -.26, 1.0, -.1, .3), 1, yaw=.42, pitch=.02, lean=.03, brows=1., blink=lt - 2.1)
+        zi(T, t, z, (.58, -.20, 1.22 + .05 * math.sin(2 * t), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.42, pitch=.02, lean=.03, brows=1., blink=lt - 2.1)
         dolly(ease(u), (-1.5, -.7, 1.75), (.30, .75, 1.65), (.5, 7, 1.45), (.10, 5.6, .95), lerp(22, 25, ease(u)), (-.05, .05))
         return {}
     return anim
@@ -232,7 +232,7 @@ def s_stones(S, T):
         up = ease(seg(u, .46, .66))
         z.location = (-1.75, 5.7, .02)
         P1 = (lerp(.42, .56, up), -.32, lerp(1.02, 1.62, up))
-        zi(T, t, z, P1 + (.1, .3), (-.34, -.28, 1.0, -.1, .3), 1, yaw=.42, pitch=lerp(.05, -.22, up), lean=.02, brows=1., blink=lt - 1.4)
+        zi(T, t, z, P1 + (.1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.42, pitch=lerp(.05, -.22, up), lean=.02, brows=1., blink=lt - 1.4)
         p = Vector(z.location) + Vector((P1[0] + .02, P1[1] - .03, P1[2] + .24))
         BG.location, BG.rotation_euler = p, (0, .4 * t, .5 * t)
         RI.location = p + Vector((0, .05, 0)) if up > .9 else (0, 0, -9)
@@ -535,7 +535,7 @@ def s_tash(S, T):
         FR.location, FR.rotation_euler = (.35, 5.75, lerp(5.2, 1.78, h) + .04 * math.sin(2 * t) * (1 - h)), (0, .05 * math.sin(4 * t) * (1 - h), 0)
         bu(T, t, lt, b, -1.95, 5.0, lerp(.35, .6, h), z=.55 * h, look=(.7, .5), wide=1.2, brow=1.0, tilt=.06 * math.sin(3 * t), arms=(1.6, lerp(1.7, 2.3, h)), blink=lt - 1.7)
         z.location = (2.95, 5.4, 0)
-        zi(T, t, z, (.36, -.28, 1.02, .1, .3), (-.40 + .06 * math.sin(2 * t), -.36, 1.30, -.1, .1), 1, yaw=-.38, pitch=-.08, lean=0, brows=.9, blink=lt - 2.5)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.40 + .06 * math.sin(2 * t), -.36, 1.30, -.1, .1), 1, yaw=-.38, pitch=-.08, lean=0, brows=.9, blink=lt - 2.5)
         dolly(ease(u), (-.5, -.25, 1.35), (.45, .25, 1.65), (.15, 6, 1.45), (.35, 6, 1.55), lerp(23, 23, u), (.04, -.05))
         return {}
     return anim

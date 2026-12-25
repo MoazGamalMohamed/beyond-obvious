@@ -161,7 +161,7 @@ def s_door(S, T):
         PF.put(.5 * t, (.35, 6.9, .05), (0, 0, .12), .35 * k)
         ov.put(t, (.35, lerp(6.6, 4.75, g), .0), .0, .55 * abs(math.sin(6 * t)) * seg(u, .72, .78), hop=.6 * (1 - seg(u, .74, .8)) + .15, look=(-.3, .1), wide=1.4, brow=.8, s=1.15, lift=0)
         ov.E.location.z += 0 if k > .3 else -9
-        zi(T, t, z, (lerp(.30, .42, k), lerp(-.3, -.1, k), lerp(1.0, 1.28, k * (1 - .5 * g)), .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.65, pitch=lerp(-.05, .16, g), brows=lerp(1.2, .8, g), blink=lt - 1.1)
+        zi(T, t, z, (lerp(.30, .42, k), lerp(-.3, -.1, k), lerp(1.0, 1.28, k * (1 - .5 * g)), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.65, pitch=lerp(-.05, .16, g), brows=lerp(1.2, .8, g), blink=lt - 1.1)
         z.location = (lerp(-.75, -1.0, k), 3.75, 0)
         dolly(u, (.10, -.45, .85), (-.05, .55, 1.25), (.05, 5.0, 1.15), (-.05, 4.9, .88), 27, (.05, -.04))
         return {}
@@ -266,7 +266,7 @@ def s_dish(S, T):
         H_.rotation_euler = (lerp(.15, .75, ease(g)), lerp(.35, -.55, ease(g)) + .06 * math.sin(9 * t) * g, 0)
         for Q_, i in SH:
             Q_.location = (1.0 + .75 * i, 4.6 + .35 * i, .10 * on * abs(math.sin(9 * t + i)))
-        zi(T, t, z, (lerp(.36, .48, on), -.16, lerp(1.1, 1.42, on), .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.55, pitch=-.08, brows=lerp(.6, 1.3, on), blink=lt - 2.)
+        zi(T, t, z, (lerp(.36, .48, on), -.16, lerp(1.1, 1.42, on), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, pitch=-.08, brows=lerp(.6, 1.3, on), blink=lt - 2.)
         dolly(u, (-.65, .15, .95), (.10, -.55, 1.45), (.0, 5.6, 1.45), (.05, 5.6, 1.40), 25, (.05, -.05))
         return {}
     return anim
@@ -394,7 +394,7 @@ def s_early(S, T):
             o.location = Vector((.60, 4.3, 1.15)).lerp(Vector((-.45, 3.6, 2.9)), e) if on else (0, 0, -9)
             o.rotation_euler = (.6, -.6, 0)
             o.scale = (.10 + .42 * e,) * 3
-        zi(T, t, z, (.44, -.12, 1.15, .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.60, lean=-.05 * g, brows=lerp(.4, 1.2, g), blink=lt - 2.2)
+        zi(T, t, z, (.44, -.12, 1.15, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.60, lean=-.05 * g, brows=lerp(.4, 1.2, g), blink=lt - 2.2)
         dolly(u, (.65, .30, 1.45), (.10, .20, 1.40), (.10, 4.4, 1.05), (-.10, 4.4, 1.15), 27, (.05, -.06))
         return {}
     return anim
@@ -481,7 +481,7 @@ def s_leash(S, T):
         A.pts(CB, [tuple(p0.lerp(p1, q) + Vector((.06 * sag * math.sin(9 * q), -.25 * sag * math.sin(PI * q), 0)) - Vector((0, 0, min(.38, sag) * math.sin(PI * q)))) for q in np.linspace(0, 1, 24)])
         PF.put(t, (x, 4.6, .1), (0, 0, .3), .3 * math.sin(PI * seg(u, .72, .9)))
         g = seg(u, .26, .36)
-        zi(T, t, z, (lerp(.30, .46, g), -.20, lerp(1.0, 1.55 - .3 * j, g), .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.50, pitch=-.08 * (1 - j), brows=.8, blink=lt - 2.3)
+        zi(T, t, z, (lerp(.30, .46, g), -.20, lerp(1.0, 1.55 - .3 * j, g), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.50, pitch=-.08 * (1 - j), brows=.8, blink=lt - 2.3)
         dolly(u, (-.35, -.35, .95), (.35, -.75, 1.35), (.05, 5.0, 1.15), (.05, 5.0, 1.20), 25, (.05, -.05))
         return {}
     return anim

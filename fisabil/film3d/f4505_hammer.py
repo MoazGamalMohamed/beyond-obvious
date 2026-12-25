@@ -277,7 +277,7 @@ def s_hard(S, T):
         f.pose(t, look=(-.3 * k, -.5 * k), wide=1. + .5 * k, brow=.3 + .8 * k, yaw=0, nod=.1 * k, tilt=s, lean=0, talk=0, blink=lt - 1.3, a=(.20, -.28, 1.10), b=(-.30, -.2, .85), bob=0)
         CP.location = (.40 + .3 * s, 3.80, 2.36)
         z.location = (-1.05, 3.35, 0)
-        zi(T, t, z, (lerp(.34, .36, k), lerp(-.22, .24, k), lerp(1.45, .82, k), .1, lerp(.8, .1, k)), (-.26, -.24, 1.0, -.1, .1), 1, yaw=.5, pitch=lerp(-.15, .12, k), lean=.14 * k, brows=.9, blink=lt - .8)
+        zi(T, t, z, (lerp(.34, .36, k), lerp(-.22, .24, k), lerp(1.45, .82, k), .1, lerp(.8, .1, k)), (-.30, -.19, .98, 1.05, .35), 1, yaw=.5, pitch=lerp(-.15, .12, k), lean=.14 * k, brows=.9, blink=lt - .8)
         dolly(u, (.35, -1.65, 1.55), (-.25, -1.05, 1.25), (.05, 4.0, 1.28), (.0, 4.0, 1.12), 26, (.05, -.05))
         return {}
     return anim

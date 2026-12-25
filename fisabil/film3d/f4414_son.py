@@ -470,7 +470,7 @@ def s_name(S, T):
         hx = Vector((1.66, lerp(3.20, 3.50, hit), .50))
         ST.location = hx
         z.location = (1.95, 3.05, .05)
-        zi(T, t, z, (.26, -.26, .95, .1, .2), (hx.x - 1.95, hx.y - 3.05 - .24, hx.z - .02, .1, .2), 1, yaw=-.5, pitch=.05, lean=-.05, brows=.8, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (hx.x - 1.95, hx.y - 3.05 - .24, hx.z - .02, .1, .2), 1, yaw=-.5, pitch=.05, lean=-.05, brows=.8, blink=lt - .8)
         bu(T, t, lt, b, -1.32, 2.95, .55, z=.0, look=(.6, -.2), wide=1.1, brow=1., tilt=.08 * math.sin(3 * t), nod=.05, arms=(1.2, 1.75 + .12 * w), blink=lt - 1.)
         RT.location = (-.72, 2.55, 1.02 + .03 * w)
         RT.rotation_euler = (.2, .35 * w, 0)

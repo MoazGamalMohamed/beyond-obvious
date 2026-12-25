@@ -114,7 +114,7 @@ def s_nose(S, T):
     def anim(t, lt, u):
         k = ease(seg(u, .05, .30))
         z.location = (.42, 3.0, .0)
-        zi(T, t, z, (.30, -.36, 1.02, .2, .2), (-.20, -.48, 1.28 + .1 * seg(u, .72, .85), -.1, .4), ease(seg(u, .62, .82)), yaw=-.10, pitch=.02, brows=.9 * seg(u, .5, .6), tilt=.05 * math.sin(2 * t), blink=lt - 1.0)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.20, -.48, 1.28 + .1 * seg(u, .72, .85), -.1, .4), ease(seg(u, .62, .82)), yaw=-.10, pitch=.02, brows=.9 * seg(u, .5, .6), tilt=.05 * math.sin(2 * t), blink=lt - 1.0)
         bu(T, t, lt, b, -.62, 2.10, .35, z=.12, look=(.6, .35), wide=.8, brow=.7, tilt=-.08, arms=(.6, lerp(.7, 1.62, k)), blink=lt - .7)
         lp = (lerp(-.1, .36, k), 1.98, lerp(1.05, 1.53, k) + .01 * math.sin(4 * t))
         l_.set(lp, .3 * t, 0, (0, .15 * math.sin(1.3 * t), 0), .92, look=(-.3, .1), blink=lt - 1.6, amp=.5)
@@ -236,7 +236,7 @@ def s_tree(S, T):
         CPE.location = tuple(Vector((-1.38, 2.66, 2.0)).lerp(cp + Vector((-.10, .0, -.08)), q))
         CPE.rotation_euler = (0, 2.9 * q, 0)
         z.location = (1.72, 2.9, -.05)
-        zi(T, t, z, (.34, -.30, 1.06, .2, .2), (-.48, -.40, 1.24 + .3 * k, -.4, .3), ease(seg(u, .1, .3)), yaw=-.55, pitch=-.08, brows=.8, blink=lt - .7)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.48, -.40, 1.24 + .3 * k, -.4, .3), ease(seg(u, .1, .3)), yaw=-.55, pitch=-.08, brows=.8, blink=lt - .7)
         dolly(u, (.75, -1.05, 1.05), (-.45, -.75, 1.40), (-.10, 3.0, 1.35), (-.25, 3.0, 1.42), 22, (.05, -.05))
         return {}
     return anim
@@ -382,7 +382,7 @@ def s_meet(S, T):
         s_.put(q2, t, look=(-.7, .0), wide=1.2, yaw=-.7, blink=lt - 1.9, brow=.9)
         f.pose(t, look=(-.6, .0), brow=.9, wide=.9, a=(.36, -.34, 1.20 + .05 * math.sin(6 * t)), b=(-.38, -.36, 1.22 + .05 * math.sin(6 * t)), blink=lt - .8)
         z.location = (-2.05, 3.75, 0)
-        zi(T, t, z, (.46, -.34, 1.22, .3, .3), (-.34, -.30, 1.06, -.2, .2), ease(seg(u, .08, .3)), yaw=.5, brows=.8, tilt=.06, blink=lt - 1.0)
+        zi(T, t, z, (.46, -.34, 1.22, .3, .3), (-.30, -.19, .98, 1.05, .35), ease(seg(u, .08, .3)), yaw=.5, brows=.8, tilt=.06, blink=lt - 1.0)
         dolly(u, (.55, -.45, 1.45), (-.25, -.10, 1.25), (-.05, 2.8, 1.12), (-.12, 2.8, 1.16), 24, (.05, -.05))
         return {}
     return anim

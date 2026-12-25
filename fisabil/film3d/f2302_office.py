@@ -338,7 +338,7 @@ def s_first(S, T):
         g = math.sin(lt * 2)
         q = ease(seg(u, .12, .26))
         z.location, z.rotation_euler = (1.5, .9, h(1.5, .9)), (0, 0, -.65)
-        zi(T, t, z, (.26, -.26, 1.04, .2, .3), (lerp(-.28, -.36, q), lerp(-.26, -.30, q), lerp(1.05, 1.72 + .02 * g, q), .0, .2), 1, yaw=-.15, pitch=.05, brows=.7, blink=lt - 1.6)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(-.28, -.36, q), lerp(-.26, -.30, q), lerp(1.05, 1.72 + .02 * g, q), .0, .2), 1, yaw=-.15, pitch=.05, brows=.7, blink=lt - 1.6)
         cam((lerp(-1.1, .2, ease(u)), lerp(-2.4, -1.9, u), lerp(.55, 1.05, u)), (lerp(.0, .15, u), 1.2, lerp(.45, .62, u)), 22, roll=lerp(-.07, .05, u))
         return {}
     return anim
@@ -511,7 +511,7 @@ def s_nohouse(S, T):
         F.set(leap=math.sin(PI * j) ** .6 if 0 < a < 3 else 0, breathe=lt * 5)
         g = math.sin(lt * 1.7)
         z.location, z.rotation_euler = (-.75, .15, 0), (0, 0, .35)
-        zi(T, t, z, (.26, -.26, 1.04 + .01 * g, .2, .3), (-.26, -.25, 1.03, .2, .3), 1, yaw=.05, pitch=.14, brows=.3, blink=lt - 1.3)
+        zi(T, t, z, (.26, -.26, 1.04 + .01 * g, .2, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.05, pitch=.14, brows=.3, blink=lt - 1.3)
         bu(T, t, lt, b, .72, .95, -.25, look=(-.25, -.45), wide=.7, brow=1, tilt=.10, arms=(.8, .8), blink=lt - 1.)
         for i, o in enumerate(LV):
             f = (lt * .5 + i / 8) % 1

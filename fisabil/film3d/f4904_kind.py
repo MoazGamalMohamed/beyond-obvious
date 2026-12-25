@@ -254,7 +254,7 @@ def s_court(S, T):
         p = PN[0][1].location
         h = seg(u, .56, .62)
         bu(T, t, lt, b, p.x, 4.72, .15, z=p.z + .10, look=(.7, -.6), wide=1.1 + .5 * h, brow=lerp(.1, 1.3, h), tilt=.05 * math.sin(3 * t) + .08 * h * math.sin(9 * t), arms=(lerp(1.7, 2.5, h), lerp(1.4 + .3 * math.sin(5 * t), 2.5, h)), blink=lt - 1.8)
-        zi(T, t, z, (.30, -.24, 1.0, .1, .3), (-.42, -.28, lerp(1.02, 1.18, k), -.2, .5), 1, yaw=-.75, pitch=-.12 * k, brows=.8, blink=lt - 2.6)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.42, -.28, lerp(1.02, 1.18, k), -.2, .5), 1, yaw=-.75, pitch=-.12 * k, brows=.8, blink=lt - 2.6)
         dolly(u, (-.35, -.45, 1.35), (.45, -.35, 1.75), (.25, 4.9, 1.30), (.25, 4.9, 1.48), 23, (.05, -.04))
         return {}
     return anim
@@ -401,7 +401,7 @@ def s_give(S, T):
         hb_ = Vector((bx - .02, 3.98, bz + 1.05))
         MK.location = hz.lerp(Vector((bx - .40, 4.0, bz + 1.05)), gr).lerp(hb_, on) if fall < .15 else hb_.lerp(Vector((.95, 4.0, 1.55 - 1.45 * seg(u, .90, 1.) ** 2)), 1) if fall > .3 else hb_
         MK.rotation_euler = (0, .4 * math.sin(4 * t) * (1 - on) + PI * on * 0 + .3 * fall, PI * on * (fall < .15))
-        zi(T, t, z, (.55, -.36, lerp(1.95, 1.30, gr), .1, .1), (-.30, -.24, 1.0, -.1, .3), 1, yaw=.75, pitch=-.12, brows=.6 + .6 * seg(u, .7, .76), blink=lt - 1.3)
+        zi(T, t, z, (.55, -.36, lerp(1.95, 1.30, gr), .1, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=.75, pitch=-.12, brows=.6 + .6 * seg(u, .7, .76), blink=lt - 1.3)
         dolly(u, (-.45, -.15, 1.25), (.55, -.25, 1.55), (-.20, 4.5, 1.20), (.15, 4.5, 1.32), 27, (-.05, .05))
         return {}
     return anim
@@ -443,7 +443,7 @@ def s_lineup(S, T):
         d = (Vector((gx, 4.85, .75)) - Vector(LP.location)).normalized()
         LP.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
         sp.location, sp.rotation_euler = Vector(LP.location) + d * .22, d.to_track_quat("-Z", "Y").to_euler()
-        zi(T, t, z, (.54, -.18, 1.14, .1, .1), (-.28, -.24, 1.0, -.1, .3), 1, yaw=lerp(.6, .95, seg(u, .8, .9)), pitch=.05, brows=.5, blink=lt - 2.0)
+        zi(T, t, z, (.54, -.18, 1.14, .1, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.6, .95, seg(u, .8, .9)), pitch=.05, brows=.5, blink=lt - 2.0)
         dolly(u, (.55, -.25, 1.45), (.05, .25, 1.25), (.05, 4.8, .92), (.20, 4.8, .82), lerp(24, 28, u), (.04, -.03))
         return {}
     return anim
@@ -557,7 +557,7 @@ def s_glass(S, T):
         TT.rotation_euler = (0, 0, PI * k)
         z.location, z.rotation_euler = (-.75, -.80, .05), (0, 0, 0)
         pt = ease(seg(u, .05, .15))
-        zi(T, t, z, (lerp(.30, .46, pt), -.30, lerp(1.0, 1.30, pt) + .03 * math.sin(6 * t), .1, .2), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.45 * math.sin(1.3 * t), brows=.7, blink=lt - 1.2)
+        zi(T, t, z, (lerp(.30, .46, pt), -.30, lerp(1.0, 1.30, pt) + .03 * math.sin(6 * t), .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.45 * math.sin(1.3 * t), brows=.7, blink=lt - 1.2)
         bu(T, t, lt, b, .70, -.85, 0, z=.05, look=(-.5, .1), wide=1.2, brow=.9, tilt=.10 * math.sin(4 * t), arms=(1.6, 2.3 + .2 * math.sin(6 * t)), blink=lt - 1.9)
         b.location = (.70, -.85, .05)
         for i, c in enumerate(F_):

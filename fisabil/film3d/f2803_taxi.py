@@ -381,7 +381,7 @@ def s_eye(S, T):
         F.location, F.rotation_euler = (1.05, 1.15, 1.10 + .02 * abs(math.sin(7 * lt))), (0, .05, .35)
         act(t, .05, .2, .08, (.2, .1))
         w_ = .16 * math.sin(9 * lt) * (u < .75)
-        zi(T, t, z, (.42 + w_, -.62, 1.42, -.2, .4), (-.32, -.10, .95, -.2, .6), 1, yaw=.45, pitch=.05, brows=.6, lean=.06, blink=(lt - .5) % 1.1)
+        zi(T, t, z, (.42 + w_, -.62, 1.42, -.2, .4), (-.30, -.19, .98, 1.05, .35), 1, yaw=.45, pitch=.05, brows=.6, lean=.06, blink=(lt - .5) % 1.1)
         cam((lerp(-.65, -.20, u), lerp(-.75, -.35, u), lerp(1.45, 1.25, u)), (lerp(-.18, -.05, u), 1.3, 1.18), 23, roll=lerp(.06, -.05, u))
         return {}
     return anim

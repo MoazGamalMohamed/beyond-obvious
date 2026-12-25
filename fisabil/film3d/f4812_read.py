@@ -201,7 +201,7 @@ def s_upside(S, T):
         bu(T, t, lt, b, .30, 4.05, 0, z=zz + .10, look=(-.5 * seg(u, .2, .3), lerp(-.5, -.3, k)), wide=lerp(1.0, 1.5, seg(u, .44, .54)), brow=.6, tilt=.05 * math.sin(2 * t), nod=.12, arms=(2.1, 2.1), blink=lt - 1.2)
         z.location = (-.62, 4.15, zz + .10)
         r_ = ease(seg(u, .32, .46)) * (1 - ease(seg(u, .74, .84)))
-        zi(T, t, z, (lerp(.34, .62, r_), lerp(-.26, -.52, r_), lerp(1.02, 1.16, r_), .1, .3), (-.28, -.24, 1.0, -.1, .4), 1, yaw=.60, pitch=.10, brows=.7, blink=lt - 2.4)
+        zi(T, t, z, (lerp(.34, .62, r_), lerp(-.26, -.52, r_), lerp(1.02, 1.16, r_), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.60, pitch=.10, brows=.7, blink=lt - 2.4)
         cam((.10 * math.sin(t), lerp(.95, .35, u), 1.45 + .1 * k), (-.08, 4, lerp(1.08, 1.02, k)), lerp(27, 25, u), roll=ro + .04 * math.sin(1.3 * t))
         return {}
     return anim
@@ -437,7 +437,7 @@ def s_nofire(S, T):
         A.pts(CO_, [tuple(p0.lerp(p1, q) + Vector((0, 0, -.24 * math.sin(PI * q)))) for q in np.linspace(0, 1, 30)])
         ll.data.energy = 20 + 14 * (a1 + a2 + a3)
         k = ease(seg(u, .08, .22))
-        zi(T, t, z, (lerp(.32, .58, k), lerp(-.26, .02, k), lerp(1.0, 1.24 + .04 * math.sin(3 * t), k), .1, .4), (-.30, -.24, 1.0, -.1, .4), 1, yaw=.55, pitch=.02, brows=.8, blink=lt - 3.1)
+        zi(T, t, z, (lerp(.32, .58, k), lerp(-.26, .02, k), lerp(1.0, 1.24 + .04 * math.sin(3 * t), k), .1, .4), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, pitch=.02, brows=.8, blink=lt - 3.1)
         dolly(u, (-.45, -.25, 1.15), (.45, .05, 1.05), (.15, 4.6, .92), (.45, 4.6, .80), 25, (-.05, .05))
         return {}
     return anim

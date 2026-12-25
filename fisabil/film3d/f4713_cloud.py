@@ -89,7 +89,7 @@ def s_scan(S, T):
             o.location = Vector((-.35, 5.0, 1.45)).lerp(Vector((x, 5.3 + .03 * math.sin(3 * t + .5 * i), zz + .010 * math.sin(4 * t + i))), ease(k)) if k > 0 else (0, 0, -9)
         z.location = (lerp(-1.05, -.55, u), 3.65, 0)
         g = seg(u, .45, .60)
-        zi(T, t, z, (lerp(.30, .52, g), lerp(-.28, -.02, g), lerp(1.0, 1.38, g), .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.62, pitch=-.04, brows=lerp(.6, 1.1, g), blink=lt - 1.9)
+        zi(T, t, z, (lerp(.30, .52, g), lerp(-.28, -.02, g), lerp(1.0, 1.38, g), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.62, pitch=-.04, brows=lerp(.6, 1.1, g), blink=lt - 1.9)
         dolly(u, (-.45, .05, 1.05), (.35, -.35, 1.45), (.0, 4.8, 1.12), (.25, 4.8, 1.18), 26, (.05, -.05))
         return {}
     return anim
@@ -302,7 +302,7 @@ def s_sisters(S, T):
         ll.location = Vector(BT.location) + Vector((.72, -.12, .72))
         z.location = Vector(BT.location) + Vector((-.15, 0, .05))
         g = seg(u, .32, .44)
-        zi(T, t, z, (lerp(.34, .50, g), lerp(-.24, -.06, g), lerp(1.02, 1.32, g), .1, .3), (-.28, -.26, 1.05, -.1, .3), 1, yaw=.65, brows=lerp(.5, 1.1, g), blink=lt - 2.2)
+        zi(T, t, z, (lerp(.34, .50, g), lerp(-.24, -.06, g), lerp(1.02, 1.32, g), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.65, brows=lerp(.5, 1.1, g), blink=lt - 2.2)
         for o, i in FR:
             f = (.10 * t + .31 * i) % 1
             o.location = (-2 + 4 * ((.37 * i) % 1), 3.4 + 2 * ((.61 * i) % 1), 2.4 - 2.3 * f)
@@ -401,7 +401,7 @@ def s_flare(S, T):
         for E, x, y, q in HY:
             E.location = (1.30 + x * .95, 4.55, 1.12 + y + .06 * math.sin(20 * t + q) * lit) if lit > .05 else (0, 0, -9)
             E.scale = (lit + .01,) * 3
-        zi(T, t, z, (lerp(.30, .24, sn), -.26, lerp(1.0, 1.40, max(sn, lit * .6)), .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.60, pitch=-.06, lean=-.06 * sn, brows=lerp(.4, 1.2, lit), blink=.05 if sn > .3 else lt - 2.)
+        zi(T, t, z, (lerp(.30, .24, sn), -.26, lerp(1.0, 1.40, max(sn, lit * .6)), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.60, pitch=-.06, lean=-.06 * sn, brows=lerp(.4, 1.2, lit), blink=.05 if sn > .3 else lt - 2.)
         dolly(u, (-.35, .05, 1.05), (.25, -.65, 1.45), (.05, 4.9, 1.35), (.12, 4.9, 1.38), 26, (.05, -.05))
         return {}
     return anim
@@ -487,7 +487,7 @@ def s_sang(S, T):
         gs.put(t, .3, look=(0, .1), wide=1.4, z=-.10 * math.sin(PI * seg(u, .5, .9)))
         g = ease(seg(u, .55, .72))
         z.location = (lerp(-1.05, -.65, g), lerp(3.6, 3.85, g), -.06 * g)
-        zi(T, t, z, (lerp(.30, .56, g), lerp(-.28, .02, g), lerp(1.0, .92, g), .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.62, lean=.08 * g, brows=lerp(.8, 1.3, g), blink=lt - 1.8)
+        zi(T, t, z, (lerp(.30, .56, g), lerp(-.28, .02, g), lerp(1.0, .92, g), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.62, lean=.08 * g, brows=lerp(.8, 1.3, g), blink=lt - 1.8)
         sh.put((z.location[0] + lerp(.34, .60, g), z.location[1] + lerp(-.34, .0, g), lerp(1.03, .96, g) - .06 * g), (0, 0, -.7), .85, -1)
         dolly(u, (-.35, -.55, .85), (.25, .05, 1.35), (.05, 5.0, 1.05), (.05, 4.6, .92), 26, (.05, -.05))
         return {}

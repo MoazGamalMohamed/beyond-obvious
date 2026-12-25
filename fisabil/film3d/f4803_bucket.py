@@ -281,7 +281,7 @@ def s_fade(S, T):
         ke.put((-.4, -.2 - .4 * bk), lerp(1.2, .7, bk), blink=lt - 2.4, brow=lerp(-.6, .8, bk))
         g = seg(u, .28, .40) * (1 - seg(u, .54, .62))
         s_ = seg(u, .64, .74)
-        zi(T, t, z, (lerp(lerp(.34, .72, g), .06, s_), lerp(lerp(-.26, -.02, g), -.30, s_), lerp(lerp(1.05, 1.38, g), 1.44, s_), .1, .3), (-.28, -.24, 1.0, -.1, .4), 1, yaw=lerp(.70, .30, s_), pitch=.06, brows=.8 + .4 * s_, blink=lt - 2.9)
+        zi(T, t, z, (lerp(lerp(.34, .72, g), .06, s_), lerp(lerp(-.26, -.02, g), -.30, s_), lerp(lerp(1.05, 1.38, g), 1.44, s_), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.70, .30, s_), pitch=.06, brows=.8 + .4 * s_, blink=lt - 2.9)
         dolly(u, (.25, -.10, 1.25), (-.25, -.25, 1.35), (.15, 4.3, .92), (.20, 4.3, .92), 27, (.04, -.05))
         return {}
     return anim

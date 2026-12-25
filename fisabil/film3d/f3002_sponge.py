@@ -100,7 +100,7 @@ def s_year(S, T):
     def anim(t, lt, u):
         s.set(t, .3, .03)
         bo.set(t, 1.9, 6.2, 0, -.3)
-        zi(T, t, z, (.44, -.30, 1.18, -.6, .5), (-.32, -.18, .95, -.2, .5), 1, yaw=.15, brows=.4, blink=lt - 1.4)
+        zi(T, t, z, (.44, -.30, 1.18, -.6, .5), (-.30, -.19, .98, 1.05, .35), 1, yaw=.15, brows=.4, blink=lt - 1.4)
         bu(T, t, lt, b, .42, 1.5, -.12, look=(lerp(-.6, .8, ease(seg(u, .4, .6))), .2), wide=.4, brow=.5, tilt=.05 * math.sin(3 * t), arms=(1.3, 1.6), blink=lt - 2.)
         rg.location, rg.rotation_euler = (.42, 1.5, .30), (.12 * math.sin(2 * t), .1, 0)
         cam((lerp(-.75, .15, ease(u)), lerp(-1.3, -1.05, u), lerp(1.05, 1.42, u)), (.0, 1.7, 1.12), 21, roll=lerp(.05, -.03, u))

@@ -665,7 +665,7 @@ def s_sleep(S, T):
         g = math.sin(lt * 7)
         z.location, z.rotation_euler = (x, .95, .014 * abs(g) * go), (0, 0, lerp(-1.15, .55, seg(u, .62, .78)))
         h = (lerp(-.40, .16, seg(u, .62, .78)), lerp(-.26, -.46, seg(u, .62, .78)), 1.12 + .012 * g)
-        zi(T, t, z, (.26, -.18, 1.02 + .03 * g * go, .1, .2) if u < .7 else (h[0], h[1], h[2], .1, .8), (h[0], h[1], h[2], .1, .8) if u < .7 else (-.26, -.22, 1.02, .1, .2), 1, yaw=lerp(-.35, .1, seg(u, .7, .8)), pitch=.14, brows=.6, blink=lt - 2.2)
+        zi(T, t, z, (.26, -.18, 1.02 + .03 * g * go, .1, .2) if u < .7 else (h[0], h[1], h[2], .1, .8), (h[0], h[1], h[2], .1, .8) if u < .7 else (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(-.35, .1, seg(u, .7, .8)), pitch=.14, brows=.6, blink=lt - 2.2)
         q = z.matrix_basis @ Vector((h[0], h[1] - .03, h[2] - .42))
         LT.location, LT.rotation_euler = q, (.10 * g, 0, .3)
         out = 1 - .80 * seg(u, .90, 1.)

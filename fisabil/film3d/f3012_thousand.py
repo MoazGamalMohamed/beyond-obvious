@@ -112,7 +112,7 @@ def s_only(S, T):
 
     def anim(t, lt, u):
         x.set(.4 + .2 * t, 2 + t, t)
-        zi(T, t, z, (.66, -.18, 1.38, -.6, .8), (-.32, -.22, .95, -.2, .6), 1, yaw=.25, tilt=.05, brows=.3, blink=lt - .8)
+        zi(T, t, z, (.66, -.18, 1.38, -.6, .8), (-.30, -.19, .98, 1.05, .35), 1, yaw=.25, tilt=.05, brows=.3, blink=lt - .8)
         cam((lerp(.45, -.25, ease(u)), lerp(-.80, -.55, u), lerp(1.55, 1.38, u)), (.12, 1.8, 1.20), 22, roll=lerp(-.04, .04, u))
         return {}
     return anim
@@ -202,7 +202,7 @@ def s_perhaps(S, T):
         k = ease(seg(u, .05, .5))
         g_.location = (lerp(.45, .18, k), lerp(1.35, 1.15, k), lerp(.42, 1.26, k))
         g_.rotation_euler = (0, 1.2 * t, .3)
-        zi(T, t, z, (lerp(.62, .52, k), -.50, lerp(.72, 1.18, k), -.3, .4), (-.30, -.20, .95, -.2, .6), 1, yaw=.25, pitch=.10, brows=-.2, blink=lt - .7)
+        zi(T, t, z, (lerp(.62, .52, k), -.50, lerp(.72, 1.18, k), -.3, .4), (-.30, -.19, .98, 1.05, .35), 1, yaw=.25, pitch=.10, brows=-.2, blink=lt - .7)
         cam((lerp(-.50, .30, ease(u)), lerp(-.75, -.55, u), lerp(1.35, 1.28, u)), (.10, 1.8, lerp(.95, 1.08, u)), 22, roll=lerp(-.04, .04, u))
         return {}
     return anim

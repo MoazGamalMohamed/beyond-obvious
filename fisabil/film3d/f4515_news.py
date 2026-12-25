@@ -439,7 +439,7 @@ def s_lolly(S, T):
         a = Vector((.60, 3.10, 1.155))
         z.location = (-.42, 3.35, .31)
         h = (lerp(.62, .34, g), lerp(-.34, -.32, g), lerp(.86, 1.45, g))
-        zi(T, t, z, (*h, .1, .6), (-.26, -.26, 1.0, -.1, .1), 1, yaw=lerp(.5, .1, g), pitch=-.10 * g, brows=1., blink=lt - .8)
+        zi(T, t, z, (*h, .1, .6), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.5, .1, g), pitch=-.10 * g, brows=1., blink=lt - .8)
         c = Vector(z.location) + Vector(h) + Vector((.0, -.08, .26))
         LP.location = a.lerp(c, g) if g > 0 else a
         LP.rotation_euler = (0, .06 * math.sin(3 * t) * g, .5 * math.sin(1.3 * t))

@@ -370,7 +370,7 @@ def s_cafe(S, T):
         up = ease(seg(u, .10, .60))
         z.location = (-2.05, 5.2, 0)
         P1 = (.60, -.10, lerp(1.10, 1.70, up))
-        zi(T, t, z, P1 + (.1, .3), (-.42, -.22, 1.02, -.1, .3), 1, yaw=lerp(.4, -.45, up), pitch=-.05, lean=.02, brows=.4, blink=lt - 1.8)
+        zi(T, t, z, P1 + (.1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.4, -.45, up), pitch=-.05, lean=.02, brows=.4, blink=lt - 1.8)
         p = Vector(z.location) + Vector(P1)
         TP.location, TP.rotation_euler = p + Vector((.20, 0, .02)), (0, .62, 0)
         a = p + Vector((.60, 0, -.05))

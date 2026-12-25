@@ -118,7 +118,7 @@ def s_parlour(S, T):
             pass
         bu(T, t, lt, b, 1.28, 3.55, -.30, z=0, look=(-.5, -.1), wide=.9, brow=-.3 + 1.1 * seg(u, .5, .6), tilt=.05 * math.sin(3 * t), arms=(1.35, 1.35), blink=lt - 1.0)
         z.location = (-1.85, 3.55, 0)
-        zi(T, t, z, (.34, -.36, 1.08, .2, .2), (-.24, -.40, 1.06, -.2, .2), ease(seg(u, .5, .7)), yaw=.5, brows=.5, tilt=.10, blink=lt - .7)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.24, -.40, 1.06, -.2, .2), ease(seg(u, .5, .7)), yaw=.5, brows=.5, tilt=.10, blink=lt - .7)
         dolly(u, (-.75, -.45, 1.15), (.45, -.35, 1.45), (.0, 3.0, 1.02), (.15, 3.0, 1.05), 23, (-.05, .05))
         return {}
     return anim
@@ -309,7 +309,7 @@ def s_eyes(S, T):
         KL.data.energy = KE * (1 - .72 * off)
         z.location = (1.62, 3.0, 0)
         bl = math.sin(PI * seg(u, .60, .70))
-        zi(T, t, z, (.26, -.36, 1.06, .2, .2), (-.14, -.46, 1.26, -.1, .3), 1, yaw=-.25, pitch=.10 * bl, lean=.10 * bl, brows=.6, blink=lt - 1.4)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.14, -.46, 1.26, -.1, .3), 1, yaw=-.25, pitch=.10 * bl, lean=.10 * bl, brows=.6, blink=lt - 1.4)
         CD.location = (1.45, 2.50, 1.24)
         bu(T, t, lt, b, -1.55, 2.95, .50, z=0, look=(.6, .1), wide=.8 + .6 * g, brow=1., tilt=.07, arms=(.9, 1.0), blink=lt - 1.1)
         dolly(u, (.55, -.45, 1.20), (-.25, .05, 1.38), (.05, 3.0, 1.20), (.05, 3.0, 1.26), 23, (.05, -.04))
@@ -444,7 +444,7 @@ def s_shadow(S, T):
         AP.rotation_euler.y = 9 * max(0, q - .3)
         z.location = (1.95, 2.95, 0)
         tp = .06 * math.sin(PI * seg(u, .34, .40))
-        zi(T, t, z, (.26, -.34, 1.02, .2, .2), (-.52, -.16, 1.24 + tp, -.4, .2), 1, yaw=-.45, brows=.7, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.52, -.16, 1.24 + tp, -.4, .2), 1, yaw=-.45, brows=.7, blink=lt - .8)
         a, c2 = Vector((1.42, 2.80, 1.24 + tp)), Vector((c.x + .28, 3.45, c.z + .05 + tp))
         c2 = a + (c2 - a).normalized() * .95
         PT_.location = (a + c2) / 2
@@ -574,7 +574,7 @@ def s_dinner(S, T):
             no += math.sin(PI * seg(u, a + .06, a + .22))
         e.put(S0.even([(.05 + .03 * no, 3.35, 1.42 + .02 * math.sin(3 * t)), (.05, 3.42, 1.1), (.10, 3.5, .7), (.35, 3.5, .4), (.8, 3.4, .5), (.95, 3.05, .72), (.80, 2.82, .84), (lerp(.60, .25, min(1, no)), 2.68, .86)]), t, look=(.2 - 1.1 * min(1, no), .3), lids=.55 * min(1, no), wide=.5, yaw=.10 - .75 * min(1, no), nod=-.12 * min(1, no), blink=9, brow=.9, smile=-.3)
         z.location = (1.62, 3.35, 0)
-        zi(T, t, z, (.30, -.30, 1.02, .2, .2), (-.50, -.44, 1.28 + .10 * math.sin(6 * t) * .3, -.4, .3), 1, yaw=-.5, brows=.6, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.50, -.44, 1.28 + .10 * math.sin(6 * t) * .3, -.4, .3), 1, yaw=-.5, brows=.6, blink=lt - .8)
         bu(T, t, lt, b, -1.62, 2.95, .55, z=0, look=(.6, -.3), wide=.9, brow=.8, tilt=.08 * math.sin(3 * t), arms=(1.0, 1.35), blink=lt - 1.2)
         dolly(u, (-.65, -.45, 1.55), (.40, -.30, 1.45), (.0, 3.0, 1.02), (.05, 3.0, 1.05), 23, (-.05, .05))
         return {}
@@ -605,7 +605,7 @@ def s_leave(S, T):
         bu(T, t, lt, b, -.86, 2.80, .95, z=-.12 * k, look=(.6, .4 - .9 * bw), wide=.6, brow=1.2, tilt=.05, nod=.30 * bw, arms=(1.0, 1.25), blink=lt - 1.1)
         CPE.location, CPE.rotation_euler, CPE.scale = (-1.32, 2.42, 1.05 + .01 * math.sin(2 * t)), (.5, .3, .2), (.85,) * 3
         z.location = (1.78, 3.35, 0)
-        zi(T, t, z, (.26, -.36, 1.02, .1, .2), (-.18, -.40, 1.26, -.1, .3), ease(seg(u, .3, .5)), yaw=-.45, brows=.5, tilt=.12, blink=lt - .8)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.18, -.40, 1.26, -.1, .3), ease(seg(u, .3, .5)), yaw=-.45, brows=.5, tilt=.12, blink=lt - .8)
         dolly(u, (.65, -.50, 1.05), (-.35, -.20, 1.35), (.10, 3.0, 1.02), (.0, 3.0, 1.08), 23, (.05, -.05))
         return {}
     return anim

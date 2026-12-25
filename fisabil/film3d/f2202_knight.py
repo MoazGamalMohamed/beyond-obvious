@@ -259,7 +259,7 @@ def s_face(S, T):
         k = ease(seg(u, .1, .8))
         z.location, z.rotation_euler = (-2.62, 1.32, -.42), (0, 0, PI - 1.9)
         h = Vector((-.10 - .08 * k, -.46, 1.10 + .015 * g))
-        zi(T, t, z, (.26, -.30, 1.08, -.2, .5), (h.x, h.y, h.z, .1, .8), 1, yaw=.10, pitch=.26, brows=.8, blink=lt - 2.1)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (h.x, h.y, h.z, .1, .8), 1, yaw=.10, pitch=.26, brows=.8, blink=lt - 2.1)
         LA.location, LA.rotation_euler = z.matrix_basis @ (h + Vector((0, -.03, -.03))), (.05 * g, .05 * g, 0)
         cam((lerp(-1.0, -1.40, ease(u)), lerp(-.35, .35, u), lerp(1.05, .80, u)), (lerp(-2.15, -1.85, u), 1.8, lerp(.72, .52, u)), 25, roll=lerp(-.05, .05, u))
         return {}

@@ -119,7 +119,7 @@ def s_back(S, T):
         bu(T, t, lt, b, bx, by, .3 + (a if q else 0), look=(.3, .8 * (1 - f)), wide=1.35, brow=1., tilt=.08 * math.sin(6 * t), arms=(2.4 + .2 * math.sin(6 * t), 2.4 - .2 * math.sin(6 * t)) if not q else (1.2, 1.2), blink=lt - 1.6)
         z.location = (1.55, 4.2, 0)
         w = ease(seg(u, hit + .1, hit + .2))
-        zi(T, t, z, (.26, -.26, 1.05, .1, .6), (lerp(-.34, -.42, w), -.24, lerp(1.45, 1.10, w), -.1, .7), 1, yaw=-.5, pitch=-.14 * (1 - w), brows=1., blink=lt - .9)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(-.34, -.42, w), -.24, lerp(1.45, 1.10, w), -.1, .7), 1, yaw=-.5, pitch=-.14 * (1 - w), brows=1., blink=lt - .9)
         dolly(u, (-.40, -.45, 1.10), (.15, -.25, 1.35), (.05, 4.2, 1.45), (.0, 4.0, 1.10), 27, (-.06, .05))
         return {}
     return anim
@@ -333,7 +333,7 @@ def s_most(S, T):
         z.location = (lerp(-1.35, -1.12, u), 3.05, 0)
         c = Vector(z.location) + Vector((.46, -.24, 1.15))
         TR.location = c + Vector((.02, -.02, .06))
-        zi(T, t, z, (.44, -.24, 1.15, .1, .9), (-.28, -.26, 1.0, -.1, .4), 1, yaw=.60, brows=.7, blink=lt - 1.)
+        zi(T, t, z, (.44, -.24, 1.15, .1, .9), (-.30, -.19, .98, 1.05, .35), 1, yaw=.60, brows=.7, blink=lt - 1.)
         dolly(u, (-.35, .35, 1.45), (.45, .65, 1.30), (-.05, 3.8, 1.18), (.30, 3.8, 1.12), 29, (.04, -.04))
         return {}
     return anim
@@ -408,7 +408,7 @@ def s_died(S, T):
         z.location = (lerp(-1.25, .55, ease(seg(u, .0, .56))), 4.35, 0)
         x = lerp(-.40, 1.36, min(1, g / 5)) if u < .5 else lerp(1.36, 1.55, ease(seg(u, .74, .84)))
         h = Vector((x, 3.50, .98 + .06 * abs(math.sin(PI * g)) * (u < .5))) - Vector(z.location)
-        zi(T, t, z, (h.x if h.x > .1 else .1, max(-.62, h.y), h.z, .1, .1), (-.32, -.40, .98, -.1, .3), 1, yaw=.25, pitch=.24, lean=.06, brows=.8, blink=lt - 1.2)
+        zi(T, t, z, (h.x if h.x > .1 else .1, max(-.62, h.y), h.z, .1, .1), (-.30, -.19, .98, 1.05, .35), 1, yaw=.25, pitch=.24, lean=.06, brows=.8, blink=lt - 1.2)
         dolly(u, (-.35, .45, 1.45), (.75, .85, 1.25), (.0, 3.9, 1.12), (.85, 3.8, .98), 29, (.04, -.03))
         return {}
     return anim

@@ -275,7 +275,7 @@ def s_shine(S, T):
         l.set(0)
         x.set(1.6 * t, 1)
         b.location = (0, -.05, lerp(1.35, .70, (lt * .7) % 1))
-        zi(T, t, z, (.52, -.42, 1.20, -.6, .3), (-.30, -.20, .95, -.2, .6), 1, yaw=.45, brows=.8, blink=lt - 1.)
+        zi(T, t, z, (.52, -.42, 1.20, -.6, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.45, brows=.8, blink=lt - 1.)
         bu(T, t, lt, bb, 1.35, 1.65, -.7, look=(-.8, .2), wide=.8, brow=.3, tilt=-.08, arms=(1.6, 1.3), blink=lt - .7)
         cam((lerp(.70, -.25, ease(u)), lerp(-1.6, -1.05, u), lerp(1.55, 1.25, u)), (.0, 2.3, 1.10), 21, roll=lerp(.04, -.04, u))
         return {}

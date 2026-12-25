@@ -279,7 +279,7 @@ def s_photo(S, T):
             o.location = (-.60 + .9 * x * e, 4.95 - .7 * e * v, 1.15 + .8 * e * v * (1 + .5 * y)) if 0 < e < 1 else (0, 0, -9)
         z.location = (3.35, 6.0, 0)
         c = seg(u, .84, .90)
-        zi(T, t, z, (.36, -.28, 1.05, .1, .3), (lerp(-.36, -.54, g), lerp(-.28, -.10, g), lerp(1.08, 1.46, g) + .04 * math.sin(20 * t) * (0 < c < 1), -.1, .3), 1, yaw=-.40, pitch=-.12 * g, lean=0, brows=.9, blink=lt - 2.4)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (lerp(-.36, -.54, g), lerp(-.28, -.10, g), lerp(1.08, 1.46, g) + .04 * math.sin(20 * t) * (0 < c < 1), -.1, .3), 1, yaw=-.40, pitch=-.12 * g, lean=0, brows=.9, blink=lt - 2.4)
         dolly(ease(u), (-1.25, .75, 1.35), (.75, -.2, 1.75), (-1.1, 6.2, 1.10), (.75, 7.2, 1.62), lerp(26, 22, ease(u)), (.04, -.04))
         return {}
     return anim

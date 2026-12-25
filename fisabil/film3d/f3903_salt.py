@@ -69,7 +69,7 @@ def s_streets(S, T):
         for w_ in wh2:
             w_.rotation_euler.y = -5 * u / .39
         bu(T, t, lt, b, -.80, 3.0, .15, wide=1., look=(.6 * math.sin(2.4 * t), .2), brow=-.3, tilt=.1 * math.sin(3 * t), arms=(.7, 1.5 + .2 * math.sin(6 * t)), blink=lt - 1.2)
-        zi(T, t, z, (.34, -.24, 1.02, .3, .4), (-.32, -.2, .98, .1, .5), 1, yaw=.35 - .3 * u, brows=.6, blink=lt - 1.7)
+        zi(T, t, z, (.34, -.24, 1.02, .3, .4), (-.30, -.19, .98, 1.05, .35), 1, yaw=.35 - .3 * u, brows=.6, blink=lt - 1.7)
         dolly(u, (-.35, -1.9, .75), (-.65, -.9, 1.05), (.35, 6.0, 1.45), (.15, 5.0, 1.25), 21, (-.05, .05))
         return {}
     return anim
@@ -104,7 +104,7 @@ def s_sixty(S, T):
             OK.ES(m, .10 + 1.1 * (i < k) + 1.6 * max(0, 1 - abs(i - k) / 3))
         x = -1.6 + 1.5 * ((k % 30) / 30)
         l_.rotation_euler = (Vector((x, 3.8, 1.75)) - Vector((-2, 2.2, 2.0))).to_track_quat("-Z", "Y").to_euler()
-        zi(T, t, z, (.44, -.42, 1.28 + .02 * math.sin(2 * t), .8, .1), (-.32, -.2, .98, .1, .5), ease(seg(lt, .1, .5)), yaw=.10 - .3 * seg(u, .5, .7), pitch=-.04, brows=.5, blink=lt - 1.6)
+        zi(T, t, z, (.44, -.42, 1.28 + .02 * math.sin(2 * t), .8, .1), (-.30, -.19, .98, 1.05, .35), ease(seg(lt, .1, .5)), yaw=.10 - .3 * seg(u, .5, .7), pitch=-.04, brows=.5, blink=lt - 1.6)
         f.pose(t, look=(-.4, .2), wide=.2, brow=.4, yaw=.25, tilt=.04 * math.sin(2 * t), blink=lt - 1.1, a=(.24, -.24, .74), b=(-.36, -.34, .92))
         dolly(u, (-1.3, -.4, 1.35), (.05, -.2, 1.50), (-1.0, 3.6, 1.50), (-.25, 3.6, 1.55), 24, (-.03, .03))
         return {}
@@ -153,7 +153,7 @@ def s_house(S, T):
     pf = R.puff(40, 3, (.80, .62, .36))
 
     def anim(t, lt, u):
-        zi(T, t, z, (.50, -.36, 1.30 + .35 * u, .9, .1), (-.32, -.2, .98, .1, .5), ease(seg(lt, .1, .5)), yaw=.12 + .25 * seg(u, .3, .6), pitch=-.10 * u, brows=.6, blink=lt - 1.2)
+        zi(T, t, z, (.50, -.36, 1.30 + .35 * u, .9, .1), (-.30, -.19, .98, 1.05, .35), ease(seg(lt, .1, .5)), yaw=.12 + .25 * seg(u, .3, .6), pitch=-.10 * u, brows=.6, blink=lt - 1.2)
         for i, e in enumerate(FL):
             k = seg(lt, .25 + .24 * i, .55 + .24 * i)
             e.location.z = i * H0 + 1.2 * (1 - ease(k)) * (k > 0) + 0.05 * math.sin(PI * seg(lt, .55 + .24 * i, .75 + .24 * i))
@@ -194,7 +194,7 @@ def s_pillar(S, T):
     q = np.random.default_rng(6).random((70, 3))
 
     def anim(t, lt, u):
-        zi(T, t, z, (.46, -.44, 1.32, 1.0, .1), (-.32, -.2, .98, .1, .5), ease(seg(lt, .1, .5)), yaw=.35 - .55 * seg(u, .45, .7), brows=.7, blink=lt - 1.)
+        zi(T, t, z, (.46, -.44, 1.32, 1.0, .1), (-.30, -.19, .98, 1.05, .35), ease(seg(lt, .1, .5)), yaw=.35 - .55 * seg(u, .45, .7), brows=.7, blink=lt - 1.)
         l_.rotation_euler = (Vector((.6, 3.6, lerp(.8, 3.2, u))) - l_.location).to_track_quat("-Z", "Y").to_euler()
         P_ = np.column_stack([-.35 + 2.2 * q[:, 0], 3.40 + 0 * q[:, 0], .3 + 4 * q[:, 1]])
         gl.set(P_, .010 * np.maximum(0, np.sin(3 * t + 40 * q[:, 2])) ** 6)

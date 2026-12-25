@@ -87,7 +87,7 @@ def s_laughers(S, T):
             q.pose(t + i, look=(-.5 + .3 * s, -.5), brow=.7, nod=.14 + .05 * s, tilt=.06 * s, a=(.14, -.38 if i == 0 else -.28, .85 if i == 0 else .62), b=(-.14, -.38 if i == 0 else -.28, .85 if i == 0 else .62), blink=(t + .7 * i) % 2.5)
         f.E.location = (-.62 + .02 * math.sin(3 * t), 1.12, 1.06)
         f.set(t, .5, (.8, .1), .10 * math.sin(2 * t))
-        zi(T, t, z, (.44, -.28, 1.04, .0, .6), (.02, -.46, .98, .0, .7), 1, yaw=.35, pitch=.05, brows=.5, blink=lt - .9)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (.02, -.46, .98, .0, .7), 1, yaw=.35, pitch=.05, brows=.5, blink=lt - .9)
         dolly(u, (-.95, -1.55, 1.25), (.95, -1.65, 1.35), (-.15, 1.7, .98), (1.15, 1.7, 1.0), 21, (.04, -.04))
         return {}
     return anim
@@ -409,7 +409,7 @@ def s_who(S, T):
         for i, p in enumerate(pk):
             p.location.z = .03 + .13 * k * (i == 1) + .01 * abs(math.sin(16 * t)) * (1 - k)
         s = .010 * math.sin(37 * t)
-        zi(T, t, z, (.36, -.40, .98, .0, .7), (.06, -.44, .86, .0, .7), 1, yaw=.45, pitch=.10, brows=1., blink=9)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (.06, -.44, .86, .0, .7), 1, yaw=.45, pitch=.10, brows=1., blink=9)
         bu(T, t, lt, b, .02 + s, 1.46, .35, z=.36 + s, look=(.8, -.8), wide=1., brow=1., tilt=-.16 + s, arms=(2.3, 1.5), blink=9, shake=1.)
         dolly(u, (.75, -1.55, 1.35), (.15, -1.25, 1.15), (.15, 1.7, 1.15), (.30, 1.7, .98), 21, (-.05, .07))
         return {}

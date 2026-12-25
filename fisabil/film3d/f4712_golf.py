@@ -182,7 +182,7 @@ def s_gone(S, T):
         A1.rotation_euler, A2.rotation_euler, BK.rotation_euler = (0, .18 * nib, 0), (0, -.30 * nib, 0), (0, .5 * nib, 0)
         PF.put(t, (.9, 9.6, .3), (-.1, -.1, .2), .9 * math.sin(PI * seg(u, .30, .92)))
         dn = seg(u, .80, .90)
-        zi(T, t, z, (lerp(.56, .34, dn), lerp(-.20, -.26, dn), lerp(1.22, .92, dn), .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.62, pitch=.06 * dn, brows=1.2, blink=lt - 1.9)
+        zi(T, t, z, (lerp(.56, .34, dn), lerp(-.20, -.26, dn), lerp(1.22, .92, dn), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.62, pitch=.06 * dn, brows=1.2, blink=lt - 1.9)
         FR.location, FR.rotation_euler = (lerp(-.05, -.10, dn), lerp(3.55, 3.3, dn), lerp(1.32, .62, dn)), (.05 + .9 * dn, 0, -.05)
         dolly(u, (-.45, -.15, 1.25), (.15, -.45, 1.45), (.10, 5.5, 1.08), (.12, 5.5, 1.02), 27, (.04, -.04))
         return {}
@@ -291,7 +291,7 @@ def s_golf(S, T):
         p0, p1 = Vector((x + .08, y - .40, H(x, y) + .035)), Vector((.95, 5.98, H(.95, 6.0) + .03))
         BA.location = p0.lerp(p1, e) + Vector((.9 * math.sin(PI * e), 0, 1.6 * math.sin(PI * e)))
         g = seg(u, .10, .24)
-        zi(T, t, z, (lerp(.30, .48, g), -.10, lerp(1.0, 1.32, g), .1, .4), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.60, brows=lerp(1.2, .7, g), blink=lt - 1.6)
+        zi(T, t, z, (lerp(.30, .48, g), -.10, lerp(1.0, 1.32, g), .1, .4), (-.30, -.19, .98, 1.05, .35), 1, yaw=.60, brows=lerp(1.2, .7, g), blink=lt - 1.6)
         dolly(u, (-.55, -.65, 1.65), (.35, -.35, 1.95), (.05, 6.4, .55), (.10, 6.4, .72), 25, (.05, -.05))
         return {}
     return anim
@@ -390,7 +390,7 @@ def s_photo(S, T):
         PG[1].location, PG[1].rotation_euler = B_.lerp(C_, ease(q)) + Vector((0, -.1, .25 * math.sin(PI * q))), (2 * q, q, 0)
         PG[2].location = C_
         w = math.sin(PI * q)
-        zi(T, t, z, (lerp(.40, .56, w), -.14, lerp(1.0, .92, w), .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.55, brows=.8, blink=lt - 1.8)
+        zi(T, t, z, (lerp(.40, .56, w), -.14, lerp(1.0, .92, w), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, brows=.8, blink=lt - 1.8)
         dolly(u, (-.55, .25, 1.05), (.35, .05, 1.55), (-.05, 4.6, 1.05), (.10, 4.6, 1.08), 26, (.05, -.05))
         return {}
     return anim

@@ -221,7 +221,7 @@ def s_tale(S, T):
         ey.put(look=(.5, .2), wide=1.3, blink=lt - 1.6, brow=.8)
         z.location = (-1.05, 3.1, 0)
         k = ease(seg(u, .5, .6))
-        zi(T, t, z, (lerp(.22, .30, k), lerp(-.30, -.32, k), lerp(1.02, 1.28, k), .1, .6), (-.26, -.24, 1.0, -.1, .1), 1, yaw=.60, pitch=-.03, tilt=.10 * k, brows=1., blink=lt - .8)
+        zi(T, t, z, (lerp(.22, .30, k), lerp(-.30, -.32, k), lerp(1.02, 1.28, k), .1, .6), (-.30, -.19, .98, 1.05, .35), 1, yaw=.60, pitch=-.03, tilt=.10 * k, brows=1., blink=lt - .8)
         dolly(u, (-.35, -.95, 1.45), (.05, -1.35, 1.50), (-.15, 4.0, 1.10), (-.10, 4.0, 1.15), 27, (-.05, .04))
         return {}
     return anim

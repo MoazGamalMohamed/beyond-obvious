@@ -234,7 +234,7 @@ def s_clever(S, T):
         k = ease(seg(u, .12, .42))
         a = 1.0 + 1.3 * max(0, lt - .42 * lt / max(u, 1e-3))
         p.set(a)
-        zi(T, t, z, (lerp(.55, .62, k), -.50, lerp(1.10, 1.32, k), -.5, .2), (-.30, -.20, .95, -.2, .6), 1, yaw=lerp(.5, .1, seg(u, .55, .7)), brows=.8, blink=lt - 1.1)
+        zi(T, t, z, (lerp(.55, .62, k), -.50, lerp(1.10, 1.32, k), -.5, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=lerp(.5, .1, seg(u, .55, .7)), brows=.8, blink=lt - 1.1)
         cam((lerp(.50, -.25, ease(u)), lerp(-.75, -.50, u), lerp(1.40, 1.32, u)), (.05, 1.7, 1.24), 22, roll=lerp(-.04, .04, u))
         return {}
     return anim
@@ -379,7 +379,7 @@ def s_middles(S, T):
         p.set(1.2 * t)
         for m in L_:
             OK.ES(m, .8 + 1.4 * (.5 + .5 * math.sin(8 * t)))
-        zi(T, t, z, (.60, -.42, 1.28, -.6, .05), (-.30, -.20, .95, -.2, .6), 1, yaw=.42, pitch=.03, brows=.9, blink=lt - .8)
+        zi(T, t, z, (.60, -.42, 1.28, -.6, .05), (-.30, -.19, .98, 1.05, .35), 1, yaw=.42, pitch=.03, brows=.9, blink=lt - .8)
         cam((lerp(-.35, .50, ease(u)), lerp(-.65, -.05, ease(u)), lerp(1.45, 1.38, u)), (lerp(.05, .38, ease(u)), 1.9, 1.28), 23, roll=lerp(.05, -.04, u))
         return {}
     return anim

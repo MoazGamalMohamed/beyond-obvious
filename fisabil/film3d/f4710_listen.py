@@ -251,7 +251,7 @@ def s_silence(S, T):
         g = seg(u, .74, .80)
         p = seg(u, .70, .84)
         ct = seg(u, .84, .88)
-        zi(T, t, z, (lerp(lerp(.30, .46, ks[1]), .42, g), -.26, lerp(lerp(.80, 1.20, ks[1]), 1.05, g), .1, .3), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.60, pitch=lerp(.10, .02, ks[1]), brows=lerp(.5, 1.2, ks[2]), blink=lt - 2.4)
+        zi(T, t, z, (lerp(lerp(.30, .46, ks[1]), .42, g), -.26, lerp(lerp(.80, 1.20, ks[1]), 1.05, g), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.60, pitch=lerp(.10, .02, ks[1]), brows=lerp(.5, 1.2, ks[2]), blink=lt - 2.4)
         PN.location, PN.rotation_euler = ((-.72, 3.25, lerp(2.3, 1.12, p * p)) if u < .84 else (-.75, 3.28, 1.10)) if p > 0 else (0, 0, -9), (.3, .5 + 3 * p, 0)
         for i, o in enumerate(RG):
             e = min(1, max(0, seg(u, .84, .99) * 1.4 - .2 * i))
@@ -464,7 +464,7 @@ def s_quality(S, T):
             E.scale = (s, s, s)
         g = seg(u, .56, .68)
         n = seg(u, .74, .80)
-        zi(T, t, z, (lerp(lerp(.56, .62, k), .34, g), lerp(-.02, -.28, g), lerp(1.02 + .42 * k, 1.18, g), .1, .3), (-.26, -.26, 1.0, -.1, .3), 1, yaw=.68, lean=.14 * g * (1 - n), pitch=.12 * g + .06 * math.sin(9 * t) * n, brows=lerp(.5, 1.2, g), blink=.05 if .60 < u < .76 else lt - 1.1)
+        zi(T, t, z, (lerp(lerp(.56, .62, k), .34, g), lerp(-.02, -.28, g), lerp(1.02 + .42 * k, 1.18, g), .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.68, lean=.14 * g * (1 - n), pitch=.12 * g + .06 * math.sin(9 * t) * n, brows=lerp(.5, 1.2, g), blink=.05 if .60 < u < .76 else lt - 1.1)
         dolly(u, (-.35, .35, 1.25), (.25, .85, 1.25), (.05, 4.0, 1.02), (.12, 4.0, 1.05), 27, (-.05, .05))
         return {}
     return anim

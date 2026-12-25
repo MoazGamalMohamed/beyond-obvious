@@ -338,7 +338,7 @@ def s_inside(S, T):
         IR.location, PU.location = (.05 + .02 * math.sin(3 * t), -.004, .01), (.055 + .02 * math.sin(3 * t), -.014, .01)
         PU.scale = (.040 + .025 * g, .008, .040 + .025 * g)
         z.location = (-2.65, 6.6, .12 * abs(math.sin(4 * t)) * g)
-        zi(T, t, z, (.44, -.26, 1.12, .1, .3), (-.36, -.26, 1.02, -.1, .3), 1, yaw=.55, pitch=-.05, lean=.10, brows=1.1, blink=lt - 1.2)
+        zi(T, t, z, (.44, -.26, 1.12, .1, .3), (-.30, -.19, .98, 1.05, .35), 1, yaw=.55, pitch=-.05, lean=.10, brows=1.1, blink=lt - 1.2)
         dolly(ease(u), (-.95, .35, 1.35), (.15, .85, 1.55), (-.35, 6, 1.35), (.40, 6, 1.35), lerp(23, 25, u), (-.04, .05))
         return {}
     return anim
@@ -350,6 +350,7 @@ def s_match(S, T):
     room(0, 8.4, 9)
     A_ = slab(None, (0, 0, 0), 2.4)
     B_ = slab(None, (0, 0, 0), 2.4)
+    JN = hb(glow("b_wln", (1, .93, .74), 1.5), None, (0, 0, -9), (.16, .012, .030), bevel=.01)
     b = clerk()
     z = ziad((0, 0, 0))
     r = random.Random(4)
@@ -369,8 +370,9 @@ def s_match(S, T):
         q = ease(seg(u, .04, .34))
         sh = .02 * math.sin(50 * t) * math.exp(-14 * max(0, u - .34)) * (u > .34)
         fl = .04 * math.sin(2 * t)
-        A_.location, A_.rotation_euler = (lerp(-4.5, -.41, q), 5.7, 1.62 + fl + .7 * math.sin(PI * q) + sh), (0, 1.8 * (1 - q), 0)
-        B_.location, B_.rotation_euler = (lerp(4.7, .45, q), 5.7, 1.62 + fl - .5 * math.sin(PI * q) - sh), (0, -2.1 * (1 - q), 0)
+        A_.location, A_.rotation_euler = (lerp(-4.5, -.60, q), 5.7, 1.62 + fl + .7 * math.sin(PI * q) + sh), (0, 1.8 * (1 - q), 0)
+        B_.location, B_.rotation_euler = (lerp(4.7, .60, q), 5.7, 1.62 + fl - .5 * math.sin(PI * q) - sh), (0, -2.1 * (1 - q), 0)
+        JN.location = (0, 5.205, 1.62 + fl + .01) if u > .34 else (0, 0, -9)
         for o, a, v in SPK:
             e = seg(u, .33, .33 + .22 * v)
             o.location = (.02 + 1.6 * v * e * math.cos(a), 5.1, 1.64 + 1.4 * v * e * math.sin(a) - .5 * e * e) if 0 < e < 1 else (0, 0, -9)

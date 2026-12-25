@@ -360,7 +360,7 @@ def s_who(S, T):
         k = ease(seg(u, .05, .50))
         z.location, z.rotation_euler = (.0, .98, z0 - lerp(.62, .20, k)), (lerp(.22, .10, k), 0, .0)
         q = ease(seg(u, .55, .72))
-        zi(T, t, z, (.30, -.40, 1.02, -.2, .4), (-.16, lerp(-.40, -.50, q), lerp(1.0, .92, q), -.3, .6), 1, yaw=lerp(-.25, .30, ease(seg(u, .3, .55))), pitch=lerp(.25, .0, k), brows=lerp(.5, 1., k), lids=.5 * k, blink=lt - .4)
+        zi(T, t, z, (.30, -.19, .98, 1.05, .35), (-.16, lerp(-.40, -.50, q), lerp(1.0, .92, q), -.3, .6), 1, yaw=lerp(-.25, .30, ease(seg(u, .3, .55))), pitch=lerp(.25, .0, k), brows=lerp(.5, 1., k), lids=.5 * k, blink=lt - .4)
         cam((lerp(-.35, .20, ease(u)), lerp(-.95, -.55, ease(u)), lerp(.85, 1.15, u) + z0), (0, .8, lerp(.95, 1.12, u) + z0), 24, roll=lerp(.05, -.05, u))
         return {}
     return anim

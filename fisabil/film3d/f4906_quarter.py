@@ -309,7 +309,7 @@ def s_table(S, T):
             c.put(t, (x, y, 1.02 + .5 * (1 - on)) if on > .02 else (0, 0, -9), .4 * math.sin(i), .34, (0, .1), -1., .9 * abs(math.sin(8 * t + i)) * on, .5, 0, 0, 0, .9)
         w = math.sin(3 * t)
         z.rotation_euler = (0, 0, .45)
-        zi(T, t, z, (.52, -.10, 1.18 + .06 * w, .1, .2), (-.28, -.24, 1.0, -.1, .3), 1, yaw=.45 - .9 * ease(seg(u, .84, .92)), pitch=.12, brows=.8, blink=lt - 1.8)
+        zi(T, t, z, (.52, -.10, 1.18 + .06 * w, .1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.45 - .9 * ease(seg(u, .84, .92)), pitch=.12, brows=.8, blink=lt - 1.8)
         F_[8].put(t, (-2.13, 4.80, lerp(2.6, 1.335, ease(seg(u, .66, .78)))) if u > .64 else (0, 0, -9), .5, .62, (.3, .2), -.6, 0, 0, 0, 0, .3 * math.sin(2 * t), .8, 1 - seg(u, .74, .79))
         a = lerp(-.4, .9, u)
         bu(T, t, lt, b, .35 + .72 * math.cos(a) * k, 4.9 - .62 * math.cos(a * .5) * k - .02, .2, z=.82, look=(0, .3), wide=1.3, brow=1.2, tilt=.10 * math.sin(8 * t), arms=(1.8, 1.8), blink=lt - 9)

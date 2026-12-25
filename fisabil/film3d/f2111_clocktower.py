@@ -423,7 +423,7 @@ def s_waiting(S, T):
         g = math.sin(lt * 2.4)
         k = ease(seg(u, .05, .35))
         z.location, z.rotation_euler = (-.38, 1.20, 0), (lerp(0, .10, k), 0, .42)
-        zi(T, t, z, (lerp(.28, .40, k), lerp(-.26, -.50, k), lerp(1.04, 1.18, k) + .015 * g, -.1, .2), (-.26, -.24, 1.03, .1, .3), 1, yaw=.18, pitch=lerp(.12, .26, k), brows=.7, blink=lt - 1.2)
+        zi(T, t, z, (lerp(.28, .40, k), lerp(-.26, -.50, k), lerp(1.04, 1.18, k) + .015 * g, -.1, .2), (-.30, -.19, .98, 1.05, .35), 1, yaw=.18, pitch=lerp(.12, .26, k), brows=.7, blink=lt - 1.2)
         cam((lerp(1.0, -.25, ease(u)), lerp(-1.05, -.80, u), lerp(1.15, 1.25, u)), (lerp(.05, -.06, u), .78, lerp(1.18, 1.22, u)), 25, roll=lerp(.06, -.05, u))
         return {}
     return anim
