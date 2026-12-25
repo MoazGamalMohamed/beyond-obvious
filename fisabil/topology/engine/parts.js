@@ -36,3 +36,14 @@ export function chip(x, y, s, o = {}) { group(x, y, s, () => { const g = B.g; B.
 export const into = (x, y) => { ring(x, y, 17, { c: K.p, w: 3.5, a: .75 }); for (const k of [-1, 1]) line([[x - 12, y - 12 * k], [x + 12, y + 12 * k]], { c: K.p, w: 3.5, a: .75 }); };          // field going into the picture
 export const ball = (x, y, r, c0, c1) => { const g = B.g, G = g.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r); G.addColorStop(0, c0); G.addColorStop(1, c1); g.fillStyle = G; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
 export const lattice = (x, y, nx, ny, s, f) => { for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) f(x + (i - (nx - 1) / 2) * s, y + (j - (ny - 1) / 2) * s, i, j); };
+// the file that comes with a lecture: a folder opens and three sheets fly out. cues = three words of the line id, names = their captions; proof() and screen() draw round 0, 0; n = number of solved problems
+export const dossier = (id, { cues, names, proof, screen, n }) => {
+  const t = B.T, end = at(id, 'e'), fo = pop(id, -.05, .5), op = ss(at(id) - .05, at(id, cues[0]) - .1, t);
+  if (fo > 0) group(960, 930, .72 * fo, () => alpha(Math.min(1, fo), () => { B.rrect(-250, -160, 200, 80, 18, '#c98b3c'); B.rrect(-250, -130, 500, 330, 18, '#c98b3c'); }));
+  cues.forEach((c, i) => { const s0 = at(id, c) - .25, u = lin(0, .7, t - s0); if (u <= 0) return; const e = 1 - (1 - u) ** 3, x = [1500, 960, 420][i]; group(lerp(960, x, e), lerp(900, 440, e), lerp(.3, 1, e), () => {
+    B.rrect(-160, -200, 320, 400, 16, '#f3f0e4'); poly([[100, -200], [160, -140], [100, -140]], '#cfc8b2');
+    if (i === 0) { proof(); for (let j = 0; j < 3; j++) line([[-112, 118 + j * 26], [112 - j * 44, 118 + j * 26]], { c: '#9aa7ab', w: 7 }); }
+    else if (i === 1) { B.rrect(-128, -128, 256, 256, 10, '#14242c'); clip(-126, -126, 252, 252, screen); line([[-60, 164], [60, 164]], { c: '#9aa7ab', w: 7 }); }
+    else for (let j = 0; j < n; j++) { const y = -104 + j * 290 / n; num(j + 1, -106, y + 14, 42, { c: '#22303a' }); line([[-60, y], [92 - (j * 37 % 50), y]], { c: '#9aa7ab', w: 7 }); tick(122, y - 2, 24, q(id, 'e', .4, v => v) > 0 ? 1 : lin(s0 + .7 + .12 * j, s0 + 1.0 + .12 * j, t)); } }); wr(names[i], x, 745, 70, id, c, { al: 'c' }); });
+  if (fo > 0) group(960, 930, .72 * fo, () => alpha(Math.min(1, fo), () => { poly([[-250, 200], [250, 200], [250 + 60 * op, -90 + 80 * op], [-250 + 60 * op, -90 + 80 * op]], '#e9b45a'); line([[-190 + 40 * op, 120], [190 + 40 * op, 120]], { c: '#c98b3c', w: 7 }); }));
+};

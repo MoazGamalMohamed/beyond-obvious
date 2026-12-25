@@ -1,6 +1,6 @@
 // s4.js: lines 401-421, what jumped: the stiffness, a zero that crosses the field and wipes out one turn, the value just below the border, the line of Cornell, where 2 and pi come from, the same fall in the computer
 import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, axes, TAU, PI, num, clip, group, rng, back } from 'board';
-import { wr, pop, fade, page, term, tick, cross, under, note, aw, field, zero, spin, heat, reel, plane, spanC } from './kit.js'; import { card } from 'card'; import { blend, TM, metal, RP, COLD, debt } from 'parts'; import { UL, FILM, rho, HE, layerIcon } from './s0.js';
+import { wr, pop, fade, page, term, tick, cross, under, note, aw, field, zero, spin, heat, reel, plane, spanC, curl } from './kit.js'; import { card } from 'card'; import { blend, TM, metal, RP, COLD, debt } from 'parts'; import { UL, FILM, rho, HE, layerIcon } from './s0.js';
 const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), P4 = 4;
 
 const what = () => {                                                      // 401
@@ -16,7 +16,7 @@ const grips = (a, turn = 0) => alpha(a, () => [X0, X1].forEach((x, i) => { B.rre
 const twist = () => {
   const t = B.T; page(P4, null); const pull = io(linT(w('402', 5), w('402', 7) + .3)), push = on('402', 'w8') ? Math.exp(-(t - w('402', 8)) * .55) * Math.sin((t - w('402', 8)) * 7) * .13 : 0, al = 1.45 * pull * (1 - .10 * ss(w('402', 8), w('402', 9), t)) + push * pull;
   grips(fade('402', 'w1', .4), al); alpha(fade('402', -.05), () => field(FX, FY, NX, NY, S, (x, y) => PI / 2 - al * (x / (NX - 1) + .5), { c: (x, y, i) => i === 0 || i === NX - 1 ? K.y : K.c, w: 7, h: 24 }));
-  const cx = X1, cy = FY - NY / 2 * S - 34; if (pull > 0) arc(cx, cy, 62, PI / 2, PI / 2 - al, { c: K.y, w: 7 }); if (pull > .05) put(M`\alpha`, cx + 78, cy - 26, 66, { c: K.y, a: pull }); const rz = q('402', 'w8', .4); if (rz > 0) { const r = 150, a0 = -.62, a1 = -.62 + 1.15 * rz; arc(X1 + 10, FY, r, a0, a1, { c: K.o, w: 9 }); const e = [X1 + 10 + r * Math.cos(a1), FY - r * Math.sin(a1)]; arrow(e[0] + 6 * Math.sin(a1), e[1] + 6 * Math.cos(a1), e[0] - 24 * Math.sin(a1), e[1] - 24 * Math.cos(a1), { c: K.o, w: 3, h: 30 }); }
+  const cx = X1, cy = FY - NY / 2 * S - 34; if (pull > 0) arc(cx, cy, 62, PI / 2, PI / 2 - al, { c: K.y, w: 7 }); if (pull > .05) put(M`\alpha`, cx + 78, cy - 26, 66, { c: K.y, a: pull }); const rz = q('402', 'w8', .4); if (rz > 0) curl(X1 + 10, FY, 150, -.62, -.62 + 1.24 * rz);
   wr(A`الحقل يقاوم`, 1850, 300, 88, '402', 'w8', { c: K.o }); { const [x1] = wr(A`ثمن الليّ:`, 1850, 480, 70, '402', 'w9', { c: K.w }); wr(M`\tfrac12\,\Gr{J_s}\,\Y{\alpha}^{2}`, x1 - 34, 480, 84, '402', 'w9', { al: 'r' }); } note(A`في حقل مربّع، {m|\alpha} زاوية الليّ`, 1850, 570, '402', 'w10', { z: 50 });
   { const [x1] = wr(A`الصلابة {m|\Gr{J_s}}`, 1850, 760, 100, '402', 'w12', { c: K.y }); void x1; } wr(A`stiffness`, 1850, 880, 88, '9402', 0, { al: 'r', c: K.c });
 };
@@ -135,3 +135,4 @@ const owe = () => {                                                       // 421
   const p = pop('421', 'w7', .6); if (p > 0) { spin(270, 520, 130 * p, 1); zero(270, 520, 28, { p }); arrow(440, 520, 590, 520, { c: K.y, w: 8, h: 30, p: q('421', 'w9', .5) }); } wr(A`الدوّامة ستسدّده`, 960, 930, 100, '421', 'w7', { al: 'c', c: K.y });
 };
 export const s4 = [{ n: 'what', from: '401', f: what }, { n: 'twist', from: '402', f: twist }, { n: 'speed', from: '403', f: speed }, { n: 'mass', from: '404', f: mass }, { n: 'cross', from: '405', f: crossing }, { n: 'many', from: '407', f: many }, { n: 'below', from: '408', f: below }, { n: 'helium', from: '411', f: helium }, { n: 'data', from: '414', f: data }, { n: 'origin', from: '416', f: origin }, { n: 'fall', from: '418', f: fall }, { n: 'ask', from: '419', f: ask }, { n: 'owe', from: '421', f: owe }];
+export { DATA };

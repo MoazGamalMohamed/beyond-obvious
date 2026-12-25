@@ -29,5 +29,5 @@ equation of motion and counts the turns afterwards. The formulas of the notes ap
 | clean chip, 3.3 T | 6453.2019 ohm | h/4e^2 = 6453.2019 ohm |
 | counted W of 20 000 noisy curves per strength: largest distance from a whole number | 1 x 10^-15 | 0 |
 | share of noisy circles with W = 1, one random shift, sigma = 0.5 | 0.982 | 1 - exp(-1/sigma^2) = 0.982 |
-| flux Phi/Phi_0 beyond n at which the ring state becomes unstable | 1.175 | (L/2 pi) Q_c = 1.176, Q_c^2 = 1/3 + (2 pi/L)^2/6 |
-| current of one trapped turn, circumference 20 xi | 0.2832 | Q(1 - Q^2) = 0.2832, Q = 2 pi/L |
+| flux Phi/Phi_0 beyond n at which the ring state becomes unstable, circumference L = 12 xi | 1.175 | (L/2 pi) Q_c = 1.176, Q_c^2 = 1/3 + (2 pi/L)^2/6 |
+| current of one trapped turn, circumference L = 20 xi | 0.2832 | Q(1 - Q^2) = 0.2832, Q = 2 pi/L |

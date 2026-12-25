@@ -19,7 +19,7 @@ quote('ktnot', 13, 'J. Phys. C: Solid State Physics 6, 1181', '1973', 'Ordering,
       'This type of phase transition cannot occur in a superconductor nor in a Heisenberg ferromagnet.', ['cannot occur in a superconductor', 'nor in a Heisenberg ferromagnet'])
 quote('br', 13, 'Physical Review Letters 40, 1727', '26 June 1978', 'Study of the Superfluid Transition in Two-Dimensional $^4$He Films', 'D. J. Bishop and J. D. Reppy, Cornell University',
       'The value for the jump in the superfluid density at the transition given by Kosterlitz and Thouless, $\\rho_s(T_c^-)=8\\pi k_B(m/h)^2T_c$, is in good agreement with estimates from experiment.', ['jump in the superfluid density', 'in good agreement with'])
-cut('split', SU, 14, (.176, .196, .50, .2295), [])
-cut('apart', SU, 14, (.563, .362, .79, .522), [])
-cut('fringe', SU, 14, (.57, .196, .80, .298), [[.695, .145, .985, .995]])
+cut('split', SU, 14, (.176, .196, .50, .2295), [], 600)
+cut('apart', SU, 14, (.563, .362, .79, .522), [], 600)
+cut('fringe', SU, 14, (.57, .196, .80, .298), [[.695, .145, .985, .995]], 600)
 finish()
