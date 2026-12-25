@@ -1,0 +1,36 @@
+// y0.js (film 12): two hydrogen hearts that push each other away, the grain (a tiny glass-like shell with frozen fuel inside), the light beams, the round chamber, the little star
+import * as L from './lib.js'; import { electron } from './chars.js'; import { splat } from './c1.js'; import { sol } from './sol.js'; import { dark } from './w1.js';
+const { THREE, V, C, PI, TAU, cl, lerp, ss, lin, io, out, back, bump, n1, rng, mesh, phys, glow, Ribbon } = L;
+export const AMBER = 0xffb42c, TEAL = 0x35d8cc, HOT = 0xff8a2a, ICE = 0xbff2ff;
+// a heart of hydrogen: a round face (the proton) that carries one or two grey balls (neutrons) on its back
+export function heart(kind = 0) {
+  const g = new THREE.Group(), e = electron(kind ? { col: 0xf6a02c, em: 0x7a3a04, rim: 0xffe6b0, lid: 0xd87a18, halo: 0x3a1c06 } : { col: 0x22b8b0, em: 0x065a58, rim: 0xc8fff4, lid: 0x148a88, halo: 0x06302e }), nm = phys(0xc4ccc8, { roughness: .3, clearcoat: 1 }); g.add(e);
+  (kind ? [[-.42, .30, -.50], [.44, .20, -.52]] : [[.10, .36, -.56]]).forEach(p => mesh(new THREE.SphereGeometry(.50, 48, 34), nm, p, { to: e.body })); g.e = e; g.act = (t, q = {}) => e.act(t, q); return g;
+}
+// talking mouth between two times
+export const talk = (t, a, b, sm = .6, f = 10) => t > a && t < b ? { open: .15 + .6 * Math.abs(Math.sin((t - a) * f)), sm } : { open: .05, sm };
+// a small plain ball for crowds of nuclei. put(i, x, y, z, r), done()
+export function balls(s, n, c, em = .5, o = {}) { const I = new THREE.InstancedMesh(new THREE.SphereGeometry(1, o.q ?? 24, o.q ? o.q * .7 | 0 : 16), phys(c, { roughness: .25, clearcoat: 1, emissive: c, emissiveIntensity: em }), n), D = new THREE.Object3D(); I.frustumCulled = false; I.castShadow = !!o.sh; s.add(I); I.put = (i, x, y, z, r) => { D.position.set(x, y, z); D.scale.setScalar(r); D.updateMatrix(); I.setMatrixAt(i, D.matrix); }; I.done = () => { I.instanceMatrix.needsUpdate = true; }; return I; }
+// the grain, radius 1: a clear amber shell, a layer of frozen fuel in it, a thin filling tube
+export function grain(o = {}) {
+  const g = new THREE.Group(), sh = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { T: { value: 0 }, r: { value: 0 }, h: { value: 0 }, a: { value: 1 } }, vertexShader: 'varying vec3 n,v,p;void main(){p=position;vec4 w=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-w.xyz);gl_Position=projectionMatrix*w;}', fragmentShader: `uniform float T,r,h,a;varying vec3 n,v,p;float q3(vec3 x){return sin(x.x)*sin(x.y+1.3)*sin(x.z+2.1);}void main(){vec3 N=normalize(n+r*.55*vec3(q3(p*11.),q3(p.yzx*13.),q3(p.zxy*12.)));float f=pow(1.-max(dot(N,v),0.),2.4);vec3 R=reflect(-v,N);float s=pow(max(dot(R,normalize(vec3(.45,.75,.5))),0.),70.),s2=pow(max(dot(R,normalize(vec3(-.7,-.1,.55))),0.),24.),s3=smoothstep(.72,.80,R.y)*smoothstep(.98,.9,R.y);
+    vec3 c=mix(vec3(.34,.15,.03),vec3(1.,.80,.44),f)+vec3(1.,.96,.86)*(s*2.2+s3*.35)+vec3(.35,.95,1.)*s2*.45;c+=vec3(1.,.42,.10)*h*(.6+1.2*f);gl_FragColor=vec4(c,a*clamp(.30+.75*f+s+s2*.4+s3*.3+.4*h,0.,1.));}` }), S = mesh(new THREE.SphereGeometry(1, 96, 72), sh, null, { to: g, cast: false }); S.renderOrder = 4;
+  const ic = phys(0x9fe6f4, { roughness: .18, clearcoat: 1, transparent: true, opacity: .8, emissive: 0x2a9ab8, emissiveIntensity: .35 }), I = mesh(new THREE.SphereGeometry(.80, 72, 54), ic, null, { to: g, cast: false }); const tb = mesh(new THREE.CylinderGeometry(.022, .022, 14, 12), phys(0xd8e4e4, { metalness: .5, roughness: .25 }), [0, 7.98, 0], { to: g }); g.S = S; g.m = sh.uniforms; g.ice = I; g.im = ic; g.tube = tb; if (o.tube === 0) tb.visible = false; return g;
+}
+// n beams from all sides to the middle. act(t, cam, front 0..1 (how far they have come), k brightness, R end radius)
+export function beams(s, n, o = {}) {
+  const B = [...Array(n)].map((_, i) => { const y = 1 - 2 * (i + .5) / n, a = i * 2.39996 + (o.ph ?? 0), w = Math.sqrt(1 - y * y), d = o.dirs ? o.dirs[i] : V(w * Math.cos(a), y, w * Math.sin(a)), x = new Ribbon(20, o.c ? o.c[i % o.c.length] : i % 3 ? 0x5ff0e0 : 0xffd080, { k: o.k ?? 1.2, core: .9 }); s.add(x.o); x.d = d; return x; });
+  B.act = (t, cam, fr, k, R = 1, far = 24, w = .07, pos = [0, 0, 0]) => B.forEach((b, i) => { const e = lerp(far, R, fr); b.set(v => { const q = lerp(far, e, v); return [pos[0] + b.d.x * q, pos[1] + b.d.y * q, pos[2] + b.d.z * q, k * (typeof b.w === 'number' ? b.w : 1) * (.30 + .70 * v) * (.8 + .2 * Math.sin(t * 22 + i * 2))]; }, w, cam.position); }); return B;
+}
+// a round hall seen from inside, with many round windows of light. o.R radius
+export function chamber(s, o = {}) {
+  const R = o.R ?? 17, G = new THREE.Group(), n = o.n ?? 72, D = new THREE.Object3D(); s.add(G); mesh(new THREE.SphereGeometry(R, 90, 64), new THREE.MeshPhysicalMaterial({ color: o.c ?? 0x2c6a78, metalness: .55, roughness: .42, side: THREE.BackSide, clearcoat: .4 }), null, { to: G, cast: false });
+  const rg = new THREE.InstancedMesh(new THREE.TorusGeometry(1.05, .20, 14, 40), phys(0xc8d4d4, { metalness: .7, roughness: .3 }), n), dk = new THREE.InstancedMesh(new THREE.CircleGeometry(1.0, 36), new THREE.MeshStandardMaterial({ color: 0x0a2a30, emissive: 0x2fd8d0, emissiveIntensity: .35, roughness: .4 }), n), dr = []; for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + .5) / n, a = i * 2.39996, w = Math.sqrt(1 - y * y), d = V(w * Math.cos(a), y, w * Math.sin(a)); dr.push(d); D.position.copy(d).multiplyScalar(R * .985); D.lookAt(0, 0, 0); D.scale.setScalar(R / 17 * (.8 + .5 * ((i * 7) % 5) / 5)); D.updateMatrix(); rg.setMatrixAt(i, D.matrix); D.position.copy(d).multiplyScalar(R * .98); D.updateMatrix(); dk.setMatrixAt(i, D.matrix); } G.add(rg, dk); rg.frustumCulled = dk.frustumCulled = false; G.dirs = dr; G.win = dk.material; G.R = R; return G;
+}
+// the scene with the grain in the middle of the round hall
+export function core(f, o = {}) { const w = dark(f, { k: o.k ?? 2.4, sk: 0, st: 0, ei: o.ei ?? .7, p: [5, 8, 9], sh: 8 }), H = chamber(w.s, o); L.point(w.s, 0xbfeef4, o.l ?? 40, [0, 9, 4], 60, 1.2); L.point(w.s, 0xffc070, (o.l ?? 40) * .7, [-8, -7, 6], 60, 1.2); return { ...w, H }; }
+// rings of light that run outwards (a silent bang). act(t since the bang, cam)
+export function bang(s, c = 0xffd890, o = {}) { const R = [...Array(o.n ?? 3)].map(() => { const x = new Ribbon(100, c, { k: 1.5, core: 1 }); s.add(x.o); return x; }), h = splat(s, 0xffffff), h2 = splat(s, 0xffffff); return { act(y, cam, p = [0, 0, 0], S = 1) { R.forEach((x, i) => { const q = Math.max(0, y - i * .12), rr = S * (.4 + 9 * out(q / 1.3, 2)); x.set(v => { const a = v * TAU; return [p[0] + Math.cos(a) * rr, p[1] + Math.sin(a) * rr, p[2], y > i * .12 ? Math.exp(-q * 2.4) : 0]; }, .06 * S, cam.position); }); const on = y > 0 ? 1 : 0; h.position.set(...p); h.scale.setScalar(S * (6 + 14 * out(Math.max(0, y) / .6))); h.material.color.setRGB(1, .82, .52).multiplyScalar(on * .80 * Math.exp(-Math.max(0, y) * 3.2)); h2.position.set(...p); h2.scale.setScalar(S * 3); h2.material.color.setRGB(1, .95, .85).multiplyScalar(on * .8 * Math.exp(-Math.max(0, y) * 5)); } }; }
+// the little star
+export const star = (s, o = {}) => { const S = sol(s, 1, { loops: o.loops ?? 14, hk: o.hk ?? .5, k: o.k ?? .62, h: o.h ?? 5 }); return S; };
+export { splat, dark };
