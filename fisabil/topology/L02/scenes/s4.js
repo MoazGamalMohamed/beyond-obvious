@@ -59,7 +59,7 @@ const crossing = () => {
 };
 // ---- 407: many of them ----
 let RW = null; const MX = 19, MY = 9, MS = 64, I0 = 3, J0 = 12, many = () => {                                           // the ends are free again: arrows of the simulation at k_BT = 1.2 J, a window with zeros of both signs
-  const t = B.T; page(P4, null); RW ||= reel(SIM.warm); const k0 = Math.round((RW.F - 1) * .9), F = Math.min(RW.F - 1.001, lin(at('407') - .6, at('408') + .4, t) * (RW.F - 1 - k0) + k0), k = Math.floor(F), f = F - k, x0 = FX - 20 - (MX - 1) / 2 * MS, y0 = FY + (MY - 1) / 2 * MS; B.rrect(x0 - MS * .7, y0 - (MY - .3) * MS - MS * .3, (MX + .4) * MS, (MY + .4) * MS, 14, '#132830', { s: K.d, w: 3 });
+  const t = B.T; page(P4, null); RW ||= reel(SIM.warm); const k0 = Math.round((RW.F - 1) * .9), F = Math.min(RW.F - 1.001, lin(at('407') - .6, at('408') + .4, t) * (RW.F - 1 - k0) + k0), k = Math.floor(F), f = F - k, x0 = FX + 24 - (MX - 1) / 2 * MS, y0 = FY + (MY - 1) / 2 * MS; B.rrect(x0 - MS * .7, y0 - (MY - .3) * MS - MS * .3, (MX + .4) * MS, (MY + .4) * MS, 14, '#132830', { s: K.d, w: 3 });
   for (let j = 0; j < MY; j++) for (let i = 0; i < MX; i++) { const a = RW.th(k, I0 + i, J0 + j), b = a + f * wr1(RW.th(k + 1, I0 + i, J0 + j) - a); aw(x0 + i * MS, y0 - j * MS, b, MS * .74, { w: 5.5, h: 19 }); }
   RW.zeros(k).forEach(([x, y, n]) => { if (x > I0 && x < I0 + MX - 1 && y > J0 && y < J0 + MY - 1) dot(x0 + (x - I0) * MS, y0 - (y - J0) * MS, 16, n > 0 ? K.y : K.c, { glow: 1.8 }); });
   wr(A`ضاع الليّ كلّه`, 1850, 420, 96, '407', 'w5', { c: K.r }); wr(M`J_s=0`, 1850, 660, 160, '407', 'w9', { al: 'r', c: K.r }); wr(A`فوق الحدّ`, 1850, 800, 80, '407', 'w11', { c: K.w });
