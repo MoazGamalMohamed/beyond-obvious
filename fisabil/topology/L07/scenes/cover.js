@@ -1,3 +1,12 @@
-// cover.js
-import * as B from 'board';
-export function poster() { B.board(); }
+// cover.js: the cover of the video (engine/poster.js): a football opened at the top, and the number that hides in it
+import * as B from 'board'; import { K, A, num, put, line, poly, dot, TAU, PI, lerp, arc } from 'board'; import { FOOT, solid3, normal, view, add, crs, uni, dt, shade } from './kit.js';
+const TOP = (() => { const n = normal(FOOT.F[14].map(i => FOOT.P[i])), u = uni(crs([.2, .9, .1], n)), v = crs(n, u); return { P: FOOT.P.map(p => [dt(p, u), dt(p, v), dt(p, n)]), F: FOOT.F }; })();      // the football turned until one white face lies on top
+export function poster(o = {}) {
+  const g = B.g, q = { tx: 1850, ...o }, S = g.getTransform().a, X = 590, Y = 765, V = view(X, Y, 330, .42, .50), F = TOP.F[14], over = f => { g.save(); g.shadowColor = 'rgba(4,8,14,.95)'; g.shadowBlur = 26 * S; f(); f(); g.restore(); f(); };
+  { const G = g.createRadialGradient(X, Y - 250, 40, X, Y - 250, 1500); G.addColorStop(0, '#2f9a5f'); G.addColorStop(.30, '#176a49'); G.addColorStop(.70, '#0c3a35'); G.addColorStop(1, '#061a1e'); g.fillStyle = G; g.fillRect(0, 0, 1920, 1080); }
+  const c = V.p([0, 0, normal(F.map(i => TOP.P[i]))[2] * dt(TOP.P[F[0]], [0, 0, 1])]); for (let i = 0; i < 15; i++) { const w = PI * (.06 + .88 * i / 14); g.fillStyle = `rgba(255,214,92,${i % 2 ? .20 : .10})`; g.beginPath(); g.moveTo(c[0], c[1]); g.arc(c[0], c[1], 1500, -w - .045, -w + .045); g.closePath(); g.fill(); }
+  { const G = g.createRadialGradient(X, Y + 340, 20, X, Y + 340, 430); G.addColorStop(0, 'rgba(0,0,0,.65)'); G.addColorStop(1, 'rgba(0,0,0,0)'); g.save(); g.translate(0, Y + 325); g.scale(1, .2); g.translate(0, -(Y + 340)); g.fillStyle = G; g.fillRect(0, 0, 1920, 2400); g.restore(); }
+  solid3(V, TOP, i => i < 12 ? '#20282e' : '#eef1f1', { edge: '#0a0f13', ew: 9, soft: 1 }); const R = F.map(i => V.p(TOP.P[i])).map(p => [p[0], p[1]]), G = g.createRadialGradient(c[0], c[1], 5, c[0], c[1], 170); G.addColorStop(0, '#fffbe0'); G.addColorStop(.45, '#ffd34d'); G.addColorStop(1, '#a65f10'); g.fillStyle = G; g.beginPath(); R.forEach(p => g.lineTo(p[0], p[1])); g.closePath(); g.fill();
+  line([...R, R[0]], { c: '#0a0f13', w: 9 }); g.save(); g.shadowColor = 'rgba(255,190,40,.9)'; g.shadowBlur = 80 * S; num('720', c[0], c[1] - 72, 440, { al: 'c', c: '#ffd34d' }); g.shadowColor = 'rgba(50,20,0,.9)'; g.shadowBlur = 18 * S; num('720', c[0], c[1] - 72, 440, { al: 'c', c: '#ffdf74' }); g.restore();
+  over(() => { put(A`العدد`, q.tx, 330, 290, { c: K.w, p: 1 }); put(A`المخبّأ`, q.tx, 620, 290, { c: K.y, p: 1 }); put(A`في كرة القدم`, q.tx, 900, 200, { c: K.w, p: 1 }); });
+}

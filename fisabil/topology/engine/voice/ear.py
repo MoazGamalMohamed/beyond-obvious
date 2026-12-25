@@ -37,6 +37,8 @@ def has_marks(w):
 def g2p_word(w, first, pause):
     """fully vowelled word -> phones. first: starts the utterance (hamzat wasl is spoken); pause: before a stop."""
     w = w.replace("لِلِابْ", "لِلِبْ")
+    w = w.replace("\u0644\u0650\u0627", "\u0644\u0650")                             # al-istiwa: the joining alif after li is silent
+    w = re.sub("^(\u0648\u064e|\u0641\u064e)?\u0644\u0650\u0644(?=[%s][\u064e-\u0650]?\u0651)" % "".join(x for x in SUN if x != "\u0644"), lambda m: (m.group(1) or "") + "\u0644\u0650", w)      # lis-sahmi: the l of the article is silent
     w = re.sub(r"^(\u0648\u064e|\u0641\u064e)?\u0627\u0644(?:\u0651\u064e|\u064e\u0651)", lambda m: (m.group(1) or "") + "\u0627\u0644\u0644\u0651\u064e", w)  # الَّذِي = al + llaḏī                 # li + al + (i)bn: the wasl alif is silent
     out = []
     i, n = 0, len(w)
@@ -59,7 +61,11 @@ def g2p_word(w, first, pause):
         nxt = w[j] if j < n else ""
         if first:
             out += ["<", "a"]
-        if nxt in SUN:
+        if KASRA in m:                        # al-ism, al-istiwa: l and its i are spoken, nothing is doubled
+            out += ["l", "i"]
+            i = j
+            last_v = "i"
+        elif nxt in SUN:
             m2, j2 = marks(j + 1)
             out.append(CONS[nxt] * 2 if nxt != "ل" else "ll")
             i = j2
