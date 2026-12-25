@@ -4,11 +4,13 @@ Lines: 0 B, 1 Z, 2 B, 3 Z | knock | 4 Z, 5 B, 6 Z, 7 B, 8 Z, 9 B, 10 Z, 11 B, 12
 Fact on screen: female anglerfish lure prey with a glowing bulb (Smithsonian Ocean); no sunlight below 1,000 m (NOAA).
 """
 import math
+import os
 import random
 
 try:
     import bpy
     import cast as C
+    import grip as GR
     import kit as K
     from mathutils import Vector
     seg, ease, lerp = K.seg, K.ease, K.lerp
@@ -78,7 +80,9 @@ def live(f):
 
         def anim(t, lt, u):
             NOW[0], AMP[0] = t, lambda q: T.amp(q, "Z")
-            return a(t, lt, u)
+            d = a(t, lt, u)
+            GR.run(f.__module__ if f.__module__ != "sc" else os.path.basename(f.__code__.co_filename)[:-3], f.__name__, lt)
+            return d
         return anim
     make.shot = f.__name__
     return make
