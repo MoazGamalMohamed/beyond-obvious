@@ -2,7 +2,7 @@
 import * as B from 'board'; import GL from 'glyphs'; import TLJ from 'timeline';
 import { scenes as s0 } from './s0.js'; import { scenes as s1 } from './s1.js'; import { scenes as sg } from './goat3d.js'; import { scenes as sl } from './lab3d.js'; import { scenes as s2 } from './s2.js'; import { scenes as s3 } from './s3.js'; import { scenes as s4 } from './s4.js'; import { scenes as s5 } from './s5.js'; import { scenes as s6 } from './s6.js'; import { loadCards } from './card.js';
 const S = [...sl, ...s0, s1[0], ...sg, ...s1.slice(1), ...s2, ...s3, ...s4, ...s5, ...s6]; let cv, layer, sc = 1;
-export const at = (id, f) => B.at(id, f);
+export const at = (id, f) => B.at(id, f); export const dur = TLJ.dur;
 export async function init(s = 1) {
   await loadCards();
   sc = s; cv = document.getElementById('c'); for (const c of [cv, layer = document.createElement('canvas')]) { c.width = B.W * s; c.height = B.H * s; c.getContext('2d').setTransform(s, 0, 0, s, 0, 0); }

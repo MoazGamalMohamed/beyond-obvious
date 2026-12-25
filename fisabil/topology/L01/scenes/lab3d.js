@@ -52,6 +52,7 @@ function run() {
     if (t < cut2) { const k = lin(cut1, cut2, t); L.aim(c, [lerp(-.95, -.62, k), lerp(1.72, 1.62, k), lerp(2.75, 2.35, k)], [lerp(.18, .16, k), lerp(1.36, 1.28, k), -.6], 0, .006, t); c.fov = 44; show(s, c, { bloom: .26, ex: 1.5, dof: { f: 2.5, a: 2, m: 5 } }); }
     else { const k = io(lin(cut2, end + .2, t)); L.aim(c, [lerp(.34, tip.x + .16, k), lerp(1.60, 1.10, k), lerp(1.46, tip.z + .42, k)], [lerp(.06, tip.x + .05, k), lerp(.92, .87, k), lerp(-.05, tip.z, k)], 0, .003, t); c.fov = lerp(40, 34, k); show(s, c, { bloom: .16, ex: 1.15, dof: { f: V(...c.position.toArray()).distanceTo(tip), a: 7, m: 11 } }); }
   }
+  if (t > cut2) { const g = B.g, q = ss(at('002', 'w2'), at('002', 'w2') + .5, t) || 1, d = g.createLinearGradient(0, 640, 0, 1080); d.addColorStop(0, 'rgba(6,9,12,0)'); d.addColorStop(.55, `rgba(6,9,12,${.55 * q})`); d.addColorStop(1, `rgba(6,9,12,${.86 * q})`); g.fillStyle = d; g.fillRect(0, 640, 1920, 440); }
   cap(ss(at('001', .02), at('001', .02) + .8, t) * (t < cut1 ? 1 : 0), A`غرونوبل، فرنسا`, 1800, 1000, 112); cap(ss(at('001', 'w4') + .1, at('001', 'w4') + .9, t) * (t < cut2 && t >= cut1 ? 1 : 0), A`5 فبراير 1980، نحو الثانية فجرًا`, 1800, 985, 84); if (t >= cut2) cap(ss(at('002', 'w5'), at('002', 'w5') + .7, t), A`كلاوس فون كليتسنغ`, 1800, 925, 84), cap(ss(at('002', 'w5') + .3, at('002', 'w5') + 1, t), A`Klaus von Klitzing`, 1800, 1015, 62, { c: K.c });
 }
 export const scenes = [{ n: 'lab3d', from: '001', f: run }];
