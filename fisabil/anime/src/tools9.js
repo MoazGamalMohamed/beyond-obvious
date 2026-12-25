@@ -1,3 +1,4 @@
+import { openHand } from './hand.js';
 // Case 9: the cast that is drawn: the oud without strings, the monkey, the spools of thread, the big ants, the foreman of the body and his workers, the rag doll, the wound.
 import * as E from './engine.js'; import { lerp, clamp } from './cast.js'; import * as LT from './let.js'; import { instr, NT } from './cordoba.js';
 const { W, H, ease, out3, in3, back, seg, noise, text, rng } = E; const PI = Math.PI;
@@ -9,7 +10,7 @@ export function tools9(k) {
   // the oud: a pear of striped wood; the sound hole is his mouth; o.str strings (0..5) stretched over it, broken curls otherwise
   const oud = k.oud = (g, x, y, s, t, o = {}) => { const { look = [0, 0], hands, legs = 1, str = 0, sad = 0, rot = 0, tears = 0, brow = 0, wide = 0, lid = 0, sing = 0, f, who = 'O', noodle = 0, sq = 1, run = 0, curls = 1 } = o; const v = Math.max(sing * (.5 + .5 * Math.sin(t * 9)), f != null ? clamp(env(who, f) * 1.15) : 0); g.save(); g.translate(x, y - (run ? 22 * Math.abs(Math.sin(t * 12)) : 0)); g.scale(s, s); g.rotate(rot + .02 * Math.sin(t * 3) + .05 * v * Math.sin(t * 21)); g.scale(1 / Math.sqrt(sq), sq);
     if (legs) for (const d of [-1, 1]) { const e = run ? Math.sin(t * 12 + (d > 0 ? PI : 0)) : 0; limb(g, [[d * 60, 200], [d * 64 + 40 * e, 292 - 30 * Math.max(0, e)]], '#a8602e', 26); el(g, d * 78 + 40 * e, 306 - 30 * Math.max(0, e), 46, 24, '#c8402a', 11); }
-    if (hands) hands.forEach((h, i) => { if (!h) return; const d = i ? 1 : -1; limb(g, [[d * 138, 60], [(d * 150 + h[0]) / 2 + d * 26, (60 + h[1]) / 2 + 30], h], '#a8602e', 22); });
+    if (hands) hands.forEach((h, i) => { if (!h) return; const d = i ? 1 : -1; limb(g, [[d * 138, 60], [(d * 150 + h[0]) / 2 + d * 26, (60 + h[1]) / 2 + 30], h], '#a8602e', 22); if (o.open) openHand(g, h[0], h[1] - 6, .8, d, '#fff4dc', t, d * .3); });
     // bent peg box and neck
     g.save(); g.translate(0, -262); g.rotate(-.5); rr(g, -30, -150, 60, 170, 12, '#6a3018', 13); for (let i = 0; i < 5; i++) for (const d of [-1, 1]) { if (d > 0 && i == 4) continue; const py = -134 + i * 30; line(g, [[d * 28, py], [d * 62, py - 4]], INK, 21); line(g, [[d * 30, py], [d * 60, py - 4]], '#f0b13c', 9); circ(g, d * 68, py - 5, 13, '#f4e2b8', 8); } if (curls && str < 5) for (let i = Math.round(str); i < 5; i++) { const px = -20 + i * 10, n = 14; line(g, [...Array(n)].map((_, j) => { const u = j / (n - 1), a = u * 7 + i + t * 2; return [px - 30 * u * (i - 2) - 26 * Math.sin(a) * u, 20 + 0 - 70 * u + 24 * Math.cos(a) * u - 130]; }), '#fff3d4', 7); } g.restore();
     rr(g, -31, -276, 62, 180, 10, '#5a2814', 13); for (let i = 0; i < 4; i++) line(g, [[-26, -244 + i * 36], [26, -244 + i * 36]], '#f0b13c', 6);
