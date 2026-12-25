@@ -1,0 +1,1 @@
+sleep ${1:-200}; echo "$(date +%T) $(grep -h GODONE /tmp/dhgo_*.log | sed 's/GODONE//' | sort -n | tr '\n' ' ') bad: $(grep -l 'CHECK False\|DIFFERS\|No space' /tmp/dhgo_*.log | tr '\n' ' ')"; bash /tmp/w.sh 1
