@@ -491,12 +491,16 @@ def s_shut(S, T):
     """The last picture: windows all round, through each the yellow light of the star; Ziad and Burghi race: shutter, shutter, curtain, shutter, each slam makes the room darker; the platypus pulls the hat over his eyes; the last window is stuck; Burghi leans against it with his whole body; it closes; dark; only the keyhole glows, and in the dark their eyes."""
     P.air("nite54", 1.5)
     hb(K.pbr("h_flr", (.24, .125, .048), .45, bump=.3, bscale=9, coat=.35, col2=(.31, .17, .065), cscale=1.4), None, (0, 5, -.06), (9, 5, .05), bevel=0)
-    hb(FELT(6), None, (0, 8.1, 2.4), (9, .06, 2.5), bevel=0)
+    wm = FELT(6)                                                     # the wall has four real holes: the comet passes outside
+    hb(wm, None, (0, 8.1, .415), (9, .06, .515), bevel=0)
+    hb(wm, None, (0, 8.1, 3.735), (9, .06, 1.165), bevel=0)
+    for x0, x1 in ((-9, -3.62), (-2.38, -1.67), (-.43, .33), (1.57, 2.33), (3.57, 9)):
+        hb(wm, None, ((x0 + x1) / 2, 8.1, 1.75), ((x1 - x0) / 2, .06, .82), bevel=0)
     hb(O.WOOD(1), None, (0, 8.0, .14), (9, .06, .16), bevel=.02)
     sky = glow("h_ngt", (.045, .13, .105), .9)
     WD = []
     for i, x in enumerate((-3.0, -1.05, .95, 2.95)):
-        hb(sky, None, (x, 8.02, 1.75), (.62, .01, .82), bevel=0)
+        hb(sky, None, (x, 9.3, 1.75), (.97, .01, 1.3), bevel=0)
         for q in (-1, 1):
             hb(O.WOOD(1), None, (x + q * .66, 7.96, 1.75), (.055, .07, .90), bevel=.015)
             hb(O.WOOD(1), None, (x, 7.96, 1.75 + q * .86), (.71, .07, .055), bevel=.015)
@@ -532,7 +536,7 @@ def s_shut(S, T):
             L_.data.energy = 170 * (1 - c) ** 1.5
             dk += c / 4
         kl.data.energy = 90 * (1 - .82 * dk ** 2)
-        CM.location = (lerp(-2.6, 3.35, u), 8.0, 2.15)
+        CM.location = (lerp(-2.6, 3.35, u), 8.75, 2.10)
         _blow(TT, t, 2.2)
         st = abs(math.sin(11 * t))
         zx = -3.0 + .85 if u < .18 else lerp(-2.15, .15, ease(seg(u, .20, .34)))
