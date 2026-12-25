@@ -696,6 +696,27 @@ class Hen:
             e.rotation_euler = (0, -q * flap * (.8 + .5 * math.sin(22 * t)), 0)
 
 
+def shrimp(par=None, s=1.):
+    """A river shrimp of glazed cloth, curled like a comma in the x-z plane, about .6 across, head to +x."""
+    E = K.empty("shr", (0, 0, 0), par)
+    E.scale = (s,) * 3
+    a, b = K.pbr("h_shr", (.58, .22, .075), .4, coat=.6), K.pbr("h_shs", (.74, .38, .14), .4, coat=.6)
+    A_ = [.10 * PI + .95 * PI * i / 8 for i in range(9)]
+    for i, q in enumerate(A_):
+        r = (.105, .118, .112, .104, .094, .082, .070, .056, .040)[i]
+        ball((a, b)[i % 2], E, (.28 * math.cos(q), 0, .28 * math.sin(q)), (r * .62, r, r), (0, PI / 2 - q, 0))
+    for q in (-1, 0, 1):
+        ball(b, E, (-.31 + .02 * abs(q), q * .045, -.14 - .02 * abs(q)), (.030, .030, .075), (q * .5, .3, 0))
+    for i in range(5):
+        c = Vector((.28 * math.cos(A_[1 + i]), -.03, .28 * math.sin(A_[1 + i])))
+        K.tube("shl", [c * .72, c * .46 + Vector((.03, -.02, -.03)), c * .30 + Vector((.06, -.02, -.08))], .009, a, E)
+    for q in (-1, 1):
+        K.tube("sha", [(.33, q * .03, .12), (.52, q * .06, .24), (.74, q * .10, .06)], .006, IVOR(), E)
+        ball(IVOR(), E, (.335, q * .075, .150), (.036, .030, .036))
+        ball(INK(), E, (.350, q * .096, .152), (.018, .014, .020))
+    return E
+
+
 def egg(par=None, s=1.):
     """The small egg of the platypus: like thin leather, cream; .20 long at s = 1."""
     return ball(K.pbr("h_egg", (.78, .62, .40), .6, coat=.25, bump=.3, bscale=30, sss=.12), par, (0, 0, 0), (.080 * s, .080 * s, .098 * s))
