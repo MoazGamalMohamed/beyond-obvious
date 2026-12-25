@@ -7,6 +7,8 @@ for k in G:
     sc,sh=k.split('.')
     m=re.match(r'f%s(\d\d)_'%pre,sc)
     if m and (not flt or sh in flt or sc in flt): S.setdefault((sc,m[1]),[]).append(sh)
+for q in flt or []:                                       # EXTRA: 'scene.shot' = a shot without a grip
+    if '.' in q: S.setdefault((q.split('.')[0],re.match(r'f%s(\d\d)_'%pre,q)[1]),[]).append(q.split('.')[1])
 out=[]
 for (sc,n),shs in sorted(S.items()):
     p=f'/tmp/film/{let}{n}/final/timeline.json'

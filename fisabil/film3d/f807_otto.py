@@ -301,13 +301,15 @@ def s_ghost(S, T):
         s = j / m
         for i in range(n):
             a = 2 * PI * i / n
-            r = .34 * math.sin(min(1, s * 2.2) * PI / 2) + .22 * max(0, s - .45) * (1 + .5 * math.sin(a * 7))
-            V_.append((r * math.cos(a), r * math.sin(a), 1.35 - (.0 if s < .001 else 1.35 * max(0, s - .10) + .30 * (1 - math.cos(min(1, s * 2.2) * PI / 2)))))
+            q_ = max(0, (s - .4) / .6)                                                     # a round blue lamp of a ghost: dome, then a wavy skirt
+            f_ = min(1, s / .4) * PI / 2
+            r = .36 * math.sin(f_) + .07 * q_ * (1 + .6 * math.sin(a * 7))
+            V_.append((r * math.cos(a), r * math.sin(a), .99 + .36 * math.cos(f_) - .68 * q_ - .04 * q_ * math.sin(a * 7)))
     F = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i)[::-1] for j in range(m) for i in range(n)]
-    G = K.mesh("gh", V_, F, K.pbr("shm", (.94, .90, .72), .8, sss=.4, emit=(.75, .95, .75), es=.10), None)
+    G = K.mesh("gh", V_, F, K.pbr("shm", (.04, .42, .58), .5, sss=.3, emit=(.05, .55, .75), es=.35), None)
     bk = K.pbr("5k", (.01, .01, .02), .04, coat=1.)
     for q in (-1, 1):
-        K.prim("uv_sphere", "gh", bk, G, loc=(q * .115, -.30, 1.02), scale=(.055, .05, .08), segments=24, ring_count=16)
+        K.prim("uv_sphere", "gh", bk, G, loc=(q * .125, -.325, 1.06), scale=(.062, .05, .085), segments=24, ring_count=16)
     ar = Q.loose(None, OTTO["col"], OTTO["dots"], .075, 1.4, "go", OTTO["cup"])
     K.light("AREA", (-.6, -2.4, 1.6), 34, (1, .78, .45), .5, (0, 0, 1.1))
 

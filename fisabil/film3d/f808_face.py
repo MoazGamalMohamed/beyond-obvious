@@ -594,9 +594,10 @@ def s_quick(S, T):
         bpy.context.view_layer.update()
         M = z.matrix_world
         PT.location = M @ Vector((.03, -.60, 1.12))
-        BL.location = M @ (Vector((.03, -.60, 1.145)).lerp(Vector((-.38, -.44, 1.66)), k))
+        BL.location = M @ (Vector((.03, -.60, 1.145)).lerp(Vector((-.36, -.50, 1.40)), k))
         BL.rotation_euler = (0, -.6 * k, 0)
         cr.location, cr.rotation_euler.z = PT.location + Vector((0, 0, .015)), .1
+        cr.scale = ((.5 + .45 * k),) * 3                                               # it fits under the cover, then it stands up
         cm(t, k * (.6 + .4 * math.sin(lt * 12)), 1.5)
         cam((lerp(1.3, -.2, ease(u)), lerp(-3.2, -3.4, u), lerp(1.7, 1.45, u)), (lerp(.1, .18, u), 0, lerp(1.16, 1.18, u)), 27, roll=lerp(.08, -.04, u))
         return {}

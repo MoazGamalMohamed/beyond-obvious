@@ -250,7 +250,7 @@ def s_map(S, T):
     rv = K.tube("rv", [(0, 0, 0)] * 6, .012, ri)
 
     def F(x, z, lt, op):
-        return Vector((x * op, -.68 + .10 * math.cos(x * 2.4) + .03 * math.sin(x * 6 + lt * 5), .78 + z + .02 * math.sin(x * 4 + lt * 4)))
+        return Vector((x * op * .84, -.68 + .10 * math.cos(x * 2.4) + .03 * math.sin(x * 6 + lt * 5), .78 + z + .02 * math.sin(x * 4 + lt * 4)))
 
     def anim(t, lt, u):
         op = ease(seg(lt, .0, .45))

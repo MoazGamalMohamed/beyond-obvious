@@ -141,7 +141,7 @@ def s_how(S, T):
     """A sheet, two holes, and a wheel that gives him away."""
     workshop(.8, 2)
     b = O.burghi()
-    sh = K.pbr("gst", (.90, .92, .95), .85, sss=.25, bump=.15, bscale=8)
+    sh = K.pbr("gst", (.95, .55, .08), .85, sss=.25, bump=.15, bscale=8)      # an orange blanket
     E = K.empty("gs", (0, 0, 0))
     N_, M, v = 96, 34, []
     for j in range(M + 1):
@@ -153,7 +153,7 @@ def s_how(S, T):
                 r, z = .42 * math.sin(p), 1.38 + .42 * math.cos(p)
             else:
                 k = (u_ - .4) / .6
-                r, z = .42 + .16 * k + .055 * k * math.sin(9 * a), 1.38 - 1.12 * k + .05 * k * math.sin(5 * a)
+                r, z = .42 + .05 * k + .045 * k * math.sin(9 * a), 1.38 - 1.12 * k + .05 * k * math.sin(5 * a)
             v.append((r * math.cos(a), r * math.sin(a), z))
     o = K.mesh("gs", v, [(j * N_ + i, (j + 1) * N_ + i, (j + 1) * N_ + (i + 1) % N_, j * N_ + (i + 1) % N_) for j in range(M) for i in range(N_)], sh, E)
     y = Eyes(E, (0, -.40, 1.38), .13, 1.05, (.80, .83, .88))

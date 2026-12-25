@@ -123,7 +123,7 @@ def s_drawer(S, T):
         hands(z, HANG, ((lerp(.36, .56, q_), -.34, lerp(1.05, 1.18, q_), .1, .8), (-.36, -.32, 1.08, .1, .6)), q_)
         K.face(z, brows=.7, lids=.04, jaw=T.amp(t, "Z"), yaw=lerp(-.05, .4, .5 + .5 * math.sin(lt * 1.3)), blink=lt - 1.5)
         S3.wear(z)
-        place(b, -.55 - .15 * k, lerp(.35, -.35, k), .02 * math.sin(lt * 30) * (0 < k < .98), .6)
+        place(b, -.17, D.location.y - .27, .02 * math.sin(lt * 30) * (0 < k < .98), 1.5)     # he stands beside the handle and pulls it
         C.act(t, 0, look=(.5, -.1), wide=1, brow=.5, arms=(1.8, 1.8), blink=lt - 1.9)
         cam((lerp(1.9, .2, ease(u)), lerp(-4.0, -5.0, u), lerp(1.5, 2.2, u)), (.15, .2, lerp(1.15, 1.12, u)), 26, roll=lerp(-.06, .04, u))
         return {}
