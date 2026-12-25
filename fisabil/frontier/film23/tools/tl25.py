@@ -7,7 +7,7 @@ src=re.sub(r"G=\[[^\]]*\];",lambda m:G,src,1)
 SH='''
 sh('forget23',s(2)-.45,f=w(1,2),b=w(1,4))
 sh('sorry23',s(3)-.45,q=s(2),q2=e(2))
-sh('bubble23',s(4)-.45,g=w(3,1),b=w(3,5))
+sh('bubble23',s(4)-.45,g=w(3,2),b=w(3,7))
 sh('warm23',s(5)-.45,w=w(4,0),r=w(4,3),l=w(4,5))
 sh('copy23',s(6)-.45,c=w(5,3),s=w(5,4),l=w(5,5),f=w(5,7))
 sh('look23',w(6,6)-.55,n=w(6,1),f=w(6,3),h=w(6,4))
@@ -37,7 +37,7 @@ sh('cure23',s(28)-.45,d=w(27,4),m=w(27,5))
 sh('fallb23',s(29)-.45,s=w(28,5),n=w(28,7))
 sh('care23',s(30)-.45,h=w(29,3),w=w(29,4))
 sh('near23',s(31)-.4,q=s(30),q2=e(30),n=w(30,2))
-sh('jet23',s(32)-.45,p=w(31,3),f=w(31,4))
+sh('jet23',s(32)-.45,p=w(31,4),f=w(31,5))
 sh('calm23',E,p=w(32,1),n=w(32,3),h=w(32,5))
 '''
 a=src.index("sh('flood'");b=src.index("V=np.zeros(int(E*48000)");src=src[:a]+SH.lstrip()+src[b:]
