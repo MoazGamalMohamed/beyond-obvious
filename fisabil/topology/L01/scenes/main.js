@@ -1,6 +1,6 @@
 // main.js: Lecture 1, list of the board pages; LEC.frame(t) returns the finished picture at second t
 import * as B from 'board'; import GL from 'glyphs'; import TLJ from 'timeline';
-import { scenes as s0 } from './s0.js'; import { scenes as s1 } from './s1.js'; import { scenes as sg } from './goat3d.js'; import { scenes as sl } from './lab3d.js'; import { scenes as s2 } from './s2.js'; import { scenes as s3 } from './s3.js'; import { scenes as s4 } from './s4.js'; import { scenes as s5 } from './s5.js'; import { scenes as s6 } from './s6.js'; import { loadCards } from './card.js';
+import { scenes as s0 } from './s0.js'; import { scenes as s1 } from './s1.js'; import { scenes as sg, poster as gp } from './goat3d.js'; import { scenes as sl } from './lab3d.js'; import { scenes as s2 } from './s2.js'; import { scenes as s3 } from './s3.js'; import { scenes as s4 } from './s4.js'; import { scenes as s5 } from './s5.js'; import { scenes as s6 } from './s6.js'; import { loadCards } from './card.js';
 const S = [...sl, ...s0, s1[0], ...sg, ...s1.slice(1), ...s2, ...s3, ...s4, ...s5, ...s6]; let cv, layer, sc = 1;
 export const at = (id, f) => B.at(id, f); export const dur = TLJ.dur;
 export async function init(s = 1) {
@@ -16,3 +16,4 @@ export function draw(t) {
   B.use(c); c.globalAlpha = 1; if (i && t < s.a + X && !s.cut) { S[i - 1].f(t); const l = layer.getContext('2d'); B.use(l); l.globalAlpha = 1; l.clearRect(0, 0, B.W, B.H); s.f(t); B.use(c); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = B.ss(0, X, t - s.a); c.drawImage(layer, 0, 0); c.restore(); } else s.f(t);
 }
 export const frame = (t, ql = .92) => { draw(t); return cv.toDataURL('image/jpeg', ql); };
+export const poster = (o, ql = .95) => { B.setT(0); B.use(cv.getContext('2d')); gp(o); return cv.toDataURL('image/jpeg', ql); };

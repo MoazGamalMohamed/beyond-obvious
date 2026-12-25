@@ -1,0 +1,326 @@
+% notes.tex: written notes of Lecture 2 (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=/usr/share/fonts/opentype/fonts-hosny-amiri/]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\dd}{\mathrm{d}}\newcommand{\sgn}{\operatorname{sgn}}\newcommand{\Arg}{\operatorname{Arg}}\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{المادّة الطوبولوجيّة، المحاضرة 2}}\fancyhead[L]{\small\textarabic{الدوّامة: عيب لا يُمحى}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries الدوّامة: عيب لا يُمحى}\\[7pt]{\large المادّة الطوبولوجيّة (\en{Topological matter})، المحاضرة 2: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+في المحاضرة 1 برهنّا أنّ عدد اللفّ لا يتغيّر إلّا إذا انعدم السهم في موضع ما. كان ذلك الموضع في الثقب، خارج المعدن. اليوم يظهر الصفر في وسط المادّة نفسها، ونسأل: كم يكلّف؟ ومتى يظهر؟ والجواب يفسّر تجربة تقفز فيها كمّيّة مقيسة قفزة لها المقدار نفسه في كلّ الأغشية، في مادّة لا يظهر فيها أيّ نظام.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.7cm}>{\raggedleft\arraybackslash}p{5.2cm}>{\raggedleft\arraybackslash}p{4.4cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+0 & ما الذي يقفز في مادّة بلا نظام؟ & نسبة الصلابة إلى الحرارة عند القفزة واحدة في كلّ الأغشية & كيف نصف مادّة بلا نظام؟\\
+1 & كيف نكتب المادّة بالأسهم؟ & الأمواج تمنع النظام في البعدين (المبرهنة \ref{thm:mw}) & من يصنع القفزة إذن؟\\
+2 & كم يكلّف الصفر الواحد؟ & $\pi J\ln(L/a)$، ولا أقلّ من ذلك (المبرهنة \ref{thm:bound}) & من يدفع ثمنًا لا نهاية له؟\\
+3 & متى تدفعه الحرارة؟ & حين تغلب الإنتروبيا: $k_BT=\pi J/2$ & ماذا يتغيّر في التجربة؟\\
+4 & ما الذي يقفز؟ & الصلابة، من $2k_BT_c/\pi$ إلى الصفر & ماذا لو كانت للموجة شحنة؟\\
+5 & ماذا يحدث في الموصل الفائق؟ & المجال يموت في العمق، وكلّ دوّامة تحمل $h/2e$ & ماذا لو خرج السهم من المستوى؟ (المحاضرة 3)\\\bottomrule
+\end{tabular}\end{center}
+
+نحتاج من المحاضرة 1 إلى ثلاث نتائج: عدد اللفّ حول حلقة عدد صحيح، ولا يتغيّر ما دام السهم لا ينعدم على الحلقة، وإذا كان عدد اللفّ على حافّة قرص لا يساوي صفرًا، فالسهم ينعدم في نقطة داخله.
+
+\section{اللغز: قفزة بلا نظام}
+\want{أن نعرف ماذا قاست التجربة، ولماذا يبدو جوابها مستحيلًا.}
+\subsection{ميزان يدور}
+لفّ بيشوب وريبي (\en{Bishop, Reppy}) في جامعة كورنيل شريطًا بلاستيكيًّا رقيقًا على أسطوانة معلّقة بقضيب مرن، وغطّيا الشريط بغشاء من الهيليوم سمكه بضع ذرّات \cite{bishop1978,bishop1980}. تلتفّ الأسطوانة يمينًا وشمالًا، وزمن اللفّة الكاملة هو
+\begin{equation}P=2\pi\sqrt{\frac{I}{\kappa}},\end{equation}
+حيث $I$ عزم القصور الذاتيّ (\en{moment of inertia}) و$\kappa$ صلابة القضيب. الهيليوم الذي يلتصق بالسطح يدور معه فيزيد $I$. فإذا صار جزء منه مائعًا فائقًا (\en{superfluid})، انزلق بلا احتكاك ولم يدر مع السطح، فنقص $I$ ونقص الزمن. ليكن $A$ مساحة الغشاء، و$R_0$ نصف قطر الأسطوانة، و$\rho_s$ كتلة الجزء المنزلق في وحدة المساحة. ينقص $I$ بمقدار $A R_0^2\rho_s$، وهو صغير جدًّا، فنأخذ الحدّ الأوّل:
+\begin{equation}\frac{\Delta P}{P}=-\frac12\,\frac{A R_0^2\,\rho_s}{I}.\label{eq:period}\end{equation}
+فالزمن يقيس $\rho_s$ مباشرة.
+
+\subsection{النتيجة}
+حين بُرّد الغشاء لم تبدأ $\rho_s$ من الصفر ثمّ تزيد. قفزت إلى قيمة محدّدة عند حرارة نسمّيها $T_c$. ومع كلّ سمك تتغيّر القيمة وتتغيّر $T_c$، لكنّ النسبة بينهما لا تتغيّر. يقول ملخّص الورقة \cite{bishop1978}:
+\quo{The value for the jump in the superfluid density at the transition given by Kosterlitz and Thouless, $\rho_s(T_c^-)=8\pi k_B(m/h)^2T_c$, is in good agreement with estimates from experiment.}
+أي إنّ مقدار القفزة الذي توقّعه كوسترليتز وثاولس يتّفق مع التجربة. هنا $m$ كتلة ذرّة الهيليوم، و$k_B$ ثابت بولتزمان (\en{Boltzmann constant})، والرمز $T_c^-$ يعني القيمة تحت $T_c$ مباشرة. ليس في الصيغة سمك الغشاء ولا نوع السطح.
+
+\subsection{لماذا هذا غريب}
+في الانتقالات المألوفة تظهر القفزة أو التغيّر حين تنتظم المادّة: يتجمّد الماء فتصطفّ ذرّاته، ويبرد الحديد فتصطفّ مغانط ذرّاته. أمّا الغشاء الرقيق فسنبرهن في القسم \ref{sec:waves} أنّ أسهمه لا تصطفّ أبدًا فوق الصفر المطلق. فما الذي قفز؟
+\nextstep{نكتب المادّة بلغة الأسهم، ثمّ نبرهن أنّ النظام مستحيل، لنعرف ما الذي لا يمكن أن يكون الجواب.}
+
+\section{الخطوة الأولى: مادّة من أسهم}\label{sec:waves}
+\want{طاقة تصف الغشاء بأسهم فقط، وأن نعرف ماذا تفعل بها الحرارة.}
+\subsection{نموذج \en{XY}}
+نضع سهمًا في كلّ نقطة من شبكة مربّعة، المسافة بين نقطتين متجاورتين $a$، وعدد النقاط $N=(L/a)^2$. طول السهم ثابت، وزاويته عند النقطة $i$ هي $\theta_i$. السهمان المتجاوران يحبّان أن يتوازيا، وأبسط طاقة تقول ذلك وتتكرّر كلّ دورة هي
+\begin{equation}E=-J\sum_{\langle ij\rangle}\cos(\theta_i-\theta_j),\qquad J>0,\label{eq:xy}\end{equation}
+حيث الجمع على كلّ زوج من الجيران مرّة واحدة، و$J$ هي الصلابة (\en{stiffness}) ووحدتها وحدة الطاقة. (في المحاضرة 1 كان الحرف $J$ للتيّار. هنا نكتب كثافة التيّار $\mathbf j$ بحرف صغير، ونترك $J$ للصلابة كما هو معتاد.) هذا هو نموذج \en{XY} (\en{XY model})، لأنّ السهم يبقى في مستوى واحد.
+
+حين تتغيّر الزاوية ببطء من جار إلى جار، نستعمل $\cos x\approx1-x^2/2$ ونكتب الفرق $\theta_i-\theta_j$ بالتدرّج $a\,\partial\theta$. مساحة كلّ نقطة $a^2$ تلغي $a^2$ في مربّع الفرق، فتبقى
+\begin{equation}E=E_0+\frac J2\int|\nabla\theta|^2\,\dd^2r .\label{eq:cont}\end{equation}
+$E_0$ طاقة الأسهم المتوازية، ولن نكتبها بعد الآن. كلّ ما بقي من المحاضرة يخرج من \eqref{eq:cont}.
+
+\subsection{أين نجد هذه الأسهم}
+في المائع الفائق تتقاسم الذرّات موجة واحدة $\psi=|\psi|e^{i\theta}$، و$|\psi|^2$ عدد الذرّات المنزلقة في وحدة المساحة (هذا مكتوب في سجلّ الديون منذ المحاضرة 1). طاقة الحركة هي $\int(\hbar^2/2m)|\nabla\psi|^2\,\dd^2r$. حين يكون $|\psi|$ ثابتًا تصير هذه الطاقة هي \eqref{eq:cont} نفسها، وفيها
+\begin{equation}J=\frac{\hbar^2|\psi|^2}{m}=\Big(\frac{\hbar}{m}\Big)^2\rho_s,\qquad \mathbf v=\frac{\hbar}{m}\nabla\theta .\label{eq:map}\end{equation}
+$\mathbf v$ سرعة المائع، والطاقة هي $\tfrac12\rho_s\int v^2$. فصلابة الأسهم والكتلة المنزلقة شيء واحد بوحدتين مختلفتين. وفي مغناطيس رقيق تفضّل مغانط ذرّاته أن تبقى في المستوى، يكون السهم هو اتّجاه مغناطيس الذرّة.
+
+\subsection{أمواج رخيصة}
+نكتب $\theta(\mathbf r)=\sum_{\mathbf k}\theta_{\mathbf k}e^{i\mathbf k\cdot\mathbf r}$ على مربّع ضلعه $L$ تلتقي حافّاته. لأنّ $\theta$ حقيقيّ، $\theta_{-\mathbf k}=\theta_{\mathbf k}^*$، فتصير الطاقة
+\begin{equation}E=\frac{JL^2}{2}\sum_{\mathbf k}k^2|\theta_{\mathbf k}|^2 .\end{equation}
+هذه أمواج مستقلّة تسمّى أمواج السبين (\en{spin waves}). كلّ زوج $(\mathbf k,-\mathbf k)$ يحمل طاقة $JL^2k^2|\theta_{\mathbf k}|^2$ فيها مربّعان مستقلّان: الجزء الحقيقيّ والجزء التخيّليّ. ومبرهنة التوزيع المتساوي (\en{equipartition theorem}) تعطي كلّ مربّع $k_BT/2$ في المتوسّط، فنحصل على
+\begin{equation}\big\langle|\theta_{\mathbf k}|^2\big\rangle=\frac{k_BT}{JL^2k^2}.\label{eq:equi}\end{equation}
+الموجة الطويلة ($k$ صغير) رخيصة، فترتفع أكثر. والآن نسأل: كم يختلف سهمان بينهما المسافة $r$؟ نجمع كلّ الأمواج:
+\begin{equation}g(r)\equiv\big\langle[\theta(\mathbf r)-\theta(0)]^2\big\rangle=\frac{k_BT}{J}\int\!\frac{\dd^2k}{(2\pi)^2}\,\frac{2(1-\cos\mathbf k\cdot\mathbf r)}{k^2}.\label{eq:g}\end{equation}
+الأمواج الأقصر من $r$ تعطي $1-\cos\to1$ في المتوسّط، والأطول من $r$ لا تفرّق بين النقطتين. فيبقى التكامل بين $1/r$ و$1/a$، وفي البعدين $\dd^2k/k^2=2\pi\,\dd k/k$، فيظهر اللوغاريتم:
+\begin{equation}g(r)=\frac{k_BT}{\pi J}\Big[\ln\frac ra+c\Big],\qquad c=\gamma+\tfrac32\ln2 ,\label{eq:log}\end{equation}
+حيث $\gamma\approx0.577$ ثابت أويلر، والثابت $c$ هو قيمته الدقيقة على الشبكة المربّعة. كلّما ضاعفنا المسافة زاد الاختلاف بالمقدار نفسه: $k_BT\ln2/\pi J$. ولو أعدنا الحساب في بعد واحد لكان $g\propto r$، وفي ثلاثة أبعاد لوصل $g$ إلى قيمة محدودة، فالبعدان هما الحدّ بين الحالتين.
+
+المجموع في \eqref{eq:g} لمتغيّرات غاوسيّة، ولمثلها $\langle\cos x\rangle=e^{-\langle x^2\rangle/2}$. إذن
+\begin{equation}\big\langle\cos[\theta(\mathbf r)-\theta(0)]\big\rangle=e^{-g(r)/2}\propto\Big(\frac ar\Big)^{\eta},\qquad\eta=\frac{k_BT}{2\pi J}.\label{eq:eta}\end{equation}
+الاتّفاق بين سهمين بعيدين ينقص كقوّة للمسافة. لو كان هناك نظام لوصل إلى قيمة لا تساوي صفرًا، ولو كانت فوضى لنقص كأسّيّة $e^{-r/\xi}$. هذه حالة ثالثة اسمها النظام شبه البعيد (\en{quasi-long-range order}).
+
+\subsection{البرهان الكامل: لا نظام في البعدين}
+في الحساب السابق وضعنا مربّع التدرّج مكان جيب التمام. هل يبقى الجواب بلا هذا التقريب؟ نعم. البرهان التالي لماكبرايان وسبنسر \cite{mcbryan}، ولا يستعمل إلّا إزاحة مسار التكامل في المستوى المركّب.
+
+\begin{thm}\label{thm:mw}
+لنموذج \en{XY} في \eqref{eq:xy} على الشبكة المربّعة، وعند أيّ حرارة $T>0$، يوجد $C$ و$\eta'>0$ بحيث
+\begin{equation}\big|\langle\cos(\theta_0-\theta_x)\rangle\big|\le C\,|x|^{-\eta'} .\label{eq:ms}\end{equation}
+فلا نظام بعيدًا (\en{Mermin--Wagner theorem} \cite{mermin,hohenberg}). وحين تصغر $T$ يمكن أن نأخذ $\eta'$ قريبًا كما نشاء من $k_BT/2\pi J$، وهو أسّ الأمواج في \eqref{eq:eta}.
+\end{thm}
+\begin{proof}
+نكتب $\beta=1/k_BT$، و$Z$ مجموع الأوزان. المطلوب هو الجزء الحقيقيّ من
+\[\langle e^{i(\theta_0-\theta_x)}\rangle=\frac1Z\int\prod_j\dd\theta_j\;e^{i(\theta_0-\theta_x)}\exp\Big[\beta J\sum_{\langle jk\rangle}\cos(\theta_j-\theta_k)\Big].\]
+الدالّة تحت التكامل تحليليّة في كلّ $\theta_j$، وتتكرّر كلّ $2\pi$. فإذا أزحنا المسار $\theta_j\to\theta_j+ib_j$، حيث $b_j$ عدد حقيقيّ، تلاشى جانبا المستطيل ولم يتغيّر التكامل. نستعمل $\cos(u+iv)=\cos u\cosh v-i\sin u\sinh v$ ونأخذ القيمة المطلقة:
+\[\big|\langle e^{i(\theta_0-\theta_x)}\rangle\big|\le e^{-(b_0-b_x)}\,\frac1Z\int\prod_j\dd\theta_j\exp\Big[\beta J\sum_{\langle jk\rangle}\cos(\theta_j-\theta_k)\cosh(b_j-b_k)\Big].\]
+لأنّ $\cos u\cosh v\le\cos u+(\cosh v-1)$، يخرج من التكامل عامل واحد ويبقى $Z$:
+\begin{equation}\big|\langle e^{i(\theta_0-\theta_x)}\rangle\big|\le\exp\Big[-(b_0-b_x)+\beta J\sum_{\langle jk\rangle}\big(\cosh(b_j-b_k)-1\big)\Big].\label{eq:shift}\end{equation}
+نختار الآن $b_j=\lambda[G(j-0)-G(j-x)]$، حيث $G$ دالّة غرين على الشبكة: مجموع الفروق بين $G(j)$ وجيرانه الأربعة يساوي 1 عند الصفر و0 في غيره (وهي معرّفة إلى ثابت، ولا نحتاج إلّا إلى الفروق). فرق $G$ بين جارين لا يزيد على $1/4$، إذن $|b_j-b_k|\le\lambda/2$. ونعرّف $D(x)=G(0)-G(x)$، وهي تكبر كاللوغاريتم: $D(x)=\frac1{2\pi}\big(\ln|x|+c\big)+O(|x|^{-2})$. من التعريف نجد
+\[b_0-b_x=2\lambda D(x),\qquad\sum_{\langle jk\rangle}(b_j-b_k)^2=\lambda(b_0-b_x)=2\lambda^2D(x).\]
+ولأنّ $\cosh v-1\le\tfrac12v^2\cosh v$، يصير الأسّ في \eqref{eq:shift} أصغر من $-2\lambda D+\beta J\cosh(\lambda/2)\,\lambda^2D$. إذا كان $\lambda$ صغيرًا بما يكفي كان المعامل سالبًا عند أيّ حرارة، و$D$ لوغاريتم، فنحصل على \eqref{eq:ms}. وحين تصغر $T$ نأخذ $\lambda=k_BT/J$، فيصير الأسّ $-\lambda D(1+O(\lambda^2))$، أي $\eta'\to k_BT/2\pi J$.
+\end{proof}
+
+معنى البرهان الفيزيائيّ: لا نحتاج إلى قلب الأسهم مرّة واحدة. يكفي أن نوزّع الدوران على مسافات طويلة، وفي البعدين يصير ثمن هذا التوزيع صغيرًا كما نشاء.
+
+\nextstep{الأمواج تمنع النظام عند كلّ حرارة، باردة أو ساخنة، فلا يمكن أن تصنع قفزة عند حرارة محدّدة. والموجة ناعمة، نستطيع أن نسوّيها شيئًا فشيئًا حتّى تختفي. نبحث عن شيء لا يمكن تسويته.}
+
+\section{الخطوة الثانية: ثمن الصفر}
+\want{طاقة أصغر شكل تلتفّ فيه الأسهم حول نقطة.}
+\subsection{الدوّامة}
+نمشي حول نقطة دورة كاملة، ونعدّ دورات السهم. هذا العدد $n$ صحيح (المحاضرة 1، المبرهنة عن الإغلاق):
+\begin{equation}\oint\nabla\theta\cdot\dd\boldsymbol\ell=2\pi n .\label{eq:n}\end{equation}
+إذا كان $n\ne0$، فلا بدّ أن يوجد داخل الحلقة موضع ينعدم فيه السهم. هذا الشكل يسمّى دوّامة (\en{vortex}) إذا كان $n>0$، ودوّامة معاكسة (\en{antivortex}) إذا كان $n<0$، والموضع الذي ينعدم فيه السهم يسمّى القلب (\en{core}). أبسط مثال $\theta=n\varphi+\theta_0$، حيث $\varphi$ زاوية الموضع حول القلب و$\theta_0$ ثابت.
+
+\begin{thm}[أقلّ ثمن]\label{thm:bound}
+في الحلقة الواقعة بين نصفي القطرين $a$ و$L$، كلّ توزيع أسهم له عدد اللفّ $n$ طاقته
+\begin{equation}E\ge\pi J n^2\ln\frac La ,\label{eq:bound}\end{equation}
+والمساواة لا تتحقّق إلّا حين $\theta=n\varphi+\theta_0$.
+\end{thm}
+\begin{proof}
+على دائرة نصف قطرها $r$ يعطي \eqref{eq:n}: $2\pi n=\oint\partial_s\theta\,\dd s$، حيث $s$ الطول على الدائرة. ومن متباينة كوشي وشوارتز (\en{Cauchy--Schwarz})
+\[(2\pi n)^2\le 2\pi r\oint(\partial_s\theta)^2\dd s\quad\Longrightarrow\quad\oint|\nabla\theta|^2\dd s\ge\frac{2\pi n^2}{r}.\]
+نضرب في $J/2$ ونجمع الدوائر من $a$ إلى $L$: $E\ge\pi Jn^2\int_a^L\dd r/r$. والمساواة تحتاج إلى تدرّج ثابت على كلّ دائرة، وبلا مركّبة على طول نصف القطر، أي $\theta=n\varphi+\theta_0$.
+\end{proof}
+
+ثلاث نتائج مباشرة. أوّلًا، كلّما ضاعفنا الحقل زاد الثمن بالمقدار نفسه، $\pi J\ln2$، لأنّ كلّ حلقة سمكها يساوي نصف قطرها تدفع الثمن نفسه مهما ابتعدت. ثانيًا، ثمن الدوّامة الوحيدة في حقل بلا نهاية لا نهاية له. ثالثًا، الثمن يكبر مع $n^2$: دوّامة $n=2$ تكلّف أربعة أضعاف، ودوّامتان $n=1$ متباعدتان تكلّفان ضعفين، فالأولى تنقسم. لذلك نكتفي بالعددين $+1$ و$-1$.
+
+عند القلب لا تصلح \eqref{eq:cont}، لأنّ التدرّج يصير كبيرًا. نجمع طاقة هذه المنطقة الصغيرة في ثابت $E_c$ لا يتعلّق بحجم الحقل.
+
+\subsection{دوّامتان متعاكستان}
+\begin{thm}\label{thm:pair}
+مجموعة دوّامات أعدادها $n_i$ ومواضعها $\mathbf r_i$، ومجموع أعدادها صفر، طاقتها حين تتباعد أكثر من $a$ بكثير
+\begin{equation}E=-2\pi J\sum_{i<j}n_in_j\ln\frac{|\mathbf r_i-\mathbf r_j|}{a}+\sum_iE_c .\label{eq:coulomb}\end{equation}
+\end{thm}
+\begin{proof}
+نأخذ $\theta=\sum_in_i\varphi_i$، حيث $\varphi_i$ الزاوية حول القلب $i$، ونعرّف $\chi=\sum_in_i\ln|\mathbf r-\mathbf r_i|$. الزاوية واللوغاريتم هما الجزءان التخيّليّ والحقيقيّ للدالّة $\sum_in_i\ln(z-z_i)$، فتدرّجاهما متعامدان ومتساويان في الطول: $|\nabla\theta|=|\nabla\chi|$. خارج أقراص صغيرة نصف قطرها $a$ حول القلوب $\nabla^2\chi=0$، فيتحوّل تكامل المساحة إلى تكامل على محيط الأقراص (لا يبقى شيء من الحدّ البعيد لأنّ $\sum n_i=0$). على محيط القرص $i$ نجد $\partial_r\chi\approx n_i/a$ و$\chi\approx n_i\ln a+\sum_{j\ne i}n_j\ln|\mathbf r_i-\mathbf r_j|$، إذن
+\[E=-\frac J2\sum_i2\pi n_i\Big(n_i\ln a+\sum_{j\ne i}n_j\ln|\mathbf r_i-\mathbf r_j|\Big).\]
+ومن $\sum_in_i=0$ نجد $\sum_in_i^2=-\sum_{i\ne j}n_in_j$، فيجتمع اللوغاريتمان في \eqref{eq:coulomb}.
+\end{proof}
+لزوج $(+1,-1)$ بينهما المسافة $R$:
+\begin{equation}E_{\text{pair}}=2\pi J\ln\frac Ra+2E_c .\label{eq:pair}\end{equation}
+الثمن لا يتعلّق بحجم الحقل، بل بالمسافة بينهما. والقوّة $2\pi J/R$ تشدّ كلًّا منهما إلى الآخر، كشحنتين متعاكستين في عالم ببعدين. لذلك تسمّى هذه الصورة غاز كولوم (\en{Coulomb gas}).
+
+%%FIG vortex
+
+\nextstep{الدوّامة الوحيدة ثمنها لوغاريتم يكبر مع الحقل، والزوج ثمنه محدود. فهل تستطيع الحرارة أن تدفع ثمن الوحيدة؟}
+
+\section{الخطوة الثالثة: الحرارة تدفع}
+\want{الحرارة التي تتحرّر عندها الدوّامات.}
+\subsection{الطاقة أمام الإنتروبيا}
+لا تختار الحرارة الأرخص فقط. تختار أصغر قيمة للطاقة الحرّة $F=E-TS$، حيث الإنتروبيا (\en{entropy}) $S=k_B\ln\Omega$، و$\Omega$ عدد الطرق. الدوّامة الوحيدة تستطيع أن تقف في أيّ مربّع من مربّعات الشبكة، فعدد الطرق $\Omega=(L/a)^2$ و$S=2k_B\ln(L/a)$. إذن
+\begin{equation}F=(\pi J-2k_BT)\ln\frac La+E_c .\label{eq:F}\end{equation}
+الثمن لوغاريتم وعدد الأماكن لوغاريتم، فلا يحسم حجم الحقل شيئًا، ويحسم القوس وحده:
+\begin{itemize}
+\item إذا كان $k_BT<\pi J/2$ فالقوس موجب، و$F$ تكبر مع الحقل، واحتمال أن نجد دوّامة وحيدة $\sim(L/a)^{2-\pi J/k_BT}$ يذهب إلى الصفر.
+\item إذا كان $k_BT>\pi J/2$ فالقوس سالب، والاحتمال يكبر مع الحقل، وتنتشر الدوّامات الحرّة.
+\end{itemize}
+والحدّ بينهما
+\begin{equation}k_BT_c=\frac{\pi J}{2}.\label{eq:Tc}\end{equation}
+هذا هو انتقال بيريزينسكي وكوسترليتز وثاولس (\en{Berezinskii--Kosterlitz--Thouless transition}) \cite{berezinskii,kt1973}.
+
+\subsection{حساب ثانٍ يصل إلى الحدّ نفسه}
+نحسب متوسّط مربّع المسافة بين طرفي زوج واحد. احتمال المسافة $r$ يتناسب مع $e^{-2\pi J\ln(r/a)/k_BT}$، وعدد المواضع مع $2\pi r\,\dd r$. نكتب $K=J/k_BT$:
+\begin{equation}\langle r^2\rangle=\frac{\int_a^\infty r^{3-2\pi K}\,\dd r}{\int_a^\infty r^{1-2\pi K}\,\dd r}=a^2\,\frac{\pi K-1}{\pi K-2}.\label{eq:size}\end{equation}
+حين نقترب من $\pi K=2$ يصير الزوج كبيرًا بلا حدّ: الزوج يتفكّك عند الحرارة نفسها \eqref{eq:Tc}. وهذا ما نراه في المحاكاة: أزواج ملتصقة في البرد، ثمّ دوّامات متفرّقة.
+
+\subsection{لماذا لا يحدث هذا إلّا في بعدين}
+لو كان ثمن العيب يكبر مع الطول نفسه $L/a$ لغلب الثمن عند كلّ حرارة، لأنّ الإنتروبيا لوغاريتم. ولو كان ثمنه ثابتًا، كما في سلسلة من بعد واحد، لغلبت الإنتروبيا عند كلّ حرارة فوق الصفر. الانتقال يحتاج إلى تعادل: لوغاريتم أمام لوغاريتم.
+
+\subsection{ما قيمة $J$ التي نضعها في القوس؟}\label{sec:which}
+لو وضعنا $J$ المكتوبة في \eqref{eq:xy} لتوقّعنا $k_BT_c=1.57\,J$. والحساب العدديّ الدقيق \cite{hasenbusch} يعطي $k_BT_c=0.8929\,J$. لا تناقض هنا. الأمواج والأزواج الصغيرة تضعف الحقل قبل أن تتحرّر أيّ دوّامة، فالطرف البعيد يشعر بصلابة أصغر نكتبها $J_s(T)$. الدوّامة الوحيدة تلفّ الأسهم على مسافات بعيدة، فتدفع بهذه الصلابة، لا بالصلابة المكتوبة. القوس الصحيح هو $\pi J_s(T)-2k_BT$، والقسم التالي يقيس $J_s$ ويحسبها.
+
+%%FIG pairs
+
+\nextstep{عرفنا أنّ الدوّامات تتحرّر عند $T_c$. نسأل الآن: ما الكمّيّة التي تراها التجربة وهي تقفز؟}
+
+\section{الخطوة الرابعة: الخطّ الواحد}
+\want{أن نبرهن أنّ نسبة الصلابة إلى الحرارة عند القفزة عدد لا يعرف شيئًا عن المادّة.}
+\subsection{كيف نقيس الصلابة}
+نلوي الحقل: نجبر الأسهم على أن تدور زاوية صغيرة $\alpha$ بين طرفيه الأيسر والأيمن. إذا قاوم الحقل زادت طاقته الحرّة بمقدار $\tfrac12J_s\alpha^2$ في مربّع. فالصلابة المقيسة هي
+\begin{equation}J_s\equiv\frac{\partial^2F}{\partial\alpha^2}\bigg|_{\alpha=0}.\label{eq:Js}\end{equation}
+نوزّع الليّ على الشبكة: كلّ فرق أفقيّ يزيد $\alpha a/L$. نشتقّ مرّتين من $F=-k_BT\ln Z$:
+\begin{equation}J_s=\frac{J a^2}{L^2}\Big\langle\sum_{\text{\en{x}}}\cos(\theta_i-\theta_j)\Big\rangle-\frac{J^2a^2}{k_BT\,L^2}\Big\langle\Big[\sum_{\text{\en{x}}}\sin(\theta_i-\theta_j)\Big]^2\Big\rangle ,\label{eq:helicity}\end{equation}
+حيث الجمع على الأزواج الأفقيّة \cite{ohta}. الحدّ الأوّل صلابة الجيران، والثاني ما تخسره الصلابة لأنّ الأسهم تتحرّك لتريح نفسها. عند الحرارة الصغيرة يعطي حساب الأمواج $J_s/J=1-k_BT/4J+\dots$، وهذا أوّل اختبار للبرنامج.
+
+\subsection{لماذا تسقط الصلابة إلى الصفر}
+إذا عبرت دوّامة واحدة الحقل كلّه من أسفل إلى أعلى، نقص الليّ $2\pi$ كاملة. هذه هي القفزة التي رأيناها في المحاضرة 1 حين مرّ المنحنى بالصفر. فإذا وُجدت دوّامات حرّة، تحرّكت تحت أثر الليّ حتّى تمحوه، ولا يبقى ما يقاوم: $J_s=0$ فوق $T_c$. وتحت $T_c$ لا توجد دوّامات حرّة، فالقوس موجب أو صفر: $\pi J_s\ge2k_BT$. إذن أصغر صلابة ممكنة تحت الحدّ هي
+\begin{equation}J_s(T_c^-)=\frac{2}{\pi}\,k_BT_c ,\label{eq:jump}\end{equation}
+ثمّ تسقط إلى الصفر مرّة واحدة. هذه هي القفزة الكونيّة (\en{universal jump}) لنلسون وكوسترليتز \cite{nelson}. لكنّ هذه الحجّة لم تبرهن أنّ $J_s$ تصل فعلًا إلى أصغر قيمة. البرهان في القسم التالي.
+
+\subsection{حساب كوسترليتز: الأزواج تضعف الصلابة}\label{sec:flow}
+نحسب كم تضعف الأزواج الحقل، ثمّ نعيد الحساب على مسافات أكبر فأكبر.
+
+\emph{ليّ صغير يقلب الأزواج.} نضيف تدرّجًا منتظمًا صغيرًا $\mathbf u$ إلى الحقل. الزوج الذي يفصل بين طرفيه المتّجه $\mathbf d$ يلفّ الأسهم $2\pi$ حول شريط عرضه $d$، فتكامل تدرّجه على المساحة متّجه طوله $2\pi d$ وعموديّ على $\mathbf d$. تتغيّر الطاقة إذن بمقدار $2\pi J\,\mathbf u\cdot(\hat{\mathbf z}\times\mathbf d)$، كشحنتين في مجال كهربائيّ. الاتّجاهات متساوية بلا ليّ، فمتوسّط هذا الحدّ صفر، ويبقى الحدّ التالي من $F=-k_BT\ln\langle e^{-\delta E/k_BT}\rangle$:
+\[J_s=J-\frac{(2\pi J)^2}{k_BT}\cdot\frac12\int r^2\,n(r)\,\dd r ,\]
+حيث $n(r)\,\dd r$ عدد الأزواج في وحدة المساحة التي طولها بين $r$ و$r+\dd r$، والعامل $1/2$ متوسّط مربّع جيب التمام. نكتب $y=e^{-E_c/k_BT}$، ويسمّى الانفلاتيّة (\en{fugacity})، ومن \eqref{eq:pair} نجد $n(r)=(y^2/a^4)\,(r/a)^{-2\pi K}\,2\pi r$. نقسم على $k_BT$ ونأخذ المقلوب:
+\begin{equation}\frac1{K_s}=\frac1K+4\pi^3y^2\int_a^\infty\frac{\dd r}{a}\Big(\frac ra\Big)^{3-2\pi K}+O(y^4),\qquad K_s=\frac{J_s}{k_BT}.\label{eq:screen}\end{equation}
+
+\emph{نكبّر الوحدة قليلًا قليلًا.} التكامل لا يصلح حين $\pi K<2$، لأنّ الأزواج الكبيرة ترى صلابة أضعفتها الأزواج الصغيرة. لذلك لا نجمعه مرّة واحدة. نأخذ أوّلًا الأزواج التي طولها بين $a$ و$a(1+\dd l)$: تزيد $1/K$ بمقدار $4\pi^3y^2\dd l$. ثمّ نعيد كتابة ما بقي بالوحدة الجديدة $a(1+\dd l)$، فيُضرب $y^2$ في $(1+\dd l)^{4-2\pi K}$. نحصل على معادلتي كوسترليتز \cite{kosterlitz1974,jose}:
+\begin{equation}\frac{\dd K^{-1}}{\dd l}=4\pi^3y^2,\qquad\frac{\dd y}{\dd l}=(2-\pi K)\,y ,\label{eq:flow}\end{equation}
+حيث $l=\ln(\text{المسافة}/a)$. المعادلة الثانية هي القوس في \eqref{eq:F} نفسه: الدوّامات تصير أندر مع المسافة إذا كان $\pi K>2$، وأكثر إذا كان $\pi K<2$.
+
+\begin{thm}\label{thm:flow}
+على طول أيّ حلّ للمعادلتين \eqref{eq:flow} لا يتغيّر المقدار
+\begin{equation}C=2\pi^3y^2-\frac2K-\pi\ln K .\label{eq:inv}\end{equation}
+وعند $T_c$ ينتهي الحلّ عند $y=0$ و$\pi K=2$ تمامًا، فتكون الصلابة المقيسة $J_s(T_c^-)=2k_BT_c/\pi$.
+\end{thm}
+\begin{proof}
+نقسم المعادلة الثانية مضروبة في $2y$ على الأولى: $\dd(y^2)/\dd(K^{-1})=(2-\pi K)/2\pi^3$. نكاملها بالنسبة إلى $u=1/K$: $2\pi^3y^2=2u-\pi\ln u+C$، وهي \eqref{eq:inv} (لأنّ $-\ln u=\ln K$ ننقل الحدّين إلى الطرف الآخر). إذا انتهى الحلّ عند $y=0$ فالقيمة النهائيّة $K_s$ هي الصلابة على أبعد المسافات، والمعادلة الثانية لا تسمح بأن يموت $y$ إلّا إذا كان $\pi K_s\ge2$. الدالّة $2u-\pi\ln u$ لها قيمة صغرى واحدة عند $u=\pi/2$. فالحلول التي تنتهي عند $y=0$ هي التي يكون لها $-C$ أكبر من هذه القيمة الصغرى أو مساويًا لها وتبدأ من جهة $\pi K>2$، وآخرها، وهو الحلّ الذي يفصل بين الجهتين، ينتهي عند القيمة الصغرى نفسها: $1/K_s=\pi/2$. وحين تتغيّر الحرارة باتّصال يتغيّر $C$ باتّصال، فالحلّ الذي عند $T_c$ هو هذا الحلّ الفاصل.
+\end{proof}
+أهملنا في \eqref{eq:flow} حدودًا من رتبة $y^3$ وما فوقها. هذه الحدود كلّها مضروبة في $y$، فتموت حين يصل الحلّ إلى نهايته، ولا تغيّر القيمة $2/\pi$. تغيّر فقط الحرارة التي يقع عندها الانتقال.
+
+نتيجتان أخريان من \eqref{eq:flow} قرب الحدّ. نكتب $X=\pi K-2$ ونبقي أصغر الحدود: $\dd X/\dd l=-16\pi^2y^2$ و$\dd y/\dd l=-Xy$، فالمقدار $X^2-16\pi^2y^2$ ثابت. تحت $T_c$ هو موجب ويتناسب مع $T_c-T$، فتقترب الصلابة من قيمتها الأخيرة كالجذر $\sqrt{T_c-T}$. وفوق $T_c$ هو سالب، نكتبه $-c_1^2$ حيث $c_1\propto\sqrt{T-T_c}$، فتصير المعادلة $\dd X/\dd l=-(X^2+c_1^2)$، والمسافة التي تصير عندها الدوّامات كثيرة هي
+\begin{equation}\xi\sim a\,e^{\pi/c_1}=a\,\exp\!\Big(\frac{\text{\en{const}}}{\sqrt{T-T_c}}\Big).\label{eq:xi}\end{equation}
+تكبر $\xi$ أسرع من أيّ قوّة. لذلك لا نرى عند $T_c$ أيّ قمّة في السعة الحراريّة: الجزء المفرد من الطاقة الحرّة $\sim\xi^{-2}$، وكلّ مشتقّاته صفر عند الحدّ. الانتقال لا يظهر إلّا في الصلابة.
+
+برهان وجود الانتقال بلا أيّ تقريب لفروليش وسبنسر \cite{frohlich}، وهو أطول من هذه الملاحظات.
+
+\subsection{الخطّ}
+نضع \eqref{eq:map} في \eqref{eq:jump}:
+\begin{equation}\frac{\rho_s(T_c^-)}{T_c}=\frac{2}{\pi}\,k_B\Big(\frac m\hbar\Big)^2=8\pi k_B\Big(\frac mh\Big)^2=3.49\times10^{-8}\ \mathrm{kg\,m^{-2}\,K^{-1}}\label{eq:line}\end{equation}
+لذرّة الهيليوم $m=6.646\times10^{-27}\ \mathrm{kg}$. هذه هي صيغة الملخّص في القسم الأوّل. العدد $\pi$ جاء من لفّة السهم، والعدد 2 من بعدي الحقل، وما بقي ثابتان وكتلة الذرّة. لذلك تقع كلّ الأغشية على خطّ واحد. وقد كتب كوسترليتز في محاضرة نوبل \cite{kosterlitznobel} عن اللحظة التي سبقت المقارنة:
+\quo{either the experiment is wrong or the whole theory is wrong. To our great relief and pleasure the key experiment by Bishop and Reppy was done in 1978}
+أي: إمّا أنّ التجربة خاطئة وإمّا أنّ النظريّة كلّها خاطئة. وقد وقعت النقاط على الخطّ.
+
+%%FIG stiffness
+
+\nextstep{بقي من المحاضرة 1 دين: قلنا إنّ التيّار لا يسير في عمق الموصل الفائق. الموصل الفائق مادّة من أسهم أيضًا، لكنّ لموجتها شحنة. فماذا تغيّر الشحنة؟}
+
+\section{الخطوة الخامسة: الدوّامة في الموصل الفائق}
+\want{أن نبرهن أنّ التيّار يموت في العمق، ثمّ أن نرى ما يفعله ذلك بالدوّامة.}
+\subsection{تسديد الدين: معادلة لندن}
+شحنة الزوج $q=2e$ وكتلته $m^*$، و$|\psi|^2$ هنا عدد الأزواج في وحدة الحجم. كثافة التيّار، كما كتبناها في المحاضرة 1:
+\begin{equation}\mathbf j=\frac{q|\psi|^2}{m^*}\big(\hbar\nabla\theta-q\mathbf A\big),\qquad\mathbf B=\nabla\times\mathbf A .\label{eq:j}\end{equation}
+\begin{thm}[مايسنر ولندن]\label{thm:london}
+في موصل فائق $|\psi|$ فيه ثابت، وليس فيه دوّامات، يحقّق المجال
+\begin{equation}\nabla^2\mathbf B=\frac{\mathbf B}{\lambda^2},\qquad\lambda=\sqrt{\frac{m^*}{\mu_0q^2|\psi|^2}} ,\label{eq:london}\end{equation}
+وعند نقطة تبعد $d$ عن السطح لا تزيد أيّ مركّبة من $\mathbf B$ على $B_{\max}\,\dfrac{d/\lambda}{\sinh(d/\lambda)}$، حيث $B_{\max}$ أكبر مجال على السطح.
+\end{thm}
+\begin{proof}
+دوران التدرّج صفر، فنأخذ دوران \eqref{eq:j}: $\nabla\times\mathbf j=-(q^2|\psi|^2/m^*)\mathbf B$. هذه معادلة لندن (\en{London equation}) \cite{london}. وقانون أمبير (\en{Ampère's law}) $\nabla\times\mathbf B=\mu_0\mathbf j$ يعطي $\nabla\times\nabla\times\mathbf B=-\mathbf B/\lambda^2$، ولأنّ $\nabla\cdot\mathbf B=0$ فالطرف الأيسر $-\nabla^2\mathbf B$. هذه \eqref{eq:london}. للجزء الثاني نرسم كرة نصف قطرها $d$ حول النقطة، وهي كلّها داخل المعدن. أيّ مركّبة $B_i$ لا يمكن أن تكون لها قيمة عظمى موجبة في الداخل، لأنّ $\nabla^2B_i\le0$ عندها والمعادلة تقول $\nabla^2B_i=B_i/\lambda^2>0$. فهي في المعدن كلّه لا تزيد على $B_{\max}$. الدالّة $w(r)=B_{\max}\dfrac{d}{\sinh(d/\lambda)}\dfrac{\sinh(r/\lambda)}{r}$ تحقّق المعادلة نفسها وتساوي $B_{\max}$ على سطح الكرة. والفرق $B_i-w$ يحقّق المعادلة نفسها، فلا قيمة عظمى موجبة له في الداخل، وهو على سطح الكرة سالب أو صفر، إذن $B_i\le w$ في الكرة كلّها، وفي المركز $w(0)=B_{\max}(d/\lambda)/\sinh(d/\lambda)$. والبرهان نفسه للمركّبة $-B_i$.
+\end{proof}
+قرب سطح مستوٍ يعطي \eqref{eq:london} الحلّ $B=B_0e^{-x/\lambda}$، حيث $x$ العمق و$B_0$ المجال عند السطح، والتيّار $j=B_0e^{-x/\lambda}/\mu_0\lambda$ يموت على المسافة نفسها. في المعادن المألوفة $\lambda$ عشرات النانومترات. فالطريق الذي رسمناه في المحاضرة 1 في عمق الحلقة لا يرى تيّارًا، والدين مسدّد.
+
+\subsection{كلّ دوّامة تحمل كمًّا واحدًا من الفيض}
+نمشي حول الدوّامة على دائرة نصف قطرها أكبر من $\lambda$ بكثير. هناك $\mathbf j=0$، فيقول \eqref{eq:j} إنّ $\hbar\nabla\theta=q\mathbf A$. نجمع على الدائرة: الطرف الأيسر $2\pi\hbar n$ من \eqref{eq:n}، والأيمن $q\Phi$ حيث $\Phi$ الفيض:
+\begin{equation}\Phi=n\,\frac hq=n\,\Phi_0,\qquad\Phi_0=\frac{h}{2e}=2.07\times10^{-15}\ \mathrm{Wb}.\label{eq:flux}\end{equation}
+هذا هو فيض الحلقة في المحاضرة 1، لكنّ الثقب هنا صنعته المادّة لنفسها: قلب الدوّامة.
+
+\subsection{ثمن صار محدودًا}
+في الهيليوم يمتدّ التدرّج $1/r$ إلى آخر الحقل. هنا يلغيه $\mathbf A$ بعد المسافة $\lambda$. فنوقف التكامل في \eqref{eq:bound} عند $\lambda$ بدل $L$، ونبدؤه عند حجم القلب $\xi_0$ بدل $a$. لكلّ وحدة طول من الدوّامة:
+\begin{equation}\varepsilon\simeq\pi\,\frac{\hbar^2|\psi|^2}{m^*}\ln\frac{\lambda}{\xi_0}=\frac{\Phi_0^2}{4\pi\mu_0\lambda^2}\ln\frac{\lambda}{\xi_0}.\label{eq:eps}\end{equation}
+المساواة بين الشكلين تخرج من تعريف $\lambda$ في \eqref{eq:london}. والحساب الدقيق حين $\lambda\gg\xi_0$ يضيف إلى اللوغاريتم ثابتًا صغيرًا، $0.497$ \cite{hu}، وبرنامجنا \en{\texttt{vortex.py}} يستخرجه من جديد.
+
+الثمن المحدود يستطيع المجال الخارجيّ $H$ أن يدفعه: كلّ دوّامة تدخل توفّر $H\Phi_0$ لوحدة الطول. فتدخل الدوّامات حين
+\begin{equation}H>H_{c1}=\frac{\varepsilon}{\Phi_0}=\frac{\Phi_0}{4\pi\mu_0\lambda^2}\Big(\ln\frac\lambda{\xi_0}+0.497\Big).\label{eq:hc1}\end{equation}
+الدوّامات المتشابهة تتنافر فتصطفّ في شبكة مثلّثات. تنبّأ بها أبريكوسوف \cite{abrikosov}، ثمّ صُوّرت بمجهر نفقيّ \cite{hess}.
+
+%%FIG sheet
+
+\subsection{حين تتحرّك الدوّامات}
+حين تعبر دوّامة شريطًا يحمل تيّارًا، يتغيّر فرق الطور بين طرفيه $2\pi$، والجهد هو $V=(\hbar/q)\,\dd(\Delta\theta)/\dd t$. فإذا عبرت $\dot N$ دوّامة في الثانية ظهر الجهد $V=\Phi_0\dot N$: للموصل الفائق مقاومة. لذلك توضع في أسلاك المغانط الطبّيّة شوائب وعيوب عمدًا. القلب منطقة مات فيها $\psi$، فإذا جلس على عيب مات فيه $\psi$ أصلًا وفّر طاقته، فيبقى مكانه. الشوائب التي بدأنا بها خصمًا في المحاضرة 1 هي هنا التي تحفظ التيّار.
+
+\section{سجلّ الديون}\label{sec:debts}
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{9.2cm}>{\raggedleft\arraybackslash}p{5cm}@{}}\toprule
+ما استعملناه & أين يُسدّد\\\midrule
+التيّار لا يسير في عمق الموصل الفائق (من المحاضرة 1) & سُدّد هنا: المبرهنة \ref{thm:london}\\
+الذرّات، أو الأزواج، تتقاسم موجة واحدة $\psi$ & المحاضرة 25\\
+وجود حجم للقلب $\xi_0$، ومعادلة غينزبورغ ولانداو التي تعطيه & المحاضرة 25\\\bottomrule
+\end{tabular}\end{center}
+
+\section{المسائل}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{ثمن دوّامة في غشاء.} غشاء ضلعه $L=1\ \mathrm{cm}$ و$a=0.3\ \mathrm{nm}$. احسب $\ln(L/a)$ وثمن الدوّامة بوحدة $J$. كم يزيد الثمن إذا صار الضلع مترًا؟ ماذا يقول هذا عن كلمة «لا نهاية» في المحاضرة؟
+\item \textbf{لماذا لا يكفي بعد واحد.} لسلسلة أسهم من \eqref{eq:xy} احسب $\langle\cos(\theta_0-\theta_r)\rangle$ بالضبط، وبيّن أنّها أسّيّة عند كلّ حرارة فوق الصفر، وأنّ طول الترابط عند الحرارة الصغيرة $2Ja/k_BT$.
+\item \textbf{الدوّامة المزدوجة.} دوّامتان $n=+1$ بينهما المسافة $R$ في حقل حجمه $L$. اكتب طاقتهما، وبيّن أنّ أصغرها عند أبعد مسافة، وأنّ دمجهما في $n=2$ يكلّف $2\pi J\ln(R/a)$.
+\item \textbf{غشاء هيليوم.} غشاء يقفز عند $T_c=1.2\ \mathrm K$. احسب $\rho_s$ عند القفزة، ثمّ عدد الذرّات المنزلقة في المتر المربّع. قارن بطبقة فيها نحو $10^{19}$ ذرّة في المتر المربّع.
+\item \textbf{أسّ واحد عند الحدّ.} ضع \eqref{eq:jump} في \eqref{eq:eta} وبيّن أنّ $\eta(T_c)=1/4$ في كلّ مادّة من هذا النوع. كيف نقيس هذا العدد في المحاكاة؟
+\item \textbf{أوّل دوّامة.} لسبيكة \en{NbTi} نأخذ $\lambda=240\ \mathrm{nm}$ و$\xi_0=4\ \mathrm{nm}$. احسب $\mu_0H_{c1}$، ثمّ المسافة بين دوّامتين متجاورتين في شبكة مثلّثات عند مجال $1$ تسلا.
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}[leftmargin=*]
+\item $\ln(10^{-2}/3\times10^{-10})=17.3$، فالثمن $\pi J\times17.3\approx54\,J$. إذا صار الضلع أكبر مئة مرّة زاد اللوغاريتم $\ln100=4.6$ وزاد الثمن $14.5\,J$ فقط. «لا نهاية» كلمة للحدّ الرياضيّ. في الغشاء الحقيقيّ الثمن نحو خمسين ضعفًا لـ$J$، وهذا يكفي لتكون القفزة حادّة جدًّا، لا لتكون حادّة تمامًا.
+\item نضع $\delta_j=\theta_{j+1}-\theta_j$. الفروق مستقلّة، فيصير المتوسّط حاصل ضرب $r/a$ عوامل متساوية: $\langle\cos\delta\rangle=I_1(K)/I_0(K)$، حيث $I_0$ و$I_1$ دالّتا بيسل المعدّلتان. النسبة أصغر من 1 لكلّ $K$ محدود، فالنقصان أسّيّ. وعند $K$ كبير $I_1/I_0\approx1-1/2K$، فالمتوسّط $\approx e^{-r/(2Ka)}$ وطول الترابط $2Ka=2Ja/k_BT$.
+\item من المبرهنة \ref{thm:bound} والبرهان نفسه للمبرهنة \ref{thm:pair} حين لا يساوي المجموع صفرًا: $E=\pi J(1+1)^2\ln(L/a)-2\pi J\ln(R/a)$ زائد طاقتي القلبين، ما دام $R\ll L$. الحدّ الثاني ينقص الطاقة كلّما زادت $R$، فالدوّامتان تتنافران. وعند $R\to a$ نصل إلى $4\pi J\ln(L/a)$، وهو ثمن $n=2$، والفرق $2\pi J\ln(R/a)$.
+\item $\rho_s=3.49\times10^{-8}\times1.2=4.2\times10^{-8}\ \mathrm{kg/m^2}$. نقسم على $m$: $6.3\times10^{18}$ ذرّة في المتر المربّع، أي أقلّ من طبقة واحدة. الجزء المنزلق أرقّ من ذرّة، ومع ذلك يشعر به الميزان.
+\item $\eta=k_BT_c/2\pi J_s=\dfrac{1}{2\pi}\cdot\dfrac{\pi}{2}=\dfrac14$. في المحاكاة نرسم $\langle\cos(\theta_0-\theta_r)\rangle$ على محورين لوغاريتميّين عند $T_c$ ونقرأ الميل. اللوغاريتمات تجعل الاقتراب بطيئًا، فالميل المقيس في حقل صغير يكون قريبًا من $1/4$ ولا يساويه.
+\item $\Phi_0/4\pi\lambda^2=2.07\times10^{-15}/(4\pi\times5.76\times10^{-14})=2.86\times10^{-3}$ تسلا، و$\ln60+0.497=4.59$، إذن $\mu_0H_{c1}=1.3\times10^{-2}$ تسلا. في شبكة مثلّثات مساحة كلّ دوّامة $\frac{\sqrt3}2d_v^2=\Phi_0/B$، فالمسافة $d_v=\sqrt{2\Phi_0/\sqrt3B}=49\ \mathrm{nm}$ عند 1 تسلا.
+\end{enumerate}
+
+\section{ماذا نحمل معنا}
+في البعدين تمنع الأمواج النظام، لكنّها لا تصنع حدًّا فاصلًا. الدوّامة صفر لا تستطيع أيّ تسوية ناعمة أن تمحوه، وثمنها وعدد أماكنها يكبران بالطريقة نفسها، فتحسم الحرارة وحدها. عند $T_c$ تتفكّك الأزواج، والدوّامة الحرّة تمحو الليّ، فتسقط الصلابة مرّة واحدة من مقدار لا يعرف شيئًا عن المادّة. وحين تكون للموجة شحنة يصير ثمن الدوّامة محدودًا، وتحمل كلّ واحدة كمًّا واحدًا من الفيض.
+
+في كلّ هذا بقي السهم في المستوى، فاضطرّ إلى أن يختفي في القلب. ماذا لو استطاع أن يخرج من المستوى وينظر إلى الأعلى؟ يختفي الصفر، ويظهر عدد صحيح من نوع جديد. هذه هي المحاضرة 3.
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{bishop1978} D. J. Bishop, J. D. Reppy, Phys. Rev. Lett. \textbf{40}, 1727 (1978). \href{https://doi.org/10.1103/PhysRevLett.40.1727}{doi:10.1103/PhysRevLett.40.1727}
+\bibitem{bishop1980} D. J. Bishop, J. D. Reppy, Phys. Rev. B \textbf{22}, 5171 (1980). \href{https://doi.org/10.1103/PhysRevB.22.5171}{doi:10.1103/PhysRevB.22.5171}
+\bibitem{kt1973} J. M. Kosterlitz, D. J. Thouless, J. Phys. C \textbf{6}, 1181 (1973). \href{https://doi.org/10.1088/0022-3719/6/7/010}{doi:10.1088/0022-3719/6/7/010}
+\bibitem{berezinskii} V. L. Berezinskii, Sov. Phys. JETP \textbf{32}, 493 (1971); \textbf{34}, 610 (1972).
+\bibitem{kosterlitz1974} J. M. Kosterlitz, J. Phys. C \textbf{7}, 1046 (1974). \href{https://doi.org/10.1088/0022-3719/7/6/005}{doi:10.1088/0022-3719/7/6/005}
+\bibitem{nelson} D. R. Nelson, J. M. Kosterlitz, Phys. Rev. Lett. \textbf{39}, 1201 (1977). \href{https://doi.org/10.1103/PhysRevLett.39.1201}{doi:10.1103/PhysRevLett.39.1201}
+\bibitem{jose} J. V. José, L. P. Kadanoff, S. Kirkpatrick, D. R. Nelson, Phys. Rev. B \textbf{16}, 1217 (1977).
+\bibitem{kosterlitznobel} J. M. Kosterlitz, \emph{Topological Defects and Phase Transitions}, Nobel Lecture, 8 December 2016. \href{https://www.nobelprize.org/prizes/physics/2016/kosterlitz/lecture/}{nobelprize.org}
+\bibitem{mermin} N. D. Mermin, H. Wagner, Phys. Rev. Lett. \textbf{17}, 1133 (1966). \href{https://doi.org/10.1103/PhysRevLett.17.1133}{doi:10.1103/PhysRevLett.17.1133}
+\bibitem{hohenberg} P. C. Hohenberg, Phys. Rev. \textbf{158}, 383 (1967). \href{https://doi.org/10.1103/PhysRev.158.383}{doi:10.1103/PhysRev.158.383}
+\bibitem{mcbryan} O. A. McBryan, T. Spencer, Commun. Math. Phys. \textbf{53}, 299 (1977). \href{https://doi.org/10.1007/BF01609854}{doi:10.1007/BF01609854}
+\bibitem{frohlich} J. Fröhlich, T. Spencer, Commun. Math. Phys. \textbf{81}, 527 (1981). \href{https://doi.org/10.1007/BF01208273}{doi:10.1007/BF01208273}
+\bibitem{ohta} T. Ohta, D. Jasnow, Phys. Rev. B \textbf{20}, 139 (1979). \href{https://doi.org/10.1103/PhysRevB.20.139}{doi:10.1103/PhysRevB.20.139}
+\bibitem{hasenbusch} M. Hasenbusch, J. Phys. A \textbf{38}, 5869 (2005). \href{https://doi.org/10.1088/0305-4470/38/26/003}{doi:10.1088/0305-4470/38/26/003}
+\bibitem{london} F. London, H. London, Proc. R. Soc. Lond. A \textbf{149}, 71 (1935). \href{https://doi.org/10.1098/rspa.1935.0048}{doi:10.1098/rspa.1935.0048}
+\bibitem{abrikosov} A. A. Abrikosov, Sov. Phys. JETP \textbf{5}, 1174 (1957).
+\bibitem{hu} C.-R. Hu, Phys. Rev. B \textbf{6}, 1756 (1972). \href{https://doi.org/10.1103/PhysRevB.6.1756}{doi:10.1103/PhysRevB.6.1756}
+\bibitem{hess} H. F. Hess et al., Phys. Rev. Lett. \textbf{62}, 214 (1989). \href{https://doi.org/10.1103/PhysRevLett.62.214}{doi:10.1103/PhysRevLett.62.214}
+\bibitem{hadzibabic} Z. Hadzibabic et al., Nature \textbf{441}, 1118 (2006). \href{https://doi.org/10.1038/nature04851}{doi:10.1038/nature04851}
+\bibitem{bedoya} A. Bedoya-Pinto et al., Science \textbf{374}, 616 (2021). \href{https://doi.org/10.1126/science.abd5146}{doi:10.1126/science.abd5146}
+\end{english}\end{thebibliography}
+\end{document}

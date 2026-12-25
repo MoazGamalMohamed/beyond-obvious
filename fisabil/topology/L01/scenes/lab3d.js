@@ -2,7 +2,7 @@
 import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, TAU, PI } from 'board';
 import * as L from 'film/lib.js'; import * as N from 'film/nat.js'; import { PEN } from './s0.js';
 const { THREE, V, C, mesh, phys, glow, RoundedBoxGeometry } = L; let Z = null; const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .6, ...o });
-const over = f => { const g = B.g; g.save(); g.shadowColor = 'rgba(4,10,16,.95)'; g.shadowBlur = 24 * g.getTransform().a; f(); f(); g.restore(); };
+const over = f => { const g = B.g; g.save(); g.shadowColor = 'rgba(4,10,16,.95)'; g.shadowBlur = 24 * g.getTransform().a; f(); f(); g.restore(); f(); };
 const canvasTex = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); f(x); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.x = x; t.w = w; t.h = h; return t; };
 const MD = [-.48, .42, -.77];                                                        // direction of the moon
 const night = (o = {}) => new N.Sky({ top: 0x040b1c, mid: 0x16304a, bot: 0x050a10, sun: 0x9fc0e8, dir: MD, lit: 0x4a6484, dark: 0x0c1622, cover: .60, soft: .30, scale: .5, sk: .22, sp: 26, disc: 5, ...o });

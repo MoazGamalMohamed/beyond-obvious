@@ -28,7 +28,7 @@ const px = v => { const p = V(...v).project(Z.c); return [(p.x * .5 + .5) * 1920
 const gnd = (x, y, h = .05) => [x * SC, Z.D.h(x * SC, -y * SC) + h, -y * SC];       // board point -> ground
 // writing over the picture: soft dark edge so that it reads on a bright sky
 const veil = (x, y, rx, ry, a) => { if (a <= 0) return; const g = B.g; g.save(); g.translate(x, y); g.scale(rx, ry); const G = g.createRadialGradient(0, 0, 0, 0, 0, 1); for (let i = 0; i <= 8; i++) G.addColorStop(i / 8, `rgba(10,22,30,${a * Math.pow(1 - (i / 8) ** 2, 2)})`); g.fillStyle = G; g.fillRect(-1, -1, 2, 2); g.restore(); };
-const over = f => { const g = B.g; g.save(); g.shadowColor = 'rgba(6,14,20,.9)'; g.shadowBlur = 26 * g.getTransform().a; f(); f(); g.restore(); };
+const over = f => { const g = B.g; g.save(); g.shadowColor = 'rgba(6,14,20,.9)'; g.shadowBlur = 26 * g.getTransform().a; f(); f(); g.restore(); f(); };   // the last time without shadow: no letter darkens its neighbour
 const w = (id, n) => at(id, 'w' + n), T = () => B.T;
 
 // ---- 102: pole, goat, rope ----
@@ -96,6 +96,13 @@ function s110() {
 function s111() {
   const t = T(), { c } = Z, a = at('111') - .3, e = at('111', 'e'), k = io(lin(a + .2, lerp(a, e, .62), t)), u = 0, f = 30, H = SC / S * 540 / Math.tan(f * PI / 360), cx = 460 / S * SC, cz = -80 / S * SC; place(t, { u, trail: [0, 1], glow: .6 * k, pose: { chew: 1 } }); const P0 = V(3.6, 1.3, 4.3), P1 = V(cx, H, cz), q0 = P0.clone().lerp(P1, k), up = V(0, 1, 0).lerp(V(0, 0, -1), ss(.15, .9, k)).normalize(); c.position.copy(q0); c.up.copy(up); c.lookAt(lerp(.4, cx, k), lerp(.6, 0, k), lerp(0, cz - .0001, k)); c.fov = lerp(40, f, k); show({ dof: null, vg: .42 + .3 * k });
   const d = ss(lerp(a, e, .50), e + .1, t); B.g.save(); B.g.globalAlpha = .82 * d; B.g.fillStyle = K.bg; B.g.fillRect(0, 0, 1920, 1080); B.g.restore(); const p = q('111', .62, 1); if (p > 0) { plane(X0, Y0, 420, 400, { p, c: '#a9bcc6' }); over(() => put(M`0`, X0 - 34, Y0 + 52, 52, { al: 'c', p: q('111', .8, .4) })); }
+}
+// ---- the cover of the video (engine/poster.js) ----
+export function poster(o = {}) {
+  if (!Z || Z.sc !== B.g.getTransform().a) build(); const { c } = Z, q = { p: [2.5, .85, 2.64, 12.9], h: -1.75, cam: [1.02, .72, 3.35], to: [1.06, .90, 0], fov: 41, yaw: 1.0, gx: .2, pitch: .02, ...o }; Z.c.up.set(0, 1, 0);
+  place(2.0, { p: q.p, h: q.h, s: 0, trail: [0, 1], glow: 1.15, tw: .045, pose: { chew: 0, yaw: q.yaw, pitch: q.pitch, gx: q.gx, gy: .05, ear: .7, open: 1.08 } }); L.aim(c, q.cam, q.to, 0, 0, 2); c.fov = q.fov; show({ rays: { k: .35 }, dof: { f: V(...q.cam).distanceTo(V(q.p[0], .7, q.p[1])), a: 4, m: 8 }, gr: 0, ex: .98 });
+  { const g = B.g, G = g.createLinearGradient(0, 0, 0, 660); for (let i = 0; i <= 10; i++) G.addColorStop(i / 10, `rgba(14,26,38,${.86 * Math.pow(1 - i / 10, 1.35)})`); g.fillStyle = G; g.fillRect(0, 0, 1920, 660); }
+  over(() => { put(A`عنزة، وحبل،`, 1352, 235, 182, { p: 1 }); put(A`وجائزة نوبل`, 1352, 455, 222, { c: K.y, p: 1 }); });
 }
 const SHOTS = [['102', s102, .45], ['103', s103, .2], ['104', s104, .2], ['105', s105, .3], ['106', s106, .3], ['107', s107, .25], ['108', s108, .25], ['109', s109, .25], ['110', s110, .3], ['111', s111, .3]];
 function run() { if (!Z || Z.sc !== B.g.getTransform().a) build(); const t = B.T; let k = 0; SHOTS.forEach((x, i) => { if (t >= at(x[0]) - x[2]) k = i; }); Z.c.up.set(0, 1, 0); SHOTS[k][1](); }
