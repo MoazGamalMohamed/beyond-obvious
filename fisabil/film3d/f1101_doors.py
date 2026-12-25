@@ -206,7 +206,7 @@ def s_friend(S, T):
         TW[0].rotation_euler.y = -.10 * ease(seg(lt, .4, 1.0)) * (1 - c) + .05 * w
         TW[1].rotation_euler.y = .04 * w
         hands(z, HANG, ((lerp(.30, .66, c), lerp(-.24, -.26, c), lerp(1.0, 1.28, c), .3, .3), (-.36, -.24, 1.04, .3, .5)), k)
-        K.face(z, brows=.8, jaw=T.amp(t, "Z"), yaw=.25, tilt=0, blink=lt - .9) if False else K.face(z, brows=.8, jaw=T.amp(t, "Z"), yaw=.25, blink=lt - .9)
+        K.face(z, brows=.8, jaw=T.amp(t, "Z"), yaw=.25, blink=lt - .9)
         S3.wear(z)
         cam((lerp(-1.0, .6, ease(u)), lerp(-2.8, -3.2, u), lerp(1.5, 1.4, u)), (lerp(-.1, .35, u), .3, 1.28), 24, roll=lerp(.07, -.05, u))
         return {}

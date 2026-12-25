@@ -200,8 +200,7 @@ def s_bell(S, T):
 def s_border(S, T):
     """And their neighbours are still green. As if there were a border between them. On the ground: left the green wood, right the golden one, between them a line one could draw; a barrier pole with Burghi as customs man, a deer passes under it politely."""
     G.light("gold", 1)
-    o = G.ground()
-    G.TB.paint(o, lambda c, n: (0, 0, 0)) if False else None
+    G.ground()
     q = random.Random(5)
     L1, R1 = [(-1.3 - .95 * i - q.uniform(0, .3), 1.0 + 1.1 * (i % 3) + q.uniform(0, .3), 0, q.uniform(5.4, 6.6)) for i in range(6)], [(1.3 + .95 * i + q.uniform(0, .3), 1.0 + 1.1 * (i % 3) + q.uniform(0, .3), 0, q.uniform(5.4, 6.6)) for i in range(6)]
     G.green(G.aspens(L1, True, 4, 1.6))
