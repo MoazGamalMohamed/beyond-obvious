@@ -1,7 +1,7 @@
 # strict.py N [TAG]: consonants that BOTH listeners hear differently (or miss), without the usual false alarms (sounds added at the end of a word, vowels, final h, article hamza)
 import json,sys,re
 n=sys.argv[1];tag=sys.argv[2] if len(sys.argv)>2 else '_fin';th=float(sys.argv[3]) if len(sys.argv)>3 else -.8
-g=json.load(open(f'/home/user/anim/ep{n}/gop{tag}.json'));F={l[0]:l for l in json.load(open(f'/home/user/anim/ep{n}/full.json'))['lines']}
+g=json.load(open(f'/home/user/anim/ep{n}/gop{tag}.json'));import os;F={l[0]:l for l in json.load(open(os.environ.get('FULL') or f'/home/user/anim/ep{n}/full.json'))['lines']}
 V=('a','i','u','aa','ii','uu')
 out=[]
 for k,E in g.items():

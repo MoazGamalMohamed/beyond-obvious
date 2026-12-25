@@ -6,6 +6,10 @@
 import sys,json,os,math,subprocess,shutil,numpy as np,soundfile as sf
 C,TL,VOD,MIX,NEW,SND=sys.argv[1:7];OFF=float(os.environ.get('OFF',0));FEM=os.environ.get('FEM','T');PY=sys.executable
 J=json.load(open(f'{C}/full.json'));T=json.load(open(f'{C}/{TL}'));D={l['i']:l for l in T['lines']};O=sorted(T['lines'],key=lambda l:l['t0']);vo,S=sf.read(f'{C}/{VOD}/vo.wav',dtype='float32');win=[];new=[];moved=0
+mu=f'{C}/mute.json'
+if os.path.exists(mu): # an old end cut must not hit the new clip
+    q=json.load(open(mu));z=[a.split('=')[0] for a in sys.argv[7:] if a.split('=')[0] in q]
+    if z: json.dump({k:v for k,v in q.items() if k not in z},open(mu,'w'));print('old end cuts dropped',z)
 for a in sorted(sys.argv[7:],key=lambda a:D[int(a.split('=')[0])]['t0']):
     i,raw=a.split('=');i=int(i);l=[x for x in J['lines'] if x[0]==i][0];w=f'/tmp/fx_{C}_{i}';shutil.rmtree(w,ignore_errors=True);os.makedirs(w+'/w0')
     shutil.copy(raw,f'{w}/w0/raw_{i:02d}.wav');json.dump({'lines':[l],'scene':[],'order':[0]},open(w+'/full.json','w'),ensure_ascii=False);json.dump(dict(take={},lead=D[i]['t0'],g=0,gap={},tail=1,mus0=0),open(w+'/picks.json','w'))
