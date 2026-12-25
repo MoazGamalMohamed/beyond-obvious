@@ -64,9 +64,10 @@ const found = () => {
 
 // ---- 007: who told the corners? ----
 const who = () => {
-  B.board(); const t = B.T, S = crooked(t * 1.5 + 4), m = missing(S), V = view(560, 600, 265 * pop('007', -.02, .5), .3 * t, .4); shadow(560, 1010, 400); const R = solid3(V, S, () => '#a98fd0', { ew: 4 }), tot = m.map(Math.round);
-  R.Q.forEach((p, i) => { if (!R.seen[i]) return; const d = [p[0] - V.X, p[1] - V.Y], l = Math.hypot(...d) || 1; if (l < 120) return; dot(p[0], p[1], 13, '#0c1418'); dot(p[0], p[1], 10, K.r); deg(tot[i], p[0] + d[0] / l * 84, p[1] + d[1] / l * 66 + 24, 70, { c: K.r }); });
-  wr(A`نقص كلّ ركن كما اتّفق`, 1850, 300, 92, '007', 'w1', {}); wr(A`والمجموع`, 1850, 520, 92, '007', 'w6', {}); num('720', 1310, 545, 190, { al: 'c', c: K.y, p: q('007', 'w7', .6) }); rrect(1090, 380, 440, 210, 24, null, { s: K.y, w: 7, a: fade('007', 'w8') }); wr(A`فمن أخبر الأركان؟`, 1430, 900, 140, '007', 'w9', { al: 'c', c: K.y });
+  B.board(); const t = B.T, S = crooked(t * 1.5 + 4), m = missing(S), V = view(520, 560, 222 * pop('007', -.02, .5), .3 * t, .4); shadow(520, 985, 340); const R = solid3(V, S, () => '#a98fd0', { ew: 4 }), tot = m.map(Math.round), L = [];
+  R.Q.forEach((p, i) => { if (!R.seen[i]) return; const d = [p[0] - V.X, p[1] - V.Y], l = Math.hypot(...d) || 1; if (l < 120) return; dot(p[0], p[1], 13, '#0c1418'); dot(p[0], p[1], 10, K.r); L.push([i, p[0] + d[0] / l * 84, p[1] + d[1] / l * 66 + 24]); });
+  for (let n = 0; n < 14; n++) L.forEach((a, i) => L.forEach((b, j) => { if (j <= i) return; const u = 78 - Math.abs(b[2] - a[2]), h = Math.max(0, u) / 3 * ss(0, 40, 150 - Math.abs(b[1] - a[1])) * (b[2] < a[2] ? -1 : 1); a[2] -= h; b[2] += h; })); L.forEach(a => { const g = String(tot[a[0]]).length * 15 + 16; rrect(a[1] - g, a[2] - 52, 2 * g, 64, 22, '#0c1a22', { a: .72 }); deg(tot[a[0]], a[1], a[2], 70, { c: K.r }); });   // neighbouring numbers make room for each other
+  wr(A`نقص كلّ ركن كما اتّفق`, 1850, 300, 92, '007', 'w1', {}); wr(A`والمجموع`, 1850, 520, 92, '007', 'w6', {}); num('720', 1310, 545, 190, { al: 'c', c: K.y, p: q('007', 'w7', .6) }); rrect(1090, 380, 440, 210, 24, null, { s: K.y, w: 7, a: fade('007', 'w8') }); wr(A`فمن أخبر الأركان؟`, 1480, 900, 126, '007', 'w9', { al: 'c', c: K.y });
 };
 
 // ---- 008: atoms in a crystal of light; a number at every momentum ----
