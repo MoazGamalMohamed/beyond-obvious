@@ -1,6 +1,6 @@
 // s6.js: lines 601-621, the whole board: three ideas with their pictures, the ledger, three questions from memory, four papers, the files, the dancer in the middle of the gap, half a charge
 import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rrect, back, clip } from 'board';
-import { rowOf, page, wr, pop, fade, tick, cross, atom, bridge, dance, dancer, glow, peg, goat, rope, street, card, photo, ratio, has, dossier, TM, electron, plotBox, bytes, sentry, wall, roof, IN, OUT, HC, NC, AA, BB, WOOD, INK } from './kit.js'; import { linT, w } from './s2.js'; import { paid } from './s3b.js'; const P6 = 9, src = (m, x, y, p, z = 42) => put(m, x, y, z, { al: 'c', c: K.s, a: p });
+import { paid, rowOf, page, wr, pop, fade, tick, cross, atom, bridge, dance, dancer, glow, peg, goat, rope, street, card, photo, ratio, has, dossier, TM, electron, plotBox, bytes, sentry, wall, roof, IN, OUT, HC, NC, AA, BB, WOOD, INK } from './kit.js'; import { linT, w } from './s2.js'; const P6 = 9, src = (m, x, y, p, z = 42) => put(m, x, y, z, { al: 'c', c: K.s, a: p });
 const pegRing = (x, y, S, t1, t2, k, o = {}) => { ring(x + S * t1, y, S * t2, { c: HC, w: o.w ?? 7 }); const R = [x + S * (t1 + t2 * Math.cos(k)), y - S * t2 * Math.sin(k)]; arrow(x, y, R[0], R[1], { c: HC, w: (o.w ?? 7) * 1.2, h: o.h ?? 24, a: .75 }); peg(x, y, o.p ?? .8); return R; };
 // ---- 601-607: the whole board ----
 const whole = () => {

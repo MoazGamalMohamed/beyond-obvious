@@ -1,6 +1,6 @@
 // s4.js: lines 401-416, step 4: is the number in the material or in the way of counting? walls moved by one atom, where the pair lives, the half turn of Munich, the end of a row, the dancer without a partner
 import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, back, rrect, clip, lab, rng } from 'board';
-import { page, wr, pop, fade, term, tick, cross, rowOf, atom, bridge, wall, roof, clock, dance, dancer, clasp, shoulder, peg, glow, debt, plotBox, TM, card, view, ball3, arrow3, curve3, patch3, electron, IN, OUT, HC, NC, AA, BB, WOOD, BRICK } from './kit.js'; import { linT, w } from './s2.js'; import { paid } from './s3b.js'; import { blend } from 'parts';
+import { paid, page, wr, pop, fade, term, tick, cross, rowOf, atom, bridge, wall, roof, clock, dance, dancer, clasp, shoulder, peg, glow, debt, plotBox, TM, card, view, ball3, arrow3, curve3, patch3, electron, IN, OUT, HC, NC, AA, BB, WOOD, BRICK } from './kit.js'; import { linT, w } from './s2.js'; import { blend } from 'parts';
 const GA = A`نريد: معنى العدد`, GB = A`نريد: أهو في المادّة أم في طريقة العدّ؟`, GP = A`نريد: ماذا يعدّ العدد؟`, GM = A`نريد: نصف دورة ميونيخ`, GE = A`نريد: ماذا يفعل الطرف؟`;
 // ---- 401: a doubt ----
 const doubt = () => {

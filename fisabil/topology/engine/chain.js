@@ -66,3 +66,5 @@ export const rowOf = (x0, d, n, y, s, o = {}) => {
   for (let k = 0; k < 2; k++) { const p = k ? pb : pa; if (p <= 0) continue; const c0 = x0 + (k ? .5 : -.5) * d, m = Math.floor((n - (k ? 1 : 0)) / 2); for (let j = 0; j <= m; j++) { const x = c0 + j * 2 * d; wall(x, y - H, y - 24, { p }); wall(x, y + 24, y + L, { p }); } if (o.roofs !== 0) for (let j = 0; j < m; j++) roof(c0 + j * 2 * d, c0 + (j + 1) * 2 * d, y - H, o.rh ?? 58, { p }); }
   for (let i = 0; i < n; i++) { const a = i % 2; if (o.wood) atom(X(i), y, r, 2, { a: o.wood }); alpha(1 - (o.wood || 0), () => { atom(X(i), y, r, a, { a: 1 }); if (u > 0) atom(X(i), y, r, 1 - a, { a: u }); }); } return X;
 };
+// the stamp on a debt that is paid
+export const paid = (x, y, s) => { if (s <= 0) return; const g = B.g; g.save(); g.translate(x, y); g.rotate(-.13); g.scale(2 - Math.min(s, 1), 2 - Math.min(s, 1)); g.globalAlpha *= Math.min(1, s); rrect(-120, -52, 240, 96, 14, null, { s: '#2f8f4e', w: 8 }); put(A`سُدّد`, 0, 20, 78, { al: 'c', c: '#2f8f4e' }); g.restore(); };

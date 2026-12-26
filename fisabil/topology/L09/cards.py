@@ -5,7 +5,7 @@ import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(
 
 M, S = 'l9/meier16.pdf', 'l9/kic22.pdf'
 cut('end', M, 5, (.6790, .0658, .918, .1660), [], 520)                    # Fig. 4b: the state at the end, calculated and measured
-cut('sign', M, 5, (.0830, .1995, .4705, .2803), [], 420)                  # Fig. 3c: opposite hands stay, equal hands run away
+cut('sign', M, 5, (.0830, .1995, .4705, .2803), [], 420, [(0, 0, .03, .10)])                  # Fig. 3c: opposite hands stay, equal hands run away
 cut('middle', M, 5, (.536, .1861, .919, .2884), [], 420)                  # Fig. 4c: the boundary in the middle
 cut('twinA', S, 2, (.083, .3405, .4898, .4042), [], 420)                  # Fig. 1e: ten dots, every dot has a partner
 cut('twinB', S, 2, (.083, .4321, .4898, .4947), [], 420)                  # Fig. 1f: one lonely dot at each end

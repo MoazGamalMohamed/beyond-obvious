@@ -35,9 +35,11 @@ def quote(k, w, jour, date, title, auth, text, phrases, dpi=300, wide=0):
     save(k, im.crop(box), marks)
 
 
-def cut(k, pdf, page, box, marks, dpi=300):                              # box in shares of the page, marks in shares of the cutting
+def cut(k, pdf, page, box, marks, dpi=300, wipe=()):                     # box in shares of the page, marks in shares of the cutting; wipe = corners (shares of the cutting) painted white: the letter of a neighbouring panel
     f = tempfile.mkdtemp() + '/p'; subprocess.run(['pdftoppm', '-r', str(dpi), '-f', str(page), '-l', str(page), '-png', '-singlefile', D + pdf, f], check=True, stderr=subprocess.DEVNULL); im = Image.open(f + '.png').convert('RGB'); W, H = im.size
-    save(k, im.crop([int(v) for v in (box[0] * W, box[1] * H, box[2] * W, box[3] * H)]), marks)
+    c = im.crop([int(v) for v in (box[0] * W, box[1] * H, box[2] * W, box[3] * H)])
+    for a in wipe: c.paste('white', [int(v) for v in (a[0] * c.width, a[1] * c.height, a[2] * c.width, a[3] * c.height)])
+    save(k, c, marks)
 
 
 def words(pdf, page):                                                    # every word of a page with its box in shares of the page
