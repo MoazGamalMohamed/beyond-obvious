@@ -1,28 +1,28 @@
 """building.py: the crystal of this lecture and nothing else: sheets stacked like the floors of a building.
 
-Every floor has two sheets, room 1 below and room 2 above. In both sheets the electron walks on a square lattice, and a bridge turns its spin (Lecture 17), but the two rooms turn it in opposite senses: +v and -v.
-    inside a floor: a weak bridge t1 between its two rooms, together with a bridge between them along every step in the sheet;       between floors: a strong bridge t2 from room 2 of one floor to room 1 of the next one.
+Every floor has two sheets, room 1 below and room 2 above. In both sheets the electron walks on a square lattice, and a bridge of strength s turns its spin (Lecture 17), but the two rooms turn it in opposite senses: +s and -s.
+    inside a floor: a weak bridge t1 between its two rooms, together with slanted bridges of strength t3 between them, one for every step in the sheet;       between floors: a strong bridge t2 from room 2 of one floor to room 1 of the next one.
     the arrows of the magnet: energy -J M.sigma on every floor (J may differ from floor to floor), arrows along the normal.
 At the momentum k = (k_x, k_y) the matrix of a floor is
-    inside    H0 = v (sin kx sigma_y - sin ky sigma_x) tau_z + [t1 + b (2 - cos kx - cos ky)] tau_x - J sigma_z
+    inside    H0 = s (sin kx sigma_y - sin ky sigma_x) tau_z + [t1 + t3 (2 - cos kx - cos ky)] tau_x - J sigma_z
     upwards   the amplitude t2 from room 2 of a floor to room 1 of the floor above it.
 tau: the two rooms (tau_z = +1 room 1, -1 room 2), sigma: the spin. So the floors at k = 0 are the SSH chain of Lecture 8, once for every spin.
 Order of the amplitudes: floor, room, spin.  Units: side of the house = 1, hbar = 1, energies in units of t2."""
 import numpy as np
 S0, SX, SY, SZ = np.eye(2, dtype=complex), np.array([[0, 1], [1, 0]], complex), np.array([[0, -1j], [1j, 0]]), np.diag([1., -1]).astype(complex)
 K = np.kron; UP = np.array([[0, 1], [0, 0]], complex)                        # from room 2 to room 1
-P = dict(v=.6, t1=.5, t2=1., b=.8)
+P = dict(s=.6, t1=.5, t2=1., t3=.8)
 
 
-def inside(kx, ky, J, v=P['v'], t1=P['t1'], b=P['b'], **_):
+def inside(kx, ky, J, s=P['s'], t1=P['t1'], t3=P['t3'], **_):
     e = lambda a: np.asarray(a, float)[..., None, None]
-    return e(v * np.sin(kx)) * K(SZ, SY) - e(v * np.sin(ky)) * K(SZ, SX) + e(t1 + b * (2 - np.cos(kx) - np.cos(ky))) * K(SX, S0) - J * K(S0, SZ)
+    return e(s * np.sin(kx)) * K(SZ, SY) - e(s * np.sin(ky)) * K(SZ, SX) + e(t1 + t3 * (2 - np.cos(kx) - np.cos(ky))) * K(SX, S0) - J * K(S0, SZ)
 
 
-def slope(kx, ky, v=P['v'], b=P['b'], **_):
+def slope(kx, ky, s=P['s'], t3=P['t3'], **_):
     """d H0 / d kx and d H0 / d ky; they act inside a floor only"""
     e = lambda a: np.asarray(a, float)[..., None, None]
-    return e(v * np.cos(kx)) * K(SZ, SY) + e(b * np.sin(kx)) * K(SX, S0), -e(v * np.cos(ky)) * K(SZ, SX) + e(b * np.sin(ky)) * K(SX, S0)
+    return e(s * np.cos(kx)) * K(SZ, SY) + e(t3 * np.sin(kx)) * K(SX, S0), -e(s * np.cos(ky)) * K(SZ, SX) + e(t3 * np.sin(ky)) * K(SX, S0)
 
 
 def film(kx, ky, J, t2=P['t2'], **q):

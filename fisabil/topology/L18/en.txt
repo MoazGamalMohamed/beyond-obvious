@@ -1,0 +1,122 @@
+@S0 A plateau without a field
+001|Beijing, 2013. A layer of crystal ten thousand times thinner than a hair, in a refrigerator ninety times colder than space.
+002|They switched off the magnetic field around it. Then they read the Hall resistance: twenty-five thousand eight hundred ohms. Planck's constant over the charge squared!
+003|We know this number. We met it in Lecture 11, and back then von Klitzing needed eighteen tesla. And here: zero!
+004|Twenty-five years earlier, Haldane wrote this plateau on paper and called it a toy. And here it is on the laboratory table! Its name:
+9004|The quantum anomalous Hall effect.
+005|In the same paper there is a riddle. The magnet in this crystal lives up to fifteen degrees above absolute zero. But the plateau is complete only at three hundredths of a degree. Five hundred times colder!
+006|So where does the plateau go while the magnet is still alive? Somebody is stealing it!
+007|These are today's two questions. How did they make a plateau without a field? And who steals it when it gets a little warmer?
+008|The road has five steps. We build a crystal with a single cone on each of its faces. Then we add a half and a half. Then we chase the thief. Then we flip the magnet. Then we enter the laboratories.
+@S1 A lone cone
+101|What do we want now? We want a surface with one cone on it, not two.
+102|Remember Haldane's problem. A single sheet has two cones, and their arrows turn in opposite senses. If we give them the same mass, out come a half and minus a half. The sum is zero!
+103|Haldane reversed the mass of one of them with a trick. Today we try another way: we separate them! One on the roof, the other on the floor.
+104|We build a building. Every storey has two rooms, and a room is a sheet in which the electron walks. A step turns its arrow, as in our last meeting, and the strength of the turning is s. The first rooms turn it one way, the second rooms the other way.
+105|Between the rooms there are bridges. The weak bridge joins the two rooms of a storey, and the strong bridge joins a storey to the one above it. Weak, strong, weak, strong. Where have we seen this?
+106|It is the chain of Lecture 8, standing on its feet!
+9106|The SSH model.
+107|We stand at the centre of the doughnut: the momentum is zero. The electron does not walk inside a room, it only goes up and down. And from Lecture 9: if the chain begins with the weak bridge, a resident lives at its end, with energy zero. So there is a resident on the roof, and a resident on the floor!
+108|Remember where it sleeps. The resident of the floor lives in the first rooms only, and the second ones are silent. The resident of the roof lives in the second rooms only.
+109|Now we push it so that it walks. The resident of the floor knows only the first rooms, so it feels only plus s. The resident of the roof feels only minus s. So the energy is s times the momentum, plus or minus. A cone! One and only one, on every face.
+110|What the equation means: the arrow follows the momentum. Whoever walks to the right has an arrow to the top of the board. Whoever walks to the left has an arrow to its bottom. This is called:
+9110|Spin-momentum locking.
+111|And where did the twin go? We move away from the centre. The building has slanted bridges that strengthen the weak bridge as the momentum grows. When it overtakes the strong one, the resident leaves. So the cone does not reach the end of the doughnut: it melts into the inside of the building. And its twin is on the opposite face!
+112|We ask the computer: twenty-four storeys, and we do not mention any cone. Out of the matrix comes what we wrote, and the colour says where each one lives.
+113|This building is a model. The real crystal is made of bismuth and tellurium, and each of its layers is five rows of atoms. This kind of material is called:
+9113|A topological insulator.
+114|And why are its bridges arranged like this? That is a debt, which we pay in Lecture 22.
+115|Question: if the strong bridge were inside the storey, how many cones would we see?
+116|Not one! Every room has found its partner on its own storey, and no resident is left at the end.
+@S2 A half and a half
+201|What do we want now? We want to open the gap on both faces, and then add what each face gives.
+202|We scatter chromium atoms in the crystal, all their arrows up. An electron that agrees with them goes down in energy by J. One that disagrees goes up.
+203|This term lies on the axis, so you know it: it is a mass! Minus J, on the roof and on the floor. So a gap opened, and its width is twice J.
+204|And from Lecture 15: every cone with a mass gives a half. The sign of the half comes from two things: the sign of the mass, and the sense in which the arrow turns.
+205|The mass is the same. Is the turning the same? We walk once around the centre. On the floor, the arrow turns with us. On the roof, the arrow always points the opposite way. But it, too, turns with us!
+206|So the second is the first after half a turn, not its image in a mirror. In graphene there was a mirror, and the sum was lost. Here the two halves have the same sign: a half from the roof, and a half from the floor. One!
+207|So the Chern number of the whole layer is minus the sign of J. Arrows up: minus one. Arrows down: plus one. The magnet chooses the sign; it does not choose the size.
+208|Remember our last meeting: one, minus the curvature of those who left. Here the Fermi level is in the gap, so nobody has left. The coast is gone, and the one remains!
+209|We ask the computer. We push all the storeys forward, and count what drifts sideways on every storey.
+210|Near the floor a half, and near the roof a half. In the middle of the building, hardly anyone drifts.
+211|But the layer is thin. And the resident has a tail that shrinks storey after storey by the ratio of the two bridges, r. So a little of it reaches the other face. This is a whisper from face to face, and we write it t z.
+212|Let us work it out. We write the resident storey by storey: multiply by r, and reverse the sign. This satisfies every row except one: the row of the other face, because there is no storey after it. What is left in that row is the whisper.
+213|So the whisper is the strong bridge, times one minus r squared, times r to the power of the number of storeys. Its physical meaning: every storey we add lowers the whisper by the same ratio.
+214|The whisper also opens a gap! But this gap is ordinary: its number is zero. So who wins, the magnet or the whisper?
+215|We return to the centre. There are four energies there: the whisper plus J, the whisper minus J, and the negative of each. We raise J from zero, and two of them approach the middle. They meet when J equals the whisper!
+216|Before they meet the number is zero, because time reversal guards it when J is zero. When they meet, a half is reversed, so the number jumps by one. The condition is that the voice of the magnet is louder than the whisper.
+217|And we ask the computer once more. We vary J, we vary the number of storeys, and we work out the Chern number tile by tile.
+218|The white line is our condition, and the colours come from the computer. Every square is where it should be!
+219|This is the idea of Rui Yu and his colleagues, in 2010. They worked it out for the bismuth crystals, and proposed chromium atoms or iron atoms. Three years later, the plateau of Beijing appeared.
+220|Question: we turn the arrows of the floor up and the arrows of the roof down. What does the Hall meter read?
+221|Zero! A half, and minus a half. And the layer is insulating. Still, the two halves are there, they have not gone away! It is called the axion insulator, and we have an appointment with it, also in Lecture 22.
+9221|The axion insulator.
+@S3 Who steals the plateau?
+301|What do we want now? We want to measure, and to catch the thief.
+302|Inside, the number is minus one; outside, it is zero. So there is one street on the edge, in one direction. And it has no police! No field from outside guards it. The material itself has drawn its arrow.
+303|We solder six wires, as in Lecture 12. The current enters by the first wire and leaves by the fourth, at the other end. The remaining wires read the voltage.
+304|Whoever leaves a wire arrives at its neighbour. Nobody is lost on the way, and nobody comes back. So two wires on the same edge have the same voltage: the resistance along the length is zero. And between the two edges: Planck's constant over the charge squared.
+305|Now the whole experiment in the computer: the layer with its two faces, and six wires. We solve Schrödinger's equation, and mention neither a street nor a number.
+306|Whoever entered by one wire left by its neighbour! And the two meters: along the length zero, and between the two edges one.
+307|Now open the paper from Beijing. The Hall resistance is complete. But the other meter does not read zero. It reads a tenth! And the street loses nobody. So where did the tenth come from?
+308|There is a current leaking through the inside, from edge to edge. We call the conductivity of the leak sigma x x, and the Hall conductivity sigma x y.
+309|The two meters read the resistance, which is the inverse of the conductivity. But both are matrices! So the resistance along the length is sigma x x over the sum of the two squares. And the Hall resistance is sigma x y over the same sum.
+310|So if a tenth leaks, we see the whole tenth in the first meter. But the Hall meter sees only its square: one in a hundred.
+311|We put the numbers of the paper into the two equations, and out comes what the two meters read. So the plateau looks unharmed while the thief is at work! The witness against him is the other meter.
+312|And who carries the leak? Heat. It lifts an electron above the gap, and the electron walks through the inside. The leak follows the Boltzmann factor: e to the power of minus half the gap, over Boltzmann's constant times the temperature.
+313|But the sum does not work out! The magnet opens a gap worth hundreds of degrees. So why is the plateau lost before we reach a single degree?
+314|Because the ground is not flat. The atoms are scattered, so here is a hill and there is a hollow, and the gap goes up and down with them. In the hollows there are pools of electrons. And the jump from one pool to its neighbour is much smaller than the gap.
+315|Let us compare. Two layers: one flat, the other rugged. The magnet is the same. We raise the temperature little by little, and read the meter along the length.
+316|In the flat one, the slope of the line is half the gap, as we wrote. In the rugged one, the leak begins long before. The weakest place decides.
+317|And in the laboratory? They measured the energy of the jump: in Stanford it was less than half a degree, and in Würzburg one degree. And the magnet there lives up to eighteen.
+318|Is the street itself cut? No! The Würzburg group found it alive as long as the magnet is alive. So the thief is not in the street at all. He is in the ground around it.
+319|Question: we warm the layer a little. Which of the two meters moves first?
+320|The one along the length. It sees the whole leak, and the Hall meter sees only its square.
+@S4 The moment of the flip
+401|What do we want now? We want to flip the magnet, and to see how the number jumps from minus one to plus one.
+402|We switch on a field from outside, against the arrows, and strengthen it little by little. At first the meter does not change. Then the plateau flips! We switch the field off, and it stays flipped. The magnet remembers: this is hysteresis.
+403|And at the moment of the flip, the other meter grows twenty-three times! What is happening inside the layer?
+404|The arrows do not flip together. A patch flips here, and a patch there. Inside the patch is plus one, and around it minus one. The difference is two. So between them there are two streets in the same direction, as we counted in Lecture 16.
+405|As long as there is a distance between the patches, every street circles its own patch and reaches nobody. When they touch, the street joins one edge to the other. Whoever was going comes back: backscattering!
+406|We give every patch its own amount of stubbornness, and strengthen the field. The light is the electrons coming in through the first wire.
+407|The Hall reading goes from minus one to plus one. And in the middle, the other meter climbs to its peak.
+408|And what if the whole magnet weakened at once? J passes through zero. Around zero the whisper is louder, so the number is zero. A third plateau appears between the two plateaus, at zero. It was seen in 2015.
+409|We want a cleaner experiment: a single wall, in the middle of the layer. To its right the arrows point up, and to its left they point down.
+410|On the upper edge, the two streets walk toward the wall. Then they go down with it, side by side. On the lower edge they part: one to the right, and one to the left.
+411|The way along the wall is long, so the electron forgets its first street. Half of them go here, and half go there. So the two lower wires have the same voltage: the resistance is zero. Above stands the whole difference of voltage, and only half the current gets across. So the resistance is two!
+412|They made it in Stanford. Over half of the layer they placed a cylinder of niobium. It is a superconductor; it expels the field, like an umbrella. Then they reversed the field: one half flipped, and one half stayed.
+413|Expected: two, and zero. Measured: two point one five, and on the other side zero point two one. The small difference comes from the thief himself!
+414|In the computer we build sixty-four walls. And at every wall we ask: how many of them return to their own side?
+415|The shares are scattered between zero and one, and their mean is a half. So the two resistances are two and zero, very nearly.
+416|Question: what if all of them returned to their own sides? What would the upper resistance become?
+417|It has no limit! Each half circles on its own, and nobody crosses the wall.
+@S5 In the laboratories
+501|What do we want now? We want to see how far they have come.
+502|In 2015, they put vanadium in place of chromium. Its arrows are more stubborn: they flip only when the field is ten times stronger. And the meter along the length came down from a tenth to one in eight thousand.
+503|And why should we scatter the atoms at random? In Shanghai, in 2020, they took a crystal in which manganese sits in an orderly row. They saw the plateau at one point four degrees. Nearly fifty times warmer!
+504|In Santa Barbara, there is not a single magnetic atom! Two sheets of graphene with a slight tilt between them. The electrons themselves line up. The plateau held up to several degrees, and the magnet dies at nine.
+505|And what is all this good for? The ohm! In 2024, they measured this plateau with the most precise scales. Out came Planck's constant over the charge squared, to within a few parts in a billion.
+506|And at the American institute of standards, in 2025: the precise volt is made by superconductors, and a strong field spoils them. The ohm used to need the strong field. Our plateau brought them together in one refrigerator. Volt over ohm: ampere!
+507|But do not take the layer for a superconductor. Between its two ends the resistance remains: Planck's constant over the charge squared. And its heat comes out at the wires.
+508|And the question is still open: how do we raise it to the temperature of liquid nitrogen? But we now know what to ask for: a louder magnet, and a flatter ground.
+509|Now we answer the two questions. How did they make a plateau without a field? A cone on every face, and a magnet louder than the whisper: a half and a half. And who steals it? The rugged ground: it shortens the jump, so the current leaks from edge to edge.
+@S6 The whole board
+601|Now we look at the whole board.
+602|A standing chain, with a single cone at each of its ends. Remember the building.
+603|The magnet gives both cones the same mass, so out come a half and a half. The condition is that it is louder than the whisper. Remember the roof and the floor.
+604|The leak shows in full along the length, and squared in the Hall reading. Remember the thief and the witness.
+605|On the wall of the magnet there are two streets, and between them the electron forgets its first street. Remember the two and the zero.
+606|The whole idea in one sentence: the material makes the number with its own magnet, half of it on each face, and the laboratory sees it when the inside is silent.
+607|And now the ledger of debts. Today we struck out a line: a Hall plateau, without a field from outside.
+608|And we added a line: the two halves in the axion insulator, how do we see them when their sum is zero? Our appointment is in Lecture 22.
+609|Answer from memory. Why did the two halves add up, and why did one not cancel the other?
+610|Because the two arrows turn in the same sense, and the mass is the same.
+611|And why do we not make it from a single storey?
+612|Because the whisper in it is loud, and it drowns out the magnet.
+613|And why does the plateau look unharmed while there is a leak inside?
+614|Because the Hall meter sees only its square.
+615|Today's papers are six. The first is the idea of Yu and his colleagues. The second is from Beijing, with the first plateau. The third is from Stanford, with the wall.
+616|The fourth is from Würzburg, with the thief. The fifth is from Shanghai, with the orderly manganese. The sixth is from Germany too, with the precise ohm.
+617|And with the lecture comes its folder: all the proofs, the simulations, and the problems with their solutions.
+618|Now take this layer, and above it its flipped image. One, and minus one. No magnet is left in the sum, and time reversal is back on guard.
+619|Do any streets remain on the edge, or does one wipe out the other? We answer in our next meeting. Until then.
