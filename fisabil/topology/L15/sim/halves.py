@@ -47,5 +47,5 @@ for d in (-9., -8.2, -8., -7.8, -4., 0., 4., 7.8, 8., 8.2, 9.):
     u = low(-2 * np.sin(X), 2 * np.sin(Y), d / 2 + 2 * (np.cos(X) + np.cos(Y))); g = tiles(u, True) / 2 / pi; c = (np.arange(N) + 1) * 2 * pi / N - pi; CX, CY = np.meshgrid(c, c, indexing='ij'); dz = np.sqrt(4 * np.sin(CX)**2 + 4 * np.sin(CY)**2 + (d / 2 + 2 * (np.cos(CX) + np.cos(CY)))**2)
     touch = abs(d) in (8., 0.); v = float(np.polyval(np.polyfit((.05, .1, .2), [g[dz > r].sum() for r in (.05, .1, .2)], 2), 0)) if touch else float(g.sum())                  # tiles nearer to the tip than r left out, r -> 0
     R['moment'].append([d, v]); print('Lecture 7, delta = %+.1f t0: %+.4f%s' % (d, v, '   (the cloth touches here)' if touch else ''))
-t = (np.arange(200000) + .5) * 2 * pi / 200000; R['winding'] = [[m, float(np.mean((1 + m * np.cos(t)) / (1 + m * m + 2 * m * np.cos(t))))] for m in (.9, 1., 1.1)]; print('Lecture 1, turns of m + exp(i t):', R['winding'])
+t = (np.arange(200000) + .5) * 2 * pi / 200000; R['winding'] = [[m, float(np.mean((1 + m * np.cos(t)) / (1 + m * m + 2 * m * np.cos(t))))] for m in (0., .25, .5, .75, .9, 1., 1.1, 1.25, 1.5, 1.75, 2.)]; print('Lecture 1, turns of m + exp(i t):', [[m, round(n, 6)] for m, n in R['winding']])
 json.dump(R, open(sys.argv[1], 'w')); print('%.0f s' % (time.time() - t0))

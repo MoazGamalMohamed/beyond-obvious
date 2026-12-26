@@ -8,7 +8,7 @@ const key = (F, t) => { let i = 0; while (i < F.length - 2 && t > F[i + 1][0]) i
 const speed = () => {
   const t = B.T; page(2, A`نريد: سرعة الذرّة داخل الصفّ`); wr(A`تسرع، ثم تقف، ثم ترجع. لماذا؟`, 1850, 300, 88, '313', 'w2', { c: K.s }); wr(A`حفظ الطاقة`, 1850, 430, 110, '313', 'w12', { c: K.y }); wr(M`\Or{\dd E}=\Pu{F}\,\dd x`, 110, 300, 126, '314', 'w1', { al: 'l' }); wr(A`ما تكسبه`, 190, 398, 66, '314', 'w2', { al: 'c', c: EC }); wr(A`شغل القوّة`, 500, 398, 66, '314', 'w7', { al: 'c', c: FC });
   const x0 = 110, y1 = 600, z = 104; wr(M`\frac{\Or{\dd E}}{\dd k}\cdot\frac{\Pu{F}}{\hbar}=\Pu{F}\,v`, x0, y1, z, '314', 'w9', { al: 'l', d: 1.4 }); const s = q('314', 'w12', .8); if (s > 0) { const m = M`\frac{\Or{\dd E}}{\dd k}\cdot\frac{\Pu{F}}{\hbar}=\Pu{F}\,v`; strike(x0 + 240, x0 + 314, y1 - 56, 30, cl(s * 2)); strike(x0 + 443, x0 + 517, y1 - 24, 30, cl(s * 2 - 1)); } wr(M`\hbar\,\frac{\dd k}{\dd\tau}=\Pu{F}`, 960, y1, 76, '314', 'w10', { al: 'l', c: K.s });
-  wr(M`v=\frac{1}{\hbar}\,\frac{\Or{\dd E}}{\dd k}`, 110, 915, 140, '314', 'w16', { al: 'l', d: 1.5 }); wr(A`السرعة ميل النطاق`, 1850, 850, 116, '314', 'w17', { c: K.y }); term(A`سرعة المجموعة`, A`group velocity`, 1850, 1000, 88, '314', 'w22', { id2: '9314', f2: 0 });
+  wr(M`v=\frac{1}{\hbar}\,\frac{\Or{\dd E}}{\dd k}`, 110, 915, 140, '314', 'w16', { al: 'l', d: 1.5 }); wr(A`السرعة ميل النطاق`, 1850, 820, 112, '314', 'w17', { c: K.y }); term(A`سرعة المجموعة`, A`group velocity`, 1850, 1005, 84, '314', 'w22', { id2: '9314', f2: 0 });
 };
 
 // ---- 315: along the band, up and over ----
