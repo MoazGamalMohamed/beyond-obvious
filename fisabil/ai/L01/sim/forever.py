@@ -2,7 +2,7 @@
 Then y u.x = (points covered)/20 >= 16/20 = g and |x|^2 <= 49 + 1 = R^2, so the neuron makes at most (R/g)^2 = 78 mistakes, however many squares it is shown. Here it is shown 200 000 in each of 20 runs."""
 import json, sys, numpy as np
 from leftright import N
-n = 200000; T = []
+n = 20000 if 'quick' in sys.argv else 200000; T = []
 for k in range(20):
     r = np.random.default_rng(k); y = r.choice([-1, 1], n); s = r.integers(4, 8, n); a = (r.random(n) * (N // 2 - s + 1)).astype(int) + np.where(y > 0, N // 2, 0); t = (r.random(n) * (N - s + 1)).astype(int); w = np.zeros((N, N), int); b = 0; M = []; i = 0
     C = np.zeros((N + 1, N + 1), int)

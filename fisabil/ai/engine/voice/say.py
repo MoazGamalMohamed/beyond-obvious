@@ -8,6 +8,7 @@ more than one line. A finished line makes room for the next one.
         cont = the line continues the reference: the model hears the narrator speak until the moment the line begins, so the colour of the voice stays
   NOTE  replaces the manner of speaking of every line ("" = none); in MODE cont there is none
   DEV   cpu (default) or cuda:0;  N = 8 lines at a time;  TH = threads
+  HALF  1 = numbers of 16 bits: half the memory, for computers without a graphics card
 """
 import json, math, os, re, sys, time
 import torch
@@ -22,7 +23,7 @@ J = json.load(open(sys.argv[1]))['lines']; OUT = sys.argv[2]; os.makedirs(OUT, e
 cap = lambda t: min(220, int(6.25 * (len(re.sub('[^\u0621-\u064a]', '', t)) * .17 + 2.5)))                       # longest answer: 6.25 steps a second
 Q = [(k, i, who, tts, note if NOTE is None else NOTE) for k in K for i, who, tts, show, note in J if not (only and i not in only) and not os.path.exists(f'{OUT}/{i:03d}_{k}.wav')]
 if not Q: print('nothing to do'); sys.exit()
-W = VoxCPM.from_pretrained('openbmb/VoxCPM2', load_denoiser=False, optimize=False, device=str(DEV)); m = W.tts_model; DT = torch.float32; m.float()
+W = VoxCPM.from_pretrained('openbmb/VoxCPM2', load_denoiser=False, optimize=False, device=str(DEV)); m = W.tts_model; DT = torch.bfloat16 if os.environ.get('HALF') else torch.float32; m = m if os.environ.get('HALF') else m.float()
 PATCH = m.patch_size * m._decode_chunk_size; TEXT = {}
 
 

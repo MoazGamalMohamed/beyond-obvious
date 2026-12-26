@@ -12,8 +12,8 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
-POST = os.environ.get('AUTOPOST', '/mnt/project-files/studio/autopost'); TOKEN, STATE = os.path.join(POST, 'token_fisabil.json'), os.path.join(POST, 'state_fs_course_yt.json'); CHANNEL = 'UC2L4wx8oIv2M_udbBtMGZHQ'
-AUTH = 'https://www.googleapis.com/auth/'; TAGS = ['المادة الطوبولوجية', 'فيزياء المادة المكثفة', 'فيزياء الكم', 'ميكانيكا الكم', 'محاضرات فيزياء بالعربية', 'topological matter', 'condensed matter physics', 'topology in physics', 'physics lecture', 'physics in Arabic']
+POST = os.environ.get('AUTOPOST', '/mnt/project-files/studio/autopost'); TOKEN, STATE = os.path.join(POST, 'token_fisabil.json'), os.path.join(POST, 'state_fs_ai_yt.json'); CHANNEL = 'UC2L4wx8oIv2M_udbBtMGZHQ'
+AUTH = 'https://www.googleapis.com/auth/'; TAGS = ['الذكاء الاصطناعي', 'الذكاء الاصطناعي من الصفر', 'تعلم الآلة', 'الشبكات العصبية', 'البيرسبترون', 'دورة ذكاء اصطناعي بالعربية', 'artificial intelligence', 'machine learning', 'neural networks', 'perceptron', 'deep learning course in Arabic']
 
 
 def youtube():

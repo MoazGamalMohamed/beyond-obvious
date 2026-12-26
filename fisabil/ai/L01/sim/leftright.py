@@ -5,7 +5,7 @@ squares of 4 to 7 points, entirely in one half. Two versions:
   random   as in Rosenblatt's design the points first reach units with fixed random wires (5 plus, 5 minus, on above 0); only the last neuron learns
 Rule: s = w.x + b; answer +1 (right) if s > 0, else -1 (left); only after a wrong answer: w <- w + y x, b <- b + y.   Nobody tells the program what "left" means."""
 import json, sys, numpy as np
-N, RUNS, SHOW = 20, 400, 100
+N, RUNS, SHOW = 20, 40 if 'quick' in sys.argv else 400, 100
 
 
 def squares(n, r):

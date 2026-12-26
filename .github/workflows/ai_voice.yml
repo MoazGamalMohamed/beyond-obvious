@@ -1,0 +1,87 @@
+# Records the lines of one lecture of the AI course on several free computers of GitHub at once (no graphics card). Started by a change of fisabil/ai/voice_job.json on the course branch.
+name: ai_voice
+on:
+  push:
+    branches: ["claude/project-thread-872l52"]
+    paths: ["fisabil/ai/voice_job.json"]
+permissions:
+  contents: read
+concurrency:
+  group: ai-voice
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fisabil/ai/voice_job.json
+          sparse-checkout-cone-mode: false
+      - id: p
+        run: echo "shards=$(jq -c '[range(.shards)]' fisabil/ai/voice_job.json)" >> "$GITHUB_OUTPUT"
+  record:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            fisabil/ai
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Programs
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          nproc; free -g | head -2; df -h / | tail -1; grep -m1 "model name" /proc/cpuinfo; grep -o -w -m1 "avx512_bf16" /proc/cpuinfo | head -1 || true
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q voxcpm==2.0.3 transformers librosa soundfile onnxruntime scipy huggingface_hub
+          pip list 2>/dev/null | grep -iE "^(torch|torchaudio|transformers|numpy|librosa|onnxruntime|voxcpm) "
+      - name: Models
+        run: |
+          mkdir -p "$RUNNER_TEMP/w"
+          python -c "
+          from huggingface_hub import snapshot_download as s, hf_hub_download as h
+          import shutil
+          for r in ('openbmb/VoxCPM2', 'MostafaMaroof/w2v-bert-2.0-arabic-phoneme-asr', 'MostafaMaroof/wav2vec2-arabic-phoneme-asr'): s(r)
+          shutil.copy(h('Wespeaker/wespeaker-voxceleb-resnet34-LM', 'voxceleb_resnet34_LM.onnx'), '$RUNNER_TEMP/w/spk.onnx')"
+          df -h / | tail -1
+      - name: Record, listen, choose
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python fisabil/ai/engine/voice/cloud/record.py fisabil/ai/voice_job.json ${{ matrix.shard }} "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: share-${{ matrix.shard }}
+          path: ${{ runner.temp }}/out
+          retention-days: 5
+          compression-level: 0
+  together:
+    needs: record
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            fisabil/ai/engine/voice/cloud
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: in
+      - run: python3 fisabil/ai/engine/voice/cloud/record.py merge in voice
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice
+          path: voice
+          retention-days: 30
+          compression-level: 0

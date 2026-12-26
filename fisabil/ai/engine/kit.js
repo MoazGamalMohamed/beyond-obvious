@@ -72,7 +72,7 @@ export const spanC = (m, x, y, z, c) => { let b = [1e9, 1e9, -1e9, -1e9]; B.D[m.
 // (x, y, z) as in put(), left end of the formula; o.to = [line, cue] where it goes away; o.dx, o.dy = where the name hangs
 export const hang = (m, x, y, z, sel, name, id, f, o = {}) => {
   const p = q(id, f, .5), out = o.to ? 1 - ss(at(...o.to), at(...o.to) + .4, B.T) : 1; if (p <= 0 || out <= 0) return; const b = typeof sel === 'string' ? spanC(m, x, y, z, sel) : B.span(m, x, y, z, ...sel), c = o.c || K.y, s = o.up ? -1 : 1, yb = o.up ? b[1] - 13 : b[3] + 13, cx = (b[0] + b[2]) / 2, nx = cx + (o.dx ?? 0), zz = o.z ?? 46, ny = yb + s * (o.dy ?? 62), fresh = 1 - ss(1.2, 2.2, B.T - at(id, f));
-  alpha(out, () => { B.rrect(b[0] - 10, b[1] - 9, b[2] - b[0] + 20, b[3] - b[1] + 18, 14, B.rgba(c, (.12 + .2 * fresh) * p)); line([[cx - (cx - b[0] + 4) * p, yb], [cx + (b[2] - cx + 4) * p, yb]], { c, w: 4 }); const e = o.up ? ny + 14 : ny - zz * .82; if (s * (e - yb) > 10) line([[cx, yb], [lerp(cx, nx, .8), e]], { c, w: 3, p: q(id, f, .5), a: .8 }); if (name) put(name, nx, ny + (o.up ? 0 : 0), zz, { al: 'c', c: o.nc || c, p: q(id, f, .7, u => u) }); });
+  alpha(out, () => { B.rrect(b[0] - 10, b[1] - 9, b[2] - b[0] + 20, b[3] - b[1] + 18, 14, B.rgba(c, (.12 + .2 * fresh) * p)); line([[cx - (cx - b[0] + 4) * p, yb], [cx + (b[2] - cx + 4) * p, yb]], { c, w: 4 }); const e = o.up ? ny + 14 : ny - zz * .82; if (name && s * (e - yb) > 10) line([[cx, yb], [lerp(cx, nx, .8), e]], { c, w: 3, p: q(id, f, .5), a: .8 }); if (name) put(name, nx, ny + (o.up ? 0 : 0), zz, { al: 'c', c: o.nc || c, p: q(id, f, .7, u => u) }); });
 };
 
 // ---------- the road of a lecture: five signs, the goat walks from one to the next ----------

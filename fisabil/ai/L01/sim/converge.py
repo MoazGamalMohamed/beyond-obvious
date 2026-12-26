@@ -35,17 +35,17 @@ def learn(X, y, r, u=None):
 if __name__ == '__main__':
     r = np.random.default_rng(7); S = []
     for gap in np.geomspace(.01, .5, 12):
-        for _ in range(40):
+        for _ in range(4 if 'quick' in sys.argv else 40):
             X, y = cloud(100, gap, r)
             if len(set(y)) < 2: continue
             u, g = best(X, y); R = np.linalg.norm(X, axis=1).max(); w, M, H, k = learn(X, y, r, u); H = np.array(H); S.append((float(g), float(R), M, (R / g) ** 2)); m = H[:, 0]
             assert not wrong(w, X, y).any() and M <= (R / g) ** 2 + 1e-6 and (H[:, 1] >= m * g - 1e-6).all() and (H[:, 2] <= np.sqrt(m) * R + 1e-6).all(), (g, M)
     S = np.array(S); q = S[:, 2] / S[:, 3]; print(len(S), 'sets of 100 points: all learned; the bound holds in all; corrections/bound: median', np.median(q).round(3), 'largest', q.max().round(3), '; corrections from', int(S[:, 2].min()), 'to', int(S[:, 2].max()))
     up = 0
-    for seed in range(400):                                                # one set for the pictures: narrow gap, moderate number of corrections
+    for seed in range(100 if 'quick' in sys.argv else 400):                                                # one set for the pictures: narrow gap, moderate number of corrections
         r = np.random.default_rng(seed); X, y = cloud(60, .07, r); u, g = best(X, y); w, M, H, k = learn(X, y, r, u); e = [h[3] for h in H]; up += any(b > a for a, b in zip(e, e[1:]))
         if seed == 0: first = None
         if first is None and 22 <= M <= 32 and .35 < (y > 0).mean() < .65 and max(b - a for a, b in zip(e, e[1:])) >= 8: first = (seed, X, y, u, g, w, M, H, k)
-    print('sets in which a correction made MORE points wrong at least once:', up, 'of 400'); seed, X, y, u, g, w, M, H, k = first; R = np.linalg.norm(X, axis=1).max()
+    print('sets in which a correction made MORE points wrong at least once:', up, 'of', 100 if 'quick' in sys.argv else 400); seed, X, y, u, g, w, M, H, k = first; R = np.linalg.norm(X, axis=1).max()
     print('picture set: seed', seed, 'gap', round(g, 4), 'R', round(R, 3), 'corrections', M, 'bound', round((R / g) ** 2, 1), 'sweeps', k, 'wrong points after each correction', [h[3] for h in H])
     json.dump(dict(all=S.round(5).tolist(), up=up, X=X.round(4).tolist(), y=y.tolist(), u=u.tolist(), g=g, R=R, M=M, H=H), open(sys.argv[1], 'w'))
