@@ -1,0 +1,88 @@
+1|Six problems from the fifth and sixth lectures. Three on the computer, and three on the machine of derivatives.
+2|In them a computer confidently gives a wrong answer, a program fails without telling us, and a machine listens to a pendulum and learns its secret.
+3|The rule is the same: after every question pause the video and try on your own. Then we solve it together.
+101|The first problem. The computer added one tenth and two tenths, and got the last digit wrong. Where did the error come from?
+102|The computer writes fractions with a half, a quarter, an eighth, and so on. Each place is half of the one before it, and holds a zero or a one.
+103|Write five eighths with these places. Then write one tenth.
+104|And prove that one tenth never ends. Pause and try.
+105|The solution. Five eighths is easy: a half and an eighth. So the places are one, zero, one. And we are done.
+106|For one tenth there is a trick: we double the number. If it reaches one or passes it, we write a one and subtract it. If not, we write a zero.
+107|Why does it work? Because doubling moves every place one step forward. The first place comes out in front of the point, and we read it.
+108|We start. One fifth: zero. Two fifths: zero. Four fifths: zero. Eight fifths: we passed one!
+109|We write a one, and three fifths remain. We double: six fifths. We write a one, and one fifth remains.
+110|One fifth! We were here a moment ago. And from the same place we walk the same road. So the places go round forever.
+111|Here is a shorter proof. If it ended after k places, it would be a whole number over two to the power k.
+112|That means two to the power k equals ten times a whole number. So it is divisible by five.
+113|But it is two times two times two, with no five in it, ever. A contradiction! So one tenth never ends. Which was to be proved.
+114|The computer keeps fifty-three places and rounds the rest. So the error was born before we added anything.
+115|The lesson: the number we write is not always the number the computer keeps. It is its nearest neighbour.
+201|The second problem. One minus the cosine of an angle, over the angle squared. A quiet function.
+202|We make the angle smaller and ask the computer. It says: about a half. Smaller still: a half.
+203|Then at one part in a hundred million it says, with full confidence: zero!
+204|Which answer is right? Where did the other one get lost? And how do we repair it? Pause and try.
+205|The solution. We draw a circle of radius one. The cosine is the shadow on the axis. We want the small piece that is left.
+206|Here is the formula of the double angle: the cosine of the double is the cosine squared minus the sine squared.
+207|And the two squares add up to one. So the small piece is twice the squared sine of half the angle. An exact equation, with no approximation in it.
+208|The sine of a small angle is about the angle itself. So the piece is half the angle squared. We divide: a half. So the computer was wrong!
+209|Where did the half go? Here the cosine is sixteen nines after the point, then a five.
+210|The nearest number the computer knows is one itself. So it subtracts one from one.
+211|The subtraction made no mistake! But it erased all the digits that agree, and left only what rounding had spoiled. This is called catastrophic cancellation.
+212|The repair: we do not subtract two numbers that are close. We write the formula with half the angle and ask again. A half!
+213|The lesson: when the digits are lost, do not buy a stronger computer. Change the equation.
+301|The third problem. Our neuron that tells twos from threes. The program runs, with no error message. But it learns nothing!
+302|We print the shapes. The answers are a list: twelve thousand. The targets are a column: twelve thousand by one.
+303|What is the shape of their difference? And what did the neuron really learn? Pause and try.
+304|The solution. We make the problem small: three answers and three targets. A list minus a column.
+305|The computer remembers the rule of broadcasting: whatever has length one is copied. So it copies the list into three rows, and the column into three columns.
+306|So every target was subtracted from every answer! What we wanted is only the diagonal: each picture with its own target.
+307|With twelve thousand pictures: a hundred and forty-four million differences. Then we take the mean, and out comes one number that looks innocent.
+308|So what does this mean make small? We fix the answer for one picture and average over all the targets.
+309|We write the difference in two pieces: from the answer to the mean target, then from the mean to the target. And we square.
+310|The product term vanishes, because the deviations from the mean add up to zero. Two squares remain.
+311|The second never changes, whatever the neuron does. The first becomes zero when the answer is the mean. For all pictures!
+312|So we ordered it to say the same thing for every picture. The mean here is zero, because half the pictures are threes and half are twos. It obeyed us, and went silent.
+313|We tried it on a thousand pictures. With the column: forty-nine out of a hundred, a coin toss. With the list: ninety-seven!
+314|The lesson: the most dangerous errors are the ones that do not scream. Print the shapes before you believe the numbers.
+401|The fourth problem, with paper and pencil. The input times the weight, plus the bias. Then we multiply the result by the weight once more.
+402|The input is two, the weight is three, the bias is one.
+403|Draw the graph and walk backward. What is the impact of each of the three? Watch the weight. Pause and try.
+404|The solution. Forward first. Two times three: six. Plus one: seven. Times three: twenty-one.
+405|Then we write on every arrow what it passes on. The two arrows of the sum: one and one. In a product, each arrow carries the other number.
+406|Two arrows leave the weight. One to the first product, carrying two. One to the last product, carrying seven.
+407|Now backward. The last one is one. The one before it is three. The sum passes it on: three for the bias, three for the first product.
+408|For the input: three times three, nine. The weight adds two shares: seven from the last arrow and six from the first. Thirteen!
+409|We check on paper. We open the bracket and differentiate: twice the input times the weight, plus the bias. Twelve and one: thirteen.
+410|And we check with the checker, by hand. We raise the weight by a tenth, then lower it by a tenth. The two results differ by two and six tenths. Over a fifth: thirteen.
+411|What this number means: if the weight grows by one hundredth, the result grows by about thirteen hundredths.
+412|The lesson: whoever came in by two doors answers for both. Whoever forgets a door finds seven or six.
+501|The fifth problem can be drunk. A jug with six spoons of sugar and three glasses of water. The sweetness is the sugar over the water: two.
+502|What is the impact of the sugar on the sweetness? And the impact of the water?
+503|Then multiply each impact by its number, and add. Zero always comes out. Why? Pause and try.
+504|The solution. We add a little sugar. The sweetness grows by that amount divided by the water. So the impact is one over the water: a third.
+505|Then we add water. We subtract the old fraction from the new one, over a common denominator. What remains is minus the sugar times the increase, over the two denominators.
+506|We divide by the increase and let it shrink. The impact is minus the sugar over the water squared. Minus six over nine: minus two thirds. Add water and the sweetness falls.
+507|Now we add. A third times six: two. Minus two thirds times three: minus two. The sum is zero.
+508|It is no accident. Double the sugar and the water together. The jug is bigger, and the taste is the same!
+509|Every mixture is a point. The mixtures with the same taste lie on one ray from zero. Walking along the ray changes nothing.
+510|The change is the gradient dotted with the step. So the dot product of the gradient with the arrow of the ray is zero: a right angle. And this is our very sum!
+511|Physicists love this: every symmetry forces an equation. Here it is useful too. We write division into the machine and add. If zero does not come out, the rule has a mistake.
+512|The lesson: if the problem has a symmetry, you have a free checker.
+601|The last problem, by computer. A pendulum swings and fades. Twenty-five measurements in six seconds, made by the computer, with noise added.
+602|The model: an exponential that fades, times a sine that swings. It has two knobs: the rate of fading c, and the rate of swinging omega.
+603|Add two operations to our machine: the exponential and the sine. Check them. Then let the machine find the two knobs. Pause and try.
+604|The solution. One line for each operation: its value, its parent and its rule. The exponential is its own derivative. The derivative of the sine is the cosine.
+605|Then we write the error as we write it on paper: the model minus the measurement, squared, averaged. And in the way back we did not change a letter.
+606|And the checker? The two numbers agree to the eighth decimal.
+607|Then we descend, from omega one and a half. The wave squeezes, settles, and passes through the points. Only sixteen steps!
+608|And the knobs: three tenths, and two. These are the numbers we made the measurements with. It heard the pendulum!
+609|We get greedy and start from five. After two hundred steps the curve is asleep. The error hardly moves. Has the learning stopped?
+610|We ask the gradient. It is about a hundred times smaller, but it is not zero. So we are not at the bottom of the valley. We are on a plateau.
+611|How did we get there? The machine found a quick gain: to be silent. Whoever swings at the wrong time makes a larger error than one who keeps still.
+612|So it raised the fading. And when the curve goes silent, the impact of omega weakens with it. So it walks very slowly.
+613|We wait. Three hundred. Four hundred. Then it suddenly falls into the valley, and finds the same two numbers!
+614|And if we had started from ten? Sixteen thousand steps. But look at the points: one period is about three seconds, so omega is about two. From there five steps are enough.
+615|The lesson: when learning goes quiet, ask: is this the bottom of the valley, or a plateau? And choose your start with your mind.
+701|Six problems, six tricks. Ask what the computer keeps. Do not subtract two close numbers. Print the shapes.
+702|Add over all the arrows. Use symmetry as a checker. And tell the valley from the plateau.
+703|In the file of every lecture there are more problems, with full solutions.
+704|In Lecture 7 we learn from real data: a line looking for its place among the points. See you.
