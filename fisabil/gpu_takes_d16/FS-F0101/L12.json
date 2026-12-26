@@ -1,9 +1,14 @@
 {
  "k": 4,
- "path": "/tmp/takes/FS-F0101/L12.c1.wav",
- "score": 0,
+ "score": 1,
  "ear_bad": [],
- "sound": [],
+ "sound": [
+  [
+   "وِنْش",
+   "vowel_rare",
+   "i heard i-long: 3% of his 741"
+  ]
+ ],
  "pauses": [],
  "voice_bad": [],
  "same": [],
@@ -17,11 +22,11 @@
  ],
  "heard": {
   "W": "من غير وينش بالحبال بس",
-  "E": "من غير وينش بالحبال بس",
-  "C": "من غير ونج بالحبال بس"
+  "E": "من غير ونش بالحبال بس",
+  "C": "من غير ونش بالحبل بس"
  },
- "phones": "m i n g II r w i n j b i l H i b aa l i b a s ss",
- "ipa": "m ɪ n r iː r w ɪ n b ɪ l h ɛ b ɛ l b a s",
+ "phones": "m i n g II r w ii n $ u b i l H i b aa l i b a ss",
+ "ipa": "m ɪ n ə v iː r ɪ n tʃ b ɪ l h ɛ b ɛ l b a s",
  "words": [
   [
    "من",
@@ -31,11 +36,11 @@
   [
    "غير",
    0.18,
-   0.42
+   0.4
   ],
   [
    "ونش",
-   0.42,
+   0.4,
    0.78
   ],
   [
@@ -46,17 +51,20 @@
   [
    "بس.",
    1.38,
-   1.66
+   1.68
   ]
  ],
  "say": "مِن غِير وِنْش، بِالحِبَال بس.",
- "i": 12,
  "text": "من غير ونش… بالحبال بس.",
- "takes": 2,
- "sec": 169,
- "all_scores": [
-  3,
-  0
- ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-F0101_L12_line/L12.c7.wav",
+   "say": "مِن غِير وِنْش، بِالحِبَال بس.",
+   "pace": 0.07
+  }
+ ]
 }
