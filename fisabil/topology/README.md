@@ -36,7 +36,7 @@ Each one prints the comparison with the formula that is proved in the notes.
 
     python3 engine/script.py L01/script.txt full.json                                 text for the voice and for the captions
     python3 engine/lint.py L01/script.txt                                             words the voice breaks, missing vowels: repair them before anything is recorded
-    python3 engine/voice/say.py full.json TAKES 0,1,2 ; sh engine/voice/listen.sh full.json TAKES HEARD ; python3 engine/voice/picks.py full.json picks.json HEARD/best.json
+    push voice_job.json (engine/voice/README.md) ; python3 engine/voice/choose.py LNN picks.json FOLDER/LNN
                                                                                        three takes of every line, two listeners, the best take (engine/voice/README.md)
     python3 engine/lines.py full.json picks.json LINES                                 trims the takes, sets the level, finds the time of every word
     python3 engine/tl.py full.json tl.json LINES/lines.json                            the clock of the lecture
