@@ -289,16 +289,18 @@ def shots(T):
         pull(S.ws, t, 1.3 if t > T.w(12, 10) else 0.7)
     add(T.l0(12), b, a, "mud", DAY)
 
-    # 13 tomorrow: nine gold coins, one fake
+    # 13 next episode: Ramses' temple and the rising water
     def b(S):
-        K.box("table", (0, 0, -0.25), (30, 30, 0.5), "wood")
-        S.coins = [K.cyl("coin%d" % k, (-2.4 + 2.4 * (k % 3), -2.4 + 2.4 * (k // 3), 0.15), 0.9, 0.3, "coin", verts=28)
-                   for k in range(9)]
+        K.box("sand", (0, 0, -0.5), (300, 300, 1), "sand")
+        K.box("cliff", (0, 6, 6), (26, 8, 14), "clay")
+        for k, x in enumerate((-7.5, -2.5, 2.5, 7.5)):
+            K.Bean("king%d" % k, (x, 1.6, 0), body="sand_d", h=5.5)
+        K.box("door", (0, 1.95, 2.2), (2.2, 0.2, 4.4), "dark")
+        S.water = K.box("water", (0, -20, -0.6), (300, 40, 1.0), "water")
     def a(S, u, lt, t):
-        K.cam_orbit((0, 0, 0), 14, 20 * u, 60, 30)
-        for k, c in enumerate(S.coins):
-            c.location.z = 0.15 + 0.3 * abs(math.sin(t * 3 + k))
-    add(T.w(13, 4), b, a, "teaser", {"bg": "grad:2a1a4a:120a24", "clouds": False})
+        K.cam_path(u, P((0, 0, 5), 34, 0, 8), P((0, 0, 5), 30, 0, 6))
+        S.water.location.z = -0.6 + 3.5 * K.ease(K.seg(t, T.w(13, 9), T.w(13, 11)))
+    add(T.l0(13), b, a, "teaser", {"bg": "sunset", "sun": (0.3, -0.8, 0.3)})
     return L
 
 
@@ -328,10 +330,9 @@ def overlays(T):
     add(type="text", t0=T.w(11, 5), t1=T.l1(11) + 0.1, text="النصف", x=0.72, y=0.14, size=150, fill=Y)
     add(type="card", t0=T.w(12, 2), t1=T.w(12, 7), text="لا تكثر من الماء", x=0.5, y=0.14, size=100, bg=W_)
     add(type="card", t0=T.w(12, 9), t1=T.l1(12) + 0.1, text="طين!", x=0.5, y=0.14, size=130, bg=R, rot=-5)
-    add(type="card", t0=T.l0(13), t1=T.w(13, 4), text="تابعنا", x=0.42, y=0.14, size=110, bg=(255, 214, 40))
-    add(type="emoji", t0=T.l0(13) + 0.1, t1=T.w(13, 4), code="1f514", x=0.75, y=0.14, size=140, rot=10)
-    add(type="card", t0=T.w(13, 4), t1=T.l1(13) + 0.6, text="اللغز القادم", x=0.5, y=0.14, size=105, bg=W_)
-    add(type="emoji", t0=T.w(13, 7), t1=T.l1(13) + 0.6, code="1fa99", x=0.5, y=0.25, size=150)
+    add(type="card", t0=T.l0(13), t1=T.w(13, 2), text="تابعنا", x=0.42, y=0.14, size=110, bg=(255, 214, 40))
+    add(type="emoji", t0=T.l0(13) + 0.1, t1=T.w(13, 2), code="1f514", x=0.75, y=0.14, size=140, rot=10)
+    add(type="card", t0=T.w(13, 2), t1=T.l1(13) + 0.6, text="معبد رمسيس الثاني", x=0.5, y=0.14, size=90, bg=W_)
     return O
 
 
@@ -343,7 +344,7 @@ def sfx(T):
          ("whoosh", T.l0(6)), ("ding", T.w(6, 12)), ("pour", T.w(7, 9)), ("ding", T.w(7, 11)), ("pop", T.w(8, 4)),
          ("ding", T.w(8, 6)), ("dig", T.w(9, 3)), ("dig", T.w(9, 5)), ("bubble", T.w(10, 2), -4), ("ding", T.w(10, 7)),
          ("ding", T.w(11, 5)), ("pour", T.w(12, 3)), ("thud", T.w(12, 9)), ("boing", T.w(12, 10)), ("ding", T.l0(13)),
-         ("coins", T.w(13, 4))]
+         ("rumble", T.w(13, 9), -6)]
     S += [("riser", T.l0(6) - 2.6, -4)]
     return S
 
