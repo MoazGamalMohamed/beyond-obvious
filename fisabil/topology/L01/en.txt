@@ -6,15 +6,21 @@
 6|The field pushes the electrons sideways, as wind pushes walkers to the edge of the road.
 7|They pile up at one edge, and a voltage appears between the two edges.
 8|We divide this voltage by the current, and we get the Hall resistance.
+81|It means: how many volts appear on the side, for every ampere that runs ahead.
 9|What do we expect to see? The piling up stops when two pushes balance: the electric one and the magnetic one.
-10|We write the voltage, we write the current, and we divide. The speed cancels, and so does the width.
+91|The first side is the push of the piled-up charges. The second is the push of the magnetic field, and its name is the Lorentz force.
+92|The voltage is the electric field that the pile has made, times the width of the chip.
+93|The current is the charge that passes in one second: the density of the electrons, times the charge of each one, times its speed, times the width.
+10|We divide the voltage by the current. The speed cancels, and so does the width.
 11|What remains is the field and the number of electrons. So the more electrons there are, the lower the pen goes, smoothly.
+8111|Why? If there are fewer of them, each has to run faster to carry the same current. And the faster they run, the harder the field pushes them.
 12|And this is what was happening. Then, suddenly, the line went flat.
 13|Klitzing adds electrons, and the pen does not move. We call this flat part a plateau.
 14|And this is the number at which the pen stopped.
 15|This figure is from the Nobel lecture. Two different chips: one is longer, the other is wider.
 16|Away from the plateau they part. On the plateau they meet.
 17|We build this number from two constants that never change: Planck's constant and the charge of the electron. With them comes the number four.
+8171|The Planck constant is the scale of the quantum world. Divide it by the square of the charge, and out comes a resistance, measured in ohms.
 18|On the other plateaus we find two, or three, or six. Always whole numbers.
 19|The length of the chip is not in it, nor its width, nor the material it is made of.
 20|Then two very different materials were compared, one of them a single atom thick: graphene. The two numbers agreed in the first ten digits.
@@ -27,6 +33,7 @@
 27|Klitzing himself wrote that nobody expected it.
 28|We will repeat this experiment inside the computer, with three chips whose impurities are different.
 29|We put nothing into the calculation but the Schrödinger equation, which describes how electrons move. It contains no trace of whole numbers.
+8291|The equation means: we look for the waves whose shape stays the same in time. And each of these waves has its energy.
 30|Now we add electrons, and plot the resistance of the three chips together.
 31|Here the curves differ. But on the plateau, they have become one line.
 32|And the number that came out of the computer is the number measured in Grenoble.
@@ -50,8 +57,9 @@
 109|This is what topology does: it looks for what stays when everything else changes.
 110|But we want an equation, not a story. The electron does not eat grass.
 111|So, to the board. We look from above, and put the pole at the origin.
-112|The rope has become an arrow. Its length is r, and its angle is φ.
+112|The rope has become an arrow. Its length is r, and its angle is φ. Its name in mathematics: a vector.
 113|From these two we know the position of the goat: x and y.
+1131|The cosine gives the shadow of the arrow on the horizontal axis, and the sine gives its shadow on the vertical axis.
 114|Each time our goat moves a little, the arrow turns a little.
 115|We add up these small angles along the whole road, then divide the sum by one full turn.
 116|This is the winding number. The circle on the integral sign says that the road is closed.
@@ -68,10 +76,12 @@
 127|Divide by the length squared, and we have the first result of this course.
 128|The right-hand side contains no angle: only the position and the step. The loophole is closed.
 129|And the numerator can be seen by eye: it is twice the area of the triangle that the rope sweeps.
+1291|We divide by the square of the length, and what remains is the sideways step over the length. So the same step turns a short rope more.
 130|The denominator imposes a condition on us: it must not become zero.
 131|That is, our goat must not stand on top of the pole, even though it is a good climber.
 132|Remember this condition. It will stay with us for the whole course, and its name will be the gap.
 133|We can also be brief: the complex number z holds x and y together.
+1331|And this symbol is the arrow of length one and angle φ. Multiply it by r, and we have our rope again.
 134|Divide its change by z, and the two things separate: the stretching in the real part, the turning in the imaginary part.
 135|On a closed road the length returns to its first value, so the first part vanishes and the winding number remains.
 136|The most important step is left: to prove that the result cannot be a fraction.
@@ -104,7 +114,9 @@
 205|But it cannot be a fraction. To go from one to two, it would have to pass through everything in between.
 206|And everything in between is forbidden. So it never moves.
 207|The second proof uses calculus. Call the amount of dirt s, and ask: how does the integral change with it?
+2071|We begin with the clean curve, then we displace all its points. And s makes all these displacements grow together, starting from zero.
 208|Differentiate the integrand, and two terms appear. Their sum is the time derivative of this quantity.
+2081|This quantity says how much the displacement stretched the arrow at this point, and how much it turned it.
 209|The integral of a derivative is the difference between the two ends. Here the two ends are one point. So the result is zero.
 210|Notice the difference: we did not say that the effect of impurities is small. We said that it is zero.
 211|This means: impurities add some turning here, and remove some there, and the account balances when we come back.
@@ -132,6 +144,7 @@
 233|So how does something that does not change, change?
 301|Now we want to see the number while it changes, and to catch the exact moment.
 302|We start with the simplest example: take the circle of radius one, and shift it to the right.
+3021|The second term turns with time, so it draws the circle. The first one moves its centre.
 303|This is the first model in the course. The only thing we control in it is the shift.
 304|When we shift the circle a little, zero stays inside it, and the number is one.
 305|When we shift it a lot, zero is left outside, and the number is zero.
@@ -139,11 +152,14 @@
 307|We start with the numerator. Cosine squared plus sine squared is one.
 308|The denominator is the squared length of the arrow.
 309|And this is the speed at which the arrow turns at each moment.
+3091|Let us test it: set the shift to zero, and the speed is always one. A steady rotation, as we expect.
 310|The integral looks hard, but it has a pretty trick: the numerator is half the denominator, plus this constant.
 311|So the speed splits into two parts. The first is always one half.
 312|The second we write as a series of waves. Over a full turn all the waves vanish, and only the one remains.
+3121|The wave goes up as much as it goes down, so its sum over the full cycle is zero.
 313|And if our shift is larger than one, we use its inverse, and what remains is minus one.
 314|Here is the whole result.
+3141|And this symbol reads the sign alone: plus one, or minus one.
 315|Below one: a half plus a half is one. Above it: a half minus a half is zero.
 316|And exactly at one? The curve passes through zero itself, so the proof does not apply. And the integral gives a strange value: one half.
 317|Do not forget this half. We will meet it again when we reach graphene.
@@ -152,6 +168,7 @@
 320|It is like walking past the pole while looking at it: the closer you pass, the faster your head turns.
 321|So the whole change happened here: where the curve almost touched zero.
 322|So the number changes only by a jump. And it jumps only if the gap closes. This is a topological transition.
+3221|The gap here is the shortest distance between the circle and zero: the difference between one and the shift.
 323|You may think this circle is a toy. It is not.
 324|Seven lectures from now we will study a chain of atoms, and out of its equation comes this very circle.
 325|There, time becomes the momentum of the electron, and the shift becomes the ratio of two bonds.
@@ -174,11 +191,11 @@
 412|We will simply count turns. We walk along this large circle, and draw the value of the polynomial.
 413|Here the highest term wins. It is the shepherd, and the rest is a goat. So the winding number equals the degree of the equation.
 414|And when the circle becomes very small, only the constant term is left, so the winding number is zero.
-415|The two numbers differ, so the curve passed through zero. And zero, here, is the solution.
+415|The two numbers differ, so the curve passed through zero. And zero, here, is the solution. This is the fundamental theorem of algebra.
 416|Here is an equation of degree three. We shrink the circle, and count.
 417|The number was three. Then it jumped to one, then to zero. And exactly at the jumps, we find the solutions.
 418|And now, the most important picture in this course.
-419|An insulating material has its own gap: the energy an electron needs in order to move.
+419|An insulating material has its own gap: the energy an electron needs in order to move. Its name is the energy gap.
 420|Put two materials side by side. The number of the first is one, and the number of the second is zero.
 421|As we walk from here to there, the number has to change on the way.
 422|And it does not change as long as there is a gap. So the gap closes at the boundary, whatever the shape of the boundary.
@@ -194,20 +211,21 @@
 504|Why does the current not die? Because it is guarded by our whole number.
 505|Cool some metals enough, and their resistance vanishes. This is a superconductor.
 506|In it the electrons move in pairs, and all the pairs share one wave. This we write in the ledger of debts.
-507|This wave has a magnitude, which tells how many pairs there are at every place.
+507|This wave has an amplitude, which tells how many pairs there are at every place.
 508|And it has an angle, called the phase, which tells where we are on the wave: at its top or at its bottom.
-509|An angle and a magnitude! It is the arrow again!
+509|An amplitude and an angle! It is the arrow again!
 510|We walk along the ring until we come back to our place. And the wave cannot have two values in the same place.
 511|Imagine a snake biting its own tail: the patterns have to meet.
 512|The road is closed! So the number of turns has to be whole.
 513|But how do we measure this number? We ask about the speed of the pairs.
 514|In quantum mechanics, the faster the phase winds, the larger the momentum.
+5141|A short wave carries a larger momentum. This is the de Broglie relation.
 515|In a magnetic field, the momentum splits into two parts: one for the motion of the pair, and one for the field.
 516|And deep inside the metal no current flows. All of it runs near the surface.
 517|Add up both sides along the closed road. Here the winding number appears.
 518|And here appears the magnetic flux: how much of the field passes through the hole.
 519|And since we are talking about pairs, the charge is twice the charge of the electron.
-520|So the flux in the hole does not rise smoothly. It climbs a staircase.
+520|So the flux in the hole does not rise smoothly. It climbs a staircase. The name of one step: the flux quantum.
 521|Two teams saw this staircase in the same summer: one at Stanford, the other in Germany.
 522|And they found the step to be half of what was expected. That is the evidence: the electrons walk in pairs.
 523|Now we understand why the current lives. To weaken, its number would have to drop.
@@ -217,10 +235,11 @@
 527|Here is the ring, and here is the curve that its arrows draw.
 528|As the heating grows, the curve bends towards zero. And the number is still one.
 529|Closer, and closer, and now it has touched zero!
-530|The number jumped to zero, and in the same instant the current died.
+530|The number jumped to zero, and in the same instant the current died. This is a phase slip.
 531|Compare this scene with the circle that we shifted. It is the same scene.
 532|This is how the switch of an MRI magnet works: a small piece of the superconducting wire is heated.
 533|Can heat do this by itself? Yes, but the probability falls exponentially as the wire gets thicker.
+5331|The price is to put the wave out over a whole cross-section of the wire. And the exponent is this price, over the thermal energy.
 534|But in a thick wire, we would not see it even if the whole age of the universe went by.
 535|And the most beautiful part: the atoms of the ring do not know this number. It lives in the whole ring.
 601|Here is the whole board. And on it, the three ideas we want to stay with you.
