@@ -26,15 +26,15 @@ def tiles(u, wrap):
     o = lambda p, q: np.sum(p.conj() * q, -1); return -np.angle(o(a, b) * o(b, c) * o(c, d) * o(d, a))
 
 
-def honey(k1, k2, m): z = h(k1, k2); return low(-z.real, -z.imag, m)
+def honey(k1, k2, m): z = h(k1, k2); u = low(-z.real, -z.imag, m); u[..., 1] = u[..., 1] * np.exp(-1j * (k1 + k2) / 3); return u                          # the second atom stands one bridge above the first, k . (0, b) = (k1 + k2) / 3: with the true places the curvature has one sign in each valley
 
 
-# 1. valleys. The doughnut in the angles k1, k2; a tile belongs to the tip that is nearer
-N = 900; k = (np.arange(N) + .5) * 2 * pi / N; k1, k2 = np.meshgrid(k, k, indexing='ij'); c = k + pi / N; c1, c2 = np.meshgrid(c, c, indexing='ij'); R['valleys'] = []
-dist = lambda s: sum((np.angle(np.exp(1j * (a - b))))**2 for a, b in ((c1, s * 2 * pi / 3), (c2, -s * 2 * pi / 3))) + (np.angle(np.exp(1j * (c1 - s * 2 * pi / 3))) - np.angle(np.exp(1j * (c2 + s * 2 * pi / 3))))**2; first = dist(1) < dist(-1)
+# 1. valleys. The doughnut in the angles k1, k2; a tile belongs to the tip on whose side the triangle of the three bridges turns the same way
+N = 900; k = (np.arange(N + 1) + .5) * 2 * pi / N; k1, k2 = np.meshgrid(k, k, indexing='ij'); c = k[:-1] + pi / N; c1, c2 = np.meshgrid(c, c, indexing='ij'); R['valleys'] = []
+first = np.sin(c1) - np.sin(c2) - np.sin(c1 - c2) > 0                                                                       # the triangle of the bridges changes its sense on the border between the two halves
 turn = np.sign(np.linalg.det(np.array([A1, A2])))                                                                             # (k1, k2) runs in the same sense as (k_x, k_y) if this is + 1
 for m in (.4, .2, .1, .05, .025, -.1):
-    g = tiles(honey(k1, k2, m), True) * turn / (2 * pi); a, b = float(g[first].sum()), float(g[~first].sum()); R['valleys'].append([m, a, b]); print('m = %+.3f t: first valley %+.4f, second valley %+.4f, both %+.1e' % (m, a, b, a + b))
+    g = tiles(honey(k1, k2, m), False) * turn / (2 * pi); a, b = float(g[first].sum()), float(g[~first].sum()); R['valleys'].append([m, a, b]); print('m = %+.3f t: first valley %+.4f, second valley %+.4f, both %+.1e; tiles of the other sign %.4f' % (m, a, b, a + b, (np.mean(g[first] * m < -1e-12) + np.mean(g[~first] * m > 1e-12)) / 2))
 p = np.polyfit([r[0] for r in R['valleys'][2:5]], [r[1] for r in R['valleys'][2:5]], 2); R['limit'] = float(p[2]); print('first valley for m -> 0: %+.4f' % p[2])
 # 2. disc
 R['disc'] = []; n = 401

@@ -9,7 +9,7 @@ one = lambda k: next(dict(ar=r[1], en=r[2]) for r in rows if r[0] == k); sec = l
 
 
 def plain(t):                                                              # TeX of the bibliography as plain text
-    for a, b in ((r"\'e", 'é'), (r'\"a', 'ä'), (r'\"o', 'ö'), (r'\"u', 'ü'), (r"\'{e}", 'é'), (r'\ss{}', 'ß'), (r'\ss ', 'ß'), (r'\`a', 'à'), (r'\`e', 'è'), (r'\v{c}', 'č'), (r'\o ', 'ø'), ('---', ', '), ('--', '–'), ('~', ' '), (r'\,', ' '), (r'\&', '&')): t = t.replace(a, b)
+    for a, b in ((r'\_', '_'), (r"\'e", 'é'), (r'\"a', 'ä'), (r'\"o', 'ö'), (r'\"u', 'ü'), (r"\'{e}", 'é'), (r'\ss{}', 'ß'), (r'\ss ', 'ß'), (r'\`a', 'à'), (r'\`e', 'è'), (r'\v{c}', 'č'), (r'\o ', 'ø'), ('---', ', '), ('--', '–'), ('~', ' '), (r'\,', ' '), (r'\&', '&')): t = t.replace(a, b)
     t = re.sub(r' (?:to|of) \\cite\{[^}]*\}', '', t); t = re.sub(r'\\href\{[^}]*\}\{([^}]*)\}', r'\1', t); t = re.sub(r'\\(?:emph|textbf|textit|mathrm|LR|foreignlanguage\{english\})\{([^{}]*)\}', r'\1', t); t = re.sub(r'\$([^$]*)\$', r'\1', t); assert not re.search(r'[\\{}]', t), t; return ' '.join(t.split())
 
 
