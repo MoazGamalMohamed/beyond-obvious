@@ -1,0 +1,29 @@
+// s1.js: lines 101-115: reading a neuron: its line, the distance of two corners, the bias that opens the exam evening
+import * as B from 'board'; import { K, M, A, put, q, at, on, ss, cl, lerp, line, arrow, dot, rrect, alpha, num, group, PI } from 'board';
+import { wr, hang, fade, pop, page, head, ask, sumUp, w, linT, neuron, plane2, boundary, sides, pt, rain, exam, YES, NO, WG, OK, BAD, X, N } from './kit.js'; import { TM } from 'parts'; const P = 0;
+const read = () => {
+  page(P, null); head(1, A`قراءة عَصَبون`, '101'); neuron(610, 500, 1.18, [[M`x_1`, K.s, M`-1`, -1, fade('101', 'w7')], [M`x_2`, K.s, M`-3`, -3, fade('101', 'w11')]], { p: q('101', 'w3', 1.2), body: M`+2`, bz: 78, out: M`\hat y`, dy: 260 }); alpha(fade('101', 'w7'), () => rain(190, 175, .7)); alpha(fade('101', 'w11'), () => exam(190, 830, .7)); wr(A`الانحياز`, 610, 690, 58, '101', 'w15', { al: 'c', c: K.s });
+  wr(M`s=-1\,x_1-3\,x_2+2`, 610, 1000, 96, '101', 'w16', { al: 'c' }); ask(A`ارسموا حدّ القرار`, 400, '102', 'w3'); ask(A`كم يبعد عنه {m|(0,0)} و {m|(1,1)}؟`, 540, '102', 'w7', { z: 58 }); ask(A`كم يصير الانحياز ليلعبوا`, 680, '103', 'w2', { z: 58 }); wr(A`في {m|(0,1)}: امتحان بلا مطر؟`, X - 40, 770, 58, '103', 'w9'); TM(1500, 935, at('103', 'e'), at('104'));
+};
+const R = [-.6, 3.6, -.75, 1.75], FR = p => plane2(110, 260, 860, 600, R, { p, lx: M`x_1`, ly: M`x_2`, z: 62 });
+const theLine = () => {
+  page(P, A`نريد: حدّ القرار`, { goalAt: ['104', 'w1'] }); const t = B.T, p = fade('105', -.1), F = FR(p), lp = q('106', 'w12', .9); const L = M`s=\Y{w_1}x_1+\Y{w_2}x_2+b`; wr(L, X, 320, 88, '104', 'w4', { al: 'r' }); const lx = X - B.wd(L, 88), n = N(L); hang(L, lx, 320, 88, [2, n - 3], A`كلّ مدخل في وزنه`, '104', 'w6', { c: K.y, dy: 60, z: 46, to: ['105', 0] }); hang(L, lx, 320, 88, [n - 1, n - 1], A`الانحياز`, '104', 'w11', { c: K.c, up: 1, dy: 34, z: 46, to: ['105', 0] });
+  wr(M`-x_1-3x_2+2=0`, X, 460, 88, '105', 'w1', { al: 'r' }); wr(M`3x_2=2-x_1`, X, 590, 88, '106', 'w1', { al: 'r' }); wr(M`x_2=\frac23-\frac13\,x_1`, X, 790, 104, '106', 'w8', { al: 'r', c: K.y });
+  if (lp > 0) { if (lp >= 1) sides(F, -1, -3, 2, .14 * fade('106', 'w17')); boundary(F, -1, -3, 2, { p: lp }); dot(F.X(0), F.Y(2 / 3), 15, K.w); put(M`\frac23`, F.X(0) + 24, F.Y(2 / 3) + 92, 56, { al: 'l', p: fade('106', 'w15') }); }
+  const a = q('107', 'w4', .6), b = q('107', 'w8', .6); arrow(F.X(0), F.Y(2 / 3), F.X(3), F.Y(2 / 3), { c: K.c, w: 8, h: 28, p: a }); arrow(F.X(3), F.Y(2 / 3), F.X(3), F.Y(-1 / 3), { c: K.o, w: 8, h: 28, p: b }); put(M`+3`, F.X(1.6), F.Y(2 / 3) - 24, 64, { al: 'c', c: K.c, p: a }); put(M`-1`, F.X(3) + 22, F.Y(.2), 64, { c: K.o, p: b });
+  if (on('107', -.02)) wr(A`{m|3} خطوات مطر تعادل خطوة امتحان`, 960, 1000, 74, '107', 'w3', { al: 'c' });
+};
+const C = [[0, 0, 2], [1, 1, -2]];
+const dist = () => {
+  page(P, A`نريد: بُعد كلّ ركن عن الخطّ`, { goalAt: ['108', 'w1'] }); const F = plane2(110, 260, 660, 660, [-.45, 1.65, -.45, 1.65], { z: 62 }), a = [-1, -3]; sides(F, -1, -3, 2, .14); boundary(F, -1, -3, 2); C.forEach(([x, y, s], i) => { const f = ['110', i ? 'w7' : 'w1'], p = q('111', i ? 'w1' : 'w1', .8), k = s / 10, fx = x - a[0] * k, fy = y - a[1] * k; line([[F.X(x), F.Y(y)], [F.X(fx), F.Y(fy)]], { c: K.w, w: 8, p }); pt(F.X(x), F.Y(y), s > 0 ? 1 : -1, 24 * pop(...f)); if (p > 0) put(M`0.63`, F.X((x + fx) / 2) + (i ? 22 : 24), F.Y((y + fy) / 2) + (i ? 34 : 22), 54, { p, al: 'l' }); });
+  const D = M`d=\frac{|s|}{|\Y{\mathbold{w}}|}`; wr(D, X, 325, 92, '108', 'w7', { al: 'r' }); wr(A`المجموع على طول سهم الأوزان`, 1430, 320, 52, '108', 'w7', { c: K.s }); wr(M`|\Y{\mathbold{w}}|=\sqrt{(-1)^2+(-3)^2}=\sqrt{10}`, X, 505, 74, '109', 'w1', { al: 'r' });
+  wr(M`(0,0):\;s=2`, X, 640, 78, '110', 'w5', { al: 'r', c: YES }); wr(M`(1,1):\;s=-1-3+2=-2`, X, 755, 78, '110', 'w10', { al: 'r', c: NO }); wr(M`d=\frac{2}{\sqrt{10}}\approx0.63`, X, 920, 90, '111', 'w4', { al: 'r', c: K.y }); wr(A`الإشارة: في أيّ جهة`, 960, 1045, 66, '111', 'w14', { al: 'c' });
+};
+const bias = () => {
+  page(P, A`نريد: جواب نعم في ليلة الامتحان`, { goalAt: ['112', 'w1'] }); const t = B.T, F = plane2(110, 260, 700, 700, [-.45, 1.65, -.45, 1.65], { z: 62 }), u = ss(w('113', 4), w('113', 7), t), v = ss(w('113', 12) + .8, at('114', 'w2'), t), b = 2 + u + .5 * v; sides(F, -1, -3, b, .14); boundary(F, -1, -3, 2, { a: .3, dash: [14, 14], w: 5 }); boundary(F, -1, -3, b); pt(F.X(0), F.Y(1), 1, 24 * pop('112', 'w3')); put(M`(0,1)`, F.X(0) + 34, F.Y(1) + 66, 56, { p: fade('112', 'w3') });
+  put(M`b=`, 1080, 330, 96, { al: 'r', c: K.s }); num(b.toFixed(1), 1096, 330, 96, { c: K.y }); wr(M`s=-3+b`, X, 330, 96, '112', 'w7', { al: 'r' }); wr(M`-3+b>0`, X, 480, 100, '112', 'w11', { al: 'r' }); wr(M`b>3`, X, 640, 128, '113', 'w4', { al: 'r', c: K.y }); wr(M`b=3:\;\;s=0`, X, 780, 84, '113', 'w9', { al: 'r', c: BAD }); wr(A`والقاعدة عند الصفر: لا`, 1290, 775, 54, '113', 'w14', { c: BAD });
+  if (on('114', -.02)) { arrow(F.X(.9), F.Y(.366) - 10, F.X(.9), F.Y(.866) + 10, { c: K.w, w: 9, h: 32, p: q('114', 'w11', .6) }); wr(A`لم يَدُر، انزلق فقط`, X, 930, 80, '114', 'w7', {}); }
+};
+const knob2 = () => { sumUp(A`الأوزان تدير الخطّ، والانحياز يزيحه`, A`مفتاحان، لكلّ منهما عمل`, '115', 'w3', 'w8'); const t = B.T, one = (x, a, b, c, m, f) => { const p = fade('115', f); if (p <= 0) return; alpha(p, () => { const F = plane2(x - 250, 245, 500, 440, [-1, 1, -.88, .88], { lab: 0 }); sides(F, a, b, c, .16); boundary(F, a, b, c); put(m, x, 755, 66, { al: 'c', c: K.y }); }); }; const r = .55 * Math.sin(t * 1.1) - 1.8; one(1400, Math.cos(r), Math.sin(r), 0, A`الأوزان`, 'w3'); one(520, -.3, -.95, .45 * Math.sin(t * 1.1), A`الانحياز`, 'w6'); };
+const sum1 = () => { page(P, null); knob2(); };
+export const s1 = [{ n: 'read', from: '101', f: read }, { n: 'line', from: '104', f: theLine }, { n: 'dist', from: '108', f: dist }, { n: 'bias', from: '112', f: bias }, { n: 'sum1', from: '115', f: sum1 }];
