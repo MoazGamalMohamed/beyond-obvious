@@ -1,0 +1,6 @@
+// cover.js: the cover of the video (engine/poster.js): the error that falls and then explodes
+import * as B from 'board'; import { K, A, put, line, dot } from 'board'; import { BAD } from './kit.js';
+export function poster(o = {}) { const g = B.g, q = { ty: 262, ...o }, over = f => { g.save(); g.shadowColor = 'rgba(4,8,18,.95)'; g.shadowBlur = 26 * g.getTransform().a; f(); f(); g.restore(); f(); };
+  { const G = g.createRadialGradient(1500, 500, 60, 1100, 640, 1500); G.addColorStop(0, '#7a2a1c'); G.addColorStop(.5, '#2a1a26'); G.addColorStop(1, '#080f18'); g.fillStyle = G; g.fillRect(0, 0, 1920, 1080); }
+  const L = [], Q = []; for (let i = 0; i <= 80; i++) { const s = i / 80; L.push([120 + 900 * s, 380 + 560 * (1 - Math.exp(-s * 4.5))]); Q.push([1020 + 560 * s, 934 - 340 * s ** 2.4]); } line(L, { c: K.g, w: 34 }); line(Q, { c: BAD, w: 44 }); for (let i = 0; i < 14; i++) { const a = i / 14 * 2 * Math.PI; line([[1580 + 70 * Math.cos(a), 594 + 70 * Math.sin(a)], [1580 + (i % 2 ? 190 : 130) * Math.cos(a), 594 + (i % 2 ? 190 : 130) * Math.sin(a)]], { c: K.y, w: 18 }); }
+  if (!q.bare) over(() => { put(A`ستّ مسائل`, 1830, q.ty, 215, { c: K.y, p: 1 }); put(A`حُلَّها قبلي!`, 1000, q.ty, 160, { p: 1 }); }); }

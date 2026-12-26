@@ -1,0 +1,88 @@
+1|Last time we got into the water together. Today we swim a little further.
+2|Six problems from the third and fourth lectures. Three on matrices, and three on going downhill.
+3|Among them a mirror that shows you your true face, and a machine that learns well, then explodes in front of you.
+4|The rule is the same. After every question, pause the video and try with paper and pencil. Then we solve it together.
+101|Problem one. A closed linear machine. We gave it the first basis arrow, and out came two and one.
+102|We gave it the second, and out came minus one and three. Two experiments, no more.
+103|Where does the arrow three, two go? And how many times larger do areas become?
+104|And a question in reverse: zero and seven came out of the machine. What went in? Pause and try.
+105|The solution. We write what came out in two columns. That is the matrix of the machine, because the columns are where the basis arrows end up.
+106|Three and two means: three steps along the first arrow and two along the second. A linear machine keeps this recipe.
+107|So the answer is three times the first column plus twice the second. Six minus two: four. Three plus six: nine.
+108|The area comes from the determinant: two times three, minus one times minus one. Six and one: seven. Every area grows seven times.
+109|The determinant is not zero, so nothing was lost on the way. We can go back.
+110|We look for two numbers. The first row: twice the first minus the second equals zero. So the second is twice the first.
+111|The second row: the first, plus three times the second, is seven. That is seven times the first is seven. The first is one and the second is two.
+112|We check: the first column once and the second twice. Two minus two: zero. One plus six: seven. Correct.
+113|What to keep: to know a linear machine completely, we do not open it. We only ask it about the basis arrows.
+201|Problem two. Raise your right hand in front of a mirror. You see an image that raises its left.
+202|Now we put two mirrors at a right angle and look into the corner between them. The image raises its right hand! This is how people see us. Why?
+203|Prove more than that: any two mirrors, one after the other, are a rotation. By what angle? Pause and try.
+204|The solution. We do not need to multiply matrices. It is enough to follow the angle of a single arrow. Let it be at the angle alpha.
+205|The mirror is a line at the angle phi. The arrow and its image are equally far from it, so phi is in the middle between them.
+206|So the two angles add up to twice phi. The image is at twice phi minus alpha. Look at the sign of alpha: it flipped!
+207|That is what a mirror does: whoever turns clockwise has an image that turns the other way. That is why right becomes left.
+208|Then the second mirror. We use the same rule again: twice the second phi, minus what came to us.
+209|We open the bracket. Alpha comes back with a plus sign, together with twice the difference between the mirrors.
+210|So every arrow turned by the same angle, and its length did not change. This is a rotation, by twice the angle between the mirrors. That is what we had to prove.
+211|Check it with the determinant. Every mirror has determinant minus one. Minus times minus is plus, as for a rotation.
+212|The corner at home: the angle is ninety degrees, so the rotation is one hundred and eighty. You went behind the mirror, then turned round to face yourself.
+213|What to keep: before you multiply matrices, ask what they do to one arrow.
+301|Problem three. We return to Dalton. There is a colour on the screen: red three, green two, blue one.
+302|Which are all the colours that look to him exactly like this one? And remember: a lamp cannot give negative light. Pause and try.
+303|The solution. We write the matrix of his eye: two rows, not three. We want two colours that give the same two answers.
+304|So the difference between the two colours is an arrow that the matrix sends to zero. We call it k and look for it.
+305|The second row: eight times the blue is zero. So the blue does not change.
+306|The first: five times the red plus four times the green is zero. So if the red grows by four, the green falls by five.
+307|Any other lost arrow is a multiple of this one. So all the colours lie on one line: our colour plus t times k.
+308|Now the screen. The red is three plus four t, and it cannot go below zero. So t is not less than minus three quarters.
+309|The green is two minus five t. So t is not more than two fifths. The line became a segment with two ends.
+310|At the first end there is no red at all, and at the second no green. We see green and red. To him the whole segment is one colour.
+311|How much does he miss? Our middle cone says: fourteen minus twenty-one t.
+312|From about thirty to less than six. A large difference, and he does not know of it.
+313|What to keep: what a machine does not measure is not a single error. It is a whole line of things that became one thing.
+401|We move on to going downhill. Problem four is on the simplest valley: the output is the square of the knob, and the bottom is at zero.
+402|We always step by minus eta times the derivative. With eta one tenth, how many steps are enough to come a thousand times closer?
+403|And more important: which eta gets us there, and which never does? Pause and try.
+404|The solution. The derivative of the square is twice the number. The new place is the old one, minus eta times twice the old one.
+405|We take out the common factor. We find that every step multiplies by one number that never changes: one minus twice eta.
+406|After k steps we multiply by it k times. With eta one tenth the number is eight tenths. Every step keeps eighty out of every hundred.
+407|We want less than one part in a thousand. Thirty steps are not enough, and thirty-one are.
+408|The second question is all in this number. If its size is less than one, we arrive. Otherwise we do not.
+409|Eta one half: the number is zero. We arrive in a single step!
+410|Larger than one half: the number is negative. We jump to the other side of the valley, but we still get closer.
+411|Eta one: the number is minus one. We jump between the two sides for ever and never go down.
+412|And above one, every jump is longer than the one before. Going down became an explosion! Remember this, we shall see it soon.
+413|What to keep: a small step is slow and a large one is dangerous. Between them is a number that the shape of the valley tells us.
+501|Problem five. The bowl of Lecture 4, and we stand at one, one. The gradient is two and four.
+502|We have one step against the gradient. How long should it be, to reach the lowest place we can?
+503|Then compute the gradient where you arrived and compare it with the old one. You will find a surprise. Pause and try.
+504|The solution. After the step the first knob is one minus two eta, and the second is one minus four eta.
+505|We put them into the equation, and the height becomes a function of one number. A question in two dimensions became a question in one.
+506|The minimum is where the derivative is zero. We differentiate with the chain rule.
+507|The first bracket: twice it, times minus two. The second: four times it, times minus four.
+508|We add: seventy-two eta minus twenty. It is zero at five eighteenths. About twenty-eight hundredths.
+509|Before it the derivative is negative, and after it positive. So it really is the bottom of the valley, not the top of a hill.
+510|We arrive at four ninths and minus one ninth. The height is two ninths, and it was three. But it is not zero!
+511|And the surprise. The new gradient is eight ninths and minus four ninths. Its dot product with the old one is zero. A right angle!
+512|It is no accident. If the ground still had a slope in our direction, it would help to make the step longer or shorter. So the best step ends where there is no slope ahead.
+513|If we repeat it, we turn by a right angle every time. A zigzag path that comes closer to the centre and does not walk straight to it.
+514|What to keep: the best step now is not the best way. That is why we shall need smarter tricks in Lecture 8.
+601|The last problem is on the computer. One neuron that tells two from three.
+602|Write its error and its gradient, and show it to the checker. Then go down fifty steps with three values of eta. Pause and try.
+603|The solution. Every picture is a row, with a one at its end for the bias. The target is one for a three and minus one for a two.
+604|This is the whole error: the answer minus the target, squared, then averaged. One product asks all the pictures at once.
+605|And this is the gradient: twice the difference times the picture, then the average. One line that holds seven hundred and eighty-five derivatives.
+606|We do not trust it yet. We move one weight a step forward and a step back, and compare. The two numbers agree to the sixth decimal.
+607|Then we go down. With eta one hundredth: the error is sixteen hundredths, and ninety-six of every hundred are right.
+608|With four hundredths: faster and better. So we get greedy, and try five. The difference is very small.
+609|At first the error falls fast, as if all were well. After ten steps it rises. After fifty: three thousand!
+610|The neuron is now tossing a coin. Fifty out of every hundred. What happened?
+611|Remember problem four. There is a valley in every direction, and every valley has a number that multiplies each step. The valleys are not equal.
+612|In most of them we get closer, so the error falls at first. In the most sharply curved one the number went beyond minus one. The jumps grew there until they drowned everything else.
+613|We computed the limit: forty-six thousandths. Forty is below it, and fifty above. How do we compute it? In Lecture 8.
+614|What to keep: if learning explodes, do not blame the gradient first. Ask the checker, then make the step smaller.
+701|Six problems and six tricks. Ask the machine about the basis arrows. Follow one arrow. Look for what gets lost.
+702|Ask by which number every step multiplies. Turn the question into one dimension. And do not trust a gradient the checker has not seen.
+703|In the file of every lecture there are more problems, with their full solutions.
+704|In Lecture 5 we enter the laboratory. We learn the language of the computer and build our tools with our own hands. See you there.
