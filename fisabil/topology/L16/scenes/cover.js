@@ -1,0 +1,24 @@
+// cover.js: the cover of the video (engine/poster.js): electrons run round a sheet of honeycomb, all of them one way, as they do beside a strong magnet; but the magnet is only a dashed outline: where is it?
+import * as B from 'board'; import { K, A, put, TAU, PI } from 'board'; import { electron } from './kit.js';
+const TX = 610, TY = 735, R = 520, TILT = .50, flat = (X, Z) => { const s = 1 / (1 - Z * .00050); return [TX + X * s, TY + Z * TILT * s, s]; };          // the sheet, seen from the side; Z towards us
+const corner = i => [R * Math.cos(PI / 3 * i), R * Math.sin(PI / 3 * i)], edge = u => { const k = (((u % 1) + 1) % 1) * 6, i = Math.floor(k), f = k - i, a = corner(i), b = corner(i + 1); return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; };
+const inside = (x, z, r) => { for (let i = 0; i < 6; i++) { const f = PI / 3 * i + PI / 6; if (x * Math.cos(f) + z * Math.sin(f) > r * Math.cos(PI / 6)) return false; } return true; };
+function sheet(g) {
+  const b = 58, S3 = Math.sqrt(3), P = Array.from({ length: 6 }, (_, i) => flat(...corner(i))); g.save(); g.fillStyle = 'rgba(60,130,190,.20)'; g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill(); g.clip(); g.lineCap = 'round';
+  for (let i = -16; i <= 16; i++) for (let j = -12; j <= 12; j++) { const x = (i - j) * S3 / 2 * b, z = (i + j) * 1.5 * b; if (!inside(x, z, R + 60)) continue; const [px, py, s] = flat(x, z); for (const [x1, z1] of [[x, z - b], [x + S3 / 2 * b, z + b / 2], [x - S3 / 2 * b, z + b / 2]]) { const [qx, qy] = flat(x1, z1); g.strokeStyle = 'rgba(150,215,245,.85)'; g.lineWidth = 4 * s; g.beginPath(); g.moveTo(px, py); g.lineTo(qx, qy); g.stroke(); } }
+  for (let i = -16; i <= 16; i++) for (let j = -12; j <= 12; j++) { const x = (i - j) * S3 / 2 * b, z = (i + j) * 1.5 * b; for (const [x1, z1, c] of [[x, z, '#f4fbff'], [x, z - b, '#ff9fc6']]) { if (!inside(x1, z1, R + 20)) continue; const [px, py, s] = flat(x1, z1); g.fillStyle = c; g.beginPath(); g.ellipse(px, py, 9 * s, 6.4 * s, 0, 0, TAU); g.fill(); } } g.restore();
+}
+function street(g, S) { const Q = Array.from({ length: 121 }, (_, i) => flat(...edge(i / 120))), run = (c, w, blur) => { g.save(); g.lineJoin = 'round'; g.strokeStyle = c; g.lineWidth = w; if (blur) { g.shadowColor = '#ffb21a'; g.shadowBlur = blur * S; } g.beginPath(); Q.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.stroke(); g.restore(); }; run('rgba(255,190,60,.55)', 46, 70); run('#ffd24a', 26, 30); run('#fff3c4', 8, 0); }
+function runners(g) {                                                                                  // seven of them, one way only: with the hands of a clock, as in the lecture for C = +1
+  const L = Array.from({ length: 7 }, (_, i) => { const u = .075 + i / 7, [x, z] = edge(u), [x1, z1] = edge(u + .02), p = flat(x, z), q = flat(x1, z1), n = Math.hypot(q[0] - p[0], q[1] - p[1]); return { u, p, d: [(q[0] - p[0]) / n, (q[1] - p[1]) / n], z }; }).sort((a, b) => a.z - b.z);
+  for (const { u, p, d } of L) { const r = 47 * p[2]; g.save(); g.lineCap = 'round'; for (let k = 0; k < 16; k++) { const a = flat(...edge(u - .0055 * k)), b = flat(...edge(u - .0055 * (k + 1))); g.globalAlpha = .75 * (1 - k / 16) ** 1.4; g.strokeStyle = '#8fe6ff'; g.lineWidth = r * 1.5 * (1 - k / 18); g.beginPath(); g.moveTo(a[0], a[1] - r * .5); g.lineTo(b[0], b[1] - r * .5); g.stroke(); } g.restore(); electron(p[0], p[1] - r * .5, r, { look: d }); }
+}
+function ghost(g) {                                                                                    // the magnet that is not there: an outline of dashes, its two feet over the sheet
+  const x = 610, y = 190, a = 158, b = 74, y1 = 392, path = () => { g.beginPath(); g.moveTo(x - a, y1); g.lineTo(x - a, y); g.arc(x, y, a, PI, TAU); g.lineTo(x + a, y1); g.lineTo(x + b, y1); g.lineTo(x + b, y); g.arc(x, y, b, 0, PI, true); g.lineTo(x - b, y1); g.closePath(); }; g.save(); path(); g.fillStyle = 'rgba(255,255,255,.07)'; g.fill(); g.save(); g.clip(); g.fillStyle = 'rgba(255,86,74,.34)'; g.fillRect(x - a, y1 - 86, a, 90); g.fillStyle = 'rgba(80,160,255,.34)'; g.fillRect(x, y1 - 86, a, 90); g.restore(); path(); g.setLineDash([26, 19]); g.lineWidth = 10; g.lineCap = 'butt'; g.strokeStyle = 'rgba(255,255,255,.95)'; g.stroke(); g.restore();
+}
+export function poster(o = {}) {
+  const g = B.g, q = { tx: 1862, ...o }, S = g.getTransform().a, over = f => { g.save(); g.shadowColor = 'rgba(2,8,14,.95)'; g.shadowBlur = 30 * S; f(); f(); g.restore(); f(); };
+  { const G = g.createRadialGradient(TX, TY, 40, TX, TY, 1350); G.addColorStop(0, '#3a4f86'); G.addColorStop(.42, '#1a2548'); G.addColorStop(1, '#070b18'); g.fillStyle = G; g.fillRect(0, 0, 1920, 1080); }
+  sheet(g); street(g, S); ghost(g); runners(g);
+  if (!q.bare) over(() => { put(A`أين`, q.tx, 360, 300, { c: K.w, p: 1 }); put(A`المغناطيس؟`, q.tx, 760, 235, { c: K.y, p: 1 }); });
+}
