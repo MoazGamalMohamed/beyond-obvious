@@ -1,5 +1,5 @@
 """Remakes of lab episodes that under-performed. Same topic, study and music theme; a NEW opening
-(first two seconds, first frame = cover) and a NEW title, under their own code FS-LRnnn (nnn = original),
+(first two seconds, first frame = cover) and a NEW title, under their own code FS-L9nn (nn = original; digits only, release scripts need that),
 so they never collide with the dated FS-L codes. The air day is set later by the release owner.
 """
 from lab_kit import *
@@ -56,7 +56,7 @@ def cut(scene, seconds):
     scene.dur = seconds
     return scene
 
-# ------------------------------------------------ FS-LR003 = remake of FS-L003 (Kojima et al., zebra-striped cows)
+# ------------------------------------------------ FS-L903 (was FS-LR003) = remake of FS-L003 (Kojima et al., zebra-striped cows)
 E(S, "remake", "mon", [
     ("الدبان بيهرب من البقرة دي!", cut(cast(
         striped_cow(C, 980, 864),
@@ -82,4 +82,4 @@ E(S, "remake", "mon", [
    hook="الدبان بيهرب من البقرة دي… والسر في الخطوط!",
    pin="لو عندك حل للدبان من غير رش… هتعمل إيه؟ 👇",
    src=("Kojima et al., PLOS ONE (2019); Ig Nobel Biology 2025", "https://doi.org/10.1371/journal.pone.0223447"),
-   badge="متأكد", tease=("🦓", ""), promise=False, code="FS-LR003", n=134)
+   badge="متأكد", tease=("🦓", ""), promise=False, code="FS-L903", n=134)
