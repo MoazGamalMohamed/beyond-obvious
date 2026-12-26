@@ -1,13 +1,12 @@
 {
  "k": 7,
- "path": "/tmp/takes/FS-P070/L04.c0.wav",
- "score": 3,
+ "score": 7,
  "ear_bad": [],
  "sound": [
   [
    "العَرَبِيَّة",
    "not_like_moaz",
-   "said [l E a r a b ii y a t], he says [< l aa E a r a b ii y a t] (distance 0.8)"
+   "said [l E a r a b ii y a], he says [< l aa E a r a b ii y a t] (distance 0.9)"
   ]
  ],
  "pauses": [],
@@ -16,9 +15,12 @@
  "vowel": [],
  "heavy_bad": [],
  "hes": [
-  "rushed: 30 phones/s vs line 15"
+  "shadda on ي not confirmed: العربية",
+  "shadda on ف not confirmed: تلف",
+  "shadda on ي not confirmed: هي"
  ],
  "unref": [
+  "وَلَمَّا",
   "تِلِفّ",
   "بِتْغَيَّر",
   "اِتِّجَاهْهَا",
@@ -27,61 +29,76 @@
  "heard": {
   "W": "ولما العربية تلف هي بتغير اتجاهها وانت لأ",
   "E": "ولما العربيه تلف هي بتغير اتجاهها وانت لا",
-  "C": "ولما العربية تلف هي بتغير اتجاهة وانت لأ"
+  "C": "ولما العربية تلف هي بتغير اتجاهها وإنت لا"
  },
- "phones": "w a l a mm aa l E a r a b ii y a t tt i l i ff u h i y a b I d g A y a r i tt i j aa h a t w i n t a l a <",
- "ipa": "w i l a m m a l a r a b iː j a t i l i f h iː b u d ɣ a j a r t i ɡ a h w i n t a l",
+ "phones": "w a l a mm aa l E a r a b ii y a t i l f u h i y a b i d g A yy a r i < i tt i j aa hh a w i n t a n a",
+ "ipa": "w a l a m m a l aː r b iː t i l f h e j a b d ɣ a j a r ʔ i t i ɡ a h a w u n t a n a",
  "words": [
   [
    "ولما",
    0.0,
-   0.39
+   0.32
   ],
   [
    "العربية",
-   0.39,
-   0.93
+   0.32,
+   0.76
   ],
   [
    "تلف،",
-   0.93,
-   1.33
+   0.76,
+   1.1
   ],
   [
    "هي",
-   1.33,
-   1.73
+   1.1,
+   1.48
   ],
   [
    "بتغير",
-   1.73,
-   2.25
+   1.48,
+   1.96
   ],
   [
    "اتجاهها،",
-   2.25,
-   2.75
+   1.96,
+   2.56
   ],
   [
    "وانت",
-   2.75,
-   3.19
+   2.56,
+   2.94
   ],
   [
    "لأ.",
-   3.19,
-   3.29
+   2.94,
+   3.2
   ]
  ],
- "say": "وِلَمَّا العَرَبِيَّة تِلِفّ، هِيَّ بِتْغَيَّر اتجاهها، وِانْتَ لَأ.",
+ "say": "وَلَمَّا العَرَبِيَّة تِلِفّ، هِيَّ بِتْغَيَّر اِتِّجَاهْهَا، وِانْتَ لَأ.",
  "i": 4,
  "text": "ولما العربية تلف، هي بتغير اتجاهها، وانت لأ.",
- "takes": 3,
- "sec": 199,
+ "takes": 8,
+ "sec": 3175,
  "all_scores": [
-  3,
-  8,
-  12
+  12,
+  14,
+  14,
+  13,
+  7,
+  9,
+  12,
+  9
  ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-P070_L04_line/L04.wav",
+   "say": "وَلَمَّا العَرَبِيَّة تِلِفّ، هِيَّ بِتْغَيَّر اِتِّجَاهْهَا، وِانْتَ لَأ.",
+   "pace": 0.12
+  }
+ ]
 }
