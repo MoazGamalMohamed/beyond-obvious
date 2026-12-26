@@ -1,9 +1,14 @@
 {
  "k": 4,
- "path": "/tmp/takes/FS-P056/L01.c0.wav",
- "score": 0,
+ "score": 1,
  "ear_bad": [],
- "sound": [],
+ "sound": [
+  [
+   "قُدَّامَك",
+   "not_like_moaz",
+   "said [< u dd a m a k], he says [< u dd aa m a k] (distance 0.8)"
+  ]
+ ],
  "pauses": [],
  "voice_bad": [],
  "same": [],
@@ -19,42 +24,46 @@
   "E": "مش شايف قدامك خمسه متر",
   "C": "مش شايف قدامك خمس متر"
  },
- "phones": "$ a y f < u dd aa m a k a x A m s a m I T",
- "ipa": "ʃ aɪ f o d d eː m ɛ k x a m s a m ɪ t r",
+ "phones": "$ a y f < u dd a m a k x A m s a m i t r",
+ "ipa": "m ʃ aɪ f ʊ d d ɛ m a x a m s a m i t r",
  "words": [
   [
    "مش",
    0.0,
-   0.16
+   0.17
   ],
   [
    "شايف",
-   0.16,
-   0.44
+   0.17,
+   0.45
   ],
   [
    "قدامك",
-   0.44,
-   0.98
+   0.45,
+   0.87
   ],
   [
    "خمسة",
-   0.98,
-   1.4
+   0.87,
+   1.25
   ],
   [
    "متر.",
-   1.4,
-   1.82
+   1.25,
+   1.67
   ]
  ],
- "say": "مِش شَايِف قدامك خَمْسَة مِتْر.",
- "i": 1,
+ "say": "مِش شَايِف ءُدَّامَك خَمْسَة مِتْر.",
  "text": "مش شايف قدامك خمسة متر.",
- "takes": 1,
- "sec": 48,
- "all_scores": [
-  0
- ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-P056_L01_line/L01.c7.wav",
+   "say": "مِش شَايِف ءُدَّامَك خَمْسَة مِتْر.",
+   "pace": 0.05
+  }
+ ]
 }
