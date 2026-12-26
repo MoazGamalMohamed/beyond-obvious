@@ -1,6 +1,6 @@
 # Lecture 12: why is the plateau flat? (code)
 
-One command makes every number, every figure and the written notes, in about TIME minutes on four processor cores:
+One command makes every number, every figure and the written notes, in about seven minutes on four processor cores:
 
     python run_all.py out
 
@@ -29,7 +29,7 @@ The formulas of the notes appear in the comparison, never in the calculation. wa
 |---|---|---|
 | speed of the walk round the hill, in units of l w_c | 0.284 | 0.294 |
 | speed of the walk round the valley, in units of l w_c | 0.294 | 0.294 |
-| energy of 225 states minus the height of the ground under them, rms, over hbar w_c | 0.005 | 0 |
+| energy of 225 states minus the height of the ground under them, rms, over hbar w_c | 0.006 | 0 |
 | draws in 9200 landscapes | 0 | 0 |
 | share of sheets that the water crosses at the middle level, five sizes | 0.475 to 0.500 | 1/2 |
 | slope of the spread of the crossing level with the size, two largest sizes | -0.72 | -0.75 |
