@@ -303,14 +303,20 @@ def s_italy(S, T):
             K.prim("cylinder", "p3", ma, P, loc=(.94 * math.cos(a), .94 * math.sin(a), z + .32), radius=.040, depth=.62, vertices=14)
         K.prim("torus", "p4", rd, P, loc=(0, 0, z + .735), scale=(1, 1, .7), major_radius=.97, minor_radius=.06, major_segments=60)
     K.prim("cylinder", "p5", ma, P, loc=(0, 0, 5.75), radius=.72, depth=.75, vertices=60)
-    o = K.prim("ico_sphere", "p6", rd, P, loc=(0, 0, 6.10), scale=(.80, .80, .34), subdivisions=5)
+    o = K.prim("ico_sphere", "p6", rd, P, loc=(0, 0, 6.12), scale=(.80, .80, .15), subdivisions=5)
     for w in o.data.vertices:
         w.co *= 1 + .18 * K.fbm(w.co.x * 3, w.co.y * 3, w.co.z * 3, 2)
-    cy = K.pbr("cyp", (.03, .16, .07), .8, bump=1., bscale=14)
-    for x, y, s in ((-3.2, 4.0, 1.2), (-2.6, 5.5, 1.5), (2.2, 4.6, 1.3), (3.2, 3.6, 1.1), (4.3, 6.0, 1.5), (-4.6, 6.4, 1.4)):
-        V.lathe("cy", [(.28, -.1), (.36, .25), (.40, .6), (.36, 1.1), (.24, 1.9), (.06, 2.7), (0, 2.8)], cy, None, n=30, wave=.12, k=7).scale = (s,) * 3
-        bpy.context.scene.collection.objects[-1].location = (x, y, 0)
-        o = K.prim("ico_sphere", "cs", rd, None, loc=(x, y, 2.35 * s), scale=(.17 * s, .17 * s, .5 * s), subdivisions=4)
+    bk = K.pbr("bark", (.30, .15, .08), .9, bump=.8, bscale=16)
+    cy = K.pbr("umb", (.04, .20, .09), .8, bump=1., bscale=14)
+    for i, (x, y, s) in enumerate(((-3.3, 4.2, 1.0), (-2.3, 7.0, 1.25), (2.5, 5.2, 1.1), (4.0, 7.2, 1.3), (-5.6, 7.4, 1.3))):   # umbrella pines: wide, flat crowns
+        K.prim("cylinder", "tk", bk, None, loc=(x, y, .95 * s), radius=.085 * s, depth=2.1 * s, vertices=20).rotation_euler = (0, .06 * (-1) ** i, 0)
+        for j in range(7):
+            a = 2 * PI * j / 7 + i
+            r = (.62 if j else 0) * s
+            for nm, m, dz, k in (("cr", cy, 0, 1.), ("cs", rd, .16, .90)):
+                o = K.prim("ico_sphere", nm, m, None, loc=(x + r * math.cos(a), y + r * math.sin(a), (2.05 + dz + (0 if j else .10)) * s), scale=(.52 * s * k, .52 * s * k, .20 * s), subdivisions=4)
+                for w in o.data.vertices:
+                    w.co *= 1 + .22 * K.fbm(w.co.x * 4 + j, w.co.y * 4 + i, w.co.z * 4, 2)
     z, sc, A = V.ziad((.80, -.35, 0), -.25)
     F = fall(560, (.70, .05, .04), "r2", ((-5, 5), (-3, 7), 5.2), (.014, .036), 26)
     V.snowlight(1.05, (0, 1, 1.6))
