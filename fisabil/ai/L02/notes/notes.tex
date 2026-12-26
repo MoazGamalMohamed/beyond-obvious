@@ -265,6 +265,22 @@ print((near == t).mean(), (near == s.argmax(1)).all())         # 0.8827 True
 في (ب) لكلّ رقم عصبون أوزانه $\m_d$ وانحيازه $-\frac12|\m_d|^2$، ويفوز صاحب أكبر مجموع. وهو \eqref{eq:open} بعد حذف $|\x|^2$ وقسمة على $-2$. الجوابان متطابقان في كلّ الصور. (ج) الدالّتان \en{\texttt{move}} و\en{\texttt{centre}} في \en{\texttt{limits.py}}. بإزاحة ثلاث خانات: $33\%$ بلا علاج، و$88\%$ بعد وضع كلّ صورة في الوسط، في التدريب والاختبار معًا.
 \end{enumerate}
 
+\section*{الأسماء ومصادرها}
+الأسماء العربيّة من المعاجم، ومعها الاسم الإنجليزيّ الذي تجدونه في الكتب والأوراق. الرموز: \en{A} المعاجم الموحّدة للمنظّمة العربيّة للتربية والثقافة والعلوم (\en{ALECSO})، و\en{D} مجمع اللغة العربيّة بدمشق، و\en{C} مجمع القاهرة، و\en{S} معجم الهيئة السعوديّة للبيانات والذكاء الاصطناعيّ، و\en{U} دليل حكومة الإمارات للذكاء الاصطناعيّ، و\en{M} المعجم الطبّيّ الموحّد \cite{arabterm}. والشرطة: لم نجد الاسم نفسه في المعاجم، فاستعملنا الشائع.
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{3.2cm}ll@{\hspace{5mm}}>{\raggedleft\arraybackslash}p{3.4cm}ll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+المتّجه & \en{vector} & \en{A D} & البُعد & \en{dimension} & \en{A D}\\
+التركيبة الخطّيّة & \en{linear combination} & \en{A D} & المحدّد & \en{determinant} & \en{A D}\\
+البسطة الخطّيّة & \en{span} & \en{D} & المتوسّط & \en{mean} & \en{A D}\\
+مستقلّة خطّيًّا & \en{linearly independent} & \en{A C} & الخاصيّة، الخصائص & \en{feature} & \en{S U}\\
+مرتبطة خطّيًّا & \en{linearly dependent} & \en{C} & متّجه الخصائص & \en{feature vector} & \en{S}\\
+الأساس & \en{basis} & \en{A D} & التصنيف & \en{classification} & \en{A}\\
+المخاريط & \en{cones} & \en{M} & مبدأ التراكب & \en{superposition} & \en{A D}\\
+المتلاونات & \en{metamers} & \en{A} & توزّع الطاقة بالتساوي & \en{equipartition} & \en{A D}\\
+النطاق اللونيّ & \en{colour gamut} & \en{-} & السطوع & \en{brightness} & \en{A D}\\
+\bottomrule
+\end{tabular}\end{center}
+
 \begin{thebibliography}{99}\begin{english}\small
 \bibitem{maxwell} J. C. Maxwell, \emph{Experiments on Colour, as perceived by the Eye, with Remarks on Colour-Blindness}, Trans. R. Soc. Edinburgh \textbf{21}, 275 (1857), read 19 March 1855; equations (1) and (3) on p. 277, a colour as a point in space on p. 279. \href{https://doi.org/10.1017/S0080456800032117}{doi:10.1017/S0080456800032117}
 \bibitem{grass} H. Grassmann, \emph{Zur Theorie der Farbenmischung}, Ann. Phys. \textbf{165}, 69 (1853). \href{https://doi.org/10.1002/andp.18531650505}{doi:10.1002/andp.18531650505}
