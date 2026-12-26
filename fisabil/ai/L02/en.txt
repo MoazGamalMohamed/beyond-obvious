@@ -1,0 +1,173 @@
+1|This is a lemon, drawn by light on the screen of a phone. It is yellow, no doubt about it.
+2|We bring a magnifying glass near. Nearer still. Where has the yellow gone?
+3|We find only small lamps: red, green and blue. There is not one yellow lamp in the whole screen!
+4|The blue is asleep, the red and the green are lit. And our eyes swear that they see a third colour.
+5|So who makes the yellow? The phone, or our eyes?
+6|In 1855 this secret was studied by James Clerk Maxwell, at the age of twenty-three.
+7|His instrument was a children's toy: a top that he spun by hand, carrying discs of coloured paper.
+8|The discs spin and the colours mix in the eye. Red with green comes close to yellow.
+9|Then he did something more surprising. He wrote an equation whose terms are colours!
+10|This is a line of his paper: 37 of red, 27 of blue and 36 of green equal a grey.
+11|Every colour is multiplied by a number, and then we add. Remember this form: neural networks compute with it to this day.
+12|A second secret remains. Take a pure turquoise from the rainbow. You will not make it from the three lamps, however you try.
+13|Unless one of the lamps gives negative light! And what is negative light?
+14|At the end of this lecture the computer will read digits written by people's own hands: seven hundred writers.
+15|This time it will not learn from its mistakes. We will mix the pictures for it as Maxwell mixed the colours. Nothing more.
+16|We ask three questions. First: what is a vector? Second: how many vectors are enough to make all the others? Third: how does a picture become an arrow that a computer can read?
+17|We start from zero. All we need is addition, multiplication, Pythagoras, and our friend from Lecture 1: the neuron that weighs and adds.
+101|What do we want now? We want to know what part of a colour reaches the brain.
+102|At the back of the eye is the retina. For colours it has three kinds of cells, shaped like cones. So they were called the cones.
+103|One kind responds to long waves, one to middle waves, one to short waves. These are the sensitivity curves: how much each kind responds to each wavelength.
+104|The cone does not say: I saw red. It says one number: how much I was excited.
+105|How does it compute this number? It takes the light at every wavelength, multiplies it by its sensitivity there, and adds.
+106|Is this not familiar? The light is the inputs, the sensitivity is the weights. It is the weighted sum of Lecture 1! And your eyes hold millions of them.
+107|So however complicated the light is, only three numbers of it arrive: the answer of the long cone, then the middle, then the short.
+108|This is what we were looking for: an ordered list of numbers. Its name is a vector.
+109|Mind the word ordered. Five, then one: that is a list. One, then five: that is another.
+110|Every place in the list has a meaning that does not change. The name of this meaning is a feature.
+111|The feature here: how much was this cone excited? In the evenings of our street: did it rain? In the squares of Washington: is this point lit?
+112|Now we draw. This is the red lamp. The long cone says five, the middle cone says one. The short cone hardly sees it.
+113|We walk five steps to the right, then one step up, and draw an arrow from the start to the end. This is the arrow of the red.
+114|And the green lamp: four, then five. These are rounded numbers, to make the arithmetic easy; their ratio is close to the measurement.
+115|The list and the arrow are two faces of one thing. The list is for computing, the arrow for looking. The number of places in the list is the dimension.
+116|Maxwell said it in his own words: represent every colour by a point in space, whose distances from three walls are proportional to the three elements of the colour.
+117|What do we do with arrows? Two things only. Everything to come today stands on them.
+118|The first: we multiply the arrow by a number. We double the brightness of the red, and every place doubles. Five and one become ten and two.
+119|The arrow becomes twice as long and does not turn. The proof is Pythagoras: both sides doubled, so the hypotenuse doubled with them.
+120|Its physical meaning: the length of the arrow is brightness, its direction is colour.
+121|The second: we add two arrows. We light both lamps together and ask the cone for its answer.
+122|The sensitivity multiplies the sum of the two lights. We open the bracket, and the two computations separate. The answer to both lights together is the sum of the two answers.
+123|Physicists know this well. It is the superposition principle.
+124|For colours it was formulated by a school teacher: Hermann Grassmann, in 1853. He is also one of the founders of linear algebra, the science we are studying now!
+125|So we add the two lists place by place. Five and four: nine. One and five: six.
+126|In the drawing we put the tail of the second at the head of the first. The steps to the right come together, and the steps up come together.
+127|Which one first? It makes no difference. The two ways are sides of a parallelogram, and they meet at the same corner.
+128|Now the question of the lemon. Nine and six: which pure light of the rainbow moves the two cones in this ratio?
+129|The computer searches the curves and finds it at 580 nanometres. And that is yellow!
+130|Two different lights. In the first there is one wave that is truly yellow. In the second there is red and green, and no yellow. But their numbers in the eye are the same.
+131|Only the numbers reach the brain. So the yellow was not made by the phone. It was made by the addition in the eye! Two such lights are called metamers.
+132|A question. We make both lamps three times brighter. What happens to the arrow? And what does the eye see?
+133|The arrow becomes three times longer and does not turn. So we see the same yellow, only brighter. That is why you can dim your phone at night and its colours do not change.
+201|What do we want now? We want to turn the question around. We used to give the lamps and ask for the colour. The phone knows the colour and asks for the lamps.
+202|We want an orange. Its arrow is fourteen, then seven. How much red do we take? And how much green?
+203|We call the two unknowns alpha and beta. Alpha is the brightness of the red, beta the brightness of the green.
+204|We write: alpha times the arrow of the red, plus beta times the arrow of the green, equals the arrow of the orange. This is a linear combination.
+205|We read it like a recipe. The arrows are its ingredients, the weights are the amounts. The multiplication says: how much of this? The addition says: put them in the pot together.
+206|One line hides two lines, one for each cone. Five alpha plus four beta: fourteen. Alpha plus five beta: seven.
+207|From the second line: alpha equals seven minus five beta. We put it into the first line.
+208|Thirty-five minus twenty-one beta equals fourteen. So beta is one, and alpha is two.
+209|We check. The red twice: ten and two. The green once: four and five. The sum: fourteen and seven. Correct.
+210|The two weights have a beautiful picture. Imagine a city with slanted streets: streets along the arrow of the red, and streets along the arrow of the green.
+211|The two weights are the address of the orange: we walk two streets along the red, then one street along the green, and we arrive at its door.
+212|Why do we say linear? Because we do only two things: multiply by a number, and add. No squares and no roots. And one arrow, multiplied by all numbers, draws a line.
+213|And what do two arrows draw? We move the two weights as we like, and the whole plane fills up!
+214|Everything that the combinations reach has a name: the span.
+215|But take care. The plane was filled because we allowed negative weights. The lamp does not know them. Its brightness is zero or more.
+216|So the lamps reach only the slice between their two arrows. What lies outside the slice is never shown by the screen.
+217|There lives our turquoise. A pure light with a wavelength of 500 nanometres. So how did they measure it in the laboratory?
+218|In the 1920s people sat before a circle of two halves. In the first half, the wanted colour. In the second, a mixture of the three lamps. And the knobs were in their hands.
+219|With the turquoise nobody succeeded. Even with the red turned off completely, their mixture stayed pale beside it.
+220|Then came the trick: they moved the red lamp to the other half and threw its light on the turquoise itself. And the two halves became equal!
+221|The equation says: turquoise, plus a little red, equals green plus blue. We move the red to the other side, and its weight becomes negative.
+222|Minus seven hundredths. And this is a measurement, not a fantasy.
+223|So negative light is not a light that eats light and puts it out. It is a light placed in the other pan. Like the negative weight in the balance of the neuron!
+224|Maxwell had done it before them. This is another line of his paper: yellow together with blue on one side, red and green on the other.
+225|So there is no screen of three lamps that shows everything the eye can see. What it can show is called its colour gamut.
+226|A question. Two lamps; the arrow of the first: one and two. The arrow of the second: two and four. How many colours can we make with them?
+227|One colour! The second is twice the first, and their direction is the same. We paid for two lamps and gained only brightness.
+301|What do we want now? We want to know when a new arrow is truly new. And how many arrows we need, no more and no less.
+302|We say that a set of arrows is linearly dependent if one of them is a linear combination of the rest.
+303|And we write it in a form that prefers no arrow to another: there are weights, not all of them zero, whose combination is the zero arrow.
+304|The two forms mean the same. If the arrow is a combination, we move it to the other side with the weight minus one. And conversely: we move an arrow whose weight is not zero, then divide by its weight.
+305|And if only weights that are all zero lead to zero, the arrows are linearly independent.
+306|Its meaning: none of them can be imitated by the others. Every arrow says something that no other says.
+307|Independence gives us a present: the address is unique. We do not reach one place with two sets of weights.
+308|The proof. Suppose that the place has two addresses, and subtract the two lines. Out comes the zero arrow as a combination whose weights are the differences.
+309|The arrows are independent, so all the differences are zero. The two addresses are one address. Which was to be proved.
+310|How do we test two arrows quickly? We repeat the calculation of the orange, but with letters. The two arrows are p and q, and the target is t.
+311|We multiply the first line by the second number of q, and the second line by the first number of q, then subtract. Beta drops out, and alpha remains, multiplied by a number. We call it delta.
+312|If delta is not zero, we divide by it and know alpha, and then beta. So every target has an answer, and one answer only.
+313|For our two lamps: five times five, minus one times four. Twenty-one. It is the number that we divided by in the calculation of the orange!
+314|Delta has a meaning that we can see with our eyes: it is the area of the parallelogram built by the two arrows.
+315|We draw a rectangle around it, nine by six: fifty-four. We remove the four triangles and the two small rectangles: thirty-three. Twenty-one remains.
+316|If one arrow lies down on the other, the figure closes and no area is left. Delta equal to zero means: two lamps and one colour.
+317|How many independent arrows does the plane have room for? Only two. They fill it, and every third one is a combination of them.
+318|This holds in every dimension. If every list has n numbers, there are never more than n independent arrows.
+319|The proof is a game of elimination. We look for weights that give the zero arrow. Every place in the list is an equation. So we have n equations, and more unknowns.
+320|Each equation expels one unknown, no more: we write it in terms of the rest. After the last equation a free unknown remains.
+321|We give it the value one. So we get weights that are not all zero. The arrows are dependent. Which was to be proved.
+322|And if the arrows are independent and their combinations reach every place, they are called a basis.
+323|A basis always has n arrows. No more: we have just proved it. And no fewer: the proof is on the board.
+324|Now we understand why a screen has three lamps. Not because light has three colours. But because the eye has three cones!
+325|Light has dimensions without end, one for every wavelength. In the eye only three of them are left. So the arrows of any four colours, in our eyes, are dependent.
+326|A question. The eye of a dog has only two kinds of cones. How many lamps do we need to build a screen for dogs?
+327|Two lamps. And if the dog were an engineer, it would say: you have paid for a lamp that nobody needs.
+328|The simplest basis has been with us from the beginning. An arrow whose list is one and zero, and an arrow whose list is zero and one.
+329|So the red is five of the first and one of the second. The numbers of the list are themselves weights! And this is a vector: features that have weights.
+401|What do we want now? We want to make a whole picture one arrow, and then to read it.
+402|This is a handwritten Arabic seven, on a grid of 28 rows and 28 columns. In every cell a number: zero for the paper, one for the ink, and values between them at the edges.
+403|We read the cells row after row, and out comes a list: 784 numbers. It is a single arrow!
+404|Nobody can draw this space or imagine it. We do not need to. We add place by place, just as we added the colours.
+405|And how long is this arrow? Here we keep a promise from Lecture 1: Pythagoras in every dimension.
+406|We start with a room. On its floor there is a right triangle, so the square of the diagonal of the floor is the sum of two squares.
+407|The height is perpendicular to the whole floor, so it is perpendicular to this diagonal. This is a second right triangle, and it adds a third square.
+408|Every new dimension is perpendicular to all before it, so it adds its square. Therefore the square of the length is the sum of the squares of the whole list.
+409|The distance between two pictures is the length of the difference between them. We subtract cell from cell, then square, and add. It means: how much do the two pictures differ in ink?
+410|Our pictures come from the American University in Cairo. Seventy thousand digits, written by seven hundred people. Whoever wrote for the test did not write for the training.
+411|We take the sevens of the training: six thousand of them. We add their arrows and divide by their number. It is a linear combination with equal weights!
+412|This is the average: a seven like a ghost. Where the writers agree the ink is strong, where they differ it fades. A physicist calls it the centre of mass.
+413|We make a ghost for the eight. Then we take a new picture and ask one question: which of the two ghosts is nearer to it?
+414|There are no rounds here and no corrections. We compute the two ghosts once. Then we test with two thousand pictures by writers whose hand it has never seen.
+415|How many mistakes did it make? One!
+416|And this is the picture that tripped it. A seven that leans very much. Look at it, and forgive the computer.
+417|And all ten digits? Ten ghosts, ten distances, and the nearest wins. It was right in eighty-eight of every hundred.
+418|Now the surprise. In all of this a neuron is hiding. We write the square of the distance to each ghost, to see it.
+419|We open the brackets. The square of the length of the picture, plus the square of the length of the ghost, minus twice their agreement. And the agreement is what we know: we multiply place by place, and add.
+420|We subtract the two distances. The square of the length of the picture stands in both, so it drops out. And this makes sense, for it knows nothing about the two ghosts.
+421|Two agreements are left. We join them into one: the agreement of the picture with the difference between the two ghosts.
+422|And this is a neuron! Its weights are the ghost of the seven minus the ghost of the eight. Its bias is half the difference between the squares of the two lengths.
+423|Look at its weights. Blue where the ink of the seven passes, orange where the ink of the eight passes. Every cell is a piece of evidence, and every piece of evidence has a weight.
+424|And the border between the two answers is every place equally far from the two ghosts. It is like a mirror between them, and the arrow of the weights stands perpendicular to it.
+425|So there are two ways to the weights: the way of mistakes and the way of the average. Which is better? We try both on a harder pair: the two and the three.
+426|In two thousand pictures the average was wrong in one hundred and two. The one that learned from its mistakes was wrong in thirty-six.
+427|The reason is clear. The average looks only at the centre. Mistakes live at the border, where the two digits look alike. Whoever learns from them looks there.
+501|What do we want now? We want to know where distance deceives us, and what the great space hides from us.
+502|We take the same seven and move it three cells to the right. You read it as a seven without thinking.
+503|But the list has turned over. Cells that were ink became paper, and cells that were paper became ink.
+504|The result: three quarters of the sevens are now farther from themselves than from a different digit!
+505|Then we moved all the pictures of the test by three cells. The number of right answers fell from eighty-eight in a hundred to thirty-three.
+506|Because the list does not know neighbours. If we shuffled all the cells, in all the pictures in the same order, not one answer would change!
+507|So the calculation made no mistake. The features that we chose are the weak ones. And this is a large debt: a neuron that looks at the neighbours. It is due in Lecture 15.
+508|The second surprise is more beautiful. Throw two arrows at random in a great space. What is the angle between them?
+509|In the plane every angle is possible. But in the space of pictures the answer is almost always one: a right angle! It usually strays from it by no more than two degrees.
+510|The proof is the story of a loaf. We take an arrow of length one. So the sum of the squares of its numbers is one: a single loaf, shared by all the dimensions.
+511|The arrow is random and prefers no dimension to another. So the shares are equal on average: to each dimension, one over n.
+512|We turn the axes until the second arrow lies on the first axis. The shadow of the first arrow on it is the first number of its list. And this shadow is the cosine of the angle.
+513|So the square of the shadow is, on average, one over n. The root of 784 is 28. So the shadow is about one twenty-eighth. It almost disappears!
+514|Physicists know a sister of this idea: energy is shared equally among the degrees of freedom.
+515|We threw fifteen hundred arrows into this space. Between every two of them there is an angle no more than ten degrees away from the right angle.
+516|The independent ones among them are 784, no more. We have proved that. But of nearly perpendicular ones the space has room for many more.
+517|This is part of the secret of language models. Every word in them is an arrow of hundreds or thousands of numbers. So the many meanings find directions that do not crowd one another.
+518|A question. In a great space there are two random arrows, each of length one. We add them. How long is the sum, approximately?
+519|The square root of two. The angle is nearly right, so Pythagoras is enough. And this is a sister of the ant of Lecture 1: steps that do not continue one another, so the distance grows like the root.
+601|This is the whole board. On it are the answers to our three questions.
+602|First: what is a vector? An ordered list of numbers, and it is also an arrow. We multiply it by a number, and add it to another. Remember the lemon.
+603|Its meaning: a thing has features, and every feature has a weight. Whatever has equal lists is, for us, one and the same thing.
+604|Second: how many are enough? Exactly as many as the dimensions, if they are independent. Remember the lamps of the screen.
+605|Its meaning: an independent arrow opens a new direction. A dependent one repeats what others have said.
+606|Third: how do we read the picture? We make it an arrow, and ask for the nearest average. Remember the two ghosts.
+607|Its meaning: the question of the nearest is a neuron. But it sees only the features that we gave it.
+608|And the thread that joins them all: the eye, the screen and the neuron speak one language. We multiply by weights, then we add.
+609|Now the ledger of debts. Today we paid the promise of Pythagoras in every dimension. Still owed: the agreement of two arrows and their angle, in Lecture 3. And the neuron that looks at the neighbours, in Lecture 15.
+611|Answer from memory. Why do we see yellow when the screen has no yellow lamp?
+612|Because the eye sends only three numbers. And the sum of the arrows of red and green is the arrow of yellow itself.
+613|And what does a negative weight mean in colours?
+614|That the lamp moves to the other side of the equality.
+615|And why is the address unique when the arrows are independent?
+616|Because the difference between two addresses is a combination that gives the zero arrow. And only weights that are all zero give it.
+617|Today's papers are three. The first is Maxwell's paper, with the equations of colours as he wrote them.
+618|The second is the paper on the eye of the dog, from 1989. The third is the paper on the Arabic digits from Cairo.
+619|With the lecture comes its file: all the proofs, the programs that you have seen, and the problems with their solutions.
+620|Our next meeting is a video in which we solve the problems of the two lectures together, line by line.
+621|And in Lecture 3, a question that began today. We give the screen three numbers, and the eye answers with three others.
+622|Between the two lists there is a table of nine numbers. This table rotates, stretches and reflects, and its name is the matrix. See you then.

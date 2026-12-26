@@ -1,0 +1,56 @@
+# Lecture 2, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: من يصنع الأصفر على شاشتك؟ المتّجهات | الذكاء الاصطناعي من الصفر، المحاضرة 2
+TITLE (en): Who makes the yellow on your screen? Vectors | AI from Zero, Lecture 2 (in Arabic)
+
+على شاشة الهاتف ليمونة صفراء، وليس في الشاشة مصباح أصفر واحد. من يصنع الأصفر؟ الجواب يفتح باب المتّجهات. وبها يقرأ الحاسوب في آخر المحاضرة أرقامًا كتبها سبعمئة إنسان بأيديهم.
+
+ملفّ المحاضرة، وفيه البراهين كلّها وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/ai/2/
+
+هذه المحاضرة الثانية من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من خليّة واحدة إلى نموذج لغويّ صغير تبنيه بنفسك. نشرح كلّ معادلة نكتبها، ومعناها. نبدأ من المتّجه (vector) والتركيبة الخطّيّة (linear combination)، ونبرهن كم سهمًا يكفي (linear independence, basis, dimension)، ثمّ نجعل الصورة سهمًا من 784 عددًا، ونقرؤها بأقرب متوسّط (nearest mean classifier)، ونجد في داخله عصبونًا (artificial neuron). وفي النهاية نرى لماذا يكون كلّ سهمين في الفضاء الكبير متعامدين تقريبًا.
+
+ما تحتاج إليه: المحاضرة الأولى، والجمع والضرب ومبرهنة فيثاغورس.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+J. C. Maxwell, Trans. R. Soc. Edinburgh 21, 275 (1857)
+H. Grassmann, Ann. Phys. 165, 69 (1853)
+W. D. Wright, Trans. Opt. Soc. 30, 141 (1929)
+J. Guild, Philos. Trans. R. Soc. A 230, 149 (1931)
+A. Stockman, L. T. Sharpe, Vision Res. 40, 1711 (2000)
+J. Neitz, T. Geist, G. H. Jacobs, Vis. Neurosci. 3, 119 (1989)
+S. Abdleazeem, E. El-Sherif, Int. J. Doc. Anal. Recognit. 11, 127 (2008)
+
+المحاكاة كلّها محسوبة: الألوان من منحنيات العين المقيسة، والأرقام من سبعين ألف صورة جُمعت في الجامعة الأمريكيّة بالقاهرة (MADBase).
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Meditation Impromptu 02", "Long Note Two", "Gymnopedie No. 1", "Frost Waltz", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الذكاء_الاصطناعي #تعلم_الآلة #الجبر_الخطي
+
+=== EN ===
+There is a yellow lemon on the screen of your phone, and not one yellow lamp in the screen. Who makes the yellow? The answer opens the door to vectors, and with them a computer reads, at the end of the lecture, digits written by the hands of seven hundred people.
+
+The file of the lecture, with all proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/ai/2/
+
+This is the second lecture of a full course on artificial intelligence in standard Arabic with English captions, from one cell to a small language model that you build yourself. Every equation we write is explained, with its meaning. We start from the vector and the linear combination, prove how many arrows are enough (linear independence, basis, dimension), make a picture an arrow of 784 numbers, read it by the nearest average, and find a neuron inside. At the end we see why any two arrows in a great space are nearly perpendicular.
+
+What you need: Lecture 1, addition, multiplication and the theorem of Pythagoras.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+J. C. Maxwell, Trans. R. Soc. Edinburgh 21, 275 (1857)
+H. Grassmann, Ann. Phys. 165, 69 (1853)
+W. D. Wright, Trans. Opt. Soc. 30, 141 (1929)
+J. Guild, Philos. Trans. R. Soc. A 230, 149 (1931)
+A. Stockman, L. T. Sharpe, Vision Res. 40, 1711 (2000)
+J. Neitz, T. Geist, G. H. Jacobs, Vis. Neurosci. 3, 119 (1989)
+S. Abdleazeem, E. El-Sherif, Int. J. Doc. Anal. Recognit. 11, 127 (2008)
+
+All simulations are computed: the colours from the measured curves of the eye, the digits from seventy thousand pictures collected at the American University in Cairo (MADBase).
+
+Music: Kevin MacLeod (incompetech.com), "Meditation Impromptu 02", "Long Note Two", "Gymnopedie No. 1", "Frost Waltz", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#artificialintelligence #machinelearning #linearalgebra
