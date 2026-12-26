@@ -1,15 +1,7 @@
 // s4.js: lines 401-416, step 4: is the number in the material or in the way of counting? walls moved by one atom, where the pair lives, the half turn of Munich, the end of a row, the dancer without a partner
 import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, back, rrect, clip, lab, rng } from 'board';
-import { page, wr, pop, fade, term, tick, cross, atom, bridge, wall, roof, clock, dance, dancer, clasp, shoulder, peg, glow, debt, plotBox, TM, card, view, ball3, arrow3, curve3, patch3, electron, IN, OUT, HC, NC, AA, BB, WOOD, BRICK } from './kit.js'; import { linT, w } from './s2.js'; import { paid } from './s3b.js'; import { blend } from 'parts';
+import { page, wr, pop, fade, term, tick, cross, rowOf, atom, bridge, wall, roof, clock, dance, dancer, clasp, shoulder, peg, glow, debt, plotBox, TM, card, view, ball3, arrow3, curve3, patch3, electron, IN, OUT, HC, NC, AA, BB, WOOD, BRICK } from './kit.js'; import { linT, w } from './s2.js'; import { paid } from './s3b.js'; import { blend } from 'parts';
 const GA = A`نريد: معنى العدد`, GB = A`نريد: أهو في المادّة أم في طريقة العدّ؟`, GP = A`نريد: ماذا يعدّ العدد؟`, GM = A`نريد: نصف دورة ميونيخ`, GE = A`نريد: ماذا يفعل الطرف؟`;
-// one row of atoms and its walls. s = 1: strong bridge between 2j and 2j + 1, s = -1: between 2j + 1 and 2j + 2; u = 0: walls stand on the second kind of bridge, u = 1: on the first kind
-export const rowOf = (x0, d, n, y, s, o = {}) => {
-  const u = o.u ?? 0, r = o.r ?? 28, wk = o.weak ?? .28, st = o.strong ?? 1.05, W = o.w ?? 40, X = i => x0 + i * d + (i % 2 ? -1 : 1) * s * d * .10, H = o.up ?? 74, L = o.dn ?? 78, pa = o.pa ?? 1, pb = o.pb ?? 0, col = i => i % 2 ? blend(OUT, IN, u) : blend(IN, OUT, u);
-  for (let k = 0; k < 2; k++) { const p = k ? pb : pa; if (p <= 0) continue; const c0 = x0 + (k ? .5 : -.5) * d, m = Math.floor((n - (k ? 1 : 0)) / 2); for (let j = 0; j < m; j++) rrect(c0 + j * 2 * d, y - H, 2 * d, H + L, 0, j % 2 ? '#1d3641' : '#1a303a', { a: .85 * cl(p) }); }
-  for (let i = 0; i < n - 1; i++) { const strong = (i % 2 ? -1 : 1) * s > 0; bridge(X(i), y, X(i + 1), y, strong ? st : wk, o.wood ? blend(WOOD, col(i), 1 - o.wood) : col(i), { w: W }); }
-  for (let k = 0; k < 2; k++) { const p = k ? pb : pa; if (p <= 0) continue; const c0 = x0 + (k ? .5 : -.5) * d, m = Math.floor((n - (k ? 1 : 0)) / 2); for (let j = 0; j <= m; j++) { const x = c0 + j * 2 * d; wall(x, y - H, y - 24, { p }); wall(x, y + 24, y + L, { p }); } if (o.roofs !== 0) for (let j = 0; j < m; j++) roof(c0 + j * 2 * d, c0 + (j + 1) * 2 * d, y - H, o.rh ?? 58, { p }); }
-  for (let i = 0; i < n; i++) { const a = i % 2; if (o.wood) atom(X(i), y, r, 2, { a: o.wood }); alpha(1 - (o.wood || 0), () => { atom(X(i), y, r, a, { a: 1 }); if (u > 0) atom(X(i), y, r, 1 - a, { a: u }); }); } return X;
-};
 // ---- 401: a doubt ----
 const doubt = () => {
   page(3, GA); const t = B.T, p = pop('401', 'w5', .5), a = fade('401', 'w9'), b = fade('401', 'w12'); if (p > 0) num('1', 960, 760, 420 * Math.min(1, p), { al: 'c', c: NC }); wr(A`في المادّة؟`, 380, 860, 104, '401', 'w10', { al: 'c' }); wr(A`في طريقة العدّ؟`, 1530, 860, 104, '401', 'w13', { al: 'c' });

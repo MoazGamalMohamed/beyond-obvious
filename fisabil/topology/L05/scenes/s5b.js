@@ -1,6 +1,6 @@
 // s5b.js: lines 513-524, an insulator that cannot be pulled apart into atoms, its definition, 300 materials thrown with dice, the map from the computer, the catalogue of 2022, the question, look to the side
 import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rng, back, rrect, clip, rgba, lab } from 'board'; import { card } from 'card'; import { zero } from 'arrows';
-import { wr, pop, fade, page, term, tick, cross, under, forbid, shepherd, electron, caes, copper, push, view, plate3, shade, blend, TM, EC, TC, AC, FC, NC } from './kit.js'; import { plotBox } from './plots.js'; import { gem } from './s4.js'; import { ore, mesh, dField, gapOf, sea, flag, ISL } from './s5.js';
+import { wr, pop, fade, page, term, tick, cross, under, forbid, shepherd, electron, caes, copper, push, view, plate3, shade, blend, TM, EC, TC, AC, FC, NC } from './kit.js'; import { plotBox } from 'plots'; import { gem } from './s4.js'; import { ore, mesh, dField, gapOf, sea, flag, ISL } from './s5.js';
 const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), P5 = 4, ION = { c0: '#ffe9d2', c1: '#b9683a' };
 
 // ---- 513: pull an insulator with Q = 1 apart: it turns into a metal before it falls into atoms ----

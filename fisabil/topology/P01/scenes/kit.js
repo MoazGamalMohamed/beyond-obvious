@@ -1,6 +1,6 @@
 // kit.js: a problem session. Head of a page = number and title of the problem, the four steps of the method (the present one lit), the goal. Below: helpers for a solution that is written line by line
 import * as B from 'board'; import { K, M, A, put, line, dot, ring, arc, arrow, num, rrect, lin, cl, ss, lerp, at, on, group, alpha, clip, poly, TAU, PI, wd } from 'board'; import { target, wr, tick, pop, fade, pole } from 'kit';
-export * from 'kit'; export * from 'arrows'; export * from './plots.js';
+export * from 'kit'; export * from 'arrows'; export * from 'plots';
 export const INK = '#22303a', PAPER = '#efe5c8', WOOD = '#8a6a4c';
 export const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n);
 export const TITLE = [A`جلسة المسائل الأولى`, A`عدّوا بالعين`, A`قفزة بثلاثة`, A`درجة أقصر من الكمّ`, A`أكبر تيّار`, A`الهاتف المكسور`, A`غشاء أرقّ من ذرّة`, A`دوّامات داخل السلك`, A`ثلاث عادات`], TAB = [A`ما نعرف`, A`ما نريد`, A`نحلّ`, A`نشكّ`];

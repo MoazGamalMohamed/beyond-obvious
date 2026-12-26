@@ -1,6 +1,6 @@
 // s1.js: lines 101-117, a cat that nobody turns: two halves, their stubbornness, the two stages, the plane of shapes, twelve balls and Newton
 import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rng, n1, back, rrect, clip, rgba } from 'board';
-import { wr, pop, fade, page, term, tick, cross, under, view, cat3, cat12, chair3, dial, still94, card, blend, clock, FR, BK, AR } from './kit.js'; import { plotBox } from './plots.js';
+import { wr, pop, fade, page, term, tick, cross, under, view, cat3, cat12, chair3, dial, still94, card, blend, clock, FR, BK, AR } from './kit.js'; import { plotBox } from 'plots';
 const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), CS = SIM.cat, DEG = 180 / PI;
 export const AT = u => { const i = cl(u, 0, 1) * (CS.t.length - 1), j = Math.min(CS.t.length - 2, Math.floor(i)), f = i - j, g = k => lerp(CS[k][j], CS[k][j + 1], f); return { aF: g('aF'), aB: g('aB'), psi: g('psi'), f: g('f') }; };            // the simulated cat at the share u of its two loops
 const pose = s => ({ aF: PI + s.aF, aB: PI + s.aB, eF: cl((.75 - s.f) / .5), eB: cl((s.f - .25) / .5) });                                                      // feet up at the beginning; legs from the share f

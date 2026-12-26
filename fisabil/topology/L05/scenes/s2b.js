@@ -1,6 +1,6 @@
 // s2b.js: lines 212-222, all states are found, the theorem of Bloch, trees are the road, his memory of the pendulums, resistance, the ring in the computer, two questions
 import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rng, n1, back, rrect, clip, rgba, lab } from 'board';
-import { wr, pop, fade, page, term, tick, cross, under, hang, electron, clock, grain, caes, copper, view, curve3, TM, EC, TC, HC, AC, NC, pendulum, beamP } from './kit.js'; import { plotBox } from './plots.js'; import { card } from 'card'; import { ringOf } from './s2.js';
+import { wr, pop, fade, page, term, tick, cross, under, hang, electron, clock, grain, caes, copper, view, curve3, TM, EC, TC, HC, AC, NC, pendulum, beamP } from './kit.js'; import { plotBox } from 'plots'; import { card } from 'card'; import { ringOf } from './s2.js';
 const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), ION = { c0: '#ffe9d2', c1: '#b9683a' }, D30 = PI / 6;
 
 // ---- 212: as many angles as atoms, as many as the table can have ----

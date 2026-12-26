@@ -1,6 +1,6 @@
 // s4b.js: lines 413-422, forty loops drawn by dice, the clock that hides the road, Zurich 2007 and its echo, a leaking state (2026), the question of the eighth of a ball
 import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rng, n1, back, rrect, clip } from 'board';
-import { wr, pop, fade, page, term, tick, cross, under, view, ball3, arrow3, sph, curve3, patch3, card, photo, ratio, shade, clock, TM, AR, EC, SC, RC } from './kit.js'; import { LOOP, RD, PK } from './s3.js'; import { deg } from './s4.js'; import { plotBox } from './plots.js'; import { donut } from './s0.js';
+import { wr, pop, fade, page, term, tick, cross, under, view, ball3, arrow3, sph, curve3, patch3, card, photo, ratio, shade, clock, TM, AR, EC, SC, RC } from './kit.js'; import { LOOP, RD, PK } from './s3.js'; import { deg } from './s4.js'; import { plotBox } from 'plots'; import { donut } from './s0.js';
 const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), O = [0, 0, 0], mArr = (V, v, o = {}) => arrow3(V, O, v, .98, { foot: 1, c: SC, w: .44, ...o });
 
 // ---- 413-414: forty loops ----

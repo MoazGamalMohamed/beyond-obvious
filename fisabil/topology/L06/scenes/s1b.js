@@ -1,6 +1,6 @@
 // s1b.js: lines 118-132, the same idea on a ball: an arrow that is carried and never turned, the triangle, slices of a melon, Foucault's pendulum, one sheet of Nature
 import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rng, n1, back, rrect, clip, rgba } from 'board';
-import { wr, pop, fade, page, term, tick, cross, under, view, ball3, arrow3, sph, curve3, patch3, cat3, card, photo, ratio, ball, blend, shade, guard, TM, FR, BK, AR, EC, SC } from './kit.js'; import { plotBox } from './plots.js';
+import { wr, pop, fade, page, term, tick, cross, under, view, ball3, arrow3, sph, curve3, patch3, cat3, card, photo, ratio, ball, blend, shade, guard, TM, FR, BK, AR, EC, SC } from './kit.js'; import { plotBox } from 'plots';
 const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), add = (a, b, k = 1) => [a[0] + k * b[0], a[1] + k * b[1], a[2] + k * b[2]], dt = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], uni = a => { const l = Math.hypot(...a); return a.map(v => v / l); }, mul = (a, k) => a.map(v => v * k);
 export const south = (b, f) => [Math.cos(b) * Math.cos(f), Math.cos(b) * Math.sin(f), -Math.sin(b)], east = f => [-Math.sin(f), Math.cos(f), 0];
 // the road pole - equator - a quarter turn - pole: u = 0..3; the arrow makes the angle a with the direction south and is carried without being turned

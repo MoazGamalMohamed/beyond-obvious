@@ -1,6 +1,6 @@
 // s4.js: lines 401-410, copper and diamond, two electrons in one seat, the seats of the ring, the half full ring, the full ring, the proof, the simulation of the filling
 import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rng, back, rrect, clip, rgba, lab } from 'board';
-import { wr, pop, fade, page, term, tick, cross, under, forbid, electron, shepherd, clock, copper, caes, push, shade, blend, EC, TC, AC, FC } from './kit.js'; import { plotBox } from './plots.js'; import { bandBox } from './s2.js'; import { ringK, onK } from './s3.js';
+import { wr, pop, fade, page, term, tick, cross, under, forbid, electron, shepherd, clock, copper, caes, push, shade, blend, EC, TC, AC, FC } from './kit.js'; import { plotBox } from 'plots'; import { bandBox } from './s2.js'; import { ringK, onK } from './s3.js';
 const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n);
 
 // ---- 401-402: copper and diamond in the same circuit ----

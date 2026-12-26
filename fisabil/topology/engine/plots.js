@@ -1,4 +1,4 @@
-// plots.js: framed plots on the board: plotBox(x, y, width, height, [x range], [y range]) gives the two scales and the frame with ticks
+// plots.js: framed plots on the board: plotBox(x, y, width, height, [x range], [y range]) gives the two scales and the frame with ticks (Lectures 5 to 9 and the problem sessions)
 import * as B from 'board'; import { K, M, A, put, line, rrect, num, lin } from 'board';
 const f1 = v => { const s = Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(Math.abs(v))) : Math.abs(v).toFixed(1); return s; };
 export const plotBox = (x0, y0, W, H, [xa, xb], [ya, yb]) => {

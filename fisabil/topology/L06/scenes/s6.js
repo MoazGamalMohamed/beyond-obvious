@@ -1,7 +1,7 @@
 // s6.js: lines 601-621, the whole board: three ideas with their pictures, the ledger, three questions from memory, four papers with the exact part of each, the files, the line that can only be counted
 import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, cl, lerp, line, dot, ring, alpha, TAU, PI, num, group, rrect } from 'board';
 import { wr, pop, fade, page, view, ball3, arrow3, curve3, patch3, cloth3, cat3, TM, dossier, card, AR, SC, RC, FX } from './kit.js';
-import { land3, place } from 'world'; import { AT } from './s1.js'; import { man } from './s3b.js'; import { post, LOOP } from './s3.js'; import { paid } from './s4.js'; import { plotBox } from './plots.js'; import { hole } from './s5.js'; import { count } from './s5b.js';
+import { land3, place } from 'world'; import { AT } from './s1.js'; import { man } from './s3b.js'; import { post, LOOP } from './s3.js'; import { paid } from './s4.js'; import { plotBox } from 'plots'; import { hole } from './s5.js'; import { count } from './s5b.js';
 const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), P6 = 9, O = [0, 0, 0], src = (m, x, y, p, z = 38) => put(m, x, y, z, { al: 'c', c: K.s, p });
 
 // ---- 601-607: the whole board ----

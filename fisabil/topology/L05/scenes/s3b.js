@@ -1,6 +1,6 @@
 // s3b.js: lines 313-325, the speed is the slope of the band, the mirror of Bragg, the caesium atom in the computer, copper, the sheet, the screen of the snake game becomes a torus
 import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rng, n1, back, rrect, clip, rgba, lab } from 'board'; import { rope3 } from 'space';
-import { wr, pop, fade, page, term, tick, cross, under, strike, electron, clock, grain, caes, copper, push, valleys, vy, cloud, view, mixV, cloth3, curve3, shade, blend, TM, EC, TC, HC, AC, NC, FC } from './kit.js'; import { plotBox } from './plots.js'; import { ringK, onK, RK } from './s3.js'; import { tube } from './s0.js';
+import { wr, pop, fade, page, term, tick, cross, under, strike, electron, clock, grain, caes, copper, push, valleys, vy, cloud, view, mixV, cloth3, curve3, shade, blend, TM, EC, TC, HC, AC, NC, FC } from './kit.js'; import { plotBox } from 'plots'; import { ringK, onK, RK } from './s3.js'; import { tube } from './s0.js';
 const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), ION = { c0: '#ffe9d2', c1: '#b9683a' };
 const key = (F, t) => { let i = 0; while (i < F.length - 2 && t > F[i + 1][0]) i++; return lerp(F[i][1], F[i + 1][1], io(lin(F[i][0], F[i + 1][0], t))); };
 

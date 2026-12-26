@@ -1,6 +1,6 @@
 // s1b.js: lines 113-123, why the strip cannot grow (proof with the longest hand), the band, the test with twenty wells, the first pause question
 import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rng, back, rrect, clip, rgba, lab } from 'board';
-import { wr, pop, fade, page, term, tick, cross, under, hang, strike, electron, clock, wells, level, caes, copper, TM, EC, TC, HC, AC } from './kit.js'; import { plotBox } from './plots.js';
+import { wr, pop, fade, page, term, tick, cross, under, hang, strike, electron, clock, wells, level, caes, copper, TM, EC, TC, HC, AC } from './kit.js'; import { plotBox } from 'plots';
 const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), ION = { c0: '#ffe9d2', c1: '#b9683a' };
 
 // ---- 113-115: the equation at one atom, the longest hand, the bound ----

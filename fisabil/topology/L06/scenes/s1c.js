@@ -1,6 +1,6 @@
 // s1c.js: lines 125-132, Foucault's pendulum, one sheet of Nature with the pendulum on its front and the cat on its back, the question, the bridge to the quantum world
 import { land3 } from 'world'; import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rng, n1, back, rrect, clip, rgba } from 'board';
-import { wr, pop, fade, page, term, tick, cross, under, view, ball3, arrow3, sph, curve3, patch3, cat3, card, photo, ratio, ball, blend, shade, guard, TM, FR, BK, AR, EC, SC } from './kit.js'; import { plotBox } from './plots.js';
+import { wr, pop, fade, page, term, tick, cross, under, view, ball3, arrow3, sph, curve3, patch3, cat3, card, photo, ratio, ball, blend, shade, guard, TM, FR, BK, AR, EC, SC } from './kit.js'; import { plotBox } from 'plots';
 import { south, east } from './s1b.js'; import { AT } from './s1.js';
 const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), add = (a, b, k = 1) => [a[0] + k * b[0], a[1] + k * b[1], a[2] + k * b[2]], mul = (a, k) => a.map(v => v * k), DEG = 180 / PI, LAT = 48.85 / DEG, CO = PI / 2 - LAT;
 

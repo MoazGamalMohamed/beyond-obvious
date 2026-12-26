@@ -1,6 +1,6 @@
 // s4b.js: lines 411-420, two bands and the gap, the jump in volts, a diamond as large as the Earth, Bloch's memory, silicon, how a band is seen, the question, half a century
 import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rng, back, rrect, clip, rgba, lab } from 'board'; import { card } from 'card';
-import { wr, pop, fade, page, term, tick, cross, under, forbid, electron, clock, copper, caes, push, blend, ball, TM, EC, TC, AC, FC } from './kit.js'; import { plotBox } from './plots.js'; import { gem } from './s4.js';
+import { wr, pop, fade, page, term, tick, cross, under, forbid, electron, clock, copper, caes, push, blend, ball, TM, EC, TC, AC, FC } from './kit.js'; import { plotBox } from 'plots'; import { gem } from './s4.js';
 const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), ION = { c0: '#ffe9d2', c1: '#b9683a' };
 const pair = (x, y, r, o = {}) => { electron(x - r * .8, y, r, { look: o.look || [0, 0], a: o.a }); electron(x + r * .8, y, r, { look: o.look || [0, 0], a: o.a }); };
 export const box = (x, y, W, h, c, a = 1, fa = .24) => alpha(a, () => { B.g.fillStyle = rgba(c, fa); B.g.fillRect(x, y, W, h); line([[x, y], [x + W, y]], { c, w: 6 }); line([[x, y + h], [x + W, y + h]], { c, w: 6 }); });

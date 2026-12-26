@@ -26,7 +26,7 @@ M = 60; ok = 0; near = 0; tot = 0; pts = []
 for _ in range(1500):
     a, b = rng.uniform(.2, 1.4, 2); t1, t2 = a * rng.uniform(.5, 1.5, M), b * rng.uniform(.5, 1.5, M); L = np.log(t1[:-1]).sum() - np.log(t2[:M - 1]).sum(); e = lowest(t1, t2)
     pts.append((L / M, e))
-P = np.array(pts); inside = P[:, 0] < -.12; outside = P[:, 0] > .12
+P = np.array(pts); out['cloud'] = [[round(float(a), 3), float(f'{e:.2e}')] for a, e in pts]; inside = P[:, 0] < -.12; outside = P[:, 0] > .12
 print(f'   mean of ln(t1/t2) < -0.12: {inside.sum()} chains, largest |E| {P[inside, 1].max():.1e};   > 0.12: {outside.sum()} chains, smallest |E| {P[outside, 1].min():.1e}')
 t1, t2 = .5 * rng.uniform(.5, 1.5, M), rng.uniform(.5, 1.5, M); a = np.cumprod(np.r_[1, -t1[:-1] / t2[:M - 1]]); a /= np.sqrt((a * a).sum())
 M1 = np.diag(t1) + np.diag(t2[:M - 1], 1); U, S, W = np.linalg.svd(M1.T); lv = U[:, -1] if abs(U[0, -1]) > .1 else W[-1]
@@ -40,14 +40,14 @@ def big(tm, N):                                                                 
     return A
 def wn(tm):
     th = np.linspace(0, 2 * np.pi, 4001)[:-1]; h = sum(t * np.exp(1j * m * th) for m, t in tm.items()); return round(np.angle(np.roll(h, -1) / h).sum() / (2 * np.pi)), np.abs(h).min()
-good = bad = roots_ok = 0; hist = {}
+good = bad = roots_ok = 0; hist = {}; out['count'] = []
 for _ in range(400):
     tm = {m: rng.normal() for m in range(-2, 4)}; w, gap = wn(tm)
     root = np.abs(np.roots([tm[m] for m in range(3, -3, -1)]))
     if gap < .3 or np.abs(np.log(root)).min() < .05: continue                    # a root close to the circle needs a longer chain than this one
     N4 = 260; A = big(tm, N4); U4, s, V4 = np.linalg.svd(A); small = s < 1e-5; vec = V4[small]                 # A a = 0: states on first atoms; decide the end by the weight
     U4 = U4[:, small].T; roots_ok += w == (root < 1).sum() - 2; left_a = int(round((vec[:, :N4 // 2]**2).sum())); left_b = int(round((U4[:, :N4 // 2]**2).sum())); n = left_a - left_b
-    good += n == w; bad += n != w; hist[w] = hist.get(w, 0) + 1
+    good += n == w; bad += n != w; out['count'].append([w, n]); hist[w] = hist.get(w, 0) + 1
 print(f'   end states on first atoms minus on second atoms = winding number: {good} chains agree, {bad} do not; roots inside the circle minus 2 = winding number in {roots_ok}; winding numbers met: {dict(sorted(hist.items()))}')
 
 print('5  a wall between the two patterns')

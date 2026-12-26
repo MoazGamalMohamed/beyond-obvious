@@ -1,6 +1,6 @@
 // s2.js: lines 201-212, the hand at every atom, the ring, the equal step angle, the staircase, the energy, the allowed angles
 import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rng, back, rrect, clip, rgba, lab } from 'board';
-import { curl } from 'arrows'; import { wr, pop, fade, page, term, tick, cross, under, electron, clock, level, caes, copper, view, paint, tone, shade, EC, TC, HC, AC, NC } from './kit.js'; import { plotBox } from './plots.js'; import { debt } from 'parts';
+import { curl } from 'arrows'; import { wr, pop, fade, page, term, tick, cross, under, electron, clock, level, caes, copper, view, paint, tone, shade, EC, TC, HC, AC, NC } from './kit.js'; import { plotBox } from 'plots'; import { debt } from 'parts';
 const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), ION = { c0: '#ffe9d2', c1: '#b9683a' }, D30 = PI / 6;
 
 // ---- 201-202: a hand at every atom; bend the row into a ring ----

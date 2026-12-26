@@ -1,5 +1,6 @@
 """job.py JOB.json OUT : starts kernel.py with this job on Kaggle, waits, brings the results to OUT/. Runs on GitHub (secrets KAGGLE_API_TOKEN, KAGGLE_USERNAME, KAGGLE_KEY).
 JOB.json = {"name": "l02", "lectures": ["L02"], "takes": 6, "keep": 3, "n": 16, "ids": {"L02": [..]} (optional), "first": 0, "note": "", "mode": "ref",
+"list": true (starts nothing: shows which kernels of the account hold a graphics card),
 "after": "l02" (optional: waits until the job of that name has ended, and goes on only if its lines are good), "attach": true (optional: starts nothing, only waits for the kernel of this name and brings its results)}"""
 import json, os, re, subprocess, sys, time
 
@@ -12,6 +13,14 @@ log = lambda *a: print(time.strftime('%H:%M:%SZ', time.gmtime()), *a, flush=True
 def run(*c): r = subprocess.run(['kaggle', *c], capture_output=True, text=True); return (r.stdout + r.stderr).strip().replace(user, '***')
 
 
+def who():
+    """the latest kernels of the account and their states: who holds the two places on the graphics cards"""
+    import csv, io
+    L = [r for r in csv.reader(io.StringIO(run('kernels', 'list', '--mine', '--sort-by', 'dateRun', '--page-size', '24', '--csv'))) if r and '/' in r[0]]
+    for r in L: s = (re.search(r'status\s+"?(?:kernelworkerstatus\.)?([a-z_]+)', run('kernels', 'status', r[0].replace('***', user)).lower()) or [0, '?'])[1]; log('%-12s' % s, r[0].split('/')[1], '| last run', *r[3:4])
+
+
+if J.get('list'): who(); sys.exit(0)
 slug = 'topology-voice-' + re.sub('[^a-z0-9]', '', J['name'].lower()); kid = f'{user}/{slug}'; K = '/tmp/kernel'; os.makedirs(K, exist_ok=True)
 open(K + '/kernel.py', 'w').write(open(H + '/kernel.py').read().replace('__JOB__', json.dumps(J)))
 json.dump({'id': kid, 'title': slug.replace('-', ' '), 'code_file': 'kernel.py', 'language': 'python', 'kernel_type': 'script', 'is_private': True, 'enable_gpu': True, 'enable_internet': True, 'machine_shape': 'NvidiaTeslaT4', 'dataset_sources': []}, open(K + '/kernel-metadata.json', 'w'))
