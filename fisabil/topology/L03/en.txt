@@ -16,8 +16,8 @@
 101|What do we want now? We want to know what happens to the vortex when the arrow leaves the plane.
 102|Remember the whorl of hair. For some of us, one hair stands in its middle. It did not vanish: it looked up.
 103|This is what the free arrow does: the closer we come to the centre, the more it raises its head. At the centre it stands.
-104|This is a magnet whose arrow moves in all directions.
-105|We call the arrow m. Its length is always one, and its direction is that of the atom's magnet.
+104|This is a magnet whose arrow moves in all directions. Its name is the Heisenberg magnet.
+105|We call the arrow m. Its length is always one, and its direction is that of the atom's magnetic moment.
 106|We put all the arrows at one place, and their heads draw a ball. This is the ball of directions.
 107|At the north pole the arrow looks up, at the south pole it looks down, and on the equator it stays in the plane.
 108|Where is our vortex on this ball? Its rim is a rope wound once around the equator.
@@ -25,6 +25,7 @@
 110|But now the rope is around a smooth ball. We push it up a little, and it slides off and falls!
 111|Note this: the rope did not break, and the arrow did not pass through zero. And still the number is gone.
 112|We write it: the arrow of the rim raises its head, so its shadow in the plane gets shorter. But its length stays one.
+1121|We write it with two angles: the first measures how far it leans from the pole, and the second says where its shadow points.
 113|In the end all the arrows look up. No winding, no vortex.
 114|This is the second reason that we promised: in this magnet nothing protects the vortex.
 115|Is this the end of topology? Do not hurry. We have asked only the rim.
@@ -38,7 +39,7 @@
 207|The arrow gets neither longer nor shorter. So both moves lie on the skin of the ball, at right angles to the arrow.
 208|The cross product gives the area of the patch between them. We multiply it by the arrow, and the sign appears.
 209|If the face of the cloth looks outwards, the sign is plus. If its back does, the sign is minus.
-210|We add all the patches and divide by the area of the ball: four pi. This is the number of coverings, Q.
+210|We add all the patches and divide by the area of the ball: four pi. This is the number of coverings, Q. In the books its name is the skyrmion number.
 211|To calculate it there is a trick that Archimedes found.
 212|We have seen a grave with an equation carved on it. On the grave of Archimedes stood a sphere and a cylinder.
 213|He proved that a belt on the sphere is equal to its shadow on the cylinder around it.
@@ -60,17 +61,20 @@
 228|The rest is a derivative. The integral of a derivative reads only the rim. And the rim has not moved.
 229|So the change is not small. It is zero!
 230|And how does the computer count? It takes the neighbours three by three, draws their triangle on the ball, and adds the areas.
+2301|The numerator is the volume of the box that the three arrows make. If they lie in one plane, the volume becomes zero, and so does the area.
 231|We start from scattered arrows, then we cool. Watch the number: it jumps, and jumps again, and knows no fractions.
 232|A question: a vortex whose core looks up and whose rim lies in the plane. How many times does it cover the ball?
-233|Half a time! The arrow climbed only half of the way. So the cloth here has a hem.
+233|Half a time! The arrow climbed only half of the way. So the cloth here has a hem. This is a meron.
 234|We have the number. So how much does the magnet pay for one covering?
 301|What do we want now? We want the price of one covering, and then the size that the knot chooses.
 302|We go back to the line we learned by heart: the price is the square of the gradient. Now we write it for the whole arrow.
+3021|At every point: how far does the arrow lean away from its neighbour on the right, and how far from its neighbour above? We square and add. And J is the stiffness of the magnet.
 303|And here is our trick. We turn the second move by a quarter turn, on the skin of the ball. Its length does not change.
 304|Then we add it to the first one, and we square. And a square is never negative.
 305|We open the square. The two ends are the price. And the middle one? It is the area on the ball!
 306|So the price is never less than four pi J for every covering.
 307|This is the proof of Belavin and Polyakov: two lines, no more.
+3071|And when do we pay exactly this lower bound? When the square becomes zero: the first motion is then the second one, after a quarter turn.
 308|Compare: the price of the single vortex had no end. The price of this knot is finite.
 3081|The computer bears witness. Scattered arrows look for the cheapest state. Watch the price: it falls, then stops exactly at the number of coverings.
 3082|Then a knot disappears, and the price goes down one full step. Why does it disappear? That is the question of size.
@@ -79,7 +83,7 @@
 311|The price does not know the size. So who tells the knot how large to be?
 312|Nobody. Watch what happens to it on the lattice of atoms: it shrinks, and shrinks, and then falls between four atoms.
 313|We need something that holds the size. We find it in crystals that do not look like their own mirror image.
-314|In them the arrow likes to turn away from its neighbour a little, always to the same side, like the steps of a spiral staircase.
+314|In them the arrow likes to turn away from its neighbour a little, always to the same side, like the steps of a spiral staircase. This is the Dzyaloshinskii-Moriya interaction.
 315|We will call it the screw. It wants a large knot, to find more room for turning.
 316|And the outer field wants it small, because it dislikes every arrow that is turned over.
 317|The gain of the screw grows with the radius, and the loss in the field grows with its square. Between them there is one size that is cheapest.
@@ -91,21 +95,24 @@
 3212|The knots beat the cone only when heat helps them. But the thin film has no room for the cone. So the pocket became much larger.
 322|A question: we raise the field a little. What happens to the size of the knot? And what happens to its number?
 323|Its size shrinks, and the points lie on the curve of the theory. But its number feels nothing of this.
+3231|We measure the size in steps of the helix, and the field in units of the field that matches its strength. So there is one curve for all materials.
 324|We have the knots now. What remains is the field that we do not see.
 401|What do we want now? We want to know what the electron sees when it crosses the knot.
-402|The electron has an arrow of its own, born with it, never leaving it.
+402|The electron has an arrow of its own, born with it, never leaving it. Its name is spin.
 4021|In this metal its arrow follows the arrows of the atoms that it passes, like the needle of a compass.
 403|So if it walks around a loop and returns, its arrow draws a loop on the ball of directions. Does it come back as it was?
 404|Try this on a ball, with a pen. Go down from the pole to the middle, then walk a quarter turn, then return to the pole. And do not turn the pen.
 405|It has turned by a quarter turn! Who turned it? The area that you walked around.
-406|So does the wave of the electron: its phase turns by half of that area.
+4051|You went round one eighth of the ball. And one eighth of four pi is half of pi: a quarter turn.
+406|So does the wave of the electron: its phase turns by half of that area. This is the Berry phase.
 407|We borrow this line and write it in the ledger of debts. To be paid in Lecture 6.
 408|And we know something else that turns the phase of a wave around a loop: the magnetic flux.
 409|So let us set them equal. Half the area of the ball equals the charge of the electron times the flux, over h bar.
 410|The result: one covering acts like a flux of Planck's constant over the charge of the electron.
-411|This is not a magnetic field. It is the effect of shape on the wave. That is why our instruments do not see it.
+411|This is not a magnetic field. It is the effect of shape on the wave. That is why our instruments do not see it. We call it the emergent field of the arrows.
 412|How large is this field? We divide the flux by the area of the knot. Thirteen tesla! More than four times the magnet of a hospital.
-413|Now we understand the pocket. Where the knots appear, their field appears, and the electrons are deflected.
+413|Now we understand the pocket. Where the knots appear, their field appears, and the electrons are deflected. This is the topological Hall effect.
+4131|The additional resistance is the emergent field itself, times the Hall constant of this metal, times the polarization: how many more electrons are parallel to the arrows than against them.
 414|And why did it come out reversed? Because the core looks against the field. So the number is negative, and the emergent field points against the outer field.
 415|And here is a lesson from the authors of the paper. At first they wrote: two and a half tesla. Then they found an error in the calculation, and corrected it in front of everybody.
 416|After the correction, the measured resistance was five times smaller than expected. So where is the problem?
@@ -114,6 +121,7 @@
 419|Let us test the flux alone. We send a wave onto the knot and solve the Schrödinger equation step by step.
 420|We tell the computer about no field at all. All it knows: an arrow that follows arrows.
 421|And the wave is deflected! We multiply the sideways push by the width of the wave, and find Planck's constant times the number of coverings.
+4211|It means: the wider the wave, the less of it passes over the knot, and the weaker the push.
 422|A question: we wrap the knot in an opposite knot. What is the push now?
 423|Zero. All the arrows turn, but the sum is zero. The electron does not see the decoration. It counts.
 424|The knot pushes the electron. So what does the electron do to the knot?
@@ -121,7 +129,8 @@
 502|Every action has a reaction. The knot pushes the electrons to one side, so the electrons push it to the other side.
 5021|And the arrow itself is like a spinning top: push it forwards, and it leans to the side.
 5022|We add all the arrows, and a force to the side appears. It is four pi Q times the speed.
-503|So the knot does not go straight. It is like a football that spins, bends in the air, and fools the goalkeeper.
+5023|In front of it stands one number of the material: how much angular momentum the arrows of each square metre carry. Its name is the Magnus force.
+503|So the knot does not go straight. It is like a football that spins, bends in the air, and fools the goalkeeper. This is the skyrmion Hall effect.
 504|And the number chooses the side. If we reverse its sign, the knot bends to the other side.
 505|This annoys the engineers. They want to write information with knots, and the knots crash into the edge of the wire.
 506|The solution is a sum. Two opposite layers: the number of the first is minus one, and of the second is one. The sum is zero.
@@ -130,7 +139,7 @@
 509|The knot is a thread in it, running from top to bottom. In every slice of it the number is the same.
 510|So if the thread is cut, the number is minus one below the cut and zero above it. What is at the point of the cut?
 511|Around it the arrows look in all directions at once. And in it the arrow cannot choose any direction.
-512|The zero has returned!
+512|The zero has returned! Its name here: a Bloch point.
 513|This is the law of our first meeting: the number jumps only where the arrow vanishes.
 514|And this is how they were seen to die on the surface of the crystal: a knot joins its neighbour, as a zip closes. And the slider of the zip is the zero.
 515|In the computer we raise the field on a single knot. It shrinks... and shrinks... and the number stays.
@@ -154,9 +163,9 @@
 616|Because its arrow follows the arrows, so its phase turns just as it turns around a real flux.
 617|There are four papers today. Two are from Munich: the six spots, and the field that we do not see.
 618|The third is from Grenoble: two layers, in which the knot goes straight.
-619|The fourth is under discussion. Its authors predicted that the knot bends in the third kind of magnet, although the sum there is zero.
+619|The fourth is under discussion. Its authors predicted that the knot bends in the third kind of magnet, although the sum there is zero. The name of this kind: altermagnets.
 6191|In October 2026 a comment on it appeared: this term is the integral of a derivative, so it reads only the rim. And its value is zero.
-6193|And the comment says: what the simulation saw came from the coarse grid. We made our own grid finer, and the effect faded like the square of the step.
+6193|And the comment says: what the simulation saw came from the coarse computing grid. We made our own grid finer, and the effect faded like the square of the step.
 6192|Is this not our trick of today? With it you can read the discussion yourselves.
 620|With the lecture comes its file: all the proofs, the simulations, and the problems with their solutions.
 621|In our next meeting we ask about the arrow of the electron itself. Why does it live on a ball?
