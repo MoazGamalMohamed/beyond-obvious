@@ -8,6 +8,7 @@
   terms.py web                     the whole list for the website (JSON, to standard output)"""
 import glob, json, os, re, sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FILE = os.path.join(HERE, 'terms.json')
+A, Z = '% glossary: made by engine/terms.py', '% end of the glossary'
 strip = lambda s: re.sub('[\u064b-\u0652\u0670\u0640+]', '', s)
 def norm(s):
     """the bare words: no vowels, one form of alef, yeh and teh marbuta, no article"""
@@ -16,7 +17,7 @@ def norm(s):
 def load(): return json.load(open(FILE, encoding='utf-8'))
 def text(n):
     r = lambda p: open(p, encoding='utf-8').read() if os.path.exists(p) else ''
-    return r(f'{HERE}/{n}/script.txt'), r(f'{HERE}/{n}/notes/notes.tex')
+    return r(f'{HERE}/{n}/script.txt'), re.sub(re.escape(A) + '.*?' + re.escape(Z), '', r(f'{HERE}/{n}/notes/notes.tex'), flags=re.S)      # without the glossary itself
 
 def sources(path):
     import pandas as pd
@@ -43,7 +44,7 @@ def used(n):
     """a term is in a lecture when the lecture gives its English name, or when its Arabic name stands in the script or the notes and the English one in the captions"""
     a, b = text(n); ar = f' {norm(a)} {norm(b)} '; s = named(n); f = f'{HERE}/{n}/en.txt'; e = f" {plain(open(f, encoding='utf-8').read())} {' '.join(s)} "; out = []
     for t in load()['terms']:
-        K = [plain(k) for k in [t['en'], *t.get('keys', [])]]; w = norm(t['ar'])
+        K = [plain(k) for k in [t['en'], *t.get('also', [])]]; w = norm(t['ar'])
         if any(k in s for k in K) or (not t.get('exact') and any(f' {k} ' in e for k in K) and re.search(rf' [وفبكل]?(ا?ل)?{re.escape(w)}(ه|ها|هما|ات|ين|ان)? ', ar)): out.append(t)
     return out
 def table(n): print(glossary(n))
@@ -60,7 +61,6 @@ def glossary(n):
     o.append(r'\end{longtable}\endgroup'); o.append(rf"المعاجم: {full}. قرأناها في مجموعة البيانات \en{{\href{{{D['data']['url']}}}{{arabterm}}}} (\en{{{D['data']['licence']}}}).")
     return '\n'.join(o)
 def put(*L):
-    A, Z = '% glossary: made by engine/terms.py', '% end of the glossary'
     for n in L:
         p = f'{HERE}/{n}/notes/notes.tex'; s = open(p, encoding='utf-8').read(); s = re.sub(re.escape(A) + '.*?' + re.escape(Z) + r'\n+', '', s, flags=re.S)
         i = s.find(r'\section*{المراجع}'); i = i if i > 0 else s.index(r'\begin{thebibliography}'); s = s[:i] + f'{A}\n{glossary(n)}\n{Z}\n\n' + s[i:]
