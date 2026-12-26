@@ -1,0 +1,136 @@
+1|In the autumn of 1792 a man looked at a flower by the light of a candle.
+2|By day he saw it almost the colour of the sky. And now it is the very opposite of blue. He calls it red.
+3|He asked the people around him. They said: the flower is pink, and nothing worth mentioning has changed in it. Only his brother agreed with him!
+4|The man's name is John Dalton. Yes, the same Dalton of the atomic theory. He had understood that his eyes do not see what people see.
+5|He believed that there was a blue liquid in his eyes that swallows the red. So he asked that they be examined after his death.
+6|Dalton died in 1844. On the next day his doctor opened the eye. The liquid was clear!
+7|So what was missing in Dalton's eye? The question waited a hundred and fifty years.
+8|And we have another question from the last lecture. We give the screen three numbers, and the eye answers with three others.
+9|Between the two lists there is a table of nine numbers. We shall see that the whole story of Dalton is one missing row of this table.
+10|This table is the first tool in artificial intelligence. With it the computer asks thousands of neurons at once.
+11|We shall ask three questions. The first: what does the table do to arrows? The second: when can we go back, and when is something lost for ever?
+12|And the third: how do we measure the agreement of two arrows? This is a debt we have carried since Lecture 1.
+13|And at the end we find a great trap that waits for whoever builds a network out of tables alone.
+101|What do we want now? We want to write what happens between the screen and the eye, in as few words as possible.
+102|The screen has three lamps. We call the brightness of the red one r, of the green one g, and of the blue one b.
+103|The long cone hears them all: five for the red, four for the green, one for the blue. These are rounded numbers, as we did before.
+104|The middle one: one, then five, then one. And the short one sees only the blue: zero, zero, eight.
+105|We drop the repeated letters, and nine numbers in a square remain. Every row is a cone, and every column is a lamp. This is the matrix.
+106|And exactly for this it was born. This is the first page of Arthur Cayley's paper of 1858. Three equations, then one table.
+107|And how do we compute? We take the first row, multiply it with the arrow place by place, then add. Out comes the first number. Then the second row, then the third.
+108|Let us try: red one, green one, blue zero. The eye says: nine, six, zero. It is our lemon!
+109|The table has a second reading, and it is the more beautiful one. We switch on the red alone. What comes out? Five, one, zero: the first column!
+110|The green alone gives the second column, and the blue the third. So the columns say where the simple arrows go.
+111|The whole answer is a linear combination: r times the first column, plus g times the second, plus b times the third. The numbers are weights, and the columns are arrows.
+112|Let us forget the colours for a moment. We have a machine: an arrow goes in, an arrow comes out. And we ask only two things of it.
+113|If we double what goes in, what comes out is doubled. And if we add two arrows, the sum of the two answers comes out. This is the linear transformation.
+114|And here is a theorem: every linear transformation is a table. Whatever the machine looks like inside!
+115|The proof takes two lines. We write the arrow in the simplest basis: x one times the first arrow, plus x two times the second.
+116|We put it into the machine. The two conditions take the sum and the numbers outside. So only two answers remain: where did the first arrow go? And where did the second go?
+117|We set them as two columns, and the table is complete. That is what we wanted. It means: whoever knows the fate of the basis arrows knows the fate of every arrow.
+118|Now let us see it with our own eyes. We draw a net of lines and move all of it. The lines stay lines, the distances between them stay equal, and the centre does not move.
+119|A first table: the first arrow goes to its double, and the second stays. This is a stretch.
+120|A second table: the first stands up in the place of the second, and the second lies down to the left. This is a rotation by a right angle.
+121|And a rotation by any angle? The first arrow reaches the cosine and the sine. The second is perpendicular to it, so it is minus the sine and the cosine.
+122|A third table: the first alone turns over to the left. This is a mirror, and its name is reflection.
+123|A fourth table: the ground is fixed and the top slides, like a stack of paper that you push with your hands. Its name is shear.
+124|And a fifth table, the most dangerous one: the second becomes zero. Every arrow falls on the ground, like a shadow at noon. Its name is projection.
+125|A question. A table whose first column is zero and one, and whose second is one and zero. What does it do to arrows?
+126|It exchanges the two arrows. So the two numbers of every arrow change places. It is a mirror too, but a slanted one.
+201|What do we want now? We want to join machine to machine. We rotate first, then we put the mirror.
+202|What comes out of the first goes into the second. The two conditions pass safely through both machines. So together they are one linear transformation, and it has one table.
+203|How do we find it? As we have learned: we follow the first basis arrow. The first machine takes it to its first column. Then the second machine moves this column.
+204|So the columns of the one table are the columns of the first, after they pass through the second. And this is matrix multiplication.
+205|Mind the order. The machine next to the arrow works first. So we read the product from right to left. Exactly like Arabic!
+206|We compute. The rotation makes the first arrow stand, and the mirror does not change what stands. The second lay down to the left, and the mirror sent it back to the right.
+207|Zero and one, then one and zero. It is the slanted mirror of the question!
+208|Now we turn the order round: the mirror first, then the rotation. Another table comes out, with minus one twice. The answer is not the same!
+209|The sock first, and the shoe after it. Try it the other way round, if you like! The order is no decoration.
+210|And this is Cayley's own sentence: we observe that the operation is not a commutative one. After sixty-seven years it stood at the heart of quantum mechanics.
+211|For quick computing there is a rule. To find a number of the answer, we take its row from the left table and its column from the right one. We multiply place by place, then add.
+212|And here is a gift of the rule. We rotate by the angle alpha, then by the angle beta. The whole is one rotation, by the angle alpha plus beta.
+213|We read the first number on both sides. The cosine of the sum: cosine times cosine, minus sine times sine.
+214|This is the law that you learned by heart at school. Today we did not learn it by heart. It fell out of the table by itself!
+215|A question. Which machine, if we run it twice, turns every arrow into its opposite?
+216|The rotation by a right angle. The square of its table is minus one! And the physicist knows this table by another name: the imaginary number.
+301|What do we want now? We want to know when we can go back. The eye gives us its numbers. Do we get the lamps back?
+302|The machine that returns every arrow to its place is called the inverse. We run the machine, then its inverse, and it is as if we had done nothing.
+303|The inverse of a rotation is a rotation the other way. The inverse of a stretch is a squeeze. The inverse of the mirror is the mirror itself! But the shadow, who gets the body back from it?
+304|You know the sign already. We look at a square of area one. After the machine it becomes a parallelogram, and its sides are the two columns.
+305|And its area is the delta of Lecture 2: diagonal minus diagonal. Its name is the determinant.
+306|All the squares of the net change in the same ratio. So does every figure that we draw out of small squares. The determinant says: how many times did the areas grow?
+307|And two machines in a row? The first enlarges the area, then the second enlarges it. So the determinants multiply.
+308|If the determinant is not zero, the inverse exists. We have already computed it in letters: one over delta, times this table.
+309|We try: the eye says fourteen and seven. And the inverse answers: two of the red and one of the green. Our orange, at one stroke!
+310|And if the determinant is zero? The area becomes zero: the whole plane has folded onto one line. So the two columns are dependent.
+311|So there are weights, not all of them zero, whose combination is zero. We call their arrow k. The machine sends k to zero!
+312|So the arrow x and the arrow x plus k come out as one and the same thing. Whoever sees only what came out does not know which of them went in. No inverse, then. That is what we wanted.
+313|And Cayley said it: the notion of the inverse fails altogether when the determinant vanishes. It means: what has been folded flat does not open again.
+314|Now we go back to Dalton. Suppose that his eye has no middle cone. We strike the second row out of our table. Three numbers go in, and two come out.
+315|The columns are three arrows in a plane. So they are dependent, as we proved in the last lecture. Some arrow must get lost. Which one?
+316|Four of the red, and minus five of the green. Five times four, minus four times five. Zero!
+317|These are two colours, and between them is this arrow. Our eye says for the middle cone: thirty-three, and twelve. A great difference. But only the equal numbers reach Dalton.
+318|And on the real screen: this pink and this bluish green are one colour in Dalton's eye. And whoever among you saw no difference worth mentioning may have an eye like his.
+319|Can we see with his eye? Yes, with three machines in a row. From the screen to the eye. Then we fold away the middle cone. Then the inverse of the first, back to the screen.
+320|We multiply the three, and one table comes out. We run it on the picture. This is the flower for us, and this is the flower for Dalton.
+321|And here is a digit written with dots. You see it. We run the table. Where did it go?
+322|And if we run it a second time, the picture stays as it is. What has fallen to the ground does not fall twice. This is the sign of a projection: its square equals itself.
+323|Will glasses give him back what is lost? Glasses change the light before the eye. But after the eye only two numbers arrive. The third number did not get lost on the way. Nobody measured it!
+324|And in 1995 scientists read the DNA in what remains of his two preserved eyes.
+325|They found the gene of the long cone. And they did not find the gene of the middle one. A row missing from the table!
+326|A question. A machine whose determinant is zero. We put ten excellent machines after it. Will they bring back what was lost?
+327|No. The determinants multiply, and zero times anything is zero. Keep this for the networks: what one layer has lost, the layers after it do not bring back.
+401|What do we want now? We want to pay a debt. We said from the beginning: the agreement of two arrows. So what is this agreement?
+402|We multiply the first by the first and the second by the second, then add. One number comes out. Its name is the dot product.
+403|Arithmetic without geometry, so it seems. But it hides an angle. And we shall bring it out.
+404|We draw the two arrows, and between them the third side: their difference. And we compute the square of its length twice, in two ways.
+405|The first way is arithmetic. We open the brackets: the square of the first, plus the square of the second, minus the product twice.
+406|The second way is geometry. We drop a perpendicular from the tip of the second arrow onto the first. The height is its length times the sine, and its shadow is its length times the cosine.
+407|What is left of the base: the length of the first minus the shadow. Pythagoras once more: the square of the height plus the square of the rest.
+408|The square of the sine with the square of the cosine is one. So two squares remain, minus twice the two lengths times the cosine. And this is the law of cosines.
+409|The two ways computed one and the same thing. We set them equal, and the secret comes out: the product equals length times length times the cosine of the angle. The debt is paid!
+410|And it holds in seven hundred and eighty-four dimensions too. For any two arrows lie in one plane. And in that plane we drew the triangle.
+411|It means: the shadow of the second arrow on the first, multiplied by the length of the first. How far does one of them walk along the way of the other?
+412|If it is positive, they agree. If it is zero, they are perpendicular: neither knows anything of the other. And if it is negative, they disagree.
+413|The physicist uses it every day. Work is the product of the force and the displacement. Whoever carries a bag and walks on level ground: the force points up, and its work is zero!
+414|And if we divide the product by the two lengths, the angle alone remains: a number between minus one and one. Its name is cosine similarity.
+415|When do we need it? Take the reader of digits from the last lecture. And give it a seven written in faint ink: every number in it is three tenths of what it was.
+416|You read it as a seven. And it reads a three! For the arrow became short, and came close to the short ghosts.
+417|The right answers fell from eighty-eight to fifty-five. And nothing in the pictures had changed but the ink.
+418|And the angle? We multiply the arrow by a positive number. The number appears above and below, and then it cancels. The arrow became shorter and did not turn.
+419|We ask for the smallest angle instead of the shortest distance. Eighty-seven, at every ink. Not one answer out of ten thousand changed!
+420|With full ink the distance is a little better. So neither of them is always the truer one. Choose the one that ignores what does not matter to you.
+421|And this is the table of similarity between the ten ghosts. Each is exactly like itself. And the closest two: the six and the nine. Write them down, and look.
+422|A question. We rotate two arrows together, by the same angle. What happens to their product?
+423|It stays as it is. The two lengths are the same, and so is the angle between them. So the product does not know where we drew the axes.
+501|What do we want now? We want to bring the two halves of the lecture together: the table and the agreement.
+502|We read the columns and saw the motion. Now we read the rows. What is the first number in the answer? The product of the first row with the arrow. It is a question of agreement!
+503|And the product with the weights is the weighted sum. So every row is a neuron! And the table is a line of neurons, all looking at the same inputs. This is the layer.
+504|Every neuron has its bias, and we put them into one arrow. So the layer is one short line: the table times the arrow, plus the arrow of the biases.
+505|The table does not have to be square. The number of rows: how many questions we ask. And the number of columns: how many numbers go in.
+506|We put the ten ghosts into ten rows, and make the length of each of their arrows one. Seven hundred and eighty-four numbers in a row. We put in a picture, and ten answers come out. And the largest one names the digit. One stroke!
+507|And a hundred pictures? We line them up as a hundred columns, and multiply a table by a table. And the graphics card in the computer does this at enormous speed. That is why it became the plough of artificial intelligence.
+508|And in language models every word asks the other words: how much do we agree? A table of products. Our appointment with it is in Lecture 20.
+509|And now the trap. One layer is not enough for the lamp of the staircase. So let us put a hundred layers of tables, one after the other. A deep network! Isn't it?
+510|But we proved today that two machines in a row are one machine. So the hundred tables are one table. We paid the price of a hundred layers, and bought one!
+511|We tried it: two layers with nearly fifty-one thousand weights are exactly equal to one table with fewer than eight thousand. And the answers are the very same.
+512|And the bias does not save us. It moves the answer and does not bend it. A table and a bias, after a table and a bias: a table and a bias.
+513|So there must be something between the two tables that breaks one of the two conditions. We have seen it without noticing: the decision of the neuron, yes or no. This debt is due in Lecture 11.
+514|A question. An arrow of three numbers goes into a table, and an arrow of five comes out. How many neurons are in it? And how many weights?
+515|Five neurons, each with three weights. Fifteen weights. And however large the output becomes, it will never hold more than what is in the three.
+601|This is the whole board. And on it are the answers to our three questions.
+602|First: what does the table do? It moves the basis arrows to its columns, and moves everything else with them. It rotates, stretches and reflects, and it does not bend a line.
+603|Second: when can we go back? When the determinant is not zero. What has been folded flat does not open. Remember Dalton's eye.
+604|Third: how do we measure agreement? With the dot product: length times length times the cosine. And whoever wants the direction alone divides by the two lengths.
+605|And the thread that joins them all: the table has two faces. The columns move the whole space, and the rows question the arrow. And it is the same arithmetic.
+606|And now the ledger of debts. We paid the agreement of two arrows and their angle. What remains is the thing that breaks the line, for Lecture 11. And the table of words, for Lecture 20.
+607|Answer from memory. What do the columns of a matrix say?
+608|Where the basis arrows go.
+609|And why do no glasses give Dalton his lost colour back?
+610|Because two numbers do not carry three. Two different colours reach him as one thing.
+611|And a hundred tables in a row, how many layers do they equal?
+612|One layer. For a product of tables is a table.
+613|The papers of today are three. Cayley's paper, in which the algebra of matrices was laid down. And the paper on Dalton's eyes. And the paper with the table that showed us the world through his eye.
+614|With the lecture comes its file: all the proofs, the programs, and the problems with their solutions.
+615|And in Lecture 4 we put out the lights. You are on a mountain in fog, and you see only what is under your feet. So where is the bottom?
+616|The answer is a number called the derivative. And all of learning stands on it. See you then.

@@ -1,0 +1,335 @@
+% notes.tex: written notes of Lecture 3 of the course on artificial intelligence (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 3}}\fancyhead[L]{\small\textarabic{المصفوفات}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries المصفوفات}\\[7pt]{\large الذكاء الاصطناعيّ من الصفر (\en{Artificial intelligence from zero})، المحاضرة 3: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+في خريف 1792 نظر جون دالتون إلى زهرة على ضوء شمعة، فرآها حمراء. وكان يراها في النهار بلون السماء تقريبًا، والناس يرونها ورديّة في الحالين. ماذا كان ينقص عينه؟ الجواب سطر واحد من جدول فيه تسعة أعداد. وبهذا الجدول نفسه يسأل الحاسوب آلاف العصبونات مرّة واحدة.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.0cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{3.8cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & ماذا يفعل الجدول بالسهام؟ & الأعمدة تقول أين تذهب سهام الأساس، وكلّ تحويل خطّيّ جدول (المبرهنة \ref{thm:mat}) & ماذا لو وصلنا آلتين؟\\
+2 & آلتان في صفّ؟ & جدول واحد هو حاصل الضرب (المبرهنة \ref{thm:prod})، والترتيب مهمّ & هل نستطيع التراجع؟\\
+3 & متى نتراجع؟ & إذا لم يضع سهم: $\Delta\ne0$ (المبرهنة \ref{thm:lost})، وما ضاع لا يعود (المبرهنة \ref{thm:never}) & كيف نقيس توافق سهمين؟\\
+4 & ما هو التوافق؟ & $\aa\cdot\bb=|\aa|\,|\bb|\cos\theta$ (المبرهنة \ref{thm:dot}) & ما علاقته بالجدول؟\\
+5 & وماذا عن العصبونات؟ & كلّ سطر عصبون، والجدول طبقة. وطبقات من الجداول وحدها طبقة واحدة (المبرهنة \ref{thm:one}) & ما الذي يكسر الخطّ؟ (المحاضرة 11)\\\bottomrule
+\end{tabular}\end{center}
+
+الأحرف: المصفوفات بأحرف كبيرة، مثل $A$ و$W$، و$A_{ij}$ العدد في السطر $i$ والعمود $j$. والأسهم بخطّ غليظ، مثل $\x$، وعددها رقم $j$ هو $x_j$. و$r$ و$g$ و$b$ سطوع المصابيح الأحمر والأخضر والأزرق. و$s_1$ و$s_2$ و$s_3$ أجوبة المخاريط الطويل والمتوسّط والقصير. و$\e_1,\dots,\e_n$ أسهم الأساس الأبسط. و$\Delta$ المحدّد. و$\kk$ السهم الضائع. و$\m_d$ متوسّط صور الرقم $d$. وكلّ حرف آخر نعرّفه في موضعه.
+
+نحتاج إلى المحاضرة الثانية: التركيبة الخطّيّة والاستقلال والأساس، وإلى العصبون من المحاضرة الأولى.
+
+\section{الجدول يحرّك السهام}
+\want{أن نكتب ما بين الشاشة والعين بأقلّ كلام، ثمّ نعرف ماذا يفعل ما كتبناه بكلّ سهم.}
+\subsection{تسعة أعداد}
+كلّ مخروط يسمع المصابيح الثلاثة، ولكلّ مصباح وزن في جوابه. بأعداد مقرّبة سهلة الحساب:
+\begin{equation}\label{eq:eye}
+\begin{aligned}s_1&=5\,r+4\,g+1\,b\\ s_2&=1\,r+5\,g+1\,b\\ s_3&=0\,r+0\,g+8\,b\end{aligned}\qquad\Longleftrightarrow\qquad \begin{pmatrix}s_1\\s_2\\s_3\end{pmatrix}=\begin{pmatrix}5&4&1\\1&5&1\\0&0&8\end{pmatrix}\begin{pmatrix}r\\g\\b\end{pmatrix}.
+\end{equation}
+الحدّ $4g$ يقول كم أثّر المصباح الأخضر في المخروط الطويل. وحذفنا الحروف المكرّرة فبقي الجدول $A$. كلّ سطر مخروط، وكلّ عمود مصباح. ونكتب $\sv=A\x$، حيث $\x=(r,g,b)$. والأعداد المقيسة لمصابيح عند $625$ و$525$ و$460$ نانومتر، من منحنيات \cite{stock}، هي
+\[\begin{pmatrix}0.48&0.70&0.06\\0.09&0.89&0.12\\0&0.02&0.79\end{pmatrix},\]
+ونسبها قريبة من نسب أعدادنا: في كلّ عمود الأكبر هو الأكبر.
+
+\begin{defi}\label{def:mat}المصفوفة (\en{matrix}) جدول من $m$ سطرًا و$n$ عمودًا. وجداؤها مع سهم فيه $n$ عددًا سهم فيه $m$ عددًا:
+\begin{equation}\label{eq:rowcol}
+(A\x)_i=A_{i1}x_1+A_{i2}x_2+\dots+A_{in}x_n .
+\end{equation}\end{defi}
+هذه قراءة الأسطر: السطر $i$ في السهم، مكانًا مكانًا، ثمّ نجمع. ومثالها ليمونة المحاضرة الثانية: $(r,g,b)=(1,1,0)$ يعطي $(9,6,0)$. وللجدول قراءة ثانية. نجمع \eqref{eq:rowcol} لكلّ الأسطر، ونأخذ من كلّ سطر حدّ $x_j$ وحده، فنجد العمود $j$ مضروبًا في $x_j$. إذا سمّينا الأعمدة $\aa_1,\dots,\aa_n$ فـ
+\begin{equation}\label{eq:cols}
+A\x=x_1\aa_1+x_2\aa_2+\dots+x_n\aa_n ,\qquad A\,\e_j=\aa_j .
+\end{equation}
+\physics{الأعداد $x_j$ أوزان والأعمدة سهام، والجواب تركيبة خطّيّة منها. وإذا شغّلنا الأحمر وحده خرج العمود الأوّل. فالأعمدة تقول أين تذهب السهام البسيطة.}
+ولهذا وُضعت المصفوفات. كتب كيلي (\en{Cayley}) في الصفحة الأولى من ورقته سنة 1858 \cite{cayley} ثلاث معادلات مثل \eqref{eq:eye}، ثمّ قال إنّها تُكتب بأبسط من ذلك جدولًا واحدًا. وكان الاسم \en{matrix} من صديقه سيلفستر (\en{Sylvester}) سنة 1850 \cite{sylv}.
+
+\subsection{التحويل الخطّيّ جدول}
+\begin{defi}\label{def:lin}الآلة $f$، التي تأخذ سهمًا وتعطي سهمًا، تحويل خطّيّ (\en{linear transformation}) إذا كان لكلّ سهمين $\x$ و$\y$ وكلّ عدد $c$:
+\begin{equation}\label{eq:lin}
+f(c\,\x)=c\,f(\x),\qquad f(\x+\y)=f(\x)+f(\y) .
+\end{equation}\end{defi}
+الشرط الأوّل: ضاعف الداخل يتضاعف الخارج. والثاني: خارج المجموع مجموع الخارجين. وهو مبدأ التراكب من المحاضرة الثانية.
+\begin{thm}\label{thm:mat}كلّ مصفوفة $A$ تعطي تحويلًا خطّيًّا $f(\x)=A\x$. وكلّ تحويل خطّيّ من سهام فيها $n$ عددًا هو $f(\x)=A\x$ لمصفوفة واحدة، أعمدتها $\aa_j=f(\e_j)$.\end{thm}
+\begin{proof} الأوّل: من \eqref{eq:rowcol}، $\sum_jA_{ij}(cx_j)=c\sum_jA_{ij}x_j$، و$\sum_jA_{ij}(x_j+y_j)=\sum_jA_{ij}x_j+\sum_jA_{ij}y_j$. الثاني: نكتب $\x=x_1\e_1+\dots+x_n\e_n$، ونطبّق الشرطين:
+\[f(\x)=x_1f(\e_1)+\dots+x_nf(\e_n),\]
+وهو \eqref{eq:cols} للمصفوفة التي أعمدتها $f(\e_j)$. ولا مصفوفة غيرها، لأنّ $A\e_j=\aa_j$ يحدّد كلّ عمود.\end{proof}
+\physics{من عرف مصير سهام الأساس عرف مصير كلّ سهم. لذلك تكفي $n$ تجارب لنعرف آلة خطّيّة كلّها، مهما كانت من الداخل. وهكذا نقيس شاشة أو عدسة أو سمّاعة: نشغّل مدخلًا واحدًا كلّ مرّة.}
+
+\subsection{خمسة جداول للمستوي}
+العمود الأوّل مصير $\e_1=(1,0)$، والثاني مصير $\e_2=(0,1)$ (الشكل \ref{fig:maps}):
+\[\underbrace{\begin{pmatrix}2&0\\0&1\end{pmatrix}}_{\text{مطّ}}\quad \underbrace{\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}}_{\text{دوران }R(\theta)}\quad \underbrace{\begin{pmatrix}-1&0\\0&1\end{pmatrix}}_{\text{انعكاس}}\quad \underbrace{\begin{pmatrix}1&1\\0&1\end{pmatrix}}_{\text{قصّ}}\quad \underbrace{\begin{pmatrix}1&0\\0&0\end{pmatrix}}_{\text{إسقاط}}\]
+في الدوران (\en{rotation}) يصل $\e_1$ إلى $(\cos\theta,\sin\theta)$، وهذا تعريف جيب التمام والجيب على دائرة نصف قطرها 1. و$\e_2$ يسبقه بزاوية قائمة، فيصل إلى $(-\sin\theta,\cos\theta)$. والدوران خطّيّ، لأنّه ينقل متوازي الأضلاع كلّه، فيدور المجموع مع السهمين. والانعكاس (\en{reflection}) مرآة، والقصّ (\en{shear}) ينزلق فيه الأعلى والأرض ثابتة، والإسقاط (\en{projection}) ظلّ على الأرض. وجدول السؤال، وعموداه $(0,1)$ و$(1,0)$، يرسل $(x_1,x_2)$ إلى $(x_2,x_1)$: مرآة على الخطّ المائل $x_1=x_2$.
+
+كلّ خطّ مستقيم $\x+t\,\mathbf v$، حيث $t$ أيّ عدد، يصير $A\x+t\,A\mathbf v$، وهو خطّ مستقيم أيضًا (أو نقطة إذا كان $A\mathbf v=\0$). والخطوط المتوازية لها السهم $\mathbf v$ نفسه، فتبقى متوازية. والمركز ثابت: $A\0=\0$. فالجدول يدير ويمطّ ويعكس، ولا يثني خطًّا.
+\fig{.44}{maps.pdf}{شبكة المستوي بعد ثلاثة جداول. السهمان عمودا الجدول $A\e_1$ و$A\e_2$، والمساحة الملوّنة ما صار إليه المربّع الذي مساحته 1، و$\Delta$ المحدّد. (a) دوران بزاوية $30^\circ$ (\en{rotation}). (b) قصّ (\en{shear}): تغيّر الشكل ولم تتغيّر المساحة. (c) إسقاط (\en{projection}): انطبق المستوي على خطّ، وصار $A\e_2=\0$.}{fig:maps}
+\nextstep{آلة واحدة جدول. فماذا لو دخل خارج الأولى في الثانية؟}
+
+\section{آلتان في صفّ}
+\want{أن نجد الجدول الواحد لآلتين متتاليتين.}
+\begin{thm}\label{thm:prod}إذا طبّقنا $B$ ثمّ $A$، فالنتيجة تحويل خطّيّ، جدوله $AB$ وعموده رقم $j$ هو $A\,\bb_j$، حيث $\bb_j$ العمود $j$ من $B$. وأعداده
+\begin{equation}\label{eq:prod}
+(AB)_{ij}=A_{i1}B_{1j}+A_{i2}B_{2j}+\dots+A_{im}B_{mj} ,
+\end{equation}
+حيث $m$ عدد أعمدة $A$، وهو عدد أسطر $B$.\end{thm}
+\begin{proof} $A(B(c\x))=A(c\,B\x)=c\,A(B\x)$، ومثله الجمع، فالآلتان معًا تحويل خطّيّ. ومن المبرهنة \ref{thm:mat} عموده $j$ هو $A(B\e_j)=A\,\bb_j$. وعدده رقم $i$، من \eqref{eq:rowcol}، $\sum_kA_{ik}B_{kj}$.\end{proof}
+وهذا ضرب المصفوفات (\en{matrix multiplication}). الآلة القريبة من السهم تعمل أوّلًا: في $AB\x$ تعمل $B$ ثمّ $A$، فنقرأ من اليمين إلى اليسار. وللحساب السريع: السطر $i$ من الأيسر في العمود $j$ من الأيمن. ولا أقواس لازمة: $(AB)C$ و$A(BC)$ كلاهما «$C$ ثمّ $B$ ثمّ $A$».
+
+\textbf{الترتيب.} لنسمّ المرآة $S$ ودوران الزاوية القائمة $R=R(90^\circ)$:
+\begin{equation}\label{eq:order}
+SR=\begin{pmatrix}-1&0\\0&1\end{pmatrix}\begin{pmatrix}0&-1\\1&0\end{pmatrix}=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad RS=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\begin{pmatrix}-1&0\\0&1\end{pmatrix}=\begin{pmatrix}0&-1\\-1&0\end{pmatrix}.
+\end{equation}
+مرآتان مائلتان مختلفتان. وكتبها كيلي \cite{cayley}، صفحة 21:
+\quo{It is to be observed, that the operation is not a commutative one}
+\physics{الجورب ثمّ الحذاء غير الحذاء ثمّ الجورب. وفي سنة 1925 وجد هايزنبرغ وبورن وجوردان (\en{Heisenberg, Born, Jordan}) أنّ الموضع والزخم في عالم الذرّات مصفوفتان لا تتبادلان \cite{bornj}، ومن هنا مبدأ عدم اليقين.}
+
+\textbf{هديّة من القاعدة.} ندير بـ$\alpha$ ثمّ بـ$\beta$، والمجموع دوران بـ$\alpha+\beta$، أي $R(\beta)R(\alpha)=R(\alpha+\beta)$. والعدد الأوّل والعدد الذي تحته في الجهتين:
+\begin{equation}\label{eq:sum}
+\cos(\alpha+\beta)=\cos\beta\cos\alpha-\sin\beta\sin\alpha,\qquad \sin(\alpha+\beta)=\sin\beta\cos\alpha+\cos\beta\sin\alpha .
+\end{equation}
+
+\textbf{مربّعه ناقص واحد.} $R(90^\circ)R(90^\circ)=R(180^\circ)=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}=-I$، حيث $I$ مصفوفة الوحدة (\en{identity matrix}) التي أعمدتها $\e_1,\dots,\e_n$ ولا تحرّك شيئًا. فالدوران بزاوية قائمة هو العدد التخيّليّ $i$: المصفوفات $xI+yR$ تُجمع وتُضرب كالأعداد المركّبة $x+iy$ تمامًا، لأنّ كلتيهما تتبع قاعدة واحدة هي أنّ المربّع ناقص واحد.
+\nextstep{نتقدّم آلة بعد آلة. فمتى نستطيع أن نعود؟}
+
+\section{ما لا رجعة فيه}
+\want{أن نعرف متى نستعيد الداخل من الخارج، وماذا يضيع إذا لم نستطع.}
+\subsection{المعكوس}
+\begin{defi}\label{def:inv}معكوس (\en{inverse}) المصفوفة المربّعة $A$ مصفوفة $A^{-1}$ تحقّق $A^{-1}A=AA^{-1}=I$.\end{defi}
+معكوس الدوران $R(\theta)$ هو $R(-\theta)$. ومعكوس المطّ ضغط، والمرآة معكوس نفسها، والإسقاط لا معكوس له.
+
+\subsection{المحدّد: كم مرّة كبرت المساحة}
+\begin{thm}\label{thm:area}للمصفوفة $A$ التي عموداها $\p=(p_1,p_2)$ و$\q=(q_1,q_2)$، المحدّد (\en{determinant}) $\Delta(A)=p_1q_2-p_2q_1$ هو مساحة متوازي الأضلاع الذي ضلعاه $\p$ و$\q$، بإشارة موجبة إذا كان الدوران من $\p$ إلى $\q$ بأقلّ من $180^\circ$ عكس عقارب الساعة، وسالبة إذا كان معها.\end{thm}
+\begin{proof} نكتب $\p=|\p|(\cos\alpha,\sin\alpha)$ و$\q=|\q|(\cos\beta,\sin\beta)$. إذن
+\[p_1q_2-p_2q_1=|\p|\,|\q|\,(\cos\alpha\sin\beta-\sin\alpha\cos\beta)=|\p|\,|\q|\sin(\beta-\alpha),\]
+من \eqref{eq:sum} بوضع $-\alpha$ مكان $\alpha$. والقاعدة $|\p|$ والارتفاع $|\q|\,|\sin(\beta-\alpha)|$، فهي المساحة. وإشارة $\sin(\beta-\alpha)$ هي جهة الدوران.\end{proof}
+وهذا يفي بوعد المحاضرة الثانية: البرهان هناك كان لأعداد موجبة. والمربّع الذي مساحته 1 يصير متوازي الأضلاع هذا، وكلّ مربّعات الشبكة مثله، فتُضرب مساحة كلّ منها في $|\Delta|$. وكلّ شكل نملؤه بمربّعات أصغر فأصغر، فتُضرب مساحته في $|\Delta|$ أيضًا.
+\begin{thm}\label{thm:detprod}$\Delta(BA)=\Delta(B)\,\Delta(A)$.\end{thm}
+\begin{proof} الهندسة تقولها: الأولى تضرب المساحة في $\Delta(A)$ ثمّ الثانية في $\Delta(B)$. وبالحساب، ليكن سطرا $B$ هما $(u_1,u_2)$ و$(v_1,v_2)$، فعمودا $BA$ هما $(u_1p_1+u_2p_2,\ v_1p_1+v_2p_2)$ و$(u_1q_1+u_2q_2,\ v_1q_1+v_2q_2)$. ومحدّدها
+\[(u_1p_1+u_2p_2)(v_1q_1+v_2q_2)-(v_1p_1+v_2p_2)(u_1q_1+u_2q_2) .\]
+نفتح الأقواس. الحدّان $u_1v_1p_1q_1$ و$u_2v_2p_2q_2$ يسقطان، ويبقى $(u_1v_2-u_2v_1)(p_1q_2-p_2q_1)$.\end{proof}
+\begin{thm}\label{thm:inv}إذا كان $\Delta\ne0$ فللمصفوفة $2\times2$ معكوس:
+\begin{equation}\label{eq:inv}
+A^{-1}=\frac1\Delta\begin{pmatrix}q_2&-q_1\\-p_2&p_1\end{pmatrix}.
+\end{equation}\end{thm}
+\begin{proof} نضرب: السطر الأوّل في $\p$ يعطي $(q_2p_1-q_1p_2)/\Delta=1$، وفي $\q$ يعطي $(q_2q_1-q_1q_2)/\Delta=0$. والثاني في $\p$ يعطي $0$، وفي $\q$ يعطي $1$. والضرب من الجهة الأخرى مثله.\end{proof}
+وهو حلّ المعادلتين في المحاضرة الثانية بعد أن كتبناه جدولًا. برتقالتنا $(14,7)$، والمخروطان الأوّلان والمصباحان الأوّلان:
+\[\frac1{21}\begin{pmatrix}5&-4\\-1&5\end{pmatrix}\begin{pmatrix}14\\7\end{pmatrix}=\frac1{21}\begin{pmatrix}42\\21\end{pmatrix}=\begin{pmatrix}2\\1\end{pmatrix}.\]
+
+\subsection{السهم الضائع}
+\begin{thm}\label{thm:lost}لمصفوفة مربّعة $A$ فيها $n$ عمودًا، هذه الجمل متكافئة: (أ) أعمدتها مستقلّة. (ب) لا يوجد $\kk\ne\0$ يحقّق $A\kk=\0$. (ج) لها معكوس.\end{thm}
+\begin{proof} (أ) و(ب) شيء واحد: من \eqref{eq:cols}، $A\kk=k_1\aa_1+\dots+k_n\aa_n$، والاستقلال يعني أنّ هذا لا يساوي $\0$ إلّا لأوزان كلّها أصفار. (ج) تعطي (ب): إذا كان $A\kk=\0$ فـ$\kk=A^{-1}A\kk=\0$. (أ) تعطي (ج): $n$ سهمًا مستقلًّا أساس (المبرهنة 9 في المحاضرة الثانية)، فلكلّ $\e_i$ أوزان وحيدة $\mathbf c_i$ تحقّق $A\mathbf c_i=\e_i$. نضع $\mathbf c_i$ أعمدة في $C$، فـ$AC=I$. ولكلّ $\x$: $A(CA\x-\x)=(AC)A\x-A\x=\0$، فمن (ب) $CA\x=\x$، أي $CA=I$.\end{proof}
+وللمصفوفة $2\times2$: المحدّد صفر إذا وفقط إذا كان العمودان مرتبطين (المبرهنة 6 في المحاضرة الثانية). فـ$\Delta\ne0$ يقول ما تقوله الجمل الثلاث. ولـ$n$ أكبر يوجد محدّد أيضًا، وهو الحجم، والمعنى نفسه.
+
+وإذا كانت الأسطر أقلّ من الأعمدة، $m<n$، فالأعمدة $n$ سهمًا في $m$ بُعدًا، وهي مرتبطة دائمًا (المبرهنة 7 في المحاضرة الثانية). فلا بدّ من سهم ضائع.
+\begin{thm}\label{thm:never}إذا كان $A\kk=\0$ و$\kk\ne\0$، فلا توجد أيّ آلة $h$، خطّيّة أو غير خطّيّة، تحقّق $h(A\x)=\x$ لكلّ $\x$.\end{thm}
+\begin{proof} $A(\x+\kk)=A\x+A\kk=A\x$. يدخل إلى $h$ الشيء نفسه من $\x$ ومن $\x+\kk$، فتعطي جوابًا واحدًا، ولا يمكن أن يساوي سهمين مختلفين.\end{proof}
+\physics{ما انطبق لا ينفتح، ومهما كانت الآلة التي بعده ذكيّة. وقالها كيلي \cite{cayley}، صفحة 22:}
+\quo{the notion of the inverse or reciprocal matrix fails altogether when the determinant vanishes}
+
+\subsection{عين دالتون}
+وصف دالتون نظره في محاضرة سنة 1794 \cite{dalton}. نفرض أنّ عينه بلا مخروط متوسّط، فنحذف السطر الثاني:
+\begin{equation}\label{eq:dalton}
+\begin{pmatrix}5&4&1\\0&0&8\end{pmatrix}\begin{pmatrix}4\\-5\\0\end{pmatrix}=\begin{pmatrix}20-20\\0\end{pmatrix}=\0,\qquad \kk=(4,-5,0) .
+\end{equation}
+فاللونان $(1,6,2)$ و$(5,1,2)$، والفرق بينهما $\kk$، يعطيان مخاريطنا $(31,33,16)$ و$(31,12,16)$. ولا يصل إلى دالتون إلّا $(31,16)$ في الحالين. والشكل \ref{fig:lost} يبيّن ذلك بالمنحنيات المقيسة: على طول السهم الضائع لا يتغيّر إلّا جواب المتوسّط.
+\fig{.58}{lost.pdf}{أجوبة المخاريط الثلاثة $s_1$ (\en{long}) و$s_2$ (\en{middle}) و$s_3$ (\en{short}) حين نمشي مسافة $t$ على طول السهم الضائع $\kk$. الخطوط من الجدول المقيس. والدوائر من جمع الطيف كلّه طول موجة بعد طول موجة، بلا جدول. من لا يملك المخروط المتوسّط لا يرى شيئًا يتغيّر.}{fig:lost}
+
+\textbf{العالم بعينه.} نأخذ جدول شاشة حقيقيّة $T$ من \cite{vienot}، يحوّل ضوء المصابيح إلى أجوبة المخاريط. ثمّ $D$ تضع مكان جواب المتوسّط تركيبة من الآخرين، $0.494\,s_1+1.248\,s_3$، اختارها المؤلّفون بحيث يبقى الأبيض والأزرق كما هما. ثمّ نعود إلى الشاشة:
+\begin{equation}\label{eq:M}
+M=T^{-1}D\,T=\begin{pmatrix}0.29&0.71&0\\0.29&0.71&0\\-0.02&0.02&1\end{pmatrix}.
+\end{equation}
+السطران الأوّلان متساويان: يصير الأحمر والأخضر على الشاشة عددًا واحدًا، ولا يبقى إلّا الأصفر والأزرق ودرجاتهما. وهو إسقاط: $D^2=D$ لأنّ $D$ لا تغيّر $s_1$ و$s_3$، فإعادتها تعطي الشيء نفسه، ومنه
+\[M^2=T^{-1}D\,T\,T^{-1}D\,T=T^{-1}D^2\,T=M .\]
+ما سقط على الأرض لا يسقط مرّتين. وفي الضوء الحقيقيّ يعمل $M$ على شدّة الضوء، لا على أعداد الملفّ، فالبرنامج يفكّ منحنى الشاشة أوّلًا ثمّ يعيده.
+\physics{لا نعرف كيف شعر دالتون باللون. نعرف فقط أيّ الألوان كانت عنده واحدًا، وهذا ما يقوله الجدول. والنظّارة الملوّنة تغيّر الضوء قبل العين، فقد تفرّق بين لونين كانا واحدًا، وقد تجعل لونين مختلفين واحدًا. لكنّها لا تزيد عدد الأعداد: بعد العين عددان، والثالث لم يقسه أحد.}
+وفي سنة 1995 قرأ هنت (\en{Hunt}) وزملاؤه الحمض النوويّ في بقايا عينيه المحفوظتين \cite{hunt}، فوجدوا جين المخروط الطويل ولم يجدوا جين المتوسّط.
+\nextstep{قرأنا الأعمدة. وقبل أن نقرأ الأسطر علينا دين: ما هو توافق السهمين؟}
+
+\section{توافق السهمين}
+\want{أن نعطي التوافق $\w\cdot\x$ معنى هندسيًّا.}
+\begin{defi}\label{def:dot}الجداء الداخليّ (\en{dot product}) لسهمين في كلّ منهما $n$ عددًا: $\aa\cdot\bb=a_1b_1+a_2b_2+\dots+a_nb_n$.\end{defi}
+من التعريف: $\aa\cdot\bb=\bb\cdot\aa$، و$\aa\cdot(\bb+\cc)=\aa\cdot\bb+\aa\cdot\cc$، و$(c\,\aa)\cdot\bb=c\,(\aa\cdot\bb)$، و$\aa\cdot\aa=|\aa|^2$ من فيثاغورس.
+\begin{thm}\label{thm:dot}إذا كانت $\theta$ الزاوية بين سهمين غير صفريّين، فـ
+\begin{equation}\label{eq:dot}
+\aa\cdot\bb=|\aa|\,|\bb|\cos\theta .
+\end{equation}\end{thm}
+\begin{proof} نحسب مربّع الضلع الثالث $\aa-\bb$ بطريقين. بالحساب:
+\begin{equation}\label{eq:way1}
+|\aa-\bb|^2=(\aa-\bb)\cdot(\aa-\bb)=|\aa|^2+|\bb|^2-2\,\aa\cdot\bb .
+\end{equation}
+وبالهندسة: السهمان في مستوٍ واحد، وفيه المثلّث. ننزل عمودًا من رأس $\bb$ على خطّ $\aa$. ارتفاعه $|\bb|\sin\theta$، وموضع قدمه $|\bb|\cos\theta$ على اتّجاه $\aa$، سالبًا إذا كانت الزاوية منفرجة. والمسافة من القدم إلى رأس $\aa$ هي $|\aa|-|\bb|\cos\theta$. ومن فيثاغورس
+\begin{equation}\label{eq:cosines}
+|\aa-\bb|^2=|\bb|^2\sin^2\theta+(|\aa|-|\bb|\cos\theta)^2=|\aa|^2+|\bb|^2-2\,|\aa|\,|\bb|\cos\theta ,
+\end{equation}
+لأنّ $\sin^2\theta+\cos^2\theta=1$. وهذا قانون جيب التمام (\en{law of cosines}). والطريقان حسبا شيئًا واحدًا، فـ\eqref{eq:way1} و\eqref{eq:cosines} تعطيان \eqref{eq:dot}.\end{proof}
+فوق ثلاثة أبعاد يبقى البرهان كما هو، لأنّ الطول معرّف بفيثاغورس، والمستوي الذي فيه السهمان مستوٍ كأيّ مستوٍ. ومن \eqref{eq:dot} و$|\cos\theta|\le1$ تخرج متباينة كوشي وشفارتز (\en{Cauchy--Schwarz}): $|\aa\cdot\bb|\le|\aa|\,|\bb|$.
+\physics{$|\bb|\cos\theta$ ظلّ $\bb$ على $\aa$، فالجداء ظلّ في طول: كم يمشي أحدهما في طريق الآخر. موجب: يتّفقان. صفر: متعامدان، ولا يعرف أحدهما الآخر. سالب: يتخالفان. والشغل في الفيزياء جداء القوّة والإزاحة، فمن يحمل حقيبة ويمشي على أرض مستوية بسرعة ثابتة لا تعمل قوّة حمله شغلًا على الحقيبة: القوّة إلى الأعلى والإزاحة أفقيّة.}
+
+\subsection{الزاوية وحدها}
+\begin{defi}\label{def:cos}تشابه جيب التمام (\en{cosine similarity}) لسهمين غير صفريّين هو
+\begin{equation}\label{eq:sim}
+\cos\theta=\frac{\aa\cdot\bb}{|\aa|\,|\bb|},\qquad -1\le\cos\theta\le1 .
+\end{equation}\end{defi}
+\begin{thm}\label{thm:ink}لكلّ $c>0$ تشابه $c\,\aa$ و$\bb$ هو تشابه $\aa$ و$\bb$.\end{thm}
+\begin{proof} $\dfrac{(c\,\aa)\cdot\bb}{|c\,\aa|\,|\bb|}=\dfrac{c\ \aa\cdot\bb}{c\,|\aa|\,|\bb|}$.\end{proof}
+قارئ المحاضرة الثانية يختار أقرب متوسّط. أعطيناه صور الاختبار بحبر خفيف: كلّ عدد في الصورة مضروب في $c$. عند $c=0.3$ هبطت الأجوبة الصحيحة من $88\%$ إلى $55\%$، ومعظم أخطائه الأشباح القصيرة. وسبعة قرأها صحيحة بالحبر الكامل صار بعدها $4.33$ عن شبح السبعة و$4.04$ عن شبح الثلاثة. ثمّ سألناه عن أصغر زاوية بدل أقصر مسافة، فأصاب في $87\%$، ولم يتغيّر جواب واحد في أيّ حبر (الشكل \ref{fig:ink})، كما تقول المبرهنة \ref{thm:ink}.
+\physics{السهم قصر ولم يدر. وبالحبر الكامل المسافة أفضل قليلًا، لأنّ كمّيّة الحبر دليل أيضًا: الصفر العربيّ نقطة قليلة الاتّساع. فلا يوجد مقياس أصدق دائمًا. نختار المقياس الذي يتجاهل ما لا يهمّنا.}
+\fig{.58}{ink.pdf}{نسبة الأجوبة الصحيحة (\en{right answers}) على الأرقام العشرة، حين نضرب كلّ عدد في صور الاختبار في الحبر $c$ (\en{ink}). الدوائر: أقرب متوسّط بالمسافة (\en{shortest distance}). المربّعات: أصغر زاوية (\en{smallest angle}). الخطّ المتقطّع: التخمين (\en{guessing}).}{fig:ink}
+\fig{.52}{table.pdf}{تشابه جيب التمام بين كلّ اثنين من الأشباح العشرة $\m_i$ و$\m_j$. القطر 1، لأنّ كلّ سهم يشبه نفسه تمامًا. وأقرب اثنين مختلفين هما الستّة والتسعة، $\cos\theta=0.82$ (المربّعان المحاطان).}{fig:table}
+
+\textbf{الدوران لا يغيّر الجداء.} الدوران ينقل المثلّث كلّه، فلا تتغيّر أطواله. ومن \eqref{eq:way1} الجداء يُحسب من الأطوال الثلاثة وحدها:
+\begin{equation}\label{eq:pol}
+\aa\cdot\bb=\tfrac12\big(|\aa|^2+|\bb|^2-|\aa-\bb|^2\big) .
+\end{equation}
+فلا يعرف الجداء أين رسمنا المحاور.
+
+والجدول الذي يجمع كلّ التشابهات بين الأشباح العشرة في الشكل \ref{fig:table}. الستّة والتسعة العربيّتان أقرب اثنين، وقرّبوهما في الكتابة تروا السبب.
+\nextstep{التوافق ضرب مكانًا مكانًا ثمّ جمع. وهذا ما يفعله السطر في الجدول.}
+
+\section{عصبونات في جدول}
+\want{أن نجمع نصفي المحاضرة: الجدول والتوافق.}
+\subsection{الطبقة}
+من \eqref{eq:rowcol} العدد $i$ في $W\x$ هو جداء السطر $i$ من $W$ مع $\x$. وهو المجموع المرجَّح لعصبون أوزانه هذا السطر. فلعصبونات عددها $m$، تنظر كلّها إلى المدخلات نفسها:
+\begin{equation}\label{eq:layer}
+\sv=W\x+\bb,\qquad s_i=\w_i\cdot\x+b_i ,
+\end{equation}
+حيث $\w_i$ السطر $i$، و$\bb$ سهم الانحيازات. وهذه هي الطبقة (\en{layer}). عدد الأسطر كم سؤالًا نسأل، وعدد الأعمدة كم عددًا يدخل، وعدد الأوزان $m\times n$.
+\physics{للجدول وجهان وحساب واحد: الأعمدة تحرّك الفضاء، والأسطر تسأل السهم.}
+نضع الأشباح العشرة في عشرة أسطر، طول كلّ منها 1، أي $\w_d=\m_d/|\m_d|$. فـ$W$ من $10\times784$. ندخل صورة، فتخرج عشرة أعداد، وأكبرها لأصغر زاوية، لأنّ $\w_d\cdot\x=|\x|\cos\theta_d$ و$|\x|$ واحد في كلّها. ضربة واحدة تقرأ الرقم. وإذا لم نوحّد الأطوال فاز غالبًا الشبح الأطول، لا الأشبه. ومئة صورة نصفّها مئة عمود، فتخرج أجوبتها كلّها في جداء واحد. وبطاقة الرسوم صُنعت لمثل هذا: عمليّات ضرب وجمع كثيرة، لا تنتظر إحداها الأخرى.
+
+وفي النماذج اللغويّة تسأل كلّ كلمة كلّ كلمة: كم نتوافق؟ والأجوبة جدول من الجداءات. وموعدنا معه في المحاضرة 20.
+
+\subsection{الفخّ}
+طبقة واحدة لا تكفي لمصباح الدرج، كما برهنّا في المحاضرة الأولى. فهل تكفي مئة؟
+\begin{thm}\label{thm:one}طبقتان خطّيّتان متتاليتان طبقة خطّيّة واحدة:
+\begin{equation}\label{eq:one}
+W_2(W_1\x+\bb_1)+\bb_2=(W_2W_1)\,\x+(W_2\bb_1+\bb_2) .
+\end{equation}
+وبالاستقراء، كلّ عدد منها طبقة واحدة.\end{thm}
+\begin{proof} $W_2$ تحويل خطّيّ، فـ$W_2(W_1\x+\bb_1)=W_2(W_1\x)+W_2\bb_1$، و$W_2(W_1\x)=(W_2W_1)\x$ من المبرهنة \ref{thm:prod}.\end{proof}
+جرّبناها بأعداد عشوائيّة: جدولان $10\times64$ و$64\times784$، فيهما $50\,816$ وزنًا، يساويهما جدول واحد $10\times784$ فيه $7840$. والأجوبة واحدة حتّى دقّة الحاسوب.
+\physics{دفعنا ثمن طبقات كثيرة واشترينا واحدة. فلا بدّ بين الجدولين من شيء يكسر أحد الشرطين \eqref{eq:lin}. وقد رأيناه: قرار العصبون، نعم أو لا. وهو دين موعده المحاضرة 11. واحفظوا أيضًا المبرهنة \ref{thm:never}: ما أضاعته طبقة لا تعيده الطبقات بعدها.}
+
+\section{البرامج، وما ينبغي أن يظهر}
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{8.2cm}>{\raggedleft\arraybackslash}p{3.7cm}>{\raggedleft\arraybackslash}p{2.8cm}@{}}\toprule
+الاختبار & المحاكاة & الصيغة\\\midrule
+الجدول وجمع الطيف كلّه، أكبر فرق & $10^{-16}$ & 0 من \eqref{eq:cols}\\
+أجوبة العين للّونين في \eqref{eq:dalton} & $(31,33,16)$، $(31,12,16)$ & \\
+$M^2$ و$M$، أكبر فرق & $3\times10^{-16}$ & 0\\
+$R(\beta)R(\alpha)$ و$R(\alpha+\beta)$، ألف زوج & $2\times10^{-16}$ & 0 من \eqref{eq:sum}\\
+قانون جيب التمام، خمسة آلاف مثلّث عشوائيّ & $10^{-14}$ & 0 من \eqref{eq:cosines}\\
+أقرب متوسّط، الحبر $1$ ثمّ $0.3$ & $88\%$، $55\%$ & \\
+أصغر زاوية، من الحبر $1$ إلى $0.1$ & $87\%$ & \\
+أجوبة غيّرها الحبر في سؤال الزاوية & 0 & 0 من المبرهنة \ref{thm:ink}\\
+عشرة عصبونات واحدًا واحدًا، وبجدول واحد & $2\times10^{-14}$ & 0 من \eqref{eq:layer}\\
+جدولان متتاليان وجدول واحد & $2\times10^{-13}$ & 0 من \eqref{eq:one}\\\bottomrule
+\end{tabular}\end{center}
+\en{\texttt{dalton.py}} يحسب جدول العين من المنحنيات المقيسة، ويختبره بجمع الطيف، ثمّ يبني $M$. و\en{\texttt{agree.py}} يقرأ الأرقام بالمسافة وبالزاوية، ويختبر الطبقات. والأمر \en{\texttt{python run\_all.py}} يعيد كلّ شيء من البداية.
+
+\section{ماذا نحمل معنا}
+الجدول آلة تحرّك السهام. أعمدته تقول أين تذهب سهام الأساس، والباقي يتبعها، ولا ينثني خطّ. وآلتان في صفّ آلة واحدة، والترتيب مهمّ.
+
+نستطيع التراجع إذا لم يضع سهم. وإذا ضاع سهم فلا آلة تعيده، لأنّ شيئين مختلفين صارا شيئًا واحدًا. هذه عين دالتون، وستكون تحذيرنا في كلّ شبكة نبنيها.
+
+والتوافق طول في طول في جيب تمام الزاوية. والأسطر عصبونات تسأل عن التوافق، والجدول طبقة منها.
+
+\textbf{الديون.} سدّدنا توافق السهمين وزاويتهما. وبقي ما يكسر الخطّ (المحاضرة 11)، وجدول الكلمات (المحاضرة 20)، والعصبون الذي ينظر إلى الجيران (المحاضرة 15).
+
+\section{المسائل}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{آلة من تجربتين.} آلة خطّيّة ترسل $(1,0)$ إلى $(2,1)$ و$(0,1)$ إلى $(-1,3)$. (أ) اكتب جدولها. (ب) أين يذهب $(3,2)$؟ (ج) كم تكبر المساحات؟ (د) من أين جاء $(0,7)$؟
+\item \textbf{الترتيب.} القصّ $K=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ والمطّ $L=\begin{pmatrix}2&0\\0&1\end{pmatrix}$. احسب $KL$ و$LK$، وأين يذهب $(1,1)$ في كلّ منهما. لماذا يتساوى محدّداهما؟
+\item \textbf{مرآتان.} (أ) أوجد جدول المرآة على خطّ يمرّ بالمركز ويميل بزاوية $\varphi$. (ب) بيّن أنّ مرآتين متتاليتين دوران، وأوجد زاويته. (ج) لماذا ترى في زاوية بين مرآتين متعامدتين وجهك كما يراه الناس؟
+\item \textbf{الظلّ على خطّ.} $\uu$ سهم طوله 1. (أ) بيّن أنّ ظلّ $\x$ على خطّ $\uu$ هو $(\uu\cdot\x)\,\uu$، واكتب جدوله $P$ في المستوي. (ب) بيّن أنّ $P^2=P$ وأنّ محدّده صفر. ما السهم الضائع؟
+\item \textbf{ألوان دالتون.} بأعداد \eqref{eq:eye}: (أ) أوجد كلّ الألوان التي يراها دالتون كما يرى $(3,2,1)$، على شاشة لا تعطي سطوعًا سالبًا. (ب) ما أصغر جواب للمخروط المتوسّط عندنا في هذه المجموعة، وما أكبره؟
+\item \textbf{مسافة أم زاوية؟} (أ) بيّن أنّ $|\aa-\bb|^2=2-2\cos\theta$ لسهمين طول كلّ منهما 1. (ب) استنتج أنّ أقرب متوسّط وأصغر زاوية جواب واحد إذا كانت أطوال المتوسّطات كلّها متساوية. (ج) أعط مثالًا من متوسّطين في المستوي يختلف فيه الجوابان.
+\item \textbf{أرانب فيبوناتشي.} $F_1=F_2=1$ و$F_{n+1}=F_n+F_{n-1}$، و$F_0=0$. (أ) بيّن أنّ $Q=\begin{pmatrix}1&1\\1&0\end{pmatrix}$ تحقّق $Q^n=\begin{pmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{pmatrix}$. (ب) استنتج بلا حساب أنّ $F_{n+1}F_{n-1}-F_n^2=(-1)^n$. (ج) كم ضربًا للمصفوفات يكفي لحساب $Q^{1024}$؟
+\item \textbf{بالبرنامج.} (أ) اكتب الطبقة مرّتين، عددًا عددًا وبجداء واحد، وقارن. (ب) اقرأ الأرقام العشرة بأصغر زاوية. (ج) اختبر الحبر الخفيف. (د) اختبر الفخّ بجدولين عشوائيّين.
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}[leftmargin=*]
+\item (أ) العمودان مصير سهمي الأساس: $A=\begin{pmatrix}2&-1\\1&3\end{pmatrix}$. (ب) $3(2,1)+2(-1,3)=(4,9)$. وبالأسطر: $2\cdot3-1\cdot2=4$ و$1\cdot3+3\cdot2=9$. (ج) $\Delta=2\cdot3-1\cdot(-1)=7$. (د) من \eqref{eq:inv}، حيث $\p=(2,1)$ و$\q=(-1,3)$: $A^{-1}=\frac17\begin{pmatrix}3&1\\-1&2\end{pmatrix}$، و$A^{-1}(0,7)=\frac17(7,14)=(1,2)$. ونتأكّد: $(2,1)+2(-1,3)=(0,7)$.
+\item $KL=\begin{pmatrix}2&1\\0&1\end{pmatrix}$ و$LK=\begin{pmatrix}2&2\\0&1\end{pmatrix}$. في $KL$ يعمل المطّ أوّلًا: $(1,1)\to(2,1)\to(3,1)$. وفي $LK$ يعمل القصّ أوّلًا: $(1,1)\to(2,1)\to(4,1)$. والمحدّد في الحالين حاصل ضرب المحدّدين $1\cdot2=2$ (المبرهنة \ref{thm:detprod})، وضرب الأعداد لا يعرف الترتيب. فالمساحة واحدة والشكل مختلف.
+\item (أ) ندير الخطّ إلى المحور الأفقيّ، ثمّ نعكس على المحور، ثمّ نعود. جدول الانعكاس على المحور الأفقيّ $S_0=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$:
+\[S_\varphi=R(\varphi)\,S_0\,R(-\varphi)=\begin{pmatrix}\cos2\varphi&\sin2\varphi\\\sin2\varphi&-\cos2\varphi\end{pmatrix}.\]
+الحساب: $R(\varphi)S_0=\begin{pmatrix}\cos\varphi&\sin\varphi\\\sin\varphi&-\cos\varphi\end{pmatrix}$، ثمّ نضربها في $R(-\varphi)=\begin{pmatrix}\cos\varphi&\sin\varphi\\-\sin\varphi&\cos\varphi\end{pmatrix}$ ونستعمل \eqref{eq:sum}: العدد الأوّل $\cos^2\varphi-\sin^2\varphi=\cos2\varphi$، والذي بجانبه $2\sin\varphi\cos\varphi=\sin2\varphi$. ونتأكّد: $\varphi=45^\circ$ تعطي مرآة السؤال، و$\varphi=90^\circ$ تعطي $S$. (ب) المرآة $\varphi_1$ ثمّ $\varphi_2$:
+\[S_{\varphi_2}S_{\varphi_1}=\begin{pmatrix}\cos2(\varphi_2-\varphi_1)&-\sin2(\varphi_2-\varphi_1)\\\sin2(\varphi_2-\varphi_1)&\cos2(\varphi_2-\varphi_1)\end{pmatrix}=R\big(2(\varphi_2-\varphi_1)\big).\]
+دوران بضعف الزاوية بين المرآتين. ومحدّد كلّ مرآة $-1$، وحاصل ضربهما $+1$ كالدوران. (ج) الزاوية بين المرآتين $90^\circ$، فالمجموع دوران بـ$180^\circ$ حول الحافّة: صورة مدارة لا مقلوبة، فترى يدك اليمنى حيث يراها من يقف أمامك.
+\item (أ) الظلّ على اتّجاه $\uu$ طوله $|\x|\cos\theta=\uu\cdot\x$ من \eqref{eq:dot}، لأنّ $|\uu|=1$، واتّجاهه $\uu$. عددا $(\uu\cdot\x)\,\uu$ هما $u_1(u_1x_1+u_2x_2)$ و$u_2(u_1x_1+u_2x_2)$، فـ$P=\begin{pmatrix}u_1^2&u_1u_2\\u_1u_2&u_2^2\end{pmatrix}$. (ب) $P(P\x)=(\uu\cdot\x)\,P\uu=(\uu\cdot\x)(\uu\cdot\uu)\,\uu=P\x$. والمحدّد $u_1^2u_2^2-u_1^2u_2^2=0$. والسهم الضائع كلّ سهم عموديّ على $\uu$، مثل $(-u_2,u_1)$، لأنّ جداءه مع $\uu$ صفر.
+\item (أ) الألوان $(3,2,1)+t\,\kk=(3+4t,\ 2-5t,\ 1)$. والسهام الضائعة كلّها من مضاعفات $\kk$: من السطر الثالث $b=0$، ومن الأوّل $5r+4g=0$. والسطوع غير سالب: $3+4t\ge0$ و$2-5t\ge0$، أي $-0.75\le t\le0.4$. فهي قطعة من خطّ طرفاها $(0,\ 5.75,\ 1)$ و$(4.6,\ 0,\ 1)$. (ب) $s_2=(3+4t)+5(2-5t)+1=14-21t$. أكبره عند $t=-0.75$ وهو $29.75$، وأصغره عند $t=0.4$ وهو $5.6$. من أخضر مزرقّ إلى أحمر، وكلّها عند دالتون لون واحد: $s_1=24$ و$s_3=8$.
+\item (أ) من \eqref{eq:way1} حيث $|\aa|=|\bb|=1$ و$\aa\cdot\bb=\cos\theta$. (ب) ليكن $|\m_d|=\ell$ لكلّ $d$: $|\x-\m_d|^2=|\x|^2+\ell^2-2\,\ell\,|\x|\cos\theta_d$. الحدّان الأوّلان والعامل $2\ell|\x|$ لا يتعلّقان بـ$d$، فالأقصر مسافة هو الأكبر $\cos\theta_d$. (ج) $\m_1=(1,0)$ و$\m_2=(4,4)$، والصورة $\x=(1,1)$. الزاوية مع $\m_2$ صفر، ومع $\m_1$ هي $45^\circ$. لكنّ البعد عن $\m_1$ هو $1$، وعن $\m_2$ هو $3\sqrt2\approx4.2$. فالمسافة تختار $\m_1$ والزاوية تختار $\m_2$. وهذا ما فعله الحبر الخفيف.
+\item (أ) بالاستقراء. لـ$n=1$: $F_2=1$ و$F_1=1$ و$F_0=0$. وإذا صحّت لـ$n$ فـ
+\[Q\,Q^n=\begin{pmatrix}F_{n+1}+F_n&F_n+F_{n-1}\\F_{n+1}&F_n\end{pmatrix}=\begin{pmatrix}F_{n+2}&F_{n+1}\\F_{n+1}&F_n\end{pmatrix}.\]
+(ب) $\Delta(Q)=-1$، فـ$\Delta(Q^n)=(-1)^n$ من المبرهنة \ref{thm:detprod}، والمحدّد هو $F_{n+1}F_{n-1}-F_n^2$. مثال: $n=6$: $13\cdot5-8^2=1$. (ج) عشرة: $Q^2=Q\,Q$، ثمّ $Q^4=Q^2Q^2$، وهكذا، لأنّ $1024=2^{10}$. ولا نحتاج إلّا إلى أن تكون الأقواس غير مهمّة.
+\item الدالّة الأولى تكتب \eqref{eq:rowcol} عددًا عددًا، والثانية جداء واحد لكلّ الصور:
+\begin{english}\begin{lstlisting}
+import numpy as np
+a, b = np.load('train.npz'), np.load('test.npz')               # made by get.py
+X, y = a['X'].reshape(-1, 784) / 255, a['y'].astype(int)
+T, t = b['X'].reshape(-1, 784) / 255, b['y'].astype(int)
+M = np.array([X[y == d].mean(0) for d in range(10)])           # ten averages
+W = M / np.linalg.norm(M, axis=1)[:, None]                     # rows of length 1
+
+def layer(W, x):                                               # (a) every number written out
+    return [sum(W[i][j] * x[j] for j in range(len(x))) for i in range(len(W))]
+
+S = W @ T.T                                                    # (b) all pictures in one product
+print(np.abs(np.array(layer(W, T[0])) - S[:, 0]).max() < 1e-12, (S.argmax(0) == t).mean())
+for c in (1, .3):                                              # (c) full ink, faint ink
+    near = np.array([((M - c * x) ** 2).sum(1).argmin() for x in T])
+    print(c, (near == t).mean(), ((W @ (c * T.T)).argmax(0) == t).mean())
+A, B = np.random.randn(10, 64), np.random.randn(64, 784)       # (d) two tables, one table
+print(np.abs(A @ (B @ T.T) - (A @ B) @ T.T).max() < 1e-9, A.size + B.size, (A @ B).size)
+\end{lstlisting}\end{english}
+يطبع البرنامج في الأسطر الأربعة: \en{\texttt{True 0.8659}}، ثمّ \en{\texttt{1 0.8827 0.8659}}، ثمّ \en{\texttt{0.3 0.5464 0.8659}}، ثمّ \en{\texttt{True 50816 7840}} (بأربع خانات). العدد الأوّل بعد الحبر للمسافة، والثاني للزاوية، وهو لا يتغيّر.
+\end{enumerate}
+
+\section*{الأسماء ومصادرها}
+الأسماء العربيّة من المعاجم، ومعها الاسم الإنجليزيّ الذي تجدونه في الكتب والأوراق. الرموز: \en{A} المعاجم الموحّدة للمنظّمة العربيّة للتربية والثقافة والعلوم (\en{ALECSO})، و\en{D} مجمع اللغة العربيّة بدمشق، و\en{C} مجمع القاهرة، و\en{I} مصطلحات صندوق النقد الدوليّ، و\en{M} المعجم الطبّيّ الموحّد \cite{arabterm}. والشرطة: لم نجد الاسم نفسه في المعاجم، فاستعملنا الشائع.
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{3.2cm}ll@{\hspace{5mm}}>{\raggedleft\arraybackslash}p{3.4cm}ll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+المصفوفة & \en{matrix} & \en{A} & المحدّد & \en{determinant} & \en{A D}\\
+التحويل الخطّيّ & \en{linear transformation} & \en{A D} & الجداء الداخليّ & \en{dot product} & \en{A D}\\
+مصفوفة الوحدة & \en{identity matrix} & \en{I} & قانون جيب التمام & \en{law of cosines} & \en{-}\\
+المعكوس & \en{inverse} & \en{I} & التشابه & \en{similarity} & \en{A D}\\
+الدوران & \en{rotation} & \en{-} & تشابه جيب التمام & \en{cosine similarity} & \en{-}\\
+الانعكاس & \en{reflection} & \en{A D} & عمى الألوان & \en{colour blindness} & \en{M}\\
+القصّ & \en{shear} & \en{A} & الطبقة & \en{layer} & \en{-}\\
+الإسقاط & \en{projection} & \en{A} & ضرب المصفوفات & \en{matrix multiplication} & \en{-}\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{cayley} A. Cayley, \emph{A memoir on the theory of matrices}, Phil. Trans. R. Soc. London \textbf{148}, 17 (1858); three equations as one table on p. 17, order on p. 21, inverse and determinant on p. 22. \href{https://doi.org/10.1098/rstl.1858.0002}{doi:10.1098/rstl.1858.0002}
+\bibitem{sylv} J. J. Sylvester, Philos. Mag. \textbf{37}, 363 (1850). \href{https://doi.org/10.1080/14786445008646629}{doi:10.1080/14786445008646629}
+\bibitem{dalton} J. Dalton, \emph{Extraordinary facts relating to the vision of colours}, Mem. Lit. Philos. Soc. Manchester \textbf{5}, 28 (1798), read 31 October 1794.
+\bibitem{hunt} D. M. Hunt, K. S. Dulai, J. K. Bowmaker, J. D. Mollon, \emph{The chemistry of John Dalton's color blindness}, Science \textbf{267}, 984 (1995). \href{https://doi.org/10.1126/science.7863342}{doi:10.1126/science.7863342}
+\bibitem{vienot} F. Vi\'enot, H. Brettel, J. D. Mollon, \emph{Digital video colourmaps for checking the legibility of displays by dichromats}, Color Res. Appl. \textbf{24}, 243 (1999).
+\bibitem{stock} A. Stockman, L. T. Sharpe, Vision Res. \textbf{40}, 1711 (2000). \href{https://doi.org/10.1016/S0042-6989(00)00021-3}{doi:10.1016/S0042-6989(00)00021-3}
+\bibitem{bornj} M. Born, P. Jordan, \emph{Zur Quantenmechanik}, Z. Phys. \textbf{34}, 858 (1925); M. Born, W. Heisenberg, P. Jordan, Z. Phys. \textbf{35}, 557 (1926).
+\bibitem{mad} S. Abdleazeem, E. El-Sherif, \emph{Arabic handwritten digit recognition}, Int. J. Doc. Anal. Recognit. \textbf{11}, 127 (2008). \href{https://doi.org/10.1007/s10032-008-0073-5}{doi:10.1007/s10032-008-0073-5}. The pictures of digits (MADBase).
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}
+\end{english}\end{thebibliography}
+\end{document}
