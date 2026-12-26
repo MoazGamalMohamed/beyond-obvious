@@ -1,0 +1,17 @@
+// cover.js: the cover of the video (engine/poster.js): golden steps of light grow out of a magnet, electrons sit on every step, the goat stands on the top one
+import * as B from 'board'; import { K, A, put, line, poly, TAU, PI, lerp, cl, dot } from 'board'; import { electron, goat } from './kit.js';
+export function poster(o = {}) {
+  const g = B.g, q = { tx: 1850, ...o }, S = g.getTransform().a, over = f => { g.save(); g.shadowColor = 'rgba(2,8,16,.95)'; g.shadowBlur = 30 * S; f(); f(); g.restore(); f(); };
+  { const G = g.createRadialGradient(520, 520, 60, 520, 520, 1350); G.addColorStop(0, '#4a3a86'); G.addColorStop(.34, '#2a2560'); G.addColorStop(.72, '#121a3a'); G.addColorStop(1, '#070c1d'); g.fillStyle = G; g.fillRect(0, 0, 1920, 1080); }
+  const X0 = 40, Y0 = 905, W = 214, H = 134, D = 236, P = (x, y, z) => [X0 + x + .62 * z, Y0 - y - .36 * z], N = 4, L = N * W;
+  // the field: lines of light that leave the magnet
+  for (let i = 0; i < 9; i++) { const x = 30 + i * 118, b = (i - 4) * 46, C = Array.from({ length: 41 }, (_, k) => { const u = k / 40; return [X0 + x + b * u * u + 90, Y0 - 60 - 900 * u]; }); g.save(); g.shadowColor = '#c7a2ff'; g.shadowBlur = 26 * S; line(C, { c: 'rgba(199,162,255,.5)', w: 9 }); g.restore(); line(C, { c: 'rgba(236,222,255,.55)', w: 3 }); }
+  const face = (Q, c0, c1, v = 1) => { const ys = Q.map(p => p[v]), G = v ? g.createLinearGradient(0, Math.min(...ys), 0, Math.max(...ys)) : g.createLinearGradient(Math.min(...Q.map(p => p[0])), 0, Math.max(...Q.map(p => p[0])), 0); G.addColorStop(0, c0); G.addColorStop(1, c1); g.fillStyle = G; g.beginPath(); Q.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.closePath(); g.fill(); };
+  const block = (x0, x1, y0, y1, z0, z1, c) => { face([P(x0, y0, z0), P(x1, y0, z0), P(x1, y1, z0), P(x0, y1, z0)], c[0], c[1]); face([P(x1, y0, z0), P(x1, y0, z1), P(x1, y1, z1), P(x1, y1, z0)], c[2], c[3]); face([P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1)], c[4], c[5]); };
+  // the magnet
+  block(-20, L + 60, -150, -78, -30, D + 40, ['#eef3f5', '#aab6bc', '#8d999f', '#6d787e', '#ffffff', '#d5dde0']); block(-20, L + 60, -78, 0, -30, D + 40, ['#e8493a', '#a3241c', '#8d1d17', '#6f1511', '#ff7a63', '#d63a2d']);
+  // the steps, from left to right: each one hides the side of the step before it
+  const gold = ['#ffd76a', '#c9801c', '#a8650f', '#7a4608', '#fff3c4', '#ffd25a']; for (let i = 0; i < N; i++) { block(i * W, (i + 1) * W, 0, (i + 1) * H, 0, D, gold); const A0 = P(i * W, (i + 1) * H, 0), A1 = P((i + 1) * W, (i + 1) * H, 0); g.save(); g.shadowColor = '#ffe9a0'; g.shadowBlur = 34 * S; line([A0, A1], { c: '#fff8dc', w: 9 }); g.restore(); if (i < N - 1) for (const [z, h] of [[178, .27], [62, .44]]) { const p = P((i + h) * W, (i + 1) * H, z); g.save(); g.shadowColor = 'rgba(40,14,0,.6)'; g.shadowBlur = 24 * S; g.shadowOffsetY = 12 * S; electron(p[0], p[1] - 46, 52, { look: [.6, -.6] }); g.restore(); electron(p[0], p[1] - 46, 52, { look: [.6, -.6] }); } }
+  const T = P((N - .55) * W, N * H, 118); { const G = g.createRadialGradient(T[0], T[1] - 90, 30, T[0], T[1] - 90, 300); G.addColorStop(0, 'rgba(255,240,190,.75)'); G.addColorStop(1, 'rgba(255,240,190,0)'); g.fillStyle = G; g.fillRect(T[0] - 300, T[1] - 390, 600, 600); } goat(T[0], T[1] - 100, 2.45, 1, 0, { still: 1 });
+  if (!q.bare) over(() => { put(A`مغناطيس`, q.tx, 330, 206, { c: K.w, p: 1 }); put(A`يبني`, q.tx, 600, 206, { c: K.w, p: 1 }); put(A`سلّمًا!`, q.tx, 940, 330, { c: K.y, p: 1 }); });
+}
