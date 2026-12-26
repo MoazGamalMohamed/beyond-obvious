@@ -16,7 +16,7 @@ from scipy.linalg import eigh
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import eigsh
 
-SIZES, PER, HILLS, GRID, SHEETS = (8, 12, 16, 20, 24), 16, .2, 8, 12                    # sides, places for one flux quantum, rms of the dirt over hbar w, angles on a side, sheets for each size
+SIZES, PER, HILLS, GRID, SHEETS = (4, 8, 12, 16, 20, 24), 16, .2, 8, 12                    # sides, places for one flux quantum, rms of the dirt over hbar w, angles on a side, sheets for each size
 
 
 def dirt(S, rng, reach=1.6):

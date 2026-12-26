@@ -6,6 +6,7 @@ by tile: the clock turns once round such a tile. Nothing about the plane waves o
   one zero    the turns of all tiles together, for the first three steps and all angles: 1
   walk        where the zero of the lowest step stands against the two angles: a straight walk that visits every place of the sheet exactly once
   count       Chern number over the two angles by tiles (Lecture 7), for the first three steps: 1
+  film        the strength of the lowest wave while the angle a makes one turn, then b (for the film); second = the wave of the second step with its three zeros and their turns
 Units of the output: lengths over the side of the sheet, angles in turns.
 """
 import json, sys
@@ -60,4 +61,8 @@ if __name__ == '__main__':
             for j in k: s += -np.angle(L(G(i, j), G(i + 1, j)) * L(G(i + 1, j), G(i + 1, j + 1)) * L(G(i + 1, j + 1), G(i, j + 1)) * L(G(i, j + 1), G(i, j)))
         C.append(s / 2 / np.pi)
     print('Chern number over the two angles, steps 1 to 3:', np.round(C, 6)); e = sheet(.3, .7)[0]; print('energies over hbar w above the bottom:', (e + 4) / (2 * F))
-    json.dump(dict(S=S, zeros=zs.round(4).tolist(), sx=int(sx), sy=int(sy), dev=float(np.abs(dev).max()), chern=[float(c) for c in C], many=[int(num[n].max()) for n in range(3)]), open(sys.argv[1], 'w')); print('%.0f s' % (time.time() - t0))
+    byte = lambda p: np.rint(255 * np.abs(p)**2 / (np.abs(p)**2).max()).astype(int).ravel().tolist(); K = 24; path = [(k / K, 0.) for k in range(K)] + [(0., k / K) for k in range(K + 1)]; film = []
+    for a, b in path:
+        e, v, ux, uy = sheet(2 * np.pi * a, 2 * np.pi * b); z = turns(v[0], ux, uy)[1][0]; film.append(dict(a=a, b=b, x=round(float(z[0]), 4), y=round(float(z[1]), 4), d=byte(v[0])))
+    e, v, ux, uy = sheet(2 * np.pi * .3, 2 * np.pi * .7); z = turns(v[1], ux, uy)[1]; second = dict(d=byte(v[1]), zeros=[[round(float(x), 4), round(float(y), 4), w] for x, y, w in z]); print('second step, places without a wave and their turns:', second['zeros'])
+    json.dump(dict(film=film, second=second, S=S, zeros=zs.round(4).tolist(), sx=int(sx), sy=int(sy), dev=float(np.abs(dev).max()), chern=[float(c) for c in C], many=[int(num[n].max()) for n in range(3)]), open(sys.argv[1], 'w')); print('%.0f s' % (time.time() - t0))
