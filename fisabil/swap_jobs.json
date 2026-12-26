@@ -1,5 +1,5 @@
 {
- "shards": 2,
+ "shards": 3,
  "jobs": [
   {
    "code": "FS-P040",
@@ -9,7 +9,7 @@
    "k": 14,
    "min_clean": 1,
    "keep_top": 3,
-   "why": "«ونبضك» nabDak + «وجلدك» kasra ج (moaz جلد family)"
+   "why": "reword وجلدك→وجسمك (no clean jild after 2 runs), «ونبضك» nabDak"
   },
   {
    "code": "FS-P040",
@@ -19,7 +19,17 @@
    "k": 14,
    "min_clean": 1,
    "keep_top": 3,
-   "why": "«ونبضك» nabDak + «وجلدك» kasra ج (moaz جلد family)"
+   "why": "reword وجلدك→وجسمك (no clean jild after 2 runs), «ونبضك» nabDak"
+  },
+  {
+   "code": "FS-P040",
+   "base": "gpu_takes_d16/FS-P040",
+   "line": 6,
+   "words": "*",
+   "k": 14,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "reword وجلدك→وجسمك (no clean jild after 2 runs), «ونبضك» nabDak"
   }
  ]
 }
