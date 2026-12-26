@@ -1,21 +1,16 @@
 {
  "k": 6,
- "path": "/tmp/takes/FS-P081/L05.c2.wav",
- "score": 1,
+ "score": 2,
  "ear_bad": [],
- "sound": [
-  [
-   "وِمَفِيش",
-   "not_like_moaz",
-   "said [w a m a f ii $], he says [i m a f ii $] (distance 1.0)"
-  ]
- ],
+ "sound": [],
  "pauses": [],
  "voice_bad": [],
  "same": [],
  "vowel": [],
  "heavy_bad": [],
- "hes": [],
+ "hes": [
+  "rushed: 27 phones/s vs line 17"
+ ],
  "unref": [
   "اِحْتِكَاك",
   "يِمْسِك",
@@ -24,58 +19,60 @@
   "تَحْتَك"
  ],
  "heard": {
-  "W": "ومفيش احتكاك يمسك الكرسي فبيجري من تحتك",
+  "W": "وما فيش احتكاك يمسك الكرسي فبيجري من تحتك",
   "E": "ومفيش احتكاك يمسك الكرسي فبيجري من تحتك",
   "C": "ومفيش إحتكاك يمسك الكرسي فبيجري من تحتك"
  },
- "phones": "w a m a f ii $ i H t i k aa k a y a m s i k a l k u r s I f a b i y i j r i m i n t a H t a k",
- "ipa": "ʊ m ɛ f iː ʃ ɛ h ɛ t ɪ k ɛ k iː ɪ m s ɪ k ɪ l k oː r s iː f a b j eː ɡ r iː m i n t a x t a k",
+ "phones": "w i m a f ii $ < i H t i k aa k i y a m s i k a l k u r s i f a b i y a j r i m i n t a H t a k",
+ "ipa": "w iː m a f iː ʃ h e t i k e k iː m s i k i l k u r s iː f a b iː e ɡ r i m i n t a x t a k",
  "words": [
   [
    "ومفيش",
-   0.0,
-   0.46
+   0.25,
+   0.51
   ],
   [
    "احتكاك",
-   0.46,
-   1.02
+   0.51,
+   1.05
   ],
   [
    "يمسك",
-   1.02,
-   1.46
+   1.05,
+   1.45
   ],
   [
    "الكرسي،",
-   1.46,
-   1.98
+   1.45,
+   1.99
   ],
   [
    "فبيجري",
-   1.98,
-   2.53
+   2.04,
+   2.58
   ],
   [
    "من",
-   2.53,
-   2.67
+   2.58,
+   2.74
   ],
   [
    "تحتك.",
-   2.67,
-   3.15
+   2.74,
+   3.21
   ]
  ],
- "say": "وِمَفِيش اِحْتِكَاك يمسك الكُرْسِي، فبيجري مِن تَحْتَك.",
- "i": 5,
+ "say": "وِمَفِيش اِحْتِكَاك يِمْسِك الكُرْسِي، فبيجري مِن تَحْتَك.",
  "text": "ومفيش احتكاك يمسك الكرسي، فبيجري من تحتك.",
- "takes": 3,
- "sec": 3140,
- "all_scores": [
-  8,
-  3,
-  1
- ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-P081_L05_line/L05.c7.wav",
+   "say": "وِمَفِيش اِحْتِكَاك يِمْسِك الكُرْسِي، فبيجري مِن تَحْتَك.",
+   "pace": 0.02
+  }
+ ]
 }
