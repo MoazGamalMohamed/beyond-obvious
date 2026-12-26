@@ -1322,3 +1322,6 @@ LEX.update({"ومبلول": ("وِمَبْلُول", "and wet", "author")})
 # = «بِتِكْبَر» sukun ك (not «بِتْكَبَّر» = enlarges); «بتعجّز» keeps shadda on ج.
 LEX.update({"حط": ("حُطّ", "", "moaz"), "فحط": ("فَحُطّ", "", "moaz"),
             "بتكبر": ("بِتِكْبَر", "", "moaz"), "وبتكبر": ("وِبِتِكْبَر", "", "moaz"), "تكبر": ("تِكْبَر", "", "moaz")})
+
+# Dec 26 rewords (sweep NO CLEAN lines): new words
+LEX.update({"مرايتك": ("مِرَايْتَك", "", "author"), "بتشرق": ("بِتِشْرَق", "", "author"), "بعدين": ("بَعْدِين", "", "author")})
