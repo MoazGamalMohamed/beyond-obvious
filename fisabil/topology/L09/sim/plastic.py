@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Lecture 9: where do two extra electrons go in polyacetylene? Carbon atoms on springs with the numbers of Su, Schrieffer and Heeger (1979): bridge T - ALPHA (u_(j+1) - u_j), spring K/2 (u_(j+1) - u_j)^2.
   plastic.py OUT.json    a ring of N atoms relaxes with N electrons (pairs), then with N + 2 electrons, from the pattern of pairs with a little noise. Nobody tells it to build walls."""
-import json, os, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'L08', 'sim'))
+import json, sys
 import numpy as np
 from scipy.optimize import minimize
-from pairs import T, ALPHA, K
+T, ALPHA, K = 2.5, 4.1, 21.                                                    # bridge (eV), change of the bridge per angstrom, spring (eV per square angstrom): polyacetylene, as in Lecture 8 (Su, Schrieffer, Heeger 1980)
 def energy(u, ne):
     n = len(u); s = np.roll(u, -1) - u; t = T - ALPHA * s; H = np.zeros((n, n)); j = np.arange(n); H[j, (j + 1) % n] = H[(j + 1) % n, j] = -t
     E, V = np.linalg.eigh(H); f = np.zeros(n); f[:ne // 2] = 2; g = 2 * ALPHA * ((V * np.roll(V, -1, 0)) * f).sum(1) + K * s; return (E * f).sum() + K / 2 * (s**2).sum(), np.roll(g, 1) - g, E, V

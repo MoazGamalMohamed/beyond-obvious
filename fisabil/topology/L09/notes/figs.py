@@ -12,7 +12,7 @@ def frame(n, height, w=4.6, side='lll', **k):
     f, a = plt.subplots(n, 1, figsize=(w, height), squeeze=False, **k); a = a[:, 0]
     if n > 1:
         f.subplots_adjust(hspace=.30)
-        for i, x in enumerate(a): x.text(.018 if side[i] == 'l' else .982, .955, f'({"abcd"[i]})', transform=x.transAxes, va='top', ha='left' if side[i] == 'l' else 'right', fontsize=11.5, zorder=9)
+        for i, x in enumerate(a): x.text(.982 if side[i] == 'r' else .018, .045 if side[i] == 'b' else .955, f'({"abcd"[i]})', transform=x.transAxes, va='bottom' if side[i] == 'b' else 'top', ha='right' if side[i] == 'r' else 'left', fontsize=11.5, zorder=9)      # l, r: upper corners; b: lower left
     return f, a
 
 
@@ -36,6 +36,6 @@ f, (a, b) = frame(2, 6.6, side='rr'); y = np.array(s['s']); y = .5 * (y + np.rol
 w = e['wall']; x = np.arange(-40, 41); p, g = np.array(w['p']), np.array(w['f']); o = p > 1e-9; o[1::1] = o[1::1]; k = (x % 2) == (0 if p[40] > p[41] else 1); b.bar(x[k], p[k], 1.1, color=B, alpha=.45, label='computer'); b.plot(x[k], g[k], 'o', c=G, label=r'$\cosh^{-2\delta_0\ell/t}(x/\ell)$', **{**PT, 'ms': 3.4}); b.set(xlabel=r'atom, counted from the soliton', ylabel=r'$p_j$', xlim=(-31, 31), ylim=(0, .125)); b.legend(loc='upper left'); save(f, 'wall')
 
 # 4. half an electron: atom by atom; in a window; with the guard sent away
-f, (a, b, d) = frame(3, 9.8, side='rrl'); q = np.array(e['charge']['empty']); a.axhline(0, c='#9aa7ad', lw=.8, ls=':'); a.bar(x[k], q[k], 1.1, color=B, alpha=.45, label='computer'); a.plot(x[k], -.5 * g[k], 'o', c=G, label=r'$-\frac{1}{2}\,p_j$', **{**PT, 'ms': 3.4}); a.set(xlabel=r'atom, counted from the soliton', ylabel=r'$n_j-\frac{1}{2}$', xlim=(-31, 31), ylim=(-.066, .012)); a.legend(loc='lower left')
-q = np.array(c['window']); m = np.geomspace(.7, 120, 50); b.semilogx(q[:, 0], q[:, 1], 'o', c=B, label=r'$Q$', **PT); b.semilogx(q[:, 0], q[:, 2], 's', c=O, label=r'$\Delta Q$', **PT); b.semilogx(m, q[-1, 2] * np.sqrt(q[-1, 0] / m), c=O, lw=1.1, ls='--', label=r'$\propto W^{-1/2}$'); b.axhline(-.5, c=G, lw=1.2, label=r'$-\frac{1}{2}$'); b.axhline(0, c='#9aa7ad', lw=.8, ls=':'); b.set(xlabel=r'softness of the window, $W$ (atoms)', ylabel='electrons', xlim=(.7, 120), ylim=(-.62, .62)); b.legend(loc='center right', bbox_to_anchor=(1., .42))
+f, (a, b, d) = frame(3, 9.8, side='rrb'); q = np.array(e['charge']['empty']); a.axhline(0, c='#9aa7ad', lw=.8, ls=':'); a.bar(x[k], q[k], 1.1, color=B, alpha=.45, label='computer'); a.plot(x[k], -.5 * g[k], 'o', c=G, label=r'$-\frac{1}{2}\,p_j$', **{**PT, 'ms': 3.4}); a.set(xlabel=r'atom, counted from the soliton', ylabel=r'$n_j-\frac{1}{2}$', xlim=(-31, 31), ylim=(-.066, .012)); a.legend(loc='lower left')
+q = np.array(c['window']); m = np.geomspace(.7, 120, 50); b.semilogx(q[:, 0], q[:, 1], 'o', c=B, label=r'$Q$', **PT); b.semilogx(q[:, 0], q[:, 2], 's', c=O, label=r'$\Delta Q$', **PT); b.semilogx(m, q[-1, 2] * np.sqrt(q[-1, 0] / m), c=O, lw=1.1, ls='--', label=r'$\propto W^{-1/2}$'); b.axhline(-.5, c=G, lw=1.2, label=r'$-\frac{1}{2}$'); b.axhline(0, c='#9aa7ad', lw=.8, ls=':'); b.set(xlabel=r'softness of the window, $W$ (atoms)', ylabel='electrons', xlim=(.7, 120), ylim=(-.62, .62)); b.legend(loc='center', bbox_to_anchor=(.5, .31), ncol=2, columnspacing=2.2)
 q = np.array(c['guard']); d.plot([0, .5], [0, -.5], c=G, label=r'$Q=-\Delta\theta/2\pi$'); d.plot(-q[:, 2], q[:, 1], 'o', c=B, label='computer', **PT); d.set(xlabel=r'$\Delta\theta/2\pi$', ylabel=r'$Q$ (electrons)', xlim=(0, .54), ylim=(-.54, 0)); d.legend(loc='upper right'); save(f, 'half')
