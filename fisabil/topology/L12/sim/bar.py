@@ -3,8 +3,8 @@
 A lattice of LX x LY places, hopping 1, charge -e, field out of the sheet, a landscape by dice. Every contact is a pad in which electrons leave the sheet for a wire and come back
 from it without memory (Buettiker 1988); T[i, j] = chance, summed over the lanes, to go from contact j to contact i, from the Green function of the Schroedinger equation.
 The currents I_i = (e^2 / h) sum_j (T[j, i] V_i - T[i, j] V_j) vanish at the four voltage contacts; that gives all voltages. Nothing about steps or lanes is put in. Output:
-  stairs   Hall resistance (V2 - V6) / I and resistance along the bar (V2 - V3) / I, both in units of h / e^2, against the Fermi level, with dirt
-  width    how far the first step is from 1 in bars of different width
+  stairs   Hall resistance (V2 - V6) / I and resistance along the bar (V2 - V3) / I, both in units of h / e^2, against the Fermi level: mean over BARS bars, each with its own dirt
+  lane     one bar in which the dirt sends the new lane back between the contacts 2 and 3: the resistance along it against the formula 1/K - 1/N (K lanes pass out of N)
   shape    the first step in four very different sheets: clean, dirt, holes, a bite out of the wall
 """
 import json, os, sys
@@ -14,7 +14,7 @@ from multiprocessing import Pool
 from scipy.sparse import csc_matrix, diags
 from scipy.sparse.linalg import splu
 
-LX, LY, PAD, WIDE, F, HILLS, REACH, SINK = 76, 32, 9, 14, .16, .2, 1.5, .9                             # bar, depth and width of a voltage contact, flux through a square, hills (rms over hbar w), reach (over l), how fast a pad swallows
+LX, LY, PAD, WIDE, F, HILLS, REACH, SINK, BARS = 76, 32, 9, 14, .16, .12, 1.5, .9, 8                             # bar, depth and width of a voltage contact, flux through a square, hills (rms over hbar w), reach (over l), how fast a pad swallows, number of bars
 
 
 def land(LX, LY, rng, l):
@@ -63,8 +63,9 @@ def job(a):
 if __name__ == '__main__':
     import time; t0 = time.time(); E = np.linspace(.5, 3.3, 141); l, w = F ** -.5, 2 * F; out = dict(LX=LX, LY=LY, l=l, w=w, HILLS=HILLS, REACH=REACH, E=E.round(4).tolist())
     with Pool(min(4, os.cpu_count())) as p:
-        A = p.map_async(job, [(LX, LY, HILLS, 2, 'dirt', [e]) for e in E], chunksize=4); S = p.map_async(job, [(LX, LY, h, 2, k, [1.02]) for h, k in ((0., 'clean'), (HILLS, 'dirt'), (0., 'holes'), (HILLS, 'bite'))]); A, S = A.get(), S.get()
-    out['RH'] = [float(a[0][0]) for a in A]; out['RL'] = [float(a[0][1]) for a in A]; print('%.0f s' % (time.time() - t0))
-    for e, a in zip(E, A):
-        if abs(e * 10 - round(e * 10)) < 1e-9: print('level %.2f: Hall %.5f, along %.5f (h / e^2)' % (e, a[0][0], a[0][1]))
-    out['shape'] = {k: [float(s[0][0]), float(s[0][1])] for k, s in zip(('clean', 'dirt', 'holes', 'bite'), S)}; print('four sheets:', {k: '1 %+.0e, along %.0e' % (v[0] - 1, abs(v[1])) for k, v in out['shape'].items()}); print('chances from contact to contact, first step:\n', np.round(np.array(S[1][0][2]), 5)); json.dump(out, open(sys.argv[1], 'w'))
+        A = p.map_async(job, [(LX, LY, HILLS, seed, 'dirt', [e]) for seed in range(1, BARS + 1) for e in E], chunksize=4); S = p.map_async(job, [(LX, LY, h, 2, k, [1.02]) for h, k in ((0., 'clean'), (.2, 'dirt'), (0., 'holes'), (.2, 'bite'))]); Q = p.map_async(job, [(LX, LY, .2, 2, 'dirt', [e]) for e in (1.5, 1.55, 2.5)]); A, S, Q = A.get(), S.get(), Q.get()
+    M = np.array([[a[0][0], a[0][1]] for a in A], float).reshape(BARS, len(E), 2); out['BARS'] = BARS; out['RH'], out['RL'] = M.mean(0).T.tolist(); out['all'] = M.round(5).tolist(); print('%.0f s' % (time.time() - t0))
+    for e, m in zip(E, M.mean(0)):
+        if abs(e * 10 - round(e * 10)) < 1e-9: print('level %.2f: Hall %.5f, along %.5f (h / e^2)' % (e, *m))
+    out['lane'] = [[e, float(q[0][0]), float(q[0][1]), 1 / k - 1 / (k + 1)] for e, q, k in zip((1.5, 1.55, 2.5), Q, (1, 1, 2))]; print('a lane sent back between the contacts:', ['level %.2f: Hall %.4f, along %.4f, formula %.4f' % tuple(x) for x in out['lane']])
+    out['shape'] = {k: [float(s[0][0]), float(s[0][1])] for k, s in zip(('clean', 'dirt', 'holes', 'bite'), S)}; print('four sheets:', {k: '1 %+.0e, along %.0e' % (v[0] - 1, abs(v[1])) for k, v in out['shape'].items()}); print('chances from contact to contact, first step (row = to, column = from):'); [print('  ' + ' '.join('%6.3f' % v for v in q)) for q in np.array(S[1][0][2])]; json.dump(out, open(sys.argv[1], 'w'))

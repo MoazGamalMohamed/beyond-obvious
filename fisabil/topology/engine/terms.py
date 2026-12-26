@@ -25,7 +25,7 @@ def sources(path):
     key = lambda e: re.sub(r'[^a-z0-9 ]', '', str(e).lower().replace('-', ' ')).strip()
     for a, e, d in zip(T.arabic, T.english, T.dictionary): by.setdefault(key(e), []).append((str(a), d))
     for t in D['terms']:
-        hit = {d for k in [t['en'], *t.get('keys', [])] for a, d in by.get(key(k), []) if norm(t['ar']) in [norm(p) for p in re.split('[،,؛;/|]| أو ', a)]}
+        hit = {d for k in [t['en'], *t.get('keys', [])] for a, d in by.get(key(k), []) if norm(t['ar']) in [norm(p) for p in re.split(r'[،,؛;/|]| أو | \. ', a)]}
         t['src'] = [d for d in K if d in hit]
     save(D); print(len(D['terms']), 'terms,', sum(bool(t['src']) for t in D['terms']), 'in a dictionary,', sum(bool(t.get('near')) for t in D['terms']), 'with a close form')
 def save(D):
@@ -63,7 +63,7 @@ def glossary(n):
 def put(*L):
     for n in L:
         p = f'{HERE}/{n}/notes/notes.tex'; s = open(p, encoding='utf-8').read(); s = re.sub(re.escape(A) + '.*?' + re.escape(Z) + r'\n+', '', s, flags=re.S)
-        i = s.find(r'\section*{المراجع}'); i = i if i > 0 else s.index(r'\begin{thebibliography}'); s = s[:i] + f'{A}\n{glossary(n)}\n{Z}\n\n' + s[i:]
+        i = s.find(r'\section*{المراجع}'); i = i if i > 0 else re.search(r'(\\begin\{english\}\s*)?\\begin\{thebibliography\}', s).start(); s = s[:i] + f'{A}\n{glossary(n)}\n{Z}\n\n' + s[i:]
         open(p, 'w', encoding='utf-8').write(s); print(n, len(used(n)), 'terms')
 
 def check():
