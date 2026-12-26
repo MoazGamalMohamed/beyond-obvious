@@ -1,0 +1,252 @@
+% notes.tex: written notes of Lecture 7 of the course on artificial intelligence (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\newcommand{\h}{\mathbf h}\newcommand{\g}{\mathbf g}\newcommand{\vel}{\mathbf v}\newcommand{\num}[1]{#1}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 7}}\fancyhead[L]{\small\textarabic{الانحدار الخطّيّ}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\newcommand{\vh}{\hat v}\newcommand{\rb}{\bar r}\newcommand{\vb}{\bar v}\newcommand{\ev}{\mathbf e}\newcommand{\T}{^{\top}}\newcommand{\pa}[2]{\frac{\partial #1}{\partial #2}}
+\begin{center}{\LARGE\bfseries الانحدار الخطّيّ: الخطّ الذي قاس الكون}\\[7pt]{\large الذكاء الاصطناعيّ من الصفر (\en{Artificial intelligence from zero})، المحاضرة 7}\end{center}
+
+\section*{خريطة المحاضرة}
+في سنة 1929 نشر إدوين هابل (\en{Edwin Hubble}) جدولًا فيه 24 مجرّة، لكلّ واحدة بعدها وسرعتها، ورسم بينها خطًّا \cite{hub}. قال الخطّ إنّ الأبعد أسرع في الابتعاد، وكان جورج لومتر (\en{Georges Lemaître}) قد استنتج العلاقة نفسها من معادلات النسبيّة العامّة قبله بعامين \cite{lem}. لكنّ ميل الخطّ يعطي أيضًا زمنًا، وكان الزمن مليارَي سنة، وعمر الأرض أربعة مليارات ونصف. سنرى أنّ الخطّ كان أفضل خطّ لتلك النقط، وأنّ الجواب كان خاطئًا نحو سبع مرّات، وأنّه لا تناقض بين الأمرين.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.0cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{3.8cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & ممّ تتكوّن مسألة التعلّم؟ & بيانات، ونموذج له مقابض، وخسارة (المعادلة \eqref{eq:loss}) & لماذا المربّع؟\\
+2 & ماذا يطلب المربّع؟ & المتوسّط، وتوازن لوح تشدّه نوابض (القسم \ref{sec:spring}) & أين يستقرّ اللوح؟\\
+3 & أيّ خطّ هو الأفضل؟ & شرطان وصيغة للميل، وقاع واحد (المبرهنتان \ref{thm:slope} و\ref{thm:min}) & هل نجد عدد هابل؟\\
+4 & وإذا زادت المقابض؟ & المعادلات السويّة (المبرهنة \ref{thm:normal})، ومنها 465 & كم نصدّقه؟\\
+5 & متى نثق به؟ & إعادة السحب، ونقطة جديدة، والرسم (القسم \ref{sec:trust}) & أين الخطأ إذن؟\\
+6 & أين أخطأ هابل؟ & في المسطرة، والخسارة لا تراه (المبرهنة \ref{thm:ruler}) & وإذا لم توجد صيغة؟ (المحاضرة 8)\\\bottomrule
+\end{tabular}\end{center}
+
+الأحرف: $n$ عدد الأسطر في الجدول، وهو هنا 24. و$r_i$ بعد المجرّة رقم $i$، ووحدته الميغا فرسخ فلكيّ (\en{megaparsec, Mpc})، أي مليون فرسخ فلكيّ، وهو $3.26\times10^{6}$ سنة ضوئيّة أو $3.086\times10^{19}$ كيلومترًا. و$v_i$ سرعتها المقيسة بالكيلومتر في الثانية، موجبة إذا ابتعدت. و$w$ الوزن أو الميل، و$b$ الانحياز. و$\vh_i$ السرعة المتوقّعة، و$e_i=\vh_i-v_i$ المتبقّي، و$L$ الخسارة. والشرطة فوق الحرف متوسّطه: $\rb=\frac1n\sum_ir_i$ و$\vb=\frac1n\sum_iv_i$. والأحرف الغليظة متّجهات: $\vel$ فيه السرعات كلّها، و$\hat{\vel}$ التوقّعات، و$\ev=\hat{\vel}-\vel$، و$\w$ المقابض. و$X$ مصفوفة البيانات، و$\T$ علامة المنقولة.
+
+نحتاج إلى التدرّج وقاعدة السلسلة من المحاضرة الرابعة، والضرب النقطيّ والمصفوفات من الثالثة، وفيثاغورس من الثانية.
+
+\section{ثلاث قطع: بيانات ونموذج وخسارة}
+\want{أن نحوّل القصّة إلى مسألة تحلّها آلة.}
+\textbf{البيانات.} جدول له $n$ سطرًا، وفي كلّ سطر مدخل (\en{input}) وهدف (\en{target}). المدخل عندنا $r_i$ والهدف $v_i$. والسرعة تُعرف من الضوء: إذا ابتعد المصدر وصلت أمواجه أطول، فمال لونه إلى الأحمر، كما يغلظ صوت سيّارة الإسعاف حين تبتعد. وهو الانزياح نحو الأحمر (\en{redshift}). وللسرعات الصغيرة أمام سرعة الضوء $c$، التغيّر النسبيّ في طول الموجة يساوي $v/c$. وفي وصف اليوم لا تجري المجرّات في فضاء ساكن، بل يتمدّد الفضاء بينها فتتمدّد الأمواج معه، والقاعدة نفسها تصحّ حين تكون الأبعاد صغيرة، كما في جدولنا.
+
+\textbf{النموذج} (\en{model}) تخمين له مقابض، والمقابض هنا اثنان:
+\begin{equation}\label{eq:model}
+\vh_i=w\,r_i+b .
+\end{equation}
+\physics{$w$ يقول كم تزيد السرعة كلّما ابتعدنا مليون فرسخ، ووحدته كيلومتر في الثانية لكلّ ميغا فرسخ. و$b$ السرعة عند البعد صفر، أي عندنا نحن. وهذا عصبون المحاضرة الأولى بمدخل واحد وبلا عتبة. ويسمّيه علماء الإحصاء الانحدار الخطّيّ (\en{linear regression}).}
+
+\textbf{الخسارة.} المتبقّي (\en{residual}) في نقطة واحدة هو المتوقّع ناقص المقيس، $e_i=\vh_i-v_i$. ولا يصلح أن نجمع المتبقّيات كما هي، لأنّ الموجب يمحو السالب: الخطّ الأفقيّ $\vh=\vb$ مجموع متبقّياته صفر، وهو لا يعرف عن البعد شيئًا. فنربّع ونأخذ المتوسّط، وهو متوسّط مربّع الخطأ (\en{mean squared error}):
+\begin{equation}\label{eq:loss}
+L(w,b)=\frac1n\sum_{i=1}^{n}e_i^2=\frac1n\sum_{i=1}^{n}\bigl(w\,r_i+b-v_i\bigr)^2 .
+\end{equation}
+\physics{كلّ حدّ مربّع بعد النقطة عن الخطّ، مقيسًا رأسيًّا. لا حدّ سالب، فلا أحد يمحو أحدًا. وضعف الخطأ يكلّف أربعة أضعاف. و$\sqrt L$ وحدته وحدة السرعة: هو الخطأ المعتاد.}
+كلّ عدد من هذا النوع، يقيس خطأ النموذج كلّه، اسمه دالّة الخسارة (\en{loss function}). والتعلّم كلّه سطر واحد: ابحث عن $w$ و$b$ اللذين يجعلان $L$ أصغر ما يمكن.
+\nextstep{قبل أن نطيع المربّع، نسأل ماذا يطلب.}
+
+\section{ماذا يطلب المربّع؟}\label{sec:spring}
+\want{أن نفهم الخسارة في أبسط حالة.}
+نأخذ نموذجًا هو عدد واحد، $\vh_i=b$. مشتقّة $\frac1n\sum_i(b-v_i)^2$ هي $\frac2n\sum_i(b-v_i)=2(b-\vb)$، وتنعدم عند $b=\vb$ فقط. فالمربّع يطلب المتوسّط. وإذا وضعنا مكان المربّع القيمة المطلقة، $\frac1n\sum_i|b-v_i|$، خرج الوسيط (\en{median})، وهو العدد الذي نصف النقط تحته ونصفها فوقه (المسألة 4). للأعداد $1,2,2,3,12$ المتوسّط 4 والوسيط 2. العدد البعيد سحب المتوسّط ولم يحرّك الوسيط. فالخسارة هي السؤال الذي نطرحه على البيانات، وتغييرها يغيّر الجواب.
+
+\textbf{صورة فيزيائيّة.} لوح مستقيم، ومن كلّ نقطة $(r_i,v_i)$ نابض رأسيّ إلى اللوح، طوله الطبيعيّ صفر، وثابته $k$، وطرفه ينزلق على اللوح فيبقى رأسيًّا. طاقة النابض $\frac12k\,e_i^2$، والطاقة كلّها $\frac12k\sum_ie_i^2=\frac{nk}2L$. فاللوح يستقرّ حيث $L$ أصغر ما يمكن. والجسم الصلب يستقرّ إذا كان مجموع القوى صفرًا ومجموع العزوم صفرًا. القوّة من النابض $i$ هي $-k\,e_i$، وعزمها حول النقطة $r=0$ هو $-k\,e_i\,r_i$. فننتظر شرطين:
+\begin{equation}\label{eq:two}
+\sum_{i}e_i=0,\qquad \sum_{i}e_i\,r_i=0 .
+\end{equation}
+\nextstep{نشتقّ ونرى هل يخرج الشرطان.}
+
+\section{الحلّ على الورق}
+\want{مكان اللوح بمعادلة.}
+\begin{thm}[الشرطان]\label{thm:two}تنعدم مشتقّتا $L$ معًا إذا وفقط إذا تحقّق الشرطان \eqref{eq:two}.\end{thm}
+\begin{proof}$\pa{e_i}b=1$ و$\pa{e_i}w=r_i$. وبقاعدة السلسلة
+\begin{equation}\label{eq:grad}
+\pa Lb=\frac2n\sum_ie_i,\qquad \pa Lw=\frac2n\sum_ie_i\,r_i .
+\end{equation}
+والعدد $\frac2n$ ليس صفرًا.\end{proof}
+\physics{إذا أدرنا $b$ ارتفعت كلّ التوقّعات بالمقدار نفسه، فيُحسب كلّ خطأ بوزن واحد: القوى. وإذا أدرنا $w$ ارتفعت النقطة البعيدة أكثر، بقدر بعدها، فيُضرب كلّ خطأ في ذراعه: العزوم.}
+\begin{thm}[الميل]\label{thm:slope}إذا لم تكن الأبعاد $r_i$ كلّها متساوية فللشرطين حلّ واحد:
+\begin{equation}\label{eq:slope}
+w=\frac{\sum_i(r_i-\rb)(v_i-\vb)}{\sum_i(r_i-\rb)^2},\qquad b=\vb-w\,\rb .
+\end{equation}\end{thm}
+\begin{proof}الشرط الأوّل $\sum_i(w r_i+b-v_i)=0$ نقسمه على $n$، فيخرج $b=\vb-w\rb$. نعوّض في المتبقّي: $e_i=w(r_i-\rb)-(v_i-\vb)$. وفي الشرط الثاني نكتب $r_i=(r_i-\rb)+\rb$. الجزء $\rb\sum_ie_i$ صفر من الشرط الأوّل، ويبقى $\sum_ie_i(r_i-\rb)=0$، أي $w\sum_i(r_i-\rb)^2=\sum_i(r_i-\rb)(v_i-\vb)$. والمجموع الذي على اليسار موجب لأنّ الأبعاد ليست كلّها متساوية، فنقسم عليه.\end{proof}
+\physics{$b=\vb-w\rb$ يعني أنّ الخطّ يمرّ بمركز النقط $(\rb,\vb)$. والبسط يسأل: هل يكبر البعد والسرعة معًا؟ ومتوسّطه التغاير (\en{covariance}). والمقام يسأل: كم تفرّقت الأبعاد؟ ومتوسّطه التباين (\en{variance}). ويمكن أن نقرأ الصيغة متوسّطًا موزونًا: كلّ نقطة تقترح من المركز ميلًا هو $(v_i-\vb)/(r_i-\rb)$، ووزن اقتراحها $(r_i-\rb)^2$. فالبعيد عن المركز صوته أعلى.}
+\textbf{مثال باليد.} النقط $(1,1)$ و$(2,3)$ و$(3,2)$، ومركزها $(2,2)$. البسط $(-1)(-1)+0\cdot1+1\cdot0=1$، والمقام $1+0+1=2$، فـ$w=\frac12$ و$b=2-1=1$. المتبقّيات $\frac12,-1,\frac12$، ومجموعها صفر، ومجموعها مضروبة في الأبعاد $\frac12-2+\frac32=0$.
+
+\begin{thm}[قاع واحد]\label{thm:min}الخطّ في \eqref{eq:slope} يعطي أصغر خسارة، وكلّ خطّ آخر خسارته أكبر.\end{thm}
+\begin{proof}خذ خطًّا آخر $\vh_i'=\vh_i+d_i$، حيث $d_i=\alpha+\beta r_i$ لأنّ الفرق بين خطّين خطّ، و$\alpha$ و$\beta$ عددان ليسا صفرين معًا. متبقّياته $e_i+d_i$، ومجموع مربّعاتها
+\begin{equation}\label{eq:pyth}
+\sum_i(e_i+d_i)^2=\sum_ie_i^2+2\Bigl(\alpha\sum_ie_i+\beta\sum_ie_i\,r_i\Bigr)+\sum_id_i^2=\sum_ie_i^2+\sum_id_i^2 .
+\end{equation}
+اختفى الحدّ الأوسط بالشرطين \eqref{eq:two}. و$\sum_id_i^2$ صفر فقط إذا كان $\alpha+\beta r_i=0$ لكلّ $i$، وهذا يحتاج إلى أبعاد كلّها متساوية، أو إلى $\alpha=\beta=0$.\end{proof}
+\physics{الخسارة وعاء واحد له قاع واحد، لا وديان خادعة فيه. والمعادلة \eqref{eq:pyth} هي فيثاغورس: المتبقّي عموديّ على كلّ فرق بين خطّين.}
+نشر أدريان ماري لوجاندر (\en{Adrien-Marie Legendre}) الطريقة سنة 1805 ليجد مدارات المذنّبات، وسمّاها طريقة المربّعات الصغرى (\en{least squares}) \cite{leg}.
+\nextstep{عندنا صيغة. نضع فيها جدول هابل.}
+
+\section{جدول هابل}
+\want{أن نُخرج من جدوله عدده.}
+\fig{.6}{hub}{جدول هابل (24 مجرّة)، والخطّ الذي يتوقّع $v$ من $r$، والخطّ الذي يتوقّع $r$ من $v$ (القسم \ref{sec:trust}). النقطة الخضراء هي المركز $(\rb,\vb)$، ويمرّ بها الخطّان.}{fig:hub}
+من الجدول $\rb=0.911$ و$\vb=373$، والصيغة تعطي
+\begin{equation}\label{eq:first}
+w=454\ \mathrm{km/s\ per\ Mpc},\qquad b=-41\ \mathrm{km/s},\qquad \sqrt L=223\ \mathrm{km/s}.
+\end{equation}
+والانحياز صغير أمام الخطأ المعتاد، فالخطّ يكاد يمرّ بنا نحن. وصلنا إلى الخطّ نفسه بطريقين آخرين: حلّ المعادلات السويّة أدناه، وآلة المحاضرة السادسة التي لا تعرف الصيغة، تنزل من $w=b=0$ بـ$\eta=0.3$ فتقف عند العددين نفسيهما، والمشتقّتان هناك أقلّ من $10^{-12}$.
+
+لكنّ العدد المطبوع في الورقة 465، لا 454. والسبب في الصفحة 170: الشمس تتحرّك، فجزء من كلّ سرعة مقيسة هو سرعتنا نحن. فكتب هابل
+\begin{equation}\label{eq:hub}
+rK+X\cos\alpha\cos\delta+Y\sin\alpha\cos\delta+Z\sin\delta=v ,
+\end{equation}
+حيث $\alpha$ و$\delta$ مكان المجرّة في السماء (المطلع المستقيم والميل، \en{right ascension, declination})، و$K$ الميل، و$X$ و$Y$ و$Z$ مقابض ثلاثة لسرعة الشمس في ثلاثة اتّجاهات (وفي هذه المعادلة وحدها $X$ عدد لا مصفوفة).
+\physics{$(\cos\alpha\cos\delta,\ \sin\alpha\cos\delta,\ \sin\delta)$ متّجه طوله 1 يشير إلى المجرّة. وضربه النقطيّ في متّجه $(X,Y,Z)$ يعطي ما تضيفه حركتنا إلى السرعة في ذلك الاتّجاه. المجموع خطّيّ في المقابض الأربعة، وهذا كلّ ما نحتاج إليه: «خطّيّ» في الانحدار الخطّيّ تعني خطّيًّا في المقابض، لا في المدخل.}
+
+\subsection{أيّ عدد من المقابض}
+نجمع خصائص كلّ مجرّة في سطر من مصفوفة $X$ لها $n$ سطرًا و$p$ عمودًا، والمقابض في متّجه $\w$ له $p$ مركّبة. فالتوقّعات $\hat{\vel}=X\w$، والخسارة $L=\frac1n|X\w-\vel|^2$.
+\begin{thm}[المعادلات السويّة]\label{thm:normal}$\w$ يعطي أصغر خسارة إذا وفقط إذا
+\begin{equation}\label{eq:normal}
+X\T\ev=0,\qquad\text{أي}\qquad X\T X\,\w=X\T\vel .
+\end{equation}
+وإذا كانت أعمدة $X$ مستقلّة خطّيًّا فالحلّ واحد.\end{thm}
+\begin{proof}لأيّ متّجه $\uu$، الخطأ عند $\w+\uu$ هو $\ev+X\uu$، ومربّع طوله $|\ev|^2+2\,\uu\cdot(X\T\ev)+|X\uu|^2$. إذا كان $X\T\ev=0$ فهو لا يقلّ عن $|\ev|^2$. وإذا لم يكن صفرًا نأخذ $\uu=-t\,X\T\ev$ بعدد موجب صغير $t$، فيكون التغيّر $-2t|X\T\ev|^2+t^2|XX\T\ev|^2$، وهو سالب حين يصغر $t$، فلسنا في القاع. وإذا كان عندنا حلّان فالفرق بينهما $\uu$ يحقّق $X\T X\uu=0$، ومنه $|X\uu|^2=\uu\cdot X\T X\uu=0$، فـ$X\uu=0$، والاستقلال يعني $\uu=0$.\end{proof}
+\physics{كلّ ما يستطيع النموذج أن يقوله هو $X\w$، أي تركيبات من أعمدة $X$: أرض مستوية في فضاء له $n$ بعدًا. والمقيس $\vel$ خارجها. وأقرب نقطة إليه هي التي تحته عموديًّا، فالمتبقّي عموديّ على كلّ عمود. وكلمة \en{normal} هنا تعني العموديّ. وفي الخطّ البسيط لـ$X$ عمودان: عمود الآحاد يعطي $\sum e_i=0$، وعمود الأبعاد يعطي $\sum e_ir_i=0$، وهما شرطا اللوح.}
+وضعنا مكان كلّ مجرّة في السماء (من خرائط اليوم) وحللنا أربع معادلات في أربعة مجاهيل:
+\begin{center}\begin{tabular}{@{}lrr@{}}\toprule
+& \en{Hubble, p. 170} & \en{fit.py}\\\midrule
+$K$ & $+465\pm50$ & $+465$\\ $X$ & $-65\pm50$ & $-69$\\ $Y$ & $+226\pm95$ & $+235$\\ $Z$ & $-195\pm40$ & $-200$\\
+\en{mean size of the residuals (km/s)} & 150 & 150\\\bottomrule
+\end{tabular}\end{center}
+خرج $K$ نفسه وحجم المتبقّي نفسه. والفروق الصغيرة في $X$ و$Y$ و$Z$ أصغر بكثير من أخطائها، وبعضها من أنّ محاور السماء تدور ببطء: بمحاور سنة 1900 يصير $X=-66$ ولا يتغيّر $K$. وعدد هابل المدوّر الذي اقترحه في النهاية 500.
+\nextstep{وجدنا عدده. فكم نصدّقه؟}
+
+\section{هل نثق بالخطّ؟}\label{sec:trust}
+\subsection{إعادة السحب}
+لو رأى هابل 24 مجرّة أخرى لتغيّر الميل. ولا نملك غيرها، فنسحب من الجدول نفسه 24 سطرًا بالقرعة، مع الإعادة: بعضها يتكرّر وبعضها يغيب. ونحسب الخطّ، ونعيد 20000 مرّة. اسم الطريقة إعادة السحب (\en{bootstrap}) \cite{efr}. الشكل \ref{fig:boot}: الميل موجب في كلّ المرّات، وهو في تسعين من كلّ مئة بين 340 و580 تقريبًا. الصعود ثابت، والعدد تقريبيّ.
+\fig{.6}{boot}{الميل $w$ في 20000 إعادة سحب من جدول هابل. الخطّ المتّصل: $w$ من الجدول نفسه. المنطقة المظلّلة: تسعون من كلّ مئة.}{fig:boot}
+والطريقة تفترض أنّ الأسطر مستقلّة. وهي هنا ليست كذلك تمامًا: آخر أربع مجرّات من عنقود واحد هو عنقود العذراء (\en{Virgo})، ولها البعد نفسه وجزء من الحركة نفسه، وقد نبّه هابل إلى ذلك.
+
+\subsection{نقطة لم يرها}
+في الصفحة 173 مجرّة ليست في الجدول، \en{NGC 7619}، سرعتها 3779، وبعد إصلاح حركة الشمس 3910. وبالعدد 500 يكون بعدها $3910/500=7.8$ ميغا فرسخ، أربعة أضعاف أبعد نقطة في الجدول. والتقدير بطريقة أخرى نحو 7. لم يحفظ النموذج الجدول فقط، بل قال شيئًا عمّا لم يره.
+
+\subsection{ننظر إلى الرسم}
+صنع أنسكوم (\en{F. J. Anscombe}) سنة 1973 أربعة جداول، في كلّ واحد 11 نقطة، ولها كلّها الخطّ نفسه $\hat y=3+0.5\,x$ والخسارة نفسها $1.25$ \cite{ans}. وصورها: سحابة حول خطّ؛ وقوس لا خطّ؛ وخطّ تامّ أفسدته نقطة واحدة؛ وعمود من النقط على $x$ واحد تحمل ميله نقطة وحيدة. $w$ و$b$ و$L$ ثلاثة أعداد، والبيانات أكثر من ثلاثة أعداد.
+
+ولماذا تقدر نقطة واحدة على هذا؟ من \eqref{eq:slope}، $\pa w{v_i}=(r_i-\rb)/\sum_j(r_j-\rb)^2$: أثر النقطة في الميل بقدر ذراعها عن المركز. واسم هذا في الإحصاء الرافعة (\en{leverage}).
+
+\subsection{نقلب السؤال}
+نتوقّع البعد من السرعة: $\hat r=w'v+b'$. النوابض صارت أفقيّة، فالخطّ آخر. إذا رسمناه على المحاور نفسها كان ميله $1/w'=728$، لا 454 (الشكل \ref{fig:hub}). والخطّان يتطابقان فقط إذا كانت النقط كلّها على خطّ واحد (المسألة 5). فالخطّ ليس شيئًا مخفيًّا في النقط، بل جواب عن سؤال، وفي صيغتنا سؤال مضمر: كلّ الخطأ في $v$، ولا خطأ في $r$.
+\nextstep{وهذا بالذات غير صحيح في جدول هابل. الخطأ الكبير كان في $r$.}
+
+\section{خطّ صحيح وجواب خاطئ}
+\subsection{عمر من ميل}
+إذا كان $v=w\,r$ لكلّ المجرّات، وبقيت السرعات ثابتة، فالزمن منذ كانت معًا
+\begin{equation}\label{eq:age}
+t=\frac rv=\frac1w ,
+\end{equation}
+\physics{الأبعد مرّتين أسرع مرّتين، فالزمن واحد للجميع. ليس لنا مكان خاصّ: من أيّ مجرّة أخرى تُرى الصورة نفسها، لأنّ الفرق بين سرعتين $w$ في الفرق بين البعدين. وللميل وحدة واحد على زمن. واسمه اليوم ثابت هابل (\en{Hubble constant}, $H_0$).}
+وبعدد هابل
+\[\frac1w=\frac{3.086\times10^{19}\ \mathrm{km}}{465\ \mathrm{km/s}}=6.6\times10^{16}\ \mathrm s=2.1\times10^{9}\ \text{سنة}.\]
+والأرض أقدم من ذلك بمرّتين. والسرعات لم تبق ثابتة في الحقيقة، لكنّ هذا يغيّر الزمن قليلًا، ولا يصلح خطأ كهذا.
+
+\subsection{الخطأ الذي لا تراه الخسارة}
+\begin{thm}[المسطرة]\label{thm:ruler}إذا ضُربت كلّ الأبعاد في عدد $c\neq0$ صار أفضل ميل $w/c$، وبقي $b$ وكلّ توقّع وكلّ متبقٍّ والخسارة كما هي.\end{thm}
+\begin{proof}كلّ خطّ $(w,b)$ على الأبعاد $r_i$ يقابله الخطّ $(w/c,\,b)$ على الأبعاد $c\,r_i$، وتوقّعه هو نفسه: $\frac wc\cdot c\,r_i+b=w\,r_i+b$. فمجموعة الخسائر الممكنة واحدة، وأصغرها عند الخطّ المقابل.\end{proof}
+\physics{المتبقّي يقيس بعد النقط عن الخطّ، لا بعد النقط عن الحقيقة. إذا أخطأت المسطرة في كلّ الأبعاد بالنسبة نفسها انزلقت النقط والخطّ معًا، ولم يبق أثر في الخسارة. وهذا خطأ نظاميّ (\en{systematic error}). أمّا الخطأ العشوائيّ فيقع مرّة هنا ومرّة هناك، ونراه في التفرّق، ويصغر أثره إذا زادت النقط. والنظاميّ لا يصغر بزيادة النقط.}
+مسطرة هابل كانت النجوم النابضة القيفاويّة (\en{Cepheids}): زمن نبضها يعطي سطوعها الحقيقيّ، والسطوع الذي نراه يعطي بعدها. وفي الخمسينيّات بيّن والتر بادي (\en{Walter Baade}) أنّها نوعان مختلفان في السطوع، فتضاعفت الأبعاد \cite{baa}. ثمّ بيّن ساندج (\en{Allan Sandage}) أنّ بعض ما ظُنّ نجومًا ساطعة كان سحبًا من الغاز المضيء، فكبرت الأبعاد مرّة أخرى \cite{san}.
+
+\subsection{الخطّ نفسه بمسطرة أفضل}
+\fig{.6}{sn}{جدول سنة 2001: 36 مستعرًا أعظم \cite{fre}، والخطّ $v=w\,r$ بأصغر مربّعات. المربّع الصغير عند الأصل هو رسم هابل كلّه.}{fig:sn}
+في سنة 2001 نشر فريق مقراب هابل الفضائيّ جدولًا فيه 36 مستعرًا أعظم (\en{supernova})، أبعدها على 467 ميغا فرسخ \cite{fre}. خطّ من الأصل بأصغر مربّعات يعطي $w=\sum r_iv_i/\sum r_i^2=71$ (المسألة 2)، وكتبوا بعد جمع كلّ الطرق $72\pm8$. و$1/72$ يعطي $13.6$ مليار سنة.
+
+والقصّة لم تنته. في أبريل 2026 جمع تقرير عالميّ طرق قياس الأبعاد كلّها فوجد $73.50\pm0.81$، والعدد من أقدم ضوء في الكون مع نموذج الكون القياسيّ $67.24\pm0.35$. الفرق $7.1$ أضعاف الخطأ المقدّر \cite{h0dn}. إمّا خطأ نظاميّ لم نره بعد، وإمّا فيزياء لا نعرفها. ولا توجد خسارة تجيب.
+
+\section*{ما نأخذه معنا}
+\begin{enumerate}
+\item التعلّم بيانات ونموذج وخسارة، والنموذج الكبير يتدرّب بالقطع الثلاث نفسها.
+\item أفضل خطّ لوح يستقرّ: مجموع القوى صفر، ومجموع العزوم صفر. وبلغة الهندسة، المتبقّي عموديّ على كلّ ما يعرفه النموذج: $X\T\ev=0$.
+\item لأصغر المربّعات قاع واحد، وصيغة تصل إليه مباشرة. ولهذه النعمة ثمن: لا تأتي إلّا حين يكون النموذج خطّيًّا في مقابضه.
+\item نثق بعد إعادة السحب، ونقطة لم يرها النموذج، ونظرة إلى الرسم.
+\item الخسارة قاضٍ عادل والبيانات شهود. وإذا أخطأ الشهود كلّهم في الجهة نفسها أخطأ القاضي، ولم يشعر.
+\end{enumerate}
+
+\section*{سجلّ الديون}
+لماذا المربّع بالذات، ولا نقول «لأنّ الحساب سهل»؟ للمحاضرة التاسعة، مع الاحتمال. وماذا نفعل حين لا توجد صيغة للقاع؟ للمحاضرة الثامنة.
+
+\section*{مسائل}
+\begin{enumerate}
+\item (باليد) النقط $(0,1)$ و$(1,1)$ و$(2,4)$. أوجد $w$ و$b$ و$L$، وتأكّد من الشرطين.
+\item (خطّ من الأصل) النموذج $\vh_i=w_0r_i$ بلا انحياز. برهن أنّ $w_0=\sum_ir_iv_i/\sum_ir_i^2$. أيّ شرطي اللوح ضاع؟ لجدول هابل $\sum r_iv_i=12514$ و$\sum r_i^2=29.52$. احسب $w_0$، واشرح لماذا يختلف عن 454.
+\item (الوحدات) أوجد $1/w$ بالسنين لـ$w=72$. وإذا قسنا البعد بمليون سنة ضوئيّة، فكم يصير $w=72$؟
+\item (الوسيط) بيّن أنّ مشتقّة $\sum_i|b-v_i|$، في غير مكان النقط، هي عدد النقط التي تحت $b$ ناقص عدد التي فوقه. استنتج أنّ القاع عند الوسيط إذا كان $n$ فرديًّا. وماذا إذا كان زوجيًّا؟
+\item (الخطّان) لتوقّع $v$ من $r$ الميل $w$، ولتوقّع $r$ من $v$ الميل $w'$. برهن أنّ $0\le w\,w'\le1$، ومتى يساوي 1. احسبه لجدول هابل.
+\item (الرافعة) برهن أنّ $\pa w{v_i}=(r_i-\rb)/S$ حيث $S=\sum_j(r_j-\rb)^2$. لجدول هابل $S=9.58$. زادت سرعة \en{NGC 4649} ($r=2.0$) بمئة، ثمّ سرعة \en{NGC 4826} ($r=0.9$) بمئة. كم يتغيّر الميل في كلّ مرّة؟
+\item (أخطاء المسطرة) (أ) كلّ الأبعاد زادت بعدد ثابت $\delta$. ماذا يحدث لـ$w$ و$b$ و$L$؟ (ب) كلّ الأبعاد ضُربت في $c$، والنموذج $\vh=w r+u r^2+b$. ماذا يحدث؟ (ج) نصف الأبعاد فقط ضُرب في 2. هل تراه الخسارة؟
+\item (برمجة) أخرج عدد هابل 465 من جدوله في نحو عشرة أسطر.
+\end{enumerate}
+
+\section*{الحلول}
+\begin{enumerate}
+\item $\rb=1$ و$\vb=2$. البسط $(-1)(-1)+0\cdot(-1)+1\cdot2=3$، والمقام 2، فـ$w=1.5$ و$b=2-1.5=0.5$. المتبقّيات $0.5-1=-0.5$، و$2-1=1$، و$3.5-4=-0.5$. مجموعها صفر. ومجموعها في الأبعاد $0+1-1=0$. و$L=(0.25+1+0.25)/3=0.5$.
+\item $L=\frac1n\sum(w_0r_i-v_i)^2$، ومشتقّتها $\frac2n\sum(w_0r_i-v_i)r_i=0$، فـ$w_0\sum r_i^2=\sum r_iv_i$. هذا شرط العزوم وحده. وشرط القوى ضاع، لأنّ اللوح مثبّت بمسمار عند الأصل: المسمار يحمل القوّة الباقية، ولا عزم له لأنّ ذراعه صفر. $w_0=12514/29.52=424$. وبالعلاقة $\sum r_iv_i=w\sum r_i^2+b\,n\rb$، وهي شرط العزوم للخطّ ذي الانحياز، نجد $w_0=w+b\,n\rb/\sum r_i^2=454-41\cdot24\cdot0.911/29.52=424$. الانحياز السالب أنزل الخطّ عند الأصل، فإذا رفعناه إلى الصفر نقص الميل.
+\item $1/72$: $3.086\times10^{19}/72=4.29\times10^{17}$ ثانية، والسنة $3.156\times10^{7}$ ثانية، فالزمن $1.36\times10^{10}$ سنة. والميغا فرسخ $3.26$ مليون سنة ضوئيّة، فالميل لكلّ مليون سنة ضوئيّة $72/3.26=22$ كيلومترًا في الثانية. العدد تغيّر والتوقّعات لم تتغيّر: هذه هي المبرهنة \ref{thm:ruler} بـ$c=3.26$.
+\item $|b-v_i|$ ميله $+1$ إذا كان $v_i<b$ و$-1$ إذا كان $v_i>b$. فالمجموع يهبط ما دامت النقط التي فوق $b$ أكثر، ويصعد بعد ذلك. وإذا كان $n$ فرديًّا انقلبت الإشارة عند النقطة الوسطى بالضبط. وإذا كان زوجيًّا فالمشتقّة صفر بين النقطتين الوسطيين، وكلّ عدد بينهما قاع: القاع هنا ليس وحيدًا، بخلاف المربّع. وبلغة القوى: كلّ نقطة تشدّ بالقوّة نفسها مهما بعدت، فلا يهمّ إلّا العدد.
+\item نكتب $C=\sum(r_i-\rb)(v_i-\vb)$ و$S_r=\sum(r_i-\rb)^2$ و$S_v=\sum(v_i-\vb)^2$. $w=C/S_r$ و$w'=C/S_v$، فـ$ww'=C^2/(S_rS_v)$. وهو مربّع جيب تمام الزاوية بين المتّجهين $(r_i-\rb)$ و$(v_i-\vb)$ (المحاضرة الثالثة)، فهو بين 0 و1، ويساوي 1 إذا كان المتّجهان على استقامة واحدة، أي إذا كانت النقط كلّها على خطّ. لجدول هابل $ww'=454/728=0.62$. واسم هذا العدد في الإحصاء $R^2$.
+\item في \eqref{eq:slope} تظهر $v_i$ في البسط في حدّها وفي $\vb$. وحدّ $\vb$ يختفي لأنّ $\sum_j(r_j-\rb)=0$، فالبسط $\sum_j(r_j-\rb)v_j$، ومشتقّته بالنسبة إلى $v_i$ هي $r_i-\rb$. الأولى: $100\cdot(2.0-0.911)/9.58=+11.4$. والثانية: $100\cdot(0.9-0.911)/9.58=-0.12$. الخطأ نفسه، والأثر أصغر نحو مئة مرّة، لأنّ الثانية تقف عند محور الدوران.
+\item (أ) $w(r_i+\delta)+(b-w\delta)=w r_i+b$: الميل نفسه، والانحياز $b-w\delta$، والخسارة نفسها. (ب) $w\to w/c$ و$u\to u/c^2$، والتوقّعات والخسارة نفسها. وعمومًا كلّ تحويل خطّيّ قابل للعكس في الخصائص، $X\to XA$، تبتلعه المقابض، $\w\to A^{-1}\w$. (ج) نعم عادة: لا يوجد تحويل واحد للمقابض يصلح النصفين معًا، فتخرج النقط عن الخطّ ويكبر التفرّق. الخسارة ترى الأخطاء التي تختلف من نقطة إلى نقطة، ولا ترى ما تشترك فيه النقط كلّها.
+\item الجدول في \en{\texttt{sim/data.py}}:
+\begin{english}\begin{lstlisting}
+import numpy as np
+from data import r, v, alpha, delta          # table 1 of Hubble and the places in the sky (radians)
+X = np.c_[r, np.cos(alpha) * np.cos(delta), np.sin(alpha) * np.cos(delta), np.sin(delta)]
+w = np.linalg.solve(X.T @ X, X.T @ v)        # the normal equations
+e = X @ w - v
+print(w.round())                             # [ 465.  -69.  235. -200.]
+print(abs(e).mean().round())                 # 150.0
+print(abs(X.T @ e).max() < 1e-9)             # True: the residual stands upright on every column
+\end{lstlisting}\end{english}
+\end{enumerate}
+
+\section*{الأسماء ومصادرها}
+الأسماء العربيّة من المعاجم، ومعها الاسم الإنجليزيّ. الرموز: \en{A} المعاجم الموحّدة للمنظّمة العربيّة للتربية والثقافة والعلوم (\en{ALECSO})، و\en{D} مجمع اللغة العربيّة بدمشق، و\en{C} مجمع القاهرة، و\en{S} معجم «سوار» \cite{arabterm}. والشرطة: لم نجد الاسم نفسه في المعاجم، فاستعملنا الشائع مع الإنجليزيّ.
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{3.6cm}ll@{\hspace{3mm}}>{\raggedleft\arraybackslash}p{3.2cm}ll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+الانحدار الخطّيّ & \en{linear regression} & \en{S} & المعادلات السويّة & \en{normal equations} & \en{C}\\
+المتبقّي & \en{residual} & \en{A} & التغاير & \en{covariance} & \en{A D}\\
+دالّة الخسارة & \en{loss function} & \en{S} & التباين & \en{variance} & \en{A}\\
+المربّعات الصغرى & \en{least squares} & \en{A C} & الوسيط & \en{median} & \en{A}\\
+الخطأ النظاميّ & \en{systematic error} & \en{A D} & إعادة السحب & \en{bootstrap} & \en{--}\\
+الانزياح نحو الأحمر & \en{redshift} & \en{D} & فرسخ فلكيّ & \en{parsec} & \en{A D}\\
+ثابت هابل & \en{Hubble constant} & \en{--} & القيفاويّات & \en{Cepheids} & \en{A}\\
+المستعر الأعظم & \en{supernova} & \en{--} & الرافعة & \en{leverage} & \en{--}\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{hub} E. Hubble, \emph{A relation between distance and radial velocity among extra-galactic nebulae}, Proc. Natl. Acad. Sci. USA \textbf{15}, 168 (1929). Table 1 on p.~169, the equation and the results on p.~170, the average residuals on p.~171, NGC 7619 on p.~173. \href{https://doi.org/10.1073/pnas.15.3.168}{doi:10.1073/pnas.15.3.168}
+\bibitem{lem} G. Lemaître, \emph{Un univers homogène de masse constante et de rayon croissant}, Ann. Soc. Sci. Bruxelles A \textbf{47}, 49 (1927).
+\bibitem{leg} A.-M. Legendre, \emph{Nouvelles méthodes pour la détermination des orbites des comètes}, Courcier, Paris (1805), appendix \emph{Sur la méthode des moindres quarrés}.
+\bibitem{efr} B. Efron, \emph{Bootstrap methods: another look at the jackknife}, Ann. Stat. \textbf{7}, 1 (1979). \href{https://doi.org/10.1214/aos/1176344552}{doi:10.1214/aos/1176344552}
+\bibitem{ans} F. J. Anscombe, \emph{Graphs in statistical analysis}, Am. Stat. \textbf{27}, 17 (1973). \href{https://doi.org/10.1080/00031305.1973.10478966}{doi:10.1080/00031305.1973.10478966}
+\bibitem{baa} W. Baade, \emph{The period-luminosity relation of the Cepheids}, Publ. Astron. Soc. Pac. \textbf{68}, 5 (1956). \href{https://doi.org/10.1086/126870}{doi:10.1086/126870}
+\bibitem{san} A. Sandage, \emph{Current problems in the extragalactic distance scale}, Astrophys. J. \textbf{127}, 513 (1958). \href{https://doi.org/10.1086/146483}{doi:10.1086/146483}
+\bibitem{fre} W. L. Freedman \emph{et al.}, \emph{Final results from the Hubble Space Telescope Key Project to measure the Hubble constant}, Astrophys. J. \textbf{553}, 47 (2001). \href{https://arxiv.org/abs/astro-ph/0012376}{arXiv:astro-ph/0012376}
+\bibitem{h0dn} H0DN Collaboration, \emph{The Local Distance Network: a community consensus report on the measurement of the Hubble constant at $\sim$1\% precision}, Astron. Astrophys. \textbf{708}, A166 (2026). \href{https://doi.org/10.1051/0004-6361/202557993}{doi:10.1051/0004-6361/202557993}
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}
+\end{english}\end{thebibliography}
+\end{document}

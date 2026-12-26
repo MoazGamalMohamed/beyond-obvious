@@ -1,0 +1,101 @@
+1|1929, on a mountain in California. In front of Edwin Hubble are twenty-four spots of light. For each spot, two numbers: its distance and its speed.
+2|He put the points on paper. Scattered, as if someone had spilled them. Then he drew one line among them.
+3|The line said: the farther the galaxy, the faster it moves away from us. And physicists read in it that the universe is expanding!
+4|But the same line said something else. The age of the universe: two billion years. And the Earth that Hubble stands on is four and a half billion years old!
+5|Did he draw a bad line? No. Today we repeat his calculation from his table, and his own number comes out. It was the best line for those points.
+6|So how can the line be the best line, and the answer be wrong by a factor of about seven?
+7|Today we ask three questions. First: what is a learning problem made of?
+8|Second: which line is the best, and how do we find it?
+9|Third: when do we trust it, and when not?
+10|This is the simplest model of the course. But the large models are trained with the very same three pieces.
+101|What do we want now? To turn Hubble's story into a problem that a machine can solve. Three pieces are enough.
+102|The first piece: the data. A table of twenty-four rows. In each row an input and a target. The input is the distance, the target is the speed.
+103|The unit of distance is a million parsecs. Light needs more than three million years to cross it.
+104|The speed we know from the colour of light. An ambulance sounds lower as it moves away, because its waves are stretched. So is light: its colour shifts to the red. A redshift.
+105|A negative speed means that the galaxy is approaching. Five in the table approach us, among them our neighbour Andromeda.
+106|The second piece: the model. A guess with knobs. Multiply the distance by a weight, add the bias, and out comes the predicted speed. We put a hat on it, so that we do not confuse it with the measured one.
+107|It is the neuron of Lecture 1, without a threshold. And here the weight has a meaning: how much the speed grows with every million parsecs. The bias is the speed at distance zero.
+108|The third piece is one number that says how wrong we are. Start with one point: predicted minus measured. This is the residual.
+109|How do we gather twenty-four errors into one number? First idea: add them as they are.
+110|That is a trap! A positive error erases a negative one. Look at this flat line: its errors add up to zero, and it knows nothing about distance!
+111|So we square every error and take the average. A square is never negative. And twice the error costs four times as much. Its name is the mean squared error.
+112|Any number of this kind, measuring the error of the whole model, is called the loss function.
+113|Data, model, loss. And all of learning is one line: find the knobs that make the loss as small as possible.
+201|What do we want now? To understand what the square asks for before we obey it. So take a model simpler than a line: one number for all points.
+202|Five measurements: one, two, two, three, and twelve. Which single number represents them?
+203|Write the loss and differentiate. The derivative is twice the average error. Set it to zero, and the number is the mean: four.
+204|If we use the absolute value instead of the square, the error without its sign, we get the number that stands in the middle: two. It is called the median.
+205|Look at the faraway number. It pulled the mean towards it, and the median did not move. So the loss is not a small detail. It is the question we ask the data.
+206|Now a picture from physics. A straight board, and from every point a vertical spring to the board. The farther the board is from a point, the harder that spring pulls.
+207|The energy of a spring grows as the square of its stretch. So the sum of the squares is the energy of all the springs! And the best line is the place where the board comes to rest.
+208|When is a body at rest? When the forces add up to zero and the torques add up to zero. Two conditions, and we have two knobs. Remember them, for they are about to come out of the derivative.
+301|What do we want now? To know where the board comes to rest, as an equation.
+302|Turn the bias alone. All predictions rise together by the same amount. The derivative is twice the average error. Set it to zero. This is the condition on the forces!
+303|Turn the weight alone. A far point rises more, in proportion to its distance. So each error is multiplied by its distance before we average. Set it to zero. This is the condition on the torques!
+304|The first condition gives us a present. The average prediction equals the average measurement. So the line passes through the centre of the points: the average distance and the average speed.
+305|Move the origin to the centre and measure everything from there. One knob is left: the slope.
+306|Put it in the second condition and solve. The slope is a fraction. On top: the sum of the deviation of the distance times the deviation of the speed. Below: the sum of the squared deviation of the distance.
+307|What does it say? The top asks: do they grow together? If they do, the term is positive; if they oppose each other, negative. Its average is called the covariance.
+308|The bottom asks: how spread out are the distances? Its average is called the variance.
+309|If all points are at one distance, the bottom is zero and the slope is lost. That is fair: whoever stands in one place cannot know how the mountain slopes.
+310|Try it by hand. Three points with centre two, two. The top is one, the bottom is two. So the slope is a half and the bias is one.
+311|Check. The errors: a half, minus one, a half. Their sum is zero. Multiply each error by its distance: a half, minus two, one and a half. Zero again! The board is at rest.
+312|One objection remains. The derivative is zero at the bottom, and also at a peak. Who guarantees that we are at the bottom? Move the line to any other line and see.
+313|The new error is the old one plus the difference between the two lines. Square it: the old squared, the difference squared, and a mixed term between them.
+314|The difference between two lines is itself a line: a constant plus a number times the distance. And the two conditions say that each of these against the errors gives zero. The mixed term disappears!
+315|What remains is the old loss plus squares. So every move raises the loss. It is one bowl with one bottom. And the proof is Pythagoras once again.
+316|Legendre published it in 1805, to find the orbits of comets. He called it the method of least squares.
+401|What do we want now? To take Hubble's table and get his number.
+402|Put the twenty-four rows into the equation. The slope: 454. Every million parsecs adds 454 kilometres per second to the speed.
+403|The bias is minus 41. It is small beside the typical error, which is 223. So the line almost passes through us: distance zero, speed zero.
+404|Now ask the machine of Lecture 6, which never saw our equation: what are the two derivatives of the loss here? Zero and zero. We are at the bottom.
+405|But Hubble's paper says 465. Close to our number, but not our number. And in this course we do not accept the word "close".
+406|Open the paper. Hubble was not standing still! The Sun carries us along at hundreds of kilometres per second. So part of the speed we measure is our own.
+407|So he added three knobs to the model: the velocity of the Sun in the three directions. What multiplies them we know from the place of the galaxy in the sky.
+408|Now each galaxy has four features, and we have four knobs. We write all predictions in one line: the data matrix times the weight vector.
+409|How do we solve for four knobs? With geometry. All measured speeds are one arrow. All predictions are another arrow.
+410|Everything the model can say lies on a flat ground, made by the columns of the matrix. The arrow of the measurements rises above it. Where is the nearest point? Straight below!
+411|So the arrow of errors is perpendicular to every column of the matrix. And perpendicular means that the dot product is zero. We write it for all columns at once.
+412|Rearrange, and out come four equations in four unknowns. They are called the normal equations.
+413|Notice: the two conditions of the board are the same thing. The simple line has two columns: the column of ones gives the condition on the forces, the column of distances gives the condition on the torques.
+414|Now write down the place of every galaxy in the sky, and solve. 465! The number printed in the paper.
+415|His average size of the error is 150. Ours is 150. After nearly a century, the same table says the same thing.
+501|What do we want now? To know how far to believe this line. We have three tests and a warning.
+502|The first test: what if Hubble had seen other galaxies? We have only these. So we draw twenty-four rows from the same table by lot. Some repeat, some are missing. And we draw the line anew.
+503|We repeat this thousands of times. It is called the bootstrap.
+504|All the lines go up! But the slope swings: ninety of every hundred are between 340 and 580. The rise is firm, the number is approximate.
+505|The second test is harder: a point the line has never seen. A galaxy faster than anything in the table. The line said it is eight million parsecs away, four times the farthest point it had.
+506|They estimated its distance in another way and found about seven. The model said something about what it had not seen, and was not far off. This is the difference between memorising and learning.
+507|The third test: look! Anscombe made these four tables in 1973. The same slope, the same bias, the same loss.
+508|And these are their pictures. A cloud. A curve. A line spoiled by one point. And a column carried by a single point. The numbers are not enough. Always draw!
+509|Why can one point do all this? Remember the board. Whoever pulls far from the centre has the larger torque. Like a door handle: the farther it is from the hinge, the easier the push.
+510|Now the warning. Turn the question around: we know the speed and predict the distance. Do we get the same line?
+511|No! We get 728. Because the springs are now horizontal. The line is not something hidden in the points. It is the answer to a question, and every question has its own line.
+601|Back to the puzzle. We want to know where Hubble went wrong.
+602|First, how does the line tell the age of the universe? A galaxy twice as far is twice as fast. So distance over speed is one number for all: one over the slope. That long ago, everything was together.
+603|Calculate it with Hubble's slope, if the speeds stayed constant. Two billion years. And the Earth is more than twice as old!
+604|The equation is right. The bottom is the bottom. We have checked the model and the loss. One piece is left that we have not checked: the data.
+605|Suppose that all distances are seven times too small. Correct them: the distance becomes seven times larger, the slope becomes a seventh. And the slope times the distance? Unchanged!
+606|So the prediction has not changed, nor the error, nor the loss. The slope is wrong by a factor of seven, and the loss sees nothing!
+607|Because the error is in the ruler itself, not in the measurements. It always leans the same way. It is called a systematic error.
+608|Hubble's ruler was pulsating stars, whose brightness we know from the time of their pulse. In the 1950s it turned out that they are two kinds, not equally bright. Correction followed correction, and the distances grew.
+609|2001. Thirty-six exploding stars, the farthest at 467 million parsecs. And the whole of Hubble's plot? This dot in the corner.
+610|Put their table into our own equation. Out comes 71. After combining all methods they wrote 72. So the time became about fourteen billion years. The Earth is younger than the universe. At last!
+611|The story is not over. In April 2026 a worldwide team combined all the rulers: 73.5. And the oldest light in the universe says 67.
+612|The gap is seven times the estimated error. Is it a systematic error we have not seen? Or physics we do not know? Nobody knows. And no loss function can answer.
+613|And this is the message. Learning finds the best knobs for the data you gave it. It never asks where they came from. That question is yours.
+701|This is the whole board. Back to our three questions.
+702|What is a learning problem made of? Data, a model with knobs, and a loss that measures the error.
+703|Which line is the best? The one where forces and torques balance. Its errors are perpendicular to everything the model knows. And it is one bottom, with no other.
+704|When do we trust it? Draw again, test it on a point it has not seen, and look at the plot. Then ask about the ruler.
+705|And the thread that joins them: the loss is a fair judge, the data are the witnesses. If all the witnesses are wrong in the same direction, the fairest judge in the world is wrong.
+706|The ledger of debts. Why the square in particular? In Lecture 9, with probability. What do we do when there is no equation for the bottom? In Lecture 8.
+707|Answer from memory. A line whose errors are all positive. Can it be the best?
+708|No. All the springs pull it down. Lower it a little and the loss gets smaller.
+709|If we double all the distances, what happens to the slope and to the loss?
+710|The slope becomes half. The loss does not change.
+711|Why is the arrow of errors perpendicular to the columns?
+712|Because the nearest point on the ground is the one straight below us.
+713|With the lecture comes its file: Hubble's complete table, the proofs, and the problems with solutions. Get Hubble's number with your own hands, in ten lines.
+714|In Lecture 8 we lose the equation. A mountain in the fog, and we see only what is under our feet. We will roll to the bottom, and see how a slightly larger step explodes.
+715|Until then, when you see a line among points, do not only ask: is the line right? Ask: who made the ruler? See you next time.
