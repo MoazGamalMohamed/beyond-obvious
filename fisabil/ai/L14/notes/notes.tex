@@ -1,0 +1,232 @@
+% notes.tex: written notes of Lecture 14 of the course on artificial intelligence (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\newcommand{\h}{\mathbf h}\newcommand{\g}{\mathbf g}\newcommand{\vel}{\mathbf v}\newcommand{\num}[1]{#1}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 14}}\fancyhead[L]{\small\textarabic{أن يعمل التدريب فعلًا}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\newcommand{\vh}{\hat v}\newcommand{\rb}{\bar r}\newcommand{\vb}{\bar v}\newcommand{\ev}{\mathbf e}\newcommand{\T}{^{\top}}\newcommand{\pa}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\dd}{\mathbf d}\newcommand{\qq}{\mathbf q}\newcommand{\gb}{\mathbf g}\newcommand{\lmax}{\lambda_{\max}}\newcommand{\lmin}{\lambda_{\min}}
+\newcommand{\rl}[1]{\left[#1\right]_{+}}
+
+
+\newcommand{\dl}{\boldsymbol\delta}\newcommand{\s}{\mathbf s}
+\newcommand{\gB}{\g_{B}}\newcommand{\cE}[1]{\left\langle #1\right\rangle}\newcommand{\sg}{\sigma_{g}}
+\begin{center}{\LARGE\bfseries أن يعمل التدريب فعلًا}\\[7pt]{\large الذكاء الاصطناعيّ من الصفر (\en{Artificial intelligence from zero})، المحاضرة 14}\end{center}
+
+\section*{خريطة المحاضرة}
+ثلاث شبكات، في كلّ منها عشر طبقات مخفيّة من مئة عَصَبون. الصور واحدة والبرنامج واحد، والفرق بينها عدد واحد: عرض القرعة التي نأخذ منها الأوزان الأولى. بنصف العرض الصحيح لا تتعلّم شيئًا: تخطئ في $90\%$ كمن يخمّن. وبضعفه تصير الخسارة لانهاية في الخطوة الثالثة. وبه تتعلّم وتخطئ في $3.3\%$. وكلّ المحاضرة جواب واحد بأشكال مختلفة: ما يمرّ في طبقات كثيرة يُضرب مرّات كثيرة، فيجب أن يبقى العامل قريبًا من $1$.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.0cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{3.8cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & من أين نبدأ؟ & $\sigma^2=2/n$ تحفظ الذهاب والرجوع (المبرهنتان \ref{thm:loud} و\ref{thm:back}) & وإذا أخطأنا البداية؟\\
+2 & كيف ننجو من بداية خاطئة؟ & تسوية الحزمة لا ترى مقياس الأوزان (المبرهنة \ref{thm:level}) & ومن نام من العَصَبونات؟\\
+3 & كيف نوقظ النائم؟ & الأعداد لا تكون كلّها تحت متوسّطها & كم يخطو كلّ مقبض؟\\
+4 & خطوة لكلّ مقبض & الميل على حجمه المعتاد: آدم (المبرهنة \ref{thm:adam}) & كيف نعرف أنّ البرنامج سليم؟\\
+5 & كيف نفحص؟ & ثلاثة فحوص قبل التدريب & عَصَبون لا يهمّه المكان؟\\\bottomrule
+\end{tabular}\end{center}
+
+الأحرف: $W$ أوزان طبقة، صفّ لكلّ عَصَبون، و$W_{ij}$ وزن المدخل $j$ عند العَصَبون $i$. $\sigma$ الانحراف المعياريّ للقرعة التي نأخذ منها الأوزان. $n$ عدد مداخل الطبقة، و$n_l$ عدد عَصَبونات الطبقة $l$، و$n_0$ عدد أعداد الصورة. $\h_l$ أجوبة الطبقة $l$، و$\s$ مجاميعها قبل المقوّم الخطّيّ (\en{ReLU})، و$\rl{s}=\max(s,0)$ المقوّم. $q_l$ جهارة الطبقة: متوسّط مربّع أجوبتها. $L$ الخسارة، و$\eta$ معدّل التعلّم. $g$ ميل الخسارة مع مقبض واحد، و$\cE{\cdot}$ المتوسّط على كلّ القرعات. الصور من \en{MADBase} \cite{maddata}، والتقسيم من المحاضرة الثالثة عشرة: $50000$ للتدريب و$10000$ للتحقّق و$10000$ للاختبار.
+
+\section{التفاعل المتسلسل}
+\want{أن نعرف لماذا ماتت واحدة وانفجرت الأخرى.}
+في المفاعل النوويّ كلّ نيوترون يطلق غيره. إذا أطلق أقلّ من واحد في المتوسّط انطفأ التفاعل، وإذا أطلق أكثر انفجر. والشبكة العميقة مثله: كلّ طبقة تسلّم الإشارة إلى التي بعدها مضروبة في عامل. ونقيس الإشارة بجهارتها:
+\begin{equation}\label{eq:q}q_l=\frac1{n_l}\sum_{i=1}^{n_l}h_{l,i}^2,\qquad \s=W\h_{l-1},\qquad h_{l,i}=\rl{s_i} .\end{equation}
+الأولى متوسّط مربّع الأجوبة، مثل شدّة الصوت. والثانية كلّ عَصَبون يجمع مداخله مضروبة في أوزانه (والانحياز يبدأ من الصفر). والثالثة المقوّم: يمرّر الموجب ويسكت السالب.
+\begin{thm}[الذهاب]\label{thm:loud}لتكن أوزان كلّ طبقة قرعات مستقلّة من توزيع متناظر حول الصفر، تباينه $\sigma^2$. فلأيّ صورة
+\begin{equation}\label{eq:loud}\cE{q_l}=\tfrac12\,n_{l-1}\,\sigma^2\,\cE{q_{l-1}} .\end{equation}\end{thm}
+\begin{proof}نثبّت $\h=\h_{l-1}$. الأوزان مستقلّة ومتوسّطها صفر، فتختفي الحدود المختلطة:
+\[\cE{s_i^2}=\sum_{j,k}\cE{W_{ij}W_{ik}}h_jh_k=\sigma^2\sum_jh_j^2=n_{l-1}\sigma^2q_{l-1} .\]
+وإذا قلبنا إشارة كلّ أوزان العَصَبون $i$ لم تتغيّر القرعة، وانقلبت إشارة $s_i$. فـ$\rl{s_i}^2$ و$\rl{-s_i}^2$ لهما المتوسّط نفسه، ومجموعهما $s_i^2$ دائمًا. فمتوسّط كلّ منهما نصف $\cE{s_i^2}$. ونأخذ المتوسّط على أوزان الطبقات السابقة، وهي مستقلّة عن $W$.\end{proof}
+\physics{ثلاثة عوامل. $n$: كلّ مدخل يضيف مربّعه، كما تُجمع مربّعات الضجيج في المشية العشوائيّة. $\sigma^2$: قوّة الوزن الواحد. و$\frac12$: ما أسكته المقوّم. والعامل نفسه في كلّ طبقة، فأثره أسّيّ: هذا هو التفاعل المتسلسل.}
+نريد العامل واحدًا:
+\begin{equation}\label{eq:he}\sigma_*^2=\frac2n .\end{equation}
+فالاثنان ثمن النصف الذي نام. وإذا بدأنا بعرض $\sigma$ آخر فبعد $l$ طبقة $\cE{q_l}=(\sigma/\sigma_*)^{2l}q_0$. بالضعف وعشر طبقات $4^{10}\approx10^6$، وبالنصف $10^{-6}$.
+
+والرسالة الراجعة؟ نبدأ في آخر الشبكة بعمود $\uu$ هو ميل الخسارة مع أجوبة الطبقة الأخيرة، ونرجع به إلى المدخل بقاعدة السلسلة (المحاضرة الثانية عشرة): نضرب في الأوزان نفسها، ونمرّ من الأبواب نفسها.
+\begin{thm}[الرجوع]\label{thm:back}ليكن عند كلّ عَصَبون باب $d_i=1$ إذا $s_i>0$، و$0$ إذا $s_i<0$، وقرعة عادلة إذا $s_i=0$. ولتكن الأوزان كما في المبرهنة \ref{thm:loud}، ولتكن أعداد $\uu$ قرعات متوسّطها صفر وتباينها $c$، مستقلّة بعضها عن بعض وعن الأوزان. فمتوسّط مربّع الميل مع عدد من أعداد المدخل
+\begin{equation}\label{eq:back}\frac1{n_0}\Big\langle\Big|\pa{L}{\h_0}\Big|^2\Big\rangle=c\prod_{l=1}^{K}\tfrac12\,n_l\,\sigma_l^2 ,\end{equation}
+حيث $K$ عدد الطبقات و$\sigma_l$ عرض قرعة الطبقة $l$.\end{thm}
+\begin{proof}لتكن $D_l$ مصفوفة الأبواب، قطريّة، و$A_l=D_lW_lA_{l-1}$ و$A_0$ مصفوفة الوحدة. قاعدة السلسلة تقول $\partial L/\partial\h_0=A_K\T\uu$. وأعداد $\uu$ غير مترابطة، فـ$\cE{|A_K\T\uu|^2}=c\,\cE{\|A_K\|^2}$، و$\|A\|^2$ مجموع مربّعات كلّ أعداد $A$.
+نثبّت كلّ ما قبل الطبقة $l$. الصفّ $i$ من $D_lW_l$ هو $d_i\w_i\T$، و$\w_i$ أوزان العَصَبون. إذا قلبنا $\w_i$ إلى $-\w_i$ انقلب $s_i$ وصار الباب المفتوح مغلقًا والمغلق مفتوحًا، وبقي $\w_i\w_i\T$. فالباب مفتوح في نصف الحالات، أيًّا كان $\w_i\w_i\T$:
+\[\cE{d_i^2\,\w_i\w_i\T}=\tfrac12\cE{\w_i\w_i\T}=\tfrac12\sigma_l^2\,I .\]
+فمربّع الصفّ $i$ من $A_l$ متوسّطه $\frac12\sigma_l^2\|A_{l-1}\|^2$، ونجمع $n_l$ صفًّا: $\cE{\|A_l\|^2}=\frac12n_l\sigma_l^2\cE{\|A_{l-1}\|^2}$. ونبدأ بـ$\|A_0\|^2=n_0$.\end{proof}
+\physics{نصف الأبواب مفتوح في الرجوع أيضًا، والأوزان نفسها. فالعامل نفسه، إلّا أنّ $n_l$ هنا عدد عَصَبونات الطبقة لا عدد مداخلها. وإذا كان عرض الطبقات متساويًا فلا فرق. وإذا اختلف فالضربان يختلفان في الطرفين فقط: حاصل الذهاب فيه $n_0n_1\cdots n_{K-1}$ وحاصل الرجوع $n_1\cdots n_K$، ونسبتهما $n_K/n_0$ مهما كثرت الطبقات. فمن حفظ الذهاب لم يتلاشَ عنده الرجوع ولم ينفجر. هكذا نسدّد دين المحاضرة الثانية عشرة: تلاشي التدرّج وانفجاره (\en{vanishing and exploding gradient}).}
+الفرض أنّ $\uu$ مستقلّ عن الأوزان تقريب: في الشبكة الحقيقيّة يعتمد $\uu$ على الجواب. فنفحصه بالقياس.
+\fig{.50}{chain}{الجهارة بعد عبور $l$ طبقة، في سلسلة من 30 طبقة عرضها 200، لثلاثة عروض للبداية. الأشكال المفتوحة: الذهاب. الصغيرة المملوءة: الرجوع من الآخر. الخطوط: $(\sigma/\sigma_*)^{2l}$.}{fig:chain}
+\textbf{الفحص.} الشكل \ref{fig:chain}: بعد 30 طبقة وعامل عرض $0.8$ القياس $1.7\times10^{-6}$ والقانون $1.5\times10^{-6}$، وبعامل $1.25$ القياس $7.5\times10^5$ والقانون $6.5\times10^5$. والنصف مقيسًا على مليون عدد $0.5007$.
+
+هذه تهيئة الأوزان (\en{weight initialization})، والوصفة \eqref{eq:he} للمقوّم الخطّيّ كتبها هي وزملاؤه (\en{K. He et al.}) \cite{he}.
+
+\textbf{التجربة.} تسعة عروض للبداية، وثلاث قرعات لكلّ منها، و$500$ خطوة من $100$ صورة، و$\eta=0.05$ (الشكل \ref{fig:window}، المربّعات). من $0.7$ إلى $1.2$ تتعلّم الشبكة، ومن $0.5$ فما دون ومن $1.5$ فما فوق تبقى عند التخمين. نافذة ضيّقة، و$1$ في داخلها.
+\nextstep{نعرف البداية الصحيحة. لكنّ الأوزان تتغيّر مع التدريب، فمن يحرس العامل بعد البداية؟}
+
+\section{التسوية}
+\want{أن تنجو الشبكة حتّى لو أخطأنا البداية.}
+معلّم وضع امتحانًا صعبًا وآخر وضع امتحانًا سهلًا. لنقارن الدرجات نطرح متوسّط الصفّ ونقسم على انحرافه المعياريّ. نفعل هذا عند كلّ عَصَبون، والصفّ هو الحزمة. لتكن $s_1,\dots,s_B$ مجاميعه أمام صور الحزمة:
+\begin{equation}\label{eq:bn}\mu=\frac1B\sum_is_i,\qquad \tau^2=\frac1B\sum_i(s_i-\mu)^2,\qquad z_i=\frac{s_i-\mu}{\tau},\qquad s_i'=a\,z_i+b .\end{equation}
+$\mu$ متوسّط الصفّ، و$\tau$ انحرافه المعياريّ، و$z_i$ الدرجة بعد التسوية، بلا وحدة. ثمّ مقبضان يتعلّمان: $a$ يضرب و$b$ يضيف، فيختار العَصَبون مستواه بنفسه. وفي البرنامج نقسم على $\sqrt{\tau^2+10^{-5}}$ حتّى لا نقسم على صفر. هذه تسوية الحزمة (\en{batch normalization}) لإيوفي وسيغيدي \cite{bn}.
+\begin{thm}[ما تعطيه التسوية]\label{thm:level}لتكن $\tau>0$.
+\emph{(أ)} متوسّط $z_i$ صفر، ومتوسّط مربّعها $1$.
+\emph{(ب)} إذا ضربنا كلّ الأوزان الداخلة إلى العَصَبون في $c>0$ لم تتغيّر $z_i$، ولم تتغيّر الخسارة.
+\emph{(ج)} في الحزمة صورة عندها $z_i>0$ وأخرى عندها $z_i<0$.
+\emph{(د)} ليكن $\w$ عمود الأوزان الداخلة و$\g$ ميل الخسارة معها. فـ$\w\cdot\g=0$، والميل عند $c\,\w$ هو $\g/c$.\end{thm}
+\begin{proof}\emph{(أ)} من التعريف مباشرة. \emph{(ب)} تصير $s_i$ و$\mu$ و$\tau$ مضروبة في $c$، فتُختصر. وباقي الشبكة لا يرى إلّا $z_i$. \emph{(ج)} مجموع $z_i$ صفر وليست كلّها أصفارًا، فلا يمكن أن تكون كلّها $\le0$ ولا كلّها $\ge0$. \emph{(د)} من \emph{(ب)}: $L(c\,\w)=L(\w)$ لكلّ $c>0$. نشتقّ مع $c$ عند $c=1$: $\w\cdot\g=0$. ونشتقّ مع $\w$: $c\,\nabla L(c\,\w)=\nabla L(\w)$.\end{proof}
+\physics{\emph{(ب)} و\emph{(د)} تناظر (\en{symmetry}): الخسارة لا ترى مقياس الأوزان، فلا ميل في اتّجاهه. وله نتيجة جميلة. خطوة النزول $\w-\eta\g$ عموديّة على $\w$، ففيثاغورس يقول
+\begin{equation}\label{eq:grow}|\w-\eta\g|^2=|\w|^2+\eta^2|\g|^2 .\end{equation}
+فالأوزان لا تقصر أبدًا في النزول العاديّ، وكلّما طالت صغر ميلها. فمن بدأ بخطوة عنيفة طالت أوزانه، وصغرت دورته، وهدأ وحده.}
+\textbf{الفحص.} شبكة صغيرة: الخسارة عند $\w$ وعند $5\w$ واحدة إلى خمس مراتب، والميل عند $5\w$ خُمس الميل، وطول الأوزان بعد خطوة يوافق \eqref{eq:grow}.
+
+\textbf{وكيف يعبر الميل التسوية؟} كلّ صورة تحرّك المتوسّط والانحراف، فتؤثّر في جيرانها. لتكن $G_i=\partial L/\partial z_i$. من \eqref{eq:bn}: $\partial\mu/\partial s_i=1/B$ و$\partial\tau/\partial s_i=z_i/B$، فـ
+\begin{equation}\label{eq:bnback}\pa{z_k}{s_i}=\frac1\tau\Big(\delta_{ki}-\frac1B-\frac{z_kz_i}B\Big),\qquad \pa L{s_i}=\frac1\tau\Big(G_i-\frac1B\sum_kG_k-\frac{z_i}B\sum_kG_kz_k\Big) ,\end{equation}
+و$\delta_{ki}$ واحد إذا $k=i$ وصفر في غيره. الميل يُطرح منه ما يرفع الصفّ كلّه، وما يمدّه كلّه، لأنّ التسوية تمحو الاثنين. (فُحصت كلّ الميول بالتعريف: أكبر فرق $3\times10^{-10}$.)
+\fig{.54}{window}{الخطأ على صور التحقّق بعد $500$ خطوة، مع عرض البداية مقسومًا على العرض الصحيح $\sigma_*$. عشر طبقات مخفيّة. كلّ نقطة متوسّط ثلاث قرعات، والخطّ القائم من أصغرها إلى أكبرها. التخمين $90\%$.}{fig:window}
+\textbf{التجربة.} نعيد البدايات التسع مع التسوية (الشكل \ref{fig:window}، الدوائر). من ثلث المقدار إلى ثلاثة أمثاله كلّها تتعلّم، بخطأ من $2.2\%$ إلى $7\%$. ذهب الجداران.
+
+\textbf{والثمن.} عند الاستعمال تأتي صورة واحدة بلا حزمة. فنحفظ أثناء التدريب متوسّطًا جاريًا لـ$\mu$ و$\tau^2$ ونستعملهما. وجواب الصورة في التدريب يتأثّر بجيرانها في الحزمة، فالحزمة الصغيرة جدًّا لا تصلح (المسألة الخامسة).
+
+\textbf{ولماذا تسرع؟} قال صاحباها إنّها تثبّت توزيع مداخل كلّ طبقة (\en{internal covariate shift}). وفي 2018 عرض سانتوركار وزملاؤه تجارب تخالف هذا التفسير، وقالوا إنّها تجعل سطح الخسارة أملس \cite{sant}. الأداة تعمل قبل أن نفهمها كلّها.
+\nextstep{في (ج) هديّة: لا يمكن أن تكون كلّ الأعداد تحت متوسّطها.}
+
+\section{نوقظ النائمين}
+\want{تسديد دين المحاضرة الحادية عشرة: المقوّم النائم (\en{dead ReLU}).}
+عَصَبون مجموعه سالب أمام كلّ صورة: جوابه صفر، وبابه مغلق، فميل كلّ أوزانه وانحيازه صفر، فلا يتحرّك بعد ذلك. لا يخرج بنفسه أبدًا، إلّا إذا تغيّر ما يصل إليه. ومن أنامه؟ خطوة كبيرة. في شبكة من $128$ مقوّمًا لا ينام أحد حتّى $\eta=0.6$، وعند $\eta=2$ ينام $75\%$ (الشكل \ref{fig:asleep}). ونظرنا في واحد منهم: مجاميعه بين $-26$ و$-5.7$، وانحيازه $-0.27$ فقط. فالذي أنامه أوزانه.
+\fig{.50}{asleep}{نسبة المقوّمات النائمة أمام $5000$ صورة بعد $500$ خطوة، مع معدّل التعلّم. طبقة مخفيّة واحدة من 128، ومتوسّط ثلاث قرعات.}{fig:asleep}
+نكمل التدريب بخطوة صغيرة $\eta=0.1$، ألفًا وخمسمئة خطوة، في ثلاث قرعات. ثمّ نأخذ الشبكات النائمة نفسها ونضيف التسوية:
+\begin{center}\small\begin{tabular}{@{}rcccc@{}}\toprule
+القرعة & نائمون بعد $\eta=2$ & بعد خطوات صغيرة & لحظة التسوية & بعدها بالخطوات نفسها\\\midrule
+1 & $94$ & $94$ & $0$ & $0$\\ 2 & $92$ & $92$ & $0$ & $2$\\ 3 & $96$ & $95$ & $0$ & $2$\\\bottomrule
+\end{tabular}\end{center}
+\physics{الخطوات الصغيرة لا توقظ أحدًا، لأنّ الصفر مضروبًا في أيّ خطوة صفر. والتسوية توقظهم في لحظة: تطرح المتوسّط، فلا بدّ من صورة فوق الصفر (المبرهنة \ref{thm:level}، ج)، ما دام $b=0$ و$a>0$. لكنّ $b$ مقبض يتعلّم: إذا نزل تحت أصغر ما تسمح به $a\,z_i$ نام العَصَبون من جديد. فهي توقظ ولا تضمن، ورأينا اثنين يعودان.}
+\nextstep{الخطوة الكبيرة تنيم، والصغيرة تبطئ. فلماذا خطوة واحدة للجميع؟}
+
+\section{لكلّ مقبض خطوته}
+\want{خطوة تناسب كلّ مقبض (دين المحاضرة الثامنة).}
+ننظر إلى الوحدات، كما يفعل الفيزيائيّ. في $w\leftarrow w-\eta\,\partial L/\partial w$، إذا كان $w$ بالمتر و$L$ بالجول، فالميل $\mathrm{J/m}$، ولا يُطرح من المتر إلّا إذا كانت وحدة $\eta$ هي $\mathrm{m^2/J}$. فنحن نفرض عددًا واحدًا، له وحدة، على $10^5$ مقبض لكلّ منها مقياسه. والحلّ أن نقسم الميل على حجمه المعتاد. ونحتاج إلى ذاكرتين لكلّ مقبض. ليكن $g_t$ ميله في الخطوة $t$:
+\begin{equation}\label{eq:mv}m_t=\beta_1m_{t-1}+(1-\beta_1)g_t,\qquad v_t=\beta_2v_{t-1}+(1-\beta_2)g_t^2,\qquad m_0=v_0=0 ,\end{equation}
+\begin{equation}\label{eq:adam}\hat m_t=\frac{m_t}{1-\beta_1^t},\qquad \hat v_t=\frac{v_t}{1-\beta_2^t},\qquad w_{t+1}=w_t-\eta\,\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon} .\end{equation}
+$m$ متوسّط الميل على آخر عشر خطوات تقريبًا ($\beta_1=0.9$): الزخم من المحاضرة الثامنة. و$v$ متوسّط مربّعه على آخر ألف تقريبًا ($\beta_2=0.999$)، وجذره الحجم المعتاد للميل. والقبّعة تصحّح أنّ الذاكرتين بدأتا من صفر. و$\epsilon=10^{-8}$ يمنع القسمة على صفر. هذا آدم (\en{Adam, adaptive moment estimation}) لكينغما وبا \cite{adam}.
+\begin{thm}[خطوة آدم]\label{thm:adam}ليكن $\epsilon=0$ وليست الميول كلّها أصفارًا.
+\emph{(أ)} إذا ضربنا الخسارة في $c>0$ لم تتغيّر أيّ خطوة.
+\emph{(ب)} الخطوة الأولى $-\eta\operatorname{sign}g_1$.
+\emph{(ج)} إذا كان للميول متوسّط واحد ومتوسّط مربّع واحد في كلّ الخطوات، فـ$\cE{\hat m_t}=\cE g$ و$\cE{\hat v_t}=\cE{g^2}$ لكلّ $t$.
+\emph{(د)} إذا كان $\beta_1^2<\beta_2$، فمهما كانت الميول
+\begin{equation}\label{eq:bound}\frac{|m_t|}{\sqrt{v_t}}<\frac{1-\beta_1}{\sqrt{(1-\beta_2)(1-\beta_1^2/\beta_2)}} .\end{equation}\end{thm}
+\begin{proof}\emph{(أ)} كلّ $g$ تُضرب في $c$، فـ$\hat m$ في $c$ و$\sqrt{\hat v}$ في $c$. \emph{(ب)} $\hat m_1=g_1$ و$\hat v_1=g_1^2$. نفكّ \eqref{eq:mv}:
+\[m_t=(1-\beta_1)\sum_{k=0}^{t-1}\beta_1^k\,g_{t-k},\qquad v_t=(1-\beta_2)\sum_{k=0}^{t-1}\beta_2^k\,g_{t-k}^2 .\]
+\emph{(ج)} مجموع المتسلسلة الهندسيّة $(1-\beta)\sum_{k<t}\beta^k=1-\beta^t$، وهو ما نقسم عليه. \emph{(د)} نكتب $\beta_1^kg_{t-k}=(\beta_1\beta_2^{-1/2})^k\cdot\beta_2^{k/2}g_{t-k}$ ونطبّق متباينة كوشي-شفارتز:
+\[m_t^2\le(1-\beta_1)^2\sum_{k<t}\Big(\frac{\beta_1^2}{\beta_2}\Big)^k\cdot\sum_{k<t}\beta_2^kg_{t-k}^2<\frac{(1-\beta_1)^2}{1-\beta_1^2/\beta_2}\cdot\frac{v_t}{1-\beta_2} .\qedhere\]\end{proof}
+\physics{\emph{(أ)} وحدة الخسارة اختيارنا نحن، فلا يحقّ لها أن تغيّر الطريق. \emph{(ب)} وحدة $\eta$ صارت وحدة المقبض: هي طول الخطوة نفسه. \emph{(د)} مهما فعلت الميول لا تتجاوز الخطوة $7.3\,\eta$ بالقيم المعتادة.}
+\textbf{الإشارة والضجيج.} ليكن الميل $g=\bar g+\xi$، و$\xi$ ضجيج متوسّطه صفر وانحرافه $\sg$. بعد خطوات كثيرة $\hat m$ قريب من $\bar g$ (ويبقى فيه قليل من الضجيج)، و$\hat v$ قريب من $\bar g^2+\sg^2$:
+\begin{equation}\label{eq:snr}\text{الخطوة}\approx\eta\,\frac{\rho}{\sqrt{1+\rho^2}},\qquad \rho=\frac{\bar g}{\sg} .\end{equation}
+$\rho$ نسبة الإشارة إلى الضجيج (\en{signal to noise ratio}). إذا كانت كبيرة فالخطوة $\eta$ كاملة، وإذا كانت صغيرة فالخطوة $\eta\rho$. من يعرف طريقه يمشي، ومن يشكّ يتمهّل.
+
+\textbf{التجربة الأولى.} نضرب الخسارة في مئة. النزول العاديّ يبقى عند التخمين ($90\%$ بدل $3.8\%$)، وآدم لا يشعر ($4.0\%$ بدل $3.6\%$، والفرق من $\epsilon$ ومن التدوير الذي يكبر مع الخطوات). وعلى مئة: $88\%$ و$3.8\%$.
+
+\textbf{التجربة الثانية.} ثلاث طرق ومعدّلات كثيرة، على شبكة الطبقات العشر ببداية صحيحة وبلا تسوية (الشكل \ref{fig:walks}). أفضل خطأ للنزول $3.4\%$، ومع الزخم $3.1\%$، ولآدم $2.6\%$. وآدم يبقى دون $6\%$ من $10^{-4}$ إلى $10^{-2}$، أي على مئة ضعف. فهو مريح، وليس سحرًا: من أحسن اختيار خطوته اقترب منه.
+\fig{.50}{walks}{الخطأ على صور التحقّق بعد $500$ خطوة، مع معدّل التعلّم، لثلاث طرق. متوسّط قرعتين.}{fig:walks}
+\nextstep{عندنا أربع أدوات. نجمعها.}
+
+\section{الكلّ معًا، وثلاثة فحوص}
+\want{شبكة عميقة تعمل، وطريقة نعرف بها أنّ البرنامج سليم.}
+\textbf{التبريد.} قرب القاع ترتجف الكرة، وحرارتها تتناسب مع $\eta/B$ (المحاضرة الثالثة عشرة). فنبدأ بخطوة كبيرة لنسرع ونصغّرها حتّى الصفر لنهدأ:
+\begin{equation}\label{eq:cos}\eta_t=\frac{\eta_0}2\Big(1+\cos\frac{\pi t}{T}\Big) ,\end{equation}
+و$T$ عدد الخطوات كلّها، و$\eta_0$ أوّل معدّل. هذا جدول معدّل التعلّم (\en{learning rate schedule}). وفي شبكة الطبقة الواحدة، بعد $5000$ خطوة، الخطأ $1.6\%$ بالساخن و$2.6\%$ بالبارد و$1.5\%$ بالمبرَّد (الشكل \ref{fig:cool}). ربحنا السرعة من الحرارة، والتبريد أزال الارتجاف وأضاف هنا القليل فقط.
+\fig{.50}{cool}{الخطأ على صور التحقّق مع عدد الخطوات، بمعدّل صغير ثابت، وكبير ثابت، ومعدّل ينزل من الكبير إلى الصفر كما في \eqref{eq:cos}. متوسّط ثلاث قرعات.}{fig:cool}
+\textbf{الكلّ.} عشر طبقات من مئة، و$171410$ مقبضًا، وبداية \eqref{eq:he}، وتسوية، وآدم بـ$\eta_0=0.003$ يكبر من الصفر في أوّل $200$ خطوة ثمّ يبرد كما في \eqref{eq:cos}، و$5000$ خطوة. الزمن نحو $20$ ثانية. خطأ التحقّق $1.2\%$، ثمّ فتحنا الظرف: خطأ الاختبار $1.3\%$. وكان $1.9\%$ في المحاضرة الثالثة عشرة بشبكة من طبقة مخفيّة واحدة. (وهذا الظرف فُتح مرّة لشبكة أخرى من قبل. لم نختر به شيئًا، فما زال صالحًا.)
+
+\textbf{الفحص الأوّل: الخسارة قبل التعلّم.} شبكة لا تعرف شيئًا تعطي كلّ جواب $p_c=\frac1{10}$، فالخسارة
+\begin{equation}\label{eq:ln}L=-\ln\tfrac1{10}=\ln10=2.303 .\end{equation}
+بداية بنصف العرض تعطي $2.303$ لأنّ الإشارة ماتت، فالمخارج كلّها أصفار. والبداية الصحيحة بين $2.33$ و$2.59$. والبداية بالضعف نحو $62$: صرخت قبل أوّل خطوة. (فالخسارة الصحيحة في البداية شرط لازم وليست ضمانًا: الميّتة أيضًا تعطيها.)
+
+\textbf{الثاني: احفظ مئة صورة.} الشبكة أكبر من أن تعجز عن مئة صورة، فإذا لم تنزل الخسارة نحو الصفر ففي البرنامج غلط. والعكس غير صحيح (المسألة الثامنة).
+
+\textbf{الثالث: جرّب الخطوة بأضعافها} حتّى ترى الانفجار، ثمّ ارجع قليلًا. الشكل \ref{fig:walks} هو هذا الفحص: الجدار إلى اليمين حادّ، وأفضل خطوة قبله بقليل.
+
+\begin{english}\begin{lstlisting}
+W = randn(m, n) * sqrt(2 / n)                      # the start, eq. (3)
+z = (s - s.mean(1)) / sqrt(s.var(1) + 1e-5)        # levelling over the batch
+s = a * z + b                                      # its own scale and shift
+m = .9 * m + .1 * g;  v = .999 * v + .001 * g**2   # two memories
+w -= eta(t) * (m / (1 - .9**t)) / (sqrt(v / (1 - .999**t)) + 1e-8)
+\end{lstlisting}\end{english}
+
+\section*{ما نأخذه معنا}
+\begin{enumerate}
+\item ما يمرّ في طبقات كثيرة يُضرب مرّات كثيرة. فاجعل العامل واحدًا: $\sigma^2=2/n$، والاثنان ثمن النصف النائم.
+\item الذهاب والرجوع يعبران الأوزان نفسها والأبواب نفسها، فمن حفظ أحدهما حفظ الآخر.
+\item التسوية تمحو مقياس الأوزان، فتذهب جدران البداية.
+\item لا يكون الجميع تحت المتوسّط: هكذا يستيقظ النائم.
+\item الميل على حجمه المعتاد عدد بلا وحدة: خطوة بقدر الثقة، وهي الإشارة على الضجيج.
+\item قبل التدريب: الخسارة الأولى، وحفظ مئة صورة، والبحث عن جدار الخطوة.
+\end{enumerate}
+
+\section*{سجلّ الديون}
+سددنا: المقوّم النائم (المحاضرة الحادية عشرة)، والرسالة التي تتلاشى (الثانية عشرة)، وخطوة لكلّ مقبض (الثامنة). وبقي للخامسة عشرة: عَصَبون لا يهمّه المكان. ويبقى مفتوحًا للجميع: لماذا تسرع التسوية التعلّم؟
+
+\section*{مسائل}
+\begin{enumerate}
+\item (العمق) في شبكة من $100$ طبقة عامل الجهارة في كلّ طبقة $0.9$. كم يبقى منها؟ وما أوسع مجال لـ$\sigma/\sigma_*$ تبقى فيه الجهارة بين عُشر الأصل وعشرة أمثاله؟
+\item (المقوّم المسرّب) المقوّم المسرّب (\en{leaky ReLU}) يعطي $s$ إذا $s>0$ و$\alpha s$ إذا $s<0$. أوجد البداية الصحيحة، واحسبها لـ$\alpha=0.1$. وماذا تعطي عند $\alpha=1$؟
+\item (الوصفة الخاطئة) أخذ زميلك $\sigma^2=1/n$ مع المقوّم، في عشر طبقات وفي خمسين. كم تصير الجهارة؟ ومتى تكون وصفته صحيحة؟
+\item (تسوية باليد) مجاميع عَصَبون أمام أربع صور: $2,4,6,8$. احسب $\mu$ و$\tau$ و$z_i$، ثمّ $s_i'$ لـ$a=2$ و$b=1$. وماذا يتغيّر إذا كانت المجاميع $20,40,60,80$؟
+\item (حزمة من صورة) ماذا تعطي \eqref{eq:bn} إذا كانت $B=1$؟ وإذا كانت $B=2$؟ ماذا ضاع في كلّ حالة؟
+\item (خطوة أولى) ثلاثة مقابض، ميولها في الخطوة الأولى $1$ و$-100$ و$10^{-10}$. كم يخطو كلّ منها في النزول العاديّ بـ$\eta=0.001$؟ وفي آدم؟ انتبه إلى $\epsilon$.
+\item (أكبر خطوة) احسب الحدّ \eqref{eq:bound} للقيم المعتادة. ما الميول التي تبلغه؟ وكم الخطوة إذا كانت الميول ثابتة؟
+\item (برمجة: الحفظ لا يكفي) ضع في الرجوع خطأ: في إحدى الطبقات خذ أجوبة الصورة المجاورة بدل أجوبة الصورة نفسها. هل تحفظ الشبكة مئة صورة؟ وماذا إذا قلبت إشارة ميل الانحيازات الأخيرة؟ أيّ فحص يكشفهما؟
+\end{enumerate}
+
+\section*{الحلول}
+\begin{enumerate}
+\item $0.9^{100}=2.7\times10^{-5}$. عامل يبدو قريبًا من الواحد أطفأ الإشارة. وللمجال: $(\sigma/\sigma_*)^{200}$ بين $\frac1{10}$ و$10$، فـ$\sigma/\sigma_*$ بين $10^{-1/200}=0.989$ و$10^{1/200}=1.012$. فالخطأ المسموح نحو $1\%$، وكلّما زاد العمق ضاقت النافذة.
+\item بالتناظر، نصف $s^2$ يأتي من الموجب ويمرّ كاملًا، ونصفه من السالب ويُضرب في $\alpha^2$. فالعامل $\frac12(1+\alpha^2)n\sigma^2$، والبداية $\sigma^2=\dfrac{2}{n(1+\alpha^2)}$. لـ$\alpha=0.1$ النصف يصير $0.505$ (والقياس على مليوني عدد $0.506$)، فـ$\sigma^2=1.98/n$: تغيّر واحد في المئة. وعند $\alpha=1$ لا أحد ينام، فيختفي الاثنان: $\sigma^2=1/n$.
+\item العامل $\frac12$ في كلّ طبقة. بعد عشر: $2^{-10}\approx10^{-3}$. وبعد خمسين: $2^{-50}\approx10^{-15}$. ففي الشبكة القصيرة قد لا ننتبه إلى الغلط، وفي العميقة تموت. ووصفته صحيحة لطبقات بلا مقوّم (المسألة الثانية عند $\alpha=1$)، وتقريبًا للظلّ الزائديّ (\en{tanh}) ما دامت المجاميع صغيرة، لأنّه هناك خطّ ميله $1$.
+\item $\mu=5$. $\tau^2=\frac{9+1+1+9}4=5$ فـ$\tau=2.24$. فالدرجات \[z=(-1.34,-0.45,0.45,1.34),\qquad s'=2z+1=(-1.68,0.11,1.89,3.68) .\] وبعشرة أمثال المجاميع: $\mu=50$ و$\tau=22.4$ و$z$ نفسها، فـ$s'$ نفسها. وقبل التسوية كان المقوّم مفتوحًا للصور الأربع، وبعدها صار يفرّق بينها.
+\item $B=1$: المتوسّط هو العدد نفسه، فـ$s-\mu=0$ و$z=0$ مهما كانت الصورة. الجواب $b$ دائمًا، وضاعت الصورة كلّها. و$B=2$: $z=(+1,-1)$ أو $(-1,+1)$ دائمًا. بقي أيّهما أكبر، وضاع بكم. فالتسوية تحتاج إلى حزمة فيها صور كثيرة، ومئة تكفي هنا. وعند الاستعمال نأخذ المتوسّط والانحراف المحفوظين، فلا مشكلة في صورة واحدة.
+\item النزول: $-0.001$ و$+0.1$ و$-10^{-13}$: الثاني يقفز والثالث واقف. آدم: $\hat m_1/(\sqrt{\hat v_1}+\epsilon)=g/(|g|+\epsilon)$، فالأوّل $-0.001$ والثاني $+0.001$. والثالث $\frac{10^{-10}}{10^{-10}+10^{-8}}=0.0099$، فخطوته $-10^{-5}$ تقريبًا. فـ$\epsilon$ حدّ: الميل الأصغر منه بكثير يُعدّ صفرًا. ولهذا يصحّ (أ) في المبرهنة \ref{thm:adam} ما دامت الميول أكبر بكثير من $\epsilon$.
+\item $\beta_1^2/\beta_2=0.8108$، فالحدّ $\frac{0.1}{\sqrt{0.001\cdot0.1892}}=7.27$. المساواة في كوشي-شفارتز إذا كان $g_{t-k}$ يتناسب مع $(\beta_1/\beta_2)^k$: ميول صغيرة قديمة ثمّ تكبر $11\%$ في كلّ خطوة حتّى الآن. الحجم المعتاد ما زال يذكر الصغيرة، فيفاجأ. حسبنا هذه المتتالية على $400$ خطوة: $7.27$. وإذا كانت الميول ثابتة فالنسبة $1$ والخطوة $\eta$.
+\item (\en{sim/checks.py}) الشبكة السليمة تنزل خسارتها على مئة صورة من $2.37$ إلى $4.5\times10^{-4}$ في $300$ خطوة. والتي فيها أجوبة الجار: $5.2\times10^{-4}$. والتي تصعد انحيازاتها: $4.5\times10^{-4}$. كلّها تحفظ! لأنّ باقي المقابض السليمة تكفي للحفظ وتعوّض عن الغلط. فالفشل في الحفظ دليل غلط، والنجاح فيه ليس دليل سلامة. الذي يكشف الاثنين هو فحص الميل بالتعريف (المحاضرة الثانية عشرة): غيّر كلّ مقبض قليلًا، وقارن.
+\end{enumerate}
+
+\section*{الأسماء ومصادرها}
+الرموز: \en{A} المعاجم الموحّدة (\en{ALECSO})، و\en{D} مجمع دمشق، و\en{S} معجم «سوار» \cite{arabterm}. والشرطة: لم نجد الاسم فيها، فأخذنا المستعمل في الكتب والأبحاث.
+\begin{center}\small\begin{tabular}{@{}rllrll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+تهيئة الأوزان & \en{weight initialization} & \en{S} & تسوية الحزمة & \en{batch normalization} & \en{S}\\
+انفجار التدرّج & \en{exploding gradient} & \en{S} & تلاشي التدرّج & \en{vanishing gradient} & \en{S}\\
+تفاعل متسلسل & \en{chain reaction} & \en{A} & الجهارة & \en{loudness} & \en{A}\\
+التناظر & \en{symmetry} & \en{A} & نسبة الإشارة إلى الضجيج & \en{signal-to-noise ratio} & \en{A}\\
+المُحسِّن & \en{optimizer} & \en{S} & جدول معدّل التعلّم & \en{learning rate schedule} & \en{--}\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{he} K. He, X. Zhang, S. Ren, J. Sun, \emph{Delving deep into rectifiers: surpassing human-level performance on ImageNet classification}, \href{https://arxiv.org/abs/1502.01852}{arXiv:1502.01852} (2015).
+\bibitem{bn} S. Ioffe, C. Szegedy, \emph{Batch normalization: accelerating deep network training by reducing internal covariate shift}, \href{https://arxiv.org/abs/1502.03167}{arXiv:1502.03167} (2015).
+\bibitem{sant} S. Santurkar, D. Tsipras, A. Ilyas, A. Madry, \emph{How does batch normalization help optimization?}, \href{https://arxiv.org/abs/1805.11604}{arXiv:1805.11604} (2018).
+\bibitem{adam} D. P. Kingma, J. Ba, \emph{Adam: a method for stochastic optimization}, \href{https://arxiv.org/abs/1412.6980}{arXiv:1412.6980} (2014).
+\bibitem{maddata} MADBase, pictures of Arabic handwritten digits, The American University in Cairo, \href{http://datacenter.aucegypt.edu/shazeem/}{datacenter.aucegypt.edu/shazeem}; S. Abdleazeem, E. El-Sherif, \emph{Arabic handwritten digit recognition}, Int. J. Doc. Anal. Recognit. \textbf{11}, 127 (2008).
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}
+\end{english}\end{thebibliography}
+\end{document}
