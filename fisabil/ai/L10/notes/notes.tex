@@ -1,0 +1,212 @@
+% notes.tex: written notes of Lecture 10 of the course on artificial intelligence (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\newcommand{\h}{\mathbf h}\newcommand{\g}{\mathbf g}\newcommand{\vel}{\mathbf v}\newcommand{\num}[1]{#1}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 10}}\fancyhead[L]{\small\textarabic{فرط التخصيص والتعميم}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\newcommand{\vh}{\hat v}\newcommand{\rb}{\bar r}\newcommand{\vb}{\bar v}\newcommand{\ev}{\mathbf e}\newcommand{\T}{^{\top}}\newcommand{\pa}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\dd}{\mathbf d}\newcommand{\qq}{\mathbf q}\newcommand{\gb}{\mathbf g}\newcommand{\lmax}{\lambda_{\max}}\newcommand{\lmin}{\lambda_{\min}}
+\begin{center}{\LARGE\bfseries فرط التخصيص والتعميم: هل تفهم الآلة أم تحفظ؟}\\[7pt]{\large الذكاء الاصطناعيّ من الصفر (\en{Artificial intelligence from zero})، المحاضرة 10}\end{center}
+
+\section*{خريطة المحاضرة}
+في ربيع 1953 عرض فريمان دايسون على إنريكو فيرمي حسابًا يطابق قياساته. سأله فيرمي: كم مقبضًا في حسابك؟ قال: أربعة. فروى فيرمي جملة صديقه فون نويمان \cite{dys}: \quo{with four parameters I can fit an elephant}
+وفي 2010 رُسم الفيل فعلًا بأربعة أعداد مركّبة، أي ثمانية أعداد حقيقيّة \cite{may}. وعَصَبوناتنا العشرة من المحاضرة التاسعة فيها $7850$ مقبضًا. أعطيناها 500 رقم وأجوبة بالقرعة، فحفظتها كلّها، وأصابت في $8\%$ من الأرقام الجديدة، أي كالتخمين. نسأل: إذا نجحت الآلة في ما رأته، فماذا نعرف؟ وكم يكلّف كلّ مقبض؟ وكيف نعطيها مقابض كثيرة ونمنعها من الحفظ؟
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.0cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{3.8cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & ماذا تعني خسارة صفر؟ & أنّ المقابض كفت (المبرهنة \ref{thm:lag}) & فكيف نكشف الحفظ؟\\
+2 & كيف نقيس الفهم؟ & بأسئلة لم تؤثّر في أيّ مقبض (القسم \ref{sec:test}) & ولماذا يصعد الخطأ؟\\
+3 & كم يكلّف المقبض؟ & نصيبًا من الضجيج، $\sigma^2/n$ (المبرهنة \ref{thm:share}) & وإذا احتجنا إلى مقابض كثيرة؟\\
+4 & كيف نمسكها؟ & بنابض يُبقي $\frac{h}{h+\lambda}$ (المبرهنة \ref{thm:ridge}) & وإذا زادت على الأمثلة؟\\
+5 & ما بعد الجدار؟ & النزول من الصفر يختار أقصر حلّ (المبرهنة \ref{thm:short}) & من أين تأتي الأسئلة؟\\\bottomrule
+\end{tabular}\end{center}
+
+الأحرف: $x_i$ موضع النقطة $i$، و$v_i$ قيمتها المقيسة، و$n$ عدد النقاط، و$f(x)$ ما يقوله النموذج، و$d$ عدد مقابضه، و$w_j$ مقابضه (أوزانه). $f_*(x)$ الحقيقة المخفيّة، و$\varepsilon_i$ الضجيج، و$\sigma$ عرضه. $L$ متوسّط مربّع الخطأ. $\lambda$ قساوة النابض، و$h$ نصف انحناء $L$ في اتّجاه. $N$ عدد الأسئلة العشوائيّة في القسم الأخير. نحتاج إلى المربّعات الصغرى (المحاضرة السابعة)، والانحناء والنزول (الثامنة)، والأرجحيّة (التاسعة).
+
+\section{مقابض تكفي لكلّ شيء}
+\want{أن نرى الحفظ وهو يحدث، في مثال نعرف جوابه.}
+الحقيقة منحنى صنعناه نحن: $f_*(x)=\sin\pi x$ على $-1\le x\le1$. نأخذ 12 موضعًا متساوي البعد، ونضيف إلى كلّ قيمة ضجيجًا مستقلًّا على جرس غاوس عرضه $\sigma=0.3$. ونموذجنا كثيرة حدود (\en{polynomial}):
+\begin{equation}\label{eq:poly}f(x)=w_0+w_1x+w_2x^2+\dots+w_{d-1}x^{d-1} .\end{equation}
+كلّ قوّة خاصيّة، وكلّ وزن مقبض. فـ$f$ خطّيّة في الأوزان، والمربّعات الصغرى من المحاضرة السابعة تعطي أفضلها. (في البرنامج نكتب القوى نفسها بأساس متعامد، كثيرات حدود لوجاندر، فالمنحنيات هي نفسها والحساب أدقّ.)
+\begin{center}\begin{tabular}{@{}lrrrrr@{}}\toprule
+$d$ & 2 & 4 & 6 & 7 & 12\\\midrule
+$L$ (\en{seen points}) & $0.197$ & $0.069$ & $0.047$ & $0.047$ & $0$\\
+$L$ (\en{new points, any} $x$) & $0.296$ & $0.130$ & $0.118$ & $0.117$ & $5.4$\\\bottomrule
+\end{tabular}\end{center}
+\fig{.62}{fit}{النقاط الاثنتا عشرة $v_i$، والمنحنى المخفيّ $\sin\pi x$، وأفضل كثيرة حدود بـ$d=4$ وبـ$d=12$، ثمّ $d=12$ مع النابض $\lambda=0.18$ من القسم \ref{sec:spring}. منحنى $d=12$ يخرج من الرسم ويصل إلى $8.4$.}{fig:fit}
+باثني عشر مقبضًا تصير الخسارة صفرًا، ويقفز المنحنى بين النقاط إلى $8.4$ والحقيقة لا تزيد على 1 (الشكل \ref{fig:fit}). والصفر لم يكن مصادفة:
+
+\begin{thm}[كثيرة حدود لاغرانج]\label{thm:lag}لكلّ $n$ من المواضع المختلفة $x_1,\dots,x_n$، ولكلّ القيم $v_1,\dots,v_n$ مهما كانت، توجد كثيرة حدود واحدة بـ$n$ مقبضًا تمرّ بكلّ النقاط:
+\begin{equation}\label{eq:lag}f(x)=\sum_{k=1}^{n}v_k\,\ell_k(x),\qquad \ell_k(x)=\prod_{j\ne k}\frac{x-x_j}{x_k-x_j} .\end{equation}\end{thm}
+\begin{proof}\emph{الوجود.} عند $x=x_k$ كلّ كسر في $\ell_k$ يساوي 1، فـ$\ell_k(x_k)=1$. وعند نقطة أخرى $x_m$ يظهر القوس $x_m-x_m=0$ فيموت الجداء، فـ$\ell_k(x_m)=0$. فلا يبقى في المجموع عند $x_m$ إلّا $v_m$. والأقواس $n-1$، فأكبر قوّة $x^{n-1}$، ومع الثابت $n$ مقبضًا. والمقامات ليست أصفارًا لأنّ المواضع مختلفة.
+
+\emph{الوحدانيّة.} الفرق بين اثنتين كثيرة حدود أكبر قوّة فيها $n-1$ على الأكثر، ولها $n$ من الأصفار. وكثيرة حدود غير صفريّة من الدرجة $n-1$ لا تزيد أصفارها على $n-1$. فالفرق صفر.\end{proof}
+\physics{البرهان لم يسأل من أين جاءت القيم: قياس أو قرعة سواء. فالخسارة الصفريّة لا تقول شيئًا عن العالم، بل تقول إنّ المقابض كفت. وهذا سؤال فيرمي.}
+\textbf{والأرقام؟} لكلّ عَصَبون 785 مقبضًا والصور 500. مصفوفة الصور رتبتها 500 (حسبناها)، أي إنّ أسطرها مستقلّة خطّيًّا، فتوجد أوزان تعطي كلّ صورة أيّ جواب نكتبه؛ وجدناها بخطأ من رتبة $10^{-14}$. وبالنزول بلغ الحفظ $96\%$ بعد 1000 خطوة و$100\%$ بعد 10000. هذا هو فرط التخصيص (\en{overfitting}): أن يطابق النموذج ما رآه بضجيجه، فيخسر ما لم يره.
+
+\textbf{وإذا زادت المقابض على النقاط؟} نضيف إلى \eqref{eq:lag} كثيرة الحدود $\prod_j(x-x_j)$ مضروبة في أيّ شيء، فلا يتغيّر شيء عند النقاط. فعدد المنحنيات التي تمرّ بها كلّها لا نهاية له. نعود إلى هذا في القسم \ref{sec:wall}.
+\nextstep{نحتاج إلى عدد يفضح الحفظ.}
+
+\section{أسئلة لم ترها}\label{sec:test}
+\want{قياسًا عادلًا للفهم.}
+نقسم الجدول: مجموعة التدريب (\en{training set}) نتعلّم منها، ومجموعة الاختبار (\en{test set}) لا تؤثّر في أيّ مقبض. والنجاح على ما لم نره هو التعميم (\en{generalization}). في الجدول السابق: خسارة التدريب تنزل دائمًا مع $d$ (لأنّ من عنده مقابض أكثر يستطيع أن يفعل كلّ ما يفعله من عنده أقلّ)، وخسارة الجديد تنزل ثمّ تصعد.
+
+\textbf{لماذا تخدعنا خسارة التدريب؟} ألف طالب يخمّنون عشر رميات لقطعة نقد. احتمال أن يصيب طالب واحد العشر كلّها $2^{-10}$، فاحتمال أن يصيبها واحد على الأقلّ من الألف
+\begin{equation}\label{eq:luck}1-\left(1-2^{-10}\right)^{1000}=0.62 .\end{equation}
+وفي 4000 لعبة على الحاسوب خرج $0.64$، ودائمًا أصاب أفضلهم 9 على الأقلّ. ثمّ سألنا الأفضل نفسه عن عشر رميات جديدة: $4.96$ في المتوسّط. لم يكن عبقريًّا؛ نحن اخترناه لأنّه أصاب. والتدريب يفعل ذلك بالضبط: كلّ وضع للمقابض طالب، ونختار الأفضل. فدرجته على ما اخترناه به مجاملة. أمّا درجة الاختبار فقياس كغيره: خطؤها المعياريّ $s/\sqrt m$، و$m$ عدد أسئلة الاختبار و$s$ انحراف الخسارة على سؤال واحد.
+
+\textbf{والمجموعة الثالثة.} إذا اخترنا $d$ بالاختبار صار الاختبار تدريبًا. فنقطع قسمًا ثالثًا، مجموعة التحقّق (\en{validation set}): تعلَّم من الأولى، واختر بالثانية، وافتح الثالثة مرّة واحدة في النهاية.
+\nextstep{رأينا خسارة الجديد تصعد. لماذا، وبكم؟}
+
+\section{نصيب كلّ مقبض}
+\want{ثمن المقبض الواحد.}
+نعيد التجربة في الخيال مرّات كثيرة: المواضع نفسها وضجيج جديد. ليكن $\bar f(x)$ متوسّط المنحنيات كلّها عند $x$.
+\begin{thm}[ثلاث قطع]\label{thm:bv}لقياس جديد $v=f_*(x)+\varepsilon$ مستقلّ عن جدول التدريب، ومتوسّط $\varepsilon$ صفر وتباينه $\sigma^2$،
+\begin{equation}\label{eq:bv}\avg{(v-f(x))^2}=\underbrace{\sigma^2}_{\text{\en{noise}}}+\underbrace{\big(f_*(x)-\bar f(x)\big)^2}_{\text{\en{bias}}^2}+\underbrace{\avg{\big(f(x)-\bar f(x)\big)^2}}_{\text{\en{variance}}} .\end{equation}\end{thm}
+\begin{proof}$v-f=\varepsilon+(f_*-\bar f)+(\bar f-f)$. نربّع ونأخذ المتوسّط. القطعة الوسطى عدد ثابت، ومتوسّط $\varepsilon$ صفر، ومتوسّط $\bar f-f$ صفر، و$\varepsilon$ مستقلّ عن $f$. فالحدود المختلطة الثلاثة متوسّطها صفر، وتبقى المربّعات.\end{proof}
+\physics{الأوّل أرض لا ينزل تحتها أحد. والثاني التحيّز (\en{bias}): خطأ يبقى ولو أعدنا التجربة ألف مرّة، كالخطأ النظاميّ في المختبر. والثالث التباين (\en{variance}): ما يتغيّر من جدول إلى جدول، كالخطأ العشوائيّ. (التحيّز هنا غير الانحياز $b$ في العَصَبون.)}
+
+\begin{thm}[نصيب كلّ مقبض]\label{thm:share}نموذج خطّيّ في مقابضه، $f(x_i)=\sum_{j=1}^d w_j\,\phi_j(x_i)$، وخصائصه مستقلّة خطّيًّا على النقاط، و$d\le n$، والضجيج مستقلّ متوسّطه صفر وتباينه $\sigma^2$. فبالمربّعات الصغرى، ومتوسّطًا على النقاط،
+\begin{equation}\label{eq:share}\text{\en{variance}}=\sigma^2\,\frac dn ,\qquad \avg{L}_{\text{\en{seen}}}=\text{\en{bias}}^2+\sigma^2\Big(1-\frac dn\Big),\qquad \avg{L}_{\text{\en{new}}}=\text{\en{bias}}^2+\sigma^2\Big(1+\frac dn\Big),\end{equation}
+و«الجديد» قياسات جديدة في المواضع نفسها.\end{thm}
+\begin{proof}نكتب القيم على النقاط أسهمًا في فضاء له $n$ بعدًا: $\vv=\mathbf f_*+\boldsymbol\varepsilon$. القيم التي يستطيع النموذج قولها، $\sum_jw_j\boldsymbol\phi_j$، تملأ فضاءً جزئيًّا له $d$ بعدًا. والمربّعات الصغرى تأخذ أقرب نقطة فيه، أي الإسقاط العموديّ (المحاضرة السابعة). نختار محاور متعامدة طولها واحد، $\uu_1,\dots,\uu_n$، أوّل $d$ منها داخل هذا الفضاء. فالإسقاط يُبقي المركّبات الأولى ويمحو الباقي.
+
+مركّبة الضجيج $\varepsilon'_k=\uu_k\cdot\boldsymbol\varepsilon=\sum_iu_{ki}\varepsilon_i$ متوسّطها صفر، ومتوسّط مربّعها $\sum_iu_{ki}^2\sigma^2=\sigma^2$ لأنّ الضجيج مستقلّ وطول $\uu_k$ واحد. فنصيب كلّ اتّجاه $\sigma^2$. والمنحنى المتوسّط هو إسقاط $\mathbf f_*$، والفرق عنه هو الجزء المُسقَط من الضجيج، وفيه $d$ مركّبات: متوسّط مربّعه $d\sigma^2$، ونقسم على $n$.
+
+على النقاط القديمة يبقى من $\vv$ جزء $\mathbf f_*$ الذي لا يقوله النموذج، ومربّعه على $n$ هو $\text{\en{bias}}^2$، و$n-d$ مركّبات من الضجيج. والحدّ المختلط متوسّطه صفر. وعلى الجديد نستعمل \eqref{eq:bv}.\end{proof}
+\physics{الضجيج الذي ابتلعه المنحنى يضربنا مرّتين: يخفض الخسارة على القديم بـ$\sigma^2d/n$، ويرفعها على الجديد بمثله. فالمسافة بين الاثنتين $2\sigma^2d/n$. وهي قسمة توزّع الطاقة بالتساوي (\en{equipartition of energy}) نفسها: كلّ درجة حرّيّة تربيعيّة تأخذ $\frac12k_BT$، وكلّ مقبض يأخذ $\sigma^2$. والسبب واحد: جرس مستدير لا يفضّل اتّجاهًا.}
+\fig{.62}{price}{متوسّط الخسارة على 20000 جدول ($n=12$، $\sigma=0.3$) مع عدد المقابض $d$. الدوائر: القيم التي رآها النموذج. المربّعات: قيم جديدة في المواضع نفسها. الخطوط: \eqref{eq:share}، و$\text{\en{bias}}^2$ محسوب من المنحنى المخفيّ. المنقّط: $\sigma^2$.}{fig:price}
+في الشكل \ref{fig:price} لا يزيد الفرق بين العدّ والورقة على $0.002$. عند $d=12$: صفر على القديم و$2\sigma^2=0.18$ على الجديد. و$\text{\en{bias}}^2$ ينزل من $0.25$ عند $d=2$ إلى $0.007$ عند $d=4$.
+
+\textbf{وبين النقاط} الثمن أكبر، وخصوصًا عند الطرفين: التباين هناك $\sigma^2\boldsymbol\phi(x)\T(\Phi\T\Phi)^{-1}\boldsymbol\phi(x)$، و$\Phi$ مصفوفة الخصائص $\Phi_{ij}=\phi_j(x_i)$. عند $d=12$ يصل عرض تفرّق المنحنيات قرب $x=\pm0.95$ إلى $6$، ومتوسّط الخسارة في كلّ المواضع $3.2$. وهذه ظاهرة رونغه (\en{Runge's phenomenon}) لكثيرات الحدود العالية على مواضع متساوية البعد.
+
+\textbf{وأوّل علاج في المقام.} 500 نقطة بدل 12 والمقابض 12 كما هي: الخسارة في كلّ المواضع $0.092$، والأرض $0.09$. ومع الأرقام: من 100 صورة إلى 1000 إلى 60000 يصعد النجاح على الجديد من $81.3\%$ إلى $92.6\%$ إلى $95.2\%$.
+\nextstep{وإذا لم نستطع أن نقيس أكثر، ولا نريد أن نرمي المقابض؟}
+
+\section{النابض}\label{sec:spring}
+\want{أن نمسك المقابض دون أن نرميها.}
+المنحنى الذي يقفز يحتاج إلى أوزان كبيرة يشدّ بعضها بعضًا. فنضع ثمنًا للوزن الكبير:
+\begin{equation}\label{eq:ridge}J=L+\lambda\sum_jw_j^2 .\end{equation}
+هذا هو الضبط (\en{regularization}). وميل الثمن $2\lambda w_j$، فخطوة النزول
+\begin{equation}\label{eq:decay}w_j\leftarrow w_j-\eta\Big(\pa L{w_j}+2\lambda w_j\Big)=(1-2\eta\lambda)\,w_j-\eta\,\pa L{w_j}\end{equation}
+تُنقص الوزن أوّلًا جزءًا من نفسه، ولهذا سُمّي تضاؤل الأوزان (\en{weight decay}).
+
+\begin{thm}[من يغلب؟]\label{thm:ridge}ليكن $\hat\w$ قاع $L$ وحدها، و$h_k$ نصف انحناء $L$ في الاتّجاه الذاتيّ $k$ (المحاضرة الثامنة). فمركّبات قاع $J$ في هذه الاتّجاهات
+\begin{equation}\label{eq:shrink}w_k=\frac{h_k}{h_k+\lambda}\,\hat w_k .\end{equation}\end{thm}
+\begin{proof}في الاتّجاهات الذاتيّة $L=L_{\min}+\sum_kh_k(w_k-\hat w_k)^2$، ومجموع مربّعات الأوزان لا يتغيّر بالدوران، $\sum_kw_k^2$. فكلّ اتّجاه وحده: $2h_k(w_k-\hat w_k)+2\lambda w_k=0$.\end{proof}
+\physics{نابضان يشدّان الوزن: البيانات بقساوة $h$ نحو $\hat w$، والثمن بقساوة $\lambda$ نحو الصفر. $\lambda w=h(\hat w-w)$ هو اتّزان القوّتين. حيث تتكلّم البيانات بوضوح ($h\gg\lambda$) لا يتغيّر شيء، وحيث تهمس ($h\ll\lambda$) يسكت الوزن. في مثالنا $h$ هي $0.003$ و$0.03$ في اتّجاهين، ومن $0.85$ إلى $13$ في العشرة الباقية. والقفزة كلّها جاءت من الهمسين.}
+أفضل نابض في المتوسّط $\lambda=0.18$: الخسارة في كلّ المواضع تنزل من $3.2$ إلى $0.157$، وطول سهم الأوزان في جدولنا من $2.34$ إلى $0.56$. ومجموع الكسور
+\begin{equation}\label{eq:deff}d_{\text{\en{eff}}}=\sum_k\frac{h_k}{h_k+\lambda}=8.9\end{equation}
+هو عدد المقابض التي بقيت تعمل (\en{effective degrees of freedom}): من 12 عند $\lambda=0$ إلى صفر عند $\lambda\to\infty$. ونختار $\lambda$ بمجموعة التحقّق.
+
+\textbf{من أين جاء المربّع؟} قبل أن نرى الجدول نظنّ الأوزان مستقلّة وعلى جرس حول الصفر عرضه $s$. هذا الظنّ هو التوزيع القبليّ (\en{prior distribution}). وبقاعدة بايز من المحاضرة التاسعة نضرب الأرجحيّة فيه، ونأخذ $-\ln$:
+\begin{equation}\label{eq:map}\frac{1}{2\sigma^2}\sum_i(v_i-f(x_i))^2+\frac1{2s^2}\sum_jw_j^2+\text{\en{const}} .\end{equation}
+نضرب في $2\sigma^2/n$ فتخرج \eqref{eq:ridge} مع $\lambda=\dfrac{\sigma^2}{n\,s^2}$. \physics{النابض يقسو حين يكبر الضجيج، ويرتخي حين تكثر النقاط.}
+
+\begin{thm}[التوقّف المبكّر نابض]\label{thm:stop}النزول من الصفر بخطوة $\eta$ على $L$ وحدها يعطي بعد $k$ خطوة، في الاتّجاه الذي نصف انحنائه $h$،
+\begin{equation}\label{eq:stop}w=\big[1-(1-2\eta h)^k\big]\,\hat w .\end{equation}\end{thm}
+\begin{proof}الميل $2h(w-\hat w)$، فالمسافة $w-\hat w$ تُضرب كلّ خطوة في $1-2\eta h$، وتبدأ بـ$-\hat w$.\end{proof}
+الاتّجاه الواضح ($h$ كبير) يصل بعد خطوات قليلة، والهمس يحتاج إلى نحو $1/2\eta h$ خطوة. فإذا توقّفنا مبكّرًا (\en{early stopping}) لم يصل إلى الهمس. مع $\eta=0.034$: الخسارة $0.151$ بعد 34 خطوة، و$3.2$ بعد $10^5$ خطوة. المزيد من التعلّم أفسده.
+
+\textbf{وليس النابض سحرًا.} مع 500 رقم بأجوبتها الصحيحة أفضل $\lambda$ (باختيار التحقّق) رفع النجاح من $91.7\%$ إلى $92.0\%$ فقط. فالضجيج في هذه الأجوبة قليل، والعلاج بقدر المرض.
+\nextstep{الشبكات الكبيرة فيها مقابض أكثر من أمثلتها بكثير. فلماذا لا تنهار؟}
+
+\section{ما بعد الجدار}\label{sec:wall}
+\want{أن نواجه التناقض بتجربة.}
+$n=1000$ رقم للتدريب. نطرح على كلّ صورة $\x$ عددًا $N$ من الأسئلة العشوائيّة: السؤال $k$ جوابه $q_k=\max(0,\aa_k\cdot\x)$، و$\aa_k$ أوزان بالقرعة لا تتعلّم. ثمّ نجد المقابض، مقبضًا لكلّ سؤال وجواب، بالمربّعات الصغرى. وإذا مرّت حلول كثيرة بكلّ الأمثلة أخذنا الأقصر. هذه خصائص عشوائيّة (\en{random features}).
+\fig{.64}{double}{نسبة الخطأ على 4000 رقم جديد مع عدد الأسئلة العشوائيّة $N$، والتدريب $n=1000$ (متوسّط ثلاث قرعات). الدوائر: أقصر حلّ. المربّعات: مع نابض صغير. المنقّط: الجدار $N=n$.}{fig:double}
+\begin{center}\begin{tabular}{@{}lrrrrr@{}}\toprule
+$N$ & 10 & 300 & 1000 & 2000 & 20000\\\midrule
+\en{error on new digits} & $57\%$ & $9.4\%$ & $85\%$ & $7.0\%$ & $4.9\%$\\
+\en{length of the weights} & $2.7$ & $6.2$ & $345$ & $6.4$ & $1.5$\\\bottomrule
+\end{tabular}\end{center}
+الوادي الأوّل، ثمّ جبل عند الجدار، ثمّ نزول ثانٍ تحت الوادي الأوّل (الشكل \ref{fig:double}). هذا هو النزول المزدوج (\en{double descent}) \cite{bel}. عند الجدار حلّ واحد فقط يمرّ بكلّ الأمثلة، فلا اختيار، ويخرج هائجًا: طول أوزانه 345. وبعد الجدار حلول لا نهاية لها، فنختار الأقصر.
+
+\begin{thm}[النزول يختار الأقصر]\label{thm:short}نموذج خطّيّ في أوزانه، و$L$ متوسّط مربّع الخطأ. إذا وصل النزول من $\w=\0$ إلى حلّ $\w$ خسارته صفر، فهو أقصر الحلول كلّها.\end{thm}
+\begin{proof}الميل $\frac2n\sum_i(\w\cdot\x_i-v_i)\,\x_i$ مزيج من الأمثلة. وبدأنا من الصفر، فـ$\w=\sum_ic_i\x_i$ دائمًا. ليكن $\w'$ حلًّا آخر و$\uu=\w'-\w$. فـ$\uu\cdot\x_i=v_i-v_i=0$ لكلّ مثال، فـ$\uu\cdot\w=\sum_ic_i\,\uu\cdot\x_i=0$. وبفيثاغورس $|\w'|^2=|\w|^2+|\uu|^2\ge|\w|^2$.\end{proof}
+\physics{النزول من الصفر لا يضيف إلى الأوزان شيئًا لم تطلبه الأمثلة. فهو نابض آخر، لم نكتبه. وكلّما كثرت الأسئلة زاد الاختيار فقصر الأقصر، من 345 إلى $1.5$. فالبساطة هنا ليست قلّة المقابض، بل قصر السهم.}
+ومع نابض صغير يختفي الجبل: من $85\%$ إلى $6.8\%$ عند $N=1000$. فالجبل كان في الأوزان الهائجة لا في العدد.
+
+\textbf{والشبكات العميقة.} في 2017 درّب زانغ (\en{C. Zhang}) وزملاؤه شبكات صور كبيرة على أجوبة بالقرعة \cite{zha}: \quo{easily fit a random labeling of the training data} والشبكات نفسها تعمّم حين تكون الأجوبة صحيحة. فعدد المقابض وحده لا يحكم. وعندنا أجزاء من الجواب: ما يختاره النزول، والنوابض الظاهرة والخفيّة، وبنية البيانات. ولماذا تعمّم الشبكات العميقة بهذه الجودة؟ سؤال مفتوح. والمبرهنة \ref{thm:short} لنموذج خطّيّ في أوزانه، لا لشبكة عميقة.
+
+\section*{ما نأخذه معنا}
+\begin{enumerate}
+\item الخسارة الصفريّة تقول إنّ المقابض كفت. والحكم لأسئلة لم تؤثّر في أيّ اختيار.
+\item كلّ مقبض يبتلع نصيبًا من الضجيج: $\sigma^2/n$. يخفيه التدريب ويكشفه الاختبار.
+\item أربعة علاجات: بيانات أكثر، ومقابض أقلّ، ونابض، وتوقّف مبكّر. وكلّها تُبقي الكلام الواضح وتُسكت الهمس.
+\item بعد الجدار يحكم طول السهم، لا عدد المقابض.
+\end{enumerate}
+
+\section*{سجلّ الديون}
+سددنا: مقابض كثيرة وأمثلة قليلة. وبقي: أسئلتنا كانت بالقرعة. فماذا لو تعلّمت الآلة أن تسأل؟ للمحاضرة الحادية عشرة.
+
+\section*{مسائل}
+\begin{enumerate}
+\item (باليد) ثلاث نقاط: $(0,1)$ و$(1,3)$ و$(2,2)$. جد كثيرة الحدود التي تمرّ بها كلّها بصيغة لاغرانج، ثمّ قيمتها عند $x=3$. وجد كثيرة حدود أخرى تمرّ بها.
+\item (الحظّ) في \eqref{eq:luck}، كم يصير الاحتمال إذا كانت الرميات 20؟ وكم طالبًا نحتاج ليصير الاحتمال نصفًا؟ ماذا يقول هذا عن مجموعة تحقّق صغيرة؟
+\item (المتوسّط) طبّق المبرهنة \ref{thm:share} على $d=1$ والخاصيّة $\phi=1$. أيّ قانون من المختبر يخرج؟
+\item (قياس الضجيج) لا نعرف $\sigma$. برهن أنّ $\frac{n}{n-d}L$ على نقاط التدريب متوسّطه $\sigma^2$ إذا كان التحيّز صفرًا. وماذا يعطي لجدولنا بـ$d=4$؟
+\item (أفضل نابض) مقبض واحد، و$\hat w$ يتوزّع حول الحقيقة $w_*$ بتباين $\frac{\sigma^2}{nh}$. جد $\lambda$ التي تجعل متوسّط $(w-w_*)^2$ أصغر ما يكون.
+\item (التوقّف والنابض) قارن \eqref{eq:stop} بـ\eqref{eq:shrink} حين يكون $h$ صغيرًا. أيّ $\lambda$ تكافئ $k$ خطوة؟ امتحن ذلك بأعداد المحاضرة.
+\item (الأقصر) مثال واحد $\x=(3,4)$ وجوابه 10. جد أقصر حلّ، ثمّ جد أين يصل النزول من $(1,0)$.
+\item (برمجة) أعطِ كلّ جدول 12 نقطة تحقّق في مواضع عشوائيّة، واختر بها $d$. كرّر على 20000 جدول. ما أكثر $d$ يُختار؟ وكم تصير الخسارة في كلّ المواضع؟ وهل خسارة التحقّق عند المختار عادلة؟
+\end{enumerate}
+
+\section*{الحلول}
+\begin{enumerate}
+\item $\ell_1=\frac{(x-1)(x-2)}{2}$، و$\ell_2=\frac{x(x-2)}{-1}$، و$\ell_3=\frac{x(x-1)}{2}$. نجمع $1\cdot\ell_1+3\,\ell_2+2\,\ell_3$. معامل $x^2$: $\frac12-3+1=-\frac32$. معامل $x$: $-\frac32+6-1=\frac72$. الثابت: 1. فـ$f=1+\frac72x-\frac32x^2$. التحقّق: $f(1)=3$ و$f(2)=1+7-6=2$. و$f(3)=1+10.5-13.5=-2$: تنزل تحت كلّ النقاط بمجرّد أن نخرج. وأخرى: $f(x)+c\,x(x-1)(x-2)$ لأيّ $c$.
+\item $1-(1-2^{-20})^{1000}=0.00095$. وللنصف نحلّ $(1-2^{-20})^M=\frac12$: $M\approx2^{20}\ln2=7.3\times10^5$. فعدد الأسئلة يحمي من الحظّ، وعدد المحاولات يستهلك الحماية. إذا جرّبنا مئات النماذج على مجموعة تحقّق صغيرة، فازت المحظوظة. فكلّما كثرت المحاولات وجب أن تكبر المجموعة، ونحتاج إلى اختبار لم يُفتح.
+\item الفضاء الجزئيّ اتّجاه واحد، $(1,\dots,1)$، والإسقاط هو المتوسّط $\bar v$. فتباينه $\sigma^2/n$: خطأ المتوسّط $\sigma/\sqrt n$. وخسارة التدريب $\sigma^2(1-\frac1n)$، ولهذا نقسم في المختبر على $n-1$ لا على $n$ حين نقدّر $\sigma^2$ من القياسات نفسها.
+\item من \eqref{eq:share} بتحيّز صفر $\avg L=\sigma^2\frac{n-d}{n}$، فـ$\avg{\frac n{n-d}L}=\sigma^2$. لجدولنا: $\frac{12}{8}\times0.0686=0.103$، فـ$\sigma\approx0.32$، والصحيح $0.30$. وفي المتوسّط على 20000 جدول $0.100$، فوق $0.09$ بقليل، لأنّ التحيّز عند $d=4$ ليس صفرًا: $\frac{12}8\times0.0066=0.010$. والحساب مغلق.
+\item $w-w_*=\frac{h}{h+\lambda}(\hat w-w_*)-\frac{\lambda}{h+\lambda}w_*$. فالمتوسّط $\frac{h\sigma^2/n+\lambda^2w_*^2}{(h+\lambda)^2}$. المشتقّة صفر حين $\lambda w_*^2(h+\lambda)=\frac{h\sigma^2}n+\lambda^2w_*^2$، أي
+\[\lambda=\frac{\sigma^2}{n\,w_*^2} .\]
+لا يظهر $h$، وهي $\lambda$ التي خرجت من \eqref{eq:map} مع $s=|w_*|$. مثال: $\sigma^2=0.09$ و$n=12$ و$w_*=1.2$ تعطي $0.0052$، وبالمحاكاة $0.0051$. وهي أكبر من صفر دائمًا: قليل من الشدّ نافع ما دام هناك ضجيج.
+\item لـ$h$ صغير: $1-(1-2\eta h)^k\approx2\eta kh$، و$\frac h{h+\lambda}\approx\frac h\lambda$. فـ$\lambda\approx\frac1{2\eta k}$: قليل من الخطوات نابض قاسٍ. مع $\eta=0.034$ و$k=34$: $\lambda\approx0.43$، وأفضل نابض وجدناه $0.18$. الرتبة نفسها، لا العدد نفسه، لأنّ شكل \eqref{eq:stop} غير شكل \eqref{eq:shrink} حين لا يكون $h$ صغيرًا.
+\item الحلّ الأقصر مضاعف للمثال: $\w=c\,(3,4)$ و$25c=10$، فـ$\w=(1.2,\,1.6)$ وطوله 2. من $(1,0)$ لا يتغيّر الجزء العموديّ على $\x$: $\w=(1,0)+\frac{10-3}{25}(3,4)=(1.84,\,1.12)$ وطوله $2.15$. فالبداية من الصفر جزء من المبرهنة.
+\item (\en{sim/problems.py}) أكثر ما يُختار $d=4$ ($35\%$ من الجداول)، ثمّ 6 ثمّ 5. متوسّط الخسارة في كلّ المواضع $0.141$، ولو اخترنا بخسارة التدريب لأخذنا 12 دائمًا وصارت $3.13$. ولو عرفنا الجواب سلفًا، $d=4$ دائمًا، لكانت $0.121$. وخسارة التحقّق عند المختار $0.107$: أقلّ من الخسارة الحقيقيّة $0.141$، لأنّنا اخترناه بها. مجاملة صغيرة، ولهذا نحتاج إلى الثالثة.
+\end{enumerate}
+
+\section*{الأسماء ومصادرها}
+الرموز: \en{A} المعاجم الموحّدة (\en{ALECSO})، و\en{D} مجمع دمشق، و\en{I} مصطلحات صندوق النقد، و\en{S} معجم «سوار» \cite{arabterm}. والشرطة: لم نجد الاسم فيها، فأخذنا المستعمل في الكتب والأبحاث.
+\begin{center}\small\begin{tabular}{@{}rllrll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+فرط التخصيص & \en{overfitting} & \en{S I} & التعميم & \en{generalization} & \en{A}\\
+الضبط & \en{regularization} & \en{S} & كثيرة الحدود & \en{polynomial} & \en{D}\\
+مجموعة التدريب & \en{training set} & \en{--} & مجموعة الاختبار & \en{test set} & \en{--}\\
+مجموعة التحقّق & \en{validation set} & \en{I} & التحيّز & \en{bias (error)} & \en{S}\\
+التباين & \en{variance} & \en{A} & درجة الحرّيّة & \en{degree of freedom} & \en{A D}\\
+تضاؤل الأوزان & \en{weight decay} & \en{--} & التوقّف المبكّر & \en{early stopping} & \en{--}\\
+التوزيع القبليّ & \en{prior distribution} & \en{D} & النزول المزدوج & \en{double descent} & \en{--}\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{dys} F. Dyson, \emph{A meeting with Enrico Fermi}, Nature \textbf{427}, 297 (2004). \href{https://doi.org/10.1038/427297a}{doi:10.1038/427297a}
+\bibitem{may} J. Mayer, K. Khairy, J. Howard, \emph{Drawing an elephant with four complex parameters}, Am. J. Phys. \textbf{78}, 648 (2010). \href{https://doi.org/10.1119/1.3254017}{doi:10.1119/1.3254017}
+\bibitem{bel} M. Belkin, D. Hsu, S. Ma, S. Mandal, \emph{Reconciling modern machine-learning practice and the classical bias-variance trade-off}, Proc. Natl. Acad. Sci. \textbf{116}, 15849 (2019). \href{https://arxiv.org/abs/1812.11118}{arXiv:1812.11118}
+\bibitem{zha} C. Zhang, S. Bengio, M. Hardt, B. Recht, O. Vinyals, \emph{Understanding deep learning requires rethinking generalization}, ICLR (2017). \href{https://arxiv.org/abs/1611.03530}{arXiv:1611.03530}
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}
+\end{english}\end{thebibliography}
+\end{document}
