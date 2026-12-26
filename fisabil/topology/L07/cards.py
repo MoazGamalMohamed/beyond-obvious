@@ -1,8 +1,8 @@
 """cards.py OUT.json : the cuttings and pictures shown on the board of Lecture 7 (card.js).
 Yi et al. 2023 (Phys. Rev. Research 5, L032016; arXiv 2301.06090): Creative Commons BY, figures 3 and 4 and three sentences. Onishi and Fu 2024 (Phys. Rev. X 14, 011052; arXiv 2306.00078): Creative Commons BY.
 Free of copyright by age: Oeuvres de Descartes, ed. Adam and Tannery, vol. I (1897), p. XVIII, and vol. X (1908), p. 265 (archive.org).
-Portraits (Wikimedia Commons): Descartes after Frans Hals 1649, Leibniz by Christoph Bernhard Francke about 1695, Dirac 1933 (Nobel Foundation): public domain; Shiing-Shen Chern 1976, photo Konrad Jacobs, Oberwolfach Photo Collection, CC BY-SA 2.0 de.
-Small cuttings of one short sentence or a title: Yang 1977 (last page), Fukui, Hatsugai and Suzuki 2005 (cond-mat/0503172), Dirac 1931 (pages 60 and 71), Kang et al. 2025 (arXiv 2412.17809). Chern 1946 and Kim et al. 2025 are not free: their titles are set in type with the full reference.
+Portraits (Wikimedia Commons): Descartes after Frans Hals 1649, Leibniz by Christoph Bernhard Francke about 1695, Dirac 1933 (Nobel Foundation): public domain. Chern is drawn by us (engine/people.js).
+Not free: Yang 1977 (last page), Fukui, Hatsugai and Suzuki 2005, Dirac 1931 (title and one sentence of page 71), Kang et al. 2025, Chern 1946, Kim et al. 2025: title or one short sentence, set in type with the full reference.
 The marked words are the ones the lecture talks about. The pictures are not kept in the repository; put the files in $PDFS/L7 and run this again."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../engine')); from cards import *
 from PIL import ImageCms
@@ -40,13 +40,13 @@ scan('boat', 'd1_18.jpg', [(385, 508, 1785, 816)], [(0, 1124, 630, 1752, 684), (
 scan('octo', 'd10_265.jpg', [(352, 1560, 1742, 1912)], [(0, 1436, 1632, 1726, 1690), (0, 362, 1704, 1726, 1764), (0, 362, 1774, 1190, 1834)]); scan('curva', 'd10_265.jpg', [(352, 1770, 1742, 1912)], [(0, 732, 1846, 1030, 1904)])
 scan('dpage', 'd10_265.jpg', [(150, 430, 1900, 2640)], w=900)
 # ---------- the others ----------
-only('yang', 'L7/yang1977.pdf', 12, ('No no these concepts', 'natural and real'), ['natural and real'], py=.0012)
-passage('fukui', 'L7/fukui.pdf', (1, 'Chern Numbers in Discretized', 'Hall Conductances'), ['Chern Numbers'])
-sheet('dirac', 'L7/dirac.pdf', 1, ('Quantised Singularities in the', 'Cambridge'), ['Quantised Singularities']); only('nature', 'L7/dirac.pdf', 12, ('one would be surprised', 'no use of it'), ['one would be surprised if Nature had made no use of it'])
+short('yang', 13, '``No, no, these concepts were not dreamed up. They were natural and real.\'\'', ['natural and real'])
+quote('fukui', 15, 'Journal of the Physical Society of Japan 74, 1674', '2005', '', 'Takahiro Fukui, Yasuhiro Hatsugai, Hiroshi Suzuki', 'Chern Numbers in Discretized Brillouin Zone: Efficient Method of Computing (Spin) Hall Conductances', ['Chern Numbers'])
+quote('dirac', 13, 'Proceedings of the Royal Society A 133, 60', '1931', '', 'P. A. M. Dirac', 'Quantised Singularities in the Electromagnetic Field', ['Quantised Singularities']); short('nature', 13, '``\\ldots one would be surprised if Nature had made no use of it.\'\'', ['one would be surprised if Nature had made no use of it'])
 passage('onishi', 'L7/onishi.pdf', (1, 'Fundamental bound on topological', 'Liang Fu'), ['bound on topological gap'])
-passage('kang', 'L7/kang.pdf', (1, 'Measurements of the quantum', 'in solids'), ['quantum geometric tensor'])
+quote('kang', 13, 'Nature Physics 21, 110', '2025', '', 'Mingu Kang, Sunje Kim, Yuting Qian et al.', 'Measurements of the quantum geometric tensor in solids', ['quantum geometric tensor'])
 quote('kim', 13, 'Science 388, 1050', '5 June 2025', '', 'Sunje Kim, Yoonah Chung, Yuting Qian, Soobin Park, Chris Jozwiak, Eli Rotenberg, Aaron Bostwick, Keun Su Kim and Bohm-Jung Yang', 'Direct measurement of the quantum metric tensor in solids', ['quantum metric tensor'])
 quote('chern', 13, 'Annals of Mathematics 47, 85', 'January 1946', '', 'Shiing-Shen Chern', 'Characteristic Classes of Hermitian Manifolds', ['Characteristic Classes'])
 # ---------- portraits ----------
-face('descartes', (.05, .02, .95, .92)); face('leibniz', (.16, .05, .84, .66)); face('dirac', (.05, .03, .95, .78)); face('chern', (.05, .02, .95, .98)) if os.path.exists(D + 'L7/photos/chern.jpg') else print('the portrait of Chern is missing')
+face('descartes', (.05, .02, .95, .92)); face('leibniz', (.16, .05, .84, .66)); face('dirac', (.05, .03, .95, .78))
 finish()

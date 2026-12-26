@@ -1,11 +1,12 @@
 // s2b.js: lines 207-213, Chern and Yang, the same proof for the football, V - E + F, the goat of cubes, the trap of the doughnut
 import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rrect } from 'board';
-import { wr, pop, fade, page, term, under, strike, electron, view, cloth3, solid3, football, FOOT, cubes3, GOAT, CUP, HANDLE, clock, knob, deg, roll, blend, card, photo, ratio, dt, uni, crs, add, FC, NC, KX, KY, SC } from './kit.js';
+import { wr, pop, fade, page, term, under, strike, electron, view, cloth3, solid3, football, FOOT, cubes3, GOAT, CUP, HANDLE, clock, knob, deg, roll, blend, card, dt, uni, crs, add, FC, NC, KX, KY, SC } from './kit.js';
+import { geometer, bust } from 'people';
 const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n);
 
 // ---- 207: the man behind the name ----
 const chernMan = () => {
-  const t = B.T; page(1, A`نريد: صاحب الاسم`); const h = 720, W = h * ratio('face_chern'), a = fade('207', -.02, .6); alpha(a, () => { rrect(90, 200, W + 24, h + 24, 6, '#efe8d8'); photo('face_chern', 0, 0, 1, 1, 102, 212, W, h); }); put(M`\text{Konrad Jacobs, CC BY-SA 2.0 de}`, 102, 988, 34, { al: 'l', c: K.s, a });
+  const t = B.T; page(1, A`نريد: صاحب الاسم`); const a = fade('207', -.02, .6), X = 590, Y = 480, R = 205, r = 108, ell = (p, q, f0, f1, dy = 0) => Array.from({ length: 49 }, (_, i) => { const f = lerp(f0, f1, i / 48); return [X + p * Math.cos(f), Y + dy - q * Math.sin(f)]; }), S = [ell(R, r, PI * .8, PI * 2.8), ell(96, 46, PI * 1.02, PI * 1.98, -16), ell(74, 34, PI * .06, PI * .94, 14)], u = lin(w('207', 1), at('207', 'e') - 1, t) * 3, k = Math.min(2, Math.floor(u)), v = cl(u - k), P = S[k], n = v * 48, i0 = Math.min(47, Math.floor(n)), tip = [lerp(P[i0][0], P[i0 + 1][0], n - i0), lerp(P[i0][1], P[i0 + 1][1], n - i0)]; alpha(a, () => { S.forEach((q, i) => { if (i <= k) line(q, { c: K.w, w: 9, p: i < k ? 1 : v }); }); geometer(410, 800, 1.3, { tip }); });
   wr(A`شينغ شن تشيرن`, 1850, 340, 124, '207', 'w3', { c: K.y }); wr(A`عالم هندسة`, 1850, 470, 84, '207', 'w7', {}); card('chern', 1310, 690, 960, fade('207', 'w9', .5), { rot: 0, sweep: q('207', 'w11', 1.0, x => x) }); wr(A`السطوح`, 1850, 1010, 84, '207', 'w18', {}); const e = fade('207', 'w19', .4); if (e > 0) { alpha(e, () => electron(1120, 975, 50, { look: [.3, 0] })); strike(1030, 1210, 975, 130, q('207', 'w20', .4)); }
   const s = fade('207', 'w16', .5); if (s > 0) { const V = view(1420, 980, 34, .5 + .25 * t, .55); alpha(s, () => cloth3(V, (u, v) => { const x = (u - .5) * 4, y = (v - .5) * 4; return [x, y, .22 * (x * x - y * y) + .15 * Math.sin(2 * x + t)]; }, 16, 16, (u, v) => (Math.floor(u * 8) + Math.floor(v * 8)) % 2 ? '#7fd189' : '#4fa36a', { amb: .2 })); }
 };
@@ -13,8 +14,8 @@ const chernMan = () => {
 // ---- 208: dreamed up? ----
 const bubble = (x, y, bw, bh, tx, c, a) => { if (a <= 0) return; alpha(a, () => { rrect(x - bw / 2, y - bh / 2, bw, bh, 38, c); poly([[tx - 40, y + bh / 2 - 6], [tx + 40, y + bh / 2 - 6], [tx + 10, y + bh / 2 + 62]], c); }); };
 const dreamed = () => {
-  const t = B.T; page(1, A`نريد: هل حلم به من العدم؟`); num('1975', 110, 330, 110, { al: 'l', c: K.s, p: q('208', 'w2', .6) }); bubble(1290, 390, 1080, 190, 1650, '#24485a', fade('208', 'w8', .3)); wr(A`حلمتم بهذا كلّه من العدم!`, 1290, 425, 100, '208', 'w9', { al: 'c' }); wr(A`يانغ، فيزيائيّ`, 1850, 610, 76, '208', 'w7', { c: K.c });
-  bubble(700, 690, 1140, 190, 330, '#28533a', fade('208', 'w14', .3)); wr(A`لم تكن أحلامًا، إنها طبيعيّة`, 700, 725, 100, '208', 'w17', { al: 'c' }); const b = fade('208', 'w14', .4); if (b > 0) alpha(b, () => { const g = B.g; g.save(); g.beginPath(); g.arc(200, 925, 92, 0, TAU); g.clip(); photo('face_chern', .32, .08, .36, .36 / 1 * ratio('face_chern'), 108, 833, 184, 184); g.restore(); ring(200, 925, 92, { c: '#cfe3ea', w: 6 }); }); wr(A`تشيرن`, 440, 950, 76, '208', 'w14', { al: 'c', c: K.y });
+  const t = B.T; page(1, A`نريد: هل حلم به من العدم؟`); num('1975', 110, 330, 110, { al: 'l', c: K.s, p: q('208', 'w2', .6) }); bubble(1290, 390, 1080, 190, 1650, '#24485a', fade('208', 'w8', .3)); wr(A`حلمتم بهذا كلّه من العدم!`, 1290, 425, 100, '208', 'w9', { al: 'c' }); wr(A`يانغ، فيزيائيّ`, 1660, 640, 72, '208', 'w7', { c: K.c });
+  bubble(700, 690, 1140, 190, 330, '#28533a', fade('208', 'w14', .3)); wr(A`لم تكن أحلامًا، إنها طبيعيّة`, 700, 725, 100, '208', 'w17', { al: 'c' }); bust(1760, 610, .72, K.c, fade('208', 'w7', .4)); bust(210, 920, .95, K.y, fade('208', 'w14', .4)); put(M`\text{C. N. Yang, Ann. N. Y. Acad. Sci. 294, 86 (1977)}`, 1330, 1052, 36, { al: 'c', c: K.s, a: fade('208', 'w16', .5) }); wr(A`تشيرن`, 440, 950, 76, '208', 'w14', { al: 'c', c: K.y });
   card('yang', 1330, 930, 900, fade('208', 'w16', .5), { rot: 0, sweep: q('208', 'w20', .9, x => x) });
 };
 

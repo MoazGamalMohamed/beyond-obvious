@@ -28,4 +28,4 @@ Every answer of the film is computed once more by a way that does not use the fo
 | energy of the vortex outside its core | 4.208 | ln(lam/xi) + 0.116 = 4.210 |
 
 The formula for the cylinder holds for a wall that is thin compared with lam. For a thicker wall the program shows how the two answers separate.
-The written problems and solutions are in the notes of Lectures 1 and 2: https://fisabalilm.com/topology/
+The written problems and solutions are in the notes of Lectures 1 and 2: https://fisabilalilm.com/topology/

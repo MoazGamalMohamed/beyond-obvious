@@ -16,7 +16,7 @@ const sixteen = () => {
 // ---- 216: other pieces, the same sum ----
 const pieces = () => {
   const t = B.T; page(1, A`نريد: لماذا يكفي هذا؟`); const X = [1560, 960, 360], Y = 470, S = [[FOOTB, 'w5'], [BOXB, 'w7'], [PYRB, 'w8']]; S.forEach(([f, c], i) => { const a = pop('216', c, .5); if (a <= 0) return; f(view(X[i], Y, 190 * Math.min(1, a), .5 * t + i, .38)); num('2', X[i], 800, 150, { al: 'c', c: K.y, p: q('216', i ? c : 'w5', .5) }); });
-  card('fukui', 960, 930, 1180, fade('216', 'w12', .5), { rot: 0, sweep: q('216', 'w20', 1.2, x => x) }); put(M`\text{Fukui, Hatsugai, Suzuki 2005}`, 1850, 1062, 40, { al: 'r', c: K.s, a: fade('216', 'w14') });
+  card('fukui', 960, 945, 800, fade('216', 'w12', .5), { rot: 0, sweep: q('216', 'w20', 1.2, x => x) });
 };
 const FOOTB = V => football(V), BOXB = V => solid3(V, CUBE, () => '#e4b85c', { ew: 6, s: .62 }), PYRB = V => solid3(V, PYR, () => '#c98be0', { ew: 6, s: .9 });
 
