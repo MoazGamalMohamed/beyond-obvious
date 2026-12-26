@@ -409,16 +409,19 @@ class myth(Scene):
 class end(Scene):
     """Follow nudge + tomorrow's open loop."""
     floor = 4.8
-    def __init__(self, tease_emoji="🔬", tease="", lead=TOMATO, items=()):
+    def __init__(self, tease_emoji="🔬", tease="", lead=TOMATO, items=(), promise=True):
         super().__init__(items)
-        self.te, self.tease, self.lead = tease_emoji, tease, lead
+        self.te, self.tease, self.lead, self.promise = tease_emoji, tease, lead, promise
     def draw(self, c, t, d):
         sticker(c, t, 0.0, W / 2, 470, lambda cc: (rrect(cc, -330, -95, 660, 190, 95, self.lead, ow=9),
                                                      text(cc, "تابعنا", 0, 6, 110, WHITE, "Black",
                                                           stroke=8, scol=INK)))
-        sticker(c, t, 0.35, W / 2, 660, lambda cc: text(cc, "كل يوم بحث حقيقي طازة", 0, 0, 62, INK, "Black"))
+        sticker(c, t, 0.35, W / 2, 660, lambda cc: text(cc, "كل يوم بحث حقيقي طازة" if self.promise
+                                                                 else "بحوث حقيقية طازة من المعمل", 0, 0, 62, INK, "Black"))
         emo(c, "🧪", 190, 470 - 30 * abs(math.sin(t * 3)), 140, rot=-14)
-        if self.tease:
+        if not self.promise:                 # no "tomorrow" card when the air day isn't daily: just the sticker
+            emo(c, self.te, W / 2, 1180 - 30 * abs(math.sin(t * 2.5)), 420 * back(lin(t, 0.6, 1.0)))
+        elif self.tease:
             def card(cc):
                 rrect(cc, -440 + 12, -300 + 14, 880, 600, 40, INK, outline=False)
                 rrect(cc, -440, -300, 880, 600, 40, WHITE, ow=9)
@@ -455,12 +458,12 @@ def build(spec, tease=None):
     lines, scenes = [], []
     for i, (cap, sc) in enumerate(spec["lines"]):
         floor = getattr(sc, "floor", 3.4)
-        d = max(floor, read_time(cap) if cap else 0)
+        d = getattr(sc, "dur", None) or max(floor, read_time(cap) if cap else 0)   # dur: explicit cut length
         lines.append((cap, round(d, 2)))
         scenes.append(sc if i else (lambda s: (lambda c, t, d: s(c, t + 0.9, d)))(sc))
     te, tt = tease or ("🔬", "")
     lines.append((None, end.floor))
-    scenes.append(end(te, tt, lead))
+    scenes.append(end(te, tt, lead, promise=spec.get("promise", True)))
     music = os.path.join(MUSIC_DIR, spec.get("music", track))
     ep = Episode(lines, scenes, {"code": spec["code"], "theme": theme, "lead": lead, "music": music,
                                  "cap_y": {0: 400, **spec.get("cap_y", {})}})
