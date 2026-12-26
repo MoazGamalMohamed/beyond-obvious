@@ -34,9 +34,7 @@ def face(k, box, h=760):                                # a portrait: box in sha
 # ---------- portraits, Wikimedia Commons ----------
 PHOTOS = dict(                                          # name: (file on Wikimedia Commons, who made it, licence, crop)
     shirakawa=('Hideki Shirakawa', 'The Japan Academy, web page of the Ministry of Education (MEXT), Japan', 'Government of Japan Standard Terms of Use 2.0, compatible with CC BY 4.0', (0, .05, 1, 1)),
-    heeger=('Alan J. Heeger, 2013', 'Vogler', 'CC BY-SA 3.0', (0, .03, 1, 1)),
-    peierls=('Rudolf Peierls, Goettingen 1966', 'GFHund', 'CC BY 3.0', (0, 0, 1, 1)),
-    schrieffer=('John Robert Schrieffer, 1972', 'Nationaal Archief, the Netherlands', 'no known restrictions', (0, 0, 1, 1)))
+    peierls=('Rudolf Peierls, Goettingen 1966', 'GFHund', 'CC BY 3.0', (0, 0, 1, 1)))
 for k, v in PHOTOS.items(): face(k, v[3])
 # ---------- the happy mistake ----------
 scan('shira', 's3.png', [(240, 2061, 1664, 2107), (240, 2167, 1664, 2215), (240, 2222, 812, 2272)], [(0, 1192, 2063, 1490, 2106), (1, 1196, 2168, 1654, 2214), (2, 250, 2224, 390, 2270)])
