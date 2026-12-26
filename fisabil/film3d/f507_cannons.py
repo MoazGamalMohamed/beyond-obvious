@@ -36,7 +36,7 @@ def shots(T):
             dict(t0=w(10) - .3, f=live(s_yawn)), dict(t0=w(11) - .3, f=live(s_when))]
 
 
-class Soldier(TB.Farmer):
+class Soldier(TB.Farmer if 'TB' in globals() else object):      # finish.py has no Blender
     """Red coat, white cross, a very tall hat."""
 
     def __init__(self, loc, rot=0., s=1., gun=True):

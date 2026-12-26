@@ -23,7 +23,7 @@ try:
     from m001_knock import HANG, cam, hands, live
     seg, ease, lerp = K.seg, K.ease, K.lerp
 except ImportError:            # finish.py reads this file outside Blender
-    pass
+    ICE = (.5, .8, 1)
 PI = math.pi
 FULL = ("s_hit",)
 SOURCES = [(1, 2, "University of Leeds"), (4, 4, "UCAR")]
