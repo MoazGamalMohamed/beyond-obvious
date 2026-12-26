@@ -1,8 +1,8 @@
 """pear.py : gop2.py or leak.py in several processes at the same time, same numbers and same output as one process.
-    [P=3 TH=1] python pear.py gop2.py|leak.py OUT.json file.wav:LINE [...]"""
+    [NP=3 PTH=1] python pear.py gop2.py|leak.py OUT.json file.wav:LINE [...]"""
 import json, os, subprocess, sys, tempfile
 prog, out, A = sys.argv[1], sys.argv[2], sys.argv[3:]; old = json.load(open(out)) if prog == 'gop2.py' and os.path.exists(out) else {}
-todo = [a for a in A if a not in old]; P = max(1, min(int(os.environ.get('P', '3')), max(1, len(todo) // 8))); env = dict(os.environ)
+todo = [a for a in A if a not in old]; P = max(1, min(int(os.environ.get('NP', '3')), max(1, len(todo) // 8))); env = dict(os.environ)
 if P > 1: env['TH'] = os.environ.get('PTH', '1')
 with tempfile.TemporaryDirectory() as d:
     sh = [todo[k::P] for k in range(P)]
