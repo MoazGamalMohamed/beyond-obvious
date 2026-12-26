@@ -8,4 +8,4 @@ if [ ! -d "$P/results" ]; then mkdir "$P/results"; find "$W/out" -maxdepth 1 \( 
 rm -f "$P"/data/*.npz; for f in $(grep -o '\\fig{[^}]*}{[^}]*}' "$P/notes/notes.tex" | sed 's/.*{\([^}]*\)}$/\1/; s/\.pdf$//'); do cp "$W/out/$f.pdf" "$P/figures/"; [ -f "$W/out/$f.png" ] && cp "$W/out/$f.png" "$P/figures/" || true; done
 cp "$W/out/notes.pdf" "$D/${L}_notes.pdf"; (cd "$W/zip" && zip -qr -9 ../code.zip ${L}_code); cp "$W/code.zip" "$D/${L}_code.zip"; unzip -l "$D/${L}_code.zip" | tail -1
 [ -f "$D/${L}_720p.mp4" ] || ffmpeg -v error -y -i "$D/${L}_video.mp4" -vf scale=1280:720:flags=lanczos -c:v libx264 -preset medium -crf 25 -c:a copy -movflags +faststart "$D/${L}_720p.mp4"
-$PY "$H/engine/webpage.py" $L "$D" | head -1
+$PY "$H/engine/webpage.py" $L "$D" > "$W/page.log"; head -1 "$W/page.log"

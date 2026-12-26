@@ -10,8 +10,8 @@ def learn(A, u, steps, lam=0., eta=None, look=()):
         if k in look: H.append([k, loss(W, A, u), right(W, A, u), loss(W, Z, t), right(W, Z, t)])
         g = A.T @ (soft(A @ W) - Y) / n + 2 * lam * np.r_[W[:-1], 0 * W[-1:]]; V = .9 * V - .3 * eta * g; W = W + V
     return W, H
-n = 500; A, u = B(X[order[:n]]), y[order[:n]]; w = rng.integers(0, 10, n); look = [0, 1, 3, 10, 30, 100, 300, 1000, 3000]; sv = np.linalg.svd(A, compute_uv=False); R['rank'] = int((sv > 1e-9 * sv[0]).sum()); R['n'] = n
-for name, lab in (('true', u), ('lot', w)): W, H = learn(A, lab, 3000, look=look); R[name] = H; R[name + '_size'] = float(np.linalg.norm(W[:-1])); print(name, R[name + '_size'], *H, sep='\n')
+n = 500; A, u = B(X[order[:n]]), y[order[:n]]; w = rng.integers(0, 10, n); look = [0, 1, 3, 10, 30, 100, 300, 1000, 3000, 10000, 20000]; sv = np.linalg.svd(A, compute_uv=False); R['rank'] = int((sv > 1e-9 * sv[0]).sum()); R['n'] = n
+for name, lab in (('true', u), ('lot', w)): W, H = learn(A, lab, look[-1], look=look); R[name] = H; R[name + '_size'] = float(np.linalg.norm(W[:-1])); print(name, R[name + '_size'], *H, sep='\n')
 R['lot_labels'] = w[:12].tolist(); R['lot_true'] = u[:12].tolist(); R['lot_index'] = order[:12].tolist()
 E = np.linalg.lstsq(A, np.eye(10)[w], rcond=None)[0]; R['exact'] = float(np.abs(A @ E - np.eye(10)[w]).max()); print('rank', R['rank'], 'largest miss of an exact solution', R['exact'])
 val = order[1000:3000]; Av, uv = B(X[val]), y[val]; R['decay'] = []
