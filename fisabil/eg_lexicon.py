@@ -1327,3 +1327,6 @@ LEX.update({"حط": ("حُطّ", "", "moaz"), "فحط": ("فَحُطّ", "", "mo
 LEX.update({"مرايتك": ("مِرَايْتَك", "", "author"), "بتشرق": ("بِتِشْرَق", "", "author"), "بعدين": ("بَعْدِين", "", "author")})
 LEX.update({"اتحرقت": ("اِتْحَرَقِت", "", "author")})
 LEX.update({"وبشرة": ("وِبَشْرِة", "", "author")})
+# Dec 26 (cadence ear, P067 L8 «ركب فيلم» heard "ruuka"): imperative «رَكِّب» = install (written with vowels in the script)
+LEX.update({"رَكِّب": ("رَكِّب", "", "author"), "ركب": ("رِكِب", "", "author")})
+FIRST_MODE["رَكِّب"] = "diac"
