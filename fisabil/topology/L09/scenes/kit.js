@@ -13,7 +13,7 @@ export const handOf = (x, y, r, a, c, o = {}) => { clock(x, y, r, Math.abs(a) < 
 export const mute = (x, y, s, p = 1) => { if (p <= 0) return; group(x, y, s * Math.min(1, p), () => { rrect(-34, -13, 20, 26, 3, '#cfd9dd'); poly([[-16, -13], [8, -32], [8, 32], [-16, 13]], '#cfd9dd'); line([[20, -14], [44, 14]], { c: K.r, w: 7 }); line([[44, -14], [20, 14]], { c: K.r, w: 7 }); }); };
 // two bands and the gap between them; x, y = left upper corner; lv = [[height -1..1 in the gap, strength, electrons in it], ..]
 export const gapBox = (x, y, W, H, lv = [], o = {}) => {
-  const a = o.a ?? 1, b = o.band ?? .27, up = o.up ?? 1; if (a <= 0) return; const Y = e => y + H * (.5 - e * (.5 - b)); alpha(a, () => { rrect(x, y, W, H * b, 0, 'rgba(255,210,74,.26)', { s: K.y, w: 4, a: up }); rrect(x, y + H * (1 - b), W, H * b, 0, 'rgba(200,225,235,.30)', { s: K.w, w: 4 }); if (o.mid) line([[x, Y(0)], [x + W, Y(0)]], { c: K.s, w: 3, dash: [12, 10] });
+  const a = o.a ?? 1, b = o.band ?? .27, up = o.up ?? 1; const Y = e => y + H * (.5 - e * (.5 - b)); if (a <= 0) return Y; alpha(a, () => { rrect(x, y, W, H * b, 0, 'rgba(255,210,74,.26)', { s: K.y, w: 4, a: up }); rrect(x, y + H * (1 - b), W, H * b, 0, 'rgba(200,225,235,.30)', { s: K.w, w: 4 }); if (o.mid) line([[x, Y(0)], [x + W, Y(0)]], { c: K.s, w: 3, dash: [12, 10] });
     for (const [e, s, n] of lv) if (s > 0) { line([[x + W * .5 - W * .40 * s, Y(e)], [x + W * .5 + W * .40 * s, Y(e)]], { c: o.c || RS, w: o.w ?? 13, glow: 1 }); for (let i = 0; i < (n || 0); i++) dot(x + W * (n === 1 ? .5 : .38 + .24 * i), Y(e), o.r ?? 17, '#5cc8ea', { glow: 1 }); } }); return Y;
 };
 // the bars of a state over a row: X = places, p = weights, H = height for the weight 1
