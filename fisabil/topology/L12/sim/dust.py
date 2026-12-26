@@ -3,7 +3,8 @@
 Square sheets of S x S places closed into a torus, NF flux quanta through each, dirt on every place (by dice, smoothed over neighbours, strength W = rms in units of hbar w).
 For the N lowest states the Hall conductance in units of e^2 / h is the Chern number over the two twists of the boundary (link method of Fukui, Hatsugai and Suzuki, 2005).
 At the temperature KT (in units of hbar w) every state is filled with the chance of Fermi and Dirac. Without dirt all states of a step have one energy and the conductance is the
-straight line of Hall. Output for every W: nu = electrons per seat, s = conductance (mean over the sheets), idle = share of states of the first step that carry nothing.
+straight line of Hall. Output for every W: nu = electrons per seat, s = conductance (mean over the sheets), idle = share of states of the first step that carry nothing,
+spread = how far the energies of the first step lie apart (rms, in units of hbar w).
 """
 import json, os, sys
 for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS'): os.environ.setdefault(v, '1')
@@ -35,10 +36,10 @@ def warm(C, E, nu):
 
 
 if __name__ == '__main__':
-    import time; t0 = time.time(); n = int(sys.argv[2]) if len(sys.argv) > 2 else 64; nu = np.linspace(.05, 2.6, 103); out = dict(S=S, NF=NF, KT=KT, chips=n, dirt=DIRT, nu=nu.round(4).tolist(), s=[], err=[], idle=[], width=[])
+    import time; t0 = time.time(); n = int(sys.argv[2]) if len(sys.argv) > 2 else 64; nu = np.linspace(.05, 2.6, 103); out = dict(S=S, NF=NF, KT=KT, chips=n, dirt=DIRT, nu=nu.round(4).tolist(), s=[], err=[], idle=[], width=[], spread=[])
     with Pool(min(4, os.cpu_count())) as p: R = p.map(chip, [(W, k) for W in DIRT for k in range(n)], chunksize=2)
     for q, W in enumerate(DIRT):
         A = R[q * n:(q + 1) * n]; C = np.array([a[0] for a in A]); assert abs(C - C.round()).max() < 1e-6; C = C.round(); s = np.array([warm(c, a[1], nu) for c, a in zip(C, A)]); m = s.mean(0); idle = float((np.diff(np.concatenate([np.zeros((n, 1)), C], 1), axis=1)[:, :NF] == 0).mean())
-        flat = abs(m - 1) < .1; out['s'].append(m.round(4).tolist()); out['err'].append((s.std(0) / n ** .5).round(4).tolist()); out['idle'].append(idle); out['width'].append(float(flat.mean() * (nu[-1] - nu[0])))
-        print('dirt %.2f: conductance at nu = .5, .75, 1, 1.25, 1.5, 2: %s; idle states %.2f; first step within a tenth over %.2f in nu' % (W, ' '.join('%.2f' % np.interp(x, nu, m) for x in (.5, .75, 1, 1.25, 1.5, 2)), idle, out['width'][-1]))
+        flat = abs(m - 1) < .1; out['s'].append(m.round(4).tolist()); out['spread'].append(float(np.array([a[1] for a in A])[:, :NF].std())); out['err'].append((s.std(0) / n ** .5).round(4).tolist()); out['idle'].append(idle); out['width'].append(float(flat.mean() * (nu[-1] - nu[0])))
+        print('dirt %.2f, first step %.3f wide: conductance at nu = .5, .75, 1, 1.25, 1.5, 2: %s; idle states %.2f; first step within a tenth over %.2f in nu' % (W, out['spread'][-1], ' '.join('%.2f' % np.interp(x, nu, m) for x in (.5, .75, 1, 1.25, 1.5, 2)), idle, out['width'][-1]))
     print('%.0f s' % (time.time() - t0)); json.dump(out, open(sys.argv[1], 'w'))

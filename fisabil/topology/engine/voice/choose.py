@@ -2,7 +2,9 @@
 
 A FOLDER holds ID_k.flac and marks.json (best take first, see kaggle/kernel.py). A later folder wins for a line that it has (its text was changed or
 recorded again). The order inside a folder: words mark, then the sound of the narrator (line >= .84, weakest window >= .62), then the tone in the
-pauses (below -40 dB). A take that is as long as the recorder allows was cut by it: it is chosen only if there is no other, and named. "id=take" chooses by hand; "id=FOLDER:take" takes it from another folder. OUT.json = {id: path}, the input of lines.py."""
+pauses (below -40 dB). A take that is as long as the recorder allows was cut by it: it is chosen only if there is no other, and named. For the English
+names, "en=FILE.json" gives what an English listener heard (english.py): the take with the most complete name is chosen, and a name without its last letters is named.
+"id=take" chooses by hand; "id=FOLDER:take" takes it from another folder. OUT.json = {id: path}, the input of lines.py."""
 import json, os, re, sys
 import soundfile as sf
 
@@ -21,7 +23,7 @@ def rank(r):
 
 
 if __name__ == '__main__':
-    lec, out = sys.argv[1:3]; D = [a.rstrip('/') for a in sys.argv[3:] if '=' not in a]; H = dict(a.split('=', 1) for a in sys.argv[3:] if '=' in a); M = {d: marks(d) for d in D}
+    lec, out = sys.argv[1:3]; D = [a.rstrip('/') for a in sys.argv[3:] if '=' not in a]; H = dict(a.split('=', 1) for a in sys.argv[3:] if '=' in a); EN = json.load(open(H['en'])) if 'en' in H else {}; M = {d: marks(d) for d in D}
     here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); T = {int(l.split('|')[0]): l.strip().split('|', 2)[2] for l in open(f'{here}/{lec}/script.txt', encoding='utf-8') if re.match(r'\d+\|', l)}; ids = list(T)
     P, bad = {}, []
     for i in ids:
@@ -29,9 +31,11 @@ if __name__ == '__main__':
         if d is None: bad.append(i); continue
         k = H.get(str(i))
         if k and ':' in k: d, k = k.rsplit(':', 1)
-        f = lambda r: f'{d}/{i:03d}_{r}.flac'; R = [r for r in sorted(M[d][i], key=rank) if os.path.exists(f(r['take']))]; C = {r['take']: cut(f(r['take']), T[i]) for r in R}; R.sort(key=lambda r: C[r['take']]); r = next((x for x in R if x['take'] == k), None) if k else R[0]
+        f = lambda r: f'{d}/{i:03d}_{r}.flac'; heard = lambda r: EN.get(os.path.abspath(f(r['take']))); mark = lambda r: rank(r) if heard(r) is None else 8 * (1 - heard(r)[1]) + 12 * (1 - heard(r)[2]) + .25 * max(0, (r.get('tone') or -60) + 40)
+        R = [r for r in sorted(M[d][i], key=mark) if os.path.exists(f(r['take']))]; C = {r['take']: cut(f(r['take']), T[i]) for r in R}; R.sort(key=lambda r: C[r['take']]); r = next((x for x in R if x['take'] == k), None) if k else R[0]
         if r is None: bad.append(i); continue
         P[str(i)] = f(r['take'])
         if C[r['take']]: print(f"CUT {i}: take {r['take']} was cut by the recorder (cut takes: {sum(C.values())} of {len(C)})")
-        if k is None and rank(r) > 4: print(f"look at {i}: take {r['take']} words {r['words'] or 0:.1f} line {r.get('line', 0):.2f} low {r.get('low', 0):.2f} tone {r.get('tone')}")
+        if heard(r) and heard(r)[2] < .95: print(f"END {i}: take {r['take']} was heard as {heard(r)[0]!r}")
+        if k is None and heard(r) is None and rank(r) > 4: print(f"look at {i}: take {r['take']} words {r['words'] or 0:.1f} line {r.get('line', 0):.2f} low {r.get('low', 0):.2f} tone {r.get('tone')}")
     json.dump(P, open(out, 'w'), ensure_ascii=False, indent=0); print(len(P), 'lines chosen;', 'missing:', bad)
