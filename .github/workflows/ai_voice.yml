@@ -51,8 +51,14 @@ jobs:
           python -c "
           from huggingface_hub import snapshot_download as s, hf_hub_download as h
           import shutil
-          for r in ('openbmb/VoxCPM2', 'MostafaMaroof/w2v-bert-2.0-arabic-phoneme-asr', 'MostafaMaroof/wav2vec2-arabic-phoneme-asr'): s(r)
-          shutil.copy(h('Wespeaker/wespeaker-voxceleb-resnet34-LM', 'voxceleb_resnet34_LM.onnx'), '$RUNNER_TEMP/w/spk.onnx')"
+          import time
+          def again(f, *a):
+              for k in range(6):
+                  try: return f(*a)
+                  except Exception as e: print(k, repr(e)[:300], flush=True); time.sleep(20 * (k + 1))
+              return f(*a)
+          for r in ('openbmb/VoxCPM2', 'MostafaMaroof/w2v-bert-2.0-arabic-phoneme-asr', 'MostafaMaroof/wav2vec2-arabic-phoneme-asr'): again(s, r)
+          shutil.copy(again(h, 'Wespeaker/wespeaker-voxceleb-resnet34-LM', 'voxceleb_resnet34_LM.onnx'), '$RUNNER_TEMP/w/spk.onnx')"
           df -h / | tail -1
       - name: Record, listen, choose
         env:
