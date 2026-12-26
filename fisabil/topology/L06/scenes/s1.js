@@ -19,13 +19,13 @@ const halves = () => {
 const chair = () => {
   const t = B.T; page(0, A`نريد: ما الذي يقاوم الدوران؟`); const t0 = at('103') - .5, e = s => { const a = ss(w('103', 9) - .1, w('103', 11), s), b = ss(w('103', 13) - .1, w('103', 15), s), c = ss(w('103', 17), w('103', 18), s), d = ss(w('103', 20), w('103', 20) + .6, s); return 1 - a + b - c + d; }; let ang = 0; const n = 90; for (let i = 0; i < n; i++) { const s = lerp(t0, t, (i + .5) / n); ang += 2.1 / (.22 + .78 * e(s) ** 2) * (t - t0) / n; } const E = cl(e(t));
   chair3(view(560, 960, 330, .2, .22), -.9 - ang, E); const p = fade('103', 'w3'), I = .22 + .78 * E * E, Y = 900, H = 470; alpha(p, () => { rrect(1130, Y - H, 130, H, 10, 'rgba(8,18,24,.55)', { s: '#9fb4bf', w: 4 }); rrect(1136, Y - H * I * .94, 118, H * I * .94, 6, K.o); put(A`العناد`, 1195, Y + 84, 76, { al: 'c', c: K.o }); rrect(1530, Y - H, 130, H, 10, 'rgba(8,18,24,.55)', { s: '#9fb4bf', w: 4 }); rrect(1536, Y - H * .94 * .22 / I, 118, H * .94 * .22 / I, 6, K.c); put(A`السرعة`, 1595, Y + 84, 76, { al: 'c', c: K.c }); });
-  term(A`العناد`, M`\mathrm{moment\ of\ inertia}\ \ I`, 1850, 285, 96, '103', 'w3', { id2: '9103', f2: 0, c: K.o });
+  term(A`عزم القصور الذاتيّ`, M`\mathrm{moment\ of\ inertia}\ \ I`, 1850, 285, 84, '103', 'w24', { id2: '9103', f2: 0, c: K.o });
 };
 
 // ---- 104: what one half gains the other half loses ----
 const zero = () => {
   const t = B.T; page(0, A`نريد: ماذا يعني أن لا أحد يُديرها؟`); const u = on('104', 'w5') ? .5 - .5 * Math.cos((t - w('104', 5)) * 1.5) : 0, psi = 1.9 * u; cat3(view(960, 520, 235, -.42, .16), { aF: PI + .75 * psi, aB: PI - .25 * psi, eF: 0, eB: 1 }); const a = fade('104', 'w5'), b = fade('104', 'w11'); dial(1640, 480, 135, .75 * psi, FR, { a }); wr(A`الأمام`, 1640, 700, 76, '104', 'w7', { al: 'c', c: FR }); dial(280, 480, 135, -.25 * psi, BK, { a: b }); wr(A`الخلف`, 280, 700, 76, '104', 'w12', { al: 'c', c: BK });
-  wr(M`\Or{I_F}\,\dd\Or{\alpha_F}=-\,\Sl{I_B}\,\dd\Sl{\alpha_B}`, 960, 900, 118, '104', 'w15', { al: 'c' }); wr(A`العزم الزاويّ صفر`, 1850, 1035, 72, '104', 'w18', {}); wr(M`\mathrm{angular\ momentum}=0`, 1240, 1035, 68, '9104', 0, { al: 'r', c: K.c });
+  wr(M`\Or{I_F}\,\dd\Or{\alpha_F}=-\,\Sl{I_B}\,\dd\Sl{\alpha_B}`, 960, 900, 118, '104', 'w15', { al: 'c' }); wr(A`الزخم الزاويّ صفر`, 1850, 1035, 72, '104', 'w18', {}); wr(M`\mathrm{angular\ momentum}=0`, 1240, 1035, 68, '9104', 0, { al: 'r', c: K.c });
 };
 
 // ---- 105-108: the trick in two stages ----

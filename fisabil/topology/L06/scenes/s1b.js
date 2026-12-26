@@ -21,7 +21,7 @@ const carry = () => {
   const f0 = 2.12, st = .42, L = 330, tan = f => f - PI / 2, dr = (f, d, c, a = 1) => { const p = onC(f); dot(p[0], p[1], 13, c, { a }); arrow(p[0], p[1], p[0] + L * Math.cos(d), p[1] - L * Math.sin(d), { c, w: 13, h: 46, a }); };
   const s = io(linT(w('119', 8), w('119', 10) + .1)), dn = io(linT(w('119', 16), w('119', 18))), more = linT(w('119', 19), at('119', 'e') + 1.2); if (more <= 0) { dr(f0, tan(f0), K.s, s > 0 ? .55 : 1); if (s > 0) { const f = f0 - st * s, d = lerp(tan(f0), tan(f), dn); if (dn > 0 && dn < 1) dr(f, tan(f0), K.r, .35); dr(f, d, dn >= 1 ? K.g : K.o); if (s >= 1 && dn === 0 && on('119', 'w12')) { const p = onC(f); arc(p[0], p[1], L * .72, tan(f), tan(f0), { c: K.r, w: 9 }); } } else dr(f0, tan(f0), K.o); }
   else { const n = 9, k = more * n, f = f0 - st - .105 * k; for (let i = 0; i <= Math.floor(k); i++) dr(f0 - st - .105 * i, tan(f0 - st - .105 * i), K.s, .28); dr(f, tan(f), K.g); }
-  wr(A`خطوة صغيرة`, 1850, 300, 84, '119', 'w9', {}); wr(A`برز؟`, 1850, 420, 84, '119', 'w12', { c: K.r }); wr(A`أعدناه إلى السطح`, 1850, 540, 84, '119', 'w16', { c: K.g }); term(A`حمل بلا إدارة`, M`\mathrm{parallel\ transport}`, 1500, 1010, 84, '119', 'w19', { id2: '9119', f2: 0 });
+  wr(A`خطوة صغيرة`, 1850, 300, 84, '119', 'w9', {}); wr(A`برز؟`, 1850, 420, 84, '119', 'w12', { c: K.r }); wr(A`أعدناه إلى السطح`, 1850, 540, 84, '119', 'w16', { c: K.g }); term(A`النقل المتوازي`, M`\mathrm{parallel\ transport}`, 1500, 1010, 84, '119', 'w25', { id2: '9119', f2: 0 });
 };
 
 // ---- 120: a straight road keeps the angle, a corner turns the road ----

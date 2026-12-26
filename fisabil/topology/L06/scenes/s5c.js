@@ -12,7 +12,7 @@ const LP = RN.loops.b1.slice(4 * 97, 5 * 97), MID = uni([0, 1, 2].map(i => LP.re
 const zak = () => {
   page(4, A`نريد: ماذا يبقى لإلكترون البلّورة؟`); const u1 = linT(w('515', 5), w('515', 9) + .2), u2 = linT(w('515', 10) - .1, w('515', 15) + .2), R = [305, 610, 150], k = TAU * (u1 + u2), e = onR(k, R), V = view(830, 610, 255, -.62, .38), g = io(linT(w('515', 17) - .1, w('515', 19) + .3)); ringP(R); put(A`الزخم`, R[0], R[1] + 22, 74, { al: 'c', c: PK });
   electron(e[0], e[1], 36, { look: [Math.cos(k), -Math.sin(k)] }); const b = fade('515', 'w10', .4); alpha(Math.max(.25, b), () => ball3(V, O, 1, { shadow: 1 })); const n = Math.round(96 * u2); if (g > 0) patch3(V, O, LP, MID, { c: AR, a: .55 * cl(g * 2) }); if (n > 1) curve3(V, LP.slice(0, n + 1), { col: K.w, w: 9 }); if (b > 0) arrow3(V, O, LP[n % 97], .98, { foot: 1, c: EC, w: .44, a: b }); wr(A`سهم الطاقة`, 830, 985, 80, '515', 'w11', { al: 'c', c: EC }); const gam = G1(2.2);
-  clock(1500, 560, 190, .92, gam * g, K.w, { a: fade('515', 'w16', .4) }); if (g > 0) arc(1500, 560, 92, PI / 2, PI / 2 + gam * g, { c: RC, w: 12 }); wr(M`\Gr{\gamma}=\tfrac12\,\Gr{\Omega}`, 1500, 875, 128, '515', 'w18', { al: 'c' }); term(A`طور زاك`, M`\mathrm{Zak\ phase}`, 1850, 1020, 92, '515', 'w19', { id2: '9515', f2: 0 });
+  clock(1500, 560, 190, .92, gam * g, K.w, { a: fade('515', 'w16', .4) }); if (g > 0) arc(1500, 560, 92, PI / 2, PI / 2 + gam * g, { c: RC, w: 12 }); wr(M`\Gr{\gamma}=\tfrac12\,\Gr{\Omega}`, 1500, 875, 128, '515', 'w18', { al: 'c' }); term(A`طور زاك`, M`\mathrm{Zak\ phase}`, 1850, 1020, 92, '515', 'w22', { id2: '9515', f2: 0 });
 };
 
 // ---- 516: Munich 2013: two rows of wells, the difference is half a turn ----
@@ -46,7 +46,7 @@ const twoMat = () => {
 const meet = () => {
   const t = B.T, u = linT(at('519') - .1, w('519', 8)), N = 36, m = Math.round(N * u); page(4, A`نريد: معنى هذه الدورة`); const V = view(470, 590, 270, -.35 + .10 * (t - at('519')), .42), RR = [1430, 590, 225]; ball3(V, O, 1, {}); for (let i = 0; i <= m; i++) { const x = TAU * i / N, c = blend('#2f9fc4', '#ffd24a', i / N); curve3(V, Array.from({ length: 73 }, (_, j) => dk(x, TAU * j / 72, 1)), { col: i === m ? K.w : c, w: i === m ? 9 : 4, back: .12 }); }
   ring(...RR, { c: K.c, w: 8 }); for (let i = 0; i < 12; i++) if (i / 12 <= u + .001) { const c = onR(i / 12 * TAU, RR); clock(c[0], c[1], 56, .9, G1(TAU * i / 12), K.w, { rim: blend('#2f9fc4', '#ffd24a', i / 12) }); } put(M`k_x a`, RR[0], RR[1] + 22, 84, { al: 'c', c: K.c });
-  wr(M`Q=1`, 470, 975, 116, '519', 'w7', { al: 'c', c: NC }); wr(A`عدد اللفّ {m|1\,=}`, 1430, 975, 92, '519', 'w5', { al: 'c', c: NC }); wr(M`=`, 950, 620, 190, '519', 'w6', { al: 'c', c: NC }); wr(A`المحاضرة {m|3}`, 470, 280, 76, '519', 'w13', { al: 'c', c: K.s }); wr(A`المحاضرة {m|1}`, 1330, 280, 76, '519', 'w12', { al: 'c', c: K.s }); wr(A`لماذا؟`, 950, 790, 108, '519', 'w14', { al: 'c', c: K.y }); wr(A`المحاضرة {m|7}`, 950, 910, 76, '519', 'w17', { al: 'c', c: K.y });
+  wr(M`Q=1`, 470, 975, 116, '519', 'w7', { al: 'c', c: NC }); wr(A`عدد اللفّات {m|1\,=}`, 1430, 975, 92, '519', 'w5', { al: 'c', c: NC }); wr(M`=`, 950, 620, 190, '519', 'w6', { al: 'c', c: NC }); wr(A`المحاضرة {m|3}`, 470, 280, 76, '519', 'w13', { al: 'c', c: K.s }); wr(A`المحاضرة {m|1}`, 1330, 280, 76, '519', 'w12', { al: 'c', c: K.s }); wr(A`لماذا؟`, 950, 790, 108, '519', 'w14', { al: 'c', c: K.y }); wr(A`المحاضرة {m|7}`, 950, 910, 76, '519', 'w17', { al: 'c', c: K.y });
 };
 
 // ---- 520-521: two units ----
