@@ -14,11 +14,14 @@ t = np.arange(4000) * 2 * np.pi / 4000
 for name, z, w in [('3 e^{-2it}', 3 * np.exp(-2j * t), -2), ('2 + e^{3it}', 2 + np.exp(3j * t), 0), ('e^{it}(2 + cos 5t)', np.exp(1j * t) * (2 + np.cos(5 * t)), 1), ('cos t + 2i sin t', np.cos(t) + 2j * np.sin(t), 1)]:
     print(f'   {name:20s} {wind(z):+.6f}   by eye {w:+d}')
 for N in (3, 4, 5, 6, 12):
-    s = np.arange(N) * 2 * np.pi / N; print(f'   e^{{2it}} seen at {N:2d} points: {wind(np.exp(2j * s) * np.exp(1e-9j * s * 0)):+.3f}')
+    s = np.arange(N) * 2 * np.pi / N; print(f'   e^{{2it}} seen at {N:2d} points: {wind(np.exp(2j * s)):+.3f}')
+out['seen'] = [[N, round(float(wind(np.exp(2j * np.arange(N) * 2 * np.pi / N))))] for N in (3, 5, 6, 7, 8, 9, 10, 11, 12)]       # N = 4: every step is half a turn, both ways are equally short, no answer
 
 print('2  e^{2it} + a e^{-it}')
 for a in (.5, .99, 1.01, 2.): print(f'   a = {a:4.2f}: W = {wind(np.exp(2j * t) + a * np.exp(-1j * t)):+.3f}')
 f = np.abs(np.exp(2j * t) + np.exp(-1j * t)); k = np.sort(np.argsort(f)[:3]); print('   smallest length at a = 1 for t/pi =', np.round(t[k] / np.pi, 3), '  formula 1/3, 1, 5/3')
+
+out['jump'] = [[round(float(a), 3), round(float(wind(np.exp(2j * t) + a * np.exp(-1j * t))))] for a in np.linspace(.05, 1.95, 20)]
 
 print('3  flux in a cylinder with a thin wall: London equation solved in the wall (Bessel functions) against 1/(1 + 2 lam^2/(R d))')
 def exact(R, d, lam):
@@ -26,6 +29,7 @@ def exact(R, d, lam):
     slope = (a * iv(1, R / lam) - b * kv(1, R / lam)) / lam; return 1 / (1 - 2 * lam**2 * slope / R)
 for R, d, lam in [(1000, 20, 60), (1000, 5, 60), (1000, 60, 60), (1000, 300, 60)]:
     print(f'   R {R} d {d:3d} lam {lam} nm: {exact(R, d, lam):.4f}   formula {1 / (1 + 2 * lam**2 / (R * d)):.4f}')
+out['cyl'] = {str(d): [[R, round(float(exact(R, d, 60)), 4)] for R in (200, 400, 700, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500)] for d in (20, 60)}
 
 print('4  largest current of the uniform state')
 Q = np.linspace(0, 1, 200001); J = Q * (1 - Q**2); print(f'   maximum {J.max():.4f} at Q = {Q[J.argmax()]:.4f}   formula {2 / (3 * 3**.5):.4f} at {1 / 3**.5:.4f}')
@@ -35,9 +39,14 @@ def ring(Q0, L=2 * np.pi * 40, n=2048, T=60., dt=.004, amp=1e-3):
     psi = np.sqrt(1 - q * q) * np.exp(1j * (q * x + amp * np.sin(kr * x))); prop = np.exp(-(k**2) * dt); ts = []; rip = []
     for i in range(int(T / dt) + 1):
         if i % 250 == 0:
-            g = np.imag(np.gradient(psi, x) / psi)[4:-4] - q; ts.append(i * dt); rip.append(2 * abs(np.mean(g * np.exp(-1j * kr * x[4:-4]))))
+            g = np.imag(np.fft.ifft(1j * k * np.fft.fft(psi)) / psi) - q; ts.append(i * dt); rip.append(2 * abs(np.mean(g * np.exp(-1j * kr * x))))
         psi = psi + dt / 2 * (1 - np.abs(psi)**2) * psi; psi = np.fft.ifft(prop * np.fft.fft(psi)); psi = psi + dt / 2 * (1 - np.abs(psi)**2) * psi
     return q, kr, np.array(ts), np.array(rip), psi, x
+film = {}
+for Q0 in (.45, .65):                                                          # the pictures: a longer run on a coarser ring, rate from the last two thirds
+    q, kr, ts, rip, psi, x = ring(Q0, n=512, T=300., dt=.02); film[str(Q0)] = {'q': round(q, 4), 'k': round(kr, 4), 'D': round((1 - 3 * q * q) / (1 - q * q), 4), 't': [round(float(v), 1) for v in ts[::3]], 'a': [round(float(v), 4) for v in (rip / rip[0])[::3]]}
+    s = np.polyfit(ts[len(ts) // 3:], np.log(rip[len(ts) // 3:]), 1)[0]; print(f'   picture run Q = {q:.3f}: rate {s:+.5f}   formula {-(1 - 3 * q * q) / (1 - q * q) * kr**2:+.5f}   ripple after 300 units {rip[-1] / rip[0]:.3f}')
+out['rip'] = film
 for Q0 in (.4, .55, .6, .65):
     q, kr, ts, rip, psi, x = ring(Q0); s = np.polyfit(ts[len(ts) // 3:], np.log(rip[len(ts) // 3:]), 1)[0]; a2 = 1 - q * q
     ex = -(kr**2 + a2) + np.sqrt(4 * q * q * kr**2 + a2**2); print(f'   Q = {q:.3f}: ripple grows at rate {s:+.5f}   -J\'(Q) k^2/(1 - Q^2) = {-(1 - 3 * q * q) / a2 * kr**2:+.5f}   full formula {ex:+.5f}')

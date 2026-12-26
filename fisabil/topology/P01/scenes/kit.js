@@ -1,0 +1,36 @@
+// kit.js: a problem session. Head of a page = number and title of the problem, the four steps of the method (the present one lit), the goal. Below: helpers for a solution that is written line by line
+import * as B from 'board'; import { K, M, A, put, line, dot, ring, arc, arrow, num, rrect, lin, cl, ss, lerp, at, on, group, alpha, clip, poly, TAU, PI, wd } from 'board'; import { target, wr, tick, pop, fade, pole } from 'kit';
+export * from 'kit'; export * from 'arrows'; export * from './plots.js';
+export const INK = '#22303a', PAPER = '#efe5c8', WOOD = '#8a6a4c';
+export const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n);
+export const TITLE = [A`جلسة المسائل الأولى`, A`عدّوا بالعين`, A`قفزة بثلاثة`, A`درجة أقصر من الكمّ`, A`أكبر تيّار`, A`الهاتف المكسور`, A`غشاء أرقّ من ذرّة`, A`دوّامات داخل السلك`, A`ثلاث عادات`], TAB = [A`ما نعرف`, A`ما نريد`, A`نحلّ`, A`نشكّ`];
+export const badge = (n, x, y, r) => { dot(x, y, r, K.y); num(n, x, y + r * .62, r * 1.75, { al: 'c', c: K.k }); };
+export const pg = (step, n, goal, o = {}) => {                                  // step 0..3 = tab that is lit, -1 = none, 4 = all done; n = number of the problem, 0 and 8 = opening and end
+  B.board(); const p = n > 0 && n < 8; if (p) badge(n, 1822, 45, 27); put(TITLE[n], p ? 1776 : 1850, 62, 50, { c: K.y });
+  TAB.forEach((m, i) => { const x = 70 + (3 - i) * 200, lit = i === step, done = i < step; rrect(x, 17, 186, 54, 14, lit ? K.y : done ? '#2b3f3a' : null, { s: lit ? K.y : done ? '#7f9b7c' : K.d, w: 3 }); put(m, x + 93, 58, 42, { al: 'c', c: lit ? K.k : done ? '#cfe3c8' : K.s }); });
+  line([[70, 88], [1850, 88]], { c: K.d, w: 1.5, a: .7 }); if (goal) { target(1832, 138, 15, 1); put(goal, 1800, 154, 56, { c: K.w, ...o }); }
+};
+// a line of the solution: the formula it gives (left) and what we do, in words (right)
+export const row = (y, m, txt, id, f, o = {}) => { if (m) wr(m, o.x ?? 110, y, o.z ?? 92, id, f, { d: o.d, c: o.mc }); if (txt) wr(txt, 1850, y + (o.dy ?? 0), o.tz ?? 78, o.id2 || id, o.f2 ?? f, { c: o.c || K.s }); };
+export const answer = (m, x, y, z, id, f, o = {}) => { wr(m, x, y, z, id, f, { c: K.y, ...o }); const W = wd(m, z), X = o.al === 'c' ? x - W / 2 : o.al === 'r' ? x - W : x, p = lin(.5, 1.1, B.T - at(id, f)); line([[X, y + z * (o.u ?? .42)], [X + W, y + z * (o.u ?? .42)]], { c: K.y, w: 6, p }); };
+// the pause after a question: a ring that runs empty in the four seconds of silence
+export const think = (id, x = 170, y = 945) => { const e = at(id, 'e'), t = B.T, a = ss(e - .4, e, t) * (1 - ss(e + 4, e + 4.4, t)); if (a <= 0) return; alpha(a, () => { ring(x, y, 80, { c: K.d, w: 9 }); ring(x, y, 80, { c: K.y, w: 11, a0: -PI / 2, p: 1 - lin(e, e + 4, t) }); rrect(x - 30, y - 34, 20, 68, 5, K.y); rrect(x + 10, y - 34, 20, 68, 5, K.y); put(A`أوقفوا الفيديو، وحاولوا`, x + 112, y + 22, 66, { al: 'l', c: K.y }); }); };
+// a computer: screen of the size W x H round (x, y); f draws on it
+export const screen = (x, y, W, H, f, o = {}) => { rrect(x - W * .14, y + H / 2 + 14, W * .28, 46, 6, '#4d5d66'); rrect(x - W * .26, y + H / 2 + 54, W * .52, 20, 8, '#6b7d87'); rrect(x - W / 2 - 20, y - H / 2 - 20, W + 40, H + 40, 18, '#2a363d', { s: '#8b9aa3', w: 5 }); rrect(x - W / 2, y - H / 2, W, H, 8, '#0b1f26'); if (f) clip(x - W / 2, y - H / 2, W, H, f); };
+export const sheet = (x, y, W, H, o = {}) => rrect(x - W / 2, y - H / 2, W, H, o.r ?? 18, PAPER, { s: o.s || WOOD, w: 6 });
+
+// ---- the seven problems as small pictures, about 330 x 200 round 0, 0, on paper ----
+const wave = (f, a, b, n) => Array.from({ length: n + 1 }, (_, i) => f(lerp(a, b, i / n)));
+export const ICON = [
+  () => { line(wave(u => { const r = 31 * (2 + Math.cos(5 * u)); return [r * Math.cos(u), -r * Math.sin(u)]; }, 0, TAU, 160), { c: '#1f7fa3', w: 8 }); pole(0, 0, 1); },
+  () => { line([[-150, 88], [150, 88]], { c: '#9aa7ab', w: 4 }); line([[-150, 88], [-150, -88]], { c: '#9aa7ab', w: 4 }); line([[-146, -62], [0, -62]], { c: '#b07a10', w: 11 }); line([[0, 62], [146, 62]], { c: '#b07a10', w: 11 }); line([[0, -62], [0, 62]], { c: '#c0392b', w: 6, dash: [10, 10] }); dot(0, 0, 13, '#c0392b'); },
+  () => { const g = B.g; g.save(); g.lineWidth = 7; g.strokeStyle = '#3f6f86'; g.fillStyle = '#b9d3dc'; g.beginPath(); g.ellipse(0, 70, 84, 24, 0, 0, PI); g.lineTo(-84, -56); g.ellipse(0, -56, 84, 24, 0, PI, TAU); g.lineTo(84, 70); g.fill(); g.stroke(); g.beginPath(); g.ellipse(0, -56, 84, 24, 0, 0, TAU); g.fillStyle = '#5d8799'; g.fill(); g.stroke(); g.restore(); arrow(0, 40, 0, -108, { c: '#7b4bc0', w: 13, h: 40 }); },
+  () => { const g = B.g; g.save(); g.lineWidth = 30; g.strokeStyle = '#6f8c99'; g.beginPath(); g.ellipse(0, 4, 128, 62, 0, 0, TAU); g.stroke(); g.lineWidth = 18; g.strokeStyle = '#b9d3dc'; g.stroke(); g.restore(); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + .3, X = u => [128 * Math.cos(u), 4 - 62 * Math.sin(u)], p = X(a), q = X(a + .34); arrow(p[0], p[1], q[0], q[1], { c: '#1d6b45', w: 8, h: 22 }); } },
+  () => { for (const s of [-1, 1]) { poly([[s * 148, -34], [s * 84, -24], [s * 84, 40], [s * 148, 50]], '#c9543c'); line([[s * 84, -24], [s * 84, 40]], { c: '#8c3424', w: 8 }); } line(wave(u => [lerp(-84, -14, u), 8 + 22 * Math.sin(u * 7)], 0, 1, 30), { c: INK, w: 6 }); line(wave(u => [lerp(84, 18, u), 8 + 26 * Math.sin(u * 6)], 0, 1, 30), { c: INK, w: 6 }); for (const k of [-1, 0, 1]) line([[k * 13 + 2, -46 + Math.abs(k) * 8], [k * 20 + 2, -76 + Math.abs(k) * 12]], { c: '#c0392b', w: 6 }); },
+  () => { for (let j = 0; j < 2; j++) for (let i = 0; i < 9; i++) dot(-140 + i * 34 + (j % 2) * 17, 30 + j * 30, 17, '#9aa7ab'); for (let i = 0; i < 9; i++) if (i % 3 !== 1) dot(-140 + i * 34, -2, 17, '#2f8fb8'); arrow(-60, -52, 70, -52, { c: '#1d6b45', w: 9, h: 28 }); },
+  () => { clip(-165, -90, 330, 180, () => { rrect(-190, -84, 380, 168, 4, '#b5763f'); rrect(-190, -62, 380, 124, 4, '#a9c0ca'); for (let j = -1; j <= 1; j++) for (let i = -5; i <= 5; i++) { const x = i * 42 + (j & 1) * 21, y = j * 36.4; dot(x, y, 14, '#e8ddf8'); ring(x, y, 14, { c: '#7b4bc0', w: 5 }); dot(x, y, 4.5, '#7b4bc0'); } }); }];
+export const card = (k, x, y, s, o = {}) => { if (s <= 0) return; group(x, y, s, () => { rrect(-200, -165, 400, 330, 22, PAPER, { s: o.hot ? K.y : WOOD, w: o.hot ? 10 : 6 }); group(0, -36, 1, ICON[k]); put(TITLE[k + 1], 0, 136, 48, { al: 'c', c: INK }); badge(k + 1, 168, -132, 34); }); };
+
+// ---- the wheel in the cinema (Lecture 5) ----
+export const wheel = (x, y, r, a) => { ring(x, y, r, { c: '#6b4630', w: r * .17 }); ring(x, y, r * 1.02, { c: '#2a1c12', w: r * .06 }); for (let i = 1; i < 8; i++) { const f = a + i * PI / 4; line([[x, y], [x + r * .92 * Math.sin(f), y - r * .92 * Math.cos(f)]], { c: '#8a6040', w: r * .07 }); } line([[x, y], [x + r * .94 * Math.sin(a), y - r * .94 * Math.cos(a)]], { c: K.y, w: r * .12 }); dot(x + r * .93 * Math.sin(a), y - r * .93 * Math.cos(a), r * .10, K.y); dot(x, y, r * .16, '#2a1c12'); };
+export const wagon = (x, y, s, a) => group(x, y, s, () => { rrect(-300, -170, 560, 150, 16, '#a5563a', { s: '#4a2416', w: 7 }); rrect(-270, -330, 420, 170, 60, '#e9dcb8', { s: '#8d7b52', w: 7 }); for (let i = 0; i < 4; i++) line([[-190 + i * 95, -326], [-190 + i * 95, -170]], { c: '#c9b98c', w: 5 }); line([[-300, -60], [-460, -40]], { c: '#4a2416', w: 14 }); wheel(-170, 20, 96, a); wheel(140, 0, 118, a); });

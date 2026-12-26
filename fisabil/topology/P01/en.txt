@@ -1,0 +1,135 @@
+1|Welcome to the first problem session. Seven problems from Lectures 1 and 2, solved line by line.
+2|The method is always the same: we write what we know, then what we want, then we solve, then we doubt the answer.
+3|How do we doubt? We check the units, we try a case whose answer we know, and then we ask the computer.
+4|After every question we stay silent for a moment. Pause the video and try it on your own. What we solve with our own hands we do not forget.
+101|Problem one. We have four curves. What is the winding number of each? No integral, by eye alone.
+102|Recall the definition: we stand at zero and follow the arrow until it returns. A counter-clockwise turn counts as one, a clockwise turn as minus one.
+103|Question: what are the four numbers?
+104|The first: its angle is minus 2t. When t completes one turn, the angle completes two turns backwards. The number is minus two.
+105|And what does the three in front do? It is the length of the arrow. The length does not change the angle.
+106|The second is a circle centred at two, with radius one. It turns about its own centre three times.
+107|But the post stands at zero, outside the circle. From there we see the arrow swing and come back. The number is zero.
+108|The third is a flower with five petals. Look at the bracket: two plus a cosine. It is always positive, so it stretches and shortens the arrow, but does not turn it.
+109|So only the first factor turns the arrow, and it goes round once. The number is one.
+110|The fourth is a circle stretched upwards until it is two high. We lower the two slowly to one, and it is a circle again.
+111|Along the whole way the length of the arrow never fell below one. So the curve does not touch zero, and the number does not change. It is one.
+112|And now a trap. We give the computer a curve that winds twice, and show it only three points of it.
+113|It says: minus one! Where did it get this answer?
+114|Between one point and the next the arrow turned by 240 degrees. But the computer does not see the path. It sees the start and the end.
+115|So it picks the shorter way: 120 degrees backwards. Three such steps make one full turn, backwards.
+116|You have seen this in films. The cart moves forward, and its wheel seems to turn backwards. The camera, too, sees only snapshots.
+1161|Engineers call this trick:
+9116|Aliasing.
+117|How many points are enough? One step must stay below half a turn. Two turns divided by the number of points, less than one half.
+118|So the number of points is larger than four. Five are enough. The rule: more points than twice the winding number.
+201|Problem two. We add two arrows. The first has length one and turns twice forward. The second has length alpha and turns once backward.
+202|We raise alpha from zero to two. When does the winding number jump? By how much? And where does the curve touch zero?
+203|Question: what is the number when alpha is small? And when it is large?
+204|Remember the shepherd and the goat. The longer arrow is the shepherd, the shorter one is the rope. As long as the rope is shorter, the number is the shepherd's.
+205|Alpha below one: the shepherd is the first arrow, and the number is two. Alpha above one: the shepherd is the second, and the number is minus one.
+206|From two to minus one. Three steps at once! So what happened at one?
+207|The number changes only if the curve passes through zero. We set alpha equal to one and ask the two arrows to cancel each other.
+208|We multiply both sides by the arrow that turns with t. On the left the angle becomes 3t, and on the right minus one remains.
+209|Minus one is half a turn. So 3t equals pi, or three pi, or five pi.
+210|We divide by three. Three moments, and at each of them the curve touches zero.
+211|And how much is lost each time? We have the jump theorem of Lecture 1: the sign of this number.
+212|It asks a single question. We walked along the curve and it crossed the post. Is the post now on our left or on our right?
+213|We differentiate twice. By alpha: only the second arrow remains. By t: the speed of each arrow comes down in front of it, two for the first and minus one for the second.
+214|We multiply the second derivative by the conjugate of the first, and put minus one in place of the arrow whose angle is 3t.
+215|We find minus three. The sign is negative, and it is the same at all three moments.
+216|At each touch the number loses one. Two minus three equals minus one. The account is closed.
+217|And why three at the same time? Turn the figure by a third of a turn: it looks the same. So if it touches zero once, it touches it three times.
+218|Symmetry does not forbid the jump. But it says: jump by three.
+219|And this is no toy. Put one layer of graphene on another. The equation of their electrons at low energies is this very equation.
+220|There, alpha grows as the momentum shrinks. So close to the point there is one number, and far from it another. We will visit it after Lecture 15.
+301|Problem three. A hollow cylinder made of a superconductor, with a wall thinner than the penetration depth. The flux in it climbs a staircase.
+302|In a thick wall the height of a step is the flux quantum. How high is it here?
+303|Question: does the step become higher or shorter?
+304|What we know: the radius R, the wall thickness d, and the penetration depth lambda. What we want: the flux phi when the phase winds a given number of times.
+305|We start from the line that we have learned by heart: the momentum of a pair has two parts, one for the motion and one for the field.
+306|We add it up along a circle inside the wall. On the left: the winding number times Planck's constant. On the right: mass times speed times circumference, plus charge times flux.
+307|In a thick wall we chose a circle that the current does not reach, so the motion term vanished. Here the current fills the whole wall.
+308|So we need the speed. Who can tell us what it is? The field itself.
+309|The current that circles in the wall makes the field inside. This is Ampère's law. The larger the current or the thicker the wall, the larger the field.
+310|And the flux is the field times the area of the circle.
+311|And the current is the pairs in motion. With the definition of the penetration depth we write the speed without the number of pairs.
+312|We put the three together. The motion term becomes the flux itself, times two lambda squared over R d.
+313|And we solve. The flux is the full step divided by one plus this fraction. So the step is shorter!
+314|Now we doubt. The larger the radius, the smaller the fraction, and we return to the full step. This is what we expect.
+315|And the thinner the wall, the larger the fraction. The pairs are few and must move faster, so the motion takes a larger share of the momentum.
+316|In numbers: a radius of one micron, a wall of twenty nanometres, a penetration depth of sixty. The fraction is a little more than one third.
+317|And the step is 74 percent of the flux quantum. The solution of the full equation inside the wall gives 73.
+318|So is the integer broken? No. What is protected is the winding number of the phase, not the flux alone. Here the field and the motion share it.
+319|John Bardeen wrote this in 1961, the very year in which the staircase was first measured.
+401|Problem four. A ring made of a superconductor, in which we wind the phase more and more. Does the current grow without limit?
+402|From Lecture 1: Q is the winding of the phase per step. And the current equals Q times one minus Q squared.
+403|Why this form? The first factor is the speed of the pairs, the second is their number. The faster they are, the fewer they become.
+404|Question: at which winding does the current reach its largest value?
+405|At the top the slope is zero. We differentiate and set it to zero: Q squared is one third.
+406|So the largest current is two over three root three. And there, one third of the pairs is already lost.
+407|Its name is:
+9407|The depairing current.
+408|And now the deeper question: what comes after the top? Does the ring accept a larger winding while the current goes down?
+409|We let the winding differ slightly from place to place. And we ask: does this ripple flatten with time, or does it grow?
+410|We take the equation of the ring, multiply it by the conjugate of the wave, and keep the imaginary part.
+411|On the left: how fast the phase turns, times the number of pairs. On the right: how much the current changes when we move one step along.
+412|The meaning: where the current that enters differs from the current that leaves, the phase must turn.
+413|And the current follows the winding. So its change is the slope of the curve times the second derivative of the phase.
+414|And this is an equation we know: heat spreading in a rod.
+9414|The diffusion equation.
+415|Before the top the slope is positive, so every ripple flattens, as heat spreads out.
+416|After the top the slope is negative, so the diffusion runs backwards and the ripple grows.
+417|Why? Because the place that got more winding carries less current. So even more winding piles up there. It is a mistake that feeds itself.
+418|Until the wave vanishes there, the phase slips, and one turn is lost. This is the slip that we saw in the ring.
+419|We ask the computer. The same ripple, once before the top and once after it.
+420|The first dies and the second grows, and both rates are close to what we computed.
+421|So the two answers are one. The largest current is also the last current that is stable.
+501|Problem five. A single row of arrows. Each arrow likes to be parallel to its neighbour, and heat shakes it.
+502|In a film the agreement fades slowly. How much does a distant arrow remember in a single row?
+503|What we want: the average cosine of the angle between two arrows that are r steps apart. One means full agreement, zero means that all is forgotten.
+504|Question: do you know the game of the broken telephone? Everyone whispers to the next. What is left of the sentence after twenty players?
+505|The trick: we leave the angles and write the differences. In a single row every difference has a price of its own and knows nothing about the others.
+506|And the distant angle is the sum of the differences. So the average of the product becomes the product of the averages: one number, raised to the power r.
+507|What remains is the average for one difference. The weight of each angle is the Boltzmann factor. We add up the cosines with their weights and divide by the sum of the weights.
+508|The two integrals have a name: Bessel functions. But we need only one thing: the ratio is smaller than one.
+509|Because a cosine reaches one only when the difference is zero, and heat does not leave it at zero.
+510|At each step we multiply the agreement by the same number, which is smaller than one. This is exponential decay.
+511|Its characteristic length is xi: the number of steps the message survives. Its name is:
+9511|The correlation length.
+512|How long is it when the row gets cold? The differences are small, and equipartition gives us the average of their square: k T over J.
+513|So we find two J over k T steps. It grows as we cool, but it becomes infinite only at absolute zero.
+514|We ask the computer. Forty thousand rows, whose differences we draw with dice. The points lie on the line that we computed.
+515|And why does the film hold out longer? Because there the message arrives from all sides, and its parts correct each other. In a row there is only one road.
+601|Problem six. A helium film jumps at a temperature of 1.2 kelvin. How many superfluid atoms are there in a square metre, just before the jump?
+602|We know the smallest possible stiffness: two over pi, times k T. This is the universal jump.
+603|And we know where the stiffness of a superfluid comes from: from the energy of motion. Half the density times the speed squared.
+604|And the speed is the gradient of the phase times h-bar, divided by the mass of the atom. We put it into the energy, and read the stiffness in front of the squared gradient.
+605|Question: find the density of the superfluid, then divide it by the mass of one atom.
+606|We set the two forms of the stiffness equal and solve for the density. The answer holds only the temperature, the mass of the atom and two constants.
+607|We doubt the units. Joule times kilogram squared, over the square of joule times second. What remains is kilogram per square metre. Correct.
+608|And we put in the numbers: a little more than four kilograms, divided by a hundred million.
+609|Then we divide by the mass of the atom: about six million million million atoms in every square metre.
+610|Is that a lot? A single layer of atoms holds about ten of these millions. So the superfluid part is less than one layer of atoms!
+611|And still the balance at Cornell felt it.
+612|There is a gift left. We put the same stiffness into the exponent of the correlations that we found with the waves.
+613|Everything cancels: the temperature, the mass, Planck's constant. One quarter remains.
+614|The same quarter in every film of this kind. This is how we recognise a universal number: the name of the material does not remain in it.
+701|The last problem. The wire of a hospital magnet, an alloy of niobium and titanium. When does the first vortex enter it? And how far is a vortex from its neighbour at one tesla?
+702|What we know is two lengths. The penetration depth, 240 nanometres. And the size of the core, four.
+703|A vortex has a price for every metre of its length, which we found in Lecture 2. And the logarithm is in it once more.
+704|It starts at the size of the core and stops at lambda, because the current dies beyond it. That is why the price was finite.
+705|And it has a gain. The vortex brings a flux quantum with it, and the external field pays for whoever lets it in.
+706|Question: at which field does the gain cover the price?
+707|When the two are equal. So the smallest field is the price divided by the flux quantum.
+708|We put in the numbers: thirteen thousandths of a tesla. This is close to the field of a fridge magnet.
+709|And the hospital magnet works at one and a half tesla. So vortices fill its wire.
+710|How far is a vortex from its neighbour? The share of each one is an area crossed by one flux quantum.
+711|They line up in triangles. So the share is a rhombus: its side is the distance, and its height is the distance times root three over two.
+712|We solve for the distance: 49 nanometres. In every square millimetre of the wire there are about five hundred million vortices.
+713|And whenever a vortex moves, a resistance appears. So engineers put small defects into the wire, which hold the vortices in their places.
+801|Seven problems. What do we take with us? Three habits.
+802|The first: before the calculation, ask which term is the shepherd. When we know the largest one, we know half of the answer.
+803|The second: after the calculation, doubt it. Check the units, check the easy case, and ask the computer.
+804|The third: look at what cancelled. When the name of the material disappears from the answer, we have found something universal.
+805|The notes of the two lectures hold four more problems, with their solutions.
+806|In the next session: the skyrmion, and the system with two levels. Try, make mistakes, then try again.
