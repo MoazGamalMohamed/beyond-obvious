@@ -1,0 +1,68 @@
+1|Two small filters, three by three. And one big filter, five by five. Which would you choose?
+2|This is one of six problems. All of them are about the neuron that walks, and the network that recognises pictures.
+3|After every question pause the video and try alone. Then we solve it together, step by step.
+101|The first problem. A line of a picture: zero, zero, two, five, five, one.
+102|We walk along it with a patch of three weights: one, minus two, one.
+103|Work out the four answers. Then say: what does this patch never see? Pause, and try.
+104|The solution. The first place: zero, minus zero, plus two. The answer is two. The second: zero, minus four, plus five. The answer is one.
+105|The third: two, minus ten, plus five. Minus three. The fourth: five, minus ten, plus one. Minus four.
+106|So what does it mean? We begin with a simpler patch: the difference of two neighbours. Then we walk over the differences themselves, a second time.
+107|And we find the same numbers: two, one, minus three, minus four. Our patch is the difference of the differences!
+108|A physicist knows it. Velocity is the difference of positions, and acceleration is the difference of velocities. So this patch measures acceleration.
+109|Constant light gives it zero. Light that grows evenly gives zero too. It sees only what bends.
+110|And the rule is general. Put the first walk into the second. The weight of each point becomes the product of two weights whose distances add up to its distance. And we sum.
+111|The lesson: two walks with no rectifier between them equal one walk.
+201|The second problem. Two networks read digits. In the first, every neuron sees the whole picture. In the second, sixty-four filters walk.
+202|A walker uses its weights in every place. So it has fewer knobs. Does it also have less to compute?
+203|Work out for each network: how many knobs does it have? And how many multiplications for one picture? Pause, and try.
+204|The solution. In the first, every weight works once. So there are as many multiplications as weights: about a hundred thousand.
+205|In the second, the patch has a side of eleven, so it has a hundred and twenty-one weights. All the knobs together: eight and a half thousand. Twelve times fewer!
+206|But how many places does it visit? The side of the picture with its frame is forty. Minus eleven, plus one: thirty. So there are thirty times thirty places: nine hundred.
+207|And in every place it multiplies by all its weights. The total: seven million multiplications! Sixty-nine times more.
+208|Like one key that we try on nine hundred doors. One key, and nine hundred times the effort.
+209|That is why these networks spread together with graphics cards, which do the same multiplication in many places at one time.
+210|The lesson: walking saves what we learn, not what we compute.
+301|The third problem. In the last lecture we made a neuron that shouts at the letter noon: a dot above a dish.
+302|Now we want the letter ta: two dots above a dish. It must shout at it, and stay quiet if a piece is missing.
+303|What are its weights? And its bias? And a harder question: what does it do in front of the letter tha, which has three dots? Pause, and try.
+304|The solution. Three pieces, so three weights, each equal to one: the right dot, the left dot, and the dish.
+305|All the pieces: three. If a piece is missing: two or less. So we put the border between them. The bias is minus two and a half.
+306|Three minus two and a half: a half. It shouts. Two minus two and a half: negative. It is quiet. Out of eight cases it shouts in only one.
+307|It is an AND with three inputs. And with any number of pieces, the bias is minus their number, plus a half.
+308|The letter tha has the two dots, and it has the dish, and above them a third dot. The three pieces are there. So it shouts again! It has been fooled.
+309|So we give it a fourth weight, where the third dot is: minus one. In front of the tha the sum becomes minus a half, and it is quiet. The ta is not affected.
+310|The lesson: a positive weight says, I want something here. A negative weight says, I want this place empty.
+401|The fourth problem. Two layers with patches of side three. And one layer of side five. Everywhere the same number of channels; we call it C.
+402|Which one sees farther? Which has fewer weights? And what can the two small ones do that the big one cannot? Pause, and try.
+403|The solution. The upper neuron looks at three neighbours. The first and the last of them each see one point farther. Three plus two: five. So both see the same distance.
+404|And the weights. Every new channel looks at nine points in every old channel. Nine C squared. Two layers: eighteen.
+405|And the big one: twenty-five C squared. The small ones have more than a quarter less.
+406|With depth the difference grows. Three small layers see seven points. They have twenty-seven weights instead of forty-nine.
+407|And most important: between the small ones there is a rectifier. Without it they would become one walk, as we saw in the first problem.
+408|So ask for this: a dot above, or a dot below, but not both. This is the exclusive or. We have proved that one neuron cannot do it, however large its patch. Two layers can.
+409|And this is how. One neuron subtracts below from above, and another does the opposite. The rectifier removes what is negative. Then we add the two.
+410|The lesson: the two small ones see what the big one sees, with fewer weights, and they say what it cannot say.
+501|The fifth problem. Five points in a line. And a neuron that stands in three places. Its weights: one, two, minus one.
+502|From above came the sensitivity of every place, that is, how much the loss changes if its answer changes. One, zero, two.
+503|What message arrives at every point? And suggest a quick test of the answer. Pause, and try.
+504|The solution. The first place multiplies its weights by one and returns them to the points it looked at: one, two, minus one.
+505|The second place has sensitivity zero, so it sends nothing.
+506|The third multiplies by two and returns to the last three points: two, four, minus two.
+507|The middle point received two messages: minus one, and two. It adds them: one. And this is the answer: one, two, one, four, minus two.
+508|And the test: add up the messages. Six. The weights add up to two, and the sensitivities to three. Two times three: six!
+509|It is no accident. Every sensitivity was multiplied by every weight exactly once. It is like a conservation law: what left from above must be found below.
+510|The lesson: on the way forward the patch gathers from the points. On the way back the point gathers from the patches.
+601|The sixth problem is a program. We proved that walking respects shifting. Shift and then ask, or ask and then shift: the same answer.
+602|But the proof was on a ring, which has no edge. A picture has edges, and around it a frame of zeros.
+603|Take a picture of noise and a filter of side three. Shift by one column to the right, and compare the two ways. Where do they differ? Pause, and try.
+604|The solution. The program has four lines. We shift, then ask. We ask, then shift. And we subtract.
+605|In twenty-six columns the difference is zero. They differ in only two columns: the first and the last.
+606|Why? On the right, one column left the picture. Whoever asked before the shift saw it. Whoever asked after it found zeros in its place.
+607|On the left, an empty column came in. Whoever asked after the shift saw a bright neighbour, and answered. Whoever shifted the answers put a zero there and asked no one.
+608|With every layer a neighbour looks at its neighbour, so the difference moves in by one more column. Four layers: four columns on each side.
+609|Then we joined the right side to the left, so that the line became a ring. And the difference was zero everywhere.
+610|The lesson: the symmetry holds inside. So it is with a crystal: its inside has its laws, and its surface is another story.
+701|Six problems, and one thread. A small one walks, and a small one walks over it. And so we see the big one.
+702|Notice our habit. We checked every answer in a second way: two walks instead of one, or a sum that must be conserved, or a ring that has no edge.
+703|In the file of every lecture there are more problems, with their complete solutions.
+704|And in Lecture 17 we leave pictures and enter the world of language. A word becomes an arrow, and an arrow becomes a meaning. See you there.
