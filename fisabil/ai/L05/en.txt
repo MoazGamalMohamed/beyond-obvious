@@ -1,0 +1,105 @@
+1|Boston, 1961. A meteorologist named Edward Lorenz, and a computer the size of a desk that works out an imaginary weather.
+2|He saw something in the numbers that he liked and wanted to see it again. He took a line from the printed sheet and typed it into the computer by hand.
+3|Then he went for a cup of coffee. He came back after an hour, and in the computer two months of weather had gone by.
+4|The same program. The same beginning. And an entirely different weather!
+5|He thought the machine was broken. Then he compared the two sheets. The first lines agree. Then a difference in the last digit. Then it grows, and grows.
+6|And the reason? The computer calculates with more digits, and the paper prints only three. A difference of less than one part in a thousand changed the whole weather.
+7|And we want to teach a machine with a computer. Every computer rounds its numbers. So can we trust what it says?
+8|Today we enter the lab. We learn a language in which to talk to the computer, from zero. If you have never written a program in your life, you are in the right place.
+9|Then we repeat the experiment of Lorenz with our own hands, in ten lines, and compare our numbers with the numbers that he printed.
+10|Three questions lead us. How do we talk to the computer? How does it keep numbers? And when does a small error grow, and when does it die?
+101|What do we want now? To write a recipe that can be followed by someone who understands nothing: clear steps, one after another.
+102|Twelve hundred years ago, a man in Baghdad wrote a book on calculating with the Indian numerals. His name was al-Khwarizmi.
+103|And from his name the languages of the world took their word for a recipe that ends with an answer: the algorithm.
+104|Our language today is Python. We write a line, and the computer answers.
+105|The first line: w equals three. It is not an equation but an order: put three in a box, and write w on the box.
+106|We call the box a variable.
+107|A question. In algebra there is no number equal to itself plus one. So what does this line mean in Python?
+108|It means: take what is in the box, add one, and put it back in the box. First the right side, then store it in the left. It was three, and it became four.
+109|And this is all we need for the descent of Lecture 4. The new knob is the old one, minus a step times the derivative.
+110|We do not write the line thirty times. We say: repeat. And that is the loop.
+111|The space at the start of the line is not decoration. It tells the computer: this line is inside the loop, so repeat it.
+112|The third tool: a recipe with a name. A number goes in and a number comes out. It is the function, our old friend.
+113|We run it. We start from two, and after thirty steps: two and a half thousandths. The computer went down to the bottom of the valley, and nobody did a calculation by hand.
+114|A box with a name, repetition, and a function. With these three alone we write everything that we shall build in this series.
+201|What do we want now? To know what is in the box. We ask the easiest question in the world: one tenth plus two tenths.
+202|It answers: three tenths, and at the end a four after fifteen zeros! And if we ask it, is this three tenths? It says no.
+203|This is not a fault. The computer has only two digits: zero and one. So it adds halves, quarters and eighths. This is called the binary system.
+204|A half is easy there. But a tenth never ends, just as a third never ends for us: three, three, three. So we have to cut.
+205|The computer keeps fifty-three binary digits, and the place of the point. That is why we call them floating point numbers.
+206|The numbers that it knows are points on the line. Between one and two they lie a fixed small distance apart. And after every doubling, the distance doubles.
+207|Any other number is moved to the nearest point. And this is rounding.
+208|How much do we lose? Let us prove it. Let the number be x, between two to the power e and twice that.
+209|In this piece there are two to the power fifty-two equal steps. So one step has the length two to the power e minus fifty-two.
+210|And the nearest point is never further than half a step. That is the largest possible error.
+211|Divide by the number itself, which is not less than two to the power e. So the relative error is at most two to the power minus fifty-three. That is what we wanted.
+212|That is one part in ten thousand million million. The meaning: about sixteen correct digits, whether the number is large or small.
+213|So there are two rules for the lab. Do not ask: are the two numbers equal? Ask: are they close? And do not print less than you keep and then start from it!
+301|What do we want now? Our neuron multiplies seven hundred and eighty-five numbers for each picture. We do not want seven hundred boxes.
+302|We want one cabinet that holds all the numbers in order, side by side. It is called an array.
+303|For it we borrow a free library that scientists use everywhere. It is called NumPy.
+304|An arrow of Lecture 2 is an array with one dimension. The picture of a digit has two: twenty-eight rows and twenty-eight columns.
+305|And the most important question in the lab: what is its shape? Ask it before every calculation. Half of all mistakes are a shape that we did not notice.
+306|The beauty is that an operation falls on all of them at once. Multiply the picture by a half, and all of it goes darker. Subtract it from one, and white turns into black.
+307|One number and a picture? The number is copied to every place. This is called broadcasting.
+308|And we can condense. We have a thousand pictures of the digit three. We take the mean over the first dimension. That dimension disappears, and one picture remains: the average three.
+309|And the most important sign: the product of matrices. Twelve thousand pictures times the arrow of weights. One line asks the neuron about all the pictures.
+310|A question. The shape of the pictures is twelve thousand by seven hundred and eighty-five. The shape of the weights is seven hundred and eighty-five. What is the shape of the answer?
+311|Twelve thousand. The shared dimension melts away in the sum, and what is at the two ends remains. One answer for each picture.
+312|Is it only shorter to write? We measure. A million products and sums, once with a loop and once with an array.
+313|The array is about two hundred times faster on our computer! The loop reads the order a million times. The array reads it once, and the numbers wait in a row.
+401|What do we want now? We want to see. You may say: we have the mean, so why draw?
+402|In 1973 the statistician Francis Anscombe made four small tables. In each of them there are eleven points.
+403|The mean is the same. The spread is the same. And the best line through the points is the same: three plus half of x. So are they the same table?
+404|Draw them! A cloud around a line. A curve. A line with one stray point. And a column, with one lonely point that makes the whole slope.
+405|And the lesson: the summary hides, and the drawing tells. So we do not train a machine on data that we have not looked at.
+406|A drawing in Python takes two lines, with a library called Matplotlib.
+407|And a trick that we need in two minutes. How do we draw something that grows from a millionth to ten? On the usual ruler we see only the end.
+408|So we change the ruler. Every step on it multiplies by ten, instead of adding ten. It is called the logarithmic scale.
+409|And on it everything that doubles at a steady pace becomes a straight line. For multiplying by a fixed number every second has become a fixed step every second. So the slope is the speed of doubling.
+501|The lab is ready. What do we want now? To repeat the experiment with our own hands.
+502|We take the most famous model of Lorenz, from his paper of 1963. A layer of air is heated from below, like a pot on the fire. The hot rises and the cold sinks.
+503|Three numbers describe it. x is the speed of the turning. y is the difference in heat between what rises and what sinks. And z is how much the heat has mixed between below and above.
+504|The first equation: the difference in heat drives the turning, and viscosity slows it. The ten says how fast this happens.
+505|The second: the turning carries the hot upwards, so the difference grows. The twenty-eight is the strength of the heating. The more the heat has mixed, the weaker the drive, and the difference also leaks away by itself.
+506|The third: the turning together with the difference mixes, and the mixing fades. Three derivatives, and each says how much one number changes in a moment.
+507|And we know what to do with a derivative. The new is the old, plus the derivative times a small step in time: one hundredth.
+508|Lorenz is a little more precise. He takes a trial step, looks at the slope there, and then takes the average of the two slopes. And this is the whole program.
+509|And now the exam. In his paper there is a table: ninety-nine numbers, printed by his computer more than sixty years ago. We run our program and put the two side by side.
+510|Eighty-six numbers are the same. Twelve differ by one in the last digit: that is rounding. And one number is left that is far off.
+511|He has two hundred and ninety-seven, and we have two hundred and eighty-seven. Which is right? His second table says that the largest value there is two hundred and eighty-seven. It is a misprint!
+512|Ten lines found a misprint in one of the most famous papers of modern physics. This is why we want a lab.
+513|Then we repeat the accident. We stop the calculation, type the three numbers with three decimals only, and follow the two copies.
+514|One line. Still one line. And then they part. One turns to the right and the other to the left. This is how Lorenz came back from his coffee.
+515|And we draw the difference on the new ruler. It follows a straight line! No jump and no fault. From the first moment, the difference has been multiplying.
+516|On average: ten times larger every two and a half units of time. This behaviour is called chaos, and people call it the butterfly effect.
+601|What do we want now? A verdict. Do we keep more digits and are done? Let us try: one decimal, then two, then three, up to twelve.
+602|Each new decimal buys us two and a half units, and no more. We pay with ten times the precision and gain a fixed time. That is why nobody predicts the weather of one day months ahead.
+603|So is machine learning lost as well? It has millions of steps, and there is rounding in every step.
+604|Let us ask the simple valley. Two knobs go down in it, and between them is a small difference that we call delta. What does the descent do to the difference?
+605|Subtract the two lines. The new difference: the old one, minus two eta times the old one. That is: one minus two eta, times delta.
+606|With eta one tenth, we multiply by eight tenths at every step. So the old error dies by itself! For the descent forgets where you came from and remembers only the bottom.
+607|And the weather? At every step the difference is multiplied by one and nine thousandths, on average. It looks like little. But a thousand steps make it about eight thousand times larger.
+608|This is the whole verdict. Ask: by what number does each step multiply my error? Less than one, it dies. More than one, it explodes.
+609|We test it on the neuron of Lecture 4. We stop it after ten steps and type its weights again with only one decimal. A hundred times worse than what Lorenz did.
+610|And we go on for three hundred steps. The gap in error between the two copies falls from three and a half hundredths to two ten-thousandths. And in the exam both give the same share of right answers.
+611|Then we train it from the beginning, and every number that we keep is coarse: eleven binary digits instead of fifty-three. Ninety-six out of a hundred, exactly as before.
+612|That is why large models today are trained with short numbers: less memory and more speed, with some tricks for the very small numbers.
+613|A last question. In the descent itself, when does the small error explode?
+614|When eta passes the limit, so that the size of that number becomes larger than one. We saw it in our problems: a neuron that explodes. The same verdict rules the weather and the learning.
+701|This is the whole board. We return to our three questions.
+702|How do we talk to the computer? With a box that has a name, repetition, and a function. And the array lets one line work on a million numbers.
+703|And how does it keep numbers? Points on the line, and rounding to the nearest. The relative error is always small, but it is not zero.
+704|And when does it grow? The question is not how small it is now. The question is what the next step does to it.
+705|And the thread that ties them: the computer does not lie and does not tell the truth. It obeys. And you test it: with a number you know, with a clear drawing, and with a second calculation.
+706|And the ledger of debts. How does the computer find derivatives by itself? For Lecture 6. What is the limit for eta when there are many valleys? For Lecture 8.
+707|Answer from memory. Why do we not ask the computer whether two numbers are equal?
+708|Because both are rounded. We ask it whether they are close.
+709|And a shape of one hundred by three, multiplied by a shape of three by five. What comes out?
+710|One hundred by five. The shared one melts away.
+711|And a straight line on the logarithmic scale. What does it say?
+712|It says that the quantity is multiplied by a fixed number at every step.
+713|The paper of today is by Lorenz. At its end he thanks Ellen Fetter, who did the calculations on that computer. Behind every famous picture there is someone who wrote the program.
+714|With the lecture comes its file: all the programs, the proofs, and the problems with their solutions. Open the program, change a number, and see what happens.
+715|And in Lecture 6 we build a small machine that finds derivatives by itself. A hundred lines that resemble what is at the heart of every large model.
+716|Until then, drink your coffee. But save all the digits before you get up. Until we meet.

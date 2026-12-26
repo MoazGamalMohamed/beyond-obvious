@@ -1,0 +1,322 @@
+% notes.tex: written notes of Lecture 5 of the course on artificial intelligence (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\newcommand{\h}{\mathbf h}\newcommand{\g}{\mathbf g}\newcommand{\vel}{\mathbf v}\newcommand{\num}[1]{#1}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 5}}\fancyhead[L]{\small\textarabic{بايثون: مختبرنا}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\newcommand{\fl}{\operatorname{fl}}\newcommand{\F}{\mathbf F}\newcommand{\s}{\mathbf s}
+\begin{center}{\LARGE\bfseries بايثون: مختبرنا}\\[7pt]{\large الذكاء الاصطناعيّ من الصفر (\en{Artificial intelligence from zero})، المحاضرة 5: البرامج والبراهين والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+في سنة 1961 أراد عالم الأرصاد إدوارد لورنز (\en{Edward Lorenz}) أن يرى جزءًا من طقس حاسوبه مرّة ثانية. أخذ سطرًا من الورقة المطبوعة وكتبه بيده، وذهب ليشرب قهوة. حين رجع بعد ساعة وجد طقسًا آخر. كانت الورقة تطبع ثلاث خانات، والحاسوب يحفظ أكثر \cite{mc}. فرق أصغر من جزء من ألف غيّر كلّ شيء. ونحن نريد أن نعلّم آلة بحاسوب يدوّر أعداده في كلّ خطوة. فمتى نثق بما يقول؟
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.0cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{3.8cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & كيف نخاطب الحاسوب؟ & متغيّر وحلقة ودالّة، وبها ينزل المقبض وحده (المعادلة \ref{eq:down}) & ماذا في الصندوق؟\\
+2 & كيف يحفظ الأعداد؟ & نقاط على الخطّ، والخطأ النسبيّ لا يزيد على $2^{-53}$ (المبرهنة \ref{thm:round}) & وإذا كثرت الأعداد؟\\
+3 & كيف نحسب مليون عدد؟ & الصفيف، وقاعدة الشكل (التعريف \ref{def:shape}) & هل يكفي الملخّص؟\\
+4 & لماذا نرسم؟ & الملخّص الواحد له صور كثيرة، والمقياس اللوغاريتميّ يجعل الضرب خطًّا (المبرهنة \ref{thm:log}) & ومتى نثق بالبرنامج؟\\
+5 & هل نعيد لورنز؟ & نعم، في عشرة أسطر، مع جدوليه (القسم \ref{sec:lor}) & لماذا كبر الفرق؟\\
+6 & متى يكبر الخطأ؟ & حين تضربه الخطوة في عدد أكبر من واحد. والنزول لا يكبّره (المبرهنة \ref{thm:neuron}) & الحدّ في وديان كثيرة (المحاضرة 8)\\\bottomrule
+\end{tabular}\end{center}
+
+الأحرف: $w$ مقبض (وزن)، و$\eta$ (إيتا) حجم الخطوة، و$k$ رقم الخطوة. و$\fl(x)$ العدد الذي يحفظه الحاسوب مكان $x$، و$e$ أسّ العدد 2. و$\s=(x,y,z)$ حالة الهواء في نموذج لورنز، و$t$ الزمن، و$n$ رقم خطوة الزمن، و$h$ طولها. و$\delta$ (دلتا) فرق صغير بين نسختين، و$\lambda$ (لامدا) سرعة نموّه. وفي القسم الأخير: $\x$ صورة، و$y$ المطلوب، و$N$ عدد الصور، و$\w$ الأوزان كلّها، و$\dv$ الفرق بين نسختين منها. الحرفان $x$ و$y$ إذن لهما معنيان، والقسم يحدّد المعنى. واللوغاريتم الطبيعيّ $\ln$ عكس $\exp$.
+
+نحتاج إلى المشتقّة والنزول التدرّجيّ من المحاضرة الرابعة، وضرب المصفوفات من الثالثة.
+
+\section{اللغة}
+\want{وصفة يتبعها من لا يفهم شيئًا: خطوات واضحة، واحدة بعد الأخرى.}
+الخوارزميّة (\en{algorithm}) وصفة من خطوات محدّدة تنتهي بجواب. والاسم من اسم محمّد بن موسى الخوارزميّ، الذي كتب في بغداد نحو سنة 820 كتابًا في الحساب بالأرقام الهنديّة. ولغة البرمجة (\en{programming language}) التي نكتب بها وصفاتنا بايثون (\en{Python}).
+
+\textbf{المتغيّر} (\en{variable}) صندوق له اسم. السطر \en{\texttt{w = 3}} ليس معادلة، بل أمر: ضع 3 في الصندوق \en{\texttt{w}}. يُحسب اليمين أوّلًا، ثمّ يُحفظ في اليسار. لذلك للسطر \en{\texttt{w = w + 1}} معنى، مع أنّ المعادلة $w=w+1$ لا حلّ لها: خذ ما في الصندوق، وزد واحدًا، وأعده. و\textbf{الحلقة} (\en{loop}) تكرّر الأسطر التي يبدأ كلّ منها بفراغ. و\textbf{الدالّة} (\en{function}) وصفة لها اسم، يدخلها شيء ويخرج شيء. وهذه الثلاثة تكفي للنزول من المحاضرة الرابعة، في الوادي $f(w)=w^2$ ومشتقّته $2w$:
+\begin{english}\begin{lstlisting}
+def slope(w):              # a function: a number goes in, a number comes out
+    return 2 * w
+
+w = 2.0                    # a variable: a box with a name
+for k in range(30):        # a loop: k = 0, 1, ..., 29
+    w = w - 0.1 * slope(w)
+print(w)                   # 0.0024758800785707614
+\end{lstlisting}\end{english}
+ونعرف الجواب من دون حاسوب. كلّ خطوة تعطي
+\begin{equation}\label{eq:down}
+w_{k+1}=w_k-\eta\cdot2w_k=(1-2\eta)\,w_k,\qquad\text{فإذن}\qquad w_k=(1-2\eta)^k\,w_0 .
+\end{equation}
+وبـ$\eta=0.1$ و$w_0=2$ و$k=30$ نجد $2\cdot0.8^{30}=0.002476$.
+\physics{الحدّ $-\eta\cdot2w_k$ خطوة عكس الميل، وطولها يتناسب مع البعد عن القاع. فكلّ خطوة تقطع النسبة نفسها من الطريق الباقي، كما يبرد فنجان القهوة: أسرع حين يكون أسخن. وقد حسبنا العدد بطريقين، وهذه عادة المختبر: قبل أن نثق ببرنامج نجرّبه حيث نعرف الجواب.}
+\nextstep{الجواب المطبوع فيه 17 رقمًا. هل كلّها صحيحة؟ ننظر في الصندوق.}
+
+\section{كيف يحفظ الحاسوب الأعداد؟}
+\want{أن نعرف كم نخسر حين نضع عددًا في الصندوق.}
+\subsection{عُشر لا ينتهي}
+\begin{english}\begin{lstlisting}
+>>> 0.1 + 0.2
+0.30000000000000004
+>>> 0.1 + 0.2 == 0.3
+False
+\end{lstlisting}\end{english}
+ليس عطلًا. الحاسوب يكتب بالنظام الثنائيّ (\en{binary system})، أي برقمين: 0 و1. فالخانات بعد الفاصلة أنصاف وأرباع وأثمان. $0.75=\frac12+\frac14$ يُكتب $0.11$ وينتهي. فأيّ الكسور ينتهي؟
+\begin{thm}\label{thm:bin}الكسر الموجب $p/q$، وقد اختُصر حتّى لم يبق بين $p$ و$q$ عامل مشترك، ينتهي في النظام الثنائيّ إذا وفقط إذا كان $q$ من قوى العدد 2.\end{thm}
+\begin{proof} الكتابة التي تنتهي بعد $m$ خانات تعني $p/q=M/2^m$ حيث $M$ عدد صحيح. إذا كان $q=2^m$ فهي حاضرة، و$M=p$. وبالعكس: من $p\,2^m=M\,q$ نجد أنّ $q$ يقسم $p\,2^m$. وليس بينه وبين $p$ عامل مشترك، فهو يقسم $2^m$. وقواسم $2^m$ كلّها من قوى 2.\end{proof}
+$\frac1{10}$ مقامه $2\cdot5$، فلا ينتهي: $0.1=0.000110011001100\ldots$ في النظام الثنائيّ. مثله مثل الثلث عندنا: $0.333\ldots$. فلا بدّ أن نقطع.
+
+\subsection{النقاط على الخطّ}
+\begin{defi}\label{def:float}عدد الفاصلة العائمة (\en{floating-point number}) الموجب بـ53 رقمًا ثنائيًّا هو
+\begin{equation}\label{eq:float}
+\Big(1+\frac{M}{2^{52}}\Big)\,2^{e},\qquad M\in\{0,1,\dots,2^{52}-1\},
+\end{equation}
+حيث $e$ عدد صحيح. والتدوير (\en{rounding}) $\fl(x)$ هو أقرب هذه النقاط إلى $x$. وإذا وقع $x$ في الوسط تمامًا نأخذ النقطة التي فيها $M$ زوجيّ.\end{defi}
+الاسم من الفاصلة: مكانها يعوم مع $e$، والأرقام المحفوظة عددها ثابت. وهذا هو المعيار \en{IEEE 754} الذي تتبعه الحواسيب. وفيه $e$ بين $-1022$ و$1023$. نهمل هنا الأعداد خارج هذا المدى.
+\begin{thm}[ثمن التدوير]\label{thm:round}لكلّ $x>0$ داخل المدى:
+\begin{equation}\label{eq:round}
+\frac{|\fl(x)-x|}{x}\le2^{-53}\approx1.1\times10^{-16}.
+\end{equation}\end{thm}
+\begin{proof} يوجد $e$ واحد يحقّق $2^e\le x<2^{e+1}$. من \eqref{eq:float} النقاط في هذه القطعة عددها $2^{52}$، والمسافة بين كلّ نقطتين متجاورتين $2^{e}/2^{52}=2^{e-52}$، وبعد آخرها بالمسافة نفسها تأتي $2^{e+1}$. فـ$x$ بين نقطتين متجاورتين، وأقربهما لا تبعد أكثر من نصف المسافة: $|\fl(x)-x|\le2^{e-53}$. ونقسم على $x\ge2^e$.\end{proof}
+واختبرنا المبرهنة على 20 ألف كسر عشوائيّ بحساب دقيق لا تدوير فيه: أكبر خطأ وجدناه $0.989\times2^{-53}$. قريب من الحدّ، ولم يتجاوزه.
+\physics{المسافة بين النقاط تتضاعف كلّما تضاعف العدد. فالخطأ ليس ثابتًا بالمتر، بل بالنسبة: مسطرة تقيس الذرّة والمجرّة بالدقّة نفسها، نحو 16 رقمًا عشريًّا، لأنّ $53\log_{10}2=15.95$. وعند العدد 1 المسافة $2^{-52}$، وعند 1000 هي $2^{-43}$.}
+وينتج من ذلك قاعدتان للمختبر.
+\begin{enumerate}
+\item لا نسأل: هل العددان متساويان؟ نسأل: هل هما قريبان؟ في بايثون: \en{\texttt{np.isclose(0.1 + 0.2, 0.3)}} جوابه نعم.
+\item لا نطبع أقلّ ممّا نحفظ ثمّ نبدأ من المطبوع. هذه غلطة سنة 1961.
+\end{enumerate}
+\nextstep{نعرف ما في صندوق واحد. وعصبوننا يحتاج إلى 785.}
+
+\section{الصفيف}
+\want{سطرًا واحدًا يعمل على كلّ الأعداد معًا.}
+الصفيف (\en{array}) أعداد مرتّبة في خزانة واحدة. نستعير له مكتبة (\en{library}) نمباي (\en{NumPy}) \cite{numpy}. السهم صفيف له بُعد واحد، وصورة الرقم لها بُعدان: $28\times28$.
+\begin{defi}\label{def:shape}شكل (\en{shape}) الصفيف قائمة أطوال أبعاده. ونستعمل ثلاث قواعد:
+
+(أ) الجمع والضرب بين صفيفين لهما الشكل نفسه يقع عددًا بعدد.
+
+(ب) البثّ (\en{broadcasting}): نقارن الشكلين من آخرهما. إذا كان طول البعد عند أحدهما 1، أو لم يكن له هذا البعد، نُسخ على طوله عند الآخر. وإذا اختلف طولان ولم يكن أحدهما 1 توقّف البرنامج.
+
+(ج) ضرب المصفوفات، وعلامته \en{\texttt{@}}: $(N,m)$ في $(m,p)$ يعطي $(N,p)$، و$(N,m)$ في $(m)$ يعطي $(N)$.\end{defi}
+القاعدة (ج) هي ضرب السطر في العمود من المحاضرة الثالثة: $(AB)_{ij}=\sum_{k=1}^{m}A_{ik}B_{kj}$. الرقم $k$ يُجمع عليه فيختفي، ويبقى $i$ و$j$. لذلك يذوب البعد المشترك.
+\begin{english}\begin{lstlisting}
+X.shape                 # (12000, 785): one picture in every row, the last number is 1
+w.shape                 # (785,)
+s = X @ w               # (12000,): one answer for every picture
+0.5 * X                 # broadcasting: all pictures darker
+X.mean(axis=0)          # (785,): the first dimension disappears, the average picture
+\end{lstlisting}\end{english}
+\physics{السطر \en{\texttt{X @ w}} يسأل العصبون عن 12 ألف صورة دفعة واحدة. وهو ليس اختصارًا في الكتابة فقط. مليون ضرب وجمع أخذت على حاسوبنا 58 جزءًا من ألف من الثانية بالحلقة، و$0.3$ بالصفيف: أسرع بنحو 200 مرّة. الحلقة تفسّر الأمر من جديد في كلّ مرّة، والصفيف يفسّره مرّة واحدة، وأعداده متجاورة في الذاكرة. والنسبة تتغيّر من حاسوب إلى آخر.}
+\nextstep{عندنا آلاف الأعداد. كيف ننظر إليها؟}
+
+\section{الرسم}
+\want{أن نرى ما يخفيه الملخّص.}
+\subsection{أربعة جداول لها الملخّص نفسه}
+لنقاط $(x_i,y_i)$ عددها $N$ نكتب المتوسّط (\en{mean}) $\avg x=\frac1N\sum_i x_i$، وهو مركز الأعداد. والانحراف المعياريّ (\en{standard deviation}) يقول كم تبعد عن مركزها عادةً:
+\begin{equation}\label{eq:sd}
+\sigma_x=\sqrt{\frac1{N-1}\sum_{i=1}^{N}(x_i-\avg x)^2}\ .
+\end{equation}
+نربّع البعد حتّى لا يلغي اليمين اليسار، ونأخذ الجذر حتّى ترجع الوحدة. ونقسم على $N-1$ لأنّ المتوسّط نفسه أُخذ من النقاط، فبقي $N-1$ بعدًا مستقلًّا. وأفضل خطّ هو الذي يجعل متوسّط مربّع الخطأ أصغر ما يمكن.
+\begin{thm}[أفضل خطّ]\label{thm:fit}إذا لم تكن كلّ $x_i$ متساوية، فأصغر قيمة لـ$E(a,b)=\frac1N\sum_i(a+b\,x_i-y_i)^2$ عند
+\begin{equation}\label{eq:fit}
+b=\frac{\sum_i(x_i-\avg x)(y_i-\avg y)}{\sum_i(x_i-\avg x)^2},\qquad a=\avg y-b\,\avg x .
+\end{equation}\end{thm}
+\begin{proof} نكتب $u_i=x_i-\avg x$ و$v_i=y_i-\avg y$، ومجموع كلّ منهما صفر. ونسمّي $c=a+b\avg x-\avg y$. فالخطأ عند النقطة $i$ هو $c+b\,u_i-v_i$. نربّع ونجمع، فتسقط الحدود التي فيها $\sum u_i$ و$\sum v_i$:
+\[N E=N c^2+b^2\sum u_i^2-2b\sum u_iv_i+\sum v_i^2 .\]
+الأوّل أصغر ما يكون عند $c=0$، وهو شرط $a$. والباقي قطع مكافئ في $b$ مفتوح إلى الأعلى، ومشتقّته $2b\sum u_i^2-2\sum u_iv_i$ صفر عند القيمة المكتوبة.\end{proof}
+في سنة 1973 نشر فرانسيس أنسكوم (\en{Francis Anscombe}) أربعة جداول، في كلّ منها 11 نقطة \cite{ans}. حسبناها: في الأربعة $\avg x=9$، و$\avg y=7.50$، و$\sigma_x=3.32$، و$\sigma_y=2.03$، وأفضل خطّ $y=3.00+0.50\,x$. لكنّ رسومها أربعة أشياء مختلفة: سحابة حول خطّ، وقوس أملس، وخطّ تامّ مع نقطة شاردة، وعمود فيه عشر نقاط ونقطة وحيدة تصنع الميل كلّه.
+\physics{خمسة أعداد لا تحفظ 22 عددًا. فالملخّص يرمي شيئًا دائمًا، والرسم يقول ماذا رمى. لذلك لا ندرّب آلة على بيانات لم ننظر إليها.}
+
+\subsection{مسطرة تضرب}
+على المسطرة العاديّة لا نرى نموّ شيء من جزء من مليون إلى 10. فنرسم لوغاريتمه. على المقياس اللوغاريتميّ (\en{logarithmic scale}) كلّ خطوة ضرب في 10.
+\begin{thm}\label{thm:log}لتكن $q(t)>0$. رسم $q$ على المقياس اللوغاريتميّ خطّ مستقيم إذا وفقط إذا كانت $q(t)=q(0)\exp(\lambda t)$، أي إذا كانت $q$ تُضرب في العدد نفسه في كلّ مدّة من الطول نفسه. والميل $\lambda$ إذا قسنا الارتفاع بـ$\ln$، وزمن الضرب في 10 هو $\ln10/\lambda$.\end{thm}
+\begin{proof} الخطّ المستقيم يعني $\ln q(t)=\ln q(0)+\lambda t$، وهذا هو $q(t)=q(0)\exp(\lambda t)$. ومنه $q(t+\tau)/q(t)=\exp(\lambda\tau)$ لا يعتمد على $t$. وتصير النسبة 10 عندما $\lambda\tau=\ln10$. وبالعكس، إذا كانت النسبة لا تعتمد على $t$ لأيّ $\tau$، فزيادة $\ln q$ في كلّ مدّة متساوية واحدة، وهي على رسم متّصل خطّ مستقيم.\end{proof}
+\begin{english}\begin{lstlisting}
+import matplotlib.pyplot as plt
+plt.plot(t, q)          # the usual ruler
+plt.semilogy(t, q)      # the ruler that multiplies
+\end{lstlisting}\end{english}
+\nextstep{المختبر جاهز. نعيد التجربة التي بدأنا بها.}
+
+\section{تجربة لورنز}\label{sec:lor}
+\want{أن نحسب ما حسبه حاسوب لورنز، ونقارن، ثمّ نعيد الحادثة.}
+\subsection{ثلاثة أعداد تصف الهواء}
+الحادثة وقعت سنة 1961 في نموذج أكبر من هذا. ونحن نعيدها في نموذجه المشهور من ورقة سنة 1963 \cite{lor}: طبقة تُسخَّن من الأسفل، فيصعد الساخن ويهبط البارد، وهذا هو الحمل الحراريّ (\en{convection}). ثلاثة أعداد تكفيه: $x$ سرعة الدوران (وإشارته جهته)، و$y$ فرق الحرارة بين الصاعد والهابط، و$z$ مقدار ما غيّر الخلطُ توزيعَ الحرارة بين الأسفل والأعلى. والأعداد كلّها بلا وحدات، والزمن أيضًا:
+\begin{equation}\label{eq:lor}
+\frac{dx}{dt}=10\,(y-x),\qquad \frac{dy}{dt}=x\,(28-z)-y,\qquad \frac{dz}{dt}=x\,y-\tfrac83\,z .
+\end{equation}
+\physics{الأولى: فرق الحرارة $y$ يدفع الدوران لأنّ الساخن أخفّ، واللزوجة تبطئه بالحدّ $-x$. والعدد 10 نسبة سرعة تلاشي الحركة إلى سرعة تلاشي الحرارة (عدد برانتل، \en{Prandtl number}). الثانية: الدوران يحمل الساخن إلى الأعلى فيزيد الفرق، بالحدّ $28x$، حيث 28 شدّة التسخين مقسومة على أقلّ شدّة تبدأ عندها الحركة. وكلّما كبر $z$ ضعف الدفع بالحدّ $-xz$. والحدّ $-y$ تسرّب الحرارة. الثالثة: الدوران والفرق معًا يخلطان بالحدّ $xy$، والخلط يتلاشى بالحدّ $-\frac83z$، والعدد $\frac83$ من شكل اللفّات. والحدّان $xz$ و$xy$ فيهما ضرب متغيّرين. من دونهما تكون المعادلات خطّيّة ولا شواش.}
+
+\subsection{من المشتقّة إلى خطوة}
+نكتب \eqref{eq:lor} سهمًا واحدًا: $d\s/dt=\F(\s)$. أبسط خطوة من المبرهنة الأولى في المحاضرة الرابعة: الجديد هو القديم زائد المشتقّة في الخطوة، $\s+h\,\F(\s)$. ولورنز استعمل خطوة أدقّ، سمّاها التقريب المزدوج، وتسمّى اليوم طريقة هوين (\en{Heun's method}):
+\begin{equation}\label{eq:heun}
+\aa=\s+h\,\F(\s),\qquad \bb=\aa+h\,\F(\aa),\qquad \s_{\text{\en{new}}}=\tfrac12(\s+\bb)=\s+\tfrac h2\big[\F(\s)+\F(\aa)\big].
+\end{equation}
+وخطوته $h=0.01$. $\aa$ خطوة تجربة، ثمّ ننظر إلى الميل هناك، ونمشي بمتوسّط الميلين.
+\begin{thm}\label{thm:heun}خطأ خطوة واحدة من $\s+h\F(\s)$ يصغر مثل $h^2$، وخطأ خطوة واحدة من \eqref{eq:heun} يصغر مثل $h^3$.\end{thm}
+\begin{proof} نكتب البرهان لعدد واحد $s$، ومعادلته $ds/dt=F(s)$ حيث $F$ ملساء كما نشاء. وفي ثلاثة أعداد هو نفسه، ومكان $F'$ جدول المشتقّات الجزئيّة. مشتقّة المشتقّة من قاعدة السلسلة: $d^2s/dt^2=F'(s)\,ds/dt=F'F$. ونكتب $O(h^3)$ لكلّ ما لا يزيد حجمه على عدد ثابت في $h^3$. فمنشور تايلور (\en{Taylor}) للحلّ الحقيقيّ:
+\[s(h)=s+h\,F+\tfrac12h^2\,F'F+O(h^3).\]
+الخطوة البسيطة تتوقّف عند $hF$، فخطؤها من رتبة $h^2$. وفي \eqref{eq:heun}: $F(a)=F(s+hF)=F+hF\,F'+O(h^2)$. فالمتوسّط
+$s+\frac h2[2F+hF'F+\cdots]=s+hF+\frac12h^2F'F+O(h^3)$، ويطابق الحقيقيّ حتّى $h^2$.\end{proof}
+وهذا هو البرنامج كلّه:
+\begin{english}\begin{lstlisting}
+import numpy as np
+def flow(s):
+    x, y, z = s
+    return np.array([10*(y - x), x*(28 - z) - y, x*y - 8/3*z])
+def step(s, h=0.01):
+    a = s + h*flow(s)
+    b = a + h*flow(a)
+    return (s + b)/2
+s = np.array([0., 1., 0.])
+for n in range(1, 161): s = step(s); n % 5 or print(n, np.trunc(10*s).astype(int))
+\end{lstlisting}\end{english}
+السطر الأخير يطبع كلّ خمس خطوات، لأنّ \en{\texttt{n \% 5}} باقي القسمة على 5. ويقطع ما بعد الخانة الأولى، كما في جداول لورنز التي تطبع عشرة أضعاف كلّ عدد.
+
+\subsection{الامتحان}
+الجدول الأوّل في الورقة فيه 99 عددًا. 86 منها تساوي أعدادنا، و12 تختلف بواحد في الرقم الأخير، وهذا تدوير حاسوبه. ويبقى عدد واحد (الشكل \ref{fig:table}): عند $n=105$ طُبع 297 وعندنا 287. من المخطئ؟ الجدول الثاني في الورقة نفسها يذكر القيم العظمى لـ$z$، ومنها 287 عند $n=107$، وهي أكبر ما وصل إليه $z$ هناك. فلا يمكن أن يكون 297 قبلها بخطوتين. إنّها غلطة طباعة. وأمّا الجدول الثاني، فقممه وقممنا متّفقة حتّى الخطوة 1952، بفرق لا يزيد على خطوتين. ثمّ يفترق الحسابان، لأنّ تدوير حاسوبه غير تدوير حاسوبنا. والقسم القادم يقول لماذا لا مفرّ من ذلك.
+\fig{.60}{table.pdf}{$10z$ في الخطوات الأولى. الخطّ برنامجنا (\en{our program})، والدوائر الجدول الأوّل المطبوع سنة 1963 (\en{Table 1 of 1963}). السهم يشير إلى غلطة الطباعة عند $n=105$: المطبوع (\en{printed}) 297 والمحسوب (\en{computed}) 287.}{fig:table}
+
+\subsection{الحادثة من جديد}
+نوقف الحساب عند حالة ونكتبها من جديد بثلاث خانات: $(-10.59994,\,-16.17254,\,21.49876)$ تصير $(-10.600,\,-16.173,\,21.499)$. الفرق $\delta=0.0005$. نسختان، والبرنامج نفسه. وعند $t=9.1$ صار الفرق أكبر من 10، وهو حجم الحركة كلّها: واحدة تدور يمينًا والأخرى يسارًا.
+
+الشكل \ref{fig:grow} يرسم الفرق على المقياس اللوغاريتميّ. منحنى النسختين يتأرجح حول خطّ مستقيم. ولكي نقيس الميل أخذنا 2000 زوج من أماكن مختلفة ومتوسّط لوغاريتم فرقها، فوجدنا $\lambda=0.90$، والمعروف $0.906$ \cite{sprott}. فمن المبرهنة \ref{thm:log}، ما دام الفرق صغيرًا:
+\begin{equation}\label{eq:lyap}
+\delta(t)\approx\delta_0\exp(\lambda t),\qquad \frac{\ln10}{\lambda}\approx2.5 .
+\end{equation}
+عشرة أضعاف كلّ وحدتين ونصف. والعدد $\lambda$ اسمه أسّ ليابونوف (\en{Lyapunov exponent}). وحركة لا تتكرّر، وتبقى في مكان محدود، ويكبر فيها الفرق الصغير بهذه الصورة اسمها الشواش (\en{chaos})، ويسمّيها الناس أثر الفراشة (\en{butterfly effect}). ويتوقّف النموّ حين يصير الفرق بحجم الحركة نفسها.
+\fig{.62}{grow.pdf}{الفرق $\delta$ بين نسختين مع الزمن $t$. المتّصل: النسخة المكتوبة بثلاث خانات (\en{typed with three decimals}). المربّعات: متوسّط اللوغاريتم لـ2000 زوج (\en{mean of 2000 pairs}) بدأ الفرق في كلّ منها صغيرًا جدًّا فبقي النموّ بعيدًا عن حجم الحركة، وقد أُزيحت كلّها لتبدأ من $\delta_0$ نفسها. المتقطّع: \eqref{eq:lyap} بالميل المعروف $0.906$.}{fig:grow}
+\nextstep{هل ينقذنا أن نحفظ أرقامًا أكثر؟}
+
+\section{خطأ يكبر وخطأ يموت}
+\want{حكمًا واحدًا على كلّ خطأ صغير.}
+\subsection{ثمن كلّ خانة}
+نحفظ $g$ خانات عشريّة، فالفرق الأوّل $\delta_0=C\,10^{-g}$، حيث $C$ عدد من رتبة الواحد. وتفترق النسختان حين يصل الفرق إلى حجم الحركة $\Delta$. من \eqref{eq:lyap}:
+\begin{equation}\label{eq:horizon}
+t_{*}=\frac1\lambda\ln\frac{\Delta}{\delta_0}=\frac1\lambda\ln\frac{\Delta}{C}+g\,\frac{\ln10}{\lambda}.
+\end{equation}
+\physics{كلّ خانة جديدة تعني دقّة أكبر عشر مرّات، ولا تشتري إلّا $\ln10/\lambda=2.54$ من الزمن (الشكل \ref{fig:digits}). الدقّة تُضرب والزمن يُجمع. لذلك لا يتنبّأ أحد بطقس يوم معيّن بعد شهور، مهما كبر الحاسوب. أمّا المتوسّطات، كحرارة الصيف، فسؤال آخر لا يمنعه هذا.}
+\fig{.58}{digits.pdf}{زمن افتراق النسختين $t_{*}$ (\en{time until the runs part}) حين نكتب الحالة بـ$g$ خانات (\en{decimals kept}). الافتراق هنا أن يتجاوز الفرق $\Delta=10$. الدوائر: الوسيط (\en{median}) لـ2000 حساب، أي القيمة التي نصف الحسابات تحتها. الخطّ: \eqref{eq:horizon} بالميل $\ln10/0.906$، وارتفاعه وحده موفّق على النقاط.}{fig:digits}
+
+\subsection{النزول ينسى}
+في التعلّم ملايين الخطوات، وفي كلّ خطوة تدوير. فلماذا لا يضيع؟ نأخذ الوادي $w^2$ ونسختين، $w_k$ و$w_k+\delta_k$. نطرح السطرين:
+\begin{equation}\label{eq:forget}
+\delta_{k+1}=\delta_k-\eta\cdot2\delta_k=(1-2\eta)\,\delta_k .
+\end{equation}
+وبـ$\eta=0.1$ يُضرب الفرق في $0.8$ كلّ خطوة، فيموت. أمّا الطقس فيُضرب فرقه، في المتوسّط، في $\exp(0.906\times0.01)=1.009$ كلّ خطوة. يبدو قليلًا، لكنّ $\exp(9.06)\approx8600$ بعد ألف خطوة (وبميلنا المقيس $0.90$ نحو 8000).
+
+والتدوير يعود في كلّ خطوة. فهل يتراكم؟
+\begin{thm}[الحكم]\label{thm:verdict}ليكن خطأ كلّ خطوة $\delta_{k+1}=\gamma\,\delta_k+\rho_k$، حيث $\gamma$ عدد ثابت و$|\rho_k|\le\rho$ خطأ تدوير جديد. إذا كان $|\gamma|<1$ فلكلّ $k$
+\begin{equation}\label{eq:verdict}
+|\delta_k|\le|\gamma|^k\,|\delta_0|+\frac{\rho}{1-|\gamma|}.
+\end{equation}
+وإذا كان $|\gamma|>1$ و$\delta_0\ne0$ ولا تدوير، كبر الخطأ بلا حدّ: $|\delta_k|=|\gamma|^k|\delta_0|$.\end{thm}
+\begin{proof} نكرّر: $\delta_k=\gamma^k\delta_0+\rho_{k-1}+\gamma\rho_{k-2}+\dots+\gamma^{k-1}\rho_0$. فحجم الباقي لا يزيد على $\rho\,(1+|\gamma|+|\gamma|^2+\cdots)=\rho/(1-|\gamma|)$. والحالة الثانية ضرب متكرّر.\end{proof}
+\physics{الحدّ الأوّل الخطأ القديم وهو يموت. والثاني ثمن التدوير الجديد، وهو ثابت لا يكبر مع عدد الخطوات. بـ$\gamma=0.8$ هو خمسة أمثال تدوير واحد فقط، ولو كانت الخطوات مليونًا. فالسؤال ليس: كم الخطأ صغير الآن؟ بل: في أيّ عدد تضربه الخطوة؟}
+
+\subsection{والعصبون؟}
+خطأ عصبون المحاضرة الرابعة، على صور الأرقام \cite{mad}، $E(\w)=\frac1N\sum_i(\w\cdot\x_i-y_i)^2$، وتدرّجه $\nabla E=\frac2N\sum_i(\w\cdot\x_i-y_i)\,\x_i$. نأخذ نسختين الفرق بينهما $\dv$. حين نطرح تدرّجيهما يسقط المطلوب $y_i$:
+\begin{equation}\label{eq:dvec}
+\dv_{k+1}=\dv_k-2\eta\,\bb_k,\qquad \bb_k=\frac1N\sum_{i=1}^{N}(\dv_k\cdot\x_i)\,\x_i .
+\end{equation}
+ولكلّ سهم $\uu$ طوله 1 نسمّي $\frac1N\sum_i(\uu\cdot\x_i)^2$ قوّة الصور في اتّجاهه، ولتكن $\Lambda$ أكبرها.
+\begin{thm}\label{thm:neuron}إذا كانت $0<\eta\le1/\Lambda$ فالفرق لا يكبر أبدًا: $|\dv_{k+1}|\le|\dv_k|$.\end{thm}
+\begin{proof} نكتب لأيّ سهمين $B(\p,\q)=\frac1N\sum_i(\p\cdot\x_i)(\q\cdot\x_i)$. فـ$\p\cdot\bb=B(\p,\dv)$ لكلّ $\p$، و$B(\p,\p)\le\Lambda|\p|^2$. وهذا المجموع جداء داخليّ لصفّين من الأعداد، فمن متباينة كوشي وشفارتز في المحاضرة الأولى $B(\p,\q)^2\le B(\p,\p)\,B(\q,\q)$. نضع $\p=\bb$ و$\q=\dv$:
+\[|\bb|^4=B(\bb,\dv)^2\le B(\bb,\bb)\,B(\dv,\dv)\le\Lambda\,|\bb|^2\,B(\dv,\dv),\qquad\text{فإذن}\qquad |\bb|^2\le\Lambda\,B(\dv,\dv).\]
+ثمّ نربّع \eqref{eq:dvec}، ونستعمل $\dv\cdot\bb=B(\dv,\dv)$:
+\[|\dv_{k+1}|^2=|\dv|^2-4\eta\,B(\dv,\dv)+4\eta^2|\bb|^2\le|\dv|^2-4\eta\,(1-\eta\Lambda)\,B(\dv,\dv)\le|\dv|^2 .\qedhere\]\end{proof}
+لصورنا، وهي 12 ألفًا من الرقمين 2 و3، حسبنا $\Lambda=21.6$. فالحدّ $1/\Lambda=0.046$، وهو الحدّ الذي انفجر العصبون بعده في المحاضرة الرابعة. ونحن ندرّب بـ$\eta=0.04$.
+
+والاختبار أقسى ممّا فعل لورنز. نوقف التدريب بعد عشر خطوات ونكتب الأوزان بخانة عشريّة واحدة، ثمّ نكمل (الشكل \ref{fig:die}). المسافة بين النسختين لا تكبر في أيّ خطوة، كما تقول المبرهنة، لكنّها تصغر ببطء: من $0.34$ إلى $0.14$ بعد 300 خطوة. أمّا فرق الخطأ $E$ فيهبط أسرع: من $0.036$ إلى $0.0025$ بعد 50 خطوة و$0.0002$ بعد 300. والصواب في الامتحان واحد: $97.10\%$. والسبب أنّ ما يبقى من الفرق في اتّجاهات تكاد الصور لا تملك فيها شيئًا، فلا يراها العصبون ولا الخطأ.
+\fig{.60}{die.pdf}{المسافة $|\dv|$ بين نسختين من أوزان العصبون بعد الحادثة، حين كُتبت الأوزان بخانة (\en{one decimal}) أو خانتين أو ثلاث. لا تكبر في أيّ خطوة. والأفقيّ عدد الخطوات بعد الحادثة $k$.}{fig:die}
+
+ثمّ درّبنا العصبون من البداية وكلّ عدد محفوظ فيه 11 رقمًا ثنائيًّا بدل 53 (\en{float16}). والمجاميع نفسها حُسبت بـ24 رقمًا (\en{float32})، كما تفعل البطاقات اليوم. النتيجة: $E=0.1335$ و$96.95\%$ من الصواب بعد 50 خطوة، كما كانت. ولهذا تُدرَّب النماذج الكبيرة بأعداد قصيرة، وهي طريقة تسمّى الدقّة المختلطة (\en{mixed precision}) \cite{mp}: ذاكرة أقلّ وسرعة أكبر. ولا بدّ معها من حيلة: التدرّجات الصغيرة جدًّا تقع تحت أصغر عدد قصير فتصير صفرًا، فنضرب الخطأ في عدد كبير قبل الاشتقاق ونقسم بعده.
+
+\section*{ماذا نأخذ معنا؟}
+كلّ برنامج في هذه السلسلة صناديق لها أسماء، وتكرار، ودوالّ. والصفيف يجعل السطر الواحد يعمل على مليون عدد. والحاسوب يدوّر كلّ عدد إلى أقرب نقطة، بخطأ نسبيّ صغير لا يتجاوز $2^{-53}$. ومصير الخطأ ليس في حجمه، بل في ما تفعله به الخطوة التالية: الطقس يضربه في أكثر من واحد فينفجر، والنزول بخطوة مناسبة لا يكبّره. والحاسوب يطيع ولا يفهم، فنحن من يختبر: بعدد نعرفه، وبرسم، وبحساب ثانٍ مستقلّ.
+
+الديون: كيف يشتقّ الحاسوب وحده؟ (المحاضرة 6). وما حدّ $\eta$ حين تكون الوديان كثيرة، ولماذا يبطؤ النزول في بعضها؟ (المحاضرة 8).
+
+\section*{مسائل}
+\begin{enumerate}
+\item\textbf{كن أنت الحاسوب.} \en{\texttt{x = 1}}، ثمّ حلقة تكرّر أربع مرّات \en{\texttt{x = 2 * x + 1}}. ما قيمة \en{\texttt{x}} بعد كلّ مرّة؟ وبعد $k$ مرّات؟ ثمّ: عندنا صندوقان \en{\texttt{a}} و\en{\texttt{b}}، ونريد أن نبادل ما فيهما. لماذا لا يكفي السطران \en{\texttt{a = b}} ثمّ \en{\texttt{b = a}}؟
+\item\textbf{كسور ثنائيّة.} اكتب $0.625$ و$\frac1{10}$ في النظام الثنائيّ، وبرهن أنّ الثاني يتكرّر.
+\item\textbf{حاسوب صغير.} حاسوب يحفظ واحدًا وأربع خانات ثنائيّة بعده: $(1+M/16)\,2^e$. احسب فيه $\fl(\fl(0.1)+\fl(0.2))$ و$\fl(0.3)$.
+\item\textbf{حين تذهب الأرقام كلّها.} لماذا يطبع الحاسوب صفرًا لـ$1-\cos h$ عند $h=10^{-8}$؟ وما الجواب الصحيح؟ أصلحه.
+\item\textbf{الأشكال.} \en{\texttt{X}} شكله $(12000,785)$، و\en{\texttt{w}} شكله $(785)$، و\en{\texttt{y}} شكله $(12000)$. ما أشكال \en{\texttt{X @ w - y}}، و\en{\texttt{(X @ w - y) @ X}}، و\en{\texttt{X.T @ X}}، و\en{\texttt{w @ w}}؟ وماذا يحدث إذا كان شكل \en{\texttt{y}} خطأً $(12000,1)$ وكتبنا \en{\texttt{X @ w - y}}؟
+\item\textbf{الحكم.} (أ) فرق يساوي $0.003$ عند $t=2$ و$0.7$ عند $t=8$، ورسمه خطّ على المقياس اللوغاريتميّ. ما $\lambda$؟ وكم يحتاج فرق $10^{-6}$ ليصل إلى 10؟ (ب) في الوادي $w^2$، ماذا يحدث للخطأ عند $\eta=0.1$ و$0.6$ و$1$ و$1.1$؟
+\item\textbf{لورنز بالورقة والقلم.} (أ) احسب خطوة واحدة من \eqref{eq:heun} من $(0,1,0)$. (ب) أين يقف الهواء؟ جد كلّ الحالات التي لا تتغيّر في \eqref{eq:lor}.
+\item\textbf{برنامج: أعد الحادثة.} (أ) شغّل برنامج لورنز وقارن السطر $n=45$ بالجدول: $174,\ 55,\ 483$. (ب) ابدأ من $(1,1,20)$، وامش 2000 خطوة، ثمّ اكتب الحالة بـ$g=3$ و6 و9 خانات، وقس متى يتجاوز الفرق 10. (ج) تأكّد أنّ ما رأيته ليس خطأ الخطوة $h$.
+\end{enumerate}
+
+\section*{الحلول}
+\begin{enumerate}
+\item القيم 3 ثمّ 7 ثمّ 15 ثمّ 31. نخمّن $x_k=2^{k+1}-1$ ونبرهن: عند $k=0$ هي 1، وإذا صحّت عند $k$ فـ$2(2^{k+1}-1)+1=2^{k+2}-1$، فتصحّ عند $k+1$. والمبادلة: بعد \en{\texttt{a = b}} ضاع ما كان في \en{\texttt{a}}، فالسطر الثاني يعيد إلى \en{\texttt{b}} ما فيه أصلًا. نحتاج إلى صندوق ثالث: \en{\texttt{c = a}} ثمّ \en{\texttt{a = b}} ثمّ \en{\texttt{b = c}}. وفي بايثون سطر واحد: \en{\texttt{a, b = b, a}}، لأنّ اليمين كلّه يُحسب قبل أن يُحفظ اليسار.
+\item $0.625=\frac12+\frac18$، فهو $0.101$. وللعُشر نضاعف ونأخذ الجزء الصحيح كلّ مرّة: $0.2\to0$، $0.4\to0$، $0.8\to0$، $1.6\to1$ ويبقى $0.6$، $1.2\to1$ ويبقى $0.2$. ورجعنا إلى $0.2$، فالخانات تتكرّر: $0.0\,0011\,0011\ldots$. نتأكّد بالجمع: المجموعة $0011$ قيمتها 3، وبعد الصفر الأوّل قيمتها $\frac3{32}$، وكلّ مجموعة بعدها أصغر 16 مرّة، فالمجموع $\frac3{32}\cdot\frac1{1-1/16}=\frac3{32}\cdot\frac{16}{15}=\frac1{10}$.
+\item في النظام الثنائيّ $0.1=1.1001\,1001\ldots\times2^{-4}$. ما بعد الخانة الرابعة أكبر من نصف خانة، فنرفع: $\fl(0.1)=1.1010\times2^{-4}=\frac{13}{128}=0.1015625$. و$0.2$ ضعفه، فـ$\fl(0.2)=\frac{26}{128}$. والمجموع $\frac{39}{128}=1.00111\times2^{-2}$. هذا في الوسط تمامًا بين $1.0011$ و$1.0100$، فنأخذ الزوجيّ: $1.0100\times2^{-2}=0.3125$. أمّا $0.3=1.0011\,0011\ldots\times2^{-2}$ فما بعد الخانة الرابعة أقلّ من النصف، فننزل: $\fl(0.3)=1.0011\times2^{-2}=0.296875$. جوابان مختلفان، ثلاثة تدويرات من جهة وتدوير واحد من جهة. وهذا ما يحدث في الحاسوب الحقيقيّ، بعد 52 خانة بدل أربع.
+\item من المحاضرة الرابعة $1-\cos h\approx\frac12h^2=5\times10^{-17}$. فـ$\cos h$ أقلّ من الواحد بـ$5\times10^{-17}$. والنقاط تحت الواحد مباشرة المسافة بينها $2^{-53}=1.11\times10^{-16}$، ونصفها $5.55\times10^{-17}$. فأقرب نقطة إلى $\cos h$ هي الواحد نفسه، والطرح يعطي صفرًا. ضاعت الأرقام كلّها قبل الطرح، لا فيه. والإصلاح بلا طرح: $1-\cos h=2\sin^2(h/2)$، ويطبع الحاسوب $5.0\times10^{-17}$. القاعدة: لا تطرح عددين متقاربين إذا أمكنك أن تحسب الفرق مباشرة.
+\item الأوّل $(12000)$: فرق لكلّ صورة. والثاني $(785)$: مشتقّة لكلّ وزن، وهو تدرّج المحاضرة الرابعة بلا العامل $2/N$. والثالث $(785,785)$. والرابع عدد واحد، مربّع طول السهم. وإذا كان شكل \en{\texttt{y}} هو $(12000,1)$ فقاعدة البثّ تقارن من الآخر: 12000 مع 1، فتنسخ. ثمّ البعد الأوّل غير موجود في \en{\texttt{X @ w}} فتنسخ أيضًا. الناتج $(12000,12000)$: كلّ جواب ناقص كلّ مطلوب، 144 مليون فرق معظمها بلا معنى. البرنامج لا يتوقّف، والمتوسّط عدد يبدو معقولًا. لذلك نسأل عن الشكل قبل كلّ حساب.
+\item (أ) الميل $\lambda=\dfrac{\ln0.7-\ln0.003}{8-2}=\dfrac{\ln233.3}{6}=0.909$. ومن $10^{-6}$ إلى 10 ضرب في $10^7$، فالزمن $\dfrac{7\ln10}{0.909}=17.7$. (ب) العامل $1-2\eta$. عند $0.1$: $0.8$، يموت من جهة واحدة. عند $0.6$: $-0.2$، يموت أسرع ويقفز من جانب إلى جانب. عند 1: $-1$، يقفز إلى الأبد بالحجم نفسه. عند $1.1$: $-1.2$، ينفجر: بعد 50 خطوة $1.2^{50}\approx9100$ ضعف. فالخطأ يموت حين $0<\eta<1$.
+\item (أ) $\F(0,1,0)=(10,-1,0)$، فـ$\aa=(0.1,\ 0.99,\ 0)$. و$\F(\aa)=(8.9,\ 0.1\cdot28-0.99,\ 0.099)=(8.9,\ 1.81,\ 0.099)$، فـ$\bb=(0.189,\ 1.0081,\ 0.00099)$. والمتوسّط مع $\s$: $(0.0945,\ 1.00405,\ 0.000495)$. (ب) من الأولى $y=x$. فالثانية $x(27-z)=0$. إمّا $x=0$ فمن الثالثة $z=0$: هواء ساكن. وإمّا $z=27$، فـ$x^2=\frac83\cdot27=72$ و$x=y=\pm6\sqrt2=\pm8.49$: دوران ثابت يمينًا أو يسارًا. والحركة تدور حول هذين مرّة هنا ومرّة هناك ولا تستقرّ عند أحدهما، لأنّ الابتعاد الصغير عن كلّ واحد من الثلاثة يكبر عند هذه الشدّة من التسخين.
+\item برنامج كامل:
+\begin{english}\begin{lstlisting}
+import numpy as np
+def flow(s): x, y, z = s; return np.array([10*(y - x), x*(28 - z) - y, x*y - 8/3*z])
+def step(s, h=0.01): a = s + h*flow(s); b = a + h*flow(a); return (s + b)/2
+def run(s, n, h=0.01):
+    S = [s]
+    for k in range(n): S.append(step(S[-1], h))
+    return np.array(S)
+
+print(np.trunc(10 * run(np.array([0., 1., 0.]), 45)[-1]).astype(int))        # (a)
+s = run(np.array([1., 1., 20.]), 2000)[-1]
+for h in (0.01, 0.001):                                                      # (b), (c)
+    for g in (3, 6, 9):
+        n = round(60 / h); D = np.linalg.norm(run(s, n, h) - run(np.round(s, g), n, h), axis=1)
+        print(h, g, 'apart at t =', round(h * np.argmax(D > 10), 1))
+\end{lstlisting}\end{english}
+(أ) يطبع \en{\texttt{[174 55 483]}}، كالجدول. (ب) الافتراق عند $t=9.1$ ثمّ $19.5$ ثمّ $25.8$. ثلاث خانات تشتري في المتوسّط $3\cdot2.54=7.6$، وزوج واحد يتأرجح حول ذلك: هنا $10.4$ ثمّ $6.3$. لذلك أخذنا في الشكل \ref{fig:digits} ألفي حساب. (ج) بخطوة أصغر عشر مرّات: $7.7$ و$20.1$ و$26.1$. الحركة نفسها تغيّرت، لأنّ الخطوة الأصغر فرق صغير هي أيضًا، لكنّ القاعدة بقيت: كلّ خانة تشتري الزمن نفسه تقريبًا. فالنموّ من المعادلات، لا من البرنامج.
+\end{enumerate}
+
+\section*{الأسماء ومصادرها}
+الأسماء العربيّة من المعاجم، ومعها الاسم الإنجليزيّ الذي تجدونه في الكتب والأوراق. الرموز: \en{A} المعاجم الموحّدة للمنظّمة العربيّة للتربية والثقافة والعلوم (\en{ALECSO})، و\en{D} مجمع اللغة العربيّة بدمشق، و\en{C} مجمع القاهرة، و\en{M} المعجم الطبّيّ الموحّد، و\en{G} معجم الجمعيّة السوريّة للمعلوماتيّة \cite{arabterm}. والشرطة: لم نجد الاسم نفسه في المعاجم، فاستعملنا الشائع.
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{3.2cm}ll@{\hspace{3mm}}>{\raggedleft\arraybackslash}p{3.5cm}ll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+الخوارزميّة & \en{algorithm} & \en{A} & الصفيف & \en{array} & \en{A D}\\
+لغة البرمجة & \en{programming language} & \en{A G} & المكتبة & \en{library} & \en{A G}\\
+المتغيّر & \en{variable} & \en{A} & البثّ & \en{broadcasting} & \en{--}\\
+الحلقة & \en{loop} & \en{A G} & الانحراف المعياريّ & \en{standard deviation} & \en{A}\\
+الدالّة & \en{function} & \en{A D C} & المقياس اللوغاريتميّ & \en{logarithmic scale} & \en{C}\\
+النظام الثنائيّ & \en{binary system} & \en{M} & الحمل الحراريّ & \en{convection} & \en{A}\\
+الفاصلة العائمة & \en{floating point} & \en{D G} & الشواش & \en{chaos} & \en{M}\\
+التدوير & \en{rounding} & \en{D M} & أثر الفراشة & \en{butterfly effect} & \en{--}\\
+الخطأ النسبيّ & \en{relative error} & \en{A D G} & الشروط الابتدائيّة & \en{initial conditions} & \en{A D}\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{mc} A. E. Motter, D. K. Campbell, \emph{Chaos at fifty}, Phys. Today \textbf{66}(5), 27 (2013). \href{https://arxiv.org/abs/1306.5777}{arXiv:1306.5777}. The story of 1961 as Lorenz told it.
+\bibitem{lor} E. N. Lorenz, \emph{Deterministic nonperiodic flow}, J. Atmos. Sci. \textbf{20}, 130 (1963). \href{https://doi.org/10.1175/1520-0469(1963)020<0130:DNF>2.0.CO;2}{doi:10.1175/1520-0469(1963)020<0130:DNF>2.0.CO;2}. The two tables are on p.~136; Ellen Fetter is thanked on p.~141.
+\bibitem{sprott} J. C. Sprott, \emph{Chaos and Time-Series Analysis}, Oxford University Press (2003). The value 0.906.
+\bibitem{ans} F. J. Anscombe, \emph{Graphs in statistical analysis}, Am. Stat. \textbf{27}, 17 (1973).
+\bibitem{numpy} C. R. Harris et al., \emph{Array programming with NumPy}, Nature \textbf{585}, 357 (2020). \href{https://doi.org/10.1038/s41586-020-2649-2}{doi:10.1038/s41586-020-2649-2}
+\bibitem{mp} P. Micikevicius et al., \emph{Mixed precision training}, ICLR (2018). \href{https://arxiv.org/abs/1710.03740}{arXiv:1710.03740}
+\bibitem{mad} S. Abdleazeem, E. El-Sherif, \emph{Arabic handwritten digit recognition}, Int. J. Doc. Anal. Recognit. \textbf{11}, 127 (2008). \href{https://doi.org/10.1007/s10032-008-0073-5}{doi:10.1007/s10032-008-0073-5}. The pictures of digits (MADBase).
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}
+\end{english}\end{thebibliography}
+\end{document}
