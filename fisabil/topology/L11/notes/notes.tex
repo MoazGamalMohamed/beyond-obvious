@@ -1,0 +1,487 @@
+% notes.tex: written notes of Lecture 11 (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\dv}{\mathbf d}\newcommand{\sv}{\boldsymbol\sigma}\newcommand{\up}{|{\uparrow}\rangle}\newcommand{\dn}{|{\downarrow}\rangle}\newcommand{\ii}{\mathrm i}\newcommand{\ee}{\mathrm e}\newcommand{\px}{\partial_x}\newcommand{\py}{\partial_y}\newcommand{\dd}{\mathrm{d}}\newcommand{\sgn}{\operatorname{sgn}}\newcommand{\oc}{\omega_{\mathrm c}}\newcommand{\Bv}{\mathbf B}\newcommand{\Ev}{\mathbf E}\newcommand{\vv}{\mathbf v}\newcommand{\pv}{\mathbf p}\newcommand{\Av}{\mathbf A}\newcommand{\piv}{\boldsymbol\pi}\newcommand{\nel}{n_{\mathrm e}}\newcommand{\Ne}{N_{\mathrm e}}\newcommand{\NP}{N_\Phi}\newcommand{\ad}{a^\dagger}\newcommand{\lB}{\ell}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\norm}[1]{\lVert #1\rVert}\newcommand{\sq}{{\square}}\newcommand{\kk}{\mathbf k}\newcommand{\dhat}{\hat{\mathbf d}}\newcommand{\Arg}{\operatorname{Arg}}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\ph}{\varphi}\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\renewcommand{\topfraction}{.85}\renewcommand{\bottomfraction}{.6}\renewcommand{\textfraction}{.1}\renewcommand{\floatpagefraction}{.88}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{المادّة الطوبولوجيّة، المحاضرة 11}}\fancyhead[L]{\small\textarabic{مستويات لانداو}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries مستويات لانداو}\\[7pt]{\large المادّة الطوبولوجيّة (\en{Topological matter})، المحاضرة 11: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+في سنة 1879 وجد إدوين هول أنّ المغناطيس يدفع التيّار إلى جانب، وأنّ المقاومة التي تنشأ من ذلك تزيد مع المجال على خطّ مستقيم. وفي سنة 1980 قاس كلاوس فون كليتسنغ المقاومة نفسها في طبقة رقيقة باردة، فوجد درجًا. في هذه المحاضرة نحسب طاقات إلكترون واحد في مجال مغناطيسيّ، فنجد سلّمًا متساوي الدرجات. ثمّ نعدّ المقاعد على كلّ درجة، فنجد مقعدًا لكلّ كمّ من الفيض، مهما كانت المادّة. ثمّ نملأ السلّم بالإلكترونات ونمتحن النتيجة: هل يصنع هذا السلّم درج كليتسنغ؟
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.7cm}>{\raggedleft\arraybackslash}p{6.8cm}>{\raggedleft\arraybackslash}p{3.8cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+0 & متى يصير الخطّ درجًا؟ & الخطّ القديم يعبر كلّ درجة في نقطة واحدة & أين تقع هذه النقاط؟\\
+1 & ماذا تفعل الدفعة من الجانب؟ & دائرة زمنها واحد، وانسياق سرعته $E/B$ (المبرهنات \ref{thm:circle} و\ref{thm:drift} و\ref{thm:classical}) & ما طاقات هذه الدائرة؟\\
+2 & ما الطاقات المسموحة؟ & السرعتان لا تتبادلان، فالطاقة سلّم (المبرهنتان \ref{thm:commute} و\ref{thm:ladder}) & كم إلكترونًا تحمل الدرجة؟\\
+3 & كم مقعدًا على الدرجة؟ & مقعد لكلّ كمّ من الفيض (المبرهنات \ref{thm:ring} و\ref{thm:torus} و\ref{thm:rings}) & كم درجة تمتلئ؟\\
+4 & كم درجة امتلأت؟ & عامل الملء $\nu$، ومقاومة هول $h/\nu e^2$، وسقف الفجوة يُبلغ (المبرهنتان \ref{thm:hall} و\ref{thm:ceiling}) & وبين الدرجات؟\\
+5 & هل يصنع هذا درجًا؟ & لا: الورقة النظيفة تعطي خطّ هول كلّه (المبرهنة \ref{thm:galilei}) & من يصنع الهضبة؟ (المحاضرة 12)\\\bottomrule
+\end{tabular}\end{center}
+
+الورقة في المستوى $xy$، والمحور $z$ يخرج منها نحونا. المجال المغناطيسيّ $\Bv=B\hat{\mathbf z}$ خارج من الورقة، و$B>0$. والمجال الكهربائيّ $\Ev$ في مستوى الورقة. شحنة الإلكترون $-e$ حيث $e>0$، وكتلته في المادّة $m$. (في المحاضرات من 8 إلى 10 كان الحرف $m$ لنصف الفرق بين طاقتي ذرّتين. وهو من هنا إلى آخر الوحدة للكتلة.) وسرعة الإلكترون $\vv$، وزخمه $\pv$. و$h$ ثابت بلانك، و$\hbar=h/2\pi$. وكثافة الإلكترونات $\nel$ عددها في كلّ متر مربّع. وتيّار الورقة $I$، والجهد الذي نقيسه بين جانبيها $V_{\mathrm H}$، ومقاومة هول (\en{Hall resistance}) $R_{\mathrm H}=V_{\mathrm H}/I$.
+
+\section{اللغز: خطّ صار درجًا}
+\want{أن نرى التجربتين: الخطّ، ثمّ الدرج.}
+ألصق هول ورقة من الذهب على لوح من الزجاج، وأمرّ فيها تيّارًا، ووضعها بين قطبي مغناطيس. ووصل نقطتين متقابلتين على جانبيها بجلفانومتر، وهو جهاز يكشف التيّار الصغير. هذه أرقامه كما طبعها سنة 1879 \cite{hall}:
+
+\begin{center}\small\begin{tabular}{@{}cccc@{}}\toprule
+\multicolumn{1}{c}{$C$، تيّار الورقة} & \multicolumn{1}{c}{$M$، شدّة المجال} & \multicolumn{1}{c}{$c$، تيّار الجلفانومتر} & $CM/c$\\\midrule
+$0.0616$ & $11420$ & $2.32\times10^{-9}$ & $3.03\times10^{11}$\\
+$0.0249$ & $11240$ & $0.85\times10^{-9}$ & $3.29\times10^{11}$\\
+$0.0389$ & $11060$ & $1.35\times10^{-9}$ & $3.19\times10^{11}$\\
+$0.0598$ & $7670$ & $1.47\times10^{-9}$ & $3.12\times10^{11}$\\
+$0.0595$ & $5700$ & $1.04\times10^{-9}$ & $3.26\times10^{11}$\\\bottomrule
+\end{tabular}\end{center}
+
+المجال بوحدة المركّبة الأفقيّة لمجال الأرض في مختبره، وهي نحو $0.19$ غاوس، فأقوى مجال في الجدول نحو $0.2$ تسلا. والعمود الأخير حسبناه من الأعمدة الثلاثة. قيمه الخمس متقاربة، وأكبر فرق بينها نحو ثمانية أجزاء من مئة من متوسّطها، كما كتب هول نفسه. فجهد هول يتناسب مع التيّار مضروبًا في المجال: هذا خطّ مستقيم.
+
+وفي سنة 1980 قاس فون كليتسنغ ودوردا وبيبر \cite{klitzing} طبقة من الإلكترونات في شريحة من السيليكون، في مجال قدره $18$ تسلا وعند $1.5$ كلفن. فوجدوا قيمًا لا تتغيّر حين يغيّرون عدد الإلكترونات قليلًا، منها $6453.2$ أوم. وهي $h/4e^2$ بدقّة أجزاء من المليون.
+
+نرسم مقلوب المقاومة، بوحدة $e^2/h$، أمام عدد الإلكترونات لكلّ مقعد. (المقعد نعرّفه في الخطوة الثالثة.) الدرج يصعد: 1، 2، 3. والخطّ القديم لم يختف، بل يعبر كلّ درجة في نقطة واحدة. فأسئلة اليوم ثلاثة: لماذا يسكن هذه النقاط عدد صحيح؟ ومن أين يأتي $h/e^2$؟ وهل تصنع الورقة النظيفة ما بين النقاط؟
+\nextstep{نبدأ بإلكترون واحد وبالقوّة التي رآها هول.}
+
+\section{الخطوة الأولى: دفعة من الجانب}\label{sec:push}
+\want{أن نعرف كيف يمشي إلكترون في مجال مغناطيسيّ، وكم تستغرق دورته.}
+القوّة على شحنة $-e$ هي قوّة لورنتز (\en{Lorentz force})
+\begin{equation}\label{eq:lorentz}\mathbf F=-e\,(\Ev+\vv\times\Bv).\end{equation}
+الحدّ الثاني عموديّ على السرعة دائمًا، ومقداره $F=evB$. فهو يدير السرعة ولا يزيدها ولا ينقصها، كحبل المقلاع الذي يشدّ الحجر إلى المركز.
+
+\begin{thm}[الدائرة]\label{thm:circle}
+في مجال مغناطيسيّ منتظم ومن غير مجال كهربائيّ، يسير الإلكترون على دائرة عكس عقارب الساعة. نصف قطرها وزمن دورتها
+\begin{equation}\label{eq:circle}r=\frac{mv}{eB},\qquad T=\frac{2\pi}{\oc},\qquad \oc=\frac{eB}{m}.\end{equation}
+الزمن لا يتعلّق بالسرعة.
+\end{thm}
+\begin{proof}
+من \eqref{eq:lorentz}: $\vv\times\Bv=(v_yB,\,-v_xB)$، فـ $m\dot v_x=-eBv_y$ و$m\dot v_y=eBv_x$. نجمع السرعتين في عدد مركّب واحد $w=v_x+\ii v_y$، فتصير المعادلتان معادلة واحدة: $\dot w=\ii\,\oc\,w$. وحلّها $w(\tau)=w(0)\,\ee^{\ii\oc\tau}$، حيث $\tau$ الزمن. فالسرعة عقرب مقداره ثابت $v$ وزاويته تزيد بمعدّل $\oc$: يدور عكس عقارب الساعة، ويتمّ الدورة في الزمن $2\pi/\oc$. ونكامل مرّة أخرى: المكان $x+\ii y$ ثابت مضاف إليه $w(0)\,\ee^{\ii\oc\tau}/\ii\oc$. وهذه دائرة نصف قطرها $v/\oc=mv/eB$.
+\end{proof}
+معنى النتيجة الفيزيائيّ: الأسرع يدور على دائرة أكبر، فيقطع طريقًا أطول بالنسبة نفسها، ويصل في الوقت نفسه. كالدوّارة: من يركب قرب الحافّة ومن يركب قرب المركز يعودان معًا. والعدد $\oc$ هو التردّد السيكلوترونيّ (\en{cyclotron frequency}). يزيد مع المجال، وينقص مع الكتلة، ولا يسأل عن السرعة. وبه تقاس كتلة الإلكترون في المادّة: نسلّط ضوءًا ونبحث عن التردّد الذي يُمتصّ \cite{dresselhaus}.
+
+\begin{thm}[الانسياق]\label{thm:drift}
+إذا أضفنا مجالًا كهربائيًّا منتظمًا $\Ev$ في مستوى الورقة، فحركة الإلكترون دائرة يسير مركزها بسرعة الانسياق (\en{drift velocity})
+\begin{equation}\label{eq:drift}\vv_{\mathrm d}=\frac{\Ev\times\Bv}{B^2},\qquad v_{\mathrm d}=\frac EB.\end{equation}
+الاتّجاه عموديّ على القوّة الكهربائيّة، والمقدار لا يتعلّق بالكتلة ولا بالشحنة ولا بالسرعة.
+\end{thm}
+\begin{proof}
+نكتب $\vv=\vv_{\mathrm d}+\mathbf u$. بما أنّ $(\Ev\times\Bv)\times\Bv=-B^2\Ev$ حين يتعامد $\Ev$ و$\Bv$، فإنّ $\vv_{\mathrm d}\times\Bv=-\Ev$. نعوّض في \eqref{eq:lorentz}: $m\dot{\mathbf u}=-e(\Ev+\vv_{\mathrm d}\times\Bv+\mathbf u\times\Bv)=-e\,\mathbf u\times\Bv$. وهذه معادلة المبرهنة \ref{thm:circle}. فالسرعة $\mathbf u$ تدور، و$\vv_{\mathrm d}$ ثابتة.
+\end{proof}
+المعنى: من يركب قطارًا سرعته $\vv_{\mathrm d}$ لا يرى مجالًا كهربائيًّا، لأنّ الدفعة الكهربائيّة والدفعة المغناطيسيّة تتعادلان عند هذه السرعة وحدها. فيرى الإلكترون يدور في مكانه. ونحن على الرصيف نرى الدائرة تمشي مع القطار. الدفعة إلى أسفل، والمشي إلى اليمين (الشكل \ref{fig:turns}(ب)).
+
+\fig{.56}{turns}{حلّ معادلة شرودنغر لموجة صغيرة، من غير أن نعطي البرنامج الدائرة ولا زمنها. (\en{a}) ثلاث سرعات $v$ بوحدة $\ell\oc$، حيث $\ell=\sqrt{\hbar/eB}$ الطول المغناطيسيّ. النقاط أماكن الموجات بعد ربع دورة ونصف دورة: الثلاث على الزاوية نفسها. (\en{b}) الموجات نفسها مع دفعة كهربائيّة إلى أسفل: المراكز تمشي إلى اليمين بسرعة واحدة $E/B$ مهما كانت $v$. الصورة لزمن دورتين.}{fig:turns}
+
+\begin{thm}[خطّ هول]\label{thm:classical}
+في ورقة نظيفة طولها $L$ وعرضها $W$ وكثافة إلكتروناتها $\nel$، والتيّار على طولها،
+\begin{equation}\label{eq:RH}R_{\mathrm H}=\frac{V_{\mathrm H}}{I}=\frac{B}{\nel\,e}.\end{equation}
+\end{thm}
+\begin{proof}
+الانسياق وحده يحمل التيّار، لأنّ الدوران متوسّطه صفر. فالتيّار الذي يعبر العرض $W$ هو $I=e\,\nel\,W\,v_{\mathrm d}$، و$v_{\mathrm d}=E/B$ حيث $E$ المجال بين الجانبين. والجهد بينهما $V_{\mathrm H}=EW$. نقسم.
+\end{proof}
+معنى \eqref{eq:RH}: العرض اختفى، والكتلة اختفت، والسرعة اختفت. وما بقي هو $B/\nel$، أي نصيب الإلكترون الواحد من المجال، مقسومًا على شحنته. هذا هو بطل المحاضرة. والنسبة $R_{\mathrm H}/B=1/\nel e$ هي معامل هول (\en{Hall coefficient}) للورقة، وبه تُعدّ الإلكترونات.
+\nextstep{الدائرة واحدة الزمن. فما طاقاتها حين يصير الإلكترون موجة؟}
+
+\section{الخطوة الثانية: السلّم}\label{sec:ladder}
+\want{أن نجد كلّ الطاقات المسموحة لموجة في مجال مغناطيسيّ.}
+ننظر إلى الدائرة من جانبها. ظلّ الإلكترون على الحائط يذهب ويعود، كأنّه معلّق بنابض. فإذا فهمنا طاقات النابض فهمنا طاقات الدائرة. نحوّل هذه الملاحظة إلى برهان.
+
+\subsection{المكان والزخم لا يتبادلان}
+نسأل الموجة $\psi$ سؤالين. أين أنت؟ وجوابه نضرب في $x$. وكم زخمك؟ والزخم في لغة الأمواج هو عدد دورات العقرب في كلّ متر، مضروبًا في $h$. والمشتقّة هي التي تعدّ الدوران:
+\begin{equation}\label{eq:p}p=-\ii\hbar\,\frac{\dd}{\dd x},\qquad p\,\ee^{\ii kx}=\hbar k\,\ee^{\ii kx}.\end{equation}
+موجة يدور عقربها $k$ راديان في كلّ متر زخمها $\hbar k$، وهذه علاقة دي بروي من المحاضرة 5.
+
+\begin{lem}\label{lem:xp}
+$xp-px=\ii\hbar$. ومنه $\Delta x\,\Delta p\ge\hbar/2$ لكلّ موجة، حيث $\Delta x$ و$\Delta p$ عرضا التوزيعين.
+\end{lem}
+\begin{proof}
+$xp\,\psi=-\ii\hbar\,x\psi'$. و$px\,\psi=-\ii\hbar\,(x\psi)'=-\ii\hbar\,(x\psi'+\psi)$، لأنّ المشتقّة تلمس $x$ أيضًا. والفرق $\ii\hbar\psi$. وللمتباينة: ليكن $X=x-\langle x\rangle$ و$P=p-\langle p\rangle$، فالمبدّل نفسه. من متباينة كوشي وشفارتز (\en{Cauchy-Schwarz inequality}):
+\[\norm{X\psi}\,\norm{P\psi}\ \ge\ |\langle X\psi,P\psi\rangle|\ \ge\ |\Im\langle X\psi,P\psi\rangle|=\tfrac12\,|\langle\psi,(XP-PX)\psi\rangle|=\tfrac{\hbar}{2}.\qedhere\]
+\end{proof}
+الفرق بين الترتيبين اسمه المبدّل (\en{commutator})، ونكتبه $[x,p]=xp-px$. ومعناه أنّ السؤالين مثل الجورب والحذاء: الترتيب يغيّر النتيجة. والمتباينة هي مبدأ الارتياب (\en{uncertainty principle}) لهايزنبرغ: كلّما ضاق المكان اتّسع الزخم.
+
+\subsection{السرعتان لا تتبادلان}
+وجدنا في المحاضرة 6 أنّ المجال المغناطيسيّ يدير العقرب. فدوران العقرب له سببان: السرعة، والكمون المتّجه (\en{vector potential}) $\Av$ الذي يحقّق $B=\px A_y-\py A_x$. للشحنة $-e$:
+\begin{equation}\label{eq:kin}\pv=m\vv-e\Av,\qquad\text{أي}\qquad m\vv=\pv+e\Av.\end{equation}
+نصيب من السرعة، ونصيب من المجال. ولهذا نستخرج السرعة بأن نحذف نصيب المجال من الدوران كلّه. ونتحقّق من ذلك بطاقة الحركة $H=(\pv+e\Av)^2/2m$: من معادلة هايزنبرغ، $\dot x=\frac{\ii}{\hbar}[H,x]=(p_x+eA_x)/m$، وهي $v_x$ كما ينبغي.
+
+\begin{thm}[ترتيب السرعتين]\label{thm:commute}
+ليكن $\piv=m\vv=\pv+e\Av$. عندئذ
+\begin{equation}\label{eq:pipi}\pi_x\pi_y-\pi_y\pi_x=-\ii\hbar\,eB.\end{equation}
+\end{thm}
+\begin{proof}
+$[p_x+eA_x,\;p_y+eA_y]=e[p_x,A_y]+e[A_x,p_y]$، لأنّ $p_x$ و$p_y$ يتبادلان، وكذلك $A_x$ و$A_y$. ومن قاعدة المشتقّة في التمهيديّة \ref{lem:xp}: $[p_x,A_y]=-\ii\hbar\,\px A_y$ و$[A_x,p_y]=\ii\hbar\,\py A_x$. فالمجموع $-\ii\hbar e\,(\px A_y-\py A_x)=-\ii\hbar eB$.
+\end{proof}
+
+المعنى الهندسيّ: نحمل الموجة خطوة إلى اليمين ثمّ خطوة إلى أعلى، ونحمل نسخة منها إلى أعلى ثمّ إلى اليمين. تصلان إلى المكان نفسه. لكنّ بين الطريقين مربّعًا فيه فيض، والفيض يدير العقرب بالزاوية $e\Phi/\hbar$ كما في المحاضرة 6. فالعقربان لا يتّفقان، ومقدار الاختلاف في مربّع صغير هو $eB$ في مساحته على $\hbar$. هذا هو \eqref{eq:pipi} بلغة الصور: عمل المغناطيس كلّه أنّه يجعل الترتيب مهمًّا.
+
+\subsection{الدائرة نابض}
+نقيس السرعتين بوحدة واحدة هي $\sqrt{\hbar eB}$، وهي وحدة زخم:
+\begin{equation}\label{eq:QP}Q=\frac{m v_y}{\sqrt{\hbar eB}},\qquad P=\frac{m v_x}{\sqrt{\hbar eB}},\qquad QP-PQ=\frac{\pi_y\pi_x-\pi_x\pi_y}{\hbar eB}=\ii.\end{equation}
+للسرعتين الترتيب نفسه الذي للمكان والزخم. والطاقة
+\begin{equation}\label{eq:HQP}H=\tfrac12m(v_x^2+v_y^2)=\tfrac12\,\hbar\oc\,(P^2+Q^2),\end{equation}
+لأنّ $\hbar eB/2m=\hbar\oc/2$. وهذه طاقة نابض (\en{harmonic oscillator}) بالضبط: مكانه $Q$، وزخمه $P$، وتردّده $\oc$. فالظلّ الذي رأيناه على الحائط لم يكن تشبيهًا فقط.
+
+\begin{thm}[السلّم]\label{thm:ladder}
+ليكن $a=(Q+\ii P)/\sqrt2$ و$\ad=(Q-\ii P)/\sqrt2$ و$N=\ad a$. عندئذ
+\begin{equation}\label{eq:HN}aa^\dagger-\ad a=1,\qquad H=\hbar\oc\left(N+\tfrac12\right),\end{equation}
+وطاقات الإلكترون كلّها هي مستويات لانداو (\en{Landau levels}) \cite{landau,fock}:
+\begin{equation}\label{eq:En}E_n=\hbar\oc\left(n+\tfrac12\right),\qquad n=0,1,2,3,\dots\end{equation}
+\end{thm}
+\begin{proof}
+\textbf{الجبر.} $\ad a=\tfrac12(Q-\ii P)(Q+\ii P)=\tfrac12\bigl(Q^2+P^2+\ii(QP-PQ)\bigr)=\tfrac12(Q^2+P^2)-\tfrac12$، و$aa^\dagger=\tfrac12(Q^2+P^2)+\tfrac12$. نطرح فنجد الأولى في \eqref{eq:HN}، ونعوّض في \eqref{eq:HQP} فنجد الثانية. النصف جاء من أنّ الترتيب مهمّ.
+
+\textbf{العدّاد يتغيّر واحدًا.} $N\ad=\ad a\ad=\ad(\ad a+1)=\ad(N+1)$، و$Na=\ad a\,a=(a\ad-1)a=a(N-1)$. فإذا كان $N\psi=\lambda\psi$، فإنّ $N(\ad\psi)=(\lambda+1)\ad\psi$ و$N(a\psi)=(\lambda-1)a\psi$. المؤثّر $\ad$ يصعد درجة، و$a$ ينزل درجة. اسمهما مؤثّرا السلّم (\en{ladder operators}).
+
+\textbf{للسلّم قاع.} إذا كان $N\psi=\lambda\psi$ و$\norm\psi=1$، فإنّ $\lambda=\langle\psi,\ad a\psi\rangle=\norm{a\psi}^2\ge0$. لا عدد سالبًا. ننزل من $\lambda$ مرّة بعد مرّة: $\lambda,\lambda-1,\lambda-2,\dots$ فلو لم يكن $\lambda$ عددًا صحيحًا لوصلنا إلى عدد سالب، وهذا ممنوع. فلا بدّ أن يتوقّف النزول، ولا يتوقّف إلّا إذا أعطى $a$ صفرًا، أي عند $\lambda=0$. إذن $\lambda$ عدد صحيح غير سالب.
+
+\textbf{كلّ الدرجات موجودة.} في القاع حلّ فعليّ للمعادلة $a\psi=0$ نكتبه في \eqref{eq:rings}. ومنه نصعد بلا توقّف، لأنّ $\norm{\ad\psi}^2=\langle\psi,a\ad\psi\rangle=\lambda+1>0$. ولا طاقات غير هذه: المبرهنة \ref{thm:torus} تبيّن أنّ كلّ موجة على الورقة مجموع من هذه الدرجات.
+\end{proof}
+
+معنى \eqref{eq:En}: ليست كلّ دائرة مسموحة. فطاقة الدائرة $\frac12mv^2$، ونصف قطرها من \eqref{eq:circle}، فالدوائر المسموحة لها $r_n=\ell\sqrt{2n+1}$ حيث
+\begin{equation}\label{eq:ell}\ell=\sqrt{\frac{\hbar}{eB}}\end{equation}
+هو الطول المغناطيسيّ (\en{magnetic length}). والبعد بين كلّ درجتين متتاليتين واحد، $\hbar\oc$. فالإلكترون يأخذ من الضوء جرعة كاملة $\hbar\oc$ أو لا يأخذ شيئًا. والنزول إلى ما تحت الدرجة الأولى ممنوع: $E_0=\frac12\hbar\oc$ هي طاقة نقطة الصفر (\en{zero-point energy}). فلو سكن الإلكترون لعرفنا سرعتيه معًا، والمبدّل \eqref{eq:QP} يمنع ذلك: من التمهيديّة \ref{lem:xp} بوحداتنا $\Delta Q\,\Delta P\ge\frac12$، فـ $\langle P^2+Q^2\rangle\ge2\,\Delta Q\,\Delta P\ge1$.
+
+\subsection{الموجة التي تعود}
+\begin{thm}\label{thm:return}
+كلّ موجة، مهما كان شكلها، تعود بعد دورة واحدة $T=2\pi/\oc$ كما كانت، مضروبة في $-1$:
+\begin{equation}\label{eq:return}\psi(T)=-\,\psi(0).\end{equation}
+\end{thm}
+\begin{proof}
+نكتب الموجة مجموعًا من الدرجات، $\psi(0)=\sum_n c_n\psi_n$. عقرب الدرجة $n$ يدور في الزمن $T$ بالزاوية $-E_nT/\hbar=-2\pi(n+\frac12)$. الحدّ $2\pi n$ دورات كاملة لا تُرى. والباقي نصف دورة، واحدة للجميع: $\ee^{-\ii\pi}=-1$.
+\end{proof}
+هذا اختبار شديد للسلّم، لأنّه لا يصحّ إلّا إذا تساوت المسافات كلّها. رسمنا في الحاسوب عنزة وجعلناها موجة، وحلَلنا معادلة شرودنغر من غير أن نذكر السلّم. انتشرت العنزة ودارت وضاعت، ثمّ عادت بعد دورة: تطابقها مع البداية $-0.99995$. وفي الزمن نفسه بلا مغناطيس كان التطابق $0.58$، ولا يعود. أمّا علامة السالب فهي النصف في \eqref{eq:En}: نصف دورة زائد يحمله الجميع، فلا يُرى إلّا إذا قارنّا الموجة بموجة لم تدخل المجال.
+
+\textbf{كم حجم الدرجة؟} في زرنيخيد الغاليوم (\en{gallium arsenide}) كتلة الإلكترون $0.067$ من كتلته في الفراغ. وفي مجال $B=10\ \mathrm T$: $\hbar\oc=17\ \mathrm{meV}$، وهي $k_{\mathrm B}$ في $200\ \mathrm K$، حيث $k_{\mathrm B}$ ثابت بولتزمان. وزمن الدورة $0.24\ \mathrm{ps}$، و$\ell=8.1\ \mathrm{nm}$. فلكي تبقى الدرجات واضحة نبرّد إلى كلفن أو اثنين، ونطلب أن يتمّ الإلكترون دورات كثيرة قبل أن يصطدم.
+\nextstep{عرفنا الدرجات. كم إلكترونًا تحمل درجة واحدة؟}
+
+\section{الخطوة الثالثة: المقاعد}\label{sec:seats}
+\want{أن نعدّ الحالات التي لها الطاقة نفسها على ورقة معلومة المساحة.}
+الطاقة سألت عن السرعة، ولم تسأل عن المكان. دائرة هنا أو دائرة هناك، الطاقة واحدة. فمكان الدائرة هو الذي يعطي المقاعد.
+
+\subsection{مكان الدائرة ضبابيّ}
+من برهان المبرهنة \ref{thm:circle}، مركز الدائرة (\en{guiding centre}) هو المكان مطروحًا منه نصف القطر:
+\begin{equation}\label{eq:center}X=x-\frac{\pi_y}{eB},\qquad Y=y+\frac{\pi_x}{eB}.\end{equation}
+\begin{lem}\label{lem:center}
+$X$ و$Y$ يتبادلان مع السرعتين، فيتبادلان مع الطاقة. ولا يتبادل أحدهما مع الآخر: $XY-YX=\ii\ell^2$.
+\end{lem}
+\begin{proof}
+$[X,\pi_x]=[x,p_x]-\frac1{eB}[\pi_y,\pi_x]=\ii\hbar-\frac{\ii\hbar eB}{eB}=0$، و$[X,\pi_y]=0$ لأنّ $x$ يتبادل مع $\pi_y$. وكذلك $Y$. ثمّ $[X,Y]=[X,y]+\frac1{eB}[X,\pi_x]=[X,y]=-\frac1{eB}[\pi_y,y]=\frac{\ii\hbar}{eB}=\ii\ell^2$.
+\end{proof}
+المعنى: نستطيع أن ننقل الدائرة من غير أن ندفع طاقة، ولهذا على الدرجة مقاعد كثيرة. ولا نستطيع أن نحدّد المركز على المحورين معًا، ولهذا عدد المقاعد محدود. فالمكان والزخم، ومبدّلهما $\ii\hbar$، لهما حالة لكلّ مساحة $2\pi\hbar$ في مستوى المكان والزخم، كما عددنا في المحاضرة 5. فلمركز الدائرة، ومبدّله $\ii\ell^2$، نتوقّع حالة لكلّ مساحة $2\pi\ell^2$ من الورقة. الآن نبرهن ذلك مرّتين.
+
+\subsection{ورقة على شكل حلقة}
+نأخذ ورقة طولها $L$ وعرضها $W$، ونلصق طرفيها فتصير حلقة. ونكتب الكمون المتّجه $\Av=(-By,\,0)$، وهو معيار لانداو (\en{Landau gauge}): $\px A_y-\py A_x=B$ كما نريد. لا شيء في المسألة يتعلّق بـ $x$، فالموجات $\psi=\ee^{\ii2\pi jx/L}\,\chi(y)$. والموجة تعود إلى نفسها حول الحلقة، فـ $j$ عدد صحيح: إنّه عدد اللفّات من المحاضرة 1.
+
+\begin{thm}[لكلّ موجة مكان في العرض]\label{thm:ring}
+الموجة ذات $j$ من الدورات نابض تردّده $\oc$ ومركزه $y_j$:
+\begin{equation}\label{eq:Hj}H_j=\frac{p_y^2}{2m}+\tfrac12\,m\,\oc^2\,(y-y_j)^2,\qquad y_j=\frac{h}{eBL}\,j.\end{equation}
+فلكلّ $j$ السلّم نفسه \eqref{eq:En}، والبعد بين المقعد وجاره
+\begin{equation}\label{eq:dy}\Delta y=\frac{h}{eBL}.\end{equation}
+والمساحة بينهما $L\,\Delta y=h/eB=2\pi\ell^2$، والفيض الذي فيها
+\begin{equation}\label{eq:quantum}B\cdot L\,\Delta y=\frac he.\end{equation}
+\end{thm}
+\begin{proof}
+من \eqref{eq:kin}: $m v_x=p_x+eA_x=\frac{2\pi\hbar j}{L}-eBy=eB\,(y_j-y)$. نربّع ونقسم على $2m$، ونكتب $eB=m\oc$، فنجد $\frac12m\oc^2(y-y_j)^2$. ونضيف $p_y^2/2m$.
+\end{proof}
+للدوران سببان: $j$ من الدورات تحملها الموجة، ودوران يصنعه المجال ويزيد كلّما صعدنا في العرض. عند $y_j$ يتعادل الاثنان، فلا سرعة: هذا مركز الدائرة. ومعنى \eqref{eq:quantum} هو قلب المحاضرة: الجار يدور دورة واحدة أكثر، والذي يدير العقرب دورة كاملة هو كمّ من الفيض $h/e$ (\en{flux quantum}، المحاضرة 6). فلا بدّ أن يكون بين المقعد وجاره كمّ واحد. لا كتلة هنا، ولا طول، ولا عرض، ولا شكل. لذلك لا تسأل المقاعد عن المادّة.
+
+فعدد المقاعد على الدرجة الواحدة هو عدد كموم الفيض في الورقة:
+\begin{equation}\label{eq:NPhi}\NP=\frac{\Phi}{h/e},\qquad \Phi=BLW.\end{equation}
+واسم هذا العدد انحلال مستوى لانداو (\en{degeneracy of a Landau level}). وعلى الحلقة يبقى سؤال صغير عند الحافّتين: كم مركزًا يقع بين $0$ و$W$؟ عددها $\NP$ بعد التقريب إلى عدد صحيح مجاور. فلنتخلّص من الحافّتين.
+
+\subsection{ورقة على شكل كعكة: عدد مضبوط}
+\begin{thm}[العدّ المضبوط]\label{thm:torus}
+إذا ألصقنا الحافّتين أيضًا فصارت الورقة طارة (\en{torus})، فالفيض فيها عدد صحيح $\NP$ من الكموم. وعلى كلّ درجة $\NP$ من المقاعد بالضبط. وكلّ موجة على الورقة مجموع من موجات الدرجات.
+\end{thm}
+\begin{proof}
+حين نصعد العرض كلّه يتغيّر $A_x=-By$ بالمقدار $-BW$. والورقة عند الخياط هي نفسها، فالموجة هناك تختلف بدوران العقرب وحده، كما في المحاضرة 7: $\psi(x,y+W)=\ee^{\ii\beta x}\psi(x,y)$. ولكي تكون سرعة الموجة واحدة على جانبي الخياط: $p_x\,\ee^{\ii\beta x}=\ee^{\ii\beta x}(p_x+\hbar\beta)$، فـ $\hbar\beta=eBW$. والموجة تعود إلى نفسها على الطول، فـ $\ee^{\ii\beta L}=1$، أي $eBWL/\hbar=2\pi\NP$. هذا هو الجزء الأوّل. (ويمكن أن نضيف عند كلّ خياط زاوية ثابتة. تزيح المراكز كلّها معًا، ولا تغيّر ما يأتي.)
+
+نكتب $\psi=\sum_j\ee^{\ii2\pi jx/L}f_j(y)$ حيث $j$ كلّ الأعداد الصحيحة. وبما أنّ $\beta=2\pi\NP/L$، فشرط الخياط هو
+\begin{equation}\label{eq:unfold}f_j(y+W)=f_{j-\NP}(y).\end{equation}
+فالدوالّ $f_0,\dots,f_{\NP-1}$ حرّة، وكلّ منها معرّفة على المستقيم كلّه: قطعها التي طولها $W$ هي $f_{j},f_{j\pm\NP},f_{j\pm2\NP},\dots$ على العرض. والدوالّ الباقية تتبعها. ومن \eqref{eq:unfold} أيضًا $\iint|\psi|^2=L\sum_{j=0}^{\NP-1}\int_{-\infty}^{\infty}|f_j|^2\,\dd y$. والطاقة تعمل في $f_j$ كما في \eqref{eq:Hj}، والمراكز متّفقة مع \eqref{eq:unfold} لأنّ $y_{\NP}=W$.
+
+إذن مسألة الطارة هي بالضبط $\NP$ من النوابض المستقلّة على المستقيم. ولكلّ نابض حالة واحدة عند كلّ درجة، لأنّ $a\chi=0$ معادلة تفاضليّة من الرتبة الأولى لها حلّ واحد، وما فوقها يأتي منه بالمؤثّر $\ad$. ودوالّ النابض (دوالّ هرميت) تكفي لكتابة كلّ دالّة مربّعها قابل للتكامل. وهذا تمام العدّ.
+\end{proof}
+فلا يوجد نصف مقعد: الفيض في ورقة مغلقة عدد صحيح من الكموم، كما برهنّا لانحناء بيري في المحاضرة 7.
+
+\textbf{العدّ بالحاسوب.} أعطينا البرنامج \en{seats.py} ورقة مغلقة من $24\times24$ مكانًا يقفز عليها إلكترون، والمجال يدير عقربه على كلّ جسر. لم نعطه \eqref{eq:NPhi}. طلبنا كلّ الطاقات، ثمّ عددنا المتساوي منها.
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{5cm}cccc@{}}\toprule
+الورقة & كموم الفيض & مقاعد الدرجة الأولى & مقاعد الثانية & البعد بينهما على $\hbar\oc$\\\midrule
+البداية & $6$ & $6$ & $6$ & $0.984$\\
+ضعف المجال & $12$ & $12$ & $12$ & $0.968$\\
+ضعف المساحة & $12$ & $12$ & $12$ & $0.984$\\
+نصف الكتلة & $6$ & $6$ & $6$ & $0.984$\\\bottomrule
+\end{tabular}\end{center}
+نصف الكتلة باعد بين الدرجات ولم يغيّر المقاعد. والبعد أقلّ من $\hbar\oc$ بقليل لأنّ الإلكترون يقفز على أماكن متباعدة، ويقترب منه كلّما صغر الفيض في المربّع الواحد (الشكل \ref{fig:fan}). وأعدنا العدّ في 24 ورقة أخرى بفيض ومساحة مختلفين، فكان العدد في كلّ مرّة عدد الكموم.
+
+ثمّ رمينا في ورقة فيها ثمانية كموم شوائب بالنرد، شدّتها $s$ بوحدة $\hbar\oc$. اتّسعت الدرجة، ولم يزد مقعد ولم ينقص مقعد (الشكل \ref{fig:seats}(ب)). فالعدد لا يتغيّر ما دامت الفجوة مفتوحة.
+
+\fig{.60}{seats}{طاقات إلكترون على ورقة مغلقة، بالترتيب. الخطوط الأفقيّة $n+\frac12$. (\en{a}) أربع ورقات: عرض كلّ درجة على هذا المحور واحد، أي $\NP$ من الحالات بالضبط، مهما كان المجال والمساحة والكتلة. (\en{b}) ورقة فيها $\NP=8$ مع شوائب شدّتها $s$: الدرجة تتّسع، وعليها دائمًا ثماني حالات.}{fig:seats}
+
+\fig{.56}{fan}{الطاقات أمام المجال. $\alpha$ الفيض في المربّع الصغير الواحد بوحدة $h/e$، و$t$ شدّة القفز. النقاط من الحاسوب، والخطوط \eqref{eq:En}، حيث $\hbar\oc=4\pi\alpha t$ في الحدّ المتّصل. الدرجات تتباعد كلّها مع المجال. والنقاط العليا تبتعد عن الخطوط حين يصغر $\ell$ ويقترب من البعد بين مكانين.}{fig:fan}
+
+\subsection{شكل المقعد}
+في ورقة مستديرة نختار المعيار المتناظر (\en{symmetric gauge}) $\Av=\frac B2(-y,\,x)$.
+\begin{thm}[حلقات]\label{thm:rings}
+مقاعد الدرجة السفلى في الورقة المستديرة هي، لكلّ $l=0,1,2,\dots$،
+\begin{equation}\label{eq:rings}\psi_l\ \propto\ (x-\ii y)^l\,\ee^{-r^2/4\ell^2},\qquad |\psi_l|^2=\frac1{2\pi\ell^2}\,\frac{u^l\,\ee^{-u}}{l!},\qquad u=\frac{r^2}{2\ell^2}.\end{equation}
+يدور عقربها $l$ من الدورات حول المركز، وهي حلقة نصف قطرها $\ell\sqrt{2l}$. وإذا امتلأت كلّها فالكثافة واحدة في كلّ مكان: $1/2\pi\ell^2=eB/h$، أي إلكترون واحد لكلّ كمّ من الفيض.
+\end{thm}
+\begin{proof}
+$a\psi=0$ تعني $(\pi_x-\ii\pi_y)\psi=0$. ومن $\Av$: $\pi_x-\ii\pi_y=-\ii\hbar\bigl[(\px-\ii\py)+\frac{x-\ii y}{2\ell^2}\bigr]$. ونكتب $\psi=g\,\ee^{-r^2/4\ell^2}$. المشتقّة $(\px-\ii\py)r^2=2(x-\ii y)$ تحذف الحدّ الثاني، فيبقى $(\px-\ii\py)g=0$. وهذه تحقّقها كلّ دالّة في $x-\ii y$ وحده، لأنّ $(\px-\ii\py)(x-\ii y)=1-1=0$. فالقوى $(x-\ii y)^l$ حلول، وزاوية عقربها $-l\varphi$ حيث $\varphi$ زاوية المكان. ومربّع المقدار $r^{2l}\ee^{-r^2/2\ell^2}$، وتكامله يعطي الثابت لأنّ $\int_0^\infty u^l\ee^{-u}\dd u=l!$. والقمّة عند $u=l$. وأخيرًا $\sum_l u^l\ee^{-u}/l!=1$ لكلّ $u$.
+\end{proof}
+ويحسب الحاسوب هذه الحلقات من الشبيكة من غير \eqref{eq:rings}: $\langle r^2\rangle/\ell^2=1.99,\ 3.98,\ 5.98,\ 7.97$، والصيغة تعطي $2(l+1)$. وعدد الدورات $0,-1,-2,-3$. وعشرون مقعدًا ممتلئًا تصنع بحرًا مسطّحًا ارتفاعه $1.004$ (الشكل \ref{fig:rings}).
+
+\fig{.56}{rings}{كثافة عشرين مقعدًا من الدرجة السفلى في ورقة مستديرة، بوحدة إلكترون لكلّ كمّ من الفيض. الخطوط الزرقاء من الحاسوب، والمتقطّعة من المبرهنة \ref{thm:rings}. ومجموعها (الأسود) مسطّح حتّى الحافّة التي نصف قطرها $\ell\sqrt{2\cdot20}\approx6.3\,\ell$.}{fig:rings}
+
+وفي سنة 2026 صُوّرت هذه المقاعد نفسها: إبرة مجهر نفقيّ ماسح فوق ورقة من الغرافين في مجال نحو $15$ تسلا، وشائبة واحدة تعمل مركزًا \cite{deng}. تظهر بقعة، ثمّ حلقة، ثمّ حلقة أوسع. وقبل ذلك صُوّرت حالات لانداو لإلكترونات حرّة تطير في مجهر إلكترونيّ \cite{schatt}.
+
+\textbf{كم مساحة المقعد؟} عند عشرة تسلا: $h/eB=414\ \mathrm{nm^2}$، مربّع ضلعه عشرون نانومترًا. فعلى سنتيمتر مربّع واحد $2.4\times10^{11}$ مقعدًا.
+\nextstep{عندنا سلّم ومقاعد. الآن نملأ المقاعد.}
+
+\section{الخطوة الرابعة: كم درجة امتلأت؟}\label{sec:fill}
+\want{أن نحوّل عدد الإلكترونات إلى عدد درجات، ثمّ إلى مقاومة.}
+مبدأ الاستبعاد لباولي (\en{Pauli exclusion principle}): مقعد واحد لإلكترون واحد. فالإلكترونات تملأ الدرجة السفلى، ثمّ التي فوقها، كجمهور يملأ ملعبًا من أسفله.
+\begin{defi}\label{def:nu}
+عامل الملء (\en{filling factor}) هو عدد الدرجات الممتلئة:
+\begin{equation}\label{eq:nu}\nu=\frac{\Ne}{\NP}=\frac{\nel\,h}{eB},\end{equation}
+حيث $\Ne$ عدد الإلكترونات في الورقة.
+\end{defi}
+معناه الفيزيائيّ: كم إلكترونًا لكلّ كمّ من الفيض؟ ومقلوبه $1/\nu=(B/\nel)/(h/e)$ هو نصيب الإلكترون من المجال، نقيسه بكمّ الفيض. وهذا هو بطل الخطوة الأولى.
+
+\begin{thm}[مقاومة هول بلغة العدد]\label{thm:hall}
+في الورقة النظيفة
+\begin{equation}\label{eq:RHnu}R_{\mathrm H}=\frac{h}{\nu\,e^2}.\end{equation}
+فإذا امتلأت $\nu=1,2,3,\dots$ درجة كاملة، فمقلوب مقاومة هول بوحدة $e^2/h$ هو عدد الدرجات الممتلئة.
+\end{thm}
+\begin{proof}
+من \eqref{eq:nu}: $\nel\,e=\nu\,e^2B/h$. نعوّض في \eqref{eq:RH} فيُختصر $B$.
+\end{proof}
+درجة واحدة: $h/e^2\approx25\,800\ \Omega$. وأربع درجات: ربع هذا، نحو $6450\ \Omega$، وهو العدد الذي توقّف عنده قلم كليتسنغ. فالعدد الصحيح يعدّ الدرجات الممتلئة: هذا أوّل جواب عن سؤال المحاضرة 1.
+
+\textbf{النسخ.} لكلّ مقعد نسختان، لأنّ للإلكترون لفًّا مغزليًّا (\en{spin}) أعلى أو أسفل. وفي طبقة السيليكون التي قاسها كليتسنغ أربع نسخ، لأنّ قاع النطاق نفسه له موضعان في الزخم. و$\nu$ يعدّ النسخ كلّها. فحين تمتلئ الدرجة السفلى بنسخها الأربع يكون $\nu=4$. ولهذا كان عدده أربعة. وفي مجال قويّ تنفصل النسخ بعضها عن بعض، فيظهر كلّ عدد.
+
+\textbf{الدرجة الممتلئة.} الإلكترون التالي لا يجد عليها مقعدًا، فعليه أن يصعد إلى التي فوقها ويدفع $\hbar\oc$. هنا تنفتح الفجوة (\en{energy gap}).
+
+\textbf{نرفع المجال والعدد ثابت.} تتباعد الدرجات، وتزيد المقاعد على كلّ درجة، فينزل الجمهور. تفرغ الدرجة $p+1$ حين $\nu=p$، أي عند $B_p=\nel h/pe$. فالبعد بين حدثين متتاليين في مقلوب المجال ثابت:
+\begin{equation}\label{eq:sdh}\frac1{B_{p+1}}-\frac1{B_p}=\frac{e}{\nel\,h}.\end{equation}
+وعند كلّ حدث تهتزّ مقاومة المعدن. رأى ذلك شوبنيكوف ودي هاس في البزموت سنة 1930 \cite{sdh}. واسمه تأثير شوبنيكوف ودي هاس (\en{Shubnikov-de Haas effect})، و\eqref{eq:sdh} هي الطريقة التي تُعدّ بها الإلكترونات في المختبر. (إذا كانت النسخ متّحدة وعددها $g$، ضربنا الطرف الأيمن في $g$.)
+
+\subsection{دين المحاضرة السابعة: سقف الفجوة}
+برهنّا في المحاضرة 7 أنّ كلّ فجوة بصريّة في مادّة عدد تشيرن فيها $C$ تحقّق $\Delta\le2\pi\hbar^2\nel/m|C|$ \cite{onishi}، وقلنا إنّ المجال وحده يبلغ هذا السقف.
+\begin{thm}[السقف يُبلغ]\label{thm:ceiling}
+إذا امتلأت $p$ من درجات لانداو، ولكلّ منها عدد تشيرن مقداره واحد، فالسقف هو $\hbar\oc$، أي الفجوة نفسها.
+\end{thm}
+\begin{proof}
+$\nel=p\,eB/h$ و$|C|=p$، فالسقف $\dfrac{2\pi\hbar^2}{m\,p}\cdot\dfrac{p\,eB}{2\pi\hbar}=\hbar\,\dfrac{eB}{m}=\hbar\oc$. والضوء المنتظم لا يُمتصّ إلّا عند $\hbar\oc$ (المبرهنة \ref{thm:kohn}).
+\end{proof}
+استعملنا هنا أنّ عدد تشيرن للدرجة الواحدة مقداره واحد. نكتبه في السجلّ، ونبرهنه في المحاضرة 13.
+
+\begin{thm}[كون]\label{thm:kohn}
+إذا تنافرت الإلكترونات بطاقة $\frac12\sum_{i\ne j}U(\mathbf r_i-\mathbf r_j)$ مهما كانت $U$، فالضوء المنتظم لا يُمتصّ إلّا عند التردّد $\oc=eB/m$ نفسه \cite{kohn}.
+\end{thm}
+\begin{proof}
+الضوء المنتظم يدفع الإلكترونات كلّها معًا، فهو يعمل بالمؤثّر $\boldsymbol\Pi=\sum_i\piv_i$ وحده، أي بمجموع مؤثّرات السلّم $S^\dagger=\sum_i\ad_i$ و$S=\sum_ia_i$. من المبرهنة \ref{thm:ladder}: طاقة الحركة تحقّق $[H_0,S^\dagger]=\hbar\oc\,S^\dagger$. والتنافر يتبادل مع $S^\dagger$، لأنّ $[U(\mathbf r_i-\mathbf r_j),\,\piv_i+\piv_j]=\ii\hbar(\nabla_i+\nabla_j)U(\mathbf r_i-\mathbf r_j)=0$: القوّتان بين إلكترونين متساويتان متعاكستان. فـ $[H,S^\dagger]=\hbar\oc S^\dagger$: إذا كانت $\Psi$ حالة طاقتها $E$، فـ $S^\dagger\Psi$ حالة طاقتها $E+\hbar\oc$ بالضبط.
+\end{proof}
+ولهذا تقيس تجربة التردّد السيكلوترونيّ كتلة الإلكترون في النطاق، ولا يفسدها التنافر.
+\nextstep{عند كلّ عدد صحيح فجوة ومقاومة نعرفها. فماذا يحدث بين النقاط؟}
+
+\section{الخطوة الخامسة: الخطّ العنيد}\label{sec:line}
+\want{أن نمتحن نظريّتنا: هل تصنع درجًا؟}
+نركب القطار مرّة أخرى. سرعته $E/B$، فلا يرى راكبه مجالًا كهربائيًّا. والورقة نظيفة: لا شيء فيها يشير إلى اليمين أو إلى اليسار. فلا سبب لتيّار في القطار. ومن الرصيف يسير البحر كلّه بسرعة القطار.
+\begin{thm}[ثبات غاليليو]\label{thm:galilei}
+في ورقة نظيفة، من غير شبيكة ولا شوائب ولا حافّات، مقاومة هول $R_{\mathrm H}=B/\nel e$ عند كلّ كثافة، ومع كلّ تنافر بين الإلكترونات، وعند كلّ درجة حرارة. فلا هضبة فيها.
+\end{thm}
+\begin{proof}
+$H=\sum_i\Bigl(\frac{\piv_i^2}{2m}+e\,\Ev\cdot\mathbf r_i\Bigr)+\frac12\sum_{i\ne j}U(\mathbf r_i-\mathbf r_j)$. نكتب معادلة هايزنبرغ للزخم الحركيّ الكلّيّ $\boldsymbol\Pi=\sum_i\piv_i$. التنافر لا يظهر فيها، لأنّ القوى تتلاشى زوجًا زوجًا كما في المبرهنة \ref{thm:kohn}. ومن \eqref{eq:pipi} و$[x,p_x]=\ii\hbar$:
+\begin{equation}\label{eq:total}\dot\Pi_x=-\oc\,\Pi_y-e\Ne E_x,\qquad\dot\Pi_y=+\oc\,\Pi_x-e\Ne E_y.\end{equation}
+هذه معادلات المبرهنة \ref{thm:drift} حرفًا حرفًا، بكتلة وشحنة أكبر $\Ne$ مرّة. وحلّها $\boldsymbol\Pi=\Ne m\,\vv_{\mathrm d}+$ جزء يدور بالتردّد $\oc$ ومتوسّطه صفر. وفي تيّار ثابت لا يوجد الجزء الدائر. فالتيّار $e\nel W E/B$، والمقاومة $B/\nel e$. لم نستعمل $\nu$، ولا الحالة التي فيها الإلكترونات، ولا مقدار $U$.
+\end{proof}
+المعنى: قوانين الحركة واحدة في القطار وعلى الرصيف. فإذا لم يكن في الورقة ما يميّز القطار من الرصيف، فلا يستطيع شيء أن يوقف البحر عند عدد صحيح. واسم هذا التناظر ثبات غاليليو (\en{Galilean invariance}). وهو يقول لنا أين نبحث عن الهضبة: في ما يكسره.
+
+\textbf{الامتحان بالحاسوب.} في البرنامج \en{crowd.py} ستّة وثلاثون إلكترونًا يدفع بعضها بعضًا، تبدأ بسرعات من النرد. نقيس متوسّط سرعة الحشد في أربعين دورة.
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{4.2cm}cc@{}}\toprule
+التنافر & طاقته على طاقة الحركة & $R_{\mathrm H}\big/(B/\nel e)$\\\midrule
+بلا تنافر & $0$ & $1.0001$\\
+ضعيف & $0.20$ & $1.0001$\\
+قويّ & $0.59$ & $1.0001$\\\bottomrule
+\end{tabular}\end{center}
+والفرق $1.3\times10^{-4}$ من خطوة الزمن في البرنامج، $(\oc\,\Delta\tau)^2/12$ حيث $\Delta\tau$ جزء من $160$ من الدورة. وهو واحد في كلّ المرّات.
+
+\textbf{تحفّظ.} المبرهنة تتكلّم عن كثافة معلومة $\nel$. فإذا وصلنا الورقة بخزّان يعطيها الإلكترونات عند طاقة ثابتة $\mu$، فالكثافة نفسها تتغيّر على درج حين يتغيّر المجال، ويظهر درج في $R_{\mathrm H}$ حتّى في ورقة نظيفة. وفي الطبقات التي تُقاس تثبّت الشحنات حول الطبقة عدد الإلكترونات، وتغييره يكلّف طاقة كهربائيّة كبيرة. فالكثافة هي التي نضبطها، والخطّ هو الجواب.
+
+\textbf{ماذا كان في شريحة كليتسنغ؟} شيء حذفناه من أوّل المحاضرة: الشوائب. نضيفها في البرنامج \en{stairs.py}: ورقة مغلقة من $28\times28$ مكانًا، فيها $14$ كمًّا من الفيض، وشوائب بالنرد شدّتها $0.20\,\hbar\oc$. ونحسب مقاومة هول عند كلّ عدد من الإلكترونات من معادلة شرودنغر وحدها، بطريقة نيو وثاولس ووو \cite{niu,fukui}: ندير عقرب الموجة عند الخياطين، فيكون مقلوب المقاومة عدد تشيرن للإلكترونات كلّها على مربّع الزاويتين. الطريقة لا تعرف شيئًا عن الدرج. والنتيجة في الشكل \ref{fig:stairs}: لولا الشوائب ما رأينا الهضبة. وفي المحاضرة 1 سألنا كيف لم تغيّر الشوائب العدد. اليوم انقلب السؤال.
+
+\fig{.62}{stairs}{مقلوب مقاومة هول بوحدة $e^2/h$ أمام عدد الإلكترونات لكلّ مقعد $\nu$. الخطّ الأسود الورقة النظيفة (المبرهنة \ref{thm:galilei}). الأزرق القيمة الوسطى في 72 ورقة فيها شوائب، والنقاط متوسّطها مع خطئه. في كلّ ورقة وحدها القيمة عدد صحيح دائمًا. والورقات صغيرة، فيختلف موضع القفزة من ورقة إلى أخرى، ولهذا يميل المتوسّط بين الهضاب ولا تميل القيمة الوسطى.}{fig:stairs}
+
+\subsection{الأوم اليوم، والدوران}
+منذ العشرين من مايو سنة 2019 ثابت بلانك وشحنة الإلكترون عددان محدّدان بالتعريف في النظام الدوليّ للوحدات \cite{si}: $h=6.626\,070\,15\times10^{-34}\ \mathrm{J\,s}$ و$e=1.602\,176\,634\times10^{-19}\ \mathrm C$. فمقاومة الدرجة الأولى معروفة بكلّ منازلها:
+\begin{equation}\label{eq:RK}\frac h{e^2}=25\,812.807\,45\dots\ \Omega,\end{equation}
+وبها تُضبط المقاومات في مختبرات القياس.
+
+والمغناطيس ليس الطريق الوحيد إلى المقاعد. على أرض دوّارة سرعتها الزاويّة $\boldsymbol\Omega$ تنحرف كلّ كرة إلى جانبها. هذه قوّة كوريوليس (\en{Coriolis force}): $2m\,\vv\times\boldsymbol\Omega$. شكلها شكل $-e\,\vv\times\Bv$، فيؤدّي $2m\Omega$ دور $eB$، ويصير التردّد $2\Omega$، والمقعد مساحته $h/2m\Omega$. وفي سنة 2021 أدار فريق في معهد ماساتشوستس سحابة من ذرّات لا شحنة لها، فنزلت إلى الدرجة السفلى من سلّم لانداو \cite{fletcher}.
+\nextstep{السلّم لا يكفي، والمقاعد لا تكفي. في المحاضرة 12 نرمي الشوائب في الورقة، فتصير جبالًا ووديانًا، ثمّ نرفع الماء.}
+
+\section{سجلّ الديون}\label{sec:debts}
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{9.0cm}>{\raggedleft\arraybackslash}p{5.2cm}@{}}\toprule
+ما استعملناه & أين يُسدّد\\\midrule
+المجال المغناطيسيّ وحده يبلغ سقف الفجوة (من المحاضرة 7) & سُدّد هنا: المبرهنة \ref{thm:ceiling}\\
+ماذا يعدّ العدد الصحيح في هضبة كليتسنغ؟ (من المحاضرة 1) & سُدّد هنا: المبرهنة \ref{thm:hall}\\
+لماذا الهضبة مسطّحة؟ & المحاضرة 12\\
+عدد تشيرن لكلّ درجة مقداره واحد & المحاضرة 13\\
+مقاومة هول عدد تشيرن على مربّع الزاويتين (استعملناه في \en{stairs.py}) & المحاضرة 13\\
+متى يصير الزمن مكانًا؟ (من المحاضرة 10) & المحاضرة 13\\
+ماذا يحدث للسلّم حين تكون الشبيكة خشنة؟ (الشكل \ref{fig:fan}) & المحاضرة 14\\
+ماذا يفعل التنافر حين تمتلئ ثلث درجة؟ & المحاضرة 29\\\bottomrule
+\end{tabular}\end{center}
+
+\section{أوراق اليوم، والجزء الذي يُقرأ منها}
+\begin{enumerate}[leftmargin=*]
+\item هول \cite{hall}: ستّ صفحات، كتبها وهو طالب. اقرؤوا الجدول، والفقرة التي بعده: يكتب أنّ أكبر فرق بين القيم الخمس نحو ثمانية أجزاء من مئة، وأنّ التناسب صحيح مع ذلك.
+\item لانداو \cite{landau}: تسع صفحات بالألمانيّة. في أوّلها السلّم وعدد المقاعد، وفي بقيّتها يحسب بهما مغناطيسيّة المعدن. وسبقه فوك بسنتين إلى طاقات النابض في المجال \cite{fock}.
+\item كليتسنغ ودوردا وبيبر \cite{klitzing}: أربع صفحات. الشكل 1 فيه الهضاب عند $18$ تسلا و$1.5$ كلفن، والشكل 2 يكبّر هضبة الدرجة السفلى بنسخها الأربع حتّى تُقرأ منها $h/4e^2$.
+\item كون \cite{kohn}: ثلاث صفحات. المبرهنة \ref{thm:kohn} وبرهانها بمؤثّرات السلّم.
+\item دينغ وزملاؤه في كورنيل \cite{deng}: مفتوحة للجميع. فيها المقاعد مصوّرة: بقعة ثمّ حلقات.
+\item شاتشنايدر وزملاؤه في فيينا \cite{schatt}: مفتوحة للجميع. حالات لانداو لإلكترونات تطير في مجهر.
+\item فليتشر وزملاؤه \cite{fletcher}: سحابة من ذرّات الصوديوم، لا شحنة لها، تدور حتّى تنزل إلى الدرجة السفلى.
+\item ولمن يريد كتابًا كاملًا بلا ثمن: محاضرات تونغ \cite{tong}، الفصل الأوّل لهذه المحاضرة والثاني للتي بعدها. ومحاضرات جيرفن \cite{girvin}، وفي أوّلها أنّ الشوائب شرط للهضبة، بحجّة الخطوة الخامسة نفسها.
+\end{enumerate}
+
+\section{المسائل}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{أرقام طبقة حقيقيّة.} طبقة من زرنيخيد الغاليوم فيها $\nel=3.0\times10^{11}\ \mathrm{cm^{-2}}$، وكتلة الإلكترون $0.067$ من كتلته في الفراغ. (أ) احسب $\hbar\oc$ وزمن الدورة و$\ell$ ومساحة المقعد عند $10$ تسلا. (ب) ما $\nu$ في هذا المجال؟ وعند أيّ مجال تمتلئ درجة واحدة بالضبط، ثمّ اثنتان؟ (ج) يمشي الإلكترون في هذه الطبقة $38\ \mathrm{ps}$ قبل أن يصطدم. كم دورة يتمّ؟ (د) لو كانت الكتلة ضعفها، فماذا يتغيّر من هذه الأعداد وماذا يبقى؟
+\item \textbf{لماذا لم ير هول درجًا؟} في الذهب $5.9\times10^{28}$ إلكترونًا في المتر المكعّب، وكتلة الإلكترون فيه كتلته في الفراغ تقريبًا، وزمنه بين تصادمين $\tau_{\mathrm c}=2.7\times10^{-14}\ \mathrm s$ في حرارة الغرفة. وليكن سمك الورقة مئة نانومتر، والمجال $0.2$ تسلا كأقوى مجال في جدوله. (أ) أيّ جزء من الدورة يتمّ الإلكترون قبل أن يصطدم؟ (ب) قارن $\hbar\oc$ بـ $k_{\mathrm B}$ مضروبًا في $300\ \mathrm K$. (ج) احسب $\nu$. بكم تتغيّر المقاومة حين تمتلئ درجة أخرى؟ (د) أضف إلى \eqref{eq:lorentz} قوّة احتكاك $-m\vv/\tau_{\mathrm c}$. هل تتغيّر مقاومة هول؟ وماذا يعني ذلك للهضبة؟
+\item \textbf{درجات مائلة.} نضيف مجالًا كهربائيًّا $\Ev=E\hat{\mathbf y}$ إلى \eqref{eq:Hj}. (أ) أكمل المربّع وبيّن أنّ مركز النابض ينزاح إلى $y_j'=y_j-v_{\mathrm d}/\oc$، وأنّ
+\[E_{n,j}=\hbar\oc\left(n+\tfrac12\right)+eE\,y_j'+\tfrac12\,m\,v_{\mathrm d}^2 .\]
+(ب) احسب سرعة المقعد من ميل الطاقة مع $k=2\pi j/L$. (ج) اجمع تيّار درجة ممتلئة. كم يعطي لكلّ فولت؟ وما مقاومة هول حين تمتلئ $p$ من الدرجات؟
+\item \textbf{مقاعد القرص.} ورقة مستديرة نصف قطرها $R_0$. (أ) كم حلقة من \eqref{eq:rings} تقع داخلها؟ اكتب الجواب بالفيض. (ب) $R_0=1\ \mu\mathrm m$ و$B=10\ \mathrm T$. (ج) نملأ $M$ حلقة، و$M$ كبير. أين تنزل الكثافة إلى نصفها، وما عرض الحافّة؟
+\item \textbf{سلّم آخر: الغرافين.} قرب نقطة خاصّة من نطاقات الغرافين طاقة الإلكترون $H=v_{\mathrm F}(\sigma_x\pi_x+\sigma_y\pi_y)$، حيث $\sigma_x,\sigma_y$ مصفوفتا باولي من المحاضرة 4، و$v_{\mathrm F}\approx1\times10^6\ \mathrm{m/s}$. (نصل إليها في المحاضرة 15.) (أ) ربّع $H$ واستعمل \eqref{eq:pipi}. (ب) اكتب الطاقات كلّها. ما طاقة الدرجة السفلى، وماذا يحدث لها حين يزيد المجال؟ (ج) احسب البعد بين أوّل درجتين عند $10$ تسلا، وقارنه بزرنيخيد الغاليوم وبحرارة الغرفة. (د) هل تصحّ مبرهنة كون هنا؟
+\item \textbf{مغناطيس من دوران.} سحابة ذرّات في فخّ مستدير طاقته $\frac12m\omega_0^2r^2$، تدور بسرعة زاويّة $\Omega$. (أ) اكتب القوى كما يراها من يدور معها. متى تختفي القوّة الطاردة وقوّة الفخّ معًا؟ (ب) ما الذي يقابل $eB$، وما البعد بين درجتين؟ (ج) احسبه بالكلفن حين تدور السحابة مئة مرّة في الثانية، واحسب مساحة المقعد لذرّات الصوديوم، وكتلة الذرّة $3.8\times10^{-26}\ \mathrm{kg}$.
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}[leftmargin=*]
+\item (أ) $\oc=eB/m=2.6\times10^{13}\ \mathrm{s^{-1}}$، فـ $\hbar\oc=17\ \mathrm{meV}$ وزمن الدورة $2\pi/\oc=0.24\ \mathrm{ps}$. و$\ell=\sqrt{\hbar/eB}=8.1\ \mathrm{nm}$، ومساحة المقعد $h/eB=414\ \mathrm{nm^2}$. (ب) المقاعد في السنتيمتر المربّع $eB/h=2.4\times10^{11}$، فـ $\nu=1.24$: درجة ممتلئة، وفوقها ربع درجة. و$\nu=1$ عند $B=\nel h/e=12.4\ \mathrm T$، و$\nu=2$ عند نصفه، $6.2\ \mathrm T$. (وهنا نعدّ كلّ نسخة درجة.) (ج) $38/0.24\approx160$ دورة. فالدائرة تنغلق مرّات كثيرة، والدرجات واضحة. (د) تنصف الكتلة المضاعفة $\oc$، فينقص البعد بين الدرجات إلى النصف ويتضاعف زمن الدورة. ولا يتغيّر $\ell$ ولا مساحة المقعد ولا $\nu$ ولا $R_{\mathrm H}$: لا تظهر الكتلة في واحد منها.
+\item (أ) $\oc=3.5\times10^{10}\ \mathrm{s^{-1}}$، فالزاوية التي يدورها بين تصادمين $\oc\tau_{\mathrm c}\approx10^{-3}$ راديان، أي جزء من ستّة آلاف من الدورة. يصطدم قبل أن يعرف أنّ طريقه دائرة. (ب) $\hbar\oc=0.023\ \mathrm{meV}$ أمام $26\ \mathrm{meV}$: الحرارة تهزّ الإلكترون نحو ألف درجة. (ج) $\nel=5.9\times10^{21}\ \mathrm{m^{-2}}$، والمقاعد $eB/h=4.8\times10^{13}\ \mathrm{m^{-2}}$، فـ $\nu\approx10^8$. ودرجة أخرى تغيّر المقاومة جزءًا من مئة مليون. وهول كان يرى أجزاء من مئة. (د) في تيّار ثابت: $m\vv/\tau_{\mathrm c}=-e(\Ev+\vv\times\Bv)$. نضع التيّار على المحور $x$، فـ $v_y=0$، والمركّبة $y$ تعطي $0=E_y-v_xB$. فجهد هول كما كان، ومقاومته $B/\nel e$، ولا يظهر $\tau_{\mathrm c}$. الاحتكاك يضيف مقاومة على طول الورقة، ولا يصنع هضبة. فما يصنع الهضبة شيء آخر تفعله الشوائب بالأمواج، وهو موضوع المحاضرة 12.
+\item (أ) طاقة الإلكترون في المجال $+eEy$، لأنّ القوّة $-eE\hat{\mathbf y}$. و$\frac12m\oc^2(y-y_j)^2+eEy=\frac12m\oc^2(y-y_j')^2+eEy_j-\frac{(eE)^2}{2m\oc^2}$، حيث $y_j'=y_j-eE/m\oc^2$. وبما أنّ $eE/m\oc=E/B=v_{\mathrm d}$، فالإزاحة $v_{\mathrm d}/\oc$، والحدّ الأخير $\frac12mv_{\mathrm d}^2$، و$eEy_j=eEy_j'+mv_{\mathrm d}^2$. فالمجموع كما كُتب: درجة، وطاقة المكان عند مركزها، وطاقة الانسياق. (ب) $y_j=\hbar k/eB$، فالسرعة $\frac1\hbar\frac{\dd E}{\dd k}=\frac1\hbar\,eE\,\frac{\hbar}{eB}=\frac EB$ لكلّ مقعد ولكلّ درجة. وهي سرعة الانسياق، واتّجاهها $\Ev\times\Bv$. (ج) كثافة المقاعد $eB/h$، وتيّار الدرجة $I=e\cdot\frac{eB}h\cdot W\cdot\frac EB=\frac{e^2}{h}\,EW=\frac{e^2}hV_{\mathrm H}$. فكلّ درجة ممتلئة تحمل $e^2/h$ لكلّ فولت، نحو $39\ \mu\mathrm A$. و$p$ من الدرجات تعطي $R_{\mathrm H}=h/pe^2$ كما في \eqref{eq:RHnu}.
+\item (أ) نصف قطر الحلقة $\ell\sqrt{2l}$، وهو أقلّ من $R_0$ حين $l<\dfrac{R_0^2}{2\ell^2}=\dfrac{\pi R_0^2B}{h/e}$، أي عدد كموم الفيض في القرص. الشكل تغيّر ولم يتغيّر العدد. (ب) نحو $7600$ مقعد. (ج) الكثافة على قيمتها في الوسط هي $\ee^{-u}\sum_{l<M}u^l/l!$. وهذا احتمال أن يكون عدد عشوائيّ من توزيع بواسون (\en{Poisson distribution}) متوسّطه $u$ أقلّ من $M$. متوسّط هذا التوزيع $u$ وعرضه $\sqrt u$، فالنصف عند $u\approx M$، أي $r=\ell\sqrt{2M}$. وعرض النزول $\Delta u\approx\sqrt M$، ومن $\Delta u=r\,\Delta r/\ell^2$ نجد $\Delta r\approx\ell/\sqrt2$. فحافّة البحر عرضها من مرتبة $\ell$ مهما كبر القرص، كما في الشكل \ref{fig:rings}.
+\item (أ) $\sigma_x\sigma_y=\ii\sigma_z=-\sigma_y\sigma_x$، فـ $H^2=v_{\mathrm F}^2\bigl(\pi_x^2+\pi_y^2+\ii\sigma_z[\pi_x,\pi_y]\bigr)=v_{\mathrm F}^2\bigl(\pi_x^2+\pi_y^2+\hbar eB\,\sigma_z\bigr)$. ومن المبرهنة \ref{thm:ladder}: $\pi_x^2+\pi_y^2=\hbar eB(2N+1)$. فـ $H^2=2\hbar eBv_{\mathrm F}^2\,\bigl(N+\frac{1+\sigma_z}2\bigr)$. (ب) القوس عدد صحيح $n=0,1,2,\dots$ و$H$ يتبادل الإشارة مع $\sigma_z$، أي $\sigma_zH=-H\sigma_z$، فلكلّ طاقة موجبة أخت سالبة: $E_n=\pm v_{\mathrm F}\sqrt{2\hbar eB\,n}$. والدرجة $n=0$ وحيدة، حالتها على سهم أسفل فقط، وطاقتها صفر في كلّ مجال: النصف من نقطة الصفر عادله نصف من $\sigma_z$. وتزيد مقاعدها مع المجال ولا تتحرّك. (ج) $v_{\mathrm F}\sqrt{2\hbar eB}=115\ \mathrm{meV}$، أي $1300\ \mathrm K$: سبع مرّات ما في زرنيخيد الغاليوم، وأربع مرّات حرارة الغرفة. ولهذا رُئيت هضاب الغرافين في حرارة الغرفة، في مجال أقوى \cite{novoselov}. (د) لا. البرهان احتاج إلى طاقة حركة $\pi^2/2m$ لكي تتساوى الدرجات. وهنا المسافات بين الدرجات تنقص مثل $\sqrt{n+1}-\sqrt n$، فيُمتصّ الضوء عند تردّدات كثيرة، ويستطيع التنافر أن يغيّرها.
+\item (أ) في الإطار الدائر قوّة كوريوليس $2m\vv\times\boldsymbol\Omega$، والقوّة الطاردة $m\Omega^2\mathbf r$، وقوّة الفخّ $-m\omega_0^2\mathbf r$. تتعادل الأخيرتان حين $\Omega=\omega_0$، ولا يبقى إلّا كوريوليس: ورقة مسطّحة فيها مجال وحده. (ب) $-e\vv\times\Bv$ أمام $2m\vv\times\boldsymbol\Omega$: المقابل لـ $eB$ هو $2m\Omega$، واتّجاه المجال عكس اتّجاه $\boldsymbol\Omega$. فالتردّد $2m\Omega/m=2\Omega$ والبعد $2\hbar\Omega$. (ج) $\Omega=2\pi\times100\ \mathrm{s^{-1}}$، فـ $2\hbar\Omega/k_{\mathrm B}=9.6\times10^{-9}\ \mathrm K$. والمقعد $h/2m\Omega=1.4\times10^{-11}\ \mathrm{m^2}$، مربّع ضلعه نحو أربعة ميكرومترات، يُرى بمجهر ضوئيّ. ولكي تبقى الذرّات على الدرجة السفلى تحتاج التجربة إلى بضعة أجزاء من مليار من الكلفن.
+\end{enumerate}
+
+\section{البرامج، وما ينبغي أن يظهر}
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{7.9cm}>{\raggedleft\arraybackslash}p{3.5cm}>{\raggedleft\arraybackslash}p{3.1cm}@{}}\toprule
+الاختبار & المحاكاة & الصيغة\\\midrule
+نصف قطر الدائرة على $\ell$، سرعات $2$ و$4$ و$6$ بوحدة $\ell\oc$ & $2.000$، $4.000$، $6.000$ & \eqref{eq:circle}\\
+زمن الدورة على $2\pi/\oc$ & $1.0000$ & $1$\\
+سرعة الانسياق، $E/B=0.50$ ثمّ $0.25$ & $0.5000$، $0.2500$ & \eqref{eq:drift}\\
+تطابق موجة العنزة مع نفسها بعد دورة & $-0.99995$ & $-1$ من \eqref{eq:return}\\
+التطابق في الزمن نفسه بلا مجال & $0.58$ & لا تعود\\
+حالات كلّ من الدرجتين السفليين في أربع ورقات & $6$، $12$، $12$، $6$ & \eqref{eq:NPhi}\\
+حالات الدرجة مع الشوائب، $s=0.05$ و$0.10$ و$0.15$ & $8$، $8$، $8$ & $8$\\
+$\langle r^2\rangle/\ell^2$ لأوّل أربع حلقات & $1.99$، $3.98$، $5.98$، $7.97$ & $2$، $4$، $6$، $8$\\
+إلكترونات لكلّ كمّ في وسط عشرين حلقة ممتلئة & $1.004$ & $1$\\
+$R_{\mathrm H}$ على $B/\nel e$، 12 حشدًا بثلاث شدّات من التنافر & $1.0001$ في الجميع & المبرهنة \ref{thm:galilei}\\
+مقلوب المقاومة مع الشوائب عند $\nu=0.93$ و$2.07$ و$2.93$ & $1.01(1)$، $2.06(3)$، $2.94(4)$ & $1$، $2$، $3$\\\bottomrule
+\end{tabular}\end{center}
+لا يستعمل برنامج الصيغة التي نقارنه بها. \en{\texttt{orbit.py}} يعرف معادلة شرودنغر وحدها، ولا يعرف كلمة دائرة. و\en{\texttt{seats.py}} يكتب مصفوفة القفزات على ورقة مغلقة ويعدّ طاقاتها. و\en{\texttt{crowd.py}} يحرّك ستّة وثلاثين إلكترونًا بقوانين نيوتن. و\en{\texttt{stairs.py}} يرمي الشوائب ويحسب مقاومة كلّ ورقة وحدها. الأمر \en{\texttt{python run\_all.py}} يعيدها كلّها ثمّ يرسم أشكال هذا الملفّ. وما بين القوسين هو الخطأ في المنزلة الأخيرة.
+
+\section{ماذا نحمل معنا}
+عمل المغناطيس كلّه أنّه يجعل الترتيب مهمًّا. لا تتبادل السرعتان، فتصير طاقة الحركة طاقة نابض، والنابض لا يقبل إلّا درجات متساوية البعد. ولهذا لا يسأل زمن الدورة عن السرعة، وتعود كلّ موجة بعد دورة واحدة.
+
+والمقاعد لا تسأل عن المادّة. يختلف المقعد عن جاره بدورة واحدة للعقرب، والدورة الواحدة كمّ من الفيض، والكمّ ثابت بلانك على شحنة الإلكترون. لا مكان في هذه الجملة للكتلة ولا للشكل. ومنها تخرج مقاومة هول من ثابتين من ثوابت الطبيعة وعدد صحيح، هو عدد الدرجات الممتلئة.
+
+وتعلّمنا أيضًا ما لا يفعله السلّم. الورقة النظيفة لا تصنع هضبة، ولا يصنعها البرد ولا التنافر ولا الاحتكاك. ففي ورقة لا يختلف فيها مكان عن مكان يسير البحر كلّه مع القطار، عند كلّ كثافة. الهضبة تحتاج إلى ما يكسر هذا التناظر.
+
+ومن هذه الأفكار أدوات يستعملها كلّ مختبر. كتلة الإلكترون في المادّة تُقاس بتردّد دورانه، ولا يفسد التنافر القياس. والإلكترونات تُعدّ بميل خطّ هول وباهتزازات شوبنيكوف ودي هاس. وكلّ ما يدير الأمواج يصنع مقاعد وإن لم يكن مغناطيسًا، ومنه سحابة ذرّات تدور.
+
+نترك الآن الورقة النظيفة. المحاضرة 12 ترمي فيها الشوائب، فتصير الورقة جبالًا ووديانًا، وتسأل: أيّ إلكترون يعبرها، وأيّها يدور في مكانه؟
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+عدد اللفّات (لقبه: العدد الذي لا يخطئ) & \en{winding number} & القاهرة، رياضيّات؛ دمشق، رياضيّات\\
+عدد مركّب & \en{complex number} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+قوّة لورنتز & \en{Lorentz force} & دمشق، فيزياء؛ دمشق، موادّ\\
+مقاومة & \en{resistance} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مجال مغناطيسيّ & \en{magnetic field} & المعجم الكهرتقنيّ الدوليّ؛ ألكسو، كيمياء\\
+هضبة & \en{plateau} & الخطيب\\
+ثابت بلانك & \en{Planck constant} & المعجم الكهرتقنيّ الدوليّ\\
+النظام & \en{order} & الخطيب\\
+كمّ الفيض & \en{flux quantum} & قريب منه: كمّ فيض (المعجم الكهرتقنيّ الدوليّ)\\
+متّجه & \en{vector} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+اللفّ المغزليّ (لقبه: سهم الإلكترون) & \en{spin} & قريب منه: عدد كمّيّ مغزليّ (المعجم الكهرتقنيّ الدوليّ)، ولفّ (ألكسو، رياضيّات). اختيار المقرّر: يجمع «لفّ» و«مغزليّ» الواردين في المعاجم\\
+مؤثّر & \en{operator} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+مبدّل & \en{commutator} & ألكسو، فيزياء؛ دمشق، رياضيّات\\
+انحلال (لقبه: التلامس) & \en{degeneracy} & ألكسو، رياضيّات؛ الخطيب\\
+عدد تشيرن (لقبه: عدد التغطيات) & \en{Chern number} & من الأبحاث\\
+معادلة شرودنغر & \en{Schrödinger equation} & ألكسو، كيمياء\\
+طارة (لقبه: كعكة الزخم) & \en{torus} & ألكسو، رياضيّات؛ دمشق، رياضيّات\\
+مبدأ الاستبعاد لباولي & \en{Pauli exclusion principle} & ألكسو، فيزياء؛ دمشق، كيمياء\\
+متذبذب توافقيّ & \en{harmonic oscillator} & ألكسو، فيزياء\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+معيار & \en{gauge} & ألكسو، كيمياء؛ دمشق، كيمياء\\
+الجهد المتّجه & \en{vector potential} & قريب منه: جهد متّجهيّ (الخطيب)\\
+تنافر & \en{repulsion} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مستويات لانداو & \en{Landau levels} & دمشق، فيزياء؛ دمشق، موادّ\\
+التردّد السيكلوترونيّ & \en{cyclotron frequency} & الخطيب\\
+سرعة الانسياق & \en{drift velocity} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مقاومة هول & \en{Hall resistance} & قريب منه: معامل هول (دمشق، فيزياء)\\
+معامل هول & \en{Hall coefficient} & دمشق، فيزياء؛ المعجم الكهرتقنيّ الدوليّ\\
+مبدأ الارتياب & \en{uncertainty principle} & دمشق، فيزياء؛ ألكسو، كيمياء\\
+مؤثّرا السلّم & \en{ladder operators} & قريب منه: مؤثّر الإحداث ومؤثّر الفناء (دمشق، فيزياء)\\
+طاقة نقطة الصفر & \en{zero-point energy} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الطول المغناطيسيّ & \en{magnetic length} & من الأبحاث\\
+عامل الملء & \en{filling factor} & من الأبحاث\\
+تأثير شوبنيكوف ودي هاس & \en{Shubnikov–de Haas effect} & قريب منه: مفعول شبنيكوف دو هاس (دمشق، علم الموادّ)\\
+ثبات غاليليو & \en{Galilean invariance} & قريب منه: تحويل غاليليو (معجم العلوم والتقانة)\\
+قوّة كوريوليس & \en{Coriolis force} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+معيار لانداو & \en{Landau gauge} & من الأبحاث\\
+المعيار المتناظر & \en{symmetric gauge} & من الأبحاث\\
+زرنيخيد الغاليوم & \en{gallium arsenide} & دمشق، فيزياء؛ دمشق، موادّ\\
+\end{longtable}\endgroup
+المعاجم: «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025؛ «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (IEC 60050)؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «دمشق، كيمياء» هو معجم مصطلحات الكيمياء، مجمع اللغة العربيّة بدمشق، 2014. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\begin{english}
+\begin{thebibliography}{99}\small
+\bibitem{hall} E. H. Hall, Am. J. Math. \textbf{2}, 287 (1879). \href{https://doi.org/10.2307/2369245}{doi:10.2307/2369245}
+\bibitem{klitzing} K. v. Klitzing, G. Dorda, M. Pepper, Phys. Rev. Lett. \textbf{45}, 494 (1980). \href{https://doi.org/10.1103/PhysRevLett.45.494}{doi:10.1103/PhysRevLett.45.494}
+\bibitem{dresselhaus} G. Dresselhaus, A. F. Kip, C. Kittel, Phys. Rev. \textbf{98}, 368 (1955). \href{https://doi.org/10.1103/PhysRev.98.368}{doi:10.1103/PhysRev.98.368}
+\bibitem{landau} L. Landau, Z. Phys. \textbf{64}, 629 (1930). \href{https://doi.org/10.1007/BF01397213}{doi:10.1007/BF01397213}
+\bibitem{fock} V. Fock, Z. Phys. \textbf{47}, 446 (1928). \href{https://doi.org/10.1007/BF01390750}{doi:10.1007/BF01390750}
+\bibitem{deng} J. Deng, Y. Sun, D. Pimenov, T. Taniguchi, K. Watanabe, E. J. Mueller, X. Liu, arXiv:2606.25036 (2026), CC BY. \href{https://arxiv.org/abs/2606.25036}{arXiv:2606.25036}
+\bibitem{schatt} P. Schattschneider, T. Schachinger, M. Stöger-Pollach, S. Löffler, A. Steiger-Thirsfeld, K. Y. Bliokh, F. Nori, Nat. Commun. \textbf{5}, 4586 (2014), CC BY. \href{https://doi.org/10.1038/ncomms5586}{doi:10.1038/ncomms5586}
+\bibitem{sdh} L. Schubnikow, W. J. de Haas, Nature \textbf{126}, 500 (1930). \href{https://doi.org/10.1038/126500a0}{doi:10.1038/126500a0}
+\bibitem{onishi} Y. Onishi, L. Fu, Phys. Rev. X \textbf{14}, 011052 (2024), CC BY. \href{https://doi.org/10.1103/PhysRevX.14.011052}{doi:10.1103/PhysRevX.14.011052}
+\bibitem{kohn} W. Kohn, Phys. Rev. \textbf{123}, 1242 (1961). \href{https://doi.org/10.1103/PhysRev.123.1242}{doi:10.1103/PhysRev.123.1242}
+\bibitem{niu} Q. Niu, D. J. Thouless, Y.-S. Wu, Phys. Rev. B \textbf{31}, 3372 (1985). \href{https://doi.org/10.1103/PhysRevB.31.3372}{doi:10.1103/PhysRevB.31.3372}
+\bibitem{fukui} T. Fukui, Y. Hatsugai, H. Suzuki, J. Phys. Soc. Jpn. \textbf{74}, 1674 (2005). \href{https://doi.org/10.1143/JPSJ.74.1674}{doi:10.1143/JPSJ.74.1674}
+\bibitem{si} BIPM, \textit{The International System of Units}, 9th edition (2019). \href{https://www.bipm.org/en/publications/si-brochure}{bipm.org}
+\bibitem{fletcher} R. J. Fletcher, A. Shaffer, C. C. Wilson, P. B. Patel, Z. Yan, V. Crépel, B. Mukherjee, M. W. Zwierlein, Science \textbf{372}, 1318 (2021). \href{https://doi.org/10.1126/science.aba7202}{doi:10.1126/science.aba7202}
+\bibitem{novoselov} K. S. Novoselov, Z. Jiang, Y. Zhang, S. V. Morozov, H. L. Stormer, U. Zeitler, J. C. Maan, G. S. Boebinger, P. Kim, A. K. Geim, Science \textbf{315}, 1379 (2007). \href{https://doi.org/10.1126/science.1137201}{doi:10.1126/science.1137201}
+\bibitem{tong} D. Tong, \textit{Lectures on the Quantum Hall Effect} (2016). \href{https://arxiv.org/abs/1606.06687}{arXiv:1606.06687}
+\bibitem{girvin} S. M. Girvin, \textit{The Quantum Hall Effect: Novel Excitations and Broken Symmetries} (1999). \href{https://arxiv.org/abs/cond-mat/9907002}{arXiv:cond-mat/9907002}
+\end{thebibliography}
+\end{english}
+\end{document}
