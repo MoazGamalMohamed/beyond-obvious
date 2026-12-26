@@ -2,7 +2,7 @@
 N=$1; K=$((N+1)); P=/home/user/voice/v/bin/python; export NODE_PATH=$(npm root -g); cd /home/user/anim; mkdir -p segC$N segT$N
 ( (cd ep$N; $P sound.py tl.json final > /tmp/snd$N.log 2>&1); rm -f ep$N/pre.wav ep$N/p2.wav
 (cd ep1; $P opcut.py $N "0 1 2 3 4 5 6 7 8 9 10 11 $2" /tmp/op${N}a > /dev/null 2>&1; rm -f ../ep$N/gop_op${N}a.json; bash hear.sh ep$N _op${N}a /tmp/op${N}a/raw_*.wav > /tmp/xop${N}a.txt 2>&1); python3 /tmp/strict.py $N _op${N}a > /tmp/st${N}a.txt 2>&1 ) & SP=$! # sound + listening run beside the drawing
-for i in 1 2 3 4; do (node render3.js main$K.js ../ep$N/tl.json segC$N 1 150 18; [ $i -lt 3 ] && node render3.js tease$N.js ../ep$N/tl.json segT$N 1 150 18) > /tmp/dr$N$i.log 2>&1 & R="$R $!"; sleep 1; done; wait $R $SP
+for i in 1 2 3 4; do (node render3.js main$K.js ../ep$N/tl.json segC$N 1 150 18; node render3.js tease$N.js ../ep$N/tl.json segT$N 1 150 18) > /tmp/dr$N$i.log 2>&1 & R="$R $!"; sleep 1; done; wait $R $SP
 ls segC$N/*.lock segT$N/*.lock > /tmp/dr$N.locks 2>/dev/null && { echo LOCKS $N > /tmp/fin2_$N.txt; exit 1; }
 { bash joinf.sh segC$N ep$N/mix.wav ep$N/film$N.mp4 ep$N/tl.json 2>&1 | tail -1
 ffmpeg -v error -y -f concat -safe 0 -i segT$N/list.txt -i ep$N/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest ep$N/case${N}_teaser.mp4
