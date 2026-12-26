@@ -9,6 +9,7 @@
    both     the same for all pairs (J, s) between 0 and 2.
 3. turn     the magnet's arrow is turned from up to down.
 4. hole     a band whose curvature adds up to the integer 1, from which a few electrons are taken. The sum over the sea and the phase round the border of the hole: the border does not know the integer.
+5. profile  the curvature of the lowest band along k_x. Theory near the centre: -s^2 J / (2 (s^2 k^2 + J^2)^(3/2)).
 Units of sheet.py; t = J = s = 1. Conductivities in e^2 / h."""
 import json, sys, time
 import numpy as np
@@ -55,9 +56,10 @@ if __name__ == '__main__':
     for v in np.linspace(0, 2, 21):
         e1, _, c1, _ = bands(lambda a, b: one(a, b, s=v), X[::2, ::2], Y[::2, ::2]); e2, _, c2, _ = bands(lambda a, b: one(a, b, J=v), X[::2, ::2], Y[::2, ::2]); two.append([float(v), hall(e1, c1, level(e1, .2)), hall(e2, c2, level(e2, .2))])
     R['two'] = two; print('strength, only s changes, only J changes:', np.round(two[::5], 4).tolist())
-    v = np.linspace(0, 2, 11); x, y = X[::3, ::3], Y[::3, ::3]; R['both'] = dict(v=v.tolist(), s=[])                                                                       # rows J, columns s
+    v = np.linspace(0, 2, 21); x, y = X[::4, ::4], Y[::4, ::4]; R['both'] = dict(v=v.tolist(), s=[])                                                                       # rows J, columns s
     for J in v: R['both']['s'].append([hall(e, c, level(e, .2)) for e, _, c, _ in (bands(lambda a, b: one(a, b, J=J, s=s), x, y) for s in v)])
     b = np.array(R['both']['s']); print('both strengths: largest amount %.3f at J = %.1f, s = %.1f; without the magnet %.1e, without the turning bridge %.1e' % (abs(b).max(), *v[list(np.unravel_index(abs(b).argmax(), b.shape))], abs(b[0]).max(), abs(b[:, 0]).max()))
     R['turn'] = []
     for th in range(0, 181, 10): e1, _, c1, _ = bands(lambda a, b: one(a, b, arrow(th, 20)), X[::2, ::2], Y[::2, ::2]); R['turn'].append([th, hall(e1, c1, level(e1, .2))])
-    print('angle of the arrow:', np.round(R['turn'][::3], 4).tolist()); R['hole'] = [hole(x) for x in (.02, .05, .1)]; print('electrons taken out, full band, sum over the sea, border of the hole alone:', np.round(R['hole'], 4).tolist()); json.dump(R, open(sys.argv[1], 'w')); print('%.0f s' % (time.time() - t0))
+    print('angle of the arrow:', np.round(R['turn'][::3], 4).tolist()); R['hole'] = [hole(x) for x in (.01, .02, .03, .05, .075, .1, .125, .15)]; print('electrons taken out, full band, sum over the sea, border of the hole alone:', np.round(R['hole'], 4).tolist())
+    q = np.linspace(.02, 3.1, 78); R['profile'] = [[float(a), float(b), float(-.5 / (a * a + 1)**1.5)] for a, b in zip(q, bands(lambda a, b: one(a, b), q, 0 * q)[2][:, 0])]; print('curvature at the centre %.3f (theory %.3f), at k = 1: %.3f (theory %.3f)' % (*R['profile'][0][1:], *(np.interp(1., q, [r[i] for r in R['profile']]) for i in (1, 2)))); json.dump(R, open(sys.argv[1], 'w')); print('%.0f s' % (time.time() - t0))

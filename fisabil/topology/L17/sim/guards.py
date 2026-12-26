@@ -33,6 +33,13 @@ def shore(n, **q):
     x = sum(-np.angle(np.prod((u.conj() * np.roll(u, -1, 0)).sum(-1))) for u in (border(b, n, **q)[2] for b in (0, 1))) / (2 * np.pi); return float((x + .5) % 1 - .5)
 
 
+def egg(spin, turns=72):
+    """radius of the sea of one spin (0 up, 1 down) in every direction, without the turning bridge: the spin is conserved, so the two spins are two separate problems of two amplitudes each"""
+    a = np.arange(turns) * 2 * np.pi / turns; lo, hi = np.zeros(turns), np.full(turns, np.pi); q = np.ix_((spin, spin + 2), (spin, spin + 2)); en = lambda r: np.linalg.eigvalsh(two(r * np.cos(a), r * np.sin(a), arrow(0, 0), **dict(PAR, s=0.))[:, q[0], q[1]])[:, 0]
+    for _ in range(40): mid = (lo + hi) / 2; b = en(mid) < MU; lo, hi = np.where(b, mid, lo), np.where(b, hi, mid)
+    return lo.tolist()
+
+
 def flower(x, y, theta=0., first=True):
     th = np.radians(theta); d, a = (PAR['t1'] - PAR['t2']) / 2, np.sqrt(2) * PAR['s']; b, c = a * np.cos(th), 4 * PAR['t'] * a * np.sin(th) / PAR['J'] * first; return -a * b * d * (x**2 - y**2) / (2 * (a**2 * x**2 + b**2 * y**2 + (d * (x**2 - y**2) - c * y)**2)**1.5)
 
@@ -45,7 +52,7 @@ def net(n, half=2., N=72):
 if __name__ == '__main__':
     t0 = time.time(); R = dict(par=dict(PAR, mu=MU, T=T, tilt=TILT)); z, lean = arrow(0, 0), arrow(TILT, 0); quick = len(sys.argv) > 2
     # 1
-    a, r1, u1 = border(0, z, s=0., t=0.); X, Y = grid(240); E, U = np.linalg.eigh(two(X, Y, z, **dict(PAR, s=0.))); up = (abs(U[..., 0, :])**2 + abs(U[..., 2, :])**2); R['count'] = [float((fermi(E, MU) * w).sum() / 240**2) for w in (up, 1 - up)]; print('electrons per house, spin up and spin down (no turning bridge): %.4f %.4f' % tuple(R['count']))
+    R['egg'] = [egg(0), egg(1)]; print('radius of the sea of spin up along x and along y: %.3f %.3f' % (R['egg'][0][0], R['egg'][0][18])); X, Y = grid(240); E, U = np.linalg.eigh(two(X, Y, z, **dict(PAR, s=0.))); up = (abs(U[..., 0, :])**2 + abs(U[..., 2, :])**2); R['count'] = [float((fermi(E, MU) * w).sum() / 240**2) for w in (up, 1 - up)]; print('electrons per house, spin up and spin down (no turning bridge): %.4f %.4f' % tuple(R['count']))
     # 2
     q = np.linspace(.02, 1.4, 70); H = lambda n: (lambda a, b: two(a, b, n, **PAR)); R['petal'] = []
     for th in (0, TILT):
@@ -68,6 +75,6 @@ if __name__ == '__main__':
         else: R['path'][kind] = [E[:, 0].tolist(), E[:, 1].tolist()]
     # 6
     if not quick:
-        th, ph = np.arange(0, 181, 15), np.arange(0, 360, 15); R['map'] = {k: [[round(sigma(arrow(a, b), N=60, kind=k)[0], 5) for b in ph] for a in th] for k in ('alter', 'antiferro', 'ferro')}; M = np.array(R['map']['alter']); n = np.array([[arrow(a, b) for b in ph] for a in th]); g = n[..., 2] * (n[..., 0]**2 - n[..., 1]**2); c = float((M * g).sum() / (g * g).sum()); R['fit'] = c
+        th, ph = np.arange(0, 181, 15), np.arange(0, 360, 15); R['map'] = {k: [[round(sigma(arrow(a, b), N=60, kind=k)[0], 5) for b in ph] for a in th] for k in ('alter', 'antiferro', 'ferro')}; R['fine'] = [[round(sigma(arrow(a, b), N=60)[0], 5) for b in np.arange(0, 360, 7.5)] for a in np.arange(0, 181, 7.5)]; M = np.array(R['map']['alter']); n = np.array([[arrow(a, b) for b in ph] for a in th]); g = n[..., 2] * (n[..., 0]**2 - n[..., 1]**2); c = float((M * g).sum() / (g * g).sum()); R['fit'] = c
         print('map: altermagnet largest %.4f, best factor %.4f, rest %.4f; antiferromagnet largest %.1e; ferromagnet along z %.4f' % (abs(M).max(), c, abs(M - c * g).max(), abs(np.array(R['map']['antiferro'])).max(), R['map']['ferro'][0][0]))
     json.dump(R, open(sys.argv[1], 'w')); print('%.0f s' % (time.time() - t0))
