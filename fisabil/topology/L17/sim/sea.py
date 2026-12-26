@@ -7,6 +7,7 @@
             Theory near the bottom of the band: (1/2) (J / sqrt(J^2 + s^2 k_F^2) - 1), k_F the radius of the sea.
 2. two      the Hall conductivity at a fixed number of electrons against the strength s of the bridge that turns the spin, and against the strength J of the magnet. Theory: zero when either is zero.
 3. turn     the magnet's arrow is turned from up to down.
+4. hole     a band whose curvature adds up to the integer 1, from which a few electrons are taken. The sum over the sea and the phase round the border of the hole: the border does not know the integer.
 Units of sheet.py; t = J = s = 1. Conductivities in e^2 / h."""
 import json, sys, time
 import numpy as np
@@ -35,6 +36,14 @@ def shore(n, M=UP, N=400, turns=720, **q):
     u = np.linalg.eigh(one(lo * np.cos(a), lo * np.sin(a), M, **q))[1][..., 0]; return float(-np.angle(np.prod((u.conj() * np.roll(u, -1, 0)).sum(-1))) / (2 * np.pi)), float(lo.mean())
 
 
+def hole(out, N=400, turns=720, J=-1., B=-1.):
+    """a magnet whose strength changes over the momentum cake, J(k) = J - B (2 - cos k_x - cos k_y): the lower band has the integer number of Lecture 13. The hole is a round pool about the centre."""
+    H = lambda a, b: one(a, b, t=-.3, J=0.) - (J - B * (2 - np.cos(a) - np.cos(b)))[..., None, None] * np.diag([1., -1]); X, Y = grid(N); E, _, F, _ = bands(H, X, Y); mu = level(E[..., :1], 1 - out)
+    a = np.arange(turns) * 2 * np.pi / turns; lo, hi = np.zeros(turns), np.full(turns, 2.); at = lambda r: H(r * np.cos(a), r * np.sin(a))
+    for _ in range(40): mid = (lo + hi) / 2; b = np.linalg.eigvalsh(at(mid))[..., 0] > mu; lo, hi = np.where(b, mid, lo), np.where(b, hi, mid)
+    u = np.linalg.eigh(at(lo))[1][..., 0]; phase = float(-np.angle(np.prod((u.conj() * np.roll(u, -1, 0)).sum(-1))) / (2 * np.pi)); w = (2 * np.pi / N)**2 / (2 * np.pi); return [out, float(F[..., 0].sum() * w), float((F[..., 0] * (E[..., 0] < mu)).sum() * w), -phase]
+
+
 if __name__ == '__main__':
     t0 = time.time(); R = {}; X, Y = grid(400); E, _, C, _ = bands(lambda a, b: one(a, b), X, Y); n = np.linspace(.01, 1.99, 100); R['curve'] = [[float(x), hall(E, C, level(E, x))] for x in n]
     m = np.sort(E[..., 0].ravel()), np.sort(E[..., 1].ravel()); R['bands'] = [float(z) for z in (m[0][0], m[0][-1], m[1][0], m[1][-1])]; print('bands', np.round(R['bands'], 3)); print('largest value %.3f at %.2f electrons per house' % max((abs(b), a) for a, b in R['curve']))
@@ -47,4 +56,4 @@ if __name__ == '__main__':
     R['two'] = two; print('strength, only s changes, only J changes:', np.round(two[::5], 4).tolist())
     R['turn'] = []
     for th in range(0, 181, 10): e1, _, c1, _ = bands(lambda a, b: one(a, b, arrow(th, 20)), X[::2, ::2], Y[::2, ::2]); R['turn'].append([th, hall(e1, c1, level(e1, .2))])
-    print('angle of the arrow:', np.round(R['turn'][::3], 4).tolist()); json.dump(R, open(sys.argv[1], 'w')); print('%.0f s' % (time.time() - t0))
+    print('angle of the arrow:', np.round(R['turn'][::3], 4).tolist()); R['hole'] = [hole(x) for x in (.02, .05, .1)]; print('electrons taken out, full band, sum over the sea, border of the hole alone:', np.round(R['hole'], 4).tolist()); json.dump(R, open(sys.argv[1], 'w')); print('%.0f s' % (time.time() - t0))

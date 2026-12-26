@@ -6,7 +6,8 @@
              c = 4 t a sin(theta) / J, a small correction from the spin-keeping bridge t between the two atoms (zero for the upright arrow).
 3. level     Hall conductivity against the Fermi level.
 4. turn      the arrow leans by 55 degrees and is led once round the axis; by the sum of the curvature and by the phases on the borders of the two seas (no state inside a sea is used).
-5. map       all directions of the arrow, three magnets. The guards allow for the altermagnet only n_z (n_x^2 - n_y^2) and higher harmonics of the same symmetry; no symmetry is used in the program.
+5. film      the curvature of all occupied states while the arrow leans over and is led round once, with the borders of the two seas and the Hall conductivity of every picture.
+6. map       all directions of the arrow, three magnets. The guards allow for the altermagnet only n_z (n_x^2 - n_y^2) and higher harmonics of the same symmetry; no symmetry is used in the program.
 Units of sheet.py. Conductivities in e^2 / h at the temperature T = 0.02 t1 (Fermi's function), so that the sum over a finite grid is smooth."""
 import json, sys, time
 import numpy as np
@@ -54,7 +55,18 @@ if __name__ == '__main__':
     # 4
     R['turn'] = [[p, sigma(arrow(TILT, p))[0], shore(arrow(TILT, p))] for p in range(0, 361, 15)]; print('led round: angle, sum, borders', np.round(R['turn'][:7], 4).tolist())
     for N in (80, 120, 200): print('grid %d: %.5f' % (N, sigma(lean, N=N)[0]))
-    # 5
+    # 5: 13 steps of leaning over, then 48 steps round
+    R['film'] = []
+    for th, ph in [(a, 0) for a in np.linspace(0, TILT, 13)] + [(TILT, p) for p in np.arange(7.5, 361, 7.5)]:
+        n = arrow(th, ph); a, b = net(n, 1.8, 24 if quick else 60); R['film'].append(dict(theta=float(th), phi=float(ph), s=sigma(n, N=60)[0], F=np.round(a, 3).tolist(), shore=np.round(b, 3).tolist()))
+    print('film: %d pictures, curvature from %.2f to %.2f' % (len(R['film']), min(np.min(v['F']) for v in R['film']), max(np.max(v['F']) for v in R['film'])))
+    # the lowest two energies on the path centre - (pi,0) - (pi,pi) - (0,pi) - centre, without the turning bridge, spin up and spin down apart
+    c = np.array([(0, 0), (1, 0), (1, 1), (0, 1), (0, 0)]) * np.pi; u = np.linspace(0, 4, 161); w = np.minimum(u.astype(int), 3); x, y = (c[w] + (u - w)[:, None] * (c[w + 1] - c[w])).T; R['path'] = dict(u=u.tolist())
+    for kind in ('antiferro', 'alter'):
+        E, U = np.linalg.eigh(two(x, y, z, kind, **dict(PAR, s=0.))); up = abs(U[..., 0, :])**2 + abs(U[..., 2, :])**2 > .5
+        if kind == 'alter': R['path'][kind] = [[float(E[i][m][0]) for i, m in enumerate(v)] for v in (up, ~up)]
+        else: R['path'][kind] = [E[:, 0].tolist(), E[:, 1].tolist()]
+    # 6
     if not quick:
         th, ph = np.arange(0, 181, 15), np.arange(0, 360, 15); R['map'] = {k: [[round(sigma(arrow(a, b), N=60, kind=k)[0], 5) for b in ph] for a in th] for k in ('alter', 'antiferro', 'ferro')}; M = np.array(R['map']['alter']); n = np.array([[arrow(a, b) for b in ph] for a in th]); g = n[..., 2] * (n[..., 0]**2 - n[..., 1]**2); c = float((M * g).sum() / (g * g).sum()); R['fit'] = c
         print('map: altermagnet largest %.4f, best factor %.4f, rest %.4f; antiferromagnet largest %.1e; ferromagnet along z %.4f' % (abs(M).max(), c, abs(M - c * g).max(), abs(np.array(R['map']['antiferro'])).max(), R['map']['ferro'][0][0]))

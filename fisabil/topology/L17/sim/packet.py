@@ -3,7 +3,7 @@
 A uniform push F moves every momentum, hbar dk/dtau = F (Lecture 13), so the state of momentum k obeys i d(u)/dtau = H(k + F tau) u: two numbers per momentum, stepped exactly over short intervals (middle of the step).
 The place of the packet is the mean place of |psi|^2 on the atoms.
 
-1. race    the packet starts at rest, is pushed, is let go, is pushed again. Place against time, with the magnet's arrow up, down, and without the bridge that turns the spin; pictures of |psi|^2.
+1. race    the packet starts at rest, is pushed, is let go, is pushed again. Place against time, with the magnet's arrow up, down, and without the bridge that turns the spin; pictures of |psi|^2 (mean over 2 x 2 houses, 0 ... 255).
            Theory: hbar v = slope of E + F x curvature (to the left of the push for F > 0), averaged over the momenta in the packet.
 2. fan     after the push, neighbouring momenta k_y have different phases. The slope of that phase is the shift. Theory: the flux of curvature between two neighbouring paths, divided by their distance.
 3. push    the side step after the same distance in momentum for four strengths of the push: it does not depend on the strength (as long as the push is weak).
@@ -12,7 +12,7 @@ import json, sys, time
 import numpy as np
 from sheet import one, grid, bands, arrow
 
-NX, NY, W, DT = 768, 160, 14., .25; PAR = dict(t=1.2, J=.15)
+NX, NY, W, DT = 768, 320, 14., .25; PAR = dict(t=1.2, J=.15)
 
 
 def states(X, Y, M, s):
@@ -43,10 +43,15 @@ def run(M, s, F, on, T, shots=90):
     return np.array(log), pics, (x, y, p, weight, k)
 
 
+def small(pics, x0=-48, x1=152, y0=-48, y1=48):
+    """the part of the pictures that the packet visits, mean over 2 x 2 houses, whole numbers up to 255 (the brightest point of the film)"""
+    i, j = np.arange(x0, x1) % NX, np.arange(y0, y1) % NY; a = np.array([r[np.ix_(i, j)].reshape((x1 - x0) // 2, 2, (y1 - y0) // 2, 2).mean((1, 3)) for r in pics]); return dict(box=[x0, x1, y0, y1], pic=np.round(255 * a / a.max()).astype(int).tolist())
+
+
 if __name__ == '__main__':
     t0 = time.time(); F, on, T = .006, [(0, 115), (175, 285)], 300.; R = dict(par=dict(PAR, s=1., W=W, F=F, on=on, T=T)); up, down = arrow(0, 0), arrow(180, 0)
     for name, M, s in (('up', up, 1.), ('down', down, 1.), ('no turn', up, 0.)):
-        a, pics, end = run(M, s, F, on, T); R[name] = np.round(a, 4).tolist(); print('%-8s at the end: k %.3f, x %.1f (theory %.1f), y %.3f (theory %.3f); largest difference in y %.3f' % (name, a[-1, 1], a[-1, 2], a[-1, 4], a[-1, 3], a[-1, 5], abs(a[:, 3] - a[:, 5]).max()))
+        a, pics, end = run(M, s, F, on, T); R[name] = np.round(a, 4).tolist(); R['film ' + name] = small(pics) if s else None; print('%-8s at the end: k %.3f, x %.1f (theory %.1f), y %.3f (theory %.3f); largest difference in y %.3f' % (name, a[-1, 1], a[-1, 2], a[-1, 4], a[-1, 3], a[-1, 5], abs(a[:, 3] - a[:, 5]).max()))
         if name == 'up': free = (a[:, 0] > 118) & (a[:, 0] < 172); R['free'] = [float(np.ptp(a[free, 3])), float(np.ptp(a[free, 2]))]; print('while nobody pushes: y moves by %.4f, x by %.1f houses' % tuple(R['free']))
     # two neighbouring roads: the state is carried from k_x = 0 to k_x = K, along k_y = 0 and along k_y = q; the phase of the closed strip between them (product of overlaps, Lecture 6)
     K = R['up'][-1][1]; low = lambda a, b: np.linalg.eigh(one(a, b, up, **PAR))[1][..., 0]; R['fan'] = []
