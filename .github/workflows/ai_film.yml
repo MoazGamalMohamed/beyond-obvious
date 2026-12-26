@@ -1,0 +1,62 @@
+# Draws the film of one lecture of the AI course in pieces of 10 seconds on several free computers. Started by a change of fisabil/ai/film_job.json on the course branch.
+name: ai_film
+on:
+  push:
+    branches: ["claude/project-thread-872l52"]
+    paths: ["fisabil/ai/film_job.json"]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+      lecture: ${{ steps.p.outputs.lecture }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fisabil/ai/film_job.json
+          sparse-checkout-cone-mode: false
+      - id: p
+        run: |
+          echo "jobs=$(jq -c '[.jobs | to_entries[] | {n: .key, take: .value} | select(.take != "")]' fisabil/ai/film_job.json)" >> "$GITHUB_OUTPUT"
+          echo "lecture=$(jq -r .lecture fisabil/ai/film_job.json)" >> "$GITHUB_OUTPUT"
+  draw:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            fisabil/ai/engine/render.js
+            fisabil/ai/film_build.tar.xz
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Browser and encoder
+        run: |
+          mkdir -p "$RUNNER_TEMP/n" "$RUNNER_TEMP/build" "$RUNNER_TEMP/out" && cd "$RUNNER_TEMP/n" && npm init -y >/dev/null && npm install --silent playwright@1.63.0
+          (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null 2>&1 || sudo apt-get install -y ffmpeg
+          npx playwright install --with-deps chromium-headless-shell >/dev/null
+          tar -xJf "$GITHUB_WORKSPACE/fisabil/ai/film_build.tar.xz" -C "$RUNNER_TEMP/build"
+      - name: Draw
+        env:
+          TAKE: ${{ matrix.job.take }}
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/n/node_modules" BUILD="$RUNNER_TEMP/build"
+          for i in 1 2 3 4; do node fisabil/ai/engine/render.js "$RUNNER_TEMP/out" > "$RUNNER_TEMP/w$i.log" 2>&1 & done; wait
+          cat "$RUNNER_TEMP"/w*.log | grep -v "frames" || true; rm -rf "$RUNNER_TEMP/out/lock"
+          want=$(echo "$TAKE" | tr ',' '\n' | wc -l); have=$(ls "$RUNNER_TEMP/out" | grep -c '^p[0-9]*\.mp4$'); echo "$have of $want pieces"; [ "$have" = "$want" ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ needs.plan.outputs.lecture }}-${{ matrix.job.n }}
+          path: ${{ runner.temp }}/out/*.mp4
+          retention-days: 5
+          compression-level: 0

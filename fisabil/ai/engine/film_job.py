@@ -2,7 +2,7 @@
 
 CLOCK_DIR holds tl.json, sim.json and cards.json of the lecture. The program makes two builds of the board pages: the full one (BUILD, default
 work/eng/film) and one without the pictures and paper cuttings (only their sizes), which goes to the repository as film_build.tar.xz. It then
-looks through the film for the pieces of 10 s that show a picture: these are drawn at home, all others by the workflow topology_film, which
+looks through the film for the pieces of 10 s that show a picture: these are drawn at home, all others by the workflow ai_film, which
 starts when film_job.json is pushed. Prints the list for home: TAKE=... node engine/render.js PIECES_DIR
 """
 import base64, io, json, os, subprocess, sys, tarfile
