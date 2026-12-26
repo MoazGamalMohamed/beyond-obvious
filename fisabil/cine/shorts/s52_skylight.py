@@ -85,7 +85,7 @@ def shot(c, i, u, d, t):
         cam(c, 1.1, 640, 1100 + 300 * k, t=t, shake=1.0 - seg(u, 0.0, 0.4 * d)); roof(c, t, broken=min(1.0, k * 4))
         ball(c, 880, RF - 40)
         yy = RF + 0.5 * 2400 * (k * 0.9) ** 2
-        man(c, 640, t, y=yy, facing=1, fear=1.0, hands=(point(hip(640, yy), PS, 1, 0, -60, -300), point(hip(640, yy), PS, 1, 0, 80, -300)))
+        man(c, 640, t, y=yy, facing=1, fear=1.0, hands=(point(hip(640, yy), PS, 1, 0, -120, -190), point(hip(640, yy), PS, 1, 0, 130, -190)))
         shards(c, 650, RF + 10, k)
     elif i == 3:                                 # all your weight comes down on the small area of your foot
         k = seg(u, 0.1 * d, 0.5 * d)
@@ -96,7 +96,7 @@ def shot(c, i, u, d, t):
         stroke(c, line((440, 1270), (450, 720)), WHITE, 60, 1.0, glow=0.2)
         for j in range(5):
             xx = lerp(200, 880, j / 4)
-            arrow(c, xx, 660, lerp(xx, 580, k), lerp(740, 1150, k), RED, 9, seg(u, 0.0, 0.2 * d), head=24)
+            arrow(c, xx, 660, lerp(xx, 470 + 55 * j, k), lerp(740, 1205 + 14 * j, k), RED, 9, seg(u, 0.0, 0.2 * d), head=24)
         fp = skia.Path(); fp.addRect(skia.Rect.MakeLTRB(440, 1362, 720, 1380)); fill(c, fp, RED, 0.6 * k); stroke(c, fp, RED, 5, k, glow=1.2)
     elif i == 4:                                 # and that pressure is far more than the sheet can take
         k = smooth(seg(u, 0.1 * d, 0.7 * d))
@@ -105,6 +105,7 @@ def shot(c, i, u, d, t):
         stroke(c, line((260, lim), (820, lim)), GREEN, 6, 1.0, glow=1.0, dash=(24, 16))
         b = skia.Path(); b.addRect(skia.Rect.MakeLTRB(440, 1300 - 680 * k, 640, 1300)); fill(c, b, RED, 0.45); stroke(c, b, RED, 6, 1.0, glow=1.0)
         stroke(c, line((300, 1300), (780, 1300)), WHITE, 6, 1.0, glow=0.3)
+        text(c, "ضغط رجلك", 540, 1420, 68, RED, 1.0, maxw=500); text(c, "حد اللوح", 930, lim, 60, GREEN, 1.0, maxw=220)
         cracks(c, 540, 1300, seg(u, 0.5 * d, 0.9 * d), r=260, color=CYAN)
     elif i == 5:                                 # and the sun ages the plastic and makes it weaker
         k = smooth(seg(u, 0.05 * d, 0.85 * d))
@@ -136,7 +137,7 @@ def shot(c, i, u, d, t):
         for m in range(n):
             y = 1640 - 110 * m; fx = 680 + (12 if m % 2 else -12)
             fp = skia.Path(); fp.addOval(skia.Rect.MakeLTRB(fx - 14, y - 30, fx + 14, y + 30)); fill(c, fp, GREEN, 0.9)
-        check(c, 920, 1500, 45, seg(u, 0.75 * d, 0.92 * d))
+        check(c, 810, 1500, 45, seg(u, 0.75 * d, 0.92 * d))
     elif i == 8:                                 # three: if you must cross, spread your weight on a wide board
         k = smooth(seg(u, 0.1 * d, 0.8 * d))
         cam(c, 1.25, 650, 960, t=t); roof(c, t)

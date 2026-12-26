@@ -141,16 +141,17 @@ def shot(c, i, u, d, t):
         belt = point(hp, PS, 1, 0, 10, -10)
         drop = 300 * ein(min(1.0, k * 1.6)); sw = math.sin((u - 0.5 * d) * 4) * 30 * seg(u, 0.5 * d, 0.6 * d) * (1 - seg(u, 0.6 * d, d))
         hx, hy = BX1 + 50 + sw, TOP - 10 + drop
-        p = skia.Path(); p.moveTo(*belt); p.quadTo(BX1 + 20, TOP + 60, hx + 100, hy)
+        p = skia.Path(); p.moveTo(*belt); an = -90 * min(1.0, drop / 60); hb = (hx + 105 * math.cos(math.radians(an)), hy + 105 * math.sin(math.radians(an)))   # tied at the handle, head hangs down
+        p.quadTo(BX1 + 30, belt[1] + 30, *hb)
         stroke(c, p, CYAN, 5, 1.0, glow=1.0)
-        hammer(c, hx, hy, ang=90 if drop > 30 else 0)
+        hammer(c, hx, hy, ang=an)
         check(c, BX1 + 240, TOP - 220, 45, seg(u, 0.7 * d, 0.9 * d))
     elif i == 9:                                 # and never throw anything from a window onto the street
         k = seg(u, 0.1 * d, 0.5 * d)
         cam(c, 1.0, CX, 1100, t=t); dark(c)
         w_ = skia.Path(); w_.addRect(skia.Rect.MakeLTRB(200, 700, 620, 1200)); fill(c, w_, (18, 19, 26)); stroke(c, w_, WHITE, 8)
         stroke(c, line((410, 700), (410, 1200)), WHITE, 5, 1.0, glow=0.3)
-        forearm(c, (430, 1000), (700, 980 - 60 * k), 1.0)
+        c.save(); c.clipRect(skia.Rect.MakeLTRB(416, 0, W, H)); forearm(c, (300, 1040), (700, 980 - 60 * k), 1.0); c.restore()
         bx = 760 + 200 * k; by = 940 + 600 * k * k
         bag = skia.Path(); bag.addRoundRect(skia.Rect.MakeLTRB(bx - 50, by - 50, bx + 50, by + 50), 16, 16); fill(c, bag, (40, 42, 54)); stroke(c, bag, DIM, 5)
         stroke(c, line((-100, 1720), (W + 100, 1720)), DIM, 5, 1.0, glow=0.3)
@@ -161,13 +162,13 @@ def shot(c, i, u, d, t):
 
     if i in (2, 7):                              # keep the caption band clean over the busy site
         for j in range(12):
-            c.drawRect(skia.Rect.MakeLTRB(0, 0, W, 300 + 22 * j), skia.Paint(Color=col(BG, 0.16)))
+            c.drawRect(skia.Rect.MakeLTRB(0, 0, W, 300 + 22 * j), skia.Paint(Color=col(BG, 0.32)))
     if i == 2:
         hd = FL - (LEG + 205) * MS - 90; tf = math.sqrt(2 * (hd - TOP) / G_PX); tt = tf * seg(u, 0.0, 0.85 * d)
         ring(c, 860, 720, 110, tt / 3.0, ar_num(min(3, int(tt) + 1)), RED, px=80)
     if i == 0: C("ماشي جنب عمارة بتتبني", -1.0, px=96)
     elif i == 1: C("شاكوش وقع من الدور العاشر", 0.0, color=RED, px=88)
-    elif i == 2: C("وصل لراسك في أقل من ٣ تواني", 0.0, color=RED, px=84)
+    elif i == 2: C("وصل لراسك في أقل من ٣ ثواني", 0.0, color=RED, px=84)
     elif i == 3: C("كل ثانية… ١٠ متر في الثانية زيادة", 0.0, color=YEL, px=76)
     elif i == 4: C("بسرعة عربية في الطريق", 0.0, color=YEL, px=96)
     elif i == 5: C("ممكن تكسر الجمجمة", 0.0, color=RED, px=104)

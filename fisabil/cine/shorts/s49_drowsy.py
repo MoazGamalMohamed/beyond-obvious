@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Physics of Danger daily short J49: falling asleep at the wheel. A microsleep of a few seconds goes unnoticed; at
-100 km/h the car covers about 28 m every second, so 4 s asleep = over 100 m with nobody driving.
+100 km/h the car covers 100 m in 3.6 s, so 4 s asleep = over 100 m with nobody driving.
 Rules: yawning and heavy eyes = pull over somewhere safe, nap about 20 minutes, an open window or loud music does not
 keep you awake, share long drives.
     python fisabil/cine/shorts/s49_drowsy.py sheet - OUT.png [a b] | render - OUT.mp4 | render VO_DIR OUT.mp4
@@ -43,10 +43,17 @@ def cockpit(c, t, a=1.0):
 
 
 def wheel(c, x, y, r, a=1.0, ang=0.0):
-    stroke(c, circle(x, y, r), WHITE, 18, a, glow=0.6)
+    edge = lambda p, w: c.drawPath(p, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=w, Color=col(BG, a)))
+    edge(circle(x, y, r), 44)                               # dark edge: the wheel stays visible over the light body
+    for k in range(3):
+        an = math.radians(ang + 90 + k * 120); edge(line((x, y), (x + r * math.cos(an), y + r * math.sin(an))), 32)
+    stroke(c, circle(x, y, r), CYAN, 18, a, glow=0.6)
     for k in range(3):
         an = math.radians(ang + 90 + k * 120)
-        stroke(c, line((x, y), (x + r * math.cos(an), y + r * math.sin(an))), WHITE, 10, a, glow=0.3)
+        stroke(c, line((x, y), (x + r * math.cos(an), y + r * math.sin(an))), CYAN, 10, a, glow=0.3)
+    for sx in (-1, 1):                                      # hands on the wheel
+        hx, hy = x + sx * r * 0.9, y - r * 0.42
+        c.drawCircle(hx, hy, 50, skia.Paint(AntiAlias=True, Color=col(BG, a))); c.drawCircle(hx, hy, 42, skia.Paint(AntiAlias=True, Color=col(SKIN, a)))
 
 
 def heads(c, x, s, t, swap=0.0, sleep=0.0, n=1):
@@ -98,17 +105,22 @@ def shot(c, i, u, d, t):
         k = smooth(seg(u, 0.0, 0.95 * d))
         x = lerp(160, 1500, k)
         cam(c, 0.62, lerp(520, 1240, k), 1320, t=t); wroad(c, t)
-        stroke(c, line((-600, RD + 170), (2400, RD + 170)), DIM, 4, 0.6, glow=0, dash=(40, 30))
         c.save(); c.translate(0, 26 * smooth(seg(u, 0.5 * d, d))); car_side(c, x, RD, 0.75, t); heads(c, x, 0.75, t, sleep=1.0)
         beams(c, x + 240, RD - 90); c.restore()
         span(c, 160, x, RD + 240, ar_num(100) + " متر", RED, a=seg(u, 0.2 * d, 0.4 * d), px=120)
-    elif i == 3:                                 # at 100 km/h the car covers 28 metres every second
-        k = seg(u, 0.0, d)
-        cam(c, 0.62, 900, 1320, t=t); wroad(c, t)
-        x = lerp(200, 200 + 28 * 18 * 2.2, k)
+    elif i == 3:                                 # at 100 km/h the car covers 100 metres in under four seconds (3.6 s)
+        k = seg(u, 0.05 * d, 0.95 * d)
+        cam(c, 0.45, 1050, 1320, t=t); wroad(c, t)
+        x0 = -100; M = 18.0                      # units per metre
+        x = lerp(x0, x0 + 100 * M, k)
+        ring(c, 1050, 560, 300, (u % 1.0), ar_num(100) + " كيلو", CYAN, px=130)
         car_side(c, x, RD, 0.75, t); heads(c, x, 0.75, t)
-        span(c, 200, 200 + 28 * 18, RD + 240, ar_num(28) + " متر", YEL, a=seg(u, 0.35 * d, 0.5 * d), px=120)
-        ring(c, 1400, 760, 230, (u % 1.0), ar_num(100) + " كيلو", CYAN, px=96)
+        for m in (25, 50, 75, 100):              # distance posts light up as the car passes
+            xm = x0 + m * M; on = smooth(seg(x, xm - 60, xm))
+            stroke(c, line((xm, RD + 60), (xm, RD + 250)), YEL, 9, 0.25 + 0.75 * on, glow=0.8 * on)
+            text(c, ar_num(m), xm, RD + 350, 120, YEL, 0.25 + 0.75 * on)
+        span(c, x0, max(x, x0 + 1), RD + 440, "", YEL)
+        text(c, ar_num(100) + " متر", x0 + 50 * M, RD + 580, 150, YEL, seg(u, 0.8 * d, 0.92 * d))
     elif i == 4:                                 # four seconds asleep = over 100 m with no driver
         cam(c, 0.45, 1050, 1320, t=t); wroad(c, t)
         x0 = -100; L = 28 * 18
@@ -116,7 +128,7 @@ def shot(c, i, u, d, t):
         car_side(c, x, RD, 0.75, t); heads(c, x, 0.75, t, sleep=1.0)
         for j in range(4):
             span(c, x0 + j * L, x0 + (j + 1) * L, RD + 240, ar_num(j + 1), YEL, a=seg(u, (0.05 + 0.2 * j) * d, (0.15 + 0.2 * j) * d), px=130)
-        span(c, x0, x0 + 4 * L, RD + 420, "+" + ar_num(100) + " متر", RED, a=seg(u, 0.85 * d, d), px=150)
+        span(c, x0, x0 + 4 * L, RD + 420, "+" + ar_num(100) + " متر", RED, a=seg(u, 0.7 * d, 0.8 * d), px=150)
     elif i == 5:                                 # a tired brain shuts down for seconds without you feeling it
         cam(c, 1.0, CX, 1100, t=t); dark(c)
         off = 1.0 if (u % 1.6) > 1.1 else 0.0
@@ -159,10 +171,10 @@ def shot(c, i, u, d, t):
     c.restore()
 
     if i == 0: C("سايق بالليل… وعينك بتقفل", -1.0, px=88)
-    elif i == 1: C("غمضت أربع تواني بس", 0.0, px=100)
+    elif i == 1: C("غمضت أربع ثواني بس", 0.0, px=100)
     elif i == 2: C("والعربية مشيت لوحدها", 0.0, color=RED, px=96)
-    elif i == 3: C("٢٨ متر كل ثانية", 0.0, color=YEL, px=104)
-    elif i == 4: C("أربع تواني… من غير سواق", 0.0, color=RED, px=92)
+    elif i == 3: C("١٠٠ متر في أقل من ٤ ثواني", 0.0, color=YEL, px=88)
+    elif i == 4: C("أربع ثواني… من غير سواق", 0.0, color=RED, px=92)
     elif i == 5: C("المخ التعبان بيقفل ثواني", 0.0, color=YEL, px=92)
     elif i == 6: step(c, u, 1); C("اركن في مكان أمان", 0.3, color=GREEN, px=100)
     elif i == 7: step(c, u, 2); C("نام عشرين دقيقة", 0.3, color=GREEN, px=104)

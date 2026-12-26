@@ -118,7 +118,9 @@ def shot(c, i, u, d, t):
                     q = _R[j]; c.drawCircle(120 + 920 * q[0], y - 100 + 200 * q[1], 5, skia.Paint(AntiAlias=True, Color=col(SANDC, 0.8)))
             ts = 500.0 / acc; tt = min(k, ts); xx = 160 + 500 * tt - 0.5 * acc * tt * tt
             car_top(c, xx, y, 0, s=0.6)
-            if k >= ts: bracket(c, 160, xx, y + 190, 1.0, GREEN if row == 0 else RED, None if row == 0 else "الضعف", px=60)
+            if k >= ts:
+                bracket(c, 160, xx, y + 190, 1.0, GREEN if row == 0 else RED, None, px=60)
+                if row == 1: text(c, "الضعف", (160 + xx) / 2, y + 290, 72, RED, 1.0)
     elif i == 6:                                 # one: slow down before you reach the sand, not while you're on it
         k = clamp(u / d); x = 200 + 900 * k - 380 * k * k
         cam(c, 0.95, x + 380, RDY - 60, t=t); desert(c, t); sand(c, 900, 3000, n=240)

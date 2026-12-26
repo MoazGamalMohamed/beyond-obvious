@@ -142,12 +142,12 @@ def shot(c, i, u, d, t):
             x = cx_ + math.cos(ang) * lerp(r0, r1, ph) * 1.4; y = cy_ + math.sin(ang) * lerp(r0, r1, ph) * 2.2
             c.drawCircle(x, y, 9, skia.Paint(AntiAlias=True, Color=col(RED, 0.9 * (0.4 + 0.6 * k))))
         arrow(c, hd[0] + 150, hd[1] - 40, hd[0] + 150, hd[1] + 120, CYAN, 6, k, head=18)
-    elif i == 6:                                 # dizzy, cold sweat, fast pulse
+    elif i == 6:                                 # dizzy, cold wet skin, fast pulse
         k = smooth(seg(u, 0.0, 0.5 * d))
         cam(c, 1.3, 460, 1180, t=t)
         field(c, t, post=False)
         x = 380; ln = 9 * math.sin(t * 2.2) * (0.5 + k)
-        man(c, x, t, lean=ln, red=0.15, eyes=0.5, gaze=0.0, hands=(point(hip(x), PS, 1, ln, 34, -212), None))
+        man(c, x, t, lean=ln, red=0.0, eyes=0.5, gaze=0.0, hands=(point(hip(x), PS, 1, ln, 34, -212), None))
         for j in range(4):
             ph = (u * 0.7 + j * 0.25) % 1.0; hd = point(hip(x), PS, 1, ln, 0, -170)
             drop(c, hd[0] + (-50 + 33 * j), hd[1] + 40 + 160 * ph, 14, 1 - ph)
@@ -200,7 +200,7 @@ def shot(c, i, u, d, t):
     elif i == 3: C("العرق بيطلع مية وأملاح", 0.0, color=CYAN, px=92)
     elif i == 4: C("الأملاح تقل… العضلة تتشد", 0.0, color=RED, px=88)
     elif i == 5: C("الدم يروح للجلد… والمخ ياخد أقل", 0.0, color=YEL, px=76)
-    elif i == 6: C("دوخة… عرق ساقع… نبض سريع", 0.0, color=RED, px=82)
+    elif i == 6: C("دوخة… جسم ساقع ومبلول… نبض سريع", 0.0, color=RED, px=70)
     elif i == 7: step(c, u, 1); C("وقف واقعد في الضل", 0.3, color=GREEN, px=100)
     elif i == 8: step(c, u, 2); C("مية فيها ملح… بالراحة", 0.3, color=GREEN, px=96)
     elif i == 9: step(c, u, 3); C("رجعت أو اتلخبطت؟ الإسعاف", 0.3, color=YEL, px=84)

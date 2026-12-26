@@ -116,13 +116,14 @@ def shot(c, i, u, d, t):
     elif i == 3:                                 # a wet string, or one with wire in it, conducts
         k = seg(u, 0.1 * d, 0.4 * d)
         cam(c, 1.0, CX, 1100, t=t); dark(c)
-        for y, wet, lab in ((900, 0.0, None), (1200, 1.0, None), (1500, 2.0, None)):
+        for y, wet, lab in ((1000, 1.0, "خيط مبلول"), (1400, 2.0, "خيط فيه سلك")):
             p = skia.Path(); p.moveTo(120, y); p.cubicTo(400, y - 40, 680, y + 40, 960, y)
             stroke(c, p, (220, 220, 230), 8, 1.0, glow=0.4)
             if wet == 1.0:
                 for j in range(8): c.drawCircle(160 + 110 * j, y + 22 + 6 * math.sin(t * 3 + j), 9, skia.Paint(AntiAlias=True, Color=col(CYAN, 0.9)))
             if wet == 2.0: stroke(c, p, (170, 180, 200), 3, 1.0, glow=1.0, dash=(30, 14))
             if wet > 0: flow(c, p, t, k=k, n=9, rev=False)
+            text(c, lab, CX, y - 110, 72, CYAN if wet == 1.0 else WHITE, 1.0, maxw=600)
     elif i == 4:                                 # high-voltage current is strong: a spark can jump the gap
         k = seg(u, 0.2 * d, 0.35 * d)
         cam(c, 1.8, 700, wire_y(700) + 140, t=t); field(c, t)
@@ -150,7 +151,7 @@ def shot(c, i, u, d, t):
         child(c, x, t, facing=1, gaze=0.9, hands=(None, h))
         kx, ky = lerp(800, 1000, k), lerp(700, 420, k)
         string(c, h, (kx, ky + 100)); kite(c, kx, ky, t)
-        check(c, 540, 1600, 50, seg(u, 0.7 * d, 0.9 * d))
+        check(c, 860, 1150, 50, seg(u, 0.7 * d, 0.9 * d))
     elif i == 7:                                 # two: if the kite gets caught on the line, let go of the string at once
         k = smooth(seg(u, 0.3 * d, 0.5 * d))
         cam(c, 0.9, 520, 1060, t=t); field(c, t)
@@ -164,7 +165,7 @@ def shot(c, i, u, d, t):
     elif i == 8:                                 # three: don't pull it or climb for it, call the power company
         cam(c, 0.9, 520, 1060, t=t); field(c, t)
         kite(c, 800, wire_y(800) - 30, t, ang=30)
-        x = 240; hp = hip(x, s=KS); ph = point(hp, KS, 1, 0, 26, -250)
+        x = 240; hp = hip(x, s=KS); ph = point(hp, KS, 1, 0, 74, -160)
         child(c, x, t, facing=1, gaze=0.8, hands=(None, ph))
         ph_ = skia.Path(); ph_.addRoundRect(skia.Rect.MakeLTRB(ph[0] - 10, ph[1] - 50, ph[0] + 22, ph[1] + 10), 8, 8)
         fill(c, ph_, (30, 32, 44)); stroke(c, ph_, CYAN, 5, 1.0, glow=1.0)

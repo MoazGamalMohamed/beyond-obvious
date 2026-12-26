@@ -150,16 +150,16 @@ def shot(c, i, u, d, t):
         heart_(c, 540, 1560, 0.9, 1.0, 0.0, colr=lerp_col(RED, GREY, k))
     elif i == 3:                                 # the heart stopped, so blood doesn't reach the brain
         k = smooth(seg(u, 0.1 * d, 0.6 * d))
-        cam(c, 1.0, CX, 1150, t=t); dark(c)
+        cam(c, 1.0, CX, 1040, t=t); dark(c)
         body_map(c, t, beat_a=1.0 - k, flow=1.0 - k)
     elif i == 4:                                 # the brain without blood starts to be harmed within minutes
         k = smooth(seg(u, 0.1 * d, 0.95 * d))
-        cam(c, 1.0, CX, 1150, t=t); dark(c)
+        cam(c, 1.0, CX, 1040, t=t); dark(c)
         body_map(c, t, flow=0.0, brain_k=k)
         ring(c, 880, 1120, 110, k, "دقايق", RED, px=50)
     elif i == 5:                                 # pressing on the chest squeezes the heart and moves the blood by hand
         ph = (t * 2.0) % 1.0; push = max(0.0, math.sin(ph * math.pi)) * seg(u, 0.1 * d, 0.25 * d)
-        cam(c, 1.0, CX, 1150, t=t); dark(c)
+        cam(c, 1.0, CX, 1040, t=t); dark(c)
         body_map(c, t, flow=seg(u, 0.25 * d, 0.5 * d), brain_k=1.0 - 0.7 * seg(u, 0.4 * d, d), sq=push)
         stroke(c, line((CX - 100, 1170), (CX + 180, 1170)), WHITE, 10, 0.8, glow=0)     # breastbone
         stroke(c, line((CX - 100, 1650), (CX + 180, 1650)), DIM, 18, 0.8, glow=0)       # spine
