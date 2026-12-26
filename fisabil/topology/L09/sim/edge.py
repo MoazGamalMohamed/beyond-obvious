@@ -14,6 +14,7 @@ N = 30
 print('1  profile of the left end state, t1 = t2/2, 30 cells')
 r = .5; H = chain(np.full(N, r), np.ones(N)); H[0, 0] = 1e-6; E, V = np.linalg.eigh(H); k = np.argmax(V[0]**2); p = V[:, k]**2      # a millionth on the first atom separates the two end states
 print('   energy', f'{E[k]:.2e}', ' first atoms', np.round(p[0:10:2], 4), ' formula', np.round((1 - r * r) * r**(2 * np.arange(5)), 4), ' weight on second atoms', f'{p[1::2].sum():.1e}')
+out['end'] = [round(float(x), 5) for x in p[:16]]
 print('2  the two end levels')
 for r, n in [(.5, 6), (.5, 10), (.5, 30), (.8, 20), (.9, 40)]:
     E = np.linalg.eigvalsh(chain(np.full(n, r), np.ones(n))); print(f'   r = {r}, N = {n}: E = {E[n]:.4e}   (1 - r^2) r^N = {(1 - r * r) * r**n:.4e}')

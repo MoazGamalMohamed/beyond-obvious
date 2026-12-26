@@ -5,6 +5,7 @@ import numpy as np
 D, out = sys.argv[1].rstrip('/') + '/', sys.argv[2]; S = {}
 b64 = lambda a, lo, hi: dict(d=base64.b64encode(np.round((np.clip(a, lo, hi) - lo) / (hi - lo) * 255).astype(np.uint8).tobytes()).decode(), lo=lo, hi=hi, shape=list(np.shape(a)))       # value = lo + byte (hi - lo) / 255
 E, P, C = (json.load(open(D + f'l9_{k}.json')) for k in ('edge', 'plastic', 'charge'))
+S['end'] = E['end']                                                                                           # half a bridge inside, one outside, 30 cells: probability on the first 16 atoms of the left end state
 S['cloud'] = [[a, float(f'{max(e, 1e-12):.1e}')] for a, e in E['cloud'] if abs(a) > .12]                     # dice on the bridges: mean of ln(t1/t2), lowest |E|
 S['count'] = E['count']                                                                                       # long bridges: winding number, counted end states
 S['rand'] = E['dice']                                                                                         # one chain with thrown bridges: t1, t2 and the hands of its end state
