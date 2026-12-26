@@ -21,12 +21,16 @@
 104|If two neighbours disagree, the field pays more energy. And this energy is the price.
 105|We write it like this: the difference of the two angles, then its cosine, multiplied by minus J.
 106|When the two arrows are parallel, the price is as low as it can be. And the larger J is, the stiffer the field.
+1061|And J is an energy: what we pay when the two neighbours stand at a right angle, after they were parallel.
 107|The arrow never leaves the plane, the plane of x and y. This is where the name comes from.
 108|And where do we find it in nature? In superfluid helium the arrow is the phase of the wave, as it was in the ring.
+1081|This wave holds two things. Its size says how many atoms take part, and its phase is our arrow.
 109|And in thin magnets, the arrow is the magnetic moment of the atom.
 1091|Its source is a property that every electron carries, like its charge: spin.
 110|Neighbours do not differ much. So we use the small-angle approximation of the cosine.
+1101|The first number is constant. It does not change however the two arrows turn, so we leave it. What remains is the square of the difference.
 111|The price becomes the square of the gradient. And the gradient is how much the arrow turns with every step we walk.
+1111|The integral means: we add up the prices of all the small patches. The field pays where it bends, and pays nothing where its arrows are parallel.
 112|Keep this line. Everything that is left of today will come out of it.
 113|Now we heat. Heat shakes the ears, and waves run through the field. They are called spin waves.
 114|Does the arrow here know where the far arrow points?
@@ -35,12 +39,15 @@
 117|In three dimensions the news arrives from all sides, and the parts correct one another.
 118|In two dimensions we are exactly on the border. So let us calculate.
 119|Heat is fair: it gives every wave the same share, half k T. This is the equipartition theorem.
+1191|k B is the Boltzmann constant. It turns temperature into energy. The other side is the price of the wave: the shorter it is, the more it costs.
 120|But a long wave is cheap, so it rises higher: the square of its height grows as the square of its length.
+1201|We measure the error like this: we take the difference between the two arrows, we square it, then we take its mean.
 121|We add up all the waves: from the shortest one to the one that fills the distance between the two arrows. And in two dimensions the logarithm appears.
 122|Its meaning: every time we double the distance, the error grows by the same amount.
 123|The error grows slowly, but it does not stop. So in a field without end there is no order.
 124|This is the theorem of Mermin and Wagner. Its full proof is in the written notes.
 125|But the agreement of two distant arrows, called correlation, is not lost all at once. It weakens as a power of the distance. It is not order, and it is not chaos. It is quasi-long-range order.
+1251|So the exponent is heat over stiffness. Heat weakens the correlation, and stiffness protects it.
 126|But look: waves always spoil the order, in the cold and in the heat. So they do not make the jump.
 127|And a wave is smooth. We iron it like a shirt and it is gone. So what is it that never goes away?
 201|What do we want now? We want to know the price of a zero when it appears in the middle of the field.
@@ -55,12 +62,14 @@
 210|The arrow turns by two pi, and the length of the circle is two pi r. We divide: the gradient is one over r.
 211|We put this into the line we kept: the square of the gradient, times the area of the ring.
 212|So the ring pays pi J, times its thickness, divided by r.
+2121|A ring further out is longer, but the arrow turns slowly along it. So its price is smaller, yet it never becomes zero.
 213|And we add up all the rings, from the first neighbour to the end of the field. This is the logarithm again!
 214|Read it like this: every time we double the field, the price grows by the same amount.
 215|In a field without end, the price of the zero has no end. So is it forbidden?
 216|Alone, yes. But look at two opposite zeros: this one turns with us, and that one turns the other way. So it is the antivortex.
 217|From far away we see one minus one. So the far arrows do not feel them.
 218|The price does not depend on the size of the field, but only on the distance between the two.
+2181|And the two is there because each of them pays its own price, until it reaches the other.
 219|The farther apart they are, the higher the price. As if a rope pulled each towards the other.
 220|We ask the computer. We put the zero in the middle, let the arrows relax, and then measure the price as the field grows.
 221|The points are on the line, and the slope of the line is pi, as we calculated.
@@ -69,16 +78,23 @@
 224|In short: the price of a single zero is a logarithm, and a pair is cheap. So who pays for the single one?
 301|What do we want now? We want to know when heat pays the price of the single zero.
 302|Heat does not only choose what is cheapest. It also chooses what can happen in many ways.
-303|This is the line carved on Boltzmann's grave in Vienna: the logarithm of the number of ways, times k.
+303|And this is the line carved on the grave of Boltzmann in Vienna: we count the ways, then we take the logarithm, then we multiply it by k.
+3031|Its name is entropy.
+9303|Entropy.
+3032|It means: how many arrangements of the atoms give the same picture.
 304|So in how many places can the zero stand? We count all the squares of the field.
 305|Their number is the square of the length of the field. And the logarithm of a square is twice the logarithm.
 306|Did you see? The price is a logarithm, and the entropy is a logarithm. Both grow together, at the same speed!
 307|Now we subtract: the price minus the temperature times the entropy. The logarithm comes out of the bracket. And this is the free energy.
+3071|And nature always chooses the smallest one. So heat is like an exchange rate: how much energy we pay to gain more ways.
 308|The whole answer is in this bracket. If it is positive, the price of the single zero grows with the field. We will not see it.
 309|If it becomes negative, the single zero gets cheaper as the field grows. Zeros break loose everywhere.
 310|Between the two there is a temperature at which the bracket is zero. There the whole material turns over.
+3101|There, k T equals half of pi J. The stiffer the field, the longer it holds out in the heat.
 311|This is what Kosterlitz and Thouless wrote in 1973. Before them, Berezinskii had reached the idea. And the transition carries their names.
 312|Below this border the correlation weakens slowly, and above it, it collapses fast. In both cases there is no order.
+3121|The length in this exponent is the distance beyond which the news is lost. Its name is the correlation length.
+9312|The correlation length.
 313|What changed is the pairs. Imagine a ballroom: in the cold, every dancer holds the hand of a partner.
 314|And when the heat rises, the hands slip, and every dancer walks alone.
 315|We see it in the computer. Gold turns with us, and blue turns the other way.
@@ -90,7 +106,10 @@
 321|It remains to go back to Cornell. What do the pairs have to do with the single line?
 401|What do we want now? We want to know what really jumped in the experiment.
 402|We hold the field at its two ends and twist one of them. The field resists. This is the stiffness.
+4021|The price of the twist: the square of the angle, times half the stiffness. Just like a spring: the more we twist it, the more it resists.
 403|In helium, the gradient of the phase is the velocity. We saw this in the ring whose current never stops.
+4031|h bar is the Planck constant over two pi, and m is the mass of the atom. The more the phase winds, the faster the atoms move.
+4032|We put this into the kinetic energy: half the density, times the square of the speed. The line we kept comes back, and in front of it appears the stiffness.
 404|So the stiffness here means: how much of the mass slides without friction. And this is exactly what the cylinder measured. Its name is the superfluid density.
 405|Now let one vortex loose in a twisted field. When it crosses the whole field, it wipes out one full turn.
 406|This is the slip we met in our first meeting: the winding changes only when the zero crosses.
@@ -100,22 +119,27 @@
 410|And J here is the stiffness that we measure, after the pairs have weakened it. The full calculation is in the written notes.
 411|We write it in the language of helium: the superfluid density, divided by the temperature at the border.
 412|Look for the thickness. You will not find it! Nor will we find the surface that carries the helium. We find only the mass of the atom and two constants.
-413|For this reason one line gathers all the films.
+413|For this reason, all the films meet on one line.
+4131|How much is this number? Thirty-five micrograms in a square metre, for each degree. Less than one layer of atoms!
 414|These are the points of the experiment, and this is the line of the theory. There is no number in the line that we tune by hand.
 415|Kosterlitz said: either the experiment is wrong, or the whole theory is wrong. And the points came out on the line.
 416|So where does this number come from? Pi came from the turn of the arrow, and two from the two dimensions of the field.
 417|Nothing in it comes from the material itself. It is the whole number that fixes the jump.
 418|And the computer sees the same scene: the larger the field, the steeper the fall, and the closer it comes to the line.
+4181|And the limit here is nine tenths of J, not pi over two. The stiffness became weaker before the fall: the waves and the pairs weakened it.
 419|Question: two helium films, and at the jump the second is twice as stiff as the first. So where does the second one jump?
 420|At twice the temperature. The ratio is one and the same. If this doubles, that doubles.
 421|We still owe a debt from our first meeting, and the vortex is the one that will help us pay it.
 501|What do we want now? We want to prove what we borrowed: no current flows deep inside a superconductor.
 502|What is new here? The pairs of electrons, the Cooper pairs, have a charge. And a charge that flows makes a magnetic field.
 503|We write the current as we wrote it in the ring: the gradient of the phase, minus the vector potential. The curl of the vector potential gives the field.
+5031|q is the charge of the pair, m its mass, and the square of psi counts the pairs. What is in the bracket is the momentum of the pair: the phase drives it, and the field holds it back.
 504|And we ask for the curl of this current. The gradient has no curl, so only the field is left.
+5041|Whoever climbs a hill and then comes back to the same place has gained no height. The gradient is like that, as long as we do not walk round a vortex.
 505|This is the equation of the London brothers.
 506|And we have Ampere's law: the current is what makes the field.
 507|So the field makes a current that opposes it. We join the two lines, and the field puts itself out.
+5071|And lambda is a length that measures this. The more pairs there are, the shorter it becomes: there are more guards, so the field stops sooner.
 508|The solution is the exponential: every time we go one lambda deeper, the field drops to about one third.
 509|Lambda is called the penetration depth, and in metals it is tens of nanometres.
 5091|So deep inside there is no field and no current. This is the Meissner effect. The debt is paid!
@@ -123,11 +147,16 @@
 511|But far away there is no current. So the field has to cancel this gradient completely.
 512|We walk around the far circle and add up. Out comes the flux: Planck's constant over the charge of the pair.
 513|So the vortex here is a thread of field that carries one flux quantum. Not half of it, and not a quarter.
+5131|How small is it? The magnetic field of the Earth, when it passes through a single blood cell, gives about one quantum.
 514|And the price is no longer endless. The arrows pay only out to the distance lambda.
+5141|And the price does not begin at the zero itself, but at the edge of the core, in which the wave vanishes.
 515|And if the price is finite, a field from outside can pay it.
+5151|The field gains with every thread that it sends in. When the gain is larger than the price, the first thread enters. This is the lower critical field.
+9515|The lower critical field.
 516|Watch: we raise the field around a square of superconductor. The vortices enter from the edges, one after another.
 517|They repel one another, so they line up in a lattice. This is what Abrikosov predicted, and this is what the microscope showed later.
 518|And remember: a vortex that crosses wipes out one turn of the current. So when the vortices move, resistance appears.
+5181|When one vortex crosses, it leaves a pulse of voltage. So the voltage counts the vortices that cross in each second.
 519|Then how does the magnet in a hospital work? With impurities! We put them in on purpose, and they hold the vortices in place. This is flux pinning.
 520|The enemy we started with has become a guard.
 601|This is the whole board. On it are the three ideas we want to stay with you.
