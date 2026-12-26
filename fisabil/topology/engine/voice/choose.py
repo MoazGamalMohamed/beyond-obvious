@@ -30,7 +30,7 @@ if __name__ == '__main__':
         d = next((x for x in reversed(D) if i in M[x]), None)
         if d is None: bad.append(i); continue
         k = H.get(str(i))
-        if k and ':' in k: d, k = k.rsplit(':', 1)
+        if k and ':' in k: d, k = k.rsplit(':', 1); M.setdefault(d, None) or M.update({d: marks(d)})
         f = lambda r: f'{d}/{i:03d}_{r}.flac'; heard = lambda r: EN.get(os.path.abspath(f(r['take']))); mark = lambda r: rank(r) if heard(r) is None else 8 * (1 - heard(r)[1]) + 12 * (1 - heard(r)[2]) + .25 * max(0, (r.get('tone') or -60) + 40)
         R = [r for r in sorted(M[d][i], key=mark) if os.path.exists(f(r['take']))]; C = {r['take']: cut(f(r['take']), T[i]) for r in R}; R.sort(key=lambda r: C[r['take']]); r = next((x for x in R if x['take'] == k), None) if k else R[0]
         if r is None: bad.append(i); continue
