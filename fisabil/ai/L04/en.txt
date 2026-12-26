@@ -1,0 +1,113 @@
+1|In one drop of water some food has dissolved on one side. And in the drop are bacteria, each two thousandths of a millimetre long.
+2|They have no eye, no nose, no brain. We look again after a few minutes, and there they are, gathered at the food. How did they know the way?
+3|You may say: they compare the head with the tail. But the two differ by one part in ten thousand, and the molecules around them swing by far more than that.
+4|In 1972 two scientists tricked them. They mixed the water in an instant, so that the food rose everywhere by the same amount.
+5|There was no longer a way to anything better. And yet the bacteria set off in straight lines, as if they had found the right direction!
+6|This is the photograph of their paths. At the top the tricked ones, in the middle those that nobody tricked. So what does this cell really feel?
+7|And we have a puzzle like it. A machine that makes many mistakes, with seven hundred and eighty-five knobs. Which knob do we turn? And which way?
+8|It is like standing on a mountain in fog. We look for the valley and see only the ground under our feet.
+9|We shall ask three questions. The first: if I turn one knob a little, how much does the output change?
+10|The second: with many knobs, where is the steepest direction? And the third: how does a cell know it, when it does not know where it is?
+11|And at the end we open a page from 1847. It holds a single line, by which machines learn to this day.
+101|What do we want now? A number that says: if I move the knob a little, how much does the output move?
+102|We have a machine: a number goes in, a number comes out, and every input has exactly one output. This is a function.
+103|Let our machine be the square: it multiplies the number by itself. The knob stands at three, so the output is nine. We turn it by a small step that we call h.
+104|How much did the output change? Subtract the old from the new, then divide by the step. This is a rate of change, like speed: distance over time.
+105|Open the square: nine, plus six steps, plus the square of the step. Nine cancels nine, we divide, and what remains is six plus the step.
+106|If the step is one, the rate is seven. If it is a tenth, six and a tenth. If it is a hundredth, six and a hundredth.
+107|We cannot set the step to zero, because zero over zero has no meaning. But we see where the number is heading: to six.
+108|Name any small error you like: you will find a step after which the rate is closer than that to six, and stays there. This is the meaning of a limit.
+109|And this limit is called the derivative. We write it with a dash above the name of the function.
+110|The same calculation works anywhere: the derivative of the square is twice the number. At three it is six, at one two, at zero zero.
+111|Now take a magnifying glass. Enlarge the curve at one point, then again, then again. It becomes a line! And the derivative is the slope of this line.
+112|Let us write this as an equation. The new output: the old one, plus the derivative times the step, plus a small remainder.
+113|How small? For the square it is the step squared. If the step shrinks a hundred times, the remainder shrinks ten thousand times. So it disappears first.
+114|And the meaning is great: every smooth machine, seen from very close, becomes a linear machine. A table with one number in it, the derivative!
+115|We need three rules. The first: the derivative of a sum is the sum of the derivatives. And a constant factor comes out as it is.
+116|The second is for products. Both sides of a rectangle grow a little, so the area gains two strips, and a small corner that we neglect. Each strip: the growth of one side times the other side.
+117|The third is the most important. The output of one machine enters another, like gears. The first multiplies the step by its derivative, then the second multiplies it by its own.
+118|So the two derivatives multiply. Because of this line alone can deep networks learn. Its name is the chain rule.
+119|And you know it from Lecture 3: for two linear machines in a row we multiply their tables. Here the table is a single number.
+120|A question. We multiply a number by three, subtract six, then square. What is the derivative of all this at five?
+121|The inner machine gives nine, and its derivative is three. The square at nine has the derivative eighteen. Three times eighteen: fifty-four.
+201|What do we want now? To go down to the lowest place, knowing only the slope under our feet.
+202|Is the derivative positive? Then the ground rises to the right, and we walk to the left. Is it negative? Then we walk to the right. Always against the derivative.
+203|Let us write the rule: the new place is the old one, minus eta times the derivative. Eta is a small positive number that says how far we step.
+204|But do we really go down? Put this step into our equation. Out comes: the old height, minus eta times the derivative squared, plus the remainder.
+205|The square is never negative, and the remainder disappears first. So if eta is small enough, and the derivative is not zero, we go down. Which was to be shown.
+206|And when do we stop? At the bottom of the valley the derivative is zero. For if it were not zero, we would take one more step down! This place is called the minimum.
+207|Beware of the reverse. On the top of a hill the derivative is zero too! Zero says: the ground is flat here. And it says no more than that.
+208|And beware of the fog. Behind the mountain there may be a deeper valley, and the slope will not tell you. This is a debt, due in Lecture 8.
+209|How does a computer find the derivative? It tries a small step, as we did. So shall we take the smallest we can? Let us test it.
+210|We shrink the step, and the error shrinks with it. We shrink it further, and the error grows! The line goes down, then turns and climbs.
+211|Why? The computer keeps about sixteen digits. When we subtract two numbers that are almost equal, the correct digits go away, and the rounding error stays.
+212|The trick: one step forward and one step back, then divide the difference by twice the step. The best error becomes more than a thousand times smaller.
+213|Remember this checker. Every derivative that we work out by hand in this course, we shall show to it before we believe it.
+301|What do we want now? Two knobs instead of one. The output is now a height above a map. What does slope mean here?
+302|We hold the second knob fixed and move only the first. Now we are back to what we know. This is the partial derivative.
+303|An example: the first squared, plus twice the second squared. The first partial derivative is twice the first, the second is four times the second. At one and one: two and four.
+304|We put them in an arrow. This arrow is the gradient. Its symbol is a triangle turned upside down, called nabla.
+305|Now we move in both directions together. We walk first with the first knob, then with the second. Each time: the derivative times the step.
+306|So the whole change is two times the first step, plus four times the second. Do you see it? It is a dot product! The gradient with the arrow of the step.
+307|In other words: the gradient is a row of a table. A smooth machine is linear from close up, and the gradient is its table.
+308|So the slope in some direction is the gradient dotted with an arrow of length one. This is the directional derivative.
+309|And from Lecture 3 we know its value: the length of the gradient times the cosine of the angle. Everything about the slope lies in one angle.
+310|Let us test it. We measure the slope around the point in twenty-four directions. Here are the measured points, exactly on the cosine curve.
+311|From this curve we read three results. The first: the largest slope is at the angle zero. So the gradient points to the steepest climb, and its length is how steep that is.
+312|The second: in the opposite direction is the steepest descent. Whoever wants the bottom walks along minus the gradient.
+313|The third: at a right angle the slope is zero. We neither climb nor descend. We walk along a contour line, like those on maps of mountains.
+314|So the gradient is perpendicular to these lines. And where the lines crowd together, the arrow grows long. Look at the whole map.
+315|And this is a walker in the fog. At every step he measures the gradient under his feet and walks against it. He never saw the valley, and yet he arrived.
+316|But take care: the arrow does not point to the valley! It points to the steepest descent here. That is why the path bends, and why we must ask again after every step.
+317|A question. The gradient is two and four. In which direction do we walk, to keep our height as it is?
+318|Along an arrow whose dot product with the gradient is zero. For example two and minus one: four minus four. Or exactly the opposite.
+319|And this is the page we promised. Cauchy, 1847. He wants the orbit of a body in the sky, and he has six unknowns.
+320|He says: take the steps to be minus theta times the derivatives. Then the output falls by theta times the sum of their squares. It is our own line!
+321|Then he says: repeat, and the value becomes smaller and smaller. Six numbers for him, billions for us, and the line is the same. Its name is gradient descent.
+401|What do we want now? We return to the drop. The bacterium has no map, and it cannot measure the gradient. But it swims.
+402|We call the concentration of the food c. The cell moves, so the concentration around it changes with time. How much does it change in a second?
+403|The place changes with time, and the concentration changes with the place. Two machines in a row! So the answer: the gradient dotted with the velocity.
+404|So it needs no map. It is enough to remember what was a little while ago. If the food grows with time, the cell is swimming uphill.
+405|The rest is a simple rule. More food? Keep going. Less? Tumble quickly, and try another direction, by chance.
+406|The name of this sense: chemotaxis.
+407|And now we understand the trick. The food rose everywhere. There was no gradient anywhere, but the concentration rose with time. So the cell thought it was climbing!
+408|The two scientists wrote in their paper: what looks like a sense of place is a sense of change in time, and it comes from the movement.
+409|Now we test the rule in the computer. Four hundred cells, swimming twenty microns a second and tumbling about once a second. These are measured numbers.
+410|Without the sense they spread to every side and arrive nowhere. Half of them are on the side of the food, half on the other side.
+411|With the sense: after a single minute, ninety-five of every hundred are on the side of the food. One derivative, and a little chance!
+412|And the tricked one? It tumbles once in five seconds instead of once a second. Straight paths that lead nowhere. Just as in the photograph.
+413|So shall we teach the machine this way? Try a direction by chance: if it is better we stay, if not we go back.
+414|With two knobs, no harm. But remember: in many dimensions random arrows are almost perpendicular. So most directions neither climb nor descend.
+415|With seven hundred and eighty-five knobs, the slope in a random direction is about thirty-five times weaker than the gradient. And the more knobs, the worse it gets.
+501|What do we want now? We want a single neuron to go down in the fog. It sees the picture of a digit and says: two, or three?
+502|And we have a problem. The neuron of Lecture 1 says yes or no. So the number of its mistakes is a staircase: flat, then a jump. And the derivative on a stair is zero!
+503|Flat ground in fog says nothing. So we drop the threshold and take the weighted sum itself. We want it to be one for a three, and minus one for a two.
+504|The error on one picture: the answer minus the target, all squared. So the error is never negative, and a big one hurts more. Then we take the average over all pictures.
+505|We take the derivative with respect to one weight. It is a chain. The square gives twice the difference. The weighted sum gives what multiplies the weight: the pixel.
+506|So the whole gradient is one line: twice the difference times the picture. The meaning: every weight is responsible for the error as much as its pixel was lit. A dark pixel is not to blame.
+507|And we walk against it. If the answer is higher than we want, we subtract something of the picture. If it is lower, we add. Is this not the rule of Lecture 1?
+508|There we put it down by intuition and then proved it. Today it came out of the derivative by itself. What is new is that the correction grows with the error and shrinks with it.
+509|Let us try by hand. The input is one and two, the weights are one and one. The answer is three, the target is one. So the difference is two, and the gradient is four and eight.
+510|And a step of a tenth: the weights are six tenths and two tenths. The new answer: six tenths plus four tenths. Exactly one!
+511|Now with twelve thousand pictures. We start with all weights at zero. And the gradient is a picture too! Every pixel says: raise my weight, or lower it.
+512|We show it to the checker. The check takes one thousand five hundred and seventy calculations, our line takes about two. And the numbers agree, to the twelfth digit.
+513|Down we go. After fifty steps the error has fallen from one to sixteen hundredths. And the one who walked fifty steps by chance is still at eighty-nine.
+514|And on two thousand pictures that it never saw, it is right ninety-six times in a hundred. One neuron, and one line!
+515|A last question. If going down is so good, why do we not take one very large step, and rest?
+516|Because the promise is for small steps only. In our example a step of six tenths jumps over the valley, and we find ourselves higher than we were! This is another debt.
+601|This is the whole board. On it are the answers to our three questions.
+602|First: how much does the output change? The derivative times the step. And every smooth curve is a line from close up.
+603|Second: where is the steepest descent? Against the gradient. And the slope in any other direction: the length of the gradient times the cosine.
+604|Third: how does the bacterium know it? Through time. It swims, and compares now with a little while ago.
+605|And the thread that ties them: we do not need to see the whole world to do better. It is enough to know the slope here, then to step, then to ask again.
+606|Now the ledger of debts. The size of the step and the deceiving valleys, for Lecture 8. Derivatives that the computer finds by itself, for Lecture 6. And the chain in a deep network, for Lecture 12.
+607|Answer from memory. What does the length of the gradient say?
+608|How steep the steepest slope is at this place.
+609|And why is the derivative zero at the bottom of the valley?
+610|Because if it were not zero, we would find a step that takes us further down.
+611|And what is the gradient of the neuron's error on one picture?
+612|Twice the difference times the picture.
+613|And the two papers of today: Cauchy's, with the first descent, and that of Macnab and Koshland, with the tricked bacteria.
+614|With the lecture comes its file: all the proofs, the programs, and the problems with their solutions.
+615|In the next video we solve problems on matrices and gradients, line by line. Then we enter the lab and learn a language in which you talk to the computer.
+616|Until then, if you lose your way in the fog, ask the ground under your feet. Until we meet.

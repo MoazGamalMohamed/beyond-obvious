@@ -1,0 +1,54 @@
+# Lecture 4, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: كيف تتعلّم الآلة؟ المشتقّة والتدرّج | الذكاء الاصطناعي من الصفر، المحاضرة 4
+TITLE (en): How does a machine learn? Derivatives and gradients | AI from Zero, Lecture 4 (in Arabic)
+
+بكتيريا بلا عين ولا أنف ولا دماغ، ومع ذلك تجد طريقها إلى الطعام. وآلة فيها مئات المقابض تجد طريقها إلى خطأ أقلّ. كلتاهما على جبل في الضباب، ولا تعرف إلّا الميل تحت قدميها. وهذا يكفي.
+
+ملفّ المحاضرة، وفيه البراهين كلّها وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/ai/4/
+
+هذه المحاضرة الرابعة من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من خليّة واحدة إلى نموذج لغويّ صغير تبنيه بنفسك. نشرح كلّ معادلة نكتبها، ومعناها. نبدأ من الدالّة (function) والمشتقّة (derivative) وقاعدة السلسلة (chain rule)، ثمّ نبرهن أنّ الخطوة الصغيرة عكس الميل تُنزلنا. ثمّ المشتقّة الجزئيّة (partial derivative) والتدرّج (gradient) والنزول التدرّجيّ (gradient descent) كما كتبه كوشي سنة 1847. وبها نفهم الانجذاب الكيميائيّ (chemotaxis)، ونعلّم عصبونًا واحدًا أن يميّز رقمين في خمسين خطوة.
+
+ما تحتاج إليه: المحاضرات الثلاث الأولى.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+A. Cauchy, C. R. Acad. Sci. Paris 25, 536 (1847)
+R. M. Macnab, D. E. Koshland, Proc. Natl. Acad. Sci. USA 69, 2509 (1972)
+H. C. Berg, D. A. Brown, Nature 239, 500 (1972)
+J. T. Locsei, J. Math. Biol. 55, 41 (2007)
+B. Widrow, M. E. Hoff, IRE WESCON Conv. Rec. 4, 96 (1960)
+S. Abdleazeem, E. El-Sherif, Int. J. Doc. Anal. Recognit. 11, 127 (2008)
+
+المحاكاة كلّها محسوبة: البكتيريا تسبح بأعداد مقيسة، والعصبون يتعلّم من اثني عشر ألف صورة من الأرقام التي جُمعت في الجامعة الأمريكيّة بالقاهرة (MADBase).
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Frost Waltz", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الذكاء_الاصطناعي #تعلم_الآلة #التفاضل
+
+=== EN ===
+Bacteria with no eye, no nose and no brain still find their way to food. A machine with hundreds of knobs finds its way to fewer mistakes. Both stand on a mountain in fog and know only the slope under their feet. That is enough.
+
+The file of the lecture, with all proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/ai/4/
+
+This is the fourth lecture of a full course on artificial intelligence in standard Arabic with English captions, from one cell to a small language model that you build yourself. Every equation we write is explained, with its meaning. We start from the function, the derivative and the chain rule, and prove that a small step against the slope goes down. Then come partial derivatives, the gradient and gradient descent as Cauchy wrote it in 1847. With them we understand chemotaxis, and teach a single neuron to tell two digits apart in fifty steps.
+
+What you need: Lectures 1 to 3.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+A. Cauchy, C. R. Acad. Sci. Paris 25, 536 (1847)
+R. M. Macnab, D. E. Koshland, Proc. Natl. Acad. Sci. USA 69, 2509 (1972)
+H. C. Berg, D. A. Brown, Nature 239, 500 (1972)
+J. T. Locsei, J. Math. Biol. 55, 41 (2007)
+B. Widrow, M. E. Hoff, IRE WESCON Conv. Rec. 4, 96 (1960)
+S. Abdleazeem, E. El-Sherif, Int. J. Doc. Anal. Recognit. 11, 127 (2008)
+
+All simulations are computed: the bacteria swim with measured numbers, and the neuron learns from twelve thousand pictures of digits collected at the American University in Cairo (MADBase).
+
+Music: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Frost Waltz", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#artificialintelligence #machinelearning #calculus

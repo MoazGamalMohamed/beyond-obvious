@@ -1,0 +1,338 @@
+% notes.tex: written notes of Lecture 4 of the course on artificial intelligence (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\newcommand{\h}{\mathbf h}\newcommand{\g}{\mathbf g}\newcommand{\vel}{\mathbf v}\newcommand{\num}[1]{#1}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 4}}\fancyhead[L]{\small\textarabic{المشتقّة والتدرّج}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries المشتقّة والتدرّج: أين الأسفل؟}\\[7pt]{\large الذكاء الاصطناعيّ من الصفر (\en{Artificial intelligence from zero})، المحاضرة 4: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+في سنة 1972 خلط عالمان ماءً فيه بكتيريا بماء فيه طعام، فجأة، فزاد الطعام في كلّ مكان بالمقدار نفسه. لم يبقَ اتّجاه أفضل من اتّجاه، ومع ذلك انطلقت البكتيريا في خطوط مستقيمة كأنّها وجدت الطريق \cite{mk}. ماذا أحسّت؟ وعندنا آلة فيها 785 مقبضًا وخطأ كبير. أيّ مقبض ندير، وفي أيّ جهة؟ كلتاهما على جبل في الضباب، ولا تعرف إلّا الميل تحت قدميها.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.0cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{3.8cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & كم يتغيّر الناتج؟ & المشتقّة في الخطوة، وباق يختفي قبلها (المبرهنة \ref{thm:line})، وفي سلسلة تُضرب المشتقّتان (المبرهنة \ref{thm:chain}) & في أيّ جهة نمشي؟\\
+2 & أين الأسفل؟ & خطوة صغيرة عكس المشتقّة تنزل (المبرهنة \ref{thm:down}) & وإذا كثرت المقابض؟\\
+3 & أين أشدّ انحدار؟ & عكس التدرّج، والميل في أيّ اتّجاه $|\nabla f|\cos\theta$ (المبرهنة \ref{thm:steep}) & ومن لا يملك خريطة؟\\
+4 & كيف تعرفه الخليّة؟ & بتغيّر التركيز مع الزمن (المبرهنة \ref{thm:time}) & هل يكفي الحظّ؟\\
+5 & كيف ينزل عصبون؟ & تدرّج خطئه ضعف الفرق في الصورة (المبرهنة \ref{thm:neuron}) & كم نخطو؟ (المحاضرة 8)\\\bottomrule
+\end{tabular}\end{center}
+
+الأحرف: $w$ مقبض (وزن)، و$h$ خطوة صغيرة، و$f'(w)$ المشتقّة، و$r$ الباقي، و$\eta$ (إيتا) حجم الخطوة. والأسهم بخطّ غليظ: $\w=(w_1,\dots,w_n)$ المقابض كلّها، و$\h$ خطوة فيها كلّها، و$\uu$ سهم طوله 1. و$\nabla f$ التدرّج. و$c$ تركيز الطعام، و$t$ الزمن، و$\vel$ السرعة. و$\x$ صورة، و$y$ المطلوب، و$s$ جواب العصبون، و$E$ الخطأ، و$N$ عدد الصور.
+
+نحتاج إلى المحاضرة الثالثة: الجداء الداخليّ $\aa\cdot\bb=|\aa|\,|\bb|\cos\theta$ وضرب المصفوفات، وإلى العصبون من المحاضرة الأولى.
+
+\section{المشتقّة}
+\want{عددًا يقول: إذا حرّكت المقبض قليلًا، فكم يتحرّك الناتج؟}
+\subsection{من الخطوة إلى النهاية}
+الدالّة (\en{function}) آلة تعطي لكلّ عدد يدخلها عددًا واحدًا. لتكن $f(w)=w^2$ والمقبض عند 3. نخطو $h$ ونقسم التغيّر على الخطوة، وهذا معدّل التغيّر (\en{rate of change}):
+\begin{equation}\label{eq:six}
+\frac{f(3+h)-f(3)}{h}=\frac{9+6h+h^2-9}{h}=6+h\qquad(h\ne0).
+\end{equation}
+لا نستطيع أن نضع $h=0$ في الكسر، فصفر على صفر لا معنى له. لكنّ $6+h$ يقترب من 6 كما نشاء.
+\begin{defi}\label{def:lim}نقول إنّ نهاية (\en{limit}) $g(h)$ عند الصفر هي $L$، ونكتب $\lim_{h\to0}g(h)=L$، إذا كان لكلّ خطأ $\varepsilon>0$ خطوة $\delta>0$ تجعل $|g(h)-L|<\varepsilon$ لكلّ $h$ يحقّق $0<|h|<\delta$.\end{defi}
+هي لعبة: أنت تختار الخطأ المسموح، وأنا أجد خطوة لا يتجاوزه أحد بعدها. في \eqref{eq:six} أختار $\delta=\varepsilon$.
+\begin{defi}\label{def:der}مشتقّة (\en{derivative}) الدالّة $f$ عند $w$ هي
+\begin{equation}\label{eq:der}
+f'(w)=\lim_{h\to0}\frac{f(w+h)-f(w)}{h},
+\end{equation}
+إذا وُجدت هذه النهاية.\end{defi}
+ولـ$f(w)=w^2$ عند أيّ $w$: الكسر $2w+h$، فالمشتقّة $2w$.
+\physics{وحدة المشتقّة وحدة الناتج على وحدة المقبض. إذا كان $w$ زمنًا و$f$ موضعًا فالمشتقّة سرعة. وإشارتها جهة: موجبة تعني أنّ الناتج يزيد حين نزيد المقبض.}
+
+\subsection{كلّ آلة ملساء من قريب آلة خطّيّة}
+\begin{thm}\label{thm:line}للدالّة $f$ مشتقّة عند $w$ تساوي $a$ إذا وفقط إذا كان
+\begin{equation}\label{eq:line}
+f(w+h)=f(w)+a\,h+r(h),\qquad \lim_{h\to0}\frac{r(h)}{h}=0 .
+\end{equation}\end{thm}
+\begin{proof} نسمّي $r(h)=f(w+h)-f(w)-a\,h$. لكلّ $h\ne0$: $\dfrac{f(w+h)-f(w)}h-a=\dfrac{r(h)}h$. فالكسر يقترب من $a$ إذا وفقط إذا اقترب $r(h)/h$ من الصفر.\end{proof}
+\physics{الحدّ الأوّل القديم. والثاني خطّ: ضعف الخطوة يعطي ضعف التغيّر. والثالث ما يفوت الخطّ، وهو يختفي أسرع من الخطوة. في التربيع $r=h^2$: خطوة أصغر 100 مرّة، وباق أصغر \num{10000} مرّة. ولهذا يصير المنحنى خطًّا تحت العدسة، والمشتقّة ميل (\en{slope}) ذلك الخطّ. وبلغة المحاضرة الثالثة: من قريب، الآلة مصفوفة فيها عدد واحد، تأخذ $h$ وتعطي $f'(w)\,h$.}
+ونتيجة صغيرة نحتاجها: من \eqref{eq:line}، إذا اقترب $h$ من الصفر اقترب $f(w+h)$ من $f(w)$. فلا قفزة حيث توجد مشتقّة.
+
+\subsection{ثلاث قواعد}
+\begin{thm}\label{thm:rules}إذا كانت لـ$f$ و$g$ مشتقّتان عند $w$، و$k$ عدد ثابت، فـ
+\begin{equation}\label{eq:rules}
+(f+g)'=f'+g',\qquad (k\,f)'=k\,f',\qquad (f\,g)'=f'g+f\,g' .
+\end{equation}\end{thm}
+\begin{proof} الأولى والثانية: نجمع معادلتي \eqref{eq:line} أو نضرب إحداهما في $k$، والباقي الجديد $r_f+r_g$ أو $k\,r_f$، وهو على $h$ يذهب إلى الصفر. الثالثة: نسمّي $F=f(w+h)-f(w)$ و$H=g(w+h)-g(w)$. مستطيل ضلعاه $f$ و$g$ يكبر ضلعاه:
+\[(f+F)(g+H)-f\,g=F\,g+f\,H+F\,H .\]
+نقسم على $h$. الشريطان يعطيان $f'g+f\,g'$. والركن $\dfrac Fh\,H$ يذهب إلى $f'\cdot0=0$.\end{proof}
+\begin{thm}[قاعدة السلسلة، \en{chain rule}]\label{thm:chain}إذا كانت لـ$g$ مشتقّة عند $w$، ولـ$f$ مشتقّة عند $g(w)$، فللدالّة المركّبة (\en{composite function}) $f(g(w))$ مشتقّة هي
+\begin{equation}\label{eq:chain}
+\frac{d}{dw}f(g(w))=f'(g(w))\;g'(w).
+\end{equation}\end{thm}
+\begin{proof} الآلة الأولى تحوّل $h$ إلى $H=g(w+h)-g(w)=g'(w)\,h+r_g(h)$. والثانية تحوّل $H$ إلى $f'(g(w))\,H+r_f(H)$. نعوّض:
+\[f(g(w+h))-f(g(w))=f'(g(w))\,g'(w)\,h+\underbrace{f'(g(w))\,r_g(h)+r_f(H)}_{\text{الباقي}} .\]
+الحدّ الأوّل من الباقي على $h$ يذهب إلى الصفر. وللثاني نكتب $r_f(H)=\rho(H)\,H$، حيث $\rho(H)=r_f(H)/H$ إذا كان $H\ne0$، و$\rho(0)=0$. وحين يذهب $h$ إلى الصفر يذهب $H$ إليه، فتذهب $\rho(H)$ إليه. و$H/h$ يقترب من $g'(w)$، فـ$r_f(H)/h=\rho(H)\,H/h$ يذهب إلى الصفر.\end{proof}
+\physics{ترسان: الأوّل يضرب الدوران في $g'$ والثاني يضربه في $f'$. وهي المبرهنة 4 من المحاضرة الثالثة، حاصل ضرب جدولين، في كلّ منهما عدد واحد. وبدونها لا تتعلّم شبكة عميقة (المحاضرة 12).}
+مثال السؤال: $g(w)=3w-6$ ثمّ التربيع، عند 5. الداخل 9 ومشتقّته 3، والتربيع عند 9 مشتقّته 18، فالجواب $3\cdot18=54$. وقاس البرنامج الفرق مباشرة فوجد $54.0000000$.
+\nextstep{نعرف الميل. فكيف ننزل به؟}
+
+\section{أين الأسفل؟}
+\want{أن ننزل، ولا نعرف إلّا الميل تحت أقدامنا.}
+إذا كانت المشتقّة موجبة صعدت الأرض إلى اليمين، فنمشي إلى اليسار، والعكس بالعكس. فالقاعدة، حيث $w'$ هنا المكان الجديد:
+\begin{equation}\label{eq:rule}
+w'=w-\eta\,f'(w),\qquad \eta>0 .
+\end{equation}
+\begin{thm}\label{thm:down}إذا كانت $f'(w)\ne0$، فتوجد خطوة $\eta_0>0$ بحيث $f(w-\eta f'(w))<f(w)$ لكلّ $0<\eta<\eta_0$.\end{thm}
+\begin{proof} نضع $h=-\eta f'$ في \eqref{eq:line}:
+\begin{equation}\label{eq:down}
+f(w-\eta f')=f(w)-\eta\,(f')^2+r(-\eta f') .
+\end{equation}
+المربّع موجب. والباقي على الخطوة يذهب إلى الصفر، فمن التعريف \ref{def:lim} (بالخطأ $\varepsilon=|f'|/2$) توجد $\delta$ تجعل $|r(h)|<\frac12|f'|\,|h|=\frac12\eta\,(f')^2$ لكلّ $0<|h|<\delta$. فالناتج الجديد أقلّ من $f(w)-\frac12\eta\,(f')^2$. ونأخذ $\eta_0=\delta/|f'|$.\end{proof}
+\begin{thm}\label{thm:min}إذا كانت $f(w)$ قيمة صغرى (\en{minimum})، أي لا يوجد قريبًا من $w$ مكان أدنى، وكانت المشتقّة موجودة، فـ$f'(w)=0$.\end{thm}
+\begin{proof} لو لم تكن صفرًا لوجدنا من المبرهنة \ref{thm:down} خطوة، صغيرة كما نشاء، تنزل أكثر.\end{proof}
+\physics{الأرض مستوية في أسفل الوادي. والعكس غير صحيح: هي مستوية أيضًا على رأس التلّ، وعند $w=0$ في $w^3$ التي تصعد قبلها وبعدها. والصفر لا يعرف إن كان خلف الجبل واد أعمق. هذا دين المحاضرة الثامنة.}
+
+\subsection{الفاحص: كيف يحسب الحاسوب مشتقّة؟}
+أسهل شيء أن نأخذ الكسر \eqref{eq:der} بخطوة صغيرة. فهل نأخذ أصغر خطوة؟ لا (الشكل \ref{fig:error}). هناك خطآن. الأوّل من الباقي: للدوالّ الملساء $r(h)\approx\frac12f''h^2$، حيث $f''$ مشتقّة المشتقّة، فالخطأ $\frac12|f''|\,h$ يصغر مع الخطوة. والثاني خطأ التدوير (\en{rounding error}): الحاسوب يحفظ نحو 16 رقمًا، فكلّ قيمة لـ$f$ فيها خطأ نسبيّ حتّى $\varepsilon=2^{-53}\approx10^{-16}$. نطرح عددين متقاربين فتذهب أرقامهما المتشابهة، ويبقى خطأ نحو $\varepsilon|f|$، ثمّ نقسمه على $h$ فيكبر حين تصغر الخطوة. ويتساوى الخطآن عند $h$ نحو $\sqrt{\varepsilon}\approx10^{-8}$.
+
+والحيلة خطوة إلى الأمام وخطوة إلى الخلف:
+\begin{equation}\label{eq:two}
+f'(w)\approx\frac{f(w+h)-f(w-h)}{2h}.
+\end{equation}
+الحدّ $\frac12f''h^2$ واحد في الجهتين فيسقط في الطرح، ويبقى $\frac16|f'''|\,h^2$. فأفضل خطأ في اختبارنا هبط من $6\times10^{-9}$ عند $h=10^{-8}$ إلى $5\times10^{-12}$ عند $h=6\times10^{-6}$. هذا فاحصنا في كلّ المقرّر: كلّ مشتقّة نحسبها بأيدينا نقارنها به.
+\fig{.60}{error.pdf}{خطأ المشتقّة المحسوبة بالفروق، للدالّة $f(w)=\sin w$ قرب $w=1$، حين نغيّر الخطوة $h$. الدوائر: خطوة واحدة (\en{one-sided})، والمربّعات: \eqref{eq:two} (\en{two-sided}). الخطّان المتّصلان ثمن الخطوة الكبيرة، والمتقطّع حدّ خطأ التدوير (\en{rounding})، و$\varepsilon=2^{-53}$.}{fig:error}
+\nextstep{مقبض واحد يعني يمينًا أو يسارًا. فماذا لو كانت المقابض كثيرة؟}
+
+\section{التدرّج}
+\want{الميل حين يكون الناتج ارتفاعًا فوق خريطة.}
+\subsection{مقبضًا مقبضًا}
+\begin{defi}\label{def:part}المشتقّة الجزئيّة (\en{partial derivative}) $\dfrac{\partial f}{\partial w_i}$ هي مشتقّة $f$ حين نحرّك $w_i$ وحده والباقي ثابت. والتدرّج (\en{gradient}) سهم من كلّ المشتقّات الجزئيّة، ورمزه $\nabla$ يُقرأ نابلا:
+\begin{equation}\label{eq:grad}
+\nabla f=\Big(\frac{\partial f}{\partial w_1},\ \dots,\ \frac{\partial f}{\partial w_n}\Big).
+\end{equation}\end{defi}
+مثالنا وعاء $f(w_1,w_2)=w_1^2+2w_2^2$. إذا كان $w_2$ ثابتًا فمشتقّة $2w_2^2$ صفر، ويبقى $2w_1$. والثانية $4w_2$. فـ$\nabla f(1,1)=(2,4)$.
+\begin{defi}\label{def:diff}نقول إنّ $f$ ملساء (\en{differentiable}) عند $\w$ إذا وُجد سهم $\g$ يحقّق
+\begin{equation}\label{eq:plane}
+f(\w+\h)=f(\w)+\g\cdot\h+r(\h),\qquad \lim_{|\h|\to0}\frac{r(\h)}{|\h|}=0 .
+\end{equation}\end{defi}
+\begin{thm}\label{thm:grad}إذا كانت $f$ ملساء عند $\w$ فالسهم $\g$ هو $\nabla f(\w)$. ومجموع الدوالّ الملساء وحاصل ضربها وتركيبها دوالّ ملساء.\end{thm}
+\begin{proof} نأخذ $\h=h\,\e_i$، حيث $\e_i$ سهم الأساس رقم $i$. فـ\eqref{eq:plane} تصير \eqref{eq:line} بالعدد $a=g_i$، ومن المبرهنة \ref{thm:line} $g_i=\partial f/\partial w_i$. والباقي براهين المبرهنتين \ref{thm:rules} و\ref{thm:chain} نفسها، بوضع $|\h|$ مكان $h$ في المقام.\end{proof}
+كلّ دالّة نكتبها في هذه المحاضرة مركّبة من جمع وضرب، فهي ملساء. وفي المثال نرى ذلك بالعين: الباقي عند $(1,1)$ هو $h_1^2+2h_2^2$، وهو لا يزيد على $2|\h|^2$. ووجود المشتقّات الجزئيّة وحده لا يكفي عمومًا: الدالّة $w_1w_2/(w_1^2+w_2^2)$، بقيمة صفر عند المركز، مشتقّتاها الجزئيّتان هناك صفران، لكنّها تساوي $\frac12$ على كلّ الخطّ $w_1=w_2$، فتقفز.
+\physics{نمشي مع المقبض الأوّل ثمّ الثاني، وفي كلّ مرّة: المشتقّة في الخطوة. والمجموع $2h_1+4h_2$ جداء داخليّ. فالتدرّج سطر في جدول من المحاضرة الثالثة: الآلة الملساء من قريب آلة خطّيّة، وهذا جدولها.}
+
+\subsection{الميل في كلّ اتّجاه}
+نمشي مسافة $h$ في اتّجاه سهم $\uu$ طوله 1. من \eqref{eq:plane} الميل في هذا الاتّجاه، واسمه المشتقّة الاتّجاهيّة (\en{directional derivative})، هو
+\begin{equation}\label{eq:dir}
+D_{\uu}f=\lim_{h\to0}\frac{f(\w+h\,\uu)-f(\w)}h=\nabla f\cdot\uu=|\nabla f|\cos\theta ,
+\end{equation}
+حيث $\theta$ الزاوية بين $\uu$ والتدرّج. قسنا الميل عند $(1,1)$ في 24 اتّجاهًا بالفاحص \eqref{eq:two}، فجاء على الخطّ بفرق لا يزيد على $5\times10^{-10}$ (الشكل \ref{fig:around}).
+\fig{.58}{around.pdf}{الميل $D_{\uu}f$ للوعاء $w_1^2+2w_2^2$ عند $(1,1)$، وزاوية الاتّجاه $\uu$ مقيسة من التدرّج $(2,4)$. الدوائر مقيسة بالفروق (\en{measured}). والخطّ $|\nabla f|\cos\theta$، حيث $|\nabla f|=\sqrt{20}$.}{fig:around}
+\begin{thm}\label{thm:steep}إذا كان $\nabla f\ne\0$ فـ: (أ) أشدّ صعود في اتّجاه $\nabla f$، ومقداره $|\nabla f|$. (ب) أشدّ هبوط في اتّجاه $-\nabla f$. (ج) الميل صفر في كلّ اتّجاه عموديّ على $\nabla f$، ومنها اتّجاه خطّ تساوي الارتفاع (\en{contour line}) المارّ بالنقطة.\end{thm}
+\begin{proof} في \eqref{eq:dir} الطول لا يتغيّر، و$\cos\theta$ بين $-1$ و$1$: أكبره عند $0^\circ$ وأصغره عند $180^\circ$، وهو صفر عند $90^\circ$. ولخطّ تساوي الارتفاع: إذا مشينا عليه بمسار أملس $\w(t)$ بقي $f(\w(t))$ ثابتًا، فمشتقّته بالنسبة إلى $t$ صفر. ومن قاعدة السلسلة هذه المشتقّة $\nabla f\cdot\w'(t)$ (المبرهنة \ref{thm:time})، فاتّجاه السير عموديّ على التدرّج.\end{proof}
+مثال السؤال: $(2,4)\cdot(2,-1)=0$، فنمشي في اتّجاه $(2,-1)$ أو عكسه.
+
+\subsection{النزول التدرّجيّ}
+القاعدة \eqref{eq:rule} تصير
+\begin{equation}\label{eq:gd}
+\w'=\w-\eta\,\nabla f(\w),\qquad f(\w')=f(\w)-\eta\,|\nabla f|^2+r .
+\end{equation}
+وبرهان المبرهنة \ref{thm:down} يبقى كما هو: إذا لم يكن التدرّج صفرًا فخطوة صغيرة بما يكفي تنزل. وهذا النزول التدرّجيّ (\en{gradient descent}). نشره كوشي (\en{Cauchy}) سنة 1847 \cite{cauchy} وهو يبحث عن مدار جرم سماويّ من ستّة مجاهيل. كتب الخطوات $-\theta X,-\theta Y,-\theta Z$ حيث $X,Y,Z$ المشتقّات، ثمّ معادلته الثالثة، وهي \eqref{eq:gd} و$\theta$ عنده هي $\eta$:
+\[\mathrm f(x-\theta X,\ y-\theta Y,\ z-\theta Z,\dots)=u-\theta\,(X^2+Y^2+Z^2+\dots),\]
+وكتب قبلها أنّ هذا يصحّ تقريبًا (\en{sensiblement}). ثمّ قال: كرّروا، فتصغر القيمة أكثر فأكثر. وقصّة هذه الصفحة في \cite{lem}.
+\physics{السهم لا يشير إلى الوادي، بل إلى أشدّ هبوط هنا. فالطريق ينحني، ونسأل من جديد بعد كلّ خطوة. والمعادلة تقول كم نربح: الربح مربّع طول التدرّج، فعلى أرض حادّة ننزل سريعًا، وعلى أرض شبه مستوية نزحف.}
+\nextstep{هذا يحتاج إلى قياس التدرّج. والبكتيريا أصغر من أن تقيسه.}
+
+\section{حاسّة البكتيريا}
+\want{أن تعرف الخليّة أنّها تصعد، بلا خريطة.}
+طول الخليّة 2 ميكرون. وفي تجربة ماكناب وكوشلاند (\en{Macnab, Koshland}) \cite{mk} على السالمونيلا كان التركيز يتضاعف على مسافات من رتبة السنتيمتر، فالفرق بين الرأس والذيل جزء من $10^4$. والجزيئات قرب كلّ طرف نحو 60 في كلّ لحظة، وعددها يتأرجح بنحو $\sqrt{60}\approx8$، أي أكثر من عُشره. فالمقارنة بين الطرفين ميؤوس منها. لكنّ الخليّة تسبح.
+\begin{thm}\label{thm:time}إذا كان $c(\x)$ تركيزًا أملس لا يتغيّر مع الزمن في أيّ مكان، والخليّة عند $\x(t)$ وسرعتها $\vel=d\x/dt$، فالتركيز الذي تلقاه يتغيّر بمعدّل
+\begin{equation}\label{eq:time}
+\frac{dc}{dt}=\nabla c\cdot\vel .
+\end{equation}\end{thm}
+\begin{proof} في زمن $h$ تتحرّك الخليّة $\h=\vel\,h+\mathbf r_1$ حيث $|\mathbf r_1|/h\to0$. ومن \eqref{eq:plane}: $c(\x+\h)-c(\x)=\nabla c\cdot\vel\,h+\nabla c\cdot\mathbf r_1+r(\h)$. نقسم على $h$، فيذهب الأخيران إلى الصفر، كما في المبرهنة \ref{thm:chain}.\end{proof}
+وإذا تغيّر الطعام نفسه مع الزمن في كلّ مكان أضفنا معدّله:
+\begin{equation}\label{eq:both}
+\frac{dc}{dt}=\nabla c\cdot\vel+\frac{\partial c}{\partial t}.
+\end{equation}
+\physics{الحركة تحوّل المكان إلى زمن. الخليّة لا تستطيع أن تفرّق بين الحدّين. فلمّا جعل العالمان $\nabla c=\0$ و$\partial c/\partial t>0$، ظنّت أنّها تصعد، وقلّ انقلابها، وسبحت في خطوط مستقيمة. ولمّا خفضا التركيز فجأة انقلبت بلا توقّف. وهذا البرهان على أنّها تقيس الزمن:}
+\quo{involves an actual detection of a temporal gradient experienced as a result of movement through space}
+والانجذاب إلى الطعام اسمه الانجذاب الكيميائيّ (\en{chemotaxis}). والقاعدة: التركيز يزيد، فأكملي. ينقص، فانقلبي (\en{tumble}) وجرّبي اتّجاهًا بالحظّ.
+
+\subsection{القاعدة في الحاسوب}
+أعداد مقيسة \cite{berg,locsei}: السرعة $v=20$ ميكرون في الثانية، وانقلاب في الثانية في المتوسّط ($L_0=1$)، يدوم $0.1$ ثانية ويدير الاتّجاه بنحو $\alpha=62^\circ$، والماء يهزّ الاتّجاه بين انقلابين بمعامل $D_r=1/16$ في الثانية. واختيارنا نحن: معدّل الانقلاب
+\begin{equation}\label{eq:rate}
+L=L_0\,(1-q\cos\theta),
+\end{equation}
+حيث $\theta$ الزاوية بين السباحة والتدرّج، فـ$\cos\theta$ هو \eqref{eq:time} مقسومًا على أكبر قيمة له، و$q$ قوّة الحاسّة.
+\begin{thm}\label{thm:drift}لحاسّة ضعيفة ($q$ صغير) تصعد مجموعة الخلايا بسرعة متوسّطة
+\begin{equation}\label{eq:drift}
+V=\frac{q\,v}{3}\,\frac{(1-\cos\alpha)\,L_0}{(1-\cos\alpha)\,L_0+2D_r}\,p ,
+\end{equation}
+حيث $p$ نسبة وقت السباحة إلى الوقت كلّه.\end{thm}
+\begin{proof} نتابع متوسّط $\cos\theta$ على الخلايا السابحة، ونرمز له $m$. الانقلاب بزاوية $\alpha$ حول جهة عشوائيّة يضرب $\cos\theta$ في $\cos\alpha$ في المتوسّط، لأنّ الجزء العموديّ على الاتّجاه القديم متوسّطه صفر. واهتزاز الماء انقلابات صغيرة كثيرة، تنقص $m$ بمعدّل $2D_r\,m$ (في ثلاثة أبعاد). فـ
+\[\frac{dm}{dt}=-(1-\cos\alpha)\,L_0\,\langle(1-q\cos\theta)\cos\theta\rangle-2D_r\,m .\]
+القوسان $\langle\ \rangle$ متوسّط. و$q$ صغير، فالاتّجاهات تكاد تكون موزّعة بالتساوي، و$\langle\cos^2\theta\rangle=\frac13$، لأنّ مربّعات الجهات الثلاث مجموعها 1 وهي متساوية في المتوسّط. وحين تستقرّ المجموعة $dm/dt=0$، فـ$m=\frac q3\,\dfrac{(1-\cos\alpha)L_0}{(1-\cos\alpha)L_0+2D_r}$. والسرعة $v\,m$ وقت السباحة، وصفر وقت الانقلاب.\end{proof}
+الشكل \ref{fig:drift} يقارن الصيغة بـ4000 خليّة: عند $q=0.3$ القياس $1.44\pm0.04$ والصيغة $1.47$ ميكرون في الثانية. وعند $q$ كبير تصعد الخلايا أسرع من الصيغة، لأنّ الاتّجاهات لم تعد موزّعة بالتساوي. وبـ$q=0.8$ كان $95\%$ من 400 خليّة في جهة الطعام بعد دقيقة، وبلا حاسّة $50\%$. والخليّة المخدوعة انقلبت مرّة كلّ 5 ثوان ولم تصل إلى مكان.
+\fig{.58}{drift.pdf}{سرعة انجراف المجموعة نحو الطعام $V$ (\en{drift}) مع قوّة الحاسّة $q$. الدوائر: 4000 خليّة تسبح دقيقة في ثلاثة أبعاد، والخطأ المعياريّ أصغر من الدائرة. الخطّ: الصيغة \eqref{eq:drift}، وهي لحاسّة ضعيفة.}{fig:drift}
+\physics{الخليّة لا تمشي على التدرّج. هي تطيل الطرق الجيّدة وتقصّر السيّئة، والحظّ يتولّى الباقي. مشتقّة واحدة، بالنسبة إلى الزمن، تكفي.}
+
+\subsection{ولماذا لا نتعلّم بالحظّ؟}
+\begin{thm}\label{thm:blind}إذا كان $\uu$ اتّجاهًا عشوائيًّا في $n$ بُعدًا، كلّ الاتّجاهات فيه سواء، فمتوسّط مربّع الميل $\langle(D_{\uu}f)^2\rangle=|\nabla f|^2/n$.\end{thm}
+\begin{proof} نضع محور الجهة الأولى على التدرّج، فـ$D_{\uu}f=|\nabla f|\,u_1$. ومجموع $u_1^2+\dots+u_n^2=1$، والجهات سواء، فمتوسّط كلّ منها $1/n$.\end{proof}
+فالميل النموذجيّ $|\nabla f|/\sqrt n$. ومتوسّط قيمته المطلقة نحو $\sqrt{2/(\pi n)}\;|\nabla f|$ حين تكبر $n$. وعند $n=785$ هو $0.0285$، وقاس البرنامج $0.0286$: أضعف 35 مرّة من التدرّج. وفي شبكة فيها مليار مقبض أضعف نحو أربعين ألف مرّة.
+\nextstep{التدرّج إذن. فلنعطه لعصبون.}
+
+\section{عصبون ينزل}
+\want{أن يتعلّم عصبون واحد أن يميّز الاثنين من الثلاثة، وهو لا يعرف إلّا الميل.}
+\subsection{خطأ أملس}
+عصبون المحاضرة الأولى يقول نعم أو لا، فعدد أخطائه درج: مستوٍ ثمّ قفزة. المشتقّة على الدرج صفر، والأرض المستوية لا تقول شيئًا. فنترك العتبة ونأخذ المجموع المرجّح نفسه:
+\begin{equation}\label{eq:s}
+s=\w\cdot\x+b=w_1x_1+\dots+w_nx_n+b .
+\end{equation}
+ونكتب $b$ وزنًا آخر لمدخل يساوي 1 دائمًا، فالمقابض $784+1=785$. ونريد $y=+1$ للثلاثة و$y=-1$ للاثنين. والخطأ متوسّط مربّع الفرق (\en{mean squared error}):
+\begin{equation}\label{eq:E}
+E(\w)=\frac1N\sum_{\text{الصور}}(s-y)^2 .
+\end{equation}
+المربّع لا يكون سالبًا، والفرق الكبير يؤلم أكثر، وهو أملس. ونقرأ الجواب من إشارة $s$.
+\begin{thm}\label{thm:neuron}
+\begin{equation}\label{eq:gradE}
+\nabla(s-y)^2=2\,(s-y)\,\x,\qquad \nabla E=\frac1N\sum_{\text{الصور}}2\,(s-y)\,\x .
+\end{equation}\end{thm}
+\begin{proof} سلسلة من آلتين: من $w_i$ إلى $s$، ثمّ إلى $(s-y)^2$. مشتقّة الثانية $2(s-y)$. ومشتقّة $s$ بالنسبة إلى $w_i$ هي ما يضرب $w_i$ في \eqref{eq:s}، أي $x_i$. نضربهما: $2(s-y)\,x_i$. ومشتقّة المتوسّط متوسّط المشتقّات.\end{proof}
+\physics{كلّ وزن مسؤول عن الخطأ بقدر ما أضاء بكسله. بكسل مظلم، $x_i=0$، لا ذنب لوزنه.}
+وخطوة واحدة على صورة واحدة:
+\begin{equation}\label{eq:lms}
+\w'=\w-2\eta\,(s-y)\,\x .
+\end{equation}
+جواب أعلى من المطلوب: نطرح شيئًا من الصورة. أدنى: نجمع. إنّها قاعدة المحاضرة الأولى، خرجت وحدها من المشتقّة، وفيها جديد: التصحيح بقدر الخطأ. وتُعرف بقاعدة ويدرو وهوف (\en{Widrow--Hoff}) منذ سنة 1960 \cite{wh}.
+
+\textbf{بأيدينا.} $\x=(1,2)$ و$\w=(1,1)$ و$y=1$، بلا $b$. $s=3$، والفرق 2، والتدرّج $2\cdot2\cdot(1,2)=(4,8)$. وبـ$\eta=0.1$: $\w'=(0.6,\,0.2)$ و$s=0.6+0.4=1$. وصلنا بالضبط، وليس هذا دائمًا (المسألة 7).
+
+\subsection{اثنا عشر ألف صورة}
+من الأوزان الصفر، $s=0$ لكلّ صورة، و$\nabla E=-\frac2N\sum y\,\x$. ونصف الصور من كلّ رقم، فالتدرّج هو الفرق بين متوسّط صور الاثنين ومتوسّط صور الثلاثة: صورة! كلّ بكسل يقول ارفعوا وزني أو اخفضوه.
+
+عرضنا \eqref{eq:gradE} على الفاحص عند أوزان عشوائيّة. الفاحص يحسب $E$ مرّتين لكلّ مقبض، أي 1570 مرّة، والسطر الواحد يكلّف نحو حسابين. واتّفقا على $10^{-13}$. ثمّ نزلنا بـ$\eta=0.01$ (الشكل \ref{fig:down}).
+\begin{center}\small\begin{tabular}{@{}rcccc@{}}\toprule
+الخطوات & $E$ عكس التدرّج & الصواب & $E$ بالحظّ & الصواب\\\midrule
+0 & $1.00$ & & $1.00$ & \\
+1 & $0.86$ & $95.3\%$ & $1.00$ & \\
+50 & $0.16$ & $96.4\%$ & $0.89$ & $81\%$\\
+1000 & $0.12$ & $97.2\%$ & $0.27$ & $95\%$\\\bottomrule
+\end{tabular}\end{center}
+الصواب على 2000 صورة جديدة. والماشي بالحظّ يخطو الطول نفسه في اتّجاه عشوائيّ، ولا يبقى إلّا إذا نزل. والخطوة الأولى وعدت، من \eqref{eq:gd}، بـ$1-0.01\cdot3.79^2=0.856$، وأعطت $0.863$: الباقي صغير، وهو هنا موجب دائمًا (المسألة 8).
+\fig{.58}{down.pdf}{خطأ العصبون $E$ مع عدد الخطوات (\en{steps})، على \num{12000} صورة. الدوائر: عكس التدرّج (\en{against the gradient}). المربّعات: اتّجاهات بالحظّ (\en{random directions}) بطول الخطوة نفسه.}{fig:down}
+
+\subsection{ولماذا لا نخطو خطوة كبيرة؟}
+الوعد في \eqref{eq:gd} للخطوات الصغيرة وحدها. في الوعاء عند $(1,1)$، على طول عكس التدرّج:
+\begin{equation}\label{eq:big}
+f\big((1,1)-\eta\,(2,4)\big)=(1-2\eta)^2+2(1-4\eta)^2 .
+\end{equation}
+نبدأ من 3. بـ$\eta=0.1$ نصل إلى $1.36$، وبـ$\eta=0.6$ إلى $3.96$: قفزنا فوق الوادي إلى مكان أعلى. كم نخطو إذن؟ دين المحاضرة الثامنة.
+
+\section{المحاكاة: ماذا اختبرنا}
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{7.2cm}cc@{}}\toprule
+الاختبار & المحاكاة & النظريّة\\\midrule
+معدّل تغيّر $w^2$ عند 3، بخطوة $0.001$ & $6.001$ & $6+h$ من \eqref{eq:six}\\
+السلسلة $(3w-6)^2$ عند 5 & $54.0000000$ & 54 من \eqref{eq:chain}\\
+الميل في 24 اتّجاهًا، أكبر فرق & $5\times10^{-10}$ & 0 من \eqref{eq:dir}\\
+خطوة $0.01$ في الوعاء & $2.8036$ & $2.8$ من \eqref{eq:gd} بلا الباقي\\
+اتّجاه عشوائيّ، $n=785$ & $0.0286$ & $0.0285$\\
+انجراف الخلايا، $q=0.3$ (ميكرون في الثانية) & $1.44\pm0.04$ & $1.47$ من \eqref{eq:drift}\\
+تدرّج العصبون والفاحص، أكبر فرق & $10^{-13}$ & 0 من \eqref{eq:gradE}\\\bottomrule
+\end{tabular}\end{center}
+\en{\texttt{slope.py}} يختبر المشتقّات بالفروق، و\en{\texttt{cell.py}} يجعل البكتيريا تسبح، و\en{\texttt{learn.py}} يعلّم العصبون. والأمر \en{\texttt{python run\_all.py}} يعيد كلّ شيء من البداية.
+
+\section{ماذا نحمل معنا}
+المشتقّة تقول كم يتغيّر الناتج إذا تحرّك المقبض قليلًا، لأنّ كلّ آلة ملساء من قريب خطّيّة. وفي السلسلة تُضرب المشتقّات.
+
+التدرّج سهم من كلّ المشتقّات. يشير إلى أشدّ صعود، وطوله مقدار هذا الصعود، والميل في أيّ اتّجاه آخر ظلّه عليه. وخطوة صغيرة عكسه تنزل.
+
+ولا نحتاج أن نرى العالم كلّه لنتحسّن. البكتيريا تقارن الآن بما قبل قليل، والعصبون يسأل كلّ وزن عن ذنبه، ثمّ يخطو كلاهما، ثمّ يسأل من جديد.
+
+\textbf{الديون.} حجم الخطوة والوديان الخادعة (المحاضرة 8)، ومشتقّات يحسبها الحاسوب وحده (المحاضرة 6)، والسلسلة في شبكة عميقة (المحاضرة 12).
+
+\section{المسائل}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{من التعريف.} (أ) أوجد مشتقّة $f(w)=1/w$ من التعريف \ref{def:der}، لـ$w\ne0$. (ب) أين هي الأرض مستوية؟ (ج) لماذا لا مشتقّة للدالّة $|w|$ عند الصفر؟
+\item \textbf{القواعد.} (أ) استنتج مشتقّة $w^3$ من قاعدة الضرب. (ب) أوجد مشتقّة $(w^2+1)^3$ عند $w=1$ بقاعدة السلسلة.
+\item \textbf{كم خطوة؟} ننزل على $f(w)=w^2$ بالقاعدة \eqref{eq:rule}. (أ) بيّن أنّ $w_k=(1-2\eta)^k\,w_0$ بعد $k$ خطوة. (ب) لأيّ $\eta$ نصل إلى الصفر؟ وماذا يحدث عند $\eta=1$؟ (ج) بـ$\eta=0.1$، كم خطوة تكفي ليصير $w$ أصغر ألف مرّة؟
+\item \textbf{على الخريطة.} $f=w_1^2+w_1w_2+2w_2^2$، ونحن عند $(1,-1)$. (أ) أوجد التدرّج وأشدّ ميل. (ب) ما الميل في اتّجاه السهم $(3,4)$؟ (ج) أين نمشي ليبقى الارتفاع كما هو؟
+\item \textbf{الخليّة والزمن.} التركيز $c=c_0\,e^{x/\ell}$ حيث $\ell=20$ مليمترًا، ومشتقّة $e^{x}$ هي $e^{x}$. الخليّة طولها 2 ميكرون وسرعتها 20 ميكرونًا في الثانية، وتسبح على طول التدرّج. (أ) ما التغيّر النسبيّ $\frac1c\frac{dc}{dt}$؟ (ب) قارن الفرق النسبيّ بين طرفيها بما تلقاه في ثانيتين من السباحة. (ج) وإذا مال طريقها $60^\circ$ عن التدرّج؟
+\item \textbf{أفضل خطوة.} للوعاء $w_1^2+2w_2^2$ من $(1,1)$. (أ) أوجد $\eta$ التي تجعل \eqref{eq:big} أصغر ما يمكن. (ب) أين نصل وما الارتفاع؟ (ج) بيّن أنّ التدرّج في المكان الجديد عموديّ على القديم. هل هذه مصادفة؟
+\item \textbf{تصحيح واحد.} عصبون يصحّح بـ\eqref{eq:lms} على صورة واحدة. (أ) بيّن أنّ الفرق الجديد $(1-2\eta|\x|^2)(s-y)$. (ب) لأيّ $\eta$ يصيب من أوّل مرّة؟ اختبر الجواب بمثالنا. (ج) ولأيّ $\eta$ يكبر الخطأ؟
+\item \textbf{بالبرنامج.} (أ) اكتب $E$ و$\nabla E$ لتمييز 2 من 3. (ب) اعرض خمسة من أعداد التدرّج على الفاحص. (ج) انزل خمسين خطوة بـ$\eta=0.01$ ثمّ $0.04$ ثمّ $0.05$. (د) فسّر ما حدث في الأخيرة.
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}[leftmargin=*]
+\item (أ) نوحّد المقام:
+\[\frac1h\Big(\frac1{w+h}-\frac1w\Big)=\frac1h\cdot\frac{w-(w+h)}{w(w+h)}=\frac{-1}{w(w+h)}\ \longrightarrow\ -\frac1{w^2}.\]
+اختُصرت $h$ قبل أن نذهب بها إلى الصفر. ونتأكّد عند $w=2$ بخطوة $0.01$: $(1/2.01-1/2)/0.01=-0.2488$، والصيغة $-0.25$. (ب) لا مكان: $-1/w^2$ لا تكون صفرًا أبدًا. الدالّة تنزل دائمًا ولا تصل. (ج) الكسر $|h|/h$ يساوي $+1$ لكلّ $h>0$ و$-1$ لكلّ $h<0$. فلا عدد واحد يقترب منه في الجهتين. كبّر الزاوية كما تشاء، تبق زاوية.
+\item (أ) $w^3=w^2\cdot w$، فالمشتقّة $2w\cdot w+w^2\cdot1=3w^2$. (ب) الداخل $w^2+1=2$ ومشتقّته $2w=2$. والتكعيب عند 2 مشتقّته $3\cdot2^2=12$. فالجواب $2\cdot12=24$.
+\item (أ) $f'(w)=2w$، فـ$w'=w-2\eta w=(1-2\eta)\,w$. كلّ خطوة تضرب في العدد نفسه، وبعد $k$ خطوة $(1-2\eta)^k$. (ب) نصل إذا كان $|1-2\eta|<1$، أي $0<\eta<1$. وعند $\eta=\frac12$ نصل بخطوة واحدة. وعند $\eta=1$ يصير $w'=-w$: نقفز بين جانبي الوادي إلى الأبد على الارتفاع نفسه. وفوق 1 نبتعد. (ج) نحتاج $0.8^k<10^{-3}$. $0.8^{30}=0.00124$ و$0.8^{31}=0.00099$. إذن 31 خطوة.
+\item (أ) $\partial f/\partial w_1=2w_1+w_2=1$ و$\partial f/\partial w_2=w_1+4w_2=-3$. فـ$\nabla f=(1,-3)$، وأشدّ ميل $\sqrt{1+9}=\sqrt{10}\approx3.2$ في اتّجاهه. (ب) نجعل الطول 1: $\uu=(3,4)/5$. ثمّ $(1,-3)\cdot(3,4)/5=(3-12)/5=-1.8$. ننزل. ومن نسي القسمة على 5 وجد $-9$، وهو أكبر من أشدّ ميل، فعرف أنّه أخطأ. (ج) سهم عموديّ على $(1,-3)$: $(3,1)$ أو عكسه، لأنّ $3-3=0$.
+\item (أ) بقاعدة السلسلة $dc/dx=c/\ell$، ومن \eqref{eq:time} $dc/dt=v\,c/\ell$. فـ$\frac1c\frac{dc}{dt}=\dfrac{20\times10^{-6}}{20\times10^{-3}}=10^{-3}$ في الثانية. (ب) بين الطرفين $\dfrac{2\times10^{-6}}{20\times10^{-3}}=10^{-4}$. وفي ثانيتين $2\times10^{-3}$، أي 20 مرّة أكثر. الذاكرة تجعل الخليّة كأنّ طولها 40 ميكرونًا. وفي الثانيتين تمرّ بها جزيئات أكثر، فيصغر التأرجح أيضًا. (ج) نضرب في $\cos60^\circ=\frac12$: $5\times10^{-4}$ في الثانية.
+\item (أ) نشتقّ \eqref{eq:big} بالنسبة إلى $\eta$ بقاعدة السلسلة: $-4(1-2\eta)-16(1-4\eta)=72\eta-20$. وهي صفر عند $\eta=\frac{20}{72}=\frac5{18}\approx0.28$. وهي سالبة قبله موجبة بعده، فهو قيمة صغرى حقًّا. (ب) المكان $(1-\frac{10}{18},\ 1-\frac{20}{18})=(\frac49,-\frac19)$، والارتفاع $\frac{16}{81}+\frac2{81}=\frac29\approx0.22$. من 3 إلى $0.22$ بخطوة واحدة، ولم نصل إلى الصفر، لأنّ السهم لا يشير إلى الوادي. (ج) التدرّج الجديد $(\frac89,-\frac49)$، وجداؤه مع $(2,4)$ هو $\frac{16}9-\frac{16}9=0$. وليست مصادفة: لو بقي للميل في اتّجاه السير قيمة، لنزلنا أكثر بخطوة أطول أو أقصر. وهذه الخطوة $\Theta$ التي اقترحها كوشي.
+\item (أ) $s'=\w'\cdot\x=s-2\eta(s-y)\,\x\cdot\x$، فـ$s'-y=(s-y)-2\eta|\x|^2(s-y)$. (ب) $1-2\eta|\x|^2=0$، أي $\eta=\dfrac1{2|\x|^2}$. وفي مثالنا $|\x|^2=1+4=5$، فـ$\eta=\frac1{10}$. لهذا أصبنا بالضبط. (ج) الخطأ يكبر إذا كان $|1-2\eta|\x|^2|>1$، أي $\eta>1/|\x|^2$. صورة أكثر حبرًا تحتاج إلى خطوة أصغر.
+\item البرنامج:
+\begin{english}\begin{lstlisting}
+import numpy as np
+def pick(z):                                                   # 2 and 3; last input 1 for b
+    k = (z['y'] == 2) | (z['y'] == 3); X = z['X'][k].reshape(-1, 784) / 255
+    return np.hstack([X, np.ones((len(X), 1))]), np.where(z['y'][k] == 3, 1., -1.)
+(X, y), (T, t) = pick(np.load('train.npz')), pick(np.load('test.npz'))   # made by get.py
+E = lambda w: ((X @ w - y) ** 2).mean()                        # the error
+grad = lambda w: 2 * (X @ w - y) @ X / len(X)                  # (a) one line
+
+w, h = np.random.default_rng(1).normal(0, .02, 785), 1e-5      # (b) the checker, for five weights
+for i in (100, 300, 400, 500, 784):
+    s = np.zeros(785); s[i] = h
+    print(i, round((E(w + s) - E(w - s)) / (2 * h), 6), round(grad(w)[i], 6))
+for eta in (.01, .04, .05):                                    # (c), (d) fifty steps
+    w = np.zeros(785)
+    for k in range(50): w -= eta * grad(w)
+    print(eta, E(w), 100 * (np.sign(T @ w) == t).mean())
+\end{lstlisting}\end{english}
+يطبع لكلّ وزن من الخمسة عددين متساويين حتّى الخانة السادسة، مثل \en{\texttt{300 -0.200239 -0.200239}}. ثمّ لكلّ خطوة $E$ والصواب بالمئة: بـ$0.01$ نجد $0.160$ و$96.4$، وبـ$0.04$ نجد $0.133$ و$96.95$، وبـ$0.05$ يصير $E$ نحو 3000 والصواب 50. (د) $E$ وعاء في 785 بُعدًا. في كلّ اتّجاه من اتّجاهاته الرئيسة يُضرب البعد عن الأسفل كلّ خطوة في عدد ثابت، كما في المسألة 3. والاتّجاه الأشدّ انحناء هو أوّل ما ينفجر. الحدّ هنا $\eta=0.046$، وسنحسبه في المحاضرة الثامنة. ولأنّ انحناء هذا الوعاء موجب في كلّ اتّجاه، فالباقي في \eqref{eq:gd} موجب دائمًا: الواقع أعلى من الوعد.
+\end{enumerate}
+
+\section*{الأسماء ومصادرها}
+الأسماء العربيّة من المعاجم، ومعها الاسم الإنجليزيّ الذي تجدونه في الكتب والأوراق. الرموز: \en{A} المعاجم الموحّدة للمنظّمة العربيّة للتربية والثقافة والعلوم (\en{ALECSO})، و\en{D} مجمع اللغة العربيّة بدمشق، و\en{C} مجمع القاهرة، و\en{M} المعجم الطبّيّ الموحّد، و\en{S} معجم سدايا «سِوار»، و\en{U} معجم حكومة الإمارات \cite{arabterm}. والشرطة: لم نجد الاسم نفسه في المعاجم، فاستعملنا الشائع.
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{3.5cm}ll@{\hspace{5mm}}>{\raggedleft\arraybackslash}p{3.5cm}ll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+المشتقّة & \en{derivative} & \en{C D} & خطأ التدوير & \en{rounding error} & \en{D M}\\
+النهاية & \en{limit} & \en{D} & المشتقّة الجزئيّة & \en{partial derivative} & \en{A C}\\
+الدالّة & \en{function} & \en{A D C} & التدرُّج & \en{gradient} & \en{A D}\\
+معدّل التغيّر & \en{rate of change} & \en{D} & المشتقّة الاتّجاهيّة & \en{directional derivative} & \en{C}\\
+الميل & \en{slope} & \en{A D} & خطّ تساوي الارتفاع & \en{contour line} & \en{A}\\
+قاعدة السلسلة & \en{chain rule} & \en{D S} & النزول التدرّجيّ & \en{gradient descent} & \en{S}\\
+الدالّة المركّبة & \en{composite function} & \en{A D} & معدّل التعلّم & \en{learning rate} & \en{S U A}\\
+القيمة الصغرى & \en{minimum} & \en{D C} & الانجذاب الكيميائيّ & \en{chemotaxis} & \en{A M}\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{mk} R. M. Macnab, D. E. Koshland, Jr., \emph{The gradient-sensing mechanism in bacterial chemotaxis}, Proc. Natl. Acad. Sci. USA \textbf{69}, 2509 (1972). \href{https://doi.org/10.1073/pnas.69.9.2509}{doi:10.1073/pnas.69.9.2509}
+\bibitem{berg} H. C. Berg, D. A. Brown, \emph{Chemotaxis in Escherichia coli analysed by three-dimensional tracking}, Nature \textbf{239}, 500 (1972). \href{https://doi.org/10.1038/239500a0}{doi:10.1038/239500a0}
+\bibitem{locsei} J. T. Locsei, \emph{Persistence of direction increases the drift velocity of run and tumble chemotaxis}, J. Math. Biol. \textbf{55}, 41 (2007). \href{https://arxiv.org/abs/0706.3589}{arXiv:0706.3589}
+\bibitem{cauchy} A. Cauchy, \emph{M\'ethode g\'en\'erale pour la r\'esolution des syst\`emes d'\'equations simultan\'ees}, C. R. Acad. Sci. Paris \textbf{25}, 536 (1847).
+\bibitem{lem} C. Lemar\'echal, \emph{Cauchy and the gradient method}, Doc. Math. Extra Vol. ISMP, 251 (2012).
+\bibitem{wh} B. Widrow, M. E. Hoff, \emph{Adaptive switching circuits}, IRE WESCON Convention Record, Part 4, 96 (1960).
+\bibitem{mad} S. Abdleazeem, E. El-Sherif, \emph{Arabic handwritten digit recognition}, Int. J. Doc. Anal. Recognit. \textbf{11}, 127 (2008). \href{https://doi.org/10.1007/s10032-008-0073-5}{doi:10.1007/s10032-008-0073-5}. The pictures of digits (MADBase).
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}
+\end{english}\end{thebibliography}
+\end{document}

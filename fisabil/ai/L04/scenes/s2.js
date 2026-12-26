@@ -1,0 +1,37 @@
+// s2.js: lines 201-213, step 2: against the slope, the step goes down (proof), flat ground at the lowest place, hills and other valleys, how a computer takes a derivative and why a smaller step is not always better
+import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, cl, lerp, line, arrow, dot, ring, rrect, poly, alpha, TAU, PI, num, group, clip } from 'board';
+import { wr, pop, fade, page, term, hang, tick, cross, w, OK, BAD, CU, ST, SL, DN, RE, SIM, plot, curve, person, fogland, ridge, X } from './kit.js'; import { TM, debt } from 'parts'; const P = 1;
+const V = u => .55 * (u - 2) ** 2 + .8, dV = u => 1.1 * (u - 2);
+const VP = () => plot(120, 220, 900, 700, [-2, 6, 0, 9.4], {}), walker = (F, u) => person(F.X(u), F.Y(V(u)) - 88, .74, '#8a4b3a', { face: 0 }), slope = (F, u, p = 1, d = 1) => line([[F.X(u - d), F.Y(V(u) - d * dV(u))], [F.X(u + d), F.Y(V(u) + d * dV(u))]], { c: SL, w: 9, p });
+const signs = () => {
+  page(P, A`نريد: أسفل مكان، ولا نعرف إلّا الميل`, { goalAt: ['201', 'w4'] }); const t = B.T, F = VP(), neg = on('202', 'w10'), rl = on('203', -.02); let u = 5.2; if (on('202', 'w7')) u = lerp(5.2, 4.3, ss(w('202', 7), w('202', 9) + .4, t)); if (neg) { u = -1.2; if (on('202', 'w12')) u = lerp(-1.2, -.3, ss(w('202', 12), w('202', 14) + .4, t)); } if (rl) { u = -.3; let k = 0; for (const f of ['w3', 'w6', 'w11', 'w15']) { const s = q('203', f, .8); u = lerp(u, u - .35 * dV(u), s); } }
+  curve(F, V); slope(F, u); walker(F, u); if (!rl) { if (on('202', -.02)) { wr(A`المشتقّة موجبة`, X, 330, 84, '202', 'w1', { c: SL }); wr(A`نمشي إلى اليسار`, X, 455, 72, '202', 'w7'); wr(A`المشتقّة سالبة`, X, 610, 84, '202', 'w10', { c: SL }); wr(A`نمشي إلى اليمين`, X, 735, 72, '202', 'w12'); wr(A`دائمًا عكس المشتقّة`, X, 900, 90, '202', 'w15', { c: DN }); } return; }
+  wr(M`w'=w-\Gr{\eta}\,\Y{f'(w)}`, X, 400, 92, '203', 'w3', { al: 'r' }); wr(A`{m|w'}: المكان الجديد`, X, 540, 68, '203', 'w4', { c: K.s }); wr(A`{m|w}: القديم`, X, 640, 68, '203', 'w6', { c: K.s }); wr(A`{m|\Gr{\eta}}: إيتا، عدد موجب صغير`, X, 760, 68, '203', 'w11', { c: DN }); wr(A`كم نخطو`, X, 870, 76, '203', 'w15', { c: DN });
+};
+const proof = () => {
+  page(P, null); const t = B.T, e = M`f(w-\Gr{\eta}\,\Y{f'})=f(w)-\Gr{\eta}\,(\Y{f'})^2+\Pu{r}`, z = 112, x = 960 - B.wd(e, z) / 2; wr(A`هل ننزل حقًّا؟`, X, 220, 92, '204', 'w1', { c: K.y }); wr(M`f(w+\Or{h})=f(w)+\Y{f'}\,\Or{h}+\Pu{r}`, 960, 370, 96, '204', 'w4', { al: 'c' }); wr(M`\Or{h}=-\Gr{\eta}\,\Y{f'}`, 960, 510, 96, '204', 'w5', { al: 'c' }); wr(e, 960, 690, z, '204', 'w10', { al: 'c', d: 4 });
+  const G = B.span(e, x, 690, z, 11, 19); if (on('205', -.02)) { wr(A`لا يكون سالبًا`, 1080, 850, 70, '205', 'w1', { al: 'c', c: DN }); wr(A`يختفي قبل غيره`, 1640, 850, 62, '205', 'w5', { al: 'c', c: RE }); wr(A`خطوة صغيرة بما يكفي: ننزل`, 960, 1020, 100, '205', 'w16', { al: 'c', c: K.y }); tick(260, 990, 90, q('205', 'w19', .5), OK); }
+};
+const flat = () => {
+  page(P, null); const t = B.T, F = VP(); curve(F, V); slope(F, 2, q('206', 'w5', .7), 1.6); walker(F, 2); wr(M`f'(w)=0`, X, 360, 130, '206', 'w6', { al: 'r', c: SL }); wr(A`لو لم تكن صفرًا؟`, X, 530, 76, '206', 'w8'); wr(A`لنزلنا خطوة أخرى!`, X, 640, 76, '206', 'w13', { c: K.y }); term(A`القيمة الصغرى`, A`minimum`, X, 1035, 110, '206', 'w19', { id2: '9206', f2: 0 });
+};
+const H2 = x => 640 - 210 * Math.exp(-(((x - 1240) / 170) ** 2)) + 90 * Math.exp(-(((x - 1620) / 130) ** 2)) + 250 * Math.exp(-(((x - 560) / 210) ** 2)) + 20 * Math.sin(x * .004);
+const traps = () => {
+  page(P, null); const t = B.T, two = on('208', -.02), g = B.g, L = []; for (let x = 0; x <= 1920; x += 12) L.push([x, H2(x)]); poly([...L, [1920, 1080], [0, 1080]], '#33505c'); line(L, { c: '#7fa9bb', w: 8 }); const top = 1240, px = two ? lerp(1240, 1622, ss(at('208'), w('208', 4), t)) : 1240; person(px, H2(px) - 105, .9, '#8a4b3a', { face: 0 });
+  if (!two) { line([[top - 190, H2(top)], [top + 190, H2(top)]], { c: SL, w: 9, p: q('207', 'w6', .7) }); wr(M`f'=0`, top + 190, 300, 110, '207', 'w7', { al: 'c', c: SL }); wr(A`الصفر يقول: أرض مستوية`, 960, 960, 92, '207', 'w9', { al: 'c' }); wr(A`ولا يقول أكثر`, 960, 1050, 72, '207', 'w14', { al: 'c', c: K.s }); return; }
+  const f = q('208', 'w4', 1); if (f > 0) { g.save(); const G = g.createRadialGradient(px, H2(px) - 40, 90, px, H2(px) - 40, 420); G.addColorStop(0, 'rgba(92,112,122,0)'); G.addColorStop(1, 'rgba(92,112,122,.82)'); g.globalAlpha *= f; g.fillStyle = G; g.fillRect(0, 88, 1920, 992); g.restore(); } wr(A`وادٍ أعمق؟`, 560, 760, 90, '208', 'w9', { al: 'c' }); wr(A`والميل لا يخبركم`, X, 230, 84, '208', 'w11', { c: K.y }); debt(600, 300, fade('208', 'w15'), A`الوديان: المحاضرة {m|8}`, 50);
+};
+const DG = [[0, M`10^{0}`], [-4, M`10^{-4}`], [-8, M`10^{-8}`], [-12, M`10^{-12}`]], EV = SIM.error.filter(r => r[0] <= 1.01 && r[0] > 2e-15);
+const EP = () => plot(230, 210, 820, 700, [0, 14.6, -12.4, 1], { gx: [[0, M`10^{0}`], [4, M`10^{-4}`], [8, M`10^{-8}`], [12, M`10^{-12}`]], gy: DG, z: 48 });
+const pts = (F, c) => EV.map(r => [F.X(-Math.log10(r[0])), F.Y(Math.log10(Math.max(r[c], 1e-13)))]);
+const machine = () => {
+  page(P, null); const t = B.T, F = EP(), a = pts(F, 1), b = pts(F, 2); put(A`الخطوة {m|\Or{h}}`, 640, 1045, 58, { al: 'c', c: K.s }); put(A`الخطأ`, 230, 185, 58, { al: 'l', c: K.s });
+  const p = .02 + .52 * q('210', 'w1', 2.4, v => v) + .48 * lin(w('210', 7), w('210', 13), t); if (on('210', -.02)) { line(a, { c: ST, w: 6, p, a: .8 }); a.forEach((v, i) => { if (p * a.length > i) dot(...v, 9, ST); }); }
+  if (on('212', -.02)) { const p2 = lin(w('212', 8), at('212', 'e'), t); line(b, { c: K.c, w: 6, p: p2, a: .8 }); b.forEach((v, i) => { if (p2 * b.length > i) dot(...v, 9, K.c); }); }
+  if (!on('210', -.02)) { wr(A`كيف يحسب الحاسوب؟`, X, 290, 70, '209', 'w1', { c: K.y }); wr(M`\frac{f(w+\Or{h})-f(w)}{\Or{h}}`, X, 500, 84, '209', 'w5', { al: 'r' }); wr(A`خطوة صغيرة`, X, 690, 72, '209', 'w6', { c: ST }); wr(A`أصغر ما نستطيع؟`, X, 850, 80, '209', 'w10'); return; }
+  if (!on('211', -.02)) { wr(A`يصغر الخطأ`, X, 380, 92, '210', 'w3', { c: OK }); wr(A`ثمّ يكبر!`, X, 540, 110, '210', 'w9', { c: BAD }); return; }
+  if (!on('212', -.02)) { wr(A`الحاسوب يحفظ`, X, 270, 76, '211', 'w2'); wr(A`نحو {m|16} رقمًا`, X, 375, 76, '211', 'w4', { c: K.y }); wr(M`\ \ 1.414213562373\,\Y{116}`, X, 560, 64, '211', 'w9', { al: 'r' }); wr(M`-1.414213562373\,\Y{095}`, X, 650, 64, '211', 'w10', { al: 'r' }); line([[1260, 690], [1850, 690]], { c: K.s, w: 5, p: q('211', 'w12', .4) }); wr(M`0.000000000000\,\Rd{021}`, X, 770, 64, '211', 'w13', { al: 'r' }); wr(A`خطأ التدوير`, X, 930, 84, '211', 'w17', { c: BAD }); return; }
+  if (!on('213', -.02)) { wr(A`خطوتان: أمام وخلف`, X, 270, 66, '212', 'w2', { c: K.c }); wr(M`\frac{f(w+\Or{h})-f(w-\Or{h})}{2\Or{h}}`, X, 470, 76, '212', 'w7', { al: 'r' }); wr(A`أفضل خطأ:`, X, 660, 66, '212', 'w14'); wr(M`6\times10^{-9}\ \to\ \Cy{5\times10^{-12}}`, X, 780, 66, '212', 'w16', { al: 'r' }); wr(A`أصغر {m|1000} مرّة وأكثر`, X, 900, 62, '212', 'w18', { c: K.y }); return; }
+  wr(A`الفاحص`, X, 300, 120, '213', 'w3', { c: K.y }); wr(M`\frac{f(w+\Or{h})-f(w-\Or{h})}{2\Or{h}}`, X, 500, 76, '213', 'w3', { al: 'r' }); wr(A`كلّ مشتقّة بأيدينا`, X, 720, 72, '213', 'w5'); wr(A`نعرضها عليه أوّلًا`, X, 830, 72, '213', 'w11'); tick(1290, 960, 100, q('213', 'w14', .5), OK);
+};
+export const s2 = [{ n: 'signs', from: '201', f: signs }, { n: 'proof', from: '204', f: proof }, { n: 'flat', from: '206', f: flat }, { n: 'traps', from: '207', f: traps }, { n: 'machine', from: '209', f: machine }];
