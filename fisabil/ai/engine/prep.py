@@ -19,8 +19,8 @@ def pid(d):
 # ---------- formulas ----------
 PRE = r'''\documentclass[10pt]{article}\usepackage{amsmath,amssymb,xcolor}\usepackage[euler-digits]{eulervm}\usepackage[T1]{fontenc}\usepackage{euler}
 \renewcommand{\rmdefault}{eur}\DeclareSymbolFont{operators}{U}{eur}{m}{n}\AtBeginDocument{\renewcommand{\hbar}{\mathord{\rlap{\kern.02em\raise.53em\hbox{\vrule width.34em height.045em depth0pt}}h}}}
-\definecolor{y}{HTML}{FFD24A}\definecolor{c}{HTML}{5CC8EA}\definecolor{r}{HTML}{FF6A5C}\definecolor{g}{HTML}{86D98F}\definecolor{s}{HTML}{8EA3AE}\definecolor{o}{HTML}{FFAB5E}\definecolor{p}{HTML}{C7A2FF}\definecolor{w}{HTML}{F4F1E6}\definecolor{k}{HTML}{FF9FC6}\definecolor{t}{HTML}{1FD1A7}
-\newcommand{\Y}[1]{{\color{y}#1}}\newcommand{\Cy}[1]{{\color{c}#1}}\newcommand{\Rd}[1]{{\color{r}#1}}\newcommand{\Gr}[1]{{\color{g}#1}}\newcommand{\Sl}[1]{{\color{s}#1}}\newcommand{\Or}[1]{{\color{o}#1}}\newcommand{\Pu}[1]{{\color{p}#1}}\newcommand{\Pk}[1]{{\color{k}#1}}\newcommand{\Wh}[1]{{\color{w}#1}}\newcommand{\Te}[1]{{\color{t}#1}}
+\definecolor{y}{HTML}{FFD24A}\definecolor{c}{HTML}{5CC8EA}\definecolor{r}{HTML}{FF6A5C}\definecolor{g}{HTML}{86D98F}\definecolor{s}{HTML}{8EA3AE}\definecolor{o}{HTML}{FFAB5E}\definecolor{p}{HTML}{C7A2FF}\definecolor{w}{HTML}{F4F1E6}\definecolor{k}{HTML}{FF9FC6}\definecolor{t}{HTML}{1FD1A7}\definecolor{b}{HTML}{6F9BFF}
+\newcommand{\Y}[1]{{\color{y}#1}}\newcommand{\Cy}[1]{{\color{c}#1}}\newcommand{\Rd}[1]{{\color{r}#1}}\newcommand{\Gr}[1]{{\color{g}#1}}\newcommand{\Sl}[1]{{\color{s}#1}}\newcommand{\Or}[1]{{\color{o}#1}}\newcommand{\Pu}[1]{{\color{p}#1}}\newcommand{\Pk}[1]{{\color{k}#1}}\newcommand{\Wh}[1]{{\color{w}#1}}\newcommand{\Te}[1]{{\color{t}#1}}\newcommand{\Bl}[1]{{\color{b}#1}}
 \newcommand{\dd}{\mathrm{d}}\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\un}[1]{\,\mathrm{#1}}
 \DeclareMathOperator{\sgn}{sgn}\DeclareMathOperator{\Ree}{Re}
 \pagestyle{empty}\hoffset=-1in\voffset=-1in\newbox\q\newwrite\W\immediate\openout\W=w.txt

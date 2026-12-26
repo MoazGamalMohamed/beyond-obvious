@@ -20,6 +20,6 @@ v = Ti @ np.array([0, 1, 0]); v /= abs(v).max()
 R['screen'] = dict(S=S.round(4).tolist(), white=(S @ w).round(3).tolist(), twice=float(abs(S @ S - S).max()), det=float(np.linalg.det(S)), rank=int(np.linalg.matrix_rank(S, tol=1e-6)), lost=v.round(4).tolist(), S_of_lost=float(abs(S @ v).max()))
 srgb = lambda c: [int(round(255 * (12.92 * u if u <= .0031308 else 1.055 * u ** (1 / 2.4) - .055))) for u in np.clip(c, 0, 1)]; lin = lambda c: np.array([(u / 255 / 12.92 if u / 255 <= .04045 else ((u / 255 + .055) / 1.055) ** 2.4) for u in c])
 best = None                                                                       # a pink and the colour farthest from it on the line that Dalton cannot see along
-for name, c in dict(pink=[245, 130, 170], red=[214, 60, 60]).items():
+for name, c in dict(pink=[230, 100, 200], red=[214, 60, 60]).items():
     c0 = lin(c); t = np.linspace(-1.5, 1.5, 3001); ok = [s for s in t if ((c0 + s * v) >= 0).all() and ((c0 + s * v) <= 1).all()]; R[name] = [dict(t=round(float(s), 3), linear=(c0 + s * v).round(4).tolist(), srgb=srgb(c0 + s * v), dalton=srgb(S @ (c0 + s * v))) for s in (ok[0], 0, ok[-1])]
 json.dump(R, open(sys.argv[1], 'w'), indent=1); print(json.dumps(R, indent=1))
