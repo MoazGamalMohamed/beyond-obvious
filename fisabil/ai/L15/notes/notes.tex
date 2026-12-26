@@ -1,0 +1,220 @@
+% notes.tex: written notes of Lecture 15 of the course on artificial intelligence (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\newcommand{\h}{\mathbf h}\newcommand{\g}{\mathbf g}\newcommand{\vel}{\mathbf v}\newcommand{\num}[1]{#1}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 15}}\fancyhead[L]{\small\textarabic{الالتفاف}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\newcommand{\vh}{\hat v}\newcommand{\rb}{\bar r}\newcommand{\vb}{\bar v}\newcommand{\ev}{\mathbf e}\newcommand{\T}{^{\top}}\newcommand{\pa}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\dd}{\mathbf d}\newcommand{\qq}{\mathbf q}\newcommand{\gb}{\mathbf g}\newcommand{\lmax}{\lambda_{\max}}\newcommand{\lmin}{\lambda_{\min}}
+\newcommand{\rl}[1]{\left[#1\right]_{+}}
+
+
+\newcommand{\dl}{\boldsymbol\delta}\newcommand{\s}{\mathbf s}
+\newcommand{\gB}{\g_{B}}\newcommand{\cE}[1]{\left\langle #1\right\rangle}\newcommand{\sg}{\sigma_{g}}
+\begin{center}{\LARGE\bfseries الالتفاف: عَصَبون ينظر إلى رقعة}\\[7pt]{\large الذكاء الاصطناعيّ من الصفر (\en{Artificial intelligence from zero})، المحاضرة 15}\end{center}
+
+\section*{خريطة المحاضرة}
+في آخر الخمسينيّات وضع هيوبل وفيزل سلكًا قرب عَصَبون في دماغ قطّة، وعرضا على عينها نقاطًا ساعات، فبقي شبه صامت. ثمّ أدخلا شريحة زجاج، فانطلق. يقول هيوبل في محاضرة نوبل \cite{hubel}:
+\quo{The response had nothing to do with the black dot.}
+كانت حافة الزجاج: خطّ رفيع من الظلّ في اتّجاه محدّد. فالعَصَبون الذي يرى لا ينظر إلى الصورة كلّها، بل إلى رقعة منها. وشبكتنا في المحاضرة الثالثة عشرة ينظر كلّ عَصَبون فيها إلى كلّ النقاط، ولمّا حرّكنا الرقم أربع نقاط أخطأت في $63\%$. فماذا نكسب إذا نظر العَصَبون إلى رقعة، ومشى بأوزانه نفسها على الصورة؟
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.0cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{3.8cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & ماذا يرى عَصَبون ينظر إلى رقعة؟ & التغيّر: وزنان يكتبان المشتقّة & لماذا الأوزان نفسها في كلّ مكان؟\\
+2 & من يفرض الأوزان المتساوية؟ & التناظر: من احترم النقل فهو التفاف، والعكس (المبرهنة \ref{thm:ring}) & وما قوّة هذا المشي؟\\
+3 & كيف نجد رقمًا في ضجيج أقوى منه؟ & أحسن الأوزان صورة المطلوب نفسه (المبرهنة \ref{thm:mf})، وجدار عند $\sqrt{2\ln M}$ & وجدنا «أين»، ونحن نسأل «هل»\\
+4 & كيف نقرأ الرقم أينما وقع؟ & أعلى جواب لا يتغيّر بالنقل (المبرهنة \ref{thm:max}) & ماذا خسرنا؟\\
+5 & ما الثمن؟ & ضاع ترتيب القطع & شبكة تعرف كيف تتركّب القطع\\\bottomrule
+\end{tabular}\end{center}
+
+الأحرف: $x_i$ ضوء النقطة $i$ في سطر، و$x_{ij}$ ضوء النقطة في السطر $i$ والعمود $j$ من صورة ضلعها $N$. $w_d$ أو $w_{uv}$ أوزان الرقعة، وضلعها $F$، ونكتبها عمودًا واحدًا $\w$ حين لا يهمّ شكلها. $s$ الجواب قبل المقوّم الخطّيّ، ويحمل مكانه: $s_i$ أو $s_{ij}$ أو $s_p$. $W$ مصفوفة طبقة كاملة، و$T$ النقل بنقطة واحدة. $k$ العدد الموجيّ. $\sigma$ الانحراف المعياريّ لضجيج النقطة الواحدة، و$\rho$ الإشارة على الضجيج، و$M$ عدد الأماكن. $h$ أعلى جواب، و$L$ الخسارة. الصور من \en{MADBase} \cite{maddata}.
+
+\section{عَصَبون يمشي}
+\want{أن نجد حافة، أي مكانًا يتغيّر فيه الضوء فجأة.}
+سطر من صورة: ظلام ثمّ نور، $x=(0,0,0,0,1,1,1,1)$. عَصَبون ينظر إلى نقطتين متجاورتين بوزنين $-1$ و$+1$:
+\begin{equation}\label{eq:diff}s_i=(-1)\,x_i+(+1)\,x_{i+1}=x_{i+1}-x_i .\end{equation}
+في الظلام $0$، وفي النور $0$، وعند الحافة وحدها $1$. وهذا الفرق نعرفه من المحاضرة السابعة: هو الميل حين تكون الخطوة نقطة واحدة. فالعَصَبون هنا مشتقّة مكتوبة بوزنين، ولا يهمّه كم الضوء، بل كم يتغيّر. وضع الصورة في ضوء أقوى، أي أضف عددًا إلى كلّ النقاط، ولن يتغيّر جوابه.
+
+والصورة الكاملة لها سطور وأعمدة، فنأخذ رقعة $F\times F$ من الأوزان، ونمشي بها:
+\begin{equation}\label{eq:conv}s_{ij}=\sum_{u=0}^{F-1}\sum_{v=0}^{F-1}w_{uv}\,x_{i+u,\,j+v}\qquad(0\le i,j\le N-F) .\end{equation}
+$(i,j)$ زاوية الرقعة، أي المكان الذي نسأل عنه. و$(u,v)$ مكان الوزن داخل الرقعة. نضرب كلّ وزن في النقطة التي تحته ونجمع، ثمّ نخطو. والأماكن $N-F+1$ في كلّ اتّجاه. وأهمّ ما في المعادلة ما ليس فيها: $w_{uv}$ لا يحمل $i$ ولا $j$. الوزن لا يعرف أين هو.
+\fig{.98}{maps}{رقم سبعة ($x$) وثلاث خرائط له من \eqref{eq:conv} برقعة $3\times3$. الحواف القائمة (\en{upright edges}): عمود $-1$ وعمود $0$ وعمود $+1$. الأفقيّة (\en{level edges}): الرقعة نفسها بعد أن أدرناها. ومتوسّط التسعة (\en{mean of nine}): كلّ وزن $\frac19$. الأحمر موجب والأزرق سالب.}{fig:maps}
+الشكل \ref{fig:maps} يعرض ما نحصل عليه. والرقعة المتساوية الأوزان تعطي متوسّط الجيران، فتصير الصورة ضبابيّة كما في عدسة لم تُضبط.
+
+الاسم: هذا المشي هو الالتفاف (\en{convolution})، والرقعة مرشِّح (\en{filter}) أو نواة (\en{kernel})، والصورة الجديدة خريطة الخصائص (\en{feature map}). وفي كتب الرياضيات الالتفاف $\sum_d w_d\,x_{i-d}$ بإشارة ناقص، و\eqref{eq:conv} تسمّى فيها الارتباط المتقاطع (\en{cross-correlation}). الفرق أن نقلب الرقعة، وأوزاننا تُتعلّم فلا يهمّ من أين نعدّها (المسألة الرابعة).
+
+وعند طرف الصورة تخرج الرقعة منها. فإمّا أن نقف قبل الطرف كما في \eqref{eq:conv}، وإمّا أن نحيط الصورة بأصفار، وهذا هو التبطين (\en{padding}).
+\nextstep{نستعمل الأوزان نفسها في كلّ مكان. أهذه حيلة للتوفير، أم لها سبب؟}
+
+\section{التناظر}
+\want{أن نعرف من يفرض الأوزان المتساوية.}
+قوانين الفيزياء لا تتغيّر إذا نقلنا المختبر مترًا، والسبعة تبقى سبعة إذا نقلناها نقطة. فنطلب من الطبقة شيئًا واحدًا: إذا تحرّكت الصورة تحرّك الجواب معها. ولنبرهن بلا أطراف نأخذ $n$ نقطة على حلقة، والأدلّة تُحسب عليها: بعد $n-1$ تعود إلى $0$. والطبقة الخطّيّة العامّة $\s=W\x$ فيها $n^2$ وزنًا. والنقل بنقطة: $(T\x)_i=x_{i-1}$. والطلب «انقل ثمّ اسأل يساوي اسأل ثمّ انقل» هو
+\begin{equation}\label{eq:comm}W\,T=T\,W .\end{equation}
+\begin{thm}[التناظر والالتفاف]\label{thm:ring}لمصفوفة $W$ على حلقة من $n$ نقطة، هذه الثلاثة متكافئة:
+\emph{(أ)} $WT=TW$.
+\emph{(ب)} $W_{ij}=w_{j-i}$: الوزن يعتمد على المسافة وحدها، أي
+\begin{equation}\label{eq:ring}s_i=\sum_{d=0}^{n-1}w_d\,x_{i+d} .\end{equation}
+\emph{(ج)} كلّ موجة $e_k(j)=e^{ikj}$، حيث $k=2\pi m/n$ و$m=0,\dots,n-1$، تخرج من $W$ موجةً نفسها مضروبة في عدد. وهذا العدد
+\begin{equation}\label{eq:what}\hat w(k)=\sum_{d=0}^{n-1}w_d\,e^{ikd} .\end{equation}\end{thm}
+\begin{proof}\emph{(أ) $\Leftrightarrow$ (ب).} نحسب عنصرًا من كلّ جهة. $(TW)_{ij}=W_{i-1,\,j}$. و$T$ تنقل النقطة $j$ إلى $j+1$، فـ$(WT)_{ij}=W_{i,\,j+1}$. فالمساواة \eqref{eq:comm} تعني $W_{i,\,j+1}=W_{i-1,\,j}$ لكلّ $i$ و$j$، أي
+\[W_{i+1,\,j+1}=W_{ij} .\]
+كلّ قطر عدد واحد. نكرّرها حتّى يصير السطر $0$: $W_{ij}=W_{0,\,j-i}$، ونسمّي هذا العدد $w_{j-i}$. والعكس بالتعويض.
+
+\emph{(ب) $\Rightarrow$ (ج).} $\sum_dw_d\,e^{ik(i+d)}=e^{iki}\sum_dw_d\,e^{ikd}$، والدليل الدائر لا يضرّ لأنّ $e^{ikn}=1$. (في $e^{iki}$ الأوّل من الحرفين $i$ هو $\sqrt{-1}$، والثاني النقطة.)
+
+\emph{(ج) $\Rightarrow$ (أ).} $T$ أيضًا تضرب كلّ موجة في عدد، $e^{-ik}$. فـ$WT$ و$TW$ تعطيان النتيجة نفسها على كلّ موجة. والموجات $n$ متعامدة، فهي أساس، فالمصفوفتان متساويتان.\end{proof}
+\physics{من $n^2$ عددًا بقي $n$. لـ$n=12$: من $144$ بقي $12$. لم نختر الأوزان المتساوية، بل فرضها التناظر. ومصفوفة كهذه تسمّى دوّارة (\en{circulant}). و\emph{(ج)} يعرفها كلّ فيزيائيّ: ما يحترم النقل يحفظ العدد الموجيّ، كما يحفظ الفراغ المتجانس الزخم. فالمرشِّح لا يخلط الموجات، بل يعلي بعضها ويخفض بعضها، ومن هنا اسمه.}
+\fig{.52}{waves}{كم يتغيّر ارتفاع كلّ موجة بعد أن تعبر المرشِّح، على حلقة من 24 نقطة. الأشكال: قياس، بإدخال الموجة في الطبقة. الخطوط: \eqref{eq:what}، وهي $2|\sin(k/2)|$ للفرق بين الجارين، و$|1+2\cos k|/3$ لمتوسّط ثلاثة.}{fig:waves}
+الشكل \ref{fig:waves} يقول الشيء نفسه بلغة الموجات: الفرق بين الجارين يمحو الموجة الطويلة (الضوء الثابت، $k=0$) ويضاعف القصيرة، والمتوسّط يفعل العكس تقريبًا.
+
+\textbf{الفحص.} أخذنا مصفوفة عشوائيّة $12\times12$ واحتفظنا بالجزء الذي يحترم النقل، بأخذ متوسّطها على كلّ النقلات. فصار كلّ قطر عددًا واحدًا (الفرق $10^{-16}$)، وخرجت كلّ موجة كما دخلت ($10^{-14}$). وبحساب رتبة \eqref{eq:comm}: $12$ عددًا حرًّا.
+
+\textbf{شيئان لا شيء واحد.} التناظر وحده يعطي أوزانًا متساوية في كلّ مكان، ويسمح برقعة كبيرة كالصورة. أمّا أن تكون الرقعة صغيرة فاختيار ثان: أنّ ما يهمّ قريب بعضه من بعض. وبالاثنين معًا، بدل $784^2\approx6\times10^5$ وزنًا من كلّ نقطة إلى كلّ نقطة، تكفي تسعة.
+
+والصورة ليست حلقة، ولها طرف. فالمساواة \eqref{eq:comm} تصحّ فيها بعيدًا عن الطرف (المسألة الثامنة). أحطنا رقمًا بعشر نقاط من السواد، ونقلناه، فانتقلت خريطته بالضبط: الفرق $0$.
+\nextstep{عندنا عَصَبون يمشي. ما أقوى ما يستطيعه؟}
+
+\section{الخمسة المختبئة}
+\want{أن نجد رقمًا في ضجيج أقوى منه.}
+صفحة $128\times128$ من الضجيج، وفيها خمسة $28\times28$. ضجيج كلّ نقطة قرعة من جرس غاوس متوسّطه $0$ وانحرافه $\sigma=1.08$، وحبر الرقم $1$ في أحسن حال. لا تراها العين. فأيّ أوزان نعطي العَصَبون؟ عند المكان الصحيح ما تحت الرقعة هو الشكل المطلوب $\w$ وفوقه الضجيج: $\x=\w+\xi$. (وطرحنا من $\w$ متوسّطه، فلا يشعر العَصَبون بإضاءة ثابتة.)
+\begin{thm}[المرشِّح المتوائم]\label{thm:mf}ليكن ضجيج النقاط $\xi$ مستقلًّا، متوسّطه $0$ وانحرافه $\sigma$. لعَصَبون أوزانه $\uu$، النسبة بين متوسّط جوابه عند المكان الصحيح والانحراف المعياريّ لجوابه
+\begin{equation}\label{eq:mf}\rho(\uu)=\frac{\uu\cdot\w}{\sigma\,|\uu|}\;\le\;\frac{|\w|}{\sigma} ,\end{equation}
+والمساواة إذا كانت $\uu$ مضاعفًا موجبًا لـ$\w$.\end{thm}
+\begin{proof}الجواب $\uu\cdot\x=\uu\cdot\w+\sum_iu_i\xi_i$. الأوّل ثابت. والثاني متوسّطه صفر، ومتوسّط مربّعه $\sum_{i,j}u_iu_j\langle\xi_i\xi_j\rangle=\sigma^2\sum_iu_i^2$ لأنّ الحدود المختلطة تختفي. وفي البسط $\uu\cdot\w=|\uu||\w|\cos\theta$، و$\cos\theta\le1$.\end{proof}
+\physics{عند المكان الصحيح كلّ نقطة تلتقي وزنها، فنجمع مربّعات كلّها موجبة: $|\w|^2$. والضجيج مرّة موجب ومرّة سالب، فيأكل بعضه بعضًا، ولا يبقى إلّا الجذر: $\sigma|\w|$. وهي المشية العشوائيّة من المحاضرة الثالثة عشرة. فالنسبة $\rho=|\w|/\sigma$. وهي هنا $8.64/1.08=8$، مع أنّ الضجيج في كلّ نقطة أقوى من الحبر: الفوز بالكثرة.}
+مشينا بـ$\w$ على $M=101^2=10201$ مكانًا، وقسمنا كلّ جواب على $\sigma|\w|$. عند المكان الصحيح $9.8$، وأعلى جواب بعيد عنه $3.4$. قمّة واحدة. هذا هو المرشِّح المتوائم (\en{matched filter}). وبه بُحث عن أوّل موجة ثقاليّة: شكل الموجة من معادلات أينشتاين، والمشي على التسجيل \cite{ligo}:
+\quo{with a matched-filter signal-to-noise ratio of 24 and a false alarm rate estimated to be less than 1 event per 203\,000 years}
+(ضجيج أجهزتهم ليس متساويًا في كلّ الموجات، فيقسمون أوّلًا كلّ موجة على ضجيجها. الفكرة واحدة.)
+
+\textbf{وللمشي ثمن.} كلّ مكان فرصة للضجيج ليقلّد الخمسة بالمصادفة. فكم أعلى ما يصنعه الضجيج؟
+\begin{thm}[جدار الأماكن الكثيرة]\label{thm:wall}لتكن $z_1,\dots,z_M$ أجوبة الضجيج مقسومة على انحرافها، كلّ منها من جرس غاوس، متوسّطه $0$ وانحرافه $1$، ولو كان بعضها مرتبطًا ببعض. فلكلّ $t\ge0$
+\begin{equation}\label{eq:wall}P\big(\max_pz_p>t\big)\le\tfrac M2\,e^{-t^2/2} ,\end{equation}
+فاحتمال أن يتجاوز أعلاها $\sqrt{2\ln M}$ لا يزيد على النصف، واحتمال أن يتجاوز $\sqrt{2\ln M+2a}$ لا يزيد على $\frac12e^{-a}$.\end{thm}
+\begin{proof}احتمال أن يحدث واحد على الأقلّ لا يزيد على مجموع الاحتمالات، فيكفي $P(z>t)\le\frac12e^{-t^2/2}$. ونكتب $z=t+y$:
+\[P(z>t)=\int_0^\infty\frac{e^{-(t+y)^2/2}}{\sqrt{2\pi}}\,dy=e^{-t^2/2}\int_0^\infty e^{-ty}\,\frac{e^{-y^2/2}}{\sqrt{2\pi}}\,dy\le e^{-t^2/2}\cdot\tfrac12 .\]
+ثمّ نعوّض $t$.\end{proof}
+\physics{المشي على $M$ مكانًا رخيص: مليون فرصة بدل عشرة آلاف ترفع الجدار من $4.3$ إلى $5.3$ فقط، لأنّ ذيل الجرس يهبط بسرعة. فإشارة فوق الجدار بوضوح نجدها مهما كبرت الصفحة قليلًا، وإشارة تحته تضيع بين المقلّدين.}
+وكم مرّة نجدها؟ إذا عددنا الأماكن مستقلّة، فالمكان الصحيح يفوز إذا علا جوابه $v$ (جرس حول $\rho$) على كلّ الباقي:
+\begin{equation}\label{eq:find}P=\int_{-\infty}^{\infty}\frac{e^{-(v-\rho)^2/2}}{\sqrt{2\pi}}\;\Phi(v)^{M-1}\,dv,\qquad \Phi(v)=\int_{-\infty}^{v}\frac{e^{-y^2/2}}{\sqrt{2\pi}}\,dy .\end{equation}
+\fig{.52}{wall}{كم مرّة نجد الخمسة في مكانها (بفارق نقطة على الأكثر)، من $400$ صفحة لكلّ قيمة، مع الإشارة على الضجيج. الخطّ: \eqref{eq:find} بـ$M=10201$. المتقطّع: $\sqrt{2\ln M}=4.30$.}{fig:wall}
+الشكل \ref{fig:wall}: عند $\rho=2$ نجدها في $7\%$، وعند $4.5$ في $78\%$، وعند $6$ في $98\%$. والقياس فوق الخطّ قليلًا في الوسط، لأنّ الأماكن المتجاورة تتشارك النقاط نفسها، فالفرص المستقلّة أقلّ من $M$، ولأنّنا نقبل فارق نقطة.
+\nextstep{الخريطة تقول أين. ونحن نسأل: هل؟}
+
+\section{هل؟ لا أين}
+\want{أن نقرأ الرقم أينما وقع.}
+من كلّ خريطة نأخذ أعلى جواب فقط، أي: هل صاح العَصَبون في أيّ مكان؟
+\begin{equation}\label{eq:max}h=\max_{p}\,s_p,\qquad s_p=\sum_fw_f\,x_{p+f}+b .\end{equation}
+$p$ يمرّ على الأماكن، و$f$ على نقاط الرقعة، و$b$ الانحياز، وهو واحد لكلّ الأماكن أيضًا.
+\begin{thm}[ثبات الأعلى]\label{thm:max}إذا نقلنا الرقم على خلفيّة سوداء، وبقي في الحالتين بعيدًا عن طرف الصفحة $F-1$ نقطة أو أكثر من كلّ جهة، وفي الصفحة في الحالتين رقعة لا تلمسه، لم تتغيّر $h$.\end{thm}
+\begin{proof}كلّ رقعة تلمس الرقم داخلة في الصفحة. فبعد النقل بـ$a$ كلّ جواب من هذه الأجوبة ينتقل كما هو: $s'_{p+a}=s_p$. وكلّ رقعة لا تلمسه ترى السواد، فجوابها $b$، قبل النقل وبعده. فمجموعة الأجوبة واحدة، وأعلاها واحد.\end{proof}
+\physics{الخريطة تتحرّك مع الصورة، وارتفاع قمّتها ثابت. «أين» تتغيّر، و«هل» لا تتغيّر. وهذا هو التجميع بالأعلى (\en{max pooling})، على الصفحة كلّها.}
+\textbf{ومن أين الأوزان؟} لا نكتبها، بل تتعلّمها الشبكة. والوزن الواحد عمل في أماكن كثيرة، فقاعدة السلسلة تجمع أنصبته منها كلّها:
+\begin{equation}\label{eq:share}\pa{L}{w_f}=\sum_p\pa{L}{s_p}\,\pa{s_p}{w_f}=\sum_p\delta_p\,x_{p+f},\qquad \delta_p=\pa L{s_p} .\end{equation}
+ومع \eqref{eq:max} لا تتأثّر الخسارة إلّا بأعلى جواب، فـ$\delta_p=0$ إلّا في مكانه $p^*$، ويصير الميل $\delta_{p^*}\,x_{p^*+f}$: مكان واحد يتعلّم، الذي صاح أعلى صيحة.
+
+\textbf{الشبكة.} $64$ عَصَبونًا يمشي، رقعة كلّ منها $11\times11$، وأعلى جواب لكلّ منها، ثمّ المقوّم، ثمّ عشرة أجوبة والعظمى اللّيّنة (\en{softmax}) كما في المحاضرة الثالثة عشرة. المقابض
+\begin{equation}\label{eq:count}64\,(11^2+1)+10\,(64+1)=8458 ,\end{equation}
+وكانت $101770$. فُحصت الميول بالتعريف: أكبر فرق $4\times10^{-10}$. ودرّبناها $2500$ خطوة من مئة صورة بآدم مبرَّد (المحاضرة الرابعة عشرة)، في دقيقة ونصف. خطأ الاختبار $1.5\%$، وكان $1.9\%$. المقابض أقلّ اثني عشر ضعفًا والأخطاء أقلّ: أعطيناها شيئًا نعرفه عن العالم، فلم تحتج إلى أن تتعلّمه.
+\fig{.52}{moved}{خطأ الاختبار إذا حرّكنا الرقم أفقيًّا. المربّعات: شبكة المحاضرة الثالثة عشرة، على $9999$ صورة. الدوائر: الشبكة الماشية، على صفحة $64\times64$ وأوّل $2000$ صورة.}{fig:moved}
+ثمّ حرّكنا الرقم (الشكل \ref{fig:moved}). الأولى تنهار، والثانية خطّ مستقيم: $1.0\%$ على هذه الصور الألفين عند كلّ إزاحة. ووضعنا كلّ رقم في مكان بالقرعة على صفحة أكبر، ثلاث مرّات: لم يتغيّر جواب واحد من ستّة آلاف. لم تتدرّب على هذا قطّ. ضمنته المبرهنة \ref{thm:max}.
+\nextstep{ربحنا «هل». فماذا خسرنا؟}
+
+\section{الثمن}
+\want{أن نكون منصفين.}
+\textbf{ضاع الترتيب.} قطعنا كلّ رقم نصفين، أعلى وأسفل، وأبعدنا أحدهما عن الآخر (الشكل \ref{fig:halves}). لم يعد رقمًا، لكنّ الشبكة ما زالت تقرؤه في $91\%$. فهي تعدّ القطع ولا تعرف كيف تتركّب. وإذا زادت المسافة على ضلع الرقعة لم يعد يتغيّر شيء: لا رقعة ترى النصفين معًا. والوجه ليس عينين وفمًا فقط، بل ترتيبها.
+\fig{.50}{halves}{خطأ الشبكة الماشية على $2000$ رقم قُطع كلّ منها نصفين بينهما مسافة. بعد ثماني نقاط يكاد الخطأ يثبت.}{fig:halves}
+\textbf{ولا تفرض تناظرًا ليس في العالم.} النقل لا يغيّر معنى الرقم، لكنّ قلب السبعة رأسًا على عقب يجعلها ثمانية. عرضنا على الشبكة سبعات مقلوبة فقالت «ثمانية» في $93\%$، وهي على حقّ. فالتناظر الصحيح هديّة، والتناظر الخاطئ عمى.
+
+\textbf{والحلّ للترتيب: طبقات.} نمشي، ثمّ نأخذ الأعلى في جوار صغير لا في الصفحة كلّها، فيبقى المكان تقريبًا، ثمّ نمشي على الخريطة نفسها. حواف، ثمّ زوايا، ثمّ أشكال. بنى فوكوشيما شبكة كهذه عام 1980 \cite{fuku}، ودرّب لوكون وزملاؤه مثلها بالانتشار العكسيّ عام 1989 على أرقام البريد \cite{lecun}.
+
+\begin{english}\begin{lstlisting}
+V = sliding_window_view(x, (F, F))          # every patch of the picture
+s = (V * w).sum((-2, -1)) + b               # eq. (2): the same w at every place
+h = max(s.max(), 0)                         # eq. (9): whether, not where; then the rectifier
+p = unravel_index(s.argmax(), s.shape)      # the loudest place
+dw = delta * (h > 0) * V[p]                 # eq. (10): only this place teaches
+\end{lstlisting}\end{english}
+
+\section*{ما نأخذه معنا}
+\begin{enumerate}
+\item عَصَبون ينظر إلى رقعة يرى التغيّر: حافة، أو شكلًا يشبه أوزانه.
+\item الأوزان المتساوية في كلّ مكان لم نخترها: فرضها أنّ الصورة إذا تحرّكت تحرّك الجواب معها.
+\item أحسن الأوزان للبحث عن شكل في الضجيج هي الشكل نفسه. الإشارة تُجمع، والضجيج يأكل بعضه بعضًا.
+\item البحث في أماكن كثيرة له ثمن صغير: جدار عند $\sqrt{2\ln M}$.
+\item أعلى جواب يقول «هل»، ولا يتغيّر بالنقل. لكنّه ينسى «أين»، ومعها ترتيب القطع.
+\item ما تعرفه عن العالم ضعه في الشبكة، واترك لها أن تتعلّم الباقي.
+\end{enumerate}
+
+\section*{سجلّ الديون}
+سددنا: عَصَبون لا يهمّه المكان (المحاضرة الثالثة عشرة). وبقي للسادسة عشرة: شبكة تعرف كيف تتركّب القطع.
+
+\section*{مسائل}
+\begin{enumerate}
+\item (مشي باليد) $x=(0,0,2,5,5,1)$. امشِ عليها بالوزنين $(-1,1)$، ثمّ بالأوزان $(1,-2,1)$. ما معنى الثانية؟ وكيف تحصل عليها من الأولى؟
+\item (العدّ) الشبكة في \eqref{eq:count} تأخذ صورة $28\times28$ وحولها تبطين من ستّ نقاط. كم مكانًا لكلّ عَصَبون؟ كم عمليّة ضرب لصورة واحدة؟ قارن بشبكة المحاضرة الثالثة عشرة ($784$ ثمّ $128$ ثمّ $10$).
+\item (موجات) احسب $\hat w(k)$ للفرق بين الجارين ولمتوسّط ثلاثة جيران. أيّ موجة يمحوها كلّ منهما؟
+\item (ماشيان متتاليان) برهن أنّ مرشِّحين خطّيّين متتاليين يساويان مرشِّحًا واحدًا، وأنّ ترتيبهما لا يهمّ. كم ضلع المرشِّح الواحد إذا كان كلّ منهما $3\times3$؟ وما الذي يمنع أن نستغني عن الطبقات؟ وماذا يحدث إذا قلبنا الرقعة؟
+\item (صفحة أكبر) كبرت الصفحة حتّى صارت الأماكن مليونًا. كم يجب أن تزيد $\rho$ لتبقى فوق الجدار؟ وقارن الجدار بأعلى ما يصنعه الضجيج فعلًا.
+\item (ميل الأوزان المشتركة) $x=(1,3,2,0)$ و$w=(1,-1)$ و$b=0$ و$h=\max_ps_p$ و$L=\frac12(h-1)^2$. احسب $\partial L/\partial w_0$ و$\partial L/\partial w_1$.
+\item (تناظر ثانٍ) اطلب من الطبقة على حلقة من $12$ نقطة أن تحترم أيضًا المرآة $x_i\to x_{-i}$. كم وزنًا حرًّا يبقى؟ وهل نطلب هذا في قراءة الأرقام؟
+\item (برمجة: أين تنكسر المساواة؟) خذ صورة عشوائيّة $28\times28$ يصل حبرها إلى الطرف، ومرشِّحًا $3\times3$ مع تبطين نقطة. انقل الصورة عمودًا واحدًا إلى اليمين. قارن «انقل ثمّ اسأل» بـ«اسأل ثمّ انقل». في أيّ الأعمدة يختلفان، ولماذا؟
+\end{enumerate}
+
+\section*{الحلول}
+\begin{enumerate}
+\item الأولى: $(0,2,3,0,-4)$. الثانية: $(2,1,-3,-4)$، وأوّلها $0-0+2=2$، وثانيها $0-4+5=1$. والثانية فرق الفروق: $(x_{i+2}-x_{i+1})-(x_{i+1}-x_i)=x_{i+2}-2x_{i+1}+x_i$، أي المشتقّة الثانية. فنحصل عليها إذا مشينا بـ$(-1,1)$ مرّتين. وهي موجبة حيث ينحني السطر إلى أعلى، وسالبة حيث ينحني إلى أسفل، وصفر على منحدر منتظم: لا ترى الضوء الثابت ولا الميل الثابت.
+\item ضلع الصورة بعد التبطين $28+12=40$، فالأماكن $40-11+1=30$ في كلّ اتّجاه، أي $900$. وعمليّات الضرب $64\cdot900\cdot121+64\cdot10=6970240$. والشبكة القديمة $784\cdot128+128\cdot10=101632$. المقابض أقلّ $12$ ضعفًا، والحساب أكثر $69$ ضعفًا! فالأوزان المشتركة توفّر ما نتعلّمه، لا ما نحسبه. ولهذا انتشرت هذه الشبكات مع البطاقات الرسوميّة، التي تفعل الضربة نفسها في أماكن كثيرة معًا.
+\item الفرق: $\hat w=e^{ik}-1=e^{ik/2}\cdot2i\sin\frac k2$، فـ$|\hat w|=2|\sin\frac k2|$. يمحو $k=0$، الضوء الثابت. المتوسّط: $\hat w=\frac13(e^{-ik}+1+e^{ik})=\frac13(1+2\cos k)$. يمحو $\cos k=-\frac12$، أي $k=2\pi/3$: موجة طولها ثلاث نقاط بالضبط، فمتوسّط كلّ ثلاثة جيران منها صفر. وأدخلنا كلّ موجة في الطبقة وقسنا ارتفاعها: الفرق عن القانونين أقلّ من $10^{-15}$ (الشكل \ref{fig:waves}).
+\item ليكن $s_i=\sum_dw_dx_{i+d}$ ثمّ $r_i=\sum_ev_es_{i+e}$. فـ
+\[r_i=\sum_{e,d}v_e\,w_d\,x_{i+e+d}=\sum_c\Big(\sum_{e+d=c}v_e\,w_d\Big)x_{i+c} .\]
+مرشِّح واحد أوزانه $\sum_{e+d=c}v_ew_d$، وهذا المجموع لا يفرّق بين $v$ و$w$، فالترتيب لا يهمّ. وفي صورة، $c$ من $0$ إلى $4$ في كلّ اتّجاه: مرشِّح $5\times5$، يرى أبعد، ويُكتب بـ$18$ عددًا بدل $25$. فطبقات خطّيّة كثيرة تساوي واحدة (المحاضرة الحادية عشرة)، والذي يمنع هذا هو المقوّم بينها. وإذا قلبنا الرقعة، $\tilde w_{uv}=w_{F-1-u,\,F-1-v}$، صارت \eqref{eq:conv} التفاف كتب الرياضيات، والشبكة تتعلّم الرقعة مقلوبة وتعطي الأجوبة نفسها. فُحصت الثلاثة على أعداد عشوائيّة: الفروق $10^{-15}$.
+\item $\sqrt{2\ln10^4}=4.29$ و$\sqrt{2\ln10^6}=5.26$. فتكفي زيادة $22\%$ مع أنّ الأماكن زادت مئة ضعف. وأعلى ما يصنعه الضجيج فعلًا، في $300$ تجربة بقرعات مستقلّة: $3.82$ و$4.85$ في المتوسّط. الجدار حدّ أعلى: من عشرة آلاف قرعة تجاوزه الأعلى في $9\%$ من التجارب، والمبرهنة \ref{thm:wall} تقول لا أكثر من $50\%$.
+\item $s=(1-3,\;3-2,\;2-0)=(-2,1,2)$. الأعلى في المكان الثالث، $p^*=2$ (نعدّ من الصفر)، و$h=2$، و$\delta_{p^*}=h-1=1$. فالميل $\delta_{p^*}(x_2,x_3)=(2,0)$. وبالتعريف، بتحريك كلّ وزن $10^{-6}$: $2.000$ و$0.000$. الوزن الثاني كان فوق نقطة سوداء، فلا نصيب له، مع أنّه عمل فوق نقاط مضيئة في المكانين الآخرين.
+\item المرآة تفرض $w_{-d}=w_d$. على الحلقة $d=0$ و$d=6$ وحدهما يقابلان نفسيهما، والعشرة الباقية أزواج: $2+5=7$. وبحساب رتبة المعادلات: $7$. ولا نطلبه: مرآة الرقم ليست رقمًا، والكتابة لها اتّجاه. وعند من يصنّف صور المجرّات قد يكون طلبًا صحيحًا.
+\item (\en{sim/problems.py}) يختلفان في العمودين $0$ و$27$ وحدهما، وفي الباقي الفرق $0$. في العمود الأخير «اسأل ثمّ انقل» رأى حبر العمود الذي خرج من الصورة، و«انقل ثمّ اسأل» لم يره. وفي العمود الأوّل دخل بالنقل عمود فارغ: الأوّل يضع فيه صفرًا، والثاني يرى الجار فيعطي جوابًا. فالتناظر في الصورة تقريبيّ عند الطرف، بعرض نصف رقعة. ولو كثرت الطبقات لدخل هذا الأثر نحو الداخل طبقة بعد طبقة.
+\end{enumerate}
+
+\section*{الأسماء ومصادرها}
+الرموز: \en{A} المعاجم الموحّدة (\en{ALECSO})، و\en{D} مجمع دمشق، و\en{S} معجم «سوار» \cite{arabterm}. والشرطة: لم نجد الاسم فيها، فأخذنا المستعمل في الكتب والأبحاث.
+\begin{center}\small\begin{tabular}{@{}rllrll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+الالتفاف & \en{convolution} & \en{A} & المرشِّح & \en{filter} & \en{D}\\
+النواة & \en{kernel} & \en{A} & خريطة الخصائص & \en{feature map} & \en{S}\\
+المرشِّح المتوائم & \en{matched filter} & \en{A} & التجميع بالأعلى & \en{max pooling} & \en{S}\\
+ارتباط متقاطع & \en{cross-correlation} & \en{A} & التبطين & \en{padding} & \en{S}\\
+التناظر & \en{symmetry} & \en{A} & الضجيج & \en{noise} & \en{A}\\
+مصفوفة دوّارة & \en{circulant matrix} & \en{D} & المتّجه الذاتيّ & \en{eigenvector} & \en{C}\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{hubel} D. H. Hubel, \emph{Evolution of ideas on the primary visual cortex, 1955--1978: a biased historical account}, Nobel Lecture, 8 December 1981. \href{https://www.nobelprize.org/uploads/2018/06/hubel-lecture.pdf}{nobelprize.org}
+\bibitem{ligo} B. P. Abbott \emph{et al.} (LIGO Scientific Collaboration and Virgo Collaboration), \emph{Observation of gravitational waves from a binary black hole merger}, Phys. Rev. Lett. \textbf{116}, 061102 (2016), \href{https://arxiv.org/abs/1602.03837}{arXiv:1602.03837}.
+\bibitem{fuku} K. Fukushima, \emph{Neocognitron: a self-organizing neural network model for a mechanism of pattern recognition unaffected by shift in position}, Biol. Cybern. \textbf{36}, 193 (1980).
+\bibitem{lecun} Y. LeCun, B. Boser, J. S. Denker, D. Henderson, R. E. Howard, W. Hubbard, L. D. Jackel, \emph{Backpropagation applied to handwritten zip code recognition}, Neural Comput. \textbf{1}, 541 (1989).
+\bibitem{maddata} MADBase, pictures of Arabic handwritten digits, The American University in Cairo, \href{http://datacenter.aucegypt.edu/shazeem/}{datacenter.aucegypt.edu/shazeem}; S. Abdleazeem, E. El-Sherif, \emph{Arabic handwritten digit recognition}, Int. J. Doc. Anal. Recognit. \textbf{11}, 127 (2008).
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}
+\end{english}\end{thebibliography}
+\end{document}
