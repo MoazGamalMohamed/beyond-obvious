@@ -30,7 +30,7 @@ ended = lambda w: w in ('complete', 'error') or w.startswith('cancel')
 def good(name, T):
     """are the lines of a finished job good enough to go on with the next one?"""
     R = [[int(x) for x in m] for m in re.findall(r'(\d+) lines; best takes: words mark above 2: (\d+) \| narrator below \.84: (\d+)', T)]; n, a, b = (sum(c) for c in zip(*R)) if R else (0, 0, 0); log(name, 'has ended:', n, 'lines,', a, 'with doubtful words,', b, 'away from the narrator')
-    return n and a <= .25 * n and b <= .4 * n
+    return n and a <= .45 * n and b <= .4 * n                                                  # foreign names and spoken case endings are marked too: they are looked at by hand
 
 
 def kernel(J, out):

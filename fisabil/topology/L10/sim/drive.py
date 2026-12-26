@@ -12,10 +12,10 @@ def mats(t1, t2, m, k):                                                         
     H = np.zeros(k.shape + (2, 2), complex); H[..., 0, 0] = m; H[..., 1, 1] = -m; e = np.exp(1j * k); H[..., 1, 0] = -(t1 + t2 * e); H[..., 0, 1] = H[..., 1, 0].conj(); D = np.zeros_like(H); D[..., 1, 0] = -1j * t2 * e; D[..., 0, 1] = D[..., 1, 0].conj(); return H, D
 def move(knobs, T, turns=1, nk=200, dt=.02, gentle=False, keep=0):
     k = 2 * pi * np.arange(nk) / nk; n = max(400, int(np.ceil(turns * T / dt))); h = turns * T / n; a = lambda s: 2 * pi * turns * (s - np.sin(2 * pi * s) / 2 / pi if gentle else s)      # s runs from 0 to 1
-    u = np.linalg.eigh(mats(*knobs(a(0.)), k)[0])[1][..., 0]; q, Q, J = 0., [0.], []
-    for i in range(n):
-        H, D = mats(*knobs(a((i + .5) / n)), k); E, V = np.linalg.eigh(H); c = np.einsum('ksb,ks->kb', V.conj(), u); w = np.einsum('ksb,kb->ks', V, np.exp(-1j * E * h / 2) * c); j = np.einsum('ks,ksr,kr->k', w.conj(), D, w).real.mean(); q += j * h; Q.append(q); J.append(j)
-        u = np.einsum('ksb,kb->ks', V, np.exp(-1j * E * h) * c)
+    u = np.linalg.eigh(mats(*knobs(a(0.)), k)[0])[1][..., 0]; j = lambda w, s: np.einsum('ks,ksr,kr->k', w.conj(), mats(*knobs(a(s)), k)[1], w).real.mean(); q, j0, Q, J = 0., j(u, 0.), [0.], []
+    for i in range(n):                                                          # one step: the matrix of the middle of the step; the current is added up at its start, middle and end (Simpson)
+        E, V = np.linalg.eigh(mats(*knobs(a((i + .5) / n)), k)[0]); c = np.einsum('ksb,ks->kb', V.conj(), u); half = np.exp(-1j * E * h / 2); w = np.einsum('ksb,kb->ks', V, half * c); u = np.einsum('ksb,kb->ks', V, half**2 * c)
+        jm, j1 = j(w, (i + .5) / n), j(u, (i + 1) / n); q += h * (j0 + 4 * jm + j1) / 6; j0 = j1; Q.append(q); J.append(jm)
     V = np.linalg.eigh(mats(*knobs(a(1.)), k)[0])[1]; up = (abs(np.einsum('ks,ks->k', V[..., 1].conj(), u))**2).mean(); s = max(1, n // keep) if keep else 0; return q, up, (np.array(Q)[::s], np.array(J)[::s]) if keep else None
 R = .8; circle = lambda th: (1 + R / 2 * np.cos(th), 1 - R / 2 * np.cos(th), R * np.sin(th))      # gap 2 R = 1.6 all the way
 
