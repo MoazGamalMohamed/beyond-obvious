@@ -17,7 +17,7 @@ import soundfile as sf, torch.nn.functional as F
 from voxcpm import VoxCPM
 from voxcpm.modules.minicpm4.model import rotate_half
 
-DEV = torch.device(os.environ.get('DEV', 'cpu')); V = os.environ['VREF']; CONT = os.environ.get('MODE', 'ref') == 'cont'; N, LMAX = int(os.environ.get('N', '8')), int(os.environ.get('LMAX', '896' if CONT else '640')); NOTE = os.environ.get('NOTE')
+DEV = torch.device(os.environ.get('DEV', 'cpu')); V = os.environ['VREF']; CONT = os.environ.get('MODE', 'ref') == 'cont'; N, LMAX = int(os.environ.get('N', '8')), int(os.environ.get('LMAX', '896')); NOTE = os.environ.get('NOTE')
 J = json.load(open(sys.argv[1]))['lines']; OUT = sys.argv[2]; os.makedirs(OUT, exist_ok=True); K = [int(x) for x in sys.argv[3].split(',')]; only = {int(x) for x in sys.argv[4].split(',')} if len(sys.argv) > 4 else None
 cap = lambda t: min(220, int(6.25 * (len(re.sub('[^\u0621-\u064a]', '', t)) * .17 + len(re.sub('[^A-Za-z]', '', t)) * .1 + 2.5)))       # longest answer: 6.25 steps a second (English names count too: a long one was cut)
 Q = [(k, i, who, tts, note if NOTE is None else NOTE) for k in K for i, who, tts, show, note in J if not (only and i not in only) and not os.path.exists(f'{OUT}/{i:03d}_{k}.wav')]
@@ -70,7 +70,7 @@ def prefill(job, b):
     try: list(W._generate(text=text, **kw)) if hasattr(W, '_generate') else W.generate(text=text, **kw)
     except Got as g: (text, tm, feat, fm), kw = g.args
     tm, fm, feat = tm.to(DT), fm.to(DT), feat.to(DT); fe = m.enc_to_lm_proj(m.feat_encoder(feat)); sc = m.config.lm_config.scale_emb if m.config.lm_config.use_mup else 1.
-    e = tm.unsqueeze(-1) * (lmA.embed_tokens(text) * sc) + fm.unsqueeze(-1) * fe; h, c = lmA(inputs_embeds=e, is_causal=True); L = h.size(1); assert L + kw['max_len'] < LMAX, L
+    e = tm.unsqueeze(-1) * (lmA.embed_tokens(text) * sc) + fm.unsqueeze(-1) * fe; h, c = lmA(inputs_embeds=e, is_causal=True); L = h.size(1); assert L + kw['max_len'] < LMAX, f'line {i} is too long for the recorder: {L} + {kw["max_len"]} steps (LMAX {LMAX})'
     for j, (x, y) in enumerate(c): CA[0, j, b, :, :L] = x[0]; CA[1, j, b, :, :L] = y[0]
     h = m.fsq_layer(h) * fm.unsqueeze(-1) + h * tm.unsqueeze(-1); r, c = lmB(inputs_embeds=m.fusion_concat_proj(torch.cat((h, fm.unsqueeze(-1) * fe), -1)), is_causal=True)
     for j, (x, y) in enumerate(c): CB[0, j, b, :, :L] = x[0]; CB[1, j, b, :, :L] = y[0]

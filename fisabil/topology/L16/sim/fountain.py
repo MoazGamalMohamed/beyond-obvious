@@ -44,6 +44,20 @@ def parts():
 COS, SIN, AX, AY, AA = parts()
 
 
+def odd(beta, V0):
+    """a second field with zero mean: up at the first atoms, down at the second ones, B = B1 (sin g1 r + sin g2 r + sin g3 r). Gap at the two tips"""
+    ax, ay = {}, {}
+    for (n, k), v in zip(STAR, g):
+        for s in (1, -1): ax[s * n, s * k], ay[s * n, s * k] = .5 * v[1] / GG, -.5 * v[0] / GG
+    sq = {}
+    for c in (ax, ay):
+        for p, u in c.items():
+            for q, w in c.items(): r = (p[0] + q[0], p[1] + q[1]); sq[r] = sq.get(r, 0) + u * w
+    X, Y, Z = (shift(c) for c in (ax, ay, sq)); out = []
+    for s in (1, -1): K = Q + s * TIP; e = np.linalg.eigvalsh(np.diag((K**2).sum(1)) + V0 * COS + beta * (X * K[None, :, 0] + Y * K[None, :, 1] + K[:, None, 0] * X + K[:, None, 1] * Y) + beta**2 * Z); out.append(float(e[1] - e[0]))
+    return out
+
+
 def ham(k, V0, W, beta): K = Q + k; return np.diag((K**2).sum(1)) + V0 * COS + W * SIN + beta * (AX * K[None, :, 0] + AY * K[None, :, 1] + K[:, None, 0] * AX + K[:, None, 1] * AY) + beta**2 * AA
 
 
@@ -96,5 +110,6 @@ if __name__ == '__main__':
     R['mass'] = [[b, *tips(V0, 0, b), R['short'][0] * b] for b in (.25, .5, 1., 1.5, 2., 3., 4., 5., 6., 7., 8.)]; t2 = R['mass'][0][1] / (3 * sqrt(3) * np.sin(R['mass'][0][3])); R['t2'] = float(t2)
     for b, a, d, phi in R['mass']: print('beta %.2f, phi %+.3f: masses at the tips %+.4f %+.4f; 3 sqrt3 t2 sin(phi) = %+.4f with t2 = %.4f' % (b, phi, a, d, 3 * sqrt(3) * t2 * np.sin(phi), t2))
     with Pool(int(sys.argv[2]) if len(sys.argv) > 2 else None) as P: R['map'] = P.map(cell, [(b, W) for b in np.linspace(-3, 3, 13) for W in np.linspace(-.3, .3, 13)], 4); R['border'] = P.map(close, [b for b in np.linspace(-3, 3, 25) if abs(b) > .1])
-    bad = [r for r in R['map'] if r[3] > .02 and round(r[2]) != (np.sign(r[4]) - np.sign(r[5])) / 2]; off = max(abs(r[2] - round(r[2])) for r in R['map']); print('%d points of the map; C is whole to %.0e; numbers that differ from half the difference of the signs at the tips: %d' % (len(R['map']), off, len(bad)))
+    R['odd'] = [[b, *odd(b, V0)] for b in (1., 2., 3.)]; print('field up at the first atoms and down at the second: gap at the tips', ['%.0e %.0e' % tuple(r[1:]) for r in R['odd']])
+    bad = [r for r in R['map'] if r[4] * r[5] != 0 and round(r[2]) != (np.sign(r[4]) - np.sign(r[5])) / 2]; off = max(abs(r[2] - round(r[2])) for r in R['map']); print('%d points of the map; C is whole to %.0e; numbers that differ from half the difference of the signs at the tips: %d' % (len(R['map']), off, len(bad)))
     R['count'] = {c: sum(round(r[2]) == c for r in R['map']) for c in (-1, 0, 1)}; print('points with C = -1, 0, +1:', R['count']); json.dump(R, open(sys.argv[1], 'w')); print('%.0f s' % (time.time() - t0))
