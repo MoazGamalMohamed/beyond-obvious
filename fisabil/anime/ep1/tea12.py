@@ -1,6 +1,6 @@
 # tea12.py N CHOOSEFILE : for the teaser lines 0-11, prints LINE=TAKE where the chosen take has a finding of the strict check (also WEAK) and another take has none or a clearly milder one
 import ast,re,subprocess,sys,json
-n,f=sys.argv[1:3];d=ast.literal_eval(open(f).read().strip().splitlines()[-1]);old=re.search(r'old:([\d,]+)=([\d,]+)',' '.join(sys.argv[3:]));ban={(int(a),int(b)) for a in old[1].split(',') for b in old[2].split(',')} if old else set()
+n,f=sys.argv[1:3];d=ast.literal_eval(open(f).read().strip().splitlines()[-1]);ban={(int(a),int(b)) for o in re.findall(r'old:([\d,]+)=([\d,]+)',' '.join(sys.argv[3:])) for a in o[0].split(',') for b in o[1].split(',')}
 ch={l:k for k,v in d.items() for l in v if l<12};import glob
 K=sorted({int(re.search(r'_(\d+)\.txt',p)[1]) for p in glob.glob(f'/tmp/x{n}_[0-9]*.txt')});F={}
 from concurrent.futures import ThreadPoolExecutor as E

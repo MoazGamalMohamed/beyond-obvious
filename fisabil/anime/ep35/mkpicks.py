@@ -3,7 +3,7 @@ import json,os
 import soundfile as sf
 H='/home/user/anim/';J=json.load(open(H+'ep35/full.json'));SC=J['scene'];WP=H+'voice/ep35b/w'
 tk={}
-for k,v in {}.items():
+for k,v in {1: [2, 11, 14, 16, 17, 26, 41, 43, 45, 47, 56, 62, 70, 75, 76, 79, 80, 82, 89, 90, 92, 95, 101, 108, 125, 128, 33], 2: [0, 3, 5, 6, 8, 10, 25, 30, 32, 37, 51, 60, 63, 67, 71, 73, 74, 77, 78, 84, 86, 96, 97, 102, 104, 109, 115, 129, 7], 3: [1, 21, 111, 118], 4: [9], 7: [48, 66]}.items():
     for i in v: tk[i]=k
 gap={};prev=None
 for l in [J['lines'][q] for q in J['order']]:
