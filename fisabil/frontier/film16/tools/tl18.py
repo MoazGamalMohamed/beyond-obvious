@@ -41,7 +41,7 @@ sh('how16',s(29)-.5,f=w(28,1),q=w(28,6))
 sh('job16',s(30)-.5,q=s(29),q2=e(29),c=w(29,3))
 sh('breath16',s(31)-.6,b=w(30,1),m=w(30,2))
 sh('finale16',w(31,3)-.5,l=s(31))
-sh('next16',E,b=w(31,6),g=w(32,0),w=w(32,2))
+sh('next16',E,b=w(31,4),g=w(32,0),w=w(32,2))
 '''
 a=src.index("sh('flood'");b=src.index("V=np.zeros(int(E*48000)");src=src[:a]+SH.lstrip()+src[b:]
 exec(compile(src,'tl18','exec'))
