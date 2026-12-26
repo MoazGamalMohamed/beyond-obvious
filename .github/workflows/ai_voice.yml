@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ai-voice
+  group: ai-voice-${{ github.run_id }}
   cancel-in-progress: false
 jobs:
   plan:
