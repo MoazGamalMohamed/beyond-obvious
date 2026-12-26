@@ -14,6 +14,7 @@ for k,E in g.items():
         if first and p=='<': continue
         if p=='yy' and x[1]=='-': continue
         same=x[1]==y[1] and x[1] not in V and x[1] not in ('-','<') and not x[1].startswith('+')
+        if p in('E','H') and (x[0]+y[0])/2<2.4 and min(x[0],y[0])<1.2 and not(x[0]<0 and y[0]<0): b.append((min((x[0]+y[0])/2,.4),f"{w} WEAK {p}>{x[1]}/{y[1]} {x[0]:.1f},{y[0]:.1f}")); continue
         if (x[0]<0 and y[0]<0 and (x[0]+y[0])/2<th) or (same and (x[0]+y[0])/2<.5): b.append(((x[0]+y[0])/2,f"{w} {p}>{x[1]}/{y[1]} {x[0]:.1f},{y[0]:.1f}"))
     if b: out.append((min(b)[0],i,F[i][1],F[i][3],' ; '.join(t for _,t in sorted(b))))
 for o in sorted(out): print(f"{o[0]:.1f} | {o[1]} {o[2]} | {o[3]} | {o[4]}"[:260])

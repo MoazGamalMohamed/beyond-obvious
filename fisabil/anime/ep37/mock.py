@@ -1,6 +1,6 @@
 # mock.py out.json : a stand-in timeline from the text alone, so the shots can be tried before the voices exist
 import json,sys,random
-random.seed(5);J=json.load(open('/home/user/anim/ep37/full.json'))['lines'];t=.55;L=[]
+random.seed(5);J=json.load(open('/home/user/anim/ep37/full.json'))['lines'];t=-.06;L=[]
 SC=json.load(open('/home/user/anim/ep37/full.json'))['scene'];GAP={12:2.6,138:.9}
 for i,w,tts,show,_ in J:
     t+=GAP.get(i,.36+(.35 if i and SC[i]!=SC[i-1] else 0));W=[];s=t
