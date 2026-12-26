@@ -38,16 +38,16 @@ class Sheet:
         return U
 
 
-def orbits(N=44, phi=1 / 36, k0=.95, w=2.6, turns=1.25, frames=75, dt=.05):
-    S = Sheet(N, phi); T = turns / (2 * phi); st = int(T / dt / frames) + 1; dt = T / st / frames; R = dict(N=N, phi=phi, T=T); r = k0 / (2 * pi * phi)      # radius of the circle for a free electron
+def orbits(N=56, phi=1 / 70, k0=.62, turns=1.1, frames=75, dt=.05):
+    S = Sheet(N, phi); T = turns / (2 * phi); st = int(T / dt / frames) + 1; dt = T / st / frames; R = dict(N=N, phi=phi, T=T); r = k0 / (2 * pi * phi); w = (2 * pi * phi)**-.5      # radius of the circle for a free electron; the cloud as wide as the magnetic length
     for name, sign in (('bottom', 1.), ('top', -1.)):
-        # start on the right of the middle, mechanical momentum up; the canonical one is smaller by 2 pi phi x
-        x0 = r; ky = k0 - 2 * pi * phi * x0; g = np.exp(-((S.x - x0)**2 + S.y**2) / (4 * w**2) + 1j * ky * S.y - 0j); m = np.add.outer(np.arange(N), np.arange(N)) % 2; g = g * np.where(m, sign, 1.); U = (g / np.linalg.norm(g))[..., None].astype(complex); F, C = [], []
+        # start on the right of the middle, mechanical momentum up; the canonical one is smaller by 2 pi phi x. The last phase belongs to a round cloud in the gauge A = (0, B x): without it the cloud is squeezed twice in every turn
+        x0 = r; ky = k0 - 2 * pi * phi * x0; g = np.exp(-((S.x - x0)**2 + S.y**2) / (4 * w**2) + 1j * ky * S.y - 1j * pi * phi * (S.x - x0) * S.y); m = np.add.outer(np.arange(N), np.arange(N)) % 2; g = g * np.where(m, sign, 1.); U = (g / np.linalg.norm(g))[..., None].astype(complex); F, C = [], []
         for i in range(frames + 1):
             d = np.abs(U[..., 0])**2; F.append(d.copy()); C.append([float((d * S.x).sum()), float((d * S.y).sum())])
             if i < frames:
                 for _ in range(st): S.step(U, 0., dt)
-        C = np.array(C); angle = np.unwrap(np.arctan2(C[:, 1], C[:, 0])); R[name] = dict(way=C.round(3).tolist(), pic=(np.array(F) / np.max(F)).round(4).tolist()); print('orbit near the %s of the band: turned by %+.2f turns in the time of one Landau turn, radius %.1f to %.1f houses (free electron %.1f)' % (name, (angle[-1] - angle[0]) / 2 / pi, np.hypot(*C.T).min(), np.hypot(*C.T).max(), r), flush=True)
+        C = np.array(C); angle = np.unwrap(np.arctan2(C[:, 1], C[:, 0])); R[name] = dict(way=C.round(3).tolist(), pic=(np.array(F) / np.max(F)).round(4).tolist()); print('orbit near the %s of the band: %+.2f turns while a free electron makes %.2f, radius %.1f to %.1f houses (free electron %.1f)' % (name, (angle[-1] - angle[0]) / 2 / pi, turns, np.hypot(*C.T).min(), np.hypot(*C.T).max(), r), flush=True)
     return R
 
 
