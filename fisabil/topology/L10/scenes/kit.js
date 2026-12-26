@@ -1,0 +1,41 @@
+// kit.js: Lecture 10's logic chain and the drawings its pages share: the map with the well, the row whose atoms go up and down, the electrons that walk along it, the counter at the wall
+import * as B from 'board'; import SIM from 'sim'; import CARDS from 'cards';
+import { setChain, electron, fade } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, arc, poly, alpha, lerp, cl, ss, io, lin, at, TAU, PI, rrect, group, num, clip, rng } from 'board';
+import { shade } from 'parts'; import { bridge, atom, glow, wall, bytes, IN, OUT } from 'chain';
+export * from 'kit'; export * from 'space'; export * from 'chain'; export { clock, knob, table, cell, ball, shade, blend, TM, dossier, debt } from 'parts'; export { card, photo, ratio } from 'card'; export { plotBox, sg } from 'plots';
+setChain([A`دورة حول البئر`, A`أين الإلكترون؟`, A`واحد بالضبط`, A`من يحمله؟`, A`في المختبر`]);
+export const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), has = k => k in CARDS;
+export const EL = '#5cc8ea', src = (m, x, y, p, z = 42) => put(m, x, y, z, { al: 'c', c: K.s, a: p });                  // colour of the electrons and of their place; a source line
+export const seq = (x, y, z, L) => { for (const [m, p] of L) { put(m, x, y, z, { al: 'l', p }); x += B.wd(m, z) + z * .16; } return x; };          // pieces of one formula, each with its own moment
+
+// ---------- the knobs at the angle f of the walk round the well: t1 - t2 = r cos f, m = r sin f (unit: the mean bridge) ----------
+export const R0 = .8, knobs = (f, r = R0) => ({ t1: 1 + r / 2 * Math.cos(f), t2: 1 - r / 2 * Math.cos(f), m: r * Math.sin(f) });
+const table2 = L => f => { const u = f / TAU, n = Math.floor(u + 1e-9), k = Math.max(0, (u - n) * 180), i = Math.min(179, Math.floor(k)); return .25 + L[i] + (k - i) * (L[i + 1] - L[i]) + n * (L[180] - L[0]); };
+export const xbar = table2(SIM.circle), xup = table2(SIM.upper), xside = table2(SIM.beside), share = f => { const k = ((f / TAU) % 1 + 1) % 1 * 180, i = Math.min(179, Math.floor(k)); return lerp(SIM.share[i], SIM.share[i + 1], k - i); };     // place of a packet in houses (first atom at 1/4, second at 3/4); share of an electron on the first atom
+export const PK = bytes(SIM.packets);                                                       // PK(i, 2 n + s): probability of the packet of house 4 at the angle 5 i degrees, house n = 0..8, atom s
+
+// ---------- the map: x = t1 - t2, y = m; X, Y = its middle, W, H = half its size = one unit ----------
+export const well = (x, y, s, a = 1) => alpha(a, () => group(x, y, s, () => { const g = B.g; g.fillStyle = '#5c4a35'; g.beginPath(); g.ellipse(0, 16, 58, 24, 0, 0, TAU); g.fill(); g.fillStyle = '#a58a66'; g.beginPath(); g.moveTo(-54, -12); g.lineTo(-54, 14); g.ellipse(0, 14, 54, 21, 0, PI, 0, true); g.lineTo(54, -12); g.closePath(); g.fill(); for (let i = 0; i < 6; i++) line([[-44 + i * 18, -2 + 8 * Math.sin((i + .5) / 6 * PI)], [-44 + i * 18, 14 + 14 * Math.sin((i + .5) / 6 * PI)]], { c: '#6d5638', w: 3 }); g.fillStyle = '#c7ab80'; g.beginPath(); g.ellipse(0, -12, 54, 21, 0, 0, TAU); g.fill(); g.fillStyle = '#120c08'; g.beginPath(); g.ellipse(0, -11, 41, 14.5, 0, 0, TAU); g.fill(); for (const k of [-1, 1]) line([[k * 50, -14], [k * 50, -92]], { c: '#7a5334', w: 8 }); poly([[-72, -88], [0, -128], [72, -88]], '#a14e39'); line([[0, -92], [0, -20]], { c: '#d9c9a0', w: 3 }); }));
+export const sand = (X, Y, W, H, a = 1, o = {}) => alpha(a, () => { const g = B.g, x0 = X - W, y0 = Y - H; g.save(); g.beginPath(); g.rect(x0, y0, 2 * W, 2 * H); g.clip(); g.save(); g.translate(X, Y); g.scale(1, H / W); const G = g.createRadialGradient(0, 0, 0, 0, 0, W * 1.3); G.addColorStop(0, '#4e2f1c'); G.addColorStop(.16, '#8d6236'); G.addColorStop(.5, '#c4985a'); G.addColorStop(1, '#e6c78d'); g.fillStyle = G; g.fillRect(-W, -W, 2 * W, 2 * W); g.restore(); const r = rng(8), k = W / 540; for (let i = 0; i < 26; i++) { const x = x0 + r() * 2 * W, y = y0 + r() * 2 * H, L = (50 + 60 * r()) * k; if (Math.hypot(x - X, y - Y) < 120 * k) continue; g.strokeStyle = 'rgba(110,74,38,.35)'; g.lineWidth = 4 * k; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - L, y); g.quadraticCurveTo(x - L * .2, y - 20 * k, x + L, y + 4); g.stroke(); } g.restore(); if (o.frame !== 0) rrect(x0, y0, 2 * W, 2 * H, 0, null, { s: '#dbe7ec', w: 4 }); });
+export const axes = (X, Y, W, H, pa = 1, pb = 1, z = 60) => { put(A`فرق الجسرين {m|\Te{t_1}-\Pu{t_2}}`, X, Y + H + z * 1.12, z, { al: 'c', p: pa }); if (pb > 0) { B.g.save(); B.g.translate(X - W - z * .42, Y); B.g.rotate(-PI / 2); put(A`طاقة الأولى {m|\Rd{m}}`, 0, 0, z, { al: 'c', p: pb }); B.g.restore(); } };
+export const onMap = (X, Y, W, H) => (f, r = R0) => [X + W * r * Math.cos(f), Y - H * r * Math.sin(f)];
+export const walked = (P, f0, f1, o = {}) => { const n = Math.max(2, Math.ceil(Math.abs(f1 - f0) * 14)); line(Array.from({ length: n + 1 }, (_, i) => P(lerp(f0, f1, i / n), o.r)), { c: K.y, w: 9, ...o }); };
+export const here = (P, f, s = 1, r) => { const [x, y] = P(f, r); dot(x, y, 25 * s, '#1b1206'); dot(x, y, 20 * s, K.y); dot(x - 6 * s, y - 7 * s, 5 * s, '#fff3c4'); };          // where we stand on the map
+
+// ---------- the row: n houses of width a, first wall at x0, y = middle height; the first atoms stand at +m, the second at -m; o.H = pixels for one unit of energy ----------
+export const row = (x0, a, n, y, f, o = {}) => {
+  const k = o.k || knobs(f, o.r), H = o.H ?? 78, r = o.r0 ?? 26, W = o.w ?? 42, up = o.up ?? 140, dn = o.dn ?? 130, X = (j, s) => x0 + (j + (s ? .75 : .25)) * a, Y = s => y + (s ? H : -H) * k.m, re = o.re ?? 27, door = o.door ?? 84, ph = o.p ?? 1; if ((o.a ?? 1) <= 0) return;
+  alpha(o.a ?? 1, () => { for (let j = 0; j < n; j++) rrect(x0 + j * a, y - up, a, up + dn, 0, j % 2 ? '#1f3a46' : '#1a313b');
+    clip(x0 - 2, y - up, n * a + 4, up + dn, () => { for (let j = -1; j <= n; j++) { bridge(X(j, 0), Y(0), X(j, 1), Y(1), k.t1 * .72, IN, { w: W, a: o.b1 ?? 1 }); bridge(X(j, 1), Y(1), X(j + 1, 0), Y(0), k.t2 * .72, OUT, { w: W, a: o.b2 ?? 1 }); }
+      if (o.cloud !== 0) { const p = o.up2 ? 1 - share(f) : share(f), c = o.cloud ?? .8; for (let j = 0; j < n; j++) { glow(X(j, 0), Y(0), r * 2.5, r * 2.5, c * p, '92,200,234'); glow(X(j, 1), Y(1), r * 2.5, r * 2.5, c * (1 - p), '92,200,234'); } } });
+    if (o.walls !== 0) for (let j = 0; j <= n; j++) { wall(x0 + j * a, y - up, y - door + 6, { w: o.ww ?? 16, p: ph }); wall(x0 + j * a, y + door - 14, y + dn, { w: o.ww ?? 16, p: ph }); }
+    for (let j = 0; j < n; j++) for (const s of [0, 1]) atom(X(j, s), Y(s), r, s);
+    if (o.e !== 0) clip(x0, y - up - 60, n * a, up + dn + 60, () => { const c = o.x ? o.x(f) : xbar(f); for (let j = -6; j < n + 6; j++) { const p = j + c, x = x0 + p * a; if (x < x0 - re || x > x0 + n * a + re) continue; const u = (p - .25) * 2, i = Math.floor(u), v = io(u - i), Yo = i => Y(((i % 2) + 2) % 2), h = lerp(Yo(i), Yo(i + 1), v) - r - re * .82, s = o.pop ? o.pop(j) : 1; if (s > 0) electron(x, h, re * s, { look: o.look ?? [.35, .15], scarf: o.mark === j ? 1 : 0, lift: 0 }); } }); });
+  return { X, Y };
+};
+// a scale in houses under the row: whole numbers at the walls, small lines at the quarters
+export const houses = (x0, a, n, y, o = {}) => { const p = o.p ?? 1; line([[x0, y], [x0 + n * a, y]], { c: '#cfe3ea', w: 5, p }); for (let i = 0; i <= 4 * n; i++) if (i / 4 / n <= p) { const x = x0 + i * a / 4, h = i % 4 ? 14 : 26; line([[x, y - h], [x, y + (i % 4 ? 0 : 8)]], { c: '#cfe3ea', w: i % 4 ? 3 : 6 }); if (i % 4 === 0 && o.num !== 0) num(String(i / 4), x, y + 60, o.z ?? 52, { al: 'c', c: K.s }); } };
+export const pointer = (x, y, s = 1, c = EL) => poly([[x, y], [x - 20 * s, y - 40 * s], [x + 20 * s, y - 40 * s]], c);
+export const sign = (x, y, n, s = 1) => { if (s <= 0) return; group(x, y, s, () => { rrect(-78, -74, 156, 132, 16, '#f3ead2', { s: '#7a5334', w: 8 }); num(String(n), 0, 34, 118, { al: 'c', c: '#7a3b12' }); }); };                        // the board of the counter
+export const grad = (x0, y0, x1, y1, S) => { const G = B.g.createLinearGradient(x0, y0, x1, y1); S.forEach(([a, c]) => G.addColorStop(a, c)); return G; };
+export const sky = (S, y0 = 0, y1 = 1080) => { B.g.fillStyle = grad(0, y0, 0, y1, S); B.g.fillRect(0, y0, 1920, y1 - y0); };
