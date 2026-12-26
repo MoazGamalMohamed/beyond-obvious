@@ -32,7 +32,7 @@ const euler = () => {
   const t = B.T, two = on('211', -.02), V = view(380, 600, 265, .25 * t + .3, .35), hv = on('210', 'w13'), he = on('210', 'w15'), hf = on('210', 'w17'); page(1, A`نريد: عدد الدورات`); const { Q, seen } = football(V, { edge: he ? '#0c1216' : '#0c1216', c5: hf ? '#2f7d4a' : undefined, c6: hf ? '#bfe8c6' : undefined, after: he ? (i, P) => line([...P, P[0]].map(p => [p[0], p[1]]), { c: SC, w: 7 }) : undefined }); if (hv) Q.forEach((p, i) => { if (seen[i]) dot(p[0], p[1], 11 * fade('210', 'w13', .3), K.y); });
   const X = 1275; put(M`\sum_{\mathrm{V}}(360-\cdots)\;=\;360\,\Y{V}-\sum_{\mathrm{F}}180\,(n-2)`, X, 350, 62, { al: 'c', p: q('210', 'w3', 1.8) }); put(M`=\;360\,\Y{V}-360\,\Cy{E}+360\,\Gr{F}`, X, 495, 66, { al: 'c', p: q('210', 'w10', 1.0) }); put(M`=\;360\,(\Y{V}-\Cy{E}+\Gr{F})`, X, 640, 100, { al: 'c', p: q('210', 'w12', 1.0) });
   [[1750, 'w13', K.y, A`أركان`, M`V`, '60', 'w1'], [1330, 'w15', SC, A`أضلاع`, M`E`, '90', 'w3'], [910, 'w17', FC, A`وجوه`, M`F`, '32', 'w5']].forEach(([x, c, col, ar, m, n, c2]) => { wr(ar, x + 20, 775, 74, '210', c, { c: col, al: 'c' }); put(m, x - 130, 775, 74, { c: col, al: 'c', a: fade('210', c, .4) }); });
-  if (two) { put(M`\Y{60}-\Cy{90}+\Gr{32}\;=\;\Y{2}`, X, 910, 124, { al: 'c', p: q('211', 'w1', 2.6, x => x) }); wr(A`مميّز أويلر`, 1850, 1040, 84, '211', 'w9', { c: K.y }); wr(M`\text{Euler characteristic}`, 1430, 1040, 76, '9211', 0, { c: K.c, al: 'r' }); }
+  if (two) { put(M`\Y{60}-\Cy{90}+\Gr{32}\;=\;\Y{2}`, X, 910, 124, { al: 'c', p: q('211', 'w1', 2.6, x => x) }); term(A`مميّز أويلر`, M`\text{Euler characteristic}`, 1850, 1040, 84, '211', 'w19', { id2: '9211', f2: 0 }); }
 };
 
 // ---- 212: the goat and the cup ----

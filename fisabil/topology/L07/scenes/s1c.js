@@ -9,7 +9,7 @@ const conn = () => {
   const sp = .62, n = cl((t - T) / sp, 0, 8), k = Math.min(7, Math.floor(n)), h = ss(0, .8, n - k), at2 = i => P.p(S[i][0] / N, S[i][1] / N), turn = j => j % 2 ? .23 : .15; let f = 0; for (let j = 0; j < k; j++) f += turn(j); f += turn(k) * h; const x = lerp(at2(k)[0], at2(k + 1)[0], h), y = lerp(at2(k)[1], at2(k + 1)[1], h);
   const hr = on('111', 'w16') ? 1 : 0, hu = on('111', 'w19') ? 1 : 0; for (let i = 0; i <= k; i++) { const e = i < k ? at2(i + 1) : [x, y], c = i % 2 ? KY : KX; line([at2(i), e], { c, w: (i % 2 ? hu : hr && !hu) ? 16 : 9 }); } if (t > T - .5) clock(x, y, 74, 1, f, K.w, { a: ss(T - .5, T, t) });
   put(M`\Gr{\ii\,\langle n|\dd n\rangle}`, 1430, 380, 124, { al: 'c', p: q('111', 'w4', 1.4) }); wr(A`ما يضيفه الطريق في خطوة`, 1430, 490, 66, '111', 'w4', { al: 'c', c: K.s }); put(M`=\;\;\Gr{\mathcal{A}_x}\,\dd\Cy{k_x}`, 1000, 685, 90, { al: 'l', p: q('111', 'w16', .8) }); put(M`+\;\;\Gr{\mathcal{A}_y}\,\dd\Pk{k_y}`, 1435, 685, 90, { al: 'l', p: q('111', 'w19', .8) });
-  arrow(1130, 790, 1310, 790, { c: KX, w: 14, h: 46, p: q('111', 'w17', .5) }); arrow(1660, 850, 1660, 735, { c: KY, w: 14, h: 46, p: q('111', 'w20', .5) }); term(A`جهد بيري`, M`\mathrm{Berry\ connection}`, 1850, 985, 84, '111', 'w12', { id2: '9111', f2: 0 });
+  arrow(1130, 790, 1310, 790, { c: KX, w: 14, h: 46, p: q('111', 'w17', .5) }); arrow(1660, 850, 1660, 735, { c: KY, w: 14, h: 46, p: q('111', 'w20', .5) }); term(A`ارتباط بيري`, M`\mathrm{Berry\ connection}`, 1850, 985, 84, '111', 'w12', { id2: '9111', f2: 0 });
 };
 
 // ---- 112: once round a tile ----
