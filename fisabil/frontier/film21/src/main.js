@@ -37,7 +37,7 @@ const OV = {
   crack21(t, T) { LAB(t, T, 'رسم مبسط'); },
   teach21(t, T) { LAB(t, T, 'رسم مبسط'); },
   word21(t, T) { tag('كلمة يونانية قديمة', RX(), 150, fade(t, T.r, T.e + 1), { size: 44, col: AMB }); },
-  cloth21(t, T) { const a = ss(T.a + .15, T.a + .45, t); txt('أرجوان', W / 2, 330, { size: 250, fam: 'Lalezar', w: 400, fill: '#ffe2a0', a, st: 18, sc: '#3a0610', k: .9 + .1 * back(lin(T.a + .15, T.a + .6, t), 2) + .06 * bump(T.p, T.p + .4, t) }); },
+  cloth21(t, T) { const a = ss(T.w - .08, T.w + .2, t); txt('أرجوان', W / 2, 330, { size: 250, fam: 'Lalezar', w: 400, fill: '#ffe2a0', a, st: 18, sc: '#3a0610', k: .9 + .1 * back(lin(T.w - .08, T.w + .35, t), 2) + .06 * bump(T.p, T.p + .4, t) }); },
   fall21(t, T) { const a = ss(T.x + .2, T.x + .6, t) * (1 - ss(T.e - .5, T.e - .1, t)); txt('سقط المستحيل', W / 2, 190, { size: 150, fam: 'Lalezar', w: 400, fill: '#fff6dc', a, st: 14, k: .9 + .1 * ss(T.x + .2, T.x + 1.0, t) }); },
   unroll21(t, T) { tag('صيف 2026', RX(), 150, fade(t, T.y - .1, T.b + .4), { size: 48, col: AMB }); tag('نحو متر ونصف من الكلام', RX(), 150, fade(t, T.f, T.e + 1), { size: 44, col: CY }); LAB(t, T, 'رسم مبسط'); },
   name21(t, T) { NUM('؟', fade(t, T.n, T.e + 1), { size: 210, y: 700 }); },
