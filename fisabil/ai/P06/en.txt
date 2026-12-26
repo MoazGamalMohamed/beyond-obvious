@@ -1,0 +1,75 @@
+1|Six problems from Lectures 11 and 12. We build networks with our own hands, and then let them learn.
+2|We begin with a refrigerator that guards a vaccine. And we end with a ball in the air that knows how to reach its target.
+3|The rule is as always: after every question, stop the video and try alone. Then we solve it together.
+101|The first problem. A vaccine is kept between two and eight degrees. Colder than that, it spoils. Warmer than that, it spoils.
+102|We want an alarm made of neurons. Zero inside. And outside it rises, the further we go.
+103|Is one neuron enough? And if freezing is three times as dangerous, where do we write that? Stop and try.
+104|The solution. One neuron multiplies the temperature by a weight, and adds. So when the place gets warmer, its sum always rises, or always falls.
+105|But we want an alarm at zero, calm at five, and an alarm at ten. Down, and then up. Impossible for one.
+106|So we ask two questions. The first: how many degrees did we go below two? A rectifier whose input is two minus the temperature. It sleeps if we did not go below.
+107|The second: how many degrees did we go above eight? A rectifier whose input is the temperature minus eight.
+108|And the last neuron adds them. The weight of the first is three, because freezing is more dangerous. The weight of the second is one. So here the weight is the danger.
+109|We check. At zero: three times two, six. At five: both are asleep, zero. At ten: two.
+110|And look at the drawing. A valley with a flat floor. Two walls, and every wall is a neuron.
+111|The problem in one sentence: the bias says where the danger begins, and the weight says how big it is.
+201|The second problem. A neuron adds, and does not know how to multiply one input by another. So teach it to multiply by folding paper!
+202|You have the tent from last time. Build from it the square of x, between zero and one. Then x times y. Stop and try.
+203|The solution. We begin with a straight line from zero to one. The square is below it. The largest gap is in the middle: a half minus a quarter. A quarter.
+204|So we subtract a tent whose height is a quarter. The middle comes down to its right place. And a small gap stays in each half.
+205|How big is it? From the example of the ball: the error goes as the square of the distance. The distance became a half, so the error is a quarter of the quarter. And it is the same in both halves.
+206|And we already have the two small tents! We fold the paper a second time. So we subtract the second fold over sixteen, and the third over sixty-four.
+207|Try six tenths. The line says sixty hundredths. After one fold: forty. After three: thirty-six and a quarter. The right answer is thirty-six.
+208|Every fold is two rectifiers, and divides the largest error by four. So nine folds bring it below one in a million. Eighteen rectifiers instead of five hundred!
+209|And multiplication? From school: the square of a sum holds the two squares, and twice the product. So we subtract the two squares and divide by two. Three squaring networks, and we add.
+210|Six tenths times seven tenths, with five folds: forty-two hundredths. Correct to the third digit!
+211|The problem in one sentence: whoever knows addition and one bend can build multiplication. And depth makes it cheap.
+301|The third problem. An engineer who loves order started the network of the stairs with all its weights at zero. Then he tried all of them at one half.
+302|He trained it for twenty thousand steps, and it did not learn. Why? Prove that it never will. Stop and try.
+303|The solution. First the zeros. Every hidden neuron says zero. The last one says one half in all four cases. Two are light and two are dark, so its errors cancel.
+304|And we go back. To pass, the message is multiplied by the weight of the wire, which is zero. So nothing reaches the hidden neurons. All slopes are zero. Nobody moves!
+305|And the halves? The two hidden neurons are twins. The same weights come in and go out. So they hear the same thing, and they say the same thing.
+306|And on the way back: the same delta, through the same wire, and the same gate. So the same slope. And after the step they are still twins!
+307|What holds for one step holds for the next, and the one after it, without end. So the two neurons are one neuron. And one cannot solve the stairs.
+308|A physicist knows this: a pencil standing on its tip. It does not fall as long as everything is symmetric. It needs a breeze that chooses a side for it.
+309|So we begin by lottery. The name of this: symmetry breaking.
+310|The problem in one sentence: training does not separate two that are alike. The lottery at the start is not disorder. It is necessary.
+401|The fourth problem is by pen. Two inputs: two and one. And two hidden neurons that bend with sigma, not with the rectifier. The last one says a probability.
+402|The right answer is one. Compute the nine slopes, then take one step down with learning rate one. Stop and try.
+403|The solution. Forward. The first: two times one, minus one times two. Zero. The second is zero too. And sigma of zero is one half.
+404|The last: two times a half, minus two times a half. Zero. So it says one half. It does not know. And the surprise is sixty-nine hundredths.
+405|Backward. The last delta: what we said, minus what is right. A half minus one: minus a half. Negative means: raise the sum.
+406|We cross the first wire: times two, minus one. And the gate? The slope of sigma at zero is a quarter. So delta is minus a quarter. And the second is the opposite: plus a quarter.
+407|Notice the gate. A quarter is the best that sigma has! A rectifier that is awake lets the whole message pass.
+408|And the shares: delta times what came in. The first: a quarter times two, a half. A quarter times one, a quarter. Negative. And the second is the same, but positive.
+409|And we step down. Every knob against its slope. We walk forward again: the sum is two, and it says eighty-eight in a hundred!
+410|The surprise fell from sixty-nine to twelve hundredths. And the test of the slopes by the definition: all nine are right.
+411|The problem in one sentence: only three moves. Through the wire, through the gate, then times what came in. Every network that talks to you today was trained this way.
+501|The fifth problem is by computer. In Lecture 11 we trained a thousand networks on the lamp of the stairs, with two hidden neurons in each.
+502|Twenty-eight in a hundred succeeded. And the rest? We said: perhaps one of the two fell asleep. But a guess is not enough.
+503|Write a program that examines every failed network and says why it failed. Then repair them with a single change. Stop and try.
+504|The solution. A sleeper is easy to spot: its sum is not positive for any of the four examples. So we look twice: before the training and after it.
+505|Four hundred and forty networks started with a sleeper. How many of them succeeded? Not a single one! And that makes sense: one neuron was left, and one is not enough.
+506|A hundred and eight started awake, and then one of the two fell asleep on the way. One step threw it onto the flat ground.
+507|And in a hundred and seventy-five nobody slept! And they failed. They stopped in a hole that is not the deepest. So our guess was three quarters of the truth.
+508|And the repair? We leave a crack under the door. If the sum is negative, we do not say zero, but a tenth of it. So the slope is a tenth, not zero.
+509|Its name is the leaky rectifier: leaky ReLU.
+510|One small change in the program. And success becomes fifty-five in a hundred. Double! The sleepers woke up, and many of them learned.
+511|But not all of them. And the cheapest cure is still to have many: with eight hidden neurons, ninety-six. And with sixteen, all thousand succeeded.
+512|The problem in one sentence: do not say "it did not learn". Say why. Open the network, and count the sleepers.
+601|The last problem comes from the playground. And there is not a single neuron in it! We throw a tennis ball from a height of two metres.
+602|Our friend is twenty-four metres away, with a hand one metre high. We want the ball in it after exactly two seconds. And the air resists.
+603|There is no ready formula. We have a simulation with two hundred steps. So how do we find the velocity of the throw? Stop and try.
+604|The solution. Look at the simulation. Every step takes what came out of the one before it. This is a network of two hundred layers! And the knobs are the first velocity.
+605|In every step, the position grows by the velocity times the time. The velocity is changed by gravity, and the air eats from it, as much as its square.
+606|We throw for the first time: twelve forward and ten up. It arrives about five metres from the hand. And the loss is half the square of the distance.
+607|Now we go back in time. The last delta is the distance itself. Then we ask every moment: if your velocity changed a little, how far would the place of arrival move?
+608|Without air the answer would be beautiful: the time that is left! Whoever changes the velocity two seconds before the arrival moves two metres for every metre per second. And at the last moment: zero.
+609|And the air weakens the message, because it eats every change. We tested the slope with the definition: they agree to eight digits.
+610|And we step down. Five metres. Then less than three. Then a metre and a half. And after ten corrections: four centimetres. In the hand!
+611|And if the ball had an engine that pushes it at every step, we would have hundreds of knobs. The price? Still one walk back.
+612|With this same idea weather scientists correct the starting point of their forecasts: they carry the error back in time.
+613|The problem in one sentence: backpropagation is not only for networks. Every computation whose steps are smooth has a way back.
+701|Six problems, and six tricks. The weight is a danger. Folding multiplies. The lottery breaks the symmetry.
+702|The gate weakens the message. Count the sleepers before you judge. And every simulation has a way back.
+703|In the file of every lecture there are more problems, with their full solutions.
+704|And in Lecture 13 we write a complete network that reads handwriting, and we open it to see what it learned. See you soon.

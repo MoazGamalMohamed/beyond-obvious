@@ -1,0 +1,24 @@
+// kit.js: problem video 6. The six problems as a chain, and the drawings its pages share (input = blue, weight = orange, sum = violet, answer and loss = gold, delta = red, good = green)
+import * as B from 'board'; import { setChain, wr, fade, pop } from 'kit'; import { K, A, M, put, q, on, line, arrow, dot, ring, rrect, poly, alpha, cl, lerp, num, group, clip } from 'board'; import SIM from 'sim';
+export * from '../../L12/scenes/kit.js'; export { SIM };
+import { web, chip, DE } from '../../L12/scenes/kit.js';
+setChain([A`إنذار الثلّاجة`, A`شبكة تضرب`, A`توأمان لا يفترقان`, A`رجعة بسيغما`, A`تشريح الفشل`, A`رمية في الهواء`]);
+// the head of a problem: its number in a gold disc and its name
+export const head = (n, m, id) => { const k = pop(id, 'w1', .5); if (k > 0) { dot(1790, 190, 52 * k, K.y); num(n, 1790, 215, 78 * k, { al: 'c', c: '#22303a' }); } wr(m, 1705, 215, 88, id, 'w2', { c: K.y }); };
+export const ask = (m, y, id, f, o = {}) => { const p = fade(id, f); if (p <= 0) return; alpha(p, () => rrect(1836, y - 40, 12, 56, 6, o.c || K.y)); wr(m, 1810, y, o.z ?? 66, id, f, { c: K.w }); };
+export const sumUp = (m1, m2, id, f1, f2) => { wr(A`الخلاصة`, 960, 190, 92, id, 'w1', { al: 'c', c: K.y }); wr(m1, 960, 890, 84, id, f1, { al: 'c' }); wr(m2, 960, 1020, 76, id, f2, { al: 'c', c: K.y }); };
+// a table: H = heads, R = rows of strings or writings, C = colours of the columns, p(i, j) = how far a cell is there (row -1 = head)
+export const tab = (x, y, H, R, o = {}) => { const cw = o.cw ?? 170, rh = o.rh ?? 108, z = o.z ?? 72, n = H.length, p = o.p || (() => 1), W = cw * n + 30; rrect(x, y, W, rh * (R.length + 1) + 24, 20, '#0f1d25', { s: K.d, w: 4 }); line([[x + 20, y + rh + 6], [x + W - 20, y + rh + 6]], { c: K.d, w: 4 }); H.forEach((m, j) => put(m, x + 15 + cw * (j + .5), y + rh * .72, z, { al: 'c', c: (o.C || [])[j] || K.s, a: cl(p(-1, j)) })); R.forEach((r, i) => r.forEach((v, j) => { const a = cl(p(i, j)); if (a <= 0 || v == null) return; const X = x + 15 + cw * (j + .5), Y = y + 12 + rh * (i + 1.72); if (typeof v === 'object') put(v, X, Y, z, { al: 'c', c: (o.C || [])[j] || K.w, a }); else num(v, X, Y, z, { al: 'c', c: (o.C || [])[j] || K.w, a }); })); return { cx: j => x + 15 + cw * (j + .5) }; };
+// the refrigerator of vaccines; T = temperature inside, a = how loud the alarm is (0..1)
+export const fridge = (x, y, s, T, a = 0, o = {}) => group(x, y, s, () => { if (a > 0) dot(0, -330, 34, K.r, { glow: 3.4 * a, a }); rrect(-34, -340, 68, 40, 14, a > .02 ? K.r : '#4b5c66'); rrect(-210, -300, 420, 620, 34, '#d9e0df', { s: '#8ea3ae', w: 8 }); rrect(-170, -190, 340, 440, 18, '#17323d');
+  rrect(-90, -276, 180, 68, 12, '#0a1216'); const c = T < 2 ? '#7fd4ff' : T > 8 ? K.r : K.g; num(T.toFixed(0), 0, -222, 60, { al: 'c', c }); [-20, 130].forEach(yy => rrect(-160, yy + 86, 320, 10, 4, '#8ea3ae')); [-20, 130].forEach(yy => [-100, 0, 100].forEach(xx => { rrect(xx - 24, yy, 48, 84, 10, '#cfe8f2'); rrect(xx - 18, yy - 18, 36, 20, 5, '#5f7fd0'); rrect(xx - 24, yy + 26, 48, 26, 0, T < 2 ? '#eef8ff' : T > 8 ? '#e4735f' : '#69b7e0'); })); if (o.ice > 0) alpha(o.ice, () => { for (let i = 0; i < 26; i++) dot(-160 + (i * 73) % 320, -180 + (i * 131) % 420, 5 + i % 3 * 2, '#eef8ff'); }); });
+// a network of two inputs, two hidden neurons, one output, with a value or a symbol in every circle: v = [[x1, x2], [h1, h2], [s]]
+export const G = { x: [1690, 1190, 690], y: [[430, 770], [430, 770], [600]] };
+export const small = (v, o = {}) => { const C = [[G.x[0], G.y[0], K.c, 60], [G.x[1], G.y[1], K.p, 86], [G.x[2], G.y[2], K.y, 92]]; web(C, { w: 7, ec: i => K.o, ...o }); v.forEach((L, i) => L.forEach((m, j) => { if (m) put(m, G.x[i], G.y[i][j] + 26, o.z ?? 72, { al: 'c' }); })); };
+export const on2 = (a, i, j, f) => [lerp(G.x[a], G.x[a + 1], f), lerp(G.y[a][i], G.y[a + 1][j], f)];
+// the pitch of the last problem: metres to pixels
+export const PX = m => 1640 - m * 52, PY = h => 890 - h * 62;
+export const tennis = (x, y, r) => { dot(x, y, r, '#d7e84a'); line([[x - r * .55, y - r * .7], [x - r * .2, y], [x - r * .55, y + r * .7]], { c: '#f6f9e6', w: r * .18 }); };
+export const flight = (P, o = {}) => line(P.map(([a, b]) => [PX(a), PY(b)]), { c: K.c, w: 6, ...o });
+export const man = (x, y, s, c, o = {}) => group(x, y, s, () => { line([[-18, 118], [-22, 210]], { c: '#33444e', w: 26 }); line([[18, 118], [22, 210]], { c: '#33444e', w: 26 }); const d = o.d ?? -1, h = o.h ?? [70, -20]; line([[20 * d, 30], [d * h[0], h[1]]], { c, w: 24 }); dot(d * h[0], h[1], 13, '#6d4a35'); const g = B.g; g.fillStyle = c; g.beginPath(); g.moveTo(-44, 126); g.quadraticCurveTo(-48, 8, 0, 4); g.quadraticCurveTo(48, 8, 44, 126); g.closePath(); g.fill(); dot(0, -28, 31, '#2b2019'); });
+export const pitch = (a = 1) => { rrect(90, 895, 1740, 40, 6, '#2f5a3a', { a }); man(PX(0) + 40, 684, 1, '#3f7ac0', { h: [44, 40] }); man(PX(24) - 46, 684, 1, '#8a5fb0', { d: 1, h: [46, 134 - 0] }); };
