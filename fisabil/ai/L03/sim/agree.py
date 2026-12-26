@@ -1,10 +1,10 @@
-"""agree.py DATADIR OUT.json [quick] : distance against angle.
+"""agree.py DATADIR OUT.json : distance against angle.
 faint: every picture of the test is written with a fainter ink (all numbers times f). Right answers of the nearest average, and of the average with the smallest angle.
 table: cosine of the angle between the ten averages. layer: the ten questions asked one by one and as one table W times the picture. two: two tables in a row against their product. sums: rotations and the sum of two angles."""
 import json, sys
 import numpy as np
 
-tr, te = np.load(sys.argv[1] + '/train.npz'), np.load(sys.argv[1] + '/test.npz'); n = 7 if 'quick' in sys.argv else 1; X, y, T, t = tr['X'][::n].reshape(-1, 784) / 255., tr['y'][::n].astype(int), te['X'].reshape(-1, 784) / 255., te['y'].astype(int); R = {}
+tr, te = np.load(sys.argv[1] + '/train.npz'), np.load(sys.argv[1] + '/test.npz'); X, y, T, t = tr['X'].reshape(-1, 784) / 255., tr['y'].astype(int), te['X'].reshape(-1, 784) / 255., te['y'].astype(int); R = {}
 M = np.array([X[y == d].mean(0) for d in range(10)]); U = M / np.linalg.norm(M, axis=1)[:, None]; near = lambda Z: ((M * M).sum(1) - 2 * Z @ M.T).argmin(1); ang = lambda Z: (Z @ U.T).argmax(1); pc = lambda a: round(100 * float((a == t).mean()), 2)
 R['faint'] = [[f, pc(near(f * T)), pc(ang(f * T))] for f in (1, .9, .8, .7, .6, .5, .4, .3, .2, .1)]; R['angle_answers_changed'] = int((ang(.3 * T) != ang(T)).sum()); R['faint_picks'] = np.bincount(near(.3 * T), minlength=10).tolist(); R['lengths'] = np.linalg.norm(M, axis=1).round(2).tolist()
 i = int(np.where((t == 7) & (near(T) == 7) & (near(.3 * T) != 7) & (ang(T) == 7))[0][0]); d = lambda x: np.linalg.norm(M - x, axis=1).round(2).tolist(); R['example'] = dict(index=i, distance=d(T[i]), distance_faint=d(.3 * T[i]), cos=(U @ T[i] / np.linalg.norm(T[i])).round(3).tolist(), says=int(near(.3 * T[i:i + 1])[0]))

@@ -1,12 +1,11 @@
 """run_all.py: the whole computer part of Lecture 3 in one run: data, simulations, figures, written notes.
-   python run_all.py [OUT]            full resolution
-   python run_all.py [OUT] quick      the same steps on smaller samples (for a first look)
+   python run_all.py [OUT]            everything, about a minute
    python run_all.py [OUT] stored     no simulation: figures and notes from the full results kept in the folder results
 Everything lands in OUT (default: out): dalton, agree, sim (.json), the figures as PDF and PNG, notes.pdf. The pictures of handwritten digits are brought once from their source into data/.
 To change the experiment, change the numbers named in CODE_README.md in the files in sim/ and run this again.
 Needs Python 3 with numpy, matplotlib, pyarrow, pillow. The PDF also needs XeLaTeX; without it this last step is skipped."""
 import glob, os, shutil, subprocess, sys, time
-HERE = os.path.dirname(os.path.abspath(__file__)); args = [a for a in sys.argv[1:] if a not in ('quick', 'stored')]; quick, stored = 'quick' in sys.argv, 'stored' in sys.argv; OUT = os.path.abspath(args[0] if args else 'out'); os.makedirs(OUT, exist_ok=True)
+HERE = os.path.dirname(os.path.abspath(__file__)); args = [a for a in sys.argv[1:] if a not in ('stored',)]; stored = 'stored' in sys.argv; OUT = os.path.abspath(args[0] if args else 'out'); os.makedirs(OUT, exist_ok=True)
 for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ.setdefault(v, '1')
 
 
@@ -14,13 +13,13 @@ def run(title, *cmd, cwd=None):
     t = time.time(); print('\n== ' + title, flush=True); subprocess.run([str(c) for c in cmd], check=True, cwd=cwd); print('   %.0f s' % (time.time() - t), flush=True)
 
 
-DATA = os.path.join(HERE, 'data'); SIM = lambda n: os.path.join(HERE, 'sim', n); Q = ['quick'] if quick else []
+DATA = os.path.join(HERE, 'data'); SIM = lambda n: os.path.join(HERE, 'sim', n)
 STEPS = (('dalton', 'the table between the screen and the eye, and an eye with a row missing', []), ('agree', 'distance against angle with faint ink; a layer, two layers, rotations', [DATA]))
 if stored:
     for f in glob.glob(os.path.join(HERE, 'results', '*')): shutil.copy(f, OUT)
 else:
     if not os.path.exists(os.path.join(DATA, 'test.npz')): run('the pictures of MADBase from their source', sys.executable, SIM('get.py'), DATA)
-    for name, title, k in STEPS: run(title, sys.executable, SIM(name + '.py'), *k, os.path.join(OUT, name + '.json'), *(Q if name == 'agree' else []))
+    for name, title, k in STEPS: run(title, sys.executable, SIM(name + '.py'), *k, os.path.join(OUT, name + '.json'))
     run('one small file for the drawings', sys.executable, SIM('pack.py'), OUT, DATA, os.path.join(OUT, 'sim.json'))
 run('figures', sys.executable, os.path.join(HERE, 'notes', 'figs.py'), OUT, OUT)
 if shutil.which('xelatex'):

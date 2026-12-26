@@ -2,8 +2,7 @@
 
 One command makes every number, every figure and the written notes:
 
-    python run_all.py out            full resolution, about 20 seconds after the pictures are there
-    python run_all.py out quick      smaller samples
+    python run_all.py out            everything, about a minute after the pictures are there
     python run_all.py out stored     no simulation: figures and notes from the results kept in results/
 
 Needed: Python 3 with numpy, matplotlib, pyarrow, pillow. For the PDF also XeLaTeX (the Arabic font is in notes/fonts, SIL Open Font License). The first run brings the pictures of handwritten digits (MADBase) from their source into data/.
