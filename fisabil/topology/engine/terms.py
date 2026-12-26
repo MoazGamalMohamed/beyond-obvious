@@ -42,7 +42,7 @@ def plain(e):
     return ' '.join(re.sub('ices$', 'ix', w) if w.endswith('ices') else w[:-1] if w.endswith('s') and not w.endswith(('ss', 'us', 'is')) and len(w) > 3 else w for w in e.split())
 def used(n):
     """a term is in a lecture when the lecture gives its English name, or when its Arabic name stands in the script or the notes and the English one in the captions"""
-    a, b = text(n); ar = f' {norm(a)} {norm(b)} '; s = named(n); f = f'{HERE}/{n}/en.txt'; e = f" {plain(open(f, encoding='utf-8').read())} {' '.join(s)} "; out = []
+    a, b = text(n); ar = f' {norm(a)} {norm(b)} '; s = named(n); f = f'{HERE}/{n}/en.txt'; e = f" {plain(re.sub('[|\\s]+', ' ', open(f, encoding='utf-8').read()))} {' '.join(s)} "; out = []
     for t in load()['terms']:
         K = [plain(k) for k in [t['en'], *t.get('also', [])]]; w = norm(t['ar'])
         if any(k in s for k in K) or (not t.get('exact') and any(f' {k} ' in e for k in K) and re.search(rf' [وفبكل]?(ا?ل)?{re.escape(w)}(ه|ها|هما|ات|ين|ان)? ', ar)): out.append(t)
