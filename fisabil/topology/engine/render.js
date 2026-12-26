@@ -12,7 +12,7 @@ const [O, sc = '1', from = '0', to = '0'] = process.argv.slice(2), B = process.e
     const a = k * SEG, b = Math.min(N, a + SEG), t0 = Date.now(), W = Math.round(1920 * +sc), H = Math.round(1080 * +sc);
     const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', FPS, '-i', '-', '-vf', `scale=${W}:${H}:in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p`, '-c:v', 'libx264', '-preset', process.env.PRE || 'fast', '-crf', CRF, '-g', '150', '-bf', '2',
       '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-threads', '2', '-video_track_timescale', '15360', f + '.t.mp4'], { stdio: ['pipe', 'inherit', 'inherit'] });
-    for (let i = a; i < b; i++) { const d = await p.evaluate(t => LEC.frame(t, .95), i / FPS); if (!ff.stdin.write(Buffer.from(d.slice(d.indexOf(',') + 1), 'base64'))) await new Promise(r => ff.stdin.once('drain', r)); }
+    await p.evaluate(() => { globalThis.LOCKED = 0; }); for (let i = a; i < b; i++) { const d = await p.evaluate(t => { const f = LEC.frame(t, .95); if (globalThis.LOCKED) throw new Error('this build has no picture ' + globalThis.LOCKED); return f; }, i / FPS); if (!ff.stdin.write(Buffer.from(d.slice(d.indexOf(',') + 1), 'base64'))) await new Promise(r => ff.stdin.once('drain', r)); }
     ff.stdin.end(); const code = await new Promise(r => ff.on('close', r)); if (code) { console.log('[ffmpeg]', k, code); continue; } fs.renameSync(f + '.t.mp4', f);
     console.log(new Date().toISOString().slice(11, 19), 'piece', k, `${b - a} frames, ${(Date.now() - t0) / (b - a) | 0} ms each`); if (++done % 25 === 0) { await p.close(); p = await open(); }      // a fresh page now and then keeps the memory small
   }
