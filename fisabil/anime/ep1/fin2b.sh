@@ -1,0 +1,11 @@
+# fin2.sh N "lines to listen to" : sound, drawing (film + short version), joining, checks, listening to the opening + these lines in the finished sound
+N=$1; K=$((N+1)); P=/home/user/voice/v/bin/python; export NODE_PATH=$(npm root -g); cd /home/user/anim; mkdir -p segC$N segT$N
+for i in 1 2 3; do (node render3.js main$K.js ../ep$N/tl.json segC$N 1 150 18; [ $i -lt 3 ] && node render3.js tease$N.js ../ep$N/tl.json segT$N 1 150 18) > /tmp/dr$N$i.log 2>&1 & sleep 1; done; wait
+ls segC$N/*.lock segT$N/*.lock > /tmp/dr$N.locks 2>/dev/null && { echo LOCKS $N > /tmp/fin2_$N.txt; exit 1; }
+{ bash joinf.sh segC$N ep$N/mix.wav ep$N/film$N.mp4 ep$N/tl.json 2>&1 | tail -1
+ffmpeg -v error -y -f concat -safe 0 -i segT$N/list.txt -i ep$N/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest ep$N/case${N}_teaser.mp4
+for f in film$N case${N}_teaser; do VOD=final TL=tl.json LINES=ep$N/full.json $P ep1/chkmix.py ep$N ep$N/$f.mp4 | tail -1; done
+$P /tmp/pinkn.py ep$N/film$N.mp4 0 $(python3 -c "import json;print(int(json.load(open('ep$N/tl.json'))['end']))") 2>&1 | tail -2
+ffmpeg -v error -y -i ep$N/case${N}_teaser.mp4 -vf "fps=0.8,scale=120:-1,tile=14x4" -frames:v 1 /tmp/fr/te$N.jpg
+ffmpeg -v error -y -skip_frame nokey -i ep$N/film$N.mp4 -vf "select='gte(t-prev_selected_t,3.6)+isnan(prev_selected_t)',scale=200:-1,tile=10x9" -vsync 0 -frames:v 2 /tmp/fr/ovh${N}_%d.jpg
+echo FIN2 $N; } > /tmp/fin2_$N.txt 2>&1

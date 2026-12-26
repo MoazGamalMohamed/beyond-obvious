@@ -16,5 +16,5 @@ P
 )
 echo "$N lines $L" > /tmp/re$N.log
 [ -n "$L" ] || exit 0
-cd ep1; N=12 VREF=../voice/ep${N}b/ /home/user/voice/v/bin/python sayb.py ../ep$N/full.json ../voice/ep${N}b/v 1,2 $L
+cd ep1; R=../voice/ep${N}b/; N=12 VREF=$R /home/user/voice/v/bin/python sayb.py ../ep$N/full.json ../voice/ep${N}b/v 1,2 $L
 /tmp/ck.sh $N 1 2
