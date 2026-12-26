@@ -1325,3 +1325,4 @@ LEX.update({"حط": ("حُطّ", "", "moaz"), "فحط": ("فَحُطّ", "", "mo
 
 # Dec 26 rewords (sweep NO CLEAN lines): new words
 LEX.update({"مرايتك": ("مِرَايْتَك", "", "author"), "بتشرق": ("بِتِشْرَق", "", "author"), "بعدين": ("بَعْدِين", "", "author")})
+LEX.update({"اتحرقت": ("اِتْحَرَقِت", "", "author")})
