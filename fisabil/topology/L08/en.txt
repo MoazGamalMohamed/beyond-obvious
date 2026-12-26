@@ -10,20 +10,20 @@
 10|And this is an article from 2019. It holds six points, and a red line that jumps from zero to one. Before we part today, you will read it by yourselves.
 11|The road has five steps. We watch the atoms choose pairs, then we build two insulators with the same energies, then we find a number between them that the energy does not see, then we ask what it means, then we let an electron walk, and it counts the number for us.
 101|What do we want now? We want to know who closed the road. And our calculation has a condition that we never checked: that the atoms stand at equal distances.
-102|Imagine a row of dancers, hand in hand. Then the first leans towards the second, and the third towards the fourth. The row turns into pairs!
+102|Imagine a row of dancers, hand in hand. Then the first leans towards the second, and the third towards the fourth. The row turns into pairs! This leaning is called dimerization.
 103|The atoms are like them. When two atoms come closer, the bridge between them grows stronger. When they move apart, it grows weaker. So the bridges are now: strong, weak, strong, weak. We call the size of the change delta.
 104|Leaning has a price. Between every two neighbours there is a spring, and whoever stretches or squeezes it has to pay. The price grows with the square of delta.
+1041|Half the stiffness, times the square of the displacement. It is Hooke's law, which we know.
 105|So who gains? The electrons. To work out their gain we ask: which states mix when strong and weak take turns?
 106|The new pattern is plus and minus, plus and minus: half a turn with every step. So it adds half a turn to the step angle. Every state mixes with one other only: its sister, half a turn ahead.
-107|Half a turn reverses the sign of the energy. The state lies below the middle, its sister lies above it by the same amount, and between them there is mixing. A table for two states: in other words, an energy arrow!
+107|Half a turn reverses the sign of the energy. The state lies below the middle, its sister lies above it by the same amount, and between them there is mixing. A matrix for two states: in other words, an energy arrow!
 108|The length of the arrow is the hypotenuse of a triangle: one side is the energy before the mixing, the other side is the mixing itself. The hypotenuse is longer than either side. So the lower state goes down, and its sister goes up.
 109|The taken seats are the lower half. The ones that go down are taken, and the ones that go up are empty. Nobody loses!
 110|The last taken seat used to touch the first empty one. Now four times delta lies between them. That is the gap!
 111|A gain and a price, and both are small. Which one wins? We divide both by the square of delta. The price becomes a fixed number.
 112|Most of the gain is made at the edge. There the energies of the two sisters are close together, and a little mixing pushes them far apart. Like two pendulums with the same tone.
 113|We add up the seats, and out comes a logarithm. It grows as delta shrinks, and it stops at no limit!
-114|Make the springs as hard as you like. The gain wins if delta is small enough. Equal distances are never the cheapest!
-9114|The Peierls instability.
+114|Make the springs as hard as you like. The gain wins if delta is small enough. Equal distances are never the cheapest! This is the Peierls instability.
 115|Rudolf Peierls wrote this in a book of 1955. A row in which half of the seats are empty takes off the clothes of a metal by itself.
 116|There are two ways to lean: the first one leans to the right, or to the left. So the energy has two valleys of the same depth. Remember this!
 117|Let us ask our computer. It has atoms, springs and electrons. We begin with equal distances and shake them with dice, so little that nobody can see it.
@@ -31,16 +31,14 @@
 119|Chemists draw this plastic like this: a double bond, then a single one. They are drawing the pairs!
 1191|We give the calculation the gap of the plastic, and it gives us the difference between the two bonds: a tenth of their length. It was measured in 1983: six in a hundred. So the simple model gets the idea right and overstates the amount.
 120|In 2025 the pairs appeared under the microscope, bond by bond. Then the researchers changed what sits at the two ends, and the pairs disappeared! What do the ends have to do with it? We keep the question for our next meeting.
-121|So who closed the road? The atoms themselves, when they turned into pairs. And what did the iodine do? It took electrons from the taken seats. That left room in the row, and the current flowed.
+121|So who closed the road? The atoms themselves, when they turned into pairs. And what did the iodine do? It took electrons from the taken seats. That left room in the row, and the current flowed. This is called doping.
 122|We owe two answers. How does charge travel in this row? The answer holds a surprise, and its date is our next meeting. And we neglected the repulsion between the electrons. Its date is the end of the course.
 123|Question: every atom gives two electrons instead of one, so all seats are taken. Does the row turn into pairs?
 124|No. What the state that goes down gains, its sister that goes up loses. Only the price of the springs remains.
 125|We know who closed the road. But there are two ways to arrange the pairs. Are they one and the same material?
 201|What do we want now? We want to compare the two arrangements: we work out the energies of each and see whether they differ.
-202|We divide the row into houses and put two atoms into every house: a first and a second. Between a house and its neighbour stands a wall. The inner bridge joins the two atoms of a house, and the outer bridge crosses the wall.
-9202|The unit cell.
+202|We divide the row into houses and put two atoms into every house: a first and a second. Between a house and its neighbour stands a wall. The inner bridge joins the two atoms of a house, and the outer bridge crosses the wall. Books call the house the unit cell.
 203|In the first row, the strong bridge is inside. In the second row, the strong bridge crosses the wall. Su, Schrieffer and Heeger wrote down this model in 1979 to understand the plastic we began with.
-9203|The SSH model.
 204|All houses are alike. So from house to house the clock hands turn by one and the same angle: the step angle.
 205|We stand at the second atom and write its line. Two clock hands reach it: one from its own house, over the inner bridge, and one from the next house, over the outer bridge, turned by the step angle.
 206|So we add two arrows, head to tail. The first is as long as the inner bridge, the second as long as the outer bridge, and between them lies the step angle. We call the sum the arrow of the two bridges.
@@ -63,8 +61,7 @@
 306|It is the winding number of our first meeting, and now it lives in the material. The energies of the twins are the same, and their numbers are different.
 307|When does it change? We have had the proof since the first day. The number does not change until the circle passes through the peg. That is: until the length of the arrow becomes zero. That is: until the gap closes.
 308|But wait! The energy arrow has three components, and we have seen only two. If the third one appeared, the rope would rise above the peg! So who keeps the arrow on the paper?
-309|The third component is the difference between the two atoms. Here both are the same element, so the difference is zero. And every bridge joins a first atom to a second one, never a first to a first. This is the guard.
-9309|Chiral symmetry.
+309|The third component is the difference between the two atoms. Here both are the same element, so the difference is zero. And every bridge joins a first atom to a second one, never a first to a first. This is the guard. It is called chiral symmetry.
 310|The guard has a sign. We reverse the clock hands on the second atoms, and the sign of all bridges is reversed. A state whose energy was above the middle now lies below it. All energies stand in front of a mirror.
 311|Now we send the guard away. We make the second atoms from a different element. The arrow leaves the paper, and the circle rises above the peg. We move it over and set it down with the peg inside. And the gap never closed!
 312|This is the map of the two roads. One axis for the difference between the bridges, one axis for the difference between the atoms. The gap is open everywhere except at a single point. A well in the middle of a wide desert!
@@ -72,7 +69,7 @@
 314|We have paid a debt from Lecture 5! And remember the place of the well: in Lecture 10 we go once round it, and we move one whole electron!
 315|Let us try three hundred roads made by dice, from the first twin to the second. We walk them once on the paper, and once above it.
 316|On the paper, all roads passed through the well. Above the paper, not a single one did!
-3161|In the plastic, a thin bridge joins an atom to the neighbour of its neighbour. So this guard dozes a little. But it has a colleague who never dozes: the mirror image of the row is the row itself. The proof is in the file.
+3161|In the plastic, a thin bridge joins an atom to the neighbour of its neighbour. So this guard dozes a little. But it has a colleague who never dozes: the mirror image of the row is the row itself. This is inversion symmetry.
 317|Question: we add a third bridge that skips a whole house, and it is stronger than the other two together. What does the number become?
 318|Two! Its angle turns twice, and the other two bridges are too short to stop it.
 319|We have a number, and we have its guard. What does it tell us about these electrons?
@@ -83,8 +80,7 @@
 405|What is this difference? It is where the pair lives. In the first twin, the pair lives in one house. In the second, the wall stands between the two partners.
 406|And the evidence? We weaken the weak bridge until it breaks. The gap does not close, so the number does not change. What remains is a row of separate pairs: either inside the houses, or across the walls.
 407|Now the debt of Munich. The arrow of the state turns on the paper, that is, along the equator of the ball. For the first twin it swings and comes back: no area. For the second it goes once round and encloses half of the ball.
-408|The area of half the ball is two pi. The phase of the loop is half the area: pi! Half a turn. The debt is paid!
-9408|The Zak phase.
+408|The area of half the ball is two pi. The phase of the loop is half the area: pi! Half a turn. The debt is paid! This is the Zak phase.
 409|And look how they measured it. They did not measure one row. They exchanged the two bridges half way through the experiment, and measured the difference between the twins: ninety-seven percent of half a turn.
 410|But what if the row has an end? The end cannot be moved. It builds the first wall itself, so we no longer choose where to begin counting.
 411|This is a row of thirty houses, with two ends. We weaken the inner bridge little by little and work out all the energies.
@@ -95,11 +91,10 @@
 416|So the number says where the pair lives, and the energy does not see it. How do we read it in the laboratory, far from any end?
 501|What do we want now? We want an experiment that sees the number in the middle of the row. The trick is easy: we put an electron on one of the first atoms, and then we let it walk.
 502|We begin with the twins after cutting the weak bridge. In the first, the electron visits its partner in the house and comes back, like the two pendulums. In the second, it crosses the wall to its partner in the house next door, and comes back.
-503|And we have a counter. We take the number of every house, multiply it by the probability on its first atom, and add. Then we subtract the same for the second atoms. Then we double the result.
-9503|The mean chiral displacement.
+503|And we have a counter. We take the number of every house, multiply it by the probability on its first atom, and add. Then we subtract the same for the second atoms. Then we double the result. The result is called the mean chiral displacement.
 504|For the first twin it is zero: the electron never left its house. For the second, it spends half of the time behind the wall. And twice one half is one!
 505|When both bridges work together, the wave spreads far. Does the answer remain the winding number? This is what we want to prove.
-506|We look at every momentum by itself. We apply the energy table twice, and the state comes back to itself, multiplied by the square of the energy. This is the equation of a pendulum!
+506|We look at every momentum by itself. We apply the energy matrix twice, and the state comes back to itself, multiplied by the square of the energy. This is the equation of a pendulum!
 5061|So the first clock hand is a cosine, and the second is a sine. And only the second one is turned, by the angle of the arrow of the two bridges.
 507|And where is the number of the house? In the turning! The hand of whoever lives in the fifth house turns five times each time the momentum completes a turn. So the number of the house is how fast the hand turns with the momentum.
 508|The hand of the first atoms does not turn, so their average is zero. The hand of the second atoms turns with the arrow. So we add up round the ring: the turning of the arrow, times the square of the sine.
@@ -112,10 +107,9 @@
 515|Now read the article. Rubidium atoms, and a laser that moves them from speed to speed. The houses here are speeds! And four bridges repeat: two inner ones and two outer ones.
 516|On the horizontal axis: the product of the outer two, divided by the product of the inner two. On the other axis: the answer of the counter. And the red line is what we have proved: zero before they are equal, one after.
 517|The points rise slowly, because the row is short and the time is short. We gave their numbers to our computer, and it rose as slowly as they did. Then we made the row and the time longer, and the slope became a jump.
-518|The last surprise is disorder. We take a row whose number is zero, with inner bridges that are slightly stronger. Then we throw dice at them: one bridge grows, another shrinks.
+518|The last surprise is chaos. We take a row whose number is zero, with inner bridges that are slightly stronger. Then we throw dice at them: one bridge grows, another shrinks. Books call it disorder.
 519|Two bridges, each of them one. We raise the first by a half and lower the second by a half. Then we multiply: three quarters! The average did not change, and the product went down.
-520|So the outer bridges win, and the number becomes one. Disorder that makes the number instead of wiping it out! It was seen in the laboratory in 2018.
-9520|The topological Anderson insulator.
+520|So the outer bridges win, and the number becomes one. Disorder that makes the number instead of wiping it out! It was seen in the laboratory in 2018. This is the topological Anderson insulator.
 521|Question: the two inner bridges are five and one. The two outer bridges are three and two. What is the number?
 522|One! The product of the inner two is five, and the product of the outer two is six.
 523|So: a number that the energy does not see, and that is seen by whoever walks.
@@ -140,3 +134,10 @@
 619|Before we part, go back to the lonely dancer. The partner is missing, and the level stands in the middle of the gap and does not budge.
 620|And there is a secret that is hard to believe: around the lonely one sits half the charge of an electron!
 621|Does an electron split? The answer comes in our next meeting. Until then.
+9114|The Peierls instability.
+9202|The unit cell.
+9203|The SSH model.
+9309|Chiral symmetry.
+9408|The Zak phase.
+9503|The mean chiral displacement.
+9520|The topological Anderson insulator.

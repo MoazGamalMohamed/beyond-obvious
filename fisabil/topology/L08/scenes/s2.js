@@ -1,6 +1,6 @@
 // s2.js: lines 201-217, step 2: houses of two atoms, two clocks that are added, the third side of a triangle, the twins, the road that crosses the sea, a question
 import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, back, rrect, clip, wd, rng, lab } from 'board';
-import { page, wr, pop, fade, tick, cross, atom, bridge, street, wall, roof, clock, twoArrows, h2, hl, plotBox, card, dancer, shepherd, glow, TM, IN, OUT, HC, AA, BB, WOOD } from './kit.js';
+import { page, wr, pop, fade, term, tick, cross, atom, bridge, street, wall, roof, clock, twoArrows, h2, hl, plotBox, card, dancer, shepherd, glow, TM, IN, OUT, HC, AA, BB, WOOD } from './kit.js';
 export const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), G2 = A`نريد: هل تختلف طاقات الترتيبين؟`;
 export const seq = (x, y, z, L) => { for (const [m, p] of L) { put(m, x, y, z, { al: 'l', p }); x += wd(m, z) + z * .16; } return x; };                              // pieces of one formula, each with its own moment
 const row = (y, s, n, d, x0, r, a = 1) => alpha(a, () => { const x = i => x0 + i * d + (i % 2 ? -1 : 1) * .19 * d * s; for (let i = 0; i < n - 1; i++) bridge(x(i), y, x(i + 1), y, (i % 2 ? -1 : 1) * s > 0 ? 1.1 : .22, WOOD, { w: r * 1.15 }); for (let i = 0; i < n; i++) atom(x(i), y, r, 2); });
@@ -15,7 +15,7 @@ const houses = () => {
   if (h > 0) { const p1 = q('202', 'w16', .7), p2 = q('202', 'w22', .8), e = a * .22; for (let j = 0; j < n; j++) rrect(x0 + j * a, y - 92, a, 190, 0, j % 2 ? '#1d3641' : '#1a303a', { a: .85 * cl(h * 2) }); for (let j = 0; j < n; j++) { bridge(X(j) - e, y, X(j) + e, y, 1, IN, { w: 46, p: p1 }); if (j < n - 1) bridge(X(j) + e, y, X(j + 1) - e, y, .34, OUT, { w: 46, p: p2 }); }
     for (let j = 0; j <= n; j++) { const x = x0 + j * a; wall(x, y - 92, y - 26, { p: h }); wall(x, y + 26, y + 98, { p: h }); } for (let j = 0; j < n; j++) { roof(x0 + j * a, x0 + (j + 1) * a, y - 92, 96, { p: h }); atom(X(j) - e, y, 38, 0); atom(X(j) + e, y, 38, 1); } glow(x0 + 3 * a, y, 60, 190, .55 * fade('202', 'w14', .3) * (1 - fade('202', 'w16', .4)), '255,170,120'); }
   const L = X(1) - a * .22, R = X(1) + a * .22; wr(A`الأولى`, L - 26, 790, 80, '202', 'w9', { al: 'c', c: AA }); wr(A`الثانية`, R + 40, 790, 80, '202', 'w10', { al: 'c', c: BB }); wr(A`جدار`, x0 + 3 * a, 790, 84, '202', 'w14', { al: 'c', c: '#e8926f' }); put(A`بيت`, X(3) + 90, 400, 84, { al: 'c', c: K.y, p: q('202', 'w7', .5) });
-  put(A`الجسر الداخلي {m|\Te{t_1}}`, 1810, 940, 96, { p: q('202', 'w15', .8), c: IN }); put(A`الجسر الخارجي {m|\Pu{t_2}}`, 930, 940, 96, { p: q('202', 'w21', .8), c: OUT }); put(M`\text{The unit cell}`, 960, 1040, 76, { al: 'c', c: K.c, p: q('9202', 0, .8) });
+  put(A`الجسر الداخلي {m|\Te{t_1}}`, 1810, 940, 96, { p: q('202', 'w15', .8), c: IN }); put(A`الجسر الخارجي {m|\Pu{t_2}}`, 930, 940, 96, { p: q('202', 'w21', .8), c: OUT }); term(A`الخليّة الأوّليّة`, A`unit cell`, 1290, 1045, 84, '202', 'w29', { id2: '9202', f2: 0 });
 };
 // ---- 203: two streets and the paper of 1979 ----
 const twoStreets = () => {

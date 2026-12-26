@@ -1,6 +1,6 @@
 // s1.js: lines 101-110, step 1: dancers, bridges and springs, which states mix, the arrow of a state and its sister, the gap
 import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, back, rrect, clip } from 'board';
-import { page, wr, pop, fade, tick, cross, electron, clock, table, atom, bridge, spring, glow, dance, WOOD, under } from './kit.js';
+import { page, wr, pop, fade, term, hang, tick, cross, electron, clock, table, atom, bridge, spring, glow, dance, WOOD, under } from './kit.js';
 const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), DC = K.c;                              // DC = colour of delta
 export const G1 = A`نريد: من أغلق الطريق؟`;
 
@@ -18,7 +18,7 @@ const dancers = () => {
   { const g = B.g, G = g.createLinearGradient(0, 800, 0, 1000); G.addColorStop(0, 'rgba(120,92,62,0)'); G.addColorStop(.25, 'rgba(120,92,62,.55)'); G.addColorStop(1, 'rgba(120,92,62,0)'); g.fillStyle = G; g.fillRect(0, 800, 1920, 200); }
   for (let j = 0; j < 4; j++) { const p = j === 0 ? a : j === 1 ? b : c; glow((DX[2 * j] + DX[2 * j + 1]) / 2, y - 150, 215, 190, .42 * p * fade('102', 'w15', .5)); }
   alpha(fade('102', -.02, .5), () => dance(DX, y, 2.0, L, { look: i => [(i % 2 ? -1 : 1) * (i < 2 ? a : i < 4 ? b : c), 0] })); [1, 2, 3, 4].forEach((n, i) => { const f = ['w9', 'w11', 'w12', 'w14'][i], k = pop('102', f, .4); if (k > 0) num(n, DX[i] + (i % 2 ? -1 : 1) * 30, y - 325, 92 * Math.min(k, 1), { al: 'c', c: K.y }); });
-  wr(A`صفّ من الراقصين، يدًا بيد`, 1850, 300, 104, '102', 'w2', {}); wr(A`صار الصفّ أزواجًا!`, 960, 1010, 120, '102', 'w15', { al: 'c', c: K.y });
+  wr(A`صفّ من الراقصين، يدًا بيد`, 1850, 300, 104, '102', 'w2', {}); term(A`الديمرة`, A`dimerization`, 1850, 430, 92, '102', 'w21', { id2: '9102', f2: 0 }); wr(A`صار الصفّ أزواجًا!`, 960, 1010, 120, '102', 'w15', { al: 'c', c: K.y });
 };
 
 // ---- 103: strong, weak, strong, weak ----
@@ -32,7 +32,8 @@ const strong = () => {
 // ---- 104: the springs ask for their price ----
 const price = () => {
   page(0, G1); const t = B.T, d = 236, u = 44 * (.5 - .5 * Math.cos(Math.max(0, t - w('104', 7)) * 1.7)), x = i => 960 + (i - 3.5) * d + (i % 2 ? -1 : 1) * u, Y = 440, a = fade('104', -.02); for (let i = 0; i < 7; i++) { bridge(x(i), Y, x(i + 1), Y, .62 + (i % 2 ? -1 : 1) * u / 100, WOOD, { a, w: 46 }); spring(x(i) + 12, Y + 88, x(i + 1) - 12, Y + 88, { a: fade('104', 'w3'), h: 20, w: 6, c: i % 2 ? '#ffb27a' : '#7fd0f0' }); } for (let i = 0; i < 8; i++) { if (fade('104', 'w3') > 0) line([[x(i), Y + 40], [x(i), Y + 88]], { c: '#8a99a1', w: 9, a: fade('104', 'w3') }); atom(x(i), Y, 50, 2, { a }); }
-  wr(A`للميل ثمن`, 1850, 300, 112, '104', 'w1', { c: K.y }); wr(A`بين كلّ جارين نابض`, 1850, 655, 92, '104', 'w3', {}); const k = q('104', 'w12', 1.2); put(M`\frac{K\,\Cy{\delta}^2}{2\alpha^2}`, 440, 890, 150, { al: 'c', p: k }); wr(A`الثمن لكلّ ذرّة`, 1850, 805, 92, '104', 'w12', {}); wr(A`{m|K} قسوة النابض`, 1850, 922, 78, '104', 'w14', { c: K.s }); wr(A`{m|\alpha} كم يتغيّر الجسر مع المسافة`, 1850, 1030, 78, '104', 'w15', { c: K.s });
+  wr(A`للميل ثمن`, 1850, 300, 112, '104', 'w1', { c: K.y }); const hk = fade('1041', -.05); alpha(1 - hk, () => { wr(A`بين كلّ جارين نابض`, 1850, 655, 92, '104', 'w3', {}); const k = q('104', 'w12', 1.2); put(M`\frac{K\,\Cy{\delta}^2}{2\alpha^2}`, 440, 890, 150, { al: 'c', p: k }); wr(A`الثمن لكلّ ذرّة`, 1850, 805, 92, '104', 'w12', {}); });
+  if (hk > 0) { const f = M`\tfrac12\,K\,\Bigl(\frac{\Cy{\delta}}{\alpha}\Bigr)^{2}`, x = 440 - B.wd(f, 150) / 2; put(f, x, 850, 150, { a: hk }); hang(f, x, 850, 150, [0, 2], A`نصف القسوة`, '1041', 'w1', { c: '#ff9a8a', dy: 66, dx: -40, z: 66 }); hang(f, x, 850, 150, [3, 7], A`مربّع الإزاحة`, '1041', 'w3', { c: K.c, dy: 66, dx: 60, z: 66 }); term(A`قانون هوك`, A`Hooke's law`, 1850, 740, 96, '1041', 'w6', { f2: 'w7' }); } wr(A`{m|K} قسوة النابض`, 1850, 922, 78, '104', 'w14', { c: K.s }); wr(A`{m|\alpha} كم يتغيّر الجسر مع المسافة`, 1850, 1030, 78, '104', 'w15', { c: K.s });
 };
 
 // ---- 105: which states mix? ----
