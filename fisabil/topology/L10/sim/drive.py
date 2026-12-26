@@ -31,7 +31,7 @@ print('3  the experiment: Table 1 of the article in Hz, no free number')
 table = lambda th: (lambda t, D, d: (t + d, t - d, D))(*(np.array([625 + 340 * np.sin(2 * th + pi / 2), 1750 * np.sin(th), 900 * np.sin(th + pi / 2)]) / 625.))
 seen = [(.7309, .09526, .06584), (1.462, .5759, .07721), (3.654, .8194, .08012), (9.136, .9162, .07422), (36.54, .9522, .03455)]
 rows = []
-for T in np.geomspace(.5, 60, 40): rows.append([round(float(T), 4), round(move(table, T, 2, nk=120, dt=.01)[0] / 2, 5)])
+for T in np.geomspace(.5, 60, 100): rows.append([round(float(T), 4), round(move(table, T, 2, nk=120, dt=.01)[0] / 2, 5)])
 for T, e, s in seen: q, up, _ = move(table, T, 2, nk=120, dt=.01); print(f'   T {T:7.3f} hbar/t: computed {q / 2:.3f}   measured {e:.3f} +- {s:.3f}   left in the upper band {up:.3f}')
 g = [np.diff(np.linalg.eigvalsh(mats(*table(th), 2 * pi * np.arange(400) / 400)[0])).min() for th in np.linspace(0, 2 * pi, 181)]; print(f'   gap between {min(g) * 625 / 1750:.2f} and {max(g) * 625 / 1750:.2f} times the largest site offset (article: 1.8 to 2.0)')
 out['zurich'] = rows; out['seen'] = seen

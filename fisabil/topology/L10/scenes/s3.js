@@ -19,7 +19,7 @@ const beads = () => {
 };
 // ---- 304: the ramp: height = place of the packet over the map ----
 const RAD = [.2, .4, .6, .8, 1, 1.2], RAMP = (r, f) => { const n = Math.floor(f / TAU + 1e-9), k = (f / TAU - n) * 72, i = Math.min(71, Math.floor(k)), v = cl((r - .2) / .2, 0, 4.999), j = Math.floor(v), P = R => lerp(SIM.ramp[R][i], SIM.ramp[R][i + 1], k - i); return n + lerp(P(RAD[j].toFixed(1)), P(RAD[j + 1].toFixed(1)), v - j) - SIM.ramp['0.8'][0]; };
-const car = (x, y, s, d) => group(x, y, s, () => { B.g.scale(d, 1); rrect(-46, -30, 92, 24, 9, '#e4574a', { s: '#2a1210', w: 3 }); poly([[-28, -30], [-16, -52], [18, -52], [32, -30]], '#e4574a'); poly([[-20, -32], [-12, -47], [0, -47], [0, -32]], '#cfeaf6'); poly([[5, -32], [5, -47], [15, -47], [25, -32]], '#cfeaf6'); for (const k of [-26, 26]) { dot(k, -6, 11, '#1b1b1f'); dot(k, -6, 5, '#aeb8bd'); } });
+export const car = (x, y, s, d) => group(x, y, s, () => { B.g.scale(d, 1); rrect(-46, -30, 92, 24, 9, '#e4574a', { s: '#2a1210', w: 3 }); poly([[-28, -30], [-16, -52], [18, -52], [32, -30]], '#e4574a'); poly([[-20, -32], [-12, -47], [0, -47], [0, -32]], '#cfeaf6'); poly([[5, -32], [5, -47], [15, -47], [25, -32]], '#cfeaf6'); for (const k of [-26, 26]) { dot(k, -6, 11, '#1b1b1f'); dot(k, -6, 5, '#aeb8bd'); } });
 const ramp = () => {
   const t = B.T, V = view(600, 800, 300, -.55 + .12 * Math.sin((t - at('304')) * .25), .52), HZ = 1.0, grow = io(linT(w('304', 9), w('304', 13) + .2)), f = TAU * 2 * grow, r = .8, run = TAU * io(linT(w('304', 18), w('304', 24))); page(0, A`نريد: أيّ عدد؟`);
   const map = [[-1.35, -1.35], [1.35, -1.35], [1.35, 1.35], [-1.35, 1.35]].map(([x, y]) => V.p([x, y, 0])); alpha(fade('304', 'w3'), () => { poly(map.map(p => [p[0], p[1]]), '#b98d55'); line([...map, map[0]].map(p => [p[0], p[1]]), { c: '#e6c78d', w: 4 }); const [wx, wy] = V.p([0, 0, 0]); glow(wx, wy, 170, 80, .8, '60,34,18'); well(wx, wy, .5); });
@@ -56,7 +56,7 @@ const GAM = f => TAU * (xbar(f) - .25 * share(f) - .75 * (1 - share(f))), donut 
   const z = 104, x = 1390 - B.wd(CX, z) / 2, y = 400; put(CX, x, y, z, { p: q('309', 'w10', 1.4) }); hang(CX, x, y, z, [0, 5], A`مكان الرزمة بعد الدورة`, '309', 'w11', { c: K.c, dy: 90, dx: -30, z: 52 }); hang(CX, x, y, z, [7, 11], A`وقبلها`, '309', 'w13', { c: K.c, dy: 90, z: 52 }); hang(CX, x, y, z, [13, 13], A`عدد تشيرن`, '309', 'w16', { c: K.y, dy: 90, z: 52 });
   clock(1070, 790, 120, 1, GAM(th), K.g); put(M`\Gr{\gamma}`, 1070, 990, 84, { al: 'c' }); const hx = 1250, a = 205; row(hx, a, 3, 790, 0, { up: 95, dn: 80, r0: 20, w: 32, cloud: 0, e: 0, ww: 12, door: 64 }); const X = hx + xbar(th) * a; glow(X, 790, 90, 60, .9, '92,200,234'); electron(X, 790 - 44, 34, { look: [.2, .1], scarf: 1 }); houses(hx, a, 3, 930, { z: 44 }); pointer(X, 924, .9); wr(A`الطور صار مكانًا`, 1850, 625, 76, '309', 'w1', { c: K.g });
 };
-const CX = M`\Cy{\bar x}(2\pi)-\Cy{\bar x}(0)=\Y{C}`;
+export const CX = M`\Cy{\bar x}(2\pi)-\Cy{\bar x}(0)=\Y{C}`;
 // ---- 310: a quarter turn, a quarter of an electron ----
 const FR = [M`0`, M`\tfrac14`, M`\tfrac12`, M`\tfrac34`, M`1`];
 const dial = () => {
