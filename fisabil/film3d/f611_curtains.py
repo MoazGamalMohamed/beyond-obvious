@@ -40,7 +40,7 @@ def hammock(par=None, l=1.5):
     E = K.empty("hm", (0, 0, 0), par)
     n, m = 60, 16
     o = K.mesh("h", [(0, 0, 0)] * ((n + 1) * (m + 1)), [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(m) for i in range(n)], K.pbr("hm0", (.88, .80, .62), .9, sss=.2, bump=.4, bscale=50), E)
-    for k, c in enumerate(((.80, .10, .06), (.04, .34, .42), (.95, .52, .05))):
+    for k, c in enumerate(((.86, .26, .05), (.86, .26, .05), (.86, .26, .05))):
         o.data.materials.append(K.pbr("hm%d" % (k + 1), c, .9, sss=.2, bump=.4, bscale=50))
     o.data.polygons.foreach_set("material_index", [(0, 1, 0, 2, 0, 3)[(i // 2) % 6] for j in range(m) for i in range(n)])
     o.modifiers.new("t", "SOLIDIFY").thickness = .012

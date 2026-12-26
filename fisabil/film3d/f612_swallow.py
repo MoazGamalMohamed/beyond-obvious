@@ -532,7 +532,7 @@ def s_right(S, T):
 
 
 def s_statue(S, T):
-    """A square at sunset, a red cloth, one pull: a man of bronze, a drawing board in his hand and a swallow on his hat."""
+    """A square at sunset, a yellow cloth, one pull: a man of bronze, a drawing board in his hand and a swallow on his hat."""
     K.world((.55, .22, .30), .6)
     K.light("SUN", (-7, -5, 4), 3.4, (1, .55, .30), .05, (0, 0, 1))
     K.light("AREA", (4, -4, 4), 120, (.40, .50, 1), 2.4, (0, 0, 1.6))
@@ -553,7 +553,7 @@ def s_statue(S, T):
             o.data.materials.clear()
             o.data.materials.append(bz)
     n, m = 60, 26
-    CL = K.mesh("cl", [(0, 0, 0)] * ((n + 1) * (m + 1)), [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(m) for i in range(n)], K.pbr("dra2", (.65, .015, .04), .7, sss=.2))
+    CL = K.mesh("cl", [(0, 0, 0)] * ((n + 1) * (m + 1)), [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(m) for i in range(n)], K.pbr("dra2", (.72, .36, .03), .7, sss=.2))
     z = W.ziad((-1.55, -.35, 0), .35)
     b = W.burghi()
     w = Swallow(1.5)
@@ -567,8 +567,10 @@ def s_statue(S, T):
             q = j / m
             for i in range(n + 1):
                 an = 2 * PI * i / n
-                rr = .10 + .58 * min(1, q * 2.2) ** .6 + .10 * q + .05 * q * math.sin(an * 9 + 2 * q)
-                zz = 3.62 - 2.05 * q
+                sq = (abs(math.cos(an)) ** 6 + abs(math.sin(an)) ** 6) ** (-1 / 6)                 # a square box under a cloth, not a round hood
+                f = max(0, q - .25) / .75
+                rr = (.66 * min(1, q / .25) + .06 * f) * sq + .035 * f * math.sin(an * 12 + 2 * q)
+                zz = 3.66 - .05 * min(1, q / .25) ** 6 - 2.0 * f
                 x, y = rr * math.cos(an), .9 + rr * math.sin(an)
                 d = k * k
                 x += -2.8 * d * (1.2 - .4 * q)
