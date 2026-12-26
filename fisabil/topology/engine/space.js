@@ -11,7 +11,7 @@ export const mixV = (a, b, u) => view(lerp(a.X, b.X, u), lerp(a.Y, b.Y, u), lerp
 const UP = '#eef6f7', MID = '#3fb2dc', LOW = '#8d7fd0', DN = '#ff5a4a', TINT = Array.from({ length: 129 }, (_, i) => { const z = i / 64 - 1; return z >= 0 ? blend(MID, UP, z ** 1.15) : z > -.5 ? blend(MID, LOW, -z * 2) : blend(LOW, DN, -z * 2 - 1); });
 export const tint = z => TINT[Math.round((cl(z, -1, 1) + 1) * 64)];
 // light from above left, a little from the front
-const LT = uni([-.5, .74, .62]), N = 64, SH = new Map(), tones = c => { let t = SH.get(c); if (!t) { if (SH.size > 3000) SH.clear(); t = Array.from({ length: N + 1 }, (_, i) => { const k = i / N; return k < .72 ? shade(c, .30 + .70 * k / .72) : blend(c, '#ffffff', (k - .72) / .28 * .55); }); SH.set(c, t); } return t; }, tone = (c, n) => tones(c)[Math.round(cl(.22 + .78 * dt(n, LT)) * N)];
+const LT = uni([-.5, .74, .62]), N = 64, SH = new Map(), tones = c => { let t = SH.get(c); if (!t) { if (SH.size > 3000) SH.clear(); t = Array.from({ length: N + 1 }, (_, i) => { const k = i / N; return k < .72 ? shade(c, .30 + .70 * k / .72) : blend(c, '#ffffff', (k - .72) / .28 * .55); }); SH.set(c, t); } return t; }, tone = (c, n) => c[0] === '!' ? c.slice(1) : tones(c)[Math.round(cl(.22 + .78 * dt(n, LT)) * N)];
 export { tone };
 // one arrow: c = its middle (o.foot: its foot; o.a0 = place of c, -.5 = middle, 0 = foot), m = direction (its length counts), L = length of a unit vector, o.w = thickness of its own (else in proportion), o.n = facets
 export function arrow3(V, c, m, L, o = {}) {
