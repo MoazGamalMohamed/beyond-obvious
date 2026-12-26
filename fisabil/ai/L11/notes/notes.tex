@@ -1,0 +1,218 @@
+% notes.tex: written notes of Lecture 10 of the course on artificial intelligence (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\newcommand{\h}{\mathbf h}\newcommand{\g}{\mathbf g}\newcommand{\vel}{\mathbf v}\newcommand{\num}[1]{#1}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 11}}\fancyhead[L]{\small\textarabic{من عصبون إلى شبكة}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\newcommand{\vh}{\hat v}\newcommand{\rb}{\bar r}\newcommand{\vb}{\bar v}\newcommand{\ev}{\mathbf e}\newcommand{\T}{^{\top}}\newcommand{\pa}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\dd}{\mathbf d}\newcommand{\qq}{\mathbf q}\newcommand{\gb}{\mathbf g}\newcommand{\lmax}{\lambda_{\max}}\newcommand{\lmin}{\lambda_{\min}}
+\newcommand{\rl}[1]{\left[#1\right]_{+}}
+
+\begin{center}{\LARGE\bfseries من عَصَبون إلى شبكة: مصباح السلّم وسرّ الثنية}\\[7pt]{\large الذكاء الاصطناعيّ من الصفر (\en{Artificial intelligence from zero})، المحاضرة 11}\end{center}
+
+\section*{خريطة المحاضرة}
+للسلّم مصباح ومفتاحان، واحد في الأسفل وواحد في الأعلى. إذا اختلف المفتاحان أضاء المصباح، وإذا تشابها فظلام. هذه هي العلاقة المنطقيّة «أو القاصرة» (\en{exclusive or, XOR}). في المحاضرة الأولى لم يستطعها العَصَبون. جرّبنا أربعة عَصَبونات يجمعها خامس، من 1000 بداية مختلفة: نجحت 0 مرّة. ثمّ أضفنا إلى كلّ واحد من الأربعة ثنية واحدة، فنجحت 684 مرّة.
+
+وفي 1969 كتب مينسكي وبابرت (\en{M. Minsky, S. Papert}) عن تعدّد الطبقات أنّ في رأيهما \cite{min} \quo{our intuitive judgment that the extension is sterile} وقالا إنّه حدس، وإنّ برهانه أو نقضه مسألة بحث مهمّة. واليوم كلّ نموذج لغويّ شبكة متعدّدة الطبقات. نسأل: ما الذي ينقص العَصَبون الواحد؟ وما سرّ الثنية؟ وإلى أين تصل بنا، وبأيّ ثمن؟
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.0cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{3.8cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & ماذا ينقص العَصَبون؟ & أن يتغيّر أثر مدخل مع آخر (المبرهنة \ref{thm:xor}) & فهل تكفي طبقة ثانية؟\\
+2 & ما سرّ الثنية؟ & من دونها تنطوي الطبقات في واحدة (المبرهنة \ref{thm:merge}) & ماذا ترسم ثنيات كثيرة؟\\
+3 & إلى أين تصل؟ & إلى أيّ منحنى متّصل، بخطأ $Mh^2/8$ (المبرهنة \ref{thm:build}) & لماذا العمق إذن؟\\
+4 & ماذا يفعل العمق؟ & يضرب الثنيات: $2^k$ (المبرهنة \ref{thm:depth}) & هل تتعلّم الشبكة ذلك؟\\
+5 & كم عَصَبونًا للسياج؟ & ثلاثة، ولا يكفي اثنان (المبرهنة \ref{thm:fence}) & ما ثمن التعلّم؟\\\bottomrule
+\end{tabular}\end{center}
+
+الأحرف: $\x=(x_1,x_2,\dots)$ المدخل، و$\w$ الأوزان، و$b$ الانحياز، و$s=\w\cdot\x+b$ مجموع العَصَبون. $\rl{s}$ المقوّم الخطّيّ. $\h=(h_1,\dots,h_n)$ ما تقوله الطبقة المخفيّة، و$n$ عدد عَصَبوناتها، و$v_k$ وزن العَصَبون $k$ في المجموع الأخير، و$c$ انحياز الأخير. $f$ المنحنى المطلوب، و$g$ ما ترسمه الشبكة، و$h$ وحدها (من غير رقم) المسافة بين نقطتين متجاورتين، و$M$ أكبر انحناء. $k$ عدد الطبقات في القسم الرابع. $N$ عدد الأسئلة العشوائيّة. نحتاج إلى العَصَبون (المحاضرة الأولى)، والمصفوفات (الرابعة)، والميل والنزول (الثامنة)، والأرجحيّة (التاسعة).
+
+\section{أصدقاء على السلّم}
+\want{أن نرى أين يعجز العَصَبون، لنعرف ماذا نعطيه.}
+$x_1$ المفتاح الأوّل و$x_2$ الثاني: 0 للأسفل و1 للأعلى. والجواب 1 للنور و0 للظلام.
+\begin{thm}[عجز العَصَبون الواحد]\label{thm:xor}لا توجد أوزان $w_1,w_2$ وانحياز $b$ يكون بها $s=w_1x_1+w_2x_2+b$ موجبًا عند $(1,0)$ و$(0,1)$، وغير موجب عند $(0,0)$ و$(1,1)$.\end{thm}
+\begin{proof}لو وُجدت لكان $w_1+b>0$ و$w_2+b>0$. نجمعهما: $w_1+w_2+2b>0$. وعند $(0,0)$ لدينا $b\le0$، فـ$w_1+w_2+b>-b\ge0$. وهذا $s$ عند $(1,1)$، وقد طلبنا أن يكون غير موجب. تناقض.\end{proof}
+\physics{مجموع العَصَبون يتغيّر بالمقدار $w_1$ كلّما رفعنا المفتاح الأوّل، مهما كان الثاني. فأثر كلّ مدخل ثابت. والسلّم يطلب أثرًا يغيّر إشارته مع المفتاح الآخر. وفي مليون عَصَبون بأعداد عشوائيّة لم يصب واحد أكثر من ثلاثة أجوبة من أربعة.}
+
+\textbf{سؤالان بدل واحد.} هل رُفع مفتاح واحد على الأقلّ؟ وهل رُفع الاثنان معًا؟ النور حين يكون جواب الأوّل نعم والثاني لا. وكلّ سؤال منهما يستطيعه عَصَبون واحد. فنضع عَصَبونين يسألان، وثالثًا يسمعهما ولا يرى المفتاحين. العَصَبونات التي تعمل معًا جنبًا إلى جنب طبقة (\en{layer}). والطبقة التي ليست هي المدخل ولا الجواب هي الطبقة المخفيّة (\en{hidden layer}). والثنية:
+\begin{equation}\label{eq:relu}\rl{s}=\max(0,s)=\begin{cases}s,&s>0\\0,&s\le0\end{cases}\end{equation}
+أي: قل المجموع كما هو إذا كان موجبًا، واسكت إذا لم يكن. والشبكة كلّها:
+\begin{equation}\label{eq:xor}h_1=\rl{x_1+x_2},\qquad h_2=\rl{x_1+x_2-1},\qquad s=h_1-2h_2 .\end{equation}
+$h_1$ يعدّ المفاتيح المرفوعة. و$h_2$ لا يتكلّم إلّا إذا رُفع الاثنان، بسبب الانحياز $-1$. والوزن $-2$ يمحو ما قاله الأوّل حين يتكلّم الثاني.
+\begin{center}\begin{tabular}{@{}cccccc@{}}\toprule
+$x_1$ & $x_2$ & $h_1$ & $h_2$ & $s=h_1-2h_2$ & \\\midrule
+0 & 0 & 0 & 0 & 0 & ظلام\\
+1 & 0 & 1 & 0 & 1 & نور\\
+0 & 1 & 1 & 0 & 1 & نور\\
+1 & 1 & 2 & 1 & 0 & ظلام\\\bottomrule
+\end{tabular}\end{center}
+\physics{في مستوى المفتاحين $(x_1,x_2)$ لا خطّ يفصل النور عن الظلام. لكنّ العَصَبون الأخير يرى مستوى آخر، $(h_1,h_2)$. انتقلت إليه النقاط الأربع إلى $(0,0)$ و$(1,0)$ و$(1,0)$ و$(2,1)$: انطبقت نقطتا النور، والخطّ $h_1-2h_2=\frac12$ يفصل. فالشبكة لم تثنِ الخطّ، بل حرّكت النقاط. وهذا ما يفعله الفيزيائيّ حين يغيّر الإحداثيّات (\en{coordinate transformation}): حركة الكوكب صعبة في $x$ و$y$، سهلة في البعد والزاوية.}
+\nextstep{فشل أربعة بلا ثنية ونجحوا بها. هل الثنية ضروريّة، أم كان سوء حظّ؟}
+
+\section{بلا ثنية لا شيء}
+\want{أن نبرهن أنّ الفشل ألف مرّة من ألف لم يكن حظًّا.}
+\begin{thm}[طبقات بلا ثنية طبقة واحدة]\label{thm:merge}إذا كانت كلّ طبقة تحسب $\h=A\x+\aa$ (مصفوفة وانحيازات) ولا شيء غير ذلك، فأيّ عدد من الطبقات يساوي طبقة واحدة من الشكل نفسه.\end{thm}
+\begin{proof}طبقتان: $\h=A\x+\aa$ ثمّ $\y=B\h+\bb$. نعوّض:
+\begin{equation}\label{eq:merge}\y=B(A\x+\aa)+\bb=(BA)\,\x+(B\aa+\bb) .\end{equation}
+$BA$ مصفوفة واحدة (المحاضرة الرابعة)، و$B\aa+\bb$ متّجه واحد. فالطبقتان طبقة. وإذا كانت $k$ من الطبقات طبقة واحدة، فمع التي بعدها طبقتان، فهي طبقة واحدة. وبالاستقراء يصحّ لأيّ عدد.\end{proof}
+فألف طبقة من غير ثنية، ينتهي بها عَصَبون واحد، هي عَصَبون واحد. وبالمبرهنة \ref{thm:xor} لا تستطيع السلّم. فلا بدّ بين الطبقتين من دالّة غير خطّيّة، اسمها دالّة التنشيط (\en{activation function}). عرفنا منها العتبة: نعم أو لا؛ و$\sigma(s)=\frac{1}{1+e^{-s}}$: ربّما. والأولى ميلها صفر في كلّ مكان، والثانية ميلها قريب من الصفر عند الأطراف، والنزول يحتاج إلى ميل. والثالثة \eqref{eq:relu}، المقوّم الخطّيّ (\en{rectified linear unit, ReLU}): ميلها 1 وهو مستيقظ ($s>0$)، و0 وهو نائم ($s<0$). وعند $s=0$ تمامًا لا ميل، ونتّفق أن نأخذه صفرًا.
+\physics{المقوّم في الكهرباء قطعة تمرّر التيّار في اتّجاه واحد. يدخل تيّار متردّد، فيخرج نصفه الموجب. والدالّة \eqref{eq:relu} هي بالضبط ما يفعله مقوّم مثاليّ.}
+\begin{lem}[مقوّم واحد، ثنية واحدة]\label{lem:one}لمدخل واحد $x$، الدالّة $v\rl{wx+b}$ مع $w\ne0$ و$v\neq0$ خطّ مستقيم في كلّ مكان إلّا عند $x=-b/w$. وهناك يتغيّر ميلها بالمقدار $v|w|$.\end{lem}
+\begin{proof}المجموع $wx+b$ يغيّر إشارته مرّة واحدة، عند $x=-b/w$. في جهة تكون الدالّة صفرًا وميلها صفر، وفي الأخرى $v(wx+b)$ وميلها $vw$. إذا كان $w>0$ فالنوم على اليسار، والتغيّر من اليسار إلى اليمين $vw-0=v|w|$. وإذا كان $w<0$ فالنوم على اليمين، والتغيّر $0-vw=v|w|$.\end{proof}
+فالانحياز يختار مكان الثنية، والوزن حدّتها.
+\nextstep{ثنية واحدة نعرفها. ماذا نرسم بكثير منها؟}
+
+\section{كلّ منحنى ثنيات}
+\want{أن نبني بأيدينا، من غير تعلّم، أيّ منحنى متّصل.}
+مدخل واحد $x$ بين $x_0$ و$x_n$، ومنحنى $f$. نضع عليه نقاطًا متساوية البعد $x_0<x_1<\dots<x_n$، والمسافة بين نقطتين متجاورتين $h$. (في هذا القسم $x_k$ مواضع على خطّ واحد، لا مدخلات مختلفة.) ونصل النقاط بخطوط مستقيمة، وهذا هو الاستكمال الخطّيّ (\en{linear interpolation}). ميل القطعة $k$:
+\begin{equation}\label{eq:mk}m_k=\frac{f(x_{k+1})-f(x_k)}{h},\qquad k=0,1,\dots,n-1 .\end{equation}
+\begin{thm}[البناء والخطأ]\label{thm:build}الدالّة
+\begin{equation}\label{eq:build}g(x)=f(x_0)+m_0\rl{x-x_0}+\sum_{k=1}^{n-1}(m_k-m_{k-1})\rl{x-x_k}\end{equation}
+تمرّ بكلّ النقاط، وهي مستقيمة بينها. وإذا كان لـ$f$ مشتقّة ثانية متّصلة و$|f''|\le M$، فعند كلّ $x$
+\begin{equation}\label{eq:err}|f(x)-g(x)|\le\frac{M\,h^2}{8} .\end{equation}\end{thm}
+\begin{proof}\emph{البناء.} عند $x$ في القطعة $k$ استيقظت المقوّمات $0,\dots,k$ وحدها، وميل كلّ واحد وزنه. فالميل $m_0+(m_1-m_0)+\dots+(m_k-m_{k-1})=m_k$. و$g(x_0)=f(x_0)$، فـ$g$ تبدأ من النقطة الأولى ثمّ تسير بميل القطع نفسها، فتمرّ بكلّ النقاط.
+
+\emph{الخطأ.} لتكن $x$ داخل قطعة بين $a$ و$a+h$. نعرّف $e(t)=f(t)-g(t)$، فـ$e(a)=e(a+h)=0$ و$e''=f''$ داخل القطعة لأنّ $g$ مستقيمة فيها. ولتكن
+\[\varphi(t)=e(t)-e(x)\,\frac{(t-a)(t-a-h)}{(x-a)(x-a-h)} .\]
+هذه تساوي صفرًا عند $t=a$ و$t=x$ و$t=a+h$. وبين كلّ صفرين لدالّة ملساء موضع مشتقّته صفر (مبرهنة رول، \en{Rolle's theorem})، فلـ$\varphi'$ صفران، ولـ$\varphi''$ صفر واحد على الأقلّ، عند $\xi$. والمشتقّة الثانية للجداء $(t-a)(t-a-h)$ هي 2، فـ$f''(\xi)=\frac{2\,e(x)}{(x-a)(x-a-h)}$، أي
+\begin{equation}\label{eq:ex}e(x)=\tfrac12f''(\xi)\,(x-a)(x-a-h) .\end{equation}
+ومقدار $(x-a)(a+h-x)$ أكبر ما يكون في الوسط، $h^2/4$. فـ$|e(x)|\le\frac12M\frac{h^2}4$.\end{proof}
+\physics{كلّ وزن في \eqref{eq:build} له معنى: كم ننعطف هنا، الميل الجديد ناقص القديم. وأين رأينا الثُّمن؟ ارمِ كرة إلى أعلى وتعود بعد زمن $T$. تهبط من القمّة نصف الزمن، فارتفاعها $\frac12g_{\text{\en{E}}}(T/2)^2=\frac18g_{\text{\en{E}}}T^2$، و$g_{\text{\en{E}}}$ تسارع الجاذبيّة. ضع الانحناء مكان التسارع والمسافة مكان الزمن فتخرج \eqref{eq:err}: المسار قوس، والخطّ المستقيم أرضه.}
+\fig{.55}{built}{المنحنى $f(x)=\sin\pi x$ ومجموع $n=4$ ثمّ $n=8$ من المقوّمات من \eqref{eq:build}. العلامات أماكن الثنيات $x_k$.}{fig:built}
+\fig{.55}{law}{أكبر خطأ $\max_x|f(x)-g(x)|$ لـ$f=\sin\pi x$ على $-1\le x\le1$ مع عدد المقوّمات $n$ (دوائر)، والحدّ \eqref{eq:err} بـ$M=\pi^2$ و$h=2/n$ (خطّ).}{fig:law}
+\textbf{الفحص.} (الشكلان \ref{fig:built} و\ref{fig:law}) لـ$n=8$ الخطأ $0.070$ والحدّ $0.077$. ولـ$n=16$: $0.0188$ والحدّ $0.0193$. ولـ$n=128$ يتطابقان إلى أربعة أجزاء من عشرة آلاف. ضاعف العَصَبونات، تنصّف المسافة، يصِر الخطأ ربعًا.
+
+\begin{thm}[التقريب الشامل، لمدخل واحد]\label{thm:uni}لكلّ دالّة $f$ متّصلة على فترة $a\le x\le b$ ولكلّ دقّة $\epsilon>0$ توجد طبقة مخفيّة واحدة من المقوّمات تعطي $|f(x)-g(x)|<\epsilon$ في الفترة كلّها.\end{thm}
+\begin{proof}الدالّة المتّصلة على فترة مغلقة محدودة متّصلة بانتظام (مبرهنة هاينه وكانتور، \en{Heine--Cantor}): يوجد $\delta$ يجعل $|f(x)-f(x')|<\epsilon$ كلّما كان $|x-x'|<\delta$. نأخذ $n$ يجعل $h<\delta$، ونبني \eqref{eq:build}. عند $x$ في القطعة $k$، $g(x)$ وسط موزون بين $f(x_k)$ و$f(x_{k+1})$، فـ$f(x)-g(x)$ وسط موزون بين $f(x)-f(x_k)$ و$f(x)-f(x_{k+1})$، وكلاهما أصغر من $\epsilon$ في المقدار.\end{proof}
+هذه هي مبرهنة التقريب الشامل (\en{universal approximation theorem}). ولمدخلات كثيرة برهنها سايبنكو (\en{G. Cybenko}) \cite{cyb} وهورنيك (\en{K. Hornik}) وزميلاه \cite{hor} عام 1989، لدوالّ تنشيط من عائلة $\sigma$. ولم نبرهن هنا إلّا المدخل الواحد. وهي تقول إنّ الأوزان موجودة. ولا تقول كم عَصَبونًا نحتاج، ولا كيف نجد الأوزان، ولا ماذا يحدث بين الأمثلة (المحاضرة العاشرة).
+\nextstep{إذا كانت طبقة واحدة تكفي، فلماذا يبني الناس شبكات عميقة؟}
+
+\section{العمق طيّ}
+\want{أن نحسب ما يعطيه العمق (\en{depth}، عدد الطبقات) ولا يعطيه العرض (\en{width}، عدد العَصَبونات في الطبقة).}
+ندخل ما يخرج من طبقة في التي بعدها، أي نركّب الدوالّ (\en{composition of functions}). ولتكن الطبقة من مقوّمين:
+\begin{equation}\label{eq:tent}\tau(x)=2\rl{x}-4\rl{x-\tfrac12} .\end{equation}
+على $0\le x\le\frac12$: $\tau=2x$، تصعد من 0 إلى 1. وعلى $\frac12\le x\le1$: $\tau=2x-4x+2=2(1-x)$، تعود إلى 0. خيمة. والموضعان $x$ و$1-x$ يصلان إلى المكان نفسه: هذه ورقة طُويت من وسطها.
+\begin{thm}[العمق يضرب]\label{thm:depth}\emph{(أ)} $k$ من الطبقات \eqref{eq:tent}، أي $2k$ مقوّمًا، ترسم على $0\le x\le1$ خطًّا منكسرًا من $2^k$ قطعة. \emph{(ب)} طبقة مخفيّة واحدة من $n$ مقوّمًا ترسم $n+1$ قطعة على الأكثر. فلرسم الشكل نفسه بطبقة واحدة نحتاج إلى $2^k-1$ مقوّمًا على الأقلّ.\end{thm}
+\begin{proof}\emph{(أ)} لتكن $\tau_k$ تركيب $\tau$ مع نفسها $k$ مرّة. $\tau_1$ فيها قطعتان، تقطع كلّ واحدة المسافة كلّها بين 0 و1. لتكن $\tau_k$ من $2^k$ قطعة كلّ واحدة تقطع المسافة كلّها. في $\tau_{k+1}=\tau(\tau_k)$ تمرّ كلّ قطعة على الخيمة كلّها مرّة، صعودًا ثمّ هبوطًا، فتصير قطعتين، كلّ واحدة تقطع المسافة كلّها. فالعدد $2\cdot2^k$.
+
+\emph{(ب)} بالتمهيديّة \ref{lem:one} لكلّ مقوّم ثنية واحدة على الأكثر، ومجموع خطوط مستقيمة مستقيم. فالثنيات $n$ على الأكثر، والقطع $n+1$.\end{proof}
+\physics{العرض يجمع الثنيات والعمق يضربها. عشر طبقات فيها 20 مقوّمًا ترسم $1024$ قطعة، وطبقة واحدة تحتاج إلى $1023$ مقوّمًا. والضرب يفاجئنا: ورقة سمكها $0.1$ مم لو طُويت 42 مرّة صار سمكها $2^{42}\times10^{-4}\,\text{\en{m}}=4.4\times10^{8}\,\text{\en{m}}$، والقمر على بعد $3.84\times10^8\,\text{\en{m}}$.}
+\textbf{ولا نبالغ.} الخيمة صُنعت للطيّ. وشبكات بأوزان عشوائيّة لا ترسم قطعًا أكثر بكثير حين نعمّقها: في تجاربنا أكبر عدد وجدناه لطبقة من 24 مقوّمًا 23 قطعة، ولثلاث طبقات من 8 مقوّمات 30. لكنّ تيلغارسكي (\en{M. Telgarsky}) برهن أنّ هناك دوالّ ترسمها شبكة عميقة صغيرة، وتحتاج شبكة قليلة الطبقات إلى عدد أسّيّ من العَصَبونات لتقترب منها \cite{tel}. والعمق يربح حين يكون في المسألة نمط داخل نمط: حرف ثمّ كلمة ثمّ جملة، وحافة ثمّ عين ثمّ وجه.
+\nextstep{بنينا كلّ شيء بأيدينا. هل تتعلّم الشبكة وحدها؟}
+
+\section{أصدقاء يتعلّمون}\label{sec:learn}
+\want{أن تجد الشبكة أسئلتها بالنزول.}
+كلّ ما نحتاج إليه عندنا. الشبكة:
+\begin{equation}\label{eq:net}s(\x)=c+\sum_{k=1}^{n}v_k\rl{\w_k\cdot\x+b_k} .\end{equation}
+والخسارة من المحاضرة التاسعة: $L$ متوسّط $-\ln$ لما أعطته $\sigma(s)$ للجواب الصحيح. والميل من تعريفه: نحرّك مقبضًا واحدًا $\theta$ بمقدار صغير $\varepsilon$ إلى الجهتين، ونقيس الخسارة مرّتين:
+\begin{equation}\label{eq:slope}\pa L\theta\approx\frac{L(\theta+\varepsilon)-L(\theta-\varepsilon)}{2\varepsilon} ,\end{equation}
+ثمّ ننزل خطوة في كلّ المقابض. عدد المقابض مع مدخلين: $2n$ أوزان و$n$ انحيازات و$n$ أوزان أخيرة وانحياز، أي $4n+1$.
+
+\textbf{السياج.} الجواب نعم داخل دائرة ولا خارجها: 120 مثالًا. ونمتحن بـ20000 نقطة جديدة:
+\begin{center}\begin{tabular}{@{}lrrrrr@{}}\toprule
+$n$ & 1 & 2 & 3 & 4 & 8\\\midrule
+\en{correct on new points} & $66\%$ & $80\%$ & $98.5\%$ & $99.8\%$ & $100\%$\\\bottomrule
+\end{tabular}\end{center}
+\fig{.50}{fence}{الأمثلة (دوائر: نعم، أشكال \en{x}: لا) وحدود الجواب نعم، أي $s(x_1,x_2)=0$، بعد التعلّم بـ$n=2$ و$n=3$ و$n=8$ من المقوّمات.}{fig:fence}
+\begin{thm}[السياج]\label{thm:fence}لمدخلين: لا يستطيع مقوّمان في \eqref{eq:net} أن يجعلا منطقة الجواب نعم، $s>0$، محدودة وغير فارغة. وثلاثة مقوّمات تستطيع.\end{thm}
+\begin{proof}\emph{اثنان لا يكفيان.} لتكن منطقة نعم غير فارغة. \emph{الحالة الأولى:} $\w_1$ و$\w_2$ على خطّ واحد (أو أحدهما صفر). فهناك اتّجاه $\uu\ne\0$ عموديّ على الاثنين، ولا يتغيّر $s$ حين نسير فيه. فمن أيّ نقطة نعم نمشي إلى ما لا نهاية ويبقى الجواب نعم. \emph{الحالة الثانية:} مستقلّان. فلكلّ عددين يوجد $\uu$ يعطيهما حاصلي الضرب $\w_1\cdot\uu$ و$\w_2\cdot\uu$. نختار $\uu$ يجعلهما $-1$ و$-1$ ونبتعد: ينام الاثنان، ويصير $s=c$. فإذا كان $c>0$ كان الجواب نعم إلى ما لا نهاية. وإذا كان $c\le0$، فلا بدّ لنقطة نعم من وزن موجب، وليكن $v_1>0$. نختار $\uu$ يجعلهما $1$ و$0$ ونبتعد: ينمو قول الأوّل بلا حدّ وقول الثاني ثابت، فـ$s$ يصير موجبًا ويبقى. وفي كلّ الأحوال المنطقة غير محدودة.
+
+\emph{ثلاثة تكفي.} لتكن $\ev_1,\ev_2,\ev_3$ متّجهات طولها 1 بينها $120^\circ$، و
+\begin{equation}\label{eq:hex}s=1-\rl{\ev_1\cdot\x}-\rl{\ev_2\cdot\x}-\rl{\ev_3\cdot\x} .\end{equation}
+لكلّ $\x$ واحد من الثلاثة على زاوية لا تزيد على $60^\circ$ منه، فقوله $|\x|\cos60^\circ=\frac12|\x|$ على الأقلّ. فـ$s\le1-\frac12|\x|$، وهذا سالب حين $|\x|>2$. والمنطقة فيها الأصل ($s=1$)، وهي محدودة.\end{proof}
+\physics{من ينام لا يحرس. باثنين يبقى دائمًا اتّجاه ينامان فيه معًا، وهو الباب المفتوح في الشكل \ref{fig:fence}. وبثلاثة موزّعين حول النقطة، إلى أيّ جهة خرجت يستيقظ واحد. والسياج \eqref{eq:hex} مسدّس منتظم (المسألة 5).}
+
+\textbf{والسلّم من جديد.} في \eqref{eq:xor} يكفي سائلان. فلتتعلّم الشبكة من 1000 بداية عشوائيّة:
+\begin{center}\begin{tabular}{@{}lrrrrr@{}}\toprule
+$n$ & 2 & 3 & 4 & 6 & 8\\\midrule
+\en{success} & $28\%$ & $50\%$ & $68\%$ & $88\%$ & $96\%$\\\bottomrule
+\end{tabular}\end{center}
+لماذا تفشل باثنين غالبًا والحلّ موجود؟ قد يبدأ مقوّم نائمًا أمام الأمثلة كلّها ($s<0$ عند كلّ مثال). فإذا حرّكنا مقابضه قليلًا بقي نائمًا، ولم تتغيّر الخسارة، فميله صفر في كلّ مقبض، فلا يتحرّك. هذا هو المقوّم النائم (في الكتب \en{dead ReLU}). ويحدث لـ$28\%$ من المقوّمات عند بدايتنا (المسألة 7). وليس هو السبب الوحيد: قد تصل الشبكة أيضًا إلى وادٍ ليس الأدنى. وكلّما كثر السائلون كثرت الفرص. فما يكفي للجواب قد لا يكفي لإيجاده. والأعداد هنا لطريقة بدايتنا (كلّ المقابض من جرس غاوس عرضه 1)، ونعود إلى اختيار البداية في المحاضرة الرابعة عشرة.
+
+\textbf{والأرقام.} 60000 صورة للتدريب و10000 جديدة. نضع أمام العَصَبونات العشرة طبقة مخفيّة من $N$ مقوّمًا أوزانها بالقرعة لا تتعلّم، ونجد أوزان العشرة بالمربّعات الصغرى (الشكل \ref{fig:digits}).
+\fig{.55}{digits}{نسبة الخطأ مع عدد الأسئلة العشوائيّة $N$ في الطبقة المخفيّة: على 10000 رقم جديد (دوائر) وعلى 60000 رقم تعلّمت منها (مربّعات). المنقّط: الخطأ على الجديد من غير طبقة مخفيّة.}{fig:digits}
+من غير طبقة مخفيّة $9.6\%$. وبثلاثين سؤالًا $26\%$، أسوأ، لأنّ 30 عددًا أقلّ من أن تصف الصورة. وبـ$N=3000$ ينزل الخطأ إلى $2.0\%$. وهذه أسئلة عمياء. فماذا لو تعلّمتها الشبكة؟
+
+\textbf{الجدار.} شبكة صغيرة: 784 مدخلًا و32 سائلًا و10 أجوبة. مقابضها
+\begin{equation}\label{eq:count}784\times32+32+32\times10+10=25450 .\end{equation}
+والتعريف \eqref{eq:slope} يريد مرورين على الصور لكلّ مقبض، أي $50900$ مرورًا للخطوة الواحدة. والمرور الواحد استغرق $0.026$ ثانية على حاسوبنا. فالخطوة 22 دقيقة، و1000 خطوة نحو 15 يومًا. ولشبكة أكبر مئة مرّة في المقابض يزيد عدد المرورات مئة مرّة وثمن المرور معه.
+\physics{ليس الجدار أنّ الشبكة عقيمة، بل أنّنا لا نعرف بعد كيف نعلّمها بثمن نقدر عليه. والمحاضرة القادمة تهدمه: كلّ الميول بثمن مرورين أو ثلاثة.}
+
+\section*{ما نأخذه معنا}
+\begin{enumerate}
+\item العَصَبون يجمع، فأثر كلّ مدخل عنده ثابت. والطبقة المخفيّة تنقل النقاط إلى إحداثيّات يصير فيها خطّ واحد كافيًا.
+\item من غير ثنية كلّ الطبقات طبقة واحدة. ومع الثنية كلّ عَصَبون ينعطف بالخطّ مرّة.
+\item مجموع الثنيات يقترب من أيّ منحنى متّصل، والخطأ يصير ربعًا كلّما ضاعفنا العدد.
+\item العرض يجمع الثنيات، والعمق يضربها.
+\item أن يوجد الحلّ شيء، وأن نجده شيء آخر.
+\end{enumerate}
+
+\section*{سجلّ الديون}
+سددنا: مصباح السلّم (المحاضرة الأولى)، وأسئلة تتعلّمها الآلة (العاشرة). وبقي: ثمن الميل، للمحاضرة الثانية عشرة؛ والمقوّم النائم، للرابعة عشرة.
+
+\section*{مسائل}
+\begin{enumerate}
+\item (باليد) برهن أنّ $|x|=\rl{x}+\rl{-x}$، وأنّ $\max(x,y)=x+\rl{y-x}$. ثمّ حلّ السلّم بشبكة أخرى: $s=\rl{x_1-x_2}+\rl{x_2-x_1}$. ما معنى كلّ سائل؟
+\item (سؤال الدفتر) ارسم $\rl{x}-2\rl{x-1}+\rl{x-2}$. وماذا يصنع مجموع نسخ منها، مزاحة وموزونة؟
+\item (البناء) ابنِ بـ\eqref{eq:build} تقريبًا لـ$f(x)=x^2$ على $0\le x\le1$ بـ$n=2$. جد أكبر خطأ وقارنه بـ\eqref{eq:err}. وكم مقوّمًا لخطأ $10^{-6}$؟
+\item (الطيّ باليد) احسب $\tau_2(x)=\tau(\tau(x))$ عند $x=0,\frac18,\frac14,\frac38,\frac12$ وارسمها. جد كلّ المواضع التي $\tau_2=\frac12$ عندها.
+\item (المسدّس) برهن أنّ سياج \eqref{eq:hex} مسدّس منتظم. ما أقرب نقطة منه إلى الأصل وما أبعدها؟
+\item (العمق ينفع) برهن أنّ $x-\sum_{j=1}^{m}\tau_j(x)/4^{j}$ هو الاستكمال الخطّيّ لـ$x^2$ على $2^m$ قطعة، فخطؤه $4^{-(m+1)}$. كم مقوّمًا لخطأ $10^{-6}$؟ قارن بالمسألة 3.
+\item (النائم) أوزان سائل وانحيازه من جرس غاوس عرضه 1. ما الشرط على $w_1,w_2,b$ ليكون نائمًا أمام أمثلة السلّم الأربعة؟ قدّر الاحتمال بالمحاكاة. وما احتمال أن يكون واحد على الأقلّ من اثنين نائمًا؟ وأن ينام الثمانية كلّهم؟
+\item (برمجة) في \en{sim/ring.py} غيّر الدائرة إلى حلقة: نعم حين $1<|\x|<1.6$. كم سائلًا يلزم؟ ارسم الحدود.
+\end{enumerate}
+
+\section*{الحلول}
+\begin{enumerate}
+\item إذا كان $x>0$ فالأوّل $x$ والثاني 0؛ وإذا كان $x<0$ فالأوّل 0 والثاني $-x$؛ وعند الصفر كلاهما 0. وإذا كان $y>x$ فـ$x+(y-x)=y$، وإلّا $x+0=x$. والشبكة هي $|x_1-x_2|$: 0 حين يتشابه المفتاحان و1 حين يختلفان. السائل الأوّل يقول: الأوّل مرفوع والثاني لا. والثاني يقول العكس. فأسئلة الطبقة المخفيّة ليست وحيدة.
+\item الميول: 0 قبل 0، ثمّ 1، ثمّ $1-2=-1$ بعد 1، ثمّ $-1+1=0$ بعد 2. فهي مثلّث يبدأ عند 0، قمّته 1 عند $x=1$، وينتهي عند 2. ونسخة منها مركزها $x_k$ وعرضها على مقدار المسافة تساوي 1 عند $x_k$ و0 عند كلّ النقاط الأخرى. فمجموع $f(x_k)$ في النسخ هو الاستكمال الخطّيّ نفسه، مكتوبًا بطريقة أخرى: كما كتب لاغرانج في المحاضرة العاشرة، لكنّ كلّ قطعة هنا لا تؤثّر إلّا في جيرانها، فلا هياج.
+\item $h=\frac12$. $m_0=\frac{1/4}{1/2}=\frac12$ و$m_1=\frac{3/4}{1/2}=\frac32$. فـ$g=\frac12\rl{x}+\rl{x-\frac12}$. في القطعة الأولى $g-f=\frac x2-x^2$، أكبرها عند $x=\frac14$: $\frac1{16}$. و$M=2$، فالحدّ $\frac{2\cdot(1/4)}8=\frac1{16}$. يتساويان لأنّ الانحناء ثابت. وعمومًا $\frac{1}{4n^2}\le10^{-6}$ تعطي $n=500$.
+\item $\tau$ لهذه المواضع: $0,\frac14,\frac12,\frac34,1$. و$\tau$ لها من جديد: $0,\frac12,1,\frac12,0$. فخيمة كاملة على النصف الأوّل، ومثلها على الثاني. و$\tau_2=\frac12$ حين $\tau=\frac14$ أو $\frac34$، أي $x=\frac18,\frac38,\frac58,\frac78$. ثقب واحد في الورق المطويّ مرّتين، أربعة ثقوب إذا فُتح.
+\item كلّ $\x$ يكون زاويته مع أقرب $\ev_i$ لا تزيد على $60^\circ$. إذا كان $\x$ في اتّجاه على زاوية $\alpha\le30^\circ$ من $\ev_1$ فالآخران على أكثر من $90^\circ$ أو عليها، فهما نائمان، والسياج $\ev_1\cdot\x=1$: ضلع على بعد 1. وإذا كانت $30^\circ<\alpha\le60^\circ$ استيقظ ثانٍ، وليكن $\ev_2$، والسياج $(\ev_1+\ev_2)\cdot\x=1$. ومجموع متّجهين طولهما 1 بينهما $120^\circ$ متّجه طوله 1 في الوسط. فضلع آخر على بعد 1. فستّة أضلاع على بعد 1 عن الأصل، كلّ $60^\circ$ واحد: مسدّس منتظم. أقرب نقاطه على بعد 1 (أوساط الأضلاع) وأبعدها الرؤوس، $\frac1{\cos30^\circ}=1.155$. وبالحساب خرج $1.0000$ و$1.1547$.
+\item لتكن $g_m$ الاستكمال الخطّيّ لـ$x^2$ على $2^m$ قطعة. $g_0=x$. حين ننصّف القطع لا يتغيّر شيء عند النقاط القديمة، وعند وسط كلّ قطعة طولها $H=2^{-m}$ ينزل $g_m$ إلى $x^2$، بمقدار $\frac{H^2}4=4^{-(m+1)}$ (من \eqref{eq:ex} مع $f''=2$). فالفرق $g_m-g_{m+1}$ خطّ منكسر، صفر عند النقاط القديمة و$4^{-(m+1)}$ عند الأوساط: وهذا $\tau_{m+1}/4^{m+1}$ بالضبط، لأنّ $\tau_{m+1}$ خيام كاملة على قطع طولها $H$. نجمع فيخرج المطلوب، وخطأ $g_m$ هو $4^{-(m+1)}$. ولـ$10^{-6}$: $m=9$، أي 18 مقوّمًا، بدل 500. (المجموع يحتاج أيضًا إلى من يحمله من طبقة إلى طبقة، عَصَبون في كلّ طبقة، أو وصلة مباشرة إلى الأخير.) هكذا برهن ياروتسكي (\en{D. Yarotsky}) أنّ العمق ينفع حتّى للدوالّ الملساء \cite{yar}. وبالحساب، لـ$m=1$ إلى 7 تطابق الخطأ مع $4^{-(m+1)}$.
+\item المجاميع عند الأمثلة: $b$ و$w_1+b$ و$w_2+b$ و$w_1+w_2+b$، وكلّها سالبة. أي $b<-\max(0,w_1,w_2,w_1+w_2)$. من عشرين مليون قرعة خرج $0.277$، وبالتكامل العدديّ $0.27705$. وواحد على الأقلّ من اثنين: $1-(1-0.277)^2=0.48$. فنحو نصف المحاولات بسائلين تبدأ بسائل واحد يعمل على الأكثر، وهو لا يكفي (سؤال واحد يعطي خطًّا واحدًا، فلا يخرج منه إلّا جزء من السلّم). والثمانية كلّهم: $0.277^8=3.5\times10^{-5}$.
+\item (\en{sim/annulus.py}) الحلقة تحتاج إلى سياجين: خارجيّ يقول لا بعده، وداخليّ يقول لا قبله. وأفضل 24 بداية تصيب من 20000 نقطة جديدة: $65\%$ بثلاثة سائلين، و$71\%$ بأربعة، و$77\%$ بستّة، و$91\%$ بثمانية، و$96\%$ باثني عشر. فلا يكفي ما كفى الدائرة. ولا نقول إنّ ستّة مستحيلة: هذا ما وجده النزول من بداياتنا، لا مبرهنة.
+\end{enumerate}
+
+\section*{الأسماء ومصادرها}
+الرموز: \en{A} المعاجم الموحّدة (\en{ALECSO})، و\en{D} مجمع دمشق، و\en{S} معجم «سوار» \cite{arabterm}. والشرطة: لم نجد الاسم فيها، فأخذنا المستعمل في الكتب والأبحاث.
+\begin{center}\small\begin{tabular}{@{}rllrll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+المقوّم & \en{rectifier} & \en{A} & المقوّم الخطّيّ & \en{rectified linear unit} & \en{--}\\
+الاستكمال الخطّيّ & \en{linear interpolation} & \en{A} & التقريب الشامل & \en{universal approximation} & \en{--}\\
+العرض & \en{width} & \en{A} & العمق & \en{depth} & \en{A}\\
+تركيب الدوالّ & \en{composition of functions} & \en{A D} & دالّة متّصلة & \en{continuous function} & \en{A}\\
+تحويل الإحداثيّات & \en{coordinate transformation} & \en{A} & التعلّم العميق & \en{deep learning} & \en{S}\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{min} M. Minsky, S. Papert, \emph{Perceptrons: An Introduction to Computational Geometry} (MIT Press, 1969), pp. 231--232.
+\bibitem{cyb} G. Cybenko, \emph{Approximation by superpositions of a sigmoidal function}, Math. Control Signals Syst. \textbf{2}, 303 (1989). \href{https://doi.org/10.1007/BF02551274}{doi:10.1007/BF02551274}
+\bibitem{hor} K. Hornik, M. Stinchcombe, H. White, \emph{Multilayer feedforward networks are universal approximators}, Neural Networks \textbf{2}, 359 (1989). \href{https://doi.org/10.1016/0893-6080(89)90020-8}{doi:10.1016/0893-6080(89)90020-8}
+\bibitem{tel} M. Telgarsky, \emph{Benefits of depth in neural networks}, COLT (2016). \href{https://arxiv.org/abs/1602.04485}{arXiv:1602.04485}
+\bibitem{yar} D. Yarotsky, \emph{Error bounds for approximations with deep ReLU networks}, Neural Networks \textbf{94}, 103 (2017). \href{https://arxiv.org/abs/1610.01145}{arXiv:1610.01145}
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}
+\end{english}\end{thebibliography}
+\end{document}

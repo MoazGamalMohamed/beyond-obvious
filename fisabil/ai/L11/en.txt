@@ -1,0 +1,91 @@
+1|At the end of Lecture 1 we left a neuron beaten by the lamp of a staircase.
+2|One switch at the bottom, one at the top. If they differ, the lamp is on. If they are alike, it is dark. Every child understands it.
+3|And we wrote in the ledger of debts: the neuron cannot do it. It is our oldest debt. Today we pay it.
+4|One of you says: easy, add more neurons. Let us try: four that sum the inputs, and one that sums what they said.
+5|We started the learning a thousand times, each time from a new place. How often did they succeed? Zero!
+6|Then we changed one very small thing in every neuron. A single bend. And they succeeded seven times out of ten.
+7|In 1969 Minsky and Papert wrote about neurons on top of neurons: we think they are sterile.
+8|They did not say that they had proved it. They said: this is our intuition, so prove it or refute it. And every machine that talks to you today comes from this "sterile" thing.
+9|So we have three questions today. What does the neuron lack?
+10|What is the secret of this small bend?
+11|And how far does it take us? What can the network do, and what does it cost?
+101|What do we want now? To see where the neuron fails, so that we know what to give it.
+102|We call the first switch x1 and the second x2. Zero for down, one for up.
+103|The second switch is down. We raise the first, and the lamp lights up. So the sum of the neuron must rise. The first weight is positive.
+104|Now the second is up. We raise the same first switch, and the place goes dark! So the sum must fall. The first weight is negative.
+105|Positive and negative together. Impossible. The neuron adds, so the effect of each input is fixed. The stairs want an effect that changes with the other input.
+106|How would we explain the stairs to a child? With two questions. Is at least one of them up? Are both of them up?
+107|There is light if the first answer is yes and the second is no. And one neuron can answer each of these questions!
+108|So we place two neurons that ask, and a third that listens to them and does not see the switches. Neurons that work side by side are called a layer.
+109|The layer that is neither the input nor the answer is called the hidden layer.
+110|And these are the numbers. Each of the two adds the switches. The first writes the sum as it is. The second subtracts one from it.
+111|And here is the bend: if the sum comes out negative, the neuron is silent and says zero. Otherwise it says the sum as it is.
+112|The third: what the first said, minus twice what the second said. One line. Let us check it together.
+113|Zero and zero: both say zero, and the answer is zero. One and zero: they say one and zero, and the answer is one. The other way round is the same.
+114|And the hard case that beat us: one and one. The first says two, the second says one. Two minus two: zero! Debt paid.
+115|Now look at what really happened. In the plane of the two switches, no line separates light from darkness.
+116|But the third neuron does not see this plane. It sees the plane of the two questions. We carry the four points over. Two of them fall on each other. And one line is enough!
+117|So the network did not bend the line. It moved the points. A physicist knows this: a hard problem becomes easy once you find the right coordinates.
+118|We used to choose the features by hand. Here the hidden layer makes them.
+201|What do we want now? To know whether the bend is necessary. Why did they fail a thousand times without it?
+202|We write a layer without a bend. From Lecture 4: the matrix on the input, plus the biases.
+203|The second layer does the same with what reaches it. So we substitute, and open the bracket.
+204|A matrix times a matrix, times x. And the product of two matrices is one matrix! The two layers are one layer in disguise.
+205|A third and a fourth? They all fold up in the same way. A thousand layers without a bend are one neuron and no more. And it cannot do the stairs.
+206|So there must be something that is not linear between the layers. We call it the activation function.
+207|We know two of them. The threshold: yes or no. And sigma: maybe. But both are flat at the ends, and flat ground teaches nobody which way is down.
+208|The third is the simplest. What is below zero becomes zero, and what is above passes. It is called the rectified linear unit.
+209|The name comes from electricity. A rectifier is a part that lets the current through in one direction. A wave goes in, its positive half comes out. There are four of them in your phone charger.
+210|And its slope is the easiest slope in the world: zero while it sleeps, one while it is awake.
+211|A question. We take one rectifier, and put a weight and a bias before it. How many times does the line bend? And where?
+212|Once, where the sum becomes zero. The bias chooses the place of the bend, the weight chooses how sharp it is. One rectifier, one bend. Remember it.
+301|What do we want now? We know what one bend does. What can we draw with many bends?
+302|One input, x. This is a curve we want to build. We do not learn it. We build it by hand.
+303|We put points on it and join them with straight lines. Now we walk from the left along the first line.
+304|At the first point the slope changes. So we wake up a rectifier there. Its weight? The new slope minus the old slope. And the line turns to where we want it.
+305|And so on at every point. The whole curve is a sum of rectifiers. And every weight has a meaning: how much we turn here.
+306|How wrong are we between two points? Throw a ball up and wait until it comes back. Its path is an arch, and our line is the ground below it.
+307|We know the height of the ball from school: gravity times the square of the time, over eight. Because it falls for only half of the time.
+308|Here gravity is the curvature of the curve, and time is the distance between the two points. So the error is at most the curvature times the square of the distance, over eight.
+309|If we double the neurons, the distance becomes one half and the error one quarter. Eight: seven hundredths. Sixteen: about two hundredths. Just as the ball said.
+310|So one hidden layer comes as close as we like to any continuous curve. This is the universal approximation theorem.
+311|Our proof is for one input. For many inputs it was proved by Cybenko and others in 1989.
+312|Read it with care. It says that the weights exist. It does not say how many neurons we need, nor how to find the weights, nor what happens between the examples.
+401|What do we want now? If one layer is enough, why do people build deep networks?
+402|Take a sheet of paper and fold it in the middle. Two distant points are now in one place. One hole now pierces two.
+403|This fold is made by a layer of two neurons. It climbs from zero to one, then comes back to zero. A tent.
+404|Now we send what came out into another layer like it. We fold what is folded. Two tents. A third layer: four tents. Every layer doubles!
+405|Ten layers, with twenty neurons in all, draw one thousand and twenty-four pieces.
+406|And if we put them all in one layer? We know the rule: one rectifier, one bend. So we need more than a thousand neurons. No way out.
+407|The number of neurons in a layer is the width, the number of layers is the depth. Width adds the bends, depth multiplies them.
+408|And multiplication always surprises us. A sheet a tenth of a millimetre thick, if we could fold it forty-two times, would be thicker than the distance to the moon!
+409|But let us not exaggerate. The tent is an example made for folding. Not every curve is like that. Depth wins when the problem has a pattern inside a pattern.
+410|And the world is full of this. A letter, then a word, then a sentence. An edge, then an eye, then a face. We will see it with our own eyes in the lecture on pictures.
+501|What do we want now? We built by hand. Now we want the network to learn by itself which questions to ask.
+502|We have all we need. The loss, from Lecture 9. And the slope, from its definition: move a knob a little, and measure the loss twice.
+503|Here is a new puzzle. The answer is yes inside the circle, and no outside. How many neurons does the fence need?
+504|One: a single line. Two: there is always an open gate. A direction in which both are asleep, so nobody notices that you left.
+505|Three: the fence closes! Ninety-eight out of a hundred on new points. Whichever way you leave, one wakes up and says no. And eight? Almost a circle.
+506|We did not tell it where to put the lines. It learned the questions from the answers. This is what we were waiting for.
+507|Back to the stairs. On paper two neurons are enough. Let them learn, from a thousand starts. How often do they succeed? Only twenty-eight out of a hundred!
+508|Where is the fault? A rectifier may start asleep in front of all the examples. Its slope is zero, so it learns nothing. And it never wakes up.
+509|With eight neurons: ninety-six. What is enough for the answer may not be enough for finding it. Here, more means more chances.
+510|And the real digits? Sixty thousand pictures. Ten neurons alone, trained by least squares, are wrong on about ten in a hundred.
+511|We put three thousand neurons before them, with questions drawn by lot, and only the last ones learn. The error falls to two in a hundred! And these are blind questions.
+512|What if the questions were learned? Here we hit a wall. A small network: thirty-two neurons in the hidden layer. It has twenty-five thousand knobs.
+513|And the definition of the slope wants two passes over all the pictures for every knob. One step takes a third of an hour. A thousand steps: two weeks, day and night.
+514|This is the real wall. Not that the network is sterile, but that we do not know how to teach it at a price we can pay.
+601|This is the whole board. And we return to our three questions.
+602|What does the neuron lack? That the effect of one input may change with another. The hidden layer gives it that, by carrying the points to easier coordinates.
+603|What is the secret of the bend? Without it, all layers are one layer. With it, every neuron turns the line once.
+604|And how far does it take us? To any continuous curve. Width adds the bends, depth multiplies them.
+605|And the thread that ties it together: the neuron draws a line. The network changes the world in which the line is drawn.
+606|We open the ledger of debts. The lamp of the stairs? Paid. Questions that the machine learns? We have seen them. And we write two new debts: the price of the slope, and the sleeping rectifier.
+607|Close your notebooks now. Three questions from memory.
+608|First: why are a thousand layers without a bend of no use?
+609|Second: three rectifiers that bend at zero, one and two. Their weights are one, minus two, and one. What does their sum draw?
+610|Third: which one multiplies the bends, and which one adds them?
+611|If you answered them in your own words, the lecture is yours. If you stumbled, you know which minute to go back to.
+612|The lecture file has all the proofs, problems with their solutions, and today's program. Build your own curve with your own hands!
+613|In the next lecture we tear down the wall. Twenty-five thousand slopes for the price of two or three passes. The secret is a rule you know from calculus.
+614|Until then, whenever you climb the stairs at night, remember that the lamp above you troubled the scientists for years. See you soon.
