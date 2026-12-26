@@ -12,6 +12,7 @@ try:
     import court as Q
     import kit as K
     import sea5 as Z5
+    import spook as SP
     import space3 as S3
     import villa as V
     import wire as W
@@ -190,11 +191,12 @@ def s_through(S, T):
     E.scale = (1.4,) * 3
     G = K.empty("gh", (0, .62, .70))
     n, m = 90, 40
-    mt = K.pbr("gsm2", (.50, .62, .90), .7, sss=.4, emit=(.20, .35, 1), es=.10, alpha=.80)
+    mt = SP.mat()
     sh = K.mesh("gs", [(0, 0, 0)] * (n * (m + 1)), [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(m) for i in range(n)], mt, G)
     e = Z5.eyes(G, .085, .115, -.36, .86)
+    SP.cap(G)
     mo = K.tube("gm", [(-.06, 0, -.02), (0, -.01, .012), (.06, 0, -.02)], .010, K.pbr("gmm", (.05, .03, .12), .5), G)
-    mo.location = (0, -.385, .62)
+    mo.location = (0, -.35, .68)
     AR = K.mesh("ga", [(0, 0, 0)] * (10 * 16), [(j * 16 + q, j * 16 + (q + 1) % 16, (j + 1) * 16 + (q + 1) % 16, (j + 1) * 16 + q) for j in range(9) for q in range(16)], mt)
     K.light("AREA", (-2, -3, 3), 42, (.7, .74, 1), 1.4, (0, .3, 1.3))
     K.light("AREA", (1.8, 2.6, 2.2), 110, (.45, .20, 1), 1.4, (0, .4, 1.3))
@@ -204,12 +206,9 @@ def s_through(S, T):
         co = []
         for j in range(m + 1):
             q = j / m
-            r = .36 * math.sin(min(1, q * 2.3) * PI / 2) ** .8 * (1 + .30 * max(0, q - .4))
-            z = 1.18 - 1.25 * q ** 1.25
             for i in range(n):
                 a = 2 * PI * i / n
-                k = 1 + .16 * max(0, q - .35) * math.sin(6 * a + 2 * t) + .06 * q * math.sin(3 * a - 3 * t)
-                co += (r * k * math.cos(a), r * k * math.sin(a), z)
+                co += SP.ring(q, a, t)
         sh.data.vertices.foreach_set("co", co)
         sh.data.update()
         h = .5 + .5 * math.sin(lt * 6.5)

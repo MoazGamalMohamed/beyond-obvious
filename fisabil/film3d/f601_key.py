@@ -11,6 +11,7 @@ try:
     import cast as C
     import kit as K
     import sea5 as Z5
+    import spook as SP
     import space3 as S3
     import villa as V
     import wire as W
@@ -179,13 +180,14 @@ def s_ghost(S, T):
     cn = V.candle((-.62, -.05, .80), .14, power=9)
     G = K.empty("gh", (0, .55, .72))
     n, m = 90, 40
-    sh = K.mesh("gs", [(0, 0, 0)] * (n * (m + 1)), [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(m) for i in range(n)], K.pbr("gsm2", (.55, .66, .90), .7, sss=.4, emit=(.25, .40, 1), es=.10, alpha=.94), G)
+    sh = K.mesh("gs", [(0, 0, 0)] * (n * (m + 1)), [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(m) for i in range(n)], SP.mat(), G)
     e = Z5.eyes(G, .085, .115, -.36, .86)
+    SP.cap(G)
     go = K.pbr("gol", (1, .66, .22), .22, 1.)
     for q in (-1, 1):
         K.prim("torus", "gg", go, G, loc=(q * .115, -.43, .80), rot=(PI / 2, 0, 0), major_radius=.085, minor_radius=.008, major_segments=44)
     K.tube("gg", [(-.035, -.435, .81), (0, -.45, .83), (.035, -.435, .81)], .007, go, G)
-    mo = K.prim("uv_sphere", "gm", K.pbr("gmm", (.05, .03, .12), .5), G, loc=(0, -.375, .63), scale=(.05, .02, .03), segments=30, ring_count=20)
+    mo = K.prim("uv_sphere", "gm", K.pbr("gmm", (.05, .03, .12), .5), G, loc=(0, -.345, .69), scale=(.05, .02, .03), segments=30, ring_count=20)
     H = [K.prim("uv_sphere", "ga", sh.data.materials[0], None, segments=40, ring_count=28) for _ in range(2)]
     pp = K.pbr("oph", (.90, .82, .62), .85, sss=.2)
     P = [K.prim("cube", "pg", pp, None, scale=(.13, .002, .17), size=2) for _ in range(9)]
@@ -197,12 +199,9 @@ def s_ghost(S, T):
         co = []
         for j in range(m + 1):
             q = j / m
-            r = .36 * math.sin(min(1, q * 2.3) * PI / 2) ** .8 * (1 + .30 * max(0, q - .4))
-            z = 1.18 - 1.25 * q ** 1.25
             for i in range(n):
                 a = 2 * PI * i / n
-                k = 1 + .16 * max(0, q - .35) * math.sin(6 * a + 2 * t) + .06 * q * math.sin(3 * a - 3 * t)
-                co += (r * k * math.cos(a) + .10 * q * q * math.sin(t * 2.1), r * k * math.sin(a), z + .06 * max(0, q - .8) * math.sin(6 * a + 4 * t))
+                co += SP.ring(q, a, t)
         sh.data.vertices.foreach_set("co", co)
         sh.data.update()
         d = tap(lt)
