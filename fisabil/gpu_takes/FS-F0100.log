@@ -1,0 +1,72 @@
+CPU: Intel(R) Xeon(R) CPU @ 2.00GHz | cores 4 | threads 2
+/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:555: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:555: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+VOICE MODEL P: /kaggle/temp_m/r5 | E: /kaggle/temp_m/mergedM3
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|          | 2/313 [00:00<00:22, 13.90it/s]Loading weights:  19%|█▉        | 60/313 [00:00<00:00, 291.71it/s]Loading weights:  36%|███▋      | 114/313 [00:00<00:00, 382.53it/s]Loading weights:  55%|█████▍    | 172/313 [00:00<00:00, 447.91it/s]Loading weights:  72%|███████▏  | 226/313 [00:00<00:00, 470.17it/s]Loading weights:  90%|█████████ | 282/313 [00:00<00:00, 487.87it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 430.29it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  43%|████▎     | 3/7 [00:00<00:00, 25.88it/s]Fetching 7 files: 100%|██████████| 7/7 [00:01<00:00,  5.54it/s]Fetching 7 files: 100%|██████████| 7/7 [00:01<00:00,  6.16it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:  38%|███▊      | 8/21 [00:00<00:00, 68.94it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 103.51it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:00<00:00, 66.61it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 23.65it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 11.33it/s]Fetching 7 files: 100%|██████████| 7/7 [00:07<00:00,  1.07s/it]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 196/527 [00:00<00:00, 1875.20it/s]Loading weights:  73%|███████▎  | 384/527 [00:00<00:00, 1476.26it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1489.20it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1251.14it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:09, 31.78it/s]Loading weights:  21%|██        | 65/313 [00:00<00:00, 338.99it/s]Loading weights:  41%|████      | 128/313 [00:00<00:00, 459.59it/s]Loading weights:  60%|██████    | 188/313 [00:00<00:00, 505.75it/s]Loading weights:  78%|███████▊  | 245/313 [00:00<00:00, 526.02it/s]Loading weights:  96%|█████████▌| 301/313 [00:00<00:00, 534.73it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 476.42it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1115.13it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 196/527 [00:00<00:00, 1811.80it/s]Loading weights:  72%|███████▏  | 378/527 [00:00<00:00, 1497.58it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1467.17it/s]
+Loading weights:   0%|          | 0/421 [00:00<?, ?it/s]Loading weights:  56%|█████▋    | 237/421 [00:00<00:00, 2346.23it/s]Loading weights: 100%|██████████| 421/421 [00:00<00:00, 2474.60it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53
+Key            | Status     |  | 
+---------------+------------+--+-
+lm_head.bias   | UNEXPECTED |  | 
+lm_head.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  38%|███▊      | 3/8 [00:00<00:00, 29.49it/s]Fetching 8 files: 100%|██████████| 8/8 [00:10<00:00,  1.41s/it]Fetching 8 files: 100%|██████████| 8/8 [00:10<00:00,  1.25s/it]
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 244/423 [00:00<00:00, 2433.13it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 2893.70it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 7021.11it/s]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  33%|███▎      | 2/6 [00:00<00:00, 18.21it/s]Fetching 6 files: 100%|██████████| 6/6 [00:08<00:00,  1.51s/it]Fetching 6 files: 100%|██████████| 6/6 [00:08<00:00,  1.37s/it]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 13437.70it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights:  96%|█████████▌| 256/266 [00:00<00:00, 2541.56it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 2509.68it/s]
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   word rule: الحكاية الحكاية: ة read as a construct -t (l H i k aa y a t i) l H i k aa y a t i
+   word rule: الأول الأول: final ل before the pause not heard (l < a ww a) l < a ww a
+   time: synth 14 s, trim 40 s, checks 70 s
+[7] take 4: score=6 ear=['الحكاية', 'الأول'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   word rule: الحكاية الحكاية: ة read as a construct -t (l H i k aa y a t i) l H i k aa y a t i
+   time: synth 5 s, trim 25 s, checks 49 s
+[7] take 4: score=4 ear=['الحكاية'] sound=[('الأَوِّل', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   word rule: الحكاية الحكاية: ة read as a construct -t (l H i k aa y a t i) l H i k aa y a t i
+   time: synth 6 s, trim 24 s, checks 49 s
+[7] take 4: score=7 ear=['الحكاية'] sound=[('طَب', 'heavy_light'), ('الأَوِّل', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   word rule: الحكاية الحكاية: ة read as a construct -t (l H a k aa y a t i) l H a k aa y a t i
+   time: synth 5 s, trim 23 s, checks 49 s
+[7] take 4: score=4 ear=['الحكاية'] sound=[('الأَوِّل', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   word rule: الحكاية الحكاية: ة read as a construct -t (l H i k aa y a t i) l H i k aa y a t i
+   time: synth 6 s, trim 23 s, checks 49 s
+[7] take 4: score=4 ear=['الحكاية'] sound=[('الأَوِّل', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   word rule: الحكاية الحكاية: ة read as a construct -t (l H i k aa y a t i) l H i k aa y a t i
+   time: synth 5 s, trim 23 s, checks 49 s
+[7] take 4: score=4 ear=['الحكاية'] sound=[('الأَوِّل', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   word rule: الحكاية الحكاية: ة read as a construct -t (l H i k aa y a t i) l H i k aa y a t i
+   time: synth 6 s, trim 24 s, checks 49 s
+[7] take 4: score=9 ear=['الحكاية'] sound=[('الأَوِّل', 'not_like_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=[]
+   word rule: الحكاية الحكاية: ة read as a construct -t (l H i k aa y a t i) l H i k aa y a t i
+   time: synth 5 s, trim 24 s, checks 50 s
+[7] take 4: score=12 ear=['الحكاية'] sound=[('طَب', 'heavy_light'), ('الأَوِّل', 'not_like_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=[]
+   word rule: الحكاية الحكاية: ة read as a construct -t (l H i k aa y a t i) l H i k aa y a t i
+   time: synth 6 s, trim 24 s, checks 49 s
+[7] take 4: score=4 ear=['الحكاية'] sound=[('الأَوِّل', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   word rule: الحكاية الحكاية: ة read as a construct -t (l H i k aa y a t i) l H i k aa y a t i
+   time: synth 5 s, trim 24 s, checks 49 s
+[7] take 4: score=4 ear=['الحكاية'] sound=[('الأَوِّل', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 7: score=4 takes=10 827s unref=['اِحْكِيلِي', 'الحِكَايَة']
+VOICEDONE

@@ -1,0 +1,104 @@
+CPU: Intel(R) Xeon(R) CPU @ 2.00GHz | cores 4 | threads 2
+/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:555: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:555: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+VOICE MODEL P: /kaggle/temp_m/r5 | E: /kaggle/temp_m/mergedM3
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   0%|          | 1/313 [00:00<00:44,  6.99it/s]Loading weights:  19%|█▊        | 58/313 [00:00<00:00, 288.35it/s]Loading weights:  35%|███▌      | 111/313 [00:00<00:00, 387.90it/s]Loading weights:  52%|█████▏    | 162/313 [00:00<00:00, 431.50it/s]Loading weights:  69%|██████▊   | 215/313 [00:00<00:00, 465.25it/s]Loading weights:  85%|████████▍ | 265/313 [00:00<00:00, 472.18it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 423.30it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:  43%|████▎     | 3/7 [00:00<00:00, 23.16it/s]Fetching 7 files: 100%|██████████| 7/7 [00:01<00:00,  5.60it/s]Fetching 7 files: 100%|██████████| 7/7 [00:01<00:00,  6.20it/s]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/dist-packages/sigstore/_internal/tuf.py", line 117, in __init__
+    self._updater = Updater(
+                    ~~~~~~~^
+        metadata_dir=str(self._metadata_dir),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        bootstrap=root_json,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/tuf/ngclient/updater.py", line 148, in __init__
+    self._update_root_symlink()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/tuf/ngclient/updater.py", line 373, in _update_root_symlink
+    os.symlink(current, linkname)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'root_history/15.root.json' -> '/root/.local/share/sigstore-python/tuf/https%3A%2F%2Ftuf-repo-cdn.sigstore.dev/root.json'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/kaggle/temp_fs/fisabil/fs_gate_voice.py", line 22, in <module>
+    tts=VoiceTutTTS.from_pretrained(MODEL,device=DEV,dtype=DT,language="arz") if MODEL else VoiceTutTTS.from_pretrained(device=DEV,dtype=DT,language="arz")
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/voicetut_tts/engine.py", line 175, in from_pretrained
+    model = OmniVoice.from_pretrained(model_path, device_map=dev, dtype=torch_dtype,
+                                      **hf_kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/omnivoice/models/omnivoice.py", line 347, in from_pretrained
+    model = super().from_pretrained(resolved_path, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py", line 4495, in from_pretrained
+    model.set_use_kernels(use_kernels, kernel_config, kernels_mode, device_map)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py", line 3921, in set_use_kernels
+    kernelize(self, device_map=device_map)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py", line 341, in wrapper
+    return fn(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/integrations/hub_kernels.py", line 544, in kernelize
+    _kernels_kernelize(model, device=used_device, mode=used_mode, use_fallback=KernelizeFallback.ALL)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/kernelize.py", line 273, in kernelize
+    kernelize_layer(
+    ~~~~~~~~~~~~~~~^
+        kernel_func,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        device_index=device_index,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/layer.py", line 690, in kernelize_layer
+    layer = _get_layer_memoize(repo, module_class)
+  File "/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/layer.py", line 822, in _get_layer_memoize
+    layer = repo.load()
+  File "/usr/local/lib/python3.13/dist-packages/kernels/_internals/layer/layer.py", line 148, in load
+    kernel = get_kernel(
+        self._repo_id,
+    ...<4 lines>...
+        check_arch=self._check_arch,
+    )
+  File "/usr/local/lib/python3.13/dist-packages/kernels/_internals/load.py", line 194, in get_kernel
+    return get_kernel_with_resolver(
+        api=api,
+    ...<4 lines>...
+        metadata_validator=AllMetadataValidator(validators=validators),
+    )
+  File "/usr/local/lib/python3.13/dist-packages/kernels/_internals/load.py", line 122, in get_kernel_with_resolver
+    tree_only_local.validate_kernel(kernel_validator)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/kernels/_internals/deps.py", line 72, in validate_kernel
+    validator.validate_kernel(kernel=self.location)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/kernels/_internals/validate.py", line 249, in validate_kernel
+    validator.validate_kernel(kernel=kernel)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/kernels/_internals/validate.py", line 186, in validate_kernel
+    result = verify_signature(kernel.variant_path, policy=self.policy, location=location)
+  File "/usr/local/lib/python3.13/dist-packages/kernels/_internals/verify.py", line 243, in verify_signature
+    verifier = Verifier.production()
+  File "/usr/local/lib/python3.13/dist-packages/sigstore/verify/verifier.py", line 112, in production
+    config = ClientTrustConfig.production(offline=offline)
+  File "/usr/local/lib/python3.13/dist-packages/sigstore/models.py", line 937, in production
+    return cls.from_tuf(DEFAULT_TUF_URL, offline)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/sigstore/models.py", line 963, in from_tuf
+    updater = TrustUpdater(url, offline, bootstrap_root)
+  File "/usr/local/lib/python3.13/dist-packages/sigstore/_internal/tuf.py", line 129, in __init__
+    raise TUFError("Failed to refresh TUF metadata") from e
+sigstore.errors.TUFError: Failed to refresh TUF metadata
