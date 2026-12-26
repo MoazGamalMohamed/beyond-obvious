@@ -16,6 +16,7 @@ jobs:
           sparse-checkout: |
             fisabil/topology/engine
             fisabil/topology/voice_job.json
+            fisabil/topology/**/script.txt
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:

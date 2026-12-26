@@ -2,6 +2,7 @@
 JOB.json = {"name": "l02", "lectures": ["L02"], "takes": 6, "keep": 3, "n": 16, "ids": {"L02": [..]} (optional), "first": 0, "note": "", "mode": "ref",
 "list": true (starts nothing: shows which kernels of the account hold a graphics card),
 "chain": [job, job, ..] (one kernel after the other in the same run; the results of a finished one can be fetched at once by a second run with "attach"),
+"any": true (in a chain: go on even if the lines of this job are not good), "rest": true (in a chain: record only the lines that the jobs before it did not bring with all their takes),
 "after": "l02" (optional: waits until the job of that name has ended, and goes on only if its lines are good), "attach": true (optional: starts nothing, only waits for the kernel of this name and brings its results)}"""
 import json, os, re, subprocess, sys, time
 
@@ -63,8 +64,24 @@ def kernel(J, out):
     T = open(out + '/log.txt').read(); print(T[-6000:], flush=True); return good(J['name'], T) and word == 'complete'
 
 
+def rest(j, done):
+    """the lines of a job that no finished job of this chain has brought with all takes; done = folders of their results"""
+    import tarfile
+    have = {}
+    for d in done:
+        for l in j['lectures']:
+            if os.path.exists(f'{d}/{l}.tar'):
+                for i, r in json.load(tarfile.open(f'{d}/{l}.tar').extractfile(f'{l}/marks.json')).items(): have[l, int(i)] = max(have.get((l, int(i)), 0), len(r))
+    ids = {}
+    for l in j['lectures']:
+        text = open(f'{H}/../../../{l}/script.txt', encoding='utf-8').read()
+        ids[l] = [int(i) for i in re.findall(r'^(\d+)\|', text, flags=re.M) if have.get((l, int(i)), 0) < j['takes'] and (l not in j.get('ids', {}) or int(i) in j['ids'][l])]
+    j['ids'] = ids; j['lectures'] = [l for l in j['lectures'] if ids[l]]; log(j['name'], 'still needs', {l: len(v) for l, v in ids.items()}); return j
+
+
 if 'chain' in J:
-    for j in J['chain']:
-        if not kernel(j, f"{OUT}/{j['name']}"): sys.exit('stopped after ' + j['name'])
+    for n, j in enumerate(J['chain']):
+        if j.get('rest') and not rest(j, [f"{OUT}/{a['name']}" for a in J['chain'][:n]])['lectures']: continue
+        if not kernel(j, f"{OUT}/{j['name']}") and not j.get('any'): sys.exit('stopped after ' + j['name'])
     sys.exit(0)
 sys.exit(0 if kernel(J, OUT) else 1)
