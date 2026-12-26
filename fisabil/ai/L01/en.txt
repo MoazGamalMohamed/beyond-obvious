@@ -1,0 +1,221 @@
+1|In the summer of 1958 reporters stood in Washington before a computer that filled a room.
+2|Its usual work was the weather. But that day it had to learn what every child knows: left from right.
+3|They showed it squares, one after another, some in the left half of the picture, some in the right half.
+4|The computer guesses the side, and then it is told the right answer. Nothing more than that.
+5|The New York Times wrote: of one hundred squares, the computer got ninety-seven right.
+6|And the author of the program said: after thirty or forty squares it had learned the difference.
+7|The author is a psychologist who turns thirty that week. His name is Frank Rosenblatt.
+8|He took the name of his program from the word perception: the perceptron.
+9|Here the wonder begins. Nobody wrote in the program what the word left means.
+10|Try to write it yourselves. The computer does not see a square. It sees four hundred points: a lit one is one, a dark one is zero.
+11|We repeat the experiment ourselves. The newspaper does not give the size of the squares, so we chose it: sides from four points to seven.
+12|Watch. It is wrong on the first. It is wrong on the second, and on the third.
+13|Then on the sixth and on the seventh. And after that it is never wrong again, to the end of the hundred.
+14|Is it luck? We repeated it four hundred times. On average about ninety-four answers of every hundred are right.
+15|Then we made the exam longer: twenty runs, and in every run two hundred thousand squares.
+16|In none of them was it wrong more than eleven times!
+17|As if there were a limited stock of mistakes that runs out and never comes back.
+18|So what did this program learn? We open it after its five mistakes and find a number for every point.
+19|We draw the numbers in their places. And here is the surprise: the picture is made of the five squares it got wrong, and of nothing else!
+20|All that this machine knows is made of its mistakes.
+21|The hero of the story is smaller than you think: a single cell. Out of cells like it people built programs that recognize faces, and programs that answer when you write to them.
+22|In Rosenblatt's program there were also wires before this cell that do not learn. We tried them too and got ninety-two right. The idea is the same.
+23|We will ask three questions. First: what is it that learns here? Second: is its success guaranteed? Third: where does it fail?
+24|We will not jump over any step. What we borrow without proof we write in the ledger of debts, and then we pay it back.
+25|Today we need only addition, multiplication and Pythagoras.
+26|At the end of this series you will build a small model that writes Arabic. Today you will see its first attempt, and it is funny.
+101|What do we want now? We want to know this cell: what goes into it, and how it takes its decision.
+102|We begin with the original. In the brain of each of us there are about eighty-six billion nerve cells.
+103|Signals from thousands of neighbours reach one cell. Some push it to speak, some hold it back.
+104|When the push goes beyond a certain limit, the cell sends out its own signal. This limit is the threshold.
+105|In 1943 McCulloch and Pitts wrote this idea in the language of mathematics.
+106|So we had an artificial nerve cell. For short we say: the neuron.
+107|To be honest: this is not a brain. It is a simplified drawing. A map is useful, even though it is not the city.
+108|Imagine a balance with two pans: one for the word yes, one for the word no.
+109|Every piece of evidence puts its weight in one of the pans. At the end we look which pan went down.
+110|Take a question we know well: the boys of the neighbourhood, will they play football tonight?
+111|We have two clues. The first: is it raining? The second: do they have an exam tomorrow?
+112|We write one if the clue is there, and zero if it is not. We call them x one and x two. These are the inputs.
+113|Every input has a weight. And the weight says two things: how much does this clue matter, and in which pan do we put it?
+114|If it is positive, it pushes towards yes. If it is negative, it pushes towards no. If it is zero, the clue is not heard.
+115|And we add a last weight, which we put down before any clue arrives. Its name is the bias, and we write it b.
+116|The boys love football. So their balance leans towards yes before we ask them.
+117|This is the first equation of the series. We multiply every input by its weight, then add up, then add the bias.
+118|The result is s. Its name is the weighted sum.
+119|The equation is a sentence that we can read. x asks: is the clue there? The weight asks: how much do we believe it, and in which direction?
+120|The bias asks: which way did we lean before we heard anything? And s is the needle of the balance.
+121|Why do we multiply? Because a missing clue is zero, and so its weight drops out. And a clue that is there comes in with its whole weight.
+122|And why do we add? Because the weights pile up in the pan. This is an assumption that we make. Do not forget it.
+123|Every clue gives its own push and does not look at the other clue. We will pay the price of this assumption before we part today.
+124|The decision is one line. If s is greater than zero, the answer is one, which means yes. Otherwise it is minus one, which means no.
+125|We call its answer y and put a hat on it. The hat says: this is a guess. The truth has no hat.
+126|If we draw the decision, a stair appears: no, then a jump at zero, then yes. This is the step function.
+127|It is a harsh function. It looks at the side of the needle and does not ask how far it leaned. A feather or a mountain, the answer is the same.
+128|Let us try with numbers. Rain is minus one: it annoys, but it does not forbid. The exam is minus three. And the love of football is two.
+129|Rain and no exam. Minus one plus two is one. The answer is yes: they will play in the rain!
+130|Rain and an exam. The sum is minus two. The answer is no. And the mothers are happy.
+131|A question. Stop the video for a moment: we set both weights and the bias to zero. What does the neuron answer?
+132|It always answers no. The empty balance is level, and zero is not greater than zero. Remember this: here the learning will begin.
+133|We have met the hero of the story. But where does it hide what it knows? Let us draw it.
+201|What do we want now? We want to see the weights with our own eyes.
+202|Every example is a point. The first input goes to the right, the second goes up.
+203|Now we allow all numbers, not only zero and one: how much rain fell? How hard is the exam?
+204|We ask: where does the balance stand level? Where the weighted sum is zero.
+205|We divide by the second weight, and an equation appears that we know from school: a straight line with a slope and a height.
+206|On one side of it yes, on the other side no. Its name is the decision boundary.
+207|So all that this neuron knows is a line! And all that it will learn is where to put it.
+208|And where are the weights in this picture? We make them an arrow. The first weight is its step to the right, the second its step upwards.
+209|This is what we will prove: the arrow of the weights always stands at a right angle to the line.
+210|The proof. We take two points on the line. The sum at the first is zero, the sum at the second is zero. We subtract the two lines.
+211|The bias drops out. What remains is the difference between the two points, and that is an arrow that walks along the line. We call it d.
+212|The line says: we multiply first by first and second by second, and add. The result is zero. But what does this zero mean?
+213|We call Pythagoras. We put the two arrows head to tail and close the triangle with its third side. What is the square of its length?
+214|We open the brackets. Out come the square of the first, the square of the second, and with them twice that same result!
+215|Pythagoras says: the angle is right if only the two squares remain. That is, if the result is zero.
+216|And we found that it is zero. So the angle between the weight arrow and the line is a right angle. Which was to be proved.
+217|This result will be with us to the end of the series. Its name is the inner product.
+218|Its meaning is before you. If it is positive, the third side is longer than Pythagoras said: the two arrows help each other.
+219|If it is negative, the side is shorter: the two arrows work against each other. So today we give it the nickname agreement.
+220|So our first equation is a question: how well does this example agree with my weights? Then we add the bias.
+221|And to which side does the arrow point? We stand on the line and take one step along the arrow itself.
+222|The sum grows by the agreement of the arrow with itself, that is by the square of its length. This is positive. So the arrow points to yes.
+223|If we had walked a distance of one, the sum would have grown by the length of the arrow. Turn it round: the distance to the line is s over the length of the arrow.
+224|This means: doubt stands on the line, and the larger s is, the further we are from it.
+225|And what does the bias do? If we change the two weights, the line turns. If we change the bias alone, the line slides and does not turn.
+226|A question: we multiply both weights and the bias by ten. What changes in the answers of the neuron?
+227|No answer changes. The sum grows, but its sign does not flip. What matters is the direction of the arrow, not its length.
+228|One trick remains that frees us from the bias. We give every example a third input that is always one, like a lamp that never sleeps.
+229|So the bias becomes a weight like the others: the weight of this lamp. And all of s becomes the agreement of two arrows. Nothing else.
+230|In the squares of Washington there are four hundred inputs. We cannot draw them, but the calculation is not afraid: we multiply and add, as we did.
+231|The line becomes a flat wall that cuts the space into two halves. And the arrow stands at a right angle to it, by the same proof.
+232|So here knowledge is a line. And who puts it in its place?
+301|What do we want now? We want a rule that corrects the weights and needs nothing but the examples.
+302|An example is two things: the inputs x, and the right answer y, without a hat. One for yes, minus one for no.
+303|So we have a teacher who knows the answers. This is supervised learning.
+304|We begin truly from zero: all the weights are zero. Then we show an example and look at the guess.
+305|If it is right, we touch nothing.
+306|If it is wrong and the truth is yes, we add the example itself to the weights. If the truth is no, we subtract it.
+307|We collect both cases in one line: to the weights we add y times x. This is the learning rule.
+308|What does x say here? It says: who was present when we went wrong? An absent input is zero, and its weight does not change.
+309|And what does y say? It says in which direction we correct. So this is a fair rule: it holds only those to account who were present.
+310|Does the correction help? Let us calculate. We show the same example once more, with the new weights.
+311|The new sum is the old one plus y times the square of the length of the example, because the agreement of x with itself is the square of its length.
+312|We multiply the whole line by the right answer. y times s is the mark of correctness: if it is positive, we were right, and if we were wrong, it is never positive.
+313|And the mark grows by exactly the square of the length. So the correction always pushes the balance towards the truth, for this example.
+314|Now by hand. Three nights from the notebook of the neighbourhood.
+315|The first night. No rain, no exam, and they played. The neuron is wrong and says no. We add the example. Only the lamp was present, so the bias becomes one.
+316|The second night. Rain and an exam, and they did not play. The sum is one, so it is wrong and says yes. We subtract one from all three.
+317|Notice: it has accused the rain and the exam together. Both were present, and it does not know which one was the cause.
+318|The third night. Rain without an exam, and they played in the mud! The sum is minus one, so it is wrong and says no. We add.
+319|So the weight of the rain goes back to zero. The rain is found innocent, and only the exam is left in the pan of no.
+320|We repeat the three nights, and it is right on all of them. Nobody told it that the rain does not matter. It found that out by itself.
+321|A question: a night that it has never seen. No rain, and an exam tomorrow. What does it say?
+322|Minus one plus one. The sum is zero, so the answer is no. A sensible guess, but it stands exactly on the line, where doubt is.
+323|Now look at what we did. We began from zero, then we added examples and subtracted examples. Nothing else.
+324|So the weights are the sum of the examples it got wrong, each with its sign. That is why we saw the five squares inside the program!
+325|But beware of a trap. We count the mistakes on the three nights after every correction: one, then two, then zero.
+326|Their number went up after a correction! A correction moves the whole line, and it may spoil what was right.
+327|Here are sixty points in the computer. Watch the number of mistakes after every correction: it falls, then rises, then falls.
+328|It repairs here and spoils there. So why does it not go round for ever? A simulation is not enough for this question. It needs a proof.
+401|What do we want now? We want to prove that the mistakes have a ceiling, and to calculate this ceiling.
+402|We assume one condition: there is a line that separates yes from no. We do not know where it is, and the neuron does not know either. It is enough that it exists.
+403|We take the arrow of that line and make its length one, because the length does not change the answers. We call it u: the hidden compass.
+404|This line is right on all the examples. So its mark of correctness is always positive. We call the smallest mark g.
+405|And g is the margin.
+406|Its meaning in the picture: between the two groups there is a corridor where nobody lives. The larger g is, the wider the corridor.
+407|The length of the longest example we call R. The number of mistakes we call M. We look for a ceiling on the number M.
+408|Imagine a traveller. Home is the point zero, and the traveller stands at the head of the weight arrow. Every time the neuron is wrong, the traveller takes a step.
+409|We will ask two questions. How far has the traveller advanced in the direction of the compass? And how far from home?
+410|The first question. We write the learning rule and take the agreement of both sides with u.
+411|The new advance is the old one plus y times the agreement of u and x. And this term is not less than g. It is our own condition!
+412|So every mistake moves the traveller forward by g or more. After M mistakes the advance is M times g, or more.
+413|Think about what this means. The traveller does not see the compass and does not know that it exists. And yet the mistakes carry him towards it! Physicists call this drift.
+414|The second question: the distance from home. We take the square of the length of the new weights and open the brackets, as we did a little while ago.
+415|The old square of the length, plus the square of the length of the example. And in the middle an important term: twice y times s.
+416|Here is the heart of the proof. When do we correct? Only after a mistake. And then the mark of correctness is never positive.
+417|So the middle term does not add to the length. We drop it and write less than or equal.
+418|So every mistake adds at most R squared to the square of the distance. After M mistakes the distance is at most R times the square root of M.
+419|Physicists know this square root. An ant takes a hundred steps, each in a random direction. You find it about ten steps away. This is the random walk.
+420|Our traveller is like the ant, or worse. The step never continues the way already walked: it is either at a right angle to it, or it turns back towards home.
+421|One link is missing. The advance in one direction is never more than the whole distance. If you are five miles north of home, you are five miles away or more.
+422|The proof is Pythagoras. The advance is the shadow of the arrow on the compass. We draw a right triangle: the shadow is one side, the arrow is the hypotenuse. Its name is the Cauchy-Schwarz inequality.
+423|Now we put the links into a chain. M times g is at most the advance. The advance is at most the distance. And the distance is at most R times the root of M.
+424|We take the two ends, divide by the root of M, and square. Out comes the ceiling: M is at most the square of R over g!
+425|This is the perceptron convergence theorem.
+426|This short proof is from a paper by Albert Novikoff, 1962.
+427|And its physical meaning: walking straight beats wandering. The drift grows with M, the wandering with the root of M. You cannot advance more than you have moved away. So it has to stop.
+428|Read the ceiling: the size of the examples over the width of the corridor, then squared. A wide corridor is easy, a narrow one needs patience.
+429|The strangest thing is what is missing from it: the number of examples and the number of inputs. Show it a billion examples. As long as the corridor is the same, the ceiling is the same.
+430|Let us calculate it for our squares. We choose u: at every point of the right half one twentieth, in the left half minus that.
+431|Why twenty? Because there are four hundred points, and the root is twenty. So the length of the arrow is one.
+432|The smallest square lights sixteen points. We divide by twenty: g is eight tenths.
+433|The largest square lights forty-nine, and with them the lamp that never sleeps. So R squared is fifty.
+434|Fifty over g squared: the ceiling is seventy-eight. Show it squares to the end of time, and it will not go beyond.
+435|This is the stock that runs out. In two hundred thousand squares we never saw more than eleven.
+436|And we test the proof itself. This is the traveller of the sixty points: the advance lies above the straight line, the distance lies under the root. And it stopped after twenty-five steps.
+437|Then we made four hundred and eighty sets, some wide and some narrow. Not one of them rose above the ceiling.
+438|In fact half of them did not reach six percent of it. The ceiling guarantees the worst case and does not predict the usual one.
+439|A question: what does this theorem not say?
+440|It does not say when the last mistake comes. In one of our runs it came after more than two thousand eight hundred squares.
+441|It does not say which line will be chosen. There are countless lines in the corridor, and the neuron stops at the first one that works. This is a debt that we pay in Lecture 10.
+442|And it says nothing if its condition falls. So what if there is no such line at all?
+501|What do we want now? We want to give the neuron the hardest job and see where it breaks.
+502|And the hardest job is what we promised: a machine that writes. Writing is a game: here are six letters, what is the seventh?
+503|The teacher is Ibn al-Muqaffa, and his book is Kalila wa-Dimna. It has more than two hundred thousand letters, if we count the spaces.
+504|We put one neuron for every sign that we write, even the space: thirty-eight. Each works out its sum, and the largest sum wins.
+505|The inputs are lamps. In each of the six places one lamp is lit: the lamp of the letter that stands there.
+506|And the rule is the same. If the winner is wrong, we add the example to the weights of the right letter and subtract it from the weights of that winner.
+507|Then we tested it on a tenth of the book that we had hidden from it. It got thirty-six letters of every hundred right.
+508|Is that little? If it always answered space, which is the most common sign in the book, it would be right only nineteen times.
+509|And the beautiful thing is that we can read what it learned. These are the weights of the letter ta marbuta. The heaviest one in the pan of no: a space one or two places before it.
+510|It discovered that this letter never comes at the start of a word! And it has never in its life read a grammar book.
+511|Let us make it write. We give it «in the ea», and it completes it by itself: «in the earth».
+512|We give it «the li», and it says «the lion». And the lion is one of the heroes of this book.
+513|Then we let it go on as it likes. Qala al-mann, al-mann, al-mann, al-mann. And it never stops.
+514|It sometimes knows the next letter, but it does not know what it wants to say. Did its mistakes stop? No. It read the book five times, and its weights still swing. That is why we took their average.
+515|Here the condition falls. After the same six letters one letter comes one time, and another letter comes another time. And no line gives two answers to one question.
+516|This failure is easy to understand, because the question itself is ambiguous. But take a question without any ambiguity: the lamp on the stairs.
+517|It has two switches: the first at the bottom of the stairs, the second at the top. Whenever we flip one of them, the lamp changes.
+518|So it is lit if the switches are different and dark if they are alike. This one or that one, but not both. Its name is exclusive or.
+519|There are only four cases. We start the rule and wait.
+520|It repairs one case and spoils another. And in every round the weights come back to where they were. So it will go round for ever.
+521|Are there weights that it did not find? We prove that they do not exist. We write one condition for every case.
+522|Both switches down, and the lamp is dark: the bias is not positive. Both switches up, and it is dark: the sum of all three is not positive.
+523|And if only one is up, the lamp is lit: its weight with the bias is positive. This for the first, and this for the second.
+524|We add the first two conditions: both weights and twice the bias, not positive. And we add the other two: both weights and twice the bias, positive!
+525|One number, positive and not positive. This is a contradiction. So these weights do not exist.
+526|The cause is the assumption that I asked you to remember. In a sum, every clue always pushes in one direction. But here the meaning of a switch flips with the state of its brother.
+527|And we see it in the picture. The two lit points lie on one diagonal, the two dark ones on the other. So where do you put the line?
+528|In 1969 Minsky and Papert published a whole book about these limits.
+529|The promise in the newspapers had been a machine that walks and talks and knows that it exists. So the disappointment was as large as the promise.
+530|The funding for Rosenblatt's projects was cut. And the interest went to a rival road, on which a human being writes the rules by hand.
+531|The lesson for us: the theorem did not lie. It announced its condition in the first line. But headlines do not print conditions.
+532|And the solution is nearer than we think. One neuron asks: is there a switch that is up? And one neuron asks: are both up?
+533|And a third one listens to them. It says yes if the first said yes and the second said no.
+534|Two lines with a strip between them, and all four cases are right! This is the first neural network that we build.
+535|But we wrote its weights with our own hands. How does it learn them by itself? Our rule needs the right answer. And the two neurons in the middle, who gives them the answer?
+536|The solution became widely known in 1986. One of its authors is Geoffrey Hinton, holder of the Nobel Prize in Physics for 2024.
+537|This is our largest debt today. It is due in Lecture 12.
+601|This is the whole board. And on it are the answers to our three questions.
+602|First: what is it that learns? A neuron that weighs the evidence, adds it up, and then decides. Remember the balance.
+603|It means: all it knows is a line. And all its learning is moving this line.
+604|Second: is its success guaranteed? Yes, if there is a corridor that separates the two groups. And its mistakes have a ceiling. Remember the traveller.
+605|It means: every mistake brings it a whole step nearer to the compass, while its wandering grows only like the square root.
+606|Third: where does it fail? Where a line is not enough. Remember the lamp on the stairs.
+607|It means: whoever adds up the evidence does not see what lies between the pieces. To see it, it needs another layer.
+608|And the thread that joins them all: we did not write for the machine what left is. We wrote for it how to profit from its mistakes. And this is what it means for a machine to learn.
+609|Now the ledger of debts. The agreement of two arrows comes back under its full name in Lecture 3. The size of the sum, which we ignored, in Lecture 9.
+610|New examples in Lecture 10. And teaching the neurons in the middle in Lecture 12.
+611|Answer from memory. Why does the weight arrow stand at a right angle to the line?
+612|Because the sum does not change when we walk along the line. So the agreement of the arrow with every step on it is zero.
+613|And why does the traveller move away from home slowly, like the square root?
+614|Because he steps only when the neuron is wrong. And this step never continues his old way.
+615|And why is the neuron helpless before the lamp on the stairs?
+616|Because it adds. And a sum gives every switch a meaning that does not flip.
+617|There are three papers today. The first is the history of the story as it happened, and it contains the words of the newspaper.
+618|The second holds the theorem and its proof, in half a page. In it is the middle term that we dropped, and under it is written: not more than zero.
+619|And the third is from 2026, in the journal of the American Mathematical Society. Its title sums up our day: perceptrons, and learning from mistakes.
+620|With the lecture comes its file: all the proofs, the programs that you saw, and the problems with their solutions.
+621|And after Lecture 2 comes a video in which we solve the problems together, line by line.
+622|In our next meeting we return to the arrow that appeared suddenly today. For everything that the machine sees, a picture or a word, first becomes an arrow.
+623|An arrow with thousands of directions. We will learn how to add it and how to measure it. See you then.
