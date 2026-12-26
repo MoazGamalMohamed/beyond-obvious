@@ -1,13 +1,8 @@
 // s0.js: lines 001-010: Edwin Hall reads Maxwell, the gold leaf, his table, the line that became stairs, the road
 import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rng, rrect, clip } from 'board';
 import { wr, pop, fade, tick, cross, road, electron, card, glow, plotBox, linT, w, src, sky, grad, field, out, ladder, stair, curveP, EL, FLD, INK } from './kit.js';
+import { hall, meter } from 'people'; export { hall };
 // ---- 001-002: the student and the book ----
-export const hall = (x, y, s, o = {}) => group(x, y, s, () => {                       // a student of 1879, from the waist up; o.look, o.brow = one eyebrow goes up
-  const g = B.g, el = (a, b, c, d, col, r = 0) => { g.fillStyle = col; g.beginPath(); g.ellipse(a, b, c, d, r, 0, TAU); g.fill(); }, [lx, ly] = o.look || [0, 0], br = o.brow ?? 0;
-  g.fillStyle = '#26343f'; g.beginPath(); g.moveTo(-190, 270); g.quadraticCurveTo(-186, 112, -70, 84); g.lineTo(70, 84); g.quadraticCurveTo(186, 112, 190, 270); g.closePath(); g.fill(); poly([[-46, 84], [46, 84], [0, 196]], '#f2ecdc'); poly([[-72, 84], [-44, 76], [0, 200], [-28, 236]], '#34485a'); poly([[72, 84], [44, 76], [0, 200], [28, 236]], '#34485a'); rrect(-26, 48, 52, 50, 12, '#d9a377'); poly([[0, 106], [-36, 90], [-36, 124]], '#8c3b2a'); poly([[0, 106], [36, 90], [36, 124]], '#8c3b2a'); dot(0, 106, 8, '#6d2b1f');
-  el(-76, 6, 13, 20, '#dfa97e'); el(76, 6, 13, 20, '#dfa97e'); el(0, 0, 74, 88, '#e8b98f'); g.fillStyle = '#4a2f1d'; g.beginPath(); g.moveTo(-80, -4); g.quadraticCurveTo(-94, -94, -8, -106); g.quadraticCurveTo(94, -104, 80, -2); g.quadraticCurveTo(74, -46, 44, -58); g.quadraticCurveTo(-16, -34, -58, -54); g.quadraticCurveTo(-74, -36, -80, -4); g.fill();
-  for (const k of [-1, 1]) { el(k * 28, 0, 14, 11, '#fff'); dot(k * 28 + lx * 6, ly * 5, 6, '#2a1a10'); line([[k * 28 - 16, -22 - (k > 0 ? 16 * br : 0)], [k * 28 + 16, -24 - (k > 0 ? 9 * br : 0)]], { c: '#4a2f1d', w: 6 }); }
-  line([[0, 8], [7, 25], [-2, 27]], { c: '#c98f63', w: 4 }); g.fillStyle = '#4a2f1d'; g.beginPath(); g.moveTo(0, 37); g.quadraticCurveTo(-22, 27, -40, 45); g.quadraticCurveTo(-18, 51, 0, 43); g.quadraticCurveTo(18, 51, 40, 45); g.quadraticCurveTo(22, 27, 0, 37); g.fill(); line([[-13, 59 + 2 * br], [13, 59 - 3 * br]], { c: '#a05a45', w: 4 }); });
 const library = () => {
   const two = on('002', -.02), g = B.g, r = rng(11); sky([[0, '#3a2616'], [1, '#1b110a']]);
   for (let k = 0; k < 3; k++) { const y = 40 + k * 250; let x = 12; while (x < 1900) { const wd = 22 + r() * 30, h = 120 + r() * 66, c = ['#6d3328', '#33564f', '#7a6330', '#443c5e', '#574027', '#38495c'][Math.floor(r() * 6)]; rrect(x, y + 196 - h, wd, h, 3, c); rrect(x + 4, y + 214 - h, wd - 8, 5, 0, 'rgba(240,210,140,.35)'); x += wd + 4 + (r() < .08 ? 40 : 0); } rrect(0, y + 196, 1920, 18, 0, '#6b4529'); }
@@ -19,7 +14,6 @@ const library = () => {
   card('maxwell', 600, 330, 1010, fade('002', 'w3'), { rot: -.012, sweep: q('002', 'w7', 2, u => u) }); const m = fade('002', 'w12', .3); if (m > 0) { rrect(180, 610, 880, 170, 24, 'rgba(18,10,5,.82)', { a: m }); put(A`لم يصدّقها!`, 620, 735, 138, { al: 'c', c: K.y, p: q('002', 'w12', .5) }); }
 };
 // ---- 003-004: the gold leaf in front of the magnet ----
-const meter = (x, y, r, u, a = 1) => alpha(a, () => { dot(x + 6, y + 10, r + 16, 'rgba(0,0,0,.4)'); dot(x, y, r + 14, '#6b5232'); dot(x, y, r, '#f4ecd6'); for (let i = -5; i <= 5; i++) { const f = PI / 2 - i * .19; line([[x + (r - 12) * Math.cos(f), y + r * .28 - (r - 12) * Math.sin(f) * 1.05], [x + (r - (i ? 34 : 48)) * Math.cos(f), y + r * .28 - (r - (i ? 34 : 48)) * Math.sin(f) * 1.05]], { c: '#3b2d1a', w: i ? 5 : 8 }); } const f = PI / 2 - u; line([[x, y + r * .42], [x + (r - 30) * Math.cos(f), y + r * .42 - (r + 34) * Math.sin(f)]], { c: '#c0392b', w: 9 }); dot(x, y + r * .42, 14, '#3b2d1a'); });
 const leaf = () => {
   const t = B.T, two = on('004', -.02), X = 660, Y = 560; sky([[0, '#20333c'], [1, '#111d23']]); const mg = fade('003', 'w13', .6), cu = q('003', 'w10', .9), pr = ss(0, 1, t - w('004', 9)), kick = on('004', 'w6') ? 1 - Math.exp(-(t - w('004', 6)) * 2.4) * Math.cos((t - w('004', 6)) * 7) : 0;
   alpha(mg, () => { dot(X, Y, 418, '#3a2a52'); dot(X, Y, 402, '#5a4580'); dot(X, Y, 372, '#4c3a6e'); }); const g1 = fade('003', 'w4'); rrect(X - 500, Y - 250, 1000, 500, 12, 'rgba(180,225,240,.20)', { s: '#cfeaf6', w: 5, a: g1 }); line([[X - 470, Y + 200], [X - 330, Y - 220]], { c: '#fff', w: 12, a: .16 * g1 });

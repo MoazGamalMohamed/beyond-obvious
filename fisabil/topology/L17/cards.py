@@ -3,7 +3,7 @@ Public domain: Hall, Phil. Mag. 10, 301 (1880) and 12, 157 (1881). Free papers (
 The others: title and reference, set in type."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'engine')); from cards import *
 
-cut('table', 'z2459554.pdf', 24, (.325, .2785, .765, .3685), [(.03, .035, .90, .225), (.03, .415, .90, .605)], 500)                      # the table of 1880, page 323: iron and gold
+cut('table', 'z2459554.pdf', 24, (.325, .2785, .765, .3685), [(.03, .415, .90, .605), (.03, .035, .90, .225)], 500)                      # the table of 1880, page 323: gold and iron
 passage('nickel', 'z2410824.pdf', (14, 'We can therefore', 'according to the German'), ['and intimate relation in nickel'], dpi=400, xr=(.1, 1))      # 1881, page 168
 quote('kl', 12, 'Physical Review 95, 1154', '1954', '', 'Robert Karplus, J. M. Luttinger', 'Hall Effect in Ferromagnetics', ['Ferromagnetics'])
 quote('hal', 12, 'Physical Review Letters 93, 206602', '2004', '', 'F. D. M. Haldane', 'Berry Curvature on the Fermi Surface: Anomalous Hall Effect as a Topological Fermi-Liquid Property', ['on the Fermi Surface'])

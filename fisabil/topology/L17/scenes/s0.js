@@ -1,0 +1,76 @@
+// s0.js: lines 001-009: Hall puts iron in the place of the gold leaf, his table, nickel follows its magnetization, the hidden hand, a film without net magnetization, the spinning top, two questions, the five steps
+import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rng, rrect, clip } from 'board';
+import { SIM, page, wr, pop, fade, road, goat, cross, linT, w, since, src, grad, view, electron, card, plotBox, outof, horseshoe, hall, meter, top3, hand, cells, sheet17, watch, rain, umbrella, cake1, flower, uni, PUSH, POS, NEG, GOLDL, IRON, UP3, DN3, BB } from './kit.js';
+const EL = '#5cc8ea';
+// a strip of metal seen from above, in front of the pole of a magnet; c = 0 gold, 1 iron; f = how strongly the electrons are driven sideways (down the board for f > 0)
+export const strip = (X, Y, W, H, iron, f, o = {}) => { const a = o.a ?? 1, t = B.T; if (a <= 0) return; alpha(a, () => {
+  const G = grad(X - W / 2, 0, X + W / 2, 0, iron ? [[0, '#5f6c77'], [.3, '#aeb9c3'], [.55, '#77858f'], [.8, '#b9c4cd'], [1, '#5c6a75']] : [[0, '#c9952c'], [.3, '#ffe08a'], [.55, '#d9a63c'], [.8, '#ffe9a8'], [1, '#c08a24']]); B.g.fillStyle = G; B.g.fillRect(X - W / 2, Y - H / 2, W, H);
+  if (o.arrows) for (let i = 0; i < 9; i++) for (let j = 0; j < 3; j++) { const x = X - W / 2 + W * (i + .5) / 9, y = Y + (j - 1) * H * .31; ring(x, y, 11, { c: '#fff', w: 3.5, a: .8 * o.arrows }); dot(x, y, 4, '#fff', { a: .9 * o.arrows }); }
+  for (const k of [-1, 1]) rrect(X + k * W / 2 - 22, Y - H / 2 - 16, 44, H + 32, 6, '#a87b14');
+  clip(X - W / 2, Y - H / 2 - 4, W, H + 8, () => { const n = o.n ?? 8; for (let k = 0; k < n; k++) { const u = (t * .2 + k / n) % 1, y0 = (((k * 5) % n) / n - .5) * H * .62, d = lerp(y0, Math.sign(f || 1) * H * .36 + y0 * .2, cl(Math.abs(f))) - y0, x = X - W / 2 + W * u, y = y0 + d * u ** 1.4; electron(x, Y + y, o.r ?? 17, { look: [1, Math.sign(f) * cl(Math.abs(f)) * .8], a: Math.min(1, 9 * u, 9 * (1 - u)) }); } }); }); };
+// ---- 001-002: gold, then iron ----
+const iron = () => {
+  const t = B.T, two = on('002', -.02), X = 590, Y = 600, u = ss(w('001', 20) - .1, w('001', 23) + .6, t), kick = two ? ss(w('002', 1), w('002', 3) + .3, t) : 0; page(0, null);
+  dot(X, Y, 392, '#33254a'); dot(X, Y, 374, '#54407a'); dot(X, Y, 346, '#463765'); for (let i = 0; i < 5; i++) for (const j of [-1, 1]) outof(X - 230 + i * 115, Y + j * 185, 15);
+  line([[X, Y - 86], [X, 222], [1140, 222], [1140, 840], [1240, 840]], { c: '#8fb7c6', w: 7 }); line([[X, Y + 86], [X, 1010], [1360, 1010], [1360, 990]], { c: '#8fb7c6', w: 7 }); line([[70, Y], [X - 400, Y]], { c: '#d98a4a', w: 12 }); line([[X + 400, Y], [1085, Y]], { c: '#d98a4a', w: 12 });
+  if (u < 1) strip(X, Y - 330 * io(u), 760, 172, false, -.35, { a: 1 - u }); if (u > 0) strip(X, Y + 380 * (1 - io(u)), 760, 172, true, two ? kick : 0, { a: cl(u * 1.6) }); dot(X, Y - 86, 12, '#cfeaf6'); dot(X, Y + 86, 12, '#cfeaf6');
+  const ang = two ? -.86 * kick * (1 + .12 * Math.sin(8 * kick) * (1 - kick)) : .10 * (1 - u); meter(1360, 878, 128, ang); hall(1690, 862, .74, { look: two ? [-.9, .2] : [-.9, -.1], brow: q('002', 'w7', .4) });
+  if (!two) { wr(A`بلتيمور {m|1880}`, 1850, 240, 100, '001', 'w1', { c: K.y }); wr(A`قبلها بعام: ورقة ذهب`, 1850, 370, 76, '001', 'w6', { c: GOLDL }); wr(A`والآن: حديد!`, 1850, 500, 92, '001', 'w19', { c: '#d5dee5' }); return; }
+  wr(A`أكبر بعشر مرّات`, 1850, 230, 88, '002', 'w1'); wr(A`وإلى الجانب الآخر!`, 1850, 345, 80, '002', 'w6', { c: K.y }); const c = fade('002', 'w9', .6); if (c > 0) { card('table', 1500, 498, 690, c, { rot: 0, sweep: Math.max(.5 * q('002', 'w11', .7), .5 + .5 * q('002', 'w14', .7) - (on('002', 'w14') ? 0 : 1)) }); src(M`\mathrm{Hall,\ Phil.\ Mag.\ (1880)}`, 1500, 676, fade('002', 'w10', .6), 38); const r = q('002', 'w18', .5); if (r > 0) ring(1624, 408, 32, { c: K.r, w: 6, p: r }); }
+};
+// ---- 003: nickel: the effect follows the magnetization ----
+const nickel = () => {
+  const t = B.T, X0 = 120, Y0 = 470, R = rng(28), u = ss(w('003', 10), w('003', 17) + .4, t), far = ss(w('003', 18), at('003', 'e'), t), B0 = lerp(0, .5, u) + .5 * far, sh = Math.tanh(3.4 * B0); page(0, null); card('nickel', 760, 270, 1180, fade('003', 'w6', .6), { rot: 0, sweep: q('003', 'w8', 1.8) }); src(M`\mathrm{Hall,\ Phil.\ Mag.\ (1881)}`, 760, 440, fade('003', 'w7', .6), 38);
+  wr(A`النيكل`, 1850, 230, 108, '003', 'w4', { c: K.y }); wr(M`1881`, 1845, 350, 96, '003', 'w1', { al: 'r', c: K.s }); rrect(X0, Y0 + 20, 740, 480, 18, grad(X0, 0, X0 + 740, 0, [[0, '#6f7a70'], [.35, '#aab5a6'], [.7, '#808b80'], [1, '#6a756b']]));
+  for (let j = 0; j < 5; j++) for (let i = 0; i < 8; i++) { const f0 = (R() - .5) * 2 * PI, f = f0 * (1 - sh), x = X0 + 50 + i * 91, y = Y0 + 72 + j * 94, L = 34, c = Math.cos(f), s = Math.sin(f); dot(x, y, 10, '#33403a'); arrow(x - L * s, y + L * c, x + L * s, y - L * c, { c: '#fff', w: 7, h: 22 }); }
+  const a = fade('003', 'w8', .6); if (a > 0) alpha(a, () => { const P = plotBox(990, 500, 800, 430, [0, 1.02], [0, 1.45]); P.frame({}); put(A`المجال من الخارج`, 1390, 1010, 58, { al: 'c', c: K.p }); const f = v => Math.tanh(3.4 * v), n = 80, L = Array.from({ length: n + 1 }, (_, i) => { const v = i / n * B0; return [P.x(v), P.y(f(v))]; }); line(L, { c: K.c, w: 9 }); for (let i = 1; i <= 12; i++) { const v = i / 12; if (v <= B0 + .01) dot(P.x(v), P.y(f(v)), 13, K.y); } const z = q('003', 'w18', .9); if (z > 0) { line([[P.x(0), P.y(0)], [P.x(1), P.y(1.36)]], { c: K.p, w: 6, dash: [18, 14], p: z, a: .9 }); cross(P.x(.70), P.y(1.08), 74, q('003', 'w22', .5)); } });
+  wr(A`المغنطة`, 1770, 765, 60, '003', 'w10', { c: K.c }); wr(A`إشارة هول`, 1770, 850, 60, '003', 'w8', { c: K.y }); wr(A`لو تبع المجال`, 1500, 566, 50, '003', 'w18', { c: K.p }); wr(A`رسم توضيحيّ`, 1770, 915, 38, '003', 'w9', { c: K.s });
+};
+// ---- 004, 9004: the magnet goes away, the effect stays ----
+const hidden = () => {
+  const t = B.T, X = 620, Y = 600, go = ss(w('004', 2) - .1, w('004', 4) + .6, t), h = pop('004', 'w12', .6), push = .5 + .5 * Math.sin(t * 2.1), nm = on('004', 'w19'); page(0, null); alpha(1 - go, () => { const x = X - 620 * go * go; dot(x, Y, 372, '#33254a'); dot(x, Y, 356, '#54407a'); dot(x, Y, 330, '#463765'); for (let i = 0; i < 5; i++) for (const j of [-1, 1]) outof(x - 230 + i * 115, Y + j * 185, 15); });
+  strip(X, Y, 900, 230, true, .95, { arrows: 1, r: 22, n: 9 }); const y0 = Y - 300 + 46 * push; if (h > 0) { hand(X - 170, y0, 1.35 * Math.min(1.06, h), PI / 2, .95); hand(X + 200, y0, 1.35 * Math.min(1.06, h), PI / 2, .95); }
+  for (let k = 0; k < 3; k++) { const p = fade('004', 'w9', .6); arrow(X - 260 + k * 260, Y + 145, X - 260 + k * 260, Y + 145 + 118 * p, { c: K.y, w: 12, h: 38, a: p }); }
+  wr(A`أبعدنا المغناطيس`, 1850, 230, 76, '004', 'w2', { c: K.p }); wr(A`والأسهم ما زالت مصطفّة`, 1850, 340, 68, '004', 'w5', {}); wr(A`بقي الأثر!`, 1850, 480, 100, '004', 'w9', { c: K.y }); wr(A`اليد الخفيّة`, 1850, 620, 88, '004', 'w13', {}); if (nm) { wr(A`تأثير هول الشاذّ`, 1850, 850, 104, '004', 'w21', { c: K.y }); wr(M`\mathrm{The\ anomalous\ Hall\ effect}`, 1845, 985, 80, '9004', 0, { al: 'r', c: K.c }); }
+};
+// ---- 005-006: seventy years without an answer, then something stranger ----
+const strange = () => {
+  const t = B.T, two = on('006', -.02); page(0, null);
+  if (!two) { const p = q('005', 'w1', 2.2), x0 = 150, x1 = 1770, X = f => lerp(x0, x1, f); line([[x0, 720], [x1, 720]], { c: K.s, w: 7, p }); for (let i = 0; i <= 14; i++) if (i / 14 <= p) line([[X(i / 14), 706], [X(i / 14), 734]], { c: K.s, w: 5 }); put(M`1881`, X(0), 820, 76, { al: 'l', c: K.s }); if (p > .97) put(M`1954`, X(1), 820, 76, { al: 'r', c: K.y }); const f = p; hand(X(f) * .9 + 90, 560, 1.5, -PI / 2, 1); for (let i = 0; i < 6; i++) if (i / 6 < p) put(A`؟`, X(.08 + i * .155), 640 - 26 * Math.sin(t * 1.6 + i), 84 + 10 * (i % 3), { al: 'c', c: K.d }); wr(A`أكثر من سبعين سنة`, 960, 270, 108, '005', 'w2', { al: 'c' }); wr(A`يد من هذه؟`, 960, 400, 96, '005', 'w9', { al: 'c', c: K.y }); wr(A`ثمّ ظهر ما هو أغرب`, 960, 980, 92, '005', 'w12', { al: 'c', c: K.c }); return; }
+  const V = view(600, 660, 104, -.46 + .10 * Math.sin(t * .23), .44, .01), hl = on('006', 'w14') && !on('006', 'w21') ? (on('006', 'w18') ? 2 : 1) : 0;
+  const more = []; for (let z = 0; z < 4; z++) for (let i = 0; i < 7; i++) for (let j = 0; j < 4; j++) more.push([(i - 3) * 1.12, (j - 1.5) * 1.2, z * .66 - 1, z % 2]);
+  const flow = fade('006', 'w31', .6), P3 = more.map(([x, y, z, k]) => { const p = V.p([x, y, z]); return [p[2], () => { const s = k ? -1 : 1, off = hl && hl !== k + 1 ? .22 : 1; alpha(off, () => { dot(p[0], p[1], 13, k ? '#a4587c' : '#7f8fa0'); arr3(V, [x, y, z], [s, 0, 0], .92, { c: k ? DN3 : UP3, w: .95 }); }); }]; });
+  if (flow > 0) for (let k = 0; k < 5; k++) { const u = (t * .17 + k / 5) % 1, x = lerp(-5.1, 5.1, u), y = 1.2 - 3.2 * u ** 1.5, z = (k % 3 - 1) * .66, p = V.p([x, y, z]); P3.push([p[2] + .3, () => electron(p[0], p[1], 24, { a: flow * Math.min(1, 9 * u, 9 * (1 - u)), look: [1, .7] })]); } box3(V, 3.9, 2.35, 1.32, .2); P3.sort((a, b) => a[0] - b[0]).forEach(p => p[1]());
+  wr(M`2023`, 1845, 230, 104, '006', 'w1', { al: 'r', c: K.s }); wr(A`تيلوريد المنغنيز`, 1850, 350, 84, '006', 'w7', { c: K.y }); wr(M`\mathrm{MnTe}`, 1240, 350, 84, '006', 'w8', { al: 'r', c: K.c }); wr(A`أرقّ من الشعرة {m|10^3} مرّة`, 1850, 470, 66, '006', 'w9', { c: K.s }); wr(A`المحصّلة`, 1850, 620, 84, '006', 'w21', {}); wr(M`\Y{\simeq 0}`, 1500, 626, 104, '006', 'w24', { al: 'r' }); wr(A`ولا مجال من الخارج`, 1850, 760, 76, '006', 'w25', { c: K.p }); wr(A`والتيّار ينساق`, 1850, 900, 84, '006', 'w29', { c: K.y }); wr(A`إلى الجانب!`, 1850, 1015, 92, '006', 'w33', { c: K.y });
+};
+import { arrow3 as arr3 } from './kit.js';
+// edges of a flat box round the origin, half sides a, b, c
+export const box3 = (V, a, b, c, al = .4) => { const S = [-1, 1], e = (p, q) => line([V.p(p), V.p(q)], { c: '#8fb7c6', w: 3.5, a: al * 2 }); for (const u of S) for (const v of S) { e([-a, u * b, v * c], [a, u * b, v * c]); e([u * a, -b, v * c], [u * a, b, v * c]); e([u * a, v * b, -c], [u * a, v * b, c]); } };
+// ---- 007: the spinning top: pushed forward, it leans to the side, as long as it is pushed ----
+export const topLean = t => { const a = [w('007', 3), w('007', 9) + .5], b = [w('007', 15), w('007', 18) + .4]; return .20 * lin(...a, t) + .15 * lin(...b, t); };
+// the top and the goat with its stick: th = lean to the right of the push (towards us), pushing = the goat is at work, back = it has stepped back
+export const topGoat = (X, Y, s, th, pushing, back = 0) => {
+  const t = B.T, V = view(X, Y, s, 0, .30), n = [0, -Math.sin(th), Math.cos(th)], H = 1.84, tip0 = V.p([0, 0, H]); if (th > .02) line(Array.from({ length: 30 }, (_, i) => { const a = th * i / 29; return V.p([0, -H * Math.sin(a), H * Math.cos(a)]); }), { c: K.y, w: 7, dash: [14, 10] });
+  const tip = top3(V, n, -t * 11, { H }), gx = X - 1.55 * s - 46 * back + (pushing ? 5 * Math.sin(t * 11) : 0), gy = tip0[1] + .06 * s, k = s / 146, m = [gx + 62 * k, gy - 26 * k]; rrect(gx - 64 * k, gy + 40 * k, 150 * k, 11 * k, 4, '#7d6243'); for (const d of [-54, 62]) rrect(gx + d * k, gy + 50 * k, 10 * k, Y + 30 - gy - 50 * k, 4, '#66502f'); goat(gx, gy, k, 1, pushing ? t * 9 : 0, { still: !pushing }); line([m, back > .02 ? [tip0[0] - 60 * k * back - 10, tip0[1] - 10] : [tip[0] - 8, tip[1]]], { c: '#c79a62', w: 10 * k }); return { V, tip };
+};
+const top = () => {
+  const t = B.T, th = topLean(t), p1 = t > w('007', 3) && t < w('007', 9) + .5, p2 = t > w('007', 15) && t < w('007', 18) + .4, pushing = p1 || p2, back = on('007', 'w10') && !p2 ? ss(0, .5, t - w('007', 10)) * (1 - ss(w('007', 15) - .5, w('007', 15), t)) + ss(w('007', 18) + .5, w('007', 18) + 1, t) : 0; page(0, null); B.g.fillStyle = grad(0, 760, 0, 1040, [[0, 'rgba(70,96,108,0)'], [1, 'rgba(70,96,108,.5)']]); B.g.fillRect(80, 760, 1080, 280);
+  const { tip } = topGoat(750, 930, 330, th, pushing, back); if (pushing) { arrow(tip[0] + 44, tip[1], tip[0] + 230, tip[1], { c: PUSH, w: 15, h: 46 }); arrow(tip[0], tip[1] + 36, tip[0], tip[1] + 160, { c: K.y, w: 15, h: 46 }); }
+  wr(A`الخذروف`, 1850, 240, 104, '007', 'w2', { c: K.y }); wr(A`الدفعة إلى الأمام`, 1850, 420, 84, '007', 'w3', { c: PUSH }); wr(A`والميل إلى الجانب!`, 1850, 540, 84, '007', 'w7', { c: K.y }); wr(A`وقفت، فوقف`, 1850, 720, 92, '007', 'w10', {}); wr(A`يميل ما دامت تدفعه`, 1850, 890, 78, '007', 'w15', { c: K.c });
+};
+// ---- 008: two questions ----
+const two = () => {
+  const t = B.T, a = fade('008', 'w4', .6), b = fade('008', 'w11', .6), h = on('008', 'w11'); page(0, null); wr(A`سؤالا اليوم`, 1850, 210, 96, '008', 'w1', { c: K.y });
+  alpha(a * (h ? .55 : 1), () => { strip(1390, 520, 760, 210, true, .95, { arrows: 1, r: 21, n: 7 }); hand(1390, 318 + 22 * Math.sin(t * 2.1), 1.05, PI / 2, .95); put(A`؟`, 1390, 344 + 22 * Math.sin(t * 2.1), 60, { al: 'c', c: K.y }); }); wr(A`من يسوق الإلكترونات`, 1770, 800, 76, '008', 'w4', { a: h ? .6 : 1 }); wr(A`في الحديد؟`, 1770, 930, 92, '008', 'w9', { a: h ? .6 : 1, c: K.y });
+  alpha(b, () => { const V = view(470, 520, 128, .5 + .1 * Math.sin(t * .3), .5, .01); cells(V, 1, 1, 1.5, { kind: 'alter', w: 1 }); }); wr(A`وكيف يسوقها مغناطيس`, 850, 800, 76, '008', 'w11', {}); wr(A`محصّلته صفر؟`, 850, 930, 92, '008', 'w14', { c: K.y }); line([[960, 300], [960, 980]], { c: K.d, w: 3, a: a });
+};
+// ---- 009: the road ----
+const path = () => {
+  const t = B.T; page(0, null); road('009', A`الطريق`, ['w4', 'w11', 'w17', 'w22', 'w27'], [
+    () => { arrow(-6, 74, -6, -52, { c: '#c9702c', w: 11, h: 30 }); arrow(-6, 10, -84, 10, { c: '#b2402f', w: 11, h: 30 }); line(Array.from({ length: 20 }, (_, i) => [34 - 60 * (i / 19) ** 2, 78 - 150 * i / 19]), { c: '#3a6f86', w: 6, dash: [10, 8] }); dot(34 - 60 * ((t * .4) % 1) ** 2, 78 - 150 * ((t * .4) % 1), 13, '#2f7fa8'); },
+    () => { rrect(-84, -78, 168, 156, 0, '#22343c', { s: '#8a7a55', w: 5 }); const P = Array.from({ length: 50 }, (_, i) => { const f = i / 50 * TAU, r = 52 * (1 + .12 * Math.cos(4 * f)); return [r * Math.cos(f), r * Math.sin(f)]; }); poly(P, '#3f8fb0'); line(P, { c: '#fff', w: 6, close: 1 }); dot(52 * Math.cos(t), -52 * Math.sin(t), 11, '#ffd447'); },
+    () => { clip(-90, -84, 180, 168, () => rain(-90, -84, 180, 168, .0, { n: .35 })); umbrella(-4, 74, .78, .28); },
+    () => { for (const [x, y, s] of [[-46, 34, 1], [46, 34, -1], [-46, -44, -1], [46, -44, 1]]) { dot(x, y, 15, '#63548c'); arrow(x, y + 30 * s, x, y - 32 * s, { c: s > 0 ? '#22303a' : '#b03a68', w: 9, h: 25 }); } },
+    () => { rrect(-64, -10, 128, 74, 8, '#8a9aa2'); rrect(-46, -44, 92, 34, 6, '#6f828b'); rrect(-10, -82, 20, 40, 4, '#55656e'); line(Array.from({ length: 30 }, (_, i) => [-50 + i * 100 / 29, 27 - 20 * Math.tanh((i - 15 + 5 * Math.sin(t)) / 2.5)]), { c: '#ffd447', w: 6 }); }], [A`السرعة إلى الجانب`, A`بحر الإلكترونات`, A`عمل المغناطيس`, A`محصّلة صفر`, A`المختبر`]);
+};
+export const s0 = [{ n: 'iron', from: '001', f: iron }, { n: 'nickel', from: '003', f: nickel }, { n: 'hidden', from: '004', f: hidden }, { n: 'strange', from: '005', f: strange }, { n: 'top', from: '007', f: top }, { n: 'two', from: '008', f: two }, { n: 'path', from: '009', f: path }];

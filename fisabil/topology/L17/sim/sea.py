@@ -6,6 +6,7 @@
             shore   the phase of the state that is carried once round the border of the sea (products of overlaps, Lecture 6), over 2 pi. No state inside the sea is used. (Up to 0.23 electrons per house: one round pool in the lowest band.)
             Theory near the bottom of the band: (1/2) (J / sqrt(J^2 + s^2 k_F^2) - 1), k_F the radius of the sea.
 2. two      the Hall conductivity at a fixed number of electrons against the strength s of the bridge that turns the spin, and against the strength J of the magnet. Theory: zero when either is zero.
+   both     the same for all pairs (J, s) between 0 and 2.
 3. turn     the magnet's arrow is turned from up to down.
 4. hole     a band whose curvature adds up to the integer 1, from which a few electrons are taken. The sum over the sea and the phase round the border of the hole: the border does not know the integer.
 Units of sheet.py; t = J = s = 1. Conductivities in e^2 / h."""
@@ -54,6 +55,9 @@ if __name__ == '__main__':
     for v in np.linspace(0, 2, 21):
         e1, _, c1, _ = bands(lambda a, b: one(a, b, s=v), X[::2, ::2], Y[::2, ::2]); e2, _, c2, _ = bands(lambda a, b: one(a, b, J=v), X[::2, ::2], Y[::2, ::2]); two.append([float(v), hall(e1, c1, level(e1, .2)), hall(e2, c2, level(e2, .2))])
     R['two'] = two; print('strength, only s changes, only J changes:', np.round(two[::5], 4).tolist())
+    v = np.linspace(0, 2, 11); x, y = X[::3, ::3], Y[::3, ::3]; R['both'] = dict(v=v.tolist(), s=[])                                                                       # rows J, columns s
+    for J in v: R['both']['s'].append([hall(e, c, level(e, .2)) for e, _, c, _ in (bands(lambda a, b: one(a, b, J=J, s=s), x, y) for s in v)])
+    b = np.array(R['both']['s']); print('both strengths: largest amount %.3f at J = %.1f, s = %.1f; without the magnet %.1e, without the turning bridge %.1e' % (abs(b).max(), *v[list(np.unravel_index(abs(b).argmax(), b.shape))], abs(b[0]).max(), abs(b[:, 0]).max()))
     R['turn'] = []
     for th in range(0, 181, 10): e1, _, c1, _ = bands(lambda a, b: one(a, b, arrow(th, 20)), X[::2, ::2], Y[::2, ::2]); R['turn'].append([th, hall(e1, c1, level(e1, .2))])
     print('angle of the arrow:', np.round(R['turn'][::3], 4).tolist()); R['hole'] = [hole(x) for x in (.02, .05, .1)]; print('electrons taken out, full band, sum over the sea, border of the hole alone:', np.round(R['hole'], 4).tolist()); json.dump(R, open(sys.argv[1], 'w')); print('%.0f s' % (time.time() - t0))
