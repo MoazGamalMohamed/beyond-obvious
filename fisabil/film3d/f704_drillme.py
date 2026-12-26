@@ -443,15 +443,22 @@ def s_read(S, T):
     autumn(10.)
     z = O.ziad((0, .28, 0), 0)
     tl, ru, yl = K.pbr("tlp", (.02, .42, .42), .3, coat=.7), K.pbr("rst", (.50, .16, .03), .95, bump=.8, bscale=20), K.pbr("cre", (.96, .88, .76), .9)
-    E = K.empty("st", (0, -.42, 1.02))
+    wd = K.pbr("lab", (.34, .17, .07), .55, coat=.25, bump=.4, bscale=10, col2=(.26, .12, .05), cscale=2.4)
+    K.prim("cube", "tb", wd, None, loc=(0, -.42, .98), scale=(1.45, .40, .035), bevel=.02, size=2)      # a laboratory bench in front of him
+    for k in range(9):
+        K.prim("cube", "tb", wd, None, loc=(-1.24 + .31 * k, -.42, .47), scale=(.148, .34, .47), bevel=.012, size=2)
+    tr = K.pbr("trw", (.62, .40, .18), .6, coat=.2, bump=.3, bscale=14)
+    for x, y, a, b in ((-.47, -.60, .66, .015), (-.47, -.24, .66, .015), (.63, -.70, .44, .015), (.63, -.14, .44, .015), (-1.12, -.42, .015, .19), (1.06, -.42, .015, .29), (.20, -.65, .015, .06), (.20, -.19, .015, .06)):
+        K.prim("cube", "tr", tr, None, loc=(x, y, 1.05), scale=(a, b, .045), bevel=.006, size=2)       # a tray: the stick on the left, a box of popcorn on the right
+    E = K.empty("st", (0, -.42, 1.095))
+    PC = K.empty("pc", (0, -.42, 1.05))
     q, X = random.Random(3), -1.05
     for i, (m, w) in enumerate(((tl, .28), (yl, .03), (tl, .30), (yl, .03), (ru, .26), (yl, .03), (ru, .32), (yl, .03))):
         K.prim("cylinder", "s", m, E, loc=(X + w / 2, 0, 0), rot=(0, PI / 2, 0), radius=.075, depth=w, vertices=44, bevel=.004)
         X += w
-    K.prim("cylinder", "s", yl, E, loc=(X + .38, 0, 0), rot=(0, PI / 2, 0), radius=.055, depth=.76, vertices=44)
-    for i in range(34):
-        a = q.uniform(0, 6.3)
-        corn(E, (X + .04 + .70 * q.random(), .075 * math.cos(a), .075 * math.sin(a)), 1.1, i)
+    for i in range(64):
+        r, a = q.random() ** .5, q.uniform(0, 6.3)
+        corn(PC, (.63 + .37 * r * math.cos(a), .22 * r * math.sin(a), .03 + .13 * (1 - r) * q.random()), 1.15, i)
     G = O.glass(None, .16)
     n = len(T.lines[9]["words"])
     W = [T.w(9, min(i, n - 1)) - T.w(9) + .3 for i in range(3)]
@@ -462,10 +469,11 @@ def s_read(S, T):
         LV.move(t)
         x = lerp(lerp(-.72, -.10, ease(seg(lt, W[1] - .3, W[1]))), .62, ease(seg(lt, W[2] - .3, W[2])))
         E.rotation_euler.x = .25 * lt
-        G.location, G.rotation_euler = (x, -.72, 1.05), (0, .25, 0)
+        z.location.x = x - .28                                      # he walks along the bench with his glass
+        G.location, G.rotation_euler = (x, -.50, 1.25), (2.21, 0, 0)
         g = ease(seg(lt, W[2] - .1, W[2] + .15))
-        hands(z, HANG, ((lerp(.40, .42, g), -.52, lerp(.98, 1.05, g), .1, .4), (max(-.62, min(.0, x)) - .05, -.60, .88, .1, .3)), ease(seg(lt, 0, .15)))
-        K.face(z, brows=lerp(.1, 1, g), lids=lerp(.18, 0, g), jaw=max(T.amp(t, "Z"), .25 * g), yaw=.55 * x, pitch=lerp(.16, -.02, g), blink=lt - .9)
+        hands(z, HANG, ((.28, -.36, 1.28, .1, .4), (-.30, -.34, 1.08, .1, .3)), ease(seg(lt, 0, .15)))
+        K.face(z, brows=lerp(.1, 1, g), lids=lerp(.18, 0, g), jaw=max(T.amp(t, "Z"), .25 * g), yaw=.30, pitch=lerp(.16, -.02, g), blink=lt - .9)
         S3.wear(z)
         cam((lerp(-1.1, .45, ease(seg(lt, .3, W[2]))), lerp(-2.7, -2.5, u), lerp(1.55, 1.40, u)), (lerp(-.25, .22, ease(seg(lt, .3, W[2]))), 0, lerp(1.25, 1.32, u)), 27, roll=lerp(-.07, .06, u))
         return {}
