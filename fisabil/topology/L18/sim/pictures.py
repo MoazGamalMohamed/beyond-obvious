@@ -2,7 +2,7 @@
 
 clean    arrows up everywhere: six pictures, one for every wire that sends electrons in
 flip     one film whose spots turn one after the other (33 shares): the map of the arrows, the electrons from wire 1, and what the meters show
-walls    three of the 64 walls of bar.py: the one nearest to p = 1/2, one with a small and one with a large share; electrons from wire 1 (left) and from wire 4 (right)"""
+walls    three of the 64 walls of bar.py: the one nearest to p = 1/2, one with a small and one with a large share; electrons from wire 2 and from wire 3, the last two wires before the wall"""
 import base64, json, sys, time, numpy as np
 from multiprocessing import Pool
 from bar import J0, Bar, hills, noise, read, wall
@@ -24,7 +24,7 @@ def pack(L):
 
 if __name__ == '__main__':
     t0 = time.time(); B = json.load(open(sys.argv[1]))['wall']['each']; p = np.array([w[1] for w in B]); near = [int(B[int(np.argmin(abs(p - x)))][0]) for x in (.5, .12, .88)]
-    ps = [round(float(x), 4) for x in np.linspace(0, 1, 9 if Q else 33)]; todo = [('clean', j) for j in range(6)] + [('flip', x) for x in ps] + [('wall', (s, j)) for s in near for j in (0, 3)]
+    ps = [round(float(x), 4) for x in np.linspace(0, 1, 9 if Q else 33)]; todo = [('clean', j) for j in range(6)] + [('flip', x) for x in ps] + [('wall', (s, j)) for s in near for j in (1, 2)]
     with Pool(4) as pool: R = pool.map(one, todo, chunksize=1)
     G = lambda k: [r for r in R if r[0] == k]; F, W = G('flip'), G('wall')
     out = dict(clean=pack([r[2] for r in G('clean')]), flip=dict(p=ps, film=pack([r[2] for r in F]), map=dict(n=len(F), ny=36, nx=90, d=b8(255 * np.array([r[3] for r in F]))), read=[{k: round(float(v), 3) for k, v in r[4].items()} for r in F]),

@@ -5,7 +5,9 @@ sectors    the film splits into two halves that do not speak to each other (a mi
 whisper    exact smallest level of a chain of N floors:  t_z = t2 u^N (1 - u^2) / (1 - u^(2N+2)),  where u solves  r = u (1 - u^(2N)) / (1 - u^(2N+2))
 one face   a magnet on one face only: the whole number of the film stays 0 (one floor: magnet in the first room only, any strength; more floors: magnet on the lowest floor, weaker than its inner bridge t1)
 hills      gap of a closed film (no border) with hills of height U0, against the bound  Delta - 2 U0
+four       without the slanted bridges (t3 = 0) every face has four cones and the whole number is 0
 mixing     two streets mixed by a random unitary matrix: the share p is spread evenly between 0 and 1
+row        n walls one after the other: resistance between the two ends  1 + n p / (1 - p)
 wall       R_top - R_bottom = 2 h/e^2 whatever p is; shares of the walls of bar.py against an even spread"""
 import json, os, sys, numpy as np
 from building import P, S0, SX, SY, SZ, K, chern, film, inside
@@ -47,6 +49,9 @@ for N in (1, 2, 3):
         c, gap = chern(H, 2 * N, 24); rows.append([N, J, c, gap])
 z = np.array(rows); out['one'] = rows; say('a magnet on one face:', len(rows), 'films, largest |C| =', abs(z[:, 2]).max(), ' smallest gap', z[:, 3].min())
 
+# ---------- no slanted bridges: four cones on every face
+rows = [[N, J, chern(lambda x, y: film(x, y, np.full(N, J), t3=0.), 2 * N, 24)[0]] for N, J in ((2, .3), (3, .2), (4, .1))]; out['four'] = rows; say('without slanted bridges the whole number is', [round(q[2], 6) for q in rows])
+
 # ---------- hills on a closed film
 def torus(L, J, tw, U):
     n = L * L; i = np.arange(n).reshape(L, L); H = K(np.eye(n), (tw + 2 * T3) * K(SX, S0) - J * K(S0, SZ)).astype(complex); H += K(np.diag(U[0].ravel()), K(np.diag([1., 0]), S0)) + K(np.diag(U[1].ravel()), K(np.diag([0, 1.]), S0))
@@ -59,6 +64,17 @@ z = np.array(rows); out['hills'] = dict(gap=gap, rows=rows); say('hills:', len(r
 
 # ---------- two streets that forget
 M = 20000; A = g.normal(size=(M, 2, 2)) + 1j * g.normal(size=(M, 2, 2)); q = np.linalg.qr(A)[0]; p = abs(q[:, 0, 0]) ** 2; out['mix'] = dict(mean=float(p.mean()), var=float(p.var()), hist=(np.histogram(p, 10, (0, 1))[0] / M * 10).tolist()); say('random mixing: mean', round(p.mean(), 3), 'variance', round(p.var(), 4), 'even spread', round(1 / 12, 4))
+def walls(n, p):
+    """n walls across the bar, one after the other; at each of them two streets come in and share p comes back to its own side.  Unknown: potential of the street that leaves each wall to the left and to the right; the ends of the bar are at V = 1 and V = 0.  Returns the resistance between the ends"""
+    A, b = np.zeros((2 * n, 2 * n)), np.zeros(2 * n)
+    for k in range(n):                                                      # left[k] = p in_left + (1 - p) in_right,  right[k] = (1 - p) in_left + p in_right;  in_left comes from right[k - 1], in_right from left[k + 1]
+        for row, (u, v) in ((2 * k, (p, 1 - p)), (2 * k + 1, (1 - p, p))):
+            A[row, row] += 1
+            if k: A[row, 2 * k - 1] -= u
+            else: b[row] += u
+            if k < n - 1: A[row, 2 * k + 2] -= v
+    return 1 / (1 - np.linalg.solve(A, b)[0])
+rows = [[n, p, walls(n, p), 1 + n * p / (1 - p)] for n in (1, 2, 3, 5) for p in (.2, .5, .7)]; out['row'] = rows; z = np.array(rows); say('walls one after the other: network against 1 + n p / (1 - p), largest difference', abs(z[:, 2] - z[:, 3]).max(), ' two walls, p = 1/2:', walls(2, .5))
 f = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), 'bar.json')
 if os.path.exists(f):
     w = np.array(json.load(open(f))['wall']['each']); a = np.sort(w[:, 1]); n = len(a); D = max(abs(np.arange(1, n + 1) / n - a).max(), abs(np.arange(n) / n - a).max()); out['wall'] = dict(rule=float(abs((w[:, 2] - w[:, 3] - 2) / w[:, 2]).max()), rule_median=float(np.median(abs(w[:, 2] - w[:, 3] - 2))), D=float(D), limit=float(1.36 / n ** .5), spread=float(a.std()))
