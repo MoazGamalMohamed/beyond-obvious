@@ -1,0 +1,14 @@
+// cover.js: the cover of the video (engine/poster.js): the spiral minaret of Samarra at dusk, one golden road round and round, and electrons that climb it: one turn, one floor. The resistance counts the turns
+import * as B from 'board'; import { K, A, put, line, rng, cl, lerp, PI, TAU } from 'board'; import { electron, goat, malwiya, view, TURNS, blend } from './kit.js';
+export function poster(o = {}) {
+  const g = B.g, q = { tx: 1850, x: 610, y: 1022, s: 262, az: -.2, el: .2, n: 19, from: .02, ...o }, S = g.getTransform().a, over = f => { g.save(); g.shadowColor = 'rgba(12,4,10,.95)'; g.shadowBlur = 30 * S; f(); f(); g.restore(); f(); };
+  { const G = g.createLinearGradient(0, 0, 0, 1080); G.addColorStop(0, '#141334'); G.addColorStop(.42, '#4a2350'); G.addColorStop(.72, '#a8452f'); G.addColorStop(.9, '#f0913a'); G.addColorStop(1, '#ffc46a'); g.fillStyle = G; g.fillRect(0, 0, 1920, 1080); }
+  { const G = g.createRadialGradient(640, 940, 20, 640, 940, 900); G.addColorStop(0, 'rgba(255,214,130,.85)'); G.addColorStop(.35, 'rgba(255,170,80,.35)'); G.addColorStop(1, 'rgba(255,150,60,0)'); g.fillStyle = G; g.fillRect(0, 0, 1920, 1080); }
+  const r = rng(9); for (let i = 0; i < 150; i++) { const x = r() * 1920, y = r() * 560, s = .7 + 2.4 * r() * r(); g.fillStyle = `rgba(255,240,220,${(.15 + .6 * r()) * (1 - y / 620)})`; g.beginPath(); g.arc(x, y, s, 0, TAU); g.fill(); }                                              // the first stars
+  { g.fillStyle = '#5a2d22'; g.beginPath(); g.moveTo(0, 1080); g.lineTo(0, 1010); for (let i = 0; i <= 40; i++) g.lineTo(i * 48, 1006 + 10 * Math.sin(i * .7) + 6 * Math.sin(i * 1.9)); g.lineTo(1920, 1080); g.fill(); }
+  const V = view(q.x, q.y, q.s, q.az, q.el, .05), N = TURNS, on = malwiya(V, {}), road = []; let run = []; for (let i = 0; i <= 600; i++) { const p = on(N * i / 600 * .985); if (p[3] > -.06) run.push([p[0], p[1] - 4]); else if (run.length) { road.push(run); run = []; } } if (run.length) road.push(run);
+  const glow = P => { g.save(); g.shadowColor = '#ffd24a'; g.shadowBlur = 40 * S; line(P, { c: '#ffc933', w: 19 }); g.restore(); line(P, { c: '#fff0b8', w: 8 }); }; road.forEach(P => P.length > 1 && glow(P));
+  for (let i = 0; i < q.n; i++) { const s = N * .97 * (q.from + (1 - q.from) * Math.pow(i / q.n, .92)), p = on(s); if (p[3] < .02) continue; const R = lerp(41, 27, s / N); g.save(); g.shadowColor = 'rgba(40,14,0,.8)'; g.shadowBlur = 22 * S; electron(p[0], p[1] - R * .8, R, { look: [.7, -.4] }); g.restore(); electron(p[0], p[1] - R * .8, R, { look: [.7, -.4] }); }
+  { const t = V.p([0, 0, .24 + 2.7 + .3]); goat(t[0], t[1] - 30, .92, 1, 0, { still: 1 }); }                                    // the goat has already arrived
+  if (!q.bare) over(() => { put(A`المقاومة`, q.tx, 330, 250, { c: '#ffd9a0', p: 1 }); put(A`تعدّ`, q.tx, 610, 220, { c: K.w, p: 1 }); put(A`اللفّات!`, q.tx, 920, 290, { c: K.y, p: 1 }); });
+}
