@@ -11,7 +11,7 @@ const kind = () => { page(4, G5); const t = B.T, p = linT(w('501', 11), w('501',
 const Fo = M`\sum_i\,|\psi_i(j)|^2=1`, SL = slices(9, 4, '#9cc3d3', '#d7e8ef');
 const rule1 = () => {
   page(4, G5); const p = linT(w('502', 3), w('502', 12)), X = 330, Y = 930, H = 480; wr(A`القاعدة الأولى`, 1850, 340, 104, '502', .02, { c: K.y }); glass(X, Y, 200, H, SL.map(([h, c], i) => [h, c, cl(p * 9 - i)]), 1); atom(X, Y + 58, 34, 2); put(M`1`, X - 140, Y - H + 24, 90, { al: 'r', c: K.y, p: q('502', 'w12', .5) }); line([[X - 126, Y - H], [X + 126, Y - H]], { c: K.y, w: 6, dash: [16, 12], p: q('502', 'w12', .5) }); wr(A`شريحة من كلّ مقعد`, 480, 440, 80, '502', 'w5', { al: 'l', c: SEA });
-  wr(Fo, 1850, 650, 144, '502', 'w17', { al: 'r', d: 2 }); const x = 1850 - wd(Fo, 144); hang(Fo, x, 650, 144, [5, 7], A`المقعد {m|i} على الذرّة {m|j}`, '502', 'w18', { c: K.w, dy: 86, nc: 1 }); wr(A`كلّ المقاعد ممتلئة: إلكترون على كلّ ذرّة`, 1850, 960, 74, '502', 'w3', {});
+  wr(Fo, 1850, 650, 144, '502', 'w17', { al: 'r', d: 2 }); const x = 1850 - wd(Fo, 144); hang(Fo, x, 650, 144, [5, 7], A`المقعد {m|i} على الذرّة {m|j}`, '502', 'w18', { c: '#dfe9ed', dy: 92 }); wr(A`كلّ المقاعد ممتلئة: إلكترون على كلّ ذرّة`, 1850, 960, 74, '502', 'w3', {});
 };
 // ---- 503: the second rule ----
 const rule2 = () => {
@@ -38,6 +38,6 @@ const sea = () => {
 // ---- 509: two and a half children ----
 const family = () => {
   page(4, G5); const t = B.T, y = 960, half = q('509', 'w7', .6); const P = [[190, 2.7, '#7fb0c9', 0], [400, 2.55, '#e7b0c4', 1], [590, 1.7, '#f0cf6a', 0], [750, 1.55, '#a6d8a8', 1]]; P.forEach(([x, s, c, k], i) => { const p = pop('509', i < 2 ? 'w5' : 'w6', .4 + i * .05); if (p > 0) dancer(x, y, s * Math.min(1.03, p), { c, scarf: k ? '#d98aa6' : null, lean: .02 * Math.sin(t * 1.6 + i), look: [Math.sin(t + i), 0] }); }); if (half > 0) { B.g.save(); B.g.beginPath(); B.g.rect(800, 500, 104, 600); B.g.clip(); dancer(904, y, 1.5 * half, { c: '#c7a2ff' }); B.g.restore(); line([[904, 690], [904, 975]], { c: K.w, w: 6, dash: [14, 12], a: half }); }
-  put(M`2\tfrac12`, 1500, 480, 200, { al: 'c', c: K.y, p: half }); wr(A`طفل في المتوسّط`, 1500, 640, 100, '509', 'w8', { al: 'c' }); cross(962, 800, 110, q('509', 'w10', .6)); wr(A`ونصفنا؟ متوسّط مثله؟`, 1850, 990, 108, '509', 'w15', { c: RS });
+  put(M`2\tfrac12`, 1500, 480, 200, { al: 'c', c: K.y, p: half }); wr(A`طفل في المتوسّط`, 1500, 690, 96, '509', 'w8', { al: 'c' }); cross(962, 800, 110, q('509', 'w10', .6)); wr(A`ونصفنا؟ متوسّط مثله؟`, 1850, 990, 108, '509', 'w15', { c: RS });
 };
 export const s5a = [{ n: 'kind', from: '501', f: kind }, { n: 'rule1', from: '502', f: rule1 }, { n: 'rule2', from: '503', f: rule2 }, { n: 'half0', from: '504', f: half0 }, { n: 'count', from: '505', f: count }, { n: 'sea', from: '507', f: sea }, { n: 'family', from: '509', f: family }];
