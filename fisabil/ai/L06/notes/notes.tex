@@ -1,0 +1,289 @@
+% notes.tex: written notes of Lecture 6 of the course on artificial intelligence (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\newcommand{\h}{\mathbf h}\newcommand{\g}{\mathbf g}\newcommand{\vel}{\mathbf v}\newcommand{\num}[1]{#1}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 6}}\fancyhead[L]{\small\textarabic{الموتِّرات والاشتقاق التلقائيّ}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\newcommand{\ad}[1]{\bar{#1}}\newcommand{\pa}[2]{\frac{\partial #1}{\partial #2}}
+\begin{center}{\LARGE\bfseries الموتِّرات والاشتقاق التلقائيّ: من المسؤول؟}\\[7pt]{\large الذكاء الاصطناعيّ من الصفر (\en{Artificial intelligence from zero})، المحاضرة 6}\end{center}
+
+\section*{خريطة المحاضرة}
+في سنة 1970 كان طالب من هلسنكي، سيبو لينّاينما (\en{Seppo Linnainmaa})، يفكّر في أخطاء الحاسوب. كلّ عمليّة تُدوّر ناتجها، كما رأينا في المحاضرة الخامسة. فإذا كان في البرنامج آلاف العمليّات، فكم يؤثّر كلّ خطأ صغير منها في الجواب الأخير؟ الطريقة الواضحة أن نحرّك عمليّة واحدة ونعيد البرنامج كلّه، ثمّ التي بعدها. ورأى لينّاينما، كما روى لاحقًا، وهو في حديقة في كوبنهاغن، أنّ مشية واحدة إلى الوراء تكفي للجميع \cite{gri}. وهذا هو سؤال تعلّم الآلة نفسه باسم آخر: نموذج فيه مليار مقبض، فكم يؤثّر كلّ مقبض في الخطأ الأخير؟
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.0cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{3.8cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & ما اسم كلّ ما يدخل ويخرج؟ & الموتِّر، جدول له شكل (التعريف \ref{def:tensor}) & ماذا يُفعل به؟\\
+2 & ممّ يتكوّن أيّ حساب؟ & عمليّات صغيرة في مخطّط بلا دورات (المبرهنة \ref{thm:order}) & كيف تنتقل الحركة فيه؟\\
+3 & كم يؤثّر كلّ عدد في النهاية؟ & قاعدة الأثر، من الآخر إلى الأوّل (المبرهنة \ref{thm:rule})، وثمنها خمس عمليّات لكلّ عمليّة على الأكثر (المبرهنة \ref{thm:cheap}) & من يفعل هذا عنّا؟\\
+4 & كيف نبني الآلة؟ & كلّ عدد يتذكّر والديه، وقواعد الجداول (المبرهنة \ref{thm:tab}) & هل نثق بها؟\\
+5 & هل هي صحيحة؟ & الفاحص، وحساب ثانٍ، وسؤال لينّاينما (المبرهنة \ref{thm:lin}) & هل تنفع في غير العصبون؟\\
+6 & ماذا نفعل بها؟ & نرمي كرة في الهواء ونتعلّم الرمي، ثمّ ثلاثة حدود (القسم \ref{sec:ball}) & السلسلة في شبكة عميقة (المحاضرة 12)\\\bottomrule
+\end{tabular}\end{center}
+
+الأحرف: $x$ مدخل، و$w$ وزن، و$b$ انحياز، و$y$ المطلوب، و$L$ العدد الأخير الذي نريد مشتقّاته، وهو هنا الخطأ. و$v_1,\dots,v_m$ نواتج العمليّات بترتيب حسابها. و$\ad v$ أثر العدد $v$ في $L$. و$P$ عدد المقابض، و$T_L$ زمن حساب $L$ مرّة واحدة. والأحرف الكبيرة $X$ و$W$ و$Y$ جداول، و$^{\top}$ علامة المصفوفة المنقولة: الصفوف تصير أعمدة. و$\varepsilon_i$ خطأ التدوير في العمليّة رقم $i$. وفي القسم \ref{sec:ball} وحده $x$ و$y$ مكان الكرة، و$v_x$ و$v_y$ سرعتها.
+
+نحتاج إلى قاعدة السلسلة وقاعدة التغيّر من المحاضرة الرابعة، وضرب المصفوفات من الثالثة، والصفيف والتدوير من الخامسة.
+
+\section{الموتِّر}
+\want{اسمًا واحدًا لكلّ ما يدخل آلتنا ويخرج منها.}
+\begin{defi}\label{def:tensor}الموتِّر (\en{tensor}) في هذا المقرّر جدول أعداد له أيّ عدد من الأبعاد. وشكله (\en{shape}) قائمة أطوال أبعاده. عدد واحد شكله $(\,)$، ومتّجه من ثلاثة شكله $(3)$، ومصفوفة $(3,3)$، ورزمة من مئة صورة $(100,28,28)$: أيّ صورة، ثمّ أيّ سطر، ثمّ أيّ عمود.\end{defi}
+والاسم له في الفيزياء معنى أدقّ. موتِّر الإجهاد (\en{stress tensor}) مثلًا ليس تسعة أعداد فقط. إذا أدرنا المحاور بالمصفوفة $R$ وجب أن تصير أعداده $T'=R\,T\,R^{\top}$، لأنّ الشيء نفسه لم يتغيّر، وإنّما تغيّرت عين من ينظر. أمّا في مكتبات التعلّم فالكلمة تعني الجدول وحده، ولا يُطلب منه شيء عند الدوران. صورة قطّة رزمة أعداد، ولا معنى لأن ندير فيها محور «رقم الصورة».
+
+وفائدة الرزمة أنّ عمليّة واحدة تعمل عليها كلّها. إذا كان في كلّ صفّ من $X$ صورة لها 3 خصائص، وفي $W$ خمسة عصبونات، كلّ منها عمود من ثلاثة أوزان، فإنّ
+\begin{equation}\label{eq:batch}
+Y=X\,W,\qquad Y_{nj}=\sum_{i=1}^{3}X_{ni}\,W_{ij},\qquad (100,3)\cdot(3,5)=(100,5).
+\end{equation}
+\physics{$X_{ni}$ الخاصيّة $i$ في الصورة $n$، و$W_{ij}$ وزنها عند العصبون $j$، والمجموع رأي العصبون $j$ في الصورة $n$. مئة صورة وخمسة آراء في كلّ صورة، وسطر واحد من البرنامج: \en{\texttt{Y = X @ W}}.}
+\nextstep{نعرف ما يدخل وما يخرج. فماذا يحدث بينهما؟}
+
+\section{مخطّط الحساب}
+\want{أن نفتح أيّ حساب ونرى ممّ صُنع.}
+\subsection{عصبون في أربع عمليّات}
+خطأ عصبون له مدخل واحد هو $L=(w\,x+b-y)^2$. الحاسوب لا يحسبه دفعة واحدة، بل عمليّة بعد عمليّة. نأخذ $x=2$ و$w=3$ و$b=-1$ و$y=1$:
+\begin{equation}\label{eq:net}
+a=x\,w=6,\qquad s=a+b=5,\qquad d=s-y=4,\qquad L=d^2=16 .
+\end{equation}
+\begin{defi}\label{def:graph}مخطّط الحساب (\en{computational graph}): لكلّ عدد عقدة (\en{node})، ومن كلّ عدد يدخل في عمليّة سهم إلى ناتجها. إذا خرج سهم من $u$ إلى $v$ قلنا إنّ $u$ والد $v$، و$v$ ابن $u$.\end{defi}
+\begin{thm}[صفّ واحد]\label{thm:order}مخطّط أيّ برنامج انتهى حسابه لا دورة فيه. وكلّ مخطّط منتهٍ لا دورة فيه يمكن أن تُرتَّب عقده في صفّ يقف فيه كلّ والد قبل أبنائه.\end{thm}
+\begin{proof} الوالد يُحسب قبل ابنه. فلو عدنا بالأسهم إلى العقدة نفسها لكانت محسوبة قبل أن تُحسب، وهذا محال. وللجزء الثاني: توجد عقدة لا والد لها. وإلّا لاستطعنا أن نمشي من عقدة إلى والدها إلى الأبد، والعقد عددها محدود، فنعود إلى عقدة زرناها، وتلك دورة. نضع هذه العقدة أوّل الصفّ ونحذفها مع أسهمها. فيبقى مخطّط أصغر لا دورة فيه، ونكرّر حتّى تنتهي العقد.\end{proof}
+اسم هذا الترتيب \en{topological order}. وهو عندنا ترتيب الحساب نفسه.
+\subsection{كلّ عمليّة تعرف مشتقّتها}
+لا تعرف العمليّة البرنامج الذي هي فيه، لكنّها تعرف كم يتحرّك ناتجها إذا تحرّك أحد داخليها:
+\begin{equation}\label{eq:local}
+s=a+b:\ \ \pa sa=\pa sb=1;\qquad a=x\,w:\ \ \pa aw=x,\ \ \pa ax=w;\qquad L=d^2:\ \ \pa Ld=2d .
+\end{equation}
+\physics{نكتب على كلّ سهم عددًا: كم ينقل من الحركة. الجمع ينقلها كما هي. والضرب يكبّر حركة كلّ داخل بقدر الداخل الآخر: إذا كان المدخل صفرًا فلا يهمّ كم تحرّك وزنه. فالمخطّط آلة من تروس، وكلّ ترس لا يعرف إلّا جاره.}
+\nextstep{كلّ سهم عليه عدد. فكيف نعرف أثر أوّل ترس في آخر ترس؟}
+
+\section{إلى الوراء}
+\want{أثر كلّ عقدة في العدد الأخير، بأقلّ عمل.}
+\subsection{الأثر}
+\begin{defi}\label{def:adj}نحرّك العقدة $v_i$ وحدها بمقدار صغير $\delta_i$، أي نضع $v_i+\delta_i$ مكان $v_i$ ونحسب كلّ ما بعدها، فيتغيّر العدد الأخير. الأثر (\en{adjoint}، وفي المعاجم: القرين أو المرافق) هو
+\begin{equation}\label{eq:adj}
+\ad v_i=\pa{L}{\delta_i}\Big|_{\delta=0}.
+\end{equation}\end{defi}
+فإذا كانت $v_i$ مقبضًا فأثره هو المشتقّة الجزئيّة التي ينزل بها. وكلّ مشتقّات $L$ بالنسبة إلى المقابض هي التدرّج.
+\begin{thm}[قاعدة الأثر]\label{thm:rule}أثر العقدة الأخيرة 1. وأثر كلّ عقدة غيرها هو المجموع على أبنائها $c$:
+\begin{equation}\label{eq:rule}
+\ad L=1,\qquad \ad v=\sum_{c}\ \ad c\ \pa cv .
+\end{equation}\end{thm}
+\begin{proof} إذا حرّكنا العدد الأخير نفسه بمقدار $\delta$ تغيّر بالمقدار نفسه، فأثره 1. ولتكن $v$ عقدة غيره، وأبناؤها $c_1,\dots,c_r$. نحرّك $v$ بمقدار $\delta$. البرنامج لا يستعمل $v$ إلّا في حساب أبنائها، فكلّ تغيّر في $L$ يمرّ بهم. وعمليّة الابن $c_k$ وحدها تغيّره بمقدار $\pa{c_k}v\,\delta$ زائد باقٍ يختفي قبل $\delta$. فما نراه في $L$ هو ما نراه لو حرّكنا كلّ ابن $c_k$ بهذا المقدار $\delta_k$. (وإذا كان ابن من الأبناء والدًا لابن آخر فلا ضرر: $\delta_k$ هو ما يضيفه السهم المباشر من $v$، وما يصل من أخيه يُحسب في أثر أخيه.) والآن $L$ دالّة في المقادير $\delta_1,\dots,\delta_r$، ومن قاعدة التغيّر في المحاضرة الرابعة، التغيّر هو التدرّج في سهم الخطوة:
+\begin{equation}\label{eq:step}
+\Delta L=\sum_{k=1}^{r}\ad c_k\,\delta_k+\dots=\Big(\sum_{k=1}^{r}\ad c_k\,\pa{c_k}v\Big)\delta+\dots
+\end{equation}
+نقسم على $\delta$ ونجعله يصغر.\end{proof}
+لنحسب \eqref{eq:rule} لا بدّ أن نعرف أثر كلّ الأبناء قبل الوالد. والمبرهنة \ref{thm:order} تضمن الترتيب: نمشي في الصفّ من الآخر إلى الأوّل. واسم هذه الطريقة النمط العكسيّ (\en{reverse mode}). في مثالنا:
+\begin{equation}\label{eq:hand}
+\ad L=1,\quad \ad d=\ad L\cdot2d=8,\quad \ad s=\ad d=8,\quad \ad y=-\ad d=-8,\quad \ad b=\ad a=8,\quad \ad w=\ad a\,x=16,\quad \ad x=\ad a\,w=24 .
+\end{equation}
+\physics{$\ad c$ يقول كم يهمّ الابن، و$\pa cv$ يقول كم يتحكّم الوالد في الابن، والضرب نصيب الوالد من هذا الطريق. والجمع لأنّ الوالد قد يدخل في أكثر من عمليّة. مثاله $u\cdot u$ عند $u=3$: عقدة واحدة وسهمان، وكلّ سهم ينقل 3، فالأثر $3+3=6=2u$. من ينسى الجمع يفقد نصف مشتقّة التربيع.}
+
+\subsection{الأثر مجموع على الطرق}
+\begin{thm}[صيغة باور]\label{thm:path}أثر $v$ هو المجموع على كلّ الطرق من $v$ إلى $L$، ولكلّ طريق حاصل ضرب الأعداد التي على أسهمه.\end{thm}
+\begin{proof} نمشي في الصفّ من الآخر. للعقدة $L$ طريق واحد لا سهم فيه، وحاصل ضربه 1. وإذا صحّ القول لكلّ أبناء $v$، فكلّ طريق من $v$ يبدأ بسهم إلى ابن $c$ ثمّ يكمل بطريق من $c$. نجمع الطرق التي تبدأ بالابن $c$ فنجد $\pa cv\,\ad c$، ونجمع على الأبناء فنجد \eqref{eq:rule}.\end{proof}
+وهذا يبيّن ما تربحه القاعدة. سلسلة من $n$ عقد، بين كلّ عقدة والتي تليها سهمان، فيها $2^{n-1}$ طريقًا. من يعدّ الطرق يعمل إلى الأبد إذا كان $n=100$. وقاعدة الأثر تحتاج إلى خطوة لكلّ سهم: 198 خطوة. السبب أنّها تجمع عند كلّ عقدة مرّة واحدة، ولا تعود إلى ما جمعته.
+
+\subsection{لماذا الوراء أرخص؟}
+يمكن أن نمشي إلى الأمام أيضًا. نختار مقبضًا واحدًا $p$، ونحسب لكلّ عقدة $\dot v=\partial v/\partial p$ من والديها: $\dot v=\sum_u\pa vu\,\dot u$. هذا هو النمط الأماميّ (\en{forward mode}). جوابه صحيح، لكنّه جواب مقبض واحد. ولـ$P$ مقبضًا نحتاج إلى $P$ مشية.
+\begin{thm}[مبدأ التدرّج الرخيص]\label{thm:cheap}برنامج من $m$ عمليّة، كلّ منها جمع أو طرح أو ضرب لعددين. حساب $L$ ومشتقّاته بالنسبة إلى كلّ المقابض يحتاج إلى $5m$ عمليّة على الأكثر، مهما كان عدد المقابض.\end{thm}
+\begin{proof} الذهاب: $m$ عمليّة. وأعداد الأسهم لا تحتاج إلى حساب: في الجمع والطرح هي $\pm1$، وفي الضرب هي الداخل الآخر، وهو محفوظ. وفي العودة نزور كلّ عمليّة مرّة، ولكلّ من داخليها ضربة، $\ad c\,\pa cv$، وجمعة إلى ما سبق في $\ad v$. فهذه أربع. المجموع $m+4m$.\end{proof}
+وللقسمة والجذر والدوالّ الأخرى الحدّ نفسه مع ثابت آخر، لأنّ حساب مشتقّة العمليّة الواحدة لا يكلّف إلّا عددًا ثابتًا من العمليّات. برهن باور وشتراسن (\en{Baur, Strassen}) على مبرهنة من هذا النوع سنة 1983 \cite{bs}، ولاحظ وولف (\en{Wolfe}) قبلهما بسنة أنّ النسبة في العمل اليوميّ نحو 1.5:
+\quo{There is a common misconception that calculating a function of n variables and its gradient is about (n + 1) times as expensive as just calculating the function.}
+\physics{المقابض مليار، والخطأ عدد واحد. من يبدأ من جهة المقابض يبدأ مليار مرّة، ومن يبدأ من جهة الخطأ يبدأ مرّة. وفي لغة المصفوفات: السلسلة حاصل ضرب جداول $J_3J_2J_1$، والجدول الأخير صفّ واحد. إذا ضربنا من جهة الصفّ كان كلّ ضرب صفًّا في جدول، وإذا ضربنا من الجهة الأخرى كان جدولًا في جدول. الجواب واحد، والثمن مختلف. وإذا كان للبرنامج مقبض واحد وألف ناتج انعكس الحكم، وفاز الأمام.}
+والثمن في مكان آخر. أعداد الأسهم في الضرب هي أعداد الذهاب، فلا بدّ أن تبقى محفوظة حتّى نعود. نربح الزمن وندفع من الذاكرة.
+\nextstep{القاعدة معنا، وثمنها معروف. نريد من يطبّقها ولا يملّ.}
+
+\section{الآلة}\label{sec:machine}
+\want{آلة ترسم المخطّط وحدها، ثمّ تعود فيه وحدها.}
+الفكرة أن يتذكّر كلّ عدد ثلاثة أشياء: قيمته، ووالديه، وقاعدة لكلّ والد تأخذ أثر الناتج وتعطي نصيب هذا الوالد. ونكتب معنى علامة الضرب من جديد:
+\begin{english}\begin{lstlisting}
+class T:
+    def __init__(self, v, parents=(), rules=(), need=True): ...
+    def __mul__(a, b):
+        b = data(b)
+        return T(a.v * b.v,                                   # the value
+                 (a, b),                                      # the parents
+                 (lambda g: g * b.v, lambda g: g * a.v))      # one rule for each parent
+\end{lstlisting}\end{english}
+بعد ذلك نكتب \en{\texttt{(x * w + b - y) ** 2}} كما اعتدنا، والمخطّط يُرسم في الخلف. والعودة هي المعادلة \eqref{eq:rule} كما هي:
+\begin{english}\begin{lstlisting}
+    def backward(self):
+        L = self.order()                                      # parents before children
+        for n in L: n.g = np.zeros_like(n.v)                  # every impact starts from zero
+        self.g = np.ones_like(self.v)                         # the last one is 1
+        for n in reversed(L):
+            for p, rule in zip(n.parents, n.rules):
+                if p.need: p.g = p.g + fit(rule(n.g), p.v.shape)
+\end{lstlisting}\end{english}
+السطر الأخير هو المجموع على الأبناء: كلّ ابن يأتي في دوره ويضيف نصيبه. والدالّة \en{\texttt{fit}} تجمع ما نسخه البثّ، وسنبرهن على ذلك. و\en{\texttt{need}} تقول إنّ البيانات لا تحتاج إلى مشتقّة. البرنامج كلّه في الملفّ \en{\texttt{tape.py}}، وفيه أقلّ من ستّين سطرًا.
+
+اسم هذا الاشتقاق التلقائيّ (\en{automatic differentiation}). وهو ليس الفاحص، فلا خطوة صغيرة فيه ولا تقريب إلّا التدوير. وليس اشتقاقًا على الورق، فلا تنمو فيه صيغة طويلة. إنّه أعداد وقاعدة السلسلة.
+\subsection{قواعد الجداول}
+\begin{thm}\label{thm:tab}لأيّ جدول $A$ في الحساب، ليكن $\ad A$ جدول آثار أعداده، وله شكل $A$. عندئذ:
+
+(أ) إذا كان $Y=X\,W$ فنصيب $W$ هو $X^{\top}\ad Y$ ونصيب $X$ هو $\ad Y\,W^{\top}$.
+
+(ب) إذا نُسخ عدد $b$ إلى $n$ مكانًا، فنصيبه مجموع آثار النسخ.
+
+(ج) إذا كان $s=\sum_n a_n$، فنصيب كلّ $a_n$ هو $\ad s$ نفسه.\end{thm}
+\begin{proof} (أ) من \eqref{eq:batch} الوزن $W_{ij}$ يدخل في $Y_{nj}$ لكلّ صورة $n$، والعدد الذي على السهم $X_{ni}$. ولا يدخل في عمود آخر. فمن \eqref{eq:rule}
+\begin{equation}\label{eq:mat}
+\ad W_{ij}=\sum_n X_{ni}\,\ad Y_{nj}=(X^{\top}\ad Y)_{ij}.
+\end{equation}
+وبالمثل $X_{ni}$ يدخل في $Y_{nj}$ لكلّ $j$ بالعدد $W_{ij}$، فـ$\ad X_{ni}=\sum_j\ad Y_{nj}W_{ij}=(\ad Y\,W^{\top})_{ni}$. (ب) للعدد $b$ أبناء عددهم $n$، وكلّ سهم عليه 1. (ج) لكلّ $a_n$ ابن واحد، والسهم عليه 1.\end{proof}
+\physics{الوزن الواحد يلمس كلّ الصور، فأثره مجموع على الصور: كم أضاء البكسل في هذه الصورة، في كم يهمّ جوابها. والشكل يشهد: $(3,100)\cdot(100,5)=(3,5)$، كشكل الأوزان. و(ب) و(ج) وجهان لشيء واحد: النسخ يعود جمعًا، والجمع يعود نسخًا.}
+ونأخذ العصبون من المحاضرة الرابعة: $L=\frac1N\sum_n(\x_n\cdot\w-y_n)^2$. أثر الجواب رقم $n$ هو $\frac2N(\x_n\cdot\w-y_n)$، و(أ) تعطي $\frac2NX^{\top}(X\w-\y)$. هذا هو السطر الذي اشتققناه هناك بأيدينا.
+\physics{وتنبيه: من يطلب العودة مرّتين ولا يعيد الآثار إلى الصفر يجد القديم مجموعًا مع الجديد، $16+16=32$ في مثالنا. آلتنا تبدأ من الصفر في كلّ مرّة. ومكتبات كثيرة تترك ذلك لكم، لأنّ جمع الآثار من عدّة رزم مفيد أحيانًا.}
+\nextstep{بنينا الآلة. لا نصدّقها بعد.}
+
+\section{الامتحان}\label{sec:test}
+\want{أن نثق، بالفاحص وبحساب ثانٍ.}
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{8.2cm}>{\raggedleft\arraybackslash}p{4.4cm}r@{}}\toprule
+الاختبار & نقارن مع & أكبر فرق\\\midrule
+كلّ العمليّات والأشكال في معادلة واحدة، 42 مشتقّة & فاحص المحاضرة الرابعة & $4\times10^{-10}$\\
+المعادلة نفسها & مكتبة \en{PyTorch} & $4\times10^{-16}$\\
+عصبون المحاضرة الرابعة، 12000 صورة، 785 مقبضًا & السطر المشتقّ باليد & $1\times10^{-16}$\\
+رمي الكرة (القسم \ref{sec:ball}) & الفاحص & $6\times10^{-10}$\\\bottomrule
+\end{tabular}\end{center}
+الفرق مع الفاحص أكبر لأنّ الفاحص هو التقريبيّ: خطوته $10^{-5}$، وخطؤه من مرتبة $10^{-10}$ كما برهنّا في المحاضرة الرابعة.
+\subsection{الثمن}
+الشكل \ref{fig:cost} يبيّن زمن حساب كلّ المشتقّات لعصبون على 200 مثال، وعدد مقابضه $P$ من 10 إلى $10^5$. الفاحص يحتاج إلى تجربتين لكلّ مقبض، فزمنه $2P\,T_L$ (قسنا $T_L$ وضربنا). عند $P=10^5$ هو 35 دقيقة، والنتيجة مع العودة في 0.02 ثانية. والنسبة إلى تجربة واحدة 1.9 هناك، وأكبرها 3.7 حين يكون العصبون صغيرًا وأكثر الزمن في ترتيب الصفّ. كلّها تحت الخمسة. (المبرهنة \ref{thm:cheap} تعدّ العمليّات، والساعة تقيس أيضًا نقل الأعداد في الذاكرة، فالاتّفاق في المرتبة لا في الرقم.)
+\fig{.5}{cost}{زمن حساب كلّ المشتقّات مقابل عدد المقابض $P$. المربّعات: الفاحص، $2P\,T_L$. الدوائر: حساب النتيجة والعودة. المثلّثات: تجربة واحدة، $T_L$. المحوران لوغاريتميّان.}{fig:cost}
+\subsection{سؤال لينّاينما}
+\begin{thm}\label{thm:lin}ليكن $\varepsilon_i$ الخطأ الذي تضيفه العمليّة رقم $i$ حين تدوّر ناتجها. خطأ الجواب الأخير هو
+\begin{equation}\label{eq:lin}
+\Delta L=\sum_{i=1}^{m}\ad v_i\,\varepsilon_i+\text{(حدود من الدرجة الثانية في الأخطاء)}.
+\end{equation}\end{thm}
+\begin{proof} البرنامج المدوِّر يحسب في كلّ خطوة العمليّة الصحيحة على ما وصله، ثمّ يضيف $\varepsilon_i$. فهو البرنامج الدقيق وقد حُرّكت عقدته $v_i$ بمقدار $\delta_i=\varepsilon_i$، لكلّ $i$. وفي التعريف \ref{def:adj} مشتقّة $L$ بالنسبة إلى $\delta_i$ هي $\ad v_i$. ونطبّق قاعدة التغيّر على كلّ المقادير $\delta_i$ معًا.\end{proof}
+نختبرها على نموذج لورنز من المحاضرة الخامسة: نحسبه بأعداد قصيرة لها 24 رقمًا ثنائيًّا، ونكتب خطأ كلّ عمليّة بمقارنتها بحساب أدقّ لها وحدها. ثمّ نمشي إلى الوراء مرّة واحدة. ونحسب الخطأ الحقيقيّ بطريق مستقلّ: برنامج ثانٍ بأعداد طويلة. النتيجة في الجدول والشكل \ref{fig:round}.
+\begin{center}\small\begin{tabular}{@{}rrrr@{}}\toprule
+الخطوات & العمليّات $m$ & $\sum_i\ad v_i\varepsilon_i$ & الخطأ الحقيقيّ\\\midrule
+100 & 3400 & $3.118\times10^{-6}$ & $3.118\times10^{-6}$\\
+200 & 6800 & $-7.486\times10^{-6}$ & $-7.486\times10^{-6}$\\
+400 & 13600 & $-1.407\times10^{-7}$ & $-1.407\times10^{-7}$\\
+800 & 27200 & $9.338\times10^{-6}$ & $9.338\times10^{-6}$\\
+1200 & 40800 & $-6.673\times10^{-5}$ & $-6.673\times10^{-5}$\\\bottomrule
+\end{tabular}\end{center}
+\fig{.5}{round}{خطأ آخر $x$ في نموذج لورنز بأعداد قصيرة، بالقيمة المطلقة، مقابل عدد العمليّات $m$. المربّعات: الخطأ الحقيقيّ. العلامات $\times$: مجموع الأثر في الخطأ من المعادلة \eqref{eq:lin}.}{fig:round}
+\physics{كلّ عمليّة مسؤولة بقدر خطئها في أثرها. والمجموع عند 400 خطوة أصغر بكثير من غيره لأنّ الأخطاء موجبة وسالبة، وقد تتلاشى. ومن المشية نفسها نعرف من المسؤول الأكبر: في 800 خطوة، عمليّة واحدة في الخطوة 56 تحمل وحدها $1.2\times10^{-6}$. وإذا طال الزمن كبرت الآثار كما يكبر الفرق في المحاضرة الخامسة، حتّى تصير حدود الدرجة الثانية مهمّة وتتوقّف المعادلة عن الصدق.}
+\nextstep{الآلة لا تعرف ما العصبون. تعرف الجمع والضرب. فلنجرّبها بعيدًا عنه.}
+
+\section{آلة تتعلّم الرمي}\label{sec:ball}
+\want{أن تتعلّم الآلة رمي كرة في الهواء، ولا أحد يعرف صيغة للجواب.}
+الحلقة على بُعد $X=6$ أمتار، وأعلى من اليد بمقدار $Y=1.05$ متر. المقبضان هما السرعة عند اليد $(v_x,v_y)$. وفي الهواء تنقص السرعة بمقاومة (\en{drag}) تتناسب مع مربّعها:
+\begin{equation}\label{eq:drag}
+\frac{\mathrm d v_x}{\mathrm d t}=-k\,|\vel|\,v_x,\qquad \frac{\mathrm d v_y}{\mathrm d t}=-k\,|\vel|\,v_y-g,\qquad k=\frac{\rho\,C\,A}{2M}\approx0.021\ \mathrm{m^{-1}},
+\end{equation}
+حيث $g=9.81\ \mathrm{m/s^2}$، و$\rho=1.2\ \mathrm{kg/m^3}$ كثافة الهواء، و$C\approx0.48$ معامل المقاومة لكرة، و$A=0.045\ \mathrm{m^2}$ مقطع كرة السلّة، و$M=0.62\ \mathrm{kg}$ كتلتها. نحسب الطيران في 120 خطوة، كلّ منها 0.01 ثانية: المكان يزيد بالسرعة في الخطوة، ثمّ السرعة بالتسارع في الخطوة. والخطأ مربّع البعد عن الحلقة في اللحظة 1.2 ثانية:
+\begin{equation}\label{eq:miss}
+L(v_x,v_y)=(x_{120}-X)^2+(y_{120}-Y)^2 .
+\end{equation}
+\physics{السهم $-k|\vel|\vel$ عكس الحركة دائمًا، وطوله $k|\vel|^2$: من يجري أسرع يصدم هواء أكثر في كلّ ثانية، ويصدمه أسرع. عند 9 أمتار في الثانية هو $1.7\ \mathrm{m/s^2}$، أي سدس الجاذبيّة. ولأنّ $|\vel|$ يخلط الاتّجاهين فلا صيغة بسيطة للمسار.}
+مخطّط هذا الطيران فيه نحو ألفي عقدة. نمشي فيه إلى الوراء، من الحلقة عبر الهواء إلى اليد، فنجد $\ad v_x$ و$\ad v_y$، وننزل بخطوة $\eta=0.3$. الشكل \ref{fig:ball} يبيّن الرميات. البعد عن الحلقة بالأمتار: $3.34$ ثمّ $0.95$ ثمّ $0.32$ ثمّ $0.11$، وفي الرمية الثامنة $0.002$. والسرعة النهائيّة $(5.41,\ 6.98)$. ولو لم يكن هواء لكان الجواب $v_x=X/t=5.00$، فالآلة تعلّمت أن ترمي أقوى لتغلب الهواء.
+\fig{.55}{ball}{مسار الكرة في الرميات 1 و2 و3 و8. الدائرة: الحلقة عند $x=6$ م و$y=1.05$ م.}{fig:ball}
+وبالطريقة نفسها يحسّن المهندسون شكل الجناح، فالمقابض آلاف النقاط على سطحه والناتج عدد واحد هو المقاومة \cite{jam}. وبها تُصحَّح بداية التنبّؤ بالطقس من أرصاد اليوم \cite{gri}.
+\subsection{ثلاثة حدود}
+\begin{enumerate}
+\item \textbf{الدرج.} إذا كان في البرنامج قرار، نعم أو لا، فالناتج ثابت على جانبي القفزة، ومشتقّته صفر، ولا أثر يعود. وعند القفزة نفسها لا مشتقّة. لذلك تركنا عتبة المحاضرة الأولى في الرابعة.
+\item \textbf{الذاكرة.} كلّ قيمة محفوظة حتّى نعود إليها. ويمكن أن نحفظ بعضها ونعيد حساب الباقي، فندفع زمنًا بدل الذاكرة.
+\item \textbf{القصد.} الآلة تشتقّ ما كتبتموه، لا ما قصدتموه. وإذا كان البرنامج خاطئًا أخذتم مشتقّة صحيحة لحساب خاطئ، والفاحص لن يعترض: هو يختبر المشتقّة، لا البرنامج.
+\end{enumerate}
+
+\section{الصفحة 27 من رسالة سنة 1970}
+الرسالة بالفنلنديّة \cite{lin}، وفيها خوارزميّة اسمها \en{L}. في جزئها الأوّل يُسجَّل لكلّ عمليّة نوعها وقيمتها (\en{VALUE}) ورقما داخليها (\en{OPER1, OPER2}): هذه ذاكرة آلتنا. وفي الجزء الثاني خطوتان ننقلهما كما هما (\en{COEFF} هو الأثر):
+\begin{english}\begin{lstlisting}
+L12.  COEFF(K) <- 0, K = 1,2,...,N-1.   COEFF(N) <- 1,  K <- N.
+L20.  COEFF(OPER1(K)) <- COEFF(OPER1(K)) + D1*COEFF(K),
+      COEFF(OPER2(K)) <- COEFF(OPER2(K)) + D2*COEFF(K).
+\end{lstlisting}\end{english}
+\en{D1} و\en{D2} هما العددان على السهمين. وفي الخطوة التالية ينقص \en{K} واحدًا ونعيد. هذا هو السطر الأخير من \en{\texttt{backward}} عندنا، ومعه في الملحق برنامج بلغة \en{FORTRAN}. ولم يكن لينّاينما وحده. وجد الفكرة مهندسون في الكيمياء قبله بسنوات، ووجدها آخرون بعده في الدوائر الكهربائيّة والطقس والشبكات العصبيّة، ومنهم كاتب المقالة التي نعتمد عليها هنا \cite{gri}. وفي الشبكات اسمها الانتشار الخلفيّ (\en{backpropagation})، وموعدها المحاضرة الثانية عشرة.
+
+\section*{ما نأخذه معنا}
+\begin{enumerate}
+\item أيّ حساب عمليّات صغيرة في مخطّط لا دورة فيه، وكلّ عمليّة تعرف مشتقّتها هي.
+\item $\ad v=\sum_c\ad c\,\partial c/\partial v$: كلّ عدد يجمع أنصبته من أبنائه، ونمشي من الآخر إلى الأوّل.
+\item الخطأ واحد والمقابض كثيرة، فالوراء أرخص: خمس عمليّات لكلّ عمليّة على الأكثر، مهما كان عدد المقابض. والثمن الذاكرة.
+\item النسخ يعود جمعًا، والجمع يعود نسخًا، والضرب بـ$X$ يعود ضربًا بـ$X^{\top}$.
+\item لا نثق حتّى يوافق الفاحص، ويوافق حساب ثانٍ لا يعرف الأوّل.
+\end{enumerate}
+
+\section*{مسائل}
+\begin{enumerate}
+\item (باليد) $L=(x\,w+b)\cdot w$ عند $x=2$ و$w=3$ و$b=1$. ارسم المخطّط، واكتب العدد على كلّ سهم، وامش إلى الوراء، ثمّ قارن بالاشتقاق على الورق.
+\item (نعدّ الطرق) سلسلة $v_{k+1}=v_k\cdot v_k$ من $v_0$ إلى $v_{10}$. كم طريقًا من $v_0$ إلى $v_{10}$؟ ما أثر $v_0$ من صيغة الطرق؟ وكم خطوة تحتاج قاعدة الأثر؟
+\item (أيّ جهة؟) برنامج له $P$ مدخلًا و$Q$ ناتجًا. متى يفوز الأمام ومتى يفوز الوراء؟ طبّق على: ضوء واحد يُغيَّر، وصورة فيها مليون بكسل؛ ونموذج فيه مليار وزن وخطأ واحد.
+\item (قاعدة القسمة) $c=a/b$. اكتب قاعدتي الأثر، وتأكّد من أنّ $\ad a\,a+\ad b\,b=0$ إذا كان $c$ وحده ابن $a$ و$b$. لماذا كان يجب أن يكون هذا المجموع صفرًا؟
+\item (الشكل يشهد) $X$ شكله $(100,3)$، و$W$ شكله $(3,5)$، و$\mathbf b$ شكله $(5)$، و$Y=XW+\mathbf b$، و$L$ مجموع مربّعات أعداد $Y$. اكتب $\ad Y$ و$\ad W$ و$\ad{\mathbf b}$ و$\ad X$ مع أشكالها.
+\item (خطأ التدوير) نجمع $S=v_1+v_2+\dots+v_n$ من اليسار إلى اليمين، وكلّ جمعة تدوّر بخطأ نسبيّ لا يزيد على $u$. استعمل المعادلة \eqref{eq:lin} لتبيّن أنّ الخطأ لا يزيد تقريبًا على $u\sum_k|S_k|$، حيث $S_k$ المجموع بعد $k$ أعداد. إذا كانت الأعداد موجبة، فبأيّ ترتيب نجمعها؟
+\item (الفيزياء) كرة بلا هواء: $x=v_xt$ و$y=v_yt-\frac12gt^2$ عند $t=1.2$. (أ) احسب تدرّج \eqref{eq:miss} باليد. (ب) في أيّ عدد تضرب كلّ خطوة نزول البعد عن الحلقة، بـ$\eta=0.3$؟ قارن بالنسبة بين الرميات في الشكل \ref{fig:ball}.
+\item (برمجة) أضف إلى \en{\texttt{tape.py}} عمليّتين: \en{\texttt{exp}} و\en{\texttt{sin}}. اختبرهما بالفاحص على $f(u,v)=\mathrm e^{\sin(uv)}+u\sin v$ عند $(0.7,\,-1.3)$.
+\end{enumerate}
+
+\section*{الحلول}
+\begin{enumerate}
+\item العقد: $a=xw=6$، و$s=a+b=7$، و$L=s\,w=21$. الأسهم: من $s$ إلى $L$ العدد $w=3$، ومن $w$ إلى $L$ العدد $s=7$، ومن $a$ و$b$ إلى $s$ العدد 1، ومن $w$ إلى $a$ العدد $x=2$، ومن $x$ إلى $a$ العدد $w=3$. إلى الوراء: $\ad L=1$، $\ad s=3$، $\ad a=\ad b=3$، $\ad x=3\cdot3=9$. وللوزن ابنان: $\ad w=\ad L\cdot7+\ad a\cdot2=7+6=13$. وعلى الورق $L=xw^2+bw$، فـ$\partial L/\partial w=2xw+b=13$، و$\partial L/\partial x=w^2=9$، و$\partial L/\partial b=w=3$. ومن نسي أحد السهمين وجد 7 أو 6.
+\item بين كلّ عقدة والتي تليها سهمان، فعدد الطرق $2^{10}=1024$. وعلى كلّ سهم من $v_k$ العدد $v_k=v_0^{2^k}$، فكلّ طريق يعطي الحاصل نفسه: $\prod_{k=0}^{9}v_0^{2^k}=v_0^{1023}$، لأنّ $1+2+\dots+512=1023$. والمجموع $1024\,v_0^{1023}$، وهو مشتقّة $v_0^{1024}$. وقاعدة الأثر خطوة لكلّ سهم: 20 خطوة.
+\item الأمام مشية لكلّ مدخل، والوراء مشية لكلّ ناتج. والمشيتان ثمنهما من مرتبة واحدة. فالأمام يفوز إذا كان $P$ أصغر بكثير من $Q$، والوراء إذا كان $Q$ أصغر بكثير. الضوء الواحد والمليون بكسل: الأمام، مشية واحدة بدل مليون. والنموذج: الوراء، مشية واحدة بدل مليار. وإذا تقاربا فالأمام أفضل عادة، لأنّه لا يحتاج إلى حفظ أعداد الذهاب.
+\item $\pa ca=\frac1b$ و$\pa cb=-\frac a{b^2}$، فالنصيبان $\ad a=\ad c/b$ و$\ad b=-\ad c\,a/b^2$. والمجموع $\ad a\,a+\ad b\,b=\ad c\,\frac ab-\ad c\,\frac ab=0$. والسبب أنّ $a/b$ لا يتغيّر إذا كبّرنا العددين بالنسبة نفسها. نحرّك $a$ بمقدار $\delta a$ و$b$ بمقدار $\delta b$ (بالعامل نفسه $\delta$)، فالتغيّر $(\ad a\,a+\ad b\,b)\,\delta$ لا بدّ أن يكون صفرًا. كلّ تناظر في الحساب يعطي علاقة بين الآثار، وهذه فكرة يعرفها الفيزيائيّ جيّدًا.
+\item $\ad Y=2Y$، شكله $(100,5)$. و$\ad W=X^{\top}\ad Y=2X^{\top}Y$، شكله $(3,5)$. و$\mathbf b$ نُسخ إلى 100 صفّ، فأثره المجموع على الصفوف: $\ad b_j=2\sum_nY_{nj}$، شكله $(5)$. و$\ad X=\ad Y\,W^{\top}=2YW^{\top}$، شكله $(100,3)$. كلّ أثر له شكل صاحبه.
+\item العقد $S_k=S_{k-1}+v_k$ لـ$k=2,\dots,n$. ومن كلّ $S_k$ طريق واحد إلى $S_n$ أعداده كلّها 1، فـ$\ad S_k=1$. وخطأ الجمعة $|\varepsilon_k|\le u|S_k|$. من \eqref{eq:lin} الخطأ $\sum_k\varepsilon_k$، وحجمه لا يزيد على $u\sum_k|S_k|$. لنصغّر المجاميع الجزئيّة نبدأ بالصغير: كلّ عدد $v_k$ يدخل في كلّ المجاميع التي بعده، فالعدد الكبير يوضع في آخر الصفّ. كلّ خطأ بريء بالقدر نفسه، $\ad S_k=1$، والمذنب من كان عدده كبيرًا في وقت مبكّر.
+\item (أ) $\pa L{v_x}=2(x-X)\,t$ و$\pa L{v_y}=2(y-Y)\,t$. (ب) خطوة واحدة: $v_x\to v_x-2\eta t(x-X)$، فـ$x-X\to(1-2\eta t^2)(x-X)$، وكذلك $y-Y$. والعامل $1-2\cdot0.3\cdot1.44=0.136$. وفي الشكل النسب $0.95/3.34=0.28$ و$0.32/0.95=0.33$ و$0.11/0.32=0.35$. هي أكبر، أي أنّ التعلّم أبطأ، لأنّ الهواء يأكل بعض الزيادة في السرعة: كلّ متر في الثانية عند اليد يصل منه أقلّ من 1.2 متر عند الحلقة. إذا كان ما يصل $J$ مترًا فالعامل $1-2\eta J^2$، والعدد $0.35$ يعطي $J=1.04$.
+\item نضيف إلى الصنف \en{\texttt{T}}:
+\begin{english}\begin{lstlisting}
+import numpy as np
+from tape import T
+T.exp = lambda a: T(np.exp(a.v), (a,), (lambda g: g * np.exp(a.v),))
+T.sin = lambda a: T(np.sin(a.v), (a,), (lambda g: g * np.cos(a.v),))
+
+def f(u, v): return (u * v).sin().exp() + u * v.sin()
+u, v = T(0.7), T(-1.3); f(u, v).backward(); print(u.g, v.g)
+h = 1e-5; F = lambda a, b: float(f(T(a), T(b)).v)
+print((F(.7 + h, -1.3) - F(.7 - h, -1.3)) / 2 / h, (F(.7, -1.3 + h) - F(.7, -1.3 - h)) / 2 / h)
+\end{lstlisting}\end{english}
+المشتقّتان من الآلة $-1.325847$ و$0.382328$، والفاحص يوافق عليهما حتّى الرقم العاشر بعد الفاصلة تقريبًا. وعلى الورق: $\partial f/\partial u=v\cos(uv)\,\mathrm e^{\sin(uv)}+\sin v$، و$\partial f/\partial v=u\cos(uv)\,\mathrm e^{\sin(uv)}+u\cos v$. عوّضوا وتأكّدوا. ولم نغيّر في \en{\texttt{backward}} حرفًا: من يضيف عمليّة يضيف قاعدتها فقط.
+\end{enumerate}
+
+\section*{الأسماء ومصادرها}
+الأسماء العربيّة من المعاجم، ومعها الاسم الإنجليزيّ. الرموز: \en{A} المعاجم الموحّدة للمنظّمة العربيّة للتربية والثقافة والعلوم (\en{ALECSO})، و\en{D} مجمع اللغة العربيّة بدمشق، و\en{C} مجمع القاهرة، و\en{S} معجم «سوار» \cite{arabterm}. والشرطة: لم نجد الاسم نفسه في المعاجم، فاستعملنا الشائع مع الإنجليزيّ.
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{3.6cm}ll@{\hspace{3mm}}>{\raggedleft\arraybackslash}p{3.2cm}ll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+الموتِّر & \en{tensor} & \en{D} & قاعدة السلسلة & \en{chain rule} & \en{D S}\\
+الأثر (القرين) & \en{adjoint} & \en{A D} & المصفوفة المنقولة & \en{transposed matrix} & \en{A D}\\
+مخطّط الحساب & \en{computational graph} & \en{--} & العقدة & \en{node} & \en{A}\\
+النمط الأماميّ & \en{forward mode} & \en{--} & الذاكرة & \en{memory} & \en{A}\\
+النمط العكسيّ & \en{reverse mode} & \en{--} & مقاومة الهواء & \en{air resistance} & \en{D C}\\
+الاشتقاق التلقائيّ & \en{automatic differentiation} & \en{--} & موتِّر الإجهاد & \en{stress tensor} & \en{D}\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{lin} S. Linnainmaa, \emph{Algoritmin kumulatiivinen pyöristysvirhe yksittäisten pyöristysvirheiden Taylor-kehitelmänä}, master's thesis, University of Helsinki (1970). Algorithm L, pp.~26--28, program on pp.~58--60. In English: BIT \textbf{16}, 146 (1976). \href{https://doi.org/10.1007/BF01931367}{doi:10.1007/BF01931367}
+\bibitem{gri} A. Griewank, \emph{Who invented the reverse mode of differentiation?}, Documenta Math., Extra Volume ISMP, 389 (2012). The park in Copenhagen is on p.~389, the words of Wolfe on p.~390.
+\bibitem{bs} W. Baur, V. Strassen, \emph{The complexity of partial derivatives}, Theor. Comput. Sci. \textbf{22}, 317 (1983). \href{https://doi.org/10.1016/0304-3975(83)90110-X}{doi:10.1016/0304-3975(83)90110-X}
+\bibitem{bay} A. G. Baydin, B. A. Pearlmutter, A. A. Radul, J. M. Siskind, \emph{Automatic differentiation in machine learning: a survey}, J. Mach. Learn. Res. \textbf{18}(153), 1 (2018). \href{https://arxiv.org/abs/1502.05767}{arXiv:1502.05767}. For further reading.
+\bibitem{jam} A. Jameson, \emph{Aerodynamic design via control theory}, J. Sci. Comput. \textbf{3}, 233 (1988). \href{https://doi.org/10.1007/BF01061285}{doi:10.1007/BF01061285}
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}
+\end{english}\end{thebibliography}
+\end{document}

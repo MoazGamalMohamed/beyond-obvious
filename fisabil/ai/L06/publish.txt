@@ -1,0 +1,52 @@
+# Lecture 6, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: السطر الذي يدرّب كلّ نموذج كبير: الاشتقاق التلقائيّ من الصفر | الذكاء الاصطناعي من الصفر، المحاضرة 6
+TITLE (en): The line that trains every large model: automatic differentiation from scratch | AI from Zero, Lecture 6 (in Arabic)
+
+نموذج فيه مليار مقبض: كم يؤثّر كلّ مقبض في الخطأ الأخير؟ بالطريقة الواضحة تأخذ خطوة تعلّم واحدة ثلاثة وستّين عامًا. وفي سنة 1970 رأى طالب في حديقة أنّ مشية واحدة إلى الوراء تكفي للجميع.
+
+ملفّ المحاضرة، وفيه البراهين كلّها والبرامج والمسائل مع حلولها: https://fisabilalilm.com/ai/6/
+
+هذه المحاضرة السادسة من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من خليّة واحدة إلى نموذج لغويّ صغير تبنيه بنفسك. نتعرّف إلى الموتِّر (tensor)، ونفتح أيّ حساب لنرى مخطّطه (computational graph)، ونبرهن على قاعدة السلسلة إلى الوراء (reverse mode) ولماذا هي أرخص بكثير. ثمّ نبني آلة الاشتقاق التلقائيّ (automatic differentiation) في أقلّ من ستّين سطرًا، ونمتحنها، ونعلّمها أن ترمي كرة في الهواء. وفي النهاية نفتح رسالة سنة 1970 ونجد فيها سطرنا نفسه.
+
+ما تحتاج إليه: المحاضرتان الرابعة والخامسة.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+S. Linnainmaa, master's thesis, University of Helsinki (1970); BIT 16, 146 (1976)
+A. Griewank, Documenta Math., Extra Volume ISMP, 389 (2012)
+W. Baur, V. Strassen, Theor. Comput. Sci. 22, 317 (1983)
+A. G. Baydin et al., J. Mach. Learn. Res. 18(153), 1 (2018), arXiv:1502.05767
+A. Jameson, J. Sci. Comput. 3, 233 (1988)
+
+كلّ عدد في المحاضرة محسوب ببرامجها، وصور الأرقام جُمعت في الجامعة الأمريكيّة بالقاهرة (MADBase).
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Frost Waltz", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الذكاء_الاصطناعي #تعلم_الآلة #بايثون
+
+=== EN ===
+A model has a billion knobs. How much does each one affect the final error? The obvious way needs sixty-three years for a single learning step. In 1970 a student in a park saw that one pass backward is enough for all of them.
+
+The file of the lecture, with all proofs, the programs and the problems with solutions: https://fisabilalilm.com/ai/6/
+
+This is the sixth lecture of a full course on artificial intelligence in standard Arabic with English captions, from one cell to a small language model that you build yourself. We meet the tensor, open any calculation to see its computational graph, and prove the backward rule and why it is so much cheaper. Then we build automatic differentiation in less than sixty lines, test it, and teach it to throw a ball through air. At the end we open the thesis of 1970 and find our own line in it.
+
+What you need: Lectures 4 and 5.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+S. Linnainmaa, master's thesis, University of Helsinki (1970); BIT 16, 146 (1976)
+A. Griewank, Documenta Math., Extra Volume ISMP, 389 (2012)
+W. Baur, V. Strassen, Theor. Comput. Sci. 22, 317 (1983)
+A. G. Baydin et al., J. Mach. Learn. Res. 18(153), 1 (2018), arXiv:1502.05767
+A. Jameson, J. Sci. Comput. 3, 233 (1988)
+
+Every number in the lecture is computed by its programs, and the pictures of digits were collected at the American University in Cairo (MADBase).
+
+Music: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Frost Waltz", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#autograd #backpropagation #artificialintelligence

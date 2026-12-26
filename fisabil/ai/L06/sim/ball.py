@@ -2,7 +2,7 @@
 import json, os, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); from tape import T
-GX, GY, N, DT, k, g = 6.0, 1.05, 120, .01, .021, 9.81          # ring 6 m away, 1.05 m above the hand (3.05 m and 2 m); flight 1.2 s; drag k v^2 per unit mass: rho C A / 2m = 1.2*.5*.0452/(2*.62)
+GX, GY, N, DT, k, g = 6.0, 1.05, 120, .01, .021, 9.81          # ring 6 m away, 1.05 m above the hand (3.05 m and 2 m); flight 1.2 s; drag k v^2 per unit mass: rho C A / 2m = 1.2*.48*.045/(2*.62)
 def fly(vx, vy, path=None):
     x = y = 0.
     for i in range(N): s = (vx ** 2 + vy ** 2) ** .5; ax, ay = s * vx * -k, s * vy * -k - g; x, y = x + vx * DT, y + vy * DT; vx, vy = vx + ax * DT, vy + ay * DT; path is None or path.append([float(getattr(x, 'v', x)), float(getattr(y, 'v', y))])
