@@ -571,13 +571,14 @@ def s_wire(S, T):
     ST = [K.tube("st", [(0, 0, 0), (.02 * math.cos(a), .02 * math.sin(a), .05), (.05 * math.cos(a), .05 * math.sin(a), .10)], .004, cp) for a in (0, 1.2, 2.5, 3.8, 5.1)]
     SP = [(K.prim("ico_sphere", "sp", K.pbr("spk3", (1, .5, .3), .4, emit=(1, .30, .10), es=6.), None, subdivisions=2, radius=.007), i) for i in range(20)]
     HL = K.light("POINT", (0, 0, 0), 0, (1, .4, .15), .03)
+    GR = K.prim("cylinder", "wgr", K.pbr("wrg", (.03, .03, .03), .6, coat=.3), None, radius=.019, depth=.15, vertices=28)      # the insulated end: what he holds (grips.json)
 
     def anim(t, lt, u):
         H.move(t, ())
         n.inputs["Emission Color"].default_value = (.85, .04, .05, 1)
         n.inputs["Emission Strength"].default_value = 1.0
         k = ease(seg(lt, .15, .9))
-        p = Vector((.42, -.50, lerp(.85, 1.42, k)))
+        p = Vector((.40, .02, lerp(.92, 1.24, k)))
         hands(z, HANG, ((p.x, p.y, p.z, .5, .6), (-.34, -.30, 1.10, .3, .3)), min(1, k * 1.6))
         K.face(z, brows=.7, lids=0, jaw=T.amp(t, "Z"), yaw=lerp(-.05, -.22, k), pitch=.02, blink=lt - .7)
         sc.rotation_euler = (.05, .08 * math.sin(lt * 2), 0)
@@ -594,6 +595,8 @@ def s_wire(S, T):
                 b_ = 2 * PI * q / 8
                 WR.data.vertices[j * 8 + q].co = x + Vector((0, .012 * math.cos(b_), .012 * math.sin(b_)))
         WR.data.update()
+        dr = P[m - 5] - P[m - 9]
+        GR.location, GR.rotation_euler = P[m - 7], dr.to_track_quat('Z', 'Y').to_euler()
         tip = c + tipd
         for o in ST:
             o.location, o.rotation_euler = tip, (.2, .5, 0)

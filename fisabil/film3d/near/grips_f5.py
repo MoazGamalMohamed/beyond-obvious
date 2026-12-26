@@ -41,6 +41,7 @@ d.update({
 "f514_monster.s_horror":[B(1,"tp","side",p=(.155,0,.08),nrm=X,w=.16),B(-1,"tp","side",p=(-.155,.05,.08),nrm=(-1,.3,0),w=.16)],
 "f515_summer.s_shout":[B(1,"mg","rod",p=(0,-.20,-.18),axis=Y,r=.016)],
 "f515_summer.s_late":[B(1,"wt","edge",p=(0,0,-.20),nrm=Y,inn=U,w=.06),B(-1,"cne","rod",p=(0,0,-.24),r=.045)],
+"f515_summer.s_wire":[Z(1,"wgr","rod",p=(0,0,0),r=.019)],
 "f515_summer.s_you":[Z(1,"ql","rod",p=(.006,0,.05),r=.008,body=(0,-.12,0))],
 })
 json.dump(d,open(T,'w'),ensure_ascii=False,indent=1)
