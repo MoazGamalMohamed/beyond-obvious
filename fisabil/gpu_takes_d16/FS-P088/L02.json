@@ -1,13 +1,12 @@
 {
  "k": 4,
- "path": "/tmp/takes/FS-P088/L02.c1.wav",
- "score": 1,
+ "score": 3,
  "ear_bad": [],
  "sound": [
   [
    "جُوَّه",
    "not_like_moaz",
-   "said [g h u w a], he says [g uu w aa] (distance 0.9)"
+   "said [g a ww a h], he says [g uu w aa] (distance 0.9)"
   ]
  ],
  "pauses": [],
@@ -15,53 +14,58 @@
  "same": [],
  "vowel": [],
  "heavy_bad": [],
- "hes": [],
+ "hes": [
+  "rushed: 25 phones/s vs line 13"
+ ],
  "unref": [
   "وِوِقِع",
   "رَاسُه"
  ],
  "heard": {
-  "W": "وقع على رأسه جوه المية",
-  "E": "واقع علي راسه جوه الميه",
-  "C": "وقع على رأس جوا المية"
+  "W": "وقع على رأس جوه المي",
+  "E": "واقع علي راسه جوها الميه",
+  "C": "وقع على رأس جوها الميه"
  },
- "phones": "w a < a E a l aa r a < s u g h u w a l m a yy a t",
- "ipa": "w a ʔ a ʕ l a r a s ɡ uː w a a l m iː",
+ "phones": "w a < a E E a l a r a < s u g a ww a h a l m a yy",
+ "ipa": "w a ʔ aː n a r s uː ɡ uː w ħ a l m a",
  "words": [
   [
    "ووقع",
    0.0,
-   0.438
+   0.4
   ],
   [
    "على",
-   0.438,
-   0.618
+   0.4,
+   0.56
   ],
   [
    "راسه",
-   0.618,
-   0.898
+   0.56,
+   0.82
   ],
   [
    "جوه",
-   0.898,
-   1.198
+   0.82,
+   1.24
   ],
   [
    "المَيَّة.",
-   1.198,
-   1.538
+   1.24,
+   1.62
   ]
  ],
- "say": "ووقع عَلَى رَاسُه جوه المية.",
- "i": 2,
+ "say": "ووقع عَلَى رَاسُه جُوَّه المية.",
  "text": "ووقع على راسه جوه المَيَّة.",
- "takes": 2,
- "sec": 104,
- "all_scores": [
-  4,
-  1
- ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-P088_L02_line/L02.c0.wav",
+   "say": "ووقع عَلَى رَاسُه جُوَّه المية.",
+   "pace": 0.18
+  }
+ ]
 }
