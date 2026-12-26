@@ -118,7 +118,7 @@ def shot(c, i, u, d, t):
     elif i == 3:                                 # sunlight has two kinds of rays: one burns, one goes deep
         k = smooth(seg(u, 0.1 * d, 0.7 * d))
         cam(c, 1.0, CX, 1150, t=t); dark(c)
-        c.drawCircle(540, 640 + 0 * k, 90, skia.Paint(AntiAlias=True, Color=col(YEL))); glow_blob(c, 540, 640, 220, YEL, 0.5)
+        c.drawCircle(540, 695, 75, skia.Paint(AntiAlias=True, Color=col(YEL))); glow_blob(c, 540, 695, 190, YEL, 0.5)
         skin(c, 80, 1000, 1060, t, burn=seg(u, 0.3 * d, 0.7 * d))
         rays(c, t, 360, 760, 360, 1060 + 30, YEL, n=3, stop=1.0, gap=60)
         rays(c, t, 720, 760, 720, 1060 + 420 * k, VIO, n=3, stop=1.0, gap=60, sp=1.3)
@@ -176,7 +176,7 @@ def shot(c, i, u, d, t):
 
     if i == 0: C("سنين بتسوق… ودراعك الشمال جنب الشباك", -1.0, px=74)
     elif i == 1: C("جلده بقى أغمق… وأكبر من اليمين", 0.0, px=80)
-    elif i == 2: C("وانت فاكر إن الإزاز حاميك", 0.0, color=RED, px=88)
+    elif i == 2: C("وانت فاكر إن الشباك حاميك", 0.0, color=RED, px=88)
     elif i == 3: C("أشعة بتحرق… وأشعة بتدخل جوه", 0.0, color=YEL, px=82)
     elif i == 4: C("الشباك الجانبي بيعدي اللي بتدخل جوه", 0.0, color=RED, px=72)
     elif i == 5: C("بتعجز الجلد… وتزود خطر سرطان الجلد", 0.0, color=RED, px=72)

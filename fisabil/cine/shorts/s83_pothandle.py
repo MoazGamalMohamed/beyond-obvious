@@ -204,7 +204,7 @@ def shot(c, i, u, d, t):
     elif i == 2: C("شد الحلة… والمية المغلية وقعت عليه", 0.0, color=RED, px=70)
     elif i == 3: C("إيد الحلة على قد طول الطفل بالظبط", 0.0, color=YEL, px=70)
     elif i == 4: C("يشدها… الحلة تتقلب عليه", 0.0, color=RED, px=88)
-    elif i == 5: C("جلد الطفل أرق… بيتحرق أعمق", 0.0, color=RED, px=80)
+    elif i == 5: C("بشرة الطفل أرق… بيتحرق أعمق", 0.0, color=RED, px=80)
     elif i == 6: step(c, u, 1); C("لف إيد الحلة لجوه دايما", 0.3, color=GREEN, px=86)
     elif i == 7: step(c, u, 2); C("اطبخ على العيون اللي ورا", 0.3, color=GREEN, px=86)
     elif i == 8: step(c, u, 3); C("العيال بعيد عن البوتاجاز", 0.3, color=GREEN, px=86)

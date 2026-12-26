@@ -174,7 +174,7 @@ def shot(c, i, u, d, t):
     elif i == 3: C("السلالم بتتحرك… والجنب ثابت", 0.0, color=YEL, px=84)
     elif i == 4: C("والموتور ما بيقفش", 0.0, color=RED, px=104)
     elif i == 5: C("بيسحب أي حاجة لتحت", 0.0, color=RED, px=100)
-    elif i == 6: step(c, u, 1); C("اقف في نص السلمة", 0.3, color=GREEN, px=100)
+    elif i == 6: step(c, u, 1); C("اقف في نص السلم… بعيد عن الجنب", 0.3, color=GREEN, px=80)
     elif i == 7: step(c, u, 2); C("اربط رباط جزمتك… ولم هدومك", 0.3, color=GREEN, px=82)
     elif i == 8: step(c, u, 3); C("زرار الوقوف الأحمر", 0.3, color=GREEN, px=100)
     elif i == 9: C("الأطفال… إيدهم في إيدك", 0.0, color=GREEN, px=96)

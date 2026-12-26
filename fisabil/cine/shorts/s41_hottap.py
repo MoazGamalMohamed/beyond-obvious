@@ -183,10 +183,10 @@ def shot(c, i, u, d, t):
 
     if i == 0: C("فتحت الحنفية السخنة على الآخر", -1.0, px=80)
     elif i == 1: C("مد إيده… قبل ما تجرب المية", 0.0, color=RED, px=86)
-    elif i == 2: C("في ثانية… جلده اتحرق", 0.0, color=RED, px=100)
+    elif i == 2: C("في ثانية… إيده اتحرقت", 0.0, color=RED, px=100)
     elif i == 3: C("السخان: مية على " + deg(60), 0.0, color=YEL, px=96)
     elif i == 4: C("إيدك تتحرق في خمس ثواني", 0.0, color=RED, px=96)
-    elif i == 5: C("جلد الطفل أرق… بيتحرق أسرع", 0.0, color=YEL, px=84)
+    elif i == 5: C("بشرة الطفل أرق… بيتحرق أسرع", 0.0, color=YEL, px=84)
     elif i == 6: step(c, u, 1); C("البارد الأول… وبعدين السخن", 0.3, color=GREEN, px=86)
     elif i == 7: step(c, u, 2); C("جرب المية بكوعك", 0.3, color=GREEN, px=100)
     elif i == 8: step(c, u, 3); C("ما تسيبش طفل لوحده في البانيو", 0.3, color=GREEN, px=80)
