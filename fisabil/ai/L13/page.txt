@@ -1,0 +1,18 @@
+title | شبكة تقرأ خطّ اليد: ندرّبها ونفتحها ونخدعها | A network that reads handwriting: train it, open it, fool it
+question | شبكة تقرأ 98 رقمًا من كلّ 100 صحيحًا. ومع ذلك ترى الخمسة فتقول: صفر، وهي واثقة. فماذا تعلّمت حقًّا؟ | A network reads 98 of 100 digits correctly. Yet it sees a five and says zero, and it is sure. So what did it really learn?
+needs | الضجيج وجذر العدد من المحاضرة السابعة، والعظمى اللّيّنة من التاسعة، والشبكة من الحادية عشرة، والانتشار العكسيّ من الثانية عشرة | Noise and the square root from Lecture 7, softmax from Lecture 9, the network from Lecture 11, backpropagation from Lecture 12
+result | ميل مئة صورة بالقرعة يصيب في المتوسّط، وضجيجه ينقص مع جذر العدد (stochastic gradient descent) | The slope from a hundred pictures drawn by lot is right on average, and its noise falls with the square root of the number (stochastic gradient descent)
+result | الكرة ترتجف حول القاع، وحرارتها معدّل التعلّم مقسومًا على حجم الحزمة | The ball trembles around the bottom; its temperature is the learning rate over the batch size
+result | ثلاث مجموعات من أناس مختلفين: تدريب وتحقّق واختبار يُفتح مرّة واحدة | Three sets from different people: training, validation, and a test opened once
+result | ما يتعلّمه كلّ عصبون في الطبقة الأولى مجموع صور رآها، والمعرفة موزّعة على الجميع | What each neuron of the first layer learns is a sum of pictures it saw, and the knowledge is shared by all
+result | تغيير صغير متّفق في كلّ نقطة يجمع أثره، فيخدع الشبكة (adversarial example) | A small change that agrees in every dot adds up, and fools the network (adversarial example)
+result | ثقة الشبكة مقارنة بين عشرة أجوبة، لا شهادة على الحقيقة | The confidence of the network compares ten answers; it does not testify to the truth
+contents | النصّ الكامل مع أربع مبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with four theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
+code | تدريب شبكة 784-128-10 في ثوان، وقياس ضجيج الميل، ورسم الأوزان، وقطع العصبونات، وصنع الأمثلة المخادعة، وكلّ الأشكال | Training a 784-128-10 network in seconds, measuring the noise of the slope, drawing the weights, cutting neurons, making adversarial examples, and all figures
+chapter | اللغز: نقطة ودائرة | The puzzle: a dot and a circle
+chapter | ملعقة من القدر | A spoon from the pot
+chapter | البرنامج كلّه | The whole program
+chapter | نفتحها | We open it
+chapter | نخدعها | We fool it
+chapter | متى لا نصدّقها؟ | When not to trust it?
+chapter | السبّورة كلّها | The whole board

@@ -1,0 +1,73 @@
+1|A small dot, and a circle. This is our zero, and this is our five. Every child can tell them apart.
+2|Today we write a network that reads handwriting. It gets ninety-eight of every hundred digits right, written by people whose hand it has never seen.
+3|Then we asked: where does it go wrong most often? The answer is strange. It sees a five, and says zero!
+4|How can it confuse a circle with a dot? Look at the zero we gave it. It is not a dot. It is a blob that fills the frame!
+5|Before the learning began, someone enlarged every digit until it filled the same box. So the size was lost. And what is lost before learning, learning cannot bring back.
+6|The machine does not see what we wrote. It sees what we gave it. So we have three questions today. How do we train it in seconds?
+7|What does each neuron inside it ask?
+8|And when should we not believe it?
+101|What do we want now? A cheaper step. In the last lecture, every step read sixty thousand pictures.
+102|When you cook soup and want to know how salty it is, you don't drink the pot! You stir it, then taste a spoonful.
+103|The slope is like the salt. It is an average. Each picture has its own slope, and the slope of the loss is the average of them all.
+104|So we draw a hundred pictures by lot, and average only those. The lot is the stirring of the pot.
+105|Every picture has the same chance. If we repeated the draw many times, the true slope would come out on average. We err, but we don't lean to one side.
+106|How much do we err? We learned it in Lecture 7: the noise goes as one over the root of the number. A hundred times more pictures, only ten times more precision. A losing deal!
+107|A question. We have fifty thousand pictures. Either one exact step, or five hundred approximate steps. The price is the same. Who wins?
+108|The exact one is still wrong in seventy-five of a hundred. The approximate one has reached three! Don't compute the direction to the last digit. Walk, then look.
+109|This is called stochastic gradient descent.
+110|The hundred is a mini-batch, and one pass over all the pictures is an epoch.
+111|The physicist has seen this before. A grain in still water, pushed by molecules from every side. Brownian motion. It does not stop at the bottom. It trembles around it.
+112|And trembling is heat. It grows with the learning rate, and falls with the batch size. If we want to settle at the bottom, we cool down: we shrink the step.
+201|What do we want now? To write the program from start to end. And we begin with honesty, before the weights.
+202|Fifty thousand pictures for learning. Ten thousand for validation, to choose with. And ten thousand for the truth, in a sealed envelope.
+203|We divide the people, not the pictures! If it saw your hand in training and we then tested it on your hand, the exam would be leaked.
+204|The network: seven hundred and eighty-four inputs, one for each dot. Then a hundred and twenty-eight askers. Then ten answers. About a hundred thousand knobs.
+205|The program: shuffle the pictures. Take a hundred. Compute the slopes with one walk back, as we wrote in the last lecture. Step down. Repeat.
+206|Why a hundred and twenty-eight? We asked the validation set. With eight askers, it errs in three of a hundred. With this one, in fewer than two.
+207|And when do we stop? The training error falls toward zero. The validation error falls, then trembles. It is smallest at the thirteenth epoch. So we take the weights from there.
+208|Now we open the envelope. Once. Nineteen errors in every thousand. And the whole training took six seconds!
+209|These are its errors. Some of them puzzle even us! Others are clear to any eye. So why did it err? To know, we have to open the network itself.
+301|What do we want now? To see what each neuron asks. And we are lucky: it has as many weights as the picture has dots. So we draw them as a picture!
+302|Gold says: I want ink here. Blue says: I don't want it here.
+303|But we see nothing but noise! That is the random draw we started from. So we subtract the start, and what it learned remains.
+304|And what is that? From the last lecture: each step adds delta times the input. And the input is a picture! So all it learned is a sum of pictures it saw, some added and some subtracted.
+305|In the pictures there are fifty-seven dots that ink never touched. So their weights never moved. What it never saw, it learned nothing about.
+306|Look at this asker. It asks: is there ink in the middle? It shouts at a zero and sleeps at a five. This one asks about an upright stroke. And this one about the roof of the six.
+307|We did not write a single one of these questions! But let us not make it prettier than it is: for most askers, we find no name for their question.
+308|A question. If we cut out one asker, which digit does the network forget?
+309|Almost nothing! We cut a quarter of them, and the error becomes four in a hundred. Half of them: thirteen. There is no neuron for the five. The knowledge is spread over all of them.
+310|And what did the askers do to the pictures? They moved the points, as we said with the staircase lamp. The digits were mixed together. Now each digit is closer to its own kind and further from the others.
+401|What do we want now? To fool it. Whoever does not know how their machine is fooled does not know what it learned.
+402|On the way back, we stopped at the first weights. Let us cross one more wire, to the picture itself. Then we know for each dot: if we brighten it a little, does the loss go up or down?
+403|Now we change each dot by only one tenth of the way from black to white. In the direction that hurts.
+404|Here it is. We see a five. The machine says: zero. And it is ninety-seven per cent sure!
+405|A question. If we changed each dot by the same amount, but by lot, what would happen?
+406|Almost nothing. Three errors in a hundred. But on purpose, eighty-one! The same amount. So where is the secret?
+407|The secret is in the sum. The asker adds up the effect of seven hundred and eighty-four dots. By lot, some push here and some push there, and only the root of the number remains.
+408|On purpose, they all push the same way. So we collect the whole number. We measured the difference in our network: twenty-one times!
+409|The physicist knows this. Light waves without order give a lamp. Waves that agree give a laser.
+410|This is what Goodfellow and his two colleagues said in 2014: the cause is that the network is nearly linear. Such a picture is called an adversarial example.
+501|What do we want now? To know its limits. And we begin with something that would not fool a child.
+502|We move the digit by two dots. We change nothing in it. And it errs in eighteen of a hundred. Four dots? Sixty-three!
+503|Because every asker asks about a place: is there ink at this dot? When the digit moves, it becomes a different picture that the asker never saw.
+504|The cure? We train it on pictures that move. This is called data augmentation.
+505|Then the error at two dots falls below two. But it memorized each place on its own. Move the digit by six, and it is lost again. We want a neuron that does not care about the place. And we will build it!
+506|Now we give it pure noise. There is no digit in it. It says: this is a zero. And it is ninety-nine per cent sure!
+507|Because softmax shares out one whole among ten answers. None of them says: I don't know. So the confidence is a comparison among the ten, not a testimony to the truth.
+508|So we allow it to be silent. If its confidence is below ninety-five per cent, it hands the picture to a person. It is silent on six of a hundred, and its error on the rest falls to a quarter.
+509|That is how it entered the banks. In 1998, LeCun and his colleagues wrote about a machine that reads millions of checks every day. What it doubts, a person reads.
+510|But this does not protect it from noise, nor from the adversarial example. It is sure in front of both. Confidence is one thing, and truth is another.
+601|This is the whole board. Let us return to our three questions.
+602|How do we train it in seconds? With a spoon from the pot. A hundred pictures by lot, a step, and another hundred.
+603|What does each neuron ask? A question it gathered from the pictures it saw. And the knowledge is with all of them together.
+604|When should we not believe it? When we show it what it has not seen. A digit that moved, or noise, or a picture made to fool it.
+605|The thread that joins it all: the machine is a mirror of what we gave it. It knows what is inside, and does not know that there is anything outside.
+606|We open the ledger of debts. Questions the machine learns by itself? Paid. The sleeping rectifier and the fading message are waiting. And we write a new debt: a neuron that does not care about the place.
+607|Close your notebook now. Three questions from memory.
+608|First: why do five hundred approximate steps beat one exact step?
+609|Second: a dot that no ink touched in all the training pictures. What happens to its weights? And why?
+610|Third: why is a change we can hardly see enough to fool it?
+611|If you answered in your own words, the lecture is yours. If you stumbled, you know which minute to go back to.
+612|In the lecture file you will find all the proofs, problems with their solutions, and the full program. Train your own network tonight. Six seconds!
+613|In the next lecture we ask: why does training sometimes succeed and sometimes collapse? And we wake the sleepers.
+614|Until then, if a machine tells you "I am sure", ask it: what have you seen before? Goodbye.
