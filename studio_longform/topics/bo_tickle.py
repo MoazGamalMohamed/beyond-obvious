@@ -64,7 +64,9 @@ PAL = {   # Beyond Obvious: deep plum night, warm pink, signature yellow
 CLIPS = {
     # NASA (public domain) + Commons; Commons clips go through lf_prefetch (Wikimedia throttles runners). clip:key@seconds
     "robohand": dict(url="http://images-assets.nasa.gov/video/ksc_082710_robonaut/ksc_082710_robonaut~orig.mp4",
-                     credit="NASA Kennedy Space Center, Robonaut 2 (public domain)", ss=20.5, t=8.0),
+                     credit="NASA Kennedy Space Center, Robonaut 2 (public domain)", ss=24.85, t=1.1),   # hand only: NASA lower-third title + logo 19.5-24 s
+    "robolab":  dict(url="http://images-assets.nasa.gov/video/ksc_082710_robonaut/ksc_082710_robonaut~orig.mp4",
+                     credit="NASA Kennedy Space Center, Robonaut 2 (public domain)", ss=29.2, t=6.5),   # whole robot in the lab, clean to 41 s
     "robo2":    dict(url="http://images-assets.nasa.gov/video/ksc_082710_robonaut/ksc_082710_robonaut~orig.mp4",
                      credit="NASA Kennedy Space Center, Robonaut 2 (public domain)", ss=86.0, t=7.0),
     "ape":      dict(file="File:2023-08-18 ZOO LJUBLJANA - Pan troglodytes.webm"),
@@ -134,7 +136,7 @@ SCRIPT = [
     S("week", "chapter", "", idx=2, hold=2.4),
     S("week", "shot",
       "In the late nineteen nineties, a team at University College London decided to test this with a robot.",
-      imgs=["clip:robohand@1"]),
+      imgs=["clip:robohand@0*0.3", "clip:robolab@0*0.8"]),
     S("week", "shot",
       "You hold a little handle and move it. A robot arm copies your movement and strokes a piece of foam across the palm of your other hand. You're tickling yourself, just through a machine.",
       imgs=["clip:robo2@1"]),
@@ -146,7 +148,7 @@ SCRIPT = [
       viz="robot"),
     S("week", "shot",
       "Twisting the direction of the stroke did the same thing. Anything that made the touch stop matching the prediction brought the tickle back.",
-      imgs=["clip:robohand@4"]),
+      imgs=["clip:robolab@3*0.8"]),
     S("week", "shot",
       "Three tenths of a second is about the time it takes to blink. That's how tight the prediction is. Your brain doesn't just know what you'll feel, it knows when, almost to the blink.",
       viz="robot"),
@@ -270,7 +272,7 @@ Sources: Blakemore, Wolpert & Frith, Nature Neuroscience 1998; Blakemore, Frith 
 TAGS = "#brain #neuroscience #science #tickle #beyondobvious"
 
 THUMB = {
-    "img": "clip:robohand@3",
+    "img": "clip:robohand@0.5",
     "lines": [("YOU CAN'T", "F4F7FB"), ("TICKLE YOURSELF", "FFC23D")],
     "sub": "Your brain knows why.",
     "size": 118,
