@@ -1,28 +1,17 @@
 {
- "k": 6,
- "path": "/tmp/takes/FS-B23_r/L05.c0.wav",
+ "k": 5,
  "score": 4,
  "ear_bad": [],
  "sound": [
   [
    "جَرَّبْهَا",
    "not_like_moaz",
-   "said [g a rr a b a h a], he says [b i a rr a b a] (distance 0.9)"
-  ],
-  [
-   "دِلْوَقْتِي",
-   "not_like_moaz",
-   "said [d i r w a < t i], he says [b i l w a E] (distance 1.4)"
+   "said [j a rr a b a h aa], he says [b i a rr a b a] (distance 0.9)"
   ],
   [
    "إِيدَك",
    "not_like_moaz",
-   "said [< ii * aa k i], he says [< ii d a] (distance 1.0)"
-  ],
-  [
-   "وِاكْتِبْلِنَا",
-   "not_like_moaz",
-   "said [w i k t i b l i n a], he says [w a k t i b l i n a] (distance 1.0)"
+   "said [< ii * aa k], he says [< ii d a] (distance 0.9)"
   ]
  ],
  "pauses": [],
@@ -30,64 +19,79 @@
  "same": [],
  "vowel": [],
  "heavy_bad": [],
- "hes": [],
- "unref": [],
+ "hes": [
+  "rushed: 29 phones/s vs line 18"
+ ],
+ "unref": [
+  "وِقُولِّنَا"
+ ],
  "heard": {
-  "W": "جربها دلوقتي على إيدك وكتب لنا حسيت بإيه",
-  "E": "جربها دلوقتي علي ايدك واكتبلنا حسيت بايه",
-  "C": "جربها دلوقتي على إيدك وإكتبلنا حسيت بإيه"
+  "W": "جربها على إيدك وقل لنا حسيت بإيه",
+  "E": "جربها علي ايدك و قولنا حسيت بايه",
+  "C": "جربها على إيدك ويقولنا حسيت بإيه"
  },
- "phones": "g a rr a b a h a d i r w a < t i E a l aa < ii * aa k i w i k t i b l i n a H a ss I d b i < i",
- "ipa": "ɡ ɔ r ɔ b a d i r u w a t aː l a iː d a k w i k t i b l e n a ħ a s s i d b i iː",
+ "phones": "j a rr a b a h aa E a l aa < ii * aa k w a < u ll i m a H a ss I d b i < i",
+ "ipa": "ɡ a r ɔ b h aː l a ʔ iː d a k u u l i n a ħ a s i d b iː",
  "words": [
   [
    "جرّبها",
    0.0,
-   0.42
-  ],
-  [
-   "دلوقتي",
-   0.42,
-   0.76
+   0.41
   ],
   [
    "على",
-   0.76,
-   0.9
+   0.41,
+   0.55
   ],
   [
    "إيدك",
-   0.9,
-   1.22
+   0.55,
+   0.87
   ],
   [
-   "واكتبلنا",
-   1.22,
-   1.58
+   "وقولنا",
+   0.87,
+   1.17
   ],
   [
    "حسيت",
-   1.72,
-   2.12
+   1.27,
+   1.63
   ],
   [
    "بإيه!",
-   2.12,
-   2.48
+   1.63,
+   1.91
   ]
  ],
- "say": "جربها دلوقتي عَلَى إِيدَك، وِاكْتِبْلِنَا حَسِّيت بِإِيه!",
+ "say": "جَرَّبْهَا عَلَى إِيدَك، وِءُولِّنَا حَسِّيت بِإِيه!",
  "i": 5,
- "text": "جرّبها دلوقتي على إيدك… واكتبلنا حسيت بإيه!",
- "takes": 6,
- "sec": 348,
+ "text": "جرّبها على إيدك… وقولنا حسيت بإيه!",
+ "takes": 12,
+ "sec": 9504,
  "all_scores": [
+  10,
   4,
-  9,
+  12,
+  10,
   5,
+  7,
+  10,
+  12,
+  13,
   11,
   6,
-  9
+  6
  ],
- "model": "/tmp/m/mergedM3"
+ "model": "/tmp/m/mergedM3",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-B23_L05_line/L05.wav",
+   "say": "جَرَّبْهَا عَلَى إِيدَك، وِءُولِّنَا حَسِّيت بِإِيه!",
+   "pace": 0.11
+  }
+ ]
 }
