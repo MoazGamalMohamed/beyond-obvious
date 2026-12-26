@@ -35,6 +35,12 @@ def quote(k, w, jour, date, title, auth, text, phrases, dpi=300, wide=0):
     save(k, im.crop(box), marks)
 
 
+def short(k, w, text, phrases=(), wide=0):                                  # a few words of a paper that is not free to copy, set in type; the full reference stands beside the card on the board
+    global PRE; keep = PRE; PRE = keep.split('{\\footnotesize')[0].replace('\\pagestyle', '\\usepackage{lmodern}\\pagestyle') + '%.0s%.0s%.0s%.0s{\\LARGE\\raggedright %s\\par}\\end{document}'
+    try: quote(k, w, '', '', '', '', text, phrases, wide=wide)
+    finally: PRE = keep
+
+
 def cut(k, pdf, page, box, marks, dpi=300, wipe=()):                     # box in shares of the page, marks in shares of the cutting; wipe = corners (shares of the cutting) painted white: the letter of a neighbouring panel
     f = tempfile.mkdtemp() + '/p'; subprocess.run(['pdftoppm', '-r', str(dpi), '-f', str(page), '-l', str(page), '-png', '-singlefile', D + pdf, f], check=True, stderr=subprocess.DEVNULL); im = Image.open(f + '.png').convert('RGB'); W, H = im.size
     c = im.crop([int(v) for v in (box[0] * W, box[1] * H, box[2] * W, box[3] * H)])

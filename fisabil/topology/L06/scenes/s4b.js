@@ -28,7 +28,7 @@ const echo = () => {
 // ---- 418: their figure and our computer ----
 const PE = plotBox(1090, 330, 700, 530, [0, 4.6], [0, 9.6]);
 const line2 = () => {
-  const E = SIM.slow.echo; page(3, A`نريد: الطور أمام المساحة`); const h = 700, wd = h * ratio('zline'); card('zline', 130 + wd / 2, 640, wd, fade('418', 'w1', .5), { rot: 0 }); put(A`{m|\text{Leek et al. (2007), Fig. 3}}`, 130 + wd / 2, 1050, 44, { al: 'c', c: K.s, a: fade('418', 'w2') });
+  const E = SIM.slow.echo; page(3, A`نريد: الطور أمام المساحة`); const h = 700, wd = h * ratio('zline'); card('zline', 130 + wd / 2, 640, wd, fade('418', 'w1', .5), { rot: 0 }); put(A`{m|\text{Measured points: Leek et al. (2007), Fig. 3}}`, 130 + wd / 2, 1050, 44, { al: 'c', c: K.s, a: fade('418', 'w2') });
   if (on('418', 'w8', -.1)) { alpha(fade('418', 'w8', .3), () => { PE.frame({ xt: [0, 1, 2, 3, 4], yt: [0, 3, 6, 9], z: 52 }); put(A`المساحة {m|\Omega}`, 1790, 1010, 70, { c: AR }); put(A`الطور {m|(\mathrm{rad})}`, 1090, 300, 70, { al: 'l' }); }); line([[PE.x(0), PE.y(0)], [PE.x(4.6), PE.y(9.2)]], { c: RC, w: 6, p: q('418', 'w8', .7) }); let turn = 0, last = 0; E.forEach((v, i) => { let ph = TAU - v[1]; while (ph + turn < last - .5) turn += TAU; ph += turn; last = ph; const k = pop('418', .55 + .035 * i, .3); if (k > 0) dot(PE.x(v[0]), PE.y(ph), 16 * k, K.w); }); wr(A`حاسوبنا، مع الاهتزاز`, 1770, 800, 66, '418', 'w10', {}); }
 };
 
