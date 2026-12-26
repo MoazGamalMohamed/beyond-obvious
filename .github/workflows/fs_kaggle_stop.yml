@@ -1,0 +1,36 @@
+name: FS - stop a Kaggle voice kernel (one-off)
+# Stops ONE Fi Sabil voice kernel (fs-voice-*) by deleting it, so its GPU session frees up. Never other kernels.
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'kernel slug, must start with fs-voice-'
+        required: true
+jobs:
+  stop:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Stop kernel
+        env:
+          SLUG: ${{ inputs.slug }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          case "$SLUG" in fs-voice-*) ;; *) echo "refusing: not an FS voice kernel"; exit 1;; esac
+          pip -q install kaggle kagglesdk
+          python3 - <<'PY'
+          import os
+          from kagglesdk import KaggleClient
+          from kagglesdk.kernels.types.kernels_api_service import ApiDeleteKernelRequest, ApiGetKernelSessionStatusRequest
+          u=os.environ["KAGGLE_USERNAME"].strip(); tok=os.environ.get("KAGGLE_API_TOKEN","").strip(); key=os.environ.get("KAGGLE_KEY","").strip()
+          kw=dict(api_token=tok) if tok else dict(username=u,password=key)
+          c=KaggleClient(**kw)
+          if True:
+              s=ApiGetKernelSessionStatusRequest(); s.user_name=u; s.kernel_slug=os.environ["SLUG"]
+              try: print("status before:", c.kernels.kernels_api_client.get_kernel_session_status(s).status)
+              except Exception as e: print("status err", e)
+              r=ApiDeleteKernelRequest(); r.user_name=u; r.kernel_slug=os.environ["SLUG"]
+              print("delete:", c.kernels.kernels_api_client.delete_kernel(r))
+          PY
+          kaggle kernels list --mine --sort-by dateRun --page-size 8 --csv || true
