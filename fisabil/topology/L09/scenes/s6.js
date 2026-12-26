@@ -1,5 +1,5 @@
 // s6.js: lines 601-620, the whole board: three ideas with their pictures, the ledger, three questions from memory, four papers, the files, the walk round the well
-import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rrect, back, clip } from 'board';
+import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rrect, back, clip, wd } from 'board';
 import { paid, page, wr, pop, fade, tick, atom, bridge, glow, peg, card, dossier, TM, electron, gapBox, handOf, mute, scissors, linT, w, src, IN, OUT, HC, AA, BB, WOOD, INK, RS, DL, SEA } from './kit.js'; import { lonely } from './s4.js'; const P6 = 9;
 // two hands from the two neighbours that cancel on the atom between them
 const silent = (x, y, r, k) => { for (const u of [-1, 1]) { bridge(x + u * r * 2.5, y, x, y, u < 0 ? .5 : 1, u < 0 ? IN : OUT, { w: r * .8 }); handOf(x + u * r * 2.6, y, r * .92, u < 0 ? .95 : -.95 * k, AA); } atom(x, y, r * .55, 1); mute(x, y - r * 1.35, r / 44, 1); };
@@ -10,7 +10,7 @@ const whole = () => {
   const sw = fade('601', .02) * (1 - fade('602', -.05)); if (sw > 0) { const u = linT(at('601', .1), at('601', 'e')) * 2, y = lerp(Y[0], Y[1], ss(.1, .9, u)) + (Y[2] - Y[1]) * ss(1.1, 1.9, u); rrect(70, y - 128, 1828, 252, 22, B.rgba(K.y, .09 * sw), { s: B.rgba(K.y, .5 * sw), w: 3 }); }
   Y.forEach((y, i) => { const a = fade('601', .01 + .07 * i); alpha(a * (on(id[i]) ? 1 : .5), () => { icon[i](); num(i + 1, 1872, y + 18, 60, { al: 'c', c: K.s }); }); if (i < 2) line([[80, y + 135], [1850, y + 135]], { c: K.d, w: 2, p: q('601', .1, 1) }); });
   wr(A`على الطرف ساكن يحبسه الصمت`, 1490, 262, 72, '602', 'w2', { c: K.y }); wr(A`عدد الداخل هو عدد السكّان`, 1490, 526, 72, '604', 'w2', { c: K.y }); wr(A`حول السوليتون نصف`, 1490, 802, 72, '606', 'w2', { c: K.y });
-  wr(M`a_{n+1}=-\frac{\Te{t_1}}{\Pu{t_2}}\,a_n`, 95, 300, 70, '602', 'w5', { al: 'l', d: 1.2 }); wr(M`\Rd{N}=\Y{w}`, 95, 580, 96, '604', 'w4', { al: 'l', d: .9 }); wr(M`Q=-\frac{\Cy{\Delta\theta}}{2\pi}`, 95, 850, 72, '606', 'w4', { al: 'l', d: 1.2 });
+  wr(M`a_{n+1}=-\frac{\Te{t_1}}{\Pu{t_2}}\,a_n`, 95, 300, 70, '602', 'w5', { al: 'l', d: 1.2 }); wr(A`{r|السكّان} {m|\Y{w}=}`, 95 + wd(A`{r|السكّان} {m|\Y{w}=}`, 92), 580, 92, '604', 'w4', { d: .9 }); wr(M`Q=-\frac{\Cy{\Delta\theta}}{2\pi}`, 95, 850, 72, '606', 'w4', { al: 'l', d: 1.2 });
   wr(A`عند كلّ باب يلتقي عقربان متعاكسان`, 1490, 378, 60, '603', 'w3', { c: K.g }); wr(A`لا تخفي الحافّة ما في الداخل`, 1490, 648, 60, '605', 'w3', { c: K.g }); wr(A`الشحنة من البحر كلّه، لا من إلكترون واحد`, 1490, 918, 60, '607', 'w3', { c: K.g });
 };
 // ---- 608-609: the ledger ----
