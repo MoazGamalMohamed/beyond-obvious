@@ -66,7 +66,7 @@ export function rrect(x, y, w, h, r, c, o = {}) { g.save(); if (o.a != null) g.g
 // plot frame: X(v), Y(v) map values to pixels
 export function axes(x, y, w, h, r, o = {}) {
   const X = v => x + (v - r[0]) / (r[1] - r[0]) * w, Y = v => y + h - (v - r[2]) / (r[3] - r[2]) * h, p = o.p ?? 1, c = o.c || K.s;
-  if (p > 0) { line([[x, y], [x, y + h], [x + w, y + h], [x + w, y], [x, y]], { c, w: 2.5, p }); alpha(ss(.6, 1, p), () => { (o.xt || []).forEach(([v, m]) => { line([[X(v), y + h], [X(v), y + h - 10]], { c, w: 2.5 }); m && put(m, X(v), y + h + 40, o.z ?? 32, { al: 'c', c: K.w }); }); (o.yt || []).forEach(([v, m]) => { line([[x, Y(v)], [x + 10, Y(v)]], { c, w: 2.5 }); m && put(m, x - 14, Y(v) + 11, o.z ?? 32, { al: 'r', c: K.w }); }); }); }
+  if (p > 0) { line([[x, y], [x, y + h], [x + w, y + h], [x + w, y], [x, y]], { c, w: 2.5, p }); alpha(ss(.6, 1, p), () => { (o.xt || []).forEach(([v, m]) => { line([[X(v), y + h], [X(v), y + h - 10]], { c, w: 2.5 }); m && put(m, X(v), y + h + (o.dy ?? 40), o.z ?? 32, { al: 'c', c: K.w }); }); (o.yt || []).forEach(([v, m]) => { line([[x, Y(v)], [x + 10, Y(v)]], { c, w: 2.5 }); m && put(m, x - 14, Y(v) + 11, o.z ?? 32, { al: 'r', c: K.w }); }); }); }
   return { X, Y };
 }
 export const clip = (x, y, w, h, f) => { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); f(); g.restore(); };
