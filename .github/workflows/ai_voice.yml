@@ -45,6 +45,10 @@ jobs:
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q voxcpm==2.0.3 transformers librosa soundfile onnxruntime scipy huggingface_hub
           pip list 2>/dev/null | grep -iE "^(torch|torchaudio|transformers|numpy|librosa|onnxruntime|voxcpm) "
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: voice-models-1
       - name: Models
         run: |
           mkdir -p "$RUNNER_TEMP/w"
@@ -55,7 +59,7 @@ jobs:
           def again(f, *a):
               for k in range(6):
                   try: return f(*a)
-                  except Exception as e: print(k, repr(e)[:300], flush=True); time.sleep(20 * (k + 1))
+                  except Exception as e: print(k, repr(e)[:300], flush=True); time.sleep(60 * (k + 1))
               return f(*a)
           for r in ('openbmb/VoxCPM2', 'MostafaMaroof/w2v-bert-2.0-arabic-phoneme-asr', 'MostafaMaroof/wav2vec2-arabic-phoneme-asr'): again(s, r)
           shutil.copy(again(h, 'Wespeaker/wespeaker-voxceleb-resnet34-LM', 'voxceleb_resnet34_LM.onnx'), '$RUNNER_TEMP/w/spk.onnx')"
