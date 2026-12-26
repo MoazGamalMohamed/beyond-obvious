@@ -503,14 +503,11 @@ def s_cry(S, T):
         va.data[i].color = (q, q * .92, q * .90, 0)
     g = headless((1.35, 6.2, -.25))
     E = K.empty("fm", (1.35, 6.2, -.25))
-    ey = Z5.eyes(E, .24, .36, -2.12, 1.05)
-    lm = K.pbr("fml2", (.17, .13, .125), .95, bump=1., bscale=5)
+    ey = Z5.eyes(E, .30, .31, -2.12, 1.02)                   # wide open, with brows and a mouth: a face at first sight
+    lm = K.pbr("fml2", (.055, .05, .06), .95, bump=1., bscale=5)
     for q in (-1, 1):
-        P = K.empty("fl", (q * .36, -2.12, 1.05), E)
-        m = K.prim("uv_sphere", "l", lm, P, scale=(.28, .20, .30), segments=48, ring_count=32)
-        for w in m.data.vertices:
-            w.co.z = max(w.co.z, .02)
-        P.rotation_euler = (.75, 0, 0)
+        K.prim("cube", "l", lm, E, loc=(q * .36, -2.40, 1.42), rot=(0, q * .42, 0), scale=(.27, .07, .055), bevel=.04, size=2)
+    K.tube("mo", [(.30 * math.sin(a), -2.62 - .06 * math.cos(a), .24 + .17 * math.cos(a)) for a in [(-1 + i / 8) * 1.25 for i in range(17)]], .045, lm, E)
     BA = K.empty("ba", (1.35, 6.2, 1.36))                    # a bandage, as if that helped
     wh = K.pbr("swh", (.92, .90, .84), .7)
     for q in (-1, 1):
@@ -521,12 +518,13 @@ def s_cry(S, T):
     V.lathe("h0", [(0, .0), (.02, .03), (.035, .06), (.035, .20), (.085, .25), (.085, .28), (0, .285)], me, SC, n=30)
     K.tube("h1", [(.042 * math.cos(a), .042 * math.sin(a), .05 + .010 * a) for a in [i * PI / 6 for i in range(28)]], .007, me, SC)
     tr = K.pbr("drp", (.7, .85, 1), .02, coat=1., alpha=.75, emit=(.5, .7, 1), es=.15)
+    tb = K.pbr("drb", (.10, .42, .95), .05, coat=1., emit=(.1, .4, 1), es=.35)
     TE = [(K.prim("uv_sphere", "te", tr, None, scale=(.028, .028, .040), segments=20, ring_count=12), i / 5, 1 if i % 2 else -1) for i in range(10)]
-    TM = [(K.prim("uv_sphere", "tm", tr, None, scale=(.07, .07, .10), segments=20, ring_count=12), i / 3, 1 if i % 2 else -1) for i in range(6)]
+    TM = [(K.prim("uv_sphere", "tm", tb, None, scale=(.055, .055, .09), segments=20, ring_count=12), i / 3, 1 if i % 2 else -1) for i in range(6)]
     P = puffs(16, "smd", (.30, .25, .26), .8)
     K.light("AREA", (-3, -4, 4), 230, (1, .78, .60), 1.4, (0, 0, 1))
     K.light("AREA", (3.5, 3, 3.5), 330, (1, .32, .12), 2, (0, 0, 1))
-    K.light("AREA", (0, 1.5, 3.0), 160, (1, .75, .62), 1.2, (1.35, 4.6, .9))
+    K.light("AREA", (0, 1.5, 3.0), 190, (.62, .80, 1), 1.2, (1.35, 4.6, .9))
 
     def anim(t, lt, u):
         s = math.sin(lt * 13)
@@ -539,8 +537,8 @@ def s_cry(S, T):
             o.location = (-.70 + q * (.20 + .26 * w), -.40 - .1 * w, 1.36 + .25 * w - 1.35 * w * w)
         for o, p, q in TM:
             w = (lt * .45 + p) % 1
-            o.location = (1.35 + q * .42, 3.86 - .55 * w, 1.0 - 1.05 * w)
-        Z5.look(ey, -.5 * k, -.5, .24, 0 if 1.0 < lt < 1.15 else 9)
+            o.location = (1.35 + q * (.56 + .10 * w), 3.80 - .55 * w, .92 - 1.0 * w)
+        Z5.look(ey, -.5 * k, -.35, .30, 0 if 1.0 < lt < 1.15 else 9)
         for o, p in P:
             q = (lt * .3 + p) % 1
             o.location = (1.35 + .5 * q + .5 * math.sin(p * 40) * q, 6.4, 1.2 + 2.0 * q)
