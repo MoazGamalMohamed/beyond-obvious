@@ -6,6 +6,10 @@ A wave that repeats upwards with the angle ky turns the sheet into a chain (Harp
 For phi = p/q the chain repeats after q houses: a q x q matrix, q bands. Output:
   rows     for every fraction with q <= QBIG: [p, q, edges of the q bands, from the lowest to the highest]
   width    total width of the bands times q, for growing q: it goes to 32 G / pi = 9.3299 (G = Catalan's constant; Thouless 1983)
+  poly     det(H - E) + 2 cos(q kx) + 2 cos(q ky) for phi = 1/3 and 2/5, at a random pair of angles, against E: the energies are allowed where it lies between -4 and 4
+  thin     width of the lowest band for phi = 1/q: the electron tunnels from one valley of the field's wave to the next, width ~ exp(- 8 G / 2 pi phi)
+  middle   for all even q: the largest opening between the two bands in the middle (they touch)
+  near     phi = 333/1000 beside 1/3: the 1000 bands stand in groups; [bands under the gap, its lower edge, its upper edge] of the two widest gaps
   checks   (1) edges from two special pairs of angles against a search over many angles; (2) Chambers' rule: the determinant knows the angles only through cos(q kx) + cos(q ky);
            (3) low field: the lowest levels against Landau's ladder; (4) mirror symmetries of the picture
 Energies in units of t, lengths in houses."""
@@ -61,4 +65,12 @@ if __name__ == '__main__':
     G = 0.915965594177219; R['limit'] = 32 * G / pi
     for p, q in ((1, 3), (2, 5), (3, 8), (5, 13), (8, 21), (13, 34), (21, 55), (34, 89), (55, 144), (89, 233), (144, 377)): b = bands(p, q); W = float((b[:, 1] - b[:, 0]).sum()); R['width'].append([p, q, W])
     print('q x width:', [round(q * W, 3) for _, q, W in R['width']], 'limit %.4f' % R['limit'])
+    # the polynomial of the bands, the thin bands of the ladder, the middle of the picture
+    R['poly'] = []; E = np.linspace(-3.3, 3.3, 265)
+    for p, q in ((1, 3), (2, 5)): x, y = rng.uniform(0, 7, 2); H = -chain(p, q, x, y); R['poly'].append([p, q, E.round(5).tolist(), [float(np.linalg.det(H - e * np.eye(q)).real + 2 * np.cos(q * x) + 2 * np.cos(q * y)) for e in E]])
+    R['thin'] = [[q, float(np.diff(bands(1, q)[0])[0])] for q in range(3, 23)]; s = np.polyfit(*np.array([[q, np.log(w)] for q, w in R['thin'] if 10 <= q <= 20]).T, 1)[0]; R['slope'] = [float(s), -4 * G / pi]
+    print('lowest band for phi = 1/q: width falls like exp(%.3f q); tunnelling through one hill: %.3f' % tuple(R['slope']))
+    R['middle'] = max(float(b[q // 2, 0] - b[q // 2 - 1, 1]) for q in range(2, QBIG, 2) for p in range(1, q) if gcd(p, q) == 1 for b in [bands(p, q)]); print('even q up to %d: the two bands in the middle touch, largest opening %.1e' % (QBIG - 1, R['middle']))
+    b = bands(333, 1000); w = b[1:, 0] - b[:-1, 1]; R['near'] = [[int(i) + 1, float(b[i, 1]), float(b[i + 1, 0])] for i in sorted(np.argsort(w)[-2:])]
+    print('phi = 333/1000, the two widest gaps:', ', '.join('%d bands under %.3f ... %.3f' % tuple(x) for x in R['near']))
     json.dump(R, open(sys.argv[1], 'w')); print('%.0f s' % (time.time() - t0))
