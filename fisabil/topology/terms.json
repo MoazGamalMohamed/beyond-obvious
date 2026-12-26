@@ -63,7 +63,7 @@
   }
  },
  "old": {
-  "السبين|سبيني|سبين\\b": "اللفّ المغزليّ",
+  "(?<!محا)(?:السبين|سبيني|سبين\\b)": "اللفّ المغزليّ",
   "عدد اللف(?!ا)\\b": "عدد اللفّات",
   "جهد بيري|وصل(?:ة)? بيري": "ارتباط بيري",
   "قاعدة باولي": "مبدأ الاستبعاد لباولي",
@@ -331,6 +331,20 @@
   {"en": "graphene", "ar": "غرافين", "src": ["damascus_chemistry"]},
   {"en": "scanning tunnelling microscope", "ar": "مجهر نفقيّ ماسح", "keys": ["scanning tunneling microscope"], "also": ["scanning tunneling microscope"], "src": ["damascus_materials"]},
   {"en": "standard deviation", "ar": "الانحراف المعياريّ", "src": ["damascus_physics", "cairo_math", "at_mathematics_astronomy", "damascus_maths", "electropedia", "damascus_chemistry", "damascus_electrical"]},
-  {"en": "equation of motion", "ar": "معادلة الحركة", "keys": ["equations of motion"], "src": ["damascus_physics", "cairo_math", "dstt_2"]}
+  {"en": "equation of motion", "ar": "معادلة الحركة", "keys": ["equations of motion"], "src": ["damascus_physics", "cairo_math", "dstt_2"]},
+  {"en": "synthetic dimension", "ar": "البُعد الاصطناعيّ", "keys": ["synthetic dimensions"], "src": [], "near": "اصطناعيّ (الخطيب)"},
+  {"en": "optical fibre", "ar": "ليف ضوئيّ", "keys": ["optical fiber", "optical fibres"], "src": ["damascus_physics", "damascus_materials", "khatib_scientific_technical"]},
+  {"en": "anomalous velocity", "ar": "السرعة الشاذّة", "src": [], "near": "شاذّ (الخطيب)"},
+  {"en": "Chern insulator", "ar": "عازل تشيرن", "keys": ["Chern insulators"], "src": [], "near": "عازل (دمشق، موادّ)"},
+  {"en": "TKNN formula", "ar": "صيغة TKNN", "src": []},
+  {"en": "Kubo formula", "ar": "صيغة كوبو", "src": []},
+  {"en": "magnetic unit cell", "ar": "الخليّة الأوّليّة المغناطيسيّة", "src": [], "near": "خليّة أوّليّة (دمشق، فيزياء)"},
+  {"en": "boundary conditions", "ar": "شروط حدّيّة", "keys": ["boundary condition"], "src": ["damascus_physics", "damascus_chemistry"]},
+  {"en": "twisted boundary conditions", "ar": "شروط حدّيّة ملتوية", "src": [], "near": "شروط حدّيّة (دمشق، فيزياء)"},
+  {"en": "linear response", "ar": "الاستجابة الخطّيّة", "src": []},
+  {"en": "Hall conductivity", "ar": "موصليّة هول", "src": [], "near": "موصليّة (الخطيب)"},
+  {"en": "Zener tunnelling", "ar": "العبور النفقيّ لزينر", "keys": ["Zener tunneling"], "src": [], "near": "عبور نفقيّ (الخطيب)"},
+  {"en": "analytic function", "ar": "دالّة تحليليّة", "src": ["at_mathematics_astronomy", "damascus_maths", "khatib_scientific_technical", "iraq_math", "dstt_1"]},
+  {"en": "centre of mass", "ar": "مركز الكتلة", "keys": ["center of mass"], "src": ["at_physics", "damascus_physics", "at_mathematics_astronomy", "khatib_scientific_technical", "dstt_1"]}
  ]
 }
