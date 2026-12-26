@@ -1,0 +1,2 @@
+# look.sh CODE a:b a:b : 5 frames of each frame range -> /tmp/hh/v.jpg
+c=$1; shift; rm -f /tmp/hh/vv_*.jpg; n=0; for r in "$@"; do a=${r%:*}; b=${r#*:}; n=$((n+1)); ffmpeg -v error -y -ss $(python3 -c "print($a/24+.1)") -t $(python3 -c "print(($b-$a)/24)") -i /tmp/film/$c/full.mp4 -vf "fps=$(python3 -c "print(5*24/($b-$a))"),scale=480:-1,tile=5x1" -frames:v 1 /tmp/hh/vv_$n.jpg </dev/null; done; convert /tmp/hh/vv_*.jpg -append /tmp/hh/v.jpg

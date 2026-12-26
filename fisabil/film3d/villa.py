@@ -447,8 +447,8 @@ def sunflower(loc, s=1., hat=True, rot=0.):
     hatE = None
     if hat:
         hatE = K.empty("sha", (0, .01, .16), H)
-        wo = K.pbr("wol", (.80, .05, .07), .9, bump=1., bscale=26, sss=.15)
-        wt = K.pbr("wot", (.95, .93, .88), .9, bump=1., bscale=26, sss=.2)
+        wo = K.pbr("wol", (.02, .30, .27), .9, bump=1., bscale=26, sss=.15)
+        wt = K.pbr("wot", (.85, .50, .06), .9, bump=1., bscale=26, sss=.2)
         lathe("s4", [(.235, 0), (.240, .05), (.225, .14), (.16, .24), (.06, .29), (0, .30)], wo, hatE, n=60, sy=.75)
         K.prim("torus", "s5", wt, hatE, loc=(0, 0, .02), scale=(1, .77, 1.3), major_radius=.232, minor_radius=.036, major_segments=60)
         o = K.prim("ico_sphere", "s6", wt, hatE, loc=(0, 0, .33), subdivisions=5, radius=.075)

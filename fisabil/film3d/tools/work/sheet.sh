@@ -1,0 +1,1 @@
+f=/tmp/film/$1/full.mp4; d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); ffmpeg -v error -y -i $f -vf "fps=30/$d,scale=333:-1,tile=6x5" -frames:v 1 /tmp/hh/s_$1.jpg </dev/null; echo $d

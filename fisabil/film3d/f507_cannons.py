@@ -737,10 +737,10 @@ def s_yawn(S, T):
         o.scale.z = 1 + .05 * k
         E.location.z = .06 * k
         for q, P in LD:
-            P.rotation_euler = (lerp(-.45, .10, k), 0, 0)
+            P.rotation_euler = (lerp(-.45, -.30, k), 0, 0)
         Z5.look(ey, .2 * math.sin(lt), -.2, .30, 9)
         for (e, p) in ey:
-            e.scale.z = lerp(.75, .30, k)
+            e.scale.z = lerp(.75, .62, k)
         for (s, p), (a, c) in zip(SM, pr):
             q = (lt * .55 + p) % 1
             s.location = (a * .9 * q + .5 * q, c * .6 * q, 2.7 + 2.0 * q)

@@ -458,7 +458,8 @@ def s_stare(S, T):
         V.flick(cn, t)
         k = ease(seg(lt, .2, 1.1))
         M.pose(t, look=(lerp(-.4, .4, .5 + .5 * math.sin(lt * 2.4)), .1 * math.sin(lt * 3)), wide=.8, brow=1, lids=0, smile=.5, lean=.34 * k, pitch=-.28 * k, roll=.16 * math.sin(lt * 1.6), blink=lt - .7, hands=[(-.25, -.42, 1.22), (.36, -.34, 1.02)])
-        cn[0].location = (.42, -.24, .98)
+        bpy.context.view_layer.update()
+        cn[0].location = M.B.matrix_world @ Vector((.36, -.34, 1.02)) + Vector((.05, -.05, .015))      # the light stays in her hand when she leans
         place(b, .86, -.65, 0, PI - .75)
         C.act(t, T.amp(t, "B"), look=(-.6, 0), wide=.5, brow=-.6, nod=-.10, tilt=-.10, arms=(.6, .6), blink=9)
         cam((lerp(-.45, .0, ease(u)), lerp(-2.0, -1.75, u), lerp(1.22, 1.38, u)), (.10, 0, 1.22), 29, roll=lerp(.05, -.09, u))
