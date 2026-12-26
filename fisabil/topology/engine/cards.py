@@ -41,6 +41,22 @@ def short(k, w, text, phrases=(), wide=0):                                  # a 
     finally: PRE = keep
 
 
+def plots():                                                               # our own drawing of measured points: framed axes and the letters of the notes
+    import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    plt.rcParams.update({'font.family': 'cmr10', 'mathtext.fontset': 'cm', 'axes.formatter.use_mathtext': True, 'axes.unicode_minus': False, 'font.size': 15, 'axes.linewidth': 1.4, 'xtick.direction': 'in', 'ytick.direction': 'in', 'xtick.top': True, 'ytick.right': True, 'xtick.major.size': 7, 'ytick.major.size': 7, 'xtick.major.width': 1.2, 'ytick.major.width': 1.2, 'legend.frameon': False}); return plt
+
+
+def drawn(k, f, dpi=100, marks=()): d = tempfile.mkdtemp() + '/f.png'; f.savefig(d, dpi=dpi); save(k, Image.open(d).convert('RGB'), marks)
+
+
+def data(k): return json.load(open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), 'data', k + '.json'), encoding='utf8'))      # points read from a printed figure, kept beside the lecture
+
+
+def fit(k, r):                                                             # white paper round a card until width / height = r; the marks move with the words
+    im = Image.open(io.BytesIO(base64.b64decode(out[k]['src'].split(',')[1]))).convert('RGB'); w, h = im.size; W, H = max(w, round(h * r)), max(h, round(w / r)); x, y = (W - w) // 2, (H - h) // 2
+    o = Image.new('RGB', (W, H), 'white'); o.paste(im, (x, y)); save(k, o, [((a * w + x) / W, (b * h + y) / H, (c * w + x) / W, (d * h + y) / H) for a, b, c, d in out[k]['mark']])
+
+
 def cut(k, pdf, page, box, marks, dpi=300, wipe=()):                     # box in shares of the page, marks in shares of the cutting; wipe = corners (shares of the cutting) painted white: the letter of a neighbouring panel
     f = tempfile.mkdtemp() + '/p'; subprocess.run(['pdftoppm', '-r', str(dpi), '-f', str(page), '-l', str(page), '-png', '-singlefile', D + pdf, f], check=True, stderr=subprocess.DEVNULL); im = Image.open(f + '.png').convert('RGB'); W, H = im.size
     c = im.crop([int(v) for v in (box[0] * W, box[1] * H, box[2] * W, box[3] * H)])
