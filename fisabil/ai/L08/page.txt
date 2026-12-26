@@ -1,0 +1,17 @@
+title | النزول التدرّجيّ: جبل في الضباب | Gradient descent: a mountain in the fog
+question | ماشيان على الجبل نفسه: بخطوة 0.49 يصل الأوّل، وبخطوة 0.50 ينفجر الثاني. من وضع الجدار بينهما، ولماذا لا تنفجر عنده شبكة حقيقيّة؟ | Two walkers on the same mountain: with a step of 0.49 the first arrives, with 0.50 the second explodes. Who put the wall there, and why does a real network not explode at it?
+needs | التدرّج من المحاضرة الرابعة، والمعادلات السويّة وجدول هابل من السابعة | The gradient from Lecture 4, the normal equations and Hubble's table from Lecture 7
+result | كلّ خطوة تضرب البعد عن القاع في عدد واحد، ومنه الجدار: الخطوة أصغر من اثنين على أكبر انحناء (learning rate, curvature) | Every step multiplies the distance from the bottom by one number, hence the wall: a step smaller than two over the largest curvature (learning rate, curvature)
+result | عدد الخطوات يكبر مع عدد الشرط، والوحدة المناسبة تجعل الوادي مستديرًا (condition number, feature scaling) | The number of steps grows with the condition number, and the right unit makes the valley round (condition number, feature scaling)
+result | الكرة الثقيلة هي قانون نيوتن مع احتكاك، وعدد خطواتها مع الجذر: 204 بدل 3454 (momentum) | The heavy ball is Newton's law with friction, and its steps grow with the square root: 204 instead of 3454 (momentum)
+result | بالثمن نفسه، 375 خطوة مرتجفة تصل إلى خسارة 0.13 وخطوة واحدة دقيقة إلى 0.70 (stochastic gradient descent) | For the same price, 375 trembling steps reach a loss of 0.13 and one exact step 0.70 (stochastic gradient descent)
+result | شبكة صغيرة يصعد انحناؤها وحده حتّى الجدار ثمّ يبقى عنده: 5.02 والجدار 5 (edge of stability) | In a small network the curvature climbs by itself to the wall and stays there: 5.02 with the wall at 5 (edge of stability)
+contents | النصّ الكامل مع المبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
+code | الماشي والكرة على جدول هابل بأربع وحدات، والنرد على 12000 صورة، ونقطة السرج، وقياس أكبر انحناء لشبكة تتعلّم، ورسم كلّ الأشكال | The walker and the ball on Hubble's table in four units, the die on 12000 pictures, the saddle point, the largest curvature of a learning network, and all figures
+chapter | اللغز: خطوة أوسع بشعرة | The puzzle: a step wider by a hair
+chapter | كم نخطو؟ | How far do we step?
+chapter | الوادي الضيّق | The narrow valley
+chapter | الكرة الثقيلة | The heavy ball
+chapter | النرد | The die
+chapter | ليست كلّ الجبال أوعية | Not every mountain is a bowl
+chapter | السبّورة كلّها | The whole board
