@@ -1,6 +1,6 @@
 // s3.js: lines 301-320, step 3: the energy turns the hands, the hands turn the arrow; one full turn of the arrow gives minus the state
 import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, clip, axes, TAU, PI, num, group, rng, back, rrect } from 'board';
-import { wr, pop, fade, page, term, tick, cross, under, note, electron, tag, view, arrow3, sph, uni, add, crs, paint, curve3, ball3, clock, bloch, turnAbout, neutron, XG, crystal, yoke, counter, UPC, DNC, STC, ENC } from './kit.js'; import { ways } from './s0.js'; import { shade, blend, ball, TM, mri } from 'parts';
+import { wr, pop, fade, page, term, tick, cross, under, note, hang, electron, tag, view, arrow3, sph, uni, add, crs, paint, curve3, ball3, clock, bloch, turnAbout, neutron, XG, crystal, yoke, counter, UPC, DNC, STC, ENC } from './kit.js'; import { ways } from './s0.js'; import { shade, blend, ball, TM, mri } from 'parts';
 const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), O0 = [0, 0, 0], P3 = 2, EX = '#ffc894', CH = '#e59a57';            // EX, CH: the expensive and the cheap state
 const turned = (V, R) => ({ ...V, p: v => V.p(R(v)), d: v => V.d(R(v)) }), circle = (b, f0, f1, n = 72) => Array.from({ length: n + 1 }, (_, i) => sph(b, lerp(f0, f1, i / n)));
 const poles3 = (V, a = 1) => { if (a <= 0) return; const n = V.p([0, 0, 1]), s = V.p([0, 0, -1]), z = .19 * V.s; put(A`الغالية`, n[0], n[1] - z * .62, z, { al: 'c', c: EX, a }); put(A`الرخيصة`, s[0], s[1] + z * 1.15, z, { al: 'c', c: CH, a }); };
@@ -75,8 +75,8 @@ const compare = () => {
 
 // ---- 317: the share of the counter ----
 const half3 = () => {
-  page(P3, A`نريد: العدّ عند كلّ زاوية`); wr(A`{m|\Cy{\alpha}} : زاوية دوران السهم`, 1850, 275, 66, '317', 0, { c: STC }); wr(A`{m|I} : نصيب العدّاد من الموجة`, 1050, 275, 66, '317', .2, { c: K.g }); wr(M`I=|a|^2\left|\frac{1+e^{-\ii\Cy{\alpha}/2}}{2}\right|^2+|b|^2\left|\frac{1+e^{+\ii\Cy{\alpha}/2}}{2}\right|^2`, 110, 480, 88, '317', 'w1', { d: 1.6 }); note(M`|a|^2+|b|^2=1`, 1850, 655, '317', 'w3', { z: 62, al: 'r' });
-  wr(M`I=\frac{1+\cos\left(\Cy{\alpha}\,\Y{/2}\right)}{2}`, 110, 860, 150, '317', 'w4', { d: 1.2 }); wr(A`نصف الزاوية!`, 1850, 830, 112, '317', 'w7', { c: K.y }); note(A`النصف نفسه في {m|a=\cos(\beta/2)}`, 1850, 975, '317', 'w9', { z: 60 });
+  page(P3, A`نريد: العدّ عند كلّ زاوية`); wr(A`{m|\Cy{\alpha}} : زاوية دوران السهم`, 1850, 275, 66, '317', 0, { c: STC }); wr(A`{m|I} : نصيب العدّاد من الموجة`, 1050, 275, 66, '317', .2, { c: K.g }); const f1 = M`I=|a|^2\left|\frac{1+e^{-\ii\Cy{\alpha}/2}}{2}\right|^2+|b|^2\left|\frac{1+e^{+\ii\Cy{\alpha}/2}}{2}\right|^2`; wr(f1, 110, 480, 88, '317', 'w1', { d: 1.6 }); for (const [i, c] of [[10, UPC], [33, UPC]]) hang(f1, 110, 480, 88, [i, i], null, '3171', 'w1', { c: K.g, up: 1 }); hang(f1, 110, 480, 88, [12, 17], null, '3171', 'w10', { c: K.o }); wr(A`{m|\Gr{1}}: طريق بلا مجال`, 1850, 740, 76, '3171', 'w3', { c: K.g }); wr(A`الطريق الآخر: عقربه`, 1850, 880, 76, '3171', 'w10', { c: K.o }); wr(A`دار نصف الزاوية`, 1850, 985, 76, '3171', 'w14', { c: K.o }); hang(f1, 110, 480, 88, [35, 40], null, '3171', 'w10', { c: K.o }); alpha(1 - fade('3171', -.05), () => note(M`|a|^2+|b|^2=1`, 1850, 655, '317', 'w3', { z: 62, al: 'r' }));
+  wr(M`I=\frac{1+\cos\left(\Cy{\alpha}\,\Y{/2}\right)}{2}`, 110, 860, 150, '317', 'w4', { d: 1.2 }); alpha(1 - fade('3171', -.05), () => { wr(A`نصف الزاوية!`, 1850, 830, 112, '317', 'w7', { c: K.y }); note(A`النصف نفسه في {m|a=\cos(\beta/2)}`, 1850, 975, '317', 'w9', { z: 60 }); });
 };
 
 // ---- 318-319: the test in the computer ----

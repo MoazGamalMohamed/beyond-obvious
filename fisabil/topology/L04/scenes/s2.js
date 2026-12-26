@@ -1,6 +1,6 @@
 // s2.js: lines 201-220, step 2: the energy of two states is a table of four numbers; three of them make an arrow; its length is the gap
 import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, clip, TAU, PI, num, group, rng, back, rrect } from 'board';
-import { wr, pop, fade, page, term, tick, cross, under, note, goat, electron, zero, tag, view, arrow3, sph, uni, add, crs, paint, curve3, ball3, clock, bloch, turnAbout, neutron, knob, table, cell, UPC, DNC, STC, ENC } from './kit.js'; import { shade, blend, ball, TM } from 'parts';
+import { wr, pop, fade, page, term, tick, cross, under, note, hang, goat, electron, zero, tag, view, arrow3, sph, uni, add, crs, paint, curve3, ball3, clock, bloch, turnAbout, neutron, knob, table, cell, UPC, DNC, STC, ENC } from './kit.js'; import { shade, blend, ball, TM } from 'parts';
 const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), O0 = [0, 0, 0], P2 = 1;
 const Kt = (x, y, m, c, dir, k) => { if (k > 0) group(x, y, k, () => { rrect(-215, -100, 430, 190, 24, '#16303b', { s: c, w: 5 }); put(m, 92, 32, 124, { al: 'c', c }); arrow(-120, 64 * dir - 6, -120, -64 * dir - 6, { c, w: 17, h: 56 }); }); };
 
@@ -31,7 +31,8 @@ const tbl = () => {
 // ---- 207-208: the three fixed tables ----
 const pauli = () => {
   page(P2, A`نريد: مصفوفة ثابتة لكلّ مركّبة`); wr(A`سهم الطاقة {m|\Or{\mathbold{d}}}`, 1850, 280, 84, '207', 'w2', { c: K.o }); wr(M`H=d_0+\Or{d_x}\,\sigma_x+\Or{d_y}\,\sigma_y+\Or{d_z}\,\sigma_z`, 110, 420, 112, '207', 'w5', { d: 1.6 });
-  [[M`\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix}`, 330], [M`\sigma_y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}`, 950], [M`\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}`, 1570]].forEach(([m, x], i) => put(m, x, 650, 86, { al: 'c', p: q('207', 'w7', .7 + .4 * i, u => u) })); if (!on('208')) term(A`مصفوفات باولي`, A`Pauli matrices`, 1850, 900, 92, '207', 'w10', { id2: '9207', f2: 0 });
+  [[M`\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix}`, 330], [M`\sigma_y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}`, 950], [M`\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}`, 1570]].forEach(([m, x], i) => put(m, x, 650, 86, { al: 'c', p: q('207', 'w7', .7 + .4 * i, u => u) })); if (!on('208')) alpha(1 - fade('2071', -.05), () => term(A`مصفوفات باولي`, A`Pauli matrices`, 1850, 900, 92, '207', 'w10', { id2: '9207', f2: 0 }));
+  const ac = fade('2071', -.03) * (1 - fade('208', -.04, .4)); if (ac > 0) alpha(ac, () => { const Z = 70; [[1570, M`\sigma_z|{\uparrow}\rangle=+|{\uparrow}\rangle`, M`\sigma_z\Pk{|{\downarrow}\rangle}=-\Pk{|{\downarrow}\rangle}`, 'w1', 'w3'], [330, M`\sigma_x|{\uparrow}\rangle=\Pk{|{\downarrow}\rangle}`, M`\sigma_x\Pk{|{\downarrow}\rangle}=|{\uparrow}\rangle`, 'w7', 'w11'], [950, M`\sigma_y|{\uparrow}\rangle=\ii\,\Pk{|{\downarrow}\rangle}`, M`\sigma_y\Pk{|{\downarrow}\rangle}=-\ii\,|{\uparrow}\rangle`, 'w8', 'w12']].forEach(([x, m1, m2, c1, c2]) => { wr(m1, x, 830, Z, '2071', c1, { al: 'c', d: .7 }); wr(m2, x, 925, Z, '2071', c2, { al: 'c', d: .7 }); }); wr(A`فرق الطاقة`, 1570, 1030, 68, '2071', 'w6', { al: 'c', c: K.o }); wr(A`الجسر بين الحالتين`, 640, 1030, 68, '2071', 'w10', { al: 'c', c: K.g }); });
   if (on('208')) { wr(M`\sigma_x^2=\sigma_y^2=\sigma_z^2=1`, 110, 860, 96, '208', 'w4', { c: K.g, d: 1.1 }); wr(A`المربّع واحد`, 1850, 850, 74, '208', 'w4', { c: K.g }); wr(M`\sigma_x\sigma_y=\Rd{-}\,\sigma_y\sigma_x`, 110, 1010, 96, '208', 'w10', { d: 1.1 }); wr(A`وتبديل الترتيب يقلب الإشارة`, 1850, 1000, 70, '208', 'w10', { c: K.r }); }
 };
 
