@@ -1,0 +1,84 @@
+1|At the end of the last lecture we ran into a wall. A small network with twenty-five thousand knobs, and we do not know how to teach it at a price we can pay.
+2|Imagine it as a machine of levers and wires. The knobs are on one side. On the other side there is a single needle that points to the loss.
+3|We want to know how much each knob moves this needle. So we push the first a little, and look. Then the second. Then the third. A thousand steps like this take two weeks!
+4|But what if we took hold of the needle itself, and pulled it once?
+5|Every knob pushes your hand at the same moment! The one that matters much pushes hard, and the one that matters little pushes gently.
+6|One pull, instead of twenty-five thousand pushes. Today we make this pull out of numbers.
+7|You will see the two weeks become less than a minute. And this is the idea by which every large model that talks to you today learns.
+8|So we have three questions. How does a small effect travel along a long chain?
+9|Why is it so much cheaper to come back from the end?
+10|And where is the price? Nothing is free.
+101|What do we want now? To follow a small push along a chain, from its beginning to its end.
+102|Three levers, one after the other. The first doubles the motion: we push its end by one millimetre, and the other end moves two.
+103|The second multiplies by three. The third takes one half. How far does the needle move?
+104|Two times three times one half: three millimetres. Effects in a chain are not added. They are multiplied.
+105|And every smooth function, seen from close enough, is a lever. Its slope is its ratio: how much the output moves when the input moves a little.
+106|Let us write it. The weight moves the sum, and the sum moves the loss. So the slope of the loss with the weight is its slope with the sum, times the slope of the sum with the weight. This is the chain rule.
+107|We read each term. The first: how much the loss rises if the sum rises by one. The second: how much the sum rises if the weight rises by one. And that is the input itself!
+108|We try it. The input is three and the weight is one, so the sum is three. The loss is half the square of the sum. The first slope is three, the second is three. The answer is nine.
+109|And we test it with the definition. We raise the weight by one hundredth. The loss rises by about nine hundredths. Correct!
+110|And if the road splits? A knob moves two neurons, and both of them move the needle. Two effects arrive together, so we add them.
+111|The whole rule is one sentence: multiply along the path, and add over all paths.
+112|But count the paths! Ten layers, a hundred neurons in each. From the first to the last: a hundred billion billion paths.
+113|No computer walks them all. We need a trick.
+201|What do we want now? To add over all the paths without walking them.
+202|Look at one neuron. Thousands of paths enter it. But from here to the end they all continue along the same paths. Why compute these again every time?
+203|So we write one number beside it: how much does the loss rise if its sum rises a little? We call it the sensitivity of the neuron, and its symbol is delta.
+204|We begin at the end, because delta is known there. Then we go back. Every neuron asks its neighbours that come after it: what is your delta, and with what weight did you hear me?
+205|It multiplies each delta by the weight of its wire, and adds. Then it multiplies by the slope of its own bend. It needs nobody beyond its neighbours.
+206|So we cross every wire once. About a hundred thousand wires, instead of a hundred billion billion paths!
+207|Why not start from the beginning? We can. We choose a knob and follow its effect to the end. Then we know its slope alone. And we repeat for the second.
+208|But at the end there is one number: the loss. One walk back from it, and every knob knows its share.
+209|Matrices say the same thing. A row times a table, times a table, times a table. From whichever end we begin to multiply, the result is the same.
+210|But the price is not the same! A row times a table stays a row. A table times a table is a whole table.
+211|Ten tables with a million numbers in each. From the side of the loss: ten million multiplications. From the other side: nine billion!
+212|A question. If the machine were turned around, one knob and a thousand needles, from which end would we begin?
+213|From the side of the knob. We always begin at the narrower end. And learning is lucky: its knobs are many, and its loss is one number.
+301|What do we want now? To do it once by hand, with all its numbers.
+302|We return to the network of the stairs. But somebody made a mistake in one weight: minus one instead of minus two.
+303|Both switches are up. We walk forward. The first says two, the second says one. Two minus one: one. Light! And the right answer is dark.
+304|The loss is half the square of the difference. Here it is one half. Now we go back.
+305|The last delta: what we said, minus what is right. One. In Lecture 9 the same form came out of another loss.
+306|We cross the two wires backwards. The first has weight one, so one reaches it. The second has weight minus one, so minus one reaches it.
+307|And at every neuron there is a gate, the slope of its bend. If it is awake its slope is one, and the message passes. If it is asleep its slope is zero, and the message dies there. Here both are awake.
+308|Now the share of each weight. It is what came in through it, times the delta of the neuron where it ends.
+309|The two last weights: two times one, two. One times one, one.
+310|Look! The weight that we got wrong has a share of one, and the healthy weight has a share of two. The slope does not know who is guilty. It knows who repairs the most with the smallest move.
+311|And the weights of the first layer? One came in through each of them. So their share is delta itself. With the biases: nine slopes from one walk back.
+312|We test them with the definition. All nine are right. Then we take one step down, and the loss falls from one half to eight hundredths!
+401|What do we want now? To write what we did for any network. Four lines are enough.
+402|The first: walk forward, and remember the whole way: what went into every layer, and what came out of it.
+403|The second: delta at the end. What we said, minus what is right.
+404|The third goes back one layer. The same wires, in the other direction. Rows become columns: this is the transpose of the matrix. Then the gate of every neuron, the slope of its bend.
+405|The fourth: the share of every weight. Delta at the head of the wire, times what came in at its tail.
+406|This is the whole method. Its name is backpropagation.
+407|And now we understand the machine of levers. Walking forward is motion. Coming back is force. And the force returns through the same wires, with the same ratios.
+408|Why? Because work is not lost in a machine without friction. Force times motion here equals force times motion there. This is the principle of virtual work.
+409|So a knob that moves the needle three times as far as itself is pushed by the needle with three times its force. One pull measures all the slopes.
+410|Do we believe the four lines? We tested them with the definition, on sixty pictures, knob after knob. The largest difference: less than one part in a billion.
+501|What do we want now? To read the bill.
+502|Sixty thousand pictures. We measure the time of the loss alone, then the time of all the slopes. The ratio: about two and a half. Not fifty thousand!
+503|And this is not luck. There is a theorem: all the slopes together cost a few times the loss, however many knobs there are. A thousand, or a thousand billion.
+504|Now let the network descend. A thousand steps, which needed two weeks. Go!
+505|Finished. Forty-two seconds on our computer.
+506|And the error on digits it has not seen: three in a hundred! Thirty blind questions were wrong on twenty-six. These are thirty-two questions, but they learned what to ask.
+507|So where is the price? In the memory. The way back needs everything that was said on the way, so we forget nothing until we return.
+508|And there is a danger on the way back. Every gate multiplies the message. The gate of sigma is never more than a quarter. After ten gates: less than one part in a million!
+509|Like the whispering game. The message reaches the first layers without a voice, so they hardly learn. This is called the vanishing gradient.
+510|A rectifier that is awake has a gate of one, and the message passes whole. One that sleeps has a gate of zero. This is why nobody wakes it up.
+511|And who found this idea? In 1970, on a sunny afternoon, in a park in Copenhagen, it came to a Finnish student named Seppo Linnainmaa.
+512|Others found it too, more than once. And in 1986 Rumelhart, Hinton and Williams showed what it does in networks: it lets them invent their own features.
+601|This is the whole board. And we return to our three questions.
+602|How does an effect travel? It is multiplied along the path, and added over all paths.
+603|Why do we come back from the end? Because it is the narrower end. One loss, and many knobs.
+604|And where is the price? The time of two or three passes, and a memory that keeps the way.
+605|And the thread that ties it together: do not push every knob to see the needle. Pull the needle once, and feel all the knobs.
+606|We open the ledger of debts. The price of the slope? Paid. The sleeping rectifier? We know why it does not wake up, but we have not woken it yet. And we write a new debt: the message that fades.
+607|Close your notebooks now. Three questions from memory.
+608|First: what does delta mean? Say it in one sentence.
+609|Second: zero came in through a weight. What is its share of the loss? And why?
+610|Third: why do we begin from the loss, and not from the knobs?
+611|If you answered them in your own words, the lecture is yours. If you stumbled, you know which minute to go back to.
+612|The lecture file has all the proofs, problems with their solutions, and today's program. Its heart is ten lines!
+613|In the next lecture we write a complete network with our own hands, one that reads handwriting. And we look inside it: which questions did it learn?
+614|Until then, if one day you make a mistake, do not look for the guilty one. Look for the smallest move that repairs the most. See you soon.

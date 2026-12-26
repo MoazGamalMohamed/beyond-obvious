@@ -1,0 +1,195 @@
+% notes.tex: written notes of Lecture 10 of the course on artificial intelligence (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\newcommand{\h}{\mathbf h}\newcommand{\g}{\mathbf g}\newcommand{\vel}{\mathbf v}\newcommand{\num}[1]{#1}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 12}}\fancyhead[L]{\small\textarabic{الانتشار العكسيّ وقاعدة السلسلة}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\newcommand{\vh}{\hat v}\newcommand{\rb}{\bar r}\newcommand{\vb}{\bar v}\newcommand{\ev}{\mathbf e}\newcommand{\T}{^{\top}}\newcommand{\pa}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\dd}{\mathbf d}\newcommand{\qq}{\mathbf q}\newcommand{\gb}{\mathbf g}\newcommand{\lmax}{\lambda_{\max}}\newcommand{\lmin}{\lambda_{\min}}
+\newcommand{\rl}[1]{\left[#1\right]_{+}}
+
+
+\newcommand{\dl}{\boldsymbol\delta}\newcommand{\s}{\mathbf s}
+\begin{center}{\LARGE\bfseries الانتشار العكسيّ وقاعدة السلسلة}\\[7pt]{\large الذكاء الاصطناعيّ من الصفر (\en{Artificial intelligence from zero})، المحاضرة 12}\end{center}
+
+\section*{خريطة المحاضرة}
+في نهاية المحاضرة الحادية عشرة اصطدمنا بجدار. شبكة صغيرة فيها $25450$ مقبضًا، وتعريف الميل يريد لكلّ مقبض مرورين على الصور، فـ1000 خطوة تحتاج إلى نحو أسبوعين. تخيّل الشبكة آلة من الروافع: مقابض كثيرة في جهة، وإبرة واحدة تشير إلى الخسارة في الأخرى. بدل أن ندفع كلّ مقبض وننظر إلى الإبرة، نشدّ الإبرة مرّة ونحسّ بدفع كلّ المقابض معًا. هذه المحاضرة تصنع هذه الشدّة بالأعداد، فتصير الأسبوعان $42$ ثانية.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.0cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{3.8cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & كيف يسير أثر في سلسلة؟ & يُضرب على الطريق ويُجمع على الطرق (المبرهنة \ref{thm:chain}) & الطرق $10^{20}$، فكيف؟\\
+2 & من أيّ طرف نبدأ؟ & من الأضيق، وهو الخسارة (المبرهنة \ref{thm:order}) & هل نستطيعها باليد؟\\
+3 & كم نصيب كلّ وزن؟ & $\delta$ عند رأسه في ما دخل من ذيله & لأيّ شبكة؟\\
+4 & ما الطريقة كلّها؟ & أربعة أسطر (المبرهنة \ref{thm:bp}) & بكم؟\\
+5 & ما الثمن؟ & بضعة أمثال ثمن الخسارة، وذاكرة (المبرهنة \ref{thm:price}) & وإذا تلاشت الرسالة؟\\\bottomrule
+\end{tabular}\end{center}
+
+الأحرف: $\x$ المدخل. الطبقات مرقّمة $l=1,\dots,K$. $W_l$ مصفوفة أوزان الطبقة $l$، و$\bb_l$ انحيازاتها، و$\s_l$ مجاميعها، و$\h_l$ ما تقوله، و$\h_0=\x$. $g$ دالّة التنشيط و$g'$ ميلها. $L$ الخسارة، و$\y$ الجواب الصحيح، و$\p$ الاحتمالات التي تعطيها الشبكة. $\dl_l$ حسّاسيّة الطبقة $l$، وتعريفها في \eqref{eq:delta}. $\odot$ ضرب كلّ عدد في نظيره. $P$ عدد الأمثلة. نحتاج إلى المصفوفات (المحاضرة الرابعة)، والميل (الثامنة)، والأرجحيّة (التاسعة)، والشبكة (الحادية عشرة).
+
+\section{السلسلة تضرب}
+\want{أن نتبع دفعة صغيرة من أوّل السلسلة إلى آخرها.}
+ثلاث روافع متّصلة نسبها $2$ و$3$ و$\frac12$. ندفع الأولى $1$ مم فتتحرّك الإبرة $2\cdot3\cdot\frac12=3$ مم. فالآثار في السلسلة تُضرب. وكلّ دالّة ملساء، من قرب، رافعة نسبتها ميلها.
+\begin{thm}[قاعدة السلسلة]\label{thm:chain}\emph{(أ)} إذا كان للدالّة $s(w)$ مشتقّة عند $w$، وللدالّة $L(s)$ مشتقّة عند $s(w)$، فـ
+\begin{equation}\label{eq:chain}\frac{dL}{dw}=\frac{dL}{ds}\cdot\frac{ds}{dw} .\end{equation}
+\emph{(ب)} وإذا كانت $L$ تعتمد على $w$ عن طريق $s_1,\dots,s_n$ معًا، ولـ$L$ مشتقّات جزئيّة متّصلة، فـ
+\begin{equation}\label{eq:sum}\frac{dL}{dw}=\sum_{k=1}^{n}\pa{L}{s_k}\,\frac{ds_k}{dw} .\end{equation}\end{thm}
+\begin{proof}\emph{(أ)} وجود المشتقّة يعني: $L(s+u)-L(s)=\big(L'(s)+\epsilon(u)\big)u$، حيث $\epsilon(u)\to0$ حين $u\to0$، ونضع $\epsilon(0)=0$. نأخذ $u=s(w+t)-s(w)$ ونقسم على $t$:
+\[\frac{L(s(w+t))-L(s(w))}{t}=\big(L'(s)+\epsilon(u)\big)\,\frac{s(w+t)-s(w)}t .\]
+حين $t\to0$ يصير $u\to0$، فالقوس يصير $L'(s)$ والكسر $s'(w)$. (لم نقسم على $u$، فلا ضرر إن كان صفرًا.)
+
+\emph{(ب)} نغيّر الإحداثيّات واحدًا بعد واحد. الفرق الكلّيّ مجموع $n$ من الفروق، في كلّ واحد منها يتغيّر $s_k$ وحده بمقدار $u_k$. وبمبرهنة القيمة الوسطى كلّ فرق هو $u_k\,\pa L{s_k}$ في نقطة بين البداية والنهاية. نقسم على $t$ ونأخذ $t\to0$: النقاط كلّها تقترب من $\s(w)$، والمشتقّات متّصلة، و$u_k/t\to ds_k/dw$.\end{proof}
+\physics{الحدّ الأوّل: كم ترتفع الخسارة إذا ارتفع المجموع واحدًا. والثاني: كم يرتفع المجموع إذا ارتفع الوزن واحدًا. ولـ$s=wx$ الثاني هو المدخل نفسه، $x$. وإذا طبّقنا \eqref{eq:sum} مرّة بعد مرّة خرجت جملة واحدة: اضرب الميول على طول كلّ طريق، ثمّ اجمع على كلّ الطرق. وهذا يذكّر بجمع فاينمان على المسارات في ميكانيكا الكمّ: جداء على المسار ومجموع على المسارات.}
+\textbf{الفحص.} $x=3$ و$w=1$ و$L=\frac12s^2$: $\frac{dL}{dw}=s\cdot x=9$. وبالتعريف $\frac{L(1.01)-L(1)}{0.01}=\frac{4.59045-4.5}{0.01}=9.045$. والزيادة $0.045$ من الحدّ التربيعيّ، وتصغر مع الخطوة.
+
+\textbf{لكن عدّ الطرق.} عشر طبقات في كلّ منها 100 عَصَبون: الطريق يختار عَصَبونًا من كلّ طبقة، فالطرق $100^{10}=10^{20}$. لا حاسوب يمشيها.
+\nextstep{الطرق تشترك في أكثرها. فلنحسب المشترك مرّة واحدة.}
+
+\section{من أيّ طرف؟}
+\want{أن نجمع على كلّ الطرق من غير أن نمشيها.}
+كلّ طريق يصل إلى عَصَبون يكمل منه التكملات نفسها. فنكتب عنده عددًا واحدًا، حسّاسيّته (\en{sensitivity}):
+\begin{equation}\label{eq:delta}\delta_{l,k}=\pa{L}{s_{l,k}}\end{equation}
+كم ترتفع الخسارة إذا ارتفع مجموع العَصَبون $k$ في الطبقة $l$ قليلًا. و$\dl_l$ عمودها. وفي الكتب يسمّى أيضًا إشارة الخطأ (\en{error signal}). ونبدأ من النهاية حيث $\delta$ معروفة، ونرجع: كلّ عَصَبون يسأل جيرانه الذين بعده فقط. فكلّ سلك نعبره مرّة: بين عشر طبقات من 100 هناك $9\times100\times100\approx10^5$ سلك، بدل $10^{20}$ طريق.
+
+\textbf{وبلغة المصفوفات.} الدفعة الصغيرة تمرّ في كلّ طبقة بمصفوفة $J_l$ (مصفوفة المشتقّات، \en{Jacobian})، والخسارة سطر $\mathbf r$. فميل الخسارة مع بداية السلسلة $\mathbf r\,J_K\cdots J_1$. والضرب تجميعيّ: من أيّ طرف بدأنا فالناتج واحد. والثمن ليس واحدًا:
+\begin{thm}[ثمن الترتيب]\label{thm:order}سطر من $n$ عددًا وبعده $K$ من الجداول $n\times n$. من جهة السطر: $K\,n^2$ عمليّة ضرب. ومن الجهة الأخرى: $(K-1)\,n^3+n^2$.\end{thm}
+\begin{proof}سطر في جدول: كلّ عدد من الناتج يحتاج إلى $n$ ضربة، والناتج سطر من $n$ عددًا، فالثمن $n^2$ ويبقى سطر. نكرّر $K$ مرّة. وجدول في جدول: $n^2$ عددًا، كلّ منها $n$ ضربة، فالثمن $n^3$ ويبقى جدول. نكرّر $K-1$ مرّة ثمّ نضرب السطر مرّة.\end{proof}
+لـ$n=1000$ و$K=10$: $10^7$ مقابل $9\times10^9$. وعلى حاسوبنا $2.2$ مللي ثانية مقابل $147$، والناتجان متساويان إلى $3\times10^{-15}$. (نسبة الزمن أصغر من نسبة العدد لأنّ الحاسوب أسرع في ضرب الجداول الكبيرة: يقرأ العدد مرّة ويستعمله مرّات.)
+\physics{السير من المقبض يعطي ميل مقبض واحد مع كلّ المخارج (في الكتب \en{forward mode}). والسير من الخسارة يعطي ميل مخرج واحد مع كلّ المقابض (\en{reverse mode}). نبدأ دائمًا من الطرف الأضيق. والتعلّم محظوظ: مقابضه بالملايين وخسارته عدد واحد.}
+\nextstep{لنفعلها مرّة باليد، بكلّ أعدادها.}
+
+\section{رجعة باليد}\label{sec:hand}
+\want{كلّ ميول شبكة صغيرة، من غير أن نترك عددًا.}
+شبكة السلّم من المحاضرة الماضية: $h_1=\rl{x_1+x_2}$ و$h_2=\rl{x_1+x_2-1}$ و$s=v_1h_1+v_2h_2$، مع $v_1=1$. والصحيح $v_2=-2$، لكنّ أحدهم كتب $v_2=-1$. والخسارة هنا $L=\frac12(s-y)^2$.
+
+\emph{إلى الأمام}، والمفتاحان مرفوعان: $h_1=2$ و$h_2=1$ و$s=2-1=1$. تقول الشبكة نور، والصحيح $y=0$. $L=\frac12$.
+
+\emph{إلى الخلف.} $\delta=\pa Ls=s-y=1$. (وفي المحاضرة التاسعة خرج الشكل نفسه، $p-y$، من خسارة أخرى.) ثمّ نعبر السلكين: يصل إلى الأوّل $v_1\delta=1$ وإلى الثاني $v_2\delta=-1$. وعند كلّ عَصَبون باب هو ميل ثنيته: 1 إذا كان مستيقظًا، و0 إذا كان نائمًا. كلاهما مستيقظ، فـ$\delta_1=1$ و$\delta_2=-1$.
+
+\emph{الأنصبة.} نصيب الوزن $\delta$ عند رأسه في ما دخل من ذيله. ونصيب الانحياز $\delta$ نفسها، لأنّ ما يدخل منه 1 دائمًا:
+\begin{center}\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+& $v_1$ & $v_2$ & $c$ & $w_{11}$ & $w_{12}$ & $b_1$ & $w_{21}$ & $w_{22}$ & $b_2$\\\midrule
+$\delta$ & 1 & 1 & 1 & 1 & 1 & 1 & $-1$ & $-1$ & $-1$\\
+\en{input} & 2 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1\\
+\en{slope} & 2 & 1 & 1 & 1 & 1 & 1 & $-1$ & $-1$ & $-1$\\\bottomrule
+\end{tabular}\end{center}
+($c$ انحياز الأخير، و$w_{kj}$ الوزن من المفتاح $j$ إلى السائل $k$.) والتعريف، بخطوة $10^{-6}$، يعطي الأعداد التسعة نفسها إلى $2\times10^{-10}$. وخطوة نزول واحدة بـ$\eta=0.05$ تهبط بـ$L$ من $0.50$ إلى $0.083$.
+\physics{الوزن الذي أخطأنا فيه نصيبه 1، والسليم $v_1$ نصيبه 2. فالميل لا يعرف من المذنب. إنّه يعرف من يصلح أكثر بأصغر حركة. وهذا كافٍ للنزول، ولا يَعِد بأن نعود إلى الشبكة التي كتبناها أوّلًا: الأوزان التسعة كلّها ستتحرّك.}
+\nextstep{نكتب ما فعلناه لأيّ عدد من الطبقات.}
+
+\section{أربعة أسطر}
+\want{الطريقة لأيّ شبكة، ببرهانها.}
+\begin{thm}[الانتشار العكسيّ]\label{thm:bp}للشبكة
+\begin{equation}\label{eq:fwd}\s_l=W_l\,\h_{l-1}+\bb_l,\qquad \h_l=g(\s_l)\ \ (l<K),\end{equation}
+وخسارة $L$ تعتمد على $\s_K$، وعند كلّ $s$ لـ$g$ مشتقّة:
+\begin{align}\label{eq:last}\dl_K&=\pa L{\s_K},\\\label{eq:back}\dl_l&=\big(W_{l+1}\T\,\dl_{l+1}\big)\odot g'(\s_l),\\\label{eq:share}\pa L{W_l}&=\dl_l\,\h_{l-1}\T,\qquad \pa L{\bb_l}=\dl_l .\end{align}\end{thm}
+\begin{proof}\emph{السطر \eqref{eq:back}.} المجموع $s_{l,k}$ لا يصل إلى $L$ إلّا عن طريق $s_{l+1,j}$، لكلّ $j$. و$s_{l+1,j}=\sum_m W_{l+1,jm}\,g(s_{l,m})+b_{l+1,j}$، فـ$\pa{s_{l+1,j}}{s_{l,k}}=W_{l+1,jk}\,g'(s_{l,k})$. وبـ\eqref{eq:sum}:
+\[\delta_{l,k}=\sum_j\delta_{l+1,j}\,W_{l+1,jk}\,g'(s_{l,k}) .\]
+والجمع على الدليل الأوّل من $W$ هو الضرب في المنقولة.
+
+\emph{السطر \eqref{eq:share}.} الوزن $W_{l,kj}$ لا يظهر إلّا في $s_{l,k}$، ومشتقّة $s_{l,k}$ معه $h_{l-1,j}$. فالميل $\delta_{l,k}\,h_{l-1,j}$: عمود في سطر. والانحياز مشتقّته 1.\end{proof}
+وللخسارة من المحاضرة التاسعة، $L=-\ln p_{\text{\en{true}}}$ مع \en{softmax}، $\dl_K=\p-\y$، و$\y$ فيه 1 عند الجواب الصحيح و0 في غيره. وللأمثلة الكثيرة نأخذ متوسّط الميول. والمقوّم الخطّيّ ليس له مشتقّة عند $s=0$ تمامًا، ونأخذها هناك صفرًا بالاتّفاق.
+
+الأسماء: الانتشار العكسيّ (\en{backpropagation}). وهو قاعدة السلسلة، محسوبة من النهاية، مع حفظ المشترك.
+
+\textbf{لماذا تشبه الشدّة؟} في آلة روافع بلا احتكاك، حركة صغيرة $\Delta w$ للمقبض تعطي حركة $\Delta L$ للإبرة. ندفع المقبض بقوّة $F_w$ والآلة تدفع الإبرة بقوّة $F_L$، والشغل لا يضيع: مبدأ الشغل الافتراضيّ (\en{principle of virtual work}):
+\begin{equation}\label{eq:work}F_w\,\Delta w=F_L\,\Delta L\quad\Longrightarrow\quad F_w=F_L\,\frac{\Delta L}{\Delta w} .\end{equation}
+\physics{إذا كان المقبض يحرّك الإبرة ثلاثة أمثال حركته، فشدّ الإبرة بقوّة 1 يدفع المقبض بقوّة 3. فقوّة واحدة على الإبرة تكتب على كلّ مقبض ميله، في اللحظة نفسها. المشي إلى الأمام حركة، $\Delta\s_{l+1}=J\,\Delta\s_l$. والرجوع قوّة، $\dl_l=J\T\dl_{l+1}$. والمصفوفة نفسها، منقولة، لأنّ الشغل $\dl_{l+1}\cdot\Delta\s_{l+1}=\dl_l\cdot\Delta\s_l$ يبقى كما هو. هذا هو معنى المنقولة هنا.}
+\fig{.52}{pairs}{ميول 260 مقبضًا بالقرعة من $25450$ في شبكة $784$--$32$--$10$ على 60 صورة: بالتعريف (الأفقيّ) وبالانتشار العكسيّ (الرأسيّ). الخطّ: التساوي.}{fig:pairs}
+\textbf{الفحص.} حسبنا الميول كلّها، $25450$، بالطريقتين وبدقّة 64 بتًّا. أكبر فرق $9\times10^{-11}$، وأكبر ميل $0.07$ (الشكل \ref{fig:pairs}). هذا الفحص لا يستعمل قاعدة السلسلة، فهو شاهد مستقلّ. ومن يكتب رجوعًا جديدًا يبدأ به.
+\nextstep{نقرأ الفاتورة.}
+
+\section{الجدار يسقط}
+\want{ثمن كلّ الميول معًا.}
+\begin{thm}[ثمن الميول]\label{thm:price}في الشبكة \eqref{eq:fwd}، إذا عددنا عمليّات الضرب في المصفوفات، فالرجوع كلّه (\eqref{eq:back} و\eqref{eq:share}) ثمنه لكلّ مثال لا يزيد على ضعف ثمن المشي إلى الأمام. فالخسارة وكلّ ميولها بثلاثة أمثال ثمن الخسارة على الأكثر، مهما كان عدد المقابض.\end{thm}
+\begin{proof}لتكن أوزان الطبقة $l$ عددها $m_l$. المشي إلى الأمام $\s_l=W_l\h_{l-1}$: ضربة لكلّ وزن، أي $m_l$. والرجوع عبر الطبقة $W_l\T\dl_l$: ضربة لكلّ وزن، $m_l$. والأنصبة $\dl_l\h_{l-1}\T$: ضربة لكلّ وزن، $m_l$. نجمع على الطبقات: $\sum m_l$ إلى الأمام، و$2\sum m_l$ على الأكثر في الرجوع (وأوّل طبقة لا تحتاج إلى $W_1\T\dl_1$).\end{proof}
+وتركنا ثمن $g$ و$g'$، وهو ضربة لكلّ عَصَبون لا لكلّ وزن. والنتيجة أعمّ من الشبكات: لكلّ دالّة تُحسب بعمليّات أوّليّة، ثمن ميلها كلّه بضعة أمثال ثمنها (\en{Baur, Strassen} \cite{bau}، و\en{Griewank} \cite{gri}).
+\fig{.42}{price}{زمن حساب الخسارة وكلّ ميولها مقسومًا على زمن الخسارة وحدها، لشبكات $784$--$n$--$n$--$10$ مع عدد المقابض (دوائر، وسيط 15 قياسًا، 2000 صورة). الخطّ المنقّط: حدّ المبرهنة \ref{thm:price} حين نعدّ الضرب وحده.}{fig:price}
+\textbf{القياس.} على 60000 صورة، شبكة $784$--$32$--$10$: كلّ الميول بـ$2.4$ مثل زمن الخسارة، بدل $50900$ مرور بالتعريف. والنسبة لا تكبر مع عدد المقابض (الشكل \ref{fig:price}).
+\fig{.42}{run}{الخطأ على 10000 رقم جديد مع خطوات النزول، $\eta=0.3$، وكلّ الصور في كلّ خطوة.}{fig:run}
+\textbf{والنزول.} 1000 خطوة استغرقت 42 ثانية بدل أسبوعين. ونزل الخطأ على أرقام جديدة من $89\%$ إلى $3.1\%$ (الشكل \ref{fig:run}). في المحاضرة الماضية كان لثلاثين سؤالًا بالقرعة خطأ $26\%$. وهنا اثنان وثلاثون سؤالًا، لكنّها تعلّمت ماذا تسأل.
+
+\textbf{الثمن: ذاكرة.} السطر \eqref{eq:share} يحتاج إلى $\h_{l-1}$ لكلّ الطبقات، و\eqref{eq:back} إلى $\s_l$. فلا ننسى شيئًا من المشي حتّى نعود. ولشبكة عميقة يكبر هذا مع عدد الطبقات. (وهناك حلّ وسط: احفظ بعض الطبقات وأعد حساب غيرها، \en{checkpointing}.)
+
+\textbf{والخطر: تلاشي التدرّج} (\en{vanishing gradient}). كلّ باب يضرب الرسالة في $g'$. ولـ$\sigma$: $\sigma'=\sigma(1-\sigma)\le\frac14$. فبعد عشرة أبواب ضاع على الأقلّ عامل $4^{10}\approx10^6$، إلّا إذا عوّضته الأوزان. وللمقوّم المستيقظ الباب 1، وللنائم 0: لا تصله رسالة فلا يتعلّم.
+\fig{.42}{fade}{طول $\dl_l$ بالنسبة إلى طوله عند المخرج، مع رقم الطبقة $l$، في شبكات بعشر طبقات مخفيّة من 100 عَصَبون (متوسّط هندسيّ على 200 شبكة عشوائيّة). الدوائر: $\sigma$ بأوزان من جرس عرضه $0.1$. المربّعات: المقوّم بأوزان من جرس عرضه $\sqrt{2/100}$.}{fig:fade}
+في الشكل \ref{fig:fade} يبقى عند الطبقة الأولى $4\times10^{-7}$ مع $\sigma$، و$0.96$ مع المقوّم. والمقوّم لم ينجُ بالباب وحده: نصف الأبواب مغلق، وعرض الأوزان $\sqrt{2/100}$ يعوّض ذلك بالضبط. ومن أين جاءت الـ2؟ للمحاضرة الرابعة عشرة.
+
+\textbf{تاريخ.} يروي سيبو ليناينما (\en{S. Linnainmaa}) أنّ الفكرة خطرت له في عصر يوم مشمس في حديقة في كوبنهاغن عام 1970 \cite{gri,lin}. ووجدها غيره أكثر من مرّة، في التحكّم وفي الهندسة الكيميائيّة وفي علوم الحاسوب. وفي 1986 أظهر روملهارت وهينتون وويليامز (\en{D. Rumelhart, G. Hinton, R. Williams}) ما تصنعه في الشبكات \cite{rum}: تجعل الطبقة المخفيّة تخترع خصائصها. في الملخّص: \quo{create useful new features}
+
+\section*{ما نأخذه معنا}
+\begin{enumerate}
+\item الأثر يُضرب على طول الطريق ويُجمع على كلّ الطرق.
+\item نبدأ من الطرف الأضيق. وفي التعلّم هو الخسارة.
+\item نصيب الوزن: حسّاسيّة رأسه في ما دخل من ذيله.
+\item كلّ الميول بثمن مرورين أو ثلاثة، وبذاكرة تحفظ الطريق.
+\item لا تدفع كلّ مقبض لترى الإبرة. شدّ الإبرة مرّة، وأحسّ بكلّ المقابض.
+\end{enumerate}
+
+\section*{سجلّ الديون}
+سددنا: ثمن الميل (المحاضرة الحادية عشرة). وبقي للرابعة عشرة: المقوّم النائم (عرفنا لماذا لا يستيقظ)، والرسالة التي تتلاشى.
+
+\section*{مسائل}
+\begin{enumerate}
+\item (سلسلة) $L=\sin(e^{w^2})$. ارسم السلسلة، واكتب ميل كلّ حلقة، ثمّ $\frac{dL}{dw}$. احسبه عند $w=0.5$.
+\item (طريقان) $L=(w+1)(w+2)$. اجعل $s_1=w+1$ و$s_2=w+2$، واستعمل \eqref{eq:sum}. قارن بفتح القوسين.
+\item (باليد) في القسم \ref{sec:hand} ضع المفتاحين $(1,0)$ والجواب الصحيح $y=1$. جد كلّ الميول. لماذا ينام السائل الثاني، وما نصيب أوزانه؟
+\item (التاسعة) برهن أنّ $L=-\ln p_t$ مع $p_k=\frac{e^{s_k}}{\sum_je^{s_j}}$ تعطي $\pa L{s_k}=p_k-y_k$. ($t$ الجواب الصحيح.)
+\item (الترتيب) جدولان $A$ من $1\times1000$ و$B$ من $1000\times1000$ و$C$ من $1000\times5$. كم ضربة في $(AB)C$ وفي $A(BC)$؟ ومتى يكون الطرفان سواء؟
+\item (الذاكرة) شبكة من 100 طبقة، في كلّ منها 1000 عَصَبون، و1000 مثال في الخطوة، وكلّ عدد 4 بايت. كم تحتاج $\h_l$ كلّها؟ وإذا حفظنا كلّ عاشرة طبقة وأعدنا حساب ما بينها، فكم، وما ثمن الوقت؟
+\item (القوّة) استعمل \eqref{eq:work} على روافع القسم الأوّل، $2$ و$3$ و$\frac12$: نشدّ الإبرة بقوّة 1. ما القوّة عند كلّ وصلة؟
+\item (برمجة) اكتب \eqref{eq:fwd}--\eqref{eq:share} لشبكة $2$--$3$--$1$ من غير أن تنظر إلى \en{back.py}، وامتحنها بالتعريف. ثمّ أدخل خطأ متعمّدًا: انسَ $g'$. هل ينتبه الفحص؟ وهل تنزل الخسارة رغم ذلك؟
+\end{enumerate}
+
+\section*{الحلول}
+\begin{enumerate}
+\item $u=w^2$ ثمّ $v=e^u$ ثمّ $L=\sin v$. الميول: $2w$ و$e^u$ و$\cos v$. فـ$\frac{dL}{dw}=2w\,e^{w^2}\cos(e^{w^2})$. عند $0.5$: $u=0.25$ و$v=1.2840$ و$\cos v=0.2829$، فالميل $1\times1.2840\times0.2829=0.363$. وبالتعريف بخطوة $10^{-5}$ خرج العدد نفسه.
+\item $\pa L{s_1}=s_2$ و$\pa L{s_2}=s_1$، وميل كلّ من $s_1$ و$s_2$ مع $w$ هو 1. فالمجموع $s_2+s_1=2w+3$. وبفتح القوسين $L=w^2+3w+2$ وميلها $2w+3$. وهذه قاعدة مشتقّة الجداء: طريقان، وأثران يُجمعان.
+\item $h_1=\rl1=1$ و$h_2=\rl0=0$ و$s=1\cdot1-1\cdot0=1$. فـ$\delta=s-y=0$: كلّ الميول صفر. الشبكة أصابت، فلا شيء يتحرّك. وهذا المثال لا يكشف الخطأ في $v_2$، لأنّ $h_2=0$: وزن لم يدخل منه شيء لا يُسأل. ومجموع السائل الثاني $1+0-1=0$، عند الثنية تمامًا، ونتّفق أنّ ميله صفر، فلا تصل رسالة إلى أوزانه حتّى لو كانت $\delta\ne0$.
+\item $L=-s_t+\ln\sum_je^{s_j}$. مشتقّة الحدّ الثاني مع $s_k$: $\frac{e^{s_k}}{\sum_je^{s_j}}=p_k$. ومشتقّة الأوّل $-1$ إذا كان $k=t$ و0 في غيره، أي $-y_k$.
+\item $(AB)C$: $1\cdot1000\cdot1000+1\cdot1000\cdot5=1.005\times10^6$. و$A(BC)$: $1000\cdot1000\cdot5+1\cdot1000\cdot5=5.005\times10^6$. نبدأ من جهة $A$ لأنّها أضيق (1 مقابل 5). ويستويان إذا كان عرض الطرفين واحدًا.
+\item $100\times1000\times1000\times4=4\times10^8$ بايت، أي $400$ ميغابايت. وإذا حفظنا كلّ عاشرة: 10 طبقات محفوظة، ومع الرجوع نعيد حساب مقطع من 10 في كلّ مرّة: نحو 20 طبقة في الذاكرة معًا، أي $80$ ميغابايت. والثمن مشي إلى الأمام مرّة أخرى: 4 بدل 3 أمثال. فخُمس الذاكرة بثلث زيادة في الوقت.
+\item نرجع من الإبرة. عند وصلة الثالثة: $1\times\frac12=\frac12$. وعند وصلة الثانية: $\frac12\times3=\frac32$. وعند المقبض: $\frac32\times2=3$. وهو ميل السلسلة كلّها. وفي كلّ وصلة القوّة في الحركة ثابتة: $\frac12\times6=\frac32\times2=3\times1=1\times3$.
+\item (\en{sim/problems.py}) الرجوع الصحيح يوافق التعريف إلى $5\times10^{-9}$. وإذا نسينا $g'$ صار الفرق $0.40$، وأكبر ميل $1.3$، فالفحص ينتبه فورًا (وسيط 200 شبكة). لكنّ الخسارة نزلت رغم ذلك في 196 تجربة من 200، من $1.08$ إلى $0.23$ في الوسيط. والرجوع الصحيح يصل إلى $0.05$. لهذا لا يكفي أن ترى الخسارة تنزل لتصدّق البرنامج.
+\end{enumerate}
+
+\section*{الأسماء ومصادرها}
+الرموز: \en{A} المعاجم الموحّدة (\en{ALECSO})، و\en{D} مجمع دمشق، و\en{S} معجم «سوار» \cite{arabterm}. والشرطة: لم نجد الاسم فيها، فأخذنا المستعمل في الكتب والأبحاث.
+\begin{center}\small\begin{tabular}{@{}rllrll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+قاعدة السلسلة & \en{chain rule} & \en{D} & الانتشار العكسيّ & \en{backpropagation} & \en{S}\\
+المشتقّة الجزئيّة & \en{partial derivative} & \en{A} & الحسّاسيّة & \en{sensitivity} & \en{A}\\
+تلاشي التدرّج & \en{vanishing gradient} & \en{--} & الشغل الافتراضيّ & \en{virtual work} & \en{A}\\
+الرافعة & \en{lever} & \en{A} & تجميعيّ & \en{associative} & \en{A}\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{rum} D. E. Rumelhart, G. E. Hinton, R. J. Williams, \emph{Learning representations by back-propagating errors}, Nature \textbf{323}, 533 (1986). \href{https://doi.org/10.1038/323533a0}{doi:10.1038/323533a0}
+\bibitem{lin} S. Linnainmaa, \emph{Taylor expansion of the accumulated rounding error}, BIT \textbf{16}, 146 (1976); master's thesis, University of Helsinki (1970).
+\bibitem{bau} W. Baur, V. Strassen, \emph{The complexity of partial derivatives}, Theor. Comput. Sci. \textbf{22}, 317 (1983).
+\bibitem{gri} A. Griewank, \emph{Who invented the reverse mode of differentiation?}, Documenta Mathematica, Extra Volume ISMP, 389 (2012).
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}
+\end{english}\end{thebibliography}
+\end{document}
