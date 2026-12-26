@@ -1,0 +1,18 @@
+title | شبكة تتعرّف على الصور | A network that recognizes pictures
+question | الباء والنون: القطع نفسها والترتيب مختلف. كيف ترى الشبكة الترتيب، وماذا تتعلّم أن ترى دون أن يخبرها أحد؟ | The letters ba and nun: the same pieces in another arrangement. How does a network see arrangement, and what does it learn to see without being told?
+needs | بوّابات المنطق من المحاضرة العاشرة، والانتشار العكسيّ من الثانية عشرة، والالتفاف من الخامسة عشرة | Logic gates from Lecture 10, backpropagation from Lecture 12, convolution from Lecture 15
+result | من تساوت رقعهما تساوى جوابهما، فشبكة الرقع تخطئ في نصف الحرفين مهما طال تدريبها | Equal bags of patches give equal answers, so the bag network errs on half of the letters however long it is trained
+result | المشي على الخرائط يرى الترتيب، وعَصَبون واحد يكفي (channels) | Walking over the maps sees arrangement, and one neuron is enough (channels)
+result | كلّ طبقة تزيد ما نراه بضلع الرقعة ناقص واحد، في القفزة (receptive field) | Every layer adds the side of the patch minus one, times the jump, to what we see (receptive field)
+result | الخطأ يرجع مشيًا، بالرقعة مقلوبة | The error walks back, with the patch turned over
+result | الطبقة الأولى تعلّمت حوافّ لها اتّجاه، والثانية تعلّمت قطع الأرقام | The first layer learned edges with a direction, the second learned pieces of digits
+result | طبقة أولى من القرعة تقرأ بالجودة نفسها: ما تعلّمته ليس بالضرورة ما تحتاج إليه | A first layer left to chance reads just as well: what is learned is not necessarily what is needed
+contents | النصّ الكامل مع ثلاث مبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with three theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
+code | شبكة التفافيّة مكتوبة من الصفر مع ميولها، والحرفان، وفتح الطبقتين، وكلّ التجارب والأشكال | A convolutional network from scratch with all its slopes, the two letters, both layers opened, and all experiments and figures
+chapter | اللغز: الباء والنون | The puzzle: ba and nun
+chapter | كيس الرقع | The bag of patches
+chapter | نمشي على الخريطة | We walk over the map
+chapter | كم يرى؟ | How much does it see?
+chapter | تقرأ خطّ اليد | It reads handwriting
+chapter | نفتحها | We open it
+chapter | السبّورة كلّها | The whole board
