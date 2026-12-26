@@ -19,7 +19,7 @@ from voxcpm.modules.minicpm4.model import rotate_half
 
 DEV = torch.device(os.environ.get('DEV', 'cpu')); V = os.environ['VREF']; CONT = os.environ.get('MODE', 'ref') == 'cont'; N, LMAX = int(os.environ.get('N', '8')), int(os.environ.get('LMAX', '896' if CONT else '640')); NOTE = os.environ.get('NOTE')
 J = json.load(open(sys.argv[1]))['lines']; OUT = sys.argv[2]; os.makedirs(OUT, exist_ok=True); K = [int(x) for x in sys.argv[3].split(',')]; only = {int(x) for x in sys.argv[4].split(',')} if len(sys.argv) > 4 else None
-cap = lambda t: min(220, int(6.25 * (len(re.sub('[^\u0621-\u064a]', '', t)) * .17 + 2.5)))                       # longest answer: 6.25 steps a second
+cap = lambda t: min(220, int(6.25 * (len(re.sub('[^\u0621-\u064a]', '', t)) * .17 + len(re.sub('[^A-Za-z]', '', t)) * .1 + 2.5)))       # longest answer: 6.25 steps a second (English names count too: a long one was cut)
 Q = [(k, i, who, tts, note if NOTE is None else NOTE) for k in K for i, who, tts, show, note in J if not (only and i not in only) and not os.path.exists(f'{OUT}/{i:03d}_{k}.wav')]
 if not Q: print('nothing to do'); sys.exit()
 W = VoxCPM.from_pretrained('openbmb/VoxCPM2', load_denoiser=False, optimize=False, device=str(DEV)); m = W.tts_model; DT = torch.float32; m.float()
