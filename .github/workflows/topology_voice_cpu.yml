@@ -1,0 +1,68 @@
+# Records the lines of the topology lectures on GitHub's free computers when the graphics cards of Kaggle are busy: every machine takes a share of the lines.
+# Started by a change of fisabil/topology/voice_cpu.json on the course branch: {"name": "l01", "lectures": ["L01"], "takes": 8, "keep": 3, "ids": {...} (optional), "first": 0, "machines": 10, "only": [0, 3] (optional: these shares again)}
+name: topology_voice_cpu
+on:
+  push:
+    branches: ["claude/project-thread-ugoeus"]
+    paths: ["fisabil/topology/voice_cpu.json"]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      shares: ${{ steps.p.outputs.shares }}
+      job: ${{ steps.p.outputs.job }}
+      n: ${{ steps.p.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fisabil/topology/voice_cpu.json
+          sparse-checkout-cone-mode: false
+      - id: p
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json
+          j = json.load(open('fisabil/topology/voice_cpu.json')); n = int(j.get('machines', 10))
+          print('job=' + json.dumps(j)); print('n=%d' % n); print('shares=' + json.dumps(j.get('only') or list(range(n))))
+          P
+  record:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        share: ${{ fromJSON(needs.plan.outputs.shares) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            fisabil/topology/engine
+            fisabil/topology/**/script.txt
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Programs
+        run: |
+          pip install -q torch==2.16.0 torchaudio==2.11.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q --no-deps voxcpm==2.0.3
+          pip install -q addict==2.4.0 argbind==0.3.9 einops==0.8.2 huggingface_hub==2.8.0 inflect==7.6.0 kaldiio==2.18.1 librosa==1.1.0 modelscope==1.40.3 numpy==2.5.5 onnxruntime==1.32.0 pydub==0.25.1 PyYAML==6.0.5 safetensors==0.8.0 scipy==1.18.1 simplejson==4.3.0 six==1.17.0 sortedcontainers==2.4.0 soundfile==0.14.0 torch-complex==0.4.4 transformers==5.27.1 wetext==0.2.1
+      - name: Record, listen, choose
+        env:
+          JOB: ${{ needs.plan.outputs.job }}
+          SHARD: ${{ matrix.share }}/${{ needs.plan.outputs.n }}
+          WORK: /home/runner/w
+          OUTDIR: ${{ github.workspace }}/out
+          PYTHONUNBUFFERED: "1"
+        run: python fisabil/topology/engine/voice/kaggle/kernel.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voice-${{ matrix.share }}
+          path: out
+          retention-days: 30
+          compression-level: 0
