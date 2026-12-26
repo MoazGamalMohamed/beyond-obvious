@@ -1,0 +1,222 @@
+% notes.tex: written notes of Lecture 9 of the course on artificial intelligence (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\newcommand{\h}{\mathbf h}\newcommand{\g}{\mathbf g}\newcommand{\vel}{\mathbf v}\newcommand{\num}[1]{#1}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 9}}\fancyhead[L]{\small\textarabic{التصنيف والاحتمال}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\newcommand{\vh}{\hat v}\newcommand{\rb}{\bar r}\newcommand{\vb}{\bar v}\newcommand{\ev}{\mathbf e}\newcommand{\T}{^{\top}}\newcommand{\pa}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\dd}{\mathbf d}\newcommand{\qq}{\mathbf q}\newcommand{\gb}{\mathbf g}\newcommand{\lmax}{\lambda_{\max}}\newcommand{\lmin}{\lambda_{\min}}
+\begin{center}{\LARGE\bfseries التصنيف والاحتمال: كيف يقول العَصَبون «ربّما»؟}\\[7pt]{\large الذكاء الاصطناعيّ من الصفر (\en{Artificial intelligence from zero})، المحاضرة 9}\end{center}
+
+\section*{خريطة المحاضرة}
+في مساء 27 يناير 1986 نُظر إلى الرحلات التي تضرّرت حلقات إحكامها، من غير الرحلات التي سلمت، فلم يظهر أثر للحرارة. وفي الصباح أقلع المكّوك تشالنجر، ففُقد طاقمه السبعة بعد 73 ثانية. تقرير لجنة التحقيق رسم الصورتين جنبًا إلى جنب \cite{rog}. نسأل اليوم: ماذا يقول عَصَبون واحد إذا أعطيناه الجدول كلّه؟ وكيف يقول «ربّما»؟ ومتى نصدّقه؟
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.0cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{3.8cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & كيف يصير العدد احتمالًا؟ & $s=\ln\frac{p}{1-p}$ (المبرهنتان \ref{thm:evi} و\ref{thm:bells}) & وكيف يتعلّم؟\\
+2 & بأيّ خسارة؟ & $-\ln p$ لما حدث، وميلها $p-y$ (المبرهنتان \ref{thm:true} و\ref{thm:slope}) & ولماذا المربّع إذن؟\\
+3 & من أين جاء المربّع؟ & من جرس الضجيج (المبرهنة \ref{thm:gauss}) & والليلة؟\\
+4 & ماذا يقول الجدول؟ & ضرر شبه مؤكّد، بين $80\%$ و$100\%$ (القسم \ref{sec:night}) & وعشرة أجوبة؟\\
+5 & هل نصدّق الثقة؟ & نعم في العالم الذي تعلّم منه (القسم \ref{sec:cal}) & وإذا كثرت المقابض؟\\\bottomrule
+\end{tabular}\end{center}
+
+الأحرف: $x$ المدخل، و$w$ الوزن، و$b$ الانحياز، و$s=wx+b$ مجموع العَصَبون. $p$ الاحتمال الذي يقوله لـ«نعم»، و$y$ ما حدث: 1 لنعم و0 للا. $r=\frac p{1-p}$ نسبة الاحتمالين. $L$ الخسارة، و$n$ عدد الأمثلة. $T$ حرارة الوصلة بالدرجات المئويّة. $\ln$ اللوغاريتم الطبيعيّ. نحتاج إلى قاعدة السلسلة من المحاضرة الرابعة، وخطّ هابل من السابعة، والنزول من الثامنة.
+
+\section{من عدد إلى احتمال}
+\want{عَصَبونًا يُخرج احتمالًا.}
+\begin{defi}[الاحتمال وعد]قول العَصَبون «$p$» وعدٌ: من بين المرّات الكثيرة التي يقول فيها $p$، تحدث «نعم» في نسبة $p$ منها. فـ$0\le p\le1$.\end{defi}
+عندنا 23 رحلة \cite{uci}. $y=1$ إذا تضرّرت حلقة أو أكثر (7 رحلات)، و$y=0$ إذا سلمت كلّها (16). الجواب فئة لا عدد، فهذا تصنيف (\en{classification}). خطّ المربّعات الصغرى من المحاضرة السابعة هو $1.71-0.067\,T$: يقول عند الصفر $1.71$، وعند 27 درجة $-0.12$. ليس وعدًا. وعتبة المحاضرة الأولى لا تعرف إلّا 0 و1، وميلها صفر في كلّ مكان تقريبًا، فلا نستطيع النزول عليها.
+
+\subsection{اللوغاريتم في سطرين}
+$\ln r$ هو القوّة التي نرفع إليها $e=2.718\ldots$ فيخرج $r$. ومن $e^{u}e^{v}=e^{u+v}$ يخرج $\ln(ab)=\ln a+\ln b$. ونختار الأساس $e$ لأنّ $e^h=1+h+\dots$ لـ$h$ صغيرة، أي إنّ $e^s$ مشتقّتها نفسها. فإذا كان $s=\ln r$ فـ$r=e^s$، و$\frac{dr}{ds}=e^s=r$، ومنه
+\begin{equation}\label{eq:dln}\frac{d\ln r}{dr}=\frac1r .\end{equation}
+\physics{اللوغاريتم يقيس النِّسَب: من 1 إلى 2 كمن 100 إلى 200. ولهذا يكبر ببطء عند الأعداد الكبيرة، وميله مقلوب العدد.}
+
+\subsection{الجسر}
+نقسم احتمال نعم على احتمال لا فيختفي السقف، ثمّ نأخذ اللوغاريتم فتختفي الأرض:
+\begin{equation}\label{eq:logit}s=\ln\frac{p}{1-p},\qquad -\infty<s<\infty .\end{equation}
+وفي الاتّجاه الآخر: $p=e^s(1-p)$، فـ$p(1+e^s)=e^s$، ومنه الدالّة السينيّة (\en{sigmoid})
+\begin{equation}\label{eq:sig}p=\sigma(s)=\frac{1}{1+e^{-s}} .\end{equation}
+$\sigma(0)=\frac12$، و$\sigma(-s)=\frac{1}{1+e^{s}}=1-\sigma(s)$: قلب الإشارة يبدّل نعم بلا. والعَصَبون الذي ينتهي بها، $p=\sigma(wx+b)$، اسمه الانحدار اللوجستيّ (\en{logistic regression}) \cite{cox}.
+\physics{النسبة $\frac p{1-p}$ هي رهان الناس: «أربعة إلى واحد». و$s$ هو هذا الرهان على مسطرة يكون فيها 4 إلى 1 و1 إلى 4 على بعد واحد من الصفر، $\pm1.39$. وزيادة $s$ بواحد تضرب الرهان في $e$.}
+
+\subsection{لماذا هذا المنحنى بالذات؟}
+\begin{thm}[الأدلّة تُجمع]\label{thm:evi}لدينا أدلّة $x_1,\dots,x_d$ مستقلّة داخل كلّ فئة، أي إنّ احتمال أن نراها معًا في الفئة $y$ هو الجداء $\prod_jP(x_j|y)$. فإذا كتبنا $f_j=\frac{P(x_j|1)}{P(x_j|0)}$ و$r_0=\frac{P(1)}{P(0)}$ فـ
+\begin{equation}\label{eq:bayes}\ln\frac{p}{1-p}=\ln r_0+\sum_j\ln f_j .\end{equation}\end{thm}
+\begin{proof}احتمال أن نرى الأدلّة والفئة معًا يُكتب بطريقين، فـ$P(y|\x)\,P(\x)=P(\x|y)\,P(y)$. هذه قاعدة بايز (\en{Bayes' rule}). نقسم السطر لـ$y=1$ على السطر لـ$y=0$ فتختفي $P(\x)$: $\frac p{1-p}=r_0\prod_jf_j$. ثمّ اللوغاريتم.\end{proof}
+\physics{كلّ دليل يضرب الرهان في عدد، واللوغاريتم يحوّل الضرب جمعًا. فالحكم مجموع مرجّح: الانحياز هو ما كنّا نظنّه قبل أن نرى شيئًا، وكلّ وزن قوّة دليله. وإذا لم تكن الأدلّة مستقلّة بقي شكل العَصَبون نموذجًا جيّدًا، لكنّ أوزانه لا تعود قوى الأدلّة منفردة.}
+\begin{thm}[جرسان بعرض واحد]\label{thm:bells}إذا كان ارتفاع كلّ فئة متناسبًا مع $e^{-(x-\mu_y)^2/2\sigma^2}$، بعرض واحد $\sigma$، فالاحتمال الصحيح هو بالضبط $p=\sigma(wx+b)$ مع
+\begin{equation}\label{eq:bells}w=\frac{\mu_1-\mu_0}{\sigma^2},\qquad b=\ln r_0-\frac{\mu_1^2-\mu_0^2}{2\sigma^2} .\end{equation}\end{thm}
+\begin{proof}$\ln f=\frac{(x-\mu_0)^2-(x-\mu_1)^2}{2\sigma^2}$. نفتح المربّعين: $x^2$ يظهر مرّتين بإشارتين فيختفي، ويبقى $\frac{2x(\mu_1-\mu_0)-(\mu_1^2-\mu_0^2)}{2\sigma^2}$. ثمّ \eqref{eq:bayes}.\end{proof}
+امتحناها بالعدّ وحده: 3 ملايين نقطة حول 0 ومليون حول 2، والعرض 1. في كلّ شريحة من $x$ حسبنا نصيب الفئة الأولى. أكبر فرق عن المنحنى $\sigma(2x-3.10)$ كان $0.0035$.
+
+\textbf{والفيزياء تعرف المنحنى.} مكان لإلكترون طاقته $E$، على اتّصال بخزّان حرارته $T$ وكمونه الكيميائيّ $\mu$. له حالتان: مشغول بوزن بولتزمان $e^{-(E-\mu)/kT}$، وفارغ بوزن 1. فاحتمال أن يكون مشغولًا
+\begin{equation}\label{eq:fermi}p=\frac{e^{-(E-\mu)/kT}}{1+e^{-(E-\mu)/kT}}=\frac{1}{1+e^{(E-\mu)/kT}}=\sigma\!\left(\frac{\mu-E}{kT}\right) .\end{equation}
+هو توزيع فيرمي وديراك (\en{Fermi-Dirac distribution}). ($T$ هنا حرارة الخزّان، و$k$ ثابت بولتزمان.) \physics{الوزن الكبير برد شديد: المنحنى يصير درجة، وتعود عتبة المحاضرة الأولى حالةً خاصّة، $w\to\infty$.}
+\nextstep{عندنا شكل الجواب. فكيف نجد $w$ و$b$؟}
+
+\section{ثمن الثقة الكاذبة}
+\want{خسارة لـ«ربّما».}
+رمينا قطعة نقد عشر مرّات فجاءت الصورة سبعًا. لو كان احتمالها $p$ لكان احتمال ما رأيناه، بترتيبه، $p^7(1-p)^3$: $0.98\times10^{-3}$ لـ$p=0.5$، و$2.2\times10^{-3}$ لـ$0.7$، و$0.48\times10^{-3}$ لـ$0.9$. هذا العدد، إذا قرأناه دالّةً في $p$ والبيانات ثابتة، اسمه الأرجحيّة (\en{likelihood}). ونختار $p$ الذي يجعلها أكبر ما تكون (\en{maximum likelihood}).
+
+لـ$n$ مثالًا مستقلًّا الأرجحيّة جداء، وجداء عشرة آلاف عدد أصغر من 1 يصير صفرًا في الحاسوب. نأخذ اللوغاريتم، وهو متزايد فلا تتحرّك القمّة، ونقلب الإشارة، ونقسم على $n$:
+\begin{equation}\label{eq:ce}L=\frac1n\sum_iL_i,\qquad L_i=-y_i\ln p_i-(1-y_i)\ln(1-p_i) .\end{equation}
+هي الإنتروبيا المتقاطعة (\en{cross entropy}).
+\physics{$L_i=-\ln(\text{الاحتمال الذي أعطيناه لما حدث})$: الدهشة. قلنا $0.99$ وحدث: $0.01$. قلنا $0.5$: $0.69$. قلنا $0.01$ وحدث: $4.6$. قلنا مستحيل وحدث: لا نهاية.}
+
+\begin{thm}[من يعلّم الصدق؟]\label{thm:true}إذا كانت «نعم» تحدث بالاحتمال $q$، و$0<q<1$، وقلنا دائمًا $p$، فمتوسّط الخسارة أصغر ما يكون عند $p=q$ للوغاريتم وللمربّع $(p-y)^2$. أمّا للمسافة $|p-y|$ فأصغره عند $p=1$ إذا كان $q>\frac12$، وعند $p=0$ إذا كان $q<\frac12$.\end{thm}
+\begin{proof}اللوغاريتم: المتوسّط $-q\ln p-(1-q)\ln(1-p)$، ومشتقّته من \eqref{eq:dln} $-\frac qp+\frac{1-q}{1-p}=\frac{p-q}{p(1-p)}$: سالبة قبل $q$ وموجبة بعده. المربّع: $q(1-p)^2+(1-q)p^2$، ومشتقّته $2(p-q)$. المسافة: $q(1-p)+(1-q)p=q+(1-2q)p$، خطّ، فأصغره عند طرف.\end{proof}
+فاللوغاريتم والمربّع صادقان (\en{proper scoring rules}). والفرق بينهما في الطريق.
+
+\begin{thm}[ما قلناه ناقص ما حدث]\label{thm:slope}
+\begin{equation}\label{eq:slope}\frac{dp}{ds}=p(1-p),\qquad \frac{dL_i}{ds}=p-y,\qquad \pa{L_i}{w}=(p-y)\,x,\quad \pa{L_i}{b}=p-y .\end{equation}\end{thm}
+\begin{proof}$\frac{dp}{ds}=\frac{e^{-s}}{(1+e^{-s})^2}=\frac1{1+e^{-s}}\cdot\frac{e^{-s}}{1+e^{-s}}=p(1-p)$. لـ$y=1$: $-\frac1p\cdot p(1-p)=p-1$. ولـ$y=0$: $\frac1{1-p}\cdot p(1-p)=p$. ثمّ قاعدة السلسلة، و$\pa sw=x$ و$\pa sb=1$.\end{proof}
+\physics{أبسط درس ممكن. وهو قاعدة المحاضرة الرابعة، والمجموع فيها صار احتمالًا: كلّ وزن مسؤول بقدر ما دخل منه.}
+
+\textbf{المخطئ الواثق.} بالمربّع $\frac{d(p-y)^2}{ds}=2(p-y)\,p(1-p)$. إذا كان $y=1$ و$s$ سالبًا كبيرًا فـ$p\approx e^{s}$، والدرس $\approx-2e^{s}$: يكاد يختفي حين نحتاج إليه أكثر. من البداية $s_0$ نتحرّك نحو $\frac{ds}{dk}=2\eta e^{s}$، وحلّها $e^{-s_0}-e^{-s}=2\eta k$، فنحتاج إلى نحو $e^{-s_0}/2\eta$ خطوة. وباللوغاريتم الدرس $\approx-1$، فنحو $-s_0/\eta$ وشيء قليل. الشكل \ref{fig:stuck}: من $s_0=-8$ و$\eta=1$، 19 خطوة باللوغاريتم و1542 بالمربّع (والتقدير 1490).
+\fig{.62}{stuck}{مقبض واحد $b=s$، والجواب نعم، والبداية $s_0$ واثقة من لا، و$\eta=1$. عدد الخطوات حتّى $p>0.9$. الخطّ المتقطّع: التقدير $e^{-s_0}/2$.}{fig:stuck}
+
+\begin{thm}[وادٍ واحد]\label{thm:convex}$L$ في \eqref{eq:ce} مع $p_i=\sigma(\w\cdot\x_i)$ محدّبة: انحناؤها في كلّ اتّجاه $\uu$ غير سالب، فكلّ مكان ميله صفر قاع.\end{thm}
+\begin{proof}من \eqref{eq:slope} $\frac{d^2L_i}{ds^2}=p(1-p)$، و$s$ خطّيّ في $\w$، فالانحناء في اتّجاه $\uu$ هو $\frac1n\sum_ip_i(1-p_i)(\uu\cdot\x_i)^2\ge0$. وعلى كلّ خطّ مستقيم يمرّ بمكان ميله صفر، الميل لا ينقص، فالخسارة لا تنزل بعده.\end{proof}
+والمربّع بعد الجسر، $(1-\sigma(s))^2$، انحناؤه بين $-0.12$ و$0.15$: ليس وعاءً، وله هضبة.
+\nextstep{المربّع خسر هنا. فلماذا ربح مع هابل؟}
+
+\section{دَين المربّع}
+\want{المبدأ الواحد وراء الخسارتين.}
+\begin{thm}[الجرس يعطي المربّع]\label{thm:gauss}إذا كان كلّ قياس $v_i=s_i+\varepsilon_i$، و$s_i$ ما يقوله النموذج، والضجيج $\varepsilon_i$ مستقلّ وله ارتفاع $\frac1{\sigma\sqrt{2\pi}}e^{-\varepsilon^2/2\sigma^2}$ بعرض واحد $\sigma$، فالأرجحيّة أكبر ما تكون حيث $\sum_i(v_i-s_i)^2$ أصغر ما يكون.\end{thm}
+\begin{proof}$-\ln\prod_i\frac{1}{\sigma\sqrt{2\pi}}e^{-(v_i-s_i)^2/2\sigma^2}=\frac1{2\sigma^2}\sum_i(v_i-s_i)^2+n\ln(\sigma\sqrt{2\pi})$. الحدّ الثاني لا يعرف النموذج، والعدد أمام المجموع موجب.\end{proof}
+\physics{لم نختر المربّع: خرج من أسّ الجرس. ولماذا جرس؟ لأنّ مجموع أسباب صغيرة كثيرة مستقلّة، لا يغلب واحد منها، يقترب من جرس غاوس (مبرهنة النهاية المركزيّة، \en{central limit theorem}). وإذا كان في القياسات شواذّ كبيرة، فالجرس فرض سيّئ، والمربّع معه.}
+\begin{center}\begin{tabular}{@{}rll@{}}\toprule
+ما نتنبّأ به & توزيعه & $-\ln$ الأرجحيّة\\\midrule
+عدد مع ضجيج & جرس غاوس & $(v-s)^2/2\sigma^2$\\
+نعم أو لا & $p$ و$1-p$ & $-y\ln p-(1-y)\ln(1-p)$\\
+واحد من $K$ & $p_1,\dots,p_K$ & $-\ln p_{\text{الصحيح}}$\\\bottomrule
+\end{tabular}\end{center}
+مبدأ واحد: اجعل ما حدث أقلّ إدهاشًا.
+\nextstep{نعود إلى الجدول.}
+
+\section{ليلة الإطلاق}\label{sec:night}
+\want{جواب عَصَبون واحد، وحدود هذا الجواب.}
+\fig{.64}{flights}{الرحلات الثلاث والعشرون: $y=1$ ضرر في حلقة أو أكثر، و$y=0$ سلامة (النقاط المتطابقة مزاحة قليلًا). الخطّ الأخضر: أفضل منحنى. المنطقة: كلّ ما يحتمله الجدول ($95\%$). المتقطّع: خطّ المربّعات الصغرى. المنقّط: الحرارة المتوقّعة للإطلاق، $31\,^\circ\mathrm F=-0.6\,^\circ\mathrm C$.}{fig:flights}
+نوائم: $x=(T-20.9)/3.83$، ثمّ ننزل من $w=b=0$ بـ$\eta=1$ (والجدار من المحاضرة الثامنة عند 8، لأنّ $p(1-p)\le\frac14$). بعد 70 خطوة نصل إلى القاع إلّا جزءًا من مليون. وطريقة نيوتن تعطي الجواب نفسه: بالدرجات المئويّة
+\begin{equation}\label{eq:fit}s=7.61-0.418\,T,\qquad L=0.442 .\end{equation}
+ومن غير الحرارة، بـ$p=\frac7{23}$ دائمًا، أفضل خسارة $0.615$. وبالفهرنهايت $15.04-0.232\,T_F$، وهي الأعداد المنشورة لهذا الجدول.
+\physics{$p=\frac12$ عند $18.2$ درجة. وكلّ درجة أبرد تضرب نسبة الاحتمالين في $e^{0.418}=1.52$.}
+\textbf{السؤال.} عند $-0.6$ درجة $p=0.9996$. لكنّ أبرد رحلة كانت عند $11.7$ درجة، فهذا استقراء خارجيّ (\en{extrapolation}): نفترض أنّ المنحنى يبقى على شكله حيث لا بيانات. وحتّى إذا قبلنا الشكل، فالجدول صغير. لذلك نرسم كلّ المنحنيات التي يحتملها: عند كلّ $T$ نبحث عن كلّ قيم $s$ التي لا تنقص لوغاريتم الأرجحيّة أكثر من $1.92$ عن أكبر قيمة (\en{profile likelihood}, $95\%$). النتيجة:
+\begin{center}\begin{tabular}{@{}lrrrrr@{}}\toprule
+$T$ ($^\circ\mathrm C$) & $-0.6$ & 10 & 15 & 21 & 27\\\midrule
+\en{best} $p$ & $0.9996$ & $0.97$ & $0.79$ & $0.24$ & $0.02$\\
+\en{lowest} $p$ & $0.80$ & $0.54$ & $0.37$ & $0.08$ & $0.001$\\
+\en{highest} $p$ & $1.00$ & $1.00$ & $0.98$ & $0.47$ & $0.21$\\\bottomrule
+\end{tabular}\end{center}
+وامتحنّاه بطريق آخر: سحبنا الرحلات نفسها بالقرعة 4000 مرّة وأعدنا الحساب؛ عند 21 درجة خرج المجال $0.05$ إلى $0.48$، وعند $-0.6$ أدناه $0.89$. فأكثر الأجوبة تفاؤلًا يقول أربعة أخماس.
+
+\textbf{ما لا يقوله هذا العدد.} هو احتمال ضرر في حلقة، لا احتمال الكارثة؛ سبع رحلات تضرّرت وعادت. حساب الكارثة يحتاج إلى سلسلة أخرى من الاحتمالات، وقد حسبها دلال وفاولكس وهودلي (\en{Dalal, Fowlkes, Hoadley}) سنة 1989: $13\%$ على الأقلّ عند $31\,^\circ\mathrm F$، و$2\%$ على الأقلّ لو أُجّل الإطلاق إلى $60\,^\circ\mathrm F$ \cite{dal}. ونحن نحسب بعد الحدث، وبسؤال نعرف أنّه المهمّ. وفي تلك الليلة لم يكن السؤال واضحًا هكذا.
+
+\textbf{والرسم الأوّل وحده؟} بالرحلات السبع المتضرّرة فقط كلّ $y=1$. فالخسارة تنزل بلا قاع: $b\to\infty$ و$p\to1$ في كلّ حرارة. بعد $10^5$ خطوة يقول العَصَبون $0.99995$ حتّى عند 27 درجة. من لم يرَ «لا»، لا يعرفها. واللجنة قالت الجملة نفسها بأسلوبها: \quo{The managers compared as a function of temperature the flights for which thermal distress of O-rings had been observed --- not the frequency of occurrence based on all flights.} (المجلّد الأوّل، ص 145 و146.) وختم فاينمان (\en{R. P. Feynman}) ملحقه \cite{fey}: \quo{For a successful technology, reality must take precedence over public relations, for nature cannot be fooled.}
+\nextstep{ليس كلّ سؤال نعم أو لا.}
+
+\section{عشرة أجوبة}
+\want{عشرة احتمالات مجموعها واحد.}
+لكلّ جواب $k$ مجموعه $s_k=\w_k\cdot\x+b_k$. نرفع $e$ إليه فيصير موجبًا، ونقسم على الكلّ:
+\begin{equation}\label{eq:soft}p_k=\frac{e^{s_k}}{\sum_je^{s_j}} .\end{equation}
+اسمها العظمى الليّنة (\en{softmax}). مثال: $s=(2,1,0)$ تعطي $e^{s}=(7.39,\,2.72,\,1)$، والمجموع $11.11$، فـ$p=(0.67,\,0.24,\,0.09)$. ولجوابين $p_1=\sigma(s_1-s_2)$.
+\physics{هو توزيع بولتزمان (\en{Boltzmann distribution}) لجسيم أمامه مستويات طاقتها $E_k$: $s_k=-E_k/kT$، والمقام دالّة التجزئة (\en{partition function}). وإذا أضفنا عددًا واحدًا إلى كلّ المجاميع لم يتغيّر شيء، كما لا يهمّ من أين نقيس الطاقة. وفي البرنامج نطرح أكبر $s_k$ أوّلًا كي لا تنفجر $e^{s}$.}
+\begin{thm}[الدرس نفسه]\label{thm:softs}للخسارة $L=-\ln p_c$، و$c$ الجواب الصحيح، و$y_c=1$ وباقي $y_k$ أصفار:
+\begin{equation}\label{eq:softs}\pa{L}{s_k}=p_k-y_k .\end{equation}\end{thm}
+\begin{proof}$L=-s_c+\ln\sum_je^{s_j}$. مشتقّة الحدّ الأوّل $-y_k$، ومشتقّة الثاني $\frac{e^{s_k}}{\sum_je^{s_j}}=p_k$.\end{proof}
+ندرّب 10 عصبونات (7850 مقبضًا) على 60000 رقم من \en{MADBase}، بحزم من 100 و$\eta=0.1$. في البداية $p_k=0.1$ والخسارة $\ln10=2.30$. بعد 20 دورة: الخسارة على 10000 صورة لم يرها $0.136$، ويصيب في $96.3\%$ منها.
+
+\subsection{هل نصدّق الثقة؟}\label{sec:cal}
+الوعد يُمتحن بالعدّ. نجمع الصور التي كان أكبر احتمال فيها في شريحة واحدة، ونقارن متوسّط ما قاله بنسبة ما أصاب. هذه هي المعايرة (\en{calibration}).
+\fig{.5}{cal}{عشرة عصبونات على 10000 رقم جديد: نسبة الإصابة مع أكبر احتمال قاله $\hat p$. القطر المتقطّع: صدق تامّ. الأشرطة: الخطأ المعياريّ للعدّ.}{fig:cal}
+في الشكل \ref{fig:cal} النقاط على القطر أو فوقه بقليل: حين يقول $0.86$ يصيب في $0.94$. إنّه متواضع. وحين يقول أكثر من $0.99$ (5922 صورة) يخطئ في $1.7$ من الألف. هذا العَصَبون خطّيّ وقليل المقابض. والشبكات العميقة الكبيرة كثيرًا ما تكون مفرطة الثقة، ولذلك تُعاير بعد التدريب \cite{guo}.
+
+\textbf{وخارج العالم.} أعطيناه 2000 صورة ضجيج، كلّ نقطة فيها بالقرعة. متوسّط ثقته $0.89$، وفي $59\%$ منها زادت على $0.9$. لأنّ \eqref{eq:soft} تجيب عن سؤال «أيّ العشرة؟»، ومجموعها واحد دائمًا، فلا مكان فيها لـ«لا شيء منها». الاحتمال وعد عن عالم يشبه ما تعلّم منه. وهو الدرس نفسه: الضجيج لهذا العَصَبون كالصفر المئويّ للأوّل.
+
+\textbf{والنماذج اللغويّة} تنتهي بالسطر \eqref{eq:soft} نفسه، وأجوبته عشرات آلاف المقاطع، وخسارتها $-\ln$ احتمال المقطع الذي جاء فعلًا.
+
+\section*{ما نأخذه معنا}
+\begin{enumerate}
+\item مجموع العَصَبون لوغاريتم نسبة الاحتمالين: الأدلّة المستقلّة تُضرب، ولوغاريتماتها تُجمع.
+\item الخسارة هي الدهشة، $-\ln$ ما أعطيناه لما حدث. وميلها ما قلناه ناقص ما حدث.
+\item المربّع يخرج من الجرس، والإنتروبيا المتقاطعة من نعم ولا، وكلاهما من مبدأ واحد.
+\item المخطئ الواثق يتعلّم أكثر باللوغاريتم، ولا يسمع بالمربّع.
+\item الاحتمال وعد يُمتحن بالعدّ، ولا يلزم خارج العالم الذي تعلّمنا منه.
+\end{enumerate}
+
+\section*{سجلّ الديون}
+سددنا المربّع. وبقي: ماذا يحدث إذا كثرت المقابض وقلّت الأمثلة؟ للمحاضرة العاشرة.
+
+\section*{مسائل}
+\begin{enumerate}
+\item (باليد) املأ: $p=0.9$، ما $\frac p{1-p}$ وما $s$؟ $s=-3$، ما $p$؟ وكم يتغيّر $p$ إذا زاد $s$ بواحد من 0، ومن 5؟
+\item (الفحص) مرض يصيب واحدًا من كلّ مئة. الفحص موجب في $90\%$ من المرضى وفي $9\%$ من الأصحّاء. فحصك موجب. احسب احتمال المرض بنسبة الاحتمالين. ثمّ احسبه بعد فحص ثانٍ مستقلّ موجب.
+\item (ثلاث خطوات) مثالان: $x=-1$ جوابه نعم، و$x=1$ جوابه لا. ابدأ من $w=b=0$ بـ$\eta=1$ واحسب خطوتين. أين القاع؟
+\item (جرسان بعرضين) إذا كان عرض الفئة الأولى $\sigma_1$ والثانية $\sigma_0$ مختلفين، فما شكل $s(x)$؟ وماذا تعني النتيجة لعَصَبون واحد؟
+\item (المسافة) برهن أنّ الخسارة $|v-m|$ على أعداد $v_1,\dots,v_n$ يجعلها الوسيط أصغر ما تكون، لا المتوسّط. وأيّ ضجيج يعطي هذه الخسارة؟
+\item (لا سقف للثقة) في التصنيف إذا فصل عددٌ بين كلّ الأجوبة «نعم» وكلّ الأجوبة «لا»، برهن أنّ $L$ لا قاع لها، وأنّ $w$ يكبر بلا حدّ.
+\item (الحرارة) نقسم كلّ المجاميع في \eqref{eq:soft} على $\tau>0$. ماذا يحدث لـ$p_k$ حين $\tau\to0$ وحين $\tau\to\infty$؟ وهل تتغيّر الإجابة المختارة؟
+\item (برمجة) احذف رحلة واحدة من الجدول وأعد الحساب، لكلّ الرحلات. أيّها يغيّر الجواب أكثر؟
+\end{enumerate}
+
+\section*{الحلول}
+\begin{enumerate}
+\item $\frac{0.9}{0.1}=9$، و$s=\ln9=2.20$. $\sigma(-3)=\frac1{1+e^3}=\frac1{21.1}=0.047$. من 0 إلى 1: $0.5\to0.731$، زيادة $0.23$. ومن 5 إلى 6: $0.9933\to0.9975$، زيادة $0.004$. الدليل نفسه يحرّك المتردّد ولا يكاد يحرّك الواثق.
+\item قبل الفحص $r_0=\frac{1}{99}$. الفحص الموجب يضرب في $f=\frac{0.90}{0.09}=10$. فـ$r=\frac{10}{99}=0.101$ و$p=\frac{0.101}{1.101}=0.092$: أقلّ من واحد من عشرة، لأنّ الأصحّاء كثيرون. الفحص الثاني يضرب في 10 مرّة أخرى: $r=\frac{100}{99}$ و$p=0.503$. وباللوغاريتم: $-4.60+2.30+2.30\approx0$. هذا عَصَبون انحيازه $-4.60$ ووزن كلّ فحص موجب $2.30$.
+\item من التناظر $b$ يبقى 0. $\pa Lw=\frac12[(p_1-1)(-1)+p_2]$. الخطوة الأولى: $p_1=p_2=\frac12$، فالميل $0.5$ و$w=-0.5$. الثانية: $p_1=\sigma(0.5)=0.622$ و$p_2=0.378$، فالميل $0.378$ و$w=-0.878$. والخسارة: $0.693$ ثمّ $0.474$ ثمّ $0.348$. لا قاع: الخسارة $\ln(1+e^{w})$ تنزل ما دام $w$ ينزل، والمسألة 6 تقول لماذا.
+\item $s=\ln r_0+\ln\frac{\sigma_0}{\sigma_1}+\frac{(x-\mu_0)^2}{2\sigma_0^2}-\frac{(x-\mu_1)^2}{2\sigma_1^2}$. معامل $x^2$ هو $\frac12(\sigma_0^{-2}-\sigma_1^{-2})\ne0$. فالحدّ بين الفئتين قد يكون نقطتين: الفئة الضيّقة في الوسط والواسعة حولها من الجانبين. عَصَبون مدخله $x$ لا يستطيع ذلك، وعَصَبون مدخلاه $x$ و$x^2$ يستطيع.
+\item ميل $\sum_i|v_i-m|$ بالنسبة إلى $m$ هو عدد الأعداد التي تحت $m$ ناقص عدد التي فوقه. يصير صفرًا أو يغيّر إشارته حيث يتساوى العددان: الوسيط. والضجيج الذي يعطيها ارتفاعه متناسب مع $e^{-|\varepsilon|/c}$ (\en{Laplace distribution})، وذيله أثقل من ذيل الجرس، فالشواذّ لا تدهشه كثيرًا. وإذا كانت $v_i$ أصفارًا وآحادًا فالوسيط هو الأكثر: لهذا «تكذب» المسافة في المبرهنة \ref{thm:true}.
+\item ليكن العدد $c$ يفصل، وكلّ «نعم» في جهة $x<c$. خذ $w=-a$ و$b=ac$ مع $a>0$، فـ$s_i=a(c-x_i)$ موجب لكلّ نعم وسالب لكلّ لا. $L_i=\ln(1+e^{-a|c-x_i|})\to0$ حين $a\to\infty$. والخسارة موجبة دائمًا، فأصغر حدّ لها هو الصفر، ولا تبلغه أيّ مقابض محدودة. وفي السحب بالقرعة للرحلات حدث هذا في 154 مرّة من 4000. والعلاج في المحاضرة العاشرة.
+\item نقسم على أكبر حدّ: $p_k=\frac{e^{(s_k-s_{\max})/\tau}}{\sum_je^{(s_j-s_{\max})/\tau}}$. حين $\tau\to0$ تموت كلّ الحدود إلّا الأكبر، فيأخذ واحدًا. وحين $\tau\to\infty$ تصير الأسس أصفارًا، فـ$p_k\to\frac1K$. والترتيب لا يتغيّر، فالإجابة المختارة لا تتغيّر، بل ثقتها فقط. وهكذا تُعاير الشبكات: نختار $\tau$ على صور جديدة. وهي «الحرارة» (\en{temperature}) التي ترونها في إعدادات النماذج اللغويّة.
+\item (\en{sim/leave.py}) أكثرها تأثيرًا الرحلة الدافئة المتضرّرة عند $75\,^\circ\mathrm F$ ($23.9$ مئويّة): بدونها يصير الوزن $-0.65$ بدل $-0.42$، ويصير المنحنى أشدّ انحدارًا، ويبقى $p=\frac12$ عند $18.2$ درجة. وبدون أبرد رحلة $w=-0.40$ و$p(-0.6)=0.9994$. لا رحلة واحدة تقلب الجواب.
+\end{enumerate}
+
+\section*{الأسماء ومصادرها}
+الرموز: \en{A} المعاجم الموحّدة (\en{ALECSO})، و\en{D} مجمع دمشق، و\en{C} مجمع القاهرة، و\en{I} مصطلحات صندوق النقد، و\en{M} المعجم الطبّيّ الموحّد، و\en{S} معجم «سوار» \cite{arabterm}. والشرطة: لم نجد الاسم فيها، فأخذنا المستعمل في الكتب والأبحاث.
+\begin{center}\small\begin{tabular}{@{}rllrll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+التصنيف & \en{classification} & \en{A} & الاحتمال & \en{probability} & \en{A}\\
+نسبة الاحتمالين & \en{odds} & \en{--} & لوغاريتم نسبة الاحتمالين & \en{logit} & \en{--}\\
+الدالّة السينيّة & \en{sigmoid} & \en{M} & الانحدار اللوجستيّ & \en{logistic regression} & \en{S}\\
+الأرجحيّة & \en{likelihood} & \en{D S} & الأرجحيّة العظمى & \en{maximum likelihood} & \en{I}\\
+الإنتروبيا المتقاطعة & \en{cross entropy} & \en{--} & التوزيع الطبيعيّ & \en{normal distribution} & \en{D S}\\
+الاستقراء الخارجيّ & \en{extrapolation} & \en{D} & العظمى الليّنة & \en{softmax} & \en{--}\\
+المعايرة & \en{calibration} & \en{A} & توزيع بولتزمان & \en{Boltzmann distribution} & \en{D}\\
+توزيع فيرمي وديراك & \en{Fermi-Dirac distribution} & \en{--} & دالّة التجزئة & \en{partition function} & \en{A I}\\
+قاعدة بايز & \en{Bayes' rule} & \en{D S} & حلقة إحكام & \en{O-ring} & \en{D}\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{rog} Presidential Commission on the Space Shuttle Challenger Accident, \emph{Report}, vol.~1, Washington (1986). Figures 6 and 7 and the text on pp.~145--146. \href{https://ntrs.nasa.gov/citations/19860015255}{ntrs.nasa.gov/citations/19860015255}
+\bibitem{fey} R. P. Feynman, \emph{Personal observations on the reliability of the Shuttle}, ibid., vol.~2, Appendix F (1986). \href{https://www.nasa.gov/history/rogersrep/v2appf.htm}{nasa.gov/history/rogersrep/v2appf.htm}
+\bibitem{dal} S. R. Dalal, E. B. Fowlkes, B. Hoadley, \emph{Risk analysis of the space shuttle: pre-Challenger prediction of failure}, J. Am. Stat. Assoc. \textbf{84}, 945 (1989). \href{https://doi.org/10.1080/01621459.1989.10478858}{doi:10.1080/01621459.1989.10478858}
+\bibitem{uci} D. Draper (donor), \emph{Challenger USA space shuttle O-ring data set}, UCI Machine Learning Repository (1993). The table of the 23 flights.
+\bibitem{cox} D. R. Cox, \emph{The regression analysis of binary sequences}, J. R. Stat. Soc. B \textbf{20}, 215 (1958).
+\bibitem{guo} C. Guo, G. Pleiss, Y. Sun, K. Q. Weinberger, \emph{On calibration of modern neural networks}, ICML (2017). \href{https://arxiv.org/abs/1706.04599}{arXiv:1706.04599}
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}
+\end{english}\end{thebibliography}
+\end{document}
