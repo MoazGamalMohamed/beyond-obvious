@@ -11,7 +11,7 @@
 import datetime as dt, importlib, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lab_kit import build, THEMES
-import lab_slate_jan, lab_slate_feb, lab_slate_mar, lab_slate_apr, lab_slate_apr2027
+import lab_slate_jan, lab_slate_feb, lab_slate_mar, lab_slate_apr, lab_slate_apr2027, lab_slate_remakes
 
 AIR_SHIFT = dt.timedelta(days=-14)
 FIRST = dt.date(2026, 12, 19)
@@ -37,6 +37,10 @@ def all_specs():
     return specs
 
 def episode(code):
+    for s in lab_slate_remakes.S:          # remakes: own code, no air date yet (release owner picks the day)
+        if s["code"] == code:
+            s.setdefault("date", "remake")
+            return build(s, s["tease"]), s
     specs = all_specs()
     for i, s in enumerate(specs):
         if s["code"] == code:
