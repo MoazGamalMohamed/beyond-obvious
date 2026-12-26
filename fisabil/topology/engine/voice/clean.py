@@ -33,8 +33,10 @@ def clean(y, s, words, end=None):
     gain = np.ones(n); hums = []
     for a, b in runs(hum):
         if b - a < 16: continue
-        a2, b2 = a + (4 if a else 0), b - (5 if b < n else 0)                  # a short natural decay stays, and the breath before the next word
-        if b2 - a2 < 20 and np.median(mid[a2:b2]) > speech_mid - 20: continue   # short and not quiet: it may be the middle of a long sh
+        a2, b2 = a + ((12 if b >= n - 2 else 4) if a else 0), b - (5 if b < n else 0)      # a short natural decay stays, and the breath before the next word
+        top = np.maximum(mid, high); rest = np.median(top[(a2 + b2) // 2:b2]) if b2 - a2 > 8 else 99.
+        while a2 < b2 and top[a2] > rest + 4: a2 += 1                          # the breath that closes a word (h, t, k) stays: silence begins where the level has come down to the tone
+        if b2 - a2 < 8 or (b2 - a2 < 20 and np.median(mid[a2:b2]) > speech_mid - 20): continue   # short and not quiet: it may be the middle of a long sh
         off = np.zeros(n, bool); off[a2:b2] = True
         for p, q in words:                                                     # a word stays whole: its last k or t must not be lost
             u, v = max(0, int((p - .03) / STEP)), min(n, int((q + .02) / STEP))

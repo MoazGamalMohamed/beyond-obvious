@@ -3,7 +3,7 @@ PICKS.json = {id: path of the take, or [path, end second] to cut there}. Arabic 
 A line that is already in lines.json with the same take is left alone. HOWPUZZLE = folder of ear.py."""
 import json, os, re, subprocess, sys
 import numpy as np, soundfile as sf, librosa, torch
-sys.path.insert(0, os.environ['HOWPUZZLE']); import ear
+sys.path.insert(0, os.environ['HOWPUZZLE']); sys.path.insert(1, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voice')); import ear, clean as quiet, dehum
 torch.set_num_threads(int(os.environ.get('TH', '4')))
 FULL, PICKS, OUT = json.load(open(sys.argv[1])), json.load(open(sys.argv[2])), sys.argv[3]; os.makedirs(OUT, exist_ok=True)
 LJ = OUT + '/lines.json'; R = json.load(open(LJ)) if os.path.exists(LJ) else {}
@@ -16,7 +16,9 @@ def lufs(p, f):
 
 
 def clean(src, end, dst):
-    x, s = sf.read(src, dtype='float32'); x = x if x.ndim == 1 else x.mean(1); x = x[:int(end * s)] if end else x; n = int(.01 * s); e = np.sqrt(np.convolve(x**2, np.ones(n) / n, 'same')); on = np.where(e > max(.012, e.max() * .028))[0]
+    x, s = sf.read(src, dtype='float32'); x = x if x.ndim == 1 else x.mean(1); x = x[:int(end * s)] if end else x; assert s == 48000, src
+    x = dehum.dehum(x, quiet=-40.)[0]; n = int(.01 * s)                  # the tone of the voice model goes out before anything makes the take louder; a clean take stays as it is
+    e = np.sqrt(np.convolve(x**2, np.ones(n) / n, 'same')); on = np.where(e > max(.012, e.max() * .028))[0]
     a, b = max(0, on[0] - int(.05 * s)), min(len(x), on[-1] + int(.12 * s)); x, e = x[a:b], e[a:b]; q = e < .008; out, st, j = [], 0, 0
     while j < len(x):
         if q[j]:
@@ -65,7 +67,10 @@ if __name__ == '__main__':
         k = PICKS.get(str(i)); k = [k, None] if isinstance(k, str) else k
         if k is None: print('no take', i); continue
         if str(i) in R and R[str(i)]['src'] == k and R[str(i)]['show'] == show: continue
-        o = f'{OUT}/{i}.wav'; clean(k[0], k[1], o); y, _ = sf.read(o, dtype='float32'); W = english(y, show, i) if re.match('[A-Za-z]', tts) else arabic(y, tts, show); R[str(i)] = {'d': round(len(y) / 48000, 3), 'w': W, 'src': k, 'show': show}
+        o = f'{OUT}/{i}.wav'; clean(k[0], k[1], o); y, _ = sf.read(o, dtype='float32'); W = english(y, show, i) if re.match('[A-Za-z]', tts) else arabic(y, tts, show)
+        y, hums, stray = quiet.clean(y, 48000, W); sf.write(o, y, 48000)       # silence between the words
+        for a, b, dB in stray: print(f'stray sound taken out of line {i}: {a:.2f}-{b:.2f} of {len(y) / 48000:.2f}, {dB:.0f} dB | {show}')
+        R[str(i)] = {'d': round(len(y) / 48000, 3), 'w': W, 'src': k, 'show': show}
         json.dump(R, open(LJ, 'w'), ensure_ascii=False); q, n = W[-1][1] - W[-1][0], len(re.sub('[^\u0621-\u064aA-Za-z]', '', show.split()[-1]))
         if q > 1.3 and q > .24 * n: print(f'CHECK THE END of line {i}: its last word lasts {q:.1f} s (a stray breath after the words? then give [take, second to cut] in HAND.json)')
     print(len(R), 'lines', round(sum(v['d'] for v in R.values()) / 60, 2), 'min')

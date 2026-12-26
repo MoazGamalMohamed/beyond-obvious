@@ -37,7 +37,7 @@ def pauses(y):
     def level(lo, hi): z = sosfiltfilt(butter(4, [lo, hi], 'band', fs=48000, output='sos'), y)[:n * MS].reshape(n, MS); return 10 * np.log10(np.convolve((z ** 2).mean(1), np.ones(4) / 4, 'same') + 1e-10)
     low, mid, high = level(90, 600), level(900, 3800), level(4200, 9000); top = np.percentile(mid, 85); m = np.zeros(n, bool)
     for a, b in runs((low < np.percentile(low, 85) - 24) & (high < mid + 3)):
-        if b - a >= 16: m[a + 4:b - 5] = True
+        if b < n - 8 and (b - a >= 30 or (b - a >= 16 and np.median(mid[a:b]) < top - 20)): m[a + 4:b - 5] = True      # a short loud stretch is an sh, a whispered last letter is no pause
     return m, float(np.median(mid[m]) - top) if m.sum() > 8 else None
 
 
@@ -52,9 +52,11 @@ def tone(P, m):
 
 
 def dehum(y, over=1.5, floor=-15., quiet=-38.):
-    """Returns (sound of the same length, level of the tone before). A sentence whose tone is below `quiet` stays as it is."""
+    """Returns (sound of the same length, level of the tone before). A sentence whose tone is below `quiet` stays as it is; without a pause to
+    measure the tone in, less is taken out."""
     m, lev = pauses(y)
     if lev is not None and lev < quiet: return y, lev
+    if lev is None: over, floor = min(over, 1.2), max(floor, -8.)
     X = stft(y); P = np.abs(X) ** 2; Z = over * tone(P, m); S = gaussian_filter(np.maximum(P - Z, 0), (1.5, .6))
     return istft(X * np.maximum(S / (S + Z + 1e-14), 10 ** (floor / 20)), len(y)), lev
 
