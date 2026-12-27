@@ -60,6 +60,8 @@ if __name__ == '__main__':
     for name, V in (('none', []), ('one', [(0., 0.)]), ('two', [(-8., 0.), (8., 0.)])):
         A, x, y = plane(W, V); E, u = low(A, 14); e = np.sort(abs(E))[::2]; R[name] = dict(levels=e.tolist()); q = real2(u[:, :2]); w = (q[::2] ** 2 + q[1::2] ** 2).sum(1)
         in_ = [float(w[np.hypot(x - X, y - Y) < 6].sum()) for X, Y in V]; R[name]['inside'] = in_; R[name]['edge'] = float(w[np.maximum(abs(x), abs(y)) > W / 2 - 6].sum())
+        if V:                                                                      # where each half of the level at zero lives (the pair is turned until one of its two real parts sits in the first vortex)
+            i = np.repeat(np.hypot(x - V[0][0], y - V[0][1]) < 6, 2); c = np.linalg.eigh(q[i].T @ q[i])[1]; h = q @ c[:, ::-1]; h = (h[::2] ** 2 + h[1::2] ** 2).T; R[name]['map'] = [(99 * np.sqrt(k / k.max())).round().astype(int).tolist() for k in h]
         print('%-5s levels: ' % name, e.round(4), ' divided by the step: ', (e / (2 * e[0] if name == 'none' else e[1])).round(2), ' the pair nearest to zero: in the vortices', np.round(in_, 2), 'at the edge %.2f' % R[name]['edge'])
     D = []
     for d in range(3, 23): A, x, y = plane(W, [(-d / 2, 0.), (d / 2, 0.)]); E, _ = low(A, 4); D.append([d, float(abs(E[0])), float(abs(E[2]))])
