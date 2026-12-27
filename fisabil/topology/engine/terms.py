@@ -35,7 +35,7 @@ def save(D):
 def named(n):
     """the English names that a lecture gives: \\en{...} in the notes, spoken English lines, names written on the board"""
     a, b = text(n); js = ' '.join(open(p, encoding='utf-8').read() for p in sorted(glob.glob(f'{HERE}/{n}/scenes/*.js')))
-    s = re.findall(r'\\en\{([^{}]*)\}', b) + re.findall(r'\|en:([^\n]*)', a) + re.findall(r"'([A-Z][^'\\]{2,70})'", js) + re.findall(r'"([A-Z][^"\\]{2,70})"', js)
+    s = re.findall(r'\\en\{([^{}]*)\}', b) + re.findall(r'\|en:([^\n~]*)', a) + re.findall(r"'([A-Z][^'\\]{2,70})'", js) + re.findall(r'"([A-Z][^"\\]{2,70})"', js)
     return {plain(x) for x in s}
 def plain(e):
     e = re.sub(r'[^a-z0-9 ]', '', e.lower().replace('--', ' ').replace('-', ' ').replace('–', ' ').replace("'s", '')); e = re.sub(r'^(the|a|an) ', '', ' '.join(e.split()))

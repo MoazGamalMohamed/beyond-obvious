@@ -43,5 +43,5 @@ if __name__ == '__main__':
         if not todo: continue
         hear = hear or listener()
         for f, h in zip(todo, hear([librosa.load(f, sr=16000)[0] for f in todo])):
-            k = int(re.match(r'\d+', os.path.basename(f))[0]); l = f'L{k // 100000:02d}' if k > 99999 else lec; T.setdefault(l, names(l)); R[f] = [h, *marks(T[l][k % 100000], h)]; print(os.path.basename(f), *R[f][1:], '|', h, flush=True)
+            k = int(re.match(r'\d+', os.path.basename(f))[0]); l = f'L{k // 100000:02d}' if k > 99999 else lec; T.setdefault(l, names(l)); R[f] = [h, *max(marks(w, h) for w in T[l][k % 100000].split('~'))]; print(os.path.basename(f), *R[f][1:], '|', h, flush=True)
         json.dump(R, open(out, 'w'), ensure_ascii=False, indent=0)

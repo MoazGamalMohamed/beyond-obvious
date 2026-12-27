@@ -24,7 +24,7 @@ def rank(r):
 
 if __name__ == '__main__':
     lec, out = sys.argv[1:3]; D = [a.rstrip('/') for a in sys.argv[3:] if '=' not in a]; H = dict(a.split('=', 1) for a in sys.argv[3:] if '=' in a); EN = json.load(open(H['en'])) if 'en' in H else {}; M = {d: marks(d) for d in D}
-    here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); T = {int(l.split('|')[0]): l.strip().split('|', 2)[2] for l in open(f'{here}/{lec}/script.txt', encoding='utf-8') if re.match(r'\d+\|', l)}; ids = list(T)
+    here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); T = {int(l.split('|')[0]): re.sub('^en:[^~]*~', 'en:', l.strip().split('|', 2)[2]) for l in open(f'{here}/{lec}/script.txt', encoding='utf-8') if re.match(r'\d+\|', l)}; ids = list(T)
     P, bad = {}, []
     for i in ids:
         d = next((x for x in reversed(D) if i in M[x]), None)
