@@ -1,24 +1,114 @@
 {
  "jobs": [
   {
-   "name": "l24big",
-   "dir": "L24/sim",
-   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/big.pt 6 256 8 128 16000 1e-3 32 0"
+   "name": "c1e14_L2d64",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c1e14_L2d64.pt 2 64 2 128 32013 1e-3 32 0"
   },
   {
-   "name": "l24mid",
-   "dir": "L24/sim",
-   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/mid.pt 4 128 4 128 16000 1e-3 32 0"
+   "name": "c1e14_L3d96",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c1e14_L3d96.pt 3 96 3 128 10473 1e-3 32 0"
   },
   {
-   "name": "l24small",
-   "dir": "L24/sim",
-   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/small.pt 2 64 4 128 16000 1e-3 32 0"
+   "name": "c1e14_L4d128",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c1e14_L4d128.pt 4 128 4 128 4623 1e-3 32 0"
   },
   {
-   "name": "l24little",
-   "dir": "L24/sim",
-   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/little.pt 6 256 8 128 8000 1e-3 32 1000000"
+   "name": "c1e14_L4d192",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c1e14_L4d192.pt 4 192 6 128 2130 1e-3 32 0"
+  },
+  {
+   "name": "c1e14_L6d256",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c1e14_L6d256.pt 6 256 8 128 817 1e-3 32 0"
+  },
+  {
+   "name": "c1e14_L6d320",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c1e14_L6d320.pt 6 320 10 128 529 1e-3 32 0"
+  },
+  {
+   "name": "c3e14_L3d96",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c3e14_L3d96.pt 3 96 3 128 31420 1e-3 32 0"
+  },
+  {
+   "name": "c3e14_L4d128",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c3e14_L4d128.pt 4 128 4 128 13870 1e-3 32 0"
+  },
+  {
+   "name": "c3e14_L4d192",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c3e14_L4d192.pt 4 192 6 128 6391 1e-3 32 0"
+  },
+  {
+   "name": "c3e14_L6d256",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c3e14_L6d256.pt 6 256 8 128 2452 1e-3 32 0"
+  },
+  {
+   "name": "c3e14_L6d320",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c3e14_L6d320.pt 6 320 10 128 1586 1e-3 32 0"
+  },
+  {
+   "name": "c3e14_L8d384",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c3e14_L8d384.pt 8 384 12 128 833 1e-3 32 0"
+  },
+  {
+   "name": "c1e15_L4d128",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c1e15_L4d128.pt 4 128 4 128 46232 1e-3 32 0"
+  },
+  {
+   "name": "c1e15_L4d192",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c1e15_L4d192.pt 4 192 6 128 21304 1e-3 32 0"
+  },
+  {
+   "name": "c1e15_L6d256",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c1e15_L6d256.pt 6 256 8 128 8174 1e-3 32 0"
+  },
+  {
+   "name": "c1e15_L6d320",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c1e15_L6d320.pt 6 320 10 128 5286 1e-3 32 0"
+  },
+  {
+   "name": "c1e15_L8d384",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c1e15_L8d384.pt 8 384 12 128 2777 1e-3 32 0"
+  },
+  {
+   "name": "c1e15_L8d512",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c1e15_L8d512.pt 8 512 16 128 1575 1e-3 32 0"
+  },
+  {
+   "name": "c3e15_L6d256",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c3e15_L6d256.pt 6 256 8 128 24521 1e-3 32 0"
+  },
+  {
+   "name": "c3e15_L6d320",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c3e15_L6d320.pt 6 320 10 128 15859 1e-3 32 0"
+  },
+  {
+   "name": "c3e15_L8d384",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c3e15_L8d384.pt 8 384 12 128 8330 1e-3 32 0"
+  },
+  {
+   "name": "c3e15_L8d512",
+   "dir": "L27/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/c3e15_L8d512.pt 8 512 16 128 4726 1e-3 32 0"
   }
  ]
 }
