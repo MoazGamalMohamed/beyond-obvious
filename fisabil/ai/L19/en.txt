@@ -1,0 +1,61 @@
+1|Let us play a game. I say an unfinished sentence, and you finish it. The sky was full of clouds, so he took with him his?
+2|Umbrella! I did not say that rain was coming. You knew it from the clouds.
+3|Another one. Seven times eight equals?
+4|And the last line of a detective novel: and the murderer is?
+5|One game. Once it needs the weather, once arithmetic, and once the whole novel!
+6|And with this game begins the learning of the machines that talk to you today. What is the next word?
+7|So we have three questions. How does a machine play it?
+8|How do we measure who plays better?
+9|And what does a machine learn from it, when we asked it for nothing else?
+101|What do we want now? To play without thinking. By counting only. And we begin with letters, because they are few.
+102|In 1913 Markov counted by hand twenty thousand letters of a poem by Pushkin.
+103|And he asked: when does a vowel come? After a consonant: sixty-six times in a hundred. After another vowel: only thirteen.
+104|So a letter is not a lottery of its own. What comes before it changes its chances. This is called a Markov chain.
+105|And this is the equation of all language. The probability of a text equals the probability of its first letter, times that of the second once we have seen the first, times the third after the two, and so on.
+106|There is no approximation here. Whoever always knows the next letter knows every text that can be written!
+107|And counting gives us each factor: how many times this letter came after this past, over how many times we saw this past.
+108|But we do not keep the whole past. We keep the last letter, or the last two, or four.
+109|Shannon had a way of writing that needs no table: a book and a pin. Open the book anywhere, read until you find your last letters, and copy the letter after them.
+110|We tried it on the Arabic Wikipedia. With no past: a soup of letters. With two letters: speech that can be pronounced and means nothing.
+111|With four letters: Arabic words, or almost! No network, no grammar, no dictionary. Only a pin.
+201|What do we want now? One number that says who plays better.
+202|We have had this number since Lecture 9: surprise. Minus the logarithm of the probability. In base two its unit is the bit.
+203|A probability of one half: one bit. A quarter: two bits. An eighth: three. Every bit is a question whose answer is yes or no.
+204|We give the player a million letters it has not seen, and take its mean surprise. With no knowledge: five and a quarter. With one letter of the past: three and three quarters. With four: two and a third.
+205|Two to this power is the number of equal doors in front of it. It began with thirty-eight doors, and now there are five. This is called perplexity.
+206|Can one cheat? No. Every language has a surprise that nobody goes below: the entropy. And whoever says anything but the truth pays above it.
+207|A physicist knows this price. The free energy is smallest for the Boltzmann distribution. Every other distribution pays an excess, with the same equation.
+208|Surprise is also a length. Take a ruler. Give each letter a piece of it, as large as its probability. Enter the piece of the letter that came, and divide it again.
+209|In the end a whole text is a single point on the ruler! And the number of bits in its address is the sum of the surprises. This is called arithmetic coding.
+301|What do we want now? Less surprise. And the way is easy: a longer past!
+302|Five letters: it falls. Six: it falls a little. Seven: it stops. Eight, nine, ten: it rises! A longer past, and a weaker game.
+303|And on the text we counted? It falls without end. We know this shape. It is overfitting, from Lecture 10. The table memorizes and does not understand.
+304|The reason is in the numbers. We read a hundred million letters. And ten letters have sixty million times more possible pasts!
+305|So a third of what comes to us we have never seen. And of what it has not seen, counting says: impossible. And the surprise of the impossible has no end.
+306|A question. The green cat rode its bicycle to the ocean. You have never seen this sentence in your life. So how did you understand it?
+401|What do we want now? Two similar pasts that share what we learned from each.
+402|The table sees "the boy wrote" and "the girl wrote" as two rows with nothing in common. The network sees arrows that are close.
+403|This is what Bengio and his colleagues did in 2003. An arrow for every word, then a network, then a probability for every answer. We do it with letters.
+404|And who is the teacher? Nobody! The right answer is the next letter, and it is written in the text. This is called self-supervised learning.
+408|And what did it learn that we did not ask for? "The city was beautiful": it says, feminine ending. "The house was beautiful": it says no. Nobody explained feminine and masculine to it.
+409|And we removed the spaces from the whole text, and played by counting. The surprise rose at the beginnings of words. We cut where it rises, and many words come out, and the Arabic "the" on its own!
+410|Something close to this was found in infants of eight months. They heard speech without pauses, and knew its words from the chances of the syllables alone.
+501|What do we want now? To know where it ends.
+502|We asked our whole text: the sun revolves around what?
+503|Only four times. And three of them: around the earth! The text is not wrong. Before it there are words that deny it: people used to believe.
+504|But whoever looks only at the last words does not see what came before them. And the player learns what is written, not what is true.
+507|So at the top of the page there is a word that matters to me now. How do I reach it?
+601|This is the whole board. And we return to our three questions.
+602|How does a machine play it? By counting, until every past becomes new. Then with a network that sees what is similar as similar.
+603|How do we measure? By the mean surprise. And it is the length of the text after we compress it.
+604|And what does it learn? Everything that lowers the surprise: the borders of words, and grammar, and something about the world as it is written about.
+605|And the thread that joins them: whoever wants to predict well must learn what lies behind what they see.
+606|We open the ledger of debts. What is the next word: we played it. And one debt waits: how do we look back?
+607|Close the notebook now. Three questions from memory.
+608|First: why is the next letter enough to know the probability of a whole book?
+609|Second: why does the table get worse when the past gets longer?
+610|Third: what has surprise to do with the length of a compressed file?
+611|If you answered them in your own words, the lecture is yours. If you stumbled, you know which minute to go back to.
+612|In the file of the lecture are all the proofs, problems with solutions, and the program of the book and the pin and of the two networks.
+613|And in the next lecture, the idea that changed everything: a word that asks the words before it, which of you matters to me?
+614|Until then, if you want to hide a secret, don't say the beginning of the sentence. See you.

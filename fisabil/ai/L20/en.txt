@@ -1,0 +1,64 @@
+1|Read this number aloud.
+2|In Arabic you say: nine and seventy. But the seven is written first! Your eye jumped to the nine, then came back to the seven.
+3|This is easy for you, because the paper is in front of you. What if we took it away, and then asked for the answer?
+4|Our network with a door works like this. It reads the whole page, puts it in one bag, then writes from the bag alone.
+5|We trained it to write numbers in words. Two numbers on the page: everything is right. Eight: it gets more than half of them wrong.
+6|Every student knows the remedy. Leave the paper in front of it!
+7|So we have three questions. How does a machine know where to look?
+8|Why does it learn by looking what it did not learn by memory?
+9|And what is the price of all this?
+101|What do we want now? A search in what we have read. And we want a search that can learn.
+102|Think of a cabinet. On every drawer there is a label, and inside it is something we need. You carry a question, compare it with the labels, and open the drawer that matches.
+103|The question is an arrow. The label is an arrow like it, and it is called the key. And what is in the drawer is a third arrow, and it is called the value.
+104|But a sharp search does not learn. One drawer is open and the rest are shut. We move the question a little, and the answer does not change. The slope is zero!
+105|So we make it soft. We open all the drawers, each as much as its label resembles the question.
+106|Step one: how alike are they? The dot product of the question and the key. It is called the score.
+107|Step two: we turn the scores into weights whose sum is one. With softmax, from Lecture 9.
+108|Step three: we mix the values with these weights. A weighted average. And nothing more! It is called attention.
+109|An example by hand. Three scores: two, one, zero. The weights: sixty-seven in a hundred, twenty-four, and nine.
+110|To a physicist this is the Boltzmann distribution. Every key is a state, and its energy is minus its score. The nearest to the question has the lowest energy.
+201|What do we want now? That the search stays soft when the arrows grow long.
+202|The score is a sum of many products, one for each number in the arrow. And before learning these products are a lottery: some positive, some negative.
+203|Like a walker who tosses a coin before every step. After a hundred steps the walker is not a hundred away, but about ten. The square root of the number of steps.
+204|So if the arrow has a thousand numbers, the scores are about thirty. And the exponential has no mercy: one takes the whole share.
+205|We measured it: the largest weight, ninety-seven in a hundred. And the slope became sixteen times smaller. The search is sharp again, and it has not learned anything yet!
+206|The remedy is one line: we divide every score by the square root of d. Then the slope stays as it is, however long the arrow.
+207|And this is the whole equation. Question times key, over the root. Then softmax. Then the average of the values.
+208|And the root of d here is the temperature. Very cold: it chooses one. Very hot: it makes them all equal.
+301|What do we want now? To give the paper back to the network.
+302|It reads the digits as before, but we keep its memory after every digit, not only the last. And every memory has a key and a value.
+303|And before every word it writes, it asks. And who writes the question and the keys? Three tables of weights, which it learns from its errors like all the others.
+304|And this is what it learned by itself. When it writes "nine", it looks at the end of the number. And when it writes "seventy", it goes back to its beginning.
+305|We did not tell it that in Arabic the units are read before the tens. It found that alone, because its error is smaller that way.
+306|And the eight numbers? From the bag: thirty-eight right out of every hundred. With the paper: the whole hundred!
+307|And this is how attention entered translation. Bahdanau, Cho and Bengio, in 2014. For the order of the words changes from one language to another.
+308|And a warning. The weights say where it looked, and they do not always say why it answered.
+401|What do we want now? To know why it learns by looking what it did not learn by memory.
+402|Do you remember the network without a door? One letter that matters, then twenty empty letters, and it was guessing. Because the message of the error is multiplied by a small number at every step.
+403|And now the message has another road. From the answer to the average, and from the average straight to the letter. One step, however far it is!
+404|And how much of it arrives? As much as its weight. What we look at a lot learns a lot.
+405|So we repeated the experiment. The same network, without a door, and with it one look back. A hundred empty letters. And after two hundred lessons, all the answers are right!
+406|And we gave it five hundred letters, though it had learned only on twenty. The answers are right again. For the distance does not enter the equation.
+501|What do we want now? To know the price.
+502|In 1982 the physicist Hopfield made a memory that has the equation of the magnet. We give it an incomplete picture, and it slides to the nearest valley and completes it.
+503|But it is a bag. All the pictures are added up in one table. It is called an associative memory.
+504|And we measured. Pictures of thirty points, and in the question three points are flipped. The bag stumbles at nine pictures. And attention? At more than a hundred thousand!
+505|Because the exponential magnifies the difference. And each time the arrow grows by ten numbers, it carries about forty times more.
+506|And the price? We throw nothing away. We keep everything we read, and go through all of it at every question.
+507|So if the text is ten times longer, the work grows a hundred times. This is why every model has a limit: how many words does it see at once? It is called the context window.
+508|One last question. The dog bit the man. And the man bit the dog. The same words. Does our search see a difference?
+509|No! Change the order of the drawers as you like, the sum does not change. Our network today knew the order from its memory. If we removed the memory, the order would be lost. And this is a new debt.
+601|This is the whole board. And we return to our three questions.
+602|How does it know where to look? It asks with an arrow, compares it with the keys, and takes a weighted average. And it learns all the arrows.
+603|Why does it learn what memory did not? Because the message of the error arrives in one step.
+604|And the price? We keep everything we read, and look at all of it at every question.
+605|And the thread that joins them: don't carry everything with you. Leave it in its place, and learn how to ask.
+606|We open the ledger of debts. How do we look back at what came before: paid. And one debt waits: who tells it the order?
+607|Close the notebook now. Three questions from memory.
+608|First: what is the query, what is the key, and what is the value?
+609|Second: why do we divide by the square root of d?
+610|Third: what happens to the answer if we change the order of the drawers?
+611|If you answered them in your own words, the lecture is yours. If you stumbled, you know which minute to go back to.
+612|In the file of the lecture are all the proofs, problems with solutions, and the program of the network that looks at the paper.
+613|And in the next lecture: what if every word looked at all the words, and we removed the memory altogether?
+614|Until then, if someone asks you about something you don't know by heart, there is no shame in opening the drawer. See you.

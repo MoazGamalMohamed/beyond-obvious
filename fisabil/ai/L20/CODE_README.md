@@ -1,0 +1,34 @@
+# Lecture 20: attention (code)
+
+One command makes every number, every figure and the written notes:
+
+    python run_all.py out            everything, about twenty minutes
+    python run_all.py out stored     no simulation: figures and notes from the results kept in results/
+
+Needed: Python 3 with numpy, torch, matplotlib. No graphics card, no data to download. For the PDF also XeLaTeX (the Arabic font is in notes/fonts, SIL Open Font License).
+
+## What each file does, and what to change
+
+| File | What it does | Numbers to change |
+|---|---|---|
+| sim/pairs.py | reads numbers of two digits, writes them in Arabic words, from one memory (bag) or looking back (look) | D, steps, how many numbers |
+| sim/look.py | the key of Lecture 18 with one look back, no gate | T, steps |
+| sim/cells.py | the plain and the gated network of Lecture 18 | |
+| sim/scale.py | why divide by the root of d | n, d |
+| sim/many.py | how many pictures Hopfield's table and attention can find again | d, part of flipped signs |
+| sim/problems.py | numbers of the solved problems, checks of the theorems by moving numbers | |
+| notes/figs.py | the figures | colours, ranges |
+| notes/notes.tex | the written lecture with all proofs and solutions | |
+
+## What you should see
+
+| Check | Program | Expected |
+|---|---|---|
+| slope of the search, d = 1024, without the root | 16 times smaller than at d = 1 | |
+| eight numbers on a page | 38 % from the bag, 100 % looking | |
+| key after 100 empty letters, one look back | 100 % after 200 steps | guessing 12.5 % |
+| message to a memory against theorem 3 | equal to 1e-10 | equal |
+| response of the answer against theorem 4 | equal to 1e-11 | equal |
+| pictures found half of the time, d = 20 | 2800 | ln 2 / P = 3400 |
+
+Times are for one core.
