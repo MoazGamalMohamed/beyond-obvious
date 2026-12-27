@@ -148,7 +148,7 @@ def stage_duo(ctx, t, act, beat):
         ph = (t * 0.8) % 2.0
         k = ph if ph < 1 else 2 - ph
         x = E.BRUNO_X + 40 + (E.KIKI_X - E.BRUNO_X - 80) * k
-        y = 960 - 140 * math.sin(math.pi * k)
+        y = 960 - 80 * math.sin(math.pi * k)          # Dec 27: was 140, the top of the arc slid under the recap card
         Q.striped_ball(ctx, x, y, 40, spin=t * 4)
     else:
         C.rest(ctx, t, act, beat)
