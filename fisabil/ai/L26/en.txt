@@ -7,12 +7,13 @@
 7|And what does it lose when it learns?
 101|What do we want now? To know whether asking is enough.
 102|The model knows one thing: the probability of the next letter, given what came before. The text we write for it before it continues is called the prompt.
-103|So we put solved examples in the prompt: the dual of kitab is kitaban. Then we ask. It learns from the prompt itself, and not one weight changes. This is called in-context learning.
-104|The result with no example, with one example, and with three examples: not a single right answer in four hundred questions.
-105|With the three examples it wrote: min al-muslimin. It saw the examples in its window, and went on the way the encyclopedia goes on.
-106|This is expected. In Lecture 24 we found in it only the beginning of copying. Learning from examples needs the model to copy the pattern, and then apply it to a new word.
-107|In 2020 the huge model GPT-3 learned from the examples in the prompt, and this ability grew with its size. Our model is more than thirty thousand times smaller.
-108|So asking alone is not enough for a small model. We have to change the weights.
+103|So we put solved examples in the prompt: the dual of kitab is kitaban. Then we ask. This is called few-shot prompting.
+104|It learns from the prompt itself, and not one weight changes. This is called in-context learning.
+105|The result with no example, with one example, and with three examples: not a single right answer in four hundred questions.
+106|With the three examples it wrote: min al-muslimin. It saw the examples in its window, and went on the way the encyclopedia goes on.
+107|This is expected. In Lecture 24 we found in it only the beginning of copying. Learning from examples needs the model to copy the pattern, and then apply it to a new word.
+108|In 2020 the huge model GPT-3 learned from the examples in the prompt, and this ability grew with its size. Our model is more than thirty thousand times smaller.
+109|So asking alone is not enough for a small model. We have to change the weights.
 201|What do we want now? To teach it to answer, with solved lessons.
 202|The first training, on the whole text, is called pretraining.
 203|Then we start from its weights and continue training on pairs of a question and an answer. This is called fine-tuning. When the lessons are instructions and their answers, it is called instruction tuning.
@@ -34,7 +35,7 @@
 304|How? It became confident in letters other than the ones that come. And the surprise punishes wrong confidence without limit.
 305|This is called catastrophic forgetting. It was described in neural networks in 1989.
 306|A physicist has a clear picture. The old weights sit at the bottom of a valley of the encyclopedia's loss. Near the bottom, the loss rises like the square of the displacement, like the energy of a stretched spring. This is called the harmonic approximation.
-307|Call the displacement delta, and the curvature of the valley a matrix called H. Then the old loss grows by one half delta, times H, times delta.
+307|Call the displacement delta, and the curvature of the valley a matrix called H. Then the old loss grows by one half delta, times H, times delta. This curvature matrix is called the Hessian.
 308|The new lesson pulls the weights with a force that does not change, minus g, where g is the slope of the new loss. And the valley pulls them back to the bottom with a force of size minus H times delta. This is Hooke's law.
 309|So where do the weights stop? Where the two forces balance: g plus H times delta equals zero. So delta is minus the inverse of H, times g.
 310|Its meaning: in the soft direction, where the encyclopedia does not care, the weights move a lot. In the stiff direction, a little. So they learn the new where it does not cost the old.

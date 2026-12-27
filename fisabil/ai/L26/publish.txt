@@ -1,0 +1,35 @@
+# Lecture 26, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: من متنبّئ إلى مساعد: الضبط الدقيق والقناع والتكيّف منخفض الرتبة | الذكاء الاصطناعي من الصفر، المحاضرة 26
+TITLE (en): From predictor to assistant: fine-tuning, the loss mask and LoRA | AI from Zero, Lecture 26 (in Arabic)
+
+اخترعنا كلمة، «زرمبوق»، يعرف أيّ عربيّ مثنّاها. وسألنا النموذج الذي درّبناه على أكثر من مئتي مليون حرف، فكتب: «المسلمون». في هذه المحاضرة نرى لماذا لا يكفي أن نسأله، ونعلّمه أن يجيب بدروس محلولة، ونبرهن بقاعدة الجداء لماذا نحسب الخسارة على الجواب وحده. ثمّ ندفع ثمن الدرس، النسيان الكارثيّ، ونفهمه بصورة نابض في التقريب التوافقيّ، ونعالجه بالإعادة وبالتكيّف منخفض الرتبة، الذي يتعلّم القاعدة كلّها في ستّة من كلّ ألف من الأوزان. وفي النهاية نرى كيف تكشف الكلمات المخترعة ما تخفيه الكلمات المعروفة.
+
+ملفّ المحاضرة، وفيه البراهين كلّها وبرنامج الضبط كاملًا، ومسائل مع حلولها: https://fisabilalilm.com/ai/26/
+
+هذه المحاضرة السادسة والعشرون من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من خليّة واحدة إلى نموذج لغويّ صغير تبنيه بنفسك. فيها الأمر (prompt)، والأمر بأمثلة قليلة (few-shot prompting)، والتعلّم السياقيّ (in-context learning)، والتدريب المسبق (pretraining)، والضبط الدقيق (fine-tuning)، وضبط التعليمات (instruction tuning)، والقناع (loss mask)، وقاعدة الجداء (product rule)، والنسيان الكارثيّ (catastrophic forgetting)، والتقريب التوافقيّ (harmonic approximation)، والهسّيّة (Hessian)، وقانون هوك (Hooke's law)، والإعادة (replay)، والرتبة (rank)، والتكيّف منخفض الرتبة (low-rank adaptation, LoRA)، والبعد الذاتيّ (intrinsic dimension)، وتلوّث البيانات (data contamination).
+
+ما تحتاج إليه: المحاضرات التاسعة عشرة، والرابعة والعشرون، ومعها الانتشار الخلفيّ وآدم من المحاضرات السابقة.
+
+المحطّات:
+{CHAPTERS}
+
+المصادر التي رجعنا إليها:
+T. B. Brown et al., Language Models are Few-Shot Learners, NeurIPS (2020), arXiv:2005.14165
+C. Olsson et al., In-context Learning and Induction Heads, Transformer Circuits Thread (2022), arXiv:2209.11895
+J. Wei et al., Finetuned Language Models Are Zero-Shot Learners, ICLR (2022), arXiv:2109.01652
+L. Ouyang et al., Training language models to follow instructions with human feedback, NeurIPS (2022), arXiv:2203.02155
+Z. Shi et al., Instruction Tuning With Loss Over Instructions, NeurIPS (2024), arXiv:2405.14394
+M. McCloskey, N. J. Cohen, Catastrophic Interference in Connectionist Networks, Psychology of Learning and Motivation 24, 109 (1989)
+A. Robins, Catastrophic Forgetting, Rehearsal and Pseudorehearsal, Connection Science 7, 123 (1995)
+J. Kirkpatrick et al., Overcoming catastrophic forgetting in neural networks, PNAS 114, 3521 (2017), arXiv:1612.00796
+E. J. Hu et al., LoRA: Low-Rank Adaptation of Large Language Models, ICLR (2022), arXiv:2106.09685
+D. Biderman et al., LoRA Learns Less and Forgets Less, TMLR (2024), arXiv:2405.09673
+A. Aghajanyan, S. Gupta, L. Zettlemoyer, Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning, ACL (2021), arXiv:2012.13255
+C. Zhou et al., LIMA: Less Is More for Alignment, NeurIPS (2023), arXiv:2305.11206
+O. Sainz et al., NLP Evaluation in trouble: On the Need to Measure LLM Data Contamination for each Benchmark, Findings of EMNLP (2023), arXiv:2310.18018
+
+كلّ عدد في المحاضرة محسوب ببرامجها. النصّ الذي تعلّم منه نموذج المحاضرة الرابعة والعشرين: ويكيبيديا العربيّة (CC BY-SA). الأسماء العربيّة من المعاجم الموحّدة ومعاجم المجامع ومعجم «سوار» (arabterm, CC BY 4.0).
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الذكاء_الاصطناعي #تعلم_الآلة #الشبكات_العصبية #بايثون #machinelearning #llm #finetuning #lora

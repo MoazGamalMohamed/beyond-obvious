@@ -1,0 +1,38 @@
+// s4.js: lines 401-413: low-rank adaptation: W stays, W' = W + BA; A reads r directions, B writes them, rank(BA) <= r; r = 1 is an outer product; B = 0 at the start and why not both zero (the gradients); the count 18 d L r = 27 648 (6 in 1000); results (r = 1: 99.5%, 24 of 24; r = 4, 16 not better); it forgets less because it moves less; intrinsic dimension
+import * as B from 'board'; import { K, M, A, put, q, at, on, lin, cl, lerp, line, arrow, dot, ring, rrect, poly, alpha, group, num } from 'board';
+import { wr, pop, fade, page, term, card, tick, cross, bubble, SIM, QU, ANS, OLD, FULL, MIX, LORA, BAD } from './kit.js';
+const P = 3, W = SIM.ways;
+// the picture W' = W + B A: a square (frozen), a tall thin B and a wide thin A; kw, kb, ka = how far each is drawn
+const mats = (kw, kb, ka, r = 1) => { const y0 = 360, s = 340, t = 26 * r; if (kw > 0) alpha(cl(kw), () => { rrect(110, y0, s, s, 10, '#1b3945', { s: OLD, w: 5 }); put(M`W`, 110 + s / 2, y0 + s / 2 + 26, 80, { al: 'c', c: OLD }); put(M`d\times d`, 110 + s / 2, y0 + s + 70, 44, { al: 'c', c: K.s }); });
+  if (kb > 0) alpha(cl(kb), () => { put(M`+`, 520, y0 + s / 2 + 24, 80, { al: 'c', c: K.w }); rrect(590, y0, t, s * cl(kb), 6, '#123a4a', { s: LORA, w: 5 }); put(M`B`, 590 + t / 2, y0 - 30, 60, { al: 'c', c: LORA }); put(M`d\times r`, 590 + t / 2, y0 + s + 70, 44, { al: 'c', c: K.s }); });
+  if (ka > 0) alpha(cl(ka), () => { rrect(590 + t + 30, y0 + s / 2 - t / 2, s * cl(ka), t, 6, '#123a4a', { s: LORA, w: 5 }); put(M`A`, 590 + t + 30 + s / 2, y0 + s / 2 - t / 2 - 26, 60, { al: 'c', c: LORA }); put(M`r\times d`, 590 + t + 30 + s / 2, y0 + s + 70, 44, { al: 'c', c: K.s }); }); };
+const lora = () => { page(P, null); wr(A`أن نعلّمه بأقلّ تغيير ممكن`, 960, 200, 76, '401', 'w4', { al: 'c', c: QU }); mats(fade('402', 'w3'), fade('402', 'w14'), fade('402', 'w18'));
+  wr(M`W'=W+BA`, 560, 900, 76, '402', 'w8', { al: 'c', c: K.w });
+  wr(A`{m|W}: تبقى كما هي`, 1820, 340, 54, '402', 'w3', { c: OLD }); wr(A`ونضيف إليها جداء مصفوفتين نحيفتين`, 1820, 440, 54, '402', 'w14', { c: LORA });
+  wr(A`{m|A} تقرأ من الداخل {m|r} اتّجاهات فقط`, 1820, 560, 54, '403', 'w1'); wr(A`{m|B} تكتبها في الخارج`, 1820, 660, 54, '403', 'w9');
+  term(A`الرتبة`, M`\text{rank}`, 1820, 820, 80, '403', 'w13', { id2: '9403', f2: .02 }); wr(M`\mathrm{rank}(BA)\le r`, 1820, 950, 66, '403', 'w13', { al: 'r', c: QU }); };
+const outer = () => { page(P, null); wr(A`{m|r=1}: جداء عمود في صفّ`, 1820, 220, 60, '404', 'w1'); wr(M`BA=\mathbf b\,\mathbf a^{\!\top}`, 1820, 330, 70, '404', 'w6', { al: 'r', c: LORA });
+  wr(A`اتّجاه واحد للقراءة، واتّجاه واحد للكتابة`, 1100, 330, 50, '404', 'w9', { c: K.s });
+  term(A`التكيّف منخفض الرتبة`, M`\text{low-rank adaptation (LoRA)}`, 1820, 470, 64, '404', 'w18', { id2: '9404', f2: .02 });
+  wr(A`نبدأ {m|B=0}: النموذج في الخطوة الأولى هو القديم نفسه`, 1820, 610, 54, '405', 'w1', { c: ANS });
+  wr(A`ولماذا لا نبدأ بالاثنتين صفرًا؟`, 1820, 720, 54, '406', 'w1', { c: QU }); wr(M`\frac{\partial\mathcal{L}}{\partial B}=\delta\,(Ax)^{\!\top}`, 1820, 850, 62, '406', 'w6', { al: 'r' }); wr(M`\frac{\partial\mathcal{L}}{\partial A}=(B^{\!\top}\delta)\,x^{\!\top}`, 1230, 850, 62, '406', 'w14', { al: 'r' });
+  wr(A`{m|\delta}: ميل الخسارة نحو مخرج المصفوفة`, 600, 850, 42, '406', 'w6', { al: 'r', c: K.s });
+  wr(A`لو {m|A=B=0} لكان الميلان صفرًا دائمًا`, 1820, 990, 52, '406', 'w19', { c: BAD }); wr(A`لذلك: {m|A} بالقرعة، و{m|B=0}`, 760, 990, 56, '406', 'w27', { c: QU }); };
+const count = () => { page(P, null); wr(A`كم وزنًا يتعلّم؟`, 960, 200, 76, '407', 'w1', { al: 'c', c: QU });
+  wr(A`مصفوفة {m|d\times d}: بدل {m|d^2} وزنًا، {m|2dr} فقط`, 1820, 320, 56, '407', 'w4');
+  wr(A`وفي الطبقة الواحدة:`, 1820, 430, 54, '407', 'w15', { c: K.s }); wr(A`أربع مصفوفات للانتباه {m|d\times d}: {m|4\cdot2dr}`, 1820, 520, 54, '407', 'w18'); wr(A`واثنتان للتغذية الأماميّة، {m|d\times4d} و{m|4d\times d}: {m|2\cdot5dr}`, 1820, 610, 54, '407', 'w21');
+  wr(M`4\cdot2dr+2\cdot5dr=18\,dr`, 960, 730, 72, '407', 'w27', { al: 'c', c: QU });
+  wr(A`{m|L=6} طبقات، و{m|d=256}، و{m|r=1}:`, 1820, 860, 56, '408', 'w1'); wr(M`18\,dLr=27\,648`, 1000, 860, 70, '408', 'w11', { al: 'r', c: LORA });
+  wr(A`من {m|4\,781\,568} وزنًا: نحو {m|6} من كلّ {m|1000}`, 1820, 980, 56, '408', 'w16', { c: K.s }); };
+const lorares = () => { page(P, null); wr(A`{m|r=1}: الامتحان {m|99.5\%}، والمخترعة {m|24} من {m|24}`, 1820, 220, 60, '409', 'w1', { c: LORA });
+  [[A`زرمبوق: زرمبوقان`, 1400, 'w1'], [A`برغلة: برغلتان`, 650, 'w3']].forEach(([m, x, f]) => { const k = pop('410', f); bubble(m, x, 380, 64, k, ANS); });
+  wr(A`القاعدة كلّها، في {m|6} من كلّ {m|1000} من الأوزان`, 960, 540, 60, '410', 'w5', { al: 'c', c: QU });
+  const R = [[M`r`, A`أوزان تتعلّم`, A`الامتحان`, A`المخترعة`], [M`1`, M`27\,648`, M`99.5\%`, M`24/24`], [M`4`, M`110\,592`, M`97\%`, M`22/24`], [M`16`, M`442\,368`, M`98\%`, M`20/24`]], X = [1700, 1330, 900, 520];
+  R.forEach((row, i) => { const k = i < 2 ? fade('411', 'w1') : fade('411', i === 2 ? 'w1' : 'w3'); if (k <= 0) return; row.forEach((m, j) => put(m, X[j], 670 + i * 85, 50, { al: 'c', c: i ? K.w : K.s, a: k })); if (i === 0) line([[300, 695], [1800, 695]], { c: K.d, w: 3, a: k }); });
+  wr(A`أوزان أكثر بكثير، ولم تجب أفضل`, 960, 1030, 60, '411', 'w6', { al: 'c', c: BAD }); };
+const less = () => { page(P, null); wr(A`والنسيان؟ {m|\mathcal{L}} على الموسوعة`, 1820, 220, 60, '412', 'w1', { c: QU });
+  [[A`الضبط الكامل`, W.full.bits, FULL, M`10.53`, 'w8'], [A`منخفض الرتبة`, W['lora 1'].bits, LORA, M`5.39`, 'w2'], [A`الإعادة`, W.mix.bits, MIX, M`2.21`, 'w10']].forEach(([m, v, c, n, f], i) => { const k = pop('412', f, .8), y = 340 + i * 105; if (k <= 0) return; alpha(cl(k * 2), () => put(m, 1820, y + 18, 50, { c: K.w })); const w = 85 * v * cl(k); rrect(1380 - w, y - 28, w, 56, 8, c); alpha(cl(k * 2 - 1), () => put(n, 1356 - w, y + 20, 48, { al: 'r', c })); });
+  wr(A`ينسى أقلّ، لأنّه يحرّك أقلّ`, 1820, 700, 58, '412', 'w13', { c: LORA }); wr(A`وهذا ما وُجد في النماذج الكبيرة`, 1100, 700, 48, '412', 'w19', { c: K.s });
+  wr(A`الدرس لا يعلّمه اللغة، بل يوجّه ما عنده`, 1820, 820, 56, '413', 'w12'); term(A`البعد الذاتيّ`, M`\text{intrinsic dimension}`, 1820, 940, 70, '413', 'w32', { id2: '9413', f2: .02 });
+  wr(A`في {m|\text{RoBERTa}}: نحو {m|200} اتّجاه عشوائيّ تكفي لـ{m|90\%} من أداء الضبط الكامل في مهمّة`, 1820, 1030, 44, '413', 'w20', { c: K.s }); };
+export const s4 = [{ n: 'lora', from: '401', f: lora }, { n: 'outer', from: '404', f: outer }, { n: 'count', from: '407', f: count }, { n: 'lorares', from: '409', f: lorares }, { n: 'less', from: '412', f: less }];
