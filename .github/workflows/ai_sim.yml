@@ -1,0 +1,54 @@
+# Trains the small networks of the AI course on GitHub's free computers, one computer for each job. Started by a change of fisabil/ai/sim_job.json on the course branch.
+# sim_job.json: {"jobs": [{"name": "door", "dir": "L19/sim", "run": "python net.py ..."}]}; the command sees $DATA (an empty folder) and $OUT (everything in it comes back as artifact NAME).
+name: ai_sim
+on:
+  push:
+    branches: ["claude/project-thread-872l52"]
+    paths: ["fisabil/ai/sim_job.json"]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fisabil/ai/sim_job.json
+          sparse-checkout-cone-mode: false
+      - id: p
+        run: echo "jobs=$(jq -c '.jobs' fisabil/ai/sim_job.json)" >> "$GITHUB_OUTPUT"
+  sim:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    name: ${{ matrix.job.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fisabil/ai
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q numpy pyarrow
+      - name: Run
+        env:
+          RUN: ${{ matrix.job.run }}
+        working-directory: fisabil/ai/${{ matrix.job.dir }}
+        run: |
+          export DATA="$RUNNER_TEMP/data" OUT="$RUNNER_TEMP/out"; mkdir -p "$DATA" "$OUT"
+          bash -euo pipefail -c "$RUN" 2>&1 | tee "$OUT/log.txt"; exit "${PIPESTATUS[0]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.job.name }}
+          path: ${{ runner.temp }}/out
+          retention-days: 14

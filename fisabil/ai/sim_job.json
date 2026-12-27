@@ -1,0 +1,14 @@
+{
+ "jobs": [
+  {
+   "name": "door",
+   "dir": "L19/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python net.py $OUT/door.pt $DATA/letters.npy door 75 4"
+  },
+  {
+   "name": "window",
+   "dir": "L19/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python net.py $OUT/window.pt $DATA/letters.npy window 45 4"
+  }
+ ]
+}
