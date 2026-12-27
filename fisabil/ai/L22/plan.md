@@ -9,6 +9,7 @@ Debt paid: a tower of looks (L21). Open: how to cover the future (L23).
 - Ba, Kiros, Hinton 2016 (1607.06450); Xiong et al. 2020 (2002.04745): levelling before the parts needs no long warm-up.
 - Geva et al. 2021 (2012.14913), abstract: key-value memories, two thirds of the parameters.
 - Olsson et al. 2022 (2209.11895), abstract: induction heads; causal evidence for small attention-only models, correlational for large ones.
+- Hendrycks, Gimpel 2016 (1606.08415): GELU(x) = x Phi(x); GPT-2 uses it. Elhage et al. 2021 (transformer-circuits.pub): the arrow as a shared board, "residual stream".
 - Veit et al. 2016 (1605.06431): paths; Chen et al. 2018 (1806.07366): the Euler step.
 
 ## Do not claim
