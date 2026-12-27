@@ -122,6 +122,10 @@ def check(tok, tg, per, pause=False):
         k = next((i for i, x in enumerate(per) if x in ("ii", "II")), None)
         if k is None or "<" not in per[k + 1:k + 3]:
             out.append("طريق skimmed (rii + ء not heard)")
+    # moaz Dec 27 19:38Z (P036 outro «تنقذ» heard «تنقص»): a z the script wants (ز, or ذ spoken z) must not come out s/ص
+    zs = [i for i, ch in enumerate(g) if ch == "ز"]
+    if zs and not any(x in ("z", "zz", "Z", "ZZ") for x in per) and any(x in ("s", "S", "ss", "SS") for x in per):
+        out.append(f"ز said as s/ص ({' '.join(per)})")
     m = HUND.match(b)
     if m:
         out += [f"hundreds: {p}" for p in hundreds(per, m.group(1))]
