@@ -1,0 +1,238 @@
+% notes.tex: written notes of Lecture 19 of the course on artificial intelligence (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\newcommand{\h}{\mathbf h}\newcommand{\g}{\mathbf g}\newcommand{\vel}{\mathbf v}\newcommand{\num}[1]{#1}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 19}}\fancyhead[L]{\small\textarabic{ما الكلمة التالية؟}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\newcommand{\vh}{\hat v}\newcommand{\rb}{\bar r}\newcommand{\vb}{\bar v}\newcommand{\ev}{\mathbf e}\newcommand{\T}{^{\top}}\newcommand{\pa}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\dd}{\mathbf d}\newcommand{\qq}{\mathbf q}\newcommand{\gb}{\mathbf g}\newcommand{\lmax}{\lambda_{\max}}\newcommand{\lmin}{\lambda_{\min}}
+\newcommand{\rl}[1]{\left[#1\right]_{+}}
+
+
+\newcommand{\dl}{\boldsymbol\delta}\newcommand{\s}{\mathbf s}
+\newcommand{\gB}{\g_{B}}\newcommand{\cE}[1]{\left\langle #1\right\rangle}\newcommand{\sg}{\sigma_{g}}
+\begin{center}{\LARGE\bfseries ما الكلمة التالية؟}\\[7pt]{\large الذكاء الاصطناعيّ من الصفر (\en{Artificial intelligence from zero})، المحاضرة 19}\end{center}
+
+\section*{خريطة المحاضرة}
+«كانت السماء ملبّدة بالغيوم، فأخذ معه \ldots». «$7\times8=\ldots$». «والقاتل هو \ldots». لعبة واحدة: ما التالي؟ ومن يلعبها جيّدًا يحتاج مرّة إلى الطقس، ومرّة إلى الحساب، ومرّة إلى الرواية كلّها. ومن يجيب دائمًا عن هذا السؤال الواحد فهو نموذج لغويّ (\en{language model}). نلعبها هنا بالحروف، لأنّها قليلة ونستطيع أن نعدّ كلّ شيء، والبراهين هي نفسها للكلمات.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.0cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{3.8cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & كيف نلعب بلا تفكير؟ & بالعدّ، وهو أفضل جدول للنصّ المعدود (المبرهنة \ref{thm:count}) & من يلعب أفضل؟\\
+2 & كيف نقيس؟ & متوسّط المفاجأة، ولا تنزل تحت الإنتروبيا (المبرهنة \ref{thm:gibbs}) & كيف ننقصها؟\\
+3 & هل نطيل الماضي؟ & جدار: المواضي أكثر من كلّ ما كُتب & كيف نجيب عن ماضٍ جديد؟\\
+4 & كيف نعمّم؟ & شبكة تتقاسم فيها المواضي المتشابهة ما تعلّمته & ماذا تتعلّم؟\\
+5 & ما لا تعرفه؟ & تتعلّم ما يُكتب لا ما يصحّ، وتنسى البعيد & كيف تنظر إلى الوراء؟\\\bottomrule
+\end{tabular}\end{center}
+
+\textbf{النصّ.} الملفّ الأوّل من ويكيبيديا العربيّة (نسخة 1 نوفمبر 2023) \cite{wiki}. حذفنا الحركات، وأبقينا الجمل التي ليس فيها إلّا حروف عربيّة، فصار سطرًا واحدًا من $222$ مليون علامة. والعلامات $B=38$: ستّة وثلاثون حرفًا، والفراغ، والنقطة. نعدّ ونتعلّم من أوّل $10^8$ علامة، ونسأل عن آخر $10^6$، وهي من مقالات أخرى لم يرها أحد من اللاعبين.
+
+الأحرف: $x_t$ العلامة رقم $t$، و$N$ طول النصّ. $k$ طول الماضي الذي نحفظه، و$c$ ماضٍ بعينه (\en{context})، أي آخر $k$ علامة. $n(c)$ عدد مرّات ظهور $c$ في النصّ المعدود، و$n(c,x)$ عدد مرّات ظهور $x$ بعده. $p$ احتمال الحقيقة، و$q$ ما يقوله اللاعب. $s$ المفاجأة بالبتّ. وكلّ $\log_2$ للأساس $2$، و$\ln$ الطبيعيّ.
+
+\section{كتاب ودبّوس}
+\want{أن نلعب بلا تفكير، بالعدّ فقط.}
+في يناير 1913 عدّ ماركوف بيده $20\,000$ حرف من قصيدة لبوشكين، في $200$ مربّع، في كلّ منها $100$ حرف \cite{hayes}. وجد $8638$ حرفًا صائتًا. فلو كان كلّ حرف قرعة وحده، لجاء الصائت في $43\%$ من المواضع، أيًّا كان ما قبله. لكنّه وجد $1104$ أزواج من صائتين متتاليين:
+\[P(\text{\small vowel}\,|\,\text{\small vowel})=\frac{1104}{8638}=0.13,\qquad P(\text{\small vowel}\,|\,\text{\small consonant})=\frac{8638-1104}{11362}=0.66 .\]
+ما قبل الحرف يغيّر حظّه. وهذه أوّل سلسلة ماركوف (\en{Markov chain}).
+
+\textbf{معادلة النصّ كلّه.} من تعريف الاحتمال الشرطيّ، $P(a,b)=P(a)P(b|a)$، مرّة بعد مرّة:
+\begin{equation}\label{eq:chain}P(x_1x_2\cdots x_N)=\prod_{t=1}^{N}P(x_t\,|\,x_1\cdots x_{t-1}) .\end{equation}
+لا تقريب هنا. الطرف الأيسر احتمال كتاب كامل، والأيمن لعبتنا مرّات كثيرة. فمن يعرف الحرف التالي دائمًا يعرف احتمال كلّ نصّ ممكن. ولهذا تكفي لعبة واحدة.
+
+والتقريب يأتي الآن: نقصّ الماضي، ونحفظ آخر $k$ علامة فقط، $P(x_t|x_1\cdots x_{t-1})\approx q(x_t|c)$. ونملأ الجدول بالعدّ:
+\begin{equation}\label{eq:count}q(x\,|\,c)=\frac{n(c,x)}{n(c)} .\end{equation}
+مثال: بعد «القم» في أوّل الكلمة، ظهر الماضي $3950$ مرّة، وبعده الراء $1765$ مرّة، فاحتمالها $0.45$ (القمر). ثمّ الحاء $0.17$ (القمح)، والألف $0.10$ (القماش)، والتاء المربوطة $0.09$ (القمّة).
+\begin{thm}[العدّ أفضل جدول]\label{thm:count}من بين كلّ الجداول $q(x|c)$، يعطي \eqref{eq:count} النصّ المعدود أكبر احتمال.\end{thm}
+\begin{proof}لوغاريتم احتمال النصّ $\sum_c\sum_x n(c,x)\log_2 q(x|c)$، وكلّ ماضٍ وحده. لماضٍ واحد ليكن $\hat p(x)=n(c,x)/n(c)$. فنصيبه $n(c)\sum_x\hat p(x)\log_2q(x|c)$، وهو من المبرهنة \ref{thm:gibbs} أكبر ما يكون حين $q=\hat p$.\end{proof}
+«للنصّ المعدود» كلمة مهمّة، وسنعود إليها.
+
+\textbf{شانون يكتب بلا جدول} \cite{shannon48}. افتح كتابًا كيفما كان، واقرأ حتّى تجد آخر $k$ حروف كتبتها، وانسخ الحرف الذي بعدها، ثمّ أعد. احتمال أن تنسخ $x$ هو تقريبًا \eqref{eq:count} نفسه، فكلّ ظهور للماضي له الحظّ نفسه تقريبًا. وهذا ما كتبه الدبّوس من ويكيبيديا:
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{13.2cm}@{}}\toprule
+$k$ & \\\midrule
+$0$ & يت ش عن هنهرماوللةيضو ادايةنعضم ثرنوي.اصناام لينياه. ةااا اام لو رلمةه\\
+$1$ & ل وخي س الة الالجالتحان محمؤتصلى أرة ان تهاء معلميومظين وسلفيوالكلي\\
+$2$ & لها بات الفرق أكثين ضمن طابناية لحاولكتاب عاد يصب الاتين المشرا وات\\
+$4$ & له أوتري الأهداف فيها. يصادق ويكن يزرع د. فالإحصاء التحكم وردانية تحتوي عنها تبدأ في التي بداية والدراسة\\
+$8$ & له أحد عشر جرحا ووجدوه في بيته شاهدتها بمتحف للتقاليد الإسلامي\\\bottomrule
+\end{tabular}\end{center}
+\physics{هذا انتشار في فضاء النصوص: حالة، ونقلة عشوائيّة لا تعرف إلّا الحالة. ومثله السائر العشوائيّ ومونت كارلو. وطول الذاكرة $k$ هو مدى التفاعل بين الحروف: كلّما طال ظهر نظام أبعد، حروف ثمّ مقاطع ثمّ كلمات.}
+\nextstep{الدبّوس يتحسّن مع $k$. نريد أن نقول كم، برقم واحد.}
+
+\section{كم فوجئنا؟}
+\want{رقمًا واحدًا يقول من يلعب أفضل.}
+هو المفاجأة من المحاضرة التاسعة، $s=-\log_2q(x)$. وبالأساس $2$ وحدتها البتّ (\en{bit}): احتمال $\frac12$ بتّ واحد، و$\frac14$ بتّان، و$\frac18$ ثلاثة. كلّ بتّ سؤال جوابه نعم أو لا يقسم الاحتمال نصفين. ونقيس اللاعب بمتوسّط مفاجأته على نصّ لم يره:
+\begin{equation}\label{eq:mean}\bar s=-\frac1M\sum_{t=1}^{M}\log_2 q(x_t\,|\,c_t),\qquad M=10^6 .\end{equation}
+وهي الإنتروبيا المتقاطعة (\en{cross entropy}) من المحاضرة التاسعة، ودالّة الخسارة في كلّ نموذج لغويّ. و$2^{\bar s}$ عدد الأبواب المتساوية أمامه، واسمه الارتباك (\en{perplexity}). بلا علم: $\log_2 38=5.25$ بتّ، أي $38$ بابًا. بـ$k=1$: $3.76$. بـ$k=4$: $2.32$، أي خمسة أبواب.
+\begin{thm}[ثمن الخطأ]\label{thm:gibbs}لكلّ توزيعين $p$ و$q$:
+\begin{equation}\label{eq:gibbs}\underbrace{-\sum_xp(x)\log_2q(x)}_{\text{\small surprise of }q}=\underbrace{-\sum_xp(x)\log_2p(x)}_{H(p)}+\underbrace{\sum_xp(x)\log_2\frac{p(x)}{q(x)}}_{D(p\|q)},\qquad D(p\|q)\ge0,\end{equation}
+والمساواة فقط حين $q=p$.\end{thm}
+\begin{proof}السطر الأوّل جمع وطرح. وللثاني نستعمل $\ln y\le y-1$، والمساواة عند $y=1$ وحدها:
+$-D\ln2=\sum p\ln\frac qp\le\sum p\left(\frac qp-1\right)\le1-1=0$.\end{proof}
+$H$ هي الإنتروبيا (\en{entropy})، و$D$ الإنتروبيا النسبيّة (\en{relative entropy}). فلا ينزل أحد تحت $H$، ولا يبلغها إلّا من يقول الحقيقة. لا حيلة في هذا المقياس.
+\physics{ليكن $p$ توزيع بولتزمان، $p=e^{-E/k_BT}/Z$. الطاقة الحرّة لأيّ توزيع $q$ هي $F[q]=\sum qE+k_BT\sum q\ln q$. عوّض $E=-k_BT\ln p-k_BT\ln Z$:
+\[F[q]-F_{\min}=k_BT\sum_x q\ln\frac qp=k_BT\ln2\;D(q\|p),\qquad F_{\min}=-k_BT\ln Z .\]
+الصيغة نفسها، وقد تبادل $p$ و$q$ مكانيهما. النظام يستقرّ عند $q=p$ لأنّ كلّ توزيع آخر يدفع زيادة، والشبكة تتعلّم للسبب نفسه.}
+
+\textbf{المفاجأة طول.} خذ مسطرة من $0$ إلى $1$. أعط كلّ حرف قطعة عرضها احتماله. ادخل قطعة الحرف الأوّل من النصّ، واقسمها بالنسب الجديدة، وادخل قطعة الثاني، وهكذا. بعد $N$ حرفًا تبقى قطعة عرضها $w=\prod q(x_t|c_t)$. واسم هذا الترميز الحسابيّ (\en{arithmetic coding}).
+\begin{thm}[التوقّع ضغط]\label{thm:code}يكفي عدد من $\lceil-\log_2w\rceil+1$ بتًّا ليعيد النصّ كلّه، أي مجموع المفاجآت وبتّان على الأكثر.\end{thm}
+\begin{proof}ليكن $m=\lceil-\log_2w\rceil+1$، فـ$2^{-m}\le w/2$. النقاط التي لها $m$ بتًّا بينها $2^{-m}$، فالقطعة تحتوي واحدة منها على الأقلّ. ومن يملك اللاعب نفسه يبدأ من المسطرة، ويرى في أيّ قطعة تقع النقطة، فيعرف الحرف الأوّل، ويقسم مثلنا، ويعرف الثاني، حتّى الأخير.\end{proof}
+ولنرَ المبرهنة تعمل. أعطينا $10^5$ علامة جديدة لشبكة الباب (الجزء الرابع) فصارت عددًا واحدًا طوله $2.18$ بتّ للعلامة، وهو مجموع المفاجآت إلى خمسة أرقام. ثمّ قرأت العدد نسخة ثانية من الشبكة، فأعادت النصّ علامة علامة بلا خطأ. وللمقارنة على العلامات نفسها: عدد ثابت لكلّ علامة $\log_238=5.25$، و\en{gzip} $3.35$، و\en{xz} $3.14$، و\en{bzip2} $3.09$. والمقارنة ليست عادلة تمامًا: شبكتنا قرأت العربيّة قبل ذلك، وتلك البرامج تبدأ من الصفر وتحمل ما تتعلّمه في الملفّ نفسه. ومن يريد أن يفكّ ملفّنا يحتاج إلى أوزان الشبكة.
+
+\section{جدار العدّ}
+\want{مفاجأة أقلّ، فنطيل الماضي.}
+\fig{.55}{turn.pdf}{متوسّط المفاجأة لجدول العدّ مع طول الماضي $k$. الدوائر: على $10^6$ علامة جديدة. المربّعات: على النصّ المعدود نفسه. المثلّثات: على الجديدة حين نعدّ $10^6$ علامة فقط. النجوم: الشبكتان من الجزء الرابع، وماضيهما $16$ علامة (شبكة النافذة)، وكلّ ما سبق (شبكة الباب، مرسومة عند \en{all}).}{fig:turn}
+على النصّ الجديد تنزل المفاجأة حتّى $2.17$ عند $k=6$، ثمّ تصعد إلى $2.41$ عند $k=10$ (الشكل \ref{fig:turn}). وعلى النصّ المعدود تنزل بلا توقّف، إلى $0.70$. نعرف هذا الشكل من المحاضرة العاشرة: فرط التخصيص (\en{overfitting}). الجدول يحفظ النصّ.
+
+السبب في العدد. المواضي الممكنة $38^k$، وعند $k=10$ هي $6\times10^{15}$، أكثر من كلّ ما قرأناه بستّين مليون مرّة. ومن كلّ $100$ موضع جديد جاء $36$ بماضٍ لم نره قطّ. وعندها يقول \eqref{eq:count}: صفر على صفر. وحتّى حين رأينا الماضي، يقول عن كلّ حرف لم يأت بعده: مستحيل، ومفاجأة المستحيل $-\log_20=\infty$. ولهذا استعملنا في الشكل جدولًا يرجع إلى ماضٍ أقصر، بقدر ما يجهل (\en{Witten, Bell} \cite{wb}):
+\begin{equation}\label{eq:wb}q_k(x|c)=\frac{n(c,x)+d(c)\,q_{k-1}(x|c')}{n(c)+d(c)},\end{equation}
+$c'$ هو $c$ بلا أقدم حروفه، و$d(c)$ عدد العلامات المختلفة التي رأيناها بعد $c$. فإذا كثرت المشاهدات غلب العدّ، وإذا قلّت غلب الماضي الأقصر. ومع هذا الإصلاح كلّه يبقى الجدار.
+\physics{جدول $k$ يعامل كلّ ماضٍ كنظام مستقلّ يحتاج إلى قياساته. وعدد الأنظمة يكبر أسّيًّا مع $k$، والقياسات محدودة. وهذه لعنة الأبعاد (\en{curse of dimensionality}).}
+\nextstep{«ركب القطّ الأخضر درّاجته إلى المحيط». لم ترها قطّ وفهمتها، لأنّك تعرف جملًا تشبهها. الجدول لا يعرف معنى «تشبه».}
+
+\section{السهام تتقاسم}
+\want{ماضيين متشابهين يتقاسمان ما تعلّمناه منهما.}
+هذا ما فعله بنجيو وزملاؤه عام 2003 بالكلمات \cite{bengio}، ونفعله بالحروف. لكلّ علامة $x$ سهم $\boldsymbol e_x$ من $24$ عددًا، وهو تضمين (\en{embedding}) من المحاضرة السابعة عشرة. نصفّ أسهم آخر $16$ علامة في سهم واحد طوله $384$، ونمرّره في طبقتين من المقوِّمات:
+\begin{align}\boldsymbol v&=(\boldsymbol e_{x_{t-16}},\ldots,\boldsymbol e_{x_{t-1}}),\nonumber\\ \boldsymbol h^{(1)}&=\operatorname{ReLU}(W_1\boldsymbol v+\boldsymbol b_1),\qquad \boldsymbol h^{(2)}=\operatorname{ReLU}(W_2\boldsymbol h^{(1)}+\boldsymbol b_2),\nonumber\\ \label{eq:net}q(x\,|\,c)&=\frac{e^{z_x}}{\sum_{y}e^{z_y}},\qquad \boldsymbol z=W_3\boldsymbol h^{(2)}+\boldsymbol b_3 .\end{align}
+السطر الأوّل يقول أين نحن، والثاني يخلط الحروف ويستخرج منها خصائص، والثالث يعطي كلّ علامة درجة $z_x$ ويحوّل الدرجات إلى احتمالات. نسمّيها شبكة النافذة. والثانية هي شبكة الباب من المحاضرة الثامنة عشرة، وذاكرتها $\boldsymbol h_t$ من $512$ عددًا، و$\boldsymbol z=W\boldsymbol h_t+\boldsymbol b$. والخسارة هي \eqref{eq:mean} نفسها، ومن المحاضرة التاسعة ميلها عند الدرجات $q(x|c)$ ناقص $1$ عند الحرف الذي جاء. فمن يكتب الجواب الصحيح؟ لا أحد: هو في النصّ. واسم هذا التعلّم ذاتيّ الإشراف (\en{self-supervised learning}).
+
+\textbf{لماذا تعمّم؟} درس واحد عن ماضٍ $c$ يغيّر $\boldsymbol e$ وأوزان $W$، وهي مشتركة بين كلّ المواضي. فيتغيّر الجواب بعد ماضٍ آخر $c'$ أيضًا. بخطوة صغيرة $\eta$، وبكلّ الأوزان في سهم واحد $\boldsymbol\theta$، من قاعدة السلسلة:
+\begin{equation}\label{eq:share}\Delta z_x(c')=-\eta\,\nabla_{\!\theta}z_x(c')\cdot\nabla_{\!\theta}s(c) .\end{equation}
+$s(c)$ مفاجأة الدرس، والجداء الداخليّ يقيس كم يستعمل الجوابان الأوزان نفسها. في الجدول لكلّ ماضٍ أوزانه وحده، فالجداء صفر حين $c'\ne c$: لا يتعلّم ماضٍ من ماضٍ. وفي الشبكة يكبر الجداء حين يتشابه السهمان. هذه هي كلمة «تشبه» مكتوبة معادلة.
+
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{4.6cm}rrr@{}}\toprule
+اللاعب & أعداده & بتّ للعلامة & عند مواضٍ لم تُرَ\\\midrule
+أفضل جدول، $k=6$ & $1.3\times10^7$ & $2.17$ & $2.62$\\
+شبكة النافذة & $7.1\times10^5$ & $2.17$ & $2.47$\\
+شبكة الباب & $8.6\times10^5$ & $2.07$ & $2.37$\\\bottomrule
+\end{tabular}\end{center}
+العمود الأخير: المواضع التي لم تظهر علاماتها الثماني الأخيرة قطّ في النصّ المعدود، وهي $16\%$ من الأسئلة. شبكة النافذة تساوي أفضل جدول وأعدادها أقلّ منه ثماني عشرة مرّة، وشبكة الباب تغلبه. وأكبر الفرق حيث لم يُر الماضي قطّ: $2.37$ بدل $2.62$. وهذا ما توقّعناه من \eqref{eq:share}: الماضي الجديد يشبه مواضي رأيناها.
+\begin{thm}[حذف الماضي لا يفيد]\label{thm:past}ليكن $c'$ جزءًا من الماضي $c$. أفضل لاعب يرى $c$ لا يخسر أمام أفضل لاعب يرى $c'$ وحده: $H(X|c)\le H(X|c')$ في المتوسّط. والفرق هو ما يخبرنا به الجزء المحذوف عن $X$.\end{thm}
+\begin{proof}أفضل من يرى $c'$ يقول $p(x|c')$، ومن يرى $c$ يستطيع أن يقوله أيضًا. فمفاجأته به، من المبرهنة \ref{thm:gibbs} عند كلّ $c$ وحده، $H(X|c)$ زائد متوسّط $D\big(p(\cdot|c)\,\|\,p(\cdot|c')\big)\ge0$. لكنّ $p(x|c')$ متوسّط $p(x|c)$ على ما حذفناه، فمفاجأته هي نفسها $H(X|c')$.\end{proof}
+فالجدار ليس من اللغة. اللغة تقول إنّ الماضي الأطول أنفع، والجدول هو الذي لا يستطيع أن يستعمله. وقدّر شانون من لعب الناس أنّ الإنكليزيّة المكتوبة بين $0.6$ و$1.3$ بتّ للحرف \cite{shannon51}، وهي لغة أخرى وحروف أخرى، لكنّها تقول كم بقي من الطريق.
+
+\textbf{نحو لم يُطلب.} نعطيها «كانت المدينة جميل» و«كان البيت جميل» ونسأل عن احتمال «ة». ستّة أسماء مؤنّثة وستّة مذكّرة، وستّ صفات، ثمّ نضع كلمات بين الاسم والصفة:
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{5.6cm}cccccc@{}}\toprule
+& \multicolumn{3}{c}{شبكة النافذة} & \multicolumn{3}{c}{شبكة الباب}\\
+ما بين الاسم والصفة & مؤنّث & مذكّر & صواب & مؤنّث & مذكّر & صواب\\\midrule
+لا شيء & $0.69$ & $0.24$ & $91\%$ & $0.59$ & $0.07$ & $99\%$\\
+«في ذلك الوقت» & $0.44$ & $0.44$ & -- & $0.11$ & $0.08$ & $66\%$\\
+«في ذلك الوقت من العام الماضي» & $0.19$ & $0.19$ & -- & $0.18$ & $0.16$ & $55\%$\\
+\bottomrule
+\end{tabular}\end{center}
+«صواب» حصّة الأزواج التي يكون فيها احتمال «ة» بعد المؤنّث أكبر منه بعد المذكّر، والتخمين $50\%$. لم يشرح لها أحد المؤنّث، لكنّ من يعرفه يُفاجَأ أقلّ. حين يلتصق الاسم بالصفة تميّز شبكة الباب $99$ زوجًا من كلّ $100$. ومع ثلاث كلمات بينهما $66$، ومع ستّ $55$، أي قريبًا من التخمين. والنافذة تصير عمياء تمامًا: الاسم خارج علاماتها الستّ عشرة، فالاحتمالان متساويان، ولذلك لا عدد في عمودها.
+
+\textbf{حدود الكلمات.} ننزع الفراغات والنقط من النصّ كلّه، ونعدّ بـ$k=5$ على $8\times10^7$ حرف. متوسّط المفاجأة عند أوّل حرف من الكلمة $3.6$ بتّ، وعند السادس $1.4$: داخل الكلمة يسهل التوقّع، وعند حدّها يصعب. فنقصّ حيث تعلو المفاجأة على جارتيها وعلى عتبة (الشكل \ref{fig:place}). من قصّاتنا $40\%$ عند حدّ صحيح، ووجدنا بها $64\%$ من الحدود. وقصّات بالقرعة بالعدد نفسه: $20\%$ و$32\%$. فالمفاجأة ترى الحدود ولا تراها كلّها، وتقصّ «ال» وحدها، لأنّ ما بعدها مفتوح لكلّ اسم. وقريب من هذا وجده سافران وزميلاها عند رضّع عمرهم ثمانية أشهر: سمعوا دقيقتين من كلام بلا وقفات، المقطع فيه يتبع أخاه دائمًا داخل الكلمة، وفي ثلث المرّات عبر الحدّ، ثمّ ميّزوا الكلمات من غيرها \cite{saffran}. والتجربة لا تقول إنّ في رأس الرضيع جدولًا.
+\fig{.55}{place.pdf}{متوسّط المفاجأة عند كلّ حرف من الكلمة، في نصّ نُزعت فراغاته. الحرف رقم $1$ أوّل الكلمة. المعدود $8\times10^7$ حرف، والمقيس $4\times10^5$.}{fig:place}
+\physics{المفاجأة هنا كقمّة في القياس عند حدّ بين طورين: داخل الحبّة كلّ ذرّة تحدّد مكان التي بعدها، وعند الحدّ يضيع الترتيب. لم نخبر الجهاز أنّ في البلّورة حبّات، والقمم تدلّ على الحدود.}
+\nextstep{تتعلّم النحو وحدود الكلمات بلا معلّم. فماذا لا تتعلّم؟}
+
+\section{ما لا تعرفه}
+\want{أن نعرف أين تنتهي.}
+\textbf{ما يُكتب وما يصحّ.} سألنا النصّ كلّه، $222$ مليون علامة: «الشمس تدور حول». ظهرت أربع مرّات: ثلاث بعدها «الأرض»، وواحدة «مركز المجرّة». والنصّ ليس مخطئًا، ففي الثلاث نفي قبلها، مثل «كان يعتقد أنّ» و«لا تعني أنّ». لكنّ جدولًا يرى آخر الكلمات فقط يعطي «الأرض» $\frac34$. والمبرهنة \ref{thm:past} تقول لماذا: من لا يرى $c$ كلّه فأفضل ما يقوله متوسّط $p(x|c)$ على ما حُذف، والمحذوف هنا هو النفي. وحتّى من يراه كلّه يتعلّم $p$، أي ما يُكتب بعد ماذا. وليس في \eqref{eq:mean} حدّ يسأل: أصحيح هذا؟ وأربع مرّات عدد قليل، فخذها مثالًا لا إحصاءً.
+
+\textbf{تكتب وحدها.} نأخذ علامة بالقرعة من $q$، ونضعها في الماضي، ونعيد، واسمه توليد النصّ (\en{text generation}). هذا ما كتبته شبكة الباب:
+\begin{quote}«مدة غير قليبي مشهور أخرى عيون عدة لضعمها بشكل خاص. وتم اختيار العديد من فروع النطاق لصنعاء وياليو يوند من جزية كان مقعده بتوفير الحقوق المضيضة من مالكو دالتين وأصبحوا خلقتاها وممهوريا من العظام الساسية التي يتكون الاسم نفسه العراق من قبل كليبيك وفيه هطلى سعيد في كتابه ابنه فيها ويطلق على حال دعما نعو»\par «كما اشتقت معاناة التكبيرة على تجليله كعامل السلف وغيرها ومن اختلف الموازين أو في التماكب تفاعل تجربة العملاء. تحترم الرواية الحاسمة لهذه المعارض في علامات البربر وجمهورية صغيرة أكملت الأزياء من عادات الحملة الكبرى وجماعة الإعدام التي ينعكسه الإكثار من أعمال الرسول وأبيض الخوادم الزاهر وليس ابنه وبياض»\par «ترك تلك العازلات في المنافسة المعمارية بوزيرة رائحة ومسيرة التكاثر بخفض صلب والد اللاحظة أيضا تذكارا غير ما في القلوي يعتبر حملة بيعي وعلم الآن بالمجهود الإسلامي الشيعية الحسين كبيرة تبلي هلية القاعدة الحاكمة بين خبأمي. العيون تصدر باراكا. في هذه الحالة يستخدم البناء في استقلال الراوية حول الحل الأحمر»\end{quote}
+معظم الكلمات عربيّة سليمة، وبعضها لا وجود له، مثل «لضعمها». وترتيب كلّ كلمتين أو ثلاث مقبول: حرف جرّ وبعده اسم، وفعل وبعده فاعل. أمّا الجملة كلّها فلا معنى لها، والموضوع يضيع. تعلّمت القريب ولم تتعلّم البعيد.
+
+\textbf{وتنسى البعيد.} في الجدول أعلاه، كلّما ابتعد الاسم عن الصفة قلّ الفرق بين المؤنّث والمذكّر. النافذة لا ترى إلّا $16$ علامة. والباب يحمل كلّ ما سبق في $512$ عددًا، ومن المحاضرة الثامنة عشرة نعرف ثمن ذلك. نحتاج إلى شيء آخر: أن تذهب الصفة إلى اسمها مباشرة. وهذا دين المحاضرة العشرين.
+
+\section*{الأفكار كلّها}
+\begin{enumerate}
+\item \textbf{لعبة واحدة تكفي.} احتمال كلّ نصّ هو حاصل ضرب احتمالات الحرف التالي \eqref{eq:chain}، بلا تقريب.
+\item \textbf{العدّ أفضل جدول للنصّ المعدود}، والكتاب والدبّوس يكتبان به بلا جدول.
+\item \textbf{المقياس لا يُخدع.} متوسّط المفاجأة هو الإنتروبيا زائد ثمن الخطأ \eqref{eq:gibbs}، وهو نفسه زيادة الطاقة الحرّة فوق أدناها.
+\item \textbf{التوقّع ضغط.} مجموع المفاجآت هو طول الملفّ. من يتوقّع أفضل يكتب أقصر.
+\item \textbf{جدار العدّ.} المواضي تكبر كـ$38^k$، والنصّ محدود. فالجدول الطويل يسأل عمّا لم يره.
+\item \textbf{التعميم تقاسم.} في الشبكة يغيّر الدرس عن ماضٍ الجوابَ بعد كلّ ما يشبهه \eqref{eq:share}.
+\item \textbf{من أراد أن يتوقّع جيّدًا تعلّم ما وراء ما يراه:} الحدود والنحو. لكنّه يتعلّم ما يُكتب لا ما يصحّ.
+\end{enumerate}
+
+\section*{مسائل}
+\begin{enumerate}
+\item \textbf{جدول باليد.} عُدّ أزواج العلامات ($k=1$) في «باب دار باب بارد »، والفراغ علامة. بعد الفراغ، ما احتمال «دار » وما احتمال «بار »؟ وماذا تلاحظ؟
+\item \textbf{سلسلة ماركوف.} من احتماليْ ماركوف $a=0.128$ (صائت بعد صائت) و$b=0.663$ (صائت بعد صامت): ما حصّة الصوائت في نصّ طويل؟ وبرهن أنّ الارتباط بين حرفين بينهما $d$ خطوات هو $\lambda^d$ و$\lambda=a-b$. ما معنى أنّ $\lambda$ سالب؟
+\item \textbf{لاعب واثق.} عملة عادلة، ولاعب يقول إنّ الصورة $q=0.9$. ما متوسّط مفاجأته؟ وإذا قال $0.99$؟ وعملة صورتها $0.7$: كم يخسر من يقول $0.9$؟
+\item \textbf{أبواب.} كم بابًا أمام جدول $k=6$؟ وكم نصًّا من $100$ علامة يمكن أن يُكتب؟ وكم منها يبدو كالعربيّة لهذا الجدول؟
+\item \textbf{المسطرة.} الاحتمالات ثابتة: «ر» $0.1$، «م» $0.2$، «ل» $0.3$، «ا» $0.4$، وقطعها على المسطرة بهذا الترتيب من الصفر. رمّز كلمة «مال». ما أقصر عدد ثنائيّ داخل القطعة؟
+\item \textbf{ماضٍ قليل.} رأينا ماضيًا أربع مرّات، وبعده علامتان مختلفتان، إحداهما ثلاث مرّات. والجدول الأقصر يعطي كلّ علامة نسأل عنها $0.1$. احسب \eqref{eq:wb} لهذه العلامة، ولعلامة لم تأتِ. وبرهن أنّ مجموع الاحتمالات يبقى $1$.
+\item \textbf{كم رأينا؟} عند $k=10$ ظهر $4.6\times10^7$ ماضيًا مختلفًا في $10^8$ علامة. ما حصّتها من الممكن؟ وكم مرّة رأينا الواحد في المتوسّط؟ قارن بـ$k=4$، حيث رأيناه $386$ مرّة. وكم نصًّا يلزم ليصير $k=10$ مثل $k=4$، لو بقي عدد المواضي كما هو؟
+\item \textbf{برنامج: الكتاب والدبّوس.} اكتب في أقلّ من عشرة أسطر برنامجًا يكتب كشانون من أيّ نصّ عندك. جرّب $k=2,5,12$. ماذا يحدث عند $12$؟
+\end{enumerate}
+
+\section*{الحلول}
+\begin{enumerate}
+\item بعد الفراغ: «د» مرّة و«ب» مرّتين. بعد «د»: «ا» مرّة والفراغ مرّة. بعد «ا»: «ب» مرّتين و«ر» مرّتين. بعد «ر»: الفراغ مرّة و«د» مرّة. بعد «ب»: «ا» ثلاث مرّات والفراغ مرّتين.
+\[P(\text{دار })=\tfrac13\cdot\tfrac12\cdot\tfrac12\cdot\tfrac12=\tfrac1{24}=0.042,\qquad P(\text{بار })=\tfrac23\cdot\tfrac35\cdot\tfrac12\cdot\tfrac12=\tfrac1{10} .\]
+«بار» لم تأتِ كلمة وحدها، واحتمالها أكثر من ضعف «دار» التي رأيناها. ذاكرة حرف واحد تعرف الأزواج، ولا تعرف الكلمات.
+\item في نصّ طويل تكون الحصّة $\pi$ نفسها قبل الخطوة وبعدها: $\pi=a\pi+b(1-\pi)$، فـ$\pi=b/(1-a+b)=0.663/1.535=0.432$. ليكن $\pi_t$ احتمال الصائت بعد $t$ خطوة. $\pi_{t+1}-\pi=(a-b)(\pi_t-\pi)$، فالانحراف يُضرب في $\lambda$ كلّ خطوة. وإذا كان الحرف الآن صائتًا فالانحراف بعد $d$ خطوات $\lambda^d(1-\pi)$، والتغاير $\pi\cdot\lambda^d(1-\pi)$، والتباين $\pi(1-\pi)$، والنسبة $\lambda^d$. هنا $\lambda=-0.535$: $-0.54,\ 0.29,\ -0.15$. وشغّلنا السلسلة $400\,000$ خطوة فأعطت $-0.53,\ 0.28,\ -0.15$. السالب يعني تناوبًا: الصائت يطلب صامتًا بجانبه، كمغناطيس مضادّ (\en{antiferromagnet}) في بعد واحد. ويضعف التناوب $e$ مرّة كلّ $1/\ln(1/0.535)=1.6$ حرفًا.
+\item $-\frac12\log_20.9-\frac12\log_20.1=1.74$ بتّ، و$3.33$ حين يقول $0.99$، والصادق يدفع بتًّا واحدًا. وعملة $0.7$: إنتروبيّتها $0.881$، ومن يقول $0.9$ يدفع $1.103$. الزيادة $D=0.222$ بتّ عن كلّ رمية. الثقة الزائدة أغلى من الجهل.
+\item $2^{2.171}=4.5$ أبواب. الممكن $38^{100}=10^{158}$. وما يعطيه الجدول احتمالًا غير مهمل نحو $2^{217}=10^{65}$. فحصّة ما يشبه العربيّة $10^{-93}$: معظم الممكن حساء حروف. وهذا عدّ الحالات في الفيزياء الإحصائيّة: الإنتروبيا لوغاريتم عدد الحالات المهمّة.
+\item القطع: «ر» $[0,0.1)$، «م» $[0.1,0.3)$، «ل» $[0.3,0.6)$، «ا» $[0.6,1)$. «م»: $[0.1,0.3)$. ثمّ «ا»، من $0.1+0.2\times0.6$: $[0.22,0.30)$. ثمّ «ل»، من $0.22+0.08\times0.3$ إلى $0.22+0.08\times0.6$: $[0.244,0.268)$. العرض $0.024=0.2\times0.4\times0.3$، والمفاجأة $5.38$ بتّ. وفي القطعة $0.25$، وهو $0.01$ بالثنائيّ: بتّان! حظّ حسن، والمبرهنة \ref{thm:code} تضمن سبعة. ولا يكسر هذا حدّ الإنتروبيا، فهي عن المتوسّط، والقارئ يحتاج أيضًا إلى أن يعرف أنّ الكلمة ثلاثة أحرف.
+\item $\frac{3+2\times0.1}{4+2}=0.53$، و$\frac{0+2\times0.1}{6}=0.033$. المجموع على كلّ $x$: $\sum_xn(c,x)=n(c)$ و$\sum_xq_{k-1}=1$، فالبسط $n(c)+d(c)$، وهو المقام. العدّ وحده قال $0.75$ وصفر، والإصلاح أخذ من المشهود وأعطى ما لم نره.
+\item $4.6\times10^7/6.3\times10^{15}=7\times10^{-9}$. و$10^8/4.6\times10^7=2.2$ مرّة. لنصل إلى $386$ يلزم $176$ ضعفًا، أي $1.8\times10^{10}$ علامة. لكنّ عدد المواضي لا يبقى كما هو، فهو يكبر مع النصّ، فيلزم أكثر.
+\item
+\begin{english}\begin{lstlisting}
+import random
+def pin(book, k, n):
+    i = random.randrange(len(book) - k); s = book[i:i+k]
+    while len(s) < n:
+        past = s[len(s)-k:]                       # the last k signs written
+        j = book.find(past, random.randrange(len(book)))
+        if j < 0: j = book.find(past)             # start again from page one
+        if j + k >= len(book): break
+        s += book[j+k]                            # copy the sign that follows
+    return s
+\end{lstlisting}\end{english}
+عند $k=2$ مقاطع، وعند $5$ كلمات، وعند $12$ ينسخ: معظم المواضي ظهرت مرّة واحدة، فلا خيار بعدها إلّا ما في الكتاب. يبدو أفضل كاتب، وهو آلة نسخ. وهذا هو الفرق بين مفاجأة المعدود ومفاجأة الجديد في الشكل \ref{fig:turn}.
+\end{enumerate}
+
+\section*{معجم الأسماء}
+الرموز: \en{A} المعاجم الموحّدة (\en{ALECSO})، و\en{D} مجمع دمشق، و\en{S} معجم «سوار» \cite{arabterm}. والشرطة: لم نجد الاسم فيها، فأخذنا المستعمل في الكتب والأبحاث.
+\begin{center}\small\begin{tabular}{@{}rllrll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+نموذج لغويّ & \en{language model} & \en{S} & سلسلة ماركوف & \en{Markov chain} & \en{S}\\
+الاحتمال الشرطيّ & \en{conditional probability} & \en{S} & السياق & \en{context} & \en{A}\\
+البتّ & \en{bit} & \en{A} & الإنتروبيا & \en{entropy} & \en{A}\\
+الإنتروبيا النسبيّة & \en{relative entropy} & \en{S} & الإنتروبيا المتقاطعة & \en{cross entropy} & \en{--}\\
+الارتباك & \en{perplexity} & \en{S} & ضغط البيانات & \en{data compression} & \en{A}\\
+الترميز الحسابيّ & \en{arithmetic coding} & \en{--} & الطاقة الحرّة & \en{free energy} & \en{A}\\
+فرط التخصيص & \en{overfitting} & \en{S} & لعنة الأبعاد & \en{curse of dimensionality} & \en{--}\\
+التعلّم ذاتيّ الإشراف & \en{self-supervised learning} & \en{--} & توليد النصّ & \en{text generation} & \en{A}\\
+الصائت & \en{vowel} & \en{A} & الصامت & \en{consonant} & \en{A}\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{hayes} B. Hayes, \emph{First links in the Markov chain}, Am. Sci. \textbf{101}, 92 (2013).
+\bibitem{shannon48} C. E. Shannon, \emph{A mathematical theory of communication}, Bell Syst. Tech. J. \textbf{27}, 379 (1948).
+\bibitem{shannon51} C. E. Shannon, \emph{Prediction and entropy of printed English}, Bell Syst. Tech. J. \textbf{30}, 50 (1951).
+\bibitem{wnc} I. H. Witten, R. M. Neal, J. G. Cleary, \emph{Arithmetic coding for data compression}, Commun. ACM \textbf{30}, 520 (1987).
+\bibitem{wb} I. H. Witten, T. C. Bell, \emph{The zero-frequency problem}, IEEE Trans. Inf. Theory \textbf{37}, 1085 (1991).
+\bibitem{saffran} J. R. Saffran, R. N. Aslin, E. L. Newport, \emph{Statistical learning by 8-month-old infants}, Science \textbf{274}, 1926 (1996).
+\bibitem{bengio} Y. Bengio, R. Ducharme, P. Vincent, C. Jauvin, \emph{A neural probabilistic language model}, J. Mach. Learn. Res. \textbf{3}, 1137 (2003).
+\bibitem{wiki} Arabic Wikipedia, dump of 1 November 2023, CC BY-SA. \href{https://huggingface.co/datasets/wikimedia/wikipedia}{huggingface.co/datasets/wikimedia/wikipedia}
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}
+\end{english}\end{thebibliography}
+\end{document}

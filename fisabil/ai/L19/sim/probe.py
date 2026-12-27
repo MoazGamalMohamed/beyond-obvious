@@ -20,7 +20,7 @@ s = bits(nets['door'], t); n = 64; m = (len(t) - 1) // n; pos = (np.arange(n)[:,
 
 
 def nextp(name, s):
-    a = torch.tensor(code(s))[None]
+    a = torch.tensor(code(s), dtype=torch.long)[None]
     with torch.no_grad(): o = nets[name](torch.cat([torch.ones(1, 16, dtype=torch.long), a], 1)[:, -16:])[0] if name == 'window' else nets[name](torch.cat([torch.ones(1, 1, dtype=torch.long), a], 1))[0][0, -1]
     return torch.softmax(o, 0).numpy()
 
