@@ -32,6 +32,7 @@ out = dict(trip=dict(kz=[q['kz'] for q in C['trip']], y=[r(q) for q in threads([
 out['dice'] = dict(kinds=C['kinds'], thrown=len(C['dice']), open=sum(q['gap'] > .02 for q in C['dice']), broken=[sum(bool(q['rule']) == 0 and q['gap'] > .02 for q in C['dice']), sum(bool(q['rule']) == 0 and q['gap'] <= .02 for q in C['dice'])])
 out['block'] = {k: dict(W=table(W[k]['W'], .5), faces=r(W[k]['faces'], 2)) for k in ('strong', 'broken', 'weak')}
 out['maps'] = {k: dict(table(q['D'], .5), pairs=q.get('pairs')) for k, q in X['maps'].items() if k in ('strong 001', 'strong 110', 'strong 111', 'corner 001', 'pile 001', 'pile 110', 'broken 001')}
+out['field'] = dict(table(X['maps']['field 001']['D'], .5, np.quantile(X['maps']['field 001']['D'], .995)), ratio=X['maps']['field 001']['ratio'])
 out['photo'] = dict(table(X['photo']['D'], .5), k=X['photo']['k'], e=X['photo']['e']) if 'photo' in X else None
 out['fence_count'] = X['fence_count']; out['cone'] = X['cone']
 q = S['0.9 1.5']; out['rose'] = dict(angle=r(q['angle'], 4), face=q['face'], ordinary=q['ordinary']); q = S['0.03 1']; out['weak'] = {k: q[k] for k in q}
