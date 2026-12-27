@@ -81,6 +81,16 @@ def settle(h, k, occ, steps=40):
     E = np.linalg.eigvalsh(bloch(h, k)); return np.mod(k, 2 * np.pi), float(E[occ] - E[occ - 1]), float(E[occ])
 
 
+def settle_all(h, K, occ, steps=40):
+    """the same walk for many starting places at once: places, left gaps, signs of det V"""
+    k = np.array(K, float)
+    for i in range(steps + 1):
+        E, u = np.linalg.eigh(bloch(h, k)); v = u[..., occ - 1:occ + 1]; D = np.stack([v.conj().swapaxes(-1, -2) @ slope(h, k, a) @ v for a in range(3)], 1); gap = E[:, occ] - E[:, occ - 1]
+        V = np.stack([D[..., 0, 1].real, -D[..., 0, 1].imag, (D[..., 0, 0] - D[..., 1, 1]).real / 2], 1)                                  # rows d_x, d_y, d_z, columns k_x, k_y, k_z
+        if i == steps: return np.mod(k, 2 * np.pi), gap, np.sign(np.linalg.det(V)).astype(int)
+        q = (np.linalg.pinv(V) @ np.stack([0 * gap, 0 * gap, gap / 2], -1)[..., None])[..., 0]; n = np.linalg.norm(q, axis=1); k = k + q * np.minimum(1, .15 / np.maximum(n, 1e-30))[:, None]
+
+
 def points(h, occ=None, M=24):
     """all touching points: boxes out of which a whole number runs, then the exact place and the handedness of the slopes. Rows: k0, charge from the flux, sign of det V, left gap, energy"""
     n = next(iter(h.values())).shape[0]; occ = occ or n // 2; F, g = tiles(h, occ, M); Q = boxes(F); out = []
@@ -140,3 +150,17 @@ def lot(rng, kind, n=2, size=1.):
     if kind in ('film', 'both'): h = {d: (x + U @ x.conj() @ U.conj().T) / 2 for d, x in h.items()}
     if kind in ('centre', 'both'): h = {d: (x + C @ h[tuple(-q for q in d)] @ C) / 2 for d, x in h.items()}
     return h
+
+
+def even(rng, n):
+    """a matrix by lot that is the same in the film played backwards"""
+    x = rng.normal(size=(2 * n, 2 * n)) + 1j * rng.normal(size=(2 * n, 2 * n)); U = turn(n); return (x + U @ x.conj() @ U.conj().T) / 2
+
+
+def broken():
+    """the crystal of Lecture 22 without a centre whose gap is closed at four single points (order: arrow, orbital), and the energy of the points"""
+    r = np.random.default_rng(227284024); m = r.uniform(-.8, .4); v = 1.6; h = {}; add(h, (0, 0, 0), (m + 6) * kr(s0, sz))
+    for d, w, A in (((1, 0, 0), v, kr(sy, sx)), ((0, 1, 0), -v, kr(sx, sx)), ((0, 0, 1), v, kr(s0, sy))): add(h, d, -kr(s0, sz) + .5j * w * A)
+    x = even(r, 2); add(h, (0, 0, 0), .3 * (x + x.conj().T) / 2)
+    for d in NEAR: add(h, d, .3 * even(r, 2) / 2)
+    return h, .342
