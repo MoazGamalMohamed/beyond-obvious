@@ -85,7 +85,7 @@ def shot(c, i, u, d, t):
     if i == 0:                                   # playing football in the heat, then the calf locks
         k = seg(u, 0.0, 0.5 * d); hit = smooth(seg(u, 0.5 * d, 0.7 * d))
         cam(c, lerp(1.1, 1.45, hit), lerp(400, 460, hit), 1230, t=t, shake=4 * seg(u, 0.5 * d, 0.55 * d) * (1 - hit))
-        field(c, t); sun(c, 880, 880, t, r=70)
+        field(c, t); sun(c, 880, lerp(880, 960, hit), t, r=70)
         x = lerp(180, 440, k)
         if hit <= 0:
             man(c, x, t, walk=1.8, lean=10, gaze=0.6); ball(c, x + 110, FL - 34, t * 1.5)
@@ -105,7 +105,7 @@ def shot(c, i, u, d, t):
     elif i == 2:                                 # if you carry on, what comes next is worse
         k = smooth(seg(u, 0.0, d))
         cam(c, lerp(1.15, 1.35, k), 520, 1230, t=t); field(c, t, haze=1 + 2 * k)
-        sun(c, 880, 900, t, r=lerp(70, 100, k))
+        sun(c, lerp(880, 900, k), lerp(900, 990, k), t, r=lerp(70, 92, k))
         x = lerp(260, 520, k)
         man(c, x, t, walk=1.2, lean=8, red=0.3 + 0.4 * k, gaze=0.5, tremble=0.4 * k)
         c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((CX, 1200), 1100, [col(HEAT, 0), col(HEAT, 0), col(RED, 0.35 * k)])))
@@ -201,7 +201,7 @@ def shot(c, i, u, d, t):
     elif i == 4: C("الأملاح تقل… العضلة تتشد", 0.0, color=RED, px=88)
     elif i == 5: C("الدم يروح للجلد… والمخ ياخد أقل", 0.0, color=YEL, px=76)
     elif i == 6: C("دوخة… جسم ساقع ومبلول… نبض سريع", 0.0, color=RED, px=70)
-    elif i == 7: step(c, u, 1); C("وقف واقعد في الضل", 0.3, color=GREEN, px=100)
+    elif i == 7: step(c, u, 1); C("وقف فورا واقعد في الضل", 0.3, color=GREEN, px=88)
     elif i == 8: step(c, u, 2); C("مية فيها ملح… بالراحة", 0.3, color=GREEN, px=96)
     elif i == 9: step(c, u, 3); C("رجعت أو اتلخبطت؟ الإسعاف", 0.3, color=YEL, px=84)
 
