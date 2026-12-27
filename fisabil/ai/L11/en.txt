@@ -62,8 +62,8 @@
 409|But let us not exaggerate. The tent is an example made for folding. Not every curve is like that. Depth wins when the problem has a pattern inside a pattern.
 410|And the world is full of this. A letter, then a word, then a sentence. An edge, then an eye, then a face. We will see it with our own eyes in the lecture on pictures.
 501|What do we want now? We built by hand. Now we want the network to learn by itself which questions to ask.
-502|We have all we need. The loss, from Lecture 9. And the slope, from its definition: move a knob a little, and measure the loss twice.
-552|In science, such knobs are called parameters.
+502|We have all we need. The loss, from Lecture 9. And the slope, from its definition: move a parameter a little, and measure the loss twice.
+552|The parameters here are all the weights and the biases.
 503|Here is a new puzzle. The answer is yes inside the circle, and no outside. How many neurons does the fence need?
 504|One: a single line. Two: there is always an open gate. A direction in which both are asleep, so nobody notices that you left.
 505|Three: the fence closes! Ninety-eight out of a hundred on new points. Whichever way you leave, one wakes up and says no. And eight? Almost a circle.
@@ -73,8 +73,8 @@
 509|With eight neurons: ninety-six. What is enough for the answer may not be enough for finding it. Here, more means more chances.
 510|And the real digits? Sixty thousand pictures. Ten neurons alone, trained by least squares, are wrong on about ten in a hundred.
 511|We put three thousand neurons before them, with questions drawn by lot, and only the last ones learn. The error falls to two in a hundred! And these are blind questions.
-512|What if the questions were learned? Here we hit a wall. A small network: thirty-two neurons in the hidden layer. It has twenty-five thousand knobs.
-513|And the definition of the slope wants two passes over all the pictures for every knob. One step takes a third of an hour. A thousand steps: two weeks, day and night.
+512|What if the questions were learned? Here we hit a wall. A small network: thirty-two neurons in the hidden layer. It has twenty-five thousand parameters.
+513|And the definition of the slope wants two passes over all the pictures for every parameter. One step takes a third of an hour. A thousand steps: two weeks, day and night.
 514|This is the real wall. Not that the network is sterile, but that we do not know how to teach it at a price we can pay.
 601|This is the whole board. And we return to our three questions.
 602|What does the neuron lack? That the effect of one input may change with another. The hidden layer gives it that, by carrying the points to easier coordinates.

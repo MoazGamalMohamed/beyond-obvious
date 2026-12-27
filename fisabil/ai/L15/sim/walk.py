@@ -43,6 +43,6 @@ if __name__ == '__main__':
     XT, yT, XV, yV, X, y = load(sys.argv[1]); t0 = time.time(); q = np.random.default_rng(4); N = Walker(3, np.float64); Z, t = XT[:, :6].astype(float), yT[:6]; Q = page(Z, 40).astype(float); L, G = N.slopes(Q, t, 40); worst = 0
     for p, g in zip(N.P, G):
         for _ in range(60): i = tuple(q.integers(0, n) for n in p.shape); o = p[i]; p[i] = o + 1e-6; a = N.slopes(Q, t, 40)[0]; p[i] = o - 1e-6; b = N.slopes(Q, t, 40)[0]; p[i] = o; worst = max(worst, abs((a - b) / 2e-6 - g[i]))
-    R = dict(check=[worst, float(max(abs(g).max() for g in G))], knobs=sum(p.size for p in Walker().P)); N = Walker(0); T = train(N, XT, yT, 2500); R['loss'] = T[::10]; R['time'] = time.time() - t0; print(R['check'], R['knobs'], round(R['time']), flush=True)
+    R = dict(check=[worst, float(max(abs(g).max() for g in G))], parameters=sum(p.size for p in Walker().P)); N = Walker(0); T = train(N, XT, yT, 2500); R['loss'] = T[::10]; R['time'] = time.time() - t0; print(R['check'], R['parameters'], round(R['time']), flush=True)
     R['val'] = N.error(page(XV, 40), yV, 40); R['test'] = N.error(page(X, 40), y, 40); n = 2000; U, u = X[:, :n], y[:n]; R['place'] = [[d, N.error(page(U, 64, [(18, 18 + d)] * n), u, 64)] for d in (-8, -4, 0, 4, 8)]; R['lot'] = N.error(page(U, 64, [tuple(v) for v in q.integers(10, 27, (n, 2))]), u, 64); np.savez(sys.argv[3], **{k: p for k, p in zip('WbVc', N.P)})
     print({k: v for k, v in R.items() if k != 'loss'}, round(time.time() - t0)); json.dump(R, open(sys.argv[2], 'w'))

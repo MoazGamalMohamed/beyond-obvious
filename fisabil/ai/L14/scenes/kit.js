@@ -1,7 +1,7 @@
 // kit.js: Lecture 14's logic chain, its colours (signal = blue, too small = violet, too large = red, right = green, weights = orange, eta = gold) and the drawings its pages share
 import * as B from 'board'; import { setChain } from 'kit'; import { K, M, A, put, line, dot, ring, rrect, poly, group, alpha } from 'board'; import SIM from 'sim';
 export * from '../../L13/scenes/kit.js'; export { SIM };
-setChain([A`التفاعل المتسلسل`, A`التسوية`, A`نوقظ النائمين`, A`لكلّ مقبض خطوته`, A`الكلّ معًا`]);
+setChain([A`التفاعل المتسلسل`, A`التسوية`, A`نوقظ النائمين`, A`لكلّ بارامتر خطوته`, A`الكلّ معًا`]);
 export const SIG = K.c, LOW = K.p, BIG = K.r, OK = K.g, WT = K.o, ET = K.y;
 // ten layers as a row of bars that carry the loudness of the signal: v(l) = height between 0 and 1, c = colour
 export const relay = (x, y, W, H, v, c, o = {}) => { const n = o.n ?? 11, d = W / (n - 1); for (let l = 0; l < n; l++) { const h = Math.max(.012, Math.min(1, v(l))) * H, X = x - l * d; rrect(X - 24, y - H / 2, 48, H, 10, '#12232c', { s: K.d, w: 3 }); rrect(X - 24, y + H / 2 - h, 48, h, 10, c); if (l < n - 1) line([[X - 30, y], [X - d + 30, y]], { c: K.d, w: 4 }); } };

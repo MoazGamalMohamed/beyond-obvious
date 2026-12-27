@@ -1,6 +1,6 @@
 """tape.py: a small machine that finds derivatives by itself (Lecture 6). Tables of any shape, five operations, one pass back.
 Every result remembers its parents and, for each parent, a rule that turns the impact of the result into a share of the impact of the parent.
-backward() visits the results from the last to the first. T(v) is a knob; T(v, need=False) is data, and no work is spent on its derivative."""
+backward() visits the results from the last to the first. T(v) is a parameter; T(v, need=False) is data, and no work is spent on its derivative."""
 import numpy as np
 
 

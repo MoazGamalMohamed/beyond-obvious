@@ -6,10 +6,10 @@ import { wr, pop, fade, page, term, card, tick, cross, bubble, strip, plot, hlin
 const P = 2;
 const W = SIM.ways, R = SIM.real, FT = SIM.puzzle.first; const LG = Math.log10;
 const TW = ['tau 0.3', 'tau 0.5', 'tau 0.7', 'tau 0.85', 'tau 1', 'tau 1.3', 'tau 1.6', 'tau 2', 'tau 3'];
-const knobP = () => { page(P, null); wr(A`مقبض واحد، بين الجشع والفوضى`, 960, 210, 80, '301', 'w4', { al: 'c', c: QU });
+const knobP = () => { page(P, null); wr(A`بارامتر واحد، بين الجشع والفوضى`, 960, 210, 80, '301', 'w4', { al: 'c', c: QU });
   const u = .5 + .42 * Math.sin((B.T - at('301', 'w4')) * 1.1); knob(960, 560, 170, cl(u), pop('301', 'w4'));
   wr(A`الجشع`, 620, 760, 58, '301', 'w7', { al: 'c', c: K.c }); wr(A`الفوضى`, 1300, 760, 58, '301', 'w8', { al: 'c', c: HOT });
-  term(A`البارامترات`, M`\text{parameters}`, 1820, 950, 84, '351', 'w1', { id2: '9351', f2: .02 }); };
+  term(A`البارامتر`, M`\text{parameter}`, 1820, 950, 84, '351', 'w1', { id2: '9351', f2: .02 }); };
 const tau = () => { page(P, null); wr(A`نقسم الدرجات على {m|\tau} قبل العظمى الليّنة`, 1820, 200, 62, '302', 'w1');
   wr(M`p_\tau(i)=\frac{e^{s_i/\tau}}{\sum_j e^{s_j/\tau}}`, 1100, 400, 96, '302', 'w4', { al: 'c', c: K.c });
   wr(A`{m|\tau} صغير: تكبر الفروق`, 1820, 590, 54, '302', 'w10', { c: K.c }); wr(A`{m|\tau} كبير: تصغر`, 1820, 680, 54, '302', 'w15', { c: HOT });

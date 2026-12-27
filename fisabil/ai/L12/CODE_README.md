@@ -15,7 +15,7 @@ Needed: Python 3 with numpy, matplotlib, pyarrow, pillow. For the PDF also XeLaT
 | sim/hand.py | the lamp of the stairs with one wrong weight: nine slopes, one step | W, b, X, y, eta |
 | sim/order.py | a row times ten tables, from the left and from the right | n, K |
 | sim/digits.py | 25450 slopes against the definition, time, 1000 steps on 60000 digits | sizes, the step .3 |
-| sim/price.py | time of all slopes over time of the loss, 8 thousand to 1.8 million knobs | n |
+| sim/price.py | time of all slopes over time of the loss, 8 thousand to 1.8 million parameters | n |
 | sim/fade.py | the size of delta in ten hidden layers, sigma and rectifier | scale of the weights |
 | sim/problems.py | problems 1, 3, 5, 7, 8 of the notes | |
 | sim/pack.py | one small file with what the drawings need | |

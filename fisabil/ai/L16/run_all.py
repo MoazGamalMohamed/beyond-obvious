@@ -13,7 +13,7 @@ def run(title, *cmd, cwd=None):
     t = time.time(); print('\n== ' + title, flush=True); subprocess.run([str(c) for c in cmd], check=True, cwd=cwd); print('   %.0f s' % (time.time() - t), flush=True)
 
 
-SIM = lambda n: os.path.join(HERE, 'sim', n); IN = lambda n: os.path.join(OUT, n + '.json'); NAMES = ('order', 'plain', 'again', 'random', 'moved', 'tune', 'problems')
+SIM = lambda n: os.path.join(HERE, 'sim', n); IN = lambda n: os.path.join(OUT, n + '.json'); NAMES = ('order', 'plain', 'again', 'random', 'moved', 'tune', 'problems', 'transfer')
 if stored:
     for n in NAMES: shutil.copy(os.path.join(HERE, 'results', n + '.json'), OUT)
 else:
@@ -23,6 +23,7 @@ else:
     run('two letters from the same pieces; the receptive field', sys.executable, SIM('order.py'), IN('order'))
     for k in ('plain', 'again', 'random', 'moved'): run('two layers read handwriting: ' + k, sys.executable, SIM('main.py'), DATA, k, IN(k), os.path.join(OUT, k + '.npz'))
     run('both layers opened', sys.executable, SIM('tune.py'), DATA, OUT, IN('tune'))
+    run('what was learned on some digits serves for others', sys.executable, SIM('transfer.py'), DATA, IN('transfer'))
     shutil.copy(SIM('bag.npz'), OUT); run('numbers of the solved problems', sys.executable, SIM('problems.py'), DATA, OUT, IN('problems'))
 run('figures', sys.executable, os.path.join(HERE, 'notes', 'figs.py'), OUT, OUT)
 if shutil.which('xelatex'):

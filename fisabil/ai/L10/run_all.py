@@ -19,7 +19,7 @@ if stored:
 else:
     DATA = os.environ.get('MADBASE') or os.path.join(HERE, 'data')
     if not os.path.exists(os.path.join(DATA, 'train.npz')): run('pictures of handwritten digits', sys.executable, SIM('get.py'), DATA)
-    run('twelve points, 1 to 12 knobs, 20000 tables, spring, early stop', sys.executable, SIM('curve.py'), IN('curve'))
+    run('twelve points, 1 to 12 parameters, 20000 tables, spring, early stop', sys.executable, SIM('curve.py'), IN('curve'))
     run('a thousand students and a coin', sys.executable, SIM('luck.py'), IN('luck'))
     run('problems 1, 2, 4, 5, 7 and 8', sys.executable, SIM('problems.py'), IN('problems'))
     run('double descent with random questions', sys.executable, SIM('second.py'), DATA, IN('second'))

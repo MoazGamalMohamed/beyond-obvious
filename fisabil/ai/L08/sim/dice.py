@@ -1,6 +1,6 @@
 """dice.py DATADIR OUT.json : descent with a slope measured on a few examples only.
-1. one knob, the mean of Hubble's 24 speeds: constant step -> the knob keeps trembling with variance eta s^2 / (2 - eta); step 1/k -> exactly the running mean.
-2. the neuron of Lecture 4 (12000 pictures of two digits, 785 knobs): all pictures at every step against 32 at a time, compared by the number of pictures looked at."""
+1. one parameter, the mean of Hubble's 24 speeds: constant step -> the parameter keeps trembling with variance eta s^2 / (2 - eta); step 1/k -> exactly the running mean.
+2. the neuron of Lecture 4 (12000 pictures of two digits, 785 parameters): all pictures at every step against 32 at a time, compared by the number of pictures looked at."""
 import json, os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np; from hubble import v
 D, OUT = sys.argv[1:3]; R = {}; rng = np.random.default_rng(4); m, s2 = v.mean(), v.var()

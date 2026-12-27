@@ -1,6 +1,6 @@
 """losses.py OUT.json : which loss tells the truth, and which one can still learn when it is surely wrong.
-1. a coin with 7 heads of 10: the mean loss as a function of the declared p, for -log, the square and the plain distance.  2. one knob b, the answer is yes, the start is b = -6: steps until p > .9.
-3. the shape of the two losses over one knob: curvature by finite differences.  4. two bell curves of one width: the share of each class, counted in 4 million throws, against the logistic curve."""
+1. a coin with 7 heads of 10: the mean loss as a function of the declared p, for -log, the square and the plain distance.  2. one parameter b, the answer is yes, the start is b = -6: steps until p > .9.
+3. the shape of the two losses over one parameter: curvature by finite differences.  4. two bell curves of one width: the share of each class, counted in 4 million throws, against the logistic curve."""
 import json, sys
 import numpy as np
 sig = lambda s: 1 / (1 + np.exp(-s)); R = {}; p = np.linspace(.001, .999, 999); q = .7

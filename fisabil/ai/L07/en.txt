@@ -13,15 +13,15 @@
 103|The unit of distance is a million parsecs. Light needs more than three million years to cross it.
 104|The speed we know from the colour of light. An ambulance sounds lower as it moves away, because its waves are stretched. So is light: its colour shifts to the red. A redshift.
 105|A negative speed means that the galaxy is approaching. Five in the table approach us, among them our neighbour Andromeda.
-106|The second piece: the model. A guess with knobs. Multiply the distance by a weight, add the bias, and out comes the predicted speed. We put a hat on it, so that we do not confuse it with the measured one.
-156|In science, such knobs are called parameters.
+106|The second piece: the model. A guess with parameters. Multiply the distance by a weight, add the bias, and out comes the predicted speed. We put a hat on it, so that we do not confuse it with the measured one.
+156|The two parameters here are the weight and the bias.
 107|It is the neuron of Lecture 1, without a threshold. And here the weight has a meaning: how much the speed grows with every million parsecs. The bias is the speed at distance zero.
 108|The third piece is one number that says how wrong we are. Start with one point: predicted minus measured. This is the residual.
 109|How do we gather twenty-four errors into one number? First idea: add them as they are.
 110|That is a trap! A positive error erases a negative one. Look at this flat line: its errors add up to zero, and it knows nothing about distance!
 111|So we square every error and take the average. A square is never negative. And twice the error costs four times as much. Its name is the mean squared error.
 112|Any number of this kind, measuring the error of the whole model, is called the loss function.
-113|Data, model, loss. And all of learning is one line: find the knobs that make the loss as small as possible.
+113|Data, model, loss. And all of learning is one line: find the parameters that make the loss as small as possible.
 201|What do we want now? To understand what the square asks for before we obey it. So take a model simpler than a line: one number for all points.
 202|Five measurements: one, two, two, three, and twelve. Which single number represents them?
 203|Write the loss and differentiate. The derivative is twice the average error. Set it to zero, and the number is the mean: four.
@@ -29,12 +29,12 @@
 205|Look at the faraway number. It pulled the mean towards it, and the median did not move. So the loss is not a small detail. It is the question we ask the data.
 206|Now a picture from physics. A straight board, and from every point a vertical spring to the board. The farther the board is from a point, the harder that spring pulls.
 207|The energy of a spring grows as the square of its stretch. So the sum of the squares is the energy of all the springs! And the best line is the place where the board comes to rest.
-208|When is a body at rest? When the forces add up to zero and the torques add up to zero. Two conditions, and we have two knobs. Remember them, for they are about to come out of the derivative.
+208|When is a body at rest? When the forces add up to zero and the torques add up to zero. Two conditions, and we have two parameters. Remember them, for they are about to come out of the derivative.
 301|What do we want now? To know where the board comes to rest, as an equation.
 302|Turn the bias alone. All predictions rise together by the same amount. The derivative is twice the average error. Set it to zero. This is the condition on the forces!
 303|Turn the weight alone. A far point rises more, in proportion to its distance. So each error is multiplied by its distance before we average. Set it to zero. This is the condition on the torques!
 304|The first condition gives us a present. The average prediction equals the average measurement. So the line passes through the centre of the points: the average distance and the average speed.
-305|Move the origin to the centre and measure everything from there. One knob is left: the slope.
+305|Move the origin to the centre and measure everything from there. One parameter is left: the slope.
 306|Put it in the second condition and solve. The slope is a fraction. On top: the sum of the deviation of the distance times the deviation of the speed. Below: the sum of the squared deviation of the distance.
 307|What does it say? The top asks: do they grow together? If they do, the term is positive; if they oppose each other, negative. Its average is called the covariance.
 308|The bottom asks: how spread out are the distances? Its average is called the variance.
@@ -52,9 +52,9 @@
 404|Now ask the machine of Lecture 6, which never saw our equation: what are the two derivatives of the loss here? Zero and zero. We are at the bottom.
 405|But Hubble's paper says 465. Close to our number, but not our number. And in this course we do not accept the word "close".
 406|Open the paper. Hubble was not standing still! The Sun carries us along at hundreds of kilometres per second. So part of the speed we measure is our own.
-407|So he added three knobs to the model: the velocity of the Sun in the three directions. What multiplies them we know from the place of the galaxy in the sky.
-408|Now each galaxy has four features, and we have four knobs. We write all predictions in one line: the data matrix times the weight vector.
-409|How do we solve for four knobs? With geometry. All measured speeds are one arrow. All predictions are another arrow.
+407|So he added three parameters to the model: the velocity of the Sun in the three directions. What multiplies them we know from the place of the galaxy in the sky.
+408|Now each galaxy has four features, and we have four parameters. We write all predictions in one line: the data matrix times the weight vector.
+409|How do we solve for four parameters? With geometry. All measured speeds are one arrow. All predictions are another arrow.
 410|Everything the model can say lies on a flat ground, made by the columns of the matrix. The arrow of the measurements rises above it. Where is the nearest point? Straight below!
 411|So the arrow of errors is perpendicular to every column of the matrix. And perpendicular means that the dot product is zero. We write it for all columns at once.
 412|Rearrange, and out come four equations in four unknowns. They are called the normal equations.
@@ -84,9 +84,9 @@
 610|Put their table into our own equation. Out comes 71. After combining all methods they wrote 72. So the time became about fourteen billion years. The Earth is younger than the universe. At last!
 611|The story is not over. In April 2026 a worldwide team combined all the rulers: 73.5. And the oldest light in the universe says 67.
 612|The gap is seven times the estimated error. Is it a systematic error we have not seen? Or physics we do not know? Nobody knows. And no loss function can answer.
-613|And this is the message. Learning finds the best knobs for the data you gave it. It never asks where they came from. That question is yours.
+613|And this is the message. Learning finds the best parameters for the data you gave it. It never asks where they came from. That question is yours.
 701|This is the whole board. Back to our three questions.
-702|What is a learning problem made of? Data, a model with knobs, and a loss that measures the error.
+702|What is a learning problem made of? Data, a model with parameters, and a loss that measures the error.
 703|Which line is the best? The one where forces and torques balance. Its errors are perpendicular to everything the model knows. And it is one bottom, with no other.
 704|When do we trust it? Draw again, test it on a point it has not seen, and look at the plot. Then ask about the ruler.
 705|And the thread that joins them: the loss is a fair judge, the data are the witnesses. If all the witnesses are wrong in the same direction, the fairest judge in the world is wrong.

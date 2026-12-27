@@ -1,5 +1,5 @@
 """check.py DATADIR OUT.json : the numbers of problem video 3, computed without the formulas of the board, and what the boards draw from them. Needs ../L06/tape.py.
-1 one tenth in binary · 2 the lost digits · 3 the silent error of shapes · 4 one knob, two arrows · 5 the symmetry of division · 6 a pendulum that fades (the program is swing.py)."""
+1 one tenth in binary · 2 the lost digits · 3 the silent error of shapes · 4 one parameter, two arrows · 5 the symmetry of division · 6 a pendulum that fades (the program is swing.py)."""
 import base64, decimal, json, math, os, sys
 from fractions import Fraction
 import numpy as np

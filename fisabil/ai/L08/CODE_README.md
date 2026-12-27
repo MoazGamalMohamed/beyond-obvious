@@ -13,8 +13,8 @@ Needed: Python 3 with numpy, matplotlib, pyarrow, pillow. For the PDF also XeLaT
 |---|---|---|
 | sim/hubble.py | Hubble's table (Lecture 7) | your own table |
 | sim/descent.py | plain descent and the heavy ball on Hubble's loss, in millions of parsecs, millions of light years, centred, scaled; steps against the condition number | eta, beta, units |
-| sim/dice.py | the tremble of one knob against its formula; the cooled step 1/k; the neuron of Lecture 4 with all pictures or 32 at a time | eta, size of the batch |
-| sim/saddle.py | the wait near a saddle; how often random curvatures all point up | start, eta, number of knobs |
+| sim/dice.py | the tremble of one parameter against its formula; the cooled step 1/k; the neuron of Lecture 4 with all pictures or 32 at a time | eta, size of the batch |
+| sim/saddle.py | the wait near a saddle; how often random curvatures all point up | start, eta, number of parameters |
 | sim/edge.py | a network 784-32-10 learns 1000 digits by plain descent; its largest curvature on the way | eta, number of cells, steps |
 | tape.py | the machine of Lecture 6, unchanged | |
 | sim/pack.py | one small file with what the drawings need | |

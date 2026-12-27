@@ -23,9 +23,9 @@
 301|The third patient. Its loss went up instead of down, then it lost its way. It gets eighty-nine wrong out of every hundred.
 302|We know that there is a flipped sign in its walk back, in a single layer. But in which layer?
 303|Prove how much the loss must change in one small step. Then make a test out of it. Pause, and try.
-304|The solution. We move one knob a little. The change of the loss is the slope times the move. That is what a slope means.
-354|In science, such knobs are called parameters.
-305|And our move in descent is minus eta times the slope. So the change of the loss is minus eta, times the slope squared. And we add over all the knobs.
+304|The solution. We move one parameter a little. The change of the loss is the slope times the move. That is what a slope means.
+354|A parameter is any number that the network learns.
+305|And our move in descent is minus eta times the slope. So the change of the loss is minus eta, times the slope squared. And we add over all the parameters.
 306|A square is always positive. So the loss must go down. And we know more than that: we know by how much!
 307|So we move one layer only, by a small step. And we divide the change that happened by the change that we expected. We must find one.
 308|The second layer: one. Healthy. And the first layer: minus one! Here is the flipped sign.

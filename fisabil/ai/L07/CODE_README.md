@@ -12,7 +12,7 @@ Needed: Python 3 with numpy, matplotlib. For the PDF also XeLaTeX (the Arabic fo
 | File | What it does | Numbers to change |
 |---|---|---|
 | sim/data.py | Hubble's table 1 (1929) with the places of the galaxies in the sky, the 36 supernovae of Freedman et al. (2001), Anscombe's four tables (1973) | put your own r and v here |
-| sim/fit.py | each line by the formula, by the normal equations and by going downhill with the machine of Lecture 6; Hubble's four knobs; the swapped line; the age 1/w; the ruler times 7 | learning rate, number of steps, ruler factor |
+| sim/fit.py | each line by the formula, by the normal equations and by going downhill with the machine of Lecture 6; Hubble's four parameters; the swapped line; the age 1/w; the ruler times 7 | learning rate, number of steps, ruler factor |
 | sim/trust.py | 20000 drawings from the table, NGC 7619, the influence of single points | N, seed |
 | sim/pack.py | one small file with what the drawings need | |
 | tape.py | the machine of Lecture 6, unchanged | |

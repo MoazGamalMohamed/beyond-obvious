@@ -82,7 +82,7 @@
 \begin{equation}\label{eq:loss}L=-\ln\sigma(\boldsymbol w\cdot\boldsymbol c)-\sum_{i=1}^{k}\ln\sigma(-\boldsymbol w\cdot\boldsymbol c_i) .\end{equation}
 الحدّ الأوّل دهشته من الزوج الصادق إذا كذّبه. والحدود الأخرى دهشته من أزواج القرعة إذا صدّقها، لأنّ $1-\sigma(x)=\sigma(-x)$. والميل
 \begin{equation}\label{eq:push}\pa L{\boldsymbol w}=-\bigl[1-\sigma(\boldsymbol w\cdot\boldsymbol c)\bigr]\boldsymbol c+\sum_{i=1}^{k}\sigma(\boldsymbol w\cdot\boldsymbol c_i)\,\boldsymbol c_i ,\end{equation}
-فخطوة عكس الميل تدفع $\boldsymbol w$ نحو جاره الصادق، وتبعده عن جيران القرعة، وكلّ دفعة بقدر خطأ العَصَبون. وحين لا يخطئ لا يدفع. والأسهم نفسها هي المقابض (واسمها في العلم البارامترات، \en{parameters})، ولا أوزان غيرها.
+فخطوة عكس الميل تدفع $\boldsymbol w$ نحو جاره الصادق، وتبعده عن جيران القرعة، وكلّ دفعة بقدر خطأ العَصَبون. وحين لا يخطئ لا يدفع. والأسهم نفسها هي البارامترات (\en{parameters})، ولا أوزان غيرها.
 
 هنا يأتي السؤال: ماذا يصير الجداء حين تنتهي اللعبة؟
 \begin{thm}[نهاية اللعبة]\label{thm:game}إذا كان لكلّ زوج أن يأخذ جداؤه $x=\boldsymbol w\cdot\boldsymbol c$ أيّ قيمة دون أن يقيّده غيره، وكان $N(w,c)>0$، فللخسارة الكلّيّة أدنى قيمة واحدة، عند

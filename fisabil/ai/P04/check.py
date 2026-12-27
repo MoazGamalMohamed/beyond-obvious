@@ -10,7 +10,7 @@ G = np.arange(-1, 5.001, .01); W, B = np.meshgrid(G, G, indexing='ij'); Z = sum(
 print('1. lowest of', Z.size, 'lines: w', round(G[i[0]], 2), 'b', round(G[i[1]], 2), 'L', Z.min().round(6), ' polyfit', np.polyfit(x, y, 1).round(6), ' line with w=1.5, b=1: L', L(1.5, 1), ' prediction at 3:', 1.5 * 3 + 1.5)
 
 
-def walk(eta, n, x=(0, 1, 2)):                                    # 2: exact fractions; the slope is measured by moving a knob (exact for a parabola)
+def walk(eta, n, x=(0, 1, 2)):                                    # 2: exact fractions; the slope is measured by moving a parameter (exact for a parabola)
     F = lambda w, b: sum((w * a + b - c) ** 2 for a, c in zip(x, (1, 4, 4))) / Q(3); w = b = Q(0); P = [(w, b, F(w, b))]
     for _ in range(n): g = F(w + 1, b) - F(w - 1, b), F(w, b + 1) - F(w, b - 1); w, b = w - eta * g[0] / 2, b - eta * g[1] / 2; P.append((w, b, F(w, b)))
     return P

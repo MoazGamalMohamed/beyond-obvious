@@ -5,7 +5,7 @@ result | النموذج لا يكتب حرفًا بل يعطي احتمالات�
 result | الأرجح ليس النمطيّ: في رمي قطعة النقود، السلسلة الأرجح لا تظهر أبدًا، والسلاسل النمطيّة احتمال كلّ منها قريب من اثنين أُسّ ناقص عدد الرميات في الإنتروبيا، وهذا قانون الأعداد الكبيرة والمجموعة النمطيّة | The most likely is not the typical: in coin tosses the most likely sequence never shows up, and each typical sequence has a probability near two to the minus number of tosses times the entropy. This is the law of large numbers and the typical set
 result | درجة الحرارة تقسم الدرجات قبل العظمى الليّنة، فتعطي توزيع بولتزمان بعينه: عند الصفر جشع، وعند الحرارة العالية فوضى، والإنتروبيا تزيد دائمًا معها لأنّ ميلها تباين الدرجات، كالسعة الحراريّة في الفيزياء | Temperature divides the scores before the softmax and gives exactly the Boltzmann distribution: greed at zero, chaos at high temperature, and the entropy always grows with it, because its slope is the variance of the scores, like the heat capacity in physics
 result | ذيل التوزيع حروف كثيرة صغيرة الاحتمال، لكنّ مجموعها يكفي ليأتي الحرف الشاذّ حتمًا في نصّ طويل. قصّه بعدد ثابت لا يناسب كلّ مكان، وقصّه بمجموع احتمالات (أخذ عيّنات النواة) يتّسع ويضيق مع معرفة النموذج | The tail of the distribution is many letters of small probability, but their sum makes the odd letter certain in a long text. Cutting it with a fixed number does not suit every place; cutting it with a sum of probabilities (nucleus sampling) widens and narrows with what the model knows
-result | المقبض يغيّر الجرأة ولا يغيّر المعرفة: المفاجأة على النصّ الحقيقيّ أقلّ ما تكون عند درجة الحرارة واحد، وما ليس في الاحتمالات لا يُخرجه اختيار | The knob changes boldness, not knowledge: the surprise on real text is smallest at temperature one, and no choice brings out what is not in the probabilities
+result | درجة الحرارة تغيّر الجرأة ولا تغيّر المعرفة: المفاجأة على النصّ الحقيقيّ أقلّ ما تكون عند درجة الحرارة واحد، وما ليس في الاحتمالات لا يُخرجه اختيار | The temperature changes boldness, not knowledge: the surprise on real text is smallest at temperature one, and no choice brings out what is not in the probabilities
 contents | النصّ الكامل مع المبرهنات وبراهينها، والأشكال، ومسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with theorems and proofs, figures, problems with detailed solutions, a glossary with sources, references
 code | برنامج الاختيار بكلّ طرقه، وحساب قطعة النقود الدقيق، والمجموعة النمطيّة، وكلّ الفحوص | The sampling program with all its ways, the exact coin calculation, the typical set, and every check
 chapter | اللغز: خمسة نصوص من بداية واحدة | The puzzle: five texts from one beginning
@@ -13,5 +13,5 @@ chapter | النرد | The dice
 chapter | الأرجح | The most likely
 chapter | درجة الحرارة | Temperature
 chapter | الذيل | The tail
-chapter | ما لا يعطيه مقبض | What no knob gives
+chapter | ما لا تعطيه الحرارة | What the temperature does not give
 chapter | السبّورة كلّها | The whole board

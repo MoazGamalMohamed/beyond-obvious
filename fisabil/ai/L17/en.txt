@@ -23,8 +23,8 @@
 301|What do we want now? To compress. The table is twenty thousand by twenty thousand, and most of it is empty. We want a short arrow for every word: only a hundred numbers.
 302|So we play a game. We give a neuron a word and a neighbour, and ask: is this neighbour from the text or from the lot? For every true pair there are five from the lot.
 303|The word has an arrow, and the neighbour has an arrow. The neuron takes their dot product, and the sigmoid turns it into a probability.
-304|The loss is the surprise, and all the arrows are knobs. The two arrows of a true pair come closer. The two arrows of a pair from the lot move apart.
-354|In science, such knobs are called parameters.
+304|The loss is the surprise, and all the arrows are parameters. The two arrows of a true pair come closer. The two arrows of a pair from the lot move apart.
+354|The parameters here are the arrows themselves.
 313|And why do they approach? We look at the slope: what we said, minus what happened, times the arrow of the neighbour. The very rule of Lecture 9. So every step adds to the word something of its neighbour. In the end its arrow is made of its neighbours.
 312|And why the lot? The direct question costs more: which neighbour is it? Then we compute the probability of every word in the lexicon. Twenty thousand arrows, at every step! The game moves only seven.
 311|This is the method of Mikolov and colleagues, in 2013. It became famous under the name of its program.

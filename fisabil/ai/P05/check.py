@@ -5,7 +5,7 @@ from numpy.polynomial import legendre
 sig = lambda s: 1 / (1 + np.exp(-s)); R = {}; rng = np.random.default_rng(5)
 # 1: the test for an illness, counted on ten million people
 n = 10_000_000; ill = rng.random(n) < .01; t1, t2 = [rng.random(n) < np.where(ill, .9, .09) for _ in range(2)]; R['test'] = [float(ill[t1].mean()), float(ill[t1 & t2].mean()), 10 / 109, 100 / 199]
-# 2: one knob, two examples: x = -1 yes, x = 1 no
+# 2: one parameter, two examples: x = -1 yes, x = 1 no
 x, y, w, H = np.array([-1., 1]), np.array([1., 0]), 0., []
 for k in range(1001):
     p = sig(w * x); H.append([w, float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))]); w -= np.mean((p - y) * x)
@@ -23,11 +23,11 @@ X = np.c_[np.ones(12), np.linspace(-1, 1, 12), np.linspace(-1, 1, 12) ** 2, np.l
 # 6: repair of a model that remembers: 20000 tables of 12 points and 12 more points set aside
 S, n, N = .3, 12, 20000; f = lambda x: np.sin(np.pi * x); x = np.linspace(-1, 1, n); u = np.linspace(-1, 1, 201); P = lambda t, d: legendre.legvander(t, d - 1) * np.sqrt(2 * np.arange(d) + 1); V = f(x) + S * rng.normal(size=(N, n)); xv = rng.uniform(-1, 1, (N, n)); Vv = f(xv) + S * rng.normal(size=(N, n)); i = np.arange(N)
 def score(A, d): a = V @ A.T; return ((a @ P(x, d).T - V) ** 2).mean(1), ((np.einsum('ijk,ik->ij', P(xv, d), a) - Vv) ** 2).mean(1), ((a @ P(u, d).T - f(u)) ** 2).mean(1) + S * S
-D = [score(np.linalg.pinv(P(x, d)), d) for d in range(1, 13)]; T, L_, E = [np.array([q[j] for q in D]) for j in range(3)]; k = L_.argmin(0); R['knobs'] = dict(chosen=np.bincount(k + 1, minlength=13)[1:].tolist(), by_training=float(E[T.argmin(0), i].mean()), by_validation=float(E[k, i].mean()), mark=float(L_.min(0).mean()), best=[int(E.mean(1).argmin()) + 1, float(E.mean(1).min())])
+D = [score(np.linalg.pinv(P(x, d)), d) for d in range(1, 13)]; T, L_, E = [np.array([q[j] for q in D]) for j in range(3)]; k = L_.argmin(0); R['parameters'] = dict(chosen=np.bincount(k + 1, minlength=13)[1:].tolist(), by_training=float(E[T.argmin(0), i].mean()), by_validation=float(E[k, i].mean()), mark=float(L_.min(0).mean()), best=[int(E.mean(1).argmin()) + 1, float(E.mean(1).min())])
 B = P(x, 12); lams = np.logspace(-4, 1, 21); D = [score(np.linalg.solve(B.T @ B / n + l * np.eye(12), B.T / n), 12) for l in lams]; L_, E = [np.array([q[j] for q in D]) for j in (1, 2)]; k = L_.argmin(0); R['springs'] = dict(by_validation=float(E[k, i].mean()), mark=float(L_.min(0).mean()), best=[float(lams[E.mean(1).argmin()]), float(E.mean(1).min())])
 print(json.dumps(R, indent=1)); 
 # the drawings: descent of problem 2, choices of problem 6, and one table of Lecture 10 with 12 new points: every curve with its two losses
 if len(sys.argv) > 1:
     c = json.load(open(__import__('os').path.abspath(__file__).replace('P05/check.py', 'L10/results/curve.json'))); X, v = np.array(c['x']), np.array(c['v']); r = np.random.default_rng(3); xn = np.sort(r.uniform(-1, 1, 12)); vn = f(xn) + S * r.normal(size=12); U = np.linspace(-1, 1, 121); fits = []
     for d in range(1, 13): a = np.linalg.lstsq(P(X, d), v, rcond=None)[0]; fits.append(dict(c=(P(U, d) @ a).round(3).tolist(), t=round(float(((P(X, d) @ a - v) ** 2).mean()), 4), n=round(float(((P(xn, d) @ a - vn) ** 2).mean()), 4), e=round(float(((P(u, d) @ a - f(u)) ** 2).mean() + S * S), 4)))
-    print([(k + 1, q['t'], q['n'], q['e']) for k, q in enumerate(fits)]); json.dump(dict(x=X.tolist(), v=v.tolist(), xn=xn.round(3).tolist(), vn=vn.round(3).tolist(), fits=fits, chosen=R['knobs']['chosen'], walk=[[round(q, 4) for q in h] for h in H], held=[], second=[]), open(sys.argv[1], 'w'))
+    print([(k + 1, q['t'], q['n'], q['e']) for k, q in enumerate(fits)]); json.dump(dict(x=X.tolist(), v=v.tolist(), xn=xn.round(3).tolist(), vn=vn.round(3).tolist(), fits=fits, chosen=R['parameters']['chosen'], walk=[[round(q, 4) for q in h] for h in H], held=[], second=[]), open(sys.argv[1], 'w'))

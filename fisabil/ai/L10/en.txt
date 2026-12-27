@@ -1,102 +1,102 @@
 1|Spring 1953. A young physicist, Freeman Dyson, walks into the office of Enrico Fermi.
 2|In his hand, a long calculation and a beautiful drawing: the calculation agrees with Fermi's own measurements. Is there a greater success than that?
-3|Fermi asked him one question: how many knobs are in your calculation? He said: four.
-53|In science, such knobs are called parameters.
-4|Fermi said: my friend John von Neumann used to say: with four knobs I draw an elephant, and with the fifth I make it wiggle its trunk.
+3|Fermi asked him one question: how many parameters are in your calculation? He said: four.
+53|A parameter is a number that we choose so that the calculation matches the measurement.
+4|Fermi said: my friend John von Neumann used to say: with four parameters I draw an elephant, and with the fifth I make it wiggle its trunk.
 5|And the meeting was over. More than half a century later, three researchers took the sentence seriously. Four complex numbers, and this is what they draw.
-6|And the fifth moves the trunk! So did the calculation understand what an elephant is? Or does it simply have enough knobs?
-7|The machine of the last lecture has more than seven thousand knobs. We gave it five hundred digits, and under every digit we wrote an answer drawn by lot. Words without meaning.
+6|And the fifth moves the trunk! So did the calculation understand what an elephant is? Or does it simply have enough parameters?
+7|The machine of the last lecture has more than seven thousand parameters. We gave it five hundred digits, and under every digit we wrote an answer drawn by lot. Words without meaning.
 8|And it learned all of it by heart! Then we gave it new digits, and it was right no more often than someone who guesses.
 9|So our questions today are three. If the machine succeeds in everything it has seen, what do we know about it?
-10|What does every extra knob cost us?
-11|And how do we give the machine many knobs, and keep it from learning by heart?
+10|What does every extra parameter cost us?
+11|And how do we give the machine many parameters, and keep it from learning by heart?
 101|What do we want now? To see learning by heart as it happens. We need an example whose answer we know.
 102|Here is a curve that we made ourselves. We hide it. And we give the machine only twelve points of it, with noise on every point.
-103|And the knobs? We give it one knob for the constant, one for x, then one for x squared, then x cubed, and so on. And it adds.
-104|Every power is a feature, and every weight a knob. So this is the very machine of Lecture 7. The curve is called a polynomial.
-105|Two knobs. A straight line. The line does not bend, so it passes far from the points. The loss is one fifth.
-106|Four knobs. The curve bends twice and follows the points closely. The loss is seven hundredths.
-107|And twelve knobs? It passes through every point. The loss is zero! Complete success.
+103|And the parameters? We give it one for the constant, one for x, then one for x squared, then x cubed, and so on. And it adds.
+104|Every power is a feature, and every weight a parameter. So this is the very machine of Lecture 7. The curve is called a polynomial.
+105|Two parameters. A straight line. The line does not bend, so it passes far from the points. The loss is one fifth.
+106|Four parameters. The curve bends twice and follows the points closely. The loss is seven hundredths.
+107|And twelve parameters? It passes through every point. The loss is zero! Complete success.
 108|Now we uncover what we hid. Look between the points. At the edge it jumps to eight, and the truth never exceeds one!
-109|Was the zero a coincidence? No. We have a theorem: for any twelve points at different places, twelve knobs are enough. Whatever the values.
+109|Was the zero a coincidence? No. We have a theorem: for any twelve points at different places, twelve parameters are enough. Whatever the values.
 110|The proof is an idea of Lagrange. For every point we make a helper curve. Its value is one at that point, and zero at all the others.
 111|How? We multiply brackets, one for every other point: x minus its place. At that point the bracket becomes zero, and the whole product dies.
-112|Then we multiply every helper by the value at its point, and add. So the sum passes through every point. Eleven brackets, so the highest power is eleven. With the constant: twelve knobs.
-113|And notice what the proof never asked: where did the values come from? A measurement or a lottery, it is all the same. So the zero says nothing about the world. It says that the knobs were enough.
-114|And that is what happened to the digits. Every neuron has seven hundred and eighty-five knobs, and there are only five hundred pictures. So it can learn by heart any answer we write.
+112|Then we multiply every helper by the value at its point, and add. So the sum passes through every point. Eleven brackets, so the highest power is eleven. With the constant: twelve parameters.
+113|And notice what the proof never asked: where did the values come from? A measurement or a lottery, it is all the same. So the zero says nothing about the world. It says that the parameters were enough.
+114|And that is what happened to the digits. Every neuron has seven hundred and eighty-five parameters, and there are only five hundred pictures. So it can learn by heart any answer we write.
 115|This illness has a name: the machine matches what it has seen, noise and all, and loses what it has not seen. Overfitting.
-116|A question. If we give it twenty knobs for the same points, how many curves pass through all of them?
+116|A question. If we give it twenty parameters for the same points, how many curves pass through all of them?
 117|An endless number. Keep this answer. We come back to it at the end of the lecture, and there is a surprise in it.
 201|What do we want now? A number that exposes learning by heart.
 202|Every teacher knows it. If the exam is the very questions of the book, both the one who memorized and the one who understood will pass. So we ask a new question.
-203|So we divide the table. One part we learn from: the training set. One part we hide, and it touches no knob: the test set.
+203|So we divide the table. One part we learn from: the training set. One part we hide, and it touches no parameter: the test set.
 204|Success on what we have not seen is what we really want. It is called generalization.
-205|Back to our curves. On the old points the loss goes down with every knob, all the way to zero. There is never a warning in it.
+205|Back to our curves. On the old points the loss goes down with every parameter, all the way to zero. There is never a warning in it.
 206|And on new points? Down, and then up! The best have six or seven. And at twelve it leaves the board: more than five.
 207|Why does the training loss deceive us? Let us play a game. A thousand students, and a coin that we will toss ten times. Every student guesses the results before the tosses.
 208|The best of them got nine out of ten! In fact, one of them gets all ten in more than half of the times we play. Is that a genius?
 209|We ask him about ten new tosses, and repeat the game thousands of times. The average is five out of ten. He guesses like everyone else.
-210|He was no genius. We chose him because he was right. And training does exactly this: every setting of the knobs is a student, and we choose the best. So its mark is flattery.
+210|He was no genius. We chose him because he was right. And training does exactly this: every setting of the parameters is a student, and we choose the best. So its mark is flattery.
 211|But the test is fair, because we chose before we saw it. It is a measurement like any other, and its error shrinks with the square root of the number of questions.
-212|But who chooses the number of knobs? If we choose it with the test, the test becomes training, and the flattery is back.
+212|But who chooses the number of parameters? If we choose it with the test, the test becomes training, and the flattery is back.
 213|So we cut off a third part, and choose with it alone. The validation set.
 214|So the rule is: learn from the first, choose with the second, and open the third only once. At the end.
 301|What do we want now? We saw the curve go down and then up. Why does it go up? And by how much?
 302|Imagine that we repeated the experiment twenty thousand times. The same places, new noise. And every table has its own curve.
-303|With two knobs the curves agree, and all of them are wrong. Even their average is far from the truth. That distance is called the bias.
+303|With two parameters the curves agree, and all of them are wrong. Even their average is far from the truth. That distance is called the bias.
 304|With ten, the average is right, but each of them goes its own way. That spread is called the variance.
 305|So the distance between our curve and a new measurement has three pieces: the noise of the new measurement, the bias, and wherever our own table happened to go.
 306|We square and take the average. The mixed terms die, because the noise is independent and its average is zero. What remains: sigma squared, plus the bias squared, plus the variance.
-307|The first is a floor that nobody gets below. The second shrinks with the knobs. And the third? It is the price. Let us compute it.
+307|The first is a floor that nobody gets below. The second shrinks with the parameters. And the third? It is the price. Let us compute it.
 308|Twelve points, so the noise is an arrow in a space of twelve dimensions. It prefers no direction over another. So every direction holds one share: sigma squared.
-309|The knobs open some of these directions to the curve, one direction for every knob. Least squares projects the arrow onto them. So the curve swallows all the noise it finds there.
-310|So every knob swallows one share. The number of knobs is d, and we divide by the number of points n. So the variance is sigma squared times d over n. That is all there is to it!
+309|The parameters open some of these directions to the curve, one direction for every parameter. Least squares projects the arrow onto them. So the curve swallows all the noise it finds there.
+310|So every parameter swallows one share. The number of parameters is d, and we divide by the number of points n. So the variance is sigma squared times d over n. That is all there is to it!
 311|On the old points, what remains of the noise is what was not swallowed: one minus d over n. On a new measurement: one plus d over n.
 312|So the noise we swallowed hits us twice. We think we are closer, and we are farther. And the gap between the two is twice the share.
-313|Whoever has studied heat knows this division. In equilibrium, every degree of freedom takes one share of the energy. Here, every knob takes one share of the noise.
-314|And we test it. The lines are paper, the dots are twenty thousand tables. At twelve knobs: zero on the old, and twice the noise on the new. Just as the paper said.
+313|Whoever has studied heat knows this division. In equilibrium, every degree of freedom takes one share of the energy. Here, every parameter takes one share of the noise.
+314|And we test it. The lines are paper, the dots are twenty thousand tables. At twelve parameters: zero on the old, and twice the noise on the new. Just as the paper said.
 315|Between the points the price is higher, especially at the edges. That is where we saw the jump.
-316|And in this line is the first cure. The n in the denominator. Five hundred points instead of twelve, with the same knobs, and the curve returns to the truth. Data is the strongest cure.
-317|A question. Many knobs, few points, and we cannot measure more. Do we throw the knobs away?
+316|And in this line is the first cure. The n in the denominator. Five hundred points instead of twelve, with the same parameters, and the curve returns to the truth. Data is the strongest cure.
+317|A question. Many parameters, few points, and we cannot measure more. Do we throw the parameters away?
 318|That is one solution. But there is a more beautiful one. We keep them, and tie each one of them to a spring.
-401|What do we want now? To hold the knobs without throwing them away. Look at the wild curve. To jump like that, it needs large weights that pull against each other.
+401|What do we want now? To hold the parameters without throwing them away. Look at the wild curve. To jump like that, it needs large weights that pull against each other.
 402|So we put a price on a large weight. We add to the loss lambda times the sum of the squares of the weights. This is regularization.
 403|And the physicist sees springs. The energy of a spring goes with the square of its length. So every weight is tied to zero by a spring, and lambda is its stiffness.
 404|In the descent, the slope of this term is twice lambda times the weight. So before every step the weight loses a small part of itself. That is why it is called weight decay.
 405|So who wins? The data is a spring too. It pulls the weight to what it wants, with a stiffness of half the curvature, h. And lambda pulls it to zero.
 406|The weight settles where the two forces are equal. So what remains of what the data asked for is: h over h plus lambda.
 407|See how beautiful this fraction is! Where the data speaks clearly, the curvature is large and the fraction is nearly one. Where it whispers, it becomes zero. And the jump came from the whisper.
-408|The same knobs, twelve. Without a spring. Then with a spring. It is calm! And the average loss on the new goes from three to about one sixth.
-409|If we add up the fractions, we know how many knobs are still at work. About nine of twelve. The number of knobs is no longer a whole number.
+408|The same parameters, twelve. Without a spring. Then with a spring. It is calm! And the average loss on the new goes from three to about one sixth.
+409|If we add up the fractions, we know how many parameters are still at work. About nine of twelve. The number of parameters is no longer a whole number.
 410|And how large should lambda be? Very small, and the madness returns. Very large, and the curve sleeps on zero and learns nothing. So we choose it with the validation set.
 411|And where does this square come from? From the bell again! Before we see the table, we believe that the weights are small, spread on a bell around zero. This belief is called the prior distribution.
 412|And there is a spring we do not see. The descent learns the clear directions first and the whispers last. So if we stop early, it has not reached the whispers.
 413|After thirty-four steps: fifteen hundredths. After a hundred thousand: more than three. More learning spoiled it!
 414|The spring is no magic. With our five hundred digits and their correct answers, it added only a third of a percentage point. There is little noise in them. The cure is as large as the illness.
-501|What do we want now? To face a contradiction. The large networks of today have far more knobs than examples. Why do they not collapse?
-502|We make an experiment. A thousand digits for training. We ask every picture questions drawn by lot. The weights of a question are random, and if the sum comes out negative we write zero. And every question has a knob.
+501|What do we want now? To face a contradiction. The large networks of today have far more parameters than examples. Why do they not collapse?
+502|We make an experiment. A thousand digits for training. We ask every picture questions drawn by lot. The weights of a question are random, and if the sum comes out negative we write zero. And every question has a parameter.
 503|Ten questions: it is wrong more than half of the time. Three hundred: nine percent. This is the valley we know.
 504|Then it climbs. And at a thousand questions it is wrong in eighty-five percent! Almost guessing. So the old book is right.
 505|People used to stop here. Let us go on. Two thousand, seven percent. And twenty thousand? Five! We have gone below the first valley.
-506|A mountain at the wall, where the number of knobs equals the number of examples. Then a second descent. It is called double descent.
+506|A mountain at the wall, where the number of parameters equals the number of examples. Then a second descent. It is called double descent.
 507|Why? At the wall only one solution passes through all the examples. So we have no choice. And the length of the arrow of weights there is about three hundred and forty-five.
-508|Beyond the wall there are endless solutions. Remember the question of the twenty knobs! Which one do we choose? The shortest. And the descent from zero chooses it by itself.
+508|Beyond the wall there are endless solutions. Remember the question of the twenty parameters! Which one do we choose? The shortest. And the descent from zero chooses it by itself.
 509|The proof is short. Every step is a mixture of the examples. So nothing perpendicular to them ever enters the weights. Any other solution adds a perpendicular arrow to it. And Pythagoras says: it is longer.
-510|The more questions, the more choice, and the shorter the shortest. From three hundred and forty-five to one and a half. So simplicity is not having few knobs. It is a short arrow.
+510|The more questions, the more choice, and the shorter the shortest. From three hundred and forty-five to one and a half. So simplicity is not having few parameters. It is a short arrow.
 511|And if we add a small spring, the mountain disappears. From eighty-five to seven percent. So the mountain was not in the number, but in the raging weights.
 512|This is what researchers wrote in 2017: large image networks easily learn by heart answers drawn by lot. And yet they generalize when the answers are correct.
-513|So the number of knobs alone does not decide. And why do deep networks generalize this well? We have parts of the answer, but not all of it. This is an open question.
+513|So the number of parameters alone does not decide. And why do deep networks generalize this well? We have parts of the answer, but not all of it. This is an open question.
 601|This is the whole board. Back to our three questions.
-602|If the machine succeeds in what it has seen, what do we know? That the knobs were enough. The verdict belongs to questions it has not seen.
-603|What does a knob cost? One share of the noise. Training hides it from us, and the test reveals it.
+602|If the machine succeeds in what it has seen, what do we know? That the parameters were enough. The verdict belongs to questions it has not seen.
+603|What does a parameter cost? One share of the noise. Training hides it from us, and the test reveals it.
 604|How do we prevent learning by heart? More data, or a spring on every weight, or an early stop. All of them leave what the data says clearly, and silence the whisper.
 605|And the thread that joins them: do not ask whether it matches the past. Ask what it says about what it has not seen.
-606|We open the ledger of debts. Many knobs and few examples? Paid. And a new debt remains: our questions were drawn by lot. What if the machine learned to ask?
+606|We open the ledger of debts. Many parameters and few examples? Paid. And a new debt remains: our questions were drawn by lot. What if the machine learned to ask?
 607|Close the notebook now. Three questions from memory.
 608|The first: why is a loss of zero not enough?
-609|The second: what is the share of every knob in the noise?
+609|The second: what is the share of every parameter in the noise?
 610|The third: which solution does the descent from zero choose, and why?
 611|If you answered them in your own words, the lecture is yours. If you stumbled, you know which minute to return to.
 612|In the lecture file are all the proofs, problems with solutions, and the elephant program. Move its trunk with your own hands!
 613|In the next lecture we line up the neurons, layer upon layer. And we pay our oldest debt: exclusive or.
-614|Until then, if someone shows you a drawing that matches every point, ask politely: how many knobs do you have? See you next time.
+614|Until then, if someone shows you a drawing that matches every point, ask politely: how many parameters do you have? See you next time.

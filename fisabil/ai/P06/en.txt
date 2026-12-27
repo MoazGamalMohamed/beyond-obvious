@@ -41,8 +41,8 @@
 406|We cross the first wire: times two, minus one. And the gate? The slope of sigma at zero is a quarter. So delta is minus a quarter. And the second is the opposite: plus a quarter.
 407|Notice the gate. A quarter is the best that sigma has! A rectifier that is awake lets the whole message pass.
 408|And the shares: delta times what came in. The first: a quarter times two, a half. A quarter times one, a quarter. Negative. And the second is the same, but positive.
-409|And we step down. Every knob against its slope. We walk forward again: the sum is two, and it says eighty-eight in a hundred!
-459|In science, such knobs are called parameters.
+409|And we step down. Every parameter against its slope. We walk forward again: the sum is two, and it says eighty-eight in a hundred!
+459|The parameters here are the weights and the biases.
 410|The surprise fell from sixty-nine to twelve hundredths. And the test of the slopes by the definition: all nine are right.
 411|The problem in one sentence: only three moves. Through the wire, through the gate, then times what came in. Every network that talks to you today was trained this way.
 501|The fifth problem is by computer. In Lecture 11 we trained a thousand networks on the lamp of the stairs, with two hidden neurons in each.
@@ -60,14 +60,14 @@
 601|The last problem comes from the playground. And there is not a single neuron in it! We throw a tennis ball from a height of two metres.
 602|Our friend is twenty-four metres away, with a hand one metre high. We want the ball in it after exactly two seconds. And the air resists.
 603|There is no ready formula. We have a simulation with two hundred steps. So how do we find the velocity of the throw? Stop and try.
-604|The solution. Look at the simulation. Every step takes what came out of the one before it. This is a network of two hundred layers! And the knobs are the first velocity.
+604|The solution. Look at the simulation. Every step takes what came out of the one before it. This is a network of two hundred layers! And the parameters are the first velocity.
 605|In every step, the position grows by the velocity times the time. The velocity is changed by gravity, and the air eats from it, as much as its square.
 606|We throw for the first time: twelve forward and ten up. It arrives about five metres from the hand. And the loss is half the square of the distance.
 607|Now we go back in time. The last delta is the distance itself. Then we ask every moment: if your velocity changed a little, how far would the place of arrival move?
 608|Without air the answer would be beautiful: the time that is left! Whoever changes the velocity two seconds before the arrival moves two metres for every metre per second. And at the last moment: zero.
 609|And the air weakens the message, because it eats every change. We tested the slope with the definition: they agree to eight digits.
 610|And we step down. Five metres. Then less than three. Then a metre and a half. And after ten corrections: four centimetres. In the hand!
-611|And if the ball had an engine that pushes it at every step, we would have hundreds of knobs. The price? Still one walk back.
+611|And if the ball had an engine that pushes it at every step, we would have hundreds of parameters. The price? Still one walk back.
 612|With this same idea weather scientists correct the starting point of their forecasts: they carry the error back in time.
 613|The problem in one sentence: backpropagation is not only for networks. Every computation whose steps are smooth has a way back.
 701|Six problems, and six tricks. The weight is a danger. Folding multiplies. The lottery breaks the symmetry.

@@ -4,7 +4,7 @@ import numpy as np
 q = np.random.default_rng(0); R = {}
 def slide(x, w): return [float(sum(w[d] * x[i + d] for d in range(len(w)))) for i in range(len(x) - len(w) + 1)]
 x = [0, 0, 2, 5, 5, 1]; R['1'] = dict(first=slide(x, [-1, 1]), second=slide(x, [1, -2, 1]), twice=slide(slide(x, [-1, 1]), [-1, 1]))
-n, F, K, p = 28, 11, 64, 6; places = (n + 2 * p - F + 1) ** 2; R['2'] = dict(places=places, knobs=K * (F * F + 1) + 10 * (K + 1), products=K * places * F * F + 10 * K, full=784 * 128 + 128 * 10, fullknobs=784 * 128 + 128 + 128 * 10 + 10)
+n, F, K, p = 28, 11, 64, 6; places = (n + 2 * p - F + 1) ** 2; R['2'] = dict(places=places, parameters=K * (F * F + 1) + 10 * (K + 1), products=K * places * F * F + 10 * K, full=784 * 128 + 128 * 10, all_parameters=784 * 128 + 128 + 128 * 10 + 10)
 def layer(w, n): W = np.zeros((n, n)); [W.__setitem__((i, (i + d) % n), W[i, (i + d) % n] + v) for i in range(n) for d, v in w.items()]; return W
 def gain(w, n=24):   # how much a layer makes each wave taller, measured
     W, t = layer(w, n), np.arange(n); return [[2 * np.pi * k / n, float(np.sqrt(((W @ np.cos(2 * np.pi * k * t / n)) ** 2 + (W @ np.sin(2 * np.pi * k * t / n)) ** 2).mean()))] for k in range(n // 2 + 1)]

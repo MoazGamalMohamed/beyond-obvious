@@ -19,9 +19,13 @@
 205|A dot alone: minus a half, so it keeps silent. A bowl alone: minus a half, so it keeps silent. A dot above a bowl: a half. So it shouts: nun!
 206|And ba does not fool it. The dot in it is below, and does not meet the weight above. This is a neuron that sees arrangement.
 207|And this is the equation. We sum over all the maps, and over the points of the patch, then we add the bias. Each map we call a channel.
+211|And a colour picture? Three maps from the very start: red, green and blue. So the equation is the same, and the neuron has a patch in every colour.
 208|But handwriting varies. A dot a little higher, or a little to the right. We want to forget the little, not to forget the whole place.
 209|So we take the highest answer of every four neighbours. The map shrinks to a half in each direction, and we know the place roughly.
 210|Like the map of a country from far away: you see where the city is, and you do not see the houses.
+212|At the border there is a question. The patch does not leave the picture, so the map gets narrower with every layer. So we surround the picture with a frame of zeros, and no place is lost. This is called:
+9212|Padding.
+213|The patch may also step two points instead of one, and the map gets smaller without pooling. The law is one: the side of the picture, plus the frame on both sides, minus the patch, over the step. Then we add the first place.
 301|What do we want now? To know how much the neuron at the top sees.
 302|A neuron of the first layer sees five points. The one above it looks at five neighbouring neurons, and each of them has its own patch. So it sees farther.
 303|And after every pooling, two neighbours in the map are two points apart in the picture. The jump doubles, and the view widens faster.
@@ -33,8 +37,9 @@
 402|How does the error reach the first layer? Every neuron sends the message back to the points it looked at, multiplied by the same weights.
 403|And many looked at the same point, so it adds up their messages. So the way back is a walk too, with the patch turned over.
 404|And this is our network. Sixteen filters, then pooling. Then thirty-two, then pooling. Then ten answers. Its name is a convolutional neural network.
-405|Its knobs are twenty-nine thousand, and we checked every kind of slope against the definition. Then we trained it. It got ten in every thousand wrong. It used to be fifteen.
-455|In science, such knobs are called parameters.
+405|Its parameters are twenty-nine thousand, and we checked every kind of slope against the definition. Then we trained it. It got ten in every thousand wrong. It used to be fifteen.
+455|The parameters are the numbers that the network learns.
+411|And where are all these numbers? Four hundred in the first layer. Thirteen thousand in the second. And more than half in the ten answers! There the walking has ended, so every place has a weight of its own.
 406|A question. We cut every digit into two halves, and put the upper one under the lower one. What do the two networks say?
 407|The bag network did not notice! It still says the old digit, ninety-one times out of a hundred. And the network of layers noticed: only fifteen.
 408|This has a price. The ten answers look at fixed places. So if we move the digit by four points, it gets a third of them wrong.
@@ -46,7 +51,12 @@
 505|And the second layer? We search two thousand pictures for the patch at which each neuron shouted its loudest shout.
 506|An arc. A corner. The head of an Arabic eight. The loop of a nine. They are the pieces of digits! From edges, to pieces, to digits.
 507|And let us be fair. We left the first layer as it came out of the lot, and trained only the rest. And it read just as well! What the network learned is not necessarily what it needs.
-508|In two thousand twelve, Krizhevsky and his two colleagues trained a network like this on colour pictures, with sixty million knobs. And the error in the competition fell from twenty-six out of a hundred to fifteen.
+508|In two thousand twelve, Krizhevsky and his two colleagues trained a network like this on colour pictures, with sixty million parameters. And the error in the competition fell from twenty-six out of a hundred to fifteen.
+509|Then the depth grew. Eight layers, then nineteen, then a hundred and fifty-two, in 2015. And the error fell below four in a hundred. But stacking alone was not enough. The message needed a lift, which we shall ride in Lecture 22.
+510|And does what a network has learned help in another task? We tried it. We taught it the digits from zero to four. Then we kept its two layers as they were, and taught the last layer alone the remaining digits, with five pictures for each digit!
+511|It got six pictures in every hundred wrong. The one that started everything from zero got eight wrong. A quarter of the mistakes disappeared! This is called
+9511|Transfer learning.
+512|And this is how people work today. They take a network that has seen a million pictures, and replace its last layer. An edge is an edge, in a picture of a cat and in an X-ray picture.
 601|This is the whole board. And we return to our three questions.
 602|How does it see arrangement? It does not throw the place away, but walks over the maps that it has drawn.
 603|How does it see a large picture with a small patch? By depth. Every layer looks through the eyes of the one below it.

@@ -15,7 +15,7 @@ def save(f, name): f.savefig(f'{OUT}/{name}.pdf'); f.savefig(f'{OUT}/{name}.png'
 f, a = plt.subplots(figsize=(4.3, 4.1)); Q = 100 * np.array(D['pairs']); r = 100 * D['pmax']; a.plot([-r, r], [-r, r], c=O, lw=1.1, label='equal'); a.plot(Q[:, 0], Q[:, 1], 'o', c=B, label='260 weights', **{**PT, 'ms': 4.5})
 a.set(xlabel=r'slope by the definition ($10^{-2}$)', ylabel=r'slope by backpropagation ($10^{-2}$)', xlim=(-r, r), ylim=(-r, r), aspect='equal'); a.legend(loc='upper left'); save(f, 'pairs')
 # ---- price of all slopes
-f, a = plt.subplots(figsize=(4.8, 3.3)); a.semilogx([p['knobs'] for p in P], [p['ratio'] for p in P], 'o', c=B, label='measured', **PT); a.axhline(3, c=O, ls=':', lw=1.3); a.text(5.2e3, 3.12, 'multiplications counted: 3', fontsize=9.5)
+f, a = plt.subplots(figsize=(4.8, 3.3)); a.semilogx([p['parameters'] for p in P], [p['ratio'] for p in P], 'o', c=B, label='measured', **PT); a.axhline(3, c=O, ls=':', lw=1.3); a.text(5.2e3, 3.12, 'multiplications counted: 3', fontsize=9.5)
 a.set(xlabel=r'number of weights and biases', ylabel='time (loss and all slopes) / time (loss)', xlim=(4.5e3, 3e6), ylim=(0, 5)); a.yaxis.label.set_size(10); a.legend(loc='lower right'); save(f, 'price')
 # ---- run
 f, a = plt.subplots(figsize=(4.8, 3.3)); R = np.array(D['run']); a.loglog(R[1:, 0], 100 * R[1:, 1], c=B); a.set(xlabel='step', ylabel='error on new digits (%)', xlim=(1, 1000), ylim=(2, 100)); a.set_yticks([2, 5, 10, 20, 50, 100]); a.yaxis.set_major_formatter(matplotlib.ticker.ScalarFormatter()); a.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter()); save(f, 'run')

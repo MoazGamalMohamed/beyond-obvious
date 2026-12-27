@@ -13,11 +13,11 @@
 110|And the rule is general. Put the first walk into the second. The weight of each point becomes the product of two weights whose distances add up to its distance. And we sum.
 111|The lesson: two walks with no rectifier between them equal one walk.
 201|The second problem. Two networks read digits. In the first, every neuron sees the whole picture. In the second, sixty-four filters walk.
-202|A walker uses its weights in every place. So it has fewer knobs. Does it also have less to compute?
-252|In science, such knobs are called parameters.
-203|Work out for each network: how many knobs does it have? And how many multiplications for one picture? Pause, and try.
+202|A walker uses its weights in every place. So it has fewer parameters. Does it also have less to compute?
+252|The parameters are the numbers that we learn.
+203|Work out for each network: how many parameters does it have? And how many multiplications for one picture? Pause, and try.
 204|The solution. In the first, every weight works once. So there are as many multiplications as weights: about a hundred thousand.
-205|In the second, the patch has a side of eleven, so it has a hundred and twenty-one weights. All the knobs together: eight and a half thousand. Twelve times fewer!
+205|In the second, the patch has a side of eleven, so it has a hundred and twenty-one weights. All the parameters together: eight and a half thousand. Twelve times fewer!
 206|But how many places does it visit? The side of the picture with its frame is forty. Minus eleven, plus one: thirty. So there are thirty times thirty places: nine hundred.
 207|And in every place it multiplies by all its weights. The total: seven million multiplications! Sixty-nine times more.
 208|Like one key that we try on nine hundred doors. One key, and nine hundred times the effort.

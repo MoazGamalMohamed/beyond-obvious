@@ -1,7 +1,7 @@
 title | المشتقّة والتدرّج: أين الأسفل؟ | Derivatives and gradients: where is down?
-question | كيف تجد بكتيريا بلا عين ولا أنف طريقها إلى الطعام؟ وكيف تجد آلة فيها مئات المقابض طريقها إلى خطأ أقلّ؟ | How does a bacterium with no eye and no nose find its way to food? And how does a machine with hundreds of knobs find its way to fewer mistakes?
+question | كيف تجد بكتيريا بلا عين ولا أنف طريقها إلى الطعام؟ وكيف تجد آلة فيها مئات البارامترات (parameters) طريقها إلى خطأ أقلّ؟ | How does a bacterium with no eye and no nose find its way to food? And how does a machine with hundreds of parameters find its way to fewer mistakes?
 needs | الجداء الداخليّ وضرب المصفوفات من المحاضرة الثالثة، والعَصَبون من المحاضرة الأولى | The dot product and matrix multiplication from Lecture 3, and the neuron of Lecture 1
-result | المشتقّة (derivative) تقول كم يتغيّر الناتج إذا تحرّك المقبض قليلًا. وكلّ آلة ملساء من قريب آلة خطّيّة | The derivative says how much the output changes when the knob moves a little. From close up, every smooth machine is linear
+result | المشتقّة (derivative) تقول كم يتغيّر الناتج إذا تغيّر البارامتر قليلًا. وكلّ آلة ملساء من قريب آلة خطّيّة | The derivative says how much the output changes when the parameter changes a little. From close up, every smooth machine is linear
 result | آلتان في صفّ: تُضرب المشتقّتان (chain rule) | Two machines in a row: the derivatives multiply (chain rule)
 result | التدرّج (gradient) سهم يشير إلى أشدّ صعود، والميل في أيّ اتّجاه طوله في جيب تمام الزاوية | The gradient is an arrow that points to the steepest climb, and the slope in any direction is its length times the cosine of the angle
 result | خطوة صغيرة عكس التدرّج تُنزلنا دائمًا إذا لم يكن صفرًا (gradient descent) | A small enough step against a gradient that is not zero always goes down (gradient descent)

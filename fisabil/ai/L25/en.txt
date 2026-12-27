@@ -25,8 +25,8 @@
 210|And the general law: the surprise of the sequence is the sum of the surprises of independent tosses. So its average per toss approaches the entropy as the tosses grow in number. And this is the law of large numbers.
 211|So the typical sequences each have a probability of about two to the power minus the number of tosses times the entropy. And they are called the typical set.
 212|And this is what we see in our model. Real text has, for the model, a surprise of about two bits per letter. And the greedy text: half a bit. So it is far more likely than language, and it is not language.
-301|What do we want now? One knob, between greed and chaos.
-351|And the name of knobs in science: parameters.
+301|What do we want now? One parameter, between greed and chaos.
+351|We choose it ourselves, and the network does not learn it.
 302|We divide the scores by a number called tau, before the softmax. If tau is small, the differences grow. And if it is large, they shrink.
 354|And this is the same as raising every probability to the power one over tau, then dividing by the sum. So tau adds nothing to the model: it sharpens its probabilities or loosens them.
 303|And the physicist knows this equation. It is the Boltzmann distribution: the score is minus the energy, and tau is the temperature. And this is why we call it temperature.
@@ -52,8 +52,8 @@
 409|And Holtzman and colleagues proposed nucleus sampling in 2020, after they saw this repetition in large models. And three years later, it was proposed to keep the letters whose surprise is close to the entropy: the idea of the typical set itself.
 501|What do we want now? To be fair.
 502|The best we reached: real words, with almost no repetition. But read the sentence: belongs to a research, standing by the heat. Correct words, and no meaning.
-503|The knob changes boldness, and does not change knowledge. What is not in the probabilities, no choice brings out.
-504|And we saw that the surprise on real text is smallest at tau equal to one. So no knob makes the model know more than it learned. Knowledge comes from training.
+503|Temperature changes boldness, and does not change knowledge. What is not in the probabilities, no choice brings out.
+504|And we saw that the surprise on real text is smallest at tau equal to one. So no temperature makes the model know more than it learned. Knowledge comes from training.
 505|So how do we teach a model that completes text, to answer a question?
 601|This is the whole board. And we return to our three questions.
 602|Where does the difference come from? The model gives probabilities, and we roll the dice.

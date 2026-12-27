@@ -12,7 +12,7 @@ Debt paid: a neuron that does not care about the place (L13). Open: a network th
 - that symmetry makes the patch small: symmetry gives equal weights, locality is a second choice (notes, section 2).
 - that the noise in the page is like the noise of LIGO's detectors: theirs is coloured and is levelled first. The wave on the board is a drawing, and says so.
 - that the five is always found above sqrt(2 ln M) and never below: it is a slope, not a step (figure 3).
-- that fewer knobs mean less computing: 69 times more products (problem 2).
+- that fewer parameters mean less computing: 69 times more products (problem 2).
 - that convolution alone gives invariance: it moves with the picture; the maximum gives invariance.
 - that LeCun's or Fukushima's network is this one: theirs have layers, and neither took the maximum over the whole page.
 - 1.5 % was measured on the test envelope once; nothing was chosen with it. The moved digits use its first 2000 pictures (1.0 %).

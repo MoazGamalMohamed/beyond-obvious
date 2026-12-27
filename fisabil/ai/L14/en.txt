@@ -5,8 +5,8 @@
 5|So what is this magic number? It is the width of the lot: how large the weights are before the first step. Half of it kills, and twice of it explodes!
 6|So a network can die before it begins. We have three questions today. Where do we start?
 7|How do we wake the sleepers?
-8|And how far should each knob step?
-58|In science, such knobs are called parameters.
+8|And how far should each parameter step?
+58|A parameter here is any weight or bias.
 101|What do we want now? To know why one died and the other exploded.
 102|In a nuclear reactor, every neutron releases others. If it releases less than one on average, the reactor goes out. If it releases more, the reaction explodes.
 103|Exactly one: it runs steadily. A deep network is like that: every layer hands the signal to the next one.
@@ -24,7 +24,7 @@
 202|One teacher set a hard exam, and another set an easy one. How do we compare the marks? We subtract the class average, then divide by its standard deviation.
 203|We did this to the input in Lecture 8. Today we do it inside the network, at every layer, at every step.
 204|For every neuron: take its sums over the pictures of the batch. Subtract the mean. Divide by the standard deviation.
-205|Then give it two new knobs: one that multiplies, and one that adds. We do not force a level on it. It chooses its own, and learns it.
+205|Then give it two new parameters: one that multiplies, and one that adds. We do not force a level on it. It chooses its own, and learns it.
 206|This is batch normalization. Ioffe and Szegedy wrote it in 2015.
 207|And what did we gain? Multiply all the weights that come in by a thousand. The mean is multiplied by a thousand, and so is the deviation. The division cancels the thousand. The answer did not change!
 208|We repeat the nine starts, from a third of the right size to three times it. They all learn! The two walls are gone.
@@ -37,16 +37,16 @@
 305|Almost none! There were ninety-four, and ninety-four they stayed.
 306|Now we add the levelling. We subtract the mean. And numbers cannot all be below their own average! So some picture must be above zero, and it wakes the neuron.
 307|How many sleepers are left? Zero. They all woke up, in one moment. And the error went down with them.
-308|But it is not a guarantee for ever. The knob that adds can put a neuron to sleep again. We saw two go back to sleep.
-401|What do we want now? A debt from Lecture 8: a step that suits each knob.
-402|Here the physicist objects. Look at the units! If the knob is in metres and the loss in joules, then the slope is joules per metre. How can we subtract that from metres?
-403|We cannot. Unless eta carries the difference: square metres per joule. One number, imposed on a hundred thousand knobs, each with its own scale!
+308|But it is not a guarantee for ever. The parameter that adds can put a neuron to sleep again. We saw two go back to sleep.
+401|What do we want now? A debt from Lecture 8: a step that suits each parameter.
+402|Here the physicist objects. Look at the units! If the parameter is in metres and the loss in joules, then the slope is joules per metre. How can we subtract that from metres?
+403|We cannot. Unless eta carries the difference: square metres per joule. One number, imposed on a hundred thousand parameters, each with its own scale!
 404|The cure is simple: divide the slope by its usual size. It becomes a number without a unit, close to one. And the step is eta itself.
-405|We need two memories for each knob. The first is the mean of the slope. That is momentum, our heavy ball. The second is the mean of the slope squared. Its root is the usual size.
+405|We need two memories for each parameter. The first is the mean of the slope. That is momentum, our heavy ball. The second is the mean of the slope squared. Its root is the usual size.
 406|The step is eta, times the first, over the root of the second. A slope with a steady direction? The ratio is one: a full step. A slope that trembles? The mean is small: a careful step.
 407|It is the ratio of signal to noise. Whoever knows the way walks, and whoever doubts slows down.
 408|Kingma and Ba wrote it in 2014. With it, or with its sisters, the large models of today are trained.
-409|A small detail: the two memories start from zero, so they are smaller than they should be. We divide by what is missing. Then the first step is exactly eta, for every knob.
+409|A small detail: the two memories start from zero, so they are smaller than they should be. We divide by what is missing. Then the first step is exactly eta, for every parameter.
 410|A question. We multiply the whole loss by a hundred. What happens to plain descent? And what happens to Adam?
 411|Descent explodes! And Adam does not feel it. The hundred is above and below the line. The unit of the loss is our choice, so it has no right to change the path.
 412|We tried all three with many step sizes. Adam is content with a wide range. But if we choose well, the three come close. So it is comfortable, not magic.
@@ -68,9 +68,9 @@
 601|This is the whole board. We return to our three questions.
 602|Where do we start? Where the signal neither grows nor shrinks. Two over the number of inputs.
 603|How do we wake the sleepers? We subtract the mean. Then they cannot all be below it.
-604|And how far does each knob step? As far as it trusts its slope. Signal over noise.
+604|And how far does each parameter step? As far as it trusts its slope. Signal over noise.
 605|The thread that joins them: do not let sizes run away. What passes through many layers must stay close to one.
-606|We open the ledger of debts. The dead rectifier is paid. The fading message is paid. And a step for each knob too. What is left is a neuron that does not care about the place.
+606|We open the ledger of debts. The dead rectifier is paid. The fading message is paid. And a step for each parameter too. What is left is a neuron that does not care about the place.
 607|Close the notebook now. Three questions from memory.
 608|First: we start with two over the number of inputs. Where did the two come from?
 609|Second: why does more training not wake the sleeper? And why does levelling wake it?

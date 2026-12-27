@@ -1,5 +1,5 @@
 """net.py: a network with one hidden layer of n neurons, many copies at once, and its slope by the definition of the derivative only.
-theta has one row per copy: hidden weights (d n numbers), hidden biases (n), output weights (n), output bias (1): n (d + 2) + 1 knobs."""
+theta has one row per copy: hidden weights (d n numbers), hidden biases (n), output weights (n), output bias (1): n (d + 2) + 1 parameters."""
 import numpy as np
 BEND = dict(relu=lambda s: np.maximum(s, 0), sigmoid=lambda s: 1 / (1 + np.exp(-np.clip(s, -500, 500))), none=lambda s: s)
 
@@ -14,7 +14,7 @@ def loss(th, X, y, n, bend='relu'): s = total(th, X, n, bend); return (np.logadd
 
 
 def slope(th, X, y, n, bend='relu', e=1e-5):
-    """one knob after another: a little up, a little down, measure the loss twice"""
+    """one parameter after another: a little up, a little down, measure the loss twice"""
     g = np.empty_like(th)
     for k in range(th.shape[-1]):
         t = th[..., k].copy(); th[..., k] = t + e; up = loss(th, X, y, n, bend); th[..., k] = t - e; g[..., k] = (up - loss(th, X, y, n, bend)) / (2 * e); th[..., k] = t

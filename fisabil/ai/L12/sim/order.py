@@ -1,4 +1,4 @@
-"""order.py OUT.json : one row times K square tables of width n. From the left (from the loss) or from the right (from the knobs): the same answer, counted multiplications and measured time."""
+"""order.py OUT.json : one row times K square tables of width n. From the left (from the loss) or from the right (from the parameters): the same answer, counted multiplications and measured time."""
 import json, sys, time
 import numpy as np
 R = []; K = 10

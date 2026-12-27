@@ -10,9 +10,9 @@ out['many'] = [[u['d'], u['train'], u['new'], u['bias_exact']] for u in C['many'
 for d in (2, 10): A = np.linalg.pinv(P(x, d)); V = f(x) + S * rng.normal(size=(24, 12)); fam[d] = dict(c=[r(P(g, d) @ A @ q, 2) for q in V], mean=fit(d, A @ f(x)))
 out['fam'] = fam; A = np.linalg.pinv(P(x, 12)); out['spread'] = r(S * np.sqrt(((P(g, 12) @ A) ** 2).sum(1)))                  # width of the cloud of curves at every place, exact
 z = np.linspace(-1, 1, 500); w = f(z) + S * rng.normal(size=500); out['z'] = r(z); out['w'] = r(w, 2); out['big'] = fit(12, np.linalg.lstsq(P(z, 12), w, rcond=None)[0])
-B = P(x, 20); a0 = np.linalg.pinv(B) @ v; N = np.linalg.svd(B)[2][12:]; out['twenty'] = [fit(20, a0 + (.32 * rng.normal(size=8) @ N if k else 0)) for k in range(9)]      # nine of the endless curves of 20 knobs through the same 12 points
+B = P(x, 20); a0 = np.linalg.pinv(B) @ v; N = np.linalg.svd(B)[2][12:]; out['twenty'] = [fit(20, a0 + (.32 * rng.normal(size=8) @ N if k else 0)) for k in range(9)]      # nine of the endless curves of 20 parameters through the same 12 points
 assert max(np.abs(P(x, 20) @ (a0 + .32 * rng.normal(size=8) @ N) - v)) < 1e-9
 X, n = P(x, 12), 12; H = X.T @ X / n; hold = lambda l: np.linalg.solve(H + l * np.eye(12), X.T @ v / n); lams = [0, 1e-4, 1e-3, 1e-2, .03, .1, C['best']['lam']]; out['held'] = [[l, fit(12, hold(l) if l else np.linalg.pinv(X) @ v)] for l in lams]; out['lam'] = C['best']['lam']; out['h'] = r(C['h'], 4)
-out['spring'] = [[s['lam'], s['anywhere'], s['knobs']] for s in C['spring']]; out['stop'] = C['stop']; out['luck'] = L['one']['hist']; out['lot'] = [dict(p=pic(i), y=u, w=w) for i, u, w in zip(M['lot_index'], M['lot_true'], M['lot_labels'])]
+out['spring'] = [[s['lam'], s['anywhere'], s['parameters']] for s in C['spring']]; out['stop'] = C['stop']; out['luck'] = L['one']['hist']; out['lot'] = [dict(p=pic(i), y=u, w=w) for i, u, w in zip(M['lot_index'], M['lot_true'], M['lot_labels'])]
 out['learn'] = M['lot']; out['second'] = [[q[0], q[1], q[2], q[4], q[6], q[8]] for q in D['rows']]                               # questions, error seen, error new, length, error new with a spring, length
 json.dump(out, open(sys.argv[3], 'w'), separators=(',', ':')); print(len(json.dumps(out)))

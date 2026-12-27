@@ -1,6 +1,6 @@
 # Lecture 12: backpropagation and the chain rule
-Message: do not push every knob to see the needle; pull the needle once and feel all the knobs. Forward is motion, backward is force.
-Order: puzzle (machine of levers, 25450 knobs, two weeks) - three levers, chain rule, sum over paths, 10^20 paths - one number per neuron, narrower end, order of matrix products - the lamp network with one wrong weight by hand - four lines, virtual work, check of all slopes - bill, theorem, 1000 steps in 42 s, memory, fading message, history - board.
+Message: do not push every parameter to see the needle; pull the needle once and feel all the parameters. Forward is motion, backward is force.
+Order: puzzle (machine of levers, 25450 parameters, two weeks) - three levers, chain rule, sum over paths, 10^20 paths - one number per neuron, narrower end, order of matrix products - the lamp network with one wrong weight by hand - four lines, virtual work, check of all slopes - bill, theorem, 1000 steps in 42 s, memory, fading message, history - board.
 Debts paid: price of the slope (L11). Open: sleeping rectifier (L11), message that fades (both L14).
 
 ## Sources, with the exact part

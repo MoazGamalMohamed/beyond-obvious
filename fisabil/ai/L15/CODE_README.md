@@ -30,7 +30,7 @@ Needed: Python 3 with numpy, matplotlib, pyarrow, pillow. For the PDF also XeLaT
 | free weights on a ring of 12 | 12 | n |
 | peak at the right place, in units of the noise | 9.8 | 8, give or take about 1 or 2 |
 | slopes against the definition | largest difference 4e-10 | 0 |
-| knobs | 8458 | 64 (121 + 1) + 10 (64 + 1) |
+| parameters | 8458 | 64 (121 + 1) + 10 (64 + 1) |
 | test error | 1.5 % | |
 | answers changed by moving the digit, 6000 tries | 0 | 0 |
 

@@ -16,8 +16,8 @@
 106|We call the box a variable.
 107|A question. In algebra there is no number equal to itself plus one. So what does this line mean in Python?
 108|It means: take what is in the box, add one, and put it back in the box. First the right side, then store it in the left. It was three, and it became four.
-109|And this is all we need for the descent of Lecture 4. The new knob is the old one, minus a step times the derivative.
-159|In science, such knobs are called parameters.
+109|And this is all we need for the descent of Lecture 4. The new parameter is the old one, minus a step times the derivative.
+159|A parameter is a number that the machine changes in order to learn.
 110|We do not write the line thirty times. We say: repeat. And that is the loop.
 111|The space at the start of the line is not decoration. It tells the computer: this line is inside the loop, so repeat it.
 112|The third tool: a recipe with a name. A number goes in and a number comes out. It is the function, our old friend.
@@ -77,7 +77,7 @@
 601|What do we want now? A verdict. Do we keep more digits and are done? Let us try: one decimal, then two, then three, up to twelve.
 602|Each new decimal buys us two and a half units, and no more. We pay with ten times the precision and gain a fixed time. That is why nobody predicts the weather of one day months ahead.
 603|So is machine learning lost as well? It has millions of steps, and there is rounding in every step.
-604|Let us ask the simple valley. Two knobs go down in it, and between them is a small difference that we call delta. What does the descent do to the difference?
+604|Let us ask the simple valley. Two parameters go down in it, and between them is a small difference that we call delta. What does the descent do to the difference?
 605|Subtract the two lines. The new difference: the old one, minus two eta times the old one. That is: one minus two eta, times delta.
 606|With eta one tenth, we multiply by eight tenths at every step. So the old error dies by itself! For the descent forgets where you came from and remembers only the bottom.
 607|And the weather? At every step the difference is multiplied by one and nine thousandths, on average. It looks like little. But a thousand steps make it about eight thousand times larger.

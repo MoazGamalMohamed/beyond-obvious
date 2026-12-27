@@ -8,8 +8,8 @@
 8|Today we ask four questions. How far do we step? How do we go fast in a narrow valley?
 9|How do we walk when there is too much data to look at every time?
 10|And what if the mountain is not a single bowl? There we will repeat an experiment in which the explosion disappears just where the paper expects it.
-101|What do we want now? To find the wall with a pen. So we start with one knob and one bowl.
-151|In science, such knobs are called parameters.
+101|What do we want now? To find the wall with a pen. So we start with one parameter and one bowl.
+151|The parameter here is one weight that we change.
 102|As we walk in the bowl, the slope changes. How much does the slope change if we move forward by one? This is the curvature. Its symbol is lambda.
 103|A narrow cup: its slope turns quickly, so lambda is large. A wide dish: lambda is small.
 104|In this bowl, the slope equals lambda times the distance from the bottom. A physicist knows this: it is a spring! The farther you go, the harder it pulls you.
@@ -23,11 +23,11 @@
 112|So this is the wall: eta smaller than two over lambda. A narrow valley can bear only a short step.
 113|What about a mountain that is not a perfect bowl? It is enough to know its largest curvature. The new height is no more than this: the old one, minus eta times the bracket times the square of the slope.
 114|The square is positive. And the bracket is positive as long as we are under the same wall. So every step goes down. This is a guarantee for every smooth mountain whose largest curvature we know.
-201|What do we want now? To return to Hubble's mountain. It has two knobs: the weight and the bias.
+201|What do we want now? To return to Hubble's mountain. It has two parameters: the weight and the bias.
 202|This is its map. Every line is at one height. They are not circles! It is a long and narrow valley.
 203|Here the slope is an arrow. We write it as we did a moment ago: curvature times the distance from the bottom. But the distance has become an arrow, and the curvature a matrix.
 204|A matrix turns arrows. Except in two perpendicular directions, which it does not turn but only stretches. The amount of stretch is called the eigenvalue.
-205|Here these two directions are one across the valley and one along it. And in each of them we are back to a single knob. Two springs that do not know each other!
+205|Here these two directions are one across the valley and one along it. And in each of them we are back to a single parameter. Two springs that do not know each other!
 206|Across the valley the curvature is about four. Along it, about four tenths.
 207|So the narrowest direction sets the wall: two over 4.07. That is 0.49 and a little more! The first walker is under it, the second is above it.
 208|Let us test the paper. Take a step of 0.7. The paper says: each jump is the last one times minus 1.85. And the walker says the same number.
@@ -40,7 +40,7 @@
 215|And thirty-six steps became a hundred and fifty-five. The unit does not change the answer, but it changes the road to it.
 216|So let us choose a unit that is kind to the walker. Subtract the mean from the distances, then divide by their standard deviation. This is called feature scaling.
 217|Look at the valley. It has become a round bowl! And in a round bowl the steepest descent points exactly at the bottom. How many steps do we need? One!
-301|What do we want now? With a billion knobs we cannot always make the valley round. If we do not change the mountain, we change the walker.
+301|What do we want now? With a billion parameters we cannot always make the valley round. If we do not change the mountain, we change the walker.
 302|The walker forgets. He stops after every step and asks again. But a heavy ball does not forget: it has momentum.
 303|Across the valley the pushes oppose each other: right, left, right. They cancel. Along the valley they all point the same way. So they add up!
 304|We write it down. The new velocity is beta times the old velocity, minus eta times the slope. Then we move with this velocity.
@@ -59,15 +59,15 @@
 406|Now a race. Each gets twelve thousand pictures and sees them once. The first looks at all of them, then steps. The second steps after every thirty-two.
 407|The first took one step, and his loss is 0.70. The second took 375, and his loss is 0.13. For the same price!
 408|But the die never rests. At the bottom the true slope is zero, and the slope of a single example is not. So the walker keeps trembling.
-409|By how much? We calculate it for one knob. Each step forgets a part of the old tremble and adds a new one. So it settles at this number. And the experiment on Hubble's table agrees.
+409|By how much? We calculate it for one parameter. Each step forgets a part of the old tremble and adds a new one. So it settles at this number. And the experiment on Hubble's table agrees.
 410|The meaning: the step is like a temperature. Wide? A lot of trembling. And a smith knows the remedy: heat the metal, then cool it slowly. This is called annealing.
 411|And this is the most beautiful case. The first step is one, the second a half, the third a third, and so on. Out comes the average of everything you have seen so far, exactly. In one pass, and without storing anything!
 412|Robbins and Monro set the two conditions in 1951. The sum of the steps is infinite, so that we can arrive from anywhere. The sum of their squares is finite, so that the tremble dies.
 501|What do we want now? To pay the debt of Lecture 4. Behind the mountain there may be a deeper valley. So what does descent promise us?
 502|It does not promise the deepest valley. It promises to go down, and to stop where the slope is zero. And where is the slope zero? At a bottom, on a peak, and in a third place.
 503|A horse's saddle. From front to back it rises, from right to left it falls. And the middle is flat. This is a saddle point.
-504|For a place to be a bottom, it must rise in every direction. Take random curvatures. One knob: a bottom half of the time. Two knobs: fifteen in a hundred. Six: four times in a million!
-505|The mountain of a network is not entirely random. But the idea remains: the more knobs there are, the harder it is for all of them to rise together.
+504|For a place to be a bottom, it must rise in every direction. Take random curvatures. One parameter: a bottom half of the time. Two parameters: fifteen in a hundred. Six: four times in a million!
+505|The mountain of a network is not entirely random. But the idea remains: the more parameters there are, the harder it is for all of them to rise together.
 506|Do we get stuck on the saddle? Only if we stand exactly in its middle. The smallest deviation grows at every step. And the die gives us this deviation for free!
 507|Now the last experiment. A small network learns a thousand pictures. A fixed step, without die or ball. On the way we measure the largest curvature under its feet.
 508|The step is 0.4. So the wall is at a curvature of five. And look: the curvature climbs by itself! Descent leads us into narrower and narrower valleys.
@@ -82,7 +82,7 @@
 604|And if there is a lot of data? Ask a small batch. Many trembling steps are better than one exact step.
 605|And if the mountain is not a bowl? No promise of the deepest valley. And we walk on the edge of stability.
 606|And the thread that joins them: the slope says where, the curvature says how far. Whoever knows only the first may climb while meaning to descend.
-607|The ledger of debts. Why the square in particular? In Lecture 9. And how does every knob get a step that suits it? When we train a deep network.
+607|The ledger of debts. Why the square in particular? In Lecture 9. And how does every parameter get a step that suits it? When we train a deep network.
 608|Answer from memory. The curvature is ten. Which step arrives at once? And where is the wall?
 609|We arrive at once with a tenth. And the wall is at two tenths.
 610|Your loss jumps right and left and grows. What do you do?

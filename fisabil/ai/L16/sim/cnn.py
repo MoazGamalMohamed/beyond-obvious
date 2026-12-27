@@ -54,14 +54,14 @@ class Net:
         s = self.ahead(x); p = np.exp(s - s.max(1, keepdims=True)); p /= p.sum(1, keepdims=True); B = len(y); L = float(-np.log(p[np.arange(B), y] + 1e-30).mean()); p[np.arange(B), y] -= 1; d = p / B
         for l in self.L[::-1]: d = l.back(d)
         return L, d
-    def knobs(self): return [(l, i) for n, l in enumerate(self.L) if n not in self.frozen for i in range(len(l.P))]
+    def parameters(self): return [(l, i) for n, l in enumerate(self.L) if n not in self.frozen for i in range(len(l.P))]
     def says(self, x, B=500): return np.concatenate([self.ahead(x[i:i + B]).argmax(1) for i in range(0, len(x), B)])
     def error(self, x, y): return float((self.says(x) != y).mean())
 
 
 def train(N, batch, steps, eta=.003):
     """Adam, cooled to zero (Lecture 14); batch(t) gives the pictures and answers of step t"""
-    K = N.knobs(); m = [0 * l.P[i] for l, i in K]; v = [0 * l.P[i] for l, i in K]; T = []
+    K = N.parameters(); m = [0 * l.P[i] for l, i in K]; v = [0 * l.P[i] for l, i in K]; T = []
     for t in range(1, steps + 1):
         x, y = batch(t); T.append(N.slopes(x, y)[0]); e = eta * min(1, t / 100) * (1 + np.cos(np.pi * t / steps)) / 2
         for n, (l, i) in enumerate(K): g = l.G[i]; m[n] = .9 * m[n] + .1 * g; v[n] = .999 * v[n] + .001 * g * g; l.P[i] = (l.P[i] - e * (m[n] / (1 - .9 ** t)) / (np.sqrt(v[n] / (1 - .999 ** t)) + 1e-8)).astype(l.P[i].dtype)
@@ -77,7 +77,7 @@ if __name__ == '__main__':
     q = np.random.default_rng(0); worst = top = 0
     for N in (two_layers(q, 3, 4, 3), Net([Walk(1, 4, 5, q, 0), Rect(), Top(), Full(4, 10, q)])):
         for l in N.L: l.P = [p.astype(float) for p in l.P]
-        x, y = q.random((3, 1, 28, 28)), np.array([1, 5, 7]); L, dx = N.slopes(x, y); S = [(l.P[i], l.G[i].copy()) for l, i in N.knobs()] + [(x, dx.copy())]
+        x, y = q.random((3, 1, 28, 28)), np.array([1, 5, 7]); L, dx = N.slopes(x, y); S = [(l.P[i], l.G[i].copy()) for l, i in N.parameters()] + [(x, dx.copy())]
         for p, g in S:
             for _ in range(60): i = tuple(q.integers(0, n) for n in p.shape); o = p[i]; p[i] = o + 1e-6; a = N.slopes(x, y)[0]; p[i] = o - 1e-6; b = N.slopes(x, y)[0]; p[i] = o; worst = max(worst, abs((a - b) / 2e-6 - g[i])); top = max(top, abs(g[i]))
     print('largest difference', worst, 'of', top)

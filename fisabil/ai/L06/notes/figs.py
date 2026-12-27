@@ -11,9 +11,9 @@ PT = dict(mfc='white', mew=1.2, ms=5.5)
 def save(f, name): f.savefig(f'{OUT}/{name}.pdf'); f.savefig(f'{OUT}/{name}.png', dpi=300); plt.close(f)
 
 
-# ---- cost: the time of all derivatives against the number of knobs
+# ---- cost: the time of all derivatives against the number of parameters
 f, a = plt.subplots(figsize=(4.4, 3.4)); a.loglog(C[:, 0], C[:, 3], 's-', c=O, label=r'checker, $2P\,T_L$', **PT); a.loglog(C[:, 0], C[:, 2], 'o-', c=B, label='result and pass back', **PT); a.loglog(C[:, 0], C[:, 1], '^-', c=G, label=r'one run, $T_L$', **PT)
-a.set(xlabel='number of knobs $P$', ylabel='time (s)', xlim=(5, 2e5), ylim=(1e-6, 1e5)); a.legend(loc='upper left'); save(f, 'cost')
+a.set(xlabel='number of parameters $P$', ylabel='time (s)', xlim=(5, 2e5), ylim=(1e-6, 1e5)); a.legend(loc='upper left'); save(f, 'cost')
 # ---- round: predicted and true error of the last x, at five lengths of the run
 f, a = plt.subplots(figsize=(4.4, 3.4)); m, p, t = R[:, 1], abs(R[:, 2]), abs(R[:, 3]); a.semilogy(m, t, 's', c=O, label='true error of the answer', mfc='white', mew=1.4, ms=10); a.semilogy(m, p, 'x', c=B, label=r'$|\sum_i\bar v_i\,\varepsilon_i|$', mew=1.8, ms=7)
 a.set(xlabel='number of operations $m$', ylabel='error of the last $x$', xlim=(0, 45000), ylim=(1e-8, 1e-2)); a.legend(loc='upper left'); save(f, 'round')

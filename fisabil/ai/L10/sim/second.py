@@ -1,4 +1,4 @@
-"""second.py DATADIR OUT.json : 1000 pictures and N questions drawn by lot, q(x) = max(0, a . x). The knobs are found by least squares; when many choices fit, the shortest one.
+"""second.py DATADIR OUT.json : 1000 pictures and N questions drawn by lot, q(x) = max(0, a . x). The parameters are found by least squares; when many choices fit, the shortest one.
 Error on new pictures against N: down, up to a peak at N = 1000, down again (double descent). The same with a small spring."""
 import json, sys
 import numpy as np

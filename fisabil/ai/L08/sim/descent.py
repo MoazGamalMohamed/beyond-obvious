@@ -26,8 +26,8 @@ for a in (.05, .49, .50, .70): s, p, h = run(X, a, keep=60, steps=20000); R[f'et
 p = np.array(R['eta_0.7']['path']) - best; q = p @ np.linalg.eigh(H)[1]; R['measured_factor_0.70'] = dict(stiff=float(q[10, 1] / q[9, 1]), predicted=1 - .70 * R['Mpc']['lam'][1], soft=float(q[5, 0] / q[4, 0]), predicted_soft=1 - .70 * R['Mpc']['lam'][0])
 Xs, Hs, bs = setup(UN['standard']); s, p, h = run(Xs, .5, keep=2); R['one_step'] = dict(steps=s, after=p[1], best=bs.tolist())
 R['arrive'] = {str(a): run(X, a)[0] for a in (.05, .3, .49, .50)}                            # number of steps; negative = left the map
-# one valley, one knob: L = w^2 (curvature 2), start at 1
-R['one_knob'] = {str(e): [(1 - 2 * e) ** k for k in range(9)] for e in (.1, .5, .9, 1., 1.05)}
+# one valley, one parameter: L = w^2 (curvature 2), start at 1
+R['one_parameter'] = {str(e): [(1 - 2 * e) ** k for k in range(9)] for e in (.1, .5, .9, 1., 1.05)}
 # the ball against the plain step: steps grow as kappa and as its square root
 K = np.array([10, 30, 100, 300, 1000, 3000.]); G = []
 for k in K:

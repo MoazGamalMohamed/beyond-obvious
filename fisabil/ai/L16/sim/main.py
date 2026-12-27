@@ -24,5 +24,5 @@ if __name__ == '__main__':
         j = q.integers(0, len(yT), 64); x = XT[j]
         if which == 'moved': x = np.concatenate([move(x[k:k + 8], *q.integers(-4, 5, 2)) for k in range(0, 64, 8)])
         return x, yT[j]
-    T = train(N, batch, 3000); R = dict(loss=T[::10], time=time.time() - t0, knobs=int(sum(p.size for l in N.L for p in l.P)), val=N.error(XV, yV)); s = N.says(X); R['test'] = float((s != y).mean()); R['wrong'] = [[int(i), int(y[i]), int(s[i])] for i in np.where(s != y)[0]]
+    T = train(N, batch, 3000); R = dict(loss=T[::10], time=time.time() - t0, parameters=int(sum(p.size for l in N.L for p in l.P)), val=N.error(XV, yV)); s = N.says(X); R['test'] = float((s != y).mean()); R['wrong'] = [[int(i), int(y[i]), int(s[i])] for i in np.where(s != y)[0]]
     R['shift'] = [[d, N.error(move(X[:2000], 0, d), y[:2000])] for d in range(7)]; save(N, sys.argv[4]); np.save(sys.argv[4][:-4] + '_start.npy', start); print(which, R['time'], R['val'], R['test'], R['shift']); json.dump(R, open(sys.argv[3], 'w'))

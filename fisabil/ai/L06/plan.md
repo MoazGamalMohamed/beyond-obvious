@@ -16,7 +16,7 @@ Steps
 | 4 | 27 thousand operations | our own program of line 508, 27200; not his |
 | 7 | 63 years | 2e9 s / 3.156e7 |
 | 204, 306-309 | 6, 5, 4, 16 and 1, 8, 8, 8, 16, 24 | check.py; by hand |
-| 321, 506 | at most five; twice a run | proof in the notes; cost.py, ratio 1.9 at 100000 knobs |
+| 321, 506 | at most five; twice a run | proof in the notes; cost.py, ratio 1.9 at 100000 parameters |
 | 502 | 42 derivatives, below 1e-9 | check.py: 3.7e-10 |
 | 503 | 12000 pictures, same numbers | check.py: 1.1e-16 |
 | 505 | 35 minutes; 2 hundredths of a second | cost.py: 2 P T_L from the measured T_L; .0203 s |
@@ -26,4 +26,4 @@ Steps
 | 614-616 | page 27, steps 12 and 20 | the scan of the thesis; step 20 is on page 28 |
 | 617 | chemistry before, weather and networks after | Griewank 2012: Ostrovsky et al.; Werbos |
 
-Do not claim: that Linnainmaa was the only or surely the first one; that he did it for learning machines; that the checker was run for 35 minutes (it is two runs a knob times the measured time); that factor five holds for the clock in every program (it counts operations); that the adjoint's Arabic name «الأثر» is from a dictionary (they have القرين, المرافق); that no formula at all exists for drag (none ready for this path); that real basketball shots were measured.
+Do not claim: that Linnainmaa was the only or surely the first one; that he did it for learning machines; that the checker was run for 35 minutes (it is two runs a parameter times the measured time); that factor five holds for the clock in every program (it counts operations); that the adjoint's Arabic name «الأثر» is from a dictionary (they have القرين, المرافق); that no formula at all exists for drag (none ready for this path); that real basketball shots were measured.

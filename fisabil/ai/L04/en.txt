@@ -4,15 +4,15 @@
 4|In 1972 two scientists tricked them. They mixed the water in an instant, so that the food rose everywhere by the same amount.
 5|There was no longer a way to anything better. And yet the bacteria set off in straight lines, as if they had found the right direction!
 6|This is the photograph of their paths. At the top the tricked ones, in the middle those that nobody tricked. So what does this cell really feel?
-7|And we have a puzzle like it. A machine that makes many mistakes, with seven hundred and eighty-five knobs. Which knob do we turn? And which way?
-57|In science, such knobs are called parameters.
+7|And we have a puzzle like it. A machine that makes many mistakes, with seven hundred and eighty-five parameters. Which parameter do we change? And which way?
+57|A parameter is a number that we turn like a knob, and the answer of the machine changes.
 8|It is like standing on a mountain in fog. We look for the valley and see only the ground under our feet.
-9|We shall ask three questions. The first: if I turn one knob a little, how much does the output change?
-10|The second: with many knobs, where is the steepest direction? And the third: how does a cell know it, when it does not know where it is?
+9|We shall ask three questions. The first: if I change one parameter a little, how much does the output change?
+10|The second: with many parameters, where is the steepest direction? And the third: how does a cell know it, when it does not know where it is?
 11|And at the end we open a page from 1847. It holds a single line, by which machines learn to this day.
-101|What do we want now? A number that says: if I move the knob a little, how much does the output move?
+101|What do we want now? A number that says: if I move the parameter a little, how much does the output move?
 102|We have a machine: a number goes in, a number comes out, and every input has exactly one output. This is a function.
-103|Let our machine be the square: it multiplies the number by itself. The knob stands at three, so the output is nine. We turn it by a small step that we call h.
+103|Let our machine be the square: it multiplies the number by itself. The parameter stands at three, so the output is nine. We change it by a small step that we call h.
 104|How much did the output change? Subtract the old from the new, then divide by the step. This is a rate of change, like speed: distance over time.
 105|Open the square: nine, plus six steps, plus the square of the step. Nine cancels nine, we divide, and what remains is six plus the step.
 106|If the step is one, the rate is seven. If it is a tenth, six and a tenth. If it is a hundredth, six and a hundredth.
@@ -44,11 +44,11 @@
 211|Why? The computer keeps about sixteen digits. When we subtract two numbers that are almost equal, the correct digits go away, and the rounding error stays.
 212|The trick: one step forward and one step back, then divide the difference by twice the step. The best error becomes more than a thousand times smaller.
 213|Remember this checker. Every derivative that we work out by hand in this course, we shall show to it before we believe it.
-301|What do we want now? Two knobs instead of one. The output is now a height above a map. What does slope mean here?
-302|We hold the second knob fixed and move only the first. Now we are back to what we know. This is the partial derivative.
+301|What do we want now? Two parameters instead of one. The output is now a height above a map. What does slope mean here?
+302|We hold the second parameter fixed and move only the first. Now we are back to what we know. This is the partial derivative.
 303|An example: the first squared, plus twice the second squared. The first partial derivative is twice the first, the second is four times the second. At one and one: two and four.
 304|We put them in an arrow. This arrow is the gradient. Its symbol is a triangle turned upside down, called nabla.
-305|Now we move in both directions together. We walk first with the first knob, then with the second. Each time: the derivative times the step.
+305|Now we move in both directions together. We walk first with the first parameter, then with the second. Each time: the derivative times the step.
 306|So the whole change is two times the first step, plus four times the second. Do you see it? It is a dot product! The gradient with the arrow of the step.
 307|In other words: the gradient is a row of a table. A smooth machine is linear from close up, and the gradient is its table.
 308|So the slope in some direction is the gradient dotted with an arrow of length one. This is the directional derivative.
@@ -78,8 +78,8 @@
 411|With the sense: after a single minute, ninety-five of every hundred are on the side of the food. One derivative, and a little chance!
 412|And the tricked one? It tumbles once in five seconds instead of once a second. Straight paths that lead nowhere. Just as in the photograph.
 413|So shall we teach the machine this way? Try a direction by chance: if it is better we stay, if not we go back.
-414|With two knobs, no harm. But remember: in many dimensions random arrows are almost perpendicular. So most directions neither climb nor descend.
-415|With seven hundred and eighty-five knobs, the slope in a random direction is about thirty-five times weaker than the gradient. And the more knobs, the worse it gets.
+414|With two parameters, no harm. But remember: in many dimensions random arrows are almost perpendicular. So most directions neither climb nor descend.
+415|With seven hundred and eighty-five parameters, the slope in a random direction is about thirty-five times weaker than the gradient. And the more parameters, the worse it gets.
 501|What do we want now? We want a single neuron to go down in the fog. It sees the picture of a digit and says: two, or three?
 502|And we have a problem. The neuron of Lecture 1 says yes or no. So the number of its mistakes is a staircase: flat, then a jump. And the derivative on a stair is zero!
 503|Flat ground in fog says nothing. So we drop the threshold and take the weighted sum itself. We want it to be one for a three, and minus one for a two.

@@ -14,7 +14,7 @@ for k in range(4001):
     if k < 4000: W, B = T(float(W.v) - .3 * gw), T(float(B.v) - .3 * gb)
 OUT['line'] = dict(w=w, b=b, L=float((e ** 2).mean()), typical=float((e ** 2).mean() ** .5), forces=float(e.sum()), torques=float((e * r).sum()), sd=sd.tolist(), r_mean=r.mean(), v_mean=v.mean(), Lmean=float(v.var()), rolled=[float(W.v), float(B.v)], g=[gw, gb], corr2=float(np.corrcoef(r, v)[0, 1] ** 2))
 W, B = T(w), T(b); P = W * T(r) + B - T(v); L = (P * P).sum() * (1 / n); L.backward(); OUT['line']['g_at_formula'] = [float(np.sum(W.g)), float(np.sum(B.g))]
-# 3. Hubble's own solution: the Sun's motion as three more knobs
+# 3. Hubble's own solution: the Sun's motion as three more parameters
 def sky(a, d): return np.c_[r, np.cos(a) * np.cos(d), np.sin(a) * np.cos(d), np.sin(d)]
 def precess(a, d, years):                                              # rotate the axes back from J2000 (Lieske 1977, first order terms are enough for a century)
     t = years / 100; z0, z, th = [np.radians(c * t / 3600) for c in (2306.2181, 2306.2181, 2004.3109)]; p = np.c_[np.cos(d) * np.cos(a), np.cos(d) * np.sin(a), np.sin(d)]

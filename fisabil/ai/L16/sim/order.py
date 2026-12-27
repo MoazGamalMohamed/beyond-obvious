@@ -49,5 +49,5 @@ def measured(q):
 if __name__ == '__main__':
     q = np.random.default_rng(0); R = {}; t0 = time.time(); three = lambda: [Walk(1, 8, 5, q), Rect(), Block(), Walk(8, 12, 5, q), Rect(), Block(), Walk(12, 12, 5, q), Rect(), Top(), Full(12, 2, q)]; R['reach'] = [reach(three()), measured(q)]; print(R['reach'], flush=True)
     for name, L, steps in (('bag', [Walk(1, 16, 11, q, 0), Rect(), Top(), Full(16, 2, q)], 200), ('layers', three(), 400)):
-        N = Net(L); T = train(N, lambda t: batch(q, 25), steps); x, y = batch(np.random.default_rng(99), 500); s = N.ahead(x[:400]); R[name] = dict(loss=T[::10], error=N.error(x, y), knobs=int(sum(p.size for l in L for p in l.P)), twin=float(abs(s[0::2] - s[1::2]).max())); print(name, R[name]['error'], R[name]['knobs'], R[name]['twin'], T[-1], round(time.time() - t0), flush=True)
+        N = Net(L); T = train(N, lambda t: batch(q, 25), steps); x, y = batch(np.random.default_rng(99), 500); s = N.ahead(x[:400]); R[name] = dict(loss=T[::10], error=N.error(x, y), parameters=int(sum(p.size for l in L for p in l.P)), twin=float(abs(s[0::2] - s[1::2]).max())); print(name, R[name]['error'], R[name]['parameters'], R[name]['twin'], T[-1], round(time.time() - t0), flush=True)
     json.dump(R, open(sys.argv[1], 'w'))

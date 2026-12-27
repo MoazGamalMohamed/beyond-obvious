@@ -24,7 +24,7 @@ Needed: Python 3 with numpy, matplotlib, pyarrow, pillow. For the PDF also XeLaT
 | Check | Program | Expected |
 |---|---|---|
 | curve of the 23 flights, Fahrenheit | 15.0429 - .2322 T | the published fit of this table |
-| descent and Newton's method | the same knobs within 1e-5 | |
+| descent and Newton's method | the same parameters within 1e-5 | |
 | p at 31 F | .9996, range .80 to 1 | |
 | best p for "yes" seven times of ten | log .70, square .70, distance 1 | .7, .7, 1 (Theorem) |
 | steps from s = -8 to p > .9, eta = 1 | log 19, square 1542 | square about exp(8) / 2 = 1490 |

@@ -1,5 +1,5 @@
-1|At the end of the last lecture we ran into a wall. A small network with twenty-five thousand knobs, and we do not know how to teach it at a price we can pay.
-51|In science, such knobs are called parameters.
+1|At the end of the last lecture we ran into a wall. A small network with twenty-five thousand parameters, and we do not know how to teach it at a price we can pay.
+51|A parameter is a number that we turn like a knob.
 2|Imagine it as a machine of levers and wires. The knobs are on one side. On the other side there is a single needle that points to the loss.
 3|We want to know how much each knob moves this needle. So we push the first a little, and look. Then the second. Then the third. A thousand steps like this take two weeks!
 4|But what if we took hold of the needle itself, and pulled it once?
@@ -18,7 +18,7 @@
 107|We read each term. The first: how much the loss rises if the sum rises by one. The second: how much the sum rises if the weight rises by one. And that is the input itself!
 108|We try it. The input is three and the weight is one, so the sum is three. The loss is half the square of the sum. The first slope is three, the second is three. The answer is nine.
 109|And we test it with the definition. We raise the weight by one hundredth. The loss rises by about nine hundredths. Correct!
-110|And if the road splits? A knob moves two neurons, and both of them move the needle. Two effects arrive together, so we add them.
+110|And if the road splits? A parameter moves two neurons, and both of them move the needle. Two effects arrive together, so we add them.
 111|The whole rule is one sentence: multiply along the path, and add over all paths.
 112|But count the paths! Ten layers, a hundred neurons in each. From the first to the last: a hundred billion billion paths.
 113|No computer walks them all. We need a trick.
@@ -28,13 +28,13 @@
 204|We begin at the end, because delta is known there. Then we go back. Every neuron asks its neighbours that come after it: what is your delta, and with what weight did you hear me?
 205|It multiplies each delta by the weight of its wire, and adds. Then it multiplies by the slope of its own bend. It needs nobody beyond its neighbours.
 206|So we cross every wire once. About a hundred thousand wires, instead of a hundred billion billion paths!
-207|Why not start from the beginning? We can. We choose a knob and follow its effect to the end. Then we know its slope alone. And we repeat for the second.
-208|But at the end there is one number: the loss. One walk back from it, and every knob knows its share.
+207|Why not start from the beginning? We can. We choose a parameter and follow its effect to the end. Then we know its slope alone. And we repeat for the second.
+208|But at the end there is one number: the loss. One walk back from it, and every parameter knows its share.
 209|Matrices say the same thing. A row times a table, times a table, times a table. From whichever end we begin to multiply, the result is the same.
 210|But the price is not the same! A row times a table stays a row. A table times a table is a whole table.
 211|Ten tables with a million numbers in each. From the side of the loss: ten million multiplications. From the other side: nine billion!
 212|A question. If the machine were turned around, one knob and a thousand needles, from which end would we begin?
-213|From the side of the knob. We always begin at the narrower end. And learning is lucky: its knobs are many, and its loss is one number.
+213|From the side of the knob. We always begin at the narrower end. And learning is lucky: its parameters are many, and its loss is one number.
 301|What do we want now? To do it once by hand, with all its numbers.
 302|We return to the network of the stairs. But somebody made a mistake in one weight: minus one instead of minus two.
 303|Both switches are up. We walk forward. The first says two, the second says one. Two minus one: one. Light! And the right answer is dark.
@@ -56,10 +56,10 @@
 407|And now we understand the machine of levers. Walking forward is motion. Coming back is force. And the force returns through the same wires, with the same ratios.
 408|Why? Because work is not lost in a machine without friction. Force times motion here equals force times motion there. This is the principle of virtual work.
 409|So a knob that moves the needle three times as far as itself is pushed by the needle with three times its force. One pull measures all the slopes.
-410|Do we believe the four lines? We tested them with the definition, on sixty pictures, knob after knob. The largest difference: less than one part in a billion.
+410|Do we believe the four lines? We tested them with the definition, on sixty pictures, parameter after parameter. The largest difference: less than one part in a billion.
 501|What do we want now? To read the bill.
 502|Sixty thousand pictures. We measure the time of the loss alone, then the time of all the slopes. The ratio: about two and a half. Not fifty thousand!
-503|And this is not luck. There is a theorem: all the slopes together cost a few times the loss, however many knobs there are. A thousand, or a thousand billion.
+503|And this is not luck. There is a theorem: all the slopes together cost a few times the loss, however many parameters there are. A thousand, or a thousand billion.
 504|Now let the network descend. A thousand steps, which needed two weeks. Go!
 505|Finished. Forty-two seconds on our computer.
 506|And the error on digits it has not seen: three in a hundred! Thirty blind questions were wrong on twenty-six. These are thirty-two questions, but they learned what to ask.
@@ -71,14 +71,14 @@
 512|Others found it too, more than once. And in 1986 Rumelhart, Hinton and Williams showed what it does in networks: it lets them invent their own features.
 601|This is the whole board. And we return to our three questions.
 602|How does an effect travel? It is multiplied along the path, and added over all paths.
-603|Why do we come back from the end? Because it is the narrower end. One loss, and many knobs.
+603|Why do we come back from the end? Because it is the narrower end. One loss, and many parameters.
 604|And where is the price? The time of two or three passes, and a memory that keeps the way.
 605|And the thread that ties it together: do not push every knob to see the needle. Pull the needle once, and feel all the knobs.
 606|We open the ledger of debts. The price of the slope? Paid. The dead rectifier? We know why it does not wake up, but we have not woken it yet. And we write a new debt: the message that fades.
 607|Close your notebooks now. Three questions from memory.
 608|First: what does delta mean? Say it in one sentence.
 609|Second: zero came in through a weight. What is its share of the loss? And why?
-610|Third: why do we begin from the loss, and not from the knobs?
+610|Third: why do we begin from the loss, and not from the parameters?
 611|If you answered them in your own words, the lecture is yours. If you stumbled, you know which minute to go back to.
 612|The lecture file has all the proofs, problems with their solutions, and today's program. Its heart is ten lines!
 613|In the next lecture we write a complete network with our own hands, one that reads handwriting. And we look inside it: which questions did it learn?

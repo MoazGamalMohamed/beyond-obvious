@@ -29,7 +29,7 @@ Needed: Python 3 with numpy, matplotlib, pyarrow, pillow. For the PDF also XeLaT
 | slopes against the definition | largest difference 7e-10 of .93 | 0 |
 | bag network on the two letters | 50 %, outputs of the pair equal to the last digit | 50 %, 0 |
 | receptive field, measured | 5 6 14 16 32 | r + (F - 1) j |
-| knobs | 28938 | 16 (25 + 1) + 32 (400 + 1) + 10 (1568 + 1) |
+| parameters | 28938 | 16 (25 + 1) + 32 (400 + 1) + 10 (1568 + 1) |
 | test error, two starts | 1.0 % and 0.9 % | |
 | first layer from the lot, not trained | 1.0 % | |
 

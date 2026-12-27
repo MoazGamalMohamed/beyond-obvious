@@ -3,8 +3,8 @@
 3|So he asked a simple question: how much does each of these errors affect the final answer? Which is innocent? Which is responsible?
 4|The obvious way: move one operation and repeat the whole program. Then the next. Twenty-seven thousand operations? Twenty-seven thousand repeats!
 5|But in that park he saw another way. One pass, backward, is enough for all of them.
-6|Today we have the same problem under another name. A model with a billion knobs. How much does each knob affect the final error?
-56|In science, such knobs are called parameters.
+6|Today we have the same problem under another name. A model with a billion parameters. How much does each parameter affect the final error?
+56|A parameter is a number that we change to make the error smaller.
 7|With the checker of Lecture 4 we need two billion runs. If a run takes one second, a single learning step takes sixty-three years!
 8|Today we ask three questions. First: what is any calculation made of?
 9|Second: why is the way back so much cheaper?
@@ -29,8 +29,8 @@
 210|Squaring: twice the number. So we write a number on every arrow: how much of the motion it passes on.
 211|Like gears in a clock. Every gear knows only its neighbour, and still the whole clock moves.
 301|What do we want now? The effect of every circle on the final result. We have two ways.
-302|The first way goes forward. We move one knob and follow its motion from arrow to arrow until the end. It is called forward mode.
-303|Its answer is right, but it is the answer for one knob. For the second knob we start again.
+302|The first way goes forward. We move one parameter and follow its motion from arrow to arrow until the end. It is called forward mode.
+303|Its answer is right, but it is the answer for one parameter. For the second parameter we start again.
 304|The second way starts from the end. We ask every circle: if you move a little, how much does the final error move?
 305|The name of this number is the adjoint, and here we call it the impact. We write it as a bar over the name of the circle. It is the derivative of the error with respect to that circle.
 306|We start with the last one. How much does the error move when the error moves? By the same amount. So its impact is one.
@@ -48,8 +48,8 @@
 318|From the first arrow three, from the second three. We add: six. It is the derivative of the square! Whoever forgets the sum loses half of the answer.
 319|Now the second question. Why is it cheaper? We count the operations.
 320|Every addition or multiplication on the way forward is one operation. On the way back, each of the two inputs needs one multiplication and one addition. That is four.
-321|One and four: five. So all the derivatives, together with the result, cost at most five runs. Whatever the number of knobs! This is the cheap gradient principle.
-322|Why does backward win? Because the knobs are a billion and the error is one number. Whoever starts from the knobs starts a billion times. Whoever starts from the error starts once.
+321|One and four: five. So all the derivatives, together with the result, cost at most five runs. Whatever the number of parameters! This is the cheap gradient principle.
+322|Why does backward win? Because the parameters are a billion and the error is one number. Whoever starts from the parameters starts a billion times. Whoever starts from the error starts once.
 323|The price is paid elsewhere. On the way back, multiplication needs the numbers of the way forward, so we must keep them all. We gain time and pay with memory.
 401|What do we want now? A machine that draws the graph by itself, then goes back through it by itself.
 402|The trick is beautiful. We let every number remember three things: its value, its parents, and how it returns the impact to them.
@@ -68,8 +68,8 @@
 501|What do we want now? To trust. And trust has two names here: the checker, and the second calculation.
 502|We mix all the operations in one equation, ugly on purpose. Forty-two derivatives. The largest difference from the checker: less than one part in a billion.
 503|Then the neuron of Lecture 4 and twelve thousand pictures. There we took the derivative by hand. The machine never saw our paper, and it gave the same numbers, to the last digit a computer keeps.
-504|And the price? We take a neuron and raise its knobs from ten to a hundred thousand, and measure the time on a logarithmic scale.
-505|The checker climbs. At a hundred thousand knobs it needs thirty-five minutes. The way back finished the same work in two hundredths of a second!
+504|And the price? We take a neuron and raise its parameters from ten to a hundred thousand, and measure the time on a logarithmic scale.
+505|The checker climbs. At a hundred thousand parameters it needs thirty-five minutes. The way back finished the same work in two hundredths of a second!
 506|Together with the result, the price was twice a single run. And the proof promised us five at most.
 507|Now back to the park. We put Linnainmaa's question to the weather of Lorenz from Lecture 5.
 508|Eight hundred steps with short numbers. Twenty-seven thousand operations, and each one rounds. We write down the error of every one of them.
@@ -77,9 +77,9 @@
 510|Out comes nine and a third millionths. We repeat the calculation with long numbers to see the true error. The same number, to four digits!
 511|Twenty-seven thousand suspects and one trial. And each of them learned their share of the responsibility.
 601|What do we want now? Something that looks nothing like a neuron. Our machine does not know what a network is. It knows only addition and multiplication.
-602|A ball, and a basket six metres away. We have two knobs: the speed forward and the speed upward.
+602|A ball, and a basket six metres away. We have two parameters: the speed forward and the speed upward.
 603|On the way there is air that resists, by the square of the speed. So there is no ready formula for the answer. We compute the flight step by step, a hundred and twenty steps.
-604|The error is the squared distance from the basket after one and a fifth seconds. How much does each knob affect it?
+604|The error is the squared distance from the basket after one and a fifth seconds. How much does each parameter affect it?
 605|The whole flight is a graph with two thousand circles. We walk back through it: from the basket, through the air, to the hand!
 606|The first throw is by luck. It missed by three and a third metres. The gradient says: harder forward, and harder upward.
 607|The second: ninety-five centimetres. The third: thirty-two. The fourth: eleven.
@@ -95,13 +95,13 @@
 617|He was not alone. Others found it before him and after him, in chemistry, weather and networks. A good idea is born more than once.
 701|This is the whole board. We return to our three questions.
 702|What is any calculation made of? Small operations in a graph, and each operation knows its own derivative.
-703|Why backward? Because the error is one and the knobs are many. We start where there is one.
+703|Why backward? Because the error is one and the parameters are many. We start where there is one.
 704|How do we build it? Every number remembers its parents, then we walk from the end and add. And we check before we trust.
 705|One question ties them together: who is responsible? Nobody knows the whole answer. But each one knows its neighbour, and that is enough.
 706|The ledger of debts. Today we paid the debt of the derivatives that the computer finds by itself. The chain in a deep network remains, for Lecture 12.
 707|Answer from memory. A number enters three operations. How do we find its impact?
 708|We add three shares, one from each child.
-709|And a program with one knob and a thousand results. Which way is cheaper?
+709|And a program with one parameter and a thousand results. Which way is cheaper?
 710|Forward! We always start from the side with fewer.
 711|And why do we keep the numbers of the way forward?
 712|Because the derivative of a product is the other number, and we need it on the way back.

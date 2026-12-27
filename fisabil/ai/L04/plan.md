@@ -1,6 +1,6 @@
 # Lecture 4: «المشتقّة والتدرّج: أين الأسفل؟» (derivatives and gradients)
 
-Question: how does a cell without eyes find food, and a machine with 785 knobs find fewer mistakes? Both know only the slope where they stand. Three parts: how much does the output change, where is the steepest descent, how does the bacterium know it?
+Question: how does a cell without eyes find food, and a machine with 785 parameters find fewer mistakes? Both know only the slope where they stand. Three parts: how much does the output change, where is the steepest descent, how does the bacterium know it?
 
 Chain (head of every page): المشتقّة ← أين الأسفل؟ ← التدرّج ← حاسّة البكتيريا ← عَصَبون ينزل
 
@@ -8,7 +8,7 @@ Steps
 1. Derivative. Function, rate of change of the square at 3, limit in words, magnifier: a smooth curve is a line from close up; new = old + derivative times step + remainder; sum, product, chain rule = product of the tables of Lecture 3.
 2. Down. Against the slope; proof that a small step goes down; zero slope at the bottom (and on a hill); the computer's best step; two-sided checker.
 3. Gradient. Partial derivatives, change = gradient dot step, slope in a direction = |gradient| cos, three results, map with contour lines, the arrow does not point to the valley, Cauchy 1847.
-4. Bacterium. dc/dt = gradient dot velocity: time instead of space; run or tumble; the trick explained; 400 cells; why pure chance fails with many knobs.
+4. Bacterium. dc/dt = gradient dot velocity: time instead of space; run or tumble; the trick explained; 400 cells; why pure chance fails with many parameters.
 5. A neuron goes down. Mistakes are a staircase; squared error; gradient = twice the difference times the picture; one step by hand; 12000 pictures; the checker; 50 steps against chance; too large a step.
 
 | Line | Said | Source |

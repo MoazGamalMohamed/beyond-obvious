@@ -68,14 +68,14 @@
 511|Physicists love this: every symmetry forces an equation. Here it is useful too. We write division into the machine and add. If zero does not come out, the rule has a mistake.
 512|The lesson: if the problem has a symmetry, you have a free checker.
 601|The last problem, by computer. A pendulum swings and fades. Twenty-five measurements in six seconds, made by the computer, with noise added.
-602|The model: an exponential that fades, times a sine that swings. It has two knobs: the rate of fading c, and the rate of swinging omega.
-652|In science, such knobs are called parameters.
-603|Add two operations to our machine: the exponential and the sine. Check them. Then let the machine find the two knobs. Pause and try.
+602|The model: an exponential that fades, times a sine that swings. It has two parameters: the rate of fading c, and the rate of swinging omega.
+652|They are the two numbers that we are looking for.
+603|Add two operations to our machine: the exponential and the sine. Check them. Then let the machine find the two parameters. Pause and try.
 604|The solution. One line for each operation: its value, its parent and its rule. The exponential is its own derivative. The derivative of the sine is the cosine.
 605|Then we write the error as we write it on paper: the model minus the measurement, squared, averaged. And in the way back we did not change a letter.
 606|And the checker? The two numbers agree to the eighth decimal.
 607|Then we descend, from omega one and a half. The wave squeezes, settles, and passes through the points. Only sixteen steps!
-608|And the knobs: three tenths, and two. These are the numbers we made the measurements with. It heard the pendulum!
+608|And the parameters: three tenths, and two. These are the numbers we made the measurements with. It heard the pendulum!
 609|We get greedy and start from five. After two hundred steps the curve is asleep. The error hardly moves. Has the learning stopped?
 610|We ask the gradient. It is about a hundred times smaller, but it is not zero. So we are not at the bottom of the valley. We are on a plateau.
 611|How did we get there? The machine found a quick gain: to be silent. Whoever swings at the wrong time makes a larger error than one who keeps still.

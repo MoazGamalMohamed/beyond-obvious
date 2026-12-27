@@ -1,17 +1,17 @@
 title | فرط التخصيص والتعميم: هل تفهم الآلة أم تحفظ؟ | Overfitting and generalization: does the machine understand, or only remember?
-question | أعطينا الآلة 500 رقم وأجوبة بالقرعة فحفظتها كلّها. فإذا نجحت في ما رأته، فماذا نعرف؟ وكم يكلّف كلّ مقبض زائد؟ | We gave the machine 500 digits with answers drawn by lot, and it learned them all by heart. If it succeeds in what it has seen, what do we know? And what does every extra knob cost?
+question | أعطينا الآلة 500 رقم وأجوبة بالقرعة فحفظتها كلّها. فإذا نجحت في ما رأته، فماذا نعرف؟ وكم يكلّف كلّ بارامتر (parameter) زائد؟ | We gave the machine 500 digits with answers drawn by lot, and it learned them all by heart. If it succeeds in what it has seen, what do we know? And what does every extra parameter cost?
 needs | المربّعات الصغرى من المحاضرة السابعة، والانحناء من الثامنة، والأرجحيّة من التاسعة | Least squares from Lecture 7, curvature from Lecture 8, likelihood from Lecture 9
-result | الخسارة الصفريّة تقول إنّ المقابض كفت، ولا تقول شيئًا عن العالم (Lagrange polynomial) | A loss of zero says that the knobs were enough, and nothing about the world (Lagrange polynomial)
-result | كلّ مقبض يبتلع نصيبًا واحدًا من الضجيج، ويضربنا مرّتين (bias, variance) | Every knob swallows one share of the noise, and it hits us twice (bias, variance)
+result | الخسارة الصفريّة تقول إنّ البارامترات كفت، ولا تقول شيئًا عن العالم (Lagrange polynomial) | A loss of zero says that the parameters were enough, and nothing about the world (Lagrange polynomial)
+result | كلّ بارامتر يبتلع نصيبًا واحدًا من الضجيج، ويضربنا مرّتين (bias, variance) | Every parameter swallows one share of the noise, and it hits us twice (bias, variance)
 result | النابض يُبقي ما تقوله البيانات بوضوح ويُسكت الهمس (regularization, weight decay, early stopping) | The spring keeps what the data says clearly and silences the whisper (regularization, weight decay, early stopping)
 result | بعد الجدار ينزل الخطأ من جديد: من 85% إلى 4.9% على أرقام جديدة (double descent) | Beyond the wall the error falls again: from 85% to 4.9% on new digits (double descent)
 result | النزول من الصفر يختار أقصر الحلول كلّها (minimum norm solution) | Descent from zero chooses the shortest of all solutions (minimum norm solution)
 contents | النصّ الكامل مع ستّ مبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with six theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
 code | فيل فون نويمان، وكثيرات حدود على 20000 جدول، وألف طالب وقطعة نقد، وعشرة عصبونات تحفظ القرعة، والنزول المزدوج، ورسم كلّ الأشكال | Von Neumann's elephant, polynomials on 20000 tables, a thousand students and a coin, ten neurons that memorize a lottery, double descent, and all figures
 chapter | اللغز: فيل بأربعة أعداد | The puzzle: an elephant from four numbers
-chapter | مقابض تكفي لكلّ شيء | Knobs enough for anything
+chapter | بارامترات تكفي لكلّ شيء | Parameters enough for anything
 chapter | أسئلة لم ترها الآلة | Questions the machine has not seen
-chapter | نصيب كلّ مقبض | The share of every knob
+chapter | نصيب كلّ بارامتر | The share of every parameter
 chapter | النابض | The spring
 chapter | ما بعد الجدار | Beyond the wall
 chapter | السبّورة كلّها | The whole board

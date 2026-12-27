@@ -45,7 +45,7 @@ def square(x, m):
     for j in range(1, m + 1): z = tau(z); g = g - z / 4 ** j
     return g
 u = np.linspace(0, 1, 2 ** 14 + 1); R['square'] = [float(np.abs(square(u, m) - u * u).max() * 4 ** (m + 1)) for m in (1, 2, 3, 5)]; mul = lambda a, b, m: 2 * square((a + b) / 2, m) - square(a, m) / 2 - square(b, m) / 2; A, B = np.meshgrid(u[::64], u[::64]); R['product'] = {m: float(np.abs(mul(A, B, m) - A * B).max()) for m in (2, 3, 5, 9)}; R['.6 x .7'] = [float(mul(np.array([.6]), np.array([.7]), m)[0]) for m in (1, 2, 3, 5, 9)]
-# 6: a throw with the drag of the air. Two knobs (the first velocity), N steps, one walk back through the flight
+# 6: a throw with the drag of the air. Two parameters (the first velocity), N steps, one walk back through the flight
 N, T, k, G0 = 200, 2., .02, 9.8; dt = T / N; goal = np.array([24., 1.]); grav = np.array([0, -G0])
 def fly(v0, k=k, keep=False):
     p, v, H = np.array([0., 2.]), np.array(v0, float), []

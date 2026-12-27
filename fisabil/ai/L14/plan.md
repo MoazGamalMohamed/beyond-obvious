@@ -1,7 +1,7 @@
 # Lecture 14: making training work
 Message: what passes through many layers is multiplied many times, so keep every factor close to one.
 Order: puzzle (three networks, one number) - chain reaction, loudness, the two of 2/n, same factor backward, nine starts - levelling, scale drops out, both walls gone, price, honest "why" - sleepers: who, counting, small steps do not wake, levelling wakes, no guarantee - units, slope over its usual size, two memories, signal over noise, loss times 100, three walks - cooling, all tools, three checks - board.
-Debts paid: sleeping rectifier (L11), fading message (L12), a step for each knob (L8). Open: a neuron that does not care about the place (L15).
+Debts paid: sleeping rectifier (L11), fading message (L12), a step for each parameter (L8). Open: a neuron that does not care about the place (L15).
 
 ## Sources, with the exact part
 - He, Zhang, Ren, Sun, arXiv:1502.01852: the start for rectifiers.

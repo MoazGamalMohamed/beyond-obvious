@@ -17,7 +17,7 @@ def sharp(t, u, tol=2e-4, most=60, h=1e-4):                                   # 
         lam = new
     return new, u
 if __name__ == '__main__':
-    r = np.random.default_rng(1); t0 = np.concatenate([(r.standard_normal((784, M))).ravel(), np.zeros(M), (r.standard_normal((M, 10)) / M ** .5).ravel(), np.zeros(10)]); R = dict(N=N, knobs=len(t0), every=EVERY, runs={})
+    r = np.random.default_rng(1); t0 = np.concatenate([(r.standard_normal((784, M))).ravel(), np.zeros(M), (r.standard_normal((M, 10)) / M ** .5).ravel(), np.zeros(10)]); R = dict(N=N, parameters=len(t0), every=EVERY, runs={})
     for eta in ETA:
         t = t0.copy(); u = r.standard_normal(len(t)); u /= np.linalg.norm(u); L, S = [], []
         for k in range(STEPS + 1):

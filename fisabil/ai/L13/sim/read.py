@@ -25,7 +25,7 @@ def note(e, W, b):
 if __name__ == '__main__':
     R['widths'] = [[n, *[err(*train(n, 6, s), XV, yV) for s in range(3)]] for n in (8, 32, 128)]; print(R['widths'], flush=True)
     R['passes'] = []; best = (1, 0, None); T0 = time.time(); train(128, 20, each=note); R['seconds'] = time.time() - T0; v, e, P = best; W, b = P[:2], P[2:]
-    s = walk(W, b, Z)[1][-1]; C = np.zeros((10, 10), int); np.add.at(C, (t, s.argmax(0)), 1); R.update(chosen=e, validation=v, test=err(W, b, Z, t), table=C.tolist(), knobs=sum(w.size for w in P)); print({k: R[k] for k in ('seconds', 'chosen', 'validation', 'test', 'knobs')}, C[0], C[5])
+    s = walk(W, b, Z)[1][-1]; C = np.zeros((10, 10), int); np.add.at(C, (t, s.argmax(0)), 1); R.update(chosen=e, validation=v, test=err(W, b, Z, t), table=C.tolist(), parameters=sum(w.size for w in P)); print({k: R[k] for k in ('seconds', 'chosen', 'validation', 'test', 'parameters')}, C[0], C[5])
     np.savez(sys.argv[3], W0=W[0], W1=W[1], b0=b[0], b1=b[1], start=start([784, 128, 10], 0)[0][0])
     # the same network, every picture moved at random by up to 2 dots in each direction before every step
     def moved(X, q): I = X.reshape(28, 28, -1); d = q.integers(-2, 3, 2); return np.roll(I, d, (0, 1)).reshape(784, -1)
