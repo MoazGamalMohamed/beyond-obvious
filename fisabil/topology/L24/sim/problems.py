@@ -7,6 +7,7 @@ jump    an electron of the level -N is pushed through k_z = 0: Schroedinger's eq
 rest    the current of level zero of the crystal without a push, for many surfaces and temperatures. Formula: 0 (Bloch)
 angle   resistance and planar Hall effect: the tensor sigma_0 + sigma_chi b b (b = direction of B) is inverted. Formulas: rho_xx = rho_t - D cos^2(theta), rho_yx = - D sin(theta) cos(theta), D = rho_t - rho_l
 lanes   two one-way lanes with random changes of the lane: walkers drawn by lot. Formula for the share that arrives: 1 / (1 + L / l_b)
+heat    the same two lanes between a hot and a cold end, energy by energy: heat that arrives for every degree over T times the charge that arrives for every volt, in (k_B / e)^2. Formula of Wiedemann and Franz: pi^2 / 3
 moment  Boltzmann's equation of balance.py for weak fields: extra conductivity / Son-Spivak = 1 - c tau / tau_chi. Formula: c = 11/15 with the energy of the turning electron, 7/15 without it
 thin    a thin plate: no current through its thickness. Drude's tensor is inverted for one kind of carriers and for equal numbers of electrons and holes. Formulas: sigma_perp = sigma_0, and sigma_0 / (1 + (omega_c tau)^2)
 pion    width and life of the neutral pion from the coefficient of the anomaly
@@ -75,6 +76,18 @@ for ratio in (.5, 1., 2., 5.):
 R['lanes'] = rows
 
 
+# ---- heat in the same two lanes ----
+def heat(L, lb=1., n=2000, d=.02):
+    """one lane runs to the right, one to the left, and a walker changes the lane once in the length lb; occupations at every place from the equations of the two lanes, energy in units of k_B T"""
+    h = L / n; a = np.zeros(n + 1); b = np.zeros(n + 1); M = np.eye(2); S = np.linalg.inv(np.eye(2) + .5 * h / lb * np.array([[1, -1], [1, -1.]])) @ (np.eye(2) - .5 * h / lb * np.array([[1, -1], [1, -1.]]))
+    for _ in range(n): M = S @ M                                                                                                                              # (a, b) at the right end = M (a, b) at the left end
+    arrive = M[0, 0] - M[0, 1] * M[1, 0] / M[1, 1]                                                                                                            # left end feeds 1, right end feeds 0
+    E = np.linspace(-40, 40, 160001); f = lambda T, m: 1 / (np.exp((E - m) / T) + 1); I = np.trapezoid(arrive * (f(1, d) - f(1, -d)), E) / (2 * d); J = np.trapezoid(E * arrive * (f(1 + d, 0) - f(1 - d, 0)), E) / (2 * d); return float(arrive), float(J / I)
+
+
+R['heat'] = [dict(L=L, arrive=heat(L)[0], formula=1 / (1 + L), ratio=heat(L)[1]) for L in (.5, 2., 8.)] + [dict(wiedemann_franz=pi ** 2 / 3)]
+
+
 # ---- the energy of the turning electron ----
 def loss(moment):
     B, tau, out = 1e-3, 1., []
@@ -97,5 +110,5 @@ BQ = (2 ** .5 / 3) ** (2 / 3) * mu ** 2 / (hbar * e * v * v)
 R['sizes'] = dict(E1_meV_1T=float(E1 / e * 1e3), kelvin=float(E1 / 1.380649e-23), quantum_limit_T=float(BQ), electrons_per_cm3=float(n * 1e-6), rate_per_mm3_s_1V_m_1T=float(e * e / h / h * 1e-9), moved_share=float(e * e / h / h * tc / n), jump_field_V_m=float(v * B), sigma_ratio_1T=float(sX / sD), formula=float(3 / 16 * tc / tau * (E1 / mu) ** 4), sigma_D=float(sD), leak_way_um=float(v * tc * 1e6))
 if __name__ == '__main__':
     json.dump(R, open(sys.argv[1], 'w'), indent=1)
-    for key in ('matrix', 'double', 'count', 'jump', 'rest', 'lanes', 'moment', 'thin', 'pion', 'sizes'): print(key, {a: b for a, b in R[key].items() if a != 'rows'} if isinstance(R[key], dict) else R[key])
+    for key in ('matrix', 'double', 'count', 'jump', 'rest', 'lanes', 'heat', 'moment', 'thin', 'pion', 'sizes'): print(key, {a: b for a, b in R[key].items() if a != 'rows'} if isinstance(R[key], dict) else R[key])
     print('angle, largest error', max(max(abs(r[1] - r[2]), abs(r[3] - r[4])) for r in R['angle']))

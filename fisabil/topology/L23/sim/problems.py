@@ -7,6 +7,7 @@
  film     a film of N floors: its Chern number from the curvature against the number of energies of a bare chain that lie below J (problem 7)
  vector   magnets with a centre drawn by lot: the mean Chern number of the slices along x, y, z against the places of the points (theorem of the Hall vector)
  dirac    a tap on top of a drain on the axis of a fourfold rotation: perturbations drawn by lot with and without the rotation (problem 10)
+ angle    the building in a weak field: how many electrons does a flux quantum push out of a floor? Counted level by level, against the turn of the axion angle from floor to floor (theorem of the sloping angle)
  python3 problems.py OUT.json"""
 import json, sys, time
 import numpy as np
@@ -110,9 +111,27 @@ def dirac(rng, n=40):
     return out
 
 
+
+def in_field(h, q, kz):
+    """the crystal h with the flux 1/q (in units of h/e) in every cell, field along +z, charge -e, kx = ky = 0: a matrix of q cells along x for every k_z"""
+    m = len(next(iter(h.values()))); kz = np.asarray(kz, float); H = np.zeros((len(kz), q * m, q * m), complex)
+    for (dx, dy, dz), M in h.items():
+        for x in range(q): y = (x + dx) % q; H[:, y * m:(y + 1) * m, x * m:(x + 1) * m] += (np.exp(-1j * kz * dz) * np.exp(-2j * PI / q * (x + dx / 2) * dy))[:, None, None] * M
+    return H
+
+
+def angle(J=1., qs=(12, 24, 48), nz=720):
+    """electrons per cell of a floor below the points: two without a field; what a weak field adds, for every flux quantum"""
+    K = float(np.arccos((J * J - P['t1'] ** 2 - P['t2'] ** 2) / (2 * P['t1'] * P['t2']))); kz = 2 * PI * (np.arange(nz) + .5) / nz; rows = []
+    for q in qs:
+        n = np.concatenate([(np.linalg.eigvalsh(in_field(building(J), q, z)) < 0).sum(1) for z in np.array_split(kz, 24)]); painted = (kz > K) & (kz < 2 * PI - K)
+        rows.append(dict(q=q, added=float((n / q - 2).mean() * q), inside=int(np.median(n[painted] - 2 * q)), outside=int(np.median(n[~painted] - 2 * q))))
+    return dict(J=J, K=K, formula=-(1 - K / PI), turn=-2 * (PI - K), rows=rows)
+
 if __name__ == '__main__':
     rng = np.random.default_rng(23); res = {}
     res['hand'] = hand(rng, 200); say('hand', res['hand']); res['tilt'] = tilt(rng, 200); say('tilt', res['tilt']); res['double'] = double(); say('double', res['double']); res['eight'] = eight(); say('eight', res['eight'])
     res['dirac'] = dirac(rng); say('dirac', res['dirac']); res['states'] = states(); say('states', res['states'])
     res['film'] = [film(N, J) for J in (.8, 1.2) for N in range(1, 13)]; say('film', [(r['J'], r['N'], r['C'], r['formula'], round(r['gap'], 3)) for r in res['film']])
+    res['angle'] = angle(); say('angle', res['angle'])
     res['vector'] = vector(rng, 24); say('vector', res['vector']['rows'][:6], res['vector']['worst']); json.dump(res, open(sys.argv[1], 'w'))
