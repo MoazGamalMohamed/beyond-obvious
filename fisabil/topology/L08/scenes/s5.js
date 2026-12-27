@@ -37,7 +37,7 @@ const pend = () => {
 // ---- 507: the number of the house is hidden in the turning ----
 const where = () => {
   page(4, GQ); const t = B.T, u = linT(w('507', 8) - .1, w('507', 17) + .3), k = TAU * u, X1 = 400, X2 = 1050, Y = 560, a = fade('507', 'w4'); alpha(a, () => { ring(X1, Y, 180, { c: K.y, w: 8, a: .5 }); arc(X1, Y, 180, 0, k + .0001, { c: K.y, w: 12 }); dot(X1 + 180 * Math.cos(k), Y - 180 * Math.sin(k), 20, K.y, { glow: 1 }); put(M`k`, X1, Y + 34, 130, { al: 'c', c: K.y }); clock(X2, Y, 200, .84, PI / 2 - 5 * k, AA); });
-  const h = fade('507', 'w6'); alpha(h, () => { roof(X2 - 150, X2 + 150, 330, 110, { n: 5 }); }); num(String(Math.min(5, Math.floor(5 * u + 1e-6))), X2 + 300, Y + 60, 190, { al: 'c', c: NC, a: h }); wr(A`دورة واحدة للزخم`, X1, 850, 80, '507', 'w14', { al: 'c', c: K.y }); wr(A`خمس دورات للعقرب`, X2 + 60, 850, 80, '507', 'w10', { al: 'c' }); wr(A`رقم البيت: سرعة دوران العقرب مع {y|k}`, 960, 1010, 100, '507', 'w18', { al: 'c', c: K.y }); put(M`\ee^{-\ii\Y{5}k}`, 1840, 470, 120, { al: 'r', p: q('507', 'w10', .7) });
+  const h = fade('507', 'w6'); alpha(h, () => { roof(X2 - 150, X2 + 150, 330, 110, { n: 5 }); }); num(String(Math.min(5, Math.floor(5 * u + 1e-6))), X2 + 300, Y + 60, 190, { al: 'c', c: NC, a: h }); wr(A`دورة واحدة للزخم`, X1, 850, 80, '507', 'w14', { al: 'c', c: K.y }); wr(A`خمس دورات للسعة`, X2 + 60, 850, 80, '507', 'w10', { al: 'c' }); wr(A`رقم البيت: سرعة دوران السعة مع {y|k}`, 960, 1010, 100, '507', 'w18', { al: 'c', c: K.y }); put(M`\ee^{-\ii\Y{5}k}`, 1840, 470, 120, { al: 'r', p: q('507', 'w10', .7) });
 };
 // ---- 508: the sum round the ring ----
 const sumRing = () => {

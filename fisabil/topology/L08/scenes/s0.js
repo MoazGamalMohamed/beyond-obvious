@@ -29,7 +29,7 @@ const mistake = () => {
   const p = pop('002', 'w3', .4) * (1 - fade('002', 'w13', .5)); if (p > 0) group(X + 40, 300, p, () => { const g = B.g; g.save(); g.rotate(.22); rrect(-26, -190, 52, 210, 12, '#e4f3f7', { s: '#8fb0bb', w: 5 }); rrect(-20, -100 + 80 * linT(w('002', 7), w('002', 12)), 40, 112 - 80 * linT(w('002', 7), w('002', 12)), 8, '#c96a2a'); poly([[-10, 20], [10, 20], [3, 84], [-3, 84]], '#cfe3ea'); g.restore(); for (let i = 0; i < 5; i++) { const v = (t * 1.3 + i * .2) % 1; if (on('002', 'w5')) dot(-26, 90 + v * 220, 9, '#c96a2a', { a: 1 - v * .5 }); } });
   if (lift > 0) { const z = lift, sh = 26 * Math.sin(t * 1.6), P = Array.from({ length: 13 }, (_, i) => { const v = i / 12; return [lerp(X, 860 + sh * v, z) + 210 * z * 0 - 40, lerp(620, 560, z) + v * 330 * z - 110 * z]; }); const Q = [...P.map((p2, i) => [p2[0] - 130 * z + 12 * Math.sin(i * .8 + t * 2), p2[1]]), ...P.slice().reverse().map((p2, i) => [p2[0] + 170 * z + 12 * Math.sin((12 - i) * .8 + t * 2), p2[1] + 6])]; silver(Q, t * .5); line([[lerp(X, 880, z) + 8, lerp(610, 452, z)], [1080, 330]], { c: '#c9d6dc', w: 12 }); line([[lerp(X, 880, z) - 14, lerp(618, 460, z)], [1066, 306]], { c: '#9fb0b8', w: 12 }); }
   wr(A`خطأ في التركيز`, 1850, 190, 122, '002', 'w3', { c: K.r }); num('1000', 1850, 385, 190, { al: 'r', c: K.y, p: q('002', 'w11', .7) }); wr(A`مرّة`, 1370, 370, 100, '002', 'w12', {}); card('shira', 1295, 560, 1120, fade('002', 'w7', .4) * (1 - fade('002', 'w16', .3)), { rot: 0, sweep: q('002', 'w7', 3.4, x => x) }); if (B.T < w('002', 16) + .3) put(M`\mathrm{Shirakawa,\ Nobel\ lecture\ (2000)}`, 1295, 670, 44, { al: 'c', c: K.w, a: fade('002', 'w7', .4) * (1 - fade('002', 'w16', .3)) });
-  wr(A`غشاء يلمع كالفضّة`, 1850, 640, 124, '002', 'w17', { c: K.w });
+  wr(A`غشاء رقيق يلمع كالفضّة`, 1850, 640, 102, '002', 'w17', { c: K.w });
 };
 
 // ---------- the chain of carbon atoms ----------
@@ -45,7 +45,7 @@ const chainC = () => {
 export const bandSeats = (X, Y, W, H, n, taken, o = {}) => { const e = k => -Math.cos(k), P = Array.from({ length: 121 }, (_, i) => { const k = -PI + i / 120 * TAU; return [X + k / PI * W, Y - e(k) * H]; }); line(P, { c: '#7f97a3', w: 6, p: o.p }); for (let i = 0; i < n; i++) { const k = -PI + (i + .5) / n * TAU, p = [X + k / PI * W, Y - e(k) * H], f = taken(k), r = o.r ?? 19; if ((o.s ?? 1) <= 0) break; if (f > 0) { dot(p[0], p[1], r + 3, '#0e181e'); electron(p[0], p[1], r * cl(o.s ?? 1), { a: f }); } if (f < 1) ring(p[0], p[1], r * .8, { c: K.s, w: 4, a: 1 - f }); } };
 const half = () => {
   B.board(); const k = linT(w('004', 6), w('004', 9) + .4), s = back(linT(at('004') + .4, at('004') + 1.1)); wr(A`المحاضرة الخامسة`, 1850, 190, 104, '004', 'w4', { c: K.s }); bandSeats(620, 560, 520, 280, 20, kk => Math.abs(kk) < PI / 2 ? cl(k * 3 - Math.abs(kk) / (PI / 2) * 2) : 0, { p: q('004', .02, .9), s });
-  if (on('004', 'w10')) { line([[80, 560], [1160, 560]], { c: K.y, w: 5, dash: [22, 16], p: q('004', 'w10', .7) }); } wr(A`نصف المقاعد فارغ`, 1850, 480, 110, '004', 'w10', {}); wr(A`إذن هو معدن!`, 1850, 720, 150, '004', 'w13', { c: K.y });
+  if (on('004', 'w10')) { line([[80, 560], [1160, 560]], { c: K.y, w: 5, dash: [22, 16], p: q('004', 'w10', .7) }); } wr(A`نصف المقاعد فارغ`, 1850, 480, 110, '004', 'w10', {}); wr(A`إذن هو معدن!`, 1850, 720, 150, '004', 'w16', { c: K.y });
 };
 
 // ---------- the shine says yes, the measurement says no ----------

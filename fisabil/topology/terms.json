@@ -60,6 +60,10 @@
   "dstt_2": {
    "short": "العلم والتكنولوجيا، ج 2",
    "full": "معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني"
+  },
+  "siwar_sdaia": {
+   "short": "سدايا، ذكاء اصطناعيّ",
+   "full": "معجم البيانات والذكاء الاصطناعيّ، الهيئة السعوديّة للبيانات والذكاء الاصطناعيّ، الإصدار الثالث، 2026"
   }
  },
  "old": {
@@ -72,7 +76,8 @@
   "نظرية (?:بلوخ|ستوكس)": "مبرهنة",
   "وحدوي": "واحديّ",
   "العزم الزاوي": "الزخم الزاويّ",
-  "عدد الدوران\\b": "عدد اللفّات"
+  "عدد الدوران\\b": "عدد اللفّات",
+  "عقا?رب\\w*(?! الساعة)\\b": "السعة (أو الطور)"
  },
  "terms": [
   {"en": "winding number", "ar": "عدد اللفّات", "src": ["cairo_math", "damascus_maths"], "nick": "العدد الذي لا يخطئ"},
@@ -148,10 +153,10 @@
   {"en": "ferromagnet", "ar": "مغناطيس حديديّ", "keys": ["ferromagnetism", "ferromagnetic"], "src": [], "near": "مغنطيسيّة حديديّة (ألكسو، فيزياء)"},
   {"en": "polarization (spin)", "ar": "استقطاب", "keys": ["polarization"], "src": ["at_physics", "damascus_physics", "damascus_materials", "khatib_scientific_technical", "damascus_chemistry", "damascus_electrical"]},
   {"en": "two-level system", "ar": "منظومة ذات مستويين", "keys": ["system"], "src": [], "near": "منظومة (دمشق، فيزياء)"},
-  {"en": "quantum state", "ar": "حالة كمّيّة", "keys": ["quantum state", "state"], "src": [], "near": "حالة (ألكسو، فيزياء)"},
+  {"en": "quantum state", "ar": "حالة كمّيّة", "keys": ["quantum state", "state"], "src": [], "near": "حالة كموميّة (دمشق، فيزياء)"},
   {"en": "ket", "ar": "كِتْ", "src": ["damascus_physics"]},
   {"en": "superposition", "ar": "تراكب", "keys": ["superposition", "superposition principle", "principle of superposition"], "src": ["damascus_physics", "at_mathematics_astronomy", "khatib_scientific_technical", "iraq_math"]},
-  {"en": "probability amplitude", "ar": "سعة الاحتمال", "src": ["damascus_physics"], "nick": "العقرب"},
+  {"en": "probability amplitude", "ar": "سعة الاحتمال", "src": ["damascus_physics"]},
   {"en": "Born rule", "ar": "قاعدة بورن", "src": []},
   {"en": "Bloch sphere", "ar": "كرة بلوخ", "src": []},
   {"en": "matrix", "ar": "مصفوفة", "src": ["damascus_physics", "cairo_math", "at_mathematics_astronomy", "damascus_maths", "khatib_scientific_technical", "electropedia", "damascus_electrical", "iraq_math"], "nick": "الجدول"},
@@ -173,7 +178,7 @@
   {"en": "magnetic moment", "ar": "عزم مغناطيسيّ", "src": ["at_chemistry"]},
   {"en": "spinor", "ar": "المدوّم", "src": ["damascus_maths"]},
   {"en": "quaternion", "ar": "كواترنيون", "keys": ["quaternion", "quaternions"], "src": ["cairo_math"]},
-  {"en": "parameter", "ar": "وسيط", "src": ["damascus_physics", "at_mathematics_astronomy", "damascus_maths", "damascus_materials", "khatib_scientific_technical", "damascus_chemistry", "iraq_math"], "nick": "المقبض"},
+  {"en": "parameter", "ar": "مُعامِل", "src": ["electropedia", "siwar_sdaia"], "note": "وفي معاجم الفيزياء والرياضيّات: وسيط (دمشق، ألكسو)"},
   {"en": "degeneracy", "ar": "انحلال", "src": ["at_mathematics_astronomy", "khatib_scientific_technical", "iraq_math"], "nick": "التلامس"},
   {"en": "avoided crossing", "ar": "التقاطع المتجنَّب", "src": []},
   {"en": "level repulsion", "ar": "تنافر المستويات", "src": []},
@@ -413,7 +418,7 @@
   {"en": "quantum anomalous Hall effect", "ar": "تأثير هول الكمّيّ الشاذّ", "src": [], "near": "مفعول هول الشاذ (دمشق، مواد)"},
   {"en": "axion insulator", "ar": "عازل الأكسيون", "src": []},
   {"en": "spin–momentum locking", "ar": "ارتباط اللفّ المغزليّ بالزخم", "also": ["spin momentum locking"], "src": []},
-  {"en": "thin film", "ar": "طبقة رقيقة", "src": [], "near": "غشاء رقيق (دمشق، مواد)"},
+  {"en": "thin film", "ar": "غشاء رقيق", "src": ["damascus_physics", "damascus_materials", "khatib_scientific_technical"], "also": ["thin films"]},
   {"en": "activation energy", "ar": "طاقة التنشيط", "src": ["at_physics", "damascus_physics", "damascus_materials", "khatib_scientific_technical", "at_chemistry", "damascus_chemistry", "dstt_1"], "nick": "طاقة القفزة"},
   {"en": "coercive field", "ar": "المجال القهريّ", "src": [], "near": "قوّة قهريّة (ألكسو، فيزياء)"},
   {"en": "Curie temperature", "ar": "درجة حرارة كوري", "src": ["damascus_physics", "damascus_materials", "dstt_1"]},

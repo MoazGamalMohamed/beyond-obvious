@@ -20,7 +20,7 @@ const silent = () => {
   page(0, G1); const t = B.T, a = 330, x0 = 90, y = 820, n = 5, X = X5(x0, a); street(x0, a, n, y, { s1: .42, s2: 1, r: 40, w: 50, up: 92, dn: 98, roofs: 0 }); for (let j = 0; j < n; j++) { const s = pop('113', 'w7', .4 + j * .1); if (s > 0) mute(X(j)[1], y - 150, 1.15 * Math.min(1.06, s)); }
   const g = linT(w('113', 11), w('113', 21) + .3), h = Math.abs(Math.sin(t * 2.2)), u = g <= 0 ? 0 : g < 1 ? .62 * Math.abs(Math.sin(g * PI * 2.5)) : 0; const ex = lerp(X(0)[0], X(0)[1] - 90, u / .62 * .8); glow(X(0)[0], y, 120, 140, .7, '255,120,100'); electron(ex, y - 128 - 16 * h, 56, { look: [1, 0], scarf: -1 });
   const p = fade('113', 'w23', .5); if (p > 0) { const bx = 1090, by = 300, W = 620, H = 330; alpha(p, () => { rrect(bx, by, W, H, 10, '#18272f', { s: '#7d95a1', w: 12 }); for (let i = 1; i < 7; i++) { const x = bx + i * W / 7; line([[x, by + 8], [x, by + H - 8]], { c: '#7d95a1', w: 13, a: 1 - q('113', 'w25', .8, z => z) }); } }); electron(bx + W / 2, by + H - 96, 84, { look: [Math.sin(t * 1.2), 0], sad: 1, scarf: -1 }); for (const k of [-1, 1]) mute(bx + W / 2 + k * 215, by + H / 2, 1.5 * q('113', 'w28', .5)); }
-  wr(A`عقارب الثانية: صفر`, 620, 400, 100, '113', 'w9', { al: 'c', c: BB }); wr(A`سجن بلا قضبان`, 1400, 1035, 108, '113', 'w24', { al: 'c', c: K.y }); wr(A`كلّها صامتة`, 560, 1035, 100, '113', 'w7', { al: 'c', c: BB });
+  wr(A`سعات الثانية: صفر`, 620, 400, 100, '113', 'w9', { al: 'c', c: BB }); wr(A`سجن بلا قضبان`, 1400, 1035, 108, '113', 'w24', { al: 'c', c: K.y }); wr(A`كلّها صامتة`, 560, 1035, 100, '113', 'w7', { al: 'c', c: BB });
 };
 // ---- 114: how long is the tail? ----
 const Fx = M`\Rd{\xi}=\frac{1}{\ln(\Pu{t_2}/\Te{t_1})}`;
@@ -50,8 +50,8 @@ const meier = () => {
 };
 // ---- 120: how the minus sign was seen ----
 const sign = () => {
-  page(0, A`نريد: الإشارة السالبة في المختبر`); const t = B.T, a = fade('120', .02), sgn = on('120', 'w22') ? 1 : -1; card('sign', 1290, 610, 1050, fade('120', 'w15', .6), {}); src(M`\text{Meier, An, Gadway (2016)}`, 1290, 840, fade('120', 'w15', .6), 46); const x0 = 170, d = 330, y = 640; alpha(a, () => { bridge(x0, y, x0 + d, y, .5, K.s, { w: 40 }); for (const [i, x] of [[0, x0], [1, x0 + d]]) { atom(x, y, 48, 0); const f = q('120', i ? 'w10' : 'w9', .4); handOf(x, y - 170, 88 * f, i ? .8 * sgn : .8, K.w); } });
-  const s1 = q('120', 'w15', .8), s2 = q('120', 'w22', .8); wr(A`تعاكسا: يبقى`, 335, 830, 92, '120', 'w15', { al: 'c', c: K.g }); wr(A`اتفقا: يهرب!`, 335, 960, 92, '120', 'w22', { al: 'c', c: RS }); wr(A`البقعة الأولى والثانية`, 335, 370, 74, '120', 'w8', { al: 'c' });
+  page(0, A`نريد: الإشارة السالبة في المختبر`); const t = B.T, a = fade('120', .02), sgn = on('120', 'w22') ? 1 : -1; card('sign', 1290, 610, 1050, fade('120', 'w16', .6), {}); src(M`\text{Meier, An, Gadway (2016)}`, 1290, 840, fade('120', 'w16', .6), 46); const x0 = 170, d = 330, y = 640; alpha(a, () => { bridge(x0, y, x0 + d, y, .5, K.s, { w: 40 }); for (const [i, x] of [[0, x0], [1, x0 + d]]) { atom(x, y, 48, 0); const f = q('120', i ? 'w11' : 'w10', .4); handOf(x, y - 170, 88 * f, i ? .8 * sgn : .8, K.w); } });
+  const s1 = q('120', 'w16', .8), s2 = q('120', 'w22', .8); wr(A`تعاكسا: يبقى`, 335, 830, 92, '120', 'w16', { al: 'c', c: K.g }); wr(A`اتفقا: يهرب!`, 335, 960, 92, '120', 'w22', { al: 'c', c: RS }); wr(A`البقعة الأولى والثانية`, 335, 370, 74, '120', 'w9', { al: 'c' });
 };
 // ---- 121-122: a question ----
 const quiz = () => {
