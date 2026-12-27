@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -468,7 +468,108 @@ def frontier(T_, clips, t, t0, t1):
     return im
 
 
-FLAT = dict(films=films, cases=cases, pair=pair, danger=danger, true=true, shorts=wall, lab=lab, riddle=riddle, build=build, frontier=frontier)
+# ---------- the courses, on the blackboard of the class ----------
+COURSES = [("atom", "ميكانيكا الكمّ", "37 درسًا", "متاح الآن", .5), ("cell", "الذكاء الاصطناعي", "28 محاضرة", "من يناير 2027", .5), ("ball", "المادة الطوبولوجية", "32 محاضرة", "من يناير 2027", .5),
+           ("qubit", "الحوسبة الكمّيّة", "", "قيد الإعداد", .5)]         # right to left; clip, title, two facts, where to cut the clip
+RUQ = os.path.join(HERE, "jobs", "INTRO", "ArefRuqaa-Bold.ttf")
+CW, CH, CP = 540, 800, 590                                  # a card: width, height, height of its picture
+SITE = "fisabilalilm.com"
+
+
+def latin(size):
+    return ImageFont.truetype("DejaVuSans-Bold.ttf", size)
+
+
+def course_face(i):
+    """the frame of card i with an empty window: brass edge, title in the hand of the lectures, two facts"""
+    _, title, a, b, _ = COURSES[i]
+    q = 2
+    im = Image.new("RGBA", (CW * q, CH * q), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, CW * q - 5, CH * q - 5), 34 * q, fill=(9, 26, 34, 255), outline=(236, 176, 72, 255), width=7 * q)
+    d.line([(20 * q, CP * q), ((CW - 20) * q, CP * q)], fill=(236, 176, 72, 255), width=4 * q)
+    size = 90
+    while ImageFont.truetype(RUQ, size * q).getlength(title, direction="rtl") > (CW - 56) * q:
+        size -= 2
+    y = CP + (CH - CP) * .35
+    d.text((CW * q / 2, y * q), title, font=ImageFont.truetype(RUQ, size * q), fill=(255, 208, 96, 255), anchor="mm", direction="rtl", language="ar")
+    if a:
+        F.text(im, (CW * q * .755, (CP + 156) * q), a, 45 * q, CREAM)
+        d.ellipse((CW * q * .545 - 5 * q, (CP + 159) * q, CW * q * .545 + 5 * q, (CP + 169) * q), fill=(236, 176, 72, 255))
+    F.text(im, (CW * q * (.29 if a else .5), (CP + 156) * q), b, 45 * q, (132, 226, 214))
+    return im.resize((CW, CH), Image.LANCZOS)
+
+
+def course_card(clips, i, lt, k=1.):
+    """card i at time lt, k = scale"""
+    w, h = int(CW * k), int(CH * k)
+    im = memo(("cface", i, w), lambda: course_face(i).resize((w, h), Image.LANCZOS)).copy()
+    m = memo(("cwin", w), lambda: window(w, h, k))
+    c = cover(pic(clips, COURSES[i][0], max(0, lt)), w, int(CP * k), 1.0 + .008 * max(0, lt), COURSES[i][4], .5)
+    im.paste(c, (0, 0), m)
+    return im
+
+
+def window(w, h, k):
+    m = Image.new("L", (w * 2, int(CP * k) * 2), 0)
+    e = int(9 * k * 2)
+    ImageDraw.Draw(m).rounded_rectangle((e, e, w * 2 - e, int(CP * k) * 2 + 80), int(28 * k * 2), fill=255)
+    ImageDraw.Draw(m).rectangle((0, int((CP - 3) * k * 2), w * 2, h * 2), fill=0)
+    return m.resize((w, int(CP * k)), Image.LANCZOS)
+
+
+def card_shadow(k):
+    w, h = int(CW * k), int(CH * k)
+    im = Image.new("RGBA", (w + 120, h + 120), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rounded_rectangle((60, 74, 60 + w, 74 + h), int(34 * k), fill=(0, 0, 0, 170))
+    return im.filter(ImageFilter.GaussianBlur(18))
+
+
+def site_chip():
+    f = latin(46)
+    w = int(f.getlength(SITE)) + 90
+    im = Image.new("RGBA", (w + 20, 110), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((8, 8, w + 11, 101), 46, fill=(9, 26, 34, 240), outline=(236, 176, 72, 255), width=5)
+    d.text((w / 2 + 10, 55), SITE, font=f, fill=CREAM, anchor="mm")
+    return im
+
+
+def courses(T_, clips, t, t0, t1):
+    """Behind the door: the blackboard comes near, three courses land on it on their names; on "and more to come" they make room for the next one."""
+    lt = t - t0
+    z = memo("cboard", lambda: Image.open(os.path.join(HERE, "img", "intro_board.png")).convert("RGB"))
+    n = seg(lt, 0, .45)
+    im = cover(z, W, H, 1.06 + .10 * ease(n) + .012 * lt)
+    if n >= 1:                                            # the cards are sharp, the board behind them is not
+        im = im.resize((W // 4, H // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(1.6)).resize((W, H), Image.BICUBIC)
+    elif n > 0:
+        im = Image.blend(im, im.resize((W // 4, H // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(1.6)).resize((W, H), Image.BICUBIC), ease(n))
+    im = Image.blend(im, memo("cdark", lambda: Image.new("RGB", (W, H), (8, 24, 30))), .66 * ease(n)).convert("RGBA")
+    im.alpha_composite(memo("low", low))
+    more = T_.w(26) - .12 - t0
+    g = ease(seg(lt, more, more + .38))
+    k = 1 - .25 * g
+    on = [T_.w(25) - .08 - t0, T_.w(25, 2) - .08 - t0, T_.w(25, 4) - .08 - t0, more + .16]
+    for i in range(4):
+        q = seg(lt, on[i], on[i] + .34)
+        if q <= 0:
+            continue
+        q = 1 + 1.9 * (q - 1) ** 3 + .9 * (q - 1) ** 2 if q < 1 else 1.
+        a, b = 1560 - 600 * i, 1636 - 450.7 * i
+        x = a + (b - a) * g if i < 3 else b
+        x = -CW * .7 + (x + CW * .7) * q
+        y = (446 if i < 3 else 480) + (34 * g if i < 3 else 0) + 5 * math.sin(1.7 * lt + 1.3 * i)
+        kk = round(k if i < 3 else .75, 3)
+        put(im, memo(("csh", kk), lambda: card_shadow(kk)), x, y)
+        put(im, course_card(clips, i, lt - on[i], kk), x, y)
+    p = pop(seg(lt, more + .40, more + .66))
+    if p > 0:
+        put(im, memo("site", site_chip), W / 2, 96, p)
+    return im
+
+
+FLAT = dict(films=films, cases=cases, pair=pair, danger=danger, true=true, shorts=wall, lab=lab, riddle=riddle, build=build, frontier=frontier, courses=courses)
 
 
 # ---------- the name, the button, the end card ----------
@@ -589,7 +690,7 @@ def main():
     fr, clips, snd, out = a[1:5]
     opt = {a[i]: a[i + 1] for i in range(5, len(a) - 1, 2)}
     sh = S.shots(T_)
-    name = ["front", "ask", "hello", "through", "snap", *FLAT, "doors", "slam", "seat", "who", "end"]
+    name = ["front", "ask", "hello", "through", "snap", *[q for q in FLAT if q != "courses"], "doors", "slam", "except", "courses", "class", "seat", "who", "end"]
     st = {n: s["t0"] for n, s in zip(name, sh)}
     st["fin"] = T_.dur
     n = int(math.ceil(T_.dur * FPS))

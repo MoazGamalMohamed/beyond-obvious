@@ -3,10 +3,11 @@
 Lines: 0 B who is at the door, 1 Z our guest, 2 B does he bite, 3 Z he loves asking, like us, 4 Z welcome, 5 B I am Burghi, the prettiest, 6 Z you are now on the path of knowledge,
 7 Z down to the bottom of the sea, 8 B there, dinner is you, [glimpses of the films], 9 Z riddles of the scientists, 15 Z with Proton and Electron we laugh and understand,
 16 B and we escape from danger, 17 Z and we tell what really happened, 10 B what if, 18 Z from the lab, the newest research, 19 B I challenge you, who is the liar,
-20 Z we build the highest towers, 21 Z and at the frontier of science, 22 B we smash the impossible, 11 Z every day we open the doors, 12 B and I close them, fast, 13 Z your place is here, come on, subscribe,
+20 Z we build the highest towers, 21 Z and at the frontier of science, 22 B we smash the impossible, 11 Z every day we open the doors, 12 B and I close them, fast,
+23 Z except this door, 24 Z behind it are our courses, from zero, 25 Z [the names of the courses], 26 Z and more to come, 27 B and I am the first of the class, 28 Z because you are alone in the class, 13 Z your place is here, come on, subscribe,
 14 B the guest is here, so who is at the door?
 Knocks: k[0] the guest, k[1] somebody else, k[2] the last one (cut to the end card: it was Proton and Electron).
-The survey of the shows (s_films .. s_frontier) is cut from finished films and shorts (intro_cut.py); everything else is drawn here.
+The survey of the shows (s_films .. s_frontier) and of the courses (s_courses) is cut from finished films, shorts and lectures (intro_cut.py); everything else is drawn here.
 """
 import math
 import os
@@ -40,7 +41,8 @@ def shots(T):
             dict(t0=w(16) - .16, f=live(s_danger)), dict(t0=w(17) - .16, f=live(s_true)), dict(t0=w(10) - .16, f=live(s_shorts)),
             dict(t0=w(18) - .16, f=live(s_lab)), dict(t0=w(19) - .16, f=live(s_riddle)), dict(t0=w(20) - .16, f=live(s_build)),
             dict(t0=w(21) - .16, f=live(s_frontier)),
-            dict(t0=w(11) - .18, f=live(s_doors)), dict(t0=w(12) - .30, f=live(s_slam)), dict(t0=w(13) - .25, f=live(s_seat)),
+            dict(t0=w(11) - .18, f=live(s_doors)), dict(t0=w(12) - .30, f=live(s_slam)),
+            dict(t0=w(23) - .25, f=live(s_except)), dict(t0=w(25) - .16, f=live(s_courses)), dict(t0=w(27) - .22, f=live(s_class)), dict(t0=w(13) - .25, f=live(s_seat)),
             dict(t0=k[1][0] - .30, f=live(s_who)), dict(t0=k[2][0], f=live(s_end))]
 
 
@@ -452,7 +454,7 @@ def s_cases(S, T):
     return lambda t, lt, u: cam((0, 9, 1), (0, 0, 1))
 
 
-s_films = s_pair = s_danger = s_true = s_shorts = s_lab = s_riddle = s_build = s_frontier = s_cases
+s_courses = s_films = s_pair = s_danger = s_true = s_shorts = s_lab = s_riddle = s_build = s_frontier = s_cases
 
 ROW = [(-4.6, "red", "d1"), (-2.3, "yellow", "d6"), (0., "teal", "d3"), (2.3, "blue", "d4"), (4.6, "orange", "d5")]
 
@@ -529,6 +531,161 @@ def s_slam(S, T):
         b.rotation_euler = (0, 0, PI + lerp(lerp(.9, 1.35, k), 0, q))
         C.act(t, T.amp(t, "B"), look=(.55 * math.sin(lt * 7) * q, .05), wide=lerp(.6, 1, q), brow=-1, yaw=.12 * math.sin(lt * 6) * q, nod=-.04 * q, arms=(lerp(1.5 * k, 1.05, q), lerp(1.5 * k, 1.05, q)), shake=.4 + 1.4 * q, blink=lt - hit - .05)
         cam((-.55 + .45 * ease(u), 3.05 - .55 * ease(u), 1.18 + .10 * u), (lerp(.18, .02, q), 0, 1.20), 27)
+    return anim
+
+
+def plaque(name, w, h, loc):
+    """A brass-framed sign with the picture IMG/name."""
+    q, im = frame_pic(os.path.join(IMG, name), w, h, loc)
+    m = q.data.materials[0]
+    N, L = m.node_tree.nodes, m.node_tree.links.new
+    p = N.new("ShaderNodeBsdfPrincipled")
+    tx = next(n for n in N if n.type == "TEX_IMAGE")
+    L(tx.outputs[0], p.inputs["Base Color"])
+    L(tx.outputs[0], p.inputs["Emission Color"])
+    p.inputs["Emission Strength"].default_value = .32
+    p.inputs["Roughness"].default_value = .62
+    p.inputs["Specular IOR Level"].default_value = .25
+    L(p.outputs[0], next(n for n in N if n.type == "OUTPUT_MATERIAL").inputs[0])
+    K.prim("cube", "pl_b", K.pbr("s_br", (.95, .60, .18), .25, 1.), None, loc=(loc[0], loc[1] - .055, loc[2]), scale=(w / 2 + .05, .04, h / 2 + .05), bevel=.03, size=2)
+    return q
+
+
+def s_except(S, T):
+    """Burghi, drunk with closing doors, storms at one more; Ziad's open hand stops him: except this one! Then the hand turns to the door and we go in."""
+    row = corridor([(-2.3, "yellow", "d6"), (0., "orange", "d7"), (2.3, "red", "d1")])
+    for o in list(bpy.data.objects):                      # nothing hangs before the sign
+        if o.name.startswith("o_pipe"):
+            o.location.z += .42
+    plaque("intro_courses.png", 1.90, .475, (0, .13, 2.68))
+    z = C.ziad((1.04, .62, 0), PI + .30)
+    b = C.robot()
+    b.scale = (.88,) * 3
+    K.light("AREA", (.9, 3.4, 2.5), 64, (1, .9, .8), 1.1, (.3, .5, 1.2))
+    t0 = T.w(23) - .25
+    stop = .30
+    turn = T.w(24) - t0 - .22
+    into = T.w(25) - .16 - t0 - .62
+
+    def anim(t, lt, u):
+        for i, (D, im, name, g) in enumerate(row):
+            o = 1. if i == 1 else .0
+            swing(D, 1. if i == 1 else 0.)
+            clip(im, name, 0)
+            g.data.energy = 26 * o
+        r = ease(seg(lt, -.35, stop))                     # he brakes so hard that he tips forward
+        tip = math.exp(-7 * max(0, lt - stop)) * math.sin(max(0, lt - stop) * 13) * (lt > stop)
+        b.location = (lerp(-2.05, -.90, r) - .08 * ease(seg(lt, stop + .1, stop + .7)), .72, .02)
+        b.rotation_euler = (.10 * tip, .16 * (1 - r) + .22 * tip, PI - lerp(1.25, .62, ease(seg(lt, stop, stop + .5))))
+        k = ease(seg(lt, turn, turn + .35))
+        C.act(t, 0, look=(lerp(.75, .55, k), lerp(.25, .30, k)), wide=lerp(.55, 1, ease(seg(lt, stop - .05, stop + .1))) - .35 * k, brow=lerp(.6, -.7, r) + .45 * k, yaw=lerp(.0, .22, k), arms=(lerp(1.5, .35, ease(seg(lt, stop + .1, stop + .55))),) * 2, shake=.5 * (1 - k) * (lt > stop), blink=lt - stop - .55)
+        a = ease(seg(lt, -.10, .20))                      # the palm that says stop
+        L = tuple(K.mixp(REST[0], (.50, -.40, 1.32, -1.35, .40), a))
+        L = tuple(K.mixp(L, (.60, -.16, 1.17, .05, .30), k))
+        hands(z, REST, (L, REST[1]), 1.)
+        palm(z, (k, -1.25))
+        K.face(z, brows=lerp(.25, .8, k), lids=lerp(-.05, .06, k), jaw=T.amp(t, "Z"), yaw=lerp(.34, -.20, k), pitch=.02, tilt=.05 * k, blink=lt - turn - .1)
+        smile(z, lerp(.35, 1, k), .6)
+        q = seg(lt, into, into + .62)
+        q = q * q
+        e = ease(seg(lt, turn - .2, into + .3))
+        cam((lerp(lerp(.10, .16, e), 0, q), lerp(lerp(4.05, 3.75, e), .55, q), lerp(1.58, ZC, q)), (lerp(lerp(.02, .10, e), 0, q), 0, lerp(1.50, ZC, q)), 27)
+        gaze(z, (lerp(b.location.x, lens().x, k), lerp(b.location.y, lens().y, k), lerp(1.2, lens().z, k)), lerp(.34, -.20, k))
+    return anim
+
+
+def cap():
+    """A graduation cap on Burghi's screw; returns the tassel."""
+    H = bpy.data.objects["b_head"]
+    navy, gold = K.pbr("cp_n", (.008, .02, .07), .55, bump=.05, bscale=30), K.pbr("cp_g", (.95, .52, .03), .45)
+    R = K.empty("cap", (0, .02, .475), H)
+    R.rotation_euler = (-.10, .10, .0)
+    K.prim("cylinder", "cp_s", navy, R, loc=(0, 0, .0), radius=.205, depth=.12, vertices=64, bevel=.02)
+    K.prim("cube", "cp_b", navy, R, loc=(0, 0, .072), rot=(0, 0, PI / 4), scale=(.27, .27, .011), bevel=.008, size=2)
+    K.prim("uv_sphere", "cp_k", gold, R, loc=(0, 0, .09), scale=(.022, .022, .014), segments=20, ring_count=12)
+    P = K.empty("cp_t", (.285, -.10, .088), R)
+    K.tube("cp_c", [(0, 0, .092), (.15, -.05, .092), (.285, -.10, .088)], .0065, gold, R)
+    K.tube("cp_h", [(0, 0, 0), (.004, 0, -.10)], .0065, gold, P)
+    K.prim("cone", "cp_q", gold, P, loc=(.004, 0, -.155), radius1=.026, radius2=.010, depth=.11, vertices=24)
+    return P
+
+
+def classroom():
+    """The class behind the door: a big blackboard with the lectures' own formulas, brass lamps, two round windows, yellow seats in rows."""
+    K.world((.035, .045, .055), 1)
+    wall = K.pbr("k_w", (.62, .17, .035), .45, bump=.10, bscale=3, coat=.3)
+    K.prim("cube", "k_wall", wall, None, loc=(0, -.12, 2.1), scale=(7, .1, 2.2), size=2)
+    K.prim("cube", "k_floor", K.pbr("k_f", (.05, .06, .075), .26, bump=.10, bscale=20, coat=.6), None, loc=(0, 5, -.05), scale=(8, 6, .05), size=2)
+    cream, brass = K.pbr("k_c", (.82, .66, .42), .45), K.pbr("k_b", (.95, .60, .18), .24, 1.)
+    K.prim("cube", "k_skirt", cream, None, loc=(0, .02, .10), scale=(7, .05, .10), bevel=.02, size=2)
+    for zz, c in ((3.22, "yellow"), (3.40, "teal")):
+        K.tube("k_pipe", [(-7, .12, zz), (7, .12, zz)], .06, K.pbr("k_p" + c, COLS[c], .3, coat=.5))
+    q = plaque("intro_board.png", 3.60, 1.80, (0, .06, 1.92))
+    q.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = .55
+    K.prim("cube", "k_tray", brass, None, loc=(0, .12, .985), scale=(1.84, .07, .018), bevel=.01, size=2)
+    for i, x in enumerate((-1.2, -1.05, 1.1)):
+        K.prim("cylinder", "k_ch", K.pbr("k_ch%d" % i, ((.95, .93, .86), (1, .78, .25), (.35, .85, .85))[i], .8), None, loc=(x, .13, 1.018), rot=(0, PI / 2, .2 * i), radius=.014, depth=.11, vertices=20)
+    bulb = K.pbr("k_bu", (1, .85, .6), .3, emit=(1, .74, .40), es=7)
+    for s in (-1, 1):
+        x = 2.62 * s                                      # a porthole with the sea behind it
+        K.prim("torus", "k_ring", K.pbr("k_st", (.42, .45, .48), .30, 1.), None, loc=(x, .0, 1.92), rot=(PI / 2, 0, 0), major_radius=.44, minor_radius=.075, major_segments=96, minor_segments=20)
+        K.prim("cylinder", "k_sea", K.pbr("k_sea", (.01, .10, .20), .2, emit=(.02, .30, .62), es=1.6, coat=1.), None, loc=(x, -.01, 1.92), rot=(PI / 2, 0, 0), radius=.43, depth=.03, vertices=96)
+        for k in range(10):
+            a = k * PI / 5
+            K.prim("uv_sphere", "k_rv", brass, None, loc=(x + .44 * math.cos(a), .075, 1.92 + .44 * math.sin(a)), scale=(.024, .016, .024), segments=14, ring_count=8)
+        K.prim("cylinder", "k_lb", cream, None, loc=(2.02 * s, .04, 2.62), rot=(PI / 2, 0, 0), radius=.09, depth=.10, vertices=40, bevel=.02)
+        K.prim("uv_sphere", "k_l", bulb, None, loc=(2.02 * s, .15, 2.62), scale=(.07,) * 3, segments=24, ring_count=16)
+        K.light("POINT", (2.02 * s, .40, 2.62), 14, (1, .74, .44), .08)
+        K.light("POINT", (x, .35, 1.92), 5, (.25, .72, 1), .2)
+    K.light("AREA", (1.6, 5.2, 3.9), 290, (1, .91, .80), 2.4, (0, .6, 1.3))
+    K.light("AREA", (-3.0, 3.6, 2.4), 46, (.60, .80, 1), 1.6, (0, .8, 1.1))
+
+
+def seat(x, y, turn=0.):
+    R = K.empty("seat", (x, y, 0))
+    br, ye = K.pbr("st_b", (.95, .60, .18), .25, 1.), K.pbr("st_y", (.78, .27, .008), .62, bump=.10, bscale=14)
+    K.prim("cylinder", "st_p", br, R, loc=(0, 0, .30), radius=.035, depth=.60, vertices=32)
+    K.prim("cylinder", "st_f", br, R, loc=(0, 0, .02), radius=.19, depth=.03, vertices=64, bevel=.01)
+    K.prim("cylinder", "st_s", ye, R, loc=(0, 0, .64), radius=.20, depth=.10, vertices=72, bevel=.045)
+    K.prim("torus", "st_r", br, R, loc=(0, 0, .605), major_radius=.195, minor_radius=.014, major_segments=72)
+    return R
+
+
+def s_class(S, T):
+    """The best of the class, says Burghi under his graduation cap. Because you are the only one: we draw back, and every other seat is empty."""
+    classroom()
+    z = C.ziad((.82, .62, 0), PI + .14)
+    b = C.robot()
+    b.scale = (.88,) * 3
+    P = cap()
+    seats = [seat(x + (.42 if j % 2 else 0), 2.15 + .92 * j) for j in range(3) for x in (-2.1, -1.26, -.42, .42, 1.26, 2.1) if not (j == 2 and abs(x) < .5)]
+    t0 = T.w(27) - .22
+    joy = T.w(27, 1) - t0
+    fall = T.w(28) - t0
+    alone = T.w(28, 1) - t0
+
+    def anim(t, lt, u):
+        h = seg(lt, joy - .10, joy + .34)
+        hop = .22 * 4 * h * (1 - h)
+        k = ease(seg(lt, joy - .16, joy + .04)) * (1 - ease(seg(lt, fall + .05, fall + .45)))     # both arms up
+        sad = ease(seg(lt, alone - .05, alone + .30))
+        dart = math.sin((lt - alone) * 8.5) * seg(lt, alone + .02, alone + .12) * (1 - ease(seg(lt, alone + .80, alone + .95)))
+        b.location = (-.42, .98, .02 + hop)
+        b.rotation_euler = (0, 0, PI - .06)
+        C.act(t, T.amp(t, "B"), look=(.95 * dart - .35 * (1 - ease(seg(lt, fall - .1, fall + .1))) * 0, .15 - .35 * ease(seg(lt, alone + .95, alone + 1.15))), wide=.45 + .55 * sad, brow=lerp(-.15, -1, sad), yaw=.30 * dart, nod=lerp(-.10 * k, .16, ease(seg(lt, alone + .95, alone + 1.25))), arms=(lerp(.15, 2.5, k) + .10 * math.sin(lt * 16) * k, lerp(.15, 2.5, k) - .10 * math.sin(lt * 16) * k), blink=lt - alone - .92)
+        P.rotation_euler = (0, .55 * math.sin(lt * 9) * math.exp(-1.6 * max(0, lt - joy - .3)) * (lt > joy - .1) - .5 * dart, 0)
+        n = ease(seg(lt, fall - .20, fall + .10))
+        w = ease(seg(lt, alone + .45, alone + .75))
+        o = ease(seg(lt, fall + .02, fall + .40))         # an open hand to the empty rows
+        hands(z, REST, (K.mixp(REST[0], (.50, -.36, 1.14, .05, .85), o), REST[1]), 1.)
+        palm(z, (o, -1.25))
+        K.face(z, brows=lerp(.55, .75, n), lids=lerp(.10, .22, n) * (1 - .6 * w), jaw=T.amp(t, "Z"), yaw=lerp(-.10, .34, n) - .42 * w * n, pitch=.03 * n, tilt=.07 * n, blink=lt - fall - .55)
+        smile(z, lerp(.8, 1, n), .7)
+        back = ease(seg(lt, fall - .05, alone + 1.0))
+        cam((lerp(.22 - .05 * u, .50, back), lerp(3.55, 6.55, back), lerp(1.46, 2.34, back)), (lerp(.14, .06, back), .2, lerp(1.30, 1.10, back)), 28)
+        L = lens()
+        y = lerp(-.10, .34, n) - .42 * w * n
+        gaze(z, tuple(lerp(p, q, w * 1. if n > .5 else 1.) for p, q in zip((-.42, .98, 1.25), L)) if n > .5 else L, y)
     return anim
 
 
@@ -652,7 +809,7 @@ def opens(T):
 def music_moves(T):
     """One track: heard through the door until it opens, holds its breath before the wall bursts, stops dead at the second knocks, comes back with the last one."""
     return [("cut", -.1, T.k[0][0] + .02), ("muffle", 0, opens(T) + .10), ("lift", T.w(6), T.we(6) + .8), ("cut", T.w(8) - .20, T.we(8) + .22), ("lift", T.we(8) + .22, T.w(9) - .1), ("cut", T.w(22) - .10, T.w(22, 1) + .44), ("lift", T.w(22, 1) + .44, T.w(11) - .2),
-            ("lift", T.we(11) - .3, T.we(11) + .2), ("cut", T.w(12, 1) - .05, T.w(12, 2)), ("cut", T.k[1][0] - .12, T.k[2][0] + .04),
+            ("lift", T.we(11) - .3, T.we(11) + .2), ("cut", T.w(12, 1) - .05, T.w(12, 2)), ("lift", T.w(25) - .7, T.w(27) - .2), ("cut", T.w(28, 1) - .02, T.w(13) - .25), ("cut", T.k[1][0] - .12, T.k[2][0] + .04),
             ("lift", T.k[2][0], T.dur)]
 
 
@@ -683,6 +840,12 @@ def sfx(T):
     out += [("clang", d + .04 + .34 * i, -9) for i in range(5)] + [("air", d + .10 + .34 * i, -11) for i in range(5)]
     hit, fear = w(12, 1) - .05, w(12, 2) - .30
     out += [("boom", hit + .30 - .30, 1), ("clang", hit, 1), ("thud", fear + .35, 3), ("thud", fear + .85, 3), ("groan", fear + .30, -10)]
+    d = w(23) - .25                                       # he brakes before the door; the door shines, we fly in
+    out += [("whoosh", d - .10, -3), ("boing", d + .36, -7), ("thud", d + .30, -6), ("ding", w(24) + .02, -7), ("whoosh", w(25) - .16 - .52, 0)]
+    out += [("whoosh", w(25, i) - .16, -8) for i in (0, 2, 4)] + [("pop", w(25, i) + .16, -2) for i in (0, 2, 4)]
+    d = w(26) - .12                                       # the three cards move over, the fourth one and the address arrive
+    out += [("whoosh", d - .02, -6), ("pop", d + .40, 0), ("ding", d + .50, -5)]
+    out += [("boing", w(27, 1) - .10, -6), ("pop", w(27, 1) - .06, -4), ("thud", w(27, 1) + .34, -4), ("boing", w(28, 1) + .98, -9)]
     out += [("dig", w(13) + .15, -9), ("dig", w(13) + .50, -9), ("pop", w(13, 2) - .02, -2), ("tick", w(13, 3) + .30, 5), ("ding", w(13, 3) + .32, -5)]
     e = T.k[2][0]
     out += [("boom", e, 3), ("pop", e + .25, -1), ("pop", e + .47, -1), ("pop", e + .60, -1), ("pop", e + .73, 0), ("whoosh", e + .38, -1), ("boing", e + .50, -6), ("boing", e + 1.06, -7), ("ding", e + 1.55, -6)]

@@ -17,3 +17,10 @@ J="crop=1466:825:227:190,scale=1920:1080:flags=lanczos"
 D=/mnt/project-files/samples/fs_frontier/runaway_electron_demo.mp4
 f(){ mkdir -p /tmp/cut/$1; ffmpeg -v error -y -ss $2 -t $3 -i $D -vf "$4" -fps_mode passthrough -q:v 2 -start_number 0 /tmp/cut/$1/%03d.jpg; }
 f f1 5.05 1.3 "crop=1600:900:90:0,scale=1920:1080:flags=lanczos"; f f2 66.75 1.5 "crop=1600:900:150:0,scale=1920:1080:flags=lanczos"; f f3 51.2 2.3 null
+
+# the courses: glimpses of the lectures themselves (AI lecture 1, topology lecture 3), and two computed pictures (course_art.py)
+AI=/mnt/project-files/studio/ai_course/L01/L01_video.mp4 TO=/mnt/project-files/studio/topology_course/L03/L03_video.mp4; HERE=/home/user/beyond-obvious/fisabil/film3d/jobs/INTRO
+mkdir -p /tmp/cut/cell /tmp/cut/ball
+ffmpeg -v error -y -ss 163.5 -t 6 -i $AI -vf "fps=24,crop=930:984:38:90" -q:v 2 -start_number 0 /tmp/cut/cell/%03d.jpg
+ffmpeg -v error -y -ss 270.6 -t 6 -i $TO -vf "fps=24,crop=916:1000:220:80" -q:v 2 -start_number 0 /tmp/cut/ball/%03d.jpg && python3 $HERE/recolor_ball.py /tmp/cut/ball
+/tmp/lab/v/bin/python $HERE/course_art.py atom /tmp/cut/atom; /tmp/lab/v/bin/python $HERE/course_art.py qubit /tmp/cut/qubit
