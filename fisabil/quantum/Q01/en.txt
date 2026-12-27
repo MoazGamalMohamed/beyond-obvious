@@ -1,0 +1,39 @@
+1|We begin with a real experiment. In 1986, researchers sent a single photon toward a mirror that splits the light.
+2|And the photon does not divide. At the first mirror it goes down one of the two paths, not both: half here, half there.
+3|Then they placed two splitting mirrors, one after the other. The single photon came out of one and the same port, every time.
+4|As if it had travelled both paths at once, and then met itself.
+5|And if we block one of the two paths, it returns to half and half.
+6|And this device is called the interferometer.
+7|So this is today's puzzle: how does one indivisible object take two paths at once, and then we find it whole in one place?
+101|One might say: the photon is on one path, and we simply do not know which. This is mere ignorance.
+102|But this guess collapses before the two mirrors. For if it were ignorance, the photon would come out half and half, not from a single port.
+103|The quantum law is different: we give each path a number we call the amplitude, and it is an arrow with a length and a direction.
+104|And as long as nothing records the path taken, we add the two arrows first, then square the length of the sum to get the probability.
+105|And two opposite arrows cancel. That is why one of the two ports goes dark. This power of the amplitudes to cancel is what separates the quantum from the classical.
+201|And now we write this in symbols. An object that has two answers we call the qubit.
+202|Its two answers are zero and one, which we write inside Dirac's brackets: ket zero, and ket one.
+203|And its state is a mixture of them: alpha in state zero, and beta in state one. Alpha and beta are complex numbers; they are the two probability amplitudes.
+204|And their being both nonzero is superposition.
+205|And because the photon is somewhere, the sum of the squares of the two lengths equals one. This means the state is a vector of length one.
+206|So the square of alpha's length is the probability of finding zero. And the square of beta's length is the probability of one.
+207|And this is the rule that ties the symbols to what the detector sees: the probability of each answer is the square of the length of its arrow.
+208|Consider what we have said: the amplitude is a complex number that may cancel another, whereas the probability exists only after squaring.
+301|And what does the splitting mirror do? We write it as a small matrix. It takes one path and makes of it a balanced superposition.
+302|And its name in quantum computing is the Hadamard gate.
+303|In it is a minus sign, which is the relative phase between the two paths. And if we apply it twice, we return to where we began.
+304|So let us follow the photon through the two mirrors, without recording its path.
+305|After the first it became a balanced superposition. And after the second, the amplitude of one vanished, and zero remained certain.
+306|This is the heart of the lesson: we add the amplitudes first, then square. So the arrows interfere, and one port lights while another darkens.
+307|And if we placed in one of the two arms a phase that we vary, the probability would sway up and down: these are the interference fringes.
+308|As for the classical mixture, half truly here and half truly there, it gives half and half whatever the phase. There are no fringes in it.
+309|So the difference between the two experiments is superposition alone. And so we say: superposition is not ignorance.
+401|And we do not settle for the proof, but test it photon by photon, with a simple open-source program.
+402|One mirror: half and half. Two linked mirrors: zero always. And with the path recorded: half and half again.
+403|Then we scan the whole phase, and the measured points fall exactly on the theory curve.
+404|So the independent computation confirms the board: the arrows interfere, and the recorded path erases the interference.
+501|We described the qubit with two complex numbers and one constraint. And we will see that the global phase changes no measurement.
+502|So how many real numbers truly describe the qubit? And can we draw it as a point on a sphere? That is our next meeting.
+503|And let us gather today into three.
+504|The qubit is a vector of length one, its two amplitudes complex numbers.
+505|And measurement gives one of two answers, its probability the square of the amplitude.
+506|And superposition is not ignorance, because the amplitudes are added before squaring, so they interfere and cancel. And on this we build all that follows.
