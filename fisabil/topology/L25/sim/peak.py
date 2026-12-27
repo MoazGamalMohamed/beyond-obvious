@@ -26,9 +26,9 @@ def warm(mu1, mu2, V, kT=KT, **k):
 
 if __name__ == '__main__':
     print('height at zero voltage, zero temperature, for contacts of width 10, 4, 1, .1:', [round(float(cold(0, 0, [0.], g=g)[0][0]), 5) for g in (10., 4., 1., .1)], ' -> 2')
-    V = np.linspace(-60, 60, 121); R['V'] = V.tolist(); R['lines'] = {}
-    for name, a, b in (('none', 0, 0), ('one', 0, 16.), ('both', 16., 16.)): L, Q = warm(a, b, V); R['lines'][name] = dict(mu=[a, b], left=L.round(4).tolist(), right=Q.round(4).tolist()); print('%-5s at zero voltage: left %.2f, right %.2f (2 e^2/h = 2)' % (name, L[60], Q[60]))
-    M = np.linspace(-40, 40, 81); R['mu'] = M.tolist(); R['maps'] = {}
+    V = np.linspace(-100, 100, 161); R['V'] = V.tolist(); R['lines'] = {}
+    for name, a, b in (('none', 0, 0), ('one', 0, 40.), ('both', 40., 40.)): L, Q = warm(a, b, V); R['lines'][name] = dict(mu=[a, b], left=L.round(4).tolist(), right=Q.round(4).tolist()); print('%-5s at zero voltage: left %.2f, right %.2f (2 e^2/h = 2)' % (name, L[80], Q[80]))
+    M = np.linspace(-60, 60, 81); R['mu'] = M.tolist(); R['maps'] = {}
     for name, f in (('one', lambda m: (0., m)), ('both', lambda m: (m, m))):
         z = [warm(*f(m), V) for m in M]; R['maps'][name] = dict(left=np.array([q[0] for q in z]).round(3).tolist(), right=np.array([q[1] for q in z]).round(3).tolist())
     fine = np.linspace(0, 40, 8001); rows = []
