@@ -172,28 +172,26 @@ def shots(T):
     L = []
     add = lambda t0, b, a, name, lk: L.append(dict(t0=t0, build=b, anim=a, name=name, look=lk))
 
-    # 1 hook (remake): one camel stands alone on the red cut line, the herd split to both sides
+    # 1 hook (remake): one big camel from the side, a dashed red cut line runs through it, the herd behind
     def b(S):
         desert(S, palms=False)
         S.camels = []
         rnd = random.Random(11)
-        for i in range(17):
-            if i == 16:
-                p = (0, 0, 0)
-            else:
-                side = -1 if i < 8 else 1
-                j = i % 8
-                p = (side * (4.5 + 3.0 * (j % 2)), -6 + 3.6 * (j // 2), 0)
-            c = camel("hk%d" % i, p, rot=rnd.uniform(-0.2, 0.2))
-            c.ph = rnd.uniform(0, 3)
-            S.camels.append(c)
-        S.cut = K.box("hk_cut", (0, 0, 2.0), (0.18, 9, 0.05), "red")
+        main = camel("hk_main", (0, 0, 0), rot=math.pi / 2, s=1.0)
+        main.ph = 0.0
+        S.camels.append(main)
+        for i in range(16):
+            r, c = divmod(i, 8)
+            p = (-21 + 6.0 * c + 3.0 * r + rnd.uniform(-0.5, 0.5), 22 + 6.0 * r, 0)
+            cm = camel("hk%d" % i, p, rot=math.pi / 2 + rnd.uniform(-0.3, 0.3))
+            cm.ph = rnd.uniform(0, 3)
+            S.camels.append(cm)
+        S.dash = [K.box("hk_dash%d" % k, (0.45, -2.4, 0.2 + 0.6 * k), (0.15, 0.05, 0.36), "red") for k in range(9)]
     def a(S, u, lt, t):
-        K.cam_path(u, P((0, 0, 2.2), 9, 0, 6, 30), P((0, 0, 2.0), 15, 0, 18, 30))
+        K.cam_path(u, P((0.9, 0, 2.6), 9.8, 4, 8, 30), P((0.9, 0, 2.6), 9.0, -4, 8, 30))
         idle(S, t)
-        mid = S.camels[16]
-        mid.root.rotation_euler.z = 0.06 * math.sin(t * 20)
-        for p in mid.pupils:
+        main = S.camels[0]
+        for p in main.pupils:
             p.location.x = (0.23 if p.location.x > 0 else -0.23) + 0.07 * math.sin(t * 6)
     add(0.0, b, a, "hook", SUNSET)
 
@@ -601,7 +599,7 @@ def shots(T):
     def a(S, u, lt, t):
         K.cam_path(u, P((0, 1, 1), 30, 10, 34, 28), P((0, 1, 1), 26, -4, 30, 28))
         for i, c in enumerate(S.camels):
-            pop_in(c.root, t, T.w(14, 2) + 0.06 * i, s=0.85)
+            pop_in(c.root, t, T.w(14, 0) + 0.08 * i, s=0.85)
         idle(S, t)
     add(T.l0(14), b, a, "try11", DAY)
 
@@ -625,7 +623,9 @@ def overlays(T):
     def add(**k):
         O.append(k)
     Y, W_, G, R = (255, 221, 51), (255, 255, 255), (120, 230, 120), (255, 110, 90)
-    add(type="card", t0=0.0, t1=T.w(0, 4), text="وصية مستحيلة", x=0.5, y=0.14, size=120, bg=R, rot=-3)
+    add(type="card", t0=0.0, t1=T.w(0, 4), text="وصية مستحيلة", x=0.5, y=0.12, size=110, bg=R, rot=-3)
+    add(type="text", t0=0.0, t1=T.w(0, 4), text="17", x=0.62, y=0.25, size=230, fill=Y, rot=-4)
+    add(type="frac", t0=0.0, t1=T.w(0, 4), num=1, den=2, x=0.36, y=0.25, size=135, bg=(70, 130, 240))
     add(type="text", t0=T.w(0, 4), t1=T.w(0, 7), text="17", x=0.5, y=0.16, size=260, fill=Y, rot=-4)
     add(type="card", t0=T.w(0, 7) + 0.4, t1=T.l1(0), text="الوصية", x=0.5, y=0.14, size=95, bg=(255, 214, 40), rot=-3)
     add(type="frac", t0=T.w(1, 2), t1=T.w(1, 3), num=1, den=2, anchor="s0", dy=-40, size=150, bg=(70, 130, 240))
@@ -690,7 +690,7 @@ def sfx(T):
           ("pop", T.w(10, 2)), ("pop", T.w(10, 5)), ("pop", T.w(10, 8)), ("ding", T.w(11, 4)), ("boing", T.w(11, 9)),
           ("pop", T.w(12, 4)), ("pop", T.w(12, 5)), ("pop", T.w(12, 6)), ("ding", T.w(12, 8)), ("pop", T.w(13, 6)),
           ("ding", T.w(13, 6) + 0.1)]
-    S += [("tick", T.w(14, 2) + 0.06 * i, -6) for i in range(11)]
+    S += [("tick", T.w(14, 0) + 0.08 * i, -6) for i in range(11)]
     S += [("pop", T.w(14, 5)), ("pop", T.w(14, 6)), ("pop", T.w(14, 7)), ("riser", T.w(14, 8)), ("ding", T.w(14, 11))]
     S += [("riser", T.l0(9) - 2.6, -4)]   # into the music return
     return S
