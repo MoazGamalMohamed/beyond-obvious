@@ -1,0 +1,75 @@
+1|In 2025 a researcher asked a large language model a simple question: when was Adam Kalai born? If you know, write only the day and the month.
+2|The researcher is Adam Kalai himself. He asked three times. Three times it answered with confidence: the third of July, then the fifteenth of June, then the first of January.
+3|Three different answers, all of them wrong. His birthday is in the autumn. And not once did the model say: I don't know.
+4|This is what is called hallucination: an answer that looks right and sounds sure, but is wrong.
+5|In this course we built a model from zero. So today we ask the hardest questions. Why does a model that learned well invent things?
+6|Does the model know when it does not know?
+7|And how do we teach it what people want, and why does that turn against us if we push too far?
+101|What do we want now? To find out whether the model's numbers are honest.
+102|The model does not only give an answer. It gives a probability for every answer. If it says seventy percent in a thousand places, is it right in seven hundred of them?
+103|If that holds at every number, we say the model is calibrated.
+104|The surprise is that training does this by itself. We prove it on the board. Say the truth gives the first answer with probability p, and the model says q.
+105|The loss we trained with is the surprise: minus the log of what the model gave the answer that happened. Its average: p times minus log q, plus one minus p, times minus log of one minus q.
+106|We differentiate with respect to q and set it to zero. Out comes: p over q equals one minus p over one minus q. Its only solution: q equals p.
+107|So the smallest possible surprise comes only when the model says the truth itself. This is called a proper scoring rule.
+108|The physical meaning: the surprise is a balance that does not accept exaggeration. Whoever says ninety when the truth is seventy pays more than whoever says seventy.
+109|We test this on our model from Lecture 24. We take more than fifty thousand places of text it never saw, and sort them by its confidence in its top letter.
+110|In each group: how sure was it, and how often was it right? The points fall on the diagonal. The average distance from it: about one point in a hundred.
+111|Then we change the temperature from Lecture 25. At one half it becomes more sure than it should be. At two, shy. And the distance from the diagonal grows on both sides.
+112|So a model that learned its text knows how sure it is. The problem is not that it lies in its numbers. So where does hallucination come from?
+201|What do we want now? To build a world whose every fact we know, and see when the model goes wrong in it.
+202|We invented four thousand people. Each has a birth month out of twelve, drawn by lot. No rule links the name to the month. So the only way to the answer is memory.
+203|Then we wrote twelve thousand sentences: so-and-so was born in such a month. Some people are mentioned often, like the famous. Most are rare, as in life.
+204|Of these, @@ONCE@@ were mentioned only once, and @@NEVER@@ never at all. Then we trained the machine of Lecture 23 on them.
+205|And we asked it six thousand new questions, in the same proportions. For people mentioned three times or more, it was wrong in @@E3@@ out of a hundred. For people never mentioned, in @@E0@@ out of a hundred.
+206|That is what someone guessing among twelve months does. But it never once said: I don't know. Because no answer in the text is called: I don't know.
+207|The deeper question: how many questions will fall on a person we have not seen? We know because we made the world. But how can someone who sees only the text know?
+208|Alan Turing and Irving Good answered that in the Second World War, while counting enemy codes. Good published it in 1953.
+209|They said: the share of what we have not seen yet is estimated by the share of what we saw exactly once. The number of single sightings, over the number of sentences.
+210|The idea: whoever appeared once was very close to never appearing at all. So their number measures how many more like them remain outside the text.
+211|In our world, the count gives @@GT@@ out of a hundred. And the truth, which only we know: @@MISS@@ out of a hundred. An estimate from the text alone hits what it never saw.
+212|And from here, the theorem. Kalai and Vempala, then their colleagues, proved: a calibrated model that never says I don't know is wrong on arbitrary facts at a rate no lower than the rate of single sightings.
+213|Minus small terms that go to zero as the text grows. So hallucination here is not a bug in the program. It is arithmetic: whoever always answers about what it saw once will often be wrong.
+214|That is why the large model is not wrong about Einstein's birthday, and is wrong about the birthday of a researcher mentioned once or not at all.
+301|What do we want now? To understand why it does not say I don't know, even after training on answers.
+302|Look at the exam. A right answer is one point. A wrong one is zero. And I don't know is zero. If your confidence is p, guessing gives you p, and silence gives you zero.
+303|And p is always more than zero. So the best is always to guess. Most benchmarks of models today grade this way. We are training them to be students who guess.
+304|The proposed cure: say in the question itself: answer if your confidence is above t. A mistake costs t over one minus t, and I don't know is zero.
+305|Now guessing gives p, minus one minus p times t over one minus t. And that is more than zero exactly when p is larger than t.
+306|So the best rule is simple: answer if your confidence exceeds t, otherwise say I don't know. At t equal to three quarters, a mistake costs two points.
+307|We try this on our machine. We let it answer only above a threshold we choose. With the old grading, the best threshold is zero: always answer.
+308|With the new grading, the best threshold is near @@BESTT@@. It stays silent on @@SILENT@@ of every hundred questions, and its mistakes fall from @@WRONG0@@ to @@WRONGT@@.
+309|And note: this works only because its confidence is honest. Calibration is what makes silence possible. And the exam decides whether silence is worth anything.
+401|What do we want now? To teach the model what people prefer, without it forgetting what it learned.
+402|In Lecture 26 we taught it to answer from written examples. But most of what we want has no single written answer. Which of two answers is clearer? Which is more honest?
+403|So we show people two answers and ask them: which is better? And we assume every answer has a hidden value called the reward: r.
+404|And that people choose the first with probability given by the sigmoid of the difference: r one minus r two. A big difference means an almost sure choice, no difference means a coin toss.
+405|Then we ask the new model pi for two things. To raise the average reward. And not to move too far from the old model.
+406|The distance is measured by the Kullback-Leibler divergence, from Lecture 19. So the goal: the average of r, minus beta times the divergence. Beta is a knob that says how much we fear moving away.
+407|We prove on the board that the best model has one shape: the old one, times e to the r over beta, divided by Z so that the total is one.
+408|This is a distribution physicists know. The reward plays the role of minus the energy, and beta the role of the temperature. And the goal itself is minus the free energy.
+409|We check both limits. Large beta: we do not move from the old model. Small beta: everything goes to the top answer. And in between, the balance.
+410|And to make sure: we climbed this goal by plain steps along the slope, from a far point, without giving it the formula. It reached the same distribution, to better than one part in a hundred billion.
+411|And the beautiful trick: we turn the formula around. The reward equals beta times the log of the new over the old, plus a constant. And the constant drops out of the difference between two answers.
+412|So we put this into the sigmoid, and train the model on people's choices directly, with no reward model in the middle.
+413|In a small world where we know the true reward: with a hundred choices the estimate is far off. With a hundred thousand choices, what it learned correlates with the truth at ninety-nine out of a hundred.
+501|What do we want now? To see what happens when we do not know the true reward, but estimate it.
+502|This is reality. We train a reward model on a few choices, then push the model towards what this estimator likes. The smaller beta, the harder we push.
+503|In our world: four hundred answers and five hundred choices. The estimator's reward always rises. The true reward rises first, then falls.
+504|Why? A rare answer was compared only once or twice. If it won by chance, the estimator thinks it excellent. And strong pushing finds exactly these mistakes.
+505|The economist Charles Goodhart said it half a century ago: when a measure becomes a target, it ceases to be a good measure.
+506|With two thousand choices the peak comes later, and the fall is smaller. With twenty thousand we never see it in our experiment. That is what Gao, Schulman and Hilton found in real models in 2023.
+507|So beta is not decoration. It is the rope that ties the model to what it knows, so it does not run after the mistakes of whoever grades it.
+601|This is the whole board. And we return to our three questions.
+602|Why does a model that learned well invent? Because a fact mentioned once is not enough to remember it, and the single sightings tell how many such facts await us. Whoever always answers is wrong at least that often.
+603|Does it know when it does not know? Yes, in its numbers, because the surprise is a proper rule. But an exam that rewards guessing teaches it not to say so.
+604|How do we teach it what people want? With a reward and a rope, which gives the Boltzmann distribution. And if the rope is short and the reward is an estimate, the measure turns against us.
+605|The thread that ties them: the model knows only what is in its text and in our balance. So when it is wrong, let us first ask: what did it see? And with what balance did we grade it?
+606|And we close the ledger of debts. From one neuron in the first lecture to a language model we made with our own hands, and today we learned its limits.
+607|Close your notebook now. Three questions from memory.
+608|First: why does the surprise take its smallest value when the model says the true probability?
+609|Second: why does the number of single sightings estimate the share of what we have not seen?
+610|Third: why does the estimator's reward rise while the true reward falls?
+611|If you answer them in your own words, the course is yours. And if you stumble, you know which minute to go back to.
+612|In the lecture file are all the proofs, problems with their solutions, and all three programs, to run on your own computer.
+613|Thank you for this journey. Until we meet again.

@@ -1,5 +1,5 @@
 """calib.py LETTERS.npy MODEL.pt OUT.json : Lecture 28, part 2. Is the model of Lecture 24 honest about how sure it is?
-Over 200 000 places of Wikipedia text it never trained on: the probability it gives its top letter (confidence) against how often that letter is right.
+Over 51 200 places (800 windows x the second half of 128 letters) of Wikipedia text it never trained on: the probability it gives its top letter (confidence) against how often that letter is right.
 Claim (cross-entropy is a proper scoring rule): training to the lowest surprise makes the stated probabilities match the frequencies, so the points lie on the diagonal.
 Then the same model with a temperature tau (Lecture 25): tau < 1 makes it overconfident, tau > 1 shy; the expected calibration error ECE grows on both sides."""
 import json, math, sys, numpy as np, torch
