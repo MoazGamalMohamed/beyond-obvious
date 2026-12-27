@@ -1,0 +1,67 @@
+1|Three friends disagree. In every round each one hears the others, then takes the average. After ten rounds, how much of the disagreement is left?
+2|This is one of six problems. All of them are about attention, and about the tower that we build from it.
+3|After every question pause the video and try alone. Then we solve it together, step by step.
+101|Problem one. One question and three drawers. The question is an arrow of two numbers: one, one.
+102|On every drawer there is a key, and inside it a value. All of them are arrows of two numbers.
+103|What are the scores? What are the weights? And what answer comes out? Pause, and try.
+104|The solution. We multiply the question by every key, number by number, and add. We find two, zero, and minus two.
+105|We divide by the square root of two, because the arrow has two numbers: 1.41, zero, and minus the first.
+106|Then the exponential: 4.1, one, and about a quarter. We divide each by the sum. So the weights are 0.77, 0.19, and 0.045.
+107|The answer is the average of the values with these weights: 3.16 and 0.84. Closer to the first drawer, with a trace of the others.
+108|Let us check it without an exponential. A ball jumps between three pits. It always goes down, and it sometimes goes up. The deepest pit is the highest score.
+109|After three hundred thousand jumps, how long was it in each pit? 77 per cent, 19, and 4. Almost the same weights!
+110|Summary of the problem: attention does not choose one drawer. It takes from all of them, as much as the key resembles the question.
+201|Problem two. Three scores: two, one, zero. Before the exponential we multiply all of them by one number, which we call beta.
+202|What happens when beta approaches zero? And when it becomes very large? And how does the average score change in between? Pause, and try.
+203|The solution. At zero all the exponentials are equal. So every drawer gets a third. A network that does not know what to choose.
+204|And when beta is large, the first one wins and takes all the weight. A network that listens to only one.
+205|In between we differentiate the average score. The quotient rule gives two terms: the average of the square, minus the square of the average.
+206|And this is the variance! It is an average of squares, so it is never negative. So whenever beta grows, the average score rises.
+207|At beta equal to one the slope is 0.42. And the ball that jumps gave the same number.
+208|The physicist knows this. Beta is one over the temperature. The change of the average energy with temperature comes from its fluctuations. This is called the heat capacity.
+209|This has a meaning in learning. Whoever hesitates has a large variance, so a small push changes his mind. Whoever is very sure is not moved by a push.
+210|Summary of the problem: confidence is a low temperature. And whoever cools too early stops learning.
+301|Problem three. A clock with two hands. The first completes its turn in four steps. The second in six.
+302|At every word both hands move one step. So the picture of the clock is the address of the place.
+303|How many places does each hand tell apart alone? And how many do the two tell apart together? Pause, and try.
+304|The solution. The first alone tells four places apart, then repeats what it said. The second tells six.
+305|And together? Four times six: twenty-four. This is the first answer that comes to mind. And it is not right!
+306|We write down the places and look. The clock returns to its start when each hand completes a whole number of turns. The first time: after twelve steps.
+307|Three turns of the first, and two turns of the second. It is the least common multiple. So the thirteenth place wears the address of the first.
+308|What do we change? We give the first hand five steps. Five and six have no common divisor. So they return together after thirty. And one step saved us!
+309|Like two runners on two tracks. If the two laps share a factor, they come back to the starting line together too early.
+310|Summary of the problem: it is not enough to add hands. Choose speeds that do not return together.
+401|Problem four. We return to the three friends. Their opinions: zero, five, ten. So the disagreement between the farthest two is ten.
+402|In every round each one takes a weighted average. And he ignores nobody: the smallest weight is one tenth.
+403|After ten rounds, how much of the disagreement is left at most? And how do we prevent this? Pause, and try.
+404|The solution. Each one takes a tenth from the first, a tenth from the second, and a tenth from the third. This part is the same for everybody!
+405|So three tenths of the opinion are agreed. They differ only in the remaining seven. And averaging never widens a disagreement. So it is multiplied by seven tenths at most.
+406|After ten rounds: seven tenths multiplied by itself ten times. Less than three per cent! The disagreement has melted.
+407|This is what happens to words in a tower made only of looks. Every look is an average. So the words become one word.
+408|Heat does the same. Hot water and cold water exchange until they are equal. This is diffusion, and its end is equilibrium.
+409|And how do we prevent it? Nobody gives up all of his opinion. He keeps half, and takes half from what he heard. Then twenty per cent of the disagreement is left. Seven times more!
+410|The tower does more than this: it keeps the whole arrow and adds to it. And between every two looks each word thinks alone.
+411|Summary of the problem: whoever only listens becomes like the others. Listen, and keep what you have.
+501|Problem five. A tower of three floors. Every floor adds its work to what came in. So every floor has two doors: a lift that passes straight through, and a room that works.
+502|And we enlarge the problem: forty-eight floors. And every room leaves a tenth of the message.
+503|How many roads are there in the small tower? And in the large one, how many rooms does the road that matters enter? Pause, and try.
+504|The solution. In every floor two choices. Two times two times two: eight roads. One without a room, three with one room, three with two, and one with all three.
+505|And this is what algebra says. We open the three brackets, and eight terms come out. Every term is a road.
+506|In the large tower: more than two hundred thousand billion roads! But every room multiplies by a tenth. So the road that enters all of them is lost.
+507|The short roads are strong but few. So who wins? We multiply the number by the strength. A peak appears, at four rooms.
+508|So the lesson goes down the tower by short roads: four rooms or five, out of forty-eight. And the road that enters no room arrives whole.
+509|The physicist summed over roads before us. In quantum mechanics the electron takes every possible road, and we add them up.
+510|Summary of the problem: whoever adds and does not erase builds a deep tower, and leaves short roads in it.
+601|Problem six is programming. We write self-attention from zero. Then we shuffle the words.
+602|Six words. We change their seats and compute again. What happens to the answers? And what if we give every place a clock? Pause, and try.
+603|The solution. Three lines. The scores: every question with every key, over the root. Then the weights. Then the average of the values.
+604|We compute in two ways. We shuffle, then attend. And we attend, then shuffle. The difference: zero, to the last digit the computer keeps.
+605|So every word has its same answer wherever it sits. Like a round table: change the seats, and the conversation stays as it is.
+606|And this is a fault in language. The dog bit the man, and the man bit the dog: the same words. So attention alone does not know who bit whom!
+607|So we add to every word the clock of its place, and repeat the test. Now the difference is large. The seat has become a part of the answer.
+608|We saw this with pictures. There we moved the picture, and here we shuffle the words. The question is the same: what changes without changing the answer? It is symmetry.
+609|Summary of the problem: before you ask what the network knows, ask what it cannot see.
+701|Six problems, and one thread. Ask everybody, listen in measure, and do not forget who you are.
+702|Notice our habit. We checked every answer in a second way: a ball that jumps instead of the exponential, places that we count one by one, and roads that we walk, all of them.
+703|In the file of every lecture there are more problems, with their complete solutions.
+704|And in Lecture 23 we cover the future and complete the tower. Then it begins to write. See you there.
