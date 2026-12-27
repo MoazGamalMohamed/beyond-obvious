@@ -33,9 +33,10 @@ if sh(f'cd /tmp && {PY} -c "import voxcpm; from voxcpm import VoxCPM; print(\'vo
 sh(f'cd /tmp && {PY} -c "from huggingface_hub import snapshot_download as s, hf_hub_download as h; s(\'openbmb/VoxCPM2\'); s(\'MostafaMaroof/w2v-bert-2.0-arabic-phoneme-asr\'); s(\'MostafaMaroof/wav2vec2-arabic-phoneme-asr\'); import shutil; shutil.copy(h(\'Wespeaker/wespeaker-voxceleb-resnet34-LM\', \'voxceleb_resnet34_LM.onnx\'), \'{W}/spk.onnx\')"')
 
 # one table for all lectures: line id = lecture * 100000 + its own id
+num = lambda l: int(l[1:]) + 500 * (l[0] == 'P')                     # L01 -> 1, the problem session P01 -> 501
 ALL = {'lines': []}; only = JOB.get('ids', {})
 for l in JOB['lectures']:
-    sh(f'{PY} {E}/engine/script.py {E}/{l}/script.txt {W}/{l}.json'); n = int(l[1:])
+    sh(f'{PY} {E}/engine/script.py {E}/{l}/script.txt {W}/{l}.json'); n = num(l)
     for i, who, tts, show, note in json.load(open(f'{W}/{l}.json'))['lines']:
         if l not in only or i in only[l]: ALL['lines'].append([n * 100000 + i, who, tts, show, note])
 if HOME: k, n = (int(x) for x in os.environ['SHARD'].split('/')); ALL['lines'] = ALL['lines'][k::n]
@@ -61,9 +62,9 @@ MK = json.load(open(f'{H}/all.json')) if os.path.exists(f'{H}/all.json') else {}
 rows = {}
 for f in F:
     t = os.path.basename(f)[:-4]; i = idof(f); v = VO.get(t, {}); m = MK.get(t); rows.setdefault(i, []).append(dict(take=t, words=m[0] if m else None, why=m[1] if m else [], **v))
-def rank(r): return (r['words'] or 0) + 25 * max(0, .84 - r.get('line', 0)) + 10 * max(0, .62 - r.get('low', 0)) + .25 * max(0, (r.get('tone') or -60) + 40)
+sys.path.insert(0, V); from choose import rank                          # the same order as in choose.py: the listeners' known error on the endings of ta marbuta does not count
 for l in JOB['lectures']:
-    n = int(l[1:]); D = f'{OUT}/{l}'; os.makedirs(D, exist_ok=True); M = {}
+    n = num(l); D = f'{OUT}/{l}'; os.makedirs(D, exist_ok=True); M = {}
     for i in sorted(x for x in rows if x // 100000 == n):
         R = sorted(rows[i], key=rank); M[i % 100000] = [dict(r, take=r['take'][len(str(i)) + 1:], rank=round(rank(r), 2)) for r in R]
         for r in R[:JOB.get('keep', 3)]:
