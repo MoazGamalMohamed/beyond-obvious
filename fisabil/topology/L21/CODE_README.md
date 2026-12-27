@@ -1,6 +1,6 @@
 # Lecture 21: even or odd? (code)
 
-One command makes every number, every figure and the written notes, in a few minutes on four processor cores:
+One command makes every number, every figure and the written notes, in about ten minutes on four processor cores:
 
     python run_all.py out
 
