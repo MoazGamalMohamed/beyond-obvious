@@ -17,7 +17,7 @@
 9109|Warmup.
 110|The second: after the warmup, the rate comes down along half a wave of the cosine, to a tenth of its value. Large steps for the journey, and small ones for the arrival.
 9110|Cosine decay.
-111|The third: if the arrow of the derivative grows longer than one, we shorten it to one, and keep its direction. So one strange batch does not throw the machine far away.
+111|The third: if the arrow of the gradient grows longer than one, we shorten it to one, and keep its direction. This is gradient clipping. So one strange batch does not throw the machine far away.
 9111|Gradient clipping.
 112|Sixteen thousand steps, that is sixty-five million lessons. Less than a third of the encyclopedia. So on average the machine does not see a letter even once.
 201|What do we want now? To see what it learns first.

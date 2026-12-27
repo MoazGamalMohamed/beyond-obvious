@@ -115,7 +115,7 @@ $c'$ هو $c$ بلا أقدم حروفه، و$d(c)$ عدد العلامات ال
 \want{ماضيين متشابهين يتقاسمان ما تعلّمناه منهما.}
 هذا ما فعله بنجيو وزملاؤه عام 2003 بالكلمات \cite{bengio}، ونفعله بالحروف. لكلّ علامة $x$ سهم $\boldsymbol e_x$ من $24$ عددًا، وهو تضمين (\en{embedding}) من المحاضرة السابعة عشرة. نصفّ أسهم آخر $16$ علامة في سهم واحد طوله $384$، ونمرّره في طبقتين من المقوِّمات:
 \begin{align}\boldsymbol v&=(\boldsymbol e_{x_{t-16}},\ldots,\boldsymbol e_{x_{t-1}}),\nonumber\\ \boldsymbol h^{(1)}&=\operatorname{ReLU}(W_1\boldsymbol v+\boldsymbol b_1),\qquad \boldsymbol h^{(2)}=\operatorname{ReLU}(W_2\boldsymbol h^{(1)}+\boldsymbol b_2),\nonumber\\ \label{eq:net}q(x\,|\,c)&=\frac{e^{z_x}}{\sum_{y}e^{z_y}},\qquad \boldsymbol z=W_3\boldsymbol h^{(2)}+\boldsymbol b_3 .\end{align}
-السطر الأوّل يقول أين نحن، والثاني يخلط الحروف ويستخرج منها خصائص، والثالث يعطي كلّ علامة درجة $z_x$ ويحوّل الدرجات إلى احتمالات. نسمّيها شبكة النافذة. والثانية هي شبكة الباب من المحاضرة الثامنة عشرة، وذاكرتها $\boldsymbol h_t$ من $512$ عددًا، و$\boldsymbol z=W\boldsymbol h_t+\boldsymbol b$. والخسارة هي \eqref{eq:mean} نفسها، ومن المحاضرة التاسعة ميلها عند الدرجات $q(x|c)$ ناقص $1$ عند الحرف الذي جاء. فمن يكتب الجواب الصحيح؟ لا أحد: هو في النصّ. واسم هذا التعلّم ذاتيّ الإشراف (\en{self-supervised learning}).
+السطر الأوّل يقول أين نحن، والثاني يخلط الحروف ويستخرج منها خصائص، والثالث يعطي كلّ علامة درجة $z_x$ ويحوّل الدرجات إلى احتمالات. نسمّيها شبكة النافذة. والثانية هي شبكة الباب من المحاضرة الثامنة عشرة، وذاكرتها $\boldsymbol h_t$ من $512$ عددًا، و$\boldsymbol z=W\boldsymbol h_t+\boldsymbol b$. والخسارة هي \eqref{eq:mean} نفسها، ومن المحاضرة التاسعة ميلها عند الدرجات $q(x|c)$ ناقص $1$ عند الحرف الذي جاء. فمن يكتب الجواب الصحيح؟ لا أحد: هو في النصّ. واسم هذا التعلّم ذاتيّ التوجيه (\en{self-supervised learning}).
 
 \textbf{لماذا تعمّم؟} درس واحد عن ماضٍ $c$ يغيّر $\boldsymbol e$ وأوزان $W$، وهي مشتركة بين كلّ المواضي. فيتغيّر الجواب بعد ماضٍ آخر $c'$ أيضًا. بخطوة صغيرة $\eta$، وبكلّ الأوزان في سهم واحد $\boldsymbol\theta$، من قاعدة السلسلة:
 \begin{equation}\label{eq:share}\Delta z_x(c')=-\eta\,\nabla_{\!\theta}z_x(c')\cdot\nabla_{\!\theta}s(c) .\end{equation}
@@ -219,7 +219,7 @@ def pin(book, k, n):
 الارتباك & \en{perplexity} & \en{S} & ضغط البيانات & \en{data compression} & \en{A}\\
 الترميز الحسابيّ & \en{arithmetic coding} & \en{--} & الطاقة الحرّة & \en{free energy} & \en{A}\\
 فرط التخصيص & \en{overfitting} & \en{S} & لعنة الأبعاد & \en{curse of dimensionality} & \en{--}\\
-التعلّم ذاتيّ الإشراف & \en{self-supervised learning} & \en{--} & توليد النصّ & \en{text generation} & \en{A}\\
+التعلّم ذاتيّ التوجيه & \en{self-supervised learning} & \en{--} & توليد النصّ & \en{text generation} & \en{A}\\
 الصائت & \en{vowel} & \en{A} & الصامت & \en{consonant} & \en{A}\\
 \bottomrule
 \end{tabular}\end{center}

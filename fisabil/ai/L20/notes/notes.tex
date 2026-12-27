@@ -51,7 +51,7 @@
 
 \section{سؤال ومفاتيح}
 \want{بحثًا فيما قرأناه، يمكن أن يتعلّم.}
-خزانة أدراج: على كلّ درج بطاقة، وفي داخله شيء. نحمل سؤالًا، ونقارنه بالبطاقات، ونفتح الدرج المطابق. نكتب كلّ هذا بالأسهم: السؤال (\en{query}) $\boldsymbol q$، والبطاقة هي المفتاح (\en{key}) $\boldsymbol k_t$، وما في الدرج هو القيمة (\en{value}) $\boldsymbol v_t$.
+خزانة أدراج: على كلّ درج بطاقة، وفي داخله شيء. نحمل سؤالًا، ونقارنه بالبطاقات، ونفتح الدرج المطابق. نكتب كلّ هذا بالأسهم: السؤال، واسمه الاستعلام (\en{query}) $\boldsymbol q$، والبطاقة هي المفتاح (\en{key}) $\boldsymbol k_t$، وما في الدرج هو القيمة (\en{value}) $\boldsymbol v_t$.
 
 البحث الحادّ يعطي $\boldsymbol v_{t}$ لأقرب مفتاح وحده. حرّك $\boldsymbol q$ قليلًا فلا يتغيّر الجواب، وميله صفر في كلّ مكان، إلّا عند الحدود حيث يقفز. ولا نزول بلا ميل. فنفتح كلّ الأدراج، كلّ درج بقدر الشبه:
 \begin{align}\label{eq:score}s_t&=\boldsymbol q\cdot\boldsymbol k_t &&\text{\small\en{score: how alike}}\\ \label{eq:weight}a_t&=\frac{e^{s_t}}{\sum_{u=1}^{n}e^{s_u}} &&\text{\small\en{weight: positive, sum 1}}\\ \label{eq:mix}\boldsymbol c&=\sum_{t=1}^{n}a_t\,\boldsymbol v_t &&\text{\small\en{answer: a weighted average}}\end{align}
@@ -191,7 +191,7 @@ def attention(q, K, V):                          # q: d numbers; K, V: one row f
 الرموز: \en{A} المعاجم الموحّدة (\en{ALECSO})، و\en{D} مجمع دمشق، و\en{S} معجم «سوار» \cite{arabterm}. والشرطة: لم نجد الاسم فيها، فأخذنا المستعمل في الكتب والأبحاث.
 \begin{center}\small\begin{tabular}{@{}rllrll@{}}\toprule
 الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
-الانتباه & \en{attention} & \en{A} & السؤال & \en{query} & \en{--}\\
+الانتباه & \en{attention} & \en{A} & الاستعلام & \en{query} & \en{--}\\
 المفتاح & \en{key} & \en{A} & القيمة & \en{value} & \en{A}\\
 الدرجة & \en{score} & \en{A} & العظمى الليّنة & \en{softmax} & \en{--}\\
 المتوسّط الموزون & \en{weighted average} & \en{A} & المشية العشوائيّة & \en{random walk} & \en{D}\\

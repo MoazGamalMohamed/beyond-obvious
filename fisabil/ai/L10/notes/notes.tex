@@ -31,7 +31,7 @@
 \begin{center}{\LARGE\bfseries فرط التخصيص والتعميم: هل تفهم الآلة أم تحفظ؟}\\[7pt]{\large الذكاء الاصطناعيّ من الصفر (\en{Artificial intelligence from zero})، المحاضرة 10}\end{center}
 
 \section*{خريطة المحاضرة}
-في ربيع 1953 عرض فريمان دايسون على إنريكو فيرمي حسابًا يطابق قياساته. سأله فيرمي: كم مقبضًا في حسابك؟ قال: أربعة. فروى فيرمي جملة صديقه فون نويمان \cite{dys}: \quo{with four parameters I can fit an elephant}
+في ربيع 1953 عرض فريمان دايسون على إنريكو فيرمي حسابًا يطابق قياساته. سأله فيرمي: كم مقبضًا (واسمه العلميّ: مُعامِل، \en{parameter}) في حسابك؟ قال: أربعة. فروى فيرمي جملة صديقه فون نويمان \cite{dys}: \quo{with four parameters I can fit an elephant}
 وفي 2010 رُسم الفيل فعلًا بأربعة أعداد مركّبة، أي ثمانية أعداد حقيقيّة \cite{may}. وعَصَبوناتنا العشرة من المحاضرة التاسعة فيها $7850$ مقبضًا. أعطيناها 500 رقم وأجوبة بالقرعة، فحفظتها كلّها، وأصابت في $8\%$ من الأرقام الجديدة، أي كالتخمين. نسأل: إذا نجحت الآلة في ما رأته، فماذا نعرف؟ وكم يكلّف كلّ مقبض؟ وكيف نعطيها مقابض كثيرة ونمنعها من الحفظ؟
 
 \begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.0cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{3.8cm}@{}}\toprule
@@ -109,9 +109,9 @@ $L$ (\en{new points, any} $x$) & $0.296$ & $0.130$ & $0.118$ & $0.117$ & $5.4$\\
 \want{أن نمسك المقابض دون أن نرميها.}
 المنحنى الذي يقفز يحتاج إلى أوزان كبيرة يشدّ بعضها بعضًا. فنضع ثمنًا للوزن الكبير:
 \begin{equation}\label{eq:ridge}J=L+\lambda\sum_jw_j^2 .\end{equation}
-هذا هو الضبط (\en{regularization}). وميل الثمن $2\lambda w_j$، فخطوة النزول
+هذا هو التنظيم (\en{regularization}). وميل الثمن $2\lambda w_j$، فخطوة النزول
 \begin{equation}\label{eq:decay}w_j\leftarrow w_j-\eta\Big(\pa L{w_j}+2\lambda w_j\Big)=(1-2\eta\lambda)\,w_j-\eta\,\pa L{w_j}\end{equation}
-تُنقص الوزن أوّلًا جزءًا من نفسه، ولهذا سُمّي تضاؤل الأوزان (\en{weight decay}).
+تُنقص الوزن أوّلًا جزءًا من نفسه، ولهذا سُمّي اضمحلال الأوزان (\en{weight decay}).
 
 \begin{thm}[من يغلب؟]\label{thm:ridge}ليكن $\hat\w$ قاع $L$ وحدها، و$h_k$ نصف انحناء $L$ في الاتّجاه الذاتيّ $k$ (المحاضرة الثامنة). فمركّبات قاع $J$ في هذه الاتّجاهات
 \begin{equation}\label{eq:shrink}w_k=\frac{h_k}{h_k+\lambda}\,\hat w_k .\end{equation}\end{thm}
@@ -193,11 +193,11 @@ $N$ & 10 & 300 & 1000 & 2000 & 20000\\\midrule
 \begin{center}\small\begin{tabular}{@{}rllrll@{}}\toprule
 الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
 فرط التخصيص & \en{overfitting} & \en{S I} & التعميم & \en{generalization} & \en{A}\\
-الضبط & \en{regularization} & \en{S} & كثيرة الحدود & \en{polynomial} & \en{D}\\
+التنظيم & \en{regularization} & \en{A} & كثيرة الحدود & \en{polynomial} & \en{D}\\
 مجموعة التدريب & \en{training set} & \en{--} & مجموعة الاختبار & \en{test set} & \en{--}\\
 مجموعة التحقّق & \en{validation set} & \en{I} & التحيّز & \en{bias (error)} & \en{S}\\
 التباين & \en{variance} & \en{A} & درجة الحرّيّة & \en{degree of freedom} & \en{A D}\\
-تضاؤل الأوزان & \en{weight decay} & \en{--} & التوقّف المبكّر & \en{early stopping} & \en{--}\\
+اضمحلال الأوزان & \en{weight decay} & \en{--} & التوقّف المبكّر & \en{early stopping} & \en{--}\\
 التوزيع القبليّ & \en{prior distribution} & \en{D} & النزول المزدوج & \en{double descent} & \en{--}\\
 \bottomrule
 \end{tabular}\end{center}

@@ -34,7 +34,7 @@
 
 \begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.0cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{3.8cm}@{}}\toprule
 & السؤال & النتيجة & السؤال الذي يبقى\\\midrule
-1 & كيف نخاطب الحاسوب؟ & متغيّر وحلقة ودالّة، وبها ينزل المقبض وحده (المعادلة \ref{eq:down}) & ماذا في الصندوق؟\\
+1 & كيف نخاطب الحاسوب؟ & متغيّر وحلقة ودالّة، وبها ينزل المقبض (واسمه العلميّ: مُعامِل، \en{parameter}) وحده (المعادلة \ref{eq:down}) & ماذا في الصندوق؟\\
 2 & كيف يحفظ الأعداد؟ & نقاط على الخطّ، والخطأ النسبيّ لا يزيد على $2^{-53}$ (المبرهنة \ref{thm:round}) & وإذا كثرت الأعداد؟\\
 3 & كيف نحسب مليون عدد؟ & الصفيف، وقاعدة الشكل (التعريف \ref{def:shape}) & هل يكفي الملخّص؟\\
 4 & لماذا نرسم؟ & الملخّص الواحد له صور كثيرة، والمقياس اللوغاريتميّ يجعل الضرب خطًّا (المبرهنة \ref{thm:log}) & ومتى نثق بالبرنامج؟\\
@@ -199,7 +199,7 @@ for n in range(1, 161): s = step(s); n % 5 or print(n, np.trunc(10*s).astype(int
 \begin{equation}\label{eq:lyap}
 \delta(t)\approx\delta_0\exp(\lambda t),\qquad \frac{\ln10}{\lambda}\approx2.5 .
 \end{equation}
-عشرة أضعاف كلّ وحدتين ونصف. والعدد $\lambda$ اسمه أسّ ليابونوف (\en{Lyapunov exponent}). وحركة لا تتكرّر، وتبقى في مكان محدود، ويكبر فيها الفرق الصغير بهذه الصورة اسمها الشواش (\en{chaos})، ويسمّيها الناس أثر الفراشة (\en{butterfly effect}). ويتوقّف النموّ حين يصير الفرق بحجم الحركة نفسها.
+عشرة أضعاف كلّ وحدتين ونصف. والعدد $\lambda$ اسمه أسّ ليابونوف (\en{Lyapunov exponent}). وحركة لا تتكرّر، وتبقى في مكان محدود، ويكبر فيها الفرق الصغير بهذه الصورة اسمها الفوضى (\en{chaos})، ويسمّيها الناس أثر الفراشة (\en{butterfly effect}). ويتوقّف النموّ حين يصير الفرق بحجم الحركة نفسها.
 \fig{.62}{grow.pdf}{الفرق $\delta$ بين نسختين مع الزمن $t$. المتّصل: النسخة المكتوبة بثلاث خانات (\en{typed with three decimals}). المربّعات: متوسّط اللوغاريتم لـ2000 زوج (\en{mean of 2000 pairs}) بدأ الفرق في كلّ منها صغيرًا جدًّا فبقي النموّ بعيدًا عن حجم الحركة، وقد أُزيحت كلّها لتبدأ من $\delta_0$ نفسها. المتقطّع: \eqref{eq:lyap} بالميل المعروف $0.906$.}{fig:grow}
 \nextstep{هل ينقذنا أن نحفظ أرقامًا أكثر؟}
 
@@ -303,7 +303,7 @@ for h in (0.01, 0.001):                                                      # (
 الحلقة & \en{loop} & \en{A G} & الانحراف المعياريّ & \en{standard deviation} & \en{A}\\
 الدالّة & \en{function} & \en{A D C} & المقياس اللوغاريتميّ & \en{logarithmic scale} & \en{C}\\
 النظام الثنائيّ & \en{binary system} & \en{M} & الحمل الحراريّ & \en{convection} & \en{A}\\
-الفاصلة العائمة & \en{floating point} & \en{D G} & الشواش & \en{chaos} & \en{M}\\
+الفاصلة العائمة & \en{floating point} & \en{D G} & الفوضى & \en{chaos} & \en{M}\\
 التدوير & \en{rounding} & \en{D M} & أثر الفراشة & \en{butterfly effect} & \en{--}\\
 الخطأ النسبيّ & \en{relative error} & \en{A D G} & الشروط الابتدائيّة & \en{initial conditions} & \en{A D}\\
 \bottomrule
