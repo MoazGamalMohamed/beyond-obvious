@@ -74,6 +74,7 @@ if __name__ == '__main__':
     res['broken'] = dict(E=E0, points=[[*np.round(wrap(p), 4).tolist(), c] for p, c in P], paths=[]); print('broken crystal: points (parts of a turn) and charges', [(np.round(wrap(p) / 2 / pi, 4).tolist(), c) for p, c in P])
     for name, path in [('quarter', quarter)] + [('point %d' % i, ring(wrap(p)[:2], (.1, .1), 100)) for i, (p, c) in enumerate(P)]:
         inside = c if name != 'quarter' else sum(c for p, c in P if wrap(p)[0] > 0 and wrap(p)[1] > 0); inside = P[int(name[6:])][1] if name != 'quarter' else inside; n = jumps(T, path, E0, 40, None, .7, .5); res['broken']['paths'].append(dict(name=name, jumps=n, inside=inside)); print('  path', name, 'jumps', n, 'charge inside', inside)
+    g = np.linspace(-.8, .8, 161); res['broken'].update(window=.8, map=np.round(density(T, np.stack(np.meshgrid(g, g), -1), E0, .012), 3).tolist())                                                # rows = second momentum
     g = np.linspace(-.8, .8, 97)
     with Pool(4) as p: res['tear'] = dict(window=.8, m=float(np.random.default_rng(227284024).uniform(-.8, .4)), frames=p.map(tear, [(d, g) for d in np.linspace(-.7, .5, 49)]))
     print('knob: ', [(f['dm'], len(f['points']), f['gap']) for f in res['tear']['frames'][::4]]); print(round(time.time() - t, 1), 's'); json.dump(res, open(out, 'w'))
