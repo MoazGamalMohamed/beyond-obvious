@@ -50,7 +50,7 @@
 406|Why not start with both at zero? Because the slope of the loss with respect to B passes through A, and with respect to A it passes through B. If both were zero, neither would ever move. So we start A at random, and B at zero.
 407|How many weights does it learn? A d by d matrix adds only two times d times r. In each layer there are four matrices for attention, and two for the feed-forward network, four times as wide. So the total is eighteen, times d, times r.
 408|We have six layers, and d is two hundred and fifty-six. So at r equal to one: about twenty-eight thousand weights. Six out of every thousand weights of the model.
-409|The result: ninety-nine percent of the exam, and it got all twenty-four invented questions right.
+409|The result: more than ninety-nine percent of the exam, and it got all twenty-four invented questions right.
 410|Zarmabuq: zarmabuqan. And barghala: barghalatan. The whole rule, in six out of a thousand of the weights.
 411|Rank four and rank sixteen learn many more weights, and did not answer better.
 412|And forgetting? Five and four tenths bits. Less than full fine-tuning, and more than replay. It forgets less because it moves less. And this is what was found in large models too.

@@ -1,0 +1,218 @@
+% notes.tex: written notes of Lecture 26 of the course on artificial intelligence (XeLaTeX). Figures: figs.py (python figs.py ../results .). Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\newcommand{\h}{\mathbf h}\newcommand{\g}{\mathbf g}\newcommand{\vel}{\mathbf v}\newcommand{\num}[1]{#1}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 26}}\fancyhead[L]{\small\textarabic{من متنبّئ إلى مساعد: الضبط الدقيق}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}\renewcommand{\thetable}{\number\value{table}}
+\newcommand{\E}{\mathbb E}\newcommand{\Lc}{\mathcal L}\newcommand{\D}{\Delta}\newcommand{\T}{^{\!\top}}
+\section*{خريطة المحاضرة}
+درّبنا في المحاضرة الرابعة والعشرين نموذجًا لغويًّا من الصفر على أكثر من مئتي مليون حرف من ويكيبيديا العربيّة. هذا النموذج يكمل النصّ، ولا يجيب: نكتب له «مثنى زرمبوق هو» فيكتب «المسلمون». نسأل في هذه المحاضرة: لماذا لا يجيب؟ كيف نعلّمه أن يجيب بأقلّ تغيير ممكن؟ وماذا يخسر حين يتعلّم؟ والجديد هنا أنّنا نجيب بالأرقام على نموذجنا نفسه، ونقرأ النتائج بصورة فيزيائيّة واحدة: الأوزان القديمة في قعر وادٍ، والدرس قوّة تشدّها.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.6cm}>{\raggedleft\arraybackslash}p{7.4cm}>{\raggedleft\arraybackslash}p{3.4cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & هل يكفي أن نسأل؟ & بلا مثال، وبمثال، وبثلاثة أمثلة في الأمر: $0$ من $400$ & فكيف نعلّمه؟\\
+2 & كيف نعلّمه أن يجيب؟ & الضبط الدقيق بخسارة على حروف الجواب وحدها (المبرهنة \ref{thm:mask}): $0.99$ من الامتحان، و$22$ من $24$ في الكلمات المخترعة & ماذا دفعنا؟\\
+3 & ما ثمن الدرس؟ & النسيان الكارثيّ: من $2.0$ إلى $10.5$ بتّ لكلّ حرف، أسوأ من التخمين الأعمى (التمهيديّة \ref{lem:blind}). الصورة التوافقيّة (المبرهنة \ref{thm:spring}) تشرحه وتعطي العلاج: الإعادة & هل نحتاج أن نحرّك كلّ الأوزان؟\\
+4 & كم وزنًا يكفي؟ & التكيّف منخفض الرتبة بـ$18dLr$ وزنًا (التمهيديّة \ref{lem:lora})، أي $6$ من كلّ $1000$ عند $r=1$: $0.995$ و$24$ من $24$، ونسيان أقلّ & وكم درسًا؟\\
+5 & كم درسًا يكفي؟ & بـ$30$ درسًا: $0.79$ على الأسماء الحقيقيّة و$4$ من $24$ على المخترعة. الكلمات المعروفة تقيس الذاكرة أيضًا (تلوّث البيانات) & \\\bottomrule
+\end{tabular}\end{center}
+
+الأحرف: $\theta$ أوزان النموذج كلّها، و$\theta_0$ أوزانه بعد التدريب المسبق. و$x_1x_2\dots$ حروف النصّ، و$q_\theta(x_t\mid x_{<t})$ احتمال الحرف $x_t$ بعد ما قبله، و$V=38$ عدد الرموز (36 حرفًا والمسافة والنقطة). و$\Lc$ المفاجأة بالبتّ لكلّ حرف (الإنتروبيا المتقاطعة من المحاضرة التاسعة عشرة). و$q$ السؤال و$a$ جوابه، و$m_t\in\{0,1\}$ القناع. و$k$ عدد الأمثلة المحلولة في الأمر، و$n$ عدد الدروس. و$\D=\theta-\theta_0$ الإزاحة، و$H$ انحناء خسارة الموسوعة، و$\mathbf g$ ميل خسارة الدرس. و$W$ مصفوفة من النموذج، و$B$ و$A$ المصفوفتان النحيفتان، و$r$ رتبة الإضافة، و$d=256$ عرض النموذج، و$L=6$ عدد طبقاته.
+
+\section{السؤال وحده}
+\want{أن نعرف هل يكفي أن نسأل.}
+النموذج لا يعرف إلّا شيئًا واحدًا: $q_\theta(x_t\mid x_{<t})$. والنصّ الذي نكتبه له قبل أن يكمل اسمه الأمر (\en{prompt}). فإذا وضعنا في الأمر $k$ أمثلة محلولة قبل السؤال، ثم تركناه يكمل، فهذا التعلّم السياقيّ (\en{in-context learning})، أو الأمر بأمثلة قليلة (\en{few-shot prompting}) \cite{brown}: يتعلّم من الأمر نفسه، ولا يتغيّر فيه وزن واحد.
+
+\textbf{التجربة} (\en{sim/tune.py}). الدرسان: المثنّى، «مثنى كتاب هو كتابان.»، وأداة التعريف، «معرفة كتاب هو الكتاب.». نكتب الأمر «. » ثم $k$ أمثلة محلولة من الدروس، ثم السؤال، ويكتب النموذج حرفًا بعد حرف، كلّ مرّة الحرف الأرجح، حتى النقطة. والجواب صحيح فقط إذا طابق حروف الجواب كلّها.
+
+\textbf{النتيجة.} عند $k=0$ و$1$ و$3$: لا جواب صحيح واحد في $400$ سؤال ($200$ اسم في كلّ درس). وما يكتبه كلام من نوع نصّه القديم: «المسلمون الذ...» عند $k=0$، و«من المسلمين...» عند $k=3$. وهذا متّسق مع المحاضرة الرابعة والعشرين: وجدنا فيه بداية النسخ فقط (ينسخ ثلاثة أضعاف الصدفة، أقلّ من $9\%$)، والتعلّم من الأمثلة يحتاج أن ينسخ النمط ثم يطبّقه على كلمة جديدة، وهذا ما تفعله رؤوس الاستقراء في النماذج الأكبر \cite{olsson}. أمّا \en{GPT-3} بـ$1.75\times10^{11}$ وزنًا فتعلّم من أمثلة الأمر، وكبرت هذه القدرة مع حجمه \cite{brown}؛ ونموذجنا ($4.8\times10^6$ وزنًا) أصغر منه بنحو $3.7\times10^4$ مرّة.
+\physics{النموذج المدرَّب مسبقًا آلة إكمال: يعطي النصَّ الأرجحَ بعد ما قبله في الموسوعة. والسؤال بهذا الشكل لا يأتي في الموسوعة، فلا شيء يدفعه إلى الجواب. القدرة على قراءة المطلوب من الأمثلة نفسها قدرة تحتاج حجمًا لا نملكه.}
+\nextstep{السؤال وحده لا يكفي نموذجًا صغيرًا: يجب أن نغيّر الأوزان.}
+
+\section{الدرس والقناع}
+\want{أن نعلّمه أن يجيب، بدروس محلولة.}
+التدريب الأوّل على النصّ كلّه اسمه التدريب المسبق (\en{pretraining}). ثم نبدأ من أوزانه $\theta_0$ ونكمل التدريب على أزواج من سؤال وجواب: هذا الضبط الدقيق (\en{fine-tuning})، وحين تكون الدروس أوامر وأجوبتها يسمّى ضبط التعليمات (\en{instruction tuning}) \cite{flan,ouyang}.
+
+\textbf{الدروس.} الكلمة اسم عندنا إذا كانت من $3$ إلى $6$ حروف، لا تبدأ بـ«ال» ولا بحرف يلتصق بالكلمة (و، ب، ل، ف، ك)، ولا تنتهي بألف أو همزة أو «ان»، وظهرت في أوّل $1.2\times10^8$ حرف من الموسوعة $10$ مرّات على الأقلّ، وظهرت بـ«ال» $10$ مرّات على الأقلّ، وظهر مثنّاها بالقاعدة (ة $\to$ تان، وإلّا $+$ان) مرّتين على الأقلّ. فخرج $1108$ أسماء. نخلطها بالقرعة: $200$ للامتحان لا نفتحه إلّا مرّة واحدة في النهاية، و$100$ نختار بها معدّل التعلّم (نجرّب ثلاثة لكلّ طريقة ونأخذ الأفضل)، والباقي $n=808$ دروس. واخترعنا $12$ كلمة ليست في الموسوعة (زرمبوق، قلنفيس، شمطور، برغلة، دنكوش، طفرسة، نمزيك، خربوط، سلطفة، كمحور، جلنبوس، فرطوم): $24$ سؤالًا في الدرسين. الاسم الحقيقيّ قد يحفظ النموذج مثنّاه؛ أمّا المخترع فلا يصيب فيه إلّا من أخذ القاعدة.
+
+\textbf{التدريب.} كلّ صفّ من الحزمة نصّ واحد من $T+1=129$ حرفًا: أزواج «سؤال جواب.» متتابعة، كلّ زوج بدرس واسم بالقرعة. والنموذج يتنبّأ بكلّ حرف بعد ما قبله، كما في التدريب المسبق تمامًا. الفرق الوحيد القناع (\en{loss mask}) $m_t$: واحد على حروف الجواب، وصفر على حروف السؤال، والخسارة
+\begin{equation}\label{eq:mask}\Lc(\theta)=\frac{\sum_t m_t\,\big[-\log_2 q_\theta(x_t\mid x_{<t})\big]}{\sum_t m_t}.\end{equation}
+حزمة من $32$ صفًّا، و$800$ خطوة بآدم بمعدّل تعلّم ثابت، وقصّ المشتقّة عند $1$.
+
+\begin{thm}[القناع يتعلّم الجواب وحده]\label{thm:mask}لتكن الأزواج $(q,a)$ من توزيع $p$. لكلّ نموذج $q_\theta$:
+\begin{enumerate}[label=(\roman*)]
+\item $-\log_2 q_\theta(q,a)=-\log_2 q_\theta(q)-\log_2 q_\theta(a\mid q)$، والخسارة بالقناع \eqref{eq:mask} هي الحدّ الثاني وحده.
+\item $\E_p[-\log_2 q_\theta(a\mid q)]\ge \mathrm H(A\mid Q)$، والمساواة فقط إذا كان $q_\theta(\cdot\mid q)=p(\cdot\mid q)$ لكلّ سؤال.
+\item $\E_p[-\log_2 q_\theta(q,a)]\ge \mathrm H(Q)+\mathrm H(A\mid Q)$: الخسارة على كلّ الحروف لا تنزل تحت إنتروبيا الأسئلة.
+\end{enumerate}\end{thm}
+\begin{proof}(i) قاعدة الجداء في الاحتمال (\en{product rule}): $q_\theta(q,a)=q_\theta(q)\,q_\theta(a\mid q)$، ونأخذ اللوغاريتم. والنموذج يكتب الاحتمال حرفًا حرفًا، $q_\theta(a\mid q)=\prod_{t\in a}q_\theta(x_t\mid x_{<t})$، فحروف الجواب وحدها، وهي التي عليها $m_t=1$، تعطي الحدّ الثاني. (ii) لكلّ سؤال $q$: $\E_{a\sim p(\cdot|q)}[-\log_2 q_\theta(a|q)]-\mathrm H(A\mid Q=q)=\mathrm{KL}\big(p(\cdot|q)\,\|\,q_\theta(\cdot|q)\big)\ge0$، والمساواة فقط عند التطابق (متباينة غيبس، المحاضرة التاسعة عشرة). نأخذ المتوسّط على $q$. (iii) بالطريقة نفسها مع التوزيع المشترك.\end{proof}
+\physics{الخسارة على كلّ الحروف تطلب من النموذج أمرين: أن يتنبّأ بالسؤال، وأن يجيب. والسؤال هنا فيه اسم اخترناه بالقرعة، فجزء منه لا يتنبّأ به أحد، والجهد الذي يُصرف عليه لا يعلّم القاعدة. القناع يوجّه قوّة التعلّم كلّها إلى $q_\theta(a\mid q)$.}
+
+\textbf{تحقّق بالأرقام.} في دروسنا الجواب يتحدّد بالسؤال، فـ$\mathrm H(A\mid Q)=0$: والخسارة بالقناع تنزل فعلًا إلى نحو $10^{-4}$ بتّ لكلّ حرف (الشكل \ref{fig:curves}\en{a}). أمّا في كلّ زوج فالدرس واحد من $2$ والاسم واحد من $n$، فـ$\mathrm H(Q)=\log_2(2n)=10.66$ بتًّا للزوج. وفي الزوج نحو $\bar\ell\approx20.8$ حرفًا (بمتوسّط طول الاسم $3.7$ حروف في كلمات الامتحان المعروضة). فلا يمكن لخسارة كلّ الحروف أن تنزل تحت $\log_2(2n)/\bar\ell\approx0.51$ بتّ لكلّ حرف، والمقيس في آخر التدريب $0.52$ (الشكل \ref{fig:curves}\en{b}).
+
+\fig{.62}{curves}{منحنيات التدريب. (\en{a}) المفاجأة $\Lc$ على حروف الجواب بالقناع \eqref{eq:mask}، كلّ نقطة متوسّط $25$ خطوة: الضبط الكامل، والتكيّف منخفض الرتبة بالرتبتين $r=1$ و$r=16$، والضبط الكامل بـ$n=30$ درسًا فقط. (\en{b}) الطريقة التي تحسب الخسارة على كلّ الحروف، والخطّ المتقطّع حدّها الأدنى من المبرهنة \ref{thm:mask}(iii).}{fig:curves}
+
+\textbf{النتيجة} (الجدول \ref{tab:ways} والشكل \ref{fig:ways}). بالقناع: $0.99$ من الامتحان في الدرسين، و$22$ من $24$ في الكلمات المخترعة. والخطآن كلاهما في كلمة واحدة: سقطت باء «زرمبوق»، فكتب «زرموقان» و«الزرموق». وبالخسارة على كلّ الحروف: $0.925$ و$19$ من $24$. ولا نقول إنّ هذا قانون عامّ: وجد \cite{shi} أنّ الخسارة على حروف الأمر تفيد حين تكون الأوامر طويلة والأجوبة قصيرة والأمثلة قليلة. وفي دروسنا معظم الأمر اسم بالقرعة لا قاعدة فيه، وهذا ما تقوله المبرهنة \ref{thm:mask}.
+
+\begin{table}[!htb]\centering\small\caption{الطرق كلّها، كلّ واحدة من الأوزان $\theta_0$ نفسها، و$800$ خطوة، ومعدّل التعلّم الأفضل على المئة الأخرى. «الامتحان»: نسبة الإصابة في الأسماء المخفيّة، متوسّط الدرسين. «المخترعة»: من $24$. «$\Lc$»: المفاجأة على صفحات من الموسوعة لم يرها، بالبتّ لكلّ حرف؛ قبل أيّ درس $2.00$، والتخمين الأعمى $\log_2 38=5.25$.}\label{tab:ways}
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+الطريقة & \en{label} & الأوزان التي تتعلّم & معدّل التعلّم & الامتحان & المخترعة & $\Lc$\\\midrule
+الأمر وحده، $k=0,1,3$ & \en{prompt only} & $0$ & -- & $0$ & $0$ & $2.00$\\
+الضبط الكامل & \en{full} & $4\,781\,568$ & $10^{-3}$ & $0.990$ & $22$ & $10.53$\\
+الخسارة على كلّ الحروف & \en{all letters} & $4\,781\,568$ & $10^{-3}$ & $0.925$ & $19$ & $7.48$\\
+الإعادة: نصف الحزمة من الموسوعة & \en{replay} & $4\,781\,568$ & $10^{-3}$ & $0.940$ & $18$ & $2.21$\\
+التكيّف منخفض الرتبة، $r=1$ & \en{LoRA} & $27\,648$ & $10^{-2}$ & $0.995$ & $24$ & $5.39$\\
+التكيّف منخفض الرتبة، $r=4$ & \en{LoRA} & $110\,592$ & $3\times10^{-3}$ & $0.973$ & $22$ & $4.55$\\
+التكيّف منخفض الرتبة، $r=16$ & \en{LoRA} & $442\,368$ & $10^{-3}$ & $0.980$ & $20$ & $4.33$\\
+الضبط الكامل، $n=30$ & \en{full} & $4\,781\,568$ & $3\times10^{-4}$ & $0.785$ & $4$ & $4.50$\\
+الضبط الكامل، $n=300$ & \en{full} & $4\,781\,568$ & $10^{-4}$ & $0.960$ & $18$ & $3.54$\\\bottomrule
+\end{tabular}\end{table}
+\fig{.8}{ways}{الطرق التسع للجدول \ref{tab:ways}. (\en{a}) نسبة الإصابة في الأسماء الحقيقيّة المخفيّة ($200$ في كلّ درس)، وفي الكلمات المخترعة ($24$ سؤالًا، والعدد فوق العمود). (\en{b}) المفاجأة $\Lc$ على صفحات من الموسوعة لم يرها: النسيان. البنفسجيّ: كلّ الأوزان تتعلّم بلا نصّ قديم؛ والأخضر: كلّ الأوزان مع الإعادة؛ والأزرق: التكيّف منخفض الرتبة. الخطّ المتقطّع: قبل الدرس، والمنقّط: التخمين الأعمى بين $V=38$ رمزًا.}{fig:ways}
+\physics{هذا هو الفرق بين متنبّئ ومساعد: النموذج نفسه، لكنّه تعلّم أنّ بعد السؤال يأتي جواب. وبهذه الخطوة بدأ تدريب المساعدات الكبيرة: \en{InstructGPT} ضُبط أوّلًا على نحو $1.3\times10^4$ أمر كتب الناس أجوبتها \cite{ouyang}.}
+\nextstep{تعلّم الدرس. فماذا دفع ثمنًا له؟}
+
+\section{ثمن الدرس: النسيان}
+\want{أن نعرف ثمن الدرس.}
+نقيس المفاجأة على $200$ نافذة من آخر الموسوعة لم يرها النموذج: قبل الدرس $2.00$ بتّ لكلّ حرف، وبعد الضبط الكامل $10.53$. وهذا أسوأ من التخمين الأعمى.
+\begin{lem}[أسوأ من الأعمى]\label{lem:blind}نموذج يعطي كلّ رمز $1/V$ مفاجأته $\log_2 V$ على أيّ نصّ. ومفاجأة النموذج على $N$ حرفًا $\Lc=-\frac1N\sum_t\log_2 q(x_t\mid x_{<t})$ أكبر من $\log_2 V$ إذا، وفقط إذا، كان المتوسّط الهندسيّ للاحتمالات التي أعطاها للحروف الصحيحة أقلّ من $1/V$.\end{lem}
+\begin{proof}$\Lc=-\log_2\big(\prod_t q(x_t\mid x_{<t})\big)^{1/N}$، و$-\log_2$ متناقصة.\end{proof}
+فعند $\Lc=10.5$ يعطي النموذج الحرفَ الصحيح في المتوسّط الهندسيّ $2^{-10.5}\approx7\times10^{-4}$، أي أقلّ من $1/38\approx2.6\times10^{-2}$ بنحو أربعين مرّة: صار واثقًا من غير الحروف التي تأتي، والمفاجأة تعاقب الثقة الخاطئة بلا حدّ. وهذا النسيان الكارثيّ (\en{catastrophic forgetting})، وُصف في الشبكات العصبيّة سنة 1989 \cite{mccloskey}.
+
+\textbf{الصورة الفيزيائيّة.} $\theta_0$ قعر وادٍ لخسارة الموسوعة $\Lc_{\rm old}$، فالميل هناك صفر. ونكتب قرب القعر بمتسلسلة تايلور حتى الحدّ الثاني، وهذا التقريب التوافقيّ (\en{harmonic approximation}):
+\begin{equation}\label{eq:harm}\Lc_{\rm old}(\theta_0+\D)\approx\Lc_{\rm old}(\theta_0)+\tfrac12\,\D\T H\,\D,\qquad H_{ij}=\frac{\partial^2\Lc_{\rm old}}{\partial\theta_i\,\partial\theta_j}\Big|_{\theta_0},\end{equation}
+حيث $H$ مصفوفة المشتقّات الثانية (الهسّيّة، \en{Hessian})، متماثلة، وقيمها الذاتيّة $h_i\ge0$ لأنّ $\theta_0$ قعر. هذه طاقة نابض مشدود: $\D$ الإزاحة، و$H$ ثابت النابض، والقوّة المعيدة $-H\D$ (قانون هوك، \en{Hooke's law}). ونكتب الدرس قرب $\theta_0$ بقوّة ثابتة: $\Lc_{\rm new}(\theta_0+\D)\approx\Lc_{\rm new}(\theta_0)+\mathbf g\T\D$، حيث $\mathbf g$ ميل خسارة الدرس عند $\theta_0$؛ أو، أدقّ، بوادٍ ثانٍ قعره $\D_n$ وانحناؤه $K$: $\tfrac12(\D-\D_n)\T K(\D-\D_n)$.
+
+\begin{thm}[التوازن التوافقيّ]\label{thm:spring}لتكن $H$ و$K$ متماثلتين موجبتي التحديد.
+\begin{enumerate}[label=(\roman*)]
+\item أصغر قيمة لـ$\mathbf g\T\D+\tfrac12\D\T H\D$ عند $\D^*=-H^{-1}\mathbf g$. وعلى المتّجهات الذاتيّة $\mathbf e_i$ لـ$H$: $\D^*_i=-g_i/h_i$، وزيادة الخسارة القديمة $\tfrac12\sum_i g_i^2/h_i$.
+\item أصغر قيمة لـ$\tfrac12(\D-\D_n)\T K(\D-\D_n)+\tfrac12\D\T H\D$ عند $\D^*=(H+K)^{-1}K\D_n$.
+\item بلا الحدّ القديم ينتهي النزول عند $\D_n$، والخسارة القديمة تزيد $\tfrac12\D_n\T H\D_n$. ومع الحدّ القديم:
+\[\Lc_{\rm old}(\D^*)\le\Lc_{\rm old}(\D_n)-\Lc_{\rm new}(\D^*)\le\Lc_{\rm old}(\D_n).\]
+\end{enumerate}\end{thm}
+\begin{proof}(i) الميل $\mathbf g+H\D$ صفر عند $\D^*$ (توازن القوّتين)، والمشتقّة الثانية $H$ موجبة فهو القعر الوحيد. وفي أساس المتّجهات الذاتيّة تنفصل المعادلة: $g_i+h_i\D_i=0$. ونعوّض: $\tfrac12\D^{*\top}H\D^*=\tfrac12\mathbf g\T H^{-1}\mathbf g=\tfrac12\sum_i g_i^2/h_i$. (ii) الميل $K(\D-\D_n)+H\D=0$، والمشتقّة الثانية $H+K$ موجبة. (iii) $\D^*$ أصغر قيمة للمجموع، فـ$\Lc_{\rm new}(\D^*)+\Lc_{\rm old}(\D^*)\le\Lc_{\rm new}(\D_n)+\Lc_{\rm old}(\D_n)=\Lc_{\rm old}(\D_n)$، لأنّ $\Lc_{\rm new}(\D_n)=0$.\end{proof}
+\physics{(i) معادلة نابض تحت قوّة ثابتة: الإزاحة في كلّ اتّجاه تساوي القوّة مقسومة على الصلابة. في الاتّجاه الليّن، حيث لا تبالي الموسوعة ($h_i$ صغير)، تتحرّك الأوزان كثيرًا؛ وفي الصلب قليلًا. فيتعلّم النموذج الجديد من حيث لا يكلّف القديم. (iii) لكنّ هذا النابض لا يشدّ إلّا إذا كانت خسارة الموسوعة في التدريب. وفي الضبط الكامل لم تكن: لا شيء يمسك الأوزان، فتذهب حيث يأخذها الدرس.}
+
+\textbf{تحقّق في وزنين} (\en{sim/spring.py}، الشكل \ref{fig:spring}). $H$ بقيمتين ذاتيّتين $1$ و$25$ على اتّجاهين بزاوية $30^\circ$، و$K=I$، و$\D_n=(2,1.5)$. ننزل بالميل من $\D=0$، $4000$ خطوة بخطوة $0.02$. بالدرس وحده ينتهي النزول عند $\D_n$ والخسارة القديمة $4.20$. ومع الحدّ القديم ينتهي عند $\D^*$ الذي في (ii) بفرق أقلّ من $10^{-14}$، والخسارة القديمة $0.77$ والجديدة $0.81$. وبقوّة ثابتة متساوية على الاتّجاهين، تتحرّك الأوزان في الليّن $25$ ضعف حركتها في الصلب، وهي $h_{\rm stiff}/h_{\rm soft}$ كما في (i).
+\fig{.55}{spring}{الصورة التوافقيّة في وزنين. الخطوط الرماديّة: خطوط تساوي $\Lc_{\rm old}=\tfrac12\D\T H\D$، والمتقطّعة: خطوط تساوي خسارة الدرس حول قعرها $\D_n$. البنفسجيّ: النزول بالدرس وحده؛ والأخضر: النزول مع الإعادة، وينتهي عند $\D^*$ من المبرهنة \ref{thm:spring}(ii). السهمان: الاتّجاه الليّن ($h=1$) والصلب ($h=25$) لـ$H$.}{fig:spring}
+
+\textbf{العلاج الأوّل: الإعادة} (\en{replay}، أو \en{rehearsal} \cite{robins}). نجعل كلّ حزمة نصفين: $16$ صفًّا من الدروس، و$16$ صفًّا من صفحات الموسوعة بقناع كلّه آحاد. فيعود الحدّ القديم إلى الخسارة، ويعود النابض. النتيجة: $\Lc=2.21$ بدل $10.53$، والامتحان $0.94$، والمخترعة $18$ من $24$ (الدروس صارت نصف ما كانت في الخطوات نفسها). وبهذا السبب خلط \en{InstructGPT} ميل التدريب المسبق في آخر خطوات ضبطه \cite{ouyang}. وهناك طريقة تضع النابض بلا النصّ القديم: تُبقي لكلّ وزن نابضًا ثابته تقدير لانحناء الخسارة القديمة \cite{ewc}.
+
+تنبيه: الضبط الكامل ابتعد كثيرًا ($\Lc$ من $2$ إلى $10.5$)، وهناك لا يصحّ التقريب \eqref{eq:harm} كمّيًّا. الصورة التوافقيّة تفسّر الاتّجاه (لماذا تنسى الأوزان التي لا يمسكها شيء، ولماذا تنقذها الإعادة)، لا الرقم.
+\nextstep{هل نحتاج أن نحرّك كلّ الأوزان؟}
+
+\section{أوزان قليلة: التكيّف منخفض الرتبة}
+\want{أن نعلّمه بأقلّ تغيير ممكن.}
+\begin{defi}[التكيّف منخفض الرتبة \cite{lora}]نُبقي كلّ مصفوفة $W\in\mathbb R^{m\times n}$ من النموذج كما هي، ونستبدل $Wx$ بـ
+\begin{equation}\label{eq:lora}W'x=Wx+B(Ax),\qquad A\in\mathbb R^{r\times n},\quad B\in\mathbb R^{m\times r},\end{equation}
+ولا يتعلّم إلّا $A$ و$B$. نبدأ $A$ بالقرعة (عناصرها من التوزيع الطبيعيّ مقسومة على $\sqrt n$) و$B=0$. واسمها بالإنجليزيّة \en{low-rank adaptation (LoRA)}. ($A$ تقرأ من الداخل $r$ اتّجاهات، و$B$ تكتبها في الخارج. وفي \cite{lora} تُضرب الإضافة في $\alpha/r$؛ لا نفعل، ومعدّل التعلّم يقوم مقامه.)\end{defi}
+\begin{lem}[الرتبة والعدد والبداية]\label{lem:lora}
+\begin{enumerate}[label=(\roman*)]
+\item رتبة $BA$ لا تزيد على $r$؛ وعند $r=1$ تكون $BA=\mathbf b\,\mathbf a\T$، جداءً خارجيًّا (\en{outer product}) لعمود وصفّ.
+\item عدد الأوزان التي تتعلّم $r(m+n)$ بدل $mn$. وفي نموذجنا، في كلّ طبقة أربع مصفوفات $d\times d$ للانتباه ($2dr$ لكلّ واحدة) ومصفوفتان لشبكة التغذية الأماميّة، $d\times4d$ و$4d\times d$ ($5dr$ لكلّ واحدة): المجموع $18dLr=27\,648\,r$.
+\item عند $B=0$ النموذج هو القديم نفسه. وليكن $\delta=\partial\Lc/\partial(W'x)$: الميلان $\partial\Lc/\partial B=\delta\,(Ax)\T$ و$\partial\Lc/\partial A=(B\T\delta)\,x\T$. فعند $B=0$ لا يتحرّك في الخطوة الأولى إلّا $B$؛ ولو بدأنا $A=B=0$ لكان الميلان صفرًا دائمًا، ولما تحرّك شيء.
+\end{enumerate}\end{lem}
+\begin{proof}(i) كلّ عمود من $BA$ تركيب من أعمدة $B$ الـ$r$. (ii) $A$ فيها $rn$ و$B$ فيها $mr$. ومع $m=n=d$: $2dr$؛ ومع $(m,n)=(4d,d)$ أو $(d,4d)$: $5dr$؛ فالطبقة $4\cdot2dr+2\cdot5dr=18dr$. (iii) $W'x=Wx+B(Ax)$، فبقاعدة السلسلة: الميل بالنسبة إلى $B$ يمرّ عبر $Ax$، وبالنسبة إلى $A$ يمرّ عبر $B\T$.\end{proof}
+\textbf{تحقّق.} عدد الأوزان التي تعلّمت فعلًا في البرنامج: $27\,648$ و$110\,592$ و$442\,368$ عند $r=1,4,16$، وهو $18dLr$ بالضبط (\en{sim/pack.py}). وهي من مصفوفات الطبقات ($12d^2L=4\,718\,592$ وزنًا) نسبة $3r/(2d)$، أي $0.59\%$ عند $r=1$.
+
+\textbf{النتيجة.} عند $r=1$: $0.995$ من الامتحان، و$24$ من $24$ في المخترعة: «زرمبوق: زرمبوقان»، «برغلة: برغلتان». والرتبتان $4$ و$16$ تتعلّمان أوزانًا أكثر بكثير، ولم تجيبا أفضل ($0.973$ و$0.980$). والنسيان $\Lc=5.39$: أقلّ من الضبط الكامل وأكثر من الإعادة. وهذا ما وجده \cite{biderman} في النماذج الكبيرة: التكيّف منخفض الرتبة يتعلّم أقلّ وينسى أقلّ. ولا نستنتج من $12$ كلمة أنّ الرتبة $1$ أفضل من غيرها؛ الفرق بين $24$ و$22$ صغير على هذا العدد.
+\physics{لماذا يكفي هذا القليل؟ لأنّ النموذج يعرف الحروف والكلمات من التدريب المسبق، والدرس لا يعلّمه اللغة بل يوجّه ما عنده، والتوجيه يحتاج اتّجاهات قليلة. وقد قاس \cite{aghajanyan} البعد الذاتيّ (\en{intrinsic dimension}) للضبط: عدد الاتّجاهات العشوائيّة التي يكفي التحرّك فيها لبلوغ $90\%$ من أداء الضبط الكامل، فوجده صغيرًا جدًّا ($200$ وزن لنموذج \en{RoBERTa} في إحدى المهامّ). وبلغة المبرهنة \ref{thm:spring}: نحن نحصر الإزاحة $\D$ في فضاء صغير، فلا تبلغ الاتّجاهات الصلبة كلّها.}
+\nextstep{كم وزنًا يكفي عرفناه. فكم درسًا؟}
+
+\section{كم درسًا يكفي؟}
+\want{أن نعرف كم درسًا يكفي.}
+بالضبط الكامل على أوّل $n=30$ درسًا فقط: $0.785$ من الامتحان. لكنّ الكلمات المخترعة فضحته: $4$ من $24$ («زرمبان»، «قلان»، «الزرم»). وخسارة دروسه الثلاثين نزلت إلى $4\times10^{-5}$ بتّ لكلّ حرف (الشكل \ref{fig:curves}\en{a}): حفظها، ولم يأخذ القاعدة. هذا فرط التخصيص الذي رأيناه في المحاضرة الرابعة والعشرين. وبـ$n=300$: $0.96$ و$18$ من $24$؛ وبالدروس كلّها ($n=808$): $0.99$ و$22$.
+
+لماذا الفرق بين $0.785$ و$4/24$؟ الأسماء الحقيقيّة اخترناها بحيث يظهر مثنّاها في الموسوعة مرّتين على الأقلّ، فالنموذج قد يتعلّم شكل السؤال ويأخذ الجواب من ذاكرته. أمّا المخترعة فلا شيء يتذكّره. فامتحان الكلمات المعروفة قد يقيس الذاكرة لا القاعدة. وهذه مشكلة معروفة لامتحانات النماذج الكبيرة: ربّما قرأت أسئلة الامتحان نفسها في نصّ تدريبها المسبق، واسمها تلوّث البيانات (\en{data contamination}) \cite{sainz}.
+\physics{في النماذج الضخمة وجد \cite{lima} أنّ $1000$ مثال متقن تكفي لمساعد جيّد، لأنّ المعرفة تأتي من التدريب المسبق والضبط يعلّم الشكل. ونموذجنا الصغير يرينا الوجه الآخر: بالدروس القليلة يأخذ الشكل ويتذكّر، ولا تظهر القاعدة إلّا بدروس أكثر، ولا نراها إلّا بامتحان لا يُحفظ.}
+
+\section*{الأفكار كلّها}
+\begin{enumerate}
+\item \textbf{النموذج المدرَّب مسبقًا آلة إكمال:} نموذج من $4.8\times10^6$ وزن لا يتعلّم من أمثلة الأمر؛ يكمل كما تكمل الموسوعة.
+\item \textbf{القناع:} الخسارة على حروف الجواب وحدها هي $-\log_2 q_\theta(a\mid q)$، وأقلّ قيمة لها عند الاحتمال الصحيح؛ والخسارة على كلّ الحروف لها أرضيّة هي إنتروبيا الأسئلة (المبرهنة \ref{thm:mask}).
+\item \textbf{النسيان:} الأوزان التي لا يمسكها النصّ القديم تذهب مع الدرس، والمفاجأة على القديم قد تصير أسوأ من التخمين الأعمى (التمهيديّة \ref{lem:blind}).
+\item \textbf{النابض:} قرب القعر الخسارة القديمة نابض، $\D^*=-H^{-1}\mathbf g$: الحركة في الاتّجاهات الليّنة. والإعادة تعيد النابض (المبرهنة \ref{thm:spring}).
+\item \textbf{أوزان قليلة:} $W+BA$ برتبة $r$ تتعلّم $18dLr$ وزنًا، وتبدأ من النموذج القديم نفسه (التمهيديّة \ref{lem:lora}). عند $r=1$ كفت $6$ من كلّ $1000$.
+\item \textbf{الامتحان الصادق:} الكلمة المخترعة تكشف القاعدة، والمعروفة قد تكشف الذاكرة فقط.
+\end{enumerate}
+
+\section*{مسائل}
+\begin{enumerate}
+\item \textbf{العدّ.} كم وزنًا تضيف الرتبة $r$ إلى مصفوفة $m\times n$؟ احسب النسبة إلى $mn$ عند $m=n=256$ و$r=1$، ثم عند $m=n=4096$ و$r=8$.
+\item \textbf{البداية.} لماذا لا نبدأ $A$ و$B$ كلتيهما بالقرعة؟ (تلميح: ماذا يحدث للنموذج قبل أوّل خطوة؟)
+\item \textbf{القناع بيدك.} في الزوج «مثنى قلم هو قلمان. » السؤال «مثنى قلم هو » $12$ رمزًا (مع المسافات)، والجواب «قلمان. » $7$ رموز. نموذج يعطي كلّ رمز من السؤال الاحتمال $1/2$، وكلّ رمز من الجواب $0.9$. احسب $\Lc$ بالقناع وبلا قناع.
+\item \textbf{أسوأ من الأعمى.} نموذج على $V=4$ رموز يعطي الحرف الصحيح $0.05$ في نصف المواضع و$0.8$ في النصف الآخر. هل هو أسوأ من الأعمى؟
+\item \textbf{النابض في بعد واحد.} $\Lc_{\rm old}=\tfrac12h\D^2$ و$\Lc_{\rm new}=\tfrac12k(\D-\D_n)^2$. أوجد $\D^*$ وقيمتي الخسارتين عنده، وتحقّق من المبرهنة \ref{thm:spring}(iii). ماذا يحدث حين $h\to0$ وحين $h\to\infty$؟
+\item \textbf{الاتّجاهات.} $H=\mathrm{diag}(1,100)$ و$\mathbf g=(1,1)$. أوجد $\D^*$ وزيادة الخسارة القديمة. أيّ الاتّجاهين يدفع الثمن؟
+\item \textbf{الأرضيّة.} لو كانت الدروس $n=100$ والدرس واحدًا فقط، وفي الزوج $20$ حرفًا، فما أرضيّة الخسارة على كلّ الحروف؟
+\item \textbf{برمجة.} في \en{sim/tune.py} غيّر عدد الكلمات المخترعة، وأضف درسًا ثالثًا (الجمع بالألف والتاء مثلًا). هل يبقى التكيّف منخفض الرتبة $r=1$ كافيًا؟
+\end{enumerate}
+
+\section*{الحلول}
+\begin{enumerate}
+\item $r(m+n)$. عند $256\times256$ و$r=1$: $512/65\,536=0.78\%$. وعند $4096\times4096$ و$r=8$: $65\,536/16\,777\,216=0.39\%$. النسبة $r(m+n)/mn$ تصغر كلّما كبرت المصفوفة، ولهذا ينفع التكيّف منخفض الرتبة النماذج الكبيرة أكثر.
+\item لو بدأتا بالقرعة لكانت $BA\ne0$، فيتغيّر النموذج قبل أن يتعلّم شيئًا، ونخرّب ما تعلّمه في التدريب المسبق بإضافة عشوائيّة. بـ$B=0$ يبدأ من $\theta_0$ بالضبط (التمهيديّة \ref{lem:lora}(iii))، ويكفي أن تكون إحداهما غير صفر ليتحرّك الميل.
+\item بالقناع: $\Lc=-\log_2 0.9=0.152$ بتّ لكلّ حرف. وبلا قناع: $\frac{12\cdot1+7\cdot0.152}{19}=0.688$. الفرق كلّه من حروف السؤال.
+\item المتوسّط الهندسيّ $\sqrt{0.05\cdot0.8}=0.2<1/4$: نعم، $\Lc=-\tfrac12(\log_2 0.05+\log_2 0.8)=2.32>\log_2 4=2$، مع أنّه يصيب بثقة في نصف المواضع. الثقة الخاطئة في النصف الآخر تكفي.
+\item الميل $h\D+k(\D-\D_n)=0$، فـ$\D^*=\frac{k}{h+k}\D_n$. $\Lc_{\rm old}=\tfrac12h\big(\tfrac{k\D_n}{h+k}\big)^2$، و$\Lc_{\rm new}=\tfrac12k\big(\tfrac{h\D_n}{h+k}\big)^2$، ومجموعهما $\tfrac12\frac{hk}{h+k}\D_n^2\le\tfrac12h\D_n^2=\Lc_{\rm old}(\D_n)$. عند $h\to0$ (اتّجاه ليّن): $\D^*\to\D_n$ بلا ثمن. وعند $h\to\infty$ (صلب): $\D^*\to0$، والدرس لا يُتعلّم في هذا الاتّجاه.
+\item $\D^*=-(1,0.01)$، وزيادة الخسارة القديمة $\tfrac12(1/1+1/100)=0.505$. الاتّجاه الليّن يتحرّك $100$ ضعف الصلب، ويدفع $0.5$ من الثمن، والصلب $0.005$.
+\item $\mathrm H(Q)=\log_2100=6.64$ بتًّا للزوج، فالأرضيّة $6.64/20=0.33$ بتّ لكلّ حرف.
+\item مسألة مفتوحة للتجربة. القاعدة الجديدة تحتاج اتّجاهًا آخر في الإضافة، فتوقّع أن تحتاج رتبة أكبر أو خطوات أكثر، وقِس ذلك بالكلمات المخترعة لا بالمعروفة.
+\end{enumerate}
+
+\section*{معجم الأسماء}
+الرموز: \en{A} المعاجم الموحّدة (\en{ALECSO})، و\en{D} مجمع دمشق، و\en{S} معجم «سوار» لمصطلحات الذكاء الاصطناعيّ \cite{arabterm}. والشرطة: لا مدخل في المعاجم، فنذكر الاسم الإنجليزيّ معه ومصدر أجزائه.
+\begin{center}\small\begin{tabular}{@{}rllrll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+الأمر & \en{prompt} & \en{S} & التعلّم السياقيّ & \en{in-context learning} & \en{S}\\
+الأمر بأمثلة قليلة & \en{few-shot prompting} & \en{S} & التدريب المسبق & \en{pretraining} & \en{S}\\
+الضبط الدقيق & \en{fine-tuning} & \en{S} & ضبط التعليمات & \en{instruction tuning} & \en{S}\\
+القناع & \en{mask} & \en{A} & قاعدة الجداء & \en{product rule} & \en{D}\\
+النسيان الكارثيّ & \en{catastrophic forgetting} & \en{S} & التقريب التوافقيّ & \en{harmonic approximation} & \en{D}\\
+قانون هوك & \en{Hooke's law} & \en{A} & القوّة المعيدة & \en{restoring force} & \en{A}\\
+الإعادة & \en{replay, rehearsal} & \en{A} & الرتبة (رتبة المصفوفة) & \en{rank} & \en{A}\\
+التكيّف منخفض الرتبة & \en{low-rank adaptation} & \en{S} & الجداء الخارجيّ & \en{outer product} & \en{A}\\
+البعد الذاتيّ & \en{intrinsic dimension} & \en{--} & تلوّث البيانات & \en{data contamination} & \en{--}\\
+فرط التخصيص & \en{overfitting} & \en{S} & المثنّى، أداة التعريف & \en{dual, definite article} & \en{A}\\
+\bottomrule
+\end{tabular}\end{center}
+البعد الذاتيّ: «ذاتيّ» للخاصّيّة الذاتيّة (\en{intrinsic}) في معجم الفيزياء (\en{A})، و«البعد» (\en{A, D}). وتلوّث البيانات: «تلوّث» (\en{contamination}) في المعاجم الموحّدة (\en{A}).
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{brown} T. B. Brown \emph{et al.}, \emph{Language models are few-shot learners}, NeurIPS (2020), \href{https://arxiv.org/abs/2005.14165}{arXiv:2005.14165}.
+\bibitem{olsson} C. Olsson \emph{et al.}, \emph{In-context learning and induction heads}, Transformer Circuits Thread (2022), \href{https://arxiv.org/abs/2209.11895}{arXiv:2209.11895}.
+\bibitem{flan} J. Wei \emph{et al.}, \emph{Finetuned language models are zero-shot learners}, ICLR (2022), \href{https://arxiv.org/abs/2109.01652}{arXiv:2109.01652}.
+\bibitem{ouyang} L. Ouyang \emph{et al.}, \emph{Training language models to follow instructions with human feedback}, NeurIPS (2022), sections 3.2 (SFT data) and 3.5 (PPO-ptx), \href{https://arxiv.org/abs/2203.02155}{arXiv:2203.02155}.
+\bibitem{shi} Z. Shi, A. X. Yang, B. Wu, L. Aitchison, E. Yilmaz, A. Lipani, \emph{Instruction tuning with loss over instructions}, NeurIPS (2024), abstract, \href{https://arxiv.org/abs/2405.14394}{arXiv:2405.14394}.
+\bibitem{mccloskey} M. McCloskey, N. J. Cohen, \emph{Catastrophic interference in connectionist networks: the sequential learning problem}, Psychology of Learning and Motivation \textbf{24}, 109 (1989).
+\bibitem{robins} A. Robins, \emph{Catastrophic forgetting, rehearsal and pseudorehearsal}, Connection Science \textbf{7}, 123 (1995).
+\bibitem{ewc} J. Kirkpatrick \emph{et al.}, \emph{Overcoming catastrophic forgetting in neural networks}, Proc. Natl. Acad. Sci. USA \textbf{114}, 3521 (2017), \href{https://arxiv.org/abs/1612.00796}{arXiv:1612.00796}.
+\bibitem{lora} E. J. Hu \emph{et al.}, \emph{LoRA: low-rank adaptation of large language models}, ICLR (2022), \href{https://arxiv.org/abs/2106.09685}{arXiv:2106.09685}.
+\bibitem{biderman} D. Biderman \emph{et al.}, \emph{LoRA learns less and forgets less}, Trans. Mach. Learn. Res. (2024), abstract, \href{https://arxiv.org/abs/2405.09673}{arXiv:2405.09673}.
+\bibitem{aghajanyan} A. Aghajanyan, S. Gupta, L. Zettlemoyer, \emph{Intrinsic dimensionality explains the effectiveness of language model fine-tuning}, ACL (2021), abstract, \href{https://arxiv.org/abs/2012.13255}{arXiv:2012.13255}.
+\bibitem{lima} C. Zhou \emph{et al.}, \emph{LIMA: less is more for alignment}, NeurIPS (2023), \href{https://arxiv.org/abs/2305.11206}{arXiv:2305.11206}.
+\bibitem{sainz} O. Sainz \emph{et al.}, \emph{NLP evaluation in trouble: on the need to measure LLM data contamination for each benchmark}, Findings of EMNLP (2023), \href{https://arxiv.org/abs/2310.18018}{arXiv:2310.18018}.
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}.
+\end{english}\end{thebibliography}
+\end{document}
