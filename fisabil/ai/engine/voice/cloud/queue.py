@@ -3,6 +3,7 @@ JOB.json = {"queue": [{"lecture": "L13"}, {"lecture": "L04", "ids": [..], "first
 Every item of the queue takes the common settings and may change them. The results of a lecture go to OUT/LNN as soon as it is done
 (OUT/TAG with "tag": "L04a", so one lecture can be cut into parts that are kept one by one),
 so a computer stopped by the time limit keeps the lectures it finished. A job without "queue" goes to record.py unchanged.
+   python queue.py JOB.json part N OUT   with JOB.json = {"parts": [items as above], "machines": 6, "takes": 6, ...}: only part N, on one computer
    python queue.py merge IN OUT        puts the shares of every lecture together in OUT/LNN (or in OUT, for a job without a queue)"""
 import glob, json, os, shutil, subprocess, sys
 
@@ -17,7 +18,10 @@ if sys.argv[1] == 'merge':
         print('==', L, flush=True); subprocess.call([PY, D + '/record.py', 'merge', tmp, f'{out}/{L}'])
     sys.exit()
 
-J = json.load(open(sys.argv[1])); k, OUT = sys.argv[2], os.path.abspath(sys.argv[3])
+J = json.load(open(sys.argv[1]))
+if sys.argv[2] == 'part':                                                    # JOB.json part N OUT: one part of J["parts"] on one computer (the workflow gives each part its own job, at most J["machines"] at once)
+    item = J['parts'][int(sys.argv[3])]; OUT = os.path.abspath(sys.argv[4]); J = {'queue': [item], **{a: b for a, b in J.items() if a not in ('parts', 'machines')}, 'shards': 1}; k = '0'
+else: k, OUT = sys.argv[2], os.path.abspath(sys.argv[3])
 if 'queue' not in J: sys.exit(subprocess.call([PY, D + '/record.py', sys.argv[1], k, OUT]))
 W = os.environ.get('RUNNER_TEMP', '/tmp') + '/w'; os.makedirs(W, exist_ok=True)
 for item in J['queue']:

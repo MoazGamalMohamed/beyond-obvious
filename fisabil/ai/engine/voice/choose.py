@@ -24,6 +24,7 @@ def fair(r):
         wd, y = x.split(' ', 1); tan, end = re.search('\u0629[\u064b\u064c\u064d]$', wd), wd.endswith('\u0647\u0652')
         if tan and y.startswith('missing'): w -= 5
         elif end and y.startswith('t: '): w -= 4
+        elif tan and y.startswith('tanween'): w -= 1.5                                # pick.py: 1.5 for a tanween it did not hear; after ة both listeners never hear it
         elif (tan and re.match('[taiun]->', y)) or (end and re.match(r'[ah]->\+', y)): w -= min(2.5, .5 - .4 * float(y.split()[-1]))
     return max(0., w)
 

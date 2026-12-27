@@ -32,7 +32,8 @@ for d in (T, H, OUT): os.makedirs(d, exist_ok=True)
 sh(f'{PY} {E}/script.py {TOP}/{J["lecture"]}/script.txt {W}/all.json'); L = [l for l in json.load(open(f'{W}/all.json'))['lines'] if not J.get('ids') or l[0] in J['ids']][k::J['shards']]
 json.dump({'lines': L}, open(f'{W}/full.json', 'w'), ensure_ascii=False); say(len(L), 'lines,', J['takes'], 'takes each')
 sf.write(f'{W}/N_ref.wav', *sf.read(f'{V}/narrator.flac')); shutil.copy(f'{V}/narrator.txt', f'{W}/N_ref.txt')
-K = ','.join(str(J.get('first', 0) + i) for i in range(J['takes'])); need = len(L) * J['takes']; env = dict(VREF=W, NOTE='', MODE='ref', DEV='cpu', TH='4', N=str(J.get('n', 12)), HALF='1' if J.get('half') else '')
+BF16 = 'avx512_bf16' in open('/proc/cpuinfo').read(); HALF = '1' if J.get('half') and BF16 else ''; say('numbers of 16 bits' if HALF else 'numbers of 32 bits (this processor has no avx512_bf16: 16 bits would be 4-5 times slower)')
+K = ','.join(str(J.get('first', 0) + i) for i in range(J['takes'])); need = len(L) * J['takes']; env = dict(VREF=W, NOTE='', MODE='ref', DEV='cpu', TH='4', N=str(J.get('n', 12)), HALF=HALF)
 for again in range(3):                                                    # a second start picks up what a crash left out
     sh(f'{PY} {V}/say.py {W}/full.json {T} {K} > {W}/say.log 2>&1', env); print(open(f'{W}/say.log', errors='replace').read()[-700:]); have = len(glob.glob(T + '/*_*.wav')); say('recorded', have, 'of', need)
     if have >= need: break

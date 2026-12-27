@@ -1,4 +1,4 @@
-# Records the lines of one lecture, or a queue of lectures (engine/voice/cloud/queue.py), of the AI course on several free computers of GitHub at once (no graphics card). Started by a change of fisabil/ai/voice_job.json on the course branch.
+# Records the lines of one lecture, a queue of lectures, or a list of parts with one job each and at most "machines" jobs at once (engine/voice/cloud/queue.py), of the AI course on several free computers of GitHub at once (no graphics card). Started by a change of fisabil/ai/voice_job.json on the course branch.
 name: ai_voice
 on:
   push:
@@ -14,19 +14,24 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       shards: ${{ steps.p.outputs.shards }}
+      most: ${{ steps.p.outputs.most }}
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: fisabil/ai/voice_job.json
           sparse-checkout-cone-mode: false
       - id: p
-        run: echo "shards=$(jq -c '[range(.shards)]' fisabil/ai/voice_job.json)" >> "$GITHUB_OUTPUT"
+        run: |
+          J=fisabil/ai/voice_job.json
+          echo "shards=$(jq -c 'if .parts then [range(.parts | length)] else [range(.shards)] end' $J)" >> "$GITHUB_OUTPUT"
+          echo "most=$(jq -c 'if .parts then (.machines // 6) else .shards end' $J)" >> "$GITHUB_OUTPUT"
   record:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
       fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.most) }}
       matrix:
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
@@ -68,7 +73,10 @@ jobs:
         timeout-minutes: 315
         env:
           PYTHONUNBUFFERED: "1"
-        run: python fisabil/ai/engine/voice/cloud/queue.py fisabil/ai/voice_job.json ${{ matrix.shard }} "$RUNNER_TEMP/out"
+        run: |
+          J=fisabil/ai/voice_job.json
+          if jq -e .parts $J > /dev/null; then python fisabil/ai/engine/voice/cloud/queue.py $J part ${{ matrix.shard }} "$RUNNER_TEMP/out"
+          else python fisabil/ai/engine/voice/cloud/queue.py $J ${{ matrix.shard }} "$RUNNER_TEMP/out"; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
