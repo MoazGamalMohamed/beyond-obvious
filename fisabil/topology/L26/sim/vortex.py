@@ -44,6 +44,28 @@ def halves(A, x, y, V):
     return E, np.array(out).T
 
 
+def carry(W, Rad, steps, turn=1., keep=None):
+    """the two vortices on a circle of radius Rad are carried round by turn * 180 degrees; returns <first halves | carried halves>, the smallest overlap of two neighbouring steps, the largest splitting, the smallest next level"""
+    first = prev = None; mn, split, nxt = 1., 0., 9.
+    for k in range(steps + 1):
+        p = np.pi * turn * k / steps; V = [(-Rad * np.cos(p), -Rad * np.sin(p)), (Rad * np.cos(p), Rad * np.sin(p))]; A, x, y = plane(W, V); E, u = low(A, 4); split, nxt = max(split, abs(E[1])), min(nxt, abs(E[2]))
+        if first is None: first = prev = halves(A, x, y, V)[1]
+        else: q = real2(u[:, :2]); a, s, b = np.linalg.svd(q.T @ prev); mn = min(mn, s.min()); prev = q @ (a @ b)
+        if keep is not None and k % keep[1] == 0: keep[0].append((V, (prev[::2] ** 2 + prev[1::2] ** 2).T.reshape(2, W, W)))
+    return first.T @ prev, float(mn), float(split), float(nxt)
+
+
 if __name__ == '__main__':
-    R = {}; W = 30
-    for name, V in (('none', []), ('one', [(0., 0.)]), ('two', [(-7., 0.), (7., 0.)])): A, x, y = plane(W, V); E, _ = low(A, 8); print('%-5s levels nearest to zero:' % name, np.round(np.sort(E), 5))
+    out = sys.argv[1]; R = {}; W = 36
+    for name, V in (('none', []), ('one', [(0., 0.)]), ('two', [(-8., 0.), (8., 0.)])):
+        A, x, y = plane(W, V); E, u = low(A, 14); e = np.sort(abs(E))[::2]; R[name] = dict(levels=e.tolist()); q = real2(u[:, :2]); w = (q[::2] ** 2 + q[1::2] ** 2).sum(1)
+        in_ = [float(w[np.hypot(x - X, y - Y) < 6].sum()) for X, Y in V]; R[name]['inside'] = in_; R[name]['edge'] = float(w[np.maximum(abs(x), abs(y)) > W / 2 - 6].sum())
+        print('%-5s levels: ' % name, e.round(4), ' divided by the step: ', (e / (2 * e[0] if name == 'none' else e[1])).round(2), ' the pair nearest to zero: in the vortices', np.round(in_, 2), 'at the edge %.2f' % R[name]['edge'])
+    D = []
+    for d in range(3, 23): A, x, y = plane(W, [(-d / 2, 0.), (d / 2, 0.)]); E, _ = low(A, 4); D.append([d, float(abs(E[0])), float(abs(E[2]))])
+    D = np.array(D); R['apart'] = D.tolist(); f = np.polyfit(D[4:, 0], np.log(np.maximum(D[4:, 1], 1e-14)), 1); R['decay'] = float(-1 / f[0]); print('splitting against distance:', [(int(a), '%.1e' % b) for a, b, _ in D], 'falls by e every %.2f rooms' % R['decay'])
+    json.dump(R, open(out, 'w')); W, Rad = 28, 7.
+    for name, turn, n in (('half', 1., 90), ('other', -1., 90), ('full', 2., 180)): M, mn, s, g = carry(W, Rad, n, turn); R[name] = dict(M=M.round(4).tolist(), overlap=mn, split=s, next=g, W=W, R=Rad, steps=n); print('%-5s turn' % name, M.round(4).tolist(), 'smallest overlap %.3f, largest splitting %.1e, next level %.4f' % (mn, s, g)); json.dump(R, open(out, 'w'))
+    A, x, y = plane(W, [(-Rad, 0.), (Rad, 0.)]); _, H = halves(A, x, y, [(-Rad, 0.), (Rad, 0.)]); K = []; carry(W, Rad, 96, 1., (K, 2)); mx = max(p.max() for _, p in K)
+    R['film'] = dict(W=W, R=Rad, where=[[[round(c, 3) for c in v] for v in V] for V, _ in K], p=[[(99 * np.sqrt(q / mx)).round().astype(int).ravel().tolist() for q in p] for _, p in K])
+    json.dump(R, open(out, 'w'))
