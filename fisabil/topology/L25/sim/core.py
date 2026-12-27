@@ -5,6 +5,7 @@ All pairs carry the momentum hbar q. An excitation in the direction theta then c
 series  for small D and q it must become  D^2 [ ln(T / T_c) + X^2 q^2 ] + (b / 2) D^4 ;  the numbers X^2 and b are read off from the full sum
         Formulas (Gorkov 1959): b = 7 zeta(3) / (8 pi^2 T^2),  X^2 = 7 zeta(3) / (48 pi^2) (hbar v / T)^2 in three dimensions
 depth   D(T) of the full sum against the root of the short formula near T_c: D^2 = -ln(T / T_c) / b
+curves  F(D, 0) of the full sum at T = .9, 1, 1.1: the bowl that turns into a bowl with a hill in its middle
 size    xi_0 = hbar v / (pi D(0)) against X at T_c: X / xi_0 = .74
 Units: T_c = 1, hbar v = 1, k_B = 1."""
 import json, sys
@@ -38,4 +39,5 @@ def best(T):
 
 
 rows = [[float(t), float(best(t)), float(np.sqrt(-np.log(t) / fb))] for t in (.05, .3, .5, .7, .8, .9, .95, .98)]; R['depth'] = rows; print('T / T_c, D of the full sum, D of the short formula'); [print('  %.2f  %.4f  %.4f' % tuple(r)) for r in rows]
-D0 = rows[0][1]; R['size'] = dict(D0=D0, ratio=float(np.sqrt(X2) * np.pi * D0)); print('D(0) / T_c = %.4f; X / xi_0 = %.4f (tables: .74)' % (D0, R['size']['ratio'])); json.dump(R, open(sys.argv[1], 'w'))
+D0 = rows[0][1]; R['size'] = dict(D0=D0, ratio=float(np.sqrt(X2) * np.pi * D0)); print('D(0) / T_c = %.4f; X / xi_0 = %.4f (tables: .74)' % (D0, R['size']['ratio']))
+g = np.linspace(0, 1.2, 25); R['curves'] = dict(D=g.tolist(), T=[.9, 1., 1.1], F=[[float(F(d, 0, t)) for d in g] for t in (.9, 1., 1.1)]); json.dump(R, open(sys.argv[1], 'w'))

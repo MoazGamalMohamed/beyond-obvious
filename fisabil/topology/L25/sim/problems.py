@@ -59,7 +59,7 @@ R['p7'] = r; print('p7: three rooms, splitting and |mu1 mu2 mu3| / 4:', [[float(
 
 # p8
 rng = np.random.default_rng(3); r = []
-for W in (4., 6., 8., 14.):
+for W in (3., 4., 5., 6., 7., 8., 9., 10., 12., 14.):
     n = 80; g = []
     for _ in range(300): M = np.diag(-W * (rng.random(n) - .5)) - 2 * np.eye(n, k=-1); g.append(-np.log(np.linalg.norm(solve_triangular(M, np.eye(n), lower=True), 2)) / n)      # smallest singular value from the inverse, which is a table of products without cancellation
     r.append([W, float(np.mean(g)), float(min(0, np.log(W / 4) - 1))])

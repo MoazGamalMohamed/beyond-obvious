@@ -12,7 +12,7 @@ const counts = () => {
 };
 // ---- 002: three electrons, three prices ----
 const paris = () => {
-  const t = B.T; page(9, null); const c = fade('002', 'w3', .6); card('grain', 330, 400, 520, c); src(A`بلّورة رصاص تحت المجهر النفقيّ الماسح`, 330, 740, c, 40); src(M`\mathrm{Vlaic\ et\ al.,\ Nat.\ Commun.\ 8,\ 14549\ (2017)}`, 330, 794, c, 34); put(A`باريس 2017`, 330, 920, 84, { al: 'c', c: K.y, a: fade('002', 'w6', .5) });
+  const t = B.T; page(9, null); const c = fade('002', 'w3', .6); card('grain', 330, 400, 520, c); src(A`بلّورة رصاص تحت المجهر النفقيّ الماسح`, 330, 740, c, 40); src(M`\mathrm{Vlaic\ et\ al.,\ Nat.\ Commun.\ 8,\ 14549\ (2017)}`, 352, 794, c, 31); put(A`باريس 2017`, 330, 920, 84, { al: 'c', c: K.y, a: fade('002', 'w6', .5) });
   const Y0 = 900, S = 940, [a, b, d] = waits(1.4), L = [[1590, a, 'w20', A`الأوّل`, A`رخيص`, 'w21'], [1255, b, 'w22', A`الثاني`, A`غالٍ`, 'w23'], [920, d, 'w24', A`الثالث`, A`رخيص`, 'w25']]; line([[760, Y0], [1760, Y0]], { c: '#8fb3c4', w: 6, a: fade('002', 'w11', .5) });
   L.forEach(([x, v, c1, n, m, c2], i) => { const p = ss(0, 1, q('002', c1, .7)), dear = i === 1, H = S * v * p, e = q('002', 'w11', .5 + .3 * i); if (e > 0) electron(x, Y0 - H - 62 - 10 * Math.abs(Math.sin(t * 2 + i)), 44, { a: cl(e), look: [0, dear && p > .6 ? -.6 : .2] }); if (p > 0) { rrect(x - 88, Y0 - H, 176, H, 8, dear ? '#c4362c' : '#3f8fb0'); num(v.toFixed(2), x, Y0 - H / 2 + 24, 70, { al: 'c', a: cl(3 * p - 2) }); } put(n, x, Y0 + 88, 72, { al: 'c', a: cl(e) }); wr(m, x, 226, 92, '002', c2, { al: 'c', c: dear ? K.r : '#8fd0ec' }); });
   put(A`الثمن بالفولت`, 1850, 1050, 46, { al: 'r', c: K.s, a: fade('002', 'w16', .5) });
