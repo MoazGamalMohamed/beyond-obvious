@@ -1,7 +1,7 @@
 """run_all.py: the whole computer part of Lecture 21 in one run: data, simulations, figures, written notes.
    python run_all.py [OUT]            everything, about ten minutes
    python run_all.py [OUT] stored     no simulation: figures and notes from the full results kept in the folder results
-Everything lands in OUT (default: out): checks, depth, neighbours, pronoun (.json), the figures as PDF and PNG, notes.pdf.
+Everything lands in OUT (default: out): checks, more, depth, neighbours, pronoun (.json), the figures as PDF and PNG, notes.pdf.
 To change the experiment, change the numbers named in CODE_README.md in the files in sim/ and run this again.
 Needs Python 3 with numpy, torch, matplotlib. The PDF also needs XeLaTeX; without it this last step is skipped."""
 import glob, json, os, shutil, subprocess, sys, time
@@ -13,11 +13,11 @@ def run(title, *cmd, cwd=None):
     t = time.time(); print('\n== ' + title, flush=True); subprocess.run([str(c) for c in cmd], check=True, cwd=cwd); print('   %.0f s' % (time.time() - t), flush=True)
 
 
-SIM = lambda n: os.path.join(HERE, 'sim', n); IN = lambda n: os.path.join(OUT, n + '.json'); NAMES = ('checks', 'depth', 'neighbours', 'pronoun')
+SIM = lambda n: os.path.join(HERE, 'sim', n); IN = lambda n: os.path.join(OUT, n + '.json'); NAMES = ('checks', 'more', 'depth', 'neighbours', 'pronoun')
 if stored:
     for n in NAMES: shutil.copy(os.path.join(HERE, 'results', n + '.json'), OUT)
 else:
-    for n, t in (('checks', 'the theorems against numbers'), ('depth', 'looks on looks, with and without adding'), ('neighbours', 'who is before me, who is after me'), ('pronoun', 'the bag and the car')): run(t, sys.executable, SIM(n + '.py'), IN(n))
+    for n, t in (('checks', 'the theorems against numbers'), ('more', 'a word with two meanings, turning instead of adding'), ('depth', 'looks on looks, with and without adding'), ('neighbours', 'who is before me, who is after me'), ('pronoun', 'the bag and the car')): run(t, sys.executable, SIM(n + '.py'), IN(n))
 run('figures', sys.executable, os.path.join(HERE, 'notes', 'figs.py'), OUT, OUT)
 if shutil.which('xelatex'):
     shutil.copy(os.path.join(HERE, 'notes', 'notes.tex'), OUT)

@@ -16,6 +16,8 @@ Needed: Python 3 with numpy, scipy, torch, matplotlib. No graphics card, no data
 | sim/pronoun.py | the bag and the car: one look, two looks | d, STEPS, layers, heads |
 | sim/depth.py | looks on looks, with and without adding | L, d |
 | sim/checks.py | the theorems against numbers that do not use them, numbers of the solved problems | |
+| sim/more.py | one look with the real arrows of Lecture 17 on a word with two meanings; the score after turning the question and the key | the sentences, d |
+| sim/arrows17.json | the arrows of nineteen words from Lecture 17 (learned from Arabic Wikipedia, text CC BY-SA) | |
 | notes/figs.py | the figures | colours, ranges |
 | notes/notes.tex | the written lecture with all proofs and solutions | |
 
@@ -24,6 +26,7 @@ Needed: Python 3 with numpy, scipy, torch, matplotlib. No graphics card, no data
 | Check | Program | Expected |
 |---|---|---|
 | shuffled words, shuffled answers | equal to 1e-15 | equal |
+| both places moved together after turning, 2000 random pairs | the score changes by less than 1e-11 | 0 |
 | a head written by hand finds the word before it | 399 of 399 places | all |
 | tables that let one head answer both questions | none for 21 choices of the weights | none |
 | one head: before, after | 12 %, 100 % (or the other way round) | one side only |

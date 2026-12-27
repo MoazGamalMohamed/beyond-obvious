@@ -26,5 +26,5 @@ f, a = plt.subplots(figsize=(4.8, 3.2))
 for k, s, c, t in (('chain', 'o', O, 'plain network'), ('back', 's', B, 'plain network that looks back')): v = np.array(L[k][::-1]); i = np.arange(len(v)); ok = v > 1e-24; a.semilogy(i[ok][::3], v[ok][::3], s + ':', c=c, label=t, **{**PT, 'ms': 4})
 a.set(xlabel='steps back from the end of the text', ylabel=r'length of $\partial L/\partial\mathbf{h}_t$', xlim=(-1, 62), ylim=(1e-24, 1e5)); a.legend(loc='lower right', bbox_to_anchor=(1, .45)); save(f, 'back')
 # ---- how much each can carry
-f, a = plt.subplots(figsize=(4.8, 3.2)); R = np.array(Z['30']); a.semilogx(R[:, 0], 100 * (1 - R[:, 2]), 's:', c=B, label='attention', **PT); a.semilogx(R[:, 0], 100 * (1 - R[:, 1]), 'o:', c=O, label='Hopfield (one table)', **PT); a.axvline(Z['rule30'], c='k', ls='--', lw=.9); a.text(Z['rule30'] * .75, 60, r'$\ln 2/P$', ha='right')
+f, a = plt.subplots(figsize=(4.8, 3.2)); R = np.array(Z['30']); a.semilogx(R[:, 0], 100 * (1 - R[:, 2]), 's:', c=B, label='attention', **PT); a.semilogx(R[:, 0], 100 * (1 - R[:, 1]), 'o:', c=O, label='Hopfield (one table)', **PT); a.axvline(Z['rule30'], c='k', ls='--', lw=.9); a.text(Z['rule30'] * .8, 13, r'$\ln 2/P$', ha='right')
 a.set(xlabel='pictures kept, $n$', ylabel='found without error (%)', ylim=(0, 109)); a.legend(loc='center', bbox_to_anchor=(.5, .4)); save(f, 'many')
