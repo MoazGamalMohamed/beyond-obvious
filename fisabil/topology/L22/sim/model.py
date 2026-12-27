@@ -56,9 +56,7 @@ def dice(h, rng, size, centre=False):
 
 def bloch(h, k):
     """H(k) for an array of momenta (..., 3) (or (..., 2) for a sheet)."""
-    k = np.asarray(k, float); n = next(iter(h.values())).shape[0]; H = np.zeros(k.shape[:-1] + (n, n), complex)
-    for d, x in h.items(): H += np.exp(-1j * (k @ np.array(d, float)))[..., None, None] * x
-    return H
+    k = np.asarray(k, float); X = np.array(list(h.values())); f = np.exp(-1j * (k @ np.array(list(h), float).T)); return (f @ X.reshape(len(X), -1)).reshape(k.shape[:-1] + X.shape[1:])
 
 
 def direct(h, k):
@@ -66,11 +64,14 @@ def direct(h, k):
     E = np.linalg.eigvalsh(bloch(h, k)); n = E.shape[-1] // 2; return E[..., n] - E[..., n - 1]
 
 
-def gap(h, M=14, best=6):
-    """smallest direct gap of the crystal: a grid, then the lowest places are followed down."""
+def gap(h, M=14, best=10):
+    """smallest direct gap of the crystal: a grid, then every dip of the grid (the deepest first) is followed down."""
     from scipy.optimize import minimize
-    g = 2 * np.pi * np.arange(M) / M; K = np.stack(np.meshgrid(g, g, g, indexing='ij'), -1).reshape(-1, 3); D = direct(h, K); low = []
-    for i in np.argsort(D)[:best]: low.append(minimize(lambda k: float(direct(h, k)), K[i], method='Nelder-Mead', options=dict(xatol=1e-5, fatol=1e-7, maxiter=600)).fun)
+    g = 2 * np.pi * np.arange(M) / M; K = np.stack(np.meshgrid(g, g, g, indexing='ij'), -1); D = direct(h, K); dip = np.ones(D.shape, bool)
+    for a in range(3):
+        for s in (1, -1): dip &= D <= np.roll(D, s, a)
+    K = K[dip]; low = []
+    for i in np.argsort(D[dip])[:best]: low.append(minimize(lambda k: float(direct(h, k)), K[i], method='Nelder-Mead', options=dict(xatol=1e-6, fatol=1e-8, maxiter=500, initial_simplex=K[i] + .2 * np.vstack([np.zeros(3), np.eye(3)]))).fun)
     return min(low)
 
 
