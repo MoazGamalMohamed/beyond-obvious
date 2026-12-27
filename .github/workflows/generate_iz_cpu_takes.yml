@@ -63,6 +63,8 @@ jobs:
         # the take runs niced, and if memory runs out the kernel kills the take, not the runner.
         run: |
           echo 500 > /proc/self/oom_score_adj || true
+          # Dec 27: hung takes sit at load ~1.3 with steady memory (no swapping), so log the CPU model and bf16 support
+          echo "cpu:$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2) nproc=$(nproc) bf16=$(grep -m1 -o -w -E 'avx512_bf16|amx_bf16' /proc/cpuinfo | head -1)"
           # Dec 25: memory log once a minute, to see whether the hung takes (silent in "Generating audio") are swapping
           ( while sleep 60; do echo "mem $(date -u +%H:%M) $(free -m | awk '/Mem/{printf "used=%s avail=%s ", $3, $7} /Swap/{printf "swap=%s", $3}') load=$(cut -d" " -f1 /proc/loadavg)"; done ) &
           MEMLOG=$!
