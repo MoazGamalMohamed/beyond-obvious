@@ -1,0 +1,109 @@
+@S0 One sheet and two sheets
+001|Seattle, in the United States, 2017. A crystal we know from Lecture 19, made of tungsten and tellurium. They peeled it like an onion, down to a single sheet, three atoms thick.
+002|And they made two pieces. The first from a single sheet. The second from two sheets, one on top of the other. In a warm room the second conducts twice as much as the first. One and one make two. Nothing strange about that.
+003|Then they cooled both of them, and the inside of both fell asleep. In the single sheet the edge went on conducting. That is what we expect from a Kramers pair.
+004|And in the two sheets? Silence! Nobody was left walking on the edge. They put a conductor on top of a conductor, and out came an insulator. One and one make zero!
+005|Have you ever seen anything that adds like this? Yes, in every house: the light switch. Press it once and the light comes on. Press it twice, and it is as if you had never touched it. It does not remember how many times. It remembers one question only: even, or odd?
+006|We have already seen this arithmetic at the edge: one pair stays, and two pairs are lost. But an edge is broken and dirty, and no edge is like its sister. And yet the answer does not change! So it must be written inside.
+007|So where does the crystal write its answer? And how do we read it without looking at the edge?
+008|The road has five steps. We count the lines at the edge. Then we go inside and follow two partners. Then we ask: where is the middle between them? Then we read four signs. Then we enter the laboratories.
+@S1 The knots
+101|What do we want now? We want a count that no change of the edge can spoil.
+102|We draw the energy of every street against its momentum. Momentum is an angle on a ring, and the film run backwards reverses it. So the left half of the picture is the film of the right half. One half is enough for us.
+103|And on the ring there are two special points, each of them its own film. Zero. And half a turn, because whoever goes half of it to the right meets whoever goes half of it to the left. Their name: the time-reversal invariant momenta.
+9103|Time reversal invariant momenta.
+104|At these two points the state meets its film: a Kramers pair. So every two lines there are tied in a knot, and only a magnet can untie it.
+105|Between the two points the film sits in the other half of the picture. So there are no knots. Every line walks alone, from the knots at the start to the knots at the end.
+106|And the two partners have two ways before them. They may part, and then come back to each other. Or everybody may change partners, as in a dance that each one begins with one partner and ends with another.
+107|We draw a horizontal line in the gap, and count how many times it cuts the streets between the two points. If they came back: zero, or two. If they changed partners: one, or three.
+108|Now tear down the edge, and build it again as you like. All the streets bend. But whoever climbs above the line and comes down again cuts it twice. And when a knot passes from above the line to below it, it drags two streets along.
+109|So the number changes two by two. Odd stays odd, and even stays even!
+110|So we write: one for odd, zero for even. The letter is nu, and it knows only these two numbers. Its name: the Z two invariant.
+9110|The Z two invariant.
+111|We ask the computer. Two sheets of the same crystal, so there are two pairs at the edge. Then we build bridges between them, and make them stronger little by little.
+112|The knots remain. But the lines used to cross away from the knots, and there nobody guards them. So the crossings opened, and the partners went back to each other. The edge fell silent!
+113|Question: there are seven pairs at the edge. We strengthen the bridges as we like. How many pairs remain, at the very least?
+114|One! Six of them go two by two. And the seventh finds nobody to go with.
+@S2 The two partners
+201|What do we want now? We want the same answer from a sheet that has no edge.
+202|We have a road we have tried before, in Lecture 13. We fix the momentum to the right at one number, and what remains of the sheet is a row of houses. The momentum to the right is a handle that changes the bridges of the row.
+203|In every house we used to have one packet, and its place was the Berry phase divided by a full turn. But today there are two packets in every house, because every state has its film.
+204|What does the film run backwards do to a place? Nothing at all! In it the ball passes through the same places, and only its velocity is reversed. So the two partners are in the same place, but at opposite momenta.
+205|So whatever the first one walks in one half of the turn, the second one gives back in the other half. The total over the whole turn is the Chern number. And here it is zero, always. It tells us nothing!
+206|The trick is not to finish the turn. We stop at half of it! There we find the second special point. And there, as at the start, the two packets sit in the same place.
+207|Between the start and the half there are two ways once more. The two packets may part and come back. Or one may go up and the other down, and each of them meets a partner from the neighbouring house!
+208|And we count as before. We draw a line from the start to the half, and count how many packets it meets on its way: odd, or even.
+209|We ask the computer. Two crystals without an edge. We turn the handle half a turn, and draw the places of the packets.
+210|In the first crystal the partners were exchanged. In the second they parted a little and came back. Now we cut a strip from each crystal, to see its edge. The first has a pair, and the second is silent!
+211|Is it a coincidence? Here is the proof. At the end of the sheet we build a hill that climbs slowly, until it is higher than the gap.
+212|And on a gentle slope the energy of a packet is the height of its place, nothing more. So the picture of the places becomes the picture of the energies! Then we make the slope steeper, until it becomes a wall. And this is the edge.
+213|Watch the computer do it. The lines bend, and the knots remain knots. And we have proved: as long as there are knots, odd stays odd.
+214|So the count inside is the count at the edge. This is the bulk-boundary correspondence of Lecture 9. But here it does not ask how many. It asks: even, or odd?
+215|Question: a dirty sheet, with its rocks everywhere. There is no momentum in it, and no handle. What do we use instead?
+216|We roll it into a tube, and pass a flux through it, from zero to half a quantum. The film of one half is minus one half, and the difference is one flux quantum, which the electron does not see. So one half is its own film too! And the count is as it was.
+@S3 The middle
+301|What do we want now? We want an equation. For following the two partners is tiring: whenever they come close, we no longer know who is who.
+302|Imagine two friends running on a circular track. They start from the same place, and they arrive at the same place. With them runs a third, always in the middle between them.
+303|If one of them comes back to the other, the third is with them. But if each of them went round one side, and they met on the far side, then the third stands alone, exactly opposite to them!
+304|And the beauty of it: the third does not ask who is who. His place is half the sum of the two places, and a sum does not care about the order.
+305|In the crystal we carry the two states together, one full turn along the momentum of the row. They come back mixed with each other. And we write what happened to them in a matrix, whose name is the Wilson loop.
+9305|The Wilson loop.
+306|Its two eigenvalues are two clock hands that point to the two places. Its determinant is their product: one hand, whose angle is the sum of the two angles. And half of this angle is the square root.
+307|And a root has two signs: plus and minus. They are the two middles on the track: the near one, and the opposite one. So we set out with the two friends, and walk with the root step by step, without jumping.
+308|And where do the two friends stand at the special point? We write a table: we multiply the two states by their two films. A state and its film are orthogonal, so there are two zeros on the diagonal. And in the other two corners: a number, and minus that number.
+309|And the determinant of this table is the square of that number! So the number is a root as well, but here it is the crystal that chose the sign. From it we know the place of the two friends. Its name comes from the German mathematician Pfaff: the Pfaffian.
+9309|The Pfaffian.
+310|So we divide the root that we walked with by the Pfaffian. Plus: the third is with them. Minus: the third is opposite to them.
+311|And the sheet has two momenta: the momentum to the right, and the momentum of the row. Each of them is zero, or half a turn. So it has four points. We multiply their signs, and if minus comes out, nu is one. Fu and Kane wrote it in 2006.
+312|And a single sign has no meaning. If we change the clocks of the states, and that is a convention nobody can measure, the signs flip two by two. And the product does not change.
+313|We ask the computer. A hundred crystals, with bridges thrown by dice. And four programs, none of which knows the others. One counts the crossings. One asks about the middle. One adds up the tiles. And one solves the Schrödinger equation at the edge.
+314|A hundred crystals, and they did not disagree about a single one!
+315|Question: one friend stands still, and the other runs two full turns around the track, then stops with him. Where is the third?
+316|With them! He walked half of what the friend walked: one full turn. So two turns are as if they had never been. It is the light switch: one and one make zero!
+@S4 Four signs
+401|What do we want now? We want the shortest road: four points, and no walking between them.
+402|And this is possible if the crystal has a centre of symmetry. We start from any atom, pass through the centre, and find on the other side an atom just like it.
+403|Turning everything through the centre reverses both place and momentum. The film reverses momentum alone. We do both together: the momentum is as it was, and only the place is reversed.
+404|So at every momentum the two friends are on the two sides of the centre, at the same distance from it. The third does not move! And we do not need to walk with him.
+405|One question remains: where do they meet? Their place equals minus itself. So it is the middle of the house, or the wall. They are the twins of Lecture 8! If they meet where they set out, the answer is even. Otherwise it is odd.
+406|And who tells us where? The cloud! We turn the round one through the nucleus, and it comes back as it was: plus. We turn the one with two lobes, and the lobes change places: minus. The name of this sign is parity.
+9406|The parity eigenvalue.
+407|And what has the sign to do with the place? Take a wave whose sign alternates between a house and its neighbour, and turn it through the middle of a house. If our packets sit in the middles of the houses, nothing changes. If they sit on the walls, every plus becomes a minus.
+408|So this is the whole rule: we multiply the four signs together. Plus, so even. Minus, so odd. Fu and Kane wrote it in 2007.
+409|Let us try it on the sandwich from Würzburg. In the thin one the two-lobed cloud is below at all the points: four minuses, and their product is plus. Even. In the thick one the two lifts have exchanged places in the middle of the map alone: one plus, and three minuses. Odd!
+410|We ask the computer. We lower m slowly, and the lifts exchange places at the points, one after another. And each time we draw the edge of the strip.
+411|One sign changed: a pair was born. Then two changed together: the pair stayed. Then the fourth changed: it vanished! And at every change the gap closed for a moment.
+412|But the real sandwich has no centre, because mercury is not like its neighbour. So the signs are lost! But the answer remains. As long as the gap stays open, the partners cannot be exchanged. And we go back to counting, for it needs no centre.
+413|Question: we put two identical sheets one on top of the other. What becomes of the signs?
+414|Each of them is multiplied by itself. And minus times minus is plus. So they are all plus, and the answer is even. We knew it from the inside, and we never saw an edge!
+@S5 In the laboratories
+501|What do we want now? We want to go back to Seattle, with our arithmetic in our hands.
+502|These are their numbers. In a warm room the two sheets have twice the value of the single one. Then we cool down. At a hundred degrees above absolute zero the single sheet stops falling: this is its edge. And the two sheets go on falling, until they are below it!
+503|And they wrote the reason in their paper: in two sheets, an electron can turn back if it changes its sheet. These are the bridges we have seen.
+504|Then a team from Shanghai and Taipei calculated this same crystal, atom by atom. And they counted as we counted: the places of the packets, and a blue line that cuts them. One sheet: odd. Two sheets: even. Three: odd!
+505|But at Cornell we saw pairs living together! Were we wrong? No. There the bridges do not turn the arrows. Whoever wants to go back must flip his arrow, and finds nobody to flip it for him. So all of them stay.
+506|So keep this rule: what is conserved decides how we count. If the arrow is conserved, all the whole numbers. If only time reversal is there, even or odd. And we shall collect all the cases in one table, in Lecture 27.
+507|Then they opened the whole notebook of crystals: ninety-six thousand pages. They asked the symmetry on each one of them. And more than half of them came out topological! They were on the shelves, and nobody had asked them.
+508|Question: we bring a magnet close to the single sheet. What does nu become?
+509|Neither zero nor one! The question itself is lost. For the magnet unties the knots. And there is no dance without pairs.
+510|And now we answer. Where does the crystal write its answer? In the places of its packets. We turn the handle half a turn. If the partners were exchanged, there is a pair at the edge that nothing can erase. And two sheets exchange twice, so it is as if they had not exchanged at all.
+@S6 The whole board
+601|And now we look at the whole board.
+602|At two special points the lines meet in knots. Remember the dance.
+603|And inside there are two packets, which part and meet. Remember to stop at half a turn.
+604|And the middle between them knows the answer. Remember the third friend.
+605|And if the crystal has a centre, the third stands still, and four signs are enough. Remember the two clouds.
+606|And the whole idea in one sentence: time reversal ties the states into pairs, and the crystal keeps one question: did the partners change an odd number of times?
+607|And now the ledger of debts. Today we struck out the debt of Lecture 19: zero or one, how do we read it from the inside?
+608|And we added to the ledger: a cube has eight points, so how many answers are in them? It is due at our next meeting.
+609|And answer from memory. Why does a knot sit at half a turn, and not at a quarter?
+610|Because the half is its own film. But the film of the quarter is minus the quarter, in the other half of the picture.
+611|And why is the Chern number not enough for us?
+612|Because it adds up the whole turn, and whatever a packet walks, its partner gives back.
+613|And there are two pairs at the edge of the two sheets. So why does it fall silent?
+614|Because their lines cross outside the knots, and there nobody guards them.
+615|Today's papers are six. The first and the second are by Fu and Kane, with the middle, and then the four signs. The third has the counting of the packets.
+616|The fourth is from Seattle, with the one sheet and the two sheets. The fifth has the calculation atom by atom. And the sixth is the notebook of crystals.
+617|And with the lecture comes its file: all the proofs, the simulations, and the problems with their solutions.
+618|Today we lived in a sheet: two momenta, four points, and one answer. But the crystal that we hold in our hands has a height as well. So the points are eight, and the edge has become a surface.
+619|So who lives on this surface? We answer at our next meeting. Until then.
