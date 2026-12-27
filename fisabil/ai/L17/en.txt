@@ -24,6 +24,7 @@
 302|So we play a game. We give a neuron a word and a neighbour, and ask: is this neighbour from the text or from the lot? For every true pair there are five from the lot.
 303|The word has an arrow, and the neighbour has an arrow. The neuron takes their dot product, and the sigmoid turns it into a probability.
 304|The loss is the surprise, and all the arrows are knobs. The two arrows of a true pair come closer. The two arrows of a pair from the lot move apart.
+354|In science, such knobs are called parameters.
 305|A question. We played until there was nothing left to learn. What probability should the neuron give to a certain pair?
 306|We count. The true ones arrive in proportion to their chance in the text. The others arrive in proportion to five times their chance in the lot. So the probability is the true ones over the total.
 307|We set it equal to the sigmoid. Out comes: the product equals the logarithm of the ratio, minus the logarithm of five. It is the ratio that we wanted!
