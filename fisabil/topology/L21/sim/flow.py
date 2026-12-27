@@ -111,6 +111,7 @@ if __name__ == '__main__':
         out[name] = r; print(name, 'gap', r['gap'], 'odd (1) or even (0) by crossings', r['nu'], 'by the formula', r['formula'], '; pair at k = 0:', np.round(np.mod(L[0], 1), 3), ' at pi:', np.round(L[-1], 3), '; distance of the partners at 0 and pi %.1e' % r['kramers'], '; turning part of the bridges', r['turns'], flush=True)
     for c in np.round(np.linspace(0, .36, 13), 3):                          # the same sheet twice: the bridge between them grows
         h = twin(c, .1 * c / .28); q = dict(c=float(c), **lines(h, H[::2], 24), **{'lv_' + x: y for x, y in levels(h, H[::2], 24, n=7).items()}); q['open'] = round(edge_gap(h, H[::2]), 3); out.setdefault('join', []).append(q)
+    fine = np.linspace(0, np.pi, 201); out['pictures'] = dict(k=np.round(fine, 5).tolist(), at={str(c): lines(flow_twin, fine, 24) for c, flow_twin in ((c, twin(c, .1 * c / .28)) for c in (0., .24))})      # the same border at two bridges on a fine grid, for the notes
     print('two sheets: bridge and gap of the upper border', [(q['c'], q['open']) for q in out['join'][::4]], flush=True)
     for name, h in (('odd', odd()), ('even', even_())):
         w = [12, 10, 8.5, 7, 6, 5, 4.2, 3.5, 3, 2.5, 2, 1.6, 1.3, 1]; A = align([[[x for x in ramp(h, k, v) if .002 < x < .998] for k in H[::2]] for v in w]); out[name]['fall'] = dict(w=w, n=A.shape[2], x=np.round(A, 3).tolist()); out[name]['levels'] = levels(h, H[::2], 24)

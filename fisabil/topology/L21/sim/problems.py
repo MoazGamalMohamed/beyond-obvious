@@ -7,7 +7,8 @@
 6 clocks  the frame turned by a random smooth clock that winds once round the row: the four signs flip two by two, the product stays
 7 centre  exp(2 pi i y) = xi(0) xi(pi) for crystals with a centre of symmetry, and y2 = -y1 at every k_x
 8 arrow   crystals that keep the arrow, with Chern number 1, 2, 3 for the arrow up: the way of its packet in a whole turn, the distance between the two partners at half a turn, and odd or even
-9 pfaff   Pf^2 = det for random antisymmetric matrices 4 x 4, and Pf of two blocks = product of the two"""
+9 pfaff   Pf^2 = det for random antisymmetric matrices 4 x 4, and Pf of two blocks = product of the two
+10 opening two sheets, two lines of the border that cross outside the knots: twice the element of the bridge between the two states there, against the gap that the whole strip shows"""
 import json, sys
 import numpy as np
 from model import *
@@ -121,4 +122,21 @@ p = []; q = []
 for _ in range(200):
     a = rng.normal(size=(4, 4)) + 1j * rng.normal(size=(4, 4)); a = a - a.T; b = rng.normal(size=(2, 2)); b = b - b.T; c = np.zeros((6, 6), complex); c[:4, :4] = a; c[4:, 4:] = b; p.append(abs(pf(a) ** 2 - np.linalg.det(a)) / abs(np.linalg.det(a))); q.append(abs(pf(c) - pf(a) * pf(b)) / abs(pf(a) * pf(b)))
 out['pfaff'] = [J(max(p)), J(max(q))]; print('Pfaffian squared against the determinant %.0e, two blocks %.0e' % (max(p), max(q)))
+
+# 10
+Wd = 24; sheet = [sandwich(-1.5, 1., 1.3, bia=.2, rashba=.35, tilt=x) for x in (.2, -.2)]
+
+
+def upper(h, k):
+    """the lines of the upper border in the gap, with their states"""
+    e, u, v = flow.border(h, k, Wd, states=True); a, b = flow.bands(h, k); s = (u > .5) & (e > a + .01) & (e < b - .01); return e[s], v[:, s]
+
+
+lo, hi = .1, .25                                                                                          # the falling line of the first sheet meets the rising line of the second
+for _ in range(40):
+    k = (lo + hi) / 2
+    if upper(sheet[0], k)[0][0] > upper(sheet[1], k)[0][1]: lo = k
+    else: hi = k
+bridge = .1 / .28 * kr(s0, s0) + 1j * kr(sx, sz); el = abs(upper(sheet[1], k)[1][:, 1].conj() @ kr(np.eye(Wd), bridge) @ upper(sheet[0], k)[1][:, 0]); cs = (.01, .03, .12, .24, .36); g = [flow.edge_gap(flow.twin(c, .1 * c / .28), np.linspace(0, np.pi, 41)) for c in cs]
+out['opening'] = dict(k=J(k, 4), element=J(el, 4), c=cs, gap=[J(x, 4) for x in g], theory=[J(2 * c * el, 4) for c in cs]); print('two lines cross at k = %.4f, element of the bridge %.4f; gap measured' % (k, el), out['opening']['gap'], 'and twice the element', out['opening']['theory'])
 json.dump(out, open(sys.argv[1], 'w'))

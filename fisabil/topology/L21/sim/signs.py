@@ -59,7 +59,7 @@ if __name__ == '__main__':
         for z in (0., dz):
             h = sandwich(m, b / a0 ** 2, v / a0, bia=z); f, c, t, y0, y1 = ask(h, 400, 121); W.append(dict(d=d, dz=z, m=m, gap=round(float(gap(h, 240)[1]) * 1e3, 2), signs=signs(h) if not z else None, nu=f, middle=c)); print('HgTe', W[-1])
     out['hgte'] = W
-    ms = np.linspace(-10, 2, 61); xs = np.linspace(0, 1.6, 17)
+    ms = np.linspace(-10, 2, 121); xs = np.linspace(0, 1.6, 33)
     with Pool() as pool: Q = np.array(pool.map(spot, [(m, x) for x in xs for m in ms], 8)).reshape(len(xs), len(ms), 3)
     D, Z = Q[..., 0], Q[..., 1].astype(int); print('map: the two programs differ on', int((Q[..., 1] != Q[..., 2]).sum()), 'of', int((Z >= 0).sum()), 'places with an open gap')
     out['map'] = dict(m=ms.round(4).tolist(), x=xs.round(4).tolist(), nu=Z.tolist(), gap=D.round(4).tolist()); print('map: odd on', round(float((Z == 1).mean()), 3), 'of the picture, gap closed on', round(float((Z < 0).mean()), 3)); json.dump(out, open(sys.argv[1], 'w'))
