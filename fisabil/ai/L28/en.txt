@@ -26,10 +26,11 @@
 207|The deeper question: how many questions will fall on a person we have not seen? We know because we made the world. But how can someone who sees only the text know?
 208|Alan Turing and Irving Good answered that in the Second World War, while counting enemy codes. Good published it in 1953.
 209|They said: the share of what we have not seen yet is estimated by the share of what we saw exactly once. The number of single sightings, over the number of sentences.
+259|This is the Good-Turing estimate of the missing mass.
 210|The idea: whoever appeared once was very close to never appearing at all. So their number measures how many more like them remain outside the text.
 211|In our world, the count gives @@GT@@ out of a hundred. And the truth, which only we know: @@MISS@@ out of a hundred. An estimate from the text alone hits what it never saw.
-212|And from here, the theorem. Kalai and Vempala, then their colleagues, proved: a calibrated model that never says I don't know is wrong on arbitrary facts at a rate no lower than the rate of single sightings.
-213|Minus small terms that go to zero as the text grows. So hallucination here is not a bug in the program. It is arithmetic: whoever always answers about what it saw once will often be wrong.
+212|And from here, the theorem. Kalai and Vempala, then their colleagues, proved: a model calibrated on its text is wrong on arbitrary facts at a rate no lower than the rate of single sightings.
+213|Minus small terms that go to zero as the text grows. So hallucination here is not a bug in the program. It is arithmetic: whoever imitates its text faithfully also answers about what it never saw, and so it guesses.
 214|That is why the large model is not wrong about Einstein's birthday, and is wrong about the birthday of a researcher mentioned once or not at all.
 301|What do we want now? To understand why it does not say I don't know, even after training on answers.
 302|Look at the exam. A right answer is one point. A wrong one is zero. And I don't know is zero. If your confidence is p, guessing gives you p, and silence gives you zero.
@@ -43,21 +44,26 @@
 401|What do we want now? To teach the model what people prefer, without it forgetting what it learned.
 402|In Lecture 26 we taught it to answer from written examples. But most of what we want has no single written answer. Which of two answers is clearer? Which is more honest?
 403|So we show people two answers and ask them: which is better? And we assume every answer has a hidden value called the reward: r.
-404|And that people choose the first with probability given by the sigmoid of the difference: r one minus r two. A big difference means an almost sure choice, no difference means a coin toss.
+404|And that people choose the first with the probability given by the sigmoid of Lecture 9, applied to the difference between r one and r two. A big difference means an almost sure choice, no difference means a coin toss.
+454|This is the Bradley-Terry model.
 405|Then we ask the new model pi for two things. To raise the average reward. And not to move too far from the old model.
-406|The distance is measured by the Kullback-Leibler divergence, from Lecture 19. So the goal: the average of r, minus beta times the divergence. Beta is a knob that says how much we fear moving away.
+406|The distance is measured by the relative entropy, the extra cost we met in Lecture 19. In this field it is called the Kullback-Leibler divergence.
+456|So the goal: the average of r, minus beta times the divergence. Beta is a parameter that says how much we fear moving away.
 407|We prove on the board that the best model has one shape: the old one, times e to the r over beta, divided by Z so that the total is one.
-408|This is a distribution physicists know. The reward plays the role of minus the energy, and beta the role of the temperature. And the goal itself is minus the free energy.
+408|And this is a distribution physicists know: the Boltzmann distribution, from Lecture 9.
+458|The reward plays the role of minus the energy, and beta the role of the temperature. And the goal itself is minus the free energy, as in Lecture 20.
 409|We check both limits. Large beta: we do not move from the old model. Small beta: everything goes to the top answer. And in between, the balance.
 410|And to make sure: we climbed this goal by plain steps along the slope, from a far point, without giving it the formula. It reached the same distribution, to better than one part in a hundred billion.
 411|And the beautiful trick: we turn the formula around. The reward equals beta times the log of the new over the old, plus a constant. And the constant drops out of the difference between two answers.
 412|So we put this into the sigmoid, and train the model on people's choices directly, with no reward model in the middle.
+462|The name of this method: direct preference optimization.
 413|In a small world where we know the true reward: with a hundred choices the estimate is far off. With a hundred thousand choices, what it learned correlates with the truth at ninety-nine out of a hundred.
 501|What do we want now? To see what happens when we do not know the true reward, but estimate it.
 502|This is reality. We train a reward model on a few choices, then push the model towards what this estimator likes. The smaller beta, the harder we push.
 503|In our world: four hundred answers and five hundred choices. The estimator's reward always rises. The true reward rises first, then falls.
 504|Why? A rare answer was compared only once or twice. If it won by chance, the estimator thinks it excellent. And strong pushing finds exactly these mistakes.
-505|The economist Charles Goodhart said it half a century ago: when a measure becomes a target, it ceases to be a good measure.
+505|The economist Charles Goodhart said this half a century ago, and Marilyn Strathern later put it this way: when a measure becomes a target, it ceases to be a good measure.
+555|Its name: Goodhart's law.
 506|With two thousand choices the peak comes later, and the fall is smaller. With twenty thousand we never see it in our experiment. That is what Gao, Schulman and Hilton found in real models in 2023.
 507|So beta is not decoration. It is the rope that ties the model to what it knows, so it does not run after the mistakes of whoever grades it.
 601|This is the whole board. And we return to our three questions.

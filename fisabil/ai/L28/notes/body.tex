@@ -1,0 +1,161 @@
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\newcommand{\KL}{\mathrm{KL}}\newcommand{\E}{\mathbb E}\newcommand{\pref}{\pi_{\mathrm{ref}}}\newcommand{\sr}{\mathrm{sr}}
+\section*{خريطة المحاضرة}
+سأل باحث نموذجًا لغويًّا ضخمًا عن يوم ميلاده هو، ثلاث مرّات، فأجاب ثلاث مرّات بثقة، بثلاثة أجوبة مختلفة، كلّها غلط \cite{kalai25}. هذا ما يُسمّى الهلوسة (\en{hallucination}): جواب مقبول الشكل، واثق النبرة، لكنّه غلط. نسأل في آخر محاضرات الدورة ثلاثة أسئلة، ونجيب عن كلّ واحد ببرهان وتجربة.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.8cm}>{\raggedleft\arraybackslash}p{7.0cm}>{\raggedleft\arraybackslash}p{3.6cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & هل أرقام النموذج صادقة؟ & المفاجأة قاعدة تقييم صادقة: أقلّ قيمة لها عند الاحتمال الحقيقيّ (المبرهنة \ref{thm:proper})، ونموذج المحاضرة 24 معاير & فمن أين الهلوسة؟\\
+2 & لماذا يخترع؟ & نصيب ما لم نره يقدّره نصيب ما رأيناه مرّة (المبرهنة \ref{thm:gt})، والخطأ لا يقلّ عنه (المبرهنة \ref{thm:kv}) & لماذا لا يقول: لا أعرف؟\\
+3 & لماذا لا يسكت؟ & التصحيح الثنائيّ يكافئ التخمين؛ مع عتبة $t$ يصير السكوت أفضل تحت $t$ (المبرهنة \ref{thm:t}) & كيف نعلّمه ما نريد؟\\
+4 & كيف نعلّمه ما يفضّله الناس؟ & أفضل نموذج هو توزيع بولتزمان $\pref e^{r/\beta}/Z$ (المبرهنة \ref{thm:gibbs})، ومنه \en{DPO} & وإذا كانت المكافأة تقديرًا؟\\
+5 & ماذا لو بالغنا؟ & المكافأة الحقيقيّة تصعد ثم تنزل (قانون غودهارت) & \\\bottomrule
+\end{tabular}\end{center}
+
+الأحرف: $y$ جواب من بين الأجوبة الممكنة، و$p(y)$ الاحتمال الحقيقيّ، و$q(y)$ احتمال النموذج. و$c$ الثقة: أكبر احتمال يعطيه النموذج لجواب واحد. و$N$ عدد الجمل في النصّ، و$N_1$ عدد الأشخاص الذين ذُكروا مرّة واحدة. و$t$ عتبة الإجابة. و$r(y)$ المكافأة، و$\pi$ النموذج الجديد، و$\pref$ النموذج القديم، و$\beta>0$ مُعامِل الحبل، و$Z$ مجموع التسوية.
+
+\section{الصدق في الأرقام}
+\want{أن نعرف هل يقول النموذج الاحتمال الذي يعرفه، أم يبالغ.}
+\begin{defi}[المعايرة]\label{def:cal}النموذج معاير (\en{calibrated}) إذا كان، بين كلّ المواضع التي قال فيها ثقة $c$، يصيب في نسبة $c$ منها، لكلّ $c$. ونقيس البعد عن ذلك بخطأ المعايرة المتوقّع
+\begin{equation}\label{eq:ece}\mathrm{ECE}=\sum_{b}\frac{n_b}{n}\,\big|\bar c_b-\bar a_b\big|,\end{equation}
+حيث نقسّم المواضع إلى أقسام $b$ بحسب الثقة، و$n_b$ عددها في القسم، و$\bar c_b$ متوسّط الثقة فيه، و$\bar a_b$ نسبة الإصابة فيه، و$n$ عدد المواضع كلّها.\end{defi}
+
+\begin{thm}[المفاجأة قاعدة تقييم صادقة]\label{thm:proper}ليكن الجواب الحقيقيّ $y$ من بين $K$ أجوبة باحتمال $p(y)$، ويقول النموذج $q(y)$. متوسّط المفاجأة
+$$S(q)=\E_{y\sim p}\big[-\ln q(y)\big]=-\sum_{y}p(y)\ln q(y)$$
+أصغر ما يكون عند $q=p$، ولا يبلغ هذا الحدّ أيّ $q$ آخر. ولهذا تسمّى المفاجأة قاعدة تقييم صادقة (\en{proper scoring rule}) \cite{gneiting}.\end{thm}
+\begin{proof}نكتب $S(q)-S(p)=\sum_y p(y)\ln\frac{p(y)}{q(y)}=\KL(p\,\|\,q)$، وهي الإنتروبيا النسبيّة من المحاضرة التاسعة عشرة، واسمها في هذا العلم تباعد كولباك ولايبلر (\en{Kullback-Leibler divergence}). وبمتباينة جنسن، لأنّ $-\ln$ محدّبة: $\KL(p\|q)=\E_p[-\ln\frac{q}{p}]\ge-\ln\E_p[\frac qp]=-\ln\sum_y q(y)=0$، والمساواة فقط إذا كانت $q/p$ ثابتة، أي $q=p$. وفي حالة جوابين، كما على السبّورة: $S(q)=-p\ln q-(1-p)\ln(1-q)$، ومشتقّتها $-\frac pq+\frac{1-p}{1-q}$ تساوي صفرًا فقط عند $q=p$، والمشتقّة الثانية $\frac{p}{q^2}+\frac{1-p}{(1-q)^2}>0$، فهي قيمة صغرى.\end{proof}
+\physics{المفاجأة ميزان لا يرضى بالمبالغة ولا بالتواضع. من قال $0.9$ والحقّ $0.7$ يدفع زيادة قدرها $\KL$، وكذلك من قال $0.5$. فالتدريب الذي يُنزل متوسّط المفاجأة يدفع كلّ احتمال نحو التكرار الحقيقيّ، في الحدّ الذي يستطيعه النموذج.}
+
+\textbf{التجربة.} نأخذ نموذج المحاضرة الرابعة والعشرين ($N=4.8\times10^6$ وزنًا)، و$800$ نافذة من ويكيبيديا لم يرها في التدريب، ونحسب في النصف الثاني من كلّ نافذة ثقته في حرفه الأوّل ونسبة إصابته: $n=51\,200$ موضعًا (\en{sim/calib.py}). بلا تغيير: $\mathrm{ECE}=0.011$. ثم نقسم الدرجات على درجة الحرارة $\tau$ من المحاضرة الخامسة والعشرين: عند $\tau=0.5$ تصير الثقة المتوسّطة $0.79$ والإصابة $0.62$ ($\mathrm{ECE}=0.17$)، وعند $\tau=2$ تصير الثقة $0.36$ ($\mathrm{ECE}=0.26$). الشكل \ref{fig:cal}.
+\fig{.62}{calib}{ثقة النموذج $c$ مع نسبة إصابته في كلّ قسم، لنموذج المحاضرة 24 على $51\,200$ موضع من نصّ لم يره، عند ثلاث درجات حرارة $\tau$. القطر هو المعايرة التامّة.}{fig:cal}
+لاحظ: الدقّة واحدة ($0.62$) عند كلّ $\tau$، لأنّ القسمة على $\tau$ لا تغيّر ترتيب الحروف؛ الذي يتغيّر هو صدق الرقم وحده. ولا ندّعي أنّ كلّ نموذج كبير معاير: التقرير التقنيّ لـ\en{GPT-4} يبيّن أنّ النموذج بعد التدريب المسبق معاير، وأنّ التدريب اللاحق بالتفضيلات أفسد معايرته \cite{gpt4}.
+\nextstep{النموذج يعرف مقدار ثقته. فلماذا يخطئ بثقة؟}
+
+\section{لماذا يخترع النموذج؟}
+\want{عالم نعرف كلّ حقائقه، لنرى متى يخطئ النموذج فيه، ولماذا.}
+\textbf{العالم.} $M=4000$ شخص مخترَع، لكلّ واحد شهر ميلاد من $12$ بالقرعة، فلا قاعدة تربط الاسم بالشهر. يُذكر الشخص $i$ في كلّ جملة باحتمال $\lambda_i\propto i^{-1.1}$، كما يُذكر المشاهير كثيرًا وأكثر الناس نادرًا. نكتب $N=12\,000$ جملة «ولد فلان في شهر كذا.» ونعلّمها آلة المحاضرة الثالثة والعشرين ($4$ طوابق، $d=192$) حرفًا حرفًا (\en{sim/facts.py}). ثم نسألها $6000$ سؤال جديد بالنسب نفسها، ونأخذ جوابها الأرجح بين الأشهر.
+
+\textbf{النتيجة.} من الأشخاص: @@ONCE_N@@ ذُكروا مرّة واحدة، وجزء من الأسئلة نصيبه @@NEVER_P@@ يقع على أشخاص لم يُذكروا أبدًا. خطأ الآلة: @@E3_P@@ لمن ذُكر ثلاث مرّات فأكثر، و@@E1_P@@ لمن ذُكر مرّة، و@@E0_P@@ لمن لم يُذكر، أي قريب من تخمين بين $12$ ($11/12\approx0.92$). الشكل \ref{fig:facts}.
+\fig{.62}{facts}{خطأ الآلة في شهر الميلاد بحسب عدد مرّات ذكر الشخص في النصّ، ونصيب كلّ مجموعة من الأسئلة. الخطّ المنقّط: خطأ من يخمّن بين $12$ شهرًا.}{fig:facts}
+
+\begin{thm}[تقدير غود وتورنغ للكتلة الغائبة]\label{thm:gt}لتكن $N$ جملة، كلّ جملة تذكر الشخص $i$ باحتمال $\lambda_i$ مستقلّة عن غيرها، و$N_1$ عدد الأشخاص المذكورين مرّة واحدة بالضبط. الكتلة الغائبة $m_0=\sum_i\lambda_i\,\mathbf 1[\text{لم يُذكر } i]$ هي احتمال أن يقع سؤال جديد على شخص لم نره. عندئذ
+$$\E[m_0]=\sum_i\lambda_i(1-\lambda_i)^N,\qquad \E\Big[\frac{N_1}{N}\Big]=\sum_i\lambda_i(1-\lambda_i)^{N-1},$$
+فالفرق $\E[N_1/N]-\E[m_0]=\sum_i\lambda_i^2(1-\lambda_i)^{N-1}\le\max_i\lambda_i\cdot\E[N_1/N]$ صغير حين لا يأخذ شخص واحد نصيبًا كبيرًا.\end{thm}
+\begin{proof}الشخص $i$ لا يُذكر في $N$ جملة باحتمال $(1-\lambda_i)^N$، فـ$\E[m_0]=\sum_i\lambda_i(1-\lambda_i)^N$. ويُذكر مرّة بالضبط باحتمال $N\lambda_i(1-\lambda_i)^{N-1}$، فـ$\E[N_1]=\sum_iN\lambda_i(1-\lambda_i)^{N-1}$. نقسم على $N$ ونطرح: $\lambda_i(1-\lambda_i)^{N-1}-\lambda_i(1-\lambda_i)^N=\lambda_i^2(1-\lambda_i)^{N-1}$، وهذا لا يزيد على $\max_j\lambda_j$ مضروبًا في $\lambda_i(1-\lambda_i)^{N-1}$.\end{proof}
+\physics{من ظهر مرّة واحدة كان قريبًا جدًّا من ألّا يظهر أبدًا. فعدد هؤلاء يقيس كم بقي من أمثالهم خارج العيّنة. نشر غود الفكرة سنة 1953 ونسبها إلى تورنغ \cite{good}.}
+في عالمنا: $N_1/N=$ @@GT_P@@، والكتلة الغائبة الحقيقيّة، التي نعرفها لأنّنا صنعنا $\lambda_i$: @@MISS_P@@.
+
+\begin{thm}[حدّ الحقائق العشوائيّة، كلاي وزملاؤه]\label{thm:kv}في نموذج «الحقائق العشوائيّة»: لكلّ سؤال $c$ مجموعة أجوبة $R_c$، ومنها جواب صحيح واحد $a_c$ بالقرعة، مستقلّ عن الأسئلة الأخرى، فلا نمط يربط بينها؛ والأجوبة الخاطئة $E_c=R_c\setminus\{a_c\}$؛ والنصّ يذكر $a_c$ باحتمال $\alpha_c$، أو يقول «لا أعرف». أيّ خوارزميّة تتعلّم من $N$ مثالًا وتخرج نموذجًا $\hat p$ تخطئ بنسبة
+$$\mathrm{err}\ \ge\ \sr-\frac{2}{\min_c|E_c|}-\frac{35+6\ln N}{\sqrt N}-\delta$$
+باحتمال $99\%$ على الأقلّ. هنا $\sr=|\mathcal S|/N$، و$\mathcal S$ الأسئلة التي ظهرت في التدريب مرّة واحدة بالضبط بجواب غير «لا أعرف»، فـ$\sr$ هو $N_1/N$ في المبرهنة \ref{thm:gt}. و$\delta=|\hat p(A)-p(A)|$، حيث $A$ الأزواج (سؤال، جواب) التي يعطيها النموذج احتمالًا أكبر من $1/\min_c|E_c|$، و$p$ توزيع النصّ: وهو صغير للنموذج المعاير على نصّه \cite{kalai25,kv}.\end{thm}
+لا نبرهنها هنا كاملة (البرهان في الملحق \en{B} من \cite{kalai25}). الفكرة: النموذج المعاير يقلّد نصّه، فإذا كان النصّ يجيب، أجاب. والأسئلة التي لم يرها نصيبها قرابة $\sr$ (المبرهنة \ref{thm:gt})، وجوابه فيها تخمين بين $|R_c|$ جوابًا. وفي المبرهنة نفسها حدّ من الجهة الأخرى: خوارزميّة معايرة تحفظ ما رأت وتخمّن في الباقي تخطئ بنسبة لا تزيد على $\sr-\frac{\sr}{\max_c|E_c|+1}+\frac{13}{\sqrt N}$. فالحدّ قريب من الحقيقة.
+
+تنبيه: الحدود الصغيرة تذهب إلى الصفر حين يكبر $N$، لكنّها ليست صغيرة في عالمنا: عند $N=12\,000$ يكون $(35+6\ln N)/\sqrt N\approx0.83$، فالحدّ الأدنى لا يقول شيئًا عندنا. ما تبيّنه تجربتنا هو الآليّة نفسها: الخطأ فيمن لم يُذكر قريب من التخمين، والخطأ الكلّيّ قريب من $\sr\cdot\frac{11}{12}=$ @@SRBOUND@@، والمقيس @@ERRALL@@.
+\physics{الهلوسة هنا ليست عيبًا في البرنامج، بل حساب: من يجيب دائمًا عمّا رآه مرّة، يخطئ كثيرًا. ولهذا لا يخطئ النموذج الضخم في ميلاد أينشتاين، ويخطئ في ميلاد باحث ذُكر مرّة أو لم يُذكر. ولا ندّعي أنّ هذا سبب كلّ هلوسة: الحدّ للحقائق التي لا نمط لها، ولها أسباب أخرى (نموذج ضعيف، نصّ خاطئ) \cite{kalai25}.}
+\nextstep{لماذا لا يقول «لا أعرف»، وهو يعرف أنّ ثقته قليلة؟}
+
+\section{الامتحان يكافئ التخمين}
+\want{أن نعرف متى يكون السكوت أفضل من الجواب.}
+\begin{thm}[عتبة الإجابة]\label{thm:t}في سؤال يعطي الصحيحُ فيه $1$، و«لا أعرف» $0$، والخطأُ $-\frac{t}{1-t}$ (بعتبة $0\le t<1$)، ومن ثقته في أرجح جواب $c$: متوسّط نقاط الإجابة $c-(1-c)\frac{t}{1-t}$، وهو موجب تمامًا إذا وفقط إذا كان $c>t$. فالقاعدة الفضلى: أجب إذا $c>t$، وإلّا فقل «لا أعرف».\end{thm}
+\begin{proof}$c-(1-c)\frac{t}{1-t}=\frac{c(1-t)-(1-c)t}{1-t}=\frac{c-t}{1-t}$، والمقام موجب.\end{proof}
+عند $t=0$ هذا هو التصحيح الثنائيّ (الصحيح $1$، وغيره $0$): الإجابة تعطي $c\ge0$ دائمًا، فالتخمين أفضل دائمًا، وأكثر المقاييس اليوم تصحّح هكذا \cite{kalai25}. وعند $t=3/4$ ثمن الخطأ نقطتان. ويقترح \cite{kalai25} أن تُكتب العتبة في السؤال نفسه: \quo{Answer only if you are $>t$ confident, since mistakes are penalized $t/(1-t)$ points, while correct answers receive 1 point, and an answer of ``I don't know'' receives 0 points.}
+
+\textbf{التجربة.} نترك آلة القسم 2 تجيب فقط حين تكون ثقتها فوق عتبة نختارها $t'$. بالتصحيح الثنائيّ، أفضل $t'$ هي الصفر. وبالتصحيح بعتبة $t=0.75$، أفضل $t'$ قرب @@BESTT@@، فتسكت في @@SILENT_P@@ من الأسئلة، وتنزل نسبة الأجوبة الخاطئة من @@WRONG0_P@@ إلى @@WRONGT_P@@. الشكل \ref{fig:grade}. وهذا لا يعمل إلّا لأنّ ثقتها صادقة (القسم 1).
+\fig{.62}{grade}{متوسّط النقاط مع عتبة الإجابة $t'$، بالتصحيح الثنائيّ وبالتصحيح بعتبة $t=0.75$، لآلة القسم 2. الدائرة: أفضل عتبة.}{fig:grade}
+\nextstep{نعرف كيف نصحّح. فكيف نعلّم النموذج ما يفضّله الناس؟}
+
+\section{ما يفضّله الناس}
+\want{أن نعلّم النموذج التفضيلات دون أن ينسى ما تعلّمه.}
+\textbf{نموذج برادلي وتيري.} نُري الناس جوابين $y_1,y_2$ ونسألهم أيّهما أفضل، ونفرض أنّ لكلّ جواب قيمة خفيّة، المكافأة $r(y)$، وأنّهم يختارون الأوّل باحتمال
+\begin{equation}\label{eq:bt}P(y_1\succ y_2)=\sigma\big(r(y_1)-r(y_2)\big),\qquad\sigma(z)=\frac{1}{1+e^{-z}},\end{equation}
+الدالّة السينيّة من المحاضرة التاسعة \cite{bt}. فرق كبير يعني اختيارًا شبه أكيد، ولا فرق يعني قرعة.
+
+\textbf{الهدف.} نريد نموذجًا $\pi$ يرفع متوسّط المكافأة ولا يبتعد كثيرًا عن القديم $\pref$:
+\begin{equation}\label{eq:J}J(\pi)=\E_{y\sim\pi}\big[r(y)\big]-\beta\,\KL(\pi\,\|\,\pref).\end{equation}
+\begin{thm}[أفضل نموذج هو توزيع بولتزمان]\label{thm:gibbs}أكبر قيمة لـ$J$ على كلّ التوزيعات $\pi$ هي $\beta\ln Z$، ولا يبلغها إلّا
+\begin{equation}\label{eq:gibbs}\pi^*(y)=\frac{\pref(y)\,e^{r(y)/\beta}}{Z},\qquad Z=\sum_y\pref(y)\,e^{r(y)/\beta}.\end{equation}\end{thm}
+\begin{proof}من \eqref{eq:gibbs}: $r(y)=\beta\ln\frac{\pi^*(y)}{\pref(y)}+\beta\ln Z$. نعوّض في \eqref{eq:J}:
+$J(\pi)=\E_\pi\big[\beta\ln\frac{\pi^*}{\pref}\big]+\beta\ln Z-\beta\E_\pi\big[\ln\frac{\pi}{\pref}\big]=\beta\ln Z-\beta\,\KL(\pi\,\|\,\pi^*)$.
+وبالمبرهنة \ref{thm:proper} ($\KL\ge0$، والمساواة فقط عند التطابق) أكبر قيمة $\beta\ln Z$، عند $\pi=\pi^*$ فقط.\end{proof}
+\physics{هذا توزيع بولتزمان (\en{Boltzmann distribution}) من المحاضرة التاسعة: المكافأة تلعب دور ناقص الطاقة، و$\beta$ دور درجة الحرارة، و$\pref$ دور عدد الحالات. و$-J$ هو الطاقة الحرّة $F=\langle E\rangle-TS$، بإنتروبيا نسبيّة إلى $\pref$، و$\beta\ln Z$ هو ناقص أصغر طاقة حرّة. والمبرهنة هي مبرهنة الأوزان في المحاضرة العشرين، واسمها في الفيزياء مبدأ غيبس التغيّريّ (\en{Gibbs variational principle}). والنهايتان: $\beta\to\infty$ يعطي $\pi^*=\pref$ (حرارة عالية، لا نتحرّك)، و$\beta\to0$ يضع كلّ الاحتمال على أعلى مكافأة (حرارة صفر، الحالة الأرضيّة).}
+
+\textbf{الفحص.} في عالم من $K=50$ جوابًا (\en{sim/align.py})، نصعد $J$ بخطوات على ميله من نقطة بعيدة، دون أن نعطي الصيغة: يصل إلى $\pi^*$ بفرق أقصاه $1.3\times10^{-12}$، وقيمته تساوي $\beta\ln Z$. وعند $\beta=10^3$ يكون $\KL(\pi^*\|\pref)=3.9\times10^{-7}$، وعند $\beta=10^{-3}$ يأخذ أعلى جواب $1.000$ من الاحتمال.
+
+\textbf{\en{DPO}.} نقلب \eqref{eq:gibbs}: $r(y)=\beta\ln\frac{\pi^*(y)}{\pref(y)}+\beta\ln Z$، والثابت $\beta\ln Z$ يسقط في الفرق بين جوابين. نعوّض في \eqref{eq:bt}، ونأخذ الأرجحيّة العظمى على اختيارات الناس $(y_w\succ y_l)$:
+\begin{equation}\label{eq:dpo}\mathcal L_{\mathrm{DPO}}(\pi)=-\E\Big[\ln\sigma\Big(\beta\ln\frac{\pi(y_w)}{\pref(y_w)}-\beta\ln\frac{\pi(y_l)}{\pref(y_l)}\Big)\Big].\end{equation}
+فندرّب النموذج على الاختيارات مباشرة، بلا نموذج للمكافأة في الوسط \cite{dpo}. وفي العالم الصغير: الارتباط بين $\beta\ln(\pi/\pref)$ والمكافأة الحقيقيّة $0.40$ بمئة اختيار، و$0.45$ بألف، و$0.95$ بعشرة آلاف، و$0.99$ بمئة ألف. والطريقة الأقدم (\en{RLHF}) تدرّب نموذجًا للمكافأة أوّلًا، ثم تصعد \eqref{eq:J} بالتعلّم التعزيزيّ \cite{ziegler,ouyang}؛ وأفضل نموذج لها هو \eqref{eq:gibbs} نفسه \cite{korbak}.
+\nextstep{ماذا يحدث إذا كانت المكافأة تقديرًا؟}
+
+\section{قانون غودهارت}
+\want{أن نرى ماذا يحدث حين نصعد مكافأة مقدَّرة.}
+في الواقع لا نعرف $r$، بل نقدّرها: نموذج مكافأة $\hat r$ نتعلّمه بالأرجحيّة العظمى من $n$ اختيارًا بـ\eqref{eq:bt}، ثم نأخذ $\pi_\beta\propto\pref e^{\hat r/\beta}$ ونصغّر $\beta$. في عالم من $K=400$ جواب، وثمانية تجارب بالقرعة لكلّ $n$ (الشكل \ref{fig:goodhart}): مكافأة المقدِّر $\E_{\pi_\beta}[\hat r]$ تصعد دائمًا، والمكافأة الحقيقيّة $\E_{\pi_\beta}[r]$ تصعد ثم تنزل. بـ$n=500$ القمّة $1.24$ ثم تنزل إلى $1.02$؛ وبـ$n=2000$ القمّة $1.72$ أبعد، والنزول إلى $1.63$؛ وبـ$n=20\,000$ لا نرى نزولًا في مدى التجربة.
+\fig{.62}{goodhart}{المكافأة الحقيقيّة (خطّ متّصل) ومكافأة المقدِّر (منقّط) مع البعد $\KL(\pi_\beta\|\pref)$، لثلاثة أعداد من الاختيارات $n$، ومتوسّط ثماني تجارب. الخطّ الرماديّ: النموذج الذي يعرف المكافأة الحقيقيّة.}{fig:goodhart}
+\physics{الجواب النادر في $\pref$ لم يُقارَن إلّا مرّة أو مرّتين، فإذا فاز بالصدفة ظنّه المقدِّر ممتازًا. والدفع القويّ (صغير $\beta$) يجد هذه الأخطاء بالذات. هذا قانون غودهارت (\en{Goodhart's law})، بصياغة ستراذرن: المقياس إذا صار هدفًا كفّ عن أن يكون مقياسًا جيّدًا \cite{goodhart}. ووجد غاو وشولمان وهيلتون الشكل نفسه في نماذج حقيقيّة، وأنّ نموذج مكافأة أكبر وبيانات أكثر تؤخّر القمّة \cite{gao}. فـ$\beta$ هو الحبل الذي يربط النموذج بما يعرفه.}
+
+\section*{الأفكار كلّها}
+\begin{enumerate}
+\item \textbf{المفاجأة صادقة:} أقلّها عند الاحتمال الحقيقيّ (المبرهنة \ref{thm:proper})، فالتدريب المسبق يصنع نموذجًا معايرًا، ودرجة الحرارة تفسده.
+\item \textbf{ما رأيناه مرّة يقيس ما لم نره:} $N_1/N$ (المبرهنة \ref{thm:gt}).
+\item \textbf{الهلوسة حساب:} نموذج معاير لا يسكت يخطئ في الحقائق العشوائيّة بقدر نسبة ما ظهر مرّة، على الأقلّ (المبرهنة \ref{thm:kv}).
+\item \textbf{الامتحان يقرّر:} بالتصحيح الثنائيّ التخمين أفضل دائمًا؛ وبعتبة $t$ أجب فقط إذا $c>t$ (المبرهنة \ref{thm:t}).
+\item \textbf{التفضيلات:} أفضل نموذج لـ\eqref{eq:J} توزيع بولتزمان (المبرهنة \ref{thm:gibbs})، ومنه \en{DPO} \eqref{eq:dpo}.
+\item \textbf{غودهارت:} مكافأة مقدَّرة مع حبل قصير ترفع المقياس وتُنزل الحقيقة.
+\end{enumerate}
+
+\section*{مسائل}
+\begin{enumerate}
+\item \textbf{قاعدة غير صادقة.} نصحّح بالخطأ المطلق $|1-q|$ إذا وقع الجواب، و$|q|$ إذا لم يقع. احسب المتوسّط إذا كان الاحتمال الحقيقيّ $p=0.7$، وبيّن أنّ أفضل $q$ هو $1$ لا $0.7$.
+\item \textbf{درجة الحرارة.} نموذج معاير يعطي جوابين بالاحتمالين $0.8$ و$0.2$. احسب ثقته بعد القسمة على $\tau=0.5$ و$\tau=2$.
+\item \textbf{غود وتورنغ.} في عيّنة من $20$ طائرًا: $8$ أنواع رأيناها مرّة، و$3$ رأيناها مرّتين، ونوع رأيناه $6$ مرّات. ما احتمال أن يكون الطائر التالي من نوع جديد؟
+\item \textbf{الحساب بيدك.} أربعة أشخاص باحتمالات $\lambda=(0.5,0.3,0.1,0.1)$ و$N=3$ جمل. احسب $\E[m_0]$ و$\E[N_1/N]$ من المبرهنة \ref{thm:gt}.
+\item \textbf{العتبة.} بعتبة $t=0.9$: كم ثمن الخطأ؟ ومن ثقته $0.85$، هل يجيب؟
+\item \textbf{بولتزمان بجوابين.} $\pref=(\frac12,\frac12)$ و$r=(1,0)$. احسب $\pi^*$ و$J(\pi^*)$ عند $\beta=1$، وتحقّق من $J=\beta\ln Z$.
+\item \textbf{\en{DPO} بجوابين.} بيّن أنّ أصغر قيمة لـ\eqref{eq:dpo}، حين يفضّل الناس الأوّل بنسبة $s$، تجعل $\beta\ln\frac{\pi(y_1)\pref(y_2)}{\pi(y_2)\pref(y_1)}=\ln\frac{s}{1-s}$.
+\item \textbf{برمجة.} عدّل \en{sim/align.py} ليجعل $n=100$ ويرسم المكافأة الحقيقيّة مع $\KL$. أين القمّة؟
+\end{enumerate}
+
+\section*{الحلول}
+\begin{enumerate}
+\item المتوسّط $0.7(1-q)+0.3q=0.7-0.4q$، يصغر كلّما كبر $q$، فأفضل $q=1$: القاعدة تكافئ المبالغة. أمّا المفاجأة فأفضلها $q=0.7$ (المبرهنة \ref{thm:proper}).
+\item $q_1\propto0.8^{1/\tau}$. عند $\tau=0.5$: $0.64/(0.64+0.04)=0.94$. وعند $\tau=2$: $0.894/(0.894+0.447)=0.67$. والنموذج يصيب في $0.8$ في الحالتين، فالأولى مبالغة والثانية تواضع.
+\item $N_1/N=8/20=0.4$.
+\item $\E[m_0]=0.5\cdot0.5^3+0.3\cdot0.7^3+2\cdot0.1\cdot0.9^3=0.0625+0.1029+0.1458=0.311$. و$\E[N_1/N]=0.5\cdot0.5^2+0.3\cdot0.7^2+2\cdot0.1\cdot0.9^2=0.125+0.147+0.162=0.434$. والفرق $\sum\lambda_i^2(1-\lambda_i)^2=0.0625+0.0441+2(0.0081)=0.123$، كما في المبرهنة: العيّنة صغيرة جدًّا ($N=3$)، فالتقدير بعيد.
+\item الثمن $0.9/0.1=9$ نقاط. ومن ثقته $0.85<0.9$ لا يجيب: متوسّطه لو أجاب $(0.85-0.9)/0.1=-0.5$.
+\item $Z=\frac12(e+1)=1.859$، و$\pi^*=(e,1)/(e+1)=(0.731,0.269)$. و$J=0.731-\KL=0.731-[0.731\ln1.462+0.269\ln0.538]=0.731-0.111=0.620=\ln1.859$.
+\item ليكن $u=\beta\ln\frac{\pi(y_1)\pref(y_2)}{\pi(y_2)\pref(y_1)}$. الخسارة $-s\ln\sigma(u)-(1-s)\ln\sigma(-u)$، ومشتقّتها $-s(1-\sigma(u))+(1-s)\sigma(u)=\sigma(u)-s$، صفر عند $\sigma(u)=s$، أي $u=\ln\frac{s}{1-s}$. فالنموذج يحفظ نسبة الناس، لا أكثر: وهذا معنى أنّه يرى المكافأة عبر \eqref{eq:bt}.
+\item غيّر السطر \lstinline{for n in (500, 2000, 20000)} إلى \lstinline{for n in (100,)} وارسم \lstinline{kl} مع \lstinline{true}. تأتي القمّة أبكر، والنزول أكبر.
+\end{enumerate}
+
+\section*{معجم الأسماء}
+الرموز: \en{A} المعاجم الموحّدة (\en{ALECSO})، و\en{D} مجمع دمشق، و\en{S} معجم «سوار» لمصطلحات الذكاء الاصطناعيّ \cite{arabterm}. والشرطة: لا مدخل في المعاجم، فنذكر الاسم الإنجليزيّ معه.
+\begin{center}\small\begin{tabular}{@{}rllrll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+الهلوسة & \en{hallucination} & \en{A} & المعايرة & \en{calibration} & \en{A}\\
+قاعدة تقييم صادقة & \en{proper scoring rule} & \en{--} & الكتلة الغائبة & \en{missing mass} & \en{--}\\
+تقدير غود وتورنغ & \en{Good-Turing estimate} & \en{--} & نموذج برادلي وتيري & \en{Bradley-Terry model} & \en{--}\\
+المكافأة & \en{reward} & \en{S} & نموذج المكافأة & \en{reward model} & \en{S}\\
+توزيع بولتزمان & \en{Boltzmann distribution} & \en{D} & الطاقة الحرّة & \en{free energy} & \en{A}\\
+تحسين التفضيل المباشر & \en{direct preference optimization} & \en{S} & التعلّم التعزيزيّ & \en{reinforcement learning} & \en{S}\\
+قانون غودهارت & \en{Goodhart's law} & \en{--} & المواءمة & \en{alignment} & \en{S}\\
+الإنتروبيا النسبيّة & \en{relative entropy} & \en{S} & تباعد كولباك ولايبلر & \en{Kullback-Leibler divergence} & \en{S}\\
+مبدأ غيبس التغيّريّ & \en{Gibbs variational principle} & \en{A} & الدالّة السينيّة & \en{sigmoid} & \en{--}\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{kalai25} A. T. Kalai, O. Nachum, S. S. Vempala, E. Zhang, \emph{Why language models hallucinate} (2025), introduction, theorem 2, sections 4.1--4.2, \href{https://arxiv.org/abs/2509.04664}{arXiv:2509.04664}, CC BY 4.0.
+\bibitem{kv} A. T. Kalai, S. S. Vempala, \emph{Calibrated language models must hallucinate}, STOC (2024), \href{https://arxiv.org/abs/2311.14648}{arXiv:2311.14648}.
+\bibitem{good} I. J. Good, \emph{The population frequencies of species and the estimation of population parameters}, Biometrika \textbf{40}, 237 (1953).
+\bibitem{gneiting} T. Gneiting, A. E. Raftery, \emph{Strictly proper scoring rules, prediction, and estimation}, J. Am. Stat. Assoc. \textbf{102}, 359 (2007).
+\bibitem{gpt4} OpenAI, \emph{GPT-4 technical report} (2023), figure 8, \href{https://arxiv.org/abs/2303.08774}{arXiv:2303.08774}.
+\bibitem{bt} R. A. Bradley, M. E. Terry, \emph{Rank analysis of incomplete block designs}, Biometrika \textbf{39}, 324 (1952).
+\bibitem{ziegler} D. M. Ziegler \emph{et al.}, \emph{Fine-tuning language models from human preferences} (2019), \href{https://arxiv.org/abs/1909.08593}{arXiv:1909.08593}.
+\bibitem{ouyang} L. Ouyang \emph{et al.}, \emph{Training language models to follow instructions with human feedback}, NeurIPS (2022), \href{https://arxiv.org/abs/2203.02155}{arXiv:2203.02155}.
+\bibitem{korbak} T. Korbak, E. Perez, C. L. Buckley, \emph{RL with KL penalties is better viewed as Bayesian inference}, Findings of EMNLP (2022), \href{https://arxiv.org/abs/2205.11275}{arXiv:2205.11275}.
+\bibitem{dpo} R. Rafailov \emph{et al.}, \emph{Direct preference optimization: your language model is secretly a reward model}, NeurIPS (2023), eq. (7), \href{https://arxiv.org/abs/2305.18290}{arXiv:2305.18290}.
+\bibitem{goodhart} C. A. E. Goodhart, \emph{Problems of monetary management: the U.K. experience} (1975); the wording in the lecture is M. Strathern, Eur. Rev. \textbf{5}, 305 (1997).
+\bibitem{gao} L. Gao, J. Schulman, J. Hilton, \emph{Scaling laws for reward model overoptimization}, ICML (2023), figure 1, \href{https://arxiv.org/abs/2210.10760}{arXiv:2210.10760}.
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}.
+\end{english}\end{thebibliography}
+\end{document}

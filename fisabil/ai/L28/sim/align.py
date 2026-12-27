@@ -5,7 +5,8 @@ One question, K possible answers y. The reference model pi_ref(y) (what pre-trai
 2) DPO (Rafailov et al. 2023): pairs (y1, y2) drawn from pi_ref, the person prefers y1 with chance sigmoid(r1 - r2) (Bradley-Terry).
    Loss -ln sigmoid(beta [ln pi(yw)/pi_ref(yw) - ln pi(yl)/pi_ref(yl)]), no reward model. Claim: as pairs grow, beta ln(pi/pi_ref) -> r + const.
 3) Over-optimisation (Goodhart; Gao, Schulman & Hilton 2023): a reward model r_hat fitted by Bradley-Terry from n pairs; the policy pi_beta ~ pi_ref e^{r_hat/beta}.
-   As beta falls the policy moves away (KL grows): the proxy reward keeps rising, the true reward rises, then falls."""
+   As beta falls the policy moves away (KL grows): the proxy reward keeps rising, the true reward rises, then falls.
+   32 reward models per n; the fall is measured run by run (paired), from the peak of the mean curve to the smallest beta, with its standard error."""
 import json, sys, numpy as np
 OUT = sys.argv[1]; R = {}
 sig = lambda z: 1 / (1 + np.exp(-z))
@@ -41,13 +42,17 @@ def reward_model(n, seed, lam=1e-4):
     return a
 K2 = 400; h = np.random.default_rng(5); l2 = h.normal(0, 2, K2); l2 -= np.log(np.exp(l2).sum()); pref2 = np.exp(l2); r2 = h.normal(0, 1, K2)
 betas = np.geomspace(5, 0.02, 30); best = [gibbs(l2, r2, b) for b in betas]
-R['overopt'] = dict(K=K2, seeds=8, beta=betas.tolist(), ideal_kl=[KL(q, pref2) for q in best], ideal_true=[float((q * r2).sum()) for q in best], ref_true=float((pref2 * r2).sum()), pairs={})
+SEEDS = 32
+R['overopt'] = dict(K=K2, seeds=SEEDS, beta=betas.tolist(), ideal_kl=[KL(q, pref2) for q in best], ideal_true=[float((q * r2).sum()) for q in best], ref_true=float((pref2 * r2).sum()), pairs={})
 for n in (500, 2000, 20000):
     runs = []
-    for seed in range(8):
-        rh = reward_model(n, seed); runs.append([(KL(q, pref2), float((q * r2).sum()), float((q * rh).sum())) for q in (gibbs(l2, rh, b) for b in betas)])
-    A = np.array(runs); t = A[..., 1].mean(0); i = int(np.argmax(t))
-    R['overopt']['pairs'][n] = dict(kl=A[..., 0].mean(0).tolist(), true=t.tolist(), true_sd=A[..., 1].std(0).tolist(), proxy=A[..., 2].mean(0).tolist(),
-                                    peak=dict(beta=float(betas[i]), kl=float(A[..., 0].mean(0)[i]), true=float(t[i]), last_true=float(t[-1]), last_proxy=float(A[..., 2].mean(0)[-1])))
-    print('pairs', n, R['overopt']['pairs'][n]['peak'])
+    for seed in range(SEEDS):
+        rh = reward_model(n, seed); rh = rh - (pref2 * rh).sum()           # r_hat is known only up to a constant: measure it from its mean under pi_ref
+        runs.append([(KL(q, pref2), float((q * r2).sum()), float((q * rh).sum())) for q in (gibbs(l2, rh, b) for b in betas)])
+    A = np.array(runs); t = A[..., 1].mean(0); i = int(np.argmax(t)); se = A[..., 1].std(0, ddof=1) / np.sqrt(SEEDS)
+    d = A[:, i, 1] - A[:, -1, 1]                                             # paired drop of each run from the peak of the mean curve to the smallest beta
+    R['overopt']['pairs'][n] = dict(kl=A[..., 0].mean(0).tolist(), true=t.tolist(), true_sd=A[..., 1].std(0).tolist(), true_se=se.tolist(), proxy=A[..., 2].mean(0).tolist(),
+                                    peak=dict(beta=float(betas[i]), kl=float(A[..., 0].mean(0)[i]), true=float(t[i]), last_true=float(t[-1]), last_proxy=float(A[..., 2].mean(0)[-1])),
+                                    drop=dict(mean=float(d.mean()), se=float(d.std(ddof=1) / np.sqrt(SEEDS)), runs_falling=int((d > 0).sum())))
+    print('pairs', n, R['overopt']['pairs'][n]['peak'], R['overopt']['pairs'][n]['drop'], flush=True)
 json.dump(R, open(OUT, 'w'), indent=1)
