@@ -1,6 +1,6 @@
 # Lecture 23: Weyl points, single poles in momentum space (code)
 
-One command makes every number, every figure and the written notes, in about RUNTIME minutes on four processor cores:
+One command makes every number, every figure and the written notes, in about three minutes on four processor cores:
 
     python run_all.py out
 

@@ -17,8 +17,19 @@ def cut(f, text):
     n = sf.info(f).duration; a, b = len(re.sub('[^\u0621-\u064a]', '', text)), len(re.sub('[^A-Za-z]', '', text)); return any(-.03 < n - min(220, int(6.25 * (a * .17 + c + 2.5))) * .16 < .03 for c in ({b * .1, 0} if b else {0}))
 
 
-def rank(r):
+def fair(r):
+    """words mark without the marks on the endings of ة: both listeners never write the ending of a tanween after ة and invent a t in the open h before a pause (measured in the sound itself, taa.py); pick.py gave 5 for a missing word, 4 for the t, .5 - .4 * margin for a sound"""
     w = r['words'] if r['words'] is not None else 0.
+    for x in r.get('why') or []:
+        wd, y = x.split(' ', 1); tan, end = re.search('\u0629[\u064b\u064c\u064d]$', wd), wd.endswith('\u0647\u0652')
+        if tan and y.startswith('missing'): w -= 5
+        elif end and y.startswith('t: '): w -= 4
+        elif (tan and re.match('[taiun]->', y)) or (end and re.match(r'[ah]->\+', y)): w -= min(2.5, .5 - .4 * float(y.split()[-1]))
+    return max(0., w)
+
+
+def rank(r):
+    w = fair(r)
     return w + 25 * max(0, .84 - r.get('line', 0)) + 20 * max(0, .62 - r.get('low', 0)) + .25 * max(0, (r.get('tone') or -60) + 40)
 
 
@@ -38,5 +49,5 @@ if __name__ == '__main__':
         if C[r['take']]: print(f"CUT {i}: take {r['take']} was cut by the recorder (cut takes: {sum(C.values())} of {len(C)})")
         if heard(r) and heard(r)[2] < .95: print(f"END {i}: take {r['take']} was heard as {heard(r)[0]!r}")
         if heard(r) is None and taa(r) >= 4: x = TA[os.path.abspath(f(r['take']))]; print(f"TAA {i}: take {r['take']} " + ', '.join(f'{v[0]} {v[2]}' for v in x['in'] + x['end'] if v[2] < 0) + f" (of {len(R)} takes)")
-        if k is None and heard(r) is None and rank(r) > 4: print(f"look at {i}: take {r['take']} words {r['words'] or 0:.1f} line {r.get('line', 0):.2f} low {r.get('low', 0):.2f} tone {r.get('tone')}")
+        if k is None and heard(r) is None and rank(r) > 4: print(f"look at {i}: take {r['take']} words {fair(r):.1f} line {r.get('line', 0):.2f} low {r.get('low', 0):.2f} tone {r.get('tone')}")
     json.dump(P, open(out, 'w'), ensure_ascii=False, indent=0); print(len(P), 'lines chosen;', 'missing:', bad)
