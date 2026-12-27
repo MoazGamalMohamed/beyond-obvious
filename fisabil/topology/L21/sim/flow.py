@@ -21,6 +21,11 @@ def two(c=.28, t=.1):
     return stack([sandwich(-1.4, 1., 1.3, bia=.2, rashba=.35), sandwich(-1.7, 1., 1.3, bia=.15, rashba=.25)], t * kr(s0, s0) + 1j * c * kr(sx, sz))
 
 
+def twin(c, t, u=.2):
+    """the same odd sheet twice; one stands u above, the other u below in energy, so that the lines of the two borders can be told apart."""
+    return stack([sandwich(-1.5, 1., 1.3, bia=.2, rashba=.35, tilt=x) for x in (u, -u)], t * kr(s0, s0) + 1j * c * kr(sx, sz))
+
+
 def follow(Y):
     L = [np.array(Y[0], float)]
     for y in Y[1:]:
@@ -36,27 +41,38 @@ def ramp(h, k, w, W=40):
     c = (p * y[:, None]).sum(0); keep = (p[:W // 2].sum(0) > .5); return e[keep]
 
 
-def border(h, k, W=30, shift=.8):
-    q = next(iter(h.values())).shape[0]; e, v = np.linalg.eigh(strip(h, k, W, {W - 1: shift * np.eye(q)})); p = (abs(v) ** 2).reshape(W, q, -1).sum(1); return e, p[:5].sum(0)
+def border(h, k, W=30, shift=.8, states=False, both=False):
+    """energies of a sheet W cells wide at the momentum k, and the share of every state in the first five cells of the upper border; the lower border is lifted by shift, so that the lines of the two borders stand apart (both=True: the share in the first five and in the last five cells, for two equal borders)"""
+    q = next(iter(h.values())).shape[0]; e, v = np.linalg.eigh(strip(h, k, W, {W - 1: shift * np.eye(q)})); p = (abs(v) ** 2).reshape(W, q, -1).sum(1); u = p[:5].sum(0) + (p[-5:].sum(0) if both else 0); return (e, u, v) if states else (e, u)
 
 
 def bands(h, k, M=64):
     E = np.linalg.eigvalsh(bloch(h, 2 * np.pi * np.arange(M) / M, k)); n = E.shape[-1] // 2; return float(E[:, n - 1].max()), float(E[:, n].min())
 
 
-def levels(h, K, W=24, shift=.8, n=6):
-    """n levels below and n above the middle of the gap, in order of energy, with the share of each state in the first five cells of the upper border (for moving pictures)"""
-    E, P = [], []
-    for k in K: e, u = border(h, k, W, shift); m = len(e) // 2; E.append(np.round(e[m - n:m + n], 3).tolist()); P.append(np.round(u[m - n:m + n], 2).tolist())
-    return dict(E=E, P=P)
+def levels(h, K, W=24, shift=.8, n=6, both=False):
+    """n levels below and n above the middle of the gap, in order of energy, with the share of each state at the upper border (for moving pictures).
+    T[i][j] = place in the list at the i-th momentum of the state that continues the j-th one of the momentum before (largest overlap), -1 if none does: lines of different borders cross and keep their identity."""
+    E, P, T, old = [], [], [], None
+    for i, k in enumerate(K):
+        e, u, v = border(h, k, W, shift, True, both); m = len(e) // 2; c = slice(m - n, m + n); E.append(np.round(e[c], 3).tolist()); P.append(np.round(u[c], 2).tolist()); s = v[:, c]
+        if i == 0: T.append([])
+        elif i == 1: T.append(list(range(2 * n)))                             # two partners leave the same knot: the order of energy will do
+        else:
+            A = abs(old.conj().T @ s) ** 2; t = [-1] * (2 * n)
+            for _ in range(2 * n):
+                a, b = np.unravel_index(int(np.argmax(A)), A.shape)
+                if A[a, b] < .2: break
+                t[a] = int(b); A[a, :] = 0; A[:, b] = 0
+            T.append(t)
+        old = s
+    return dict(E=E, P=P, T=T)
 
 
 def edge_gap(h, K, W=24, shift=.8):
-    """distance between the filled and the empty states of the upper border, smallest over k: grid first, then a finer and finer search round the best place"""
-    e0 = np.array([bands(h, k) for k in K]); mid = (e0[:, 0].max() + e0[:, 1].min()) / 2
-
+    """two pairs on the upper border: smallest distance over k between the second and the third of the four lines (the lines that would cross outside the knots), or between the nearest lines above and below zero where the outer ones have already left the gap; grid first, then a finer and finer search round the best place"""
     def g(k):
-        e, u = border(h, k, W, shift); e = e[u > .5]; a, b = e[e < mid], e[e > mid]; return (b.min() if len(b) else 9) - (a.max() if len(a) else -9)
+        e, u = border(h, k, W, shift); a, b = bands(h, k); e = e[(u > .5) & (e > a + .01) & (e < b - .01)]; p, m = e[e > 0], e[e < 0]; return e[2] - e[1] if len(e) == 4 else p.min() - m.max() if len(p) and len(m) else 9.
     G = [g(k) for k in K]; i = int(np.argmin(G)); k, d, best = K[i], K[1] - K[0], G[i]
     for _ in range(9):
         d /= 2
@@ -93,8 +109,8 @@ if __name__ == '__main__':
         r['border'] = dict(k=np.round(H, 4).tolist(), **lines(h, H))
         if name != 'two': r['ramp'] = {str(w): [np.round([x for x in ramp(h, k, w) if .002 < x < .998], 4).tolist() for k in H] for w in (10, 5, 2, 0)}
         out[name] = r; print(name, 'gap', r['gap'], 'odd (1) or even (0) by crossings', r['nu'], 'by the formula', r['formula'], '; pair at k = 0:', np.round(np.mod(L[0], 1), 3), ' at pi:', np.round(L[-1], 3), '; distance of the partners at 0 and pi %.1e' % r['kramers'], '; turning part of the bridges', r['turns'], flush=True)
-    for c in np.round(np.linspace(0, .48, 17), 3):                          # two sheets: the bridge between them grows
-        h = two(c, .1 * c / .28); q = dict(c=float(c), **lines(h, H[::2], 24), **{'lv_' + x: y for x, y in levels(h, H[::2], 24, n=7).items()}); q['open'] = round(edge_gap(h, H[::2]), 3); out.setdefault('join', []).append(q)
+    for c in np.round(np.linspace(0, .36, 13), 3):                          # the same sheet twice: the bridge between them grows
+        h = twin(c, .1 * c / .28); q = dict(c=float(c), **lines(h, H[::2], 24), **{'lv_' + x: y for x, y in levels(h, H[::2], 24, n=7).items()}); q['open'] = round(edge_gap(h, H[::2]), 3); out.setdefault('join', []).append(q)
     print('two sheets: bridge and gap of the upper border', [(q['c'], q['open']) for q in out['join'][::4]], flush=True)
     for name, h in (('odd', odd()), ('even', even_())):
         w = [12, 10, 8.5, 7, 6, 5, 4.2, 3.5, 3, 2.5, 2, 1.6, 1.3, 1]; A = align([[[x for x in ramp(h, k, v) if .002 < x < .998] for k in H[::2]] for v in w]); out[name]['fall'] = dict(w=w, n=A.shape[2], x=np.round(A, 3).tolist()); out[name]['levels'] = levels(h, H[::2], 24)

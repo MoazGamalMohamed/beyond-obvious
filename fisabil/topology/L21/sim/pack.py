@@ -18,8 +18,8 @@ def threads(L, far=.09):
 
 
 out = dict(fei=F['low'])
-out['join'] = dict(k=W['join_k'], c=[q['c'] for q in W['join']], open=[q['open'] for q in W['join']], E=[q['lv_E'] for q in W['join']], P=[q['lv_P'] for q in W['join']], lo=r([q['lo'] for q in W['join']]), hi=r([q['hi'] for q in W['join']]))
-for n in ('odd', 'even'): q = W[n]; out[n] = dict(k=r(q['k']), y=r(q['y'], 4), mid=r(q['mid'], 4), lo=r(q['border']['lo'][::2]), hi=r(q['border']['hi'][::2]), E=q['levels']['E'], P=q['levels']['P'], w=q['fall']['w'], fall=q['fall']['x'])
+out['join'] = dict(k=W['join_k'], c=[q['c'] for q in W['join']], open=[q['open'] for q in W['join']], E=[q['lv_E'] for q in W['join']], P=[q['lv_P'] for q in W['join']], T=[q['lv_T'] for q in W['join']], lo=r([q['lo'] for q in W['join']]), hi=r([q['hi'] for q in W['join']]))
+for n in ('odd', 'even'): q = W[n]; out[n] = dict(k=r(q['k']), y=r(q['y'], 4), mid=r(q['mid'], 4), lo=r(q['border']['lo'][::2]), hi=r(q['border']['hi'][::2]), E=q['levels']['E'], P=q['levels']['P'], T=q['levels']['T'], w=q['fall']['w'], fall=q['fall']['x'])
 out['flux'] = dict(phi=r(X['phi'], 4), **{n: threads(X[n]['E']) for n in ('one', 'none', 'two')})
 out['vote'] = dict(free=[q['flow'] for q in V['free']], centre=[q['flow'] for q in V['centre']])
 out['road'] = [dict(m=q['m'], s=q['s'], nu=q.get('nu'), gap=q['gap']) for q in S['road']]; out['film'] = S['film']; out['pair'] = dict(odd=r(S['pair_odd'], 4), even=r(S['pair_even'], 4)); out['map'] = S['map']; out['hgte'] = S['hgte']

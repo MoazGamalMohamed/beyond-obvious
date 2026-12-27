@@ -24,6 +24,7 @@ def tiles(h, N=40):
         for i in range(1, N // 2): u[N - i, j] = U @ u[i, j].conj()
     d = lambda a, b: np.linalg.det(a.conj().swapaxes(-1, -2) @ b); r = np.roll(u, -1, 0)
     L1, L2 = d(u, r), d(u[:, :-1], u[:, 1:]); L1 /= abs(L1); L2 /= abs(L2); A1, A2 = np.angle(L1), np.angle(L2)
+    for j in (0, J): A1[J:, j] = A1[:J, j][::-1]                             # the step from -k1 - 1 to -k1 is the film of the step from k1 to k1 + 1: the same angle, also when it is exactly pi and rounding would choose the sign
     F = np.angle(L1[:, :-1] * np.roll(L2, -1, 0) * L1[:, 1:].conj() * L2.conj()); C = np.roll(A2, -1, 0) - A2 - (A1[:, 1:] - A1[:, :-1]); return int(np.rint((F - C) / (2 * np.pi)).sum()) % 2
 
 

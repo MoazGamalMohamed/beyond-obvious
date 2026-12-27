@@ -2,7 +2,7 @@
 With TRANSLATION.txt (rows ID|text) the same line is shown in the other language: its pieces share the time of the spoken line by their number of letters; the English terms stay as they are."""
 import sys, json, re
 F = json.load(open(sys.argv[1])); L = json.load(open(sys.argv[2]))['lines']; SYM = {'آر': 'r', 'فاي': 'φ', 'زد': 'z', 'إكس': 'x', 'واي': 'y', 'ألفا': 'α', 'إس': 's'}
-TR = dict(l.rstrip('\n').split('|', 1) for l in open(sys.argv[4], encoding='utf-8') if '|' in l) if len(sys.argv) > 4 else None
+TR = {k.lstrip('0') or k: v for k, v in (l.rstrip('\n').split('|', 1) for l in open(sys.argv[4], encoding='utf-8') if '|' in l)} if len(sys.argv) > 4 else None
 ts = lambda t: '%02d:%02d:%02d,%03d' % (t // 3600, t // 60 % 60, t % 60, round(t % 1 * 1000) % 1000); out = []
 def pieces(w, full=74, some=60):
     cut, a = [], 0
