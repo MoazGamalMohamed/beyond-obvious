@@ -21,9 +21,11 @@ def big(h, shape):
 
 
 def skin(h, shape, count, near=1e-3):
-    """the levels nearest to the middle of the gap, and the density of their electrons in every cell (its mean over the levels)"""
+    """at least count levels nearest to the middle of the gap, and the density of their electrons in every cell (its mean over the levels)"""
     H = big(h, shape); lu = sl.splu(sp.csc_matrix(H - near * sp.identity(H.shape[0])), permc_spec='MMD_AT_PLUS_A')
-    E, V = sl.eigsh(H, k=count, sigma=near, OPinv=sl.LinearOperator(H.shape, matvec=lu.solve, dtype=complex)); o = np.argsort(E); E = E[o]; V = V[:, o]
+    E, V = sl.eigsh(H, k=count + 24, sigma=near, OPinv=sl.LinearOperator(H.shape, matvec=lu.solve, dtype=complex)); o = np.argsort(np.abs(E - near)); E = E[o]; V = V[:, o]
+    a = np.sort(np.abs(E)); n = next(i for i in range(count, len(a)) if a[i] - a[i - 1] > 1e-6)          # levels of equal energy belong together: none of them is left out
+    o = np.argsort(np.abs(E))[:n]; o = o[np.argsort(E[o])]; E = E[o]; V = np.linalg.qr(V[:, o])[0]              # the solver does not make states of equal energy orthogonal, so it is done here
     return E, (np.abs(V) ** 2).reshape(tuple(shape) + (H.shape[0] // int(np.prod(shape)), -1)).sum(3).mean(-1)
 
 
