@@ -1,4 +1,4 @@
-# Records the lines of one lecture of the AI course on several free computers of GitHub at once (no graphics card). Started by a change of fisabil/ai/voice_job.json on the course branch.
+# Records the lines of one lecture, or a queue of lectures (engine/voice/cloud/queue.py), of the AI course on several free computers of GitHub at once (no graphics card). Started by a change of fisabil/ai/voice_job.json on the course branch.
 name: ai_voice
 on:
   push:
@@ -65,9 +65,10 @@ jobs:
           shutil.copy(again(h, 'Wespeaker/wespeaker-voxceleb-resnet34-LM', 'voxceleb_resnet34_LM.onnx'), '$RUNNER_TEMP/w/spk.onnx')"
           df -h / | tail -1
       - name: Record, listen, choose
+        timeout-minutes: 315
         env:
           PYTHONUNBUFFERED: "1"
-        run: python fisabil/ai/engine/voice/cloud/record.py fisabil/ai/voice_job.json ${{ matrix.shard }} "$RUNNER_TEMP/out"
+        run: python fisabil/ai/engine/voice/cloud/queue.py fisabil/ai/voice_job.json ${{ matrix.shard }} "$RUNNER_TEMP/out"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -88,7 +89,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: in
-      - run: python3 fisabil/ai/engine/voice/cloud/record.py merge in voice
+      - run: python3 fisabil/ai/engine/voice/cloud/queue.py merge in voice
       - uses: actions/upload-artifact@v4
         with:
           name: voice
