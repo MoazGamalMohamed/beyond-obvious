@@ -1,14 +1,24 @@
 {
  "jobs": [
   {
-   "name": "door",
-   "dir": "L19/sim",
-   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python net.py $OUT/door.pt $DATA/letters.npy door 75 4"
+   "name": "l24big",
+   "dir": "L24/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/big.pt 6 256 8 128 16000 1e-3 32 0"
   },
   {
-   "name": "window",
-   "dir": "L19/sim",
-   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python net.py $OUT/window.pt $DATA/letters.npy window 45 4"
+   "name": "l24mid",
+   "dir": "L24/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/mid.pt 4 128 4 128 16000 1e-3 32 0"
+  },
+  {
+   "name": "l24small",
+   "dir": "L24/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/small.pt 2 64 4 128 16000 1e-3 32 0"
+  },
+  {
+   "name": "l24little",
+   "dir": "L24/sim",
+   "run": "python get.py $DATA && python text.py $DATA/0.parquet $DATA && python train.py $DATA/letters.npy $OUT/little.pt 6 256 8 128 8000 1e-3 32 1000000"
   }
  ]
 }
