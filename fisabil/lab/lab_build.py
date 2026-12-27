@@ -45,6 +45,9 @@ def episode(code):
     for i, s in enumerate(specs):
         if s["code"] == code:
             nxt = specs[i + 1]["tease"] if i + 1 < len(specs) else None
+            if os.environ.get("LAB_NO_PROMISE"):   # re-render for a non-daily air day: end card without كل يوم / بكرة
+                s["promise"] = False
+                nxt = ("🔬", "")                   # neutral sticker: don't hint at an episode that may not follow
             if s.get("module"):
                 return importlib.import_module(s["module"]).EP, s
             return build(s, nxt), s
