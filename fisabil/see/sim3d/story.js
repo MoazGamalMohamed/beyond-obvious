@@ -24,8 +24,9 @@ export function bigWords(n) {
   return ARN(n);
 }
 
-import { SLATE } from './slate.js';
-const nextTitle = title => { const i = SLATE.findIndex(r => r[1] === title); return i >= 0 && i + 1 < SLATE.length ? SLATE[i + 1][1] : ''; };
+import { SLATE, CHAIN } from './slate.js';
+// next episode on air: CHAIN (real air order, from chain.txt) when the episode is in it, else the code order of SLATE
+const nextTitle = title => { const L = CHAIN && CHAIN.some(r => r[1] === title) ? CHAIN : SLATE; const i = L.findIndex(r => r[1] === title); return i >= 0 && i + 1 < L.length ? L[i + 1][1] : ''; };
 
 export function makeEpisode(E) {
   const DUR = E.dur || 38, REW0 = 3.0, REW1 = 4.3, ASK = DUR - 5;
@@ -51,7 +52,7 @@ export function makeEpisode(E) {
         capA = seg(t, s[0] + 0.45, s[0] + 0.75);
         if (t >= ASK) {
           cap = E.ask; capA = seg(t, ASK, ASK + 0.3);
-          const nx = nextTitle(E.title); sub = nx ? 'تابع… بكرة: ' + nx : (E.askSub || 'اكتب رقمك في الكومنت… وتابع: كل يوم «لو» جديدة'); subA = seg(t, ASK + 0.6, ASK + 0.9);
+          const nx = nextTitle(E.title); sub = nx ? (E.nextWord || 'تابع… الجاية: ') + nx : (E.askSub || 'اكتب رقمك في الكومنت… وتابع عشان «لو» الجاية'); subA = seg(t, ASK + 0.6, ASK + 0.9);
         }
       }
       const extra = E.state ? E.state(d, t) : {};
