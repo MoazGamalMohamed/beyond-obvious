@@ -1,39 +1,115 @@
-1|We begin with a real experiment. In 1986, researchers sent a single photon toward a mirror that splits the light.
-2|And the photon does not divide. At the first mirror it goes down one of the two paths, not both: half here, half there.
-3|Then they placed two splitting mirrors, one after the other. The single photon came out of one and the same port, every time.
-4|As if it had travelled both paths at once, and then met itself.
-5|And if we block one of the two paths, it returns to half and half.
-6|And this device is called the interferometer.
-7|So this is today's puzzle: how does one indivisible object take two paths at once, and then we find it whole in one place?
-101|One might say: the photon is on one path, and we simply do not know which. This is mere ignorance.
-102|But this guess collapses before the two mirrors. For if it were ignorance, the photon would come out half and half, not from a single port.
-103|The quantum law is different: we give each path a number we call the amplitude, and it is an arrow with a length and a direction.
-104|And as long as nothing records the path taken, we add the two arrows first, then square the length of the sum to get the probability.
-105|And two opposite arrows cancel. That is why one of the two ports goes dark. This power of the amplitudes to cancel is what separates the quantum from the classical.
-201|And now we write this in symbols. An object that has two answers we call the qubit.
-202|Its two answers are zero and one, which we write inside Dirac's brackets: ket zero, and ket one.
-203|And its state is a mixture of them: alpha in state zero, and beta in state one. Alpha and beta are complex numbers; they are the two probability amplitudes.
-204|And their being both nonzero is superposition.
-205|And because the photon is somewhere, the sum of the squares of the two lengths equals one. This means the state is a vector of length one.
-206|So the square of alpha's length is the probability of finding zero. And the square of beta's length is the probability of one.
-207|And this is the rule that ties the symbols to what the detector sees: the probability of each answer is the square of the length of its arrow.
-208|Consider what we have said: the amplitude is a complex number that may cancel another, whereas the probability exists only after squaring.
-301|And what does the splitting mirror do? We write it as a small matrix. It takes one path and makes of it a balanced superposition.
-302|And its name in quantum computing is the Hadamard gate.
-303|In it is a minus sign, which is the relative phase between the two paths. And if we apply it twice, we return to where we began.
-304|So let us follow the photon through the two mirrors, without recording its path.
-305|After the first it became a balanced superposition. And after the second, the amplitude of one vanished, and zero remained certain.
-306|This is the heart of the lesson: we add the amplitudes first, then square. So the arrows interfere, and one port lights while another darkens.
-307|And if we placed in one of the two arms a phase that we vary, the probability would sway up and down: these are the interference fringes.
-308|As for the classical mixture, half truly here and half truly there, it gives half and half whatever the phase. There are no fringes in it.
-309|So the difference between the two experiments is superposition alone. And so we say: superposition is not ignorance.
-401|And we do not settle for the proof, but test it photon by photon, with a simple open-source program.
-402|One mirror: half and half. Two linked mirrors: zero always. And with the path recorded: half and half again.
-403|Then we scan the whole phase, and the measured points fall exactly on the theory curve.
-404|So the independent computation confirms the board: the arrows interfere, and the recorded path erases the interference.
-501|We described the qubit with two complex numbers and one constraint. And we will see that the global phase changes no measurement.
-502|So how many real numbers truly describe the qubit? And can we draw it as a point on a sphere? That is our next meeting.
-503|And let us gather today into three.
-504|The qubit is a vector of length one, its two amplitudes complex numbers.
-505|And measurement gives one of two answers, its probability the square of the amplitude.
-506|And superposition is not ignorance, because the amplitudes are added before squaring, so they interfere and cancel. And on this we build all that follows.
+1|Orsay, near Paris, in the middle of the nineteen eighties. In a dark room, three physicists do something nobody had done with such care: they send light grain by grain.
+2|Light is made of grains. One grain is called a photon.
+3|It is the smallest amount we can catch from this light. We never catch half of it.
+4|How do we know it arrived? With a device called a detector: one click for each photon.
+5|In its way they put a glass plate that is half a mirror: half of the light passes, and half is reflected. Its name is the beam splitter.
+6|If the photon were a wave that divides, the two detectors would click together, again and again.
+7|They counted for five hours. The dividing wave demands at least fifty joint clicks. They found nine.
+8|And the nine are accidents: photons that arrived at the same moment. So a photon is caught whole: either here, or there.
+9|Then they removed the detectors and brought the two paths together again, with two mirrors and a second splitter. This is called an interferometer.
+10|Now make one of the two paths longer, by less than a thousandth of a millimetre.
+11|The count sways! At one length, almost all the photons come out of one exit, and the other is dark.
+12|Now the strangest thing. We block one of the two paths, any one of them.
+13|And the dark exit lights up! We closed a path, and light arrived.
+14|This is the riddle of today. The photon does not divide, so how can its fate change when we open another path or block it?
+15|And what solves this riddle is the very first brick of the quantum computer.
+16|Our road has five steps: we see why probability is not enough, we put an arrow in its place, we write the state in one line, we move it with a gate, and we test it all on the computer.
+17|We need only addition and multiplication. New words are explained, each in its place. And what we borrow without proof, we write in the ledger of debts.
+101|What do we want now? To try the simplest idea: the photon is in one path, and we do not know which.
+102|Like a coin under the palm: it has one face, and we do not know it. We measure what we expect with a number between zero and one, called the probability.
+103|Probability has two rules. Two steps, one after the other: multiply. Two ways to the same place: add.
+104|Picture small balls falling in a tube that forks twice. At each fork, half of the balls go right and half go left.
+105|So the probability of one way is half of a half: a quarter. Two ways lead to each exit: a quarter and a quarter, one half in total.
+106|And it does not matter how long we make one of the tubes. Half stays half. No swaying, and no dark exit.
+107|A question: if we block one of the two tubes, can more balls arrive at any exit?
+108|Impossible. We removed a positive number from the sum, so the sum goes down. And two positive numbers never add up to zero.
+109|But the experiment says the opposite. So this is not ignorance of the path. We are missing something that can erase something else.
+110|We have seen this in water. When crest meets crest, the wave grows. When crest meets trough, it goes still. This is interference.
+111|So the photon is caught like a grain, and spreads like a wave. Which number brings the two together?
+201|What do we want now? A number for each path, one that can erase another number, and that gives us a probability at the end.
+202|We draw an arrow for each path. It has a length, and it has an angle. Its name is the amplitude, or the probability amplitude.
+203|The length of the arrow says how much this path contributes. Its angle is called the phase.
+204|What turns the arrow? The path itself. A wave repeats after a certain distance, called the wavelength. With each repetition, the arrow makes one full turn.
+205|So if one path is longer than the other, we divide the extra length by the wavelength, and we know by how many turns it is ahead. We call this angle phi.
+206|A number that has a length and an angle has a well known name: the complex number.
+207|We write it in two parts: how far we walk to the right, and how far we climb. The letter i marks the climb, and it means: turn the arrow by a quarter turn.
+208|Turn it a quarter, then a quarter: half a turn. The arrow now looks backwards. That is why i squared is minus one. There is no magic in it.
+209|We will often see this short symbol: e to the i phi. It is the arrow whose length is one and whose angle is phi. Nothing more.
+210|Now the rules of the arrows. There are three. First: two steps, one after the other. We multiply the amplitudes: the lengths multiply, and the angles add.
+211|Second: two ways to the same place, and nothing in the world records which one it was. We add the arrows: the tail of the second on the head of the first.
+212|The third, only at the end: the probability is the square of the arrow's length. Max Born wrote it in nineteen twenty-six.
+213|Why the square? When a wave doubles in height, it carries four times the energy, and the energy of light is counted in photons. This is intuition, not proof, so we write it in the ledger of debts.
+214|Now we add two arrows with the angle phi between them. We want the square of the length of the sum. It is the side of a triangle, so we use the law of cosines.
+215|The square of the first, plus the square of the second: this is what probabilities used to say. Then a term we have not seen before: the interference term.
+216|It holds the cosine of phi. If the arrows agree, it adds. If they are opposite, it takes away. If they are at right angles, it vanishes. Here lives all that probabilities missed.
+217|A question: two arrows, each of length one half. What is the largest probability they can give? And the smallest?
+218|If they agree, the length is one and the probability is one. If they are opposite, zero. The balls in the tube gave only one half.
+219|And this solves half of the riddle! At the dark exit, two opposite arrows meet. We blocked a path, and the other arrow was left alone. Its length is a half, its probability a quarter. So the exit lit up.
+220|And if we put something on the path that records the passing photon? The world then has two different endings. We do not add the arrows, we add the probabilities, and the interference disappears.
+221|Now we have the rules of the arrows. But drawing takes long. Can we write the whole story in one line?
+301|What do we want now? To write the state of the photon. The state is all we need in order to compute the probability of any answer.
+302|If we ask the photon where it is, it has only two answers. We call the first path zero, and the second path one.
+303|We put the name inside this bracket. It is not a number, it is a name tag that means: a state. Paul Dirac introduced it, and it is called a ket.
+304|And this is the line we want. Alpha is the amplitude of the first path, and beta the amplitude of the second. Two arrows, each with its tag. The letter psi is the whole state.
+305|When both arrows have a length, this is superposition. Not a divided photon, and not a hesitating photon. It is two arrows, and the phase between them has an effect.
+306|Anything that has two answers, and whose state we write with this line, we call a quantum bit, or a qubit.
+307|Compare three things. The bit in your computer is a switch: either zero or one. The coin under the palm: two positive probabilities. The qubit: two arrows that agree or oppose.
+308|The photon is not the only qubit. The spin of the electron is a qubit. An atom with two levels is a qubit. A superconducting circuit is a qubit. The name changes, and the equation stays.
+309|What does a measurement say? The Born rule answers: the probability of zero is the squared length of alpha, and the probability of one is the squared length of beta.
+310|And there must be an answer. So the two probabilities add up to one. This is the normalization condition.
+311|It has a geometric meaning. The square of one side plus the square of the other equals one. It is the theorem of Pythagoras! The state is a vector of length one, and alpha and beta are its components.
+312|So we also write it as a column of two numbers. The column of zero is one, zero. The column of one is zero, one. Two perpendicular axes: if the answer is one of them, it is not the other.
+313|Pay attention to the measurement. It does not show us alpha and beta. It gives one answer, and the state becomes that answer. Ask again at once, and the same answer returns.
+314|So to know the probability, we prepare the same state thousands of times and count the answers. That is what they did near Paris.
+315|A question: alpha is three fifths, and beta is i times four fifths. What is the probability of one?
+316|Sixteen out of twenty-five, that is sixty-four percent. The letter i turned the arrow and did not change its length, so this measurement did not feel it.
+317|And here is a problem. Two states: in the first the arrows agree, in the second they are opposite. Both give half and half. How do we see the difference? We need something that adds the two arrows.
+401|What do we want now? What adds the two arrows was with us from the start: the beam splitter. We want to write what it does to the state.
+402|The photon enters from path zero, and two equal arrows come out. Each has length one over the square root of two. Why the root? Because its square is a half, and the two detectors click equally often.
+403|And if it enters from path one? Again two equal arrows. But one of them has to be flipped, with a minus sign. This we now prove.
+404|Suppose that all four signs are plus. We send in both arrows, in agreement. Then the arrow has length one at both exits, and the probabilities add up to two! One photon went in, and two came out. This is impossible.
+405|So the minus is no decoration. It makes sure that no photon is lost and none is born. Where it stands is our choice: from where we start to count the angles. That it exists is a necessity.
+406|We collect the four numbers in a matrix. The first column is what comes out when zero goes in. The second column is what comes out when one goes in.
+407|A quantum gate is anything that changes the state of the qubit and keeps its length. This is the most famous one: the Hadamard gate.
+408|We apply it twice, row times column. On the diagonal, a half and a half meet: one. Off the diagonal, a half minus a half: zero. We are back at the start!
+409|This is strange. If what happens were a lottery, the second lottery could not bring us back to certainty. The first splitter spreads the arrow, and the second gathers it.
+410|One thing is left: the path we made longer. It turns the arrow of the second path alone, by the angle phi. This is called the phase gate.
+411|Now we write the whole experiment. We start from zero. After the first splitter, two equal arrows.
+412|Then the second arrow alone turns. If we measured here, we would find half and half. The phase is there, but it does not show.
+413|Then the second splitter. At exit zero the arrows are added. At exit one the second is subtracted from the first. Each arrow has length one half.
+414|We square the length with our law: a quarter, a quarter, and the interference term. So the probability is one half plus one half cosine phi, which is the squared cosine of half the angle.
+415|At the other exit the sign is flipped. What one exit loses, the other gains, and the sum is always one. This swaying is called interference fringes.
+416|Look at the two ends of the curve. If the arrows agree, the photon always leaves from zero. If they are opposite, it always leaves from one. The two states we could not tell apart, the gate has told apart!
+417|And what if it really were ignorance? We send zero sometimes and one sometimes, by lot. Each gives half and half, whatever the phase. No fringes. So superposition is not ignorance.
+418|We measure the difference with one number: the top of the curve minus its bottom, over their sum. It is called the visibility of the fringes.
+419|For ignorance it is zero, for perfect superposition it is one. In the experiment near Paris, with photons coming one by one, it was above ninety-eight percent.
+420|And this has an amazing result. We tune the device until exit one is dark. Then somebody puts a body in one of the two paths, and does not tell us.
+421|If the dark exit clicks, we know the body is there. And the photon reached us, so the body did not absorb it! This happens once in every four. It is called interaction-free measurement.
+422|A question: four splitters in a row, with no phase difference. Where does the photon come out? And if there are three?
+423|Every two splitters bring back the start. So four always give zero. And three act like one: half and half.
+501|What do we want now? An exam that does not know our rules. So we give the computer no arrows, and no Hadamard matrix.
+502|We give it the wave equation alone, and two channels for light carved side by side. This is how photonic chips are made today.
+503|Where the channels come close, light leaks from one to the other. We end the approach when half of it has crossed. So this is a splitter, without a mirror.
+504|Watch the wave. It enters from one channel and spreads over both. Then one of the parts is delayed, and then they meet.
+505|We repeat the calculation for every phase. The points come from the wave equation, and the line from the board. And we adjusted nothing to make them agree.
+506|Then we count photon by photon. Each photon is one click, and we do not know its place before it falls. After ten we see nothing. After thousands, the fringes appear.
+507|So the law does not tell us where the next photon falls. It tells us only the probability, and the probability comes true as the number grows.
+508|One last exam: on one of the paths we place a mark that keeps a trace of the passing, weak at first, then stronger and stronger.
+509|The better the path is known, the weaker the swaying. We call the knowledge D and the visibility V. Here their squares add up to one.
+510|It is a trade: we know the path, or we see the interference. Nobody has to look. It is enough that the trace stays in the world. And this is the greatest enemy of the quantum computer.
+601|This is the whole board. In it are three ideas that we want to stay with you.
+602|First: nature adds the amplitudes before it squares them. The physical meaning: an open path can erase another path. Remember the exit that lit up when we blocked a path.
+603|Second: the state of the qubit is two amplitudes, alpha and beta, with length one. The physical meaning: the photon has two possible answers, and one of them must come.
+604|Third: a gate turns the state and keeps its length. The physical meaning: no photon is lost. From this condition alone came the minus sign, and from the minus sign came the interference.
+605|Here is the secret of the quantum computer. People say it tries all the answers at once. That is half of the truth, because a measurement gives us only one answer.
+606|The other half: we arrange the arrows so that they cancel at the wrong answers and agree at the right one. What we saw today is the smallest quantum algorithm.
+607|And each qubit we add doubles the number of amplitudes. At three hundred qubits, there are more amplitudes than atoms in the universe we can see.
+608|In the ledger of debts today there are two: why the square exactly? And what happens to the trace that stays in the world? We will pay them on our way.
+609|Answer from memory. Why did the dark exit light up?
+610|Because the arrow that was erasing the other arrow was gone.
+611|And what is the difference between superposition and ignorance?
+612|The difference is the phase. Ignorance adds probabilities, and superposition adds amplitudes.
+613|Three papers today. The first, from Orsay: one photon and two paths. The second, from Innsbruck: interaction-free measurement. The third, by Englert: the trade between path and visibility.
+614|And a question to carry with us. Alpha and beta are four numbers. The normalization condition removes one. And if we turn both arrows together, no answer changes, so we remove another.
+615|Two numbers are left. And two numbers draw a surface. There live all the states of the qubit, and there a gate becomes a rotation. It is the Bloch sphere.
+616|Until our next meeting.

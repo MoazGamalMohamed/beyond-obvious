@@ -9,7 +9,7 @@ export { plotBox, sg } from 'plots';
 export { card } from 'card';
 
 // the five logical steps, one short phrase each; page(n) lights the step we are on
-setChain([A`فوتون يسلك طريقين`, A`السعة سهم`, A`حالة الكيوبت`, A`نجمع ثمّ نربّع`, A`إلى الكرة`]);
+setChain([A`الاحتمال لا يكفي`, A`السعة سهم`, A`حالة الكيوبت`, A`البوّابة والتداخل`, A`الامتحان`]);
 
 // colours with a fixed meaning through the lecture
 export const PH = K.y;            // the photon / its light
@@ -90,3 +90,29 @@ export const bloch = (x, y, R, o = {}) => {
     const sx = x + R * Math.sin(th) * Math.cos(ph) * 1, sy = y - R * Math.cos(th); arrow(x, y, sx, sy, { c: K.y, w: 6, h: 18 }); dot(sx, sy, 8, K.y, { glow: 2 });
   });
 };
+
+
+// ---------- added for the long lecture ----------
+export { chip, clock, debt, TM, ball, shade } from 'parts';
+const seg2 = (P, o) => line(P, o);
+// the interferometer seen from above, drawn round (0,0), about 1000 x 640. o.a, o.two (second splitter), o.phase (0..1 the box of the phase), o.block, o.l0 o.l1 (light at exits 0, 1), o.ph = [[route points, u, colour, alpha]...], o.names
+export const MP = { S: [-560, 220], B1: [-300, 220], M1: [240, 220], M2: [-300, -190], B2: [240, -190], D0: [240, -340], D1: [430, -190] };
+export const RT = { a0: ['B1', 'M1', 'B2'], a1: ['B1', 'M2', 'B2'], in: ['S', 'B1'], w00: ['S', 'B1', 'M1', 'B2', 'D0'], w01: ['S', 'B1', 'M1', 'B2', 'D1'], w10: ['S', 'B1', 'M2', 'B2', 'D0'], w11: ['S', 'B1', 'M2', 'B2', 'D1'] };
+export const pts = k => (Array.isArray(k) ? k : RT[k]).map(q => MP[q]);
+export const mzi = (x, y, s, o = {}) => { const a = o.a ?? 1; if (a <= 0) return; alpha(a, () => group(x, y, s, () => {
+  const two = o.two ?? 1, G = (k, c, w = 7, al = 1) => seg2(pts(k), { c, w, a: al }); G('in', PH, 6, .55); G('a0', A0, 9, .85); G('a1', A1, 9, .85); if (two) { seg2([MP.B2, MP.D0], { c: PH, w: 6 + 5 * (o.l0 ?? 0), a: .2 + .7 * (o.l0 ?? .4) }); seg2([MP.B2, MP.D1], { c: PH, w: 6 + 5 * (o.l1 ?? 0), a: .2 + .7 * (o.l1 ?? .4) }); }
+  rrect(-660, 172, 104, 96, 14, '#33434b', { s: '#8ea3ae', w: 5 }); dot(-582, 220, 15, '#ff9a3c', { glow: 2.6 }); splitter(...MP.B1, '/'); mirror(...MP.M1, '/'); mirror(...MP.M2, '/'); if (two) splitter(...MP.B2, '/');
+  if (o.phase) { const v = o.phase; alpha(v, () => { rrect(-88, -236, 96, 92, 12, '#3a2a14', { s: K.o, w: 5 }); put(M`\varphi`, -40, -172, 74, { al: 'c', c: K.o }); }); }
+  if (o.block) { const b = o.block; alpha(cl(b), () => rrect(-352, -30 - (1 - cl(b)) * 80, 104, 34, 8, '#c4402f', { s: '#ffb3a6', w: 4 })); }
+  if (two) { det(MP.D0[0], MP.D0[1] - 14, [0, 1], { lit: o.l0 > .02 ? o.l0 : 0 }); det(MP.D1[0] + 14, MP.D1[1], [-1, 0], { lit: o.l1 > .02 ? o.l1 : 0 }); }
+  (o.ph || []).forEach(([r, u, c, al]) => { if (u > 0 && u < 1) { const [X, Y] = along(pts(r), u); photon(X, Y, { r: 17, c: c || PH, a: al ?? 1 }); } });
+  if (o.names) alpha(o.names, () => { num(0, -20, 300, 84, { al: 'c', c: A0 }); num(1, -366, 40, 84, { al: 'c', c: A1 }); }); if (o.exits) alpha(o.exits, () => { num(0, 318, -330, 76, { al: 'c', c: K.y }); num(1, 440, -96, 76, { al: 'c', c: K.y }); });
+})); };
+// an arrow from a point, mathematical angle; returns its end
+export const vec = (x, y, len, ang, c, o = {}) => { const X = x + len * Math.cos(ang), Y = y - len * Math.sin(ang); if (len > 2 && (o.p ?? 1) > 0) arrow(x, y, X, Y, { c, w: o.w ?? 12, h: o.h ?? 38, p: o.p ?? 1, a: o.a ?? 1 }); return [X, Y]; };
+// a dial with an arrow that starts to the right (mathematical angle), so it looks the same as on the complex plane
+export const dial = (x, y, r, amp, ang, c, o = {}) => { const a = o.a ?? 1; if (a <= 0) return; alpha(a, () => { const g = B.g, G = g.createRadialGradient(x - r * .3, y - r * .35, r * .1, x, y, r); G.addColorStop(0, '#24485a'); G.addColorStop(1, '#122730'); g.fillStyle = G; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); ring(x, y, r, { c: '#9fc6d5', w: Math.max(3, r * .04) }); for (let i = 0; i < 8; i++) { const k = i / 8 * TAU; line([[x + r * .9 * Math.cos(k), y + r * .9 * Math.sin(k)], [x + r * .97 * Math.cos(k), y + r * .97 * Math.sin(k)]], { c: '#9fc6d5', w: r * .025, a: .8 }); } if (o.swp && Math.abs(ang) > .03) arc(x, y, r * .42, 0, ang, { c: PHC, w: r * .06 }); if (amp > .01) vec(x, y, r * .84 * amp, ang, c, { w: Math.max(5, r * .085), h: Math.min(r * .3, r * .5 * amp) }); dot(x, y, r * .06, c); }); };
+export const barV = (x, y, wd, H, p, c, o = {}) => { alpha(o.a ?? 1, () => { rrect(x - wd / 2, y - H, wd, H, 10, 'rgba(6,14,19,.6)', { s: '#8ea3ae', w: 4 }); const h = (H - 8) * cl(p); if (h > 1) rrect(x - wd / 2 + 5, y - 4 - h, wd - 10, h, 7, c); if (o.cap) put(o.cap, x, y + (o.dy ?? 62), o.z ?? 54, { al: 'c', c: o.cc || K.w }); }); };
+export const coin = (x, y, r, turn, o = {}) => { const c = Math.cos(turn), k = Math.max(.06, Math.abs(c)); alpha(o.a ?? 1, () => { const g = B.g; g.save(); g.translate(x, y); g.scale(k, 1); const G = g.createRadialGradient(-r * .3, -r * .4, r * .1, 0, 0, r); G.addColorStop(0, '#ffeeb0'); G.addColorStop(1, '#b3842c'); g.fillStyle = G; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill(); g.restore(); if (k > .1) group(x, y, 1, () => { g.save(); g.scale(k, 1); ring(0, 0, r * .8, { c: '#8a6420', w: r * .05 }); num(c > 0 ? 0 : 1, 0, r * .36, r * 1.05, { al: 'c', c: '#5a3d10' }); g.restore(); }); }); };
+export const box = (x, y, w, h, c = '#9fb4bf', a = 1, fill = 'rgba(10,22,29,.72)') => { if (a > 0) alpha(a, () => rrect(x, y, w, h, 20, fill, { s: c, w: 4 })); };
+export const cl01 = cl;

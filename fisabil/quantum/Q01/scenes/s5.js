@@ -1,38 +1,34 @@
-// s5.js: section 5, to the sphere and the three closing ideas (lines 501-506, 9502). Two complex amplitudes and one
-// constraint; the global phase changes no measurement; so how many real numbers really describe a qubit? -> a point on the
-// Bloch sphere (next lecture). Then the three take-aways: unit vector with two complex amplitudes; measurement gives one of
-// two answers with probability = squared amplitude; superposition is not ignorance (amplitudes add before squaring).
-import * as B from 'board'; import { K, M, A, put, line, dot, ring, alpha, lerp, cl, ss, io, TAU, PI, num, rrect } from 'board';
-import { page, wr, fade, pop, term, linT, w, bloch, PH, A0, A1, DETC } from './kit.js';
-
-// ---- 501-502, 9502: count the real numbers -> a point on a sphere ----
-const count = () => {
-  page(5 - 1, A`نريد: كم عددًا يصف الكيوبت`);   // step index 4 (last chain link "to the sphere")
-  alpha(.5, () => put(M`|\psi\rangle=\alpha|0\rangle+\beta|1\rangle`, 760, 280, 92, { al: 'c', c: K.w }));
-  const h = fade('502', 'w1', 0);
-  if (h < .01) { // 501: two complex, one constraint, global phase irrelevant
-    wr(A`عددان مُركّبان`, 1850, 300, 80, '501', 'w3', { c: A0 });
-    wr(A`الطور الكلّيّ لا يُغيّر القياس`, 1850, 460, 68, '501', 'w10', { c: K.s });
-  } else {       // 502: how many real numbers? -> a point on a sphere
-    const g = fade('502', 'w10');
-    alpha(fade('502', 'w1'), () => put(M`4-2=2`, 1760, 300, 92, { al: 'r', c: K.y }));
-    if (fade('502', 'w1') > .5) put(A`أربعة أعداد، قيدان`, 1760, 420, 54, { al: 'r', c: K.s });
-    bloch(760, 700, 210, { th: 1.05, ph: .6, a: g });
-    term(A`كرة بلوخ`, M`\mathrm{Bloch\ sphere}`, 1760, 620, 80, '502', 'w12', { f2: 0, id2: '9502', c: K.y });
-  }
+// s5.js: lines 501-510, step 5: an exam that does not know our rules: the wave equation alone (sim/chip.py), photon by photon, and the exchange between way and fringes
+import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, alpha, group, num, rrect, rng, clip, rgba, TAU, PI } from 'board';
+import { wr, pop, fade, page, term, tick, cross, hang, barV, TM, box, dial, vec, along, plotBox, A0, A1, PH, PHC } from './kit.js'; import { gate, pbox } from './s4.js';
+const w = (id, n) => at(id, 'w' + n), linT = (a, b) => lin(a, b, B.T), P5 = 4;
+// ---- 501 ----
+const want = () => { page(P5, A`نريد: امتحانًا لا يعرف قواعدنا`); const t = B.T; alpha(fade('501', 'w10'), () => { dial(330, 420, 125, 1, .6, A0); }); cross(330, 420, 210, cl(pop('501', 'w12', .4))); alpha(fade('501', 'w13'), () => gate(800, 420, 118, M`H`)); cross(800, 420, 210, cl(pop('501', 'w14', .4))); wr(A`لا أسهم`, 330, 660, 88, '501', 'w12', { al: 'c' }); wr(A`ولا هادامار`, 800, 660, 88, '501', 'w14', { al: 'c' }); wr(A`امتحان مستقلّ`, 1840, 420, 120, '501', 'w4', { c: K.y }); wr(A`في الحاسوب`, 1840, 590, 100, '501', 'w11'); };
+// ---- 502-504: two channels, the light of the simulation ----
+const X0 = 110, XW = 1700, SX = s => X0 + XW * s / 1000, GAP = s => { const b = c => Math.abs(s - c) < 95 ? .5 + .5 * Math.cos(PI * (s - c) / 95) : 0; return 1 - .84 * Math.max(b(230), b(720)); };
+const chan = (y, H, a = 1, o = {}) => { rrect(X0 - 30, y - H - 74, XW + 60, 2 * H + 148, 22, '#10222b', { s: '#35505d', w: 5, a }); for (const k of [-1, 1]) { const P = Array.from({ length: 201 }, (_, i) => [SX(i * 5), y - k * H * GAP(i * 5)]); line(P, { c: '#2c4b59', w: 40, a }); line(P, { c: '#17323d', w: 28, a }); } if (o.ph) { const x = SX(350); rrect(x - 78, y - H - 34, 156, 68, 12, 'rgba(255,171,94,.25)', { s: K.o, w: 5, a }); } };
+const light = (F, u, y, H, gain = 1) => { const f = cl(u) * (F.length - 1), i = Math.min(F.length - 2, Math.floor(f)), k = f - i, g = B.g; g.save(); g.globalCompositeOperation = 'lighter'; for (const c of [0, 1]) for (let j = 0; j < 250; j += 1) { const v = Math.sqrt(lerp(F[i][c][j], F[i + 1][c][j], k) / .062) * gain; if (v < .02) continue; const s = j * 4 + 2, X = SX(s), Y = y + (c ? -1 : 1) * H * GAP(s), r = 26; const G = g.createRadialGradient(X, Y, 0, X, Y, r); G.addColorStop(0, `rgba(255,214,90,${Math.min(1, .55 * v)})`); G.addColorStop(1, 'rgba(255,170,40,0)'); g.fillStyle = G; g.fillRect(X - r, Y - r, 2 * r, 2 * r); } g.restore(); };
+const chipS = () => {
+  const st = on('504', -.03) ? 2 : on('503', -.03) ? 1 : 0, t = B.T; page(P5, [A`نريد: ضوءًا في شريحة`, A`نريد: شاطرة بلا مرآة`, A`شاهدوا الموجة`][st]);
+  if (st < 2) { const a = fade('502', 'w4'), H = 120, y = 440; alpha(a, () => { chan(y, H); light(SIM.film0, ((t - w('502', 4)) * (st ? .075 : .06)) % 1, y, H); }); if (!st) { wr(A`معادلة الموجة وحدها`, 1840, 800, 104, '502', 'w2', { c: K.y }); wr(A`كلّ نقطة تتأثّر بجاراتها`, 1840, 940, 84, '502', 'w4', { c: K.s }); wr(A`مجريان للضوء`, 700, 800, 84, '502', 'w6'); wr(A`شريحة ضوئيّة`, 700, 930, 84, '502', 'w14', { c: K.c }); wr(M`\mathrm{photonic\ chip}`, 700, 1030, 70, '502', 'w15', { al: 'r', c: K.c }); }
+    else { const k = q('503', 'w1', .7); ring(SX(230), y, 118, { c: K.y, w: 7, p: k }); wr(A`يتسرّب إلى المجرى الآخر`, 1840, 790, 92, '503', 'w4'); wr(A`نتوقّف حين يعبر نصفه`, 1840, 930, 92, '503', 'w10', { c: K.g }); wr(A`شاطرة`, SX(230), 790, 100, '503', 'w16', { al: 'c', c: K.y }); ring(SX(720), y, 118, { c: K.y, w: 7, p: q('503', 'w16', .7) }); } }
+  else { const u = cl(linT(at('504'), at('504', 'e') + .5)) * 1.02, H = 88; chan(340, H, 1); light(SIM.film0, u, 340, H); chan(720, H, 1, { ph: 1 }); light(SIM.film1, u, 720, H); put(M`\Or{\varphi}=0`, X0 - 10, 362, 64, {}); put(M`\Or{\varphi}=\pi`, X0 - 10, 742, 64, {}); num(0, SX(1000) + 2, 340 - H + 20, 60, { al: 'r', c: K.y, a: u > .92 ? 1 : .35 }); num(1, SX(1000) + 2, 340 + H + 20, 60, { al: 'r', c: K.y, a: .35 }); num(0, SX(1000) + 2, 720 - H + 20, 60, { al: 'r', c: K.y, a: .35 }); num(1, SX(1000) + 2, 720 + H + 20, 60, { al: 'r', c: K.y, a: u > .92 ? 1 : .35 }); wr(A`تتوزّع`, SX(230) + 90, 1000, 76, '504', 'w7', { al: 'c' }); wr(A`يتأخّر جزء`, SX(450) + 60, 1000, 76, '504', 'w11', { al: 'c', c: K.o }); wr(A`ثمّ يلتقيان`, SX(730) + 60, 1000, 76, '504', 'w14', { al: 'c', c: K.y }); }
 };
-
-// a numbered take-away line
-const idea3 = (nm, m, id, f, y, c = K.w) => { const a = fade(id, f); if (a <= 0) return; alpha(a, () => { put(nm, 250, y, 74, { al: 'c', c: K.y }); ring(250, y - 22, 46, { c: K.y, w: 3 }); put(m, 1780, y, 68, { al: 'r', c }); }); };
-
-// ---- 503-506: the three closing ideas ----
-const close = () => {
-  page(5 - 1, null);
-  wr(A`نجمع اليوم في ثلاث`, 960, 180, 88, '503', 'w1', { al: 'c', c: K.y });
-  idea3(M`1`, A`الكيوبت متّجه طوله واحد، سعتاه عددان مُركّبان`, '504', 'w1', 420, A0);
-  idea3(M`2`, A`القياس يُعطي أحد جوابين، احتماله مُربّع السعة`, '505', 'w1', 620, A1);
-  idea3(M`3`, A`التراكب ليس جهلًا: السعات تُجمع قبل التربيع`, '506', 'w1', 820, PH);
-  const h = fade('506', 'w10'); if (h > 0) alpha(h, () => put(A`وعلى هذا نبني كلّ ما يأتي`, 960, 1000, 64, { al: 'c', c: K.w }));
+// ---- 505: points of the wave equation on the line of the board ----
+const cur = (b, f, c, p = 1, a = 1) => line(Array.from({ length: 161 }, (_, i) => { const v = TAU * i / 160; return [b.X(v), b.Y(f(v))]; }), { c, w: 8, p, a });
+const exam = () => { page(P5, A`معادلة الموجة أمام السبورة`); const b = pbox(200, 240, 1000, 620); b.frame(); SIM.fringe.forEach(([f, p0, p1], i) => { const k = pop('505', .05 + .02 * i, .3); if (k > 0) { dot(b.X(f), b.Y(p0), 15 * k, K.y); ring(b.X(f), b.Y(p1), 13 * k, { c: K.c, w: 6 }); } }); cur(b, f => Math.cos(f / 2) ** 2, '#f4f1e6', q('505', 'w9', 1.4), .85); cur(b, f => Math.sin(f / 2) ** 2, '#f4f1e6', q('505', 'w9', 1.4), .45); dot(1810, 370, 16, K.y); wr(A`النقاط: معادلة الموجة`, 1780, 390, 66, '505', 'w5'); line([[1790, 500], [1840, 500]], { c: '#f4f1e6', w: 8, a: fade('505', 'w9') }); wr(A`الخطّ: السبورة`, 1770, 520, 66, '505', 'w9'); wr(A`لم نضبط شيئًا`, 1840, 710, 92, '505', 'w13', { c: K.g }); wr(A`أكبر فرق أقلّ من {m|0.005}`, 1840, 850, 66, '505', 'w15', { c: K.s }); };
+// ---- 506-507: photon by photon ----
+const F = 24, CL = SIM.clicks;
+const clicks = () => {
+  const s7 = on('507', -.03), t = B.T; page(P5, s7 ? A`القانون يعطي الاحتمال وحده` : A`فوتونًا فوتونًا`); const a = w('506', 7), b = w('506', 16), c = w('506', 20), e = at('506', 'e') + .6, N = t < a ? 0 : t < b ? Math.min(10, 1 + Math.floor(9.5 * lin(a, b, t))) : t < c ? 10 : Math.round(10 + 11990 * lin(c, e, t) ** 3), X = k => 180 + (k + .5) * 44, r = rng(77); rrect(160, 230, 1096, 250, 10, 'rgba(8,18,24,.7)', { s: '#9fb4bf', w: 4 }); const n = Array(F).fill(0), h = Array(F).fill(0); for (let i = 0; i < N; i++) { const [k, z] = CL[i], u = r(), v = r(); n[k]++; h[k] += z; if (z && i < 2600) dot(X(k) + (u - .5) * 36, 246 + 218 * v, N < 40 ? 9 : 3.6, '#ffe28a', { a: N < 40 ? 1 : .8, glow: N < 40 ? 2 : 0 }); }
+  rrect(160, 575, 1096, 365, 10, 'rgba(8,18,24,.7)', { s: '#9fb4bf', w: 4 }); if (N > 40) for (let k = 0; k < F; k++) if (n[k]) rrect(X(k) - 17, 936 - 366 * h[k] / n[k], 34, 366 * h[k] / n[k], 4, K.y); if (N > 40) line(Array.from({ length: 121 }, (_, i) => [X(0) + (X(F - 1) - X(0)) * i / 120, 936 - 366 * Math.cos(PI * i / 120) ** 2]), { c: '#f4f1e6', w: 5, a: ss(3000, 11000, N) }); put(A`نقرات المخرج {m|0}`, 160, 548, 56, { al: 'l', c: K.s }); put(M`0`, X(0), 1010, 60, { al: 'c', c: K.s }); put(M`2\pi`, X(F - 1), 1010, 60, { al: 'c', c: K.s }); put(M`\Or{\varphi}`, 708, 1016, 76, { al: 'c' });
+  num(N, 1840, 360, 150, { al: 'r', c: K.y }); put(A`فوتونًا`, 1840, 470, 70, { c: K.s }); if (!s7) { wr(A`نقرة لا نعرف مكانها`, 1840, 620, 72, '506', 'w6'); wr(A`عشرة: لا شيء`, 1840, 760, 84, '506', 'w16', { c: K.s }); wr(A`آلاف: أهداب`, 1840, 900, 96, '506', 'w21', { c: K.y }); } else { wr(A`أين التالي؟ لا يقول`, 1840, 640, 72, '507', 'w3', { c: K.r }); wr(A`ما احتماله؟ يقول`, 1840, 780, 80, '507', 'w9', { c: K.g }); wr(A`ويصدق مع كثرة العدد`, 1840, 930, 68, '507', 'w12'); }
 };
-
-export const s5 = [{ n: 'count', from: '501', f: count }, { n: 'close', from: '503', f: close }];
+// ---- 508-510: the exchange ----
+const trade = () => {
+  const st = on('510', -.03) ? 2 : on('509', -.03) ? 1 : 0, t = B.T; page(P5, [A`آخر امتحان: علامة على الطريق`, A`معرفة الطريق أمام الوضوح`, A`مقايضة`][st]); const V = SIM.vd, u = st ? .5 - .5 * Math.cos((t - at('509')) * .55 + 0) : .9 * io(linT(w('508', 9), at('508', 'e') + .3)) , th = u * PI / 2, v = Math.cos(th), d = Math.sin(th); const b = pbox(150, 240, 640, 420); alpha(fade('508', -.03), () => { b.frame(); cur(b, f => .5 + .5 * v * Math.cos(f), K.y); });
+  const g = B.g, m = (x, y, k) => { rrect(x - 78, y - 50, 156, 100, 14, '#efe5c8', { s: '#8a6a4c', w: 5 }); alpha(k, () => { line([[x - 46, y - 14], [x + 46, y - 14]], { c: '#22303a', w: 7 }); line([[x - 46, y + 16], [x + 22, y + 16]], { c: '#22303a', w: 7 }); }); }; alpha(fade('508', 'w7'), () => { line([[150, 910], [790, 910]], { c: A1, w: 14 }); m(470, 910, .08 + .92 * d); dot(150 + 640 * ((t * .35) % 1), 910, 17, PH, { glow: 2.6 }); }); wr(A`علامة تحفظ أثر المرور`, 470, 1040, 64, '508', 'w8', { al: 'c' });
+  const x = 1010, y = 860, R = 440; if (st) { const a = fade('509', -.03); alpha(a, () => { arrow(x, y, x + R + 80, y, { c: '#9fb4bf', w: 5, h: 26 }); arrow(x, y, x, y - R - 80, { c: '#9fb4bf', w: 5, h: 26 }); arc(x, y, R, 0, PI / 2, { c: '#f4f1e6', w: 6, a: .8 }); V.forEach(([, vv, dd], i) => dot(x + R * dd, y - R * vv, 14 * cl(pop('509', .1 + .05 * i, .3)), K.y)); put(M`D`, x + R + 60, y + 88, 92, { al: 'c', c: K.o }); put(M`V`, x - 50, y - R - 20, 92, { al: 'c', c: K.y }); line([[x + R * d, y], [x + R * d, y - R * v]], { c: K.y, w: 8 }); line([[x, y - R * v], [x + R * d, y - R * v]], { c: K.o, w: 8 }); ring(x + R * d, y - R * v, 26, { c: '#fff', w: 6 }); }); if (st === 1) { wr(A`{m|\Or{D}}: معرفة الطريق`, 1840, 330, 66, '509', 'w8', { c: K.o }); wr(A`{m|\Y{V}}: وضوح الأهداب`, 1840, 440, 66, '509', 'w10', { c: K.y }); wr(M`\Y{V}^2+\Or{D}^2=1`, 1330, 1045, 80, '509', 'w11'); } else { put(M`\Y{V}^2+\Or{D}^2=1`, 1330, 1045, 80); wr(A`إمّا الطريق وإمّا الأهداب`, 1840, 330, 64, '510', 'w3'); wr(A`يكفي أن يبقى الأثر`, 1840, 440, 68, '510', 'w16', { c: K.o }); wr(A`عدوّ الحاسوب الكمّيّ`, 1840, 560, 60, '510', 'w23', { c: K.r }); } }
+  else { wr(A`معرفة أقوى`, 1840, 420, 100, '508', 'w12', { c: K.o }); wr(A`أهداب أضعف`, 1840, 580, 100, '508', 'w14', { c: K.y }); }
+};
+export const scenes = [{ n: 'want5', from: '501', f: want }, { n: 'chip', from: '502', f: chipS }, { n: 'exam', from: '505', f: exam }, { n: 'clicks', from: '506', f: clicks }, { n: 'trade', from: '508', f: trade }];

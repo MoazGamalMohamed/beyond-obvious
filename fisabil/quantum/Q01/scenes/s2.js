@@ -1,66 +1,78 @@
-// s2.js: section 2, the qubit state in symbols (lines 201-208, 9201/9204/9207). A thing with two answers = the quantum bit
-// (qubit); answers 0,1 as Dirac kets; state |psi> = alpha|0> + beta|1> with alpha,beta complex amplitudes; both nonzero =
-// superposition; |alpha|^2 + |beta|^2 = 1 (a unit vector); the Born rule P(answer) = |amplitude|^2 (squared arrow length).
-import * as B from 'board'; import { K, M, A, put, line, arrow, dot, ring, alpha, lerp, cl, ss, io, TAU, PI, num, rrect } from 'board';
-import { page, wr, fade, pop, term, linT, w, right, probBar, PH, A0, A1, DETC } from './kit.js';
-
-// the two basis kets, big and colour-coded
-const kets = (a, y = 420) => { if (a <= 0) return; alpha(a, () => { put(M`|0\rangle`, 1700, y, 150, { al: 'r', c: A0 }); put(M`|1\rangle`, 1180, y, 150, { al: 'r', c: A1 }); }); };
-
-// ---- 201, 9201: a thing with two answers = the quantum bit ----
-const qubit = () => {
-  page(2, A`نريد: كتابة الحالة`);
-  wr(A`جسمٌ له جوابان`, 1850, 250, 92, '201', 'w1', { c: K.w });
-  kets(fade('201', 'w8'));
-  term(A`البتّ الكمّيّ`, M`\mathrm{Qubit}`, 1850, 760, 96, '201', 'w6', { f2: 0, id2: '9201', c: PH });
+// s2.js: lines 201-221, step 2: the amplitude is an arrow; its three rules; the interference term
+import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, group, num, rrect, rng, TAU, PI } from 'board';
+import { wr, pop, fade, page, term, tick, cross, hang, mzi, barV, TM, box, dial, vec, along, under, debt, A0, A1, PH, PHC } from './kit.js'; import { marbles } from './s1.js';
+const w = (id, n) => at(id, 'w' + n), linT = (a, b) => lin(a, b, B.T), P2 = 1;
+// a plane for the arrows: o = origin, R = one unit
+const cross0 = (x, y, L, a = 1) => { line([[x - L, y], [x + L, y]], { c: '#3d5866', w: 3, a }); line([[x, y - L], [x, y + L]], { c: '#3d5866', w: 3, a }); };
+// ---- 201 ----
+const want = () => { page(P2, A`نريد: عددًا يستطيع أن يمحو غيره`); const t = B.T, a = q('201', 'w4', .8), b = q('201', 'w10', .8), z = io(linT(w('201', 12), w('201', 12) + .9)); mzi(760, 610, 1.05, { a: fade('201', -.03) }); alpha(a, () => dial(790, 690, 82, 1, 0, A0)); alpha(b, () => dial(600, 545, 82, 1, PI, A1)); wr(A`عدد لكلّ طريق`, 1840, 420, 108, '201', 'w4'); wr(A`يمحو عددًا آخر`, 1840, 590, 108, '201', 'w10', { c: K.r }); wr(A`ثمّ يعطينا احتمالًا`, 1840, 760, 96, '201', 'w14', { c: K.y }); };
+// ---- 202-203: length and angle ----
+const AR = [330, 830, 640];
+const amp = () => {
+  const t = B.T, [x, y, L0] = AR, p = q('202', 'w1', .9), wob = 1 - .32 * Math.sin(PI * linT(w('203', 1), w('203', 8))) ** 2, L = L0 * (on('203') ? wob : 1), th = .72 + (on('203') ? .34 * Math.sin(TAU * linT(w('203', 8), at('9204', 'e'))) : 0); page(P2, on('203', -.03) ? A`نريد: معنى الطول والزاوية` : A`سهم لكلّ طريق`);
+  line([[x - 30, y], [x + 860, y]], { c: '#3d5866', w: 4, dash: [16, 12], p }); const e = vec(x, y, L, th, A0, { p, w: 18, h: 58 }); dot(x, y, 14, A0); const k = q('202', 'w5', .7), k2 = q('202', 'w8', .7); if (k2 > 0) arc(x, y, 210, 0, th * k2, { c: PHC, w: 9 }); const n = [-Math.sin(th), -Math.cos(th)]; if (k > 0) { const d = 62; line([[x + n[0] * d, y + n[1] * d], [x + n[0] * d + L * Math.cos(th) * k, y + n[1] * d - L * Math.sin(th) * k]], { c: K.w, w: 5 }); }
+  const lx = x + n[0] * 130 + L * .5 * Math.cos(th), ly = y + n[1] * 130 - L * .5 * Math.sin(th); wr(A`طول`, lx + 40, ly, 84, '202', 'w5', { al: 'c' }); wr(A`زاوية`, x + 340, y - 90, 80, '202', 'w8', { al: 'c', c: PHC });
+  if (!on('203', -.03)) { term(A`السعة`, A`amplitude`, 1840, 420, 150, '202', 'w10', { id2: '9202', f2: 0 }); wr(A`سعة الاحتمال`, 1840, 640, 112, '202', 'w12', { c: K.y }); wr(M`\mathrm{probability\ amplitude}`, 1840, 790, 82, '9203', 0, { al: 'r', c: K.c }); }
+  else { wr(A`الطول: كم يسهم الطريق`, 1840, 420, 90, '203', 'w1'); term(A`الطور`, A`phase`, 1840, 640, 150, '203', 'w10', { id2: '9204', f2: 0, c: PHC }); wr(M`\Or{\varphi}`, 1840, 830, 130, '9204', .2, { al: 'r' }); }
 };
-
-// ---- 202-203: the kets, then the state as a mix with two amplitudes ----
-const state = () => {
-  page(2, A`نريد: كتابة الحالة`); kets(fade('202', 'w9', .4), 330);
-  const h = fade('203', 'w3'); if (h > 0) alpha(h, () => put(M`|\psi\rangle=\alpha|0\rangle+\beta|1\rangle`, 960, 620, 130, { al: 'c', c: K.w }));
-  // name each symbol under the formula
-  const g = fade('203', 'w11'); if (g > 0) alpha(g, () => {
-    put(M`\psi`, 700, 820, 64, { al: 'c', c: K.w }); put(A`الحالة`, 700, 900, 50, { al: 'c', c: K.s });
-    put(M`\alpha`, 980, 820, 64, { al: 'c', c: A0 }); put(M`\beta`, 1100, 820, 64, { al: 'c', c: A1 }); put(A`سعتا الاحتمال`, 1040, 900, 50, { al: 'c', c: K.s });
-    put(M`0,\,1`, 1340, 820, 56, { al: 'c', c: K.w }); put(A`الجوابان`, 1340, 900, 50, { al: 'c', c: K.s });
-  });
+// ---- 204-205: the wave turns the arrow ----
+const wave = () => {
+  const t = B.T, X0 = 110, LW = 460, Y = 370, a = 84, N = 2.55, T0 = w('204', 7), dist = Math.min(N, Math.max(0, (t - T0) * .30)); page(P2, on('205', -.03) ? A`نريد: الزاوية من الأطوال` : A`نريد: ما الذي يدير السهم؟`);
+  const f = u => Y - a * Math.cos(TAU * u), p = q('204', 'w6', 1.6); if (!on('205', -.03)) {
+    line(Array.from({ length: 200 }, (_, i) => { const u = N * i / 199; return [X0 + LW * u, f(u)]; }), { c: PH, w: 10, p }); line([[X0, Y], [X0 + N * LW, Y]], { c: '#3d5866', w: 3 }); const k = q('204', 'w13', .7); if (k > 0) { arrow(X0 + LW * .5, 608, X0 + LW * (.5 - .5 * k), 608, { c: K.w, w: 6, h: 24 }); arrow(X0 + LW * .5, 608, X0 + LW * (.5 + .5 * k), 608, { c: K.w, w: 6, h: 24 }); wr(M`\lambda`, X0 + LW * .5, 578, 96, '204', 'w15', { al: 'c' }); wr(A`طول الموجة`, X0 + LW * .5, 705, 72, '204', 'w15', { al: 'c' }); wr(M`\mathrm{wavelength}`, X0 + LW * .5, 795, 60, '204', 'w16', { al: 'c', c: K.c }); }
+    dot(X0 + LW * dist, f(dist), 20, '#fff6d0', { glow: 2.6 }); dial(1590, 420, 170, 1, TAU * dist, A0, {}); wr(A`الطريق يدير السهم`, 1840, 740, 96, '204', 'w6'); wr(A`طول موجة: دورة كاملة`, 1840, 900, 96, '204', 'w22', { c: K.y }); }
+  else { const d = .78 * io(linT(w('205', 1), w('205', 5))), xb = X0 + 940, y1 = 300, y2 = 440; line([[X0, y1], [xb, y1]], { c: A0, w: 18 }); line([[X0, y2], [xb, y2]], { c: A1, w: 18 }); line([[xb, y2], [xb + 260 * d, y2]], { c: PHC, w: 18 }); if (d > .1) put(M`\Delta L`, xb + 130 * d, y2 + 92, 80, { al: 'c', c: PHC, a: cl(d * 2) }); line([[xb, y1 - 40], [xb, y2 + 40]], { c: K.s, w: 3, dash: [10, 8] }); const m = M`\Or{\varphi}=2\pi\,\frac{\Or{\Delta L}}{\lambda}`; put(m, 130, 800, 170, { p: q('205', 'w7', 1.4, u => u) }); wr(A`الزيادة على طول الموجة`, 760, 990, 66, '205', 'w10', { al: 'c', c: K.s }); 
+    dial(1560, 600, 165, 1, TAU * d, A1, { swp: 1 }); wr(A`كم دورة زاد؟`, 1840, 890, 92, '205', 'w13'); wr(A`{m|\Or{\varphi}} فاي: زاوية الطور`, 1840, 1010, 80, '205', 'w19', { c: PHC }); }
 };
-
-// ---- 204, 9204: both amplitudes nonzero = superposition ----
-const sup = () => {
-  page(2, A`نريد: كتابة الحالة`);
-  alpha(.5, () => put(M`|\psi\rangle=\alpha|0\rangle+\beta|1\rangle`, 960, 330, 110, { al: 'c', c: K.w }));
-  wr(A`كلاهما غير صفر`, 1850, 560, 88, '204', 'w1', { c: K.w });
-  term(A`التراكب`, M`\mathrm{Superposition}`, 1850, 760, 100, '204', 'w3', { f2: 0, id2: '9204', c: K.y });
+// ---- 206-209: the complex number ----
+const CX = [560, 660, 330];
+const plane = () => {
+  const t = B.T, [x, y, R] = CX, st = on('209', -.03) ? 3 : on('208', -.03) ? 2 : on('207', -.03) ? 1 : 0; page(P2, [A`نريد: اسمًا لهذا العدد`, A`نريد: أن نكتبه بعددين`, A`نريد: معنى {m|\ii}`, A`نريد: رمزًا قصيرًا`][st]); cross0(x, y, 440, fade('206', -.03)); ring(x, y, R, { c: '#3d5866', w: 3 }); 
+  if (st < 2) { const th = .78, e = [x + R * Math.cos(th), y - R * Math.sin(th)], h = q('207', 'w4', .8), v = q('207', 'w7', .8); if (h > 0) line([[x, y], [lerp(x, e[0], h), y]], { c: K.c, w: 14 }); if (v > 0) line([[e[0], y], [e[0], lerp(y, e[1], v)]], { c: K.o, w: 14 }); vec(x, y, R, th, K.y, { w: 16, h: 50, p: q('206', 'w4', .8) }); if (h > .5) put(M`x`, (x + e[0]) / 2, y + 84, 92, { al: 'c', c: K.c }); if (v > .5) put(M`y`, e[0] + 34, (y + e[1]) / 2 + 24, 92, { c: K.o });
+    if (st === 0) { wr(A`طول وزاوية`, 1840, 420, 100, '206', 'w4'); wr(A`العدد المركّب`, 1840, 610, 128, '206', 'w9', { c: K.y }); wr(M`\mathrm{complex\ number}`, 1840, 760, 104, '9206', 0, { al: 'r', c: K.c }); } else { wr(A`يمينًا`, 1840, 320, 92, '207', 'w4', { c: K.c }); wr(A`وصعودًا`, 1840, 450, 92, '207', 'w8', { c: K.o }); wr(M`\Y{z}=\Cy{x}+\ii\,\Or{y}`, 1110, 660, 135, '207', 'w9'); wr(A`{m|\ii}: أدر السهم ربع دورة`, 1840, 860, 92, '207', 'w10', { c: K.y }); } }
+  if (st === 2) { const u = linT(w('208', 1), w('208', 1) + .9), v = linT(w('208', 4), w('208', 4) + .9), th = PI / 2 * (io(u) + io(v)); if (th > .02) arc(x, y, 130, 0, th, { c: PHC, w: 10 }); vec(x, y, R, th, K.y, { w: 16, h: 50 }); wr(M`1`, x + R + 50, y + 78, 92, '208', 0, { al: 'c' }); wr(M`\ii`, x + 60, y - R - 24, 92, '208', 'w2', { al: 'c' }); wr(M`-1`, x - R - 66, y + 78, 92, '208', 'w9', { al: 'c' }); wr(A`ربع دورة ثمّ ربع دورة`, 1840, 380, 90, '208', 'w4'); wr(A`السهم ينظر إلى الخلف`, 1840, 530, 90, '208', 'w9'); wr(M`\ii\times\ii=\ii^2=-1`, 1050, 740, 104, '208', 'w13', { c: K.y }); wr(A`لا سحر فيه`, 1840, 920, 80, '208', 'w18', { c: K.s }); }
+  if (st === 3) { const th = .35 + (t - at('209')) * .42; arc(x, y, 130, 0, th % TAU, { c: PHC, w: 10 }); vec(x, y, R, th, K.y, { w: 16, h: 50 }); const c = Math.cos(th), s = Math.sin(th); line([[x, y], [x + R * c, y]], { c: K.c, w: 12 }); line([[x + R * c, y], [x + R * c, y - R * s]], { c: K.o, w: 8 }); wr(M`\Y{\ee^{\ii\Or{\varphi}}}`, 1420, 440, 250, '209', 'w6', { al: 'c' }); wr(A`طوله واحد، وزاويته {m|\Or{\varphi}}`, 1840, 620, 88, '209', 'w10'); wr(M`\ee^{\ii\varphi}=\Cy{\cos\varphi}+\ii\,\Or{\sin\varphi}`, 1040, 800, 80, '209', 'w16'); wr(A`يمينًا، ثمّ صعودًا`, 1500, 930, 64, '209', 'w14', { al: 'c', c: K.s }); }
 };
-
-// ---- 205: normalization -> the state is a unit-length vector ----
-const norm = () => {
-  page(2, A`نريد: كتابة الحالة`);
-  const h = fade('205', 'w7'); if (h > 0) alpha(h, () => put(M`|\alpha|^2+|\beta|^2=1`, 960, 420, 150, { al: 'c', c: K.y }));
-  wr(A`الفوتون في مكانٍ ما`, 1850, 250, 76, '205', 'w1', { c: K.s });
-  const g = fade('205', 'w14'); if (g > 0) alpha(g, () => { const ox = 760, oy = 760; ring(ox, oy, 180, { c: '#2b3e47', w: 2, a: .7 }); arrow(ox, oy, ox + 180 * Math.cos(PI / 5), oy - 180 * Math.sin(PI / 5), { c: K.w, w: 8, h: 20 }); put(A`متّجه طوله واحد`, ox + 520, oy - 40, 64, { al: 'r', c: K.w }); });
+// ---- 210-212: the three rules ----
+const rules = () => {
+  const t = B.T; page(P2, A`قواعد الأسهم الثلاث`); const Y = [205, 485, 765], id = ['210', '211', '212'], C = [K.c, K.g, K.y]; Y.forEach((y, i) => { const a = i ? fade(id[i], -.03) : fade('210', 'w1'), hot = i === 2 || !on(id[i + 1]); box(70, y, 1780, 258, hot ? C[i] : '#40545f', a); if (a > 0) alpha(a, () => { dot(1785, y + 62, 38, C[i]); num(i + 1, 1785, y + 82, 62, { al: 'c', c: '#0e181e' }); }); });
+  const r1 = q('210', 'w10', .9), th = .5 + .5 * r1; if (fade('210', 'w5') > 0) alpha(fade('210', 'w5'), () => { dial(170, 335, 86, .9, .5, A0); put(M`\times`, 292, 362, 84, { al: 'c' }); dial(410, 335, 86, .9, .7, A1); put(M`=`, 530, 362, 84, { al: 'c' }); dial(650, 335, 86, .81, .5 + .7 * r1, K.w); });
+  wr(A`خطوة بعد خطوة: نضرب السعتين`, 1715, 285, 60, '210', 'w5', { c: K.c }); wr(M`a=a_1\times a_2`, 765, 300, 66, '210', 'w10'); wr(A`الأطوال تُضرب، والزوايا تُجمع`, 1715, 420, 62, '210', 'w13');
+  const g = q('211', 'w16', .9), e1 = [130, 690], a1 = .25, a2 = 1.25; if (on('211', 'w1')) { const p = vec(...e1, 205, a1, A0, { w: 14, h: 42, p: q('211', 'w2', .6) }), s2 = [lerp(e1[0] + 300, p[0], g), lerp(e1[1], p[1], g)]; if (on('211', 'w5')) { const p2 = vec(...s2, 140, a2, A1, { w: 14, h: 42, p: q('211', 'w5', .6) }), z = q('211', 'w19', .7); if (z > 0) line([e1, [lerp(e1[0], p2[0], z), lerp(e1[1], p2[1], z)]], { c: K.w, w: 9, dash: [22, 12] }); } }
+  wr(A`طريقان بلا أثر: نجمع السهمين`, 1715, 565, 60, '211', 'w2', { c: K.g }); wr(M`a=\Cy{a_1}+\Pk{a_2}`, 765, 580, 66, '211', 'w13'); wr(A`ذيل الثاني على رأس الأوّل`, 1715, 700, 62, '211', 'w15');
+  const k = q('212', 'w7', .8); if (k > 0) { rrect(170, 810, 170 * k, 170 * k, 4, 'rgba(255,210,74,.35)', { s: K.y, w: 5 }); arrow(170, 980, 170 + 170 * k, 980, { c: K.w, w: 13, h: 40 }); } wr(A`في النهاية: مربّع الطول`, 1715, 845, 74, '212', 'w4', { c: K.y }); wr(M`p=|a|^2`, 420, 930, 108, '212', 'w7'); wr(A`قاعدة بورن {m|1926}`, 1715, 975, 72, '212', 'w10'); wr(M`\mathrm{Born\ rule}`, 1220, 975, 74, '9212', 0, { al: 'r', c: K.c });
 };
-
-// ---- 206-207, 9207: the Born rule -- probability = squared amplitude ----
-const born = () => {
-  page(2, A`نريد: كتابة الحالة`);
-  const h = fade('206', 'w1', .25);
-  alpha(h, () => { put(M`P(0)=|\alpha|^2`, 1760, 300, 92, { al: 'r', c: A0 }); });
-  const g = fade('206', 'w9'); if (g > 0) alpha(g, () => put(M`P(1)=|\beta|^2`, 1760, 440, 92, { al: 'r', c: A1 }));
-  // two probability bars, |alpha|^2 and |beta|^2 (a representative split 0.7 / 0.3)
-  const b = fade('207', 'w1'); if (b > 0) { probBar(560, 820, 150, 380, .7, { a: b, c: A0, cap: M`|\alpha|^2` }); probBar(820, 820, 150, 380, .3, { a: b, c: A1, cap: M`|\beta|^2` }); }
-  term(A`قاعدة بورن`, M`\mathrm{Born\ rule}`, 1760, 640, 88, '207', 'w1', { f2: 0, id2: '9207', c: K.y });
+// ---- 213: why the square ----
+const square = () => {
+  page(P2, A`نريد: لماذا المربّع؟`); const t = B.T, k = io(linT(w('213', 5), w('213', 7) + .3)), a = 62 * (1 + k), f = x => 520 - a * Math.sin((x - 100) / 74 - t * 3); line([[100, 520], [900, 520]], { c: '#3d5866', w: 3 }); line(Array.from({ length: 161 }, (_, i) => [100 + 5 * i, f(100 + 5 * i)]), { c: PH, w: 11 }); arrow(950, 520, 950, 520 - a, { c: K.w, w: 7, h: 26 }); wr(A`ضعف الارتفاع`, 520, 760, 84, '213', 'w5', { al: 'c' }); num(k > .5 ? 2 : 1, 990, 500 - a * .3, 90, { c: K.w });
+  const E = 1 + 3 * k; for (let i = 0; i < 4; i++) { const u = cl(E - i); if (u > .02) rrect(1200 + (i % 2) * 150, 560 - Math.floor(i / 2) * 150, 138 * u, 138 * u, 10, '#c98a2c', { s: K.y, w: 5 }); } wr(A`أربعة أضعاف الطاقة`, 1840, 830, 84, '213', 'w9', { c: K.y }); wr(A`والطاقة تُعدّ بالفوتونات`, 520, 880, 66, '213', 'w12', { al: 'c', c: K.s }); debt(1450, 975, fade('213', 'w20'), A`لماذا المربّع بالذات؟`, 54);
 };
-
-// ---- 208: amplitude is complex and can cancel; probability only after squaring ----
-const reflect = () => {
-  page(2, null);
-  alpha(.5, () => put(M`P(k)=|\langle k|\psi\rangle|^2`, 960, 300, 120, { al: 'c', c: K.w }));
-  wr(A`السعة عددٌ مُركّب`, 1850, 540, 84, '208', 'w3', { c: A0 });
-  wr(A`يُلغي غيره أحيانًا`, 1850, 660, 84, '208', 'w6', { c: K.r });
-  wr(A`والاحتمال بعد التربيع`, 1850, 820, 84, '208', 'w11', { c: K.y });
+// ---- 214-216: the law of cosines ----
+const TR = [150, 830, 420, 330], F1 = M`|\Cy{a}+\Pk{b}|^2=\Cy{|a|^2}+\Pk{|b|^2}+\Or{2|a||b|\cos\varphi}`;
+const cosines = () => {
+  const t = B.T, live = on('216'), ph = live ? (() => { const T = [w('216', 5), w('216', 8), w('216', 9), w('216', 11), w('216', 12), w('216', 13) + .4]; return .95 * (1 - io(lin(at('216'), T[0], t))) + PI * io(lin(T[1], T[3], t)) - PI / 2 * io(lin(T[4], T[5], t)); })() : .95; page(P2, on('215', -.03) ? A`حدّ لم نره من قبل` : A`نريد: مربّع طول المجموع`);
+  const [x, y, la, lb] = TR, p1 = vec(x, y, la, 0, A0, { w: 17, h: 52, p: q('214', 'w2', .7) }); line([p1, [p1[0] + 300, y]], { c: '#3d5866', w: 4, dash: [14, 12], a: fade('214', 'w5') }); const p2 = vec(p1[0], p1[1], lb, ph, A1, { w: 17, h: 52, p: q('214', 'w3', .7) }); if (on('214', 'w5')) { arc(p1[0], p1[1], 110, 0, Math.max(.01, ph), { c: PHC, w: 9 }); put(M`\varphi`, p1[0] + 160 * Math.cos(Math.max(.3, ph / 2)), p1[1] - 160 * Math.sin(Math.max(.3, ph / 2)) + 22, 84, { al: 'c', c: PHC }); }
+  const z = q('214', 'w10', .8); if (z > 0) { const L = Math.hypot(p2[0] - x, p2[1] - y); if (L > 6) arrow(x, y, lerp(x, p2[0], z), lerp(y, p2[1], z), { c: K.w, w: 14, h: Math.min(46, L * .5) }); } put(M`a`, x + la / 2, y + 84, 90, { al: 'c', c: A0, a: fade('214', 'w3') }); put(M`b`, p1[0] + lb * .84 * Math.cos(ph) + 62 * Math.sin(ph) + 8, p1[1] - lb * .84 * Math.sin(ph) + 62 * Math.cos(ph) + 26, 90, { al: 'c', c: A1, a: fade('214', 'w5') }); 
+  if (!on('215', -.03)) { wr(A`ضلع مثلّث`, 1840, 480, 100, '214', 'w12'); wr(A`قانون جيب التمام`, 1840, 640, 100, '214', 'w15', { c: K.y }); }
+  const X = 100, Z = 106, Y = 340; if (on('215', -.05)) { put(F1, X, Y, Z, { p: linT(at('215') - .3, w('215', 14) + 1) }); if (!live) { wr(A`ما قالته الاحتمالات`, 1040, 480, 62, '215', 'w8', { al: 'c', c: K.s }); const b1 = B.span(F1, X, Y, Z, 7, 15), b2 = B.span(F1, X, Y, Z, 17, -1); under(b1[0], b1[2], 392, q('215', 'w8', .6), K.s); under(b2[0], b2[2], 392, q('215', 'w15', .6), K.o); } wr(A`حدّ التداخل`, 1840, 560, 104, '215', 'w17', { c: K.o }); wr(M`\mathrm{interference\ term}`, 1840, 680, 78, '9215', 0, { al: 'r', c: K.c }); }
+  if (live) { const c = Math.cos(ph); barV(1130, 960, 110, 420, (la * la + lb * lb + 2 * la * lb * c) / (la + lb) ** 2, K.w, { cap: A`الاحتمال`, dy: 58 }); wr(A`اتّفقا: زاد`, 1840, 790, 72, '216', 'w5', { c: K.g }); wr(A`تعاكسا: نقص`, 1840, 890, 72, '216', 'w9', { c: K.r }); wr(A`تعامدا: اختفى`, 1840, 990, 72, '216', 'w12', { c: K.s }); }
 };
-
-export const s2 = [{ n: 'qubit', from: '201', f: qubit }, { n: 'state', from: '202', f: state }, { n: 'sup', from: '204', f: sup }, { n: 'norm', from: '205', f: norm }, { n: 'born', from: '206', f: born }, { n: 'reflect', from: '208', f: reflect }];
+// ---- 217-218: the question ----
+const ask = () => {
+  const ans = on('218', -.03); page(P2, null); wr(A`سؤال`, 1840, 250, 100, '217', 'w1', { c: K.y }); if (!ans) { vec(330, 520, 330, 0, A0, { w: 18, h: 56, p: q('217', 'w2', .7) }); vec(330, 720, 330, 0, A1, { w: 18, h: 56, p: q('217', 'w2', .9) }); wr(M`\Cy{\tfrac{1}{2}}`, 760, 550, 110, '217', 'w7'); wr(M`\Pk{\tfrac{1}{2}}`, 760, 750, 110, '217', 'w7'); wr(A`أكبر احتمال؟`, 1840, 460, 104, '217', 'w8'); wr(A`وأصغره؟`, 1840, 620, 104, '217', 'w12'); TM(1500, 830, at('217', 'e'), at('218') - .3); }
+  else { const e = q('218', 'w2', .9), z = q('218', 'w7', .9), L = 300, x = 170; vec(x, 330, L, 0, A0, { w: 16, h: 50 }); vec(lerp(x + 420, x + L, e), 330, L, 0, A1, { w: 16, h: 50 }); wr(M`1^2=1`, 900, 365, 130, '218', 'w4', { c: K.g }); vec(x, 570, L, 0, A0, { w: 16, h: 50 }); if (z > 0) vec(x + L, 570 + 44, L, PI, A1, { w: 16, h: 50, p: z }); wr(M`0^2=0`, 900, 625, 130, '218', 'w8', { c: K.r }); wr(A`اتّفقا`, 1840, 400, 96, '218', 'w2', { c: K.g }); wr(A`تعاكسا`, 1840, 640, 96, '218', 'w8', { c: K.r }); line([[100, 730], [1840, 730]], { c: K.d, w: 3 }); wr(A`كرات الأنبوب`, 1840, 880, 90, '218', 'w10', { c: K.s }); wr(M`\tfrac{1}{4}+\tfrac{1}{4}=\tfrac{1}{2}`, 780, 890, 104, '218', 'w14'); }
+};
+// ---- 219: half of the riddle ----
+const half = () => {
+  page(P2, A`لماذا أضاء المخرج المظلم؟`); const t = B.T, cut = w('219', 10), b = cl((t - cut) / .5), off = io(lin(cut + .3, cut + 1, t)); mzi(690, 620, .95, { exits: 1, l0: b >= 1 ? .35 : 1, l1: b >= 1 ? .5 : 0, block: b, a: fade('219', -.03) }); const x = 1230, y = 430, L = 250; put(A`سهما المخرج {m|1}`, 1840, 270, 72, { c: K.s, a: fade('219', 'w5') }); vec(x, y, L, 0, A0, { w: 17, h: 52, p: q('219', 'w7', .6) }); if (off < 1) vec(x + L, y + 50, L, PI, A1, { w: 17, h: 52, p: q('219', 'w8', .6), a: 1 - off });
+  if (!on('219', 'w10')) wr(A`مجموعهما صفر`, 1840, 620, 88, '219', 'w8', { c: K.r }); wr(M`\Cy{\tfrac{1}{2}}`, 1480, 465, 110, '219', 'w16'); wr(A`السهم الآخر وحده`, 1840, 620, 88, '219', 'w13', { c: A0 }); wr(M`p=\left(\Cy{\tfrac{1}{2}}\right)^2=\tfrac{1}{4}`, 1190, 830, 100, '219', 'w18'); wr(A`فأضاء المخرج!`, 1840, 1000, 96, '219', 'w20', { c: K.y });
+};
+// ---- 220: a trace in the world ----
+const flag = (x, y, up, c) => { rrect(x - 74, y - 60, 148, 120, 12, '#efe5c8', { s: '#8a6a4c', w: 5 }); if (up) { line([[x - 44, y - 16], [x + 44, y - 16]], { c: '#22303a', w: 6 }); line([[x - 44, y + 12], [x + 30, y + 12]], { c: '#22303a', w: 6 }); tick(x + 34, y + 30, 38, 1, '#2f8f4e'); } };
+const trace = () => {
+  page(P2, A`وإذا سجّل شيء مرور الفوتون؟`); const t = B.T, u = ((t - at('220')) / 3.2) % 1, k = Math.floor((t - at('220')) / 3.2) % 2; mzi(690, 620, .95, { a: fade('220', -.03), exits: 1, l0: .5, l1: .5, ph: [[k ? 'w10' : 'w00', u]] }); alpha(fade('220', 'w4'), () => flag(560, 400, k && u > .45)); 
+  wr(A`نهايتان مختلفتان للعالم`, 1840, 330, 80, '220', 'w9'); const a = fade('220', 'w10'); if (a > 0) alpha(a, () => { flag(1330, 460, 0); flag(1650, 460, 1); }); wr(M`|\Cy{a_1}+\Pk{a_2}|^2`, 1200, 670, 96, '220', 'w13', { c: K.w }); { const b = B.span(M`|\Cy{a_1}+\Pk{a_2}|^2`, 1200, 670, 96, 0, -1); cross((b[0] + b[2]) / 2, 640, 160, cl(pop('220', 'w14', .4))); } wr(M`|\Cy{a_1}|^2+|\Pk{a_2}|^2`, 1200, 850, 104, '220', 'w16', { c: K.w }); wr(A`ويختفي التداخل`, 1840, 1000, 88, '220', 'w19', { c: K.r });
+};
+// ---- 221: bridge ----
+const bridge = () => { page(P2, null); const t = B.T, r = rng(5); for (let i = 0; i < 14; i++) { const k = pop('221', .03 + .03 * i, .4); if (k > 0) group(200 + (i % 7) * 250, 330 + Math.floor(i / 7) * 220, k, () => dial(0, 0, 82, .5 + .5 * r(), r() * TAU + t * .3, i % 2 ? A1 : A0)); else { r(); r(); } } wr(A`الرسم يطول`, 1840, 760, 104, '221', 'w5'); wr(A`فهل نكتب القصّة كلّها في سطر؟`, 1840, 930, 120, '221', 'w8', { c: K.y }); };
+export const scenes = [{ n: 'want2', from: '201', f: want }, { n: 'amp', from: '202', f: amp }, { n: 'wave', from: '204', f: wave }, { n: 'plane', from: '206', f: plane }, { n: 'rules2', from: '210', f: rules }, { n: 'square', from: '213', f: square }, { n: 'cosines', from: '214', f: cosines }, { n: 'ask2', from: '217', f: ask }, { n: 'half', from: '219', f: half }, { n: 'trace', from: '220', f: trace }, { n: 'bridge2', from: '221', f: bridge }];

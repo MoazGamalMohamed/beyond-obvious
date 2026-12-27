@@ -1,71 +1,54 @@
-// s1.js: section 1, amplitudes are arrows (lines 101-105, 9103). The "ignorance" guess is refuted; then the quantum
-// rule: each path carries an amplitude = an arrow (length + direction); with no which-path record we ADD the two arrows
-// first and square the length of the sum to get the probability. Two opposite arrows cancel -> one output goes dark.
-import * as B from 'board'; import { K, M, A, put, line, arrow, dot, ring, alpha, lerp, cl, ss, io, TAU, PI, num, rrect } from 'board';
-import { page, wr, fade, pop, term, linT, w, right, MZ, route, along, splitter, mirror, det, photon, phasor, probBar, PH, A0, A1, PATHC, DETC } from './kit.js';
-
-// a faint copy of the apparatus (used while we argue about it)
-const rig = (a, darkPort) => {
-  if (a <= 0) return;
-  const pipe = (p) => line(p, { c: PATHC, w: 6, a });
-  pipe([MZ.S, MZ.B1]); pipe([MZ.B1, MZ.M1]); pipe([MZ.M1, MZ.B2]); pipe([MZ.B1, MZ.M2]); pipe([MZ.M2, MZ.B2]); pipe([MZ.B2, MZ.D0]); pipe([MZ.B2, MZ.D1]);
-  splitter(MZ.B1[0], MZ.B1[1], '/', { a }); mirror(MZ.M1[0], MZ.M1[1], '/', { a }); mirror(MZ.M2[0], MZ.M2[1], '\\', { a }); splitter(MZ.B2[0], MZ.B2[1], '\\', { a });
-  det(MZ.D0[0], MZ.D0[1], [0, 1], { a, lit: darkPort === 'D1' ? 1 : 0 }); det(MZ.D1[0], MZ.D1[1], [-1, 0], { a: darkPort === 'D0' ? a * .3 : a });
+// s1.js: lines 101-111, step 1: one way that we do not know (probabilities) cannot make a dark exit
+import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, alpha, group, num, rrect, rng, TAU, PI } from 'board';
+import { wr, pop, fade, page, term, tick, cross, hang, coin, mzi, barV, ball, TM, box, dial, along, under, A0, A1, PH } from './kit.js';
+const w = (id, n) => at(id, 'w' + n), linT = (a, b) => lin(a, b, B.T), P1 = 0;
+// ---- 101 ----
+const want = () => { page(P1, A`نريد: أن نجرّب أبسط فكرة`); const t = B.T, k = fade('101', 'w7'), f = Math.floor((t - at('101')) / 2.3), u = ((t - at('101')) / 2.3) % 1; mzi(760, 610, 1.05, { a: k, two: 0, ph: [[f % 2 ? ['S', 'B1', 'M2', 'B2'] : ['S', 'B1', 'M1', 'B2'], u]] }); wr(A`طريق واحد`, 1840, 460, 118, '101', 'w10', { c: K.y }); wr(A`ونحن لا نعرف أيّهما`, 1840, 620, 88, '101', 'w14'); const s = pop('101', 'w16', .5); if (s > 0) group(728, 628, s, () => put(A`؟`, 0, 60, 230, { al: 'c', c: K.y })); };
+// ---- 102: a coin under the palm, a number between 0 and 1 ----
+const hand = (x, y, k) => { const g = B.g; g.save(); g.translate(x, y); g.fillStyle = '#d9a679'; g.strokeStyle = '#8f6238'; g.lineWidth = 5; g.beginPath(); g.moveTo(-250, 46); g.bezierCurveTo(-260, -70, -150, -132, -10, -128); g.bezierCurveTo(140, -122, 232, -84, 262, 46); g.closePath(); g.fill(); g.stroke(); for (let i = 0; i < 4; i++) { const X = -158 + i * 104; g.beginPath(); g.roundRect(X - 44, -26, 88, 132, 42); g.fill(); g.stroke(); } g.fillStyle = '#d9a679'; g.fillRect(-196, -60, 400, 60); g.restore(); };
+const chance = () => {
+  page(P1, A`نريد: عددًا لما نتوقّعه`); const t = B.T, up = io(linT(w('102', 7) - .3, w('102', 7) + .5)) * (1 - io(linT(w('102', 10) - .2, w('102', 10) + .5))), a = fade('102', -.02); alpha(a, () => { rrect(180, 640, 720, 26, 12, '#6f5138'); coin(540, 560, 78, up > .5 ? 0 : 0); hand(540, 552 - 210 * up, 1); }); wr(A`له وجه واحد`, 540, 790, 84, '102', 'w6', { al: 'c' }); wr(A`ونحن نجهله`, 540, 910, 84, '102', 'w9', { al: 'c', c: K.y });
+  const p = q('102', 'w12', .9), X = u => lerp(1060, 1780, u); line([[X(0), 560], [X(1), 560]], { c: '#cfe3ea', w: 8, p }); for (const [v, m, c] of [[0, 'w15', K.s], [1, 'w16', K.s]]) { const k = pop('102', m, .4); if (k > 0) { line([[X(v), 536], [X(v), 584]], { c: '#cfe3ea', w: 8 }); group(X(v), 660, k, () => num(v, 0, 20, 100, { al: 'c' })); } } const h = pop('102', 'w12', .5); if (h > 0) { const v = .5 + .46 * Math.sin((t - w('102', 12)) * 1.3) * (1 - ss(w('102', 17), w('102', 17) + .6, t)); arrow(X(v), 400, X(v), 536, { c: K.y, w: 12, h: 38 }); }
+  wr(A`لا يحدث أبدًا`, X(0) + 90, 770, 50, '102', 'w15', { al: 'c', c: K.s }); wr(A`يحدث دائمًا`, X(1) - 60, 770, 50, '102', 'w16', { al: 'c', c: K.s }); term(A`الاحتمال`, A`probability`, 1840, 930, 104, '102', 'w18', { id2: '9102', f2: 0 });
 };
-
-// two unit arrows a0 (cyan) and a1 (pink) added tip-to-tail; sum arrow in gold; returns the normalised |sum|^2 = cos^2(phi/2)
-const addArrows = (ox, oy, L, phi, o = {}) => {
-  const a = o.a ?? 1; if (a <= 0) return 0;
-  const t1x = ox + L, t1y = oy, t2x = ox + L + L * Math.cos(phi), t2y = oy - L * Math.sin(phi);
-  alpha(a, () => {
-    ring(ox, oy, L, { c: '#2b3e47', w: 2, a: .6 });
-    phasor(ox, oy, 0, L, { c: A0, w: 7 });                               // amplitude of path 0
-    if (o.showA1 ?? 1) phasor(t1x, t1y, phi, L, { c: A1, w: 7 });        // amplitude of path 1, from the tip of a0
-    if (o.sum ?? 1) arrow(ox, oy, t2x, t2y, { c: K.y, w: 9, h: 22 });    // their sum
-    put(A`سعة الطريق ٠`, ox + L / 2, oy + 52, 38, { al: 'c', c: A0 });
-    if ((o.showA1 ?? 1) && phi > .3 && phi < 2.6) put(A`سعة الطريق ١`, t1x + L / 2 * Math.cos(phi) + 24, t1y - L / 2 * Math.sin(phi), 38, { al: 'l', c: A1 });
-    if ((o.sum ?? 1) && phi > .3 && phi < 2.8) put(A`المجموع`, (ox + t2x) / 2 - 20, (oy + t2y) / 2 - 36, 38, { al: 'r', c: K.y });
-  });
-  return Math.cos(phi / 2) ** 2;
+// ---- 103: the two rules ----
+const rules = () => {
+  page(P1, A`قاعدتا الاحتمال`); const Z = 130; box(980, 230, 870, 370, K.c, fade('103', 'w4')); box(980, 640, 870, 370, K.g, fade('103', 'w10')); 
+  const n = (x, y, c, k) => { if (k > 0) dot(x, y, 26 * k, c, { glow: 1.8 }); }, k1 = pop('103', 'w5', .4), k2 = pop('103', 'w7', .4); n(1080, 390, K.w, k1); n(1390, 390, K.w, k1); n(1700, 390, K.w, k2); arrow(1112, 390, 1356, 390, { c: K.c, w: 10, h: 32, p: q('103', 'w5', .6) }); arrow(1422, 390, 1666, 390, { c: K.c, w: 10, h: 32, p: q('103', 'w7', .6) }); put(M`p_1`, 1232, 340, 84, { al: 'c', p: q('103', 'w5', .5) }); put(M`p_2`, 1542, 340, 84, { al: 'c', p: q('103', 'w7', .5) }); wr(A`خطوة بعد خطوة`, 1390, 540, 76, '103', 'w8', { al: 'c' });
+  const m1 = pop('103', 'w12', .4), m2 = pop('103', 'w13', .4); n(1130, 800, K.w, m1); n(1660, 800, K.w, m2); const cv = s => Array.from({ length: 31 }, (_, i) => { const u = i / 30; return [lerp(1158, 1612, u), 800 - s * 92 * Math.sin(PI * u)]; }); line(cv(1), { c: A0, w: 10, p: q('103', 'w11', .7) }); line(cv(-1), { c: A1, w: 10, p: q('103', 'w11', .9) }); put(M`p_1`, 1390, 778, 78, { al: 'c', p: q('103', 'w11', .5) }); put(M`p_2`, 1390, 856, 78, { al: 'c', p: q('103', 'w11', .5) }); wr(A`طريقان إلى المكان نفسه`, 1390, 985, 68, '103', 'w14', { al: 'c' });
+  wr(A`نضرب`, 860, 350, 116, '103', 'w9', { c: K.c }); wr(M`p=p_1\times p_2`, 130, 500, Z, '103', 'w9'); wr(A`نجمع`, 860, 760, 116, '103', 'w16', { c: K.g }); wr(M`p=p_1+p_2`, 130, 910, Z, '103', 'w16');
 };
-
-// ---- 101-102: the objection (just ignorance of which path) and its refutation ----
-const obj = () => {
-  const a = fade('101', 'w2', .55); page(1, A`نريد: لماذا ليس جهلًا`); rig(a);
-  const u = io(linT(w('101', 7), w('101', 12))); if (u < 1 && a > .5) { const p = along([MZ.S, MZ.B1, MZ.M1, MZ.B2], u); photon(p[0], p[1], { a: .8 }); }
-  wr(A`قد يُقال: مجرّد جهل`, 1850, 300, 84, '101', 'w1', { c: K.s });
-  wr(A`بالطريق المسلوك`, 1850, 420, 84, '101', 'w9', { c: K.s });
-  const h = fade('102', 'w8'); if (h > 0) alpha(h, () => { put(A`لو كان جهلًا`, 1850, 620, 72, { al: 'r', c: K.w }); put(M`\Rightarrow\;\tfrac12\;/\;\tfrac12`, 1850, 760, 100, { al: 'r', c: K.r }); put(A`من المخرجين`, 1850, 880, 60, { al: 'r', c: K.s }); });
+// ---- 104-107: marbles in a tube that forks twice ----
+const TN = { T: [660, 210], F1: [660, 340], L: [400, 520], R: [920, 520], X0: [470, 830], X1: [850, 830] };
+const wig = k => { const P = []; for (let i = 0; i <= 40; i++) { const u = i / 40, b = Math.sin(PI * u); P.push([lerp(TN.F1[0], TN.R[0], u) + k * 150 * b + k * 60 * Math.sin(u * 5 * PI) * b, lerp(TN.F1[1], TN.R[1], u) - k * 40 * b]); } return P; };
+const LG = [[TN.F1, [400, 420], TN.L]], tubeP = (r, k) => { const a = r[0] === 'L' ? [TN.F1, [420, 440], TN.L] : wig(k), n = r[0] === 'L' ? TN.L : TN.R; return [TN.T, ...a, r[1] === '0' ? [TN.X0[0], 740] : [TN.X1[0], 740], r[1] === '0' ? TN.X0 : TN.X1]; };
+const tube = (P, c = '#5f7f8d') => { line(P, { c: '#0a1216', w: 58 }); line(P, { c, w: 48 }); line(P, { c: '#132831', w: 36 }); };
+export const marbles = (T0, o = {}) => { const t = B.T, k = o.k ?? 0, cut = o.cut, r = rng(SEED), n = 260, per = .11, dur = 2.1; ['L0', 'L1', 'R0', 'R1'].forEach(x => tube(tubeP(x, k))); ['L0', 'L1', 'R0', 'R1'].forEach(x => line(tubeP(x, k), { c: '#132831', w: 36 })); const N = [0, 0]; let all = 0;
+  for (let i = 0; i < 700; i++) { const s = T0 + i * per, h = r() < .5 ? 'L' : 'R', e = r() < .5 ? 0 : 1; if (s > t) break; const u = (t - s) / dur, stop = cut !== undefined && h === 'R' && s + dur * .42 > cut; if (u < 1) { if (stop && u > .40) { continue; } const [X, Y] = along(tubeP(h + e, k), u * u * .35 + u * .65); ball(X, Y, 15, '#fff3c8', '#e0a52a'); } else if (!stop) { all++; N[e]++; } }
+  [0, 1].forEach(e => { const X = e ? TN.X1[0] : TN.X0[0]; rrect(X - 92, 842, 184, 150, 14, '#1b2f38', { s: '#8ea3ae', w: 5 }); num(N[e], X, 945, 84, { al: 'c', c: K.y }); }); if (cut !== undefined) { const p = io(lin(cut - .5, cut, t)); alpha(p, () => { const [X, Y] = along(tubeP('R0', 0), .335); B.g.save(); B.g.translate(X, Y - 60 * (1 - p)); B.g.rotate(-.96); rrect(-52, -15, 104, 30, 8, '#c4402f', { s: '#ffb3a6', w: 4 }); B.g.restore(); }); } return N; };
+const SEED = 1705;
+const T4 = () => at('104') - .2;
+const fork = () => {
+  page(P1, on('106', -.03) ? A`نطيل أنبوبًا` : A`نريد: احتمال كلّ مخرج`); const k = io(linT(w('106', 3), w('106', 6))), t = B.T; marbles(T4(), { k: .62 * k });
+  if (!on('105', -.02)) { wr(A`نصفها يمينًا`, 1840, 460, 104, '104', 'w12', { c: A1 }); wr(A`ونصفها يسارًا`, 1840, 620, 104, '104', 'w16', { c: A0 }); }
+  else if (!on('106', -.03)) { wr(M`\tfrac{1}{2}\times\tfrac{1}{2}=\tfrac{1}{4}`, 1180, 420, 130, '105', 'w4'); wr(A`الطريق الواحد`, 1840, 250, 72, '105', 'w1', { c: K.s }); wr(A`المخرج الواحد: طريقان`, 1840, 600, 72, '105', 'w10', { c: K.s }); wr(M`\tfrac{1}{4}+\tfrac{1}{4}=\tfrac{1}{2}`, 1180, 780, 130, '105', 'w14'); }
+  else { wr(A`النصف يبقى نصفًا`, 1840, 460, 104, '106', 'w7', { c: K.y }); wr(A`لا تمايل`, 1840, 640, 96, '106', 'w10'); wr(A`ولا مخرج مظلم`, 1840, 790, 96, '106', 'w12'); }
 };
-
-// ---- 103, 9103: an amplitude is an arrow (length + direction) ----
-const arrowDef = () => {
-  page(1, A`نريد: لماذا ليس جهلًا`);
-  const ox = 760, oy = 620, L = io(linT(w('103', 11), w('103', 15))) * 300;
-  const a = fade('103', 'w9', .2); alpha(a, () => { ring(ox, oy, 300, { c: '#2b3e47', w: 2, a: .6 }); phasor(ox, oy, PI / 6, L, { c: A0, w: 9, h: 22 }); });
-  wr(A`لكلّ طريقٍ سهم`, 1760, 300, 88, '103', 'w8', { c: K.w });
-  if (a > .6) { put(A`طول`, ox + 150, oy - 130, 54, { al: 'c', c: K.y }); put(A`اتّجاه`, ox + 300, oy - 10, 54, { al: 'c', c: K.o }); }
-  term(A`السعة`, M`\mathrm{Amplitude}`, 1760, 520, 92, '103', 'w13', { f2: 0, id2: '9103', c: A0 });
+const ask = () => { page(P1, null); marbles(at('107') - 14, {}); wr(A`سؤال`, 1840, 250, 100, '107', 'w1', { c: K.y }); wr(A`نسدّ أحد الأنبوبين`, 1840, 430, 92, '107', 'w3'); wr(A`فهل يزيد ما يصل`, 1840, 570, 92, '107', 'w6'); wr(A`إلى أيّ مخرج؟`, 1840, 710, 92, '107', 'w12'); TM(1300, 860, at('107', 'e'), at('108') - .3); };
+// ---- 108-109: taking away a positive number can only lower the sum; the experiment says the opposite ----
+const never = () => {
+  page(P1, on('109') ? A`لكنّ التجربة تقول العكس` : null); if (!on('109', -.02)) { marbles(at('108') - 14, { cut: w('108', 3) }); wr(A`لا يمكن`, 1840, 260, 120, '108', 'w1', { c: K.r }); const m = M`p=\Cy{\tfrac{1}{4}}+\Pk{\tfrac{1}{4}}`, X = 1150; wr(m, X, 480, 150, '108', 'w3'); const b = B.span(m, X, 480, 150, -2, -1); cross((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 130, pop('108', 'w4', .4) > 0 ? cl(pop('108', 'w4', .4)) : 0); wr(A`المجموع ينقص`, 1840, 700, 92, '108', 'w9'); wr(A`موجب {m|+} موجب لا يكون صفرًا`, 1840, 880, 74, '108', 'w12', { c: K.y }); }
+  else { const t = B.T, cut = w('109', 3), b = cl((t - cut) / .5), l1 = b >= 1 ? .5 : 0; mzi(690, 610, .95, { block: b, l0: b >= 1 ? .5 : 1, l1, exits: 1 }); barV(1290, 850, 120, 480, lerp(0, .25, io(lin(cut + .5, cut + 1.5, t))), K.y, { cap: A`المخرج {m|1}` }); wr(A`كان مظلمًا فأنار`, 1840, 400, 84, '109', 'w4', { c: K.y }); wr(A`ليس جهلًا بالطريق`, 1840, 540, 72, '109', 'w7'); wr(A`شيء يمحو`, 1840, 720, 84, '109', 'w10', { c: K.c }); wr(A`شيئًا آخر`, 1840, 840, 84, '109', 'w15', { c: K.c }); }
 };
-
-// ---- 104: add the two arrows first, then square the length of the sum = probability ----
-const addRule = () => {
-  page(1, A`نريد: لماذا ليس جهلًا`);
-  const P = addArrows(600, 620, 170, PI / 3, { a: fade('104', 'w8', .3) });                                        // two arrows at a visible angle
-  const h = fade('104', 'w14'); if (h > 0) probBar(1360, 800, 150, 360, P, { a: h, c: K.y, cap: A`الاحتمال` });
-  wr(A`نجمع السهمين أوّلًا`, 1850, 250, 80, '104', 'w7', { c: K.w });
-  wr(A`ثمّ نُربّع طول المجموع`, 1850, 390, 80, '104', 'w11', { c: K.y });
+// ---- 110: water ----
+const water = () => {
+  page(P1, null); const t = B.T, c1 = w('110', 10), c2 = w('110', 16), ph = on('110', 'w16') ? PI * io(lin(c2 - .1, c2 + 1.2, t)) : PI * .35 * (1 - io(lin(c1 - .1, c1 + .9, t))), X = Array.from({ length: 121 }, (_, i) => 90 + i * 1080 / 120), a = 56, f = x => TAU * (x - 90) / 360 - t * 2.4; const wv = (y, A2, p, c, wd) => line(X.map(x => [x, y - A2 * Math.sin(f(x) + p)]), { c, w: wd });
+  wv(300, a, 0, A0, 9); wv(480, a, ph, A1, 9); put(M`+`, 1230, 410, 110, { al: 'c', c: K.s }); line([[90, 600], [1170, 600]], { c: K.d, w: 4 }); const g = B.g, S = X.map(x => [x, 800 - a * (Math.sin(f(x)) + Math.sin(f(x) + ph))]); g.save(); const G = g.createLinearGradient(0, 680, 0, 1040); G.addColorStop(0, 'rgba(92,200,234,.55)'); G.addColorStop(1, 'rgba(20,70,95,.35)'); g.fillStyle = G; g.beginPath(); g.moveTo(90, 1000); S.forEach(p => g.lineTo(...p)); g.lineTo(1170, 1000); g.fill(); g.restore(); line(S, { c: '#dff4fd', w: 10 });
+  wr(A`قمّة مع قمّة: يعلو`, 1840, 380, 84, '110', 'w10', { c: K.g }); wr(A`قمّة مع قاع: يسكن`, 1840, 540, 84, '110', 'w16', { c: K.r }); wr(A`التداخل`, 1840, 790, 130, '110', 'w22', { c: K.y }); wr(M`\mathrm{interference}`, 1840, 930, 100, '9110', 0, { al: 'r', c: K.c });
 };
-
-// ---- 105: two opposite arrows cancel -> one output dark; this is what separates the quantum ----
-const cancel = () => {
-  page(1, A`نريد: لماذا ليس جهلًا`);
-  const phi = io(linT(w('105', 1), w('105', 4))) * PI;                     // swing to opposite
-  const P = addArrows(640, 600, 180, phi, { a: 1 });
-  probBar(1360, 760, 150, 360, P, { a: 1, c: P < .02 ? K.r : K.y, cap: A`الاحتمال` });
-  wr(A`سهمان متعاكسان`, 1850, 230, 80, '105', 'w1', { c: A1 });
-  wr(A`يتلاشيان`, 1850, 360, 88, '105', 'w3', { c: K.r });
-  const h = fade('105', 'w11'); if (h > 0) alpha(h, () => { put(A`هذا التلاشي`, 1850, 560, 68, { al: 'r', c: K.y }); put(A`يفصل الكمّ عن التقليديّ`, 1850, 680, 68, { al: 'r', c: K.w }); });
+// ---- 111: caught as a grain, spread as a wave ----
+const both = () => {
+  page(P1, null); const t = B.T, r = rng(8), n = Math.floor(ss(at('111') - .2, at('111', 'e') + 1.2, t) * 900), I = x => Math.cos(PI * (x - .5) * 6) ** 2 * Math.exp(-((x - .5) ** 2) / .075); rrect(110, 250, 860, 560, 14, '#0a1419', { s: '#8ea3ae', w: 5 }); let k = 0, i = 0; while (k < n && i < 9000) { i++; const x = r(), y = r(), z = r(); if (z < I(x)) { k++; dot(130 + 820 * x, 270 + 520 * y, 4.6, '#fff0b8', { a: .9 }); } }
+  wr(A`نقطة نقطة`, 300, 910, 76, '111', 'w2', { al: 'c' }); wr(A`والتوزيع موجة`, 760, 910, 76, '111', 'w4', { al: 'c', c: K.c }); wr(A`يُلتقط كالحبّة`, 1840, 370, 96, '111', 'w2'); wr(A`ويتوزّع كالموجة`, 1840, 520, 96, '111', 'w4', { c: K.c }); wr(A`فما العدد الذي`, 1840, 740, 104, '111', 'w6', { c: K.y }); wr(A`يجمع الأمرين؟`, 1840, 890, 104, '111', 'w9', { c: K.y });
 };
-
-export const s1 = [{ n: 'obj', from: '101', f: obj }, { n: 'arrowDef', from: '103', f: arrowDef }, { n: 'addRule', from: '104', f: addRule }, { n: 'cancel', from: '105', f: cancel }];
+export const scenes = [{ n: 'want1', from: '101', f: want }, { n: 'chance', from: '102', f: chance }, { n: 'rules', from: '103', f: rules }, { n: 'fork', from: '104', f: fork }, { n: 'ask1', from: '107', f: ask }, { n: 'never', from: '108', f: never }, { n: 'water', from: '110', f: water }, { n: 'both1', from: '111', f: both }];

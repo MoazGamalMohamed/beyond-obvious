@@ -1,101 +1,53 @@
-// s3.js: section 3, the beam splitter and interference (lines 301-309, 9301/9302). The splitter is a small 2x2 matrix that
-// turns one path into a balanced superposition: in quantum computing it is the Hadamard gate. Its minus sign is the relative
-// phase; H^2 = I. Through two splitters the |1> amplitude cancels and |0> is certain. A tunable phase phi makes the
-// probability swing -> interference fringes P(0)=cos^2(phi/2); a classical mixture stays 50/50 with no fringes.
-import * as B from 'board'; import { K, M, A, put, line, arrow, dot, ring, arc, alpha, lerp, cl, ss, io, TAU, PI, num, rrect, poly } from 'board';
-import { page, wr, fade, pop, term, linT, w, right, probBar, PH, A0, A1, PHC, DETC } from './kit.js';
-
-// a small plot of P(0) vs phase phi on [0,2pi]; theory curve cos^2(phi/2) in gold; optional measured points
-export const fringePlot = (x0, y0, W, H, o = {}) => {
-  const a = o.a ?? 1; if (a <= 0) return; const up = cl(o.upto ?? 1);
-  const mx = (phi) => x0 + phi / TAU * W, my = (P) => y0 - P * H;
-  alpha(a, () => {
-    // frame + axes
-    line([[x0, y0 - H], [x0, y0], [x0 + W, y0]], { c: '#5f7883', w: 3 });
-    const yt = (P, m) => { line([[x0 - 10, my(P)], [x0, my(P)]], { c: '#5f7883', w: 2 }); put(m, x0 - 24, my(P) + 16, 34, { al: 'r', c: K.s }); };
-    yt(0, M`0`); yt(.5, M`0.5`); yt(1, M`1`);
-    const xt = (phi, m) => { line([[mx(phi), y0], [mx(phi), y0 + 10]], { c: '#5f7883', w: 2 }); put(m, mx(phi), y0 + 52, 36, { al: 'c', c: K.s }); };
-    xt(0, M`0`); xt(PI, M`\pi`); xt(TAU, M`2\pi`);
-    put(M`\varphi`, x0 + W + 30, y0 + 14, 44, { al: 'l', c: PHC }); put(M`P(0)`, x0 - 20, y0 - H - 24, 44, { al: 'c', c: K.y });
-    // theory curve
-    const pts = []; for (let i = 0; i <= 120 * up; i++) { const phi = i / 120 * TAU; pts.push([mx(phi), my(Math.cos(phi / 2) ** 2)]); } if (pts.length > 1) line(pts, { c: K.y, w: 5 });
-    // measured points
-    if (o.pts) for (const [phi, P] of o.pts) { if (phi <= up * TAU + 1e-6) { dot(mx(phi), my(P), 7, A0); ring(mx(phi), my(P), 11, { c: A0, w: 2, a: .8 }); } }
-  });
+// s3.js: lines 301-317, step 3: the state of the qubit in one line; what a measurement says; the length is one
+import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, group, num, rrect, rng, TAU, PI } from 'board';
+import { wr, pop, fade, page, term, tick, cross, hang, mzi, barV, TM, box, dial, vec, coin, along, under, chip, photon, A0, A1, PH, PHC, electron } from './kit.js';
+const w = (id, n) => at(id, 'w' + n), linT = (a, b) => lin(a, b, B.T), P3 = 2;
+export const PSI = M`\Y{|\psi\rangle}=\Cy{\alpha}\,|0\rangle+\Pk{\beta}\,|1\rangle`;
+// a detector screen that answers 0 or 1
+export const meter = (x, y, s, val, k = 1) => group(x, y, s, () => { rrect(-120, -84, 240, 168, 18, '#20323b', { s: '#8ea3ae', w: 6 }); rrect(-94, -60, 188, 120, 10, '#07130d'); if (val !== null && k > 0) num(val, 0, 38, 118, { al: 'c', c: K.g, a: k }); });
+// ---- 301-303: the state, the two answers, the ket ----
+const want = () => { page(P3, A`نريد: أن نكتب حالة الفوتون`); mzi(690, 620, .95, { a: fade('301', -.03), two: 0, ph: [['in', ((B.T - at('301')) * .5) % 1]] }); const a = fade('301', 'w5'); alpha(a, () => { dial(735, 660, 80, 1, .4, A0); dial(560, 560, 80, 1, 2.2, A1); }); term(A`الحالة`, A`quantum state`, 1840, 420, 122, '301', 'w9', { id2: '9301', f2: 0 }); wr(A`كلّ ما يلزمنا`, 1840, 620, 96, '301', 'w10'); wr(A`لحساب احتمال أيّ جواب`, 1840, 770, 80, '301', 'w13'); };
+const names = () => {
+  page(P3, on('303', -.03) ? A`نريد: بطاقة اسم` : A`جوابان فقط`); const t = B.T; if (!on('303', -.03)) { mzi(690, 620, .95, { two: 0, names: 0 }); const k0 = pop('302', 'w12', .5), k1 = pop('302', 'w15', .5); if (k0 > 0) group(690, 940, k0, () => num(0, 0, 0, 150, { al: 'c', c: A0 })); if (k1 > 0) group(330, 640, k1, () => num(1, 0, 0, 150, { al: 'c', c: A1 })); wr(A`أين هو؟`, 1840, 420, 110, '302', 'w3'); wr(A`الطريق الأوّل`, 1700, 640, 96, '302', 'w10', { c: A0 }); wr(A`الطريق الثاني`, 1700, 810, 96, '302', 'w13', { c: A1 }); if (k0 > 0) num(0, 1800, 640, 120 * cl(k0), { al: 'c', c: A0 }); if (k1 > 0) num(1, 1800, 810, 120 * cl(k1), { al: 'c', c: A1 }); }
+  else { const z = 330, m = M`|0\rangle`, X = 190, Y = 600; wr(m, X, Y, z, '303', 'w1', { c: A0 }); wr(M`|1\rangle`, X + 430, Y, z, '303', 'w5', { c: A1 }); if (on('303', 'w10')) { hang(m, X, Y, z, [1, 1], A`الاسم`, '303', 'w11', { c: K.y, z: 76, dy: 110 }); hang(m, X, Y, z, [2, 2], A`القوس: «حالة»`, '303', 'w13', { c: K.o, z: 72, dy: 120, up: 1, dx: 200 }); } wr(A`ليس عددًا`, 1840, 380, 96, '303', 'w6', { c: K.r }); wr(A`بل بطاقة اسم`, 1840, 510, 96, '303', 'w10'); wr(A`بول ديراك`, 1840, 700, 92, '303', 'w15', { c: K.s }); term(A`كِت`, A`ket`, 1840, 890, 150, '303', 'w18', { id2: '9303', f2: 0 }); }
 };
-
-// ---- 301, 9301: the splitter as a 2x2 matrix -> a balanced superposition ----
-const mat = () => {
-  page(3, A`نريد: من أين التداخل`);
-  const h = fade('301', 'w6'); if (h > 0) alpha(h, () => put(M`H=\tfrac{1}{\sqrt2}\begin{pmatrix}1&1\\[2pt]1&-1\end{pmatrix}`, 960, 420, 150, { al: 'c', c: K.w }));
-  wr(A`المرآة الشاطرة مصفوفة`, 1850, 230, 76, '301', 'w1', { c: K.w });
-  const g = fade('301', 'w9'); if (g > 0) alpha(g, () => put(M`H|0\rangle=\tfrac{1}{\sqrt2}\,(|0\rangle+|1\rangle)`, 960, 700, 100, { al: 'c', c: K.y }));
-  term(A`شاطرة الحزمة`, M`\mathrm{Beam\ splitter}`, 1850, 880, 72, '301', 'w5', { f2: 0, id2: '9301', c: A0 });
+// ---- 304-306: the line itself; superposition; the qubit ----
+const psi = () => {
+  const t = B.T, st = on('306', -.03) ? 2 : on('305', -.03) ? 1 : 0; page(P3, [A`نريد: السطر الواحد`, A`ما معنى الجمع هنا؟`, A`نريد: اسمًا لكلّ ما له جوابان`][st]); const X = 330, Y = 400, z = 190;
+  put(PSI, X, Y, z, { p: linT(at('304') - .2, w('304', 6) + 1) });
+  if (st === 0) { hang(PSI, X, Y, z, [4, 4], A`سعة الطريق الأوّل`, '304', 'w6', { c: A0, z: 64, dy: 130, dx: -120 }); hang(PSI, X, Y, z, [9, 9], A`سعة الطريق الثاني`, '304', 'w10', { c: A1, z: 64, dy: 130, dx: 160 }); const a = fade('304', 'w14'); alpha(a, () => { dial(800, 800, 150, 1, .5, A0); dial(1290, 800, 150, 1, 2.0, A1); }); hang(PSI, X, Y, z, [0, 2], A`الحالة كلّها`, '304', 'w20', { c: K.y, z: 64, dy: 210, dx: -80 }); wr(A`ألفا`, 800, 1035, 78, '304', 'w5', { al: 'c', c: A0 }); wr(A`بيتا`, 1290, 1035, 78, '304', 'w10', { al: 'c', c: A1 }); }
+  if (st === 1) { const n1 = fade('305', 'w8'), n2 = fade('305', 'w11'), y = fade('305', 'w15'); alpha(n1, () => { box(90, 560, 500, 300, K.r); photon(240, 700, { r: 26, a: .6 }); photon(440, 700, { r: 26, a: .6 }); put(M`\tfrac{1}{2}`, 240, 820, 70, { al: 'c' }); put(M`\tfrac{1}{2}`, 440, 820, 70, { al: 'c' }); cross(340, 690, 130, cl(pop('305', 'w9', .4))); }); alpha(n2, () => { box(650, 560, 500, 300, K.r); const u = Math.sin((t - at('305')) * 5); photon(900 + 130 * u, 710, { r: 30 }); put(A`؟`, 900, 640, 90, { al: 'c', c: K.s }); cross(900, 710, 130, cl(pop('305', 'w12', .4))); }); alpha(y, () => { box(1210, 560, 620, 300, K.g); dial(1370, 710, 112, 1, .5, A0); dial(1670, 710, 112, 1, .5 + 1.4 * Math.sin((t - at('305')) * 1.2), A1); }); wr(A`ليس مقسومًا`, 340, 940, 64, '305', 'w9', { al: 'c', c: K.r }); wr(A`ولا متردّدًا`, 900, 940, 64, '305', 'w12', { al: 'c', c: K.r }); wr(A`سهمان بينهما طور`, 1520, 940, 64, '305', 'w16', { al: 'c', c: K.g }); term(A`التراكب`, A`superposition`, 1400, 1036, 80, '305', 'w7', { id2: '9305', f2: 0 }); }
+  if (st === 2) { wr(A`جوابان، وهذا السطر`, 960, 560, 80, '306', 'w4', { al: 'c' }); wr(A`البتّ الكمّيّ`, 960, 742, 116, '306', 'w10', { al: 'c', c: K.y }); const k = pop('306', 'w13', .5); if (k > 0) group(960, 940, k, () => { put(A`*الكيوبت`, 420, 0, 150, { c: K.y }); }); wr(M`\mathrm{qubit}`, 900, 940, 160, '9306', 0, { al: 'r', c: K.c }); }
 };
-
-// ---- 302, 9302: its name in quantum computing ----
-const hada = () => {
-  page(3, A`نريد: من أين التداخل`);
-  alpha(.5, () => put(M`H=\tfrac{1}{\sqrt2}\begin{pmatrix}1&1\\[2pt]1&-1\end{pmatrix}`, 960, 360, 120, { al: 'c', c: K.w }));
-  term(A`بوّابة هادامار`, M`\mathrm{Hadamard\ gate}`, 960, 680, 110, '302', 'w5', { f2: 0, id2: '9302', c: K.y, al: 'c' });
+// ---- 307: bit, coin, qubit ----
+const three = () => {
+  page(P3, A`قارنوا بين ثلاثة`); const t = B.T, X = [1550, 960, 370], c = [K.w, K.o, K.y], id = [4, 12, 17]; X.forEach((x, i) => box(x - 270, 220, 540, 790, c[i], fade('307', 'w' + id[i]))); 
+  alpha(fade('307', 'w4'), () => { const v = Math.floor((t - at('307')) / 1.1) % 2; put(A`البتّ`, X[0], 340, 110, { al: 'c' }); rrect(X[0] - 130, 430, 260, 130, 65, v ? '#2f6d4a' : '#33434b', { s: '#8ea3ae', w: 6 }); dot(X[0] + (v ? 65 : -65), 495, 50, '#f4f1e6'); num(v, X[0], 750, 170, { al: 'c' }); }); wr(A`صفر أو واحد`, X[0], 930, 72, '307', 'w8', { al: 'c' });
+  alpha(fade('307', 'w12'), () => { put(A`القرش`, X[1], 340, 110, { al: 'c', c: K.o }); coin(X[1], 495, 82, (t - at('307')) * 2.2); barV(X[1] - 90, 850, 90, 210, .5, K.o); barV(X[1] + 90, 850, 90, 210, .5, K.o); }); wr(A`احتمالان موجبان`, X[1], 930, 68, '307', 'w14', { al: 'c' });
+  alpha(fade('307', 'w17'), () => { put(A`الكيوبت`, X[2], 340, 110, { al: 'c', c: K.y }); const f = PI * (.5 - .5 * Math.cos((t - w('307', 17)) * 1.3)); dial(X[2] - 125, 600, 112, 1, 0, A0); dial(X[2] + 125, 600, 112, 1, f, A1); const L = 210 * Math.abs(Math.cos(f / 2)); rrect(X[2] - 210, 770, 420, 40, 10, 'rgba(6,14,19,.7)', { s: '#8ea3ae', w: 4 }); rrect(X[2] - 205, 775, 410 * L / 210, 30, 7, K.y); }); wr(A`سهمان يجتمعان أو يتماحيان`, X[2], 930, 48, '307', 'w19', { al: 'c' });
 };
-
-// ---- 303: the minus sign is the relative phase; apply twice -> identity ----
-const minus = () => {
-  page(3, A`نريد: من أين التداخل`);
-  const h = fade('303', 'w2', .3); alpha(h, () => put(M`\begin{pmatrix}1&1\\[2pt]1&-1\end{pmatrix}`, 760, 520, 130, { al: 'c', c: K.w }));
-  const g = fade('303', 'w3'); if (g > 0) alpha(g, () => { put(M`-`, 905, 560, 120, { al: 'c', c: PHC }); put(A`طورٌ نسبيّ`, 760, 760, 66, { al: 'c', c: PHC }); });
-  wr(A`طبّقناها مرّتين`, 1760, 300, 80, '303', 'w10', { c: K.w });
-  const e = fade('303', 'w13'); if (e > 0) alpha(e, () => put(M`H^2=I`, 1760, 520, 130, { al: 'r', c: K.y }));
-  if (e > .5) put(A`أي لا تغيير`, 1760, 650, 60, { al: 'r', c: K.s });
+// ---- 308: the same equation in other things ----
+const many = () => {
+  page(P3, A`الاسم يتغيّر، والمعادلة واحدة`); const t = B.T, X = [1610, 1180, 740, 300], cue = ['w3', 'w5', 'w9', 'w13'], nm = [A`طريق الفوتون`, A`اللفّ المغزليّ`, A`مستويا ذرّة`, A`دائرة فائقة`]; X.forEach((x, i) => box(x - 200, 230, 400, 480, '#8ea3ae', fade('308', cue[i])));
+  alpha(fade('308', 'w3'), () => { const u = (t * .5) % 1; line([[1450, 380], [1770, 380]], { c: A0, w: 9 }); line([[1450, 500], [1770, 500]], { c: A1, w: 9 }); photon(1450 + 320 * u, 380, { a: .6 }); photon(1450 + 320 * u, 500, { a: .6 }); }); alpha(fade('308', 'w5'), () => { arrow(1115, 520, 1115, 330, { c: A0, w: 14, h: 46 }); arrow(1245, 330, 1245, 520, { c: A1, w: 14, h: 46 }); dot(1115, 430, 34, '#46b2e0', { glow: 1.6 }); dot(1245, 430, 34, '#46b2e0', { glow: 1.6 }); }); alpha(fade('308', 'w9'), () => { const u = .5 - .5 * Math.cos(t * 2); line([[620, 520], [860, 520]], { c: A0, w: 11 }); line([[620, 340], [860, 340]], { c: A1, w: 11 }); dot(740, 520, 22, PH, { a: 1 - u, glow: 2 }); dot(740, 340, 22, PH, { a: u, glow: 2 }); }); alpha(fade('308', 'w13'), () => chip(300, 430, .52, { run: 1 }));
+  X.forEach((x, i) => wr(nm[i], x, 650, 58, '308', cue[i], { al: 'c' })); wr(PSI, 960, 930, 170, '308', 'w19', { al: 'c', d: 1.6 });
 };
-
-// ---- 304-305: the photon through two splitters -> |1> cancels, |0> certain ----
-const follow = () => {
-  page(3, A`نريد: من أين التداخل`);
-  const s1 = fade('305', 'w1', 0);                                  // after the first splitter: balanced
-  wr(A`بعد الأولى: تراكبٌ متوازن`, 1850, 250, 72, '304', 'w3', { c: K.w });
-  if (s1 < .01) { alpha(fade('304', 'w3'), () => { probBar(620, 820, 150, 360, .5, { c: A0, cap: M`|0\rangle` }); probBar(880, 820, 150, 360, .5, { c: A1, cap: M`|1\rangle` }); }); }
-  else {
-    const t = io(linT(w('305', 7), w('305', 11)));
-    probBar(620, 820, 150, 360, lerp(.5, 1, t), { c: A0, cap: M`|0\rangle` }); probBar(880, 820, 150, 360, lerp(.5, 0, t), { c: t > .5 ? K.r : A1, cap: M`|1\rangle` });
-    wr(A`بعد الثانية: الصفر مؤكّد`, 1850, 420, 72, '305', 'w6', { c: K.y });
-    if (t > .8) put(A`سعة الواحد تلاشت`, 1850, 560, 64, { al: 'r', c: K.r });
-  }
+// ---- 309-311: Born's rule for the qubit, the sum is one, Pythagoras ----
+const born = () => {
+  const st = on('311', -.03) ? 2 : on('310', -.03) ? 1 : 0, t = B.T; page(P3, [A`نريد: ماذا يقول القياس؟`, A`لا بدّ من جواب`, A`نريد: المعنى الهندسيّ`][st]);
+  if (st < 2) { put(PSI, 1840, 330, 120, { al: 'r', a: fade('309', -.03) }); wr(M`P(0)=|\Cy{\alpha}|^2`, 120, 540, 170, '309', 'w7'); wr(M`P(1)=|\Pk{\beta}|^2`, 120, 760, 170, '309', 'w12'); meter(1130, 480, .95, 0, fade('309', 'w7')); meter(1130, 700, .95, 1, fade('309', 'w12')); if (st === 0) { wr(A`احتمال الجواب {m|0}`, 1840, 510, 72, '309', 'w7', { c: A0 }); wr(A`احتمال الجواب {m|1}`, 1840, 730, 72, '309', 'w12', { c: A1 }); wr(A`قاعدة بورن`, 1840, 950, 100, '309', 'w4', { c: K.y }); } else { wr(M`|\Cy{\alpha}|^2+|\Pk{\beta}|^2=1`, 120, 990, 170, '310', 'w6'); wr(A`شرط الاستنظام`, 1840, 560, 100, '310', 'w10', { c: K.y }); wr(M`\mathrm{normalization}`, 1840, 700, 84, '9310', 0, { al: 'r', c: K.c }); wr(M`\mathrm{condition}`, 1840, 800, 84, '9310', .25, { al: 'r', c: K.c }); } }
+  else { const x = 230, y = 900, R = 590, th = .62 + .28 * Math.sin((t - at('311')) * .8), a = q('311', 'w4', .7), b = q('311', 'w7', .7); arc(x, y, R, 0, PI / 2, { c: '#3d5866', w: 5 }); arrow(x, y, x + R + 90, y, { c: '#6b8794', w: 5, h: 24 }); arrow(x, y, x, y - R - 90, { c: '#6b8794', w: 5, h: 24 }); put(M`|0\rangle`, x + R + 80, y + 90, 88, { al: 'c', c: A0 }); put(M`|1\rangle`, x + 90, y - R - 40, 88, { al: 'c', c: A1 }); const X = x + R * Math.cos(th), Y = y - R * Math.sin(th); line([[x, y], [lerp(x, X, a), y]], { c: A0, w: 15 }); line([[X, y], [X, lerp(y, Y, b)]], { c: A1, w: 15 }); vec(x, y, R, th, K.y, { w: 17, h: 54 }); if (a > .5) put(M`\alpha`, (x + X) / 2, y + 92, 100, { al: 'c', c: A0 }); if (b > .5) put(M`\beta`, X + 34, (y + Y) / 2 + 26, 100, { c: A1 }); wr(M`1`, x + R * .5 * Math.cos(th) - 56, y - R * .5 * Math.sin(th) - 30, 100, '311', 'w10', { al: 'c', c: K.y }); wr(M`\Cy{\alpha}^2+\Pk{\beta}^2=1^2`, 1100, 420, 130, '311', 'w4', { d: 2 }); wr(A`مبرهنة فيثاغورس`, 1840, 580, 100, '311', 'w12', { c: K.y }); wr(A`الحالة متّجه طوله واحد`, 1840, 750, 84, '311', 'w14'); wr(A`{m|\alpha} و{m|\beta} مركّبتاه`, 1840, 890, 84, '311', 'w19'); wr(A`(الرسم لسعتين حقيقيّتين)`, 1840, 1010, 50, '311', 'w19', { c: K.s }); }
 };
-
-// ---- 306: the heart -- add the amplitudes first, then square ----
-const heart = () => {
-  page(3, A`نريد: من أين التداخل`);
-  wr(A`لُبّ الدرس`, 960, 230, 110, '306', 'w1', { al: 'c', c: K.y });
-  const h = fade('306', 'w4'); if (h > 0) alpha(h, () => put(A`نجمع السعات أوّلًا، ثمّ نُربّع`, 960, 430, 84, { al: 'c', c: K.w }));
-  const g = fade('306', 'w10'); if (g > 0) alpha(g, () => { probBar(760, 860, 150, 320, 1, { c: K.y, cap: A`يُضيء` }); probBar(1020, 860, 150, 320, 0, { c: K.r, cap: A`يُظلم` }); });
+// ---- 312: columns ----
+const cols = () => { page(P3, A`نريد: أن نكتبها عددين`); const Y = 470; wr(M`\Y{|\psi\rangle}=\begin{pmatrix}\Cy{\alpha}\\\Pk{\beta}\end{pmatrix}`, 110, Y, 160, '312', 'w1'); wr(M`\Cy{|0\rangle}=\begin{pmatrix}1\\0\end{pmatrix}`, 110, 850, 118, '312', 'w7'); wr(M`\Pk{|1\rangle}=\begin{pmatrix}0\\1\end{pmatrix}`, 745, 850, 118, '312', 'w11'); const x = 1400, y = 800, k = q('312', 'w15', .8), L = 380; arrow(x, y, x + L, y, { c: A0, w: 15, h: 48, p: k }); arrow(x, y, x, y - L, { c: A1, w: 15, h: 48, p: k }); if (k > .9) { line([[x + 50, y], [x + 50, y - 50], [x, y - 50]], { c: K.y, w: 6 }); put(M`|0\rangle`, x + L - 20, y + 92, 84, { al: 'c', c: A0 }); put(M`|1\rangle`, x + 90, y - L + 40, 84, { al: 'c', c: A1 }); } wr(A`محوران متعامدان`, 1840, 300, 88, '312', 'w15', { c: K.y }); wr(A`إمّا هذا وإمّا ذاك`, 1840, 1010, 76, '312', 'w17'); };
+// ---- 313-314: a measurement gives one answer; repeat to see the probability ----
+const measure = () => {
+  const t = B.T; if (!on('314', -.03)) { page(P3, A`ماذا يفعل القياس؟`); const x = 200, y = 880, R = 520, c = io(linT(w('313', 13), w('313', 13) + .5)), th = lerp(.85, 0, c); arc(x, y, R, 0, PI / 2, { c: '#3d5866', w: 5 }); arrow(x, y, x + R + 90, y, { c: '#6b8794', w: 5, h: 24 }); arrow(x, y, x, y - R - 80, { c: '#6b8794', w: 5, h: 24 }); put(M`|0\rangle`, x + R + 60, y + 92, 88, { al: 'c', c: A0 }); put(M`|1\rangle`, x + 95, y - R - 30, 88, { al: 'c', c: A1 }); if (c > 0) vec(x, y, R, .85, K.y, { a: .22, w: 12, h: 40 }); vec(x, y, R, th, K.y, { w: 17, h: 54 }); meter(1020, 500, 1.15, c > .5 ? 0 : null); if (on('313', 'w19')) { const f = Math.floor((t - w('313', 19)) / .8), v = ((t - w('313', 19)) / .8) % 1; [0, 1, 2].forEach(i => { if (f >= i) meter(880 + i * 150, 760, .52, 0); }); } 
+    wr(A`لا يعرض {m|\alpha} و{m|\beta}`, 1840, 360, 88, '313', 'w5', { c: K.r }); wr(A`جواب واحد`, 1840, 520, 100, '313', 'w10', { c: K.g }); wr(A`والحالة تصير الجواب`, 1840, 670, 80, '313', 'w13'); wr(A`نعيد السؤال: الجواب نفسه`, 1840, 960, 80, '313', 'w18', { c: K.s }); }
+  else { page(P3, A`نريد: أن نرى الاحتمال`); const N = Math.floor(ss(w('314', 4), at('314', 'e'), t) ** 2 * 6000) + (t > w('314', 4) ? 1 : 0), r = rng(33); let a = 0; const L = []; for (let i = 0; i < N; i++) { const v = r() < .64 ? 1 : 0; a += v; if (i < 66) L.push(v); } L.forEach((v, i) => { const X = 130 + (i % 11) * 88, Y = 300 + Math.floor(i / 11) * 108; rrect(X - 36, Y - 46, 72, 92, 10, '#132831', { s: v ? A1 : A0, w: 3 }); num(v, X, Y + 26, 74, { al: 'c', c: v ? A1 : A0 }); }); if (N) { barV(1240, 850, 130, 520, 1 - a / N, A0, { cap: M`0`, z: 80, dy: 80 }); barV(1450, 850, 130, 520, a / N, A1, { cap: M`1`, z: 80, dy: 80 }); num(N, 560, 1010, 100, { al: 'c' }); } wr(A`الحالة نفسها`, 1840, 420, 80, '314', 'w5'); wr(A`آلاف المرّات`, 1840, 550, 80, '314', 'w7'); wr(A`ونعدّ`, 1840, 680, 80, '314', 'w9', { c: K.y }); }
 };
-
-// ---- 307: a tunable phase -> the probability swings = interference fringes ----
-const fringe = () => {
-  page(3, A`نريد: من أين التداخل`);
-  const up = io(linT(w('307', 7), w('307', 13)));
-  fringePlot(560, 760, 820, 420, { upto: up, a: fade('307', 'w3', .3) });
-  wr(A`نُغيّر الطور في ذراع`, 1850, 250, 68, '307', 'w3', { c: PHC });
-  term(A`أهداب التداخل`, M`\mathrm{Interference\ fringes}`, 1850, 440, 64, '307', 'w14', { f2: 0, c: K.y });
-};
-
-// ---- 308: a classical mixture stays 50/50, no fringes ----
-const classical = () => {
-  page(3, A`نريد: من أين التداخل`);
-  const a = fade('308', 'w1', .3);
-  alpha(a, () => { const x0 = 560, y0 = 760, W = 820, H = 420, my = (P) => y0 - P * H; line([[x0, y0 - H], [x0, y0], [x0 + W, y0]], { c: '#5f7883', w: 3 }); line([[x0, my(.5)], [x0 + W, my(.5)]], { c: K.s, w: 5, dash: [12, 10] }); put(M`P(0)=\tfrac12`, x0 + W / 2, my(.5) - 24, 56, { al: 'c', c: K.s }); });
-  wr(A`المزيج التقليديّ`, 1850, 250, 80, '308', 'w2', { c: K.s });
-  wr(A`لا أهداب فيه`, 1850, 430, 88, '308', 'w18', { c: K.r });
-};
-
-// ---- 309: the difference is superposition alone ----
-const diff = () => {
-  page(3, null);
-  wr(A`الفرق بين التجربتين`, 960, 330, 96, '309', 'w1', { al: 'c', c: K.w });
-  wr(A`هو التراكب وحده`, 960, 500, 110, '309', 'w6', { al: 'c', c: K.y });
-  const h = fade('309', 'w10'); if (h > 0) alpha(h, () => put(A`التراكب ليس جهلًا`, 960, 720, 120, { al: 'c', c: PH }));
-};
-
-export const s3 = [{ n: 'mat', from: '301', f: mat }, { n: 'hada', from: '302', f: hada }, { n: 'minus', from: '303', f: minus }, { n: 'follow', from: '304', f: follow }, { n: 'heart', from: '306', f: heart }, { n: 'fringe', from: '307', f: fringe }, { n: 'classical', from: '308', f: classical }, { n: 'diff', from: '309', f: diff }];
+// ---- 315-316 ----
+const ask = () => { const Z = 150, m = M`|\psi\rangle=\Cy{\tfrac{3}{5}}\,|0\rangle+\Pk{\tfrac{4}{5}\ii}\,|1\rangle`; page(P3, null); wr(A`سؤال`, 1840, 250, 100, '315', 'w1', { c: K.y }); put(m, 110, 400, Z, { p: linT(w('315', 2), w('315', 9)) }); if (!on('316', -.03)) { wr(A`ما احتمال الواحد؟`, 1840, 620, 110, '315', 'w10'); TM(1500, 830, at('315', 'e'), at('316') - .3); } else { wr(M`P(1)=\left|\Pk{\tfrac{4}{5}\ii}\right|^2=\tfrac{16}{25}=0.64`, 110, 700, 130, '316', 'w1', { d: 2 }); wr(M`\tfrac{9}{25}+\tfrac{16}{25}=1`, 110, 940, 110, '316', 'w10', { c: K.g }); const u = io(linT(w('316', 13), w('316', 13) + 1)); dial(1270, 900, 110, .8, PI / 2 * u, A1, { swp: 1 }); wr(A`دار السهم`, 1840, 850, 84, '316', 'w14', { c: PHC }); wr(A`ولم يتغيّر طوله`, 1840, 980, 84, '316', 'w16'); } };
+// ---- 317: two states that this measurement cannot tell apart ----
+const twins = () => { page(P3, A`مشكلة: كيف نرى الفرق؟`); const Y = [390, 700], r = 100, id = ['w4', 'w10']; [0, 1].forEach(i => { const a = fade('317', id[i]); if (a <= 0) return; alpha(a, () => { box(80, Y[i] - 160, 1060, 290, i ? K.r : K.g); dial(230, Y[i] - 15, r, 1, 0, A0); dial(480, Y[i] - 15, r, 1, i ? PI : 0, A1); put(i ? M`\tfrac{1}{\sqrt2}(\Cy{|0\rangle}-\Pk{|1\rangle})` : M`\tfrac{1}{\sqrt2}(\Cy{|0\rangle}+\Pk{|1\rangle})`, 610, Y[i] + 12, 84); }); const h = fade('317', 'w14'); barV(1240, Y[i] + 100, 90, 230, .5 * h, A0, { a: h }); barV(1380, Y[i] + 100, 90, 230, .5 * h, A1, { a: h }); }); wr(A`يتّفق السهمان`, 1840, 380, 70, '317', 'w7', { c: K.g }); wr(A`يتعاكسان`, 1840, 690, 80, '317', 'w12', { c: K.r }); wr(A`النصف والنصف في الحالتين`, 580, 940, 76, '317', 'w14', { al: 'c' }); wr(A`نحتاج إلى ما يجمع السهمين`, 1840, 1030, 84, '317', 'w20', { c: K.y }); };
+export const scenes = [{ n: 'want3', from: '301', f: want }, { n: 'names', from: '302', f: names }, { n: 'psi', from: '304', f: psi }, { n: 'three', from: '307', f: three }, { n: 'many', from: '308', f: many }, { n: 'born', from: '309', f: born }, { n: 'cols', from: '312', f: cols }, { n: 'measure', from: '313', f: measure }, { n: 'ask3', from: '315', f: ask }, { n: 'twins', from: '317', f: twins }];
