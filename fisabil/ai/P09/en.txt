@@ -1,0 +1,70 @@
+1|A fair coin. And a player who says: heads! I am sure, ninety per cent. How much does he pay for being sure?
+2|This is one of six problems. All of them are about the network that remembers, and the game that asks: what is the next word?
+3|After every question pause the video and try alone. Then we solve it together, step by step.
+101|Problem one. One neuron that hears itself. In every step it multiplies its memory by one and a half, then squeezes it with the curve of the hyperbolic tangent.
+102|We start from one half. Compute six steps with a calculator. Where does the memory settle? And how fast does it get there? Pause, and try.
+103|The solution. One half times one and a half: three quarters. The curve makes it 0.64. Again: 0.74.
+104|Then 0.80, 0.84, 0.85. The steps grow shorter, and we come close to 0.86.
+105|Is this really the bottom? We check it. 0.86 times one and a half, then the curve: 0.86. What comes out is what went in.
+106|Now the speed. We write what is left of the way after every step, and divide every number by the one before it. The ratio settles: four tenths.
+107|Where does this number come from? It is the slope of the curve at the bottom. One and a half, times one minus the square of the memory: 0.39.
+108|So the slope has two meanings. The ball returns to the bottom at this speed. And the message of learning is lost at the same speed.
+109|And the physicist asks: what about close to one? With a weight larger than one by 0.05, the slope becomes nine tenths and the descent is slow. A magnet does the same near the Curie temperature. This is called critical slowing down.
+110|Summary of the problem: the bottom says where we settle. The slope says how fast.
+201|Problem two. Two memories. The first at the bottom of a valley, with weight two. The second behind a door that is open by five per cent.
+202|The error appeared at the end of the text. Its message goes back to the beginning, and shrinks in every step.
+203|After how many steps is less than a thousandth of it left? And how far do we open the door so that half of it is left after a hundred steps? Pause, and try.
+204|The solution. The slope at the bottom of this valley is one sixth. After one step one sixth is left. After two steps: one part in thirty-six.
+205|After three: one in two hundred and sixteen. After four: one in thirteen hundred. Only four words, and the message is over!
+206|Behind the door 95 per cent is left in every step. So how many times do we multiply by it? The logarithm turns multiplication into addition.
+207|Every step takes about one twentieth from the logarithm. The logarithm of a thousand is about seven. So the answer is 135 steps.
+208|The last question is the reverse. The logarithm of two is about 0.7. We spread it over a hundred steps. So the opening is seven thousandths. A door that is almost shut.
+209|We know this law from radioactivity. In every second the same share decays. And every radioactive material has a half-life.
+210|Summary of the problem: what loses little in a step lives long. The lifetime is one over the loss.
+301|Problem three. Our whole book is four words: bab, dar, bab, barid (door, house, door, cold). After every word there is a space, and we count it as a sign, like the letters.
+302|We play with a memory of one sign. We ask: after this sign, how many times did that one come?
+303|Fill in the table. Then say: after the space, what is the probability that it writes the word dar? And the word bar? Pause, and try.
+304|The solution. After the space: ba twice, dal once. After ba comes alif three times, and the space twice.
+305|After alif: ba twice, ra twice. After ra comes the space once, and dal once. After dal: alif once, and the space once.
+306|The word dar, then the space after it: a third, times a half, times a half, times a half. One in twenty-four.
+307|And the word bar: two thirds, times three fifths, times a half, times a half. One in ten!
+308|A word that is not in the book has more than twice the chance of a word that we have read!
+309|To check the sum we let the table write about a hundred thousand words. It wrote bar ten times in every hundred, and dar four times.
+310|Imagine a row of people, and a photograph of every two neighbours in it. From the photographs you know who stands next to whom. You do not know the whole row.
+311|Summary of the problem: a memory of one sign keeps the pairs. The words it makes up.
+401|Problem four. A fair coin. And a sure player says: the probability of heads is ninety per cent.
+402|The price is the surprise: minus the logarithm of the probability that he gave to what really happened.
+403|How much does he pay on average? And if he says 99? And if the coin really is bent, seventy per cent, how much does someone lose who says ninety? Pause, and try.
+404|The solution. Half of the throws are heads. He gave them ninety, so he pays little: 0.15 of a bit.
+405|The other half are tails. He gave them only a tenth, so he pays three bits and a third. The average: one bit and three quarters.
+406|And someone who says one half pays one bit every time. Honesty is cheaper!
+407|And with 99? When he is wrong he pays six bits and two thirds. The average is three and a third. He became a little more sure, and the price almost doubled.
+408|The bent coin. Someone who says seventy pays 0.88. Someone who says ninety pays 1.1 bits. The difference is 0.22 in every throw. This is called relative entropy.
+409|We draw the price for everything the player can say. It is a valley. Its bottom is at the truth. And at complete certainty there is a wall without end.
+410|This is why we train networks with this price. It teaches them to say how much they know, and not to pretend to know.
+411|Summary of the problem: to be wrong and sure costs more than to say: I do not know.
+501|Problem five. Four letters in order on a ruler of length one. Ra takes one tenth, mim two tenths, lam three, alif four.
+502|Put the word mal (money) on it. In which piece does it lie? And what is the shortest binary number that points at it? Pause, and try.
+503|The solution. The piece of mim goes from one tenth to three tenths. We enter it, and divide it again in the same proportions.
+504|Alif is the last four tenths of it: from 0.22 to 0.30.
+505|And lam inside this one: from 0.244 to 0.268.
+506|The length of the piece: two tenths, times four tenths, times three tenths. This is the probability of the word itself! And its surprise is 5.4 bits.
+507|Now a short number inside it. One half? Outside. One quarter? Inside! In binary it is zero, one. Only two bits!
+508|A surprise of five bits, and we wrote it in two. Did we break the law? No. This is a lucky word, and the law is about the average.
+509|The reader goes back by the same way. One quarter lies in the piece of mim. Its place there is three quarters: so it is in alif. Its place in alif is three eighths: so it is in lam. The word is back!
+510|And the reader needs one more thing: we must tell him that there are three letters. Otherwise he will not know where to stop.
+511|Summary of the problem: a likely word is a long piece, and for a long piece a short address is enough.
+601|Problem six is programming. A book and a pin. We want a program that writes as Shannon wrote, without a table and without a network.
+602|Write it. Then try a past of two signs, of five, and of twelve. Which one is the best writer? Pause, and try.
+603|The solution. The heart is three lines. We take the last thing we wrote. We open the book anywhere and look for it. And we copy the sign that comes after it.
+604|With two signs: syllables that we can pronounce and cannot understand.
+605|With five: Arabic words, and no sentence.
+606|And with twelve: sound sentences! Have we found the writer?
+607|Let us check it as a professor checks a copied essay. We look for what it wrote in the book itself. We find a piece of more than fifty signs, letter for letter!
+608|The reason is that three quarters of its pasts occur in the book only once. After them there is no choice. It does not write, it copies.
+609|We know this name: overfitting. Whoever learns one book by heart seems eloquent, until we ask about something outside it.
+610|Summary of the problem: if you admire a machine that writes, ask first: was this in its book?
+701|Six problems, and one thread. We remember in order to predict. And whoever predicts well writes short.
+702|Notice our habit. We checked every answer in a second way: we threw the coin a million times, we let the table write, and we read the word back from the number.
+703|In the file of every lecture there are more problems, with their complete solutions.
+704|And in Lecture 20 a word turns to the words before it and asks: which of you matters to me? See you there.
