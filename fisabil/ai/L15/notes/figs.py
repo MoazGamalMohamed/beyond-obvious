@@ -1,6 +1,6 @@
 """figs.py: the figures of the notes of Lecture 15, drawn from the files written by edge.py, find.py, walk.py, price.py, problems.py and Lecture 13's shift test (shift.json).
    python figs.py SIMDIR OUTDIR
-Symbols are those of the notes: k, |w^(k)|, rho, M, places moved. Circles and squares are measured, lines are the theory or guides."""
+Symbols are those of the notes: k, |w^(k)|, omega, K, m, rho, M, places moved. Circles and squares are measured, lines are the theory or guides."""
 import json, sys, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 SIM, OUT = sys.argv[1], sys.argv[2]; B, O, G, V = '#0b5fa5', '#c4470f', '#17845a', '#7a4fa3'; J = lambda n: json.load(open(f'{SIM}/{n}.json')); E, F, W, P, Q, S = [J(n) for n in ('edge', 'find', 'walk', 'price', 'problems', 'shift')]
 plt.rcParams.update({'font.family': 'serif', 'font.serif': ['STIXGeneral', 'DejaVu Serif'], 'mathtext.fontset': 'stix', 'font.size': 11, 'axes.linewidth': .9, 'xtick.direction': 'in', 'ytick.direction': 'in', 'xtick.top': True, 'ytick.right': True,
@@ -15,10 +15,10 @@ def save(f, name): f.savefig(f'{OUT}/{name}.pdf'); f.savefig(f'{OUT}/{name}.png'
 f, a = plt.subplots(1, 4, figsize=(8.2, 2.3)); d = [E['digit'], E['maps']['side'], E['maps']['down'], E['maps']['blur']]
 for x, z, t, c, r in zip(a, d, ('picture $x$', 'upright edges', 'level edges', 'mean of nine'), ('gray', 'RdBu_r', 'RdBu_r', 'gray'), ((0, 1), (-3, 3), (-3, 3), (0, 1))): x.imshow(z, cmap=c, vmin=r[0], vmax=r[1], interpolation='nearest'); x.set_xticks([]); x.set_yticks([]); x.set_title(t, fontsize=11)
 save(f, 'maps')
-# ---- what a layer does to waves
-f, a = plt.subplots(figsize=(4.8, 3.3)); k = np.linspace(0, np.pi, 200)
-for n, m, c, t, y in (('diff', 's', O, 'difference of neighbours', 2 * np.sin(k / 2)), ('blur', 'o', B, 'mean of three neighbours', abs(1 + 2 * np.cos(k)) / 3)): d = np.array(Q['3'][n]); a.plot(k, y, c=c); a.plot(d[:, 0], d[:, 1], m, c=c, label=t, **PT)
-a.set(xlabel=r'wave number $k$ (radians per point)', ylabel=r'height out / height in, $|\hat w(k)|$', xlim=(-.05, np.pi + .05), ylim=(-.05, 2.35)); a.legend(loc='upper left'); save(f, 'waves')
+# ---- what a layer does to waves, and the row of atoms that follows the same curve
+f, a = plt.subplots(figsize=(4.8, 3.5)); k = np.linspace(0, np.pi, 200); U = J('waves'); a.plot(k, 2 * np.sin(k / 2), c=O); a.plot(k, np.cos(k / 2), c=B)
+a.plot(U['k'], U['diff'], 's', c=O, label='difference of neighbours', **{**PT, 'ms': 7}); a.plot(U['k'], U['chain'], '^', c=G, label=r'row of atoms, $\omega/\sqrt{K/m}$', mfc=G, ms=3.2); a.plot(U['k'], U['mean'], 'o', c=B, label='mean of neighbours', **PT)
+a.set(xlabel=r'wave number $k$ (radians per point)', ylabel=r'height out / height in, $|\hat w(k)|$', xlim=(-.05, np.pi + .05), ylim=(-.05, 2.85)); a.legend(loc='upper left', labelspacing=.3); save(f, 'waves')
 # ---- the five in the noise
 from math import erf
 def theory(r, M): v = np.linspace(-8, r + 9, 6001); g = np.array([.5 * (1 + erf(t / 2 ** .5)) for t in v]); return (np.exp(-(v - r) ** 2 / 2) / np.sqrt(2 * np.pi) * g ** (M - 1)).sum() * (v[1] - v[0])

@@ -28,6 +28,12 @@
 209|And the converse is true. Every linear layer that respects translation is a convolution, and every convolution respects translation.
 210|In our picture, from all points to all points: six hundred thousand weights. With a patch of three by three: nine!
 211|And for the physicist, a gift. Whatever respects translation knows the waves. A wave goes in, and the same wave comes out, taller or lower. The proof is in the file.
+212|Let us try. The longest wave: one and the same light everywhere. And the shortest wave: light, dark, light, dark.
+213|The difference of two neighbours wipes out the long one, for in it the neighbours are equal. And it doubles the short one, for in it the neighbours are opposite. And the mean of two neighbours does the reverse.
+214|And every wave between them has its share. We send it into the layer, and measure its height when it comes out. The circles are measured, and the line is the equation.
+215|The name of this curve is the frequency response.
+216|Now we understand. An edge is a jump, and there is no jump without short waves. The difference of neighbours keeps them, so it sees the edge. The mean wipes them out, so the blur comes.
+217|And the physicist knows the curve of the difference. A row of atoms, and between every two neighbours a spring. And a spring feels nothing but the difference. So this is how a crystal vibrates.
 301|What do we want now? To see the power of this walk. This is a page of noise, and a five is hidden in it. Do you see it?
 302|Neither do I! The noise at every point is stronger than the ink.
 303|So we take a neuron whose weights are the picture of the five itself. And we walk with it over ten thousand places.
@@ -53,6 +59,10 @@
 410|Fewer! Fifteen in a thousand, and it was nineteen. Because we gave it something that we know about the world, so it did not need to learn it.
 411|Now we move the digit. The network of Lecture Thirteen collapses. And this one? A straight line. Not one answer changed!
 412|And we put it on a larger page, at any place. We never trained it for this. Symmetry gave it, for free.
+413|One question is left. The mean of the map does not change either when the picture moves. So why did we take the highest?
+414|Because every weight passes over every point. So the mean is the sum of the weights, times all the ink. The shape is lost, and the network got more than half of the digits wrong!
+415|The rectifier before the mean saves the shape: it misses two out of a hundred. But make the page larger, and it misses about forty! For the empty space dilutes the mean.
+416|But the highest does not know the size of the empty space. It is like one who waits for a shout in a hall. The number of empty seats does not matter to him.
 501|What do we want now? To be fair. We won: whether. And we lost: where.
 502|We cut the digit in two halves, and pull one away from the other. It is no longer a digit. But the network still reads it, ninety-one times out of a hundred!
 503|Because it counts the pieces, and does not know how they fit together. A face is not just two eyes and a mouth. It is their arrangement.

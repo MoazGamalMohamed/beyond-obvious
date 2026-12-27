@@ -9,6 +9,10 @@ def signed(a, top=None): a = np.asarray(a, float); return b64(128 + 127 * a / (t
 E, Q, W, P = [J(n) for n in ('edge', 'find', 'walk', 'price')]; S = Q['show']; pg = np.array(S['page']); sg = S['sigma']
 out = dict(seven=ink(E['digit']), moved=ink(E['moved']), side=signed(E['maps']['side'], 3), down=signed(E['maps']['down'], 3), blur=ink(E['maps']['blur']), kinds=E['kinds'], five=signed(S['w']), clean=ink(np.clip(np.array(S['w']) - np.min(S['w']), 0, 1)),
            noise=b64(128 + 127 * pg / (3 * sg)), answers=np.array(S['answers'])[::1, ::1].round(1).tolist(), found=Q['found'], wall=Q['wall'], show={k: S[k] for k in ('at', 'best', 'top', 'far', 'sigma')}, place=W['place'], loss=W['loss'], test=W['test'], halves=P['halves'], ring=E['ring'], shift=json.load(open(f'{sys.argv[2]}/../../L13/results/fool.json'))['shift'])
+out['waves'] = {k: [round(v, 5) for v in x] for k, x in J('waves').items() if k in ('k', 'diff', 'mean', 'chain')}   # what each wave becomes, and the frequency of the row of atoms
+# two digits with the same ink (a three and a seven), and the errors of the three ways to sum up a map
+sm = X[:, :2000].sum(0); I, J2 = np.where(y[:2000] == 3)[0], np.where(y[:2000] == 7)[0]; D_ = np.abs(sm[I][:, None] - sm[J2][None]); D_[np.abs(sm[I] - np.median(sm)) > 12] = 9e9; n_ = np.unravel_index(D_.argmin(), D_.shape); pair = [int(I[n_[0]]), int(J2[n_[1]])]; out['same'] = [[ink(X[:, i].reshape(28, 28)), round(float(sm[i]), 2)] for i in pair]
+out['pool'] = {k: [v['first'], v['lot']] for k, v in J('pool').items()}
 out['right'] = np.round(np.array(E['maps']['side']), 2).tolist()
 # the theory: the right place is louder than all the others, places taken as independent
 from math import erf

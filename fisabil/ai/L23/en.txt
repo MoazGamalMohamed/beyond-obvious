@@ -23,6 +23,8 @@
 205|Ya and ta marbuta. Then: al, with the mim. Then: fi. After five thousand glueings a word is less than two pieces. And we never told it what a root is, or what a prefix is!
 206|And Zarambuq? It enters, in small pieces. So no word is unknown any more. The trick is called byte pair encoding. And the piece is called a token.
 207|Let us be fair. The table of GPT-2 learned from a text that is mostly English. So an English sentence: nine pieces. The same sentence in Arabic: thirty-four! The new tables are fairer.
+209|So why did Arabic cost more? The computer writes an English letter in one byte, and an Arabic one in two. And the table glues what repeats, and Arabic is rare in its text.
+210|And the price is real. The same window holds a quarter of the text, and the same sentence needs four times as many steps.
 208|Then every number takes its arrow from the table of arrows. And we add to it the arrow of the place. We used to have clocks. Here it is a second table, which the network learns.
 301|What do we want now? That the arrow becomes a word.
 302|The arrows passed through all the floors. Level, then look at what has passed, then add. Level, then think, then add. And at the top there is one arrow for every place.
@@ -39,6 +41,8 @@
 405|A question. At every new word, do we compute the whole page again?
 406|No! And this is the second gift of the cover. The past does not know what came after it, so it does not change. We compute its keys and values once, and we keep them.
 407|So to write five hundred and twelve letters, five hundred and twelve arrows enter the tower, instead of a hundred and thirty-one thousand. And the answer is the same. This is called the KV cache.
+409|Its price is room in the computer. For every piece, on every floor, a key and a value. In GPT-2: eighteen thousand numbers for every piece, and nineteen million for the whole window.
+410|And if the window is full? The place after the last one has no arrow in the table. So we cut from the beginning. And what is cut, for the machine, never was.
 408|Writing like this has a price. What is written cannot be erased. So if it makes a mistake in a word, it goes on from the mistake.
 501|What do we want now? To count the weights of a real machine.
 502|GPT-2, the year two thousand and nineteen. The table of pieces: fifty thousand pieces, each with an arrow of seven hundred and sixty-eight numbers. Thirty-eight and a half million.
