@@ -4,7 +4,8 @@ bits  = mean of -log2 p, with p_k = (n(past, sign) + d(past) p_{k-1}(sign)) / (n
         (Witten and Bell); p_{-1} = 1/38. A past never met gives back p_{k-1}.
 own   = the same mean on 1 000 000 signs of the counted text itself, by pure counting n(past, sign)/n(past)
 new   = part of the 1 000 000 questions whose past was never met; zero = part whose answer the pure count calls impossible (or cannot judge)
-pasts = different pasts met; possible = 38^k"""
+pasts = different pasts met; possible = 38^k
+old6  = bits of the table with k = 6 at the places whose last 8 signs were never met (compare probe.py, unseen)"""
 import json, sys, time
 import numpy as np
 L = np.load(sys.argv[2]).astype(np.int64); M = 1_000_000; test = L[-M - 20:]; q = np.arange(20, 20 + M); K = 10; out = dict(signs=len(L), test=M, sizes={})
@@ -22,8 +23,9 @@ for N in (1_000_000, 10_000_000, 100_000_000):
         def ask(a, i):
             h = roll(a, i, k); c = a[i]; lo = np.searchsorted(S, h * 38); hi = np.searchsorted(S, h * 38 + 38); x = h * 38 + c; return hi - lo, kind[hi] - kind[lo], np.searchsorted(S, x + 1) - np.searchsorted(S, x)
         n, d, m = ask(test, q); p = np.where(n > 0, (m + d * p) / np.maximum(n + d, 1), p); n1, _, m1 = ask(A, mine)
+        best = p.copy() if k == 6 else best if k > 6 else None
         U = S[first] // 38; pasts = int(1 + (U[1:] != U[:-1]).sum())
-        rows.append(dict(k=k, bits=float(-np.log2(p).mean()), own=float(-np.log2(m1 / n1).mean()), new=float((n == 0).mean()), zero=float((m == 0).mean()), pasts=pasts, entries=int(first.sum()), possible=38. ** k)); print(N, {a: round(b, 4) for a, b in rows[-1].items()}, flush=True)
+        rows.append(dict(k=k, bits=float(-np.log2(p).mean()), own=float(-np.log2(m1 / n1).mean()), new=float((n == 0).mean()), zero=float((m == 0).mean()), pasts=pasts, entries=int(first.sum()), possible=38. ** k, **({} if k != 8 else dict(old6=float(-np.log2(best[n == 0]).mean()))))); print(N, {a: round(b, 4) for a, b in rows[-1].items()}, flush=True)
         del S, first, kind, U
     out['sizes'][str(N)] = rows
 json.dump(out, open(sys.argv[1], 'w'))

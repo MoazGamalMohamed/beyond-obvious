@@ -1,0 +1,20 @@
+// kit.js: Lecture 19's logic chain, its colours (past = blue, next sign = gold, surprise = orange, table that counts = purple, network = green, wrong = red) and the drawings its pages share
+import * as B from 'board'; import { setChain } from 'kit'; import { K, M, A, put, line, dot, ring, rrect, poly, group, alpha, arrow, lerp, wd } from 'board'; import SIM from 'sim';
+export { wr, pop, fade, page, tick, cross } from 'kit'; export { SIM }; export { X, plot, curve, lot, PAPER, INK, card, say, dash } from '../../L17/scenes/kit.js'; export { door, sheet } from '../../L18/scenes/kit.js';
+import { PAPER, INK, card } from '../../L17/scenes/kit.js';
+setChain([A`كتاب ودبّوس`, A`كم فوجئنا؟`, A`جدار العدّ`, A`السهام تتقاسم`, A`ما لا تعرفه`]);
+export const PA = K.c, NX = K.y, SU = K.o, TA = K.p, NE = K.g, BAD = K.r, ID = K.s, HID = { c: K.p, f: '#e9dcf2' }, WIN = { c: K.y, f: '#f7e3ae' };
+// a rain cloud
+export const cloud = (x, y, s, c, a = 1) => a <= 0 ? 0 : alpha(a, () => group(x, y, s, () => { [[-120, 0, 80], [-30, -55, 105], [85, -25, 88], [150, 20, 60], [-190, 28, 52]].forEach(([u, v, r]) => dot(u, v, r, c)); rrect(-210, 10, 400, 72, 36, c); }));
+// an umbrella, k = how far it is open
+export const umbrella = (x, y, s, k, c = K.r) => { if (k <= 0) return; group(x, y, s, () => { const w = 230 * Math.max(.12, Math.min(k, 1.06)), g = B.g; line([[0, -190], [0, 170]], { c: '#c9b08a', w: 14 }); line(Array.from({ length: 16 }, (_, i) => [36 - 36 * Math.cos(i / 15 * Math.PI), 170 + 36 * Math.sin(i / 15 * Math.PI)]), { c: '#c9b08a', w: 14 }); g.fillStyle = c; g.beginPath(); g.moveTo(-w, 0); g.bezierCurveTo(-w, -230, w, -230, w, 0); for (let i = 3; i >= 0; i--) { const a = -w + i * w / 2; g.quadraticCurveTo(a + w / 4, -46, a, 0); } g.closePath(); g.fill(); [-.5, 0, .5].forEach(u => line([[0, -172], [u * w * .55, -130], [u * w, 0]], { c: 'rgba(10,18,22,.35)', w: 5 })); }); };
+// an open book, k = how far it has come in; f draws on its right page (x from 20 to 300, y from -170 to 170)
+export const tome = (x, y, s, k, f) => { if (k <= 0) return; group(x, y, s * Math.min(k, 1.04), () => { rrect(-336, -206, 672, 420, 16, '#5b3a2a'); rrect(-320, -196, 316, 392, 10, PAPER); rrect(4, -196, 316, 392, 10, PAPER); line([[0, -196], [0, 196]], { c: '#b9a878', w: 8 }); for (let i = 0; i < 9; i++) line([[-290, -150 + i * 38], [-40, -150 + i * 38]], { c: '#cfc09a', w: 6 }); if (f) f(); else for (let i = 0; i < 9; i++) line([[36, -150 + i * 38], [286, -150 + i * 38]], { c: '#cfc09a', w: 6 }); }); };
+// a pin with a round head whose point stands at x, y
+export const pin = (x, y, s, c = K.r) => group(x, y, s, () => { line([[0, 0], [58, -120]], { c: '#dfe8ec', w: 8 }); dot(62, -130, 26, c); dot(54, -138, 8, 'rgba(255,255,255,.6)'); });
+// a sheet of paper with lines of writing, the right end of every line at x; a(i) = how far line i has come
+export const page_ = (L, x, y, W, z, k, a = () => 1, o = {}) => { if (k <= 0) return; const h = z * 1.62; alpha(Math.min(k, 1), () => rrect(x - W, y, W, h * L.length + z * .7, 14, o.f || PAPER, { s: o.c || '#b9a878', w: o.c ? 7 : 3 })); L.forEach((m, i) => { const p = a(i); if (p > 0) put(m, x - z * .6, y + z * 1.35 + i * h, z, { c: o.i || INK, p }); }); };
+// a taller card for words that climb (الشمس); returns nothing
+export const tall = (m, x, y, z, k = 1, o = {}) => { if (k <= 0) return; const w = wd(m, z) + z * .7, h = z * 1.95; group(x, y, Math.min(k, 1.1), () => { rrect(-w / 2, -h / 2, w, h, z * .18, o.f || PAPER, { s: o.c || '#b9a878', w: o.c ? 8 : 3 }); put(m, 0, z * .52, z, { al: 'c', c: o.i || INK }); }); };
+// bars of probability: list of [writing, share], the bar grows to the left
+export const shares = (R, x, y, H, L, p = 1, o = {}) => R.forEach(([m, v, c], i) => { const yy = y + i * H, z = o.z ?? H * .62; put(m, x, yy + z * .34, z, { c: o.i || K.w, a: Math.min(1, p * 2) }); const w = Math.max(6, L * v * p); rrect(x - (o.g ?? 330) - w, yy - H * .3, w, H * .6, 8, c || PA); if (o.n) put(o.n[i], x - (o.g ?? 330) - w - 24, yy + z * .3, z * .9, { a: p > .95 ? 1 : 0 }); });
