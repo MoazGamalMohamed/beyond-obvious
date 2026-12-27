@@ -2,7 +2,7 @@
 
 The corridors meet in one room, the crossing: left and right along the street, up into the siding. A closed room has mu = - OFF (an electron there is expensive), an open one has mu = 0. In a row of open rooms the halves sit at its two ends.
 Opening and closing rooms one after the other moves the ends. The program solves  d x / d t = A(t) x  for all rooms; it knows no exchange rule.
-one     one row (halves 1 and 2 at its ends): 1 waits in the siding, 2 passes, 1 comes back. Final amplitudes of the two halves on the places of the two halves; the same dance backwards
+one     one row (halves 1 and 2 at its ends): 2 waits in the siding, 1 passes below it to the right, 2 comes down to the left (counter-clockwise). Final amplitudes of the two halves on the places of the two halves; the same dance backwards
 two     two rows (1,2) and (3,4). swap23: the inner halves 2 and 3 change places; swap12: the halves of the left row change places. Both as evolutions of all rooms
 braid   words made of these two exchanges, read from the state of all electrons: Z = - i <g1 g2> (parity of the left row), X = - i <g2 g3>, Y = i <g1 g3>; for Z also the parity of the rooms themselves (Pfaffian)
 speed   the error of one exchange against its duration for two heights of the walls, and the error that the walls let through, computed without any motion
@@ -47,24 +47,24 @@ def tremble(rng, moves, rooms, noise): """one speed for the whole dance (0.7 to 
 
 
 def dance_one(S, L):
-    """halves 1 (left end) and 2 (right end) of the open street change places: 1 into the siding, 2 to the left, 1 to the right. The row keeps at least three rooms"""
-    M = [(S.left(d), -1) for d in range(L, 0, -1)] + [(S.up(d), 1) for d in range(1, S.U + 1)]              # the left end comes to the crossing and goes up
-    M += [(S.right(d), -1) for d in range(L, 0, -1)] + [(S.left(d), 1) for d in range(1, L + 1)]            # the right end comes to the crossing and goes left
-    M += [(S.up(d), -1) for d in range(S.U, 0, -1)] + [(S.right(d), 1) for d in range(1, L + 1)]            # the first one comes down and goes right
+    """halves 1 (left end) and 2 (right end) of the open street change places counter-clockwise: 2 into the siding, 1 to the right, 2 to the left. The row keeps at least three rooms"""
+    M = [(S.right(d), -1) for d in range(L, 0, -1)] + [(S.up(d), 1) for d in range(1, S.U + 1)]             # the right end comes to the crossing and goes up
+    M += [(S.left(d), -1) for d in range(L, 0, -1)] + [(S.right(d), 1) for d in range(1, L + 1)]            # the left end comes to the crossing and goes right
+    M += [(S.up(d), -1) for d in range(S.U, 0, -1)] + [(S.left(d), 1) for d in range(1, L + 1)]             # the second one comes down and goes left
     return M
 
 
 def swap23(S, a):
-    """rows left (distance a ... L) and right; the inner ends 2 and 3 change places: 2 into the siding, 3 to the left, 2 down and to the right"""
-    M = [(S.left(d), 1) for d in range(a - 1, 0, -1)] + [(S.L, 1)] + [(S.up(d), 1) for d in range(1, S.U + 1)]
-    M += [(S.right(d), 1) for d in range(a - 1, 0, -1)]                                                      # the right row reaches the crossing: a star of three arms
-    M += [(S.left(d), -1) for d in range(1, a)]                                                              # the left arm is cut off and pulled back
-    M += [(S.up(d), -1) for d in range(S.U, 0, -1)] + [(S.L, -1)] + [(S.right(d), -1) for d in range(1, a)]
+    """rows left (distance a ... L) and right; the inner ends 2 and 3 change places counter-clockwise: 3 into the siding, 2 to the right, 3 down and to the left"""
+    M = [(S.right(d), 1) for d in range(a - 1, 0, -1)] + [(S.L, 1)] + [(S.up(d), 1) for d in range(1, S.U + 1)]
+    M += [(S.left(d), 1) for d in range(a - 1, 0, -1)]                                                       # the left row reaches the crossing: a star of three arms
+    M += [(S.right(d), -1) for d in range(1, a)]                                                             # the right arm is cut off and pulled back
+    M += [(S.up(d), -1) for d in range(S.U, 0, -1)] + [(S.L, -1)] + [(S.left(d), -1) for d in range(1, a)]
     return M
 
 
 def swap12(S, a, q=2):
-    """the two ends of the left row change places: 2 into the siding, 1 to the crossing and q rooms into the right arm, 2 down and to the left, 1 back"""
+    """the two ends of the left row change places counter-clockwise: 2 into the siding, 1 to the crossing and q rooms into the right arm, 2 down and to the left, 1 back"""
     M = [(S.left(d), 1) for d in range(a - 1, 0, -1)] + [(S.L, 1)] + [(S.up(d), 1) for d in range(1, S.U + 1)]
     M += [(S.left(d), -1) for d in range(S.L, 0, -1)] + [(S.right(d), 1) for d in range(1, q + 1)]
     M += [(S.up(d), -1) for d in range(S.U, 0, -1)] + [(S.left(d), 1) for d in range(1, S.L + 1)]
@@ -131,7 +131,7 @@ if __name__ == '__main__':
     for q in range(60):
         H = tremble(rng, len(M), S.n, .3); X, _ = run(S, lr + rr, M, 40., V, hand=H); x = V @ (V.T @ X); K = x @ np.array([[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 0, 1], [0, 0, -1, 0]]) @ x.T
         u = (np.arange(400) + .5) / 400; ang = 90 * float(np.mean([f * np.mean(1 + .3 * np.sin(np.pi * u) * np.sin(2 * np.pi * u + p[0, 0]) * np.cos(p[1, 0])) for f, p in zip(H[0], H[1])])); C.append([round(v, 5) for v in arrow(K, V)] + [round(ang, 2)])
-    C = np.array(C); R['hand'] = dict(noise=.3, T=40, runs=len(C), data=C.tolist(), worst=float(np.degrees(np.arccos(np.clip(-C[:, 1] / np.linalg.norm(C[:, :3], axis=1), -1, 1))).max()), low=float(C[:, 3].min()), high=float(C[:, 3].max()))
+    C = np.array(C); R['hand'] = dict(noise=.3, T=40, runs=len(C), data=C.tolist(), worst=float(np.degrees(np.arccos(np.clip(C[:, 1] / np.linalg.norm(C[:, :3], axis=1), -1, 1))).max()), low=float(C[:, 3].min()), high=float(C[:, 3].max()))
     print('trembling hand, %d dances: farthest from the right place %.2f degrees; the ordinary quarter turn with the same hand: %.0f to %.0f degrees' % (len(C), R['hand']['worst'], R['hand']['low'], R['hand']['high'])); json.dump(R, open(out, 'w'))
     # the film
     for name, mv in (('2', swap23(S, a)), ('1', swap12(S, a))):
