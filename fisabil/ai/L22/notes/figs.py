@@ -15,7 +15,7 @@ f, a = plt.subplots(figsize=(4.8, 3.2)); ms = [0, 16, 32, 64, 128, 256, 512]; y 
 # ---- right answers against the number of floors
 f, a = plt.subplots(figsize=(4.8, 3.2)); LS = [1, 2, 4, 8, 16, 32]
 for k, c, m, t in KIND: a.plot(LS, [100 * np.mean([r[3] for r in T['learn'] if r[0] == k and r[1] == L]) for L in LS], m + ':', c=c, label=t, **PT)
-a.set_xscale('log', base=2); a.set(xlabel=r'floors, $L$', ylabel='right answers (%)', xticks=LS, xticklabels=LS, ylim=(-3, 107)); a.xaxis.set_minor_locator(NO()); a.legend(loc='center right', bbox_to_anchor=(1, .55)); save(f, 'tower')
+a.set_xscale('log', base=2); a.set(xlabel=r'floors, $L$', ylabel='right answers (%)', xticks=LS, xticklabels=LS, ylim=(-3, 107)); a.xaxis.set_minor_locator(NO()); a.legend(loc='center left', bbox_to_anchor=(.22, .55)); save(f, 'tower')
 # ---- size of the arrow, floor by floor, before learning
 f, a = plt.subplots(figsize=(4.8, 3.2)); l = np.arange(49); u = T['start']
 for k, c, m, t in KIND: a.plot(l[::4], u[k]['up'][::4], m, c=c, label=t, **PT)
