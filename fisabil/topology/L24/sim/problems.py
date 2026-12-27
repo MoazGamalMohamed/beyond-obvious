@@ -8,7 +8,7 @@ rest    the current of level zero of the crystal without a push, for many surfac
 angle   resistance and planar Hall effect: the tensor sigma_0 + sigma_chi b b (b = direction of B) is inverted. Formulas: rho_xx = rho_t - D cos^2(theta), rho_yx = - D sin(theta) cos(theta), D = rho_t - rho_l
 lanes   two one-way lanes with random changes of the lane: walkers drawn by lot. Formula for the share that arrives: 1 / (1 + L / l_b)
 moment  Boltzmann's equation of balance.py for weak fields: extra conductivity / Son-Spivak = 1 - c tau / tau_chi. Formula: c = 11/15 with the energy of the turning electron, 7/15 without it
-thin    a thin plate: no current through its thickness. Drude's tensor is inverted for one kind of carriers and for equal numbers of electrons and holes. Formulas: sigma_y = sigma_0, and sigma_0 / (1 + (omega_c tau)^2)
+thin    a thin plate: no current through its thickness. Drude's tensor is inverted for one kind of carriers and for equal numbers of electrons and holes. Formulas: sigma_perp = sigma_0, and sigma_0 / (1 + (omega_c tau)^2)
 pion    width and life of the neutral pion from the coefficient of the anomaly
 sizes   numbers for v = 5e5 m/s"""
 import json, sys

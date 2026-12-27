@@ -71,7 +71,7 @@ for y, c, m, l, k in ((9.9, G, 'D', 'clean', 7), (9.0, B, 'o', 'smooth', 4), (8.
 save(f, 'wire')
 
 # ---- 8: the plate: lines of the current for two fields, the two voltages
-f, a = frame(3, 9.3, gap=.30, gridspec_kw=dict(height_ratios=[1, 1, 1.25])); X, M = np.array(T['x']), np.array(T['mu']); AA = T['shape'][0]
+f, a = frame(3, 9.3, gap=.30, gridspec_kw=dict(height_ratios=[1, 1, 1.25])); X, M = np.array(T['x']), np.array(T['turn']); AA = T['shape'][0]
 for x, m in ((a[0], 0.), (a[1], 5.)):
     i = int(abs(M - m).argmin()); [x.plot(np.r_[X, AA - X[::-1]], np.r_[l, l[::-1]], c=B, lw=1.1) for l in T['lines'][i]]; x.set(xlim=(0, AA), ylim=(-.5, .5), xlabel='$x/w$', ylabel='$y/w$', aspect='equal'); x.text(.5, .955, rf'$\omega_{{\mathrm{{c}}}}\tau={m:.0f}$', transform=x.transAxes, ha='center', va='top', bbox=PAD, zorder=9); x.set_yticks([-.5, 0, .5])
 r = np.array(T['rows']); x = a[2]; q = r[:, 0]; x.plot(q, r[:, 4], c=O); x.plot(q, r[:, 5], c=B); x.plot(q, r[:, 2], c=O, marker='s', **PT); x.plot(q, r[:, 3], c=B, marker='o', **PT); x.set(yscale='log', xlim=(-.2, 10.3), ylim=(5e-5, 40), xlabel=r'$\omega_{\mathrm{c}}\tau$', ylabel=r'$R_{\mathrm{m}},\ R_{\mathrm{e}}\ \ (\rho_\parallel)$'); x.text(7.2, 13, r'$R_{\mathrm{m}}$', color=O); x.text(7.2, 1.1e-2, r'$R_{\mathrm{e}}$', color=B); mark(a, low=(2,)); save(f, 'plate')

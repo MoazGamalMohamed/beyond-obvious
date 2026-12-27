@@ -59,4 +59,4 @@ The theorems of the notes appear in the comparison, never in the calculation. ta
 
 The touching of two levels: J. von Neumann and E. P. Wigner, Phys. Z. 30, 467 (1929); C. Herring, Phys. Rev. 52, 365 (1937). No tap without a drain: H. B. Nielsen and M. Ninomiya, Nucl. Phys. B 185, 20 (1981).
 The arc: X. Wan, A. M. Turner, A. Vishwanath and S. Y. Savrasov, Phys. Rev. B 83, 205101 (2011). The fence that breaks: S. Murakami, New J. Phys. 9, 356 (2007). The orbit: A. C. Potter, I. Kimchi and A. Vishwanath, Nat. Commun. 5, 5161 (2014).
-The building of floors and magnets: A. A. Burkov and L. Balents, Phys. Rev. Lett. 107, 127205 (2011). States of a wall: M. P. Lopez Sancho, J. M. Lopez Sancho and J. Rubio, J. Phys. F 15, 851 (1985).
+The building of floors and magnets: A. A. Burkov and L. Balents, Phys. Rev. Lett. 107, 127205 (2011). States of a wall: M. P. Lopez Sancho and others, J. Phys. F 15, 851 (1985).

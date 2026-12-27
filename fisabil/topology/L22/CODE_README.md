@@ -58,4 +58,4 @@ The theorems of the notes appear in the comparison, never in the calculation. ha
 
 The four numbers: L. Fu, C. L. Kane and E. J. Mele, Phys. Rev. Lett. 98, 106803 (2007); J. E. Moore and L. Balents, Phys. Rev. B 75, 121306 (2007); R. Roy, Phys. Rev. B 79, 195322 (2009). The eight signs: L. Fu and C. L. Kane, Phys. Rev. B 76, 045302 (2007).
 The half and the angle: X.-L. Qi, T. L. Hughes and S.-C. Zhang, Phys. Rev. B 78, 195424 (2008). The crystal near its centre: H. Zhang et al., Nature Physics 5, 438 (2009).
-States of a thick crystal: M. P. Lopez Sancho, J. M. Lopez Sancho and J. Rubio, J. Phys. F 15, 851 (1985). A wave moved in time: G. Strang, SIAM J. Numer. Anal. 5, 506 (1968).
+States of a thick crystal: M. P. Lopez Sancho and others, J. Phys. F 15, 851 (1985). A wave moved in time: G. Strang, SIAM J. Numer. Anal. 5, 506 (1968).
