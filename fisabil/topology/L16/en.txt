@@ -11,8 +11,8 @@
 @S1 Who forbids the number?
 101|What do we want now? We want to know who keeps the Chern number at zero when there is no field.
 102|We start where we stopped. The sheet has 2 tips, and at every tip there is a mass. The first tip carries one half with the sign of its mass. The second carries one half with the opposite sign of its mass, because its arrow turns the other way.
-103|Is this an approximation for small masses? No. The Chern number does not change unless the gap closes. And it closes only where the arrow of the bridges is zero: at the 2 tips. So the 2 tips alone decide the number!
-104|Today we take one copy of the electrons, with one direction of the spin. So every house has 1 electron, and the lower band is completely full.
+103|Is this an approximation for small masses? No. The Chern number does not change unless the gap closes. And it closes only where the arrow of the bridges, the sum of the hoppings to the neighbours, is zero: at the 2 tips. So the 2 tips alone decide the number!
+104|Today we take one copy of the electrons, with one direction of the spin. So every house, every unit cell, has 1 electron, and the lower band is completely full.
 105|And now the second guard: time reversal. We film the electron, and then we play the film from its end to its beginning. If what we see is possible too, the guard is at the door.
 9105|Time reversal symmetry.
 106|And the proof is a film! We push the electrons forward and they drift to the left. We reverse the film and see them drift to the right. But the force does not turn round.
@@ -20,7 +20,7 @@
 108|So if the law is the same in both films, the Hall conductance equals minus itself. Only zero does that. So as long as the guard is standing there, there is no Hall plateau, in any material!
 109|And how does a magnet send him away? The field turns the electron in one direction. In the reversed film it turns the other way, and the magnet has not changed. So we know at once that the film is reversed!
 110|And here is Haldane's idea. The guard checks the field place by place. So a field that rises here and falls there is enough to send him away. As for the total, nobody asks about it!
-111|In fact the zero total is a gift. In Lecture 14 the house became larger when flux entered it. Here the flux of the whole house is zero, so the house stays as it is, and so does its doughnut.
+111|In fact the zero total is a gift. In Lecture 14 the house became larger when flux entered it. Here the flux of the whole house is zero, so the house stays as it is, and so does its torus, the momentum doughnut.
 112|And we keep the first guard on purpose! Half a turn of the sheet changes nothing, so the 2 masses are opposite. If the gap opens, there is no way out: one half plus one half. 1, or minus 1!
 113|Let us ask the computer about such a fountain. The electron has a landscape with hollows like a honeycomb, and a field that rises in the heart of every cell and falls around its atoms. We tell it nothing about bridges or about a mass.
 114|Before the field, the 2 energies meet at the tips. We open the fountain a little, and the gap opens. We add up the curvature on the whole doughnut: minus 1! We turn the fountain over: plus 1! And we shall keep it turned over.
@@ -28,17 +28,17 @@
 116|No! Reverse the time, and the field turns over. Then turn the sheet by half a turn, and the field is back as it was! We sent both guards away, and a third one took their place: the 2 of them together. And the computer says what we say: no gap.
 @S2 The shortcut
 201|What do we want now? We want to write the fountain on the jumps, so that we can calculate the 2 masses by hand.
-202|From Lecture 14: the field does not change the strength of a jump, it turns its hand. And who jumps round a closed loop finds his hand turned by the flux that he went round.
+202|From Lecture 14: the field does not change the strength of a jump, it turns its amplitude. And who jumps round a closed loop finds his amplitude turned by the flux that he went round.
 203|We walk on the 6 bridges round one cell. How much flux did we go round? All that rises, and all that falls. Zero! So the bridges do not feel the fountain, and the 2 tips stay in their places.
 204|But the electron has a shortcut. It jumps from an atom to the nearest atom of the same kind. Its name: the jump to the second neighbour.
 9204|Next-nearest-neighbour hopping.
-205|3 such jumps make a triangle, and inside it is only the heart of the fountain. The flux in it is not zero, and the hand turns. We call its angle in every jump phi.
-206|Like the moving walkway at the airport. Who walks with it gets ahead, and who walks against it falls behind. The jump along the arrow moves the hand forward by the angle phi, and the jump against it moves it back.
+205|3 such jumps make a triangle, and inside it is only the heart of the fountain. The flux in it is not zero, and the amplitude turns. We call its angle in every jump phi.
+206|Like the moving walkway at the airport. Who walks with it gets ahead, and who walks against it falls behind. The jump along the arrow moves the phase forward by the angle phi, and the jump against it moves it back.
 207|The arrows go round the heart of every cell in one direction. But look from an atom: the arrows of the first atom point in 3 directions, and the arrows of the second atom point exactly the opposite way.
-208|We stand at the first tip. Every such jump turns the hand by one third of a turn. On the first atom this third is added to phi. On the second it is subtracted. So the 2 atoms have different energies!
+208|We stand at the first tip. Every such jump turns the amplitude by one third of a turn. On the first atom this third is added to phi. On the second it is subtracted. So the 2 atoms have different energies!
 209|And they are the same element! Half the difference is a mass: 3 root 3 times the strength of the shortcut times the sine of phi.
 210|What does it mean? At the tip, the wave on the first atoms goes round the heart of the cell in one direction, and on the second atoms in the other. So one goes with the arrow and one goes against it. And this difference is the mass.
-211|At the second tip every hand turns the other way, so the sign of the mass is reversed. That is what the first guard said. So the 2 shares are: one half plus one half.
+211|At the second tip every amplitude turns the other way, so the sign of the mass is reversed. That is what the first guard said. So the 2 shares are: one half plus one half.
 212|The Chern number is 1! No Landau levels, and no total field. This is the first Chern insulator without a total field. Its name: the Haldane model.
 9212|The Haldane model.
 213|And this is the curvature on the whole momentum. On the right boron nitride: one tip is positive, and the other is negative. On the left Haldane's sheet: both tips have the same sign. And the share of every valley is one half, exactly!
@@ -60,7 +60,7 @@
 307|On the border itself stands one cone without mass! And where is its twin? It is there, but it is heavy. So the number there is one half. It is the parity anomaly that we know, and it is in the title of Haldane's paper.
 308|Now we measure the Hall plateau itself. We roll the sheet into a tube and push the electrons round it until one quantum of flux has entered. Then we count who moved from edge to edge.
 309|In the Haldane model: 1 electron. In boron nitride: nobody. And we turn the fountain over: 1 electron, in the other direction.
-310|Then we raise m. 1, then 1, then 1. And at the border: zero! So this is a plateau too, but its knob is m, not the field.
+310|Then we raise m. 1, then 1, then 1. And at the border: zero! So this is a plateau too, but its parameter is m, not the field.
 311|Question: we made m 6 times the shortcut. Which angle phi do we choose to get 1?
 312|No angle! 3 root 3 is less than 6. And the sine of phi is never larger than 1. So the number is zero, whatever we turn.
 @S4 A one-way street
@@ -70,7 +70,7 @@
 404|And where a mass turns over lives the walking soliton of our last lecture. There were 2 of them there, in opposite directions. Here there is one alone: a street in one direction. And this is the chiral edge state.
 9404|A chiral edge state.
 405|The sheet has another edge, with a street in the opposite direction. And these are the energies of a strip of the sheet. Between the 2 bands 2 lines cross, one line for every edge. And the speed is the slope of the line.
-406|Let us test it! A sheet with 4 corners and a large bite in its edge. We put a packet on the edge and let it go. It turns with the corner, it goes round the bite, and it never looks back!
+406|Let us test it! A sheet with 4 corners and a large bite in its edge. We put a wave packet on the edge and let it go. It turns with the corner, it goes round the bite, and it never looks back!
 407|We compare it with the 2 streets of our last lecture. We dig a small hole in the road, and 85 electrons of every 100 come back. We make it a little wider, and all of them come back! But in Haldane's street nobody comes back, however wide the hole is.
 408|Why? Who wants to go back needs a seat that moves in the other direction. And the nearest such seat is on the opposite edge. So there is no backscattering.
 9408|Backscattering.
@@ -80,8 +80,8 @@
 412|2, and in one direction! Because the difference between the 2 numbers is 2. The 2 masses turn over in opposite ways, and their arrows turn in opposite ways. And the opposite of the opposite is one direction! The computer counted them too.
 @S5 Into the laboratory
 501|What do we want now? We want a fountain without a magnet.
-502|And this is the trick of Zurich. They moved the whole lattice in a small circle. The atom inside feels a push that turns, as a bend in the road makes you lean when you are in a bus.
-503|We stand at the tip of the cone. This turning push becomes an arrow of the energy, with the length W, and it turns along the equator. The stronger the push, the longer the arrow.
+502|And this is the trick of Zurich. They moved the whole lattice in a small circle. The atom inside feels a force that turns, as a bend in the road makes you lean when you are in a bus.
+503|We stand at the tip of the cone. This turning force becomes an arrow of the energy, with the length W, and it turns along the equator. The larger the force, the longer the arrow.
 504|So we get on the carousel, as in Lecture 6, and turn with it. From here we see it standing still. But our own turning appears as another arrow, on the axis: half h bar omega. And you know the arrow on the axis: a mass!
 505|We add the 2 arrows: the root of the sum of the squares. Then we step down to the ground and subtract half h bar omega. What is left is the mass. And if the turning is fast, it is about W squared over h bar omega.
 506|Its sign comes from the sense of the turning. In the second valley every arrow is its own picture in a mirror, so it turns the other way. So the 2 masses are opposite! And this is what we asked for: one half plus one half.

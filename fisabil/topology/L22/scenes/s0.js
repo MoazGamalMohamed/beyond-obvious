@@ -29,6 +29,6 @@ const three = () => {
   if (c > 0) { const n = Math.round(lerp(1, 9, ss(0, 1, linT(w('006', 9), w('006', 14))))), U = view(360, 560, 92, .5, .42, .02); for (let i = 0; i < n; i++) cube6(U, 1.9, 1.3, -1.4 + i * .34, -1.4 + i * .34 + .16, { c: i % 2 ? '#3f8f78' : '#2b6c86', a: c }); wr(A`كم صفيحة؟`, 360, 860, 88, '006', 'w18', { al: 'c', c: K.y }); wr(A`فرديّة أم زوجيّة؟`, 360, 965, 68, '006', 'w6', { al: 'c' }); }
 };
 // ---- 007: the road ----
-const path = () => { page(9, null); road('007', A`الطريق خمس خطوات`, ['w4', 'w9', 'w12', 'w15', 'w19'], [
+const path = () => { page(9, null); road('007', A`الطريق خمس خطوات`, ['w4', 'w9', 'w15', 'w18', 'w22'], [
   () => { const V = view(0, 4, 50, .5, .42, 0); wire(V, { c: '#22303a', w: 5 }); for (let i = 0; i < 8; i++) { const p = V.p(corner(i)); dot(p[0], p[1], 13, '#b2402f'); } }, () => { rrect(-86, -76, 172, 152, 6, '#2f7a4c'); fence(roundCorner(0, 0, .62).map(([u, v]) => [-86 + 172 * u, 76 - 152 * v]), { s: .62 }); goat(28, -30, .92, 1, 1.2, { still: 1 }); }, () => { cone1(view(0, -14, 40, .4, .28, 0), 1.25, .02, { h: 1.2, nu: 6, nv: 26, o: 1 }); }, () => { put(M`\tfrac12`, 0, 14, 116, { al: 'c', c: '#22303a' }); }, () => flask(0, 22, .98)], [A`المكعّب`, A`السياج`, A`المخروط`, A`النصف`, A`المختبرات`]); };
 export const s0 = [{ n: 'cleave', from: '001', f: cleave }, { n: 'choco', from: '004', f: choco }, { n: 'three', from: '005', f: three }, { n: 'path', from: '007', f: path }];

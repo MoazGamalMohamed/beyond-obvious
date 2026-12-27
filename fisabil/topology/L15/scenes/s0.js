@@ -45,7 +45,7 @@ const runners = () => {
 // ---- 007: the pencil on the scales ----
 const scales = () => {
   const t = B.T, g = B.g; page(0, null); const X = 590, Y = 820, k = .02 * Math.sin(t * 1.3); rrect(X - 210, Y + 100, 420, 34, 10, '#6d5b42'); rrect(X - 16, Y - 330, 32, 440, 8, '#8a7452'); g.save(); g.translate(X, Y - 330); g.rotate(k); rrect(-330, -11, 660, 22, 8, '#c9a86a'); for (const m of [-1, 1]) { for (const j of [-1, 1]) line([[m * 312, 0], [m * 312 + j * 110, 230]], { c: '#9a8357', w: 4 }); g.fillStyle = '#b89456'; g.beginPath(); g.ellipse(m * 312, 232, 128, 26, 0, 0, PI); g.fill(); rrect(m * 312 - 128, 224, 256, 12, 6, '#e0bf7e'); } g.save(); g.translate(-400, 214); PEN(0, 0, PI / 2 - .02, .36); g.restore(); g.save(); g.translate(225, 214); PEN(0, 0, PI / 2 - .02, .36); g.restore(); g.restore(); dot(X, Y - 330, 18, '#e0bf7e'); put(A`بعد الخطّ`, X - 312, Y + 40, 62, { al: 'c', c: K.s }); put(A`قبله`, X + 312, Y + 40, 62, { al: 'c', c: K.s });
-  wr(A`الوزن لم ينقص`, 1850, 400, 92, '007', 'w5', { c: K.g }); tick(1240, 385, 60, q('007', 'w7', .5)); wr(A`والإلكترون هو نفسه`, 1850, 560, 88, '007', 'w8', {}); wr(A`الذي تغيّر:`, 1850, 760, 88, '007', 'w14', { c: K.y }); wr(A`استجابته للدفع`, 1850, 890, 108, '007', 'w17', { c: K.y });
+  wr(A`الوزن لم ينقص`, 1850, 400, 92, '007', 'w5', { c: K.g }); tick(1240, 385, 60, q('007', 'w7', .5)); wr(A`والإلكترون هو نفسه`, 1850, 560, 88, '007', 'w8', {}); wr(A`الذي تغيّر:`, 1850, 760, 88, '007', 'w14', { c: K.y }); wr(A`استجابته للقوّة`, 1850, 890, 108, '007', 'w17', { c: K.y });
 };
 // ---- 008-009: one point for two riddles; the road ----
 const point = () => {

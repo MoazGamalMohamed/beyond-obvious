@@ -9,7 +9,7 @@
 008|The road has five steps. We count the lines at the edge. Then we go inside and follow two partners. Then we ask: where is the middle between them? Then we read four signs. Then we enter the laboratories.
 @S1 The knots
 101|What do we want now? We want a count that no change of the edge can spoil.
-102|We draw the energy of every street against its momentum. Momentum is an angle on a ring, and the film run backwards reverses it. So the left half of the picture is the film of the right half. One half is enough for us.
+102|We draw the energy of every edge channel, every street, against its momentum. Momentum is an angle on a ring, and the film run backwards reverses it. So the left half of the picture is the film of the right half. One half is enough for us.
 103|And on the ring there are two special points, each of them its own film. Zero. And half a turn, because whoever goes half of it to the right meets whoever goes half of it to the left. Their name: the time-reversal invariant momenta.
 9103|Time reversal invariant momenta.
 104|At these two points the state meets its film: a Kramers pair. So every two lines there are tied in a knot, and only a magnet can untie it.
@@ -20,26 +20,26 @@
 109|So the number changes two by two. Odd stays odd, and even stays even!
 110|So we write: one for odd, zero for even. The letter is nu, and it knows only these two numbers. Its name: the Z two invariant.
 9110|The Z two invariant.
-111|We ask the computer. Two sheets of the same crystal, so there are two pairs at the edge. Then we build bridges between them, and make them stronger little by little.
+111|We ask the computer. Two sheets of the same crystal, so there are two pairs at the edge. Then we build bridges for hopping between them, and make them stronger little by little.
 112|The knots remain. But the lines used to cross away from the knots, and there nobody guards them. So the crossings opened, and the partners went back to each other. The edge fell silent!
 113|Question: there are seven pairs at the edge. We strengthen the bridges as we like. How many pairs remain, at the very least?
 114|One! Six of them go two by two. And the seventh finds nobody to go with.
 @S2 The two partners
 201|What do we want now? We want the same answer from a sheet that has no edge.
-202|We have a road we have tried before, in Lecture 13. We fix the momentum to the right at one number, and what remains of the sheet is one row of houses. The momentum to the right is a handle that changes the bridges of the row.
+202|We have a road we have tried before, in Lecture 13. We fix the momentum to the right at one number, and what remains of the sheet is one row of houses, that is, of unit cells. The momentum to the right is a parameter that changes the bridges of the row.
 203|In every house we used to have one packet, and its place was the Berry phase divided by a full turn. But today there are two packets in every house, because every state has its film.
 204|What does the film run backwards do to a place? Nothing at all! In it the ball passes through the same places, and only its velocity is reversed. So the two partners are in the same place, but at opposite momenta.
 205|So whatever the first one walks in one half of the turn, the second one gives back in the other half. The total over the whole turn is the Chern number. And here it is zero, always. It tells us nothing!
 206|The trick is not to finish the turn. We stop at half of it! There we find the second special point. And there, as at the start, the two packets sit in the same place.
 207|Between the start and the half there are two ways once more. The two packets may part and come back. Or one may go up and the other down, and each of them meets a partner from the neighbouring house!
 208|And we count as before. We draw a line from the start to the half, and count how many packets it meets on its way: odd, or even.
-209|We ask the computer. Two crystals without an edge. We turn the handle half a turn, and draw the places of the packets.
+209|We ask the computer. Two crystals without an edge. We turn the momentum to the right by half a turn, and draw the places of the packets.
 210|In the first crystal the partners were exchanged. In the second they parted a little and came back. Now we cut a strip from each crystal, to see its edge. The first has a pair, and the second is silent!
 211|Is it a coincidence? Here is the proof. At the end of the sheet we build a hill that climbs slowly, until it is higher than the gap.
 212|And on a gentle slope the energy of a packet is the height of its place, nothing more. So the picture of the places becomes the picture of the energies! Then we make the slope steeper, until it becomes a wall. And this is the edge.
 213|Watch the computer do it. The lines bend, and the knots remain knots. And we have proved: as long as there are knots, odd stays odd.
 214|So the count inside is the count at the edge. This is the bulk-boundary correspondence of Lecture 9. But here it does not ask how many. It asks: even, or odd?
-215|Question: a dirty sheet, with its rocks everywhere. There is no momentum in it, and no handle. What do we use instead?
+215|Question: a dirty sheet, with its rocks everywhere. There is no momentum in it, so no parameter to turn. What do we use instead?
 216|We roll it into a tube, and pass a flux through it, from zero to half a quantum. The film of one half is minus one half, and the difference is one flux quantum, which the electron does not see. So one half is its own film too! And the count is as it was.
 @S3 The middle
 301|What do we want now? We want an equation. For following the two partners is tiring: whenever they come close, we no longer know who is who.
@@ -48,14 +48,14 @@
 304|And the beauty of it: the third does not ask who is who. His place is half the sum of the two places, and a sum does not care about the order.
 305|In the crystal we carry the two states together, one full turn along the momentum of the row. They come back mixed with each other. And we write what happened to them in a matrix, whose name is the Wilson loop.
 9305|The Wilson loop.
-306|Its two eigenvalues are two clock hands that point to the two places. Its determinant is their product: one hand, whose angle is the sum of the two angles. And half of this angle is the square root.
+306|Its two eigenvalues are two phases that give the two places. Its determinant is their product: one phase, whose angle is the sum of the two angles. And half of this angle is the square root.
 307|And a root has two signs: plus and minus. They are the two middles on the track: the near one, and the opposite one. So we set out with the two friends, and walk with the root step by step, without jumping.
-308|And where do the two friends stand at the special point? We write a table: we multiply the two states by their two films. A state and its film are orthogonal, so there are two zeros on the diagonal. And in the other two corners: a number, and minus that number.
-309|And the determinant of this table is the square of that number! So the number is a root as well, but here it is the crystal that chose the sign. From it we know the place of the two friends. Its name comes from the German mathematician Pfaff: the Pfaffian.
+308|And where do the two friends stand at the special point? We write a matrix: we multiply the two states by their two films. A state and its film are orthogonal, so there are two zeros on the diagonal. And in the other two corners: a number, and minus that number.
+309|And the determinant of this matrix is the square of that number! So the number is a root as well, but here it is the crystal that chose the sign. From it we know the place of the two friends. Its name comes from the German mathematician Pfaff: the Pfaffian.
 9309|The Pfaffian.
 310|So we divide the root that we walked with by the Pfaffian. Plus: the third is with them. Minus: the third is opposite to them.
 311|And the sheet has two momenta: the momentum to the right, and the momentum of the row. Each of them is zero, or half a turn. So it has four points. We multiply their signs, and if minus comes out, nu is one. Fu and Kane wrote it in 2006.
-312|And a single sign has no meaning. If we change the clocks of the states, and that is a convention nobody can measure, the signs flip two by two. And the product does not change.
+312|And a single sign has no meaning. If we change the phases of the states, and that is a convention nobody can measure, the signs flip two by two. And the product does not change.
 313|We ask the computer. A hundred crystals, with bridges thrown by dice. And four programs, none of which knows the others. One counts the crossings. One asks about the middle. One adds up the tiles. And one solves the Schrödinger equation at the edge.
 314|A hundred crystals, and they did not disagree about a single one!
 315|Question: one friend stands still, and the other runs two full turns around the track, then stops with him. Where is the third?
@@ -86,7 +86,7 @@
 507|Then they opened the whole notebook of crystals: ninety-six thousand pages. They asked the symmetry on each one of them. And more than half of them came out topological! They were on the shelves, and nobody had asked them.
 508|Question: we bring a magnet close to the single sheet. What does nu become?
 509|Neither zero nor one! The question itself is lost. For the magnet unties the knots. And there is no dance without pairs.
-510|And now we answer. Where does the crystal write its answer? In the places of its packets. We turn the handle half a turn. If the partners were exchanged, there is a pair at the edge that nothing can erase. And two sheets exchange twice, so it is as if they had not exchanged at all.
+510|And now we answer. Where does the crystal write its answer? In the places of its packets. We turn the momentum to the right by half a turn. If the partners were exchanged, there is a pair at the edge that nothing can erase. And two sheets exchange twice, so it is as if they had not exchanged at all.
 @S6 The whole board
 601|And now we look at the whole board.
 602|At two special points the lines meet in knots. Remember the dance.

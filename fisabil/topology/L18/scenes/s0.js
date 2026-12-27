@@ -7,9 +7,9 @@ export const magnet = (x, y, s, f, o = {}) => group(x, y, s, () => { for (const 
 // ---- 001: Beijing ----
 const beijing = () => {
   const t = B.T, a = fade('001', .01, .6); page(9, null); alpha(a, () => fridge(420, 210, 1.36)); wr(A`بكين {m|2013}`, 1850, 230, 110, '001', 'w1', { c: K.y });
-  const h = fade('001', 'w9', .6); if (h > 0) alpha(h, () => { const g = B.g, G = g.createRadialGradient(1000, 560, 20, 1040, 600, 210); G.addColorStop(0, '#a8744a'); G.addColorStop(1, '#4e2f1a'); g.fillStyle = G; g.beginPath(); g.arc(1040, 600, 200, 0, TAU); g.fill(); for (let i = 1; i < 5; i++) ring(1040, 600, 200 - i * 34, { c: 'rgba(30,16,8,.35)', w: 4 }); put(A`شعرة`, 1040, 866, 64, { al: 'c', c: '#e0b48c' }); });
-  const p = q('001', 'w12', .7); if (p > 0) { line([[770, 430], [770, 770]], { c: '#5cc8ea', w: 3, p }); put(A`الطبقة`, 770, 866, 64, { al: 'c', c: '#5cc8ea', a: p }); put(A`مكبّرة`, 770, 936, 48, { al: 'c', c: K.s, a: p }); }
-  wr(A`أرقّ من الشعرة {m|10^4} مرّة`, 1850, 440, 76, '001', 'w9', { c: '#5cc8ea' }); wr(A`أبرد من الفضاء {m|90} مرّة`, 1850, 700, 76, '001', 'w17', {}); wr(M`\frac{2.7}{90}=0.03\;\mathrm{K}`, 1845, 890, 92, '001', 'w20', { al: 'r', c: K.c });
+  const h = fade('001', 'w10', .6); if (h > 0) alpha(h, () => { const g = B.g, G = g.createRadialGradient(1000, 560, 20, 1040, 600, 210); G.addColorStop(0, '#a8744a'); G.addColorStop(1, '#4e2f1a'); g.fillStyle = G; g.beginPath(); g.arc(1040, 600, 200, 0, TAU); g.fill(); for (let i = 1; i < 5; i++) ring(1040, 600, 200 - i * 34, { c: 'rgba(30,16,8,.35)', w: 4 }); put(A`شعرة`, 1040, 866, 64, { al: 'c', c: '#e0b48c' }); });
+  const p = q('001', 'w13', .7); if (p > 0) { line([[770, 430], [770, 770]], { c: '#5cc8ea', w: 3, p }); put(A`الغشاء`, 770, 866, 64, { al: 'c', c: '#5cc8ea', a: p }); put(A`مكبّرًا`, 770, 936, 48, { al: 'c', c: K.s, a: p }); }
+  wr(A`غشاء رقيق من بلّورة`, 1850, 360, 76, '001', 'w5', {}); wr(M`\mathrm{thin\ film}`, 1845, 450, 62, '001', 'w5', { al: 'r', c: K.c }); wr(A`أرقّ من الشعرة {m|10^4} مرّة`, 1850, 580, 76, '001', 'w10', { c: '#5cc8ea' }); wr(A`أبرد من الفضاء {m|90} مرّة`, 1850, 720, 76, '001', 'w18', {}); wr(M`\frac{2.7}{90}=0.03\;\mathrm{K}`, 1845, 890, 92, '001', 'w21', { al: 'r', c: K.c });
 };
 // ---- 002-003: no field, and Klitzing's number ----
 const zero = () => {
