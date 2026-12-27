@@ -55,6 +55,12 @@
 503|It is called a learning rate schedule.
 504|And now: ten layers, a right start, levelling, Adam, and cooling. Twenty seconds. We open the envelope: thirteen mistakes in every thousand!
 505|It was nineteen in the last lecture. And the same network, with a start twice as large and no tools, exploded in three steps.
+510|One tool remains that we did not use. In the last lecture we cut half of the neurons, and the error jumped to thirteen in a hundred. So why not train the network on being cut?
+511|At every step we toss a coin for every neuron. Half of them are silent this time, and another half the next time. So no neuron can lean on one particular neighbour. The name of this is:
+9511|Dropout.
+512|In the exam all of them work, at half the voice. Why half? Because the listener is used to half of them. So the mean of what it hears stays as it was. As if we had trained many networks and then taken the mean of their opinions.
+513|And we tried it, with only five thousand pictures. In the usual exam we gained nothing. Then we silenced half of the neurons. The first network was wrong in forty-eight of every thousand; the one trained with dropout, in thirty-six.
+514|Srivastava and colleagues wrote it in 2014, and they measured its benefit. With very few examples it did not help, and with many its benefit shrank. It is a remedy for one disease: a large network that memorizes instead of learning.
 506|Before you train any network, three checks. The first: the loss before learning.
 507|A network that knows nothing gives each answer a tenth. So its loss is the logarithm of ten: two point three. The loss of the one that exploded was sixty-three. It screamed before the first step!
 508|The second: let it learn a hundred pictures by heart. If it cannot, there is a mistake in the program. Learning by heart is a check here, not a goal.
