@@ -54,14 +54,14 @@
 \subsection{ما الذي رآه كليتسنغ}
 في ليلة 4 إلى 5 فبراير 1980، نحو الثانية فجرًا، في مختبر المجالات المغناطيسيّة العالية في غرونوبل، كان كلاوس فون كليتسنغ (\en{Klaus von Klitzing}) يزيد عدد الإلكترونات في شريحة سيليكون، والقلم يرسم $R_H$ على الورق \cite{klitzing2005}. انخفض الخطّ كما تقول المعادلة \eqref{eq:classical}، ثمّ استقام: تزيد الإلكترونات و$R_H$ لا تتغيّر. نسمّي كلّ جزء مستوٍ هضبة (\en{plateau}). وعلى كلّ هضبة:
 \begin{equation}R_H=\frac{h}{\nu e^2},\qquad \nu=1,2,3,\dots,\qquad \frac{h}{e^2}=25\,812.807\ \Omega ,\label{eq:plateau}\end{equation}
-حيث $h$ ثابت بلانك (\en{Planck constant}). في الورقة الأصليّة \cite{klitzing1980} كانت أفضل قيمة للهضبة $\nu=4$ هي $6453.17\pm0.02\ \Omega$، والقيمة الدقيقة اليوم $h/4e^2=6453.20\ \Omega$. ويقول ملخّص الورقة إنّ مقاومة هول
-\quo{has fixed values which depend only on the fine-structure constant and speed of light, and is insensitive to the geometry of the device.}
-أي إنّ قيمها ثابتة لا تتعلّق إلّا بثابت البنية الدقيقة وسرعة الضوء (وهما هنا $h/e^2$ مكتوبًا بصيغة أخرى)، ولا تتأثّر بشكل الشريحة. والشكل 10 في محاضرة نوبل \cite{nobel1985} يبيّن ذلك مباشرة: شريحتان مختلفتان في الطول $L$ والعرض $w$ ($L=260$ و$w=400$ ميكرومترًا، ثمّ $L=1000$ و$w=40$)، تفترق مقاومتاهما خارج الهضبة، وتتطابقان عليها.
+حيث $h$ ثابت بلانك (\en{Planck constant}). في الورقة الأصليّة \cite{klitzing1980} كانت أفضل قيمة للهضبة $\nu=4$ هي $6453.17\pm0.02\ \Omega$، والقيمة الدقيقة اليوم $h/4e^2=6453.20\ \Omega$. ويقول ملخّص الورقة إنّ لمقاومة هول
+\quo{fixed values which depend only on the fine-structure constant and speed of light}
+أي إنّ قيمها ثابتة لا تتعلّق إلّا بثابت البنية الدقيقة وسرعة الضوء (وهما هنا $h/e^2$ مكتوبًا بصيغة أخرى)، ويضيف الملخّص أنّها لا تتأثّر بشكل الشريحة. والشكل 10 في محاضرة نوبل \cite{nobel1985} يبيّن ذلك مباشرة: شريحتان مختلفتان في الطول $L$ والعرض $w$ ($L=260$ و$w=400$ ميكرومترًا، ثمّ $L=1000$ و$w=40$)، تفترق مقاومتاهما خارج الهضبة، وتتطابقان عليها.
 
 \subsection{لماذا هذا غريب}
 لا توجد شريحة خالية من الشوائب (\en{impurities}): ذرّات ناقصة، وذرّات دخيلة، وسطح غير مستوٍ. والشوائب تغيّر خواصّ الموادّ عادةً: قليل من الكربون يجعل الحديد فولاذًا. وقد كتب كليتسنغ في محاضرة نوبل \cite[ص.~316]{nobel1985}:
-\quo{Up to 1980 nobody expected that there exists an effect like the Quantized Hall Effect, which depends exclusively on fundamental constants and is not affected by irregularities in the semiconductor like impurities or interface effects.}
-ومعناه: حتّى عام 1980 لم يتوقّع أحد وجود ظاهرة تعتمد على الثوابت الأساسيّة وحدها، ولا تتأثّر بعيوب شبه الموصل. وفي عام 2015 قورنت المقاومة في مادّتين لا تتشابهان، الغرافين (\en{graphene}) وسمكه ذرّة واحدة، وزرنيخيد الغاليوم (\en{GaAs})، فاتّفقتا في حدود شكّ نسبيّ قدره $8.2\times10^{-11}$ \cite{ribeiro2015}. هذه الدقّة تشبه أن نعرف قطر الأرض بخطأ قدره مليمتر واحد.
+\quo{nobody expected that there exists an effect like the Quantized Hall Effect}
+ومعنى الجملة كلّها: حتّى عام 1980 لم يتوقّع أحد وجود ظاهرة تعتمد على الثوابت الأساسيّة وحدها، ولا تتأثّر بعيوب شبه الموصل. وفي عام 2015 قورنت المقاومة في مادّتين لا تتشابهان، الغرافين (\en{graphene}) وسمكه ذرّة واحدة، وزرنيخيد الغاليوم (\en{GaAs})، فاتّفقتا في حدود شكّ نسبيّ قدره $8.2\times10^{-11}$ \cite{ribeiro2015}. هذه الدقّة تشبه أن نعرف قطر الأرض بخطأ قدره مليمتر واحد.
 
 \subsection{التجربة نفسها داخل الحاسوب}\label{sec:hallsim}
 قبل أن نبحث عن التفسير، نتأكّد من أنّ الظاهرة موجودة في معادلة شرودنغر (\en{Schrödinger equation}) نفسها، من غير أن نضع فيها أيّ عدد صحيح. نقسم الشريحة إلى نقاط شبكة، المسافة بين نقطتين متجاورتين $a=5\ \mathrm{nm}$، فتصير معادلة الإلكترون الذي طاقته $E_F$:
@@ -265,7 +265,7 @@ $n$ هو عدد لفّ السهم $\psi$ حول الحلقة، والمبرهن�
 رأى فريقان هذا الدرج في صيف 1961. ديفر وفيربانك (\en{Deaver and Fairbank}) في ستانفورد، في أسطوانات من القصدير \cite{deaver1961}:
 \quo{The quantized unit we find experimentally is not hc/e, but hc/2e within experimental error.}
 ودول ونيباور (\en{Doll and Näbauer}) في الأكاديميّة البافاريّة \cite{doll1961}:
-\quo{It is found that the trapped magnetic flux is quantized, in units of about 40\% of hc/e.}
+\quo{the trapped magnetic flux is quantized, in units of about 40\% of hc/e.}
 كان لندن قد توقّع عام 1950 وحدة الفيض $h/e$ (وتُكتب $hc/e$ في نظام غاوس للوحدات). والنصف دليل على أنّ الذي يسير زوج: $q=2e$.
 
 \textit{وإذا كان الجدار رقيقًا؟} إذا كان $d$ أصغر من $\lambda$ لم تنعدم $\mathbf v$ في أيّ موضع، والذي يبقى مكمّمًا هو المجموع $\Phi+\frac{m^*}{q}\oint_C\mathbf v\cdot\dd\boldsymbol\ell=n\Phi_0$، واسمه \en{fluxoid}. في أسطوانة طويلة نصف قطرها $R$ وجدارها $d\ll\lambda$ ولا مجال خارجها، يعطي قانون أمبير $B=\mu_0J_sd$، ومنه

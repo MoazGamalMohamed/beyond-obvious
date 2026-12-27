@@ -71,7 +71,7 @@ if __name__ == '__main__':
         y, s = sf.read(p, dtype='float32'); y = y if y.ndim == 1 else y.mean(1)
         try: R[p] = check(T[i], librosa.resample(y, orig_sr=s, target_sr=16000), e) or {'in': [], 'end': [], 'mark': 0.}
         except RuntimeError as x: print('not aligned:', f, str(x)[:80]); continue
-        if n % 40 == 0: json.dump(R, open(out, 'w'), ensure_ascii=False)
+        if n % 8 == 0: json.dump(R, open(out, 'w'), ensure_ascii=False)
     json.dump(R, open(out, 'w'), ensure_ascii=False); W = [(os.path.basename(p), *r) for p, v in R.items() for r in v['in']]; bad = [w for w in W if w[3] <= 0]
     print(lec, len(R), 'takes,', len(W), 'words with ة inside a phrase;', len(bad), 'endings lost;', 'gaps of tanween (2, 50, 98 per cent):', np.percentile([w[4] for w in W if w[2] == 'tanween'] or [0], [2, 50, 98]).round().tolist())
     for w in bad: print('lost:', *w)
