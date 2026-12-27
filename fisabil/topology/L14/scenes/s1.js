@@ -12,7 +12,7 @@ const two = () => {
   const t = T(), y = 640; page(0, A`نريد: أن نجمع فكرتين`); const a = fade('102', 'w4'), b = fade('102', 'w19'), u = (t * .45) % 2, h = io(cl(u < 1 ? u * 1.6 : (2 - u) * 1.6));
   alpha(a, () => { plank(1150, y, 1690, y, { w: 26 }); hut(1130, y + 40, 1.9); hut(1710, y + 40, 1.9); electron(lerp(1190, 1650, h), y - 52 - 90 * Math.sin(PI * h), 38, { look: [u < 1 ? .8 : -.8, 0] }); }); put(A`المحاضرة 5`, 1420, 330, 66, { al: 'c', c: K.s, a }); wr(A`يقفز على جسر`, 1420, 830, 84, '102', 'w8', { al: 'c' }); wr(A`قوّته {m|\Te{t}}`, 1420, 950, 92, '102', 'w16', { al: 'c' });
   if (b > 0) alpha(b, () => { for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) out(260 + i * 210, 470 + j * 290, 1.5, .55); const R = 215, v = (t * .12) % 1, c = [470, 610], p = s => [c[0] - 330 + 660 * s, c[1] + 60 * Math.sin(TAU * s)]; line(Array.from({ length: 60 }, (_, i) => p(i / 59)), { c: '#7a5b3a', w: 34 }); line(Array.from({ length: 60 }, (_, i) => p(i / 59)), { c: '#c9a878', w: 4, dash: [20, 18] }); const e = p(v); electron(e[0], e[1] - 34, 36, { look: [.8, 0] }); dial(e[0], e[1] - 150, 70, v * 1.7); });
-  put(A`المحاضرة 6`, 470, 330, 66, { al: 'c', c: K.s, a: b }); wr(A`المجال يدير العقرب`, 470, 890, 84, '102', 'w21', { al: 'c', c: '#c99bff' });
+  put(A`المحاضرة 6`, 470, 330, 66, { al: 'c', c: K.s, a: b }); wr(A`المجال يدير السعة`, 470, 890, 84, '102', 'w21', { al: 'c', c: '#c99bff' });
 };
 // ---- 103 + 9103: a hop is a road: the bridge keeps its strength and gets an angle ----
 const phase = () => {
@@ -24,7 +24,7 @@ const phase = () => {
 export const PH = M`\Pu{\theta}=-\frac{e}{\hbar}\int\mathbold{A}\cdot\dd\mathbold{l}`;
 const formula = () => {
   const z = 150, x = mid(PH, 960, z), y = 440; page(0, A`نريد: قيمة الزاوية`); wr(PH, x, y, z, '104', 'w2', { d: 3.4 }); hang(PH, x, y, z, [3, 4], A`الشحنة على {m|\hbar}`, '104', 'w3', { z: 62, dy: 104, dx: -110 }); hang(PH, x, y, z, [5, 9], A`الجهد المتّجه على طول الجسر`, '104', 'w8', { z: 62, dy: 104, dx: 110 });
-  const a = fade('104', 'w14'), u = io(cl((T() * .35) % 1.6)); alpha(a, () => { const Y = 970; plank(330, Y, 890, Y, { w: 24 }); hut(310, Y + 38, 1.6); hut(910, Y + 38, 1.6); dial(lerp(390, 830, u), Y - 104, 76, -.21 * u); }); wr(A`لا يضعف الجسر`, 1850, 870, 88, '104', 'w17', { c: '#6fe0c4' }); wr(A`بل يدير العقرب`, 1850, 1000, 96, '104', 'w20', { c: '#c99bff' });
+  const a = fade('104', 'w14'), u = io(cl((T() * .35) % 1.6)); alpha(a, () => { const Y = 970; plank(330, Y, 890, Y, { w: 24 }); hut(310, Y + 38, 1.6); hut(910, Y + 38, 1.6); dial(lerp(390, 830, u), Y - 104, 76, -.21 * u); }); wr(A`لا يضعف الجسر`, 1850, 870, 88, '104', 'w17', { c: '#6fe0c4' }); wr(A`بل يدير السعة`, 1850, 1000, 96, '104', 'w20', { c: '#c99bff' });
 };
 // ---- 105: the easiest way to write the field: the bridges to the right are bare, the bridges upwards carry angles that grow from column to column ----
 const F105 = .11;
@@ -67,7 +67,7 @@ const combs = () => {
   const b = on('111', -.02), deaf = on('111', 'w14'), phi = deaf ? 1 / Math.sqrt(8) : ph0, d2 = CS / phi, n1 = 9, n2 = Math.floor(8.4 * phi) + 1, meet = b ? 1 : q('110', 'w24', .6), hot = k => { if (!meet) return 0; if (!deaf) return k % 8 === 0 ? meet : 0; return k === 0 ? 1 : 0; }, hot2 = k => { if (!meet) return 0; if (!deaf) return k % 3 === 0 ? meet : 0; return k === 0 ? 1 : 0; }; page(0, b ? A`نريد: متى يلتقي المشطان؟` : A`نريد: صورة للتكرار`);
   comb(CX, YU, CS, n1, '#3f9d63', { h: TH, p: b ? 1 : q('110', 'w3', 1), hot }); comb(CX, YD, d2, n2, FLD, { up: 1, h: TH, x1: CX + 8 * CS, p: b ? 1 : q('110', 'w10', 1), hot: hot2, a: b ? (deaf ? fade('111', 'w14') : 1) : 1 });
   const one = b ? 1 : q('110', 'w9', .5), oo = b ? 1 : q('110', 'w18', .5); if (one > 0) { arrow(CX + CS * .5, YU + 74, CX + 14, YU + 74, { c: K.w, w: 5, h: 18, p: one }); arrow(CX + CS * .5, YU + 74, CX + CS - 14, YU + 74, { c: K.w, w: 5, h: 18, p: one }); num('1', CX + CS / 2, YU + 60, 62, { al: 'c', p: one }); } if (oo > 0) { arrow(CX + d2 * .5, YD - 60, CX + 14, YD - 60, { c: K.w, w: 5, h: 18, p: oo }); arrow(CX + d2 * .5, YD - 60, CX + d2 - 14, YD - 60, { c: K.w, w: 5, h: 18, p: oo }); put(M`1/\Pu{\varphi}`, CX + d2 / 2, YD - 78, 62, { al: 'c', p: oo }); }
-  if (!b) { wr(A`مشط البلّورة: الأعمدة`, 1850, 330, 76, '110', 'w4', { c: CR }); wr(A`مشط المجال: دورة كاملة للعقرب`, 1850, 985, 76, '110', 'w11', { c: '#c99bff' }); wr(A`التقت سنّان`, 700, 985, 76, '110', 'w24', { c: K.y }); return; }
+  if (!b) { wr(A`مشط البلّورة: الأعمدة`, 1850, 330, 76, '110', 'w4', { c: CR }); wr(A`مشط المجال: دورة كاملة للسعة`, 1850, 985, 76, '110', 'w11', { c: '#c99bff' }); wr(A`التقت سنّان`, 700, 985, 76, '110', 'w24', { c: K.y }); return; }
   if (!deaf) { put(M`\Pu{\varphi}=\frac{p}{q}=\frac{3}{8}`, 1850, 296, 74, { al: 'r', p: q('111', 'w4', 1) }); const s = q('111', 'w10', .8); if (s > 0) { line([[CX, YD + 56], [lerp(CX, CX + 8 * CS, s), YD + 56]], { c: K.y, w: 8 }); wr(A`{m|q} من البيوت، و{m|p} من الأمواج`, CX + 4 * CS, YD + 160, 80, '111', 'w11', { al: 'c', c: K.y }); } }
   else { wr(A`عدد أصمّ`, 1850, 330, 88, '111', 'w16', { c: '#c3d2da' }); wr(A`التقيا مرّة، ثمّ لا يلتقيان أبدًا`, 960, 990, 88, '111', 'w17', { al: 'c', c: '#ff8d7a' }); }
 };

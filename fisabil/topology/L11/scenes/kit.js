@@ -3,7 +3,7 @@ import * as B from 'board'; import SIM from 'sim';
 import { setChain, electron } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, arc, poly, alpha, lerp, cl, ss, io, lin, at, TAU, PI, rrect, group, num, clip, rng } from 'board';
 import { blend } from 'parts';
 export * from 'kit'; export * from 'space'; export * from 'chain'; export { clock, knob, table, cell, ball, shade, blend, TM, dossier, debt } from 'parts'; export { card, photo, ratio } from 'card'; export { plotBox, sg } from 'plots';
-setChain([A`دفعة من الجانب`, A`السلّم`, A`المقاعد`, A`كم درجة امتلأت؟`, A`الخطّ العنيد`]);
+setChain([A`قوّة من الجانب`, A`السلّم`, A`المقاعد`, A`كم مستوى امتلأ؟`, A`الخطّ العنيد`]);
 export const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), EL = '#5cc8ea', FLD = K.p, EF = K.g;          // colours: electrons and their waves, magnetic field, electric field
 export const src = (m, x, y, p, z = 42) => put(m, x, y, z, { al: 'c', c: K.s, a: p });
 export const seq = (x, y, z, L) => { for (const [m, p] of L) { put(m, x, y, z, { al: 'l', p }); x += B.wd(m, z) + z * .16; } return x; };          // pieces of one formula, each with its own moment

@@ -82,9 +82,9 @@ export const road = (id, title, cue, icon, cap) => {                    // cue =
   SG.forEach((u, i) => { const [x, y] = RD(u), y0 = y - 380, k = pop(id, cue[i], .5), hot = i === 4 || !on(id, cue[i + 1]); if (k <= 0) return; line([[x, y - 36], [x, y0 + 110]], { c: '#6f5138', w: 16 }); B.group(x, y0, k, () => { B.rrect(-165, -128, 330, 262, 18, '#efe5c8', { s: hot ? K.y : '#8a6a4c', w: hot ? 9 : 6 }); B.group(0, -22, 1, icon[i]); put(cap[i], 0, 108, 50, { al: 'c', c: '#22303a' }); }); B.group(x + 150, y0 - 122, k, () => { dot(0, 0, 36, hot ? K.y : '#c9b98c'); num(i + 1, 0, 19, 56, { al: 'c', c: '#22303a' }); }); });
   const T = [at(id) - .3, ...cue.map(c => at(id, c) + .25), at(id, 'e') + .6], U = [-.02, ...SG.map(u => u + .035), 1.06]; let i = 0; while (i < T.length - 2 && t > T[i + 1]) i++; const ug = lerp(U[i], U[i + 1], B.io(cl((t - T[i]) / (T[i + 1] - T[i])))), [gx, gy] = RD(ug); goat(gx, gy - 62, 1.9, -1, ug * 150);
 };
-// paper tags: a picture word = its standard name, the English name below, on top of the page. rows [line, cue, picture, standard name, English, x, y, {d: seconds}], (x, y) = middle of the tag
+// paper tags: a picture word = its standard name, the English name below, on top of the page. rows [line, cue, picture, standard name, English, x, y, {d: seconds, s: size}], (x, y) = middle of the tag
 export const tags = L => t => L.forEach(([id, f, a, b, e, x, y, o = {}]) => {
-  const u = t - at(id, f), d = o.d ?? 6.5, s = back(lin(0, .45, u)) * (1 - ss(d - .35, d, u)); if (u <= 0 || u >= d || s <= .01) return;
+  const u = t - at(id, f), d = o.d ?? 6.5, s = (o.s ?? 1) * back(lin(0, .45, u)) * (1 - ss(d - .35, d, u)); if (u <= 0 || u >= d || s <= .01) return;
   const z = 60, g = 22, eq = 40, w = B.wd(a, z) + B.wd(b, z) + eq + 2 * g, W = Math.max(w, B.wd(e, 48)) + 116, r = w / 2 - 14;
   B.group(x, y, s, () => { B.rrect(-W / 2 + 7, -80, W, 168, 18, 'rgba(0,0,0,.35)'); B.rrect(-W / 2, -88, W, 168, 18, '#efe6d0', { s: '#b9a778', w: 3 }); dot(W / 2 - 28, -4, 11, '#22303a'); ring(W / 2 - 28, -4, 14, { c: '#b9a778', w: 4 });
     put(a, r, -8, z, { c: '#b2402f' }); put(M`=`, r - B.wd(a, z) - g - eq / 2, -8, 52, { al: 'c', c: '#6b6248' }); put(b, r - B.wd(a, z) - 2 * g - eq, -8, z, { c: '#22303a' }); put(e, -14, 58, 48, { al: 'c', c: '#1f6f9c' }); });

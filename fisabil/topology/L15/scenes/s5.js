@@ -10,7 +10,7 @@ const aim = () => {
 // ---- 502: the two papers and their line ----
 const LINE = M`\sigma_H=\frac{4e^2}{h}\left(N+\Y{\tfrac12}\right)`;
 const paper = () => {
-  page(4, A`نريد: الهضاب في الورق`); card('nov', 500, 410, 800, fade('502', 'w2'), { rot: -.012 }); card('zha', 550, 810, 800, fade('502', 'w20'), { rot: .012 }); const z = 104, x = 1845 - B.wd(LINE, z), y = 560; wr(LINE, x, y, z, '502', 'w10', { d: 3 }); hang(LINE, x, y, z, [3, 3], A`نسختان وواديان`, '502', 'w11', { z: 58, up: 1, dy: 60, dx: 40, c: K.w }); hang(LINE, x, y, z, [8, 8], A`رقم الدرجة`, '502', 'w13', { z: 58, dy: 130, dx: -30, c: K.s }); hang(LINE, x, y, z, [10, 12], A`نصف الخطوة`, '502', 'w14', { z: 62, dy: 190, dx: -70, c: K.y }); wr(A`مانشستر`, 1850, 320, 84, '502', 'w6', { c: K.s }); wr(A`ونيويورك: الهضاب نفسها`, 1850, 950, 80, '502', 'w23', { c: K.g });
+  page(4, A`نريد: الهضاب في الورق`); card('nov', 500, 410, 800, fade('502', 'w2'), { rot: -.012 }); card('zha', 550, 810, 800, fade('502', 'w20'), { rot: .012 }); const z = 104, x = 1845 - B.wd(LINE, z), y = 560; wr(LINE, x, y, z, '502', 'w10', { d: 3 }); hang(LINE, x, y, z, [3, 3], A`نسختان وواديان`, '502', 'w11', { z: 58, up: 1, dy: 60, dx: 40, c: K.w }); hang(LINE, x, y, z, [8, 8], A`رقم المستوى`, '502', 'w13', { z: 58, dy: 130, dx: -30, c: K.s }); hang(LINE, x, y, z, [10, 12], A`نصف الخطوة`, '502', 'w14', { z: 62, dy: 190, dx: -70, c: K.y }); wr(A`مانشستر`, 1850, 320, 84, '502', 'w6', { c: K.s }); wr(A`ونيويورك: الهضاب نفسها`, 1850, 950, 80, '502', 'w23', { c: K.g });
 };
 // ---- 503: the mass the turning electron shows ----
 const CM = M`M_c=\frac{\Or{E}}{\Cy{v}^2}`;
@@ -59,7 +59,7 @@ const japan = () => {
 // ---- 509: Paris 2026: at the moment of the jump ----
 const paris = () => {
   const X = 510, Y = 460, W = 800, H = W / 1.506, px = u => X - W / 2 + W * u, py = v => Y - H / 2 + H * v, l = v => px(.5595 + .3953 * v), c = v => py(.7026 - .5295 * v); page(4, null); card('mitb', X, Y, W, fade('509', 'w11'), { rot: 0 }); card('mit', X, 895, 660, fade('509', 'w2'), {}); src(M`\mathrm{Figure:\ Mittal\ et\ al.,\ Fig.\ 6(b),\ CC\ BY\ 4.0}`, X, 1050, fade('509', 'w11'), 40); const p = q('509', 'w16', 1.4); if (p > 0) arrow(l(.95), c(-.12), lerp(l(.95), l(-.95), p), c(-.12), { c: '#c62f1f', w: 9, h: 28 }); const r = pop('509', 'w25', .5); if (r > 0) { ring(l(0), c(.53), 40 * Math.min(1.1, r), { c: '#c62f1f', w: 8 }); }
-  wr(A`باريس، مارس {m|2026}`, 1850, 330, 80, '509', 'w2', { c: K.s }); wr(A`ذرّات الديسبروسيوم`, 1850, 470, 76, '509', 'w11', {}); wr(A`{m|\lambda} : المقبض`, 1850, 610, 68, '509', 'w14', { c: K.s }); wr(A`{m|C_0} : الانسياق المقيس`, 1850, 730, 68, '509', 'w18', { c: K.s }); wr(A`عند القفزة: نصف!`, 1850, 920, 100, '509', 'w25', { c: K.y });
+  wr(A`باريس، مارس {m|2026}`, 1850, 330, 80, '509', 'w2', { c: K.s }); wr(A`ذرّات الديسبروسيوم`, 1850, 470, 76, '509', 'w11', {}); wr(A`{m|\lambda} : البارامتر`, 1850, 610, 68, '509', 'w14', { c: K.s }); wr(A`{m|C_0} : الانسياق المقيس`, 1850, 730, 68, '509', 'w18', { c: K.s }); wr(A`عند القفزة: نصف!`, 1850, 920, 100, '509', 'w25', { c: K.y });
 };
 // ---- 510: the parity anomaly: the half comes from the rest of the doughnut ----
 const torus = (u, v) => [(1 + .46 * Math.cos(TAU * v)) * Math.cos(TAU * u), (1 + .46 * Math.cos(TAU * v)) * Math.sin(TAU * u), .46 * Math.sin(TAU * v)];

@@ -43,7 +43,7 @@ export const HW = M`\hbar\omega_c=\frac{\hbar eB}{\Gr{m^{*}}}=4\pi\,\Pu{\varphi}
 const FIT = [-4.05, -2.95, 0, .052];
 const fit = () => {
   const V = view2(170, 262, 760, 640, { e0: FIT[0], e1: FIT[1], f0: FIT[2], f1: FIT[3] }), z = 76, p = q('306', 'w22', 1.6), g = B.g; page(P2, A`نريد: أن نجرّب الكتلة`); chart(V, { xt: [-4, -3.5, -3], yt: [0, .02, .04], yf: .45 }); rowsPic(LOW, V, { w: 3.2, least: 3 }); if (p > 0) { g.save(); g.beginPath(); g.rect(V.x, V.y, V.W, V.H); g.clip(); for (let N = 0; N < 9; N++) { const f = .052 * p; line([[V.X(-4), V.Y(0)], [V.X(-4 + 4 * PI * f * (N + .5)), V.Y(f)]], { c: K.y, w: 5, dash: [20, 14] }); } g.restore(); }
-  wr(HW, right(HW, 1850, z), 400, z, '306', 'w5', { d: 1.4 }); wr(A`ارتفاع الدرجة`, 1850, 540, 62, '306', 'w8', { c: K.s }); const x = right(EN, 1850, 72); wr(EN, x, 690, 72, '306', 'w9', { d: 2 }); hang(EN, x, 690, 72, [12, 12], A`رقم الدرجة`, '306', 'w18', { z: 56, dy: 88, dx: 0 }); wr(A`تنطبق على الخيوط!`, 1850, 945, 88, '306', 'w25', { c: K.y }); wr(A`وكلّما ضعف المجال، زادت الدقّة`, 1850, 1045, 60, '306', 'w27', { c: K.s });
+  wr(HW, right(HW, 1850, z), 400, z, '306', 'w5', { d: 1.4 }); wr(A`ارتفاع المستوى`, 1850, 540, 62, '306', 'w8', { c: K.s }); const x = right(EN, 1850, 72); wr(EN, x, 690, 72, '306', 'w9', { d: 2 }); hang(EN, x, 690, 72, [12, 12], A`رقم المستوى`, '306', 'w18', { z: 56, dy: 88, dx: 0 }); wr(A`تنطبق على الخيوط!`, 1850, 945, 88, '306', 'w25', { c: K.y }); wr(A`وكلّما ضعف المجال، زادت الدقّة`, 1850, 1045, 60, '306', 'w27', { c: K.s });
 };
 // ---- 307: the other corner: the ladder upside down ----
 const top = () => {
