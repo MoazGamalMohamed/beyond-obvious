@@ -1,0 +1,38 @@
+// s2.js: lines 201-209: splitting the budget. For a fixed C, D = C/6N: a bigger model reads fewer letters; tested on unseen text (surprise L, bits per letter);
+// the small one reads a lot but cannot hold it, the big one holds but reads little: a valley; a parabola in log10 N through the six points, its vertex N_opt;
+// N_opt about 0.5, 1.3, 2.6 million at C = 10^14, 3x10^14, 10^15: the valley moves right; the flat bottom (a factor 2 costs < 0.04 bit: the harmonic approximation); D/N = 76, 30, 24
+import * as B from 'board'; import { K, M, A, put, q, at, on, lin, cl, lerp, line, arrow, dot, ring, rrect, poly, alpha, group, num } from 'board';
+import { wr, pop, fade, page, term, card, tick, plot, fn, pts, diam, hline, block, pages, SIM, QU, OPS, SIZE, DATA, BC, LG } from './kit.js';
+const P = 1; const Bd = SIM.budgets, KS = ['1e14', '3e14', '1e15'];
+const read = () => { page(P, null); wr(A`لكلّ ميزانية، ستّة نماذج من أحجام مختلفة`, 1820, 200, 62, '202', 'w1');
+  wr(M`D=\frac{C}{6N}`, 420, 330, 96, '202', 'w17', { al: 'c', c: OPS }); wr(A`الميزانية ثابتة: كلّما كبر النموذج، قرأ حروفًا أقلّ`, 1820, 310, 50, '202', 'w9', { c: K.s });
+  const b = Bd['1e14']; b.N.forEach((n, i) => { const x = 1680 - i * 270, k = pop('202', 'w11', .5 + i * .15); block(x, 760, LG(n), k, SIZE); pages(x, 960, LG(b.D[i]), k, DATA); });
+  wr(A`الأوزان {m|N}`, 1830, 560, 44, '202', 'w11', { c: SIZE }); wr(A`الحروف {m|D}`, 1830, 1010, 44, '202', 'w14', { c: DATA });
+  wr(A`ثمّ امتحنّاها على نصّ لم تره: المفاجأة {m|\mathcal{L}} بالبتّ لكلّ حرف`, 960, 450, 46, '203', 'w1', { al: 'c', c: QU }); };
+const F0 = () => plot(300, 300, 1000, 560, [4.9, 7.6, 1.9, 3.2], { gx: [[5, M`10^5`], [6, M`10^6`], [7, M`10^7`]], gy: [[2, M`2.0`], [2.5, M`2.5`], [3, M`3.0`]], x: M`N`, y: M`\mathcal{L}`, z: 40 });
+const valley = () => { page(P, null); const F = F0(); wr(A`الصغير يقرأ كثيرًا ولا يتّسع`, 1820, 330, 46, '204', 'w1', { c: SIZE }); wr(A`والكبير يتّسع ولا يقرأ`, 1820, 400, 46, '204', 'w10', { c: DATA });
+  const b = Bd['1e14']; pts(F, b.N.map((n, i) => [LG(n), b.val[i]]), q('203', 'w8', 1.2), BC['1e14']); wr(A`وبينهما وادٍ`, 1820, 470, 50, '204', 'w17', { c: QU });
+  const par = c => x => c[0] * x * x + c[1] * x + c[2];
+  fn(F, par(b.par), 4.95, 7.0, q('205', 'w5', 1.2), BC['1e14']); term(A`قطع مكافئ`, M`\text{parabola}`, 1820, 590, 52, '205', 'w5', { id2: '9205', f2: .02 }); term(A`ورأسه`, M`\text{vertex}`, 1820, 670, 52, '205', 'w11', { id2: '9205', f2: 'w4' });
+  diam(F.X(b.logN_opt), F.Y(b.L_opt), 22, BC['1e14'], pop('205', 'w11')); wr(M`N_{\rm opt}`, F.X(b.logN_opt), F.Y(b.L_opt) - 40, 44, '205', 'w13', { al: 'c', c: BC['1e14'] });
+  [['3e14', 'w10'], ['1e15', 'w16']].forEach(([k, f]) => { const c = Bd[k]; pts(F, c.N.map((n, i) => [LG(n), c.val[i]]), q('206', f, .8), BC[k]); fn(F, par(c.par), LG(c.N[0]) - .08, LG(c.N[5]) + .08, q('206', f, 1.2), BC[k]); diam(F.X(c.logN_opt), F.Y(c.L_opt), 22, BC[k], pop('206', f, 1.4)); });
+  [['1e14', 'w1', M`C=10^{14}`], ['3e14', 'w10', M`C=3\times10^{14}`], ['1e15', 'w16', M`C=10^{15}`]].forEach(([k, f, m], i) => { wr(m, 1820, 790 + i * 75, 44, '206', f, { al: 'r', c: BC[k] }); const n = Bd[k].N_opt; const kk = pop('206', f, 1.4); if (kk >= 1) B.num((n / 1e6).toFixed(1), 1545, 790 + i * 75, 42, { al: 'r', c: BC[k] }); wr(A`مليون`, 1470, 790 + i * 75, 40, '206', f, { c: BC[k], d: 1.4 }); });
+  wr(A`فالوادي يمشي إلى اليمين`, 880, 1020, 54, '206', 'w24', { al: 'c', c: QU }); };
+const flat = () => { page(P, null); wr(A`وقاع الوادي مسطّح`, 1820, 200, 70, '207', 'w1', { c: QU });
+  wr(A`نموذج ضعف الأمثل أو نصفه يخسر أقلّ من {m|0.04} بتّ`, 1820, 310, 52, '207', 'w4', { c: K.s });
+  wr(M`\mathcal{L}\approx\mathcal{L}_{\min}+\kappa\,\big(\log_{10}N-\log_{10}N_{\rm opt}\big)^2`, 960, 470, 66, '208', 'w11', { al: 'c', c: SIZE });
+  wr(A`كما في التقريب التوافقيّ: قرب أيّ قاع أملس، تكبر الخسارة مع مربّع البعد`, 1820, 600, 48, '208', 'w5', { c: K.s });
+  wr(M`\kappa\,(\log_{10}2)^2=\kappa\times0.09`, 960, 720, 60, '208', 'w17', { al: 'c', c: OPS });
+  const XC = [1250, 900, 550]; [M`C=10^{14}`, M`C=3\times10^{14}`, M`C=10^{15}`].forEach((m, i) => wr(m, XC[i], 820, 40, '208', 'w17', { al: 'c', c: BC[KS[i]] }));
+  wr(A`خسارة الضعف (بتّ)`, 1820, 905, 44, '208', 'w17', { c: K.s }); KS.forEach((k, i) => { const kk = pop('208', 'w17', .5 + i * .3); if (kk <= 0) return; alpha(cl(kk), () => { B.num((Bd[k].curvature * Math.log10(2) ** 2).toFixed(3), XC[i], 905, 50, { al: 'c', c: BC[k] }); }); });
+  wr(A`حروف لكلّ وزن عند الأمثل`, 1820, 1000, 44, '209', 'w1', { c: QU }); KS.forEach((k, i) => { const kk = pop('209', ['w7', 'w10', 'w12'][i]); if (kk > 0) B.num(Bd[k].D_over_N.toFixed(0), XC[i], 1005, 56, { al: 'c', c: BC[k] }); }); };
+const cheap = () => { page(P, null); wr(A`ثمرة القاع المسطّح`, 1820, 200, 70, '210', 'w1', { c: QU });
+  const b = Bd['1e15'], F = plot(300, 320, 900, 560, [5.7, 7.6, 2.0, 2.45], { gx: [[6, M`10^6`], [7, M`10^7`]], gy: [[2.1, M`2.1`], [2.3, M`2.3`]], x: M`N`, y: M`\mathcal{L}`, z: 40 });
+  const par = x => b.par[0] * x * x + b.par[1] * x + b.par[2], k0 = q('210', 'w1', 1.2); pts(F, b.N.map((n, i) => [LG(n), b.val[i]]), k0, BC['1e15']); fn(F, par, 5.8, 7.5, k0, BC['1e15']);
+  diam(F.X(b.logN_opt), F.Y(b.L_opt), 22, BC['1e15'], pop('210', 'w1')); wr(M`N_{\rm opt}`, F.X(b.logN_opt), F.Y(b.L_opt) + 60, 42, '210', 'w4', { al: 'c', c: BC['1e15'] });
+  const x2 = b.logN_opt - Math.log10(2), k2 = pop('210', 'w9'); if (k2 > 0) { alpha(cl(k2), () => { dot(F.X(x2), F.Y(par(x2)), 16, SIZE); }); }
+  wr(M`N_{\rm opt}/2`, F.X(x2), F.Y(par(x2)) - 44, 40, '210', 'w9', { al: 'c', c: SIZE });
+  wr(A`نماذج كثيرة اليوم: أصغر من الأمثل، على حروف أكثر`, 1820, 320, 46, '210', 'w5', { c: K.w });
+  wr(A`عند {m|C=10^{15}}: نصف الحجم وضعف الحروف`, 1820, 440, 44, '210', 'w9', { c: SIZE }); wr(A`يخسر {m|0.025} بتّ فقط`, 1820, 510, 44, '210', 'w15', { c: OPS });
+  wr(A`وأرخص في كلّ استعمال`, 1820, 620, 54, '210', 'w19', { c: QU }); wr(A`ثمن كلّ حرف يكتبه: {m|2N} عمليّة`, 1820, 700, 44, '210', 'w26', { c: K.s }); };
+export const s2 = [{ n: 'read', from: '201', f: read }, { n: 'valley', from: '204', f: valley }, { n: 'flat', from: '207', f: flat }, { n: 'cheap', from: '210', f: cheap }];

@@ -1,0 +1,34 @@
+// s4.js: lines 401-412: a second, independent method. L(N, D) = E + A/N^alpha + B/D^beta (E = the irreducible loss, the entropy of the language; the price of a small model; the price of little reading);
+// least L with 6ND = C: the Lagrange multiplier, at the optimum alpha A/N^alpha = beta B/D^beta (communicating vessels), so N_opt ~ C^(beta/(alpha+beta));
+// fitted to all trainings: alpha 0.18, beta 0.49, a = 0.73, the two methods agree; the smallest budget: its largest model ~530 steps, 300 of them warm-up; without it both give 0.58, alpha 0.34 as Hoffmann;
+// Llama 3: 0.53; Porian et al. 2024: Kaplan's exponent from an incomplete count, a long warm-up on small budgets, settings not tuned per size; corrected: about 1/2; the lesson: extrapolation
+import * as B from 'board'; import { K, M, A, put, q, at, on, lin, cl, lerp, line, arrow, dot, ring, rrect, poly, alpha, group, num } from 'board';
+import { wr, pop, fade, page, term, card, tick, cross, under, vessels, SIM, QU, OPS, SIZE, DATA, BC, LG } from './kit.js';
+const P = 3; const L3 = SIM.law, Lb = SIM.law_big, FT = SIM.fits, LOC = SIM.slope.local;
+const surf = () => { page(P, null); wr(A`المفاجأة في معادلة واحدة، لها ثلاثة حدود`, 1820, 200, 60, '402', 'w1');
+  wr(M`\mathcal{L}(N,D)=E+\frac{A}{N^{\alpha}}+\frac{B}{D^{\beta}}`, 960, 400, 110, '402', 'w4', { al: 'c', c: K.w });
+  wr(A`ثابت: إنتروبيا اللغة نفسها`, 650, 620, 46, '402', 'w9', { al: 'c', c: QU }); const k1 = pop('402', 'w9'); if (k1 > 0) line([[915, 470], [720, 570]], { c: QU, w: 4, p: k1 });
+  term(A`الخسارة التي لا تختزل`, M`\text{irreducible loss}`, 1820, 730, 52, '402', 'w20', { id2: '9402', f2: .02 });
+  wr(A`ثمن صغر النموذج`, 1150, 620, 46, '403', 'w2', { al: 'c', c: SIZE }); const k2 = pop('403', 'w2'); if (k2 > 0) line([[1170, 500], [1160, 570]], { c: SIZE, w: 4, p: k2 });
+  wr(A`ثمن قلّة القراءة`, 1580, 620, 46, '403', 'w11', { al: 'c', c: DATA }); const k3 = pop('403', 'w11'); if (k3 > 0) line([[1485, 500], [1560, 570]], { c: DATA, w: 4, p: k3 });
+  wr(A`{m|\alpha}: أسّ الحجم، {m|\beta}: أسّ الحروف`, 960, 900, 52, '403', 'w9', { al: 'c', c: K.s }); };
+const lag = () => { page(P, null); wr(A`أقلّ مفاجأة والحساب ثابت`, 1820, 200, 62, '404', 'w1'); wr(M`\min\ \mathcal{L}(N,D)\quad\text{with}\quad 6ND=C`, 700, 200, 60, '404', 'w1', { al: 'c', c: OPS });
+  term(A`مضروب لاغرانج`, M`\text{Lagrange multiplier}`, 1820, 320, 56, '404', 'w7', { id2: '9404', f2: .02 });
+  wr(A`عند الأمثل: آخر عمليّة على الحجم تربح ما تربحه على القراءة`, 1820, 440, 50, '405', 'w4', { c: K.s });
+  wr(M`\alpha\,\frac{A}{N^{\alpha}}=\beta\,\frac{B}{D^{\beta}}`, 1280, 600, 84, '405', 'w6', { al: 'c', c: QU });
+  const u = .5 + .32 * Math.exp(-Math.max(0, B.T - at('406', 'w5')) * 1.2) * Math.cos(Math.max(0, B.T - at('406', 'w5')) * 3); vessels(420, 760, u, pop('406', 'w1'));
+  wr(A`الأواني المستطرقة: لا يسكن الماء حتّى يتساوى سطحه`, 420, 830, 40, '406', 'w1', { al: 'c', c: K.s });
+  wr(M`N_{\rm opt}\propto C^{\,\beta/(\alpha+\beta)}`, 1280, 820, 84, '406', 'w13', { al: 'c', c: SIZE }); };
+const fit = () => { page(P, null); wr(A`طابقناها مع تدريباتنا كلّها مرّة واحدة`, 1820, 200, 58, '407', 'w1');
+  wr(M`\alpha=0.18,\quad \beta=0.49\ \Rightarrow\ \frac{\beta}{\alpha+\beta}=0.73`, 960, 320, 64, '407', 'w8', { al: 'c', c: SIZE });
+  wr(A`والوادي: {m|a=0.74}. الطريقتان تتّفقان`, 960, 430, 54, '407', 'w19', { al: 'c', c: QU }); const kt = pop('407', 'w19'); if (kt > 0) tick(380, 420, 54, kt);
+  wr(A`لكن أصغر ميزانية:`, 1820, 560, 54, '408', 'w1', { c: BC['1e14'] }); const kb = pop('408', 'w6', 1); if (kb > 0) { const W = 1100 * kb; rrect(1700 - W, 620, W, 60, 8, '#1d3a47'); rrect(1700 - 1100 * 300 / 529 * Math.min(1, kb), 620, 1100 * 300 / 529 * Math.min(1, kb), 60, 8, K.o); }
+  wr(A`نحو {m|530} خطوة، منها {m|300} إحماء`, 1700, 740, 46, '408', 'w9', { c: K.s }); wr(A`الإحماء`, 1700 - 1100 * 300 / 529 / 2 + 60, 664, 38, '408', 'w13', { al: 'c', c: K.bg });
+  wr(A`بدونها، في الطريقتين:`, 1820, 880, 54, '409', 'w1', { c: QU }); wr(M`a=0.58`, 960, 880, 76, '409', 'w9', { al: 'c', c: QU }); wr(M`\alpha=0.34`, 420, 880, 64, '409', 'w14', { al: 'c', c: SIZE });
+  wr(A`كما عند هوفمان`, 420, 970, 44, '409', 'w17', { al: 'c', c: K.s }); };
+const lesson = () => { page(P, null); card(A`ميتا، لاما {m|3} ({m|2024}): {m|a=0.53}`, 1300, 260, 60, pop('410', 'w1'), { c: K.p }); wr(A`بميزانيّات أكبر من ميزانيّاتنا آلاف المرّات وأكثر`, 1300, 360, 44, '410', 'w5', { al: 'c', c: K.s });
+  wr(A`بوريان وزملاؤه {m|2024}: أسّ كابلان الكبير جاء من`, 1820, 500, 54, '411', 'w1', { c: QU });
+  [[A`عدّ ناقص للعمليّات`, 'w14'], [A`إحماء طويل على الميزانيّات الصغيرة`, 'w17'], [A`إعدادات لم تضبط لكلّ حجم`, 'w22']].forEach(([m, f], i) => { const k = pop('411', f); if (k > 0) dot(1790, 586 + i * 80, 12 * k, K.o); wr(m, 1760, 600 + i * 80, 48, '411', f); });
+  wr(A`وبعد تصحيحها: نحو النصف`, 1820, 860, 52, '411', 'w27', { c: K.g });
+  card(A`أسّ نقيسه في الصغر، ثمّ نمدّ خطّه إلى العمالقة، قد يخدعنا`, 960, 980, 50, pop('412', 'w1'), { c: QU }); wr(A`الاستقراء الخارجيّ`, 420, 860, 56, '412', 'w16', { al: 'c', c: QU }); };
+export const s4 = [{ n: 'surf', from: '401', f: surf }, { n: 'lag', from: '404', f: lag }, { n: 'fit', from: '407', f: fit }, { n: 'lesson', from: '410', f: lesson }];

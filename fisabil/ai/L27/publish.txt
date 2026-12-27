@@ -1,0 +1,33 @@
+# Lecture 27, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: كيف تكبر النماذج العملاقة: قوانين التدريج، وثمن الحساب، وتوازن لاغرانج | الذكاء الاصطناعي من الصفر، المحاضرة 27
+TITLE (en): How giant models grow: scaling laws, the cost of compute, and the Lagrange balance | AI from Zero, Lecture 27 (in Arabic)
+
+درّبنا اثنين وعشرين نموذجًا لغويًّا من الصفر، وأعطينا كلّ واحد ميزانيّة من الحساب لا يتجاوزها. بالميزانيّة الصغيرة كان النموذج الأكبر أسوأ، وبميزانيّة أكبر صار الأفضل. في هذه المحاضرة نعدّ ثمن التدريب، ستّ عمليّات لكلّ وزن في كلّ حرف، ونتحقّق منه بعدّاد المكتبة. ثمّ نرسم لكلّ ميزانيّة واديًا رأسه الحجم الأمثل، ونرى لماذا قاعه مسطّح، ولماذا تُدرَّب نماذج اليوم أصغر من الأمثل. ونرى أنّ الحجم الأمثل يكبر بقانون قوّة، ونبرهن بمضروب لاغرانج أين يقع التوازن بين الحجم والقراءة، ونقارن الطريقتين بما وجده كابلان وهوفمان وميتا. ثمّ نعرف لماذا تخدع الميزانيّات الصغيرة، وكم تكلّف الخطوة التالية، وهل تظهر القدرات فجأة.
+
+ملفّ المحاضرة، وفيه البراهين كلّها وبرامج التدريبات وسجلّاتها، ومسائل مع حلولها: https://fisabilalilm.com/ai/27/
+
+هذه المحاضرة السابعة والعشرون من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من خليّة واحدة إلى نموذج لغويّ صغير تبنيه بنفسك. فيها العمليّة بالفاصلة العائمة (FLOP)، والانتشار العكسيّ (backpropagation)، والقطع المكافئ (parabola) ورأسه (vertex)، والتقريب التوافقيّ (harmonic approximation)، وقانون القوّة (power law)، وقوانين التدريج (scaling laws)، والخسارة التي لا تُختزل (irreducible loss)، ومضروب لاغرانج (Lagrange multiplier)، والأواني المستطرقة (communicating vessels)، والاستقراء الخارجيّ (extrapolation)، وتناقص الغلّة (diminishing returns)، والإحماء (warmup)، والبارامترات (parameters).
+
+ما تحتاج إليه: المحاضرات الثانية عشرة، والتاسعة عشرة، والثالثة والعشرون، والرابعة والعشرون.
+
+المحطّات:
+{CHAPTERS}
+
+المصادر التي رجعنا إليها:
+J. Kaplan et al., Scaling Laws for Neural Language Models, arXiv:2001.08361 (2020)
+J. Hoffmann et al., Training Compute-Optimal Large Language Models, NeurIPS (2022), arXiv:2203.15556
+T. Besiroglu, E. Erdil, M. Barnett, J. You, Chinchilla Scaling: A Replication Attempt, arXiv:2404.10102 (2024)
+T. Porian, M. Wortsman, J. Jitsev, L. Schmidt, Y. Carmon, Resolving Discrepancies in Compute-Optimal Scaling of Language Models, NeurIPS (2024), arXiv:2406.19146
+T. Pearce, J. Song, Reconciling Kaplan and Chinchilla Scaling Laws, TMLR (2024), arXiv:2406.12907
+Llama Team, AI @ Meta, The Llama 3 Herd of Models, arXiv:2407.21783 (2024)
+N. Sardana, J. Portes, S. Doubov, J. Frankle, Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws, ICML (2024), arXiv:2401.00448
+P. Villalobos et al., Will We Run Out of Data? Limits of LLM Scaling Based on Human-Generated Data, ICML (2024), arXiv:2211.04325
+J. Wei et al., Emergent Abilities of Large Language Models, TMLR (2022), arXiv:2206.07682
+R. Schaeffer, B. Miranda, S. Koyejo, Are Emergent Abilities of Large Language Models a Mirage?, NeurIPS (2023), arXiv:2304.15004
+C. E. Shannon, Prediction and Entropy of Printed English, Bell System Technical Journal 30, 50 (1951)
+
+كلّ عدد في المحاضرة محسوب ببرامجها، من اثنين وعشرين تدريبًا أجريناها. النصّ الذي تعلّمت منه النماذج: ويكيبيديا العربيّة (CC BY-SA). الأسماء العربيّة من المعاجم الموحّدة ومعاجم المجامع ومعجم «سوار» (arabterm, CC BY 4.0).
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الذكاء_الاصطناعي #تعلم_الآلة #الشبكات_العصبية #بايثون #machinelearning #llm #scalinglaws #chinchilla
