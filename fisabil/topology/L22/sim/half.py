@@ -1,5 +1,5 @@
 """half.py : the charge that a magnetic field gathers on one face (step 4 of Lecture 22).
-A slab of the crystal, Nz cells thick, endless in the face. Magnets sit only on the outermost cells: +J s_z on the top, -J s_z on the floor (or +J on both). The inside keeps time reversal.
+A slab of the crystal, Nz cells thick, endless in the face. Magnets sit only on the outermost cells. The arrow of an electron likes to stand with the arrow of the magnet: energy -J s_z, J = +1 for a magnet that points up, J = -1 for one that points down. Usually the top magnet points up and the floor magnet down, both out of the slab. The inside keeps time reversal.
 A field through the slab: phi flux quanta h/e through every cell of the face. The gauge has the period q for phi = p / q. The bands under the gap are full; the program adds up the electrons in every layer.
 Nothing in the program knows the number one half.
  python3 half.py OUT.json"""
@@ -11,13 +11,13 @@ V = (1.6, 1.6, 1.6)
 
 
 def slab(h, Nz, J=(0., 0.), p=0, q=1, kx=0., ky=0.):
-    """H for a cell of q houses along x, Nz layers (layer 0 = floor), n orbitals. A step of d2 along y from the column x turns the clock by 2 pi phi x d2 (the charge of the electron is -e, the field points up)."""
+    """H for a cell of q houses along x, Nz layers (layer 0 = floor), n orbitals. The field points up, A = (0, B x, 0), and the charge of the electron is -e: a step of d2 along y from the column x turns the clock by -2 pi phi x d2."""
     n = 4; H = np.zeros((q, Nz, n, q, Nz, n), complex)
     for (a, b, c), x in h.items():
         for i in range(q):
-            j = (i + a) % q; w = (i + a - j) // q; f = np.exp(-1j * (kx * w * q + ky * b) + 2j * np.pi * p / q * (i + a / 2) * b)
+            j = (i + a) % q; w = (i + a - j) // q; f = np.exp(-1j * (kx * w * q + ky * b) - 2j * np.pi * p / q * (i + a / 2) * b)
             for z in range(max(0, -c), min(Nz, Nz - c)): H[j, z + c, :, i, z, :] += f * x
-    for i in range(q): H[i, -1, :, i, -1, :] += J[0] * kr(sz, s0); H[i, 0, :, i, 0, :] += J[1] * kr(sz, s0)
+    for i in range(q): H[i, -1, :, i, -1, :] -= J[0] * kr(sz, s0); H[i, 0, :, i, 0, :] -= J[1] * kr(sz, s0)
     return H.reshape(q * Nz * n, -1)
 
 
