@@ -1,0 +1,59 @@
+1|He poured us the zamhaf hot, and added sugar to it. What is a zamhaf?
+2|A drink! How did you know? You have never seen it or tasted it, and you will find it in no dictionary. We invented the name just now.
+3|You knew it from its neighbours. Poured. Hot. Sugar.
+4|Can a machine know it? We gave it eighty million words of Arabic Wikipedia. We chose a hundred words, and in half the places of each one we wrote an invented word.
+5|Then we asked the machine: what is the nearest word to this invented one? It pointed at the original word, out of twenty thousand, a hundred times out of a hundred!
+6|So we have three questions. How does a word become an arrow?
+7|Why are arrows close when meanings are close?
+8|And how do we add and subtract words, so that we leave from Paris and arrive in Cairo?
+101|What do we want now? To write a word in numbers, for a network reads nothing else.
+102|The easy way: number the dictionary. The moon has a number, and coffee comes a little after it. So the network thinks they are neighbours! The number says something we do not mean.
+103|So we give every word a lamp of its own. Twenty thousand lamps, and only one of them is lit. This is called
+104|Now take the dot product of two arrows: zero. Always zero. Coffee is a stranger to tea, just as it is a stranger to the moon.
+105|This does not lie, but it says nothing. We want arrows whose product says something about meaning. So where do we get meaning from?
+201|What do we want now? To turn meaning into something that can be counted.
+202|In 1957 the linguist Firth wrote a famous sentence: You shall know a word by the company it keeps.
+203|So let us count. We stop at every coffee in the text and write down its neighbours: four words before it and four after it. This is called
+204|Who are the most frequent neighbours of coffee? And, in, of! These are the neighbours of every word. The count alone is not enough.
+205|So we compare with a lot. We put all the words of the text in a sack and draw neighbours for coffee without looking. How often does each word come out?
+206|The word "in" beside coffee: almost the same as the lot. It carries no news. But tea beside it: nine hundred times more than the lot!
+207|This is the equation. The chance of the neighbour at this word, over its chance in the lot. Then we take the logarithm. Its name is
+208|Zero: they met by accident. Positive: they attract. Negative: they keep apart.
+209|A physicist does the same. He counts how often two particles meet and compares with accident. From the logarithm of the ratio he knows the energy of the attraction between them.
+301|What do we want now? To compress. The table is twenty thousand by twenty thousand, and most of it is empty. We want a short arrow for every word: only a hundred numbers.
+302|So we play a game. We give a neuron a word and a neighbour, and ask: is this neighbour from the text or from the lot? For every true pair there are five from the lot.
+303|The word has an arrow, and the neighbour has an arrow. The neuron takes their dot product, and the sigmoid turns it into a probability.
+304|The loss is the surprise, and all the arrows are knobs. The two arrows of a true pair come closer. The two arrows of a pair from the lot move apart.
+305|A question. We played until there was nothing left to learn. What probability should the neuron give to a certain pair?
+306|We count. The true ones arrive in proportion to their chance in the text. The others arrive in proportion to five times their chance in the lot. So the probability is the true ones over the total.
+307|We set it equal to the sigmoid. Out comes: the product equals the logarithm of the ratio, minus the logarithm of five. It is the ratio that we wanted!
+308|The neuron thought it was playing. It was measuring how much every two neighbours attract. Levy and Goldberg proved this in 2014.
+309|And we tried it. When the arrows were long, every pair fell on the law. When we shortened them, the points scattered around it. That is the price of compression.
+310|And this short arrow that we learned is called
+401|What do we want now? To see what it has learned. The nearest arrow to coffee: tea. To physics: chemistry. To blue: red. And we told it nothing of this!
+402|Why? Two words with the same neighbours have the same product with every neighbour. And an arrow whose product with all the neighbours is known, is known itself. So the two arrows are one.
+403|And the difference of two arrows? A logarithm minus a logarithm. One question remains: how many times more often does this neighbour visit the first word than the second?
+404|What visits Paris more than France? The metro, and the opera. And what visits Cairo more than Egypt? The metro, and the opera!
+405|If the answer is the same for every neighbour, the two differences are equal. And the four words become a parallelogram.
+406|A question. Paris, minus France, plus Egypt. Where do we arrive?
+407|Cairo! And we asked about thirty-five capitals, more than a thousand questions. It was right in fifty-five of a hundred. If we took the nearest word to the country alone, we would not be right even once.
+408|Let us be fair. We did not allow it to answer with a word of the question itself. Otherwise it is right in only a third. The parallelogram is an approximation, not a law.
+501|What do we want now? To know where the arrow goes wrong. We asked for the neighbour of the word cold. It said: hot!
+502|Opposites are visited by the same neighbours: weather, water, air. So near does not mean the same meaning. It means that the two words fit the same place.
+503|And jamil, which means beautiful? The nearest words are names of men: Fadil, Hamdi, Tawfiq. The word has many meanings, and with us it has one arrow. This is called
+504|The arrow says what is in the text, not what is in the world. If there is injustice or a mistake in the text, it learns it.
+505|And the greatest thing missing is order. The cat ate the fish, and the fish ate the cat. We add the arrows of the two sentences, and the sum is the same! We are back at the bag.
+601|This is the whole board. We return to our three questions.
+602|How does a word become an arrow? By a game: true, or from the lot. The arrow is what remains after the game.
+603|Why are arrows close? Because the product measures attraction. Those who keep similar company have similar arrows.
+604|How do we add and subtract? Because the logarithm turns division into subtraction. A ratio that repeats becomes a step that repeats.
+605|The thread that joins them: the meaning is not in the word alone. The meaning is in its company.
+606|We open the ledger of debts. How does a network read a word: paid. A new debt: how does it remember the order of the words?
+607|Close your notebook now. Three questions from memory.
+608|The first: why is it not enough to count the neighbours, and why do we need the lot?
+609|The second: what does the product of two arrows equal after the game has ended? And why?
+610|The third: why was the nearest arrow to cold its opposite?
+611|If you answered in your own words, the lecture is yours. If you stumbled, you know which minute to return to.
+612|In the file of the lecture are all the proofs, problems with solutions, and the program that made the arrows.
+613|In the next lecture, a network reads a sentence word by word and carries a small memory. Why does it forget?
+614|Until then, if you meet a word you do not know, do not hurry to the dictionary. Ask its neighbours first. See you there.
