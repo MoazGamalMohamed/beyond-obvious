@@ -25,7 +25,7 @@ const sheets = () => {
 };
 // ---- 505: the ohm ----
 const ohm = () => {
-  const t = B.T; page(P5, null); wr(A`الأوم!`, 1850, 300, 150, '505', 'w5', { c: K.y }); card('patel', 620, 330, 1000, fade('505', 'w6', .5), { rot: 0, sweep: q('505', 'w11', 1.4) }); const F = M`R_H=\Y{\frac{h}{e^2}}`; wr(F, 1845, 640, 150, '505', 'w16', { al: 'r', d: 1 }); wr(A`والفرق: أجزاء من مليار`, 1850, 850, 74, '505', 'w21', { c: K.g }); wr(M`(4.4\pm 8.7)\times 10^{-9}`, 1845, 990, 96, '505', 'w24', { al: 'r', c: K.g }); const c = fade('505', 'w13', .5); if (c > 0) { card('ppb', 620, 800, 1000, c, { rot: 0, sweep: q('505', 'w21', 1) }); src(M`\mathrm{Patel\ et\ al.,\ Nature\ Electronics\ 7,\ 1111\ (2024)}`, 620, 1010, c, 38); }
+  const t = B.T; page(P5, null); wr(A`الأوم!`, 1850, 300, 150, '505', 'w5', { c: K.y }); card('patel', 620, 330, 1000, fade('505', 'w6', .5), { rot: 0, sweep: q('505', 'w7', 1.4) }); const F = M`R_H=\Y{\frac{h}{e^2}}`; wr(F, 1845, 640, 150, '505', 'w12', { al: 'r', d: 1 }); wr(A`والفرق: أجزاء من مليار`, 1850, 850, 74, '505', 'w17', { c: K.g }); wr(M`(4.4\pm 8.7)\times 10^{-9}`, 1845, 990, 96, '505', 'w20', { al: 'r', c: K.g }); const c = fade('505', 'w9', .5); if (c > 0) { card('ppb', 620, 800, 1000, c, { rot: 0, sweep: q('505', 'w17', 1) }); src(M`\mathrm{Patel\ et\ al.,\ Nature\ Electronics\ 7,\ 1111\ (2024)}`, 620, 1010, c, 38); }
 };
 // ---- 506: volt and ohm in one refrigerator ----
 const ampere = () => {
