@@ -59,12 +59,17 @@
 462|The name of this method: direct preference optimization.
 413|In a small world where we know the true reward: with a hundred choices the estimate is far off. With a hundred thousand choices, what it learned correlates with the truth at ninety-nine out of a hundred.
 501|What do we want now? To see what happens when we do not know the true reward, but estimate it.
-502|This is reality. We train a reward model on a few choices, then push the model towards what this estimator likes. The smaller beta, the harder we push.
-503|In our world: four hundred answers and five hundred choices. The estimator's reward always rises. The true reward rises first, then falls.
-504|Why? A rare answer was compared only once or twice. If it won by chance, the estimator thinks it excellent. And strong pushing finds exactly these mistakes.
+502|This is reality. We train a reward model on people's choices, then push the model toward what this estimator likes. The smaller beta, the harder we push.
+503|Our world has four hundred answers, each with a quality and a length. People like quality, and they like a full answer, up to a point. A very long one tires them.
+504|The old model mostly writes short answers, so people compared short answers. Among them the longer one usually wins. So the estimator learned a simple rule: the longer the answer, the better.
+514|Then we pushed. The estimator's reward always rises. The true reward rises first, then falls below the starting point. And this happened in all thirty-two trials.
+524|Why? We have an exact law. If we push a little harder, the estimator's reward grows by its variance, and a variance is never negative. The true reward grows by the covariance between the two, and that can be negative.
+534|A physicist knows the first one: the heat capacity is the variance of the energy divided by the square of the temperature. So the energy always rises with temperature.
+544|On short answers, the estimator and the truth agree, so the covariance is positive. But a strong push takes us to very long answers that nobody compared. There the covariance turns negative, and the truth falls.
 505|The economist Charles Goodhart said this half a century ago, and Marilyn Strathern later put it this way: when a measure becomes a target, it ceases to be a good measure.
 555|Its name: Goodhart's law.
-506|With two thousand choices the peak comes later, and the fall is smaller. With twenty thousand we never see it in our experiment. That is what Gao, Schulman and Hilton found in real models in 2023.
+506|More choices of the same kind do not help: with three hundred choices or ten thousand, the fall is the same. What helps is an estimator that can say: this is too long. With it the truth rises as high as it can.
+526|In real models, Gao, Schulman and Hilton found the same rise and fall, and that a larger estimator reaches a higher peak. And Singhal and colleagues found that most of the rise in reward in this training comes from making answers longer.
 507|So beta is not decoration. It is the rope that ties the model to what it knows, so it does not run after the mistakes of whoever grades it.
 601|This is the whole board. And we return to our three questions.
 602|Why does a model that learned well invent? Because a fact mentioned once is not enough to remember it, and the single sightings tell how many such facts await us. Whoever always answers is wrong at least that often.
@@ -75,7 +80,7 @@
 607|Close your notebook now. Three questions from memory.
 608|First: why does the surprise take its smallest value when the model says the true probability?
 609|Second: why does the number of single sightings estimate the share of what we have not seen?
-610|Third: why does the estimator's reward rise while the true reward falls?
+610|The third: why does the estimator's reward always rise, while the true reward can fall?
 611|If you answer them in your own words, the course is yours. And if you stumble, you know which minute to go back to.
 612|In the lecture file are all the proofs, problems with their solutions, and all three programs, to run on your own computer.
 613|Thank you for this journey. Until we meet again.

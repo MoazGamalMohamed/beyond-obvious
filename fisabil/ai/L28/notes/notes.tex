@@ -1,3 +1,29 @@
+% notes.tex: written notes of Lecture 28 of the course on artificial intelligence (XeLaTeX). Figures: figs.py (python figs.py ../results .). Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\newcommand{\h}{\mathbf h}\newcommand{\g}{\mathbf g}\newcommand{\vel}{\mathbf v}\newcommand{\num}[1]{#1}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 28}}\fancyhead[L]{\small\textarabic{حدود النموذج: الهلوسة والمعايرة والمواءمة}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
 \begin{document}
 \renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
 \newcommand{\KL}{\mathrm{KL}}\newcommand{\E}{\mathbb E}\newcommand{\pref}{\pi_{\mathrm{ref}}}\newcommand{\sr}{\mathrm{sr}}
@@ -10,7 +36,7 @@
 2 & لماذا يخترع؟ & نصيب ما لم نره يقدّره نصيب ما رأيناه مرّة (المبرهنة \ref{thm:gt})، والخطأ لا يقلّ عنه (المبرهنة \ref{thm:kv}) & لماذا لا يقول: لا أعرف؟\\
 3 & لماذا لا يسكت؟ & التصحيح الثنائيّ يكافئ التخمين؛ مع عتبة $t$ يصير السكوت أفضل تحت $t$ (المبرهنة \ref{thm:t}) & كيف نعلّمه ما نريد؟\\
 4 & كيف نعلّمه ما يفضّله الناس؟ & أفضل نموذج هو توزيع بولتزمان $\pref e^{r/\beta}/Z$ (المبرهنة \ref{thm:gibbs})، ومنه \en{DPO} & وإذا كانت المكافأة تقديرًا؟\\
-5 & ماذا لو بالغنا؟ & المكافأة الحقيقيّة تصعد ثم تنزل (قانون غودهارت) & \\\bottomrule
+5 & ماذا لو بالغنا؟ & مكافأة المقدِّر تصعد دائمًا، والحقيقيّة تتبعها ما دام تغايرهما موجبًا (المبرهنة \ref{thm:slope}، قانون غودهارت) & \\\bottomrule
 \end{tabular}\end{center}
 
 الأحرف: $y$ جواب من بين الأجوبة الممكنة، و$p(y)$ الاحتمال الحقيقيّ، و$q(y)$ احتمال النموذج. و$c$ الثقة: أكبر احتمال يعطيه النموذج لجواب واحد. و$N$ عدد الجمل في النصّ، و$N_1$ عدد الأشخاص الذين ذُكروا مرّة واحدة. و$t$ عتبة الإجابة. و$r(y)$ المكافأة، و$\pi$ النموذج الجديد، و$\pref$ النموذج القديم، و$\beta>0$ مُعامِل الحبل، و$Z$ مجموع التسوية.
@@ -89,9 +115,21 @@ $J(\pi)=\E_\pi\big[\beta\ln\frac{\pi^*}{\pref}\big]+\beta\ln Z-\beta\E_\pi\big[\
 
 \section{قانون غودهارت}
 \want{أن نرى ماذا يحدث حين نصعد مكافأة مقدَّرة.}
-في الواقع لا نعرف $r$، بل نقدّرها: نموذج مكافأة $\hat r$ نتعلّمه بالأرجحيّة العظمى من $n$ اختيارًا بـ\eqref{eq:bt}، ثم نأخذ $\pi_\beta\propto\pref e^{\hat r/\beta}$ ونصغّر $\beta$. في عالم من $K=400$ جواب، وثمانية تجارب بالقرعة لكلّ $n$ (الشكل \ref{fig:goodhart}): مكافأة المقدِّر $\E_{\pi_\beta}[\hat r]$ تصعد دائمًا، والمكافأة الحقيقيّة $\E_{\pi_\beta}[r]$ تصعد ثم تنزل. بـ$n=500$ القمّة $1.24$ ثم تنزل إلى $1.02$؛ وبـ$n=2000$ القمّة $1.72$ أبعد، والنزول إلى $1.63$؛ وبـ$n=20\,000$ لا نرى نزولًا في مدى التجربة.
-\fig{.62}{goodhart}{المكافأة الحقيقيّة (خطّ متّصل) ومكافأة المقدِّر (منقّط) مع البعد $\KL(\pi_\beta\|\pref)$، لثلاثة أعداد من الاختيارات $n$، ومتوسّط ثماني تجارب. الخطّ الرماديّ: النموذج الذي يعرف المكافأة الحقيقيّة.}{fig:goodhart}
-\physics{الجواب النادر في $\pref$ لم يُقارَن إلّا مرّة أو مرّتين، فإذا فاز بالصدفة ظنّه المقدِّر ممتازًا. والدفع القويّ (صغير $\beta$) يجد هذه الأخطاء بالذات. هذا قانون غودهارت (\en{Goodhart's law})، بصياغة ستراذرن: المقياس إذا صار هدفًا كفّ عن أن يكون مقياسًا جيّدًا \cite{goodhart}. ووجد غاو وشولمان وهيلتون الشكل نفسه في نماذج حقيقيّة، وأنّ نموذج مكافأة أكبر وبيانات أكثر تؤخّر القمّة \cite{gao}. فـ$\beta$ هو الحبل الذي يربط النموذج بما يعرفه.}
+في الواقع لا نعرف $r$، بل نقدّرها من اختيارات الناس بـ\eqref{eq:bt}: نموذج مكافأة $\hat r$، نثبّت ثابته بـ$\E_{\pref}[\hat r]=0$. ثم نأخذ $\pi_\beta\propto\pref\,e^{\hat r/\beta}$ ونصغّر $\beta$. ونكتب $b=1/\beta$ لقوّة الدفع، و$\mathrm{Var}$ للتباين و$\mathrm{Cov}$ للتغاير تحت $\pi_\beta$.
+\begin{thm}[ميل المكافأتين]\label{thm:slope}لكلّ دالّة $f(y)$: $\frac{d}{db}\E_{\pi_\beta}[f]=\mathrm{Cov}_{\pi_\beta}(f,\hat r)$. وخاصّة
+\begin{equation}\label{eq:slope}\frac{d}{db}\E_{\pi_\beta}[\hat r]=\mathrm{Var}_{\pi_\beta}(\hat r)\ \ge0,\qquad\frac{d}{db}\E_{\pi_\beta}[r]=\mathrm{Cov}_{\pi_\beta}(r,\hat r).\end{equation}
+فمكافأة المقدِّر لا تنزل أبدًا حين نزيد الدفع، والمكافأة الحقيقيّة تنزل حين يكون التغاير سالبًا، وحينئذ فقط.\end{thm}
+\begin{proof}$\ln\pi_\beta(y)=\ln\pref(y)+b\,\hat r(y)-\ln Z(b)$، و$\frac{d}{db}\ln Z=\frac1Z\sum_y\pref(y)\hat r(y)e^{b\hat r(y)}=\E_{\pi_\beta}[\hat r]$. فـ$\frac{d}{db}\pi_\beta(y)=\pi_\beta(y)\big(\hat r(y)-\E_{\pi_\beta}[\hat r]\big)$. نضرب في $f(y)$ ونجمع على $y$: $\frac{d}{db}\E[f]=\E[f\hat r]-\E[f]\,\E[\hat r]=\mathrm{Cov}(f,\hat r)$. ومع $f=\hat r$ يصير التغاير تباينًا، والتباين لا يكون سالبًا.\end{proof}
+\physics{هذه علاقة التأرجح والاستجابة (\en{fluctuation-response relation}) في الميكانيكا الإحصائيّة: استجابة متوسّط كمّيّة لمجال يقترن بكمّيّة أخرى تساوي تغايرهما. ومع $f=\hat r$ هي السعة الحراريّة (\en{heat capacity}) $C=\mathrm{Var}(E)/(k_BT^2)\ge0$: الطاقة تصعد دائمًا مع الحرارة. والشطر الثاني يقول: المقياس يقود الحقيقة ما دام متّفقًا معها حيث يقف النموذج الآن، لا في المتوسّط على ما قارنه الناس.}
+
+\textbf{التجربة} (\en{sim/align.py}). $K=400$ جواب، لكلّ جواب $y$ جودة $q_y$ بالقرعة من التوزيع الطبيعيّ المعياريّ، وطول $\ell_y$ بين $0$ و$4$. والمكافأة الحقيقيّة
+\begin{equation}\label{eq:len}r(y)=q_y+3\ell_y-\ell_y^2:\end{equation}
+الناس يحبّون الجودة، ويحبّون الجواب الوافي إلى الطول $1.5$، ثم يتعبهم. والنموذج القديم يكتب الأجوبة القصيرة في الغالب: $\ln\pref(y)=-1.5\,\ell_y+\epsilon_y$، و$\epsilon_y$ ضجيج طبيعيّ انحرافه $0.5$، فمتوسّط الطول تحته $0.64$، وكتلته فوق الطول $1.5$ هي $0.11$ فقط. نسحب $n$ زوجًا من $\pref$، ونسأل «الناس» بـ\eqref{eq:bt}، ونتعلّم بالأرجحيّة العظمى، بطريقة نيوتن (والمسألة محدّبة)، أحد مقدِّرين:
+\en{A}: $\hat r=u\,q+w\,\ell$، لا يستطيع أن يقول «طويل جدًّا»؛ و\en{B}: $\hat r=u\,q+w\,\ell+v\,\ell^2$، يستطيع. ونعيد كلّ حالة $32$ مرّة بقرعة جديدة للأزواج والاختيارات.
+
+\textbf{النتيجة} بـ$n=1000$ (الشكل \ref{fig:goodhart}). المقدِّر \en{A} يتعلّم $w\approx 0.59$، موجبًا: «الأطول أفضل»، وهذا صحيح بين الأجوبة القصيرة. ومع الدفع تصعد مكافأته دائمًا، إلى $4.1$. وتصعد المكافأة الحقيقيّة إلى قمّة $2.2$ عند $\KL(\pi_\beta\|\pref)\approx 1.9$، والطول المتوسّط هناك $1.7$، ثم تنزل إلى $-0.6$ عند الطول $3.8$: تحت قيمتها عند $\pref$، وهي $0.9$. النزول من القمّة $2.8$، بخطأ معياريّ $0.04$، في التجارب الـ$32$ كلّها، وهو نفسه بـ$n=300$ ($2.7$) وبـ$n=10^4$ ($2.8$). أمّا \en{B} فيتعلّم $(w,v)\approx$ ($3.0$، $-1.0$)، قريبًا من $(3,-1)$ في \eqref{eq:len}، وتصعد معه المكافأة الحقيقيّة إلى $4.3$، وهي أكبر قيمة لـ$r$، ولا تنزل. والفحص: الميل بالفروق المنتهية يطابق \eqref{eq:slope} بفرق نسبيّ أقصاه $3\times10^{-9}$.
+\fig{.62}{goodhart}{المكافأة الحقيقيّة $\E_{\pi_\beta}[r]$ (خطّ متّصل) ومكافأة المقدِّر $\E_{\pi_\beta}[\hat r]+\E_{\pref}[r]$ (منقّط)، مع البعد $\KL(\pi_\beta\|\pref)$، للمقدِّرين \en{A} و\en{B} بـ$n=1000$ اختيار؛ متوسّط $32$ تجربة، والظلّ خطأ المتوسّط المعياريّ. الرماديّ: النموذج الذي يعرف $r$. الخطّ الأفقيّ: $\E_{\pref}[r]$.}{fig:goodhart}
+\physics{بين الأجوبة القصيرة، حيث قارن الناس، المقدِّر والحقيقة متّفقان، فالتغاير في \eqref{eq:slope} موجب. والدفع القويّ يأخذ النموذج إلى أجوبة طويلة لم يقارنها أحد تقريبًا، فيصير التغاير سالبًا. هذا قانون غودهارت (\en{Goodhart's law})، بصياغة ستراذرن: المقياس إذا صار هدفًا كفّ عن أن يكون مقياسًا جيّدًا \cite{goodhart}. واختيارات أكثر من النوع نفسه لا تصلح \en{A}: أفضل خطّ يُتعلَّم من أجوبة قصيرة يبقى خطًّا. ووجد غاو وشولمان وهيلتون الصعود ثم النزول في نماذج حقيقيّة، وأنّ مقدِّرًا أكبر يبلغ قمّة أعلى \cite{gao}، ووجد سينغال وزملاؤه أنّ أكثر ارتفاع المكافأة في هذا التدريب يأتي من إطالة الأجوبة \cite{singhal}. ولا ندّعي أنّ النماذج الحقيقيّة ترى الجودة كما يراها مقدِّرنا: عالمنا صغير ليُحلّ بالضبط. فـ$\beta$ هو الحبل الذي يربط النموذج بما يعرفه.}
 
 \section*{الأفكار كلّها}
 \begin{enumerate}
@@ -100,7 +138,7 @@ $J(\pi)=\E_\pi\big[\beta\ln\frac{\pi^*}{\pref}\big]+\beta\ln Z-\beta\E_\pi\big[\
 \item \textbf{الهلوسة حساب:} نموذج معاير لا يسكت يخطئ في الحقائق العشوائيّة بقدر نسبة ما ظهر مرّة، على الأقلّ (المبرهنة \ref{thm:kv}).
 \item \textbf{الامتحان يقرّر:} بالتصحيح الثنائيّ التخمين أفضل دائمًا؛ وبعتبة $t$ أجب فقط إذا $c>t$ (المبرهنة \ref{thm:t}).
 \item \textbf{التفضيلات:} أفضل نموذج لـ\eqref{eq:J} توزيع بولتزمان (المبرهنة \ref{thm:gibbs})، ومنه \en{DPO} \eqref{eq:dpo}.
-\item \textbf{غودهارت:} مكافأة مقدَّرة مع حبل قصير ترفع المقياس وتُنزل الحقيقة.
+\item \textbf{غودهارت:} ميل مكافأة المقدِّر تباين، فلا تنزل؛ وميل الحقيقة تغاير، فتنزل حين يدفعنا حبل قصير إلى حيث يخطئ المقدِّر (المبرهنة \ref{thm:slope}).
 \end{enumerate}
 
 \section*{مسائل}
@@ -112,7 +150,8 @@ $J(\pi)=\E_\pi\big[\beta\ln\frac{\pi^*}{\pref}\big]+\beta\ln Z-\beta\E_\pi\big[\
 \item \textbf{العتبة.} بعتبة $t=0.9$: كم ثمن الخطأ؟ ومن ثقته $0.85$، هل يجيب؟
 \item \textbf{بولتزمان بجوابين.} $\pref=(\frac12,\frac12)$ و$r=(1,0)$. احسب $\pi^*$ و$J(\pi^*)$ عند $\beta=1$، وتحقّق من $J=\beta\ln Z$.
 \item \textbf{\en{DPO} بجوابين.} بيّن أنّ أصغر قيمة لـ\eqref{eq:dpo}، حين يفضّل الناس الأوّل بنسبة $s$، تجعل $\beta\ln\frac{\pi(y_1)\pref(y_2)}{\pi(y_2)\pref(y_1)}=\ln\frac{s}{1-s}$.
-\item \textbf{برمجة.} عدّل \en{sim/align.py} ليجعل $n=100$ ويرسم المكافأة الحقيقيّة مع $\KL$. أين القمّة؟
+\item \textbf{ميل المكافأتين بيدك.} جوابان، $\pref=(\frac12,\frac12)$، والمقدِّر $\hat r=(1,0)$، والحقيقة $r=(0,1)$. احسب $\E_{\pi_\beta}[r]$ دالّةً في $b=1/\beta$، ثم مشتقّتها، وتحقّق من أنّها $\mathrm{Cov}_{\pi_\beta}(r,\hat r)$ كما في \eqref{eq:slope}.
+\item \textbf{برمجة.} شغّل \en{sim/align.py}، وقارن $w$ الذي يتعلّمه المقدِّر \en{A} بـ$n=300$ وبـ$n=10^4$. لماذا لا تمنع الاختيارات الكثيرة النزول؟
 \end{enumerate}
 
 \section*{الحلول}
@@ -124,7 +163,8 @@ $J(\pi)=\E_\pi\big[\beta\ln\frac{\pi^*}{\pref}\big]+\beta\ln Z-\beta\E_\pi\big[\
 \item الثمن $0.9/0.1=9$ نقاط. ومن ثقته $0.85<0.9$ لا يجيب: متوسّطه لو أجاب $(0.85-0.9)/0.1=-0.5$.
 \item $Z=\frac12(e+1)=1.859$، و$\pi^*=(e,1)/(e+1)=(0.731,0.269)$. و$J=0.731-\KL=0.731-[0.731\ln1.462+0.269\ln0.538]=0.731-0.111=0.620=\ln1.859$.
 \item ليكن $u=\beta\ln\frac{\pi(y_1)\pref(y_2)}{\pi(y_2)\pref(y_1)}$. الخسارة $-s\ln\sigma(u)-(1-s)\ln\sigma(-u)$، ومشتقّتها $-s(1-\sigma(u))+(1-s)\sigma(u)=\sigma(u)-s$، صفر عند $\sigma(u)=s$، أي $u=\ln\frac{s}{1-s}$. فالنموذج يحفظ نسبة الناس، لا أكثر: وهذا معنى أنّه يرى المكافأة عبر \eqref{eq:bt}.
-\item غيّر السطر \lstinline{for n in (500, 2000, 20000)} إلى \lstinline{for n in (100,)} وارسم \lstinline{kl} مع \lstinline{true}. تأتي القمّة أبكر، والنزول أكبر.
+\item $\pi_\beta(1)=\frac{e^{b}}{e^{b}+1}=\sigma(b)$، فـ$\E[r]=1-\sigma(b)$ ومشتقّتها $-\sigma(b)(1-\sigma(b))$. والتغاير $\E[r\hat r]-\E[r]\E[\hat r]=0-(1-\sigma)\sigma$: المقداران متساويان. الحقيقة تنزل منذ البداية، لأنّ المقدِّر يفضّل الجواب الخطأ.
+\item $w\approx0.58$ بـ$n=300$ و$w\approx0.57$ بـ$n=10^4$: الاختيارات الكثيرة تقرّب $(u,w)$ من أفضل خطّ على أزواج من $\pref$، وهو موجب الميل في $\ell$ لأنّ أكثر الأزواج قصيرة، حيث $3-2\ell>0$. ومع $\beta\to0$ يذهب $\pi_\beta$ إلى أعلى $u\,q+w\,\ell$، أي إلى جواب جيّد طويل، و$r$ هناك صغير لأنّ $3\ell-\ell^2<0$ عند $\ell>3$. فالنزول من شكل المقدِّر، لا من قلّة الاختيارات.
 \end{enumerate}
 
 \section*{معجم الأسماء}
@@ -156,6 +196,7 @@ $J(\pi)=\E_\pi\big[\beta\ln\frac{\pi^*}{\pref}\big]+\beta\ln Z-\beta\E_\pi\big[\
 \bibitem{dpo} R. Rafailov \emph{et al.}, \emph{Direct preference optimization: your language model is secretly a reward model}, NeurIPS (2023), eq. (7), \href{https://arxiv.org/abs/2305.18290}{arXiv:2305.18290}.
 \bibitem{goodhart} C. A. E. Goodhart, \emph{Problems of monetary management: the U.K. experience} (1975); the wording in the lecture is M. Strathern, Eur. Rev. \textbf{5}, 305 (1997).
 \bibitem{gao} L. Gao, J. Schulman, J. Hilton, \emph{Scaling laws for reward model overoptimization}, ICML (2023), figure 1, \href{https://arxiv.org/abs/2210.10760}{arXiv:2210.10760}.
+\bibitem{singhal} P. Singhal, T. Goyal, J. Xu, G. Durrett, \emph{A long way to go: investigating length correlations in RLHF} (2023), abstract, \href{https://arxiv.org/abs/2310.03716}{arXiv:2310.03716}.
 \bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}.
 \end{english}\end{thebibliography}
 \end{document}

@@ -4,9 +4,10 @@ One question, K possible answers y. The reference model pi_ref(y) (what pre-trai
    Check: plain gradient ascent on the K logits, started far away, must reach the same pi*, and J(pi*) = beta ln Z.
 2) DPO (Rafailov et al. 2023): pairs (y1, y2) drawn from pi_ref, the person prefers y1 with chance sigmoid(r1 - r2) (Bradley-Terry).
    Loss -ln sigmoid(beta [ln pi(yw)/pi_ref(yw) - ln pi(yl)/pi_ref(yl)]), no reward model. Claim: as pairs grow, beta ln(pi/pi_ref) -> r + const.
-3) Over-optimisation (Goodhart; Gao, Schulman & Hilton 2023): a reward model r_hat fitted by Bradley-Terry from n pairs; the policy pi_beta ~ pi_ref e^{r_hat/beta}.
-   As beta falls the policy moves away (KL grows): the proxy reward keeps rising, the true reward rises, then falls.
-   32 reward models per n; the fall is measured run by run (paired), from the peak of the mean curve to the smallest beta, with its standard error."""
+3) Over-optimisation (Goodhart; Gao, Schulman & Hilton 2023; the length effect: Singhal et al. 2023): answers have a quality and a length, people like length
+   only up to a point, and people compared mostly short answers. Reward model A (quality + length) cannot say "too long"; B (with length^2) can.
+   As beta falls the policy moves away (KL grows): the reward model's score always rises (exact: its slope in 1/beta is a variance); the true reward follows
+   it only while their covariance under the policy is positive. 32 reward models per case; the fall is measured run by run (paired), with its standard error."""
 import json, sys, numpy as np
 OUT = sys.argv[1]; R = {}
 sig = lambda z: 1 / (1 + np.exp(-z))
@@ -34,25 +35,39 @@ def dpo(n, beta=0.5, seed=0, steps=3000):
     e, tr = est[seen] - est[seen].mean(), r[seen] - r[seen].mean(); return float(np.sqrt(((e - tr) ** 2).mean())), float(np.corrcoef(e, tr)[0, 1]), int(seen.sum())
 R['dpo'] = [dict(n=n, rms=a, corr=b, seen=c) for n in (100, 1000, 10000, 100000) for a, b, c in [dpo(n)]]
 print('dpo', R['dpo'])
-# 3) over-optimisation with a learned reward model
-def reward_model(n, seed, lam=1e-4):
-    h = np.random.default_rng(seed); y1 = h.choice(K2, n, p=pref2); y2 = h.choice(K2, n, p=pref2); w = (h.random(n) < sig(r2[y1] - r2[y2])).astype(float); a = np.zeros(K2)
-    for it in range(20000):
-        z = a[y1] - a[y2]; c = (sig(z) - w) / n; G = np.bincount(y1, c, K2) - np.bincount(y2, c, K2) + lam * a; a -= 20 * G
-    return a
-K2 = 400; h = np.random.default_rng(5); l2 = h.normal(0, 2, K2); l2 -= np.log(np.exp(l2).sum()); pref2 = np.exp(l2); r2 = h.normal(0, 1, K2)
-betas = np.geomspace(5, 0.02, 30); best = [gibbs(l2, r2, b) for b in betas]
-SEEDS = 32
-R['overopt'] = dict(K=K2, seeds=SEEDS, beta=betas.tolist(), ideal_kl=[KL(q, pref2) for q in best], ideal_true=[float((q * r2).sum()) for q in best], ref_true=float((pref2 * r2).sum()), pairs={})
-for n in (500, 2000, 20000):
-    runs = []
-    for seed in range(SEEDS):
-        rh = reward_model(n, seed); rh = rh - (pref2 * rh).sum()           # r_hat is known only up to a constant: measure it from its mean under pi_ref
-        runs.append([(KL(q, pref2), float((q * r2).sum()), float((q * rh).sum())) for q in (gibbs(l2, rh, b) for b in betas)])
-    A = np.array(runs); t = A[..., 1].mean(0); i = int(np.argmax(t)); se = A[..., 1].std(0, ddof=1) / np.sqrt(SEEDS)
-    d = A[:, i, 1] - A[:, -1, 1]                                             # paired drop of each run from the peak of the mean curve to the smallest beta
-    R['overopt']['pairs'][n] = dict(kl=A[..., 0].mean(0).tolist(), true=t.tolist(), true_sd=A[..., 1].std(0).tolist(), true_se=se.tolist(), proxy=A[..., 2].mean(0).tolist(),
-                                    peak=dict(beta=float(betas[i]), kl=float(A[..., 0].mean(0)[i]), true=float(t[i]), last_true=float(t[-1]), last_proxy=float(A[..., 2].mean(0)[-1])),
-                                    drop=dict(mean=float(d.mean()), se=float(d.std(ddof=1) / np.sqrt(SEEDS)), runs_falling=int((d > 0).sum())))
-    print('pairs', n, R['overopt']['pairs'][n]['peak'], R['overopt']['pairs'][n]['drop'], flush=True)
+# 3) over-optimisation (Goodhart). K answers, each with a quality q and a length l. People like quality, and fuller answers up to a point:
+#    true reward r = q + 3 l - l^2 (best length 1.5). The reference model writes mostly short answers, so people compare mostly short answers.
+#    Reward model A reads quality and length, r_hat = u q + w l: it cannot say "too long". Reward model B also has l^2. Both fitted by Bradley-Terry
+#    maximum likelihood (Newton's method, convex) from n pairs drawn from pi_ref. Policy pi_beta ~ pi_ref e^{r_hat / beta}, beta from 5 down to 0.02.
+#    Exact law checked here: d E[r_hat] / d(1/beta) = Var(r_hat) >= 0 and d E[r] / d(1/beta) = Cov(r, r_hat) under pi_beta.
+K2 = 400; h = np.random.default_rng(7); ell = 4 * (np.arange(K2) + .5) / K2; qual = h.normal(0, 1, K2)
+l2 = -1.5 * ell + h.normal(0, .5, K2); l2 -= np.log(np.exp(l2).sum()); pref2 = np.exp(l2); r2 = qual + 3 * ell - ell ** 2
+def bt_fit(F, n, seed):
+    h = np.random.default_rng(seed); y1 = h.choice(K2, n, p=pref2); y2 = h.choice(K2, n, p=pref2); w = (h.random(n) < sig(r2[y1] - r2[y2])).astype(float); X = F[y1] - F[y2]; th = np.zeros(F.shape[1])
+    for it in range(60):
+        p = sig(X @ th); step = np.linalg.solve((X * (p * (1 - p))[:, None]).T @ X, X.T @ (p - w)); th -= step
+        if np.abs(step).max() < 1e-12: break
+    rh = F @ th; return rh - (pref2 * rh).sum(), th                       # r_hat is known only up to a constant: measure it from its mean under pi_ref
+betas = np.geomspace(5, 0.02, 30); best = [gibbs(l2, r2, b) for b in betas]; SEEDS = 32; FEAT = dict(A=np.c_[qual, ell], B=np.c_[qual, ell, ell ** 2])
+R['overopt'] = dict(K=K2, seeds=SEEDS, beta=betas.tolist(), ref=dict(length=float((pref2 * ell).sum()), true=float((pref2 * r2).sum()), mass_beyond_best_length=float(pref2[ell > 1.5].sum())),
+                    ideal=dict(kl=[KL(q, pref2) for q in best], true=[float((q * r2).sum()) for q in best], length=[float((q * ell).sum()) for q in best]), models={})
+for m, F in FEAT.items():
+    R['overopt']['models'][m] = {}
+    for n in (300, 1000, 10000):
+        runs, ths = [], []
+        for seed in range(SEEDS):
+            rh, th = bt_fit(F, n, seed); ths.append(th.tolist()); runs.append([(KL(q, pref2), float((q * r2).sum()), float((q * rh).sum()), float((q * ell).sum())) for q in (gibbs(l2, rh, b) for b in betas)])
+        A = np.array(runs); t = A[..., 1].mean(0); i = int(np.argmax(t)); d = A[:, i, 1] - A[:, -1, 1]
+        R['overopt']['models'][m][n] = dict(theta=np.mean(ths, 0).tolist(), kl=A[..., 0].mean(0).tolist(), true=t.tolist(), true_se=(A[..., 1].std(0, ddof=1) / np.sqrt(SEEDS)).tolist(),
+                                            proxy=A[..., 2].mean(0).tolist(), length=A[..., 3].mean(0).tolist(),
+                                            peak=dict(beta=float(betas[i]), kl=float(A[..., 0].mean(0)[i]), true=float(t[i]), length=float(A[..., 3].mean(0)[i])),
+                                            end=dict(kl=float(A[..., 0].mean(0)[-1]), true=float(t[-1]), proxy=float(A[..., 2].mean(0)[-1]), length=float(A[..., 3].mean(0)[-1])),
+                                            drop=dict(mean=float(d.mean()), se=float(d.std(ddof=1) / np.sqrt(SEEDS)), runs_falling=int((d > .05).sum())))
+        print('reward model', m, 'pairs', n, R['overopt']['models'][m][n]['peak'], R['overopt']['models'][m][n]['end'], R['overopt']['models'][m][n]['drop'], flush=True)
+rh, _ = bt_fit(FEAT['A'], 1000, 0); bb = 1 / betas; worst = 0.0                # the slope law, by finite differences in b = 1/beta against the covariance
+for b in bb:
+    E = lambda b, f: float((gibbs(l2, rh, 1 / b) * f).sum()); e = 1e-5 * b; p = gibbs(l2, rh, 1 / b)
+    for f, exact in ((rh, float((p * rh * rh).sum() - (p * rh).sum() ** 2)), (r2, float((p * r2 * rh).sum() - (p * r2).sum() * (p * rh).sum()))):
+        worst = max(worst, abs((E(b + e, f) - E(b - e, f)) / (2 * e) - exact) / max(1e-12, abs(exact) + 1e-3))
+R['overopt']['slope_law_max_rel_diff'] = worst; print('slope law: largest relative difference', worst)
 json.dump(R, open(OUT, 'w'), indent=1)
