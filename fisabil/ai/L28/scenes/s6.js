@@ -1,6 +1,6 @@
 // s6.js: lines 601-613: the whole board (three answers and their formulas), the thread that joins them, the road from one neuron to our own model, three questions from memory, goodbye
 import * as B from 'board'; import { K, M, A, put, q, at, on, lin, cl, lerp, line, arrow, dot, ring, rrect, poly, alpha, group, num } from 'board';
-import { wr, pop, fade, page, card, tick, TRU, MOD, PRX, IDK, QU, BAD, GREY } from './kit.js';
+import { wr, pop, fade, page, card, tick, TRU, MOD, PRX, IDK, QU, BAD, GREY, bubble } from './kit.js';
 const P = 9;
 const board = () => { page(P, null); wr(A`السبّورة كلّها`, 960, 190, 76, '601', 'w1', { al: 'c', c: QU });
   const C = [['602', A`لماذا يخترع؟`, 1590, [[M`m_0\approx\frac{N_1}{N}`, 'w13'], [M`\mathrm{err}\ \ge\ \frac{N_1}{N}-\varepsilon_N`, 'w19']], [A`المرّات الوحيدة`, 'w13']],
@@ -15,7 +15,8 @@ const road = () => { page(P, null); wr(A`نغلق سجلّ الديون`, 960, 2
   wr(A`وحدوده`, 1760 - 27 * 60, 760, 52, '606', 'w17', { al: 'c', c: QU }); wr(A`المحاضرة {m|28}`, 1760 - 27 * 60, 690, 44, '606', 'w17', { al: 'c', c: K.s }); };
 const quiz = () => { page(P, null); wr(A`أغلقوا الدفتر: ثلاثة أسئلة من الذاكرة`, 960, 210, 80, '607', 'w1', { al: 'c', c: QU });
   [['608', A`لماذا تعطي المفاجأة أقلّ قيمة حين يقول النموذج الاحتمال الحقيقيّ؟`], ['609', A`لماذا يقدّر عدد المرّات الوحيدة نصيب ما لم نره؟`], ['610', A`لماذا تصعد مكافأة المقدّر دائمًا، وقد تنزل المكافأة الحقيقيّة؟`]].forEach(([id, m], i) => { const y = 400 + i * 210, k = pop(id, 'w1'); if (k <= 0) return; alpha(cl(k), () => { rrect(150, y - 80, 1620, 150, 20, '#122730', { s: K.s, w: 4 }); dot(1700, y - 5, 40, QU); }); put([M`1`, M`2`, M`3`][i], 1700, y + 14, 50, { al: 'c', c: K.bg, a: k }); wr(m, 1620, y + 20, 52, id, 'w2'); }); };
-const end = () => { page(P, null); wr(A`إذا أجبتم بكلامكم أنتم، فالدورة لكم`, 960, 260, 80, '611', 'w1', { al: 'c', c: QU });
+const end = () => { page(P, null); wr(A`إذا أجبتم بكلامكم أنتم، فالمحاضرة لكم`, 960, 260, 80, '611', 'w1', { al: 'c', c: QU });
   wr(A`في ملفّ المحاضرة:`, 1500, 450, 64, '612', 'w1'); [[A`البراهين كلّها`, 'w4'], [A`مسائل مع حلولها`, 'w6'], [A`البرامج الثلاثة، تشغّلونها على حاسوبكم`, 'w9']].forEach(([m, f], i) => { const k = pop('612', f); if (k > 0) tick(1460, 535 + i * 100, 50 * k, 1); wr(m, 1400, 560 + i * 100, 58, '612', f); });
-  wr(A`شكرًا لكم على هذه الرحلة`, 960, 960, 100, '613', 'w1', { al: 'c', c: QU }); };
+  wr(A`المحاضرة القادمة: لماذا يصيب أكثر إذا كتب خطواته قبل الجواب؟`, 960, 850, 60, '613', 'w1', { al: 'c', c: K.s });
+  bubble(A`لا أعرف`, 960, 960, 76, pop('614', 'w13'), QU); };
 export const s6 = [{ n: 'board', from: '601', f: board }, { n: 'road', from: '606', f: road }, { n: 'quiz', from: '607', f: quiz }, { n: 'end', from: '611', f: end }];

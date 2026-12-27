@@ -1,4 +1,4 @@
-// s7.js: lines 701-705: one thread (the cost of improvement, the honesty of numbers), each answer by a second way, the problems of the notes, and the end of the course
+// s7.js: lines 701-705: one thread (the cost of improvement, the honesty of numbers), each answer by a second way, the problems of the notes, and the question of Lecture 29
 import * as B from 'board'; import { K, M, A, put, q, at, on, cl, lerp, line, arrow, dot, ring, rrect, poly, alpha, group, num } from 'board';
 import { wr, fade, pop, page, box, tick, scale, AN, MOD, TRUE } from './kit.js';
 const thread = () => { page(5, null); wr(A`ستّ مسائل، وخيط واحد`, 960, 200, 104, '701', 'w1', { al: 'c', c: AN });
@@ -7,6 +7,6 @@ const thread = () => { page(5, null); wr(A`ستّ مسائل، وخيط واحد
   const k = pop('702', 'w4'); if (k > 0) scale(500, 900, .38 * k, 0); };
 const ways = () => { page(5, null); wr(A`كلّ جواب بطريق ثانٍ`, 960, 250, 120, '703', 'w3', { al: 'c', c: AN }); [[A`بالبحث عن أدنى نقطة`, 'w8'], [A`وبالقرعة مئات الآلاف من المرّات`, 'w12'], [A`وبالصعود على الميل`, 'w17']].forEach(([m, w], i) => { const y = 480 + i * 200; wr(m, 1560, y, 100, '703', w); if (on('703', w)) tick(330, y - 34, 90, q('703', w, .5)); }); };
 const end = () => { page(5, null); if (!on('705', -.02)) { wr(A`في ملفّ كلّ محاضرة`, 960, 420, 124, '704', 'w1', { al: 'c' }); wr(A`مسائل أخرى، وحلولها كاملة`, 960, 640, 110, '704', 'w5', { al: 'c', c: AN }); return; }
-  wr(A`من عصبون واحد`, 1450, 450, 96, '705', 'w4', { al: 'c', c: K.c }); arrow(1080, 430, 860, 430, { c: K.s, w: 10, h: 34, p: q('705', 'w7', .5) }); wr(A`إلى نموذج يكتب ويجيب`, 470, 450, 96, '705', 'w7', { al: 'c', c: AN });
-  wr(A`نعرف ثمنه، ونسأل عن صدقه`, 960, 760, 100, '705', 'w11', { al: 'c' }); };
+  wr(A`المحاضرة التاسعة والعشرون`, 960, 230, 104, '705', 'w2', { al: 'c', c: K.p }); [[1560, A`سؤال`, K.s, 'w9'], [1180, A`خطوة`, K.y, 'w16'], [800, A`خطوة`, K.y, 'w16'], [420, A`جواب`, AN, 'w18']].forEach(([x, m, c, f], i) => { const k = pop('705', f, .5 + (i === 2 ? .35 : 0)); if (k > 0) group(x, 530, k, () => { rrect(-150, -90, 300, 180, 20, '#0f1d25', { s: c, w: 7 }); put(m, 0, 24, 76, { al: 'c', c }); }); if (i) arrow([1400, 1020, 640][i - 1], 530, [1340, 960, 580][i - 1], 530, { c: K.s, w: 8, h: 24, p: q('705', f, .5) }); });
+  wr(A`هل يصيب أكثر إذا كتب خطواته قبل الجواب؟`, 960, 860, 90, '705', 'w11', { al: 'c' }); };
 export const s7 = [{ n: 'thread7', from: '701', f: thread }, { n: 'ways7', from: '703', f: ways }, { n: 'end7', from: '704', f: end }];
