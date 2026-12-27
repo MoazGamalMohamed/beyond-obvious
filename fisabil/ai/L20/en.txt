@@ -10,27 +10,41 @@
 101|What do we want now? A search in what we have read. And we want a search that can learn.
 102|Think of a cabinet. On every drawer there is a label, and inside it is something we need. You carry a question, compare it with the labels, and open the drawer that matches.
 103|The question is an arrow, called the query. The label is an arrow like it, and it is called the key. And what is in the drawer is a third arrow, and it is called the value.
+111|Why three arrows, and not one? Think of a library. Your question is one thing. The title of the book is another. And what is inside it is a third.
+112|If the question were the key itself, my interest in you would always equal your interest in me. Speech is not like that: the adjective looks for the noun it describes, and the noun does not wait for an adjective.
 104|But a sharp search does not learn. One drawer is open and the rest are shut. We move the question a little, and the answer does not change. The slope is zero!
 105|So we make it soft. We open all the drawers, each as much as its label resembles the question.
 106|Step one: how alike are they? The dot product of the question and the key. It is called the score.
 107|Step two: we turn the scores into weights whose sum is one. With softmax, from Lecture 9.
 108|Step three: we mix the values with these weights. A weighted average. And nothing more! It is called attention.
 109|An example by hand. Three scores: two, one, zero. The weights: sixty-seven in a hundred, twenty-four, and nine.
+113|And where do the scores come from? Take arrows of two numbers. The question: two and one. The first key: one and zero. We multiply each number by its partner and add: two.
+114|The second key is zero and one, so its score is one. The third is perpendicular to the question, so its score is zero.
+115|Then we mix the values with the weights. Out comes a new arrow that is in none of the drawers. Most of it is the first value, with a trace of the others.
 110|To a physicist this is the Boltzmann distribution. Every key is a state, and its energy is minus its score. The nearest to the question has the lowest energy.
+116|The idea is older than our networks. Sixty years ago two statisticians, each on their own, wanted to guess a value between measured points. They took the average of all the points, the nearer the heavier.
+117|What is new here: what does near mean? We did not write it. The network learns it when it learns how to make the question and the key.
 201|What do we want now? That the search stays soft when the arrows grow long.
 202|The score is a sum of many products, one for each number in the arrow. And before learning these products are a lottery: some positive, some negative.
 203|Like a walker who tosses a coin before every step. After a hundred steps the walker is not a hundred away, but about ten. The square root of the number of steps.
+209|The proof is short. Square the whole sum. Every product times another one averages to zero, because the positive eats the negative. Only the squares remain. There are d of them, and the average of each is one.
 204|So if the arrow has a thousand numbers, the scores are about thirty. And the exponential has no mercy: one takes the whole share.
 205|We measured it: the largest weight, ninety-seven in a hundred. And the slope became sixteen times smaller. The search is sharp again, and it has not learned anything yet!
+210|Why does the slope die? Differentiate the weight by its score, and out comes: the weight, times one minus the weight. It is the same formula as for the sigmoid in Lecture 9. It is largest at one half, and at one it is zero.
+211|The whole answer behaves the same way. Move the question a little. The answer moves in proportion to the covariance: how much the keys and the values vary together about their average.
+212|A physicist knows this law. What does not fluctuate does not respond. So if one drawer takes the whole share, everything is still, and the lesson does not arrive.
 206|The remedy is one line: we divide every score by the square root of d. Then the slope stays as it is, however long the arrow.
 207|And this is the whole equation. Question times key, over the root. Then softmax. Then the average of the values.
 208|And the root of d here is the temperature. Very cold: it chooses one. Very hot: it makes them all equal.
 301|What do we want now? To give the paper back to the network.
 302|It reads the digits as before, but we keep its memory after every digit, not only the last. And every memory has a key and a value.
 303|And before every word it writes, it asks. And who writes the question and the keys? Three tables of weights, which it learns from its errors like all the others.
+309|The drawers come from the text it read, and the question from the text it writes. When one text asks another, it is called cross-attention.
+310|And what does it do with the answer? It puts it beside its memory. The memory says how far it has come in the sentence, and the answer says what is on the paper. From the two together it chooses the word.
 304|And this is what it learned by itself. When it writes "nine", it looks at the end of the number. And when it writes "seventy", it goes back to its beginning.
 305|We did not tell it that in Arabic the units are read before the tens. It found that alone, because its error is smaller that way.
 306|And the eight numbers? From the bag: thirty-eight right out of every hundred. With the paper: the whole hundred!
+311|Let us be fair. In its lessons it never saw more than eight. Given nine, it gets eighty-seven in a hundred. Given twelve: sixty-three. It learned to look, but not to walk further than it had walked.
 307|And this is how attention entered translation. Bahdanau, Cho and Bengio, in 2014. For the order of the words changes from one language to another.
 308|And a warning. The weights say where it looked, and they do not always say why it answered.
 401|What do we want now? To know why it learns by looking what it did not learn by memory.

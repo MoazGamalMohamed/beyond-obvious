@@ -11,6 +11,8 @@
 104|Every word enters it alone and does not see its neighbours. And the network is the same for all the words.
 105|And what does it do? Take one of its cells. Its row in the first table is a question. If the answer is no, it stays silent. If it is yes, it adds its arrow from the second table.
 106|So it is a memory. For example: is there "capital" in the arrow, and "Egypt" too? Then add: Cairo. Question and answer, thousands of times.
+111|And the questions are many. The middle layer is four times wider than the arrow. Then we return to the length of the arrow, so that the answer can be added to it.
+112|Modern models do not cut sharply at zero. They bend a little there. So a silent cell keeps a small slope, and it can come back. Remember the sleepers of Lecture 14.
 107|And we tried it. Four thousand facts, written by lot, so there is no rule in them. With attention alone, the network kept seventy-three in a hundred.
 108|With sixty-four cells: ninety-seven. And with five hundred and twelve: all of them.
 109|Let us be fair. Attention alone remembers too. But these cells widen the memory and do not widen the looking.
@@ -26,7 +28,9 @@
 209|And we write it. The new arrow is the old arrow, plus what the floor says. It is called the residual connection.
 210|Look at what happens to the message. The derivative of the sum: one, plus the derivative of the floor. And the one is a lift that goes down from the roof to the ground without stopping.
 211|And the result? Sixteen floors: a hundred in a hundred!
+213|Why does the message survive? Open the brackets. At every floor it either passes through, or takes the lift. For two floors: four roads. For sixteen: more than sixty-five thousand. If one road is blocked, others remain.
 212|A physicist knows this equation. The new position is the old position, plus a small step. So the floors are moments, and the arrow is a particle that moves.
+214|Adding has another fruit. The arrow has become a board that the floors share. The second writes a note on it, and the tenth reads it as it is. We will need this soon, with Zarambuq.
 301|What do we want now? The sound to stay clear.
 302|For the notebook grows. Every floor adds. After forty-eight floors, the numbers of the arrow have become twenty-three times larger.
 303|And at thirty-two floors: ten in a hundred. The tower has fallen again!
@@ -35,9 +39,11 @@
 306|Its sister, batch normalization, takes the mean from all the examples. This one takes it from the word itself. It does not care who is with it, or how many words there are in the text.
 307|And try it. Multiply the arrow by a hundred. The same answer comes out! It reads the direction and leaves the length.
 308|And the result? Thirty-two floors: a hundred in a hundred!
+309|And where do we put it? In the first paper they put it after the adding, so it stood in the way of the lift. Today we put it before the looking and before the thinking. The lift stays open from the roof to the ground.
 401|What do we want now? To put the pieces together.
 402|This is the floor. Level, then look, then add. Level, then think, then add. Two lines only! And this is the transformer.
 403|Let us count its weights. The looking is four tables. The thinking is two tables, each worth four. So the sum is twelve, times the square of the length of the arrow.
+413|Why four for looking? A table for the question, a table for the key, a table for the value, and a last table that joins the answers of the heads.
 404|And GPT-2, in its smallest size: twelve floors, and an arrow of seven hundred and sixty-eight numbers. So there are eighty-five million weights in its floors.
 405|Now we go back to Zarambuq. A page of sixteen words, in a new order every time. In it are names that the network has never seen. Then we repeat one of the names: what came after it?
 406|With one floor: twelve in a hundred. A guess!
@@ -47,6 +53,7 @@
 410|And our network found a stranger way! Every word hears from everyone, and hears less from the one before it. And on the second floor Zarambuq asks: who is missing my trace?
 411|The induction head is the head that does this. And in-context learning is learning from the page, without changing the weights.
 412|Researchers found these heads in language models. They appear suddenly during training, and with them the learning from the page jumps. In the small models they have an experiment that proves it, and in the large ones, clues.
+414|Before we go on, let us take out each piece alone. Without adding, the tower fell at two floors. Without levelling, at thirty-two. Without thinking, a quarter of the facts were lost. With one floor, no learning from the page. There is no spare piece in the tower.
 501|What do we want now? To make it write.
 502|We teach it our game: what is the next word? But every word sees the whole sentence. So the answer is written in front of it!
 503|Like a student in an exam, with the answer sheet open in front of them. The student copies, and does not learn.
