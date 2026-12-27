@@ -23,6 +23,7 @@ STEPS = (('cooper', 'two electrons with a weak attraction, above a full sea and 
          ('chain', 'twelve rooms with random heights and all their 4096 states: does any room know whether the number is even or odd?'),
          ('ring', 'the chain closed to a ring: is the number of electrons in its lowest state even or odd?'),
          ('wire', 'a semiconductor wire on a superconductor in a magnetic field, touched at both ends; one of its ends is smooth'),
+         ('josephson', 'two superconductors joined by a weak bridge, with halves at the bridge and without: after how many turns of the phase is the state back?'),
          ('problems', 'the theorems and the problems of the notes, checked by programs that do not use them'))
 for name, title in STEPS: run(title, sys.executable, os.path.join(HERE, 'sim', name + '.py'), J(name))
 run('figures', sys.executable, os.path.join(HERE, 'notes', 'figs.py'), OUT, OUT)

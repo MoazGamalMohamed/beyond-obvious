@@ -8,7 +8,7 @@ p5  two rooms, both moved by mu: energy and time of the slow turning between eve
 p7  three rooms: splitting |mu1 mu2 mu3| / (2t)^2 for small mu
 p8  random mu_j, uniform between -W/2 and W/2 at t = Delta: the halves stay at the ends for W < 4 e t: rate of the decay per room from products of random numbers and from the smallest price of long chains
 p9  peak of width Gam at the temperature T: height at zero voltage against the integral of a Lorentzian
-p10 two chains joined by a weak bridge with the phase phi between their banks: the lowest level against tau cos(phi / 2)
+p10 steps of Shapiro: a junction with friction in a radio wave of frequency f, solved in time: plateaus at U = m h f / 2e for pairs, only for even m when single electrons cross
 Energies in units of t if no unit is given."""
 import json, sys
 import numpy as np
@@ -69,17 +69,15 @@ R['p8'] = dict(rows=r, border=float(4 * np.e)); m = [.7, -.4, 1.1, .3, -.9, .5];
 gam, kt = 4., 86.17 * .045; h = quad(lambda x: 2 / (1 + (2 * x / gam) ** 2) / (4 * kt * np.cosh(x / 2 / kt) ** 2), -40 * kt, 40 * kt)[0]; R['p9'] = dict(height=h); print('p9: height of the peak at 45 mK for Gam = 4 micro eV: %.3f e^2/h' % h)
 
 
-# p10: two chains of n rooms, t = D = 1, mu = .5; bridge tau from the last room of the first to the first room of the second; the bank of the second has the phase phi
-def joined(phi, n=14, tau=.05, mu=.5):
-    N = 2 * n; h = np.zeros((N, N), complex) - mu * np.eye(N); d = np.zeros((N, N), complex)
-    for j in range(N - 1):
-        if j == n - 1: h[j, j + 1] = h[j + 1, j] = -tau; continue
-        h[j, j + 1] = h[j + 1, j] = -1.; p = np.exp(1j * phi) if j >= n else 1.; d[j, j + 1] = -p; d[j + 1, j] = p
-    return np.linalg.eigvalsh(np.block([[h, d], [d.conj().T, -h.conj()]]))
+# p10: a junction fed with the current i + i1 sin(W s) (units: the largest current of the junction, time hbar / (2 e R I0)); all friction, no inertia:  d phi / ds = i + i1 sin(W s) - a sin(phi) - b sin(phi / 2)
+def steps(a, b, W=.5, i1=1.2, grid=np.linspace(0, 2.4, 481), ds=.05, wait=30, count=40):
+    n = int(round(2 * np.pi / W / ds)); ds = 2 * np.pi / W / n; f = lambda x, s: grid + i1 * np.sin(W * s) - a * np.sin(x) - b * np.sin(x / 2); x = np.zeros_like(grid)
+    for k in range((wait + count) * n):
+        if k == wait * n: x0 = x.copy()
+        s = k * ds; k1 = f(x, s); k2 = f(x + ds / 2 * k1, s + ds / 2); k3 = f(x + ds / 2 * k2, s + ds / 2); x = x + ds / 6 * (k1 + 2 * k2 + 2 * k3 + f(x + ds * k3, s + ds))
+    v = (x - x0) / (2 * np.pi * count); return [float((abs(v - m) < 2e-3).sum() * (grid[1] - grid[0])) for m in range(1, 5)]                      # width in current of the steps where phi turns m times in a period of the wave, that is U = m h f / 2e
 
 
-def low(phi): E = joined(phi); E = E[np.argsort(abs(E))][:4]; return float(np.sort(abs(E))[-1])                                      # two levels stay at zero (the outer halves), the other two move with phi
-
-
-F = np.linspace(0, 4 * np.pi, 33); g = [low(x) for x in F]; amp = g[0]; R['p10'] = dict(phi=F.tolist(), level=g, amp=amp, error=float(max(abs(np.array(g) - amp * abs(np.cos(F / 2)))))); print('p10: level at phi = 0 %.5f (tau (1 - (mu/2t)^2) = %.5f), largest distance from |cos(phi / 2)|: %.1e' % (amp, .05 * (1 - .25 ** 2), R['p10']['error']))
+one, two = steps(1., 0.), steps(0., 1.); mixed = steps(.15, 1.); R['p10'] = dict(pairs=one, single=two, both=mixed, first=[4.135667696e-15 * 3e9 / 2 * 1e6, 4.135667696e-15 * 3e9 * 1e6])
+print('p10: width of the steps U = m h f / 2e, m = 1 ... 4: pairs', [round(v, 3) for v in one], ' single electrons', [round(v, 3) for v in two], ' both', [round(v, 3) for v in mixed], '; first step at 3 GHz: %.1f and %.1f microvolt' % tuple(R['p10']['first']))
 json.dump(R, open(sys.argv[1], 'w'))
