@@ -8,7 +8,8 @@
 7 centre  exp(2 pi i y) = xi(0) xi(pi) for crystals with a centre of symmetry, and y2 = -y1 at every k_x
 8 arrow   crystals that keep the arrow, with Chern number 1, 2, 3 for the arrow up: the way of its packet in a whole turn, the distance between the two partners at half a turn, and odd or even
 9 pfaff   Pf^2 = det for random antisymmetric matrices 4 x 4, and Pf of two blocks = product of the two
-10 opening two sheets, two lines of the border that cross outside the knots: twice the element of the bridge between the two states there, against the gap that the whole strip shows"""
+10 opening two sheets, two lines of the border that cross outside the knots: twice the element of the bridge between the two states there, against the gap that the whole strip shows
+11 strong two sheets that are even by themselves, and a bridge between them that grows until two clouds change their order at one of the four points: even, then odd"""
 import json, sys
 import numpy as np
 from model import *
@@ -139,4 +140,11 @@ for _ in range(40):
     else: hi = k
 bridge = .1 / .28 * kr(s0, s0) + 1j * kr(sx, sz); el = abs(upper(sheet[1], k)[1][:, 1].conj() @ kr(np.eye(Wd), bridge) @ upper(sheet[0], k)[1][:, 0]); cs = (.01, .03, .12, .24, .36); g = [flow.edge_gap(flow.twin(c, .1 * c / .28), np.linspace(0, np.pi, 41)) for c in cs]
 out['opening'] = dict(k=J(k, 4), element=J(el, 4), c=cs, gap=[J(x, 4) for x in g], theory=[J(2 * c * el, 4) for c in cs]); print('two lines cross at k = %.4f, element of the bridge %.4f; gap measured' % (k, el), out['opening']['gap'], 'and twice the element', out['opening']['theory'])
+# 11
+PB = kr(kr(s0, sx), sz); T = []                                                                           # the centre lies between the two sheets: it exchanges them and turns the clouds
+for t in (0, .2, .4, .55, .65, .8, 1., 1.2):
+    h = stack([sandwich(.6, 1., 1.3)] * 2, t * kr(s0, sz)); s = []
+    for a, b in ((0, 0), (np.pi, 0), (0, np.pi), (np.pi, np.pi)): x = np.linalg.eigvalsh((lambda u: u.conj().T @ PB @ u)(filled(h, a, b))); s.append(int(np.sign(np.prod(np.sign(np.sort(x)[::2])))))
+    T.append([t, J(gap(h, 48)[0]), s, midpoint(h)[0], crossings([places(h, k, 60) for k in np.linspace(0, np.pi, 81)])[0]])
+out['strong'] = T; print('two even sheets and a stronger and stronger bridge [bridge, gap, signs of the pairs, middle, crossings]:', T)
 json.dump(out, open(sys.argv[1], 'w'))

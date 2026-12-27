@@ -45,7 +45,7 @@ const faraday = () => {
 // ---- 407: the conductivity over every pair of angles, and its mean ----
 export const SF = M`\sigma(\Y{\alpha},\Cy{\beta})=\frac{e^2}{h}\;2\pi\,\Gr{\mathcal F}(\Y{\alpha},\Cy{\beta})`, SM = M`\overline{\sigma}=\Y{C}\;\frac{e^2}{h}`;
 const formula = () => {
-  const z = 122, x = mid(SF, 960, z), y = 420; page(3, A`نريد: الموصليّة عند كلّ زاويتين`); wr(SF, x, y, z, '407', 'w1', { d: 3.4 }); hang(SF, x, y, z, [7, 9], A`وحدة الطبيعة`, '407', 'w9', { z: 64, dy: 90, dx: -30, c: EL }); hang(SF, x, y, z, [12, 17], A`انحناء ذلك المكان`, '407', 'w6', { z: 64, dy: 130, dx: 0, c: FC }); wr(A`حالة الجميع معًا، لا حالة إلكترون واحد`, 960, 700, 72, '407', 'w12', { al: 'c', c: WARM }); const Z = 136, X = 1000 - wd(SM, Z), Y = 930; wr(A`المتوسّط على الزاويتين`, 1850, 940, 76, '407', 'w20', {}); wr(SM, X, Y, Z, '407', 'w23', { d: 1.8 }); if (on('407', 'w23')) hang(SM, X, Y, Z, K.y, A`عدد تشيرن`, '407', 'w23', { z: 64, dy: 100, dx: -60 });
+  const z = 122, x = mid(SF, 960, z), y = 420; page(3, A`نريد: الموصليّة عند كلّ زاويتين`); wr(SF, x, y, z, '407', 'w1', { d: 3.4 }); hang(SF, x, y, z, [7, 9], A`وحدة الطبيعة`, '407', 'w9', { z: 64, dy: 90, dx: -30, c: EL }); hang(SF, x, y, z, [12, 17], A`انحناء ذلك المكان`, '407', 'w6', { z: 64, dy: 130, dx: 0, c: FC }); wr(A`حالة الجميع معًا، لا حالة إلكترون واحد`, 960, 684, 72, '407', 'w12', { al: 'c', c: WARM }); const Z = 136, X = 1000 - wd(SM, Z), Y = 930; wr(A`المتوسّط على الزاويتين`, 1850, 940, 76, '407', 'w20', {}); wr(SM, X, Y, Z, '407', 'w23', { d: 1.8 }); if (on('407', 'w23')) hang(SM, X, Y, Z, K.y, A`عدد تشيرن`, '407', 'w23', { z: 64, dy: 100, dx: -60 });
 };
 // ---- 408: why the old proof still holds; who printed it ----
 const niu = () => {
