@@ -71,6 +71,19 @@ def main():
     max_err = np.max(np.abs(mc - theory))
     print(f"\nfringe scan max |MC - cos^2(phi/2)| = {max_err:.3e}  ->  {'PASS' if max_err < 0.02 else 'FAIL'}")
 
+    # ---- board data: the film's P(0)-vs-phase overlay reads its measured points from here ----
+    import json, sys
+    bphi = np.linspace(0, 2*np.pi, 17)
+    bmc = np.array([sample(mz_coherent(p), rng, 40_000)[0] for p in bphi])
+    data = {'one_bs': round(float(one_bs[0]), 4),      # 1 splitter -> P(0)
+            'two_bs': round(float(two_bs[0]), 4),      # 2 splitters, coherent -> P(0)
+            'which':  round(float(classic_mc[0]), 4),  # which-path recorded -> P(0)
+            'pts':    [[round(float(p), 4), round(float(m), 4)] for p, m in zip(bphi, bmc)],
+            'max_err': round(float(max_err), 6)}
+    jpath = sys.argv[1] if len(sys.argv) > 1 else __file__.rsplit('/', 1)[0] + '/sim.json'
+    json.dump(data, open(jpath, 'w'))
+    print(f"json   -> {jpath}")
+
     # ---- figure (publication-clean) ----
     plt.rcParams.update({'font.size': 12, 'axes.linewidth': 1.0,
                          'figure.dpi': 120, 'savefig.dpi': 200})
