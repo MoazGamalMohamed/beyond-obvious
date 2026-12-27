@@ -1,0 +1,187 @@
+% notes.tex: written notes of Lecture 24 of the course on artificial intelligence (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\newcommand{\h}{\mathbf h}\newcommand{\g}{\mathbf g}\newcommand{\vel}{\mathbf v}\newcommand{\num}[1]{#1}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 24}}\fancyhead[L]{\small\textarabic{ندرّب نموذجًا لغويًّا صغيرًا من الصفر}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\newcommand{\vh}{\hat v}\newcommand{\rb}{\bar r}\newcommand{\vb}{\bar v}\newcommand{\ev}{\mathbf e}\newcommand{\T}{^{\top}}\newcommand{\pa}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\dd}{\mathbf d}\newcommand{\qq}{\mathbf q}\newcommand{\gb}{\mathbf g}\newcommand{\lmax}{\lambda_{\max}}\newcommand{\lmin}{\lambda_{\min}}
+\newcommand{\rl}[1]{\left[#1\right]_{+}}
+
+
+\newcommand{\dl}{\boldsymbol\delta}\newcommand{\s}{\mathbf s}
+\newcommand{\gB}{\g_{B}}\newcommand{\cE}[1]{\left\langle #1\right\rangle}\newcommand{\sg}{\sigma_{g}}
+\section*{خريطة المحاضرة}
+آلة المحاضرة الماضية، وأوزانها بالقرعة، تكتب حساء حروف. أعطيناها الموسوعة العربيّة وسؤالًا واحدًا: ما الحرف التالي؟ وبعد ساعتين وربع على حاسوب مجّانيّ كتبت كلمات عربيّة صحيحة. لم يعلّمها أحد كلمة، ولا قاعدة إملاء، ولا نحوًا. في هذه المحاضرة نكتب وصفة التدريب كاملة، ونرى ماذا تتعلّم الآلة أوّلًا، ومتى تحفظ بدل أن تتعلّم، وماذا يعطيها الحجم.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.6cm}>{\raggedleft\arraybackslash}p{7.2cm}>{\raggedleft\arraybackslash}p{3.6cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & ما الوصفة؟ & صفحات بالقرعة، خسارة هي الإنتروبيا المتقاطعة، آدم، إحماء، جيب التمام، قصّ. والخسارة الأولى معروفة سلفًا (المبرهنة \ref{thm:start}) & ماذا تتعلّم أوّلًا؟\\
+2 & ماذا تتعلّم أوّلًا؟ & تصعد درج جداول العدّ بالترتيب (المبرهنة \ref{thm:ladder})، والإملاء قبل المعنى & متى تحفظ؟\\
+3 & متى تحفظ؟ & حين يقلّ النصّ: الجدول أفضل ما يكون على دروسه (المبرهنة \ref{thm:table})، والآلة تحفظ & ماذا يعطي الحجم؟\\
+4 & ماذا يعطي الحجم؟ & من الحروف نفسها، الأكبر يأخذ أكثر، والثمن $6ND$ (المبرهنة \ref{thm:cost}) & هل لهذا قانون؟\\
+5 & ما الحدود؟ & بداية نسخ، وكلمات بلا معنى، ونرد عند كلّ حرف & كيف نضبط النرد؟\\\bottomrule
+\end{tabular}\end{center}
+
+الأحرف: $V=38$ عدد الرموز (فراغ ونقطة و$36$ حرفًا)، و$x_t$ الرمز في المكان $t$ من الصفحة، و$p_\theta(x\mid x_1,\ldots,x_t)$ احتمال الآلة، بأوزانها $\theta$، أن يكون $x$ هو الرمز التالي. $T=128$ عدد الدروس في الصفحة، و$B=32$ عدد الصفحات في الحزمة الصغيرة، و$m$ رقم خطوة التدريب. $\mathcal L$ متوسّط المفاجأة بالبتّ. $N$ عدد الأوزان، و$D$ عدد الدروس التي رأتها الآلة، و$C$ عدد العمليّات الحسابيّة. $\eta$ معدّل التعلّم، و$\boldsymbol g$ سهم المشتقّة. $k$ عدد الحروف من الماضي التي ينظر إليها جدول العدّ من المحاضرة التاسعة عشرة. والآلة نفسها آلة المحاضرة الماضية: $L=6$ طوابق، وطول السهم $d=256$، و$h=8$ رؤوس، و$N=4\,781\,568$ وزنًا.
+
+\section{الوصفة}
+\want{وصفة التدريب كاملة، بلا سرّ.}
+\textbf{النصّ والامتحان.} ويكيبيديا العربيّة بعد التنظيف: $222\,316\,693$ رمزًا. نحبس آخر ثلاثة ملايين للامتحان، فلا تراها الآلة أبدًا، ونتعلّم من الباقي. \textbf{الدرس.} نقطع من النصّ صفحة بالقرعة طولها $T+1=129$ رمزًا. بالقناع السببيّ من المحاضرة الماضية، كلّ رمز يسأل عن الذي بعده، فالصفحة $T=128$ درسًا في حساب واحد. ونأخذ $B=32$ صفحة معًا، فالخطوة الواحدة $BT=4096$ درسًا.
+
+\textbf{الخسارة.}
+\begin{equation}\label{eq:loss}\mathcal L(\theta)=\frac{1}{n}\sum_{t=1}^{n}\Big(-\log_2 p_\theta\big(x_{t+1}\mid x_1,\ldots,x_t\big)\Big).\end{equation}
+$n$ عدد الدروس، و$x_{t+1}$ الرمز الحقيقيّ التالي، و$-\log_2 p$ المفاجأة بالبتّ (المحاضرة التاسعة عشرة). فالخسارة متوسّط المفاجأة بالنصّ الحقيقيّ، واسمها الإنتروبيا المتقاطعة (\en{cross entropy}). ومعناها الفيزيائيّ: عدد البتّات التي يحتاجها من يرمّز النصّ بالآلة، لكلّ رمز. وفي الحاسوب نحسبها باللوغاريتم الطبيعيّ ونقسم على $\ln 2$.
+
+\textbf{الفحص الأوّل.} قبل أيّ درس نعرف ماذا يجب أن نرى. آلة لا تعرف شيئًا تعطي كلّ رمز $1/V$، فمفاجأتها $\log_2 V=\log_2 38=5.248$ بتّ. والآلة عند $m=0$ أعطت $5.372$، أكثر بقليل. والمبرهنة التالية تقول كم يجب أن تزيد.
+\begin{thm}[الخسارة الأولى]\label{thm:start}لتكن درجات الآلة $s_1,\ldots,s_V$ صغيرة، متوسّطها $\bar s$ وتباينها $\sigma^2=\frac1V\sum_j(s_j-\bar s)^2$، والرمز الصحيح $y$ لا علاقة له بالدرجات (كما في أوزان بالقرعة). فإلى الرتبة الثانية:
+$$\mathbb E\big[-\log_2 p_y\big]=\log_2 V+\frac{\sigma^2}{2\ln 2}.$$\end{thm}
+\begin{proof}$p_y=e^{s_y}/\sum_je^{s_j}$، فـ$-\ln p_y=\ln V+\ln\big(\frac1V\sum_je^{s_j}\big)-s_y$. ونفكّ الأسّيّة: $\frac1V\sum_je^{s_j}=1+\bar s+\frac12\overline{s^2}+O(s^3)$، و$\ln(1+u)=u-\frac{u^2}2+O(u^3)$، فيبقى $\bar s+\frac12(\overline{s^2}-\bar s^2)+O(s^3)=\bar s+\frac{\sigma^2}2+O(s^3)$. والرمز $y$ لا علاقة له بالدرجات، فمتوسّط $s_y$ هو $\bar s$، ويُحذف. ونقسم على $\ln2$.\end{proof}
+وعلى آلة جديدة بالقرعة: $\sigma^2=0.136$، فالمبرهنة تتوقّع $5.346$، والمقيس $5.372$. الزيادة إذن من ميل القرعة، لا من خطأ في البرنامج. ولو كانت البداية بعيدة عن $\log_2V$ بكثير، لكان في الآلة عيب قبل أن تتعلّم شيئًا.
+
+\textbf{الخطوة.} المشتقّة بالانتشار العكسيّ (المحاضرة الثانية عشرة)، ثمّ آدم (المحاضرة الرابعة عشرة) بالثابتين $\beta_1=0.9$ و$\beta_2=0.95$، مع تضاؤل الأوزان $0.1$ مفصولًا عن المشتقّة (\en{AdamW}) \cite{adamw}. والجديد ثلاثة أشياء:
+\begin{equation}\label{eq:lr}\eta(m)=\eta_{\max}\,\min\!\Big(1,\frac{m+1}{300}\Big)\Big[0.1+0.9\cdot\tfrac12\Big(1+\cos\frac{\pi m}{M}\Big)\Big],\qquad \boldsymbol g\leftarrow\boldsymbol g\,\min\!\Big(1,\frac{1}{\lVert\boldsymbol g\rVert}\Big).\end{equation}
+$\eta_{\max}=10^{-3}$ أكبر معدّل، و$M=16\,000$ عدد الخطوات كلّها. الحدّ الأوّل الإحماء (\en{warmup}) \cite{goyal}: في الخطوات الأولى لم يرَ آدم مشتقّات كثيرة، فتقديره لحجمها، الذي يقسم عليه، كثير الضجيج، وخطوته عمياء \cite{radam}. فنبدأ صغارًا ونكبر في $300$ خطوة. والحدّ الثاني النزول على نصف موجة جيب التمام (\en{cosine decay}) \cite{sgdr} حتّى عُشر القيمة: خطوات كبيرة للسفر في أوّل الطريق، وصغيرة للوصول، حين يصير الضجيج في المشتقّة أكبر من ميلها. والثالث قصّ المشتقّة (\en{gradient clipping}) \cite{pascanu}: إذا طال السهم فوق الواحد قصّرناه إلى الواحد، والاتّجاه باقٍ، لأنّ الضرب في عدد موجب لا يغيّر الاتّجاه. فحزمة غريبة واحدة لا ترمي الأوزان بعيدًا.
+
+\textbf{كم رأت؟} $M\,B\,T=16\,000\times4096=6.55\times10^{7}$ درسًا، أي $0.30$ من النصّ. وكلّ صفحة في مكان بالقرعة، فعدد المرّات التي يكون فيها رمز ما سؤالًا قريب من توزيع بواسون بمتوسّط $0.30$، واحتمال ألّا يُسأل عنه أبدًا $e^{-0.30}\approx0.74$. ثلاثة أرباع النصّ لم تُسأل عنها الآلة قطّ. فكلّ صفحة جديدة تقريبًا، وهذا ما سنحتاجه في القسم الثالث.
+
+\section{الدرج}
+\want{أن نرى ماذا تتعلّم الآلة أوّلًا.}
+في المحاضرة التاسعة عشرة بنينا جداول تعدّ: جدول $k$ ينظر إلى آخر $k$ رموز ويعطي ما تبعها في النصّ، مع تنعيم \en{Witten--Bell}. عددناها في أوّل مئة مليون رمز، وسألناها هنا الامتحان نفسه الذي تُسأل عنه الآلة، بالرموز نفسها. فصارت درجات (الشكل \ref{fig:stairs}). ولماذا هي درج ينزل؟
+\begin{thm}[الدرج]\label{thm:ladder}لتكن $H_k=H(X_{t+1}\mid X_{t-k+1},\ldots,X_t)$ إنتروبيا الرمز التالي إذا عُرفت آخر $k$ رموز. فـ$H_{k+1}\le H_k$. وكلّ نموذج $q$ لا ينظر إلّا إلى آخر $k$ رموز، خسارته المتوقّعة على النصّ $H_k+\mathbb E\,D_{\mathrm{KL}}\ge H_k$.\end{thm}
+\begin{proof}لتكن $Y$ الرموز الـ$k$ الأخيرة و$Z$ الرمز الذي قبلها. $H(X|Y)-H(X|Y,Z)=\sum p(x,y,z)\log\frac{p(x|y,z)}{p(x|y)}$، وهو متوسّط على $(y,z)$ لتباعد \en{Kullback--Leibler} بين $p(\cdot|y,z)$ و$p(\cdot|y)$، والتباعد لا يكون سالبًا (متباينة \en{Gibbs}: $-\sum p\log\frac qp\ge-\log\sum q=0$ من تقعّر اللوغاريتم). وأمّا النموذج: $-\sum_xp(x|y)\log q(x|y)=H(p(\cdot|y))+D_{\mathrm{KL}}(p\|q)$، ونأخذ المتوسّط على $y$.\end{proof}
+المعنى: كلّ حرف إضافيّ من الماضي لا يضرّ، ولكنّ فائدته تقلّ. والآلة تتجاوز الجداول بالترتيب: $k=0$ بعد $30$ خطوة، ثمّ $k=1$ بعد $300$، ثمّ $800$ و$1600$ و$3600$ و$4800$، وتتجاوز $k=6$ عند $6000$ خطوة. الجداول المقيسة ليست $H_k$ تمامًا (عُدّت في نصّ محدود)، ولذلك لا نقول إنّ الآلة تستعمل بالضبط $k+1$ حرف عند تجاوز الدرجة $k$. لكنّ الترتيب نفسه يقول إنّها تأخذ القريب أوّلًا. وفي النهاية $\mathcal L=2.004$ بتّ لكلّ رمز. وعلى امتحان المحاضرة التاسعة عشرة نفسه (آخر مليون رمز): $1.964$، وأفضل جدول هناك $2.171$، وأفضل شبكة $2.072$، وكلّ منهما رأى نحو مئة مليون رمز، والآلة رأت $6.6\times10^7$.
+
+\fig{.72}{stairs}{مفاجأة الامتحان $\mathcal L$ للآلة ($N=4.8\times10^6$) مع رقم الخطوة $m$، والخطوط المنقّطة جداول العدّ التي تنظر إلى $k$ رموز من الماضي، سُئلت عن الرموز نفسها. الدوائر: أوّل خطوة قيست تحت الجدول $k$.}{fig:stairs}
+
+\textbf{أوّل الكلمة وداخلها.} نقسم المفاجأة قسمين: الرمز الذي بعد فراغ، والرموز داخل الكلمة (الشكل \ref{fig:parts}). داخل الكلمة نزلت من $4.38$ (عند $m=30$) إلى $2.10$، وفي أوّلها من $3.94$ إلى $3.11$ فقط. داخل الكلمة السؤال إملاء: البقيّة يحدّدها ما سبق من الكلمة. وأوّل الكلمة اختيار للكلمة التالية، وهذا يحتاج إلى معنى. وفي أوّل التدريب العكس: أوّل الكلمة أسهل، لأنّ «ا» من «ال» أكثر الحروف بعد الفراغ، وهو أوّل ما يُعرف.
+
+\fig{.72}{parts}{مفاجأة الامتحان $\mathcal L$ عند أوّل حرف من الكلمة وعند الحروف داخلها، مع رقم الخطوة $m$.}{fig:parts}
+
+\textbf{المطابقة.} $16$ اسمًا مؤنّثًا بالتاء المربوطة («المدينة»)، و$16$ مذكّرًا («البيت»)، و$8$ صفات بلا تائها («جميل»). نعطي الآلة «. الاسم الصفة» ونسأل: أيّهما أرجح بعدها، «ة» أم الفراغ؟ والجواب صحيح إذا رجّحت «ة» بعد المؤنّث والفراغ بعد المذكّر. $A$ نصيب الأجوبة الصحيحة من $256$. بعد الخطوات الأولى $A=0.5$ تمامًا: الآلة ترجّح الفراغ دائمًا، فتصيب نصف الأسئلة. وبعد $4000$ خطوة $A=0.89$، وفي النهاية $A=0.95$ (الشكل \ref{fig:agree}). المطابقة في التذكير والتأنيث جاءت من الأمثلة وحدها. والمنحنى متعرّج، لأنّ $256$ سؤالًا عيّنة صغيرة.
+
+\fig{.72}{agree}{نصيب الأجوبة الصحيحة $A$ في اختبار المطابقة، مع رقم الخطوة $m$.}{fig:agree}
+
+\section{الحفظ}
+\want{أن نعرف متى تحفظ الآلة بدل أن تتعلّم.}
+الآلة نفسها والوصفة نفسها، لكن بمليون رمز فقط، و$8000$ خطوة. فرأت كلّ رمز نحو $33$ مرّة. عند $m=3000$ الامتحان في أحسنه، $2.600$، ثمّ يفترق المنحنيان: الدروس إلى $1.414$ والامتحان إلى $3.194$ (الشكل \ref{fig:memory}). إنّه فرط التخصيص من المحاضرة العاشرة. وعلى امتحان المحاضرة التاسعة عشرة صارت $3.220$، وجدول يعدّ في المليون نفسه أعطى $2.733$.
+\begin{thm}[الجدول أفضل ما يكون على دروسه]\label{thm:table}بين كلّ النماذج التي تنظر إلى آخر $k$ رموز، أقلّ خسارة على النصّ المعدود هي خسارة العدّ نفسه، $q(x|c)=n(c,x)/n(c)$، وتساوي الإنتروبيا الشرطيّة لهذا النصّ.\end{thm}
+\begin{proof}$n$ مجموع الدروس. الخسارة $\frac1n\sum_c n(c)\big[-\sum_x f(x|c)\log q(x|c)\big]$ مع $f=n(c,x)/n(c)$. وما بين القوسين $H(f(\cdot|c))+D_{\mathrm{KL}}(f\|q)$ كما في المبرهنة \ref{thm:ladder}، وأصغره عند $q=f$.\end{proof}
+فإذا كبر $k$ حتّى صار كلّ ماضٍ فريدًا في النصّ، صار $f$ واحدًا عند الرمز الذي جاء وصفرًا عند غيره، وخسارة الدروس صفرًا. هذا هو الحفظ الكامل. وآلة بأربعة ملايين وزن تستطيع أن تقترب منه في مليون رمز، فتنزل الدروس، ويصعد الامتحان. والدواء: أن نتوقّف عند أحسن امتحان (المحاضرة العاشرة)، أو أن نعطيها نصًّا أكثر. وفي التدريب الكبير لم يفترق المنحنيان، لأنّ ثلاثة أرباع النصّ لم تُسأل عنها الآلة. بل الامتحان أقلّ قليلًا من الدروس: نصّه من آخر الموسوعة، ويبدو أنّه أسهل. ولا نستنتج من الفرق شيئًا غير هذا.
+
+\fig{.72}{memory}{مفاجأة الدروس ومفاجأة الامتحان $\mathcal L$ مع رقم الخطوة $m$، لتدريب بمليون رمز (متّصل) ولتدريب بالنصّ كلّه (متقطّع). الدائرة: أحسن امتحان.}{fig:memory}
+
+\section{حجم الآلة}
+\want{أن نعرف ماذا يعطينا الحجم.}
+ثلاث آلات، والرموز نفسها والخطوات نفسها: $N=110\,720$ ($L=2$، $d=64$)، و$814\,592$ ($L=4$، $d=128$)، و$4\,781\,568$ ($L=6$، $d=256$). وقفت عند $2.646$ و$2.278$ و$2.004$ (الشكل \ref{fig:sizes}). الأكبر أخذ من الحروف نفسها أكثر. وكلّ ضرب لـ$N$ في ستّة أو سبعة أنزل الخسارة قطعة أصغر قليلًا من التي قبلها. هل لهذا قانون؟ هذا سؤال المحاضرة السابعة والعشرين.
+\begin{thm}[الثمن]\label{thm:cost}في آلة أكثر أوزانها في جداول تضرب الأسهم، عدد العمليّات لدرس واحد في الذهاب $2N$، وفي العودة $4N$، فتدريب على $D$ درس يكلّف $C\approx6ND$.\end{thm}
+\begin{proof}كلّ وزن $W_{ij}$ في $\boldsymbol y=W\boldsymbol x$ يدخل في ضرب وجمع، فالذهاب $2N$. وفي العودة نحتاج $\partial/\partial\boldsymbol x=W\T\partial/\partial\boldsymbol y$ (ضرب وجمع لكلّ وزن) و$\partial/\partial W=(\partial/\partial\boldsymbol y)\,\boldsymbol x\T$ (ضرب وجمع لكلّ وزن)، فالعودة $4N$.\end{proof}
+وفي الانتباه عمل لا وزن له، نحو $6LTd$ لكلّ درس \cite{kaplan}: عندنا $6\times6\times128\times256\approx1.2\times10^6$، و$6N\approx2.9\times10^7$، فهو نحو $4$ من مئة. والآلة الكبيرة: $C\approx6\times4.78\times10^6\times6.55\times10^7\approx1.9\times10^{15}$ عمليّة، في $2.3$ ساعة على حاسوب مجّانيّ بأربع نوى.
+
+\fig{.72}{sizes}{مفاجأة الامتحان $\mathcal L$ مع رقم الخطوة $m$ لثلاث آلات عدد أوزانها $N$، تعلّمت من الرموز نفسها.}{fig:sizes}
+
+\section{الحدود}
+\textbf{النسخ.} رأس الاستقراء (المحاضرة الثانية والعشرون) ينسخ ما جاء بعد المرّة الأولى \cite{olsson}. نختبره: $24$ حرفًا بالقرعة من $36$، ثمّ نكرّرها، ونعدّ الإصابات في النسخة الثانية. الناسخ الكامل يصيب كلّها، والتخمين يصيب $1/36\approx0.028$. والآلة: $0.085$، نحو ثلاثة أضعاف التخمين. فيها بداية نسخ، ولا نسخ. والسبب المحتمل أنّ حروفًا بالقرعة لا تأتي في الموسوعة أبدًا، فهي بعيدة عمّا تعلّمته، ولم تتدرّب الآلة طويلًا. لا ندّعي أكثر من هذا.
+
+\textbf{المعنى.} ما تكتبه كلمات صحيحة في أكثرها، وجمل بلا معنى. وهذا يوافق ما رأيناه في أوّل الكلمة: الإملاء جاء، والمعنى لم يأتِ.
+
+\textbf{النرد.} في كلّ ما كتبته الآلة رمينا نردًا بحسب احتمالاتها عند كلّ رمز. وكيف نضبطه هو سؤال المحاضرة القادمة.
+
+\section*{الأفكار كلّها}
+\begin{enumerate}
+\item \textbf{النصّ نفسه هو المعلّم.} كلّ رمز سؤال وجواب، والخسارة \eqref{eq:loss} متوسّط المفاجأة.
+\item \textbf{نعرف البداية قبل أن نبدأ:} $\log_2V$ وزيادة صغيرة يحسبها تباين الدرجات (المبرهنة \ref{thm:start}).
+\item \textbf{الوصفة} آدم مع تضاؤل الأوزان، وإحماء، ونزول على جيب التمام، وقصّ للمشتقّة \eqref{eq:lr}.
+\item \textbf{القريب قبل البعيد:} الآلة تصعد درج الجداول بترتيبه (المبرهنة \ref{thm:ladder})، والإملاء قبل المعنى.
+\item \textbf{الحفظ} يأتي حين يقلّ النصّ: الجدول أفضل ما يكون على دروسه، ولا شيء يمنع الآلة من أن تصير جدولًا (المبرهنة \ref{thm:table}).
+\item \textbf{الثمن} $C\approx6ND$، والأكبر يأخذ من الحروف نفسها أكثر.
+\end{enumerate}
+
+\section*{مسائل}
+\begin{enumerate}
+\item \textbf{الخسارة الأولى.} في \en{GPT-2} جدول القطع $V=50\,257$. كم تكون الخسارة الأولى بالبتّ، وباللوغاريتم الطبيعيّ؟ وكم تزيد إذا كان تباين الدرجات $0.1$؟
+\item \textbf{درجة في الدرج.} احسب $H_0$ و$H_1$ لنصّ من رمزين «ا» و«ب» يتبع كلّ «ا» فيه «ب» دائمًا، ويتبع «ب» أحدهما بالتساوي. وتحقّق من $H_1\le H_0$.
+\item \textbf{كم لم ترَ؟} في التدريب الكبير، ما احتمال ألّا يُسأل عن رمز معيّن أبدًا؟ وفي تدريب المليون رمز؟ تحقّق بمحاكاة.
+\item \textbf{القصّ.} سهم المشتقّة $(3,4)$. ما هو بعد القصّ إلى الواحد؟ وما الزاوية بينهما؟
+\item \textbf{جدول المعدّل.} احسب $\eta$ عند $m=0$ و$m=299$ و$m=8000$ و$m=16\,000$ من \eqref{eq:lr}. وما متوسّطه على التدريب كلّه، تقريبًا؟
+\item \textbf{ثمن \en{GPT-3}.} $N=1.75\times10^{11}$، و$D=3\times10^{11}$ قطعة. احسب $C$ بالمبرهنة \ref{thm:cost}، وقارن بالعدد المنشور.
+\item \textbf{الجدول يحفظ.} في النصّ «ابابابب»، ما خسارة جدول $k=1$ على دروسه، وما خسارة جدول $k=5$؟
+\item \textbf{برمجة.} اكتب حلقة التدريب كاملة لآلة المحاضرة الماضية، بالوصفة \eqref{eq:lr}، وافحص الخسارة الأولى قبل أن تبدأ.
+\end{enumerate}
+
+\section*{الحلول}
+\begin{enumerate}
+\item $\log_2 50\,257=15.62$ بتّ، و$\ln50\,257=10.82$. وهذا العدد يراه كلّ من درّب \en{GPT-2}: إذا لم تبدأ الخسارة قربه، ففي البرنامج عيب. والزيادة $\sigma^2/(2\ln2)=0.072$ بتّ، أو $\sigma^2/2=0.05$ باللوغاريتم الطبيعيّ.
+\item النصّ سلسلة \en{Markov} حالتاها «ا» و«ب». ليكن $\pi_{\text{ا}}$ و$\pi_{\text{ب}}$ نصيب كلّ رمز على المدى الطويل. لا يأتي «ا» إلّا بعد «ب»، وبنصف احتمال، فـ$\pi_{\text{ا}}=\frac12\pi_{\text{ب}}$، ومع $\pi_{\text{ا}}+\pi_{\text{ب}}=1$ يكون $\pi_{\text{ا}}=1/3$ و$\pi_{\text{ب}}=2/3$. فـ$H_0=-\frac13\log_2\frac13-\frac23\log_2\frac23=0.918$ بتّ. و$H_1=\pi_{\text{ا}}\cdot0+\pi_{\text{ب}}\cdot1=0.667$: بعد «ا» لا مفاجأة، وبعد «ب» بتّ كامل. فـ$H_1<H_0$. والعدّ في نصّ من مليون رمز يولّده البرنامج يعطي القيمتين إلى ثلاث خانات.
+\item الرمز يُسأل عنه في صفحة إذا وقع بين أوّل رمز وآخره، واحتمال ذلك $T/N_{\text{text}}$ في كلّ صفحة. ومع $512\,000$ صفحة، عدد المرّات قريب من بواسون بمتوسّط $\lambda=0.30$، فالاحتمال $e^{-\lambda}=0.74$. وفي المليون رمز $\lambda=33$ و$e^{-\lambda}\approx6\times10^{-15}$. والمحاكاة (\en{problems.py}): $0.742$.
+\item الطول $5$، فالسهم بعد القصّ $(0.6,0.8)$، والزاوية صفر: الضرب في $1/5$ لا يغيّر الاتّجاه.
+\item $\eta(0)=0.0033$، و$\eta(299)=0.999$ (انتهى الإحماء تقريبًا)، و$\eta(8000)=0.55$، و$\eta(16\,000)=0.10$ (بوحدة $10^{-3}$). ومتوسّط جيب التمام على نصف موجة صفر، فالمتوسّط قريب من $0.1+0.45=0.55$، والإحماء ينقصه قليلًا: المحسوب $0.54$.
+\item $C=6\times1.75\times10^{11}\times3\times10^{11}=3.15\times10^{23}$. والمنشور $3.14\times10^{23}$ \cite{gpt3}. فالمبرهنة تكفي لتقدير ثمن أكبر النماذج.
+\item جدول $k=1$ له ستّة دروس: (ا$\to$ب) ثلاث مرّات، و(ب$\to$ا) مرّتين، و(ب$\to$ب) مرّة. بعد «ا» دائمًا «ب»، فالمفاجأة صفر. وبعد «ب» يأتي «ا» بنصيب $2/3$ و«ب» بنصيب $1/3$، ومفاجأة كلّ درس $-\log_2$ نصيبه. فالمتوسّط $\frac16\big[2\log_2\frac32+\log_23\big]=0.459$ بتّ. وجدول $k=5$ له درسان، ماضيهما «ابابا» و«باباب»، وكلّ ماضٍ جاء مرّة واحدة، فالجدول يعطي ما بعده بنصيب واحد، والمفاجأة $0$. حفظ كامل، ولا يعرف شيئًا عن نصّ آخر.
+\item
+\begin{english}\begin{lstlisting}
+import math, torch
+from gpt import GPT                                         # the machine of Lecture 23
+def train(Z, M=16000, B=32, T=128, lr=1e-3):                # Z: long tensor of the text (symbols 0..37)
+    f = GPT(38, T, 256, 8, 6)
+    page = lambda: torch.stack([Z[i:i + T + 1] for i in torch.randint(0, len(Z) - T - 1, (B,))])
+    with torch.no_grad(): print(f.loss(page()).item() / math.log(2), 'should be near', math.log2(38))
+    opt = torch.optim.AdamW(f.parameters(), lr, betas=(.9, .95), weight_decay=.1)
+    eta = lambda m: min(1, (m + 1) / 300) * (.1 + .9 * .5 * (1 + math.cos(math.pi * m / M)))
+    sch = torch.optim.lr_scheduler.LambdaLR(opt, eta)
+    for m in range(M):
+        loss = f.loss(page()); opt.zero_grad(); loss.backward()
+        torch.nn.utils.clip_grad_norm_(f.parameters(), 1.0)  # the clipping of (2)
+        opt.step(); sch.step()
+    return f
+\end{lstlisting}\end{english}
+وهو نفسه \en{sim/train.py} بلا الاختبارات، فيه كلّ ما في الفيلم.
+\end{enumerate}
+
+\section*{معجم الأسماء}
+الرموز: \en{A} المعاجم الموحّدة (\en{ALECSO})، و\en{D} مجمع دمشق، و\en{S} معجم «سوار»، و\en{I} معجم صندوق النقد \cite{arabterm}. والشرطة: لم نجد الاسم فيها، فأخذنا المستعمل في الكتب والأبحاث.
+\begin{center}\small\begin{tabular}{@{}rllrll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+الإنتروبيا المتقاطعة & \en{cross entropy} & \en{--} & الحزمة الصغيرة & \en{mini-batch} & \en{--}\\
+الإحماء & \en{warmup} & \en{--} & النزول على جيب التمام & \en{cosine decay} & \en{--}\\
+قصّ المشتقّة & \en{gradient clipping} & \en{--} & تضاؤل الأوزان & \en{weight decay} & \en{--}\\
+فرط التخصيص & \en{overfitting} & \en{S} & التوقّف المبكّر & \en{early stopping} & \en{--}\\
+رأس الاستقراء & \en{induction head} & \en{--} & تباعد كولباك ولايبلر & \en{Kullback-Leibler divergence} & \en{--}\\
+سلسلة ماركوف & \en{Markov chain} & \en{S} & نموذج لغويّ & \en{language model} & \en{S}\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{adamw} I. Loshchilov, F. Hutter, \emph{Decoupled weight decay regularization}, ICLR (2019), \href{https://arxiv.org/abs/1711.05101}{arXiv:1711.05101}.
+\bibitem{goyal} P. Goyal \emph{et al.}, \emph{Accurate, large minibatch SGD: training ImageNet in 1 hour} (2017), section 2.2, \href{https://arxiv.org/abs/1706.02677}{arXiv:1706.02677}.
+\bibitem{radam} L. Liu \emph{et al.}, \emph{On the variance of the adaptive learning rate and beyond}, ICLR (2020), \href{https://arxiv.org/abs/1908.03265}{arXiv:1908.03265}.
+\bibitem{sgdr} I. Loshchilov, F. Hutter, \emph{SGDR: stochastic gradient descent with warm restarts}, ICLR (2017), eq. (5), \href{https://arxiv.org/abs/1608.03983}{arXiv:1608.03983}.
+\bibitem{pascanu} R. Pascanu, T. Mikolov, Y. Bengio, \emph{On the difficulty of training recurrent neural networks}, ICML (2013), algorithm 1, \href{https://arxiv.org/abs/1211.5063}{arXiv:1211.5063}.
+\bibitem{kaplan} J. Kaplan \emph{et al.}, \emph{Scaling laws for neural language models} (2020), table 1 and eq. (2.1), \href{https://arxiv.org/abs/2001.08361}{arXiv:2001.08361}.
+\bibitem{olsson} C. Olsson \emph{et al.}, \emph{In-context learning and induction heads} (2022), \href{https://arxiv.org/abs/2209.11895}{arXiv:2209.11895}.
+\bibitem{gpt3} T. B. Brown \emph{et al.}, \emph{Language models are few-shot learners}, NeurIPS (2020), table D.1, \href{https://arxiv.org/abs/2005.14165}{arXiv:2005.14165}.
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}
+\end{english}\end{thebibliography}
+\end{document}
