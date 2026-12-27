@@ -1,0 +1,213 @@
+% notes.tex: written notes of Lecture 21 of the course on artificial intelligence (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\newcommand{\h}{\mathbf h}\newcommand{\g}{\mathbf g}\newcommand{\vel}{\mathbf v}\newcommand{\num}[1]{#1}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 21}}\fancyhead[L]{\small\textarabic{كلّ كلمة تسأل}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\newcommand{\vh}{\hat v}\newcommand{\rb}{\bar r}\newcommand{\vb}{\bar v}\newcommand{\ev}{\mathbf e}\newcommand{\T}{^{\top}}\newcommand{\pa}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\dd}{\mathbf d}\newcommand{\qq}{\mathbf q}\newcommand{\gb}{\mathbf g}\newcommand{\lmax}{\lambda_{\max}}\newcommand{\lmin}{\lambda_{\min}}
+\newcommand{\rl}[1]{\left[#1\right]_{+}}
+
+
+\newcommand{\dl}{\boldsymbol\delta}\newcommand{\s}{\mathbf s}
+\newcommand{\gB}{\g_{B}}\newcommand{\cE}[1]{\left\langle #1\right\rangle}\newcommand{\sg}{\sigma_{g}}
+\begin{center}{\LARGE\bfseries كلّ كلمة تسأل}\\[7pt]{\large الذكاء الاصطناعيّ من الصفر (\en{Artificial intelligence from zero})، المحاضرة 21}\end{center}
+
+\section*{خريطة المحاضرة}
+لم تدخل الحقيبة في السيّارة لأنّها كبيرة. من الكبيرة؟ الحقيبة. ولو قلنا «لأنّها صغيرة»، صارت السيّارة. كلمة «لأنّها» لم تتغيّر ولا مكانها، ومعناها انتقل. هذا نوع من الامتحانات وُضع للآلات عام 2012 باسم \en{Winograd schema} \cite{levesque}، وبقي صعبًا عليها سنين \cite{defeat}. وسهم الكلمة من المحاضرة السابعة عشرة لا يكفي له، فهو سهم واحد في كلّ جملة. نحتاج إلى كلمة تنظر حولها قبل أن تقرّر معناها.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.0cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{3.8cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & كيف تقرأ كلّ كلمة كلّ الكلمات؟ & الانتباه الذاتيّ، في خطوة واحدة. ونضيف ولا نستبدل (المبرهنة \ref{thm:melt}) & وأين الترتيب؟\\
+2 & من يخبرها بالترتيب؟ & ساعة على كلّ كلمة: الخطوة دوران، والجداء مسافة (المبرهنة \ref{thm:clock}) & ماذا لو كان لها سؤالان؟\\
+3 & لماذا رؤوس كثيرة؟ & رأس واحد متوسّط واحد، فلا يجيب عن سؤالين (المبرهنة \ref{thm:one}) & وسؤال ينتظر جوابًا؟\\
+4 & من الكبيرة؟ & نظرة واحدة برأس واحد لا تكفي (المبرهنة \ref{thm:look})، ونظرتان تكفيان & ما الحساب؟\\
+5 & كم ندفع؟ & العمل $n^2$، والانتظار خطوة واحدة & كيف نبني برجًا؟\\\bottomrule
+\end{tabular}\end{center}
+
+الأحرف: $n$ عدد الكلمات في الجملة، و$t$ مكان الكلمة التي تسأل، و$s$ مكان الكلمة التي تجيب. $\boldsymbol x_t$ سهم الكلمة، من $d$ عددًا. $\boldsymbol q_t,\boldsymbol k_t,\boldsymbol v_t$ سؤالها ومفتاحها وقيمتها. $a_{ts}$ وزن الكلمة $s$ عند الكلمة $t$. $\boldsymbol y_t$ ما سمعته $t$. $\boldsymbol p_t$ سهم المكان. $h$ عدد الرؤوس. $N$ عدد الأسماء في المعجم.
+
+\section{كلّ كلمة تسأل}
+\want{أن تعرف كلّ كلمة جملتها.}
+في المحاضرة العشرين كان السائل واحدًا (الكاتب) والأدراج كثيرة. الآن كلّ درج يسأل. كاجتماع حول طاولة: كلّ ضيف معه سؤال في ذهنه، وبطاقة على صدره، وخبر يقوله لمن يسأل. والكلمة تصنع الثلاثة من سهمها:
+\begin{equation}\label{eq:qkv}\boldsymbol q_t=W_q\boldsymbol x_t,\qquad\boldsymbol k_t=W_k\boldsymbol x_t,\qquad\boldsymbol v_t=W_v\boldsymbol x_t.\end{equation}
+الجداول $W_q,W_k,W_v$ نفسها لكلّ الكلمات، فعددها لا يزيد مع طول الجملة. ثمّ تسأل كلّ كلمة الجملة كلّها، ونفسها أيضًا:
+\begin{equation}\label{eq:self}\boldsymbol y_t=\sum_{s=1}^{n}a_{ts}\,\boldsymbol v_s,\qquad a_{ts}=\frac{e^{\boldsymbol q_t\cdot\boldsymbol k_s/\sqrt d}}{\sum_{u=1}^{n}e^{\boldsymbol q_t\cdot\boldsymbol k_u/\sqrt d}}.\end{equation}
+واسم هذا الانتباه الذاتيّ (\en{self-attention}): السؤال والجواب من الجملة نفسها. وهي معادلة المحاضرة الماضية، مكتوبة $n$ مرّة. ضع الأسئلة صفوفًا في جدول $Q$، والمفاتيح في $K$، والقيم في $V$، تصر سطرًا واحدًا \cite{vaswani}:
+\begin{equation}\label{eq:matrix}Y=\operatorname{softmax}\!\left(\frac{QK^{\mathsf T}}{\sqrt d}\right)V.\end{equation}
+$QK^{\mathsf T}$ جدول $n\times n$: الصفّ من يسأل، والعمود من يجيب. والعظمى اللّيّنة تعمل في كلّ صفّ وحده، فمجموع كلّ صفّ $1$. والضرب في $V$ يأخذ المتوسّط الموزون لكلّ صفّ.
+
+\textbf{خطوة واحدة.} لا صفّ في \eqref{eq:matrix} يحتاج إلى صفّ آخر. شبكة المحاضرة الثامنة عشرة تقرأ $1000$ كلمة في $1000$ خطوة، كلّ واحدة تنتظر التي قبلها. وهنا يُحسب الجميع معًا. ولهذا نزعت ورقة عام 2017 الذاكرة كلّها وأبقت النظر، وعنوانها «الانتباه كلّ ما تحتاج إليه» \cite{vaswani}.
+
+\textbf{نضيف ولا نستبدل.} بعد النظر:
+\begin{equation}\label{eq:add}\boldsymbol x_t\leftarrow\boldsymbol x_t+\boldsymbol y_t.\end{equation}
+لماذا لا نكتفي بـ$\boldsymbol y_t$؟ لأنّ المتوسّط يقرّب الجميع بعضهم من بعض:
+\begin{thm}[المتوسّطات تذيب الفروق]\label{thm:melt}ليكن كلّ $a_{ts}\ge\delta>0$، ومجموع كلّ صفّ $1$، و$y_t=\sum_sa_{ts}x_s$ لعدد واحد من أعداد السهم. فالمدى بعد النظرة، أي أكبر قيمة ناقص أصغر قيمة، لا يزيد على $(1-n\delta)$ مرّة المدى قبلها. وبعد $\ell$ نظرات: $(1-n\delta)^\ell$.\end{thm}
+\begin{proof}خذ كلمتين $t$ و$u$، وليكن $m_s=\min(a_{ts},a_{us})\ge\delta$. الجزء المشترك $\sum_sm_sx_s$ يُحذف من الفرق: $y_t-y_u=\sum_s(a_{ts}-m_s)x_s-\sum_s(a_{us}-m_s)x_s$. والأوزان الباقية في كلّ مجموع موجبة ومجموعها $1-\sum_sm_s$. فالمجموع الأوّل لا يزيد على $(1-\sum m_s)\max x$، والثاني لا يقلّ عن $(1-\sum m_s)\min x$. فالفرق لا يزيد على $(1-\sum_sm_s)(\max x-\min x)$، و$\sum_sm_s\ge n\delta$.\end{proof}
+\physics{هذه معادلة الحرارة على شبكة. كلّ نقطة تأخذ متوسّط ما حولها، فتذوب الفروق أسّيًّا، والنهاية حرارة واحدة. الجمع في \eqref{eq:add} يحفظ ما كان: التغيير صغير، والكلمة تبقى نفسها.}
+\fig{.55}{melt.pdf}{كم تتشابه الكلمات، مع عدد النظرات، قبل أيّ تعلّم: متوسّط جيب التمام بين سهمي كلمتين ($12$ كلمة، $d=64$، $40$ شبكة من القرعة، بجداول $W$). لو استبدلنا السهم بما سمعه، صارت الكلمات سهمًا واحدًا بعد نظرتين. ولو أضفنا، بقيت مختلفة.}{fig:melt}
+الشكل \ref{fig:melt} تجربة هذا مع الجداول كلّها. والظاهرة معروفة: برهن باحثون عام 2021 أنّ النظر وحده، بلا إضافة، يفقد الفروق أسرع من الأسّيّ مع العمق \cite{dong}.
+\nextstep{المتوسّط لا يعرف المقاعد. من يخبره؟}
+
+\section{من يخبرها بالترتيب؟}
+\want{أن نسدّد دين المحاضرة الماضية.}
+\begin{thm}[تبديل الكلمات يبدّل الأجوبة فقط]\label{thm:perm}بدّل صفوف $X$ بأيّ ترتيب، فتتبدّل صفوف $Y$ في \eqref{eq:matrix} بالترتيب نفسه، ولا يتغيّر فيها عدد.\end{thm}
+\begin{proof}ليكن $\Pi$ جدول التبديل. $X\to\Pi X$ يعطي $Q\to\Pi Q$ و$K\to\Pi K$ و$V\to\Pi V$. فالدرجات $\Pi QK^{\mathsf T}\Pi^{\mathsf T}$، والعظمى اللّيّنة تعمل في كلّ صفّ، فالأوزان $\Pi A\Pi^{\mathsf T}$. والجواب $\Pi A\Pi^{\mathsf T}\Pi V=\Pi AV$، لأنّ $\Pi^{\mathsf T}\Pi=1$.\end{proof}
+فكلمة «الكلب» تخرج بالسهم نفسه من «عضّ الكلب الرجل» ومن «عضّ الرجل الكلب». العلاج أن نكتب المكان على الكلمة: $\boldsymbol x_t=\boldsymbol e_t+\boldsymbol p_t$، و$\boldsymbol e_t$ سهم الكلمة، و$\boldsymbol p_t$ سهم المكان. ولا نكتب الرقم $t$ نفسه، فالمكان الألف عدد ضخم يدفن الكلمة. الساعة أذكى: ثلاثة عقارب صغيرة تكتب كلّ لحظة في اليوم، السريع يفرّق بين القريب، والبطيء بين البعيد. فنعطي كلّ مكان ساعة من $d/2$ عقربًا:
+\begin{equation}\label{eq:clock}\boldsymbol p_t=(\sin\omega_1t,\ \cos\omega_1t,\ \sin\omega_2t,\ \cos\omega_2t,\ \ldots),\qquad\omega_i=10\,000^{-2(i-1)/d}.\end{equation}
+$\omega_i$ سرعة العقرب $i$: الأوّل يدور راديانًا في الخطوة، والأخير لا يكمل دورة في عشرات الآلاف. وكلّ عقرب عددان، موضع طرفه. واسمه ترميز الموضع (\en{positional encoding}) \cite{vaswani}.
+\begin{thm}[الخطوة دوران، والجداء مسافة]\label{thm:clock}\begin{enumerate}
+\item لكلّ $r$ يوجد جدول واحد $R_r$، لا يعتمد على $t$، فيه $\boldsymbol p_{t+r}=R_r\boldsymbol p_t$ لكلّ $t$.
+\item $\boldsymbol p_t\cdot\boldsymbol p_s=\sum_{i=1}^{d/2}\cos\omega_i(t-s)$، ولا يعتمد إلّا على المسافة.
+\item رأس سؤاله $R_{-1}\boldsymbol p_t$ ومفاتيحه $\boldsymbol p_s$ له أكبر درجة عند $s=t-1$ وحده، أيًّا كان $t$.\end{enumerate}\end{thm}
+\begin{proof}(1) من جمع الزوايا:
+$$\begin{aligned}\sin\omega(t+r)&=\cos\omega r\,\sin\omega t+\sin\omega r\,\cos\omega t\\\cos\omega(t+r)&=\cos\omega r\,\cos\omega t-\sin\omega r\,\sin\omega t\end{aligned}$$
+فكلّ عقرب يُضرب في جدول دوران $2\times2$ زاويته $\omega r$، و$R_r$ هذه الجداول على القطر. (2) $\sin\omega t\sin\omega s+\cos\omega t\cos\omega s=\cos\omega(t-s)$، ونجمع على العقارب. (3) الدرجة $\sum_i\cos\omega_i(t-1-s)$، وأكبر قيمة ممكنة $d/2$ تحتاج إلى أن يكون كلّ حدّ $1$. و$\omega_1=1$، و$\cos k=1$ لعدد صحيح $k$ فقط حين $k=0$، لأنّ $2\pi$ غير نسبيّ.\end{proof}
+فـ«الذي قبلي» يُكتب بجدول أوزان واحد يصلح لكلّ الأماكن. وفي الحساب ($d=64$، $400$ مكان) وجد الرأس المكتوب باليد الكلمة السابقة كلّ مرّة، وتحقّقت المساواتان إلى $10^{-13}$.
+\fig{.55}{dist.pdf}{جداء سهمي مكانين مقسومًا على أكبر قيمة، مع المسافة $t-s$، لساعة من $32$ عقربًا ($d=64$).}{fig:dist}
+\physics{الموجة تكتب موضعها في طورها. والطور وحده لا يقاس، والذي يقاس فرق الطور، لأنّ إزاحة أصل القياس تدير كلّ العقارب معًا ولا تغيّر جداءً. هذا هو التناظر الانتقاليّ (\en{translation symmetry}): القاعدة «انظر إلى الذي قبلك» لا يهمّها أين بدأت الجملة. ونماذج كثيرة اليوم تكتب هذا مباشرة: تدير السؤال والمفتاح نفسيهما بزاوية المكان، فلا تعتمد الدرجة إلّا على المسافة \cite{rope}.}
+\nextstep{كلّ كلمة تعرف مكانها. فهل تستطيع أن تسأل سؤالين؟}
+\section{رؤوس كثيرة}
+\want{أن تسأل الكلمة سؤالين معًا.}
+\textbf{اللعبة.} $12$ اسمًا مختلفًا من $30$، في صفّ. وعلى كلّ اسم أن يقول من قبله ومن بعده. شبكة من نظرة واحدة، $d=64$، وجدول واحد يقرأ الجوابين من $\boldsymbol x_t+\boldsymbol y_t$، و$4000$ درس. حصّة الصواب:
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{6.4cm}rrr@{}}\toprule
+& قبلي & بعدي & الأوزان\\\midrule
+رأسان بلا ساعات & $9\%$ & $9\%$ & $22\,204$\\
+رأس واحد، البداية الأولى & $11\%$ & $100\%$ & $22\,204$\\
+رأس واحد، البداية الثانية & $12\%$ & $100\%$ & $22\,204$\\
+رأس واحد، البداية الثالثة & $100\%$ & $11\%$ & $22\,204$\\
+رأسان، ثلاث بدايات & $100\%$ & $100\%$ & $22\,204$\\\bottomrule
+\end{tabular}\end{center}
+بلا ساعات لا شيء إلّا التخمين بين الأحد عشر الباقين، $1/11=9\%$. ومع الساعات تعلّم الرأس الواحد جهة ونسي الأخرى، واختلفت الجهة مع البداية. وليس هذا حظًّا سيّئًا:
+\begin{thm}[رأس واحد لا يجيب عن سؤالين]\label{thm:one}لتكن أوزان الرأس معتمدة على الأماكن وحدها، وليكن في المعجم اسم واحد على الأقلّ خارج الجملة ($N>n$). فلا جدول قراءة يجعل الجوابين «قبلي» و«بعدي» صحيحين في كلّ الجمل.\end{thm}
+\begin{proof}ليكن $a$ وزن من قبلي، و$b$ وزن من بعدي. درجة الاسم $x$ في السؤال الأوّل $\sum_sa_{s}M_{x,w_s}$ مع حدّ لا يعتمد على الجملة، و$w_s$ الاسم في المكان $s$، و$M$ جدول من $N\times N$. (نثبّت اسم السائل، ونبدّل الباقين.) إذا نجح $M$، نجح كلّ جدول نحصل عليه بتبديل الأسماء، ونجح متوسّطها، لأنّ الفوز متباينات خطّيّة في $M$. والمتوسّط على كلّ التبديلات لا يفضّل اسمًا: عدد $\mu$ إذا $x=w_s$ وعدد آخر إذا اختلفا. فدرجة $x$، بعد حذف ما يشترك فيه الجميع، $\mu$ مضروبًا في وزن مكان $x$، وصفر إذا كان غائبًا. الاسم الذي قبلي يغلب الغائب: $\mu a>0$، فـ$\mu>0$. ويغلب الذي بعدي: $\mu a>\mu b$، فـ$a>b$. وللسؤال الثاني جدول آخر وعدد آخر $\mu'$، وبالحجّة نفسها $\mu'>0$ و$b>a$. تناقض.\end{proof}
+وفحصنا المبرهنة بلا استعمالها: برنامج خطّيّ يبحث في \emph{كلّ} الجداول $M$ لخمسة أسماء. لرأس واحد، عند $21$ قيمة للأوزان، لا جدول. ولرأسين يوجد جدول، ولو كان كلّ منهما مشوّشًا ($0.7,0.3$ و$0.4,0.6$).
+
+\textbf{الحلّ أن نقسم.} نقطع كلّ سؤال ومفتاح وقيمة $h$ قطعة، في كلّ منها $d/h$ عددًا. وكلّ قطعة رأس (\en{head}) يحسب \eqref{eq:matrix} وحده، ويقسم على $\sqrt{d/h}$. ثمّ نضع الأجوبة جنبًا إلى جنب، ويخلطها جدول أخير:
+\begin{equation}\label{eq:multi}Y=\big[\,Y_1\ \ Y_2\ \cdots\ Y_h\,\big]\,W_o.\end{equation}
+واسمه الانتباه متعدّد الرؤوس (\en{multi-head attention}). وعدد الأوزان $4d^2$ أيًّا كان $h$، والضربات نفسها تقريبًا: لم نزد شيئًا، قسمنا فقط.
+\fig{.52}{heads.pdf}{أوزان الرأسين في الشبكة التي أجابت عن السؤالين (متوسّط $1000$ جملة). مساحة العلامة بقدر الوزن. رأس فوق القطر ورأس تحته.}{fig:heads}
+في الشكل \ref{fig:heads} اقتسم الرأسان العمل وحدهما: واحد خطوة إلى الخلف، وواحد خطوة إلى الأمام. ونحو $0.65$ من الوزن على الجار، والباقي حوله.
+\nextstep{سؤالان معًا: رأسان. فماذا عن سؤال لا نعرفه حتّى نسمع جوابًا آخر؟}
+
+\section{نظرتان}
+\want{أن نحلّ لغز الحقيبة.}
+\textbf{الجمل.} «لم تدخل \emph{أ} في \emph{ب} لأنّها كبيرة» جوابها \emph{أ}، ومع «صغيرة» جوابها \emph{ب}. الأشياء $60$، ونقرأ الجواب عند «لأنّها». وأزواج الأشياء في الامتحان لم تظهر معًا في التعلّم.
+\begin{thm}[نظرة واحدة برأس واحد لا تكفي]\label{thm:look}لا شبكة من نظرة واحدة ورأس واحد، تقرأ الجواب بجدول من $\boldsymbol x_t+\boldsymbol y_t$ عند «لأنّها»، تجيب صوابًا عن كلّ الجمل.\end{thm}
+\begin{proof}سؤال «لأنّها» $\boldsymbol q$ واحد في كلّ الجمل، فهو من سهمها ومكانها. ودرجة الشيء $w$ في المكان $s$ مجموع حدّين، واحد للاسم وواحد للمكان، فوزنه $u_wP_s/Z$، و$Z$ مجموع الجميع، وفيه الصفة. اضرب كلّ درجات القراءة في $Z>0$: ترتيبها لا يتغيّر، وتصير
+$$P_1M^{(1)}_{x,A}+P_2M^{(2)}_{x,B}+D_x,$$
+و$M^{(1)},M^{(2)}$ لا يعتمدان على الصفة، و$D_x$ يعتمد عليها ولا يعتمد على $A$ و$B$. (الحدّ $Z$ مضروبًا في سهم «لأنّها» نفسه يتوزّع بالشكل ذاته.) والآن متوسّط على كلّ تبديلات الأسماء، كما في المبرهنة السابقة: $M^{(1)}$ يصير $\mu_1$ إذا $x=A$، و$M^{(2)}$ يصير $\mu_2$ إذا $x=B$، و$D$ يصير عددًا واحدًا. فـ$A$ تغلب $B$ إذا $\mu_1P_1>\mu_2P_2$، أيًّا كانت الصفة. وهذا مطلوب مع «كبيرة»، ومطلوب عكسه مع «صغيرة». تناقض.\end{proof}
+بالكلام: كُتب السؤال قبل أن تسمع الكلمة أحدًا، فلا تعرف أيّ صفة في آخر الجملة، فلا تعرف عمّن تسأل. نحتاج إلى نظرة ثانية، سؤالها مكتوب بعد الأولى. فنضع طبقة فوق طبقة: نطبّق \eqref{eq:self} ثمّ \eqref{eq:add}، ثمّ نعيدهما بجداول أخرى.
+\fig{.55}{learn.pdf}{حصّة الصواب على أزواج لم تُر معًا، مع عدد الدروس ($128$ جملة في الدرس). نظرتان: ثلاث بدايات.}{fig:learn}
+الشكل \ref{fig:learn}: نظرة واحدة تبقى عند $50\%$، كرمي عملة، ونظرتان تبلغان $100\%$ بعد نحو $100$ درس. وبلا ساعات تعود النظرتان إلى $50\%$، فالجملة تصير كيسًا، و«أ» و«ب» بلا فرق.
+\fig{.55}{pronoun.pdf}{من ينظر إلى من في الشبكة التي حلّت اللغز، لجمل «كبيرة» (البداية الأولى، متوسّط الجمل). مساحة العلامة بقدر الوزن. الأسماء على المحورين: \en{the bag} مكان أ، \en{the car} مكان ب، \en{because it} «لأنّها»، \en{is big} الصفة.}{fig:pronoun}
+والشكل \ref{fig:pronoun} يقول كيف. في النظرة الأولى تنظر الحقيبة إلى الصفة ($0.99$)، فيحمل سهمها علامة: أنا في المكان الأوّل، والصفة كبيرة. وفي الثانية تنظر «لأنّها» إلى صاحبة العلامة (أكثر من $0.99$). ومع «صغيرة» تذهب النظرة الثانية إلى السيّارة. وهذه بداية واحدة من ثلاث، وفي بداية أخرى سلكت الشبكة طريقًا قريبًا: «لأنّها» جمعت الصفة بنفسها في النظرة الأولى.
+
+\textbf{ولنكن منصفين.} (1) قالبنا واحد، والأشياء عند الشبكة أرقام، فقد تعلّمت القاعدة ولم تعرف ما الحقيبة. والامتحان الحقيقيّ اجتازته نماذج كبيرة فيها عشرات الطبقات، نحو عام 2019 \cite{defeat}. (2) المبرهنة لرأس واحد. وبرؤوس كثيرة يوجد طريق ملتوٍ في نظرة واحدة (المسألة 7): أربعة رؤوس بقيت عند $50\%$ في كلّ محاولاتنا، وثمانية رؤوس وجدته بعد آلاف الدروس وبلغت $99\%$. النظرتان وجدتا الطريق في مئة.
+\nextstep{حلّت نظرتان اللغز. فما الحساب؟}
+
+\section{الحساب}
+\want{أن نرى ما ندفع وما نربح.}
+كلّ كلمة مع كلّ كلمة: $n^2$ درجة، في كلّ منها $d$ ضربة. ألف كلمة: مليون درجة. وعشرة آلاف: مئة مليون. والمقارنة مع ذاكرة المحاضرة الثامنة عشرة:
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{5.2cm}rr@{}}\toprule
+& ذاكرة & انتباه\\\midrule
+الضربات في طبقة & $n\,d^2$ & $n^2d$\\
+خطوات تنتظر إحداها الأخرى & $n$ & $1$\\
+أبعد طريق بين كلمتين & $n$ & $1$\\\bottomrule
+\end{tabular}\end{center}
+حين تكون الجملة أقصر من السهم، $n<d$، فالانتباه أرخص أيضًا. وحين تطول يصير أغلى، لكنّه لا ينتظر، وبطاقات الحاسوب تحسب آلاف الضربات معًا.
+
+وينقص شيئان. الانتباه ينقل ويخلط، والقيم خطّيّة في السهم: من يفكّر في ما سمع؟ ونظرتان حلّتا لغزًا، فكيف نضع مئة بعضها فوق بعض ولا ينهار البرج؟ هذا عمل المحاضرة القادمة.
+
+\section*{الأفكار كلّها}
+\begin{enumerate}
+\item \textbf{الانتباه الذاتيّ:} كلّ كلمة تسأل وتجيب، في خطوة واحدة \eqref{eq:matrix}.
+\item \textbf{أضف ولا تستبدل.} المتوسّط يذيب الفروق أسّيًّا.
+\item \textbf{لا يرى الترتيب}، فنكتب المكان بساعة. الخطوة دوران، والجداء لا يعرف إلّا المسافة.
+\item \textbf{رأس واحد متوسّط واحد.} سؤالان يحتاجان رأسين، بعدد الأوزان نفسه.
+\item \textbf{السؤال الذي ينتظر جوابًا يحتاج نظرتين.} ولهذا نبني طبقات.
+\item والخيط: الكلمة لا تحمل معناها معها. تسأل عنه جاراتها.
+\end{enumerate}
+
+\section*{مسائل}
+\begin{enumerate}
+\item \textbf{باليد.} ثلاث كلمات أسهمها $(1,0),(0,1),(1,1)$، والجداول الثلاثة هي الواحد ($W=1$). احسب جدول الدرجات والأوزان والأجوبة من \eqref{eq:matrix}.
+\item \textbf{عقربان.} الأوّل يكمل دورته في $4$ خطوات، والثاني في $6$. كم مكانًا يفرّق بينها كلّ عقرب وحده؟ وكم يفرّق بينها العقربان معًا؟
+\item \textbf{خطوة إلى الخلف.} لعقرب واحد، اكتب $R_1$ وبرهن أنّ $R_{-1}=R_1^{\mathsf T}$، وأنّ $R_1$ لا يغيّر طول سهم.
+\item \textbf{الذوبان.} ثلاث كلمات، وكلّ وزن لا يقلّ عن $0.1$. كم يبقى من المدى بعد عشر نظرات بلا إضافة، على الأكثر؟ وأعط مثالًا فيه صفر في الأوزان ولا يذوب شيء.
+\item \textbf{لماذا الغائب؟} في المبرهنة \ref{thm:one} طلبنا اسمًا خارج الجملة. لجمل من جارين فقط، والمعجم اسمان، أعط جدولي قراءة يجيبان عن السؤالين برأس واحد. أين ينكسر الحلّ حين يدخل اسم ثالث؟
+\item \textbf{عدّ الأوزان.} في ورقة عام 2017: $d=512$ و$h=8$. كم عددًا في كلّ رأس؟ وكم وزنًا في طبقة الانتباه الواحدة؟ وكم يصير بـ$h=1$؟
+\item \textbf{الطريق الملتوي.} رأسان ونظرة واحدة. درجات الأوّل: أ $5$، «صغيرة» $10$، والباقي $0$. ودرجات الثاني: ب $5$، «كبيرة» $10$، والباقي $0$. احسب الوزن الذي يصل إلى أ وإلى ب في الجملتين (تجاهل الكلمات الأخرى)، وفسّر لماذا لا يخالف هذا المبرهنة \ref{thm:look}.
+\item \textbf{برنامج.} اكتب الانتباه الذاتيّ في خمسة أسطر، وتحقّق من المبرهنة \ref{thm:perm}. ثمّ شغّل \en{pronoun.py} بلا ساعات. لماذا $50\%$ لا $0\%$؟
+\end{enumerate}
+
+\section*{الحلول}
+\begin{enumerate}
+\item الجداءات على $\sqrt2$: الصفّ الأوّل $0.71,0,0.71$، والثاني $0,0.71,0.71$، والثالث $0.71,0.71,1.41$. الأوزان: $(0.40,0.20,0.40)$ و$(0.20,0.40,0.40)$ و$(0.25,0.25,0.50)$. والأجوبة: $(0.80,0.60)$ و$(0.60,0.80)$ و$(0.75,0.75)$. لاحظ أنّ السهمين الأوّلين اقتربا: كانا متعامدين، والزاوية بينهما الآن $16$ درجة.
+\item الأوّل $4$ أماكن، والثاني $6$. والعقربان يعودان معًا بعد $12$ خطوة، المضاعف المشترك الأصغر، فيفرّقان بين $12$ مكانًا. وعقرب سرعته غير نسبيّة لا يعود أبدًا، لكنّه يقترب، ولهذا نحتاج إلى البطيء.
+\item $R_1=\begin{pmatrix}\cos\omega&\sin\omega\\-\sin\omega&\cos\omega\end{pmatrix}$ لترتيب $(\sin,\cos)$. بدّل $\omega\to-\omega$ تنقلب إشارة الجيب، وهو المنقول. و$R_1^{\mathsf T}R_1=1$ من $\sin^2+\cos^2=1$، فالطول محفوظ.
+\item $1-n\delta=0.7$، و$0.7^{10}=0.028$: يبقى أقلّ من $3\%$. وفي ألفي جدول من القرعة كان أسوأ انكماش $0.69998$، قريبًا من الحدّ ولا يتجاوزه. والمثال: كلّ كلمة تنظر إلى نفسها فقط، $A=1$.
+\item أوزان $a>b$. للسؤال الأوّل $M=1$: درجة من قبلي $a$ ومن بعدي $b$، فيفوز الأوّل. وللثاني $M=-1$: الدرجتان $-a$ و$-b$، فيفوز الذي بعدي، لأنّه الأقلّ سلبًا. نجح بحيلة: «الجواب هو من لم أنظر إليه كثيرًا». فإذا دخل اسم ثالث غائب، فدرجته في الثاني صفر، وصفر أكبر من $-b$. الحيلة تخلط بين من نظرنا إليه قليلًا ومن ليس هنا.
+\item $512/8=64$ عددًا في كلّ رأس. و$4\times512^2=1\,048\,576$ وزنًا، ومع رأس واحد العدد نفسه.
+\item مع «كبيرة»: الرأس الأوّل يرى أ وحدها، ووزنها $e^5/(e^5+2)=0.987$. والثاني تسحبه الصفة: ب وزنها $e^5/(e^5+e^{10}+1)=0.0067$. فالجواب أ. ومع «صغيرة» ينقلب الاثنان. لا سؤال تغيّر، لكنّ الصفة تُسكت رأسًا وتترك الآخر. والمبرهنة لرأس واحد، حيث المقام $Z$ مشترك فيخرج من المقارنة. وبرأسين مقامان مختلفان.
+\item
+\begin{english}\begin{lstlisting}
+import numpy as np
+def self_attention(X, Wq, Wk, Wv):                       # X: one row for each word
+    Q, K, V = X @ Wq, X @ Wk, X @ Wv
+    S = Q @ K.T / np.sqrt(K.shape[1])                    # who asks, who answers
+    A = np.exp(S - S.max(1, keepdims=True)); A = A / A.sum(1, keepdims=True)
+    return A @ V
+r = np.random.default_rng(0)
+X = r.normal(size=(6, 8)); W = r.normal(size=(3, 8, 8)); P = r.permutation(6)
+print(np.abs(self_attention(X[P], *W) - self_attention(X, *W)[P]).max())  # 1e-16
+\end{lstlisting}\end{english}
+بلا ساعات تعرف الشبكة أيّ شيئين في الجملة، ولا تعرف أيّهما الداخل. فتختار أحدهما، ونصف اختياراتها صواب. ولو خمّنت بين الستّين لأصابت $1.7\%$.
+\end{enumerate}
+
+\section*{معجم الأسماء}
+الرموز: \en{A} المعاجم الموحّدة (\en{ALECSO})، و\en{D} مجمع دمشق، و\en{S} معجم «سوار» \cite{arabterm}. والشرطة: لم نجد الاسم فيها، فأخذنا المستعمل في الكتب والأبحاث.
+\begin{center}\small\begin{tabular}{@{}rllrll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+الانتباه الذاتيّ & \en{self-attention} & \en{S} & السؤال & \en{query} & \en{--}\\
+المفتاح & \en{key} & \en{A} & القيمة & \en{value} & \en{A}\\
+الرأس & \en{head (attention)} & \en{S} & الانتباه متعدّد الرؤوس & \en{multi-head attention} & \en{S}\\
+ترميز الموضع & \en{positional encoding} & \en{--} & تحديد المرجع & \en{coreference resolution} & \en{S}\\
+العظمى الليّنة & \en{softmax} & \en{--} & الجداء الداخليّ & \en{dot product} & \en{A}\\
+فرق الطور & \en{phase difference} & \en{A} & معادلة الحرارة & \en{heat equation} & \en{D}\\
+التناظر الانتقاليّ & \en{translation symmetry} & \en{--} & التبديلة & \en{permutation} & \en{A}\\
+المنقولة & \en{transpose} & \en{A} & الطبقة & \en{layer} & \en{--}\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{vaswani} A. Vaswani \emph{et al.}, \emph{Attention is all you need}, NeurIPS (2017), \href{https://arxiv.org/abs/1706.03762}{arXiv:1706.03762}.
+\bibitem{levesque} H. J. Levesque, E. Davis, L. Morgenstern, \emph{The Winograd schema challenge}, KR (2012).
+\bibitem{defeat} V. Kocijan, E. Davis, T. Lukasiewicz, G. Marcus, L. Morgenstern, \emph{The defeat of the Winograd schema challenge}, Artif. Intell. \textbf{325}, 103971 (2023), \href{https://arxiv.org/abs/2201.02387}{arXiv:2201.02387}.
+\bibitem{dong} Y. Dong, J.-B. Cordonnier, A. Loukas, \emph{Attention is not all you need: pure attention loses rank doubly exponentially with depth}, ICML (2021), \href{https://arxiv.org/abs/2103.03404}{arXiv:2103.03404}.
+\bibitem{rope} J. Su \emph{et al.}, \emph{RoFormer: enhanced transformer with rotary position embedding}, \href{https://arxiv.org/abs/2104.09864}{arXiv:2104.09864} (2021).
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}
+\end{english}\end{thebibliography}
+\end{document}

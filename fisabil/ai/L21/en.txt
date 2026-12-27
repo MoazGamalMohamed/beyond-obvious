@@ -1,0 +1,69 @@
+1|The bag did not fit in the car, because it was big. Which one is big?
+2|The bag! Now we change one word. The bag did not fit in the car, because it was small. Which one is small?
+3|The car! The word "it" did not change, nor its place. But its meaning moved from the bag to the car.
+4|This is an exam that researchers wrote for machines. Easy for us, and it puzzled them for years.
+5|And the arrow we gave to a word is not enough. It is one arrow, in every sentence. We want a word that looks around, then decides what it means.
+6|So we have three questions. How does every word read all the words?
+7|Who tells it the order?
+8|And is one look enough?
+101|What do we want now? That every word knows its sentence.
+102|In the last lecture there was one who asked, and many drawers. Today every drawer asks!
+103|Think of a meeting around a table. Every guest has three things: a question in mind, a badge on the chest, and a piece of news for whoever asks.
+104|A word is like the guest. From its arrow we make a query, a key and a value, with three tables. The same tables for all the words.
+105|Then every word asks the whole sentence, and itself too. This is called self-attention.
+106|We write them all in one table. Every row is a word that asks, every column a word that answers. And every row sums to one.
+107|And this is yesterday's equation itself. But the question became a table of questions, and the answer a table of answers.
+108|Then the word adds what it heard to its arrow. It does not forget itself, it adds.
+109|And we tried forgetting. Every word leaves its arrow and takes the average. After only two looks, all the words had become one arrow!
+110|Like hot tea in a cold room. Whoever always takes the average ends up like the neighbours.
+111|And notice: no word waits for a word. The memory reads a thousand words in a thousand steps, one after another. Here it is one step, for all of them together.
+112|In 2017 researchers removed the memory altogether, and kept the looking. The title of their paper: Attention is all you need.
+201|What do we want now? To pay the debt of the order.
+202|Change the seats around the table. Every guest hears the same news, and leaves with the same answer. The sum does not know the seats.
+203|So let us write the place on the word. Every place has an arrow, and we add it to the arrow of the word.
+204|Which arrow? If we wrote the number of the place, the thousandth place would be a huge number that buries the word under it.
+205|Look at the clock. Three small hands, and they write every moment of the day! The fast one tells the near apart, the slow one tells the far apart.
+206|So we give every place a clock. It has many hands, and every hand turns at its own speed. For every hand we write two numbers: the sine and the cosine. This is called positional encoding.
+207|And why a clock? Because a step is a turn. From the third place to the fourth, or from the hundredth to the next, the hands turn by the same angle.
+208|So "the one before me" is a question written with one table, good for every place.
+209|And the product of two places? The cosine of the difference between the angles. So it knows only the distance.
+210|A physicist knows this from waves. The phase alone is not measured. What is measured is the difference of phase.
+301|What do we want now? To ask two questions at once.
+302|A game. Twelve names in a row. And each one must say: who is before me? And who is after me?
+303|First we took the clocks away. Nine in a hundred. Guessing!
+304|And we put the clocks back. Who is after me? A hundred in a hundred. And who is before me? Twelve in a hundred. It learned one side and forgot the other!
+305|Because a look is an average. If it looks half here and half there, it comes back with a mixture of two names, and does not know which is the first.
+306|And the proof is short. For the one before me to win, its weight must be larger. And for the one after me to win, its weight must be the larger. Both cannot be.
+307|So the remedy is to divide. We cut the arrow into two pieces, and every piece has its own question and keys. Every piece is called a head.
+308|Like two reporters at the same event, each with a question. Then we put the two answers side by side, and a last table reads them.
+309|And the result? A hundred in a hundred, for both questions. And with the same number of weights! We added nothing. We only divided.
+310|And this is the map of the two heads. One always looks one step back, the other one step ahead. They shared the work by themselves.
+401|What do we want now? To solve the riddle of the bag.
+402|We made thousands of sentences like it, from sixty things. And we ask the network at the word "it": who is meant?
+403|With one look and one head: about fifty in a hundred. Like tossing a coin!
+404|And the reason is clear. It wrote its question before hearing anyone. So it does not know that the last word of the sentence is "big". Then whom should it ask about?
+405|So let it look twice. We put a layer on top of a layer. And in the second, every guest has already heard something.
+406|A hundred in a hundred! And on pairs of things it had never seen together.
+407|And see how. In the first look, the bag looked at the word "big". So it carried a mark: I am the one.
+408|And in the second, the word "it" looked at the one with the mark. And if we say "small", the eye goes to the car.
+409|And let us be fair. Our sentences are one mould. And things are numbers for the network. It learned the rule, and it does not know what a bag is.
+410|And the real exam was passed only by large models, with tens of looks.
+501|What do we want now? To see the bill.
+502|Every word with every word. A thousand words: a million scores. Ten thousand: a hundred million.
+503|So the work grew, and the waiting vanished. It is a good bargain, because computer cards do thousands of products at the same moment.
+504|But something is missing. Attention carries and mixes. Who thinks about what was heard?
+505|And two looks solved a riddle. So how do we put a hundred looks on top of one another without the tower falling?
+601|This is the whole board. And we return to our three questions.
+602|How does every word read all the words? Each has a query, a key and a value, and all ask all, in one step.
+603|And who tells it the order? A clock on every word. A step is a turn, and the product knows the distance.
+604|And is one look enough? No. Two questions need two heads. And a question that waits for an answer needs two looks.
+605|And the thread that joins them: a word does not carry its meaning with it. It asks its neighbours for it.
+606|We open the ledger of debts. Who tells it the order: paid. And one debt waits: how do we build a tower of looks?
+607|Close the notebook now. Three questions from memory.
+608|First: why do we write the place with a clock, not with a number?
+609|Second: why does one head not know who is before it and who is after it together?
+610|Third: why did the riddle of the bag need two looks?
+611|If you answered them in your own words, the lecture is yours. If you stumbled, you know which minute to go back to.
+612|In the file of the lecture are all the proofs, problems with solutions, and the program of the network that solved the riddle of the bag.
+613|And in the next lecture: we build the transformer piece by piece. The last letter in the name of the most famous model.
+614|Until then, measure the bag before you buy the car. See you.
