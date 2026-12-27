@@ -2,7 +2,7 @@
 A block of N x N x N cells with hard walls; all its levels near the middle of the gap; how often the electrons of these levels are met in every cell.
  strong   signs + - - - - - - - : all six faces glow
  broken   the same block after a cut through its middle: the two new faces glow as well
- weak     a pile of odd sheets, weakly bound: four sides glow, the top and the floor are silent
+ weak     a pile of odd sheets, weakly bound: four sides glow, the top and the bottom are silent
  python3 wrap.py OUT.json [N]"""
 import json, sys, time
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sl
@@ -33,7 +33,7 @@ def layers(W):
 
 
 def face(W):
-    """mean density on the six faces, away from their edges: left right front back floor top"""
+    """mean density on the six faces, away from their edges: left right front back bottom top"""
     n = [max(2, s // 4) for s in W.shape]; c = tuple(slice(a, s - a) for a, s in zip(n, W.shape)); out = []
     for a in range(3):
         for e in (0, -1): s = list(c); s[a] = e; out.append(float(W[tuple(s)].mean()))

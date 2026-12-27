@@ -1,6 +1,6 @@
 """cube.py : six sheets inside one crystal (steps 1 and 2 of Lecture 22).
  trip     the sheet at kz = 0 is odd, the sheet at kz = pi is even, and the gap never closes on the way: the sheets in between have no film of their own
- dice     crystals with bridges thrown by dice: the six answers by two programs that know nothing of each other, and the rule  floor + ceiling = left + right = front + back
+ dice     crystals with bridges thrown by dice: the six answers by two programs that know nothing of each other, and the rule  lower + upper = left + right = front + back
  signs    crystals with a centre of symmetry: eight signs against the six answers
  python3 cube.py OUT.json [HOW_MANY] [SEED]"""
 import json, sys, time

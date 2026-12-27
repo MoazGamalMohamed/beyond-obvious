@@ -1,5 +1,5 @@
 """half.py : the charge that a magnetic field gathers on one face (step 4 of Lecture 22).
-A slab of the crystal, Nz cells thick, endless in the face. Magnets sit only on the outermost cells. The arrow of an electron likes to stand with the arrow of the magnet: energy -J s_z, J = +1 for a magnet that points up, J = -1 for one that points down. Usually the top magnet points up and the floor magnet down, both out of the slab. The inside keeps time reversal.
+A slab of the crystal, Nz cells thick, endless in the face. Magnets sit only on the outermost cells. The arrow of an electron likes to stand with the arrow of the magnet: energy -J s_z, J = +1 for a magnet that points up, J = -1 for one that points down. Usually the top magnet points up and the bottom magnet down, both out of the slab. The inside keeps time reversal.
 A field through the slab: phi flux quanta h/e through every cell of the face. The gauge has the period q for phi = p / q. The bands under the gap are full; the program adds up the electrons in every layer.
 Nothing in the program knows the number one half.
  python3 half.py OUT.json"""
@@ -11,7 +11,7 @@ V = (1.6, 1.6, 1.6)
 
 
 def slab(h, Nz, J=(0., 0.), p=0, q=1, kx=0., ky=0.):
-    """H for a cell of q houses along x, Nz layers (layer 0 = floor), n orbitals. The field points up, A = (0, B x, 0), and the charge of the electron is -e: a step of d2 along y from the column x turns the clock by -2 pi phi x d2."""
+    """H for a cell of q houses along x, Nz layers (layer 0 = the bottom face), n orbitals. The field points up, A = (0, B x, 0), and the charge of the electron is -e: a step of d2 along y from the column x turns the clock by -2 pi phi x d2."""
     n = 4; H = np.zeros((q, Nz, n, q, Nz, n), complex)
     for (a, b, c), x in h.items():
         for i in range(q):
@@ -41,7 +41,7 @@ def line(h, Nz, J, Q, per=0):
 if __name__ == '__main__':
     out = sys.argv[1]; t = time.time(); res = {}; Q = (40, 20, 12, 8, 6)
     for name, m, J, per in (('odd', -2., (1., -1.), 0), ('odd, both magnets up', -2., (1., 1.), -1), ('even', 1.5, (1., -1.), 0)):
-        r, g = line(block(m, v=V), 8, J, Q if name == 'odd' else Q[1::2], per); res[name] = dict(gap=g, rows=r); print(name, 'gap without a field', round(g, 3), [(round(x['phi'], 4), 'top per flux quantum', round(x['top'] / x['phi'], 4), 'floor', round(x['floor'] / x['phi'], 4), 'gap', round(x['gap'], 3)) for x in r], '%.0f s' % (time.time() - t), flush=True)
+        r, g = line(block(m, v=V), 8, J, Q if name == 'odd' else Q[1::2], per); res[name] = dict(gap=g, rows=r); print(name, 'gap without a field', round(g, 3), [(round(x['phi'], 4), 'top per flux quantum', round(x['top'] / x['phi'], 4), 'bottom', round(x['floor'] / x['phi'], 4), 'gap', round(x['gap'], 3)) for x in r], '%.0f s' % (time.time() - t), flush=True)
     res['thick'] = []
     for Nz in (2, 4, 6, 8, 10): r, g = line(block(-2., v=V), Nz, (1., -1.), (12,)); res['thick'].append([Nz, r[0]['top'] * 12, r[0]['gap']]); print('layers', Nz, 'top per flux quantum', round(r[0]['top'] * 12, 5), 'gap', round(r[0]['gap'], 3), '%.0f s' % (time.time() - t), flush=True)
     json.dump(res, open(out, 'w')); print('%.0f s' % (time.time() - t))
