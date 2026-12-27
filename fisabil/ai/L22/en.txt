@@ -1,0 +1,67 @@
+1|In the village there was Zarambuq the barber. A year later, Zarambuq came back to it. What do we write next?
+2|The barber! And how did you know? We made this name up today. You have not read it in any book, and you have not heard it from anyone.
+3|You saw it once, and that was enough. But the networks we know learn from thousands of lessons. So how does one answer about a name it has never seen?
+4|The answer is in a machine called the transformer. It is the last letter in the name of the most famous model.
+5|So we have three questions. Who thinks about what was heard?
+6|How do we build a high tower that does not fall?
+7|And how does the network learn from the page, when no weight in it changes?
+101|What do we want now? To think about what we heard.
+102|Attention is a meeting. Every word hears from the others. And after the meeting, each one goes back to their own desk and thinks alone.
+103|So after attention we put a small network that we know. A table, then the rectifier, then a table. It is called the feed-forward network.
+104|Every word enters it alone and does not see its neighbours. And the network is the same for all the words.
+105|And what does it do? Take one of its cells. Its row in the first table is a question. If the answer is no, it stays silent. If it is yes, it adds its arrow from the second table.
+106|So it is a memory. For example: is there "capital" in the arrow, and "Egypt" too? Then add: Cairo. Question and answer, thousands of times.
+107|And we tried it. Four thousand facts, written by lot, so there is no rule in them. With attention alone, the network kept seventy-three in a hundred.
+108|With sixty-four cells: ninety-seven. And with five hundred and twelve: all of them.
+109|Let us be fair. Attention alone remembers too. But these cells widen the memory and do not widen the looking.
+110|And in the well-known models, about two thirds of the weights are here. In the thinking, not in the looking!
+201|What do we want now? To put a floor on top of a floor.
+202|A game you know. The first one whispers a sentence in the ear of the second, and the second in the ear of the third. After twenty, what does the last one say?
+203|Another sentence! And our tower is the same. Every floor takes the arrow and writes a new arrow in its place.
+204|We tried yesterday's game: who is before me? One floor: ninety-nine in a hundred. Two floors: fifteen. Eight floors: three!
+205|And this is strange. The extra floor only has to pass on what it received, just as it is, and the tower loses nothing. But it does not learn to.
+206|Researchers saw this in networks for pictures, in 2015. Fifty-six layers are worse than twenty. And on the training pictures themselves! So this is not overfitting.
+207|We know the reason from the chain rule. The message of the error comes down from the roof, and it is multiplied at every floor. We measured it. After eight floors, less than one part in a billion was left.
+208|So what is the cure? Instead of whispering, a notebook that passes everyone. Each one adds a line, and nobody erases.
+209|And we write it. The new arrow is the old arrow, plus what the floor says. It is called the residual connection.
+210|Look at what happens to the message. The derivative of the sum: one, plus the derivative of the floor. And the one is a lift that goes down from the roof to the ground without stopping.
+211|And the result? Sixteen floors: a hundred in a hundred!
+212|A physicist knows this equation. The new position is the old position, plus a small step. So the floors are moments, and the arrow is a particle that moves.
+301|What do we want now? The sound to stay clear.
+302|For the notebook grows. Every floor adds. After forty-eight floors, the numbers of the arrow have become twenty-three times larger.
+303|And at thirty-two floors: ten in a hundred. The tower has fallen again!
+304|Think of a sound engineer. One person whispers, and one shouts. So the engineer turns the knob of each one, until the words arrive at the same level.
+305|We do this for every word alone. We take away the mean of its numbers and divide by their standard deviation. It is called layer normalization.
+306|Its sister, batch normalization, takes the mean from all the examples. This one takes it from the word itself. It does not care who is with it, or how many words there are in the text.
+307|And try it. Multiply the arrow by a hundred. The same answer comes out! It reads the direction and leaves the length.
+308|And the result? Thirty-two floors: a hundred in a hundred!
+401|What do we want now? To put the pieces together.
+402|This is the floor. Level, then look, then add. Level, then think, then add. Two lines only! And this is the transformer.
+403|Let us count its weights. The looking is four tables. The thinking is two tables, each worth four. So the sum is twelve, times the square of the length of the arrow.
+404|And GPT-2, in its smallest size: twelve floors, and an arrow of seven hundred and sixty-eight numbers. So there are eighty-five million weights in its floors.
+405|Now we go back to Zarambuq. A page of sixteen words, in a new order every time. In it are names that the network has never seen. Then we repeat one of the names: what came after it?
+406|With one floor: twelve in a hundred. A guess!
+407|And with two floors: seventy-nine in a hundred. And not one weight changed!
+408|How? First we wrote a solution by hand. On the first floor, every word writes in its arrow a trace of the one before it. So the barber carries the trace of Zarambuq.
+409|On the second, the new Zarambuq asks: who carries my trace? And finds the barber.
+410|And our network found a stranger way! Every word hears from everyone, and hears less from the one before it. And on the second floor Zarambuq asks: who is missing my trace?
+411|The induction head is the head that does this. And in-context learning is learning from the page, without changing the weights.
+412|Researchers found these heads in language models. They appear suddenly during training, and with them the learning from the page jumps. In the small models they have an experiment that proves it, and in the large ones, clues.
+501|What do we want now? To make it write.
+502|We teach it our game: what is the next word? But every word sees the whole sentence. So the answer is written in front of it!
+503|Like a student in an exam, with the answer sheet open in front of them. The student copies, and does not learn.
+504|So how do we keep the word from seeing the future?
+601|This is the whole board. And we go back to our three questions.
+602|Who thinks about what was heard? A small network, after every look. Its cells are questions and answers.
+603|And how does the tower not fall? Every floor adds and does not erase. And there is a sound engineer at every door.
+604|And how does it learn from the page? One floor writes the trace, and one floor looks for it. The arrows change, and the weights do not.
+605|And the thread that joins them: do not erase what you heard. Add to it.
+606|We open the ledger of debts. How do we build a tower of looks: paid. And a debt that waits: how do we cover the future?
+607|Close the notebook now. Three questions from memory.
+608|The first: what does one cell do in the feed-forward network?
+609|The second: why do we add to the arrow, and not write in its place?
+610|The third: why did Zarambuq need two floors?
+611|If you answered them in your own words, the lecture is yours. And if you stumbled, you know which minute to go back to.
+612|In the lecture file are all the proofs, problems with their solutions, and the program of the transformer written from zero.
+613|In the next lecture: we cover the future, and the tower becomes a model that writes.
+614|Until then, say hello to Zarambuq. You know the trade. See you.

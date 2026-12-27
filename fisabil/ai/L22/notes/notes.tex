@@ -1,0 +1,215 @@
+% notes.tex: written notes of Lecture 22 of the course on artificial intelligence (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\newcommand{\h}{\mathbf h}\newcommand{\g}{\mathbf g}\newcommand{\vel}{\mathbf v}\newcommand{\num}[1]{#1}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 22}}\fancyhead[L]{\small\textarabic{المحوّل}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\newcommand{\vh}{\hat v}\newcommand{\rb}{\bar r}\newcommand{\vb}{\bar v}\newcommand{\ev}{\mathbf e}\newcommand{\T}{^{\top}}\newcommand{\pa}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\dd}{\mathbf d}\newcommand{\qq}{\mathbf q}\newcommand{\gb}{\mathbf g}\newcommand{\lmax}{\lambda_{\max}}\newcommand{\lmin}{\lambda_{\min}}
+\newcommand{\rl}[1]{\left[#1\right]_{+}}
+
+
+\newcommand{\dl}{\boldsymbol\delta}\newcommand{\s}{\mathbf s}
+\newcommand{\gB}{\g_{B}}\newcommand{\cE}[1]{\left\langle #1\right\rangle}\newcommand{\sg}{\sigma_{g}}
+\begin{center}{\LARGE\bfseries المحوّل}\\[7pt]{\large الذكاء الاصطناعيّ من الصفر (\en{Artificial intelligence from zero})، المحاضرة 22}\end{center}
+
+\section*{خريطة المحاضرة}
+كان في القرية زرمبوق الحلّاق. وبعد سنة عاد إليها زرمبوق، ونكتب بعدها: الحلّاق. وهذا اسم اخترعناه، فلم يقرأه أحد من قبل، ومرّة واحدة كفت. والشبكات التي بنيناها تتعلّم بآلاف الدروس، وكلّ ما تعرفه في أوزانها. فكيف تجيب شبكة عن اسم لم يلمس وزنًا؟ الجواب في آلة نبنيها هنا قطعة قطعة، هي المحوّل (\en{transformer}) \cite{vaswani}.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.0cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{3.8cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & من يفكّر في ما سمع؟ & شبكة صغيرة لكلّ كلمة وحدها، خلاياها أسئلة وأجوبة (المبرهنة \ref{thm:mem}) & كيف نضع طابقًا فوق طابق؟\\
+2 & كيف لا ينهار البرج؟ & نضيف ولا نستبدل (المبرهنة \ref{thm:res}) & والأعداد تكبر\\
+3 & من يضبط الصوت؟ & تسوية الطبقة: تقرأ الاتّجاه وتترك الطول (المبرهنة \ref{thm:ln}) & ما شكل الطابق كلّه؟\\
+4 & كيف تتعلّم من الصفحة؟ & طابق يكتب الأثر، وطابق يبحث عنه. وطابق واحد لا يكفي (المبرهنة \ref{thm:one}) & كيف تكتب؟\\
+5 & ماذا بقي؟ & كلّ كلمة ترى جوابها & كيف نغطّي المستقبل؟\\\bottomrule
+\end{tabular}\end{center}
+
+الأحرف: $n$ عدد الكلمات، و$d$ طول سهم الكلمة، و$\boldsymbol x$ سهم كلمة، و$X$ جدول صفوفه أسهم الكلمات. $L$ عدد الطوابق، و$l$ رقم الطابق من الأسفل، و$\boldsymbol x_l$ السهم بعد الطابق $l$. $f$ ما يقوله الطابق. $m$ عدد خلايا شبكة التغذية الأماميّة. $h$ عدد الرؤوس. $\mathcal L$ الخسارة.
+
+\section{من يفكّر؟}
+\want{أن نفكّر في ما سمعناه.}
+الانتباه اجتماع: كلّ كلمة تسمع من غيرها. وما يعود إليها متوسّط موزون لأسهم الآخرين، أي نقل وخلط. وبعد الاجتماع يعود كلّ واحد إلى مكتبه ويفكّر وحده. فنضع بعد الانتباه شبكة من طبقتين نعرفها من المحاضرة الحادية عشرة، تدخلها كلّ كلمة وحدها، والشبكة نفسها لكلّ الكلمات. واسمها شبكة التغذية الأماميّة (\en{feed-forward network}):
+\begin{equation}\label{eq:ff}\boldsymbol y=B\,\max(0,\;A\boldsymbol x+\boldsymbol a)+\boldsymbol b.\end{equation}
+$A$ جدول $m\times d$، و$B$ جدول $d\times m$، و$\boldsymbol a$ و$\boldsymbol b$ انحيازان، و$\max(0,\cdot)$ المقوّم، يعمل على كلّ عدد وحده. اقرأها خليّة خليّة. الصفّ $i$ من $A$ سؤال: جداؤه في $\boldsymbol x$ يقيس كم في السهم ممّا يسأل عنه، والانحياز $a_i$ عتبة. إذا كان المجموع سالبًا سكتت الخليّة. وإذا كان موجبًا أضافت العمود $i$ من $B$، وهو الجواب، بقدر ما زاد. فالشبكة قائمة من $m$ سؤالًا وجوابًا.
+\begin{thm}[ذاكرة مكتوبة باليد]\label{thm:mem}لتكن $\boldsymbol x_1,\ldots,\boldsymbol x_m$ أسهمًا طول كلّ منها $1$، وكلّ جداء بين اثنين منها لا يزيد على $1-\varepsilon$، و$\varepsilon>0$. ولتكن $\boldsymbol v_1,\ldots,\boldsymbol v_m$ أجوبة كما نشاء. توجد شبكة \eqref{eq:ff} من $m$ خليّة تعطي $\boldsymbol y=\boldsymbol v_j$ بالضبط حين يدخل $\boldsymbol x_j$، لكلّ $j$.\end{thm}
+\begin{proof}ضع في الصفّ $i$ من $A$ السهم $\boldsymbol x_i/\varepsilon$، و$a_i=-(1-\varepsilon)/\varepsilon$، والعمود $i$ من $B$ هو $\boldsymbol v_i$، و$\boldsymbol b=0$. حين يدخل $\boldsymbol x_j$ تعطي الخليّة $i$ العدد $\max\big(0,(\boldsymbol x_i\cdot\boldsymbol x_j-1+\varepsilon)/\varepsilon\big)$. عند $i=j$ هذا $1$. وعند $i\ne j$ ما في القوس لا يزيد على صفر، فتسكت. فالمجموع $\boldsymbol v_j$.\end{proof}
+كتبنا $500$ حقيقة من القرعة هكذا في $64$ بعدًا، فعادت كلّها، والخطأ $10^{-15}$. وعدد الأسئلة $m$ أكبر من $d$: الأسهم لا تحتاج إلى أن تكون متعامدة، يكفي ألّا يتطابق اثنان.
+
+\textbf{التجربة.} $200$ شيء و$20$ سؤالًا: $4000$ حقيقة، جواب كلّ منها واحد من $20$ بالقرعة، فلا قاعدة فيها. نعطي الشبكة كلمتين، الشيء والسؤال ($d=32$)، ونقيس كم تجيب بعد $2000$ درس (الشكل \ref{fig:facts}). بالانتباه وحده $73\%$، ومع $64$ خليّة $97\%$، ومع $512$ كلّها.
+\fig{.55}{facts.pdf}{حصّة الحقائق التي أجابت عنها الشبكة، مع عدد خلايا شبكة التغذية الأماميّة $m$. طابق واحد برأسين، $d=32$، ومتوسّط شبكتين. $m=0$: الانتباه وحده.}{fig:facts}
+وللإنصاف: الانتباه وحده يحفظ أيضًا، لأنّ أوزانه أعداد تتعلّم. وفي تجربة أصغر، $600$ حقيقة، حفظ $99\%$. فلا نقول إنّه لا يحفظ. نقول إنّ الخلايا توسّع الذاكرة كما نشاء، ولا تغيّر من ينظر إلى من. وفي نماذج اللغة وجد باحثون أنّ هذه الطبقات تعمل كذاكرة من مفاتيح وقيم: مفتاح يوافق نمطًا في النصّ، وقيمة ترفع كلمات تأتي بعده. وفيها نحو ثلثي الأوزان \cite{geva}.
+\nextstep{صار عندنا طابق: نظر ثمّ تفكير. فلنضع طابقًا فوق طابق.}
+
+\section{البرج}
+\want{أن نضع طابقًا فوق طابق.}
+لعبة الهمس: يهمس الأوّل جملة في أذن الثاني، والثاني في أذن الثالث، والأخير يقول جملة أخرى. وهكذا برج يكتب كلّ طابق فيه سهمًا جديدًا مكان القديم:
+$$\boldsymbol x_{l}=f_l(\boldsymbol x_{l-1}).$$
+جرّبناه في لعبة المحاضرة الماضية «من قبلي؟» ($12$ اسمًا من $30$، و$500$ درس). طابق واحد $99\%$، واثنان $15\%$، وثمانية $3\%$، وهو التخمين.
+
+وهذا عجيب. البرج الأعلى يستطيع كلّ ما يستطيعه الأقصر: يكفي أن ينقل الطابق الزائد ما وصله، $f(\boldsymbol x)=\boldsymbol x$. فالجواب الجيّد موجود، والنزول لا يصل إليه. ورأى هذا باحثون في شبكات الصور عام 2015: شبكة من $56$ طبقة خطأها على صور التدريب نفسها أكبر من خطأ شبكة من $20$ طبقة \cite{he}. فليس هذا فرط تخصيص، ففرط التخصيص ينجح في التدريب ويخسر في الجديد.
+
+\textbf{السبب.} رسالة الخطأ عند الطابق $l$ هي $\boldsymbol\delta_l=\partial\mathcal L/\partial\boldsymbol x_l$، أي كم تتغيّر الخسارة حين يتغيّر السهم هناك. ومن قاعدة السلسلة، $\boldsymbol\delta_{l-1}=J_l^{\mathsf T}\boldsymbol\delta_l$، و$J_l$ جدول مشتقّات $f_l$. فتصل إلى الأسفل بعد $L$ ضربات. والعلاج دفتر يمرّ على الجميع، كلّ واحد يضيف سطرًا ولا أحد يمحو:
+\begin{equation}\label{eq:res}\boldsymbol x_l=\boldsymbol x_{l-1}+f_l(\boldsymbol x_{l-1}).\end{equation}
+واسمها الوصلة المتبقّية (\en{residual connection}) \cite{he}: الطابق يتعلّم الباقي فقط، أي الفرق بين ما وصله وما نريده.
+\begin{thm}[الواحد مصعد]\label{thm:res}ليكن كلّ $J_l$ لا يطيل سهمًا أكثر من $\rho$ مرّة، و$\rho<1$. في البرج الذي يستبدل $|\boldsymbol\delta_0|\le\rho^L|\boldsymbol\delta_L|$. وفي البرج الذي يضيف
+$$(1-\rho)^L|\boldsymbol\delta_L|\le|\boldsymbol\delta_0|\le(1+\rho)^L|\boldsymbol\delta_L|.$$\end{thm}
+\begin{proof}$J^{\mathsf T}$ لا يطيل سهمًا أكثر من $\rho$ أيضًا، لأنّ له القيم المفردة نفسها. الأوّل ضرب $L$ مرّة. وفي الثاني مشتقّة \eqref{eq:res} هي $1+J_l$، فـ$\boldsymbol\delta_{l-1}=\boldsymbol\delta_l+J_l^{\mathsf T}\boldsymbol\delta_l$. ومن متباينة المثلّث، طوله بين $(1-\rho)|\boldsymbol\delta_l|$ و$(1+\rho)|\boldsymbol\delta_l|$.\end{proof}
+لـ$\rho=0.1$ و$L=48$: الأوّل لا يزيد على $10^{-48}$، والثاني بين $0.006$ و$97$. وفي $200$ برج من القرعة خرج الثاني بين $0.87$ و$1.29$. وافتح القوسين في $(1+J_L)\cdots(1+J_1)$ تجد $2^L$ طريقًا، كلّ طريق يمرّ ببعض الطوابق ويقفز فوق الباقي \cite{veit}. وأحدها يقفز فوقها كلّها: هو الواحد.
+
+الشكل \ref{fig:message} قياس الرسالة في أبراجنا من $48$ طابقًا قبل التعلّم. في البرج الذي يستبدل بقي بعد ثمانية طوابق $5\times10^{-10}$ منها، أي أقلّ من جزء من مليار.
+\fig{.55}{message.pdf}{حجم رسالة الخطأ عند كلّ طابق $l$، من سطح برج فيه $48$ طابقًا (اليمين) إلى أسفله، قبل أيّ تعلّم. متوسّط ثمانية أبراج. الرسالة نفسها عند السطح في الثلاثة.}{fig:message}
+\physics{اكتب \eqref{eq:res} هكذا: $\boldsymbol x(t+\Delta t)=\boldsymbol x(t)+\boldsymbol v\,\Delta t$. هذه طريقة أويلر لحلّ $\dot{\boldsymbol x}=\boldsymbol v(\boldsymbol x,t)$: الطوابق لحظات، والسهم جسيم يتحرّك، وكلّ طابق قوّة تدفعه قليلًا. وحين نجعل الطوابق كثيرة وخطواتها صغيرة، نصل إلى معادلة تفاضليّة \cite{ode}. والشبكة التي تستبدل ليست حركة، بل قفزات لا يذكر أحدها ما قبله.}
+\nextstep{ستّة عشر طابقًا تتعلّم الآن $100\%$. فماذا عن اثنين وثلاثين؟}
+
+\section{مهندس الصوت}
+\want{أن يبقى الصوت واضحًا.}
+الدفتر يكبر. بعد $48$ طابقًا صارت أعداد السهم $23$ ضعفًا (الشكل \ref{fig:size})، وعند $32$ طابقًا سقط البرج إلى $10\%$. فكّر في مهندس صوت: واحد يهمس وواحد يصرخ، فيدير لكلّ واحد زرّه حتّى يصل الكلام بالمستوى نفسه. ونحن نفعل هذا لكلّ كلمة وحدها، قبل كلّ نظر وكلّ تفكير \cite{ba}:
+\begin{equation}\label{eq:ln}\operatorname{LN}(\boldsymbol x)=\boldsymbol\gamma\odot\frac{\boldsymbol x-\mu}{\sigma}+\boldsymbol\beta,\qquad\mu=\frac1d\sum_ix_i,\qquad\sigma^2=\frac1d\sum_i(x_i-\mu)^2.\end{equation}
+$\mu$ متوسّط أعداد الكلمة (كتبناه $m$ في الفيلم)، و$\sigma$ انحرافها المعياريّ ($s$ في الفيلم). و$\boldsymbol\gamma$ و$\boldsymbol\beta$ أعداد تتعلّم، تبدأ من $1$ و$0$، و$\odot$ ضرب عدد بعدد. وفي البرنامج نجمع $10^{-5}$ إلى $\sigma^2$ حتّى لا نقسم على صفر. وتسوية الحزمة في المحاضرة الرابعة عشرة تأخذ المتوسّط من أمثلة الحزمة كلّها، عددًا عددًا. وهذه من الكلمة نفسها، فلا يهمّها من معها في الحزمة، ولا كم كلمة في النصّ، وتعمل بالطريقة نفسها في التدريب وبعده.
+\begin{thm}[تقرأ الاتّجاه وتترك الطول]\label{thm:ln}لكلّ $a>0$ وكلّ عدد $c$: $\operatorname{LN}(a\boldsymbol x+c)=\operatorname{LN}(\boldsymbol x)$. ولتكن $\boldsymbol g(\boldsymbol x)$ مشتقّة أيّ دالّة لـ$\operatorname{LN}(\boldsymbol x)$. إذن $\boldsymbol g(\boldsymbol x)\cdot(\boldsymbol x-\mu)=0$، و$\boldsymbol g(a\boldsymbol x)=\boldsymbol g(\boldsymbol x)/a$.\end{thm}
+\begin{proof}$a\boldsymbol x+c$ متوسّطه $a\mu+c$ وانحرافه $a\sigma$، فيُحذف $a$ و$c$. ولتكن $F(\boldsymbol x)$ الدالّة. $F(\mu+a(\boldsymbol x-\mu))$ لا يتغيّر مع $a$، فمشتقّته عند $a=1$ صفر، وهي $\boldsymbol g\cdot(\boldsymbol x-\mu)$. واشتقّ $F(a\boldsymbol x)=F(\boldsymbol x)$ بالنسبة إلى $\boldsymbol x$: $a\,\boldsymbol g(a\boldsymbol x)=\boldsymbol g(\boldsymbol x)$.\end{proof}
+النتيجة الأخيرة تشرح لماذا يستقرّ البرج: كلّما كبر السهم، صغرت مشتقّته بالنسبة نفسها.
+
+\textbf{مشية السكران والربح المركّب.} لتكن أقوال الطوابق غير مترابطة، ففي المتوسّط $|\boldsymbol x_l|^2=|\boldsymbol x_{l-1}|^2+|f_l|^2$. بلا تسوية يكبر قول الطابق مع ما وصله، $|f_l|=c\,|\boldsymbol x_{l-1}|$، فالحجم $(1+c^2)^{l/2}$: ربح مركّب، وينفجر. ومع التسوية قبل الطابق يكون حجم قوله ثابتًا، فالحجم
+\begin{equation}\label{eq:walk}|\boldsymbol x_l|=|\boldsymbol x_0|\sqrt{1+c^2l}\end{equation}
+مشية سكران، جذر عدد الخطوات. وفي أبراجنا كبر السهم بعد $48$ طابقًا $2.5$ مرّة فقط، والمنحنى المقطّع في الشكل \ref{fig:size} هو \eqref{eq:walk} بـ$c^2=0.11$.
+\fig{.55}{size.pdf}{حجم أعداد السهم بعد كلّ طابق $l$، قبل أيّ تعلّم، في ثلاثة أبراج: يستبدل، ويضيف، ويضيف ويسوّي. المنحنى المقطّع \eqref{eq:walk}، و$c^2$ فيه محسوب من النقطة الأخيرة وحدها.}{fig:size}
+\fig{.55}{tower.pdf}{حصّة الأجوبة الصحيحة في «من قبلي؟» بعد $500$ درس، مع عدد الطوابق $L$. متوسّط شبكتين لكلّ نقطة.}{fig:tower}
+وفي الشكل \ref{fig:tower} النتيجة: من يضيف ويسوّي يتعلّم $100\%$ في كلّ الأبراج، حتّى $32$ طابقًا. ولا نقول إنّ البرج بلا تسوية لا يتعلّم أبدًا: قد تنقذه خطوة أصغر ودروس أكثر.
+
+\textbf{قبل أم بعد؟} ورقة عام 2017 وضعت التسوية بعد الجمع \cite{vaswani}. ونحن نضعها قبل كلّ قطعة، وهو الأكثر اليوم، لأنّ المصعد في \eqref{eq:res} يبقى خاليًا من أيّ قطعة، فيتعلّم البرج بلا إحماء طويل لحجم الخطوة \cite{xiong}.
+\nextstep{عندنا كلّ القطع.}
+
+\section{المحوّل كلّه}
+\want{أن نجمع القطع.}
+الطابق سطران:
+\begin{equation}\label{eq:block}\begin{aligned}X&\leftarrow X+\operatorname{Att}\big(\operatorname{LN}(X)\big)\\X&\leftarrow X+\operatorname{FF}\big(\operatorname{LN}(X)\big)\end{aligned}\end{equation}
+$X$ جدول، كلّ صفّ فيه كلمة. $\operatorname{Att}$ الانتباه متعدّد الرؤوس من المحاضرة الماضية: الكلمات تتكلّم. و$\operatorname{FF}$ هي \eqref{eq:ff}، على كلّ صفّ وحده: كلّ كلمة تفكّر. ونكرّرهما $L$ مرّة، ثمّ تسوية أخيرة، ثمّ جدول يعطي درجات الأجوبة. هذا هو المحوّل.
+
+\textbf{كم وزنًا؟} الانتباه أربعة جداول $d\times d$، هي $W_q,W_k,W_v$ وجدول أخير يجمع الرؤوس. والتفكير جدولان $4d\times d$ و$d\times4d$، لأنّ المعتاد $m=4d$. فالطابق $4d^2+8d^2=12d^2$، وثلثاه في التفكير. ومع الانحيازات $12d^2+13d$. ونموذج \en{GPT-2} في أصغر أحجامه \cite{gpt2} فيه $L=12$ و$d=768$:
+$$12\times(12\times768^2+13\times768)=85\,054\,464.$$
+ومع سهم لكلّ واحدة من $50\,257$ قطعة كلمة، وسهم لكلّ واحد من $1024$ مكانًا، والتسوية الأخيرة: $124\,439\,808$.
+
+\textbf{زرمبوق.} الصفحة $16$ علامة مختلفة، وترتيبها جديد كلّ مرّة. ثمّ نعيد علامة منها ونسأل: ماذا جاء بعدها؟ وفي كلّ صفحة نحو $40\%$ من العلامات غريبة: سهمها من القرعة، لهذه الصفحة وحدها، ولا يعود أبدًا. فلا وزن يستطيع أن يعرف من هو الغريب، ولا ماذا بعده. والجواب المطلوب علامة معروفة.
+\begin{thm}[طابق واحد لا يكفي]\label{thm:one}طابق واحد فيه رأس واحد، بلا شبكة تفكير، ودرجة كلّ جواب جداء سهم ثابت في ما يخرج من الطابق. لا توجد أوزان يجيب بها عن هذا السؤال في كلّ الصفحات.\end{thm}
+\begin{proof}خذ العلامة المسؤول عنها $s$، وعلامة أخرى $u$، وجوابين $y$ و$y'$، وأربعة أماكن متتالية من الصفحة، والباقي ثابت:
+$$\text{\en{(1)}}\ s\,y\,u\,y'\qquad\text{\en{(2)}}\ u\,y\,s\,y'\qquad\text{\en{(3)}}\ s\,y'\,u\,y\qquad\text{\en{(4)}}\ u\,y'\,s\,y$$
+الجواب $y$ في الأولى والرابعة، و$y'$ في الثانية والثالثة. وليكن $D$ الفرق بين درجتي $y$ و$y'$ مضروبًا في المقام الموجب للعظمى اللّيّنة. فيه حدّ السهم القديم مضروبًا في المقام، والمقام مجموع على الكلمات، وفيه مجموع القيم الموزونة. فكلّ $D$ مجموع على كلمات الصفحة، كلّ حدّ فيه يعرف كلمة واحدة ومكانها، ولا يعرف جارتها. وترتيب $s$ و$u$ إمّا الأوّل أو الثاني، يساهم بـ$\alpha_1$ أو $\alpha_2$. وترتيب $y$ و$y'$ يساهم بـ$\beta_1$ أو $\beta_2$. فـ$D_1=\alpha_1+\beta_1$، و$D_2=\alpha_2+\beta_1$، و$D_3=\alpha_1+\beta_2$، و$D_4=\alpha_2+\beta_2$، بعد أن نضمّ الثابت إلى $\beta$. نريد $D_1,D_4>0$، فـ$D_1+D_4>0$. ونريد $D_2,D_3<0$، فـ$D_2+D_3<0$. لكنّ المجموعين متساويان.\end{proof}
+هذا هو سؤال «أو» القاصرة (\en{exclusive or})، في ثوب جديد: الجواب في العلاقة بين كلمتين، وكلّ حدّ يرى واحدة. وتحقّقنا من المساواة $D_1+D_4=D_2+D_3$ في $3000$ شبكة من القرعة.
+
+\begin{thm}[طابقان يكفيان]\label{thm:two}برأس واحد في كلّ طابق، وبلا شبكة تفكير ولا تسوية، توجد أوزان تجيب عن السؤال لكلّ علامات لم تُر قطّ، بأيّ دقّة نريد، ما دامت أسهمها مختلفة ومتساوية الطول.\end{thm}
+\begin{proof}نكتبها باليد. اقسم السهم ثلاث قطع: العلامة $\boldsymbol z_t$، والساعة $\boldsymbol p_t$، ومكان فارغ للأثر. \emph{الطابق الأوّل}: السؤال $R_{-1}\boldsymbol p_t$ والمفتاح $\boldsymbol p_s$، وهو رأس «من قبلي؟» من المحاضرة الماضية. والقيمة $\boldsymbol z_s$، نكتبها في المكان الفارغ. فصار في سهم كلّ كلمة أثر التي قبلها، $\boldsymbol z_{t-1}$. \emph{الطابق الثاني}: السؤال $\boldsymbol z_t$ والمفتاح هو الأثر، والقيمة $\boldsymbol z_s$. الدرجة $\boldsymbol z_t\cdot\boldsymbol z_{s-1}$، وهي أكبر ما تكون حين تكون العلامتان واحدة، أي عند الكلمة التي جاءت بعد أختي. ونضرب الدرجات في عدد كبير، فيذهب الوزن كلّه إليها.\end{proof}
+كتبنا هذين الطابقين بلا أيّ تعلّم، وكلّ العلامات غريبة، فأجابا عن $100\%$ من $16\,000$ سؤال. لاحظ أين الاسم في هذا البرهان: لا يوجد. الأوزان تعرف قاعدة، «ابحث عمّن يحمل أثري»، والاسم يأتي من الصفحة. الأوزان ثابتة والأسهم تتغيّر.
+
+\textbf{وهل تجدها الشبكة وحدها؟} الشكل \ref{fig:repeat} عن شبكات تتعلّم بالنزول ($d=128$، ورأس واحد). طابق واحد: $12\%$ من الأجوبة عن الغرباء، والتخمين بين المعروفين في الصفحة $11\%$. وطابقان: $79\%$ عن الغرباء، و$97\%$ عن المعروفين. والمنحنى لا يصعد من أوّل الدروس: نحو $1500$ درس بلا شيء، ثمّ صعود.
+\fig{.55}{repeat.pdf}{حصّة الأجوبة الصحيحة عن السؤال «ماذا جاء بعدها؟» مع عدد الدروس، في صفحات جديدة. شبكتان لكلّ لون. المنقّط: الاختيار بالقرعة بين المعروفين في الصفحة.}{fig:repeat}
+\textbf{طريق أغرب.} هل وجدت الشبكة حلّ المبرهنة \ref{thm:two}؟ لا. في طابقها الأوّل تسمع كلّ كلمة من الصفحة كلّها تقريبًا بالتساوي، ونحو ربع أقلّ من التي قبلها مباشرة ($0.042$ بدل $0.058$). فالأثر هنا نقص: الطابق الثاني يبحث عمّن ينقصه أثري. ونتحقّق بتجربة لا بنظرة: نقطع في الطابق الأوّل الخيط من كلّ كلمة إلى التي قبلها، بلا أيّ تعلّم جديد. لو كان الخيط يحمل الجواب لسقطت الشبكة. والذي حدث أنّ أجوبتها عن الغرباء صعدت من $79\%$ إلى $99\%$، لأنّ النقص صار تامًّا. وحين قطعنا بدلًا منه الخيط إلى الكلمة السادسة قبلها، نزلت إلى $29\%$: صار الناقص اثنين، ولا تعرف أيّهما. فالبرهان يقول ما يمكن، والتعلّم يختار طريقًا قد لا نتوقّعه، والقطع هو الذي يكشفه.
+
+واسم الرأس الذي يفعل هذا رأس الاستقراء (\en{induction head})، والتعلّم من الصفحة بلا تغيير الأوزان هو التعلّم السياقيّ (\en{in-context learning}) \cite{olsson}. وجد الباحثون هذه الرؤوس في نماذج اللغة، تظهر فجأة أثناء التدريب، وفي الوقت نفسه تقفز قدرة النموذج على الاستفادة ممّا سبق في الصفحة. في النماذج الصغيرة التي بلا شبكة تفكير جرّبوا نزعها فذهبت القدرة، فالدليل سببيّ. وفي الكبيرة الدليل ارتباط.
+\physics{هنا زمنان. الأوزان تتغيّر ببطء، في أسابيع من التدريب، كشكل وعاء. والأسهم تتغيّر في لحظة، كماء نسكبه فيه. ما نتعلّمه من الصفحة مكتوب في الماء، ويضيع حين نغلق الصفحة.}
+\nextstep{برج يتعلّم من الصفحة. فلنجعله يكتب.}
+
+\section{ما بقي}
+\want{أن نجعلها تكتب.}
+نعلّمها لعبة المحاضرة التاسعة عشرة: ما الكلمة التالية؟ لكنّ كلّ كلمة هنا ترى الجملة كلّها، والجواب مكتوب أمامها. فتتعلّم أن تنقله، كطالب في امتحان وورقة الأجوبة مفتوحة أمامه. وفي لعبتنا اليوم لم يكن هذا غشًّا، لأنّ السؤال بعد الصفحة كلّها. فكيف نمنع الكلمة أن ترى المستقبل؟ هذا دين المحاضرة القادمة.
+
+\section*{الأفكار كلّها}
+\begin{enumerate}
+\item \textbf{الانتباه ينقل، والتفكير يحفظ ويقرّر.} كلّ خليّة في \eqref{eq:ff} سؤال وجواب، وثلثا أوزان الطابق فيها.
+\item \textbf{نضيف ولا نستبدل.} مشتقّة \eqref{eq:res} فيها واحد، وهو مصعد لرسالة الخطأ.
+\item \textbf{التسوية تجعل كلّ طابق يسمع بالمستوى نفسه.} تقرأ الاتّجاه وتترك الطول، والسهم يكبر كمشية السكران لا كالربح المركّب.
+\item \textbf{المحوّل سطران مكرّران} \eqref{eq:block}.
+\item \textbf{العلاقة بين كلمتين تحتاج إلى طابقين}: طابق يكتب الأثر، وطابق يبحث عنه. وبهذا يتعلّم من الصفحة بلا تغيير وزن.
+\end{enumerate}
+
+\section*{مسائل}
+\begin{enumerate}
+\item \textbf{خليّة «و».} سهم من عددين: $x_1=1$ إذا كان فيه «عاصمة»، و$x_2=1$ إذا كان فيه «مصر»، وإلّا فصفر. اكتب خليّة واحدة تعطي $1$ للاثنين معًا، وصفرًا لغير ذلك. وبرهن أنّ جدولًا بلا مقوّم لا يستطيع، ولو كان معه انحياز.
+\item \textbf{عدّ الأوزان.} في ورقة عام 2017: $d=512$ و$m=2048$. كم وزنًا في الطابق بلا انحيازات؟ وما حصّة التفكير؟ وكم يصير العدد إذا ضاعفنا $d$ (و$m=4d$)؟
+\item \textbf{كم يخسر الهمس؟} بعد ثمانية طوابق بقي $5.4\times10^{-10}$ من الرسالة. كم يبقى بعد طابق واحد في المتوسّط؟ وقدّر كم يبقى بعد $48$. هل يستطيع حاسوب بأعداد من $32$ بتًّا أن يكتبه؟
+\item \textbf{الطرق الكثيرة.} افتح $(1+J_3)(1+J_2)(1+J_1)$. كم طريقًا يمرّ بطابق واحد؟ ثمّ لـ$L=48$، وكلّ مرور بطابق يضرب في $\rho=0.1$، ما متوسّط عدد الطوابق في الطريق، موزونًا بحجمه؟
+\item \textbf{التسوية باليد.} احسب $\operatorname{LN}(3,1,-1)$ بـ$\boldsymbol\gamma=1$ و$\boldsymbol\beta=0$. ثمّ $\operatorname{LN}(300,100,-100)$ و$\operatorname{LN}(13,11,9)$. وماذا تعطي التسوية لأيّ سهم من عددين فقط؟ وماذا نتعلّم من هذا؟
+\item \textbf{مشية أم ربح؟} في برج يضيف بلا تسوية كبر السهم $23$ مرّة في $48$ طابقًا. احسب $c^2$ من قانون الربح المركّب. وماذا يتوقّع لنصف البرج؟ المقيس $3.7$. فسّر الفرق.
+\item \textbf{الأثر على اليمين واليسار.} في المبرهنة \ref{thm:two}، غيّر جدولًا واحدًا فقط لتجيب الشبكة عن «ماذا جاء قبلها؟». أيّ جدول؟
+\item \textbf{برنامج.} اكتب الطابق \eqref{eq:block} في نحو عشرة أسطر، برأس واحد، وتحقّق من أمرين: خلط الكلمات يخلط الأجوبة فقط، وضرب ما دخل إلى \en{LN} في $100$ لا يغيّر شيئًا.
+\end{enumerate}
+
+\section*{الحلول}
+\begin{enumerate}
+\item $\max(0,x_1+x_2-1)$: للاثنين $1$، ولواحد $0$، ولا لأحد $\max(0,-1)=0$. وبلا مقوّم الجواب $w_1x_1+w_2x_2+b$. نريد $b=0$ و$w_1+b=0$ و$w_2+b=0$، فالكلّ صفر، والمجموع عند $(1,1)$ صفر لا $1$. المقوّم هو الذي يجعل «و» ممكنة: يسكت على النصف.
+\item $4\times512^2+2\times512\times2048=1\,048\,576+2\,097\,152=3\,145\,728$. والتفكير ثلثاه. والعدد مع $d^2$، فالضعف يعطي أربعة أمثال.
+\item $(5.4\times10^{-10})^{1/8}=0.069$: كلّ طابق يترك $7\%$. وبعد $48$: $(5.4\times10^{-10})^6\approx2\times10^{-56}$. وأصغر عدد يكتبه الحاسوب بـ$32$ بتًّا نحو $10^{-45}$، فيكتب صفرًا تامًّا، ولا درس يصل إلى الأسفل. ولهذا تختفي النقاط في الشكل \ref{fig:message} تحت الطابق $28$: نحن نقيس بالمربّعات، ومربّع $4\times10^{-23}$ آخر ما يُكتب.
+\item ثلاثة: $J_1$ و$J_2$ و$J_3$، من ثمانية طرق. وفي العموم حجم الطرق التي تمرّ بـ$k$ طابقًا $\binom{48}k0.1^k$، والمجموع $1.1^{48}$. فالحصص توزيع ذو حدّين باحتمال $0.1/1.1$، ومتوسّطه $48\times0.1/1.1=4.4$. فالرسالة في برج من $48$ طابقًا تسير في طرق قصيرة، نحو أربعة طوابق.
+\item $\mu=1$ و$\sigma=\sqrt{8/3}=1.63$، فالجواب $(1.22,0,-1.22)$. والثاني نفسه (ضرب في $100$). والثالث: $13,11,9$ هو الأوّل زائد $10$، فالجواب نفسه. ولسهم من عددين: $\mu$ في الوسط و$\sigma$ نصف الفرق، فالجواب $(1,-1)$ أو $(-1,1)$، أيًّا كانا. ضاع كلّ شيء إلّا الترتيب. التسوية تحذف عددين من كلّ سهم، المتوسّط والحجم. من $768$ لا يهمّ، ومن اثنين يهمّ جدًّا.
+\item $(1+c^2)^{24}=22.9$، فـ$c^2=0.139$. ولنصفه $\sqrt{22.9}=4.8$. والمقيس أقلّ، $3.7$، فالنموّ في الأسفل أبطأ وفي الأعلى أسرع. السبب أنّ الفرض $|f|=c|\boldsymbol x|$ تقريب: في \eqref{eq:ff} انحيازات لا تكبر مع السهم، والانتباه يغيّر شكله حين تكبر الدرجات، فيصير حادًّا ويقلّ فيه المتوسّط الذي يصغّر.
+\item سؤال الطابق الأوّل: بدل $R_{-1}\boldsymbol p_t$ نكتب $R_{+1}\boldsymbol p_t$، فيحمل كلّ سهم أثر التي بعده. والطابق الثاني كما هو: من يحمل أثري؟ هو الذي جاء قبلي.
+\item
+\begin{english}\begin{lstlisting}
+import numpy as np
+def LN(X): return (X - X.mean(1, keepdims=True)) / X.std(1, keepdims=True)
+def Att(X, Wq, Wk, Wv, Wo):                              # X: one row for each word
+    S = (X @ Wq) @ (X @ Wk).T / np.sqrt(Wk.shape[1])
+    A = np.exp(S - S.max(1, keepdims=True)); A = A / A.sum(1, keepdims=True)
+    return A @ (X @ Wv) @ Wo
+def FF(X, A, a, B, b): return np.maximum(0, X @ A + a) @ B + b   # tables from the right
+def block(X, W, F): X = X + Att(LN(X), *W); return X + FF(LN(X), *F)
+r = np.random.default_rng(0); n, d = 6, 8
+X = r.normal(size=(n, d)); W = r.normal(size=(4, d, d)); P = r.permutation(n)
+F = r.normal(size=(d, 4*d)), r.normal(size=4*d), r.normal(size=(4*d, d)), r.normal(size=d)
+print(np.abs(block(X[P], W, F) - block(X, W, F)[P]).max())       # 1e-14
+print(np.abs(LN(100 * X) - LN(X)).max())                         # 1e-15
+\end{lstlisting}\end{english}
+لاحظ أنّ $100X$ يدخل إلى \en{LN} فقط. لو ضربنا $X$ في \eqref{eq:block} كلّها لتغيّر الجواب، لأنّ السهم القديم يمرّ في المصعد بلا تسوية.
+\end{enumerate}
+
+\section*{معجم الأسماء}
+الرموز: \en{A} المعاجم الموحّدة (\en{ALECSO})، و\en{D} مجمع دمشق، و\en{S} معجم «سوار»، و\en{I} معجم صندوق النقد \cite{arabterm}. والشرطة: لم نجد الاسم فيها، فأخذنا المستعمل في الكتب والأبحاث.
+\begin{center}\small\begin{tabular}{@{}rllrll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+المُحوِّل & \en{transformer} & \en{S} & شبكة التغذية الأماميّة & \en{feed-forward network} & \en{S}\\
+المقوِّم & \en{rectifier} & \en{A} & الذاكرة الترابطيّة & \en{associative memory} & \en{A}\\
+الوصلة المتبقّية & \en{residual connection} & \en{--} & فرط التخصيص & \en{overfitting} & \en{S}\\
+قاعدة السلسلة & \en{chain rule} & \en{D} & تلاشي التدرّج & \en{vanishing gradient} & \en{S}\\
+تسوية الطبقة & \en{layer normalization} & \en{--} & تسوية الحزمة & \en{batch normalization} & \en{S}\\
+الانحراف المعياريّ & \en{standard deviation} & \en{A} & المشية العشوائيّة & \en{random walk} & \en{D}\\
+التعلّم السياقيّ & \en{in-context learning} & \en{S} & رأس الاستقراء & \en{induction head} & \en{--}\\
+الانتباه متعدّد الرؤوس & \en{multi-head attention} & \en{S} & «أو» القاصرة & \en{exclusive or} & \en{D}\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{vaswani} A. Vaswani \emph{et al.}, \emph{Attention is all you need}, NeurIPS (2017), \href{https://arxiv.org/abs/1706.03762}{arXiv:1706.03762}.
+\bibitem{geva} M. Geva, R. Schuster, J. Berant, O. Levy, \emph{Transformer feed-forward layers are key-value memories}, EMNLP (2021), \href{https://arxiv.org/abs/2012.14913}{arXiv:2012.14913}.
+\bibitem{he} K. He, X. Zhang, S. Ren, J. Sun, \emph{Deep residual learning for image recognition}, CVPR (2016), \href{https://arxiv.org/abs/1512.03385}{arXiv:1512.03385}.
+\bibitem{veit} A. Veit, M. Wilber, S. Belongie, \emph{Residual networks behave like ensembles of relatively shallow networks}, NeurIPS (2016), \href{https://arxiv.org/abs/1605.06431}{arXiv:1605.06431}.
+\bibitem{ode} R. T. Q. Chen, Y. Rubanova, J. Bettencourt, D. Duvenaud, \emph{Neural ordinary differential equations}, NeurIPS (2018), \href{https://arxiv.org/abs/1806.07366}{arXiv:1806.07366}.
+\bibitem{ba} J. L. Ba, J. R. Kiros, G. E. Hinton, \emph{Layer normalization}, \href{https://arxiv.org/abs/1607.06450}{arXiv:1607.06450} (2016).
+\bibitem{xiong} R. Xiong \emph{et al.}, \emph{On layer normalization in the transformer architecture}, ICML (2020), \href{https://arxiv.org/abs/2002.04745}{arXiv:2002.04745}.
+\bibitem{gpt2} A. Radford \emph{et al.}, \emph{Language models are unsupervised multitask learners}, OpenAI (2019).
+\bibitem{olsson} C. Olsson \emph{et al.}, \emph{In-context learning and induction heads}, Transformer Circuits (2022), \href{https://arxiv.org/abs/2209.11895}{arXiv:2209.11895}.
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}
+\end{english}\end{thebibliography}
+\end{document}
