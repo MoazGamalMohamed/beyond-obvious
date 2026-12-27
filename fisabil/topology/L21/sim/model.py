@@ -97,14 +97,14 @@ def unit(A):
 
 
 def loop(h, k2, M=60, start=0.):
-    """W(k2): the filled states carried round k1; its eigenvalues are exp(-2 pi i place) with this sign of the phases: returned are the PLACES in cells, in [0, 1)."""
+    """W(k2): the filled states carried once round k1, from 0 to 2 pi; its eigenvalues are exp(2 pi i place), the places of the packets across the sheet, counted in cells (test: problems.py compares them with the operator of the place on a ring)."""
     k1 = start + 2 * np.pi * np.arange(M) / M; u = filled(h, k1, k2); W = np.eye(u.shape[-1], dtype=complex)
     for i in range(M): W = unit(u[(i + 1) % M].conj().T @ u[i]) @ W
     return W
 
 
 def places(h, k2, M=60):
-    return np.sort(np.mod(-np.angle(np.linalg.eigvals(loop(h, k2, M))) / (2 * np.pi), 1))
+    return np.sort(np.mod(np.angle(np.linalg.eigvals(loop(h, k2, M))) / (2 * np.pi), 1))
 
 
 def crossings(Y):
@@ -131,13 +131,13 @@ def backwards(h, k1, k2, u):
 
 
 def pairplace(h, k2, M=60):
-    """For k2 = 0 or pi: the place of one partner of every pair, summed: exp(2 pi i sum) = Pf w(pi) / (Pf w(0) det D), D carries the filled states from k1 = 0 to k1 = pi."""
+    """For k2 = 0 or pi: the place of one partner of every pair, summed: exp(2 pi i sum) = det D Pf w(0) / Pf w(pi), D carries the filled states from k1 = 0 to k1 = pi."""
     k1 = np.pi * np.arange(M + 1) / M; u = filled(h, k1, k2); D = np.eye(u.shape[-1], dtype=complex)
     for i in range(M): D = unit(u[i + 1].conj().T @ u[i]) @ D
-    z = pf(backwards(h, np.pi, k2, u[-1])); w = pf(backwards(h, 0, k2, u[0])) * np.linalg.det(D); return z / w / abs(z / w) if min(abs(z), abs(w)) > 1e-6 else np.nan      # nan: the gap is closed
+    z = pf(backwards(h, np.pi, k2, u[-1])); w = pf(backwards(h, 0, k2, u[0])) * np.linalg.det(D); return w / z / abs(w / z) if min(abs(z), abs(w)) > 1e-6 else np.nan      # nan: the gap is closed
 
 
 def midpoint(h, M=60, N=61):
     """Fu and Kane: follow half of the sum of all places from k = 0 to k = pi without a jump; at the end compare with the place of the partners. Same: 0, opposite: 1."""
-    K = np.linspace(0, np.pi, N); s = np.array([-np.angle(np.linalg.det(loop(h, k, M))) for k in K]); s = np.unwrap(s) / 2
+    K = np.linspace(0, np.pi, N); s = np.array([np.angle(np.linalg.det(loop(h, k, M))) for k in K]); s = np.unwrap(s) / 2
     a, b = pairplace(h, 0, M), pairplace(h, np.pi, M); r0, r1 = np.exp(1j * s[0]) / a, np.exp(1j * s[-1]) / b; r = (r1 / r0); return (-1 if not np.isfinite(r) else 0 if r.real > 0 else 1), r
