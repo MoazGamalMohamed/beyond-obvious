@@ -126,6 +126,13 @@ def check(tok, tg, per, pause=False):
     zs = [i for i, ch in enumerate(g) if ch == "ز"]
     if zs and not any(x in ("z", "zz", "Z", "ZZ") for x in per) and any(x in ("s", "S", "ss", "SS") for x in per):
         out.append(f"ز said as s/ص ({' '.join(per)})")
+    # moaz Dec 27 19:51Z (P036): «جراج» = gaRAAʒ: first ج hard g, LAST ج soft like in «أكسجين» (j), long aa before it
+    if re.fullmatch(r"[وبلف]?(?:ال|لل)?جراج", b):
+        gj = [x for x in per if x in ("g", "gg", "j", "jj")]
+        if len(gj) >= 1 and gj[-1] not in ("j", "jj"):
+            out.append(f"جراج: last ج must be soft j like أكسجين ({' '.join(per)})")
+        if "uu" in per or "UU" in per:
+            out.append(f"جراج: raaj, not ruuj ({' '.join(per)})")
     m = HUND.match(b)
     if m:
         out += [f"hundreds: {p}" for p in hundreds(per, m.group(1))]

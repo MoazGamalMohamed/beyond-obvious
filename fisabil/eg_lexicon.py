@@ -1334,3 +1334,6 @@ FIRST_MODE["رَكِّب"] = "diac"
 LEX.update({"عضلة": ("عَضَلَة", "", "moaz"), "العضلة": ("العَضَلَة", "", "moaz"), "عضلات": ("عَضَلَات", "", "author"),
             "وَقَّف": ("وَقَّف", "", "author")})
 FIRST_MODE["وَقَّف"] = "diac"
+# moaz Dec 27 19:51Z (P036): transitive «بيطلّع» (emits) = shadda on ل; family with و/ف prefixes. «جراج» final ج soft (fs_word_rules check).
+LEX.update({"فبيطلّع": ("فَبِيْطَلَّع", "", "moaz"), "وبيطلّع": ("وِبِيْطَلَّع", "", "moaz"), "بتطلّع": ("بِتْطَلَّع", "", "moaz"),
+            "هيطلّع": ("هَيْطَلَّع", "", "moaz")})
