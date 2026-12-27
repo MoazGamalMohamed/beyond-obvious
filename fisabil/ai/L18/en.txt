@@ -1,0 +1,58 @@
+1|The cat that the boy saw, in the garden of the house, behind the old wall: "hungry" as we say it of a he, or "hungry" as we say it of a she?
+2|Of a she! You did not think. A word from the beginning of the sentence waited in your memory until you needed it.
+3|Let us ask a machine something easier. We give it a letter, then letters that mean nothing, then we ask: what was the first letter?
+4|With five empty letters it is never wrong. With twenty, after four thousand lessons, it answers like someone who throws dice!
+5|Stranger still: we trained a network on ten letters, then gave it sixty. And it remembered! So it can remember, but it cannot learn to.
+6|So we have three questions. How does a network remember?
+7|Why does it not learn to remember?
+8|And how do we repair it? And is the repair enough?
+101|What do we want now? To read a sentence whose length we do not know, and the order matters.
+102|Our old networks have a fixed number of inputs. And sentences grow and shrink.
+103|So here is the trick: neurons that hear themselves. They read one word, together with what is left in their memory from before. This is called a recurrent network.
+104|This is its equation. The new memory equals the hyperbolic tangent of three terms: the old memory times its weights, plus the word times its weights, plus the bias.
+105|The hyperbolic tangent is a curve that squeezes every number between minus one and one. So the memory cannot grow without limit.
+106|To understand it, we spread it out in time. One copy for every word, with the same weights in all the copies. So it is a deep network, and its depth is the length of the text!
+107|Does it see order? One, then minus one: a negative memory. Minus one, then one: a positive one. The bag says zero both times, and the memory sees the difference.
+201|What do we want now? The smallest memory possible. One neuron that keeps one answer: yes, or no.
+202|It hears only itself, through one weight. Where does it settle? Where the curve meets the line: what comes out equals what went in.
+203|If the weight is smaller than one, there is one meeting, at zero. Tell it what you like, it will forget.
+204|If it is larger than one, two valleys appear: one for yes, and one for no. The ball stays where we put it. This is a memory!
+205|A physicist knows this equation. It is the magnet! Every spin hears the mean of its neighbours. And a weight of one is the
+206|But the empty letters push the ball. How much can it bear? With a weight of one and a quarter: a small push. With a weight of two: seven times that.
+207|So the deep valley is safer. A question. Why don't we dig the deepest valley, and be done?
+301|What do we want now? That the network finds its weights by itself. But the error shows at the end of the text, and its cause is at the beginning.
+302|So the message walks back step by step. At every step it is multiplied by the slope of the curve. This is the chain rule.
+303|At the bottom of the valley, with a weight of two, the slope is only a sixth. After ten steps less than one part in fifty million of the message is left.
+304|What does a small slope mean? Move the ball a little and it returns to the bottom. So the end does not feel the beginning.
+305|Stop here. What protects the memory from noise is the very thing that erases the message! The valley cannot tell a push of noise from a push of learning.
+306|Bengio and two colleagues proved this in 1994. And we know the name:
+307|We measured it in our network before it learned. Every six steps back, the message became two hundred times smaller or more. After twenty steps: nothing.
+401|What do we want now? A memory that changes only when we want it to.
+402|Imagine a notebook in a room with a door. Door shut: the notebook stays as it is. Door open: we write something new in it.
+403|So the equation: the new memory equals one minus the opening, times the old, plus the opening, times the new. A weighted average, nothing more.
+404|And who opens the door? A neuron! It reads the word and the memory, and says a number between zero and one. It learns like all the others. Its name is
+405|And the message that walks back? Now it is multiplied by one minus the opening. If the door is shut it returns whole. No valley to erase it, but a level road.
+406|We repeat the same experiment. Twenty letters, forty, a hundred! The old network throws dice, and the one with the door is never wrong.
+407|We looked at the doors after learning. They were not shut! The network left them ajar, a fifth of the way. And this is enough: a narrow door, a slow forgetting.
+408|The first who built such a road were Hochreiter and Schmidhuber, in 1997. Its name is
+501|What do we want now? To know how much it can carry. We read it a telephone number and say: repeat it.
+502|With sixteen numbers in its memory: two digits without a mistake. Four: wrong in one of every seven. Eight: wrong in half of them.
+503|A larger memory carries more, but it fills up too. And this is not only a flaw of learning. Let us prove it.
+504|The memory has a limited number of states, and there are more texts than that. So two texts must fall into one state. Then there is one answer for both, and one of the two is certainly wrong.
+505|This is the pigeonhole principle. One bag, in which we put two words, or a whole book!
+506|And a second flaw: the queue. Word one thousand waits for the nine hundred and ninety-nine before it. Even if we owned a thousand computers.
+507|So what do you do, when you forget what stood at the top of the page?
+601|This is the whole board. We return to our three questions.
+602|How does a network remember? It hears itself. Two valleys, and a ball that stays where it was put.
+603|Why does it not learn this? Because the valley that keeps the memory erases the message.
+604|How do we repair it? With a door. A level road for the message, and a neuron that decides when to write. And the bag stays small.
+605|The thread that joins them: keeping is not enough. The news of the error must reach its place.
+606|We open the ledger of debts. How does it remember the order: paid. A new debt: how does it look back, without carrying everything?
+607|Close your notebook now. Three questions from memory.
+608|The first: when does one neuron become a memory? And what has it to do with the magnet?
+609|The second: why can a safe memory and a message that arrives not live together?
+610|The third: what gets lost, if there are more texts than states?
+611|If you answered in your own words, the lecture is yours. If you stumbled, you know which minute to return to.
+612|In the file of the lecture are all the proofs, problems with solutions, and the program of both networks from scratch.
+613|In the next lecture, a single game: what is the next word? From this alone, the machine learns the language.
+614|Until then, if you forget something, do not be sad. Perhaps the door was only ajar. See you there.
