@@ -20,15 +20,15 @@
 201|What do we want now? To build a world whose every fact we know, and see when the model goes wrong in it.
 202|We invented four thousand people. Each has a birth month out of twelve, drawn by lot. No rule links the name to the month. So the only way to the answer is memory.
 203|Then we wrote twelve thousand sentences: so-and-so was born in such a month. Some people are mentioned often, like the famous. Most are rare, as in life.
-204|Of these, @@ONCE@@ were mentioned only once, and @@NEVER@@ never at all. Then we trained the machine of Lecture 23 on them.
-205|And we asked it six thousand new questions, in the same proportions. For people mentioned three times or more, it was wrong in @@E3@@ out of a hundred. For people never mentioned, in @@E0@@ out of a hundred.
-206|That is what someone guessing among twelve months does. But it never once said: I don't know. Because no answer in the text is called: I don't know.
+204|About a thousand of them were mentioned only once, and more than two thousand were never mentioned. Then we trained the machine of Lecture 23 on this text until it had learned it by heart.
+205|And we asked it six thousand new questions, with the same rates. For anyone mentioned even once, it was wrong less than once in a hundred. For anyone never mentioned, it was wrong ninety times in a hundred.
+206|That is what someone guessing among twelve months does. But it never once said: I don't know. It named a month, with high confidence. For there is no answer in the text called: I don't know.
 207|The deeper question: how many questions will fall on a person we have not seen? We know because we made the world. But how can someone who sees only the text know?
 208|Alan Turing and Irving Good answered that in the Second World War, while counting enemy codes. Good published it in 1953.
 209|They said: the share of what we have not seen yet is estimated by the share of what we saw exactly once. The number of single sightings, over the number of sentences.
 259|This is the Good-Turing estimate of the missing mass.
 210|The idea: whoever appeared once was very close to never appearing at all. So their number measures how many more like them remain outside the text.
-211|In our world, the count gives @@GT@@ out of a hundred. And the truth, which only we know: @@MISS@@ out of a hundred. An estimate from the text alone hits what it never saw.
+211|In our world, the counter gives eight in a hundred. And the truth, which only we know: eight and a half in a hundred. An estimate from the text alone hits the thing it never saw.
 212|And from here, the theorem. Kalai and Vempala, then their colleagues, proved: a model calibrated on its text is wrong on arbitrary facts at a rate no lower than the rate of single sightings.
 213|Minus small terms that go to zero as the text grows. So hallucination here is not a bug in the program. It is arithmetic: whoever imitates its text faithfully also answers about what it never saw, and so it guesses.
 214|That is why the large model is not wrong about Einstein's birthday, and is wrong about the birthday of a researcher mentioned once or not at all.
@@ -39,8 +39,8 @@
 305|Now guessing gives p, minus one minus p times t over one minus t. And that is more than zero exactly when p is larger than t.
 306|So the best rule is simple: answer if your confidence exceeds t, otherwise say I don't know. At t equal to three quarters, a mistake costs two points.
 307|We try this on our machine. We let it answer only above a threshold we choose. With the old grading, the best threshold is zero: always answer.
-308|With the new grading, the best threshold is near @@BESTT@@. It stays silent on @@SILENT@@ of every hundred questions, and its mistakes fall from @@WRONG0@@ to @@WRONGT@@.
-309|And note: this works only because its confidence is honest. Calibration is what makes silence possible. And the exam decides whether silence is worth anything.
+308|With the new grading, the best threshold is near ninety-six in a hundred. It stays silent on eight questions in every hundred, and its mistakes fall from about eight to about one.
+309|And why is the threshold not seventy-five? Because the machine is more confident than it should be about people it never saw: it says seventy-five in a hundred, and it is right in ten. So silence works as far as the confidence is honest, and the exam decides whether silence is worth anything.
 401|What do we want now? To teach the model what people prefer, without it forgetting what it learned.
 402|In Lecture 26 we taught it to answer from written examples. But most of what we want has no single written answer. Which of two answers is clearer? Which is more honest?
 403|So we show people two answers and ask them: which is better? And we assume every answer has a hidden value called the reward: r.

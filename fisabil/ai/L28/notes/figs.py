@@ -21,13 +21,14 @@ if os.path.exists(f'{SIM}/facts.json'):
     f, a = plt.subplots(figsize=(4.6, 3.3)); err = [F['by_count'][k]['error'] for k in keys]; share = [F['by_count'][k]['share'] for k in keys]
     a.bar(x - .19, err, .36, color=B, label='error rate'); a.bar(x + .19, share, .36, color='white', edgecolor=O, hatch='///', lw=1, label='share of questions')
     a.axhline(11 / 12, ls=':', c=GR, lw=1.1); a.text(len(keys) - .5, 11 / 12 + .02, 'guessing among 12 months', ha='right', fontsize=8.5, color=GR)
-    for i, e in enumerate(err): a.text(i - .19, e + .015, f'{e:.2f}', ha='center', fontsize=8.5, color=B)
+    lab = lambda e: '0' if e == 0 else (f'{e:.2f}' if e >= .01 else f'{e:.3f}')
+    for i, e in enumerate(err): a.text(i - .19, e - .06 if e > .5 else e + .015, lab(e), ha='center', fontsize=8.5, color='white' if e > .5 else B)
     a.set_xticks(x, keys); a.xaxis.set_minor_locator(matplotlib.ticker.NullLocator()); a.set(xlabel='times the person is mentioned in the text', ylabel='fraction', ylim=(0, 1.08), xlim=(-.6, len(keys) - .4)); a.legend(loc='upper center', bbox_to_anchor=(.5, .86)); save(f, 'facts'); made.append('facts')
     g = F['grading']; t = np.array(g['t']); f, a = plt.subplots(figsize=(4.6, 3.3))
     for y, c, lab, best in ((g['binary'], B, 'binary grading', g['best_binary_t']), (g['penalized'], O, rf"grading with threshold $t={g['t0']:g}$", g['best_penalized_t'])):
         y = np.array(y); a.plot(t, y, c=c, label=lab); i = int(np.argmin(abs(t - best))); a.plot(t[i], y[i], 'o', c=c, **PT)
-    a.plot(t, g['answered'], ls='--', c=GR, lw=1.1, label="share answered"); a.axhline(0, c='k', lw=.6)
-    a.set(xlabel=r"answer threshold $t'$", ylabel='average score', xlim=(0, 1)); a.legend(loc='lower left'); save(f, 'grade'); made.append('grade')
+    a.plot(t, g['answered'], ls='--', c=GR, lw=1.1, label="share answered")
+    a.set(xlabel=r"answer threshold $t^{\prime}$", ylabel='average score, share answered', xlim=(0, 1), ylim=(.6, 1.03)); a.legend(loc='center left', bbox_to_anchor=(0, .5)); save(f, 'grade'); made.append('grade')
 # ---- Goodhart: true reward and the reward model's own score against the distance from the old model (sim/align.py)
 Q = J('align')['overopt']; ref = Q['ref']['true']; f, a = plt.subplots(figsize=(4.8, 3.5))
 a.plot(Q['ideal']['kl'], Q['ideal']['true'], c=GR, lw=4.5, alpha=.45, label=r'$\hat r=r$ (knows the truth)')
