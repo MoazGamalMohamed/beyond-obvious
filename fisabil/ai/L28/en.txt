@@ -28,16 +28,16 @@
 209|They said: the share of what we have not seen yet is estimated by the share of what we saw exactly once. The number of single sightings, over the number of sentences.
 259|This is the Good-Turing estimate of the missing mass.
 210|The idea: whoever appeared once was very close to never appearing at all. So their number measures how many more like them remain outside the text.
-211|In our world, the counter gives eight in a hundred. And the truth, which only we know: eight and a half in a hundred. An estimate from the text alone hits the thing it never saw.
+211|In our world, the counter gives eight in a hundred. And the truth, which only we know: eight and four tenths in a hundred. An estimate from the text alone hits the thing it never saw.
 212|And from here, the theorem. Kalai and Vempala, then their colleagues, proved: a model calibrated on its text is wrong on arbitrary facts at a rate no lower than the rate of single sightings.
 213|Minus small terms that go to zero as the text grows. So hallucination here is not a bug in the program. It is arithmetic: whoever imitates its text faithfully also answers about what it never saw, and so it guesses.
 214|That is why the large model is not wrong about Einstein's birthday, and is wrong about the birthday of a researcher mentioned once or not at all.
 301|What do we want now? To understand why it does not say I don't know, even after training on answers.
-302|Look at the exam. A right answer is one point. A wrong one is zero. And I don't know is zero. If your confidence is p, guessing gives you p, and silence gives you zero.
-303|And p is always more than zero. So the best is always to guess. Most benchmarks of models today grade this way. We are training them to be students who guess.
+302|Look at the exam. A right answer is one point. A wrong one is zero. And I don't know is zero. If your confidence is c, guessing gives you c, and silence gives you zero.
+303|And c is always more than zero. So the best is always to guess. Most benchmarks of models today grade this way. We are training them to be students who guess.
 304|The proposed cure: say in the question itself: answer if your confidence is above t. A mistake costs t over one minus t, and I don't know is zero.
-305|Now guessing gives p, minus one minus p times t over one minus t. And that is more than zero exactly when p is larger than t.
-306|So the best rule is simple: answer if your confidence exceeds t, otherwise say I don't know. At t equal to three quarters, a mistake costs two points.
+305|Now guessing gives c, minus one minus c times t over one minus t. And that is more than zero exactly when c is larger than t.
+306|So the best rule is simple: answer if your confidence exceeds t, otherwise say I don't know. At t equal to three quarters, a mistake costs three points.
 307|We try this on our machine. We let it answer only above a threshold we choose. With the old grading, the best threshold is zero: always answer.
 308|With the new grading, the best threshold is near ninety-six in a hundred. It stays silent on eight questions in every hundred, and its mistakes fall from about eight to about one.
 309|And why is the threshold not seventy-five? Because the machine is more confident than it should be about people it never saw: it says seventy-five in a hundred, and it is right in ten. So silence works as far as the confidence is honest, and the exam decides whether silence is worth anything.
@@ -50,8 +50,12 @@
 406|The distance is measured by the relative entropy, the extra cost we met in Lecture 19. In this field it is called the Kullback-Leibler divergence.
 456|So the goal: the average of r, minus beta times the divergence. Beta is a parameter that says how much we fear moving away.
 407|We prove on the board that the best model has one shape: the old one, times e to the r over beta, divided by Z so that the total is one.
+457|The proof is one line. From the formula itself we write the reward as the log of the ratio, then put it into the goal.
+467|The goal becomes beta times the log of Z, minus beta times the divergence between pi and this distribution.
+477|A divergence is never negative, and it is zero only when the two distributions are equal. So this distribution alone is the best.
 408|And this is a distribution physicists know: the Boltzmann distribution, from Lecture 9.
-458|The reward plays the role of minus the energy, and beta the role of the temperature. And the goal itself is minus the free energy, as in Lecture 20.
+458|The reward plays the role of minus the energy, and beta the role of the temperature. And the goal itself is minus the free energy, as in Lecture 19.
+468|Physicists call this Z the partition function.
 409|We check both limits. Large beta: we do not move from the old model. Small beta: everything goes to the top answer. And in between, the balance.
 410|And to make sure: we climbed this goal by plain steps along the slope, from a far point, without giving it the formula. It reached the same distribution, to better than one part in a hundred billion.
 411|And the beautiful trick: we turn the formula around. The reward equals beta times the log of the new over the old, plus a constant. And the constant drops out of the difference between two answers.
@@ -64,6 +68,8 @@
 504|The old model mostly writes short answers, so people compared short answers. Among them the longer one usually wins. So the estimator learned a simple rule: the longer the answer, the better.
 514|Then we pushed. The estimator's reward always rises. The true reward rises first, then falls below the starting point. And this happened in all thirty-two trials.
 524|Why? We have an exact law. If we push a little harder, the estimator's reward grows by its variance, and a variance is never negative. The true reward grows by the covariance between the two, and that can be negative.
+564|The proof is short. Let us call one over beta the strength of the push. Then the pushed model is the old one, times e to the strength of the push times the estimator, divided by Z.
+574|Differentiate the average of any quantity with respect to the strength of the push, and out comes its covariance with the estimator. And the estimator with itself: its variance.
 534|A physicist knows the first one: the heat capacity is the variance of the energy divided by the square of the temperature. So the energy always rises with temperature.
 544|On short answers, the estimator and the truth agree, so the covariance is positive. But a strong push takes us to very long answers that nobody compared. There the covariance turns negative, and the truth falls.
 505|The economist Charles Goodhart said this half a century ago, and Marilyn Strathern later put it this way: when a measure becomes a target, it ceases to be a good measure.

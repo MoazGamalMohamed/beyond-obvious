@@ -1,0 +1,48 @@
+// s4.js: lines 401-413: pairs and the Bradley-Terry model; the goal J (reward minus beta times the Kullback-Leibler divergence); its unique best = the Boltzmann distribution, with the one-line proof; the partition function; the two limits and the numerical check; DPO
+import * as B from 'board'; import { K, M, A, put, q, at, on, lin, cl, lerp, line, arrow, dot, ring, rrect, poly, alpha, group, num } from 'board';
+import { wr, pop, fade, page, term, card, tick, cross, target, plot, leaf, SIM, trace, vbars, key, TRU, MOD, PRX, IDK, QU, BAD, GREY, PAPER, INK } from './kit.js';
+const P = 3, Gb = SIM.gibbs;
+const pairs = () => { page(P, null); wr(A`ما يفضّله الناس، دون أن ينسى ما تعلّمه`, 960, 200, 70, '401', 'w5', { al: 'c', c: QU });
+  wr(A`المحاضرة {m|26}: أمثلة مكتوبة`, 1820, 320, 58, '402', 'w2', { c: K.s }); wr(A`أيّ الجوابين أوضح؟ أيّهما أصدق؟`, 1820, 420, 58, '402', 'w20');
+  [[M`y_1`, 1350, 'w3'], [M`y_2`, 570, 'w3']].forEach(([m, x, f], i) => { const k = pop('403', f); if (k <= 0) return; group(x, 700, Math.min(k, 1.04), () => { rrect(-260, -170, 520, 340, 16, PAPER, { s: MOD, w: 7 }); for (let j = 0; j < 4; j++) line([[210, -100 + j * 60], [210 - 420 * (.55 + .45 * ((j * 3 + i * 5) % 7) / 6), -100 + j * 60]], { c: '#4a6470', w: 10 }); }); put(m, x, 920, 70, { al: 'c', c: MOD, p: k }); });
+  wr(A`أيّهما أفضل؟`, 960, 610, 70, '403', 'w5', { al: 'c', c: QU }); wr(A`لكلّ جواب قيمة خفيّة: المكافأة {m|r(y)}`, 960, 1010, 62, '403', 'w11', { al: 'c', c: TRU }); };
+const sig = z => 1 / (1 + Math.exp(-z));
+const bt = () => { page(P, null); wr(A`يختار الناس الأوّل باحتمال`, 1820, 220, 62, '404', 'w1'); wr(M`P(y_1\succ y_2)=\sigma\big(r(y_1)-r(y_2)\big)`, 1820, 360, 86, '404', 'w5', { al: 'r', c: QU });
+  wr(M`\sigma(z)=\frac{1}{1+e^{-z}}`, 1820, 500, 66, '404', 'w7', { al: 'r' }); wr(A`الدالّة السينيّة من المحاضرة {m|9}`, 1180, 500, 54, '404', 'w7', { c: K.s });
+  const k = fade('404', 'w7'); const F = plot(200, 560, 760, 380, [-6, 6, 0, 1], { gx: [[-5, M`-5`], [0, M`0`], [5, M`5`]], gy: [[0, M`0`], [.5, M`0.5`], [1, M`1`]], x: M`r(y_1)-r(y_2)`, y: M`P(y_1\succ y_2)`, z: 40, lz: 44, p: k });
+  if (k > 0) { trace(F, Array.from({ length: 121 }, (_, i) => { const z = -6 + i / 10; return [z, sig(z)]; }), q('404', 'w12', 1, v => v), { c: QU }); const a = pop('404', 'w18'), b = pop('404', 'w24'); if (a > 0) dot(F.X(5), F.Y(sig(5)), 14 * a, TRU); if (b > 0) dot(F.X(0), F.Y(.5), 14 * b, IDK); }
+  wr(A`فرق كبير: اختيار شبه أكيد`, 1820, 680, 56, '404', 'w18', { c: TRU }); wr(A`لا فرق: قرعة`, 1820, 780, 56, '404', 'w24', { c: IDK });
+  wr(A`نموذج برادلي وتيري`, 1820, 900, 64, '454', 'w2', { c: K.y }); wr(M`\text{the Bradley–Terry model}`, 1820, 985, 54, '9404', .02, { al: 'r', c: K.c }); };
+const goal = () => { page(P, null);
+  [[M`\pi`, A`النموذج الجديد`, '405', 'w4', MOD], [M`\pi_{\mathrm{ref}}`, A`النموذج القديم`, '405', 'w16', GREY]].forEach(([m, a, id, f, c], i) => { const y = 220 + i * 90; wr(m, 1800, y, 62, id, f, { al: 'r', c }); wr(a, 1640, y, 56, id, f); });
+  wr(A`أن يرفع متوسّط المكافأة`, 900, 220, 56, '405', 'w8', { c: TRU }); wr(A`وألّا يبتعد كثيرًا عن القديم`, 900, 310, 56, '405', 'w12', { c: BAD });
+  wr(M`\mathrm{KL}(\pi\,\|\,\pi_{\mathrm{ref}})=\sum_y\pi(y)\ln\frac{\pi(y)}{\pi_{\mathrm{ref}}(y)}`, 960, 480, 74, '406', 'w3', { al: 'c' }); wr(A`الإنتروبيا النسبيّة من المحاضرة {m|19}`, 1820, 650, 54, '406', 'w3', { c: K.s });
+  term(A`تباعد كولباك ولايبلر`, M`\text{Kullback–Leibler divergence}`, 1100, 650, 54, '406', 'w16', { id2: '9406', f2: .02 });
+  wr(M`J(\pi)=\mathbb{E}_{\pi}\big[r\big]-\beta\,\mathrm{KL}(\pi\,\|\,\pi_{\mathrm{ref}})`, 960, 810, 92, '456', 'w1', { al: 'c', c: QU });
+  [[M`\mathbb{E}_\pi[r]`, A`متوسّط المكافأة تحت النموذج الجديد`, 'w2'], [M`\beta`, A`بارامتر: كم نخاف من الابتعاد`, 'w8']].forEach(([m, a, f], i) => { const y = 950 + i * 78; wr(m, 1800, y, 54, '456', f, { al: 'r', c: QU }); wr(a, 1620, y, 52, '456', f); }); };
+const gibbs = () => { page(P, null); wr(A`أفضل نموذج له شكل واحد:`, 1820, 200, 62, '407', 'w4', { c: QU });
+  wr(M`\pi^*(y)=\frac{\pi_{\mathrm{ref}}(y)\,e^{r(y)/\beta}}{Z},\qquad Z=\sum_y\pi_{\mathrm{ref}}(y)\,e^{r(y)/\beta}`, 960, 340, 76, '407', 'w10', { al: 'c' }); wr(A`{m|Z} يجعل المجموع واحدًا`, 1820, 540, 52, '407', 'w18', { c: K.s });
+  wr(A`البرهان:`, 1820, 640, 60, '457', 'w1', { c: QU }); wr(M`r(y)=\beta\ln\frac{\pi^*(y)}{\pi_{\mathrm{ref}}(y)}+\beta\ln Z`, 960, 650, 70, '457', 'w7', { al: 'c' });
+  wr(M`J(\pi)=\beta\ln Z-\beta\,\mathrm{KL}(\pi\,\|\,\pi^*)`, 960, 790, 80, '467', 'w1', { al: 'c' });
+  wr(M`\mathrm{KL}\ge0,\quad \mathrm{KL}=0\iff\pi=\pi^*`, 1180, 910, 66, '477', 'w1', { al: 'c' }); wr(A`فالأفضل {m|\pi^*} وحده، وقيمة الهدف عنده {m|\beta\ln Z}`, 1820, 1030, 58, '477', 'w12', { c: TRU }); target(520, 890, 34, q('477', 'w12', .6)); };
+const boltz = () => { page(P, null); term(A`توزيع بولتزمان`, M`\text{Boltzmann distribution}`, 1820, 210, 74, '408', 'w5', { id2: '9408', f2: .02 }); wr(A`من المحاضرة {m|9}`, 1820, 300, 50, '408', 'w7', { c: K.s });
+  wr(A`التعلّم`, 1500, 410, 62, '458', 'w1', { al: 'c', c: MOD }); wr(A`الفيزياء`, 640, 410, 62, '458', 'w1', { al: 'c', c: PRX }); if (on('458', 'w1')) line([[1080, 360], [1080, 960]], { c: K.d, w: 3 });
+  [[M`\pi^*\propto\pi_{\mathrm{ref}}\,e^{r/\beta}`, M`p\propto e^{-E/T}`, null, '458', 'w1'], [A`المكافأة {m|r}`, A`ناقص الطاقة {m|-E}`, null, '458', 'w4'], [A`البارامتر {m|\beta}`, A`درجة الحرارة {m|T}`, null, '458', 'w6'],
+   [A`أفضل هدف {m|J^*=\beta\ln Z}`, A`ناقص الطاقة الحرّة {m|-F=T\ln Z}`, null, '458', 'w10'], [M`Z`, A`دالّة التجزئة`, null, '468', 'w5']].forEach(([a, b, , id, f], i) => { const y = 520 + i * 105; wr(a, 1500, y, 58, id, f, { al: 'c' }); wr(b, 640, y, 58, id, f, { al: 'c' }); });
+  wr(M`\text{partition function}`, 640, 1040, 46, '9468', .02, { al: 'c', c: K.c }); };
+const lim = () => { page(P, null); wr(A`نختبر النهايتين`, 1820, 200, 66, '409', 'w1', { c: QU });
+  [['1000.0', M`\beta=10^{3}`, A`لا نتحرّك عن القديم`, 'w3', GREY], ['0.5', M`\beta=0.5`, A`بينهما: الميزان`, 'w16', TRU], ['0.001', M`\beta=10^{-3}`, A`كلّنا إلى أعلى جواب`, 'w9', BAD]].forEach(([b, m, a, f, c], i) => { const x0 = 1260 - i * 560, k = fade('409', f);
+    const F = plot(x0, 330, 480, 360, [0, 51, 0, 1.05], { gy: [[0, M`0`], [1, M`1`]], z: 36, p: k }); if (k <= 0) return; vbars(F, Gb.pi[b].map((v, j) => [j + 1, v]), .8, c, q('409', f, .8)); put(m, x0 + 240, 760, 54, { al: 'c', c, p: k }); put(a, x0 + 240, 850, 48, { al: 'c', p: k }); if (b === '0.001' && q('409', f, .8) >= 1) arrow(F.X(50), F.y - 70, F.X(50), F.y - 14, { c: BAD, w: 5, h: 18 }); });
+  wr(A`الأجوبة الخمسون مرتّبةً بمكافأتها، من اليسار إلى اليمين؛ الارتفاع: {m|\pi^*(y)}`, 1820, 300, 44, '409', 'w3', { c: K.s });
+  wr(A`صعدنا {m|J} على ميله من نقطة بعيدة: أكبر فرق عن {m|\pi^*}`, 1820, 980, 54, '410', 'w2'); wr(M`1.3\times10^{-12}`, 420, 980, 60, '410', 'w19', { al: 'r', c: TRU }); };
+const flip = () => { page(P, null); wr(A`نقلب الصيغة:`, 1820, 200, 62, '411', 'w3', { c: QU }); wr(M`r(y)=\beta\ln\frac{\pi(y)}{\pi_{\mathrm{ref}}(y)}+\beta\ln Z`, 960, 330, 80, '411', 'w5', { al: 'c' });
+  wr(A`والثابت {m|\beta\ln Z} يسقط في الفرق بين جوابين:`, 1820, 470, 56, '411', 'w15');
+  wr(M`P(y_1\succ y_2)=\sigma\Big(\beta\ln\frac{\pi(y_1)}{\pi_{\mathrm{ref}}(y_1)}-\beta\ln\frac{\pi(y_2)}{\pi_{\mathrm{ref}}(y_2)}\Big)`, 960, 640, 76, '412', 'w1', { al: 'c', c: QU });
+  wr(A`نتعلّم {m|\pi} من اختيارات الناس مباشرة، بلا نموذج للمكافأة في الوسط`, 1820, 810, 56, '412', 'w6');
+  term(A`تحسين التفضيل المباشر`, M`\text{direct preference optimization (DPO)}`, 1820, 960, 62, '462', 'w4', { id2: '9412', f2: .02 }); };
+const dpo = () => { page(P, null); wr(A`في عالم صغير نعرف فيه المكافأة الحقيقيّة`, 1820, 210, 62, '413', 'w1', { c: QU }); const k = fade('413', 'w6');
+  const F = plot(300, 320, 1100, 560, [.5, 4.5, 0, 1.05], { gy: [[0, M`0`], [.5, M`0.5`], [1, M`1`]], y: A`الارتباط بين ما تعلّمه والحقيقة`, z: 42, lz: 48, p: k });
+  const L = [M`10^2`, M`10^3`, M`10^4`, M`10^5`], f = ['w8', 'w8', 'w13', 'w13'];
+  SIM.dpo.forEach(([n, c], i) => { if (k > 0) put(L[i], F.X(i + 1), F.y + F.H + 56, 46, { al: 'c', c: K.s, a: k }); const u = q('413', f[i], .7); if (u <= 0) return; vbars(F, [[i + 1, c]], .55, i < 2 ? PRX : TRU, u); if (u >= 1) num(c.toFixed(2), F.X(i + 1), F.Y(c) - 18, 46, { al: 'c', c: i < 2 ? PRX : TRU }); });
+  wr(A`عدد الاختيارات`, F.x + F.W / 2, F.y + F.H + 130, 48, '413', 'w6', { al: 'c', c: K.s }); };
+export const s4 = [{ n: 'pairs', from: '401', f: pairs }, { n: 'bt', from: '404', f: bt }, { n: 'goal', from: '405', f: goal }, { n: 'gibbs', from: '407', f: gibbs }, { n: 'boltz', from: '408', f: boltz }, { n: 'lim', from: '409', f: lim }, { n: 'flip', from: '411', f: flip }, { n: 'dpo', from: '413', f: dpo }];

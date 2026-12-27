@@ -1,0 +1,40 @@
+// s2.js: lines 201-214: the world of invented birthdays; who was mentioned how often; the machine's errors by group; Good and Turing's estimate of the missing mass; the theorem of Kalai, Vempala and colleagues
+import * as B from 'board'; import { K, M, A, put, q, at, on, lin, cl, lerp, line, arrow, dot, ring, rrect, poly, alpha, group, num } from 'board';
+import { wr, pop, fade, page, term, card, tick, cross, target, plot, machine, SIM, vbars, hline, key, TRU, MOD, PRX, IDK, QU, BAD, GREY } from './kit.js';
+const P = 1, Fa = SIM.facts, HUE = ['#5cc8ea', '#86d98f', '#ffd24a', '#ffab5e', '#ff6a5c', '#c7a2ff', '#e58fc9', '#7fd6c4', '#b9d36a', '#f2c38b', '#9fb4ff', '#d9a07a'];
+const world = () => { page(P, null); wr(A`عالم نعرف كلّ حقائقه`, 960, 200, 80, '201', 'w5', { al: 'c', c: QU });
+  const k = q('202', 'w1', 1.6, v => v), c = on('202', 'w7'); for (let i = 0; i < 200; i++) { if (i >= 200 * k) break; dot(1790 - (i % 20) * 34, 300 + Math.floor(i / 20) * 34, 12, c ? HUE[(i * 37 + 11) % 12] : K.s); }
+  wr(A`{m|M=4000} شخص`, 1820, 690, 62, '202', 'w2'); wr(A`لكلّ واحد شهر من {m|12}، بالقرعة`, 1820, 780, 56, '202', 'w5'); wr(A`لا قاعدة تربط الاسم بالشهر`, 1820, 870, 56, '202', 'w13', { c: BAD }); wr(A`الطريق الوحيد: الحفظ`, 1820, 960, 56, '202', 'w18', { c: MOD });
+  card(A`وُلد فلان في شهر كذا.`, 720, 300, 60, pop('203', 'w6'), { c: MOD }); wr(A`{m|N=12\,000} جملة`, 1060, 400, 54, '203', 'w2');
+  const s = fade('203', 'w12'); const F = plot(260, 470, 820, 430, [0, 61, 0, 1.05], { x: A`الأشخاص، من الأكثر ذكرًا`, y: A`مرّات الذكر`, z: 40, lz: 46, p: s });
+  if (s > 0) vbars(F, Array.from({ length: 60 }, (_, i) => [i + 1, Math.pow(i + 1, -1.1)]), .8, MOD, q('203', 'w12', 1, v => v));
+  wr(A`المشاهير`, F.X(9), F.y + 70, 46, '203', 'w16', { al: 'l', c: QU }); wr(A`وأكثر الناس: نادرًا`, F.X(58), F.y + F.H - 110, 46, '203', 'w17', { c: QU }); wr(M`\lambda_i\propto i^{-1.1}`, F.X(58), F.y + F.H - 200, 46, '203', 'w17', { al: 'r', c: K.s }); };
+const counts = () => { page(P, null); wr(A`كم مرّة ذُكر كلّ شخص؟`, 960, 200, 76, '204', 'w1', { al: 'c', c: QU });
+  const R = [[A`ذُكروا مرّة واحدة`, Fa.N1, PRX, 'w3'], [A`لم يُذكروا أبدًا`, Fa.never, BAD, 'w8'], [A`ذُكروا مرّتين فأكثر`, Fa.mentioned - Fa.N1, MOD, 'w8']];
+  R.forEach(([m, v, c, f], i) => { const k = q('204', f, .9), y = 340 + i * 130; if (k <= 0) return; put(m, 1820, y + 20, 56, { c: K.w }); const w = 900 * v / Fa.M * cl(k); rrect(1380 - w, y - 34, w, 68, 8, c); if (k >= 1) num(String(v), 1360 - w, y + 20, 56, { al: 'r', c }); });
+  machine(330, 1010, 260, 52, 4, () => pop('204', 'w17', .6)); wr(A`آلة المحاضرة {m|23}`, 1820, 900, 60, '204', 'w17'); wr(A`حفظت نصّها`, 1820, 990, 60, '204', 'w22', { c: TRU }); };
+const errs = () => { page(P, null); wr(A`{m|6000} سؤال جديد`, 1820, 200, 70, '205', 'w2', { c: QU }); const k = fade('205', 'w8');
+  const F = plot(200, 290, 900, 600, [-.5, 3.5, 0, 1.05], { gy: [[0, M`0`], [.5, M`0.5`], [1, M`1`]], y: A`نسبة الخطإ`, z: 44, lz: 48, p: k });
+  const G = Fa.groups, lab = [A`لم يُذكر`, A`مرّة`, A`مرّتين`, A`ثلاثًا فأكثر`], cue = ['w23', 'w13', 'w13', 'w13'], col = [BAD, PRX, MOD, MOD];
+  G.forEach(([, , e], i) => { const x = 3 - i, u = q('205', cue[i], .8); if (k > 0) put(lab[i], F.X(x), F.y + F.H + 56, 44, { al: 'c', c: K.s, a: k }); if (u <= 0) return; vbars(F, [[x, Math.max(e, .004)]], .6, col[i], u); if (u >= 1) num(e.toFixed(i === 1 ? 3 : 2), F.X(x), F.Y(Math.max(e, .004)) - 18, 46, { al: 'c', c: col[i] }); });
+  if (k > 0) { hline(F, 11 / 12, K.w, q('206', 'w5', .8)); const u = pop('206', 'w5'); if (u > 0) put(M`\tfrac{11}{12}\approx0.92`, F.X(1.3), F.Y(11 / 12) - 20, 44, { al: 'c', c: K.w, p: u }); }
+  wr(A`تخمين بين {m|12} شهرًا`, 1820, 330, 58, '206', 'w5'); wr(A`لكنّها لم تقل مرّة: لا أعرف`, 1820, 440, 58, '206', 'w10', { c: BAD });
+  const e = Fa.ex[0], u = pop('206', 'w17'); if (u > 0) group(1500, 680, Math.min(u, 1.04), () => { rrect(-300, -150, 600, 300, 20, '#122730', { s: BAD, w: 6 }); put(A`شخص لم يُذكر`, 270, -90, 46, { c: K.s }); put(A`الحقّ:`, 270, -10, 50, {}); put(A`قالت:`, 270, 70, 50, {}); put(A`الثقة:`, 270, 140, 46, { c: K.s }); });
+  wr(A`أغسطس`, 1600, 670, 50, '206', 'w17', { c: TRU, al: 'r' }); wr(A`ديسمبر`, 1600, 750, 50, '206', 'w17', { c: BAD, al: 'r' }); wr(M`0.98`, 1600, 820, 48, '206', 'w19', { al: 'r', c: K.w });
+  wr(A`ولا جواب في النصّ اسمه: لا أعرف`, 1820, 1000, 56, '206', 'w21', { c: QU }); };
+const unseen = () => { page(P, null); wr(A`كم سؤالًا سيقع على شخص لم نره؟`, 960, 260, 92, '207', 'w3', { al: 'c', c: QU }); wr(A`من لا يرى إلّا النصّ، كيف يعرف؟`, 960, 400, 70, '207', 'w15', { al: 'c' });
+  card(A`آلان تورنغ`, 1210, 600, 74, pop('208', 'w4'), { c: MOD }); card(A`إرفنغ غود`, 710, 600, 74, pop('208', 'w6'), { c: MOD }); wr(A`الحرب العالميّة الثانية: يحصيان رموز العدوّ`, 960, 760, 60, '208', 'w8', { al: 'c' });
+  wr(M`\text{I. J. Good, Biometrika 40, 237 (1953)}`, 960, 880, 50, '208', 'w16', { al: 'c', c: K.s }); };
+const gt = () => { page(P, null); wr(A`نصيب ما لم نره بعد`, 1820, 200, 66, '209', 'w2'); wr(A`يُقدَّر بنصيب ما رأيناه مرّة واحدة`, 1820, 290, 66, '209', 'w7');
+  wr(M`m_0\ \approx\ \frac{N_1}{N}`, 960, 470, 120, '209', 'w14', { al: 'c', c: QU });
+  [[M`m_0`, A`الكتلة الغائبة: احتمال أن يقع سؤال جديد على من لم نره`, '209', 'w2'], [M`N_1`, A`عدد المذكورين مرّة واحدة`, '209', 'w14'], [M`N`, A`عدد الجمل`, '209', 'w18']].forEach(([m, a, id, f], i) => { const y = 620 + i * 80; wr(m, 1800, y, 56, id, f, { al: 'r', c: QU }); wr(a, 1660, y, 50, id, f); });
+  wr(A`تقدير غود وتورنغ للكتلة الغائبة`, 1820, 880, 62, '259', 'w3', { c: K.y }); wr(M`\text{the Good–Turing estimate of the missing mass}`, 1820, 950, 48, '9209', .02, { al: 'r', c: K.c });
+  wr(A`عالمنا:`, 760, 610, 60, '211', 'w2'); wr(M`\frac{976}{12\,000}\approx0.081`, 760, 720, 64, '211', 'w3', { al: 'r', c: PRX }); wr(A`الحقّ، الذي نعرفه وحدنا:`, 760, 830, 52, '211', 'w8', { c: K.s }); wr(M`0.084`, 760, 920, 64, '211', 'w12', { al: 'r', c: TRU });
+  const t = pop('211', 'w20'); if (t > 0) tick(250, 840, 80 * t, 1); wr(A`من ظهر مرّة كاد ألّا يظهر`, 760, 1020, 50, '210', 'w2', { c: K.s }); };
+const thm = () => { page(P, null); wr(A`المبرهنة`, 1820, 200, 76, '212', 'w3', { c: QU }); wr(M`\text{Kalai \& Vempala (2024);\ Kalai, Nachum, Vempala \& Zhang (2025)}`, 1460, 200, 40, '212', 'w4', { al: 'r', c: K.s });
+  wr(A`لنموذج معاير على نصّه، في الحقائق العشوائيّة:`, 1820, 300, 60, '212', 'w9'); wr(M`\mathrm{err}\ \ge\ \frac{N_1}{N}-\varepsilon_N`, 960, 490, 110, '212', 'w13', { al: 'c', c: QU });
+  [[M`\mathrm{err}`, A`نسبة الأخطاء`, '212', 'w13'], [M`\frac{N_1}{N}`, A`نسبة المرّات الوحيدة`, '212', 'w21'], [M`\varepsilon_N`, A`حدود صغيرة تذهب إلى الصفر حين يكبر النصّ`, '213', 'w1']].forEach(([m, a, id, f], i) => { const y = 640 + i * 74; wr(m, 1800, y, 52, id, f, { al: 'r', c: QU }); wr(a, 1660, y, 50, id, f); });
+  wr(A`ليست عيبًا في البرنامج: هي حساب`, 760, 660, 56, '213', 'w10', { c: TRU });
+  [[A`يقلّد نصّه بصدق`, 'w19'], [A`يجيب عمّا لم يره`, 'w22'], [A`فيخمّن`, 'w27']].forEach(([m, f], i) => { const x = 1560 - i * 560, k = pop('213', f); card(m, x, 880, 56, k, { c: i === 2 ? BAD : MOD }); if (i > 0 && k > 0) arrow(x + 290, 880, x + 230, 880, { c: K.s, w: 6, h: 22 }); });
+  const a = pop('214', 'w8'), b = pop('214', 'w12'); wr(A`ميلاد أينشتاين`, 1820, 1010, 50, '214', 'w7', { c: TRU }); if (a > 0) tick(1360, 990, 44 * a, 1); wr(A`باحث ذُكر مرّة أو لم يُذكر`, 1100, 1010, 50, '214', 'w11', { c: BAD }); if (b > 0) cross(440, 990, 44 * b, 1); };
+export const s2 = [{ n: 'world', from: '201', f: world }, { n: 'counts', from: '204', f: counts }, { n: 'errs', from: '205', f: errs }, { n: 'unseen', from: '207', f: unseen }, { n: 'gt', from: '209', f: gt }, { n: 'thm', from: '212', f: thm }];

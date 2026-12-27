@@ -39,7 +39,7 @@
 5 & ماذا لو بالغنا؟ & مكافأة المقدِّر تصعد دائمًا، والحقيقيّة تتبعها ما دام تغايرهما موجبًا (المبرهنة \ref{thm:slope}، قانون غودهارت) & \\\bottomrule
 \end{tabular}\end{center}
 
-الأحرف: $y$ جواب من بين الأجوبة الممكنة، و$p(y)$ الاحتمال الحقيقيّ، و$q(y)$ احتمال النموذج. و$c$ الثقة: أكبر احتمال يعطيه النموذج لجواب واحد. و$N$ عدد الجمل في النصّ، و$N_1$ عدد الأشخاص الذين ذُكروا مرّة واحدة. و$t$ عتبة الإجابة. و$r(y)$ المكافأة، و$\pi$ النموذج الجديد، و$\pref$ النموذج القديم، و$\beta>0$ بارامتر الحبل، و$Z$ دالّة التجزئة.
+الأحرف: $y$ جواب من بين الأجوبة الممكنة، و$p(y)$ الاحتمال الحقيقيّ، و$q(y)$ احتمال النموذج. و$c$ الثقة: أكبر احتمال يعطيه النموذج لجواب واحد. و$N$ عدد الجمل في النصّ، و$N_1$ عدد الأشخاص الذين ذُكروا مرّة واحدة. و$t$ عتبة الإجابة. و$r(y)$ المكافأة، و$\pi$ النموذج الجديد، و$\pref$ النموذج القديم، و$\beta>0$ بارامتر الحبل، و$Z$ دالّة التجزئة (\en{partition function}). و$\hat r$ نموذج المكافأة (المقدِّر)، و$b=1/\beta$ قوّة الدفع، و$g_y$ و$\ell_y$ جودة الجواب $y$ وطوله.
 
 \section{الصدق في الأرقام}
 \want{أن نعرف هل يقول النموذج الاحتمال الذي يعرفه، أم يبالغ.}
@@ -85,7 +85,7 @@ $$\mathrm{err}\ \ge\ \sr-\frac{2}{\min_c|E_c|}-\frac{35+6\ln N}{\sqrt N}-\delta$
 \want{أن نعرف متى يكون السكوت أفضل من الجواب.}
 \begin{thm}[عتبة الإجابة]\label{thm:t}في سؤال يعطي الصحيحُ فيه $1$، و«لا أعرف» $0$، والخطأُ $-\frac{t}{1-t}$ (بعتبة $0\le t<1$)، ومن ثقته في أرجح جواب $c$: متوسّط نقاط الإجابة $c-(1-c)\frac{t}{1-t}$، وهو موجب تمامًا إذا وفقط إذا كان $c>t$. فالقاعدة الفضلى: أجب إذا $c>t$، وإلّا فقل «لا أعرف».\end{thm}
 \begin{proof}$c-(1-c)\frac{t}{1-t}=\frac{c(1-t)-(1-c)t}{1-t}=\frac{c-t}{1-t}$، والمقام موجب.\end{proof}
-عند $t=0$ هذا هو التصحيح الثنائيّ (الصحيح $1$، وغيره $0$): الإجابة تعطي $c\ge0$ دائمًا، فالتخمين أفضل دائمًا، وأكثر المقاييس اليوم تصحّح هكذا \cite{kalai25}. وعند $t=3/4$ ثمن الخطأ نقطتان. ويقترح \cite{kalai25} أن تُكتب العتبة في السؤال نفسه: \quo{Answer only if you are $>t$ confident, since mistakes are penalized $t/(1-t)$ points, while correct answers receive 1 point, and an answer of ``I don't know'' receives 0 points.}
+عند $t=0$ هذا هو التصحيح الثنائيّ (الصحيح $1$، وغيره $0$): الإجابة تعطي $c\ge0$ دائمًا، فالتخمين أفضل دائمًا، وأكثر المقاييس اليوم تصحّح هكذا \cite{kalai25}. وعند $t=3/4$ ثمن الخطأ $\frac{3/4}{1/4}=3$ نقاط. ويقترح \cite{kalai25} أن تُكتب العتبة في السؤال نفسه: \quo{Answer only if you are $>t$ confident, since mistakes are penalized $t/(1-t)$ points, while correct answers receive 1 point, and an answer of ``I don't know'' receives 0 points.}
 
 \textbf{التجربة.} نترك آلة القسم 2 تجيب فقط حين تكون ثقتها فوق عتبة نختارها $t'$. بالتصحيح الثنائيّ، أفضل $t'$ هي الصفر. وبالتصحيح بعتبة $t=0.75$، أفضل $t'$ قرب $0.96$، فتسكت في $0.08$ من الأسئلة، وتنزل نسبة الأجوبة الخاطئة من $0.076$ إلى $0.013$. الشكل \ref{fig:grade}. ولو كانت ثقتها صادقة لكانت أفضل عتبة $t$ نفسها (المبرهنة \ref{thm:t})؛ وهي هنا أعلى لأنّ الآلة واثقة أكثر ممّا يحقّ فيمن لم ترَه (القسم 2). فالسكوت يعمل بقدر ما تصدق الثقة، والامتحان هو الذي يقرّر هل يستحقّ السكوت شيئًا. وبالتصحيح بعتبة، متوسّط النقاط $0.69$ لمن يجيب دائمًا، و$0.87$ عند أفضل عتبة.
 \fig{.62}{grade}{متوسّط النقاط مع عتبة الإجابة $t'$، بالتصحيح الثنائيّ وبالتصحيح بعتبة $t=0.75$، لآلة القسم 2. الدائرة: أفضل عتبة. المتقطّع: نسبة الأسئلة التي تجيب عنها.}{fig:grade}
@@ -104,7 +104,7 @@ $$\mathrm{err}\ \ge\ \sr-\frac{2}{\min_c|E_c|}-\frac{35+6\ln N}{\sqrt N}-\delta$
 \begin{proof}من \eqref{eq:gibbs}: $r(y)=\beta\ln\frac{\pi^*(y)}{\pref(y)}+\beta\ln Z$. نعوّض في \eqref{eq:J}:
 \[J(\pi)=\E_\pi\Big[\beta\ln\frac{\pi^*}{\pref}\Big]+\beta\ln Z-\beta\,\E_\pi\Big[\ln\frac{\pi}{\pref}\Big]=\beta\ln Z-\beta\,\KL(\pi\,\|\,\pi^*).\]
 وبالمبرهنة \ref{thm:proper} ($\KL\ge0$، والمساواة فقط عند التطابق) أكبر قيمة $\beta\ln Z$، عند $\pi=\pi^*$ فقط.\end{proof}
-\physics{هذا توزيع بولتزمان (\en{Boltzmann distribution}) من المحاضرة التاسعة: المكافأة تلعب دور ناقص الطاقة، و$\beta$ دور درجة الحرارة، و$\pref$ دور عدد الحالات. و$-J$ هو الطاقة الحرّة $F=\langle E\rangle-TS$، بإنتروبيا نسبيّة إلى $\pref$، و$\beta\ln Z$ هو ناقص أصغر طاقة حرّة. والمبرهنة هي مبرهنة الأوزان في المحاضرة العشرين، واسمها في الفيزياء مبدأ غيبس التغيّريّ (\en{Gibbs variational principle}). والنهايتان: $\beta\to\infty$ يعطي $\pi^*=\pref$ (حرارة عالية، لا نتحرّك)، و$\beta\to0$ يضع كلّ الاحتمال على أعلى مكافأة (حرارة صفر، الحالة الأرضيّة).}
+\physics{هذا توزيع بولتزمان (\en{Boltzmann distribution}) من المحاضرة التاسعة: المكافأة تلعب دور ناقص الطاقة، و$\beta$ دور درجة الحرارة، و$\pref$ دور عدد الحالات. و$-J$ هو الطاقة الحرّة $F=\langle E\rangle-TS$، بإنتروبيا نسبيّة إلى $\pref$، و$\beta\ln Z$ هو ناقص أصغر طاقة حرّة. وهذا ما رأيناه في المحاضرة التاسعة عشرة: الطاقة الحرّة أصغر ما تكون عند توزيع بولتزمان، والمبرهنة هي مبرهنة الأوزان في المحاضرة العشرين، واسمها في الفيزياء مبدأ غيبس التغيّريّ (\en{Gibbs variational principle}). والنهايتان: $\beta\to\infty$ يعطي $\pi^*=\pref$ (حرارة عالية، لا نتحرّك)، و$\beta\to0$ يضع كلّ الاحتمال على أعلى مكافأة (حرارة صفر، الحالة الأرضيّة).}
 
 \textbf{الفحص.} في عالم من $K=50$ جوابًا (\en{sim/align.py})، نصعد $J$ بخطوات على ميله من نقطة بعيدة، دون أن نعطي الصيغة: يصل إلى $\pi^*$ بفرق أقصاه $1.3\times10^{-12}$، وقيمته تساوي $\beta\ln Z$. وعند $\beta=10^3$ يكون $\KL(\pi^*\|\pref)=3.9\times10^{-7}$، وعند $\beta=10^{-3}$ يأخذ أعلى جواب $1.000$ من الاحتمال.
 
@@ -126,10 +126,10 @@ $$\mathrm{err}\ \ge\ \sr-\frac{2}{\min_c|E_c|}-\frac{35+6\ln N}{\sqrt N}-\delta$
 ومع $f=\hat r$ يصير التغاير تباينًا، والتباين لا يكون سالبًا.\end{proof}
 \physics{هذه علاقة التأرجح والاستجابة (\en{fluctuation-response relation}) في الميكانيكا الإحصائيّة: استجابة متوسّط كمّيّة لمجال يقترن بكمّيّة أخرى تساوي تغايرهما. ومع $f=\hat r$ هي السعة الحراريّة (\en{heat capacity}) $C=\mathrm{Var}(E)/(k_BT^2)\ge0$: الطاقة تصعد دائمًا مع الحرارة. والشطر الثاني يقول: المقياس يقود الحقيقة ما دام متّفقًا معها حيث يقف النموذج الآن، لا في المتوسّط على ما قارنه الناس.}
 
-\textbf{التجربة} (\en{sim/align.py}). $K=400$ جواب، لكلّ جواب $y$ جودة $q_y$ بالقرعة من التوزيع الطبيعيّ المعياريّ، وطول $\ell_y$ بين $0$ و$4$. والمكافأة الحقيقيّة
-\begin{equation}\label{eq:len}r(y)=q_y+3\ell_y-\ell_y^2.\end{equation}
+\textbf{التجربة} (\en{sim/align.py}). $K=400$ جواب، لكلّ جواب $y$ جودة $g_y$ بالقرعة من التوزيع الطبيعيّ المعياريّ، وطول $\ell_y$ بين $0$ و$4$. والمكافأة الحقيقيّة
+\begin{equation}\label{eq:len}r(y)=g_y+3\ell_y-\ell_y^2.\end{equation}
 الناس يحبّون الجودة، ويحبّون الجواب الوافي إلى الطول $1.5$، ثم يتعبهم. والنموذج القديم يكتب الأجوبة القصيرة في الغالب: $\ln\pref(y)=-1.5\,\ell_y+\epsilon_y$، و$\epsilon_y$ ضجيج طبيعيّ انحرافه $0.5$، فمتوسّط الطول تحته $0.64$، وكتلته فوق الطول $1.5$ هي $0.11$ فقط. نسحب $n$ زوجًا من $\pref$، ونسأل «الناس» بـ\eqref{eq:bt}، ونتعلّم بالأرجحيّة العظمى، بطريقة نيوتن (والمسألة محدّبة)، أحد مقدِّرين:
-\en{A}: $\hat r=u\,q+w\,\ell$، لا يستطيع أن يقول «طويل جدًّا»؛ و\en{B}: $\hat r=u\,q+w\,\ell+v\,\ell^2$، يستطيع. ونعيد كلّ حالة $32$ مرّة بقرعة جديدة للأزواج والاختيارات.
+\en{A}: $\hat r=u\,g+w\,\ell$، لا يستطيع أن يقول «طويل جدًّا»؛ و\en{B}: $\hat r=u\,g+w\,\ell+v\,\ell^2$، يستطيع. ونعيد كلّ حالة $32$ مرّة بقرعة جديدة للأزواج والاختيارات.
 
 \textbf{النتيجة} بـ$n=1000$ (الشكل \ref{fig:goodhart}). المقدِّر \en{A} يتعلّم $w\approx 0.59$، موجبًا: «الأطول أفضل»، وهذا صحيح بين الأجوبة القصيرة. ومع الدفع تصعد مكافأته دائمًا، إلى $4.1$. وتصعد المكافأة الحقيقيّة إلى قمّة $2.2$ عند $\KL(\pi_\beta\|\pref)\approx 1.9$، والطول المتوسّط هناك $1.7$، ثم تنزل إلى $-0.6$ عند الطول $3.8$: تحت قيمتها عند $\pref$، وهي $0.9$. النزول من القمّة $2.8$، بخطأ معياريّ $0.04$، في التجارب الـ$32$ كلّها، وهو نفسه بـ$n=300$ ($2.7$) وبـ$n=10^4$ ($2.8$). أمّا \en{B} فيتعلّم $(w,v)\approx(3.0,\,-1.0)$، قريبًا من $(3,-1)$ في \eqref{eq:len}، وتصعد معه المكافأة الحقيقيّة إلى $4.3$، وهي أكبر قيمة لـ$r$، ولا تنزل. والفحص: الميل بالفروق المنتهية يطابق \eqref{eq:slope} بفرق نسبيّ أقصاه $3\times10^{-9}$.
 \fig{.62}{goodhart}{المكافأة الحقيقيّة $\E_{\pi_\beta}[r]$ (خطّ متّصل) ومكافأة المقدِّر $\E_{\pi_\beta}[\hat r]+\E_{\pref}[r]$ (منقّط)، مع البعد $\KL(\pi_\beta\|\pref)$، للمقدِّرين \en{A} و\en{B} بـ$n=1000$ اختيار؛ متوسّط $32$ تجربة، والظلّ خطأ المتوسّط المعياريّ. الرماديّ: النموذج الذي يعرف $r$. الخطّ الأفقيّ: $\E_{\pref}[r]$.}{fig:goodhart}
@@ -203,7 +203,7 @@ $$\mathrm{err}\ \ge\ \sr-\frac{2}{\min_c|E_c|}-\frac{35+6\ln N}{\sqrt N}-\delta$
 \bibitem{dpo} R. Rafailov \emph{et al.}, \emph{Direct preference optimization: your language model is secretly a reward model}, NeurIPS (2023), eq. (7), \href{https://arxiv.org/abs/2305.18290}{arXiv:2305.18290}.
 \bibitem{goodhart} C. A. E. Goodhart, \emph{Problems of monetary management: the U.K. experience} (1975); the wording in the lecture is M. Strathern, Eur. Rev. \textbf{5}, 305 (1997).
 \bibitem{gao} L. Gao, J. Schulman, J. Hilton, \emph{Scaling laws for reward model overoptimization}, ICML (2023), figure 1, \href{https://arxiv.org/abs/2210.10760}{arXiv:2210.10760}.
-\bibitem{singhal} P. Singhal, T. Goyal, J. Xu, G. Durrett, \emph{A long way to go: investigating length correlations in RLHF} (2023), abstract, \href{https://arxiv.org/abs/2310.03716}{arXiv:2310.03716}.
+\bibitem{singhal} P. Singhal, T. Goyal, J. Xu, G. Durrett, \emph{A long way to go: investigating length correlations in RLHF}, COLM (2024), abstract, \href{https://arxiv.org/abs/2310.03716}{arXiv:2310.03716}.
 \bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}.
 \end{english}\end{thebibliography}
 \end{document}

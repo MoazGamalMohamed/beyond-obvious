@@ -1,0 +1,17 @@
+title | لماذا يخترع النموذج، وكيف نعلّمه ما يريده الناس | Why a model invents facts, and how we teach it what people want
+question | لماذا يخترع نموذج تعلّم نصّه جيّدًا؟ وهل يعرف متى لا يعرف؟ وكيف نعلّمه ما يفضّله الناس، ولماذا ينقلب ذلك علينا إذا بالغنا؟ | Why does a model that learned its text well still invent facts? Does it know when it does not know? How do we teach it what people prefer, and why does pushing too hard backfire?
+needs | الإنتروبيا النسبيّة من المحاضرة التاسعة عشرة، ونموذج المحاضرة الرابعة والعشرين، ودرجة الحرارة من الخامسة والعشرين، والتعلّم من الأمثلة من السادسة والعشرين | Relative entropy from Lecture 19, the model of Lecture 24, temperature from Lecture 25, learning from examples from Lecture 26
+result | المفاجأة قاعدة تقييم صادقة: أقلّها عند الاحتمال الحقيقيّ. فنموذج المحاضرة الرابعة والعشرين معاير على نصّ لم يره، ودرجة الحرارة تفسد معايرته في الجهتين | The surprise is a proper scoring rule: it is smallest at the true probability. So the model of Lecture 24 is calibrated on text it never saw, and temperature spoils its calibration in both directions
+result | في عالم من حقائق بلا نمط: الآلة لا تخطئ تقريبًا فيمن ذُكر، وتخمّن فيمن لم يُذكر، بثقة عالية. وعدد المرّات الوحيدة يقدّر نصيب ما لم نره (تقدير غود وتورنغ)، وهو الحدّ الأدنى لخطإ النموذج المعاير (كلاي وزملاؤه) | In a world of facts without a pattern, the machine almost never errs on people it saw, and guesses, confidently, on people it never saw. The count of facts seen once estimates the share never seen (Good-Turing), and it is the floor of a calibrated model's error (Kalai and colleagues)
+result | التصحيح الثنائيّ يكافئ التخمين. وعتبة معلنة في السؤال، مع ثمن للخطإ، تجعل «أجب إذا زادت ثقتك على العتبة» أفضل قاعدة | Binary grading rewards guessing. A threshold stated in the question, with a price for a wrong answer, makes "answer only above the threshold" the best rule
+result | أفضل نموذج يرفع المكافأة ولا يبتعد عن القديم هو توزيع بولتزمان (مبدأ غيبس التغيّريّ)، ومنه تحسين التفضيل المباشر | The best model that raises the reward without straying from the old one is the Boltzmann distribution (the Gibbs variational principle), and from it comes direct preference optimization
+result | قانون غودهارت بقانون دقيق: مكافأة المقدّر تصعد دائمًا، وميلها تباين؛ والمكافأة الحقيقيّة تتبع التغاير، فتصعد ثمّ تنزل حين يدفعنا التحسين إلى ما لم يقارنه أحد | Goodhart's law as an exact law: the estimator's reward always rises, its slope a variance; the true reward follows a covariance, so it rises then falls once optimization pushes into what nobody compared
+contents | النصّ الكامل مع المبرهنات وبراهينها، والأشكال، ومسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with theorems and proofs, figures, problems with detailed solutions, a glossary with sources, references
+code | برنامج المعايرة، وعالم الحقائق المخترعة، وعالم التفضيلات والطول، وكلّ الفحوص | The calibration program, the world of invented facts, the world of preferences and length, and every check
+chapter | اللغز: ميلاد لم يعرفه النموذج | The puzzle: a birthday the model did not know
+chapter | الصدق في الأرقام | Honest numbers
+chapter | لماذا يخترع | Why it invents
+chapter | الامتحان يكافئ التخمين | The exam rewards guessing
+chapter | ما يريده الناس | What people want
+chapter | قانون غودهارت | Goodhart's law
+chapter | السبّورة كلّها | The whole board
