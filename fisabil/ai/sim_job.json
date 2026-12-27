@@ -1,14 +1,14 @@
 {
  "jobs": [
   {
-   "name": "s25big",
-   "dir": "L25/sim",
-   "run": "python ../../L24/sim/get.py $DATA && python ../../L24/sim/text.py $DATA/0.parquet $DATA && python sample.py $DATA/letters.npy ../../L24/results/big.pt $OUT/s25big.json 8"
+   "name": "f28",
+   "dir": "L28/sim",
+   "run": "python facts.py $OUT/facts.json 8000"
   },
   {
-   "name": "t26big",
-   "dir": "L26/sim",
-   "run": "python ../../L24/sim/get.py $DATA && python ../../L24/sim/text.py $DATA/0.parquet $DATA && python tune.py $DATA/letters.npy ../../L24/results/big.pt $OUT/t26big.json 800"
+   "name": "f28b",
+   "dir": "L28/sim",
+   "run": "python facts.py $OUT/facts.json 20000"
   }
  ]
 }
