@@ -16,7 +16,7 @@ f, a = plt.subplots(figsize=(4.8, 3.4)); R, S = C['100000000'], C['1000000']; k 
 a.plot(k, [r['bits'] for r in S], '^:', c=G, label='table, new text, $10^6$ counted', **PT); a.plot(k, [r['bits'] for r in R], 'o:', c=B, label='table, new text, $10^8$ counted', **PT); a.plot(k, [r['own'] for r in R], 's:', c=O, label='table, its own text', **PT)
 a.plot([16], [P['window']['bits']], '*', c='k', mfc='white', ms=11, label='window network'); a.plot([18], [P['door']['bits']], '*', c='k', ms=11, label='door network')
 a.axhline(np.log2(38), c='k', ls='--', lw=.9); a.text(18.6, np.log2(38) + .08, r'$\log_2 38$', ha='right')
-a.set(xlabel='length of the past, $k$', ylabel=r'mean surprise, $\bar s$ (bits per sign)', xlim=(-.7, 19), ylim=(0, 5.8)); a.set_xticks([0, 2, 4, 6, 8, 10, 16, 18]); a.set_xticklabels(['0', '2', '4', '6', '8', '10', '16', 'all']); a.xaxis.set_minor_locator(matplotlib.ticker.NullLocator()); a.legend(loc='upper center', bbox_to_anchor=(.62, .93), fontsize=8.5); save(f, 'turn')
+a.set(xlabel='length of the past, $k$', ylabel=r'mean surprise, $\bar s$ (bits per sign)', xlim=(-.7, 19), ylim=(0, 8.6)); a.set_xticks([0, 2, 4, 6, 8, 10, 16, 18]); a.set_xticklabels(['0', '2', '4', '6', '8', '10', '16', 'all']); a.xaxis.set_minor_locator(matplotlib.ticker.NullLocator()); a.legend(loc='upper left', fontsize=8.5); save(f, 'turn')
 # ---- the network learns
 f, a = plt.subplots(figsize=(4.8, 3.2))
 for n, m, c, t in (('window', 'o', B, 'window network'), ('door', 's', O, 'door network')): L = np.array(P[n]['log'][1:]); a.semilogx(L[:, 0], L[:, 1], m + ':', c=c, label=t, **PT)

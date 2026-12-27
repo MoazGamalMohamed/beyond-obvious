@@ -1,8 +1,8 @@
-"""figs.py: the figures of the notes of Lecture 13, drawn from the files written by read.py, batch.py, inside.py and fool.py.
+"""figs.py: the figures of the notes of Lecture 13, drawn from the files written by read.py, batch.py, inside.py, fool.py and trust.py.
    python figs.py SIMDIR OUTDIR
 Symbols are those of the notes: B, sigma_g, |grad L|, eta, epsilon. Circles and squares are measured, lines are formulas or guides."""
 import json, sys, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-SIM, OUT = sys.argv[1], sys.argv[2]; B, O, G, V = '#0b5fa5', '#c4470f', '#17845a', '#7a4fa3'; J = lambda n: json.load(open(f'{SIM}/{n}.json')); R, Q, I, F = J('read'), J('batch'), J('inside'), J('fool'); K = J('maps')
+SIM, OUT = sys.argv[1], sys.argv[2]; B, O, G, V = '#0b5fa5', '#c4470f', '#17845a', '#7a4fa3'; J = lambda n: json.load(open(f'{SIM}/{n}.json')); R, Q, I, F = J('read'), J('batch'), J('inside'), J('fool'); K, C = J('maps'), J('trust')
 plt.rcParams.update({'font.family': 'serif', 'font.serif': ['STIXGeneral', 'DejaVu Serif'], 'mathtext.fontset': 'stix', 'font.size': 11, 'axes.linewidth': .9, 'xtick.direction': 'in', 'ytick.direction': 'in', 'xtick.top': True, 'ytick.right': True,
                      'xtick.minor.visible': True, 'ytick.minor.visible': True, 'legend.frameon': False, 'legend.fontsize': 9.5, 'lines.linewidth': 1.4, 'savefig.bbox': 'tight', 'savefig.pad_inches': .03})
 PT = dict(mfc='white', mew=1.2, ms=5.5); NL, SF = matplotlib.ticker.NullFormatter(), matplotlib.ticker.ScalarFormatter
@@ -38,3 +38,14 @@ f, a = plt.subplots(figsize=(4.8, 3.3)); D = np.array(F['small']); a.plot(D[:, 0
 f, a = plt.subplots(figsize=(4.8, 3.3)); D, M = np.array(F['shift']), np.array(R['moved']); a.plot(D[:, 0], 100 * D[:, 1], 's-', c=O, label='trained on still digits', **PT); a.plot(M[:, 0], 100 * M[:, 1], 'o-', c=B, label=r'trained on digits moved by up to $\pm2$', **PT); a.set(xlabel='digit moved by (dots)', ylabel='test error (%)', xlim=(-.15, 6.2), ylim=(0, 100)); a.legend(loc='upper left', fontsize=9); save(f, 'shift')
 # ---- the right to be silent
 f, a = plt.subplots(figsize=(4.8, 3.3)); D = np.array(F['refuse']); a.plot(100 * (1 - D[:, 1]), 100 * D[:, 2], 'o-', c=B, **PT); [a.annotate(f'{t:g}', (100 * (1 - x), 100 * e), textcoords='offset points', xytext=(7, 4), fontsize=9.5) for t, x, e in D if t in (0, .8, .95, .99, .999)]; a.set(xlabel='pictures given to a person (%)', ylabel='error on the rest (%)', xlim=(-1, 36), ylim=(0, 2.2)); save(f, 'silent')
+# ---- the confusion matrix
+f, a = plt.subplots(figsize=(5.2, 5.0)); M = np.array(R['table']); I = np.ones((10, 10, 3))
+for r in range(10):
+    for c in range(10): v = M[r, c]; I[r, c] = 1 - (.45 if r == c else min(.85, .1 + v / 20) if v else 0) * (1 - np.array(matplotlib.colors.to_rgb(G if r == c else O))); v and a.text(c, r, v, ha='center', va='center', fontsize=9.5)
+a.imshow(I); a.set(xlabel='answer of the network', ylabel='digit that was written', xticks=range(10), yticks=range(10)); a.minorticks_off(); a.tick_params(length=0); save(f, 'confusion')
+# ---- is its confidence honest, before and after one temperature
+f, a = plt.subplots(figsize=(4.8, 3.6)); a.plot([.35, 1.02], [.35, 1.02], '--', c='#7d8b95', lw=1.1)
+for k, m, co, l in (('before', 's', O, r'$T=1$'), ('after', 'o', B, r'$T=%.1f$' % C['T'])): D = np.array(C[k]); a.errorbar(D[:, 0], D[:, 1], np.sqrt(D[:, 1] * (1 - D[:, 1]) / D[:, 2]), fmt=m, c=co, label=l, capsize=2.5, elinewidth=1, **PT)
+a.set(xlabel='confidence (largest probability)', ylabel='share of right answers', xlim=(.35, 1.02), ylim=(.3, 1.04)); a.legend(loc='upper left'); save(f, 'trust')
+# ---- confidence and right answers after every epoch
+f, a = plt.subplots(figsize=(4.8, 3.3)); D = np.array(C['growth']); a.plot(D[:, 0], 100 * D[:, 2], 'o-', c=B, label='mean confidence', **PT); a.plot(D[:, 0], 100 * D[:, 3], 's-', c=O, label='right answers', **PT); k = np.array(R['passes'])[:, 2].argmin(); a.axvline(D[k, 0], c=G, ls=':', lw=1.2); a.text(D[k, 0] + .3, 99.12, 'chosen', color=G, fontsize=10); a.set(xlabel='epoch', ylabel='validation pictures (%)', xlim=(0, 21), ylim=(94.6, 99.4)); a.set_xticks([0, 5, 10, 15, 20]); a.legend(loc='lower right'); save(f, 'louder')

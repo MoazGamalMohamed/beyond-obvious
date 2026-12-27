@@ -23,10 +23,16 @@
 203|We divide the people, not the pictures! If it saw your hand in training and we then tested it on your hand, the exam would be leaked.
 204|The network: seven hundred and eighty-four inputs, one for each dot. Then a hundred and twenty-eight askers. Then ten answers. About a hundred thousand parameters.
 254|They are all the weights and the biases of the network.
+214|And by what do we judge it? By the surprise of Lecture 9. So the delta at every output is what it said, minus what was written.
+215|At the start it gives every answer a tenth. And the picture is a five. So we push the five up by nine tenths, and each of the other nine down by one tenth.
+216|And the deltas always add up to zero. Because probability is conserved, like charge. What one answer gains, the others lose.
 205|The program: shuffle the pictures. Take a hundred. Compute the slopes with one walk back, as we wrote in the last lecture. Step down. Repeat.
 206|Why a hundred and twenty-eight? We asked the validation set. With eight askers, it errs in three of a hundred. With this one, in fewer than two.
 207|And when do we stop? The training error falls toward zero. The validation error falls, then trembles. It is smallest at the thirteenth epoch. So we take the weights from there.
 208|Now we open the envelope. Once. Nineteen errors in every thousand. And the whole training took six seconds!
+211|And where are its errors? One number does not answer. So we put all its answers in a table. The row is what was written, and the column is what it said.
+212|This table is called the confusion matrix.
+213|On the diagonal are the right answers. Off it is the story of the errors. Sixteen fives it called zero. Fourteen threes it called two. So the errors are not a lottery. They are between two digits that look alike.
 209|These are its errors. Some of them puzzle even us! Others are clear to any eye. So why did it err? To know, we have to open the network itself.
 301|What do we want now? To see what each neuron asks. And we are lucky: it has as many weights as the picture has dots. So we draw them as a picture!
 302|Gold says: I want ink here. Blue says: I don't want it here.
@@ -53,8 +59,17 @@
 503|Because every asker asks about a place: is there ink at this dot? When the digit moves, it becomes a different picture that the asker never saw.
 504|The cure? We train it on pictures that move. This is called data augmentation.
 505|Then the error at two dots falls below two. But it memorized each place on its own. Move the digit by six, and it is lost again. We want a neuron that does not care about the place. And we will build it!
-506|Now we give it pure noise. There is no digit in it. It says: this is a zero. And it is ninety-nine per cent sure!
-507|Because softmax shares out one whole among ten answers. None of them says: I don't know. So the confidence is a comparison among the ten, not a testimony to the truth.
+506|And the noise that fooled the ten neurons in Lecture 9? We give it to this network. It says: a zero. There the confidence was eighty-nine in a hundred. Here it is ninety-nine!
+507|So the hidden layer gave it more confidence, and no more knowledge. Softmax only compares the ten answers. And none of them says: I do not know.
+511|So do we throw away all its confidence? We repeat the calibration test of Lecture 9. We gather the pictures to which it gave one and the same confidence, and count how many it got right.
+512|A question. The ten neurons alone were modest. What does the hidden layer do to this modesty?
+513|It is gone, and a little vanity came in its place. It said: ninety-three, and was right in ninety.
+517|Over all the pictures it says: ninety-eight and four tenths. And it is right in ninety-eight and one tenth.
+514|Why? Once it gets almost all the training pictures right, one way is left for the surprise to fall: to raise its voice. So the weights grow, and the confidence grows with them.
+519|And many deep networks are vainer still.
+515|And the cure is one number that we know: temperature. We divide the scores by it before the softmax. The validation set chooses it: one and a tenth.
+518|So the confidence becomes modest, and not one answer changes. Because dividing by one number does not change the order.
+516|But it is honest only in its own country. Give it the noise again: ninety-nine! So calibration is a promise about pictures like those it saw, not about others.
 508|So we allow it to be silent. If its confidence is below ninety-five per cent, it hands the picture to a person. It is silent on six of a hundred, and its error on the rest falls to a quarter.
 509|That is how it entered the banks. In 1998, LeCun and his colleagues wrote about a machine that reads millions of checks every day. What it doubts, a person reads.
 510|But this does not protect it from noise, nor from the adversarial example. It is sure in front of both. Confidence is one thing, and truth is another.

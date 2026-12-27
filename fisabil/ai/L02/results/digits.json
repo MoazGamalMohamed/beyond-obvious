@@ -1,0 +1,253 @@
+{
+ "train": 59999,
+ "test": 9999,
+ "points": 784,
+ "all_ten": {
+  "right": 88.27,
+  "same_answer_as_neurons": true
+ },
+ "answers": [
+  [
+   832,
+   22,
+   0,
+   40,
+   21,
+   6,
+   13,
+   1,
+   5,
+   59
+  ],
+  [
+   0,
+   946,
+   0,
+   0,
+   45,
+   0,
+   7,
+   0,
+   0,
+   2
+  ],
+  [
+   1,
+   15,
+   849,
+   38,
+   33,
+   14,
+   1,
+   1,
+   4,
+   44
+  ],
+  [
+   0,
+   20,
+   16,
+   890,
+   14,
+   2,
+   12,
+   28,
+   2,
+   16
+  ],
+  [
+   2,
+   40,
+   9,
+   28,
+   883,
+   3,
+   7,
+   1,
+   9,
+   18
+  ],
+  [
+   12,
+   0,
+   22,
+   10,
+   6,
+   860,
+   5,
+   30,
+   34,
+   21
+  ],
+  [
+   0,
+   44,
+   1,
+   15,
+   4,
+   0,
+   903,
+   0,
+   1,
+   32
+  ],
+  [
+   0,
+   1,
+   1,
+   60,
+   10,
+   6,
+   8,
+   908,
+   0,
+   6
+  ],
+  [
+   0,
+   2,
+   2,
+   24,
+   19,
+   10,
+   6,
+   0,
+   859,
+   78
+  ],
+  [
+   1,
+   28,
+   12,
+   12,
+   5,
+   2,
+   34,
+   4,
+   6,
+   896
+  ]
+ ],
+ "right_per_digit": [
+  83.3,
+  94.6,
+  84.9,
+  89.0,
+  88.3,
+  86.0,
+  90.3,
+  90.8,
+  85.9,
+  89.6
+ ],
+ "pairs": {
+  "78": {
+   "pictures": 2000,
+   "wrong_average": 1,
+   "neuron_agrees": true,
+   "rounds": 3,
+   "wrong_in_last_round": 0,
+   "wrong_learned": 0,
+   "wrong_learned_last_weights": 0
+  },
+  "23": {
+   "pictures": 2000,
+   "wrong_average": 102,
+   "neuron_agrees": true,
+   "rounds": 30,
+   "wrong_in_last_round": 99,
+   "wrong_learned": 36,
+   "wrong_learned_last_weights": 47
+  },
+  "09": {
+   "pictures": 1999,
+   "wrong_average": 140,
+   "neuron_agrees": true,
+   "rounds": 30,
+   "wrong_in_last_round": 20,
+   "wrong_learned": 6,
+   "wrong_learned_last_weights": 11
+  },
+  "57": {
+   "pictures": 2000,
+   "wrong_average": 103,
+   "neuron_agrees": true,
+   "rounds": 30,
+   "wrong_in_last_round": 9,
+   "wrong_learned": 12,
+   "wrong_learned_last_weights": 13
+  }
+ },
+ "moved_by_3": {
+  "columns": [
+   "to itself moved",
+   "to another picture of the same digit",
+   "to a picture of another digit",
+   "share of pictures farther from their moved self than from another digit"
+  ],
+  "per_digit": [
+   [
+    9.21,
+    10.61,
+    11.88,
+    0.055
+   ],
+   [
+    8.2,
+    4.91,
+    8.93,
+    0.396
+   ],
+   [
+    8.78,
+    7.68,
+    9.34,
+    0.407
+   ],
+   [
+    8.83,
+    7.65,
+    9.17,
+    0.491
+   ],
+   [
+    8.01,
+    7.41,
+    9.11,
+    0.288
+   ],
+   [
+    10.78,
+    9.66,
+    10.8,
+    0.545
+   ],
+   [
+    7.71,
+    6.82,
+    9.08,
+    0.21
+   ],
+   [
+    10.38,
+    8.41,
+    9.75,
+    0.747
+   ],
+   [
+    10.27,
+    7.94,
+    9.59,
+    0.755
+   ],
+   [
+    8.84,
+    7.5,
+    9.12,
+    0.513
+   ]
+  ]
+ },
+ "test_moved_by_3": 32.57,
+ "light_lost_by_moving": 0.0009
+}

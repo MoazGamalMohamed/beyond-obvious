@@ -17,6 +17,7 @@ Needed: Python 3 with numpy, matplotlib, pyarrow, pillow. For the PDF also XeLaT
 | sim/batch.py | noise of the slope of B pictures; error against pictures read; a ball in a noisy valley | B, eta |
 | sim/inside.py | what each hidden neuron learned, neurons cut out, distances before and after | how many are cut |
 | sim/fool.py | slope of the loss with the picture, changes on purpose and by lot, moved digits, noise, the right to be silent | epsilon, thresholds |
+| sim/trust.py | is its confidence honest: calibration table, one temperature fitted on the validation set, how confidence grows with the epochs | bins, epochs |
 | sim/eleven.py | problem 8: an eleventh answer for noise | kinds of pictures |
 | sim/problems.py | numbers of problems 1, 2, 3, 4, 6, 7 | |
 | sim/pack.py | one small file with what the drawings need | |
