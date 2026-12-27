@@ -1,6 +1,7 @@
 """script.py SCRIPT.txt OUT.json : the lecture script -> lines for the recorder.
 Every line becomes [id, "N", text for the voice, text to show, style]; gaps and section starts go to OUT.json too.
-ة is written the way it must be SPOKEN (see fisabil rules): before a pause «هْ»; with + the t is kept; otherwise only its fatha."""
+ة is written the way it must be SPOKEN (see fisabil rules): before a pause «هْ»; with + the t is kept (owner or counted noun follows); with tanween the t and tanween are kept («قِصَّةٌ»);
+otherwise «هْ», so the ending is always heard (moaz Dec 27: «والقصة» must not lose its end, «بقعة ضوء» must keep its t)."""
 import sys, re, json
 MARK = '\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652\u0670'; STOP = '،.!؟:؛'
 STYLE = 'university professor, warm, clear, confident'
@@ -11,7 +12,8 @@ def voice(t):
     for w in t.split():
         stop = w[-1] in STOP; tail = w[-1] if stop else ''; c = w[:-1] if stop else w
         if c.endswith('+'): c = c[:-1]                                   # «شِحْنَةِ+» the t is spoken
-        elif re.search('ة[' + MARK + ']*$', c): c = re.sub('ة[' + MARK + ']*$', 'هْ' if stop else '', c)
+        elif re.search('ة[\u064b\u064c\u064d]$', c) and not stop: pass   # «قِصَّةٌ قَصِيرَةْ»: -tun is spoken
+        elif re.search('ة[' + MARK + ']*$', c): c = re.sub('ة[' + MARK + ']*$', 'هْ', c)
         if stop and c.endswith('ًا'): c = c[:-2] + 'َا'                   # قَلِيلًا. -> قَلِيلَا
         if stop and c.endswith('ًى'): c = c[:-2] + 'َى'
         out.append(c + tail)
