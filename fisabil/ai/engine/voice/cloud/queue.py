@@ -1,6 +1,7 @@
 """queue.py JOB.json SHARD OUT : one free computer of GitHub records its share of several lectures, one lecture after the other, with record.py.
 JOB.json = {"queue": [{"lecture": "L13"}, {"lecture": "L04", "ids": [..], "first": 20}, ..], "takes": 6, "keep": 3, "shards": 6, "n": 8, "half": true}
-Every item of the queue takes the common settings and may change them. The results of a lecture go to OUT/LNN as soon as it is done,
+Every item of the queue takes the common settings and may change them. The results of a lecture go to OUT/LNN as soon as it is done
+(OUT/TAG with "tag": "L04a", so one lecture can be cut into parts that are kept one by one),
 so a computer stopped by the time limit keeps the lectures it finished. A job without "queue" goes to record.py unchanged.
    python queue.py merge IN OUT        puts the shares of every lecture together in OUT/LNN (or in OUT, for a job without a queue)"""
 import glob, json, os, shutil, subprocess, sys
@@ -20,7 +21,7 @@ J = json.load(open(sys.argv[1])); k, OUT = sys.argv[2], os.path.abspath(sys.argv
 if 'queue' not in J: sys.exit(subprocess.call([PY, D + '/record.py', sys.argv[1], k, OUT]))
 W = os.environ.get('RUNNER_TEMP', '/tmp') + '/w'; os.makedirs(W, exist_ok=True)
 for item in J['queue']:
-    j = {**{a: b for a, b in J.items() if a != 'queue'}, **item}; f = f'{W}/job_{item["lecture"]}.json'; json.dump(j, open(f, 'w'))
-    if j.get('ids') and len(j['ids']) <= int(k): print('== no line of', item['lecture'], 'in share', k, flush=True); continue
+    j = {**{a: b for a, b in J.items() if a != 'queue'}, **item}; f = f'{W}/job_{item.get("tag", item["lecture"])}.json'; json.dump(j, open(f, 'w'))
+    if j.get('ids') and len(j['ids']) <= int(k): print('== no line of', item.get('tag', item['lecture']), 'in share', k, flush=True); continue
     for d in ('takes', 'heard', 'emc'): shutil.rmtree(f'{W}/{d}', ignore_errors=True)        # record.py keeps its takes here: start each lecture clean
-    print('== lecture', item['lecture'], flush=True); r = subprocess.call([PY, D + '/record.py', f, k, f'{OUT}/{item["lecture"]}']); print('== done', item['lecture'], r, flush=True)
+    tag = item.get('tag', item['lecture']); print('== lecture', tag, flush=True); r = subprocess.call([PY, D + '/record.py', f, k, f'{OUT}/{tag}']); print('== done', tag, r, flush=True)
