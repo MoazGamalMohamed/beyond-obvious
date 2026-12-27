@@ -1,0 +1,271 @@
+% notes.tex: written notes of Lecture 25 of the course on artificial intelligence (XeLaTeX). Figures: figs.py (python figs.py ../results .). Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\newcommand{\h}{\mathbf h}\newcommand{\g}{\mathbf g}\newcommand{\vel}{\mathbf v}\newcommand{\num}[1]{#1}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 25}}\fancyhead[L]{\small\textarabic{أخذ العيّنات ودرجة الحرارة}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}\renewcommand{\thetable}{\number\value{table}}
+\newcommand{\E}{\mathbb E}\newcommand{\Lc}{\mathcal L}\newcommand{\D}{\Delta}\newcommand{\T}{^{\!\top}}
+\newcommand{\Var}{\mathrm{Var}}\newcommand{\Sc}{\mathcal S}
+\section*{خريطة المحاضرة}
+درّبنا في المحاضرة الرابعة والعشرين نموذجًا لغويًّا من الصفر على أكثر من مئتي مليون حرف من ويكيبيديا العربيّة. لكنّ النموذج لا يكتب حرفًا: يعطي لكلّ حرف ممكن درجة، والحرف الذي يُكتب نختاره نحن. وهذه المحاضرة عن هذا الاختيار. أعطينا النموذج البداية نفسها خمس مرّات فكتب خمسة نصوص مختلفة؛ ولمّا أخذنا الحرف الأرجح دائمًا كتب «المناخات المتوسطة المتوسطة المتوسطة...» إلى آخر الصفحة. فنسأل: من أين يأتي الاختلاف؟ ولماذا لا يكفي الأرجح؟ وكيف نضبط جرأة الكاتب؟ والجديد هنا أنّنا نجيب بالأرقام على نموذجنا نفسه، وبفكرتين من الفيزياء: المجموعة النمطيّة، وتوزيع بولتزمان بدرجة حرارته وسعته الحراريّة.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.4cm}>{\raggedleft\arraybackslash}p{7.8cm}>{\raggedleft\arraybackslash}p{3.2cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & من أين يأتي الاختلاف؟ & النموذج يعطي توزيعًا، ونحن نسحب منه حرفًا (المبرهنة \ref{thm:ruler}). البذرة نفسها تعطي النصّ نفسه & لماذا لا نأخذ الأرجح؟\\
+2 & لماذا لا يكفي الأرجح؟ & الاختيار الجشع يكرّر $0.88$ من قطعه. والأرجح ليس المعتاد: المجموعة النمطيّة (المبرهنة \ref{thm:aep}) & فكيف نتحكّم في الجرأة؟\\
+3 & كيف نضبط الجرأة؟ & درجة الحرارة $\tau$ هي توزيع بولتزمان؛ الإنتروبيا تزيد معها، وميلها التباين على $\tau^3$ (المبرهنة \ref{thm:heat}). المفاجأة على نصّ لم يره أقلّ ما تكون عند $\tau=1$ & والحرف الشاذّ؟\\
+4 & كيف نمنع الحرف الشاذّ؟ & الذيل يأتي حتمًا (التمهيديّة \ref{lem:tail})؛ أعلى $k$ وأعلى $p$ تقطعانه، والثانية تتكيّف مع المكان & ماذا لا يعطيه أيّ اختيار؟\\
+5 & ماذا لا يعطيه المقبض؟ & الاختيار يغيّر الجرأة لا المعرفة: الحرف الأرجح والإصابة لا يتغيّران مع $\tau$ (التمهيديّة \ref{lem:order}) & كيف نعلّمه أن يجيب؟\\\bottomrule
+\end{tabular}\end{center}
+
+الأحرف: $x_1x_2\dots$ حروف النصّ، و$x_{<t}$ ما قبل الموضع $t$، و$V=38$ عدد الرموز (36 حرفًا والمسافة والنقطة). و$s_i$ درجة الرمز $i$ بعد $x_{<t}$ (مخرج النموذج قبل العظمى الليّنة، ويسمّى \en{logit})، و$p_i$ احتماله، و$Z=\sum_j e^{s_j}$. و$\tau>0$ درجة الحرارة، و$p_\tau(i)$ الاحتمال عندها. و$H(p)=-\sum_ip_i\log_2p_i$ الإنتروبيا بالبتّ (المحاضرة التاسعة عشرة)، و$\Lc(\tau)$ متوسّط مفاجأة الحرف الذي جاء فعلًا في نصّ لم يره النموذج. و$U$ عدد عشوائيّ منتظم التوزيع في $[0,1)$، و$F_i=p_1+\dots+p_i$. وفي مثال العملة: $q=0.6$ احتمال الصورة، و$N=100$ عدد الرميات، و$K$ عدد الصور. ومقاييس النصّ المكتوب: $w$ نصيب الكلمات الحقيقيّة، و$\kappa$ نصيب الكلمات المختلفة، و$\rho$ نصيب القطع المكرّرة، و$\Sc$ مفاجأة النصّ عند النموذج نفسه (القسم \ref{sec:greedy}). و$k$ في أعلى $k$، و$p$ في أعلى $p$.
+
+\section{النرد: من الدرجات إلى حرف}\label{sec:dice}
+\want{أن نعرف ما يعطينا النموذج.}
+النموذج، بعد ما قبل الموضع $t$، يعطي $V$ أعداد حقيقيّة $s_1,\dots,s_V$، درجة لكلّ رمز. والعظمى الليّنة (\en{softmax}) تجعلها احتمالات:
+\begin{equation}\label{eq:soft} p_i=\frac{e^{s_i}}{Z},\qquad Z=\sum_{j=1}^{V}e^{s_j}.\end{equation}
+حدًّا حدًّا: الأسّ $e^{s_i}$ يجعل كلّ درجة عددًا موجبًا، ويحافظ على الترتيب؛ والقسمة على $Z$ تجعل المجموع واحدًا. وإضافة عدد ثابت $c$ إلى الدرجات كلّها لا تغيّر شيئًا، لأنّ $e^{c}$ يخرج من البسط والمقام. فالمهمّ فروق الدرجات فقط.
+\physics{كما في الطاقة: لا معنى لصفر الطاقة، المعنى للفروق. وسنرى في القسم \ref{sec:temp} أنّ الدرجة هي ناقص الطاقة حرفيًّا.}
+
+\textbf{في بدايتنا} (\en{sim/puzzle.py}). البداية الأولى من بدايات \en{sim/sample.py} تنتهي بـ«...الدراجات.ظل». والنموذج يعطي الحرف التالي: التاء $0.552$ (فتصير «ظلّت»)، والمسافة $0.360$ (فتتمّ الكلمة)، والميم $0.038$، والألف $0.026$، والباقي لحروف أخرى.
+
+\textbf{أخذ العيّنات} (\en{sampling}). نصفّ الاحتمالات على مسطرة طولها واحد: القطعة $i$ من $F_{i-1}$ إلى $F_i$، وطولها $p_i$ ($F_0=0$). ونسحب عددًا عشوائيًّا $U$ توزيعه منتظم في $[0,1)$، ونأخذ الرمز الذي تقع فيه $U$.
+\begin{thm}[المسطرة]\label{thm:ruler}
+إذا كان $U$ منتظم التوزيع في $[0,1)$، وكان $X$ أوّل $i$ يحقّق $U<F_i$، فإنّ $P(X=i)=p_i$ لكلّ $i$.
+\end{thm}
+\begin{proof}
+$X=i$ إذا وفقط إذا $F_{i-1}\le U<F_i$: لأنّ $U<F_i$، ولم يتحقّق ذلك لأيّ $j<i$، أي $U\ge F_{i-1}$ (والمجاميع $F_j$ تزيد مع $j$). والتوزيع المنتظم يعطي كلّ مجال احتمالًا يساوي طوله، فـ$P(X=i)=F_i-F_{i-1}=p_i$.
+\end{proof}
+وهذا يسمّى في الإحصاء أخذ العيّنات بمعكوس دالّة التوزيع التراكميّ (\en{inverse transform sampling})، و$F$ دالّة التوزيع التراكميّ. \textbf{التحقّق} (\en{sim/pack.py}): $10^6$ سحبة بالمسطرة من توزيع الحرف الأوّل أعطت التاء $0.5522$ والمسافة $0.3601$، وأبعد نصيب عن احتماله $1.5$ خطأ معياريّ فقط.
+
+\textbf{البذرة} (\en{random seed}). الحاسوب لا يرمي نردًا: العدد العشوائيّ فيه شبه عشوائيّ (\en{pseudo-random})، سلسلة $u_{n+1}=g(u_n)$ بقاعدة ثابتة $g$ تبدأ من عدد أوّل $u_0$ هو البذرة. فالبذرة نفسها تعطي الأعداد نفسها، والنصّ نفسه حرفًا حرفًا. ولهذا كتب النموذج النصّ نفسه في كلّ تجربة كرّرناها ببذرتها (\en{seed} $9$ للنصوص الخمسة).
+
+\textbf{النصوص الخمسة.} بدأ أربعة منها بالتاء وواحد بالمسافة، وهذا قريب ممّا تعطيه $0.55$ و$0.36$. ثم افترقت: بعد الحرف الأوّل يصير ما قبل الموضع مختلفًا، فيتغيّر التوزيع التالي نفسه. وفي كلّ موضع نحو حرفين معقولين على الأقلّ (الإنتروبيا المتوسّطة $1.95$ بتّ عند $\tau=1$، الجدول \ref{tab:tau})، فاحتمال أن يتطابق نصّان من مئة حرف ضئيل جدًّا.
+\physics{الحرف عيّنة من توزيع، لا قرار. والاختلاف بين النصوص الخمسة ليس عيبًا في النموذج: هو النرد الذي نرميه نحن.}
+\nextstep{إذا كان الاختلاف من النرد، فلماذا لا نترك النرد ونأخذ الأرجح؟}
+
+\section{الأرجح ليس المعتاد}\label{sec:greedy}
+\want{أن نفهم لماذا لا يكفي الأرجح.}
+الاختيار الجشع (\en{greedy decoding}): $x_t=\arg\max_i p_i$ في كلّ خطوة. لا نرد فيه، فالبداية نفسها تعطي النصّ نفسه دائمًا.
+
+\textbf{التجربة} (\en{sim/sample.py}). $200$ بداية من $64$ حرفًا، من آخر $3\times10^6$ حرف من الموسوعة، وهذا جزء لم يتدرّب عليه النموذج. يكتب كلّ طريق $300$ حرف بعد كلّ بداية. ونقيس أربعة أشياء: $w$ نصيب الكلمات المكتوبة التي ظهرت $3$ مرّات على الأقلّ في أوّل $6\times10^7$ حرف من الموسوعة (كلمة حقيقيّة)؛ و$\kappa$ عدد الكلمات المختلفة على عدد الكلمات؛ و$\rho$ نصيب القطع ذات $12$ حرفًا التي ظهرت قبلها في الكتابة نفسها (تكرار)؛ و$\Sc$ مفاجأة النصّ المكتوب عند النموذج نفسه بالبتّ لكلّ حرف. ونقيس الأربعة على $300$ حرف حقيقيّة بعد $200$ بداية أخرى من الجزء نفسه.
+
+\textbf{النتيجة} (الجدول \ref{tab:tau}). الاختيار الجشع ($\tau=0$): $\rho=0.88$، وفي النصّ الحقيقيّ $0.054$. و$\kappa=0.044$ مقابل $0.50$: يدور في عدد قليل من الكلمات. والكلمات نفسها حقيقيّة ($w=0.95$). وفي بدايتنا كتب «المناخات المتوسطة المتوسطة...»، و$\rho=0.63$ في هذا النصّ وحده.
+
+\textbf{السبب الأوّل: النسخ.} في المحاضرة الرابعة والعشرين رأينا النموذج يتعلّم النسخ: ما كُتب قبلُ في النافذة صار أرجح أن يُكتب ثانية. فإذا تكرّرت كلمة مرّة، صار تكرارها أرجح، وصار الأرجح هو التكرار: دائرة تغذّي نفسها. والاختيار الجشع لا يخرج منها، لأنّه لا يخاطر بحرف غير الأرجح أبدًا.
+
+\textbf{السبب الأعمق: العملة.} عملة تقع على الصورة باحتمال $q=0.6$، نرميها $N=100$ مرّة، والرميات مستقلّة. احتمال سلسلة بعينها فيها $K$ صورة هو $q^K(1-q)^{N-K}$، وعدد هذه السلاسل $\binom NK$، فـ
+\begin{equation}\label{eq:binom} P(K)=\binom NK q^K(1-q)^{N-K}.\end{equation}
+\begin{enumerate}
+\item \textbf{أرجح سلسلة} هي الصور كلّها: لأنّ $q>1-q$، فكلّ رمية أرجحها الصورة، والاحتمال جداء. واحتمالها $q^N=6.5\times10^{-23}$. وأيّ سلسلة بعينها فيها $60$ صورة احتمالها $q^{60}(1-q)^{40}=5.9\times10^{-30}$، أقلّ بـ$(q/(1-q))^{40}=1.1\times10^7$ مرّة.
+\item \textbf{لكنّ العدد يغلب:} $\binom{100}{60}=1.4\times10^{28}$، فـ$P(K=60)=0.081$، و$P(55\le K\le65)=0.74$. أمّا $P(K=100)=6.5\times10^{-23}$: لو رمينا مئة رمية كلّ ثانية منذ الانفجار العظيم ($4\times10^{17}$ ثانية) لما توقّعنا أن نراها.
+\end{enumerate}
+الشكل \ref{fig:coin} يجمع الصورة: في (\en{a}) احتمال السلسلة الواحدة يزيد مع $K$ وأعلاه عند $K=N$، وعدد السلاسل يبلغ أعلاه عند $K=N/2$؛ وفي (\en{b}) جداؤهما $P(K)$، وقمّته عند $K=Nq=60$، بعيدًا جدًّا عن أرجح سلسلة.
+\fig{.62}{coin}{العملة: $q=0.6$ و$N=100$ (\en{sim/coin.py}، حساب مضبوط). (\en{a}) لوغاريتم احتمال سلسلة واحدة فيها $K$ صورة، $q^K(1-q)^{N-K}$، ولوغاريتم عدد هذه السلاسل $\binom NK$؛ الدائرة: الصور كلّها، أرجح سلسلة. (\en{b}) جداؤهما، احتمال $K$ صورة (المعادلة \ref{eq:binom})؛ المنطقة المظلّلة $55\le K\le65$ وفيها $0.74$ من الرميات، والدائرة $K=N$.}{fig:coin}
+
+\textbf{المفاجأة.} مفاجأة السلسلة $x=(x_1,\dots,x_N)$ هي $-\log_2P(x)=\sum_n-\log_2P(x_n)$، مجموع مفاجآت الرميات لأنّها مستقلّة. لسلسلة فيها $K$ صورة: $-K\log_2q-(N-K)\log_2(1-q)$. فعند $K=Nq$ تساوي بالضبط $NH(q)$، و$H(q)=-q\log_2q-(1-q)\log_2(1-q)=0.971$ بتّ: $97.1$ بتًّا. وللصور كلّها $-N\log_2q=73.7$ بتًّا فقط. فالأرجح أقلّ مفاجأة من المعتاد بكثير.
+
+\begin{thm}[قانون الأعداد الكبيرة للمفاجأة]\label{thm:aep}
+لتكن $X_1,\dots,X_N$ مستقلّة ولها التوزيع نفسه $P$ على عدد منته من القيم، و$Y_n=-\log_2P(X_n)$ ومتوسّطه $H(P)$ وتباينه $\sigma^2$. فلكلّ $\epsilon>0$:
+\begin{enumerate}
+\item[(i)] $P\Big(\big|-\tfrac1N\log_2P(X_1,\dots,X_N)-H\big|\ge\epsilon\Big)\le\dfrac{\sigma^2}{N\epsilon^2}$، فالمفاجأة لكلّ رمية تقترب من $H$ كلّما كبر $N$.
+\item[(ii)] لتكن المجموعة النمطيّة (\en{typical set}) $A_\epsilon^{(N)}$ هي السلاسل التي مفاجأتها لكلّ رمية على بعد أقلّ من $\epsilon$ من $H$. فكلّ سلسلة فيها احتمالها بين $2^{-N(H+\epsilon)}$ و$2^{-N(H-\epsilon)}$، و$P(A_\epsilon^{(N)})\ge1-\sigma^2/(N\epsilon^2)$، وعددها لا يزيد على $2^{N(H+\epsilon)}$، ولا ينقص عن $\big(1-\sigma^2/(N\epsilon^2)\big)2^{N(H-\epsilon)}$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(i) $-\frac1N\log_2P(X_1,\dots,X_N)=\frac1N\sum_nY_n$ لأنّ الاحتمال جداء. ومتوسّط هذا المتوسّط $H$، وتباينه $\sigma^2/N$ (تباين مجموع مستقلّات مجموع تبايناتها). ومتباينة تشيبيشيف (\en{Chebyshev}) لمتغيّر $M$ متوسّطه $\mu$: $P(|M-\mu|\ge\epsilon)\le\Var(M)/\epsilon^2$، فتخرج (i).
+(ii) حدّا الاحتمال هما تعريف $A_\epsilon^{(N)}$ بعد ضرب المتباينة في $-N$ وأخذ الأسّ. واحتمال $A_\epsilon^{(N)}$ هو متمّم الحدث في (i). وللعدد: $1\ge P(A)\ge|A|\,2^{-N(H+\epsilon)}$، و$1-\sigma^2/(N\epsilon^2)\le P(A)\le|A|\,2^{-N(H-\epsilon)}$.
+\end{proof}
+(i) صورة من قانون الأعداد الكبيرة (\en{law of large numbers}) للمفاجأة، و(ii) تسمّى في نظريّة المعلومات خاصّيّة التجزئة المتساوية التقاربيّة (\en{asymptotic equipartition property}) \cite{shannon,cover}: نحو $2^{NH}$ سلسلة، احتمال كلّ منها نحو $2^{-NH}$، تحمل الاحتمال كلّه تقريبًا.
+
+\textbf{للعملة} (\en{sim/coin.py}). لسلسلة فيها $K$ صورة المفاجأة لكلّ رمية $H+(q-K/N)\log_2\frac q{1-q}$، فالمجموعة النمطيّة هي $|K-Nq|<\epsilon N/\log_2\frac q{1-q}$، و$\sigma^2=q(1-q)\log_2^2\frac q{1-q}=0.082$. عند $\epsilon=0.05$ و$N=100$: $52\le K\le68$، واحتمالها المضبوط $0.92$ (وحدّ تشيبيشيف $0.67$)، و$\log_2|A|=98.6$ بين $92.1$ و$102.1$. وعند $N=1000$: احتمالها $1-3.3\times10^{-8}$. والصور كلّها ليست فيها: مفاجأتها لكلّ رمية $0.737$، بعيدة عن $0.971$.
+\physics{هذا هو الصراع بين الطاقة والإنتروبيا في الميكانيكا الإحصائيّة. أخفض حالة طاقة هي أرجح حالة مجهريّة واحدة، لكنّنا لا نراها في درجة حرارة فوق الصفر: نرى الحالة العامّة التي يغلب فيها «العدد × الوزن»، أي $\binom NK$ مضروبًا في $q^K(1-q)^{N-K}$ في الشكل \ref{fig:coin}. والعملة هنا نظام بمستويين.}
+
+\textbf{في نموذجنا.} النصّ الحقيقيّ مفاجأته عند النموذج $\Sc=1.93$ بتّ لكلّ حرف، قريبة من الإنتروبيا المتوسّطة للنموذج $1.95$. ونصّ الاختيار الجشع: $\Sc=0.55$. فهو أرجح من الكلام بكثير، وليس منه: خارج المجموعة النمطيّة، كالصور كلّها.
+\nextstep{نحتاج مقبضًا واحدًا يمرّ بنا من الجشع ($\tau=0$) إلى الفوضى.}
+
+\section{درجة الحرارة}\label{sec:temp}
+\want{مقبضًا واحدًا بين الجشع والفوضى.}
+واسم المقابض في العلم: البارامترات (\en{parameters}). نقسم الدرجات على $\tau>0$ قبل العظمى الليّنة:
+\begin{equation}\label{eq:tau} p_\tau(i)=\frac{e^{s_i/\tau}}{Z(\tau)},\qquad Z(\tau)=\sum_je^{s_j/\tau}.\end{equation}
+حدًّا حدًّا: $s_i/\tau$ تكبّر الفروق بين الدرجات إذا كان $\tau<1$، وتصغّرها إذا كان $\tau>1$؛ و$Z(\tau)$ يجعل المجموع واحدًا. وبما أنّ $e^{s_i}=Zp_i$، فإنّ $e^{s_i/\tau}=Z^{1/\tau}p_i^{1/\tau}$، والعامل $Z^{1/\tau}$ يخرج، فـ
+\begin{equation}\label{eq:power} p_\tau(i)=\frac{p_i^{1/\tau}}{\sum_jp_j^{1/\tau}}.\end{equation}
+فـ$\tau$ لا يضيف إلى النموذج معرفة: يشدّ احتمالاته ($\tau<1$) أو يرخيها ($\tau>1$). وهذا ما يتحقّق منه \en{sim/pack.py} على بدايتنا: $p_\tau(i)/p_1(i)^{1/\tau}$ العدد نفسه لكلّ حرف، بفرق نسبيّ $3\times10^{-15}$.
+
+\textbf{توزيع بولتزمان} (\en{Boltzmann distribution}). نظام في توازن حراريّ عند درجة الحرارة $T$ يكون في الحالة $i$ ذات الطاقة $E_i$ باحتمال $e^{-E_i/k_BT}/Z$، و$k_B$ ثابت بولتزمان، و$Z$ دالّة التجزئة (\en{partition function}). فالمعادلة \eqref{eq:tau} هي توزيع بولتزمان بالضبط إذا وضعنا الدرجة ناقص الطاقة، $s_i=-E_i$، و$\tau=k_BT$. ولهذا يسمّى $\tau$ درجة الحرارة (\en{temperature}) \cite{ackley}.
+
+\begin{thm}[النهايتان]\label{thm:limits}
+لتكن الدرجة العظمى $s_{\max}$ لرمز واحد $i^*$. فعند $\tau\to0^+$: $p_\tau(i^*)\to1$ وكلّ رمز آخر يذهب احتماله إلى الصفر (الاختيار الجشع). وعند $\tau\to\infty$: $p_\tau(i)\to1/V$ لكلّ $i$ (التوزيع المنتظم).
+\end{thm}
+\begin{proof}
+نقسم البسط والمقام على $e^{s_{\max}/\tau}$: $p_\tau(i)=e^{(s_i-s_{\max})/\tau}\big/\sum_je^{(s_j-s_{\max})/\tau}$. لكلّ $i\ne i^*$ الفرق $s_i-s_{\max}<0$، فـ$e^{(s_i-s_{\max})/\tau}\to0$ عند $\tau\to0^+$، ويبقى في المقام $1$ وحده من $i^*$. وعند $\tau\to\infty$ كلّ أسّ يذهب إلى $e^0=1$، فالمقام $V$.
+\end{proof}
+\physics{عند الصفر المطلق يسكن النظام أخفض طاقة: هذا هو الجشع. وفي الحرارة العالية تتساوى الحالات كلّها: هذه هي الفوضى. وفي بدايتنا: التاء $0.805$ عند $\tau=0.3$، و$0.552$ عند $\tau=1$، و$0.325$ فقط عند $\tau=2$.}
+
+\begin{lem}[الترتيب لا يتغيّر]\label{lem:order}
+لكلّ $\tau>0$: $p_\tau(i)>p_\tau(j)$ إذا وفقط إذا $s_i>s_j$. فالرمز الأرجح هو نفسه عند كلّ $\tau$.
+\end{lem}
+\begin{proof}
+$p_\tau(i)/p_\tau(j)=e^{(s_i-s_j)/\tau}$، وهو أكبر من $1$ إذا وفقط إذا $s_i>s_j$، لأنّ $\tau>0$.
+\end{proof}
+
+\begin{thm}[الإنتروبيا تزيد مع الحرارة]\label{thm:heat}
+لتكن $H(\tau)$ إنتروبيا $p_\tau$ بالبتّ، و$\Var_\tau(s)=\sum_ip_\tau(i)s_i^2-\big(\sum_ip_\tau(i)s_i\big)^2$ تباين الدرجات تحت $p_\tau$. فإنّ
+\begin{equation}\label{eq:heat}\frac{dH}{d\tau}=\frac{\Var_\tau(s)}{\tau^3\ln2}\ \ge0,\end{equation}
+ولا تساوي صفرًا إلّا إذا تساوت الدرجات كلّها.
+\end{thm}
+\begin{proof}
+نكتب $\beta=1/\tau$ ونعمل باللوغاريتم الطبيعيّ، ثم نقسم على $\ln2$ في النهاية. لأنّ $\ln p_\tau(i)=\beta s_i-\ln Z$:
+\[H_{\rm nat}=-\sum_ip_\tau(i)\big(\beta s_i-\ln Z\big)=\ln Z-\beta\langle s\rangle,\qquad \langle s\rangle=\sum_ip_\tau(i)s_i .\]
+والمشتقّتان بالنسبة لـ$\beta$:
+\[\frac{d\ln Z}{d\beta}=\frac1Z\sum_is_ie^{\beta s_i}=\langle s\rangle,\qquad \frac{d\langle s\rangle}{d\beta}=\sum_is_i\,p_\tau(i)\big(s_i-\langle s\rangle\big)=\Var_\tau(s),\]
+لأنّ $dp_\tau(i)/d\beta=p_\tau(i)(s_i-\langle s\rangle)$. فـ
+\[\frac{dH_{\rm nat}}{d\beta}=\langle s\rangle-\langle s\rangle-\beta\Var_\tau(s)=-\beta\Var_\tau(s),\qquad \frac{dH_{\rm nat}}{d\tau}=\frac{dH_{\rm nat}}{d\beta}\cdot\frac{d\beta}{d\tau}=\frac{\Var_\tau(s)}{\tau^3}.\]
+والتباين لا يكون سالبًا، ولا يساوي صفرًا إلّا إذا كانت $s$ ثابتة على كلّ الرموز، لأنّ $p_\tau(i)>0$ لكلّها.
+\end{proof}
+\physics{هذه قاعدة معروفة في الديناميكا الحراريّة. الطاقة المتوسّطة $U=\langle E\rangle$، والسعة الحراريّة (\en{heat capacity}) $C=dU/dT$، وبالحساب نفسه $C=\Var(E)/k_BT^2$: السعة الحراريّة هي تقلّبات الطاقة. ومنها $dS/dT=C/T$ للإنتروبيا $S$. وبـ$s=-E$ و$\tau=k_BT$ ($k_B=1$): $\Var(s)/\tau^3=C/\tau$، فالمعادلة \eqref{eq:heat} هي $dS/dT=C/T$. والسعة الحراريّة موجبة دائمًا لأنّها تباين: كلّما سخّنّا النظام زاد ما لا نعرفه عنه.}
+\textbf{التحقّق} (\en{sim/dist.py}). على $44\,800$ موضعًا من نصّ لم يره النموذج: $dH/d\tau$ بالفروق المركزيّة وبالصيغة \eqref{eq:heat} عند $\tau=0.5,1,2$: $2.2102364$ و$1.7843012$ و$1.2315594$ بتّ لكلّ وحدة من $\tau$، بفرق نسبيّ أقلّ من $5\times10^{-9}$.
+
+\begin{table}[!htb]\centering\small
+\caption{طرق الاختيار على النموذج نفسه (\en{sim/sample.py}، $200$ بداية × $300$ حرف؛ و\en{sim/dist.py}). $w$ الكلمات الحقيقيّة، و$\kappa$ الكلمات المختلفة، و$\rho$ القطع المكرّرة، و$\Sc$ مفاجأة النصّ المكتوب عند النموذج (بتّ لكلّ حرف)، و$\Lc(\tau)$ مفاجأة الحرف الحقيقيّ في نصّ لم يره، و$H(\tau)$ إنتروبيا $p_\tau$ (بتّ).}\label{tab:tau}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+\en{way} & $w$ & $\kappa$ & $\rho$ & $\Sc$ & $\Lc(\tau)$ & $H(\tau)$\\\midrule
+\en{real text} & $0.950$ & $0.502$ & $0.054$ & $1.93$ & & \\
+\en{$\tau=0$ (greedy)} & $0.954$ & $0.044$ & $0.883$ & $0.55$ & & $0$\\
+$\tau=0.3$ & $0.946$ & $0.118$ & $0.622$ & $0.66$ & $3.50$ & $0.51$\\
+$\tau=0.5$ & $0.974$ & $0.279$ & $0.150$ & $1.01$ & $2.39$ & $0.95$\\
+$\tau=0.7$ & $0.962$ & $0.434$ & $0.017$ & $1.43$ & $2.04$ & $1.38$\\
+$\tau=1$ & $0.870$ & $0.589$ & $0.001$ & $2.14$ & $1.93$ & $1.95$\\
+$\tau=2$ & $0.337$ & $0.900$ & $0$ & $4.57$ & $2.35$ & $3.48$\\
+$\tau=3$ & $0.162$ & $0.952$ & $0$ & $6.16$ & $2.89$ & $4.37$\\\midrule
+\en{top-$k$, $k=3$} & $0.966$ & $0.282$ & $0.048$ & $1.20$ & & \\
+\en{top-$k$, $k=10$} & $0.922$ & $0.484$ & $0.006$ & $1.75$ & & \\
+\en{top-$p$, $p=0.5$} & $0.971$ & $0.218$ & $0.207$ & $0.93$ & & \\
+\en{top-$p$, $p=0.9$} & $0.958$ & $0.463$ & $0.008$ & $1.67$ & & \\\bottomrule
+\end{tabular}\end{table}
+
+\textbf{النتيجة} (الجدول \ref{tab:tau} والشكل \ref{fig:temp}(\en{b})). عند $\tau=0.5$: $w=0.97$ لكنّ $\rho=0.15$. وعند $\tau=1$: لا تكرار تقريبًا ($\rho=0.001$) و$w=0.87$. وعند $\tau=2$: $w=0.34$ فقط. فالحرارة تبادل التكرار بالكلمات المكسورة، ولا تعطي الاثنين معًا.
+
+\textbf{أيّ $\tau$ أقرب إلى الكلام؟} نقيس $\Lc(\tau)$، مفاجأة الحرف الذي جاء فعلًا، على $44\,800$ موضع من نصّ لم يره (الشكل \ref{fig:temp}(\en{a})): أقلّها $1.93$ بتّ عند $\tau=1$ من بين $15$ درجة حرارة من $0.3$ إلى $3$، و$2.39$ عند $0.5$، و$2.35$ عند $2$. والإصابة، أي أن يكون الحرف الأرجح هو الذي جاء، $0.617$ عند كلّ $\tau$ (التمهيديّة \ref{lem:order}). فخفض الحرارة لا يجعل النموذج أذكى؛ يجعله أقلّ جرأة.
+
+لماذا $\tau=1$؟ لو كان النموذج هو التوزيع الحقيقيّ بالضبط، $x\sim p_1$، لكان $\E[-\log_2p_\tau(x)]=H(p_1)+D(p_1\Vert p_\tau)$، و$D$ الإنتروبيا النسبيّة (المحاضرة التاسعة عشرة) لا تكون سالبة وتساوي صفرًا فقط عند $p_\tau=p_1$، أي $\tau=1$ (إذا لم تتساو الدرجات كلّها). لكنّ النموذج ليس الحقيقة؛ ومتى يكون $\tau=1$ أفضلها لنموذج حقيقيّ، وما معنى أن يكون صادقًا في ثقته، نبرهنه في المحاضرة الثامنة والعشرين.
+\fig{.6}{temperature}{درجة الحرارة على نموذجنا. (\en{a}) $\Lc(\tau)$ مفاجأة الحرف الحقيقيّ في نصّ لم يره النموذج (\en{sim/dist.py})، و$H(\tau)$ إنتروبيا $p_\tau$ (المعادلة \ref{eq:tau})، تزيد دائمًا (المبرهنة \ref{thm:heat}). (\en{b}) $w$ نصيب الكلمات الحقيقيّة و$\rho$ نصيب القطع المكرّرة في الكتابة (\en{sim/sample.py})؛ الخطّان المتقطّعان: النصّ الحقيقيّ.}{fig:temp}
+\nextstep{حتى عند $\tau=1$ تنكسر كلمات كثيرة. من أين يأتي الحرف الشاذّ؟}
+
+\section{الذيل}\label{sec:tail}
+\want{أن نمنع الحرف الشاذّ.}
+ذيل التوزيع (\en{tail}) هنا: الرموز التي احتمالها أقلّ من $0.01$، ومجموع احتمالاتها في الموضع $n$ نسمّيه $t_n$. \textbf{القياس} (\en{sim/dist.py}، $\tau=1$): في كلّ موضع نحو $29$ رمزًا في الذيل، ومجموعها $\bar t=0.034$ في المتوسّط.
+\begin{lem}[الذيل يأتي حتمًا]\label{lem:tail}
+إذا كتبنا $N$ حرفًا وكان احتمال الذيل في الخطوة $n$ هو $t_n$، فاحتمال ألّا نكتب حرفًا واحدًا من الذيل هو $\prod_{n=1}^N(1-t_n)\le e^{-\sum_nt_n}$.
+\end{lem}
+\begin{proof}
+النجاة في الخطوة $n$ احتمالها $1-t_n$ بعد ما قبلها، والاحتمالات المتتالية تُضرب (قاعدة الجداء). و$1-x\le e^{-x}$ لكلّ $x$، لأنّ $e^{-x}$ محدّبة ومماسّها عند $0$ هو $1-x$.
+\end{proof}
+بـ$t_n$ المقيسة على مواضع النصّ الحقيقيّ و$N=300$: $\exp\big(300\cdot\overline{\ln(1-t)}\big)=3.1\times10^{-5}$ (و$(1-\bar t)^{300}=3.4\times10^{-5}$؛ الأوّل أصغر لأنّ $\ln$ مقعّرة). فالحرف الشاذّ يأتي في كلّ نصّ تقريبًا، وحرف واحد يكسر الكلمة.
+\physics{كلّ حرف من الذيل نادر، لكنّها كثيرة، ومجموعها ثابت عند كلّ خطوة. فهو كالإشعاع الضعيف: احتمال تحلّل ذرّة في ثانية صغير، لكنّه يأتي حتمًا إذا انتظرنا.}
+
+\textbf{أعلى $k$} (\en{top-$k$ sampling}) \cite{fan}: نبقي الرموز $k$ الأعلى احتمالًا، $\mathcal K_k$، ونقسم على مجموعها: $p'(i)=p_i/\sum_{j\in\mathcal K_k}p_j$ لـ$i\in\mathcal K_k$، وصفر لغيرها. النتيجة: $k=3$ يعطي $w=0.97$ لكنّ $\kappa=0.28$، يدور في كلمات قليلة؛ و$k=10$ يعطي $w=0.92$، لأنّه يبقي عشرة رموز حتى حيث يكفي رمز واحد.
+
+\textbf{العدد الثابت لا يناسب كلّ مكان.} عدد الرموز اللازمة لبلوغ $0.9$ من الاحتمال، $\tau=1$: بعد «ال» في أوّل كلمة $17.3$ في المتوسّط (على $2072$ موضعًا)، وبعد ثلاثة حروف من كلمة (في وسطها أو آخرها) $3.7$، وفي $0.39$ من هذه المواضع رمز واحد يكفي.
+
+\textbf{أعلى $p$، أو أخذ عيّنات النواة} (\en{nucleus sampling, top-$p$}) \cite{holtzman}: نرتّب الرموز تنازليًّا ونبقي أقلّ عدد منها يبلغ مجموع احتمالاته $p$، ثم نقسم على مجموعها. فعدد الرموز يتغيّر مع المكان: كثير حيث لا يعرف النموذج، وقليل حيث يعرف. النتيجة عند $p=0.9$: $w=0.958$ بدل $0.870$ عند $\tau=1$، و$\rho=0.008$، و$\kappa=0.46$. و$\tau=0.7$ قريب منه ($w=0.962$) لكنّ $\rho=0.017$، ضعفه.
+
+الشكل \ref{fig:ways} يضع الطرق كلّها على مستوى واحد: التكرار $\rho$ أفقيًّا، والكلمات الحقيقيّة $w$ رأسيًّا. خطّ الحرارة ينحني من التكرار ($\tau=0$) إلى الكلمات المكسورة ($\tau=3$)، وأعلى $p=0.9$ فوقه، أقرب ما يكون إلى أعلى اليسار.
+\fig{.62}{ways}{طرق الاختيار كلّها على نموذجنا (\en{sim/sample.py}). أفقيًّا $\rho$ نصيب القطع ذات $12$ حرفًا التي كُتبت قبلها (مقياس لوغاريتميّ؛ ما لم يتكرّر قطّ على الحافّة السفلى)، ورأسيًّا $w$ نصيب الكلمات الحقيقيّة. الخطّ: درجة الحرارة من $0$ إلى $3$؛ المربّعات: أعلى $k$؛ المعيّنات: أعلى $p$؛ النجمة: النصّ الحقيقيّ.}{fig:ways}
+
+\textbf{في الأبحاث.} اقترح \en{Fan} وزملاؤه أعلى $k$ لكتابة القصص سنة 2018 \cite{fan}. ورأى \en{Holtzman} وزملاؤه التكرار نفسه في \en{GPT-2}، واقترحوا أخذ عيّنات النواة \cite{holtzman}. وعنوان أحد أقسام بحثهم سؤالنا نفسه، وفيه:
+\quo{Natural language does not maximize probability. [\ldots] Why is human-written text not the most probable text?}
+وبعدهم أبقى \en{Meister} وزملاؤه الرموز التي مفاجأتها $-\log p_i$ قريبة من إنتروبيا التوزيع في ذلك الموضع (أخذ العيّنات النمطيّ محلّيًّا، \en{locally typical sampling}) \cite{meister}: فكرة المجموعة النمطيّة في القسم \ref{sec:greedy} نفسها، حرفًا حرفًا. ومن الطرق الأحدث أن نبقي الرموز التي احتمالها لا يقلّ عن جزء ثابت من احتمال الأرجح (\en{min-$p$}) \cite{minp}.
+\nextstep{أفضل الطرق تعطي كلمات حقيقيّة بلا تكرار. فهل تعطي معنى؟}
+
+\section{ما لا يعطيه المقبض}\label{sec:fair}
+\want{أن نكون منصفين.}
+أفضل ما بلغناه، أعلى $p=0.9$، يكتب جملًا مثل «ينتمي إلى بحث واقفا بالحرارة عن طريق إدراك الكون»: كلمات صحيحة، ولا معنى. والسبب في التمهيديّة \ref{lem:order} والقسم \ref{sec:temp}: كلّ طرق الاختيار تأخذ الاحتمالات $p_i$ نفسها وتعيد وزنها أو تقطعها. فما ليس في الاحتمالات لا يخرجه اختيار. والإصابة لا تتغيّر مع $\tau$، والمفاجأة على النصّ الحقيقيّ أقلّ ما تكون عند $\tau=1$: لا مقبض يجعل النموذج يعرف أكثر ممّا تعلّم. المعرفة تأتي من التدريب.
+\nextstep{النموذج يكمل النصّ؛ كيف نعلّمه أن يجيب عن سؤال؟ هذا موضوع المحاضرة السادسة والعشرين.}
+
+\section*{الأفكار كلّها}
+\begin{enumerate}
+\item \textbf{النرد:} النموذج يعطي توزيعًا، والحرف عيّنة منه بالمسطرة (المبرهنة \ref{thm:ruler}). والبذرة تجعل النرد قابلًا للإعادة.
+\item \textbf{الأرجح ليس المعتاد:} أرجح سلسلة نادرة جدًّا بين كلّ السلاسل؛ المعتاد هو المجموعة النمطيّة، مفاجأتها لكلّ رمز قريبة من الإنتروبيا (المبرهنة \ref{thm:aep}). والاختيار الجشع يكتب خارجها، ويدور في حلقة النسخ.
+\item \textbf{درجة الحرارة:} $p_\tau\propto e^{s/\tau}\propto p^{1/\tau}$ هو توزيع بولتزمان؛ بين الجشع ($\tau\to0$) والمنتظم ($\tau\to\infty$) تزيد الإنتروبيا دائمًا، وميلها $\Var(s)/\tau^3$، أي $C/T$ (المبرهنة \ref{thm:heat}).
+\item \textbf{الذيل:} رموز نادرة كثيرة تأتي حتمًا على طول النصّ (التمهيديّة \ref{lem:tail}). أعلى $k$ يقطعه بعدد ثابت، وأعلى $p$ بمجموع ثابت يتكيّف مع المكان.
+\item \textbf{حدود المقبض:} الترتيب لا يتغيّر مع $\tau$ (التمهيديّة \ref{lem:order})، فالاختيار يغيّر الجرأة لا المعرفة.
+\end{enumerate}
+
+\section*{مسائل}
+\begin{enumerate}
+\item \textbf{المسطرة بيدك.} احتمالات ثلاثة رموز $0.5$ و$0.3$ و$0.2$. أيّ رمز تعطيه $U=0.65$؟ و$U=0.81$؟ وما احتمال كلّ رمز؟
+\item \textbf{الحرارة بيدك.} درجتان $s_1=2$ و$s_2=0$. احسب $p_\tau(1)$ عند $\tau=0.5,1,2$، ثم تحقّق من المعادلة \eqref{eq:power}.
+\item \textbf{إزاحة الدرجات.} أثبت أنّ $p_\tau$ لا تتغيّر إذا أضفنا العدد نفسه $c$ إلى كلّ الدرجات. وماذا يحدث إذا ضربنا الدرجات كلّها في $a>0$؟
+\item \textbf{العملة.} لعملة $q=0.9$ و$N=10$: ما أرجح سلسلة واحتمالها؟ وما $P(K=9)$؟ أيّهما أكبر، ولماذا؟
+\item \textbf{مفاجأة المعتاد.} أثبت أنّ مفاجأة سلسلة فيها $K=Nq$ صورة تساوي $NH(q)$ بالضبط.
+\item \textbf{بمستويين.} رمزان درجتاهما $0$ و$-\Delta$. أوجد $H(\tau)$ و$\Var_\tau(s)$، وتحقّق من المعادلة \eqref{eq:heat}. أين يكون الميل أكبر ما يكون؟
+\item \textbf{الذيل.} في كلّ خطوة احتمال الذيل $0.02$. كم حرفًا نكتب قبل أن يصير احتمال النجاة أقلّ من النصف؟
+\item \textbf{النواة.} احتمالات مرتّبة $0.6, 0.2, 0.1, 0.05, 0.05$. ما الرموز التي يبقيها أعلى $p$ عند $p=0.5$ و$0.75$ و$0.9$؟ وما الاحتمالات بعد القسمة؟
+\item \textbf{برمجة.} في \en{sim/sample.py} أضف طريقة \en{min-$p$}: أبقِ الرموز التي احتمالها لا يقلّ عن $p_{\min}\max_ip_i$. جرّب $p_{\min}=0.1$ وقارن بأعلى $p=0.9$ على المستوى $(\rho,w)$.
+\end{enumerate}
+
+\section*{الحلول}
+\begin{enumerate}
+\item القطع $[0,0.5)$ و$[0.5,0.8)$ و$[0.8,1)$. $U=0.65$ في الثانية، و$U=0.81$ في الثالثة. والاحتمالات أطوال القطع، $0.5$ و$0.3$ و$0.2$ (المبرهنة \ref{thm:ruler}).
+\item $p_\tau(1)=1/(1+e^{-2/\tau})$: $0.982$ و$0.881$ و$0.731$. ومن \eqref{eq:power}: $p_1=(0.881,0.119)$، وعند $\tau=0.5$: $0.881^2/(0.881^2+0.119^2)=0.982$.
+\item $e^{(s_i+c)/\tau}=e^{c/\tau}e^{s_i/\tau}$، والعامل يخرج من البسط والمقام. والضرب في $a$ هو تغيير الحرارة: $as_i/\tau=s_i/(\tau/a)$، فهو $p_{\tau/a}$.
+\item أرجح سلسلة الصور كلّها، $0.9^{10}=0.349$. و$P(K=9)=10\times0.9^9\times0.1=0.387$، أكبر، مع أنّ كلّ سلسلة منها احتمالها $0.039$ فقط: عددها عشرة.
+\item $-Nq\log_2q-N(1-q)\log_2(1-q)=N\big(-q\log_2q-(1-q)\log_2(1-q)\big)=NH(q)$.
+\item $p_\tau(2)=1/(1+e^{\Delta/\tau})\equiv\pi$، و$H=-\pi\log_2\pi-(1-\pi)\log_2(1-\pi)$، و$\Var_\tau(s)=\Delta^2\pi(1-\pi)$. والاشتقاق: $d\pi/d\tau=\pi(1-\pi)\Delta/\tau^2$، و$dH/d\pi=\log_2\frac{1-\pi}{\pi}=\Delta/(\tau\ln2)$، فجداؤهما $\Delta^2\pi(1-\pi)/(\tau^3\ln2)$، وهو \eqref{eq:heat}. والميل $\Delta^2\pi(1-\pi)/\tau^3$ أكبر ما يكون عند $\tau\approx0.31\Delta$ (حلّ $3/x-1+2/(1+e^x)=0$ بـ$x=\Delta/\tau$). أمّا السعة الحراريّة $C=\tau\,dH/d\tau$ فقمّتها عند $\tau\approx0.42\Delta$: قمّة شوتكي (\en{Schottky anomaly}) في نظام بمستويين.
+\item $0.98^N<1/2$ عند $N>\ln2/(-\ln0.98)=34.3$، أي من $35$ حرفًا.
+\item $p=0.5$: الأوّل وحده، $(1)$. $p=0.75$: الأوّلان، $(0.75,0.25)$. $p=0.9$: الثلاثة الأولى، $(0.667,0.222,0.111)$.
+\item مسألة مفتوحة. توقّع: يبقي رموزًا كثيرة حيث التوزيع مسطّح (أعلى احتمال صغير)، وقليلة حيث هو حادّ، كأعلى $p$؛ والفرق أنّه يعتمد على الأرجح وحده لا على الذيل كلّه.
+\end{enumerate}
+
+\section*{معجم الأسماء}
+الرموز: \en{A} المعاجم الموحّدة (\en{ALECSO})، و\en{D} مجمع دمشق، و\en{C} مجمع القاهرة، و\en{S} معجم «سوار» لمصطلحات الذكاء الاصطناعيّ \cite{arabterm}. والشرطة: لا مدخل في المعاجم، فنذكر الاسم الإنجليزيّ معه ومصدر أجزائه.
+\begin{center}\footnotesize\begin{tabular}{@{}rllrll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+أخذ العيّنات & \en{sampling} & \en{A} & عدد عشوائيّ & \en{random number} & \en{A, D}\\
+التوزيع المنتظم & \en{uniform distribution} & \en{D} & دالّة التوزيع التراكميّ & \en{cumulative distribution function} & \en{D, C}\\
+البذرة & \en{random seed} & \en{D} & الاختيار الجشع & \en{greedy decoding} & \en{S}\\
+قانون الأعداد الكبيرة & \en{law of large numbers} & \en{D, C} & المجموعة النمطيّة & \en{typical set} & \en{--}\\
+الإنتروبيا & \en{entropy} & \en{A} & التباين & \en{variance} & \en{A}\\
+العظمى الليّنة & \en{softmax} & \en{--} & البارامترات & \en{parameters} & \en{A, C}\\
+توزيع بولتزمان & \en{Boltzmann distribution} & \en{D} & دالّة التجزئة & \en{partition function} & \en{A}\\
+درجة الحرارة & \en{temperature} & \en{A} & السعة الحراريّة & \en{heat capacity} & \en{A}\\
+ذيل التوزيع & \en{tail} & \en{D} & أخذ عيّنات أعلى $k$ & \en{top-$k$ sampling} & \en{S}\\
+أخذ عيّنات النواة & \en{nucleus (top-$p$) sampling} & \en{S} & الإنتروبيا النسبيّة & \en{relative entropy} & \en{S}\\
+\bottomrule
+\end{tabular}\end{center}
+المجموعة النمطيّة: «مجموعة» (\en{set}، \en{A, D}) و«نمطيّ» (\en{typical}، معجم الرياضيّات في \en{A}: مثال نمطيّ). والعظمى الليّنة من الأبحاث، كما في المحاضرة العشرين. وخاصّيّة التجزئة المتساوية التقاربيّة: «التجزئة المتساوية» (\en{equipartition}) في معجم الفيزياء (\en{A}). وشبه عشوائيّ (\en{pseudo-random}) في المعاجم الموحّدة (\en{A}). وفي «سوار» يُكتب \en{nucleus} «نيوكليوس»، ونقول «النواة» بمعناه.
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{shannon} C. E. Shannon, \emph{A mathematical theory of communication}, Bell Syst. Tech. J. \textbf{27}, 379 and 623 (1948), section 7 (theorem 3).
+\bibitem{cover} T. M. Cover, J. A. Thomas, \emph{Elements of Information Theory}, 2nd ed., Wiley (2006), chapter 3 (asymptotic equipartition property).
+\bibitem{ackley} D. H. Ackley, G. E. Hinton, T. J. Sejnowski, \emph{A learning algorithm for Boltzmann machines}, Cognitive Science \textbf{9}, 147 (1985).
+\bibitem{fan} A. Fan, M. Lewis, Y. Dauphin, \emph{Hierarchical neural story generation}, ACL (2018), \href{https://arxiv.org/abs/1805.04833}{arXiv:1805.04833}.
+\bibitem{holtzman} A. Holtzman, J. Buys, L. Du, M. Forbes, Y. Choi, \emph{The curious case of neural text degeneration}, ICLR (2020), \href{https://arxiv.org/abs/1904.09751}{arXiv:1904.09751}.
+\bibitem{meister} C. Meister, T. Pimentel, G. Wiher, R. Cotterell, \emph{Locally typical sampling}, Trans. Assoc. Comput. Linguist. \textbf{11}, 102 (2023), \href{https://arxiv.org/abs/2202.00666}{arXiv:2202.00666}.
+\bibitem{minp} M. N. Nguyen \emph{et al.}, \emph{Turning up the heat: min-p sampling for creative and coherent LLM outputs}, ICLR (2025), \href{https://arxiv.org/abs/2407.01082}{arXiv:2407.01082}.
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}.
+\end{english}\end{thebibliography}
+\end{document}

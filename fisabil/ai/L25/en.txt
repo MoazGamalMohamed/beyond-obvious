@@ -1,0 +1,71 @@
+1|We gave our model the same beginning of a text, five times. The same model, the same weights. And it wrote five different texts.
+2|So we said: let us always take the most likely letter, and the text will be the best. And it wrote this.
+3|The temperate climates temperate temperate, to the end of the page. So where did the language go?
+4|So we have three questions. Where does the difference come from?
+5|And why is the most likely not enough?
+6|And how do we set the boldness of the writer?
+101|What do we want now? To know what the model gives us.
+102|The model does not write a letter. It gives every letter a score, and the choice is ours.
+103|And the softmax turns the scores into probabilities: the exponential of each score, over the sum of all the exponentials. The exponential makes every number positive, and the division makes the sum one.
+104|In our beginning, the last thing written is: za and lam. So the next letter is ta with fifty-five percent, and it becomes: zallat, it remained. Or a space with thirty-six, and the word ends. And the rest goes to other letters.
+105|Think of a wheel made of slices, each slice as large as the probability of its letter. We spin it, and write the letter where it stops.
+106|And in the computer we draw a random number between zero and one, with a uniform distribution: no value is preferred over another. We line up the probabilities on a ruler of length one, and take the piece in which the number falls. And this is called sampling.
+107|And why is it right? Because the distribution is uniform, so the number falls in a piece in proportion to its length, and its length is the probability of its letter. So every letter comes out with exactly its probability.
+108|And in our five texts, four began with ta, and one with a space, and then they parted. So this is where the difference comes from.
+109|And the random number in the computer is a calculation that starts from a first number, called the seed. The same seed gives the same text, letter by letter.
+201|What do we want now? To understand why the most likely is not enough.
+202|We take at every step the highest probability. And it is called greedy decoding.
+203|We tried it on two hundred beginnings from text it had not seen, three hundred letters for each beginning. And eighty-eight percent of the twelve-letter pieces repeat what it wrote before them. In real text: five percent.
+204|Why? In Lecture 24 we saw the model learn to copy: what was written once becomes more likely to be written again.
+205|So if a word repeats once, its repetition becomes more likely. The loop feeds itself, and only the one who takes a risk gets out of it.
+206|And there is a deeper reason. A coin lands on heads sixty times out of a hundred. We toss it a hundred times. What is the most likely sequence?
+207|Heads every time! Its probability: six tenths to the power one hundred. And any sequence with sixty heads is less likely than it by more than ten million times.
+208|But how many sequences have sixty heads? More than ten to the power twenty-eight. So together they win: three quarters of the runs give between fifty-five and sixty-five heads. As for all heads, you will never see it in your life.
+209|So the most likely is not the typical. And the surprise of a sequence with sixty heads: a hundred times the entropy, ninety-seven bits. And of all heads: only seventy-four.
+210|And the general law: the surprise of the sequence is the sum of the surprises of independent tosses. So its average per toss approaches the entropy as the tosses grow in number. And this is the law of large numbers.
+211|So the typical sequences each have a probability of about two to the power minus the number of tosses times the entropy. And they are called the typical set.
+212|And this is what we see in our model. Real text has, for the model, a surprise of about two bits per letter. And the greedy text: half a bit. So it is far more likely than language, and it is not language.
+301|What do we want now? One knob, between greed and chaos.
+351|And the name of knobs in science: parameters.
+302|We divide the scores by a number called tau, before the softmax. If tau is small, the differences grow. And if it is large, they shrink.
+354|And this is the same as raising every probability to the power one over tau, then dividing by the sum. So tau adds nothing to the model: it sharpens its probabilities or loosens them.
+303|And the physicist knows this equation. It is the Boltzmann distribution: the score is minus the energy, and tau is the temperature. And this is why we call it temperature.
+304|At absolute zero the particles rest in the lowest energy, and this is greed. And at high temperature all states become equal, and this is chaos.
+305|And the proof is two lines. We divide the numerator and the denominator by the exponential of the largest score, so every other letter gets the exponential of the difference over tau, and the difference is negative. If tau is small, this exponential goes to zero, and the highest remains alone. And if it is large, all the exponentials become one.
+352|And in our beginning: ta takes eighty percent at tau three tenths, and only a third at two.
+306|And in between, the entropy always grows with tau. Its derivative: the variance of the scores, over tau cubed. And a variance is never negative.
+307|And for the physicist this is a known rule: the slope of the entropy with temperature is the heat capacity over the temperature. And the heat capacity is always positive.
+353|And we checked it on our model: the derivative by calculation, and by the formula, agree in eight digits.
+308|And the result in our model. At tau equal to one half: ninety-seven percent of the words are real, but fifteen percent is repetition. And at one: almost no repetition, and the real ones are eighty-seven. And at two: only a third.
+309|So which tau is closest to real language? We measure the surprise on text it has not seen. At one: one bit and nine tenths per letter, and it is the smallest. And at one half and at two: about two bits and four tenths.
+310|And the most likely letter does not change with tau, because division does not change the order. So it is right sixty-two percent of the time, at every tau.
+311|So when we lower the temperature, we do not make it smarter. We make it less bold. As for why one was the most honest, we prove it in Lecture 28.
+401|What do we want now? To stop the odd letter.
+402|In the tail of the distribution there are about thirty letters, each below one percent. But their sum is more than three percent, at every letter.
+403|So what is the probability that three hundred letters pass without a letter from the tail? We multiply the probability of escaping at every letter, and it comes out: three in a hundred thousand. So the odd letter comes for sure, and a single letter breaks the whole word.
+404|The first solution: we keep the top k of the letters, then divide by their sum again. And it is called top-k sampling.
+451|With k equal to three: more real words, but it goes round in few words. And with k equal to ten: the odd one comes back, where one letter is enough.
+405|But a fixed number does not suit every place. After alif and lam at the start of a word, the model needs seventeen letters to reach ninety percent. And in the middle of a word, fewer than four. And in four places out of ten, a single letter.
+406|So the second solution: we keep the smallest number of letters whose probabilities add up to p. And it is called nucleus sampling, or top p.
+407|And the result at p equal to nine tenths: ninety-six percent real words, instead of eighty-seven, and repetition below one percent. And tau seven tenths is close to it, but it repeats twice as much.
+408|And it means that the depth changes with the place. Where the model knows, it chooses from few. And where it does not know, it leaves room for chance.
+409|And Holtzman and colleagues proposed nucleus sampling in 2020, after they saw this repetition in large models. And three years later, it was proposed to keep the letters whose surprise is close to the entropy: the idea of the typical set itself.
+501|What do we want now? To be fair.
+502|The best we reached: real words, with almost no repetition. But read the sentence: belongs to a research, standing by the heat. Correct words, and no meaning.
+503|The knob changes boldness, and does not change knowledge. What is not in the probabilities, no choice brings out.
+504|And we saw that the surprise on real text is smallest at tau equal to one. So no knob makes the model know more than it learned. Knowledge comes from training.
+505|So how do we teach a model that completes text, to answer a question?
+601|This is the whole board. And we return to our three questions.
+602|Where does the difference come from? The model gives probabilities, and we roll the dice.
+603|And why is the most likely not enough? Because it goes round in a loop, and because the typical is not the most likely.
+604|And how do we set the boldness? With the temperature, and by cutting the tail.
+605|And the thread that ties them: living language is not the most likely language. It is typical language, with a known amount of surprise.
+606|And we open the ledger of debts. How does the machine write: paid. And a debt waits: how does it answer a question?
+607|Close your notebook now. Three questions from memory.
+608|The first: why does greedy decoding repeat itself?
+609|The second: what does the temperature do to the scores, and what does it not do?
+610|The third: why do we keep a sum of probabilities, not a number of letters?
+611|If you answered them in your own words, the lecture is yours. And if you stumbled, you know which minute to return to.
+612|And in the lecture file are all the proofs, problems with their solutions, and every way of choosing written from scratch.
+613|And in the next lecture: we teach the writer to answer.
+614|And until then, if anyone asks you why you did not say the same thing twice, say: my temperature is above zero. Goodbye.
