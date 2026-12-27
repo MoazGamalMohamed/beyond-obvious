@@ -1,1 +1,4 @@
-{"name": "q01", "lectures": ["Q01"], "takes": 8, "keep": 3, "n": 16, "wait_min": 500}
+{"chain": [
+  {"name": "q01", "attach": true, "any": true},
+  {"name": "q01b", "lectures": ["Q01"], "ids": {"Q01": [1, 2, 3, 201, 205, 207, 208, 301, 302, 303, 402, 403, 502, 9301]}, "takes": 8, "keep": 3, "n": 16, "wait_min": 180}
+]}
