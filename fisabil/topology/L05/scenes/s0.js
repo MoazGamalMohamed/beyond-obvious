@@ -54,7 +54,7 @@ const rowIn = (o = {}) => { for (let i = 0; i < 9; i++) push(XV - 58 + i * AS, 4
 const inside = () => {
   const t = B.T; B.board(); const f = PH(), x = XA(f), v = Math.sin(f), seven = on('007'); rowIn({ hot: ss(0, .4, t - w('007', 12)) }); put(A`دفع ثابت`, 1800, 350, 64, { c: FC, p: q('006', .02, .9, u => u) }); caes(x, 700, 46, { look: [cl(v * 1.4, -1, 1), 0] }); if (Math.abs(v) > .06) arrow(x + Math.sign(v) * 56, 590, x + Math.sign(v) * 56 + 230 * v, 590, { c: K.w, w: 11, h: 36 });
   if (!seven) { const L = [[A`تسرع`, 'w7', K.w], [A`تتمهّل!`, 'w9', K.y], [A`تقف!`, 'w11', K.r], [A`ترجع!`, 'w13', K.c]], n = L.filter(l => on('006', l[1])).length - 1; if (n >= 0) wr(L[n][0], 960, 230, 170, '006', L[n][1], { al: 'c', c: L[n][2], d: .5 }); }
-  else { wr(A`مرّة كلّ`, 1250, 215, 104, '007', 'w4'); wr(M`8\cdot10^{-3}\,\mathrm{s}`, 330, 220, 128, '007', 'w6'); wr(A`والدفع لم يتغيّر`, 960, 980, 104, '007', 'w12', { al: 'c', c: FC }); }
+  else { wr(A`مرّة كلّ`, 1250, 215, 104, '007', 'w4'); wr(M`8\cdot10^{-3}\,\mathrm{s}`, 330, 220, 128, '007', 'w6'); wr(A`والقوّة لم تتغيّر`, 960, 980, 104, '007', 'w12', { al: 'c', c: FC }); }
 };
 const wall = (x, y, h, a) => alpha(a, () => { const n = Math.round(h / 40); for (let j = 0; j < n; j++) for (let i = 0; i < 2; i++) rrect(x + i * 62 - (j % 2 ? 31 : 0), y - h + j * 40, 58, 36, 4, j % 2 ? '#a34a35' : '#b9573f', { s: '#5a2a1f', w: 2 }); });
 const glove = (x, y, s, a) => alpha(a, () => group(x, y, s, () => { const g = B.g; rrect(40, -34, 150, 68, 20, '#6f8792', { s: '#33444c', w: 5 }); rrect(-46, -56, 108, 112, 34, '#e0a983', { s: '#6f4632', w: 5 }); for (let i = 0; i < 4; i++) rrect(-66, -54 + i * 27, 44, 25, 12, '#e0a983', { s: '#6f4632', w: 4 }); }));      // an open hand that pushes to the left

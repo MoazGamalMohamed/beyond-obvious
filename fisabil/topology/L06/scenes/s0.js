@@ -74,7 +74,7 @@ const answer = () => {
 // ---- 010: the electron of the last lecture ----
 const lastTime = () => {
   B.board(); const t = B.T, u = io(linT(w('010', 2), w('010', 9) + .2)), X = 1320, Y = 540, R = 285, f = PI + TAU * u; ring(X, Y, R, { c: K.c, w: 10, glow: 1 }); arc(X, Y, R + 34, PI, PI + TAU * u, { c: K.c, w: 5, a: .6 }); dot(X - R, Y, 16, K.s); electron(X + R * Math.cos(f), Y - R * Math.sin(f), 46, { look: [Math.sin(f), Math.cos(f)] }); put(A`حلقة الزخم`, X, Y + 24, 84, { al: 'c', c: K.c, a: fade('010', .02) }); if (u >= 1) tick(X - R - 100, Y, 80, q('010', 'w9', .5));
-  const a = 2.05 * u; clock(500, 560, 250, 1, a, K.w, { a: fade('010', .02) }); const p = q('010', 'w12', .6); if (p > 0) { arrow(500, 560, 500, 560 - 215, { c: K.s, w: 10, h: 36, a: .7 * p }); arc(500, 560, 140, PI / 2, PI / 2 + a, { c: AR, w: 11, p }); } wr(A`عاد الزخم`, X, 1010, 96, '010', 'w7', { al: 'c', c: K.c }); wr(A`وعقربه لم يعد`, 500, 960, 96, '010', 'w11', { al: 'c' });
+  const a = 2.05 * u; clock(500, 560, 250, 1, a, K.w, { a: fade('010', .02) }); const p = q('010', 'w12', .6); if (p > 0) { arrow(500, 560, 500, 560 - 215, { c: K.s, w: 10, h: 36, a: .7 * p }); arc(500, 560, 140, PI / 2, PI / 2 + a, { c: AR, w: 11, p }); } wr(A`عاد الزخم`, X, 1010, 96, '010', 'w7', { al: 'c', c: K.c }); wr(A`وسعته لم تعد`, 500, 960, 96, '010', 'w11', { al: 'c' });
 };
 
 // ---- 011: the road ----
