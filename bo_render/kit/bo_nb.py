@@ -420,6 +420,9 @@ def bo_brand_tag(ctx):
 
 
 def bo_hud(ctx, t, tl, meta):
+    if hasattr(EP, "STAGE"):
+        EP.STAGE.hud(ctx, t, tl, meta)
+        return
     if hasattr(EP, "hud"):
         EP.hud(ctx, t, tl)
     c = tl.caption_at(t)
@@ -480,6 +483,9 @@ def draw_cast(ctx, t, tl):
 
 
 def draw(ctx, t, tl):
+    if hasattr(EP, "STAGE"):                                # scene-driven episodes (kit/bo_stage.py, April 2027 on)
+        EP.STAGE.draw(ctx, t, tl)
+        return
     if hasattr(EP, "background"):
         EP.background(ctx, t, tl)
     else:
@@ -571,6 +577,8 @@ def _setup():
     if endcard_on(EP.META):
         tail = max(tail, END_TAIL)                          # room for the end card after the last line
     _TL = core.Timeline(EP.SCRIPT, lead_in=EP.META.get("lead_in", 0.3), default_gap=0.14, tail=tail)
+    if hasattr(EP, "STAGE"):
+        EP.STAGE.setup(_TL, os.environ.get("BO_VO") or os.path.join(KIT, "..", "vo", EP.META["id"]))
     if _META.get("cta_mark") in _TL.marks:
         _META["cta_t"] = _TL.s(_META["cta_mark"])
     if hasattr(EP, "setup"):
@@ -597,6 +605,8 @@ def build(mode, out_mp4):
     for ev in EP.SFX:
         w, nm = ev[0], ev[1]; off = ev[2] if len(ev) > 2 else 0.0
         sfx.append(((_TL.s(w) if w in _TL.marks else float(w)) + off, gen.get(nm, gen["pop"]), 0.9))
+    if hasattr(EP, "sounds"):                               # demo sounds made by the episode itself: [(t, array, gain)]
+        sfx += EP.sounds(_TL, core.SR)
     if endcard_on(_META):                                   # end card: pop on the chip, ding on the tease
         te = end_t(_TL)
         sfx += [(te, end_fx[0], 0.6), (te + 0.55, end_fx[1], 0.55)]
@@ -678,6 +688,8 @@ def main(mod):
         os.makedirs(sys.argv[2], exist_ok=True)
         for k in dict.fromkeys(_USED):
             shutil.copy(os.path.join(core.CACHE, k + ".wav"), sys.argv[2])
+        if hasattr(EP, "STAGE"):
+            EP.STAGE.export_words(_TL, sys.argv[2])         # real word times (captions, beats), committed with the wavs
         print("vo ->", sys.argv[2], len(set(_USED)), "lines")
     else:
         build(sys.argv[1], sys.argv[2])

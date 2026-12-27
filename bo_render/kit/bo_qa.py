@@ -54,8 +54,9 @@ def check(ep_id):
     sil = sh(f"ffmpeg -nostats -i {mp4} -af silencedetect=noise=-35dB:d=0.8 -f null -")
     gaps = re.findall(r"silence_duration: ([\d.]+)", sil)
     first_word = tl.lines[0].start
-    kf = [k[0] for k in m.cam(tl) if k[0] <= tl.duration]
-    extra = m.events(tl) if hasattr(m, "events") else []
+    v2 = getattr(m, "STAGE", m)                                    # scene-driven episodes keep cam/events on their Stage
+    kf = [k[0] for k in v2.cam(tl) if k[0] <= tl.duration]
+    extra = v2.events(tl) if hasattr(v2, "events") else []
     ev = sorted(set([0.0] + kf + extra + [ln.start for ln in tl.lines] + [tl.duration]))
     b2 = max(b - a for a, b in zip(ev, ev[1:]))
     ref = speakable(" ".join(b[1] for b in m.SCRIPT if b[0] in ("noodle", "pip")))   # what the voice was asked to say

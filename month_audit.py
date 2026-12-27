@@ -27,6 +27,7 @@ import sys
 import json
 import subprocess
 import datetime
+import collections
 import urllib.parse
 
 import meta_common as M
@@ -195,6 +196,26 @@ def audit_fb(b, now, tok):
     try:
         sp = scheduled_posts(b["page"], tok)
         print("  (Page has %d scheduled post(s))" % len(sp))
+        # Dec 20: every scheduled post on the Page, mapped back to its state record, so held
+        # shorts that are still scheduled, orphans, and days over the brand's cap show up
+        held = set(h if isinstance(h, str) else h.get("episode", "") for h in (load(b["meta"], {}).get("held") or []))
+        by_id = {str(v): k.replace(".mp4", "") for k, v in state.items()}
+        perday = collections.defaultdict(list)
+        for r in sp:
+            ep = by_id.get(str(r["id"])) or by_id.get(str(r.get("post_id"))) or "?"
+            when = r.get("scheduled_publish_time")
+            try:
+                when = datetime.datetime.fromtimestamp(int(when), datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+            except (TypeError, ValueError):
+                when = str(when)
+            perday[when[:10]].append(ep)
+            print("      SCHED %s %s reel %s created %s" % (when, ep, r["id"], r.get("created_time")))
+            if ep in held:
+                print("      HELD-SCHEDULED %-8s reel %s goes live %s although the short is held" % (ep, r["id"], when))
+            elif ep == "?":
+                print("      ORPHAN-SCHEDULED reel %s at %s: %s" % (r["id"], when, norm(r.get("description"))[:60]))
+        for d in sorted(perday):
+            print("      scheduled %s: %d %s" % (d, len(perday[d]), " ".join(sorted(perday[d]))))
         reels = (reels or []) + sp
     except Exception as e:
         print("  (could not list scheduled posts: %s)" % str(e)[:200])

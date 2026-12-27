@@ -1,0 +1,11 @@
+// case 14, the picture people click on: the smiling pump in the street with the black lines of the map growing behind her, Yaqzan points at her
+import { makeKit } from './kit14.js'; import { tools } from './tools5.js'; import { tools6 } from './tools6.js'; import { tools7 } from './tools7.js'; import { tools8 } from './tools8.js'; import { tools12 } from './tools12.js'; import { tools13 } from './tools13.js'; import { tools14 } from './tools14.js'; import * as A from './c14a.js'; import * as B2 from './c14b.js'; import * as C2 from './c14c.js'; import * as D2 from './c14d.js'; import * as E from './engine.js';
+const { W, H, cam, HAND } = E;
+window.boot = async (sc, tl) => { const TL = await (await fetch('/ep14/' + tl)).json(); const k = window.K0 = await makeKit(sc, TL); tools(k); tools6(k); tools7(k); tools8(k); tools12(k); tools13(k); tools14(k); for (const m of [A, B2, C2, D2]) m.build(k); return { shots: [[0, 1]] }; };
+window.shoot = (f, q) => { const k = K0, { st, Y, act, shot3, lin, INK, hide, clear, sKey, sRim, rays, sheet, pump, circ, PM } = k; const t = 2.1; hide(); clear();
+  st.ov(g => { g.fillStyle = lin(g, 0, 0, 0, H, '#f0a040', '#b8482a'); g.fillRect(0, 0, W, H); const z = 1.45; sheet(g, 1330 - (PM[0] - 800) * z, 420 - (PM[1] - 500) * z, z, 0, { k: 1, hot: 1 }); g.fillStyle = 'rgba(120,40,10,.12)'; g.fillRect(0, 0, W, H); circ(g, 1330, 440, 330, null, 44); circ(g, 1330, 440, 330, null, 24, '#d8402c'); });
+  sKey.color.set('#fff0c8'); sKey.intensity = 2.8; sRim.color.set('#ffe08a'); sRim.intensity = 2.8;
+  for (let i = 0; i < 2; i++) pump(f, t, { pos: [.44, .26, -.1], ry: -.25, sc: .92, look: [-.8, .1], lids: 1, open: .25, wave: .75, brow: -.9 });
+  for (let i = 0; i < 2; i++) act(Y, f, t, { x: -.86, z: .1, ry: .42, lk: [.6, 1.4, 3], r: [-.27, 1.02, .16, HAND.soft], rp: k.RP, l: [.5, 1.42, .42, HAND.point], lp: k.LP, f: { surprised: .5, noblink: 1 } });
+  shot3(cam(27, [0, 1.22, 3], [0, 1.17, 0], .02), { alpha: 1, ink: 0, bl: .15, vg: 0 }); st.sticker('#fff', 16, { sh: 1 });
+  st.ov(g => { E.text(g, 'أهدأ متّهم في لندن', 960, 930, 215, { rot: -.025, grad: ['#fff7b0', '#ffd21a', '#ff9a1a'], st: [[62, INK], [29, '#1f6a70']] }); }); return st.cv.toDataURL('image/jpeg', q); };

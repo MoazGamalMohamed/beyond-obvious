@@ -1,0 +1,4 @@
+// case 10, whole film
+import { makeKit, finish } from './kit10.js'; import { tools } from './tools5.js'; import { tools6 } from './tools6.js'; import { tools7 } from './tools7.js'; import { tools8 } from './tools8.js'; import { tools10 } from './tools10.js'; import * as A from './c10a.js'; import * as B from './c10b.js'; import * as C from './c10c.js'; import * as D from './c10d.js'; import * as E10 from './c10e.js'; import * as F10 from './c10f.js';
+window.boot = async (sc, tl) => { const TL = await (await fetch('/ep10/' + tl)).json(); const k = await makeKit(sc, TL); tools(k); tools6(k); tools7(k); tools8(k); tools10(k); for (const m of [A, B, C, D, E10, F10]) m.build(k); window.M = finish(k); return { shots: M.shots, end: TL.end }; };
+window.shoot = (f, q) => { M.draw(f); return M.st.cv.toDataURL('image/jpeg', q); };

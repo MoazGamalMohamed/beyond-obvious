@@ -139,6 +139,13 @@ def main():
     sched["_held_note"] = ("Not posted: these shorts do not pass the Egyptian pronunciation gate yet (fs_release.py). "
                            "They come back automatically once rebuilt and verified.")
     json.dump(sched, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # 3 Shorts a day on every platform (moaz Dec 21): make room for what was just released, then use those dates
+    subprocess.run([sys.executable, os.path.join(HERE, "fs_cadence.py"), "--write"], cwd=HERE, check=True)
+    sched = json.load(open(sp, encoding="utf-8"))
+    for it in sched["items"]:
+        if it["episode"] in ver:
+            ver[it["episode"]] = dict(ver[it["episode"]], note=it["local_time_note"],
+                                      when=datetime.datetime.strptime(it["publishAt"], "%Y-%m-%dT%H:%M:%SZ"))
     vj = os.path.join(FS, "verified.json")
     old = json.load(open(vj)) if os.path.exists(vj) else {}
     for c in ver:

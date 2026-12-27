@@ -1,0 +1,3 @@
+// case 12: vertical teaser
+import { makeKit, finish } from './kit12.js'; import { tools } from './tools5.js'; import { tools6 } from './tools6.js'; import { tools7 } from './tools7.js'; import { tools8 } from './tools8.js'; import { tools12 } from './tools12.js'; import * as A from './c12a.js'; import * as B2 from './c12b.js'; import * as C2 from './c12c.js'; import * as D2 from './c12d.js'; import * as E2 from './c12e.js'; import { tease } from './teasek.js';
+tease({ ep: 12, kit: makeKit, props: k => { tools(k); tools6(k); tools7(k); tools8(k); tools12(k); }, finish, parts: [A, B2, C2, D2, E2], last: 12, next: 13, title: 'أوقف الزمن!', size: 200, who: { A: '#c8f0f0', I: '#ffc8c0', S: '#ffe0a0' }, bg: ['#c8641f', '#8a2f1c', '#2a0f14'] });

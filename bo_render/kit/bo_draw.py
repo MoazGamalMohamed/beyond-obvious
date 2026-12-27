@@ -432,6 +432,10 @@ def _brows(ctx, ex, ey, rx, ry, mood, s, lift=0.0):
         else:
             a = 0
         dx = rx * 0.8
+        if mood in ("sad", "worried", "angry"):              # both inner ends rise (worried) or drop (angry)
+            v = (-0.35 if mood != "angry" else 0.35) * dx
+            ctx.move_to(cx + side * dx, y - v); ctx.line_to(cx - side * dx, y + v)
+            ctx.stroke(); continue
         ctx.move_to(cx - dx, y - math.tan(a) * dx * -side)
         ctx.line_to(cx + dx, y + math.tan(a) * dx * -side)
         ctx.stroke()
@@ -504,7 +508,7 @@ def noodle(ctx, x, y, s=1.0, t=0.0, mouth=0.0, mood="neutral", look=(0, 0), pose
     for fx in (-55, 55):
         ctx.save(); ctx.translate(fx, -6); ctx.scale(38, 16); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
         fill_stroke(ctx, INK, lw=2)
-    la, ra = ARM_POSES.get(pose, ARM_POSES["rest"])
+    la, ra = pose if isinstance(pose, tuple) else ARM_POSES.get(pose, ARM_POSES["rest"])
     shoulders = ((-118, -120), (118, -120))
     for (sx0, sy0), (dx, dy) in zip(shoulders, (la, ra)):
         wig = 6 * math.sin(t * 6 + sx0) if pose in ("up", "shrug") else 0
@@ -553,7 +557,7 @@ def pip(ctx, x, y, s=1.0, t=0.0, mouth=0.0, mood="deadpan", look=(0, 0), pose="r
     for fx in (-35, 35):
         ctx.save(); ctx.translate(fx, -5); ctx.scale(26, 12); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore()
         fill_stroke(ctx, INK, lw=2)
-    la, ra = ARM_POSES.get(pose, ARM_POSES["rest"])
+    la, ra = pose if isinstance(pose, tuple) else ARM_POSES.get(pose, ARM_POSES["rest"])
     shoulders = ((-88, -95), (88, -95))
     for (sx0, sy0), (dx, dy) in zip(shoulders, (la, ra)):
         _arm(ctx, sx0, sy0, sx0 + dx * 0.75, sy0 + dy * 0.75, color, 0.85)

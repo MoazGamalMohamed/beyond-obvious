@@ -1,0 +1,14 @@
+// case 12, the picture people click on: the rope between the two atoms at the very moment it breaks, frozen in the picture; Ahmed Zewail points at it, Tayf cannot believe it
+import { makeKit } from './kit12.js'; import { tools } from './tools5.js'; import { tools6 } from './tools6.js'; import { tools7 } from './tools7.js'; import { tools8 } from './tools8.js'; import { tools12 } from './tools12.js'; import * as A from './c12a.js'; import * as B2 from './c12b.js'; import * as C2 from './c12c.js'; import * as D2 from './c12d.js'; import * as E2 from './c12e.js'; import * as E from './engine.js';
+const { W, H, cam, HAND } = E; const TAU = Math.PI * 2;
+window.boot = async (sc, tl) => { const TL = await (await fetch('/ep12/' + tl)).json(); const k = window.K0 = await makeKit(sc, TL); tools(k); tools6(k); tools7(k); tools8(k); tools12(k); for (const m of [A, B2, C2, D2, E2]) m.build(k); return { shots: [[0, 1]] }; };
+window.shoot = (f, q) => { const k = K0, { st, Ze, act, shot3, lin, INK, hide, clear, sKey, sRim, atom, line, tayf, rays, circ, rr } = k; const t = 2.1; hide(); clear();
+  st.ov(g => { g.fillStyle = lin(g, 0, 0, 0, H, '#f6a63a', '#8a2a1c'); g.fillRect(0, 0, W, H); rays(g, 1230, 400, t, ['rgba(255,244,190,.42)', 'rgba(0,0,0,0)'], 22, .2);
+    for (let i = 0; i < 13; i++) { const a = i / 13 * TAU + .1; line(g, [[1230 + Math.cos(a) * 120, 400 + Math.sin(a) * 120], [1230 + Math.cos(a) * (i % 2 ? 330 : 240), 400 + Math.sin(a) * (i % 2 ? 330 : 240)]], INK, 44); line(g, [[1230 + Math.cos(a) * 120, 400 + Math.sin(a) * 120], [1230 + Math.cos(a) * (i % 2 ? 330 : 240), 400 + Math.sin(a) * (i % 2 ? 330 : 240)]], '#fff4c8', 24); }
+    // the rope, torn in the middle
+    for (const [x0, e] of [[1010, 1], [1450, -1]]) for (const [w, c0, c1] of [[42, INK, INK], [22, '#ffe08a', '#e8862a']]) for (let i = 0; i < 4; i++) line(g, [[x0, 400], [x0 + e * 80, 400 + (i - 1.5) * 34], [x0 + e * 175, 400 + (i - 1.5) * 92 + 22 * Math.sin(i * 2)]], i % 2 ? c0 : c1, w);
+    atom(g, 850, 400, 175, t, 'I', { run: 1, look: [.8, 0], wide: 1, hands: [[-1.2, -.7], [1.15, .05]] }); atom(g, 1630, 400, 190, t, 'CN', { run: 1, look: [-.8, 0], wide: 1, hands: [[-1.15, .05], [1.2, -.7]] }); });
+  sKey.color.set('#fff0c8'); sKey.intensity = 2.8; sRim.color.set('#ffe08a'); sRim.intensity = 2.8;
+  for (let i = 0; i < 2; i++) act(Ze, f, t, { x: -.98, z: 0, ry: .42, lk: [.6, 1.5, 3], r: [-.27, 1.04, .16, HAND.soft], rp: k.RP, l: [.42, 1.56, .4, HAND.point], lp: k.LP, f: { happy: .75, noblink: 1 } });
+  shot3(cam(23, [0, 1.38, 2.7], [0, 1.36, 0], .02), { alpha: 1, ink: 0, bl: .15, vg: 0 }); st.sticker('#fff', 16, { sh: 1 });
+  st.ov(g => { E.text(g, 'أوقف الزمن!', 1130, 900, 290, { rot: -.025, grad: ['#fff7b0', '#ffd21a', '#ff9a1a'], st: [[62, INK], [29, '#1f6a74']] }); }); return st.cv.toDataURL('image/jpeg', q); };

@@ -1,0 +1,3 @@
+// case 7: vertical teaser
+import { makeKit, finish } from './kit7.js'; import { tools } from './tools5.js'; import { tools6 } from './tools6.js'; import { tools7 } from './tools7.js'; import * as A from './c7a.js'; import * as B from './c7b.js'; import * as D from './c7c.js'; import * as F from './c7d.js'; import { tease } from './teasek.js';
+tease({ ep: 7, kit: makeKit, props: k => { tools(k); tools6(k); tools7(k); }, finish, parts: [A, B, D, F], last: 13, next: 14, title: 'من سرق الدقائق؟', size: 156, who: { R: '#a8f0e0', C: '#ffc8a8', Z: '#ffe88a' }, bg: ['#0e6a8a', '#123a5a', '#0a1a34'] });

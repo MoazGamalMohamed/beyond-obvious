@@ -1,0 +1,3 @@
+// case 8: vertical teaser
+import { makeKit, finish } from './kit8.js'; import { tools } from './tools5.js'; import { tools6 } from './tools6.js'; import { tools7 } from './tools7.js'; import { tools8 } from './tools8.js'; import * as A from './c8a.js'; import * as B from './c8b.js'; import * as D from './c8c.js'; import * as F from './c8d.js'; import * as X from './c8e.js'; import { tease } from './teasek.js';
+tease({ ep: 8, kit: makeKit, props: k => { tools(k); tools6(k); tools7(k); tools8(k); }, finish, parts: [A, B, D, F, X], last: 13, next: 14, title: 'أين الغائبون؟', size: 178, who: { D: '#c8f0d8', Q: '#ffe0a8', G: '#d8f4ff', A: '#bff0ea' }, bg: ['#1f7f7c', '#14565e', '#0a2430'] });

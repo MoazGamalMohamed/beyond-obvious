@@ -1,0 +1,3 @@
+// case 9: vertical teaser
+import { makeKit, finish } from './kit9.js'; import { tools } from './tools5.js'; import { tools6 } from './tools6.js'; import { tools7 } from './tools7.js'; import { tools8 } from './tools8.js'; import { tools9 } from './tools9.js'; import * as A from './c9a.js'; import * as B from './c9b.js'; import * as C from './c9c.js'; import * as D from './c9d.js'; import * as E9 from './c9e.js'; import * as F9 from './c9f.js'; import { tease } from './teasek.js';
+tease({ ep: 9, kit: makeKit, props: k => { tools(k); tools6(k); tools7(k); tools8(k); tools9(k); }, finish, parts: [A, B, C, D, E9, F9], last: 13, next: 14, title: 'من أكل الأوتار؟', size: 166, who: { S: '#ffe0a8', O: '#c8f0d8', W: '#ffd86a' }, bg: ['#1f7f7c', '#14565e', '#0a2430'] });
