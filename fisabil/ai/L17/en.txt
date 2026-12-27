@@ -25,13 +25,20 @@
 303|The word has an arrow, and the neighbour has an arrow. The neuron takes their dot product, and the sigmoid turns it into a probability.
 304|The loss is the surprise, and all the arrows are knobs. The two arrows of a true pair come closer. The two arrows of a pair from the lot move apart.
 354|In science, such knobs are called parameters.
+313|And why do they approach? We look at the slope: what we said, minus what happened, times the arrow of the neighbour. The very rule of Lecture 9. So every step adds to the word something of its neighbour. In the end its arrow is made of its neighbours.
+312|And why the lot? The direct question costs more: which neighbour is it? Then we compute the probability of every word in the lexicon. Twenty thousand arrows, at every step! The game moves only seven.
+311|This is the method of Mikolov and colleagues, in 2013. It became famous under the name of its program.
+9311|word2vec.
 305|A question. We played until there was nothing left to learn. What probability should the neuron give to a certain pair?
 306|We count. The true ones arrive in proportion to their chance in the text. The others arrive in proportion to five times their chance in the lot. So the probability is the true ones over the total.
 307|We set it equal to the sigmoid. Out comes: the product equals the logarithm of the ratio, minus the logarithm of five. It is the ratio that we wanted!
 308|The neuron thought it was playing. It was measuring how much every two neighbours attract. Levy and Goldberg proved this in 2014.
 309|And we tried it. When the arrows were long, every pair fell on the law. When we shortened them, the points scattered around it. That is the price of compression.
+315|And which pairs stay close to the law? The frequent ones. Imagine every pair as a spring. The more often the pair repeats, the stiffer its spring. That is our good luck. A pair that met only once has a huge ratio, and a false one. And its spring is soft.
 310|And this short arrow that we learned is called
 401|What do we want now? To see what it has learned. The nearest arrow to coffee: tea. To physics: chemistry. To blue: red. And we told it nothing of this!
+409|And how did we measure closeness? By the angle alone: the dot product divided by the two lengths. For the length follows how common the word is: with us, the arrows of common words are shorter. The name of this measure:
+9409|Cosine similarity.
 402|Why? Two words with the same neighbours have the same product with every neighbour. And an arrow whose product with all the neighbours is known, is known itself. So the two arrows are one.
 403|And the difference of two arrows? A logarithm minus a logarithm. One question remains: how many times more often does this neighbour visit the first word than the second?
 404|What visits Paris more than France? The metro, and the opera. And what visits Cairo more than Egypt? The metro, and the opera!
@@ -39,6 +46,8 @@
 406|A question. Paris, minus France, plus Egypt. Where do we arrive?
 407|Cairo! And we asked about thirty-five capitals, more than a thousand questions. It was right in fifty-five of a hundred. If we took the nearest word to the country alone, we would not be right even once.
 408|Let us be fair. We did not allow it to answer with a word of the question itself. Otherwise it is right in only a third. The parallelogram is an approximation, not a law.
+410|And what is all this good for? Search. You write: car, and you get a text about a truck. You write: doctor, and you get a text about a surgeon. We searched for the arrow, not for the letters. This is semantic search.
+9410|Semantic search.
 501|What do we want now? To know where the arrow goes wrong. We asked for the neighbour of the word cold. It said: hot!
 502|Opposites are visited by the same neighbours: weather, water, air. So near does not mean the same meaning. It means that the two words fit the same place.
 503|And jamil, which means beautiful? The nearest words are names of men: Fadil, Hamdi, Tawfiq. The word has many meanings, and with us it has one arrow. This is called
