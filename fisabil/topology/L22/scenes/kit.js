@@ -56,7 +56,7 @@ export const answer = (x, y, v, z, o = {}) => { const p = o.p ?? 1; if (p <= 0) 
 export const NEED = () => [M`0`, M`\pi`, M`\Cy{k}`, M`\Or{E}`, M`\Cy{k_x}`, M`\Te{y}`, M`\Pk{k_y}`];
 // ---------- the field again: its fence at our energy, sin^2 kx + sin^2 ky = (E / v)^2, in shares of half a turn; letters round it; the house of the goat ----------
 export const ringOfE = (r, n = 48) => Array.from({ length: n + 1 }, (_, i) => { const h = PI / 2 * i / n; return [Math.asin(Math.min(1, r * Math.cos(h))) / PI, Math.asin(Math.min(1, r * Math.sin(h))) / PI]; });
-export const RING = ringOfE(SIM.field.ratio), CROSS = RING[0][0];                                             // CROSS = where the fence meets the side
+export const RING = ringOfE(SIM.field?.ratio ?? .7), CROSS = RING[0][0];                                             // CROSS = where the fence meets the side
 export const letters = (X, Y, S, o = {}) => { const a = o.a ?? 1, z = o.z ?? 70; if (a <= 0) return; put(M`0`, X - 8, Y + z * .92, z * .82, { al: 'c', a, c: K.s }); put(M`\pi`, X + S, Y + z * .92, z * .9, { al: 'c', a, c: K.s }); put(M`\pi`, X - z * 1.15, Y - S + z * .3, z * .9, { al: 'c', a, c: K.s }); put(M`\Cy{k_x}`, X + S / 2, Y + z, z, { al: 'c', a }); put(M`\Pk{k_y}`, X - z * .82, Y - S / 2 + z * .2, z, { al: 'c', a }); };
 export const house = (x, y, s, o = {}) => { const a = o.a ?? 1; if (a <= 0) return; alpha(a, () => { rrect(x - 34 * s, y - 44 * s, 68 * s, 46 * s, 3, '#b98a55', { s: '#6b4a2b', w: 4 * s }); poly([[x - 46 * s, y - 42 * s], [x, y - 86 * s], [x + 46 * s, y - 42 * s]], '#a5452f'); rrect(x - 12 * s, y - 28 * s, 24 * s, 30 * s, 3, '#3b2415'); }); };
 // the same field as the lid of the cube of momenta: at = [u, v] -> place in space, up = where its fence stands up to
