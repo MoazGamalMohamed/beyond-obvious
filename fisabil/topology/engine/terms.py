@@ -11,6 +11,7 @@ import glob, json, os, re, sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FILE = os.path.join(HERE, 'terms.json')
 A, Z = '% glossary: made by engine/terms.py', '% end of the glossary'
 strip = lambda s: re.sub('[\u064b-\u0652\u0670\u0640+]', '', s)
+latin = lambda s: re.sub(r"[A-Za-z](?:[A-Za-z0-9 .'/\u2013-]*[A-Za-z0-9])?", lambda m: r'\en{' + m[0] + '}', s)      # English words inside an Arabic line keep their order
 def norm(s):
     """the bare words: no vowels, one form of alef, yeh and teh marbuta, no article"""
     s = re.sub(r'\([^)]*\)', '', re.sub('[أإآٱ]', 'ا', strip(s)).replace('ى', 'ي').replace('ة', 'ه').replace('ؤ', 'و').replace('ئ', 'ي').replace('ء', ''))
@@ -55,10 +56,10 @@ def glossary(n):
     o.append(r'\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot')
     for t in used(n):
         src = t.get('src', [])[:2]; seen += [s for s in src if s not in seen]
-        w = '؛ '.join(d[s]['short'] for s in src) or (f"قريب منه: {t['near']}" if t.get('near') else 'من الأبحاث')
+        w = '؛ '.join(d[s]['short'] for s in src) or (f"قريب منه: {latin(t['near'])}" if t.get('near') else 'من الأبحاث')
         if t.get('note'): w += '. ' + t['note']
         o.append(rf"{esc(t['ar'])}{' (لقبه: ' + t['nick'] + ')' if t.get('nick') else ''} & \en{{{esc(t['en'])}}} & {esc(w)}\\")
-    full = '؛ '.join(f"«{d[s]['short']}» هو {d[s]['full']}" for s in seen)
+    full = '؛ '.join(f"«{d[s]['short']}» هو {latin(d[s]['full'])}" for s in seen)
     o.append(r'\end{longtable}\endgroup'); o.append(rf"المعاجم: {full}. قرأناها في مجموعة البيانات \en{{\href{{{D['data']['url']}}}{{arabterm}}}} (\en{{{D['data']['licence']}}}).")
     return '\n'.join(o)
 def put(*L):
@@ -71,12 +72,14 @@ PICTURES = [('جسر|جسور|جسران|جسرين|جسرا|جسري', 'الج�
     ('مقعد|مقاعد|مقعدا|مقعدان|مقعدين', 'المقعد حالة كمّيّة (\\en{quantum state}) يسكنها إلكترون واحد'), ('شارع|شوارع|شارعا|شارعان|شارعين', 'الشارع قناة الحافّة (\\en{edge channel})'),
     ('كعكة|كعكتان|كعكتين', 'كعكة الزخم هي الطارة (\\en{torus})'), ('سياج|سياجا', 'السياج كِفاف فيرمي (\\en{Fermi contour})')]
 COUPLED = {'L04': 'الجسر هو الاقتران (\\en{coupling}) بين حالتين', 'L20': 'الجسر هو الاقتران (\\en{coupling}) بين مستويين'}
+PLAIN = {'L25': [1]}      # lectures in which a picture word has its everyday meaning (a house is a house)
 P, Q = '% pictures: made by engine/terms.py', '% end of the pictures'
 def pictures(*L):
     """the picture words that stand at least twice in the notes, each with its standard name"""
     for n in L:
         p = f'{HERE}/{n}/notes/notes.tex'; s = open(p, encoding='utf-8').read(); s = re.sub('\n' + re.escape(P) + '.*?' + re.escape(Q) + '\n', '', s, flags=re.S); b = re.sub('[إأآ]', 'ا', strip(s)); o = []
         for k, (w, name) in enumerate(PICTURES):
+            if k in PLAIN.get(n, []): continue
             if len(re.findall(rf'(?<![\u0621-\u064a])[وفبلك]?(?:ال|لل)?(?:{w})(?:ه|ها|هما|هم|ي)?(?![\u0621-\u064a])', b)) > 1: o.append(COUPLED.get(n, name) if k == 0 else name)
         if not o: print(n, 'no picture words'); continue
         i = s.index('\n', s.index('\\section*{خريطة المحاضرة}')) + 1; i = s.index('\n', i) + 1
