@@ -1,0 +1,51 @@
+1|A machine that has learned nothing yet, with fifty thousand pieces in its table. What will its first loss be? We know the answer before we switch it on.
+2|This is one of six problems, about the machine that writes, and about its training.
+3|After every question pause the video and try alone. Then we solve it together, step by step.
+101|Problem one. Three words, and their scores after dividing by the root. The first row: one, five, two. The second: zero, one, four. The third: one, zero, one.
+102|What are the weights after the mask? And which row does the mask not change? Pause, and try.
+103|The solution. The mask puts minus infinity above the diagonal, and the exponential of minus infinity is zero. So each word sees only itself and what came before it.
+104|The first word sees only itself, so its weight is one. The big five is gone, because it comes from the future.
+105|The second word sees zero and one. So the weights are twenty-seven hundredths and seventy-three.
+106|The third sees everything, so the mask never changes it: forty-two hundredths, fifteen, and forty-two.
+107|We check by a second way. We compute the weights without the mask, then erase the future and divide the row by what is left of it. The difference: zero, to the last digit the computer keeps.
+108|What the problem says: the mask does not change the past scores. It only cancels the future, then shares the weight among what is left.
+201|Problem two. When the machine writes letter by letter, it keeps the keys and values of the past, so it does not compute them again.
+202|In GPT-3: ninety-six floors, a window of two thousand and forty-eight pieces, and an arrow length of twelve thousand two hundred and eighty-eight. How many numbers does it keep when the window is full? Pause, and try.
+203|The solution. For every piece on every floor, a key and a value. Each of them is an arrow of the arrow length.
+204|So the count is two, times the floors, times the window, times the arrow length. About four billion eight hundred million.
+205|And if every number takes two bytes, the memory is about ten billion bytes for every text being written. This is why large machines need large memory while they write.
+206|We check the count with a small machine: three floors, an arrow length of thirty-two. It writes sixty-four letters, then we count what it kept, number by number: twelve thousand two hundred and eighty-eight. Just as the count says.
+207|What the problem says: the mask is what allows the keeping. The past does not see the future, so what we computed for it does not change.
+301|Problem three. A small text: kitab, book, three times. Kutub, books, four. Maktab, desk, twice. And katib, writer, once.
+302|With byte pair encoding, what are the first two merges? And how is maktab written after them? Pause, and try.
+303|The solution. We count every two neighbouring letters in every word, as many times as the word occurs. Kaf then ta come three times from kitab, four from kutub and two from maktab. Nine times.
+304|Ta then ba come seven times. The rest less. So the first merge joins kaf and ta into one piece.
+305|We count again, because some pairs disappeared. The new piece then ba come four times from kutub and twice from maktab. Six times.
+306|So the second merge joins kaf, ta and ba together. And maktab is written as two pieces: mim, then the new piece.
+307|And katib? Its four letters stay. It has kaf, ta and ba, all of them, but an alif between them. So merging does not know the root. It knows only neighbours.
+308|What the problem says: pieces are born from counting. What repeats side by side becomes one piece.
+401|Problem four, the question of the start. In the table of GPT-2 there are fifty thousand two hundred and fifty-seven pieces, and the weights are drawn by lot.
+402|What is the first loss, in natural logarithm? And in bits? Pause, and try.
+403|The solution. A machine that knows nothing gives every piece the same share: one over fifty thousand two hundred and fifty-seven.
+404|The surprise is minus the logarithm of the share. So it is the logarithm of that number itself: ten point eight two. In bits: about fifteen point six.
+405|Small scores add a little: half their variance. We check: scores by lot over fifty thousand pieces, a right piece by lot, four thousand times. The measured value is ten point eight three.
+406|Everyone who has trained such a machine knows this number. If the loss does not start near it, there is a fault in the program, before the machine has learned anything.
+407|What the problem says: we know the answer before we start training. And this is the first check of any training.
+501|Problem five. A text with only two letters: alif and ba take turns by a rule. After alif, ba always comes. After ba, either one comes, equally.
+502|How much surprise is in every letter if we do not look at the past? And if we look at one letter before it? Pause, and try.
+503|The solution. First: how many alifs are in the text? Alif comes only after ba, with half a chance. So there are half as many alifs as bas: one third and two thirds.
+504|Without the past, the surprise is the entropy of one third and two thirds: about ninety-two hundredths of a bit.
+505|With one letter of the past: after alif there is no surprise. After ba, a whole bit. And ba is two thirds of the letters. So two thirds of a bit.
+506|We check: we write a million letters by the rule, and count. Ninety-two hundredths, and sixty-seven. As we said.
+507|What the problem says: this is the first step of the stairs. A letter from the past does no harm, and may help a lot.
+601|Problem six. GPT-3: one hundred and seventy-five billion weights. And it learned from three hundred billion pieces.
+602|How many arithmetic operations did its training cost? Pause, and try.
+603|The solution. For every piece, each weight does a multiplication and an addition going forward: two times the number of weights. Coming back, twice that: four. So the total is six.
+604|Six, times the number of weights, times the number of pieces: three point one five times ten to the twenty-three. And in the paper itself: three point one four.
+605|We check the six. We give a small network five hundred and twelve lessons and let the computer count every multiplication and addition, forward and back. Out comes six times the weights times the lessons, exactly.
+606|And our free computer? It trained the machine of Lecture 24 at about two hundred billion operations per second. So training GPT-3 on it would take more than forty thousand years!
+607|What the problem says: the cost grows with the weights and with the text together. If we double both the machine and the text, the cost becomes four times as large.
+701|Six problems, and one thread. Before we switch the machine on, we count: the weights, the memory, the cost, and the first loss.
+702|And notice our habit. Every answer we checked by a second way: a mask by two ways, a memory we count, and a computer that counts its own operations.
+703|In the file of every lecture there are more problems, with their full solutions.
+704|And in Lecture 25 we tune the dice the machine writes with. Until we meet again.

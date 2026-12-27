@@ -1,0 +1,12 @@
+// s3.js: lines 301-308: byte pair encoding by hand on a little text: count neighbouring pairs, glue the most frequent, count again
+import * as B from 'board'; import { K, M, A, put, q, at, on, cl, lerp, line, arrow, dot, ring, rrect, poly, alpha, group, num } from 'board';
+import { wr, fade, pop, page, head, ask, sumUp, box, vbar, SIM, X, INK, PAPER, card, say, tick, cross, tiles, table, slab, tower, floor, machine, hbar, die, AN, GO, KEY, VAL, PIE } from './kit.js'; import { TM } from 'parts';
+const P = 2, WD = [[A`كتاب`, M`\times3`, 'w5'], [A`كتب`, M`\times4`, 'w8'], [A`مكتب`, M`\times2`, 'w10'], [A`كاتب`, M`\times1`, 'w12']];
+const words = (y, id, k = null) => WD.forEach(([a, m, w], i) => { const x = 1560 - i * 400; card(a, x, y, 96, k ?? pop(id, w)); wr(m, x, y + 130, 72, id, k === null ? w : 0, { al: 'c', c: K.s }); });
+const task = () => { page(P, null); head(3, A`ألصق باليد`, '301'); words(500, '301'); ask(A`ما أوّل لصقتين؟ وكيف تُكتب «مكتب» بعدهما؟`, 900, '302', 'w4', { z: 80 }); TM(250, 960, at('302', 'e'), at('303')); };
+const C1 = [[A`كت`, 9, 'w11'], [A`تب`, 7, 'w1'], [A`تا`, 3, 'w6'], [A`اب`, 3, 'w6'], [A`مك`, 2, 'w6'], [A`كا`, 1, 'w6'], [A`ات`, 1, 'w6']];
+const one = () => { page(P, null); words(250, '303', 1); C1.forEach(([m, v, w], i) => vbar(m, v, 9, 1600 - i * 200, 880, 120, 380, i ? K.s : AN, q(i ? '304' : '303', w, .6))); wr(A`اللصقة الأولى: ك + ت`, 520, 520, 84, '304', 'w8', { al: 'c', c: AN }); };
+const C2 = [[A`كت+ب`, 6], [A`كت+ا`, 3], [A`ا+ب`, 3], [A`م+كت`, 2], [A`ك+ا`, 1]];
+const two = () => { page(P, null); tiles([[A`كت`, PIE], [A`ا`], [A`ب`]], 1700, 250, 84, pop('305', 'w1')); tiles([[A`كت`, PIE], [A`ب`]], 1220, 250, 84, pop('305', 'w1')); if (!on('306', 'w1')) tiles([[A`م`], [A`كت`, PIE], [A`ب`]], 860, 250, 84, pop('305', 'w1')); tiles([[A`ك`], [A`ا`], [A`ت`], [A`ب`]], 470, 250, 84, pop('305', 'w1')); C2.forEach(([m, v], i) => vbar(m, v, 9, 1600 - i * 260, 880, 140, 380, i ? K.s : AN, q('305', 'w8', .6 + i * .1))); if (on('306', 'w1')) { tiles([[A`م`], [A`كتب`, PIE]], 860, 250, 84, 1); } wr(A`«مكتب» = م + كتب`, 420, 560, 84, '306', 'w8', { al: 'c', c: AN }); wr(A`«كاتب» تبقى أربعة أحرف`, 420, 680, 72, '307', 'w1', { al: 'c', c: K.s }); };
+const sum3 = () => { page(P, null); tiles([[A`م`], [A`كتب`, PIE]], 1100, 500, 110, 1); sumUp(A`القطع تولد من العدّ`, A`ما يتكرّر متجاورًا يصير قطعة واحدة`, '308', 'w3', 'w7'); };
+export const s3 = [{ n: 'task3', from: '301', f: task }, { n: 'one3', from: '303', f: one }, { n: 'two3', from: '305', f: two }, { n: 'sum3', from: '308', f: sum3 }];
