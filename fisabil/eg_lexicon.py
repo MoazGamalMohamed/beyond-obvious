@@ -1330,3 +1330,7 @@ LEX.update({"وبشرة": ("وِبَشْرِة", "", "author")})
 # Dec 26 (cadence ear, P067 L8 «ركب فيلم» heard "ruuka"): imperative «رَكِّب» = install (written with vowels in the script)
 LEX.update({"رَكِّب": ("رَكِّب", "", "author"), "ركب": ("رِكِب", "", "author")})
 FIRST_MODE["رَكِّب"] = "diac"
+# moaz Dec 27 01:57Z (P040 Dec 29): «عضلة» = Egyptian «عَضْلَة» (sukun on ض; he: "ع should have a scoon", the vowel cluster after ع), light ع.
+LEX.update({"عضلة": ("عَضْلَة", "", "moaz"), "العضلة": ("العَضْلَة", "", "moaz"), "عضلات": ("عَضَلَات", "", "author"),
+            "وَقَّف": ("وَقَّف", "", "author")})
+FIRST_MODE["وَقَّف"] = "diac"
