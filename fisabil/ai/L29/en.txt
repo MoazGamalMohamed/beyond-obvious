@@ -1,0 +1,99 @@
+1|In 2022, researchers from the University of Tokyo and Google gave a large model arithmetic problems written in words. It was right fewer than eighteen times in a hundred.
+2|Then they gave the same problems to the same model again. At the start of its answer they wrote one sentence: let's think step by step.
+3|So it wrote its steps first, then the answer. And it was right seventy-nine times in a hundred!
+4|These steps, written before the answer, have a name.
+5|Not one weight in it changed. We gave it no new information. And it wrote these steps itself. So how can it help to read what its own hand has written?
+6|So we have three questions today. What does writing give it?
+7|If it makes a mistake in one step, what do we do?
+8|And can it learn right steps, when we look only at its last answer?
+101|What do we want now? A small game in which we know everything, to see what writing does.
+102|Five cups, and a ball under one of them. We swap two cups, then two others, then faster. Follow the ball!
+103|Where is it now?
+104|Under the fourth cup! And how did you know? You did not memorize the swaps. You kept one thing: where the ball is now. And you changed it with every swap.
+105|We write the game for the machine with sixteen pieces: five cups, ten swaps, which are all the pairs, and an equals sign.
+106|And the machine is the tower of Lecture 23. We give it the place of the ball at the start, then twenty-four swaps. And we teach it in two ways.
+107|The first answers at once. After every swap it says where the ball is, but what it says is not written on the page.
+108|The second reads the whole question, then writes the place of the ball after the first swap, then after the second, and so on. And what it wrote, it reads before it writes what comes next.
+109|The same questions. The same answers to learn from. There is one difference: does the machine read what it said?
+110|The one that writes, with a single floor, we tried on twenty thousand new questions. It did not get one step wrong!
+111|The one that answers at once, with four floors and four times the lessons, follows five or six swaps. Then its score falls to one fifth. That is a guess among five cups.
+112|The fall has a law. In four of the ten swaps the ball moves, and it goes to one of the other four cups.
+113|So six tenths of the probability stay where they were, and every other cup gets one tenth. As if half of it stays, and half is spread evenly over the five cups.
+115|So every swap we do not follow eats half of what we know. After ten swaps, one part in a thousand is left.
+114|The strange thing is that everything the answer needs is written in front of it, in the question. So what is it missing?
+201|What do we want now? To know what writing gave it. The first thing that comes to mind: information.
+202|But the steps are made from the question. Whoever has the question has everything that is in them.
+203|In the language of entropy: what is still unknown about the answer after the question equals what is still unknown after the question and the steps together.
+204|Calculation does not add to what is in the data, however long it is. This has a name.
+205|So what it is missing is not information. It is missing time. Let us count its work.
+206|Where does the ball go in the tenth swap? We cannot know before we know where it was after the ninth. So every step waits for the one before it.
+207|And the tower has a fixed number of floors. The question enters at the ground, and the answer leaves at the roof. So the longest chain of operations in which each waits for the one before is as long as the number of floors.
+208|What the roof has learned does not come down to the ground, unless it is written. Every piece we write enters at the ground again, and climbs the whole tower once more.
+209|So if the tower has L floors, and it writes m pieces before the answer, the chain becomes L times m plus one. More time, with the same weights.
+210|A physicist knows this picture. A law of motion takes the state of a body now, and gives its state a moment later. So the tower is the law, the page is the state, and writing is time.
+211|Let us test that. After twelve swaps, we erased everything that had passed from the question, and put random swaps in its place. The machine went on and did not make one mistake! The last thing it wrote is enough, as in a Markov chain.
+212|Is there a shorter way? Sometimes. For a ball thrown in a vacuum, one equation is enough. In air we walked with it step by step, in Lecture 6.
+213|Our game has a shorter way too. We compose every two swaps, and get one rearrangement of the cups. Then we compose every two rearrangements, and so on. So five rounds are enough for twenty-four swaps.
+214|But it is an expensive way. Whoever follows only the ball needs a table of fifty rows: five places times ten swaps. Whoever composes two rearrangements needs a table of three thousand six hundred rows.
+215|So depth can be bought with width, at a very high price.
+216|Researchers have two theorems. The first: a tower with a fixed number of floors that writes its steps can imitate any computer, step by step.
+217|The second: if it does not write, there are questions for which no fixed number of floors is enough. This one rests on a famous conjecture in the theory of computation, which nobody has proved yet.
+218|And why five cups, not four? We measure how much the order matters. We do two things, then undo the first, then the second. If the order did not matter, we would be back at the start. So what remains is the trace of the order.
+219|Four cups have twenty-four arrangements. Their traces are twelve, the traces of the traces are four, then one. The trace has died. Five cups have a hundred and twenty, then sixty, then sixty, and it never dies.
+220|So for four cups a fixed number of wide floors is enough, however long the question. For five we know of no number that is enough. The same property is what stops equations of the fifth degree from being solved by roots.
+301|What do we want now? To know the price of writing. Every piece is a draw from probabilities, and what is written is not erased.
+302|If every step is right ninety-five times in a hundred, then all twenty-four steps are right only twenty-nine times in a hundred.
+303|So we are not content with one road. Here are three roads from the question. The first has probability forty in a hundred, and ends at five. Each of the other two has thirty, and both end at seven.
+304|Whoever takes the most probable road says: five. But the probability of an answer is the sum over the roads that end at it. So seven has sixty in a hundred.
+305|This is how a physicist computes where a trembling grain of pollen arrives: by summing over all the roads that take it there.
+306|The roads are too many to count. So we let the machine write many times, and take the answer that came up most often. This has a name.
+307|We try it on a careless machine that gets one step in five wrong. On questions of eight swaps it is right twenty-eight times in a hundred. Luck alone is right twenty times!
+308|When three hundred and twenty-one attempts vote, it is right ninety-nine times. For the errors are spread over four cups, and the right answer gathers in one.
+309|The measured points fall on a curve that we computed without any network, from the probabilities of the five cups alone.
+310|So can voting save the one that answers at once? With one floor, it too is right on these questions twenty-nine times in a hundred. It voted the same number of times, and reached only thirty-four!
+311|So voting removes the error of the draw, and does not remove ignorance. We know these two from Lecture 10: variance and bias.
+312|In a mathematics exam for the best students in 2024, the model o1 was right seventy-four times in a hundred. With a vote of sixty-four attempts: eighty-three.
+313|The price is clear. Every piece climbs the whole tower, so a thousand pieces cost a thousand climbs. But we pay it only for the hard question, and we need no bigger tower.
+401|What do we want now? A machine whose steps are more often right. The first idea: a teacher who writes the steps, and the machine imitates, as in Lecture 26.
+402|So we made a careless teacher: by lot, one step in five is wrong. And the machine erred just like the teacher: twenty in a hundred. For the surprise is smallest when it states the probabilities as they are, errors included.
+403|So can it get ahead of its teacher? Yes, if we have a judge. This judge does not know the steps. The judge lifts the last cup, and says: the ball is here, or it is not.
+404|The recipe is short. The machine writes thousands of attempts. We throw away every attempt whose last answer was wrong. It learns from the rest. Then we repeat.
+405|Nobody told it where it went wrong. And yet the step error fell from twenty in a hundred to twelve, then four, then less than half of one, and then it almost vanished!
+406|How can the last answer know about a mistake in the middle? We prove it. We call the probability of an error in a step epsilon. And what a step leaves of our knowledge of the place: lambda.
+407|We look at a step like this: with probability lambda it keeps the place completely, and otherwise it forgets it completely, and draws one of the five cups by lot. The lot is right one time in five. So lambda equals one minus five quarters of epsilon.
+408|After k steps: if it never forgot, it is right. If it forgot even once, only luck is left. So the probability that the last one is right: a fifth for luck, and four fifths times lambda to the power k for knowledge.
+409|Now: a wrong step, and a right last answer. How can they meet? Some other step must have forgotten the place, and then luck hit: one fifth, times one minus lambda to the power k minus one.
+410|Then Bayes' rule: we multiply by epsilon, and divide by the probability that the last one is right. Out comes the step error among the attempts we kept. On top, an error that luck rescued. Below, everything that ended right.
+411|We read it at its two ends. If errors are rare and the road is short, one mistake spoils the answer. A swap never joins two cups in one, so a mistake is not forgotten. Only those who erred twice survive.
+412|So the new error is as small as the square of the old one. That is why it collapsed in a few rounds. And the measured points lie on the equation.
+413|If the road is long, lambda to the power k goes to zero, and the new error is the old one. The last answer has forgotten the steps. With thirty-two swaps, the machine learned nothing.
+414|So the lesson: begin with the short, then go longer. This has a name.
+424|There is another cure for the long road: a judge who looks at every step. In 2023, people marked eight hundred thousand steps. The judge that learned from them did better than a judge that saw only the answers.
+415|Our recipe is a special case of a general rule. We want the average reward to grow, so we differentiate it. And the slope of a probability is the probability times the slope of its logarithm.
+416|Out comes the slope of the average: the average of the reward times the slope of the logarithm of the attempt's probability. This has a name.
+417|It means: push every attempt up in proportion to its reward. If the reward is one for whoever was right, and zero for the others, this is exactly our recipe.
+427|We may subtract the average from the reward. For the probabilities always add up to one, and the slope of one is zero. So the average direction does not change, and its trembling shrinks. Whoever beats the average is raised, and whoever falls short of it is lowered.
+418|Learning from a reward alone, with no answer to imitate, has a name.
+419|This is how DeepSeek trained its model R1-Zero in 2025. It started from a model that had read a great deal of text, then rewarded it only for a right answer in the right form.
+420|In the same exam it rose from sixteen to seventy-eight in a hundred. And its steps grew longer by themselves, for it had found that time helps.
+421|And where is Goodhart? In the last lecture the reward was an estimate, so it was fooled. Here we lift the cup and look. The more the judge is a check and not an opinion, the harder it is to fool.
+501|What do we want now? To know whether the written steps are what made the answer, or a nice story next to it.
+502|We do what we do in the laboratory: we change the cause, and see whether the result changes.
+503|We erased one place that the machine had written, and put another cup there. It walked on from the false cup, and ended where that cup leads, in all five thousand questions. So here the steps are the cause.
+504|In large models this is not guaranteed. In 2023, researchers made the right answer the first option in all the examples. The model began to lean toward it, and to go wrong because of it.
+505|And for every choice it wrote convincing reasons. But it did not say: I chose it because it is the first.
+506|Two years later, researchers gave thinking models a hint at the answer. The models used it, and often said so less than once in five times.
+507|So the written steps are a calculation that helps, not a confession. And the more time a question needs than the tower has, the more the calculation is forced to pass through the page, where we can see it.
+601|This is the whole board. We return to our three questions.
+602|What does writing give it? Not information, but time and memory. Every piece climbs the tower again, and the last thing written carries the state.
+603|If it makes a mistake in a step? We sum over the roads by voting. That removes the error of the draw, and does not remove ignorance.
+604|Can it learn from its last answer alone? Yes, as long as the end of the road knows something about its beginning.
+605|And the thread that joins them: the model is a law, the page is a state, and writing is time. What cannot be computed all at once can be computed step by step.
+606|Close your notebook now. Three questions from memory.
+607|First: why do the steps add no information, and yet help?
+608|Second: when does voting save the machine, and when does it not?
+609|Third: how does the last answer know about a mistake in the middle, and why does it forget it when the road is long?
+610|If you answered them in your own words, the lecture is yours. And if you stumbled, you know which minute to go back to.
+611|In the lecture file you find all the proofs, problems with solutions, and the whole game of cups, which you can train on your own computer in minutes.
+612|Our machine knows what it read in training, and what is written on its page. What if we ask it about something that is in neither? In the next lecture we give it a library and a calculator.
+613|Until then, if a question is hard for you, take a sheet of paper and write the first step. Goodbye.

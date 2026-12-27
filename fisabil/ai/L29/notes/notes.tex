@@ -1,0 +1,248 @@
+% notes.tex: written notes of Lecture 29 of the course on artificial intelligence (XeLaTeX). Figures: figs.py (python figs.py ../results .). Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\vv}{\mathbf v}\newcommand{\R}{\mathbf R}\newcommand{\G}{\mathbf G}\newcommand{\cc}{\mathbf c}\newcommand{\e}{\mathbf e}\newcommand{\0}{\mathbf 0}\newcommand{\avg}[1]{\overline{#1}}\newcommand{\w}{\mathbf w}\newcommand{\x}{\mathbf x}\newcommand{\uu}{\mathbf u}\newcommand{\dv}{\mathbf d}\newcommand{\av}{\mathbf a}\newcommand{\bv}{\mathbf c}\newcommand{\yh}{\hat y}\newcommand{\kk}{\mathbf k}\newcommand{\p}{\mathbf p}\newcommand{\q}{\mathbf q}\newcommand{\sv}{\mathbf s}\newcommand{\y}{\mathbf y}\renewcommand{\aa}{\mathbf a}\newcommand{\bb}{\mathbf b}
+\newcommand{\h}{\mathbf h}\newcommand{\g}{\mathbf g}\newcommand{\vel}{\mathbf v}\newcommand{\num}[1]{#1}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\physics}[1]{\par\smallskip\textbf{المعنى.} #1\par}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الذكاء الاصطناعيّ من الصفر، المحاضرة 29}}\fancyhead[L]{\small\textarabic{خطوة خطوة: ماذا تعطيه الكتابة؟}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\newcommand{\E}{\mathbb E}\newcommand{\eps}{\varepsilon}\newcommand{\lam}{\lambda}
+\section*{خريطة المحاضرة}
+أعطى باحثون نموذجًا ضخمًا مسائل حساب مكتوبة بالكلام، فأصاب في $17.7\%$ منها. ثمّ زادوا في أوّل جوابه جملة واحدة: «لنفكّر خطوة خطوة»، فكتب خطواته قبل الجواب، وأصاب في $78.7\%$ \cite{kojima}. النموذج نفسه، والأوزان نفسها، والأسئلة نفسها. واسم هذه الخطوات تسلسل الأفكار (\en{chain of thought}) \cite{wei}. نسير في خمسة أسئلة، ونجيب عن كلّ واحد ببرهان، أو بتجربة على آلة صغيرة نعرف كلّ ما فيها، أو بهما معًا.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.8cm}>{\raggedleft\arraybackslash}p{7.0cm}>{\raggedleft\arraybackslash}p{3.6cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & ماذا تفعل الكتابة في لعبة نعرف كلّ ما فيها؟ & بطابق واحد لا تخطئ أبدًا إذا كتبت؛ وبأربعة طوابق تهبط إلى الحظّ إذا لم تكتب (الشكل \ref{fig:game}) & كلّ ما يلزمها مكتوب في السؤال. فما الذي ينقصها؟\\
+2 & معلومة أم وقت؟ & لا معلومة (المبرهنة \ref{thm:dpi})، بل عمق متسلسل: من $L$ إلى $L(m+1)$ (المبرهنة \ref{thm:depth}) & وما ثمن الكتابة؟\\
+3 & ماذا نفعل بأخطاء الطريق؟ & نجمع على الطرق بالتصويت (المبرهنة \ref{thm:vote})؛ يمحو التباين لا التحيّز & كيف نجعل الخطوات نفسها أصحّ؟\\
+4 & هل يتعلّم من جوابه الأخير وحده؟ & نعم: خطأ الخطوة ينزل من $\eps$ إلى $\eps\,\frac{1-\lam^{k-1}}{1+4\lam^k}$ (المبرهنة \ref{thm:round}) & وهل الخطوات المكتوبة هي سبب الجواب؟\\
+5 & هل هذا هو السبب؟ & في لعبتنا نعم، بالتجربة؛ وفي النماذج الضخمة ليس مضمونًا & \\\bottomrule
+\end{tabular}\end{center}
+
+\section{لعبة الأكواب}
+\want{لعبة صغيرة نعرف كلّ ما فيها، لنرى ماذا تفعل الكتابة وحدها.}
+\textbf{اللعبة.} خمسة أكواب في الأماكن $1,\dots,5$، وتحت واحد منها كرة. مكانها في البداية $p_0$. ثمّ نبدّل كوبين، ثمّ كوبين، وهكذا $K$ مرّة. نكتب $s_t$ للتبديل رقم $t$، وهو واحد من الأزواج العشرة $\{1{\leftrightarrow}2,\dots,4{\leftrightarrow}5\}$، نسحبه بالقرعة، و$p_t$ لمكان الكرة بعده:
+\begin{equation}\label{eq:game}p_t=s_t(p_{t-1}),\qquad t=1,\dots,K.\end{equation}
+(التبديل $s$ دالّة على الأماكن: $s(a)=b$ و$s(b)=a$ إذا كان $s=a{\leftrightarrow}b$، و$s(p)=p$ لغيرهما. واسمه في نظريّة الزمر المناقلة، \en{transposition}.) وصفحة الآلة من $16$ قطعة مختلفة: خمسة أماكن، وعشرة تبديلات، وعلامة «$=$».
+
+\textbf{الآلتان.} البرج نفسه، برج المحاضرة الثالثة والعشرين (\en{sim/gpt.py}): $d=64$ عددًا لكلّ قطعة، وأربعة رؤوس، ونحو $2\times10^5$ بارامتر في كلّ طابق.
+\begin{itemize}
+\item \textbf{التي تجيب فورًا:} تقرأ $p_0,s_1,\dots,s_K$، وبعد كلّ $s_t$ تعطي احتمالات $p_t$. قولها لا يُكتب في الصفحة.
+\item \textbf{التي تكتب:} تقرأ $p_0,s_1,\dots,s_K,=$ ثمّ تكتب $p_1$، فيدخل من الأرض ويصير جزءًا من الصفحة، ثمّ $p_2$، حتّى $p_K$.
+\end{itemize}
+الأسئلة من القرعة نفسها، والأجوبة التي تتعلّمان منها هي نفسها، $p_1,\dots,p_K$. الفرق الوحيد: هل تقرأ الآلة ما قالت؟ وندرّبهما كما في المحاضرة الرابعة والعشرين، بإنزال المفاجأة: التي تكتب $1500$ خطوة، والتي تجيب فورًا $6000$ خطوة، وفي كلّ خطوة $128$ سؤالًا جديدًا، و$K=24$. ثمّ نمتحنهما في $20\,000$ سؤال لم يُرَ.
+\fig{.66}{game}{نسبة الأماكن الصحيحة $P_t$ بعد $t$ تبديل، في $20\,000$ سؤال جديد. الدوائر: التي تكتب خطواتها، بطابق واحد. الباقي: التي تجيب فورًا، بـ$L=1,2,3,4$ طوابق. المتقطّع: من يتابع أربعة تبديلات ولا يتابع ما بعدها، من المبرهنة \ref{thm:half}. المنقّط: الحظّ، $1/5$.}{fig:game}
+
+\textbf{النتيجة} (الشكل \ref{fig:game}). التي تكتب، بطابق واحد، لم تخطئ في مكان واحد من الأماكن الأربعة والعشرين في الأسئلة كلّها. والتي تجيب فورًا تتابع بضعة تبديلات ثمّ تهبط إلى الخمس: يبقى صوابها فوق $0.95$ حتّى التبديل الثالث بطابق واحد، وحتّى الخامس بطابقين. والطابق الثالث يرفع المنحنى قليلًا، والرابع لا يغيّره في هذا التدريب. ولهذا الهبوط قانون.
+
+\begin{thm}[تبديل لم نتابعه يأكل نصف ما نعرفه]\label{thm:half}إذا عرفنا مكان الكرة ثمّ مرّت $j$ تبديلات سُحبت بالقرعة ولم نتابعها، فاحتمال أن تكون الكرة حيث كانت
+\begin{equation}\label{eq:half}P(j)=\frac15+\frac45\Big(\frac12\Big)^{j}.\end{equation}
+ولا يمكن أن نصيب أكثر من ذلك دون النظر في هذه التبديلات.\end{thm}
+\begin{proof}من التبديلات العشرة أربعة فيها كوب الكرة، وكلّ واحد منها يأخذها إلى كوب آخر. فبعد تبديل واحد تبقى الكرة في مكانها باحتمال $\frac{6}{10}$، وتكون تحت كلّ كوب آخر باحتمال $\frac{1}{10}$. نكتب $\frac{6}{10}=\frac12+\frac1{10}$: فهذا هو التوزيع الذي نحصل عليه إذا قلنا: باحتمال $\frac12$ لم يحدث شيء، وباحتمال $\frac12$ وُضعت الكرة تحت كوب من الخمسة بالقرعة، لكلّ كوب $\frac12\cdot\frac15=\frac1{10}$. فبعد $j$ تبديلات: إذا لم تقع القرعة ولا مرّة (باحتمال $2^{-j}$) فالكرة في مكانها، وإذا وقعت مرّة على الأقلّ فالتوزيع متساوٍ، والاحتمال $\frac15$. فـ$P(j)=2^{-j}+\frac15(1-2^{-j})$، وهي \eqref{eq:half}. وأرجح مكان دائمًا هو المكان القديم، فلا جواب أفضل منه.\end{proof}
+\physics{هذه الصورة، «تحفظ أو تنسى»، سنستعملها مرّة أخرى في القسم 4. كلّ خطوة إمّا أن تحفظ كلّ ما نعرفه، أو أن تمحوه كلّه وتسحب كوبًا جديدًا. وما نعرفه فوق الحظّ يضمحلّ أسّيًّا كاضمحلال الموادّ المشعّة: بعد عشرة تبديلات يبقى $2^{-10}\approx10^{-3}$. في المصفوفات: مصفوفة الانتقال $T=\frac12I+\frac1{10}J$، و$J$ مصفوفة كلّ عناصرها واحد، والقيمة الذاتيّة لكلّ فرق بين الأماكن هي $\frac12$.}
+والمنحنى المقيس لطابق واحد أعلى قليلًا من المتقطّع في الشكل \ref{fig:game}: الآلة تستخرج من التبديلات التالية شيئًا، لا كلّ ما فيها.
+\nextstep{كلّ ما يلزم لحساب $p_{24}$ مكتوب أمام الآلة في السؤال. فما الذي ينقصها؟}
+
+\section{معلومة أم وقت؟}
+\want{أن نعرف ما الذي أعطته الخطوات للآلة.}
+نسمّي السؤال $Q$، والجواب الصحيح $A$، والخطوات المكتوبة $S$. الخطوات تصنعها الآلة من السؤال ومن قرعتها: $S=g(Q,\omega)$، و$\omega$ أرقام القرعة، لا علاقة لها بالجواب.
+\begin{thm}[متباينة معالجة المعطيات، في لغتنا]\label{thm:dpi}الخطوات لا تنقص ما نجهله من الجواب بعد معرفة السؤال:
+\begin{equation}\label{eq:dpi}H(A\mid Q,S)=H(A\mid Q),\qquad I(A;S\mid Q)=0,\end{equation}
+و$H$ الإنتروبيا و$I$ المعلومة المتبادلة من المحاضرة التاسعة عشرة.\end{thm}
+\begin{proof}بعد تثبيت $Q=q$ تصير $S=g(q,\omega)$ دالّة في $\omega$ وحدها، و$\omega$ مستقلّة عن $A$ بعد معرفة $Q$. فـ$P(A\mid q,s)=P(A\mid q)$ لكلّ $s$ ممكنة، ومتوسّط $-\log P$ على الطرفين متساوٍ.\end{proof}
+هذه صيغة من متباينة معالجة المعطيات (\en{data processing inequality}) \cite{cover}: الحساب لا يزيد ما في المعطيات عن شيء، مهما طال. وفي لعبتنا أكثر من ذلك: $H(A\mid Q)=0$، فالسؤال يحدّد الجواب تمامًا، ومع ذلك تخطئ الآلة التي تجيب فورًا. فالذي ينقصها ليس معلومة، بل حساب.
+
+\begin{defi}[العمق المتسلسل]العمق المتسلسل (\en{serial depth}) لحساب هو طول أطول سلسلة من الأعمال ينتظر كلّ واحد منها نتيجة الذي قبله. ونعدّ الطابق الواحد من البرج عملًا واحدًا.\end{defi}
+\begin{thm}[ما تشتريه الكتابة]\label{thm:depth}في برج من $L$ طابقًا: العمق المتسلسل بين السؤال والجواب $L$ إذا أجاب فورًا، و$L(m+1)$ على الأكثر إذا كتب $m$ قطعة قبل الجواب، ويمكن بلوغه.\end{thm}
+\begin{proof}داخل البرج، يقرأ الطابق $\ell$ مخارج الطابق $\ell-1$ فقط، في مكانه وفي الأماكن التي قبله (الانتباه لا ينظر إلى طابقه نفسه). فأطول سلسلة من الأرض إلى السطح $L$. والقناع يمنع أن يصل شيء من سطح مكان إلى أرض مكان آخر داخل الصعود الواحد؛ الطريق الوحيد من السطح إلى الأرض هو القطعة التي تُكتب ثمّ تُقرأ. فكلّ قطعة مكتوبة تضيف صعودًا واحدًا على الأكثر، والصعود الأخير للجواب: $L(m+1)$. ويُبلغ هذا الحدّ حين تحتاج كلّ قطعة إلى التي قبلها، كما في \eqref{eq:game}.\end{proof}
+\begin{thm}[طابق واحد يكفي من يكتب]\label{thm:one}توجد أوزان لبرج بطابق واحد، وطبقة عريضة من $50$ عصبونًا، يكتب بها $p_1,\dots,p_K$ دون خطإ، لكلّ $K$ يتّسع له ترقيم الأماكن في الصفحة.\end{thm}
+\begin{proof}يكفي رأسان من الانتباه، يعرف كلّ واحد منهما من رقم مكانه في الصفحة إلى أين ينظر (كما في رأس «الحرف السابق» في المحاضرة العشرين). الأوّل يأتي بالمكان الأخير $p_{t-1}$: ينظر إلى نفسه، إلّا عند علامة «$=$» فينظر إلى $p_0$ في أوّل الصفحة. والثاني يأتي بالتبديل $s_t$: ينظر إلى المكان الذي كُتب فيه، على بعد ثابت منه. ونصيب النظرة لا يبلغ $1$ تمامًا، لكنّه يقترب منه كما نشاء إذا كبّرنا المفاتيح. فعندنا المتّجه $x\in\{0,1\}^5$ الذي يدلّ على $p_{t-1}$، والمتّجه $y\in\{0,1\}^{10}$ الذي يدلّ على $s_t$. لكلّ زوج $(p,s)$ عصبون $n_{ps}=\max(0,\,x_p+y_s-1)$، يساوي $1$ إذا كان المكان $p$ والتبديل $s$ معًا، وصفرًا لغير ذلك. وهي $5\times10=50$ عصبونًا. ووزن الخروج من $n_{ps}$ يرفع المكان $s(p)$ وحده. فأكبر احتمال للمكان الصحيح $s_t(p_{t-1})=p_t$ دائمًا.\end{proof}
+\physics{هذه صورة يعرفها الفيزيائيّ. قانون الحركة يأخذ حالة الجسم الآن ويعطي حالته بعد لحظة: $x_{t+1}=F(x_t)$. فالبرج هو القانون، والصفحة هي الحالة، والكتابة هي الزمن. القانون قصير، والمسار طويل.}
+
+\textbf{الاختبار: هل تكفي الحالة؟} إذا كانت القطعة الأخيرة هي الحالة كلّها، فالماضي لا يلزم، كما في سلسلة ماركوف من المحاضرة التاسعة عشرة:
+\[P(p_t\mid p_{t-1},\dots,p_0,s_1,\dots,s_t)=P(p_t\mid p_{t-1},s_t).\]
+تركنا الآلة تكتب $12$ خطوة، ثمّ وضعنا مكان $p_0$ و$s_1,\dots,s_{12}$ غيرها بالقرعة، وتركناها تكمل: وصلت إلى الجواب الصحيح في الأسئلة الـ$5000$ كلّها (\en{sim/touch.py}). وكذلك بعد $4$ و$8$ و$16$ و$20$ خطوة.
+
+\subsection{الطريق الأقصر وثمنه}
+أحيانًا للحساب المتسلسل طريق أقصر: كرة في الفراغ تكفيها معادلة واحدة، $y(t)=v_0t-\frac12gt^2$، أمّا في الهواء فمشينا معها خطوة خطوة في المحاضرة السادسة. وللعبتنا طريق أقصر، لأنّ تركيب التبديلات تجميعيّ (\en{associative}): $(s_3\circ s_2)\circ s_1=s_3\circ(s_2\circ s_1)$، كضرب المصفوفات. فنركّب كلّ تبديلين معًا فيخرج ترتيب للأكواب (واسمه تبديلة، \en{permutation})، ثمّ كلّ ترتيبين، وهكذا: $24\to12\to6\to3\to2\to1$، أي $\lceil\log_2 24\rceil=5$ جولات بدل $24$ خطوة.
+
+لكنّه طريق غالٍ. من يتابع الكرة وحدها يكفيه جدول من $5\times10=50$ سطرًا (المبرهنة \ref{thm:one}). ومن يركّب نصفين يحتاج إلى جدول لكلّ زوج من الترتيبات. وعدد الترتيبات التي يمكن أن تنتج بعد $1,2,3,4$ تبديلات هو $10,36,60,60$ (\en{sim/theory.py} يعدّها)، فالجدول من $60\times60=3600$ سطر. العمق يُشترى بالعرض، وبثمن باهظ. وتدريب الأبراج على مسائل كهذه يجد أحيانًا طرقًا مختصرة من هذا النوع \cite{liu}.
+
+\textbf{مبرهنتان من الأبحاث.} (1) برج ثابت الطوابق يكتب خطواته يحاكي أيّ حاسوب خطوة بخطوة، بعدد من القطع المكتوبة يقارب عدد خطوات الحاسوب \cite{merrill,li}. (2) إذا لم يكتب، فهناك أسئلة لا يكفيها أيّ عدد ثابت من الطوابق، ولو كبر عرضها مع طول السؤال كقوّة ثابتة له \cite{feng}. والثانية مشروطة بتخمين مشهور لم يبرهنه أحد بعد، $\mathsf{TC}^0\ne\mathsf{NC}^1$ (دوائر ثابتة العمق أضعف من دوائر عمقها لوغاريتميّ).
+
+\subsection{لماذا خمسة أكواب؟}
+خمسة ليست عددًا عشوائيًّا. لترتيبين $a$ و$b$ ننفّذ $a$ ثمّ $b$ ثمّ نلغي $a$ ثمّ نلغي $b$. الناتج $a\,b\,a^{-1}b^{-1}$ اسمه المبدِّل (\en{commutator}): لو كان الترتيب لا يهمّ لعدنا إلى البداية، فما يبقى هو أثر الترتيب. نجمع آثار كلّ الأزواج، ثمّ آثار هذه الآثار، وهكذا. البرنامج يعدّها:
+\begin{center}\small\begin{tabular}{@{}rcccc@{}}\toprule عدد الأكواب & الترتيبات & آثارها & آثار الآثار & ثمّ\\\midrule 3 & 6 & 3 & 1 & 1\\ 4 & 24 & 12 & 4 & 1\\ 5 & 120 & 60 & 60 & 60\\\bottomrule\end{tabular}\end{center}
+لثلاثة أكواب ولأربعة يموت الأثر؛ ونقول إنّ زمرة ترتيباتها حَلولة (\en{solvable group}). ولخمسة لا يموت أبدًا. ومن هذا الفرق مبرهنة بارينغتن \cite{barrington}: تركيب سلسلة طويلة من ترتيبات خمسة أشياء صعب صعوبة كلّ مسألة في الصنف $\mathsf{NC}^1$، بينما تكفي الزمرَ الحلولة طوابقُ عريضة عددها ثابت مهما طال السؤال \cite{liu}. فخمسة هو أصغر عدد من الأكواب لا نعرف له عددًا ثابتًا من الطوابق يكفي. وهذه الخاصّيّة نفسها، أنّ زمرة ترتيبات خمسة أشياء ليست حلولة، هي التي تمنع حلّ معادلة الدرجة الخامسة العامّة بالجذور (آبل وغالوا)؛ مثالها $x^5-x-1=0$.
+\physics{الترتيب الذي يهمّ إلى أبعد حدّ لا يُختصر: لا بدّ من المشي معه خطوة خطوة.}
+\nextstep{الكتابة تعطي وقتًا. فما ثمنها؟}
+
+\section{أخطاء الطريق، والتصويت}
+\want{أن نعرف ماذا نفعل حين تخطئ خطوة، وما كُتب لا يُمحى.}
+كلّ قطعة تُكتب قرعة على احتمالات. إذا كان احتمال الخطإ في الخطوة $\eps$، ولا علاقة بين الخطوات، فاحتمال أن تصحّ $k$ خطوة كلّها $(1-\eps)^k$؛ عند $\eps=0.05$ و$k=24$: $0.95^{24}\approx0.29$.
+
+\textbf{الجواب مجموع على الطرق.} احتمال الجواب $a$ هو مجموع احتمالات كلّ الطرق $r$ التي تنتهي إليه:
+\begin{equation}\label{eq:roads}P(a\mid Q)=\sum_{r\to a}P(r\mid Q).\end{equation}
+وأرجح طريق قد لا ينتهي إلى أرجح جواب. مثال: ثلاثة طرق باحتمالات $0.4$ و$0.3$ و$0.3$، الأوّل ينتهي إلى $5$ والآخران إلى $7$. من يأخذ أرجح طريق يقول $5$، وأرجح جواب هو $7$ باحتمال $0.6$. وهذا هو الجمع نفسه الذي نحسب به إلى أين تصل حبّة طلع ترتجف في الماء: نجمع على كلّ المسارات التي توصلها (معادلة تشابمان وكولموغوروف).
+
+\textbf{التصويت.} الطرق أكثر من أن تُعدّ، فنقدّر المجموع بالقرعة: نترك الآلة تكتب $n$ مرّة، ونأخذ الجواب الذي تكرّر أكثر. اسمه الاتّساق الذاتيّ (\en{self-consistency}) \cite{wang}.
+\begin{thm}[كم صوتًا يلزم؟]\label{thm:vote}كلّ محاولة تنتهي، مستقلّة عن غيرها، إلى الجواب الصحيح باحتمال $q$ وإلى كلّ جواب خاطئ $c$ باحتمال $q_c<q$. فاحتمال أن يخطئ التصويت بعد $n$ محاولة
+\begin{equation}\label{eq:vote}P(\text{\en{wrong}})\ \le\ \sum_c\Big(1-\big(\sqrt q-\sqrt{q_c}\big)^2\Big)^n\ \le\ \sum_c e^{-n\left(\sqrt q-\sqrt{q_c}\right)^2}.\end{equation}
+وإذا كان لجواب خاطئ احتمال أكبر من $q$، ذهب التصويت إليه حين يكبر $n$.\end{thm}
+\begin{proof}يخطئ التصويت إذا كان لأحد الأجوبة الخاطئة $c$ أصوات $N_c$ لا تقلّ عن أصوات الصحيح $N$. لكلّ $\theta>0$: $P(N_c\ge N)\le\E\big[e^{\theta(N_c-N)}\big]$، لأنّ الأسّ لا يقلّ عن $1$ حين $N_c\ge N$ (متباينة ماركوف). وكلّ محاولة تضرب في $1-q-q_c+q_ce^{\theta}+qe^{-\theta}$، وأصغر قيمة لهذا المقدار عند $e^\theta=\sqrt{q/q_c}$ هي $1-q-q_c+2\sqrt{q\,q_c}=1-(\sqrt q-\sqrt{q_c})^2$. نرفع إلى الأسّ $n$ ونجمع على $c$. والجزء الأخير من المبرهنة قانون الأعداد الكبيرة.\end{proof}
+\physics{عدد الأصوات اللازم من رتبة $1/(\sqrt q-\sqrt{q_c})^2$. فالذي يهمّ ليس كم مرّة تصيب الآلة، بل كم يزيد الصواب على أكبر خطإ. والصواب يجتمع في جواب واحد، والخطأ يتفرّق.}
+
+\textbf{التجربة} (\en{sim/votes.py}). آلة مهملة تعلّمت من معلّم يخطئ بالقرعة في خطوة من كلّ خمس ($\eps=0.2$)، على أسئلة من $k=8$ تبديلات. محاولة واحدة تصيب في $0.28$، والحظّ $0.20$. و$(\sqrt q-\sqrt{q_c})^2=0.011$، فنحتاج إلى بضع مئات. وبتصويت $321$ محاولة تصيب في $0.988$ (الشكل \ref{fig:votes}). والمنحنى محسوب بلا شبكة: نسحب $n$ صوتًا من الاحتمالات الخمسة $(q,\frac{1-q}4,\dots)$ ونعدّ؛ وللأعداد الصغيرة جمعنا على كلّ الحالات تمامًا، فاتّفقا.
+\fig{.62}{votes}{نسبة الصواب مع عدد المحاولات التي تصوّت $n$، في $2000$ سؤال من $k=8$ تبديلات. الدوائر: آلة تكتب خطواتها وتخطئ بالقرعة في خطوة من كلّ خمس؛ والخطّ محسوب من احتمالات الأكواب الخمسة وحدها. المربّعات: آلة بطابق واحد تجيب فورًا، ونسحب أجوبتها من احتمالاتها؛ والمتقطّع: لو قالت دائمًا أرجح جواب عندها. المنقّط: الحظّ.}{fig:votes}
+والآلة التي تجيب فورًا، بطابق واحد، تبدأ من المكان نفسه تقريبًا، $0.29$ بمحاولة واحدة، ولا تبلغ بالتصويت إلّا $0.34$: التصويت يصل بها إلى أرجح جواب \emph{عندها}، وهو غلط في أكثر الأسئلة. فالتصويت يمحو خطأ القرعة، وهو التباين (\en{variance}) من المحاضرة العاشرة، ولا يمحو الجهل، وهو التحيّز (\en{bias}).
+
+\textbf{في النماذج الضخمة.} في امتحان \en{AIME 2024} للمتفوّقين أصاب \en{o1} في $74\%$ بمحاولة واحدة، و$83\%$ بتصويت $64$ محاولة \cite{o1}. والثمن: كلّ قطعة تصعد البرج كلّه، فألف قطعة ألف صعود، و$n$ محاولة تضرب الثمن في $n$. لكنّنا ندفعه في السؤال الصعب وحده.
+\nextstep{التصويت يصلح القرعة ولا يصلح الخطوة. كيف نجعل الخطوات نفسها أصحّ؟}
+
+\section{يتعلّم من النتيجة وحدها}
+\want{آلة خطواتها أصحّ من خطوات معلّمها، ونحن لا ننظر إلّا إلى الجواب الأخير.}
+\textbf{التقليد ينسخ الأخطاء.} معلّم مهمل يكتب الخطوات ويخطئ في كلّ خطوة باحتمال $\eps_0=0.2$، إلى واحد من الأكواب الأربعة الأخرى بالقرعة. والآلة التي تتعلّم صفحاته تخطئ في $0.20$ من خطواتها أيضًا: المفاجأة أصغر ما تكون حين تقول الآلة الاحتمالات كما هي (قاعدة التقييم الصادقة، المحاضرة الثامنة والعشرون)، وفيها أخطاؤه.
+
+\textbf{الوصفة.} عندنا حكم لا يعرف الخطوات؛ يرفع الكوب الأخير ويقول: الكرة هنا، أو ليست هنا. نترك الآلة تكتب محاولات كثيرة، ونُبقي التي صحّ جوابها الأخير $p_k$ فقط، وتتعلّم منها، ثمّ نعيد \cite{star}.
+
+\begin{lem}[تحفظ أو تنسى]\label{lem:keep}خطوة تخطئ باحتمال $\eps$ إلى واحد من الأماكن الأربعة الأخرى بالقرعة، هي نفسها خطوة تحفظ المكان كلّه باحتمال
+\begin{equation}\label{eq:lam}\lam=1-\tfrac54\eps,\end{equation}
+وتنساه باحتمال $1-\lam$ وتسحب واحدًا من الأكواب الخمسة. واحتمال أن يصحّ الجواب بعد $k$ خطوة $P_k=\frac15+\frac45\lam^k$.\end{lem}
+\begin{proof}في الصورة الثانية تصيب الخطوة إذا حفظت، أو نسيت وأصابت القرعة: $\lam+\frac15(1-\lam)=1-\frac45(1-\lam)=1-\eps$. وكلّ مكان خاطئ باحتمال $\frac15(1-\lam)=\frac\eps4$. فالصورتان توزيع واحد. وبعد $k$ خطوة: لم تنسَ أبدًا باحتمال $\lam^k$ فالجواب صحيح؛ ونسيت مرّة على الأقلّ باحتمال $1-\lam^k$، فالمكان بعد آخر نسيان موزّع بالتساوي بالنسبة إلى الصحيح، والتبديلات بعده تنقل الأماكن ولا تجمع كوبين في كوب، فيبقى متساويًا: يصيب باحتمال $\frac15$.\end{proof}
+
+\begin{thm}[ما يعرفه الجواب الأخير عن الخطوات]\label{thm:round}نأخذ المحاولات التي صحّ جوابها الأخير فقط. احتمال أن تكون خطوة معيّنة فيها خاطئة:
+\begin{equation}\label{eq:round}\eps'=\eps\,\frac{1-\lam^{k-1}}{1+4\lam^{k}}.\end{equation}
+وهو أصغر من $\eps$ دائمًا، لكلّ $0<\eps<\frac45$ و$k\ge1$.\end{thm}
+\begin{proof}متى تجتمع خطوة خاطئة وجواب أخير صحيح؟ نقارن المكان المكتوب بالمكان الصحيح. الخطوة الخاطئة $j$ تجعلهما مختلفين. إذا حفظت الخطوات الـ$k-1$ الأخرى كلّها (باحتمال $\lam^{k-1}$) بقي الخطأ إلى الآخر، لأنّ التبديل لا يجمع كوبين في كوب. وإذا نسيت واحدة منها على الأقلّ، صار المكان الأخير موزّعًا بالتساوي (إن كان النسيان بعد $j$ فواضح؛ وإن كان قبلها، فالمكان قبل $j$ متساوي التوزيع، والخطوة الخاطئة تنقل التوزيع المتساوي إلى توزيع متساوٍ)، فيصيب باحتمال $\frac15$. إذن
+\[P(\text{\en{right at the end}}\mid j\ \text{\en{wrong}})=\tfrac15\big(1-\lam^{k-1}\big).\]
+ثمّ قاعدة بايز:
+\[\eps'=\frac{\eps\cdot\frac15(1-\lam^{k-1})}{\frac15+\frac45\lam^k}=\eps\,\frac{1-\lam^{k-1}}{1+4\lam^k}.\]
+والبسط أصغر من $1$ والمقام أكبر من $1$ لأنّ $0<\lam<1$.\end{proof}
+\physics{البسط: خطأ أنقذه الحظّ. والمقام: كلّ ما صحّ آخره، بالمعرفة أو بالحظّ. لم ينظر أحد إلى الخطوة $j$، ومع ذلك يحمل الجواب الأخير خبرًا عنها، لأنّ الطريق لا ينسى إلّا بقدر $1-\lam$ في كلّ خطوة.}
+
+\textbf{الطرفان.}
+\begin{equation}\label{eq:ends}\eps\,k\ll1:\quad\eps'\approx\frac{k-1}{4}\,\eps^2;\qquad\qquad \lam^k\to0:\quad\eps'\to\eps.\end{equation}
+الأوّل: من $1-\lam^{k-1}\approx\frac54(k-1)\eps$ والمقام $\approx5$. خطأ واحد يسقط الجواب دائمًا، فلا ينجو إلّا من أخطأ مرّتين وعاد: لهذا يظهر المربّع، ولهذا ينهار الخطأ في جولات قليلة. والثاني: الطريق الطويل ينسى، فالجواب الأخير لا يعرف شيئًا عن خطوة بعينها، ولا نتعلّم. في $k=32$ و$\eps=0.2$: $\lam^k=10^{-4}$.
+
+\textbf{التجربة} (\en{sim/learn.py}). في كلّ جولة تكتب الآلة محاولة لكلّ واحد من $16\,000$ سؤال جديد، ونبقي ما صحّ آخره، وتتعلّم منه $300$ خطوة؛ ثمّ نقيس على $20\,000$ محاولة جديدة. الشكل \ref{fig:round}: كلّ نقطة جولة، والمنحنى \eqref{eq:round} بلا أيّ عدد نختاره. والشكل \ref{fig:rounds}: الخطأ جولة بعد جولة. في $k=8$ ينزل من $0.20$ إلى $0.12$ ثمّ $0.041$ ثمّ $0.0037$ ثمّ $10^{-4}$. وفي $k=16$ يمشي ببطء شديد في البداية، من $0.20$ إلى $0.13$ في أربع جولات، ونسبة الجواب الصحيح لا تكاد تتحرّك، من $0.21$ إلى $0.26$: الخطوات تتحسّن في صمت. ثمّ ينهار الخطأ في خمس جولات إلى $10^{-4}$، والصواب إلى $0.999$. وفي $k=32$ لا يتعلّم شيئًا في تسع جولات.
+\fig{.55}{round}{خطأ الخطوة بين المحاولات التي صحّ جوابها الأخير، $\eps'$، مع الخطإ قبل الاختيار $\eps$، لأسئلة من $k=8$ (ثلاث بدايات مختلفة) و$16$ و$32$ تبديلًا. الخطوط: المعادلة \eqref{eq:round}. النقاط: الشبكة، نقطة لكلّ جولة. المتقطّع: لا تعلّم.}{fig:round}
+\fig{.6}{rounds}{خطأ الخطوة $\eps$ بعد كلّ جولة، على سلّم لوغاريتميّ. المنقّط: خطأ المعلّم الذي قلّدته الآلة في البداية.}{fig:rounds}
+
+\textbf{الدرس الأوّل: ابدأ بالقصير.} من \eqref{eq:ends}: علّمها على $k$ صغير حتّى يصغر $\eps$، ثمّ أطل. واسمه التعلّم المنهجيّ (\en{curriculum learning}) \cite{bengio}. والدرس الثاني: حكم ينظر في كلّ خطوة لا ينسى. علّم الناس على $800\,000$ خطوة، ففاق الحكم الذي تعلّم منها حكمًا لم يرَ إلّا الأجوبة \cite{lightman}.
+
+\subsection{القاعدة العامّة: تدرّج السياسة}
+نكتب $x$ لمحاولة كاملة، و$\pi_\theta(x)$ لاحتمالها عند الآلة ببارامتراتها $\theta$ (ويسمّى السياسة، \en{policy})، و$R(x)$ لمكافأتها. نريد أن يكبر متوسّط المكافأة $J(\theta)=\sum_x\pi_\theta(x)R(x)$.
+\begin{thm}[تدرّج السياسة، وليامز 1992]\label{thm:pg}
+\begin{equation}\label{eq:pg}\nabla_\theta J=\E_{x\sim\pi_\theta}\big[R(x)\,\nabla_\theta\ln\pi_\theta(x)\big]=\E_{x\sim\pi_\theta}\big[(R(x)-b)\,\nabla_\theta\ln\pi_\theta(x)\big]\end{equation}
+لكلّ عدد $b$ لا يتعلّق بـ$x$.\end{thm}
+\begin{proof}مشتقّة اللوغاريتم تعطي $\nabla\pi=\pi\,\nabla\ln\pi$، فـ
+\[\nabla J=\sum_x R\,\nabla\pi_\theta=\sum_x\pi_\theta\,R\,\nabla\ln\pi_\theta.\]
+ومجموع الاحتمالات واحد دائمًا، فميله صفر: $\E[\nabla\ln\pi_\theta]=\nabla\sum_x\pi_\theta=0$. فطرح $b$ لا يغيّر المتوسّط.\end{proof}
+\physics{ادفع كلّ محاولة إلى أعلى بقدر مكافأتها. ومع $b=\bar R$، متوسّط المكافأة: من فاق المتوسّط يُرفع، ومن قصّر عنه يُخفض؛ والاتّجاه في المتوسّط هو نفسه، وتذبذبه أقلّ. ولا يلزم أن نعرف مشتقّة المكافأة: يكفي أن نعرف قيمتها.}
+ووصفتنا حالة خاصّة: بمكافأة $R=1$ لمن صحّ جوابه الأخير و$R=0$ لغيره، يصير الميل $P(\text{\en{right}})\cdot\E[\nabla\ln\pi_\theta\mid\text{\en{right}}]$، أي ميل التعلّم من المحاولات التي أبقيناها. والتعلّم من المكافأة وحدها، بلا جواب يُقلَّد، اسمه التعلّم التعزيزيّ (\en{reinforcement learning}). هكذا درّبت \en{DeepSeek} نموذجها \en{R1-Zero}: بدأت من نموذج كبير مدرَّب تدريبًا مسبقًا، وكافأته على صحّة الجواب الأخير وشكله فقط، والميل ميل المعادلة \eqref{eq:pg} بمتوسّط يُحسب من محاولات السؤال نفسه. فصعد في \en{AIME 2024} من $15.6\%$ إلى $77.9\%$، وطالت خطواته وحدها \cite{r1}.
+
+\textbf{وأين غودهارت؟} في المحاضرة الثامنة والعشرين كانت المكافأة تقديرًا يتعلّمه نموذج آخر، فخُدعت. وهنا نرفع الكوب وننظر. كلّما كان الحكم فحصًا لا رأيًا، صعب خداعه. لكنّه لا يحمي الخطوات: طريق خاطئ انتهى بالحظّ إلى الصواب يُكافأ أيضًا، ونسبته بين ما نُبقيه $1-\frac{(1-\eps)^k}{P_k}$.
+\nextstep{هل الخطوات المكتوبة هي التي صنعت الجواب؟}
+
+\section{هل هذا هو السبب؟}
+\want{أن نعرف هل الخطوات سبب الجواب، أم قصّة بجانبه.}
+في المختبر نغيّر السبب وننظر هل تتغيّر النتيجة. تركنا الآلة تكتب $t$ خطوة، ثمّ وضعنا مكان آخر ما كتبته كوبًا آخر، وتركناها تكمل. في $5000$ سؤال كلّها، ولكلّ $t$ جرّبناه ($4,8,12,16,20$)، انتهت إلى حيث يقود الكوب الكاذب، ولم تصل إلى الصحيح مرّة. فهنا الخطوات هي السبب، كما تقول المبرهنة \ref{thm:one}.
+
+وفي النماذج الضخمة ليس هذا مضمونًا. جعل تربن وزملاؤه الجواب الصحيح في الأمثلة كلّها هو الخيار الأوّل، فصار النموذج يميل إليه، ونزلت دقّته بما يصل إلى $36$ نقطة، وكتب لاختياره أسبابًا مقنعة لا تذكر السبب الحقيقيّ \cite{turpin}. وأعطى باحثون نماذج تفكّر تلميحًا إلى الجواب، فاستعملته، وكثيرًا ما ذكرت ذلك في أقلّ من $20\%$ من الحالات \cite{chen}.
+\physics{الخطوات المكتوبة حساب ينفع، وليست اعترافًا. ومن المبرهنة \ref{thm:depth} نعرف متى يمكن الاعتماد عليها: إذا احتاج السؤال إلى عمق أكبر من $L$، فلا بدّ أن يمرّ الحساب بالصفحة، فنراه \cite{brown}. أمّا السؤال الذي يكفيه صعود واحد، فقد يكون ما كُتب قصّة.}
+
+\section*{الأفكار كلّها}
+\begin{enumerate}
+\item \textbf{وقت لا معلومة:} الخطوات لا تنقص $H(A\mid Q)$ (المبرهنة \ref{thm:dpi})، لكنّها تمدّ السلسلة من $L$ إلى $L(m+1)$ (المبرهنة \ref{thm:depth}).
+\item \textbf{قانون وحالة وزمن:} البرج قانون قصير، وآخر ما كُتب حالة تكفي، والكتابة زمن.
+\item \textbf{تحفظ أو تنسى:} خطوة لم نتابعها، أو خطوة فيها خطأ، تحفظ كلّ شيء باحتمال $\lam$ أو تمحوه (المبرهنة \ref{thm:half} والتمهيديّة \ref{lem:keep}).
+\item \textbf{الجواب مجموع على الطرق:} والتصويت يقدّره؛ يمحو التباين لا التحيّز (المبرهنة \ref{thm:vote}).
+\item \textbf{الجواب الأخير يعرف الخطوات ما دام $\lam^k$ لم يمت:} المعادلة \eqref{eq:round}. فابدأ بالقصير.
+\item \textbf{تدرّج السياسة:} ادفع كلّ محاولة بقدر ما تفوق مكافأتها المتوسّط \eqref{eq:pg}.
+\item \textbf{حساب لا اعتراف:} نختبر السبب بتغييره.
+\end{enumerate}
+
+\section*{مسائل}
+\begin{enumerate}
+\item \textbf{عدد الأكواب.} في لعبة من $N\ge3$ أكواب، وتبديلات بالقرعة من كلّ الأزواج، بيّن أنّ تبديلًا لم نتابعه يترك من معرفتنا $1-\frac{2}{N-1}$. ماذا يحدث في ثلاثة أكواب؟
+\item \textbf{الطريق الطويل.} كم يجب أن يكون $\eps$ حتّى تصحّ $24$ خطوة كلّها باحتمال $0.9$؟
+\item \textbf{جولة بيدك.} احسب $\lam$ و$P_k$ و$\eps'$ عند $\eps=0.2$ و$k=2$، وعند $k=8$. أيّهما ينزل بالخطإ أسرع في جولة واحدة؟ ولماذا؟
+\item \textbf{طرق كاذبة.} عند $\eps=0.2$ و$k=8$، ما نسبة المحاولات التي أبقيناها وفيها خطوة خاطئة على الأقلّ؟ وعند $\eps=0.05$؟
+\item \textbf{كم صوتًا؟} آلة تصيب باحتمال $0.4$، وأكبر خطإ عندها جواب واحد باحتمال $0.3$، والباقي متفرّق. استعمل \eqref{eq:vote} لتقدّر $n$ الذي يجعل احتمال أن يغلب هذا الخطأ الصواب أقلّ من $0.01$. ثمّ بدّل $0.3$ بـ$0.1$.
+\item \textbf{أفضل خطّ أساس.} لبارامتر واحد، بيّن أنّ $b$ الذي يجعل تباين $(R-b)\,\partial\ln\pi$ أصغر ما يمكن هو $b^*=\frac{\E[R\,(\partial\ln\pi)^2]}{\E[(\partial\ln\pi)^2]}$.
+\item \textbf{تدرّج السياسة بيدك.} آلة ترمي قطعة نقد: $\pi_\theta(1)=\sigma(\theta)$، والمكافأة $R=1$ إذا خرج $1$. احسب $\nabla J$ مباشرة، ثمّ من \eqref{eq:pg}.
+\item \textbf{عمق أم عرض؟} برج من $L=6$ طوابق، وسؤال من $K=1000$ تبديل. كم صعودًا يلزم من يكتب مكان الكرة بعد كلّ تبديل؟ وما العمق المتسلسل؟ وكم جولة يلزم من يركّب زوجًا زوجًا؟
+\item \textbf{برمجة.} شغّل \en{sim/learn.py} على $k=4$ ثمّ $8$ ثمّ $16$ ثمّ $32$ بالتتابع، على الآلة نفسها. هل تتعلّم الآن $32$؟
+\end{enumerate}
+
+\section*{الحلول}
+\begin{enumerate}
+\item الأزواج $\frac{N(N-1)}2$، وفي $N-1$ منها كوب الكرة. فاحتمال أن تتحرّك $\frac2N$، وإلى كلّ كوب آخر $\frac{2}{N(N-1)}$. في صورة «تحفظ أو تنسى» كلّ كوب آخر يأخذ $\frac{1-\lam}{N}$، فـ$1-\lam=\frac{2}{N-1}$. عند $N=5$: $\lam=\frac12$. وعند $N=3$: $\lam=0$: تبديل واحد لم نتابعه يمحو كلّ شيء، لأنّ الكرة تبقى في مكانها باحتمال $\frac13$ وتذهب إلى كلّ من الآخرين باحتمال $\frac13$.
+\item $(1-\eps)^{24}=0.9$، فـ$\eps=1-0.9^{1/24}=1-e^{\ln0.9/24}\approx0.0044$: خطأ في كلّ $230$ خطوة تقريبًا.
+\item $\lam=1-\frac54(0.2)=0.75$. عند $k=2$: $P_2=0.2+0.8(0.5625)=0.65$، و$\eps'=0.2\cdot\frac{0.25}{1+4(0.5625)}=0.0154$. وعند $k=8$: $\lam^7=0.1335$ و$\lam^8=0.1001$، فـ$P_8=0.28$ و$\eps'=0.2\cdot\frac{0.8665}{1.4005}=0.124$. الطريق القصير أسرع بكثير: خطأ واحد فيه لا ينجو إلّا إذا أخطأت الخطوة الأخرى أيضًا وعادت إلى الصواب.
+\item النظيفة كلّها $(1-\eps)^k=0.8^8=0.168$، ونسبتها بين ما صحّ آخره $0.168/0.280=0.60$، فأربعون من كلّ مئة فيها خطوة خاطئة. وعند $\eps=0.05$: $\lam=0.9375$، و$\lam^8=0.597$، و$P_8=0.677$، و$0.95^8=0.663$، فالنسبة $0.979$: اثنان من كلّ مئة فقط.
+\item $(\sqrt{0.4}-\sqrt{0.3})^2=(0.6325-0.5477)^2=0.00718$، فـ$n\ge\ln(100)/0.00718\approx640$. ومع $0.1$: $(0.6325-0.3162)^2=0.1$، فـ$n\approx46$. الفرق بين الصواب وأكبر خطإ هو الذي يقرّر.
+\item لتكن $u=\partial\ln\pi$، و$\E[u]=0$. المتوسّط $\E[(R-b)u]=\E[Ru]$ لا يتعلّق بـ$b$، فنصغّر $\E[(R-b)^2u^2]$. مشتقّته $-2\,\E[(R-b)u^2]=0$، فـ$b^*=\E[Ru^2]/\E[u^2]$. وإذا كان $u^2$ لا علاقة له بـ$R$ صار $b^*=\E[R]$، وهو المتوسّط الذي طرحناه.
+\item $J=\sigma(\theta)$، فـ$\nabla J=\sigma(1-\sigma)$. ومن \eqref{eq:pg}: $\nabla\ln\pi(1)=1-\sigma$، و$\nabla\ln\pi(0)=-\sigma$. المتوسّط $\sigma\cdot1\cdot(1-\sigma)+(1-\sigma)\cdot0=\sigma(1-\sigma)$. ومع $b=\sigma$: $\sigma(1-\sigma)(1-\sigma)+(1-\sigma)(0-\sigma)(-\sigma)=\sigma(1-\sigma)$، كما قالت المبرهنة.
+\item يكتب $999$ مكانًا قبل الجواب، فالصعود $1000$ مرّة والعمق $6\times1000=6000$. ومن يركّب زوجًا زوجًا يلزمه $\lceil\log_21000\rceil=10$ جولات، أكثر من $6$ طوابق، ولو اتّسع كلّ طابق لجدول الـ$3600$ سطر.
+\item نعم في تجربتنا الصغيرة: بعد $k=4$ يصير $\eps$ صغيرًا، فيصير $\lam^{32}$ كبيرًا، والمعادلة \eqref{eq:round} تعطي نزولًا بالمربّع. لا تنسَ أن يتّسع ترقيم الأماكن في الصفحة لـ$k=32$ منذ البداية، وأن تمتحن كلّ مرحلة على أسئلتها.
+\end{enumerate}
+
+\section*{معجم الأسماء}
+الرموز: \en{A} المعاجم الموحّدة (\en{ALECSO})، و\en{D} مجمع دمشق، و\en{C} مجمع القاهرة، و\en{S} معجم «سوار» لمصطلحات الذكاء الاصطناعيّ \cite{arabterm}. والشرطة: لا مدخل في المعاجم، فنذكر الاسم الإنجليزيّ معه.
+\begin{center}\small\begin{tabular}{@{}rllrll@{}}\toprule
+الاسم & \en{English} & & الاسم & \en{English} &\\\midrule
+تسلسل الأفكار & \en{chain of thought} & \en{S} & الاتّساق الذاتيّ & \en{self-consistency} & \en{S}\\
+التعلّم التعزيزيّ & \en{reinforcement learning} & \en{S} & تدرّج السياسة & \en{policy gradient} & \en{S}\\
+التعلّم المنهجيّ & \en{curriculum learning} & \en{S} & المكافأة & \en{reward} & \en{S}\\
+متباينة معالجة المعطيات & \en{data processing inequality} & \en{--} & العمق المتسلسل & \en{serial depth} & \en{--}\\
+التباين & \en{variance} & \en{A} & التحيّز & \en{bias} & \en{S}\\
+تبديلة & \en{permutation} & \en{A} & المناقلة & \en{transposition} & \en{D}\\
+المبدِّل & \en{commutator} & \en{D} & زمرة حَلولة & \en{solvable group} & \en{D}\\
+معادلة من الدرجة الخامسة & \en{quintic equation} & \en{A, D} & قاعدة بايز & \en{Bayes' rule} & \en{D, S}\\
+تجميعيّ & \en{associative} & \en{A} & السياسة & \en{policy} & \en{S}\\
+\bottomrule
+\end{tabular}\end{center}
+
+\begin{thebibliography}{99}\begin{english}\small
+\bibitem{kojima} T. Kojima, S. S. Gu, M. Reid, Y. Matsuo, Y. Iwasawa, \emph{Large language models are zero-shot reasoners}, NeurIPS (2022), abstract: MultiArith 17.7\% to 78.7\%, \href{https://arxiv.org/abs/2205.11916}{arXiv:2205.11916}.
+\bibitem{wei} J. Wei \emph{et al.}, \emph{Chain-of-thought prompting elicits reasoning in large language models}, NeurIPS (2022), \href{https://arxiv.org/abs/2201.11903}{arXiv:2201.11903}.
+\bibitem{cover} T. M. Cover, J. A. Thomas, \emph{Elements of Information Theory}, 2nd ed. (Wiley, 2006), section 2.8.
+\bibitem{merrill} W. Merrill, A. Sabharwal, \emph{The expressive power of transformers with chain of thought}, ICLR (2024), \href{https://arxiv.org/abs/2310.07923}{arXiv:2310.07923}.
+\bibitem{li} Z. Li, H. Liu, D. Zhou, T. Ma, \emph{Chain of thought empowers transformers to solve inherently serial problems}, ICLR (2024), \href{https://arxiv.org/abs/2402.12875}{arXiv:2402.12875}.
+\bibitem{feng} G. Feng \emph{et al.}, \emph{Towards revealing the mystery behind chain of thought: a theoretical perspective}, NeurIPS (2023), \href{https://arxiv.org/abs/2305.15408}{arXiv:2305.15408}.
+\bibitem{liu} B. Liu, J. T. Ash, S. Goel, A. Krishnamurthy, C. Zhang, \emph{Transformers learn shortcuts to automata}, ICLR (2023), \href{https://arxiv.org/abs/2210.10749}{arXiv:2210.10749}.
+\bibitem{barrington} D. A. Barrington, \emph{Bounded-width polynomial-size branching programs recognize exactly those languages in $\mathrm{NC}^1$}, J. Comput. Syst. Sci. \textbf{38}, 150 (1989).
+\bibitem{wang} X. Wang \emph{et al.}, \emph{Self-consistency improves chain of thought reasoning in language models}, ICLR (2023), \href{https://arxiv.org/abs/2203.11171}{arXiv:2203.11171}.
+\bibitem{o1} OpenAI, \emph{Learning to reason with LLMs} (12 September 2024), \href{https://openai.com/index/learning-to-reason-with-llms/}{openai.com}.
+\bibitem{star} E. Zelikman, Y. Wu, J. Mu, N. D. Goodman, \emph{STaR: bootstrapping reasoning with reasoning}, NeurIPS (2022), \href{https://arxiv.org/abs/2203.14465}{arXiv:2203.14465}.
+\bibitem{bengio} Y. Bengio, J. Louradour, R. Collobert, J. Weston, \emph{Curriculum learning}, ICML (2009).
+\bibitem{lightman} H. Lightman \emph{et al.}, \emph{Let's verify step by step} (2023), \href{https://arxiv.org/abs/2305.20050}{arXiv:2305.20050}.
+\bibitem{williams} R. J. Williams, \emph{Simple statistical gradient-following algorithms for connectionist reinforcement learning}, Machine Learning \textbf{8}, 229 (1992).
+\bibitem{r1} DeepSeek-AI, \emph{DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning}, Nature \textbf{645}, 633 (2025), \href{https://arxiv.org/abs/2501.12948}{arXiv:2501.12948}.
+\bibitem{turpin} M. Turpin, J. Michael, E. Perez, S. R. Bowman, \emph{Language models don't always say what they think: unfaithful explanations in chain-of-thought prompting}, NeurIPS (2023), \href{https://arxiv.org/abs/2305.04388}{arXiv:2305.04388}.
+\bibitem{chen} Y. Chen \emph{et al.}, \emph{Reasoning models don't always say what they think} (2025), \href{https://arxiv.org/abs/2505.05410}{arXiv:2505.05410}.
+\bibitem{brown} J. Brown-Cohen, D. Lindner, R. Shah, \emph{Quantifying the necessity of chain of thought through opaque serial depth} (2026), \href{https://arxiv.org/abs/2603.09786}{arXiv:2603.09786}.
+\bibitem{arabterm} arabterm, multilingual technical dictionaries (ALECSO and the academies), data set, CC BY 4.0. \href{https://huggingface.co/datasets/forzagreen/arabterm}{huggingface.co/datasets/forzagreen/arabterm}.
+\end{english}\end{thebibliography}
+\end{document}

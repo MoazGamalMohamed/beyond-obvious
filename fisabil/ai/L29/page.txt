@@ -1,0 +1,17 @@
+title | خطوة خطوة: لماذا يصيب النموذج أكثر إذا كتب؟ | Step by step: why a model is right more often if it writes
+question | النموذج نفسه بالأوزان نفسها يصيب أكثر بكثير إذا كتب خطواته قبل الجواب، مع أنّ الخطوات لا تأتيه بمعلومة. فماذا تعطيه الكتابة؟ وماذا نفعل بأخطاء الطريق؟ وهل يتعلّم خطوات صحيحة من جوابه الأخير وحده؟ | The same model with the same weights is right far more often if it writes its steps before the answer, although the steps bring no information. What does writing give it? What do we do about errors on the way? And can it learn right steps from its last answer alone?
+needs | التباين والتحيّز من المحاضرة العاشرة، والإنتروبيا وسلسلة ماركوف من التاسعة عشرة، وبرج الثالثة والعشرين، والمفاجأة قاعدةَ تقييم من الثامنة والعشرين | Variance and bias from Lecture 10, entropy and Markov chains from Lecture 19, the tower of Lecture 23, the surprise as a scoring rule from Lecture 28
+result | لعبة الأكواب الخمسة: آلة بطابق واحد تكتب مكان الكرة بعد كلّ تبديل لم تخطئ في خطوة واحدة من عشرين ألف سؤال؛ والآلة التي تجيب فورًا، بأربعة طوابق وأربعة أضعاف الدروس، تهبط إلى الحظّ بعد بضعة تبديلات | The five-cup game: a one-floor machine that writes the place of the ball after every swap made no mistake in twenty thousand questions; the one that answers at once, with four floors and four times the lessons, falls to luck after a few swaps
+result | الخطوات لا تضيف معلومة (متباينة معالجة المعطيات)؛ تضيف عمقًا متسلسلًا: من L طابقًا إلى L(m+1). وخمسة أكواب هي أصغر عدد لا نعرف له عددًا ثابتًا من الطوابق يكفي | The steps add no information (data-processing inequality); they add serial depth, from L floors to L(m+1). Five is the smallest number of cups for which no fixed number of floors is known to be enough
+result | احتمال الجواب مجموع احتمالات الطرق التي تنتهي إليه؛ والتصويت يمحو خطأ القرعة (التباين) ولا يمحو الجهل (التحيّز) | The probability of an answer is the sum over the roads that end at it; voting removes the error of the draw (variance) and not ignorance (bias)
+result | من يُبقي المحاولات التي صحّ آخرها فقط ينزل خطأ خطوته من ε إلى ε(1−λ^(k−1))/(1+4λ^k)، بقانون دقيق تقع عليه النقاط المقيسة؛ والوصفة حالة خاصّة من تدرّج السياسة | Keeping only the attempts whose last answer is right lowers the step error from ε to ε(1−λ^(k−1))/(1+4λ^k), an exact law on which the measured points lie; the recipe is a special case of the policy gradient
+result | في لعبتنا الخطوات المكتوبة هي سبب الجواب، نبرهن ذلك بتغييرها؛ وفي النماذج الضخمة قد تكون حسابًا ينفع لا اعترافًا | In our game the written steps are the cause of the answer, shown by changing them; in large models they can be a useful calculation and not a confession
+contents | النصّ الكامل مع المبرهنات وبراهينها، والأشكال، ومسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with theorems and proofs, figures, problems with detailed solutions, a glossary with sources, references
+code | لعبة الأكواب كاملة: الآلتان، والتصويت، والتعلّم من الجواب الأخير، وتغيير الخطوات باليد، وكلّ الفحوص | The whole cup game: both machines, the votes, learning from the last answer, changing the steps by hand, and every check
+chapter | اللغز: جملة واحدة | The puzzle: one sentence
+chapter | لعبة الأكواب | The game of the cups
+chapter | معلومة أم وقت؟ | Information or time?
+chapter | أخطاء وأصوات | Errors and votes
+chapter | يتعلّم من النتيجة وحدها | Learning from the last answer alone
+chapter | هل هذا هو السبب؟ | Is this the real reason?
+chapter | السبّورة كلّها | The whole board

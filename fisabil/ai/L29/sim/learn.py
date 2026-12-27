@@ -2,12 +2,13 @@
 A careless teacher writes the places of the ball for questions of k swaps, and every step of his goes wrong with probability eps0 = 0.2 (to one of the 4 other cups, by dice).
 1. Imitation: the machine learns his pages. The entropy rule of Lecture 28 says that it copies his error rate too.
 2. Rounds: the machine writes a chain for each of M new questions; a chain is kept only if its LAST place is right (nobody looks at the steps); the machine learns the kept chains; again.
-   Theory (notes, eq. (round)): with x = 1 - 5 eps/4 (what one step leaves of the knowledge of the place), a kept chain has the step error  eps' = eps (1 - x^(k-1)) / (1 + 4 x^k)."""
+   Theory (notes, eq. (round)): a step keeps the place with chance lam = 1 - 5 eps/4 and otherwise forgets it (one of the 5 cups by lot), so a kept chain has the step error
+   eps' = eps (1 - lam^(k-1)) / (1 + 4 lam^k)."""
 import json, sys, time
 from cups import *
 
 
-def rule(e, k): x = 1 - 1.25 * e; return e * (1 - x ** (k - 1)) / (1 + 4 * x ** k)
+def rule(e, k): lam = 1 - 1.25 * e; return e * (1 - lam ** (k - 1)) / (1 + 4 * lam ** k)
 
 
 def wrong_steps(p0, S, A):
