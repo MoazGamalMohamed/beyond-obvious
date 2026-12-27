@@ -53,6 +53,7 @@ The theorems of the notes appear in the comparison, never in the calculation. la
 | wire.py: sharp impurities, N_phi = 1; 10 | 0.77; 4.5 | 0.84; 5.1 (first order in the impurities) |
 | jet.py: omega_c tau = 3: R_m; R_e, ordinary metal of constant resistivity | 4.59; 0.169 | 4.59; 0.169 |
 | jet.py: what is left of the resistivity at the highest field: bismuth; Na3Bi; GdPtBi | above 1; 0.09; 0.39 | authors for Na3Bi: 0.092 at 10 T |
+| problems.py: two lanes with leakage between a hot and a cold end: heat over charge, in (k_B/e)^2 | 3.290 | pi^2/3 = 3.290 (Wiedemann and Franz) |
 | problems.py: width of the neutral pion from the anomaly, in eV | 7.75 | 7.76 (Bernstein and Holstein), measured 7.80 +- 0.12 |
 
 The pipe: H. B. Nielsen and M. Ninomiya, Phys. Lett. B 130, 389 (1983). Weak fields: D. T. Son and B. Z. Spivak, Phys. Rev. B 88, 104412 (2013). The pion: S. L. Adler, Phys. Rev. 177, 2426 (1969); J. S. Bell and R. Jackiw, Nuovo Cimento A 60, 47 (1969); I. Larin and others, Science 368, 506 (2020).

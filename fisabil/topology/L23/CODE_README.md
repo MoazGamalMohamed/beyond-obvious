@@ -16,7 +16,7 @@ Needed: Python 3 with numpy, scipy, matplotlib. For the PDF also XeLaTeX (the Ar
 | sim/arc.py | the Chern number of every slice; the line on the wall; closed paths round the shadows; the broken crystal of Lecture 22; the fence that breaks while one parameter is turned | J, the energy u on the outermost cell, the list of paths, the range of the mass |
 | sim/trip.py | a packet on the wall of a plate in a magnetic field, moved by the Schroedinger equation; the levels of plates of different thickness | L = cells along the ring (field 1/L flux quanta per tile), W = thickness |
 | sim/knob.py | the arrow of the magnet is turned up from 0 to 2: places of the points, Hall conductivity of one floor, gap | the list of J |
-| sim/problems.py | eight independent tests of the theorems and of the answers of the problems | the ranges of the random numbers |
+| sim/problems.py | nine independent tests of the theorems and of the answers of the problems | the ranges of the random numbers |
 | sim/pack.py | packs the results for the pictures of the film; computes only the map of the top face of the broken crystal | |
 | notes/figs.py | the ten figures, theory as lines, simulation as points | colours, ranges |
 | notes/notes.tex | the written lecture with all proofs, ten problems and their solutions | |
@@ -55,6 +55,7 @@ The theorems of the notes appear in the comparison, never in the calculation. ta
 | problems.py: 5 values of J: signs at the eight special points against the number of points, differ in | 0 | 0 |
 | problems.py: 24 films of a few floors: Chern number against the number of singular values below J, differ in | 0 | 0 |
 | problems.py: Hall vector of 8 crystals from 72 slices, largest difference in e^2/h per cell | 0.06 | 0 |
+| problems.py: electrons that one flux quantum takes away from a floor, for the flux 1/12, 1/24, 1/48 in every cell: the slope of the axion angle | 0.367, 0.392, 0.406 | 0.420 for a weak field |
 | problems.py: a tap on top of a drain, 40 perturbations: gap with a fourfold rotation; without | below 1e-10; 0.02 to 0.43 | 0; not 0 |
 
 The touching of two levels: J. von Neumann and E. P. Wigner, Phys. Z. 30, 467 (1929); C. Herring, Phys. Rev. 52, 365 (1937). No tap without a drain: H. B. Nielsen and M. Ninomiya, Nucl. Phys. B 185, 20 (1981).
