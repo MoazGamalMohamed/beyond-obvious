@@ -1,0 +1,64 @@
+1|Two networks. The same size, the same text, the same question: what is the next letter? The first got ninety-nine out of a hundred right. The second: fifty-one.
+2|Then we told both of them: write. Which of them writes words?
+3|The second! As for the first, it wrote a soup of letters.
+4|It was cheating. The next letter is written in front of it on the page. And whoever reads the answer does not learn the question.
+5|Today we cover the answer, and put everything that we built into one machine. It is the architecture that ChatGPT is built on.
+6|So we have three questions. How do we cover the future?
+7|Where does the text enter the machine, and where does it leave?
+8|And how many weights are in it, and where are they?
+101|What do we want now? That every word sees only what comes before it.
+102|Like a reader who puts a sheet of paper on the line, and moves it word by word. Guess, then move, then see.
+103|The first attempt: we compute the weights of the look, then erase the weights of the future. But the sum is no longer one. And the scores of the future went into the division, so something of it leaked.
+104|So we cover before the exponential. In place of the score of the future we write minus infinity. The exponential makes it zero. Then we divide by what is left. So the sum is always one.
+105|The physicist reads it like this: the score is minus the energy. So this is a state whose energy has no end. A wall that nobody crosses.
+106|And this is the equation. Attention as we knew it, with one table added. Zero for the past and for the word itself, and minus infinity for what comes after it. It is called the causal mask.
+107|Why causal? Because the cause comes before the effect. We tried it. We changed one letter in the middle of the page. Every answer after it changed. And every answer before it stayed as it was, to the last digit!
+108|You throw a stone into a pond. The wave comes after the stone, never before it. In physics every response is a sum over the past alone. And this is our own equation.
+109|And the whole tower is causal. The first floor sees only the past. The second looks at a past that knows only its own past. And so on, up to the roof.
+110|And the cover brings a gift. A page of sixty-four letters is sixty-four lessons, in one computation. Every place asks: what comes after me? And it does not see the answer.
+201|What do we want now? To follow a sentence from door to door.
+202|At the door there is text, and the network knows only numbers. Do we give every word a number? In our text there are four hundred thousand different words, and almost half of them came only once. And Zarambuq is not among them!
+203|Or do we give every letter a number? Thirty-six letters are enough for every word in the world. But the text gets long. And the price of looking is the square of its length.
+204|Between the two there is a trick from compression programs. We ask: which two neighbours meet most often? Alif and lam, more than three million times. So we glue them, and count them as one piece. Then we ask again.
+205|Ya and ta marbuta. Then: al, with the mim. Then: fi. After five thousand glueings a word is less than two pieces. And we never told it what a root is, or what a prefix is!
+206|And Zarambuq? It enters, in small pieces. So no word is unknown any more. The trick is called byte pair encoding. And the piece is called a token.
+207|Let us be fair. The table of GPT-2 learned from a text that is mostly English. So an English sentence: nine pieces. The same sentence in Arabic: thirty-four! The new tables are fairer.
+208|Then every number takes its arrow from the table of arrows. And we add to it the arrow of the place. We used to have clocks. Here it is a second table, which the network learns.
+301|What do we want now? That the arrow becomes a word.
+302|The arrows passed through all the floors. Level, then look at what has passed, then add. Level, then think, then add. And at the top there is one arrow for every place.
+303|So we ask the whole table: who resembles this arrow? A dot product with the arrow of every piece. So every piece has a score. Then the softmax, and every piece has a probability.
+304|And the table is the same at both doors. Through it we entered, and through it we leave. Like one key that opens the door from both sides.
+305|And this is the whole machine, in four lines. Enter. Then look and think on every floor. Then leave. There is nothing in it that we did not build with our own hands.
+306|And because every floor adds and does not erase, we can ask the arrow on its way: if you left now, what would you say?
+307|At the door the arrow says the letter it came in with, because the table is the same. After the first floor: a guess. Then the surprise falls floor after floor. At the end of "al-arabi", the ta marbuta appears on the second floor, and grows stronger up to the roof.
+308|This look is called the logit lens.
+401|What do we want now? That the machine learns, and then writes.
+402|Before learning it prefers no letter to another. So its surprise is the logarithm of the number of signs: five and a quarter. We measured: five and a third. This is the first check for anyone who builds a network.
+403|We trained both networks for six thousand lessons. The one without the cover went down to almost zero, the covered one to two and a half. But at the last place, where there is no answer in front of them, the covered one got fifty out of a hundred right, and the other thirty-six.
+404|And how does it write? We give it a beginning. The last place says what comes next. We choose a piece, glue it on, and repeat. What it writes now, it reads a moment later. This is called autoregressive generation.
+405|A question. At every new word, do we compute the whole page again?
+406|No! And this is the second gift of the cover. The past does not know what came after it, so it does not change. We compute its keys and values once, and we keep them.
+407|So to write five hundred and twelve letters, five hundred and twelve arrows enter the tower, instead of a hundred and thirty-one thousand. And the answer is the same. This is called the KV cache.
+408|Writing like this has a price. What is written cannot be erased. So if it makes a mistake in a word, it goes on from the mistake.
+501|What do we want now? To count the weights of a real machine.
+502|GPT-2, the year two thousand and nineteen. The table of pieces: fifty thousand pieces, each with an arrow of seven hundred and sixty-eight numbers. Thirty-eight and a half million.
+503|The looking: twenty-eight million. The thinking: fifty-seven. The rest is small. So the total is a hundred and twenty-four million weights. Our program counted them, and got the same number!
+504|And GPT-3? Change only four numbers. The floors, the length of the arrow, the heads, and the window. Then the total is a hundred and seventy-five billion. And the program is the same!
+505|The law of size is simple. Double the floors, and the weights double. Double the length of the arrow, and they become four times as many.
+506|ChatGPT was built on a sister of this machine, and then learned how to answer. That is a coming lesson. How many weights are in it? That was not published.
+507|Did the architecture change afterwards? Some pieces did: the clocks turn inside the look, and the levelling is simpler. The skeleton stayed: cover, look, think, add.
+508|And the cover is not for everyone. Whoever wants to understand a finished text reads both sides. That is how the model BERT was built: it hides a word in the middle and asks about it. The cover is for those who write.
+601|This is the whole board. And we return to our three questions.
+602|How do we cover the future? Minus infinity, before the exponential. Then every word becomes a lesson, and the past stays as it is.
+603|Where does the text enter and leave? Through one table. A piece becomes an arrow, and an arrow looks for a piece.
+604|And where are the weights? In the twelve squares. A third looks, and two thirds think. And four numbers make the small one and the giant.
+605|And the thread that ties them: whoever wants to predict the future must cover it first.
+606|We open the ledger of debts. How to cover the future: paid. And a debt that waits: the machine is complete, but its weights are drawn by lot. Who will teach it?
+607|Close the notebook now. Three questions from memory.
+608|The first: why do we cover before the softmax, and not after it?
+609|The second: one page, and a thousand lessons. How?
+610|The third: why can we keep the keys of the past?
+611|If you answered them in your own words, the lecture is yours. And if you stumbled, you know which minute to go back to.
+612|In the file of the lecture there are all the proofs, problems with their solutions, and the complete machine in less than sixty lines.
+613|And in the next lecture we sit in front of it, and teach it Arabic, from the first line to the first sentence.
+614|Until then, if you sit in an exam, cover the answer sheet. See you there.
