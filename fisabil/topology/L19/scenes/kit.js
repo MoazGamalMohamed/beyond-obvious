@@ -17,7 +17,7 @@ export const plate = (X, Y, W, H, u, o = {}) => { const a = o.a ?? 1; if (a <= 0
 export const PLOT = (() => { const L = []; for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) if (Math.abs(i + j) <= 2 && Math.abs(i - j) <= 4) L.push([i, j]); return L; })();
 export const copy = (V, S, v, o = {}) => { const up = v > 0, u = Math.min(1, Math.abs(v)); fount3(V, PLOT, S, v, { z: o.z ?? 1.3, a: o.a ?? 1, bond: up ? '#b9a566' : '#5f86b8', sheet: o.sheet ?? 1 }); if ((o.arrows ?? 0) > 0 && u > .04) { const L = [], l = 2.3 * u; for (const [i, j] of PLOT) if ((i + 2 * j + 40) % 3 === 0) { const x = (i - j) * S3 / 2 * S, y = (i + j) * 1.5 * S, c = [x, y, up ? .1 : .1 + l]; L.push([V.p(c)[2], () => arrow3(V, c, [0, 0, up ? 1 : -1], l, { foot: 1, w: 1.7, c: up ? UP : DN, a: o.arrows })]); } paint(L); } };
 // ---------- the bands of the sheet seen from its border (strip.py): energies of the inside as a filled region, the two lines of the upper border coloured by their arrow ----------
-const SL = SIM.slow, KS = SL.k, mixN = (a, b, u) => a == null || b == null ? null : lerp(a, b, u);
+const SL = SIM.slow || {}, KS = SL.k || [], mixN = (a, b, u) => a == null || b == null ? null : lerp(a, b, u);
 export const slowAt = (name, u) => { const L = SL[name], k = cl(u) * (L.length - 1), i = Math.min(L.length - 2, Math.floor(k)), s = k - i, a = L[i], b = L[i + 1]; return { inside: a.inside.map((r, j) => r.map((v, n) => lerp(v, b.inside[j][n], s))), lines: a.lines.map((l, j) => l.map((r, m) => r.map((v, n) => mixN(v, b.lines[j][m][n], s)))) }; };
 export const bands = (X0, Y0, W, H, r, o = {}) => {
   const E = o.E ?? 1.1, x = k => X0 + W * k / TAU, y = e => Y0 + H / 2 - H / 2 * e / E, a = o.a ?? 1, p = o.p ?? 1; if (a <= 0) return { x, y };

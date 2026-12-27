@@ -58,14 +58,14 @@ def one(q):
 if __name__ == '__main__':
     from multiprocessing import Pool
     Q = 'quick' in sys.argv; t0 = time.time(); say = lambda *a: print(f'{time.time() - t0:5.1f} s ', *a, flush=True); rnd = lambda r: {k: round(float(x), 4) for k, x in r.items()}
-    ds = [55., 73.] if Q else [55., 57., 58., 59., 60., 61., 62., 63., 64., 65., 66., 68., 70., 73., 76.]; J = [dict(kind='thick', d=d, seed=s) for d in ds for s in ((0,) if Q else (0, 1, 2))]
-    J += [dict(kind='map', d=d, seed=0, wave=0) for d in ([73.] if Q else [55., 73.])] + [dict(kind='seven', d=73., seed=0, seventh=True)] + ([] if Q else [dict(kind='clean', d=73.), dict(kind='common', d=73., seed=0, dd=D), dict(kind='nowhisper', d=73., seed=0, dz=0.), dict(kind='narrow', d=73., seed=0, W=30)])
+    ds = [55., 73.] if Q else [55., 57., 58., 59., 60., 61., 62., 63., 64., 65., 66., 68., 70., 73., 76.]; J = [dict(kind='thick', d=d, seed=s, **({} if s else {'wave': 0})) for d in ds for s in ((0,) if Q else (0, 1, 2))]
+    J += [dict(kind='seven', d=73., seed=0, seventh=True)] + ([] if Q else [dict(kind='clean', d=73.), dict(kind='common', d=73., seed=0, dd=D), dict(kind='nowhisper', d=73., seed=0, dz=0.), dict(kind='narrow', d=73., seed=0, W=30)])
     with Pool(int(sys.argv[sys.argv.index('jobs') + 1]) if 'jobs' in sys.argv else 3) as p: R = p.map(one, J, chunksize=1)
     out = dict(size=[160, 60], step=A, hill=HILL, dz=DZ, thick=[]); say(len(R), 'devices solved')
     for d in ds:
         r = [read(np.array(q['T'])) for q in R if q['kind'] == 'thick' and q['d'] == d]; m = [q['m'] for q in R if q['kind'] == 'thick' and q['d'] == d][0]; out['thick'].append(dict(d=d, m=m, each=r)); say('%.1f nm  m = %+5.1f meV:' % (d / 10, 1e3 * m), rnd({k: np.mean([x[k] for x in r]) for k in ('G', 'up', 'down', 'sixth', 'third')}))
     for q in R:
         if q['kind'] in ('clean', 'common', 'nowhisper', 'narrow'): out[q['kind']] = read(np.array(q['T'])); say(q['kind'], rnd(out[q['kind']]))
-        if q['kind'] == 'map': out.setdefault('map', []).append(dict(d=q['d'], w=q['w'], T=q['T']))
+        if 'w' in q: out.setdefault('map', []).append(dict(d=q['d'], w=q['w'], T=q['T']))                        # where the electrons that came in through wire 1 are, one picture for every thickness
         if q['kind'] == 'seven': V = volts(np.array(q['T']), 1, 4); out['seven'] = dict(up=V[1] - V[2], left=V[1] - V[6], right=V[6] - V[2], down=V[5] - V[4]); say('seventh wire between 2 and 3: meter 2-3 %.4f (ring: 6/7 = .8571), 6-5 %.4f (ring: 4/7 = .5714)' % (V[1] - V[2], V[5] - V[4]))
     json.dump(out, open(sys.argv[1], 'w')); say('done')
