@@ -3,7 +3,7 @@ import * as B from 'board'; import { K, M, A, put, line, dot, ring, arc, arrow, 
 export * from 'kit'; export * from 'arrows'; export * from 'plots';
 export const INK = '#22303a', PAPER = '#efe5c8', WOOD = '#8a6a4c';
 export const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n);
-export const TITLE = [A`جلسة المسائل الأولى`, A`عدّوا بالعين`, A`قفزة بثلاثة`, A`درجة أقصر من الكمّ`, A`أكبر تيّار`, A`الهاتف المكسور`, A`غشاء أرقّ من ذرّة`, A`دوّامات داخل السلك`, A`ثلاث عادات`], TAB = [A`ما نعرف`, A`ما نريد`, A`نحلّ`, A`نشكّ`];
+export const TITLE = [A`جلسة المسائل الأولى`, A`عدّوا بالعين`, A`قفزة بثلاثة`, A`درجة أقصر من الكمّ`, A`أكبر تيّار`, A`الهاتف المكسور`, A`طبقة أرقّ من ذرّة`, A`دوّامات داخل السلك`, A`ثلاث عادات`], TAB = [A`ما نعرف`, A`ما نريد`, A`نحلّ`, A`نشكّ`];
 export const badge = (n, x, y, r) => { dot(x, y, r, K.y); num(n, x, y + r * .62, r * 1.75, { al: 'c', c: K.k }); };
 export const pg = (step, n, goal, o = {}) => {                                  // step 0..3 = tab that is lit, -1 = none, 4 = all done; n = number of the problem, 0 and 8 = opening and end
   B.board(); const p = n > 0 && n < 8; if (p) badge(n, 1822, 45, 27); put(TITLE[n], p ? 1776 : 1850, 62, 50, { c: K.y });

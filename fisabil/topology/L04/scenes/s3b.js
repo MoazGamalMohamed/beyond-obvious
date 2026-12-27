@@ -9,7 +9,7 @@ const DEG = (v, x, y, z, c) => { num(Math.round(v), x, y, z, { al: 'r', c }); pu
 // ---- 321: no quantum hands in the cup ----
 const cupq = () => {
   const t = B.T; page(P3, A`نريد: سرّ الكوب`); const s = pop('321', -.05, .5), X = 620; if (s > 0) group(X, 880, s, () => { rrect(-330, -8, 660, 30, 8, '#8a6a4c'); rrect(-330, 20, 660, 12, 4, '#5f4632'); cup(0, 0, 3.0, -.35 + .10 * Math.sin(t * 1.4)); }); for (const [dx, dy, c, i] of [[-170, 330, UPC, 0], [170, 290, DNC, 1]]) { const k = pop('321', 'w5', .6), u = io(cl(k)); if (k > 0) { clock(X + dx * u, lerp(560, dy, u), 118, .82, (i ? 1 : -1) * t * 1.6, c, { s: Math.max(.2, k) }); const z = pop('321', 'w9', .4); if (z > 0) cross(X + dx, dy, 96 * z); } }
-  wr(A`والكوب؟`, 1850, 420, 150, '321', 'w4', { c: K.y }); wr(A`ليس فيه عقارب كمّيّة`, 1850, 660, 92, '321', 'w5');
+  wr(A`والكوب؟`, 1850, 420, 150, '321', 'w4', { c: K.y }); wr(A`ليس فيه سعات كمّيّة`, 1850, 660, 92, '321', 'w5');
 };
 
 // ---- 322-323: four numbers, squares that sum to one, two opposite points ----

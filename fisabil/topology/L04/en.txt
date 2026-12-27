@@ -23,10 +23,10 @@
 107|Each of them has an amplitude. The square of the length of the amplitude is the probability that we hear its answer.
 1071|This rule connects the wave with what the counter counts. It is called the Born rule.
 108|Why are the two probabilities not enough? Remember the crystal: two ways, one of them wipes out the other. Probabilities do not wipe each other out.
-109|So the amplitude is a complex number. We draw it as the hand of a clock: it has a length and an angle. Two hands may agree, or they may oppose each other.
-110|So the state is two hands, that is four numbers. How many of them do we really see?
+109|So the amplitude is a complex number. We draw it like the hand of a clock: it has a length and an angle. Two amplitudes may agree, or they may oppose each other.
+110|So the state is two amplitudes, that is four numbers. How many of them do we really see?
 111|The sum of the two probabilities is one. This removes one number.
-112|And if we turn both hands together by the same angle, no answer changes. This removes another number.
+112|And if we turn both amplitudes together by the same angle, no answer changes. This removes another number.
 113|We call it the common phase, and it cannot be seen. Remember this sentence. We will hold it to account in a moment.
 114|Two numbers remain. Two numbers draw a surface. Which one?
 115|We divide the second amplitude by the first. The common phase disappears, and one complex number remains. This is its place on the sheet.
@@ -36,7 +36,7 @@
 1181|The centre of the sheet goes up to the north pole. The further we move from the centre, the more the arrow comes down towards the south.
 119|It is the ball of directions itself! The first state in the north, the second in the south, and every mixture has its place. It is called the Bloch sphere.
 120|We write the two amplitudes with the angle of the arrow. Watch this half: the arrow uses the whole angle, the amplitude uses half of it.
-1201|The first angle is how far the arrow comes down from the pole. The second is its turn around the axis, and it is the difference between the two clock hands.
+1201|The first angle is how far the arrow comes down from the pole. The second is its turn around the axis, and it is the difference between the angles of the two amplitudes.
 121|Why? Up and down are two orthogonal states: ninety degrees between them. But on the ball they are two poles: one hundred and eighty.
 122|Keep this half in mind. In it lies the secret of the two turns.
 123|And what does the arrow say to someone who measures? If we ask the atom along the direction of its arrow, it always answers: up.
@@ -46,12 +46,12 @@
 127|Asking along three directions gives us the whole arrow: each component is the probability of up minus the probability of down.
 128|This ball is not only for the electron. In the ammonia molecule, the nitrogen atom is above the triangle or below it.
 129|In the atomic clock, two states of a caesium atom. In the quantum computer, a circuit with two states. We change the name, and the ball stays.
-130|A question: two hands of equal length. We turn the second one alone, one full turn. Where does the arrow of the state walk?
-131|Along the equator, once. The difference between the two hands is the angle around the ball.
+130|A question: two amplitudes of equal length. We turn the second one alone, one full turn. Where does the arrow of the state walk?
+131|Along the equator, once. The difference between the angles of the two amplitudes is the angle around the ball.
 132|We know where the state lives. What moves it? In physics the answer is always the same: the energy.
 201|What do we want now? We want the energy of something with two states. How many numbers do we need to write it down?
 202|In the quantum world the energy is not one number but a table of numbers, which we call a matrix. Ours is the smallest one possible: four entries.
-203|On the diagonal, the energy of each state on its own. Off the diagonal, the bridge that takes us from the first to the second. This matrix is the Hamiltonian.
+203|On the diagonal, the energy of each state on its own. Off the diagonal, the coupling that takes us from the first to the second; we call it the bridge. This matrix is the Hamiltonian.
 204|The bridge there is like the bridge back: the same length, and the opposite angle. Otherwise probability would be lost with time.
 205|Let us count: two numbers on the diagonal, and two numbers in the bridge. Four in all.
 206|One of them lifts both states together, so it makes no difference between them. Three numbers remain. And three make an arrow!
@@ -65,33 +65,33 @@
 213|So the ground state, the cheap one, opposes the arrow of the energy. The excited state, the expensive one, is parallel to it.
 214|It is like a stubborn compass: it rests only when it looks opposite to the arrow.
 215|What is the arrow of the energy in nature? For the electron and the neutron, it is the magnetic field.
-216|In the quantum circuit, three knobs that the researcher turns by hand. We will call everything we can change a knob. Books call it a parameter.
+216|In the quantum circuit there are three knobs that the researcher turns by hand. The number that each knob sets is called a parameter.
 217|A question: the components of the arrow of the energy are three, zero and four. What is the gap?
 218|Its length is five, so the gap is ten.
 219|And if its length is zero? The two energies touch, and the direction is lost. It is the zero we have known since our first meeting. We will come back to it.
 220|Now we have two arrows: the arrow of the state, and the arrow of the energy. What happens if they are not on one line?
 301|What do we want now? We want to see how the arrow of the state moves with time.
-302|Schrödinger's equation says something simple: the energy is the speed at which the hand turns. The state with the higher energy has the faster hand.
+302|Schrödinger's equation says something simple: the energy is the speed at which the amplitude turns. The amplitude of the state with the higher energy turns faster.
 303|We turn the ball until its north pole is on the arrow of the energy. Then the two poles are the two states: the expensive one and the cheap one.
-304|The energy of the first is plus, so its hand turns to the right. The energy of the second is minus, so its hand turns to the left. At the same speed.
-305|The two lengths do not change, so the arrow comes no closer to the pole and goes no further away. The difference between the hands grows, so the arrow turns around the pole.
+304|The energy of the first is plus, so its amplitude turns to the right. The energy of the second is minus, so its amplitude turns to the left. At the same speed.
+305|The two lengths do not change, so the arrow comes no closer to the pole and goes no further away. The angle between the two amplitudes grows, so the arrow turns around the pole.
 306|It is a spinning top! The arrow of the state turns around the arrow of the energy. This is Larmor precession.
 307|Its speed is the gap, over h bar.
 308|This turning sets the clocks of the world. The second is more than nine billion turns of the arrow of a caesium atom.
 309|In the hospital, the arrows of the protons turn in the water of our bodies. The machine picks up their signal and draws the picture.
-310|Now we stop the time. The arrow has finished one full turn. Where have the two hands arrived?
+310|Now we stop the time. The arrow has finished one full turn. Where are the two amplitudes now?
 311|The first turned half a turn to the right, the second half a turn to the left. The difference between them is one turn.
 312|So each of them now points opposite to its first direction. That is, the state has become minus itself!
-313|The ball does not see this. The minus hit both hands together, and the common phase cannot be seen.
+313|The ball does not see this. The minus hit both amplitudes together, and the common phase cannot be seen.
 314|Unless there is someone to compare with! In the crystal, the second way did not pass the magnet.
 315|One, and minus one: the sum is zero. That is why the count fell.
-316|After two turns, both hands complete their turns. The state is back as it was, and the count is back at the top.
+316|After two turns, both amplitudes complete their turns. The state is back as it was, and the count is back at the top.
 317|We add the two waves and take the square. The count then depends on half the angle. This is the half we kept in mind.
-3171|The one is the way that did not pass through the field. Next to it is the other way: its clock hand has turned by half the angle.
-318|Let us test this from the beginning. In the computer a neutron with two hands passes through the field, and we solve Schrödinger's equation step by step.
+3171|The one is the way that did not pass through the field. Next to it is the other way: its amplitude has turned by half the angle.
+318|Let us test this from the beginning. In the computer a neutron with two amplitudes passes through the field, and we solve Schrödinger's equation step by step.
 319|At the first turn it falls to zero, and at the second it returns to the top. Exactly as in Grenoble.
-320|So who is the owner of the arrow? It is the pair of clock hands. It is called a spinor.
-321|But what has the cup to do with this? There are no quantum hands in the cup!
+320|So who is the owner of the arrow? It is the pair of amplitudes. It is called a spinor.
+321|But what has the cup to do with this? There are no quantum amplitudes in the cup!
 322|The secret is in the rotation itself. Every rotation can be written with four numbers whose squares add up to one. So the rotations live on a ball in a world with four dimensions.
 3221|The first is the cosine of half the angle. The other three are the direction of the axis, multiplied by the sine of the half. Books call it a quaternion.
 323|And every rotation has two opposite points: the four numbers, and minus the four numbers.
@@ -102,30 +102,30 @@
 328|This number is of a kind we have not seen yet. It does not ask how many. It asks: odd or even? It will come back in Lecture 21.
 329|And we have left a question behind us: when does the arrow of the energy become zero?
 401|What do we want now? We want to know when the two energies touch. Only there is the direction lost, and only there can the protected number change. This touching is called a degeneracy.
-402|We begin with one knob. We turn it, and the two energies come closer. Without the bridge they would cross.
+402|We begin with one parameter. We change it, and the two energies come closer. Without the bridge they would cross.
 403|But the narrowest bridge is enough. Watch: they come closer, then they bend, then they part!
-4031|The knob brings the two energies closer, and the bridge prevents them from touching. The narrowest they get is twice the bridge.
+4031|The parameter brings the two energies closer, and the bridge prevents them from touching. The narrowest they get is twice the bridge.
 404|Like two goats on a narrow path. They meet and do not touch. But they swap their bells!
 405|The cheap state was up, and became down. The energies did not cross, but the two states swapped places. This is an avoided crossing.
 406|Why do they not touch? Because the gap is the length of an arrow. And the length is not zero unless its three components vanish together.
-407|Three equations, and we have one knob!
+407|Three equations, and we have one parameter!
 408|Imagine a fly in a room, and in the room one grain hanging in the air. Does the fly hit it? Hardly ever.
-409|One knob draws a line, and the line passes beside the grain. Two knobs draw a surface, and the surface passes beside it too.
-410|But three knobs fill the room. And whoever fills the room reaches the grain.
-411|This is what von Neumann and Wigner wrote about a century ago: for two energies to touch, three knobs are needed.
+409|One parameter draws a line, and the line passes beside the grain. Two parameters draw a surface, and the surface passes beside it too.
+410|But three parameters fill the room. And whoever fills the room reaches the grain.
+411|This is what von Neumann and Wigner wrote about a century ago: for two energies to touch, three parameters are needed.
 4111|A material has millions of states. But the touching happens between two of them, and the rest is far away. That is why we say: two levels are enough.
-412|Unless nature helps us. If all the numbers in the matrix were real, one component would die, and two knobs would do. We will see this in graphene.
+412|Unless nature helps us. If all the numbers in the matrix were real, one component would die, and two parameters would do. We will see this in graphene.
 413|Do we believe this counting of equations? We fill the matrix by throwing dice, a million times. And we ask: how often do we find the gap narrower than a given limit?
 414|We make the limit half of what it was, and the number falls by a factor of eight. Two times two times two: one factor for each equation.
 415|And the real matrices? A factor of four. The slope on the graph counts the equations.
 416|This means that neighbouring energies shy away from each other. This is level repulsion.
-417|And in experiment? In Budapest, they trapped two electrons in a thin wire. The three knobs: the magnetic field, along its three directions.
+417|And in experiment? In Budapest, they trapped two electrons in a thin wire. The three parameters: the magnetic field, along its three directions.
 418|In most directions, the gap stays open. It closes only at two points: a field, and its opposite.
 419|And this is their matrix in our computer. We walk through the space of the field, and we colour the gap. Two points, no more.
 420|A question: we change the wire a little. Does the gap open at the two points?
 421|No. The two points move, and do not disappear. So what guards them?
 501|What do we want now? In front of us is a closed box. We want a number that tells us whether there is a touching point inside, without opening the box.
-502|We give each knob its own axis. Then a point in this space is one setting of the three knobs. And the box is a ball made of such points.
+502|We give each parameter its own axis. Then a point in this space is one setting of the three parameters. And the box is a ball made of such points.
 503|On the surface of the ball the gap is open. So the arrow of the energy has a direction at each of its points.
 504|And the directions live on the ball of directions. So we have a closed cloth wrapped around a ball. How many times does it cover it?
 505|We know this question! It is the same covering number that counted the knots of the magnet.
@@ -137,22 +137,22 @@
 511|Then how does it die? As the vortex dies: when it meets a point opposite to it.
 512|Watch it in the computer: plus one, and minus one. They come closer, they meet, and then the gap opens everywhere.
 513|But the two points of Budapest have plus one each. The sum is two. So they will not die if they meet.
-514|Has this number been measured? Yes. In Santa Barbara, in 2014, in the quantum circuit with the three knobs.
+514|Has this number been measured? Yes. In Santa Barbara, in 2014, in the quantum circuit with the three parameters.
 515|They turned the arrow of the energy from pole to pole, slowly. The arrow of the state followed it, but it was deflected a little to the side.
 516|They added up all the deflection, and out came the covering number! Why? This is a debt we write down, and we pay it in Lecture 7.
 517|Then they shifted the ball until the touching point was outside it. And the number jumped from one to zero.
-518|And this is our simulation, with the same knobs and the same time. The jump is in its place. And the slower we go, the sharper it becomes.
+518|And this is our simulation, with the same parameters and the same time. The jump is in its place. And the slower we go, the sharper it becomes.
 519|This number has a famous name, and we will live with it for a long time: the Chern number.
-520|And when the knob becomes the momentum of the electron, this number will tell us where Klitzing's number came from.
+520|And when the parameter becomes the momentum of the electron, this number will tell us where Klitzing's number came from.
 601|This is the whole board. On it are the three ideas we want to stay with you.
-602|First: for everything that has two states in the quantum world, its arrow lives on a ball. Remember the two hands and the string of the bag.
-603|Its physical meaning: what is measured is the difference between the two hands. What happens to both together cannot be seen.
+602|First: for everything that has two states in the quantum world, its arrow lives on a ball. Remember the two amplitudes and the string of the bag.
+603|Its physical meaning: what is measured is the difference between the angles of the two amplitudes. What happens to both together cannot be seen.
 604|Second: the arrow makes a turn, and the state makes half of it. Remember the cup.
 605|Its physical meaning: after one turn, the sign of the wave flips. And only someone who compares can see it.
-606|Third: touching needs three knobs, and the covering number guards it. Remember the fly and the grain.
+606|Third: touching needs three parameters, and the covering number guards it. Remember the fly and the grain.
 607|Its physical meaning: energies repel each other, so touching is rare. But once it exists, it does not go away on its own.
 608|Now the ledger of debts. We have paid the promise of our last meeting: why the arrow of the electron lives on a ball.
-609|And we have added two debts: why the arrow follows slow knobs, and why its deflection adds up to an integer. All the proofs are in the file.
+609|And we have added two debts: why the arrow follows slowly changing parameters, and why its deflection adds up to an integer. All the proofs are in the file.
 610|Answer from memory. Why does the amplitude use half the angle?
 611|Because the two orthogonal states lie at two poles.
 612|And why did the neutron see what the ball does not see?
@@ -163,10 +163,10 @@
 617|The second is from Budapest: two points that move and do not disappear. The third is from Santa Barbara: the number that jumped.
 618|The fourth is from 2025, and it asks a pretty question: we turned a body, one rotation after another, until we got lost. How does it come back to where it was?
 619|The answer is like the cup: repeat the whole sequence twice, after multiplying all its angles by one number.
-620|Why twice? Coming back the first time is three equations. But half a turn is one equation, and one knob is enough. And two halves make a turn!
+620|Why twice? Coming back the first time is three equations. But half a turn is one equation, and one parameter is enough. And two halves make a turn!
 621|With the lecture comes its file: all the proofs, the simulation, and the problems with their solutions.
-622|In our next meeting we enter the crystal. There, nobody turns the knobs. The electron turns them itself.
-623|Its knob is its momentum. From the atom to the crystal, we will build the way step by step. See you then.
+622|In our next meeting we enter the crystal. There, nobody changes the parameters. The electron changes them itself.
+623|Its parameter is its momentum. From the atom to the crystal, we will build the way step by step. See you then.
 9104|The Stern-Gerlach experiment.
 9119|The Bloch sphere.
 9203|The Hamiltonian.

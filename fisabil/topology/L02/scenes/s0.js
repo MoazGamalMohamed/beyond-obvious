@@ -47,10 +47,10 @@ const nobel = () => {                                                     // 012
 
 // ---- 013-014 ----
 const proof = () => {
-  const t = B.T; B.board(); const lose = io(linT(w('013', 8), w('013', 11) + .4)), qm = pop('014', 'w6', .5), sh = 0;
+  const t = B.T; B.board(); const lose = io(linT(w('013', 8), w('013', 12) + .4)), qm = pop('014', 'w6', .5), sh = 0;
   // right: arrows that try to agree
   const X = 1400; wr(A`برهان`, X, 196, 96, '013', 'w6', { al: 'c', c: K.w }); alpha(fade('013', .08), () => field(X, 500, 7, 5, 104, (x, y, i, j) => { const r = rng(i * 7 + j * 31 + 5), a = r() * TAU, b = r() * TAU; return .5 + lose * (1.15 * Math.sin(x * .8 + t * .7 + 1) + .8 * Math.cos(y * .9 - t * .5) + .5 * Math.sin(t * (1 + r()) + a)) + .05 * Math.sin(t * 2 + b); }, { l: 80, w: 7, h: 25 }));
-  term(A`النظام`, A`order`, 1850, 852, 66, '013', 'w9', { f2: 'w10' }); note(A`أن تتّفق الأسهم كلّها، مهما ابتعدت`, 1850, 930, '013', 'w9', { z: 52, c: K.w }); wr(A`لا يظهر أبدًا فوق الصفر المطلق`, 1850, 1020, 66, '013', 'w11', { c: K.o });
+  term(A`النظام`, A`order`, 1850, 852, 66, '013', 'w9', { f2: 'w11' }); note(A`أن تتّفق الأسهم كلّها، مهما ابتعدت`, 1850, 930, '013', 'w9', { z: 52, c: K.w }); wr(A`لا يظهر أبدًا فوق الصفر المطلق`, 1850, 1020, 66, '013', 'w12', { c: K.o });
   // left: the jump
   alpha(on('014', -.03) ? 1 : .42 * fade('013', -.05), () => { const a = axes(150, 300, 560, 440, [0, 1.6, 0, 5], { p: 1 }); const Tc = .95, P = [[a.X(1.55), a.Y(0)], [a.X(Tc), a.Y(0)]]; for (let j = 0; j <= 40; j++) { const T = lerp(Tc, .02, j / 40); P.push([a.X(T), a.Y(rho(Tc, T))]); } line(P, { c: K.c, w: 7 }); line([[a.X(Tc), a.Y(0)], [a.X(Tc), a.Y(UL * Tc)]], { c: K.y, w: 14, glow: on('014', 'w8') ? 2 : 0 }); }); wr(A`تجربة: شيء قفز`, 430, 852, 66, '014', 'w1', { al: 'c' });
   if (qm > 0) group(840, 560, qm, () => put(A`؟`, 0, 60, 300, { al: 'c', c: K.y })); wr(A`فما الذي قفز؟`, 430, 985, 84, '014', 'w6', { al: 'c', c: K.y });
