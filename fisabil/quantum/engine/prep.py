@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
-FONT = os.environ.get('FONTS', '/home/user/work/fonts/')
+FONT = os.environ.get('FONTS', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', ''))
 PATHS, PIX = [], {}
 
 
