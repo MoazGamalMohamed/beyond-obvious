@@ -2,6 +2,7 @@
 # Started by a change of fisabil/topology/voice_cpu.json on the course branch:
 #   {"jobs": [{"name": "l01", "lectures": ["L01"], "takes": 8, "keep": 3, "machines": 12, "ids": {"L01": [..]} (optional), "first": 0 (optional), "shares": [0, 3] (optional: only these)}, ...]}
 # The jobs are done in this order, twelve machines at a time; the takes of a share are in the artifact NAME-SHARE as soon as it is ready.
+# "after": [RUN, ...] beside "jobs" lets the whole list wait until these earlier runs have at most two machines at work and none waiting.
 name: topology_voice_cpu
 on:
   push:
@@ -9,10 +10,11 @@ on:
     paths: ["fisabil/topology/voice_cpu.json"]
 permissions:
   contents: read
+  actions: read
 jobs:
   plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     outputs:
       list: ${{ steps.p.outputs.list }}
     steps:
@@ -20,6 +22,23 @@ jobs:
         with:
           sparse-checkout: fisabil/topology/voice_cpu.json
           sparse-checkout-cone-mode: false
+      - name: Wait for the earlier runs
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          python3 -u - <<'P'
+          import json, os, time, urllib.request
+          runs = json.load(open('fisabil/topology/voice_cpu.json')).get('after', [])
+          def state(r):
+              q = urllib.request.Request(f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{r}/jobs?per_page=100", headers={'Authorization': 'Bearer ' + os.environ['TOKEN']})
+              return [j['status'] for j in json.load(urllib.request.urlopen(q, timeout=60))['jobs'] if j['name'] != 'plan']
+          while runs:
+              try:
+                  s = sum((state(r) for r in runs), []); work, wait = s.count('in_progress'), sum(x not in ('in_progress', 'completed') for x in s); print(time.strftime('%H:%M'), work, 'at work', wait, 'waiting')
+                  if s and wait == 0 and work <= 2: break
+              except Exception as e: print(time.strftime('%H:%M'), repr(e)[:200])
+              time.sleep(90)
+          P
       - id: p
         run: |
           python3 - <<'P' >> "$GITHUB_OUTPUT"
