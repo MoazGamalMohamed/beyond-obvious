@@ -3,9 +3,10 @@ For each budget C: the exam surprise at the end of each training against log10 N
 Then straight lines through log N_opt and log D_opt against log C: N_opt ~ C^a, D_opt ~ C^b; for C = 6 N D exactly, a + b = 1.
 Errors of a and b: refit with each budget's parabola through its points left out one at a time (jackknife), so the spread says how much one training moves the answer."""
 import glob, json, math, sys, numpy as np
-R = {}
+R = {}; CUT = []
 for f in glob.glob(f'{sys.argv[1]}/**/c*_L*d*.json', recursive=True):
     r = json.load(open(f)); c = f.split('/')[-1].split('_')[0][1:]; D = r['steps'] * r['batch'] * r['T']
+    if r['log'][-1]['step'] < r['steps']: CUT.append(f.split('/')[-1]); continue      # stopped by the 6-hour limit of the computer before its last step: its learning rate never reached the end of its schedule
     R.setdefault(c, []).append(dict(N=r['weights'], D=D, L=r['L'], d=r['d'], val=r['log'][-1]['val'], best=min(u['val'] for u in r['log']), C=6 * r['weights'] * D + 6 * r['L'] * r['T'] * r['d'] * D))
 def vertex(P):
     x = np.log10([p['N'] for p in P]); y = np.array([p['val'] for p in P]); a, b, c = np.polyfit(x, y, 2)
@@ -22,4 +23,5 @@ if len(B) >= 2:
     lL = np.log10([b['L_opt'] for b in B]); g, g0 = np.polyfit(lc, lL, 1)
     O['fits'] = dict(a=a, a0=a0, b=bb, b0=b0, sum=a + bb, loss_slope=g, loss0=g0)
 print(json.dumps({c: dict(N_opt=b.get('N_opt'), L=b['L_opt'], n=len(b['points']), DN=b.get('D_over_N')) for c, b in O['budgets'].items()}, indent=1)); print(O['fits'])
+O['cut'] = CUT; print('cut, not used:', CUT)
 json.dump(O, open(sys.argv[2], 'w'), indent=1)
