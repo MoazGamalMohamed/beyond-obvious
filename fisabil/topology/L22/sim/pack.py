@@ -16,7 +16,19 @@ def film(face, V0, R0, n=40, N=256, x=(-50, 46), y=48):
     F = np.array(run(face, V0, R0, N, frames=n)[1]); g = grid(N)[0]; i = (g >= x[0]) & (g <= x[1]); j = abs(g) <= y; F = F[:, i][:, :, j].transpose(0, 2, 1); t = table(F, .5, np.quantile(F[0], .9995)); return dict(n=n, nx=int(i.sum()), ny=int(j.sum()), x=list(x), y=y, d=t['d'])
 
 
-out = dict(trip=dict(kz=[q['kz'] for q in C['trip']], y=[r(q['y']) for q in C['trip']], gap=[q['gap'] for q in C['trip']], apart=[q['apart'] for q in C['trip']]))
+def threads(T):
+    """places of the two packets, step by step (whole numbers of cells do not count) -> for every sheet two lines without jumps, and neighbouring sheets with the same names for them"""
+    out = []; near = lambda a, b: a + np.rint(b - a)
+    for S in T:
+        S = np.array(S); L = [S[0]]
+        for q in S[1:]: L.append(min((np.array([near(q[i], L[-1][0]), near(q[1 - i], L[-1][1])]) for i in (0, 1)), key=lambda c: abs(c - (2 * L[-1] - L[-2] if len(L) > 1 else L[-1])).sum()))
+        L = np.array(L).T
+        if out: L = min(([L[i] + np.rint((out[-1][0] - L[i]).mean()), L[1 - i] + np.rint((out[-1][1] - L[1 - i]).mean())] for i in (0, 1)), key=lambda c: abs(np.array(c) - out[-1]).sum())
+        out.append(np.array(L))
+    return out
+
+
+out = dict(trip=dict(kz=[q['kz'] for q in C['trip']], y=[r(q) for q in threads([q['y'] for q in C['trip']])], gap=[q['gap'] for q in C['trip']], apart=[q['apart'] for q in C['trip']]))
 out['dice'] = dict(kinds=C['kinds'], thrown=len(C['dice']), open=sum(q['gap'] > .02 for q in C['dice']), broken=[sum(bool(q['rule']) == 0 and q['gap'] > .02 for q in C['dice']), sum(bool(q['rule']) == 0 and q['gap'] <= .02 for q in C['dice'])])
 out['block'] = {k: dict(W=table(W[k]['W'], .5), faces=r(W[k]['faces'], 2)) for k in ('strong', 'broken', 'weak')}
 out['maps'] = {k: dict(table(q['D'], .5), pairs=q.get('pairs')) for k, q in X['maps'].items() if k in ('strong 001', 'strong 110', 'strong 111', 'corner 001', 'pile 001', 'pile 110', 'broken 001')}
