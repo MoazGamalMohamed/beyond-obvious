@@ -807,9 +807,9 @@ def opens(T):
 
 
 def music_moves(T):
-    """One track: heard through the door until it opens, holds its breath before the wall bursts, stops dead at the second knocks, comes back with the last one."""
+    """One track: heard through the door until it opens, holds its breath before the wall bursts, leaves the joke in the class alone, stops dead at the second knocks, comes back with the last one."""
     return [("cut", -.1, T.k[0][0] + .02), ("muffle", 0, opens(T) + .10), ("lift", T.w(6), T.we(6) + .8), ("cut", T.w(8) - .20, T.we(8) + .22), ("lift", T.we(8) + .22, T.w(9) - .1), ("cut", T.w(22) - .10, T.w(22, 1) + .44), ("lift", T.w(22, 1) + .44, T.w(11) - .2),
-            ("lift", T.we(11) - .3, T.we(11) + .2), ("cut", T.w(12, 1) - .05, T.w(12, 2)), ("lift", T.w(25) - .7, T.w(27) - .2), ("cut", T.w(28, 1) - .02, T.w(13) - .25), ("cut", T.k[1][0] - .12, T.k[2][0] + .04),
+            ("lift", T.we(11) - .3, T.we(11) + .2), ("cut", T.w(12, 1) - .05, T.w(12, 2)), ("lift", T.w(25) - .7, T.w(25) - .1), ("lift", T.we(26), T.w(27) - .2), ("cut", T.w(27, 3) - .04, T.w(13) - .25), ("cut", T.k[1][0] - .12, T.k[2][0] + .04),
             ("lift", T.k[2][0], T.dur)]
 
 
@@ -844,8 +844,8 @@ def sfx(T):
     out += [("whoosh", d - .10, -3), ("boing", d + .36, -7), ("thud", d + .30, -6), ("ding", w(24) + .02, -7), ("whoosh", w(25) - .16 - .52, 0)]
     out += [("whoosh", w(25, i) - .16, -8) for i in (0, 2, 4)] + [("pop", w(25, i) + .16, -2) for i in (0, 2, 4)]
     d = w(26) - .12                                       # the three cards move over, the fourth one and the address arrive
-    out += [("whoosh", d - .02, -6), ("pop", d + .40, 0), ("ding", d + .50, -5)]
-    out += [("boing", w(27, 1) - .10, -6), ("pop", w(27, 1) - .06, -4), ("thud", w(27, 1) + .34, -4), ("boing", w(28, 1) + .98, -9)]
+    out += [("whoosh", d - .02, -6), ("pop", d + .40, -7), ("ding", d + .62, -9)]
+    out += [("boing", w(27, 1) - .10, -6), ("pop", w(27, 1) - .06, -4), ("thud", w(27, 1) + .34, -9), ("boing", w(28, 1) + .98, -9)]
     out += [("dig", w(13) + .15, -9), ("dig", w(13) + .50, -9), ("pop", w(13, 2) - .02, -2), ("tick", w(13, 3) + .30, 5), ("ding", w(13, 3) + .32, -5)]
     e = T.k[2][0]
     out += [("boom", e, 3), ("pop", e + .25, -1), ("pop", e + .47, -1), ("pop", e + .60, -1), ("pop", e + .73, 0), ("whoosh", e + .38, -1), ("boing", e + .50, -6), ("boing", e + 1.06, -7), ("ding", e + 1.55, -6)]

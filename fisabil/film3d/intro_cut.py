@@ -472,7 +472,7 @@ def frontier(T_, clips, t, t0, t1):
 COURSES = [("atom", "ميكانيكا الكمّ", "37 درسًا", "متاح الآن", .5), ("cell", "الذكاء الاصطناعي", "28 محاضرة", "من يناير 2027", .5), ("ball", "المادة الطوبولوجية", "32 محاضرة", "من يناير 2027", .5),
            ("qubit", "الحوسبة الكمّيّة", "", "قيد الإعداد", .5)]         # right to left; clip, title, two facts, where to cut the clip
 RUQ = os.path.join(HERE, "jobs", "INTRO", "ArefRuqaa-Bold.ttf")
-CW, CH, CP = 540, 800, 590                                  # a card: width, height, height of its picture
+CW, CH, CP = 540, 826, 590                                  # a card: width, height, height of its picture
 SITE = "fisabilalilm.com"
 
 
@@ -491,12 +491,12 @@ def course_face(i):
     size = 90
     while ImageFont.truetype(RUQ, size * q).getlength(title, direction="rtl") > (CW - 56) * q:
         size -= 2
-    y = CP + (CH - CP) * .35
+    y = CP + 66
     d.text((CW * q / 2, y * q), title, font=ImageFont.truetype(RUQ, size * q), fill=(255, 208, 96, 255), anchor="mm", direction="rtl", language="ar")
     if a:
-        F.text(im, (CW * q * .755, (CP + 156) * q), a, 45 * q, CREAM)
-        d.ellipse((CW * q * .545 - 5 * q, (CP + 159) * q, CW * q * .545 + 5 * q, (CP + 169) * q), fill=(236, 176, 72, 255))
-    F.text(im, (CW * q * (.29 if a else .5), (CP + 156) * q), b, 45 * q, (132, 226, 214))
+        F.text(im, (CW * q * .755, (CP + 178) * q), a, 45 * q, CREAM)
+        d.ellipse((CW * q * .545 - 5 * q, (CP + 181) * q, CW * q * .545 + 5 * q, (CP + 191) * q), fill=(236, 176, 72, 255))
+    F.text(im, (CW * q * (.29 if a else .5), (CP + 178) * q), b, 45 * q, (132, 226, 214))
     return im.resize((CW, CH), Image.LANCZOS)
 
 
@@ -559,8 +559,10 @@ def courses(T_, clips, t, t0, t1):
         a, b = 1560 - 600 * i, 1636 - 450.7 * i
         x = a + (b - a) * g if i < 3 else b
         x = -CW * .7 + (x + CW * .7) * q
-        y = (446 if i < 3 else 480) + (34 * g if i < 3 else 0) + 5 * math.sin(1.7 * lt + 1.3 * i)
+        y = (439 if i < 3 else 478) + (39 * g if i < 3 else 0) + 5 * math.sin(1.7 * lt + 1.3 * i)
         kk = round(k if i < 3 else .75, 3)
+        if x + CW * kk / 2 < 2:                           # still wholly outside the picture
+            continue
         put(im, memo(("csh", kk), lambda: card_shadow(kk)), x, y)
         put(im, course_card(clips, i, lt - on[i], kk), x, y)
     p = pop(seg(lt, more + .40, more + .66))
