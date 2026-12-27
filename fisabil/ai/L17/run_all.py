@@ -1,7 +1,7 @@
 """run_all.py: the whole computer part of Lecture 17 in one run: data, simulations, figures, written notes.
    python run_all.py [OUT]            everything, about forty minutes
    python run_all.py [OUT] stored     no simulation: figures and notes from the full results kept in the folder results
-Everything lands in OUT (default: out): ask, facts, small, twin, problems (.json) and the arrows (arrows.npz), the figures as PDF and PNG, notes.pdf. The text (Arabic Wikipedia) is brought once from its source into data/.
+Everything lands in OUT (default: out): ask, facts, small, stiff, twin, problems (.json) and the arrows (arrows.npz), the figures as PDF and PNG, notes.pdf. The text (Arabic Wikipedia) is brought once from its source into data/.
 To change the experiment, change the numbers named in CODE_README.md in the files in sim/ and run this again.
 Needs Python 3 with numpy, torch, matplotlib, pyarrow. The PDF also needs XeLaTeX; without it this last step is skipped."""
 import glob, os, shutil, subprocess, sys, time
@@ -13,7 +13,7 @@ def run(title, *cmd, cwd=None):
     t = time.time(); print('\n== ' + title, flush=True); subprocess.run([str(c) for c in cmd], check=True, cwd=cwd); print('   %.0f s' % (time.time() - t), flush=True)
 
 
-SIM = lambda n: os.path.join(HERE, 'sim', n); IN = lambda n: os.path.join(OUT, n + '.json'); NAMES = ('ask', 'facts', 'small', 'twin', 'problems')
+SIM = lambda n: os.path.join(HERE, 'sim', n); IN = lambda n: os.path.join(OUT, n + '.json'); NAMES = ('ask', 'facts', 'small', 'stiff', 'twin', 'problems')
 if stored:
     for n in NAMES: shutil.copy(os.path.join(HERE, 'results', n + '.json'), OUT)
 else:
@@ -22,6 +22,7 @@ else:
     run('words and their numbers', sys.executable, SIM('words.py'), os.path.join(DATA, '0.parquet'), DATA)
     run('neighbours', sys.executable, SIM('pairs.py'), DATA)
     run('the end of the game, theorem against counts', sys.executable, SIM('small.py'), DATA, IN('small'))
+    run('every pair as a spring', sys.executable, SIM('stiff.py'), DATA, IN('stiff'))
     run('the big game', sys.executable, SIM('arrows.py'), DATA, A, '300')
     for n in ('ask', 'facts', 'problems'): run(n, sys.executable, SIM(n + '.py'), DATA, A, IN(n))
     run('invented words', sys.executable, SIM('twin.py'), DATA, IN('twin'))
