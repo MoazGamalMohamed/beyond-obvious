@@ -1,0 +1,601 @@
+% notes.tex: written notes of Lecture 24 (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\dv}{\mathbf d}\newcommand{\sv}{\boldsymbol\sigma}\newcommand{\up}{|{\uparrow}\rangle}\newcommand{\dn}{|{\downarrow}\rangle}\newcommand{\ii}{\mathrm i}\newcommand{\ee}{\mathrm e}\newcommand{\px}{\partial_x}\newcommand{\py}{\partial_y}\newcommand{\dd}{\mathrm{d}}\newcommand{\sgn}{\operatorname{sgn}}\newcommand{\oc}{\omega_{\mathrm c}}\newcommand{\Bv}{\mathbf B}\newcommand{\Ev}{\mathbf E}\newcommand{\vv}{\mathbf v}\newcommand{\pv}{\mathbf p}\newcommand{\Av}{\mathbf A}\newcommand{\piv}{\boldsymbol\pi}\newcommand{\nel}{n_{\mathrm e}}\newcommand{\Ne}{N_{\mathrm e}}\newcommand{\NP}{N_\Phi}\newcommand{\ad}{a^\dagger}\newcommand{\lB}{\ell}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\norm}[1]{\lVert #1\rVert}\newcommand{\RH}{R_{\mathrm H}}\newcommand{\Rx}{R_{xx}}\newcommand{\VH}{V_{\mathrm H}}\newcommand{\kB}{k_{\mathrm B}}\newcommand{\Ec}{E_{\mathrm c}}\newcommand{\rv}{\mathbf r}\newcommand{\Rv}{\mathbf R}\newcommand{\xiv}{\boldsymbol\xi}\newcommand{\sq}{{\square}}\newcommand{\kk}{\mathbf k}\newcommand{\dhat}{\hat{\mathbf d}}\newcommand{\Arg}{\operatorname{Arg}}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\ph}{\varphi}\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\cF}{\mathcal F}\newcommand{\KK}{\mathbf K}\newcommand{\qv}{\mathbf q}\newcommand{\Mc}{M_{\mathrm c}}\newcommand{\ns}{n_{\mathrm s}}\newcommand{\Ah}{A_{\mathrm h}}\newcommand{\hb}{\hbar}\newcommand{\cA}{\mathcal A}\newcommand{\Pc}{\mathcal P}\newcommand{\TB}{T_{\mathrm B}}\newcommand{\so}{t_{\mathrm{so}}}\newcommand{\sH}{\sigma_{\mathrm H}}\newcommand{\bra}[1]{\langle #1|}\newcommand{\av}[1]{\langle #1\rangle}\newcommand{\TR}{\mathcal T}\newcommand{\hd}{\hat{\mathbf d}}\newcommand{\Cu}{C_{\uparrow}}\newcommand{\Cd}{C_{\downarrow}}\newcommand{\tran}{^{\mathsf T}}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\renewcommand{\topfraction}{.85}\renewcommand{\bottomfraction}{.6}\renewcommand{\textfraction}{.1}\renewcommand{\floatpagefraction}{.88}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{المادّة الطوبولوجيّة، المحاضرة 24}}\fancyhead[L]{\small\textarabic{الشذوذ الكيراليّ: أنبوب في قاع البحر}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\cE}{\mathcal E}\newcommand{\Ecv}{\boldsymbol{\mathcal E}}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries الشذوذ الكيراليّ: أنبوب في قاع البحر}\\[7pt]{\large المادّة الطوبولوجيّة (\en{Topological matter})، المحاضرة 24: البراهين والمحاكاة والمسائل}\end{center}
+\section*{خريطة المحاضرة}
+تركت لنا المحاضرة 23 دينًا. قلنا هناك إنّ عند كلّ نقطة فايل، في مجال مغناطيسيّ، إلكترونات تمشي في جهة واحدة، واستعملنا ذلك ولم نبرهنه. واليوم نبدأ من خدعة ساحر: كأسان على طاولة، إحداهما تمتلئ والأخرى تفرغ، ولا يد تمسّهما. ثمّ نحلّ معادلة نقطة فايل في مجال مغناطيسيّ، فنجد مستوى واحدًا لا رفيق له، سكّانه كلّهم في جهة واحدة. ثمّ نتبع هذا المستوى في البلّورة كلّها، فإذا مستوى الصنبور ومستوى البالوعة مستوى واحد، يمرّ من تحت البحر كأنبوب بين كأسين. فإذا دفعنا بمجال كهربائيّ انتقلت الإلكترونات فيه من نقطة إلى أخرى، وعددها في الثانية لا يعرف اسم البلّورة. هذا هو الشذوذ الكيراليّ (\en{chiral anomaly}). ثمّ نبرهن أنّ العدد نفسه يخرج من انحناء بيري حين يكون المجال ضعيفًا، وأنّ له أثرًا يقاس: مقاومة تهبط حين يكبر المجال المغناطيسيّ. وفي الخطوة الأخيرة نجلس على كرسيّ القاضي، لأنّ المعدن العاديّ يستطيع أن يخدع مقياس الجهد.
+
+% pictures: made by engine/terms.py
+وللصور التي نستعملها أسماء علميّة: الجسر هو القفز (\en{hopping}) من مكان إلى مكان، والبيت هو الخليّة الأوّليّة (\en{unit cell})، والشارع قناة الحافّة (\en{edge channel}).
+% end of the pictures
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.6cm}>{\raggedleft\arraybackslash}p{7.2cm}>{\raggedleft\arraybackslash}p{3.5cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+0 & من ملأ الكأس؟ & خدعة الكأسين، وجسيم يموت أسرع ممّا ينبغي، ومقاومة تهبط & ما الذي يجمع الثلاثة؟\\
+1 & لماذا جهة واحدة؟ & مستوى سهمه متجمّد، وميله اليد وحدها (المبرهنات \ref{thm:levels} إلى \ref{thm:count}) & من أين يأتي سكّانه؟\\
+2 & من أين السكّان؟ & من النقطة الأخرى، عبر قاع البحر، بعدد لا يعرف البلّورة (المبرهنات \ref{thm:pipe} إلى \ref{thm:jump}) & وإن كان المجال ضعيفًا؟\\
+3 & القانون في المجال الضعيف & القطب المفرد يخرج الإلكترونات بالعدد نفسه (المبرهنات \ref{thm:motion} إلى \ref{thm:five}) & أين نراه في المختبر؟\\
+4 & أين نراه؟ & مقاومة تهبط، لأنّ الضخّ يسبق التسرّب (المبرهنات \ref{thm:balance} إلى \ref{thm:lanes}) & هل نصدّق المقياس؟\\
+5 & هل نصدّقه؟ & لا نصدّق إلّا شاهدين (المبرهنات \ref{thm:drude} إلى \ref{thm:ratio}) & هل ينقسم إلكترون واحد؟ (المحاضرة 25)\\\bottomrule
+\end{tabular}\end{center}
+
+شحنة الإلكترون $-e$، و$e$ موجب. $\kk$ زخم البلّورة مقسومًا على $\hbar$، و$\mathbf k_0$ مكان نقطة فايل، و$\qv=\kk-\mathbf k_0$ البعد عنها. و$\chi=\pm1$ شحنتها، أي يدها: $\chi=+1$ صنبور لانحناء بيري (اليد اليمنى)، و$\chi=-1$ بالوعة (اليد اليسرى). $E$ الطاقة، ونقيسها من طاقة النقطة. و$\Bv$ المجال المغناطيسيّ، ومحور $z$ على اتّجاهه إلّا إذا قلنا غير ذلك. و$\Ecv$ المجال الكهربائيّ، وحرفه يختلف عن حرف الطاقة. و$\ell=\sqrt{\hbar/eB}$ الطول المغناطيسيّ. و$\phi$ الفيض الذي يمرّ في بيت واحد من الشبيكة، بوحدة كمّ الفيض $h/e$. و$\boldsymbol\sigma$ مصفوفات باولي للسهم، والسهم الصاعد $\sigma_z=+1$ والنازل $\sigma_z=-1$. و$n_\chi$ عدد الإلكترونات عند نقطة يدها $\chi$، في وحدة الحجم، نعدّه من طاقة النقطة: ما فوقها يُجمع، والمكان الفارغ تحتها يُطرح. وانحناء بيري $\cF$ للنطاق المملوء، وإشارته إشارة المحاضرات 7 و13 و23.
+
+\section{اللغز: ثلاثة أشياء لا يجمعها شيء}
+\want{أن نعرف من ملأ الكأس.}
+على طاولة الساحر كأسان فيهما ماء. يرفع عصاه، فيعلو الماء في الأولى، ويهبط في الثانية بالمقدار نفسه. ولم يمسّهما أحد. هذه خدعة، ونحن نعرف كيف نفكّها: ما نقص هنا زاد هناك، فبين الكأسين طريق لا نراه.
+
+والشيء الثاني من فيزياء الجسيمات. البيون المتعادل $\pi^0$ يموت ويخرج منه فوتونان. وكانت النظريّة قبل سنة 1969 تعطيه عمرًا نحو $10^{-13}$ ثانية \cite{bernstein}. والعمر المقيس $8.3\times10^{-17}$ ثانية \cite{primex}، أي أقصر بنحو ألف مرّة. وفي سنة 1969 وجد أدلر (\en{Stephen Adler}) \cite{adler}، ووجد بيل وياكيف (\en{John Bell, Roman Jackiw}) \cite{bj}، أنّ في الحساب القديم قانون حفظ لا تحترمه الطبيعة.
+
+والثالث قطعة معدن. في سنة 2015 أمرّ فريق من جامعة برنستون (\en{Princeton}) تيّارًا في بلّورة من بزموتيد الصوديوم $\mathrm{Na_3Bi}$، ووضعوا مجالًا مغناطيسيًّا على طول التيّار، فهبطت المقاومة \cite{xiong}. والمألوف في المعادن أنّ المجال المغناطيسيّ يحني الطرق، فتكبر المقاومة أو تبقى.
+
+سنرى أنّ الثلاثة قصّة واحدة، وأنّ الأنبوب الذي بين الكأسين هو المستوى الذي تركناه دينًا.
+\nextstep{نبدأ من الدين. نضع نقطة فايل في مجال مغناطيسيّ، ونحلّ معادلتها.}
+
+\section{الخطوة الأولى: الشارع الوحيد}\label{sec:street}
+\want{أن نجد مستويات نقطة فايل في مجال مغناطيسيّ، وأن نعرف لماذا يمشي سكّان أحدها في جهة واحدة.}
+\subsection{المستويات}
+أبسط نقطة فايل سرعتها $v$ واحدة في كلّ اتّجاه:
+\begin{equation}\label{eq:weyl}H=\chi\,\hbar v\,\boldsymbol\sigma\cdot\qv .\end{equation}
+معناها أنّ الطاقة إسقاط السهم على الزخم: في الصنبور $\chi=+1$ طاقة الإلكترون موجبة إذا كان سهمه مع زخمه، وفي البالوعة إذا كان عكسه. وفي مجال مغناطيسيّ نضع مكان $\hbar\qv$ الزخم الحركيّ $\piv=\mathbf p+e\Av$، و$\Av$ الجهد المتّجه (المحاضرة 11). ومركّبتاه العموديّتان على المجال لا تتبادلان:
+\begin{equation}\label{eq:comm}[\pi_x,\pi_y]=-\ii\hbar e B .\end{equation}
+\begin{lem}[جداء باولي]\label{thm:pauli}
+إذا كان $\mathbf a$ و$\mathbf b$ متّجهين من مؤثّرات تتبادل مع $\boldsymbol\sigma$، فإنّ $(\boldsymbol\sigma\cdot\mathbf a)(\boldsymbol\sigma\cdot\mathbf b)=\mathbf a\cdot\mathbf b+\ii\,\boldsymbol\sigma\cdot(\mathbf a\times\mathbf b)$، بشرط أن نحفظ ترتيب $\mathbf a$ قبل $\mathbf b$.
+\end{lem}
+\begin{proof}
+$\sigma_i\sigma_j$ تساوي واحدًا إذا كان $i=j$، وتساوي $\ii\sigma_k$ إذا كان $i,j,k$ على ترتيب $x,y,z$، و$-\ii\sigma_k$ إذا كان الترتيب معكوسًا. نضرب في $a_ib_j$ ونجمع.
+\end{proof}
+نطبّقها على $\mathbf a=\mathbf b=(\pi_x,\pi_y,0)$. الجداء الاتّجاهيّ ليس صفرًا، لأنّ المركّبتين لا تتبادلان: $\pi_x\pi_y-\pi_y\pi_x=-\ii\hbar eB$. فيخرج
+\begin{equation}\label{eq:square}(\sigma_x\pi_x+\sigma_y\pi_y)^2=\pi_x^2+\pi_y^2+\hbar eB\,\sigma_z .\end{equation}
+الحدّ الأوّل مربّع زخم الدوران، وقيمه من المحاضرة 11: $(2N'+1)\hbar eB$، حيث $N'=0,1,2,\dots$ عدد كموم الدوران. والحدّ الثاني يزيد $\hbar eB$ للسهم الصاعد، وينقصها للنازل. فالنازل الذي ليس معه كمّ واحد من الدوران يخسر كلّ شيء: $\hbar eB-\hbar eB=0$. هذه الحالة هي بطلة المحاضرة.
+\begin{thm}[مستويات نقطة فايل في مجال مغناطيسيّ]\label{thm:levels}
+مستويات \eqref{eq:weyl} في مجال مغناطيسيّ $B$ على اتّجاه $z$ هي
+\begin{equation}\label{eq:levels}E_{\pm N}=\pm\hbar v\sqrt{q_z^2+\frac{2N}{\ell^2}}\quad(N=1,2,\dots),\qquad E_0=-\chi\,\hbar v\,q_z .\end{equation}
+ولكلّ مستوى عند كلّ $q_z$ حالة واحدة لكلّ كمّ فيض يمرّ في المقطع، أي $eB/h$ في وحدة المساحة. وفي المستوى صفر السهم نازل دائمًا.
+\end{thm}
+\begin{proof}
+ليكن $a=\ell(\pi_x-\ii\pi_y)/\sqrt2\,\hbar$. من \eqref{eq:comm} ينتج $[a,a^\dagger]=1$، فـ $a$ درجة إلى أسفل في سلّم الدوران و$a^\dagger$ درجة إلى أعلى، كما في المحاضرة 11. وتصير المعادلة
+\[H=\chi\,\hbar v\begin{pmatrix}q_z&\sqrt2\,a/\ell\\ \sqrt2\,a^\dagger/\ell&-q_z\end{pmatrix},\]
+والصفّ الأوّل للسهم الصاعد. نكتب $|N\rangle$ لحالة فيها $N$ كمّ من الدوران. $a|N\rangle=\sqrt N\,|N-1\rangle$، فالمصفوفة تصل الصاعد الذي معه $N-1$ كمّ بالنازل الذي معه $N$، ولا تصلهما بغيرهما. وعلى هاتين الحالتين
+\[H=\chi\,\hbar v\begin{pmatrix}q_z&\sqrt{2N}/\ell\\ \sqrt{2N}/\ell&-q_z\end{pmatrix},\]
+ومستوياها في \eqref{eq:levels}. وبقيت حالة واحدة خارج الأزواج: النازل الذي معه صفر من الدوران. $a|0\rangle=0$، فلا شيء يصلها بصاعد، وطاقتها $-\chi\hbar v q_z$. وعدد الحالات في وحدة المساحة لا يعرف $q_z$، وبرهنّاه في المحاضرة 11.
+\end{proof}
+اقرؤوا البرهان مرّة ثانية بلا حروف. كي يصعد السهم يجب أن يعطي الدوران كمًّا. فلكلّ نازل معه كموم رفيق صاعد معه كمّ أقلّ. والاثنان يلعبان لعبة المستويين (المحاضرة 4): جسر بينهما، ومستويان أحدهما موجب والآخر سالب، وفجوة. ومن ليس معه شيء يعطيه لا رفيق له، فسهمه متجمّد. وحين يتجمّد السهم تصير المعادلة \eqref{eq:weyl} عددًا لا مصفوفة: $\sigma_z=-1$، والطاقة خطّ مستقيم في $q_z$. لا جذر، ولا إشارتان.
+
+وميل الطاقة سرعة:
+\begin{equation}\label{eq:oneway}v_z=\frac1\hbar\frac{\dd E_0}{\dd q_z}=-\chi\,v .\end{equation}
+فسكّان هذا المستوى كلّهم في جهة واحدة، مهما كان زخمهم: عند الصنبور يمشون عكس المجال المغناطيسيّ، وعند البالوعة معه. واسمه مستوى لانداو الكيراليّ (\en{chiral Landau level}). وقد رآه فريق من جامعة فودان (\en{Fudan}) في شنغهاي سنة 2018 في زرنيخيد النيوبيوم $\mathrm{NbAs}$ بالأشعّة تحت الحمراء: القفزات بين المستويات العاديّة تكبر مع $\sqrt B$، وقفزات المستوى الكيراليّ لا تتبع $\sqrt B$ ولا $B$ \cite{yuan}.
+
+\subsection{اليد وحدها تختار الجهة}
+سرعات البلّورة الحقيقيّة تختلف من اتّجاه إلى آخر، وفي المحاضرة 23 جمعناها في مصفوفة السرعات $V$، صفوفها $\mathbf V_x$ و$\mathbf V_y$ و$\mathbf V_z$:
+\begin{equation}\label{eq:anyV}H=\hbar\,(q_x\mathbf V_x+q_y\mathbf V_y+q_z\mathbf V_z)\cdot\boldsymbol\sigma ,\qquad \chi=\sgn\det V .\end{equation}
+\begin{thm}[أيّ مصفوفة سرعات]\label{thm:any}
+في مجال على اتّجاه $z$، لكلّ $V$ محدّدها ليس صفرًا مستوى وحيد لا رفيق له:
+\begin{equation}\label{eq:lone}E_0=-\hbar\,\frac{\det V}{|\mathbf V_x\times\mathbf V_y|}\,q_z .\end{equation}
+فجهة الشارع هي $-\chi$، ولا يؤثّر فيها شيء آخر من السرعات. والمستويات الأخرى $\pm\sqrt{E_0^2+2N\hbar^2|\mathbf V_x\times\mathbf V_y|/\ell^2}$.
+\end{thm}
+\begin{proof}
+نضع محور السهم الثالث على العمود $\hat{\mathbf n}=\mathbf V_x\times\mathbf V_y/|\mathbf V_x\times\mathbf V_y|$، ونسمّي مركّبة السهم عليه $\sigma_n$. نكتب $\mathbf V_z=\alpha\mathbf V_x+\beta\mathbf V_y+v_n\,\hat{\mathbf n}$. ونضرب في $\mathbf V_x\times\mathbf V_y$ فنجد السرعة $v_n=\det V/|\mathbf V_x\times\mathbf V_y|$. و$q_z$ عدد يتبادل مع كلّ شيء، فالحدّان $\alpha q_z$ و$\beta q_z$ يزيحان $q_x$ و$q_y$ بعددين ثابتين، ولا يغيّران المبادلة \eqref{eq:comm}، فلا أثر لهما في الطاقات. وبقي
+\[H=h_\perp+\hbar v_n\,q_z\,\sigma_n,\qquad h_\perp=(\pi_x\mathbf V_x+\pi_y\mathbf V_y)\cdot\boldsymbol\sigma .\]
+من التمهيديّة \ref{thm:pauli}، كما في \eqref{eq:square}،
+\[h_\perp^2=\sum_{i,j}(\mathbf V_i\cdot\mathbf V_j)\,\pi_i\pi_j+\hbar eB\,|\mathbf V_x\times\mathbf V_y|\,\sigma_n ,\]
+والمجموع الأوّل مربّع زخم يدور على قطع ناقص، وأصغر قيمة له $\hbar eB|\mathbf V_x\times\mathbf V_y|$، لأنّ $|\mathbf V_x\times\mathbf V_y|$ هي الجذر التربيعيّ لمحدّد المصفوفة $\mathbf V_i\cdot\mathbf V_j$. فمربّع $h_\perp$ صفر للسهم $\sigma_n=-1$ الذي ليس معه دوران، ولا يكون صفرًا لغيره. وعلى هذه الحالة $H=-\hbar v_nq_z$. وللحالات الأخرى: ليس في $h_\perp$ إلّا مركّبتا السهم العموديّتان على $\hat{\mathbf n}$، فـ $h_\perp\sigma_n=-\sigma_nh_\perp$، والحدّ المختلط في $H^2$ صفر، و$H^2=h_\perp^2+\hbar^2v_n^2q_z^2$.
+\end{proof}
+رمينا ستّين مصفوفة سرعات بالنرد، وكتبنا $\pi_x$ و$\pi_y$ مصفوفتين على 260 درجة من سلّم الدوران، وتركنا الحاسوب يجد المستويات. في الستّين كلّها مستوى وحيد، وجهته $-\chi$، وأكبر فرق عن الصيغة أصغر من $10^{-14}$. ولأنّنا نختار محور $z$ حيث نشاء، فالمبرهنة لكلّ اتّجاه للمجال.
+
+\subsection{برهان بالعدّ}
+البرهان السابق احتاج إلى المعادلة قرب النقطة. وهذا برهان لا يحتاج إليها. من المحاضرة 23، شريحة البلّورة عند $k_z$ ثابت عازل على صفيحة، وله عدد تشيرن $C(k_z)$، ولا يتغيّر إلّا عند نقاط فايل، ويزيد عندها بـ $\chi$. ومن المحاضرة 14، صيغة ستريدا \cite{streda}: عدد الحالات المملوءة في كلّ بيت من الشريحة، تحت طاقة في الفجوة، هو
+\begin{equation}\label{eq:streda}n=C\,\phi+s ,\end{equation}
+و$s$ عدد صحيح لا يتغيّر مع $\phi$، فهو عدد النطاقات المملوءة بلا مجال.
+\begin{thm}[العدّ يفرض الشارع]\label{thm:count}
+بين شريحتين على جانبي نقطة شحنتها $\chi$ يعبر الطاقةَ التي نعدّ تحتها $\chi$ من المستويات، صافيًا، من أعلى إلى أسفل حين يكبر $k_z$. فإذا كان $\chi=+1$ فالعابر واحد وميله سالب، وإذا كان $\chi=-1$ فميله موجب.
+\end{thm}
+\begin{proof}
+$s$ واحد على الجانبين، لأنّ عدد النطاقات المملوءة بلا مجال واحد على الخريطة كلّها. و$C$ على اليمين أكبر بـ $\chi$. فمن \eqref{eq:streda} عدد الحالات المملوءة على اليمين أكبر بـ $\chi\phi$ في كلّ بيت. والعدد لا يتغيّر إلّا إذا عبر مستوى تلك الطاقة، وفي كلّ مستوى لانداو $\phi$ من الحالات في كلّ بيت. فالعابر $\chi$ من المستويات.
+\end{proof}
+معنى هذا البرهان أنّ الشارع ليس صدفة في معادلة بسيطة. هو الفرق بين عددين صحيحين على جانبي النقطة، فلا يزول ما دام الفرق قائمًا. ونقطة شحنتها 2 لها شارعان (المسألة 7).
+
+\fig{.60}{ladder.pdf}{البلّورة التي بنيناها في المحاضرة 23 (العمارة، $J=1$)، في مجال على طول الخطّ الذي يصل نقطتيها. الطاقات بوحدة الجسر القويّ $t_2$، والأطوال بوحدة طول البيت. \en{(a)} المستويات $E(k_z)$ عند $\phi=1/24$. النقاط الرماديّة من مصفوفة البلّورة كلّها، والخطّ الملوّن صيغة المستوى صفر $E_0$ في \eqref{eq:pipe}: برتقاليّ عند الصنبور $\chi=+1$، وأزرق عند البالوعة $\chi=-1$. \en{(b)} أعداد البلّورة مقسومة على صيغ \eqref{eq:levels}: ميل المستوى صفر عند الصنبور، وأوّل مستوى دائر $E_1$ (المتوسّط الهندسيّ للموجب والسالب). كلاهما يبلغ الواحد حين يصغر الفيض $\phi$. \en{(c)} عدد الحالات المملوءة $n$ في كلّ بيت من شريحتين. الخطّان صيغة ستريدا \eqref{eq:streda} بعدد تشيرن $C=0$ و$C=-1$.}{fig:ladder}
+والشكل \ref{fig:ladder} يرى الأشياء الثلاثة في بلّورة كاملة، لا قرب النقطة وحدها. اللوحة \en{(a)} فيها عند كلّ نقطة خطّ واحد يقطع الفجوة. واللوحة \en{(b)} تقيس الميل والسلّم، وتقول إنّ الفرق عن الصيغة يزول مع المجال الصغير. واللوحة \en{(c)} تعدّ: عند $k_z=0$ حالتان مملوءتان في كلّ بيت، مهما كان الفيض. وعند $k_z=\pi$ ينقص العدد بمقدار $\phi$ تمامًا.
+\nextstep{عند الصنبور مستوى ينزل، وعند البالوعة مستوى يصعد. فإلى أين يذهب الأوّل بعد أن ينزل، ومن أين يأتي الثاني؟}
+\section{الخطوة الثانية: الأنبوب الخفيّ}\label{sec:pipe}
+\want{أن ندفع سكّان الشارعين بمجال كهربائيّ، ونعرف من أين يأتون وإلى أين يذهبون.}
+\subsection{مستوى واحد يمرّ من تحت البحر}
+نعود إلى عمارة المحاضرة 23، ومعادلتها قرب محورها $k_x=k_y=0$ هي
+\begin{equation}\label{eq:building}H=s\,(k_x\sigma_y-k_y\sigma_x)\,\tau_z+\bigl(t_1+\tfrac12t_3k^2+t_2\cos k_z\bigr)\,\tau_x+t_2\sin k_z\,\tau_y-J\sigma_z ,\qquad k^2=k_x^2+k_y^2 .\end{equation}
+$\boldsymbol\tau$ مصفوفات باولي للغرفتين، أي لوجهي الطابق. والحدّ الأوّل مخروطا الوجهين، و$t_1$ و$t_2$ جسرا القفز داخل الطابق وبين الطوابق، و$t_3$ الجسر المائل، و$J$ المغناطيس. والأطوال بوحدة طول البيت، والطاقات بوحدة $t_2$. وفي حالتنا $J=1$، والصنبور عند $k_z=-K$، والبالوعة عند $+K$، و$\cos K=(J^2-t_1^2-t_2^2)/2t_1t_2$.
+\begin{thm}[المستوى صفر في البلّورة كلّها]\label{thm:pipe}
+في مجال على طول $z$ للعمارة \eqref{eq:building} مستوى سهمه نازل، ودورانه أقلّ دوران ممكن، وطاقته
+\begin{equation}\label{eq:pipe}E_0(k_z)=J-\bigl|\,t_1+\pi\phi\,t_3+t_2\ee^{\ii k_z}\bigr| .\end{equation}
+هو دالّة دوريّة في $k_z$، تبلغ أعمق مكان لها عند $k_z=0$، وتقطع طاقة النقطتين مرّتين: مرّة وهي تهبط عند الصنبور، ومرّة وهي تصعد عند البالوعة.
+\end{thm}
+\begin{proof}
+الحدّ الأوّل في \eqref{eq:building} هو $s\,(\mathbf w\cdot\boldsymbol\sigma)\,\tau_z$ مع $\mathbf w=(-k_y,k_x,0)$. و$k_x$ و$k_y$ في المجال لا يتبادلان: $[k_x,k_y]=-\ii/\ell^2$. فمن التمهيديّة \ref{thm:pauli} مربّعه $s^2(k^2+\sigma_z/\ell^2)$. وأصغر قيمة لـ $k^2$ هي $1/\ell^2$. فالسهم النازل في أقلّ دوران ينعدم عليه الحدّ الأوّل، في الغرفتين معًا. ولا يبقى من المعادلة إلّا الجسور والمغناطيس. $-J\sigma_z=+J$ للسهم النازل. و$\frac12t_3k^2=t_3/2\ell^2=\pi\phi t_3$، لأنّ $1/\ell^2=2\pi\phi$ حين نقيس الطول بالبيت. وتبقى بين الغرفتين سلسلة \en{SSH}، وسهم جسريها $h=t_1+\pi\phi t_3+t_2\ee^{\ii k_z}$، ومستوياها $\pm|h|$ (المحاضرة 8). فالطاقتان $J\pm|h|$، والسفلى منهما \eqref{eq:pipe}. وطول السهم $|h|$ يكبر من $k_z=\pi$ إلى $k_z=0$ ثمّ يصغر، ويساوي $J$ عند النقطتين.
+\end{proof}
+\eqref{eq:pipe} تقول إنّ الشارعين اللذين رأيناهما في الخطوة الأولى طرفان لمستوى واحد. عند $k_z=0$ يجتمع الجسران، فطول السهم أكبر ما يكون، والمستوى في أعمق مكان تحت البحر. وعند النقطتين يتعادل السهم والمغناطيس، فيبلغ المستوى سطح البحر. وميله عند النقطتين $\pm t_1t_2\sin K/J$، وهو ما وجدناه للسرعات في المحاضرة 23. والحدّ $\pi\phi t_3$ يزيح النقطتين قليلًا، ويزول مع الفيض. والخطّ الملوّن في الشكل \ref{fig:ladder}\en{(a)} هو هذه الصيغة، ولا يبعد عن أعداد البلّورة أكثر من ستّة من ألف حيث المستوى قريب من البحر.
+
+هل كان يمكن أن يهبط شارع ولا يصعد آخر؟
+\begin{thm}[ما نزل صعد (نيلسن ونينوميا)]\label{thm:ring}
+في كلّ بلّورة مجموع شحنات نقاط فايل صفر، $\sum_i\chi_i=0$. وفي المجال المغناطيسيّ معنى ذلك أنّ المستويات التي تقطع سطح البحر هابطة بعدد التي تقطعه صاعدة.
+\end{thm}
+\begin{proof}
+ندور على الحلقة $k_z$ من $-\pi$ إلى $\pi$. من المبرهنة \ref{thm:count} عدد الحالات المملوءة في البيت يزيد $\chi_i\phi$ عند كلّ نقطة. و$k_z=-\pi$ و$k_z=\pi$ شريحة واحدة، فالعدد في آخر الدورة هو العدد في أوّلها. فمجموع الزيادات صفر.
+\end{proof}
+من مشى على حلقة ورجع إلى مكانه، نزل بعدد ما صعد. وبرهنّا المجموع نفسه في المحاضرة 23 من انحناء بيري، بلا مجال مغناطيسيّ \cite{nn}. وهذا البرهان الثاني، وهو صورة نيلسن ونينوميا سنة 1983 \cite{nnb}، يقول شيئًا زائدًا: الذي يهبط والذي يصعد موصولان.
+
+\subsection{قانون الضخّ}
+نضع مجالًا كهربائيًّا $\Ecv$ على طول $\Bv$. القوّة على الإلكترون $-e\Ecv$، والقوّة المغناطيسيّة لا مركّبة لها على $\Bv$، فزخم الصعود يتغيّر بالمجال الكهربائيّ وحده:
+\begin{equation}\label{eq:push}\hbar\,\frac{\dd k_z}{\dd t}=-e\,\cE .\end{equation}
+كلّ إلكترون يمشي على الخريطة إلى اليسار، بالسرعة نفسها. عند الصنبور يهبط المستوى نحو اليمين، فمن مشى إلى اليسار صعد وخرج من تحت البحر. وعند البالوعة من مشى إلى اليسار نزل وغاص.
+\begin{thm}[قانون الضخّ]\label{thm:pump}
+في مجالين $\Ecv$ و$\Bv$، يزيد عدد الإلكترونات عند نقطة شحنتها $\chi$، في وحدة الحجم وفي وحدة الزمن، بمقدار
+\begin{equation}\label{eq:pump}\frac{\dd n_\chi}{\dd t}=\chi\,\frac{e^2}{h^2}\,\Ecv\cdot\Bv .\end{equation}
+\end{thm}
+\begin{proof}
+نأخذ $\Ecv$ على طول $\Bv$ أوّلًا. الأماكن على محور $k_z$ عددها $\dd k_z/2\pi$ في وحدة الطول. فمن \eqref{eq:push} يعبر طاقة النقطة، في كلّ شارع، $e\cE/2\pi\hbar=e\cE/h$ من الإلكترونات في وحدة الطول وفي وحدة الزمن. والشوارع في وحدة المساحة $eB/h$ (المبرهنة \ref{thm:levels}). وحاصل ضرب العددين $e^2\cE B/h^2$. والعبور إلى أعلى عند $\chi=+1$، وإلى أسفل عند $\chi=-1$. وأمّا المستويات الأخرى فلا تزيد ولا تنقص: المستوى $+N$ له قاع عند النقطة، فمن خرج من جانب من سطح البحر دخل من الجانب الآخر، ومثله المستوى $-N$، وله قمّة. وإذا كان للمجال الكهربائيّ مركّبة عموديّة على $\Bv$، ساقت الإلكترونات إلى الجانب بالسرعة $\cE_\perp/B$ كما في تأثير هول، ولم تغيّر $k_z$. فلا يبقى إلّا $\cE$ على طول $\Bv$، أي $\Ecv\cdot\Bv/B$.
+\end{proof}
+انظروا إلى ما غاب عن \eqref{eq:pump}: لا سرعة، ولا كتلة، ولا مكان النقطة، ولا اسم البلّورة. فيها ثوابت الطبيعة والمجالان واليد. وحاصل الضرب القياسيّ يقول إنّ المجالين يجب أن يجتمعا على خطّ واحد، ولو في بعضهما. ونأخذ بلّورة طولها $L$ على $z$، وفي مقطعها $N_\phi$ من كموم الفيض، ونترك المجال الكهربائيّ يعمل زمنًا $t$. فيصير القانون عددًا صحيحًا:
+\begin{equation}\label{eq:integer}\Delta N_\chi=\chi\,N_\phi\,N_{\cE},\qquad N_{\cE}=\frac{\cE L\,t}{h/e} .\end{equation}
+$N_{\cE}$ عدد كموم الفيض أيضًا: لو أغلقنا البلّورة على نفسها حلقةً، فالمجال الكهربائيّ على طولها يأتي من فيض يتغيّر في ثقبها (قانون فاراداي)، و$\cE Lt$ هو ما تغيّر. فعدد الإلكترونات التي انتقلت حاصل ضرب عددين من الكموم: ما يمرّ في المقطع، وما يمرّ في الثقب.
+
+\fig{.60}{pump.pdf}{نضع المجالين معًا في البلّورة، ونحلّ معادلة شرودنغر لكلّ إلكترون. \en{(a)} طاقة سكّان المستوى صفر، قبل الدفع (دوائر رماديّة، \en{before}) وبعده (نقاط زرقاء، \en{after}): خرجوا فوق البحر عند الصنبور في اليسار، وغاصوا عند البالوعة في اليمين. \en{(b)} عدد من عبر في كلّ بيت وفي وحدة الزمن، لخمس محاولات فيها ثلاثة فيوض $\phi$ وثلاثة مجالات كهربائيّة. المحور الأفقيّ ما يقوله القانون \eqref{eq:pump}، وهو $\phi\,|\dot k_z|/2\pi$ حين نقيس بالبيت. الدوائر للصنبور والمعيّنات للبالوعة، والخطّ تساوي العددين.}{fig:pump}
+وفي الشكل \ref{fig:pump} لم نقل للحاسوب شيئًا عن الأنابيب ولا عن الشذوذ. ملأنا كلّ ما تحت طاقة النقطتين، وتركنا المعادلة $\ii\hbar\,\partial_t\psi=H\psi$ تنقل كلّ إلكترون، ثمّ عددنا من وجدناه فوق البحر في نصف الحلقة الذي فيه الصنبور. والعدد مقسومًا على القانون بين $0.999$ و$1.0004$. وحين وضعنا المجال الكهربائيّ عموديًّا على المغناطيسيّ، وتركنا قوّته كما هي، بقي من الضخّ نحو ثلاثة من ألف.
+
+\subsection{كيف صار اليساريّ يمينيًّا؟}
+لم يقفز أحد. كلّ إلكترون مشى خطوة صغيرة على الحلقة. الذي خرج عند الصنبور كان جاره، والذي غاص عند البالوعة أخذ مكان جاره، والخطوات الصغيرة كلّها تحت البحر تبدو من فوق نقلة كبيرة. واليد $\chi$ اسم نعطيه لسكّان النقطة قرب النقطة. أمّا في قاع البحر، حيث $k_z=0$، فالمستوى لا يعرف نقطة ولا يدًا.
+
+ويمكن أن نرى العدد نفسه من صيغة ستريدا. الشرائح كلّها تمشي إلى اليسار بالسرعة $e\cE/\hbar$. ومن المبرهنة \ref{thm:count} تتّسع الشريحة على يمين الصنبور لأكثر ممّا تتّسع له على يساره، والفرق $\phi$ في كلّ بيت. فكلّ شريحة تعبر الصنبور تفقد حالة لكلّ كمّ من الفيض، وساكنها يخرج فوق البحر.
+
+\subsection{وإذا كان الدفع قويًّا؟}
+بين المستويين $-N$ و$+N$ فجوة، وأضيق ما تكون عند النقطة. فإذا كان الدفع سريعًا فقد يقفز إلكترون من فوقها.
+\begin{thm}[القفز بين المستويات (لانداو وزينر)]\label{thm:jump}
+نصيب الإلكترونات التي تقفز من المستوى $-N$ إلى المستوى $+N$ وهي تعبر النقطة هو
+\begin{equation}\label{eq:jump}P_N=\exp\!\Bigl(-2\pi N\,\frac{vB}{\cE}\Bigr),\end{equation}
+وهذا القفز لا يغيّر $n_\chi$، فالقانون \eqref{eq:pump} لا يحتاج إلى مجال كهربائيّ ضعيف.
+\end{thm}
+\begin{proof}
+المستويان هما مستويا المصفوفة $\chi\hbar v\,(q_z\sigma_z+\sqrt{2N}\,\sigma_x/\ell)$، وفيها $q_z$ يتغيّر بالسرعة $-e\cE/\hbar$. خطّان مائلان يتقاطعان لولا الجسر بينهما: الجسر $\Delta=\hbar v\sqrt{2N}/\ell$، والفرق بين طاقتي الخطّين يتغيّر بالسرعة $2\hbar v\cdot e\cE/\hbar=2ev\cE$. وصيغة لانداو وزينر \cite{zener} تعطي $P=\exp(-2\pi\Delta^2/\hbar\cdot2ev\cE)$. نضع $\Delta^2=2N\hbar^2v^2eB/\hbar$ فتخرج \eqref{eq:jump}. والقافز يترك تحت النقطة مكانًا فارغًا ويصير فوقها عند النقطة نفسها، ففي $n_\chi$ زيادة واحد ونقصان واحد.
+\end{proof}
+\fig{.44}{jump.pdf}{نصيب القافزين $P$ من المستوى $-N$ إلى $+N$ مع نسبة المجالين $\cE/(vB)$. النقاط من معادلة شرودنغر، والخطّان صيغة لانداو وزينر \eqref{eq:jump}.}{fig:jump}
+معنى \eqref{eq:jump} أنّ المقارنة بين سرعتين: السرعة $\cE/B$، وهي التي يسوق بها المجالان الإلكترونات جانبًا حين يتعامدان، وسرعة النقطة $v$. وفي المختبر $\cE/B$ أصغر من $v$ بمراتب كثيرة، فالأسّ كبير، ولا يقفز أحد (المسألة 2). والشكل \ref{fig:jump} يقيس الصيغة حيث يكون القفز كثيرًا، لنتأكّد منها.
+\nextstep{حين يكون المجال المغناطيسيّ ضعيفًا تتزاحم المستويات، وتخلط الشوائب بينها، فلا نرى شارعًا وحيدًا. فهل يبقى القانون؟}
+\section{الخطوة الثالثة: صنبور الإلكترونات}\label{sec:weak}
+\want{القانون نفسه حين يكون المجال المغناطيسيّ ضعيفًا، بلا مستويات لانداو.}
+\subsection{ثلاث قوى}
+في المجال الضعيف يدور الإلكترون مرّات قليلة، أو جزءًا من دورة، بين صدمة وأخرى. فلا نتكلّم عن مستويات، بل عن رزمة موجيّة لها مكان $\rv$ وزخم $\hbar\kk$. ولها قانونان من المحاضرة 17:
+\begin{equation}\label{eq:laws}\dot\rv=\vv-\dot\kk\times\cF,\qquad \hbar\dot\kk=-e\,(\Ecv+\dot\rv\times\Bv),\qquad \vv=\frac1\hbar\nabla_{\kk}E .\end{equation}
+الأوّل يقول إنّ المكان يتغيّر بميل الطاقة، ومعه السرعة الشاذّة (\en{anomalous velocity}) من انحناء بيري $\cF$ لنطاق هذه الرزمة. والثاني قوّة المجالين. وفي كلّ واحد منهما مجهول الآخر، فنحلّهما معًا.
+\begin{thm}[المعادلتان محلولتين]\label{thm:motion}
+ليكن $D=1+\frac e\hbar\,\Bv\cdot\cF$. فإنّ
+\begin{align}
+D\,\hbar\dot\kk&=-e\,\Ecv-e\,\vv\times\Bv-\frac{e^2}{\hbar}\,(\Ecv\cdot\Bv)\,\cF ,\label{eq:three}\\
+D\,\dot\rv&=\vv+\frac e\hbar\,\Ecv\times\cF+\frac e\hbar\,(\vv\cdot\cF)\,\Bv .\label{eq:flow}
+\end{align}
+\end{thm}
+\begin{proof}
+نضع الأوّل في الثاني: $\hbar\dot\kk=-e\Ecv-e\vv\times\Bv+e(\dot\kk\times\cF)\times\Bv$. ومن قاعدة الجداء المزدوج $(\dot\kk\times\cF)\times\Bv=(\dot\kk\cdot\Bv)\cF-(\cF\cdot\Bv)\dot\kk$. ونضرب القانون الثاني قياسيًّا في $\Bv$، فيختفي حدّ $\dot\rv\times\Bv$، ويبقى $\hbar\dot\kk\cdot\Bv=-e\Ecv\cdot\Bv$. نعوّض ونجمع ما فيه $\dot\kk$ في طرف، فتخرج \eqref{eq:three}. وبالطريقة نفسها $-\dot\kk\times\cF=\frac e\hbar\Ecv\times\cF+\frac e\hbar(\dot\rv\times\Bv)\times\cF$، والجداء المزدوج $(\dot\rv\cdot\cF)\Bv-(\Bv\cdot\cF)\dot\rv$، و$\dot\rv\cdot\cF=\vv\cdot\cF$، فتخرج \eqref{eq:flow}.
+\end{proof}
+في \eqref{eq:three} ثلاث قوى. الأولى والثانية نعرفهما. والثالثة جديدة: اتّجاهها اتّجاه خطوط انحناء بيري، وقوّتها حاصل ضرب المجالين. وفي \eqref{eq:flow} حدّ ثالث أيضًا، سنحتاج إليه في الخطوة الرابعة: سرعة على طول المجال المغناطيسيّ، ولو لم يكن هناك مجال كهربائيّ.
+
+\subsection{كم حالة في البلاطة؟}
+ما معنى العدد $D$ الذي يقف أمام السرعتين؟
+\begin{thm}[كثافة الحالات في المجال (\en{Xiao, Shi, Niu})]\label{thm:measure}
+في مجالين ثابتين، عدد الحالات في وحدة الحجم وفي بلاطة $\dd^3k$ من الخريطة هو $D\,\dd^3k/(2\pi)^3$. وبهذا العدد لا تولد حالة ولا تفنى في أيّ مكان من الخريطة لا نقطة فايل فيه.
+\end{thm}
+\begin{proof}
+الحالات تمشي على الخريطة بالسرعة $\dot\kk$. فإذا كانت كثافتها $D$، فما يخرج من صندوق صغير في وحدة الزمن هو تباعد $D\dot\kk$. من \eqref{eq:three}
+\begin{equation}\label{eq:div}\nabla_{\kk}\cdot(D\dot\kk)=-\frac e\hbar\,\nabla_{\kk}\cdot(\vv\times\Bv)-\frac{e^2}{\hbar^2}\,(\Ecv\cdot\Bv)\,\nabla_{\kk}\cdot\cF .\end{equation}
+$\nabla_{\kk}\cdot(\vv\times\Bv)=\Bv\cdot(\nabla_{\kk}\times\vv)$، وهو صفر لأنّ $\vv$ ميل دالّة. و$\nabla_{\kk}\cdot\cF=0$ إلّا عند نقاط فايل (المحاضرة 23). والكثافة التي نبحث عنها هي $D$ مضروبة في عدد يبقى على طول الطريق، ونعرفه من الحالة بلا مجال، وهو $1/(2\pi)^3$.
+\end{proof}
+معنى $D$ أنّ المجال المغناطيسيّ يوسّع البلاطات التي يمرّ فيها انحناء بيري معه، ويضيّق التي يمرّ فيها عكسه \cite{xsn}. ونعرف هذا من قبل. نجمع $D$ على شريحة كاملة في نطاق مملوء واحد: الواحد يعطي حالة لكلّ بيت، والحدّ الثاني يعطي $\frac e\hbar B\cdot2\pi C/(2\pi)^2$ في وحدة المساحة، أي $C\phi$ لكلّ بيت. وهذه صيغة ستريدا \eqref{eq:streda} مرّة أخرى، ولكنّها الآن عند كلّ زخم.
+
+\subsection{الكرة حول النقطة}
+\begin{thm}[القانون نفسه في المجال الضعيف]\label{thm:weak}
+يخرج من كرة حول نقطة شحنتها $\chi$، في المخروط الأعلى، $\chi\frac{e^2}{h^2}\Ecv\cdot\Bv$ من الإلكترونات في وحدة الحجم وفي وحدة الزمن. ويدخل إليها العدد نفسه في المخروط الأسفل. فقانون الضخّ \eqref{eq:pump} صحيح في كلّ مجال مغناطيسيّ، ضعيفًا كان أم قويًّا، ومهما كان حجم الكرة وشكلها.
+\end{thm}
+\begin{proof}
+ما يخرج من الكرة هو تكامل $D\dot\kk/(2\pi)^3$ على سطحها. القوّة الأولى $-e\Ecv$ واحدة في كلّ مكان، فما تدخله من جانب تخرجه من الجانب الآخر. والثانية $-e\vv\times\Bv$ تباعدها صفر، فلا تخرج شيئًا من سطح مغلق. وتبقى الثالثة:
+\begin{equation}\label{eq:sphere}\frac1{(2\pi)^3}\oint D\,\dot\kk\cdot\dd\mathbf S=-\frac{e^2}{\hbar^2}\,\frac{\Ecv\cdot\Bv}{(2\pi)^3}\oint\cF\cdot\dd\mathbf S .\end{equation}
+وفيض انحناء النطاق المملوء من نقطة فايل $2\pi\chi$، مهما كان السطح الذي يحيط بها (المحاضرة 23)، وفيض المخروط الأعلى $-2\pi\chi$. ففي الأعلى يخرج $\chi\,e^2\Ecv\cdot\Bv/4\pi^2\hbar^2=\chi\frac{e^2}{h^2}\Ecv\cdot\Bv$، وفي الأسفل يدخل مثله.
+\end{proof}
+النقطة صنبور لانحناء بيري، فصارت بالمجالين صنبورًا للإلكترونات: عند $\chi=+1$ تصعد من المخروط الأسفل إلى الأعلى عبر النقطة، وعند $\chi=-1$ تنزل. وقد نقول: عند النقطة نفسها يكبر الانحناء بلا حدّ، والقانونان \eqref{eq:laws} لا يصلحان هناك. وهذا صحيح، ولا يضرّنا. نأخذ كرة كبيرة، سطحها بعيد عن النقطة، والقانونان يصلحان على السطح. وما يحدث في الداخل لا يهمّ، لأنّ العدد نعرفه من السطح وحده. هذا معنى أن يكون القانون طوبولوجيًّا.
+
+\fig{.52}{sphere.pdf}{كرة من الإلكترونات حول نقطة فايل، يمشي كلّ إلكترون منها بالقانونين \eqref{eq:laws} وحدهما. على المحور الأفقيّ الزاوية $\theta$ بين المجالين، وعلى الرأسيّ سرعة الضخّ مقسومة على $e^2\cE B/h^2$. الخطّان $\chi\cos\theta$، أي $\chi\,\Ecv\cdot\Bv/\cE B$. الدوائر حسابات بلا العزم المغناطيسيّ للرزمة ($\mathbf m$ في المسألة 10)، والمربّعات حسابات معه.}{fig:sphere}
+والشكل \ref{fig:sphere} حساب يعدّ الإلكترونات داخل كرة تتشوّه في المجالين. غيّرنا حجم الكرة، والزاوية، واليد، وأضفنا إلى الطاقة عزم الرزمة المغناطيسيّ (المسألة 10). وفي كلّ مرّة كان الفرق عن القانون أصغر من جزء من مليون.
+
+\subsection{لماذا سمّوه شذوذًا؟}
+معادلة فايل ليد واحدة هي $\ii\hbar\,\partial_t\psi=\chi v\,\boldsymbol\sigma\cdot(\mathbf p+e\Av)\,\psi-e\Phi\psi$، و$\Phi$ الجهد الكهربائيّ. نضربها في $\psi^\dagger$ ونطرح مرافقها، فيختفي المجالان، ويبقى
+\begin{equation}\label{eq:promise}\partial_t(\psi^\dagger\psi)+\nabla\cdot(\chi v\,\psi^\dagger\boldsymbol\sigma\psi)=0 .\end{equation}
+هذه معادلة الاستمرار (\en{continuity equation}). تقول إنّ عدد الجسيمات في مكان لا يتغيّر إلّا إذا دخل أحد من جدرانه أو خرج. وهي صحيحة لكلّ حلّ، في كلّ مجال. فالمعادلة تعد بأنّ عدد كلّ يد محفوظ. والمبرهنتان \ref{thm:pump} و\ref{thm:weak} تقولان إنّ الوعد لا يتحقّق.
+\begin{thm}[الشذوذ الكيراليّ (أدلر، بيل، ياكيف)]\label{thm:five}
+لكلّ يد $\partial_tn_\chi+\nabla\cdot\mathbf j_\chi=\chi\frac{e^2}{h^2}\Ecv\cdot\Bv$، حيث $\mathbf j_\chi$ تيّار الجسيمات. ومجموع اليدين محفوظ، والفرق بينهما $n_5=n_{+}-n_{-}$ ليس محفوظًا:
+\begin{equation}\label{eq:abj}\partial_tn_5+\nabla\cdot\mathbf j_5=\frac{2e^2}{h^2}\,\Ecv\cdot\Bv=\frac{e^2}{2\pi^2\hbar^2}\,\Ecv\cdot\Bv .\end{equation}
+\end{thm}
+\begin{proof}
+في مجالين ثابتين منتظمين كلّ شيء واحد في كلّ مكان، فـ $\nabla\cdot\mathbf j_\chi=0$، والمعادلة هي \eqref{eq:pump}. وإذا كان المجالان يتغيّران ببطء من مكان إلى مكان، أضفنا إلى ما يخرج من الكرة ما يدخل من جدران الصندوق، من \eqref{eq:flow}. ثمّ نجمع اليدين ونطرحهما.
+\end{proof}
+\eqref{eq:abj} هي نتيجة أدلر \cite{adler} وبيل وياكيف \cite{bj} للإلكترون في الفراغ، بالعدد نفسه. وكلمة شذوذ (\en{anomaly}) هنا اسم اصطلاحيّ: قانون حفظ تعد به المعادلة، ثمّ لا يبقى حين نحسب كلّ الإلكترونات حسابًا كمّيًّا كاملًا. وليست خطأ في الحساب.
+
+أين اختفى الوعد؟ \eqref{eq:promise} صحيحة لكلّ إلكترون وحده. ولكنّ بحر ديراك في الفراغ لا قاع له: فيه عدد لا نهاية له من الإلكترونات. ولا نستطيع أن نجمع عددًا لا نهاية له من الأصفار بلا حذر. تخيّلوا فندقًا غرفه مرقّمة $1,2,3,\dots$ بلا آخر، وكلّها مشغولة. كلّ نزيل ينتقل إلى الغرفة التي قبله، فيخرج الأوّل إلى البهو. وكم غرفة فرغت؟ لا غرفة. عدد السكّان زاد خارج الفندق، ولم ينقص داخله. ومن أراد أن يعدّ وجب أن يقف عند غرفة ويقول: هنا آخر العدّ. وإذا وضعنا الحدّ عند طاقة ثابتة، كما يفرض الثبات المعياريّ (\en{gauge invariance})، مرّ السكّان من عند الحدّ بالعدد نفسه الذي خرج. وقد بيّن فوجيكاوا (\en{Kazuo Fujikawa}) \cite{fujikawa} أنّ هذا الحدّ هو الذي يكسر الوعد.
+
+وفي البلّورة لا نحتاج إلى حدّ نضعه بأيدينا. الفندق غرفه معدودة، والقاع هناك: من خرج عند نقطة دخل عند أخرى، ومجموع \eqref{eq:pump} على النقاط كلّها صفر من المبرهنة \ref{thm:ring}. وهذا سبب أنّ البلّورة تشرح الشذوذ أوضح ممّا يشرحه الفراغ: نرفع فيها المفرش ونرى الأنبوب. وحساب من سنة 2025 يقول الشيء نفسه بلغة أخرى: مصدر الشذوذ على شبيكة هو الحالات التي في قاع البحر، حيث لا معنى لليد \cite{wangfs}.
+
+\subsection{العودة إلى البيون}
+البيون المتعادل كوارك وكوارك مضادّ، ومجاله زاوية بين اليد اليمنى واليسرى. لو كان عدد كلّ يد محفوظًا لما استطاع مجاله أن يعمل على المجالين الكهربائيّ والمغناطيسيّ، ولبقي الباب إلى فوتونين شبه مغلق: تعطي النظريّة القديمة عمرًا نحو $10^{-13}$ ثانية \cite{bernstein}. والشذوذ يفتح الباب: مجال البيون مضروب في $\Ecv\cdot\Bv$، والعدد أمامهما هو عدد \eqref{eq:abj}. ويخرج عرض البيون $\Gamma$ (بالطاقة، والعمر $\hbar/\Gamma$) بلا بارامتر نضبطه (المسألة 6):
+\begin{equation}\label{eq:pion}\Gamma=\frac{\alpha^2m_\pi^3}{64\pi^3f_\pi^2} ,\end{equation}
+حيث $\alpha$ ثابت البنية الدقيقة، و$m_\pi$ كتلة البيون بوحدة الطاقة، و$f_\pi$ عدد نقيسه من موت البيون المشحون. والحساب $7.76$ إلكترون فولت \cite{bernstein}، والقياس في سنة 2020 هو $7.80\pm0.12$ \cite{primex}. ونقولها كاملة: إذا أضفنا إلى الشذوذ كتل الكواركات صارت النظريّة $8.10$، وهي أعلى من القياس بنحو انحرافين معياريّين \cite{primex}. والفرق صغير، ولم يُحسم بعد.
+
+وموجة ضوء واحدة لا تستطيع أن تنقل الإلكترونات بين اليدين: المجالان فيها متعامدان، و$\Ecv\cdot\Bv=0$. ولهذا يخرج من البيون فوتونان، الكهربائيّ من واحد والمغناطيسيّ من الآخر.
+
+وحاصل الضرب $\Ecv\cdot\Bv$ رأيناه في المحاضرة 22، مضروبًا في زاوية $\theta$ ثابتة داخل العازل. والبلّورة التي فيها نقطتا فايل تشبه عازلًا تزيد زاويته من طابق إلى طابق، وميلها هو البعد بين النقطتين \cite{zyuzin}. من هذا الميل يخرج تأثير هول الشاذّ الذي حسبناه في المحاضرة 23. وهل يخرج منه تيّار بلا بطّاريّة؟ لا، ونبرهن ذلك في الخطوة التالية.
+\nextstep{القانون صحيح في كلّ مجال. فكيف نراه في قطعة معدن على طاولة المختبر؟}
+\section{الخطوة الرابعة: المقاومة التي تهبط}\label{sec:resistance}
+\want{أثرًا نقيسه بمقياس للجهد.}
+\subsection{ضخّ وتسرّب}
+لو استمرّ الضخّ وحده لفرغت كأس وفاضت الأخرى. ولكنّ في الكأسين ثقبًا: الشوائب. الشائبة تغيّر زخم الإلكترون، وقد تنقله من نقطة إلى نقطة. والنقطتان متباعدتان في الزخم، فالنقلة نادرة. ليكن $\tau$ الزمن بين صدمتين، و$\tau_\chi$ الزمن الذي يزول فيه الفرق بين اليدين. في $\mathrm{Na_3Bi}$ يكون $\tau_\chi/\tau$ بين 40 و60 \cite{xiong}. وليكن $\delta n$ الزائد عند الصنبور، وهو الناقص عند البالوعة. و$g$ كثافة الحالات عند سطح البحر لنقطة واحدة: كم حالة في وحدة الحجم وفي وحدة الطاقة. هي عرض الكأس: كأس واسعة يدخلها ماء كثير ولا يعلو سطحها إلّا قليلًا.
+\begin{thm}[السطحان]\label{thm:balance}
+مع المجالين على خطّ واحد يستقرّ الفرق عند
+\begin{equation}\label{eq:balance}\delta n=\frac{e^2}{h^2}\,\cE B\,\tau_\chi ,\qquad \Delta\mu=\frac{2\,\delta n}{g} ,\end{equation}
+و$\Delta\mu$ ارتفاع سطح الصنبور عن سطح البالوعة.
+\end{thm}
+\begin{proof}
+ما يُضخّ في وحدة الزمن من \eqref{eq:pump}، وما يتسرّب $\delta n/\tau_\chi$: $\frac{\dd}{\dd t}\delta n=\frac{e^2}{h^2}\cE B-\frac{\delta n}{\tau_\chi}$. إذا تساويا ثبت $\delta n$. وكأس ترتفع بـ $\delta n/g$، والأخرى تنزل بمثله.
+\end{proof}
+\begin{thm}[التأثير المغناطيسيّ الكيراليّ (\en{chiral magnetic effect})]\label{thm:cme}
+إذا كان بين السطحين فرق $\Delta\mu$ مرّ على طول $\Bv$ تيّار
+\begin{equation}\label{eq:cme}\mathbf j=\frac{e^2}{h^2}\,\Delta\mu\,\Bv .\end{equation}
+\end{thm}
+\begin{proof}
+برهانان. \emph{الأوّل بالطاقة} \cite{nnb}: في وحدة الزمن ينتقل $\frac{e^2}{h^2}\cE B$ من الإلكترونات من سطح إلى سطح أعلى منه بـ $\Delta\mu$. فالطاقة التي ندفعها $\frac{e^2}{h^2}\cE B\,\Delta\mu$، والبطّاريّة تعطي $j\cE$. نساوي ونقسم على $\cE$. \emph{والثاني بالعدّ}: المستويات الدائرة عند كلّ نقطة متماثلة، يمشي نصف سكّانها إلى هنا ونصفهم إلى هناك، فلا تيّار منها. ويبقى المستوى صفر. الصنبور فيه، حتّى سطحه $\mu_+$، $\frac{eB}h\frac{\mu_+}{hv}$ من الإلكترونات في وحدة الحجم، سرعتها $-v$ وشحنتها $-e$، فتيّارها $\frac{e^2}{h^2}B\mu_+$. وتيّار البالوعة $-\frac{e^2}{h^2}B\mu_-$. والمجموع \eqref{eq:cme}.
+\end{proof}
+هذا تيّار تدفعه يد الإلكترونات، لا مجال كهربائيّ. وجده فوكوشيما وخارزيف وفارينغا (\en{Fukushima, Kharzeev, Warringa}) سنة 2008 في حساب عن تصادم النوى الثقيلة \cite{fkw}، ونُشر قياس له في بلّورة $\mathrm{ZrTe_5}$ سنة 2016 \cite{liq}.
+
+\begin{thm}[لا تيّار بلا دفع]\label{thm:rest}
+بلّورة في مجال مغناطيسيّ وحده، ولها سطح واحد، لا يمرّ فيها تيّار على طول المجال.
+\end{thm}
+\begin{proof}
+من \eqref{eq:cme} إذا كان $\Delta\mu=0$ فلا تيّار. ونبرهنه للمستوى كلّه، لا قرب النقطتين وحدهما. سرعة الحالة $\frac1\hbar\dd E_0/\dd k_z$، ونصيبها من السكّان دالّة $f(E_0)$ في طاقتها. فالتيّار
+\[j=-e\,\frac{eB}h\int_{-\pi}^{\pi}\frac{\dd k_z}{2\pi}\,\frac1\hbar\frac{\dd E_0}{\dd k_z}\,f(E_0)=-\frac{e^2B}{h^2}\oint f(E_0)\,\dd E_0=0 ,\]
+لأنّ $E_0$ في آخر الحلقة هي $E_0$ في أوّلها.
+\end{proof}
+الأواني المستطرقة لها سطح واحد، فما يمرّ إلى هنا يمرّ مثله إلى هناك. ولو كان الجواب غير ذلك لأضأنا بيوتنا بمغناطيس وبلّورة. وهذه حالة خاصّة من مبرهنة بلوخ: لا تيّار في حالة التوازن في قطعة كبيرة \cite{yamamoto}. وحسبنا التكامل لسطوح ودرجات حرارة مختلفة، فلم يزد على $10^{-16}$.
+
+\subsection{المقاومة المغناطيسيّة السالبة}
+\begin{thm}[موصليّة الشذوذ (نيلسن ونينوميا، سون وسبيفاك)]\label{thm:nmr}
+يزيد المجال المغناطيسيّ الموصليّة على طوله بمقدار
+\begin{equation}\label{eq:nmr}\sigma_\chi=\frac{2e^4\,\tau_\chi}{h^4\,g}\,B^2 .\end{equation}
+فإذا كان المجال ضعيفًا فـ $g=\mu^2/2\pi^2\hbar^3v^3$، وإذا كان قويًّا فلا يبقى عند السطح إلّا المستوى صفر و$g=eB/h^2v$، ومنهما
+\begin{equation}\label{eq:laws2}\sigma_\chi=\frac{e^4v^3\tau_\chi}{4\pi^2\hbar\,\mu^2}\,B^2\ \ (\text{\en{weak}}),\qquad \sigma_\chi=\frac{2e^3v\,\tau_\chi}{h^2}\,B\ \ (\text{\en{strong}}) .\end{equation}
+\end{thm}
+\begin{proof}
+نضع \eqref{eq:balance} في \eqref{eq:cme}: $j=\frac{e^2}{h^2}B\cdot\frac2g\cdot\frac{e^2}{h^2}\cE B\tau_\chi$، ونقسم على $\cE$. وعرض الكأس بلا مجال عدد الحالات في قشرة كرويّة: $4\pi k^2\,\dd k/(2\pi)^3$ مقسومًا على $\hbar v\,\dd k$، مع $k=\mu/\hbar v$. وعرضها في المستوى صفر: $eB/h$ شارع في وحدة المساحة، في كلّ منها $1/hv$ حالة لكلّ وحدة طاقة وطول.
+\end{proof}
+في \eqref{eq:nmr} المجال المغناطيسيّ مرّتين: مرّة في الضخّ، ومرّة في التيّار الذي يخرج منه. ولهذا كان الأثر مع $B^2$، ولم يتغيّر حين نقلب المغناطيس. وحين يكون المجال قويًّا تتّسع الكأس معه، فيضيع أحدهما ويبقى $B$ وحده. وفي الحالين كلّما قوي المجال مرّ التيّار أسهل: مقاومة مغناطيسيّة سالبة (\en{negative magnetoresistance}). القانون في المجال القويّ لنيلسن ونينوميا \cite{nnb}، وفي الضعيف لسون وسبيفاك \cite{sonspivak}. وفي \eqref{eq:nmr} جزء من ثوابت الطبيعة، وجزء يعرف البلّورة هو عرض الكأس، وزمن التسرّب يقصر أيضًا حين تتّسع الكأس. ولهذا اقترح تشن وتشن سنة 2026 أن نضرب الموصليّة في مربّع الحرارة النوعيّة على درجة الحرارة، وهي مقياس لعرض الكأس، فيبقى الجزء الأوّل وحده \cite{cc}.
+
+وكم يكبر الأثر أمام الموصليّة العاديّة للنقطتين $\sigma_{\mathrm D}=e^2\mu^2\tau/3\pi^2\hbar^3v$؟ نقسم \eqref{eq:laws2} عليها:
+\begin{equation}\label{eq:size}\frac{\sigma_\chi}{\sigma_{\mathrm D}}=\frac3{16}\,\frac{\tau_\chi}\tau\,\Bigl(\frac{E_1}\mu\Bigr)^{\!4},\qquad E_1=\hbar v\,\frac{\sqrt2}\ell .\end{equation}
+$E_1$ أوّل مستوى دائر. فالأثر كبير إذا كان البحر قريبًا من النقطة ($\mu$ صغيرة)، وكان التسرّب بطيئًا. والأسّ الرابع قاسٍ: من ضاعف بُعد البحر عن النقطة أضعف الأثر ستّ عشرة مرّة. ولهذا يبحث المجرّبون عن بلّورات بحرها عند النقطة تمامًا.
+
+\fig{.52}{glass.pdf}{الكأس في مجال يكبر، وعدد الإلكترونات ثابت. على المحور الأفقيّ $B/B_{\mathrm Q}$، و$B_{\mathrm Q}$ المجال الذي لا يبقى بعده عند السطح إلّا المستوى صفر. \en{(a)} ارتفاع سطح البحر $\mu$ عن النقطة، مقسومًا على ارتفاعه بلا مجال $\mu_0$. \en{(b)} موصليّة الشذوذ $\sigma_\chi$ من \eqref{eq:nmr} والعرض الحقيقيّ للكأس، مقسومة على $\sigma_1$، قيمة الصيغة الضعيفة عند $B_{\mathrm Q}$. الخطّان المتقطّعان صيغتا \eqref{eq:laws2}: مع $B^2$ ومع $B$.}{fig:glass}
+والشكل \ref{fig:glass} يصل بين القانونين. حين يكبر المجال تعبر المستويات الدائرة سطح البحر واحدًا بعد آخر، وعند كلّ عبور تتّسع الكأس فجأة، فتهبط $\sigma_\chi$ ثمّ تصعد: هذه تذبذبات كمّيّة (\en{quantum oscillations}). وبعد $B_{\mathrm Q}$ لا يبقى إلّا المستوى صفر، والأعداد على الخطّ. وينزل سطح البحر في اللوحة \en{(a)} لأنّ المستوى صفر يتّسع لعدد أكبر من السكّان.
+
+\subsection{حساب بولتزمان: ما الذي تجاهلناه؟}
+قلنا إنّ ما يتغيّر هو ارتفاع السطحين وحده. ولكنّ المجال المغناطيسيّ يغيّر أيضًا سرعة الإلكترونات على السطح نفسه، ونصيب كلّ مكان من الحالات. فلنحسب كلّ شيء.
+\begin{thm}[الموصليّة الكاملة في المجال الضعيف]\label{thm:boltzmann}
+ليكن $s=\bigl[v_z+\frac e\hbar B\,(\vv\cdot\cF)\bigr]/D$ السرعة على طول المجال من \eqref{eq:flow}، و$\av{\cdot}_\chi$ المتوسّط على سطح النقطة $\chi$ بالوزن $D$، و$g_\chi$ عرضها. إذا كان توزيع السكّان على كلّ سطح يعود إلى متوسّطه في زمن $\tau$، ويعود السطحان إلى ارتفاع واحد في زمن $\tau_\chi$، فإنّ
+\begin{equation}\label{eq:full}\sigma=e^2\sum_\chi g_\chi\Bigl[\tau\bigl(\av{s^2}_\chi-\av s_\chi^2\bigr)+\tau_\chi\,\av s_\chi^2\Bigr],\qquad g_\chi\av s_\chi=-\chi\,\frac{eB}{h^2} .\end{equation}
+الحدّ الأخير هو \eqref{eq:nmr} لسطح من أيّ شكل. وللنقطة البسيطة \eqref{eq:weyl}، حين يكون المجال ضعيفًا،
+\begin{equation}\label{eq:elevens}\sigma-\sigma_{\mathrm D}=\sigma_{\mathrm{SS}}\Bigl(1-\frac{11}{15}\,\frac\tau{\tau_\chi}\Bigr) ,\end{equation}
+و$\sigma_{\mathrm{SS}}$ صيغة سون وسبيفاك في \eqref{eq:laws2}. وإذا أهملنا العزم المغناطيسيّ للرزمة صار العدد $\frac7{15}$.
+\end{thm}
+\begin{proof}
+نكتب توزيع السكّان $f_0-G\,\partial_Ef_0$. معدّل تغيّر الطاقة $\hbar\vv\cdot\dot\kk=-e\cE s$ من \eqref{eq:three}، فمعادلة بولتزمان في الحالة المستقرّة $-e\cE s=(G-\av G_\chi)/\tau+\av G_\chi/\tau_\chi$. نأخذ المتوسّط على السطح: $\av G_\chi=-e\cE\tau_\chi\av s_\chi$، ونطرحه: $G-\av G_\chi=-e\cE\tau(s-\av s_\chi)$. والتيّار $-e\sum_\chi g_\chi\av{sG}_\chi$، فتخرج الصيغة الأولى. والثانية: تكامل $v_z$ على سطح مغلق صفر، وتكامل $\vv\cdot\cF$ على السطح هو فيض الانحناء، $-2\pi\chi$، مضروبًا في $eB/\hbar^2(2\pi)^3$. والعددان $\frac{11}{15}$ و$\frac7{15}$ من نشر $s$ و$D$ حتّى $B^2$ (المسألة 10).
+\end{proof}
+\fig{.50}{boltzmann.pdf}{ما يزيد في الموصليّة مقسومًا على صيغة سون وسبيفاك، $\sigma_\chi/\sigma_{\mathrm{SS}}$، مع نسبة الزمنين $\tau/\tau_\chi$. النقاط من حلّ معادلة بولتزمان بالأعداد على السطحين، والخطّان من المبرهنة \ref{thm:boltzmann}: مع العزم المغناطيسيّ للرزمة $1-\frac{11}{15}\tau/\tau_\chi$، وبدونه $1-\frac7{15}\tau/\tau_\chi$.}{fig:boltzmann}
+وفي الشكل \ref{fig:boltzmann} نرى الفرق بين الحسابين. معنى \eqref{eq:elevens} أنّ للمجال المغناطيسيّ أثرين متعاكسين: ينقل الإلكترونات بين السطحين فتزيد الموصليّة، ويغيّر سرعات السكّان على كلّ سطح، فينقص ما ينقله السطح وحده. والأوّل يغلب ما دام التسرّب نادرًا، $\tau_\chi\gg\tau$. وإذا صار التسرّب سريعًا كالصدمات فقد ينقلب الأثر كلّه، والمقاومة تكبر في مجال ضعيف. وجد ذلك كنول وتيم ومنغ (\en{Knoll, Timm, Meng}) \cite{knoll}. فغياب المقاومة السالبة ليس برهانًا على غياب نقاط فايل.
+
+\subsection{إذا مال المجال}
+\begin{thm}[تأثير هول المستوي (\en{planar Hall effect})]\label{thm:angle}
+إذا كان المجال في مستوى الصفيحة، وبينه وبين التيّار زاوية $\theta$، فإنّ
+\begin{equation}\label{eq:planar}\rho_{xx}=\rho_\perp-\Delta\rho\,\cos^2\theta,\qquad \rho_{yx}=-\Delta\rho\,\sin\theta\cos\theta,\qquad \Delta\rho=\rho_\perp-\rho_\parallel=\frac{\sigma_\chi/\sigma_0}{\sigma_0+\sigma_\chi} .\end{equation}
+$\sigma_0$ الموصليّة العاديّة، و$x$ اتّجاه التيّار، و$\rho_\parallel$ و$\rho_\perp$ المقاومتان النوعيّتان مع المجال وعموديًّا عليه.
+\end{thm}
+\begin{proof}
+الضخّ يحتاج إلى $\Ecv\cdot\Bv$، والتيّار الذي يخرج منه على طول $\Bv$. فإذا كان $\hat{\mathbf b}$ متّجه الوحدة على $\Bv$، فإنّ $\mathbf j=\sigma_0\Ecv+\sigma_\chi\,\hat{\mathbf b}\,(\hat{\mathbf b}\cdot\Ecv)$. نقلب المصفوفة: على $\hat{\mathbf b}$ المقاومة $1/(\sigma_0+\sigma_\chi)$، وعموديًّا عليه $1/\sigma_0$. فـ $\rho_{ij}=\rho_\perp\delta_{ij}-\Delta\rho\,b_ib_j$، ونضع $\hat{\mathbf b}=(\cos\theta,\sin\theta)$.
+\end{proof}
+\fig{.50}{angle.pdf}{المقاومتان النوعيّتان مع الزاوية $\theta$ بين المجال والتيّار، بوحدة $1/\sigma_0$، حين تكون $\sigma_\chi=0.8\,\sigma_0$. \en{(a)} على طول التيّار، $\rho_{xx}$. \en{(b)} عموديًّا عليه، $\rho_{yx}$. النقاط من قلب المصفوفة بالأعداد، والخطّان \eqref{eq:planar}.}{fig:angle}
+الشكل \ref{fig:angle}\en{(a)} هو الاختبار الذي أجراه فريق برنستون: تهبط المقاومة حين يجتمع المجالان، ويزول الأثر حين يتعامدان. واللوحة \en{(b)} شيء غريب: جهد على الجانب، والمغناطيس في مستوى الصفيحة، لا فوقها. ليس هذا تأثير هول الذي نعرفه. لا يتغيّر حين نقلب المجال، ومصدره أنّ للمعدن اتّجاهين، سهلًا وصعبًا، وأنّ التيّار بينهما \cite{burkovph,nandy}. ومن هنا تحذير: كلّ معدن له اتّجاه سهل على طول المجال، لأيّ سبب، يعطي \eqref{eq:planar}. وسنرى في الخطوة الخامسة سببًا لا علاقة له بنقاط فايل.
+
+\subsection{سلك من البلّورة}
+\begin{thm}[شارعان بينهما ثقوب]\label{thm:lanes}
+سلك طوله $L$ يمرّ في مقطعه $N_\phi$ من كموم الفيض، وسطحه عند النقطتين. إذا كان السلك نقيًّا فمواصلته
+\begin{equation}\label{eq:clean}G=N_\phi\,\frac{e^2}h .\end{equation}
+وإذا كانت الشوائب تنقل الإلكترون من شارع إلى الشارع المعاكس مرّة، في المتوسّط، كلّ مسافة $\ell_\chi$، فإنّ
+\begin{equation}\label{eq:leaky}G=\frac{e^2}h\,\frac{N_\phi}{1+L/\ell_\chi} .\end{equation}
+\end{thm}
+\begin{proof}
+لكلّ كمّ من الفيض شارع إلى هنا وشارع إلى هناك، وكلّ شارع نقيّ ينقل $e^2/h$ (المحاضرة 9). ومع الشوائب ليكن $J_\rightarrow(z)$ و$J_\leftarrow(z)$ عدد الماشين في كلّ جهة. كلاهما ينقص في اتّجاه $z$ بالمقدار نفسه: $J_\rightarrow'=J_\leftarrow'=-(J_\rightarrow-J_\leftarrow)/\ell_\chi$. فالفرق $J_\rightarrow-J_\leftarrow=T$ ثابت، و$J_\rightarrow$ خطّ مستقيم من 1 في أوّل السلك إلى $T$ في آخره، حيث لا يدخل أحد من الجهة الأخرى. $1-TL/\ell_\chi=T$.
+\end{proof}
+\fig{.52}{wire.pdf}{مواصلة سلك من العمارة، طوله $L=40$ طابقًا، مع عدد كموم الفيض $N_\phi$ في مقطعه. المعيّنات سلك نقيّ (\en{clean})، والدوائر مع شوائب ناعمة تتغيّر ببطء من مكان إلى مكان (\en{smooth})، والمربّعات مع شوائب حادّة تختلف من غرفة إلى غرفة (\en{sharp}، $\eta=0.6\,t_2$). الخطّ الأخضر \eqref{eq:clean}، والبرتقاليّ \eqref{eq:leaky}، و$\ell_\chi$ من القاعدة الذهبيّة \eqref{eq:golden} بلا بارامتر نضبطه.}{fig:wire}
+مع كلّ كمّ من الفيض تزيد المواصلة وحدة كاملة. وفي الشكل \ref{fig:wire} الشوائب الناعمة لا تكاد تغيّرها: كي ينتقل الإلكترون من شارع إلى شارع يجب أن يتغيّر زخمه $2K$، والموجة الطويلة لا تعطيه هذا الزخم. أمّا الحادّة فتعطيه. وإذا كانت طاقة كلّ غرفة عددًا عشوائيًّا جذر متوسّط مربّعه $\eta$، فالقاعدة الذهبيّة (المحاضرة 22) تعطي
+\begin{equation}\label{eq:golden}\ell_\chi=\frac{2\hbar^2v_z^2}{\eta^2\phi} ,\end{equation}
+والأطوال بوحدة طول البيت. في البسط 2 لأنّ ساكن المستوى صفر موزّع على غرفتين، نصيب كلّ منهما النصف. وفي المقام $\phi$ لأنّها عدد الشوارع التي قد يصل إليها في كلّ بيت. وهذه الصيغة أعلى من الأعداد بنحو العُشر، لأنّها تحسب كلّ صدمة وحدها، ولا ترى التداخل بين الصدمات. وإذا كان السلك طويلًا، $L\gg\ell_\chi$، صارت \eqref{eq:leaky} قانون أوم، وموصليّته $\frac{e^3B}{h^2}\ell_\chi$، وهي صيغة المجال القويّ في \eqref{eq:laws2}، مع $\ell_\chi=2v\tau_\chi$.
+\nextstep{وجدنا علامة: مقاومة تهبط. فهل كلّ مقاومة تهبط من نقاط فايل؟}
+
+\section{الخطوة الخامسة: كرسيّ القاضي}\label{sec:judge}
+\want{ألّا يخدعنا القياس.}
+\subsection{المعدن العاديّ لا يهبط}
+في هذه الخطوة نضع المجال والتيّار على طول الصفيحة، ونسمّي هذا الاتّجاه $x$، والعموديّ عليه في الصفيحة $y$.
+\begin{thm}[موصليّتا المعدن العاديّ (درود)]\label{thm:drude}
+في معدن كتلة إلكتروناته $m$ وزمن صدماته $\tau$، الموصليّة على طول المجال $\sigma_\parallel=\sigma_0$ لا تتغيّر. وعموديًّا عليه
+\begin{equation}\label{eq:drude}\sigma_\perp=\frac{\sigma_0}{1+(\oc\tau)^2},\qquad \oc=\frac{eB}m,\qquad u=\frac{\sigma_\parallel}{\sigma_\perp}=1+(\oc\tau)^2 .\end{equation}
+\end{thm}
+\begin{proof}
+في الحالة المستقرّة $m\vv/\tau=-e(\Ecv+\vv\times\Bv)$. القوّة المغناطيسيّة لا مركّبة لها على $\Bv$، فـ $v_\parallel=-e\tau\cE_\parallel/m$ كما بلا مجال. وفي المستوى العموديّ نكتب $v=v_y+\ii v_z$ و$\cE=\cE_y+\ii\cE_z$، فتصير المعادلة $v(1-\ii\oc\tau)=-e\tau\cE/m$، و$v=-\frac{e\tau}m\frac{1+\ii\oc\tau}{1+(\oc\tau)^2}\cE$. والجزء الذي مع المجال هو \eqref{eq:drude}.
+\end{proof}
+$\oc\tau$ هي الزاوية التي يدورها الإلكترون بين صدمتين، بالراديان. فالمعدن العاديّ لا يعرف مقاومة مغناطيسيّة على طول المجال، لا موجبة ولا سالبة. ولكنّ المجال يفعل شيئًا آخر: يردّ الإلكترونات عن كلّ جانب، ولا يمنعها من المشي معه. فالموصليّتان تتباعدان، و$u$ في المعادن النقيّة يبلغ المئات.
+
+\subsection{نفث التيّار}
+\begin{thm}[الجهد في الصفيحة]\label{thm:jet}
+صفيحة طولها $a$ وعرضها $w$، يدخلها تيّار $I$ (في وحدة السمك) من شريط عرضه $d$ في وسط ضلع، ويخرج من الشريط المقابل. الجهد فيها
+\begin{equation}\label{eq:plate}V(x,y)=-\frac{I}{\sigma_\parallel}\biggl[\frac{x-\frac a2}w+\sum_{n=2,4,\dots}\frac{2b_n}{w\,k_n}\,\cos\!\Bigl(\frac{n\pi y'}w\Bigr)\frac{\sinh k_n(x-\frac a2)}{\cosh\frac{k_na}2}\biggr],\qquad k_n=\frac{n\pi}{w\sqrt u} ,\end{equation}
+حيث $y'=y+\frac w2$ البعد عن الحافّة، و$b_n$ متوسّط $\cos(n\pi y'/w)$ على الشريط.
+\end{thm}
+\begin{proof}
+من قانون أوم وحفظ الشحنة $\sigma_\parallel\partial_x^2V+\sigma_\perp\partial_y^2V=0$، ولا تيّار يعبر الحافّتين $y=\pm\frac w2$. فكلّ حدّ $\cos(n\pi y'/w)$ مضروب في أسّيّة $\ee^{\pm k_nx}$ مع $\sigma_\parallel k_n^2=\sigma_\perp(n\pi/w)^2$. والمعاملات من الضلع $x=0$: التيّار الداخل هناك واحد على الشريط وصفر خارجه، ونشره في جيوب التمام $\frac1w\bigl[1+2\sum b_n\cos(n\pi y'/w)\bigr]$. والحدود الفرديّة صفر لأنّ الشريط في الوسط.
+\end{proof}
+انظروا أين دخل $u$: في $k_n$ وحدها، مع العرض $w\sqrt u$. فالمجال المغناطيسيّ يفعل بالتيّار ما تفعله صفيحة أعرض $\sqrt u$ مرّة. وفي صفيحة عريضة قصيرة لا يجد التيّار طريقًا ينتشر فيه، فيمشي في خطّ ضيّق من الشريط إلى الشريط. هذا نفث التيّار (\en{current jetting})، كالماء من فوهة خرطوم.
+\begin{thm}[مقياسان]\label{thm:ratio}
+نضع مقياسًا للجهد على خطّ الوسط، ومقياسًا على الحافّة، والمسافة بين طرفي كلّ منهما $l$، ونقسم ما يقرؤه كلّ منهما على $I$: $R_{\mathrm m}$ للوسط، و$R_{\mathrm e}$ للحافّة. حين يكبر $u$ بلا حدّ يصعد الأوّل إلى $\rho_\parallel l/d$، ويهبط الثاني إلى الصفر، والمقاومة النوعيّة $\rho_\parallel=1/\sigma_\parallel$ لم تتغيّر. وفي صفيحة طويلة بلا مجال يبدأ الاثنان من $\rho_\parallel l/w$. والنسبة $R_{\mathrm e}/R_{\mathrm m}$ لا تعرف إلّا $u$ وشكل الصفيحة.
+\end{thm}
+\begin{proof}
+كلّ جهد في \eqref{eq:plate} هو $\rho_\parallel I$ مضروبًا في عدد يتعلّق بالشكل وبـ $u$، فالنسبة لا تعرف $\rho_\parallel$. وحين يكون $u=1$ والصفيحة طويلة، تموت الحدود كلّها في الوسط إلّا الأوّل. وحين يكبر $u$ بلا حدّ، تصغر $k_n$ فيصير $\sinh k_n(x-\frac a2)/k_n\cosh\frac{k_na}2$ هو $x-\frac a2$، ويصير ما بين القوسين $(x-\frac a2)$ في نشر الشريط نفسه: $\frac1d$ على الشريط، وصفر على الحافّة.
+\end{proof}
+فمقياس الحافّة يقول: المقاومة تهبط! ومقياس الوسط يقول: بل تكبر! والمعدن لم يتغيّر فيه شيء. وهكذا نحكم: نقيس النسبة، ونقرأ منها $u$، ثمّ نقسم قراءة الوسط على ما يفعله الشكل وحده، فتبقى $\rho_\parallel$ الحقيقيّة. واسم هذا الامتحان في الورقة اختبار العصر (\en{squeeze test}) \cite{liang}.
+
+\fig{.56}{plate.pdf}{صفيحة من معدن عاديّ، والمجال على طولها، $x$ و$y$ بوحدة عرضها $w$. \en{(a)} خطوط التيّار بلا مجال، $\oc\tau=0$. \en{(b)} خطوط التيّار حين $\oc\tau=5$: ضاق التيّار في الوسط. \en{(c)} ما يقرؤه مقياس الوسط (برتقاليّ) ومقياس الحافّة (أزرق)، مقسومًا على التيّار: $R_{\mathrm m}$ و$R_{\mathrm e}$ بوحدة $\rho_\parallel$. الخطّان الصيغة \eqref{eq:plate}، والنقاط حلّ المعادلة على شبكة من المربّعات. المقاومة النوعيّة واحدة في كلّ مكان من الرسم.}{fig:plate}
+الشكل \ref{fig:plate} هو الخدعة كاملة. ومن نظر إلى مقياس الحافّة وحده رأى مقاومة تهبط أكثر من ألف مرّة، في معدن لا نقطة فايل فيه.
+
+ومتى يصحّ $u$ الذي في \eqref{eq:drude}؟ في صفيحة رقيقة لا يمرّ تيّار في السمك. فإذا كان في المعدن نوع واحد من حاملات الشحنة، ظهر بين الوجهين جهد هول، وردّ الإلكترونات إلى طريقها، فصارت الموصليّة إلى الجانب $\sigma_0$ كأن لا مجال، ولا نفث. وإذا كان فيه إلكترونات وثقوب بعدد واحد، تعادل جهداهما، وبقي $u=1+(\oc\tau)^2$. وأشباه المعادن من النوع الثاني، أو قريبة منه، وحركيّة إلكتروناتها كبيرة، فهي أكثر المعادن تعرّضًا للخدعة.
+
+\subsection{ثلاثة على المنصّة}
+\fig{.56}{witness.pdf}{بلّورات حقيقيّة أمام المقياسين. النقاط قرأناها من رسوم الورقة المطبوعة \cite{liang} ورسمناها من جديد، وكلّ منحنى مقسوم على قيمته بلا مجال. \en{(a)} بزموت نقيّ $\mathrm{Bi}$: مقياس الوسط $R_{\mathrm m}$ يصعد، ومقياس الحافّة $R_{\mathrm e}$ يهبط. \en{(b)} $\mathrm{Na_3Bi}$: كلاهما يهبط. \en{(c)} المقاومة النوعيّة للمعدن نفسه، بعد أن طرحنا أثر الشكل بالمبرهنة \ref{thm:ratio}، للبلّورات الثلاث.}{fig:witness}
+في الشكل \ref{fig:witness}\en{(a)} بزموت نقيّ، ولا نقطة فايل فيه. اختلف الشاهدان، وبعد الطرح في اللوحة \en{(c)} لم تهبط مقاومته. وفي \en{(b)} $\mathrm{Na_3Bi}$: اتّفق الشاهدان، وبقي من مقاومته أقلّ من العُشر. وفي $\mathrm{GdPtBi}$ \cite{hirsch} بقي أقلّ من الخُمسين. وطرحنا الأثر ببرنامجنا، لا ببرنامج الورقة، وخرج ما خرج لهم. وفي مقال مراجعة سنة 2021 كتب أونغ وليانغ (\en{Ong, Liang}) أنّ هاتين البلّورتين تقدّمان أقوى دليل حتّى ذلك اليوم \cite{ong}.
+
+ولنكن صادقين. $\mathrm{TaAs}$ التي رأينا قوسها في المحاضرة 23 لا يشهد لها هذا القياس: قيست مقاومتها وهبطت \cite{huang,zhangta}، ثمّ تبيّن سنة 2016 أنّ النفث وحده يكفي ليفعل ذلك في عائلتها \cite{reis,arnold}. حركيّة إلكتروناتها كبيرة جدًّا، فالنفث يسبق الشذوذ. ونقاط فايل موجودة فيها، نعرف ذلك من الضوء، ولكنّ المقاومة لا تصلح شاهدًا. وفي سنة 2024 نجحت $\mathrm{CoSi}$ في الامتحان، ونقطتها شحنتها أكبر من واحد \cite{balduini}.
+
+والمقاومة السالبة على طول المجال قد تأتي من مكان ثالث، لا من النفث ولا من نقاط فايل. في سنة 1956 حسب أرجيرس وآدامز (\en{Argyres, Adams}) \cite{argyres}، وفي سنة 2015 غوسوامي وزميلاه \cite{goswami}، أنّ معدنًا عاديًّا، في مجال قويّ لا يبقى فيه إلّا مستوى واحد، قد تهبط مقاومته، والحكم في ذلك لنوع الشوائب. وفي ديسمبر من سنة 2026 هبطت مقاومة سبيكة من الجرمانيوم والقصدير والكربون، ولا نعرف بعد أفيها نقاط فايل \cite{randle}.
+
+فإذا جاءنا فريق ومعه بلّورة جديدة، سألناه: هل يتفّق الشاهدان؟ هل يزول الهبوط إذا تعامد المجالان، ويدور مع التيّار إذا أدرناه؟ هل يكبر حين يقترب البحر من النقطة، كما تقول \eqref{eq:laws2}؟ هل التسرّب أبطأ كثيرًا من الصدمات؟ وهل رأى أحد نقاط فايل في خريطتها؟ المقاومة التي تهبط علامة، وليست وحدها برهانًا.
+\nextstep{السلك العاديّ فيه ذهاب وإياب معًا. والبلّورة تفصلهما: الذهاب عند نقطة، والإياب عند أخرى. كأنّها تشقّ السلك نصفين. فهل نستطيع أن نشقّ إلكترونًا واحدًا، ونضع نصفيه في طرفين؟}
+\section{سجلّ الديون}\label{sec:debts}
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{8.6cm}>{\raggedleft\arraybackslash}p{5.6cm}@{}}\toprule
+ما استعملناه & أين يُسدّد\\\midrule
+سكّان نقطة فايل في مجال مغناطيسيّ يمشون في جهة واحدة (من المحاضرة 23) & سُدّد هنا: المبرهنات \ref{thm:levels} و\ref{thm:any} و\ref{thm:count}\\
+من أين يأتي هؤلاء السكّان؟ (من المحاضرة 23) & سُدّد هنا: المبرهنات \ref{thm:pipe} و\ref{thm:ring} و\ref{thm:pump}\\
+صنبور فوق بالوعة: من يفصل بينهما؟ & المحاضرة 28\\
+ثلث مستوى، وتنافر قويّ & المحاضرة 29\\
+زوج ونصف: ما معنى نصف زوج؟ & المحاضرة 31\\\bottomrule
+\end{tabular}\end{center}
+
+\section{أوراق اليوم، والجزء الذي يُقرأ منها}
+أرقام الأشكال والمعادلات من النسخ المفتوحة، وقد تختلف قليلًا عن نسخ المجلّات.
+\begin{enumerate}[leftmargin=*]
+\item نيلسن ونينوميا 1983 \cite{nnb}: ثماني صفحات. اقرؤوا فيها الأنبوب بين النقطتين، ثمّ البرهان بالطاقة على \eqref{eq:cme}. ومن هنا جاء اقتراح المقاومة التي تهبط، قبل أن تُعرف بلّورة واحدة فيها نقاط فايل.
+\item سون وسبيفاك 2013 \cite{sonspivak}: أربع صفحات. الشكل الأوّل هو الأنبوب، والمعادلة 13 القانون مع التسرّب، والمعادلة 17 موصليّة المجال الضعيف. والمعادلة 18 تقول إنّ التيّارين يلغي أحدهما الآخر إذا كان السطح واحدًا، وهي المبرهنة \ref{thm:rest}.
+\item لارين وزملاؤه 2020 \cite{primex}: الشكل الثالث، فيه كلّ قياس لعرض البيون وكلّ نظريّة. وشرح الشذوذ ببحر ديراك في مراجعة برنشتاين وهولشتاين \cite{bernstein}.
+\item برنستون 2015 \cite{xiong}: الشكل السادس من النسخة المفتوحة. في اللوحة \en{A} مقاومة تهبط حين يقترب المجال من التيّار، وفي اللوحة \en{B} دار التيّار تسعين درجة فدار الأثر معه.
+\item ليانغ وزملاؤه 2018 \cite{liang}: مجلّة مفتوحة. الشكل الثاني، البزموت ثمّ $\mathrm{Na_3Bi}$ ثمّ $\mathrm{GdPtBi}$، والشكل السادس لـ $\mathrm{TaAs}$. ومنها أخذنا النقاط في الشكل \ref{fig:witness}.
+\item بالدويني وزملاؤه 2024 \cite{balduini}: مفتوحة لكلّ قارئ. الشكل \en{3(a)}: الوسط والحافّة في $\mathrm{CoSi}$، وكلاهما يهبط.
+\item ومن أراد أن يرى الخدعة وحدها فليقرأ أرنولد وزملاءه 2016 \cite{arnold}: الشكل الرابع، ثلاثة مقاييس على بلّورة واحدة، وثلاثة أجوبة. ومن أراد المستوى الكيراليّ بالضوء فليقرأ يوان وزملاءه 2018 \cite{yuan}: الشكل \en{3(d)}.
+\item وللموضوع كلّه مراجعتان: أونغ وليانغ \cite{ong} للتجارب، وأرميتاج وميلي وفيشواناث \cite{amv} للنظريّة. وللشذوذ في الحرارة، لا في الكهرباء، ورقة فو وزملائه \cite{vu}: إلكترونات تنقل الحرارة من طرف إلى طرف بالقانون نفسه. ولزمن التسرّب مقيسًا بالضوء ورقة تشينغ وزملائه \cite{cheng}.
+\item ومن الجديد: وانغ وفو وشين 2025 \cite{wangfs} في معنى الشذوذ على شبيكة، وتشن وتشن 2026 \cite{cc} في عدد يقاس ولا يعرف البلّورة، وشوه وزملاؤه 2026 \cite{xue} في التيلوريوم، حيث ينقلب الأثر في المجالات القويّة جدًّا.
+\end{enumerate}
+
+\section{المسائل}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textbf{جهة الشارع.} نقطة فايل صفوف مصفوفة سرعاتها $\mathbf V_x=v(1,0,1)$ و$\mathbf V_y=v(0,2,0)$ و$\mathbf V_z=v(0,0,-1)$. (أ) ما يدها؟ (ب) المجال على $z$. إلى أين يمشي سكّان المستوى صفر، وبأيّ سرعة؟ (ج) والمجال على $x$؟ (د) قلبنا المجال. ماذا تغيّر؟
+\item \textbf{بلّورة بالأرقام.} $v=5\times10^5$ متر في الثانية، والبحر فوق النقطتين بـ $\mu=30$ ملّي إلكترون فولت، و$\tau=0.1$ بيكو ثانية، و$\tau_\chi=5$ بيكو ثانية، و$B=1$ تسلا، و$\cE=1$ فولت في المتر. (أ) كم المستوى $E_1$، وتحت أيّ حرارة نراه؟ (ب) كم إلكترونًا عند كلّ نقطة في السنتيمتر المكعّب؟ (ج) كم إلكترونًا يُضخّ في الثانية في مليمتر مكعّب، وما نصيب المنقولين حين يستقرّ الأمر؟ (د) أيّ مجال كهربائيّ يجعل القفز بين المستويات ممكنًا؟ (ه) كم تزيد الموصليّة؟
+\item \textbf{مغناطيس يدور.} في مستوى صفيحة يدور مجال ثابت المقدار. المقاومة النوعيّة على طول التيّار واحد حين يتعامدان، و$0.4$ حين يجتمعان. (أ) كم $\sigma_\chi/\sigma_0$؟ (ب) كم الجهد على الجانب عند 45 درجة، بالوحدة نفسها؟ وعند 135؟ (ج) لماذا لا يتغيّر شيء حين نقلب المجال؟ (د) هل يكفي هذا القياس لنحكم بوجود نقاط فايل؟
+\item \textbf{بحر ينزل.} عدد الإلكترونات ثابت، وارتفاع البحر بلا مجال $\mu_0$. (أ) برهنوا أنّ $eB_{\mathrm Q}=\bigl(\frac{\sqrt2}3\bigr)^{2/3}\frac{\mu_0^2}{\hbar v^2}$. (ب) كيف ينزل البحر بعد $B_{\mathrm Q}$؟ (ج) لماذا تهبط $\sigma_\chi$ في الشكل \ref{fig:glass} عند كلّ عبور؟
+\item \textbf{مصباح بلا بطّاريّة.} (أ) يقول صديق: عند الصنبور يمشي السكّان عكس المجال، مهما كانت طاقتهم، فلا بدّ من تيّار، ولو كان السطح واحدًا. أين الخطأ؟ (ب) برهنوا أنّ التيّار صفر لأيّ نطاق في أيّ بلّورة. (ج) كم التيّار في وحدة المساحة، إذا كان $\Delta\mu=1$ ملّي إلكترون فولت و$B=1$ تسلا؟
+\item \textbf{موجتان وبيون.} (أ) برهنوا أنّ $\Ecv\cdot\Bv=0$ في كلّ موجة مستوية، ولو كان استقطابها دائريًّا. (ب) موجتان متقابلتان، المجال الكهربائيّ للأولى على $x$ وللثانية على $y$. احسبوا $\Ecv\cdot\Bv$ ومتوسّطه في الزمن. (ج) طاقة البيون مع الضوء في وحدة الحجم $\frac{\alpha}{\pi f_\pi}\,\pi^0\,\Ecv\cdot\Bv$، بوحدات $\hbar=c=1$، حيث $\pi^0$ مجال البيون. استخرجوا \eqref{eq:pion}، وبيّنوا أنّ مجالي الفوتونين متعامدان. (د) كم يعيش البيون، وكم يمشي الضوء في عمره؟
+\item \textbf{نقطة مزدوجة.} نقطة شحنتها $\chi=2$:
+\[H=\hbar\begin{pmatrix}v\,q_z&A\,(q_x-\ii q_y)^2\\ A\,(q_x+\ii q_y)^2&-v\,q_z\end{pmatrix},\qquad A>0 .\]
+(أ) كم مستوى وحيدًا فيها إذا وضعناها في مجال على $z$، وما جهتها؟ (ب) ما المستويات الأخرى؟ (ج) ما قانون الضخّ، وكيف تتغيّر \eqref{eq:nmr}؟
+\item \textbf{قراءة الشاهدين.} حسبنا للصفيحة التي في الشكل \ref{fig:plate} ما يقرؤه المقياسان إذا كانت المقاومة النوعيّة واحدًا:
+\begin{center}\small\begin{tabular}{@{}cccccc@{}}\toprule
+$u$ & $1$ & $2$ & $5$ & $10$ & $17$\\\midrule
+$R_{\mathrm m}$ & $1.85$ & $2.35$ & $3.43$ & $4.59$ & $5.69$\\
+$R_{\mathrm e}$ & $0.83$ & $0.66$ & $0.37$ & $0.17$ & $0.069$\\\bottomrule
+\end{tabular}\end{center}
+في بلّورة جديدة قرأنا بلا مجال $1.85$ و$0.83$. وفي المجال قرأنا $1.72$ في الوسط و$0.185$ على الحافّة. (أ) كم $u$؟ (ب) كم صارت المقاومة النوعيّة على طول المجال؟ (ج) ماذا كان سيقول كلّ مقياس وحده؟ (د) إلى أيّ قيمة يصعد مقياس الوسط حين يكبر $u$ بلا حدّ، وعرض الشريط $0.067\,w$ والمسافة بين طرفي المقياس $1.16\,w$؟
+\item \textbf{طول التسرّب.} في سلك العمارة طاقة كلّ غرفة عدد عشوائيّ جذر متوسّط مربّعه $\eta$. (أ) استخرجوا \eqref{eq:golden}. (ب) برهنوا أنّ $\ell_\chi=2v\tau_\chi$. (ج) في مجال قويّ وسلك طويل، كيف تتغيّر الموصليّة مع $B$ إذا كانت الشوائب حادّة؟
+\item \textbf{عزم الرزمة} (لمن يريد المزيد). الرزمة تدور حول نفسها، فلها عزم مغناطيسيّ $\mathbf m$، وطاقتها في المجال $E-\mathbf m\cdot\Bv$. (أ) برهنوا أنّ $\mathbf m=\frac e\hbar E\,\cF$ في مخروط فايل. (ب) تحقّقوا من هذا العزم بالمستويات الدقيقة \eqref{eq:levels}. (ج) استخرجوا العددين $\frac{11}{15}$ و$\frac7{15}$ في المبرهنة \ref{thm:boltzmann}.
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item (أ) $\det V=\mathbf V_z\cdot(\mathbf V_x\times\mathbf V_y)$، و$\mathbf V_x\times\mathbf V_y=v^2(-2,0,2)$، فالمحدّد $-2v^3$ و$\chi=-1$: بالوعة. (ب) $|\mathbf V_x\times\mathbf V_y|=2\sqrt2\,v^2$. من \eqref{eq:lone} $E_0=+\hbar v q_z/\sqrt2$، فالمشي مع المجال، والسرعة $v/\sqrt2$. (ج) $\mathbf V_y\times\mathbf V_z=v^2(-2,0,0)$، فـ $E_0=+\hbar v\,q_x$: المشي مع المجال أيضًا، والسرعة $v$. السرعة تتغيّر من اتّجاه إلى آخر، والجهة لا تتغيّر، فهي جهة المجال لكلّ بالوعة. (د) محور السهم المتجمّد ينقلب مع المجال، فتنقلب الجهة: البالوعة تمشي مع المجال الجديد.
+\item (أ) $E_1=v\sqrt{2\hbar eB}=18$ ملّي إلكترون فولت، أي ما تعطيه حرارة $210$ كلفن. فنراه في الهيليوم السائل، ولا نراه في حرارة الغرفة. (ب) $n=\mu^3/6\pi^2\hbar^3v^3=1.3\times10^{16}$. (ج) $\frac{e^2}{h^2}\cE B=5.8\times10^{19}$ في الثانية في المليمتر المكعّب. وحين يستقرّ الأمر $\delta n/n=2.3\times10^{-5}$: من كلّ مئة ألف إلكترون انتقل اثنان. عدد صغير، وهو الذي نقيسه. (د) من \eqref{eq:jump} مجال من رتبة $vB=5\times10^5$ فولت في المتر. والمجال الذي نستعمله أصغر بنحو نصف مليون مرّة، ففي أسّ \eqref{eq:jump} ثلاثة ملايين. (ه) من \eqref{eq:size} $\sigma_\chi/\sigma_{\mathrm D}=\frac3{16}\cdot50\cdot\bigl(\frac{E_1}\mu\bigr)^4=1.25$. الموصليّة أكثر من الضعف في تسلا واحدة، والصيغة الضعيفة تصلح لأنّ $B_{\mathrm Q}=3.3$ تسلا. ومن كان بحره أبعد مرّتين رأى $0.08$ فقط.
+\item (أ) $\rho_\parallel/\rho_\perp=\sigma_0/(\sigma_0+\sigma_\chi)=0.4$، فـ $\sigma_\chi/\sigma_0=1.5$. (ب) $\Delta\rho=0.6$، و$\rho_{yx}=-0.3$ عند 45 درجة، و$+0.3$ عند 135. وهما أكبر قيمتين. (ج) في \eqref{eq:planar} $\hat{\mathbf b}$ مرّتان، فقلبه لا يغيّر شيئًا. مرّة ينقلب الضخّ، ومرّة ينقلب التيّار الذي يخرج منه. (د) لا. كلّ معدن له موصليّتان مختلفتان على طول المجال وعموديًّا عليه يعطي المنحنيين نفسيهما، ومنه \eqref{eq:drude}. الذي يفرّق أن تهبط $\rho_\parallel$ نفسها تحت قيمتها بلا مجال.
+\item (أ) بلا مجال $n=\mu_0^3/6\pi^2\hbar^3v^3$. وعند $B_{\mathrm Q}$ يصير البحر عند قاع المستوى الأوّل، $\mu=E_1=v\sqrt{2\hbar eB}$، وكلّ الإلكترونات في المستوى صفر: $n=\frac{eB}h\frac{\mu}{hv}$. نساوي: $\sqrt2\,(\hbar eB)^{3/2}/4\pi^2=\mu_0^3/6\pi^2v^3$، ومنها الصيغة. (ب) $\mu=nh^2v/eB$: ينزل مع مقلوب المجال، لأنّ الشوارع تزيد والسكّان لا يزيدون. (ج) المستوى الدائر عند قاعه مسطّح، فحالاته هناك كثيرة، ومنها يأتي $E/\sqrt{E^2-E_N^2}$ في كثافة الحالات. حين يمرّ القاع بسطح البحر تتّسع الكأس فجأة، فيصغر $\Delta\mu$ مع الضخّ نفسه.
+\item (أ) الخطأ أنّه عدّ نقطة وحدها. تيّار الصنبور $\frac{e^2}{h^2}B\mu_+$ يتعلّق بالمكان الذي نبدأ منه عدّ الطاقة، فليس له معنى وحده. والمستوى نفسه يعود عند البالوعة، وما ينقله هناك عكس ما ينقله هنا. (ب) الحالات في المجال لها زخم $k_z$ على حلقة، وطاقة كلّ مستوى $E(k_z)$ دالّة دوريّة. فتيّاره $\propto\oint f(E)\,\dd E$، وهو صفر. وهذا لكلّ مستوى، ولكلّ عدد من النقاط. (ج) $j=\frac{e^2}{h^2}\Delta\mu\,B=9.4\times10^{6}$ أمبير في المتر المربّع، أي تسعة أمبيرات في كلّ مليمتر مربّع. ولهذا يكفي فرق صغير بين السطحين.
+\item (أ) في الموجة $\Bv=\hat{\mathbf n}\times\Ecv/c$، و$\hat{\mathbf n}$ جهة سيرها، فـ $\Bv$ عموديّ على $\Ecv$ في كلّ لحظة. (ب) $\Ecv_1=\cE_0\hat{\mathbf x}\cos(kz-\omega t)$ ومعه $\Bv_1=\frac{\cE_0}c\hat{\mathbf y}\cos(kz-\omega t)$. والثانية، وهي تسير عكسها، $\Ecv_2=\cE_0\hat{\mathbf y}\cos(kz+\omega t)$ ومعه $\Bv_2=\frac{\cE_0}c\hat{\mathbf x}\cos(kz+\omega t)$. فـ
+\[\Ecv\cdot\Bv=\Ecv_1\cdot\Bv_2+\Ecv_2\cdot\Bv_1=\frac{\cE_0^2}c\,\bigl[\cos2kz+\cos2\omega t\bigr] ,\]
+ومتوسّطه في الزمن $\frac{\cE_0^2}c\cos2kz$: في شرائح يزيد عدد اليد اليمنى، وفي الشرائح التي بينها ينقص، والمجموع صفر. (ج) البيون ساكن وكتلته $m$، ويخرج فوتونان متقابلان طاقة كلّ منهما $\omega=m/2$. مجال كلّ فوتون $\sqrt{\omega/2\mathcal V}$ في حجم $\mathcal V$، واستقطاباهما $\hat{\boldsymbol\epsilon}_1$ و$\hat{\boldsymbol\epsilon}_2$. فتكامل $\Ecv_1\cdot\Bv_2+\Ecv_2\cdot\Bv_1$ مقداره $\frac\omega2\cdot2\,|\hat{\mathbf n}\cdot(\hat{\boldsymbol\epsilon}_1\times\hat{\boldsymbol\epsilon}_2)|$: هو $\omega$ إذا تعامد الاستقطابان، وصفر إذا توازيا. ومجال البيون الواحد $1/\sqrt{2m\mathcal V}$. فالقاعدة الذهبيّة، مع استقطابين ممكنين، ونصف لأنّ الفوتونين متماثلان:
+\[\Gamma=2\pi\cdot\frac12\cdot2\int\frac{\mathcal V\,\dd^3k}{(2\pi)^3}\,\delta(m-2\omega)\,\Bigl(\frac\alpha{\pi f_\pi}\Bigr)^{\!2}\frac{\omega^2}{2m\mathcal V}=\frac{\alpha^2\omega^4}{4\pi^3mf_\pi^2}=\frac{\alpha^2m^3}{64\pi^3f_\pi^2} .\]
+(د) $7.76$ إلكترون فولت، والعمر $\hbar/\Gamma=8.5\times10^{-17}$ ثانية، ويمشي الضوء فيه 25 نانومترًا، نحو مئة ذرّة. والعدد الذي أمام $\Ecv\cdot\Bv$ هو $N_c\,(q_u^2-q_d^2)=3\,(\frac49-\frac19)=1$، و$N_c$ عدد ألوان الكواركات. ولو كان اللون واحدًا لصار العرض أصغر تسع مرّات. فهذا القياس عدّ الألوان أيضًا \cite{bernstein}.
+\item (أ) في المجال $q_x+\ii q_y=\sqrt2\,a^\dagger/\ell$ (برهان المبرهنة \ref{thm:levels}). فالجسر بين السهمين $\frac{2A}{\ell^2}a^2$، يأخذ من الدوران كمّين. فالنازل الذي معه صفر من الكموم، والنازل الذي معه واحد، لا رفيق لهما: مستويان، كلاهما $E=-\hbar vq_z$. فالشارعان في الجهة نفسها، وعددهما $\chi$. (ب) $\pm\hbar\sqrt{v^2q_z^2+4A^2N(N-1)/\ell^4}$، و$N=2,3,\dots$ (ج) كلّ شارع يضخّ $\frac{e^2}{h^2}\Ecv\cdot\Bv$، فالقانون $\frac{\dd n_\chi}{\dd t}=\chi\frac{e^2}{h^2}\Ecv\cdot\Bv$ كما هو، مع $\chi=2$. وفي \eqref{eq:nmr} الضخّ مضروب في $\chi$، والتيّار مضروب فيها أيضًا، فتصير $\sigma_\chi=2\chi^2e^4\tau_\chi B^2/h^4g$: أربعة أضعاف للكأس نفسها. وهذه \eqref{eq:full} أيضًا، لأنّ فيض الانحناء $2\pi\chi$.
+\item (أ) $0.185/1.72=0.108$، وفي الجدول $0.37/3.43=0.108$: $u=5$. (ب) الصفيحة وحدها ترفع مقياس الوسط إلى $3.43$، وقرأنا $1.72$، فالمقاومة النوعيّة صارت $0.50$. (ج) مقياس الوسط وحده: هبطت سبعة في المئة. ومقياس الحافّة وحده: هبطت ثمانية وسبعين في المئة. والصواب بينهما: النصف. (د) من المبرهنة \ref{thm:ratio}: $1.16/0.067=17$.
+\item (أ) الحالتان في الشارعين سهمهما نازل، ونصيب كلّ غرفة النصف. لتكن موجتاهما في المستوى العموديّ $\varphi_a$ و$\varphi_b$، وطول السلك $L$. متوسّط مربّع عنصر المصفوفة على الأعداد العشوائيّة: غرفتان في كلّ بيت، ونصيب كلّ غرفة $\frac14$، فيخرج $\frac{\eta^2}{2L}\sum|\varphi_a|^2|\varphi_b|^2$. نجمع على كلّ $b$ في الشارع الآخر: $\sum_b|\varphi_b|^2=\phi$ في كلّ بيت. وعدد الحالات عند هذه الطاقة $L/2\pi\hbar v_z$. فالقاعدة الذهبيّة تعطي معدّل النقلة $\frac{2\pi}\hbar\cdot\frac{\eta^2\phi}{2L}\cdot\frac L{2\pi\hbar v_z}=\frac{\eta^2\phi}{2\hbar^2v_z}$. ونقسم السرعة عليه. (ب) إذا كان معدّل النقلة $v/\ell_\chi$ في كلّ اتّجاه، فالفرق بين الشارعين ينقص في كلّ نقلة باثنين: $\frac{\dd}{\dd t}(n_+-n_-)=-\frac{2v}{\ell_\chi}(n_+-n_-)$، فـ $\tau_\chi=\ell_\chi/2v$. (ج) $\phi$ يكبر مع $B$، فـ $\ell_\chi$ يصغر مع مقلوبه، و$\frac{e^3B}{h^2}\ell_\chi$ لا تعرف $B$. الشوارع زادت، والثقوب زادت معها. وفي $\mathrm{Na_3Bi}$ تستقرّ المقاومة الداخليّة على قيمة لا يغيّرها المجال، حين لا يبقى إلّا المستوى صفر \cite{ong}.
+\item (أ) العزم شحنة تدور حول مركز الرزمة $\rv_{\mathrm c}$: $\mathbf m=-\frac e2\langle(\rv-\rv_{\mathrm c})\times\vv\rangle$. نجمع على الحالات الأخرى $u^\prime$ عند الزخم نفسه، وطاقاتها $E^\prime$. $\langle u|\rv|u^\prime\rangle=-\ii\langle\nabla u|u^\prime\rangle$، و$\langle u^\prime|\vv|u\rangle=\frac{E-E^\prime}\hbar\langle u^\prime|\nabla u\rangle$ من اشتقاق $H|u\rangle=E|u\rangle$. في المخروط حالة أخرى واحدة، وطاقتها $-E$، فـ $E-E^\prime=2E$، و$\mathbf m=\frac{\ii e}\hbar E\,\langle\nabla u|\times|\nabla u\rangle=\frac e\hbar E\,\cF$. وفي المخروط الأعلى $\mathbf m=-\chi\frac{ev}{2q}\hat{\qv}$.
+(ب) الطاقة في المجال $\hbar vq+\chi\frac{evB}{2q}\cos\theta=E$، و$\theta$ الزاوية بين $\qv$ و$\Bv$. فمساحة المدار عند $q_z$ ثابت، حتّى الرتبة الأولى، $S=\pi\bigl[\frac{E^2}{\hbar^2v^2}-q_z^2-\frac{\chi\cos\theta}{\ell^2}\bigr]$. وطور بيري على هذا المدار $\gamma=-\chi\pi(1-\cos\theta)$. وقاعدة بور وزومرفيلد $S=\frac{2\pi}{\ell^2}\bigl(N'+\frac12-\frac\gamma{2\pi}\bigr)$ تعطي
+\[\frac{E^2}{\hbar^2v^2}=q_z^2+\frac2{\ell^2}\Bigl(N'+\frac12+\frac\chi2\Bigr) .\]
+ذهب $\cos\theta$ من الطور ومن العزم معًا، وبقيت المستويات الدقيقة. ومن نسي العزم وجد مستويات لا وجود لها.
+(ج) ليكن $c=\cos\theta$ و$k_\mu=\mu/\hbar v$ و$b=\chi/2k_\mu^2\ell^2$، ونقيس السرعة بـ $v$. السطح $q=k_\mu(1-bc-b^2c^2)$. ونشر \eqref{eq:flow} يعطي $s=c-bc^2+b^2(c-3c^3)$، ووزن المكان على السطح، وفيه $D$، هو $1-2bc-b^2c^2$. فمتوسّط $s^2$ بهذا الوزن $\frac13+\frac4{15}b^2$، ومتوسّط $s$ هو $-b$. فما في \eqref{eq:full} هو
+\[\tau\Bigl(\frac13+\frac4{15}b^2-b^2\Bigr)+\tau_\chi b^2=\frac\tau3+b^2\Bigl(\tau_\chi-\frac{11}{15}\,\tau\Bigr) .\]
+وبلا عزم $s=(c-b)/(1-bc)$ والوزن $1-bc$، ومتوسّط $s^2$ هو $\frac13+\frac8{15}b^2$، فيخرج $\frac7{15}$.
+\end{enumerate}
+
+\section{البرامج وما ينبغي أن يظهر}
+\en{\texttt{python run\_all.py}} يشغّل كلّ شيء من الصفر. والعمود الأخير هو الصيغة أو المبرهنة.
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{10.4cm}cc@{}}\toprule
+الحساب & البرنامج & الصيغة\\\midrule
+\en{\texttt{ladder.py}}: ميل المستوى صفر في البلّورة، حين يصغر الفيض & $0.4841$ & $0.4841$\\
+\en{\texttt{ladder.py}}: المستوى الأوّل على صيغته، حين يصغر الفيض & $1.000$ & $1$\\
+\en{\texttt{problems.py}}: ستّون مصفوفة سرعات، ما خالف منها جهة \eqref{eq:lone} & $0$ & $0$\\
+\en{\texttt{pump.py}}: من خرج فوق البحر، مقسومًا على القانون، في خمس محاولات & $0.999$ إلى $1.000$ & $1$\\
+\en{\texttt{pump.py}}: المجالان متعامدان & $0.003$ & $0$\\
+\en{\texttt{problems.py}}: نصيب القافزين، $N=1$ و$\cE=4vB$ & $0.2079$ & $0.2079$\\
+\en{\texttt{sphere.py}}: ثمانية حسابات للكرة، أكبر فرق عن القانون & $<10^{-6}$ & $0$\\
+\en{\texttt{balance.py}}: $\sigma_\chi/\sigma_{\mathrm{SS}}$ حين $\tau_\chi=50\,\tau$ & $0.985$ & $0.985$\\
+\en{\texttt{glass.py}}: بعد $1.7\,B_{\mathrm Q}$، على الصيغة القويّة & $1.000$ & $1$\\
+\en{\texttt{problems.py}}: تيّار المستوى صفر بلا دفع، أكبر قيمة & $<10^{-16}$ & $0$\\
+\en{\texttt{wire.py}}: السلك النقيّ، $N_\phi=10$، بوحدة $e^2/h$ & $10.000$ & $10$\\
+\en{\texttt{wire.py}}: الشوائب الحادّة، $N_\phi=1$ ثمّ $10$ & $0.77$، $4.5$ & $0.84$، $5.1$\\
+\en{\texttt{jet.py}}: مقياس الوسط ومقياس الحافّة، $\oc\tau=3$ & $4.59$، $0.169$ & $4.59$، $0.169$\\
+\en{\texttt{jet.py}}: ما بقي من مقاومة $\mathrm{Na_3Bi}$ عند 10 تسلا، وما وجده أصحاب الورقة & $0.092$ & $0.092$\\\bottomrule
+\end{tabular}\end{center}
+البلّورة في \en{\texttt{model.py}}، وهو جدول جسور لا غير، وفيه نضع المجال المغناطيسيّ على الجسور (المحاضرة 14). و\en{\texttt{pump.py}} يحلّ معادلة شرودنغر في الزمن ولا يعرف كلمة شذوذ. و\en{\texttt{sphere.py}} لا يعرف إلّا \eqref{eq:laws}. و\en{\texttt{wire.py}} يحسب المواصلة من صيغة لاندور وبوتيكر، طابقًا بعد طابق \cite{lopez}، ولا يعرف نقاطًا ولا أيدي. و\en{\texttt{jet.py}} يحلّ قانون أوم على شبكة، ثمّ يحكم بين الشاهدين. و\en{\texttt{pack.py}} يجمع النتائج لصفحات المحاضرة المصوّرة.
+
+\section{ماذا نحمل معنا}
+\begin{enumerate}[leftmargin=*]
+\item في المجال المغناطيسيّ لكلّ نازل السهم رفيق صاعد، إلّا من لا دوران معه. هذا سهمه متجمّد، فطاقته خطّ مستقيم واحد، وسكّانه في جهة واحدة، واليد وحدها تختارها.
+\item الشارع الذي عند الصنبور والشارع الذي عند البالوعة مستوى واحد، يمرّ من تحت البحر. ومن مشى على حلقة نزل بعدد ما صعد، فلا صنبور بلا بالوعة.
+\item حين يجتمع المجالان الكهربائيّ والمغناطيسيّ تنتقل الإلكترونات من بالوعة إلى صنبور. وعددها ثوابت الطبيعة، والمجالان، واليد. لا اسم للبلّورة فيه.
+\item والعدد نفسه يخرج من انحناء بيري بلا مستويات. فالقطب المفرد في فضاء الزخم، إذا اجتمع عليه المجالان، صار صنبورًا للإلكترونات.
+\item الشذوذ قانون حفظ تعد به المعادلة، ولا يبقى حين نحسب البحر كلّه. في الفراغ لا قاع للبحر فلا نرى من أين جاؤوا، وفي البلّورة نرى الأنبوب.
+\item الضخّ يرفع سطحًا وينزل سطحًا، والفرق بينهما يدفع تيّارًا مع المجال المغناطيسيّ. وبلا دفع يستوي السطحان، ولا تيّار.
+\item والعلامة في المختبر مقاومة تهبط حين يكبر المجال. وتكبر العلامة إذا كان التسرّب نادرًا، والبحر قريبًا من النقطة.
+\item والمجال يضيّق التيّار في المعدن العاديّ، فيخدع المقياس الواحد. فلا نحكم إلّا بشاهدين.
+\item البلّورة تفصل الذهاب عن الإياب، ولكنّها لا تقطع الإلكترون. فهل ينقسم إلكترون واحد بين طرفين؟ هذه محاضرتنا القادمة.
+\end{enumerate}
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+تأثير هول & \en{Hall effect} & ألكسو، فيزياء\\
+مقاومة & \en{resistance} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مواصلة & \en{conductance} & ألكسو، فيزياء؛ الخطيب\\
+موصليّة & \en{conductivity} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+مجال مغناطيسيّ & \en{magnetic field} & المعجم الكهرتقنيّ الدوليّ؛ ألكسو، كيمياء\\
+ثابت بلانك & \en{Planck constant} & المعجم الكهرتقنيّ الدوليّ\\
+بلّورة & \en{crystal} & دمشق، فيزياء؛ دمشق، موادّ\\
+كمّ الفيض & \en{flux quantum} & قريب منه: كمّ فيض (المعجم الكهرتقنيّ الدوليّ)\\
+بارامتر & \en{parameter} & القاهرة، رياضيّات؛ ألكسو، كهرباء. وفي معاجم الفيزياء: وسيط (دمشق، ألكسو)\\
+عدد تشيرن (لقبه: عدد التغطيات) & \en{Chern number} & من الأبحاث\\
+معادلة شرودنغر & \en{Schrödinger equation} & ألكسو، كيمياء\\
+القفز (لقبه: الجسر) & \en{hopping} & دمشق، كهرباء\\
+خليّة أوّليّة (لقبه: البيت) & \en{unit cell} & دمشق، فيزياء\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+انحناء & \en{curvature} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+انحناء بيري & \en{Berry curvature} & من الأبحاث\\
+شائبة & \en{impurity} & ألكسو، فيزياء؛ دمشق، موادّ\\
+مستويات لانداو & \en{Landau levels} & دمشق، فيزياء؛ دمشق، موادّ\\
+الطول المغناطيسيّ & \en{magnetic length} & من الأبحاث\\
+كثافة الحالات & \en{density of states} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+قناة الحافّة (لقبه: الشارع) & \en{edge channel} & قريب منه: قناة (دمشق، فيزياء)\\
+الثبات المعياريّ & \en{gauge invariance} & قريب منه: تحويل قياسيّ (دمشق، فيزياء)\\
+غرافين & \en{graphene} & دمشق، كيمياء\\
+السرعة الشاذّة & \en{anomalous velocity} & قريب منه: شاذّ (الخطيب)\\
+صيغة ستريدا & \en{Streda formula} & من الأبحاث\\
+الجرمانيوم & \en{germanium} & دمشق، فيزياء؛ دمشق، موادّ\\
+الجذر التربيعيّ & \en{square root} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+قوّة & \en{force} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+منبع & \en{source} & دمشق، رياضيّات؛ دمشق، موادّ\\
+مصبّ & \en{sink} & دمشق، رياضيّات. وفي معجم القاهرة للرياضيات: بالوعة\\
+نقطة فايل & \en{Weyl point} & من الأبحاث\\
+معادلة فايل & \en{Weyl equation} & من الأبحاث\\
+شذوذ & \en{anomaly} & الخطيب\\
+الشذوذ الكيراليّ & \en{chiral anomaly} & قريب منه: شذوذ: anomaly (الخطيب)، كيراليّة: chirality (دمشق، كيمياء)\\
+مستوى لانداو الكيراليّ & \en{chiral Landau level} & قريب منه: مستويات لانداو (دمشق، فيزياء)\\
+التأثير المغناطيسيّ الكيراليّ & \en{chiral magnetic effect} & من الأبحاث\\
+مقاومة مغناطيسيّة & \en{magnetoresistance} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مقاومة مغناطيسيّة سالبة & \en{negative magnetoresistance} & قريب منه: مقاومة سالبة: negative resistance (ألكسو، فيزياء)\\
+تأثير هول المستوي & \en{planar Hall effect} & قريب منه: تأثير هول (دمشق، فيزياء)\\
+قانون الحفظ & \en{conservation law} & قريب منه: قانون انحفاظ (دمشق، موادّ)\\
+معادلة الاستمرار & \en{continuity equation} & دمشق، فيزياء\\
+بيون & \en{pion} & دمشق، فيزياء\\
+فوتون & \en{photon} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+حاصل الضرب القياسيّ & \en{scalar product} & القاهرة، رياضيّات\\
+ضخّ & \en{pumping} & الخطيب\\
+نفث التيّار & \en{current jetting} & قريب منه: نفث: jet (دمشق، فيزياء)\\
+الأواني المستطرقة & \en{communicating vessels} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+تذبذبات كمّيّة & \en{quantum oscillations} & قريب منه: تذبذب: oscillation (ألكسو، رياضيّات)\\
+اختبار العصر & \en{squeeze test} & قريب منه: عصر: squeezing (دمشق، كيمياء)، اختبار: test (ألكسو، فيزياء)\\
+سبيكة & \en{alloy} & دمشق، فيزياء\\
+مقياس الجهد & \en{voltmeter} & قريب منه: مقياس الفلط (دمشق، فيزياء)\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (IEC 60050)؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «ألكسو، كهرباء» هو مسرد الهندسة الكهربائيّة، ألكسو؛ «دمشق، كهرباء» هو معجم مصطلحات الهندسة الكهربائيّة والإلكترونيّة والاتّصالات، مجمع اللغة العربيّة بدمشق، 2016؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «دمشق، كيمياء» هو معجم مصطلحات الكيمياء، مجمع اللغة العربيّة بدمشق، 2014؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\begin{english}\begin{thebibliography}{99}\small
+\bibitem{bernstein} A. M. Bernstein and B. R. Holstein, Rev. Mod. Phys. \textbf{85}, 49 (2013). \href{https://doi.org/10.1103/RevModPhys.85.49}{doi:10.1103/RevModPhys.85.49}
+\bibitem{primex} I. Larin, Y. Zhang, A. Gasparian \emph{et al.}, Science \textbf{368}, 506 (2020). \href{https://doi.org/10.1126/science.aay6641}{doi:10.1126/science.aay6641}
+\bibitem{adler} S. L. Adler, Phys. Rev. \textbf{177}, 2426 (1969). \href{https://doi.org/10.1103/PhysRev.177.2426}{doi:10.1103/PhysRev.177.2426}
+\bibitem{bj} J. S. Bell and R. Jackiw, Nuovo Cim. A \textbf{60}, 47 (1969). \href{https://doi.org/10.1007/BF02823296}{doi:10.1007/BF02823296}
+\bibitem{xiong} J. Xiong, S. K. Kushwaha, T. Liang, J. W. Krizan, M. Hirschberger, W. Wang, R. J. Cava and N. P. Ong, Science \textbf{350}, 413 (2015). \href{https://doi.org/10.1126/science.aac6089}{doi:10.1126/science.aac6089}
+\bibitem{yuan} X. Yuan, Z. Yan, C. Song \emph{et al.}, Nat. Commun. \textbf{9}, 1854 (2018). \href{https://doi.org/10.1038/s41467-018-04080-4}{doi:10.1038/s41467-018-04080-4}
+\bibitem{streda} P. St\v{r}eda, J. Phys. C: Solid State Phys. \textbf{15}, L717 (1982). \href{https://doi.org/10.1088/0022-3719/15/22/005}{doi:10.1088/0022-3719/15/22/005}
+\bibitem{nn} H. B. Nielsen and M. Ninomiya, Nucl. Phys. B \textbf{185}, 20 (1981). \href{https://doi.org/10.1016/0550-3213(81)90361-8}{doi:10.1016/0550-3213(81)90361-8}
+\bibitem{nnb} H. B. Nielsen and M. Ninomiya, Phys. Lett. B \textbf{130}, 389 (1983). \href{https://doi.org/10.1016/0370-2693(83)91529-0}{doi:10.1016/0370-2693(83)91529-0}
+\bibitem{zener} C. Zener, Proc. R. Soc. Lond. A \textbf{137}, 696 (1932). \href{https://doi.org/10.1098/rspa.1932.0165}{doi:10.1098/rspa.1932.0165}
+\bibitem{xsn} D. Xiao, J. Shi and Q. Niu, Phys. Rev. Lett. \textbf{95}, 137204 (2005). \href{https://doi.org/10.1103/PhysRevLett.95.137204}{doi:10.1103/PhysRevLett.95.137204}
+\bibitem{fujikawa} K. Fujikawa, Phys. Rev. Lett. \textbf{42}, 1195 (1979). \href{https://doi.org/10.1103/PhysRevLett.42.1195}{doi:10.1103/PhysRevLett.42.1195}
+\bibitem{wangfs} H.-W. Wang, B. Fu and S.-Q. Shen, arXiv:2509.08210 (2025). \href{https://arxiv.org/abs/2509.08210}{arXiv:2509.08210}
+\bibitem{zyuzin} A. A. Zyuzin and A. A. Burkov, Phys. Rev. B \textbf{86}, 115133 (2012). \href{https://doi.org/10.1103/PhysRevB.86.115133}{doi:10.1103/PhysRevB.86.115133}
+\bibitem{fkw} K. Fukushima, D. E. Kharzeev and H. J. Warringa, Phys. Rev. D \textbf{78}, 074033 (2008). \href{https://doi.org/10.1103/PhysRevD.78.074033}{doi:10.1103/PhysRevD.78.074033}
+\bibitem{liq} Q. Li, D. E. Kharzeev, C. Zhang, Y. Huang, I. Pletikosić, A. V. Fedorov, R. D. Zhong, J. A. Schneeloch, G. D. Gu and T. Valla, Nat. Phys. \textbf{12}, 550 (2016). \href{https://doi.org/10.1038/nphys3648}{doi:10.1038/nphys3648}
+\bibitem{yamamoto} N. Yamamoto, Phys. Rev. D \textbf{92}, 085011 (2015). \href{https://doi.org/10.1103/PhysRevD.92.085011}{doi:10.1103/PhysRevD.92.085011}
+\bibitem{sonspivak} D. T. Son and B. Z. Spivak, Phys. Rev. B \textbf{88}, 104412 (2013). \href{https://doi.org/10.1103/PhysRevB.88.104412}{doi:10.1103/PhysRevB.88.104412}
+\bibitem{cc} S. Chen and Y. Chen, arXiv:2602.14530 (2026). \href{https://arxiv.org/abs/2602.14530}{arXiv:2602.14530}
+\bibitem{knoll} A. Knoll, C. Timm and T. Meng, Phys. Rev. B \textbf{101}, 201402 (2020). \href{https://doi.org/10.1103/PhysRevB.101.201402}{doi:10.1103/PhysRevB.101.201402}
+\bibitem{burkovph} A. A. Burkov, Phys. Rev. B \textbf{96}, 041110 (2017). \href{https://doi.org/10.1103/PhysRevB.96.041110}{doi:10.1103/PhysRevB.96.041110}
+\bibitem{nandy} S. Nandy, G. Sharma, A. Taraphder and S. Tewari, Phys. Rev. Lett. \textbf{119}, 176804 (2017). \href{https://doi.org/10.1103/PhysRevLett.119.176804}{doi:10.1103/PhysRevLett.119.176804}
+\bibitem{liang} S. Liang, J. Lin, S. Kushwaha, J. Xing, N. Ni, R. J. Cava and N. P. Ong, Phys. Rev. X \textbf{8}, 031002 (2018). \href{https://doi.org/10.1103/PhysRevX.8.031002}{doi:10.1103/PhysRevX.8.031002}
+\bibitem{hirsch} M. Hirschberger, S. Kushwaha, Z. Wang, Q. Gibson, S. Liang, C. A. Belvin, B. A. Bernevig, R. J. Cava and N. P. Ong, Nat. Mater. \textbf{15}, 1161 (2016). \href{https://doi.org/10.1038/nmat4684}{doi:10.1038/nmat4684}
+\bibitem{ong} N. P. Ong and S. Liang, Nat. Rev. Phys. \textbf{3}, 394 (2021). \href{https://doi.org/10.1038/s42254-021-00310-9}{doi:10.1038/s42254-021-00310-9}
+\bibitem{huang} X. Huang, L. Zhao, Y. Long, P. Wang, D. Chen, Z. Yang, H. Liang, M. Xue, H. Weng, Z. Fang, X. Dai and G. Chen, Phys. Rev. X \textbf{5}, 031023 (2015). \href{https://doi.org/10.1103/PhysRevX.5.031023}{doi:10.1103/PhysRevX.5.031023}
+\bibitem{zhangta} C.-L. Zhang, S.-Y. Xu, I. Belopolski \emph{et al.}, Nat. Commun. \textbf{7}, 10735 (2016). \href{https://doi.org/10.1038/ncomms10735}{doi:10.1038/ncomms10735}
+\bibitem{reis} R. D. dos Reis, M. O. Ajeesh, N. Kumar, F. Arnold, C. Shekhar, M. Naumann, M. Schmidt, M. Nicklas and E. Hassinger, New J. Phys. \textbf{18}, 085006 (2016). \href{https://doi.org/10.1088/1367-2630/18/8/085006}{doi:10.1088/1367-2630/18/8/085006}
+\bibitem{arnold} F. Arnold, C. Shekhar, S.-C. Wu \emph{et al.}, Nat. Commun. \textbf{7}, 11615 (2016). \href{https://doi.org/10.1038/ncomms11615}{doi:10.1038/ncomms11615}
+\bibitem{balduini} F. Balduini, A. Molinari, L. Rocchino, V. Hasse, C. Felser, M. Sousa, C. Zota, H. Schmid, A. G. Grushin and B. Gotsmann, Nat. Commun. \textbf{15}, 6526 (2024). \href{https://doi.org/10.1038/s41467-024-50451-5}{doi:10.1038/s41467-024-50451-5}
+\bibitem{argyres} P. N. Argyres and E. N. Adams, Phys. Rev. \textbf{104}, 900 (1956). \href{https://doi.org/10.1103/PhysRev.104.900}{doi:10.1103/PhysRev.104.900}
+\bibitem{goswami} P. Goswami, J. H. Pixley and S. Das Sarma, Phys. Rev. B \textbf{92}, 075205 (2015). \href{https://doi.org/10.1103/PhysRevB.92.075205}{doi:10.1103/PhysRevB.92.075205}
+\bibitem{randle} M. D. Randle, O. Concepción, P. Zellekens, M. C. Crawford, P. Kaul, A. J. Devaiya, J. Buchhorn, K. Ishibashi, T. Schäpers, D. Grützmacher, N. Kumada and D. Buca, Adv. Mater. \textbf{38}, e75727 (2026). \href{https://doi.org/10.1002/adma.75727}{doi:10.1002/adma.75727}
+\bibitem{amv} N. P. Armitage, E. J. Mele and A. Vishwanath, Rev. Mod. Phys. \textbf{90}, 015001 (2018). \href{https://doi.org/10.1103/RevModPhys.90.015001}{doi:10.1103/RevModPhys.90.015001}
+\bibitem{vu} D. Vu, W. Zhang, C. Şahin, M. E. Flatté, N. Trivedi and J. P. Heremans, Nat. Mater. \textbf{20}, 1525 (2021). \href{https://doi.org/10.1038/s41563-021-00983-8}{doi:10.1038/s41563-021-00983-8}
+\bibitem{cheng} B. Cheng, T. Schumann, S. Stemmer and N. P. Armitage, Sci. Adv. \textbf{7}, eabg0914 (2021). \href{https://doi.org/10.1126/sciadv.abg0914}{doi:10.1126/sciadv.abg0914}
+\bibitem{xue} Z. Xue, J. Zhao, Y. Ji \emph{et al.}, Commun. Phys. (2026). \href{https://doi.org/10.1038/s42005-026-02901-3}{doi:10.1038/s42005-026-02901-3}
+\bibitem{lopez} M. P. L. Sancho, J. M. L. Sancho, J. M. L. Sancho and J. Rubio, J. Phys. F: Met. Phys. \textbf{15}, 851 (1985). \href{https://doi.org/10.1088/0305-4608/15/4/009}{doi:10.1088/0305-4608/15/4/009}
+\end{thebibliography}
+\end{english}
+\end{document}

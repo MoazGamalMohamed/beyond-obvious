@@ -4,8 +4,8 @@ The building (J = 1) as a wire: L x L cells round (both ways closed, so it has n
 Conductance at the energy of the points from the formula of Landauer and Buettiker, G = (e^2/h) Tr[Gamma_L G Gamma_R G+], floor by floor (recursive Green's functions). Nothing about points or hands is put in.
     clean   every flux quantum opens one street: G = N_phi e^2 / h
     smooth  a landscape that changes slowly (correlation length xi floors) cannot carry an electron from one point to the other: their distance 2 K in momentum is too long
-    sharp   every room has its own random energy (rms w): it can. Formula for the way without turning back (golden rule, arrow down, half of the weight in every room):
-                l_b = 2 v_z^2 / (w^2 phi),   G = N_phi (e^2 / h) / (1 + Nz / l_b),   phi = N_phi / L^2
+    sharp   every room has its own random energy (rms eta): it can. Formula for the way without turning back (golden rule, arrow down, half of the weight in every room):
+                l_chi = 2 v_z^2 / (eta^2 phi),   G = N_phi (e^2 / h) / (1 + Nz / l_chi),   phi = N_phi / L^2
             with the slope v_z of the level zero in this field (the field lifts the weak bridge, t1 -> t1 + pi phi t3, see ladder.py)."""
 import json, sys, time
 import numpy as np
