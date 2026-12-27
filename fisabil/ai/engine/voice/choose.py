@@ -29,6 +29,11 @@ def fair(r):
     return max(0., w)
 
 
+def steady(r):
+    """the voice of the narrator from the first word to the last: the owner hears a change of voice at once, while a words mark of 2-4 is mostly the listeners' own error, so a steady take wins over a better words mark up to 4 marks away"""
+    return r.get('line', 0) >= .84 and r.get('low', 0) >= .62
+
+
 def rank(r):
     w = fair(r)
     return w + 25 * max(0, .84 - r.get('line', 0)) + 20 * max(0, .62 - r.get('low', 0)) + .25 * max(0, (r.get('tone') or -60) + 40)
@@ -44,11 +49,12 @@ if __name__ == '__main__':
         k = H.get(str(i))
         if k and ':' in k: d, k = k.rsplit(':', 1); M.setdefault(d, None) or M.update({d: marks(d)})
         f = lambda r: f'{d}/{i:03d}_{r}.flac'; heard = lambda r: EN.get(os.path.abspath(f(r['take']))); taa = lambda r: TA.get(os.path.abspath(f(r['take'])), {}).get('mark', 0.); mark = lambda r: rank(r) + taa(r) if heard(r) is None else 8 * (1 - heard(r)[1]) + 12 * (1 - heard(r)[2]) + .25 * max(0, (r.get('tone') or -60) + 40)
-        R = [r for r in sorted(M[d][i], key=mark) if os.path.exists(f(r['take']))]; C = {r['take']: cut(f(r['take']), T[i]) for r in R}; R.sort(key=lambda r: C[r['take']]); r = next((x for x in R if x['take'] == k), None) if k else R[0]
+        R = [r for r in sorted(M[d][i], key=mark) if os.path.exists(f(r['take']))]; C = {r['take']: cut(f(r['take']), T[i]) for r in R}; best = min((fair(r) + taa(r) for r in R if not C[r['take']]), default=0.); R.sort(key=lambda r: (C[r['take']], heard(r) is None and not (steady(r) and fair(r) + taa(r) <= best + 4))); r = next((x for x in R if x['take'] == k), None) if k else R[0]
         if r is None: bad.append(i); continue
         P[str(i)] = f(r['take'])
         if C[r['take']]: print(f"CUT {i}: take {r['take']} was cut by the recorder (cut takes: {sum(C.values())} of {len(C)})")
         if heard(r) and heard(r)[2] < .95: print(f"END {i}: take {r['take']} was heard as {heard(r)[0]!r}")
         if heard(r) is None and taa(r) >= 4: x = TA[os.path.abspath(f(r['take']))]; print(f"TAA {i}: take {r['take']} " + ', '.join(f'{v[0]} {v[2]}' for v in x['in'] + x['end'] if v[2] < 0) + f" (of {len(R)} takes)")
+        if k is None and heard(r) is None and not steady(r): print(f"VOICE {i}: no steady take close enough; take {r['take']} line {r.get('line', 0):.2f} low {r.get('low', 0):.2f}: record again")
         if k is None and heard(r) is None and rank(r) > 4: print(f"look at {i}: take {r['take']} words {fair(r):.1f} line {r.get('line', 0):.2f} low {r.get('low', 0):.2f} tone {r.get('tone')}")
     json.dump(P, open(out, 'w'), ensure_ascii=False, indent=0); print(len(P), 'lines chosen;', 'missing:', bad)
