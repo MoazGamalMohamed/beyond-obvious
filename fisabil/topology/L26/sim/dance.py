@@ -17,7 +17,7 @@ def way(n, wob=0., k=3): """smooth dance with n half turns (n odd), radius waver
 
 
 if __name__ == '__main__':
-    R = {}; A, B = way(3, .25, 4), way(-3, .35, 5); S = np.linspace(0, 1, 481); n, d, d3 = [], [], []
+    R = {}; A, B = way(3, .4, 2), way(-3, -.4, 2); S = np.linspace(0, 1, 481); n, d, d3 = [], [], []
     for s in S:
         z = (1 - s) * A + s * B; up = 1.2 * np.sin(np.pi * t) * np.sin(np.pi * s); n.append(turns(z)); d.append(float(abs(z).min())); d3.append(float(np.sqrt(abs(z) ** 2 + up ** 2).min()))
     n = np.array(n); j = [float(S[i]) for i in range(1, len(S)) if abs(n[i] - n[i - 1]) > .5]; near = [min(d[max(0, int(round(x * 480)) - 2):int(round(x * 480)) + 2]) for x in j]
