@@ -14,7 +14,7 @@ Needed: Python 3 with numpy, torch, matplotlib. No graphics card. For the calibr
 | File | What it does | Numbers to change |
 |---|---|---|
 | sim/gpt.py | the machine of Lecture 23 (GPT-2 architecture) | V, T, d, h, L |
-| sim/facts.py | 4000 invented people, 12 birth months by lot, 12 000 sentences with rates λ_i ∝ i^(-1.1); the machine learns them; Good-Turing N1/N against the true missing mass; error by mentions; calibration; grading with and without the threshold t | M, N, S (=1.1), steps (run_all: FACT_STEPS), t0 (=0.75) |
+| sim/facts.py | 4000 invented people, 12 birth months by lot, 12 000 sentences with rates λ_i ∝ i^(-1.1); the machine learns them; Good-Turing N1/N against the true missing mass; error by mentions; calibration; grading with and without the threshold t | M, N, S (=1.1), steps (run_all: FACT_STEPS; the check FACT_LONG = 20000 gives facts_long.json), t0 (=0.75) |
 | sim/calib.py | the Lecture 24 model on 51 200 places of text it never saw: confidence against accuracy, ECE, at temperatures τ = 0.5 … 2 | windows, τ list |
 | sim/align.py | (1) the KL-tied goal J and its Boltzmann optimum, by gradient ascent; (2) DPO from 10² … 10⁵ pairs; (3) Goodhart: answers with quality q and length ℓ, true reward r = q + 3ℓ − ℓ², reward models A (u q + w ℓ) and B (+ v ℓ²) fitted by Bradley-Terry with Newton's method, 32 runs each; the slope law checked by finite differences | K, β, pairs n, SEEDS, the true reward, the reference slope 1.5 |
 | notes/figs.py, notes/notes.tex | figures; the written lecture with proofs and solved problems | |
