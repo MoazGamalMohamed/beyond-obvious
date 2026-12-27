@@ -6,6 +6,7 @@ doors     a chaotic island with n pairs of lanes on its left and n on its right:
 magnet    the pair of the upper border at k = pi and a weak magnet at the angle theta from the axis.   Theory: gap 2 J w |sin theta|, w = |sum of f^2| over the atoms.
 axis      the magnet that sends nobody back when the bridges turn the arrow: from the wave alone (first order) and from the endless strip with a weak magnet.
 patch     a magnet across the axis over l houses of the border.   Theory: in the middle of the gap the share 1 / cosh^2(J w l / v) crosses, v = speed on the border in energy per turn of the clock.
+tips      gap of the closed sheet against the strength s of the turning bridges.   Theory: 6 sqrt(3) t' - 3 s, zero at s = 2 sqrt(3) t'.
 walkers   electrons that change their lane by chance, once in the length lambda on average.   Theory: share that crosses 1 / (1 + L / lambda).
 ring      three atoms in a ring, the bridges turn the clock by + a for the arrow up and by - a for the arrow down, and a flux through the ring.   Theory: pairs only for flux 0 and one half (in quanta h / e)."""
 import json, sys, numpy as np
@@ -83,11 +84,27 @@ def weak(a):
 exact = [weak(a) for a in G_]; th = np.radians(np.linspace(-90, 90, 1801)); best = float(np.degrees(th[int(np.argmin([born(a) for a in th]))])); ax = float((np.degrees(np.arctan2(spin[1], spin[2])) + 90) % 180 - 90)
 out['axis'] = dict(angle=np.degrees(G_).round(3).tolist(), exact=[float(q) for q in exact], first=[float(born(a)) for a in G_], quiet=best, arrow=ax, k=float(k0), v=float(v)); say('weak magnet J = %.2f, turning bridges: share sent back, largest %.4f (first order %.4f), quiet direction %.1f degrees from the normal, share there %.1e (first order %.1e); mean direction of the arrows %.1f degrees; speed %.3f' % (JW, max(exact), max(born(a) for a in G_), best, weak(np.radians(best)), born(np.radians(best)), ax, v))
 # ---- a magnet across the axis over l houses of the border, from the border to the middle of the strip; energy in the middle of its gap.   Theory: T = 1 / cosh^2(J w l / v)
-def patch(l, j, E=0.):
-    road.E = E; nx = l + 4; M_ = np.zeros((2 * nx * ROWS, 3)); X_, Y_ = atoms(nx, ROWS); col = np.tile(np.repeat(np.arange(nx), 2), ROWS); M_[(col >= 2) & (col < 2 + l) & (Y_ > Y_.max() / 2)] = [j, 0, 0]; h, vv = road.clean(ROWS); a1, b1, _ = road.columns(nx, ROWS, s2=s2, J=M_); T = road.cross([h] + a1 + [h], [vv] + b1 + [vv], h, vv) - 1; road.E = E0; return T
+def patch(l, j, axis=(1, 0, 0), E=0.):
+    road.E = E; nx = l + 4; M_ = np.zeros((2 * nx * ROWS, 3)); X_, Y_ = atoms(nx, ROWS); col = np.tile(np.repeat(np.arange(nx), 2), ROWS); M_[(col >= 2) & (col < 2 + l) & (Y_ > Y_.max() / 2)] = j * np.array(axis); h, vv = road.clean(ROWS); a1, b1, _ = road.columns(nx, ROWS, s2=s2, J=M_); T = road.cross([h] + a1 + [h], [vv] + b1 + [vv], h, vv) - 1; road.E = E0; return T
 
 
-vb = float((np.diff([np.sort(waves(pi + q, 0.)[0])[-1] for q in (1e-3, 2e-3)]) / 1e-3)[0]); lens = [2, 6, 10] if Q else [1, 2, 3, 4, 6, 8, 10, 12, 16]; out['patch'] = dict(J=.1, l=lens, v=vb, T=[patch(l, .1) for l in lens]); wv = out['magnet']['w']; out['patch']['theory'] = [float(1 / np.cosh(.1 * wv * l / vb)**2) for l in lens]; say('patch of magnet, J = .1, speed %.4f: share that crosses %s, formula %s' % (vb, np.round(out['patch']['T'], 4), np.round(out['patch']['theory'], 4)))
+vb = float((np.diff([np.sort(waves(pi + q, 0.)[0])[-1] for q in (1e-3, 2e-3)]) / 1e-3)[0]); lens = [2, 6, 10] if Q else [1, 2, 3, 4, 6, 8, 10, 12, 16]; out['patch'] = dict(J=.1, l=lens, v=vb, T=[patch(l, .1) for l in lens], along=[patch(l, .1, (0, 0, 1)) for l in lens]); wv = out['magnet']['w']; out['patch']['theory'] = [float(1 / np.cosh(.1 * wv * l / vb)**2) for l in lens]; say('patch of magnet, J = .1, speed %.4f: share that crosses %s, formula %s; along the axis, largest distance from 1: %.0e' % (vb, np.round(out['patch']['T'], 4), np.round(out['patch']['theory'], 4), max(abs(1 - z) for z in out['patch']['along'])))
+
+# ---- how strongly may the bridges turn the arrow?  The sheet without borders: a wave exp(i k r) on all houses, four amplitudes (atom, arrow), matrix from the jumps that leave one house.
+#      Theory: the distance of the two bands at the same k is smallest at the tips K and K' and is there 6 sqrt(3) t' - 3 s
+from sheet import jumps
+ja, jb, jx, jy, jk = (v[np.isin(jumps(4, 4, (True, True))[0], (0, 1))] for v in jumps(4, 4, (True, True)))
+
+
+def bloch(k, s):
+    H = np.zeros((4, 4), complex)
+    for a, b, x, y, kind in zip(ja, jb % 2, jx, jy, jk): H[2 * b:2 * b + 2, 2 * a:2 * a + 2] += (-S0 + 1j * s * (x * SY - y * SX) if kind == 0 else -1j * s2 * SZ) * np.exp(-1j * (k[0] * x + k[1] * y))
+    return H + H.conj().T
+
+
+S_ = [0, .15, .3] if Q else [0, .05, .1, .15, .2, .25, .3, .33]; b1, b2 = 2 * pi * np.array([1 / sqrt(3), 1 / 3]), 2 * pi * np.array([-1 / sqrt(3), 1 / 3]); n12 = 12 if Q else 24; mesh = [(i * b1 + j * b2) / n12 for i in range(n12) for j in range(n12)]; gaps = []
+for s in S_: e = np.linalg.eigvalsh(np.array([bloch(k, s) for k in mesh])); gaps.append(float((e[:, 2] - e[:, 1]).min()))
+out['tips'] = dict(s=S_, gap=gaps, theory=[float(6 * sqrt(3) * s2 - 3 * s) for s in S_], closes=float(2 * sqrt(3) * s2)); say('gap of the sheet against the strength of the turning bridges, largest distance from 6 sqrt(3) t2 - 3 s: %.0e; it closes at s = %.3f' % (max(abs(a - b) for a, b in zip(gaps, out['tips']['theory'])), out['tips']['closes']))
 
 # ---- walkers: at chance places (lambda = 1 between them on average) a walker turns round and changes its lane
 Ls = [.25, .5, 1., 2., 4., 8.]; n = 20000 if Q else 400000; share, none = [], []

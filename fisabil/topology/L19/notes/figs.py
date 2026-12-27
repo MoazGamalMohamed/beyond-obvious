@@ -99,7 +99,7 @@ x.set(xlabel=r'time  ($\hbar$ over the strength of a bridge)', ylabel=r'mean arr
 f, a = frame(3, 9.6, gap=.30); x = a[0]; H = R['hills']; U = np.array(H['U'])
 for name, c, mk, lab in (('plain', B, 'o', 'border'), ('turning', G, 's', 'border, turning bridges'), ('wire', O, '^', 'ordinary wire')): v = np.array(H[name]); md = np.median(v, 1); x.fill_between(U, v.min(1), v.max(1), color=c, alpha=.13, lw=0); x.plot(U, md, c=c, lw=1.2); x.plot(U, md, mk, mec=c, label=lab, **PT)
 x.set(xlabel=r'height of the hills  $U_0$', ylabel=r'share that crosses  $T$', xlim=(0, .8), ylim=(-.04, 1.22)); x.legend(loc='lower left', borderaxespad=.9)
-x = a[1]; M = R['magnet']; j = np.array(M['J']); x.plot(j, M['along'], 'o-', mec=B, c=B, mfc='white', ms=5, lw=1.2, label=r'along the axis, $\theta=0$'); x.plot(j, M['across'], 's-', mec=O, c=O, mfc='white', ms=5, lw=1.2, label=r'across it, $\theta=90^\circ$'); x.set(xlabel=r'strength of the magnet  $J$', ylabel=r'share that crosses  $T$', xlim=(0, .6), ylim=(-.04, 1.22)); x.legend(loc='center right', borderaxespad=.8)
+x = a[1]; M = Q['patch']; l_ = np.array(M['l']); u = np.linspace(0, 17, 200); x.axhline(1, c=B, lw=1.1, zorder=1); x.plot(u, 1 / np.cosh(M['J'] * Q['magnet']['w'] * u / M['v'])**2, c=O, lw=1.1, zorder=1); x.plot(l_, M['along'], 'o', mec=B, label=r'along the axis, $\theta=0$', **PT); x.plot(l_, M['T'], 's', mec=O, label=r'across it, $\theta=90^\circ$', **PT); x.set(xlabel=r'length of the magnet  $\ell$ (houses)', ylabel=r'share that crosses  $T$', xlim=(0, 17), ylim=(-.04, 1.22)); x.legend(loc='center right', borderaxespad=.8)
 x = a[2]; A = R['angle']; g_ = np.array(A['a']); x.plot(g_, A['plain'], 'o-', mec=B, c=B, mfc='white', ms=4.2, lw=1.1, label=r'$s=0$'); x.plot(g_, A['turning'], 's-', mec=G, c=G, mfc='white', ms=4.2, lw=1.1, label=r'$s=0.15$'); x.set(xlabel=r'angle of the magnet from the normal  $\theta$ (degrees)', ylabel=r'share that crosses  $T$', xlim=(0, 180), ylim=(-.04, 1.22), xticks=range(0, 181, 30)); x.legend(loc='upper center', borderaxespad=.8); mark(a); save(f, 'road')
 
 # ---- 7: odd or even
@@ -113,6 +113,6 @@ x.plot([1, 1], [0, 1.62], c=B, lw=2.6, label='1', solid_capstyle='butt'); x.set(
 # ---- 8: in the laboratories
 f, a = frame(2, 6.9, gap=.28); x = a[0]; w = Q['walkers']; L = np.array(w['L']); u = np.linspace(0, 8.4, 50); x.plot(u, 1 + u, c=K, lw=1.1, label=r'$1+L/\lambda$'); x.plot(L, 1 / np.array(w['share']), 'o', mec=B, label='walkers', **PT); x.set(xlabel=r'length of the road  $L/\lambda$', ylabel=r'resistance of one border  $(h/e^2)$', xlim=(0, 8.4), ylim=(0, 9.9)); x.legend(loc='lower right', borderaxespad=.6)
 x = a[1]; b_ = np.linspace(0, 9, 200); muB, kB = 5.788e-5, 8.617e-5
-for T, c in ((30, O), (10, P), (4, B)): x.plot(b_, np.exp(-4.8 * muB * b_ / (2 * kB * T)), c=c, label='%d K' % T)
+for T, c in ((30, O), (10, P), (4, B)): u = 4.8 * muB * b_ / (2 * kB * T); x.plot(b_, np.exp(-u), c=c, label='%d K' % T); x.plot(b_, 2 / (1 + np.exp(u)), c=c, lw=1.1, ls=(0, (4, 2.5)))
 x.set(yscale='log', xlabel=r'magnetic field  $B$ (tesla)', ylabel=r'conductance  $G/G_0$', xlim=(0, 9), ylim=(.015, 1.4)); x.legend(loc='lower left', borderaxespad=.6); mark(a, right=(1,)); save(f, 'lab')
 print('figures done')
