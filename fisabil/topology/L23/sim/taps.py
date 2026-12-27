@@ -18,13 +18,14 @@ pi = np.pi; wrap = lambda x: (x + pi) % (2 * pi) - pi
 
 
 def census(h, occ, M):
-    """all points (place, sign of det V) and the number of points whose own small cube lets out another flux than that sign. Starting places: every box with flux and every lowest place of the gap"""
+    """all points (place, sign of det V) and the number of contradictions: points whose own small cube lets out another flux than that sign, and one more if the number of points is not the number of boxes with flux.
+    Starting places: every box with flux and every lowest place of the gap"""
     F, g = tiles(h, occ, M); Q = boxes(F); K = np.stack(np.meshgrid(*g, indexing='ij'), -1); D = direct(h, K, occ); low = np.ones(D.shape, bool)
     for d in np.ndindex(3, 3, 3): low &= D <= np.roll(D, tuple(x - 1 for x in d), (0, 1, 2))
     z, left, s = settle_all(h, np.concatenate([K[low], K[Q != 0] + pi / M]), occ); P = []
     for p, a, b in zip(z, left, s):
         if a < 1e-9 and all(np.linalg.norm(wrap(p - q)) > 1e-5 for q, c in P): P.append((p, int(b)))
-    return P, sum(round(flux_box(h, p, min([.03] + [np.abs(wrap(p - q)).max() / 3 for q, c in P if q is not p]), 6, occ)) != b for p, b in P)
+    return P, int(len(P) != (Q != 0).sum()) + sum(round(flux_box(h, p, min([.03] + [np.abs(wrap(p - q)).max() / 3 for q, c in P if q is not p]), 6, occ)) != b for p, b in P)
 
 
 def signs(h, occ):
@@ -36,10 +37,10 @@ def signs(h, occ):
 
 def one(a):
     kind, seed = a; h = lot(np.random.default_rng([23, seed, len(kind)]), kind); M = 30; s = {'film': 1, 'centre': -1}.get(kind)
-    P, bad = census(h, 2, M)
     while 1:
-        M += 15; q = len(P); P, bad = census(h, 2, M)                                    # two points may hide in one box: the map is made finer until the number of points stops changing
-        if len(P) == q or M > 100: break
+        P, bad = census(h, 2, M)                                                         # two points may hide in one box: the map is made finer until both searches agree
+        if bad == 0 or M > 120: break
+        M += 15
     twins = sum(any(np.linalg.norm(wrap(p + q)) < 1e-5 and b == s * c for q, c in P) for p, b in P) if s else 0
     return dict(kind=kind, points=len(P), sum=sum(b for p, b in P), bad=bad, M=M, twins=twins, eight=signs(h, 2) if kind == 'centre' else 0, first=[[*np.round(p, 4).tolist(), b] for p, b in P] if seed == 0 else None)
 
@@ -76,7 +77,7 @@ if __name__ == '__main__':
     with Pool(J) as p: R = p.map(one, [(k, i) for k in ('free', 'film', 'centre', 'both') for i in range(N)], chunksize=2)
     for kind in ('free', 'film', 'centre', 'both'):
         r = [x for x in R if x['kind'] == kind]; n = Counter(x['points'] for x in r); four = sum(x['points'] % 4 == 0 for x in r); pairs = sum(x['twins'] == x['points'] for x in r); eight = sum(x['eight'] == (-1) ** (x['points'] // 2) for x in r)
-        print(f"{kind:7s} crystals {len(r)}, points {sorted(n.items())}, sum of handedness always zero: {all(x['sum'] == 0 for x in r)}, points whose small cube lets out another flux {sum(x['bad'] for x in r)}, finest grid {max(x['M'] for x in r)}, number divisible by 4 in {four}, by 2 in {sum(x['points'] % 2 == 0 for x in r)}, every point has its twin at -k0 in {pairs}, eight signs right in {eight}")
+        print(f"{kind:7s} crystals {len(r)}, points {sorted(n.items())}, sum of handedness always zero: {all(x['sum'] == 0 for x in r)}, contradictions between flux and handedness {sum(x['bad'] for x in r)}, finest grid {max(x['M'] for x in r)}, number divisible by 4 in {four}, by 2 in {sum(x['points'] % 2 == 0 for x in r)}, every point has its twin at -k0 in {pairs}, eight signs right in {eight}")
         res['census'][kind] = dict(crystals=len(r), points=[x['points'] for x in r], sums=[x['sum'] for x in r], bad=sum(x['bad'] for x in r), twins=pairs, eight=eight, first=next(x['first'] for x in r if x['first'] is not None))
     h = building(1.); K = float(np.arccos(-.25)); tap = np.array([0, 0, 2 * pi - K]); G = np.linspace(.15, 3.05, 30); res['growing'] = dict(r=G.round(3).tolist(), flux=[round(float(flux_box(h, tap, r, 24)), 4) + 0. for r in G], apart=2 * K - 2 * pi if K > pi else 2 * (pi - K), K=K)
     print('cube round the tap: flux', res['growing']['flux'], 'the drain is', round(2 * pi - 2 * K, 3), 'away')

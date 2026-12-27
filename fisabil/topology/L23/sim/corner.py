@@ -54,7 +54,7 @@ if __name__ == '__main__':
     K = np.arccos((1 - .25 - 1) / 1.); P0 = [settle(h3, np.array([0, 0, q]) + .03, 2)[0] for q in (K, 2 * pi - K)]; wrap = lambda x: (x + pi) % (2 * pi) - pi
     print('points of the building at rest', np.round(P0, 4).tolist(), 'formula cos K = (J^2 - t1^2 - t2^2) / 2 t1 t2: K =', round(K, 4))
     for size in (.01, .03, .1, .2):
-        A = []; B = []; n = N if size == .1 else max(12, N // 4)
+        A = []; B = []; n = N if size == .03 else max(12, N // 4)
         for i in range(n):
             c = shake(h2, STEPS2, rng, size); g = least(plus(h2, c), 2, 1, 48, 4); f = []
             for k in tips: d, V = arrow(h2, c, k, 1); u = np.cross(V[:, 0], V[:, 1]); f.append(2 * abs(d @ u) / np.linalg.norm(u))
