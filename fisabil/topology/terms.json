@@ -64,6 +64,10 @@
   "siwar_sdaia": {
    "short": "سدايا، ذكاء اصطناعيّ",
    "full": "معجم البيانات والذكاء الاصطناعيّ، الهيئة السعوديّة للبيانات والذكاء الاصطناعيّ، الإصدار الثالث، 2026"
+  },
+  "at_electrical_engineering": {
+   "short": "ألكسو، كهرباء",
+   "full": "مسرد الهندسة الكهربائيّة، ألكسو"
   }
  },
  "old": {
@@ -77,7 +81,7 @@
   "وحدوي": "واحديّ",
   "العزم الزاوي": "الزخم الزاويّ",
   "عدد الدوران\\b": "عدد اللفّات",
-  "عقا?رب\\w*(?! الساع)\\b": "السعة (أو الطور)"
+  "(?<!منها )عقا?رب\\w*(?! الساع)\\b": "السعة (أو الطور)"
  },
  "terms": [
   {"en": "winding number", "ar": "عدد اللفّات", "src": ["cairo_math", "damascus_maths"], "nick": "العدد الذي لا يخطئ"},
@@ -153,13 +157,13 @@
   {"en": "ferromagnet", "ar": "مغناطيس حديديّ", "keys": ["ferromagnetism", "ferromagnetic"], "src": [], "near": "مغنطيسيّة حديديّة (ألكسو، فيزياء)"},
   {"en": "polarization (spin)", "ar": "استقطاب", "keys": ["polarization"], "src": ["at_physics", "damascus_physics", "damascus_materials", "khatib_scientific_technical", "damascus_chemistry", "damascus_electrical"]},
   {"en": "two-level system", "ar": "منظومة ذات مستويين", "keys": ["system"], "src": [], "near": "منظومة (دمشق، فيزياء)"},
-  {"en": "quantum state", "ar": "حالة كمّيّة", "keys": ["quantum state", "state"], "src": [], "near": "حالة كموميّة (دمشق، فيزياء)"},
+  {"en": "quantum state", "ar": "حالة كمّيّة", "keys": ["quantum state", "state"], "src": [], "near": "حالة كموميّة (دمشق، فيزياء)", "nick": "المقعد"},
   {"en": "ket", "ar": "كِتْ", "src": ["damascus_physics"]},
   {"en": "superposition", "ar": "تراكب", "keys": ["superposition", "superposition principle", "principle of superposition"], "src": ["damascus_physics", "at_mathematics_astronomy", "khatib_scientific_technical", "iraq_math"]},
   {"en": "probability amplitude", "ar": "سعة الاحتمال", "src": ["damascus_physics"]},
   {"en": "Born rule", "ar": "قاعدة بورن", "src": []},
   {"en": "Bloch sphere", "ar": "كرة بلوخ", "src": []},
-  {"en": "matrix", "ar": "مصفوفة", "src": ["damascus_physics", "cairo_math", "at_mathematics_astronomy", "damascus_maths", "khatib_scientific_technical", "electropedia", "damascus_electrical", "iraq_math"], "nick": "الجدول"},
+  {"en": "matrix", "ar": "مصفوفة", "src": ["damascus_physics", "cairo_math", "at_mathematics_astronomy", "damascus_maths", "khatib_scientific_technical", "electropedia", "damascus_electrical", "iraq_math"]},
   {"en": "Hermitian matrix", "ar": "مصفوفة هرميتيّة", "keys": ["hermitian matrix", "hermitian"], "src": ["damascus_physics", "cairo_math", "dstt_2"]},
   {"en": "unitary matrix", "ar": "مصفوفة واحديّة", "keys": ["unitary matrix", "unitary"], "src": ["damascus_physics", "at_mathematics_astronomy", "damascus_maths"]},
   {"en": "determinant", "ar": "محدّد", "src": ["damascus_physics", "cairo_math", "at_mathematics_astronomy", "khatib_scientific_technical", "damascus_chemistry", "damascus_electrical"]},
@@ -481,6 +485,16 @@
   {"en": "Born approximation", "ar": "تقريب بورن", "src": ["damascus_physics", "dstt_1"]},
   {"en": "cleavage plane", "ar": "مستوي الانفلاق", "keys": ["cleavage plane"], "also": ["cleaved", "cleavage"], "src": ["damascus_physics"]},
   {"en": "surface state", "ar": "حالة السطح", "also": ["surface states"], "src": ["damascus_materials"]},
-  {"en": "weak antilocalization", "ar": "ضدّ الانحصار الضعيف", "also": ["weak anti-localization"], "near": "حالة محصورة (الفيزياء، دمشق)", "src": []}
+  {"en": "weak antilocalization", "ar": "ضدّ الانحصار الضعيف", "also": ["weak anti-localization"], "near": "حالة محصورة (الفيزياء، دمشق)", "src": []},
+  {"en": "amplitude", "ar": "سعة", "also": ["amplitudes"], "src": ["damascus_physics", "at_mathematics_astronomy", "damascus_maths", "khatib_scientific_technical", "electropedia", "at_chemistry", "iraq_math", "dstt_1"]},
+  {"en": "force", "ar": "قوّة", "also": ["forces"], "src": ["at_physics", "damascus_physics", "cairo_math", "at_mathematics_astronomy", "damascus_materials", "khatib_scientific_technical", "electropedia", "at_chemistry", "dstt_2"]},
+  {"en": "coupling", "ar": "اقتران", "nick": "الجسر", "src": ["damascus_physics", "damascus_chemistry", "damascus_electrical"]},
+  {"en": "component", "ar": "مُرَكِّبة", "also": ["components"], "src": ["at_physics", "damascus_physics", "at_mathematics_astronomy", "damascus_maths", "khatib_scientific_technical", "damascus_electrical", "iraq_math"]},
+  {"en": "perturbation", "ar": "اضطراب", "also": ["perturbations"], "src": ["at_physics", "damascus_physics", "at_mathematics_astronomy", "damascus_maths", "khatib_scientific_technical"]},
+  {"en": "source", "ar": "منبع", "also": ["sources"], "src": ["damascus_maths", "damascus_materials", "khatib_scientific_technical", "damascus_electrical"]},
+  {"en": "sink", "ar": "مصبّ", "also": ["sinks"], "note": "وفي معجم القاهرة للرياضيات: بالوعة", "src": ["damascus_maths"]},
+  {"en": "law of cosines", "ar": "قانون جيب التمام", "keys": ["law of cosines", "cosine law"], "src": ["damascus_maths"]},
+  {"en": "node", "ar": "عقدة", "also": ["nodes"], "src": ["at_physics", "damascus_physics", "at_mathematics_astronomy", "damascus_maths", "khatib_scientific_technical", "damascus_electrical", "siwar_sdaia"]},
+  {"en": "chirality", "ar": "الكيراليّة", "near": "كيراليّة (دمشق، مواد وكيمياء)؛ وفي دمشق، فيزياء: يدوانيّة", "src": ["damascus_materials", "damascus_chemistry"]}
  ]
 }

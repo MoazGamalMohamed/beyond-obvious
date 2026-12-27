@@ -4,6 +4,7 @@
                                    the file: huggingface.co/datasets/forzagreen/arabterm (147 dictionaries of ALECSO, the academies, IEC; CC BY 4.0)
   terms.py table LNN               the glossary of one lecture (LaTeX, to standard output): the terms that its script or notes use
   terms.py put LNN ...             write that glossary into LNN/notes/notes.tex, before the references
+  terms.py pictures LNN ...        write one paragraph with the standard names of the picture words (bridge, house, seat ...) under the first paragraph of the notes
   terms.py check                   old names that are still in a script, on a board or in the notes
   terms.py web                     the whole list for the website (JSON, to standard output)"""
 import glob, json, os, re, sys
@@ -66,6 +67,21 @@ def put(*L):
         i = s.find(r'\section*{المراجع}'); i = i if i > 0 else re.search(r'(\\begin\{english\}\s*)?\\begin\{thebibliography\}', s).start(); s = s[:i] + f'{A}\n{glossary(n)}\n{Z}\n\n' + s[i:]
         open(p, 'w', encoding='utf-8').write(s); print(n, len(used(n)), 'terms')
 
+PICTURES = [('جسر|جسور|جسران|جسرين|جسرا|جسري', 'الجسر هو القفز (\\en{hopping}) من مكان إلى مكان'), ('بيت|بيوت|بيتان|بيتين|بيتا', 'البيت هو الخليّة الأوّليّة (\\en{unit cell})'),
+    ('مقعد|مقاعد|مقعدا|مقعدان|مقعدين', 'المقعد حالة كمّيّة (\\en{quantum state}) يسكنها إلكترون واحد'), ('شارع|شوارع|شارعا|شارعان|شارعين', 'الشارع قناة الحافّة (\\en{edge channel})'),
+    ('كعكة|كعكتان|كعكتين', 'كعكة الزخم هي الطارة (\\en{torus})'), ('سياج|سياجا', 'السياج كِفاف فيرمي (\\en{Fermi contour})')]
+COUPLED = {'L04': 'الجسر هو الاقتران (\\en{coupling}) بين حالتين', 'L20': 'الجسر هو الاقتران (\\en{coupling}) بين مستويين'}
+P, Q = '% pictures: made by engine/terms.py', '% end of the pictures'
+def pictures(*L):
+    """the picture words that stand at least twice in the notes, each with its standard name"""
+    for n in L:
+        p = f'{HERE}/{n}/notes/notes.tex'; s = open(p, encoding='utf-8').read(); s = re.sub('\n' + re.escape(P) + '.*?' + re.escape(Q) + '\n', '', s, flags=re.S); b = re.sub('[إأآ]', 'ا', strip(s)); o = []
+        for k, (w, name) in enumerate(PICTURES):
+            if len(re.findall(rf'(?<![\u0621-\u064a])[وفبلك]?(?:ال|لل)?(?:{w})(?:ه|ها|هما|هم|ي)?(?![\u0621-\u064a])', b)) > 1: o.append(COUPLED.get(n, name) if k == 0 else name)
+        if not o: print(n, 'no picture words'); continue
+        i = s.index('\n', s.index('\\section*{خريطة المحاضرة}')) + 1; i = s.index('\n', i) + 1
+        s = s[:i] + f'\n{P}\nوللصور التي نستعملها أسماء علميّة: ' + '، و'.join(o) + f'.\n{Q}\n' + s[i:]; open(p, 'w', encoding='utf-8').write(s); print(n, len(o), 'picture words')
+
 def check():
     D = load(); bad = 0
     for p in sorted(glob.glob(f'{HERE}/L[0-9][0-9]/script.txt') + glob.glob(f'{HERE}/L[0-9][0-9]/scenes/*.js') + glob.glob(f'{HERE}/L[0-9][0-9]/notes/notes.tex') + glob.glob(f'{HERE}/L[0-9][0-9]/p*.txt')):
@@ -81,5 +97,5 @@ def web():
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if not a or a[0] not in ('sources', 'table', 'put', 'check', 'web'): sys.exit(__doc__)
-    {'sources': sources, 'table': table, 'put': put, 'check': check, 'web': web}[a[0]](*a[1:])
+    if not a or a[0] not in ('sources', 'table', 'put', 'pictures', 'check', 'web'): sys.exit(__doc__)
+    {'sources': sources, 'table': table, 'put': put, 'pictures': pictures, 'check': check, 'web': web}[a[0]](*a[1:])
