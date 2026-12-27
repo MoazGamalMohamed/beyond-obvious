@@ -22,11 +22,14 @@
 207|So the deep valley is safer. A question. Why don't we dig the deepest valley, and be done?
 301|What do we want now? That the network finds its weights by itself. But the error shows at the end of the text, and its cause is at the beginning.
 302|So the message walks back step by step. At every step it is multiplied by the slope of the curve. This is the chain rule.
+308|The weight is one, and it worked at every step. So its slope is the sum of what arrives at every step. That is how we summed over the places of the patch, and here we sum over the moments. It is called backpropagation through time.
 303|At the bottom of the valley, with a weight of two, the slope is only a sixth. After ten steps less than one part in fifty million of the message is left.
 304|What does a small slope mean? Move the ball a little and it returns to the bottom. So the end does not feel the beginning.
 305|Stop here. What protects the memory from noise is the very thing that erases the message! The valley cannot tell a push of noise from a push of learning.
 306|Bengio and two colleagues proved this in 1994. And we know the name:
 307|We measured it in our network before it learned. Every six steps back, the message became two hundred times smaller or more. After twenty steps: nothing.
+309|There is another side. We multiplied by a factor smaller than one, and it vanished. What if it were one and a tenth? After a hundred steps the message grows more than thirteen thousand times! This is the exploding gradient.
+310|The explosion is the lesser evil. We see it at once, and the remedy is easy: if the message grows too long, we shorten it and keep its direction. The vanishing is silent. We cannot enlarge news that never arrived.
 401|What do we want now? A memory that changes only when we want it to.
 402|Imagine a notebook in a room with a door. Door shut: the notebook stays as it is. Door open: we write something new in it.
 403|So the equation: the new memory equals one minus the opening, times the old, plus the opening, times the new. A weighted average, nothing more.
@@ -35,11 +38,15 @@
 406|We repeat the same experiment. Twenty letters, forty, a hundred! The old network throws dice, and the one with the door is never wrong.
 407|We looked at the doors after learning. They were not shut! The network left them ajar, a fifth of the way. And this is enough: a narrow door, a slow forgetting.
 408|The first who built such a road were Hochreiter and Schmidhuber, in 1997. Its name is
+409|And this is its form as we know it today. Two memories: a long one that is kept, and a short one that everyone sees. And three gates: for forgetting, for writing, and for reading.
+410|The long one: the old times the gate of forgetting, plus the new times the gate of writing. It is a sum with no squeezing in it, so the message passes. And the short one is what the gate of reading lets out.
+411|And our one door? A special case: we forget as much as we write. This is the idea of its smaller sister. We chose it because it is enough to see the reason.
 501|What do we want now? To know how much it can carry. We read it a telephone number and say: repeat it.
 502|With sixteen numbers in its memory: two digits without a mistake. Four: wrong in one of every seven. Eight: wrong in half of them.
 503|A larger memory carries more, but it fills up too. And this is not only a flaw of learning. Let us prove it.
 504|The memory has a limited number of states, and there are more texts than that. So two texts must fall into one state. Then there is one answer for both, and one of the two is certainly wrong.
 505|This is the pigeonhole principle. One bag, in which we put two words, or a whole book!
+508|This is how networks began to translate, in 2014. One network reads the sentence and puts it in a single arrow; it is called the encoder. Another writes the translation from it; it is called the decoder. And they measured it: the longer the sentence, the worse the translation.
 506|And a second flaw: the queue. Word one thousand waits for the nine hundred and ninety-nine before it. Even if we owned a thousand computers.
 507|So what do you do, when you forget what stood at the top of the page?
 601|This is the whole board. We return to our three questions.
