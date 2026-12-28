@@ -2,7 +2,7 @@
 import * as B from 'board'; import { setChain, wr, fade, pop } from 'kit'; import { K, A, M, put, line, arrow, dot, ring, rrect, alpha, cl, num, group } from 'board';
 export * from 'kit';
 export { YES, NO, BAD, OK, PAPER, INK, w, code, plot, curve, mat, digit, person, X, SIM } from '../../L05/scenes/kit.js';
-export { VA, IM, LO, KN, suspects } from '../../L06/scenes/kit.js';
+export { VA, IM, LO, KN } from '../../L06/scenes/kit.js';
 setChain([A`كسر لا ينتهي`, A`الأرقام الضائعة`, A`خطأ لا يصرخ`, A`سهمان من بارامتر`, A`سرّ القسمة`, A`بندول يخفت`]);
 // the head of a problem: its number in a gold disc and its name
 export const head = (n, m, id) => { const k = pop(id, 'w1', .5); if (k > 0) { dot(1790, 190, 52 * k, K.y); num(n, 1790, 215, 78 * k, { al: 'c', c: '#22303a' }); } wr(m, 1705, 215, 88, id, 'w2', { c: K.y }); };
