@@ -383,7 +383,7 @@ def s_bill(S, T):
     for r in R:
         o = V.lathe("mg", [(0, 0), (.055, 0), (.065, .10), (.055, .10), (.045, .01)], tn, r.F.B, n=36)
         CP.append(o)
-    o, lay = W.paper(300, .34)
+    o, lay = W.paper(150, .56)
     b0 = max(1.0, T.w(9, 1) - T.w(9) + .2)
     d = max(b0 + 1.4, T.we(9) - T.w(9) + .5)
 
@@ -399,7 +399,7 @@ def s_bill(S, T):
             r.F.pose(t, look=(-.7 if i else .7, .1), wide=.3, brow=.5, a=hd, b=(-.32, -.42, .92 - .03 * tap(lt)), talk=max(0, -s) * abs(math.sin(lt * 14)), nod=-.10 * max(0, s), blink=lt - .8 - .5 * i)
             c.location = (hd[0], hd[1] - .06, hd[2])
         k = ease(seg(lt, b0, b0 + 1.1))
-        lay(lambda p: (.10 * math.sin(p * 9 + lt * 2), -.75 + .07 * math.sin(p * 13 - lt * 3), 4.6 - 4.55 * p * 1.0), lambda p: (1, .25 * math.sin(p * 7 + lt * 2), .05), 0, max(.02, .86 * k))
+        lay(lambda p: (.10 * math.sin(p * 9 + lt * 2), -.75 + .07 * math.sin(p * 13 - lt * 3), 4.6 - 4.55 * p * 1.0), lambda p: (-1, .25 * math.sin(p * 7 + lt * 2), -.05), 0, max(.02, .86 * k))
         cam((lerp(-1.9, .7, ease(u)), lerp(-5.4, -6.0, u), lerp(1.0, 1.9, u)), (0, .2, lerp(1.30, 1.55, u)), 27, roll=lerp(-.07, .05, u))
         return {}
     return anim
