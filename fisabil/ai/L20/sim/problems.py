@@ -1,4 +1,4 @@
-"""problems.py OUT.json RESULTS_DIR : the numbers of the solved problems and a check of the theorems on slopes, by moving numbers, not from the formulas"""
+"""problems.py OUT.json RESULTS_DIR : the numbers of the solved problems and a check of the theorems on derivatives, by finite differences, not from the formulas"""
 import json, sys
 import numpy as np
 from math import comb, log

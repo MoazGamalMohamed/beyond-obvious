@@ -1,8 +1,8 @@
-// kit.js: Lecture 20's logic chain, its colours (question = gold, key = blue, value = green, weight = orange, one bag = purple, wrong = red) and the drawings its pages share
+// kit.js: Lecture 20's logic chain, its colours (query = gold, key = blue, value = green, weight = orange, one vector or hidden state = purple, wrong = red) and the drawings its pages share
 import * as B from 'board'; import { setChain } from 'kit'; import { K, M, A, put, line, dot, ring, rrect, poly, group, alpha, arrow, lerp, cl, wd } from 'board'; import SIM from 'sim';
 export { wr, pop, fade, page, tick, cross } from 'kit'; export { SIM }; export { X, plot, curve, lot, PAPER, INK, card, say, dash, sack } from '../../L17/scenes/kit.js'; export { sheet, valley, ball } from '../../L18/scenes/kit.js';
 import { PAPER, INK, card } from '../../L17/scenes/kit.js';
-setChain([A`سؤال ومفاتيح`, A`لماذا الجذر؟`, A`تنظر إلى الورقة`, A`الطريق القصير`, A`كم تحمل؟`]);
+setChain([A`استعلام ومفتاح وقيمة`, A`القسمة على الجذر`, A`الانتباه في شبكة`, A`طريق قصير للتدرّج`, A`التكلفة`]);
 export const QU = K.y, KE = K.c, VA = K.g, WE = K.o, BAG = K.p, BAD = K.r, ID = K.s, HID = { c: K.p, f: '#e9dcf2' }, WIN = { c: K.y, f: '#f7e3ae' };
 // a drawer seen from the front, x, y = its middle; open 0..1 lets light out and pulls it towards us; m = what its label says, v = what lies in it
 export const drawer = (x, y, W, H, open, m, k = 1, o = {}) => { if (k <= 0) return; group(x, y, Math.min(k, 1.05), () => { rrect(-W / 2, -H / 2, W, H, 8, '#2a1d14', { s: '#5a4028', w: 6 }); if (open > .02) { rrect(-W / 2 + 8, -H / 2 + 8, W - 16, H - 16, 6, `rgba(255,214,120,${.12 + .6 * open})`); if (o.v) put(o.v, 0, -H / 2 + 8 + H * .3 * open, o.vz ?? H * .3, { al: 'c', c: K.g, a: cl(open * 1.6) }); } const d = H * .42 * open; rrect(-W / 2 + 6, -H / 2 + 6 + d, W - 12, H - 12, 8, o.f || '#7a5733', { s: o.s || '#a27b4c', w: o.s ? 9 : 5 }); const w = Math.min(W * .62, wd(m, H * .34) + 40); rrect(-w / 2, -H * .3 + d, w, H * .46, 6, PAPER); put(m, 0, d + H * .05, H * .34, { al: 'c', c: INK }); dot(0, H * .32 + d, H * .07, '#e8c56a'); }); };

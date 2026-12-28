@@ -17,7 +17,7 @@ SIM = lambda n: os.path.join(HERE, 'sim', n); IN = lambda n: os.path.join(OUT, n
 if stored:
     for n in NAMES: shutil.copy(os.path.join(HERE, 'results', n + '.json'), OUT)
 else:
-    for n, t in (('scale', 'why divide by the root of d'), ('look', 'the key, with one look back'), ('many', 'how many pictures can be found again')): run(t, sys.executable, SIM(n + '.py'), IN(n))
+    for n, t in (('scale', 'why divide by the root of d'), ('look', 'the letter to remember, with one attention step'), ('many', 'how many pictures can be restored')): run(t, sys.executable, SIM(n + '.py'), IN(n))
     P = []
     for kind in ('look', 'bag'):
         for seed in '012': f = os.path.join(OUT, kind + seed + '.json'); run('numbers in words: %s, start %s' % (kind, seed), sys.executable, SIM('pairs.py'), f, kind, seed); P.append(json.load(open(f)))

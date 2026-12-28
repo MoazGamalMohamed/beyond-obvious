@@ -1,78 +1,80 @@
 1|Read this number aloud.
 2|In Arabic you say: nine and seventy. But the seven is written first! Your eye jumped to the nine, then came back to the seven.
 3|This is easy for you, because the paper is in front of you. What if we took it away, and then asked for the answer?
-4|Our network with a door works like this. It reads the whole page, puts it in one bag, then writes from the bag alone.
+4|The network with the gate works like this. It reads the whole page, puts it in one vector of fixed length, and then writes from that vector alone.
 5|We trained it to write numbers in words. Two numbers on the page: everything is right. Eight: it gets more than half of them wrong.
-6|Every student knows the remedy. Leave the paper in front of it!
-7|So we have three questions. How does a machine know where to look?
-8|Why does it learn by looking what it did not learn by memory?
+6|Every student knows the remedy: we leave the paper in front of it! That is, it goes back to everything it has read, at every word it writes.
+7|So we have three questions. How does the network know where to go back to?
+8|Why does it learn in this way what it did not learn with the hidden state alone?
 9|And what does all this cost?
-101|What do we want now? A search in what we have read. And we want a search that can learn.
+101|What do we want now? A search in what we have read. And we want a search that we can train with the gradient.
 102|Think of a cabinet. On every drawer there is a label, and inside it is something we need. You carry a question, compare it with the labels, and open the drawer that matches.
-103|The question is an arrow, called the query. The label is an arrow like it, and it is called the key. And what is in the drawer is a third arrow, and it is called the value.
-111|Why three arrows, and not one? Think of a library. Your question is one thing. The title of the book is another. And what is inside it is a third.
-112|If the question were the key itself, my interest in you would always equal your interest in me. Speech is not like that: the adjective looks for the noun it describes, and the noun does not wait for an adjective.
-104|But a sharp search does not learn. One drawer is open and the rest are shut. We move the question a little, and the answer does not change. The slope is zero!
-105|So we make it soft. We open all the drawers, each as much as its label resembles the question.
-106|Step one: how alike are they? The dot product of the question and the key. It is called the score.
+103|The question is a vector, called the query. The label is a vector like it, called the key. And what is in the drawer is a third vector, called the value.
+111|Why three vectors, and not one? Think of a library. Your question is one thing. The title of the book is another. And what is inside it is a third.
+112|If the query were the key itself, one word would need another exactly as much as the other needs it. Speech is not like that: the adjective needs the noun it describes, and the noun does not need an adjective.
+104|But opening one single drawer is something we cannot train. We change the query a little, the drawer stays the same, and the output does not change. So the derivative is zero!
+105|So we take from all the values, from each one as much as its key resembles the query.
+106|Step one: how alike are they? The dot product of the query and the key. It is called the score.
 107|Step two: we turn the scores into weights whose sum is one. With softmax, from Lecture 9.
-108|Step three: we mix the values with these weights. A weighted average. And nothing more! It is called attention.
+108|Step three: we take the average of the values, weighted by these weights. And nothing more! It is called attention.
 109|An example by hand. Three scores: two, one, zero. The weights: sixty-seven in a hundred, twenty-four, and nine.
-113|And where do the scores come from? Take arrows of two numbers. The question: two and one. The first key: one and zero. We multiply each number by its partner and add: two.
-114|The second key is zero and one, so its score is one. The third is perpendicular to the question, so its score is zero.
-115|Then we mix the values with the weights. Out comes a new arrow that is in none of the drawers. Most of it is the first value, with a trace of the others.
-110|To a physicist this is the Boltzmann distribution. Every key is a state, and its energy is minus its score. The nearest to the question has the lowest energy.
-116|The idea is older than our networks. Sixty years ago two statisticians, each on their own, wanted to guess a value between measured points. They took the average of all the points, the nearer the heavier.
-117|What is new here: what does near mean? We did not write it. The network learns it when it learns how to make the question and the key.
-201|What do we want now? That the search stays soft when the arrows grow long.
-202|The score is a sum of many products, one for each number in the arrow. And before learning these products are a lottery: some positive, some negative.
-203|Like a walker who tosses a coin before every step. After a hundred steps the walker is not a hundred away, but about ten. The square root of the number of steps.
-209|The proof is short. Square the whole sum. Every product times another one averages to zero, because the positive cancels the negative. Only the squares remain. There are d of them, and the average of each is one.
-204|So if the arrow has a thousand numbers, the scores are about thirty. And the exponential has no mercy: one takes the whole share.
-205|We measured it: the largest weight, ninety-seven in a hundred. And the slope became sixteen times smaller. The search is sharp again, and it has not learned anything yet!
-210|Why does the slope become zero? Differentiate the weight by its score, and out comes: the weight, times one minus the weight. It is the same formula as for the sigmoid in Lecture 9. It is largest at one half, and at one it is zero.
-211|The whole answer behaves the same way. Move the question a little. The answer moves in proportion to the covariance: how much the keys and the values vary together about their average.
-212|A physicist knows this law. What does not fluctuate does not respond. So if one drawer takes the whole share, everything is still, and the lesson does not arrive.
-206|The remedy is one line: we divide every score by the square root of d. Then the slope stays as it is, however long the arrow.
-207|And this is the whole equation. Question times key, over the root. Then softmax. Then the average of the values.
-208|And the root of d here is the temperature. Very cold: it chooses one. Very hot: it makes them all equal.
-301|What do we want now? To give the paper back to the network.
-302|It reads the digits as before, but we keep its memory after every digit, not only the last. And every memory has a key and a value.
-303|And before every word it writes, it asks. And who writes the question and the keys? Three tables of weights, which it learns from its errors like all the others.
-309|The drawers come from the text it read, and the question from the text it writes. When one text asks another, it is called cross-attention.
-310|And what does it do with the answer? It puts it beside its memory. The memory says how far it has come in the sentence, and the answer says what is on the paper. From the two together it chooses the word.
-304|And this is what it learned by itself. When it writes "nine", it looks at the end of the number. And when it writes "seventy", it goes back to its beginning.
-305|We did not tell it that in Arabic the units are read before the tens. It found that alone, because its error is smaller that way.
-306|And the eight numbers? From the bag: thirty-eight right out of every hundred. With the paper: the whole hundred!
-311|Let us be fair. In its lessons it never saw more than eight. Given nine, it gets eighty-seven in a hundred. Given twelve: sixty-three. It learned to look, but not to walk further than it had walked.
+113|And where do the scores come from? Take vectors of two numbers. The query: two and one. The first key: one and zero. We multiply each number by its partner and add: two.
+114|The second key is zero and one, so its score is one. The third is perpendicular to the query, so its score is zero.
+115|Then we take the average of the values with these weights. We find a new vector that is none of the three values. Most of it is the first value, with a part of the others.
+110|To a physicist this is the Boltzmann distribution. Every key is a state, and its energy is minus the score. So the key most like the query has the lowest energy and the largest weight.
+116|The idea is older than our networks. Sixty years ago two statisticians, each on their own, wanted to estimate a value between measured points. They took a weighted average of all the points, and the nearer point has the larger weight.
+117|What is new here: what does near mean? We did not fix it. The network learns it when it learns how to compute the query and the key.
+201|What do we want now? That the derivative does not become zero when the vector has many numbers.
+202|The score is a sum of many products, one for each number in the vector. And before learning the numbers are random: some of the products are positive, and some are negative.
+203|This is the random walk. Every step is plus one or minus one. After a hundred steps the distance is not a hundred, but about ten. The square root of the number of steps.
+209|The proof is short. We square the whole sum. The product of each term with another term averages to zero, because the positive cancels the negative. Only the squares of the terms remain. There are d of them, d being how many numbers the vector has, and the average of each is one.
+204|So if the vector has a thousand numbers, the standard deviation of the scores becomes about thirty. And the exponential magnifies the difference: one key takes nearly the whole weight.
+205|We measured it with ten keys. The largest weight: ninety-seven in a hundred. And the derivative became sixteen times smaller. And the network has not learned anything yet!
+210|Why does the derivative become zero? We differentiate the weight with respect to its score, and we find: the weight, times one minus the weight. It is the derivative of the sigmoid itself, from Lecture 9. It is largest at one half, and at one it is zero.
+211|The whole output behaves the same way. We change the query a little, and the output changes in proportion to the covariance: how much the keys and the values vary together about their average.
+212|A physicist knows this law: what does not fluctuate does not respond. So if one key takes the whole weight, the covariance becomes zero, and the gradient does not arrive. The name of the law in English:
+206|The remedy: we divide every score by the square root of d. Then its standard deviation stays one, and the derivative stays as it is, however large d is.
+207|And this is the whole equation. The query times the key, over the root. Then softmax. Then the average of the values.
+213|And if we have many queries? We put them as the rows of a matrix, and the keys as the rows of a second matrix. Then we multiply the first by the transpose of the second, and we find all the scores together. This is the matrix of products between the words, from Lecture 3.
+208|And the root of d here stands where the temperature stands in the Boltzmann distribution. If we divide by a very small number, one key takes the whole weight. If we divide by a very large number, the weights become equal.
+301|What do we want now? To put attention into our network.
+302|It reads the digits as before, but we keep the hidden state after every digit, not only the last one. And from every state we compute a key and a value.
+303|And before every word it writes, we compute the query from its hidden state. So we have three weight matrices: for the query, for the key, and for the value. And the network learns them with the gradient.
+309|The keys and the values come from the text it read, and the query from the text it writes. When the two texts are different, it is called cross-attention.
+310|And what does it do with the output? It puts it beside its hidden state. In the state is how far it has come in the sentence, and in the output is what is written on the paper. From the two together it computes the probability of every word.
+304|And this is what it learned. When it writes "nine", the largest weight goes to the last digit of the number. And when it writes "seventy", it goes to the first digit.
+305|We did not tell it that in Arabic the units are read before the tens. It learned that from the examples, because it makes the loss smaller.
+306|And the eight numbers? With the one vector: thirty-eight right out of every hundred. With attention: the whole hundred!
+311|Let us test it on longer pages. In training it never saw more than eight numbers. Given nine, it gets eighty-seven in a hundred. Given twelve: sixty-three. So attention alone does not guarantee us a text longer than the texts of the training.
 307|And this is how attention entered translation. Bahdanau, Cho and Bengio, in 2014. For the order of the words changes from one language to another.
-308|And a warning. The weights say where it looked, and they do not always say why it answered.
-401|What do we want now? To know why it learns by looking what it did not learn by memory.
-402|Do you remember the network without a door? One letter that matters, then twenty empty letters, and it was guessing. Because the message of the error is multiplied by a small number at every step.
-403|And now the message has another road. From the answer to the average, and from the average straight to the letter. One step, however far it is!
-404|And how much of it arrives? As much as its weight. What we look at a lot learns a lot.
-405|So we repeated the experiment. The same network, without a door, and with it one look back. A hundred empty letters. And after two hundred lessons, all the answers are right!
-406|And we gave it five hundred letters, though it had learned only on twenty. The answers are right again. For the distance does not enter the equation.
-501|What do we want now? To know the cost.
-502|In 1982 the physicist Hopfield made a memory that has the equation of the magnet. We give it an incomplete picture, and it slides to the nearest valley and completes it.
-503|But it is a bag. All the pictures are added up in one table. It is called an associative memory.
-504|And we measured. Pictures of thirty points, and in the question three points are flipped. The bag stumbles at nine pictures. And attention? At more than a hundred thousand!
-505|Because the exponential magnifies the difference. And each time the arrow grows by ten numbers, it carries about forty times more.
-506|And the cost? We throw nothing away. We keep everything we read, and go through all of it at every question.
-507|So if the text is ten times longer, the work grows a hundred times. This is why every model has a limit: how many words does it see at once? It is called the context window.
-508|One last question. The dog bit the man. And the man bit the dog. The same words. Does our search see a difference?
-509|No! Change the order of the drawers as you like, the sum does not change. Our network today knew the order from its memory. If we removed the memory, the order would be lost. And this is a new debt.
+308|And a warning. The weights say how much we took from each value, and they do not always say why this was the answer.
+401|What do we want now? To know why it learns with attention what it did not learn with the hidden state.
+402|Do you remember the network without a gate? One letter that matters, then twenty letters without meaning, and its answers were random. Because the gradient is multiplied by a small number at every step, so it vanishes.
+403|And now the gradient has another path. From the loss to the weighted average, and from the average straight to the letter. One step, however far it is!
+404|And how much of it arrives at each value? As much as its weight. The value with the larger weight receives a larger gradient.
+405|So we repeated the experiment. The same network, without a gate, and with it one attention at the end. A hundred letters without meaning. And after two hundred training steps, all the answers are right!
+406|Then we trained it on twenty letters, and tested it on five hundred. The answers are right again. For the distance does not enter the equation of attention.
+501|What do we want now? To know how much attention can store, and what it costs.
+502|In 1982 the physicist Hopfield made a model of memory that has the energy equation of the magnet. We give it a picture with wrong points, and it changes the points until the energy reaches the nearest minimum, and the picture comes out right.
+503|All the pictures are added up in one matrix whose size does not grow. This is called an associative memory.
+504|And we measured. Pictures of thirty points, and in every query three points are flipped. How many pictures can we store before half of the answers become wrong? In Hopfield's model: nine pictures. With attention: more than a hundred thousand!
+505|Because the exponential magnifies the difference between the scores. And each time we add ten numbers to the vector, the number of pictures grows about forty times.
+506|And the cost? We keep everything we have read, and we compute the scores of all the keys at every query.
+507|So if the text we read and the text we write both become ten times longer, the computation grows a hundred times. This is why every model has a limit: how many words does it read together? It is called the context window.
+508|One last question. The dog bit the man. And the man bit the dog. The same words. Does attention tell them apart?
+509|No! Change the order of the keys together with their values as you like, the sum does not change. Our network today knew the order from its hidden state. If we removed this state, the order would be lost. And this is a new debt.
 601|This is the whole board. And we return to our three questions.
-602|How does it know where to look? It asks with an arrow, compares it with the keys, and takes a weighted average. And it learns all the arrows.
-603|Why does it learn what memory did not? Because the message of the error arrives in one step.
-604|And the cost? We keep everything we read, and look at all of it at every question.
-605|And the thread that joins them: don't carry everything with you. Leave it in its place, and learn how to ask.
-606|We open the ledger of debts. How do we look back at what came before: paid. And one debt waits: who tells it the order?
-607|Close the notebook now. Three questions from memory.
-608|First: what is the query, what is the key, and what is the value?
-609|Second: why do we divide by the square root of d?
-610|Third: what happens to the answer if we change the order of the drawers?
-611|If you answered them in your own words, the lecture is yours. If you stumbled, you know which minute to go back to.
-612|In the file of the lecture are all the proofs, problems with solutions, and the program of the network that looks at the paper.
-613|And in the next lecture: what if every word looked at all the words, and we removed the memory altogether?
-614|Until then, if someone asks you about something you don't know by heart, there is no shame in opening the drawer. See you.
+602|How does the network know where to go back to? By the dot product of the query with the keys, then by a weighted average of the values. And it learns the three matrices.
+603|Why does it learn with it what it did not learn with the hidden state alone? Because the gradient arrives in one step.
+604|And the cost? We keep everything we have read, and compute all its scores at every query.
+605|And the idea that joins them: we do not put the whole text in one vector. We keep a vector for every word, and we learn how to search among them.
+606|In the ledger of debts we have paid two. How the network goes back to a far word without putting the whole text in one vector. And the matrix of products between the words. And a new debt: how does attention know the order of the words? For Lecture 21.
+607|Answer from memory. What is the query, what is the key, and what is the value?
+608|The query is what we are looking for. The key is what we compare it with. The value is what we take.
+609|Why do we divide by the square root of d?
+610|Because the standard deviation of the scores is the square root of d. Without the division one key takes the whole weight, and the derivative becomes zero.
+611|And what happens to the output if we change the order of the keys together with their values?
+612|It stays as it is. The order of the terms does not change the sum.
+613|With the lecture comes its file: all the proofs, the program of the network with attention, and the problems with their solutions. Give the network a number, and draw its weights at every word.
+614|And in the next lecture: what if we removed the hidden state altogether, and computed attention between every word and all the words?
+615|Until then, write a number of two digits on paper, and read it aloud. And notice your eyes: which of the two digits did they see first? See you.

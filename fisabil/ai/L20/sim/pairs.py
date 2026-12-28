@@ -1,7 +1,7 @@
-"""pairs.py OUT.json KIND SEED [steps] : a machine reads m numbers of two digits (79 35 12 ...) and writes them in Arabic words, where the units come before the tens: تسعة و سبعون.
-Reader and writer are the network with a gate of Lecture 18, memory of d = 64 numbers each. The writer starts from the last memory of the reader.
-bag  : that is all it gets.
-look : before each word it also asks: q = h(writer) Q, keys and values from every memory of the reader, a = softmax(q.k/sqrt(d)), c = sum a v.
+"""pairs.py OUT.json KIND SEED [steps] : a network reads m numbers of two digits (79 35 12 ...) and writes them in Arabic words, where the units come before the tens: تسعة و سبعون.
+Reader and writer are the gated network of Lecture 18, hidden state of d = 64 numbers each. The writer starts from the last hidden state of the reader.
+bag  : that is all it gets (one fixed-length vector).
+look : attention before each word: query q = h(writer) Q, keys and values from every hidden state of the reader, a = softmax(q.k/sqrt(d)), c = sum a v.
 The same number of steps, the same texts. m is drawn from 1 to 8 in learning; asked with m = 1 ... 12, writing alone word by word.
 right[m] = part of the numbers written rightly; whole[m] = part of the texts without any error. map: the weights for one text (rows: words, columns: digits)."""
 import json, sys, time

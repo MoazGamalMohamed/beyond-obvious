@@ -1,9 +1,9 @@
-"""look.py OUT.json [quick] : the key of Lecture 18 again (one of 8 letters, then T empty letters, then a question mark), read by the same PLAIN network without gates,
-the same learning (Adam, 4000 steps at most, 64 texts a step), and one thing added: at the end it may look back at all its memories.
-   question q = h(end) Q, key k(t) = h(t) K, value v(t) = h(t) V', score s(t) = q.k(t)/sqrt(d), weight a = softmax(s), answer from c = sum a(t) v(t)
+"""look.py OUT.json [quick] : the task of Lecture 18 again (one of 8 letters, then T empty letters, then a question mark), read by the same PLAIN network without gates,
+the same learning (Adam, 4000 steps at most, 64 texts a step), and one thing added: at the end attention is applied to all its hidden states.
+   query q = h(end) Q, key k(t) = h(t) K, value v(t) = h(t) V', score s(t) = q.k(t)/sqrt(d), weight a = softmax(s), answer from c = sum a(t) v(t)
 right: part of 1000 new texts answered rightly.  first: mean weight a on the first letter.
-back : length of dL/dh(t) for the answer read from the look-back, against theorem 3: the message to a memory is its weight times the message that reached c,
-       plus what goes through the score. Before learning, and compared with the plain network without the look-back."""
+back : length of dL/dh(t) for the answer read from the output c, against theorem 3: the gradient at a value is its weight times the gradient at c,
+       plus what goes through the score. Before learning, and compared with the plain network without attention."""
 import json, sys, time
 import torch
 from cells import Net

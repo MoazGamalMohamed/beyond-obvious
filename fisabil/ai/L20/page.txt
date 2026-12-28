@@ -1,17 +1,17 @@
-title | الورقة أمامك: الانتباه | The paper in front of you: attention
-question | كيف تعرف آلة أين تنظر في ما قرأته؟ ولماذا تتعلّم بالنظر ما لم تتعلّمه بالذاكرة؟ | How does a machine know where to look in what it has read? And why does it learn by looking what it did not learn by memory?
-needs | العظمى اللّيّنة من المحاضرة التاسعة، والأسهم من السابعة عشرة، والبوّابة من الثامنة عشرة | Softmax from Lecture 9, word arrows from Lecture 17, the gate from Lecture 18
-result | الانتباه متوسّط موزون، وأوزانه توزيع بولتزمان | Attention is a weighted average, and its weights are the Boltzmann distribution
-result | نقسم على جذر طول السهم، وإلّا تجمّد البحث قبل أن يتعلّم | We divide by the root of the length of the arrow, or the search freezes before it learns
-result | ثمانية أعداد في الصفحة: 38 صوابًا من كلّ مئة من الذاكرة وحدها، والمئة كلّها بالنظر | Eight numbers on the page: 38 right in a hundred from memory alone, all hundred by looking
-result | رسالة الخطأ تصل في خطوة واحدة، بقدر الوزن | The message of the error arrives in one step, as much as the weight
-result | البحث يفرّق بين عدد أسّيّ من المفاتيح، ولا يرى ترتيبها | The search tells an exponential number of keys apart, and does not see their order
+title | كيف يعمل الانتباه؟ | How does attention work?
+question | كيف ترجع الشبكة إلى الكلمة التي تحتاج إليها في ما قرأته؟ ولماذا تتعلّم بالانتباه ما لم تتعلّمه بالحالة الخفيّة وحدها؟ | How does a network go back to the word it needs in what it has read? And why does it learn with attention what it did not learn with the hidden state alone?
+needs | العظمى اللّيّنة من المحاضرة التاسعة، والتضمين من السابعة عشرة، والبوّابة من الثامنة عشرة | Softmax from Lecture 9, the embedding from Lecture 17, the gate from Lecture 18
+result | الانتباه متوسّط موزون للقيم، وأوزانه توزيع بولتزمان | Attention is a weighted average of the values, and its weights are the Boltzmann distribution
+result | نقسم الدرجات على جذر عدد المركّبات، وإلّا أخذ مفتاح واحد الوزن كلّه وصار التدرّج قريبًا من الصفر قبل التعلّم | We divide the scores by the root of the number of components, or one key takes all the weight and the gradient is close to zero before learning
+result | حين تكون في الصفحة ثمانية أعداد: 38 عددًا صحيحًا من كلّ مئة بمتّجه واحد ثابت الطول، والمئة كلّها بالانتباه | With eight numbers on the page: 38 right in a hundred with one fixed-length vector, all hundred with attention
+result | تدرّج الخسارة بالنسبة إلى قيمة هو تدرّجها بالنسبة إلى الناتج مضروبًا في وزن القيمة، في خطوة واحدة مهما كانت بعيدة | The gradient of the loss at a value is its gradient at the output times the weight of the value, in one step however far it is
+result | عدد المفاتيح التي يفرّق الانتباه بينها يزيد أُسّيًّا مع عدد المركّبات، ولا يتغيّر الناتج حين نغيّر ترتيبها مع قيمها | The number of keys that attention tells apart grows exponentially with the number of components, and the output does not change when we reorder them with their values
 contents | النصّ الكامل مع ستّ مبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with six theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
-code | الشبكة التي تكتب الأعداد بالكلمات بالحقيبة وبالورقة، والنظرة الواحدة إلى الخلف، وذاكرة هوبفيلد والانتباه | The network that writes numbers in words from the bag and from the paper, the one look back, Hopfield's memory and attention
+code | الشبكة التي تكتب الأعداد بالكلمات بمتّجه واحد وبالانتباه، واختبار الحروف التي بلا معنى، ونموذج هوبفيلد والانتباه | The network that writes numbers in words with one vector and with attention, the test with empty letters, the Hopfield model and attention
 chapter | اللغز: تسعة وسبعون | The puzzle: nine and seventy
-chapter | سؤال ومفاتيح | A question and keys
-chapter | لماذا الجذر؟ | Why the root?
-chapter | تنظر إلى الورقة | It looks at the paper
-chapter | الطريق القصير | The short road
-chapter | كم تحمل؟ | How much does it carry?
+chapter | استعلام ومفتاح وقيمة | Query, key, value
+chapter | لماذا نقسم على الجذر؟ | Why divide by the root?
+chapter | الانتباه في شبكة | Attention in a network
+chapter | طريق قصير للتدرّج | A short path for the gradient
+chapter | كم يحفظ، وما التكلفة؟ | How much does it store, and at what cost?
 chapter | السبّورة كلّها | The whole board

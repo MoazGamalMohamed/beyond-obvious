@@ -1,8 +1,8 @@
-"""many.py OUT.json : how many things can be found again? n keys of d signs +1 or -1 by lot; the question is the first key with a tenth of its signs turned round.
-bag    : the memory is one table J = sum k k^T / d (Hopfield 1982), and the answer is sign(J q) after one step; error = part of the signs that are wrong
+"""many.py OUT.json : how many things can be found again? n keys of d signs +1 or -1 at random; the query is the first key with a tenth of its signs reversed.
+bag    : one matrix J = sum k k^T / d (Hopfield 1982), and the answer is sign(J q) after one step; error = part of the signs that are wrong
 search : all keys are kept, a = softmax(q.k), and the answer is sign(sum a k)
 wrong  : part of 300 trials in which the answer is not the key, sign for sign. half: the n at which half of the answers are wrong (between the points, on a logarithmic line)
-rule   : ln 2 / P(q.k >= right score) for a key by lot, the n at which another key as near as the right one is as likely as not (exact binomial sum)"""
+rule   : ln 2 / P(q.k >= right score) for a random key, the n at which another key as near as the right one is as likely as not (exact binomial sum)"""
 import json, sys, time
 from math import comb, log
 import numpy as np
