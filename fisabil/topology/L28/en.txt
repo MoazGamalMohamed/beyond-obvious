@@ -1,0 +1,118 @@
+@S0 Four cones that the table does not expect
+001|In 2012, in Japan, physicists shone light on the surface of a crystal and collected the electrons that came out of it. A Dirac cone appeared in the picture. Then three more like it!
+002|The crystal is tin telluride. Its atoms are arranged like table salt. The two bands are inverted at four points, and four is an even number. So the table of the last lecture says: zero. No protected cones!
+003|So where is the mistake? They repeated the measurement on lead telluride: the same arrangement, with lead in the place of tin. There the two bands are not inverted, and they found no cone at all. So the cones are real, and their cause is the inversion.
+004|And the table was not wrong either! It asked about three symmetries: time reversal, the exchange of particles and holes, and the chiral symmetry. It did not ask: how are the atoms arranged?
+005|This is the question that it lacks, and it is the question of today. A crystal in which the arrangement of the atoms protects the surface states is called a topological crystalline insulator.
+9005|Topological crystalline insulator.
+006|This question has a great use. At the end of the lecture we give the computer the file of any crystal, and it tells us whether the crystal is topological. This has been tried on ninety-six thousand files. And the result is surprising!
+007|The road has five steps. We begin with a mirror inside the crystal. Then we turn the crystal round an axis. Then we look at its corners. Then we write a card for every band. Then we search through all known crystals.
+@S1 A mirror inside the crystal
+101|What do we want now? We want a symmetry in the arrangement of the atoms that forbids two cones to vanish together. We begin with the simplest one: the mirror.
+102|Fold a sheet of paper in the middle. Every point goes to the other side, except the points on the line of the fold: they stay in their place. In the Brillouin zone every point is a momentum. The mirror does the same thing there: it takes every point to its image, except the points on the plane of the mirror.
+103|So on this plane we write: M H equals H M. M is the mirror operator. The meaning is that every state has two numbers: its energy, and an eigenvalue of the mirror.
+104|And what are these values? We reflect twice. Every atom returns to its place. But the spin has turned by a full turn, and a full turn multiplies the state by minus one. So M squared is minus one, and the two values are plus i and minus i.
+105|If two states have different values, are they coupled? We put the mirror between them and calculate: the coupling equals minus itself. So it is zero! This is the rule of today: different eigenvalues, no coupling between them.
+106|So the electrons of this plane form two groups, and neither is coupled to the other. Each of them is an insulator in two dimensions. So we calculate a Chern number for each one: C plus and C minus.
+107|Time reversal takes each group to the other and changes the sign of the Chern number. So the sum is always zero. But half of the difference is not zero! It is called the mirror Chern number. In tin telluride it is two.
+9107|The mirror Chern number.
+108|Now to the surface. The plane of the mirror cuts it in a line. On this line, two states of the first group cross the gap to the right, and two states of the second group cross it to the left. Where two states of different groups cross, the rule of today says there is no gap. Every crossing is the tip of a cone!
+109|The surface on which they shone the light is cut by two mirrors. Two lines, and two cones on each line. Four cones, exactly as in the picture.
+110|This differs from the insulator of Lecture 22. There every surface had a cone. Here the mirror protects only the surface that is perpendicular to it. If we cut the crystal at a slant, there is no mirror on its surface, and no protection.
+111|We ask the computer. We take two copies of that insulator and add a random coupling between them. Once we demand that it keeps the mirror, and once we do not.
+112|With the mirror, the two cones survived in every crystal, and the gap is zero. Without it, a gap appeared every time. If we break the mirror gradually, the gap grows in proportion. This is the mass that the mirror forbids.
+113|A question: when we cool tin telluride, the cube stretches a little along one of its diagonals. One of the two mirrors stays, and the other is broken. How many cones stay without a mass?
+114|Two. They lie on the line of the mirror that is left. The other two have a gap. This is what the theory expects. In the measurement in Japan the distortion had no visible effect, because it is small.
+@S2 An axis that keeps the source and the sink
+201|What do we want now? We have a debt from the lecture on Weyl points. If the source and the sink meet at one point, their sum is zero. What forbids them to vanish?
+202|Now we have four states: two for the source and two for the sink. Any term that couples them is a mass that opens a gap. So we need a symmetry that forbids this term.
+203|Take a compound of sodium and bismuth: three sodium atoms for every bismuth atom. Turn its crystal by a third of a turn, and it is as it was. A momentum on the axis of the rotation stays in its place, like the points on the line of the fold.
+204|So every state on the axis has an eigenvalue of the rotation. We write it with the number j: the quantum number of the angular momentum about the axis. In the first band: plus one half and minus one half. In the second: plus three halves and minus three halves.
+205|The values of the first band differ from the values of the second. So, by the rule of today, there is no coupling between the two bands on the axis. At the centre the bands are inverted, and far from it they are not. So they must cross on the way, once above the centre and once below it!
+206|And where? Where the mass vanishes: M zero plus M one times the momentum squared. We put in the published numbers of the calculation, and get 0.09 per angstrom. Two years later it was measured: 0.08.
+207|At every crossing there are two Weyl points: one from the two positive values, and one from the two negative values. One is a source and the other a sink. Every term that opens a gap must couple a state of the first band to a state of the second, and their values are different! So it is the rotation that keeps them. This material is called a Dirac semimetal.
+9207|Dirac semimetal.
+208|We ask the computer. We add random terms to this material, surround the crossing with a sphere, and add up the flux that comes out of it.
+209|The flux is plus one from one of them, and minus one from the other. The terms that keep the rotation move the point along the axis and open no gap. The terms that break it open a gap every time.
+210|In crystals there is something stranger. Look at footprints on the sand: a right foot, then a left foot. Reflect the print of the right foot in a mirror, and it does not fall on the left one. We must also shift it, by half the distance after which the prints repeat. This is the glide reflection.
+9210|Glide reflection.
+211|Do it twice: the spin comes back with a minus sign, and we have shifted the crystal by a full cell. So the eigenvalue is plus or minus i, times the phase of the shift, which is half a cell. When the momentum crosses the Brillouin zone, this phase makes only half a turn. So the plus becomes a minus!
+212|So the two bands exchange their places, and they must cross. With the Kramers pairs, every four bands together draw an hourglass. And we did not need a single band to be inverted. The symmetry alone always forces this crossing!
+213|A question: we return to the compound of sodium and bismuth. We press the crystal from one side, so the rotational symmetry is broken and the gap opens. Has it become an ordinary insulator?
+214|No! The two bands are still inverted at one point, and one is an odd number. So this is the topological insulator, like that of Lecture 22. And if we apply a magnetic field, the source moves away from the sink, and we get a Weyl semimetal.
+@S3 A charge in the corners
+301|What do we want now? In everything so far, the symmetry forbade a gap to open. Let us take a sheet in which every gap is open: inside, and on the edges too. Has the symmetry any effect left?
+302|We begin with one dimension, with the SSH chain. The polarization P is the position of the centre of the cloud in the cell. The reflection makes it minus P, and a shift by a full cell changes nothing. So only two answers are left: zero, or one half. One half means half a charge at the end.
+303|Now a sheet with four atoms in every cell. The hopping inside the cell is gamma, and between the cells it is lambda. In every square there is half a flux quantum. Without it the middle bands touch and there is no gap.
+304|Set gamma to zero. Inside, every four atoms of four neighbouring cells are bound together. On the edge the atoms are bound two by two. So the edge is an SSH chain! And in the corner? A single atom without a neighbour is left, and its energy is in the middle of the gap.
+305|Now we count. The sheet is neutral if we put two electrons in every cell. But the states below the gap are fewer than that by two, because the corners took four states: two that would have been below it, and two above it.
+306|So if we fill only what is below the gap, two electrons are missing. The quarter-turn symmetry makes the four corners equal. Two over four: in every corner, half a charge! We needed nothing but counting.
+307|So these are three properties: that the sheet is neutral, that it is symmetric, and that its states are filled up to the gap. The three never hold together! This is called the filling anomaly.
+9307|Filling anomaly.
+308|We ask the computer. We give every atom a random energy, and demand only that the quarter-turn symmetry is kept. Then we fill the states below the gap and add up the charge in every quarter of the sheet.
+309|One half, one half, one half and one half. Every time! When we broke the symmetry too, they became four different fractions. So the gap fixes the whole charge, and the symmetry divides it equally.
+310|How do we know this from inside, without seeing a corner? The Wilson loop gave us the centres of the clouds. We calculate it in the x direction, and find half of the clouds to the right and half to the left. Then we take the right half alone and calculate a second loop in the y direction. The answer is one half.
+9310|Nested Wilson loop.
+311|In three dimensions the electrons run along the edges of the crystal, where two faces meet. They are called hinge states. In Lecture 22 the whole surface was conducting. Here the surface is an insulator, and the lines on the edges conduct.
+9311|Hinge states.
+312|Has anyone seen them? In 2020 researchers in America made sheets of microwave resonators and added up the density of states in the corners. They found one quarter in one of the shapes, and one third in the other. And in bismuth crystals, researchers saw that the electrons run along the edges.
+313|A question: a sheet in the shape of a triangle, whose form repeats every third of a turn. The states below the gap are one fewer than needed. How much charge is in every corner?
+314|One third. But the electron was not split. A whole charge is missing, and the lack is shared by the three corners, and the corners do not move. As for a particle that moves alone and has a charge of one third, we meet it in the next lecture!
+@S4 A card for every band
+401|What do we want now? We have seen a mirror, an axis and corners, and each has its own calculation. But crystals have two hundred and thirty groups of symmetries! We call them the space groups.
+9401|Space groups.
+402|So we need one method for all of them.
+403|So we turn the question round. We do not ask: what is topological? We ask: what is ordinary? An ordinary band is one that we can build from atoms far apart, where every electron stays near its place. Whatever we cannot build in this way is topological.
+404|Imagine a wall that we want to cover with tiles. In the box there is a limited number of kinds of tile. If we see a pattern that we cannot put together from them, we know that it was not made from this box. So let us write down what is in the box of the atoms.
+405|We take a square lattice and turn it by a quarter of a turn. We choose three points of the Brillouin zone: Gamma at the centre and M at the corner, which stay in their places under the quarter turn, and X at the middle of the side, which stays under the half turn. We write the list of the eigenvalues of the rotation there, and call this list the card of the band.
+9405|Symmetry eigenvalues.
+406|We put a spherical orbital at the corner of the cell. The card: one, one, one. We move the same orbital to the middle of the cell, and it becomes: one, minus one, minus one!
+407|Why? Now the rotation takes the orbital to a neighbouring cell. At M the sign of the wave changes from one cell to the next, and this sign appears in the card. So the card tells us where the orbital sits, although we looked only at the momentum!
+408|The orbital has three possible places: the corner of the cell, its middle, and the middle of its side. We try all shapes of the orbital, and get ten cards and no more. This is everything in the box! Each of these cards is called a band representation.
+9408|Band representation.
+409|And the judgement: we take the card of the filled bands and try to write it as a sum or a difference of the cards of the atoms. If this is impossible, the bands are topological. This is a proof, not a guess!
+410|Now we see why three points are enough. The Chern number is the flux of the Berry curvature through the whole zone, divided by two pi. The rotation divides the zone into four equal quarters, so one quarter is enough. Its flux equals the Berry phase round its border.
+411|But the sides of this border are alike: the rotation takes a side to the next one, and we travel along them in opposite directions. So one cancels the other! Only what is in the corners is left: the eigenvalues at Gamma, M and X.
+412|So we write: i to the power C equals the value at Gamma, times the value at M, divided by the value at X, multiplied over all filled bands. So the three points give us the remainder of the Chern number after division by four. These are the symmetry indicators. We have already seen one of them: the parity rule of the topological insulator.
+9412|Symmetry indicators.
+413|We ask the computer. It makes four hundred random crystals, with no condition but the quarter turn. It calculates the Chern number in two ways: once from the whole zone, and once from the three points.
+414|The two ways agreed in all four hundred crystals. But stop at twenty-eight of them: their Chern number is four or eight, plus or minus. The remainder after division by four is zero. So the card is ordinary, and the crystal is topological!
+415|There is a case between the two: a card for which a sum alone is not enough, and we need a difference too. These bands cannot be built from atoms. But if we add a suitable ordinary band to them, the total becomes ordinary! This is called fragile topology.
+9415|Fragile topology.
+416|A question: the SSH chain has two cards, and both are in the box of the atoms. Were we wrong when we said that one of its two phases is topological?
+417|What we said is right, but today it becomes more exact. In this phase the centre of the cloud sits on the border of the cell, not in its middle. We cannot move it without closing the gap. This is where the charge at the end comes from. It is called the obstructed atomic limit.
+9417|Obstructed atomic limit.
+@S5 From a file to an answer
+501|What do we want now? We have the judgement, so we want to apply it to real materials, one after another.
+502|Every crystal that has been measured has a small file in a database. What are the lengths of the cell? What is its space group? Where does every atom sit? The file of tin telluride is one of the shortest: one length and two atoms.
+503|Then we calculate the bands. The electrons are many, and they repel each other. So we put independent electrons in their place and give all of them the same potential, which is fixed by the density of the electrons. This is density functional theory.
+9503|Density functional theory.
+504|Then we read the card at a few points of momentum. There are three answers. The first: a sum of the cards of the atoms. The second: neither a sum nor a difference, and this is the topological insulator. The third: the cards at two points do not agree, so the bands must cross between them, and this is a semimetal.
+505|These rules were written in 2017 for all space groups. In 2019, three catalogues of materials were published in a single issue of the journal Nature.
+506|In 2022 they examined ninety-six thousand files. They found that more than half of the materials are topological at the Fermi level! And if we look at all bands, eighty-eight materials of every hundred have at least one band of this kind.
+507|So topology is not rare! What is rare is the clean material: a wide gap, and no other electrons at the Fermi level. The catalogue does not give us the last answer. It tells us which materials to measure first.
+508|And what does the catalogue miss? First: what does not appear in the card, like the twenty-eight crystals, and like Weyl points at a momentum without symmetry. Second: an error in the calculated gap, for the bands may be inverted in the calculation and not in the material. Third: a strong repulsion between the electrons.
+509|And magnets? They have their catalogue too. In 2020, more than five hundred magnetic materials were examined, and one hundred and thirty were found to be topological. In altermagnets we can turn the spin alone, and the atoms alone. So they have more symmetries. This chapter is still being written in 2026.
+9509|Spin space groups.
+510|A question: we calculated the card of a material, and it was a sum of the cards of the atoms. Have we proved that the material is ordinary?
+511|No. A card that does not come from the atoms proves the topology. An ordinary card means only that we have found nothing yet. So we calculate the Wilson loop over the whole zone. The card is easier, and the loop sees more.
+@S6 The whole board
+601|Now we look at the whole board.
+602|The mirror divides the electrons into two groups, and cones survive that the table does not count. Remember the folded paper.
+603|The rotation forbids the source and the sink to vanish. And the rule is the same: different eigenvalues, no coupling between them.
+604|The charge in the corners comes from counting: missing states, which the symmetry divides equally.
+605|The card describes the band with a few numbers. If it does not come from the cards of the atoms, it is topological. Remember the box of tiles.
+606|The whole idea in one sentence: the symmetry gives every state an eigenvalue, and from these values alone we know where the bands cross, and which of them cannot be built from atoms.
+607|And now the ledger of debts. Today we cross out: if the source and the sink meet at one point, what forbids them to vanish?
+608|The largest debt is left: if the electron interacts with its neighbours, what remains of our numbers? We begin with it in the next lecture.
+609|Answer from memory. Why are two states with different eigenvalues not coupled?
+610|Because the symmetry multiplies the coupling by a number that is not one, and the coupling has to stay as it is. So it can only be zero.
+611|And where did the half charge in the corner come from?
+612|Two states are missing below the gap, and the four corners are equal. Two over four.
+613|And what does it mean that the card of a material is ordinary?
+614|It means that the card proved nothing. The Chern number may be four!
+615|The papers of today are six. The first and the second are on tin telluride: the prediction, then the measurement. The third is on the compound of sodium and bismuth.
+616|The fourth has the charge of the corners. The fifth has the cards of the bands. The sixth has the catalogue of materials, and you can search in it yourselves.
+617|With the lecture comes its file: all the proofs, the simulations, and the problems with their solutions.
+618|We end with a riddle. All our numbers came from filled bands. In 1982 the magnetic field was raised until the Landau level was filled to only one third. And a plateau appeared!
+619|So who opened the gap, when most of the level is empty? And does the charge there really have one third? We answer when we next meet. Until then.

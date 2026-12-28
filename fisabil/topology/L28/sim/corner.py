@@ -21,6 +21,21 @@ def quad(N, g, l, dis=None, stag=0., eps=1e-4):
     s = np.tile([1, -1, 1, -1], N * N); H += np.diag((stag + eps) * s); H += np.diag(dis) if dis is not None else 0; return H, pos, s
 
 
+def bloch4(kx, ky, g, l):
+    """the same sheet without borders, H(k), orbitals 1 2 3 4 as above"""
+    a, b = g + l * np.exp(-1j * kx), g + l * np.exp(-1j * ky); H = np.zeros((4, 4), complex); H[0, 1] = a; H[3, 2] = -a; H[0, 3] = b; H[1, 2] = b; return H + H.conj().T
+
+
+def nested(g, l, n=48):
+    """centres nu_x(ky) of the two filled bands from the Wilson loop along x, then the loop along y of the band of centres with 0 < nu_x < 1/2 alone"""
+    k = 2 * np.pi * np.arange(n) / n; F = np.array([[np.linalg.eigh(bloch4(x, y, g, l) + 1e-9 * np.diag([1, -1, 1, -1]))[1][:, :2] for y in k] for x in k]); nu = np.zeros((n, 2)); W = np.zeros((n, 4), complex)
+    for j in range(n):
+        P = np.eye(2, dtype=complex)
+        for i in range(n): u, _, v = np.linalg.svd(F[(i + 1) % n, j].conj().T @ F[i, j]); P = u @ v @ P
+        w, x = np.linalg.eig(P); f = np.angle(w) / (2 * np.pi); o = np.argsort(f); nu[j] = f[o]; W[j] = F[0, j] @ x[:, o[1]]; W[j] /= np.linalg.norm(W[j])
+    p = np.angle(np.prod([np.vdot(W[(j + 1) % n], W[j]) for j in range(n)])) / (2 * np.pi); return k, nu, p % 1
+
+
 if __name__ == '__main__':
     R = {}; N = 12; rng = np.random.default_rng(28)
     def corner(H, n, ion): e, v = np.linalg.eigh(H); rho = (v[:, :n] ** 2).sum(1); return e, v, ion - rho                            # charge: ions minus electrons
@@ -47,4 +62,6 @@ if __name__ == '__main__':
             if keep: d = sum(np.rot90(d, j) for j in range(4)) / 2
             H, pos, s = quad(N, .4, 1., eps=0.); H += np.diag(.6 * d[(2 * pos[:, 0]).astype(int), (2 * pos[:, 1]).astype(int)]); e, v = np.linalg.eigh(H); full = int(np.argmax(np.diff(e[n0 - 12:n0]))) + n0 - 11; c4 = q(.5 - (v[:, :full] ** 2).sum(1))
             R['count'].append(dict(keep=keep, missing=n0 - full, corners=[round(float(c4[a, b].sum()), 6) for a in (slice(0, 6), slice(6, 12)) for b in (slice(0, 6), slice(6, 12))], gap=float(e[full] - e[full - 1]))); print(R['count'][-1])
+    R['nested'] = {}
+    for name, g, l in (('empty', 1., .4), ('full', .4, 1.)): k, nu, p = nested(g, l); R['nested'][name] = dict(k=k.tolist(), nu=nu.tolist(), p=float(p)); print('nested loop', name, 'centres at ky = 0:', nu[0], 'second loop:', p)
     json.dump(R, open(sys.argv[1], 'w'))
