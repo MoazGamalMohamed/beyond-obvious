@@ -614,9 +614,10 @@ def s_plinth(S, T):
     b = W.burghi()
     BR = W.bird((.42, -.25, .85), 1.1, (.95, .55, .08), 71)
     TO = K.empty("to")
-    bk, cu = K.pbr("rkw", (.30, .10, .04), .5, coat=.4), K.pbr("wtr", (1, .55, .06), .3, emit=(1, .45, .04), es=2.)
-    V.lathe("t", [(0, -.18), (.025, -.17), (.05, .06), (.07, .09), (0, .07)], bk, TO, n=24)
-    fl = K.prim("ico_sphere", "t", cu, TO, loc=(0, 0, .16), scale=(.05, .05, .10), subdivisions=4)
+    go = K.pbr("gol", (1, .66, .22), .22, 1.)                                             # a golden cup with two handles, already won
+    V.lathe("t", [(0, -.10), (.085, -.10), (.085, -.07), (.03, -.05), (.022, .0), (.05, .03), (.125, .09), (.15, .19), (.16, .26), (.145, .26), (.115, .12), (0, .07)], go, TO, n=44)
+    for d in (-1, 1):
+        K.tube("t", [(d * .145, 0, .23), (d * .23, 0, .23), (d * .22, 0, .13), (d * .125, 0, .09)], .016, go, TO)
 
     def anim(t, lt, u):
         n = min(2, int(lt / .62))
@@ -629,7 +630,7 @@ def s_plinth(S, T):
         bpy.context.view_layer.update()
         h = max((bpy.data.objects[k].matrix_world.translation.copy() for k in ("b_hand.1", "b_hand.-1")), key=lambda p: p.z)
         TO.location = h + Vector((0, -.04, .10))
-        fl.scale = (.05, .05, .10 * (1 + .25 * math.sin(t * 23)))
+        TO.rotation_euler.z = .5 * math.sin(lt * 2)
         BR[1](lt, 0, 0, (-.8, .6), lt - .9)
         cam((lerp(1.6, -.8, ease(u)), lerp(-2.8, -3.6, u), lerp(.5, .9, u)), (0, 0, lerp(1.55, 1.62, u)), 27, roll=lerp(.10, -.08, u))
         return {}

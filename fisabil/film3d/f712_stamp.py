@@ -253,7 +253,7 @@ def s_shiver(S, T):
     """Blankets, tea, one very small stove. He is hugging the smallest witness; it helps neither of them."""
     freezer(.95)
     go = breath(22)
-    SC = ((.86, .16, .08), (.95, .62, .10), (.10, .46, .42), (.60, .18, .46))
+    SC = ((.86, .16, .08), (.95, .62, .10), (.10, .46, .42), (.10, .28, .62))
     P = [piece(i + 1, .25 - .02 * (i % 2), .50 + .08 * (i % 2), scarf=SC[i]) for i in range(4)]
     X = [(-1.45, .15), (-.72, .50), (.95, .45), (1.62, .05)]
     burn = N.fire((.12, -.55, 0), .42, 26)
@@ -602,11 +602,11 @@ def s_ours(S, T):
 
 
 def s_sister(S, T):
-    """The other one is violet, a head taller, and brings her own year, cut in ice."""
+    """The other one is golden, a head taller, and brings her own year, cut in ice."""
     space_()
     K.prim("cube", "fl", K.pbr("spf", (.10, .06, .16), .2, coat=.6), None, loc=(0, 1, -.05), scale=(9, 6, .05), size=2)
     A, spA, yA = storm(ICE, .30, 1)
-    B, spB, yB = storm((.72, .28, 1), .40, 2)
+    B, spB, yB = storm((1, .50, .08), .40, 2)
     ic = K.pbr("amb", (1, .56, .10), .3, coat=.8, emit=(1, .42, .05), es=.55)
     D = []
     for i, c in enumerate("993"):

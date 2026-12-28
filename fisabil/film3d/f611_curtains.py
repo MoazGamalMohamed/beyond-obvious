@@ -438,9 +438,9 @@ def palm(loc, s=1., seed=1, lean=.4):
             f += [(3 * k, 3 * k + 1, 3 * k + 4, 3 * k + 3), (3 * k + 1, 3 * k + 2, 3 * k + 5, 3 * k + 4)]
         K.mesh("lf", v, f, gm, J)
         F.append((J, i))
-    for i in range(4):
-        a = 2 * PI * i / 4
-        K.prim("ico_sphere", "cn", K.pbr("ccn", (.22, .11, .045), .8, bump=.5, bscale=14), E, loc=J0 + Vector((.15 * math.cos(a), .15 * math.sin(a), -.14)), subdivisions=4, radius=.105)
+    for i in range(9):                                                                   # a full bunch, never a pair
+        a, d = 2.4 * i, i % 3
+        K.prim("ico_sphere", "cn", K.pbr("ccn%d" % d, ((.24, .30, .05), (.34, .20, .05), (.20, .24, .05))[d], .7, bump=.4, bscale=14), E, loc=J0 + Vector(((.15 + .03 * d) * math.cos(a), (.15 + .03 * d) * math.sin(a), -.08 - .09 * d)), subdivisions=4, radius=.085)
     return F
 
 
@@ -476,6 +476,7 @@ def beach():
 def s_cuba(S, T):
     """Palms, a small harbour, a guitar in a rocking boat, and right overhead, where it never comes, the red sky."""
     A = W.night(1.5, W.RED, (0, 0, 1.2), bands=((W.RED, W.VIOLET, 14, 5.0, 14, 1.1), (W.RED, (1, .35, .1), 21, 3.5, 17, .9), (W.VIOLET, W.RED, 28, 4.0, 20, .8)), seed=120.)
+    A.x = 52                                                                             # the curtains run far past both edges of the picture
     f = beach()
     F = palm((-2.2, .5, 0), 1.0, 1, .55) + palm((2.9, 1.0, 0), .85, 2, -.5) + palm((-3.6, 1.6, 0), .8, 3, .3)
     BT = K.empty("bt", (.9, 4.4, 0))
