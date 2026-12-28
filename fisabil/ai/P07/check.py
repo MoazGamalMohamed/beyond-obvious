@@ -13,14 +13,14 @@ def picture_bytes(x): import base64; return base64.b64encode((np.clip(x, 0, 1) *
 
 
 def silent():
-    """1: all weights drawn with spread .01 in ten hidden layers"""
+    """1: all initial weights drawn from a normal distribution with standard deviation .01, in ten hidden layers"""
     N = Net(DEEP, 0); q = np.random.default_rng(0); N.W = [(q.normal(size=k.shape) * .01).astype(np.float32) for k in N.W]; N.forward(XT[:, :1000]); loud = [float((h ** 2).mean()) for h in N.H[:-1]]; law = [loud[0], loud[0] * .5 * 784 * 1e-4]
     for _ in range(9): law.append(law[-1] * .5 * 100 * 1e-4)
     T = train(N, Step(N.parameters(), eta=.05), XT, yT, 1000); M = Net(DEEP, 0); U = train(M, Step(M.parameters(), eta=.05), XT, yT, 1000); M = Net(DEEP, 0); M.forward(XT[:, :1000]); return dict(loud=loud, law=law, sick=thin(T), cured=thin(U), cured_end=float(np.mean(U[-100:])), error=[N.error(XV, yV)], ok=[float((h ** 2).mean()) for h in M.H[:-1]], right=float(np.sqrt(2 / 100)))
 
 
 def summed():
-    """2: the slopes of the batch are added and not averaged"""
+    """2: the gradients of the batch are added and not averaged"""
     class Sum(Net):
         def slopes(s, X, y): L, G = super().slopes(X, y); return L, [g * X.shape[1] for g in G]
     out = {}
@@ -42,7 +42,7 @@ def sign():
 
 
 def leak():
-    """4: 1000 pictures by 10 people, five copies of each moved by one dot, then mixed and split; against splitting pictures, against splitting people, against a hundred new people"""
+    """4: 1000 pictures by 10 people, five copies of each shifted by one pixel, then mixed and split; against splitting pictures, against splitting people, against a hundred new people"""
     n = 1000; q = np.random.default_rng(0); A = XT[:, :n].reshape(28, 28, n); Z = np.concatenate([np.roll(A, d, (0, 1)).reshape(784, n) for d in ((0, 0), (0, 1), (1, 0), (0, -1), (-1, 0))], 1); t = np.tile(yT[:n], 5); copies = lambda g: np.concatenate([g + j * n for j in range(5)]); fit = lambda R, s=0: (lambda N: (train(N, Step(N.parameters(), eta=.3), Z[:, R], t[R], 1000, seed=s + 1), N)[1])(Net(S, s))
     out = dict(leaky=[], truth=[], pictures=[], people=[], twin=[])
     for s in range(3): o = q.permutation(5 * n); V, R = o[:n], o[n:]; N = fit(R, s); src = set((R % n).tolist()); out['leaky'].append(N.error(Z[:, V], t[V])); out['truth'].append(N.error(XV, yV)); out['twin'].append(float(np.mean([v % n in src for v in V])))
@@ -52,13 +52,13 @@ def leak():
 
 
 def shuffled():
-    """5: the pictures were shuffled and the names were not"""
+    """5: the pictures were shuffled and the labels were not"""
     q = np.random.default_rng(0); bad = yT[q.permutation(len(yT))]; N = Net(S, 0); T = train(N, Step(N.parameters(), eta=.3), XT, bad, 1500); M = Net(S, 0); U = train(M, Step(M.parameters(), eta=.3), XT[:, :100], bad[:100], 1500); K = Net(S, 0); C = train(K, Step(K.parameters(), eta=.3), XT, yT, 1500)
     return dict(sick=thin(T, 10), heart=thin(U, 10), cured=thin(C, 10), error=N.error(XV, yV), end=float(np.mean(T[-300:])), heartend=float(U[-1]), cured_error=K.error(XV, yV), agree=float((bad == yT).mean()), pics=[[picture_bytes(XT[:, i]), int(bad[i]), int(yT[i])] for i in range(20, 32)])
 
 
 def neighbours():
-    """6: a levelled network that takes the mean and the spread of the exam batch instead of the stored ones"""
+    """6: a network with batch normalization that takes the mean and the standard deviation of the exam batch instead of the stored moving averages"""
     N = Net([784] + [100] * 3 + [10], 0, level=True); T = train(N, Step(N.parameters(), eta=.3), XT, yT, 1500); q = np.random.default_rng(1); store = [[a.copy() for a in r] for r in N.run]
     def err(groups):
         w = n = 0

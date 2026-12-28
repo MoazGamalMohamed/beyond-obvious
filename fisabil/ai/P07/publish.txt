@@ -7,11 +7,11 @@ TITLE (en): The clinic of neural networks: six sick networks, six cures | AI fro
 بعد كلّ سؤال أوقفوا الفيديو وجرّبوا وحدكم.
 
 المسائل:
-1. الصامتة: الجهارة بعد 10 طبقات (weight initialization, vanishing signal)
-2. المتهوّرة: مجموع بدل متوسّط، والفحص بتكرار الحزمة (mini-batch gradient)
-3. التي تاهت: إشارة مقلوبة في طبقة واحدة، وفحص النزول (gradient check)
+1. الصامتة: متوسّط مربّع النواتج بعد 10 طبقات، وعامل التكاثر (weight initialization, vanishing signal)
+2. المتهوّرة: مجموع التدرّجات بدل متوسّطها، والفحص بتكرار الحزمة (mini-batch gradient)
+3. التي تاهت: إشارة مقلوبة في المرور الخلفيّ لطبقة واحدة، وفحص نزول الخسارة (gradient check)
 4. رأت الامتحان: تسرّب البيانات (data leakage)، وفرصة واحد من 625
-5. المرض الآخر: أسماء مخلوطة، وبرهان أنّ ln 10 هو القاع (Jensen's inequality)
+5. المرض الآخر: تسميات مخلوطة (labels)، وبرهان أنّ ln 10 هو الحدّ الأدنى للخسارة (Jensen's inequality)
 6. تتبع جيرانها: تسوية الحزمة يوم الاستعمال (batch normalization at test time)
 
 المحطّات:
