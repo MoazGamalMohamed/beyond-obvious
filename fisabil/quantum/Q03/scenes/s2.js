@@ -34,7 +34,7 @@ const gateZ = () => {
 const TRI = [[1560, EX, M`X`, EZ, .75], [960, EY, M`Y`, EZ, .42], [360, EZ, M`Z`, EX, .42]];
 const gateY = () => {
   const t = B.T, all = on('206', 'w21'), u = io(linT(w('206', 3), w('206', 7) + .2)), ang = PI * u + .0001; page(P2, all ? A`ثلاث بوّابات، وثلاثة محاور` : A`البوّابة {m|Y}`);
-  if (!all) { const g = fade('206', 'w12'); axisBall(GZ, EY, ang, { v0: EZ, pts: some(v => spin3(v, EY, ang)) }); poles(); name3(M`|{+}\ii\rangle`, EY, 80, { c: K.g, d: 66, dy: 62, a: fade('206', 'w9') }); wr(A`نصف دورة حول المحور {m|y}`, 1840, 350, 100, '206', 'w3', { c: K.y }); wr(M`Y=\begin{pmatrix}\Cy{0}&\Pk{-\ii}\\\Cy{\ii}&\Pk{0}\end{pmatrix}`, 1840, 570, 118, '206', 'w4', { al: 'r' }); wr(A`لم تنقل الحالة {m|\Gr{|{+}\ii\rangle}}`, 1840, 790, 88, '206', 'w12', { c: K.g }); wr(A`لأنّها على المحور {m|y}`, 1840, 910, 88, '206', 'w15'); return; }
+  if (!all) { const g = fade('206', 'w12'); axisBall(GZ, EY, ang, { v0: EZ, pts: some(v => spin3(v, EY, ang)) }); poles(); name3(M`|{+}\ii\rangle`, EY, 80, { c: K.g, d: 66, dy: 62, a: fade('206', 'w9') }); wr(A`نصف دورة حول المحور {m|y}`, 1840, 350, 100, '206', 'w3', { c: K.y }); wr(M`Y=\begin{pmatrix}\Cy{0}&\Pk{-\ii}\\\Cy{\ii}&\Pk{0}\end{pmatrix}`, 1840, 570, 118, '206', 'w4', { al: 'r' }); wr(A`لم تنقل الحالة {m|\Gr{|{+}\ii\rangle}}`, 1840, 790, 88, '206', 'w12', { c: K.g }); wr(A`لأنّها على المحور {m|y}`, 1840, 926, 88, '206', 'w15'); return; }
   TRI.forEach(([x, n, m, v0, az], i) => { const s = fade('206', .80 + .03 * i), a2 = PI * io(cl(((t - w('206', 21) - .25 * i) % 3.2) / 1.6)) + .0001; if (s > 0) { ball({ at: [x, 500], R: 215, az, el: .27, a: s, disc: .25, arrows: [{ v: n.map(c => 1.3 * c), c: ROT, w: 1 }, { v: n.map(c => -1.2 * c), c: ROT, w: .7 }, { v: spin3(v0, n, a2), w: 1.2, tip: 1 }], arcs: [{ f: k => spin3(v0, n, a2 * k), c: ROT, w: .034 }] }); alpha(s, () => put(m, x, 844, 130, { al: 'c', c: K.y })); } });
   wr(A`بوّابات باولي`, 1840, 1010, 118, '206', 'w25', { c: K.y }); wr(M`\mathrm{Pauli\ gates}`, 1240, 1010, 92, '9206', 0, { al: 'r', c: K.c }); wr(M`\mathrm{W.\ Pauli,\ 1927}`, 90, 1010, 50, '9206', 0, { al: 'l', c: K.s });
 };
@@ -42,7 +42,7 @@ const gateY = () => {
 const small = () => {
   const t = B.T, s2 = on('207', 'w12'), a = s2 ? PI / 4 * io(linT(w('207', 13), w('207', 15) + .3)) : PI / 2 * io(linT(w('207', 9), w('207', 11) + .3)), L = fade('207', 'w17'); page(P2, A`دوران أصغر حول {m|z}`); axisBall(GZ, EZ, a + .0001, { v0: EX, pts: some(v => spin3(v, EZ, a)) }); poles();
   wr(M`S=\begin{pmatrix}1&0\\0&\Or{\ii}\end{pmatrix}`, 1840, 360, 86, '207', 'w8', { al: 'r' }); wr(A`ربع دورة {m|\Pu{90^\circ}}`, 1190, 385, 68, '207', 'w10', { c: s2 ? K.s : ROT }); wr(M`T=\begin{pmatrix}1&0\\0&\Or{\ee^{\ii\pi/4}}\end{pmatrix}`, 1840, 580, 86, '207', 'w12', { al: 'r' }); wr(A`ثُمن دورة {m|\Pu{45^\circ}}`, 1190, 605, 68, '207', 'w14', { c: ROT });
-  if (L > 0) { const u = ((t - w('207', 17)) * .28) % 1; mzi(1560, 880, .42, { a: L, phase: fade('207', 'w24'), l0: .6, l1: .4, ph: [['w00', u, A0, 1], ['w10', u, A1, 1]] }); wr(A`أطلنا أحد الطريقين`, 1290, 850, 66, '207', 'w24', { c: OMC }); wr(A`فزاد الطور النسبيّ`, 1290, 940, 66, '207', 'w25', { c: OMC }); }
+  if (L > 0) { const u = ((t - w('207', 17)) * .28) % 1; mzi(1560, 880, .42, { a: L, phase: fade('207', 'w24'), l0: .6, l1: .4, ph: [['w00', u, A0, 1], ['w10', u, A1, 1]] }); wr(A`أطلنا أحد الطريقين`, 1290, 850, 66, '207', 'w20', { c: OMC }); wr(A`فزاد الطور النسبيّ`, 1290, 940, 66, '207', 'w22', { c: OMC }); }
 };
 // ---- 208: the Hadamard gate ----
 const had = () => {
