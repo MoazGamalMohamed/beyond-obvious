@@ -1,0 +1,151 @@
+1|In 2000, in the American city of Boulder, researchers held two beryllium ions in a small trap. The distance between the two ions is about three thousandths of a millimetre.
+2|Each ion is a qubit, as we learned in Lecture 4. We shine a laser on it: if it is in the state zero, we see it bright. If it is in the state one, it stays dark.
+3|The two ions started in the state zero. Then the researchers sent a single laser pulse onto both ions together. After the pulse they measured the ions.
+4|They repeated the experiment a thousand times. Each ion alone was bright in about half of the runs, and dark in the other half. And we cannot know the outcome before the measurement.
+5|But the two ions agreed in eighty-nine runs out of every hundred: both bright, or both dark!
+6|So what did the pulse do? One of you may say: this is not strange. Perhaps the pulse was like a coin. If it shows heads, it puts both ions in the state zero. If it shows tails, it puts them in the state one.
+7|So the researchers added a step. Before measuring, they sent a second pulse, which turns the state of each ion by ninety degrees. The axis of this rotation is horizontal, and they choose its angle.
+8|If the story of the coin were true, the outcome of each ion would be random after this pulse, with no relation to the other. The two ions would agree in half of the runs, at every angle.
+9|What did they find? At one angle, the ions agreed in about nine runs out of ten. At another angle, they differed in about nine out of ten! And while the axis made one full turn, the agreement went up and down twice.
+10|This is the first puzzle: what did the first pulse make? And how do we prove that a coin cannot do it?
+11|The second puzzle comes from a satellite. In 2017 the Chinese satellite Micius sent entangled pairs of photons. One photon arrived at a station on Earth, and the other at a station twelve hundred kilometres away.
+12|We already know that measuring one of the photons determines the state of the other. And light needs four thousandths of a second to cross this distance.
+13|So can one station send the other a message faster than light in this way?
+14|Both puzzles are about one thing: entanglement. Today we want to know how to make it, how to make sure of it, and what it cannot do.
+15|Our road has eight steps: we build a gate for two qubits, then we make an entangled pair with it, then we see how it is made in the laboratory, then we find the measurement that tells entanglement from a coin.
+16|After that we meet four entangled states, then we find out whether the message arrives, then we add a third qubit, and then we test all of it.
+101|What do we want now? We want to make entanglement with a gate. This is a debt from the previous lecture.
+102|Remember the table of four amplitudes: we draw each of its rows as a vector. The area between the two vectors shows the amount of entanglement. If they have the same direction, the two qubits are independent.
+103|We first try the gates that we know. A gate on the second qubit acts in each row alone, and it treats the two rows in the same way. So the two vectors turn together, and the area between them does not change.
+104|A gate on the first qubit does the same in the two columns. So the area does not change either.
+105|A gate that acts on one qubit is called a local gate.
+106|So local gates never make entanglement. We need a gate that changes the angle between the two vectors: it turns one of them and leaves the other in its place. In other words, what happens to the second qubit must depend on the state of the first.
+107|The simplest gate of this kind works like this: if the first is one, the second flips. If the first is zero, the second does not change. It is called the controlled-NOT gate.
+108|The first qubit is the control, and the second is the target.
+109|We write what it does in the truth table.
+110|Zero zero does not change, and zero one does not change. But one zero becomes one one, and one one becomes one zero.
+111|In the table of amplitudes, the first row does not change. In the second row, each amplitude takes the place of the other.
+112|We draw gates in a circuit. It has a line for each qubit, and time runs from left to right. The sign of our gate: a dot on the line of the control, and a circle with a plus sign on the line of the target.
+113|In books we find it as a matrix. In its upper corner is the identity matrix: when the first is zero, the second does not change. In its lower corner is the X gate: when the first is one, the second flips.
+114|If we apply it twice, every table returns to what it was. So it is reversible, like all the gates of Lecture 3.
+115|It resembles a copying machine. We put the second in the state zero, then we apply the gate, and it becomes like the first: zero with zero, and one with one. So it copies the bit.
+116|A question: the first is in the state one, and the second in the state plus. What does the gate do?
+117|It does not change the table. The two amplitudes in the second row are equal. If each takes the place of the other, the row stays as it was.
+118|We know what the gate does when the first is zero and when it is one. So what does it do when the first is in a superposition?
+201|What do we want now? We want to put the control qubit in a superposition, and then apply the controlled-NOT gate.
+202|We start with the state zero zero. We apply a Hadamard to the first, and two amplitudes appear: one at zero zero, and one at one zero. The two rows have the same direction, so there is no entanglement yet.
+203|Then we apply the controlled-NOT gate. In the second row, the amplitude moves from one zero to one one.
+204|We get zero zero plus one one, and we divide the sum by the square root of two. The two vectors are now perpendicular, and the amount of entanglement is one!
+205|This is the state that we saw in the previous lecture. Such a pair is called a Bell pair, after the physicist John Bell.
+206|What is the physical meaning? The gate acts in each term alone. In the first term the second qubit did not flip, and in the other term it flipped. The final state holds both terms together, each with its amplitude.
+207|Did the gate copy the state of the first? No. If it had copied it, both would be in the state plus, and the four amplitudes would be equal. But we found only two amplitudes. The gate copied the digit, and it did not copy the state.
+208|Is there another machine that copies every state? This is a new debt, and we pay it in Lecture 8.
+209|And what about each qubit alone? The amount of entanglement is one, so the length of the Bloch vector is zero, as we learned in the previous lecture. The probability of each outcome is one half, in every direction. This is what the researchers in Boulder saw in each ion alone.
+210|We can also go back. We apply the controlled-NOT gate again, then a Hadamard, and we return to zero zero. So the gate that makes entanglement also removes it.
+211|And we can make less entanglement. Instead of flipping the second qubit, we turn the vector of the second row by a smaller angle. The amount of entanglement here is the sine of the angle between the two vectors, so it grows with it from zero to one.
+212|A question: we start with the state zero one. We apply a Hadamard to the first, then the controlled-NOT gate. Which state do we get?
+213|Zero one plus one zero, and we divide the sum by the square root of two. Here the two outcomes always differ, and the entanglement is maximal.
+214|We made entanglement on the board. How does the laboratory make it?
+301|What do we want now? We want to know how the laboratory carries out this condition. The answer lies in the energy.
+302|Remember resonance from Lecture 3. A pulse flips a qubit if its frequency equals the frequency of the qubit. And the frequency of the qubit is the energy difference between its two levels, divided by the Planck constant.
+303|Now we put two qubits next to each other, with an interaction between them. Interaction here means: the energy of the pair is not the sum of two energies, because one part of it depends on both states together.
+304|So the energy needed to flip the second has two values: one value when the first is zero, and another when the first is one. The second qubit therefore has two frequencies: f zero and f one.
+305|We send a pulse with the frequency f one. If the first is one, there is resonance, and the second flips. If the first is zero, there is no resonance, and it does not flip. And this is the controlled-NOT gate!
+306|This is what researchers at Princeton University did in 2018. The two qubits were two electrons in a silicon chip. The difference between the two frequencies is about five million cycles per second.
+307|The pulse lasted one hundred and thirty nanoseconds. So why don't we use a much shorter pulse?
+308|Because a short pulse cannot tell two close frequencies apart, so it flips the second in both cases. The duration of the pulse must therefore be close to one divided by the difference of the frequencies, or longer.
+309|The physical meaning: the stronger the interaction, the larger the difference between the two frequencies, and the faster the gate can be. If there is no interaction, there is no difference between the frequencies, and no entanglement.
+310|In Boulder there is another way. The two ions have the same charge, so each pushes the other away. If one vibrates, the other vibrates with it. They share the vibration.
+311|The laser pulse contained two frequencies: one larger than the frequency of the ion, and one smaller by the same amount. Neither of them flips a single ion, because it does not equal its frequency.
+312|But their sum is twice the frequency of the ion, and this is what the two ions need together.
+313|It is like a safe with two keys. One key alone does not open it, and the two keys together do.
+314|So the pulse carries the two ions together, through the shared vibration, from zero zero to one one.
+315|The researchers stopped the pulse halfway, so the two ions were in a superposition of the two states: zero zero and one one. This is a Bell pair, made by a single pulse!
+316|A question: two qubits are far apart, with no interaction between them. We send each of them any pulses we like. Do they become entangled?
+317|No. Each pulse here is a local gate, and local gates do not change the amount of entanglement.
+318|We know what the first pulse made in Boulder. How do we prove that it was not like a coin?
+401|What do we want now? We want a measurement that tells a Bell pair from a coin.
+402|First we calculate one number: the probability that the two outcomes agree, minus the probability that they differ. It is called the correlation coefficient.
+403|If they always agree, it is one. If they always differ, it is minus one. If they agree in half of the runs, it is zero.
+404|We measure both qubits in the z direction, the measurement that we know: zero or one. In a Bell pair the two outcomes always agree. With the coin they always agree too. So this measurement alone does not tell them apart.
+405|Then we measure both in the x direction. For this we apply a Hadamard to each of them, and then measure zero or one.
+406|We start with the Bell pair. The Hadamards spread each term over the four outcomes. If the two outcomes agree, the two arrows have the same direction, and we add them. If they differ, the arrows are opposite, and one cancels the other.
+407|So the table has not changed! The two outcomes always agree in the x direction too, and the correlation coefficient is one.
+408|With the coin, only one term is there in each run. Each outcome has one arrow, and no other arrow cancels it. The four outcomes appear equally often, so the correlation coefficient is zero.
+409|So the difference between them is interference. In a Bell pair two terms interfere. With the coin there is one term each time, and we do not know which of the two it was.
+410|Would another coin succeed, one that chooses a pair of independent qubits each time? We now prove that this is impossible.
+411|In Lecture 4 we wrote the two outcomes as plus one and minus one. We multiply the outcome of the first by the outcome of the second. The product is plus one if they agree, and minus one if they differ.
+412|So the average of this product is the correlation coefficient. If the two qubits are independent, the average of the product is the product of the averages. And each average is the component of the Bloch vector along the direction of the measurement.
+413|We add the two correlation coefficients, in the directions z and x. The sum is the inner product of two vectors, and neither is longer than one. So the sum is not larger than one.
+414|The coin chooses one of the independent pairs each time. So the sum here is an average of numbers, none of them larger than one. The average is then not larger than one either. And this is the proof.
+415|If the sum is larger than one, the two qubits are entangled. This test is called an entanglement witness.
+416|Its physical meaning: we cannot know the outcome of one qubit in advance in two perpendicular directions. But the agreement of a Bell pair we know in advance in both directions, because it is a property of the pair.
+417|We draw this on a map. The horizontal axis is the correlation coefficient in the z direction, and the vertical axis is the correlation coefficient in the x direction.
+418|All pairs that are not entangled lie inside this diamond. The coin is at its right corner. The Bell pair is in the corner of the square, outside the diamond.
+419|Now we put in the numbers of Boulder. In the z direction: eighty-nine per cent agreement, minus eleven per cent disagreement. The correlation coefficient is seventy-eight hundredths.
+420|After the second pulse, at the best angle: seventy-seven hundredths. The sum is larger than one and a half! No coin can do this. So the two ions are entangled, and this solves the first puzzle!
+421|Why did the agreement go up and down twice? In Geneva the agreement depended on the sum of the two phases. The angle of the axis here is like the phase, and it is the same for both ions. So the sum is twice the angle.
+422|In the same paper they entangled four ions, and the signal went up and down four times. There the signal is the average of a number: plus one if the number of dark ions is even, and minus one if it is odd.
+423|A question: in another experiment the correlation coefficient was six tenths in the z direction, and three tenths in the x direction. Are the two qubits entangled?
+424|We don't know. The sum is nine tenths, and a coin can reach it. If the sum is larger than one, we have proved entanglement. If it is not, this test is not enough.
+425|The Bell pair is in one corner of the square. What is in the other three corners?
+501|What do we want now? We want to know all the states that our circuit makes: a Hadamard on the first, then the controlled-NOT gate.
+502|If we start with zero zero, we get zero zero plus one one. If we start with one zero, we get zero zero minus one one.
+503|If we start with zero one, we get zero one plus one zero. If we start with one one, we get zero one minus one zero.
+504|They are called the four Bell states.
+505|They sit in the four corners of the map. The two digits decide the agreement in the z direction, and the sign decides the agreement in the x direction: with a plus the outcomes agree, and with a minus they differ.
+506|Each of these states is orthogonal to the other three. So we can write any state of two qubits with them, as we wrote it with zero zero, zero one, one zero and one one. This is called the Bell basis.
+507|If we apply the circuit backwards, each state returns to the two digits that it started from. So one measurement tells us which of the four states we have. We will need this for quantum teleportation, in Lecture 8.
+508|We move from one state to another with a local gate. The X gate on the first flips its digit, so agreement in the z direction becomes disagreement. The Z gate on the first changes the sign.
+509|Notice what happened: a gate at the first station alone changed the state of the whole pair! Does the second station see this change?
+601|What do we want now? We want to know what the second station sees, whatever the first does to its qubit. This is the second debt.
+602|The probability that the second finds zero is the sum of the squares of the two amplitudes in the first column. In other words, it is the square of the length of this column.
+603|If the first applies a gate, the gate acts in each column alone. We proved in Lecture 3 that a gate does not change the length. So the probability does not change.
+604|If the first measures its qubit, its outcome selects one of the two rows. But the second station does not know this outcome. So we add the probabilities from the two rows, and we get the square of the length of the same column.
+605|And if the second measures in another direction? It first applies a gate to its own qubit, and this gate acts in the rows. The order of the gate on the rows and the gate on the columns does not matter. So the proof holds in every direction.
+606|So the probabilities of the second do not change, whatever the first does. This result is called the no-communication theorem.
+607|We see this in an example. The first wants to send the word "peace", drawn with five thousand dots. For every dot there is a Bell pair. If the dot belongs to the word, it flips its qubit. If not, it does nothing.
+608|Then both stations measure. The list of the first is random, and the list of the second is random. The word appears in neither of them!
+609|If the first sends its list by telephone and we compare the two lists, the whole word appears. The message is in neither of the lists. It is in the relation between them.
+610|This solves the second puzzle. Entanglement shows only when the two lists meet, and the telephone signal is never faster than light. So entanglement does not contradict the theory of relativity.
+611|Its physical meaning: entanglement links two random outcomes. Nobody can choose the outcome that appears, so nobody can write a message with it.
+612|A question: the first station applied the X gate to its qubit, so the two outcomes now always differ. What is the probability that the second finds zero, before that and after it?
+613|One half before, and one half after. The state of the pair changed, and the probabilities of the second did not.
+614|So far we have spoken about two qubits. Can a qubit be entangled with two others, as it is with one?
+701|What do we want now? We want to add a third qubit to a Bell pair and see what happens to the entanglement.
+702|We put the third in the state zero, then we apply a controlled-NOT gate: the control is the first qubit, and the target is the third. We get zero zero zero plus one one one.
+703|It is called the GHZ state, from the initials of three researchers: Greenberger, Horne and Zeilinger.
+704|The three outcomes always agree in the z direction. Now we measure the first and the second in the x direction, and we do not look at the third. Do the two outcomes still agree?
+705|No. The third carries a trace that shows which term it is, like the pointer in the previous lecture. So the two terms do not interfere, and the correlation coefficient in the x direction becomes zero.
+706|These are the very numbers of the coin! If a Bell pair becomes entangled with a third that we do not measure, the pair alone becomes like a coin.
+707|On the map, the clearer the trace in the third qubit, the further the point moves down from the corner of the square to the corner of the diamond. This is decoherence, seen here in a pair.
+708|There is a law for this: the square of the entanglement between the first and the second, plus the square of the entanglement between the first and the third, is not larger than one. It is called the monogamy of entanglement.
+709|We prove it here for the case in which the entanglement between the first and the second is maximal. In this case the pair has a state vector of its own. And what has a state vector of its own is not entangled with anything else. The full proof is in the written notes.
+710|Its physical meaning: every qubit has a limited amount of entanglement. What goes to the environment is taken from the share of its partner. So we isolate the qubits from their surroundings.
+711|This is also useful. If the entanglement between two is maximal, no eavesdropper can learn their outcomes. We come back to this with quantum cryptography in Lecture 9.
+712|And how many qubits have researchers reached in such a state? In Boulder, four ions. In 2025, one hundred and twenty qubits on a chip of the company IBM.
+713|We express the quality of the state with one number, the probability of finding the qubits in the state that we wanted. It is called the fidelity.
+714|The fidelity of the Boulder pair was eighty-three per cent. Twenty-five years later, researchers in Oxford made a gate for two ions with an error probability below one in ten thousand.
+715|A question: the amount of entanglement between the first and the second is three fifths. What is the largest possible amount between the first and the third?
+716|Four fifths. The square of three fifths is nine twenty-fifths. Sixteen twenty-fifths remain, and the square root is four fifths.
+717|We proved today's rules on the board. Do we find them with programs that do not know these rules?
+801|What do we want now? We want to repeat the experiments with the Schrödinger equation alone, and we write no gate into the program.
+802|The first experiment: two electrons in the silicon chip, with an interaction between them. We send them microwaves with the frequency f one.
+803|If the first is one, the second flips. If the first is zero, the second moves a little and then returns to its state. If the first is in a superposition, the amount of entanglement grows from zero to almost one.
+804|The second experiment: two ions that vibrate together, a pulse with two frequencies, and then a second pulse whose angle we change. The line comes from the Schrödinger equation, and the points from the Boulder paper.
+805|The line goes up and down twice in each turn, and so do the points. But the points are closer to the middle, because the pulse in the laboratory was not perfect. The line of the coin is straight, at zero.
+806|The third test is for the map. We choose forty thousand random pairs that are not entangled, and none of them leaves the diamond. Then we choose twenty thousand random states of two qubits, and a quarter of them leave it.
+807|The fourth test is for three qubits. We choose twenty thousand states and calculate the two amounts of entanglement. We do not find a single state in which the sum of the two squares is larger than one.
+901|This is the whole board. It holds three ideas that we want to stay with you.
+902|First: if the control qubit is in a superposition and the target in the state zero, the controlled-NOT gate makes entanglement. Its physical meaning: entanglement needs an interaction, which makes what happens to the second depend on the state of the first.
+903|Second: in a Bell pair the two outcomes agree in two perpendicular directions, and a coin cannot do that. Its physical meaning: the agreement is a property of the whole pair, and neither of the two has an outcome that we know in advance.
+904|Third: entanglement alone carries no message, and it is never maximal with two partners. Its physical meaning: the information is in the relation between the two outcomes, and neither side has it alone.
+905|Back to the ledger of debts. Today we paid two: how to make entanglement with a gate, and why we cannot send a message with it.
+906|Now we owe two. The first is from the previous lecture: did the two particles agree on their outcomes before they separated? We pay it in the next lecture. The second is new: is there a machine that copies every state? We pay it in the eighth.
+907|Answer from memory. How does a Bell pair differ from a coin that chooses zero zero or one one?
+908|With the coin, the two outcomes agree in the z direction only. In a Bell pair they agree in the x direction too, because the two terms of the state interfere.
+909|And why does no message reach the second station?
+910|Because what the first does stays inside each column and does not change its length. So the probabilities of the second do not change.
+911|Today's papers are three. The first is from Boulder, with two entangled ions, and then four. The second is from Princeton, with the controlled-NOT gate in silicon. The third is from the satellite Micius, with entanglement between two stations.
+912|In the next lecture we ask Einstein's question: were the outcomes written in the two particles from the beginning? We will find a number that no agreement made in advance can exceed, and then we will find a larger number in the laboratory.
+913|Until our next session.

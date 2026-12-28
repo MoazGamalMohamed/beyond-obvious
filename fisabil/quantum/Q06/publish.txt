@@ -1,0 +1,56 @@
+# Lecture 6, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: كيف نصنع التشابك الكمّيّ؟ وهل ينقل رسالة أسرع من الضوء؟ | الحوسبة الكمّيّة من الصفر، المحاضرة 6
+TITLE (en): How do we make entanglement? Can it send a message faster than light? | Quantum Computing, Lecture 6
+
+في عام 2000، أثّرت نبضة ليزر واحدة في أيونين في مختبر بمدينة بولدر الأمريكيّة. وبعدها اتّفق الأيونان في 89 مرّة من كلّ مئة: يضيئان معًا، أو يبقيان مظلمين معًا. فهل كانت النبضة مثل قطعة نقد؟ أم صنعت تشابكًا كمّيًّا (quantum entanglement)؟ وفي عام 2017، أرسل القمر الاصطناعيّ ميسيوس أزواجًا متشابكة إلى محطّتين بينهما نحو 1200 كيلومتر. فهل تستطيع إحداهما أن ترسل بها رسالة أسرع من الضوء؟
+
+ملفّ المحاضرة، وفيه البراهين كلّها وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/quantum-computing/6/
+
+هذه المحاضرة السادسة من مقرّر كامل في الحوسبة الكمّيّة (quantum computing)، بالعربية الفصحى، من فوتون واحد إلى حدود البحث. نشرح كلّ كلمة في مكانها، وكلّ معادلة ومعناها الفيزيائيّ: لماذا لا تصنع البوّابات المحلّيّة التشابك، وكيف تصنعه بوّابة النفي المشروط (CNOT gate)، وما زوج بِل (Bell pair)، ثمّ كيف ينفّذ المختبر هذه البوّابة في السيليكون وفي الأيونات. وبعد ذلك نبرهن على شاهد التشابك (entanglement witness)، ونحلّ به لغز بولدر، ثمّ نتعرّف حالات بِل الأربع (Bell states)، ومبرهنة امتناع التواصل (no-communication theorem)، وحالة GHZ، وأحاديّة التشابك (monogamy of entanglement).
+
+ما تحتاج إليه: المحاضرات من الأولى إلى الخامسة، والجيب وجيب التمام.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+C. A. Sackett et al., Nature 404, 256 (2000)
+J. Yin et al., Science 356, 1140 (2017)
+D. M. Zajac et al., Science 359, 439 (2018)
+K. Mølmer, A. Sørensen, Phys. Rev. Lett. 82, 1835 (1999)
+V. Coffman, J. Kundu, W. K. Wootters, Phys. Rev. A 61, 052306 (2000)
+A. Javadi-Abhari et al., arXiv:2510.09520 (2025)
+A. C. Hughes et al., arXiv:2510.17286 (2025)
+
+المحاكاة محسوبة من معادلة شرودنغر، ولا يعرف البرنامج أيّ بوّابة. ثمّ نقارن أعداده بقوانين السبّورة وبنقاط مختبر بولدر. المصيدة والشريحة والقمر الاصطناعيّ في المشاهد مرسومة، وليست صورًا، والمسافات فيها ليست بمقياس واحد.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Meditation Impromptu 02", "Long Note Two", "Gymnopedie No. 1", "Frost Waltz", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #التشابك_الكمي #فيزياء_الكم
+
+=== EN ===
+In 2000 one laser pulse acted on two ions in a laboratory in Boulder, USA. After it the two ions agreed in 89 runs out of every hundred: both bright, or both dark. Was the pulse like a coin, or did it make quantum entanglement? And in 2017 the satellite Micius sent entangled pairs to two stations about 1200 kilometres apart. Can one of them use the pairs to send a message faster than light?
+
+The file of the lecture, with all proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/quantum-computing/6/
+
+This is the sixth lecture of a full course on quantum computing in standard Arabic with English captions, from one photon to the edge of research. Every word is explained where it first appears, and every equation with its physical meaning: why local gates never make entanglement, how the controlled-NOT gate makes it, what a Bell pair is, and how the laboratory carries out this gate in silicon and in trapped ions. Then we prove the entanglement witness and solve the Boulder puzzle with it, and we meet the four Bell states, the no-communication theorem, the GHZ state and the monogamy of entanglement.
+
+What you need: Lectures 1 to 5, the sine and the cosine.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+C. A. Sackett et al., Nature 404, 256 (2000)
+J. Yin et al., Science 356, 1140 (2017)
+D. M. Zajac et al., Science 359, 439 (2018)
+K. Mølmer, A. Sørensen, Phys. Rev. Lett. 82, 1835 (1999)
+V. Coffman, J. Kundu, W. K. Wootters, Phys. Rev. A 61, 052306 (2000)
+A. Javadi-Abhari et al., arXiv:2510.09520 (2025)
+A. C. Hughes et al., arXiv:2510.17286 (2025)
+
+The simulation is computed from the Schrödinger equation: the program knows no gate. Then we compare its numbers with the laws on the board and with the points of the Boulder laboratory. The trap, the chip and the satellite are drawn, they are not pictures, and their distances are not to one scale.
+
+Music: Kevin MacLeod (incompetech.com), "Meditation Impromptu 02", "Long Note Two", "Gymnopedie No. 1", "Frost Waltz", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #entanglement #qubit

@@ -1,0 +1,36 @@
+% sketch.tex: the four drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{6B3FA0}\definecolor{M}{HTML}{B8447C}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\gt}[3]{\draw[fill=B!8,draw=B,line width=1pt] (#1-.3,#2-.3) rectangle (#1+.3,#2+.3); \node at (#1,#2) {$#3$};}
+\newcommand{\cn}[3]{\draw[G,line width=1.2pt] (#1,#2) -- (#1,#3-.2); \fill[G] (#1,#2) circle (.09); \draw[G,line width=1.2pt] (#1,#3) circle (.2) (#1-.2,#3) -- (#1+.2,#3);}
+\begin{document}
+% 1 the two circuits: Bell pair, GHZ state
+\begin{tikzpicture}
+\foreach \y in {0,-1.1} \draw (0,\y) node[left] {$\ket0$} -- (3.6,\y); \gt{1.1}{0}{H}\cn{2.3}{0}{-1.1} \node[right] at (3.7,-.55) {$\dfrac{\ket{00}+\ket{11}}{\sqrt2}$};
+\begin{scope}[shift={(8.2,.55)}] \foreach \y in {0,-1.1,-2.2} \draw (0,\y) node[left] {$\ket0$} -- (4.2,\y); \gt{1}{0}{H}\cn{2}{0}{-1.1}\cn{3.1}{0}{-2.2} \node[right] at (4.3,-1.1) {$\dfrac{\ket{000}+\ket{111}}{\sqrt2}$}; \end{scope}
+\end{tikzpicture}
+% 2 the four levels of two electrons: the interaction makes two frequencies out of one
+\begin{tikzpicture}
+\draw[line width=1.6pt] (0,0) -- (2,0) (0,3.2) -- (2,3.2); \node[left] at (0,0) {$\ket{00}$}; \node[left] at (0,3.2) {$\ket{01}$}; \draw[->,B,line width=1.6pt] (1,.1) -- (1,3.1) node[midway,right] {$hf_0$};
+\draw[line width=1.6pt] (5,1) -- (7,1) (5,4.75) -- (7,4.75); \draw[K!45,dashed] (5,4.2) -- (7,4.2); \node[right] at (7,1) {$\ket{10}$}; \node[right] at (7,4.75) {$\ket{11}$}; \draw[->,O,line width=1.6pt] (6,1.1) -- (6,4.65) node[midway,right] {$hf_1$}; \draw[<->,G] (5.3,4.25) -- (5.3,4.7) node[midway,left] {$hJ$};
+\draw[->,K!55] (-1.5,-.3) -- (-1.5,5.2) node[above] {$E$};
+\end{tikzpicture}
+% 3 two ions: neither frequency alone fits, both together do
+\begin{tikzpicture}
+\draw[line width=1.6pt] (0,0) -- (2.2,0) (0,6) -- (2.2,6); \draw[line width=1.2pt] (3.6,3) -- (5.4,3) (-3.2,3) -- (-1.4,3); \draw[line width=1.2pt,K!55] (3.6,3.75) -- (5.4,3.75) (-3.2,3.75) -- (-1.4,3.75) (3.6,2.25) -- (3.6,2.25);
+\node[left] at (0,0) {$\ket{00}$}; \node[left] at (0,6) {$\ket{11}$}; \node[right] at (5.4,3) {$\ket{10},\ n=0$}; \node[right] at (5.4,3.75) {$n=1$}; \node[left] at (-3.2,3) {$\ket{01},\ n=0$}; \node[left] at (-3.2,3.75) {$n=1$};
+\draw[K!40,dashed] (-1.2,3.55) -- (3.4,3.55); \draw[K!40,dashed] (-1.2,2.45) -- (3.4,2.45); \draw[->,O,line width=1.7pt] (.7,.08) -- (.7,3.52); \draw[->,B,line width=1.7pt] (.7,3.58) -- (.7,5.94); \draw[->,B,line width=1.7pt] (1.5,.08) -- (1.5,2.42); \draw[->,O,line width=1.7pt] (1.5,2.48) -- (1.5,5.94);
+\node[O,left] at (.65,1.8) {$f_+$}; \node[B,left] at (.65,4.7) {$f_-$}; \node[B,right] at (1.55,1.3) {$f_-$}; \node[O,right] at (1.55,4.3) {$f_+$};
+\end{tikzpicture}
+% 4 the map: unentangled pairs, the four Bell states, the coin
+\begin{tikzpicture}[scale=1.9]
+\fill[G!14] (-1,-1) rectangle (1,1); \fill[B!16] (1,0) -- (0,1) -- (-1,0) -- (0,-1) -- cycle; \draw[G,line width=1.1pt] (-1,-1) rectangle (1,1); \draw[K,line width=1.1pt] (1,0) -- (0,1) -- (-1,0) -- (0,-1) -- cycle;
+\draw[->,P] (-1.3,0) -- (1.45,0) node[right] {$E_z$}; \draw[->,O] (0,-1.3) -- (0,1.45) node[above] {$E_x$};
+\foreach \x/\y/\t/\a in {1/1/{\ket{\Phi^+}}/{above right},1/-1/{\ket{\Phi^-}}/{below right},-1/1/{\ket{\Psi^+}}/{above left},-1/-1/{\ket{\Psi^-}}/{below left}} {\fill[G] (\x,\y) circle (.05); \node[\a] at (\x,\y) {$\t$};}
+\fill[O] (1,0) circle (.05); \fill[K] (.78,.77) circle (.045); \node[below right=-1pt] at (1,0) {$1$}; \node[above left=-1pt] at (0,1) {$1$};
+\end{tikzpicture}
+\end{document}
