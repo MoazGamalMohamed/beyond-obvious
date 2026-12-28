@@ -1,0 +1,31 @@
+% sketch.tex: the two drawings of the notes of Lecture 17 (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{6B3FA0}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K},ctl/.style={circle,fill=#1,inner sep=1.7pt},gate/.style={draw=#1,fill=white,text=#1,line width=1.1pt,minimum width=8.5mm,minimum height=8.5mm,inner sep=1pt},
+  pics/met/.style={code={\draw[draw=G,fill=white,line width=1.1pt] (-.5,-.4) rectangle (.5,.4); \draw[G] (-.3,-.15) arc (160:20:.32); \draw[G,->] (0,-.18) -- (.27,.24);}}}
+\begin{document}
+% 1 the ring of remainders (a) and the pattern s = 1 on it (b)
+\begin{tikzpicture}
+\node at (-2.5,2.2) {(a)};
+\foreach \v/\t in {1/90,7/0,4/-90,13/180} \node[circle,draw=K,minimum size=8mm,inner sep=0] (n\v) at (\t:1.7) {$\v$};
+\foreach \p/\q in {1/7,7/4,4/13,13/1} \draw[->,O] (n\p) to[bend left=24] (n\q);
+\node[O] at (1.75,1.6) {$\times7$}; \node at (0,0) {$r=4$};
+\begin{scope}[xshift=7.4cm]
+\node at (-2.9,2.2) {(b)};
+\foreach \v/\t/\d in {1/90/0,7/0/-90,4/-90/-180,13/180/-270} {\node[circle,draw=K,minimum size=8mm,inner sep=0] at (\t:1.1) {$\v$}; \draw[->,P,line width=1.3pt] (\t:2.0) ++(\d:-.33) -- ++(\d:.66);}
+\node at (0,0) {$s=1$};
+\end{scope}
+\end{tikzpicture}
+% 2 one counting qubit used three times, N = 15, a = 7
+\begin{tikzpicture}[y=1.5cm]
+\draw (0,-1) -- (15.6,-1); \draw (0,-2) node[left] {$|1\rangle$} -- (15.6,-2);
+\foreach \x/\g/\d in {0/{1}/0, 5.3/{4}/1, 10.6/{7}/2} {
+  \node[left,fill=white,inner sep=2pt] at (\x+.1,-1) {$|{+}\rangle$};
+  \draw[O,line width=1.1pt] (\x+.95,-1) node[ctl=O] {} -- (\x+.95,-2); \node[gate=O] at (\x+.95,-2) {$\times\g$};
+  \node[gate=B] at (\x+3.1,-1) {$H$}; \pic at (\x+4.25,-1) {met}; \node[above] at (\x+4.25,-.66) {$m_\d$};}
+\node[gate=G] at (7.35,-1) {$-\omega_1$}; \node[gate=G] at (12.65,-1) {$-\omega_0$};
+\draw[G] (4.21,-.30) -- (4.21,-.05) -- (12.69,-.05) -- (12.69,-.70) (4.29,-.30) -- (4.29,-.11) -- (7.31,-.11) -- (7.31,-.70) (7.39,-.70) -- (7.39,-.11) -- (12.61,-.11) -- (12.61,-.70);
+\end{tikzpicture}
+\end{document}
