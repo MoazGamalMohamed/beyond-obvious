@@ -2,7 +2,7 @@
 import * as B from 'board'; import { setChain, wr, pop, fade } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, arc, poly, alpha, lerp, cl, ss, lin, at, q, TAU, PI, rrect, group, num } from 'board';
 import { clock } from 'parts'; import { bridge, atom, glow, IN, OUT, AA, BB } from 'chain'; import CARDS from 'cards';
 export * from 'kit'; export * from 'space'; export * from 'chain'; export { clock, knob, table, cell, ball, shade, blend, TM, dossier, debt } from 'parts'; export { card, photo, ratio } from 'card'; export { plotBox, sg } from 'plots';
-setChain([A`الذرّات الصامتة`, A`سطح المرآة`, A`الداخل والحافّة`, A`السوليتون`, A`نصف إلكترون`]);
+setChain([A`حالة الحافّة`, A`لماذا صفر بالضبط؟`, A`الداخل يحدّد الحافّة`, A`السوليتون`, A`نصف إلكترون`]);
 export const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n);
 export const RS = K.r, DL = K.c, SEA = '#c8e1eb';                            // colours: the resident of the end and his level, delta, the filled levels
 export const src = (m, x, y, p, z = 42) => put(m, x, y, z, { al: 'c', c: K.s, a: p });

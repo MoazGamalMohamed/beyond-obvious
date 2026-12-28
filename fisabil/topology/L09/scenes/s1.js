@@ -1,13 +1,13 @@
 // s1.js: lines 101-123, step 1: who lives at the end? an easy chain, two hands that cancel, a geometric sequence, silent atoms, the tail, the computer, Illinois, a question
 import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, back, rrect, clip, wd, rng } from 'board';
 import { page, wr, pop, fade, term, tick, cross, hang, atom, bridge, street, wall, roof, clock, twoArrows, hl, peg, rope, plotBox, card, electron, glow, TM, IN, OUT, HC, AA, BB, WOOD, RS, gapBox, handOf, mute, bars, scissors, linT, w, seq, src } from './kit.js';
-export const G1 = A`نريد: الحالة التي تسكن الطرف`;
+export const G1 = A`نريد: الحالة التي عند الطرف`;
 const FL = j => j % 2 ? '#1d3641' : '#1a303a', X5 = (x0, a) => j => [x0 + (j + .28) * a, x0 + (j + .72) * a];
 const arcs = (x0, x1, y, h, c, p) => line(Array.from({ length: 25 }, (_, i) => { const u = i / 24; return [lerp(x0, x1, u), y - h * 4 * u * (1 - u)]; }), { c, w: 9, p });
 // ---- 101: what we look for ----
 const want = () => {
   page(0, G1); const t = B.T, a = 300, x0 = 110, y = 660; street(x0, a, 6, y, { s1: .32, s2: 1.05, r: 36, w: 46, up: 82, dn: 88, rh: 84, p: 1 }); const X = X5(x0, a)(0)[0], k = pop('101', 'w8', .5); glow(X, y, 120, 150, .8 * k, '255,120,100'); ring(X, y, (62 + 4 * Math.sin(t * 5)) * k, { c: RS, w: 9 }); put(M`?`, X, y - 230, 170 * Math.max(.01, k), { al: 'c', c: RS });
-  wr(A`من يسكن الطرف؟`, 1850, 340, 124, '101', 'w8', { c: K.y }); wr(A`نكتبه بأيدينا`, 1850, 940, 104, '101', 'w12', {});
+  wr(A`ما الحالة عند الطرف؟`, 1850, 340, 124, '101', 'w8', { c: K.y }); wr(A`نكتبها بأيدينا`, 1850, 940, 104, '101', 'w12', {});
 };
 // ---- 102: cut the weak bridge: everybody has a partner behind the wall, except the first ----
 const cut = () => {
@@ -18,13 +18,13 @@ const cut = () => {
 // ---- 103: his energy ----
 const alone = () => {
   page(0, G1); const t = B.T, a = 300, x0 = 90, y = 700, X = X5(x0, a); street(x0, a, 3, y, { s1: 0, s2: 1.05, r: 38, w: 50, up: 96, dn: 100, rh: 92 }); const x = X(0)[0], h = 1 - Math.abs(2 * ((t * .8) % 1) - 1); glow(x, y, 130, 160, .8, '255,120,100'); electron(x, y - 112 - 10 * h * fade('103', 'w5'), 52, { look: [Math.sin(t * 1.4), .1], scarf: -1 }); cross(X(0)[0] + 80, y, 58, q('103', 'w3', .5));
-  const Y = gapBox(1330, 330, 440, 560, [[0, q('103', 'w12', .9), 0]], { a: fade('103', 'w5'), mid: 1 }), v = q('103', 'w15', .6); put(M`E=0`, 1306, 646, 104, { al: 'r', c: RS, p: q('103', 'w13', .5) }); for (const s of [-1, 1]) { arrow(1700, 610 + s * 14, 1700, 610 + s * 118, { c: K.w, w: 8, h: 24, p: v }); arrow(1700, 610 + s * 90, 1700, 610 + s * 14, { c: K.w, w: 8, h: 24, p: v }); } put(A`الفجوة`, 1550, 985, 84, { al: 'c', c: K.s, a: fade('103', 'w5') });
-  wr(A`هذا هو الساكن!`, 1040, 390, 124, '103', 'w18', { c: RS });
+  const Y = gapBox(1330, 330, 440, 560, [[0, q('103', 'w10', .9), 0]], { a: fade('103', 'w5'), mid: 1 }), v = q('103', 'w13', .6); put(M`E=0`, 1306, 646, 104, { al: 'r', c: RS, p: q('103', 'w11', .5) }); for (const s of [-1, 1]) { arrow(1700, 610 + s * 14, 1700, 610 + s * 118, { c: K.w, w: 8, h: 24, p: v }); arrow(1700, 610 + s * 90, 1700, 610 + s * 14, { c: K.w, w: 8, h: 24, p: v }); } put(A`الفجوة`, 1550, 985, 84, { al: 'c', c: K.s, a: fade('103', 'w5') });
+  term(A`حالة الحافّة`, A`edge state`, 1040, 340, 112, '103', 'w20', { id2: '9103', f2: 0 });
 };
 // ---- 104: we have cheated ----
 const cheat = () => {
   page(0, G1); const t = B.T, a = 520, x0 = 90, y = 660, X = X5(x0, a), b = io(linT(w('104', 7), w('104', 8) + .4)); street(x0, a, 3, y, { s1: .34 * b, s2: 1.05, r: 52, w: 58, up: 110, dn: 116, rh: 104, s: 1 }); const k = pop('104', 'w3', .4), x = X(0)[0], go = linT(w('104', 11), at('104', 'e')), u = .5 - .5 * Math.cos(go * TAU * 1.5); if (k > 0) group(1560, 330, Math.min(k, 1.1), () => { B.g.rotate(-.1); rrect(-170, -86, 340, 150, 16, null, { s: K.r, w: 10 }); put(A`غشّ!`, 0, 26, 130, { al: 'c', c: K.r }); });
-  wr(A`نعيد الجسر ضعيفًا`, 1850, 930, 100, '104', 'w7', { c: IN }); glow(x, y, 140, 170, .6, '255,120,100'); electron(x + 110 * u, y - 130 - 20 * Math.sin(PI * u), 58, { look: [1, .2], scarf: -1 }); wr(A`هل يهرب؟`, 700, 930, 116, '104', 'w10', { c: RS });
+  wr(A`نعيد الجسر ضعيفًا`, 1850, 930, 100, '104', 'w7', { c: IN }); glow(x, y, 140, 170, .6, '255,120,100'); electron(x + 110 * u, y - 130 - 20 * Math.sin(PI * u), 58, { look: [1, .2], scarf: -1 }); wr(A`هل يبقى عند الطرف؟`, 700, 930, 96, '104', 'w10', { c: RS });
 };
 // ---- 105-106: standing on the second atom ----
 const F = M`E\,\Pk{b_n}=-\bigl(\Te{t_1}\,a_n+\Pu{t_2}\,a_{n+1}\bigr)`, Fz = M`0=\Te{t_1}\,a_n+\Pu{t_2}\,a_{n+1}`;
