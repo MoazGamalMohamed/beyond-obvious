@@ -1,0 +1,100 @@
+1|In 2009, researchers at the University of Bonn held a single caesium atom with light. The light makes a row of traps, and between every two of them there is less than half a micrometre.
+2|Then they made it walk. In every step, the atom moves to the neighbouring trap: to the right or to the left.
+3|Imagine a person who walks like this, and chooses the direction by tossing a coin. After a hundred steps, he is about ten steps away from the start, because many steps cancel each other. So the distance goes like the square root of the number of steps.
+4|As for the atom, its distance grew like the number of steps itself. Twice the steps, twice the distance! And this went on for about ten steps.
+5|Then the researchers spoiled the phases between the steps, and the atom walked like that person.
+6|This is the riddle of today. How does the atom get away faster, when in every step it has the same two directions in front of it?
+7|And notice the square root. In the last lecture, the search went down from a million drawers to less than a thousand tries. Here the person needs a hundred steps to get ten away, and for the atom twenty are enough. So is the reason one and the same?
+8|Today we take Grover's idea, and apply it to any algorithm that succeeds sometimes. Its name is amplitude amplification.
+9008|Amplitude amplification.
+9|Then we count the keys before we find them. Then we return to the atom, and send a quantum particle into a maze in which every ordinary computer gets lost.
+101|What do we want now? We want to take an algorithm that succeeds sometimes, and make it succeed almost always.
+102|We begin with an example. An algorithm finds the solution once in every hundred times. And if the solution appears we know it, because checking it is easy. So we repeat it until it succeeds, and we need on average a hundred times.
+103|Let A be a quantum algorithm without any measurement in it. It begins from zero, and ends in a state that has two parts: a good part with the solutions, and a part with all the rest. The square of the amplitude of the good part is the probability of success: p.
+104|In the last lecture, A was Hadamard gates only, and the probability was one over N. But the proof of the rotation did not need that. It needed only two axes.
+105|So we draw the two axes again. The vertical one for the good part, and the horizontal one for the rest. The state of A is a vector between them, and its angle is theta. And the sine of theta is the square root of p.
+106|And we need two reflections. The first comes from the box: it flips the sign of the good part. The second is a reflection about the starting vector, that is, about the state that A makes.
+107|Its circuit is three steps. We reverse A, so its state goes back to zero. Then we flip the sign of every number except zero. Then we apply A again. It is Grover's circuit, with A in the place of Hadamard.
+108|So the law itself stays. After k steps, the probability of success is the square of the sine of the angle: two k plus one, times theta.
+109|Pause the video and think. An algorithm succeeds in a quarter of the times. How many steps does it need to succeed always?
+110|A single step. The sine of theta is a half, so theta is thirty degrees, and three times that is ninety! These are the four drawers of the last lecture.
+201|What do we want now? We want to calculate how many times we run the algorithm.
+202|We return to the algorithm that succeeds once in every hundred times. Theta is about six degrees. After seven steps we come close to ninety, and succeed in more than ninety-nine of every hundred.
+203|And every step runs A twice: once in reverse, and once as it is. With the first run, the sum becomes fifteen times instead of a hundred!
+204|And the general law: the number of steps is pi over four, divided by the square root of p. As for ordinary repetition, it needs one over p. This is the square root once more.
+205|And the physical meaning is clear. In ordinary repetition, we measure every time and begin from nothing, so we add up probabilities. Here we measure only at the end, so the amplitudes add up from step to step.
+206|And we can start from a clever ordinary algorithm. A famous example: a hundred variables, each of them is zero or one. There are many conditions on them, with three variables in every condition. Are there values that satisfy them all?
+9206|Three-SAT.
+207|All the possible values are two to the power of a hundred. But Schöning made a random algorithm that begins with random values and repairs them step by step. So it is enough to repeat it about three thousand billion times.
+208|We write it with gates, so the random numbers become a superposition. Then we amplify the amplitude, and take the square root: less than two million steps! The gain came from two places: from the clever algorithm, and then from interference.
+209|And the method has two conditions. That we can check the result. And that we can reverse the whole of A, so we measure only at the end.
+210|But a question is left. If we do not know the probability of success, we do not know when to stop. So can we measure it?
+301|What do we want now? We want to know how many keys there are in the drawers, before we find any one of them.
+302|Every step turns the vector by twice theta. So if we measure this angle, we know theta. And the square of its sine is the ratio of the keys: M over N.
+303|And we have a circuit that measures angles: phase estimation, from Lecture 16. It needs an eigenstate, that is, a state in which the step changes nothing but the phase.
+304|And the rotation in the plane has two states of this kind. In each of them, the two axes have the same amplitude, with a quarter turn of phase between them: forward in one, and backward in the other.
+305|The step turns the phase of the first by twice theta, and the phase of the second by minus twice theta. Light does this too: linear polarisation is the sum of two opposite circular polarisations.
+306|And the starting state is the sum of the two states in equal parts. So phase estimation gives us one of the two angles, each of them in half of the times.
+307|Pause the video and think. Sometimes we find plus twice theta, and sometimes minus twice theta. Does this spoil the counting?
+308|No. We take the square of the sine, and the square hides the sign. The two outcomes give the same number!
+309|And this is the circuit. The counting qubits control one step, then two steps, then four. Then the inverse of the Fourier transform, then the measurement. Its name is quantum counting.
+9309|Quantum counting.
+310|Let us try. One thousand and twenty-four drawers, with a hundred keys in them. With six counting qubits, we find eighty-six, or one hundred and sixteen, in eighty-one of every hundred times. These are the two nearest numbers on the scale of the device.
+311|And if we add a single qubit, the error becomes smaller than one key. We know the number, and we do not know the place of any key!
+401|What do we want now? We want to know how many tries the precision costs.
+402|The ordinary way is to open random drawers, and calculate the ratio of the keys in them. This is how opinion polls work: they ask a thousand people, instead of asking millions.
+403|And the error goes down like one over the square root of T, where T is the number of tries. So to make the error ten times smaller, we need a hundred times as many tries.
+404|And in quantum counting, the error goes down like one over T. Ten times the tries, and the error is ten times smaller.
+405|Why? Imagine that you measure the time of a swing of a pendulum. You do not measure one swing. You measure the time of a hundred swings, and then divide by a hundred. So the error of the clock becomes a hundred times smaller.
+406|And the phase is the same. After T steps, the angle has added up T times. So the small error in reading the phase is divided by T.
+407|An example. A ratio close to ten in a hundred, and we want it with an error of one in a thousand. Random drawers need about ninety thousand tries. And quantum counting needs about two thousand.
+408|And physicists know this law from measuring devices. One over T is the best that quantum mechanics allows. Its name is the Heisenberg limit.
+9408|The Heisenberg limit.
+409|And this helps us with every average that we estimate with random numbers, in physics and in economics. But the circuit is long, so it needs logical qubits. And now we return to the atom that walks.
+501|What do we want now? We want to write the walk of the atom with gates.
+502|In the atom there is a qubit: two of its internal states. We call it the direction qubit. Zero means right, and one means left.
+503|And every step is two gates. The first is Hadamard on the direction qubit. And the second is a shift: with zero the atom moves one place to the right, and with one, one place to the left. The name of this is the quantum walk.
+9503|A quantum walk.
+504|We begin from place zero, with direction zero. After one step: a half and a half. And after two steps: a quarter, a half, and a quarter. Up to now, this is exactly like the coin!
+505|Pause the video and think. Three steps have eight paths, and three of them reach place one. So with the coin the probability is three eighths. Do we find this with the atom?
+506|No, we find five eighths! After the second step, at place zero, the two directions meet with the same amplitude. And Hadamard turns them both together into right. As for the left side, there the amplitudes cancel each other.
+507|And after a hundred steps, which we begin with a balanced direction, two different shapes appear. The random walk has one peak in the middle. And the quantum walk has two far peaks, near seventy.
+508|And we measure the width of the shape by the standard deviation. The random one is ten. And the quantum one is fifty-four!
+9508|The standard deviation.
+601|What do we want now? We want to know where this speed came from.
+602|The step is the same at every place. So we write the state as a sum of waves, each of them with a wave number: kappa. And in Lecture 18 we saw that a shift turns the phase of every wave, and does not mix it with others.
+603|So every wave travels alone. And every step turns its phase by a fixed angle: omega, and it depends on kappa.
+604|And the speed of a wave packet is the slope of omega with kappa. The largest slope here is one over the square root of two, that is, seven tenths. That is why we found the two peaks near seventy after a hundred steps.
+9604|The group velocity.
+605|This is the motion of a free wave: the distance equals the speed times the time. As for the random walk, it is diffusion, like the diffusion of ink in water. There the distance goes like the square root of the time.
+606|So this is the solution of the riddle. The coin adds up probabilities, and all of them are positive. The atom adds up amplitudes, so they cancel in the middle, and gather at the two ends. And from here came the square root of Grover as well.
+607|And if someone measures the direction of the atom in every step, a trace stays with them, and the random walk comes back. This is what we learned from the photon in the first lecture: the trace destroys the interference.
+608|And in the Bonn experiment, the width stayed on the straight line for about ten steps. Then small errors in the phases gathered, and the atom came closer to the random walk.
+701|What do we want now? We want a problem in which the quantum walk gains more than the square root.
+702|This is a maze. We enter a room with two doors. And every door leads to a room that has two doors forward. So the number of rooms doubles until the middle. Then it goes down by half time after time, until a single room: the exit.
+703|And the doors in the middle are joined at random. All the rooms look alike. And we see only the doors of the room that we stand in.
+704|Whoever walks at random reaches the middle quickly, because two doors of every three lead forward. Then he gets lost. After the middle, two doors of every three take him back!
+705|And in 2003, Childs and his colleagues proved that every ordinary algorithm gets lost here, not only the random walk. The number of tries grows exponentially with the length of the maze.
+706|As for the quantum particle, it spreads through all the doors together. We put the rooms in columns, by their distance from the entrance. In a single column, all the rooms have the same amplitude. So it is enough to follow the columns.
+707|And the strength of moving from one column to the next is the square root of two, before the middle and after it. The two doors add two amplitudes, and spreading the state over twice the rooms divides by the square root of two.
+708|So the particle does not see a maze. It sees a line of columns, and crosses it at an almost constant speed, as an electron moves in a row of atoms. A time like the length of the maze is enough for it.
+709|Pause the video and think. In the last lecture we proved that the square root is the largest possible gain. And here the gain is exponential. So did we make a mistake in the proof?
+710|No. The proof was for a box without a pattern. And in the maze there is a pattern: the rooms of a column are symmetric. Interference uses this symmetry, as it used the ring in Shor's algorithm.
+711|And the quantum walk enters useful problems too. An example: are there two equal numbers in the list? With a million numbers, about ten thousand tries are enough.
+801|What do we want now? We want to test these laws, with programs that do not use them.
+802|The first program makes an algorithm from random gates, which succeeds about once in every hundred times. Then it repeats the step. And the peak comes after seven steps, and the points lie on the curve of the law.
+803|The second counts a hundred keys. With two hundred and fifty-six tries, quantum counting is wrong by less than one key, and the random drawers by about twenty-four. And the slope of the two lines is as the law says.
+804|The third walks on the line. The width is a straight line with the number of steps. And if we measure the direction in every step, the points fall on the square root. And if we measure it sometimes, they fall between the two, as in the experiment.
+805|The fourth is in the maze. It has sixteen thousand rooms. The quantum particle reaches the exit in half of the times. And of every hundred thousand random walkers, five reach it in the first forty-eight steps.
+951|This is the whole board. There are three ideas in it that we want to stay with you.
+952|First: every algorithm that succeeds sometimes, we make into a rotation towards the solution. Its physical meaning: the amplitudes add up from step to step, so the square root of the number of times is enough.
+953|Second: we measure the angle of the rotation, so we count the solutions before we find them. Its physical meaning: the phase grows with the number of steps, so the error goes down like one over T.
+954|Third: the quantum walk is a wave. Its physical meaning: the wave travels at a constant speed, and the random walk spreads like ink. If the phase is lost, the diffusion comes back.
+955|And we return to the ledger of debts. We have paid the debt of the last lecture: we count the keys with phase estimation. And the new debt is a big one. All our algorithms are written on paper. So what do we make a real qubit from?
+957|Answer from memory. Why are fifteen times enough, instead of a hundred?
+958|Because we do not measure between the times. So the amplitudes add up, and then we take the square.
+959|And what happens to the atom if we measure its direction in every step?
+960|The phase is lost, so the interference is lost. And the distance becomes like the square root of the number of steps.
+961|The papers of today are three. The first is on amplitude amplification and estimation, by Brassard and his colleagues. The second is the experiment of the atom that walks. And the third is the paper of the maze.
+962|In the next lecture, we enter the laboratory. We make an electric circuit from a superconducting metal, and it gets energy levels like an atom. And we choose two of them: a qubit.
+963|Until we meet again.

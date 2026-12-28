@@ -1,0 +1,44 @@
+% sketch.tex: the four drawings of the notes of Lecture 20 (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{6B3FA0}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K},gate/.style={draw=#1,fill=white,text=#1,line width=1.1pt,minimum width=11mm,minimum height=9mm,inner sep=2pt},
+  tall/.style={draw=#1,fill=white,text=#1,line width=1.1pt,minimum width=12mm,minimum height=33mm,inner sep=1pt},room/.style={circle,draw=#1,fill=white,line width=1pt,minimum size=3.4mm,inner sep=0pt}}
+\begin{document}
+% 1 one step of amplitude amplification: the box, A backwards, sign change of every number except 0, A
+\begin{tikzpicture}
+\foreach \y in {0,-1.2,-2.4} {\draw (0,\y) node[left] {$|0\rangle$} -- (12.2,\y);}
+\node[tall=B] at (1.2,-1.2) {$A$}; \node[tall=P] at (3.9,-1.2) {$O$}; \node[tall=B] at (6.0,-1.2) {$A^\dagger$}; \node[tall=O] at (8.1,-1.2) {$Z_0$}; \node[tall=B] at (10.2,-1.2) {$A$};
+\draw[draw=K!45,dashed] (2.7,.95) rectangle (11.3,-3.35); \node at (7,1.25) {one step $G$, repeated $k$ times}; \node at (2.25,.45) {$|\psi\rangle$};
+\end{tikzpicture}
+% 2 quantum counting with three counting qubits
+\begin{tikzpicture}
+\foreach \y in {0,-1.2,-2.4} {\draw (0,\y) node[left] {$|0\rangle$} -- (12.4,\y); \node[gate=B] at (1.1,\y) {$H$};}
+\draw (0,-4) node[left] {$|\psi\rangle$} -- (12.4,-4); \draw (.35,-4.18) -- (.6,-3.82);
+\foreach \x/\y/\t in {3/-2.4/G,5/-1.2/G^2,7/0/G^4} {\draw (\x,\y) -- (\x,-4); \fill[K] (\x,\y) circle (2.6pt); \node[gate=G] at (\x,-4) {$\t$};}
+\node[tall=O] at (9.2,-1.2) {$F^\dagger$};
+\foreach \y in {0,-1.2,-2.4} {\begin{scope}[shift={(11.2,\y)}] \draw[fill=white] (-.45,-.38) rectangle (.45,.38); \draw (-.28,-.14) arc (180:0:.28 and .3); \draw[->,line width=.7pt] (0,-.16) -- (.24,.26);\end{scope}}
+\draw[draw=K!70] (12.6,.3) -- (12.75,.3) -- (12.75,-2.7) -- (12.6,-2.7); \node[right] at (12.8,-1.2) {$m$};
+\end{tikzpicture}
+% 3 three steps of the walk: probabilities of the places
+\begin{tikzpicture}[x=1.5cm,y=1.45cm]
+\foreach \a/\b/\c/\d in {0/0/1/1,0/0/-1/1,1/1/2/2,1/1/0/2,-1/1/0/2,-1/1/-2/2,2/2/3/3,2/2/1/3,0/2/1/3,-2/2/-1/3,-2/2/-3/3} {\draw[->,draw=\ifnum\c>\a B\else O\fi,shorten >=11pt,shorten <=11pt] (\a,-\b) -- (\c,-\d);}
+\draw[draw=K!45,dashed,shorten >=11pt,shorten <=11pt] (0,-2) -- (-1,-3);
+\foreach \x/\y/\t in {0/0/1,1/1/\frac12,-1/1/\frac12,2/2/\frac14,-2/2/\frac14,3/3/\frac18,-1/3/\frac18,-3/3/\frac18} {\node at (\x,-\y) {$\t$};}
+\node[text=G] at (0,-2) {$\frac12$}; \node[text=G] at (1,-3) {$\frac58$};
+\draw[->] (-3.5,-3.75) -- (3.7,-3.75) node[right] {$x$}; \foreach \x in {-3,...,3} {\draw (\x,-3.7) -- (\x,-3.8) node[below] {$\x$};}
+\foreach \n in {0,1,2,3} {\node[left] at (-3.7,-\n) {$n=\n$};} \node[text=B] at (2.5,-.55) {$|0\rangle$: to the right}; \node[text=O] at (-2.5,-.55) {$|1\rangle$: to the left};
+\end{tikzpicture}
+% 4 the maze with n = 3 and the line of columns
+\begin{tikzpicture}[x=1.62cm,y=.62cm]
+\foreach \c/\m in {0/1,1/2,2/4,3/8} {\foreach \i in {1,...,\m} {\coordinate (L\c-\i) at (\c,{8*(\i-.5)/\m-4}); \coordinate (R\c-\i) at (7-\c,{8*(\i-.5)/\m-4});}}
+\foreach \c/\d/\m in {0/1/1,1/2/2,2/3/4} {\foreach \i in {1,...,\m} {\pgfmathtruncatemacro\u{2*\i-1}\pgfmathtruncatemacro\v{2*\i} \foreach \s in {L,R} {\draw (\s\c-\i) -- (\s\d-\u); \draw (\s\c-\i) -- (\s\d-\v);}}}
+\foreach \a/\b/\c in {1/4/6,2/7/1,3/2/8,4/5/3,5/6/2,6/1/4,7/8/7,8/3/5} {\draw[P] (L3-\a) -- (R3-\b); \draw[P] (L3-\a) -- (R3-\c);}
+\foreach \c/\m in {0/1,1/2,2/4,3/8} {\foreach \i in {1,...,\m} {\node[room=B] at (L\c-\i) {}; \node[room=B] at (R\c-\i) {};}}
+\node[room=G,line width=1.6pt] at (L0-1) {}; \node[room=O,line width=1.6pt] at (R0-1) {}; \node at (0,1) {entrance}; \node at (7,1) {exit};
+\foreach \j in {0,1,2,4,5,6} {\draw[line width=1.3pt] (\j,-6.4) -- (\j+1,-6.4); \node at (\j+.5,-5.7) {$\sqrt2\,\gamma$};}
+\draw[P,line width=1.8pt] (3,-6.4) -- (4,-6.4); \node[text=P] at (3.5,-5.7) {$2\gamma$};
+\foreach \j in {0,...,7} {\node[room=B,fill=B!12] at (\j,-6.4) {}; \node at (\j,-7.4) {$\j$};} \node[right] at (7.3,-7.4) {$j$};
+\end{tikzpicture}
+\end{document}

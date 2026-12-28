@@ -1,0 +1,420 @@
+% notes.tex: written notes of Lecture 20 (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الحوسبة الكمّيّة، المحاضرة 20}}\fancyhead[L]{\small\textarabic{تضخيم السعة والمشي الكمّيّ}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\md}[1]{\ (\mathrm{mod}\ #1)}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries ذرّة تمشي: تضخيم السعة، والعدّ الكمّيّ، والمشي الكمّيّ}\\[7pt]{\large الحوسبة الكمّيّة (\en{Quantum computing})، المحاضرة 20: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+في المحاضرة 19 جمعنا السعات خطوة بعد خطوة، فربحنا الجذر التربيعيّ في البحث. واليوم نأخذ هذه الفكرة إلى ثلاثة أماكن: إلى أيّ خوارزميّة تنجح أحيانًا، وإلى عدّ الحلول، وإلى جسيم يمشي.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.8cm}>{\raggedleft\arraybackslash}p{7.2cm}>{\raggedleft\arraybackslash}p{3.5cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+0 & كيف تبتعد الذرّة أسرع من إنسان معه قطعة نقود؟ & وضعنا اللغز، ولاحظنا الجذر & ما فكرة الجذر في الحالة العامّة؟\\
+1 & كيف نرفع نجاح أيّ خوارزميّة؟ & بدوران نحو الجزء الجيّد (المبرهنة \ref{thm:amp}) & كم مرّة نشغّلها؟\\
+2 & كم نربح؟ & نحو $\frac\pi{2\sqrt p}$ تشغيلًا بدل $\frac1p$ (المبرهنتان \ref{thm:cost} و\ref{thm:schoening}) & وإذا لم نعرف $p$؟\\
+3 & كيف نقيس $p$؟ & بتقدير الطور (المبرهنتان \ref{thm:eigen} و\ref{thm:count}) & كم تكلّفنا الدقّة؟\\
+4 & كم محاولة؟ & الخطأ مثل $1/T$ بدل $1/\sqrt T$ (المبرهنة \ref{thm:sample}) & والذرّة؟\\
+5 & كيف نكتب المشي ببوّابات؟ & هادامار ثمّ إزاحة (المبرهنة \ref{thm:three}) & من أين السرعة؟\\
+6 & لماذا تبتعد أسرع؟ & الحالة موجات حرّة (المبرهنتان \ref{thm:disp} و\ref{thm:width}) & هل يربح المشي أكثر من الجذر؟\\
+7 & ماذا يحدث في المتاهة؟ & يصير المشي حركة على خطّ (المبرهنات \ref{thm:columns} و\ref{thm:middle} و\ref{thm:lost}) & هل القوانين صحيحة؟\\
+8 & ماذا يجد الحاسوب؟ & تتّفق البرامج مع المبرهنات & ممّ نصنع كيوبتًا؟ (المحاضرة 21)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: تقدير الطور (المحاضرة 16)، والحالات الذاتيّة للإزاحة (المحاضرة 18)، ودوران غروفر (المحاضرة 19).
+
+\textbf{الرموز.} $A$ خوارزميّة كمّيّة لا قياس فيها، و$\ket\psi=A\ket0$ حالتها الأخيرة. و$\ket g$ الجزء الجيّد، و$\ket b$ ما بقي. و$p$ احتمال نجاح $A$، و$\theta$ زاويتها. و$O$ بوّابة الصندوق، و$Z_0$ قلب إشارة كلّ رقم إلّا الصفر. و$G$ الخطوة، و$k$ عدد الخطوات، و$P_k$ احتمال النجاح بعدها. و$\ket{u_\pm}$ الحالتان الذاتيّتان للخطوة. و$N$ عدد الأدراج، و$M$ عدد المفاتيح، و$T$ عدد المحاولات، و$t$ عدد كيوبتات العدّ، و$m$ نتيجة القياس. وفي المشي: $x$ المكان، و$n$ عدد الخطوات، و$\kappa$ العدد الموجيّ، و$\omega$ زاوية الطور في الخطوة، و$v$ السرعة، و$W$ العرض، و$q$ احتمال ضياع الطور في الخطوة. وفي المتاهة $n$ ارتفاع كلّ شجرة، و$\gamma$ قوّة الانتقال بين غرفتين، و$j$ رقم العمود.
+
+\section{لغز: ذرّة وقطعة نقود}\label{sec:puzzle}
+\want{أن نفهم نتيجة تجربة.}
+في عام 2009 أمسك باحثون في جامعة بون ذرّة سيزيوم واحدة في صفّ من المصائد الضوئيّة، وبين كلّ مصيدتين $433\ \mathrm{nm}$ \cite{karski2009}. في كلّ خطوة تنتقل الذرّة مصيدة واحدة، إلى اليمين أو إلى اليسار.
+
+إنسان يرمي قطعة نقود قبل كلّ خطوة يمشي مثلها. ليكن $s_i=\pm1$ انتقاله في الخطوة $i$. المتوسّط $\overline{s_is_j}=0$ لخطوتين مختلفتين، و$s_i^2=1$. فبعد $n$ خطوة
+\begin{equation}
+W^2=\overline{(s_1+\dots+s_n)^2}=n,\qquad W=\sqrt n .\label{eq:random}
+\end{equation}
+و$W$ هو العرض، أي الانحراف المعياريّ (\en{standard deviation}) للمكان. بعد مئة خطوة العرض عشر خطوات.
+
+أمّا الذرّة فزاد عرضها مثل $n$ نفسه نحو عشر خطوات. ثمّ أفسد الباحثون الطور بين الخطوات، فعاد العرض إلى $\sqrt n$.
+
+\textbf{اللغز.} الاتّجاهان نفسهما في كلّ خطوة. فلماذا تبتعد الذرّة أسرع؟ وهل لهذا الجذر علاقة بجذر غروفر؟
+
+\section{الخطوة الأولى: خوارزميّة تنجح أحيانًا}\label{sec:amp}
+\want{أن نرفع نجاح أيّ خوارزميّة نستطيع أن نفحص ناتجها.}
+لتكن $A$ خوارزميّة كمّيّة بلا قياس، أي بوّابة واحديّة. والصندوق $f$ يفحص الناتج: $f(z)=1$ إذا كان $z$ حلًّا. نقسم حالتها الأخيرة إلى جزأين متعامدين، طول كلّ من $\ket g$ و$\ket b$ واحد:
+\begin{equation}
+\ket\psi=A\ket0=\sqrt p\,\ket g+\sqrt{1-p}\,\ket b,\qquad \sin\theta=\sqrt p .\label{eq:state}
+\end{equation}
+في $\ket g$ الأرقام التي تحقّق $f(z)=1$ وحدها، وفي $\ket b$ بقيّة الأرقام. ونفرض $0<p<1$، و$\theta$ بين $0$ و$\frac\pi2$. والخطوة هي
+\begin{equation}
+G=A\,Z_0\,A^\dagger\,O,\qquad O\ket z=(-1)^{f(z)}\ket z,\qquad Z_0=2\ket0\bra0-1 .\label{eq:step}
+\end{equation}
+\begin{thm}[تضخيم السعة، \en{amplitude amplification}، براسارد وآخرون \cite{brassard2002}]\label{thm:amp}
+بعد $k$ خطوة
+\begin{equation}
+G^k\ket\psi=\sin\bigl((2k+1)\theta\bigr)\ket g+\cos\bigl((2k+1)\theta\bigr)\ket b,\qquad P_k=\sin^2\bigl((2k+1)\theta\bigr).\label{eq:law}
+\end{equation}
+\end{thm}
+\begin{proof}
+$A\,Z_0\,A^\dagger=2A\ket0\bra0A^\dagger-AA^\dagger=2\ket\psi\bra\psi-1$، وهذا انعكاس حول $\ket\psi$. و$O$ يقلب إشارة $\ket g$ ويبقي $\ket b$، فهو في المستوى انعكاس حول $\ket b$. زاوية $\ket\psi$ من محور $\ket b$ هي $\theta$. فالحالة التي زاويتها $\varphi$ تصير زاويتها $-\varphi$ بعد $O$، ثمّ $2\theta-(-\varphi)=\varphi+2\theta$ بعد الانعكاس حول $\ket\psi$. نبدأ من $\theta$، فنصل إلى $(2k+1)\theta$.
+\end{proof}
+في المحاضرة 19 كانت $A$ بوّابات هادامار فقط، و$p=M/N$. والبرهان لم يستعمل ذلك. استعمل حالة البداية ومحورين متعامدين. والدارة في الشكل \ref{fig:step}.
+\fig{.80}{sketch1}{خطوة واحدة من تضخيم السعة، كما في \eqref{eq:step}. نشغّل $A$ في البداية مرّة، وفي كلّ خطوة مرّتين: $A^\dagger$ معكوسة، ثمّ $A$ كما هي. والصندوق $O$ يُستعمل مرّة في الخطوة.}{fig:step}
+
+مثال: $p=\frac14$. فـ$\sin\theta=\frac12$، و$\theta=30^\circ$، و$3\theta=90^\circ$. خطوة واحدة تكفي للنجاح دائمًا.
+\mean{$A^\dagger$ تعيد الحالة إلى الصفر إذا لم يغيّر الصندوق شيئًا. فما يبقى خارج الصفر هو أثر الصندوق وحده. نقلب إشارته، ثمّ تعيده $A$، فيُضاف إلى الجزء الجيّد. هذا تداخل بين كلّ طرق الخوارزميّة $A$، لا بين الأدراج وحدها.}
+\nextstep{نحسب كم مرّة نشغّل $A$.}
+
+\section{الخطوة الثانية: نحسب الربح}\label{sec:gain}
+\want{عدد مرّات تشغيل $A$، ومقارنته بالتكرار العاديّ.}
+\begin{thm}[عدد مرّات التشغيل]\label{thm:cost}
+ليكن $k^*$ العدد الصحيح الأقرب إلى $\frac\pi{4\theta}-\frac12$. ننجح بعد $k^*$ خطوة باحتمال لا يقلّ عن $1-p$، ونكون قد شغّلنا $A$ أو $A^\dagger$ عددًا من المرّات
+\begin{equation}
+2k^*+1\ \le\ \frac\pi{2\sqrt p}+1 .\label{eq:runs}
+\end{equation}
+وإذا كرّرنا $A$ وقسنا كلّ مرّة، احتجنا في المتوسّط إلى $\frac1p$ مرّة.
+\end{thm}
+\begin{proof}
+زاوية النهاية $(2k^*+1)\theta$ تبعد عن $\frac\pi2$ مقدار $\theta$ على الأكثر، لأنّ $k^*$ يبعد عن القيمة المطلوبة نصفًا على الأكثر. فاحتمال الفشل لا يزيد على $\sin^2\theta=p$. وعدد التشغيل $1+2k^*$، و$k^*\le\frac\pi{4\theta}$، و$\theta\ge\sin\theta=\sqrt p$. وفي التكرار العاديّ احتمال أن ننجح أوّل مرّة في المحاولة $j$ هو $(1-p)^{j-1}p$، ومتوسّطه $\sum_jj(1-p)^{j-1}p=\frac1p$.
+\end{proof}
+مثال: $p=0.01$. $\theta=5.74^\circ$، و$k^*=7$، و$15\theta=86.1^\circ$، و$P_7=0.995$. فنشغّل $A$ خمس عشرة مرّة بدل مئة.
+\mean{إذا قسنا بعد كلّ مرّة بدأنا من جديد، فتُجمع الاحتمالات: بعد $j$ مرّة نحو $jp$. وإذا لم نقس اجتمعت السعات: بعد $j$ مرّة نحو $j\sqrt p$، والاحتمال نحو $j^2p$. فيكفي $j\approx1/\sqrt p$.}
+
+\textbf{نبدأ بخوارزميّة عاديّة ذكيّة.} في مسألة \en{3-SAT} عندنا $n$ متغيّرًا، كلّ منها $0$ أو $1$، وشروط كثيرة. في كلّ شرط ثلاثة متغيّرات، ويكفي أن يتحقّق جزء واحد منه. هل توجد قيم تحقّق كلّ الشروط؟ والتجريب المباشر يفحص $2^n$ مجموعة من القيم.
+\begin{thm}[شونينغ، \en{Schöning} \cite{schoening1999}]\label{thm:schoening}
+نبدأ بقيم عشوائيّة. ثمّ نكرّر $3n$ مرّة: نأخذ شرطًا لم يتحقّق، ونختار عشوائيًّا متغيّرًا من متغيّراته الثلاثة ونقلبه. إذا كان للمسألة حلّ، وجدته المحاولة الواحدة باحتمال
+\begin{equation}
+p\ \ge\ \frac1{3n+1}\left(\frac34\right)^n .\label{eq:schoening}
+\end{equation}
+\end{thm}
+\begin{proof}
+نثبّت حلًّا واحدًا، وليكن $j$ عدد المتغيّرات التي تختلف قيمها عنه. الشرط الذي لم يتحقّق فيه متغيّر واحد على الأقلّ يخالف الحلّ. فالقلب ينقص $j$ واحدًا باحتمال $\frac13$ على الأقلّ. نفرض أسوأ حالة: $\frac13$ إلى الأمام و$\frac23$ إلى الخلف.
+
+إذا كان في أوّل $3j$ خطوة $2j$ خطوة إلى الأمام و$j$ إلى الخلف، وصلنا إلى الحلّ. واحتمال ذلك
+$$\binom{3j}j\left(\tfrac13\right)^{2j}\left(\tfrac23\right)^j=2^{-j}\cdot\binom{3j}j\left(\tfrac13\right)^{j}\left(\tfrac23\right)^{2j}\ge\frac{2^{-j}}{3j+1}.$$
+فالمقدار بعد $2^{-j}$ هو أكبر الحدود في توزيع فيه $3j+1$ حدًّا ومجموعها واحد. واحتمال أن نبدأ على البعد $j$ هو $2^{-n}\binom nj$. نجمع:
+$$p\ge\frac{2^{-n}}{3n+1}\sum_{j=0}^n\binom nj2^{-j}=\frac{2^{-n}}{3n+1}\left(\frac32\right)^n .$$
+\end{proof}
+فالتكرار العاديّ يحتاج إلى $\left(\frac43\right)^n$ محاولة تقريبًا، ما عدا العامل الصغير $3n+1$. ومع تضخيم السعة يكفي $\left(\frac43\right)^{n/2}$. مع $n=100$: من $1.3\times10^{30}$ للتجريب المباشر، إلى $3.1\times10^{12}$، إلى $1.8\times10^6$. والعامل الصغير لم يدخل في هذه الأعداد.
+
+\textbf{شرطان.} نستطيع أن نفحص الناتج، لأنّنا نحتاج إلى $O$. ونستطيع أن نعكس $A$ كلّها، فلا قياس في وسطها. والأعداد العشوائيّة في خوارزميّة شونينغ نكتبها كيوبتات في تراكب، ونترك القياس إلى النهاية.
+\nextstep{إذا لم نعرف $p$ لم نعرف $k^*$. فهل نستطيع أن نقيس $p$؟}
+
+\section{الخطوة الثالثة: نعدّ قبل أن نجد}\label{sec:count}
+\want{أن نعرف $M$، عدد المفاتيح، من غير أن نجد أيّ مفتاح.}
+كلّ خطوة تدير $2\theta$، و$\sin^2\theta=p$. فإذا قسنا الزاوية عرفنا $p$. وتقدير الطور من المحاضرة 16 يقيس الطور، لكنّه يحتاج إلى حالات ذاتيّة (\en{eigenstates}).
+\begin{thm}[الحالتان الذاتيّتان للخطوة]\label{thm:eigen}
+لتكن
+\begin{equation}
+\ket{u_\pm}=\frac{\ket b\mp\ii\ket g}{\sqrt2}.\label{eq:u}
+\end{equation}
+فـ$G\ket{u_\pm}=\ee^{\pm2\ii\theta}\ket{u_\pm}$، و
+\begin{equation}
+\ket\psi=\frac{\ee^{\ii\theta}\ket{u_+}+\ee^{-\ii\theta}\ket{u_-}}{\sqrt2}.\label{eq:split}
+\end{equation}
+\end{thm}
+\begin{proof}
+الخطوة دوران بزاوية $2\theta$: $G\ket b=\cos2\theta\ket b+\sin2\theta\ket g$، و$G\ket g=-\sin2\theta\ket b+\cos2\theta\ket g$. فـ
+$$G(\ket b\mp\ii\ket g)=(\cos2\theta\pm\ii\sin2\theta)\ket b+(\sin2\theta\mp\ii\cos2\theta)\ket g=\ee^{\pm2\ii\theta}(\ket b\mp\ii\ket g).$$
+وفي \eqref{eq:split} معامل $\ket b$ هو $\frac12(\ee^{\ii\theta}+\ee^{-\ii\theta})=\cos\theta$، ومعامل $\ket g$ هو $\frac{-\ii}2(\ee^{\ii\theta}-\ee^{-\ii\theta})=\sin\theta$.
+\end{proof}
+والضوء يفعل الشيء نفسه: الاستقطاب الخطّيّ مجموع استقطابين دائريّين متعاكسين. إذا أخّرنا أحدهما عن الآخر دار الاستقطاب الخطّيّ.
+
+\textbf{الدارة} في الشكل \ref{fig:count}. $t$ كيوبتًا للعدّ في تراكب، و$T=2^t$. الكيوبت الأوّل يتحكّم في خطوة واحدة، والثاني في خطوتين، ثمّ أربع، حتّى $T/2$. فمجموع الخطوات $1+2+4+\dots+\frac T2=T-1$. ثمّ عكس تحويل فورييه، والقياس يعطي عددًا $m$ من $0$ إلى $T-1$.
+\fig{.86}{sketch2}{دارة العدّ الكمّيّ (\en{quantum counting}) مع ثلاثة كيوبتات للعدّ. $G$ الخطوة من \eqref{eq:step}، و$\ket\psi=A\ket0$. و$F^\dagger$ عكس تحويل فورييه.}{fig:count}
+\begin{thm}[العدّ الكمّيّ \cite{brassard2002}]\label{thm:count}
+نقدّر النسبة بـ$\tilde p=\sin^2\frac{\pi m}T$. فباحتمال لا يقلّ عن $\frac8{\pi^2}=0.81$
+\begin{equation}
+|\tilde p-p|\ \le\ \frac{2\pi\sqrt{p(1-p)}}T+\frac{\pi^2}{T^2}.\label{eq:bound}
+\end{equation}
+وعدد المفاتيح $N\tilde p$، وخطؤه $N$ أمثال ذلك.
+\end{thm}
+\begin{proof}
+$\ket{u_+}$ و$\ket{u_-}$ متعامدتان، والدارة لا تنقل إحداهما إلى الأخرى. فلا تداخل بينهما في سجلّ العدّ، ونتيجة القياس تأتي من إحداهما، كلّ منهما باحتمال $\frac12$. الطور باللفّات $\frac{2\theta}{2\pi}=\frac\theta\pi$ في الأولى، و$1-\frac\theta\pi$ في الثانية. ومن المحاضرة 16: باحتمال لا يقلّ عن $\frac8{\pi^2}$ يكون $\frac mT$ أحد الجارين الأقربين للطور على التدريج، فالبعد أصغر من $\frac1T$.
+
+في الحالة الأولى ليكن $\tilde\theta=\frac{\pi m}T$. وفي الثانية $\tilde\theta=\pi-\frac{\pi m}T$، وجيبه هو الجيب نفسه. ففي الحالتين $\tilde\theta=\theta+\varepsilon$ مع $|\varepsilon|\le\frac\pi T$. و
+$$\sin^2(\theta+\varepsilon)-\sin^2\theta=\sin\varepsilon\,\sin(2\theta+\varepsilon)=\sin2\theta\,\sin\varepsilon\cos\varepsilon+\cos2\theta\,\sin^2\varepsilon .$$
+وطوله لا يزيد على $\sin2\theta\,|\varepsilon|+\varepsilon^2$، و$\sin2\theta=2\sqrt{p(1-p)}$.
+\end{proof}
+مرّة نجد $+2\theta$ ومرّة $-2\theta$. وهذا لا يفسد العدّ، لأنّ التربيع يخفي الإشارة: $m$ و$T-m$ يعطيان العدد نفسه.
+
+مثال: $N=1024$ و$M=100$. $\frac\theta\pi=0.1012$. مع ستّة كيوبتات $T=64$، و$64\times0.1012=6.47$، فالجاران $m=6$ و$m=7$، ومعهما $58$ و$57$. والتقديران $86.3$ و$116.2$. ومع كيوبت سابع $128\times0.1012=12.95$، فالأقرب $13$، والتقدير $100.8$.
+\mean{نعرف عدد الحلول ولا نعرف أيّ حلّ. فالزاوية صفة للخطوة كلّها، لا لدرج واحد. وهذا مثل تردّد وتر: نسمعه من غير أن نرى مكان أيّ نقطة منه.}
+\nextstep{نقارن هذه الدقّة بالطريقة العاديّة.}
+
+\section{الخطوة الرابعة: كم تكلّفنا الدقّة؟}\label{sec:precision}
+\want{عدد المحاولات لخطأ نحدّده.}
+\begin{thm}[عيّنة عشوائيّة]\label{thm:sample}
+نفتح $T$ درجًا عشوائيًّا، كلّ مرّة من الأدراج كلّها، ونقدّر $p$ بنسبة ما فيها من مفاتيح. الانحراف المعياريّ للتقدير
+\begin{equation}
+\Delta p=\sqrt{\frac{p(1-p)}T}.\label{eq:sample}
+\end{equation}
+\end{thm}
+\begin{proof}
+في كلّ محاولة نكتب $1$ مع مفتاح و$0$ بلا مفتاح. المتوسّط $p$، ومتوسّط المربّع $p$، فالتباين $p-p^2$. والمحاولات مستقلّة، فتباين المجموع $Tp(1-p)$. نقسم المجموع على $T$، فينقسم التباين على $T^2$.
+\end{proof}
+وفي العدّ الكمّيّ الخطأ $\frac{2\pi\sqrt{p(1-p)}}T$. فالجذر اختفى.
+\begin{center}\small\begin{tabular}{@{}rrr@{}}\toprule الخطأ المطلوب مع $p=0.1$ & أدراج عشوائيّة & العدّ الكمّيّ\\\midrule
+$10^{-2}$ & $9\times10^2$ & $1.9\times10^2$\\ $10^{-3}$ & $9\times10^4$ & $1.9\times10^3$\\ $10^{-4}$ & $9\times10^6$ & $1.9\times10^4$\\\bottomrule\end{tabular}\end{center}
+العمود الأوّل يأخذ $\Delta p$ من \eqref{eq:sample}، والثاني يأخذ الحدّ الأوّل من \eqref{eq:bound}. واحتمال أن نبقى داخل الخطأ $0.68$ في العمود الأوّل، و$0.81$ على الأقلّ في الثاني.
+\mean{لنقيس زمن تأرجح البندول نقيس مئة تأرجح ثمّ نقسم على مئة، فيصير خطأ الساعة أصغر مئة مرّة. والطور كذلك: بعد $T$ خطوة اجتمعت الزاوية $T$ مرّة، ثمّ نقرؤها مرّة. أمّا الأدراج العشوائيّة فتعطي $T$ قراءة منفصلة، وأخطاؤها يلغي بعضها بعضًا جزئيًّا فقط.}
+وهذا هو حدّ هايزنبرغ (\en{Heisenberg limit}) من المحاضرة 16: لا تسمح ميكانيكا الكمّ بأفضل من $1/T$. وينفعنا هذا في كلّ متوسّط نقدّره بأعداد عشوائيّة، وتُسمّى هذه الطريقة مونت كارلو (\en{Monte Carlo}). لكنّ الدارة طويلة: الخطوات كلّها واحدة بعد الأخرى من غير قياس، فتحتاج إلى كيوبتات منطقيّة. ويبحث الناس عن طرق بين الاثنتين، دارتها أقصر وربحها أقلّ \cite{giurgica2022}.
+\nextstep{نعود إلى الذرّة، ونكتب مشيها ببوّابات.}
+
+\section{الخطوة الخامسة: المشي الكمّيّ}\label{sec:walk}
+\want{قاعدة المشي ببوّابات نعرفها.}
+في الذرّة حالتان داخليّتان: كيوبت الاتّجاه. $0$ يعني اليمين و$1$ يعني اليسار. والخطوة بوّابتان:
+\begin{equation}
+U=S\,(H\otimes1),\qquad S\ket{0,x}=\ket{0,x+1},\qquad S\ket{1,x}=\ket{1,x-1}.\label{eq:walk}
+\end{equation}
+هادامار على كيوبت الاتّجاه، ثمّ إزاحة (\en{shift}) تتبع الاتّجاه. وهذا هو المشي الكمّيّ (\en{quantum walk}).
+\begin{thm}[ثلاث خطوات]\label{thm:three}
+نبدأ من $\ket{0,0}$. بعد خطوة وخطوتين احتمالات الأماكن هي احتمالات قطعة النقود نفسها. وبعد ثلاث خطوات
+\begin{equation}
+P(3)=\tfrac18,\quad P(1)=\tfrac58,\quad P(-1)=\tfrac18,\quad P(-3)=\tfrac18,\label{eq:three}
+\end{equation}
+ومع قطعة النقود $\frac18,\frac38,\frac38,\frac18$.
+\end{thm}
+\begin{proof}
+نطبّق \eqref{eq:walk} خطوة بعد خطوة:
+\begin{align*}
+U\ket{0,0}&=\tfrac1{\sqrt2}\bigl(\ket{0,1}+\ket{1,-1}\bigr),\\
+U^2\ket{0,0}&=\tfrac12\bigl(\ket{0,2}+\ket{1,0}+\ket{0,0}-\ket{1,-2}\bigr),\\
+U^3\ket{0,0}&=\tfrac1{2\sqrt2}\bigl(\ket{0,3}+\ket{1,1}+2\ket{0,1}-\ket{0,-1}+\ket{1,-3}\bigr).
+\end{align*}
+في المكان $1$ سعتان لاتّجاهين مختلفين: $P(1)=\frac18(1+4)=\frac58$. وفي المكان $-1$ سعة واحدة.
+\end{proof}
+\fig{.62}{sketch3}{الخطوات الثلاث من $\ket{0,0}$. العدد عند كلّ مكان احتمال الوصول إليه. في المكان $0$ بعد خطوتين يجتمع الاتّجاهان بالسعة نفسها، فتحوّلهما هادامار معًا إلى اليمين. والخطّ المتقطّع: الطريق الذي ألغت سعاته بعضها بعضًا.}{fig:three}
+في الشكل \ref{fig:three} نرى أين اختلف الاثنان. بعد خطوتين في المكان $0$ الحالة $\frac12(\ket0+\ket1)$، وهادامار تحوّلها إلى $\frac1{\sqrt2}\ket0$. فاليمين يأخذ كلّ شيء، وجهة اليسار تلغي سعاتها بعضها بعضًا.
+\nextstep{هذا بعد ثلاث خطوات. ماذا يحدث بعد مئة؟}
+
+\section{الخطوة السادسة: لماذا يبتعد أسرع؟}\label{sec:wave}
+\want{قانون العرض بعد $n$ خطوة.}
+الخطوة هي نفسها في كلّ مكان. ومن المحاضرة 18: الموجة $\ee^{\ii\kappa x}$ حالة ذاتيّة للإزاحة، و$\kappa$ عددها الموجيّ (\en{wave number}). فنكتب الحالة مجموع موجات، وتسير كلّ موجة وحدها.
+\begin{thm}[علاقة التشتّت، \en{dispersion relation}]\label{thm:disp}
+الخطوة تعمل على كلّ $\kappa$ بمصفوفة $2\times2$، وقيمتاها الذاتيّتان $\ee^{-\ii\omega}$ و$-\ee^{\ii\omega}$، حيث
+\begin{equation}
+\sin\omega=\frac{\sin\kappa}{\sqrt2},\qquad -\tfrac\pi4\le\omega\le\tfrac\pi4 .\label{eq:disp}
+\end{equation}
+وسرعة رزمة الموجات (\en{group velocity}) هي $+v$ في الأولى و$-v$ في الثانية، حيث
+\begin{equation}
+v=\frac{\dd\omega}{\dd\kappa}=\frac{\cos\kappa}{\sqrt{1+\cos^2\kappa}},\qquad |v|\le\frac1{\sqrt2}.\label{eq:speed}
+\end{equation}
+\end{thm}
+\begin{proof}
+الإزاحة إلى اليمين تضرب الموجة في $\ee^{-\ii\kappa}$، وإلى اليسار في $\ee^{\ii\kappa}$. فالمصفوفة
+$$U_\kappa=\frac1{\sqrt2}\begin{pmatrix}\ee^{-\ii\kappa}&\ee^{-\ii\kappa}\\\ee^{\ii\kappa}&-\ee^{\ii\kappa}\end{pmatrix}.$$
+مجموع قطرها $-\ii\sqrt2\sin\kappa$، ومحدّدها $-1$. فالقيمة الذاتيّة $\lambda$ تحقّق
+$$\lambda^2+\ii\sqrt2\sin\kappa\,\lambda-1=0,\qquad \lambda=\pm\sqrt{1-\tfrac12\sin^2\kappa}-\tfrac\ii{\sqrt2}\sin\kappa .$$
+ومع \eqref{eq:disp} هذه $\pm\cos\omega-\ii\sin\omega$.
+
+نشتقّ \eqref{eq:disp}: $\cos\omega\frac{\dd\omega}{\dd\kappa}=\frac{\cos\kappa}{\sqrt2}$، و$\cos\omega=\sqrt{1-\frac12\sin^2\kappa}=\sqrt{\frac{1+\cos^2\kappa}2}$. والمقدار في \eqref{eq:speed} يزيد مع $\cos\kappa$، فأكبر قيمة عند $\kappa=0$. وطور القيمة الثانية $-\ee^{\ii\omega}=\ee^{-\ii(\pi-\omega)}$، وميله $-\frac{\dd\omega}{\dd\kappa}$.
+\end{proof}
+\begin{thm}[العرض ينمو مثل عدد الخطوات]\label{thm:width}
+نبدأ من المكان $0$ وأيّ اتّجاه. بعد $n$ خطوة
+\begin{equation}
+\sqrt{\overline{x^2}}=n\sqrt{1-\tfrac1{\sqrt2}}+O(1)=0.541\,n+O(1).\label{eq:width}
+\end{equation}
+ومع البداية المتوازنة $\frac1{\sqrt2}(\ket0+\ii\ket1)$ يبقى الشكل متناظرًا، فهذا هو العرض $W$. وإذا قاس أحد الاتّجاه بعد كلّ خطوة، عاد $W=\sqrt n$.
+\end{thm}
+\begin{proof}
+\textit{العرض.} الجسيم في المكان $0$، فكلّ الأعداد الموجيّة لها الوزن نفسه، والاتّجاه $\ket\chi$ ثابت. وفي لغة $\kappa$ المكان هو $\ii\frac{\dd}{\dd\kappa}$. الحالة بعد $n$ خطوة $\lambda_1^n\ket{e_1}\braket{e_1}\chi+\lambda_2^n\ket{e_2}\braket{e_2}\chi$، و$\ket{e_{1,2}}$ الحالتان الذاتيّتان للمصفوفة $U_\kappa$. المشتقّة تعطي $n$ أمامها حين تعمل على $\lambda^n$، ومقدارًا محدودًا حين تعمل على ما بقي. ومن المبرهنة \ref{thm:disp}: $\ii\lambda_{1}'/\lambda_1=v$ و$\ii\lambda_2'/\lambda_2=-v$. فـ
+$$\ii\tfrac{\dd}{\dd\kappa}\bigl(U_\kappa^n\ket\chi\bigr)=n\,v\,\bigl(\lambda_1^n\ket{e_1}\braket{e_1}\chi-\lambda_2^n\ket{e_2}\braket{e_2}\chi\bigr)+O(1),$$
+ومربّع طوله $n^2v^2+O(n)$، مهما كان $\ket\chi$. نأخذ المتوسّط على $\kappa$:
+$$\frac{\overline{x^2}}{n^2}\to\int_{-\pi}^{\pi}\frac{\dd\kappa}{2\pi}\,\frac{\cos^2\kappa}{1+\cos^2\kappa}=1-\int_{-\pi}^{\pi}\frac{\dd\kappa}{2\pi}\,\frac1{1+\cos^2\kappa}=1-\frac1{\sqrt2}.$$
+\textit{التناظر.} لتكن $Y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}$. $YHY=-H$، و$Y$ تبدّل الاتّجاهين. فإذا عكسنا المكان ($x\to-x$) وطبّقنا $Y$ على الاتّجاه، بقيت الخطوة كما هي، ما عدا إشارة مشتركة. والبداية المتوازنة حالة ذاتيّة لـ$Y$، فيبقى الشكل متناظرًا.
+
+\textit{القياس.} بعد القياس الاتّجاه $\ket0$ أو $\ket1$ وحده، وهادامار تجعل كلًّا منهما نصفًا ونصفًا، من غير علاقة بما سبق. فهذه قطعة النقود، والعرض من \eqref{eq:random}.
+\end{proof}
+\mean{هذا هو حلّ اللغز. المشي الكمّيّ حركة موجة حرّة: المسافة تساوي السرعة في الزمن. والمشي العشوائيّ انتشار (\en{diffusion})، مثل انتشار الحبر في الماء: المسافة مثل جذر الزمن. قطعة النقود تجمع احتمالات، وكلّها موجبة، فتتكدّس في الوسط حيث الطرق أكثر. والذرّة تجمع سعات، فتلغي بعضها في الوسط، وتجتمع عند الطرفين. وجذر غروفر من هنا أيضًا: جمع السعات بدل جمع الاحتمالات.}
+أكبر سرعة $0.707$ مكان في الخطوة، فالقمّتان بعد مئة خطوة قرب $70$ و$-70$. وفي تجربة بون بقي العرض على الخطّ المستقيم نحو عشر خطوات، ثمّ اجتمعت أخطاء صغيرة في الأطوار فاقتربت الذرّة من $\sqrt n$. وقد مشت كيوبتات فائقة التوصيل أيضًا على سطح فيه 62 كيوبتًا \cite{gong2021}.
+\nextstep{ربح المشي على الخطّ جذر. هل توجد مسألة يربح فيها أكثر؟}
+
+\section{الخطوة السابعة: المتاهة}\label{sec:maze}
+\want{مسألة يربح فيها المشي الكمّيّ ربحًا أسّيًّا.}
+المتاهة شجرتان، ارتفاع كلّ منهما $n$. ندخل من جذر الأولى، والمخرج جذر الثانية. ولكلّ غرفة في الطرف الأخير من شجرة بابان عشوائيّان إلى الطرف الأخير من الأخرى (الشكل \ref{fig:maze}). عدد الغرف $2(2^{n+1}-1)$. والغرف متشابهة: لا نرى إلّا أبواب الغرفة التي نقف فيها. نضعها في أعمدة $j=0,\dots,2n+1$ بحسب بعدها عن المدخل، وفي العمود $j$ عدد الغرف $N_j=2^j$ حتّى العمود $n$، ثمّ $N_j=2^{2n+1-j}$.
+\fig{.84}{sketch4}{متاهة مع $n=3$. في الأعلى الغرف كلّها، والأبواب في الوسط عشوائيّة. وفي الأسفل ما يراه الجسيم الكمّيّ: خطّ من ثمانية أعمدة، قوّة الانتقال فيه $\sqrt2\,\gamma$، وفي الوسط $2\gamma$ (المبرهنة \ref{thm:columns}).}{fig:maze}
+
+نترك جسيمًا كمّيًّا يتحرّك وفق معادلة شرودنغر $\ii\frac{\dd}{\dd\tau}\ket\Psi=\mathcal H\ket\Psi$، حيث $\tau$ الزمن مع $\hbar=1$. و$\mathcal H$ تنقله من غرفة إلى جارتها بقوّة $\gamma$. وهذا هو المشي الكمّيّ المستمرّ في الزمن (\en{continuous-time quantum walk}).
+\begin{thm}[المتاهة تصير خطًّا، تشايلدز وآخرون \cite{childs2003}]\label{thm:columns}
+لتكن $\ket{c_j}=\frac1{\sqrt{N_j}}\sum\ket{\text{غرفة}}$، والمجموع على غرف العمود $j$. إذا بدأ الجسيم من المدخل بقي في مجموع هذه الحالات، و
+\begin{equation}
+\bra{c_{j+1}}\mathcal H\ket{c_j}=\begin{cases}\sqrt2\,\gamma & j\ne n\\ 2\gamma & j=n .\end{cases}\label{eq:columns}
+\end{equation}
+\end{thm}
+\begin{proof}
+كلّ غرف العمود $j$ لها عدد الأبواب نفسه إلى العمود $j+1$، وعدد الأبواب نفسه إلى $j-1$. فـ$\mathcal H\ket{c_j}$ لها السعة نفسها في كلّ غرف العمود $j+1$، وكذلك في $j-1$. إذن تبقى في مجموع $\ket{c_{j\pm1}}$. والعنصر يساوي $\gamma$ مضروبًا في عدد الأبواب بين العمودين، ومقسومًا على $\sqrt{N_jN_{j+1}}$. في الشجرة الأولى عدد الأبواب $2N_j$، و$N_{j+1}=2N_j$، فالنسبة $\frac{2N_j}{\sqrt2N_j}=\sqrt2$. وفي الثانية النتيجة نفسها بالتناظر. وفي الوسط لكلّ غرفة بابان، و$N_n=N_{n+1}$، فالنسبة $2$.
+\end{proof}
+نأخذ $\gamma=\frac1{\sqrt2}$ كما في الورقة، فتصير القوّة $1$ على الخطّ و$\sqrt2$ في الوسط. وعلى خطّ قوّته $1$ طاقة الموجة $E=2\cos\kappa$، وأكبر سرعة $2$ عمود في وحدة الزمن. فيحتاج الجسيم إلى زمن نحو $n$ ليعبر $2n+1$ انتقالًا. وهذه حركة إلكترون في صفّ من الذرّات.
+\begin{thm}[الوسط يكاد لا يعكس]\label{thm:middle}
+على خطّ طويل قوّة الانتقال فيه $1$، وفي مكان واحد منه $\sqrt2$، احتمال أن تعبر الموجة $\kappa$ هذا المكان
+\begin{equation}
+\frac{8\sin^2\kappa}{1+8\sin^2\kappa},\label{eq:middle}
+\end{equation}
+وهو $\frac89$ للموجات الأسرع، $\kappa=\frac\pi2$.
+\end{thm}
+\begin{proof}
+لتكن القوّة في الوسط $g$، بين المكانين $0$ و$1$. الموجة $\ee^{\ii\kappa j}+r\ee^{-\ii\kappa j}$ لـ$j\le0$، و$s\,\ee^{\ii\kappa j}$ لـ$j\ge1$. ومعادلة الطاقة عند المكانين $0$ و$1$ تعطي
+$$\ee^{\ii\kappa}+r\ee^{-\ii\kappa}=g\,s\,\ee^{\ii\kappa},\qquad g(1+r)=s .$$
+نحذف $r$: $s=\dfrac{2\ii g\sin\kappa}{g^2\ee^{\ii\kappa}-\ee^{-\ii\kappa}}$، فـ$|s|^2=\dfrac{4g^2\sin^2\kappa}{1+g^4-2g^2\cos2\kappa}$. ومع $g^2=2$ المقام $5-4\cos2\kappa=1+8\sin^2\kappa$.
+\end{proof}
+\begin{thm}[من يمشي عشوائيًّا يضيع]\label{thm:lost}
+ماشٍ يختار في كلّ خطوة بابًا من أبواب غرفته عشوائيًّا. احتمال أن يصل إلى المخرج في أوّل $s$ خطوة لا يزيد على $\dfrac s{2^{n+1}-1}$.
+\end{thm}
+\begin{proof}
+للوصول إلى المخرج عليه أن يعبر من العمود $n$ إلى $n+1$. وبعد كلّ عبور يبدأ محاولة جديدة: يصل إلى المخرج أو يعود إلى العمود $n$. ليكن $h_i$ احتمال الوصول إلى المخرج قبل العودة، وهو على بعد $i$ من العمود $n$. $h_0=0$ و$h_{n+1}=1$، و$h_i=\frac13h_{i+1}+\frac23h_{i-1}$ لأنّ بابًا واحدًا من ثلاثة يقود إلى المخرج. فـ$h_{i+1}-h_i=2(h_i-h_{i-1})$، والحلّ $h_i=\frac{2^i-1}{2^{n+1}-1}$. إذن $h_1=\frac1{2^{n+1}-1}$ لكلّ محاولة، وعدد المحاولات لا يزيد على $s$.
+\end{proof}
+والنتيجة أقوى من ذلك. برهن تشايلدز وزملاؤه في عام 2003 أنّ \emph{كلّ} خوارزميّة عاديّة، لا المشي العشوائيّ وحده، تحتاج إلى عدد أسّيّ من استعمالات الصندوق الذي يعطي أبواب الغرفة: مع $2^{n/6}$ استعمالًا على الأكثر لا يزيد احتمال النجاح على $4\cdot2^{-n/6}$ \cite{childs2003}. وبرهنوا أيضًا أنّ المشي الكمّيّ يصل في زمن كثير الحدود، وباحتمال لا يصغر إلّا مثل قوّة من $1/n$. نأخذ هاتين النتيجتين من الورقة من غير برهان.
+
+\textbf{هل يناقض هذا المحاضرة 19؟} لا. برهنّا هناك أنّ الجذر أكبر ربح لصندوق بلا نمط: قائمة نستطيع أن نبدّل أدراجها كما نشاء. وفي المتاهة نمط: غرف العمود الواحد متناظرة، والتداخل يستعمل هذا التناظر. وفي خوارزميّة شور استعمل الحلقة.
+
+ويدخل المشي الكمّيّ في مسائل نافعة. مثال: هل في قائمة من $N$ عددًا عددان متساويان؟ يكفي نحو $N^{2/3}$ استعمالًا \cite{ambainis2007}، أي نحو $10^4$ مع مليون عدد. وفي الطريقة العاديّة نقرأ القائمة كلّها.
+\nextstep{نختبر القوانين ببرامج لا تستعملها.}
+
+\section{الخطوة الثامنة: نختبر القوانين في الحاسوب}\label{sec:sim}
+\want{أربعة برامج تعمل على الحالة كلّها خطوة بعد خطوة.}
+\subsection{تضخيم خوارزميّة من بوّابات عشوائيّة}
+\fig{.50}{amplify}{احتمال النجاح $P_k$ بعد $k$ خطوة. $A$ دارة عشوائيّة على ستّة كيوبتات. (\en{a}) $p=0.0112$. (\en{b}) $p=0.100$. النقاط من البرنامج، والخطّ من \eqref{eq:law}.}{fig:amplify}
+البرنامج يبني $A$ من دورانات عشوائيّة وبوّابات مشروطة، ويختار مجموعة من النواتج ويسمّيها جيّدة. ثمّ يطبّق \eqref{eq:step} بوّابة بوّابة. في الشكل \ref{fig:amplify}(\en{a}) القمّة $0.9996$ بعد سبع خطوات. وفي الشكل \ref{fig:amplify}(\en{b}) القمّة $0.998$ بعد خطوتين، ثمّ ينزل الاحتمال: علينا أن نتوقّف في الوقت المناسب.
+\subsection{نعدّ مئة مفتاح}
+\fig{.50}{count}{العدّ مع $N=1024$ و$M=100$. (\en{a}) احتمال كلّ نتيجة $m$ مع $T=64$: النقاط من البرنامج، والخطّ من تقدير الطور في المحاضرة 16. (\en{b}) الخطأ في عدد المفاتيح الذي لا نتجاوزه في $81\%$ من المرّات. الدوائر للعدّ الكمّيّ، والمربّعات لأدراج عشوائيّة. الخطّ المتّصل الحدّ \eqref{eq:bound}، والخطّ المتقطّع $1.31\,N\Delta p$ من \eqref{eq:sample}.}{fig:counting}
+في الشكل \ref{fig:counting}(\en{a}) قمّتان: عند $6$ و$7$ من $\ket{u_+}$، وعند $57$ و$58$ من $\ket{u_-}$. ومجموع احتمالات هذه الأربع $0.81$. وفي الشكل \ref{fig:counting}(\en{b}) مع $T=256$ خطأ العدّ الكمّيّ $0.76$ مفتاح، وخطأ الأدراج العشوائيّة $24$. ونقاط العدّ الكمّيّ تنزل درجات، لأنّ التقدير لا يقع إلّا على تدريج الجهاز. وكلّها تحت الحدّ.
+\subsection{المشي على الخطّ}
+\fig{.50}{walk}{(\en{a}) احتمال كلّ مكان بعد $100$ خطوة، للأماكن الزوجيّة. المشي الكمّيّ من البداية المتوازنة، والمشي العشوائيّ. والخطّان المتقطّعان $x=\pm\frac n{\sqrt2}$ من \eqref{eq:speed}. (\en{b}) العرض $W$ مع عدد الخطوات $n$. النقاط من البرنامج: بلا قياس، ومع قياس الاتّجاه في كلّ خطوة باحتمال $q$ (متوسّط $400$ تشغيل). الخطّ المتّصل \eqref{eq:width}، والخطّ المتقطّع $\sqrt n$.}{fig:walk}
+في الشكل \ref{fig:walk}(\en{a}) أعلى قمّتين عند $\pm68$، ولا يكاد يوجد شيء بعد $\pm75$. وفي الشكل \ref{fig:walk}(\en{b}) العرض بعد مئة خطوة $54.1$، والمبرهنة \ref{thm:width} تعطي $54.1$. وإذا قسنا الاتّجاه في كلّ خطوة وقعت النقاط على $\sqrt n$. ومع $q=0.03$ يبدأ العرض على الخطّ المستقيم ثمّ يبتعد عنه بعد نحو $1/q$ خطوة، كما في التجربة.
+\subsection{المتاهة}
+\fig{.50}{maze}{(\en{a}) احتمال أن يكون الجسيم في المخرج مع الزمن $\tau$، والمتاهة $n=8$، أي $1022$ غرفة. الدوائر: كلّ الغرف. والخطّ: خطّ الأعمدة من المبرهنة \ref{thm:columns}. (\en{b}) الدوائر: أكبر احتمال للمخرج. والمربّعات: نسبة من يصل ممّن يمشون عشوائيًّا في أوّل $4n$ خطوة ($4\times10^5$ ماشٍ). والخطّ المتقطّع حدّ المبرهنة \ref{thm:lost} مع $s=4n$.}{fig:mazedata}
+البرنامج يحسب الحركة في كلّ الغرف، ولا يستعمل الأعمدة. وفي الشكل \ref{fig:mazedata}(\en{a}) تقع نقاطه على حلّ خطّ الأعمدة. ويصل الجسيم في الزمن $10.1$. وفي الشكل \ref{fig:mazedata}(\en{b}) ينزل احتمال الجسيم الكمّيّ ببطء، من $0.82$ إلى $0.50$ مع $16382$ غرفة. أمّا الماشي العشوائيّ فينقص احتماله إلى النصف مع كلّ عمود جديد تقريبًا، حتّى $5\times10^{-5}$.
+
+\section{ثلاث أفكار، وسجلّ الديون}\label{sec:debts}
+\subsection{ما نريد أن يبقى}
+\begin{enumerate}
+\item كلّ خوارزميّة تنجح أحيانًا نجعلها دورانًا نحو الحلّ. معناه الفيزيائيّ: لا نقيس بين المرّات، فتجتمع السعات، ويكفي جذر عدد المرّات.
+\item نقيس زاوية الدوران، فنعدّ الحلول قبل أن نجدها. معناه الفيزيائيّ: الطور يكبر مع عدد الخطوات، فينزل الخطأ مثل $1/T$.
+\item المشي الكمّيّ موجة. معناه الفيزيائيّ: الموجة تسير بسرعة ثابتة، والمشي العشوائيّ ينتشر مثل الحبر. وإذا ضاع الطور عاد الانتشار.
+\end{enumerate}
+\subsection{سجلّ الديون}
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{10.4cm}r@{}}\toprule & ما استعملناه بلا برهان & يُسدّد في\\\midrule
+1 & كيف نعدّ المفاتيح قبل أن نجدها؟ (المحاضرة 19). \textbf{سدّدناه اليوم} (المبرهنة \ref{thm:count}) & القسم \ref{sec:count}\\
+2 & كلّ خوارزميّة عاديّة تضيع في المتاهة & في ورقة \cite{childs2003}\\
+3 & كلّ خوارزميّاتنا مكتوبة على الورق. فممّ نصنع كيوبتًا حقيقيًّا؟ & المحاضرة 21\\
+4 & كيف نصحّح الأخطاء من غير نسخ الحالة؟ (المحاضرة 18) & من المحاضرة 24\\\bottomrule\end{tabular}\end{center}
+\subsection{أوراق اليوم، وما نقرؤه في كلّ ورقة}
+\begin{enumerate}
+\item براسارد وآخرون 2002 \cite{brassard2002}: تضخيم السعة وتقديرها. نقرأ القسم الثاني عن الدوران، والقسم الرابع عن التقدير.
+\item كارسكي وآخرون 2009 \cite{karski2009}: الذرّة التي تمشي. نقرأ الشكل الذي فيه العرض مع عدد الخطوات.
+\item تشايلدز وآخرون 2003 \cite{childs2003}: المتاهة. نقرأ القسم الذي يصير فيه المشي حركة على خطّ.
+\end{enumerate}
+
+\section{المسائل}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textit{كم خطوة؟} خوارزميّة تنجح باحتمال $p=0.04$. (أ) جد $\theta$ و$k^*$. (ب) احسب $P_k$ بعد $k^*$ خطوة وبعد خطوة زائدة. (ج) كم مرّة شغّلنا $A$ أو $A^\dagger$؟ قارن بالتكرار العاديّ.
+\item \textit{خطوة بتحكّم.} دارة العدّ تحتاج إلى الخطوة $G$ بكيوبت تحكّم. بيّن أنّه يكفي أن نتحكّم في $O$ و$Z_0$، وأن نترك $A$ و$A^\dagger$ بلا تحكّم.
+\item \textit{الحالتان الذاتيّتان.} مع $p=\frac12$: (أ) ما $\theta$؟ وكيف تعمل $G$ على $\ket b$ و$\ket g$؟ (ب) ما القيمتان الذاتيّتان؟ (ج) نستعمل كيوبتين للعدّ. ما النتائج الممكنة $m$؟ وما التقدير في كلّ منها؟
+\item \textit{نعدّ المفاتيح.} $N=256$ و$M=16$. (أ) جد $\frac\theta\pi$. (ب) مع $T=16$: ما الجاران، وما تقديراهما؟ (ج) ماذا يقول الحدّ \eqref{eq:bound} مع $T=16$؟ (د) أيّ $T=2^t$ يضمن من الحدّ خطأ أصغر من نصف مفتاح؟
+\item \textit{استطلاع رأي.} يؤيّد نصف الناس تقريبًا اقتراحًا. (أ) نسأل $1000$ شخص. ما $\Delta p$؟ (ب) كم شخصًا نسأل ليصير الخطأ $10^{-3}$؟ (ج) كم محاولة يحتاج العدّ الكمّيّ، من الحدّ الأوّل في \eqref{eq:bound}؟
+\item \textit{أربع خطوات.} (أ) طبّق \eqref{eq:walk} مرّة رابعة على نتيجة المبرهنة \ref{thm:three}، واحسب احتمالات الأماكن. (ب) قارن بقطعة النقود. (ج) ما $\overline x$ في الحالتين؟ ولماذا مال المشي الكمّيّ إلى اليمين؟
+\item \textit{السرعة.} (أ) احسب $v$ عند $\kappa=0$ و$\frac\pi4$ و$\frac\pi2$. (ب) كم يصير العرض بعد $1000$ خطوة في المشي الكمّيّ وفي العشوائيّ؟ (ج) كم خطوة يحتاج المشي العشوائيّ ليصل إلى عرض المشي الكمّيّ هذا؟
+\item \textit{متاهة صغيرة.} مع $n=3$: (أ) كم غرفة في كلّ عمود، وكم غرفة في المتاهة كلّها؟ (ب) احسب $\bra{c_1}\mathcal H\ket{c_0}$ من عدد الأبواب، ثمّ $\bra{c_4}\mathcal H\ket{c_3}$. (ج) ماشٍ عشوائيّ عبر الآن من العمود $3$ إلى $4$. ما احتمال أن يصل إلى المخرج قبل أن يعود إلى العمود $3$؟ (د) وكم يصير مع $n=30$؟
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item (أ) $\sin\theta=0.2$، فـ$\theta=11.54^\circ$. و$\frac{90^\circ}{2\times11.54^\circ}-\frac12=3.40$، فـ$k^*=3$. (ب) $P_3=\sin^2(80.8^\circ)=0.974$، و$P_4=\sin^2(103.8^\circ)=0.943$. والفشل بعد ثلاث خطوات $0.026$، أصغر من $p=0.04$ كما تقول المبرهنة \ref{thm:cost}. (ج) $2\times3+1=7$ مرّات، بدل $25$ في المتوسّط.
+\item إذا كان كيوبت التحكّم $1$ عملت البوّابات كلّها، وهذه $G$. وإذا كان $0$ لم تعمل $O$ ولا $Z_0$، وبقي $A\,A^\dagger=1$، فلا يتغيّر شيء. وهذا هو المطلوب. وينفعنا ذلك كثيرًا، لأنّ $A$ قد تكون دارة طويلة، والتحكّم في كلّ بوّابة منها مكلف.
+\item (أ) $\sin\theta=\frac1{\sqrt2}$، فـ$\theta=45^\circ$ والدوران $90^\circ$. $G\ket b=\ket g$، و$G\ket g=-\ket b$. (ب) $\ee^{\pm\ii\pi/2}=\pm\ii$. (ج) الطور باللفّات $\frac14$ أو $\frac34$، و$T=4$، فـ$m=1$ أو $m=3$ بالضبط، كلّ منهما في نصف المرّات. والتقدير $\sin^2\frac\pi4=\sin^2\frac{3\pi}4=\frac12$. فلا خطأ هنا، لأنّ الطور يقع على التدريج.
+\item (أ) $\sin\theta=\frac14$، فـ$\theta=0.2527$، و$\frac\theta\pi=0.0804$. (ب) $16\times0.0804=1.29$، فالجاران $1$ و$2$. والتقديران $256\sin^2\frac\pi{16}=9.7$ و$256\sin^2\frac{2\pi}{16}=37.5$. (ج) $\sqrt{p(1-p)}=0.2421$. فالحدّ
+$$256\left(\frac{2\pi\times0.2421}{16}+\frac{\pi^2}{256}\right)=24.3+9.9=34.2 .$$
+والتقديران داخله. (د) نريد $\frac{389.4}T+\frac{2526.6}{T^2}<\frac12$. مع $T=512$: $0.77$، ومع $T=1024$: $0.38$. فـ$T=1024$. وهذا ضمان من الحدّ، وقد يكفي أقلّ منه. والحدّ مناسب للأدراج الكثيرة: هنا $T$ أكبر من $N$، ففتح الأدراج كلّها أقصر.
+\item (أ) $\sqrt{0.25/1000}=0.016$، أي $1.6\%$. (ب) $T=0.25/10^{-6}=2.5\times10^5$ شخصًا. (ج) $\frac{2\pi\times0.5}T=10^{-3}$، فـ$T\approx3.1\times10^3$ محاولة.
+\item (أ) في المكان $1$ الحالة $\frac1{2\sqrt2}(2\ket0+\ket1)$، وهادامار تحوّلها إلى $\frac14(3\ket0+\ket1)$. وفي المكان $3$: $\frac1{2\sqrt2}\ket0\to\frac14(\ket0+\ket1)$. وفي $-1$: $\to-\frac14(\ket0+\ket1)$. وفي $-3$: $\frac1{2\sqrt2}\ket1\to\frac14(\ket0-\ket1)$. بعد الإزاحة:
+$$\tfrac14\bigl(\ket{0,4}+\ket{1,2}+3\ket{0,2}+\ket{1,0}-\ket{0,0}-\ket{1,-2}+\ket{0,-2}-\ket{1,-4}\bigr).$$
+فـ$P(4)=\frac1{16}$، و$P(2)=\frac{10}{16}$، و$P(0)=\frac2{16}$، و$P(-2)=\frac2{16}$، و$P(-4)=\frac1{16}$. (ب) قطعة النقود: $\frac1{16},\frac4{16},\frac6{16},\frac4{16},\frac1{16}$. (ج) الكمّيّ: $\overline x=\frac{4+20-4-4}{16}=1$. وقطعة النقود: صفر. بدأنا بالاتّجاه $\ket0$، وهو ليس متوازنًا. إذا بدأنا بـ$\ket1$ مال المشي إلى اليسار، والبداية $\frac1{\sqrt2}(\ket0+\ii\ket1)$ لا تميل.
+\item (أ) $v(0)=\frac1{\sqrt2}=0.707$. و$v\left(\frac\pi4\right)=\frac{0.707}{\sqrt{1.5}}=0.577$. و$v\left(\frac\pi2\right)=0$. (ب) $0.541\times1000=541$، و$\sqrt{1000}=31.6$. (ج) $541^2=2.9\times10^5$ خطوة.
+\item (أ) $1,2,4,8,8,4,2,1$، والمجموع $30=2(2^4-1)$. (ب) بين العمودين $0$ و$1$ بابان: $\frac{2\gamma}{\sqrt{1\times2}}=\sqrt2\,\gamma$. وبين $3$ و$4$: $16$ بابًا، $\frac{16\gamma}{\sqrt{8\times8}}=2\gamma$. (ج) $h_1=\frac1{2^4-1}=\frac1{15}$. (د) $\frac1{2^{31}-1}=4.7\times10^{-10}$. والجسيم الكمّيّ يعبر هذه المتاهة في زمن نحو $33$.
+\end{enumerate}
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+تداخل & \en{interference} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+متّجه & \en{vector} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+تراكب & \en{superposition} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+حالة ذاتيّة & \en{eigenstate} & دمشق، فيزياء؛ دمشق، كيمياء\\
+عدد موجيّ & \en{wave number} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+سرعة المجموعة & \en{group velocity} & دمشق، فيزياء؛ المعجم الكهرتقنيّ الدوليّ\\
+طور & \en{phase} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+تناظر & \en{symmetry} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الانحراف المعياريّ & \en{standard deviation} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+بوّابة & \en{gate} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+قياس & \en{measurement} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+فوتون & \en{photon} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+احتمال & \en{probability} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+سعة & \en{amplitude} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+فائق التوصيل & \en{superconducting} & ألكسو، فيزياء\\
+الحوسبة الكمّيّة & \en{quantum computing} & من الأبحاث. مصدر من «حاسوب» مع «كمّيّ»\\
+نتيجة القياس & \en{outcome} & قريب منه: نتيجة القياس، \en{result of measurement} (مجمع دمشق، علم القياس)\\
+دوران & \en{rotation} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+سيزيوم & \en{caesium} & دمشق، فيزياء؛ ألكسو، كيمياء\\
+أعداد عشوائيّة & \en{random numbers} & دمشق، رياضيّات\\
+إلكترون & \en{electron} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ذاكرة & \en{memory} & دمشق، فيزياء؛ الخطيب\\
+كيوبت التحكّم & \en{control qubit} & قريب منه: تحكّم، \en{control} (دمشق، رياضيّات)\\
+دقّة & \en{precision} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+تحويل فورييه & \en{Fourier transform} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+تقدير الطور & \en{phase estimation} & قريب منه: \en{estimation}، تقدير (ألكسو، رياضيّات 58)\\
+حدّ هايزنبرغ & \en{Heisenberg limit} & قريب منه: \en{limit}، حدّ\\
+خوارزميّة & \en{algorithm} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+المعكوس & \en{inverse} & الخطيب\\
+انعكاس & \en{reflection} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+جيب & \en{sine} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بحث & \en{search} & الخطيب؛ دمشق، كيمياء\\
+تضخيم السعة & \en{amplitude amplification} & قريب منه: \en{amplification}، تضخيم (ألكسو، كيمياء 20؛ دمشق، فيزياء 21)\\
+العدّ الكمّيّ & \en{quantum counting} & من الأبحاث. «عدّ» في المعاجم مع «كمّيّ»\\
+المشي العشوائيّ & \en{random walk} & قريب منه: \en{random walk}، سير عشوائيّ (ألكسو، فيزياء 243)؛ مشية عشوائيّة (دمشق، فيزياء 394)\\
+المشي الكمّيّ & \en{quantum walk} & من الأبحاث. على وزن «المشي العشوائيّ»\\
+المشي الكمّيّ المستمرّ في الزمن & \en{continuous-time quantum walk} & من الأبحاث\\
+إزاحة & \en{shift} & دمشق، فيزياء؛ الخطيب\\
+انتشار & \en{diffusion} & ألكسو، فيزياء؛ الخطيب\\
+متاهة & \en{maze} & الخطيب\\
+علاقة التشتّت & \en{dispersion relation} & العلم والتكنولوجيا، ج 1\\
+تقدير & \en{estimate} & الخطيب؛ العلم والتكنولوجيا، ج 2\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «دمشق، كيمياء» هو معجم مصطلحات الكيمياء، مجمع اللغة العربيّة بدمشق، 2014؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\footnotesize\begin{thebibliography}{99}
+\bibitem{brassard2002} G. Brassard, P. Høyer, M. Mosca, A. Tapp, \emph{Quantum Amplitude Amplification and Estimation}, \href{https://doi.org/10.1090/conm/305/05215}{Contemporary Mathematics 305, 53 (2002)}, \href{https://arxiv.org/abs/quant-ph/0005055}{arXiv:quant-ph/0005055}.
+\bibitem{karski2009} M. Karski, L. Förster, J.-M. Choi, A. Steffen, W. Alt, D. Meschede, A. Widera, \emph{Quantum Walk in Position Space with Single Optically Trapped Atoms}, \href{https://doi.org/10.1126/science.1174436}{Science 325, 174 (2009)}, \href{https://arxiv.org/abs/0907.1565}{arXiv:0907.1565}.
+\bibitem{schoening1999} U. Schöning, \emph{A probabilistic algorithm for k-SAT and constraint satisfaction problems}, \href{https://doi.org/10.1109/SFFCS.1999.814612}{Proc. 40th IEEE Symposium on Foundations of Computer Science, 410 (1999)}.
+\bibitem{childs2003} A. M. Childs, R. Cleve, E. Deotto, E. Farhi, S. Gutmann, D. A. Spielman, \emph{Exponential algorithmic speedup by a quantum walk}, \href{https://doi.org/10.1145/780542.780552}{Proc. 35th ACM Symposium on Theory of Computing, 59 (2003)}, \href{https://arxiv.org/abs/quant-ph/0209131}{arXiv:quant-ph/0209131}.
+\bibitem{ambainis2007} A. Ambainis, \emph{Quantum walk algorithm for element distinctness}, \href{https://doi.org/10.1137/S0097539705447311}{SIAM J. Comput. 37, 210 (2007)}, \href{https://arxiv.org/abs/quant-ph/0311001}{arXiv:quant-ph/0311001}.
+\bibitem{gong2021} M. Gong et al., \emph{Quantum walks on a programmable two-dimensional 62-qubit superconducting processor}, \href{https://doi.org/10.1126/science.abg7812}{Science 372, 948 (2021)}, \href{https://arxiv.org/abs/2102.02573}{arXiv:2102.02573}.
+\bibitem{giurgica2022} T. Giurgica-Tiron, I. Kerenidis, F. Labib, A. Prakash, W. Zeng, \emph{Low depth algorithms for quantum amplitude estimation}, \href{https://doi.org/10.22331/q-2022-06-27-745}{Quantum 6, 745 (2022)}, \href{https://arxiv.org/abs/2012.03348}{arXiv:2012.03348}.
+\end{thebibliography}\end{english}\endgroup
+\end{document}
