@@ -1,18 +1,33 @@
 {
- "shards": 2,
+ "shards": 6,
  "jobs": [
   {
    "code": "FS-P036",
    "base": "gpu_takes_d16/FS-P036",
-   "line": 1,
+   "line": 0,
    "words": "*",
    "k": 12,
    "min_clean": 1,
    "keep_top": 3,
-   "why": "«دقيقتين» rushed (moaz Dec 27) → pause around it",
+   "why": "«جراج» final soft ج never voiced (all takes garaag) → reword «تحت البيت»",
    "ref": {
     "wav": "refs_ep/P036_P_L0L3.wav",
-    "text": "شغلت الموتور في الجراج، والباب مقفول. الشكمان بيطلّع غاز ما لوش لون ولا ريحة.",
+    "text": "وبعد شوية… راسك تقلت ونمت. الشكمان بيطلّع غاز ما لوش لون ولا ريحة.",
+    "who": "P"
+   }
+  },
+  {
+   "code": "FS-P036",
+   "base": "gpu_takes_d16/FS-P036",
+   "line": 0,
+   "words": "*",
+   "k": 12,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "«جراج» final soft ج never voiced (all takes garaag) → reword «تحت البيت»",
+   "ref": {
+    "wav": "refs_ep/P036_P_L0L3.wav",
+    "text": "وبعد شوية… راسك تقلت ونمت. الشكمان بيطلّع غاز ما لوش لون ولا ريحة.",
     "who": "P"
    }
   },
@@ -24,10 +39,55 @@
    "k": 12,
    "min_clean": 1,
    "keep_top": 3,
-   "why": "«دقيقتين» rushed (moaz Dec 27) → pause around it",
+   "why": "«دقيقتين» rushed → «قلت: دقيقتين بس… عشان تسخن.»",
    "ref": {
     "wav": "refs_ep/P036_P_L0L3.wav",
-    "text": "شغلت الموتور في الجراج، والباب مقفول. الشكمان بيطلّع غاز ما لوش لون ولا ريحة.",
+    "text": "وبعد شوية… راسك تقلت ونمت. الشكمان بيطلّع غاز ما لوش لون ولا ريحة.",
+    "who": "P"
+   }
+  },
+  {
+   "code": "FS-P036",
+   "base": "gpu_takes_d16/FS-P036",
+   "line": 1,
+   "words": "*",
+   "k": 12,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "«دقيقتين» rushed → «قلت: دقيقتين بس… عشان تسخن.»",
+   "ref": {
+    "wav": "refs_ep/P036_P_L0L3.wav",
+    "text": "وبعد شوية… راسك تقلت ونمت. الشكمان بيطلّع غاز ما لوش لون ولا ريحة.",
+    "who": "P"
+   }
+  },
+  {
+   "code": "FS-P040",
+   "base": "gpu_takes_d16/FS-P040",
+   "line": 10,
+   "words": "*",
+   "k": 20,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "PoD outro «تنقذ بيها حد» more takes",
+   "ref": {
+    "wav": "refs_ep/P040_P_L1L2.wav",
+    "text": "ده أول إنذار من جسمك. ولو كملت، اللي جاي أخطر.",
+    "who": "P"
+   }
+  },
+  {
+   "code": "FS-P040",
+   "base": "gpu_takes_d16/FS-P040",
+   "line": 10,
+   "words": "*",
+   "k": 20,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "PoD outro «تنقذ بيها حد» more takes",
+   "ref": {
+    "wav": "refs_ep/P040_P_L1L2.wav",
+    "text": "ده أول إنذار من جسمك. ولو كملت، اللي جاي أخطر.",
     "who": "P"
    }
   }
