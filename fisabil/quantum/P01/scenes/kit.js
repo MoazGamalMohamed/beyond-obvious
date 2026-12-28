@@ -6,7 +6,8 @@ export const EN_ = K.r, KT = K.o, FR = K.o, NS_ = '#b9a6d9', GL = '#9fb4bf', DEG
 export const TT = [null, A`لماذا نبرّد الكيوبت؟`, A`نبضة نصف دورة`, A`نحضّر حالة نختارها`, A`كم مرّة نعيد القياس؟`, A`أين الخلل؟`, A`كم يستغرق القياس؟`, A`المقايضة على الكرة`, A`بوّابتان في دوران واحد`, A`إلكترون بين ذرّتين`, A`القياس الذي ينقل الحالة`];
 export const TAB = [A`ما نعرفه`, A`ما نريده`, A`الحلّ`, A`المعنى`];
 // one tab of the head: st = 0 to come, 1 now, 2 done
-export const tab = (x, y, wd, m, st, z = 40) => { rrect(x, y, wd, 56, 14, st === 1 ? K.y : 'rgba(20,38,46,.8)', { s: st === 1 ? K.y : st === 2 ? K.g : '#4d6672', w: 3 }); put(m, x + wd / 2, y + 40, z, { al: 'c', c: st === 1 ? '#13222a' : st === 2 ? K.g : GL }); };
+export const TDY = [0, 0, 8, 11];      // the words with a high first alef sit lower in their tab
+export const tab = (x, y, wd, m, st, z = 38) => { rrect(x, y, wd, 56, 14, st === 1 ? K.y : 'rgba(20,38,46,.8)', { s: st === 1 ? K.y : st === 2 ? K.g : '#4d6672', w: 3 }); put(m, x + wd / 2, y + 40 + TDY[TAB.indexOf(m)], z, { al: 'c', c: st === 1 ? '#13222a' : st === 2 ? K.g : GL }); };
 export const TX = i => 578 - 176 * i;
 export const badge = (n, x, y, r, a = 1) => { if (a > 0) alpha(a, () => { dot(x, y, r, K.y); num(n, x - (n === 10 ? r * .05 : 0), y + r * .43, r * (n === 10 ? 1.12 : 1.34), { al: 'c', c: '#13222a' }); }); };
 // the head: n = number of the problem, i = 0..3 the question that we work on (-1: none)
