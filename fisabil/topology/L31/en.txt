@@ -1,0 +1,102 @@
+@S0 A plateau without a field
+001|In the summer of 2023 a team at the University of Washington published an experiment on two very thin layers of molybdenum telluride. They laid one on the other and turned it by a small angle, less than four degrees.
+002|Then they measured the Hall resistance. They found a plateau at one and a half, in units of Planck's constant over the charge squared. So the Hall conductance is two thirds of the unit. And the magnetic field? Zero!
+003|This is strange. The liquid of one third that we know needs a field close to ten tesla or more. The field makes the energy of the seats, that is of the quantum states, one single value. It fixes their number. And it makes the current of the edge run one way. Who does all this here, without a field?
+004|We have seen a plateau without a field before, in Lecture 18. But its number was one: there the band was completely full. Here one third of the seats is empty, and the conductance is two thirds. So the repulsion plays a part.
+005|The name of the effect is long, but we know every word in it: the fractional quantum anomalous Hall effect.
+9005|The fractional quantum anomalous Hall effect.
+006|The road has five steps. First we look for what took the place of the field. Then we ask when a band of a crystal is like a Landau level. Then we put holes that repel each other in the band, and solve the whole problem with the computer. Then we enter the laboratory and pay old debts. Then we look at what was found afterwards, whose explanation is not complete.
+@S1 Who took the place of the field?
+101|What do we want now? We want to know how a particle can feel a strong magnetic field when there is no field.
+102|We lay two similar lattices on each other and turn one of them. A pattern appears that repeats over a larger distance, as when you lay one thin curtain over another. Its name is the moiré pattern. Here its period is about fifteen times the distance between the atoms.
+9102|A moiré pattern.
+103|What moves here is a hole, the place of a missing electron. At one place of the pattern its energy is lower in the upper layer. At the next place it is lower in the lower one. And it can cross from layer to layer. So its state is a superposition of the two layers.
+104|Two levels: we know this from Lecture 4. We describe the state by an arrow on a sphere, the Bloch vector. Up means the hole is in the upper layer, down means the lower one, and horizontal means both layers equally.
+105|Now we draw this vector at every point of the cell. At one point it is up, at another it is down, and between them it turns. We know this picture! It is the skyrmion of Lecture 3. The vector covers the sphere once.
+106|The hole moves slowly, so it stays in the lower state at every place. When it goes round the edge of the cell it gathers a Berry phase, and that is half the solid angle covered by the vector. The solid angle is four pi. So the phase is two pi, a full turn.
+107|A full turn of the phase is exactly what one flux quantum does to a charge. So the hole moves as if there were one flux quantum in every cell. And there is no magnet in the room!
+108|How strong is this field? We divide the flux quantum by the area of the cell. The area is about 26 square nanometres. The result is about 160 tesla. The strongest steady field in the laboratories is about 45.
+109|We ask the computer. We give it the energies of the two layers and of the crossing between them, from a published calculation, and it draws the vector at every point and adds the solid angles. The result is the whole sphere, once. We changed the twist angle from two degrees to four, and the number stayed one.
+110|But the electron has a spin. Holes with spin up see a field outwards, and holes with spin down see a field inwards, because time reversal exchanges the two. If their numbers are equal, the sum is zero. How then did a Hall resistance appear?
+111|The repulsion decides. By the Pauli principle two holes with one spin never meet at one point. So when all spins are the same, the holes stay farther apart and the repulsion is smaller. All the holes choose one direction, and the material becomes a magnet. Time reversal is broken, without a field from outside.
+9111|Ferromagnetism.
+112|A question. We make the twist angle half as large. How many flux quanta are in the cell? And what happens to the strength of the field?
+113|One flux quantum, because the vector still covers the sphere once. But the period doubles, so the area of the cell is four times larger, and the field is a quarter.
+@S2 A band that is like a Landau level
+201|What do we want now? We found one flux quantum for every cell. But this field is not uniform: its strength changes inside the cell. So we want to know the conditions for a band in which the liquid of one third appears.
+202|The first condition is a flat band. In a Landau level all seats have one energy, so the repulsion alone decides the ground state. In a crystal the band has a width, and it must be much smaller than the energy of the repulsion.
+9202|A flat band.
+203|We ask the computer. We change the twist angle and calculate the width of the first band. At 1.6 degrees it is a fifth of a millielectronvolt. The repulsion between two neighbouring holes is more than fifty times larger!
+204|The second condition is a Chern number of one. Without it there is no Hall current. The computer added the phases of the small squares, as we did in Lecture 7, and found one.
+205|The third condition is in the geometry of the states. In Lecture 7 we measured the distance between a state and its neighbour with the metric tensor. We found that it never falls below a limit set by the Berry curvature. What happens when the limit itself is reached?
+206|We prove it again, in a way that answers this question. We take the change of the state with k x, and subtract from it i times its change with k y. The squared length of the result cannot be negative. We expand the square and find two terms: the trace of the metric, minus the Berry curvature.
+207|If the two are equal, the result is zero. And this means that every function in the band is a function of a Landau level times one factor, which we call B. The factor changes from place to place, but it is the same for the whole band. This is called an ideal band.
+9207|An ideal band.
+208|Now we take the Laughlin function and multiply it by this factor, once for every hole. Is it still in the band? Yes, by the definition of the band. And what happens when two holes meet? The function vanishes as before, with the same exponent: three.
+209|If the repulsion is very short and appears only when two holes meet, the energy of this function is zero. And the energy of a repulsion is never negative. So it is the ground state, without any approximation! And we did not need a uniform field.
+210|We ask the computer. Four holes in twelve cells. We changed B several times, until the largest value of its square was two hundred times the smallest. It found three states with zero energy every time. Then we spoiled the condition and made B different from state to state. Not one of them stayed at zero.
+211|And the two real layers? Near two degrees the trace of the metric is above its lowest limit by about a tenth. So the band is close to ideal, but not ideal, and the real repulsion is not short. The proof tells us where to look. It is not enough alone.
+212|A question. Imagine a flat band whose Chern number is zero. We fill one third of it, and the holes repel each other. What do we expect to see?
+213|A crystal. When the number is zero we can confine every hole to one cell. The holes stand far apart, and their repulsion is small. When the number is one, a state cannot be confined like this, and here the liquid can appear.
+@S3 A crowd in the band
+301|What do we want now? We want to put a crowd of holes in the calculated band, repelling each other as charges do. Then we see what comes out, without guessing the wave function.
+302|We take nine holes in twenty-seven cells on a torus. The number of ways to place them is about 4.7 million. The total momentum does not change, so it divides them into twenty-seven groups. In every group we calculate the lowest eigenvalues of the Hamiltonian. The method is called exact diagonalization.
+9302|Exact diagonalization.
+303|We ask the computer. The twist angle is two degrees. At the bottom we see three states with very close energies, then a gap, then all the others. So there are three ground states on the torus, as in the liquid of one third!
+304|But let us not hurry. Imagine a crystal of holes, one hole for every three cells. We can put it in three places. So it has three ground states too! The number of states alone is not enough. We need two tests.
+305|The first test: do the holes stand in a pattern that repeats? We calculate the correlation between their places, as X-rays measure it in crystals. A crystal gives a sharp peak. At two degrees there is no peak. At 3.6 degrees the peak appears. There it is a crystal.
+306|The second test matters more: the Hall conductance of the whole crowd. The torus has two holes, and a flux passes through each. We change the two fluxes slowly and add up the Berry phase. In Lecture 13 we proved that the sum is a whole number, and that it is the Hall conductance.
+307|But that proof assumed one single ground state. Here there are three. We add one flux quantum, and every state turns into the next. It comes back to itself only after three. So the whole number belongs to the three together, and each has a third of it.
+308|We ask the computer. At two degrees the sum over the three is one, so the Hall conductance is one third. Then we fill two thirds of the seats: the sum is two and the conductance two thirds. This is the plateau we began with! And for the crystal at one third the sum is zero.
+309|We change the twist angle. Near two degrees the gap at two thirds is largest. Then the width of the band grows, and the gap shrinks until it closes. At one third the liquid turns into a crystal.
+310|The angle in the laboratory is 3.7 degrees. There our model gives the liquid of two thirds only if we make the repulsion stronger. So the model explains the cause, but does not fix the best angle precisely. Researchers are still improving these calculations.
+311|A question. In another problem we found five ground states on the torus, and the sum of their Chern numbers is two. What is the Hall conductance?
+312|Two fifths. We divide the sum by the number of states. The numerator is the whole number that topology protects, and the denominator is the number of ground states. We shall see this fraction in the laboratory.
+@S4 Two fractional numbers
+401|What do we want now? We want a second measurement to confirm that this is the fractional liquid. A single value of the resistance may come from a flaw in the device.
+402|The way is from the lecture on the butterfly: the Středa formula. We add a weak field and follow the density at which the gap stays. Every flux quantum that enters adds a number of particles equal to the Hall conductance.
+403|So we draw the number of particles in a cell against the flux in the cell. A straight line comes out, and its slope is the Hall conductance. It was called C when it was a whole number. Now we call it t. The start is s, the number in a cell when the field is zero.
+404|And here an old debt falls due: can the two numbers be fractions when the electrons repel each other? We know the answer for the slope: it is the whole number divided by the number of ground states. The start is like it. If it is a fraction, there must be several ground states.
+405|And what did they measure? A line with slope two thirds and start two thirds. Both numbers are fractions! In the liquid of one third in a strong field the line started from zero. In the charge crystal the slope was zero. Here we have both together. With this we cross out the debt.
+406|And the samples get better. In 2025 the same team reported a measurement on a cleaner sample. The longitudinal resistance became zero, within the limits of the measurement. And the activation energy, written as a temperature, is about fifty kelvin.
+407|The fractions appeared in a second material: five layers of graphene on boron nitride. A team at the Massachusetts Institute of Technology measured it and found six fractions, from two fifths to two thirds. It is the list of Jain, from the lecture on one third of an electron! And the field is zero.
+408|The second debt is from the lecture on Kramers pairs. The Cornell team took the first material, with an angle of about two degrees, and put three holes in every cell. There is no Hall resistance, and the current runs along the edge.
+409|We ask the computer. Four contacts, and four ways to connect them to the battery. If every edge carries a pair and a half, these are the four conductances. And this is what they measured. The difference is five per cent or less. So the measurement is clear.
+410|What does half a pair mean? The simplest explanation: each direction of the spin has two bands. The first is full, the second half full. And the second has a fractional conductance, one half. On the edge the two spins run in opposite directions. So we do not have half a channel, but a fractional conductance for each spin.
+411|But this explanation is not proved. In the following year the same team found that time-reversal symmetry is broken there, and this does not agree with the simple picture. We found no published measurement of the charge of what moves in it. So we write in the ledger: the fraction is measured, its explanation is open.
+412|A question. One of the teams found a line whose start is one half and whose slope is zero. Is this the fractional liquid?
+413|No. The slope is zero, so there is no Hall conductance. The start is a fraction because the particles stand in an order whose cell is twice the cell of the pattern. This is a crystal.
+@S5 What nobody expected
+501|What do we want now? We have two numbers for every state with a gap. We want to use them to understand what appeared afterwards.
+502|The same team returned to the five layers of graphene and cooled them further, to about forty millikelvin. Cooling usually brings the fractions out. But they vanished! One wide plateau appeared, with conductance one. It stayed from about half an electron in every cell to about one.
+503|Let us read it with the two numbers. The slope is one. But the start takes every value! The start was fixed because the cell of the pattern is fixed. If it changes, then the cell that matters here is not the cell of the pattern. Which cell is it?
+504|There is a proposal: the electrons themselves stand in a crystal, one electron in every cell of it. When there are more electrons, the cell is smaller. The band of this crystal is full, and its Chern number is one. So a Hall current runs along the edge while the crystal stands still. It is called an anomalous Hall crystal.
+9504|An anomalous Hall crystal.
+505|And why do the fractions return when we warm the sample? We remember Lecture 2: the free energy is the energy minus the temperature times the entropy. If the entropy of the liquid is larger, its free energy becomes the lower one when we warm it, like ice when it melts. This is a proposed explanation, and it needs a measurement.
+506|The second surprise is in molybdenum telluride. In 2025 a team from China found, next to the plateau of two thirds, a state whose resistance is zero at three tenths of a kelvin. These are the signs of a superconductor! And the material there is a magnet.
+507|A magnet spoils an ordinary superconductor, because its pair is two electrons with opposite spins. If their spins are the same, as in the Kitaev chain, the pair may survive. There is also a proposal that the anyons themselves form the pairs. The matter is not settled.
+508|We collect all we have seen in one table. Landau level: slope one third, start zero. Charge crystal: slope zero, start a fraction. The liquid of today: two fractions. Anomalous Hall crystal: slope one, and any start.
+509|And what is the use of a fraction without a field? A strong field spoils a superconductor. If we do not need it, we can put the two in one device. Theory says that the border between them may carry anyons whose braids are richer than those of Majorana modes. And this is what we need for computing.
+510|A question. One of the teams found a plateau at half an electron for every cell, and the slope there is one. Is this a fractional state?
+511|The Hall conductance here is one, so we do not need anyons. Only the start became a fraction. The simplest explanation is that the electrons made a larger cell. It is a crystal with a Chern number.
+@S6 The whole board
+601|And now we look at the whole board.
+602|The Bloch vector of the two layers covers the sphere once in every cell. So the hole moves as if there were one flux quantum in every cell.
+603|The repulsion turns the spins of the holes in one direction. Time reversal is broken, and a Hall resistance appears.
+604|The ideal band is a Landau level times one factor. The Laughlin function in it is exact for a short repulsion.
+605|In the crowd three states have the lowest energy, and the sum of their Chern numbers is a whole number. Divide it by three, and the fraction comes out.
+606|Every state with a gap has two numbers. The slope is the Hall conductance. The start is the number of particles in the cell when the field is zero. Both may be fractions.
+607|The whole idea in one sentence: the Berry phase in the crystal takes the place of the magnetic field, and the repulsion of the particles makes the fraction.
+608|Now the ledger of debts. We crossed out two. Can the two numbers be fractions? And what is left of the number when the electrons repel each other? The whole number is left, but it belongs to all the ground states together.
+609|As for the pair and a half, we know what was measured, but not its final explanation. We move it to the list of open questions, in our last meeting.
+610|Answer from memory. Where did the flux quantum come from, with no magnet in the room?
+611|From the Berry phase. The Bloch vector covers the sphere once, and adds a full turn to the phase.
+612|Why is it not enough that there are three ground states?
+613|Because a crystal of holes has the same number. What tells them apart is the Hall conductance.
+614|Why can we multiply the Laughlin function by a factor and still have zero energy for the short repulsion?
+615|Because the factor depends on the place of one hole. It does not change what happens when two holes meet.
+616|Today's papers are six. The first is from the University of Washington, with the first fractional plateau without a field. The second is by Reddy and colleagues, with the model we used. The third is about the five layers of graphene.
+617|The fourth is from Cornell, with the pair and a half. The fifth has the wide plateau. The sixth has the superconductor next to the fractions. The second, third and fifth are free for everyone to read.
+618|With the lecture comes its file: all the proofs, the simulations, and the problems with their solutions.
+619|We end with a riddle. In the Pacific Ocean a wave of warm water travels along the equator towards the east. It crosses thousands of kilometres and does not come back towards the west!
+620|There are no electrons here, and no crystal. Why then does it travel in one direction, like the current of the edge? We answer in our next and last meeting. Until then.

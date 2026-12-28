@@ -17,13 +17,15 @@ def wave(k, X, Y):
     f = 0; df = 0; x0 = .23 * A1 + .11 * A2                                                                 # the packet starts at a general point, so that no k gives zero
     for i in range(-7, 8):
         for j in range(-7, 8):
-            R = i * A1 + j * A2; c = R + x0; w = np.exp(1j * (k @ R) - ((X - c[0]) ** 2 + (Y - c[1]) ** 2) / (4 * l2) + 1j * (X * R[1] - Y * R[0]) / (2 * l2) * SIGN + 1j * np.pi * i * j + 1j * SIGN * PHASE * (X * x0[1] - Y * x0[0]) / (2 * l2) + 1j * SIGN * Q0 * (x0[0] * R[1] - x0[1] * R[0]) / (2 * l2)); f = f + w; df = df + w * ((c[0] - 1j * c[1]) / (2 * l2))
+            R = i * A1 + j * A2; c = R + x0; w = np.exp(1j * (k @ R) - ((X - c[0]) ** 2 + (Y - c[1]) ** 2) / (4 * l2) + 1j * (X * R[1] - Y * R[0]) / (2 * l2) * SIGN + 1j * np.pi * i * j + 1j * SIGN * (X * x0[1] - Y * x0[0]) / (2 * l2) + 1j * SIGN * (x0[0] * R[1] - x0[1] * R[0]) / (2 * l2)); f = f + w; df = df + w * ((c[0] - 1j * c[1]) / (2 * l2))
     return f, df                                                                                             # psi = f(z) e^{-|z|^2/4l^2}: exponent of one packet is c* z / 2 l^2 - |z|^2/4l^2 - |c|^2/4l^2
 
 
-SIGN, PHASE, Q0 = -1, 1, 1
+SIGN = -1                                                                                                   # direction of the field
+
+
 def solve(strength, spoil):
-    b = sum(np.cos(X * g[0] + Y * g[1]) for g in (B[0], B[1], B[0] - B[1])) if True else 0; psi = []; d = []
+    b = sum(np.cos(X * g[0] + Y * g[1]) for g in (B[0], B[1], B[0] - B[1])); psi = []; d = []
     for n, g in enumerate(G):
         k = g @ B / ns; f, df = wave(k, X, Y); w = np.exp(strength * b * (1 + spoil * np.cos(2 * np.pi * n * 5 / 12))); f, df = f * w, df * w; c = 1 / np.sqrt((abs(f) ** 2).mean() * area * ns); psi.append(f * c); d.append(df * c)
     psi, d = np.array(psi), np.array(d); P = psi[:, None] * d[None] - d[:, None] * psi[None]; W = np.zeros((ns,) * 4, complex)      # the common factor of the gradient drops out of the difference
