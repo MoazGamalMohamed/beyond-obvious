@@ -2,7 +2,7 @@
 
 One command makes every number, every figure and the written notes:
 
-    python run_all.py out            everything from the beginning, about ten minutes on four cores
+    python run_all.py out            everything from the beginning, about a minute on four cores
     python run_all.py out stored     no simulation: figures and notes from the results kept in results/
 
 Needed: Python 3 with numpy, scipy, matplotlib, pillow. For the PDF also XeLaTeX and pdfseparate (the Arabic font is in notes/fonts, SIL Open Font License).

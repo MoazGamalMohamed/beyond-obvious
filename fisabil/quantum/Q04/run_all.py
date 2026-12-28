@@ -1,5 +1,5 @@
 """run_all.py: the whole computer part of Lecture 4 in one run: simulations, figures, written notes.
-   python run_all.py [OUT]            everything from the beginning, about ten minutes on four cores
+   python run_all.py [OUT]            everything from the beginning, about a minute on four cores
    python run_all.py [OUT] stored     no simulation: figures and notes from the results kept in the folder results
 Everything lands in OUT (default: out): square.json, zeno.json, packets.json, pulses.json, the figures as PDF and PNG, notes.pdf.
 To change the physics, change the numbers at the top of sim/square.py (powers), sim/zeno.py (ion, photon, number of photons), sim/packets.py (atom and force) and sim/pulses.py (laser pulses of Boulder), and run this again.
