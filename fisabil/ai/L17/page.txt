@@ -1,18 +1,18 @@
-title | الكلمة سهم | A word is an arrow
-question | كيف تعرف كلمة لم ترها من قبل؟ وكيف تجمع آلة الكلمات وتطرحها، فتخرج من باريس وتصل إلى القاهرة؟ | How do you know a word you have never seen? And how does a machine add and subtract words, leave from Paris and arrive in Cairo?
-needs | الجداء الداخليّ من المحاضرة الثالثة، والاحتمال والمفاجأة من التاسعة، والنزول من السادسة | The dot product from Lecture 3, probability and surprise from Lecture 9, descent from Lecture 6
-result | نقارن الجيران بالقرعة ونأخذ اللوغاريتم، فنقيس تجاذب الكلمات (pointwise mutual information) | Neighbours compared with a lot, then the logarithm: the attraction between words (pointwise mutual information)
-result | عَصَبون يفرّق بين الصادق والقرعة ينتهي إلى قياس هذا التجاذب، بالبرهان والتجربة | A neuron that tells the true from the drawn ends by measuring this attraction, proved and tried
-result | كلمتان لهما الجيران أنفسهم لهما السهم نفسه (embedding) | Two words with the same neighbours have the same arrow (embedding)
-result | النسبة التي تتكرّر خطوة تتكرّر: من البلد إلى عاصمته | A ratio that repeats is a step that repeats: from a country to its capital
+title | الكلمة متّجه | A word is a vector
+question | كيف تعرف كلمة لم ترها من قبل؟ وكيف تصير الكلمة متّجهًا، فنجمع الكلمات ونطرحها، ونصل من باريس إلى القاهرة؟ | How do you know a word you have never seen? And how does a word become a vector, so that we can add and subtract words and get from Paris to Cairo?
+needs | الجداء الداخليّ من المحاضرة الثالثة، والاحتمال والمفاجأة من التاسعة، والنزول التدرّجيّ من الرابعة | The dot product from Lecture 3, probability and surprise from Lecture 9, gradient descent from Lecture 4
+result | نقارن جيران الكلمة بالمصادفة ونأخذ لوغاريتم النسبة: المعلومات المتبادلة النقطيّة (pointwise mutual information) | The neighbours of a word compared with chance, then the logarithm of the ratio: pointwise mutual information
+result | عصبون يفرّق بين زوج من النصّ وزوج عشوائيّ (negative sampling) يصير جداؤه الداخليّ مساويًا لهذا اللوغاريتم ناقص ثابت، بالبرهان والتجربة | A neuron that tells a pair of the text from a random pair (negative sampling): its dot product becomes equal to this logarithm minus a constant, proved and tried
+result | كلمتان لهما الجيران أنفسهم بالاحتمالات نفسها لهما المتّجه نفسه، وهذا المتّجه اسمه التضمين (embedding) | Two words with the same neighbours, with the same probabilities, have the same vector, called the embedding
+result | النسبة التي تتكرّر تصير فرقًا يتكرّر بين المتّجهات: من البلد إلى عاصمته | A ratio that repeats becomes a difference between vectors that repeats: from a country to its capital
 result | 55 من 100 صواب في العواصم، و34 إذا سمحنا بكلمات السؤال: تقريب لا قانون | 55 of 100 capitals right, 34 if the words of the question are allowed: an approximation, not a law
-result | أقرب سهم إلى «بارد» هو «حار»: السهم يعرف الموضع لا المعنى | The nearest arrow to "cold" is "hot": the arrow knows the place, not the meaning
+result | أقرب كلمة إلى «بارد» هي «حارّ»: التضمين يقيس تشابه المواضع في الجمل، لا وحدة المعنى | The nearest word to "cold" is "hot": the embedding measures how similar the places in the sentences are, not whether the meaning is the same
 contents | النصّ الكامل مع ثلاث مبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with three theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
-code | البرنامج الذي يقرأ ويكيبيديا العربيّة ويصنع الأسهم من الصفر، واختبار المبرهنة، والكلمات المخترعة، والعواصم | The program that reads the Arabic Wikipedia and makes the arrows from scratch, the test of the theorem, the invented words, the capitals
-chapter | اللغز: ما الزمهاف؟ | The puzzle: what is a zamhaf?
+code | البرنامج الذي يقرأ ويكيبيديا العربيّة ويحسب المتّجهات من الصفر، واختبار المبرهنة، والكلمات المخترعة، والعواصم | The program that reads the Arabic Wikipedia and computes the vectors from scratch, the test of the theorem, the invented words, the capitals
+chapter | اللغز: ما الزمهف؟ | The puzzle: what is a zamhaf?
 chapter | رقم لا معنى له | A number that means nothing
-chapter | قل لي من جيرانك | Tell me who your neighbours are
-chapter | صادق أم من القرعة؟ | True or by lot?
+chapter | الكلمة وجيرانها | A word and its neighbours
+chapter | من النصّ أم عشوائيّ؟ | From the text or random?
 chapter | حساب الكلمات | Arithmetic of words
-chapter | ما لا يراه السهم | What the arrow does not see
+chapter | حدود التضمين | The limits of the embedding
 chapter | السبّورة كلّها | The whole board

@@ -2,13 +2,13 @@
 TITLE: كيف تفهم الآلة معنى الكلمة؟ باريس ناقص فرنسا زائد مصر | الذكاء الاصطناعي من الصفر، المحاضرة 17
 TITLE (en): How does a machine know what a word means? | AI from Zero, Lecture 17 (in Arabic)
 
-«صبّ لنا الزمهاف ساخنًا، وأضاف إليه السكّر». لا يوجد زمهاف، ومع ذلك عرفت أنّه شراب! عرفته من جيرانه. فهل تستطيع آلة ذلك؟ أعطيناها ثمانين مليون كلمة، ولم نشرح لها كلمة واحدة، فوضعت القهوة بجانب الشاي، وخرجت من باريس ووصلت إلى القاهرة.
+«صبّ لنا الزمهف ساخنًا، وأضاف إليه السكّر». لا يوجد زمهف، ومع ذلك عرفت أنّه شراب! عرفته من جيرانه. فهل يستطيع نموذج ذلك؟ أعطيناه ثمانين مليون كلمة، ولم نشرح له كلمة واحدة، فكانت أقرب كلمة إلى القهوة: الشاي، ووصل من باريس إلى القاهرة.
 
 ملفّ المحاضرة، وفيه البراهين كلّها والبرنامج والمسائل مع حلولها: https://fisabilalilm.com/ai/17/
 
-هذه المحاضرة السابعة عشرة من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من خليّة واحدة إلى نموذج لغويّ صغير تبنيه بنفسك. نعدّ جيران الكلمة ونقارنهم بالقرعة (pointwise mutual information)، ثمّ نلعب لعبة صغيرة تصنع لكلّ كلمة سهمًا (word embedding, word2vec)، ونبرهن ماذا يقيس السهم، ولماذا نجمع الكلمات ونطرحها، ومتى يخطئ.
+هذه المحاضرة السابعة عشرة من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من خليّة واحدة إلى نموذج لغويّ صغير تبنيه بنفسك. نعدّ جيران الكلمة ونقارنهم بالمصادفة (pointwise mutual information)، ثمّ ندرّب عصبونًا يعطي كلّ كلمة متّجهًا (word embedding, word2vec)، ونبرهن ماذا يقيس الجداء الداخليّ لمتّجهين، ولماذا نجمع الكلمات ونطرحها، ومتى يخطئ التضمين.
 
-ما تحتاج إليه: المحاضرات الثالثة والسادسة والتاسعة.
+ما تحتاج إليه: المحاضرات الثالثة والرابعة والتاسعة.
 
 المحطّات:
 {CHAPTERS}
@@ -19,7 +19,7 @@ O. Levy, Y. Goldberg, Neural Word Embedding as Implicit Matrix Factorization, Ne
 T. Mikolov, W. Yih, G. Zweig, Linguistic Regularities in Continuous Space Word Representations, NAACL (2013)
 T. Linzen, Issues in evaluating semantic spaces using word analogies (2016), arXiv:1606.07736
 
-كلّ عدد في المحاضرة محسوب ببرامجها. النصّ الذي قرأته الآلة: ويكيبيديا العربيّة، نسخة 1 نوفمبر 2023، برخصة CC BY-SA.
+كلّ عدد في المحاضرة محسوب ببرامجها. النصّ الذي تعلّم منه النموذج: ويكيبيديا العربيّة، نسخة 1 نوفمبر 2023، برخصة CC BY-SA.
 
 الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 

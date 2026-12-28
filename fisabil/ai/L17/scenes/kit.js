@@ -2,13 +2,13 @@
 import * as B from 'board'; import { setChain, wr, pop } from 'kit'; import { K, M, A, put, line, dot, ring, rrect, poly, group, alpha, arrow, wd } from 'board'; import SIM from 'sim';
 export { tick, cross } from 'kit'; export * from '../../L15/scenes/kit.js'; export { SIM };
 import { PAPER, INK } from '../../L15/scenes/kit.js';
-setChain([A`رقم لا معنى له`, A`قل لي من جيرانك`, A`صادق أم من القرعة؟`, A`حساب الكلمات`, A`ما لا يراه السهم`]);
+setChain([A`رقم لا معنى له`, A`الكلمة وجيرانها`, A`من النصّ أم عشوائيّ؟`, A`حساب الكلمات`, A`حدود التضمين`]);
 export const WO = K.y, NE = K.c, TRUE_ = K.g, LOT = K.p, BAD = K.r;
 // a word on a paper card, centre x, y; k = how far it has come in; o.c = colour of its rim, o.f = its ground
 export const card = (m, x, y, z, k = 1, o = {}) => { if (k <= 0) return 0; const w = o.W ?? wd(m, z) + z * .7, h = z * 1.45; group(x, y, Math.min(k, 1.1), () => { rrect(-w / 2, -h / 2, w, h, z * .18, o.f || PAPER, { s: o.c || '#b9a878', w: o.c ? 8 : 3 }); put(m, 0, z * .3, z, { al: 'c', c: o.i || INK }); }); return w; };
 // words side by side from right to left; returns their centres. a(i) = how far word i has come in; st(i) = its look
 export const say = (W, xr, y, z, a = () => 1, st = () => ({}), g = 18) => { let x = xr; return W.map((m, i) => { const w = wd(m, z) + z * .7, c = x - w / 2; card(m, c, y, z, a(i), st(i)); x -= w + g; return [c, w]; }); };
-// an arrow of numbers: a row of coloured cells, n of them
+// a vector of numbers: a row of coloured cells, n of them
 export const strip = (V, x, y, W, H, k = 1, o = {}) => { const n = V.length, c = W / n; V.forEach((v, i) => { if (i >= n * k) return; const u = Math.max(-1, Math.min(1, v / (o.top ?? 1))); rrect(x + i * c + .5, y, c - 1, H, 0, u > 0 ? `rgb(${Math.round(24 + 231 * u)},${Math.round(40 + 169 * u)},${Math.round(49 + 43 * u)})` : `rgb(${Math.round(24 - 62 * -u * -.9)},${Math.round(40 + 150 * -u)},${Math.round(49 + 183 * -u)})`); }); rrect(x - 4, y - 4, W + 8, H + 8, 6, null, { s: o.c || K.s, w: 4 }); };
 // a sack
 export const sack = (x, y, k) => group(x, y, k, () => { const g = B.g; g.fillStyle = '#6b4f7d'; g.beginPath(); g.moveTo(-150, -190); g.bezierCurveTo(-330, -20, -330, 230, -180, 250); g.lineTo(180, 250); g.bezierCurveTo(330, 230, 330, -20, 150, -190); g.closePath(); g.fill(); g.fillStyle = '#4a3658'; g.beginPath(); g.ellipse(0, -190, 150, 34, 0, 0, 7); g.fill(); line([[-165, -160], [165, -160]], { c: '#d8c08a', w: 12 }); });
