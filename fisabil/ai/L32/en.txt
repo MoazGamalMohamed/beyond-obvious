@@ -44,32 +44,32 @@
 208|And the mean of its square: Delta squared over twelve. Why? Take a uniform number between minus one and one: the mean of its square is one third.
 209|Our error is this number times half a Delta. So the mean of its square is one third times a quarter of Delta squared. That is Delta squared over twelve.
 210|This result is old: Bennett wrote it in 1948 for rounded signals. From it comes the engineers' rule: every bit we add divides the mean square error by about four.
-211|⟦BITS1⟧
-212|And how does the error reach the output? Each output is the sum of the weights times the inputs. The errors of the weights are almost independent, so we add their variances, as we added the variances of the kicks in the last lecture. ⟦BITS2⟧
+211|We measured it on our big model, from three bits to eight. The mean square error was equal to delta squared over twelve, with a difference below one part in a thousand.
+212|And how does the error reach the output? Each output is the sum of the weights times the inputs. The errors of the weights are almost independent, so we add their variances, as we added the variances of the kicks in the last lecture. We measured the variance of the output too, and it agreed with this sum to about one part in a hundred.
 213|But the output is not what matters to us. What matters is how well the model predicts: how much does the test loss rise, in bits per letter?
 214|Remember the harmonic approximation in Lecture 26. Training left the model near a minimum of the loss. And rounding moves the weights away from it by a small displacement: the vector of the rounding errors.
 215|So the rise of the loss has two terms. The first is the dot product of the gradient and the displacement. The second is one half of the displacement times the Hessian times the displacement. The Hessian is the matrix of second derivatives: the curvature of the loss.
-216|The first term is small. The gradient near the minimum is small, and the error is positive at times and negative at times, so the mean of the term is zero. ⟦BITS3⟧
+216|The first term is small. The gradient near the minimum is small, and the error is positive at times and negative at times, so the mean of the term is zero. We measured it at four bits: less than one thousandth of a bit. But the loss rose by eighteen thousandths.
 217|The second term holds the square of the error, and a square is always positive. Its physical meaning: the energy of a spring. It grows whether we stretch it or press it, as in Hooke's law.
 218|So its mean is half the sum of the curvatures: the curvature of the loss along the axis of each weight, times the mean square of its error. The mixed terms have mean zero: the error of each weight does not depend on the error of any other, and its mean is zero.
 219|The mean square of the error is Delta squared over twelve. And Delta falls to about half with every bit. So the rise of the loss becomes four times smaller with every bit we add, and four times larger with every bit we remove.
 220|This is the law on the board. We measure the curvatures once: we move the model in random directions, measure the curvature of the loss along them, and take the mean. Then we predict for every number of bits.
-221|⟦BITS4⟧
-222|⟦BITS5⟧ The reason: the displacement is no longer small, so we left the region where the loss looks like a parabola. There the harmonic approximation does not hold.
+221|Here are the measurements. At four bits, the law predicted a rise of seventeen thousandths of a bit, and we measured eighteen. At three bits, it predicted seventy-six, and we measured eighty-four.
+222|At two bits, however, the law predicted four tenths of a bit, and we measured eight tenths: double. The reason: the displacement is no longer small, so we left the region where the loss looks like a parabola. There the harmonic approximation does not hold.
 223|And why do we make the groups small? Because some weights are much larger than the others. One of them widens the range of its whole group, so Delta grows, and the error grows in all its weights.
 224|A value that lies this far from the others is called:
-225|⟦BITS6⟧
+225|In one of our matrices, the largest weight is twenty-seven times the standard deviation. If the whole matrix is one group, with three bits per weight, the loss rises from two to three and seven tenths. With groups of sixty-four weights, it rises by about one tenth only.
 226|Groups have a cost: the two ends of every range add half a bit per weight. It is a small cost next to the error it removes.
 227|The same law answers another question: which weights do we set to zero? Here the displacement equals the weight itself. So the rise of the loss is half its curvature along the axis of this weight, times the square of the weight.
 228|This is:
 229|With this very term, Yann LeCun and his colleagues pruned their network in 1989: they removed the weights whose removal raises the loss least, not simply the smallest weights.
 230|So if the size of memory is limited, do we fill it with a small model whose weights have many bits, or with a big model whose weights have few bits?
-231|We tried six models from Lectures 24 and 27, each with eight numbers of bits, and plotted the test loss against the memory. ⟦BITS7⟧
+231|We tried six models from Lectures 24 and 27, each with eight numbers of bits, and plotted the test loss against the memory. At most sizes, the bigger model with fewer bits won: four to six. In about four million bytes, seven and a half million weights with four bits did better than two million weights with sixteen.
 232|This is what Dettmers and Zettlemoyer found in more than thirty-five thousand experiments, on models up to one hundred and seventy-six billion weights: four bits per weight are best in most cases. And among the few things that improved it: small groups, like ours.
 233|So how did Apple get down to two bits? It did not round a finished model. It trained the model while rounding it at every step, so the model learned weights that work after rounding.
 234|Its name:
 235|It was not free: the model lost about three points out of a hundred in two well-known tests. And our law explains why this training helps: if the curvature at the minimum is small, rounding raises the loss only a little.
-236|⟦BITS8⟧
+236|Our own ready model went from sixteen bits to four. Its size became less than a third of what it was, and its loss rose by less than one hundredth of its value.
 301|What do we want now? The second way: fewer weights. We train a small model, and bring its distribution close to that of the big one.
 302|The small model, learning alone, sees in the training data only the letter that came after the context. The big one knows more than that. We ask it: what letter comes after the words: fi al?
 303|It says: mim, sixteen and a half in a hundred. Ain, eight. Qaf, seven. Waw and alif, about six each. And it spreads the rest over the other letters.
@@ -117,9 +117,9 @@
 513|So the more alike the two models, the more we accept. And the mean number of letters from one reading: one, plus alpha, plus alpha squared, up to alpha to the power gamma.
 514|Because the second letter stays only if the first stayed, and the third stays only if the two before it stayed.
 515|This sum is called:
-516|⟦DRAFT1⟧
-517|⟦DRAFT2⟧
-518|We also tried a simpler rule that seems reasonable: accept the draft letter if the big model gives it more than the small one, otherwise the big one draws a new letter. ⟦DRAFT3⟧
+516|We measured it with the models of Lecture 24. The big one has about five million weights, and the writer of the draft eight hundred thousand. We accepted eighty-two of every hundred letters, and with a draft of four letters, three and a half letters came out of every reading, as the series predicts.
+517|And did the distribution stay as it was? We wrote the two letters that follow "fi al" a million times, and counted every pair. The difference from the distribution of the big model was very small, like the difference that a random sample from the big model itself gives.
+518|We also tried a simpler rule that seems reasonable: accept the draft letter if the big model gives it more than the small one, otherwise the big one draws a new letter. The distribution changed: its distance from that of the big model became twenty-one hundredths, and it did not shrink when we took more samples.
 519|In 2023, researchers at DeepMind sped up a model with seventy billion weights this way, with a draft written by a model of four billion: two to two and a half times.
 601|What do we want now? We lowered the bits that move for each letter. Do the laws of physics set a limit to this?
 602|In 1961, Rolf Landauer answered: yes. Erasing one bit gives the surroundings an amount of heat that is no less than a definite value.
@@ -132,7 +132,7 @@
 609|The brain is an example. It uses about a fifth of the body's energy at rest: about twenty watts, for eighty-six billion neurons. Its weights are the connections between its neurons. They are kept where they are used, so they do not move for every computation.
 701|This is the whole board. Let us return to our three questions.
 702|Where does the cost of a letter go? Most of it goes to moving the weights from memory, not to computing. Its physical meaning: moving a bit means charging a wire, and the energy grows with the length of the wire.
-703|How many bits does a weight need? ⟦END1⟧ Its physical meaning: the energy of a spring moved a little from its equilibrium position. It grows with the square of the displacement, so every bit we add divides it by four.
+703|How many bits does a weight need? About four in our models, if we round a model that is already trained. Its physical meaning: the energy of a spring moved a little from its equilibrium position. It grows with the square of the displacement, so every bit we add divides it by four.
 704|How does the big one help the small, and the small help the big? The small learns the distribution of the big one. And the big one checks the draft of the small. Its physical meaning: acceptance and rejection that keep a distribution, like the Metropolis rule in the simulation of thermal systems.
 705|The idea that joins them is one law for the time of a letter: b times N, over eight times W times m. Each way today changed one of its symbols.
 706|In the ledger of debts: how does a big model run on a phone? Paid. And it is the last debt in the ledger.

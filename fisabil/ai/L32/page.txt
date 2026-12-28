@@ -1,3 +1,17 @@
 title | كيف يعمل النموذج على هاتف؟ | How does a model run on a phone?
 question | لنموذج GPT-3 مئة وخمسة وسبعون مليار بارامتر، تحتاج إلى 350 مليار بايت. فكيف يعمل نموذج كبير على هاتف؟ وأين تذهب تكلفة كتابة الحرف الواحد؟ وكم بتًّا يحتاج الوزن؟ | GPT-3 has one hundred and seventy-five billion parameters, which need 350 billion bytes. So how does a big model run on a phone? Where does the cost of writing one letter go? And how many bits does a weight need?
 needs | الجداء الداخليّ وضرب المصفوفات من المحاضرة الثالثة، والحساب بأعداد مدوّرة من الخامسة، وتدرّج الإنتروبيا المتقاطعة من التاسعة، والمحوّل من الثانية والعشرين والثالثة والعشرين، ودرجة الحرارة وسحب العيّنات من الخامسة والعشرين، والتقريب التوافقيّ من السادسة والعشرين | The dot product and matrix multiplication from Lecture 3, arithmetic with rounded numbers from Lecture 5, the gradient of the cross-entropy from Lecture 9, the transformer from Lectures 22 and 23, temperature and sampling from Lecture 25, the harmonic approximation from Lecture 26
+result | تكلفة الحرف هي نقل الأوزان من الذاكرة، لا الحساب: قانون واحد، الزمن t = bN/(8Wm)، تتبعه القياسات على حاسوبنا (نموذج خطّ السقف) | The cost of a letter is moving the weights from memory, not the arithmetic: one law, t = bN/(8Wm), which the measurements on our computer follow (the roofline model)
+result | كلّ بتّ نحذفه من الأوزان يضرب ارتفاع خسارة الاختبار في أربعة: برهان من التقريب التوافقيّ، وقياس على نموذج من خمسة ملايين وزن؛ ويفشل القانون عند بتّين، حين لا تعود الإزاحة صغيرة | Every bit removed from the weights makes the rise of the test loss four times larger: a proof from the harmonic approximation, and a measurement on a model of five million weights; the law fails at two bits, where the displacement is no longer small
+result | التقطير يزيل ضجيج الحروف من التدرّج: تباينه واحد ناقص مجموع مربّعات احتمالات المعلّم | Distillation removes the noise of the letters from the gradient: its variance is one minus the sum of the squares of the teacher's probabilities
+result | مسوّدة يكتبها نموذج صغير ويراجعها الكبير لا تغيّر توزيع ما يكتبه الكبير؛ برهان في سطر، وفحص بمليون عيّنة، وقاعدة أبسط تفشل في الفحص نفسه | A draft written by a small model and checked by the big one does not change the distribution of what the big one writes; a proof in one line, a test with a million samples, and a simpler rule that fails the same test
+contents | النصّ الكامل مع المبرهنات وبراهينها، والأشكال، وإحدى عشرة مسألة مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with theorems and proofs, figures, eleven problems with detailed solutions, a glossary with sources, references
+code | قياس عرض نطاق الذاكرة على حاسوبك، وتدوير أوزان نموذج مدرَّب إلى أعداد قليلة من البتّات، وتقطير معلّم إلى طالب، وخليط من الخبراء، وفكّ الترميز التخمينيّ مع فحص توزيعه | Measuring the memory bandwidth of your computer, rounding the weights of a trained model to few bits, distilling a teacher into a student, a mixture of experts, and speculative decoding with a test of its distribution
+chapter | اللغز | The puzzle
+chapter | أين تذهب التكلفة؟ | Where does the cost go?
+chapter | كم بتًّا للوزن؟ | How many bits for a weight?
+chapter | المعلّم والطالب | Teacher and student
+chapter | خبراء | Experts
+chapter | مسوّدة ومراجعة | Draft and check
+chapter | أقلّ طاقة ممكنة | The least possible energy
+chapter | السبّورة كلّها | The whole board

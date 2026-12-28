@@ -1,0 +1,38 @@
+# Lecture 32, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: كيف يعمل النموذج على هاتف؟ | الذكاء الاصطناعي من الصفر، المحاضرة 32 والأخيرة
+TITLE (en): How does a model run on a phone? | AI from Zero, Lecture 32, the last one (in Arabic)
+
+لنموذج GPT-3 مئة وخمسة وسبعون مليار بارامتر، تحتاج إلى 350 مليار بايت. ومع ذلك تعمل اليوم نماذج من مليارات الأوزان داخل الهاتف. في هذه المحاضرة نتبع وزنًا واحدًا في حرف واحد، فنجد أنّ التكلفة ليست في الحساب، بل في نقل الأوزان من الذاكرة. ونكتب ذلك في قانون واحد، ثمّ نغيّر حروفه واحدًا بعد واحد: بتّات أقلّ للوزن، ونموذج صغير يتعلّم من كبير، وخبراء يقرأ كلّ حرف واحدًا منهم فقط، ومسوّدة يكتبها الصغير ويراجعها الكبير دون أن يتغيّر توزيع ما يكتبه. ونبرهن كلّ خطوة، ونقيسها على نماذجنا. ونختم بأقلّ طاقة تسمح بها قوانين الفيزياء.
+
+ملفّ المحاضرة، وفيه البراهين كلّها، ومسائل مع حلولها، وبرامج تعيد كلّ رقم: https://fisabilalilm.com/ai/32/
+
+هذه المحاضرة الثانية والثلاثون والأخيرة من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من عصبون واحد إلى نموذج لغويّ صغير تبنيه بنفسك. فيها عرض نطاق الذاكرة (memory bandwidth)، ونموذج خطّ السقف (roofline model)، والتجزيء الكمّيّ (quantization)، والقيمة الشاذّة (outlier)، والتشذيب (pruning)، والتدريب المدرك للتجزيء الكمّيّ (quantization-aware training)، وتقطير المعرفة (knowledge distillation)، وخليط من الخبراء (mixture of experts)، وفكّ الترميز التخمينيّ (speculative decoding)، ومسافة التغيّر الكلّيّ (total variation distance)، ومبدأ لانداور (Landauer's principle).
+
+ما تحتاج إليه: المحاضرات الثالثة، والخامسة، والتاسعة، والثانية والعشرون، والثالثة والعشرون، والخامسة والعشرون، والسادسة والعشرون.
+
+المحطّات:
+{CHAPTERS}
+
+المصادر التي رجعنا إليها:
+M. Horowitz, Computing's Energy Problem (and what we can do about it), ISSCC (2014)
+S. Han et al., Learning both Weights and Connections for Efficient Neural Networks, NIPS (2015), arXiv:1506.02626
+S. Williams, A. Waterman, D. Patterson, Roofline: An Insightful Visual Performance Model, Commun. ACM 52, 65 (2009)
+W. R. Bennett, Spectra of Quantized Signals, Bell Syst. Tech. J. 27, 446 (1948)
+Y. LeCun, J. S. Denker, S. A. Solla, Optimal Brain Damage, NIPS (1989)
+T. Dettmers, L. Zettlemoyer, The case for 4-bit precision, ICML (2023), arXiv:2212.09720
+Apple Intelligence Foundation Language Models: Tech Report (2025), arXiv:2507.13575
+C. Elsworth et al., Measuring the environmental impact of delivering AI at Google Scale (2025), arXiv:2508.15734
+G. Hinton, O. Vinyals, J. Dean, Distilling the Knowledge in a Neural Network (2015), arXiv:1503.02531
+T. Salimans, J. Ho, Progressive Distillation for Fast Sampling of Diffusion Models, ICLR (2022), arXiv:2202.00512
+N. Shazeer et al., Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer, ICLR (2017), arXiv:1701.06538
+DeepSeek-AI, DeepSeek-V3 Technical Report (2024), arXiv:2412.19437
+Y. Leviathan, M. Kalman, Y. Matias, Fast Inference from Transformers via Speculative Decoding, ICML (2023), arXiv:2211.17192
+C. Chen et al., Accelerating Large Language Model Decoding with Speculative Sampling (2023), arXiv:2302.01318
+R. Landauer, Irreversibility and Heat Generation in the Computing Process, IBM J. Res. Dev. 5, 183 (1961)
+A. Bérut et al., Experimental verification of Landauer's principle linking information and thermodynamics, Nature 483, 187 (2012)
+
+نصوص التدريب من ويكيبيديا العربيّة (CC BY-SA). وكلّ عدد عن نماذجنا محسوب ببرامج المحاضرة.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الذكاء_الاصطناعي #تعلم_الآلة #فيزياء #بايثون #machinelearning #quantization #llm #physics
