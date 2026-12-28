@@ -1,0 +1,52 @@
+# Lecture 18, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: كم كيوبتًا يفتح قفلًا حقيقيًّا؟ | الحوسبة الكمّيّة من الصفر، المحاضرة 18
+TITLE (en): How many qubits open a real lock? | Quantum Computing, Lecture 18
+
+في يناير 2026 نشر باحثون في سويسرا تجربة: شغّلوا خوارزميّة شور على جهاز فيه 133 كيوبتًا. نجح مع 15 و21، وكاد الأثر يضيع مع العدد 35، وهو من ستّة بتّات فقط. فماذا ينقص هذا الجهاز؟
+
+ملفّ المحاضرة، وفيه البراهين كلّها وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/quantum-computing/18/
+
+هذه المحاضرة الثامنة عشرة من مقرّر كامل في الحوسبة الكمّيّة (quantum computing)، بالعربية الفصحى، من فوتون واحد إلى حدود البحث. نشرح كلّ كلمة في مكانها، وكلّ معادلة ومعناها الفيزيائيّ: نبني بوّابة الضرب من جمع مشروط، ونجعل الجمع دوران أطوار. ثمّ نرى أنّ بتًّا واحدًا يبقى في الدارة يلغي التداخل، فنعكس الحساب (uncomputation). وأخيرًا نعدّ الكيوبتات والبوّابات لقفل من 2048 بتًّا، ونعرف لماذا نحتاج إلى الكيوبت المنطقيّ (logical qubit)، وماذا نفعل بأقفالنا اليوم.
+
+ما تحتاج إليه: المحاضرات العاشرة والخامسة عشرة والسادسة عشرة والسابعة عشرة.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+S. Beauregard, Quantum Inf. Comput. 3, 175 (2003), arXiv:quant-ph/0205095
+C. Gidney, arXiv:2505.15917 (2025)
+P. Bagourd et al., arXiv:2512.15330 (2026)
+C. Gidney, M. Ekerå, Quantum 5, 433 (2021), arXiv:1905.09749
+P. Webster et al., arXiv:2602.11457 (2026)
+
+البرنامج الأوّل يبني بوّابة الضرب من دورانات وبوّابات صغيرة للأعداد 15 و21 و35. والثاني يترك البتّات المتبقّية في الدارة ويقارن. والثالث يضع أخطاء عشوائيّة بعد البوّابات. والرابع يعدّ البوّابات. الجهاز والرقاقة في المشاهد مرسومان، وليسا صورًا، وأحجامهما ليست بمقياس واحد.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #خوارزمية_شور #التشفير
+
+=== EN ===
+In January 2026, researchers in Switzerland published an experiment: they ran Shor's algorithm on a device with 133 qubits. It worked for 15 and 21, and the effect was almost lost for the number 35, which has only six bits. What does this device lack?
+
+The file of the lecture, with all proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/quantum-computing/18/
+
+This is the eighteenth lecture of a full course on quantum computing in standard Arabic with English captions, from one photon to the edge of research. Every word is explained where it first appears, and every equation with its physical meaning: we build the multiplication gate from conditional additions, and turn addition into a turn of phases. Then we see that a single bit left in the circuit cancels the interference, and undo its computation (uncomputation). At the end we count the qubits and the gates for a lock of 2048 bits, and learn why we need the logical qubit, and what to do with our locks today.
+
+What you need: Lectures 10, 15, 16 and 17.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+S. Beauregard, Quantum Inf. Comput. 3, 175 (2003), arXiv:quant-ph/0205095
+C. Gidney, arXiv:2505.15917 (2025)
+P. Bagourd et al., arXiv:2512.15330 (2026)
+C. Gidney, M. Ekerå, Quantum 5, 433 (2021), arXiv:1905.09749
+P. Webster et al., arXiv:2602.11457 (2026)
+
+The first program builds the multiplication gate from rotations and small gates for the numbers 15, 21 and 35. The second leaves the leftover bits in the circuit and compares. The third puts random errors after the gates. The fourth counts the gates. The machine and the chip are drawn, they are not pictures, and their sizes are not to one scale.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #shorsalgorithm #cryptography

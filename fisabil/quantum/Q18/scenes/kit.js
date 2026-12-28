@@ -2,7 +2,7 @@
 import * as B from 'board'; import { setChain } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, alpha, rrect, num, cl, lerp, ss, TAU, PI } from 'board';
 import SIM from 'sim';
 export * from '../../Q17/scenes/kit.js'; export { SIM };
-export const CHAIN = [A`ضرب ثمّ جمع`, A`الجمع دوران`, A`باقي القسمة`, A`بتّ متروك`, A`ننسى القديم`, A`نعدّ البوّابات`, A`كيوبت منطقيّ`, A`أقفالنا`, A`الاختبار`]; setChain(CHAIN);
+export const CHAIN = [A`ضرب ثمّ جمع`, A`الجمع دوران`, A`باقي القسمة`, A`البتّ المتبقّي`, A`العدد القديم`, A`نعدّ البوّابات`, A`كيوبت منطقيّ`, A`أقفالنا`, A`الاختبار`]; setChain(CHAIN);
 // colours of this lecture: the number N white, the number a that we multiply by and every number that is added orange, the sum cyan, the sign bit and the work qubit yellow, a good result green, an error or a trace left behind red, the counting qubit mint
 export const ADD = K.o, SUM = K.c, SGN = K.y, GOOD = K.g, JUNK = K.r, B0 = K.c, B1 = '#ff9fc6', PLUS = M`+`, MIN = M`-`, KET0 = M`|0\rangle`, CTL = '#8affc2';
 export const GATEN = M`G`, ERRP = M`p`, ADDC = M`c`;

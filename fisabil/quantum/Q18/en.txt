@@ -1,0 +1,98 @@
+1|In January 2026, researchers in Switzerland published the results of a clear experiment. They ran Shor's algorithm on a device with one hundred and thirty-three qubits.
+2|From the last lecture we know where the outcomes must appear: near the multiples of one over r. So the researchers counted the outcomes near them, and compared with a device that gives random numbers.
+3|For the number fifteen they found thirty-six out of every hundred. The random device gives twenty-six. For twenty-one, twenty-four instead of seventeen. The effect is clear.
+4|But for thirty-five with the base four, they found eighteen instead of seventeen. This is very close to the random numbers. The effect is almost lost!
+5|The number thirty-five has only six bits. And the device has one hundred and thirty-three qubits! The number of a real lock has two thousand and forty-eight bits.
+6|This is the riddle of today: there are many qubits, and the number is small. So what does this device lack?
+7|To answer, we build the multiplication gate with our own hands. That is a debt from Lecture 17. We turn multiplication into addition, turn addition into rotation, and then take the remainder.
+8|And we will meet the leftover bit that we know from Lecture 10. A single bit that we forget in the circuit spoils the whole result. So we learn how to bring it back to zero.
+9|Then we count the qubits and the gates for a real lock, and see what the devices of today lack. At the end we ask: what do we do with our locks?
+101|What do we want now? We want to write multiplication with operations simpler than it.
+102|We multiply seven by thirteen. Thirteen is eight and four and one. So we add eight times seven, four times seven, and seven itself.
+103|Every bit of the number decides: if it is one, we add, and if it is zero, we do not. This is conditional addition, and the bit is the control.
+104|And we know the numbers that we add beforehand: seven, then twice seven, then twice that. We compute them on an ordinary computer, and subtract fifteen when we can: seven, fourteen, thirteen and eleven.
+105|Let us try it. We start with seven. We add thirteen and find twenty, with remainder five. Then we add eleven and find sixteen, with remainder one. And seven times thirteen is ninety-one, with remainder one as well.
+106|We need a second condition. In phase estimation, the whole multiplication acts only when the counting qubit is one. So every addition has two controls.
+107|Pause the video and think. The number has two thousand and forty-eight bits. How many conditional additions are in one multiplication?
+108|One addition for each bit, that is two thousand and forty-eight. We will see shortly that we need twice as many.
+201|What do we want now? We want a gate that adds a number that we know.
+202|At school we add digit after digit. If the sum is too large for its place, we move a one to the next place. Its name is the carry.
+9202|The carry.
+203|The carry is one if the two bits are one and one. The Toffoli gate computes it, the gate with two controls. But every carry needs a place, that is, an extra qubit.
+204|There is a more beautiful way, with no carry. In Lecture 15 we saw that the Fourier transform writes a number as angles: for every one, the first qubit turns by half a turn, the second by a quarter, and the third by an eighth.
+205|So if we want to add three, we turn every qubit by three times its angle. The angles add up, so the numbers add up. No qubit waits for another.
+206|We write this as a law. If we add the number c, qubit number k turns by the angle c over two to the k, as a part of a full turn. The meaning: every qubit turns at half the speed of the one before it.
+207|Then we invert the Fourier transform, and find the sum. If the sum is larger than the qubits can hold, it goes back to the start like a clock. That is why we use one qubit more than the bits of the number.
+208|The idea is like a clock. When three hours pass, the hour hand turns by its own angle, and the minute hand by its own angle. Neither passes anything to the other.
+209|We know its physical meaning from quantum mechanics. If we shift a wave in space, the phase of every frequency in it turns by an angle that follows this frequency. So addition is a shift, and a shift is a turn of phases.
+9209|A shift is a turn of phases.
+210|Pause the video and think. Three qubits hold a number after the transform. We want to add two. By how much does each qubit turn?
+211|The first by a full turn, so it stays as it was. The second by half a turn. And the third by a quarter of a turn.
+301|What do we want now? We want the remainder. After every addition, if the sum has reached fifteen or more, we subtract fifteen.
+302|But how does the circuit know this without a measurement? We subtract fifteen in every case, then look at the sign of the result.
+303|The highest bit carries the sign. Imagine the counter of a car going backwards: before zero, nines appear. In the binary system, a one appears at the top. So if the result is negative, this bit becomes one.
+9303|The sign bit.
+304|We copy this bit into a work qubit, with a controlled-NOT gate. And the work qubit controls a new addition: if the result was negative, we give the fifteen back.
+305|Two examples. Thirteen plus eleven is twenty-four. We subtract fifteen, and nine is left: this is the remainder. And four plus seven is eleven. We subtract and find a negative number, so we give the fifteen back and return to eleven.
+306|The result is right in both cases. But the work qubit is different: zero in the first, and one in the second. A piece of information has stayed in it: was the sum less than fifteen?
+307|Pause the video and think. An ordinary computer leaves such a bit and does not care. Why can we not leave it here?
+308|Because it carries a trace of the path. And from Lecture 10 we know what a leftover bit does to interference.
+401|What do we want now? We want to see what this leftover bit does to Shor's algorithm.
+402|In the counting qubits, all values of x are in superposition. The peaks appear because two values that are r apart have the same remainder. So the final state is one state, and their two amplitudes add up, and then we take the square.
+403|Now add the leftover bits. One and seven have the same remainder, but the steps of the computation are different, so the leftover bits are different. The two states are now orthogonal, so they do not interfere.
+404|This is a simulation for the number twenty-one. With the uncomputation we see six peaks. If we leave the bits, every one of the five hundred and twelve outcomes has the same probability. The step has disappeared completely!
+405|Its physical meaning: information that stays anywhere cancels the interference, even if nobody looks at it. So the circuit must undo the computation of its intermediate steps.
+9405|Uncomputation.
+406|And uncomputation is not a measurement, and it is not writing a zero into the qubit. The gates are unitary, and they erase nothing. We have to compute the same bit a second time, from what is still with us, and then flip it back to zero.
+407|Here is a beautiful remark. If we subtracted fifteen, the remainder is smaller than the number that we added. If we did not subtract it, it is not smaller. So we compare the remainder with this number, and know the bit.
+408|In the first example, nine is smaller than eleven, so we did subtract. In the second, eleven is larger than seven, so we did not. A second comparison, and the work qubit always goes back to zero.
+501|What do we want now? We have the product in a second register. But the old number is still in the first register. This is a trace too!
+502|We swap the two registers. Then we use the inverse multiplication. Seven times thirteen is ninety-one, and its remainder is one. So multiplying by thirteen inverts multiplying by seven.
+9502|The inverse.
+503|So we compute the old number from the new one, and subtract it from the second register, and it becomes zero. Every multiplication gate therefore has two rounds of additions: one computes, and one brings the register back to zero.
+504|Now we count the qubits. For a number of n bits we need n qubits for the number, n plus one for the sum, a work qubit, and a counting qubit. The total is two n plus three.
+505|Pause the video and think. How many qubits for the number thirty-five? And how many for a lock of two thousand and forty-eight bits?
+506|Fifteen qubits for the first, and the device has one hundred and thirty-three! And four thousand and ninety-nine for the lock. So the number of qubits is not the problem of the device.
+601|What do we want now? We want to count the gates, for there lies the solution of the riddle.
+602|The lock needs about four thousand multiplications. In every multiplication there are about four thousand additions, because it has two rounds. So the number of additions is about seventeen million.
+603|In every addition, with taking the remainder and uncomputing, there are about five thousand Toffoli gates. The total is about eighty-six billion gates!
+604|Gates have rare errors. p is the probability of an error in one gate, and G is the number of gates. So the probability that all of them succeed is: one minus p, all to the power G.
+605|The product of p and G is the mean number of errors in one run. With one in a thousand and a thousand gates, we succeed in thirty-seven of every hundred runs. With ten thousand gates, in fewer than five of every hundred thousand!
+606|Our circuit for the number thirty-five has about seventeen thousand gates. The researchers shortened their circuits a lot, but the errors of the device are about three in every thousand. So the effect was lost at six bits.
+607|This is the solution of the riddle. The device does not lack qubits. It lacks the number of gates that it can carry out before the first error happens.
+608|Pause the video and think. We want eighty-six billion gates to succeed together. What error can we allow in each gate?
+609|About one in a hundred billion. The large devices of today make an error about once in every thousand gates. The gap is tens of millions of times!
+701|What do we want now? We want a qubit more accurate than the qubits that it is made of.
+702|The idea is to spread one qubit over a large group. If some of them fail, the rest reveal it and we repair it. We call the group a logical qubit, and its parts physical qubits.
+9702|A logical qubit, made of physical qubits.
+703|It is like spelling a name on a noisy telephone. We repeat and compare, and the listener understands the name. But a quantum state cannot be copied, so how do we do that? This is a debt that we pay in the lectures from Lecture 24 on.
+704|Today we take only the result. With one error in a thousand in each gate, and one thousand three hundred and fifty qubits in the group, the error in each round of checks becomes one in a million billion.
+705|What matters is that the error falls faster than the size grows. We add about two hundred qubits to the group, and the error falls about ten times. But this holds only if the qubits are good from the beginning.
+706|In 2025, Craig Gidney of Google computed the size of the whole machine: about fourteen hundred logical qubits, fewer than a million physical qubits, and less than a week of work.
+707|Most of these qubits keep the exponent and wait, so he stored them in smaller groups. The rest work in the computation, or make special states for the Toffoli gates.
+708|And see how the estimate fell. In 2012, a billion qubits. In 2019, twenty million. Then fewer than a million. And in 2026, about a hundred thousand, with other codes that are harder to build.
+709|The laws of quantum mechanics did not change. The methods of computing and correcting became better. All of these are estimates. Nobody has built this machine, and the devices of today are much smaller.
+801|What do we want now? We want to know what this means for our messages.
+802|Imagine a message that must stay secret for twenty years. Anyone can record it today while it is locked, then open it when the machine is built. So the danger begins years before the machine.
+803|The solution is locks from other problems, for which we know no fast quantum algorithm. The first American standards for them were published in August 2024. They run on ordinary computers.
+9803|Post-quantum cryptography.
+804|According to the American plan, the old locks are not allowed after 2035. We return to this race in the last unit.
+805|Shor's algorithm has a lesson more important than locks. If a problem has a pattern that repeats, interference can reveal it. But most problems do not have this pattern.
+901|What do we want now? We want to test the circuit gate by gate.
+902|The first program builds the multiplication gate from rotations and small gates. We tried it with fifteen, twenty-one and thirty-five. It gave the right remainder for every number, and all the work qubits returned to zero.
+903|The second leaves the leftover bits as they are. All the peaks disappear, as we saw.
+904|The third puts random errors after the gates, and runs the algorithm for the number fifteen. We count the outcomes that fall on the peaks.
+905|If no gate fails: a hundred out of a hundred. With one error in every thousand gates: eighty-five. With three in every thousand: sixty-six. The random device gives fifty. So the effect is lost little by little.
+906|The fourth counts the gates. The count agrees with the law for every size that we tried.
+951|This is the whole board. It has three ideas that we want to stay with you.
+952|First: addition is a turn of phases. Its physical meaning: shifting a wave turns the phase of every frequency in it by its own angle.
+953|Second: the circuit must undo the computation of its steps. Its physical meaning: every trace that stays tells the paths apart, and so it cancels the interference.
+954|Third: the power of a device is the number of gates it carries out before the first error, not the number of its qubits. Its physical meaning: the interference must survive until the last gate.
+955|We return to the ledger of debts. We paid two debts: we built the multiplication gate, and computed the size of the machine that opens a lock. The new debt: how do we correct errors without copying the state?
+957|Answer from memory. Why do we multiply a second time, by the inverse number?
+958|So that the register of the old number goes back to zero. If it stayed, the interference would disappear, and with it the step r.
+959|And why does a device with a hundred qubits not factor a number of six bits?
+960|Because the circuit has thousands of gates, and the errors cancel the interference before it ends.
+961|Three papers today. The first is Beauregard's circuit, with the multiplication gate. The second is Gidney's estimate. The third is the experiment on the device with which we began.
+962|In the next lecture, we search in a list that has no pattern and no repetition. We ask: how much does interference gain when nothing repeats? This is Grover's algorithm.
+963|Until we meet again.
