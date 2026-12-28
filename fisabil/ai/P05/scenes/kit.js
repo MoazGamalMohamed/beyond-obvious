@@ -5,7 +5,7 @@ export { BAD, OK, PAPER, INK, w, X, code, plot } from '../../L05/scenes/kit.js';
 export { person } from '../../L01/scenes/kit.js';
 export { curve } from '../../L04/scenes/kit.js';
 export { graph, law, pts, field, coil, truth } from '../../L10/scenes/kit.js';
-setChain([A`فحص جوابه موجب`, A`خسارة بلا قيمة صغرى`, A`برنامج ومن يفحصه`, A`منحنى يمرّ بكلّ شيء`, A`لماذا نقسم على {m|4}؟`, A`نموذج يحفظ ونصلحه`]);
+setChain([A`فحص نتيجته موجبة`, A`خسارة بلا قيمة صغرى`, A`برنامج وفحص تدرّجه`, A`منحنى يمرّ بكلّ النقاط`, A`لماذا نقسم على {m|4}؟`, A`كم بارامترًا نختار؟`]);
 export const DA = K.c, LI = K.y, KN = K.o, ER = K.r, SP = K.p, GO = K.g;
 // the head of a problem: its number in a gold disc and its name
 export const head = (n, m, id) => { const k = pop(id, 'w1', .5); if (k > 0) { dot(1790, 190, 52 * k, K.y); num(n, 1790, 215, 78 * k, { al: 'c', c: '#22303a' }); } wr(m, 1705, 215, 88, id, 'w2', { c: K.y }); };

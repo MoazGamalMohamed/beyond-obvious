@@ -1,16 +1,16 @@
 # Problem video 5 (Lectures 9 and 10), texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
-TITLE: الفحص موجب، والأغلب أنّك سليم! ستّ مسائل محلولة | الذكاء الاصطناعي من الصفر، مسائل 5
-TITLE (en): The test is positive, and you are probably healthy: six problems | AI from Zero, Problems 5 (in Arabic)
+TITLE: الفحص موجب، والأغلب أنّك سليم: مسائل محلولة | الذكاء الاصطناعي من الصفر، مسائل 5
+TITLE (en): Positive test, probably healthy: six problems | AI from Zero, Problems 5 (in Arabic)
 
-ستّ مسائل من المحاضرتين التاسعة والعاشرة، نحلّها كاملة سطرًا بعد سطر، ونشرح كلّ معادلة: لماذا يخطئ الفحص الجيّد حين يكون المرض نادرًا، وكيف تصير قاعدة بايز عصبونًا، ومتى لا تكون للخسارة قيمة صغرى، وكيف نتأكّد أنّ برنامجنا يحسب التدرّج الصحيح، ولماذا نقسم على n-1، وكيف نصلح نموذجًا يحفظ أمثلته ولا يتعلّم القاعدة.
+ستّ مسائل من المحاضرتين التاسعة والعاشرة، نحلّها كاملة سطرًا بعد سطر، ونشرح كلّ معادلة: لماذا تكون أكثر النتائج الموجبة لفحص جيّد خاطئة حين يكون المرض نادرًا، وكيف تصير قاعدة بايز عصبونًا، ومتى لا تكون للخسارة قيمة صغرى، وكيف نتأكّد أنّ برنامجنا يحسب التدرّج الصحيح، ولماذا نقسم على n-1، وكيف نختار عدد البارامترات حتّى لا يحفظ النموذج أمثلته.
 
 بعد كلّ سؤال أوقفوا الفيديو وجرّبوا وحدكم.
 
 المسائل:
 1. فحص موجب لمرض نادر: بالعدّ، ثمّ بقاعدة بايز (Bayes' rule)، ثمّ بعصبون واحد
 2. الانحدار اللوجستيّ (logistic regression) بمثالين: خطوتان باليد، وخسارة بلا قيمة صغرى، والجزاء (penalty)
-3. العظمى اللينة (softmax) في خمسة أسطر، وفحص التدرّج (gradient check)
-4. منحنى لاغرانج (Lagrange interpolation) يمرّ بكلّ النقاط، ولا يكفي للتنبّؤ
+3. العظمى الليّنة (softmax) في خمسة أوامر، وفحص التدرّج (gradient check)
+4. استكمال لاغرانج (Lagrange interpolation) يمرّ بكلّ النقاط، ولا يكفي للتنبّؤ
 5. لماذا نقسم على n-1: درجات الحرّيّة (degrees of freedom)، مع البرهان
 6. اختيار عدد البارامترات بمجموعة التحقّق (validation set)، عشرين ألف مرّة
 
@@ -22,14 +22,14 @@ TITLE (en): The test is positive, and you are probably healthy: six problems | A
 #الذكاء_الاصطناعي #تعلم_الآلة #إحصاء
 
 === EN ===
-Six problems from Lectures 9 and 10, solved completely, line by line, with every equation explained: why a good test is mostly wrong when the illness is rare, how Bayes' rule becomes a neuron, when a loss has no minimum, how to make sure that a program computes the right gradient, why we divide by n-1, and how to repair a model that memorizes its examples.
+Six problems from Lectures 9 and 10, solved completely, line by line, with every equation explained: why most positive results of a good test are false when the illness is rare, how Bayes' rule becomes a neuron, when a loss has no minimum, how to make sure that a program computes the right gradient, why we divide by n-1, and how to choose the number of parameters so that the model does not memorize its examples.
 
 After every question pause the video and try it yourself.
 
 The problems:
 1. A positive test for a rare illness: by counting, by Bayes' rule, and by a single neuron
 2. Logistic regression with two examples: two steps by hand, a loss without a minimum, the penalty (weight decay)
-3. Softmax in five lines, and the gradient check
+3. Softmax in five instructions, and the gradient check
 4. Lagrange interpolation passes through every point, and that is not enough for a prediction
 5. Why we divide by n-1: degrees of freedom, with the proof
 6. Choosing the number of parameters with a validation set, twenty thousand times
