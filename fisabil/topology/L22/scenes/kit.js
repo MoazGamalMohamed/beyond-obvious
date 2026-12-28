@@ -5,7 +5,7 @@ import { blend, shade } from '../../L21/scenes/kit.js';
 import { cloth3 as cloth, add, view } from 'space';
 export * from '../../L21/scenes/kit.js'; export { SIM };
 export const KZ = K.g, LOWS = '#3fb2dc', UPPS = '#b48cff', ODD = K.y, EVEN = '#9fd3ea', CRY = '#2c5d70', GLOW = '#ffc845', FOIL = '#c9d3d9', COCOA = '#6b3f22', NORTH = '#ff6a52', SOUTH = '#6fa8e8';          // third momentum; the two slices; answers; crystal; the wrapper that carries; chocolate; the two charges
-setChain([A`المكعّب`, A`السياج`, A`المخروط`, A`النصف`, A`في المختبرات`]);
+setChain([A`مكعّب الزخم`, A`كفاف فيرمي`, A`مخروط واحد`, A`نصف مواصلة هول`, A`في المختبرات`]);
 const BY = new Map(), raw = t => { let d = BY.get(t.d); if (!d) BY.set(t.d, d = Uint8Array.from(atob(t.d), c => c.charCodeAt(0))); return d; };
 export const cellOf = t => { const d = raw(t), s = t.shape, p = 1 / t.power; return (...i) => { let k = 0; for (let j = 0; j < s.length; j++) k = k * s[j] + i[j]; return (d[k] / 255) ** p * t.top; }; };
 // ---------- the cube of the three momenta; its corners stand at +-1, z = the third momentum ----------
