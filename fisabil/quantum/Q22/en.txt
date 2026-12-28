@@ -1,0 +1,97 @@
+1|In 2011, researchers at MIT published an experiment on a qubit made of superconducting metal. They put it in a superposition, and then left it alone for a while.
+2|Then they measured: is the superposition still there? The signal was large at the start. Then it shrank little by little, and after seven microseconds almost nothing of it was left.
+3|So the superposition seems to be lost. But they repeated the experiment and added one thing: a short pulse in the middle of the wait.
+4|And the signal came back! A part of it was still there after thirty microseconds.
+5|This is today's puzzle. What a qubit has lost, a pulse cannot bring back. So was the superposition there the whole time, without us seeing it?
+6|And we owe two answers from earlier lectures: how long does a superposition last in a real qubit? And what ends it?
+7|First we measure how long the qubit stays in level one. Then we understand how its phase is lost, and how we bring it back. And at the end we write a short list of all possible errors.
+101|What do we want now? We want to know how long the qubit stays in level one.
+102|We raise it to one with a pulse, wait for a time that we choose, and measure it. We find one, or we find zero because it has fallen. We repeat this thousands of times and calculate the fraction of ones.
+103|In a single run we do not know when it falls. But the fraction goes down with time on a smooth curve.
+104|We understand the shape of the curve from one idea: the qubit carries no clock. The probability that it falls in the next microsecond does not depend on the time that has passed.
+105|Suppose that ninety out of every hundred are still in one after a microsecond. Then ninety percent of these are still there after the next. Each time we multiply by the same number, and this is an exponential function.
+106|The time that describes it is called the relaxation time. We write it as T one.
+9106|The relaxation time, T one.
+107|The equation is short: the probability of one is e to the minus time over T one. After T one, thirty-seven percent are left. In today's experiment, T one is twelve microseconds.
+108|Pause the video and think. A whole T one has passed, and the qubit is still in one. How much longer does it stay, on average?
+109|T one again! Because the probability does not depend on the past. A radioactive nucleus does the same. But where does the energy go?
+201|What do we want now? We want to know why the qubit falls, and what sets T one.
+202|Around the qubit there are many things that can oscillate: waves in the wires, vibrations in the material, and small defects in the insulating layer. We call all of them the environment, and each one of them is a mode.
+9202|The environment, and its modes.
+203|We start with an environment that has only four modes, with frequencies close to the frequency of the qubit. The energy goes to them, and then most of it comes back.
+204|And now two thousand modes. The phase of every mode turns at a different speed. So the amplitudes never meet again in one phase, and the energy does not come back.
+205|Now we calculate how fast the qubit falls. The probability that a nearby mode takes the energy grows like the square of the time. But the range of nearby frequencies narrows like one over the time. So the sum of the probabilities grows like the time itself.
+206|And this is the constant rate: the square of the coupling strength, times the number of modes at the frequency of the qubit. The name of this law is Fermi's golden rule.
+9206|Fermi's golden rule.
+207|It tells us how to make T one longer: have fewer modes. The researchers in Princeton used purer materials, and surfaces with fewer defects. T one in their best qubit went above one and a half milliseconds.
+208|All of this was about level one. What happens to a superposition?
+301|What do we want now? We want to know what falling does to a superposition.
+302|Imagine a perfect detector beside the qubit. If the qubit falls, a photon comes out, and we hear a click. After the click we know the state: zero. So the superposition is over.
+303|Pause the video and think. And if we waited and heard nothing, is the state the same as before?
+304|No! We wait for a bus, and we do not know whether it runs today. The more time passes without a bus, the more likely it is that it does not run. So silence is information too.
+305|The same happens here. The more time passes without a click, the smaller the amplitude of one, and the larger the amplitude of zero. So the Bloch vector climbs towards the upper pole, and it stays on the surface.
+306|In 2019, researchers at Yale used this idea. They followed a quantum jump while it was happening, and their sign for it was that the clicks had stopped.
+307|Now we take the average over all runs. In the probability of one, its amplitude is squared. But in the coherence, the amplitude of one appears only once. So the coherence falls at half the rate.
+308|We know the coherence time from before; its symbol is T two. And this is its first limit: it is not longer than twice T one.
+9308|The coherence time, T two.
+309|Back to the experiment. Twice T one is twenty-four microseconds. But the first signal shrank in two and a half. So there is another reason.
+401|What do we want now? We want to know why the phase is lost so fast.
+402|We start with how it is measured. A quarter-turn pulse puts the Bloch vector on the equator of the sphere. Then we wait, and the vector turns. Then a second pulse turns the phase into a probability. This is Ramsey's experiment.
+9402|Ramsey's experiment.
+403|The speed of the turning is the frequency of the qubit. If the frequency differs a little from run to run, the vector arrives at a different angle each time.
+404|And why does it differ? On the surface of the metal there are small defects that have a magnetic moment. Each of them flips from time to time, so the flux in the circuit changes, and the frequency changes with it. This is flux noise.
+9404|Flux noise.
+405|It is like runners who started together. Each has a constant speed, slightly different from the speed of the others. After a while you find them everywhere on the track. And nobody has stopped!
+406|So what shrank is the average of the vectors. In a single run, the vector is still on the surface, and the superposition is complete. We just do not know its angle.
+407|Now we calculate the average. If the error of the frequency is constant within one run, and its standard deviation is sigma, then the error of the angle is sigma times the time. The average falls on a curve like a bell, because the exponent holds the square of the time.
+408|If the noise is fast, the error changes its sign many times, and parts of it cancel. So the phase is lost more slowly than before, on an exponential curve. And we add the two rates: the rate of falling, and the rate at which the phase is lost.
+409|Pause the video and think. The runners have spread over the track, and we do not know the speed of any of them. How do we bring them together again?
+410|In the middle of the time we ask all of them to turn around. The fastest has gone further, but he also comes back faster. So they reach the starting line together!
+501|What do we want now? We want to do the same thing with the qubit.
+502|In the middle of the time, we send a half-turn pulse about the x axis. The vector that was ahead by an angle is now behind by it. And the one that was behind is now ahead.
+503|The speed of each vector has not changed. So the fast one catches up with the others, and at the end all of them meet. This is called the echo. Hahn found it in 1950, with the nuclei of atoms.
+9503|The spin echo.
+504|The calculation is one line. In the first half: the error delta, times half the time. The pulse turns its sign over. In the second half the same amount is added. So the sum is zero, whatever delta is.
+505|And this solves the puzzle. The superposition was not lost. In every run it had a definite phase, which we did not know. The pulse cancelled what we did not know.
+506|But the echo does not bring back a fall. The energy went out to the environment, and the knowledge of the state went with it. So the limit remains: twice T one is twenty-four. The experiment reached twenty-three.
+507|So there are two kinds of loss. A phase that we do not know, which we can bring back. And information that has reached the environment, which we cannot collect again.
+601|What do we want now? We want to keep the phase even if the frequency changes during the wait.
+602|If a runner changes his speed after turning around, he does not arrive with the others. So we make them turn around many times, with short times in between, in which the speed does not change much.
+603|And this is what the experiment did. The researchers chose a setting where the effect of the flux is large. The phase lasted about a quarter of a microsecond. With ten pulses, three. And with two hundred and fifty pulses, more than twelve!
+604|So the pulses work like a filter. What changes more slowly than they do is cancelled, and what changes faster cancels itself. Only the noise whose frequency matches the frequency of the pulses has an effect.
+9604|A filter.
+605|And here the qubit becomes a measuring instrument. We change the number of pulses, and learn the strength of the noise at every frequency. The researchers found that it goes down roughly like one over the frequency.
+606|The explanation is many defects. Some flip once a second, and some millions of times. The slow ones leave a larger error, because they stay on the same side for a longer time.
+701|What do we want now? We want a list of everything that can happen to the qubit.
+702|The errors seem endless: a fall, a lost phase, a small rotation by any angle. But every matrix for one qubit is a sum of four: the identity matrix I, and X, Y and Z.
+703|So whatever the environment does, we write the result as four terms. In the first, the qubit has not changed. In the second X has acted, in the third Y, and in the fourth Z. And each term comes with a state of the environment.
+704|X swaps zero and one. Z turns over the sign of one. And Y does both. So if we know which of them happened, we apply it once more and cancel it.
+705|And a Bell pair tells us. We leave one of the two qubits to the noise, and protect the other. Then we measure the pair in the four Bell states, as we did in teleportation. Each of the four errors has its own outcome.
+706|We calculate the probabilities from the two times alone. T one gives the probability of X and of Y, which are equal. T two adds the probability of Z. And after a long time the four are equal: a quarter for each.
+707|Pause the video and think. The qubit has turned by mistake, by only one degree. Which of the four terms describes it?
+708|Two terms together: a large amplitude for I, and a small amplitude for X. And when we measure which error happened, we find one of them: nothing most of the time, or a full flip on rare occasions. So three errors are enough!
+801|What do we want now? We want to compare circuits with other qubits.
+802|The first is a charged atom. We put it in a vacuum, and electric fields hold it. There is no material around it to change its frequency. In Beijing, the superposition of a single ion lasted more than an hour!
+9802|A trapped ion.
+803|The second is a neutral atom, held by laser light. At Caltech they held more than six thousand atoms together, and the superposition lasted about thirteen seconds.
+9803|A neutral atom.
+804|A circuit lasts about a millisecond. So why do we use it? Because what matters is the number of gates that we carry out before the state is lost. And a gate between two circuits is thousands of times faster than a gate between two ions.
+805|We divide the time by the time of one gate. For ions and atoms, about fifty million. For circuits, about fifty thousand. But atoms are moved from place to place between gates, and moving is slower than the gate. So each kind has its advantage.
+806|And Shor's algorithm for a large number needs billions of gates. So a longer time will not be enough. We need to correct the errors during the calculation.
+901|What do we want now? We want to test these laws with programs that do not use them.
+902|The first program solves Schrödinger's equation for the qubit and two thousand modes. The probability went down along the exponential curve, and the difference is less than three in a thousand.
+903|The second follows twenty thousand qubits, one by one, with a detector. Each of them jumps at a random moment. But the average is smooth, and the coherence falls at half the rate.
+904|The third goes back to the experiment. From the paper we take the strength of the noise and T one. Then we let a hundred and twenty defects flip at random, and send the pulses. The times came out close to the measured ones, from one pulse to two hundred and fifty.
+905|And the fourth measures forty thousand pairs in the Bell states. The number of each error equals what we calculated from T one and T two.
+951|This is the whole board. It holds three ideas that we want to stay with you.
+952|First: the qubit falls because the environment takes its energy. The physical meaning: the energy spreads over very many modes, so it does not come back.
+953|Second: the phase is lost because the frequency changes. The physical meaning: the phase is there and we do not know it, and this is why the echo can bring it back.
+954|Third: every error is written with X, Y and Z. The physical meaning: the environment does many things, but the qubit has only three errors.
+955|Back to the ledger of debts. We paid two: how long the coherence lasts, and what ends it. The new debt: how do we know which error happened, without measuring the qubit and ending its superposition?
+957|Answer from memory. Why did the pulse bring the signal back?
+958|Because it turned the error over in the middle of the time. So the second half cancelled what the first half had done.
+959|And why is T two not longer than twice T one?
+960|Because the fall ends the superposition too. The amplitude of one appears in the coherence only once, so the coherence falls at half the rate of the probability.
+961|Today's papers are three. The first is Hahn's paper on the echo. The second is today's experiment, from MIT. And the third is from Yale, on the quantum jump.
+962|We know how long the state lasts. But an algorithm is many gates, and the error of a good gate is much smaller than the error of the measurement itself. How do we measure something smaller than the error of our instrument? That is our next lecture.
+963|Until we meet again.

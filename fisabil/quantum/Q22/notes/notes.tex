@@ -1,0 +1,355 @@
+% notes.tex: written notes of Lecture 22 (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الحوسبة الكمّيّة، المحاضرة 22}}\fancyhead[L]{\small\textarabic{زمن الاسترخاء وزمن الترابط}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\md}[1]{\ (\mathrm{mod}\ #1)}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries كم يعيش الكيوبت؟ ولماذا يفقد حالته؟}\\[7pt]{\large الحوسبة الكمّيّة (\en{Quantum computing})، المحاضرة 22: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+صنعنا في المحاضرة السابقة كيوبتًا من دارة. واليوم نقيس كم تبقى حالته، ونفهم ما الذي ينهيها، ونعيد ما يمكن أن يعود منها.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.8cm}>{\raggedleft\arraybackslash}p{7.2cm}>{\raggedleft\arraybackslash}p{3.5cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+0 & هل ضاع التراكب حقًّا؟ & وضعنا اللغز: نبضة واحدة أعادت الإشارة & كم يبقى الكيوبت في المستوى $1$؟\\
+1 & كم يبقى في المستوى $1$؟ & ينزل على منحنى أسّيّ زمنه $T_1$ (المبرهنة \ref{thm:exp}) & من يأخذ الطاقة؟\\
+2 & من يأخذها؟ & أنماط كثيرة في البيئة، فلا تعود (المبرهنة \ref{thm:fermi}) & ماذا يحدث للتراكب؟\\
+3 & ماذا يفعل النزول بالتراكب؟ & ينقص الترابط بنصف السرعة، فـ$T_2\le2T_1$ (المبرهنة \ref{thm:silence}) & فلماذا كان الزمن المقيس أقصر؟\\
+4 & لماذا يضيع الطور؟ & التردّد يختلف من مرّة إلى مرّة (المبرهنة \ref{thm:phase}) & هل يعود؟\\
+5 & كيف نعيده؟ & بنبضة نصف لفّة في منتصف الزمن (المبرهنة \ref{thm:echo}) & وإذا تغيّر التردّد أثناء الانتظار؟\\
+6 & كيف نحمي الطور؟ & بنبضات كثيرة تعمل مثل مرشّح (المبرهنتان \ref{thm:filter} و\ref{thm:tele}) & ما قائمة الأخطاء كلّها؟\\
+7 & ما الأخطاء الممكنة؟ & ثلاثة: $X$ و$Y$ و$Z$ (المبرهنتان \ref{thm:pauli} و\ref{thm:prob}) & والكيوبتات الأخرى؟\\
+8 & كم بوّابة ننفّذ؟ & من عشرات الآلاف إلى عشرات الملايين & هل القوانين صحيحة؟\\
+9 & ماذا يجد الحاسوب؟ & تتّفق البرامج مع المبرهنات ومع القياس & كيف نقيس خطأ بوّابة؟ (المحاضرة 23)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: متّجه بلوخ (المحاضرة 2)، والدوران بالنبضات (المحاضرتان 3 و4)، ومصفوفة الكثافة والترابط (المحاضرة 12)، والترانزمون (المحاضرة 21).
+
+\textbf{الرموز.} $t$ زمن الانتظار، و$f_{01}$ تردّد الكيوبت. و$P_1$ احتمال المستوى $1$، و$T_1$ زمن الاسترخاء (\en{relaxation time}). و$\rho_{01}$ الترابط، وهو العنصر خارج القطر في مصفوفة الكثافة، و$T_2$ زمن الترابط (\en{coherence time})، و$T_\varphi$ زمن ضياع الطور وحده. و$g$ شدّة الاقتران بين الكيوبت ونمط واحد من البيئة، بوحدة التردّد، و$D$ عدد الأنماط في وحدة التردّد. و$\delta$ خطأ تردّد الكيوبت، و$\sigma$ انحرافه المعياريّ، و$\varphi$ خطأ الطور. و$N$ عدد نبضات نصف اللفّة. و$S(f)$ قوّة الضجيج عند التردّد $f$. و$p_I$ و$p_X$ و$p_Y$ و$p_Z$ احتمالات الأخطاء.
+
+\section{لغز: إشارة ضاعت ثمّ عادت}\label{sec:puzzle}
+\want{أن نفهم نتيجة تجربة.}
+\fig{.50}{paper}{تجربة عام 2011. النقاط: القياس، قرأناها من أشكال الورقة \cite{bylander2011}، واخترنا وحدة الإشارة بحيث تبدأ من $1$. (\en{a}) نبضتا ربع لفّة، بينهما الزمن $t$، والخطّ ملاءمة للنقاط. (\en{b}) المربّعات: احتمال المستوى $1$. والدوائر: التجربة (\en{a}) مع نبضة نصف لفّة في منتصف الزمن. والخطوط من الأزمنة التي في الورقة: $T_1=12\ \mu\mathrm s$ و$T_2=23\ \mu\mathrm s$، والخطّ المنقّط الحدّ $2T_1=24\ \mu\mathrm s$.}{fig:paper}
+وضع بيلاندر وآخرون كيوبتًا فائق التوصيل في تراكب، وتركوه وحده الزمن $t$، ثمّ قاسوه \cite{bylander2011}. في الشكل \ref{fig:paper}(\en{a}) لا يبقى من الإشارة شيء تقريبًا بعد $7\ \mu\mathrm s$. ثمّ أضافوا نبضة نصف لفّة في منتصف الزمن. وفي الشكل \ref{fig:paper}(\en{b}) يبقى أكثر من ربع الإشارة بعد $30\ \mu\mathrm s$.
+
+\textbf{اللغز.} ما ضاع من الكيوبت لا تعيده نبضة. فهل كان التراكب موجودًا طوال الوقت، ونحن لا نراه؟
+
+\section{الخطوة الأولى: كم يبقى في المستوى الأعلى؟}\label{sec:relax}
+\want{منحنى الاحتمال مع الزمن.}
+نرفع الكيوبت إلى $\ket1$، وننتظر الزمن $t$، ثمّ نقيسه. ونعيد ذلك آلاف المرّات، ونحسب نسبة النتيجة $1$.
+\begin{thm}[نزول بلا ذاكرة]\label{thm:exp}
+إذا كان احتمال النزول في الزمن القصير $\dd t$، لكيوبت ما زال في $\ket1$، يساوي $\frac{\dd t}{T_1}$، مهما كان الزمن الذي مضى، فإنّ
+\begin{equation}
+P_1(t)=\ee^{-t/T_1},\label{eq:exp}
+\end{equation}
+ومتوسّط زمن البقاء $T_1$. ومن بقي حتّى الزمن $s$ يبقى بعده $T_1$ في المتوسّط أيضًا.
+\end{thm}
+\begin{proof}
+$P_1(t+\dd t)=P_1(t)\left(1-\frac{\dd t}{T_1}\right)$. أي $\frac{\dd P_1}{\dd t}=-\frac{P_1}{T_1}$، وحلّها \eqref{eq:exp}. واحتمال النزول بين $t$ و$t+\dd t$ هو $P_1\frac{\dd t}{T_1}$، فالمتوسّط $\int_0^\infty t\,\ee^{-t/T_1}\frac{\dd t}{T_1}=T_1$. وأخيرًا $\frac{P_1(s+t)}{P_1(s)}=\ee^{-t/T_1}$، وهو لا يتبع $s$.
+\end{proof}
+\mean{لا يحمل الكيوبت ساعة. وهذا ما تفعله نواة مشعّة أيضًا. بعد $T_1$ يبقى $\frac1\ee=0.37$ من الكيوبتات في المستوى $1$. وفي تجربة 2011 كان $T_1=12\pm1\ \mu\mathrm s$.}
+\nextstep{نبحث عن سبب الاحتمال الثابت.}
+
+\section{الخطوة الثانية: البيئة}\label{sec:env}
+\want{أن نحسب $T_1$ من الأشياء التي حول الكيوبت.}
+حول الكيوبت موجات في الأسلاك، واهتزازات في المادّة، وعيوب صغيرة في الطبقات العازلة. نسمّيها كلّها البيئة (\en{environment})، وكلّ شيء فيها يتذبذب بتردّد واحد نمط (\en{mode}). في الشكل \ref{fig:env} يعطي الكيوبت طاقته $hf_{01}$ لأحد هذه الأنماط.
+\fig{.62}{sketch1}{الكيوبت إلى اليسار، وأنماط البيئة إلى اليمين، وعددها $D$ في وحدة التردّد. شدّة الاقتران بكلّ نمط $g$. وبعد الزمن $t$ تأخذ الطاقة الأنماط التي في عرض $\frac1t$ حول تردّد الكيوبت.}{fig:env}
+\begin{thm}[قاعدة فيرمي الذهبيّة، \en{Fermi's golden rule}]\label{thm:fermi}
+إذا كانت الأنماط متقاربة، والاقتران بها $g$ متساويًا وضعيفًا، فمعدّل النزول ثابت:
+\begin{equation}
+\frac1{T_1}=(2\pi g)^2D .\label{eq:fermi}
+\end{equation}
+\end{thm}
+\begin{proof}
+نبدأ من $\ket1$ والبيئة فارغة. سعة أن يأخذ الطاقة نمط يبعد تردّده $\Delta$ عن $f_{01}$ هي، حين تكون صغيرة،
+\[
+c_\Delta(t)=-2\pi\ii g\int_0^t\ee^{-2\pi\ii\Delta s}\,\dd s,\qquad |c_\Delta|^2=(2\pi g)^2t^2\left(\frac{\sin\pi\Delta t}{\pi\Delta t}\right)^2 .
+\]
+هذا منحنى ارتفاعه يزيد مثل $t^2$، وعرضه ينقص مثل $\frac1t$. ونجمع على الأنماط: $\int D\,|c_\Delta|^2\,\dd\Delta=(2\pi g)^2D\,t$، لأنّ $\int\left(\frac{\sin\pi\Delta t}{\pi\Delta t}\right)^2\dd\Delta=\frac1t$. فالاحتمال يزيد مثل الزمن نفسه، والمعدّل ثابت. وللأزمنة الطويلة تنقص سعة الكيوبت $c$ أيضًا، ومعادلتها
+\[
+\dot c(t)=-(2\pi g)^2\int_0^t\dd s\,c(s)\int D\,\ee^{-2\pi\ii\Delta(t-s)}\,\dd\Delta=-\frac{(2\pi g)^2D}2\,c(t),
+\]
+لأنّ التكامل على $\Delta$ يعطي دالّة دلتا $\delta(t-s)$، ونصفها فقط داخل المجال. فـ$|c|^2=\ee^{-(2\pi g)^2Dt}$.
+\end{proof}
+\mean{أربعة أنماط تعيد الطاقة، وألفا نمط لا تعيدها: طور كلّ نمط يدور بسرعة أخرى، فلا تجتمع السعات من جديد في طور واحد. ولإطالة $T_1$ نقلّل $g$ أو $D$. ومع موادّ أنقى وسطوح أنظف وصل ترانزمون في برنستون إلى $T_1=1.68\ \mathrm{ms}$ \cite{bland2025}.}
+
+\textbf{ودرجة الحرارة.} إذا كان في النمط $m$ فوتونًا، زاد معدّل النزول إلى $(m+1)$ مرّة، وصار للصعود معدّل $m$ مرّة. وعند درجة الحرارة $\Theta$ متوسّط $m$ هو $\frac1{\ee^{hf_{01}/k_B\Theta}-1}$، فالنسبة بين الصعود والنزول $\ee^{-hf_{01}/k_B\Theta}$، وهي توزيع بولتزمان. ولهذا نبرّد الكيوبت حتّى تصير $k_B\Theta$ أصغر كثيرًا من $hf_{01}$.
+\nextstep{نعرف الآن ما يحدث للمستوى $1$. فماذا يحدث للتراكب؟}
+
+\section{الخطوة الثالثة: الصمت معلومة}\label{sec:silence}
+\want{أثر النزول في التراكب $\ket\psi=a\ket0+b\ket1$.}
+نتخيّل بجانب الكيوبت كاشفًا كاملًا: كلّ نزول يعطي فوتونًا، وكلّ فوتون يعطي نقرة. بعد النقرة الحالة $\ket0$، وانتهى التراكب. فماذا لو لم نسمع شيئًا؟
+\begin{thm}[كيوبت مع كاشف]\label{thm:silence}
+(أ) احتمال أن يبقى الكاشف صامتًا حتّى الزمن $t$ هو $q=|a|^2+|b|^2\ee^{-t/T_1}$، والحالة بعد الصمت
+\begin{equation}
+\ket{\psi_t}=\frac1{\sqrt q}\left(a\ket0+b\,\ee^{-t/2T_1}\ket1\right).\label{eq:silent}
+\end{equation}
+(ب) والمتوسّط على كلّ المرّات
+\begin{equation}
+\rho_{11}(t)=|b|^2\ee^{-t/T_1},\qquad \rho_{01}(t)=ab^*\,\ee^{-t/2T_1}.\label{eq:damp}
+\end{equation}
+(ج) فزمن الترابط $T_2\le2T_1$، ولو أضفنا إلى ذلك أيّ ضجيج في التردّد.
+\end{thm}
+\begin{proof}
+(أ) في خطوة قصيرة $\dd t$ يقترن الكيوبت بنمط فارغ: $\ket0\ket0\to\ket0\ket0$، و$\ket1\ket0\to\sqrt{1-\frac{\dd t}{T_1}}\,\ket1\ket0+\sqrt{\frac{\dd t}{T_1}}\,\ket0\ket1$. ثمّ نقيس النمط. إذا لم نجد فوتونًا، ضُربت سعة $\ket1$ في $\sqrt{1-\frac{\dd t}{T_1}}$. وبعد خطوات كثيرة تصير ضربًا في $\ee^{-t/2T_1}$. ومربّع طول المتّجه الباقي هو احتمال الصمت $q$. (ب) المرّات الصامتة تعطي $q\ket{\psi_t}\bra{\psi_t}$، وعنصراها $\rho_{11}=|b|^2\ee^{-t/T_1}$ و$\rho_{01}=ab^*\ee^{-t/2T_1}$. والمرّات التي فيها نقرة كلّها $\ket0\bra0$، فلا تضيف إليهما شيئًا. (ج) ضجيج التردّد يضرب $\rho_{01}$ في متوسّط $\ee^{\ii\varphi}$، ومقدار هذا المتوسّط لا يزيد على $1$.
+\end{proof}
+\mean{ننتظر حافلة لا نعرف هل هي تعمل اليوم. كلّما مرّ الوقت ولم تأتِ، زاد احتمال أنّها لا تعمل. وكذلك هنا: كلّما طال الصمت، زاد احتمال المستوى $0$. ويبقى متّجه بلوخ على سطح الكرة، ويصعد نحو القطب الأعلى. وفي الاحتمال سعة المستوى $1$ مربّعة، وفي الترابط سعته مرّة واحدة. ولهذا نصف السرعة.}
+
+في عام 2019 تتبّع مينيف وآخرون قفزة كمّيّة وهي تحدث، وكانت علامتها أنّ نقرات الكاشف توقّفت \cite{minev2019}.
+\nextstep{الحدّ $2T_1=24\ \mu\mathrm s$، والإشارة الأولى نقصت في $2.5\ \mu\mathrm s$. فهناك سبب آخر.}
+
+\section{الخطوة الرابعة: تردّد يتغيّر}\label{sec:phase}
+\want{لماذا يضيع الطور قبل الطاقة.}
+في تجربة رامزي (\en{Ramsey experiment}) نبضة ربع لفّة تضع متّجه بلوخ على خطّ الاستواء. ثمّ يدور المتّجه بتردّد الكيوبت. ثمّ نبضة ربع لفّة ثانية تحوّل الزاوية إلى احتمال. وعلى سطح المعدن عيوب لها عزم مغناطيسيّ، ينقلب كلّ منها من وقت إلى آخر، فيتغيّر الفيض في الدارة، ويتغيّر معه التردّد. وهذا ضجيج الفيض (\en{flux noise}). فإذا كان خطأ التردّد في اللحظة $s$ هو $\delta(s)$، فخطأ الطور
+\begin{equation}
+\varphi=2\pi\int_0^t\delta(s)\,\dd s .\label{eq:phi}
+\end{equation}
+\begin{thm}[ضياع الطور]\label{thm:phase}
+ليكن $\varphi$ غاوسيًّا متوسّطه صفر. فالترابط يُضرب في
+\begin{equation}
+\left\langle\ee^{\ii\varphi}\right\rangle=\ee^{-\frac12\langle\varphi^2\rangle}.\label{eq:gauss}
+\end{equation}
+(أ) ضجيج بطيء: إذا بقي $\delta$ ثابتًا في المرّة الواحدة، وانحرافه المعياريّ $\sigma$، فالعامل $\ee^{-\frac12(2\pi\sigma t)^2}$.
+
+(ب) ضجيج سريع: إذا كان $\langle\delta(s)\delta(s')\rangle=\sigma^2\ee^{-|s-s'|/\tau}$ و$\tau$ أصغر كثيرًا من $t$، فالعامل $\ee^{-t/T_\varphi}$ مع $\frac1{T_\varphi}=(2\pi\sigma)^2\tau$. ومع النزول
+\begin{equation}
+\frac1{T_2}=\frac1{2T_1}+\frac1{T_\varphi}.\label{eq:rates}
+\end{equation}
+\end{thm}
+\begin{proof}
+ليكن $v=\langle\varphi^2\rangle$. فالمتوسّط $\int\frac{\dd\varphi}{\sqrt{2\pi v}}\,\ee^{-\varphi^2/2v+\ii\varphi}$. ونكمل المربّع: $-\frac{\varphi^2}{2v}+\ii\varphi=-\frac{(\varphi-\ii v)^2}{2v}-\frac v2$، فيبقى $\ee^{-v/2}$. (أ) $\varphi=2\pi\delta t$، و$v=(2\pi\sigma t)^2$. (ب) $v=(2\pi)^2\int_0^t\!\!\int_0^t\sigma^2\ee^{-|s-s'|/\tau}\,\dd s\,\dd s'$. ولكلّ $s$ يعطي التكامل على $s'$ المقدار $2\tau$ تقريبًا، فـ$v=2(2\pi\sigma)^2\tau t$. والترابط الكلّيّ جداء العاملين $\ee^{-t/2T_1}$ و$\ee^{-t/T_\varphi}$، فتُجمع المعدّلات.
+\end{proof}
+\mean{عدّاؤون بدؤوا معًا، ولكلّ منهم سرعة ثابتة تختلف قليلًا. بعد وقت نجدهم في كلّ مكان على المضمار، ولم يتوقّف أحد. وكذلك هنا: في المرّة الواحدة المتّجه على السطح والتراكب كامل، والذي نقص هو متوسّط المتّجهات. أمّا الضجيج السريع فيغيّر إشارته مرّات كثيرة، فيلغي بعضه بعضًا، ويضيع الطور أبطأ.}
+\nextstep{إذا كان لكلّ متّجه طور محدّد، فربّما نستطيع أن نجمع المتّجهات من جديد.}
+
+\section{الخطوة الخامسة: الصدى}\label{sec:echo}
+\want{أن نعيد الطور من غير أن نعرف $\delta$.}
+\fig{.86}{sketch2}{إلى اليسار تجربة رامزي: خطأ الطور $\varphi$ في أربع مرّات، لكلّ منها خطأ تردّد ثابت. وإلى اليمين الصدى: نبضة نصف لفّة في الزمن $\frac t2$ تقلب إشارة الخطأ، فتجتمع الخطوط كلّها عند الصفر.}{fig:echo}
+\begin{thm}[الصدى، \en{spin echo}]\label{thm:echo}
+إذا كان $\delta$ ثابتًا في المرّة الواحدة، فنبضة نصف لفّة حول المحور $X$ في الزمن $\frac t2$ تجعل خطأ الطور في النهاية صفرًا، مهما كانت قيمة $\delta$.
+\end{thm}
+\begin{proof}
+الدوران بالزاوية $\varphi$ حول المحور $Z$ هو $R(\varphi)=\ee^{-\ii\varphi Z/2}$. وبما أنّ $XZX=-Z$ فإنّ $X\,R(\varphi)\,X=R(-\varphi)$. والخطأ في كلّ نصف $\varphi_1=2\pi\delta\,\frac t2$. فالتطوّر كلّه $R(\varphi_1)\,X\,R(\varphi_1)=X\,R(-\varphi_1)R(\varphi_1)=X$. ولم يبق فيه أثر لـ$\delta$. وفي الشكل \ref{fig:echo} نرى الخطوط تجتمع.
+\end{proof}
+\mean{نطلب من العدّائين في منتصف الوقت أن يستديروا. الأسرع ابتعد أكثر، لكنّه يعود أسرع، فيصلون معًا إلى خطّ البداية. وجد هان الصدى عام 1950 مع أنوية الذرّات \cite{hahn1950}. وهذا حلّ اللغز: لم يضع التراكب. كان له في كلّ مرّة طور محدّد لا نعرفه.}
+
+\textbf{وما لا يعود.} النزول لا يعيده الصدى، لأنّ الطاقة خرجت إلى البيئة ومعها معرفة الحالة. ولهذا يبقى الحدّ $T_2\le2T_1=24\ \mu\mathrm s$. ووصلت التجربة إلى $23\ \mu\mathrm s$. فعندنا نوعان من الفقد: طور لا نعرفه ونستطيع أن نعيده، ومعلومة وصلت إلى البيئة ولا نستطيع أن نجمعها من جديد.
+\nextstep{وإذا تغيّر $\delta$ أثناء الانتظار؟}
+
+\section{الخطوة السادسة: نبضات كثيرة}\label{sec:filter}
+\want{أن نحمي الطور من خطأ يتغيّر مع الزمن.}
+نرسل $N$ نبضة نصف لفّة في الأزمنة $\frac{(j-\frac12)t}N$، و$j=1,\dots,N$. كلّ نبضة تقلب إشارة الخطأ الذي تجمّع. فنكتب $\varphi=2\pi\int_0^ty(s)\,\delta(s)\,\dd s$، حيث $y(s)=\pm1$ تتبدّل إشارتها عند كلّ نبضة. ونكتب الضجيج مجموع تردّدات: $\langle\delta(s)\delta(s')\rangle=\int S(f)\,\ee^{2\pi\ii f(s-s')}\,\dd f$، والتكامل على كلّ التردّدات الموجبة والسالبة.
+\begin{thm}[النبضات مرشّح]\label{thm:filter}
+\begin{equation}
+\langle\varphi^2\rangle=(2\pi)^2\int S(f)\,|Y_N(f)|^2\,\dd f,\qquad Y_N(f)=\int_0^ty(s)\,\ee^{2\pi\ii fs}\,\dd s,\qquad \int|Y_N(f)|^2\,\dd f=t .\label{eq:filter}
+\end{equation}
+ومع $N$ كبيرة تجتمع $|Y_N|^2$ حول التردّد $f=\frac N{2t}$. فإذا كان الضجيج $S(f)=\frac A{|f|}$ وأهملنا النزول، فالزمن الذي ينقص فيه الترابط إلى $\frac1\ee$ يزيد مثل $\sqrt N$.
+\end{thm}
+\begin{proof}
+نعوّض عن $\delta$ في $\langle\varphi^2\rangle=(2\pi)^2\int_0^t\!\!\int_0^ty(s)y(s')\langle\delta(s)\delta(s')\rangle\,\dd s\,\dd s'$، فيصير التكاملان $Y_N$ ومرافقها. والمساحة $\int|Y_N|^2\dd f=\int_0^ty^2\,\dd s=t$ (مبرهنة بارسيفال). والدالّة $y$ دوريّة زمنها $\frac{2t}N$، فتردّدها الأساسيّ $\frac N{2t}$، وفيه نحو $\frac8{\pi^2}=0.81$ من المساحة، والباقي عند $3$ و$5$ أمثاله. فـ$\frac12\langle\varphi^2\rangle\approx2\pi^2t\,S\!\left(\frac N{2t}\right)=\frac{4\pi^2A\,t^2}N$. ونساويه بـ$1$، فـ$t=\frac{\sqrt N}{2\pi\sqrt A}$.
+\end{proof}
+\mean{ما يتغيّر أبطأ من النبضات تلغيه النبضات، وما يتغيّر أسرع منها يلغي بعضه بعضًا. ولا يبقى إلّا أثر الضجيج الذي تردّده مثل تردّد النبضات. وهنا يصير الكيوبت جهاز قياس: نغيّر $N$، ومن زمن الترابط نعرف $S$ عند $\frac N{2t}$.}
+
+ووجد بيلاندر وآخرون أنّ $S$ ينقص مثل $\frac1{f^{0.9}}$ بين $0.2$ و$20\ \mathrm{MHz}$. ومن أين يأتي هذا الشكل؟
+\begin{thm}[ضجيج من عيوب كثيرة]\label{thm:tele}
+عيب يغيّر التردّد بمقدار $\pm v$، وينقلب في لحظات عشوائيّة بمعدّل $\gamma$، يعطي
+\begin{equation}
+S_\gamma(f)=v^2\,\frac{\gamma}{\gamma^2+\pi^2f^2}.\label{eq:lorentz}
+\end{equation}
+وإذا كانت معدّلات عيوب كثيرة موزّعة بالتساوي على مقياس لوغاريتميّ، فمجموعها $S(f)\propto\frac1{|f|}$.
+\end{thm}
+\begin{proof}
+الجداء $\delta(0)\delta(s)$ يساوي $+v^2$ إذا كان عدد الانقلابات زوجيًّا، و$-v^2$ إذا كان فرديًّا. وعددها يتبع توزيع بواسون بمتوسّط $\gamma|s|$، فالمتوسّط $v^2\ee^{-2\gamma|s|}$. وتحويل فورييه له $v^2\frac{4\gamma}{4\gamma^2+4\pi^2f^2}$. والتوزيع المتساوي على المقياس اللوغاريتميّ وزنه $\frac{\dd\gamma}\gamma$، و$\int_0^\infty\frac{\dd\gamma}\gamma\,\frac\gamma{\gamma^2+\pi^2f^2}=\frac1{2|f|}$.
+\end{proof}
+\mean{عيب ينقلب مرّة في الثانية يبقى في الجهة نفسها زمنًا طويلًا، فيترك خطأ كبيرًا. والسريع يلغي بعضه بعضًا. ومن الاثنين معًا يأتي $\frac1f$.}
+\nextstep{نعود إلى كلّ ما يمكن أن يحدث للكيوبت، ونكتب له قائمة.}
+
+\section{الخطوة السابعة: كلّ الأخطاء من ثلاثة}\label{sec:errors}
+\want{قائمة قصيرة بكلّ الأخطاء الممكنة.}
+\begin{thm}[أربعة حدود تكفي]\label{thm:pauli}
+(أ) كلّ مصفوفة $2\times2$ تُكتب $E=aI+bX+cY+dZ$، حيث $a=\frac12\operatorname{tr}E$، و$b=\frac12\operatorname{tr}(XE)$، و$c=\frac12\operatorname{tr}(YE)$، و$d=\frac12\operatorname{tr}(ZE)$.
+
+(ب) إذا بدأت البيئة من $\ket{e}$، فمهما كان اقترانها بالكيوبت، تصير الحالة
+\begin{equation}
+\ket\psi\ket e\ \longrightarrow\ I\ket\psi\ket{e_I}+X\ket\psi\ket{e_X}+Y\ket\psi\ket{e_Y}+Z\ket\psi\ket{e_Z},\label{eq:four}
+\end{equation}
+وحالات البيئة الأربع لا تتبع $\ket\psi$.
+
+(ج) إذا كان الكيوبت نصف زوج بل $\ket{\Phi^+}=\frac{\ket{00}+\ket{11}}{\sqrt2}$ والنصف الثاني محفوظ، فقياس الزوج في حالات بل الأربع يعطي الحدّ $P$ باحتمال $p_P=\braket{e_P}{e_P}$.
+\end{thm}
+\begin{proof}
+(أ) أثر كلّ من $X$ و$Y$ و$Z$ صفر، ومربّع كلّ منها $I$، وجداء اثنتين مختلفتين منها هو الثالثة مضروبة في $\pm\ii$. فإذا ضربنا $E$ في إحداها وأخذنا الأثر، بقي معاملها وحده مضروبًا في $2$. والمصفوفة $2\times2$ أربعة أعداد، ولها أربعة معاملات. (ب) تطوّر الكيوبت والبيئة مصفوفة واحديّة $U$. ونكتبها كتلًا: $U\ket\psi\ket e=\sum_kE_k\ket\psi\ket k$، حيث $\ket k$ أساس للبيئة. ونكتب كلّ $E_k$ كما في (أ): $E_k=a_kI+b_kX+c_kY+d_kZ$، ونجمع، فـ$\ket{e_I}=\sum_ka_k\ket k$، وهكذا. (ج) الحالات $P\otimes I\ket{\Phi^+}$ هي حالات بل الأربع، ما عدا طورًا مشتركًا، وهي متعامدة (المحاضرة 8). فالقياس يفصل بين الحدود الأربعة، واحتمال كلّ حدّ مربّع طول متّجه البيئة الذي معه.
+\end{proof}
+\fig{.62}{sketch3}{زوج بل يخبرنا أيّ خطأ حدث. نترك أحد الكيوبتين للضجيج، ونحفظ الآخر، ثمّ نقيس الزوج في حالات بل.}{fig:bell}
+\mean{$X$ تبدّل $\ket0$ و$\ket1$، و$Z$ تقلب إشارة $\ket1$، و$Y=\ii XZ$ تفعل الاثنين. والشكل \ref{fig:bell} يبيّن كيف نعرف أيّها حدث. فإذا عرفناه أعدناه مرّة ثانية، وألغيناه.}
+\begin{thm}[الاحتمالات من $T_1$ و$T_2$]\label{thm:prob}
+في كيوبت ينزل بالزمن $T_1$ وينقص ترابطه بالزمن $T_2$، عند درجة حرارة منخفضة:
+\begin{equation}
+p_X=p_Y=\frac{1-\ee^{-t/T_1}}4,\qquad p_Z=\frac{1+\ee^{-t/T_1}-2\,\ee^{-t/T_2}}4,\qquad p_I=\frac{1+\ee^{-t/T_1}+2\,\ee^{-t/T_2}}4 .\label{eq:prob}
+\end{equation}
+\end{thm}
+\begin{proof}
+نبدأ من $\ket{\Phi^+}\bra{\Phi^+}$، وننتظر على الكيوبت الأوّل. الحدّ $\ket{11}\bra{11}$ يصير $\eta\ket{11}\bra{11}+(1-\eta)\ket{01}\bra{01}$ مع $\eta=\ee^{-t/T_1}$. والحدّ $\ket{00}\bra{11}$ ومرافقه يُضربان في $\kappa=\ee^{-t/T_2}$. فالمصفوفة
+\[
+\frac12\Big(\ket{00}\bra{00}+\eta\ket{11}\bra{11}+(1-\eta)\ket{01}\bra{01}+\kappa\ket{00}\bra{11}+\kappa\ket{11}\bra{00}\Big).
+\]
+ونحسب قيمتها في حالات بل: في $\frac{\ket{00}\pm\ket{11}}{\sqrt2}$ تعطي $\frac{1+\eta\pm2\kappa}4$، وهما $p_I$ و$p_Z$. وفي $\frac{\ket{01}\pm\ket{10}}{\sqrt2}$ تعطي $\frac{1-\eta}4$، وهما $p_X$ و$p_Y$.
+\end{proof}
+\mean{زمنان مقيسان يعطيان قائمة الأخطاء كلّها. والشرط $p_Z\ge0$ عند $t$ صغير هو نفسه $T_2\le2T_1$. وبعد زمن طويل تتساوى الأربعة، فالقياس لا يخبرنا بشيء.}
+
+\textbf{وخطأ صغير.} دوران خاطئ بالزاوية $\theta$ حول $X$ هو $\cos\frac\theta2\,I-\ii\sin\frac\theta2\,X$: حدّان معًا. ومع $\theta=1^\circ$ نقيس أيّ خطأ حدث، فنجد في معظم المرّات أنّ شيئًا لم يحدث، ونجد انقلابًا كاملًا باحتمال $\sin^2\frac\theta2=7.6\times10^{-5}$. فالقياس يحوّل خطأ صغيرًا متّصلًا إلى خطأ كامل نادر. ولهذا تكفينا ثلاثة أخطاء، وعلى هذا يقوم تصحيح الأخطاء (المحاضرة 24).
+\nextstep{نقارن الدارات بكيوبتات أخرى.}
+
+\section{الخطوة الثامنة: كيوبتات أخرى}\label{sec:others}
+\want{مقارنة عادلة بين الأنواع.}
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{4.4cm}rrr@{}}\toprule النوع & بقاء الحالة & زمن بوّابة لكيوبتين & القسمة\\\midrule
+أيون \en{Yb$^+$} في مصيدة \cite{wang2021} & $5487\ \mathrm s$ & $120\ \mu\mathrm s$ \cite{loschnauer2024} & $5\times10^7$\\
+ذرّات سيزيوم متعادلة \cite{manetsch2024} & $12.6\ \mathrm s$ & $0.26\ \mu\mathrm s$ \cite{evered2023} & $5\times10^7$\\
+ترانزمون \cite{bland2025} & $1.68\ \mathrm{ms}$ ($T_1$) & $36\ \mathrm{ns}$ (المحاضرة 21) & $5\times10^4$\\\bottomrule\end{tabular}\end{center}
+الأيون في الفراغ، وليس حوله مادّة تغيّر تردّده. ففي بكين بقي تراكب أيون واحد أكثر من ساعة، مع نبضات كثيرة لحماية الطور. وفي كالتك أمسك ضوء الليزر $6100$ ذرّة معًا. والأرقام في كلّ سطر من أجهزة مختلفة، ومن أفضل ما نُشر، فالقسمة تقدير للرتبة فقط. ثمّ إنّ الذرّات تُنقل من مكان إلى آخر بين البوّابات، والنقل أبطأ من البوّابة. والدارة أسرعها، فتنفّذ البرنامج نفسه في زمن أقصر.
+
+وخوارزميّة شور لعدد كبير تحتاج إلى مليارات البوّابات (المحاضرة 18). فلن يكفي أن نطيل الزمن، ونحتاج إلى إصلاح الأخطاء أثناء الحساب.
+\nextstep{نختبر القوانين ببرامج لا تستعملها.}
+
+\section{الخطوة التاسعة: نختبر القوانين في الحاسوب}\label{sec:sim}
+\want{برامج تبدأ من معادلة شرودنغر أو من الأحداث نفسها، لا من القوانين.}
+\subsection{البيئة والكاشف}
+\fig{.50}{modes}{(\en{a}) احتمال المستوى $1$ من معادلة شرودنغر، والكيوبت مقترن بأنماط كثيرة أو بأربعة أنماط. والخطّ من \eqref{eq:exp}. (\en{b}) عشرون ألف كيوبت مع كاشف. الخطوط الرماديّة: ثلاثة منها، بدأت من $\ket1$. والدوائر: متوسّط $P_1$. والمربّعات: ضعف الترابط حين نبدأ من التراكب المتساوي. والخطّان من \eqref{eq:damp}.}{fig:modes}
+في الشكل \ref{fig:modes}(\en{a}) لكلّ من $2000$ نمط الاقتران $g=2.91\ \mathrm{kHz}$، وهي موزّعة على $8\ \mathrm{MHz}$، فـ$D=250$ نمطًا في كلّ ميغاهرتز. والقانون \eqref{eq:fermi} يعطي $T_1=12.0\ \mu\mathrm s$. ومن ملاءمة البرنامج $11.99\ \mu\mathrm s$، وأكبر فرق عن المنحنى الأسّيّ $0.003$. ومع أربعة أنماط ينزل الاحتمال إلى $0.55$ ثمّ يعود. وفي الشكل \ref{fig:modes}(\en{b}) يقفز كلّ كيوبت في لحظة عشوائيّة، والمتوسّط أملس. عند $12\ \mu\mathrm s$ يعطي البرنامج $P_1=0.371$ والترابط $0.604$، والقانون $0.368$ و$0.607$.
+\subsection{النبضات وتجربة 2011}
+\fig{.50}{pulses}{(\en{a}) المرشّح $|Y_N(f)|^2$ من \eqref{eq:filter}، مقسومًا على $t^2$. (\en{b}) الزمن الذي ينقص فيه الترابط إلى $\frac1\ee$ مع عدد النبضات. المربّعات: القياس، قرأناها من الشكل \en{3} في الورقة \cite{bylander2011}. والدوائر: برنامج فيه $120$ عيبًا. والخطّ: \eqref{eq:filter} مع $\ee^{-t/2T_1}$.}{fig:pulses}
+في هذه التجربة اختار الباحثون وضعًا يكون فيه أثر الفيض كبيرًا. نأخذ من الورقة ثلاثة أعداد: $T_1=12\ \mu\mathrm s$، وانحراف الضجيج المعياريّ $10\ \mathrm{MHz}$ بين $1\ \mathrm{Hz}$ و$1\ \mathrm{MHz}$، وحساسيّة التردّد $\frac{430}{\sqrt{430^2+5366^2}}=0.080$. ولا نلائم شيئًا. وفي البرنامج $120$ عيبًا تنقلب عشوائيًّا، والنبضات تقلب إشارة الطور، ثمّ نأخذ المتوسّط على $4000$ مرّة. في الشكل \ref{fig:pulses}(\en{b}) تقع النتائج على الخطّ، وقريبًا من القياس على أكثر من رتبتين من $N$:
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule $N$ & $0$ & $1$ & $10$ & $48$ & $250$\\\midrule القياس ($\mu\mathrm s$) & $0.27$ & $1.42$ & $3.2$ & $6.4$ & $12.5$\\ البرنامج ($\mu\mathrm s$) & $0.28$ & $1.22$ & $3.3$ & $6.6$ & $12.9$\\ المبرهنة \ref{thm:filter} ($\mu\mathrm s$) & $0.28$ & $1.23$ & $3.4$ & $6.7$ & $12.5$\\\bottomrule\end{tabular}\end{center}
+وفي الشكل \ref{fig:pulses}(\en{a}) تنتقل القمّة إلى التردّد $\frac N{2t}$ كلّما زاد $N$.
+\fig{.50}{noise}{قوّة الضجيج مع التردّد. النقاط: من الأزمنة المقيسة في الشكل \ref{fig:pulses}(\en{b})، لكلّ $N>3$، بالقانون $S=\frac1{2\pi^2}\left(\frac1t-\frac1{2T_1}\right)$ عند $f=\frac N{2t}$. والخطّ $\frac Af$ من الضجيج البطيء وحده.}{fig:noise}
+ومن الأزمنة المقيسة نحسب قوّة الضجيج عند كلّ تردّد. في الشكل \ref{fig:noise} تنقص النقاط مثل $\frac1{f^{0.89}}$، وفي الورقة $0.9$. والخطّ مأخوذ من ضجيج أبطأ من ذلك ملايين المرّات، ومع هذا يمرّ قرب النقاط.
+\subsection{الأخطاء بزوج بل}
+\fig{.50}{errors}{احتمالات الأخطاء الأربعة مع الزمن، و$T_1=12$ و$T_2=10.9\ \mu\mathrm s$. النقاط: قياس $40\,000$ زوج في حالات بل. والخطوط من \eqref{eq:prob}. والخطّ المنقّط $\frac14$.}{fig:errors}
+نترك أحد كيوبتي كلّ زوج ينزل ويضيع طوره في مرّات عشوائيّة، ثمّ نقيس الزوج في حالات بل. في الشكل \ref{fig:errors} أكبر فرق عن المبرهنة \ref{thm:prob} هو $0.003$، وهو من رتبة الخطأ الإحصائيّ لأربعين ألف زوج.
+
+\section{ثلاث أفكار، وسجلّ الديون}\label{sec:debts}
+\subsection{ما نريد أن يبقى}
+\begin{enumerate}
+\item ينزل الكيوبت لأنّ البيئة تأخذ طاقته. معناه الفيزيائيّ: تتوزّع الطاقة على أنماط كثيرة جدًّا، فلا تعود إليه.
+\item يضيع الطور لأنّ التردّد يتغيّر. معناه الفيزيائيّ: الطور موجود ونحن لا نعرفه، ولذلك يستطيع الصدى أن يعيده.
+\item كلّ خطأ يُكتب بـ$X$ و$Y$ و$Z$. معناه الفيزيائيّ: البيئة تفعل أشياء كثيرة، لكنّ أخطاء الكيوبت ثلاثة فقط.
+\end{enumerate}
+\subsection{سجلّ الديون}
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{10.4cm}r@{}}\toprule & ما استعملناه بلا برهان & يُسدّد في\\\midrule
+1 & كم تبقى الحالة، وما الذي ينهيها؟ (المحاضرتان 12 و21). \textbf{سدّدناه اليوم} & الأقسام \ref{sec:relax} إلى \ref{sec:filter}\\
+2 & كيف نعرف أيّ خطأ حدث، من غير أن نقيس الكيوبت وننهي تراكبه؟ & المحاضرة 24\\
+3 & ما العيوب المغناطيسيّة على سطح المعدن؟ & سؤال مفتوح في الأبحاث\\\bottomrule\end{tabular}\end{center}
+\subsection{أوراق اليوم، وما نقرؤه في كلّ ورقة}
+\begin{enumerate}
+\item هان 1950 \cite{hahn1950}: الصدى. نقرأ المقدّمة، وفيها الفكرة بالكلمات.
+\item بيلاندر وآخرون 2011 \cite{bylander2011}: تجربة اليوم. نقرأ الشكلين \en{1} و\en{3}.
+\item مينيف وآخرون 2019 \cite{minev2019}: القفزة الكمّيّة. نقرأ الصفحة الأولى.
+\end{enumerate}
+
+\section{المسائل}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textit{نزول بلا ذاكرة.} $T_1=12\ \mu\mathrm s$. (أ) بعد أيّ زمن ينزل نصف الكيوبتات؟ (ب) ما احتمال أن ينزل كيوبت بين $T_1$ و$2T_1$؟ (ج) كيوبت بقي في $\ket1$ حتّى $36\ \mu\mathrm s$. ما احتمال أن يبقى $12\ \mu\mathrm s$ أخرى؟
+\item \textit{قاعدة فيرمي.} $2000$ نمط موزّعة على $8\ \mathrm{MHz}$، و$g=2.91\ \mathrm{kHz}$. (أ) احسب $T_1$. (ب) ما $T_1$ إذا نقص عدد الأنماط إلى الربع؟ (ج) $f_{01}=5.37\ \mathrm{GHz}$. احسب النسبة بين الصعود والنزول عند $20\ \mathrm{mK}$ وعند $50\ \mathrm{mK}$.
+\item \textit{صمت الكاشف.} نبدأ من $\frac{\ket0+\ket1}{\sqrt2}$ وننتظر $T_1$ ولا نسمع نقرة. (أ) ما احتمال هذا الصمت؟ (ب) ما احتمال المستوى $1$ الآن؟ (ج) جد متّجه بلوخ، وبيّن أنّ طوله $1$.
+\item \textit{رامزي.} في الوضع الذي أثر الفيض فيه كبير، انحراف التردّد المعياريّ $\sigma=0.80\ \mathrm{MHz}$، والضجيج بطيء. (أ) بعد أيّ زمن ينقص الترابط إلى $\frac1\ee$؟ قارنه بالقياس $0.27\ \mu\mathrm s$. (ب) لماذا نهمل $T_1$ هنا؟
+\item \textit{ضياع الطور وحده.} $T_1=12$ و$T_2=23\ \mu\mathrm s$ مع الصدى. (أ) احسب $T_\varphi$ من \eqref{eq:rates}. (ب) في الورقة $T_1=12\pm1\ \mu\mathrm s$. فماذا نستطيع أن نقول عن $T_\varphi$؟
+\item \textit{خطأ يتغيّر.} ليكن $\delta(s)=\delta_0+cs$. (أ) جد خطأ الطور بعد صدى بنبضة واحدة. (ب) وبعد نبضتين في $\frac t4$ و$\frac{3t}4$.
+\item \textit{درجة واحدة.} (أ) ما احتمال أن نجد $X$ بعد دوران خاطئ بدرجة واحدة؟ (ب) نكرّر الدوران نفسه $100$ مرّة، ثمّ نقيس مرّة واحدة في النهاية. ما احتمال الانقلاب؟ (ج) وإذا قسنا أيّ خطأ حدث بعد كلّ مرّة، فما احتمال أن نجد $X$ ولو مرّة واحدة؟
+\item \textit{قائمة الأخطاء.} ننتظر $t=0.1\ \mu\mathrm s$، و$T_1=100\ \mu\mathrm s$. احسب $p_X$ و$p_Y$ و$p_Z$ حين (أ) $T_2=100\ \mu\mathrm s$، (ب) $T_2=200\ \mu\mathrm s$.
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item (أ) $\ee^{-t/T_1}=\frac12$، فـ$t=T_1\ln2=8.3\ \mu\mathrm s$. (ب) $\ee^{-1}-\ee^{-2}=0.368-0.135=0.233$. (ج) لا أثر لما مضى: $\ee^{-1}=0.37$.
+\item (أ) $D=\frac{2000}8=250\ \mathrm{MHz}^{-1}$. و$2\pi g=0.0183\ \mu\mathrm s^{-1}$. فـ$\frac1{T_1}=0.0183^2\times250=0.0836\ \mu\mathrm s^{-1}$، و$T_1=12\ \mu\mathrm s$. (ب) $D$ ينقص إلى الربع، فـ$T_1$ يصير $48\ \mu\mathrm s$. (ج) $\frac{hf_{01}}{k_B}=0.258\ \mathrm K$. عند $20\ \mathrm{mK}$ النسبة $\ee^{-12.9}=2.5\times10^{-6}$. وعند $50\ \mathrm{mK}$ تصير $\ee^{-5.2}=5.8\times10^{-3}$.
+\item (أ) $q=\frac{1+\ee^{-1}}2=0.68$. (ب) $\frac{\ee^{-1}}{1+\ee^{-1}}=0.27$، وكان $0.5$. (ج) $z=1-2\times0.269=0.462$، و$x=2\sqrt{0.269\times0.731}=0.887$. و$x^2+z^2=0.787+0.213=1$. فالمتّجه على السطح، وقد صعد نحو $\ket0$.
+\item (أ) $\frac12(2\pi\sigma t)^2=1$، فـ$t=\frac{\sqrt2}{2\pi\sigma}=0.28\ \mu\mathrm s$، والقياس $0.27$. (ب) في هذا الزمن $\frac t{2T_1}=0.01$، فأثر النزول $1\%$ فقط.
+\item (أ) $\frac1{T_\varphi}=\frac1{23}-\frac1{24}=0.0018\ \mu\mathrm s^{-1}$، فـ$T_\varphi\approx550\ \mu\mathrm s$. (ب) $2T_1$ بين $22$ و$26\ \mu\mathrm s$. ومع $26$ يصير $T_\varphi=199\ \mu\mathrm s$، ومع $23$ يصير لانهائيًّا. فالقياس يعطي حدًّا أدنى فقط: $T_\varphi$ أكبر من نحو $200\ \mu\mathrm s$.
+\item (أ) الحدّ $\delta_0$ يُلغى. و$2\pi c\left(\int_{t/2}^ts\,\dd s-\int_0^{t/2}s\,\dd s\right)=2\pi c\left(\frac38-\frac18\right)t^2=\frac\pi2ct^2$، ما عدا الإشارة. (ب) المجالات الثلاثة تعطي $\frac{t^2}{32}$ و$\frac{8t^2}{32}$ و$\frac{7t^2}{32}$ بالإشارات $+$ و$-$ و$+$. والمجموع صفر. فنبضتان تلغيان خطأ ثابتًا وخطأ يزيد بانتظام.
+\item (أ) $\sin^2(0.5^\circ)=7.6\times10^{-5}$. (ب) الدورانات تجتمع: $100^\circ$، والاحتمال $\sin^2(50^\circ)=0.59$. (ج) $1-(1-7.6\times10^{-5})^{100}=0.0076$. فالقياس بعد كلّ مرّة يمنع السعات الصغيرة من أن تجتمع.
+\item في الحالتين $p_X=p_Y=\frac{1-\ee^{-0.001}}4=2.5\times10^{-4}$. (أ) $p_Z=\frac{1-\ee^{-0.001}}4$ أيضًا، أي $2.5\times10^{-4}$. (ب) $p_Z=\frac{1+\ee^{-0.001}-2\ee^{-0.0005}}4$، وهو $6\times10^{-8}$. عند الحدّ $T_2=2T_1$ يكاد الخطأ $Z$ يختفي في الأزمنة القصيرة.
+\end{enumerate}
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+أُسّ & \en{exponent} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+متّجه & \en{vector} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+تراكب & \en{superposition} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+مصفوفة & \en{matrix} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+عزم مغناطيسيّ & \en{magnetic moment} & ألكسو، كيمياء\\
+معادلة شرودنغر & \en{Schrödinger equation} & ألكسو، كيمياء\\
+طور & \en{phase} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+صدى اللفّ المغزليّ & \en{spin echo} & من الأبحاث\\
+نبضة & \en{pulse} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بوّابة & \en{gate} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+قياس & \en{measurement} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+كاشف & \en{detector} & المعجم الكهرتقنيّ الدوليّ؛ ألكسو، كيمياء. ويقال أيضًا: مكشاف\\
+فوتون & \en{photon} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+احتمال & \en{probability} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+سعة & \en{amplitude} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+فائق التوصيل & \en{superconducting} & ألكسو، فيزياء\\
+مصفوفة الوحدة & \en{identity matrix} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+الحوسبة الكمّيّة & \en{quantum computing} & من الأبحاث. مصدر من «حاسوب» مع «كمّيّ»\\
+متّجه بلوخ & \en{Bloch vector} & من الأبحاث. «متّجه» في المعاجم؛ «بلوخ» اسم عَلَم\\
+خطّ الاستواء & \en{equator} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+دوران & \en{rotation} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+تردّد & \en{frequency} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+أيون & \en{ion} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+قفزة كمّيّة & \en{quantum jump} & قريب منه: قفز كمّيّ (الخطيب)\\
+فراغ & \en{vacuum} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ضجيج & \en{noise} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ذاكرة & \en{memory} & دمشق، فيزياء؛ الخطيب\\
+بيئة & \en{environment} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+محور & \en{axis} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+زمن الترابط & \en{coherence time} & قريب منه: الترابط، \en{coherence} (معجم دمشق للفيزياء)\\
+الترابط & \en{coherence} & دمشق، فيزياء؛ دمشق، موادّ\\
+خوارزميّة & \en{algorithm} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+نواة & \en{nucleus} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+دالّة & \en{function} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+زمن الاسترخاء & \en{relaxation time} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+عيب & \en{defect} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مرشّح & \en{filter} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+قاعدة فيرمي الذهبيّة & \en{Fermi's golden rule} & قريب منه: \en{golden rule}، القاعدة الذهبيّة\\
+تجربة رامزي & \en{Ramsey experiment} & قريب منه: باسم الفيزيائيّ نورمان رامزي\\
+ضجيج الفيض & \en{flux noise} & قريب منه: \en{noise}، ضجيج؛ \en{flux}، فيض\\
+ذرّة متعادلة & \en{neutral atom} & الخطيب\\
+\end{longtable}\endgroup
+المعاجم: «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\footnotesize\begin{thebibliography}{99}
+\bibitem{hahn1950} E. L. Hahn, \emph{Spin Echoes}, \href{https://doi.org/10.1103/PhysRev.80.580}{Phys. Rev. 80, 580 (1950)}.
+\bibitem{bylander2011} J. Bylander, S. Gustavsson, F. Yan, F. Yoshihara, K. Harrabi, G. Fitch, D. G. Cory, Y. Nakamura, J.-S. Tsai, W. D. Oliver, \emph{Noise spectroscopy through dynamical decoupling with a superconducting flux qubit}, \href{https://doi.org/10.1038/nphys1994}{Nature Physics 7, 565 (2011)}, \href{https://arxiv.org/abs/1101.4707}{arXiv:1101.4707}.
+\bibitem{minev2019} Z. K. Minev, S. O. Mundhada, S. Shankar, P. Reinhold, R. Guti\'errez-J\'auregui, R. J. Schoelkopf, M. Mirrahimi, H. J. Carmichael, M. H. Devoret, \emph{To catch and reverse a quantum jump mid-flight}, \href{https://doi.org/10.1038/s41586-019-1287-z}{Nature 570, 200 (2019)}, \href{https://arxiv.org/abs/1803.00545}{arXiv:1803.00545}.
+\bibitem{bland2025} M. P. Bland et al., \emph{2D transmons with lifetimes and coherence times exceeding 1 millisecond}, \href{https://arxiv.org/abs/2503.14798}{arXiv:2503.14798 (2025)}.
+\bibitem{wang2021} P. Wang et al., \emph{Single ion qubit with estimated coherence time exceeding one hour}, \href{https://doi.org/10.1038/s41467-020-20330-w}{Nature Communications 12, 233 (2021)}, \href{https://arxiv.org/abs/2008.00251}{arXiv:2008.00251}.
+\bibitem{loschnauer2024} C. M. L\"oschnauer et al., \emph{Scalable, high-fidelity all-electronic control of trapped-ion qubits}, \href{https://arxiv.org/abs/2407.07694}{arXiv:2407.07694 (2024)}.
+\bibitem{manetsch2024} H. J. Manetsch et al., \emph{A tweezer array with 6100 highly coherent atomic qubits}, \href{https://arxiv.org/abs/2403.12021}{arXiv:2403.12021 (2024)}.
+\bibitem{evered2023} S. J. Evered et al., \emph{High-fidelity parallel entangling gates on a neutral-atom quantum computer}, \href{https://doi.org/10.1038/s41586-023-06481-y}{Nature 622, 268 (2023)}, \href{https://arxiv.org/abs/2304.05420}{arXiv:2304.05420}.
+\end{thebibliography}\end{english}\endgroup
+\end{document}

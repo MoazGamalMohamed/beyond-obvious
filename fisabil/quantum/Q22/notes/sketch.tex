@@ -1,0 +1,23 @@
+% sketch.tex: the three drawings of the notes of Lecture 22 (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{6B3FA0}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K},gate/.style={draw=#1,fill=white,text=#1,line width=1.1pt,minimum width=9mm,minimum height=8mm,inner sep=2pt}}
+\begin{document}
+% 1 the qubit beside the modes of the environment
+\begin{tikzpicture}
+\draw[B,line width=2pt] (0,0) -- (1.6,0) (0,2.4) -- (1.6,2.4); \node[left] at (-.1,0) {$|0\rangle$}; \node[left] at (-.1,2.4) {$|1\rangle$}; \draw[->] (.8,2.3) -- (.8,.1); \node[left] at (.75,1.2) {$hf_{01}$};
+\foreach \k in {0,...,16} \draw[P,line width=1pt] (4.6,.8+.2*\k) -- (6.4,.8+.2*\k); \draw[->,O,line width=1.2pt] (1.8,2.4) -- node[above,text=O] {$g$} (4.4,2.4); \draw[<->,G] (6.7,2.05) -- (6.7,2.75) node[midway,right,text=G] {width $1/t$}; \node[text=P] at (5.5,.35) {modes, $D$ per unit of frequency};
+\end{tikzpicture}
+% 2 the two pulse sequences and the error of the phase
+\begin{tikzpicture}
+\foreach \s/\n in {0/without,7.6/with} {\begin{scope}[shift={(\s,0)}] \draw[->] (0,0) -- (6,0) node[below left,yshift=-2pt] {time}; \draw[O,line width=5pt] (.3,0) -- (.3,.9) (5.3,0) -- (5.3,.9); \node[text=O] at (.3,1.2) {quarter}; \node[text=O] at (5.3,1.2) {quarter}; \draw[->] (.3,-3.6) -- (.3,-.9) node[left,yshift=-4pt] {$\varphi$}; \draw[->] (.3,-2.3) -- (6,-2.3); \end{scope}}
+\foreach \d/\c in {.22/B,.12/G,-.1/P,-.2/O} {\draw[\c] (.3,-2.3) -- (5.3,-2.3+5*\d); \draw[\c] (7.9,-2.3) -- (10.4,-2.3+2.5*\d); \draw[\c] (10.4,-2.3-2.5*\d) -- (12.9,-2.3);}
+\draw[G,line width=7pt] (10.4,0) -- (10.4,1.4); \node[text=G] at (10.4,1.7) {half turn}; \draw[dashed,G] (10.4,-1.4) -- (10.4,-3.3); \node[below] at (10.4,-3.35) {$t/2$}; \fill (12.9,-2.3) circle (2.4pt);
+\end{tikzpicture}
+% 3 a Bell pair tells which error happened
+\begin{tikzpicture}
+\draw (0,0) -- (6,0) (0,-1.4) -- (6,-1.4); \draw[G,line width=1.2pt] plot[domain=0:1800,samples=200,smooth] ({-.0+.09*sin(\x)},{-1.4*\x/1800}); \fill[G] (0,0) circle (3pt) (0,-1.4) circle (3pt); \node[left] at (-.2,-.7) {Bell pair}; \node[gate=O] at (2.4,0) {noise}; \node[gate=B,minimum height=22mm] at (5,-.7) {Bell measurement}; \node[right] at (6.7,-.7) {$I,\ X,\ Y$ or $Z$}; \node[text=G] at (2.4,-1.1) {protected};
+\end{tikzpicture}
+\end{document}
