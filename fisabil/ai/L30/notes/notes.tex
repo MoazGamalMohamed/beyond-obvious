@@ -55,7 +55,7 @@
 \subsection{الصفحة متغيّر لا نراه}
 البحث لا يعطي صفحة واحدة مؤكّدة، بل احتمالًا لكلّ صفحة: $P(d\mid q)=e^{s_d}/\sum_{d'}e^{s_{d'}}$، و$s_d$ درجة الصفحة. فاحتمال الجواب مجموع على الصفحات، كما كان في المحاضرة الماضية مجموعًا على الطرق \cite{lewis}:
 \begin{equation}\label{eq:rag}P(a\mid q)=\sum_dP(d\mid q)\,P(a\mid q,d).\end{equation}
-\begin{thm}[ميل الصفحة]\label{thm:grad}
+\begin{thm}[تدرّج الصفحة]\label{thm:grad}
 \begin{equation}\label{eq:pull}\frac{\partial}{\partial s_d}\ln P(a\mid q)=P(d\mid q,a)-P(d\mid q).\end{equation}\end{thm}
 \begin{proof}مشتقّة \en{softmax} من المحاضرة الثالثة عشرة: $\partial P(d'\mid q)/\partial s_d=P(d'\mid q)\,(\mathbf 1_{d=d'}-P(d\mid q))$. فمشتقّة \eqref{eq:rag}
 \[\sum_{d'}P(d'\mid q)\big(\mathbf 1_{d=d'}-P(d\mid q)\big)P(a\mid q,d')=P(d\mid q)P(a\mid q,d)-P(d\mid q)P(a\mid q).\]
