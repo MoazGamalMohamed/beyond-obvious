@@ -32,10 +32,10 @@
 115|We divide the second amplitude by the first. The common phase disappears, and one complex number remains. This is its place on the sheet.
 116|And if the first amplitude becomes zero? The point runs off to infinity, in every direction. But the state there is one and the same. So we gather the whole edge into one point.
 117|We know this trick: we pull the string of the bag, and the sheet becomes a ball!
-118|We stretch a thread from the south pole to every point of the sheet. Where the thread goes through the ball, there the state lives.
+118|We stretch a thread from the south pole to every point of the sheet. Where the thread goes through the ball, there we put the state.
 1181|The centre of the sheet goes up to the north pole. The further we move from the centre, the more the arrow comes down towards the south.
 119|It is the ball of directions itself! The first state in the north, the second in the south, and every mixture has its place. It is called the Bloch sphere.
-120|We write the two amplitudes with the angle of the arrow. Watch this half: the arrow uses the whole angle, the amplitude uses half of it.
+120|The vector from the centre of the ball to the state is called the Bloch vector. We write the two amplitudes with its angle. Note this half: the vector uses the whole angle, and the amplitude uses half of it.
 1201|The first angle is how far the arrow comes down from the pole. The second is its turn around the axis, and it is the difference between the angles of the two amplitudes.
 121|Why? Up and down are two orthogonal states: ninety degrees between them. But on the ball they are two poles: one hundred and eighty.
 122|Keep this half in mind. In it lies the secret of the two turns.
@@ -46,7 +46,7 @@
 127|Asking along three directions gives us the whole arrow: each component is the probability of up minus the probability of down.
 128|This ball is not only for the electron. In the ammonia molecule, the nitrogen atom is above the triangle or below it.
 129|In the atomic clock, two states of a caesium atom. In the quantum computer, a circuit with two states. We change the name, and the ball stays.
-130|A question: two amplitudes of equal length. We turn the second one alone, one full turn. Where does the arrow of the state walk?
+130|A question: two amplitudes of equal length. We turn the second one alone, one full turn. Where does the Bloch vector walk?
 131|Along the equator, once. The difference between the angles of the two amplitudes is the angle around the ball.
 132|We know where the state lives. What moves it? In physics the answer is always the same: the energy.
 201|What do we want now? We want the energy of something with two states. How many numbers do we need to write it down?
@@ -54,28 +54,28 @@
 203|On the diagonal, the energy of each state on its own. Off the diagonal, the coupling that takes us from the first to the second; we call it the bridge. This matrix is the Hamiltonian.
 204|The bridge there is like the bridge back: the same length, and the opposite angle. Otherwise probability would be lost with time.
 205|Let us count: two numbers on the diagonal, and two numbers in the bridge. Four in all.
-206|One of them lifts both states together, so it makes no difference between them. Three numbers remain. And three make an arrow!
-207|We call it the arrow of the energy, d. Each component has its own fixed matrix. These are the Pauli matrices.
+206|One of them lifts both states together, so it makes no difference between them. Three numbers remain. And three make a vector!
+207|We call it the vector d. Each component has its own fixed matrix. These are the Pauli matrices.
 2071|The third one separates the two states in energy. The first and the second are the bridge: they carry each of the two states into the other.
 208|These matrices have two properties. The square of each one is one. And if we swap the order of two of them, plus turns into minus.
 209|Now we square the matrix of the energy. Every mixed term appears twice, with opposite signs. So it disappears. The three squares remain.
-210|It is the theorem of Pythagoras! The square of the energy is the square of the length of the arrow. So the two energies are plus the length and minus the length.
-211|The gap between them is twice the length of the arrow. It does not matter where it points.
-212|And where do the two states stand on the ball? The energy of any state is the scalar product of its arrow with the arrow of the energy.
-213|So the ground state, the lower one, opposes the arrow of the energy. The excited state, the higher one, is parallel to it.
-214|It is like a stubborn compass: it rests only when it looks opposite to the arrow.
-215|What is the arrow of the energy in nature? For the electron and the neutron, it is the magnetic field.
+210|It is the theorem of Pythagoras! The square of the energy is the square of the length of the vector. So the two energies are plus the length and minus the length.
+211|The gap between them is twice the length of the vector. It does not matter where it points.
+212|And where do the two states stand on the ball? The energy of any state is the scalar product of its Bloch vector with the vector d.
+213|So the ground state, the lower one, opposes the vector d. The excited state, the higher one, is parallel to it.
+214|It is like a stubborn compass: it rests only when it looks opposite to the vector.
+215|What is the vector d in nature? For the electron and the neutron, it is the magnetic field.
 216|In the quantum circuit there are three knobs that the researcher turns by hand. The number that each knob sets is called a parameter.
-217|A question: the components of the arrow of the energy are three, zero and four. What is the gap?
+217|A question: the components of the vector d are three, zero and four. What is the gap?
 218|Its length is five, so the gap is ten.
 219|And if its length is zero? The two energies touch, and the direction is lost. It is the zero we have known since our first meeting. We will come back to it.
-220|Now we have two arrows: the arrow of the state, and the arrow of the energy. What happens if they are not on one line?
-301|What do we want now? We want to see how the arrow of the state moves with time.
+220|Now we have two vectors: the Bloch vector, and the vector d. What happens if they are not on one line?
+301|What do we want now? We want to see how the Bloch vector moves with time.
 302|Schrödinger's equation says something simple: the energy is the speed at which the amplitude turns. The amplitude of the state with the higher energy turns faster.
-303|We turn the ball until its north pole is on the arrow of the energy. Then the two poles are the two states: the excited one and the ground state.
+303|We turn the ball until its north pole is on the vector d. Then the two poles are the two states: the excited one and the ground state.
 304|The energy of the first is plus, so its amplitude turns to the right. The energy of the second is minus, so its amplitude turns to the left. At the same speed.
 305|The two lengths do not change, so the arrow comes no closer to the pole and goes no further away. The angle between the two amplitudes grows, so the arrow turns around the pole.
-306|It is a spinning top! The arrow of the state turns around the arrow of the energy. This is Larmor precession.
+306|It is a spinning top! The Bloch vector turns around the vector d. This is Larmor precession.
 307|Its speed is the gap, over h bar.
 308|This turning sets the clocks of the world. The second is more than nine billion turns of the arrow of a caesium atom.
 309|In the hospital, the arrows of the protons turn in the water of our bodies. The machine picks up their signal and draws the picture.
@@ -100,7 +100,7 @@
 326|Your arm is this very path. The shoulder did not turn, the palm did, and between them are all the angles.
 327|Here is a cube tied with ribbons. After one turn, nothing can undo the ribbons. After two turns, we pass them around the cube, and they come undone!
 328|This number is of a kind we have not seen yet. It does not ask how many. It asks: odd or even? It will come back in Lecture 21.
-329|And we have left a question behind us: when does the arrow of the energy become zero?
+329|And we have left a question behind us: when does the vector d become zero?
 401|What do we want now? We want to know when the two energies touch. Only there is the direction lost, and only there can the protected number change. This touching is called a degeneracy.
 402|We begin with one parameter. We change it, and the two energies come closer. Without the bridge they would cross.
 403|But the narrowest bridge is enough. Watch: they come closer, then they bend, then they part!
@@ -126,7 +126,7 @@
 421|No. The two points move, and do not disappear. So what guards them?
 501|What do we want now? In front of us is a closed box. We want a number that tells us whether there is a touching point inside, without opening the box.
 502|We give each parameter its own axis. Then a point in this space is one setting of the three parameters. And the box is a ball made of such points.
-503|On the surface of the ball the gap is open. So the arrow of the energy has a direction at each of its points.
+503|On the surface of the ball the gap is open. So the vector d has a direction at each of its points.
 504|And the directions live on the ball of directions. So we have a closed cloth wrapped around a ball. How many times does it cover it?
 505|We know this question! It is the same covering number that counted the knots of the magnet.
 506|Around the touching point the arrow looks outwards on every side, like the spines of a hedgehog. So the covering is one.
@@ -138,7 +138,7 @@
 512|Watch it in the computer: plus one, and minus one. They come closer, they meet, and then the gap opens everywhere.
 513|But the two points of Budapest have plus one each. The sum is two. So they will not die if they meet.
 514|Has this number been measured? Yes. In Santa Barbara, in 2014, in the quantum circuit with the three parameters.
-515|They turned the arrow of the energy from pole to pole, slowly. The arrow of the state followed it, but it was deflected a little to the side.
+515|They turned the vector d from pole to pole, slowly. The Bloch vector followed it, but it was deflected a little to the side.
 516|They added up all the deflection, and out came the covering number! Why? This is a debt we write down, and we pay it in Lecture 7.
 517|Then they shifted the ball until the touching point was outside it. And the number jumped from one to zero.
 518|And this is our simulation, with the same parameters and the same time. The jump is in its place. And the slower we go, the sharper it becomes.

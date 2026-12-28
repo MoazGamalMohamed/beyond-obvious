@@ -36,7 +36,7 @@
 9203|Andreev reflection.
 204|An electron went, and a hole came back. So how many charges went in? Two! So the conductance of each channel is twice the unit: two, times the charge squared, over Planck's constant. Keep this number, we shall ask for it in court.
 205|So the bank turns the electron into a hole, and the hole into an electron. The lone one is a mixture: an amplitude for the electron, and an amplitude for the hole.
-206|Let us write its matrix. On the diagonal stands the energy of the electron, epsilon, and the energy of the hole, minus epsilon, because a hole is a missing electron. Off the diagonal stands Delta, the strength of the bank. We know this matrix: it has an energy arrow, as in Lecture 4.
+206|Let us write its matrix. On the diagonal stands the energy of the electron, epsilon, and the energy of the hole, minus epsilon, because a hole is a missing electron. Off the diagonal stands Delta, the strength of the bank. We know this matrix: we write it with the vector d, as in Lecture 4.
 207|The length of the arrow is the very energy that we found. Far above the surface the arrow stands up, and the lone one is all electron. Far below, it turns over, and it is all hole. At the surface it lies down: half an electron, half a hole. And its average charge is zero!
 208|Now look out for a trick. We have written every level twice: once in the language of electrons, and once in the language of holes. So every energy above zero has a twin below it. And the two mean the same: filling the first is emptying its twin. This is called particle-hole symmetry.
 209|So what if a single level stands alone at zero? Its twin is at minus zero, that is, at zero. So it is its own twin! Filling it is the same as emptying it.
@@ -73,7 +73,7 @@
 406|So if mu is weak, every half leaves its brother and holds on to a half of the neighbour. And at the two ends two halves are left, and nobody holds them! They are called Majorana zero modes.
 9406|Majorana zero modes.
 407|Together, the two halves are a place for one electron. It enters or leaves, and the energy is zero. Half of it is here, and half of it is at the far end of the chain. We have split a single electron!
-408|And how long do they live? We join the chain into a ring and draw the energy arrow. It has two components: mu, and with it two t times the cosine. Then two Delta times the sine. If mu is smaller than two t, the arrow makes one full turn: the winding number is one! And if mu is larger, it does not turn.
+408|And when do they disappear? We join the chain into a ring and draw the vector d. It has two components: mu, and with it two t times the cosine. Then two Delta times the sine. If mu is smaller than two t, the vector makes one full turn: the winding number is one! And if mu is larger, it does not turn.
 409|And on the ring this has a beautiful meaning. Every momentum has a partner that is its opposite, and the two enter the bank as a pair. Except two momenta: zero, and the edge. Each of them is its own partner! When the winding number is one, an electron lives in one of them and leaves the other empty. So the number is odd, and the energy is zero.
 410|And the protection? For even and odd to part, the two halves must meet. Between them lies the whole chain, and each room multiplies the difference by a fraction: mu over two t. If the fraction is one half, ten rooms make the difference a thousand times smaller.
 411|Let us ask the computer. Twelve rooms, each with a random mu. We write down all the states, more than four thousand of them. And we do not mention any halves. Then we add an electron.
@@ -88,11 +88,11 @@
 504|In 2012, a peak at zero voltage was seen in Delft. And in 2018, a group there announced that it reaches the full number.
 505|Three years later they withdrew their paper. The data were examined again, and they were no longer enough for the verdict. Independent experts said: enthusiasm carried them away, and we found no evidence of intent. This too is the way of science: to check a second time, and to admit it.
 506|So how can a peak deceive us? Let us ask the computer. A wire whose left end slopes gently and whose right end is a straight wall. Then we raise the field.
-507|At three quarters of a tesla, a peak appeared on the left. And the condition is not yet met! For both halves are on the left, next to each other. The probe touches one of them and hardly feels the other. It is false testimony!
-508|And the right end is silent. It spoke only when the condition was met, at about one and a third tesla. So the rule is the one we learned from the judge: we ask both witnesses together.
+507|At three quarters of a tesla, a peak appeared on the left. And the condition is not yet met! For both halves are on the left, next to each other. The probe touches one of them and hardly feels the other. So this is a false positive, made by an Andreev bound state: an ordinary state, at one end.
+508|And at the right end there is no peak. It appeared only when the condition was met, at about one and a third tesla. So measuring one end is not enough. We measure both ends together.
 513|And there is a second sign, which Kitaev wrote in his paper. We join two chains, make the bridge between them weak, and turn the phase of the pairs in one of them. A current flows without a battery! In an ordinary junction a whole pair crosses, so the current is back to what it was after one turn.
 514|And here a single electron crosses, that is, half a pair. So its phase turns by half of what we turn. After a full turn we are not back: the lower level has become the upper one! We need two turns. This is called the fractional Josephson effect.
-515|And two turns have been seen in more than one laboratory. Then they were seen in a junction with no halves in it! If the phase is turned quickly, an ordinary level jumps over a small gap and imitates the two halves. It is false testimony all over again!
+515|And two turns have been seen in more than one laboratory. Then they were seen in a junction with no halves in it! If the phase is turned quickly, an ordinary level jumps over a small gap and imitates the two halves. That is another false positive!
 509|In 2025, the Microsoft team read the parity of such a wire in a single measurement. And they wrote in their paper that this alone does not decide whether the states are topological. Then a critique of their test was published, and so was their reply. The case is open.
 510|The other road builds the chain room by room, so that we know every piece of it. Two rooms, then three rooms in 2025. And in 2026 the parity of the two rooms was read in a single measurement. And whoever measured the charge in one place did not learn it!
 511|A question. The two halves are far apart, and nobody touches both. Then an electron comes from outside and enters the chain. Does the distance protect us?
@@ -102,8 +102,8 @@
 602|A superconductor is a bank of pairs, so the lone electron needs energy. Remember the lump of lead.
 603|And whoever stands alone at zero is its own opposite, and is half an electron. Remember Majorana.
 604|In the chain the two halves move apart, so the state cannot be known from a single place. Remember the staircase lamp.
-605|And a lone peak at one end is no proof. Remember the false testimony.
-606|And the whole idea in one sentence: a single message, half of it at one end and half at the other, that nobody can read by looking at one end.
+605|And a lone peak at one end is no proof. Remember the false positive.
+606|And the whole idea in one sentence: the state of one electron, half of it at one end and half at the other, which nobody can read by looking at one end.
 607|And now the ledger of debts. Today we struck out two old ones: why the pairs share a single wave, and what sets the size of the core of a vortex.
 608|And we add one: what happens when two halves exchange their places? We pay it in the next meeting.
 609|And answer from memory. Why does the lone electron need energy in lead?

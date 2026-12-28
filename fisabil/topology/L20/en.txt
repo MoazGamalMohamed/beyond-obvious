@@ -5,7 +5,7 @@
 004|And the two edges together give twice the charge squared, over Planck's constant. We know this number: it is the number of the helical edge, from the last lecture.
 005|Think about it. We did not change the material, we only added a little more of it. As if you made a cake one finger thicker, and a road appeared around it for the ants to walk on!
 006|And stranger: nobody found it by chance. One year earlier, three scientists from Stanford published a paper of pure calculation, and in it the thickness needed: six nanometres and four tenths. When it was measured in the laboratory, it was six nanometres and three tenths.
-007|So how can a pen know the thickness of a sandwich that nobody has made yet? And how does thickness make a street, an edge channel?
+007|So how can a calculation give the thickness of a sandwich that nobody has made yet? And how does thickness make a street, an edge channel?
 008|The road has five steps. We ask the two crystals: who is above, and who is below? Then we draw a needle for the electron. Then we walk to the edge. Then we solder the wires. Then we enter the laboratories.
 @S1 The two lifts
 101|What do we want now? We want to know what thickness does to energy.
@@ -16,7 +16,7 @@
 106|For the same reason mercury is liquid in the thermometer! It has been calculated: without relativity it would need another hundred degrees to melt.
 107|And now we make the sandwich: a layer that is upside down, between two ordinary walls. Its name: the quantum well.
 9107|A quantum well.
-108|So whom does the electron obey? If the filling were one layer of atoms, it would be lost between the two walls. Then the electron obeys them: the round one above. And if it were very thick, the electron would see no wall. Then it obeys the filling: the round one below.
+108|So which of the two orders wins? If the filling were one layer of atoms, the two walls would win: the round one above. And if it were very thick, the filling would win: the round one below.
 109|We take the energy of the round one, minus the energy of the two-lobed one, and we call half of the difference m. In the thin sandwich it is positive, and in the thick one negative. And what begins positive and ends negative passes through zero. So there must be a thickness at which they meet!
 110|Like two lifts in a building: one goes down, one goes up. One must pass the other.
 111|And at which thickness? We ask the computer. We give it the numbers of the two crystals as they were measured, and we do not tell it that the two meet. Then we increase the thickness little by little.
@@ -33,14 +33,14 @@
 204|And here is the matrix on the board. In the two corners: m, and with it b times the momentum squared. Because the round one rises when it walks, and the two-lobed one sinks. And at the two sides: the bridge, and its strength is the speed.
 205|Did you recognise it? It is Dirac's equation, and m is the mass. With one addition: a mass that changes with the momentum. Its name comes from the letters of its three authors: the B H Z model.
 9205|The B H Z model.
-206|And now we draw a needle for the electron. Up: round. Down: two-lobed. Slanted: a mixture of the two. It is the arrow of the state, from Lecture 4.
+206|And now we draw a needle for the electron. Up: round. Down: two-lobed. Slanted: a mixture of the two. It is the Bloch vector, from Lecture 4.
 207|And we plant a needle at every point of the map of momentum. In the thin sandwich all of them point down: they lean a little, and then come back.
 208|And in the thick one, in the middle they point up, and far away they point down. And between the two they lie flat, and point in all directions. Where have we seen this picture?
 209|A skyrmion! From Lecture 3. Then it lived in a magnet, and today it lives in the map of momentum. Its needles cover the whole sphere once. So the Chern number: one.
 210|And on the board: a half from far away, and a half from the middle. Remember the tip of graphene: the mass alone gives a half. And the new addition gives the other half. If the two halves agree, one. If they differ, zero.
 211|And this is for the arrow up. The arrow down is its reversed film: its number is minus one. Two opposite copies, as in the sheet of Kane and Mele.
 212|We ask the computer. We give it all eight amplitudes, and we tell it nothing about our short model. And we ask it: how much of the sphere have the needles covered, circle after circle?
-213|In the thin sandwich they cover a little, and then give back what they took. In the thick one they go on to one.
+213|In the thin sandwich the number grows a little, and then returns to zero. In the thick one it reaches one.
 214|Question: I want to go from zero to one without closing the gap on the way. Is that possible?
 215|No! The needle in the middle does not lean, because the bridge there is zero. Either up, or down. And for it to turn over, m must pass through zero.
 @S3 Two waves that die
@@ -52,7 +52,7 @@
 306|And we do not solve it! It is enough to add the two solutions and to multiply them. Their sum is the speed over b, and it is always positive. Their product is minus m, over b.
 307|If m is positive, the product is negative. One dies, and the other grows as we go inside, and that one is refused. So there is no street for the thin sandwich.
 308|And if m is negative, the product is positive and the sum is positive. So both of them die. And this is how the street we are looking for is born!
-309|Look closely. The needle in the middle of the map, and the dying at the edge, ask the same question: have the two lifts passed each other?
+309|Look closely. The reversal of the needle in the middle of the map, and the street at the edge, have one and the same condition: m is negative.
 310|And how wide is this new street? The speed over m. Tens of nanometres: many times wider than the sandwich is thick.
 311|And when the electron walks along the edge, its energy is the speed times the momentum. A line that rises for one arrow, and a line that falls for the other. It is a Kramers pair!
 312|We ask the computer. We cut a strip from the sandwich and make it thicker. Before the meeting there is a gap. At the meeting it closes. After it, it opens again, and two lines have stayed in it!
@@ -69,12 +69,12 @@
 407|This is Ohm's law! And the resistance: Planck's constant over the charge squared. There is no length in it, no width, and no name of a material.
 408|So the sandwich is six equal resistors in a ring. We send the current in at the first wire, and take it out at the fourth, opposite. It splits into two halves, and the meter reads one half.
 409|We ask the computer. Schrödinger's equation for the whole sandwich, together with its six wires. There is no needle in it, no street, and no inn. And we increase the thickness.
-410|Before the meeting almost nothing passes. After it the meter settles at one half, and does not care how much thickness we add.
+410|Before the meeting almost nothing passes. After it the meter settles at one half, and does not change, however much thickness we add.
 411|And now the hard test. We send the current between two neighbours: from the first to the second. And we put the meter far away, on the other side. If this were a sheet of copper, it would read almost nothing.
 412|And here it reads one sixth! On one way there is one resistor, and on the other way five. So a sixth of the current goes round the whole sandwich. Its name is nonlocal transport.
 9412|Nonlocal transport.
 413|Question: we solder a seventh wire, and take no current from it. Does it change what the meters read?
-414|Yes! A new inn, so a new resistor. The wire takes nobody, but it makes them forget where they came from. And forgetting alone is a resistance.
+414|Yes! A new inn, so a new resistor. The wire takes no current, but it sends half of the electrons back. That is the resistance.
 @S5 In the laboratories
 501|What do we want now? We want to go back to Würzburg, and take the numbers with us.
 502|They made two pieces of the thick sandwich, each one micrometre long. The first was twice as wide as the second. And the meter read one half in both! If the current walked through the inside, the width would tell them apart.
@@ -87,10 +87,10 @@
 509|And now we answer. How does thickness make a street? One of the two lifts passes the other, so the needle in the middle turns over. So two waves die at the edge, and one never dies alone. And the two arrows have two opposite streets.
 @S6 The whole board
 601|And now we look at the whole board.
-602|The thin one obeys its walls, and the thick one obeys its filling. Remember the two lifts.
+602|The thin one follows its walls, and the thick one follows its filling. Remember the two lifts.
 603|So the needle in the middle turns over, and the number is one. Remember the skyrmion of Lecture 3.
 604|And at the edge two waves die: a sum and a product. Remember the question from school.
-605|And the wire makes you forget, so every piece is a resistor. Remember the six inns.
+605|The wire sends half of the electrons back, so every piece has a resistance. Remember the six inns.
 606|And the whole idea in one sentence: if two bands exchange their places in the middle of the map, and do not exchange them far away from it, there must be a street at the edge.
 607|And now the ledger of debts. Today we struck out the question of the last lecture: how does thickness make a street?
 608|And we added to the ledger: a pair and a half. Its date is in Lecture 31.
@@ -104,4 +104,4 @@
 616|The fourth, with the map of the current. The fifth, with the sandwich that has no mercury in it. And the sixth is from Cornell, with a pair and a half.
 617|And with the lecture comes its file: all the proofs, the simulations, and the problems with their solutions.
 618|And today we counted every arrow by itself. But the bridges in a real material turn the arrows, and so the two numbers are lost. Only one question remains: is the number of pairs odd, or even?
-619|So where does the crystal write its answer, before we reach its edge? We answer at our next meeting. See you then.
+619|So how do we find the answer from the inside of the crystal, without looking at its edge? We answer at our next meeting. See you then.
