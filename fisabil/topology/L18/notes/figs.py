@@ -82,7 +82,7 @@ a[2].text(0, 1.5, r'$C=0$', ha='center', va='center', fontsize=12); a[2].set(xli
 f, a = frame(2, 7.0, gap=.32); sx = np.logspace(-4.2, .3, 200); R, H = sx / (sx ** 2 + 1), 1 / (sx ** 2 + 1); a[0].loglog(sx, R, c=O, label=r'along: $R$'); a[0].loglog(sx, 1 - H, c=B, label=r'Hall: $1-R_{\mathrm{H}}$')
 a[0].plot([.096], [.098], 's', c=O, **PT, label='Beijing 2013, along'); a[0].plot([.00013], [.00013], '^', c=O, **PT, label='vanadium 2015, along'); a[0].set(xlim=(6e-5, 2), ylim=(1e-7, 3), xlabel=r'leak $\sigma_{xx}\,/\,(e^2/h)$', ylabel=r'deviation $/\,(h/e^2)$'); a[0].legend(loc='lower right', labelspacing=.25)
 w = W['warm']; kT = np.array(w['kT']); D2 = w['gap']; x = 1 / kT
-for name, col, m, lab in (('rough', O, 's', 'film with hills'), ('clean', B, 'o', 'flat film')): y = np.array(w[name]['along']); ok = y > 2e-5; a[1].semilogy(x[ok], y[ok], c=col, lw=.8, alpha=.6); a[1].semilogy(x[ok], y[ok], m, c=col, **PT, label=lab)
+for name, col, m, lab in (('rough', O, 's', 'film with potential hills'), ('clean', B, 'o', 'flat film')): y = np.array(w[name]['along']); ok = y > 2e-5; a[1].semilogy(x[ok], y[ok], c=col, lw=.8, alpha=.6); a[1].semilogy(x[ok], y[ok], m, c=col, **PT, label=lab)
 y = np.array(w['clean']['along']); i = 3; u = np.linspace(14, 66, 50); a[1].semilogy(u, y[i] * np.exp(-D2 * (u - x[i])), c=K, lw=1., ls=(0, (5, 3)), label=r'slope of $e^{-\Delta/2k_{\mathrm{B}}T}$'); a[1].set(xlim=(8, 70), ylim=(1e-5, 1), xlabel=r'$t_2/k_{\mathrm{B}}T$', ylabel=r'resistance along $R\,/\,(h/e^2)$'); a[1].legend(loc='lower left'); mark(a, right=(1,)); save(f, 'thief')
 
 # ---- 6: the moment of the turning
