@@ -5,7 +5,7 @@ export { BAD, OK, PAPER, INK, w, X, code, plot } from '../../L05/scenes/kit.js';
 export { person, say } from '../../L01/scenes/kit.js';
 export { mat, curve, fogland } from '../../L04/scenes/kit.js';
 import { plot } from '../../L05/scenes/kit.js';
-setChain([A`كم نخطو؟`, A`الوادي الضيّق`, A`الكرة الثقيلة`, A`النرد`, A`ليست كلّها أوعية`]);
+setChain([A`كم نخطو؟`, A`الوادي الضيّق`, A`الكرة الثقيلة`, A`الحزمة الصغيرة`, A`ليست وعاءً`]);
 export const MT = K.c, CV = K.p, ST = K.y, GO = K.g, NO = K.r, BL = K.o;
 export const panel = (x, y, W, H, c = K.d, w = 4) => rrect(x - W / 2, y - H / 2, W, H, 26, '#122730', { s: c, w });
 // ---------- the loss of Hubble's table as a map over the two knobs. E = eigenvalues, Q = directions (columns), best = the bottom

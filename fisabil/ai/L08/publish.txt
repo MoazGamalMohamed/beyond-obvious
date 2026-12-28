@@ -2,11 +2,11 @@
 TITLE: خطوة أوسع بشعرة… فانفجر كلّ شيء: النزول التدرّجيّ من الصفر | الذكاء الاصطناعي من الصفر، المحاضرة 8
 TITLE (en): One step wider by a hair, and everything explodes: gradient descent from scratch | AI from Zero, Lecture 8 (in Arabic)
 
-ماشيان في الضباب على الجبل نفسه. الأوّل خطوته 0.49 فيصل إلى القاع، والثاني 0.50 فيصعد إلى ما لا نهاية. من وضع الجدار بينهما؟ وماذا يحدث حين تلمسه شبكة حقيقيّة؟
+نزول تدرّجيّ على سطح الخسارة نفسه مرّتين: بمعدّل تعلّم 0.49 تصل الخسارة إلى قيمتها الصغرى، وبمعدّل 0.50 تكبر إلى ما لا نهاية. ما حدّ الاستقرار بينهما؟ وماذا يحدث حين تبلغه شبكة حقيقيّة؟
 
 ملفّ المحاضرة، وفيه البراهين كلّها والبرامج والمسائل مع حلولها: https://fisabilalilm.com/ai/8/
 
-هذه المحاضرة الثامنة من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من خليّة واحدة إلى نموذج لغويّ صغير تبنيه بنفسك. نجد بالقلم أكبر معدّل تعلّم (learning rate)، ونفهم الوادي الضيّق (condition number, feature scaling)، وندحرج كرة ثقيلة (momentum) فيخرج قانون نيوتن، ونمشي بالنرد (stochastic gradient descent)، ونقف على نقطة السرج (saddle point). وفي النهاية نعيد بأيدينا تجربة حافّة الاستقرار (edge of stability).
+هذه المحاضرة الثامنة من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من خليّة واحدة إلى نموذج لغويّ صغير تبنيه بنفسك. نجد بالقلم أكبر معدّل تعلّم (learning rate)، ونفهم الوادي الضيّق (condition number, feature scaling)، ونضيف الزخم (momentum) فيخرج قانون نيوتن، وننزل بالحزم الصغيرة (mini-batch, stochastic gradient descent)، ونفهم النقطة السرجيّة (saddle point). وفي النهاية نعيد بأيدينا تجربة حافّة الاستقرار (edge of stability).
 
 ما تحتاج إليه: المحاضرتان الرابعة والسابعة.
 
@@ -27,7 +27,7 @@ Y. Dauphin et al., NeurIPS 27 (2014), arXiv:1406.2572
 #الذكاء_الاصطناعي #تعلم_الآلة #رياضيات
 
 === EN ===
-Two walkers in the fog on the same mountain. The first has a step of 0.49 and reaches the bottom, the second 0.50 and climbs without end. Who put the wall between them? And what happens when a real network touches it?
+Gradient descent on the same loss surface, twice: with a learning rate of 0.49 the loss reaches its minimum, with 0.50 it grows without end. What is the stability limit between them? And what happens when a real network reaches it?
 
 The file of the lecture, with all proofs, the programs and the problems with solutions: https://fisabilalilm.com/ai/8/
 
