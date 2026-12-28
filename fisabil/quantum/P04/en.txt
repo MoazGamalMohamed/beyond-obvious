@@ -1,0 +1,102 @@
+1|Suppose that a laboratory allowed us to use its quantum computer from far away. We send it a circuit, it runs the circuit, and then it sends us the results.
+2|This machine is small, and it has only four gates. We do not see what happens inside it. We see only the results.
+3|So we have three questions. How many gates does our circuit need? What state are the qubits of the machine really in? And do we gain anything from it that an ordinary computer does not give?
+4|This is the fourth session for solving problems, with ten problems on lectures eleven, twelve and thirteen. Three on gates, four on the state, and three on the gain.
+5|The rule is the same as before: after every question pause the video and try to solve it on paper. Then continue, and compare your solution with ours.
+101|Problem one. Our algorithm contains ten thousand rotations around z, each with its own angle. But the machine has the Hadamard gate and T, so we come close to each rotation with these two.
+102|We want the error of the whole computation to be less than one in a thousand.
+103|How many T gates do we need? And if we knew only the method of repetition, how many times would we repeat for each rotation?
+104|Solution. In the worst case the errors of all rotations add up. So we divide the allowed error by the number of rotations: one in a thousand, divided by ten thousand. Each rotation is left with one in ten million.
+105|These are seven decimal digits. For each digit we need ten T gates, as we learned in Lecture 11. So we need seventy gates for each rotation, and seven hundred thousand for the whole algorithm.
+106|Repetition alone is very slow. To reach one in ten million, we repeat about ten million times for each rotation!
+107|Now we change the question. We want an error a thousand times smaller. So we add three decimal digits, that is, thirty gates for each rotation. The precision is a thousand times better, and the number of gates grew by less than half.
+108|Summary: we divide the allowed error by the number of rotations, then count the decimal digits. If we want better precision, we add a few gates. If the circuit gets longer, we need many gates.
+201|Problem two. We want the gate S with a condition. If the two qubits are one-one, it multiplies the amplitude by i, that is, it turns its arrow by a quarter of a turn. In the other three states it does nothing.
+202|We have the controlled NOT, the gate T, and its inverse. T turns the amplitude of the one by an eighth of a turn, and does not change the amplitude of the zero. Its inverse turns it the other way.
+203|How do we make what we want from two controlled NOTs and three gates of the type T or its inverse?
+204|Solution. We begin with a simple attempt: we apply T to each qubit. In the state one-one we find an eighth of a turn, then another eighth. This is a quarter of a turn, as we want.
+205|But if only one of them is one, we find an eighth of a turn that we do not want. So we must cancel it in these two states only.
+206|What makes these two states different? In them the two bits are different, so their sum is one. If the bits are equal, their sum without carry is zero. The controlled NOT writes this sum in the second qubit.
+207|So we apply the inverse of T to it, and it cancels the eighth of a turn that we do not want. Then we apply the controlled NOT once more, and the second qubit returns to what it was.
+208|We test it with a table. In the state zero-zero no arrow turns. If the bits are different, one eighth forward and one eighth back. In the state one-one, two eighths forward, and the sum is zero, so we subtract nothing.
+209|With this same idea we make the Toffoli gate from seven gates of the type T or its inverse. So it needs no approximation.
+210|Summary: phases add up. We write in a qubit what distinguishes the state that we want, then we apply the phase to it, then we return the qubit to what it was.
+301|Problem three. For each T gate on the logical qubit we need a magic state. We prepare it in a helper qubit and test it. The test succeeds in fourteen of every hundred attempts, as in Innsbruck.
+302|And we want one rotation with eight decimal digits.
+303|How many attempts do we need on average? And if we prepare ten attempts together for each gate, is that enough?
+304|Solution. We divide a hundred by fourteen, and find about seven attempts for each success. For eight decimal digits we need eighty gates. In total, about five hundred and seventy attempts.
+305|That is the average. Now we prepare ten attempts together. The probability that one fails is eighty-six in a hundred. We multiply it by itself ten times. So the probability that all of them fail is about twenty-two in a hundred!
+306|To make this probability one in a thousand, we need forty-six attempts together.
+307|And is one in a thousand enough? We have eighty gates, and we must find a magic state for each of them. So we multiply the probability of success by itself eighty times, and find ninety-two in a hundred.
+308|Even so, a failed attempt does not spoil our computation. We leave the helper qubit and prepare another one, and the logical qubit was not affected. This is why we test the state before we use it.
+309|Summary: the average tells us how many attempts we use, but it does not guarantee success. For a guarantee, we calculate the probability that all attempts fail.
+401|Problem four. We move to the state of the qubit. The machine sends us qubits: three quarters of them in the state zero, and one quarter in the state plus. We do not know the state of any one of them.
+402|What is the density matrix? And in which direction do we measure, to find the same result as often as possible?
+403|Solution. We add the two matrices, each multiplied by its share. The matrix of the state zero has a one in the first place. The matrix of the state plus has one half in every place.
+404|On the diagonal we find seven eighths and one eighth, and their sum is one. Off the diagonal we find one eighth and one eighth, and this is the coherence.
+405|The drawing is easier. The Bloch vector of the mixture is the average of the two vectors: three quarters up, and one quarter to the right. Its length is about eight tenths, so it is inside the ball.
+406|So we measure in the direction of this same vector. The probability of the first result is one half plus half of the length. That is ninety in a hundred. If we had measured in the direction z, we would have found only about eighty-eight in a hundred.
+407|And there is no better measurement. The vector is shorter than one, so we find a certain result in no direction.
+408|Summary: the vector of a mixture is the average of the Bloch vectors. Its length tells us how much we know about the state, and its direction tells us in which direction to measure.
+501|Problem five. Four matrices arrived from the laboratory. They said that each is the state of a qubit in the machine. But some of them are impossible!
+502|Which of them can be the state of a qubit? And which is a pure state?
+503|Solution. We have three conditions. The first is that the sum of the diagonal is one, because it is the sum of the probabilities. This is true for all four matrices.
+504|The second condition is that the two numbers off the diagonal are complex conjugates: they have the same real part, and opposite imaginary parts. In the second matrix we find i and i. So it is not a state, because the average of a measurement in it would become an imaginary number.
+505|The third condition is that no probability is negative. This means that the Bloch vector does not leave the ball.
+506|In the third matrix we find one to the right and one fifth up. So the vector is slightly longer than one, and it is outside the ball! If we measured in its direction, one of the two probabilities would be minus one in a hundred. This is impossible.
+507|Two are left. In the first, the length of the vector is one, in the direction y. So it is a pure state. In the fourth, the length is forty-five in a hundred. So it is a mixed state.
+508|Summary: it is not enough to have two probabilities on the diagonal. We calculate the Bloch vector, and make sure that its numbers are real and that its length is not more than one.
+601|Problem six. The machine made three entangled qubits. Their state has two terms, three zeros and three ones, with the same amplitude. Then the third qubit was lost, so we cannot measure it.
+602|What is the state of the two that remain? Are they entangled like a Bell pair? And which measurement tells the difference?
+603|Solution. We calculate the partial trace, so we add over the two states of the third qubit. If it is zero, the other two are zero-zero. If it is one, they are one-one. So their state is a mixture, one half for each.
+604|No coherence is left between the two terms, because the third qubit carries a trace that distinguishes them.
+605|We measure the two in the direction z. With the mixture we always find two equal results. With a Bell pair too. So this measurement does not tell them apart.
+606|Then we measure them in the direction x and multiply the two results. With a Bell pair we always find plus one. With the mixture we find plus one half of the time, and minus one the other half. So the average is zero.
+607|So there is no entanglement in the mixture. It is enough to toss a coin, then send zero-zero or one-one, and we find the same results.
+608|And if we find the third qubit and measure it in the direction x, the entanglement comes back! With the result plus, the other two are a Bell pair. With minus they are also a Bell pair, but with a minus sign between the two terms.
+609|Summary: one lost qubit is enough to lose the entanglement between the other two. We do not detect this with a measurement in one direction; we measure in two directions.
+701|Problem seven. A qubit is in the state plus, and particles that we do not measure pass near it: one million particles per second. Each particle multiplies the coherence by ninety-nine in a hundred.
+702|After how many particles does the coherence fall to one over e of its value, that is, to about one third? How long does it take? And what is the purity then?
+703|Solution. We multiply by ninety-nine in a hundred, again and again. After ten particles, ninety in a hundred remain. After a hundred particles, thirty-seven in a hundred. And this is one over e.
+704|One million particles pass per second, so a hundred pass in a hundred microseconds. This is the coherence time, and we call it T two.
+705|The Bloch vector had the length one, and now it has thirty-seven in a hundred. The purity is one half plus half of the square of the length. We find fifty-seven in a hundred. The smallest possible value is one half.
+706|The effect of each particle alone is very weak. If we measured a single particle, we would learn the state of the qubit only by a guess. But the weak effects all multiply, and the coherence is lost.
+707|If we want the superposition to live ten times longer, there are two ways. We make the number of particles ten times smaller. Or we make the effect of each one weaker, so that it reduces the coherence by one in a thousand instead of one in a hundred.
+708|Summary: two things decide the coherence time: how many particles pass, and how much each particle learns about the qubit. So we isolate the qubit, and cool what is around it.
+801|Problem eight. We move to Deutsch's algorithm. The second qubit must begin in the state minus. But the pulse that prepares it was wrong by ten degrees on the Bloch sphere.
+802|The function that we test is balanced. In how many of every thousand runs do we find zero, and think that it is constant? And what if we left the second qubit in zero?
+803|Solution. We write the state of the second qubit as a superposition of plus and minus. With minus the difference of sign appears, so we find one, and this is correct. With plus no difference appears, so we find zero, and this is a wrong result.
+804|So the error is the probability of the state plus. From Lecture 4 we know that it is one half minus half of the cosine of the angle. For ten degrees we find only about eight in every thousand.
+805|The angle is large, and the error is small! The reason is that it follows the square of the angle. If we divide the angle by two, the error becomes a quarter of what it was: about two in a thousand.
+806|The zero is a quarter of a turn away from minus on the sphere. So the probability of plus is one half, and we are wrong half of the time. This is what we saw in Lecture 13: superposition alone is not enough.
+807|With a constant function this error never happens, whatever the state of the second qubit. The box does the same thing to it in both terms, so no difference appears, and we always find zero.
+808|Summary: if we find one, the function is balanced without any doubt. If we find zero, we repeat the measurement to make sure. And a small error in the angle gives a much smaller error in the probability.
+901|Problem nine. We calculate on paper the Deutsch–Jozsa algorithm for two bits. We have two functions. The first adds the two bits without carry. The second multiplies one by the other.
+902|What do we read with each of them? And is each of them constant or balanced?
+903|Solution. Two bits have four inputs. The values of the first function are zero, one, one, zero. So it is balanced. Its signs are plus, minus, minus, plus.
+904|For each result there is a row of signs, given by the Hadamard gates. We multiply the signs of the function by the signs of the row, then take the average. For the result zero-zero all signs are plus, so the average is zero.
+905|For the result one-one the signs of the row are plus, minus, minus, plus. They are the signs of the function itself! So every product is plus, and the average is one. We read one-one every time.
+906|The values of the second function are zero, zero, zero, one. So it has three plus signs and a single minus sign. It is neither constant nor balanced.
+907|For the result zero-zero we add three minus one, and divide by four. So the amplitude is one half. For the other results it is also one half, or minus one half. So we read each result in a quarter of the runs.
+908|So we learn nothing certain from one reading. And the algorithm made no mistake. It requires that the function is constant or balanced, and this one is neither.
+909|Summary: the algorithm compares the signs of the function with the row of each result. If they match one of these rows, we read its result every time.
+931|Problem ten. A function of thirty bits is either constant or balanced. Our ordinary computer calculates it one million times per second.
+932|The quantum machine is much slower. Suppose that it needs a full second for each use.
+933|Which is faster if we want to be completely certain? And which is faster if we accept being wrong less than once in every million?
+934|Solution. The number of inputs is two to the power thirty, about a billion. To be certain, the ordinary computer may need half of them plus one. That is about half a billion looks, or roughly nine minutes. The quantum machine needs one second.
+935|With a small error, the ordinary computer looks at random inputs. Every look after the first divides the probability of error by two. A million is about two to the power twenty. So twenty-one looks are enough!
+936|This is less than one ten-thousandth of a second. So here the ordinary computer is much faster. If the function had three hundred bits, twenty-one looks would be enough too.
+937|A real machine makes a small error in every use, so it does not give us a completely certain result either. The fair comparison is the second one: both with a small error.
+938|Summary: if someone says that the quantum computer is faster, we ask three questions. Faster than which method? With what allowed error? And with what condition on the function?
+961|We test our solutions by computer. Each program repeats the experiment step by step, counts the results, and does not know the laws that we used.
+962|Our calculation is in the first column, and the result of the computer in the second. They agree in all the problems.
+963|We return to the three questions. How many gates does our circuit need? We count the T gates: ten for each decimal digit in each rotation. Then we count the attempts for each magic state.
+964|What state are the qubits of the machine in? We measure in three directions, and find the Bloch vector. If it is shorter than one, the state is mixed: some of what describes the qubit is in something that we do not measure.
+965|And do we gain from the machine? With the function of Deutsch and Jozsa we gain much when we want to be completely certain, and we do not gain much if we accept a small error.
+966|We keep four ideas for other problems. The first: errors add up. So we divide the allowed error by the number of steps.
+967|The second: phases add up too. So we write in a qubit what we want to distinguish, apply the phase, and return it to what it was.
+968|The third: what we do not measure destroys the coherence. It may be a qubit that was lost, or a particle that passed near the qubit.
+969|The fourth: an amplitude is an average of signs. If the signs match the row of one result, we read that result every time.
+970|The notes of the three lectures contain twenty-four problems, each with its complete solution. Solve as many as you can, then compare.
+971|In Lecture 14 we use the last idea. We hide a number in the signs of a function, then we read all of it from a single use!
+972|See you next time.

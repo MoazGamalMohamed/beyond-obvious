@@ -1,0 +1,29 @@
+title | مسائل محلولة 4: بوّابات وحالات وسرعة في حاسوب كمّيّ بعيد | Solved problems 4: gates, states and speed of a distant quantum computer
+question | حاسوب كمّيّ نستعمله من بعيد، ولا نرى ما في داخله. كم بوّابة تحتاج دارتنا، وفي أيّ حالة كيوبتاته فعلًا، وماذا نربح منه؟ | We use a quantum computer from far away and do not see inside it. How many gates does our circuit need, what state are its qubits really in, and what do we gain from it?
+lectures | 11 12 13
+needs | المحاضرات الحادية عشرة والثانية عشرة والثالثة عشرة | Lectures 11, 12 and 13
+result | عشرة آلاف دوران بخطأ كلّيّ أقلّ من واحد من ألف: سبعمئة ألف بوّابة T | Ten thousand rotations with a total error below one in a thousand: seven hundred thousand T gates
+result | بوّابة S بشرط من نفيين مشروطين وثلاث بوّابات من T ومعكوسها، من غير تقريب | The controlled S gate from two controlled NOTs and three gates T or its inverse, without approximation
+result | متّجه بلوخ للخليط هو متوسّط المتّجهات، وطوله يحدّد أفضل قياس | The Bloch vector of a mixture is the average of the vectors, and its length decides the best measurement
+result | كيوبت واحد ضائع من ثلاثة متشابكة يكفي ليضيع التشابك بين الباقيين | One lost qubit out of three entangled ones is enough to lose the entanglement of the other two
+result | مئة جسيم، يُنقص كلّ منها الترابط واحدًا من مئة، تنزل به إلى نحو الثلث | A hundred particles, each reducing the coherence by one in a hundred, bring it down to about one third
+result | إذا قبلنا خطأ أقلّ من واحد من مليون، كفت الحاسوبَ العاديّ إحدى وعشرون نظرة إلى الدالّة | If we accept an error below one in a million, twenty-one looks at the function are enough for an ordinary computer
+code | برنامج يختبر الأجوبة العشرة من غير أن يستعمل قوانين الحلول: قياسات نتائجها عشوائيّة، وجسيمات تمرّ واحدًا بعد واحد | A program that tests the ten answers without the formulas of the solutions: measurements with random outcomes, and particles that pass one after the other
+chapter | جهاز من بعيد | A machine far away
+chapter | كم بوّابة نحتاج؟ | 1. How many gates do we need?
+chapter | بوّابة S بشرط | 2. The gate S with a condition
+chapter | حالات سحريّة تفشل | 3. Magic states that fail
+chapter | خليط من حالتين | 4. A mixture of two states
+chapter | أيّ مصفوفة هي حالة؟ | 5. Which matrix is a state?
+chapter | الكيوبت الثالث ضاع | 6. The third qubit is lost
+chapter | كم يعيش التراكب؟ | 7. How long does a superposition live?
+chapter | الحالة ناقص غير دقيقة | 8. An imprecise minus state
+chapter | بتّان على الورقة | 9. Two bits on paper
+chapter | أيّهما أسرع؟ | 10. Which one is faster?
+chapter | ماذا بقي معنا؟ | What stays with us
+ref | N. J. Ross, P. Selinger, Optimal ancilla-free Clifford+T approximation of z-rotations, Quantum Inf. Comput. 16, 901 (2016). | https://arxiv.org/abs/1403.2975
+ref | A. Barenco et al., Elementary gates for quantum computation, Phys. Rev. A 52, 3457 (1995). | https://doi.org/10.1103/PhysRevA.52.3457
+ref | L. Postler et al., Demonstration of fault-tolerant universal quantum gate operations, Nature 605, 675 (2022). | https://doi.org/10.1038/s41586-022-04721-1
+ref | W. H. Zurek, Decoherence, einselection, and the quantum origins of the classical, Rev. Mod. Phys. 75, 715 (2003). | https://doi.org/10.1103/RevModPhys.75.715
+ref | D. Deutsch, R. Jozsa, Rapid solution of problems by quantum computation, Proc. R. Soc. Lond. A 439, 553 (1992). | https://doi.org/10.1098/rspa.1992.0167
+ref | R. Cleve, A. Ekert, C. Macchiavello, M. Mosca, Quantum algorithms revisited, Proc. R. Soc. Lond. A 454, 339 (1998). | https://doi.org/10.1098/rspa.1998.0164
