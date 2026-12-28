@@ -1,65 +1,68 @@
-1|We trained twenty-two models, and gave each model a budget of compute: a number of operations it may not exceed.
-2|With a budget of ten to the fourteen, the model with seven and a half million weights ended at three bits per letter. And the one with eight hundred thousand: two and a half.
-3|So bigger is not always better. But with thirty times the compute, the same big model went below two bits: the lowest surprise in all our trainings.
-4|So we have three questions. How do we count the cost of training?
-5|And how do we split the budget between the size of the model and what it reads?
+1|We trained nineteen language models from scratch. Every training had a fixed compute budget: the number of operations that it may not exceed.
+2|With a budget of ten to the fourteen operations, the test loss of the model with seven and a half million weights was three bits per letter, and of the model with eight hundred thousand weights two and a half bits.
+3|So the larger model is not always the better one. But with a budget thirty times larger, the loss of the same large model decreased below two bits, the smallest loss in all our trainings.
+4|So we have three questions. How do we compute the cost of training?
+5|How do we split the budget between the number of weights and the number of training letters?
 6|And what does the next step cost?
-101|What do we want now? To count the cost of training.
-102|Every weight, for every letter, multiplies once and adds once when the letter goes forward: two operations. And the name of one of them: a floating-point operation.
-103|And backpropagation computes two slopes for every multiplication: the slope of the loss with respect to the weight, and with respect to what came into it. So it costs twice the forward pass: four operations.
-104|So the total is six operations per weight per letter. The compute equals six, times the number of weights, times the number of letters it reads.
-105|And we counted them with the counter of the library we train with, in four models: exactly two operations per weight going forward, and going back exactly twice that.
-106|And something small is added when every letter looks at what came before it. Our largest training: three times ten to the fifteen, about four hours on an ordinary computer.
-107|As for Meta's Llama 3 model, in 2024: three point eight times ten to the twenty-five. More than ten billion times as much.
-201|What do we want now? To split the budget.
-202|For every budget, we trained six models of different sizes. The budget is fixed, so the bigger the model, the fewer letters it reads: the number of letters is the compute, over six times the number of weights.
-203|Then we tested them all on text they had not seen, and measured the surprise in bits per letter.
-204|The small model reads a lot, but it cannot hold what it read. The big one can hold it, but it reads only a little. And between them is a valley.
-205|So through the six points we draw a parabola, with the size on a logarithmic scale. And its vertex is the best size for this budget.
-206|At ten to the fourteen: about half a million weights. At three times that: one point three million. At ten to the fifteen: two point six million. So the valley moves to the right.
-207|And the bottom of the valley is flat. A model twice the best size, or half of it, loses less than four hundredths of a bit.
-208|And the reason is what we saw in the harmonic approximation: near any smooth bottom, the loss grows with the square of the distance from it. And the square of a small distance is much smaller.
-209|And how many letters per weight at the best size? Seventy-six, then thirty, then twenty-four.
-210|That flat bottom bears fruit: many models today are trained smaller than the optimum, on more letters. They lose a little in training, and gain every time the model is used, because the small one is cheaper.
-301|What do we want now? To know where the valley is going.
-302|We plot the best size against the budget, with both axes logarithmic. And the three points fall on a straight line.
-303|And a straight line on two logarithmic axes means: the best size is proportional to the budget raised to a fixed power. And its name: a power law.
-304|And a power law has no special scale: if you multiply the budget by ten, the size is multiplied by the same number, wherever you are. This is why we meet it in physics near critical points.
-305|And the slope of our line: seventy-four hundredths. And the slope of the number of letters: twenty-six. And their sum is necessarily one.
-351|Because the compute is six times the size times the letters. So the logarithm of the size, plus the logarithm of the letters, is the logarithm of the compute minus a constant.
-306|And the name of these laws: scaling laws.
-307|Kaplan and colleagues found, in 2020: seventy-three hundredths, so they put most of the budget into size. And two years later, Hoffmann and colleagues found: one half. So size and letters grow together, about twenty tokens per weight.
-308|So our three points side with Kaplan. Then who is right?
-401|What do we want now? A second, independent method.
-402|We write the surprise in one equation with three terms. The first is constant: a surprise that no model removes, because it is the entropy of the language itself. And its name: the irreducible loss.
-403|The second is an excess caused by a small model, falling with the size with exponent alpha. And the third is an excess caused by little reading, falling with the letters with exponent beta.
-404|And we want the least surprise with the compute fixed. And the tool: the Lagrange multiplier.
-405|And its meaning here is simple: at the best point, the last operation we spend on size gains exactly what it would have gained on reading. Otherwise, we would move it to the better one.
-406|Like water in communicating vessels: it does not settle until its surface is level. And from this balance comes the exponent of the size: beta, over alpha plus beta.
-407|And we fitted the equation to all our trainings at once: alpha eighteen hundredths, and beta forty-nine. So the exponent: seventy-three. The two methods agree.
-408|But look at the smallest budget. Its largest model trained about five hundred steps, three hundred of them in warmup.
-409|So we redid both methods without it, and the exponent fell in both to fifty-eight hundredths. And alpha came out thirty-four, as in Hoffmann's work.
-410|And Meta measured it for Llama 3, with budgets thousands of times larger than ours and more: fifty-three hundredths.
-411|And Porian and colleagues showed, in 2024, that Kaplan's large exponent came from an incomplete count of the operations, a long warmup on the small budgets, and settings not tuned for each size. And after correcting them: about one half.
-412|So the lesson: an exponent we measure at small scale, and then extend its line to the giants, may deceive us. And this extension is extrapolation.
+101|What do we want now? To compute the number of operations of training.
+102|In the forward pass, every weight is multiplied by its input, and the result is added to a sum: two operations per weight per letter. One operation is called a floating-point operation.
+103|In the backward pass, for every multiplication we compute two derivatives: with respect to the weight, and with respect to the input. So it costs twice the forward pass: four operations.
+104|So the total is six operations per weight per letter. We call the number of operations C, the number of weights N, and the number of training letters D. Then C equals six times N times D.
+105|We counted the operations with the counting program of the library we train with, in four models. The backward pass was exactly twice the forward pass.
+106|Attention adds a few operations, because every letter computes dot products with the letters before it. Our largest training: three times ten to the fifteen operations, about four hours on an ordinary computer.
+107|The training of the model Llama 3 from the company Meta, in 2024: three point eight times ten to the twenty-five. That is more than ten billion times our largest training.
+201|What do we want now? To find the best number of weights for a fixed budget.
+202|For every budget we trained six models of different sizes. The budget is fixed, so the larger N, the smaller D: D equals C divided by six N.
+203|Then we computed the test loss of every model, which we call L, in bits per letter.
+204|A small model trains on many letters, but it has few weights. A large one has many weights, but few training letters. Between them lies a size where the loss is smallest.
+205|We plot the loss against the logarithm of N, and fit a parabola through the six points. This curve is called the isoFLOP curve. The vertex of the parabola is the optimal size.
+206|At ten to the fourteen: about half a million weights. At three times that: one point three million. At ten to the fifteen: two point six million. So the optimal size grows with the budget.
+207|Near the vertex the curve is flat. A model of twice or half the optimal size has a loss larger by less than four hundredths of a bit.
+208|The reason is the harmonic approximation from the last lecture: near a minimum, the loss increases by a constant that we call kappa, times the square of the distance from it. The distance here is the base-ten logarithm of two, about three tenths, and its square is nine hundredths.
+209|And how many letters per weight at the optimal size? Seventy-six, then thirty, then twenty-four.
+210|This flat curve has a use: we train a model smaller than the optimum on more letters. At ten to the fifteen, half the optimal size trains on twice the letters, and its loss increases by less than three hundredths of a bit.
+211|And it is cheaper every time we use it, because every letter it generates costs two N operations.
+301|What do we want now? To know how the optimal size grows with the budget.
+302|We plot the optimal size against the budget, on two logarithmic axes. The three points lie close to a straight line.
+303|A straight line on two logarithmic axes means that the optimal size is proportional to the budget raised to a fixed exponent, which we call a; it is the slope of the line. This is called a power law.
+304|A power law has no special scale: if we multiply the budget by ten, the optimal size is multiplied by the same number at every budget. That is why we find it in physics near critical points.
+305|Our value of a: seventy-four hundredths. The optimal number of letters is proportional to the budget raised to an exponent that we call b: twenty-six hundredths. The sum of the two exponents is necessarily one.
+351|Because C equals six times N times D. So the logarithm of N plus the logarithm of D equals the logarithm of C minus the logarithm of six.
+306|These laws are called scaling laws.
+307|Kaplan and colleagues found in 2020 that a equals seventy-three hundredths, so most of the budget goes to the number of weights. Two years later, Hoffmann and colleagues found one half: N and D grow together, with about twenty tokens per weight. With this they trained the model Chinchilla: seventy billion weights on one thousand four hundred billion tokens.
+308|So our slope is close to Kaplan's. Which of the two values is more correct?
+401|What do we want now? To measure the slope with a second, independent method.
+402|We write the test loss as a sum of three terms. The first is a constant, E: a loss that no model can reduce, because it is the entropy of the text itself. It is called the irreducible loss.
+403|The second decreases as N grows, with the exponent alpha. The third decreases as D grows, with the exponent beta. The two terms have two constants, written as capital letters: A and B.
+404|We want the smallest loss with C fixed. The mathematical method for a minimum with a constraint is the Lagrange multiplier.
+405|Its meaning here: at the optimal size, the last operations we add to N decrease the loss as much as they would if we added them to D. If not, we would move the operations to the term that decreases the loss more.
+452|In mathematics: C is fixed, so if the natural logarithm of N increases by a small amount, the natural logarithm of D decreases by the same amount. The second term decreases at the rate alpha A over N to the alpha. The third increases at the rate beta B over D to the beta. At the optimal size the two rates are equal.
+406|Like water in communicating vessels: it does not settle until its height is equal in all of them. From this balance we find the exponent of the optimal size: beta divided by alpha plus beta.
+407|Then we fitted the equation to all our trainings together; this is called curve fitting. Alpha was eighteen hundredths, and beta forty-nine. So a equals seventy-three hundredths. The two methods agree.
+408|But in the smallest budget, the largest models trained about five hundred and thirty steps, three hundred of them in the warmup: the stage in which the learning rate increases gradually from zero.
+409|So we repeated both methods without this budget, and the exponent decreased in both to fifty-eight hundredths. Alpha became thirty-four, as with Hoffmann.
+410|Meta measured this exponent for the Llama 3 model, with budgets thousands of times larger than ours and more: fifty-three hundredths.
+411|Porian and colleagues showed in 2024 that Kaplan's large exponent came from three causes: an incomplete count of operations, a long warmup in the small budgets, and a learning rate not chosen for each size. After the correction: about one half.
+412|So an exponent that we measure in small models, and whose line we extend to much larger models, can give a wrong result. This extension is called extrapolation.
 501|What do we want now? To know the cost of the next step.
-502|The surprise above the floor also falls with the compute by a power law. So to halve it, we multiply the compute by a fixed number: tens or hundreds of times, in our two methods. And the next half costs the same factor once again.
-503|And this is what economists call diminishing returns. Progress does not stop, but each step costs more than the one before.
-504|And the letters have a limit too. Published human text may be used up in training between 2026 and 2032, by the estimate of Villalobos and colleagues.
-505|So do new abilities appear suddenly with size? In our trainings, the agreement of the ta marbuta between a noun and its adjective rose from chance, that is from one half, to ninety-nine percent, as the surprise fell.
-506|And copying a random string rose above chance only at the largest budgets. So the ability follows the surprise, not the size. And some of the published jumps came from measures that know only full right or full wrong.
-507|So scaling lowers the surprise by a law we measure. But it does not tell us where the model errs, nor when it makes things up while confident.
-601|This is the whole board. And we return to our three questions.
-602|How do we count the cost? Six operations per weight per letter.
-603|And how do we split the budget? Where the last operation gains as much on size as on reading. And for the large budgets, the two grow roughly together.
-604|And what does the next step cost? A fixed factor of compute, for every halving of the surprise above the floor.
-605|And the thread that ties them: the model improves by a law we measure, and its cost grows by a law we measure too.
-606|And we open the ledger of debts. How the models grow: paid. And a debt waits: what does the surprise not tell us?
-607|Close your notebooks now. Three questions from memory.
-608|The first: where does the six in the cost of training come from?
-609|The second: why must the sum of the two exponents be one?
-610|The third: why may an exponent measured on small models deceive us?
-611|If you answered them in your own words, the lecture is yours. And if you stumbled, you know which minute to return to.
-612|And in the lecture file: all the proofs, problems with their solutions, and the programs of the twenty-two trainings and their analysis.
-613|And in the next lecture: what these models cannot do, and how we make them safe.
-614|And until then, if someone tells you: just make the model bigger, say: we make it bigger, and feed it letters in proportion to its size. Goodbye.
+502|At the optimal size, the loss minus E also decreases with C as a power law, with an exponent that we call gamma: alpha times beta over alpha plus beta. To halve it, we multiply C by two to the power one over gamma: about two hundred with all the budgets, about thirty-five without the smallest. For the next half, we multiply by the same number once more.
+503|In economics this is called diminishing returns. The loss always decreases, but every step costs more than the one before it.
+504|The number of letters has a limit too. Villalobos and colleagues estimated that all the published text written by people may be used up in training between 2026 and 2032.
+505|Do new abilities appear suddenly with size? We tested gender agreement between a noun and its adjective. The accuracy increased from one half, the accuracy by chance, to nearly one hundred percent as the loss decreased.
+506|And copying a random string, where the accuracy by chance is one in thirty-six: the accuracy rose above chance only in the two largest budgets. So the ability follows the loss more than the number of weights. Some published jumps are caused by measures that count only an answer that is correct in full.
+507|So scaling decreases the loss by a law that we can measure. But it does not tell us where the model makes errors, or when it gives a wrong answer with confidence.
+601|This is the whole board. We return to our three questions.
+602|How do we compute the cost? C equals six N D. Its physical meaning: two in the forward pass and four in the backward pass, for every weight and every letter.
+603|How do we split the budget? Where the last operations decrease the loss by the same amount in both terms. Its physical meaning: a balance as in communicating vessels. In large models, N and D grow together, approximately.
+604|And what does the next step cost? A fixed multiple of C for every halving of the loss above E.
+605|The idea that joins all this: the loss and the cost follow power laws that we measure. But we measure them in small models, so we check them before we extend them to larger models.
+606|In the ledger of debts: why does the loss decrease as the model gets larger? Paid. And a new debt: why does the model give a wrong answer with confidence? For the twenty-eighth.
+607|Answer from memory. Where does the six in C equals six N D come from?
+608|Two operations in the forward pass and four in the backward pass, for every weight and every letter.
+609|Why is the sum of the exponents a and b one?
+610|Because N times D equals C over six, so the sum of the two logarithms is the logarithm of C minus a constant.
+611|Why can an exponent measured in small models give a wrong result?
+612|Because short trainings and a long warmup change the loss. So the exponent changes, and so does the line that we extend.
+613|With the lecture comes its file: all the proofs, the logs of all the trainings, the program of the two methods, and the problems with their solutions.
+614|In the next lecture we ask a large model about something it does not know, and we measure whether the model knows when it does not know.
+615|Until then, if you are told that it is enough to make the model larger, ask: and on how many letters do we train it? See you.

@@ -1,5 +1,5 @@
-// s3.js: lines 301-308: where the valley goes. log N_opt against log C: a straight line, N_opt ~ C^a (a power law, no special scale, as near critical points);
-// a = 0.74 and b = 0.26 with a + b = 1 forced by C = 6ND (log N + log D = log C - log 6); scaling laws; Kaplan et al. 2020: 0.73, Hoffmann et al. 2022: 0.50, about 20 tokens per weight; our points side with Kaplan
+// s3.js: lines 301-308: how the optimal size grows with the budget. log N_opt against log C: a straight line, N_opt ~ C^a (a power law, no special scale, as near critical points);
+// a = 0.74 and b = 0.26 with a + b = 1 forced by C = 6ND (log N + log D = log C - log 6); scaling laws; Kaplan et al. 2020: 0.73, Hoffmann et al. 2022: 0.50, about 20 tokens per weight (Chinchilla); our slope is close to Kaplan's
 import * as B from 'board'; import { K, M, A, put, q, at, on, lin, cl, lerp, line, arrow, dot, ring, rrect, poly, alpha, group, num } from 'board';
 import { wr, pop, fade, page, term, card, tick, cross, plot, fn, pts, diam, SIM, QU, OPS, SIZE, DATA, BC, LG } from './kit.js';
 const P = 2; const Bd = SIM.budgets, KS = ['1e14', '3e14', '1e15'], FT = SIM.fits, SE = SIM.slope.vertex_se;
@@ -8,18 +8,18 @@ const lineP = () => { page(P, null);
   KS.forEach((k, i) => { const kk = pop('302', 'w1', .5 + i * .3); if (kk <= 0) return; const b = Bd[k], x = F.X(LG(b.C)); line([[x, F.Y(b.logN_opt - SE[i])], [x, F.Y(b.logN_opt + SE[i])]], { c: BC[k], w: 5, p: kk }); diam(x, F.Y(b.logN_opt), 22, BC[k], kk); });
   fn(F, x => FT.a0 + FT.a * x, 13.85, 15.15, q('302', 'w9', 1.2), QU, { w: 6 });
   wr(A`النقاط الثلاث على خطّ مستقيم`, 1820, 330, 52, '302', 'w9', { c: QU });
-  wr(M`N_{\rm opt}\propto C^{\,a}`, 1500, 480, 90, '303', 'w7', { al: 'c', c: SIZE }); term(A`قانون القوّة`, M`\text{power law}`, 1820, 620, 56, '303', 'w17', { id2: '9303', f2: .02 });
+  wr(M`N_{\rm opt}\propto C^{\,a}`, 1500, 480, 90, '303', 'w7', { al: 'c', c: SIZE }); term(A`قانون القوّة`, M`\text{power law}`, 1820, 620, 56, '303', 'w21', { id2: '9303', f2: .02 });
   wr(A`لا مقياس خاصًّا فيه:`, 1820, 740, 48, '304', 'w1', { c: K.s }); wr(M`C\to10\,C\ \Rightarrow\ N_{\rm opt}\to10^{a}N_{\rm opt}`, 1500, 830, 52, '304', 'w7', { al: 'c', c: OPS });
-  wr(A`كما قرب النقاط الحرجة في الفيزياء`, 1820, 940, 48, '304', 'w19', { c: K.s }); };
-const sum = () => { page(P, null); wr(A`ميل خطّنا`, 1820, 210, 64, '305', 'w1', { c: QU });
-  wr(M`N_{\rm opt}\propto C^{\,a},\quad a=0.74`, 760, 330, 76, '305', 'w1', { al: 'c', c: SIZE }); wr(M`D_{\rm opt}\propto C^{\,b},\quad b=0.26`, 760, 460, 76, '305', 'w7', { al: 'c', c: DATA });
-  wr(M`a+b=1`, 1500, 400, 90, '305', 'w12', { al: 'c', c: QU });
+  wr(A`كما قرب النقاط الحرجة في الفيزياء`, 1820, 940, 48, '304', 'w21', { c: K.s }); };
+const sum = () => { page(P, null); wr(A`قيمتا الأسّين عندنا`, 1820, 210, 64, '305', 'w1', { c: QU });
+  wr(M`N_{\rm opt}\propto C^{\,a},\quad a=0.74`, 760, 330, 76, '305', 'w1', { al: 'c', c: SIZE }); wr(M`D_{\rm opt}\propto C^{\,b},\quad b=0.26`, 760, 460, 76, '305', 'w9', { al: 'c', c: DATA });
+  wr(M`a+b=1`, 1500, 400, 90, '305', 'w25', { al: 'c', c: QU });
   wr(A`لأنّ:`, 1820, 610, 54, '351', 'w1', { c: K.s }); wr(M`C=6\,N_{\rm opt}D_{\rm opt}\ \Rightarrow\ \log N_{\rm opt}+\log D_{\rm opt}=\log C-\log 6`, 960, 720, 62, '351', 'w8', { al: 'c', c: OPS });
   term(A`قوانين التدريج`, M`\text{scaling laws}`, 1820, 900, 72, '306', 'w4', { id2: '9306', f2: .02 }); };
 const lit = () => { page(P, null); wr(A`في الأبحاث`, 960, 200, 76, '307', 'w1', { al: 'c', c: QU });
-  card(A`كابلان وزملاؤه {m|2020}: {m|a=0.73}`, 1400, 380, 60, pop('307', 'w1'), { c: K.c }); wr(A`أكثر الميزانية في الحجم`, 1400, 500, 46, '307', 'w11', { al: 'c', c: K.s });
-  card(A`هوفمان وزملاؤه {m|2022}: {m|a=0.50}`, 560, 380, 60, pop('307', 'w16'), { c: K.g }); wr(A`الحجم والحروف معًا: نحو {m|20} قطعة لكلّ وزن`, 560, 500, 46, '307', 'w22', { al: 'c', c: K.s });
-  wr(A`شنشيلا: {m|7\times10^{10}} وزن على {m|1.4\times10^{12}} قطعة`, 560, 575, 40, '307', 'w26', { al: 'c', c: K.s });
-  card(A`نقاطنا: {m|a=0.74}`, 1400, 740, 64, pop('308', 'w1'), { c: QU }); const k = pop('308', 'w1'); if (k > 0) arrow(1400, 670, 1400, 540, { c: QU, w: 7, p: k });
-  wr(A`فمن المحقّ؟`, 960, 960, 80, '308', 'w5', { al: 'c', c: QU }); };
+  card(A`كابلان وزملاؤه {m|2020}: {m|a=0.73}`, 1400, 380, 60, pop('307', 'w1'), { c: K.c }); wr(A`أكثر الميزانية إلى عدد الأوزان`, 1400, 500, 46, '307', 'w14', { al: 'c', c: K.s });
+  card(A`هوفمان وزملاؤه {m|2022}: {m|a=0.50}`, 560, 380, 60, pop('307', 'w22'), { c: K.g }); wr(A`{m|N} و{m|D} معًا: نحو {m|20} قطعة لكلّ وزن`, 560, 500, 46, '307', 'w26', { al: 'c', c: K.s });
+  wr(A`شنشيلا: {m|7\times10^{10}} وزن على {m|1.4\times10^{12}} قطعة`, 560, 575, 40, '307', 'w35', { al: 'c', c: K.s });
+  card(A`خطّنا: {m|a=0.74}`, 1400, 740, 64, pop('308', 'w1'), { c: QU }); const k = pop('308', 'w1'); if (k > 0) arrow(1400, 670, 1400, 540, { c: QU, w: 7, p: k });
+  wr(A`فأيّ القيمتين أصحّ؟`, 960, 960, 80, '308', 'w7', { al: 'c', c: QU }); };
 export const s3 = [{ n: 'line', from: '301', f: lineP }, { n: 'sum', from: '305', f: sum }, { n: 'lit', from: '307', f: lit }];

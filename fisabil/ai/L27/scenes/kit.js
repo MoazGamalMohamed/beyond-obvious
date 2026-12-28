@@ -1,8 +1,7 @@
 // kit.js: Lecture 27's logic chain, its colours (question = gold, compute = orange, size N = blue, letters D = green; budgets 10^14 blue, 3x10^14 green, 10^15 orange, 3x10^15 purple) and the drawings its pages share
 import * as B from 'board'; import { setChain } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, rrect, poly, alpha, group, cl, lerp } from 'board'; import { PAPER, INK, plot } from '../../L24/scenes/kit.js';
 export * from '../../L24/scenes/kit.js'; export { term, target, under } from 'kit';
-import { machine as _machine } from '../../L23/scenes/kit.js';   // named here so that b.sh also prepares the writing inside Lecture 23's drawings
-setChain([A`التكلفة`, A`الوادي`, A`قانون القوّة`, A`الحدود الثلاثة`, A`الخطوة التالية`]);
+setChain([A`تكلفة التدريب`, A`منحنى الحساب الثابت`, A`قانون القوّة`, A`معادلة الخسارة`, A`الخطوة التالية`]);
 export const QU = K.y, OPS = K.o, SIZE = K.c, DATA = K.g, GREY = '#8fa3ad';
 export const BC = { '1e14': K.c, '3e14': K.g, '1e15': K.o, '3e15': K.p };
 export const LG = Math.log10;
@@ -10,7 +9,7 @@ export const LG = Math.log10;
 export const fn = (F, f, a, b, u, c, o = {}) => { if (u <= 0) return; const P = []; for (let i = 0; i <= 120; i++) { const x = lerp(a, lerp(a, b, cl(u)), i / 120); P.push([F.X(x), F.Y(f(x))]); } B.clip(F.x, F.y, F.W, F.H, () => line(P, { c, w: o.w ?? 7, ...o })); };
 // round markers at the points P = [[x, y], ...] of plot F, appearing one by one with k; hollow unless o.full
 export const pts = (F, P, k, c, o = {}) => P.forEach(([x, y], i) => { const u = cl(k * P.length - i); if (u <= 0) return; const r = (o.r ?? 14) * Math.min(u * 1.3, 1); dot(F.X(x), F.Y(y), r, c); if (!o.full) dot(F.X(x), F.Y(y), r - 6, '#0f1d25'); });
-// a diamond (the vertex of a valley)
+// a diamond (the vertex of a parabola)
 export const diam = (x, y, s, c, k = 1) => { if (k <= 0) return; const r = s * Math.min(k * 1.2, 1); poly([[x, y - r], [x + r, y], [x, y + r], [x - r, y]], c); };
 // a dashed horizontal line at value v across plot F
 export const hline = (F, v, c, p = 1, w = 4) => { if (p <= 0) return; const n = 48; for (let i = 0; i < n * p; i += 2) line([[F.x + F.W * i / n, F.Y(v)], [F.x + F.W * Math.min(i + 1, n) / n, F.Y(v)]], { c, w }); };

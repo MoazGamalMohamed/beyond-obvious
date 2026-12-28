@@ -1,8 +1,8 @@
-"""train.py LETTERS.npy OUT.pt [L d h T steps lr pages data] : one small language model (sim/gpt.py, the architecture of Lecture 23) learns Arabic Wikipedia letter by letter, from weights drawn by lot.
-Kept along the way (OUT.json): surprise on the lessons and on text it never saw, what it writes, and three tests that nobody taught it:
+"""train.py LETTERS.npy OUT.pt [L d h T steps lr pages data] : one small language model (sim/gpt.py, the architecture of Lecture 23) learns Arabic Wikipedia letter by letter, from random initial weights.
+Kept along the way (OUT.json): the training loss and the test loss (text it never saw), what it writes, and three tests that are not part of its training objective:
   agree : after a noun and an adjective, does it put ة when the noun has ة (المدينة جميلة) and a space when it has none (البيت جميل)?
-  start : surprise at the first letter of a word and at the other letters
-  copy  : a string of 24 letters by lot, written twice: right answers in the second copy
+  start : test loss at the first letter of a word and at the other letters
+  copy  : a string of 24 random letters, written twice: right answers in the second copy
 data = number of letters it may learn from (0 = all but the last 3 million, which are kept for the test)."""
 import json, math, sys, time, numpy as np, torch, torch.nn.functional as F
 from gpt import GPT

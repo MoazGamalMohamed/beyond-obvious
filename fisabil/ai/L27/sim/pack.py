@@ -1,5 +1,5 @@
 """pack.py RESULTS_DIR SIM.json : gathers the numbers of Lecture 27 for the boards, the notes and the figures, and checks them.
-Reads RESULTS_DIR/fit.json (fit.py: the valleys, approach 2) and RESULTS_DIR/law.json (law.py: the operation count, the surface, approach 3, the abilities).
+Reads RESULTS_DIR/fit.json (fit.py: the isoFLOP curves, approach 2) and RESULTS_DIR/law.json (law.py: the operation count, the surface, approach 3, the abilities).
 Checks (all must pass):
   sum      : a + b = 1 to rounding (forced by D_opt = C / 6 N_opt)
   vertex   : each stored vertex agrees with a parabola refitted here through the same points
@@ -32,11 +32,11 @@ def lag(L):
     return float(np.polyfit(np.log10(Cs), lo, 1)[0])
 S['checks']['lagrange'] = abs(lag(W['law']) - W['law']['a']); S['checks']['lagrange_big'] = abs(lag(W['law_big']) - W['law_big']['a']); assert max(S['checks']['lagrange'], S['checks']['lagrange_big']) < 1e-4
 S['checks']['agree_all'] = abs(F['fits']['a'] - W['law']['a']); S['checks']['agree_big'] = abs(W['slope']['local'][1]['a'] - W['law_big']['a']); assert max(S['checks']['agree_all'], S['checks']['agree_big']) < .05
-# the abilities follow the surprise, not the size: rank correlations (Spearman) over the finished trainings
+# the abilities follow the loss more than the size: rank correlations (Spearman) over the finished trainings
 from scipy.stats import spearmanr
 done = [t for t in W['tests'] if t['done']]; sv = [-t['val'] for t in done]; sn = [t['N'] for t in done]
 S['ranks'] = {f'{k}_{w}': float(spearmanr([t[k] for t in done], x)[0]) for k in ('agree', 'copy') for w, x in (('L', sv), ('N', sn))}
-# limits and benchmarks: halving factor 2^(1/gamma); at the optimum the two shrinking terms stand in the ratio beta/alpha (the balance of the Lagrange condition); E lies under every measured surprise and under log2 38; Llama 3: 6 N D = its reported compute
+# limits and benchmarks: halving factor 2^(1/gamma); at the optimum the two shrinking terms stand in the ratio beta/alpha (the balance of the Lagrange condition); E lies under every measured test loss and under log2 38; Llama 3: 6 N D = its reported compute
 for k in ('law', 'law_big'):
     L = W[k]; al, be = L['alpha'], L['beta']; g = al * be / (al + be); C = 1e15
     r = minimize_scalar(lambda x: L['A'] / (10 ** x) ** al + L['B'] / (C / (6 * 10 ** x)) ** be, bounds=(2, 14), method='bounded', options=dict(xatol=1e-12)); N = 10 ** r.x; D = C / (6 * N)

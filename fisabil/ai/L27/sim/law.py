@@ -5,7 +5,7 @@
            Its compute-optimal exponent a = beta / (alpha + beta) must agree with the parabola method of fit.py (approach 2) if both are right.
 3. slope : the exponent a of fit.py with its error from the jackknife errors of the three vertices (weighted straight line), and the local slopes between neighbouring budgets.
    law_big: the same surface without the smallest budget (10^14).
-4. tests : the abilities of every finished training (agreement of ة, copying a random string) against its exam surprise."""
+4. tests : the abilities of every finished training (agreement of ة, copying a random string) against its test loss."""
 import glob, json, math, sys, numpy as np, torch
 from scipy.optimize import minimize
 from gpt import GPT
@@ -19,7 +19,7 @@ for L, d, h in [(2, 64, 2), (4, 128, 4), (6, 256, 8), (8, 512, 16)]:
     with FlopCounterMode(display=False) as bw:
         loss = torch.nn.functional.cross_entropy(f(x[:, :-1]).flatten(0, 1), x[:, 1:].flatten()); loss.backward()
     fwd = fw.get_total_flops() / (B * T); tot = bw.get_total_flops() / (B * T)
-    Nm = sum(p.numel() for n, p in f.named_parameters() if p.dim() == 2 and not n.startswith('places'))      # weights that enter a matrix product: all but the table of places, the levels and the biases
+    Nm = sum(p.numel() for n, p in f.named_parameters() if p.dim() == 2 and not n.startswith('positions'))      # weights that enter a matrix product: all but the matrix of positions, the normalizations and the biases
     rows.append(dict(L=L, d=d, N=N, N_matrix=Nm, forward=fwd, total=tot, back_over_fwd=(tot - fwd) / fwd, forward_rule=2 * Nm + 4 * L * T * d, total_rule=6 * Nm + 12 * L * T * d, C_rule=6 * N + 6 * L * T * d))
 O['count'] = rows
 # 2. the surface L(N, D)
@@ -43,7 +43,7 @@ for k in ('E', 'alpha', 'beta', 'a'):
 law['gamma'] = law['alpha'] * law['beta'] / (law['alpha'] + law['beta'])      # reducible loss at the optimum falls as C^-gamma
 law['halve'] = 2 ** (1 / law['gamma'])                                         # compute factor that halves the reducible loss
 O['law'] = law
-# the same surface without the smallest budget, whose short trainings (warm-up of 300 steps in runs of 529 to 4623 steps for the larger shapes) sit far from the valley
+# the same surface without the smallest budget, whose short trainings (warm-up of 300 steps in runs of 529 to 4623 steps for the larger shapes) sit far from the vertex of the isoFLOP curve
 Pb = np.array([(p['N'], p['D'], p['val']) for k, b in FIT['budgets'].items() if float(k) > 1e14 for p in b['points']]); lb = fit(Pb); lb['n'] = len(Pb)
 BSb = [fit(Pb[g.integers(0, len(Pb), len(Pb))], [lb['x']] + S0[1:]) for _ in range(len(BS))]
 for k in ('E', 'alpha', 'beta', 'a'):
@@ -56,7 +56,7 @@ s = np.array([se(b['jack']) for b in Bd]); w = 1 / s ** 2; X = np.vstack([lc, np
 O['slope'] = dict(a=FIT['fits']['a'], b=FIT['fits']['b'], a_weighted=float(aw[0]), a_err=float(math.sqrt(Cov[0, 0])), vertex_se=s.tolist(),
                   local=[dict(C=[Bd[i]['C'], Bd[i + 1]['C']], a=float((v[i + 1] - v[i]) / (lc[i + 1] - lc[i])), err=float(math.hypot(s[i], s[i + 1]) / (lc[i + 1] - lc[i]))) for i in range(2)],
                   flat=[dict(C=b['C'], curvature=b['curvature'], cost_x2=b['curvature'] * math.log10(2) ** 2) for b in Bd])
-# 4. abilities against the surprise
+# 4. abilities against the test loss
 T = []
 for f in glob.glob(f'{sys.argv[2]}/**/c*_L*d*.json', recursive=True):
     r = json.load(open(f)); l = r['log'][-1]; T.append(dict(name=f.split('/')[-1][:-5], N=r['weights'], val=l['val'], agree=l['agree'], copy=l['copy'], done=l['step'] == r['steps']))

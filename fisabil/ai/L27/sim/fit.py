@@ -1,5 +1,5 @@
 """fit.py RESULTS_DIR OUT.json : the isoFLOP analysis of Lecture 27 (approach 2 of Hoffmann et al. 2022).
-For each budget C: the exam surprise at the end of each training against log10 N, a parabola through the points, its lowest point N_opt, and D_opt = C / (6 N_opt), the letters that the rule C = 6 N D leaves for it.
+For each budget C: the test loss at the end of each training against log10 N, a parabola through the points, its vertex N_opt, and D_opt = C / (6 N_opt), the letters that the rule C = 6 N D leaves for it.
 Then straight lines through log N_opt and log D_opt against log C: N_opt ~ C^a, D_opt ~ C^b; for C = 6 N D exactly, a + b = 1.
 Errors of a and b: refit with each budget's parabola through its points left out one at a time (jackknife), so the spread says how much one training moves the answer."""
 import glob, json, math, sys, numpy as np
