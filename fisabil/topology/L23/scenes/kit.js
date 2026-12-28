@@ -5,7 +5,7 @@ import { blend, shade, heat, wire, glow, electron } from '../../L22/scenes/kit.j
 import { view, add, len, uni, crs, dt, arrow3, cloth3 as cloth } from 'space';
 export * from '../../L22/scenes/kit.js'; export { sentry } from 'chain'; export { TM } from 'parts'; export { arrow3, crs, len, uni, dt } from 'space'; export { SIM };
 export const D1 = '#ff8a5c', D2 = '#1fd1a7', D3 = '#b48cff', TAP = K.y, DRAIN = '#6fa8e8', WAT = '#86d3f2', BRASS = '#e9b949';      // the three numbers of the arrow d (their sheets, their rows in the table of speeds); tap; drain; the curvature that flows
-setChain([A`زاوية الغرفة`, A`صنبور وبالوعة`, A`السياج المكسور`, A`العمارة`, A`في المختبرات`]);
+setChain([A`متى يتلامس نطاقان؟`, A`منبع ومصبّ`, A`قوس فيرمي`, A`نقطتا فايل`, A`في المختبرات`]);
 export const KP = SIM.K, zOf = k => k / PI - 1, ZD = zOf(KP), ZT = zOf(TAU - KP), rnd = (i, k = 0) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };      // heights of drain and tap in the cube whose corners stand at +-1 (bottom: k_z = 0, middle: pi, top: 2 pi)
 // ---------- sheets n.x = c through the cube [-r, r]^3 ----------
 export const half = (P, n, c, s) => { const R = [], f = p => s * (dt(n, p) - c); P.forEach((p, i) => { const q = P[(i + 1) % P.length], a = f(p), b = f(q); if (a >= 0) R.push(p); if (a * b < 0) R.push(add(p, add(q, p, -1), a / (a - b))); }); return R; };
