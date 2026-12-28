@@ -5,7 +5,7 @@
 5|But in that park he saw another way. One pass, from the end of the calculation to its beginning, gives the effect of all the errors.
 6|Today we ask the same question about networks. A model with a billion parameters. How much does each parameter affect the error of the model?
 56|A parameter is a number that we change to make the error smaller.
-7|With the checker of Lecture 4 we change every parameter by itself, so we compute the error two billion times. If one computation takes a second, a single learning step takes sixty-three years!
+7|With the central difference of Lecture 4 we change every parameter by itself, so we compute the error two billion times. If one computation takes a second, a single learning step takes sixty-three years!
 8|Today we ask three questions. First: what is any calculation made of?
 9|Second: why is the calculation from the last to the first so much cheaper?
 10|Third: how do we write a program that does this by itself? And how do we make sure that it is right?
@@ -67,11 +67,11 @@
 412|One last rule. In the forward pass we copy the bias to a hundred pictures. So in the backward pass we add up its adjoint from the hundred pictures. Copying is answered by a sum, and a sum is answered by copying.
 413|A question. We do the backward pass twice, and forget to set the adjoint back to zero in between. What do we find?
 414|We find the old adjoint added to the new one. Programmers still fall into this famous mistake today. So: zero first.
-501|What do we want now? To make sure that the program is right. We have two tests: the checker, and the derivation by hand.
-502|We write one equation that contains all the operations. It has forty-two derivatives. The largest difference from the checker: less than one part in a billion.
+501|What do we want now? To make sure that the program is right. We have two tests: the gradient check, and the derivation by hand.
+502|We write one equation that contains all the operations. It has forty-two derivatives. The largest deviation from the central difference: less than one part in a billion.
 503|Then the neuron of Lecture 4 and twelve thousand pictures. There we took the derivative by hand. The program does not use our equation, and it gave the same numbers, to the last digit a computer keeps.
 504|And the cost? We take a neuron and raise its parameters from ten to a hundred thousand, and measure the time on a logarithmic scale.
-505|The time of the checker grows quickly. At a hundred thousand parameters it needs thirty-five minutes. Reverse mode computes the same derivatives in two hundredths of a second!
+505|The time of the central difference grows quickly. At a hundred thousand parameters it needs thirty-five minutes. Reverse mode computes the same derivatives in two hundredths of a second!
 506|And this includes the result itself: about twice the time of the result alone. The proof says: five times at most.
 507|Now back to the rounding errors and Linnainmaa's question. We take the weather model of Lorenz from Lecture 5.
 508|Eight hundred steps, with numbers of thirty-two bits. Twenty-seven thousand operations, and each one rounds its result. We write down the error of every one of them.
@@ -98,16 +98,16 @@
 701|This is the whole board. We return to our three questions.
 702|What is any calculation made of? Additions, multiplications and the like, in a graph. And on every arrow stands its local derivative.
 703|And why reverse mode? Because the error is one number and the parameters are many. We start from the one number.
-704|How do we write the program? With every number we keep its two parents and its two rules. Then we take the nodes from the last to the first, and sum over the children. And we make sure with the checker.
+704|How do we write the program? With every number we keep its two parents and its two rules. Then we take the nodes from the last to the first, and sum over the children. And we make sure with the gradient check.
 705|The idea that joins them: to know how much every number matters, we need no formula for the whole program. The local derivatives and the chain rule are enough.
-706|The ledger of debts. Today we paid the debt of the derivatives that the computer finds by itself. The chain in a deep network remains, for Lecture 12.
+706|The ledger of debts. Today we paid the debt of the derivatives that the computer finds by itself. The chain rule in a deep network remains, for Lecture 12.
 707|Answer from memory. A number enters three operations. How do we find its adjoint?
 708|We add three terms. Each term is the adjoint of the child times the local derivative.
 709|And a program with one parameter and a thousand results. Which mode is cheaper?
 710|Forward mode. We always start from the side with fewer.
 711|And why do we keep the numbers of the forward pass?
 712|Because the derivative of a product is the other number, and we need it in the backward pass.
-713|With the lecture comes its file: the whole program in less than sixty lines, the proofs, and the problems with their solutions. Add a new operation to it, and test it with the checker.
+713|With the lecture comes its file: the whole program in less than sixty lines, the proofs, and the problems with their solutions. Add a new operation to it, and test it with the gradient check.
 714|In Lecture 7 we put everything we built in front of real data. Scattered points, and we look for the best line that passes between them. There learning truly begins.
 715|Until then, write an equation of your own, draw its graph, and compute the derivatives from the last to the first. See you.
 
