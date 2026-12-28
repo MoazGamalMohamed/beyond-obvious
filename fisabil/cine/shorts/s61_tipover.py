@@ -149,13 +149,13 @@ def shot(c, i, u, d, t):
     if i == 0: C("ابنك طلع على الدرج يجيب لعبة", -1.0, px=86)
     elif i == 1: C("والدولاب كله مال لقدام", 0.0, color=RED, px=96)
     elif i == 2: C("ووقع عليه… هو والتلفزيون", 0.0, color=RED, px=92)
-    elif i == 3: C("مركز التقل فوق القاعدة… ثابت", 0.0, color=YEL, px=86)
-    elif i == 4: C("وزنه على الدرج بيشد مركز التقل لقدام", 0.0, color=YEL, px=76)
+    elif i == 3: C("تقلها فوق رجليها… ثابتة", 0.0, color=YEL, px=86)
+    elif i == 4: C("وزنه وهو طالع بيشد مركز التقل لقدام", 0.0, color=YEL, px=76)
     elif i == 5: C("يعدي حرف القاعدة… يقع في ثانية", 0.0, color=RED, px=82)
     elif i == 6: step(c, u, 1); C("اربطه في الحيطة", 0.3, color=GREEN, px=104)
     elif i == 7: step(c, u, 2); C("الحاجات التقيلة تحت", 0.3, color=GREEN, px=100)
     elif i == 8: step(c, u, 3); C("ما تحطش لعب فوق الدولاب", 0.3, color=GREEN, px=92)
-    elif i == 9: C("الدرج مش سلم", 0.0, color=CYAN, px=110)
+    elif i == 9: C("الدرج عمره ما كان سلم", 0.0, color=CYAN, px=100)
 
 
 def lerp_col(p, q, k): return tuple(int(lerp(p[j], q[j], clamp(k))) for j in range(3))

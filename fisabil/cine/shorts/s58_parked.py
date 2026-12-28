@@ -90,7 +90,7 @@ def shot(c, i, u, d, t):
         a_ = seg(u, 0.2 * d, 0.4 * d)
         stroke(c, line((-200 + 320, FL + 140), (900 + 320, FL + 140)), RED, 8, a_, glow=0.9)
         for xx in (120, 1220): stroke(c, line((xx, FL + 100), (xx, FL + 180)), RED, 8, a_, glow=0.9)
-        text(c, ar_num(25) + " متر", 670, FL + 290, 120, RED, a_, maxw=700)
+        text(c, "أكتر من " + ar_num(20) + " متر", 670, FL + 290, 120, RED, a_, maxw=700)
         ring(c, 1500, 640, 180, 0.5, ar_num(50), CYAN, px=110)
     elif i == 6:                                 # one: cross where it's open and drivers can see you
         k = smooth(seg(u, 0.1 * d, 0.85 * d))
@@ -137,9 +137,9 @@ def shot(c, i, u, d, t):
     elif i == 2: C("لحد ما بقى قدامها على طول", 0.0, color=RED, px=90)
     elif i == 3: C("العربيات الراكنة بتداري الطفل", 0.0, color=YEL, px=86)
     elif i == 4: C("السواق بيشوفه وهو طالع من وراها", 0.0, color=YEL, px=82)
-    elif i == 5: C("على ٥٠… محتاجة حوالي ٢٥ متر تقف", 0.0, color=RED, px=80)
+    elif i == 5: C("على ٥٠… بيقف بعد أكتر من ٢٠ متر", 0.0, color=RED, px=80)
     elif i == 6: step(c, u, 1); C("عدي من مكان مكشوف", 0.3, color=GREEN, px=100)
-    elif i == 7: step(c, u, 2); C("اقف على الطرف… وبص يمين وشمال", 0.3, color=GREEN, px=82)
+    elif i == 7: step(c, u, 2); C("على طرف عربية راكنة… بص يمين وشمال", 0.3, color=GREEN, px=74)
     elif i == 8: step(c, u, 3); C("امسك إيد ابنك", 0.3, color=GREEN, px=108)
     elif i == 9: C("اتأكد إن السواق شافك", 0.0, color=CYAN, px=96)
 
