@@ -132,7 +132,11 @@ def s_egg(S, T):
     P = pan()
     P.location, P.scale, P.rotation_euler.z = (0, -.10, .42), (1.7,) * 3, .5
     eg = [egg(P, (q * .095, .0, .004), 1., q) for q in (-1, 1)]
-    K.tube("bc", [(-.12, -.12, .012), (-.04, -.145, .022), (.04, -.14, .010), (.13, -.11, .02)], .020, K.pbr("bcn", (.55, .07, .04), .35, coat=.6, bump=.5, bscale=14), P)
+    tm, ts = K.pbr("tmt", (.75, .05, .02), .3, coat=.6, sss=.2), K.pbr("tms", (.90, .30, .10), .5, coat=.4)
+    for i, (x, y) in enumerate(((-.10, -.115), (.0, -.150), (.105, -.110))):                # slices of tomato
+        K.prim("cylinder", "tm", tm, P, loc=(x, y, .012), bevel=.004, radius=.042, depth=.014, vertices=40)
+        for j in range(3):
+            K.prim("uv_sphere", "tm", ts, P, loc=(x + .021 * math.cos(2.1 * j + i), y + .021 * math.sin(2.1 * j + i), .019), scale=(.012, .012, .003))
     lg = K.pbr("lgg", (.12, .05, .025), .9, bump=1., bscale=8)
     for a in (0, 1.05, 2.1):
         K.prim("cylinder", "lg", lg, None, loc=(0, -.10, .13), rot=(PI / 2, 0, a), radius=.075, depth=1.15, vertices=24)

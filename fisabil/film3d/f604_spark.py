@@ -436,7 +436,7 @@ def s_flame(S, T):
 
 
 def s_grill(S, T):
-    """Apron, tongs, sausages over the telegraph. Each lands with a dot or a dash."""
+    """Apron, tongs, kofta over the telegraph. Each lands with a dot or a dash."""
     A = office(1., 1.1)
     D = desk((.15, -.15, .80), .9, .38)
     E, KA = key(D)
@@ -451,7 +451,7 @@ def s_grill(S, T):
         K.prim("cylinder", "gr", st, D, loc=(0, q * .26, .30), rot=(0, PI / 2, 0), radius=.010, depth=1.02, vertices=12)
         for x in (-.5, .5):
             K.prim("cylinder", "gr", st, D, loc=(x, q * .26, .15), radius=.010, depth=.30, vertices=12)
-    sm = K.pbr("ssg", (.48, .10, .035), .3, coat=.8, bump=.3, bscale=16)
+    sm = K.pbr("ssg", (.27, .105, .040), .6, coat=.25, bump=.9, bscale=38)
     SS = []
     for i in range(5):                                                                 # dash, dot, dash, dot, dot
         l = .10 if i % 2 == 0 else .035

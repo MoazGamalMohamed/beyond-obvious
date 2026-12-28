@@ -360,7 +360,7 @@ def s_read(S, T):
         A.move(t)
         x = .5 * math.sin(lt * 7)
         C.act(t, T.amp(t, "B"), look=(x, -.55), wide=.6, brow=.3, nod=.06, tilt=.05 * math.sin(lt * 3), arms=(1.25, 1.25), blink=lt - .7)
-        lay(lambda q: (lerp(-1.9, 1.9, q), -.30 - .18 * math.cos((q - .5) * 5) + .03 * math.sin(q * 20 - lt * 6), 1.02 + .55 * (2 * q - 1) ** 2 * (1 if q < .5 else -.9) + .02 * math.sin(q * 17 + lt * 5)), lambda q: (.35 * (2 * q - 1), -.2, 1), 0, 1)
+        lay(lambda q: (lerp(-1.9, 1.9, q), -.30 - .18 * math.cos((q - .5) * 5) + .03 * math.sin(q * 20 - lt * 6), 1.02 + .55 * (2 * q - 1) ** 2 * (1 if q < .5 else -.9) + .02 * math.sin(q * 17 + lt * 5)), lambda q: (-.35 * (2 * q - 1), .2, -1), 0, 1)
         cam((lerp(-1.0, .55, ease(u)), lerp(-1.9, -1.6, u), lerp(1.2, 1.38, u)), (0, 0, lerp(1.10, 1.18, u)), 28, roll=lerp(-.08, .10, u))
         return {}
     return anim
@@ -368,10 +368,12 @@ def s_read(S, T):
 
 def flame(par, s=1.):
     E = K.empty("fl", (0, 0, 0), par)
-    for k, (c, e, q) in enumerate((((1, .16, .01), 2.2, 1.), ((1, .55, .10), 3.6, .62))):
-        o = V.lathe("f", [(0, 0), (.055, .03), (.07, .08), (.045, .16), (.018, .23), (0, .27)], K.pbr("flm%d" % k, c, .6, emit=c, es=e, alpha=.85 if k == 0 else 1), E, n=24)
+    for k, (c, e, q) in enumerate((((1, .09, .004), .75, 1.), ((1, .30, .012), .95, .74), ((1, .62, .07), 1.25, .46))):      # red, orange, a golden heart
+        o = V.lathe("f", [(0, 0), (.055, .03), (.07, .08), (.045, .16), (.018, .23), (0, .27)], K.pbr("flm%d" % k, tuple(x * .25 for x in c), .8, emit=c, es=e), E, n=24)
+        for v in o.data.vertices:                                                       # the tip licks to one side
+            v.co.x += .55 * v.co.z ** 2 * math.sin(v.co.z * 16)
         o.scale = (q, q, q)
-        o.location.y = -.03 * k
+        o.location = (0, -.034 * k, .006 * k)
     E.scale = (s,) * 3
     return E
 
