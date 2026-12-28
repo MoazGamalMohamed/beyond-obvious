@@ -1,0 +1,81 @@
+1|Welcome to the tenth problem session. Seven problems from Lectures 19 and 20.
+2|The method is the same as before: we write what we know, then what we want, then we solve, then we doubt the answer.
+3|In the first four we ask about time reversal: when do the energies come in pairs? Which term does it allow? What does a magnet do to the edge? And why is an even number different from an odd one?
+4|In the last three we have the mercury sandwich: where does its gap close? How wide a strip do we need? And what is hidden between two wires?
+5|After every question, pause the video and try it on your own.
+101|Problem one. A ring of three atoms, and an electron that hops between them. The energy depends on the momentum, on the spin, and on the flux through the middle of the ring. When do the energies come in pairs?
+102|We know that the wave returns to itself after one turn around the ring. So from one atom to the next its phase turns by zero, by a third of a turn, or by two thirds.
+103|The flux adds an angle to every bridge, that is, to every hop. Spin-orbit coupling adds another angle, alpha, for spin up, and takes it away for spin down. The energy is minus two times the cosine of the sum.
+104|Question: there is no flux in the ring. We have six states. How many different energies?
+105|Three! The cosine does not change when we change the sign of its angle. So the electron that goes to the right with spin up has the energy of the one that goes to the left with spin down. This is a Kramers pair.
+9105|Kramers pair.
+106|Now we put a flux into the ring: a quarter of a quantum. The energies become six, all different. The flux is a magnetic field, and it breaks time reversal.
+107|Question: what if the flux is half a quantum? That is a magnetic field too. Do the energies stay six?
+108|No! They come back in pairs. Time reversal turns half a quantum into minus one half. The difference is one full quantum, and a full quantum disappears when we turn the phases of the atoms. So after time reversal the ring is the same ring.
+109|The physical meaning: the condition is not that there is no field. The condition is that the matter after time reversal is the same matter.
+110|We ask the computer. We put hills of potential energy on the atoms and make the bridges different. The formula does not hold here. But the pairs are still there at zero and at one half, and nowhere else.
+201|Problem two. Six terms that we could add to the energy matrix. Which of them does time reversal leave unchanged?
+202|We know that time reversal flips two things: the sign of the imaginary number i, and the direction of the spin. So we count the minus signs. If their number is even, the term stays as it is.
+203|We start with one atom. The first term: a hill that raises its energy. The second: a magnet placed on it. Question: which of them does time reversal allow?
+204|The hill. It is a number with no i and no spin in it, so no sign flips. The magnet contains one sigma: one minus sign. So it is forbidden.
+205|Now three bridges. The third term: i times sigma x. The fourth: i alone. The fifth: sigma z alone. Question: which of them stays as it is?
+206|Only the third! One minus from i and one minus from sigma give a plus. This is spin-orbit coupling. Each of the other two has a single minus sign.
+207|The fourth needs some care. If we have only two atoms, we turn the phase of one of them by a quarter of a turn, and the i disappears! It has an effect only in a ring, because there it is a flux.
+208|The sixth: two electrons that repel each other. If they meet on one atom, the energy goes up. Question: does time reversal allow it?
+209|Yes! This term counts the electrons on the atom and does not depend on the direction of their spin. So the pairs do not need independent electrons.
+210|We ask the computer. A random ring, to which we add the terms one after another. With the hill, the third bridge and the repulsion, the pairs stay. With the other three they split.
+301|Problem three. A helical edge with a magnet on it, perpendicular to the axis of the spin. The magnet has opened a gap, and an electron arrives with an energy in the middle of it. What is the probability that it gets through?
+302|We know that the wave dies away in the gap. The decay length is the velocity divided by half the gap. For the magnet that we have chosen, it is six cells.
+303|The probability is one over the square of the function cosh, the hyperbolic cosine. It is the mean of two waves: the first grows, the second dies away. Inside it is the length of the magnet divided by the decay length.
+304|Question: the magnet is six cells long. How many electrons out of a hundred get through?
+305|The ratio is one, and cosh of one is about one and a half. One over its square is forty-two out of a hundred.
+306|Question: at which length does only one electron out of a hundred get through?
+307|We need a cosh of ten. So the ratio is three, and the length is eighteen cells. The length has grown three times, and the share that gets through has fallen forty times!
+308|Now we turn this magnet until its angle with the axis of the spin is thirty degrees. Only the perpendicular part opens the gap, and that is one half. So the decay length doubles, and eighteen out of a hundred get through.
+309|And along the axis itself? No gap, so all of them get through. The physical meaning: the electron turns back only if its spin flips, and a magnet along the axis does not flip it.
+310|We ask the computer. The whole sheet of Kane and Mele, with the magnet on its edge, and the Schrödinger equation. The points fall on the two curves!
+401|Problem four. We put sheets on top of each other, with bridges between them. On the edge there is a rough piece. How many electrons get through, at least?
+402|We know from the lecture that the matrix of the returns equals minus its transpose. In one sheet it is a single number that equals minus itself. So it is zero: no electron comes back.
+403|Two sheets have two pairs. The diagonal is zero: an electron does not come back in its own pair. But off the diagonal there are r and minus r: it can come back in the other pair.
+404|We add up all the probabilities of getting through, and call the sum T. Question: what is its smallest value, and what is its largest?
+405|T equals two minus twice the square of r. So the largest is two, and the smallest is zero. Every electron that arrives may come back!
+406|Question: and in three sheets?
+407|Now the matrix is three by three. The determinant does not change when we take the transpose. But the three minus signs flip it. So it equals minus itself, which means zero.
+408|This means that there is a superposition of the incoming paths that never comes back. So the smallest value is one. The same holds for all odd numbers: one open path remains.
+409|We ask the computer. We draw the numbers at random thousands of times. With two pairs, T takes every value between zero and two. With three, it never falls below one.
+410|Then we take the sheets themselves and make the rough piece longer. In two sheets the share that gets through falls to zero. In three it stops at one!
+501|Problem five. Two sandwiches of mercury telluride, for which we know m, half the difference between the two levels. At which thickness does it become zero, so that the gap closes?
+502|What we know: at five and a half nanometres it is eight and a half millielectronvolts. At seven point three nanometres it is minus thirteen.
+503|The simplest thing we can do is to take a ruler and draw a straight line between the two points. Question: where does it cross zero?
+504|The line falls by twenty-one and a half over about two nanometres. We want it to fall by eight and a half. So the thickness is six point two nanometres.
+505|The full calculation, with eight amplitudes, gives six point one. The ruler is wrong by only a tenth of a nanometre!
+506|Question: it was wrong on the thick side. Could it have been wrong on the thin side?
+507|No. The confinement energy is proportional to one over the square of the thickness. So it falls quickly at first, then slowly. Such a curve lies below the chord that joins two of its points. So it reaches zero before the chord does.
+508|The meaning of zero here: before it, an insulator with no street on its edge. At it, an electron without mass. After it, two opposite streets.
+509|We ask the computer. We give it the properties of the two crystals and increase the thickness slowly. Its curve falls below the ruler, as we said.
+601|Problem six. We cut a strip from the thick sandwich. If it is narrow, the wave of each edge reaches the other one, and a gap opens. How wide must it be?
+602|We know that the gap falls with the width: sixty-one millielectronvolts times e to the minus width over decay length. This length is about twenty-five nanometres.
+603|Question: how many nanometres do we add to the width to bring the gap down to one half?
+604|The decay length times the natural logarithm of two: about eighteen nanometres. This is true whatever width we started from.
+605|The gap does no harm if it is smaller than the thermal energy. Question: the temperature is four kelvin. Which width is enough?
+606|The thermal energy is about a third of a millielectronvolt. We set the two equal, and the width is a hundred and thirty nanometres.
+607|Question: if we cool it by more than a hundred times, can we make the strip narrower?
+608|No. We have to make it wider! The thermal energy is now smaller, so a small gap is enough to stop the current. The width is now two hundred and fifty-six nanometres.
+609|The temperature fell a hundred and forty times, and the width only doubled. That comes from the logarithm. Half a micrometre is enough at all these temperatures.
+610|We ask the computer. It takes the strip and solves the Schrödinger equation for every width. The points fall on a straight line, because we drew the gap on a logarithmic scale.
+701|Problem seven. A sandwich with six wires. The current enters at the first and leaves at the fourth. We expect both meters to read one half. But the upper one reads six sevenths and the lower one four sevenths! What is the reason?
+702|We know that every piece of the edge between two neighbouring wires is one resistance. The unit is Planck's constant divided by the square of the charge.
+703|On the upper piece, between the second and the third wire, we write an unknown resistance: x. So the upper way has the resistance two plus x, and the lower one three.
+704|The current divides between them. The way with the larger resistance carries the smaller part. The meter reads the current in its way, times the resistance of its piece.
+705|We divide the upper reading by the lower one. The total current disappears, and only x is left in the ratio. The ratio that we read is one and a half. Question: what is x?
+706|Two. So the upper piece is two resistances and not one.
+707|Question: what made it two?
+708|A reservoir of electrons that we never connected! It can be a small island of charge near the edge. The electron enters it and its first direction is lost. Then it leaves forward or backward. So the one piece becomes two.
+709|The physical meaning: the two meters count reservoirs that we cannot see. So when the edge between two wires is long, its resistance is larger than what we calculated.
+710|We ask the computer. A strip with six wires gives the two halves. We add a seventh wire between the second and the third, connected to nothing, and the two meters give the ratio one and a half.
+801|We have solved seven problems. They have three habits in common.
+802|The first: we count the minus signs. They told us which terms are allowed, and they told us that the determinant is zero.
+803|The second: we ask whether the number is even or odd. With two pairs all may come back; with three, one path stays open.
+804|The third: we start with the simplest tool and we know on which side it is wrong. The ruler gave six point two nanometres, and we knew that the answer is smaller.
+805|In the notes of the two lectures there are nine more problems, with their solutions.
+806|In the next session we return to half a flux quantum, and then to a crystal whose faces all conduct. Try, make mistakes, then try again.
