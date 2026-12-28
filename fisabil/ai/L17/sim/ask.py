@@ -1,4 +1,4 @@
-"""ask.py DIR ARROWS.npz OUT.json : questions to the arrows: neighbours, sums and differences, capitals, words of opposite meaning, one word with two meanings"""
+"""ask.py DIR VECTORS.npz OUT.json : questions to the vectors: neighbours, sums and differences, capitals, words of opposite meaning, one word with two meanings"""
 import json, sys
 import numpy as np
 D = json.load(open(sys.argv[1] + '/vocab.json')); w = D['words']; ix = {k: i for i, k in enumerate(w)}; Z = np.load(sys.argv[2]); W = Z['W']; U = W / np.linalg.norm(W, axis=1, keepdims=True); R = {}
@@ -6,7 +6,7 @@ near = lambda v, n=6, no=(): [(w[i], round(float(s), 2)) for i, s in ((i, U[i] @
 CAP = 'القاهرة مصر;باريس فرنسا;لندن بريطانيا;برلين ألمانيا;روما إيطاليا;مدريد إسبانيا;طوكيو اليابان;موسكو روسيا;بكين الصين;بغداد العراق;دمشق سوريا;بيروت لبنان;عمان الأردن;الرياض السعودية;صنعاء اليمن;الخرطوم السودان;طرابلس ليبيا;الرباط المغرب;أنقرة تركيا;طهران إيران;أثينا اليونان;فيينا النمسا;وارسو بولندا;لشبونة البرتغال;ستوكهولم السويد;أوسلو النرويج;بروكسل بلجيكا;كابل أفغانستان;نيودلهي الهند;الدوحة قطر;مسقط عمان;أوتاوا كندا;هافانا كوبا;بودابست المجر;براغ التشيك;كييف أوكرانيا;هلسنكي فنلندا;كوبنهاغن الدنمارك;دبلن أيرلندا;جاكرتا إندونيسيا'.split(';')
 CAP = [c.split() for c in CAP]; CAP = [c for c in CAP if all(x in ix for x in c) and c[0] != 'عمان' and c[1] != 'عمان']
 def test(U, pairs):
-    """a is to b as a2 is to ?  :  arrow b - a + a2, nearest word. Counted twice: the three words of the question not allowed, and allowed"""
+    """a is to b as a2 is to ?  :  vector b - a + a2, nearest word. Counted twice: the three words of the question not allowed, and allowed"""
     r = [0, 0, 0]; n = 0
     for a, b in pairs:
         for c, d in pairs:

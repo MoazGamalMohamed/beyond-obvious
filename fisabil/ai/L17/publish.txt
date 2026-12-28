@@ -1,14 +1,14 @@
 # Lecture 17, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
-TITLE: كيف تفهم الآلة معنى الكلمة؟ باريس ناقص فرنسا زائد مصر | الذكاء الاصطناعي من الصفر، المحاضرة 17
-TITLE (en): How does a machine know what a word means? | AI from Zero, Lecture 17 (in Arabic)
+TITLE: كيف تصير الكلمة متّجهًا؟ باريس ناقص فرنسا زائد مصر | الذكاء الاصطناعي من الصفر، المحاضرة 17
+TITLE (en): How does a word become a vector? Paris - France + Egypt | AI from Zero, Lecture 17 (in Arabic)
 
 «صبّ لنا الزمهف ساخنًا، وأضاف إليه السكّر». لا يوجد زمهف، ومع ذلك عرفت أنّه شراب! عرفته من جيرانه. فهل يستطيع نموذج ذلك؟ أعطيناه ثمانين مليون كلمة، ولم نشرح له كلمة واحدة، فكانت أقرب كلمة إلى القهوة: الشاي، ووصل من باريس إلى القاهرة.
 
 ملفّ المحاضرة، وفيه البراهين كلّها والبرنامج والمسائل مع حلولها: https://fisabilalilm.com/ai/17/
 
-هذه المحاضرة السابعة عشرة من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من عصبون واحد إلى نموذج لغويّ صغير تبنيه بنفسك. نعدّ جيران الكلمة ونقارنهم بالمصادفة (pointwise mutual information)، ثمّ ندرّب عصبونًا يعطي كلّ كلمة متّجهًا (word embedding, word2vec)، ونبرهن ماذا يقيس الجداء الداخليّ لمتّجهين، ولماذا نجمع الكلمات ونطرحها، ومتى يخطئ التضمين.
+هذه المحاضرة السابعة عشرة من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من عصبون واحد إلى نموذج لغويّ صغير تبنيه بنفسك. نعدّ جيران الكلمة ونقارنهم بالمصادفة (pointwise mutual information)، ثمّ ندرّب عصبونًا يعطي كلّ كلمة متّجهًا (word embedding, word2vec)، ونبرهن ماذا يقيس الجداء الداخليّ لمتّجهين، ولماذا نجمع الكلمات ونطرحها، وما لا يقيسه التضمين.
 
-ما تحتاج إليه: المحاضرات الثالثة والرابعة والتاسعة.
+ما تحتاج إليه: المحاضرات الثالثة والثامنة والتاسعة.
 
 المحطّات:
 {CHAPTERS}
@@ -17,6 +17,7 @@ TITLE (en): How does a machine know what a word means? | AI from Zero, Lecture 1
 J. R. Firth, A synopsis of linguistic theory, 1930-1955 (1957), p. 11
 O. Levy, Y. Goldberg, Neural Word Embedding as Implicit Matrix Factorization, NeurIPS 27 (2014)
 T. Mikolov, W. Yih, G. Zweig, Linguistic Regularities in Continuous Space Word Representations, NAACL (2013)
+T. Mikolov, I. Sutskever, K. Chen, G. Corrado, J. Dean, Distributed Representations of Words and Phrases and their Compositionality, NeurIPS 26 (2013), arXiv:1310.4546
 T. Linzen, Issues in evaluating semantic spaces using word analogies (2016), arXiv:1606.07736
 
 كلّ عدد في المحاضرة محسوب ببرامجها. النصّ الذي تعلّم منه النموذج: ويكيبيديا العربيّة، نسخة 1 نوفمبر 2023، برخصة CC BY-SA.

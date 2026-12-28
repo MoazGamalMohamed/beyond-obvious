@@ -1,4 +1,4 @@
-"""facts.py DIR ARROWS.npz OUT.json : what the counts say about one word before and after they are divided by the lot; how much of the capitals comes from the subtraction; the flat picture of capitals and countries; the arrows against the counts"""
+"""facts.py DIR VECTORS.npz OUT.json : what the counts say about one word before and after they are divided by what chance gives; how much of the capitals comes from the subtraction; the flat picture of capitals and countries; the vectors against the counts"""
 import json, sys
 import numpy as np
 from ask import CAP, U, W, Z, ix, w

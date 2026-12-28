@@ -1,5 +1,5 @@
 1|He poured us the zamhaf hot, and added sugar to it. What is a zamhaf?
-2|A drink! How did you know? You have never seen it or tasted it, and you will find it in no dictionary. We invented the name just now.
+2|A drink! How did you know? You have never seen it or tasted it, and you will find it in no dictionary. We invented this word just now.
 3|You knew it from its neighbours, that is, from the words around it. Poured. Hot. Sugar.
 4|Can a model know it? We gave it eighty million words of Arabic Wikipedia. We chose a hundred words, and in half the places of each one we wrote an invented word.
 5|Then we asked it: what is the nearest word to this invented one? It chose the original word, out of twenty thousand, a hundred times out of a hundred!
@@ -7,64 +7,68 @@
 56|That is, a list of numbers, which we draw as an arrow.
 7|And why do the vectors come close to each other, when the meanings are close?
 8|And how do we add and subtract the vectors of words, so that we get from Paris to Cairo?
-101|What do we want now? To write a word in numbers, for a network reads nothing else.
-102|The easiest way: number the lexicon. The moon has a number, and coffee has a number a little after it. So the two look close to the network! And this is a closeness we do not mean.
-103|So we give every word a vector of twenty thousand numbers: a one in the place of the word, and zeros everywhere else. Like lamps that are all off, except one. This is called
-104|Now we compute the dot product of two vectors: zero. Always zero. So the encoding does not say that coffee is closer to tea than to the moon.
-105|It does not mislead, but it carries nothing about meaning. We want vectors whose dot product measures how close the meanings are. So where do we get meaning from?
+101|What do we want now? To write a word in numbers. For all the inputs of the network are numbers.
+102|The easiest way: number the words of the lexicon. The moon has a number, and coffee has a number a little after it. So the two numbers are close! And this closeness has no meaning.
+103|So we give every word a vector of twenty thousand numbers: a one in the place of the word, and a zero in every other place. This is called
+104|Now we compute the dot product of the vectors of two different words: zero. Always zero. So here coffee is no closer to tea than to the moon.
+105|This encoding gives no false closeness, but it carries nothing about meaning. We want vectors whose dot product measures how close the meanings are. So where do we get meaning from?
 201|What do we want now? To turn meaning into something that can be counted.
 202|In 1957 the linguist Firth wrote a famous sentence: You shall know a word by the company it keeps.
-203|So let us count. We stop at every coffee in the text and write down its neighbours: four words before it and four after it. This is called
-204|Who are the most frequent neighbours of coffee? And, in, of! These are the neighbours of every word. The count alone is not enough.
+203|So let us count. We stop in the text at every place where the word coffee appears, and write down its neighbours: four words before it and four after it. This is called
+204|What are the most frequent neighbours of coffee? And, in, of! These stand beside every word. The count alone is not enough.
 205|So we compare with chance. We put all the words of the text in a bag, and choose random neighbours for coffee. How many times does each word come out?
-206|The word "in" beside coffee: about as often as chance. So it tells us nothing about coffee. But tea beside it: nine hundred times more often than chance!
-207|This is the equation. The probability of the neighbour at this word, over its probability by chance. Then we take the logarithm. Its name is
-208|Zero: they meet as often as chance says. Positive: more often. Negative: less often.
-209|A physicist does the same. He counts how often two particles meet, and compares with chance. The logarithm of the ratio gives him the energy of the attraction between them: the more often they meet, the lower the energy. It is called
-301|What do we want now? To compress these numbers. Their matrix is twenty thousand by twenty thousand, and most of it is zeros. We want one vector for every word, of only a hundred numbers.
+206|The word "in" beside coffee: about as often as chance. So it tells us nothing about coffee. But tea beside it: about nine hundred times what chance gives!
+207|This is the equation. The probability of the neighbour at this word, divided by its probability by chance. Then we take the logarithm of this ratio. Its name is
+208|Zero: the two words meet as often as chance says. Positive: more often. Negative: less often.
+209|A physicist does the same. He counts how often two particles meet, and compares with chance. Then he multiplies the logarithm of the ratio by the Boltzmann constant and the temperature, and reverses the sign. He gets the energy of the attraction between them. It is called
+210|The reason is the Boltzmann distribution of Lecture 9: the lower the energy of a state, the higher its probability. So meeting more often than chance means a lower energy.
+301|What do we want now? To compress these numbers. The co-occurrence matrix has a side of twenty thousand, and most of it is zeros. We want one vector for every word, of only a hundred numbers.
 302|So we train a neuron to classify. We give it a word and a neighbour, and ask: is this neighbour from the text, or did we choose it at random? For every pair from the text there are five random pairs. This is called
 303|We give every word two vectors: the first when we ask about it, and the second when it is a neighbour. The neuron computes the dot product of the word's vector and the neighbour's vector, and the sigmoid turns it into the probability that the pair is from the text.
-304|The loss is the surprise. For a pair from the text, the two vectors come closer. For a random pair, they move apart.
+304|The loss is the surprise. So training raises the dot product of a pair from the text, and lowers it for a random pair.
 354|The parameters here are the vectors themselves.
-313|And why do they come closer? We look at the gradient: the probability, minus the correct answer, times the neighbour's vector. It is the very rule of Lecture 9. For a pair from the text, we add to the word's vector a part of its neighbour's vector. For a random pair, we subtract a part.
-312|And why the random pairs? Because the direct question costs more: which neighbour is it? Then we compute the probability of every word in the lexicon. Twenty thousand vectors, at every step! This method needs only seven vectors.
+313|And how do the vectors change? We look at the gradient: the probability, minus the correct answer, times the neighbour's vector. It is the very rule of Lecture 9. For a pair from the text, we add to the word's vector a part of its neighbour's vector. For a random pair, we subtract a part.
+312|And why the random pairs? Because the direct question costs more: which neighbour is it? It needs the softmax, over all the words of the lexicon. Twenty thousand vectors, for every pair! This method needs only seven vectors.
 311|This is the method of Mikolov and colleagues, in 2013. It became famous under the name of its program.
 9311|word2vec.
+314|To choose the random neighbour, they raised the count of every word to the power of three quarters. In our text the word "in" appears about two thousand five hundred times as often as coffee. But we choose it only three hundred and fifty times as often. So rare words get a larger share.
 305|A question. We trained until the loss reached its minimum. What probability does the neuron give to a certain pair?
-306|We count this pair. It comes from the text in proportion to its probability there. It comes at random in proportion to five times its probability by chance. So the probability is what came from the text, over the total.
-307|We set it equal to the sigmoid. Out comes: the product equals the logarithm of the ratio, minus the logarithm of five. It is the ratio that we wanted!
+306|We count how often this pair comes. From the text: in proportion to its probability there. At random: in proportion to five times its probability by chance.
+316|At the minimum, the sum of the derivatives is zero. Every pair from the text has the derivative p minus one. Every random pair has the derivative p. So the sum is zero only if the probability p is what came from the text, divided by the total.
+307|We set it equal to the sigmoid. We find: the product equals the logarithm of the ratio, minus the logarithm of five. It is the ratio that we wanted!
 308|We trained the neuron to classify. And the dot product came to equal the pointwise mutual information, minus a constant. Levy and Goldberg proved this in 2014.
-309|And we tried it. With vectors of sixty numbers, every pair fell on the law. With vectors of five numbers, the points scattered around it. That is what we lose by compression.
-315|And which pairs stay close to the law? The pair that was repeated often. For it the curvature of the loss is large, like a stiff spring: every departure from the law adds much to the loss. And this helps us. A pair that met only once may have a huge ratio by accident. But the curvature of the loss for it is small, so it has little effect.
+309|And we tried it on sixty words. With vectors of sixty numbers, every pair fell on the law. With vectors of five numbers, the points moved away from it. That is what we lose by compression.
+315|And which pairs stay close to the law? The pair that was repeated often. For it the curvature of the loss is large, like a spring with a large constant: every departure from the law adds much to the loss. And this helps us. A pair that met only once may have a very large ratio by accident. But the curvature of the loss for it is small, so it changes the vectors only a little.
 310|And this vector that we learned for every word is called
-401|What do we want now? To see what the model has learned. The nearest vector to coffee: tea. To physics: chemistry. To blue: red. And we told it nothing of this!
+401|What do we want now? To see what the model has learned. The nearest vector to coffee: tea. To physics: chemistry. To blue: red. And we gave it nothing but the text!
 409|And how did we measure closeness? By the angle alone: the dot product, divided by the lengths of the two vectors. For the length follows how common the word is: in our model, the vectors of common words are shorter. The name of this measure:
 9409|Cosine similarity.
-402|And why tea? Two words with the same neighbours, with the same probabilities, have the same dot product with every neighbour. And if we know the dot product of a vector with all the neighbours, we know the vector itself. So the two vectors are one.
-403|And the difference of two vectors? Its dot product with a neighbour: a logarithm minus a logarithm. So it is the logarithm of one ratio: how often the neighbour appears with the first word, over how often it appears with the second.
+402|And why tea? Two words with the same neighbours, with the same probabilities, have the same dot product with every neighbour. And if we know the dot product of a vector with all the neighbours, we know all its components, that is, the vector itself. So the two vectors are equal. And tea and coffee are close to that.
+403|And the difference of two vectors? Its dot product with a neighbour's vector: a logarithm minus a logarithm. So it is the logarithm of one ratio: the probability of the neighbour with the first word, divided by its probability with the second.
 404|What appears with Paris more than with France? The metro, and the opera. And what appears with Cairo more than with Egypt? The metro, and the opera!
 405|If the ratio is the same for every neighbour, the two differences are equal. And the four words become the corners of a parallelogram.
 406|A question. Paris, minus France, plus Egypt. Where do we arrive?
 407|Cairo! And we asked about thirty-five capitals, more than a thousand questions. The model was right in fifty-five of a hundred. If we took the nearest word to the country alone, we would not be right even once.
-408|Let us be fair. We excluded the words of the question from the answer. Had we allowed them, it would be right in only a third. So the parallelogram is an approximation, not a law.
-410|And what is all this good for? Search. You write: car, and you get a text about a truck. You write: doctor, and you get a text about a surgeon. We searched for the nearest vector, not for the same letters. This is semantic search.
+408|There is a condition in this test: we excluded the words of the question from the answer. Had we allowed them, it would be right in only a third. So the parallelogram is an approximation, not a law.
+410|And what is all this good for? Search. You write: car, and you get a text about a truck. You write: doctor, and you get a text about a surgeon. The program looks for the nearest vector, not for the same letters. This is semantic search.
 9410|Semantic search.
-501|What do we want now? To know where the embedding goes wrong. We asked for the nearest word to: cold. The answer was: hot!
+501|What do we want now? To know what the embedding does not measure. We asked for the nearest word to: cold. The answer was: hot!
 502|The two opposites have the same neighbours: weather, water, air. So the closeness of two vectors does not mean the same meaning. It means that the two words fit the same place in a sentence.
-503|And jamil, which means beautiful? The nearest words are names of men: Fadil, Hamdi, Tawfiq. The word has many meanings, and in our model it has one vector. This is called
-504|The embedding reflects what is in the text, not what is in the world. If there is injustice or a mistake in the text, it learns it.
-505|And the greatest thing missing is order. The cat ate the fish, and the fish ate the cat. We add the vectors in the two sentences, and the sum is the same! We are back at the bag of words.
+503|And the word jamil, which means beautiful? The nearest words are names of men: Fadil, Hamdi, Tawfiq. The word has many meanings, and in our model it has one vector. This is called
+504|The embedding reflects what is in the text, not what is in the world. If there is an error in the text, or a bias against a group of people, it learns it.
+505|And the greatest thing missing is order. The cat ate the fish, and the fish ate the cat. We add the vectors of the words in each sentence, and the sum is the same! This is the bag of words model of the last lecture.
 601|This is the whole board. We return to our three questions.
 602|How does a word become a vector? We train a neuron that tells a pair from the text from a random pair. And the vector is the parameters that it learned.
-603|And why do vectors come close? Because the dot product measures how much more often the two words meet than by chance, like the energy of attraction between two particles. So if two words have similar neighbours, their vectors are similar.
+603|And why do vectors come close? Because the dot product measures how much more often the word and its neighbour meet than by chance, as in the energy of attraction between two particles. So if two words have similar neighbours, their vectors are similar.
 604|And how do we add and subtract? Because the logarithm turns division into subtraction. So a ratio that repeats becomes a difference between vectors that repeats.
-605|And the idea that joins them: we do not measure the meaning of a word from its letters. We measure it from its neighbours.
-606|We open the ledger of debts. How do we put a word into the network: paid. A new debt: how does the network know the order of the words?
-607|Close your notebook now. Three questions from memory.
-608|The first: why is it not enough to count the neighbours, and why must we compare with chance?
-609|The second: what does the dot product of the word's vector and the neighbour's vector equal after training? And why?
-610|The third: why was the nearest word to cold its opposite?
-611|If you answered in your own words, the lecture is yours. If you stumbled, you know which minute to return to.
-612|In the file of the lecture are all the proofs, problems with solutions, and the program that computed the vectors.
-613|In the next lecture, a network reads a sentence word by word and keeps what it has read in one vector. Why does it forget?
-614|Until then, if you meet a word you do not know, do not hurry to the dictionary. Look at its neighbours first. See you there.
+605|And the idea that joins all this: we do not measure the meaning of a word from its letters. We measure it from its neighbours.
+606|And the ledger of debts. How do we put a word into a network whose inputs are numbers: paid. And a new debt: how does the network know the order of the words? For the eighteenth.
+607|Answer from your memory. Why is it not enough to count the neighbours?
+608|Because most of the neighbours are common words, which stand beside every word. So we divide by what chance gives.
+609|What does the dot product of the word's vector and the neighbour's vector equal after training?
+610|The logarithm of the ratio: the probability of the neighbour at the word, divided by its probability by chance. And we subtract from it the logarithm of the number of random pairs.
+611|Why was the nearest word to cold its opposite: hot?
+612|Because their neighbours are similar. And closeness here means that the two words fit the same place, not that they mean the same.
+613|With the lecture comes its file: all the proofs, the program that computed the vectors, and the problems with their solutions. Change the number of random pairs, and see how many capitals it gets right.
+614|And in Lecture 18, a network reads a sentence word by word and keeps what it has read in one vector. Why does it forget?
+615|Until then, if you meet a word you do not know, look at its neighbours first. Goodbye.

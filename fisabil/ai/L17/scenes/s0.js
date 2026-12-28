@@ -1,6 +1,6 @@
 // s0.js: lines 001-008, the riddle: a word nobody has heard, known by its neighbours; the blind test; three questions
 import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, cl, lerp, line, arrow, dot, ring, rrect, poly, alpha, num, group, clip } from 'board';
-import { wr, pop, fade, page, X, SIM, plot, curve, tick, cross, lot, seal, cells, PAPER, INK, WO, NE, TRUE_, LOT, BAD, card, say, strip, sack, glass, dash } from './kit.js'; import { TM } from 'parts';
+import { wr, pop, fade, page, X, SIM, plot, curve, tick, cross, lot, cells, PAPER, INK, WO, NE, TRUE_, LOT, BAD, card, say, strip, sack, glass, dash } from './kit.js'; import { TM } from 'parts';
 const P = 9, S = [A`صبّ`, A`لنا`, A`الزمهف`, A`ساخنًا`, A`وأضاف`, A`إليه`, A`السكّر`];
 const riddle = () => { page(P, null); const f = ['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7'], near = { 0: 'w9', 3: 'w10', 6: 'w11' }; const c = say(S, 1810, 300, 84, i => cl(q('001', f[i], .3)) , i => i === 2 ? { c: LOT, f: '#e9dcf2' } : on('003', near[i] || 99) && near[i] ? { c: NE, f: '#d9edf5' } : {}); if (!on('002', -.02)) { wr(A`ما الزمهف؟`, 960, 720, 190, '001', 'w8', { al: 'c', c: LOT }); return; }
   if (!on('003', -.02)) { glass(1350, 730, 1.7, B.T); wr(A`شراب!`, 620, 640, 200, '002', 'w1', { al: 'c', c: WO }); wr(A`ليس في أيّ معجم`, 620, 880, 92, '002', 'w8', { al: 'c', c: K.s }); return; }

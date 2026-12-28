@@ -1,4 +1,4 @@
-"""problems.py DIR ARROWS.npz OUT.json : the numbers of the solved problems, each made without the formula that the solution uses"""
+"""problems.py DIR VECTORS.npz OUT.json : the numbers of the solved problems, each made without the formula that the solution uses"""
 import json, sys
 import numpy as np
 from ask import CAP, U, ix

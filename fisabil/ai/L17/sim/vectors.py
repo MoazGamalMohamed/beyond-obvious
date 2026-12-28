@@ -1,12 +1,12 @@
-"""arrows.py DIR OUT.npz [steps] : the game of the lecture. Every word gets an arrow W[w], and a second one C[c] for its work as a neighbour. One neuron sees a pair and says how likely it is that the pair came from the text:
-sigma(W[w] . C[c]). For every true pair k pairs are drawn by lot, the neighbour from the lot q. We do not draw them: the mean over all draws is known, so every step sees all pairs at once,
+"""vectors.py DIR OUT.npz [steps] : the training of the lecture (skip-gram with negative sampling). Every word gets a vector W[w], and a second one C[c] for its use as a neighbour. One neuron sees a pair and says how likely it is that the pair came from the text:
+sigma(W[w] . C[c]). For every pair of the text there are k random pairs, whose neighbour is chosen with the probability q. We do not choose them one by one: the mean over all choices is known, so every step sees all pairs at once,
    loss = - sum over w, c of  N[w,c] ln sigma(x) + k N[w] q[c] ln sigma(-x),   x = W[w] . C[c],     slope with x = (N + k N q) sigma(x) - N"""
 import sys, time
 import numpy as np, torch
 torch.set_num_threads(int(__import__("os").environ.get("THREADS", 4)))
 
 
-def play(N, d=100, k=5, power=.75, steps=400, eta=.03, C=None, seed=0, say=None, block=2000):
+def train(N, d=100, k=5, power=.75, steps=400, eta=.03, C=None, seed=0, say=None, block=2000):
     """N: words x neighbours. Returns W, C and the mean loss of every step per true pair"""
     N = torch.as_tensor(N); n = N.sum(1); q = N.sum(0) ** power; q = q / q.sum(); g = torch.Generator().manual_seed(seed)
     P = [torch.randn(N.shape[0], d, generator=g) * .1, torch.randn(N.shape[1], d, generator=g) * .1]; m = [0 * p for p in P]; v = [0 * p for p in P]; L = []; total = float(N.sum()); t0 = time.time()
@@ -21,4 +21,4 @@ def play(N, d=100, k=5, power=.75, steps=400, eta=.03, C=None, seed=0, say=None,
 
 
 if __name__ == '__main__':
-    N = np.load(sys.argv[1] + '/pairs.npy', mmap_mode='r')[:, :10000].copy(); W, C, L = play(N, steps=int(sys.argv[3]) if len(sys.argv) > 3 else 400, say=20); np.savez(sys.argv[2], W=W, C=C, L=L)
+    N = np.load(sys.argv[1] + '/pairs.npy', mmap_mode='r')[:, :10000].copy(); W, C, L = train(N, steps=int(sys.argv[3]) if len(sys.argv) > 3 else 400, say=20); np.savez(sys.argv[2], W=W, C=C, L=L)
