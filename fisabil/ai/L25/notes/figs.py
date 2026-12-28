@@ -14,7 +14,7 @@ W, R = S['ways'], S['real']
 # ---- temperature: (a) surprise on unseen text and entropy against tau; (b) what the writing looks like against tau
 t = np.array(S['taus'], float); Lc = np.array([S['cross'][str(x)] if str(x) in S['cross'] else S['cross'][repr(x)] for x in S['taus']]); H = np.array([S['H'][str(x)] for x in S['taus']])
 f, (a1, a2) = plt.subplots(2, 1, figsize=(5.2, 5.8), sharex=True, gridspec_kw=dict(hspace=.08))
-a1.plot(t, Lc, c=B, marker='o', **PT, label=r'$\mathcal{L}(\tau)$: surprise of the real next letter')
+a1.plot(t, Lc, c=B, marker='o', **PT, label=r'$\mathcal{L}(\tau)$: loss of the real next letter')
 a1.plot(t, H, c=O, marker='s', **PT, label=r'$H(\tau)$: entropy of $p_\tau$')
 i = int(np.argmin(Lc)); a1.annotate(r'minimum at $\tau=%g$' % t[i], xy=(t[i], Lc[i]), xytext=(t[i] * 1.25, Lc[i] - .85), fontsize=9, arrowprops=dict(arrowstyle='->', lw=.8))
 a1.set(xscale='log', ylabel='bits per letter', ylim=(0, 5)); a1.legend(loc='upper left', bbox_to_anchor=(.07, 1)); tag(a1, '(a)')

@@ -49,6 +49,6 @@ a.set(xlabel='shift to the right (cells)', ylabel='right answers (%)', xlim=(0, 
 # ---- angles: (a) distribution, (b) mean of cos^2 against 1/n
 f, (a, b) = frame(2, 5.8, side='lr'); x = np.arange(1.5, 180, 3)
 for n, c in (('2', K), ('3', P), ('10', G), ('100', B), ('784', RD)): h = np.array(V[n]['hist'], float); a.step(x, h / h.sum() / 3, where='mid', c=c, label=f'$n={n}$')
-a.set(xlabel=r'angle $\theta$ between two random arrows (degrees)', ylabel='probability per degree', xlim=(0, 180), ylim=(0, .2), xticks=[0, 45, 90, 135, 180]); a.legend(loc='upper right'); n = [2, 3, 10, 100, 784]; b.loglog([1.5, 1500], [1 / 1.5, 1 / 1500], c=K, label=r'$1/n$'); b.loglog(n, [V[str(k)]['mean_cos2_times_n'] / k for k in n], marker='o', c=RD, ls='', label='random pairs', **PT)
+a.set(xlabel=r'angle $\theta$ between two random vectors (degrees)', ylabel='probability per degree', xlim=(0, 180), ylim=(0, .2), xticks=[0, 45, 90, 135, 180]); a.legend(loc='upper right'); n = [2, 3, 10, 100, 784]; b.loglog([1.5, 1500], [1 / 1.5, 1 / 1500], c=K, label=r'$1/n$'); b.loglog(n, [V[str(k)]['mean_cos2_times_n'] / k for k in n], marker='o', c=RD, ls='', label='random pairs', **PT)
 b.set(xlabel=r'dimension $n$', ylabel=r'mean of $\cos^2\theta$', xlim=(1.5, 1500), ylim=(5e-4, 1)); b.legend(loc='lower left'); f.subplots_adjust(hspace=.32); save(f, 'angles')
 print('figures: cones, plane, match, ghosts, shift, angles')

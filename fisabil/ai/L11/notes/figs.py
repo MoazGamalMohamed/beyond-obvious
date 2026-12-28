@@ -25,6 +25,6 @@ a.set(xlabel=r'number of rectifiers $n$', ylabel=r'$\max_x|f(x)-g(x)|$', xlim=(1
 f, a = plt.subplots(figsize=(4.4, 4.3)); X, y = np.array(R['X']), np.array(R['y']); a.plot(*X[y == 1].T, 'o', c=G, label='yes', **{**PT, 'ms': 4}); a.plot(*X[y == 0].T, 'x', c='#777777', ms=4, mew=1, label='no'); u = np.linspace(-2.4, 2.4, 601); P = np.stack(np.meshgrid(u, u), -1).reshape(-1, 2)
 for n, c, s in ((2, V, ':'), (3, O, '-'), (8, B, '-')): a.contour(u, u, total(np.array(R['nets'][str(n)]['th']), P, n).reshape(601, 601), [0], colors=c, linewidths=1.6, linestyles=s); a.plot([], [], s, c=c, label=rf'$n={n}$')
 a.set(xlabel=r'$x_1$', ylabel=r'$x_2$', xlim=(-2.4, 2.4), ylim=(-2.4, 3.3), aspect='equal'); a.legend(loc='upper center', ncol=3); save(f, 'fence')
-# ---- digits: random questions in the hidden layer
+# ---- digits: random features in the hidden layer
 f, a = plt.subplots(figsize=(4.8, 3.4)); L = np.array(D['rows']); a.semilogx(L[1:, 0], 100 * L[1:, 2], 'o-', c=O, lw=1.1, label='new digits', **PT); a.semilogx(L[1:, 0], 100 * L[1:, 1], 's-', c=B, lw=1.1, label='digits it learned from', **PT); a.axhline(100 * L[0, 2], c='k', ls=':', lw=1.1); a.text(1100, 100 * L[0, 2] + .5, 'no hidden layer', fontsize=9.5)
-a.set(xlabel=r'random questions in the hidden layer $N$', ylabel='error (%)', xlim=(22, 4500), ylim=(0, 29)); a.legend(loc='upper right'); save(f, 'digits')
+a.set(xlabel=r'random features in the hidden layer $N$', ylabel='error (%)', xlim=(22, 4500), ylim=(0, 29)); a.legend(loc='upper right'); save(f, 'digits')

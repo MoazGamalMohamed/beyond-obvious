@@ -73,7 +73,7 @@ a.plot(bb, big['first'] / (2 ** bb - 1), ':', c=GR, lw=1.4, label=r'spread of $\
 pos = rise > 0; a.plot(b[pos], rise[pos], 'o', c=B, **PT, label=r'measured rise, $\Delta S$')
 if (~pos).any(): a.plot(b[~pos], -rise[~pos], 'o', c=B, ms=5, mfc=B, label=r'measured fall, $-\Delta S$')
 okt = tay > 0; a.plot(b[okt], tay[okt], 'x', c=K, ms=6, mew=1.3, label=r'$\mathbf{g}\cdot\mathbf{e}+\frac{1}{2}\mathbf{e}\cdot H\mathbf{e}$')
-a.set(yscale='log', xlim=(1.7, 8.3), xlabel='bits of a weight, $b$', ylabel='rise of the exam surprise (bits per letter)'); a.set_xticks(range(2, 9)); a.minorticks_on(); a.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+a.set(yscale='log', xlim=(1.7, 8.3), xlabel='bits of a weight, $b$', ylabel='rise of the test loss (bits per letter)'); a.set_xticks(range(2, 9)); a.minorticks_on(); a.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
 a.legend(loc='upper right', fontsize=8.5); save(f, 'bits')
 
 # groups and family
@@ -87,7 +87,7 @@ for c, md in zip(cols, fam):
     rr = sorted(md['rows'], key=lambda r: r['memory']); x = np.array([r['memory'] / 8e6 for r in rr]); y = np.array([r['exam'] for r in rr]); env += list(zip(x, y))
     a.plot(x, y, '-', c=c, lw=1.1, label=r'$%s$ weights' % sci(md['weights'])); a.plot(x, y, 'o', c=c, ms=3.5)
     r4 = next(r for r in rr if r['b'] == 4); a.plot(r4['memory'] / 8e6, r4['exam'], 's', c=c, ms=7, mfc=c, mec='k', mew=.6)
-a.plot([], [], 's', c='w', mec='k', mew=.6, ms=7, label='$b=4$'); a.set(xscale='log', xlabel='memory (megabytes)', ylabel='exam surprise $S$ (bits per letter)')
+a.plot([], [], 's', c='w', mec='k', mew=.6, ms=7, label='$b=4$'); a.set(xscale='log', xlabel='memory (megabytes)', ylabel='test loss $S$ (bits per letter)')
 ys = [y for _, y in env]; a.set_ylim(min(ys) - .05, min(max(ys), min(ys) + 1.6)); a.legend(loc='upper right', fontsize=8); save(f, 'family')
 pts = sorted((r['memory'], r['exam'], md['name'], r['b']) for md in fam for r in md['rows']); front = []; lo = 1e9
 for mem, ex, name, bb in pts:                                       # the frontier: no point with less memory has a lower surprise
@@ -106,7 +106,7 @@ a.plot(runs['hard'][:, 0], runs['hard'][:, 1], '-', c=O, label='from the letters
 a.plot(runs['soft'][:, 0], runs['soft'][:, 1], '-', c=B, label=r"from the teacher's $p$, the same letters")
 a.plot(runs['plenty'][:, 0], runs['plenty'][:, 1], '--', c=G, label='from the letters, fresh text every step')
 a.axhline(te['exam'], c=GR, ls=':', lw=1.3, label='the teacher itself')
-lo = min(te['exam'], *(runs[k][:, 1].min() for k in runs)); a.set(xlabel='training step', ylabel='exam surprise $S$ (bits per letter)', xlim=(0, runs['hard'][-1, 0]), ylim=(lo - .08, lo + .9)); a.legend(loc='upper right', fontsize=8.5); save(f, 'teach')
+lo = min(te['exam'], *(runs[k][:, 1].min() for k in runs)); a.set(xlabel='training step', ylabel='test loss $S$ (bits per letter)', xlim=(0, runs['hard'][-1, 0]), ylim=(lo - .08, lo + .9)); a.legend(loc='upper right', fontsize=8.5); save(f, 'teach')
 
 # ---------------------------------------------------------------- mixture of experts
 Ex = J('experts'); E = Ex['E']; d, e_, g_ = Ex['dense'], Ex['experts'], Ex['greedy']
@@ -118,11 +118,11 @@ for k, w in (('experts', 'Exp'), ('greedy', 'Greedy')):
 f, (a, c) = plt.subplots(2, 1, figsize=(4.8, 6.0), gridspec_kw=dict(height_ratios=[1.25, 1], hspace=.32))
 for k, col, ls, lab in (('dense', GR, '-', 'dense: one thinking layer'), ('experts', B, '-', r'$E=%d$ experts, with the penalty' % E), ('greedy', O, '--', r'$E=%d$ experts, no penalty' % E)):
     L = np.array(Ex[k]['log']); a.plot(L[:, 0], L[:, 1], ls, c=col, label=lab)
-yy = np.array(Ex['dense']['log'])[:, 1]; a.set(xlabel='training step', ylabel='exam surprise $S$ (bits per letter)', xlim=(0, np.array(Ex['dense']['log'])[-1, 0]), ylim=(min(np.array(Ex[k]['log'])[:, 1].min() for k in ('dense', 'experts', 'greedy')) - .05, yy[2] + .1))
+yy = np.array(Ex['dense']['log'])[:, 1]; a.set(xlabel='training step', ylabel='test loss $S$ (bits per letter)', xlim=(0, np.array(Ex['dense']['log'])[-1, 0]), ylim=(min(np.array(Ex[k]['log'])[:, 1].min() for k in ('dense', 'experts', 'greedy')) - .05, yy[2] + .1))
 a.legend(loc='upper right', fontsize=8.5); panel(a, '(a)', y=.12)
 xs = np.arange(1, E + 1); wdt = .38
 c.bar(xs - wdt / 2, e_['floors'][0]['share'], wdt, color=B, label='with the penalty'); c.bar(xs + wdt / 2, g_['floors'][0]['share'], wdt, color=O, label='no penalty')
-c.axhline(1 / E, c=K, ls=':', lw=1.2, label=r'fair share $1/E$'); c.set(xlabel='expert $i$ (first floor)', ylabel=r'share of the letters, $f_i$', xlim=(.4, E + .6), ylim=(0, 1.05 * max(max(e_['floors'][0]['share']), max(g_['floors'][0]['share'])) + .08))
+c.axhline(1 / E, c=K, ls=':', lw=1.2, label=r'fair share $1/E$'); c.set(xlabel='expert $i$ (first layer)', ylabel=r'share of the letters, $f_i$', xlim=(.4, E + .6), ylim=(0, 1.05 * max(max(e_['floors'][0]['share']), max(g_['floors'][0]['share'])) + .08))
 c.set_xticks(xs); c.xaxis.set_minor_locator(matplotlib.ticker.NullLocator()); c.legend(loc='upper right', fontsize=8.5); panel(c, '(b)'); save(f, 'experts')
 
 # ---------------------------------------------------------------- the draft and the check

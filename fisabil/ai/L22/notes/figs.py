@@ -15,19 +15,19 @@ f, a = plt.subplots(figsize=(4.8, 3.2)); ms = [0, 16, 32, 64, 128, 256, 512]; y 
 # ---- right answers against the number of floors
 f, a = plt.subplots(figsize=(4.8, 3.2)); LS = [1, 2, 4, 8, 16, 32]
 for k, c, m, t in KIND: a.plot(LS, [100 * np.mean([r[3] for r in T['learn'] if r[0] == k and r[1] == L]) for L in LS], m + ':', c=c, label=t, **PT)
-a.set_xscale('log', base=2); a.set(xlabel=r'floors, $L$', ylabel='right answers (%)', xticks=LS, xticklabels=LS, ylim=(-3, 107)); a.xaxis.set_minor_locator(NO()); a.legend(loc='center left', bbox_to_anchor=(.22, .55)); save(f, 'tower')
+a.set_xscale('log', base=2); a.set(xlabel=r'layers, $L$', ylabel='right answers (%)', xticks=LS, xticklabels=LS, ylim=(-3, 107)); a.xaxis.set_minor_locator(NO()); a.legend(loc='center left', bbox_to_anchor=(.22, .55)); save(f, 'tower')
 # ---- size of the arrow, floor by floor, before learning
 f, a = plt.subplots(figsize=(4.8, 3.2)); l = np.arange(49); u = T['start']
 for k, c, m, t in KIND: a.plot(l[::4], u[k]['up'][::4], m, c=c, label=t, **PT)
-c2 = (u['block']['up'][48] ** 2 - 1) / 48; a.plot(l, np.sqrt(1 + c2 * l), 'k--', lw=1, label=r'$\sqrt{1+c^2l}$'); a.set_yscale('log'); a.set(xlabel=r'floor, $l$', ylabel=r'size of the numbers in $\mathbf{x}_l$', xlim=(-1, 49), ylim=(.007, 60)); a.legend(loc='lower center', ncol=2, fontsize=9); save(f, 'size')
+c2 = (u['block']['up'][48] ** 2 - 1) / 48; a.plot(l, np.sqrt(1 + c2 * l), 'k--', lw=1, label=r'$\sqrt{1+c^2l}$'); a.set_yscale('log'); a.set(xlabel=r'layer, $l$', ylabel=r'size of the numbers in $\mathbf{x}_l$', xlim=(-1, 49), ylim=(.007, 60)); a.legend(loc='lower center', ncol=2, fontsize=9); save(f, 'size')
 # ---- the message of the error, from the top down
 f, a = plt.subplots(figsize=(4.8, 3.2))
 for k, c, m, t in KIND: v = np.array(u[k]['down']); a.plot(l[v > 0][::-1][::3], v[v > 0][::-1][::3], m, c=c, label=t, **PT)
-a.set_yscale('log'); a.set(xlabel=r'floor, $l$', ylabel=r'size of $\partial\mathcal{L}/\partial\mathbf{x}_l$', xlim=(-1, 49), ylim=(1e-30, 1e8)); a.legend(loc='lower left', bbox_to_anchor=(0, .1)); save(f, 'message')
+a.set_yscale('log'); a.set(xlabel=r'layer, $l$', ylabel=r'size of $\partial\mathcal{L}/\partial\mathbf{x}_l$', xlim=(-1, 49), ylim=(1e-30, 1e8)); a.legend(loc='lower left', bbox_to_anchor=(0, .1)); save(f, 'message')
 # ---- a name met once
 f, a = plt.subplots(figsize=(4.8, 3.2))
 for r in R:
     x = .25 * (np.arange(len(r['curve'])) + 1); c = np.array(r['curve']) * 100; s0 = r['seed'] == 0
-    if r['blocks'] == 2: a.plot(x, c[:, 0], '--', c=G, lw=1, label='two floors, known sign' if s0 else None); a.plot(x, c[:, 1], '-', c=B, label='two floors, stranger' if s0 else None)
-    else: a.plot(x, c[:, 1], '-', c=O, label='one floor, stranger' if s0 else None)
-a.axhline(100 * R[0]['guess'], ls=':', c='k', lw=1, label='choosing by lot'); a.set(xlabel='thousands of lessons', ylabel='right answers (%)', xlim=(0, 10), ylim=(0, 105)); a.legend(loc='center right', bbox_to_anchor=(1, .42)); save(f, 'repeat')
+    if r['blocks'] == 2: a.plot(x, c[:, 0], '--', c=G, lw=1, label='two layers, known symbol' if s0 else None); a.plot(x, c[:, 1], '-', c=B, label='two layers, new symbol' if s0 else None)
+    else: a.plot(x, c[:, 1], '-', c=O, label='one layer, new symbol' if s0 else None)
+a.axhline(100 * R[0]['guess'], ls=':', c='k', lw=1, label='choosing by lot'); a.set(xlabel='training step (thousands)', ylabel='right answers (%)', xlim=(0, 10), ylim=(0, 105)); a.legend(loc='center right', bbox_to_anchor=(1, .42)); save(f, 'repeat')

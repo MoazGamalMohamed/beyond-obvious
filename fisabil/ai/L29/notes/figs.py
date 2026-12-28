@@ -16,7 +16,7 @@ r = 4; tt = np.linspace(r, 24, 200); a.plot(tt, .2 + .8 * .5 ** (tt - r), ls='--
 a.set(xlabel=r'number of swaps $t$', ylabel=r'share of right places $P_t$', xlim=(0, 25), ylim=(0, 1.06)); a.legend(loc='center right', bbox_to_anchor=(1, .6)); save(f, 'game')
 # ---- votes
 V = J('votes'); n = V['votes']; f, a = plt.subplots(figsize=(4.8, 3.5)); a.plot(n, V['theory'], c=B, label='exact chances, no network'); a.plot(n, V['steps'], 'o', c=B, **PT, label=r'writes, $\varepsilon=0.2$ (measured)'); a.plot(n, V['direct'], 's', c=O, **PT, label=r'answers at once, $L=1$ (measured)')
-a.axhline(V['direct_best'], ls='--', c=O, lw=1, label='its most probable answer'); a.axhline(.2, ls=':', c=GR, lw=1.1); a.text(330, .215, 'random guess, 1/5', ha='right', fontsize=8.5, color=GR); a.set(xscale='log', xlabel=r'number of attempts that vote $n$', ylabel='share of right answers', xlim=(.85, 400), ylim=(0, 1.06)); a.legend(loc='upper left'); save(f, 'votes')
+a.axhline(V['direct_best'], ls='--', c=O, lw=1, label='its most probable answer'); a.axhline(.2, ls=':', c=GR, lw=1.1); a.text(330, .215, 'random guess, 1/5', ha='right', fontsize=8.5, color=GR); a.set(xscale='log', xlabel=r'number of sampled answers in the vote $n$', ylabel='share of right answers', xlim=(.85, 400), ylim=(0, 1.06)); a.legend(loc='upper left'); save(f, 'votes')
 # ---- one round: eps -> eps'
 R = J('learn'); f, a = plt.subplots(figsize=(4.4, 4.2)); e = np.linspace(0, .22, 200); a.plot([0, .22], [0, .22], ls='--', c=GR, lw=1, label=r"nothing learned, $\varepsilon\prime=\varepsilon$")
 for k, c, m in ((8, G, 'o'), (16, P, 's'), (32, O, '^')):

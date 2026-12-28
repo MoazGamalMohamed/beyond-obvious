@@ -17,7 +17,7 @@ a.contour(x, y, .5 * np.einsum('...i,ij,...j', d, H, d), levels=np.array([.02, .
 for e, c in (('0.5', O), ('0.49', B)): p = np.array(D['eta_' + e]['path'])[:41]; a.plot(p[:, 0], p[:, 1], '-', c=c, lw=1, label=rf'$\eta={float(e):.2f}$')
 a.plot(0, 0, 'o', c='k', label='start', **PT); a.plot(*m, 's', c=G, ms=7, label=r'bottom $\mathbf{w}^*$', zorder=5); a.set(xlabel='weight $w$ (km/s per Mpc)', ylabel='bias $b$ (km/s)', xlim=(-700, 1600), ylim=(-1000, 900)); a.legend(loc='upper right', frameon=True, framealpha=1, edgecolor='none'); save(f, 'map')
 # ---- ball: steps against the condition number
-f, a = plt.subplots(figsize=(4.6, 3.4)); K = np.array(D['ball']); k = np.logspace(.9, 3.6, 50); a.loglog(k, k * np.log(1000) / 2, '--', c=B, lw=1.1); a.loglog(k, k ** .5 * np.log(1000) / 2, '--', c=O, lw=1.1); a.loglog(K[:, 0], K[:, 1], 'o', c=B, label='walker', **PT); a.loglog(K[:, 0], K[:, 2], 'o', c=O, label='heavy ball', **PT)
+f, a = plt.subplots(figsize=(4.6, 3.4)); K = np.array(D['ball']); k = np.logspace(.9, 3.6, 50); a.loglog(k, k * np.log(1000) / 2, '--', c=B, lw=1.1); a.loglog(k, k ** .5 * np.log(1000) / 2, '--', c=O, lw=1.1); a.loglog(K[:, 0], K[:, 1], 'o', c=B, label='gradient descent', **PT); a.loglog(K[:, 0], K[:, 2], 'o', c=O, label='with momentum', **PT)
 a.set(xlabel=r'condition number $\kappa$', ylabel='steps', xlim=(8, 4000), ylim=(6, 2e4)); a.legend(loc='upper left'); save(f, 'ball')
 # ---- edge: the largest curvature of a learning network
 f, a = plt.subplots(figsize=(4.8, 3.6))

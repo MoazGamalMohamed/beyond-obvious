@@ -40,9 +40,9 @@ C = J('calls'); runs = C['seeds']; f, a = plt.subplots(figsize=(4.8, 3.6)); u = 
 q = np.mean([[r['never'], r['closed_by_count']['0'][0] / 6000] for r in runs], 0); a.plot(u, np.minimum(q[0] + (1 - q[0]) / q[1] * u, 1), ls='--', c=GR, lw=1.1, label='asks only about people never mentioned in training')
 th = np.mean([r['by_threshold'] for r in runs], 0); a.plot(th[:, 1], th[:, 2], 's-', c=O, **{**PT, 'ms': 4}, lw=1.1, label='asks when its confidence is below a limit')
 a.plot([r['learned']['asks'] for r in runs], [r['learned']['right'] for r in runs], 'o', c=G, **{**PT, 'ms': 6}, label=f'decides by itself ({len(runs)} runs)'); a.plot(0, q[0], '*', c='k', ms=9, label='never asks')
-a.set(xlabel='share of questions sent to the library', ylabel='share of right answers', xlim=(-.004, .12), ylim=(.9, 1.006)); a.legend(loc='lower right', fontsize=8.5); save(f, 'calls')
+a.set(xlabel='share of questions that use search', ylabel='share of right answers', xlim=(-.004, .12), ylim=(.9, 1.006)); a.legend(loc='lower right', fontsize=8.5); save(f, 'calls')
 # ---- whom does it ask about?
 f, a = plt.subplots(figsize=(4.8, 3.4)); ks = ['0', '1', '2', '3', '4-7', '8+']
 for j, r in enumerate(runs): a.plot(range(6), [r['asks_by_count'][k][1] for k in ks], 'o', c=G, **PT, label='decides by itself' if j == 0 else None); a.plot(range(6), [r['kept_by_count'].get(k, 0) for k in ks], '_', c=O, ms=14, mew=1.6, label='requests kept in its text' if j == 0 else None)
-a.set(xlabel='how often the first text mentioned the person $k$', ylabel='share of questions sent to the library', xlim=(-.5, 5.5), ylim=(-.03, 1.05)); a.set_xticks(range(6)); a.set_xticklabels(['0', '1', '2', '3', '4 to 7', '8 or more']); a.xaxis.set_minor_locator(matplotlib.ticker.NullLocator()); a.legend(loc='upper right'); save(f, 'asks')
+a.set(xlabel='how often the first text mentioned the person $k$', ylabel='share of questions that use search', xlim=(-.5, 5.5), ylim=(-.03, 1.05)); a.set_xticks(range(6)); a.set_xticklabels(['0', '1', '2', '3', '4 to 7', '8 or more']); a.xaxis.set_minor_locator(matplotlib.ticker.NullLocator()); a.legend(loc='upper right'); save(f, 'asks')
 print('figures:', *made)

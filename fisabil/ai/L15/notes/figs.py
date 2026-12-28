@@ -23,7 +23,7 @@ a.set(xlabel=r'wave number $k$ (radians per point)', ylabel=r'height out / heigh
 from math import erf
 def theory(r, M): v = np.linspace(-8, r + 9, 6001); g = np.array([.5 * (1 + erf(t / 2 ** .5)) for t in v]); return (np.exp(-(v - r) ** 2 / 2) / np.sqrt(2 * np.pi) * g ** (M - 1)).sum() * (v[1] - v[0])
 f, a = plt.subplots(figsize=(4.8, 3.4)); r = np.linspace(0, 8.4, 60); d = np.array(F['found']); a.plot(r, [100 * theory(v, F['places']) for v in r], c='k', label='theory, eq. (8)'); a.plot(d[:, 0], 100 * d[:, 1], 'o', c=B, label='measured', **PT); a.axvline(F['wall'], c=V, ls='--', lw=1.1); a.text(F['wall'] + .12, 6, r'$\sqrt{2\,\ln M}$', color=V)
-a.set(xlabel=r'signal over noise, $\rho=|\mathbf{w}|/\sigma$', ylabel='found at the right place (%)', xlim=(0, 8.4), ylim=(-3, 104)); a.legend(loc='upper left'); save(f, 'wall')
+a.set(xlabel=r'signal-to-noise ratio, $\rho=|\mathbf{w}|/\sigma$', ylabel='found at the right place (%)', xlim=(0, 8.4), ylim=(-3, 104)); a.legend(loc='upper left'); save(f, 'wall')
 # ---- moving the digit
 f, a = plt.subplots(figsize=(4.8, 3.3)); d, e = np.array(S), np.array(W['place']); a.plot(d[:, 0], 100 * d[:, 1], 's-', c=O, label='network of Lecture 13', **PT); a.plot(e[e[:, 0] >= 0, 0], 100 * e[e[:, 0] >= 0, 1], 'o-', c=G, label='walking network', **PT); a.set(xlabel='digit moved by (points)', ylabel='test error (%)', xlim=(-.3, 8.3), ylim=(-3, 100)); a.legend(loc='center right'); save(f, 'moved')
 # ---- pulled apart

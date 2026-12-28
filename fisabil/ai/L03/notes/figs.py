@@ -23,10 +23,10 @@ for x, M, l in zip(a, (np.array([[np.cos(h), -np.sin(h)], [np.sin(h), np.cos(h)]
         else: x.plot(0, 0, 'o', c=c, ms=6, zorder=7); x.text(-.95, .16, n, color=c, fontsize=12, zorder=7, bbox=dict(fc='white', ec='none', pad=.6, alpha=.85))
     x.set(xlim=(-1.5, 2.5), ylim=(-.8, 1.9), ylabel='$x_2$', aspect='equal'); x.text(.03, .95, l, transform=x.transAxes, va='top', fontsize=11, bbox=dict(fc='white', ec='none', pad=1.5, alpha=.9), zorder=9)
 a[2].set_xlabel('$x_1$'); save(f, 'maps')
-# ---- lost: the answers of the three cones along the lost arrow of two rows; lines = table, points = direct sum over the spectrum
+# ---- lost: the answers of the three cones along the null-space vector of two rows; lines = table, points = direct sum over the spectrum
 A = np.array(D['lamps']); eye = lambda x: np.array([sum(v * np.interp(n, W, C[:, k]) for v, n in zip(x, (625, 525, 460))) for k in range(3)]); k = np.linalg.svd(A[[0, 2]])[2][-1]; k = k / k[0]; x0 = np.array([.2, .7, .3]); t = np.linspace(0, .8, 9); f, x = plt.subplots(figsize=(4.6, 3.3))
 for j, (c, l) in enumerate(((RD, '$s_1$ (long)'), (G, '$s_2$ (middle)'), (B, '$s_3$ (short)'))): x.plot(t, [(A @ (x0 + u * k))[j] for u in t], c=c, label=l); x.plot(t, [eye(x0 + u * k)[j] for u in t], c=c, marker='o', ls='', **PT)
-x.set(xlabel=r'step $t$ along the lost arrow, $\mathbf{x}+t\,\mathbf{k}$', ylabel='answer of the cone', xlim=(0, .8), ylim=(0, 1)); x.legend(loc='upper right'); save(f, 'lost'); R = [eye(x0 + u * k) for u in t]; print('lost: k =', k.round(4), 'change of s1, s2, s3:', np.ptp(R, axis=0).round(5))
+x.set(xlabel=r'step $t$ along the null-space vector, $\mathbf{x}+t\,\mathbf{k}$', ylabel='answer of the cone', xlim=(0, .8), ylim=(0, 1)); x.legend(loc='upper right'); save(f, 'lost'); R = [eye(x0 + u * k) for u in t]; print('lost: k =', k.round(4), 'change of s1, s2, s3:', np.ptp(R, axis=0).round(5))
 # ---- ink: right answers against the ink
 f, x = plt.subplots(figsize=(4.6, 3.3)); F = np.array(V['faint']); x.plot(F[:, 0], F[:, 2], c=B, marker='s', label='smallest angle', **PT); x.plot(F[:, 0], F[:, 1], c=RD, marker='o', label='shortest distance', **PT); x.axhline(10, c=K, lw=1, ls='--'); x.text(.72, 12.5, 'guessing', fontsize=9.5); x.set(xlabel='ink $c$', ylabel='right answers (%)', xlim=(.05, 1.05), ylim=(0, 100)); x.legend(loc=(.42, .30)); save(f, 'ink')
 # ---- table: cosine of the angle between the ten averages

@@ -17,13 +17,13 @@ assert all(W[k]['test'] == 0 and W[k]['made'] == 0 for k in ('ask 0', 'ask 1', '
 # ---- the ways: right answers (a) and forgetting (b), one column, shared ways
 x = np.arange(len(ORDER)); f, (a1, a2) = plt.subplots(2, 1, figsize=(6.4, 5.6), sharex=True, gridspec_kw=dict(hspace=.08))
 te = [W[k]['test'] for k, _ in ORDER]; ma = [W[k]['made'] / 24 for k, _ in ORDER]
-a1.bar(x - .19, te, .36, color=B, label='hidden real nouns (200 per lesson)'); a1.bar(x + .19, ma, .36, color='white', edgecolor=O, hatch='///', lw=1, label='invented words (24 questions)')
+a1.bar(x - .19, te, .36, color=B, label='hidden real nouns (200 per training set)'); a1.bar(x + .19, ma, .36, color='white', edgecolor=O, hatch='///', lw=1, label='invented words (24 questions)')
 for i, (t, m) in enumerate(zip(te, ma)):
     if t > 0: a1.text(i - .19, t + .015, f'{t:.2f}', ha='center', fontsize=7.5, color=B, rotation=90, va='bottom')
     if m > 0: a1.text(i + .19, m + .015, f"{W[ORDER[i][0]]['made']}", ha='center', fontsize=7.5, color=O, va='bottom')
 a1.text(0, .02, '0      0', ha='center', fontsize=8, color='k', va='bottom'); a1.set(ylabel='fraction right', ylim=(0, 1.32)); a1.set_yticks([0, .25, .5, .75, 1]); a1.legend(loc='upper left', bbox_to_anchor=(.08, 1.0), ncol=2, fontsize=8.5); tag(a1, '(a)')
 bi = [W[k]['bits'] for k, _ in ORDER]; a2.bar(x, bi, .5, color=[GR, P, P, G, B, B, B, P, P])
-a2.axhline(S['base_bits'], ls='--', c='k', lw=1, label=rf"before the lesson: $\mathcal{{L}}={S['base_bits']:.2f}$")
+a2.axhline(S['base_bits'], ls='--', c='k', lw=1, label=rf"before fine-tuning: $\mathcal{{L}}={S['base_bits']:.2f}$")
 a2.axhline(S['blind'], ls=':', c=O, lw=1.2, label=rf"blind guessing: $\log_2 V={S['blind']:.2f}$"); a2.legend(loc='upper right', bbox_to_anchor=(.99, .97))
 for i, b in enumerate(bi):
     if i: a2.text(i, b + .15, f'{b:.1f}', ha='center', fontsize=8)
@@ -36,7 +36,7 @@ for k, c, m, lab in (('full', P, 'o', 'full'), ('lora 1', B, 's', 'LoRA $r=1$'),
     a1.plot(xs, W[k]['curve'], c=c, marker=m, markevery=4, **PT, label=lab)
 a1.set(yscale='log', ylim=(1e-5, 4), ylabel=r'$\mathcal{L}$ on answer letters (bits/letter)'); a1.legend(loc='upper right', ncol=2); tag(a1, '(a)', .05)
 F = S['floor']; a2.plot(xs, W['all']['curve'], c=P, marker='o', markevery=4, **PT, label='all letters')
-a2.axhline(F['floor'], ls='--', c=O, lw=1.1, label=r'floor $\log_2(2n)/\bar\ell=%.2f$' % F['floor'])
+a2.axhline(F['floor'], ls='--', c=O, lw=1.1, label=r'lower bound $\log_2(2n)/\bar\ell=%.2f$' % F['floor'])
 a2.set(xlabel='training step', ylabel=r'$\mathcal{L}$ on every letter (bits/letter)', ylim=(0, 1.05), xlim=(0, st)); a2.legend(loc='upper right'); tag(a2, '(b)', .05)
 save(f, 'curves')
 # ---- the harmonic picture in two weights (sim/spring.py)
@@ -44,7 +44,7 @@ Sp = S['spring']; H = np.array(Sp['H']); Dn = np.array(Sp['Dn']); u = np.linspac
 Lo = .5 * (H[0, 0] * X ** 2 + 2 * H[0, 1] * X * Y + H[1, 1] * Y ** 2); Ln = .5 * ((X - Dn[0]) ** 2 + (Y - Dn[1]) ** 2)
 f, a = plt.subplots(figsize=(4.8, 4.2)); a.contour(X, Y, Lo, levels=[.25, 1, 2.25, 4, 6.25], colors=GR, linewidths=.9); a.contour(X, Y, Ln, levels=[.25, 1, 2.25], colors=O, linewidths=.8, linestyles='--')
 P1 = np.array(Sp['lesson']['path']); P2 = np.array(Sp['replay']['path'])
-a.plot(P1[:, 0], P1[:, 1], c=P, label=r'lesson only: $\mathcal{L}_{\rm old}=%.2f$' % Sp['lesson']['old']); a.plot(P2[:, 0], P2[:, 1], c=G, label=r'replay: $\mathcal{L}_{\rm old}=%.2f$' % Sp['replay']['old'])
+a.plot(P1[:, 0], P1[:, 1], c=P, label=r'new data only: $\mathcal{L}_{\rm old}=%.2f$' % Sp['lesson']['old']); a.plot(P2[:, 0], P2[:, 1], c=G, label=r'replay: $\mathcal{L}_{\rm old}=%.2f$' % Sp['replay']['old'])
 a.plot(0, 0, 'o', c='k', ms=5); a.text(-.08, -.22, r'$\theta_0$', ha='right'); a.plot(*Dn, 's', c=O, **PT); a.text(Dn[0] + .07, Dn[1] + .07, r'$\Delta_n$', color=O)
 D2 = Sp['replay']['formula']; a.plot(*D2, 'o', c=G, **PT); a.text(D2[0] + .08, D2[1] - .2, r'$\Delta^*$', color=G)
 ang = np.deg2rad(Sp['angle_deg']); us, ut = np.array([np.cos(ang), np.sin(ang)]), np.array([-np.sin(ang), np.cos(ang)])

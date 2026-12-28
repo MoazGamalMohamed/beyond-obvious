@@ -20,7 +20,7 @@ f, a = plt.subplots(figsize=(4.8, 3.2)); k = np.arange(-40, 41); a.plot(k, [C['b
 f, a = plt.subplots(figsize=(4.4, 4.2)); M = np.array(next(r for r in N if r['name'] == 'two' and r['seed'] == 0)['map']); n = M.shape[1]; i, j = np.mgrid[1:n + 1, 1:n + 1]
 back = int(np.trace(M[1], -1) > np.trace(M[0], -1))
 for h, c, m, t in ((back, O, 's', 'head that looks back'), (1 - back, B, 'o', 'head that looks ahead')): a.scatter(j, i, 190 * M[h], c=c, marker=m, lw=0, label=t, alpha=.85)
-a.plot([.5, n + .5], [.5, n + .5], 'k--', lw=.8); a.set(xlabel=r'word that answers, $s$', ylabel=r'word that asks, $t$', xlim=(.5, n + .5), ylim=(n + .5, .5), xticks=range(1, n + 1), yticks=range(1, n + 1)); a.xaxis.set_minor_locator(NO()); a.yaxis.set_minor_locator(NO()); lg = a.legend(loc='upper right'); [setattr(q, '_sizes', [60]) for q in lg.legend_handles]; save(f, 'heads')
+a.plot([.5, n + .5], [.5, n + .5], 'k--', lw=.8); a.set(xlabel=r'key word, $s$', ylabel=r'query word, $t$', xlim=(.5, n + .5), ylim=(n + .5, .5), xticks=range(1, n + 1), yticks=range(1, n + 1)); a.xaxis.set_minor_locator(NO()); a.yaxis.set_minor_locator(NO()); lg = a.legend(loc='upper right'); [setattr(q, '_sizes', [60]) for q in lg.legend_handles]; save(f, 'heads')
 # ---- one look, two looks
 f, a = plt.subplots(figsize=(4.8, 3.2)); T = np.arange(1, 31) * 50
 for r in P:
@@ -28,8 +28,8 @@ for r in P:
     if r['layers'] == 2 and r['place']: a.plot(T, 100 * np.array(r['curve']), '-', c=B, lw=1.2, label='two looks' if r['seed'] == 0 else None)
     if r['layers'] == 1: a.plot(T, 100 * np.array(r['curve']), '-' if r['heads'] == 1 else '--', c=O, lw=1.2, label=f"one look, {r['heads']} head" + 's' * (r['heads'] > 1))
     if not r['place']: a.plot(T, 100 * np.array(r['curve']), ':', c=G, label='two looks, no places')
-a.set(xlabel='lessons', ylabel='right answers (%)', xlim=(0, 1500), ylim=(30, 109)); a.legend(loc='center right', bbox_to_anchor=(1, .55)); save(f, 'learn')
+a.set(xlabel='training step', ylabel='right answers (%)', xlim=(0, 1500), ylim=(30, 109)); a.legend(loc='center right', bbox_to_anchor=(1, .55)); save(f, 'learn')
 # ---- how it found the owner of the pronoun
 f, a = plt.subplots(figsize=(4.6, 4.2)); r = next(r for r in P if r['layers'] == 2 and r['seed'] == 0 and r['place']); W = ['did not fit', 'the bag', 'in', 'the car', 'because it', 'is big']; i, j = np.mgrid[0:6, 0:6]
 for l, c, m, t in ((0, B, 'o', 'first look'), (1, O, 's', 'second look')): a.scatter(j, i, 330 * np.array(r['look']['big'][l]), c=c, marker=m, lw=0, alpha=.7, label=t)
-a.set(xlabel='word that answers', ylabel='word that asks', xlim=(-.5, 5.5), ylim=(5.5, -.5), xticks=range(6), yticks=range(6)); a.set_xticklabels(W, rotation=35, ha='right'); a.set_yticklabels(W); a.xaxis.set_minor_locator(NO()); a.yaxis.set_minor_locator(NO()); lg = a.legend(loc='upper center', bbox_to_anchor=(.5, 1.13), ncol=2); [setattr(q, '_sizes', [60]) for q in lg.legend_handles]; save(f, 'pronoun')
+a.set(xlabel='key word', ylabel='query word', xlim=(-.5, 5.5), ylim=(5.5, -.5), xticks=range(6), yticks=range(6)); a.set_xticklabels(W, rotation=35, ha='right'); a.set_yticklabels(W); a.xaxis.set_minor_locator(NO()); a.yaxis.set_minor_locator(NO()); lg = a.legend(loc='upper center', bbox_to_anchor=(.5, 1.13), ncol=2); [setattr(q, '_sizes', [60]) for q in lg.legend_handles]; save(f, 'pronoun')

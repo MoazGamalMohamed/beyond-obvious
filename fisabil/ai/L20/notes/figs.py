@@ -13,7 +13,7 @@ def save(f, name): f.savefig(f'{OUT}/{name}.pdf'); f.savefig(f'{OUT}/{name}.png'
 
 # ---- the search freezes when the arrows grow
 f, a = plt.subplots(figsize=(4.8, 3.2)); d = S['d']; a.semilogx(d, [r['slope'] for r in S['raw']], 'o:', c=O, label=r'score $\mathbf{q}\cdot\mathbf{k}_t$', base=2, **PT); a.semilogx(d, [r['slope'] for r in S['div']], 's:', c=B, label=r'score $\mathbf{q}\cdot\mathbf{k}_t/\sqrt{d}$', base=2, **PT)
-a.set(xlabel='length of the arrows, $d$', ylabel=r'$\sum_{t,u}\,|\partial a_t/\partial s_u|$', ylim=(0, 2)); a.legend(loc='lower left'); a.xaxis.set_minor_locator(matplotlib.ticker.NullLocator()); save(f, 'scale')
+a.set(xlabel='vector dimension, $d$', ylabel=r'$\sum_{t,u}\,|\partial a_t/\partial s_u|$', ylim=(0, 2)); a.legend(loc='lower left'); a.xaxis.set_minor_locator(matplotlib.ticker.NullLocator()); save(f, 'scale')
 # ---- where it looks
 M = next(r['map'] for r in P if r['kind'] == 'look'); A = np.array(M['a']); role = {'تسعة': 'units (9)', 'و': 'and', 'سبعون': 'tens (70)', '،': 'comma', 'خمسة': 'units (5)', 'ثلاثون': 'tens (30)', 'اثنا': 'units (2)', 'عشر': 'ten (10)', '.': 'end'}
 f, a = plt.subplots(figsize=(4.8, 4.2)); im = a.imshow(A, cmap='Blues', vmin=0, vmax=1, aspect='auto'); a.set_xticks(range(A.shape[1])); a.set_xticklabels([str(v) if v < 10 else 'gap' for v in M['read']]); a.set_yticks(range(len(A))); a.set_yticklabels([role[w] for w in M['write']]); a.xaxis.set_minor_locator(matplotlib.ticker.NullLocator()); a.yaxis.set_minor_locator(matplotlib.ticker.NullLocator()); a.tick_params(length=0); a.set(xlabel='digit read', ylabel='word written'); f.colorbar(im, label=r'weight, $a_t$', pad=.02); save(f, 'map')

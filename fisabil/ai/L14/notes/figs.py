@@ -15,7 +15,7 @@ def save(f, name): f.savefig(f'{OUT}/{name}.pdf'); f.savefig(f'{OUT}/{name}.png'
 f, a = plt.subplots(figsize=(4.8, 3.5)); l = np.arange(31)
 for g, c, m in (('1.25', O, 's'), ('1.0', G, 'o'), ('0.8', V, '^')):
     d = C['chain'][g]; a.semilogy(l, float(g) ** (2 * l), c=c, lw=1.1); a.semilogy(l[::2], np.array(d['forward'])[::2], m, c=c, label=rf'$\sigma/\sigma_*={float(g):g}$', **PT); a.semilogy(30 - l[1::4], np.array(d['backward'])[1::4], m, c=c, ms=3.5)
-a.set(xlabel=r'layers crossed, $l$', ylabel=r'loudness, $q_l/q_0$', xlim=(-.5, 30.5), ylim=(1e-7, 1e10)); a.legend(loc='upper left'); save(f, 'chain')
+a.set(xlabel=r'layers crossed, $l$', ylabel=r'mean square, $q_l/q_0$', xlim=(-.5, 30.5), ylim=(1e-7, 1e10)); a.legend(loc='upper left'); save(f, 'chain')
 # ---- the window
 f, a = plt.subplots(figsize=(4.8, 3.5))
 for n, m, c, t in (('scan', 's-', O, 'without levelling'), ('scanlevel', 'o-', B, 'every batch levelled')): d = np.array(S[n]); e = 100 * d[:, 1:]; a.loglog(d[:, 0], e.mean(1), m, c=c, label=t, **PT); a.vlines(d[:, 0], e.min(1), e.max(1), color=c, lw=1.2)
