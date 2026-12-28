@@ -87,6 +87,33 @@ def s_sun(S, T):
     return anim
 
 
+def elder(*a, **k):
+    """A bristlecone whose bare wood is grey-brown and furrowed from top to bottom."""
+    T = O.bristle(*a, **k)
+    m = bpy.data.materials.get("elderbark")
+    if not m:
+        m = K.pbr("elderbark", (.17, .115, .065), .95)
+        nt = m.node_tree
+        N, L = nt.nodes.new, nt.links.new
+        b, tc, mp, n, r, bp = nt.nodes["Principled BSDF"], N("ShaderNodeTexCoord"), N("ShaderNodeMapping"), N("ShaderNodeTexNoise"), N("ShaderNodeValToRGB"), N("ShaderNodeBump")
+        mp.inputs["Scale"].default_value = (16, 16, 1.1)
+        n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = 1.6, 6
+        e = r.color_ramp.elements
+        e[0].position, e[0].color, e[1].position, e[1].color = .38, (.050, .030, .018, 1), .64, (.30, .215, .125, 1)
+        bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 1., .05
+        L(tc.outputs["Object"], mp.inputs[0])
+        L(mp.outputs[0], n.inputs["Vector"])
+        L(n.outputs[0], r.inputs[0])
+        L(n.outputs[0], bp.inputs["Height"])
+        L(r.outputs[0], b.inputs["Base Color"])
+        L(bp.outputs[0], b.inputs["Normal"])
+    for o in bpy.data.objects:
+        for sl in getattr(o, "material_slots", ()):
+            if sl.material and sl.material.name.startswith("brw"):
+                sl.material = m
+    return T
+
+
 def ridge(k=1., night=False, seed=3):
     """The high place where they live: pale stone, thin air. Returns h."""
     if night:
@@ -107,7 +134,7 @@ def ridge(k=1., night=False, seed=3):
 def s_guard(S, T):
     """Sunrise on the ridge. A small fence, a warm scarf, and a ranger one metre tall."""
     h = ridge()
-    TR = O.bristle((1.05, .95, h(1.05, .95)), 1.0, 5)
+    TR = elder((1.05, .95, h(1.05, .95)), 1.0, 5)
     wd = K.pbr("fnc", (.94, .90, .80), .7, bump=.2, bscale=14)
     for i in range(15):
         a = PI * .95 + 1.10 * PI * i / 14
@@ -181,13 +208,13 @@ def s_leaf(S, T):
 def s_family(S, T):
     """He has brought a photograph of her and holds it up beside every tree he meets."""
     h = ridge(1.)
-    TR = [O.bristle((x, y, h(x, y)), s, i + 11, r) for i, (x, y, s, r) in enumerate(((1.45, .95, .95, .4), (-1.7, 1.3, .85, 2.), (.1, 3.2, .9, 4.), (3.4, 2.8, 1., 1.), (-3.8, 3.4, 1., 3.)))]
+    TR = [elder((x, y, h(x, y)), s, i + 11, r) for i, (x, y, s, r) in enumerate(((1.45, .95, .95, .4), (-1.7, 1.3, .85, 2.), (.1, 3.2, .9, 4.), (3.4, 2.8, 1., 1.), (-3.8, 3.4, 1., 3.)))]
     b = O.burghi()
     PH = K.empty("ph", (0, 0, 0))
     go = K.pbr("gol", (1, .66, .22), .22, 1.)
     K.prim("cube", "p", go, PH, scale=(.17, .015, .21), size=2, bevel=.012)
     K.prim("cube", "p", K.pbr("phs", (.98, .72, .50), .7, emit=(1, .6, .35), es=.10), PH, loc=(0, -.014, 0), scale=(.145, .005, .185), size=2)
-    e = O.bristle((0, 0, 0), .12, 5)
+    e = elder((0, 0, 0), .12, 5)
     e.parent, e.location, e.scale = PH, (0, -.022, -.17), (.12, .02, .12)
 
     def anim(t, lt, u):
@@ -206,11 +233,12 @@ def s_secret(S, T):
     q = random.Random(9)
     TR = []
     for i, (x, y) in enumerate(((1.10, 1.10), (-.35, 2.5), (2.75, 2.2), (-2.9, 2.0), (1.3, 4.4), (-1.8, 4.6), (4.2, 4.2), (-4.6, 4.3), (3.0, 6.6), (-.2, 7.0), (-3.6, 7.2), (6.0, 6.6))):
-        TR.append(O.bristle((x, y, h(x, y)), 1.0 + .1 * q.random(), 5, .2 * (i > 0) * i))
+        TR.append(elder((x, y, h(x, y)), 1.0 + .1 * q.random(), 5, .2 * (i > 0) * i))
     st = K.pbr("sta", (1, 1, 1), .5, emit=(.9, .95, 1), es=3.)
     for i in range(90):
         K.prim("ico_sphere", "st", st, None, loc=(q.uniform(-22, 22), 38, q.uniform(6, 22)), subdivisions=1, radius=q.uniform(.03, .09))
-    y0 = Eyes(None, (1.16, .74, 1.42), .095, 1.15, (.50, .26, .12))
+    E0 = K.empty("e0", (1.16, .74, 1.42))                                                 # shut, the bark shows no trace of them
+    y0 = Eyes(E0, (0, 0, 0), .095, 1.15, (.20, .11, .05))
     z, b = O.ziad((-1.20, -.25, h(-1.2, -.2)), .45), O.burghi()
     nw = len(T.lines[4]["words"])
     a = T.w(4, max(0, nw - 2)) - T.w(4)
@@ -218,7 +246,8 @@ def s_secret(S, T):
     def anim(t, lt, u):
         g = lt - a
         op = ease(seg(g, -.5, -.3)) * (1 - ease(seg(g, .9, 1.05)))
-        y0.look(.9 * math.sin(max(0, g + .2) * 5), 0, 1 - op)
+        y0.look(.9 * math.sin(max(0, g + .2) * 5), 0, .55 * (1 - op))
+        E0.scale = (max(.001, min(1, op * 3)), 1, max(.001, op))
         k = ease(seg(lt, .1, .5))
         s = ease(seg(g, -.2, .1))                                                        # a finger to the lips
         hands(z, HANG, ((lerp(.36, lerp(.54, .10, s), k), lerp(-.34, -.30, s), lerp(1.05, lerp(1.30, 1.50, s), k), .1, lerp(.8, .3, s)), (-.36, -.32, 1.08, .1, .6)), k)
@@ -405,7 +434,7 @@ def s_drip(S, T):
     K.prim("cube", "cw", wd, None, loc=(3.05, .35, .22), scale=(.58, .58, .22), size=2)
     P = puddles()
     W_ = wet(P)
-    lay = arm(None, 34, .085)
+    lay = arm(None, 120, .085)
     dr = K.pbr("wtr", (.85, .97, 1), .03, coat=1.)
     DP = [K.prim("uv_sphere", "dp", dr, None, segments=20, ring_count=12) for _ in P]
     dur = max(2.2, T.w(9) - .3 - T.we(8) - .25)
@@ -422,13 +451,14 @@ def s_drip(S, T):
             h = seg(g, -.22, 0)
             d.hide_render = not 0 < h < 1
             d.location, d.scale = (x, y, .55 * (1 - h * h) + .02), (.018, .018, .032)
-        x0 = lerp(-1.9, 3.4, ease(seg(lt, dur * .12, dur * .95)))                        # the arm drags itself behind
+        x1 = lerp(-2.4, 3.3, ease(seg(lt, dur * .12, dur * .95)))                        # its owner is already round the corner; only the tip still follows
 
         def path(s):
-            x = x0 - s * 1.25
+            x = lerp(4.4, x1, s)
             k = max(0, min(1, (x + 2.7) / 5.6))
-            y = .25 + .75 * math.sin(k * 4.2) - .35 * k
-            return (x, y + .07 * math.sin(s * 9 - lt * 7) * s, .07 * lerp(1, .3, s) + .16 * max(0, math.sin(s * 7 - lt * 6)) * s)
+            y = .25 + .75 * math.sin(k * 4.2) * (1 - k ** 6) + 1.5 * k ** 5
+            q = min(1, 2.2 * s)
+            return (x, y + .06 * math.sin(s * 14 - lt * 7) * q, .07 * lerp(1, .3, s) + .10 * max(0, math.sin(s * 16 - lt * 7)) * q)
         lay(path, Vector((0, 0, -1)))
         cam((lerp(-1.6, .9, ease(u)), lerp(-2.6, -3.0, u), lerp(.32, .80, u)), (lerp(-.5, 1.0, ease(u)), .3, lerp(.32, .46, u)), 26, roll=lerp(.05, -.05, u))
         return {}
