@@ -1,7 +1,7 @@
 // kit.js: Lecture 12's logic chain, its colours (input = blue, weight = orange, sum = violet, loss = gold, delta and everything that travels back = red, good = green) and the drawings its pages share
 import * as B from 'board'; import { setChain, wr, pop, fade } from 'kit'; import { K, M, A, q, on, at, put, line, arrow, dot, ring, rrect, poly, alpha, group, lerp, cl, num } from 'board'; import SIM from 'sim';
 export * from '../../L11/scenes/kit.js'; export { SIM }; import { web, panel } from '../../L11/scenes/kit.js';
-setChain([A`السلسلة تضرب`, A`من أيّ طرف؟`, A`رجعة باليد`, A`أربعة أسطر`, A`الجدار يسقط`]);
+setChain([A`قاعدة السلسلة`, A`من أيّ طرف نبدأ؟`, A`حساب كامل باليد`, A`الانتشار العكسيّ`, A`تكلفة التدرّج`]);
 export const IN = K.c, WT = K.o, SU = K.p, LO = K.y, DE = K.r, GO = K.g;
 // how strongly each of the nine handles moves the needle (signs too)
 export const PU = [.25, -.9, .5, .12, 1, -.35, .7, -.15, .55];

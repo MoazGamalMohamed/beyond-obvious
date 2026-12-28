@@ -3,87 +3,89 @@
 3|Then we asked: where does it go wrong most often? The answer is strange. It sees a five, and says zero!
 4|How can it confuse a circle with a dot? Look at the zero we gave it. It is not a dot. It is a blob that fills the frame!
 5|Before the learning began, someone enlarged every digit until it filled the same box. So the size was lost. And what is lost before learning, learning cannot bring back.
-6|The machine does not see what we wrote. It sees what we gave it. So we have three questions today. How do we train it in seconds?
-7|What does each neuron inside it ask?
+6|The network does not see what we wrote. It sees what we gave it. So we have three questions today. How do we train it in seconds?
+7|Which feature does each neuron inside it detect?
 8|And when should we not believe it?
 101|What do we want now? A cheaper step. In the last lecture, every step read sixty thousand pictures.
 102|When you cook soup and want to know how salty it is, you don't drink the pot! You stir it, then taste a spoonful.
-103|The slope is like the salt. It is an average. Each picture has its own slope, and the slope of the loss is the average of them all.
-104|So we draw a hundred pictures by lot, and average only those. The lot is the stirring of the pot.
-105|Every picture has the same chance. If we repeated the draw many times, the true slope would come out on average. We err, but we don't lean to one side.
+103|And the gradient is like the salt. It is an average. Each picture has its own gradient, and the gradient of the loss is the average of them all.
+104|So we take a hundred pictures chosen at random, and compute their average alone. Choosing at random is stirring the pot.
+105|Every picture has the same chance. So if we repeated the choice many times, the average would be the right gradient. This is called an unbiased estimate.
 106|How much do we err? We learned it in Lecture 7: the noise goes as one over the root of the number. A hundred times more pictures, only ten times more precision. A losing deal!
 107|A question. We have fifty thousand pictures. Either one exact step, or five hundred approximate steps. The cost is the same. Who wins?
 108|The exact one is still wrong in seventy-five of a hundred. The approximate one has reached three! Don't compute the direction to the last digit. Walk, then look.
 109|This is called stochastic gradient descent.
 110|The hundred is a mini-batch, and one pass over all the pictures is an epoch.
-111|The physicist has seen this before. A grain in still water, pushed by molecules from every side. Brownian motion. It does not stop at the bottom. It trembles around it.
-112|And trembling is heat. It grows with the learning rate, and falls with the batch size. If we want to settle at the bottom, we cool down: we shrink the step.
+111|A physicist has seen this before. A tiny grain in still water, pushed by the molecules from every side. This is called Brownian motion.
+161|It does not stop at the bottom. It trembles around it.
+112|And this trembling has a temperature. It grows with the size of the step, eta, which is called the learning rate.
+162|And it falls with the size of the batch. So if we want to come closer to the bottom, we cool down: we make eta smaller.
 201|What do we want now? To write the program from start to end. And we begin with honesty, before the weights.
-202|Fifty thousand pictures for learning. Ten thousand for validation, to choose with. And ten thousand for the truth, in a sealed envelope.
+202|Fifty thousand pictures for training. Ten thousand for validation, to choose with. And ten thousand for the test, in a sealed envelope.
 203|We divide the people, not the pictures! If it saw your hand in training and we then tested it on your hand, the exam would be leaked.
-204|The network: seven hundred and eighty-four inputs, one for each dot. Then a hundred and twenty-eight askers. Then ten answers. About a hundred thousand parameters.
+204|The network: seven hundred and eighty-four inputs, one for each point of the picture. Then a hundred and twenty-eight hidden neurons. Then ten outputs. About a hundred thousand parameters.
 254|They are all the weights and the biases of the network.
-214|And by what do we judge it? By the surprise of Lecture 9. So the delta at every output is what it said, minus what was written.
+214|And what is its loss? The cross entropy, from Lecture 9. So delta at every output is what it predicted, minus what is right.
 215|At the start it gives every answer a tenth. And the picture is a five. So we push the five up by nine tenths, and each of the other nine down by one tenth.
-216|And the deltas always add up to zero. Because probability is conserved, like charge. What one answer gains, the others lose.
-205|The program: shuffle the pictures. Take a hundred. Compute the slopes with one walk back, as we wrote in the last lecture. Step down. Repeat.
-206|Why a hundred and twenty-eight? We asked the validation set. With eight askers, it errs in three of a hundred. With this one, in fewer than two.
+216|And the deltas always sum to zero. Because the probabilities sum to one, like a conserved charge. What one answer gains, the others lose.
+205|The program: shuffle the pictures. Take a hundred. Compute the gradient with one backward pass, as we wrote in the last lecture. Step down. Repeat.
+206|Why a hundred and twenty-eight? We asked the validation set. With eight hidden neurons, it errs in three of a hundred. With this one, in fewer than two.
 207|And when do we stop? The training error falls toward zero. The validation error falls, then trembles. It is smallest at the thirteenth epoch. So we take the weights from there.
 208|Now we open the envelope. Once. Nineteen errors in every thousand. And the whole training took six seconds!
 211|And where are its errors? One number does not answer. So we put all its answers in a table. The row is what was written, and the column is what it said.
 212|This table is called the confusion matrix.
 213|On the diagonal are the right answers. Off it is the story of the errors. Sixteen fives it called zero. Fourteen threes it called two. So the errors are not a lottery. They are between two digits that look alike.
 209|These are its errors. Some of them puzzle even us! Others are clear to any eye. So why did it err? To know, we have to open the network itself.
-301|What do we want now? To see what each neuron asks. And we are lucky: it has as many weights as the picture has dots. So we draw them as a picture!
-302|Gold says: I want ink here. Blue says: I don't want it here.
-303|But we see nothing but noise! That is the random draw we started from. So we subtract the start, and what it learned remains.
-304|And what is that? From the last lecture: each step adds delta times the input. And the input is a picture! So all it learned is a sum of pictures it saw, some added and some subtracted.
+301|What do we want now? To see the feature that every hidden neuron detects. And we are lucky: it has as many weights as the picture has points. So we draw them as a picture!
+302|Gold is a positive weight: ink here raises the sum. Blue is a negative weight: ink here lowers it.
+303|But we see nothing but noise! These are the random weights that we started with. We subtract them, and what it has learned remains.
+304|And what is that? From the last lecture: every step adds to the weights a multiple of the input. And the input is a picture! So all it learned is a sum of pictures it has seen, some added and some subtracted.
 305|In the pictures there are fifty-seven dots that ink never touched. So their weights never moved. What it never saw, it learned nothing about.
-306|Look at this asker. It asks: is there ink in the middle? It gives a large number at a zero and sleeps at a five. This one asks about an upright stroke. And this one about the roof of the six.
-307|We did not write a single one of these questions! But let us not make it prettier than it is: for most askers, we find no name for their question.
-308|A question. If we cut out one asker, which digit does the network forget?
-309|Almost nothing! We cut a quarter of them, and the error becomes four in a hundred. Half of them: thirteen. There is no neuron for the five. The knowledge is spread over all of them.
-310|And what did the askers do to the pictures? They moved the points, as we said with the staircase lamp. The digits were mixed together. Now each digit is closer to its own kind and further from the others.
+306|Look at this neuron. It detects ink in the middle. So its output is large in front of the zero, and zero in front of the five. This one detects an upright line. And this one the roof of the six.
+307|We did not write a single one of these features! But let us not flatter the picture: for most of the neurons we find no name for what they detect.
+308|A question. If we remove one hidden neuron, which digit does the network forget?
+309|Almost nothing! We remove a quarter of them, and the error becomes four in a hundred. Half of them, and it is thirteen. There is no neuron for the five. This is called a distributed representation.
+310|And what did the hidden layer do to the pictures? It moved the points, as we said with the staircase lamp. The digits were mixed together. Now each digit is closer to its own kind and further from the others.
 401|What do we want now? To fool it. Whoever does not know how their machine is fooled does not know what it learned.
-402|On the way back, we stopped at the first weights. Let us cross one more wire, to the picture itself. Then we know for each dot: if we brighten it a little, does the loss go up or down?
-403|Now we change each dot by only one tenth of the way from black to white. In the direction that hurts.
-404|Here it is. We see a five. The machine says: zero. And it is ninety-seven per cent sure!
-405|A question. If we changed each dot by the same amount, but by lot, what would happen?
+402|In the backward pass we stopped at the first weights. Let us go back one more step, to the picture itself. Then we know the derivative of the loss with respect to every point: if we make it a little brighter, does the loss grow or shrink?
+403|Now we change each dot by only one tenth of the way from black to white. In the direction that raises the loss.
+404|Here it is. We see a five. The network says: zero. And it gives it a probability of ninety-seven in a hundred!
+405|A question. If we changed every point by the same amount, but in a random direction, what would happen?
 406|Almost nothing. Three errors in a hundred. But on purpose, eighty-one! The same amount. So where is the secret?
-407|The secret is in the sum. The asker adds up the effect of seven hundred and eighty-four dots. By lot, some push here and some push there, and only the root of the number remains.
-408|On purpose, they all push the same way. So we collect the whole number. We measured the difference in our network: twenty-one times!
-409|The physicist knows this. Light waves without order give a lamp. Waves that agree give a laser.
+407|The secret is in the sum. A neuron adds the effect of seven hundred and eighty-four points. In a random direction, some raise the sum and some lower it. What remains is only proportional to the root of their number.
+408|On purpose, they all raise it together. So it is proportional to the whole number. We measured the difference in our network: twenty-one times!
+409|A physicist knows this. Light waves with random phases give a lamp. Waves with the same phase give a laser.
 410|This is what Goodfellow and his two colleagues said in 2014: the cause is that the network is nearly linear. Such a picture is called an adversarial example.
 501|What do we want now? To know its limits. And we begin with something that would not fool a child.
 502|We move the digit by two dots. We change nothing in it. And it errs in eighteen of a hundred. Four dots? Sixty-three!
-503|Because every asker asks about a place: is there ink at this dot? When the digit moves, it becomes a different picture that the asker never saw.
+503|Because every neuron looks at a fixed place: is there ink at this dot? When the digit moves, it becomes a different picture that the neuron never saw.
 504|The cure? We train it on pictures that move. This is called data augmentation.
 505|Then the error at two dots falls below two. But it memorized each place on its own. Move the digit by six, and it is lost again. We want a neuron that does not care about the place. And we will build it!
 506|And the noise that fooled the ten neurons in Lecture 9? We give it to this network. It says: a zero. There the confidence was eighty-nine in a hundred. Here it is ninety-nine!
-507|So the hidden layer gave it more confidence, and no more knowledge. Softmax only compares the ten answers. And none of them says: I do not know.
+507|So the hidden layer made it more confident, and did not make it know more. The softmax compares only the ten. And none of them is an answer that says: I do not know.
 511|So do we throw away all its confidence? We repeat the calibration test of Lecture 9. We gather the pictures to which it gave one and the same confidence, and count how many it got right.
-512|A question. The ten neurons alone were modest. What does the hidden layer do to this modesty?
-513|It is gone, and a little vanity came in its place. It said: ninety-three, and was right in ninety.
+512|A question. The confidence of the ten neurons alone was lower than their share of right answers. What does the hidden layer do to this confidence?
+513|It became a little higher than its share of right answers. It said ninety-three, and was right on ninety. This is called overconfidence.
 517|Over all the pictures it says: ninety-eight and four tenths. And it is right in ninety-eight and one tenth.
-514|Why? Once it gets almost all the training pictures right, one way is left for the surprise to fall: to raise its voice. So the weights grow, and the confidence grows with them.
-519|And many deep networks are vainer still.
+514|Why? If it is right on almost all the training pictures, one way remains to lower the loss: to raise its confidence. So the weights grow, and the confidence grows with them.
+519|And in many deep networks the overconfidence is larger.
 515|And the cure is one number that we know: temperature. We divide the scores by it before the softmax. The validation set chooses it: one and a tenth.
-518|So the confidence becomes modest, and not one answer changes. Because dividing by one number does not change the order.
-516|But it is honest only in its own country. Give it the noise again: ninety-nine! So calibration is a promise about pictures like those it saw, not about others.
-508|So we allow it to be silent. If its confidence is below ninety-five per cent, it hands the picture to a person. It is silent on six of a hundred, and its error on the rest falls to a quarter.
+518|So the confidence goes down, and not one answer changes. Because dividing by one number does not change the order.
+516|But the calibration only holds for what is like its data. Give it the noise once more: ninety-nine!
+508|So we allow it not to answer. If its confidence is below ninety-five in a hundred, it gives the picture to a person. It leaves six pictures in a hundred, and its error on the rest falls to a quarter of what it was.
 509|That is how it entered the banks. In 1998, LeCun and his colleagues wrote about a machine that reads millions of checks every day. What it doubts, a person reads.
 510|But this does not protect it from noise, nor from the adversarial example. It is sure in front of both. Confidence is one thing, and truth is another.
 601|This is the whole board. Let us return to our three questions.
-602|How do we train it in seconds? With a spoon from the pot. A hundred pictures by lot, a step, and another hundred.
-603|What does each neuron ask? A question it gathered from the pictures it saw. And the knowledge is with all of them together.
+602|How do we train it in seconds? With small batches. A hundred random pictures, a step, then another hundred.
+603|What does each neuron detect? A feature that it gathered from the pictures it has seen. And the knowledge is distributed over all the neurons.
 604|When should we not believe it? When we show it what it has not seen. A digit that moved, or noise, or a picture made to fool it.
-605|The thread that joins it all: the machine is a mirror of what we gave it. It knows what is inside, and does not know that there is anything outside.
-606|We open the ledger of debts. Questions the machine learns by itself? Paid. The dead rectifier and the fading message are waiting. And we write a new debt: a neuron that does not care about the place.
+605|And the thread that ties it together: the network knows only what is in its data. And it does not know that there is anything outside.
+606|We open the ledger of debts. Features that the network learns? Paid. The dead ReLU and the vanishing gradient are waiting. And we write a new debt: a neuron that does not care about the place.
 607|Close your notebook now. Three questions from memory.
 608|First: why do five hundred approximate steps beat one exact step?
 609|Second: a dot that no ink touched in all the training pictures. What happens to its weights? And why?
 610|Third: why is a change we can hardly see enough to fool it?
 611|If you answered in your own words, the lecture is yours. If you stumbled, you know which minute to go back to.
 612|In the lecture file you will find all the proofs, problems with their solutions, and the full program. Train your own network tonight. Six seconds!
-613|In the next lecture we ask: why does training sometimes succeed and sometimes collapse? And we wake the sleepers.
+613|In the next lecture we ask: why does training sometimes succeed and sometimes collapse? And we cure the dead ReLU.
 614|Until then, if a machine tells you "I am sure", ask it: what have you seen before? Goodbye.

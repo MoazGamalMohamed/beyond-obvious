@@ -5,7 +5,7 @@ export { BAD, OK, PAPER, INK, w, X, plot, digit, code } from '../../L05/scenes/k
 export { person, bulb } from '../../L01/scenes/kit.js';
 export { curve } from '../../L04/scenes/kit.js';
 import { plot } from '../../L05/scenes/kit.js'; import { person, bulb } from '../../L01/scenes/kit.js';
-setChain([A`أصدقاء على السلّم`, A`بلا ثنية لا شيء`, A`كلّ منحنى ثنيات`, A`العمق طيّ`, A`أصدقاء يتعلّمون`]);
+setChain([A`طبقة مخفيّة تحلّ السلّم`, A`لماذا دالّة التنشيط؟`, A`التقريب الشامل`, A`العرض والعمق`, A`الشبكة تتعلّم`]);
 export const IN = K.c, YES = K.c, NO = K.o, H1 = K.p, H2 = K.g, OUT = K.y, ER = K.r, re = s => Math.max(0, s), SW = [[0, 0], [1, 0], [0, 1], [1, 1]];
 export const panel = (x, y, W, H, c = K.d, w = 4) => rrect(x - W / 2, y - H / 2, W, H, 26, '#122730', { s: c, w });
 // a wall switch: u = 1 up, 0 down

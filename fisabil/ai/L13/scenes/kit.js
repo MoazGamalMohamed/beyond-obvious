@@ -1,7 +1,7 @@
 // kit.js: Lecture 13's logic chain, its colours (ink wanted = gold, ink not wanted = blue, error = red, good = green, slope = orange) and the drawings its pages share
 import * as B from 'board'; import { setChain, wr } from 'kit'; import { K, M, A, put, line, dot, ring, rrect, poly, alpha, group, lerp, clip, arrow } from 'board'; import SIM from 'sim';
 export * from '../../L12/scenes/kit.js'; export { SIM }; import { px } from '../../L02/scenes/kit.js'; export { code } from '../../L05/scenes/kit.js';
-setChain([A`ملعقة من القدر`, A`البرنامج كلّه`, A`نفتحها`, A`نخدعها`, A`متى لا نصدّقها؟`]);
+setChain([A`النزول التدرّجيّ العشوائيّ`, A`البرنامج كلّه`, A`ماذا تعلّم كلّ عصبون؟`, A`المثال العدائيّ`, A`متى لا نثق بها؟`]);
 export const YES = K.y, NO = K.c, SL = K.o, BAD = K.r, GOOD = K.g;
 export const DN = [A`صفر`, A`واحد`, A`اثنان`, A`ثلاثة`, A`أربعة`, A`خمسة`, A`ستّة`, A`سبعة`, A`ثمانية`, A`تسعة`];
 // a map of 28 x 28 weights: gold = wants ink here, blue = wants no ink here, dark = does not care
