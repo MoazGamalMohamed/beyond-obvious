@@ -1,19 +1,19 @@
-title | الموتِّرات والاشتقاق التلقائيّ: من المسؤول؟ | Tensors and automatic differentiation: who is responsible?
-question | في الحساب آلاف العمليّات، وفي النموذج مليار بارامتر (parameter). كم يؤثّر كلّ واحد منها في الجواب الأخير، وكيف نعرف ذلك بمشية واحدة؟ | A calculation has thousands of operations, a model has a billion parameters. How much does each one affect the final answer, and how do we find out in one pass?
+title | الموتِّرات والاشتقاق التلقائيّ: كلّ المشتقّات في مرور واحد | Tensors and automatic differentiation: all derivatives in one pass
+question | في الحساب آلاف العمليّات، وفي النموذج مليار بارامتر (parameter). كم يؤثّر كلّ واحد منها في الجواب الأخير، وكيف نعرف ذلك في مرور واحد؟ | A calculation has thousands of operations, a model has a billion parameters. How much does each one affect the final answer, and how do we find out in one pass?
 needs | قاعدة السلسلة والتدرّج من المحاضرة الرابعة، والصفيف من الخامسة | The chain rule and the gradient from Lecture 4, arrays from Lecture 5
-result | أيّ حساب عمليّات صغيرة في مخطّط لا دورة فيه، وكلّ عمليّة تعرف مشتقّتها هي (computational graph) | Any calculation is small operations in a graph without loops, and every operation knows its own derivative (computational graph)
-result | أثر كلّ عدد هو مجموع أنصبته من أبنائه، ونحسبه من الآخر إلى الأوّل (reverse mode) | The impact of every number is the sum of its shares from its children, found from the last to the first (reverse mode)
-result | كلّ المشتقّات مع النتيجة بتكلفة خمس تجارب على الأكثر، مهما كان عدد البارامترات (cheap gradient principle) | All derivatives with the result cost at most five runs, whatever the number of parameters (cheap gradient principle)
-result | آلة كاملة في أقلّ من ستّين سطرًا، توافق الفاحص وتوافق مكتبة PyTorch | A complete machine in less than sixty lines that agrees with the checker and with PyTorch
-result | مجموع الأثر في خطأ التدوير يعطي خطأ الجواب الأخير إلى أربعة أرقام، في 27200 عمليّة | The sum of impact times rounding error gives the error of the final answer to four digits, in 27200 operations
-result | الآلة نفسها تتعلّم رمي كرة في الهواء، وتصل إلى ملّيمترين في ثماني رميات | The same machine learns to throw a ball through air and comes within two millimetres in eight throws
+result | أيّ حساب عمليّات بسيطة في مخطّط لا دورة فيه (computational graph)، ولكلّ عمليّة مشتقّتها المحلّيّة (local derivative) | Any calculation is simple operations in a graph without loops (computational graph), and every operation has its local derivative
+result | قرين كلّ عقدة (adjoint) هو المجموع على أبنائها: قرين الابن في المشتقّة المحلّيّة، ونحسبه من الآخر إلى الأوّل (reverse mode) | The adjoint of every node is the sum over its children of the child's adjoint times the local derivative, found from the last to the first (reverse mode)
+result | كلّ المشتقّات مع الناتج لا تكلّف أكثر من خمسة أمثال الناتج وحده، مهما كان عدد البارامترات (cheap gradient principle) | All derivatives with the result cost at most five times the result alone, whatever the number of parameters (cheap gradient principle)
+result | برنامج كامل للاشتقاق التلقائيّ (automatic differentiation) في أقلّ من ستّين سطرًا، يوافق الفاحص ويوافق مكتبة PyTorch | A complete program for automatic differentiation in less than sixty lines that agrees with the checker and with PyTorch
+result | مجموع القرين في خطأ التدوير يعطي خطأ الجواب الأخير إلى أربعة أرقام، في 27200 عمليّة | The sum of adjoint times rounding error gives the error of the final answer to four digits, in 27200 operations
+result | بالبرنامج نفسه والنزول التدرّجيّ نتعلّم رمي كرة في الهواء، ونصل إلى ملّيمترين في ثماني رميات | With the same program and gradient descent we learn to throw a ball through air and come within two millimetres in eight throws
 contents | النصّ الكامل مع المبرهنات والتعريفات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with theorems, definitions and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
-code | آلة الاشتقاق tape.py، واختبارها بالفاحص وبمكتبة PyTorch، وقياس التكلفة، وسؤال لينّاينما على نموذج لورنز، وتعلّم الرمي، ورسم كلّ الأشكال | The machine tape.py, its test with the checker and PyTorch, the measured cost, the question of Linnainmaa on the model of Lorenz, learning to throw, and all figures
+code | برنامج الاشتقاق التلقائيّ tape.py، واختبارها بالفاحص وبمكتبة PyTorch، وقياس التكلفة، وسؤال لينّاينما على نموذج لورنز، وتعلّم الرمي، ورسم كلّ الأشكال | The automatic differentiation program tape.py, its test with the checker and PyTorch, the measured cost, the question of Linnainmaa on the model of Lorenz, learning to throw, and all figures
 chapter | اللغز: حديقة في كوبنهاغن | The puzzle: a park in Copenhagen
 chapter | الموتِّر | The tensor
 chapter | مخطّط الحساب | The computational graph
-chapter | إلى الوراء | Backward
-chapter | الآلة | The machine
-chapter | الامتحان | The test
-chapter | آلة تتعلّم الرمي | A machine learns to throw
+chapter | النمط العكسيّ | Reverse mode
+chapter | برنامج الاشتقاق التلقائيّ | A program for automatic differentiation
+chapter | الاختبار | The test
+chapter | تعلّم الرمي بالتدرّج | Learning to throw with the gradient
 chapter | السبّورة كلّها | The whole board

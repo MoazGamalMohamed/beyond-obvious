@@ -1,4 +1,4 @@
-# Lecture 6: «الموتِّرات والاشتقاق التلقائيّ: من المسؤول؟» (tensors and automatic differentiation)
+# Lecture 6: «الموتِّرات والاشتقاق التلقائيّ: كلّ المشتقّات في مرور واحد» (tensors and automatic differentiation)
 
 Question: a calculation has thousands of operations. How much does each one affect the last number, and how do we find out in one pass? Three parts: what is a calculation made of, why is backward cheaper, how do we build the machine and trust it?
 

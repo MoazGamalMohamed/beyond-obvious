@@ -1,12 +1,12 @@
 # Lecture 6, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
-TITLE: السطر الذي يدرّب كلّ نموذج كبير: الاشتقاق التلقائيّ من الصفر | الذكاء الاصطناعي من الصفر، المحاضرة 6
-TITLE (en): The line that trains every large model: automatic differentiation from scratch | AI from Zero, Lecture 6 (in Arabic)
+TITLE: القاعدة التي يُدرَّب بها كلّ نموذج كبير: الاشتقاق التلقائيّ من الصفر | الذكاء الاصطناعي من الصفر، المحاضرة 6
+TITLE (en): The rule that trains every large model: automatic differentiation from scratch | AI from Zero, Lecture 6 (in Arabic)
 
-نموذج فيه مليار بارامتر (parameter): كم يؤثّر كلّ بارامتر في الخطأ الأخير؟ بالطريقة الواضحة تأخذ خطوة تعلّم واحدة ثلاثة وستّين عامًا. وفي سنة 1970 رأى طالب في حديقة أنّ مشية واحدة إلى الوراء تكفي للجميع.
+نموذج فيه مليار بارامتر (parameter): كم يؤثّر كلّ بارامتر في الخطأ الأخير؟ بالطريقة الواضحة تأخذ خطوة تعلّم واحدة ثلاثة وستّين عامًا. وفي سنة 1970 رأى طالب في حديقة أنّ مرورًا واحدًا، من آخر الحساب إلى أوّله، يعطي المشتقّات كلّها.
 
 ملفّ المحاضرة، وفيه البراهين كلّها والبرامج والمسائل مع حلولها: https://fisabilalilm.com/ai/6/
 
-هذه المحاضرة السادسة من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من خليّة واحدة إلى نموذج لغويّ صغير تبنيه بنفسك. نتعرّف إلى الموتِّر (tensor)، ونفتح أيّ حساب لنرى مخطّطه (computational graph)، ونبرهن على قاعدة السلسلة إلى الوراء (reverse mode) ولماذا هي أرخص بكثير. ثمّ نبني آلة الاشتقاق التلقائيّ (automatic differentiation) في أقلّ من ستّين سطرًا، ونمتحنها، ونعلّمها أن ترمي كرة في الهواء. وفي النهاية نفتح رسالة سنة 1970 ونجد فيها سطرنا نفسه.
+هذه المحاضرة السادسة من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من خليّة واحدة إلى نموذج لغويّ صغير تبنيه بنفسك. نتعرّف إلى الموتِّر (tensor)، ونفتح أيّ حساب لنرى مخطّطه (computational graph)، ونبرهن على قاعدة النمط العكسيّ (reverse mode) ولماذا هو أرخص بكثير. ثمّ نكتب برنامج الاشتقاق التلقائيّ (automatic differentiation) في أقلّ من ستّين سطرًا، ونختبره، ونتعلّم به رمي كرة في الهواء. وفي النهاية نفتح رسالة سنة 1970 ونجد فيها قاعدتنا نفسها.
 
 ما تحتاج إليه: المحاضرتان الرابعة والخامسة.
 
@@ -27,11 +27,11 @@ A. Jameson, J. Sci. Comput. 3, 233 (1988)
 #الذكاء_الاصطناعي #تعلم_الآلة #بايثون
 
 === EN ===
-A model has a billion knobs. How much does each one affect the final error? The obvious way needs sixty-three years for a single learning step. In 1970 a student in a park saw that one pass backward is enough for all of them.
+A model has a billion parameters. How much does each one affect the final error? The obvious way needs sixty-three years for a single learning step. In 1970 a student in a park saw that one pass, from the end of the calculation to its beginning, gives all the derivatives.
 
 The file of the lecture, with all proofs, the programs and the problems with solutions: https://fisabilalilm.com/ai/6/
 
-This is the sixth lecture of a full course on artificial intelligence in standard Arabic with English captions, from one cell to a small language model that you build yourself. We meet the tensor, open any calculation to see its computational graph, and prove the backward rule and why it is so much cheaper. Then we build automatic differentiation in less than sixty lines, test it, and teach it to throw a ball through air. At the end we open the thesis of 1970 and find our own line in it.
+This is the sixth lecture of a full course on artificial intelligence in standard Arabic with English captions, from one cell to a small language model that you build yourself. We meet the tensor, open any calculation to see its computational graph, and prove the rule of reverse mode and why it is so much cheaper. Then we write automatic differentiation in less than sixty lines, test it, and use it to learn to throw a ball through air. At the end we open the thesis of 1970 and find our own rule in it.
 
 What you need: Lectures 4 and 5.
 
