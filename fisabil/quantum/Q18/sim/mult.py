@@ -98,7 +98,8 @@ if __name__ == '__main__':
         for N, bases in ((15, [2, 4, 7, 8, 11, 13, 14]), (21, [2, 5, 10]), (35, [8])):
             w, c = test(N, bases); G = sum(v for g, v in c.items() if g not in ('H', 'X', 'turn on 1')); R[f'test{N}'] = [w, c, G, gates(N.bit_length())]; print(N, w, G, gates(N.bit_length()), flush=True)
     if part in ('all', 'noise'):
-        rng = np.random.default_rng(8); R['noise'] = []
-        for p, copies in ((0, 200), (1e-4, 800), (3e-4, 800), (1e-3, 800), (3e-3, 400)):
-            m, G = order_circuit(7, 15, 3, copies, p, rng); even = float((m % 2 == 0).mean()); R['noise'].append([p, G, copies, even, float(np.isin(m, (2, 6)).mean()), math.exp(-p * G)]); print(R['noise'][-1], flush=True)
+        R['noise'] = []
+        for p, batches in ((0, 1), (1e-4, 8), (3e-4, 8), (1e-3, 8), (3e-3, 8), (1e-2, 8)):          # 100 runs at a time: the arrays stay small, which is faster
+            rng = np.random.default_rng(int(p * 1e6) + 1); runs = [order_circuit(7, 15, 3, 100, p, rng) for _ in range(batches)]; G = runs[0][1]; m = np.concatenate([r[0] for r in runs])
+            R['noise'].append({'p': p, 'gates': G, 'copies': len(m), 'even': float((m % 2 == 0).mean()), 'none': math.exp(-p * G), 'P': (np.bincount(m, minlength=8) / len(m)).tolist()}); print(R['noise'][-1], flush=True)
     json.dump(R, open(sys.argv[1], 'w'))
