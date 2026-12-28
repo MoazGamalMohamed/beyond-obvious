@@ -1,0 +1,26 @@
+// p3.js: lines 301-308: problem 3: the number 35 with the base 2: twelve steps, the middle 29, the sign for each factor
+import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, group, num, rrect, TAU, PI, rng } from 'board';
+import SIM from 'sim';
+import { wr, fade, w, linT, pb, hold, gist, big, loop, spot, tick, cross, BASE, REM, STP, FAC, LOST, ONE, VIO, GREY, QM } from './kit.js';
+const P = 3, R = SIM.factor, L = R.ring;
+// ---- 301, 302 ----
+const know = () => { const b = on('302', -.05), id = b ? '302' : '301', d = b ? 1 - .7 * ss(at(id, 'e'), at(id, 'e') + .5, B.T) : 1, n = 1 + Math.floor(Math.max(0, B.T - w('301', 8)) * 1.1) % 12; pb(P, b ? 1 : 0); alpha(d * (b ? 1 : fade('301', 'w5')), () => { ring(490, 590, 330, { c: '#3d5662', w: 6 }); num(35, 490, 640, 210, { al: 'c', c: K.w }); for (let i = 0; i < n; i++) { const a = PI / 2 - i / 12 * TAU, x = 490 + 330 * Math.cos(a), y = 590 - 330 * Math.sin(a); dot(x, y, 30, i ? REM : ONE, { a: b ? 1 : fade('301', 'w8') }); } });
+  if (!b) { wr(A`نحلّل {m|35}`, 1840, 390, 128, id, 'w3'); wr(A`الأساس: {m|\Or{a=2}}`, 1840, 660, 116, id, 'w7', { c: BASE }); }
+  else { wr(A`ما الرتبة؟`, 1840, 350, 120, id, 'w1', { c: STP }); wr(A`وما العاملان؟`, 1840, 600, 116, id, 'w3', { c: FAC }); wr(A`وكم أساسًا ينجح؟`, 1840, 850, 104, id, 'w5', { c: BASE }); hold('302', '303', 490, 590, 112, { bg: 1 }); } };
+// ---- 303-305: twelve steps, then the middle ----
+const T303 = [6, 7, 8, 9, 10, 12, 18], T304 = [2, 4, 6, 8, 9], AT = i => i < 7 ? w('303', T303[i]) : i < 12 ? w('304', T304[i - 7]) : w('304', 14);
+const walk = () => { const m = on('305', -.05), c = on('304', -.05), id = m ? '305' : c ? '304' : '303', k = i => ss(0, .4, B.T - AT(i)), z = m ? fade(id, 'w1') : 0; pb(P, 2); loop(490, 595, 350, L, { s: 56, w: 7, k, j: i => k(i + 1), hot: i => i === 6 ? z : 0, c: i => i === 6 && z > .5 ? STP : i ? REM : ONE }); if (m) num(35, 490, 645, 170, { al: 'c', c: K.w, a: .9 * z });
+  if (id === '303') { wr(A`نضاعف مرّة بعد مرّة`, 1840, 330, 96, id, 'w2', { c: BASE }); big(M`1,\ 2,\ 4,\ 8,\ 16,\ 32`, 1840, 540, 96, id, 'w6', { c: REM }); big(M`64=35+\Cy{29}`, 1840, 780, 120, id, 'w15'); }
+  else if (id === '304') { big(M`23,\ 11,\ 22,\ 9,\ 18`, 1840, 380, 104, id, 'w2', { c: REM }); big(M`36=35+\Y{1}`, 1840, 640, 120, id, 'w12'); wr(A`الرتبة: {m|\Y{12}}`, 1840, 890, 124, id, 'w16', { c: STP }); }
+  else { wr(A`المنتصف: {m|\Y{29}}`, 1840, 320, 112, id, 'w1', { c: STP }); big(M`29-1=28=4\times\Gr{7}`, 1840, 550, 104, id, 'w7'); big(M`29+1=30=6\times\Gr{5}`, 1840, 740, 104, id, 'w14'); big(M`35=\Gr{5}\times\Gr{7}`, 1840, 970, 124, id, 'w17'); } };
+// ---- 306: the middle on two small rings ----
+const clocks = () => { pb(P, 2); const id = '306', C = (x, n, r, k, e, c) => alpha(k, () => { ring(x, 540, 180, { c: '#5d7783', w: 6 }); for (let i = 0; i < n; i++) { const a = PI / 2 - i / n * TAU, X = x + 180 * Math.cos(a), Y = 540 - 180 * Math.sin(a), h = i === r ? e : 0; spot(X, Y, 42, i, h > .5 ? c : '#7f97a3', { hot: h }); } num(n, x, 575, 120, { al: 'c', c: FAC }); });
+  C(710, 7, 1, fade(id, 'w9'), fade(id, 'w10'), ONE); C(255, 5, 4, fade(id, 'w13'), fade(id, 'w14'), LOST); put(M`29\to\ +1`, 710, 880, 92, { al: 'c', c: ONE, a: fade(id, 'w10') }); put(M`29\to\ -1`, 255, 880, 92, { al: 'c', c: LOST, a: fade(id, 'w16') });
+  wr(A`لماذا فصل بينهما؟`, 1840, 330, 104, id, 'w1', { c: STP }); big(M`29=4\times\Gr{7}+1`, 1840, 530, 112, id, 'w5'); big(M`29=6\times\Gr{5}-1`, 1840, 710, 112, id, 'w11'); wr(A`مع كلّ عامل`, 1840, 890, 96, id, 'w20'); wr(A`إشارة مختلفة`, 1840, 1020, 100, id, 'w22', { c: VIO }); };
+// ---- 307: all twenty-four bases, tried one after another ----
+const g_ = (a, b) => b ? g_(b, a % b) : a, ALL = Array.from({ length: 34 }, (_, i) => i + 1).filter(a => g_(a, 35) === 1), bases = () => { pb(P, 2); const id = '307'; ALL.forEach((a, i) => { const k = ss(0, .3, B.T - lerp(w(id, 2), w(id, 11), i / 23)), z = ss(0, .3, B.T - lerp(w(id, 18), w(id, 23), i / 23)), ok = R.good.includes(a), c = z > .5 ? ok ? FAC : LOST : '#9fb4bf'; if (k > 0) spot(130 + 146 * (i % 6), 290 + 185 * Math.floor(i / 6), 62, a, c, { a: k, hot: ok ? .7 * z : 0 }); }); 
+  wr(A`{m|24} أساسًا`, 1840, 330, 116, id, 'w2', { c: BASE }); wr(A`بلا عامل مشترك مع {m|35}`, 1840, 480, 84, id, 'w5'); wr(A`مبرهنة المحاضرة {m|17}:`, 1840, 640, 84, id, 'w12', { c: GREY }); wr(A`ثلاثة أرباعها تنجح`, 1840, 855, 100, id, 'w18', { c: FAC }); big(M`\tfrac34\times24=\Gr{18}`, 1840, 1025, 100, id, 'w21'); };
+// ---- 308 ----
+const sum = () => { gist(P, '308'); const id = '308', a = q(id, -.02, .5), u = fade(id, 'w7'); loop(490, 590, 330, L, { s: 52, w: 7, a, hot: i => i === 6 ? 1 : 0, c: i => i === 6 ? STP : i ? REM : ONE }); alpha(u, () => { put(M`\Gr{7}:\ +1`, 490, 570, 104, { al: 'c' }); put(M`\Gr{5}:\ \Rd{-1}`, 490, 710, 104, { al: 'c' }); });
+  wr(A`الرتبة تعطينا`, 1840, 460, 104, id, 'w3', { c: STP }); wr(A`منتصف الحلقة`, 1840, 600, 108, id, 'w5', { c: STP }); wr(A`واختلاف الإشارة`, 1840, 820, 104, id, 'w7', { c: VIO }); wr(A`يفصل بين العاملين`, 1840, 970, 100, id, 'w13', { c: FAC }); };
+export const scenes = [{ n: 'know3', from: '301', f: know }, { n: 'walk3', from: '303', f: walk }, { n: 'clocks3', from: '306', f: clocks }, { n: 'bases3', from: '307', f: bases }, { n: 'sum3', from: '308', f: sum }];

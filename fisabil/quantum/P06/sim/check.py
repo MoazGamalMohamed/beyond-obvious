@@ -131,4 +131,5 @@ for f in (gcd, bases, factor, outcomes, waves, turns, leftover, errors, distance
 B, F = R['bases'], R['factor'];
 R['table'] = {'gcd': [13, R['gcd']['gcd']], 'bases': [[4, 2, 2, 2], [len(B[a]['ring']) for a in (2, 4, 11, 14)]], 'factor': [[12, 18], [F['order'], len(F['good'])]], 'outcomes': [[6, 3, 2], [R['outcomes']['den'][m] for m in (427, 171, 256)]], 'waves': [[0, .25, .5, .75], R['waves']['turn']],
               'turns': [[(b - 2) % 8 for b in range(8)], R['turns']['plus6']], 'leftover': [[.5, .25, .5], [R['leftover'][k][0] for k in ('none', 'high', 'low')]], 'errors': [math.log(2) / 17640, R['errors']['p']], 'distance': [[1352, 15488], [R['distance'][k]['qubits'] for k in ('0.001', '0.005')]], 'message': [[4, 5], [R['message']['message'][0], R['message']['order']]]}
+R['f'] = ''.join(map(str, np.random.default_rng(12).permutation([0, 1] * 512)))            # a random balanced function of ten bits, only for the drawings borrowed from an earlier lecture
 print(json.dumps(R['table'], default=float)); json.dump(R, open(sys.argv[1], 'w'), default=float)
