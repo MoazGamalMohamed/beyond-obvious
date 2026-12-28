@@ -24,8 +24,8 @@ const twice = () => {
 
 // ---- 204: the clock does not see whole turns ----
 const threeClocks = () => {
-  const t = B.T; page(1, A`نريد: ماذا تعرف السعة؟`); const T = [w('204', 23), w('204', 26) - .3, w('204', 28) - .3], X = [1540, 960, 380], Y = 590, R = 215; [0, 1, 2].forEach(k => { const x = X[k], a = fade('204', ['w2', 'w3', 'w4'][k], .4), u = k ? io(cl((t - T[k]) / (.7 + .5 * k))) : 0, f = k * TAU * u, bl = on('204', 'w7') && !on('204', 'w13') ? .5 + .5 * Math.sin((t - w('204', 7)) * 5) : 0; clock(x, Y, R, .93, f, K.w, { a }); if (bl) ring(x, Y, R + 14, { c: K.s, w: 6, a: .5 * bl }); if (u > 0) line(Array.from({ length: 121 }, (_, i) => { const g = f * i / 120, r = R * (.34 + .13 * g / TAU); return [x - r * Math.sin(g), Y - r * Math.cos(g)]; }), { c: FC, w: 14 }); if (t > T[k]) num(String(k), x, 970, 190, { al: 'c', c: NC, p: cl((t - T[k]) / .4) }); });
-  wr(A`كم دورة؟ السعة لا تقول`, 960, 325, 100, '204', 'w6', { al: 'c', c: K.y });
+  const t = B.T; page(1, A`نريد: كم دورة في السعة؟`); const T = [w('204', 23), w('204', 26) - .3, w('204', 28) - .3], X = [1540, 960, 380], Y = 590, R = 215; [0, 1, 2].forEach(k => { const x = X[k], a = fade('204', ['w2', 'w3', 'w4'][k], .4), u = k ? io(cl((t - T[k]) / (.7 + .5 * k))) : 0, f = k * TAU * u, bl = on('204', 'w7') && !on('204', 'w13') ? .5 + .5 * Math.sin((t - w('204', 7)) * 5) : 0; clock(x, Y, R, .93, f, K.w, { a }); if (bl) ring(x, Y, R + 14, { c: K.s, w: 6, a: .5 * bl }); if (u > 0) line(Array.from({ length: 121 }, (_, i) => { const g = f * i / 120, r = R * (.34 + .13 * g / TAU); return [x - r * Math.sin(g), Y - r * Math.cos(g)]; }), { c: FC, w: 14 }); if (t > T[k]) num(String(k), x, 970, 190, { al: 'c', c: NC, p: cl((t - T[k]) / .4) }); });
+  wr(A`السعة لا تتغيّر بدورة كاملة`, 960, 325, 100, '204', 'w6', { al: 'c', c: K.y });
 };
 
 // ---- 205: the theorem ----
