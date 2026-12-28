@@ -29,7 +29,13 @@ for n in range(1, 11):
     N = 2 ** n; L = []
     for _ in range(3000): v = table(n, N // 2)[rng.permutation(N)]; L.append(int(np.argmax(v != v[0])) + 1)
     R['looks'].append([n, float(np.mean(L)), max(L), N // 2 + 1])                                      # the last one: looks for a constant function, before it is certain
+def guess(k, trials=2_000_000, part=100_000):                                  # a balanced function of 10 bits (values below 512 mean 1), k different inputs at random: how often are all values equal?
+    bad = 0
+    for _ in range(trials // part):
+        x = rng.integers(0, 1024, (part, k)); s = np.sort(x, 1); again = (s[:, 1:] == s[:, :-1]).any(1); f = x < 512; bad += int(((f == f[:, :1]).all(1) & ~again).sum()); guess.n += int((~again).sum())
+    r = bad / guess.n; guess.n = 0; return float(r)
+guess.n = 0
 print('looks', R['looks']); R['wrong'] = []
-for k in range(1, 13): v = np.array([table(10, 512)[rng.choice(1024, k, replace=False)] for _ in range(20000)]); R['wrong'].append([k, float((v == v[:, :1]).all(1).mean())])
+for k in range(1, 13): R['wrong'].append([k, guess(k)])
 print('wrong', R['wrong']); n = 6; R['between'] = [[w / 2 ** n, float(np.mean([algorithm(table(n, w), n)[0] for _ in range(3)]))] for w in range(0, 65, 4)]
 R['example'] = {'f': (f := table(4, 8)).tolist(), 'P': algorithm(f, 4).tolist()}; json.dump(R, open(sys.argv[1], 'w'))
