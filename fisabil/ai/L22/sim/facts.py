@@ -1,5 +1,5 @@
-"""facts.py OUT.json : 4000 facts written by lot: (one of 200 things, one of 20 questions) -> one of 20 answers. The text is two signs, the thing and the question; the answer is read at the question.
-One block: only looking, or looking and thinking with m neurons. Share of the facts that are answered rightly after learning them (nothing else could be asked: there is no rule)."""
+"""facts.py OUT.json : 4000 facts with random answers: (one of 200 things, one of 20 questions) -> one of 20 answers. The text is two words, the thing and the question; the answer is read at the question.
+One layer: attention alone, or attention and a feed-forward network with m hidden neurons. Share of the facts that are answered right after training (nothing else could be asked: there is no rule)."""
 import json, sys, torch, torch.nn.functional as F
 from concurrent.futures import ProcessPoolExecutor
 from net import Net

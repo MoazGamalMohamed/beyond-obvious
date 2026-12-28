@@ -1,16 +1,16 @@
-title | المحوّل | The transformer
-question | كيف يجيب نموذج عن اسم رآه مرّة واحدة، ولم يتغيّر فيه وزن؟ وكيف يقف برج من عشرات الطوابق؟ | How can a model answer about a name it met once, when no weight in it changed? And how does a tower of dozens of floors stand?
-needs | الانتباه الذاتيّ من المحاضرة الحادية والعشرين، وقاعدة السلسلة، والمقوّم من الحادية عشرة | Self-attention from Lecture 21, the chain rule, the rectifier from Lecture 11
-result | شبكة التغذية الأماميّة ذاكرة من أسئلة وأجوبة: 4000 حقيقة بالقرعة، 73 من مئة بالانتباه وحده، وكلّها مع 512 خليّة | The feed-forward network is a memory of questions and answers: 4000 random facts, 73 in a hundred with attention alone, all of them with 512 cells
-result | البرج الذي يستبدل يسقط بعد طابقين، والذي يضيف يقف إلى 16، والذي يضيف ويسوّي يقف إلى 32 | The tower that replaces falls after two floors; the one that adds stands up to 16; the one that adds and levels stands up to 32
-result | تسوية الطبقة تقرأ الاتّجاه وتترك الطول، والسهم يكبر كجذر عدد الطوابق | Layer normalization reads the direction and leaves the length, and the arrow grows like the square root of the number of floors
-result | طابق واحد لا يستطيع أن يتعلّم اسمًا من الصفحة، وطابقان يستطيعان، ومعهما برهان وحلّ مكتوب باليد | One floor cannot learn a name from the page, two floors can, with a proof and a solution written by hand
+title | كيف يعمل المحوّل؟ | How does the transformer work?
+question | أين الدالّة غير الخطّيّة بعد الانتباه؟ وكيف نضع مئة طبقة ويبقى التدريب ممكنًا؟ وكيف يجيب النموذج عن اسم جديد، ولم يتغيّر فيه وزن؟ | Where is the nonlinear function after attention? How do we put a hundred layers, and training stays possible? And how does the model answer about a new name, when no weight in it changed?
+needs | الانتباه الذاتيّ من المحاضرة الحادية والعشرين، وقاعدة السلسلة من السادسة، والمقوّم الخطّيّ من الحادية عشرة، وتسوية الحزمة من الرابعة عشرة | Self-attention from Lecture 21, the chain rule from Lecture 6, the rectified linear unit from Lecture 11, batch normalization from Lecture 14
+result | شبكة التغذية الأماميّة تزيد ما يحفظه النموذج: 4000 حقيقة أجوبتها عشوائيّة، يحفظ منها 73 من كلّ مئة بالانتباه وحده، ويحفظها كلّها مع 512 عصبونًا مخفيًّا | The feed-forward network increases what the model memorizes: of 4000 facts with random answers it memorizes 73 in a hundred with attention alone, and all of them with 512 hidden neurons
+result | بلا وصلات متبقّية فشل التدريب عند طبقتين، ومعها نجح حتّى 16 طبقة، ومعها ومع تسوية الطبقة نجح حتّى 32 | Without residual connections training failed at two layers; with them it succeeded up to 16; with them and layer normalization, up to 32
+result | مع تسوية الطبقة يكبر المقياس مع جذر عدد الطبقات: 2.5 مرّة بعد 48 طبقة، وبلا تسوية 23 مرّة | With layer normalization the scale grows with the square root of the number of layers: 2.5 times after 48 layers, and 23 times without it
+result | طبقة واحدة لا تكفي للتعلّم السياقيّ في مثالنا، وطبقتان تكفيان، مع برهانين وأوزان مكتوبة باليد | One layer is not enough for in-context learning in our example, two layers are, with two proofs and weights written by hand
 contents | النصّ الكامل مع خمس مبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with five theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
-code | المحوّل مكتوبًا من المعادلات، وأبراج من طابق إلى 48، والشبكة التي تتعلّم اسمًا من الصفحة | The transformer written from the formulas, towers of 1 to 48 floors, and the network that learns a name from the page
-chapter | اللغز: من هو زرمبوق؟ | The puzzle: who is Zarambuq?
-chapter | من يفكّر؟ | Who thinks?
-chapter | البرج | The tower
-chapter | مهندس الصوت | The sound engineer
+code | المحوّل مكتوبًا من المعادلات، وشبكات من طبقة واحدة إلى 48، والشبكة التي تجيب عن اسم جديد | The transformer written from the formulas, networks of 1 to 48 layers, and the network that answers about a new name
+chapter | اللغز: ما الكلمة التالية؟ | The puzzle: what is the next word?
+chapter | شبكة التغذية الأماميّة | The feed-forward network
+chapter | الوصلات المتبقّية | Residual connections
+chapter | تسوية الطبقة | Layer normalization
 chapter | المحوّل كلّه | The whole transformer
 chapter | ما بقي | What is left
 chapter | السبّورة كلّها | The whole board

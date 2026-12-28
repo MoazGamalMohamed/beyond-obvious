@@ -17,7 +17,7 @@ SIM = lambda n: os.path.join(HERE, 'sim', n); IN = lambda n: os.path.join(OUT, n
 if stored:
     for n in NAMES: shutil.copy(os.path.join(HERE, 'results', n + '.json'), OUT)
 else:
-    for n, t in (('facts', '4000 facts, with and without the thinking part'), ('tower', 'towers of 1 to 48 floors'), ('repeat', 'a name met once'), ('checks', 'the theorems against numbers'), ('more', 'smooth rectifier, a floor that copies, the notebook')): run(t, sys.executable, SIM(n + '.py'), IN(n))
+    for n, t in (('facts', '4000 facts, with and without the feed-forward network'), ('tower', 'networks of 1 to 48 layers'), ('repeat', 'a new name'), ('checks', 'the theorems against numbers'), ('more', 'GELU, a feed-forward network that copies, the residual stream')): run(t, sys.executable, SIM(n + '.py'), IN(n))
 run('figures', sys.executable, os.path.join(HERE, 'notes', 'figs.py'), OUT, OUT)
 if shutil.which('xelatex'):
     shutil.copy(os.path.join(HERE, 'notes', 'notes.tex'), OUT)

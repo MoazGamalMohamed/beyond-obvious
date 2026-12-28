@@ -1,74 +1,85 @@
-1|In the village there was Zarambuq the barber. A year later, Zarambuq came back to it. What do we write next?
-2|The barber! And how did you know? We made this name up today. You have not read it in any book, and you have not heard it from anyone.
-3|You saw it once, and that was enough. But the networks we know learn from thousands of lessons. So how does one answer about a name it has never seen?
-4|The answer is in a machine called the transformer. It is the last letter in the name of the most famous model.
-5|So we have three questions. Who thinks about what was heard?
-6|How do we build a high tower that does not fall?
-7|And how does the network learn from the page, when no weight in it changes?
-101|What do we want now? To think about what we heard.
-102|Attention is a meeting. Every word hears from the others. And after the meeting, each one goes back to their own desk and thinks alone.
-103|So after attention we put a small network that we know. A table, then the rectifier, then a table. It is called the feed-forward network.
-104|Every word enters it alone and does not see its neighbours. And the network is the same for all the words.
-105|And what does it do? Take one of its cells. Its row in the first table is a question. If the answer is no, it stays silent. If it is yes, it adds its arrow from the second table.
-106|So it is a memory. For example: is there "capital" in the arrow, and "Egypt" too? Then add: Cairo. Question and answer, thousands of times.
-111|And the questions are many. The middle layer is four times wider than the arrow. Then we return to the length of the arrow, so that the answer can be added to it.
-112|Modern models do not cut sharply at zero. They bend a little there. So a silent cell keeps a small slope, and it can come back. Remember the sleepers of Lecture 14.
-107|And we tried it. Four thousand facts, written by lot, so there is no rule in them. With attention alone, the network kept seventy-three in a hundred.
-108|With sixty-four cells: ninety-seven. And with five hundred and twelve: all of them.
-109|Let us be fair. Attention alone remembers too. But these cells widen the memory and do not widen the looking.
-110|And in the well-known models, about two thirds of the weights are here. In the thinking, not in the looking!
-201|What do we want now? To put a floor on top of a floor.
-202|A game you know. The first one whispers a sentence in the ear of the second, and the second in the ear of the third. After twenty, what does the last one say?
-203|Another sentence! And our tower is the same. Every floor takes the arrow and writes a new arrow in its place.
-204|We tried yesterday's game: who is before me? One floor: ninety-nine in a hundred. Two floors: fifteen. Eight floors: three!
-205|And this is strange. The extra floor only has to pass on what it received, just as it is, and the tower loses nothing. But it does not learn to.
-206|Researchers saw this in networks for pictures, in 2015. Fifty-six layers are worse than twenty. And on the training pictures themselves! So this is not overfitting.
-207|We know the reason from the chain rule. The message of the error comes down from the roof, and it is multiplied at every floor. We measured it. After eight floors, less than one part in a billion was left.
-208|So what is the cure? Instead of whispering, a notebook that passes everyone. Each one adds a line, and nobody erases.
-209|And we write it. The new arrow is the old arrow, plus what the floor says. It is called the residual connection.
-210|Look at what happens to the message. The derivative of the sum: one, plus the derivative of the floor. And the one is a lift that goes down from the roof to the ground without stopping.
-211|And the result? Sixteen floors: a hundred in a hundred!
-213|Why does the message survive? Open the brackets. At every floor it either passes through, or takes the lift. For two floors: four roads. For sixteen: more than sixty-five thousand. If one road is blocked, others remain.
-212|A physicist knows this equation. The new position is the old position, plus a small step. So the floors are moments, and the arrow is a particle that moves.
-214|Adding has another fruit. The arrow has become a board that the floors share. The second writes a note on it, and the tenth reads it as it is. We will need this soon, with Zarambuq.
-301|What do we want now? The sound to stay clear.
-302|For the notebook grows. Every floor adds. After forty-eight floors, the numbers of the arrow have become twenty-three times larger.
-303|And at thirty-two floors: ten in a hundred. The tower has fallen again!
-304|Think of a sound engineer. One person whispers, and one shouts. So the engineer turns the knob of each one, until the words arrive at the same level.
-305|We do this for every word alone. We take away the mean of its numbers and divide by their standard deviation. It is called layer normalization.
-306|Its sister, batch normalization, takes the mean from all the examples. This one takes it from the word itself. It does not care who is with it, or how many words there are in the text.
-307|And try it. Multiply the arrow by a hundred. The same answer comes out! It reads the direction and leaves the length.
-308|And the result? Thirty-two floors: a hundred in a hundred!
-309|And where do we put it? In the first paper they put it after the adding, so it stood in the way of the lift. Today we put it before the looking and before the thinking. The lift stays open from the roof to the ground.
-401|What do we want now? To put the pieces together.
-402|This is the floor. Level, then look, then add. Level, then think, then add. Two lines only! And this is the transformer.
-403|Let us count its weights. The looking is four tables. The thinking is two tables, each worth four. So the sum is twelve, times the square of the length of the arrow.
-413|Why four for looking? A table for the question, a table for the key, a table for the value, and a last table that joins the answers of the heads.
-404|And GPT-2, in its smallest size: twelve floors, and an arrow of seven hundred and sixty-eight numbers. So there are eighty-five million weights in its floors.
-405|Now we go back to Zarambuq. A page of sixteen words, in a new order every time. In it are names that the network has never seen. Then we repeat one of the names: what came after it?
-406|With one floor: twelve in a hundred. A guess!
-407|And with two floors: seventy-nine in a hundred. And not one weight changed!
-408|How? First we wrote a solution by hand. On the first floor, every word writes in its arrow a trace of the one before it. So the barber carries the trace of Zarambuq.
-409|On the second, the new Zarambuq asks: who carries my trace? And finds the barber.
-410|And our network found a stranger way! Every word hears from everyone, and hears less from the one before it. And on the second floor Zarambuq asks: who is missing my trace?
-411|The induction head is the head that does this. And in-context learning is learning from the page, without changing the weights.
-412|Researchers found these heads in language models. They appear suddenly during training, and with them the learning from the page jumps. In the small models they have an experiment that proves it, and in the large ones, clues.
-414|Before we go on, let us take out each piece alone. Without adding, the tower fell at two floors. Without levelling, at thirty-two. Without thinking, a quarter of the facts were lost. With one floor, no learning from the page. There is no spare piece in the tower.
-501|What do we want now? To make it write.
-502|We teach it our game: what is the next word? But every word sees the whole sentence. So the answer is written in front of it!
-503|Like a student in an exam, with the answer sheet open in front of them. The student copies, and does not learn.
-504|So how do we keep the word from seeing the future?
+1|In the village there was Zarambuq the barber. A year later, back to it came Zarambuq ... What is the next word?
+2|The barber! And we made this name up today, so you have not read it in any book.
+3|You read it once, and that was enough. The networks we have trained needed thousands of training steps. So how does a model answer about a name that was not in its training data?
+4|The well-known language models of today are built from a network called the transformer.
+5|We have three questions. Where is the nonlinear function that we apply to the vector of every word?
+6|How do we put a hundred layers one after another, and training stays possible?
+7|And how does the model answer about a new name, when no weight in it has changed?
+101|What do we want now? A nonlinear function that we apply to the vector of every word.
+102|Why do we need it? For fixed attention weights, the output is a linear transformation of the input. And we saw in Lecture 3 that linear transformations one after another are one linear transformation.
+103|So after attention we put a network that we know from Lecture 11: a matrix, then the rectified linear unit, then a matrix. Here it is called the feed-forward network.
+104|We apply it to the vector of each word alone, without the vectors of the other words. And its weights are the same for all the words.
+105|This is its equation. We multiply the first matrix by the vector of the word and add the bias. Then we take the rectifier. Then we multiply the second matrix by the result and add another bias.
+113|Take one hidden neuron. It has a row in the first matrix, which detects a feature. If its sum is negative, its output is zero. If it is positive, we multiply it by its column of the second matrix, and add it.
+106|So the network works as a memory. For example: a neuron that is active when the vector has two features, capital and Egypt. Its column is the vector of Cairo. The row is a key, and the column is a value.
+111|In the well-known models the hidden layer is four times wider than the vector of the word. The output has the length of the vector of the word, so that we can add it to the vector.
+112|In the GPT models a smooth function takes the place of the rectifier. We multiply the input by a probability: that a random number from the normal distribution is smaller than it. In English it is called:
+114|For negative inputs its derivative is zero at one point only. So the neuron does not die, as the rectifier did in Lecture 14.
+107|We tried it. Four thousand facts whose answers are chosen at random, so there is no rule in them. With attention alone, the model memorized seventy-three in every hundred.
+108|With sixty-four hidden neurons: ninety-seven. And with five hundred and twelve: all of them.
+109|This experiment has a limit: the last model also has more weights, about four times as many. So we conclude that this network increases what the model can memorize, without making the vector longer.
+110|In the well-known models, about two thirds of the weights of the layers are in this network, and the remaining third is in attention.
+201|What do we want now? To put many layers one after another, and training stays possible.
+202|You know this game. The first whispers a sentence to the second. Then the second whispers what they heard to the third. Does the sentence reach the last one as it was?
+203|No. And so it is in the network, if every layer puts its output in the place of its input. Information that is lost in one layer does not reach the layers after it.
+204|We repeat the experiment of the previous name from the last lecture, with five hundred training steps. With one layer, the accuracy is ninety-nine in a hundred. With two layers, fifteen. With eight layers, only three!
+205|This is strange. If the extra layers learned to make their output equal to their input, the accuracy would not decrease. So a solution exists, but gradient descent did not reach it.
+206|We saw something like this in Lecture 16. A network of fifty-six layers has a larger error than a network of twenty. And on the training images themselves! So this is not overfitting.
+207|The reason shows in the backward pass. The chain rule multiplies the gradient by the derivative of every layer. We measured it before training: after eight layers, less than one part in a billion was left. This is the vanishing gradient.
+208|So what is the solution? To add the output of every layer to its input, and not to put it in its place. This is what we did with the output of attention in the last lecture.
+209|We write it. The new vector equals the old vector, plus the output of the layer. It is called the residual connection.
+215|It has this name because the layer learns only what remains: the difference between its input and the target.
+210|What happens to the gradient? The derivative of the sum: one, plus the derivative of the layer. If the derivative of the layer is close to zero, the one remains. So the gradient reaches the first layers.
+211|The result: with sixteen layers, the accuracy is more than ninety-nine in a hundred!
+213|Let us expand the brackets. For two layers there are four terms: one, the derivative of the first, the derivative of the second, and their product. Every term is a path of the gradient: it passes through the layer or skips it. For sixteen layers there are more than sixty-five thousand paths. If one term vanishes, others remain.
+212|A physicist knows this equation. The new position equals the old position, plus the velocity times a small time. This is Euler's method.
+216|So the number of the layer is like time, and the output of the layer is like a displacement. With more layers and smaller displacements, we arrive at a differential equation.
+214|Adding has another benefit. The vector that passes through the layers is the sum of the first vector and all their outputs. What the second layer added, the tenth layer uses directly. It is called the residual stream.
+301|What do we want now? That the scale of the numbers does not become large when the number of layers increases.
+302|Every layer adds an output, and the output grows with its input. So the scale grows roughly exponentially. We measured it: after forty-eight layers it had become twenty-three times larger.
+303|At thirty-two layers: the accuracy is ten in a hundred. Training failed again!
+304|Why does the scale matter to us? The attention score is a dot product between a query and a key. If both vectors become ten times larger, the score becomes a hundred times larger. Then all the weight goes to one word, and the gradient vanishes, as we saw in Lecture 20.
+305|So we normalize the vector of each word alone. We subtract from its numbers their mean, mu. And we divide them by their standard deviation, tau. It is called layer normalization.
+310|Then we multiply every number by a parameter and add another parameter, as we did in batch normalization.
+306|What is the difference between them? Batch normalization takes the mean from all the examples of the batch. Layer normalization takes it from the numbers of one vector. So it does not depend on the rest of the batch, or on the length of the text.
+307|Let us try. We multiply the vector by a hundred, then normalize it. We find the same output! So the output depends on the direction of the vector, not on its length.
+308|The result: with thirty-two layers, the accuracy is a hundred in a hundred!
+311|How much does the scale grow now? After forty-eight layers, only two and a half times. Because every layer adds a vector whose length is roughly constant. So the sum is like a random walk: it grows with the square root of the number of layers.
+309|Where do we put the normalization? In the first paper of the transformer it came after the sum, so the gradient passes through it in every layer. In most models today we put it before attention and before the feed-forward network. So the one in the derivative of the sum stays as it is.
+401|What do we want now? To put these elements together in one layer of the transformer.
+402|We normalize, then compute attention, then add the output to the vector. We normalize, then apply the feed-forward network, then add the output to the vector. Only two equations! Repeat them, and this is the transformer.
+403|Let us count the weights of the layer. In attention there are four matrices: for the query, for the key, for the value, and a matrix that combines the outputs of the heads. In each of them there are d squared weights.
+413|In the feed-forward network there are two matrices, each with four times as many. So the sum is twelve times d squared.
+404|GPT-2, in its smallest size: twelve layers, and d equals seven hundred and sixty-eight. So there are eighty-five million weights in its layers.
+405|Now we go back to Zarambuq. We write a text of sixteen words, in a new random order every time. Some of them are new words, whose vectors are random numbers. Then we repeat one of the words and ask: which word came after it?
+406|With one layer: the accuracy is twelve in a hundred, like a random choice.
+407|With two layers: seventy-nine in a hundred. The word is new, and not one weight changed for it!
+415|Why is one layer not enough? In it the score and the value of each word depend on that word and its position, not on the word before it. And the answer depends on both of them together. The proof is in the lecture file.
+408|How do two layers succeed? First we write weights by hand. In the first layer, attention gives all the weight to the previous word. So we add to the vector of the barber a part that carries the vector of Zarambuq.
+409|In the second, the query comes from the last Zarambuq, and the key comes from that part. So the largest score is that of the barber, and it is the answer. With these weights, the accuracy is a hundred in a hundred.
+410|But the trained network found another solution. In the first layer the weights of the words are close to each other, except the previous word: its weight is lower by about a quarter. In the second, the largest score is that of the word in which the weight of Zarambuq is lower.
+416|How do we check? We set the weight of the previous word to zero, without new training. The accuracy increases from seventy-nine to ninety-nine! And if we set the weight of a word farther back to zero, it decreases to twenty-nine.
+411|The head that finds what came after the same word before is called the induction head.
+417|And when the model makes use of the text in front of it, with no change in its weights, this is called in-context learning.
+418|In our experiment the accuracy stayed like a random choice for about fifteen hundred training steps. Then it increased.
+412|Researchers found induction heads in language models. They appear in a short period of the training, and in the same period in-context learning improves. For the small models they have experimental evidence that these heads are the cause. For the large ones, only a correlation.
+414|Let us test each element alone. Without residual connections, training failed at two layers. Without normalization, at thirty-two. Without a feed-forward network, the memorized facts decreased by more than a quarter. With one layer, no in-context learning.
+501|What do we want now? That the transformer becomes a language model.
+502|We train it to predict the next word, as in Lecture 19. But self-attention uses all the words of the text, and among them the next word itself! So the answer is in the input.
+503|This is a case of the data leakage that we met in Lecture 13. The loss decreases in training, because the model copies the answer. When we generate a new text, there is no next word to copy.
+504|So how do we make the weights of the later words zero?
 601|This is the whole board. And we go back to our three questions.
-602|Who thinks about what was heard? A small network, after every look. Its cells are questions and answers.
-603|And how does the tower not fall? Every floor adds and does not erase. And there is a sound engineer at every door.
-604|And how does it learn from the page? One floor writes the trace, and one floor looks for it. The arrows change, and the weights do not.
-605|And the thread that joins them: do not erase what you heard. Add to it.
-606|We open the ledger of debts. How do we build a tower of looks: paid. And a debt that waits: how do we cover the future?
-607|Close the notebook now. Three questions from memory.
-608|The first: what does one cell do in the feed-forward network?
-609|The second: why do we add to the arrow, and not write in its place?
-610|The third: why did Zarambuq need two floors?
-611|If you answered them in your own words, the lecture is yours. And if you stumbled, you know which minute to go back to.
-612|In the lecture file are all the proofs, problems with their solutions, and the program of the transformer written from zero.
-613|In the next lecture: we cover the future, and the tower becomes a model that writes.
-614|Until then, say hello to Zarambuq. You know the trade. See you.
+602|Where is the nonlinear function? In the feed-forward network, after every attention. Every hidden neuron detects a feature and adds a vector.
+603|How do we put a hundred layers, and training stays possible? With residual connections, so the gradient does not vanish. And with layer normalization, so the scale does not become very large.
+604|How does the model answer about a new name? One layer adds to every word information about the previous word, and one layer looks for it. The vectors change, and the weights do not.
+605|The idea that brings this together: every layer adds to the vector, and does not put its output in its place. So the information remains, and the gradient remains.
+606|In the ledger of debts: how we put a hundred layers, and training stays possible. We have paid it. And a new debt: how do we make the weights of the later words zero? For Lecture 23.
+607|Answer from memory. What does one hidden neuron do in the feed-forward network?
+608|It detects a feature in the vector of the word. If it finds it, it adds a vector to it.
+609|Why do we add the output of the layer to its input?
+610|Because in the derivative of the sum there is a one that does not depend on the layer. So the gradient does not vanish.
+611|And why did the example of Zarambuq need two layers?
+612|Because the answer depends on two neighbouring words. The first layer brings them together in one vector, and the second looks for this vector.
+613|With the lecture comes its file: all the proofs, the program of the transformer written from zero, and the problems with their solutions. Remove one element from it, and measure the accuracy.
+614|In the next lecture, the transformer becomes a language model that generates text word after word.
+615|Until then, make up a new name and write two sentences about it. Then ask a language model that you use about it. Goodbye.

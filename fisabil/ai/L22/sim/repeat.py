@@ -1,9 +1,9 @@
-"""repeat.py OUT.json : a name met once. A page of n = 16 different signs, then 8 of them come again, in any order: what came after each of them on the page?
-Every page is new, and in every page about 0.4 of the signs are strangers: their arrow is drawn by lot for that page and never used again. So no weight can know what follows a stranger, or who it is.
-Towers of 1 and 2 blocks (one head, no thinking part). The answer that is asked for is always one of the N = 40 known signs.
-right : share of right answers, for known signs and for strangers, on 4000 new pages. guess = choosing by lot among the known signs of the page.
-cut   : the same after one link is taken out of the FIRST block: every sign of the page is not allowed to hear the sign k places before it (k = 1), or 6 before it (a control).
-after : the weight that the last block gives to the sign that is the answer (a lot gives 1/24)."""
+"""repeat.py OUT.json : a new name read once. A text of n = 16 different words, then 8 of them come again, in any order: which word came after each of them?
+Every text is new, and in every text about 0.4 of the words are new: their vector is random, made for that text and never used again. So no weight can hold what follows a new word.
+Networks of 1 and 2 layers (one head, no feed-forward network). The answer that is asked for is always one of the N = 40 known words.
+right : accuracy, for known words and for new words ("stranger"), on 4000 new texts. guess = a random choice among the known words of the text.
+cut   : the same after one attention weight of the FIRST layer is set to zero: the weight of the word k positions before (k = 1), or 6 before it (a control).
+after : the attention weight that the last layer gives to the word that is the answer (equal weights give 1/24)."""
 import json, sys, torch, torch.nn.functional as F
 from concurrent.futures import ProcessPoolExecutor
 from net import Net

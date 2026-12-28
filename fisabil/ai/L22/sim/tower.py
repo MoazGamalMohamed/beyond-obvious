@@ -1,7 +1,7 @@
-"""tower.py OUT.json : how a tower of blocks carries a signal up and the message of the error down, and whether it learns.
-start : before learning, mean size of the d numbers of a word after every block, and size of dL/dX at every floor (L = a fixed random reading of the top). 8 towers of 48 blocks.
-learn : 'who is before me' on 12 names, 500 lessons, towers of 1 to 32 blocks. Share of right answers on new rows.
-Three buildings: plain (each part replaces the arrow), add (each part adds to it), block (add, and level before every part)."""
+"""tower.py OUT.json : how the scale of the vector and the gradient change through many layers, and whether training succeeds.
+start : before learning, root mean square of the d numbers of a word after every layer, and of dL/dX at every layer (L = a fixed random linear function of the last one). 8 networks of 48 layers.
+learn : the previous name among 12 names, 500 training steps, networks of 1 to 32 layers. Accuracy on new texts.
+Three kinds: plain (the output replaces the vector), add (residual connection: the output is added), block (residual connection, and layer normalization before every part)."""
 import json, sys, torch, torch.nn.functional as F
 from concurrent.futures import ProcessPoolExecutor
 from net import Net
@@ -9,7 +9,7 @@ KIND = dict(plain=(False, False), add=(False, True), block=(True, True)); d, h, 
 def start(kind, L=48, S=8):
     up, dn = [0] * (L + 1), [0] * (L + 1)
     for s in range(S):
-        torch.manual_seed(s); level, add = KIND[kind]; f = Net(30, d, h, m, L, 1, level, add); X = torch.randn(4, 12, d, requires_grad=True); H = [X]
+        torch.manual_seed(s); norm, add = KIND[kind]; f = Net(30, d, h, m, L, 1, norm, add); X = torch.randn(4, 12, d, requires_grad=True); H = [X]
         for b in f.B: H.append(b(H[-1])); H[-1].retain_grad()
         (f.n(H[-1]) * torch.randn(4, 12, d)).sum().backward()
         for i, x in enumerate(H): up[i] += float(x.detach().pow(2).mean()) / S; dn[i] += float(x.grad.pow(2).mean()) / S

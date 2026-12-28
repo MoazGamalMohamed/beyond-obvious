@@ -1,6 +1,6 @@
-"""more.py OUT.json : checks of the deeper pages of Lecture 22.
-1 the smooth rectifier GELU(x) = x Phi(x): its slope against a difference quotient, and the mean of a rectifier whose threshold comes from the lot; 2 a feed-forward part written by hand that passes every arrow on unchanged, with either rectifier;
-3 the notebook: the arrow after l floors is the first arrow plus everything the floors said"""
+"""more.py OUT.json : further checks of Lecture 22.
+1 GELU: GELU(x) = x Phi(x): its derivative against a difference quotient, and the mean of x (u < x) for a normal random u; 2 a feed-forward network written by hand whose output is its input, with either rectifier;
+3 the residual stream: the vector after l layers is the first vector plus all the outputs"""
 import json, math, sys
 import numpy as np
 g = np.random.default_rng(0); R = {}; Phi = np.vectorize(lambda x: .5 * (1 + math.erf(x / 2 ** .5))); phi = lambda x: np.exp(-x * x / 2) / (2 * math.pi) ** .5
