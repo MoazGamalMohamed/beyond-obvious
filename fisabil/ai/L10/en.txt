@@ -5,96 +5,106 @@
 4|Fermi said: my friend John von Neumann used to say: with four parameters I draw an elephant, and with the fifth I make it wiggle its trunk.
 5|And the meeting was over. More than half a century later, three researchers took the sentence seriously. Four complex numbers, and this is what they draw.
 6|And the fifth moves the trunk! So did the calculation understand what an elephant is? Or does it simply have enough parameters?
-7|The machine of the last lecture has more than seven thousand parameters. We gave it five hundred digits, and under every digit we wrote an answer drawn by lot. Words without meaning.
-8|And it learned all of it by heart! Then we gave it new digits, and it was right no more often than someone who guesses.
-9|So our questions today are three. If the machine succeeds in everything it has seen, what do we know about it?
-10|What does every extra parameter cost us?
-11|And how do we give the machine many parameters, and keep it from learning by heart?
+7|The model of the last lecture has more than seven thousand parameters. We gave it five hundred pictures, and under every picture we wrote a random answer that has nothing to do with it.
+8|And it learned all the answers by heart! Then we gave it new pictures, and it was right no more often than someone who guesses.
+9|So our questions today are three. If the model succeeds in all the examples it has seen, what do we know about it?
+10|How much does every extra parameter add to the error?
+11|And how do we give the model many parameters, and keep it from learning by heart?
 101|What do we want now? To see learning by heart as it happens. We need an example whose answer we know.
-102|Here is a curve that we made ourselves. We hide it. And we give the machine only twelve points of it, with noise on every point.
-103|And the parameters? We give it one for the constant, one for x, then one for x squared, then x cubed, and so on. And it adds.
-104|Every power is a feature, and every weight a parameter. So this is the very machine of Lecture 7. The curve is called a polynomial.
+102|Here is a curve that we made ourselves. We hide it. And we give the model only twelve points of it, with noise on every point.
+103|And the parameters? We give it one for the constant, one for x, then one for x squared, then x cubed, and so on. And we add.
+104|So the features are x, its square, its cube, and so on. And the weights are the parameters. This is the very model of Lecture 7. The curve is called a polynomial.
 105|Two parameters. A straight line. The line does not bend, so it passes far from the points. The loss is one fifth.
 106|Four parameters. The curve bends twice and follows the points closely. The loss is seven hundredths.
 107|And twelve parameters? It passes through every point. The loss is zero! Complete success.
-108|Now we uncover what we hid. Look between the points. At the edge it jumps to eight, and the truth never exceeds one!
+108|Now we uncover what we hid. Look between the points. At the edge it jumps to eight, and the true curve never exceeds one!
 109|Was the zero a coincidence? No. We have a theorem: for any twelve points at different places, twelve parameters are enough. Whatever the values.
+159|Passing through every point is called interpolation.
 110|The proof is an idea of Lagrange. For every point we make a helper curve. Its value is one at that point, and zero at all the others.
-111|How? We multiply brackets, one for every other point: x minus its place. At that point the bracket becomes zero, and the whole product becomes zero.
-112|Then we multiply every helper by the value at its point, and add. So the sum passes through every point. Eleven brackets, so the highest power is eleven. With the constant: twelve parameters.
-113|And notice what the proof never asked: where did the values come from? A measurement or a lottery, it is all the same. So the zero says nothing about the world. It says that the parameters were enough.
+111|How? We multiply factors, one for every other point: x minus its place. At that point the factor becomes zero, and the whole product becomes zero.
+161|Then we divide the product by its value at its own point, so that its value there becomes one.
+112|Then we multiply every helper by the value at its point, and add. So the sum passes through every point. Eleven factors, so the highest exponent is eleven. With the constant: twelve parameters.
+113|And notice what the proof never asked: where did the values come from? Measurements or random numbers, it makes no difference. So a loss of zero does not say that the model found the rule. It only says that the parameters were enough.
 114|And that is what happened to the digits. Every neuron has seven hundred and eighty-five parameters, and there are only five hundred pictures. So it can learn by heart any answer we write.
-115|This illness has a name: the machine matches what it has seen, noise and all, and loses what it has not seen. Overfitting.
-116|A question. If we give it twenty parameters for the same points, how many curves pass through all of them?
+115|This has a name: the model matches the examples it has seen together with their noise, so it fails on new examples. Overfitting.
+116|A question. If we give the model twenty parameters for the same points, how many curves pass through all of them?
 117|An endless number. Keep this answer. We come back to it at the end of the lecture, and there is a surprise in it.
-201|What do we want now? A number that exposes learning by heart.
+201|What do we want now? A number that reveals learning by heart.
 202|Every teacher knows it. If the exam is the very questions of the book, both the one who memorized and the one who understood will pass. So we ask a new question.
-203|So we divide the table. One part we learn from: the training set. One part we hide, and it touches no parameter: the test set.
-204|Success on what we have not seen is what we really want. It is called generalization.
-205|Back to our curves. On the old points the loss goes down with every parameter, all the way to zero. There is never a warning in it.
-206|And on new points? Down, and then up! The best have six or seven. And at twelve it leaves the board: more than five.
+203|So we divide the examples. One part we learn from: the training set. One part we hide, and it touches no parameter: the test set.
+204|Success on examples that the model has not seen is what we really want. It is called generalization.
+205|Back to our curves. On the training points the loss goes down with every parameter we add, all the way to zero. So it never warns us.
+206|And on new points? Down, and then up! It is smallest at six or seven parameters. And at twelve it leaves the plot: more than five.
 207|Why does the training loss deceive us? Let us play a game. A thousand students, and a coin that we will toss ten times. Every student guesses the results before the tosses.
 208|The best of them got nine out of ten! In fact, one of them gets all ten in more than half of the times we play. Is that a genius?
 209|We ask him about ten new tosses, and repeat the game thousands of times. The average is five out of ten. He guesses like everyone else.
-210|He was no genius. We chose him because he was right. And training does exactly this: every setting of the parameters is a student, and we choose the best. So its mark is flattery.
-211|But the test is fair, because we chose before we saw it. It is a measurement like any other, and its error shrinks with the square root of the number of questions.
-212|But who chooses the number of parameters? If we choose it with the test, the test becomes training, and the flattery is back.
+210|He was no genius. We chose him because he was right. And training does exactly this: it chooses the values of the parameters that were right on its own examples. So the training loss is smaller than what we will find on new examples. This is selection bias once more.
+211|But the test loss is an unbiased estimate, because we chose the parameters before we saw its examples. The error of this estimate is proportional to one over the square root of the number of examples.
+212|But who chooses the number of parameters? If we choose it with the test set, that set becomes part of the training, and the selection bias is back.
 213|So we cut off a third part, and choose with it alone. The validation set.
-214|So the rule is: learn from the first, choose with the second, and open the third only once. At the end.
-301|What do we want now? We saw the curve go down and then up. Why does it go up? And by how much?
-302|Imagine that we repeated the experiment twenty thousand times. The same places, new noise. And every table has its own curve.
-303|With two parameters the curves agree, and all of them are wrong. Even their average is far from the truth. That distance is called the bias.
-304|With ten, the average is right, but each of them goes its own way. That spread is called the variance.
-305|So the distance between our curve and a new measurement has three pieces: the noise of the new measurement, the bias, and wherever our own table happened to go.
+214|So the rule is: we learn from the training set, we choose with the validation set, and we measure with the test set only once, at the end.
+301|What do we want now? We saw the loss on new points go down and then up. Why does it go up? And by how much?
+302|Imagine that we repeated the experiment twenty thousand times. The same places, new noise. And every experiment has its own curve.
+303|With two parameters the curves are close to each other, and all of them are wrong. Even their average is far from the true curve. That difference is called the bias.
+353|It is not the bias of the neuron, although the English word is the same.
+304|With ten, the average is right, but every curve is far from this average. The average of the square of that distance is called the variance.
+305|So the difference between a new measurement and our curve is the sum of three terms: the noise of the new measurement, the bias, and the distance of our own curve from the average.
 306|We square and take the average. The mixed terms average to zero, because the noise is independent and its average is zero. What remains: sigma squared, plus the bias squared, plus the variance.
-307|The first is a floor that nobody gets below. The second shrinks with the parameters. And the third grows with them. Let us compute it.
-308|Twelve points, so the noise is an arrow in a space of twelve dimensions. It prefers no direction over another. So every direction holds one share: sigma squared.
-309|The parameters open some of these directions to the curve, one direction for every parameter. Least squares projects the arrow onto them. So the curve follows all the noise it finds there.
-310|So every parameter takes one share of the noise. The number of parameters is d, and we divide by the number of points n. So the variance is sigma squared times d over n. That is all there is to it!
-311|On the old points, what remains of the noise is what the curve did not follow: one minus d over n. On a new measurement: one plus d over n.
-312|So the noise we swallowed hits us twice. We think we are closer, and we are farther. And the gap between the two is twice the share.
-313|Whoever has studied heat knows this division. In equilibrium, every degree of freedom takes one share of the energy. Here, every parameter takes one share of the noise.
-314|And we test it. The lines are paper, the dots are twenty thousand tables. At twelve parameters: zero on the old, and twice the noise on the new. Just as the paper said.
+356|This is called the decomposition of the error into bias and variance.
+307|The first is a lower bound that we cannot go below. The second shrinks as the parameters increase. And the third grows with them. Let us compute it.
+308|We have twelve points, and every point has its noise. We put all these numbers into one vector.
+358|This noise vector lives in a space of twelve dimensions, and it prefers no direction over another. So in any direction, the mean square of its component is the same: sigma squared.
+309|Every parameter adds one direction in which the curve can move. Least squares projects the noise vector onto these directions, as we saw in Lecture 7. So the curve follows all the noise in them.
+310|So every parameter adds sigma squared. We multiply by the number of parameters d, and divide by the number of points n to take the average. So the variance is sigma squared times d over n.
+311|So on the training points, what remains of the noise is what the curve did not follow: sigma squared times one minus d over n. On new measurements at the same places: sigma squared times one plus d over n.
+312|So the noise that the curve followed shows up twice: it lowers the training loss, and it raises the loss on new measurements. The difference between them is twice sigma squared times d over n.
+313|Statistical physics has a division like it. In thermal equilibrium, every degree of freedom has the same average energy. Here, every parameter has the same amount of variance. The physicists' principle is the equipartition of energy.
+314|And we test it. The lines come from the equation, the dots from twenty thousand experiments. At twelve parameters: zero on the training points, and twice sigma squared on the new measurements. Just as the equation said.
 315|Between the points the variance is higher, especially at the edges. That is where we saw the jump.
-316|And in this line is the first cure. The n in the denominator. Five hundred points instead of twelve, with the same parameters, and the curve returns to the truth. Data is the strongest cure.
-317|A question. Many parameters, few points, and we cannot measure more. Do we throw the parameters away?
-318|That is one solution. But there is a more beautiful one. We keep them, and tie each one of them to a spring.
-401|What do we want now? To hold the parameters without throwing them away. Look at the zigzag curve. To jump like that, it needs large weights that pull against each other.
-402|So we put a penalty on a large weight. We add to the loss lambda times the sum of the squares of the weights. This is regularization.
-403|And the physicist sees springs. The energy of a spring goes with the square of its length. So every weight is tied to zero by a spring, and lambda is its stiffness.
-404|In the descent, the slope of this term is twice lambda times the weight. So before every step the weight loses a small part of itself. That is why it is called weight decay.
-405|So who wins? The data is a spring too. It pulls the weight to what it wants, with a stiffness of half the curvature, h. And lambda pulls it to zero.
-406|The weight settles where the two forces are equal. So what remains of what the data asked for is: h over h plus lambda.
-407|See how beautiful this fraction is! Where the data is clear, the curvature is large and the fraction is nearly one. Where it is weak, it becomes zero. And the jump came from these weak directions.
-408|The same parameters, twelve. Without a spring. Then with a spring. It is calm! And the average loss on the new goes from three to about one sixth.
-409|If we add up the fractions, we know how many parameters are still at work. About nine of twelve. The number of parameters is no longer a whole number.
+316|And in this equation is the first remedy: the number of points is in the denominator. Five hundred points instead of twelve, with the same parameters, and the curve comes close to the true curve. More data is the strongest remedy.
+317|A question. Many parameters, few points, and we cannot measure more. Do we remove some of the parameters?
+318|That is one solution. And there is another: we keep them all, and stop the weights from growing.
+401|What do we want now? To keep all the parameters, and prevent overfitting. Look at the zigzag curve. To jump like that, it needs large weights that cancel each other at the points.
+451|So we add to the loss a term that grows when the weights grow. It is called the penalty.
+402|It is lambda times the sum of the squares of the weights. This method is called regularization.
+403|In physics, the energy of a spring is half its constant times the square of its extension. So the penalty is like a spring that pulls every weight toward zero, and lambda is half the constant of this spring.
+404|In gradient descent, the derivative of this term is twice lambda times the weight. So in every step the weight shrinks by a small fraction of its value. That is why it is called weight decay.
+405|Where is the minimum now? The data alone chooses one weight, and the loss around it is h times the square of the distance from it. And h is half the curvature. So we have two springs: the data pulls the weight to its own choice, and lambda pulls it to zero.
+406|At the minimum the two forces are equal. So of the weight that the data chose, this fraction remains: h over h plus lambda.
+407|Let us read this fraction. In a direction that the data fixes well, the curvature is large and the fraction is nearly one. In a direction that the data hardly fixes, the curvature is small and the fraction is nearly zero. And the jump came from the directions of small curvature.
+408|The same parameters, twelve. Without the penalty: large jumps. Then with the penalty: they vanish! And the loss on new points falls, on average, from three to about one sixth.
+409|The sum of these fractions is called the effective number of parameters.
+459|Here it is about nine out of twelve. It does not have to be a whole number.
 410|And how large should lambda be? Very small, and overfitting returns. Very large, and the curve stays near zero and learns nothing. So we choose it with the validation set.
-411|And where does this square come from? From the bell again! Before we see the table, we believe that the weights are small, spread on a bell around zero. This belief is called the prior distribution.
-412|And there is a spring we do not see. The descent learns the clear directions first and the whispers last. So if we stop early, it has not reached the whispers.
-413|After thirty-four steps: fifteen hundredths. After a hundred thousand: more than three. More learning spoiled it!
-414|The spring is no magic. With our five hundred digits and their correct answers, it added only a third of a percentage point. There is little noise in them. The cure is as large as the illness.
-501|What do we want now? To face a contradiction. The large networks of today have far more parameters than examples. Why do they not collapse?
-502|We make an experiment. A thousand digits for training. We ask every picture questions drawn by lot. The weights of a question are random, and if the sum comes out negative we write zero. And every question has a parameter.
-503|Ten questions: it is wrong more than half of the time. Three hundred: nine percent. This is the valley we know.
-504|Then it climbs. And at a thousand questions it is wrong in eighty-five percent! Almost guessing. So the old book is right.
-505|People used to stop here. Let us go on. Two thousand, seven percent. And twenty thousand? Five! We have gone below the first valley.
-506|A mountain at the wall, where the number of parameters equals the number of examples. Then a second descent. It is called double descent.
-507|Why? At the wall only one solution passes through all the examples. So we have no choice. And the length of the arrow of weights there is about three hundred and forty-five.
-508|Beyond the wall there are endless solutions. Remember the question of the twenty parameters! Which one do we choose? The shortest. And the descent from zero chooses it by itself.
-509|The proof is short. Every step is a mixture of the examples. So nothing perpendicular to them ever enters the weights. Any other solution adds a perpendicular arrow to it. And Pythagoras says: it is longer.
-510|The more questions, the more choice, and the shorter the shortest. From three hundred and forty-five to one and a half. So simplicity is not having few parameters. It is a short arrow.
-511|And if we add a small spring, the mountain disappears. From eighty-five to seven percent. So the mountain was not in the number, but in the raging weights.
-512|This is what researchers wrote in 2017: large image networks easily learn by heart answers drawn by lot. And yet they generalize when the answers are correct.
+411|And where does this square come from? From the normal distribution again! Before we see the data, we assume that the weights are small, with a normal distribution whose mean is zero. This assumption is called the prior distribution.
+412|And there is a second way, without a penalty. Gradient descent learns the directions of large curvature first, and those of small curvature last. If we stop it before them, their weights have not grown. This is called early stopping.
+413|After thirty-four steps, the loss on new points is fifteen hundredths. After a hundred thousand: more than three. So longer training made the error larger!
+414|The penalty does not always help equally. With our five hundred pictures and their correct answers, the accuracy rose by only a third of a percentage point, because there is little noise in them.
+501|What do we want now? To face a contradiction. The large networks of today have far more parameters than examples. Why does overfitting not ruin them?
+502|We make an experiment. A thousand pictures for training. We multiply the inputs of every picture by random weights and add, and if the sum is negative we write zero. This is a random feature.
+552|We take many of them. And in every neuron, every feature has one parameter that we learn.
+503|Ten features: the model is wrong on more than half of the new pictures. Three hundred: nine percent. This is the minimum we already know.
+504|Then the error climbs. At a thousand features it is wrong on eighty-five percent! Almost guessing. This is overfitting, just as we know it.
+505|The books used to stop here. Let us go on. Two thousand features: seven percent. And twenty thousand? Five! Less than the first minimum.
+506|A maximum where the number of parameters equals the number of examples, then a second descent. This is called double descent.
+556|The place where the two numbers are equal is called the interpolation threshold.
+507|Why is the maximum here? At the threshold, only one solution matches all the examples. So we have no choice. And the length of the weight vector there is about three hundred and forty-five.
+508|Beyond the threshold there are endless solutions. Remember the question of the twenty parameters! Which one do we choose? The one whose weight vector is the shortest.
+558|And gradient descent, if it starts from zero, arrives at it by itself.
+509|The proof is short. Every step is a linear combination of the vectors of the examples. So nothing perpendicular to all of them ever enters the weights. Any other solution adds a perpendicular vector to it. So it is longer, by the theorem of Pythagoras.
+510|The more features, the more solutions, so the shortest of them gets shorter: from three hundred and forty-five to one and a half. So what prevents overfitting here is not having few parameters, but having small weights.
+511|And if we add a small penalty, the maximum disappears: from eighty-five to seven percent. So the cause was not the number of the parameters, but the size of the weights.
+512|This is what researchers wrote in 2017: large image networks easily learn random answers by heart. And yet they generalize when the answers are correct.
 513|So the number of parameters alone does not decide. And why do deep networks generalize this well? We have parts of the answer, but not all of it. This is an open question.
 601|This is the whole board. Back to our three questions.
-602|If the machine succeeds in what it has seen, what do we know? That the parameters were enough. The verdict belongs to questions it has not seen.
-603|What does a parameter cost? One share of the noise. Training hides it from us, and the test reveals it.
-604|How do we prevent learning by heart? More data, or a spring on every weight, or an early stop. All of them leave what the data says clearly, and silence the whisper.
-605|And the thread that joins them: do not ask whether it matches the past. Ask what it says about what it has not seen.
-606|We open the ledger of debts. Many parameters and few examples? Paid. And a new debt remains: our questions were drawn by lot. What if the machine learned to ask?
+602|If the model succeeds in the examples it has seen, what do we know? That its parameters were enough. The test set decides.
+603|How much does every parameter add to the error? Sigma squared over n. The training loss hides it, and the test loss reveals it.
+604|And how do we prevent learning by heart? More data, or a penalty on the weights, or early stopping. The penalty and the early stop keep what the data fixes well, and weaken the rest.
+605|And the thread that ties them together: do not ask how well the model matches the old examples. Ask how often it is right on the new ones.
+606|We open the ledger of debts. Many parameters and few examples? Paid. And a new debt remains: our features were random. What if the model learned them by itself?
 607|Close the notebook now. Three questions from memory.
 608|The first: why is a loss of zero not enough?
-609|The second: what is the share of every parameter in the noise?
+609|Second: how much does every parameter add to the variance?
 610|The third: which solution does the descent from zero choose, and why?
 611|If you answered them in your own words, the lecture is yours. If you stumbled, you know which minute to return to.
 612|In the lecture file are all the proofs, problems with solutions, and the elephant program. Move its trunk with your own hands!
