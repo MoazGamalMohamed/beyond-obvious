@@ -1,0 +1,43 @@
+% sketch.tex: the four drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+% plates at 45 degrees: a half-silvered one (splitter) and a full mirror whose silver side looks to the light
+\newcommand{\splitter}[1]{\begin{scope}[shift={(#1)}]\draw[K,line width=2.6pt] (-.38,-.38) -- (.38,.38);\draw[white,line width=1.1pt] (-.36,-.36) -- (.36,.36);\end{scope}}
+\newcommand{\mirror}[2]{\begin{scope}[shift={(#1)},rotate=#2]\fill[pattern=north east lines,pattern color=K!70] (-.46,0) rectangle (.46,.16);\draw[K,line width=1.7pt] (-.46,0) -- (.46,0);\end{scope}}
+\newcommand{\detector}[2]{\begin{scope}[shift={(#1)},rotate=#2]\draw[K,fill=G!18] (0,-.28) -- (0,.28) arc (90:-90:.28) -- cycle;\end{scope}}
+\newcommand{\source}[1]{\begin{scope}[shift={(#1)}]\draw[K,fill=O!14] (-.45,-.32) rectangle (.45,.32);\fill[O] (0,0) circle (.09);\end{scope}}
+\begin{document}
+% 1 one splitter, two detectors
+\begin{tikzpicture}
+\draw[->,B,line width=1.2pt] (-3.1,0) -- (-.05,0); \draw[->,B,line width=1.2pt] (0,0) -- (2.95,0); \draw[->,B,line width=1.2pt] (0,0) -- (0,2.05);
+\source{-3.55,0} \splitter{0,0} \detector{2.95,0}{0} \detector{0,2.05}{90}
+\node[right] at (3.3,0) {$N_t$}; \node[above] at (0,2.4) {$N_r$}; \node[below] at (-3.55,-.36) {$N_1$};
+\draw[K!60] (2.62,.34) -- (2.62,2.75) -- (.36,2.75); \draw[K,fill=white] (2.62,2.75) circle (.34) node {$N_c$};
+\end{tikzpicture}
+% 2 the interferometer
+\begin{tikzpicture}
+\draw[->,B,line width=1.2pt] (-2.4,0) -- (-1.1,0); \draw[B,line width=1.2pt] (-1.1,0) -- (5,0) -- (5,3); \draw[O,line width=1.2pt] (0,0) -- (0,3) -- (5,3);
+\draw[->,K,line width=1.2pt] (5,3) -- (5,4.75); \draw[->,K,line width=1.2pt] (5,3) -- (6.95,3);
+\source{-2.85,0} \splitter{0,0} \splitter{5,3} \mirror{5,0}{225} \mirror{0,3}{45} \detector{5,4.75}{90} \detector{6.95,3}{0}
+\node[B,below] at (2.4,-.05) {$|0\rangle$}; \node[O,left] at (-.05,1.5) {$|1\rangle$}; \node[draw=K,fill=white,inner sep=5pt] at (2.4,3) {$R_\varphi$};
+\node[above] at (5,5.08) {$P(0)$}; \node[right] at (7.28,3) {$P(1)$}; \node[below right] at (.12,-.12) {$H$}; \node[below right] at (5.12,2.9) {$H$};
+\end{tikzpicture}
+% 3 two arrows and their sum
+\begin{tikzpicture}
+\draw[->,K!55] (-.5,0) -- (6.6,0) node[below] {$x$}; \draw[->,K!55] (0,-.5) -- (0,3.4) node[left] {$y$};
+\draw[->,B,line width=1.6pt] (0,0) -- (3.4,0) node[midway,below] {$a$}; \draw[->,O,line width=1.6pt] (3.4,0) -- ++(55:3.1) node[midway,right=2pt] {$b$};
+\draw[->,G,line width=1.6pt] (0,0) -- ($(3.4,0)+(55:3.1)$) node[midway,above left=-1pt] {$a+b$};
+\draw[K] (4.25,0) arc (0:55:.85) node[midway,right=1pt] {$\varphi$};
+\end{tikzpicture}
+% 4 the two channels of the chip
+\begin{tikzpicture}
+\draw[B,line width=2pt] (-.3,1.1) -- (1.2,1.1) .. controls (1.7,1.1) and (1.7,.62) .. (2.2,.62) -- (2.7,.62) .. controls (3.2,.62) and (3.2,1.1) .. (3.7,1.1) -- (7.7,1.1) .. controls (8.2,1.1) and (8.2,.62) .. (8.7,.62) -- (9.2,.62) .. controls (9.7,.62) and (9.7,1.1) .. (10.2,1.1) -- (11.4,1.1);
+\draw[O,line width=2pt] (-.3,-.1) -- (1.2,-.1) .. controls (1.7,-.1) and (1.7,.38) .. (2.2,.38) -- (2.7,.38) .. controls (3.2,.38) and (3.2,-.1) .. (3.7,-.1) -- (7.7,-.1) .. controls (8.2,-.1) and (8.2,.38) .. (8.7,.38) -- (9.2,.38) .. controls (9.7,.38) and (9.7,-.1) .. (10.2,-.1) -- (11.4,-.1);
+\draw[->,K] (-.3,1.45) -- (.7,1.45) node[midway,above] {$v$};
+\node[above] at (2.45,.95) {$c_j$}; \node[above] at (8.95,.95) {$c_j$}; \draw[K,fill=white] (4.05,-.42) rectangle (5.25,.22) node[midway] {$u_j$}; \draw[K,fill=white] (6.0,-.42) rectangle (7.2,.22) node[midway] {$m_j$};
+\node[B,left] at (-.35,1.1) {$a$}; \node[O,left] at (-.35,-.1) {$b$}; \node[right] at (11.4,1.1) {$P(1)$}; \node[right] at (11.4,-.1) {$P(0)$};
+\end{tikzpicture}
+\end{document}
