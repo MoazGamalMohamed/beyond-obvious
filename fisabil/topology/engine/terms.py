@@ -52,13 +52,14 @@ def used(n):
 def table(n): print(glossary(n))
 def glossary(n):
     D = load(); d = D['dictionaries']; seen = []; esc = lambda s: s.replace('&', r'\&'); o = [r'\section*{مسرد المصطلحات}']
+    body = norm(re.sub(re.escape(A) + '.*?' + re.escape(Z), '', re.sub(re.escape(P) + '.*?' + re.escape(Q), '', text(n)[1], flags=re.S), flags=re.S)); nick = lambda t: t.get('nick') if t.get('nick') and norm(t['nick']) in body else ''   # a nickname only where the notes use it
     o.append('هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.')
     o.append(r'\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot')
     for t in used(n):
         src = t.get('src', [])[:2]; seen += [s for s in src if s not in seen]
         w = '؛ '.join(d[s]['short'] for s in src) or (f"قريب منه: {latin(t['near'])}" if t.get('near') else 'من الأبحاث')
         if t.get('note'): w += '. ' + t['note']
-        o.append(rf"{esc(t['ar'])}{' (لقبه: ' + t['nick'] + ')' if t.get('nick') else ''} & \en{{{esc(t['en'])}}} & {esc(w)}\\")
+        o.append(rf"{esc(t['ar'])}{' (لقبه: ' + nick(t) + ')' if nick(t) else ''} & \en{{{esc(t['en'])}}} & {esc(w)}\\")
     full = '؛ '.join(f"«{d[s]['short']}» هو {latin(d[s]['full'])}" for s in seen)
     o.append(r'\end{longtable}\endgroup'); o.append(rf"المعاجم: {full}. قرأناها في مجموعة البيانات \en{{\href{{{D['data']['url']}}}{{arabterm}}}} (\en{{{D['data']['licence']}}}).")
     return '\n'.join(o)
@@ -69,7 +70,7 @@ def put(*L):
         open(p, 'w', encoding='utf-8').write(s); print(n, len(used(n)), 'terms')
 
 PICTURES = [('جسر|جسور|جسران|جسرين|جسرا|جسري', 'الجسر هو القفز (\\en{hopping}) من مكان إلى مكان'), ('بيت|بيوت|بيتان|بيتين|بيتا', 'البيت هو الخليّة الأوّليّة (\\en{unit cell})'),
-    ('مقعد|مقاعد|مقعدا|مقعدان|مقعدين', 'المقعد حالة كمّيّة (\\en{quantum state}) يسكنها إلكترون واحد'), ('شارع|شوارع|شارعا|شارعان|شارعين', 'الشارع قناة الحافّة (\\en{edge channel})'),
+    ('مقعد|مقاعد|مقعدا|مقعدان|مقعدين', 'المقعد حالة كمّيّة (\\en{quantum state}) تتّسع لإلكترون واحد'), ('شارع|شوارع|شارعا|شارعان|شارعين', 'الشارع قناة الحافّة (\\en{edge channel})'),
     ('كعكة|كعكتان|كعكتين', 'كعكة الزخم هي الطارة (\\en{torus})'), ('سياج|سياجا', 'السياج كِفاف فيرمي (\\en{Fermi contour})')]
 COUPLED = {'L04': 'الجسر هو الاقتران (\\en{coupling}) بين حالتين', 'L20': 'الجسر هو الاقتران (\\en{coupling}) بين مستويين'}
 PLAIN = {'L25': [1]}      # lectures in which a picture word has its everyday meaning (a house is a house)
