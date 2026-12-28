@@ -421,10 +421,8 @@ def dome(loc, kind, s=1.):
         K.prim("cube", "d", ho, E, loc=(-.27, -.16, .22), scale=(.075, .06, .06), size=2)
         K.prim("cone", "d", K.pbr("trf", (.80, .28, .12), .9), E, loc=(-.27, -.16, .325), rot=(0, 0, PI / 4), radius1=.125, radius2=.01, depth=.11, vertices=4)
     elif kind == "larch":
-        bk, lf = O.bark("cdb", (.26, .085, .045), (.40, .15, .07), 3.), K.pbr("lrc", (.95, .62, .08), .9, bump=.6, bscale=20)
-        K.tube("d", [(0, 0, .12), (0, 0, .5), (0, 0, .92)], .035, bk, E, [1.2, .9, .4])
-        for j in range(6):
-            K.prim("cone", "d", lf, E, loc=(0, 0, .40 + .095 * j), rot=(0, 0, j), radius1=.19 - .026 * j, radius2=.02, depth=.16, vertices=12)
+        t = O.tree((0, 0, 0), .27, 5, (.86, .46, .04))                                  # round and golden: never a fir in the snow
+        t.parent, t.location = E, (0, 0, .15)
         for x, y in ((-.28, -.12), (.26, -.18)):
             K.prim("ico_sphere", "d", K.pbr("snc", (.92, .96, 1), .7, sss=.4), E, loc=(x, y, .16), scale=(1.4, 1, .8), subdivisions=4, radius=.09)
     else:

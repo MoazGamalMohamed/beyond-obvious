@@ -569,7 +569,7 @@ def s_chair(S, T):
 def fiddle_case(par=None):
     """A violin case. Returns (E, lid)."""
     E = K.empty("vc", (0, 0, 0), par)
-    lt_, ve, go = K.pbr("vcl", (.05, .035, .04), .45, coat=.5, bump=.3, bscale=50), K.pbr("vlv", (.32, .012, .018), .8, sss=.1, bump=.2, bscale=60), K.pbr("gol", (1, .66, .22), .22, 1.)
+    lt_, ve, go = K.pbr("vcl", (.05, .035, .04), .45, coat=.5, bump=.3, bscale=50), K.pbr("vlv", (.015, .085, .050), .9, bump=.2, bscale=60), K.pbr("gol", (1, .66, .22), .22, 1.)
     n, P = 80, []
     for i in range(n):
         a = 2 * PI * i / n
@@ -598,6 +598,9 @@ def s_case(S, T):
     K.prim("cylinder", "tb", K.pbr("tbg", (.03, .16, .13), .5, coat=.5), None, loc=(0, -.35, .74), radius=.98, depth=.06, vertices=90, bevel=.02)
     K.prim("cylinder", "tb", K.pbr("trs", (.30, .14, .06), .6), None, loc=(0, -.35, .36), radius=.10, depth=.72, vertices=40)
     E, L = fiddle_case()
+    import fiddle as D
+    VI, _, _ = D.violin(E, False, False, .8)                                            # what looks out: red and gold
+    VI.scale, VI.location, VI.rotation_euler = (.245, .245, .14), (-.27, 0, .13), (0, 0, -PI / 2)
     z, b = O.ziad((-.78, .52, 0), .35), O.burghi()
     La, Lb = lamp_on((0, -.3, .8), 1.3)
     La.location, Lb.location = (0, -.1, 3.55), (0, -.1, 2.35)
@@ -612,6 +615,7 @@ def s_case(S, T):
         E.location, E.rotation_euler = (lerp(2.0, .02, k), -.35, .77), (0, 0, .12 + .5 * (1 - k))
         o = ease(seg(lt, a, a + .6))
         L.rotation_euler.x = 1.75 * o
+        VI.scale.z, VI.location.z = lerp(.02, .17, min(1, 2.5 * o)), lerp(.10, .175, min(1, 2.5 * o))
         G.data.energy = 2.2 * o
         hands(z, HANG, ((lerp(.36, .44, k), -.52, lerp(1.05, 1.18, k), .1, .8), (-.34, -.34, 1.05, .1, .6)), ease(seg(lt, .1, .5)))
         K.face(z, brows=lerp(.1, .5, o), lids=.15, jaw=T.amp(t, "Z"), yaw=lerp(.2, -.1, u), pitch=.06, blink=lt - 1.3)
