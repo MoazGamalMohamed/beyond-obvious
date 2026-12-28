@@ -1,7 +1,7 @@
 """figs.py: all figures of the notes of Lecture 20, drawn from the files written by the programs in sim/ (lifts, strip, line, device, problems).
    python figs.py SIMDIR OUTDIR
 Symbols are those of the notes: d (thickness of the filling), d_c (thickness at which the two levels meet), E_1 (round level), H_1 (level with two lobes), m (half their distance), b (growth of m with k^2), v (speed), k (momentum along the edge divided by hbar), E (energy), K (radius of a circle on the map of momentum),
-Q (share of the sphere covered by the needles inside that circle), y (distance from the edge), lambda_1, lambda_2 (rates at which the two waves die), W (width of the strip), alpha (tilt of the line between thin and thick), R (resistance), G (conductance), L (length of a piece), Lambda (mean way between two inns)."""
+Q (share of the sphere covered by the Bloch vector inside that circle), y (distance from the edge), lambda_1, lambda_2 (decay rates of the two waves), W (width of the strip), alpha (tilt of the line between thin and thick), R (resistance), G (conductance), L (length of a piece), Lambda (mean distance between two reservoirs)."""
 import sys, json, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; from matplotlib.colors import LinearSegmentedColormap; from matplotlib.patches import FancyArrowPatch, Rectangle
 SIM, OUT = sys.argv[1], sys.argv[2]; B, O, G, K, P, S, Y = '#0b5fa5', '#c4470f', '#17845a', '#222222', '#7a4fa3', '#8a9299', '#a8761a'; J = lambda n: json.load(open(f'{SIM}/{n}.json')); b0, D0 = 68.6, -51.2
 plt.rcParams.update({'font.family': 'serif', 'font.serif': ['STIXGeneral', 'DejaVu Serif'], 'mathtext.fontset': 'stix', 'font.size': 11, 'axes.linewidth': .9, 'xtick.direction': 'in', 'ytick.direction': 'in', 'xtick.top': True, 'ytick.right': True,
@@ -31,7 +31,7 @@ x.set(xlim=(4, 9), ylim=(-75, 45), xlabel=r'$d$ (nm)', ylabel=r'$E$ (meV)'); x.t
 for q, s, h in ((5.5, r'$2m>0$', 'right'), (7.3, r'$2m<0$', 'left')): two(x, 1e3 * np.interp(q, d, L['H1']), 1e3 * np.interp(q, d, L['E1']), K, (q, s), dx=-.08 if h == 'right' else .08, ha=h)
 save(f, 'lifts')
 
-# ---- 2: how much of the sphere the needles cover
+# ---- 2: how much of the sphere the Bloch vector covers
 f, a = frame(2, 5.6, gap=.34); x = a[0]; q = np.array(I['needle']['K']) * 10
 for n, c, t in (('73', B, r'$d=7.3$ nm'), ('55', O, r'$d=5.5$ nm')): x.plot(q, I['needle'][n]['formula'], c=c); x.plot(q[::3], np.array(I['needle'][n]['share'])[::3], c=c, marker='o' if n == '73' else 's', **PT)
 x.set(xlim=(0, 1.2), ylim=(-.52, 1.05), xlabel=r'$K$ (nm$^{-1}$)', ylabel=r'$Q$'); x.axhline(0, c=S, lw=.7); x.axhline(1, c=S, lw=.7, ls=(0, (4, 3))); x.text(.55, .60, r'$d=7.3$ nm', color=B); x.text(.55, -.38, r'$d=5.5$ nm', color=O)
