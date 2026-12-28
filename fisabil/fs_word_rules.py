@@ -133,6 +133,11 @@ def check(tok, tg, per, pause=False):
             out.append(f"جراج: last ج must be soft j like أكسجين ({' '.join(per)})")
         if "uu" in per or "UU" in per:
             out.append(f"جراج: raaj, not ruuj ({' '.join(per)})")
+    # cadence Dec 28 (P061 «الدرج» heard "ddurb"): a final ج must not come out as b
+    if g.endswith("ج"):
+        cons = [x for x in per if x not in ("a", "aa", "i", "ii", "u", "uu", "A", "AA", "I", "II", "U", "UU", "e", "ee", "o", "oo", "|", "<")]
+        if cons and cons[-1] in ("b", "bb"):
+            out.append(f"final ج heard as b ({' '.join(per)})")
     m = HUND.match(b)
     if m:
         out += [f"hundreds: {p}" for p in hundreds(per, m.group(1))]
