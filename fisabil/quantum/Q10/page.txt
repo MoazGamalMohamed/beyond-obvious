@@ -1,0 +1,21 @@
+title | دارات لا تمحو | Circuits that erase nothing
+question | في عام 2012 محا باحثون في ليون بتًّا واحدًا، وقاسوا الحرارة التي أخذها الماء حوله. ومهما أبطأوا العمليّة، لم ينزل المتوسّط تحت حدّ معيّن. فمن أين يأتي هذا الحدّ؟ وكيف نحسب من غير محو؟ | In 2012 researchers in Lyon erased a single bit and measured the heat that the water around it took. However slowly they worked, the average did not fall below a certain limit. Where does the limit come from, and how do we compute without erasing?
+needs | المحاضرات من 1 إلى 9، وتوزيع بولتزمان، والتكامل | Lectures 1 to 9, the Boltzmann distribution, an integral
+result | محو بتّ عشوائيّ يعطي في المتوسّط حرارة kT ln 2 على الأقلّ (مبدأ لانداور) | Erasing a random bit gives, on average, a heat of at least kT ln 2 (Landauer's principle)
+result | كلّ دالّة تُحسب من غير محو: نحفظ المدخل، ونجمع النتيجة مع بتّ جديد | Every function can be computed without erasing: keep the input and add the result to a new bit
+result | بوّابات عكوسة على بتّين لا تصنع الضرب ab، وبوّابة توفولي وحدها تكفي لكلّ دالّة | Reversible gates on two bits never make the product ab, and the Toffoli gate alone is enough for every function
+result | البتّات المتبقّية من الحساب تخفض وضوح الأهداب إلى مقدار الضرب الداخليّ بين حالتيها | The bits left over by a computation lower the fringe visibility to the size of the inner product of their two states
+result | عكس الحساب يزيل أثره، والتكلفة ضعفا عدد البوّابات تقريبًا (بينيت) | Running the computation backwards removes its trace, at the cost of about twice the gates (Bennett)
+result | بوّابة توفولي من خمس بوّابات على كيوبتين، وفيها جذر النفي | The Toffoli gate from five gates on two qubits, with the square root of NOT
+contents | النصّ الكامل مع تسع مبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها، والمراجع | Full text with nine theorems and their proofs, figures, eight problems with solutions, references
+code | كرة في الماء بمعادلة لانجفان، وعدّ كلّ العمليّات العكوسة على ثلاثة بتّات، والتداخل قبل عكس الحساب وبعده، وتوفولي بنبضة واحدة على ثلاثة إلكترونات | A bead in water with the Langevin equation, a count of all reversible operations on three bits, interference before and after the computation runs backwards, a Toffoli gate with one pulse on three electrons
+chapter | حرارة المحو | The heat of erasure
+chapter | لماذا يسخن المحو؟ | Why does erasure heat?
+chapter | منطق لا يمحو | Logic that erases nothing
+chapter | بوّابة تكفي | One gate is enough
+chapter | دارة تجمع عددين | A circuit that adds two numbers
+chapter | البتّات المتبقّية | The bits left over
+chapter | نصف نفي | Half a NOT
+chapter | في المختبر | In the laboratory
+chapter | نختبر القوانين في الحاسوب | We test the laws on the computer
+chapter | خلاصة المحاضرة | Summary of the lecture

@@ -1,0 +1,30 @@
+% sketch.tex: the three drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{6B3FA0}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K},ctl/.style={circle,fill=#1,inner sep=1.7pt},
+  pics/not/.style={code={\draw[#1] (0,0) circle (.17); \draw[#1] (-.17,0) -- (.17,0) (0,-.17) -- (0,.17);}}}
+\newcommand{\ket}[1]{|#1\rangle}
+\begin{document}
+% 1 the circuit that adds two bits: carry first, then the digit
+\begin{tikzpicture}
+\foreach \y/\n/\m in {1.8/a/a,.9/b/a\oplus b,0/0/ab} {\draw (0,\y) node[left] {$\n$} -- (4,\y) node[right] {$\m$};}
+\draw[O] (1.2,1.8) -- (1.2,-.17); \node[ctl=O] at (1.2,1.8) {}; \node[ctl=O] at (1.2,.9) {}; \pic at (1.2,0) {not=O};
+\draw[G] (2.6,1.8) -- (2.6,.73); \node[ctl=G] at (2.6,1.8) {}; \pic at (2.6,.9) {not=G};
+\node[below,O] at (1.2,-.25) {Toffoli}; \node[below,G] at (2.6,-.25) {CNOT};
+\end{tikzpicture}
+% 2 compute, copy, run backwards
+\begin{tikzpicture}
+\foreach \y/\n in {2.4/x,1.5/0,.6/0} \draw (0,\y) node[left] {$\n$} -- (7.4,\y) node[right] {$\n$};
+\draw (0,-.5) node[left] {$0$} -- (7.4,-.5) node[right] {$f(x)$};
+\draw[draw=O,fill=white,line width=1.1pt] (1,.25) rectangle (2.3,2.75); \node[text=O] at (1.65,1.5) {$U$}; \draw[draw=P,fill=white,line width=1.1pt] (5.1,.25) rectangle (6.4,2.75); \node[text=P] at (5.75,1.5) {$U^{-1}$};
+\node[above=-1pt] at (3.0,1.5) {$g(x)$}; \node[above=-1pt] at (3.0,.6) {$f(x)$}; \draw[G] (3.9,.6) -- (3.9,-.67); \node[ctl=G] at (3.9,.6) {}; \pic at (3.9,-.5) {not=G};
+\end{tikzpicture}
+% 3 the gate of Toffoli from five gates on two qubits
+\begin{tikzpicture}
+\foreach \y/\n in {1.8/a,.9/b,0/t} \draw (0,\y) node[left] {$\n$} -- (6.6,\y);
+\foreach \x/\y/\m/\c in {.9/.9/\sqrt{X}/P,3.3/.9/\sqrt{X}^{\,\dagger}/O,5.7/1.8/\sqrt{X}/P} {\draw[\c] (\x,\y) -- (\x,0); \node[ctl=\c] at (\x,\y) {}; \draw[draw=\c,fill=white] (\x-.42,-.3) rectangle (\x+.42,.3); \node[text=\c] at (\x,0) {$\m$};}
+\foreach \x in {2.1,4.5} {\draw[G] (\x,1.8) -- (\x,.73); \node[ctl=G] at (\x,1.8) {}; \pic at (\x,.9) {not=G};}
+\end{tikzpicture}
+\end{document}

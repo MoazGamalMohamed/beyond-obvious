@@ -1,0 +1,400 @@
+% notes.tex: written notes of Lecture 10 (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الحوسبة الكمّيّة، المحاضرة 10}}\fancyhead[L]{\small\textarabic{دارات لا تمحو}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries دارات لا تمحو}\\[7pt]{\large الحوسبة الكمّيّة (\en{Quantum computing})، المحاضرة 10: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+في المحاضرات السابقة عرفنا بوّابات على كيوبت أو اثنين. واليوم نربط البوّابات في دارات تحسب. نبدأ من تجربة تقيس حرارة محو بتّ واحد، ثمّ نتقدّم في ثماني خطوات، وكلّ خطوة تجيب عن السؤال الذي تركته الخطوة التي قبلها.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.0cm}>{\raggedleft\arraybackslash}p{7.0cm}>{\raggedleft\arraybackslash}p{3.5cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+0 & هل يُمحى بتّ من غير حرارة؟ & وضعنا اللغز: متوسّط الحرارة لا ينزل تحت حدّ & ما هذا الحدّ؟\\
+1 & كم حرارة يحتاج إليها المحو؟ & $\langle Q\rangle\ge kT\ln2$ (المبرهنتان \ref{thm:landauer} و\ref{thm:box}) & كيف نحسب من غير محو؟\\
+2 & كيف نكتب المنطق بلا محو؟ & نبقي المدخل ونجمع النتيجة مع بتّ جديد (المبرهنتان \ref{thm:perm} و\ref{thm:uf}) & كم بوّابة نحتاج؟\\
+3 & أيّ البوّابات تكفي؟ & بوّابات البتّين لا تصنع «و»، وتوفولي تكفي (المبرهنتان \ref{thm:affine} و\ref{thm:universal}) & كيف نبني بها شيئًا؟\\
+4 & كيف نجمع عددين؟ & دارة الجمع، وعرضها وعمقها & ماذا تترك الدارة وراءها؟\\
+5 & ماذا تفعل البتّات المتبقّية؟ & $V=|\braket{g_0}{g_1}|$، وعكس الحساب يزيلها (المبرهنتان \ref{thm:garbage} و\ref{thm:bennett}) & كيف نصنع توفولي نفسها؟\\
+6 & هل تكفي بوّابات على كيوبتين؟ & نعم: خمس بوّابات (المبرهنة \ref{thm:five}) & هل صُنعت في المختبر؟\\
+7 & ماذا تفعل الأجهزة؟ & أمانة $68.5\,\%$ ثمّ $97.9\,\%$ & هل يتّفق ذلك مع حساب لا يعرفه؟\\
+8 & ماذا يجد الحاسوب؟ & $\ln2$، و$1344$ من $40320$، وعودة التداخل & كيف تكفي بوّابات قليلة لكلّ دوران؟ (المحاضرة 11)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: البوّابات $X$ و$H$ والدوران حول محور (المحاضرة 3)، وبوّابة النفي المشروط (المحاضرة 6)، وامتناع الاستنساخ (المحاضرة 8)، والجمع $\oplus$ (المحاضرة 9)، والتكامل $\int\dd v/v=\ln v$.
+
+\textbf{الرموز.} $\oplus$ جمع بتّين يصير فيه الاثنان صفرًا: $1\oplus1=0$. و$ab$ ضرب بتّين، وهو $1$ فقط إذا كانا $1$ و$1$، أي بوّابة «و» (\en{AND}). و$k$ ثابت بولتزمان (\en{Boltzmann constant})، و$T$ درجة الحرارة المطلقة (\en{temperature})، و$Q$ الحرارة (\en{heat}) التي يأخذها الماء.
+
+\section{لغز: كرة في ماء}\label{sec:puzzle}
+\want{أن نعرف ما الذي قيس في ليون عام 2012.}
+حبس الباحثون كرة من السيليكا، نصف قطرها $1\ \mathrm{\mu m}$، في ماء، بضوء ليزر طول موجته $1024\ \mathrm{nm}$ \cite{berut2012,berut2015}. يصنع الضوء موضعين يجذبان الكرة، وبينهما حاجز من الطاقة. نسمّي اليسار $0$ واليمين $1$، فمكان الكرة بتّ واحد. ثمّ محوا البتّ: خفضوا الحاجز، ودفعوا الكرة إلى اليسار، ثمّ رفعوا الحاجز. وأعادوا ذلك مرّات كثيرة، مدّة كلّ منها $\tau$ بين $5$ و$40$ ثانية، وحسبوا الحرارة من مسار الكرة والقوّة عليها.
+
+\textbf{ما وُجد.} نقصت الحرارة حين طالت المدّة، ووافقت $\langle Q\rangle/kT=\ln2+B/\tau$، مع $B=8.15\ \mathrm s$. فإذا طالت المدّة بقي $\ln2$.
+
+\textbf{اللغز.} الاحتكاك يزول في الحركة البطيئة، وهذا يفسّر الحدّ $B/\tau$. فمن أين يأتي الحدّ الذي لا يزول؟ ولماذا لا يعتمد على الكرة ولا على الضوء؟
+
+\section{الخطوة الأولى: حرارة المحو}\label{sec:heat}
+\want{أقلّ حرارة يعطيها محو بتّ واحد للماء حوله.}
+\subsection{البرهان بالعدّ}
+نصف الكرة والماء معًا بقائمة من الحالات. حالة الكرة $s$، وحالة الماء $r$ وطاقتها $E_r$. وقوانين الحركة عكوسة (\en{reversible}): من يعرف الحالة الآن يعرف الحالة التي كانت، فلا تنتهي بدايتان مختلفتان إلى نهاية واحدة. فالحركة من البداية إلى النهاية تبديل (\en{permutation}) للأزواج $(s,r)$. ونقيس عدم معرفتنا بالإنتروبيا (\en{entropy})، نكتبها هنا مقسومة على $k$:
+\begin{equation}H(p)=-\sum_ip_i\ln p_i .\label{eq:H}\end{equation}
+إذا تساوت $N$ حالة فهي $\ln N$، وإذا عرفنا الحالة فهي صفر. فللبتّ العشوائيّ $\ln2$.
+\begin{lem}\label{lem:gibbs}
+لكلّ توزيعين $p$ و$q$ على القائمة نفسها، حيث $q_i>0$: $\ \sum_ip_i\ln\frac{p_i}{q_i}\ge0$.
+\end{lem}
+\begin{proof}
+نستعمل $\ln x\le x-1$ مع $x=q_i/p_i$ عند كلّ $p_i>0$: $\ -\sum_ip_i\ln\frac{p_i}{q_i}=\sum_ip_i\ln\frac{q_i}{p_i}\le\sum_i(q_i-p_i)\le1-1=0$.
+\end{proof}
+\begin{thm}[مبدأ لانداور \cite{landauer1961}]\label{thm:landauer}
+إذا بدأ الماء في اتّزان عند درجة الحرارة $T$، مستقلًّا عن الكرة، فمتوسّط الحرارة التي يأخذها
+\begin{equation}\langle Q\rangle\ \ge\ kT\left(H_{\text{\en{before}}}-H_{\text{\en{after}}}\right),\label{eq:landauer}\end{equation}
+حيث $H$ إنتروبيا الكرة قبل العمليّة وبعدها. ولمحو بتّ عشوائيّ $\langle Q\rangle\ge kT\ln2$.
+\end{thm}
+\begin{proof}
+الماء في الاتّزان له توزيع بولتزمان $w_r=\ee^{-E_r/kT}/Z$، حيث $Z$ مجموع الأسس. والتوزيع في البداية $p_sw_r$. نرمز بفتحة للنهاية: $p'$ للكرة، و$w'$ للماء، و$P'$ لهما معًا.
+
+(1) التبديل لا يغيّر قائمة الاحتمالات، بل يبدّل أماكنها. فالإنتروبيا الكلّيّة ثابتة: $H(P')=H(p)+H(w)$.
+
+(2) التمهيديّة \ref{lem:gibbs} مع التوزيعين $P'$ و$p'w'$ تعطي $H(P')\le H(p')+H(w')$. إذن
+\[H(w')-H(w)\ \ge\ H(p)-H(p') .\]
+(3) التمهيديّة مع $w'$ و$w$، ومعها $\ln w_r=-E_r/kT-\ln Z$:
+\[0\le\sum_rw'_r\ln\frac{w'_r}{w_r}=-H(w')+\sum_rw'_r\left(\frac{E_r}{kT}+\ln Z\right)=-H(w')+H(w)+\frac{\langle Q\rangle}{kT},\]
+لأنّ $H(w)=\sum_rw_r(E_r/kT+\ln Z)$، والحرارة هي زيادة متوسّط طاقة الماء. فنجد
+\[\frac{\langle Q\rangle}{kT}\ \ge\ H(w')-H(w)\ \ge\ H(p)-H(p').\]
+وقبل المحو $H(p)=\ln2$، وبعده $H(p')=0$.
+\end{proof}
+لم نستعمل في البرهان شكل الكرة ولا قوّة الضوء، وهذا جواب اللغز.
+\mean{لا تختفي المعلومة. حالتا الكرة صارتا حالة واحدة، فيجب أن يتضاعف عدد حالات الماء على الأقلّ. وعدد حالات الماء لا يزيد إلّا إذا أخذ طاقة.}
+
+\subsection{الحدّ يُبلَغ}
+\begin{thm}[جسيم في صندوق]\label{thm:box}
+توجد عمليّة بطيئة حرارتها $kT\ln2$ بالضبط.
+\end{thm}
+\begin{proof}
+جسيم واحد في صندوق حجمه $v_0$، يصدم الجدران ودرجة حرارته ثابتة. لا نعرف في أيّ نصف هو. ضغطه على الجدار $p=kT/v$، وهو قانون الغاز لجسيم واحد. نحرّك جدارًا ببطء من الحجم $v_0$ إلى $v_0/2$، فالشغل الذي نبذله
+\begin{equation}W=\int_{v_0/2}^{v_0}\frac{kT}v\,\dd v=kT\ln\frac{v_0}{v_0/2}=kT\ln2 .\label{eq:W}\end{equation}
+ومتوسّط طاقة الجسيم لا يعتمد إلّا على درجة الحرارة، فلم يتغيّر، والشغل كلّه صار حرارة. وفي النهاية الجسيم في النصف الأيسر دائمًا.
+\end{proof}
+عند $T=300\ \mathrm K$: $kT\ln2=2.9\times10^{-21}\ \mathrm J$.
+
+\subsection{ثلاث ملاحظات}
+\begin{itemize}
+\item \textbf{الحدّ للمتوسّط.} في مرّة واحدة قد تساعد صدمات الماء، فتكون الحرارة أقلّ من الحدّ (الشكل \ref{fig:heat}(\en{b})).
+\item \textbf{النفي لا يمحو.} حالتان تدخلان وحالتان تخرجان، $H$ ثابتة، والحدّ الأدنى في \eqref{eq:landauer} صفر.
+\item \textbf{قياس أدقّ.} في عام 2014 وجد فريق في كندا، حين تطول المدّة، $0.71\pm0.03$ من $kT$ للمحو، ونحو صفر لعمليّة تخفض الحاجز وترفعه بلا محو \cite{jun2014}. و$\ln2=0.693$.
+\end{itemize}
+\nextstep{الحاسوب العاديّ يمحو في كلّ خطوة. والبوّابة الكمّيّة تُعكس دائمًا. فكيف نكتب المنطق من غير محو؟}
+
+\section{الخطوة الثانية: منطق لا يمحو}\label{sec:logic}
+\want{عمليّة عكوسة تحسب أيّ دالّة، ولو كانت الدالّة نفسها تمحو.}
+بوّابة «و» تعطي $ab$. ثلاثة مدخلات من أربعة تعطي $0$، فمن يرى $0$ وحده لا يعرف المدخل.
+\begin{thm}\label{thm:perm}
+كلّ بوّابة كلاسيكيّة عكوسة تبديل لقوائم البتّات، فعدد البتّات الخارجة يساوي عدد الداخلة. وكلّ تبديل للحالات الأساسيّة عمليّة كمّيّة ممكنة، أي مصفوفة واحديّة (\en{unitary}).
+\end{thm}
+\begin{proof}
+من $n$ بتّ إلى $m$ بتّ: إذا لم تلتق قائمتان في نهاية واحدة فعدد النهايات لا يقلّ عن $2^n$، أي $m\ge n$. والعكس كذلك يجب أن يكون معرّفًا على كلّ قائمة خارجة، أي $n\ge m$. فالبوّابة واحد لواحد بين $2^n$ قائمة ونفسها، وهذا هو التبديل $\pi$. والعمليّة الخطّيّة $\ket x\to\ket{\pi(x)}$ تنقل الحالات الأساسيّة المتعامدة إلى حالات أساسيّة متعامدة، وطول كلّ منها $1$، فتحفظ الضرب الداخليّ.
+\end{proof}
+\begin{thm}[كلّ دالّة]\label{thm:uf}
+لكلّ دالّة $f$ من $n$ بتّ إلى $m$ بتّ، العمليّة
+\begin{equation}U_f:\ \ket x\ket y\ \to\ \ket x\ket{y\oplus f(x)}\label{eq:uf}\end{equation}
+عكوسة، وهي عكس نفسها. والجمع $\oplus$ هنا لكلّ بتّ وحده.
+\end{thm}
+\begin{proof}
+نطبّقها مرّتين: $y\oplus f(x)\oplus f(x)=y$، و$x$ لم يتغيّر.
+\end{proof}
+\mean{نحفظ المدخل، فلا يضيع ما نحتاج إليه للعودة. ولا نكتب فوق البتّ الجديد، لأنّ الكتابة تمحو ما كان فيه، بل نجمع معه.}
+ومنها ثلاث حالات. إذا $f(x)=x$ فهي بوّابة النفي المشروط (\en{CNOT}): $(a,b)\to(a,a\oplus b)$. وإذا كانت $f$ ثابتة وتساوي $1$ فهي النفي (\en{NOT}). وإذا $f=ab$ فهي بوّابة توفولي (\en{Toffoli gate}) \cite{toffoli1980}:
+\begin{equation}(a,b,c)\ \to\ (a,\,b,\,c\oplus ab) .\label{eq:toffoli}\end{equation}
+تقلب الثالث إذا كان $a=b=1$، ولا تغيّر غيره. وإذا بدأنا مع $c=0$ وجدنا فيه $ab$.
+\nextstep{لكلّ دالّة عمليّة. لكنّنا لا نصنع جهازًا جديدًا لكلّ دالّة. فما أقلّ عدد من البوّابات؟}
+
+\section{الخطوة الثالثة: بوّابة تكفي}\label{sec:enough}
+\want{أن نعرف أيّ البوّابات تكفي لحساب أيّ دالّة.}
+\subsection{بوّابات البتّين لا تكفي}
+نقول إنّ الدالّة تآلفيّة (\en{affine}) إذا كانت مجموع بعض البتّات، وربّما معها $1$: $f=u_0\oplus u_1x_1\oplus\dots\oplus u_nx_n$، حيث كلّ $u_i$ هو $0$ أو $1$.
+\begin{thm}\label{thm:affine}
+كلّ بتّ يخرج من دارة فيها بوّابات عكوسة على بتّ أو بتّين، مهما كثرت، دالّة تآلفيّة في المدخلات. فلا تصنع هذه الدارات $ab$، ولو أعطيناها بتّات ثابتة.
+\end{thm}
+\begin{proof}
+\textbf{جمع النتائج الأربع.} لدالّة على بتّين نحسب $S=f(0,0)\oplus f(0,1)\oplus f(1,0)\oplus f(1,1)$. إذا $f=u_0\oplus u_1a\oplus u_2b$ ظهر $u_0$ أربع مرّات وكلّ من $u_1$ و$u_2$ مرّتين، فـ$S=0$. والعكس صحيح أيضًا: عدد الدوال التي لها $S=0$ هو $8$، وعدد التآلفيّة $2^3=8$، فهما المجموعة نفسها.
+
+\textbf{بوّابة واحدة.} في بوّابة عكوسة على بتّين تظهر القوائم الأربع كلّ منها مرّة، فكلّ بتّ خارج يساوي $1$ في اثنتين منها بالضبط، ومجموعه $S=0$. إذن هو دالّة تآلفيّة.
+
+\textbf{دارة.} إذا وضعنا دوالّ تآلفيّة في دالّة تآلفيّة بقي الناتج تآلفيًّا. ومنه، بوّابة بعد بوّابة، كلّ ما يخرج تآلفيّ. وإذا جعلنا بعض المدخلات ثوابت بقي كذلك. لكنّ $ab$ لها $S=0\oplus0\oplus0\oplus1=1$.
+\end{proof}
+ونستطيع أن نعدّ: العمليّة التآلفيّة العكوسة على ثلاثة بتّات هي مصفوفة $3\times3$ من الأصفار والآحاد لها معكوس، مع ثلاثة ثوابت. السطر الأوّل ليس صفرًا ($7$ اختيارات)، والثاني ليس الأوّل ولا صفرًا ($6$)، والثالث ليس مجموعًا لبعض ما سبق ($4$)، والثوابت $8$. فالعدد $7\cdot6\cdot4\cdot8=1344$، من $8!=40320$ عمليّة عكوسة.
+\mean{بوّابات البتّين تضيف، ولا تضرب. والحساب يحتاج إلى الضرب.}
+
+\subsection{توفولي تكفي}
+\begin{thm}[توفولي شاملة]\label{thm:universal}
+كلّ دالّة من $n$ بتّ إلى $m$ بتّ تُحسب ببوّابات توفولي وحدها، مع بتّات إضافيّة قيمها معروفة. ونقول إنّ البوّابة شاملة (\en{universal}) للحساب الكلاسيكيّ.
+\end{thm}
+\begin{proof}
+من \eqref{eq:toffoli}: مع $a=b=1$ نجد النفي $c\oplus1$. ومع $b=1$ نجد النفي المشروط $c\oplus a$، ومع $c=0$ أيضًا ننقل قيمة $a$ إلى بتّ جديد. ومع $c=0$ وحدها نجد $ab$. فعندنا الجمع والضرب والنفي.
+
+لكلّ قائمة $z$ حيث $f(z)=1$، الضرب $\prod_i(x_i\oplus z_i\oplus1)$ يساوي $1$ عند $x=z$ وحدها. ومجموع هذه المضروبات على كلّ $z$ من هذا النوع هو $f(x)$. ونعيد ذلك لكلّ بتّ خارج.
+\end{proof}
+مثال: $a\oplus b=(a\oplus1)b\,\oplus\,a(b\oplus1)$، من السطرين اللذين نتيجتهما $1$.
+
+\textbf{جواب سؤال اليوم.} كلّ ما يحسبه الحاسوب العاديّ يحسبه الحاسوب الكمّيّ، ببوّابة واحدة.
+\nextstep{هذا إثبات أنّ الدارة موجودة. فلنبن واحدة نافعة.}
+
+\section{الخطوة الرابعة: دارة تجمع عددين}\label{sec:adder}
+\want{دارة كمّيّة (\en{quantum circuit}) تجمع عددين.}
+في رسم الدارة كلّ خطّ أفقيّ كيوبت، والزمن من اليسار إلى اليمين. والخطّ ليس سلكًا، بل هو الكيوبت نفسه في أوقات متتالية.
+\subsection{بتّ زائد بتّ}
+نكتب المجموع في خانتين: $a+b=2\,(ab)+(a\oplus b)$. الرقم $a\oplus b$ من بوّابة النفي المشروط. والبتّ $ab$ نحمله إلى الخانة التالية، واسمه الحمل (\en{carry})، وهو من بوّابة توفولي (الشكل \ref{fig:half}). ونبدأ بالحمل، لأنّ النفي المشروط يغيّر $b$.
+\fig{.36}{sketch1}{جمع بتّين. البوّابة الأولى توفولي وتكتب الحمل $ab$ على كيوبت بدأ من $0$، والثانية نفي مشروط وتكتب الرقم $a\oplus b$.}{fig:half}
+\subsection{الخانات التالية}
+في كلّ خانة ثلاثة بتّات: $a_i$ و$b_i$ والحمل $c_i$ الذي وصل. الرقم $a_i\oplus b_i\oplus c_i$، والحمل التالي
+\begin{equation}c_{i+1}=a_ib_i\,\oplus\,(a_i\oplus b_i)\,c_i .\label{eq:carry}\end{equation}
+وللتحقّق: إذا $a_i=b_i$ فالحدّ الثاني صفر والحمل $a_i$، وهو صحيح مهما كان $c_i$. وإذا $a_i\ne b_i$ فالحدّ الأوّل صفر والحمل $c_i$. فنحتاج في كلّ خانة إلى بوّابتي توفولي، إلّا الخانة الأولى فتكفيها واحدة: لعددين من $n$ خانة $2n-1$ بوّابة.
+\subsection{العرض والعمق}
+العرض (\en{width}) عدد الكيوبتات. والعمق (\en{depth}) عدد الخطوات المتتالية، والبوّابات على كيوبتات مختلفة تعمل معًا في خطوة واحدة. والكيوبت يفقد حالته بعد زمن قصير، فالعمق يحدّد هل تنتهي الدارة في وقتها.
+\subsection{تراكب يدخل الدارة}
+ليكن $b=1$ و$a$ في الحالة $(\ket0+\ket1)/\sqrt2$. البوّابة خطّيّة، فتعمل في كلّ حدّ وحده. بترتيب ($a$، الرقم، الحمل):
+\begin{equation}\frac{\ket0\ket1\ket0+\ket1\ket0\ket1}{\sqrt2} .\label{eq:both}\end{equation}
+المجموعان $0+1=01$ و$1+1=10$ كلاهما في الحالة. لكنّ القياس يعطي واحدًا منهما عشوائيًّا، وكنّا نجد ذلك لو اخترنا $a$ بقطعة نقد. فالفائدة لا تأتي من التراكب وحده، بل من التداخل بعده.
+\nextstep{نريد إذن أن نترك التداخل يعمل بعد الحساب. وهنا تظهر مشكلة.}
+
+\section{الخطوة الخامسة: البتّات المتبقّية}\label{sec:garbage}
+\want{أن يبقى التداخل بعد الحساب.}
+\subsection{أثر تتركه الدارة}
+كتبت دارة الجمع كلّ حمل في الطريق. لا نحتاج إلى معظمها، ونسمّيها البتّات المتبقّية (\en{garbage bits}). وفي الحاسوب العاديّ لا تضرّ. أمّا هنا فهي تعرف شيئًا عن المدخل.
+\begin{thm}[التداخل والأثر]\label{thm:garbage}
+كيوبت يبدأ في $\ket0$، ثمّ بوّابة هادامار $H$، ثمّ دارة تترك الكيوبتات الأخرى في الحالة $\ket{g_0}$ إذا كان الكيوبت $0$ وفي $\ket{g_1}$ إذا كان $1$، ثمّ طور $\varphi$ على الحالة $\ket1$، ثمّ $H$، ثمّ القياس. عندئذ
+\begin{equation}P(0)=\tfrac12\left(1+V\cos(\varphi+\varphi_0)\right),\qquad V=\left|\braket{g_0}{g_1}\right| ,\label{eq:V}\end{equation}
+حيث $\varphi_0$ طور العدد $\braket{g_0}{g_1}$، و$V$ وضوح الأهداب (\en{fringe visibility}).
+\end{thm}
+\begin{proof}
+قبل $H$ الثانية: $\frac1{\sqrt2}\left(\ket0\ket{g_0}+\ee^{\ii\varphi}\ket1\ket{g_1}\right)$. وبعدها يظهر $\ket0$ مع $\frac12\left(\ket{g_0}+\ee^{\ii\varphi}\ket{g_1}\right)$. ومربّع طوله
+\[P(0)=\tfrac14\left(2+2\operatorname{Re}\ee^{\ii\varphi}\braket{g_0}{g_1}\right) .\]
+\end{proof}
+\textbf{أصغر مثال.} من غير أثر $\ket{g_0}=\ket{g_1}$، و$V=1$، ومع $\varphi=0$ نجد $0$ دائمًا: السعتان إلى $\ket1$ هما $+\frac12$ و$-\frac12$ ومجموعهما صفر. ومع نفي مشروط يكتب الكيوبت على ثان، $\ket{g_0}=\ket0$ و$\ket{g_1}=\ket1$، فـ$V=0$ و$P(0)=\frac12$ دائمًا. لا تُجمع السعتان، لأنّهما تنتهيان إلى حالتين مختلفتين للكيوبت الثاني.
+
+\textbf{لا ينفع أن نمحو الأثر.} أيّ عمليّة على الكيوبت الثاني والجهاز حوله واحديّة، فتحفظ $\braket{g_0}{g_1}$. والمحو ينقل الأثر من الكيوبت إلى ذرّات الجهاز، كما في الخطوة الأولى، ويبقى $V$ صفرًا.
+\subsection{عكس الحساب}
+\begin{thm}[بينيت 1973 \cite{bennett1973}]\label{thm:bennett}
+إذا حسبت دارة عكوسة $U$ من $G$ بوّابة الدالّة $f$، ولها $m$ بتّ، وتركت بتّات $g(x)$، فتوجد دارة من $2G+m$ بوّابة تعطي
+\begin{equation}\ket x\ket0\ket0\ket y\ \to\ \ket x\ket0\ket0\ket{y\oplus f(x)} ,\label{eq:clean}\end{equation}
+فلا يبقى أثر غير النتيجة.
+\end{thm}
+\begin{proof}
+ثلاث مراحل (الشكل \ref{fig:bennett}):
+\begin{align*}\ket x\ket0\ket0\ket y&\xrightarrow{\ U\ }\ket x\ket{g(x)}\ket{f(x)}\ket y&&\text{\en{compute}}\\
+&\xrightarrow{\ \text{\en{CNOT}}\ }\ket x\ket{g(x)}\ket{f(x)}\ket{y\oplus f(x)}&&\text{\en{copy}}\\
+&\xrightarrow{\ U^{-1}\ }\ket x\ket0\ket0\ket{y\oplus f(x)}&&\text{\en{uncompute}}\end{align*}
+المرحلة الثانية $m$ بوّابة نفي مشروط لا تغيّر ما يعمل فيه $U$، فتعيده المرحلة الثالثة كما كان. و$U^{-1}$ هي بوّابات $U$ بالترتيب المعكوس، كلّ منها معكوسة، وعددها $G$. وكلّ خطوة خطّيّة، فتصحّ للتراكبات أيضًا. وإذا ترك $U$ قيمة أخرى مكان $x$ فلا يتغيّر البرهان، لأنّ $U^{-1}$ تعيدها.
+\end{proof}
+\fig{.58}{sketch2}{عكس الحساب. $U$ تحسب $f(x)$ وتترك $g(x)$، ثمّ ننقل $f(x)$ إلى كيوبت جديد، ثمّ $U^{-1}$ تعيد كلّ كيوبت مساعد إلى $0$.}{fig:bennett}
+\textbf{لماذا يصحّ النقل؟} $f(x)$ في كلّ حدّ من التراكب بتّ من الحالات الأساسيّة. والنفي المشروط ينقله، ولا ينسخ حالة مجهولة: من $\alpha\ket0+\beta\ket1$ يصنع $\alpha\ket{00}+\beta\ket{11}$، وليس نسختين. فلا نخالف امتناع الاستنساخ.
+
+\mean{لا يلتقي طريقان إلّا إذا لم يبق في العالم ما يفرّق بينهما. وعكس الحساب يزيل ما كتبته الدارة عن الطريق، ويترك النتيجة وحدها.}
+وتشبيه ذلك من يدخل متاهة ومعه خيط. يمدّه حتّى يصل إلى الكنز، ثمّ يعود في الطريق نفسه ويلفّه. وتكلفة ذلك أنّ عدد البوّابات يصير ضعفين تقريبًا، فلا تصير مسألة سهلة صعبة.
+\nextstep{كلّ ذلك من بوّابة على ثلاثة كيوبتات. ومعظم الأجهزة تعرف بوّابات على كيوبتين.}
+
+\section{الخطوة السادسة: نصف نفي}\label{sec:five}
+\want{أن نبني توفولي من بوّابات على كيوبتين.}
+من المبرهنة \ref{thm:affine} هذا ممتنع كلاسيكيًّا. لكنّ الكيوبت له بوّابات أكثر. النفي $X$ نصف دورة حول المحور $x$، فنأخذ ربع دورة:
+\begin{equation}\sqrt X=\tfrac12\begin{pmatrix}1+\ii&1-\ii\\1-\ii&1+\ii\end{pmatrix}=\ee^{\ii\pi/4}R_x\!\left(\tfrac\pi2\right),\qquad \sqrt X\sqrt X=X .\label{eq:sqrt}\end{equation}
+واسمها جذر النفي (\en{square root of NOT}). ونتحقّق من الضرب: العنصر على القطر $\frac14\left[(1+\ii)^2+(1-\ii)^2\right]=0$، والآخر $\frac14\cdot2(1+\ii)(1-\ii)=1$.
+\begin{thm}[خمس بوّابات \cite{barenco1995}]\label{thm:five}
+الدارة في الشكل \ref{fig:five}، وفيها ثلاث بوّابات $\sqrt X$ مشروطة وبوّابتا نفي مشروط، هي بوّابة توفولي.
+\end{thm}
+\begin{proof}
+نضع $a$ و$b$ من الحالات الأساسيّة، ثمّ نستعمل الخطّيّة. البوّابة الأولى تعمل بالقوّة $b$ على الهدف. وبعد النفي المشروط صار الخطّ الثاني $a\oplus b$، فتعمل $\sqrt X^{\,\dagger}$ بالقوّة $a\oplus b$. ثمّ يعيد النفي المشروط الثاني $b$. وأخيرًا تعمل $\sqrt X$ بالقوّة $a$. والبوّابات كلّها من قوى بوّابة واحدة، فنجمع القوى:
+\begin{equation}\left(\sqrt X\right)^{a+b-(a\oplus b)}=\left(\sqrt X\right)^{2ab}=X^{ab} ,\label{eq:powers}\end{equation}
+لأنّ $a+b=2ab+(a\oplus b)$، وهو جمع البتّين من الخطوة الرابعة نفسه.
+\end{proof}
+\fig{.52}{sketch3}{توفولي من خمس بوّابات. الأولى والخامسة ربع دورة إلى الأمام، والثالثة ربع دورة إلى الخلف، ولكلّ منها شرط. وتكتب البوّابتان الثانية والرابعة $a\oplus b$ ثمّ تعيدان $b$.}{fig:five}
+الطور $\ee^{\ii\pi/4}$ في \eqref{eq:sqrt} مهمّ: حين تصير البوّابة مشروطة يصير فرق طور بين $\ket0$ و$\ket1$ لكيوبت التحكّم. ولا تكفي أربع بوّابات على كيوبتين \cite{yu2013}. وإذا لم نسمح إلّا بالنفي المشروط مع بوّابات على كيوبت واحد، احتجنا إلى ستّ منه \cite{shende2009}.
+\mean{لا توجد بوّابة كلاسيكيّة على بتّ واحد تقف في منتصف النفي، لأنّ للبتّ أربع دوالّ فقط، ولا واحدة منها تعطي النفي إذا طُبّقت مرّتين (المسألة 8). والكيوبت يمرّ في منتصف الطريق بالتراكب $\sqrt X\ket0=\ee^{\ii\pi/4}(\ket0-\ii\ket1)/\sqrt2$.}
+\nextstep{فهل صُنعت هذه البوّابة؟}
+
+\section{الخطوة السابعة: في المختبر}\label{sec:lab}
+\want{أن نرى توفولي في أجهزة حقيقيّة، ونسأل عن حرارتها.}
+\textbf{كيوبتات فائقة التوصيل، زيورخ 2012} \cite{fedorov2012}: استعمل الباحثون حالة ثالثة في أحد الكيوبتات ليختصروا الدارة، ووجدوا أمانة (\en{fidelity}) $68.5\pm0.5\,\%$، ونسبة صواب جدول الحقيقة (\en{truth table}) $76.0\,\%$.
+
+\textbf{ذرّات متعادلة، هارفارد 2023} \cite{evered2023}: ثلاث ذرّات في مثلّث يؤثّر بعضها في بعض معًا. ونبضة ليزر واحدة على الجميع تصنع بوّابة تقلب إشارة حالة واحدة من الثماني:
+\begin{equation}\ket{a,b,c}\to(-1)^{abc}\ket{a,b,c}\qquad(\text{\en{CCZ}}),\label{eq:ccz}\end{equation}
+وأمانتها $97.9\pm0.2\,\%$. ومنها توفولي ببوّابتي هادامار على الهدف، لأنّ $HZH=X$: إذا $ab=1$ عمل على الهدف $HZH=X$، وإلّا عمل $HH=I$.
+
+\textbf{هل يعمل الحاسوب الكمّيّ من غير حرارة؟} لا. البوّابات وحدها لا يفرض عليها مبدأ لانداور حدًّا. لكنّنا نعيد الكيوبتات إلى $\ket0$ في بداية كلّ حساب، وهذا محو: $kT\ln2$ لكلّ كيوبت على الأقلّ إذا كانت حالته عشوائيّة. وأجهزة اليوم تأخذ طاقة أكبر من هذا بكثير، للتبريد وللموجات الدقيقة. فالعكوسيّة ليست وسيلة لتوفير الكهرباء، بل شرط يفرضه التداخل. والفائدة نحسبها بعدد الخطوات.
+\nextstep{كتبنا قوانين كثيرة. فهل يجدها حاسوب لا يعرفها؟}
+
+\section{الخطوة الثامنة: نختبر ذلك في الحاسوب}\label{sec:sim}
+\want{برامج لا تعرف مبرهنات اليوم.}
+\subsection{أربعة آلاف كرة}
+يعرف البرنامج الأوّل معادلة لانجفان (\en{Langevin equation}) فقط: قوّة الضوء، واحتكاك الماء، وصدمات عشوائيّة. نبدأ بنصف الكرات في كلّ جهة. في المحو نخفض الحاجز ونميل الضوء إلى اليسار ثمّ نعيدهما. وفي العمليّة الثانية نخفض الحاجز ونرفعه بلا ميل، فلا يُمحى شيء. وفي الحالتين $4000$ كرة لكلّ مدّة.
+\fig{.50}{heat}{(\en{a}) متوسّط الحرارة مع مدّة العمليّة. النقاط من البرنامج، والخطوط $Q_0+B/\tau$، والخطّ المتقطّع $\ln2$. (\en{b}) حرارة كلّ كرة عند $\tau=20\ \mathrm s$. الأعمدة الزرقاء تحت الحدّ، والمتوسّط فوقه.}{fig:heat}
+حين نمدّ الخطّين إلى مدّة طويلة نجد $Q_0=0.68\pm0.01$ للمحو، و$0.01\pm0.01$ بلا محو. والمبرهنة \ref{thm:landauer} تعطي $\ln2=0.693$ وصفرًا. والاحتكاك في الحالتين متقارب، $B\approx5\ \mathrm s$، وهو غير قيمة ليون لأنّ طريقة تغيير الضوء مختلفة. وعند $\tau=20\ \mathrm s$ كانت حرارة نحو $42\,\%$ من الكرات تحت الحدّ.
+\subsection{كلّ العمليّات على ثلاثة بتّات}
+\begin{center}\small\begin{tabular}{@{}rrr@{}}\toprule المقدار & البرنامج & المبرهنة\\\midrule
+ما تصل إليه بوّابات البتّين الأربع والعشرون بكلّ ترتيب & $1344$ & $1344$ (\ref{thm:affine})\\ ما يصنع منها $ab$ & $0$ & $0$ (\ref{thm:affine})\\ مع بوّابة توفولي & $40320$ & $8!=40320$\\ أطول دارة قصيرة من \en{NOT} و\en{CNOT} وتوفولي & $8$ بوّابات & \\\bottomrule\end{tabular}\end{center}
+\fig{.50}{garbage}{(\en{a}) عدد العمليّات العكوسة على ثلاثة بتّات حسب عدد البوّابات في أقصر دارة لها. (\en{b}) وضوح الأهداب حين لا نعيد البتّ المتبقّي إلى مكانه تمامًا، مع زاوية الإعادة $\delta$. النقاط من البرنامج، والخطّ \eqref{eq:V}.}{fig:garbage}
+\subsection{التداخل بعد الحساب}
+يحسب البرنامج الثالث الحمل الأخير لمجموع عددين من ثلاث خانات، على عشرة كيوبتات، وفيه خمس بوّابات توفولي. الحمل صحيح في المدخلات الأربعة والستّين كلّها. ثمّ نضع أحد البتّات في تراكب، في المواضع التي لا يتغيّر فيها الحمل، وعددها $136$. من غير عكس الحساب $V=0$ فيها كلّها، وبعد عكس الحساب $V=1$ فيها كلّها.
+
+وإذا أعدنا البتّ المتبقّي بزاوية $\delta$ أقلّ من $180^\circ$، فـ$\ket{g_1}=\cos\frac\delta2\ket1+\sin\frac\delta2\ket0$ و$V=\sin\frac\delta2$ (الشكل \ref{fig:garbage}(\en{b})).
+\subsection{ثلاثة إلكترونات}
+يحلّ البرنامج الرابع معادلة شرودنغر لثلاثة إلكترونات في السيليكون، بالتردّدات والتأثير المتبادل من المحاضرة 6. تردّد الأوسط يعتمد على جاريه: $18495.1$ و$18500.0$ و$18500.0$ و$18504.9\ \mathrm{MHz}$. ونبضة واحدة مدّتها $0.79\ \mathrm{\mu s}$ على التردّد الأخير تقلب الأوسط إذا كان الجاران $1$ و$1$. ومتوسّط الصواب في جدول الحقيقة $99.9\,\%$، ولا ضجيج في الحساب.
+
+\section{ثلاث أفكار، وسجلّ الديون}\label{sec:debts}
+\subsection{ما نريد أن يبقى}
+\begin{enumerate}
+\item محو بتّ واحد يعطي العالم حرارة، $kT\ln2$ على الأقلّ. معناها الفيزيائيّ: لا تختفي المعلومة، بل تنتقل إلى ذرّات الماء.
+\item بوّابة توفولي تحسب كلّ شيء من غير محو. معناها: نبقي المدخل ونجمع النتيجة مع كيوبت جديد، فنستطيع دائمًا أن نعود.
+\item البتّ المتبقّي يفسد التداخل، فنعكس الحساب. معناها الفيزيائيّ: لا يلتقي طريقان إلّا إذا لم يبق في العالم ما يفرّق بينهما.
+\end{enumerate}
+\subsection{سجلّ الديون}
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{10.4cm}r@{}}\toprule & ما استعملناه بلا برهان & يُسدّد في\\\midrule
+1 & البوّابة الكمّيّة لا تمحو شيئًا. فكيف نحسب بها كلّ شيء؟ \textbf{سدّدناه اليوم} (المبرهنات \ref{thm:uf} و\ref{thm:universal} و\ref{thm:bennett}) & القسمان \ref{sec:enough} و\ref{sec:garbage}\\
+2 & زوايا الدوران لا نهاية لها. كيف تكفي بوّابات قليلة؟ & المحاضرة 11\\
+3 & إنتروبيا كيوبت متشابك & المحاضرة 12\\
+4 & ماذا نكسب من التداخل بعد الحساب؟ & المحاضرة 13\\
+5 & خمس بوّابات على كيوبتين هي الأقلّ، وستّ من النفي المشروط & \cite{yu2013,shende2009}\\\bottomrule\end{tabular}\end{center}
+\subsection{أوراق اليوم، والموضع المقصود في كلّ ورقة}
+\begin{enumerate}
+\item بيرو وآخرون 2012 \cite{berut2012}، ومعها الورقة الطويلة \cite{berut2015}: الشكل 10 في الورقة الطويلة، وفيه متوسّط الحرارة يقترب من الحدّ حين تطول المدّة.
+\item بينيت 1973 \cite{bennett1973}: المراحل الثلاث، وهي المبرهنة \ref{thm:bennett} هنا.
+\item فيدوروف وآخرون 2012 \cite{fedorov2012}: الشكل 2، وفيه جدول الحقيقة المقيس لبوّابة توفولي.
+\end{enumerate}
+
+\section{المسائل}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textit{أعداد.} (أ) احسب $kT\ln2$ عند $300\ \mathrm K$ وعند $20\ \mathrm{mK}$. (ب) يمحو حاسوب $10^{18}$ بتّ في الثانية عند $300\ \mathrm K$. ما أقلّ قدرة؟ (ج) قارنها بقدرة $100\ \mathrm W$.
+\item \textit{بتّ غير متساوٍ.} البتّ $1$ باحتمال $p$ و$0$ باحتمال $1-p$. (أ) ما أقلّ حرارة لمحوه؟ (ب) احسبها عند $p=0.1$. (ج) ماذا يحدث عند $p=0$؟ وما المعنى؟
+\item \textit{ستّ عشرة دالّة.} للبتّين $16$ دالّة. (أ) كم منها تآلفيّة؟ (ب) أيّها يستطيع أن يخرج من بوّابة عكوسة على بتّين؟ (ج) اكتب «أو» (\en{OR}) بالجمع والضرب.
+\item \textit{بوّابة فريدكين (\en{Fredkin gate})} \cite{fredkin1982}. تبدّل $b$ و$c$ إذا $a=1$، ولا تفعل شيئًا إذا $a=0$. (أ) أثبت أنّها عكوسة وأنّها تحفظ عدد الآحاد. (ب) اصنع بها $ab$. (ج) اصنعها من توفولي وبوّابتي نفي مشروط.
+\item \textit{تراكب في دارة الجمع.} في الدارة \ref{fig:half} كلّ من $a$ و$b$ في $(\ket0+\ket1)/\sqrt2$. (أ) اكتب الحالة الخارجة. (ب) ما احتمال أن نجد الحمل $1$؟ (ج) وجدنا الحمل $0$. ما حالة الكيوبتين الأوّل والثاني؟
+\item \textit{أثر ضعيف.} يترك الحساب كيوبتًا في $\ket{g_0}=\ket0$ أو $\ket{g_1}=\cos\gamma\ket0+\sin\gamma\ket1$. (أ) احسب $V$. (ب) عند أيّ زاوية $V=0.99$؟ (ج) ترك الحساب $n$ كيوبت كهذا، كلّ منها وحده. ما $V$؟ واحسبه عند $\gamma=0.1$ و$n=100$.
+\item \textit{كم نستطيع أن نجمع؟} نجمع عددين من $n$ خانة ببوّابات توفولي مع عكس الحساب. (أ) كم بوّابة توفولي نحتاج لكتابة الحمل الأخير؟ (ب) إذا كان احتمال نجاح كلّ بوّابة $0.979$، والأخطاء مستقلّة، فما احتمال ألّا يقع أيّ خطأ عند $n=3$؟ وعند $n=32$؟ (ج) وعند $0.685$ و$n=3$؟
+\item \textit{هل للنفي جذر كلاسيكيّ؟} (أ) أثبت أنّه لا توجد دالّة من بتّ إلى بتّ إذا طبّقناها مرّتين وجدنا النفي. (ب) أعطنا بتًّا ثانيًا. أوجد بوّابة على بتّين إذا طبّقناها مرّتين قلبت الأوّل وأعادت الثاني كما كان. (ج) لماذا لا يساعد ذلك في صنع توفولي؟
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item (أ) $1.381\times10^{-23}\times300\times0.693=2.87\times10^{-21}\ \mathrm J$، وعند $20\ \mathrm{mK}$: $1.91\times10^{-25}\ \mathrm J$. (ب) $2.87\times10^{-3}\ \mathrm W$. (ج) أقلّ منها بنحو $35000$ مرّة. فحرارة الحواسيب اليوم ليست من هذا الحدّ، لكنّ الحدّ لا يزول مهما تحسّنت.
+\item (أ) من \eqref{eq:landauer} مع \eqref{eq:H}: $kT\left[-p\ln p-(1-p)\ln(1-p)\right]$. (ب) $0.230+0.095=0.325$، أي $0.33\,kT$. (ج) صفر. من يعرف قيمة البتّ يعيده إلى $0$ بعمليّة عكوسة: يقلبه إذا كان $1$. فالذي له تكلفة هو أن نمحو ما لا نعرفه.
+\item (أ) $u_0\oplus u_1a\oplus u_2b$: ثمانٍ. (ب) يجب أن تكون $1$ في مدخلين من أربعة، وعدد هذه الدوالّ $\binom42=6$: $a$ و$b$ و$a\oplus b$، وكلّ منها زائد $1$. والتآلفيّتان الباقيتان ثابتتان. (ج) $a\oplus b\oplus ab$، ونتائجها $0,1,1,1$ ومجموعها $1$، فليست تآلفيّة.
+\item (أ) تبديل مكاني بتّين مرّتين يعيدهما، وتغيير المكان لا يغيّر عدد الآحاد. (ب) مع $c=0$: إذا $a=0$ بقي الثالث $0$، وإذا $a=1$ صار $b$. فالثالث $ab$. (ج) بوّابة نفي مشروط من $c$ إلى $b$، ثمّ توفولي من $a$ و$b$ إلى $c$، ثمّ نفي مشروط من $c$ إلى $b$. التحقّق: بعد الأولى $b\oplus c$. وبعد الثانية $c'=c\oplus a(b\oplus c)$. وبعد الثالثة $b'=b\oplus c\oplus c'=b\oplus a(b\oplus c)$. إذا $a=0$ لم يتغيّر شيء، وإذا $a=1$ فـ$c'=b$ و$b'=c$.
+\item (أ) بترتيب ($a$، الرقم، الحمل): $\frac12\left(\ket{000}+\ket{010}+\ket{110}+\ket{101}\right)$. (ب) حدّ واحد من أربعة: $\frac14$. (ج) تبقى ثلاثة حدود: $\frac1{\sqrt3}\left(\ket{00}+\ket{01}+\ket{11}\right)$. وهي حالة متشابكة: $\alpha\delta=\frac13$ و$\beta\gamma=0$ بلغة المحاضرة 5، والفرق ليس صفرًا.
+\item (أ) $V=|\cos\gamma|$. (ب) $\cos\gamma=0.99$، أي $\gamma=0.14$، وهي $8.1^\circ$. (ج) الضرب الداخليّ لحالات منفصلة هو ضرب الأعداد: $V=|\cos\gamma|^n$. وعند $\gamma=0.1$ و$n=100$: $0.9950^{100}=0.61$. فآثار ضعيفة كثيرة تمحو التداخل.
+\item (أ) $2n-1$ للحساب ومثلها لعكسه: $4n-2$. (ب) عند $n=3$ عشر بوّابات: $0.979^{10}=0.81$. وعند $n=32$، $126$ بوّابة: $0.979^{126}=0.07$. (ج) $0.685^{10}=0.02$. لذلك نحتاج إلى تصحيح الأخطاء (المحاضرة 24).
+\item (أ) للبتّ أربع دوالّ: $0$ و$1$ و$x$ و$x\oplus1$. ونطبّق كلًّا منها مرّتين فنجد $0$ و$1$ و$x$ و$x$. ولا يظهر $x\oplus1$. (ب) $(a,b)\to(a\oplus b,\,b\oplus1)$ تعطي بعد مرّتين $(a\oplus b\oplus b\oplus1,\,b\oplus1\oplus1)=(a\oplus1,\,b)$. (ج) هي بوّابة على بتّين، فهي تآلفيّة، ومن المبرهنة \ref{thm:affine} لا نصل بها إلى $ab$. والبتّ الثاني يحفظ أين نحن في الطريق، أمّا الكيوبت فيقف في منتصف الطريق وحده.
+\end{enumerate}
+
+\section{البرامج}
+\begin{center}\small\begin{tabular}{@{}l>{\raggedleft\arraybackslash}p{10.6cm}@{}}\toprule
+\en{sim/erase.py} & الكرة في الماء بمعادلة لانجفان، مع المحو وبلا محو.\\
+\en{sim/gates.py} & يعدّ كلّ العمليّات العكوسة على ثلاثة بتّات.\\
+\en{sim/clean.py} & الحمل الأخير على عشرة كيوبتات، والتداخل قبل عكس الحساب وبعده، والبوّابات الخمس.\\
+\en{sim/spins.py} & توفولي بنبضة واحدة على ثلاثة إلكترونات، بمعادلة شرودنغر.\\
+\en{notes/figs.py} & يرسم الشكلين \ref{fig:heat} و\ref{fig:garbage} من نتائج البرامج.\\\bottomrule\end{tabular}\end{center}
+وهذا قلب المحاضرة في بضعة أسطر: كلّ ما تصل إليه بوّابات البتّين.
+\begin{english}\begin{lstlisting}
+import itertools
+def on(i, j, p):                                        # gate p on the wires i, j of three
+    f = lambda v: p[(v >> i & 1) | (v >> j & 1) << 1]
+    return tuple(v & ~(1 << i) & ~(1 << j) | (f(v) & 1) << i | (f(v) >> 1) << j for v in range(8))
+gates = [on(i, j, p) for i, j in ((0, 1), (0, 2), (1, 2)) for p in itertools.permutations(range(4))]
+def reach(gates):
+    seen = {tuple(range(8))}; front = list(seen)
+    while front:                                        # one more gate after every circuit found so far
+        front = list({tuple(g[v] for v in m) for m in front for g in gates} - seen); seen |= set(front)
+    return len(seen)
+toffoli = tuple(v ^ 4 if v & 3 == 3 else v for v in range(8))
+print(reach(gates), reach(gates + [toffoli]))           # 1344 40320
+\end{lstlisting}\end{english}
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+تداخل & \en{interference} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ثابت بولتزمان & \en{Boltzmann constant} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+إنتروبيا & \en{entropy} & الخطيب؛ ألكسو، كيمياء\\
+لوغاريتم & \en{logarithm} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+تراكب & \en{superposition} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+مصفوفة & \en{matrix} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+معادلة شرودنغر & \en{Schrödinger equation} & ألكسو، كيمياء\\
+نبضة & \en{pulse} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بوّابة & \en{gate} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+بوّابة كمّيّة & \en{quantum gate} & من الأبحاث. قياسًا على «بوّابة منطقيّة» في معجمَي دمشق للفيزياء والكهرباء\\
+بوّابة هادامار & \en{Hadamard gate} & من الأبحاث. «بوّابة» في المعاجم؛ «هادامار» اسم عَلَم\\
+قياس & \en{measurement} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+متعامد & \en{orthogonal} & الخطيب؛ دمشق، كيمياء\\
+شريحة & \en{chip} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+وضوح الأهداب & \en{fringe visibility} & من الأبحاث. «وضوح» في معجم الكيمياء، ألكسو (visibility)؛ «أهداب» في المعاجم\\
+الحاسوب الكمّيّ & \en{quantum computer} & من الأبحاث. مركّب من «حاسوب» (ألكسو، فيزياء) و«كمّيّ»\\
+الحوسبة الكمّيّة & \en{quantum computing} & من الأبحاث. مصدر من «حاسوب» مع «كمّيّ»\\
+دوران & \en{rotation} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+عكوس & \en{reversible} & الخطيب؛ ألكسو، كيمياء. ويقال أيضًا: قابل للعكس\\
+بوّابة النفي & \en{NOT gate} & من الأبحاث\\
+سيليكون & \en{silicon} & دمشق، موادّ؛ ألكسو، كيمياء\\
+نبضة ليزر & \en{laser pulse} & قريب منه: نبضة؛ ليزر (دمشق، كهرباء)\\
+درجة الحرارة & \en{temperature} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+إلكترون & \en{electron} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بوّابة النفي المشروط & \en{controlled-NOT gate} & قريب منه: مشروط، \en{conditional} (الخطيب)؛ بوّابة النفي أو السلب، \en{NOT gate} (موسوعة الحاسوب)\\
+كيوبت التحكّم & \en{control qubit} & قريب منه: تحكّم، \en{control} (دمشق، رياضيّات)\\
+جدول الحقيقة & \en{truth table} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+دارة كمّيّة & \en{quantum circuit} & قريب منه: دارة، \en{circuit} (دمشق، فيزياء)\\
+أمانة & \en{fidelity} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+محو & \en{erasure} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+تبديل & \en{permutation} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+بوّابة «و» & \en{AND gate} & الخطيب؛ العلم والتكنولوجيا، ج 1\\
+حمل & \en{carry} & الخطيب\\
+عرض & \en{width} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+عمق & \en{depth} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+البتّات المتبقّية & \en{garbage bits} & من الأبحاث. في المعاجم «نفايات» مقابل garbage. واخترنا «المتبقّية» لأنّ لها أثرًا في الحساب\\
+عكس الحساب & \en{uncomputation} & من الأبحاث\\
+بوّابة توفولي & \en{Toffoli gate} & من الأبحاث. «بوّابة منطقيّة» في المعاجم؛ «توفولي» اسم عَلَم\\
+بوّابة فريدكين & \en{Fredkin gate} & من الأبحاث. «فريدكين» اسم عَلَم\\
+مبدأ لانداور & \en{Landauer's principle} & من الأبحاث. «لانداور» اسم عَلَم\\
+جذر النفي & \en{square root of NOT} & من الأبحاث\\
+تآلفيّ & \en{affine} & الخطيب\\
+معادلة لانجفان & \en{Langevin equation} & من الأبحاث\\
+حرارة & \en{heat} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+شامل & \en{universal} & الخطيب\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «دمشق، كيمياء» هو معجم مصطلحات الكيمياء، مجمع اللغة العربيّة بدمشق، 2014؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{berut2012} A. B\'erut, A. Arakelyan, A. Petrosyan, S. Ciliberto, R. Dillenschneider, E. Lutz, \emph{Experimental verification of Landauer's principle linking information and thermodynamics}, \href{https://doi.org/10.1038/nature10872}{Nature 483, 187 (2012)}.
+\bibitem{berut2015} A. B\'erut, A. Petrosyan, S. Ciliberto, \emph{Information and thermodynamics: experimental verification of Landauer's erasure principle}, \href{https://doi.org/10.1088/1742-5468/2015/06/P06015}{J. Stat. Mech. P06015 (2015)}, \href{https://arxiv.org/abs/1503.06537}{arXiv:1503.06537}.
+\bibitem{landauer1961} R. Landauer, \emph{Irreversibility and heat generation in the computing process}, \href{https://doi.org/10.1147/rd.53.0183}{IBM J. Res. Dev. 5, 183 (1961)}.
+\bibitem{jun2014} Y. Jun, M. Gavrilov, J. Bechhoefer, \emph{High-precision test of Landauer's principle in a feedback trap}, \href{https://doi.org/10.1103/PhysRevLett.113.190601}{Phys. Rev. Lett. 113, 190601 (2014)}, \href{https://arxiv.org/abs/1408.5089}{arXiv:1408.5089}.
+\bibitem{toffoli1980} T. Toffoli, \emph{Reversible computing}, \href{https://doi.org/10.1007/3-540-10003-2_104}{Automata, Languages and Programming, Lecture Notes in Computer Science 85, 632 (1980)}.
+\bibitem{bennett1973} C. H. Bennett, \emph{Logical reversibility of computation}, \href{https://doi.org/10.1147/rd.176.0525}{IBM J. Res. Dev. 17, 525 (1973)}.
+\bibitem{fredkin1982} E. Fredkin, T. Toffoli, \emph{Conservative logic}, \href{https://doi.org/10.1007/BF01857727}{Int. J. Theor. Phys. 21, 219 (1982)}.
+\bibitem{barenco1995} A. Barenco \emph{et al.}, \emph{Elementary gates for quantum computation}, \href{https://doi.org/10.1103/PhysRevA.52.3457}{Phys. Rev. A 52, 3457 (1995)}, \href{https://arxiv.org/abs/quant-ph/9503016}{arXiv:quant-ph/9503016}.
+\bibitem{yu2013} N. Yu, R. Duan, M. Ying, \emph{Five two-qubit gates are necessary for implementing the Toffoli gate}, \href{https://doi.org/10.1103/PhysRevA.88.010304}{Phys. Rev. A 88, 010304(R) (2013)}, \href{https://arxiv.org/abs/1301.3372}{arXiv:1301.3372}.
+\bibitem{shende2009} V. V. Shende, I. L. Markov, \emph{On the CNOT-cost of TOFFOLI gates}, Quantum Inf. Comput. 9, 461 (2009), \href{https://arxiv.org/abs/0803.2316}{arXiv:0803.2316}.
+\bibitem{fedorov2012} A. Fedorov, L. Steffen, M. Baur, M. P. da Silva, A. Wallraff, \emph{Implementation of a Toffoli gate with superconducting circuits}, \href{https://doi.org/10.1038/nature10713}{Nature 481, 170 (2012)}, \href{https://arxiv.org/abs/1108.3966}{arXiv:1108.3966}.
+\bibitem{evered2023} S. J. Evered \emph{et al.}, \emph{High-fidelity parallel entangling gates on a neutral-atom quantum computer}, \href{https://doi.org/10.1038/s41586-023-06481-y}{Nature 622, 268 (2023)}, \href{https://arxiv.org/abs/2304.05420}{arXiv:2304.05420}.
+\end{thebibliography}\end{english}\endgroup
+\end{document}

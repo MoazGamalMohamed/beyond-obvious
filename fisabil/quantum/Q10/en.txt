@@ -1,0 +1,120 @@
+1|In 2012, researchers in the French city of Lyon trapped a glass bead and put it in still water. Its radius is one thousandth of a millimetre.
+2|They trapped it with laser light. The light pulls it towards two places, with an energy barrier between them. So it is on the left or on the right. We call the left zero and the right one, and this is one bit.
+3|Then they erased this bit: they lowered the barrier, pushed the bead to the left, and raised the barrier again. Wherever it was at the beginning, it ended as a zero.
+4|And every time they computed the amount of heat that the water took from it. The longer the erasure lasted, the less heat there was. We expect this, because friction gets smaller when the motion is slow.
+5|But the heat did not go towards zero! However slowly we do it, its average stays above one limit. And this limit does not depend on the bead or on the laser.
+6|This is today's puzzle: why can we not erase one bit without heat? And what does that have to do with a quantum computer?
+7|The link is that an ordinary computer erases bits at every step. A quantum gate is a rotation, and every rotation can be reversed, so it erases nothing.
+8|So how do we add two numbers with gates that do not erase? And can a quantum computer do everything that an ordinary computer can?
+10|Our road has eight steps: first we compute the heat of erasure, then we write logic without erasure, then we find the gate that is enough, and we add with it.
+11|After that we see a problem that an ordinary computer does not know, and we solve it. Then we build the gate from smaller parts, see it in the laboratory, and test all of it on the computer.
+101|What do we want now? We want to compute the least heat that is needed to erase one bit.
+102|We begin by counting. Before the erasure the bit has two possible states: zero or one. After the erasure there is one state: zero. So two different states arrived at one state.
+103|But the laws of motion do not allow that. If we know the place and the velocity of every atom now, we can compute where they were. So two different beginnings never end in the same end.
+104|So the difference has not disappeared. It moved from the bead to the atoms of the water around it. The number of possible states of the water must become twice what it was.
+105|In physics we measure the number of possible states with the entropy: it is the logarithm of this number, multiplied by the Boltzmann constant, whose symbol is k.
+9105|Entropy.
+106|So if the number doubles, the entropy of the water grows by k times the logarithm of two. And that happens only if the water takes heat.
+107|And we can compute this heat by hand. Imagine one particle in a box; we do not know in which half it is. We move a wall from the right, little by little, until the particle is in the left half.
+108|The particle hits the wall and pushes it. Its pressure is kT divided by the volume. T is the temperature, and kT is the amount of energy that atoms exchange when they collide.
+109|We add up the work from the whole volume to half of it. The integral of one over the volume is the natural logarithm. So the work is kT times the logarithm of two.
+110|And the energy of the particle did not change, because the temperature is constant. So all the work became heat in the water around it. This is the least possible amount, and its name is Landauer's principle.
+9110|Landauer's principle.
+111|At room temperature this is about three parts of a thousand billion billion parts of a joule. A very small amount, but not zero.
+112|The researchers in Lyon found that the average heat approaches this limit. Two years later a team in Canada measured it more precisely: 0.71 kT. And the logarithm of two is about 0.69.
+113|The limit holds for the average only. The atoms of the water hit the bead at random, and in some runs they help us, so the heat is less than the limit. But the average never goes below it.
+114|Pause the video and think. If we flip the bit, so that zero becomes one and one becomes zero, must we pay with heat?
+115|No. Two states went in, and two states came out. We lost nothing, so there is no lower limit. The heat approaches zero the longer we take. Only erasure has a limit.
+201|What do we want now? We want to know which gates of an ordinary computer erase, and then write them without erasure.
+202|The most important gate is the AND gate. Two bits go in, and one bit comes out. It is one only if the first is one and the second is one.
+9202|The AND gate.
+203|Four states go in. Three of them give zero. So if we see only the zero, we do not know which of the three went in. This gate erases.
+204|A gate that does not erase has only one input for every output. So it exchanges the places of the states, and we can reverse it. It is called a reversible gate.
+9204|A reversible gate.
+205|The number of bits that come out must equal the number that go in. So the AND gate cannot become reversible while it gives out a single bit.
+206|The solution: we keep the two inputs as they are and write the result on a third bit. But what do we do with what was in this third bit? We are not allowed to erase it.
+207|We saw the solution in the previous lecture: the addition in which two becomes zero. We add the result to the third bit. And if we add it once more, the bit returns to what it was.
+208|So this is a gate on three bits: it flips the third if the first is one and the second is one, and it never changes the others. It is called the Toffoli gate.
+9208|The Toffoli gate.
+209|Let us test it. We begin with zero in the third bit, and we find the result itself in it: the first AND the second. We apply it twice, and we are back at the beginning.
+210|And this idea works for every function. We keep the input x, and add f of x to a new bit. Whatever the function f is, this operation is reversible.
+211|Can a quantum computer do it? Yes. It exchanges the places of the basis states, so they stay orthogonal and the length of each stays one. Its matrix is unitary.
+212|And we know an old example of it. If the function is the bit itself, this is the controlled NOT. The Toffoli gate has two conditions instead of one.
+301|What do we want now? We want to know the least that we need of the reversible gates to compute anything.
+302|Are the NOT and the controlled NOT enough? They are simpler than the Toffoli gate. The answer is no, and we prove it in two lines.
+303|These two gates do nothing but add: a bit plus a bit, or a bit plus one. So whatever comes out of them, however many gates there are, is a sum of some of the inputs, perhaps with a one added.
+304|Now we add up the four results for two bits. If the function is a sum, each bit appears in two of the four cases, and the constant one appears four times. So the total is always zero.
+305|But the results of the AND gate are zero, zero, zero and one. Their total is one! So we never reach it by addition alone.
+306|The meaning: the controlled NOT adds a bit to a bit. In order to compute, we need to multiply a bit by a bit. And the AND gate is multiplication.
+307|Is the Toffoli gate enough, then? Let us keep both conditions always one. Then it flips the third bit every time, and this is the NOT.
+308|Let only one condition always be one. The other condition is left, and this is the controlled NOT. With it we carry a classical bit to a new place.
+309|And let us begin with zero in the third bit: this is the AND gate. So multiplication, addition and NOT all come from one gate.
+310|Every function of bits can be written with these three. Take the table of the function. For every line whose result is one, we write its conditions with multiplication and NOT, and then we add the lines.
+311|So everything that an ordinary computer computes, we can compute with the Toffoli gate alone, together with bits whose values we know. We say that it is universal.
+9311|Universal for classical computation.
+312|And this answers our question. A quantum computer can do everything that an ordinary computer can. Later we will see that it can do more.
+401|What do we want now? We want to build something that works: a quantum circuit that adds two numbers. A circuit is a drawing that says which gate acts on which qubit, and when.
+9401|A quantum circuit.
+402|We read it from left to right. Every line is a qubit over which time passes, and not a wire in which something moves. The gates on the lines act in their order.
+403|We add a bit and a bit. One and one is two, and two in binary digits is one, then zero. So we write the zero, and carry the one to the next column.
+404|The carried one appears only if both bits are one. So it is the AND gate, and we compute it with a Toffoli gate on a new qubit. It is called the carry.
+9404|The carry.
+405|And the digit that we write is the sum of the two bits, which we compute with the controlled NOT. So with two gates we have added two bits. The order matters: the carry first, because the second gate changes one of the two bits.
+406|In the next column we add three bits: two bits, and the carry that arrived. And so on, column after column, as we add on paper.
+407|Every circuit has two numbers. The width is the number of qubits. The depth is the number of steps that follow one another. Gates on different qubits act together in one step.
+9407|The width, and the depth.
+408|The depth is the time. A qubit keeps its state only for a short time. So a good circuit is one that ends before the state is spoiled.
+409|Now we put into the adding circuit something that an ordinary computer does not know: a qubit in a superposition of zero and one. What comes out?
+410|The gate acts on every term separately. So a superposition of the two sums comes out, each sum with its own input. But if we measure, we find only one of them. The benefit comes from interference, not from measurement alone.
+501|What do we want now? We want interference to survive after the computation. And here is a problem that an ordinary computer does not know.
+502|The adding circuit wrote a result that we want. But it also wrote every carry on the way, and we do not need those afterwards. We call these bits the garbage bits.
+9502|Garbage bits.
+503|In an ordinary computer we leave them or erase them, and that hurts nobody. But here, a garbage bit knows something about the input.
+504|Remember Lecture 1: if a trace is left in the world that tells which path was taken, the interference disappears. A garbage bit is a trace of this kind, and our own circuit left it.
+505|We see it in the smallest example. A qubit in the state zero, then Hadamard, then Hadamard. We saw that we always find zero, because the two amplitudes for one cancel each other.
+506|Now we write the bit on a second qubit between the two gates. The two amplitudes for one now go with two different states of the second qubit, so they do not cancel. And we find zero in only half of the runs.
+507|It does not help to ignore the second qubit, or to erase it. Erasure moves the trace to the atoms of the device, as it moved from the bead to the water around it. The trace is still in the world.
+508|So what is the solution? We let the circuit itself remove the trace. It is reversible, so we can run it backwards!
+509|This is Bennett's trick, from 1973. Three stages: we compute, then we copy the result to a new qubit, then we run the computation backwards. The third stage is called uncomputation.
+9509|Uncomputation.
+510|Imagine somebody who enters a maze with a thread. They lay the thread until they reach the treasure, and take it. Then they go back along the same path and wind up the thread. They have the treasure, and there is no thread in the maze.
+511|At the end we have the input as it was, the result, and every helper qubit back at zero. So no trace is left but the result itself.
+512|And copying the result is allowed here, because it is a bit in every term: zero or one. So this is a controlled NOT, and not a copy of an unknown state.
+513|Pause the video and think. Why do we copy the result before we run the computation backwards?
+514|Because running backwards takes everything back, and the result too goes back to zero. If we had not copied it, it would be lost.
+515|The cost is that the number of gates doubles. If the ordinary computation needs a million gates, the quantum one needs two million and a few. It does not grow exponentially.
+601|What do we want now? We want to build the Toffoli gate itself. Most devices know gates on two qubits only.
+602|And we proved a moment ago that the NOT and the controlled NOT are not enough. But a qubit can do something that a bit does not know: half a NOT!
+603|The NOT gate is half a turn about the x axis. So we take a gate that turns by a quarter of a turn only. We apply it twice, and we find the NOT. It is called the square root of NOT.
+9603|The square root of NOT.
+604|And we give it a condition, as we did with the NOT. If the control qubit is one, the target turns by a quarter of a turn. If it is zero, it does not turn.
+605|We use three conditions. A quarter turn forwards if a is one. A quarter turn forwards if b is one. And a quarter turn backwards if their sum is one.
+606|We add the turns. If only one of them is one: a quarter forwards and a quarter backwards, so nothing. If they are one and one, their sum is zero: a quarter and a quarter, that is a whole NOT!
+607|And this is the table of the Toffoli gate. We made it from five gates, each of them on two qubits: three gates that turn by a quarter with a condition, and two controlled NOTs that compute the sum and then return the qubit b to what it was.
+608|The physical meaning: there is no classical gate on one bit that stands in the middle of a NOT. The path from zero to one goes through superposition. And along this path we reached what gates on two bits cannot reach.
+701|What do we want now? We want to see this gate in real devices.
+702|In 2012 researchers in Zurich published a Toffoli gate on three superconducting qubits. They measured the fidelity, which we met in Lecture 6. It was 68.5 percent.
+703|And in 2023 researchers at Harvard reached a fidelity of about 98 percent. They arranged atoms in triangles, and then sent them one laser pulse.
+704|The three atoms of a triangle act on one another together, so we do not need five gates. One pulse flips the sign of one state out of eight. With two Hadamard gates it becomes a Toffoli gate.
+705|Pause the video and think. A quantum gate erases nothing. So does a quantum computer work without heat?
+706|No. The gates alone have no lower limit. But at the beginning of every computation we reset the qubits to zero, and this is erasure. And today's devices take far more energy than this limit, for the cooling and the microwaves.
+707|So the use of a quantum computer is not that it saves electricity. Reversibility is a condition that interference demands. And we will count the benefit in the number of steps.
+801|What do we want now? We want to test what we have written with programs that do not know our laws.
+802|The first test is for the bead and the water around it. Four thousand beads, pushed by the force of the light and hit at random by the atoms of the water. We wrote nothing about information in the program.
+803|When we erase, the heat approaches the logarithm of two. When we lower the barrier and raise it without erasing, it approaches zero! The difference between them is the bit that we lost.
+804|The second test is by counting. For three bits there are forty thousand three hundred and twenty reversible operations. The program tried all gates on two bits in every order, and it reached only one thousand three hundred and forty-four.
+805|Then we added the Toffoli gate, and it reached all of them. And no operation needs more than eight gates.
+806|The third test is for the adding circuit. We put one of the bits in a superposition, and then looked at the interference after the computation. With the garbage bits the interference disappeared. After uncomputation it returned completely.
+807|The fourth test is for three electrons in silicon, with the Schrödinger equation alone. The middle one feels its two neighbours. One pulse flips it if they are one and one, and does not flip it otherwise.
+901|This is the whole board. On it are three ideas that we want to stay with you.
+902|First: erasing one bit gives the world heat. Its physical meaning: the information does not disappear, it moves to the atoms of the water around it, and the entropy of the water grows by k times the logarithm of two.
+903|Second: the Toffoli gate computes everything without erasure. Its meaning: we keep the input and add the result to a new qubit, so we can always go back.
+904|Third: a garbage bit spoils the interference, so we run the computation backwards. Its physical meaning: two paths meet only if nothing is left in the world that tells them apart.
+905|Back to the ledger of debts. We said that uncomputation brings interference back. In Lecture 13 we see what we gain from this interference: the first quantum algorithm.
+907|Answer from memory. Why can we not make an AND gate from the controlled NOT alone?
+908|Because it only adds bits, and the AND gate multiplies them. The total of its four results is one, and not zero.
+909|And why is it not enough to erase the garbage qubit instead of running the computation backwards?
+910|Because erasure moves the trace to the device and does not remove it. So the interference stays lost.
+911|Today's papers are three. The first is from Lyon: the heat of erasing one bit. The second is by Bennett: running a computation backwards. The third is from Zurich: a Toffoli gate on a chip.
+912|In the next lecture we pay a debt from Lecture 3. The angles of rotation have no end, so how can a few gates be enough for every possible quantum operation?
+913|Until we meet again.

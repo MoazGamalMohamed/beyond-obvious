@@ -1,0 +1,64 @@
+# Lecture 10, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: الدارات الكمّيّة ومبدأ لانداور | الحوسبة الكمّيّة من الصفر، المحاضرة 10
+TITLE (en): Quantum circuits and Landauer's principle | Quantum Computing, Lecture 10
+
+في عام 2012، حبس باحثون في ليون كرة من السيليكا في الماء بضوء الليزر، وجعلوها بتًّا واحدًا، ثمّ محوه وقاسوا الحرارة. ومهما أبطأوا العمليّة، لم ينزل متوسّط الحرارة تحت حدّ معيّن. فمن أين يأتي هذا الحدّ؟ وكيف يحسب الحاسوب الكمّيّ كلّ شيء وهو لا يمحو؟
+
+ملفّ المحاضرة، وفيه البراهين كلّها وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/quantum-computing/10/
+
+هذه المحاضرة العاشرة من مقرّر كامل في الحوسبة الكمّيّة (quantum computing)، بالعربية الفصحى، من فوتون واحد إلى حدود البحث. نشرح كلّ كلمة في مكانها، وكلّ معادلة ومعناها الفيزيائيّ: نثبت مبدأ لانداور (Landauer's principle)، ثمّ نكتب المنطق من غير محو، ونجد أنّ بوّابة توفولي (Toffoli gate) وحدها تكفي لحساب كلّ دالّة. وبعد ذلك نبني دارة كمّيّة (quantum circuit) تجمع عددين، ونرى كيف تفسد البتّات المتبقّية التداخل (interference)، وكيف يعيده عكس الحساب (uncomputation). وأخيرًا نصنع توفولي من خمس بوّابات، ونراها في المختبر.
+
+ما تحتاج إليه: المحاضرات من الأولى إلى التاسعة، وتوزيع بولتزمان، والتكامل.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+A. Bérut et al., Nature 483, 187 (2012)
+A. Bérut, A. Petrosyan, S. Ciliberto, J. Stat. Mech. P06015 (2015)
+R. Landauer, IBM J. Res. Dev. 5, 183 (1961)
+Y. Jun, M. Gavrilov, J. Bechhoefer, Phys. Rev. Lett. 113, 190601 (2014)
+C. H. Bennett, IBM J. Res. Dev. 17, 525 (1973)
+T. Toffoli, Lecture Notes in Computer Science 85, 632 (1980)
+E. Fredkin, T. Toffoli, Int. J. Theor. Phys. 21, 219 (1982)
+A. Barenco et al., Phys. Rev. A 52, 3457 (1995)
+N. Yu, R. Duan, M. Ying, Phys. Rev. A 88, 010304(R) (2013)
+A. Fedorov et al., Nature 481, 170 (2012)
+S. J. Evered et al., Nature 622, 268 (2023)
+
+البرنامج الأوّل يحرّك آلاف الكرات في الماء، ولا يعرف القانون الذي نثبته. والثاني يعدّ كلّ العمليّات العكوسة على ثلاثة بتّات. والثالث يختبر التداخل قبل عكس الحساب وبعده. والرابع يحلّ معادلة شرودنغر لثلاثة إلكترونات. ثمّ نقارن أعدادها بقوانين السبّورة. الكرة والأجهزة في المشاهد مرسومة، وليست صورًا، وأحجامها ليست بمقياس واحد.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #الدارات_الكمية #فيزياء_الكم
+
+=== EN ===
+In 2012 researchers in Lyon held a bead of silica in water with laser light and made it one bit. Then they erased the bit and measured the heat. However slowly they worked, the average heat did not fall below a certain limit. Where does this limit come from? And how can a quantum computer compute everything although it never erases?
+
+The file of the lecture, with all proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/quantum-computing/10/
+
+This is the tenth lecture of a full course on quantum computing in standard Arabic with English captions, from one photon to the edge of research. Every word is explained where it first appears, and every equation with its physical meaning: we prove Landauer's principle, write logic that erases nothing, and find that the Toffoli gate alone is enough to compute every function. Then we build a quantum circuit that adds two numbers, see how the bits left over spoil interference, and how running the computation backwards (uncomputation) brings it back. At the end we make the Toffoli gate from five gates on two qubits and see it in the laboratory.
+
+What you need: Lectures 1 to 9, the Boltzmann distribution, an integral.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+A. Bérut et al., Nature 483, 187 (2012)
+A. Bérut, A. Petrosyan, S. Ciliberto, J. Stat. Mech. P06015 (2015)
+R. Landauer, IBM J. Res. Dev. 5, 183 (1961)
+Y. Jun, M. Gavrilov, J. Bechhoefer, Phys. Rev. Lett. 113, 190601 (2014)
+C. H. Bennett, IBM J. Res. Dev. 17, 525 (1973)
+T. Toffoli, Lecture Notes in Computer Science 85, 632 (1980)
+E. Fredkin, T. Toffoli, Int. J. Theor. Phys. 21, 219 (1982)
+A. Barenco et al., Phys. Rev. A 52, 3457 (1995)
+N. Yu, R. Duan, M. Ying, Phys. Rev. A 88, 010304(R) (2013)
+A. Fedorov et al., Nature 481, 170 (2012)
+S. J. Evered et al., Nature 622, 268 (2023)
+
+The first program moves thousands of beads in water and does not know the law that we prove. The second one counts all reversible operations on three bits. The third one tests interference before and after the computation runs backwards. The fourth one solves the Schrödinger equation for three electrons. Then we compare their numbers with the laws on the board. The bead and the devices are drawn, they are not pictures, and their sizes are not to one scale.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #quantumcircuits #Landauer
