@@ -1,91 +1,93 @@
-1|A small dot, and a circle. This is our zero, and this is our five. Every child can tell them apart.
-2|Today we write a network that reads handwriting. It gets ninety-eight of every hundred digits right, written by people whose hand it has never seen.
-3|Then we asked: where does it go wrong most often? The answer is strange. It sees a five, and says zero!
-4|How can it confuse a circle with a dot? Look at the zero we gave it. It is not a dot. It is a blob that fills the frame!
-5|Before the learning began, someone enlarged every digit until it filled the same box. So the size was lost. And what is lost before learning, learning cannot bring back.
-6|The network does not see what we wrote. It sees what we gave it. So we have three questions today. How do we train it in seconds?
-7|Which feature does each neuron inside it detect?
-8|And when should we not believe it?
-101|What do we want now? A cheaper step. In the last lecture, every step read sixty thousand pictures.
-102|When you cook soup and want to know how salty it is, you don't drink the pot! You stir it, then taste a spoonful.
-103|And the gradient is like the salt. It is an average. Each picture has its own gradient, and the gradient of the loss is the average of them all.
-104|So we take a hundred pictures chosen at random, and compute their average alone. Choosing at random is stirring the pot.
-105|Every picture has the same chance. So if we repeated the choice many times, the average would be the right gradient. This is called an unbiased estimate.
-106|How much do we err? We learned it in Lecture 7: the noise goes as one over the root of the number. A hundred times more pictures, only ten times more precision. A losing deal!
-107|A question. We have fifty thousand pictures. Either one exact step, or five hundred approximate steps. The cost is the same. Who wins?
-108|The exact one is still wrong in seventy-five of a hundred. The approximate one has reached three! Don't compute the direction to the last digit. Walk, then look.
-109|This is called stochastic gradient descent.
-110|The hundred is a mini-batch, and one pass over all the pictures is an epoch.
-111|A physicist has seen this before. A tiny grain in still water, pushed by the molecules from every side. This is called Brownian motion.
-161|It does not stop at the bottom. It trembles around it.
-112|And this trembling has a temperature. It grows with the size of the step, eta, which is called the learning rate.
-162|And it falls with the size of the batch. So if we want to come closer to the bottom, we cool down: we make eta smaller.
-201|What do we want now? To write the program from start to end. And we begin with honesty, before the weights.
-202|Fifty thousand pictures for training. Ten thousand for validation, to choose with. And ten thousand for the test, in a sealed envelope.
-203|We divide the people, not the pictures! If it saw your hand in training and we then tested it on your hand, the exam would be leaked.
-204|The network: seven hundred and eighty-four inputs, one for each point of the picture. Then a hundred and twenty-eight hidden neurons. Then ten outputs. About a hundred thousand parameters.
-254|They are all the weights and the biases of the network.
-214|And what is its loss? The cross entropy, from Lecture 9. So delta at every output is what it predicted, minus what is right.
-215|At the start it gives every answer a tenth. And the picture is a five. So we push the five up by nine tenths, and each of the other nine down by one tenth.
-216|And the deltas always sum to zero. Because the probabilities sum to one, like a conserved charge. What one answer gains, the others lose.
-205|The program: shuffle the pictures. Take a hundred. Compute the gradient with one backward pass, as we wrote in the last lecture. Step down. Repeat.
-206|Why a hundred and twenty-eight? We asked the validation set. With eight hidden neurons, it errs in three of a hundred. With this one, in fewer than two.
-207|And when do we stop? The training error falls toward zero. The validation error falls, then trembles. It is smallest at the thirteenth epoch. So we take the weights from there.
-208|Now we open the envelope. Once. Nineteen errors in every thousand. And the whole training took six seconds!
-211|And where are its errors? One number does not answer. So we put all its answers in a table. The row is what was written, and the column is what it said.
-212|This table is called the confusion matrix.
-213|On the diagonal are the right answers. Off it is the story of the errors. Sixteen fives it called zero. Fourteen threes it called two. So the errors are not a lottery. They are between two digits that look alike.
-209|These are its errors. Some of them puzzle even us! Others are clear to any eye. So why did it err? To know, we have to open the network itself.
-301|What do we want now? To see the feature that every hidden neuron detects. And we are lucky: it has as many weights as the picture has points. So we draw them as a picture!
-302|Gold is a positive weight: ink here raises the sum. Blue is a negative weight: ink here lowers it.
-303|But we see nothing but noise! These are the random weights that we started with. We subtract them, and what it has learned remains.
-304|And what is that? From the last lecture: every step adds to the weights a multiple of the input. And the input is a picture! So all it learned is a sum of pictures it has seen, some added and some subtracted.
-305|In the pictures there are fifty-seven dots that ink never touched. So their weights never moved. What it never saw, it learned nothing about.
-306|Look at this neuron. It detects ink in the middle. So its output is large in front of the zero, and zero in front of the five. This one detects an upright line. And this one the roof of the six.
-307|We did not write a single one of these features! But let us not flatter the picture: for most of the neurons we find no name for what they detect.
-308|A question. If we remove one hidden neuron, which digit does the network forget?
-309|Almost nothing! We remove a quarter of them, and the error becomes four in a hundred. Half of them, and it is thirteen. There is no neuron for the five. This is called a distributed representation.
-310|And what did the hidden layer do to the pictures? It moved the points, as we said with the staircase lamp. The digits were mixed together. Now each digit is closer to its own kind and further from the others.
-401|What do we want now? To fool it. Whoever does not know how their machine is fooled does not know what it learned.
-402|In the backward pass we stopped at the first weights. Let us go back one more step, to the picture itself. Then we know the derivative of the loss with respect to every point: if we make it a little brighter, does the loss grow or shrink?
-403|Now we change each dot by only one tenth of the way from black to white. In the direction that raises the loss.
-404|Here it is. We see a five. The network says: zero. And it gives it a probability of ninety-seven in a hundred!
-405|A question. If we changed every point by the same amount, but in a random direction, what would happen?
-406|Almost nothing. Three errors in a hundred. But on purpose, eighty-one! The same amount. So where is the secret?
-407|The secret is in the sum. A neuron adds the effect of seven hundred and eighty-four points. In a random direction, some raise the sum and some lower it. What remains is only proportional to the root of their number.
-408|On purpose, they all raise it together. So it is proportional to the whole number. We measured the difference in our network: twenty-one times!
-409|A physicist knows this. Light waves with random phases give a lamp. Waves with the same phase give a laser.
-410|This is what Goodfellow and his two colleagues said in 2014: the cause is that the network is nearly linear. Such a picture is called an adversarial example.
-501|What do we want now? To know its limits. And we begin with something that would not fool a child.
-502|We move the digit by two dots. We change nothing in it. And it errs in eighteen of a hundred. Four dots? Sixty-three!
-503|Because every neuron looks at a fixed place: is there ink at this dot? When the digit moves, it becomes a different picture that the neuron never saw.
-504|The cure? We train it on pictures that move. This is called data augmentation.
-505|Then the error at two dots falls below two. But it memorized each place on its own. Move the digit by six, and it is lost again. We want a neuron that does not care about the place. And we will build it!
-506|And the noise that fooled the ten neurons in Lecture 9? We give it to this network. It says: a zero. There the confidence was eighty-nine in a hundred. Here it is ninety-nine!
-507|So the hidden layer made it more confident, and did not make it know more. The softmax compares only the ten. And none of them is an answer that says: I do not know.
-511|So do we throw away all its confidence? We repeat the calibration test of Lecture 9. We gather the pictures to which it gave one and the same confidence, and count how many it got right.
-512|A question. The confidence of the ten neurons alone was lower than their share of right answers. What does the hidden layer do to this confidence?
-513|It became a little higher than its share of right answers. It said ninety-three, and was right on ninety. This is called overconfidence.
-517|Over all the pictures it says: ninety-eight and four tenths. And it is right in ninety-eight and one tenth.
-514|Why? If it is right on almost all the training pictures, one way remains to lower the loss: to raise its confidence. So the weights grow, and the confidence grows with them.
-519|And in many deep networks the overconfidence is larger.
-515|And the cure is one number that we know: temperature. We divide the scores by it before the softmax. The validation set chooses it: one and a tenth.
-518|So the confidence goes down, and not one answer changes. Because dividing by one number does not change the order.
-516|But the calibration only holds for what is like its data. Give it the noise once more: ninety-nine!
-508|So we allow it not to answer. If its confidence is below ninety-five in a hundred, it gives the picture to a person. It leaves six pictures in a hundred, and its error on the rest falls to a quarter of what it was.
-509|That is how it entered the banks. In 1998, LeCun and his colleagues wrote about a machine that reads millions of checks every day. What it doubts, a person reads.
-510|But this does not protect it from noise, nor from the adversarial example. It is sure in front of both. Confidence is one thing, and truth is another.
+1|In our numerals the zero is a small dot and the five is a circle. Every child can tell them apart.
+2|Today we write a network that recognises handwritten digits. Its answer is right for ninety-eight of every hundred pictures. And the people who wrote these digits are not the ones whose handwriting it was trained on.
+3|Its most frequent error is a strange one. The picture is a five, and the network answers: zero!
+4|How does it confuse a circle with a dot? Let us look at the zero in the training data. It is not a small dot. It is a large blob that fills the frame!
+5|The people who collected the pictures scaled every digit up or down until it filled the same square. So its true size was lost. And what is not in the data, the network cannot learn.
+6|The network learns from its data alone. And we have three questions today. How do we train it in seconds?
+7|Which features did its hidden layer learn?
+8|And when should we not trust its answer?
+101|What do we want now? To choose the number of pictures in every step. In the last lecture every step used sixty thousand pictures.
+102|In Lecture 8 we met a method that costs less: we compute the gradient of a few pictures, chosen at random. It is called stochastic gradient descent.
+103|The number of pictures in every step is called the batch size.
+104|If we want to know how salty the soup in the pot is, we do not drink all of it! We stir it, then we taste a spoonful. The spoonful is the batch, and the stirring is the random choice.
+105|The gradient of the batch differs from the full gradient. The difference between them is a vector: the gradient noise. We measured its length in our network. In a batch of ten pictures: twice the length of the full gradient! In a batch of a thousand: about twenty per cent of it.
+106|The batch grew a hundred times larger, and the noise became only ten times smaller. It is proportional to one over the root of the batch size, as we saw in Lecture 7.
+107|So which size do we choose? We give every method thirty thousand pictures. A step after every thousand pictures: the error is seven in a hundred. A step after every picture: less than three. So the small batch makes better use of the pictures.
+108|A question. Then why don't we always take a step after every picture?
+109|Because of the time. We put a hundred pictures in one matrix, and the calculation of the gradient becomes a matrix times a matrix. This is faster than a hundred separate calculations: about fifty times faster on our computer.
+110|The result: with batches of a hundred pictures, the error reaches three in a hundred in less than half a second. With one picture in every step it takes about six seconds. So we choose a hundred.
+111|What does the noise do near the minimum? The parameters keep moving around it at random, like a small grain in still water that is struck by the molecules from every side. This motion in water is called Brownian motion.
+112|The higher the temperature, the more the grain moves. In training, the variance grows with the learning rate eta, and falls with the batch size. So eta over the batch size plays the part of a temperature.
+162|To come closer to the minimum at the end of the training, we make this ratio smaller. Either we make eta smaller, or we make the batch larger.
+201|What do we want now? To write the program from beginning to end. We begin with the data: we divide it into three parts, as in Lecture 10.
+202|Fifty thousand pictures for training: from them we compute the parameters. Ten thousand for validation: with them we choose the number of neurons, and when to stop the training. And ten thousand for the test: we use them once, at the end.
+203|The people who wrote the digits are different in the three parts. If the handwriting of the same person appeared in both training and test, the network would look better than it is. This is called data leakage.
+204|The network: seven hundred and eighty-four inputs, one for every pixel of the picture. Then a hidden layer with a hundred and twenty-eight neurons. Then ten outputs, one for every digit. It has about a hundred thousand parameters.
+214|The softmax turns the ten outputs into probabilities, as in Lecture 9. And the loss is minus the logarithm of the probability of the correct answer. It is the cross entropy.
+264|Delta at every output, as in the last lecture: the probability given by the network minus the correct answer.
+215|An example. At the beginning of the training, the network gives every digit a probability of about one tenth. The picture is a five. So delta at the five is minus nine tenths, and at the others it is plus one tenth. The step goes against the sign: the sum of the five increases, and the other sums decrease.
+216|The sum of the ten values of delta is always zero, because the probabilities add up to one. This sum is conserved like electric charge: if the probability of one digit increases, the probabilities of other digits decrease.
+205|The program: we put the pictures in random order and take the first hundred. We compute their gradient with one forward pass and one backward pass. We take a step, then we take the next hundred. When all the pictures are finished, one epoch is finished.
+206|Why a hundred and twenty-eight hidden neurons? We compared the error on the validation set. With eight neurons: three in a hundred. With thirty-two: two. With a hundred and twenty-eight: less than two.
+207|When do we stop the training? The error on the training pictures decreases until it comes close to zero. On the validation set it decreases, then stays almost constant. Its smallest value is at the thirteenth epoch, so we take the parameters of that epoch. This is early stopping.
+208|And now the test set, once. Nineteen errors in every thousand pictures. And the whole training took six seconds!
+211|Which digit is confused with which? We put the numbers of the answers in a matrix. The row is the written digit, and the column is the answer of the network.
+212|It is called the confusion matrix.
+213|The correct answers are on the diagonal, and the errors are outside it. Sixteen pictures of the digit five got the answer zero. Fourteen pictures of the digit three got the answer two. So the most frequent errors are between two similar digits.
+209|These are pictures that the network got wrong. In some of them we ourselves cannot tell the digit! Others are clear to us. So why did it get the clear ones wrong? To find out, we look at the weights that it learned.
+301|What do we want now? To see the feature that each hidden neuron detects. For every pixel of the picture, this neuron has one weight. So we can draw its weights as a picture too!
+302|Gold is a positive weight: ink in this pixel increases the sum of the neuron. Blue is a negative weight: ink here decreases it.
+303|But we see only noise! The training began from random weights, and they are still in there. So we subtract the first weights, and what remains is the change made by the training.
+304|What is this change made of? The derivative of every weight is delta times its input, as in the last lecture. And the inputs are the picture. So the change of the weights is a sum of training pictures, each multiplied by a positive or a negative number.
+305|In the training pictures there are fifty-seven pixels that never have ink. Their input is always zero, so the derivatives of their weights are zero. These weights kept their first values.
+306|This neuron detects ink in the middle of the picture: its output is large for a picture of the zero, and very small for a picture of the five. This one detects a vertical line, like the line of the one. And this one detects the horizontal line at the top of the six. We call them feature detectors.
+307|We did not write a single one of these features. The network learned them from the examples. But for most of the hidden neurons, we cannot describe the feature in simple words.
+308|A question. If we remove one hidden neuron, how much does the error of the network increase?
+309|It hardly increases! If we remove a quarter of the hidden neurons, the error becomes four in a hundred. If we remove half of them, it becomes thirteen.
+359|So there is no single neuron for each digit. Every digit is represented by many neurons, and every neuron takes part in many digits. This is a distributed representation.
+310|What did the hidden layer do with the pictures? It gave every picture new coordinates, as in the staircase lamp. In the new coordinates, the pictures of the same digit are closer to each other, and farther from the pictures of the other digits.
+401|What do we want now? To test the network with a picture that we make so that it gets it wrong. Its error shows us how it computes its answer.
+402|In the backward pass we reached the weights of the first layer. We continue the calculation one step further, and find the derivative of the loss with respect to every pixel of the picture. Its sign answers a question: if we increase the value of this pixel a little, does the loss increase or decrease?
+403|Now we change every pixel a little: by one tenth of the difference between black and white. And in every pixel we take the sign that increases the loss.
+404|This is the new picture. We still see a five in it. But the answer of the network is zero, with a probability of ninety-seven per cent!
+405|A question. If we changed every pixel by the same amount, but with a sign chosen at random, would the network get it wrong as well?
+406|Its error hardly increases: about three of every hundred pictures. With the signs of the derivatives it is eighty-one! And the amount of change in every pixel is the same. So where does this difference come from?
+407|The change of the loss is a sum with one term for every pixel: its derivative times its change. There are seven hundred and eighty-four terms. If the signs are random, some terms cancel others. What remains is a sum proportional to the root of their number, as in a random walk.
+408|With the signs of the derivatives, all the terms are positive. None of them cancels another, and the sum is proportional to their number, not to its root. In our network this sum is twenty-one times larger!
+409|Physics has a well-known example: the light of a lamp. The phases of its waves are random, so the amplitude of their sum is proportional to the root of their number. The waves of a laser all have the same phase, so the amplitude is proportional to the number.
+410|In 2014 Goodfellow and two colleagues published this explanation: for small changes like these, the network is almost a linear function of its input. A picture made in this way is called an adversarial example.
+501|What do we want now? To know when we should not trust the answer of the network. We begin with a simple test: we shift the digit inside the picture.
+502|We shift it by two pixels, without changing its shape. The error becomes eighteen in a hundred. If we shift it by four pixels, it becomes sixty-three!
+503|Because every weight belongs to one fixed pixel. When the digit moves, the ink is in other pixels, with other weights. So the sum of every neuron changes.
+504|How do we improve it? We train it on shifted copies of the pictures, by one or two pixels, in every direction. This method is called data augmentation.
+505|At two pixels the error becomes less than two in a hundred. But it was not trained on larger shifts: at six pixels it gets more than half of the pictures wrong. We want a neuron that does not care about the place. We will build it in Lecture 15.
+506|For the second test we need a name. The largest of the ten probabilities that the network gives for a picture is called the confidence of the network.
+556|We give it the noise pictures of Lecture 9, which contain no digit. For almost all of them it answers: zero! And its mean confidence is ninety-seven per cent. For the ten neurons alone it was eighty-nine.
+507|So the hidden layer did not repair this. It increased the confidence in an answer that has no meaning. The reason is the one we gave in Lecture 9: the ten probabilities add up to one, and none of the answers is "this is not a digit".
+511|When the picture is a digit, can we trust these probabilities? We check the calibration as in Lecture 9: we take the pictures with nearly the same confidence, and compute the fraction of correct answers among them.
+512|A question. In Lecture 9 the confidence was slightly below the fraction of correct answers. How is it with the hidden layer: below or above?
+513|Slightly above. When the confidence is about ninety-three per cent, the answer is right in ninety of every hundred. This is called overconfidence.
+517|Over all the test pictures, the mean confidence is ninety-eight point four per cent. The fraction of correct answers is ninety-eight point one.
+514|Where does this excess come from? When almost all the training answers are right, the loss is still greater than zero. The training reduces it by making the weights larger. So the differences between the sums grow and the confidence increases, while the fraction of correct answers increases only a little.
+519|In many deep networks the overconfidence is larger than this.
+515|One number corrects it. In the Boltzmann distribution we divide the energy by the temperature. Here we divide the ten sums by a number that plays the part of the temperature, before the softmax. We choose it with the validation set: one and one tenth. The English name of the method is:
+518|The confidence decreases a little, and not one answer changes. Because dividing by a positive number does not change the order of the sums.
+516|But this correction helps only for pictures that resemble the training data. For the noise pictures the mean confidence is still ninety-six per cent!
+508|There is another method: we allow the network not to answer. If the confidence is below ninety-five per cent, a person reads the picture. That is six of every hundred pictures. And the error of the network on the rest becomes a quarter of what it was.
+509|The banks worked in this way. In 1998 LeCun and his colleagues published a paper about a network that read millions of cheques every day. A cheque for which its confidence did not reach the required limit was read by a person.
+510|But this limit does not catch the noise pictures or the adversarial examples. The confidence of the network is large for them too. How to detect them is still a subject of research today.
 601|This is the whole board. Let us return to our three questions.
-602|How do we train it in seconds? With small batches. A hundred random pictures, a step, then another hundred.
-603|What does each neuron detect? A feature that it gathered from the pictures it has seen. And the knowledge is distributed over all the neurons.
-604|When should we not believe it? When we show it what it has not seen. A digit that moved, or noise, or a picture made to fool it.
-605|And the thread that ties it together: the network knows only what is in its data. And it does not know that there is anything outside.
-606|We open the ledger of debts. Features that the network learns? Paid. The dead ReLU and the vanishing gradient are waiting. And we write a new debt: a neuron that does not care about the place.
-607|Close your notebook now. Three questions from memory.
-608|First: why do five hundred approximate steps beat one exact step?
-609|Second: a dot that no ink touched in all the training pictures. What happens to its weights? And why?
-610|Third: why is a change we can hardly see enough to fool it?
-611|If you answered in your own words, the lecture is yours. If you stumbled, you know which minute to go back to.
-612|In the lecture file you will find all the proofs, problems with their solutions, and the full program. Train your own network tonight. Six seconds!
-613|In the next lecture we ask: why does training sometimes succeed and sometimes collapse? And we cure the dead ReLU.
-614|Until then, if a machine tells you "I am sure", ask it: what have you seen before? Goodbye.
+602|How do we train the network in seconds? With batches of a hundred random pictures. We compute the gradient of the batch by multiplying matrices, take a step, and take the next batch.
+603|Which features did its hidden layer learn? Ink in the middle, a vertical line, and many features for which we find no simple description. And every digit is represented by many neurons.
+604|When should we not trust its answer? When the input differs from the training data: a shifted digit, or noise, or an adversarial example.
+605|The idea that ties this together: the network learns from its data alone. And a large confidence does not tell us that the picture resembles this data.
+606|The ledger of debts. The dead ReLU and the vanishing gradient: we will pay both in the next lecture. And a neuron that does not care about the place, from Lecture 2: for Lecture 15.
+607|Answer from memory. The batch becomes a hundred times larger. How many times smaller does the gradient noise become?
+608|Ten times. It is proportional to one over the root of the batch size.
+609|We shifted the digit by only two pixels, and the error of the network increased a lot. Why?
+610|Because every weight belongs to one fixed pixel. After the shift, the ink is in pixels with other weights.
+611|And why is a small change in every pixel enough to make an adversarial example?
+612|Because the signs are taken from the derivatives, so all the terms are positive. And their sum is proportional to the number of pixels, not to its root.
+613|With the lecture comes its file: all the proofs, the program, and the problems with their solutions. Train the network on your computer, then write digits in your own hand and test it with them.
+614|In Lecture 14 we ask: why does the training of a deep network succeed at one time, while at another time its loss grows without limit? And we find a solution for the dead ReLU and for the vanishing gradient.
+615|Until then, if a program gives you an answer with a large confidence, ask: does this question resemble its training data? Until we meet.

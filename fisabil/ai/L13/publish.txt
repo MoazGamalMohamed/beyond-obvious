@@ -1,14 +1,14 @@
 # Lecture 13, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
-TITLE: واثقة 97٪ وهي مخطئة! شبكة تقرأ خطّ اليد، ثمّ نخدعها | الذكاء الاصطناعي من الصفر، المحاضرة 13
-TITLE (en): 97% sure, and wrong! A network reads handwriting, then we fool it | AI from Zero, Lecture 13 (in Arabic)
+TITLE: لماذا تقرأ الشبكة الخمسة صفرًا؟ | الذكاء الاصطناعي من الصفر، المحاضرة 13
+TITLE (en): Why does the network read a five as zero? | AI from Zero, Lecture 13 (in Arabic)
 
-ندرّب شبكة تقرأ خطّ اليد في ستّ ثوان، فتصيب في 98 رقمًا من كلّ 100 كتبها أناس لم ترَ خطّهم. ثمّ نفتحها لنرى ماذا يسأل كلّ عصبون فيها، ثمّ نخدعها بتغيير لا نكاد نراه. فمتى نصدّقها؟
+ندرّب في ستّ ثوان شبكة تتعرّف إلى الأرقام المكتوبة باليد، فيكون جوابها صحيحًا في 98 من كلّ 100 صورة، كتبها أشخاص لم تتدرّب على خطّهم. ثمّ نرى الخصائص التي تعلّمتها طبقتها المخفيّة، ثمّ نصنع صورة نقرؤها خمسة، وجواب الشبكة عنها: صفر، باحتمال 97٪. فمتى لا نثق بجوابها؟
 
 ملفّ المحاضرة، وفيه البراهين كلّها والبرنامج والمسائل مع حلولها: https://fisabilalilm.com/ai/13/
 
-هذه المحاضرة الثالثة عشرة من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من عصبون واحد إلى نموذج لغويّ صغير تبنيه بنفسك. نبرهن لماذا تكفي مئة صورة بدل خمسين ألفًا (stochastic gradient descent)، ونقيس ضجيج الميل، ونرى لماذا يشبه التعلّم الحركة البراونيّة (Brownian motion)، ونقسم البيانات بأمانة إلى تدريب وتحقّق واختبار (training, validation, test)، ونرسم أوزان الشبكة صورًا، ونصنع مثالًا مخادعًا (adversarial example)، ونعلّم الشبكة أن تسكت حين تشكّ.
+هذه المحاضرة الثالثة عشرة من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من عصبون واحد إلى نموذج لغويّ صغير تبنيه بنفسك. نبرهن لماذا يتناسب ضجيج التدرّج مع واحد على جذر حجم الحزمة (batch size)، ونرى الشبه بين النزول التدرّجيّ العشوائيّ (stochastic gradient descent) والحركة البراونيّة (Brownian motion)، ونقسم البيانات إلى مجموعات للتدريب والتحقّق والاختبار (training, validation, test)، ونرسم أوزان الشبكة صورًا، ونصنع مثالًا عدائيًّا (adversarial example)، ونفحص معايرة الشبكة ونصلحها بعدد واحد (temperature scaling)، ونحوّل إلى إنسان الصور التي ثقة الشبكة فيها أقلّ من حدّ نختاره.
 
-ما تحتاج إليه: المحاضرات السابعة والتاسعة والحادية عشرة والثانية عشرة.
+ما تحتاج إليه: المحاضرات الثامنة والتاسعة والحادية عشرة والثانية عشرة.
 
 المحطّات:
 {CHAPTERS}
@@ -16,6 +16,7 @@ TITLE (en): 97% sure, and wrong! A network reads handwriting, then we fool it | 
 المصادر التي رجعنا إليها:
 I. J. Goodfellow, J. Shlens, C. Szegedy, Explaining and Harnessing Adversarial Examples, arXiv:1412.6572 (2014)
 Y. LeCun, L. Bottou, Y. Bengio, P. Haffner, Gradient-based learning applied to document recognition, Proc. IEEE 86, 2278 (1998)
+C. Guo, G. Pleiss, Y. Sun, K. Q. Weinberger, On Calibration of Modern Neural Networks, Proc. ICML, PMLR 70, 1321 (2017)
 S. Abdleazeem, E. El-Sherif, MADBase: Arabic handwritten digits, The American University in Cairo
 
 كلّ عدد في المحاضرة محسوب ببرامجها أو مأخوذ من مصدره، وصور الأرقام جُمعت في الجامعة الأمريكيّة بالقاهرة (MADBase).

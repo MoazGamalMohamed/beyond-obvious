@@ -1,18 +1,18 @@
-title | شبكة تقرأ خطّ اليد: ندرّبها ونفتحها ونخدعها | A network that reads handwriting: train it, open it, fool it
-question | شبكة تقرأ 98 رقمًا من كلّ 100 صحيحًا. ومع ذلك ترى الخمسة فتقول: صفر، وهي واثقة. فماذا تعلّمت حقًّا؟ | A network reads 98 of 100 digits correctly. Yet it sees a five and says zero, and it is sure. So what did it really learn?
-needs | الضجيج وجذر العدد من المحاضرة السابعة، والعظمى اللّيّنة من التاسعة، والشبكة من الحادية عشرة، والانتشار العكسيّ من الثانية عشرة | Noise and the square root from Lecture 7, softmax from Lecture 9, the network from Lecture 11, backpropagation from Lecture 12
-result | ميل مئة صورة بالقرعة يصيب في المتوسّط، وضجيجه ينقص مع جذر العدد (stochastic gradient descent) | The slope from a hundred pictures drawn by lot is right on average, and its noise falls with the square root of the number (stochastic gradient descent)
-result | الكرة ترتجف حول القاع، وحرارتها معدّل التعلّم مقسومًا على حجم الحزمة | The ball trembles around the bottom; its temperature is the learning rate over the batch size
-result | ثلاث مجموعات من أناس مختلفين: تدريب وتحقّق واختبار يُفتح مرّة واحدة | Three sets from different people: training, validation, and a test opened once
-result | ما يتعلّمه كلّ عصبون في الطبقة الأولى مجموع صور رآها، والمعرفة موزّعة على الجميع | What each neuron of the first layer learns is a sum of pictures it saw, and the knowledge is shared by all
-result | تغيير صغير متّفق في كلّ نقطة يجمع أثره، فيخدع الشبكة (adversarial example) | A small change that agrees in every dot adds up, and fools the network (adversarial example)
-result | ثقة الشبكة مقارنة بين عشرة أجوبة، لا شهادة على الحقيقة | The confidence of the network compares ten answers; it does not testify to the truth
-contents | النصّ الكامل مع أربع مبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with four theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
-code | تدريب شبكة 784-128-10 في ثوان، وقياس ضجيج الميل، ورسم الأوزان، وقطع العصبونات، وصنع الأمثلة المخادعة، وكلّ الأشكال | Training a 784-128-10 network in seconds, measuring the noise of the slope, drawing the weights, cutting neurons, making adversarial examples, and all figures
-chapter | اللغز: نقطة ودائرة | The puzzle: a dot and a circle
-chapter | ملعقة من القدر | A spoon from the pot
+title | شبكة تقرأ خطّ اليد: كيف ندرّبها، ومتى لا نثق بجوابها؟ | A network that reads handwriting: how to train it, and when not to trust its answer
+question | شبكة جوابها صحيح في 98 من كلّ 100 صورة. وأكثر أخطائها تكرارًا: المكتوب خمسة، وجوابها صفر. فماذا تعلّمت من بياناتها؟ | A network answers 98 of every 100 pictures correctly. Its most frequent error: a five is written, and it answers zero. So what did it learn from its data?
+needs | النزول التدرّجيّ العشوائيّ من المحاضرة الثامنة، والعظمى الليّنة والمعايرة من التاسعة، والشبكة من الحادية عشرة، والانتشار العكسيّ من الثانية عشرة | Stochastic gradient descent from Lecture 8, softmax and calibration from Lecture 9, the network from Lecture 11, backpropagation from Lecture 12
+result | تدرّج حزمة من 100 صورة مختارة عشوائيًّا يساوي في المتوسّط التدرّج الكامل، وطول ضجيجه يتناسب مع واحد على جذر حجم الحزمة (batch size) | The gradient of a batch of 100 pictures chosen at random equals the full gradient on average, and the length of its noise is proportional to one over the square root of the batch size
+result | البارامترات تتحرّك عشوائيًّا حول القيمة الصغرى، ودرجة الحرارة الفعّالة تتناسب مع معدّل التعلّم مقسومًا على حجم الحزمة (effective temperature) | The parameters move at random around the minimum, and the effective temperature is proportional to the learning rate divided by the batch size
+result | ثلاث مجموعات كتبها أشخاص مختلفون: للتدريب، وللتحقّق، وللاختبار مرّة واحدة في الآخر (training, validation, test) | Three sets written by different people: for training, for validation, and for one test at the end
+result | ما غيّره التدريب في أوزان عصبون مخفيّ مجموع صور التدريب، كلّ منها مضروبة في عدد. والتمثيل موزّع على عصبونات كثيرة (distributed representation) | What training changed in the weights of a hidden neuron is a sum of training pictures, each multiplied by a number. The representation is distributed over many neurons
+result | تغيّر صغير بإشارات المشتقّات يزيد الخسارة بمقدار يتناسب مع عدد الخانات، لا مع جذره (adversarial example) | A small change with the signs of the derivatives increases the loss in proportion to the number of pixels, not to its square root (adversarial example)
+result | الثقة الكبيرة لا تدلّ على أنّ الصورة تشبه بيانات التدريب. وعدد واحد يصلح المعايرة لصور تشبهها (temperature scaling) | A large confidence does not show that a picture resembles the training data. One number corrects the calibration for pictures that do (temperature scaling)
+contents | النصّ الكامل مع أربع مبرهنات وبراهينها، والأشكال، وتسع مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with four theorems and proofs, figures, nine problems with detailed solutions, a glossary with sources, references
+code | تدريب شبكة 784-128-10 في ثوان، وقياس ضجيج التدرّج، ورسم الأوزان، وحذف العصبونات، وصنع الأمثلة العدائيّة، وفحص المعايرة، وكلّ الأشكال | Training a 784-128-10 network in seconds, measuring the gradient noise, drawing the weights, removing neurons, making adversarial examples, checking the calibration, and all figures
+chapter | اللغز: المكتوب خمسة، والجواب صفر | The puzzle: a five is written, the answer is zero
+chapter | حجم الحزمة | The batch size
 chapter | البرنامج كلّه | The whole program
-chapter | نفتحها | We open it
-chapter | نخدعها | We fool it
-chapter | متى لا نصدّقها؟ | When not to trust it?
+chapter | خصائص الطبقة المخفيّة | The features of the hidden layer
+chapter | المثال العدائيّ | The adversarial example
+chapter | متى لا نثق بجوابها؟ | When not to trust its answer
 chapter | السبّورة كلّها | The whole board

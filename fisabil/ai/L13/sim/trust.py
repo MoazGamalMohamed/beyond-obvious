@@ -28,7 +28,7 @@ def best(s, y, lo=.2, hi=5.):
 
 T = best(sv, yV); one, two = bins(soft(st), t), bins(soft(st, T), t); p = soft(sv, T); mean = lambda s, y, T: (float((soft(s, T) * s).sum(0).mean()), float(s[y, np.arange(len(y))].mean()))
 R = dict(T=T, before=one, after=two, gap=[gap(one), gap(two)], loss=[loss(st, t, 1.), loss(st, t, T)], error=[float((st.argmax(0) != t).mean())] * 2, mean_c=[float(soft(st).max(0).mean()), float(soft(st, T).max(0).mean())], right=float((st.argmax(0) == t).mean()), rule=mean(sv, yV, T))
-q = np.random.default_rng(3); noise = q.uniform(size=(784, 10000)).astype(np.float32); sn = walk(W, b, noise)[1][-1].astype(float); R['noise'] = [float(np.median(soft(sn, u).max(0))) for u in (1., T)]
+q = np.random.default_rng(3); noise = q.uniform(size=(784, 10000)).astype(np.float32); sn = walk(W, b, noise)[1][-1].astype(float); R['noise'] = [float(np.median(soft(sn, u).max(0))) for u in (1., T)]; R['noise_mean'] = [float(soft(sn, u).max(0).mean()) for u in (1., T)]
 G = []
 
 
