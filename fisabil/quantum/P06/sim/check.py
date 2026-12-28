@@ -54,7 +54,17 @@ def factor():
         if shared(a, 35) > 1: continue
         L = ring(a, 35); r = len(L)
         if r % 2 == 0 and {shared(L[r // 2] - 1, 35) if L[r // 2] > 1 else 1, shared(L[r // 2] + 1, 35)} == {5, 7}: good.append(a)
-    L = ring(2, 35); R['factor'] = {'ring': L, 'order': len(L), 'middle': L[len(L) // 2], 'good': good, 'bases': sum(shared(a, 35) == 1 for a in range(1, 35))}
+    share = []                                                                                     # the same for other products of two primes: how many bases succeed
+    odd = [p for p in range(3, 40) if all(p % d for d in range(2, p))]
+    for i, p in enumerate(odd):
+        for q in odd[i + 1:]:
+            N = p * q; ok = all_ = 0
+            if N > 420: continue
+            for a in range(1, N):
+                if a % p == 0 or a % q == 0: continue
+                all_ += 1; S = ring(a, N); r = len(S); ok += r % 2 == 0 and S[r // 2] != N - 1
+            share.append([p, q, ok / all_])
+    L = ring(2, 35); R['factor'] = {'ring': L, 'order': len(L), 'middle': L[len(L) // 2], 'good': good, 'bases': sum(shared(a, 35) == 1 for a in range(1, 35)), 'share': share}
 
 
 def outcomes():
@@ -115,7 +125,12 @@ def distance():
         d, e = 1, 1e-2 * p / 1e-2; L = [[d, e]]
         while e > 1.0000001e-15: d += 2; e *= p / 1e-2; L.append([d, e])
         out[str(p)] = {'d': d, 'qubits': 2 * (d + 1) ** 2, 'curve': L}
-    R['distance'] = out
+    scan = []
+    for p in np.logspace(-4, math.log10(6e-3), 24):
+        d, e = 1, p
+        while e > 1.0000001e-15: d += 2; e *= p / 1e-2
+        scan.append([float(p), 2 * (d + 1) ** 2])
+    out['scan'] = scan; R['distance'] = out
 
 
 def message():
@@ -127,7 +142,7 @@ def message():
     R['message'] = {'message': found, 'order': r, 'with_factors': [f, up(31, f)], 'with_order': [g, up(31, g)], 'all_open': all(up(lock(m), 7) == m for m in range(33))}
 
 
-for f in (gcd, bases, factor, outcomes, waves, turns, leftover, errors, distance, message): f(); print('%-10s %5.1f s' % (f.__name__, time.time() - t0), str({k: v for k, v in list(R.values())[-1].items() if k not in ('curve', 'P')})[:600], flush=True)
+for f in (gcd, bases, factor, outcomes, waves, turns, leftover, errors, distance, message): f(); print('%-10s %5.1f s' % (f.__name__, time.time() - t0), str({k: v for k, v in list(R.values())[-1].items() if k not in ('curve', 'P', 'share', 'scan')})[:600], flush=True)
 B, F = R['bases'], R['factor'];
 R['table'] = {'gcd': [13, R['gcd']['gcd']], 'bases': [[4, 2, 2, 2], [len(B[a]['ring']) for a in (2, 4, 11, 14)]], 'factor': [[12, 18], [F['order'], len(F['good'])]], 'outcomes': [[6, 3, 2], [R['outcomes']['den'][m] for m in (427, 171, 256)]], 'waves': [[0, .25, .5, .75], R['waves']['turn']],
               'turns': [[(b - 2) % 8 for b in range(8)], R['turns']['plus6']], 'leftover': [[.5, .25, .5], [R['leftover'][k][0] for k in ('none', 'high', 'low')]], 'errors': [math.log(2) / 17640, R['errors']['p']], 'distance': [[1352, 15488], [R['distance'][k]['qubits'] for k in ('0.001', '0.005')]], 'message': [[4, 5], [R['message']['message'][0], R['message']['order']]]}

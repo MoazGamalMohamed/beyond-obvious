@@ -1,0 +1,28 @@
+title | مسائل محلولة 6: نفتح قفلًا صغيرًا بخوارزميّة شور | Solved problems 6: we open a small lock with Shor's algorithm
+question | أمامنا قفل عليه العدد 33، ورسالة مقفلة هي 31. ما الرسالة الأصليّة؟ وهل نقرأها من غير أن نحلّل العدد؟ | In front of us is a lock with the number 33 and a locked message, 31. What is the original message? And can we read it without factoring the number?
+lectures | 17 18
+needs | المحاضرتان السابعة عشرة والثامنة عشرة | Lectures 17 and 18
+result | القاسم المشترك الأكبر لعددين من 2048 بتًّا: 4096 خطوة على الأكثر، من غير أن نحلّل أيًّا منهما | The greatest common divisor of two numbers of 2048 bits: at most 4096 steps, without factoring either of them
+result | العدد 35 مع الأساس 2: الرتبة 12، ومنتصف الحلقة 29 يفصل بين العاملين 5 و7؛ وينجح 18 أساسًا من 24 | The number 35 with the base 2: the order is 12, and the middle of the ring, 29, separates the factors 5 and 7; 18 of 24 bases succeed
+result | نتيجتان من الدارة لا تكفي أيّ منهما وحدها قد تعطيان الرتبة معًا | Two results of the circuit, neither of which is enough alone, may give the order together
+result | البتّ المتبقّي يلغي التداخل إذا فرّق بين حالتين لهما الناتج نفسه، ولا يضرّ إذا كرّر ما في الناتج | A leftover bit destroys the interference if it tells apart two states with the same output; it does no harm if it repeats what the output already says
+result | دارة فيها 17 640 بوّابة تعمل بلا أيّ خطأ في نصف المرّات إذا كان خطأ البوّابة نحو 4 من كلّ 100 000 | A circuit of 17 640 gates runs without any error in half of the runs if about 4 gates in 100 000 fail
+result | كيوبت منطقيّ بخطأ واحد من مليون مليار: 1352 كيوبتًا إذا كان خطأ البوّابة واحدًا من ألف، و15 488 إذا كان خمسة من ألف | One logical qubit with an error of one in a million billion: 1352 qubits if the error of a gate is one in a thousand, 15 488 if it is five in a thousand
+result | من يجد الرتبة يقرأ الرسالة المقفلة من غير أن يعرف العاملين | Whoever finds the order reads the locked message without knowing the two factors
+code | برنامج يختبر الأجوبة العشرة من غير أن يستعمل قوانين الحلول: بالعدّ، وبتجربة كلّ الأسس وكلّ الرسائل، وبتطبيق البوّابات واحدة بعد الأخرى | A program that tests the ten answers without the formulas of the solutions: by counting, by trying all bases and all messages, and by applying the gates one after another
+chapter | قفل صغير | A small lock
+chapter | قاسم من غير عوامل | 1. A divisor without factors
+chapter | أيّ أساس ينجح؟ | 2. Which base succeeds?
+chapter | نحلّل 35 باليد | 3. We factor 35 by hand
+chapter | ثلاث نتائج من الدارة | 4. Three results of the circuit
+chapter | أربع موجات على حلقة | 5. Four waves on a ring
+chapter | نجمع ستّة، فنطرح اثنين | 6. We add six and subtract two
+chapter | أيّ بتّ يضرّ؟ | 7. Which bit does harm?
+chapter | كم خطأ نسمح به؟ | 8. How much error do we allow?
+chapter | كم كيوبتًا لكيوبت واحد؟ | 9. How many qubits for one qubit?
+chapter | نفتح القفل | 10. We open the lock
+chapter | ماذا بقي معنا؟ | What stays with us
+ref | P. W. Shor, Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer, SIAM J. Comput. 26, 1484 (1997). | https://doi.org/10.1137/S0097539795293172
+ref | R. L. Rivest, A. Shamir, L. Adleman, A method for obtaining digital signatures and public-key cryptosystems, Commun. ACM 21, 120 (1978). | https://doi.org/10.1145/359340.359342
+ref | S. Beauregard, Circuit for Shor's algorithm using 2n+3 qubits, Quantum Inf. Comput. 3, 175 (2003). | https://arxiv.org/abs/quant-ph/0205095
+ref | C. Gidney, M. Ekerå, How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits, Quantum 5, 433 (2021). | https://arxiv.org/abs/1905.09749

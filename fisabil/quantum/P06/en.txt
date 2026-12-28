@@ -1,0 +1,97 @@
+1|In front of us is a small lock. On it stands the number thirty-three. And beside it is a locked message, the number thirty-one.
+2|Everyone who sees the lock can lock a message with it. The known way to open it needs the two factors of the number.
+3|So what is the original message? And can we read it without factoring the number?
+4|This is the sixth session for solving problems, with ten problems on lectures seventeen and eighteen. Five on Shor's algorithm, four on its circuit, and the last one opens the lock.
+5|The rule is the same as before: after every question, pause the video and try to solve it on paper. Then continue, and compare your solution with ours.
+101|Problem one. We have two numbers: one thousand and one, and two hundred and twenty-one. We want their greatest common divisor, without factoring either of them.
+102|So how do we find it? And how many steps do we need at most, if each number has two thousand and forty-eight bits?
+103|The solution. We use Euclid's algorithm. We divide the large number by the small one and take the remainder. What divides both numbers divides the remainder too.
+104|The small number fits four times into one thousand and one, and one hundred and seventeen is left. Then we put the remainder in the place of the large number, and repeat.
+105|So we find one hundred and four, then thirteen. And one hundred and four is eight times thirteen, with no remainder. So the greatest common divisor is thirteen.
+106|And this method is fast. After every two steps the larger number is less than half of what it was, so it loses at least one bit.
+107|So with two thousand and forty-eight bits, about four thousand one hundred steps are enough. But if we try to divide by every number, then the number of trials alone has three hundred and nine digits!
+108|To sum up: finding the common divisor is easy, and finding the factors is hard. And Shor's algorithm takes us from the hard to the easy.
+201|Problem two. We want to factor fifteen with remainders. And we try four bases: two, four, eleven and fourteen.
+202|So what is the order of each base? And which of them give us the two factors?
+203|The solution. We start with one, and multiply by two time after time. We find two, then four, then eight, then sixteen, whose remainder is one. So the order is four.
+204|With four we return to one after two steps. And eleven squared is one hundred and twenty-one, whose remainder is one. So the order of each of them is two.
+205|Now we look at the middle of each ring. With two it is four. We subtract one, and we add one, and find three and five. And those are the two factors!
+206|With four we find the same middle. With eleven we find ten and twelve. And their common divisors with fifteen are five and three.
+207|But fourteen is like minus one. The middle of its ring is fourteen itself. We add one and find fifteen. And that does not help us.
+208|To sum up: the square of the middle always has the remainder one. So if the middle is not like minus one, it separates the two factors.
+301|Problem three. We factor the number thirty-five, and choose the base two.
+302|So what is the order? What are the two factors? And how many other bases succeed too?
+303|The solution. We double time after time: one, two, four, eight, sixteen, thirty-two. Then sixty-four, whose remainder is twenty-nine.
+304|We go on: twenty-three, eleven, twenty-two, nine, eighteen. Then thirty-six, whose remainder is one. So the order is twelve.
+305|The middle, after six steps, is twenty-nine. We subtract one, and the common divisor with thirty-five is seven. We add one, and the common divisor is five.
+306|So why did the middle separate them? Twenty-nine leaves the remainder one when we divide by seven. When we divide by five it leaves four, that is, minus one. So it has a different sign with each factor.
+307|There are twenty-four bases that share no factor with thirty-five. The theorem of lecture seventeen says that three quarters of them succeed, that is, eighteen bases.
+308|To sum up: the order gives us the middle of the ring. And it is the difference of its signs with the two factors that separates them.
+401|Problem four. We ran the circuit for the number twenty-one, with the base two and nine counting qubits. These are three results on the board, between zero and five hundred and eleven.
+402|So what does each result tell us about the order? And is a single result enough?
+403|The solution. We divide each result by five hundred and twelve. We find a fraction close to a simple fraction, whose denominator is the order or a divisor of it.
+404|The first result is eighty-five below five hundred and twelve. That is about one sixth. So the simple fraction is five sixths, and the denominator is six.
+405|We test it by multiplying. Two to the power six is sixty-four, whose remainder is one. So the order is six, and one result was enough!
+406|The second result is close to one third. So we try three. But two to the power three is eight, not one. The fraction was two over six, and then it was reduced.
+407|The third result is exactly one half, and it is not enough alone either. But the order is a multiple of three and a multiple of two. And the smallest number that meets both conditions is six.
+408|To sum up: every result gives us the order or a divisor of it. And two incomplete results may complete each other.
+501|Problem five. We return to the ring one, two, four, eight. At each number we draw its amplitude as an arrow. And every arrow is a quarter turn behind the one before it.
+502|So what does the gate that multiplies by two do to this state? There are four states of this kind, so what do we find if we add them?
+503|The solution. The gate moves every arrow to the next number. The arrow of one is now at two, and the arrow of eight is now at one.
+504|Now we compare at every number. The new arrow is a quarter turn ahead of the old one. So the state has not changed, it has only turned as a whole by a quarter turn. So it is an eigenstate, and its angle is one quarter.
+505|In the other three states every arrow lags by zero, by half a turn, or by three quarters. There are no others, because four steps together must make whole turns.
+506|We add the four states. At the number one all arrows point in the same direction, so the sum is large. At every other number they cancel each other, so the sum is zero.
+507|So the result is the number one alone. That is why Shor's circuit begins with the number one: it contains all the eigenstates, and we do not need to know any of them.
+508|To sum up: a single place on the ring is a superposition of all the waves. And a single wave is spread over all the places.
+601|Problem six. Now to the circuit. We have three qubits, and the number is written in them as angles, after the Fourier transform. We want to add six to it.
+602|So by how much does each qubit turn? And why do these same turns subtract two?
+603|The solution. Qubit number k turns by six over two to the power k of a turn. So the first makes three whole turns, and stays as it was.
+604|The second makes one turn and a half, so half a turn is what we see. The third makes three quarters of a turn.
+605|Now we subtract two. The first makes a whole turn backward, so it stays as it was. The second makes half a turn backward, which is the same as half a turn forward.
+606|The third makes a quarter turn backward, which is the same as three quarters forward. So the three angles are the same!
+607|The reason is that three qubits count to seven, and then return to zero. The difference between six and minus two is eight, a whole round. That is why the same circuit adds and subtracts.
+608|To sum up: the numbers in the register form a ring. And six steps forward are the same as two steps backward.
+701|Problem seven. The number is fifteen, the base is four, and we have two counting qubits. So the exponent runs from zero to three, and the remainders are one, four, one, four.
+702|One bit is left over in the circuit. In a first experiment it was a copy of the highest bit of the exponent. In a second experiment it was a copy of the lowest bit.
+703|So what is the probability of each result in each experiment? And which of the two bits destroys the interference?
+704|The solution. We begin without a leftover bit. The exponents zero and two have the same remainder, so their states interfere. And so do one and three.
+705|With the result zero the two arrows agree. With the result one there is half a turn between them, so one cancels the other. So we find zero in half of the runs, and two in the other half.
+706|Now the highest bit. It is zero with the exponent zero, and one with the exponent two. So it tells them apart, and no interference is left. And every result comes in a quarter of the runs.
+707|But the lowest bit is zero with both exponents. So it does not tell them apart, and no probability changes. It says what the remainder says: is the exponent even or odd.
+708|To sum up: a leftover bit destroys the interference if it tells apart two states with the same output. It does no harm if it repeats what is already in the output.
+801|Problem eight. Our circuit for the number thirty-five has seventeen thousand six hundred and forty gates. And every gate fails with a small probability, p.
+802|So which value of p lets the circuit work without any error in half of the runs? And are today's machines good enough?
+803|The solution. The probability that no error happens is one minus p, all to the power G, where G is the number of gates. And when p is small, this probability depends only on the product p times G.
+804|We want the probability to be one half. So p times G must equal the logarithm of two, about seven tenths.
+805|We divide by the number of gates, and find about four errors in every hundred thousand gates. Today's large machines fail about once in every thousand. So they are twenty-five times worse.
+806|But this is a safe estimate, because many errors do not change the result. In the simulation of lecture eighteen, about a quarter of the errors spoiled the result. So the gap becomes six times instead of twenty-five.
+807|Researchers also shorten the circuit. If there are ten times fewer gates, the allowed error is ten times larger. That is why we saw a small effect with this number in the experiment.
+808|To sum up: we multiply the error of a gate by the number of gates. If the product is much larger than one, the effect is lost.
+901|Problem nine. We make one logical qubit out of a group of physical qubits. And the size of the group is measured by a number that we call the code distance, d.
+9901|Code distance.
+902|The number of qubits is twice the square of d plus one. And when d grows by two, we multiply the logical error by a fixed ratio: the error of a gate over the threshold. And the threshold is about one in a hundred.
+903|We want one error in a million billion. So how many qubits do we need if the error of a gate is one in a thousand? And how many if it is five in a thousand?
+904|The solution. With one in a thousand, the ratio is one tenth. We begin with an error of about one in a hundred. So we multiply by one tenth thirteen times, and reach one in a million billion.
+905|This means that d is twenty-five, and the group has one thousand three hundred and fifty-two qubits. And that is the size that we saw in lecture eighteen.
+906|With five in a thousand, the ratio is only one half. So we need forty-four times, and d is eighty-seven. And the group has about fifteen thousand five hundred qubits.
+907|And if the error of a gate is two in a hundred, the ratio is two. The larger the group, the larger its error. The correction adds more errors than it repairs.
+908|To sum up: gates that are five times more precise save more than nine tenths of the qubits. So precision matters more than number.
+931|Problem ten, and here we return to the lock. Whoever wants to lock a message raises it to the power three, then takes the remainder after dividing by thirty-three. And the locked message is thirty-one.
+932|So what is the original message? We want to find it in two ways: once with the two factors, and once with the order alone.
+933|The solution. The two factors are three and eleven. We subtract one from each, multiply two by ten, and find twenty. And every exponent that is a multiple of twenty brings us back to one.
+934|So we look for a number that gives twenty and one when we multiply it by three. It is seven. So we raise the locked message to the power seven.
+935|Thirty-one is like minus two. And minus two to the power seven is minus one hundred and twenty-eight. We add one hundred and thirty-two, and find four. And that is the message!
+936|The second way: we take the locked message as a base, and find its order with Shor's algorithm. Minus two to the power five is minus thirty-two, whose remainder is one. So the order is five.
+937|Three times two is six, that is, five and one. So it is enough to raise the locked message to the power two. The square of minus two is four. We have read the message, and we did not need the two factors!
+938|To sum up: whoever finds orders reads the messages. The two factors are one way to the order, and not the only way.
+961|And we test our solutions with the computer. Every program repeats the problem step by step, by counting or by trying, and does not use the laws that we used.
+962|Our results are in the first column, and the computer's are in the second. They agree in all the problems.
+963|We return to the small lock. We opened it because repeated multiplication runs around a ring, and because interference reveals the length of this ring.
+964|The real lock has the same idea. But its circuit needs billions of gates, and there is no machine today that can run it.
+966|And we take four ideas with us for other problems. The first: when we look for a number that is hard to find, we look for a function that repeats, whose step reveals the number.
+967|The second: an incomplete result is not wrong. We combine two results, and test what comes out.
+968|The third: we look at every bit that stays in the circuit, and ask: does it tell apart two states that must interfere?
+969|The fourth: before we run any circuit, we multiply the error of a gate by the number of gates.
+970|In the notes of the two lectures there are sixteen problems, each with its full solution. Solve what you can, then compare.
+971|And in lecture nineteen we look for one thing in a list without any order. There is no ring in it and no step. So what does interference gain?
+972|Until our next meeting.

@@ -1,0 +1,74 @@
+# Problem session 6, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: كيف نقرأ رسالة مقفلة من غير المفتاح؟ عشر مسائل محلولة | الحوسبة الكمّيّة من الصفر، مسائل 6
+TITLE (en): How do we read a locked message without the key? | Quantum Computing, Problems 6 (in Arabic)
+
+أمامنا قفل صغير عليه العدد 33، وبجانبه رسالة مقفلة هي العدد 31. الطريقة المعروفة لفتحه تحتاج إلى عاملي العدد. فهل نستطيع أن نقرأ الرسالة من غير أن نحلّله؟ عشر مسائل على المحاضرتين السابعة عشرة والثامنة عشرة: خمس على خوارزميّة شور، وأربع على دارتها، والأخيرة تفتح القفل. نحلّها خطوة خطوة، ونشرح معنى كلّ نتيجة. وقد اختبرنا الأجوبة كلّها ببرامج لا تستعمل القوانين التي استعملناها في الحلول.
+
+بعد كلّ سؤال أوقفوا الفيديو وحاولوا، ثمّ قارنوا حلّكم بحلّنا.
+
+المسائل:
+1. قاسم مشترك من غير عوامل (Euclid's algorithm)
+2. أيّ أساس ينجح مع 15؟ (order finding)
+3. نحلّل العدد 35 باليد (factoring from the order)
+4. ثلاث نتائج من الدارة (continued fractions)
+5. أربع موجات على حلقة (eigenstates of modular multiplication)
+6. نجمع ستّة، فنطرح اثنين (addition with the quantum Fourier transform)
+7. أيّ بتّ متبقٍّ يلغي التداخل؟ (garbage bits, uncomputation)
+8. كم خطأ نسمح به؟ (gate errors)
+9. كم كيوبتًا لكيوبت منطقيّ واحد؟ (surface code, code distance)
+10. نفتح القفل بطريقتين (RSA)
+
+برنامج اختبار الأجوبة: https://fisabilalilm.com/quantum-computing/problems/6/
+
+ما تحتاج إليه: المحاضرتان 17 و18 من مقرّر الحوسبة الكمّيّة (quantum computing).
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+P. W. Shor, SIAM J. Comput. 26, 1484 (1997)
+R. L. Rivest, A. Shamir, L. Adleman, Commun. ACM 21, 120 (1978)
+S. Beauregard, Quantum Inf. Comput. 3, 175 (2003), arXiv:quant-ph/0205095
+C. Gidney, M. Ekerå, Quantum 5, 433 (2021), arXiv:1905.09749
+
+القفل والرسالة في المشاهد الأولى مرسومان. والعدد 33 صغير جدًّا، اخترناه للتعليم؛ أمّا الأقفال الحقيقيّة فأعدادها من 2048 بتًّا على الأقلّ.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Gymnopedie No. 1", "Meditation Impromptu 02", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #خوارزمية_شور #فيزياء_الكم
+
+=== EN ===
+In front of us is a small lock with the number 33, and beside it a locked message, the number 31. The known way to open it needs the two factors of the number. Can we read the message without factoring it? Ten problems on lectures 17 and 18: five on Shor's algorithm, four on its circuit, and the last one opens the lock. We solve them step by step and explain the meaning of every result. All answers were tested by programs that do not use the formulas of the solutions.
+
+After every question pause the video and try, then compare your solution with ours.
+
+The problems:
+1. A common divisor without factors (Euclid's algorithm)
+2. Which base succeeds with 15? (order finding)
+3. We factor 35 by hand
+4. Three results of the circuit (continued fractions)
+5. Four waves on a ring (eigenstates of modular multiplication)
+6. We add six and subtract two (addition with the quantum Fourier transform)
+7. Which leftover bit destroys the interference? (garbage bits, uncomputation)
+8. How much error do we allow? (gate errors)
+9. How many qubits for one logical qubit? (surface code, code distance)
+10. We open the lock in two ways (RSA)
+
+The program that tests the answers: https://fisabilalilm.com/quantum-computing/problems/6/
+
+What you need: lectures 17 and 18 of this course on quantum computing.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+P. W. Shor, SIAM J. Comput. 26, 1484 (1997)
+R. L. Rivest, A. Shamir, L. Adleman, Commun. ACM 21, 120 (1978)
+S. Beauregard, Quantum Inf. Comput. 3, 175 (2003), arXiv:quant-ph/0205095
+C. Gidney, M. Ekerå, Quantum 5, 433 (2021), arXiv:1905.09749
+
+The lock and the message of the first scenes are drawn. The number 33 is very small and was chosen for teaching; real locks use numbers of at least 2048 bits.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Gymnopedie No. 1", "Meditation Impromptu 02", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #shorsalgorithm #quantumphysics

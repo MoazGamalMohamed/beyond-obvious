@@ -1,0 +1,25 @@
+"""figs.py check.json OUTDIR: one figure with six of the ten tests: the formula of our solution as a line or an open bar, the program of sim/check.py as points.
+Symbols are those of the video: N, m, P, p, G, p_th, d."""
+import json, sys
+import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+R, OUT = json.load(open(sys.argv[1])), sys.argv[2]; B, O, G, V, K = '#0b5fa5', '#c4470f', '#17845a', '#6b3fa0', '#222222'
+plt.rcParams.update({'font.family': 'serif', 'font.serif': ['STIXGeneral', 'DejaVu Serif'], 'mathtext.fontset': 'stix', 'font.size': 11, 'axes.linewidth': .9, 'xtick.direction': 'in', 'ytick.direction': 'in', 'xtick.top': True, 'ytick.right': True,
+                     'xtick.minor.visible': True, 'ytick.minor.visible': True, 'xtick.major.size': 5, 'ytick.major.size': 5, 'legend.frameon': False, 'legend.fontsize': 9.5, 'legend.handlelength': 1.7, 'lines.linewidth': 1.4, 'lines.markersize': 4.6, 'savefig.bbox': 'tight', 'savefig.pad_inches': .03})
+f, A = plt.subplots(3, 2, figsize=(7.4, 8.6)); f.subplots_adjust(wspace=.32, hspace=.30); (a, b), (c, d), (e, g) = A; dots = dict(ls='none', mfc='none', mew=1.2)
+# (a) problem 1: steps of Euclid's algorithm for numbers of n bits: at most two for each bit; on average 12 (ln 2)^2 / pi^2 for each bit
+q = np.array(R['gcd']['curve']); x = np.array([12, 2700]); a.loglog(x, 2 * x, '-', c=K, label='at most $2n$'); a.loglog(x, 12 * np.log(2) ** 2 / np.pi ** 2 * x, '--', c=K, label=r'average $12(\ln 2)^2 n/\pi^2$'); a.loglog(q[:, 0], q[:, 3], 's', c=O, **dots, label='slowest pair'); a.loglog(q[:, 0], q[:, 1], 'o', c=B, **dots, label='200 random pairs'); a.set(xlim=(12, 2700), ylim=(5, 3e4), xlabel='bits of each number $n$', ylabel='steps of the division'); a.legend(loc='upper left')
+# (b) problem 3: bases that succeed for N = p q; with p - 1 = 2^u (odd), q - 1 = 2^v (odd), u <= v, the share that fails is (1 + (4^u - 1)/3) / 2^(u+v)
+two = lambda n: (n & -n).bit_length() - 1; q = R['factor']['share']; N = [s * t for s, t, _ in q]; th = [1 - (1 + (4 ** min(two(s - 1), two(t - 1)) - 1) / 3) / 2 ** (two(s - 1) + two(t - 1)) for s, t, _ in q]
+b.plot(N, th, '+', c=K, ms=8, mew=1, label='theorem'); b.plot(N, [s[2] for s in q], 'o', c=G, **dots, label='all bases tried'); b.plot([35], [.75], 'o', c=O, ms=9, mfc='none', mew=1.4, label='$N=35$: 18 of 24'); b.axhline(.5, c=O, lw=1, ls='--'); b.set(xlim=(0, 430), ylim=(.42, 1.22), yticks=(.5, .75, 1), xlabel='number $N$', ylabel='share of good bases'); b.legend(loc='upper right', ncol=1)
+# (c) problem 4: the results of the circuit near 427 for N = 21: 512 = 6 x 85 + 2, so two remainders appear 86 times and four 85 times
+m = np.arange(412, 433); s = lambda n, k: abs(np.exp(2j * np.pi * 6 * k * np.arange(n) / 512).sum()) ** 2; c.bar(m, [(2 * s(86, k) + 4 * s(85, k)) / 512 ** 2 for k in m], .6, color='#eef2f6', ec=K, lw=.9, label='arrows added'); c.plot(m, np.array(R['outcomes']['P'])[m], 'o', c=B, **dots, label='Fourier transform'); c.axvline(512 * 5 / 6, c=O, lw=1, ls='--', label=r'$512\times 5/6$'); c.set(xlim=(411.3, 432.7), ylim=(-.004, .175), xticks=(415, 420, 427), xlabel='result $m$', ylabel='$P$'); c.legend(loc='upper left')
+# (d) problem 7: the leftover bit
+u = np.arange(4)
+for w, k, col, l, t in ((-.27, 'none', B, 'no bit left', (.5, 0, .5, 0)), (0, 'low', G, 'lowest bit', (.5, 0, .5, 0)), (.27, 'high', O, 'highest bit', (.25,) * 4)): d.bar(u + w, t, .23, color='#eef2f6', ec=K, lw=.9); d.plot(u + w, R['leftover'][k], 'o', c=col, **dots, label=l)
+d.minorticks_off(); d.tick_params(axis='x', length=0); d.set(xlim=(-.6, 3.6), ylim=(-.03, .86), xticks=u, yticks=(0, .25, .5), xlabel='result', ylabel='$P$'); d.legend(loc='upper right')
+# (e) problem 8: no error in G gates
+q = np.array(R['errors']['curve']); x = np.logspace(-6, -3, 200); e.semilogx(x, np.exp(-x * R['errors']['G']), '-', c=K, label=r'$e^{-pG}$, $G=17\,640$'); e.semilogx(*q.T, 'o', c=B, **dots, label='$4\\times10^{5}$ runs'); e.plot([1e-6, 3.93e-5, 3.93e-5], [.5, .5, 0], c=O, lw=1, ls='--', label=r'$p=3.9\times10^{-5}$'); e.set(xlim=(1e-6, 1e-3), ylim=(-.03, 1.5), yticks=(0, .5, 1), xlabel='error of one gate $p$', ylabel='$P$ of no error'); e.legend(loc='upper right')
+# (f) problem 9: physical qubits for one logical qubit with an error of 1e-15
+q = np.array(R['distance']['scan']); x = np.logspace(-4, np.log10(6e-3), 200); g.loglog(x, 2 * (2 * 13 * np.log(10) / np.log(1e-2 / x)) ** 2, '-', c=K, label=r'$2\,(d+1)^2$, $d$ not rounded'); g.loglog(*q.T, 'o', c=B, **dots, label='$d$ grows step by step'); g.loglog([1e-3, 5e-3], [1352, 15488], 's', c=O, ms=8, mfc='none', mew=1.3, label='1352 and 15 488'); g.set(xlim=(8e-5, 8e-3), ylim=(2e2, 5e5), xlabel='error of one gate $p$', ylabel='qubits for one logical qubit'); g.legend(loc='upper left')
+for q, l, u, w in zip(A.ravel(), 'abcdef', (.90, .04, .90, .04, .04, .90), (.06, .90, .90, .90, .06, .06)): q.text(u, w, f'({l})', transform=q.transAxes, va='bottom', ha='left', fontsize=11.5)
+for x in ('pdf', 'png'): f.savefig(f'{OUT}/answers.{x}', dpi=250)
