@@ -1,0 +1,23 @@
+% sketch.tex: the two drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{6B3FA0}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K},ctl/.style={circle,fill=#1,inner sep=1.7pt},gate/.style={draw=#1,fill=white,text=#1,line width=1.1pt,minimum width=9mm,minimum height=7.5mm,inner sep=2pt},
+  pics/not/.style={code={\draw[#1] (0,0) circle (.17); \draw[#1] (-.17,0) -- (.17,0) (0,-.17) -- (0,.17);}},
+  pics/met/.style={code={\draw[draw=B,fill=white,line width=1.1pt] (-.5,-.4) rectangle (.5,.4); \draw[B] (-.3,-.15) arc (160:20:.32); \draw[B,->] (0,-.18) -- (.27,.24);}}}
+\newcommand{\ket}[1]{|#1\rangle}
+\begin{document}
+% 1 two copies of one qubit: the purity
+\begin{tikzpicture}
+\draw (0,1.4) node[left] {$\rho$} -- (4.6,1.4); \draw (0,0) node[left] {$\rho$} -- (4.6,0);
+\draw[G] (1.2,1.4) -- (1.2,-.17); \node[ctl=G] at (1.2,1.4) {}; \pic at (1.2,0) {not=G}; \node[gate=B] at (2.7,1.4) {$H$}; \pic at (4.6,1.4) {met}; \pic at (4.6,0) {met};
+\node[right] at (5.3,1.4) {$1$}; \node[right] at (5.3,0) {$1$}; \draw[K] (5.85,1.6) .. controls (6.1,1.6) and (5.9,.7) .. (6.2,.7) .. controls (5.9,.7) and (6.1,-.2) .. (5.85,-.2); \node[right] at (6.3,.7) {$P(\Psi^-)=\dfrac{1-\mathrm{Tr}\,\rho^2}{2}$};
+\end{tikzpicture}
+% 2 two rows of atoms
+\begin{tikzpicture}
+\foreach \y/\l in {0/b,2/a} {\draw[B] plot[domain=0:6,samples=121,smooth] (\x,{\y+.22*cos(360*\x)}); \foreach \i in {1,...,6} \fill[O] (\i-.5,\y+.0) circle (.2); }
+\foreach \i in {1,...,6} \draw[G,<->] (\i-.5,.5) -- (\i-.5,1.55);
+\node[left] at (-.1,2.1) {$a_i$}; \node[left] at (-.1,.1) {$b_i$}; \node[right,text=G] at (6.1,1.03) {$t=\dfrac{\pi}{4}\,\dfrac{\hbar}{J_y}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,418 @@
+% notes.tex: written notes of Lecture 12 (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الحوسبة الكمّيّة، المحاضرة 12}}\fancyhead[L]{\small\textarabic{الكلّ معلوم، والجزء عشوائيّ}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\newcommand{\Tr}{\operatorname{Tr}}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries الكلّ معلوم، والجزء عشوائيّ}\\[7pt]{\large الحوسبة الكمّيّة (\en{Quantum computing})، المحاضرة 12: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+حتّى الآن عرفنا حالة الكيوبت تمامًا، ورسمناها نقطة على سطح كرة بلوخ. واليوم نصف كيوبتًا لا نعرف حالته تمامًا. ونجد أنّ نصف الزوج المتشابك كذلك دائمًا، ولو عرفنا حالة الزوج كلّه.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.8cm}>{\raggedleft\arraybackslash}p{7.2cm}>{\raggedleft\arraybackslash}p{3.5cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+0 & ماذا وجدت تجربة هارفارد؟ & وضعنا اللغز: حالة الصفّ معروفة، وكلّ موقع عشوائيّ & كيف نصف ما لا نعرفه تمامًا؟\\
+1 & هل يفرّق قياس بين مصدرين؟ & مصدران مختلفان لهما المتوسّطات نفسها (المبرهنة \ref{thm:same}) & ما الوصف المشترك؟\\
+2 & كيف نكتب هذا الوصف؟ & مصفوفة الكثافة $\rho$ (المبرهنات من \ref{thm:rho} إلى \ref{thm:mix}) & وما $\rho$ لنصف زوج؟\\
+3 & ما حالة نصف زوج؟ & الأثر الجزئيّ: حالة مختلطة (المبرهنات من \ref{thm:trace} إلى \ref{thm:pure}) & أين يذهب التراكب؟\\
+4 & كيف يضيع الترابط؟ & يُضرب في تداخل حالتي الجسيم (المبرهنة \ref{thm:deco}) & كم بقي ممّا نعرفه؟\\
+5 & كم نعرف؟ & النقاوة والإنتروبيا (المبرهنات من \ref{thm:purity} إلى \ref{thm:both}) & كيف نقيس ذلك؟\\
+6 & كيف نقيس النقاوة؟ & بنسختين متساويتين (المبرهنتان \ref{thm:swap} و\ref{thm:parity}) & وماذا عن الذرّات؟\\
+7 & من أين جاءت العشوائيّة؟ & من التشابك بين المواقع (المبرهنة \ref{thm:row}) & هل يتّفق ذلك مع حساب لا يعرفه؟\\
+8 & ماذا يجد الحاسوب؟ & المصادر، وضياع الترابط، والنسختان، والذرّات & بمَ ينفعنا كلّ هذا؟ (المحاضرة 13)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: كرة بلوخ (المحاضرة 2)، والقياس في أيّ اتّجاه (المحاضرة 4)، وجدول السعات (المحاضرة 5)، وحالات بل (المحاضرتان 6 و7)، والبتّات المتبقّية (المحاضرة 10).
+
+\textbf{الرموز.} $X$ و$Y$ و$Z$ مصفوفات باولي (\en{Pauli matrices})، و$I$ مصفوفة الوحدة، و$\ket\pm=(\ket0\pm\ket1)/\sqrt2$. و$M^\dagger$ قرين المصفوفة $M$: نبدّل الصفوف والأعمدة ونأخذ المرافق (\en{conjugate transpose}). والأثر $\Tr M$ (\en{trace}) مجموع أعداد القطر. ونستعمل كثيرًا أنّ $\Tr(MN)=\Tr(NM)$، وأنّ $\Tr(M\ket\psi\bra\psi)=\bra\psi M\ket\psi$. و$\rho$ مصفوفة الكثافة، و$\vec r$ متّجه بلوخ، و$c$ الترابط، و$\lambda$ قيمة ذاتيّة لـ$\rho$ (\en{eigenvalue}). وكلّ لوغاريتم في الإنتروبيا أساسه $2$، فوحدتها البتّ.
+
+\section{لغز: الكلّ معلوم، والجزء عشوائيّ}\label{sec:puzzle}
+\want{أن نعرف ما الغريب في تجربة هارفارد.}
+في عام 2016 نشر فريق في جامعة هارفارد تجربة على ستّ ذرّات روبيديوم (\en{rubidium}) في صفّ من ستّة مواقع، والبعد بين كلّ موقعين متجاورين $680$ نانومترًا \cite{kaufman2016}. الضوء يصنع بين المواقع حواجز من الطاقة. في البداية الحواجز عالية، وفي كلّ موقع ذرّة واحدة. ثمّ خفضها الباحثون فجأة، فصارت الذرّات تنتقل من موقع إلى موقع. وكان الصفّ معزولًا عن كلّ ما حوله.
+
+\textbf{ما وجدوه.} (1) عدد الذرّات في موقع واحد يتغيّر من مرّة إلى مرّة، ونسبه نسب جسم ساخن. (2) لكنّ عشوائيّة الصفّ كلّه لم تزد: ما زالت حالته معروفة كما في البداية.
+
+\textbf{اللغز.} من يعرف كتابًا كلّه يعرف كلّ صفحة فيه. فكيف نعرف حالة الذرّات الستّ معًا، ولا نعرف حالة موقع واحد؟
+
+\section{الخطوة الأولى: مصدران لا يفرّق بينهما قياس}\label{sec:sources}
+\want{أن نصف كيوبتًا لا نعرف حالته تمامًا.}
+المصدر الأوّل يرمي قطعة نقد في كلّ مرّة، ثمّ يرسل $\ket0$ أو $\ket1$، ولا يخبرنا. والثاني يفعل ذلك مع $\ket+$ و$\ket-$. والثالث يرسل اتّجاهًا عشوائيًّا على كرة بلوخ. والحالة التي نعرفها تمامًا اسمها حالة نقيّة (\en{pure state})، والخليط من حالات باحتمالات اسمه حالة مختلطة (\en{mixed state}).
+\begin{thm}\label{thm:same}
+في كلّ اتّجاه قياس $\vec n$، تعطي المصادر الثلاثة النتيجتين باحتمال $\frac12$ لكلّ منهما.
+\end{thm}
+\begin{proof}
+من المحاضرة 4: إذا كان متّجه بلوخ (\en{Bloch vector}) $\vec r$، فمتوسّط النتائج $\pm1$ في الاتّجاه $\vec n$ هو المسقط $\vec n\cdot\vec r$. والمسقط خطّيّ، فمتوسّط الخليط هو مسقط متوسّط المتّجهات. للمصدر الأوّل $\frac12\hat z+\frac12(-\hat z)=0$. وللثاني $\frac12\hat x+\frac12(-\hat x)=0$. وللثالث متوسّط كلّ الاتّجاهات صفر، لأنّ كلّ متّجه يقابله متّجه معاكس له الاحتمال نفسه.
+\end{proof}
+والتراكب $\ket+$ ليس خليطًا: في اتّجاه $z$ يعطي النصف والنصف مثل المصدر الأوّل، لكنّه في اتّجاه $x$ يعطي $+1$ دائمًا.
+\mean{ما لا يفرّق بينه أيّ قياس، لا يجوز أن نصفه بوصفين مختلفين. ولا يفيد أن نأخذ مليون كيوبت: نحن نعرف المتوسّطات أدقّ فقط، وهي متساوية.}
+\nextstep{نريد صيغة واحدة فيها كلّ المتوسّطات، ولا شيء غيرها.}
+
+\section{الخطوة الثانية: مصفوفة الكثافة}\label{sec:rho}
+\want{أن نكتب كلّ ما نتوقّعه عن الكيوبت في مصفوفة واحدة.}
+\begin{thm}[مصفوفة الكثافة، \en{density matrix}]\label{thm:rho}
+مصدر يرسل $\ket{\psi_i}$ باحتمال $p_i$. نضع
+\begin{equation}\rho=\sum_ip_i\,\ket{\psi_i}\bra{\psi_i} .\label{eq:rho}\end{equation}
+فاحتمال النتيجة $\ket m$ في أيّ قياس، ومتوسّط أيّ كمّيّة $A$، وتأثير أيّ بوّابة $U$، هي
+\begin{equation}P(m)=\bra m\rho\ket m,\qquad\langle A\rangle=\Tr(\rho A),\qquad\rho\to U\rho U^\dagger .\label{eq:rule}\end{equation}
+\end{thm}
+\begin{proof}
+لحالة واحدة، قاعدة بورن (\en{Born rule}): $|\braket m{\psi_i}|^2=\braket m{\psi_i}\braket{\psi_i}m$. وفي الوسط عمود مضروب في صفّ، فهو مصفوفة. نضرب في $p_i$ ونجمع. و$\bra m$ و$\ket m$ لا يتغيّران من حدّ إلى حدّ، فنخرجهما من المجموع، ويبقى $\rho$ في الوسط. و$A=\sum_ma_m\ket m\bra m$، فمتوسّطها $\sum_ma_m\bra m\rho\ket m=\Tr(\rho A)$. والبوّابة تنقل كلّ $\ket{\psi_i}$ إلى $U\ket{\psi_i}$، وكلّ $\bra{\psi_i}$ إلى $\bra{\psi_i}U^\dagger$.
+\end{proof}
+ولكيوبت واحد
+\begin{equation}\rho=\begin{pmatrix}P(0)&c\\c^*&P(1)\end{pmatrix}.\label{eq:four}\end{equation}
+على القطر احتمالا $0$ و$1$. وخارج القطر الترابط $c$ (\en{coherence}). للحالة $\alpha\ket0+\beta\ket1$ نجد $c=\alpha\beta^*$، ففيه الطور النسبيّ. ولـ$\ket+$ الأعداد الأربعة كلّها $\frac12$، ولخليط $\ket0$ و$\ket1$ نجد $c=0$. فالفرق كلّه في الترابط.
+
+\begin{thm}[أيّ مصفوفة هي حالة؟]\label{thm:valid}
+المصفوفة $\rho$ تصف مصدرًا ما، إذا وفقط إذا كانت $\rho=\rho^\dagger$، و$\Tr\rho=1$، و$\bra m\rho\ket m\ge0$ لكلّ $\ket m$.
+\end{thm}
+\begin{proof}
+من \eqref{eq:rho}: كلّ حدّ $\ket\psi\bra\psi$ يساوي قرينه وأثره $\braket\psi\psi=1$، ومجموع $p_i$ واحد. و$\bra m\rho\ket m$ مجموع أعداد غير سالبة. وفي الاتّجاه الآخر: كلّ مصفوفة تساوي قرينها لها قاعدة متعامدة من المتّجهات الذاتيّة، $\rho=\sum_k\lambda_k\ket{e_k}\bra{e_k}$. والشرط الثالث يعطي $\lambda_k=\bra{e_k}\rho\ket{e_k}\ge0$، والثاني يعطي $\sum_k\lambda_k=1$. فالأعداد $\lambda_k$ احتمالات، والمصدر الذي يرسل $\ket{e_k}$ باحتمال $\lambda_k$ له هذه المصفوفة.
+\end{proof}
+\begin{thm}[داخل كرة بلوخ]\label{thm:ball}
+لكلّ حالة كيوبت متّجه $\vec r=(r_x,r_y,r_z)$ واحد، طوله $|\vec r|\le1$، بحيث
+\begin{equation}\rho=\tfrac12\left(I+r_xX+r_yY+r_zZ\right)=\frac12\begin{pmatrix}1+r_z&r_x-\ii r_y\\r_x+\ii r_y&1-r_z\end{pmatrix},\label{eq:bloch}\end{equation}
+و$r_x=\langle X\rangle$ و$r_y=\langle Y\rangle$ و$r_z=\langle Z\rangle$. والحالة نقيّة إذا وفقط إذا كان $|\vec r|=1$.
+\end{thm}
+\begin{proof}
+مصفوفة $2\times2$ تساوي قرينها فيها أربعة أعداد حقيقيّة، وأثرها $1$، فيبقى ثلاثة، وهي $\vec r$. و$\Tr(XY)=0$ ومثلها الباقي، و$\Tr X^2=2$، فمن \eqref{eq:rule}: $\langle X\rangle=r_x$. ومجموع القيمتين الذاتيّتين $1$، وحاصل ضربهما هو المحدّد $\det\rho=\frac14(1-r_z^2-r_x^2-r_y^2)$. إذن
+\begin{equation}\lambda_\pm=\tfrac12\left(1\pm|\vec r|\right),\label{eq:lam}\end{equation}
+ولا تكون سالبة إذا وفقط إذا كان $|\vec r|\le1$. وعند $|\vec r|=1$ تكون إحداهما $1$ والأخرى $0$، فـ$\rho=\ket{e_+}\bra{e_+}$ حالة نقيّة. وحين يكون $|\vec r|<1$ فالقيمتان موجبتان، والخليط فيه حالتان على الأقلّ.
+\end{proof}
+فالترابط هو $c=\frac12(r_x-\ii r_y)$: بعد المتّجه عن المحور $z$. وفي مركز الكرة $\rho=\frac12I$، ولا نعرف شيئًا عن الكيوبت.
+\begin{thm}[كلّ طرق التحضير]\label{thm:mix}
+الخليطان $\{p_i,\ket{\psi_i}\}$ و$\{q_j,\ket{\phi_j}\}$ لهما المصفوفة $\rho$ نفسها، إذا وفقط إذا وُجدت مصفوفة واحديّة $W$ بحيث $\sqrt{p_i}\ket{\psi_i}=\sum_jW_{ji}\sqrt{q_j}\ket{\phi_j}$. وإذا اختلف عدد الحالات أضفنا أصفارًا.
+\end{thm}
+\begin{proof}
+نضع $\sqrt{p_i}\ket{\psi_i}$ أعمدة في مصفوفة $M$، و$\sqrt{q_j}\ket{\phi_j}$ أعمدة في $N$. فالخليط الأوّل $\rho=MM^\dagger$، والثاني $\rho=NN^\dagger$، والشرط هو $M=NW$. إذا كان $M=NW$ فـ$MM^\dagger=NWW^\dagger N^\dagger=NN^\dagger$. وفي الاتّجاه الآخر نكتب كلًّا من $M$ و$N$ بالتفكيك إلى قيم مفردة (\en{singular value decomposition}). قيمهما المفردة جذور قيم $\rho$ الذاتيّة، ومتّجهاتهما اليسرى متّجهات $\rho$ الذاتيّة، فهي متساوية: $M=ED V_1^\dagger$ و$N=EDV_2^\dagger$. إذن $M=N\,V_2V_1^\dagger$.
+\end{proof}
+مثال: $\ket\pm$ من $\ket0$ و$\ket1$ بالمصفوفة $H$، وهي واحديّة، والاحتمالات كلّها $\frac12$. وهذه هي المبرهنة \ref{thm:same} مرّة أخرى.
+\mean{مصفوفة الكثافة لا تخبرنا كيف حُضّر الكيوبت، لأنّ هذا لا يُقاس. إنّها تخبرنا بكلّ ما سنجده.}
+\nextstep{عندنا الآن لغة للحالات المختلطة. فنرجع إلى السؤال الذي بقي من المحاضرة 11: نصف زوج متشابك.}
+
+\section{الخطوة الثالثة: نصف زوج}\label{sec:half}
+\want{أن نجد مصفوفة كثافة الكيوبت الأوّل، إذا ضاع الثاني.}
+نكتب حالة الكيوبتين بجدول السعات من المحاضرة 5: $\ket\psi=\sum_{a,k}A_{ak}\ket a\ket k$. الصفوف للكيوبت الأوّل، والأعمدة للثاني. والعمود $k$ هو $\ket{c_k}=\sum_aA_{ak}\ket a$.
+\begin{thm}[الأثر الجزئيّ، \en{partial trace}]\label{thm:trace}
+كلّ قياس على الكيوبت الأوّل وحده نتائجه من المصفوفة
+\begin{equation}\rho_1=\sum_k\ket{c_k}\bra{c_k}=AA^\dagger ,\label{eq:trace}\end{equation}
+وهي لا تتغيّر مهما فعلنا بالكيوبت الثاني.
+\end{thm}
+\begin{proof}
+احتمال أن نجد $m$ في الأوّل و$k$ في الثاني هو $|\braket m{c_k}|^2$. ونحن لا نرى $k$، فنجمع:
+$$P(m)=\sum_k\braket m{c_k}\braket{c_k}m=\bra m\rho_1\ket m .$$
+وعنصر الصفّ $a$ والعمود $b$ في $\rho_1$ هو $\sum_kA_{ak}A_{bk}^*$، وهذا $AA^\dagger$. وبوّابة $V$ على الثاني تجعل $A\to AV^T$، فنجد
+$$AA^\dagger\to AV^TV^*A^\dagger=AA^\dagger,\qquad V^TV^*=(V^\dagger V)^T=I .$$
+وقياس الثاني في أيّ اتّجاه هو بوّابة ثمّ قراءة، والقراءة هي الجمع على $k$ نفسه.
+\end{proof}
+وهذه هي مبرهنة امتناع إرسال الإشارة (\en{no-signalling}) من المحاضرة 7 مرّة أخرى، ولأيّ حالة.
+
+\textbf{زوج بل.} $A=\frac1{\sqrt2}I$، فـ$\rho_1=\frac12I$: مركز الكرة. نعرف حالة الزوج تمامًا، ولا نعرف شيئًا عن نصفه. وإذا قاس أحد الكيوبت الثاني في اتّجاه $z$ صار الأوّل مثل المصدر الأوّل، وإذا قاسه في اتّجاه $x$ صار مثل الثاني، ولا فرق بينهما (المبرهنة \ref{thm:same}).
+
+\textbf{مثال السبّورة.} $\ket\psi=(\ket{00}+\ket{01}+\ket{11})/\sqrt3$. العمودان $(1,0)$ و$(1,1)$، وكلّ منهما على $\sqrt3$:
+\begin{equation}\rho_1=\frac13\begin{pmatrix}1&0\\0&0\end{pmatrix}+\frac13\begin{pmatrix}1&1\\1&1\end{pmatrix}=\frac13\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad\vec r=\left(\tfrac23,0,\tfrac13\right),\quad|\vec r|=\tfrac{\sqrt5}3=0.75 .\label{eq:ex}\end{equation}
+\begin{thm}[تفكيك شميت، \en{Schmidt decomposition}]\label{thm:schmidt}
+كلّ حالة نقيّة لنظامين تُكتب
+\begin{equation}\ket\psi=\sum_k\sqrt{\lambda_k}\,\ket{u_k}\ket{v_k},\label{eq:schmidt}\end{equation}
+والحالات $\ket{u_k}$ متعامدة، و$\ket{v_k}$ متعامدة. والأعداد $\lambda_k$ هي القيم الذاتيّة لـ$\rho_1$ ولـ$\rho_2$ معًا.
+\end{thm}
+\begin{proof}
+نفكّك الجدول إلى قيم مفردة: $A=UDV^T$، حيث $U$ و$V$ واحديّتان و$D$ قطريّة وفيها $\sqrt{\lambda_k}\ge0$. نضع $\ket{u_k}$ العمود $k$ من $U$، و$\ket{v_k}$ العمود $k$ من $V$، فنجد \eqref{eq:schmidt}. ومن \eqref{eq:trace}: $\rho_1=\sum_k\lambda_k\ket{u_k}\bra{u_k}$. وإذا بدّلنا النظامين وجدنا $\rho_2=\sum_k\lambda_k\ket{v_k}\bra{v_k}$.
+\end{proof}
+\begin{thm}[ما نعرفه تمامًا لا يتشابك]\label{thm:pure}
+(1) في حالة نقيّة لكيوبتين، $\rho_1$ نقيّة إذا وفقط إذا كانت الحالة حاصل ضرب $\ket u\ket v$. (2) وكلّ حالة مختلطة $\rho$ هي نصف حالة نقيّة لزوج أكبر.
+\end{thm}
+\begin{proof}
+(1) $\rho_1$ نقيّة يعني أنّ $\lambda$ واحدة تساوي $1$ والباقي صفر، وعندئذ في \eqref{eq:schmidt} حدّ واحد. والعكس واضح. (2) نكتب $\rho=\sum_k\lambda_k\ket{e_k}\bra{e_k}$، ونختار $\ket\psi=\sum_k\sqrt{\lambda_k}\ket{e_k}\ket k$. فمن \eqref{eq:trace} نصفها الأوّل $\rho$.
+\end{proof}
+\mean{الأثر الجزئيّ لا يحذف الكيوبت الثاني، بل يجمع احتمالات كلّ ما لا نراه. والجزء الثاني من المبرهنة يقول: لا نستطيع أن نفرّق بين كيوبت لا نعرف كيف حُضّر، وكيوبت متشابك مع شيء ضاع.}
+\nextstep{الكيوبت الحقيقيّ تمرّ بجانبه جسيمات كثيرة، ولا نقيسها. فماذا يحدث لتراكبه؟}
+
+\section{الخطوة الرابعة: أين يذهب التراكب؟}\label{sec:deco}
+\want{أن نحسب كيف يفقد الكيوبت ترابطه حين لا يكون معزولًا.}
+كيوبت في $\alpha\ket0+\beta\ket1$ يمرّ بجانبه جسيم. الجسيم لا يغيّر $\ket0$ ولا $\ket1$، لكنّ حالته بعد المرور تتبع حالة الكيوبت: $\ket{e_0}$ أو $\ket{e_1}$. فالحالة كلّها $\alpha\ket0\ket{e_0}+\beta\ket1\ket{e_1}$.
+\begin{thm}[فقدان الترابط، \en{decoherence}]\label{thm:deco}
+بعد الجسيم، قطر $\rho$ لا يتغيّر، والترابط يُضرب في الضرب الداخليّ:
+\begin{equation}c\to c\,\braket{e_1}{e_0} .\label{eq:deco}\end{equation}
+وبعد $n$ جسيمًا، $c\to c\prod_{j=1}^n s_j$، حيث $s_j=\braket{e_1^{(j)}}{e_0^{(j)}}$ و$|s_j|\le1$. وإذا مرّت الجسيمات عشوائيًّا بمعدّل $\Gamma$، ولكلّ منها العدد الحقيقيّ $s$ نفسه، فمتوسّط الترابط
+\begin{equation}c(t)=c(0)\,\ee^{-t/T_2},\qquad\frac1{T_2}=\Gamma\,(1-s).\label{eq:T2}\end{equation}
+\end{thm}
+\begin{proof}
+نجمع على قاعدة متعامدة $\ket k$ للجسيم. الترابط هو $\sum_k\alpha\braket k{e_0}\,\beta^*\braket{e_1}k=\alpha\beta^*\braket{e_1}{e_0}$، لأنّ $\sum_k\ket k\bra k=I$. وعلى القطر $|\alpha|^2\braket{e_0}{e_0}=|\alpha|^2$. وحالة $n$ جسيمًا حاصل ضرب، والضرب الداخليّ لحاصل ضرب هو حاصل ضرب الأعداد. وأخيرًا، في زمن صغير $\dd t$ يمرّ جسيم باحتمال $\Gamma\,\dd t$، فيتغيّر المتوسّط: $\dd c=-\Gamma(1-s)\,c\,\dd t$، وحلّها \eqref{eq:T2}.
+\end{proof}
+على كرة بلوخ يقترب المتّجه من المحور $z$ ويبقى ارتفاعه $r_z$ كما هو. وفي الحدّين: إذا كان $s=1$ فالجسيم لا يعرف شيئًا، والترابط باق. وإذا كان $s=0$ فالجسيم يعرف الحالة تمامًا، والترابط صفر. وهكذا أفسدت البتّات المتبقّية التداخل في المحاضرة 10.
+
+\textbf{مثال: جسيم واحد له لفّ مغزليّ (\en{spin}).} نأخذ طاقة التفاعل $\frac{\hbar g}2Z\otimes Z$، والجسيم في البداية في $\ket+$. فيدور إلى جهة إذا كان الكيوبت $\ket0$، وإلى الأخرى إذا كان $\ket1$: $\ket{e_0}=\ee^{-\ii gtZ/2}\ket+$ و$\ket{e_1}=\ee^{+\ii gtZ/2}\ket+$. إذن
+\begin{equation}\braket{e_1}{e_0}=\bra+\ee^{-\ii gtZ}\ket+=\cos gt .\label{eq:cos}\end{equation}
+يضيع الترابط عند $gt=\frac\pi2$، ثمّ يعود كاملًا عند $gt=\pi$. ومع جسيمات كثيرة، لكلّ منها $g$ مختلف، يبقى حاصل الضرب صغيرًا، لأنّها لا تعود كلّها في وقت واحد.
+\mean{لم يختف الترابط من العالم. فالحالة كلّها ما زالت نقيّة، والتراكب صار بين الكيوبت والجسيمات معًا. ولكي نراه يجب أن نجمع الجسيمات كلّها ونقيسها مع الكيوبت، وهذا لا يمكن عمليًّا.}
+\textbf{ما لا تقوله هذه المبرهنة.} هي تفسّر لماذا لا نرى تداخلًا في الأجسام الكبيرة \cite{zurek2003}. لكنّها لا تخبرنا أيّ نتيجة سنجد في المرّة الواحدة: ما زال $P(m)$ احتمالًا.
+\nextstep{كلّ جسيم يُنقص ما نعرفه عن الكيوبت. فنريد عددًا يقيس ذلك.}
+
+\section{الخطوة الخامسة: كم نعرف؟}\label{sec:entropy}
+\want{عددًا واحدًا يقول كم نعرف عن الحالة.}
+\begin{thm}[النقاوة، \en{purity}]\label{thm:purity}
+\begin{equation}\Tr\rho^2=\sum_k\lambda_k^2=\frac{1+|\vec r|^2}2\quad\text{\textarabic{(لكيوبت)}}.\label{eq:purity}\end{equation}
+ولنظام له $d$ حالة أساسيّة: $\frac1d\le\Tr\rho^2\le1$. والقيمة $1$ للحالات النقيّة وحدها، و$\frac1d$ لـ$\rho=I/d$ وحدها.
+\end{thm}
+\begin{proof}
+من \eqref{eq:lam}: $\lambda_+^2+\lambda_-^2=\frac14\left[(1+|\vec r|)^2+(1-|\vec r|)^2\right]$. وللحدود: $\sum\lambda_k^2\le\left(\sum\lambda_k\right)^2=1$، والمساواة إذا كانت واحدة فقط ليست صفرًا. و$\sum_k(\lambda_k-\frac1d)^2\ge0$ يعطي $\sum\lambda_k^2\ge\frac1d$.
+\end{proof}
+ومقلوب النقاوة هو عدد الحالات التي يتوزّع عليها النظام: إذا توزّع بالتساوي على $K$ حالة فـ$1/\Tr\rho^2=K$.
+
+والمقياس الثاني هو الإنتروبيا (\en{von Neumann entropy}):
+\begin{equation}S(\rho)=-\Tr(\rho\log_2\rho)=-\sum_k\lambda_k\log_2\lambda_k .\label{eq:S}\end{equation}
+\begin{thm}\label{thm:S}
+(1) $0\le S\le\log_2d$: صفر للحالات النقيّة، و$\log_2d$ لـ$I/d$. (2) إذا قسنا في قاعدة أخرى، فإنتروبيا النتائج لا تقلّ عن $S$. (3) البوّابات لا تغيّر $S$: $S(U\rho U^\dagger)=S(\rho)$.
+\end{thm}
+\begin{proof}
+نستعمل أنّ الدالّة $f(x)=-x\log_2x$ مقعّرة (\en{concave}): قيمتها عند المتوسّط لا تقلّ عن متوسّط قيمها. (1) كلّ حدّ موجب أو صفر، والمجموع صفر إذا كانت كلّ $\lambda_k$ صفرًا أو واحدًا. ومتوسّط $\lambda_k$ هو $\frac1d$، فـ$\frac1d\sum f(\lambda_k)\le f(\frac1d)=\frac1d\log_2d$. (2) احتمال النتيجة $m$ هو $q_m=\sum_kD_{mk}\lambda_k$، حيث $D_{mk}=|\braket m{e_k}|^2$، ومجموع كلّ صفّ وكلّ عمود في $D$ واحد. فـ$f(q_m)\ge\sum_kD_{mk}f(\lambda_k)$. نجمع على $m$. (3) $U$ تغيّر المتّجهات الذاتيّة، ولا تغيّر القيم الذاتيّة.
+\end{proof}
+فالإنتروبيا هي عدد البتّات التي تنقصنا لنعرف الحالة، إذا اخترنا أفضل قياس.
+\begin{thm}[الصفحة والكتاب]\label{thm:book}
+لمتغيّرين عاديّين $x$ و$y$ لهما احتمالات مشتركة: $H(x,y)\ge H(x)$. أمّا لكيوبتين فقد تكون $S(\rho_1)$ أكبر من $S(\rho_{12})$، وعندئذ فالكيوبتان متشابكان.
+\end{thm}
+\begin{proof}
+$P(x,y)=P(x)P(y|x)$، فـ$H(x,y)=H(x)+\sum_xP(x)H(y|x)$، والحدّ الثاني غير سالب. ولزوج بل: $S(\rho_{12})=0$ و$S(\rho_1)=1$. وللجزء الأخير: نفرض أنّ الحالة ليست متشابكة، أي أنّها خليط من حواصل ضرب:
+$$\rho_{12}=\sum_ip_i\ket{u_i}\bra{u_i}\otimes\ket{v_i}\bra{v_i}.$$
+نأخذ قاعدة $\rho_{12}$ الذاتيّة: $\rho_{12}=\sum_j\mu_j\ket{E_j}\bra{E_j}$. ونكتب $\rho_1=\sum_ip_i\ket{u_i}\bra{u_i}$ بقاعدتها الذاتيّة $\ket{e_k}$ وقيمها $\lambda_k$. من المبرهنة \ref{thm:mix} مرّتين:
+$$\sqrt{\mu_j}\ket{E_j}=\sum_iW_{ij}\sqrt{p_i}\ket{u_i}\ket{v_i},\qquad\sqrt{p_i}\ket{u_i}=\sum_kR_{ki}\sqrt{\lambda_k}\ket{e_k}.$$
+نعوّض:
+$$\sqrt{\mu_j}\ket{E_j}=\sum_k\sqrt{\lambda_k}\ket{e_k}\ket{w_{jk}},\qquad\ket{w_{jk}}=\sum_iW_{ij}R_{ki}\ket{v_i}.$$
+إذن $\mu_j=\sum_kD_{jk}\lambda_k$ و$D_{jk}=\braket{w_{jk}}{w_{jk}}$. و$W$ و$R$ واحديّتان، فمجموع كلّ عمود في $D$ واحد: $\sum_jD_{jk}=\sum_i|R_{ki}|^2=1$. ومجموع كلّ صفّ لا يزيد على واحد بالطريقة نفسها. وكما في المبرهنة \ref{thm:S}، $f$ مقعّرة و$f(0)=0$، فنجد
+$$S(\rho_{12})=\sum_jf(\mu_j)\ge\sum_kf(\lambda_k)=S(\rho_1).$$
+فإذا كان $S(\rho_1)>S(\rho_{12})$ فالحالة متشابكة \cite{nielsenkempe2001}.
+\end{proof}
+\begin{thm}[إنتروبيا التشابك، \en{entanglement entropy}]\label{thm:both}
+إذا كانت حالة نظامين معًا نقيّة، فلهما الإنتروبيا نفسها والنقاوة نفسها: $S(\rho_1)=S(\rho_2)$. وهي صفر إذا وفقط إذا لم يكونا متشابكين.
+\end{thm}
+\begin{proof}
+من المبرهنة \ref{thm:schmidt} لهما القيم $\lambda_k$ نفسها. والباقي من المبرهنة \ref{thm:pure}.
+\end{proof}
+\mean{المعلومة عن زوج بل ليست في الأوّل ولا في الثاني، بل في الارتباط بينهما (\en{correlation}): حين نقيسهما ونقارن النتائج. ولا يوجد شيء مثل ذلك في كتاب.}
+\nextstep{نعرف الآن ما نريد أن نقيسه. لكنّ $\Tr\rho^2$ ليست متوسّط كمّيّة عاديّة، ففيها $\rho$ مرّتين.}
+
+\section{الخطوة السادسة: نسختان متساويتان}\label{sec:swap}
+\want{أن نقيس النقاوة من غير أن نعرف $\rho$ كلّها.}
+نحضّر الحالة نفسها مرّتين. وهذا لا يخالف مبرهنة امتناع الاستنساخ (\en{no-cloning})، لأنّنا لا ننسخ حالة مجهولة، بل نكرّر التحضير. والمبادلة (\en{swap}) هي العمليّة $\Pi\ket{m}\ket{n}=\ket n\ket m$.
+\begin{thm}\label{thm:swap}
+$\langle\Pi\rangle=\Tr\left[(\rho\otimes\rho)\,\Pi\right]=\Tr\rho^2$. ولكيوبتين
+\begin{equation}\Tr\rho^2=1-2P(\Psi^-),\qquad\ket{\Psi^-}=\frac{\ket{01}-\ket{10}}{\sqrt2}.\label{eq:swap}\end{equation}
+\end{thm}
+\begin{proof}
+$\Tr[(\rho\otimes\rho)\Pi]=\sum_{m,n}\bra{mn}\rho\otimes\rho\ket{nm}=\sum_{m,n}\rho_{mn}\rho_{nm}=\Tr\rho^2$. ومن حالات بل الأربع، المبادلة لا تغيّر $\ket{00}\pm\ket{11}$ ولا $\ket{01}+\ket{10}$، وتقلب إشارة $\ket{\Psi^-}$. فمتوسّطها $1\cdot(1-P)+(-1)\cdot P$.
+\end{proof}
+\fig{.62}{sketch1.pdf}{نقيس النقاوة بقياس بل على نسختين. في هذه الدارة تعطي الحالة $\ket{\Psi^-}$ النتيجة $11$ دائمًا.}{fig:circ}
+فإذا كانت الحالة نقيّة لا نجد $\ket{\Psi^-}$ أبدًا، وفي مركز الكرة نجدها في ربع المرّات.
+
+وفي هارفارد وضعوا صفّين متساويين جنبًا إلى جنب \cite{islam2015}، وسمحوا لكلّ ذرّة أن تنتقل إلى الصفّ الآخر بمعدّل $J_y$ لزمن $t=\frac\pi4\frac\hbar{J_y}$ (الشكل \ref{fig:rows}). وهذا للذرّات مثل شاطرة الحزمة للفوتونات (\en{beam splitter}). ثمّ عدّوا الذرّات في كلّ موقع.
+\fig{.55}{sketch2.pdf}{صفّان متساويان. كلّ موقع $a_i$ في الأوّل أمام موقع $b_i$ في الثاني، والذرّة تنتقل بينهما لزمن محسوب.}{fig:rows}
+\begin{thm}[العدد الزوجيّ والفرديّ \cite{daley2012}]\label{thm:parity}
+لأيّ مجموعة من المواقع: نكتب بعد الانتقال $+1$ إذا كان عدد ذرّات الصفّ الأوّل فيها زوجيًّا، و$-1$ إذا كان فرديًّا. فالمتوسّط هو $\Tr\rho^2$ لهذه المواقع.
+\end{thm}
+\begin{proof}
+الذرّات بوزونات (\en{bosons})، ونكتب $a_i$ و$b_i$ لمؤثّري الفناء (\en{annihilation operators})، وكلّ منهما يحذف ذرّة من موقعه. بعد الانتقال نعدّ في الصفّ الأوّل ذرّات النمط $f_i=(a_i+\ii b_i)/\sqrt2$، وفي الثاني ذرّات النمط $h_i=(a_i-\ii b_i)/\sqrt2$. والإشارة $(-1)^{\text{\textarabic{العدد}}}$ هي عمليّة تقلب $f_i\to-f_i$ ولا تغيّر $h_i$. فماذا تفعل بـ$a_i=(f_i+h_i)/\sqrt2$؟ تجعلها $(h_i-f_i)/\sqrt2=-\ii b_i$، وتجعل $b_i=(f_i-h_i)/(\ii\sqrt2)$ مساوية $\ii a_i$. فهي مبادلة للصفّين، مع طور $\mp\ii$ لكلّ ذرّة. فإذا كان في مواقعنا $N_m$ ذرّة في نسخة و$N_n$ في الأخرى، فالمتوسّط $\sum_{m,n}\ii^{N_m-N_n}\rho_{mn}\rho_{nm}$ ما عدا إشارة الأسّ. والصفّ كلّه فيه عدد ثابت من الذرّات. فإذا كان $N_m\ne N_n$ ففي بقيّة المواقع عددان مختلفان أيضًا، وهما حالتان متعامدتان، فمن \eqref{eq:trace}: $\rho_{mn}=0$. فالحدود الباقية كلّها فيها $N_m=N_n$ وطورها $1$، والمجموع $\Tr\rho^2$.
+\end{proof}
+وللحالة النقيّة: الصفّ كلّه فيه عدد زوجيّ في كلّ مرّة. وهذا تداخل: سعات الأعداد الفرديّة يلغي بعضها بعضًا.
+
+وللنقاوة إنتروبيا خاصّة بها، هي إنتروبيا ريني (\en{R\'enyi entropy}) من الدرجة الثانية:
+\begin{equation}S_2=-\log_2\Tr\rho^2\le S .\label{eq:renyi}\end{equation}
+والمتباينة لأنّ اللوغاريتم مقعّر: $\log_2\sum_k\lambda_k\cdot\lambda_k\ge\sum_k\lambda_k\log_2\lambda_k$. وهما متساويتان على سطح الكرة وفي مركزها. فإذا وجدنا $S_2>0$ عرفنا أنّ $S>0$، وهذا يكفي لنثبت التشابك.
+\mean{لا نحتاج إلى أن نعرف الحالة لكي نعرف هل نسختاها متساويتان تمامًا.}
+\nextstep{عندنا المقياس وطريقة القياس. فنرجع إلى الذرّات الستّ.}
+
+\section{الخطوة السابعة: حرارة من التشابك}\label{sec:row}
+\want{أن نحلّ لغز هارفارد.}
+حركة الذرّات في الصفّ من هاملتونيّ بوز وهوبارد (\en{Bose-Hubbard Hamiltonian}):
+\begin{equation}H=-J\sum_i\left(a_i^\dagger a_{i+1}+a_{i+1}^\dagger a_i\right)+\frac U2\sum_in_i(n_i-1).\label{eq:BH}\end{equation}
+الحدّ الأوّل طاقة الانتقال بين موقعين متجاورين، والثاني طاقة التنافر بين ذرّتين في موقع واحد. وفي التجربة $J/h=66$ هرتز و$U/h=103$ هرتز \cite{kaufman2016}. وعدد طرق توزيع $6$ ذرّات على $6$ مواقع هو $\binom{11}5=462$، وهو عدد الحالات الأساسيّة.
+\begin{thm}\label{thm:row}
+صفّ معزول يبدأ بذرّة واحدة في كلّ موقع. (1) إنتروبيا الصفّ كلّه صفر في كلّ وقت. (2) إنتروبيا $L$ مواقع من طرف الصفّ تساوي إنتروبيا المواقع الباقية، وعددها $6-L$. (3) $S_2$ لمواقع عددها $L\le3$ لا تتجاوز $\log_2\binom{6+L}L$.
+\end{thm}
+\begin{proof}
+(1) الحركة عمليّة واحديّة، $U(t)=\ee^{-\ii Ht/\hbar}$، والمبرهنة \ref{thm:S}. (2) المبرهنة \ref{thm:both}. (3) عدد طرق توزيع $0$ إلى $6$ ذرّات على $L$ موقعًا هو $\binom{6+L}L$، والمبرهنة \ref{thm:purity}.
+\end{proof}
+فالعشوائيّة لم تأت من خارج الصفّ. كلّ موقع متشابك مع الخمسة الأخرى، ونحن لا ننظر إليها حين نعدّ ذرّاته. فالمواقع الخمسة تقوم مقام الماء حول جسم ساخن.
+
+\textbf{ولماذا نسب جسم ساخن؟} هنا لا نملك برهانًا عامًّا، بل دليلًا قويًّا. إذا اخترنا حالة نقيّة عشوائيّة لنظامين عدد حالاتهما $d_1$ و$d_2$، فمتوسّط النقاوة $\frac{d_1+d_2}{d_1d_2+1}$ \cite{lubkin1978,page1993}. فإذا كان $d_2$ أكبر كثيرًا من $d_1$ اقتربت من $\frac1{d_1}$: لا نعرف عن الجزء الصغير شيئًا. وفي نظام معزول الطاقة محفوظة، فالذي نعرفه عن الجزء هو طاقته المتوسّطة فقط، وهذا هو وصف الجسم الساخن. وتُعرف هذه الصورة بالتوازن الحراريّ الكمّيّ (\en{quantum thermalization}) \cite{popescu2006,kaufman2016}. ولها استثناءات، فبعض الأنظمة لا تصل إلى هذا التوازن.
+\mean{المعلومة عن البداية لا تضيع. إنّها تنتشر في الارتباطات بين المواقع كلّها، حتّى لا نجدها في أيّ جزء صغير.}
+\nextstep{نختبر ذلك ببرامج لا تعرف المبرهنات.}
+
+\section{الخطوة الثامنة: نختبر ذلك في الحاسوب}\label{sec:sim}
+\want{برامج لا تعرف مصفوفة الكثافة.}
+\subsection{المصادر، ونصف الزوج، والنسختان}
+البرنامج الأوّل يختار حالة، ثمّ يختار نتيجة من مربّعات السعات، ويكرّر ذلك $40000$ مرّة. متوسّطات النتائج:
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule المصدر & $\langle X\rangle$ & $\langle Y\rangle$ & $\langle Z\rangle$\\\midrule
+$\ket0$ أو $\ket1$ & $0.013$ & $0.000$ & $0.001$\\ $\ket+$ أو $\ket-$ & $-0.004$ & $0.002$ & $-0.010$\\ أيّ اتّجاه & $-0.007$ & $-0.003$ & $-0.002$\\ $\ket+$ وحدها & $1.000$ & $0.007$ & $-0.004$\\\bottomrule\end{tabular}\end{center}
+والخطأ العشوائيّ المتوقّع $1/\sqrt{40000}=0.005$. وأكبر عدد هنا $2.5$ من هذا الخطأ، وهو ما نتوقّعه أحيانًا بين اثني عشر عددًا. فلا فرق بين المصادر الثلاثة الأولى.
+\fig{.50}{half}{(\en{a}) متوسّط نتائج الكيوبت الأوّل من الزوج $\cos\gamma\ket{00}+\sin\gamma\ket{11}$. الدوائر حين نقيس الثاني في اتّجاه $z$، والمربّعات في اتّجاه $x$، والخطّ من \eqref{eq:trace}. (\en{b}) نقاوة نصف الزوج من نسختين، مع طول متّجه بلوخ. النقاط من عدد مرّات $\ket{\Psi^-}$، والخطّ \eqref{eq:purity}.}{fig:half}
+في الشكل \ref{fig:half}(\en{a}) لا يغيّر اتّجاه قياس الكيوبت الثاني شيئًا في الأوّل، كما في المبرهنة \ref{thm:trace}. وفي الشكل \ref{fig:half}(\en{b}) تقع النقاط على الخطّ من السطح إلى المركز.
+\subsection{ضياع الترابط}
+البرنامج الثاني يحلّ معادلة شرودنغر لكيوبت مع $n$ لفّ مغزليّ معًا، ثمّ يقرأ متوسّطات الكيوبت وحده. ولا يعرف \eqref{eq:deco}.
+\fig{.50}{bath}{(\en{a}) الترابط مقسومًا على قيمته الأولى $\frac12$. الدوائر مع لفّ مغزليّ واحد، والخطّ \eqref{eq:cos}. والمربّعات مع تسعة، ولكلّ منها $g$ مختلف ومجال مغناطيسيّ في اتّجاه عشوائيّ. (\en{b}) نقصان لوغاريتم الترابط عند $t=0.4$، مع عدد الجسيمات $n$. كلّ نقطة متوسّط أمثلة عشوائيّة كثيرة.}{fig:bath}
+مع جسيم واحد يعود الترابط كاملًا، ومع تسعة لا يعود منه أكثر من $15\,\%$ في الزمن الذي حسبناه (الشكل \ref{fig:bath}(\en{a})). وفي الشكل \ref{fig:bath}(\en{b}) يتناسب اللوغاريتم مع عدد الجسيمات، لأنّ الترابط حاصل ضرب.
+\subsection{ستّ ذرّات}
+البرنامج الثالث يحلّ معادلة شرودنغر للحالات $462$ بأعداد التجربة. ثمّ يحسب إنتروبيا الأجزاء.
+\fig{.50}{row}{(\en{a}) إنتروبيا ريني لأوّل $L$ مواقع مع الزمن. و$L=6$ هو الصفّ كلّه. (\en{b}) الإنتروبيا مع حجم الجزء: الدوائر متوسّط الصفّ المعزول بعد زمن طويل، والمربّعات جسم ساخن له متوسّط الطاقة نفسه.}{fig:row}
+تزيد إنتروبيا كلّ جزء، ثمّ تتغيّر حول قيمة متوسّطة. وتبقى إنتروبيا الصفّ كلّه صفرًا (الشكل \ref{fig:row}(\en{a})). وفي الشكل \ref{fig:row}(\en{b}) يتّفق الصفّ والجسم الساخن حين يكون الجزء صغيرًا: $1.6$ و$1.7$ بتّ لموقع واحد، و$3.0$ و$3.2$ لموقعين. ثمّ تنقص إنتروبيا الصفّ وتعود إلى الصفر بصورة متناظرة، كما في المبرهنة \ref{thm:row}. فالفرق بين الصفّ والجسم الساخن لا يظهر إلّا حين ننظر إلى أكثر من نصفه.
+\fig{.50}{atoms}{(\en{a}) احتمال أن نجد $m$ ذرّة في الموقع الثالث. الأخضر متوسّط الصفّ المعزول بعد زمن طويل، والبرتقاليّ جسم ساخن له متوسّط الطاقة نفسه، والمعيّنات أقلّ طاقة ممكنة. (\en{b}) صفّان من ثلاث ذرّات. النقاط متوسّط $+1$ للزوجيّ و$-1$ للفرديّ بعد الانتقال بين الصفّين، والخطوط النقاوة محسوبة من الحالة مباشرة.}{fig:atoms}
+في الشكل \ref{fig:atoms}(\en{a}) الفرق في كلّ عمود أقلّ من $0.02$. ودرجة حرارة الجسم الساخن $kT=3.8\,J$، وهي القيمة التي وجدها الباحثون بالطريقة نفسها \cite{kaufman2016}. ولو كان الصفّ في أقلّ طاقة لكانت النسب مختلفة كثيرًا. وفي الشكل \ref{fig:atoms}(\en{b}) تتّفق المبرهنة \ref{thm:parity} مع حساب كلّ ذرّات الصفّين حتّى الرقم الخامس عشر.
+
+\section{ثلاث أفكار، وسجلّ الديون}\label{sec:debts}
+\subsection{ما نريد أن يبقى}
+\begin{enumerate}
+\item مصفوفة الكثافة فيها كلّ ما نستطيع أن نتوقّعه. معناها الفيزيائيّ: إذا لم يوجد قياس يفرّق بين مصدرين، فلهما الحالة نفسها.
+\item نصف زوج متشابك حالته مختلطة، ولو عرفنا حالة الزوج كلّه. معناها الفيزيائيّ: المعلومة في الارتباط بين الجزأين، وليست في أيّ منهما.
+\item فقدان الترابط هو تشابك مع جسيمات لا نقيسها. معناها الفيزيائيّ: لكي يبقى التراكب، يجب ألّا يعرف شيء حول الكيوبت ما حالته.
+\end{enumerate}
+\subsection{سجلّ الديون}
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{10.4cm}r@{}}\toprule & ما استعملناه بلا برهان & يُسدّد في\\\midrule
+1 & ما حالة كيوبت لا نعرف مع ماذا تشابك؟ \textbf{سدّدناه اليوم} (المبرهنتان \ref{thm:trace} و\ref{thm:pure}) & القسم \ref{sec:half}\\
+2 & إنتروبيا كيوبت متشابك (المحاضرة 10). \textbf{سدّدناه اليوم} (المبرهنات من \ref{thm:S} إلى \ref{thm:both}) & القسم \ref{sec:entropy}\\
+3 & كم يعيش الترابط في كيوبت حقيقيّ؟ & المحاضرة 22\\
+4 & متوسّط نقاوة حالة عشوائيّة & \cite{lubkin1978,page1993}\\
+5 & متى يصل نظام معزول إلى التوازن الحراريّ، ومتى لا يصل؟ & سؤال مفتوح في عمومه\\\bottomrule\end{tabular}\end{center}
+\subsection{أوراق اليوم، وما نقرؤه في كلّ ورقة}
+\begin{enumerate}
+\item إسلام وآخرون 2015 \cite{islam2015}: أوّل قياس لإنتروبيا التشابك بنسختين من ذرّات. نقرأ الشكل الذي فيه الأعداد الزوجيّة.
+\item كوفمان وآخرون 2016 \cite{kaufman2016}: الذرّات الستّ. نقرأ إنتروبيا الصفّ كلّه وإنتروبيا موقع واحد مع الزمن.
+\item زورك 2003 \cite{zurek2003}: مراجعة عن فقدان الترابط. نقرأ الأقسام الأولى عن الجسيمات حول الكيوبت.
+\end{enumerate}
+
+\section{المسائل}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textit{من المصدر إلى المصفوفة.} مصدر يرسل $\ket0$ باحتمال $\frac34$ و$\ket+$ باحتمال $\frac14$. (أ) اكتب $\rho$. (ب) جد متّجه بلوخ وطوله. (ج) ما النقاوة؟ (د) في أيّ اتّجاه نقيس لنحصل على أكبر احتمال لنتيجة واحدة؟ وما هذا الاحتمال؟
+\item \textit{هل هي حالة؟} أيّ المصفوفات التالية تصف كيوبتًا، وأيّها حالة نقيّة؟
+$$\frac12\begin{pmatrix}1&-\ii\\\ii&1\end{pmatrix},\qquad\frac12\begin{pmatrix}1&\ii\\\ii&1\end{pmatrix},\qquad\begin{pmatrix}0.6&0.5\\0.5&0.4\end{pmatrix},\qquad\begin{pmatrix}0.6&0.2\\0.2&0.4\end{pmatrix}.$$
+\item \textit{زوج متشابك جزئيًّا.} $\ket\psi=\cos\gamma\ket{00}+\sin\gamma\ket{11}$. (أ) جد $\rho_1$ ومتّجه بلوخ. (ب) عند $\gamma=30^\circ$ احسب النقاوة و$S$ و$S_2$. (ج) متى تكون $S$ أكبر ما يمكن؟
+\item \textit{ثلاثة كيوبتات.} $\ket\psi=(\ket{000}+\ket{111})/\sqrt2$، وضاع الثالث. (أ) جد $\rho_{12}$. (ب) قارنها بزوج بل $(\ket{00}+\ket{11})/\sqrt2$: أيّ قياس يفرّق بينهما؟ (ج) قارن $S(\rho_{12})$ مع $S(\rho_1)$. هل نعرف من ذلك أنّ الأوّل والثاني متشابكان؟
+\item \textit{كم جسيمًا؟} كلّ جسيم يضرب الترابط في $s=0.99$، ويمرّ مليون جسيم في الثانية. (أ) بعد كم جسيمًا ينقص الترابط إلى $1/\ee$ من قيمته؟ (ب) ما $T_2$؟ (ج) بدأنا من $\ket+$. ما النقاوة عند $t=T_2$؟
+\item \textit{نسختان.} قسنا أزواجًا من النسخ، ووجدنا $\ket{\Psi^-}$ في $10\,\%$ من المرّات. (أ) ما النقاوة وطول متّجه بلوخ و$S_2$؟ (ب) كم زوجًا من النسخ نحتاج ليكون الخطأ العشوائيّ في النقاوة $0.01$؟
+\item \textit{ذرّات في موقع واحد.} (أ) ما أكبر إنتروبيا ممكنة لموقع واحد من الستّة؟ قارنها بما وجده البرنامج. (ب) إنتروبيا خمسة مواقع هي $1.6$ بتّ، مع أنّ عدد حالاتها أكبر كثيرًا. لماذا؟ (ج) في البداية ذرّة واحدة في كلّ موقع. ما $\Tr\rho^2$ لكلّ موقع؟
+\item \textit{التحضير من بعيد.} نريد $\rho_1=\begin{pmatrix}\frac34&0\\0&\frac14\end{pmatrix}$. (أ) جد حالة نقيّة لكيوبتين نصفها الأوّل $\rho_1$. (ب) قاس أحد الكيوبت الثاني في اتّجاه $z$. ما الخليط الذي عند الأوّل؟ (ج) وفي اتّجاه $x$؟ (د) تحقّق من أنّ للخليطين $\rho_1$ نفسها، وجد $W$ في المبرهنة \ref{thm:mix}.
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item (أ) $\rho=\frac34\begin{pmatrix}1&0\\0&0\end{pmatrix}+\frac18\begin{pmatrix}1&1\\1&1\end{pmatrix}=\frac18\begin{pmatrix}7&1\\1&1\end{pmatrix}$. (ب) من \eqref{eq:bloch}: $r_x=2\cdot\frac18=\frac14$ و$r_z=\frac78-\frac18=\frac34$، فـ$|\vec r|=\frac{\sqrt{10}}4=0.79$. وهو أيضًا $\frac34\hat z+\frac14\hat x$ مباشرة. (ج) $\frac12\left(1+\frac{10}{16}\right)=\frac{13}{16}=0.81$. (د) في اتّجاه $\vec r$ نفسه: $\lambda_+=\frac12(1+0.79)=0.90$. وفي اتّجاه $z$ نجد $\frac78=0.88$ فقط.
+\item الأولى: $\vec r=(0,1,0)$، حالة نقيّة. الثانية: لا تساوي قرينها، لأنّ العددين خارج القطر يجب أن يكونا مترافقين، فليست حالة. الثالثة: $\vec r=(1,0,0.2)$ وطوله $1.02>1$، فإحدى القيمتين الذاتيّتين سالبة، $\lambda_-=-0.01$، وليست حالة. الرابعة: $\vec r=(0.4,0,0.2)$ وطوله $0.45$، حالة مختلطة.
+\item (أ) $A$ قطريّة، فـ$\rho_1=\mathrm{diag}(\cos^2\gamma,\sin^2\gamma)$، و$\vec r=(0,0,\cos2\gamma)$. (ب) $\lambda=\frac34,\frac14$. النقاوة $\frac9{16}+\frac1{16}=\frac58$. و$S=\frac34\log_2\frac43+\frac14\log_24=0.31+0.50=0.81$ بتّ، و$S_2=\log_2\frac85=0.68$ بتّ، وهي أصغر كما في \eqref{eq:renyi}. (ج) عند $\gamma=45^\circ$، زوج بل: بتّ واحد.
+\item (أ) نجمع على الثالث: $\rho_{12}=\frac12\ket{00}\bra{00}+\frac12\ket{11}\bra{11}$. (ب) في اتّجاه $z$ لا فرق. نقيس الاثنين في اتّجاه $x$ ونضرب النتيجتين: لزوج بل نجد $+1$ دائمًا، لأنّ $X\otimes X$ لا تغيّره. وهنا $\bra{00}X\otimes X\ket{00}=0$ ومثلها $\ket{11}$، فالمتوسّط صفر. (ج) كلتاهما بتّ واحد، فلا نستنتج شيئًا من المبرهنة \ref{thm:book}. و$\rho_{12}$ خليط من حاصلي ضرب، فالاثنان ليسا متشابكين. الجسيم الثالث صار يعرف الحالة، وضاع التشابك بين الأوّلين.
+\item (أ) $0.99^n=\ee^{-1}$ يعطي $n=1/(-\ln0.99)=99.5$، أي نحو مئة جسيم. (ب) من \eqref{eq:T2}: $1/T_2=10^6\times0.01=10^4$ في الثانية، فـ$T_2=100$ ميكروثانية. (ج) $r_z=0$ و$|\vec r|=\ee^{-1}=0.37$، فالنقاوة $\frac12(1+0.135)=0.57$.
+\item (أ) $\Tr\rho^2=1-0.2=0.8$. و$|\vec r|=\sqrt{2\cdot0.8-1}=0.77$. و$S_2=\log_2\frac1{0.8}=0.32$ بتّ. (ب) الخطأ العشوائيّ في $P$ هو $\sqrt{P(1-P)/N}$، وفي النقاوة ضعفه: $2\sqrt{0.09/N}=0.01$، فـ$N=3600$ زوج.
+\item (أ) في الموقع من $0$ إلى $6$ ذرّات، أي سبع حالات، فأكبر إنتروبيا $\log_27=2.8$ بتّ. ووجد البرنامج $1.6$ بتّ، لأنّ الأعداد الكبيرة نادرة: طاقتها عالية، ومتوسّط العدد ذرّة واحدة. (ب) لأنّها النصف الآخر للموقع الواحد، ولهما القيم الذاتيّة نفسها (المبرهنة \ref{thm:both}). فلا يتوزّع الخمسة إلّا على سبع حالات على الأكثر. (ج) $1$: الحالة حاصل ضرب، فكلّ موقع حالته نقيّة.
+\item (أ) $\ket\psi=\frac{\sqrt3}2\ket{00}+\frac12\ket{11}$. (ب) $\ket0$ باحتمال $\frac34$ و$\ket1$ باحتمال $\frac14$. (ج) نكتب الثاني بـ$\ket\pm$:
+$$\ket\psi=\frac1{\sqrt2}\left(\ket{\chi_+}\ket++\ket{\chi_-}\ket-\right),\qquad\ket{\chi_\pm}=\frac{\sqrt3}2\ket0\pm\frac12\ket1 .$$
+فالخليط $\ket{\chi_+}$ أو $\ket{\chi_-}$، ولكلّ منهما $\frac12$. (د) $\frac12\left(\ket{\chi_+}\bra{\chi_+}+\ket{\chi_-}\bra{\chi_-}\right)$: على القطر $\frac34$ و$\frac14$، وخارجه $\frac12\left(\frac{\sqrt3}4-\frac{\sqrt3}4\right)=0$. والمصفوفة $W=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$، وهي هادامار: بوّابة الدوران من قياس $z$ إلى قياس $x$ على الكيوبت الثاني.
+\end{enumerate}
+
+\section{البرامج}
+\begin{center}\small\begin{tabular}{@{}l>{\raggedleft\arraybackslash}p{10.6cm}@{}}\toprule
+\en{sim/recipes.py} & المصادر الأربعة، ونصف الزوج، وقياس بل على نسختين. كلّ نتيجة سحب عشوائيّ من مربّعات السعات.\\
+\en{sim/bath.py} & كيوبت مع $n$ لفّ مغزليّ: معادلة شرودنغر للكلّ، ثمّ متوسّطات الكيوبت.\\
+\en{sim/twins.py} & الذرّات الستّ وإنتروبيا أجزائها، والجسم الساخن، والصفّان المتساويان.\\
+\en{notes/figs.py} & يرسم الأشكال من \ref{fig:half} إلى \ref{fig:atoms} من نتائج البرامج.\\\bottomrule\end{tabular}\end{center}
+وهذا قلب المحاضرة في بضعة أسطر: الكلّ معلوم، والجزء عشوائيّ.
+\begin{english}\begin{lstlisting}
+import numpy as np
+def S(rho):                                             # entropy in bits
+    p = np.linalg.eigvalsh(rho); p = p[p > 1e-12]; return -np.sum(p * np.log2(p))
+bell = np.array([1, 0, 0, 1]) / 2 ** .5
+whole = np.outer(bell, bell)                            # density matrix of the pair
+A = bell.reshape(2, 2); half = A @ A.conj().T           # partial trace: sum over the columns
+print(abs(S(whole)), S(half))                           # 0 and 1
+r = np.random.default_rng(1); v = r.normal(size=2 ** 12); v /= np.linalg.norm(v)
+for L in range(13):                                     # one random pure state of 12 qubits
+    A = v.reshape(2 ** L, -1); print(L, round(abs(S(A @ A.T)), 2))
+\end{lstlisting}\end{english}
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+مبرهنة & \en{theorem} & ألكسو، فيزياء؛ ألكسو، رياضيّات\\
+تداخل & \en{interference} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+إنتروبيا & \en{entropy} & الخطيب؛ ألكسو، كيمياء\\
+لوغاريتم & \en{logarithm} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+الضرب الداخليّ & \en{inner product} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+متّجه & \en{vector} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+اللفّ المغزليّ & \en{spin} & قريب منه: عدد كمّيّ مغزليّ (المعجم الكهرتقنيّ الدوليّ)، ولفّ (ألكسو، رياضيّات). اختيار المقرّر: يجمع «لفّ» و«مغزليّ» الواردين في المعاجم\\
+تراكب & \en{superposition} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+قاعدة بورن & \en{Born rule} & من الأبحاث\\
+كرة بلوخ & \en{Bloch sphere} & من الأبحاث. «كرة» في المعاجم؛ «بلوخ» اسم عَلَم\\
+مصفوفة & \en{matrix} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+أثر & \en{trace} & الخطيب؛ ألكسو، كيمياء\\
+قيمة ذاتيّة & \en{eigenvalue} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+الهاملتونيّ & \en{Hamiltonian} & قريب منه: هملتونيّ (دمشق، فيزياء)\\
+مصفوفات باولي & \en{Pauli matrices} & دمشق، فيزياء\\
+معادلة شرودنغر & \en{Schrödinger equation} & ألكسو، كيمياء\\
+مؤثّر الفناء & \en{annihilation operator} & دمشق، فيزياء؛ العلم والتكنولوجيا، ج 1\\
+بوّابة & \en{gate} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+شاطرة الحزمة & \en{beam splitter} & دمشق، فيزياء؛ العلم والتكنولوجيا، ج 1\\
+قياس & \en{measurement} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+فوتون & \en{photon} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+احتمال & \en{probability} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+متعامد & \en{orthogonal} & الخطيب؛ دمشق، كيمياء\\
+الحوسبة الكمّيّة & \en{quantum computing} & من الأبحاث. مصدر من «حاسوب» مع «كمّيّ»\\
+متّجه بلوخ & \en{Bloch vector} & من الأبحاث. «متّجه» في المعاجم؛ «بلوخ» اسم عَلَم\\
+التشابك & \en{entanglement} & دمشق، فيزياء\\
+حالة نقيّة & \en{pure state} & من الأبحاث. قياسًا على «حالة مختلطة» في معجم دمشق للفيزياء\\
+حالة مختلطة & \en{mixed state} & دمشق، فيزياء\\
+مسقط & \en{projection} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+درجة الحرارة & \en{temperature} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+توازن حراريّ & \en{thermal equilibrium} & دمشق، فيزياء؛ دمشق، موادّ\\
+فقدان الترابط & \en{decoherence} & قريب منه: ترابط \en{coherence} (معجم دمشق للفيزياء)\\
+الارتباط & \en{correlation} & ألكسو، فيزياء؛ ألكسو، رياضيّات\\
+تفكيك شميت & \en{Schmidt decomposition} & من الأبحاث\\
+قطر & \en{diagonal} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+مبرهنة امتناع الاستنساخ & \en{no-cloning theorem} & قريب منه: استنساخ، \en{cloning} (دمشق، معلوماتيّة)\\
+محور & \en{axis} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مصفوفة الكثافة & \en{density matrix} & دمشق، فيزياء؛ العلم والتكنولوجيا، ج 1\\
+الأثر الجزئيّ & \en{partial trace} & من الأبحاث\\
+الترابط & \en{coherence} & دمشق، فيزياء؛ دمشق، موادّ\\
+النقاوة & \en{purity} & دمشق، موادّ؛ الخطيب\\
+روبيديوم & \en{rubidium} & دمشق، فيزياء؛ دمشق، موادّ\\
+نظام معزول & \en{isolated system} & المعجم الكهرتقنيّ الدوليّ\\
+عدد زوجيّ & \en{even number} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+إنتروبيا التشابك & \en{entanglement entropy} & من الأبحاث\\
+مبادلة & \en{swap} & من الأبحاث\\
+التوازن الحراريّ الكمّيّ & \en{quantum thermalization} & من الأبحاث\\
+خليط & \en{mixture} & ألكسو، فيزياء؛ الخطيب\\
+إنتروبيا ريني & \en{Rényi entropy} & من الأبحاث\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل؛ «دمشق، كيمياء» هو معجم مصطلحات الكيمياء، مجمع اللغة العربيّة بدمشق، 2014؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{kaufman2016} A. M. Kaufman \emph{et al.}, \emph{Quantum thermalization through entanglement in an isolated many-body system}, \href{https://doi.org/10.1126/science.aaf6725}{Science 353, 794 (2016)}, \href{https://arxiv.org/abs/1603.04409}{arXiv:1603.04409}.
+\bibitem{islam2015} R. Islam \emph{et al.}, \emph{Measuring entanglement entropy in a quantum many-body system}, \href{https://doi.org/10.1038/nature15750}{Nature 528, 77 (2015)}, \href{https://arxiv.org/abs/1509.01160}{arXiv:1509.01160}.
+\bibitem{zurek2003} W. H. Zurek, \emph{Decoherence, einselection, and the quantum origins of the classical}, \href{https://doi.org/10.1103/RevModPhys.75.715}{Rev. Mod. Phys. 75, 715 (2003)}, \href{https://arxiv.org/abs/quant-ph/0105127}{arXiv:quant-ph/0105127}.
+\bibitem{daley2012} A. J. Daley, H. Pichler, J. Schachenmayer, P. Zoller, \emph{Measuring entanglement growth in quench dynamics of bosons in an optical lattice}, \href{https://doi.org/10.1103/PhysRevLett.109.020505}{Phys. Rev. Lett. 109, 020505 (2012)}, \href{https://arxiv.org/abs/1205.1521}{arXiv:1205.1521}.
+\bibitem{nielsenkempe2001} M. A. Nielsen, J. Kempe, \emph{Separable states are more disordered globally than locally}, \href{https://doi.org/10.1103/PhysRevLett.86.5184}{Phys. Rev. Lett. 86, 5184 (2001)}, \href{https://arxiv.org/abs/quant-ph/0011117}{arXiv:quant-ph/0011117}.
+\bibitem{lubkin1978} E. Lubkin, \emph{Entropy of an n-system from its correlation with a k-reservoir}, \href{https://doi.org/10.1063/1.523763}{J. Math. Phys. 19, 1028 (1978)}.
+\bibitem{page1993} D. N. Page, \emph{Average entropy of a subsystem}, \href{https://doi.org/10.1103/PhysRevLett.71.1291}{Phys. Rev. Lett. 71, 1291 (1993)}, \href{https://arxiv.org/abs/gr-qc/9305007}{arXiv:gr-qc/9305007}.
+\bibitem{popescu2006} S. Popescu, A. J. Short, A. Winter, \emph{Entanglement and the foundations of statistical mechanics}, \href{https://doi.org/10.1038/nphys444}{Nat. Phys. 2, 754 (2006)}, \href{https://arxiv.org/abs/quant-ph/0511225}{arXiv:quant-ph/0511225}.
+\end{thebibliography}\end{english}\endgroup
+\end{document}

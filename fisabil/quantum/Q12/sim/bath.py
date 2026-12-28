@@ -21,7 +21,7 @@ def run(n, J, field, T, seed, start=None):
 
 
 T = np.linspace(0, 6, 61); R['t'] = T.tolist()
-R['one'], _ = run(1, 1., 0., T, 3, np.array([1, 1]) / 2 ** .5); R['many'], _ = run(9, 1., .6, T, 7)
+R['one'], R['g'] = run(1, 1., 0., T, 3, np.array([1, 1]) / 2 ** .5); R['many'], _ = run(9, 1., .6, T, 7)
 D = []                                                                                    # loss of the phase against the number of spins
 for n in (1, 2, 3, 4, 5, 6, 7, 8): o = [run(n, 1., .6, [0, .4], 100 + s)[0] for s in range(200 if n < 6 else 30 if n < 8 else 10)]; D.append([n, float(np.mean([np.log(np.linalg.norm(a[1][:2])) for a in o]))])
 R['n'] = D; print(D); print([[round(x, 3) for x in v] for v in R['many'][::6]]); json.dump(R, open(sys.argv[1], 'w'))

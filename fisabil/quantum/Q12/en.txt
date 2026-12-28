@@ -1,0 +1,105 @@
+1|In 2016 researchers at Harvard University published an experiment on six atoms of the element rubidium.
+2|The atoms are in a row of six sites, which laser light makes. In every site there is one atom, and between the sites there are barriers of energy.
+3|Then the researchers suddenly lowered the barriers, and the atoms began to move from site to site. They were isolated from everything around them.
+4|After a small part of a second, they counted the atoms in one site. Once they found one atom, once two atoms, and once they found nothing. And the frequencies were those of a hot body.
+5|We do not know the state of a hot body exactly, because its atoms move at random. Did the six atoms become like that?
+6|The researchers measured the whole row. They found that its randomness had not increased: the state of the six atoms together is still known, as it was at the beginning!
+7|This is the puzzle of today: how do we know the state of the whole, while the state of every part is random?
+8|Whoever knows a whole book knows every page in it. So why is it different with atoms?
+9|It is also the question of the last lecture: what is the state of half of an entangled pair, if the other half is lost?
+10|Our road has eight steps. We begin with a qubit whose state we do not know completely, and write one matrix for it that holds everything we know. Then we find the matrix of half a pair, and understand how superposition is lost.
+11|After that we compute how much we know about the state, and see how this is measured. Then we return to the six atoms and solve the puzzle, and test all of it on the computer.
+101|What do we want now? We want to describe a qubit whose state we do not know completely.
+102|We have a source that tosses a coin, then sends a qubit in the state zero or in the state one, and does not tell us. We measure along z, and find zero about half of the times.
+103|The superposition plus also gives one half. So are they the same thing? We measure along x. The superposition always gives one result, and the source gives half and half.
+104|So this source does not send a superposition, but a mixture of states. We call it a mixed state.
+9104|A mixed state.
+105|And a state that we know completely is called a pure state.
+9105|A pure state.
+106|Now a second source. It tosses the coin too, but it sends plus or minus. Is there a measurement that tells the two sources apart?
+107|We return to the Bloch sphere. The average of the results in any direction is the projection of the Bloch vector on it. For a mixture we take the average of the vectors.
+108|The first source sends the north pole or the south pole, so the average is at the center of the sphere. The second one sends two opposite vectors on the x axis. Their average is the center too!
+109|So there is no measurement that tells them apart, even if we take a million qubits from them. We want one description for both, which holds everything that we can measure.
+201|What do we want now? We want to write this description in one formula.
+202|We begin with a state that we know: psi. The probability of the result m is the squared magnitude of the inner product of m and psi. We write the square as a product of two conjugate numbers.
+203|Now we look at the middle. There is a column multiplied by a row, so it is a matrix. The measurement is on the two sides, and the state is in the middle.
+204|If the source sends many states, each with its probability, we add the terms. The measurement is the same in every term, so we take it out of the sum.
+205|In the middle there remains the sum of the states, each multiplied by its probability. We denote it by rho, and its name is the density matrix.
+9205|The density matrix.
+206|The rule is short now: we put m on the two sides, and rho in the middle. Everything that we can predict about the qubit is in rho.
+207|For one qubit, rho has four numbers. On the diagonal, the probability of zero and the probability of one. Off the diagonal, a number called the coherence.
+9207|The coherence.
+208|For the superposition plus, all four numbers are one half. For the mixture: one half and one half on the diagonal, and zero off it. The probabilities are equal, and the whole difference is in the coherence.
+209|We can write rho with the Bloch vector, that is, with three numbers. Pure states are on the surface of the sphere, and mixed states are inside it. At the center we know nothing about the qubit.
+210|Not every matrix is a state. There are two conditions: the sum of the diagonal is one, because the sum of the probabilities is one. And no result may have a negative probability, which means that the Bloch vector does not leave the sphere.
+211|Pause the video and think. A third source sends a Bloch vector in a completely random direction. What is its density matrix?
+212|The average of all directions is the center. So it is the same matrix as for the two sources before. Three ways of preparation, and one state.
+301|What do we want now? We want the density matrix of half of an entangled pair.
+302|We have a Bell pair, and its second qubit is lost. We do not know whether anyone measured it. But we proved in Lecture 7 that this does not change the results of the first one.
+303|So let us suppose that someone measured it along z. Half of the times they find zero, and then the first one is zero. In the other half they find one, and then the first one is one. This is the first source!
+304|If they had measured it along x, the first one would be plus or minus. This is the second source, and it has the same matrix.
+305|So the state of half a Bell pair is at the center of the sphere. We know the state of the pair completely, and we know nothing about the state of its half!
+306|We do the same with any state of two qubits. We write the table of amplitudes from Lecture 5: the rows for the first, and the columns for the second. Every column is the state that is left for the first.
+307|Then we multiply every column by its conjugate row, and add all the columns. This sum is called the partial trace.
+9307|The partial trace.
+308|Its meaning: we add the probabilities of everything that we do not see. We do not delete the second qubit. We compute what we expect when we do not know its result.
+309|Let us try a state with three equal amplitudes: zero zero, zero one, and one one. The first column is one and zero. The second column is one and one. We multiply each of them by its row, then add them and divide by three.
+310|On the diagonal we find two thirds and one third, and off it one third. So the probability of zero is two thirds. The coherence is not zero, but the Bloch vector is shorter than one. So this qubit is partially entangled with the other.
+311|And it is always like this: half of a pair lies between the surface of the sphere and its center. The stronger the entanglement, the shorter the Bloch vector.
+312|Pause the video and think. A qubit has a pure state. Can it be entangled with another qubit?
+313|No. If its state is pure, all the columns are proportional, and we can write the state as a product of two states. What we know completely is not entangled with anything else.
+401|What do we want now? We want to know how a qubit loses its superposition when it is not isolated.
+402|We put the qubit in a superposition, and a particle passes by it. We know from Lecture 5 that the particle carries a trace: its state is e zero with zero, and e one with one.
+403|We sum over the states of the particle, and write rho for the qubit alone. The diagonal does not change. But the coherence is multiplied by the inner product of the two states of the particle.
+404|If the two states are equal, the particle knows nothing, and the coherence stays as it is. If they are orthogonal, the coherence becomes zero. This is what the leftover bits did in Lecture 10.
+405|There are many particles, and each of them multiplies the coherence by a number smaller than one. So the coherence decreases exponentially with time. The time that describes how fast this happens is called T two.
+406|On the sphere, the Bloch vector approaches the z axis, and keeps its height. This is decoherence.
+407|Its physical meaning: the coherence has not vanished from the world. It is now shared by the qubit and the particles, and we cannot collect all of them and measure them.
+408|Here we must be careful. These calculations explain why we do not see interference in large bodies. But they do not tell us which result we shall find in a single run. That remains a probability.
+501|What do we want now? We want one number that tells us how much we know about the state.
+502|We measure the qubit along its own Bloch vector. Then rho is diagonal, and on the diagonal there are two probabilities: one plus the length over two, and one minus the length over two. We call them lambda.
+503|We add their squares. On the surface the sum is one, and at the center it is one half. This number is called the purity.
+9503|The purity.
+504|The inverse of the purity is easy to understand: it is the number of states over which the system is spread. One state on the surface, and two states at the center.
+505|The second measure is the entropy, and we compute it from the same two probabilities. It is the number of bits that we lack to know the state: zero on the surface, and one bit at the center.
+506|Now we compute it for a Bell pair. The entropy of the whole pair is zero, because its state is pure. The entropy of its half is one bit. So the part has a larger entropy than the whole!
+507|This does not happen with a book. Whoever knows the book knows its pages, so the entropy of a page is not larger than the entropy of the book. If the entropy of a part is larger, we know that there is entanglement.
+508|So where is the information? It is not in the first qubit, and not in the second. It is in the correlation between them, and it appears only when we measure both and compare the results.
+509|The two halves always have the same probabilities, so they have the same entropy. That is why we use it to measure the amount of entanglement, and call it the entanglement entropy.
+9509|Entanglement entropy.
+601|What do we want now? We want to measure the purity in the laboratory, without knowing the whole matrix.
+602|The purity contains rho squared, so we need two copies. The no-cloning theorem does not stop us, because we do not copy an unknown state. We prepare the same state twice.
+603|The idea is to swap the two copies. If they are in one pure state, nothing changes at all. The more mixed the state, the more the difference appears.
+604|For two qubits, we measure in the four Bell states. Three of them do not change when we swap, and one changes its sign. So the purity is one, minus twice the probability of this state.
+605|If the state is pure, we never find this result. At the center of the sphere we find it in a quarter of the runs, so the purity is one half.
+606|At Harvard they put two equal rows side by side. Then they let every atom move to the other row, for a short, calculated time, as a beam splitter does with a photon. Then they counted the atoms.
+607|If the two copies are in one pure state, they always find an even number in each row, because the amplitudes of the odd numbers cancel each other.
+608|So we write plus one for an even number, and minus one for an odd one. The average is the purity! From the same pictures we compute it for one site, or for three, or for the whole row.
+609|The purity has an entropy of its own, the logarithm of its inverse. It is zero for a pure state, and one bit at the center, like the entropy that we know. It is the one that the experiment measured, and its name is the Rényi entropy.
+9609|The Rényi entropy.
+701|What do we want now? We want to return to the six atoms, and solve the puzzle.
+702|At the beginning there is one atom in every site. There is no entanglement, and the state of every site is pure. Then the atoms move, and every site becomes entangled with the other sites.
+703|So the entropy of every part increases, and then stays close to one value. But the whole row is isolated, and its motion is a unitary operation that can be reversed. So its entropy never increases.
+704|This is the answer. The randomness did not come from outside the row, but from the entanglement between its sites. The other five sites play the part of the water around a hot body.
+705|This explains how an isolated system reaches a temperature. The information about the beginning is not lost. It spreads into the correlations, until we do not find it in any small part. This is called quantum thermalization.
+9705|Quantum thermalization.
+706|Pause the video and think. Which part has the larger entropy: one site, or five sites of the six?
+707|They are equal! Because the five sites are the other half of the one site. The entropy increases until we take three sites, then decreases to zero for the whole row. And this is what the experiment found.
+801|What do we want now? We want to test what we wrote with programs that do not know the density matrix.
+802|The first test is for the three sources. The program measured forty thousand qubits from each of them, in every direction. All the averages were close to zero, and there was no difference between the sources.
+803|The second is for decoherence. The program solved the Schrödinger equation for a qubit with one particle, and the coherence was lost and then came back! With nine particles it was lost, and only a little of it came back.
+804|The third is for the two copies. It took half of a pair twice, and counted Bell states. The purity lay on the curve that we computed, from one on the surface to one half at the center.
+805|The fourth is for the six atoms. They have four hundred and sixty-two basis states. The entropy of the parts increased, then changed around an average value. And the entropy of the whole row stayed zero.
+806|The program also counted the atoms in one site, and compared them with a hot body that has the same average energy. The difference in every column was less than two parts in a hundred.
+901|This is the whole board. It has three ideas that we want to stay with you.
+902|First: the density matrix holds everything that we can predict. Its physical meaning: if no measurement tells two sources apart, they have the same state.
+903|Second: the state of half an entangled pair is mixed, even if we know the whole pair. Its physical meaning: the information is in the correlation between the two parts, and not in either of them.
+904|Third: decoherence is entanglement with particles that we do not measure. Its physical meaning: for a superposition to survive, nothing around the qubit may know its state.
+905|And we return to the ledger of debts. Today we paid two debts: the state of a qubit when we do not know what it is entangled with, and its entropy. And we have a new debt: how long does the coherence live in a real qubit?
+907|Answer from memory. What is the difference between a superposition and a mixture?
+908|The probabilities along z are the same. But a superposition has a coherence off the diagonal, so along x it always gives one result.
+909|And how can the entropy of the part be larger than the entropy of the whole?
+910|Because the two parts are entangled. The information is in the correlation between them, and we do not find it when we look at one part alone.
+911|There are three papers today. The first and the second are from Harvard: measuring the entanglement entropy with two copies, then thermal equilibrium in six atoms. The third is by Zurek, a review of decoherence.
+912|Now we have all the tools: qubits, gates and measurement. Can we gain something with them? In the next lecture, the first quantum algorithm, which uses a function once instead of twice.
+913|Until we meet again.

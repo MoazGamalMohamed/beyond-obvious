@@ -1,0 +1,58 @@
+# Lecture 12, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: الكلّ معلوم، والجزء عشوائيّ | الحوسبة الكمّيّة من الصفر، المحاضرة 12
+TITLE (en): The whole is known, its parts are random | Quantum Computing, Lecture 12
+
+في عام 2016، خفض باحثون في جامعة هارفارد الحواجز بين ستّ ذرّات معزولة، فصارت الذرّات تنتقل من موقع إلى موقع. ثمّ عدّوا الذرّات في موقع واحد، فوجدوا نسب جسم ساخن. لكنّ حالة الذرّات الستّ معًا بقيت معروفة كما في البداية! فكيف نعرف حالة الكلّ، وتكون حالة كلّ جزء عشوائيّة؟
+
+ملفّ المحاضرة، وفيه البراهين كلّها وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/quantum-computing/12/
+
+هذه المحاضرة الثانية عشرة من مقرّر كامل في الحوسبة الكمّيّة (quantum computing)، بالعربية الفصحى، من فوتون واحد إلى حدود البحث. نشرح كلّ كلمة في مكانها، وكلّ معادلة ومعناها الفيزيائيّ: نكتب مصفوفة الكثافة (density matrix) لكيوبت لا نعرف حالته تمامًا، ونجد حالة نصف زوج متشابك بالأثر الجزئيّ (partial trace). ثمّ نفهم كيف يضيع التراكب، وهو فقدان الترابط (decoherence). وبعد ذلك نحسب النقاوة (purity) والإنتروبيا (entropy)، ونرى كيف تُقاس النقاوة بنسختين. وأخيرًا نعود إلى الذرّات الستّ ونحلّ اللغز.
+
+ما تحتاج إليه: المحاضرات من الأولى إلى الحادية عشرة، وضرب المصفوفات، واللوغاريتم.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+A. M. Kaufman et al., Science 353, 794 (2016)
+R. Islam et al., Nature 528, 77 (2015)
+W. H. Zurek, Rev. Mod. Phys. 75, 715 (2003)
+A. J. Daley et al., Phys. Rev. Lett. 109, 020505 (2012)
+M. A. Nielsen, J. Kempe, Phys. Rev. Lett. 86, 5184 (2001)
+E. Lubkin, J. Math. Phys. 19, 1028 (1978)
+D. N. Page, Phys. Rev. Lett. 71, 1291 (1993)
+S. Popescu, A. J. Short, A. Winter, Nat. Phys. 2, 754 (2006)
+
+البرنامج الأوّل يقيس كيوبتات من مصادر مختلفة، ونسختين من نصف زوج، ولا يعرف مصفوفة الكثافة. والثاني يحلّ معادلة شرودنغر لكيوبت مع جسيمات حوله. والثالث يحلّها للذرّات الستّ بأعداد التجربة. ثمّ نقارن النتائج بقوانين السبّورة. الذرّات والضوء في المشاهد مرسومة، وليست صورًا، وأحجامها ليست بمقياس واحد.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #التشابك_الكمي #فيزياء_الكم
+
+=== EN ===
+In 2016 researchers at Harvard University lowered the barriers between six isolated atoms, and the atoms began to move from site to site. Then they counted the atoms in one site, and found the frequencies of a hot body. But the state of the six atoms together was still known, as at the beginning! How do we know the state of the whole, while the state of every part is random?
+
+The file of the lecture, with all proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/quantum-computing/12/
+
+This is the twelfth lecture of a full course on quantum computing in standard Arabic with English captions, from one photon to the edge of research. Every word is explained where it first appears, and every equation with its physical meaning: we write the density matrix of a qubit whose state we do not know completely, and find the state of half an entangled pair with the partial trace. Then we understand how superposition is lost, which is decoherence. After that we compute the purity and the entropy, and see how the purity is measured with two copies. At the end we return to the six atoms and solve the puzzle.
+
+What you need: Lectures 1 to 11, matrix multiplication, the logarithm.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+A. M. Kaufman et al., Science 353, 794 (2016)
+R. Islam et al., Nature 528, 77 (2015)
+W. H. Zurek, Rev. Mod. Phys. 75, 715 (2003)
+A. J. Daley et al., Phys. Rev. Lett. 109, 020505 (2012)
+M. A. Nielsen, J. Kempe, Phys. Rev. Lett. 86, 5184 (2001)
+E. Lubkin, J. Math. Phys. 19, 1028 (1978)
+D. N. Page, Phys. Rev. Lett. 71, 1291 (1993)
+S. Popescu, A. J. Short, A. Winter, Nat. Phys. 2, 754 (2006)
+
+The first program measures qubits from different sources, and two copies of half a pair, without knowing the density matrix. The second one solves the Schrödinger equation for a qubit with particles around it. The third one solves it for the six atoms with the numbers of the experiment. Then we compare the results with the laws on the board. The atoms and the light are drawn, they are not pictures, and their sizes are not to one scale.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #entanglement #densitymatrix
