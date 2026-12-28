@@ -1,6 +1,6 @@
 """run_all.py: the whole computer part of Lecture 25 in one run: simulations, figures, written notes.
    python run_all.py [OUT]     everything from the start
-Everything lands in OUT (default: out): cooper, core, grain, lead, dots, knob, peak, chain, ring, wire, problems (.json), the ten figures as PDF and PNG, notes.pdf.
+Everything lands in OUT (default: out): cooper, core, grain, lead, dots, knob, peak, chain, ring, wire, josephson, problems (.json), the ten figures as PDF and PNG, notes.pdf.
 To change the physics, change the numbers named in README.md in the files in sim/ and run this again.
 Needs Python 3 with numpy, scipy, matplotlib. The PDF also needs XeLaTeX; without it this last step is skipped."""
 import os, shutil, subprocess, sys, time
