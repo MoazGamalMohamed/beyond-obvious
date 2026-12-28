@@ -52,8 +52,8 @@ def run(job):
     return dict(phi1=phi1, phi2=phi2, p=[[float(c) for c in r_] for r_ in p], norm=float(P.sum())), shots
 
 def pictures(g):
-    """two short films of the density in the plane (x1, x2), for phi1 + phi2 = 0 and 180 degrees; every picture is the square root of the density in 256 steps"""
-    with Pool(2) as pool: A = pool.map(run, [(0.0, 0.0, g, 40), (np.pi / 2, np.pi / 2, g, 40)])
+    """three short films of the density in the plane (x1, x2), for phi1 + phi2 = 0, 180 and 90 degrees; every picture is the square root of the density in 256 steps"""
+    with Pool(2) as pool: A = pool.map(run, [(0.0, 0.0, g, 40), (np.pi / 2, np.pi / 2, g, 40), (np.pi / 4, np.pi / 4, g, 40)])
     top = np.sqrt(max(s.max() for _, S_ in A for s in (S_[0], S_[-1])))
     code = lambda S_: [base64.b64encode(np.clip(255 * np.sqrt(f) / top, 0, 255).astype(np.uint8).tobytes()).decode() for f in S_]
     return dict(n=160, half=float(-x[CUT][0]), dt=T / 40, frames=[code(S_) for _, S_ in A])
