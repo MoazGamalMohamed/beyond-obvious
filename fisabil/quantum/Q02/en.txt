@@ -1,27 +1,27 @@
 1|In the winter of 1922, in the city of Frankfurt, two researchers were evaporating silver in an oven.
 2|The silver atoms leave through its narrow hole and become a thin beam. The beam passes between the two poles of a magnet, and then the atoms stick to a glass plate.
-3|And the silver atom is itself a tiny magnet. It has a direction, like a compass needle.
-4|One of the two poles is as sharp as a knife, so the magnetic field is stronger near it. An atom that points along the field is pulled towards the sharp pole. An atom that points against the field moves away from it.
+3|And the silver atom is itself a tiny magnet. It has a direction, like the needle of a compass. The vector that describes this magnet is called the magnetic moment.
+4|One of the two poles is as sharp as a knife, so the magnetic field is stronger near it. An atom whose moment points along the field is pulled towards the sharp pole. An atom whose moment points against the field moves away from it.
 5|The atoms leave the oven pointing in different directions. So we expect to see one stretched spot on the glass, from the top to the bottom.
 6|The experiment ran for eight hours. The layer of silver was so thin that the eye could not see it, so they developed it, as old photographs are developed.
 7|Two lines appeared! The first at the top, and the second at the bottom. Between them there is a gap.
 8|This is the experiment of Stern and Gerlach.
 9|So a single atom gives one of only two results: up, or down. We find nothing in between.
-10|And if we turn the magnet to the side, we see two lines again. Whatever the direction of the measurement, we find only two answers, like the photon of the last lecture. So the silver atom is a qubit!
+10|And if we turn the magnet to the side, we see two lines again. Whatever the direction of the measurement, we find only two outcomes, like the photon of the last lecture. So the silver atom is a qubit!
 11|The two researchers did not know what they had measured. That became known years later: it is the spin of the electron.
 12|Now we take only the atoms of the upper line and put a second magnet in their way. If its direction is the same as the direction of the first, all of them go to its sharp pole.
 13|Then we tilt this magnet little by little. At 60 degrees, three quarters of the atoms go to its sharp pole. At 90, half of them go. At 180, not one atom goes.
-14|This is today's puzzle: the answer is always one of two, but the number of atoms at each answer changes with the angle. So the state of the atom must carry a direction. Where is this direction in alpha and beta?
+14|This is today's puzzle: the outcome of the measurement is always one of two, but the number of atoms at each outcome changes with the angle. So the state of the atom must carry a direction. Where is this direction in alpha and beta?
 15|The solution is a single drawing, used by everyone who works in quantum computing.
 16|At the end of the last lecture we found four numbers in the state. Then we removed two of them, and two were left.
 17|A direction in space is also fixed by two numbers: how far we tilt from the top, and to which side we tilt. Is this a coincidence?
-18|Our road has five steps: we remove from the state whatever changes no answer, then we find an angle that divides the probability, then we draw the sphere, then we compute from it the answer of any measurement, then we test all of this on the computer.
-19|From last time we have three tools. The first: each of the two answers has an arrow, with a length and an angle. Its name is the amplitude.
+18|Our road has five steps: we remove from the state whatever changes no probability, then we find an angle that divides the probability, then we draw the sphere, then we compute from it the probability of any outcome, then we test all of this on the computer.
+19|From last time we have three tools. The first: each outcome has a number that we draw as an arrow, with a length and an angle. The name of this number is the amplitude.
 20|The second: the square of the length of the arrow is the probability. The third: if two arrows arrive at the same place, we add them.
 101|What do we want now? We want to know how many numbers are enough to write the state of the qubit.
 102|This is the state: alpha goes with zero, and beta goes with one. Two arrows, each with a length and an angle. So these are four numbers.
 103|The two lengths are linked: the sum of their squares is one. If we know one length, we know the other. So one number is left from the two lengths.
-104|And what about the two angles? We turn the two arrows together, by the same angle. Does any answer change?
+104|And what about the two angles? We turn the two arrows together, by the same angle. Does any probability change?
 105|If we measure the state directly, without a gate, the probability is the square of the length. And the length does not change when the arrow turns.
 106|And if the state first passes through a gate? The gate adds the two arrows: we put the tail of the second on the head of the first, and we get the arrow of the sum.
 107|When we turn the two arrows together, the whole figure turns like one piece. So the arrow of the sum turns with them, and its length does not change.
@@ -41,22 +41,22 @@
 205|So the angle on the board is half the angle in the laboratory. We call the angle in the laboratory theta, and on the board we write theta over two.
 206|Theta is called the polar angle, because we measure it from the upper pole.
 207|And this is the line we want. The amplitude of zero is the cosine of half theta. The amplitude of one has the length sine of half theta, and its angle is the phase phi.
-208|It holds only two numbers. Theta fixes how the probability is divided between the two answers. Phi is the angle between the two arrows.
+208|It holds only two numbers. Theta fixes how the probability is divided between the two outcomes. Phi is the angle between the two arrows.
 209|We test this line with the atoms of Frankfurt. We tilted the magnet by 60 degrees, so theta is 60. Half of it is 30, and the square of the cosine of 30 is three quarters. That is the share we saw!
 210|At 90 degrees we find one half. At 120 we find one quarter. At 180 we find zero. So this line gives us the whole curve.
 211|Imagine a hand fan opened by a quarter of a circle, with zero and one on its two edges. We open it further until it is half a circle. The two edges were perpendicular, and now they are opposite.
 212|This is important: two states that a single measurement always tells apart are perpendicular on the board, and opposite in the laboratory.
-213|We can see the probability in the drawing. We draw the needle of the atom, with length one, and tilt it by the angle theta. We call the height of its tip z.
-214|At the top z is one, in the middle zero, and at the bottom minus one. We add one and z, then divide by two, and we get the probability of zero. The higher the tip of the needle, the larger this probability.
+213|We can see the probability in the drawing. We draw the magnetic moment of the atom as a vector of length one, and tilt it by the angle theta. We call the height of its tip z.
+214|At the top z is one, in the middle zero, and at the bottom minus one. We add one and z, then divide by two, and we get the probability of zero. The higher the tip of the vector, the larger this probability.
 215|The proof needs two arrows: each has the length one half, and the angle between them is theta. We computed the squared length of their sum in the last lecture: one half, plus one half of the cosine of theta.
 216|The arrow of the sum lies in the middle of the angle, so its length is the cosine of half theta. The square of this length is the number we have just computed. And the cosine of theta is the height z.
-217|A question: in some state, the probability of zero is one quarter. What is the height of the tip of the needle? And what is the angle theta?
-218|The height is minus one half, and the angle is 120 degrees. So the tip of the needle is below the middle, closer to one.
+217|A question: in some state, the probability of zero is one quarter. What is the height of the tip of the vector? And what is the angle theta?
+218|The height is minus one half, and the angle is 120 degrees. So the tip of the vector is below the middle, closer to one.
 219|Now we have two angles: theta says how far we tilt, and phi says how far we go round. Two angles fix a point on the surface of a sphere.
 301|What do we want now? We want one drawing that holds all the states of the qubit.
 302|We fix the place of a city on the Earth with two angles: how far it is from the pole, and how far we go round the axis to reach it. The state has two angles too: theta and phi.
 303|So we draw the state of the qubit as a point on the surface of a sphere of radius one. It is the Bloch sphere.
-304|It is named after Felix Bloch, who described how the nuclei of atoms turn in a magnetic field. Then Feynman and two colleagues showed that the same sphere describes everything that has two answers.
+304|It is named after Felix Bloch, who described how the magnetic moment of atomic nuclei turns in a magnetic field. Then Feynman and two colleagues showed that the same sphere describes every system whose measurement has two outcomes.
 305|At the upper pole the state is zero, and at the lower pole the state is one. The further we go down the surface, the smaller the probability of zero.
 306|At the pole all the lines of longitude meet, so the phase has no meaning there. The reason is that one of the two arrows has the length zero, so there is no angle between them.
 307|On the equator the two probabilities are equal. We do not find one state there, but a whole circle of states, and each of its points has its own phase.
@@ -65,25 +65,25 @@
 310|And when we made the path longer in the interferometer, the state was moving along this equator. A full turn gives one fringe.
 311|We draw a vector from the centre to the point. Its name is the Bloch vector.
 312|We write it r. And note: this vector is not an amplitude; we compute it from the two amplitudes together. It has three components: x, y and z. How do we compute them?
-313|z is the height, and it equals the cosine of theta. The shadow of the vector on the horizontal plane has the length sine theta. Multiplied by the cosine of phi it gives x, and multiplied by the sine of phi it gives y.
+313|z is the height, and it equals the cosine of theta. The projection of the vector on the horizontal plane is its shadow when the light comes from above, and its length is the sine of theta. Multiplied by the cosine of phi it gives x, and multiplied by the sine of phi it gives y.
 314|We can also compute these components from the two amplitudes. z equals the squared length of alpha minus the squared length of beta. That is, the probability of zero minus the probability of one.
 315|To compute x and y, we reverse the sign of the angle of the arrow and keep its length. This new arrow is called the complex conjugate, and its sign is a star.
 316|We multiply the conjugate of alpha by beta: the lengths are multiplied, and the angle of alpha is subtracted from the angle of beta. What is left is the difference between them, the relative phase. The global phase has disappeared!
-317|Twice this number is the shadow. The part that points to the right is x, and the part that comes with the letter i is y.
-318|Do all the states lie on the surface? The squared length of the shadow is four times the probability of zero times the probability of one. The square of the height is the square of the difference between the two probabilities. We add them, and we get the square of the sum of the two probabilities, which is one!
-319|So the radius of the sphere is one because of the normalization condition. Its physical meaning: there must be an answer, so the two probabilities add up to one. That is why every state that we write with two amplitudes lies on the surface of the sphere.
-320|And where is this sphere in the laboratory? In the silver atom, the Bloch vector is the direction of its needle in real space. In the photon with two paths, the sphere is only a drawing for the calculation, not a place in the laboratory.
+317|Twice this number is the projection: its real part is x, and its imaginary part is y.
+318|Do all the states lie on the surface? The squared length of the projection is four times the probability of zero times the probability of one. The square of the height is the square of the difference between the two probabilities. We add them, and we get the square of the sum of the two probabilities, which is one!
+319|So the radius of the sphere is one because of the normalization condition. Its physical meaning: the measurement always gives one of the two outcomes, so the two probabilities add up to one. That is why every state that we write with two amplitudes lies on the surface of the sphere.
+320|And where is this sphere in the laboratory? In the silver atom, the Bloch vector points in the direction of its magnetic moment in real space. In the photon with two paths, the sphere is only a drawing for the calculation, not a place in the laboratory.
 321|A question from the last lecture: alpha is three fifths, and beta is i times four fifths. Where does this state lie on the sphere?
-322|The height is nine minus sixteen, over twenty-five. So the point is a little below the middle. And the whole shadow lies on the y axis. So the letter i, which had no effect in that measurement, fixes the direction of the point on the sphere!
+322|The height is nine minus sixteen, over twenty-five. So the point is a little below the middle. And the whole projection lies on the y axis. So the letter i, which had no effect in that measurement, fixes the direction of the point on the sphere!
 323|Now we know where the state lies on the sphere. How do we compute the probability if we change the direction of the measurement?
 401|What do we want now? We want one law that gives us the probability, whatever the direction of the measurement.
-402|We draw the direction of the measurement as a vector too, of length one, and call it n. The measurement has two answers: yes, if we find the state in the direction n; and no, if we find it in the opposite direction.
+402|We draw the direction of the measurement as a vector too, of length one, and call it n. The measurement has two outcomes: yes, if we find the state in the direction n; and no, if we find it in the opposite direction.
 403|We need a tool that measures how similar two states are. Its name is the inner product.
-404|We write the state of the answer yes on the left, and take the conjugate of its two amplitudes. It was called a ket; now it is called a bra.
-405|Then we multiply the two amplitudes of zero, multiply the two amplitudes of one, and add the two results. We get one arrow: the amplitude of the answer yes.
-406|The square of its length is the probability of the answer yes. This is the Born rule, whatever the direction of the measurement.
+404|We write the state of the outcome yes on the left, and take the conjugate of its two amplitudes. It was called a ket; now it is called a bra.
+405|Then we multiply the two amplitudes of zero, multiply the two amplitudes of one, and add the two results. We get one arrow: the amplitude of the outcome yes.
+406|The square of its length is the probability of the outcome yes. This is the Born rule, whatever the direction of the measurement.
 407|We compute the squared length of the sum. It has three terms, as in the last lecture: the square of the first, the square of the second, and the interference term.
-408|The two squares give the product of the two heights: the height of the state times the height of the measurement vector. The interference term gives the product of the two shadows: x times x, and y times y.
+408|The two squares give the product of the two heights: the height of the state times the height of the measurement vector. The interference term gives the product of the two projections: x times x, and y times y.
 409|We add the three: x times x, y times y, and z times z. This is the dot product of the two vectors r and n.
 410|The length of each of the two vectors is one. So this product equals the cosine of the angle between them.
 411|And we get the probability: we add one and the cosine, then divide by two. This is one law, for all states and for all directions of the measurement.
@@ -91,22 +91,22 @@
 413|We go back to Frankfurt. The atoms point up, and the direction of the measurement is tilted by 60 degrees. The cosine of 60 is one half. We add one and one half, divide by two, and get three quarters.
 414|And we go back to Orsay. The state of the photon is on the equator at the angle phi, and the second splitter makes x the direction of the measurement. So the angle between them is phi, and we get the very same law of the fringes!
 415|Sixty-four years lie between the two experiments. The first was on an atom and the second on a photon, and the equation is one.
-416|A question: the Bloch vector points along x, and we measure along y. What is the probability of the answer yes? And what do we learn from it?
-417|The angle is 90 degrees, so each answer has the probability one half. We learn nothing about the state, as if we had tossed a coin.
-418|And what happens after the measurement? We saw that the state becomes the answer. So the point moves to the direction of the measurement, or to the opposite side.
-419|And here is a surprise. We take the atoms whose answer was up. We measure them sideways, and then we repeat the first measurement. What do we find?
-420|We find that half of them are now down! The second measurement moved the state to the side, so no trace of the first answer was left in it.
+416|A question: the Bloch vector points along x, and we measure along y. What is the probability of the outcome yes? And what do we learn from it?
+417|The angle is 90 degrees, so each outcome has the probability one half. We learn nothing about the state, as if we had tossed a coin.
+418|And what happens after the measurement? We saw that the state becomes the outcome that appeared. So the point moves to the direction of the measurement, or to the opposite side.
+419|And here is a surprise. We take the atoms whose outcome was up. We measure them sideways, and then we repeat the first measurement. What do we find?
+420|We find that half of them are now down! The second measurement moved the state to the side, so no trace of the first outcome was left in it.
 421|So a quantum measurement changes the state that we measure, unless we measure along the direction of the state or against it.
 422|This property is useful: we make a secret key with it. If someone listens in, the key changes, and we notice. This is the subject of lecture nine.
 423|We wrote the law on the board. Can we measure the Bloch vector in the laboratory?
-501|What do we want now? We want to measure the place of the point on the sphere. But a single measurement gives us only one answer: yes, or no.
+501|What do we want now? We want to measure the place of the point on the sphere. But a single measurement gives us only one outcome: yes, or no.
 502|So we prepare the same state thousands of times. We measure a third of them along x, a third along y, and a third along z.
 503|But a quantum computer usually measures along z. So how do we measure along x? First we turn the state with a gate, and then we measure along z.
 504|We write plus one for every yes and minus one for every no, and then we take the average. This gives us the component of the vector in that direction. This average is called the expectation value.
-505|There is no device that shows us alpha and beta. But these three components we get by counting the answers.
+505|There is no device that shows us alpha and beta. But these three components we get by counting the outcomes.
 506|From the three components we draw the whole Bloch vector. In the hospital, a scanner makes a picture of the body from several directions, by the same idea. That is why it is called here quantum state tomography.
 507|In 2006, researchers in Santa Barbara used this method. Their qubit was a superconducting circuit, and they computed every point from two thousand measurements.
-508|They found that the Bloch vector turns about the z axis, as we expect from the sphere. And they found that its shadow becomes shorter little by little. We will learn the reason in a moment.
+508|They found that the Bloch vector turns about the z axis, as we expect from the sphere. And they found that its horizontal projection becomes shorter little by little. We will learn the reason in a moment.
 509|Now we make our own test. We take the photonic chip of the last lecture and compute the light from the wave equation only. We never mention the sphere in the program.
 510|We draw twenty-four states by lot. In each state we change how much of the light crosses between the two channels, and how much it is delayed. Then we measure along the three directions and count the photons.
 511|Watch the points. We draw each point from its three components only.
@@ -119,17 +119,17 @@
 601|This is the whole board. It holds three ideas that we want to stay with you.
 602|First: the global phase changes no probability, so it is enough to draw the state as a point on a sphere. Its physical meaning: the experiment measures only the difference between the two phases.
 603|Second: the angle on the board is half the angle on the sphere. Its physical meaning: the two states that a single measurement always tells apart lie on opposite sides of the sphere.
-604|Third: the probability depends on the angle between the Bloch vector and the direction of the measurement. Its physical meaning: the closer the two directions, the larger the probability of the answer yes.
+604|Third: the probability depends on the angle between the Bloch vector and the direction of the measurement. Its physical meaning: the closer the two directions, the larger the probability of the outcome yes.
 605|There are infinitely many points on the sphere. So does the qubit carry an infinite amount of information? We cannot read it, because every measurement gives us one bit. And we do not know the place of the point unless we prepare the state thousands of times.
-606|This sphere is not only for the quantum computer. In the hospital, a machine turns the hydrogen nuclei in our bodies and then picks up their signal. We describe their rotation with this same sphere. This is magnetic resonance imaging.
+606|This sphere is not only for the quantum computer. In the hospital, a machine turns the magnetic moment of the hydrogen nuclei in our bodies and then picks up their signal. We describe this rotation with the same sphere. This is magnetic resonance imaging.
 607|So the same sphere describes the silver atom, the qubit on a chip, and the hydrogen nucleus in our bodies.
 608|We return to the ledger of debts. Why the square, of all things? We answer that in lecture four. And what happens to the trace that the photon leaves? Today we answered part of it, and we complete it in lecture twelve.
 609|The new debt is the half angle: we took it from the results of the laboratory and did not prove it. We will prove it in the next lecture.
 610|Answer from memory. We have two states, and the measurement of zero and one does not tell them apart. What do we know about their place on the sphere?
 611|They are at the same height. The difference between them is in the phase.
 612|And which direction of measurement teaches us nothing about the state?
-613|It is the direction perpendicular to the Bloch vector. There the probabilities of the two answers are always equal.
-614|Today's papers are three. The first is by Gerlach and Stern, with the two silver lines. The second is by Feynman and two colleagues; it shows that the sphere describes everything that has two answers. The third is from Santa Barbara, with the measurement of the Bloch vector on a chip.
+613|It is the direction perpendicular to the Bloch vector. There the probabilities of the two outcomes are always equal.
+614|Today's papers are three. The first is by Gerlach and Stern, with the two silver lines. The second is by Feynman and two colleagues; it shows that the sphere describes every system whose measurement has two outcomes. The third is from Santa Barbara, with the measurement of the Bloch vector on a chip.
 615|Now we look at the next lecture. A gate keeps the length of the state, so it moves the points of the sphere without changing the distances between them. What is this motion?
 616|It is a rotation. In the next lecture we will see that all the gates are rotations of the sphere. And we will see a state that makes a full turn and does not come back as it was!
 617|Until we meet again.

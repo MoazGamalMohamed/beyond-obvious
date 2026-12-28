@@ -71,7 +71,10 @@
   "أثر أهارونوف": "تأثير أهارونوف وبوم",
   "نظرية (?:بلوخ|ستوكس)": "مبرهنة",
   "وحدوي": "واحديّ",
-  "العزم الزاوي": "الزخم الزاويّ", "(?<![\u0621-\u064a])(?:ال)?عقرب": "السعة", "مقبض|مقابض": "بارامتر", "(?<![\u0621-\u064a])الثمن(?![\u0621-\u064a])": "التكلفة",
+  "العزم الزاوي": "الزخم الزاويّ",
+  "(?<![ء-ي])(?:ال)?عقرب": "السعة",
+  "مقبض|مقابض": "بارامتر",
+  "(?<![ء-ي])الثمن(?![ء-ي])": "التكلفة",
   "عدد الدوران\\b": "عدد اللفّات"
  },
  "terms": [
@@ -147,7 +150,7 @@
   {"en": "antiferromagnet", "ar": "مغناطيس حديديّ مضادّ", "keys": ["antiferromagnetism", "antiferromagnetic"], "src": [], "near": "مغنطيسيّ حديديّ مضادّ (دمشق، كيمياء)"},
   {"en": "ferromagnet", "ar": "مغناطيس حديديّ", "keys": ["ferromagnetism", "ferromagnetic"], "src": [], "near": "مغنطيسيّة حديديّة (ألكسو، فيزياء)"},
   {"en": "polarization (spin)", "ar": "استقطاب", "keys": ["polarization"], "src": ["at_physics", "damascus_physics", "damascus_materials", "khatib_scientific_technical", "damascus_chemistry", "damascus_electrical"]},
-  {"en": "two-level system", "ar": "منظومة ذات مستويين", "keys": ["system"], "src": [], "near": "منظومة (دمشق، فيزياء)"},
+  {"en": "two-level system", "ar": "نظام ذو مستويين", "src": [], "near": "نظام (ألكسو، فيزياء)", "keys": ["two level system"]},
   {"en": "quantum state", "ar": "حالة كمّيّة", "keys": ["quantum state", "state"], "src": [], "near": "حالة (ألكسو، فيزياء)"},
   {"en": "ket", "ar": "كِتْ", "src": ["damascus_physics"]},
   {"en": "superposition", "ar": "تراكب", "keys": ["superposition", "superposition principle", "principle of superposition"], "src": ["damascus_physics", "at_mathematics_astronomy", "khatib_scientific_technical", "iraq_math"]},
@@ -467,6 +470,21 @@
   {"en": "measurement axis", "ar": "اتّجاه السؤال", "src": [], "note": "«محور القياس»؛ والسؤال هنا هو القياس"},
   {"en": "pure state", "ar": "حالة نقيّة", "src": [], "note": "قياسًا على «حالة مختلطة» في معجم دمشق للفيزياء"},
   {"en": "mixed state", "ar": "حالة مختلطة", "src": ["damascus_physics"]},
-  {"en": "Holevo bound", "ar": "حدّ هوليفو", "src": [], "note": "«حدّ» في المعاجم؛ «هوليفو» اسم عَلَم"}
+  {"en": "Holevo bound", "ar": "حدّ هوليفو", "src": [], "note": "«حدّ» في المعاجم؛ «هوليفو» اسم عَلَم"},
+  {"en": "outcome", "ar": "نتيجة القياس", "keys": ["result of measurement"], "also": ["measurement outcome"], "src": [], "near": "نتيجة القياس، result of measurement (مجمع دمشق، علم القياس)"},
+  {"en": "real part", "ar": "الجزء الحقيقيّ", "src": ["damascus_maths"]},
+  {"en": "imaginary part", "ar": "الجزء التخيّليّ", "src": ["damascus_maths"]},
+  {"en": "projection", "ar": "مسقط", "src": ["damascus_physics", "at_mathematics_astronomy", "damascus_maths", "khatib_scientific_technical", "iraq_math"]},
+  {"en": "orthogonal vectors", "ar": "متّجهان متعامدان", "src": ["cairo_math", "khatib_scientific_technical"]},
+  {"en": "state vector", "ar": "متّجه الحالة", "src": ["at_physics"]},
+  {"en": "component of a vector", "ar": "مركّبة متّجه", "src": ["at_mathematics_astronomy"]},
+  {"en": "linearity", "ar": "خطّيّة", "src": ["at_mathematics_astronomy", "khatib_scientific_technical", "damascus_electrical", "dstt_2"]},
+  {"en": "unitary operator", "ar": "مؤثّر واحديّ", "src": ["damascus_physics"]},
+  {"en": "rotation", "ar": "دوران", "src": ["at_physics", "damascus_physics", "at_mathematics_astronomy", "damascus_maths", "khatib_scientific_technical", "at_chemistry", "damascus_chemistry", "damascus_electrical"]},
+  {"en": "rotation axis", "ar": "محور الدوران", "keys": ["axis of rotation"], "also": ["axis of rotation"], "src": ["at_physics", "damascus_physics", "damascus_maths", "damascus_materials", "khatib_scientific_technical", "dstt_1"]},
+  {"en": "rotation angle", "ar": "زاوية الدوران", "keys": ["angle of rotation"], "also": ["angle of rotation"], "src": ["cairo_math", "at_mathematics_astronomy", "damascus_maths", "khatib_scientific_technical"]},
+  {"en": "reversible", "ar": "قابل للعكس", "src": [], "near": "عكوس (الخطيب)"},
+  {"en": "neutron", "ar": "نيوترون", "src": ["khatib_scientific_technical", "electropedia", "at_chemistry"]},
+  {"en": "neutron interferometer", "ar": "مقياس تداخل النيوترونات", "src": [], "near": "مقياس التداخل، نيوترون"}
  ]
 }
