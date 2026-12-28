@@ -1,0 +1,402 @@
+% notes.tex: written notes of Lecture 21 (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الحوسبة الكمّيّة، المحاضرة 21}}\fancyhead[L]{\small\textarabic{الكيوبت فائق التوصيل}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\md}[1]{\ (\mathrm{mod}\ #1)}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries ذرّة من صنعنا: الكيوبت فائق التوصيل}\\[7pt]{\large الحوسبة الكمّيّة (\en{Quantum computing})، المحاضرة 21: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+كتبنا حتّى الآن كلّ خوارزميّاتنا على الورق. واليوم نصنع الكيوبت نفسه: دارة كهربائيّة من معدن فائق التوصيل، لها مستويات طاقة مثل الذرّة.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.8cm}>{\raggedleft\arraybackslash}p{7.2cm}>{\raggedleft\arraybackslash}p{3.5cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+0 & كيف تصير لمليارات الإلكترونات مستويات طاقة معًا؟ & وضعنا اللغز، ومعه ثلاث قمم & ما الذي نطلبه من كيوبت؟\\
+1 & ما شروط الكيوبت؟ & خمسة شروط & ما أبسط دارة لها مستويات؟\\
+2 & هل يكفي الملفّ والمكثّف؟ & لا، لأنّ الدرجات متساوية (المبرهنتان \ref{thm:lc} و\ref{thm:climb}) & بماذا نستبدل الملفّ؟\\
+3 & ماذا تفعل وصلة جوزيفسون؟ & تجعل الدارة بندولًا، له متغيّر واحد (المبرهنتان \ref{thm:jj} و\ref{thm:one}) & كم كلّ درجة؟\\
+4 & كيف نحسب الدرجات؟ & كلّ درجة أصغر من التي قبلها بمقدار $E_C$ (المبرهنة \ref{thm:steps}) & فلماذا لا نكبّر $E_C$؟\\
+5 & لماذا نكبّر المكثّف؟ & لأنّ أثر الشحنة الخارجيّة ينقص أسّيًّا (المبرهنتان \ref{thm:gauge} و\ref{thm:wkb}) & كيف نديره؟\\
+6 & كيف نصنع البوّابات؟ & بنبضات، مساحتها هي الزاوية (المبرهنتان \ref{thm:pulse} و\ref{thm:leak}) & كيف نعرف النتيجة؟\\
+7 & كيف نقيس؟ & بمرنان يتبع تردّده حالة الكيوبت (المبرهنة \ref{thm:disp}) & وكيوبتان؟\\
+8 & كيف نربط كيوبتين؟ & برحلة من $\ket{11}$ إلى $\ket{20}$ ثمّ العودة (المبرهنة \ref{thm:cz}) & هل القوانين صحيحة؟\\
+9 & ماذا يجد الحاسوب؟ & تتّفق البرامج مع المبرهنات ومع القياس & كم تبقى الحالة؟ (المحاضرة 22)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: الرنين والنبضات (المحاضرة 3)، والقياس بمرنان (المحاضرة 4)، وبوّابة النفي المشروط (المحاضرة 6).
+
+\textbf{الرموز.} $C$ مواسعة المكثّف، و$L$ محاثّة الملفّ، و$Q$ الشحنة، و$\Phi$ الفيض المغناطيسيّ. و$e$ شحنة الإلكترون من غير إشارتها، و$h$ ثابت بلانك، و$\hbar=\frac h{2\pi}$. و$\varphi$ فرق الطور بين طرفي الوصلة، و$n$ عدد أزواج كوبر التي انتقلت، و$n_g$ الشحنة الخارجيّة مقيسة بشحنة الزوج. و$I_0$ التيّار الحرج، و$E_J$ طاقة جوزيفسون، و$E_C$ طاقة الشحن. و$E_{01}$ و$E_{12}$ الدرجتان الأولى والثانية، و$f_{01}=\frac{E_{01}}h$ و$f_{12}=\frac{E_{12}}h$، و$\alpha=f_{12}-f_{01}$ اللاتوافقيّة. و$\Omega$ شدّة النبضة، أي عدد لفّات متّجه بلوخ في الثانية، و$T$ طول النبضة. و$X_{jk}$ عنصر المصفوفة لعدد الأزواج بين المستويين $j$ و$k$، مقسومًا على قيمته بين $0$ و$1$، و$g$ شدّة الاقتران بين دارتين، بوحدة التردّد. و$f_r$ تردّد المرنان، و$\kappa$ عرض رنينه.
+
+\section{لغز: ثلاث قمم في بيركلي}\label{sec:puzzle}
+\want{أن نفهم نتيجة تجربة.}
+في عام 1985 برّد مارتينيس وديفوريه وكلارك وصلة مساحتها $80\times10\ \mu\mathrm m^2$ إلى $28\ \mathrm{mK}$، وأرسلوا إليها موجات دقيقة بتردّد ثابت $2.0\ \mathrm{GHz}$ \cite{martinis1985}. ثمّ غيّروا التيّار. استجابت الوصلة عند ثلاث قيم للتيّار فقط. وكلّ قمّة انتقال بين مستويين متجاورين: $0\to1$ و$1\to2$ و$2\to3$. ونال الثلاثة جائزة نوبل في الفيزياء عام 2025.
+
+\textbf{اللغز.} في الوصلة مليارات الإلكترونات. فكيف تصير لها معًا مستويات طاقة، كأنّها جسيم واحد؟
+
+\section{الخطوة الأولى: خمسة شروط للكيوبت}\label{sec:list}
+\want{قائمة بما نطلبه.}
+كتبها ديفينتشنزو عام 2000 \cite{divincenzo2000}:
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{7.6cm}>{\raggedleft\arraybackslash}p{6.2cm}@{}}\toprule & الشرط & أين نحقّقه\\\midrule
+1 & مستويان للصفر والواحد، في نظام نستطيع أن نصنع منه الكثير & القسم \ref{sec:steps}\\
+2 & أن نبدأ من الصفر & القسم \ref{sec:lc}\\
+3 & أن تبقى الحالة زمنًا أطول كثيرًا من زمن البوّابة & القسمان \ref{sec:noise} و\ref{sec:gates}\\
+4 & بوّابات تكفي لكلّ الخوارزميّات & القسمان \ref{sec:gates} و\ref{sec:two}\\
+5 & أن نقيس أيّ كيوبت نريد & القسم \ref{sec:read}\\\bottomrule\end{tabular}\end{center}
+الذرّات متشابهة، ومستوياتها ثابتة لا نختارها. أمّا الدارة فنحن نرسمها ونختار مستوياتها. وفي المقابل لا تشبه دارة دارة أخرى تمامًا، والمادّة حولها تفسد حالتها.
+
+\section{الخطوة الثانية: الملفّ والمكثّف}\label{sec:lc}
+\want{أبسط دارة لها مستويات طاقة.}
+\fig{.88}{sketch1}{إلى اليسار: مكثّف وملفّ. وفي الوسط: وضعنا وصلة جوزيفسون مكان الملفّ. وإلى اليمين: البندول الذي له المعادلة نفسها، وزاويته $\varphi$ وجاذبيّته $E_J$.}{fig:circuits}
+\begin{thm}[مستويات الدارة]\label{thm:lc}
+طاقة الدارة
+\begin{equation}
+H=\frac{Q^2}{2C}+\frac{\Phi^2}{2L},\qquad [\Phi,Q]=\ii\hbar ,\label{eq:lc}
+\end{equation}
+ومستوياتها $E_m=hf_0\left(m+\frac12\right)$، حيث $f_0=\frac1{2\pi\sqrt{LC}}$ و$m=0,1,2,\dots$
+\end{thm}
+\begin{proof}
+فرق الجهد على المكثّف $\frac QC$، وعلى الملفّ $\dot\Phi$. وهما متساويان، فـ$\dot\Phi=\frac QC$. والتيّار الذي يخرج من المكثّف يمرّ في الملفّ، فـ$\dot Q=-\frac\Phi L$. وهاتان معادلتا كتلة على نابض: $\Phi$ مكان الكتلة، و$Q$ كمّيّة حركتها، و$C$ كتلتها، و$\frac1L$ ثابت النابض. ولهذا يكون المتغيّران مترافقين، و$[\Phi,Q]=\ii\hbar$. ومستويات النابض من ميكانيكا الكم $\hbar\omega\left(m+\frac12\right)$، و$\omega=\sqrt{\frac{1/L}{C}}=2\pi f_0$.
+\end{proof}
+\mean{الحدّ الأوّل طاقة المجال الكهربائيّ، وهو مثل طاقة الحركة. والحدّ الثاني طاقة المجال المغناطيسيّ، وهو مثل طاقة النابض حين نشدّه. وتنتقل الطاقة بينهما ذهابًا وإيابًا.}
+
+\textbf{لماذا معدن فائق التوصيل؟} في المعدن العاديّ مقاومة تحوّل الطاقة إلى حرارة، فلا يبقى مستوى واضح. ومع $f_0=5\ \mathrm{GHz}$ و$C=80\ \mathrm{fF}$ نحتاج إلى $L=12.7\ \mathrm{nH}$.
+
+\textbf{والبداية من الصفر.} في درجة الحرارة $\Theta$ تكون النسبة بين احتمال المستوى $1$ واحتمال المستوى $0$ (توزيع بولتزمان)
+\begin{equation}
+\frac{P_1}{P_0}=\ee^{-hf_{01}/k_B\Theta}.\label{eq:boltz}
+\end{equation}
+مع $f_{01}=4.74\ \mathrm{GHz}$: عند $1\ \mathrm K$ النسبة $0.80$، وعند $20\ \mathrm{mK}$ تصير $1.2\times10^{-5}$. وهذا هو الشرط الثاني.
+
+\begin{thm}[الموجة تصعد السلّم كلّه]\label{thm:climb}
+نرسل موجة بالتردّد $f_0$ إلى دارة في المستوى $0$. إذا كانت $\Omega$ أصغر كثيرًا من $f_0$، فالاحتمالات بعد الزمن $t$
+\begin{equation}
+P_m=\ee^{-\lambda}\frac{\lambda^m}{m!},\qquad \lambda=(\pi\Omega t)^2 .\label{eq:poisson}
+\end{equation}
+فلا يزيد احتمال المستوى $1$ على $\frac1\ee=0.37$ أبدًا.
+\end{thm}
+\begin{proof}
+ليكن $a$ مؤثّر النزول درجة واحدة، $a\ket m=\sqrt m\ket{m-1}$. الموجة تضيف $h\Omega\cos(2\pi f_0t)(a+a^\dagger)$. ننظر من إطار يدور بالتردّد $f_0$، ونحذف الحدود التي تدور بالتردّد $2f_0$ لأنّ متوسّطها صفر (تقريب الموجة الدوّارة، \en{rotating-wave approximation}). يبقى $\frac{h\Omega}2(a+a^\dagger)$، وهو ثابت مع الزمن. فالتطوّر $\ee^{\beta a^\dagger-\beta^*a}$ مع $\beta=-\ii\pi\Omega t$. وبما أنّ $[a,a^\dagger]=1$ فهو يساوي $\ee^{-|\beta|^2/2}\,\ee^{\beta a^\dagger}\ee^{-\beta^*a}$. والعامل الأخير لا يغيّر $\ket0$. فالحالة $\ee^{-|\beta|^2/2}\sum_m\frac{\beta^m}{\sqrt{m!}}\ket m$، و$|\beta|^2=\lambda$. وأكبر قيمة لـ$P_1=\lambda\ee^{-\lambda}$ عند $\lambda=1$.
+\end{proof}
+\mean{الدرجات متساوية، فالموجة التي تنقل من $0$ إلى $1$ تنقل من $1$ إلى $2$ أيضًا، ثمّ إلى $3$. متوسّط رقم المستوى $\lambda$ يكبر مع مربّع الزمن. فليس عندنا كيوبت.}
+\nextstep{نضع مكان الملفّ جزءًا يجعل الدرجات مختلفة.}
+
+\section{الخطوة الثالثة: وصلة جوزيفسون}\label{sec:jj}
+\want{جزءًا فائق التوصيل لا يتبع قانون النابض.}
+وصلة جوزيفسون معدنان فائقا التوصيل، بينهما عازل سمكه نحو نانومتر. وفي المعدن فائق التوصيل تسير الإلكترونات أزواجًا، هي أزواج كوبر، وكلّها في حالة واحدة لها طور واحد. فتكفي سعة واحدة لكلّ معدن: $\psi_i=\sqrt{N_i}\,\ee^{\ii\theta_i}$، حيث $N_i$ عدد الأزواج و$\theta_i$ الطور.
+\begin{thm}[معادلتا جوزيفسون، \en{Josephson relations}]\label{thm:jj}
+ليكن $\varphi=\theta_2-\theta_1$، و$V$ فرق الجهد. إذا عبرت الأزواج العازل بسعة ثابتة، فالتيّار وسرعة الطور والطاقة
+\begin{equation}
+I=I_0\sin\varphi,\qquad \dot\varphi=\frac{2eV}\hbar,\qquad U(\varphi)=-E_J\cos\varphi,\qquad E_J=\frac{\hbar I_0}{2e}.\label{eq:jj}
+\end{equation}
+\end{thm}
+\begin{proof}
+نتبع طريقة فاينمان \cite{feynman}. لتكن $U_1$ و$U_2$ طاقتي الزوج على الجهتين، و$K$ سعة العبور بينهما:
+$$\ii\hbar\dot\psi_1=U_1\psi_1+K\psi_2,\qquad \ii\hbar\dot\psi_2=U_2\psi_2+K\psi_1 .$$
+نضرب الأولى في $\psi_1^*$، ونفصل الجزأين:
+$$\hbar\dot N_1=2K\sqrt{N_1N_2}\,\sin\varphi,\qquad -\hbar\dot\theta_1=U_1+K\sqrt{\tfrac{N_2}{N_1}}\cos\varphi .$$
+والثانية مثلها بتبديل $1$ و$2$. ويتغيّر $N_1$ قليلًا جدًّا، فالجذر ثابت، والتيّار $2e\dot N_1=I_0\sin\varphi$. ومع معدنين متشابهين $N_1=N_2$ يختصر حدّا جيب التمام في الفرق، ويبقى $\hbar\dot\varphi=U_1-U_2=2eV$. وإشارة $K$ لا تزيد على إزاحة $\varphi$ نصف لفّة، فنختار $\varphi$ بحيث $I_0>0$. والطاقة شغل الجهد:
+$$U=\int IV\,\dd t=\int I_0\sin\varphi\,\frac\hbar{2e}\dot\varphi\,\dd t=-\frac{\hbar I_0}{2e}\cos\varphi .\qedhere$$
+\end{proof}
+\mean{إذا تساوى الطوران فلا تيّار، والطاقة أصغر ما يمكن. وأكبر تيّار عند ربع لفّة. ومع بطّاريّة يدور فرق الطور بالتردّد $\frac{2eV}h$، أي $484\ \mathrm{MHz}$ لكلّ ميكروفولت، كما يدور طور أيّ حالة مع طاقتها.}
+\begin{thm}[متغيّر واحد]\label{thm:one}
+طاقة الوصلة والمكثّف
+\begin{equation}
+H=4E_C\,n^2-E_J\cos\varphi,\qquad E_C=\frac{e^2}{2C},\qquad n=-\ii\frac{\partial}{\partial\varphi},\label{eq:H}
+\end{equation}
+والدالّة الموجيّة $\psi(\varphi)$ تعود إلى قيمتها بعد لفّة كاملة.
+\end{thm}
+\begin{proof}
+إذا انتقل $n$ زوجًا فالشحنة $2en$، وطاقة المكثّف $\frac{(2en)^2}{2C}=4E_Cn^2$. وعبور زوج واحد ينقل من $\ket n$ إلى $\ket{n\pm1}$ بالسعة نفسها، نسمّيها $-\frac{E_J}2$. نعرّف $\ket\varphi=\frac1{\sqrt{2\pi}}\sum_n\ee^{\ii n\varphi}\ket n$، فتصير الحالة دالّة $\psi(\varphi)=\sum_nc_n\ee^{\ii n\varphi}$ (مع عامل ثابت). والضرب في $\ee^{\pm\ii\varphi}$ يزيد $n$ واحدًا أو ينقصه، فالعبور في الاتّجاهين $-\frac{E_J}2(\ee^{\ii\varphi}+\ee^{-\ii\varphi})=-E_J\cos\varphi$، وهي طاقة المبرهنة \ref{thm:jj}. و$-\ii\frac\partial{\partial\varphi}$ يعطي العدد $n$. و$n$ عدد صحيح، فـ$\psi(\varphi+2\pi)=\psi(\varphi)$.
+\end{proof}
+\mean{هذا حلّ اللغز. لا نحتاج إلى مليارات الأطوار، لأنّ الأزواج كلّها لها طور واحد. في الدارة متغيّر واحد $\varphi$، ومعادلة شرودنغر له مثل معادلة جسيم واحد. وهي معادلة بندول: $\varphi$ زاويته، و$E_J$ جاذبيّته، و$C$ كتلته.}
+
+\textbf{والقمم الثلاث.} حين يمرّ تيّار $I$ من الخارج يضاف إلى الطاقة $-\frac\hbar{2e}I\varphi$، فتميل البئر وتقلّ درجاتها:
+\begin{equation}
+U(\varphi)=-E_J\left(\cos\varphi+\frac I{I_0}\varphi\right),\qquad f_p=\frac1{2\pi}\sqrt{\frac{2eI_0}{\hbar C}}\left(1-\frac{I^2}{I_0^2}\right)^{1/4}.\label{eq:tilt}
+\end{equation}
+و$f_p$ تردّد التذبذب الصغير في قاع البئر. ولأنّ الدرجات مختلفة، تصير كلّ واحدة منها $2\ \mathrm{GHz}$ عند تيّار آخر.
+\nextstep{نحسب الدرجات.}
+
+\section{الخطوة الرابعة: كم كلّ درجة؟}\label{sec:steps}
+\want{قانونًا للدرجات حين تكون $E_J$ أكبر كثيرًا من $E_C$.}
+\begin{thm}[درجات السلّم]\label{thm:steps}
+حين $E_J\gg E_C$
+\begin{equation}
+E_{m,m+1}\approx\sqrt{8E_JE_C}-(m+1)E_C .\label{eq:steps}
+\end{equation}
+فـ$E_{01}\approx\sqrt{8E_JE_C}-E_C$، و$h\alpha=E_{12}-E_{01}\approx-E_C$.
+\end{thm}
+\begin{proof}
+البندول قريب من القاع، فنأخذ $\cos\varphi\approx1-\frac{\varphi^2}2+\frac{\varphi^4}{24}$، وننسى أنّ $\varphi$ زاوية تعود بعد لفّة (نحسب خطأ هذا في القسم \ref{sec:noise}). يبقى نابض $4E_Cn^2+\frac{E_J}2\varphi^2$، ودرجته $\sqrt{8E_JE_C}$. وفيه
+$$\varphi=\left(\frac{2E_C}{E_J}\right)^{1/4}(a+a^\dagger).$$
+والحدّ $-\frac{E_J}{24}\varphi^4$ صغير، فيغيّر المستوى $m$ بمتوسّطه فيه. ومن حساب عناصر المصفوفة $\bra m(a+a^\dagger)^4\ket m=6m^2+6m+3$. فالتغيّر
+$$-\frac{E_J}{24}\cdot\frac{2E_C}{E_J}(6m^2+6m+3)=-\frac{E_C}4(2m^2+2m+1),$$
+وتختصر $E_J$. والفرق بين المستويين $m+1$ و$m$ هو $-\frac{E_C}4(4m+4)=-(m+1)E_C$.
+\end{proof}
+\mean{تأرجح كبير يعني تردّدًا أصغر، لأنّ القوّة التي تعيد البندول تزيد أقلّ من الزاوية. وإذا كبرت $E_J$ كبر الحدّ الرابع، لكنّ الزاوية تصغر بالمقدار الذي يلغي ذلك. فلا تبقى إلّا طاقة الشحن.}
+
+\textbf{أعداد.} $\frac{E_C}h=0.25\ \mathrm{GHz}$، أي $C=77\ \mathrm{fF}$، و$\frac{E_J}h=12.5\ \mathrm{GHz}$، أي $I_0=25\ \mathrm{nA}$. القانون يعطي $f_{01}=4.75$ و$f_{12}=4.50\ \mathrm{GHz}$. والحساب الكامل يعطي $4.74$ و$4.45\ \mathrm{GHz}$. فموجة تلائم الدرجة الأولى لا تلائم الثانية، وعندنا مستويان وحدهما. وهذا هو الشرط الأوّل. واسم الفرق $\alpha$ اللاتوافقيّة (\en{anharmonicity}).
+
+و$n$ و$\varphi$ مثل كمّيّة الحركة والمكان: $[\varphi,n]=\ii$. فالبندول لا يسكن أبدًا. في المستوى $0$ نجد $\langle\varphi^2\rangle=\sqrt{\frac{2E_C}{E_J}}=0.2$، أي زاوية نحو $26^\circ$.
+\nextstep{الفرق هو $E_C$، ويكبر إذا صغّرنا المكثّف. فلماذا نكبّره؟}
+
+\section{الخطوة الخامسة: المكثّف الكبير}\label{sec:noise}
+\want{كيوبتًا لا يفسده ما حوله.}
+في عام 1999 رأى ناكامورا وباشكين وتساي الحالة تتذبذب بين الصفر والواحد في دارة صغيرة، نحو نانوثانيتين فقط \cite{nakamura1999}. ففي المادّة حولها شحن تتحرّك، وتجذب الأزواج أو تدفعها. فيصير الحدّ الأوّل
+\begin{equation}
+H=4E_C(n-n_g)^2-E_J\cos\varphi,\label{eq:ng}
+\end{equation}
+و$n_g$ عدد لا نعرفه، يتغيّر من لحظة إلى أخرى. واسم هذا ضجيج الشحنة (\en{charge noise}).
+\begin{thm}[أين يختفي $n_g$؟]\label{thm:gauge}
+مستويات \eqref{eq:ng} هي مستويات \eqref{eq:H} نفسها، مع تغيير واحد: الدالّة تُضرب في $\ee^{-2\pi\ii n_g}$ بعد لفّة كاملة. وهي دوريّة في $n_g$، ودورتها $1$.
+\end{thm}
+\begin{proof}
+نكتب $\psi(\varphi)=\ee^{\ii n_g\varphi}\chi(\varphi)$. فـ$(n-n_g)\psi=\ee^{\ii n_g\varphi}\,n\chi$، ولا يبقى $n_g$ في معادلة $\chi$. و$\psi(\varphi+2\pi)=\psi(\varphi)$ تعطي $\chi(\varphi+2\pi)=\ee^{-2\pi\ii n_g}\chi(\varphi)$. وهذا العامل لا يتغيّر إذا زاد $n_g$ واحدًا.
+\end{proof}
+\mean{لا يعرف البندول شيئًا عن الشحنة الخارجيّة إلّا إذا دار لفّة كاملة ومرّ بأعلى نقطة. وإلّا فهي طور نستطيع أن نحذفه.}
+\begin{thm}[الحماية الأسّيّة]\label{thm:wkb}
+حين $E_J\gg E_C$ يتغيّر المستوى $m$ مع $n_g$ مثل
+\begin{equation}
+E_m(n_g)\approx\overline E_m-\frac{\varepsilon_m}2\cos(2\pi n_g),\qquad \varepsilon_m\propto\ee^{-\sqrt{8E_J/E_C}} .\label{eq:wkb}
+\end{equation}
+\end{thm}
+\begin{proof}
+من المبرهنة \ref{thm:gauge}، $\chi$ مثل جسيم في صفّ لا ينتهي من الآبار، بين كلّ بئرين $2\pi$. والجسيم في قاع بئر يصل إلى البئر المجاورة بالعبور النفقيّ وحده. لتكن سعة العبور $-\frac{\varepsilon_m}4$ في كلّ اتّجاه. الانتقال إلى البئر التالية يضيف $2\pi$ إلى $\varphi$، فيضرب الدالّة في $\ee^{\mp2\pi\ii n_g}$، ومجموع الاتّجاهين $-\frac{\varepsilon_m}4\cdot2\cos(2\pi n_g)$.
+
+وتحت الحاجز لا تتذبذب الدالّة بل تتضاءل. من معادلة شرودنغر $-4E_C\chi''=-(U-E)\chi$، والتضاؤل مثل $\ee^{-S}$ مع $S=\int\sqrt{\frac{U-E}{4E_C}}\,\dd\varphi$ (تقريب \en{WKB}). والمستوى قريب من القاع، فـ$U-E\approx E_J(1-\cos\varphi)=2E_J\sin^2\frac\varphi2$، و
+$$S=\sqrt{\frac{E_J}{2E_C}}\int_0^{2\pi}\sin\frac\varphi2\,\dd\varphi=4\sqrt{\frac{E_J}{2E_C}}=\sqrt{\frac{8E_J}{E_C}} .\qedhere$$
+\end{proof}
+وأخذنا القيمة $E$ عند قاع البئر، فيبقى عامل أمام الأسّ يكبر مثل قوّة من النسبة. حسبه كوخ وزملاؤه \cite{koch2007}:
+\begin{equation}
+\varepsilon_m\approx(-1)^mE_C\frac{2^{4m+5}}{m!}\sqrt{\frac2\pi}\left(\frac{E_J}{2E_C}\right)^{\frac m2+\frac34}\ee^{-\sqrt{8E_J/E_C}} .\label{eq:koch}
+\end{equation}
+\mean{البندول الثقيل لا يصل إلى الأعلى إلّا بالعبور النفقيّ، واحتمال ذلك ينقص أسّيًّا. أمّا اللاتوافقيّة بالنسبة إلى الدرجة فتنقص ببطء: $\frac{|\alpha|}{f_{01}}\approx\sqrt{\frac{E_C}{8E_J}}$. فنخسر قليلًا، ونكسب حماية أسّيّة. وهذه هي فكرة الترانزمون (\en{transmon}) كلّها: كوخ وزملاؤه، ييل، 2007.}
+
+\textbf{أعداد.} نثبّت التردّد عند $5\ \mathrm{GHz}$. مع $\frac{E_J}{E_C}=1$ يتغيّر $f_{01}$ مع $n_g$ في مدى $6.1\ \mathrm{GHz}$. ومع $\frac{E_J}{E_C}=50$ يصير المدى $10\ \mathrm{kHz}$، أصغر بنحو $5.8\times10^5$ مرّة، و$|\alpha|=0.30\ \mathrm{GHz}$. وفي عام 2025 وصل زمن بقاء الحالة في ترانزمون من جامعة برنستون إلى $1.68\ \mathrm{ms}$ \cite{bland2025}.
+\nextstep{نرسل إليه نبضات.}
+
+\section{الخطوة السادسة: البوّابات}\label{sec:gates}
+\want{أن ندير متّجه بلوخ كما نشاء.}
+\begin{thm}[المساحة هي الزاوية، والطور هو المحور]\label{thm:pulse}
+نرسل إلى نظام ذي مستويين نبضة $h\,\Omega(t)\cos(2\pi f_{01}t-\vartheta)$ تصل بين $\ket0$ و$\ket1$، و$\Omega\ll f_{01}$. في الإطار الذي يدور بالتردّد $f_{01}$ يدور متّجه بلوخ حول المحور $(\cos\vartheta,\sin\vartheta,0)$ بعدد من اللفّات يساوي $\int\Omega(t)\,\dd t$.
+\end{thm}
+\begin{proof}
+كما في برهان المبرهنة \ref{thm:climb}، نحذف الحدود السريعة، ويبقى $\frac{h\Omega(t)}2(\cos\vartheta\,X+\sin\vartheta\,Y)$. والاتّجاه ثابت مع الزمن، فتتبادل القيم في الأزمنة المختلفة، والتطوّر $\exp\left[-\ii\pi\int\Omega\,\dd t\,(\cos\vartheta\,X+\sin\vartheta\,Y)\right]$. وهذا دوران بالزاوية $2\pi\int\Omega\,\dd t$ حول ذلك المحور (المحاضرة 3).
+\end{proof}
+مساحة $\frac12$ تعطي نصف لفّة، وهي بوّابة $X$. ومساحة $\frac14$ تعطي ربع لفّة، ونصل من $\ket0$ إلى تراكب متساوٍ.
+
+\textbf{والدوران حول $z$ بلا نبضة.} المهمّ هو الزاوية بين الكيوبت ومحور النبضة التالية. فبدل أن ندير الكيوبت بالزاوية $\beta$ حول $z$، ننقص من طور كلّ النبضات التالية $\beta$ في الحاسوب. والقياس في الأساس $\ket0,\ket1$ لا يرى فرقًا. فعندنا كلّ دوران لكيوبت واحد (المحاضرة 11).
+\begin{thm}[التسرّب، \en{leakage}]\label{thm:leak}
+في الرتبة الأولى، سعة الانتقال بتردّد بعيد عن النبضة بمقدار $\alpha$ تتناسب مع تحويل فورييه للنبضة عند $\alpha$:
+\begin{equation}
+s(\alpha)\propto\int_0^T\Omega(t)\,\ee^{2\pi\ii\alpha t}\,\dd t .\label{eq:leak}
+\end{equation}
+وإذا مدّدنا النبضة، $\Omega(t)\to\frac1c\,\Omega\left(\frac tc\right)$، فالمهمّ هو الجداء $\alpha T$ وحده.
+\end{thm}
+\begin{proof}
+في الإطار الدوّار يدور طور $\ket2$ بالنسبة إلى النبضة بالتردّد $\alpha$. والرتبة الأولى من نظريّة الاضطراب تجمع السعات الصغيرة مع أطوارها، وهذا هو التكامل. ونضع $t=ct'$ في النبضة الممدودة فنحصل على التكامل الأوّل مع $c\alpha$ مكان $\alpha$.
+\end{proof}
+\mean{النبضة القصيرة فيها تردّدات كثيرة. فإذا كان منها $f_{12}$ تسرّبت الحالة إلى المستوى $2$. وإذا نقصت اللاتوافقيّة إلى نصفها، ضاعفنا طول النبضة.}
+مع نبضة طولها $20\ \mathrm{ns}$ وحالة تبقى $1\ \mathrm{ms}$ يتّسع الزمن لخمسين ألف بوّابة. وهذا هو الشرط الثالث. وتستطيع نبضة ثانية صغيرة، متأخّرة ربع دورة، أن تلغي أكثر التسرّب (\en{DRAG}، موتزوي وآخرون \cite{motzoi2009})، فتصير البوّابات أقصر.
+\nextstep{نقيس.}
+
+\section{الخطوة السابعة: القياس}\label{sec:read}
+\want{أن نعرف النتيجة من غير أن نعطي الكيوبت طاقة.}
+نضع بجانب الكيوبت مرنانًا تردّده $f_r=7.0\ \mathrm{GHz}$، بعيد عن $f_{01}$. ونربطهما بمكثّف صغير، فيضاف إلى الطاقة $hg\,X(a+a^\dagger)$، و$a$ ينقص فوتونًا من المرنان \cite{blais2004}.
+\begin{thm}[تردّد المرنان يتبع حالة الكيوبت]\label{thm:disp}
+حين يكون $g$ أصغر كثيرًا من المسافات بين التردّدات، يتغيّر تردّد المرنان والكيوبت في $\ket j$ بمقدار
+\begin{equation}
+\delta_j=g^2\sum_kX_{jk}^2\,\frac{2f_{kj}}{f_r^2-f_{kj}^2},\qquad f_{kj}=\frac{E_k-E_j}h .\label{eq:disp}
+\end{equation}
+\end{thm}
+\begin{proof}
+الحالة $\ket{j,p}$ فيها $p$ فوتونات. تصل بسعة $gX_{jk}\sqrt{p+1}$ إلى $\ket{k,p+1}$، وفرق الطاقة $-h(f_{kj}+f_r)$. وبسعة $gX_{jk}\sqrt p$ إلى $\ket{k,p-1}$، وفرق الطاقة $-h(f_{kj}-f_r)$. فتغيّر المستوى في الرتبة الثانية من نظريّة الاضطراب
+$$h\,g^2\sum_kX_{jk}^2\left[\frac{p}{f_r-f_{kj}}-\frac{p+1}{f_r+f_{kj}}\right].$$
+وتردّد المرنان هو الزيادة حين نضيف فوتونًا واحدًا، أي معامل $p$: $\frac1{f_r-f_{kj}}-\frac1{f_r+f_{kj}}=\frac{2f_{kj}}{f_r^2-f_{kj}^2}$.
+\end{proof}
+مع $g=0.12\ \mathrm{GHz}$ يصير تردّد المرنان $7.0051\ \mathrm{GHz}$ مع $\ket0$، و$7.0031\ \mathrm{GHz}$ مع $\ket1$. فالفرق نحو $2\ \mathrm{MHz}$. نرسل موجة تردّدها $f$، فترجع وقد دار طورها، بالقياس إلى طورها عند الرنين، بالزاوية
+\begin{equation}
+2\arctan\frac{2(f-f_r)}{\kappa} .\label{eq:reflect}
+\end{equation}
+نختار $f$ في الوسط بين التردّدين، ونصنع المرنان بحيث يساوي $\kappa$ الفرق بينهما. فيدور الطور ربع لفّة إلى جهة مع $\ket0$، وربع لفّة إلى الجهة الأخرى مع $\ket1$.
+\mean{مستويات كلّ دارة تدفع مستويات الأخرى، ولا تنتقل بينهما طاقة. وهذا مثل كأس ننقر عليها فنعرف من النغمة هل هي مملوءة. والموجة الراجعة أثر فيه معرفة الحالة، فينتهي التراكب (المحاضرتان 1 و4). وإذا قسنا مرّة ثانية بسرعة وجدنا النتيجة نفسها. وهذا هو الشرط الخامس.}
+\nextstep{نربط كيوبتين.}
+
+\section{الخطوة الثامنة: بوّابة بين كيوبتين}\label{sec:two}
+\want{آخر شرط.}
+\fig{.55}{sketch2}{مستويات كيوبتين. نغيّر تردّد الأوّل حتّى تتساوى طاقتا $\ket{11}$ و$\ket{20}$، فيصل بينهما المكثّف بالسعة $X_{12}\,g$.}{fig:levels}
+نضع مكثّفًا صغيرًا بين الدارتين: $hg\,X\otimes X$. والحالة $\ket{20}$ يكون فيها الكيوبت الأوّل في المستوى $2$. وتردّد الكيوبت الأوّل نغيّره بفيض مغناطيسيّ، حين نصنع وصلته من وصلتين في حلقة: فتتبع $E_J$ الفيض.
+\begin{thm}[رحلة تعود بإشارة الناقص]\label{thm:cz}
+إذا تساوت طاقتا $\ket{11}$ و$\ket{20}$، وكانت بقيّة الحالات بعيدة عنهما، فالحالة $\ket{11}$ بعد الزمن $t$
+\begin{equation}
+\cos(2\pi Gt)\,\ket{11}-\ii\sin(2\pi Gt)\,\ket{20},\qquad G=X_{12}\,g .\label{eq:trip}
+\end{equation}
+فتعود إلى نفسها أوّل مرّة عند $T=\frac1{2G}$، ومعها إشارة الناقص. والبوّابة على الحالات الأربع هي بوّابة $Z$ المشروطة (\en{controlled Z}): $\operatorname{diag}(1,1,1,-1)$.
+\end{thm}
+\begin{proof}
+في المستوي الذي تصنعه $\ket{11}$ و$\ket{20}$ الطاقة، بعد حذف الجزء المشترك، $hG\begin{pmatrix}0&1\\1&0\end{pmatrix}$، ومربّع هذه المصفوفة $1$. فالتطوّر $\cos(2\pi Gt)-\ii\sin(2\pi Gt)\begin{pmatrix}0&1\\1&0\end{pmatrix}$. وعند $2\pi Gt=\pi$ يصير $-1$. ولا تجد $\ket{00}$ و$\ket{01}$ و$\ket{10}$ حالة قريبة من طاقتها، فلا تتغيّر، سوى أطوار كيوبت واحد نحذفها في الحاسوب كما في القسم \ref{sec:gates}.
+\end{proof}
+\mean{لفّة كاملة بين مستويين تعود بإشارة الناقص، مثل نيوترون المحاضرة 3. والمستوى $2$ الذي كان مشكلة في النبضة القصيرة صار هنا أداة.}
+\fig{.52}{sketch3}{بوّابة $Z$ المشروطة بين بوّابتي هادامار على الكيوبت الثاني هي بوّابة النفي المشروط.}{fig:cnot}
+وبما أنّ $HZH=X$، فبوّابتا هادامار حولها تعطيان بوّابة النفي المشروط (الشكل \ref{fig:cnot}). وهي مع دورانات الكيوبت الواحد تكفي لكلّ الخوارزميّات (المحاضرة 11). وهذا هو الشرط الرابع، فاكتملت القائمة. واستُعملت هذه البوّابة في أوّل خوارزميّات على ترانزمونين عام 2009 \cite{dicarlo2009}.
+\nextstep{نختبر القوانين ببرامج لا تستعملها.}
+
+\section{الخطوة التاسعة: نختبر القوانين في الحاسوب}\label{sec:sim}
+\want{برامج تحلّ معادلة شرودنغر كاملة.}
+\subsection{وصلة بيركلي}
+\fig{.50}{berkeley}{وصلة عام 1985 مع $I_0=30.572\ \mu\mathrm A$ و$C=47\ \mathrm{pF}$. (\en{a}) درجات السلّم الثلاث مع التيّار، من البرنامج. والخطّ المتقطّع تردّد الموجة. (\en{b}) النقاط السوداء: القياس، قرأناها من الشكل \en{2(a)} في الورقة \cite{martinis1985}. والدوائر الملوّنة: التيّارات المحسوبة من (\en{a})، ومعها الخطأ من $\pm0.017\ \mu\mathrm A$ في $I_0$ و$\pm3\ \mathrm{pF}$ في $C$. والخطوط المنقّطة تصل كلّ انتقال بقمّته المقيسة.}{fig:berkeley}
+البرنامج يحلّ معادلة شرودنغر للبئر \eqref{eq:tilt}، ولا يأخذ من الورقة إلّا $I_0$ و$C$. في الشكل \ref{fig:berkeley}(\en{a}) تصير الدرجات $2\ \mathrm{GHz}$ عند $30.453$ و$30.432$ و$30.412\ \mu\mathrm A$. وفي الشكل \ref{fig:berkeley}(\en{b}) القمم المقيسة عند $30.435$ و$30.414$ و$30.395\ \mu\mathrm A$. فالحساب أعلى منها كلّها بنحو $0.018\ \mu\mathrm A$، وهذا داخل الخطأ $0.02\ \mu\mathrm A$. والمسافات بين القمم، وهي لا تتأثّر كثيرًا بخطأ $I_0$، $0.021$ و$0.019$ في القياس، و$0.021$ و$0.020$ في الحساب.
+\subsection{الترانزمون والشحنة الخارجيّة}
+\fig{.50}{transmon}{متوسّط $f_{01}$ في كلّ الحالات $5\ \mathrm{GHz}$. (\en{a}) $f_{01}$ مع الشحنة الخارجيّة $n_g$ لثلاث نسب. (\en{b}) الدوائر: مدى تغيّر $f_{01}$ مع $n_g$. والمربّعات: $f_{01}-f_{12}$ عند $n_g=0$. والنقاط من البرنامج. والخطّ المتّصل \eqref{eq:koch}، والخطّ المتقطّع $\frac{E_C}h$ من \eqref{eq:steps}.}{fig:transmon}
+البرنامج يكتب \eqref{eq:ng} مصفوفة على أعداد الأزواج من $-25$ إلى $25$ ويحسب مستوياتها. في الشكل \ref{fig:transmon}(\en{a}) يتموّج التردّد كثيرًا مع النسبة $1$، ولا نرى تموّجًا مع النسبة $50$. وفي الشكل \ref{fig:transmon}(\en{b}) تنزل الدوائر أسّيًّا تسع رتب، والمربّعات أقلّ من رتبة واحدة. وعند النسبة $50$ المدى $10.5\ \mathrm{kHz}$ من البرنامج، و$12.5\ \mathrm{kHz}$ من القانون، ويقترب القانون من النقاط كلّما كبرت النسبة.
+\subsection{النبضات على سبعة مستويات}
+\fig{.50}{drive}{(\en{a}) احتمال المستوى $1$ مع الزمن تحت موجة ثابتة، $\Omega=20\ \mathrm{MHz}$. الدوائر: ترانزمون بسبعة مستويات. والمربّعات: دارة الملفّ والمكثّف بأربعين مستوى. والخطّ المتّصل من المبرهنة \ref{thm:pulse}، والمتقطّع من \eqref{eq:poisson}. (\en{b}) نبضة $X$ على الترانزمون: الدوائر الخطأ $1-P_1$، والمربّعات احتمال المستوى $2$، مع طول النبضة $T$.}{fig:drive}
+في الشكل \ref{fig:drive}(\en{a}) الموجة نفسها تنقل الترانزمون إلى المستوى $1$ كاملًا تقريبًا، ولا تنقل دارة الملفّ إليه إلّا باحتمال $0.37$. وفي الشكل \ref{fig:drive}(\en{b}) النبضة منحنى غاوس، عرضه $\frac T4$، يبدأ وينتهي عند الصفر، ونختار مساحتها وتردّدها لأصغر خطأ. مع $5\ \mathrm{ns}$ الخطأ $2.7\%$، ومع $20\ \mathrm{ns}$ يصير $1.5\times10^{-5}$. وأكثر الخطأ تسرّب. ينزل بسرعة أوّلًا، ثمّ مثل $T^{-4}$: عند طرفي النبضة زاوية في المنحنى، وتحويل فورييه لها ينقص ببطء. وفي الجهاز الحقيقيّ أخطاء أخرى من ضياع الحالة، ندرسها في المحاضرة 22.
+\subsection{دارتان معًا}
+\fig{.50}{couple}{(\en{a}) الفرق بين تردّدي المرنان مع شدّة الاقتران $g$: النقاط من كلّ المستويات، والخطّ من \eqref{eq:disp}. (\en{b}) طور الموجة الراجعة مع تردّدها، والكيوبت في $\ket0$ أو في $\ket1$، من \eqref{eq:reflect}. والخطّ المنقّط التردّد الذي نختاره. (\en{c}) ترانزمونان مع $g=10\ \mathrm{MHz}$، والبداية $\ket{11}$. النقاط من البرنامج، والخطّ من \eqref{eq:trip}.}{fig:couple}
+في الشكل \ref{fig:couple}(\en{a}) يعطي البرنامج $2.03\ \mathrm{MHz}$ عند $g=120\ \mathrm{MHz}$، والقانون $2.05\ \mathrm{MHz}$. وفي الشكل \ref{fig:couple}(\en{b}) الطوران $-\frac14$ و$+\frac14$ لفّة في الوسط. وفي الشكل \ref{fig:couple}(\en{c}) تعود $\ket{11}$ بعد $36.0\ \mathrm{ns}$ باحتمال $0.9987$، والقانون يعطي $\frac1{2G}=36.4\ \mathrm{ns}$ مع $X_{12}=1.37$. والطور الذي بقي بعد حذف أطوار الكيوبت الواحد $0.494$ لفّة، والمطلوب $0.5$. والفرق الصغير من بقيّة المستويات.
+
+\section{ثلاث أفكار، وسجلّ الديون}\label{sec:debts}
+\subsection{ما نريد أن يبقى}
+\begin{enumerate}
+\item الدارة فائقة التوصيل جسيم كمّيّ واحد. معناه الفيزيائيّ: لأزواج كوبر كلّها طور واحد، فللدارة مستويات طاقة.
+\item وصلة جوزيفسون تجعل درجات السلّم مختلفة. معناه الفيزيائيّ: البندول يصير أبطأ حين يرتفع، فتلائم الموجة درجة واحدة فقط.
+\item المكثّف الكبير يحمي الكيوبت. معناه الفيزيائيّ: لا يظهر أثر الشحنة الخارجيّة إلّا إذا دار البندول لفّة كاملة، وهذا نادر جدًّا.
+\end{enumerate}
+\subsection{سجلّ الديون}
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{10.4cm}r@{}}\toprule & ما استعملناه بلا برهان & يُسدّد في\\\midrule
+1 & ممّ نصنع كيوبتًا حقيقيًّا؟ (المحاضرة 20). \textbf{سدّدناه اليوم} & الأقسام \ref{sec:list} إلى \ref{sec:two}\\
+2 & لماذا تسير الإلكترونات أزواجًا لها طور واحد؟ (نظريّة \en{BCS}) & خارج هذا المقرّر\\
+3 & العامل أمام الأسّ في \eqref{eq:koch} & في ورقة \cite{koch2007}\\
+4 & كيف نقيس زمن بقاء الحالة، وما الذي ينهيه؟ & المحاضرة 22\\\bottomrule\end{tabular}\end{center}
+\subsection{أوراق اليوم، وما نقرؤه في كلّ ورقة}
+\begin{enumerate}
+\item مارتينيس وديفوريه وكلارك 1985 \cite{martinis1985}: القمم الثلاث. نقرأ الشكل \en{2}.
+\item كوخ وآخرون 2007 \cite{koch2007}: الترانزمون. نقرأ القسم الثاني، وفيه أثر الشحنة واللاتوافقيّة.
+\item كرانتس وآخرون 2019 \cite{krantz2019}: مراجعة واسعة للكيوبتات فائقة التوصيل. نقرؤها مرجعًا للبوّابات والقياس.
+\end{enumerate}
+
+\section{المسائل}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textit{ملفّ ومكثّف.} نريد دارة تردّدها $5\ \mathrm{GHz}$ ومكثّفها $80\ \mathrm{fF}$. (أ) جد $L$. (ب) تحت أيّ درجة حرارة تصير النسبة $\frac{P_1}{P_0}$ أصغر من $1\%$؟
+\item \textit{موجة على سلّم متساوٍ.} في المبرهنة \ref{thm:climb} نأخذ $\pi\Omega t=0.5$. (أ) احسب $P_0$ و$P_1$ و$P_2$. (ب) لو كان النظام ذا مستويين، فما $P_1$؟ (ج) بيّن أنّ متوسّط رقم المستوى $\lambda$.
+\item \textit{وصلة مع بطّاريّة.} $I_0=25\ \mathrm{nA}$. (أ) احسب $\frac{E_J}h$. (ب) نضع فرق جهد $10\ \mu\mathrm V$. بأيّ تردّد يتذبذب التيّار؟ (ج) ما متوسّط التيّار مع الزمن؟
+\item \textit{نصمّم ترانزمونًا.} نريد $f_{01}=5.0\ \mathrm{GHz}$ و$\alpha=-0.20\ \mathrm{GHz}$. جد من \eqref{eq:steps}: (أ) $\frac{E_C}h$ و$C$. (ب) $\frac{E_J}h$ و$I_0$. (ج) النسبة $\frac{E_J}{E_C}$.
+\item \textit{الدرجة الثالثة.} (أ) برهن أنّ $\bra m(a+a^\dagger)^4\ket m=6m^2+6m+3$ للحالة $m=0$. (ب) احسب من \eqref{eq:steps} الدرجة $f_{23}$ لترانزمون $\frac{E_J}h=12.5$ و$\frac{E_C}h=0.25\ \mathrm{GHz}$. الحساب الكامل يعطي $4.13\ \mathrm{GHz}$. لماذا الفرق هنا أكبر من الفرق في $f_{01}$؟
+\item \textit{حماية أكثر.} نرفع النسبة من $50$ إلى $72$ والتردّد ثابت تقريبًا. (أ) كم مرّة يصغر العامل الأسّيّ في \eqref{eq:wkb}؟ (ب) كم يبقى من اللاتوافقيّة؟ (ج) فكم مرّة نطيل النبضة ليبقى التسرّب نفسه؟
+\item \textit{نقرأ الكيوبت.} $f_r=7.5$ و$f_{01}=5.0$ و$f_{12}=4.8$ و$g=0.10\ \mathrm{GHz}$، و$X_{12}^2=2$. احسب $\delta_0$ و$\delta_1$ من \eqref{eq:disp}، ثمّ الفرق بين التردّدين.
+\item \textit{رحلة $\ket{11}$.} $g=15\ \mathrm{MHz}$ و$X_{12}=\sqrt2$. (أ) كم طول بوّابة $Z$ المشروطة؟ (ب) أين الحالة $\ket{11}$ في نصف هذا الزمن؟ (ج) بيّن أنّ هادامار على الكيوبت الثاني قبلها وبعدها تعطي بوّابة النفي المشروط.
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item (أ) $L=\frac1{(2\pi f_0)^2C}=\frac1{(3.14\times10^{10})^2\times8\times10^{-14}}=1.27\times10^{-8}\ \mathrm H=12.7\ \mathrm{nH}$. (ب) $\frac{hf_0}{k_B}=0.240\ \mathrm K$. نريد $\ee^{-0.240/\Theta}=0.01$، فـ$\Theta=\frac{0.240}{\ln100}=0.052\ \mathrm K$.
+\item (أ) $\lambda=0.25$. $P_0=\ee^{-0.25}=0.779$، و$P_1=0.195$، و$P_2=0.024$. (ب) $\sin^2(0.5)=0.230$. (ج) $\sum_mm\,\ee^{-\lambda}\frac{\lambda^m}{m!}=\lambda\,\ee^{-\lambda}\sum_{m\ge1}\frac{\lambda^{m-1}}{(m-1)!}=\lambda$.
+\item (أ) $\frac{E_J}h=\frac{I_0}{4\pi e}=\frac{25\times10^{-9}}{2.01\times10^{-18}}=1.24\times10^{10}\ \mathrm{Hz}=12.4\ \mathrm{GHz}$. (ب) $\frac{2eV}h=483.6\ \frac{\mathrm{MHz}}{\mu\mathrm V}\times10\ \mu\mathrm V=4.84\ \mathrm{GHz}$. (ج) $\varphi$ يزيد بانتظام، ومتوسّط $\sin\varphi$ صفر. فجهد ثابت يعطي تيّارًا متذبذبًا.
+\item (أ) $\frac{E_C}h=0.20\ \mathrm{GHz}$، و$C=\frac{e^2}{2E_C}=97\ \mathrm{fF}$. (ب) الجذر في \eqref{eq:steps} يساوي $5.0+0.20=5.2\ \mathrm{GHz}$. ومنها $\frac{E_J}h=\frac{5.2^2}{8\times0.20}=16.9\ \mathrm{GHz}$. و$I_0=4\pi e\times16.9\times10^9=34\ \mathrm{nA}$. (ج) $\frac{16.9}{0.20}\approx85$.
+\item (أ) $(a+a^\dagger)\ket0=\ket1$، و$(a+a^\dagger)^2\ket0=\ket0+\sqrt2\ket2$. والمتوسّط هو مربّع طول هذا المتّجه: $1+2=3$. (ب) $f_{23}=5.0-3\times0.25=4.25\ \mathrm{GHz}$، والفرق عن الحساب الكامل $0.12\ \mathrm{GHz}$، وفي $f_{01}$ كان $0.015$. تأرجح المستويات العليا أكبر، فتظهر الحدود $\varphi^6$ والرتبة الثانية التي أهملناها.
+\item (أ) $\sqrt{8\times50}=20$ و$\sqrt{8\times72}=24$. فالعامل $\ee^{-4}=0.018$، أي أصغر $55$ مرّة. (ب) $\sqrt{\frac{50}{72}}=0.83$. (ج) من المبرهنة \ref{thm:leak} يبقى $\alpha T$ ثابتًا: $\frac1{0.83}=1.2$ مرّة. خسارة صغيرة وربح كبير.
+\item $\delta_0=0.01\times\frac{2\times5.0}{56.25-25.0}=3.20\ \mathrm{MHz}$. وفي $\ket1$ مستويان: $\ket2$ فوقه بـ$4.8$، و$\ket0$ تحته، أي $f_{01}=-5.0$ في \eqref{eq:disp}: $\delta_1=0.01\left(\frac{2\times2\times4.8}{56.25-23.04}-\frac{2\times5.0}{31.25}\right)=5.78-3.20=2.58\ \mathrm{MHz}$. والفرق $0.62\ \mathrm{MHz}$.
+\item (أ) $G=21.2\ \mathrm{MHz}$، و$T=\frac1{2G}=23.6\ \mathrm{ns}$. (ب) $2\pi G\frac T2=\frac\pi2$، فهي كلّها في $\ket{20}$، ومعها $-\ii$. ولو توقّفنا هنا لخرجت الحالة من الكيوبت. (ج) إذا كان الأوّل $0$ لم تفعل بوّابة $Z$ المشروطة شيئًا، و$HH=1$. وإذا كان $1$ عملت $Z$ على الثاني، و$HZH=X$. فينقلب الثاني حين يكون الأوّل $1$ فقط.
+\end{enumerate}
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+مقاومة & \en{resistance} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مجال مغناطيسيّ & \en{magnetic field} & المعجم الكهرتقنيّ الدوليّ؛ ألكسو، كيمياء\\
+ثابت بلانك & \en{Planck constant} & المعجم الكهرتقنيّ الدوليّ\\
+عازل & \en{insulator} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+موصل فائق & \en{superconductor} & ألكسو، فيزياء؛ الخطيب\\
+زوج كوبر & \en{Cooper pair} & قريب منه: أزواج كوبر (دمشق، موادّ)\\
+فيض مغناطيسيّ & \en{magnetic flux} & المعجم الكهرتقنيّ الدوليّ\\
+متّجه & \en{vector} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+تراكب & \en{superposition} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+مستوى الطاقة & \en{energy level} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+معادلة شرودنغر & \en{Schrödinger equation} & ألكسو، كيمياء\\
+طاقة الحركة & \en{kinetic energy} & الخطيب\\
+طور & \en{phase} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+العبور النفقيّ & \en{tunnelling} & الخطيب\\
+موجات دقيقة & \en{microwaves} & ألكسو، فيزياء\\
+نبضة & \en{pulse} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بوّابة & \en{gate} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+قياس & \en{measurement} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+احتمال & \en{probability} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+فائق التوصيل & \en{superconducting} & ألكسو، فيزياء\\
+الحوسبة الكمّيّة & \en{quantum computing} & من الأبحاث. مصدر من «حاسوب» مع «كمّيّ»\\
+فرق الطور & \en{phase difference} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+متّجه بلوخ & \en{Bloch vector} & من الأبحاث. «متّجه» في المعاجم؛ «بلوخ» اسم عَلَم\\
+دوران & \en{rotation} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+محور الدوران & \en{rotation axis} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+زاوية الدوران & \en{rotation angle} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+نيوترون & \en{neutron} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+تردّد & \en{frequency} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+رنين & \en{resonance} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+تقريب الموجة الدوّارة & \en{rotating-wave approximation} & من الأبحاث\\
+مرنان & \en{resonator} & الخطيب\\
+الصفر المطلق & \en{absolute zero} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+درجة الحرارة & \en{temperature} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+نانوثانية & \en{nanosecond} & الخطيب؛ دمشق، كهرباء\\
+ضجيج & \en{noise} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مجال كهربائيّ & \en{electric field} & ألكسو، فيزياء؛ الخطيب\\
+إلكترون & \en{electron} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ذاكرة & \en{memory} & دمشق، فيزياء؛ الخطيب\\
+بوّابة النفي المشروط & \en{controlled-NOT gate} & قريب منه: مشروط، \en{conditional} (الخطيب)؛ بوّابة النفي أو السلب، \en{NOT gate} (موسوعة الحاسوب)\\
+محور & \en{axis} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ملفّ & \en{coil} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+جيب & \en{sine} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مكثّف & \en{capacitor} & ألكسو، فيزياء؛ الخطيب\\
+ملفّ & \en{inductor} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مواسعة & \en{capacitance} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+محاثّة & \en{inductance} & ألكسو، فيزياء؛ الخطيب\\
+وصلة جوزيفسون & \en{Josephson junction} & قريب منه: وصلة جوزفسون (دمشق، موادّ 370)؛ وصلة (جوزيفسون) (المعجم الكهرتقنيّ الدوليّ)\\
+التيّار الحرج & \en{critical current} & دمشق، موادّ؛ الخطيب\\
+بندول & \en{pendulum} & الخطيب؛ العراق، رياضيّات\\
+اللاتوافقيّة & \en{anharmonicity} & ألكسو، فيزياء\\
+تسرّب & \en{leakage} & ألكسو، فيزياء؛ الخطيب\\
+ترانزمون & \en{transmon} & قريب منه: من الأبحاث: اسم مركّب من \en{transmission line} و\en{plasmon}، يُكتب كما يُلفظ\\
+طاقة الشحن & \en{charging energy} & قريب منه: \en{energy}، طاقة؛ \en{charging}، شحن (المعجم الكهرتقنيّ الدوليّ)\\
+طاقة جوزيفسون & \en{Josephson energy} & قريب منه: \en{energy}، طاقة؛ \en{Josephson junction}، وصلة جوزيفسون\\
+ضجيج الشحنة & \en{charge noise} & قريب منه: \en{noise}، ضجيج؛ \en{charge}، شحنة\\
+بوّابة زد المشروطة & \en{controlled-Z gate} & قريب منه: على وزن «بوّابة النفي المشروط»\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «دمشق، كهرباء» هو معجم مصطلحات الهندسة الكهربائيّة والإلكترونيّة والاتّصالات، مجمع اللغة العربيّة بدمشق، 2016؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\footnotesize\begin{thebibliography}{99}
+\bibitem{martinis1985} J. M. Martinis, M. H. Devoret, J. Clarke, \emph{Energy-Level Quantization in the Zero-Voltage State of a Current-Biased Josephson Junction}, \href{https://doi.org/10.1103/PhysRevLett.55.1543}{Phys. Rev. Lett. 55, 1543 (1985)}.
+\bibitem{divincenzo2000} D. P. DiVincenzo, \emph{The Physical Implementation of Quantum Computation}, Fortschr. Phys. 48, 771 (2000), \href{https://arxiv.org/abs/quant-ph/0002077}{arXiv:quant-ph/0002077}.
+\bibitem{feynman} R. P. Feynman, R. B. Leighton, M. Sands, \emph{The Feynman Lectures on Physics}, vol. III, \href{https://www.feynmanlectures.caltech.edu/III_21.html}{chapter 21}.
+\bibitem{nakamura1999} Y. Nakamura, Yu. A. Pashkin, J. S. Tsai, \emph{Coherent control of macroscopic quantum states in a single-Cooper-pair box}, \href{https://doi.org/10.1038/19718}{Nature 398, 786 (1999)}, \href{https://arxiv.org/abs/cond-mat/9904003}{arXiv:cond-mat/9904003}.
+\bibitem{koch2007} J. Koch, T. M. Yu, J. Gambetta, A. A. Houck, D. I. Schuster, J. Majer, A. Blais, M. H. Devoret, S. M. Girvin, R. J. Schoelkopf, \emph{Charge-insensitive qubit design derived from the Cooper pair box}, \href{https://doi.org/10.1103/PhysRevA.76.042319}{Phys. Rev. A 76, 042319 (2007)}, \href{https://arxiv.org/abs/cond-mat/0703002}{arXiv:cond-mat/0703002}.
+\bibitem{bland2025} M. P. Bland et al., \emph{2D transmons with lifetimes and coherence times exceeding 1 millisecond}, \href{https://arxiv.org/abs/2503.14798}{arXiv:2503.14798 (2025)}.
+\bibitem{motzoi2009} F. Motzoi, J. M. Gambetta, P. Rebentrost, F. K. Wilhelm, \emph{Simple Pulses for Elimination of Leakage in Weakly Nonlinear Qubits}, \href{https://doi.org/10.1103/PhysRevLett.103.110501}{Phys. Rev. Lett. 103, 110501 (2009)}, \href{https://arxiv.org/abs/0901.0534}{arXiv:0901.0534}.
+\bibitem{blais2004} A. Blais, R.-S. Huang, A. Wallraff, S. M. Girvin, R. J. Schoelkopf, \emph{Cavity quantum electrodynamics for superconducting electrical circuits: An architecture for quantum computation}, \href{https://doi.org/10.1103/PhysRevA.69.062320}{Phys. Rev. A 69, 062320 (2004)}, \href{https://arxiv.org/abs/cond-mat/0402216}{arXiv:cond-mat/0402216}.
+\bibitem{dicarlo2009} L. DiCarlo et al., \emph{Demonstration of two-qubit algorithms with a superconducting quantum processor}, \href{https://doi.org/10.1038/nature08121}{Nature 460, 240 (2009)}, \href{https://arxiv.org/abs/0903.2030}{arXiv:0903.2030}.
+\bibitem{krantz2019} P. Krantz, M. Kjaergaard, F. Yan, T. P. Orlando, S. Gustavsson, W. D. Oliver, \emph{A quantum engineer's guide to superconducting qubits}, \href{https://doi.org/10.1063/1.5089550}{Appl. Phys. Rev. 6, 021318 (2019)}, \href{https://arxiv.org/abs/1904.06560}{arXiv:1904.06560}.
+\end{thebibliography}\end{english}\endgroup
+\end{document}
