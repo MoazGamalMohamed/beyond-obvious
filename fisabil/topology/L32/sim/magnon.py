@@ -36,7 +36,7 @@ R['scale'] = dict(D=D, B0=B0)
 J0, J1, J2, m = 1., .45, .05, 32; rng = np.random.default_rng(3); S = np.zeros((2, m, m, 3)); S[0, ..., 2], S[1, ..., 2] = 1, -1; S[..., :2] = .001 * rng.normal(size=(2, m, m, 2)); S /= np.linalg.norm(S, axis=-1, keepdims=True); ro = np.roll
 def field(S):
     A, B = S; nA = B + ro(B, 1, 0) + ro(B, 1, 1) + ro(B, (1, 1), (0, 1)); nB = A + ro(A, -1, 0) + ro(A, -1, 1) + ro(A, (-1, -1), (0, 1)); return np.stack([-J0 * nA + J1 * (ro(A, 1, 0) + ro(A, -1, 0)) + J2 * (ro(A, 1, 1) + ro(A, -1, 1)), -J0 * nB + J2 * (ro(B, 1, 0) + ro(B, -1, 0)) + J1 * (ro(B, 1, 1) + ro(B, -1, 1))])
-rhs = lambda S: -np.cross(S, field(S)); dt = .04; every = 5; steps = 2048 * every; keep = []
+rhs = lambda S: np.cross(S, field(S)); dt = .04; every = 5; steps = 2048 * every; keep = []
 for i in range(steps):
     if i % every == 0: Z = S[..., 0] + 1j * S[..., 1]; f = np.fft.ifft2(Z, axes=(1, 2)); keep.append(np.stack([f[:, :, 0], f[:, 0, :], f[:, range(m), range(m)]], 0))
     a = rhs(S); b = rhs(S + dt / 2 * a); c = rhs(S + dt / 2 * b); d = rhs(S + dt * c); S = S + dt / 6 * (a + 2 * b + 2 * c + d); S /= np.linalg.norm(S, axis=-1, keepdims=True)
@@ -46,7 +46,7 @@ worst = 0
 for t, (name, kx, ky) in enumerate((('x', k, 0 * k), ('y', 0 * k, k), ('diagonal', k, k))):
     row = []
     for j in range(1, m // 2 + 1):
-        peak = lambda sel: abs(w[sel][np.argmax(P[sel, t, j])]); p1, p2 = peak(w < 0), peak(w > 0); f1, f2 = formula(kx[j], ky[j]); row.append([round(float(k[j]), 4), float(p1), float(p2), float(f1), float(f2)]); worst = max(worst, min(max(abs(p1 - f1), abs(p2 - f2)), max(abs(p1 - f2), abs(p2 - f1))))
+        peak = lambda sel: abs(w[sel][np.argmax(P[sel, t, j])]); p1, p2 = peak(w < 0), peak(w > 0); f1, f2 = formula(kx[j], ky[j]); row.append([round(float(k[j]), 4), float(p1), float(p2), float(f1), float(f2)]); worst = max(worst, abs(p1 - f1), abs(p2 - f2))
     R['alter']['paths'].append(dict(name=name, rows=row)); print(name, [[round(z, 2) for z in q] for q in row[7::8]])
 R['alter']['worst'] = float(worst); R['alter']['resolution'] = float(w[1]); print('largest distance from the formula', round(worst, 4), 'resolution', round(w[1], 4))
 json.dump(R, open(sys.argv[1], 'w'), separators=(',', ':'))
