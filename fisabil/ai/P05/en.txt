@@ -1,5 +1,5 @@
-1|Six problems from the ninth and tenth lectures. How does a machine say "perhaps"? And how do we know that it has understood?
-2|We begin with a medical test that says yes to a person who is most likely healthy. We end with a machine that memorizes, and we repair it.
+1|Six problems from the ninth and tenth lectures. How does a neuron give a probability? And how do we know that the model has learned the rule, and not memorized the examples?
+2|We begin with a medical test that says yes to a person who is most likely healthy. We end with a model that memorizes its examples, and we repair it.
 3|The rule is the same: after every question pause the video and try on your own. Then we solve it together.
 101|The first problem. A rare illness that strikes one person in every hundred. And we have a good test.
 102|If you are ill, the test says yes in ninety cases of a hundred. If you are healthy, it is wrong and says yes in nine of a hundred.
@@ -7,42 +7,43 @@
 104|The solution. First we count, without equations. Take a thousand people. Ten are ill, nine hundred and ninety are healthy.
 105|The test says yes to nine of the ill. And it also says yes to about eighty-nine of the healthy!
 106|So among ninety-eight positive answers only nine belong to ill people. Nine per cent. Because the healthy are many.
-107|Now in the language of the neuron. The ratio of the two probabilities before the test: one to ninety-nine.
-108|The evidence multiplies it by a number: how many times more often does this answer come from the ill? Ninety over nine. Ten.
+107|Now in the language of the neuron. We need the ratio of the two probabilities: ill to healthy.
+157|Before the test it is one to ninety-nine.
+108|The evidence multiplies it by a number: the probability of this answer for an ill person, over its probability for a healthy one. Ninety over nine: ten. This number is called the likelihood ratio.
 109|It becomes ten to ninety-nine. The probability is ten over a hundred and nine: nine per cent. The same answer! This is called Bayes' rule.
 110|And the second test? Independent evidence, so it multiplies by ten once more. A hundred to ninety-nine. About a half!
 111|With the logarithm we add instead of multiplying. We start from minus four point six. Every positive test adds two point three. Twice, and we arrive at zero.
-112|Look at what we have drawn: this is a neuron! Its bias is what we know before the test. The weight of each input is the strength of its evidence.
+112|Look at what we have drawn: this is a neuron! Its bias is the logarithm of the odds before the test. The weight of each input is the logarithm of the likelihood ratio.
 113|What the problem says: do not ask only how good the test is. Ask how rare the thing was before it.
 201|The second problem. A neuron learns from only two examples. At minus one the answer is yes. At one the answer is no.
 202|One parameter, the weight. We start from zero, and the learning rate is one.
-252|The parameter is the number that the machine learns.
-203|Walk two steps with the pencil. Then answer: where is the bottom? Pause, and try.
-204|The solution. The rule from the ninth lecture: what we said, minus what happened, times the input. Then we take the mean.
-205|The start. The weight is zero, so the sum is zero, and the neuron says one half for both examples. It knows nothing.
-206|The first example: a half minus one, times minus one. A half. The second: a half minus zero, times one. A half too. The slope is a half.
-207|We go down against it: the weight is minus a half. The sign makes sense: the larger x is, the more the answer leans to no.
-208|The second step. For the first example it now says sixty-two per cent. For the second, thirty-eight. The slope is smaller, and the weight is minus 0.88.
+252|The parameter is the number that the model learns.
+203|Compute two steps of the descent with a pencil. Then answer: where is the minimum of the loss? Pause, and try.
+204|The solution. The derivative from the ninth lecture: the probability, minus the right answer, times the input. Then we take the mean over the two examples.
+205|The start. The weight is zero, so the sum is zero, and the neuron gives the probability one half for both examples.
+206|The first example: a half minus one, times minus one. A half. The second: a half minus zero, times one. A half too. So the derivative is a half.
+207|We go down against it: the weight is minus a half. The sign makes sense: the larger x is, the smaller the probability.
+208|The second step. The probability for the first example is now 0.62. For the second, 0.38. The derivative is smaller, and the weight is minus 0.88.
 209|And the loss: 0.69, then 0.47, then 0.35. It goes down nicely.
-210|Where does it stop? We go on with the computer. A hundred steps. A thousand. The loss is one in a thousand, and the weight is still walking!
-211|No bottom! The slope here is the sigma of the weight itself. And sigma never reaches zero. So we never stop.
-212|The answers have been right since the first step, but the loss wants more confidence. And full confidence is at infinity.
-213|Does a neuron that has seen two examples have the right to be completely sure? We tie the weight to a spring. Lambda is 0.05.
-214|Now the mountain has a bottom! The weight is minus 1.6. And for the first example it says eighty-four per cent. More modest.
-215|What the problem says: if the examples are easy, the loss asks for confidence without limit. And the spring says: be modest.
-301|The third problem is programming. Write the softmax, its loss and its slope. Five lines.
-302|But the harder question is: how do you make sure that the slope is right? Pause, and try.
+210|Where does it stop? We go on with the computer. A hundred steps. A thousand. The loss is one in a thousand, and the weight is still moving away from zero!
+211|No minimum! The derivative here is the sigmoid of the weight itself. And the sigmoid never reaches zero. So we never stop.
+212|The answers have been right since the first step, but the loss shrinks as the confidence grows. And the probability reaches one only at infinity.
+213|Does a neuron that has seen two examples have the right to be completely sure? We add to the loss lambda times the square of the weight, and lambda is 0.05. This is the penalty.
+214|Now the loss has a minimum! The weight is minus 1.6. And the probability for the first example is eighty-four per cent, not a hundred.
+215|What the problem says: if the neuron separates all the examples without an error, the loss has no minimum. And the penalty prevents overconfidence.
+301|The third problem is programming. Write the softmax, its loss and its gradient. Five lines.
+302|But the harder question is: how do you make sure that the gradient is right? Pause, and try.
 303|The solution. We take three sums: two, one and zero. And the right answer is the second.
 304|The first line subtracts the largest sum. It does not change the answer, because the numerator and the denominator are multiplied by the same number.
 305|Then why write it? Try a sum equal to a thousand. e to the thousand is larger than any number in the computer. What comes out is: not a number!
 306|The second and third lines: we raise, then divide by the total. Sixty-seven, twenty-four and nine per cent.
 307|The fourth line is the loss: minus the logarithm of what it gave to the right one. One point four. A big surprise.
-308|The fifth line is the slope. What we said, minus what happened. We subtract one at the place of the right answer.
-309|Read it: the slope of the right one is negative, so we raise it. The two others are positive, so we lower them, each as much as its false confidence. And the sum is zero.
+308|The fifth line is the gradient: the probabilities, minus the right answer. So we subtract one at the place of the right answer.
+309|Read it: the derivative of the right one is negative, so its sum goes up. The derivatives of the two others are positive, so their sums go down, each in proportion to its probability. And the derivatives add up to zero.
 310|And the test? We return to the definition of the derivative. We move one sum a little up, then a little down, and measure the loss.
 311|The difference over the distance. Once for every sum. Here are the numbers of the definition beside ours. Ten digits agree! It is called the gradient check.
 312|We go down one step. The right one becomes the highest, and the loss falls from 1.4 to 0.6.
-313|What the problem says: a program that does not complain is not a correct program. Test the slope by the definition before you train.
+313|What the problem says: a program that runs without an error message can still be wrong. So test the gradient by the definition before you train.
 401|The fourth problem. Three days and three measurements. One, then three, then two.
 402|Find the polynomial that passes through all of them. Then ask it about the third day and about the tenth. Pause, and try.
 403|The solution, by the method of Lagrange. For every point a helping curve. One at that point, zero at the other two.
@@ -51,35 +52,37 @@
 406|Then we multiply every helper by its measurement and add. In order: one, plus seven halves x, minus three halves x squared.
 407|We check. At one: three. At two: two. It passes through all three. Zero loss!
 408|We ask it about the third day: minus two. And about the tenth: minus a hundred and fourteen! And if the measurement is the height of a plant?
-409|Is it the only one? With three parameters, yes. With four? We add a term that dies at the three points. And it has a free parameter.
-410|We turn the parameter. The points stay, and the third day becomes anything we like! The data said nothing about it.
-411|What the problem says: passing through the points is arithmetic. Prediction needs a reason.
+409|Is it the only one? With three parameters, yes. With four? We add a term whose value is zero at the three points. And it has a free parameter.
+410|We change the parameter. The points stay, and the third day becomes anything we like! The data said nothing about it.
+411|What the problem says: passing through all the points is not enough for a prediction. We need a reason to trust the curve between them and beyond them.
 501|The fifth problem is from the laboratory. We measured one length five times: four, six, five, seven, three.
-502|We want to know the noise of the instrument: sigma squared. And we do not know the true length.
+502|We want to know the variance of the instrument's noise: sigma squared. And we do not know the true length.
 503|Every book says: add the squares of the distances from the mean, and divide by four. Not by five! Why? Pause, and try.
 504|The solution. First we compute. The mean is five. The distances: minus one, one, zero, two and minus two. The sum of their squares is ten.
-505|Over five: two. Over four: two and a half. Which of them is the noise?
-506|Ask: where did the mean come from? From the measurements themselves! So it is a parameter. And it has moved to come closer to them.
+505|Over five: two. Over four: two and a half. Which of them is the right estimate?
+506|Ask: where did the mean come from? From the measurements themselves! So it is a parameter. And we chose it as close to them as possible.
 507|We write it as an equation. The sum of squares about the mean is the sum about the true length, minus five times the squared error of the mean.
-508|Now on average. The first is five shares of sigma squared. The squared error of the mean is a fifth of a share. Times five, one whole share.
-509|Five minus one. The parameter has swallowed a share, and four are left. So we divide by four, and the right noise comes out.
-510|And we check. A hundred thousand sets, five measurements in each, and the true noise is one. Dividing by five gives 0.8. Dividing by four: one.
-511|The rule is larger than the mean. A model with d parameters and n points: we divide by n minus d. It is called the degrees of freedom.
-512|For the table of the tenth lecture and four parameters we divide by eight. We read a noise of 0.32. And we had put in 0.30!
-513|What the problem says: every number you took from the data took with it a share of their noise. So do not count it twice.
+508|Now we average the two terms over many experiments. The first is five times sigma squared. The mean of five measurements has a variance of one fifth of sigma squared. We multiply it by five, so the second term is sigma squared.
+509|Five minus one. So the sum of squares, over many experiments, is four times sigma squared. We divide by four, and out comes an unbiased estimate.
+510|And we check. A hundred thousand sets, five measurements in each, and the true variance is one. Dividing by five gives 0.8. Dividing by four: one.
+511|The rule is more general than the mean. A model with d parameters and n points: we divide by n minus d. This number is called the degrees of freedom.
+512|For the data of the tenth lecture and four parameters we divide by eight, then take the root. The standard deviation is 0.32. And we had put in 0.30!
+513|What the problem says: every parameter that we estimate from the data reduces the degrees of freedom by one. So we divide by what is left of them.
 601|The last problem is on the computer. An engineer has twelve points. He tried from one parameter to twelve, and chose the smallest loss.
-602|He chose twelve parameters, of course. His loss is zero. And his machine talks nonsense between the points.
+602|He chose twelve parameters, of course. His loss is zero. But between the points his curve is very far from the right one.
 603|We gave him twelve more points. How should he use them? And will he always choose the right number? Pause, and try.
-604|The solution. He does not mix them with the first. He trains with the first and examines with the second. The new points are a validation set.
+604|The solution. He does not mix them with the first. He trains with the first and chooses with the second. The new points are a validation set.
 605|The program is one loop. For every number of parameters: train, then compute the validation loss. And take the smallest.
-606|Let us do it twenty thousand times, each time with a new table. What does he choose?
+606|Let us do it twenty thousand times, each time with new data. What does he choose?
 607|Most often he chooses four: about a third of the time. Then six, then five. And he hardly ever chooses twelve.
-608|So he is sometimes wrong, because twelve points are a short examination. But look at the result!
-609|With the training loss: 3.1. With validation: 0.14. And one who knows the answer beforehand: 0.12. We have nearly reached the best that is possible.
-610|And here is a trap. What is the validation loss of the one he chose? 0.11. Less than the truth!
-611|Because he chose it with them. The lucky student once more. So do not publish this number. Open a third set that nobody has used to choose.
-612|What the problem says: some points for learning, some for choosing, some for the truth. None can stand in for another.
-701|Six problems, and six tricks. Ask how rare it was. Be modest when examples are few. Test the slope by the definition.
-702|Do not predict without a reason. Do not count the noise twice. And do not publish the number you chose by.
+608|So he is sometimes wrong, because twelve points are a small sample. But look at the result!
+609|We measure what he chose on many new points. This is the true loss.
+659|If he chooses by the training loss: 3.1. By the validation loss: 0.14. Always four parameters, the best number, gives 0.12. So we have come very close to the best.
+610|And here is a trap. What is the validation loss of the model he chose? 0.11. Less than the true loss!
+611|Because he chose it with them, like the lucky student. This is selection bias.
+661|So do not publish this number. Measure with a test set that nobody has used to choose.
+612|What the problem says: some data for training, some for validation, some for the test. None can stand in for another.
+701|Six problems, and six rules. Ask how rare it was. Add a penalty when examples are few. Test the gradient by the definition.
+702|Do not predict without a reason. Divide by the degrees of freedom. And do not publish the loss you chose by.
 703|In the file of every lecture there are more problems, with their full solutions.
-704|In the eleventh lecture we give the neuron friends. What it could not do alone, they make together. See you.
+704|In the eleventh lecture we put neurons in layers. What one neuron could not do, they do together. See you.
