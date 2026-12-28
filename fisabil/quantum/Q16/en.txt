@@ -1,0 +1,98 @@
+1|In 2007, researchers in the Australian city of Brisbane published an experiment on single photons. In the path of the photon there is a thin transparent plate that changes its phase by an unknown angle. They wanted to measure this angle.
+2|But one photon gives one click: zero or one. And a click is not an angle. So we need many photons, and then we count the clicks.
+3|And this way is slow. If we want the error to shrink to one half, we need four times as many photons.
+4|So the researchers did something else. They put the plate between two mirrors, and the same photon passed through it time after time: thirty-two times before it reached the detector!
+5|The number of all the passes, for each angle we measure, is 378. The usual way needs more than 4300 passes to reach the same precision.
+6|This is the riddle of today: each photon gives one bit only. So how did a few photons read an angle with such precision?
+7|The idea came from quantum computing: an algorithm that reads the angle bit by bit. It is the same one with which we compute the energy of molecules, and factor a large number.
+8|Our road has nine steps. We write the question, then compare an arrow with an arrow. Then we double the angle, and read its digits from the last to the first.
+9|Then we ask what happens if its digits do not end, and if we do not know the state. After that we compute the cost, measure the energy of the hydrogen molecule, and test everything on the computer.
+101|What do we want now? We want to write the question precisely.
+102|We have a gate, which we call U, and we do not know what it does. And we have a state which this gate does not change, except that it turns the arrow of its amplitude. This is an eigenstate, as we named it in Lecture 4.
+9102|An eigenstate.
+103|This is its equation: U on the state equals the same state, multiplied by a number whose length is one and whose angle is phi of a full turn. Phi is a fraction between zero and one. This number is the eigenvalue.
+9103|The eigenvalue.
+104|Its physical meaning: the arrow of the amplitude of a state with a definite energy turns with time, and the speed of the turning follows the energy. So if we measure the angle after a known time, we know the energy.
+105|But there is a problem here. The gate turns the whole amplitude, and this is a global phase. And we know that it does not change the probability of any outcome.
+106|It is like a runner on a circular track. If we look at the runner alone, we do not know how far they have run. But if a teammate stays standing at the starting line, we see the angle between them.
+107|Pause the video and think. The gate Z gives the state one back with a minus sign. So what is the value of phi here?
+108|One half, because the minus sign is half a turn. With the state zero the arrow does not turn, so phi is zero. So each eigenstate has its own angle.
+201|What do we want now? We want an arrow that turns, and beside it an arrow that does not turn.
+202|We add a qubit, and put it in the superposition plus. If it is one, the gate U acts on the second qubit, and if it is zero, the gate does not act. We call it the counting qubit.
+9202|The counting qubit.
+203|This is the phase kickback of Lecture 13. The second qubit stays in its eigenstate, and the angle appears in the counting qubit: the arrow of the one has turned by phi, and the arrow of the zero has not turned.
+204|Then we apply Hadamard, and the two arrows meet. The probability of zero is the square of the cosine of half the angle. If the two arrows agree, we always find zero, and if they are opposite, we always find one.
+205|And this is the interferometer of Lecture 1! A beam splitter, then two paths, with the plate in one of them. The counting qubit is the photon itself.
+206|But we measure a probability by counting clicks. It is like a coin that shows one face more often than the other: one toss is not enough to know its ratio. The error shrinks like one over the root of the number of photons.
+207|So if we want an error ten times smaller, we need a hundred times as many photons. The name of this is the standard quantum limit.
+9207|The standard quantum limit.
+301|What do we want now? We want each photon to give one whole bit of the angle.
+302|We write phi with binary digits after the point. The first digit is worth half a turn, the second a quarter, the third an eighth. So five eighths is a half and an eighth, and its digits are one, zero, one.
+303|Now we apply the gate twice, and the angle doubles. In binary writing, the point moves by one place. And what is now before the point is full turns, so we drop it.
+304|If we apply it four times, the point moves by two places, and only the last digit remains after it. If it is one, the arrow has turned by half a turn, and if it is zero, it has not turned.
+305|And Hadamard always tells these two cases apart. So one qubit and one measurement have given a whole digit of the angle!
+306|This is like a clock. The hour hand moves slowly, and we cannot read the minutes from it. The minute hand turns twelve times faster, so we read the minutes easily.
+307|But the minute hand alone does not say which hour this is. It is the same here: thirty-two passes give the finest digit, but they fit thirty-two different angles.
+308|So we need all the hands. And this is what the researchers did: thirty-two passes, then sixteen, then eight, then four, then two, then one.
+309|Pause the video and think. Phi is three quarters of a turn. We applied the gate twice, then Hadamard. What do we find?
+310|We always find one. Twice three quarters is one turn and a half. We drop the full turn, and half a turn remains.
+401|What do we want now? We want to read the rest of the digits.
+402|We know the third digit. Now we apply the gate twice, so the second and the third digits remain. The third adds a quarter turn if it is one. And we know it, so we turn the arrow back by a quarter turn.
+403|So only the second digit remains: half a turn or zero. We apply Hadamard and measure, and we know it. Then we apply the gate once, remove the effect of the two digits, and we know the first.
+404|This is the early measurement of the previous lecture. We measure the counting qubit, reset it to zero, and use it again. So one counting qubit is enough. The name of this is iterative phase estimation.
+9404|Iterative phase estimation.
+405|We can also do it all at once. Three counting qubits: the first controls four applications of the gate, the second two, and the third one.
+406|If these qubits write the number x, the gate acts x times, and the arrow turns by x times phi. And this is the row of arrows that the Fourier transform makes!
+407|So we apply the inverse transform, and the whole row gathers in one number, y. And y over the number of numbers is the angle phi. The name of this is quantum phase estimation.
+9407|Quantum phase estimation.
+408|Its physical meaning: x counts the applications of the gate, so it is like time. The arrow turns with this time. And the Fourier transform reads the frequency of the turning, as the ear reads the pitch of a sound.
+409|Alexei Kitaev published this idea in 1995. Twelve years later, it became the photon experiment we started with.
+501|What do we want now? We want to know what happens if the digits of the angle do not end.
+502|We take phi equal to three tenths of a turn, and four counting qubits. We have sixteen numbers, and we want four point eight. This number is not among them. So we found five, which is the nearest number, in eighty-eight of every hundred runs.
+503|We know the reason from the previous lecture. The arrows do not line up exactly, but open like a fan. In the worst case the angle falls halfway between two numbers, and the nearest keeps forty of every hundred.
+504|But the other number is near too, and it has another forty. So we find one of the two neighbours in more than eighty of every hundred runs, whatever the angle.
+505|The rest are far outcomes. They are rare, but they are large errors. How do we get rid of them? We add more counting qubits than we need, and then we drop the last digits.
+506|Each extra qubit cuts the probability of an error to one half. With none, it is nineteen of every hundred in the worst case. With three, less than three, and with five, less than one.
+507|Pause the video and think. We want ten digits, and we accept an error in three of every hundred runs. How many counting qubits do we need?
+508|Thirteen: ten for the digits, and three for safety. Or one counting qubit, which we measure thirteen times.
+601|What do we want now? We always started with an eigenstate. We want to know what happens if we start with another state.
+602|Every state is a superposition of eigenstates, and each of them has an angle. The circuit acts on each term alone. So each eigenstate comes with its angle, written in the counting qubits.
+603|Then we measure the counting qubits. We find one of the angles, and its probability is the squared length of the amplitude that comes with it. And the second qubit is now in the eigenstate that has this angle.
+604|And this is the measurement rule of Lecture 4! The outcome is an eigenvalue, and the state after it is an eigenstate. So out of gates we have built a device that measures energy.
+605|We usually need the lowest energy, and its state is called the ground state. We do not need to know it exactly, but we need a state near it. If the squared length of its amplitude is nine tenths, we succeed nine times out of ten.
+9605|The ground state.
+606|And if our state is far from it, we wait a long time. In large molecules it can be very hard to prepare a state near it. This is a debt we come back to in Lecture 29.
+607|Pause the video and think. We found one angle out of two, and left the second qubit as it is. Then we repeated the measurement. What do we find?
+608|We find the same angle. After the first measurement no superposition is left, only one eigenstate. So we can increase the precision without starting again.
+701|What do we want now? We want to compute the cost fairly.
+702|We do not count the photons, but the passes through the plate. One photon that passed thirty-two times costs as much as thirty-two photons.
+703|And still we have gained. In the usual way the error shrinks like one over the root of N. Now it shrinks like one over N. For an error ten times smaller, ten times as much is enough, instead of a hundred. The name of this is the Heisenberg limit.
+9703|The Heisenberg limit.
+704|Where did the gain come from? When the same photon passes, the angles add up in one arrow before the measurement. With many photons, each click is random, and we add up after the measurement.
+705|And we cannot pass this limit. It is like a short note: the ear does not know its pitch precisely. To know the frequency more precisely, we have to listen for a longer time.
+706|The rare large errors are still there. With one photon for each digit, these errors spoil the average, and the error goes back to the law of the root.
+707|So the researchers sent six photons for each digit. After each click, an ordinary computer chooses the best angle to add for the next photon. They came to about one and a half times the Heisenberg limit, and without any entanglement!
+801|What do we want now? We want to use this in a question of chemistry.
+802|In 2025, researchers published an experiment on a computer made of ions. Their question: what is the energy of the ground state of the hydrogen molecule? The gate U here is to let the molecule change for a known time.
+803|So the angle is the energy times the time, over Planck's constant, with a minus sign. The whole molecule has become one qubit, because its symmetry removes the rest. And with it there is one counting qubit.
+804|They applied the gate up to twelve times in a row, and read the counting qubit more than two thousand times. Each of the two qubits is spread over seven ions, so that we can correct its small errors.
+805|They found minus 1.136. The exact calculation for this model is minus 1.137. The unit is called the hartree, and it is the unit of energy in atoms.
+9805|The hartree.
+806|But the error of the experiment is thirteen parts in a thousand, and chemists want an error eight times smaller. An ordinary computer calculates this molecule in a moment. So this is the beginning of the road, and not its end.
+901|What do we want now? We want to test what we wrote with programs that do not know our laws.
+902|The first program takes a random gate and runs the whole circuit. Then it runs the way with one counting qubit. The difference between the results was less than one part in a million million.
+903|The second tried four hundred gates. The probability of the nearest number was never below forty-one of every hundred, and its mean was seventy-seven.
+904|The third sends the photons one after another, and each click is random. With 378 passes, the error was four times smaller than in the usual way.
+905|The fourth calculates the energy of hydrogen. Without errors in the gates, the error was six thousandths of a hartree. When we put in the published errors, it became five times larger.
+951|This is the whole board. There are three ideas in it that we want to stay with you.
+952|First: the controlled gate carries the angle to the counting qubit. Its physical meaning: a phase is not measured alone, it is measured by comparison.
+953|Second: each doubling of the angle shows a new digit. Its physical meaning: the longer the arrow turns, the more precisely we know the frequency.
+954|Third: phase estimation is a measurement of energy. Its physical meaning: we find one of the energies, and the state that has this energy remains.
+955|We return to the ledger of debts. We paid the debt of the previous lecture: we read the angle of a gate we do not know. Extracting the step from the fraction is still open. And the new debt: how do we prepare a state near the ground state?
+957|Answer from memory. Why do we need the counting qubit?
+958|Because the gate turns the whole state, so no probability changes. The counting qubit keeps an arrow that has not turned, and we compare with it.
+959|And why are thirty-two passes alone not enough?
+960|Because they give the last digit only, and drop the full turns. The first digits come from the few passes.
+961|The papers of today are three. The first is the photon experiment. The second is by Kitaev, on phase estimation. The third is on the energy of the hydrogen molecule.
+962|In the next lecture we take a gate that multiplies numbers by a fixed number. Its angles tell us about the factors of a large number. This is Shor's algorithm.
+963|Until we meet again.

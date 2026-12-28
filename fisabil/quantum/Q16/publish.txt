@@ -1,0 +1,50 @@
+# Lecture 16, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: تقدير الطور | الحوسبة الكمّيّة من الصفر، المحاضرة 16
+TITLE (en): Phase estimation | Quantum Computing, Lecture 16
+
+فوتون واحد يعطي نقرة واحدة: صفرًا أو واحدًا. فكيف نقرأ منه زاوية؟ في تجربة عام 2007 مرّ الفوتون نفسه من الصفيحة 32 مرّة قبل أن يصل إلى الكاشف، فوصل الباحثون إلى دقّة تحتاج عادة إلى أكثر من 4300 مرور. فماذا كسبوا من المرور المتكرّر؟
+
+ملفّ المحاضرة، وفيه البراهين كلّها وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/quantum-computing/16/
+
+هذه المحاضرة السادسة عشرة من مقرّر كامل في الحوسبة الكمّيّة (quantum computing)، بالعربية الفصحى، من فوتون واحد إلى حدود البحث. نشرح كلّ كلمة في مكانها، وكلّ معادلة ومعناها الفيزيائيّ: نقيس زاوية بوّابة مجهولة بكيوبت يقارن سهمًا بسهم، ثمّ نضاعف الزاوية ونقرأ أرقامها من الأخير إلى الأوّل (phase estimation). ثمّ نعرف ماذا يحدث إذا لم تنته الأرقام، وإذا لم نعرف الحالة، ونحسب التكلفة ونصل إلى حدّ هايزنبرغ (Heisenberg limit). وأخيرًا نقيس طاقة جزيء الهيدروجين كما فعل باحثون عام 2025 على حاسوب أيونات مع تصحيح الأخطاء.
+
+ما تحتاج إليه: المحاضرات الأولى والرابعة والثالثة عشرة والخامسة عشرة.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+B. L. Higgins et al., Nature 450, 393 (2007)
+A. Yu. Kitaev, arXiv:quant-ph/9511026 (1995)
+K. Yamamoto et al., arXiv:2505.09133 (2025)
+M. Dobšíček et al., Phys. Rev. A 76, 030306 (2007)
+
+البرنامج الأوّل يتابع الدارة كلّها بوّابة بوّابة، ثمّ يقارنها بطريقة كيوبت العدّ الواحد. والثاني يرسل الفوتونات واحدًا بعد واحد. والثالث يحسب طاقة الهيدروجين مع الأخطاء المنشورة. ثمّ نقارن النتائج بقوانين السبّورة وبالتجربة. المرايا والصفيحة والأيونات في المشاهد مرسومة، وليست صورًا، وأحجامها ليست بمقياس واحد.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #تقدير_الطور #فيزياء_الكم
+
+=== EN ===
+One photon gives one click: zero or one. So how can we read an angle from it? In an experiment of 2007 the same photon passed through the plate 32 times before it reached the detector, and the researchers got a precision that usually needs more than 4300 passes. What did they gain from passing again and again?
+
+The file of the lecture, with all proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/quantum-computing/16/
+
+This is the sixteenth lecture of a full course on quantum computing in standard Arabic with English captions, from one photon to the edge of research. Every word is explained where it first appears, and every equation with its physical meaning: we measure the angle of an unknown gate with a qubit that compares an arrow with an arrow, then double the angle and read its digits from the last to the first. Then we see what happens if the digits do not end, and if we do not know the state. We compute the cost and reach the Heisenberg limit. At the end we measure the energy of the hydrogen molecule, as researchers did in 2025 on a computer made of ions with error correction.
+
+What you need: Lectures 1, 4, 13 and 15.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+B. L. Higgins et al., Nature 450, 393 (2007)
+A. Yu. Kitaev, arXiv:quant-ph/9511026 (1995)
+K. Yamamoto et al., arXiv:2505.09133 (2025)
+M. Dobšíček et al., Phys. Rev. A 76, 030306 (2007)
+
+The first program follows the full circuit gate by gate and compares it with the way that uses one counting qubit. The second sends photons one after another. The third calculates the energy of hydrogen with the published errors. Then we compare the results with the laws on the board and with the experiments. The mirrors, the plate and the ions are drawn, they are not pictures, and their sizes are not to one scale.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #phaseestimation #algorithms

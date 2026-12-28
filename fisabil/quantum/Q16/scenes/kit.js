@@ -2,7 +2,7 @@
 import * as B from 'board'; import { setChain } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, arc, alpha, rrect, num, cl, lerp, ss, TAU, PI } from 'board';
 import { gate, meter, vec, photon } from 'qc'; import { WIRE } from '../../Q06/scenes/kit.js'; import { HG, wheel } from '../../Q15/scenes/kit.js'; import SIM from 'sim';
 export * from '../../Q15/scenes/kit.js'; export { SIM };
-export const CHAIN = [A`زاوية لا تظهر وحدها`, A`كيوبت يقارن`, A`نضاعف الزاوية`, A`بتّ بعد بتّ`, A`أرقام لا تنتهي`, A`حالة لا نعرفها`, A`التكلفة`, A`طاقة جزيء`, A`الاختبار`]; setChain(CHAIN);
+export const CHAIN = [A`زاوية خفيّة`, A`كيوبت يقارن`, A`نضاعف الزاوية`, A`بتّ بعد بتّ`, A`أرقام لا تنتهي`, A`حالة لا نعرفها`, A`التكلفة`, A`طاقة جزيء`, A`الاختبار`]; setChain(CHAIN);
 // colours of this lecture: the unknown angle orange, the counting qubit cyan, the result green, the eigenstate mint, the second eigenstate violet
 export const ANG = K.o, CNT = K.c, RES = K.g, EIG = '#8affc2', EI2 = '#c7a2ff', OLD = K.s, UG = M`U`, U2 = M`U^2`, U4 = M`U^4`, FI = M`\varphi`, PT = M`.`, PLUSK = M`|{+}\rangle`, UK = M`|u\rangle`, PM = M`\pm`;
 // ---------- the plate between two mirrors, seen from above: n passes, u = share of the way done ----------

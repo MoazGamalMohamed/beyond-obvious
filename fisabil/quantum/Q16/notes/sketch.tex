@@ -1,0 +1,29 @@
+% sketch.tex: the two circuits of the notes of Lecture 16 (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K},ctl/.style={circle,fill=#1,inner sep=1.7pt},gate/.style={draw=#1,fill=white,text=#1,line width=1.1pt,minimum width=8.5mm,minimum height=8.5mm,inner sep=1pt},
+  pics/met/.style={code={\draw[draw=G,fill=white,line width=1.1pt] (-.5,-.4) rectangle (.5,.4); \draw[G] (-.3,-.15) arc (160:20:.32); \draw[G,->] (0,-.18) -- (.27,.24);}}}
+\begin{document}
+% 1 one counting qubit used three times
+\begin{tikzpicture}[y=1.5cm]
+\draw (0,-1) -- (15.6,-1); \draw (0,-2) node[left] {$|u\rangle$} -- (15.6,-2);
+\foreach \x/\p/\w/\d in {0/4/{}/3, 5.3/2/{\omega_1}/2, 10.6/{}/{\omega_0}/1} {
+  \node[left,fill=white,inner sep=2pt] at (\x+.1,-1) {$|{+}\rangle$};
+  \draw[O,line width=1.1pt] (\x+.95,-1) node[ctl=O] {} -- (\x+.95,-2); \node[gate=O] at (\x+.95,-2) {$U^{\p}$};
+  \node[gate=B] at (\x+3.1,-1) {$H$}; \pic at (\x+4.25,-1) {met}; \node[above] at (\x+4.25,-.66) {$\varphi_\d$};}
+\node[gate=O] at (0.95,-2) {$U^{4}$}; \node[gate=O] at (6.25,-2) {$U^{2}$}; \node[gate=O] at (11.55,-2) {$U$};
+\node[gate=G] at (7.35,-1) {$-\omega_1$}; \node[gate=G] at (12.65,-1) {$-\omega_0$};
+% the known digits travel along double lines to the next turns
+\draw[G] (4.21,-.30) -- (4.21,-.05) -- (12.69,-.05) -- (12.69,-.70) (4.29,-.30) -- (4.29,-.11) -- (7.31,-.11) -- (7.31,-.70) (7.39,-.70) -- (7.39,-.11) -- (12.61,-.11) -- (12.61,-.70);
+\end{tikzpicture}
+% 2 three counting qubits and the inverse transform
+\begin{tikzpicture}[y=1.25cm]
+\foreach \i in {1,2,3} {\draw (0,-\i) node[left] {$|{+}\rangle$} -- (9.6,-\i); \pic at (9.6,-\i) {met}; \node[right] at (10.2,-\i) {$\varphi_\i$};}
+\draw (0,-4) node[left] {$|u\rangle$} -- (10.1,-4) node[right] {$|u\rangle$};
+\foreach \x/\i/\p in {1.2/1/4, 2.9/2/2} {\draw[O,line width=1.1pt] (\x,-\i) node[ctl=O] {} -- (\x,-4); \node[gate=O] at (\x,-4) {$U^{\p}$};}
+\draw[O,line width=1.1pt] (4.6,-3) node[ctl=O] {} -- (4.6,-4); \node[gate=O] at (4.6,-4) {$U$};
+\draw[B,fill=white,line width=1.1pt] (6.2,-.6) rectangle (7.7,-3.4); \node[text=B] at (6.95,-2) {$F^{-1}$};
+\end{tikzpicture}
+\end{document}
