@@ -1,7 +1,7 @@
 // kit.js: Lecture 2 (the qubit on a sphere). The logic chain and the drawings that only this lecture needs. Everything the course shares is in engine/qc.js, the sphere in engine/ball.js.
 import * as B from 'board'; import { setChain } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, arc, alpha, group, rrect, num, cl, lerp, TAU, PI } from 'board'; import { needle, A0, A1, PHC, THC, box, vec, strike } from 'qc';
 export * from 'qc'; export { ball, aim, name3, proj, front, S2, dotp, slerp, spin3, hook, X3 } from 'ball';
-setChain([A`ما لا يراه أحد`, A`نصف الزاوية`, A`كرة بلوخ`, A`السؤال من أيّ اتّجاه`, A`الامتحان`]);
+setChain([A`الطور المشترك`, A`نصف الزاوية`, A`كرة بلوخ`, A`القياس في أيّ اتّجاه`, A`اختبار الكرة`]);
 // a silver atom with its needle, on the board
 export const atom2 = (x, y, r, a, o = {}) => { if ((o.a ?? 1) <= 0) return; alpha(o.a ?? 1, () => { if (o.ask) { } else needle(x, y, r * 1.95, a, { k: .20 }); const g = B.g, G = g.createRadialGradient(x - r * .35, y - r * .42, r * .08, x, y, r); G.addColorStop(0, '#ffffff'); G.addColorStop(.35, '#c9d5dc'); G.addColorStop(1, '#5d6d77'); g.fillStyle = G; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); ring(x, y, r, { c: '#eef6fa', w: r * .04, a: .6 }); }); };
 // the four numbers of a state as four tiles: length and angle of alpha, length and angle of beta; out[i] = 0..1 how far the tile is struck out; hot = tile that is lit
