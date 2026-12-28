@@ -39,7 +39,9 @@ class Rope:
 
     def __init__(self, k=3, n=90, col=(1, .30, .04), es=1.8, rad=.05, par=None, seed=0):
         self.k, self.n, self.rad = k, n, rad
-        cs = (col, tuple(min(1, 1.0 * c + .22 * (i == 1)) for i, c in enumerate(col)), (col[0], col[1] * .4, col[2] + .12))
+        g = max(.36, col[1])
+        cs = ((1, g, .015), (1, min(.72, g * 1.9), .06), (.95, g * .72, .004))                       # gold, amber, ember: never pink
+        es *= .45
         self.O = [K.mesh("ro", [(0, 0, 0)] * (n * 8), [(j * 8 + q, j * 8 + (q + 1) % 8, (j + 1) * 8 + (q + 1) % 8, (j + 1) * 8 + q) for j in range(n - 1) for q in range(8)], K.pbr("rop%d%d" % (seed, i % 3), cs[i % 3], .5, coat=.3, emit=cs[i % 3], es=es * (.6 + .3 * (i % 3))), par) for i in range(k)]
 
     def lay(self, P, turns=2., r=.06, q0=0., q1=1.):
@@ -143,7 +145,7 @@ def s_ropes(S, T):
     """Close to its cheek: arches of rope come out of the fire and go back into it, hundreds of kilometres of light on each."""
     space(13)
     E, f = sun((0, 10, -10.0), 10.6)
-    R = [Rope(3, 80, c, .7, .05, None, i) for i, c in enumerate(((1, .30, .04), (1, .12, .10), (.95, .20, .45), (1, .45, .08)))]
+    R = [Rope(3, 80, c, .7, .05, None, i) for i, c in enumerate(((1, .30, .04), (1, .24, .02), (.95, .38, .02), (1, .45, .08)))]
     AR = [(-1.9, 4.4, 1.0, 1.5), (-.2, 3.4, 1.25, 1.9), (1.7, 4.8, 1.05, 1.55), (.6, 6.0, 1.6, 2.6)]
     DR = [(K.prim("ico_sphere", "dr", K.pbr("dro", (1, .8, .4), .4, emit=(1, .62, .2), es=4.), None, subdivisions=2, radius=.055), i) for i in range(28)]
     lights((0, 3, .8), 1.5)

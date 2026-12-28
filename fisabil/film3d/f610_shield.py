@@ -322,7 +322,7 @@ def s_bong(S, T):
 
 
 def s_held(S, T):
-    """A supporter: scarf, a foam hand as big as himself, he jumps on the North Pole."""
+    """A supporter: scarf, a shield as big as himself, he jumps on the North Pole."""
     space(107)
     lights((0, 0, 1.2), 1.4)
     G = globe((0, .15, -2.05), 2.05)
@@ -330,13 +330,12 @@ def s_held(S, T):
     F = Field(2.05, 3, 11, .018, seed=7)
     b = W.burghi()
     HD = bpy.data.objects["b_body"] if "b_body" in bpy.data.objects else b
-    FM = K.empty("fm")
-    bl = K.pbr("fmb", (.03, .22, .95), .9, bump=.3, bscale=40, sss=.1)
-    K.prim("cube", "f", bl, FM, loc=(0, 0, .14), scale=(.17, .055, .17), bevel=.05, size=2)
-    K.prim("cube", "f", bl, FM, loc=(-.08, 0, .46), scale=(.055, .05, .22), bevel=.045, size=2)
-    K.prim("cube", "f", bl, FM, loc=(.19, 0, .20), rot=(0, .6, 0), scale=(.045, .05, .11), bevel=.04, size=2)
-    for x in (.02, .11):
-        K.prim("cube", "f", K.pbr("fmc", (.02, .12, .60), .9), FM, loc=(x, -.052, .20), scale=(.006, .006, .10), size=2)
+    FM = K.empty("fm")                                                                  # a round blue shield with a golden rim
+    bl, gd = K.pbr("fmb", (.03, .22, .95), .45, .3, coat=.6), K.pbr("fmg", (1, .66, .22), .25, 1.)
+    K.prim("cylinder", "f", bl, FM, loc=(0, 0, .36), rot=(PI / 2, 0, 0), bevel=.02, radius=.34, depth=.06, vertices=96)
+    K.prim("torus", "f", gd, FM, loc=(0, -.03, .36), rot=(PI / 2, 0, 0), major_radius=.33, minor_radius=.030, major_segments=96)
+    K.prim("torus", "f", gd, FM, loc=(0, -.035, .36), rot=(PI / 2, 0, 0), major_radius=.19, minor_radius=.014, major_segments=80)
+    K.prim("uv_sphere", "f", gd, FM, loc=(0, -.035, .36), scale=(.085, .06, .085))
     r = random.Random(4)
     CF = [(K.prim("cube", "cf", K.pbr("cf%d" % (i % 4), ((1, .7, .05), (.05, .45, 1), (1, .1, .15), (.1, .85, .35))[i % 4], .6, emit=((1, .7, .05), (.05, .45, 1), (1, .1, .15), (.1, .85, .35))[i % 4], es=.25), None, scale=(.022, .002, .034), size=2), r.uniform(-1.6, 1.6), r.uniform(-.8, .9), r.random()) for i in range(70)]
 
@@ -481,7 +480,7 @@ def smile(E, r):
 
 
 def s_bell(S, T):
-    """A bell as big as a house hangs between the stars; the Sun swings against it; every wire on the Earth pricks up an ear."""
+    """A bell as big as a house hangs between the stars; the Sun swings against it; every post of the wire on the Earth rings its own small bell."""
     space(111)
     E, f = sun((-3.6, 2.6, 1.7), .95, eyes=True)
     go = K.pbr("gol", (1, .66, .22), .22, 1.)
@@ -496,14 +495,12 @@ def s_bell(S, T):
     G = globe((.0, 1.2, -4.35), 4.4)
     G.rotation_euler = (.5, .2, .4)
     L = W.Line((-3.2, -.2, -.45), (3.6, -.2, -.55), 5, 1.15, None, .10, .75)
-    sk = K.pbr("ear", (.88, .50, .36), .5, sss=.3, coat=.2)
     EA = []
-    for i in range(5):                                                                  # ears on the posts
-        for q in (-1, 1):
-            J = K.empty("ej", (-3.2 + 1.7 * i + q * .10, -.27, .32))
-            K.prim("ico_sphere", "e", sk, J, loc=(q * .10, 0, .02), scale=(.12, .035, .16), subdivisions=5)
-            K.prim("torus", "e", sk, J, loc=(q * .10, -.03, .03), rot=(PI / 2, 0, 0), scale=(.8, 1.15, 1), major_radius=.10, minor_radius=.024)
-            EA.append((J, q, i))
+    for i in range(5):                                                                  # a small bell under every post
+        J = K.empty("ej", (-3.2 + 1.7 * i, -.30, .40))
+        V.lathe("sb", [(0, 0), (.06, -.005), (.10, -.03), (.12, -.10), (.14, -.21), (.19, -.31), (.23, -.35), (.21, -.355), (.12, -.21), (0, -.10)], go, J, n=60)
+        K.prim("uv_sphere", "sb", go, J, loc=(0, 0, -.36), scale=(.04,) * 3)
+        EA.append((J, 1, i))
     RG = [K.prim("torus", "rg", K.pbr("rge", (1, .75, .25), .4, emit=(1, .6, .12), es=1.8), None, rot=(PI / 2, 0, 0), major_radius=1, minor_radius=.010, major_segments=120, minor_segments=8) for _ in range(6)]
     lights((0, 1, 1.5), 2.2)
     a = .7
@@ -522,8 +519,8 @@ def s_bell(S, T):
         k = ease(seg(q, .1, .4))
         for J, s, i in EA:
             g = ease(seg(q, .1 + .08 * i, .35 + .08 * i))
-            J.scale = (lerp(.35, 1.25, g),) * 3
-            J.rotation_euler = (0, s * (.8 - .9 * g) + .10 * g * math.sin(lt * 21 + i), 0)
+            J.scale = (lerp(.8, 1.15, g),) * 3
+            J.rotation_euler = (0, .45 * g * math.sin(lt * 17 + i), 0)
         for i, r in enumerate(RG):
             g = (q * 1.1 - .16 * i)
             g = g % 1.25 if g > 0 else -1
