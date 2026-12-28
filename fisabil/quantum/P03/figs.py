@@ -24,5 +24,5 @@ q = R['comparison']; x = np.linspace(0, 1, 50); e.plot(x, (1 - x) / 2, '-', c=K,
 # (f) problem 10: errors of gates and weak traces
 q = R['long_run']; x = np.linspace(0, 260, 300); g.plot(x, .979 ** x, '-', c=K, label='formulas'); g.plot(x, np.cos(.1) ** x, '-', c=K); g.plot(*np.array(q['curve']).T, 'o', c=B, **dots, label='no error in $n$ gates'); g.plot(*np.array(q['V']).T, 's', c=G, **dots, label='visibility, $n$ weak traces')
 g.set(xlim=(-4, 260), ylim=(-.03, 1.55), yticks=(0, .5, 1), xlabel='$n$', ylabel='probability,  visibility'); g.legend(loc='upper right')
-for q, l, u, w in zip(A.ravel(), 'abcdef', (.9, .9, .9, .04, .04, .9), (.06, .08, .88, .06, .06, .20)): q.text(u, w, f'({l})', transform=q.transAxes, va='bottom', ha='left', fontsize=11.5)
+for q, l, u, w in zip(A.ravel(), 'abcdef', (.9, .9, .9, .04, .04, .04), (.06, .08, .88, .06, .06, .06)): q.text(u, w, f'({l})', transform=q.transAxes, va='bottom', ha='left', fontsize=11.5)
 for x in ('pdf', 'png'): f.savefig(f'{OUT}/answers.{x}', dpi=250)
