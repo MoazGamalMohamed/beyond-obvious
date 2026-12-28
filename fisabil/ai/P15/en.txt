@@ -1,0 +1,64 @@
+1|A picture that was repeated eight times in training: does the model copy it? And a model of three billion weights: how many tokens does it write per second on a phone?
+2|These are two of six problems: three about a model that draws, and three about a large model whose cost we lower.
+3|After each question, pause the video and try on your own. Then we solve it together, step by step.
+101|The first problem. The simplest data of Lecture 31: two pictures only, plus one and minus one. We pick one of them, and add to it normal noise with standard deviation sigma.
+102|We arrived at the place x: one half. What is the best estimate of the original picture? And in which direction does the score function point? Compute them twice: if sigma squared is a half, and if it is two. Pause, and try.
+103|The solution. Bayes' rule: the probability of each picture is proportional to e to the minus the square of its distance from us, over two sigma squared.
+104|And the best estimate is the mean of the two pictures with these two probabilities. Out comes the hyperbolic tangent of x over sigma squared.
+105|If sigma squared is a half, the estimate is seventy-six hundredths. If it is two, only twenty-four hundredths.
+106|The score function is the estimate minus our place, over sigma squared. In the first case: about plus a half, toward the near picture. In the second: minus thirteen hundredths, toward the middle.
+107|The same place, and the opposite direction! Because strong noise does not yet tell the two pictures apart. At sigma squared equal to one, the valley splits into two.
+108|By a second way, we drew forty million points, took those that fell at one half, and computed the mean of their origins: seventy-six hundredths, and twenty-five.
+109|To sum up: whoever knows the best estimate of the origin knows the score function. The model heads first for the middle, then chooses when the noise is less.
+201|The second problem. Pictures on a straight line. All the pictures have a normal distribution, with mean zero and variance four. The pictures of the requested digit c have a normal distribution, with mean two and variance one.
+202|We multiply the difference of the two score functions by one plus w, and w is two. What is the mean of the pictures that come out? And what is their variance? Pause, and try.
+203|The solution. The score function of a normal distribution is a straight line: the mean minus x, over the variance. So for all the pictures: minus x over four. And for the requested digit: two minus x.
+204|We start from the first, and add to it the difference multiplied by three. Out comes a straight line again: six minus two and a half x.
+205|This is the score function of a new normal distribution. Its slope is minus one over the variance, so the variance is four tenths. And it vanishes at the mean: two and four tenths.
+206|So the strong request did two things. It gathered the pictures and made them less varied, from one to four tenths. And it pushed them beyond the mean of the digit itself.
+207|The physical meaning: every distribution is a spring that pulls to its mean. Guidance is a stiffer spring toward the digit, together with a force that pushes us away from the middle of all the pictures.
+208|By a second way, we moved two hundred thousand particles with kicks and drift until their distribution settled: the mean two and four tenths, and the variance four tenths.
+209|To sum up: the stronger the guidance, the clearer the digit and the less varied its pictures. So the pictures no longer come from the distribution of the data as it is.
+301|The third problem. The optimal estimate is a mean of the training pictures, and the weight of each picture comes from softmax. We have three pictures, with squared distances from us: one hundred, one hundred and four, and one hundred and ten.
+302|What are their weights if sigma is five, then one, then a half? And what happens at sigma equal to one, if the second picture is repeated eight times? Pause, and try.
+303|The solution. The weight is proportional to e to the minus squared distance over two sigma squared. The hundred is common to all of them, so it cancels. Only the difference remains: zero, four, and ten.
+304|At sigma five, the weights are close: thirty-six hundredths, thirty-four, and thirty. So the estimate is a mixture of the three pictures.
+305|At sigma one, the nearest takes eighty-eight hundredths. At one half, it takes almost everything. The estimate has become a copy of a training picture.
+306|Repetition multiplies the weight by eight. The weight of the second was fourteen hundredths of the weight of the first, so it becomes larger than it. The repeated picture wins, though it is not the nearest: fifty-two against forty-eight.
+307|The physical meaning: squared distance is energy, sigma squared is temperature, and the number of copies is the number of states that have the same energy. Its logarithm is entropy, and it is what tipped the balance to the repeated picture.
+308|By a second way, we drew sixty million noisy pictures, took those that fell at our place, and counted their origins: the same weights, with repetition and without.
+309|To sum up: the less the noise, the closer the optimal estimate comes to copying. A repeated picture attracts from a longer distance. That is why repeated copies are removed before training.
+401|The fourth problem. A language model with N weights, three billion, on a phone whose memory delivers fifty billion bytes per second. Reading a single bit needs twenty picojoules.
+402|How many tokens does it write per second, and how many joules does it need per token, if a weight has thirty-two bits? And if it has four bits? And why do we not go down to two bits? Pause, and try.
+403|The solution. The time t: b times N, over eight times W. With thirty-two bits, it reads twelve billion bytes per token, in about a quarter of a second: four tokens per second.
+404|With four bits, it reads an eighth: one and a half billion. So it writes thirty-three tokens per second, faster than we read.
+405|The energy follows the same law: the number of bits times the energy of a bit. About two joules per token, then a quarter of a joule.
+406|The battery of a phone holds about fifty-four thousand joules. That is enough to read the weights twenty-eight thousand times, or two hundred and twenty-five thousand.
+407|With two bits the speed doubles. But the distance delta between two successive values grows five times: from a fifteenth to a third. So the mean square error grows twenty-five times.
+408|So if four bits raise the loss by one hundredth of a bit, the harmonic approximation expects a quarter of a bit for two. The speed doubled once, and the loss rose twenty-five times.
+409|By a second way, we drew two and a half million weights and rounded them: the ratio of the two errors is twenty-five.
+410|To sum up: time and energy fall in proportion to the bits. And the error grows about four times with every bit we remove. So there must be a limit at which we stop.
+501|The fifth problem. Eight experts, and the router sends every letter to one of them. Their shares f of the letters are not equal: a half, a quarter, an eighth, two that take a sixteenth each, and three that take nothing.
+502|What is the effective number of experts? And how large is the penalty term, if the probability of every expert at the router equals its share? And what is its smallest value? Pause, and try.
+503|The solution. The sum of the squares of the shares: a quarter, plus a sixteenth, plus small parts. The sum is about thirty-four hundredths.
+504|This is the probability that two letters go to the same expert. Its inverse is the effective number: three.
+505|So the memory carries eight experts, and the model uses the equivalent of three. The rest are weights that learn almost nothing.
+506|The penalty term: eight times the sum of the squares, two and seven tenths. Its smallest value is one, when every expert takes an eighth.
+507|Why is one the smallest? We write every share as an eighth plus a difference. The differences sum to zero. So after squaring only the eighth remains, plus the sum of the squares of the differences. And that is never negative.
+508|The gradient with respect to the probability of each expert is eight times its share. So the penalty lowers the one with a half more than all the others, and does not lower at all the one that has no share.
+509|By a second way, we sent four million pairs of letters, and counted how often the two letters met at one expert: thirty-four hundredths.
+510|To sum up: the sum of squares measures concentration, and its inverse counts those that really work. It is the same number the physicist uses to count the atoms over which a wave spreads.
+601|The sixth problem. A small model writes a draft, and a big one checks it. Three letters are possible. Their probabilities at the big one, p: a half, three tenths, and two tenths. And at the small one, q: seven tenths, two tenths, and a tenth.
+602|The time of a letter at the small one is a tenth of the time of one reading at the big one. What is the probability of acceptance, alpha? How many letters come out of one reading, if the length of the draft, gamma, is four? And what is the best gamma? Pause, and try.
+603|The solution. Alpha is the sum of the smaller of the two probabilities: a half, two tenths, and a tenth. Eight tenths.
+604|The mean number of letters, L: one, plus alpha, plus alpha squared, up to alpha to the gamma. About three and a third letters.
+605|The time is one reading, plus four tenths for the draft. So the speed grows by a factor of two and four tenths.
+606|And if we lengthen the draft? Every new letter adds a tenth to the time, and adds to the letters alpha to the power of its place. And this falls letter after letter.
+607|So the addition helps as long as alpha to the gamma is larger than a tenth of the present speed. It stops at six letters: a factor of about two and a half. After that the speed falls.
+608|By a second way, we carried out the rule millions of times, letter by letter. The best gamma is six. And the first letter comes out with the probabilities of the big model itself: a half, three tenths, and two tenths.
+609|To sum up: the draft changes only the speed, and does not change what the big one writes. And its best length grows the more alike the two models are.
+701|Six problems, and one thread. In the first three the model drew: an estimate that gives the direction, a request that pulls, and a repetition that pushes toward copying.
+702|In the other three we lowered the cost: fewer bits, experts that share the work, and a draft that saves readings.
+703|As usual, we checked every answer by a second way: by counting random points, by moving particles, and by carrying out the rules letter by letter.
+704|This is the last problem video of the course. In the file of every lecture there are more problems, with their full solutions.
+705|So take this habit with you: do not believe an answer, even your own, until you reach it by a second way. Until we meet again.

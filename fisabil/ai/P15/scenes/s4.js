@@ -1,0 +1,23 @@
+// s4.js: lines 401-410: N = 3e9 weights, W = 5e10 bytes/s, 20 pJ per bit: t = b N / (8 W) = 0.24 s and 0.03 s, 4 and 33 tokens a second, 1.9 J and 0.24 J at b = 32 and 4; battery 5.4e4 J;
+// Delta = range / (2^b - 1): from 4 to 2 bits five times larger, the mean square error 25 times; 2.5 million weights rounded agree (25.0)
+import * as B from 'board'; import { K, M, A, put, q, at, on, cl, lerp, line, arrow, dot, ring, rrect, poly, alpha, group, num } from 'board';
+import { wr, pop, page, head, sumUp, tick, phone, bars, AN, ONE, SEC, SOFT, NOISE, COPY, RIGHT, WRONG } from './kit.js';
+const P = 3;
+const task = () => { page(P, null); head(4, A`بتّات الوزن على هاتف`, '401'); phone(560, 600, 620, pop('401', 'w10')); wr(M`N=3\times10^{9}`, 560, 620, 46, '401', 'w11', { al: 'c', c: ONE });
+  wr(A`عدد الأوزان {m|N=3\times10^{9}}`, 1820, 350, 56, '401', 'w5', { c: ONE }); wr(A`عرض النطاق {m|W=5\times10^{10}} بايت/ثانية`, 1820, 450, 56, '401', 'w12', { c: SEC }); wr(A`طاقة قراءة البتّ {m|20} بيكوجول`, 1820, 550, 56, '401', 'w19', { c: NOISE });
+  wr(A`كم قطعة في الثانية؟ وكم جول لكلّ قطعة؟`, 1820, 720, 54, '402', 'w1', { c: AN }); wr(A`إذا كان {m|b=32} بتًّا، وإذا كان {m|b=4}`, 1820, 820, 54, '402', 'w11', { c: AN }); wr(A`ولماذا لا ننزل إلى {m|b=2}؟`, 1820, 920, 54, '402', 'w21', { c: AN }); };
+const cell = (m, x, y, id, w, c) => wr(m, x, y, 58, id, w, { al: 'c', c });
+const solve = () => { page(P, null); wr(M`t=\frac{b\,N}{8\,W}`, 1500, 300, 84, '403', 'w2', { al: 'c' }); wr(A`الطاقة: {m|b\,N\times20\ \mathrm{pJ}}`, 640, 300, 62, '405', 'w1', { al: 'c', c: NOISE });
+  const k = q('403', 'w11', .5); if (k > 0) line([[120, 510], [1800, 510]], { c: K.s, w: 4, p: k }); wr(A`البتّات {m|b}`, 1620, 480, 50, '403', 'w11', { al: 'c', c: K.s }); wr(A`بايتات القطعة`, 1290, 480, 50, '403', 'w14', { al: 'c', c: K.s }); wr(A`قطع في الثانية`, 940, 480, 50, '403', 'w25', { al: 'c', c: K.s }); wr(A`جول للقطعة`, 600, 480, 50, '405', 'w10', { al: 'c', c: K.s }); wr(A`قطع للبطّاريّة`, 270, 480, 50, '406', 'w1', { al: 'c', c: K.s });
+  cell(M`32`, 1620, 620, '403', 'w12'); cell(M`1.2\times10^{10}`, 1290, 620, '403', 'w15'); cell(M`4`, 940, 620, '403', 'w25', WRONG); cell(M`1.9`, 600, 620, '405', 'w10', WRONG); cell(M`2.8\times10^{4}`, 270, 620, '406', 'w12');
+  cell(M`4`, 1620, 760, '404', 'w1'); cell(M`1.5\times10^{9}`, 1290, 760, '404', 'w5'); cell(M`33`, 940, 760, '404', 'w9', RIGHT); cell(M`0.24`, 600, 760, '405', 'w16', RIGHT); cell(M`2.3\times10^{5}`, 270, 760, '406', 'w17');
+  wr(A`البطّاريّة: نحو {m|5.4\times10^{4}} جول، ونحسب قراءة الأوزان وحدها`, 960, 940, 54, '406', 'w1', { al: 'c', c: K.s }); };
+// the levels of a weight between the two ends of its range: 2^b ticks
+const ruler = (y, b, k, c) => { if (k <= 0) return; const n = 2 ** b - 1, x0 = 1000, L = 780; line([[x0, y], [x0 - L * cl(k), y]], { c: K.s, w: 5 }); for (let i = 0; i <= n; i++) if (i / n <= k) line([[x0 - L * i / n, y - 34], [x0 - L * i / n, y + 34]], { c, w: 7 }); };
+const two = () => { page(P, null); ruler(360, 4, 1, RIGHT); wr(M`b=4`, 610, 290, 50, '407', -.5, { al: 'c', c: RIGHT }); ruler(560, 2, q('407', 'w1', .8), COPY); wr(M`b=2`, 610, 490, 50, '407', 'w1', { al: 'c', c: COPY }); wr(M`\Delta`, 1000 - 26, 440, 46, '407', 'w6', { al: 'c', c: RIGHT }); wr(M`5\,\Delta`, 1000 - 130, 650, 50, '407', 'w10', { al: 'c', c: COPY });
+  bars(760, 960, [[1, RIGHT, null], [25, COPY, null]], 9, q('407', 'w22', 1), { st: 300, w: 170, dg: 0 }); wr(M`1`, 760, 925, 46, '407', 'w22', { al: 'c', c: RIGHT }); wr(M`25`, 460, 715, 50, '407', 'w26', { al: 'c', c: COPY }); wr(A`متوسّط مربّع الخطأ`, 610, 1030, 44, '407', 'w22', { al: 'c', c: K.s });
+  wr(A`السرعة: الضعف`, 1820, 340, 60, '407', 'w2', { c: RIGHT }); wr(A`المسافة بين قيمتين: {m|\frac{1}{15}} ثمّ {m|\frac{1}{3}} من المدى`, 1820, 450, 48, '407', 'w13', { c: K.s }); wr(M`\left(\frac{15}{3}\right)^2=25`, 1820, 620, 62, '407', 'w22', { al: 'r', c: COPY });
+  wr(A`الخسارة: {m|0.01} بتّ تصير {m|0.25}`, 1820, 750, 56, '408', 'w2', { c: AN }); wr(A`بالتقريب التوافقيّ`, 1820, 830, 48, '408', 'w11', { c: K.s });
+  wr(A`{m|2.5\times10^{6}} وزن، قرّبناها:`, 1820, 960, 48, '409', 'w3', { c: K.s }); wr(M`25`, 1250, 960, 60, '409', 'w12', { al: 'r' }); if (on('409', 'w12')) tick(1130, 940, 60, q('409', 'w12', .5)); };
+const sum4 = () => { page(P, null); phone(960, 500, 500, 1, M`b=4`, 66); sumUp(A`الزمن والطاقة ينقصان بقدر البتّات`, A`والخطأ يتضاعف أربع مرّات تقريبًا مع كلّ بتّ نحذفه`, '410', 'w3', 'w8'); };
+export const s4 = [{ n: 'task4', from: '401', f: task }, { n: 'solve4', from: '403', f: solve }, { n: 'two4', from: '407', f: two }, { n: 'sum4', from: '410', f: sum4 }];
