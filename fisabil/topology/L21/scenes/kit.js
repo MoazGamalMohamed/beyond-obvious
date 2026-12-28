@@ -4,7 +4,7 @@ import { K, M, A, put, line, arrow, dot, ring, arc, poly, alpha, lerp, cl, ss, l
 import { ball, blend, shade, view, electron, glow, grad, atom, bridge, box } from '../../L20/scenes/kit.js';
 export * from '../../L20/scenes/kit.js'; export { SIM };
 export const P1 = '#ffffff', P2 = '#ff9fc6', MID = K.g, INS = '#41718a', EDGE = '#ffb45e', PLU = K.y, MIN = '#6fa8e8', KX = K.c, KY = '#ff9fc6', SH = ['#2b6c86', '#3f8f78', '#7a63b8'], ink = '#22303a';          // the two partners; the one in the middle; levels inside and at the border; signs; the two momenta; sheets
-setChain([A`العقد`, A`الشريكان`, A`المنتصف`, A`أربع إشارات`, A`في المختبرات`]);
+setChain([A`نعدّ التقاطعات`, A`العدّ نفسه في الداخل`, A`معادلة للمنتصف`, A`أربع إشارات`, A`في المختبرات`]);
 // ---------- energy against momentum from 0 to half a turn ----------
 export const axes = (X, Y, W, H, o = {}) => { rrect(X, Y, W, H, 0, null, { s: '#9fb4bf', w: 4 }); if (o.ticks !== 0) { put(M`0`, X, Y + H + 62, 58, { al: 'c', c: K.s }); put(M`\pi`, X + W, Y + H + 62, 58, { al: 'c', c: K.s }); put(o.k || M`\Cy{k}`, X + W * .5, Y + H + 62, 62, { al: 'c' }); } put(o.e || M`\Or{E}`, X - 26, Y + 48, 64, { al: 'r' }); };
 // levels of a strip: E[k][n] in order of energy, P[k][n] = share at the upper border. o.R = half the height in energy, o.mid = energy in the middle, o.p = how far it is drawn, o.cut = energy of the line that counts, o.T[i][j] = place at the i-th momentum of the state that was the j-th one before (lines that cross keep their identity); gives back the places where that line meets the border

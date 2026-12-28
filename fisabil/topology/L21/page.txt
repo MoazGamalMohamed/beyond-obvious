@@ -1,19 +1,19 @@
 title | زوجيّ أم فرديّ؟ | Even or odd?
-question | صفيحة واحدة توصل حافّتها، وصفيحتان معًا لا توصلان. فأين تكتب البلّورة جوابها؟ | One sheet conducts along its edge and two sheets together do not. So where does the crystal write its answer?
+question | صفيحة واحدة توصل حافّتها، وصفيحتان معًا لا توصلان. فأين نجد هذا الجواب في الداخل؟ | One sheet conducts along its edge and two sheets together do not. So where is this answer inside the crystal?
 needs | المحاضرات العاشرة والثالثة عشرة والتاسعة عشرة والعشرون | Lectures 10, 13, 19 and 20
-result | عند زخمين اثنين تلتقي كلّ حالة وفيلمها المعكوس في عقدة. فعدد الخطوط التي تقطع طاقة في الفجوة بين العقدتين لا يتغيّر إلّا اثنين اثنين (Kramers pair) | At two momenta every state meets its film played backwards in a knot. So the number of lines that cross an energy of the gap between the two knots changes only two by two (Kramers pair)
-result | يبقى من هذا العدد سؤال واحد: زوجيّ أم فرديّ؟ وجوابه صفر أو واحد (Z2 invariant) | One question is left of that number: odd or even? Its answer is zero or one (Z2 invariant)
-result | في الداخل يبدأ الشريكان معًا وينتهيان معًا. فإن رجع كلّ واحد إلى صاحبه فالجواب زوجيّ، وإن أخذ شريك الجار فهو فرديّ (Wilson loop) | Inside, two partners start together and end together. If each returns to the other, the answer is even. If each takes the partner of the neighbour, it is odd (Wilson loop)
-result | المنتصف بين الشريكين يكفي لقراءة الجواب عند نقطتين اثنتين، بمحدّد وجذره (Pfaffian) | The middle between the partners is enough to read the answer at two points alone, from a determinant and its root (Pfaffian)
+result | عند زخمين اثنين تلتقي كلّ حالة ومعكوستها في الزمن في نقطة. فعدد الخطوط التي تقطع طاقة في الفجوة بين النقطتين لا يتغيّر إلّا اثنين اثنين (Kramers pair) | At two momenta every state meets its time-reversed partner. So the number of lines that cross an energy of the gap between the two momenta changes only two by two (Kramers pair)
+result | المهمّ في هذا العدد كونه زوجيًّا أو فرديًّا، ونكتبه صفرًا أو واحدًا (Z2 invariant) | All that matters in this number is whether it is odd or even, written as zero or one (Z2 invariant)
+result | في الداخل تبدأ رزمتا الزوج في مكان واحد وتلتقيان عند نصف الدورة. فإن عادت كلّ واحدة إلى شريكتها فالجواب زوجيّ، وإن التقت برزمة البيت المجاور فهو فرديّ (Wilson loop) | Inside, the two packets of a pair start at one place and meet again after half a turn. If each returns to its partner, the answer is even. If it meets the packet of the neighbouring cell, it is odd (Wilson loop)
+result | المنتصف بين الرزمتين يكفي لقراءة الجواب عند نقطتين اثنتين، بمحدّد وجذره (Pfaffian) | The middle between the packets is enough to read the answer at two points alone, from a determinant and its root (Pfaffian)
 result | وإذا كان للبلّورة مركز تناظر، فالجواب حاصل ضرب أربع إشارات (parity eigenvalues, Fu-Kane formula) | If the crystal has a centre of symmetry, the answer is the product of four signs (parity eigenvalues, Fu-Kane formula)
-result | أربعة برامج لا تشترك إلّا في البلّورة أعطت الجواب نفسه في مئتي بلّورة جسورها بالنرد | Four programs that share only the crystal gave the same answer for two hundred crystals whose bridges were drawn by lot
-result | قرأت سياتل الصفيحة والصفيحتين سنة 2017، وبإشارات من هذا النوع فُحص دفتر البلّورات غير المغناطيسيّة كلّه سنة 2022 | Seattle read one sheet and two sheets in 2017, and with signs of this kind the whole notebook of nonmagnetic crystals was searched in 2022
+result | أربعة برامج لا تشترك إلّا في البلّورة أعطت الجواب نفسه في مئتي بلّورة عشوائيّة | Four programs that share only the crystal gave the same answer for two hundred crystals with random hoppings
+result | قرأت سياتل الصفيحة والصفيحتين سنة 2017، وبإشارات من هذا النوع فُحص قاعدة بيانات البلّورات غير المغناطيسيّة كلّها سنة 2022 | Seattle read one sheet and two sheets in 2017, and with signs of this kind the whole database of nonmagnetic crystals was searched in 2022
 contents | النصّ الكامل مع اثنتين وعشرين مبرهنة وتعريفًا وبراهينها، والأشكال، وتسع مسائل مع حلولها، والمراجع | Full text with twenty-two theorems and definitions and their proofs, the figures, nine problems with solutions, references
-code | برامج تأخذ جدول جسور وتجيب بخمس طرق: أماكن الرزم، والمنتصف، والبلاط، وحافّة صفيحة مقصوصة، والإشارات. ومعها أنبوب متّسخ يمرّ فيه فيض | Programs that take a table of bridges and answer in five ways: the places of the packets, the middle, the tiles, the border of a cut sheet, and the signs. Also a dirty tube with a flux through it
+code | برامج تأخذ جدول قفز وتجيب بخمس طرق: أماكن الرزم، والمنتصف، وانحناء بيري، وحافّة صفيحة مقصوصة، والإشارات. ومعها أنبوب فيه شوائب يمرّ فيه فيض | Programs that take a table of hoppings and answer in five ways: the places of the packets, the middle, the Berry curvature, the edge of a cut sheet, and the signs. Also a tube with impurities with a flux through it
 chapter | صفيحة وصفيحتان | One sheet and two sheets
-chapter | العُقَد | The knots
-chapter | الشريكان | The two partners
-chapter | المنتصف | The middle
+chapter | نعدّ التقاطعات | We count the crossings
+chapter | العدّ نفسه في الداخل | The same count inside
+chapter | معادلة للمنتصف | An equation for the middle
 chapter | أربع إشارات | Four signs
 chapter | في المختبرات | In the laboratories
 chapter | السبّورة كلّها | The whole board
