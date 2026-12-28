@@ -1,7 +1,7 @@
 // kit.js: Lecture 16's logic chain, its colours (dot = blue, bowl = orange, the neuron that sees the order = green, weights = orange, answers = gold, error = red) and the drawings its pages share
 import * as B from 'board'; import { setChain, wr } from 'kit'; import { K, M, A, put, line, dot, ring, rrect, poly, group, alpha, clip, arrow } from 'board'; import SIM from 'sim';
 export * from '../../L15/scenes/kit.js'; export { SIM };
-setChain([A`كيس الرقع`, A`نمشي على الخريطة`, A`كم يرى؟`, A`تقرأ خطّ اليد`, A`نفتحها`]);
+setChain([A`كيس الرقع`, A`التفاف على الخريطة`, A`مجال الاستقبال`, A`تقرأ خطّ اليد`, A`ماذا تعلّمت؟`]);
 export const DO = K.c, BO = K.o, SEE = K.g;
 // the bowl of the letter, w wide, and its dot; up = above
 export const bowl = (x, y, w, c = BO, o = {}) => line(Array.from({ length: 41 }, (_, i) => { const t = i / 40 * Math.PI; return [x + w / 2 * Math.cos(t), y + w * .3 * Math.pow(Math.sin(t), .7)]; }), { c, w: w * .07, ...o });

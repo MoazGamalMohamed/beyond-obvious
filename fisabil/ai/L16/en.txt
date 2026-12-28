@@ -1,73 +1,77 @@
 1|A bowl and a dot. The dot under the bowl: this is the letter ba, which we know. And the dot above it: now it is the letter nun.
 2|The pieces are the same. Nothing changed but the arrangement.
 3|We showed the two letters to the network of the last lecture. We trained it, then we tested it. It got exactly half of them wrong!
-4|Like someone tossing a coin. And no longer training will help it. We shall prove that.
+4|This is random guessing, like tossing a coin. And no longer training will help it. We shall prove that.
 5|But this network did not get a single letter wrong out of a thousand! So what did we add to it? Layers.
-6|So our questions are three. How does the network see the arrangement of the pieces?
-7|How does it see a large picture, when its patch is small?
-8|And the most beautiful one: what does it learn to see, when no one told it?
+6|So our questions are three. How does the network detect the arrangement of the pieces?
+7|How does one neuron depend on a large picture, when its filter is small?
+8|And the most beautiful one: which shapes does it learn to detect, when no one told it?
 101|What do we want now? To prove that the old network cannot do it.
-102|Its neuron walks with a small patch, and then says one thing: the highest answer.
-103|So let us put all the patches it saw into a bag. Patches with a dot in them, patches with a part of the bowl, and dark patches.
-104|The dot is far from the bowl, so no patch sees both of them. So the bag of the first letter is the bag of the second!
-105|And the highest answer in two equal bags is the same, whatever the weights are. Whoever gives the two letters one answer is wrong about one of them.
-106|It is as if we cut out the words of a book and put them in a bag. All the words are here, and the story is lost.
-201|What do we want now? Not to throw the place away. So what do we do with the map? It is a picture! So we walk over it.
-202|A first map says: where the dots are. And a second map says: where the bowls are.
-203|And the neuron of the second layer looks at the same place in both maps together.
+102|We move its filter over the picture, and then we take one number out of all the answers: the maximum.
+103|So let us put all the patches that the filter passed over into a bag. Patches with a dot in them, patches with a part of the bowl, and dark patches.
+104|The dot is far from the bowl, so no patch holds both of them. So the bag of the first letter is the bag of the second!
+105|And the maximum over two equal bags is the same, whatever the weights are. Whoever gives the two letters one answer is wrong about one of them.
+106|It is as if we cut out the words of a book and put them in a bag. All the words are here, and their order is lost. This is called a bag of words.
+201|What do we want now? Not to lose the place. So what do we do with the feature map? It is a picture! So we compute another convolution over it.
+202|A first map, whose values are large where there is a dot. And a second map, whose values are large where there is a bowl.
+203|And the neuron of the second layer takes as its input the same place of both maps together.
 204|We give it a weight above, in the map of dots. And a weight below, in the map of bowls. And a bias: minus one and a half.
-205|A dot alone: minus a half, so it keeps silent. A bowl alone: minus a half, so it keeps silent. A dot above a bowl: a half. So it shouts: nun!
-206|And ba does not fool it. The dot in it is below, and does not meet the weight above. This is a neuron that sees arrangement.
-207|And this is the equation. We sum over all the maps, and over the points of the patch, then we add the bias. Each map we call a channel.
-211|And a colour picture? Three maps from the very start: red, green and blue. So the equation is the same, and the neuron has a patch in every colour.
-208|But handwriting varies. A dot a little higher, or a little to the right. We want to forget the little, not to forget the whole place.
-209|So we take the highest answer of every four neighbours. The map shrinks to a half in each direction, and we know the place roughly.
+205|A dot alone: minus a half, and after the rectifier zero. A bowl alone: minus a half, so the answer is zero. A dot above a bowl: a half! So the letter is nun.
+206|And in ba the dot is below, so the weight above multiplies a zero, and the answer is zero. This is a neuron that detects arrangement.
+207|And this is the equation. We multiply every value by its weight, and sum over all the maps, and over the points of the patch, then we add the bias. Each map we call a channel.
+211|And a colour picture? Three channels from the very start: red, green and blue. So the equation is the same, and the filter has its own weights for every colour.
+208|But handwriting varies. A dot a little higher, or a little to the right. We want to ignore the small displacement, not to ignore the whole place.
+209|So we return to max pooling, but in a small neighbourhood: of every four neighbours we take the largest value. The map shrinks to a half in each direction, and we know the place roughly.
 210|Like the map of a country from far away: you see where the city is, and you do not see the houses.
-212|At the border there is a question. The patch does not leave the picture, so the map gets narrower with every layer. So we surround the picture with a frame of zeros, and no place is lost. This is called:
+212|At the border of the picture there is a question. The filter does not leave it, so the map gets smaller with every layer. So we surround the picture with a frame of zeros, and no place is lost. This is called:
 9212|Padding.
-213|The patch may also step two points instead of one, and the map gets smaller without pooling. The law is one: the side of the picture, plus the frame on both sides, minus the patch, over the step. Then we add the first place.
-301|What do we want now? To know how much the neuron at the top sees.
-302|A neuron of the first layer sees five points. The one above it looks at five neighbouring neurons, and each of them has its own patch. So it sees farther.
-303|And after every pooling, two neighbours in the map are two points apart in the picture. The jump doubles, and the view widens faster.
-304|The rule: every layer adds to what we see the side of the patch minus one, times the jump. And this is the receptive field.
-305|A question. Three layers with a patch of five, and two poolings between them. How many points in a line does the last neuron see?
-306|Five. Six. Fourteen. Sixteen. Thirty-two! And we touched the points one by one, and asked which of them change the answer. They were thirty-two.
-307|That is why the network read the two letters. In its last layer there is a neuron that sees the dot and the bowl together.
+213|We may also move the filter by two points instead of one, and the map gets smaller without pooling. This is the stride.
+214|The law is one: the side of the picture, plus the frame on both sides, minus the side of the filter, over the stride. Then we add one, for the first place.
+301|What do we want now? To know how many points of the picture affect the last neuron.
+302|A neuron of the first layer is affected by five points of every line. The one above it takes as its input five neighbouring neurons, and each of them has its own patch. So more points affect it.
+303|And how far apart in the picture are two neighbours of the map? We call this distance the jump. It doubles after every pooling: one point, then two points, then four.
+304|And the points that affect the neuron are called its receptive field.
+354|The rule: every layer adds to the side of this field the side of the filter minus one, times the jump.
+305|A question. Three layers whose filters have a side of five, and two poolings between them. What is the side of the receptive field of the last neuron?
+306|Five. Six. Fourteen. Sixteen. Thirty-two! And we changed the points one by one, and asked which of them change the answer. They were thirty-two.
+307|That is why the network read the two letters. In its last layer there is a neuron whose receptive field holds the dot and the bowl together.
 401|What do we want now? That it reads handwriting. And we will not write a single weight with our own hands.
-402|How does the error reach the first layer? Every neuron sends the message back to the points it looked at, multiplied by the same weights.
-403|And many looked at the same point, so it adds up their messages. So the way back is a walk too, with the patch turned over.
+402|How do we compute the derivatives of the first layer? By the backward pass. Every neuron sends its delta back to the points of its input, multiplied by the same weights.
+403|And one point is an input of many neurons, so we add up what reaches it. So the backward pass is a convolution too, with the filter turned over.
 404|And this is our network. Sixteen filters, then pooling. Then thirty-two, then pooling. Then ten answers. Its name is a convolutional neural network.
-405|Its parameters are twenty-nine thousand, and we checked every kind of slope against the definition. Then we trained it. It got ten in every thousand wrong. It used to be fifteen.
+405|Its parameters are twenty-nine thousand, and we checked every derivative against a finite difference. Then we trained it. It got ten in every thousand wrong. The network of the last lecture got fifteen wrong.
 455|The parameters are the numbers that the network learns.
-411|And where are all these numbers? Four hundred in the first layer. Thirteen thousand in the second. And more than half in the ten answers! There the walking has ended, so every place has a weight of its own.
+411|And where are all these numbers? Four hundred in the first layer. Thirteen thousand in the second. And more than half in the layer of answers. It is a fully connected layer.
+461|Every answer is connected to every place, with a weight of its own, without any weight sharing.
 406|A question. We cut every digit into two halves, and put the upper one under the lower one. What do the two networks say?
-407|The bag network did not notice! It still says the old digit, ninety-one times out of a hundred. And the network of layers noticed: only fifteen.
-408|This has a drawback. The ten answers look at fixed places. So if we move the digit by four points, it gets a third of them wrong.
-409|So we train it on moved pictures. Then it gets only one or two in a hundred wrong. What you know about the world, you put it into the network, or you put it into the pictures.
-501|What do we want now? To open the envelope. We started the weights of the first layer close to zero. So everything we see in them now, it has learned.
-502|Sixteen filters. In most of them one side is positive and one side is negative. And we know this: they are edges!
-503|So we do what Hubel and Wiesel did. We show the neuron an edge, turn it, and listen.
-504|It shouts at one direction, and keeps silent at others. Twelve of the sixteen have a direction that they prefer, like the neurons of the cat. And no one told them!
-505|And the second layer? We search two thousand pictures for the patch at which each neuron shouted its loudest shout.
+407|The answer of the network of the last lecture did not change! It still gives the old digit, ninety-one times out of a hundred. And the new network: only fifteen.
+408|This has a drawback. The weights of the answers are tied to fixed places. So if we move the digit by four points, the network gets a third of the pictures wrong.
+409|So we train it on moved pictures. This is data augmentation.
+459|Then it gets only one or two in a hundred wrong. What we know about the problem, we put into the structure of the network, or we put it into the training pictures.
+501|What do we want now? To look at the weights that the network has learned. The weights of the first layer started as random numbers close to zero. So every shape that we see in them now came from the training.
+502|Sixteen filters. In most of them one side is positive and one side is negative. And we know this from the last lecture: they detect edges!
+503|So we do what Hubel and Wiesel did. We show the neuron an edge, turn it, and measure its answer.
+504|Its answer is large at one direction, and zero at others. Twelve of the sixteen have a preferred orientation, like the neurons of the cat. And no one told them!
+505|And the second layer? We search two thousand pictures for the patch at which each filter gave its largest value.
 506|An arc. A corner. The head of an Arabic eight. The loop of a nine. They are the pieces of digits! From edges, to pieces, to digits.
-507|And let us be fair. We left the first layer as it came out of the lot, and trained only the rest. And it read just as well! What the network learned is not necessarily what it needs.
-508|In two thousand twelve, Krizhevsky and his two colleagues trained a network like this on colour pictures, with sixty million parameters. And the error in the competition fell from twenty-six out of a hundred to fifteen.
-509|Then the depth grew. Eight layers, then nineteen, then a hundred and fifty-two, in 2015. And the error fell below four in a hundred. But stacking alone was not enough. The message needed a lift, which we shall ride in Lecture 22.
+507|And let us be fair. We left the weights of the first layer random, as they started, and trained only the rest. So they are random features, like those of Lecture 10. And the error was the same! What the network learned is not necessarily what it needs.
+508|In two thousand twelve, Krizhevsky and his two colleagues trained a network like this on colour pictures, with sixty million parameters. And the error in the competition fell from twenty-six out of a hundred to fifteen. An error here means that the right answer is not among the five highest answers.
+509|Then the depth grew. Eight layers, then nineteen, then a hundred and fifty-two, in 2015. And the error fell below four in a hundred. But adding layers alone is not enough. The deepest network has special connections, which we shall explain in Lecture 22:
 510|And does what a network has learned help in another task? We tried it. We taught it the digits from zero to four. Then we kept its two layers as they were, and taught the last layer alone the remaining digits, with five pictures for each digit!
 511|It got six pictures in every hundred wrong. The one that started everything from zero got eight wrong. A quarter of the mistakes disappeared! This is called
 9511|Transfer learning.
-512|And this is how people work today. They take a network that has seen a million pictures, and replace its last layer. An edge is an edge, in a picture of a cat and in an X-ray picture.
+512|And this is how people work today. They take a network trained on a million pictures, and replace its last layer. An edge is an edge, in a picture of a cat and in an X-ray picture.
 601|This is the whole board. And we return to our three questions.
-602|How does it see arrangement? It does not throw the place away, but walks over the maps that it has drawn.
-603|How does it see a large picture with a small patch? By depth. Every layer looks through the eyes of the one below it.
-604|And what did it learn on its own? Edges, then pieces, then digits.
-605|And the thread that joins them: the meaning is in the arrangement. And the large is built from the small, layer upon layer.
-606|We open the ledger of debts. A network that knows how the pieces fit together: paid. And a new debt: all that it has seen so far is pictures. So how does it read a word?
+602|How does it detect arrangement? It does not lose the place, but computes another convolution over the feature maps.
+603|How does one neuron depend on a large picture, when its filter is small? By depth. The receptive field grows with every layer.
+604|And which shapes did it learn on its own? Edges, then pieces, then digits.
+605|And the idea that joins them: a shape is its pieces and their arrangement. And the large is built from the small, layer upon layer.
+606|We open the ledger of debts. A network that knows the arrangement of the pieces: paid. And a new debt: all that we have given to the networks so far is numbers. So how do we give them a word?
 607|Close your notebooks now. Three questions from memory.
-608|The first: why does the bag network not tell ba from nun, however long we train it?
-609|The second: draw a neuron that sees a dot above a bowl. What are its weights? And what is its bias?
-610|The third: two layers with a patch of five, and a pooling between them. Why does the last one see fourteen points?
+608|The first: why does the network of the last lecture not tell ba from nun, however long we train it?
+609|The second: draw a neuron that detects a dot above a bowl. What are its weights? And what is its bias?
+610|The third: two layers whose filters have a side of five, and a pooling between them. Why does the side of the receptive field reach fourteen points?
 611|If you answered them in your own words, the lecture is yours. And if you stumbled, you know which minute to return to.
 612|In the file of the lecture are all the proofs, problems with their solutions, and the network written from scratch.
-613|In the next lecture, we enter the world of language. How does a word become an arrow, so that you can add words and subtract them?
-614|Until then, when you see a letter, remember how many layers worked in your head before you read it. Until we meet.
+613|In the next lecture, we enter the world of language. How does a word become a vector, so that we can add words and subtract them?
+614|Until then, when you see a letter, remember how many layers of neurons worked in your head before you read it. Until we meet.

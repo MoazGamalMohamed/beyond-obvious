@@ -1,18 +1,18 @@
 title | شبكة تتعرّف على الصور | A network that recognizes pictures
-question | الباء والنون: القطع نفسها والترتيب مختلف. كيف ترى الشبكة الترتيب، وماذا تتعلّم أن ترى دون أن يخبرها أحد؟ | The letters ba and nun: the same pieces in another arrangement. How does a network see arrangement, and what does it learn to see without being told?
+question | الباء والنون: القطع نفسها والترتيب مختلف. كيف تكشف الشبكة الترتيب، وأيّ الأشكال تتعلّم أن تكشف دون أن يخبرها أحد؟ | The letters ba and nun: the same pieces in another arrangement. How does a network detect arrangement, and which shapes does it learn to detect without being told?
 needs | بوّابات المنطق من المحاضرة العاشرة، والانتشار العكسيّ من الثانية عشرة، والالتفاف من الخامسة عشرة | Logic gates from Lecture 10, backpropagation from Lecture 12, convolution from Lecture 15
-result | من تساوت رقعهما تساوى جوابهما، فشبكة الرقع تخطئ في نصف الحرفين مهما طال تدريبها | Equal bags of patches give equal answers, so the bag network errs on half of the letters however long it is trained
-result | المشي على الخرائط يرى الترتيب، وعَصَبون واحد يكفي (channels) | Walking over the maps sees arrangement, and one neuron is enough (channels)
-result | كلّ طبقة تزيد ما نراه بضلع الرقعة ناقص واحد، في القفزة (receptive field) | Every layer adds the side of the patch minus one, times the jump, to what we see (receptive field)
-result | الخطأ يرجع مشيًا، بالرقعة مقلوبة | The error walks back, with the patch turned over
-result | الطبقة الأولى تعلّمت حوافّ لها اتّجاه، والثانية تعلّمت قطع الأرقام | The first layer learned edges with a direction, the second learned pieces of digits
-result | طبقة أولى من القرعة تقرأ بالجودة نفسها: ما تعلّمته ليس بالضرورة ما تحتاج إليه | A first layer left to chance reads just as well: what is learned is not necessarily what is needed
+result | من تساوت رقعهما تساوى جوابهما، فشبكة ذات طبقة التفاف واحدة تخطئ في نصف الحرفين مهما طال تدريبها | Equal bags of patches give equal answers, so a network with one convolution layer errs on half of the letters however long it is trained
+result | الالتفاف على خرائط الخصائص يكشف الترتيب، وعَصَبون واحد يكفي (channels) | A convolution over the feature maps detects arrangement, and one neuron is enough (channels)
+result | كلّ طبقة تزيد ضلع مجال الاستقبال بضلع المرشّح ناقص واحد، في القفزة (receptive field) | Every layer adds the side of the filter minus one, times the jump, to the side of the receptive field
+result | المرور الخلفيّ التفاف أيضًا، بالمرشّح مقلوبًا (backward pass) | The backward pass is a convolution too, with the filter turned over
+result | الطبقة الأولى تعلّمت كشف حوافّ لها اتّجاه مفضّل، والثانية تعلّمت كشف قطع الأرقام | The first layer learned to detect edges with a preferred orientation, the second learned to detect pieces of digits
+result | طبقة أولى أوزانها عشوائيّة تعطي الخطأ نفسه: ما تعلّمته الشبكة ليس بالضرورة ما تحتاج إليه (random features) | A first layer with random weights gives the same error: what is learned is not necessarily what is needed (random features)
 contents | النصّ الكامل مع ثلاث مبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with three theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
-code | شبكة التفافيّة مكتوبة من الصفر مع ميولها، والحرفان، وفتح الطبقتين، وكلّ التجارب والأشكال | A convolutional network from scratch with all its slopes, the two letters, both layers opened, and all experiments and figures
+code | شبكة التفافيّة مكتوبة من الصفر مع مشتقّاتها، والحرفان، وفحص مرشّحات الطبقتين، وكلّ التجارب والأشكال | A convolutional network from scratch with all its derivatives, the two letters, the filters of both layers, and all experiments and figures
 chapter | اللغز: الباء والنون | The puzzle: ba and nun
 chapter | كيس الرقع | The bag of patches
-chapter | نمشي على الخريطة | We walk over the map
-chapter | كم يرى؟ | How much does it see?
+chapter | التفاف على الخريطة | A convolution over the map
+chapter | مجال الاستقبال | The receptive field
 chapter | تقرأ خطّ اليد | It reads handwriting
-chapter | نفتحها | We open it
+chapter | ماذا تعلّمت؟ | What did it learn?
 chapter | السبّورة كلّها | The whole board
