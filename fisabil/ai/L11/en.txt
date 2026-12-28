@@ -1,92 +1,101 @@
-1|At the end of Lecture 1 we left a neuron beaten by the lamp of a staircase.
-2|One switch at the bottom, one at the top. If they differ, the lamp is on. If they are alike, it is dark. Every child understands it.
-3|And we wrote in the ledger of debts: the neuron cannot do it. It is our oldest debt. Today we pay it.
-4|One of you says: easy, add more neurons. Let us try: four that sum the inputs, and one that sums what they said.
-5|We started the learning a thousand times, each time from a new place. How often did they succeed? Zero!
-6|Then we changed one very small thing in every neuron. A single kink in its graph. And they succeeded seven times out of ten.
-7|In 1969 Minsky and Papert wrote about neurons on top of neurons: we think they are sterile.
-8|They did not say that they had proved it. They said: this is our intuition, so prove it or refute it. And every machine that talks to you today comes from this "sterile" thing.
-9|So we have three questions today. What does the neuron lack?
-10|What is the secret of this small kink?
-11|And how far does it take us? What can the network do, and what does it cost?
-101|What do we want now? To see where the neuron fails, so that we know what to give it.
-102|We call the first switch x1 and the second x2. Zero for down, one for up.
-103|The second switch is down. We raise the first, and the lamp lights up. So the sum of the neuron must rise. The first weight is positive.
-104|Now the second is up. We raise the same first switch, and the place goes dark! So the sum must fall. The first weight is negative.
-105|Positive and negative together. Impossible. The neuron adds, so the effect of each input is fixed. The stairs want an effect that changes with the other input.
-106|How would we explain the stairs to a child? With two questions. Is at least one of them up? Are both of them up?
-107|There is light if the first answer is yes and the second is no. And one neuron can answer each of these questions!
-108|So we place two neurons, one question each, and a third whose inputs are their two answers; it does not see the switches. Neurons that work side by side are called a layer.
-109|The layer that is neither the input nor the answer is called the hidden layer.
-110|And these are the numbers. Each of the two adds the switches. The first writes the sum as it is. The second subtracts one from it.
-111|If the sum comes out negative, the neuron writes zero. Otherwise it writes the sum as it is. So at zero the slope changes suddenly. This is the kink.
-112|The third: what the first said, minus twice what the second said. One line. Let us check it together.
-113|Zero and zero: both say zero, and the answer is zero. One and zero: they say one and zero, and the answer is one. The other way round is the same.
-114|And the hard case that beat us: one and one. The first says two, the second says one. Two minus two: zero! Debt paid.
-115|Now look at what really happened. In the plane of the two switches, no line separates light from darkness.
-116|But the third neuron does not see this plane. It sees another plane, whose two coordinates are the answers of the two neurons. We carry the four points over. Two of them fall on each other. And one line is enough!
-117|So the network did not bend the line. It moved the points. A physicist knows this: a hard problem becomes easy once you find the right coordinates.
-118|We used to choose the features by hand. Here the hidden layer makes them.
-201|What do we want now? To know whether the kink is necessary. Why did they fail a thousand times without it?
-202|We write a layer without a kink. From Lecture 4: the matrix on the input, plus the biases.
-203|The second layer does the same with what reaches it. So we substitute, and open the bracket.
-204|A matrix times a matrix, times x. And the product of two matrices is one matrix! So the two layers equal a single layer.
-205|A third and a fourth? The same result. A thousand layers without a kink, with one output, equal a single neuron. And it cannot do the stairs.
-206|So there must be something that is not linear between the layers. We call it the activation function.
-207|We know two of them: the step function and the sigmoid. But both are flat at the ends. The slope there is zero or almost zero, and gradient descent does not move without a slope.
-208|The third is the simplest. What is below zero becomes zero, and what is above passes. It is called the rectified linear unit.
-209|The name comes from electricity. A rectifier is a part that lets the current through in one direction. A wave goes in, its positive half comes out. There are four of them in your phone charger.
-210|And its slope is the easiest of slopes. Zero if the sum is negative, and we say: the neuron is inactive. One if it is positive, and we say: the neuron is active.
-211|A question. We take one rectifier, and put a weight and a bias before it. How many times does the line bend? And where?
-212|Once, where the sum becomes zero. The bias chooses the place of the kink, the weight chooses how sharp it is. One rectifier, one kink. Remember it.
-301|What do we want now? We know what one kink does. What can we draw with many kinks?
-302|One input, x. This is a curve we want to build. We do not learn it. We build it by hand.
-303|We put points on it and join them with straight lines. Now we walk from the left along the first line.
-304|At the first point the slope changes. So we add a rectifier whose kink is there. Its weight? The new slope minus the old slope. And the line turns to where we want it.
-305|And so on at every point. The whole curve is a sum of rectifiers. And every weight has a meaning: how much the slope changes here.
-306|How wrong are we between two points? Throw a ball up and wait until it comes back. Its path is an arch, and our line is the ground below it.
-307|We know the height of the ball from school: gravity times the square of the time, over eight. Because it falls for only half of the time.
-308|Here gravity is the curvature of the curve, and time is the distance between the two points. So the error is at most the curvature times the square of the distance, over eight.
-309|If we double the neurons, the distance becomes one half and the error one quarter. Eight: seven hundredths. Sixteen: about two hundredths. Just as the ball said.
-310|So one hidden layer comes as close as we like to any continuous curve. This is the universal approximation theorem.
+1|At the end of Lecture 1, one problem was left that a single neuron cannot solve: the lamp of a staircase.
+2|It has one switch at the bottom and one at the top. It is on when just one of them is up, and off when both are up or both are down.
+3|This function is called: exclusive or.
+53|It is the oldest debt in our ledger, and today we pay it.
+4|We add more neurons, and try. Four neurons: each multiplies the two inputs by two weights and adds the bias. And a fifth neuron, whose inputs are the outputs of the four.
+5|We train this network a thousand times, and each time we start from new random weights. How many times does it solve the problem? Not even once!
+6|Now we change one thing: if the sum is negative, we make the output zero. So a kink appears in the graph of every neuron.
+56|We train again, and the network solves the problem about seven times in every ten!
+7|In 1969 Minsky and Papert wrote about networks with layers: we think that this road is sterile.
+8|They did not prove it. They said that it was an intuition, and that proving or rejecting it was an important research problem. Today's language models are networks with layers.
+9|So we have three questions today. Why does a single neuron fail?
+10|Why does the network not succeed without a kink?
+11|And what can the network compute, and what does it cost to train it?
+101|What do we want now? To know where a single neuron fails, so that we know what to add to it.
+102|We call the position of the first switch x1, and the position of the second x2. Zero for down, one for up.
+103|We put the second switch down and raise the first: the lamp lights up. So the sum must increase. The first weight is positive.
+104|Then we put the second up and raise the first: the lamp goes off. So the sum must decrease. The first weight is negative.
+105|Positive and negative at once: impossible. Raising the first switch adds its weight to the sum, whatever the position of the second.
+155|With the lamp it is different: how it changes with the first switch depends on the second. This is what a single neuron lacks.
+106|We describe the problem with two features. The first: at least one of the switches is up. The second: both switches are up.
+107|The lamp is on if the first is true and the second is not. And each of these features can be detected by one neuron.
+108|So we place one neuron for each feature. Then a third neuron, whose two inputs are their outputs. Neurons that have the same inputs are called a layer.
+109|The layer between the inputs and the final output is called the hidden layer.
+110|Now the numbers. Every weight in the hidden layer is one, so both neurons add the two inputs. The bias of the first is zero, and the bias of the second is minus one.
+111|The output is the sum, but a negative sum becomes zero. So at zero the slope of the graph changes suddenly: this is the kink.
+112|The output of the third neuron: the output of the first, minus twice the output of the second. Let us compute the four cases.
+113|Zero and zero: all the outputs are zero. One and zero: the output of the first is one, the output of the second is zero, and the final output is one. Zero and one: the same calculation.
+114|The fourth case: one and one. The output of the first is two, the output of the second is one. Two minus two: zero! The debt is paid.
+115|Let us draw it. In the plane of the two inputs, there is no straight line that separates the two points of light from the two points of darkness.
+116|But the third neuron has two other inputs: the outputs of the hidden layer. We draw the four points in their plane. The two points of light fall on each other, and one line is enough!
+117|So the line stayed straight; what changed is the coordinates. Physics does this often: the motion of the planets, for example, is easier in polar coordinates.
+118|The outputs of the hidden layer are new features. Until now we chose the features ourselves, and soon the network will learn them.
+201|What do we want now? To know why the network without a kink did not succeed even once.
+202|We write a layer without a kink. All its outputs form a vector.
+252|It equals the matrix of the weights, times the vector of the inputs, plus the vector of the biases.
+203|The second layer is similar: a second matrix, times the outputs of the first, plus second biases. We substitute, and expand the brackets.
+204|We find the product of the two matrices, times the vector of the inputs. And the product of the two matrices is one matrix, as we saw in Lecture 3. So the two layers equal a single layer.
+205|The result is the same for three layers or a thousand. So the network without a kink, if it has one output, equals a single neuron. And a single neuron does not solve the problem of the lamp.
+206|So after every sum we put a function that is not linear. Its name is: the activation function.
+207|We know two of them already: the step function and the sigmoid. But the derivative of the first is zero, and the derivative of the second is close to zero at both ends. And if the derivative is zero, gradient descent does not change the weight.
+208|The third is the one we used today: it makes a negative number zero, and leaves a positive number as it is. It is called: the rectified linear unit.
+209|The name comes from electricity. A rectifier is a component that lets the current through in one direction only. An alternating voltage goes in, and its positive half comes out. Most phone chargers have four of them.
+210|Its derivative is easy. Zero, if the sum is negative, and we say: the neuron is inactive. One, if it is positive, and we say: the neuron is active.
+213|Now we write the equation of the network. The first matrix times the vector of the inputs, plus the biases. Then the activation function, on every component. Then the second matrix, plus the bias of the output.
+214|The network of the lamp has nine numbers: six weights and three biases.
+211|A question. One rectifier, whose sum is: w times x, plus b. Where is its kink? And what is its slope when it is active?
+212|The kink is where the sum is zero: x equals minus b over w. The slope when it is active is the weight. So every rectifier has one kink.
+301|What do we want now? One rectifier has one kink. What curves can we draw with many rectifiers?
+302|We take one input: x. This is a curve that we want to approximate by a sum of rectifiers. We will not train anything here: we will compute the weights ourselves.
+303|We put points on the curve, and join every two neighbouring points with a straight piece. This is called: linear interpolation.
+353|We start from the left. The first piece is one rectifier, and its weight is the slope of the piece.
+304|At the next point the slope changes. So we add a rectifier whose kink is there, and whose weight is: the new slope minus the old slope.
+305|And so on at every point. The whole broken line is a sum of rectifiers, and the weight of each is the change of slope at its kink.
+306|How large is the error between the curve and the piece? It is zero at both ends, and largest in between. This is like the height of a ball that we throw upwards: zero when we throw it, and zero when it comes back.
+307|The greatest height of the ball is: the acceleration of gravity, times the square of the time, over eight. For it falls from there in half of the time.
+308|The acceleration is a second derivative. We put in its place the largest second derivative of the curve, and in place of the time the distance between the two points. We find an upper bound that the error never exceeds.
+309|So if we double the number of neurons, the distance falls to one half and the error to one quarter. With eight neurons the error is seven hundredths. With sixteen neurons, about two hundredths.
+310|So with enough neurons, one hidden layer approaches any continuous function, on a bounded range, with the precision that we want. This is the universal approximation theorem.
 311|Our proof is for one input. For many inputs it was proved by Cybenko and others in 1989.
-312|Read it with care. It says that the weights exist. It does not say how many neurons we need, nor how to find the weights, nor what happens between the examples.
-401|What do we want now? If one layer is enough, why do people build deep networks?
-402|Take a sheet of paper and fold it in the middle. Two distant points are now in one place. One hole now pierces two.
-403|This fold is made by a layer of two neurons. It climbs from zero to one, then comes back to zero. It is called the tent map.
-404|Now we send what came out into another layer like it. We fold what is folded. Two tents. A third layer: four tents. Every layer doubles!
+312|It says that the weights exist. It does not say how many neurons we need, nor how to find the weights, nor whether the network generalises to new examples.
+401|What do we want now? If one hidden layer is enough, why do we build networks of many layers?
+402|Take a sheet of paper, fold it in the middle, pierce it once, then open it. You will find two holes. What we do after the fold appears twice.
+403|A layer of two neurons computes this fold. Its output increases from zero to one, then decreases to zero. So every two symmetric inputs have the same output. It is called: the tent map.
+404|We make its output the input of a second layer like it, and two tents appear. With a third layer, four tents. So every layer doubles the number of straight pieces.
 405|Ten layers, with twenty neurons in all, draw one thousand and twenty-four straight pieces.
-406|And if we put them all in one layer? We know the rule: one rectifier, one kink. So we need more than a thousand neurons. No way out.
-407|The number of neurons in a layer is the width, the number of layers is the depth. Width adds the kinks, depth multiplies them.
-408|And multiplication always surprises us. A sheet a tenth of a millimetre thick, if we could fold it forty-two times, would be thicker than the distance to the moon!
-409|But let us not exaggerate. The tent is an example made for folding. Not every curve is like that. Depth wins when the problem has a pattern inside a pattern.
-410|And the world is full of this. A letter, then a word, then a sentence. An edge, then an eye, then a face. We will see it with our own eyes in the lecture on pictures.
-501|What do we want now? We built by hand. Now we want the network to learn by itself the weights of its hidden layer.
-502|We have all we need. The loss, from Lecture 9. And the derivative, from its definition: move a parameter a little, and measure the loss twice.
-552|The parameters here are all the weights and the biases.
-503|Here is a new puzzle. The answer is yes inside the circle, and no outside. How many hidden neurons are needed for the decision boundary to go round the circle?
-504|One: its boundary is a single line. Two: the boundary always stays open. There is a direction in which neither is active, so the answer stays yes even if you leave the circle.
-505|Three: the boundary closes! The network is right on ninety-eight of every hundred new points. Whichever way you leave, a neuron becomes active and says no. And eight? The boundary is almost a circle.
-506|We did not tell it where to put the lines. It learned its features from the examples alone. This is what we were waiting for.
-507|Back to the stairs. On paper two hidden neurons are enough. Let them learn, from a thousand random starts. How often do they succeed? Only twenty-eight out of a hundred!
-508|Where is the fault? A rectifier may be inactive in front of all the examples. Its slope is zero, so it learns nothing, and it stays that way for ever. It is called a dead ReLU.
-509|With eight neurons: ninety-six. The number that is enough to write the solution may not be enough to find it by learning.
-510|And the real digits? Sixty thousand pictures. Ten neurons alone, trained by least squares, are wrong on about ten in a hundred.
-511|We put three thousand hidden neurons before them. Their weights are random and do not change, and only the last layer learns. The error falls to two in a hundred! These are random features.
-512|What if the hidden layer learned too? Here the obstacle appears. A small network: thirty-two neurons in the hidden layer. It has twenty-five thousand parameters.
-513|And the definition of the derivative needs two passes over all the pictures for every parameter. One step takes a third of an hour. A thousand steps: two weeks, day and night.
-514|This is the real obstacle. The network is not sterile. But we do not know how to compute its gradient at a cost we can afford.
+406|How many do we need in a single layer? Every rectifier has one kink. So we need at least one thousand and twenty-three neurons.
+407|The number of neurons in a layer is the width, and the number of layers is the depth.
+457|A new neuron in the layer adds one kink. But a new layer can double the number of pieces.
+408|Doubling is fast. If we could fold a sheet a tenth of a millimetre thick forty-two times, it would become thicker than the distance to the moon!
+409|But the tent map is a special example, which we chose because folding suits it. Depth helps when the problem is composite: every part of it is made of smaller parts.
+410|This is common around us. A sentence is made of words, and a word of letters. A face is made of two eyes, a nose and a mouth, and an eye of edges. We will see this in the lecture on images.
+501|What do we want now? Until now we computed the weights ourselves. We want the network to learn from the examples all its weights and biases, that is, all the parameters.
+502|We have what we need. The loss is the cross-entropy from Lecture 9. The derivative we compute by the central difference from Lecture 4: we increase the parameter a little, then decrease it a little, and compute the loss twice.
+503|We try a new problem: points in the plane, whose answer is one inside the circle and zero outside. How many hidden neurons are needed for the decision boundary to go round the circle?
+504|One neuron: the decision boundary is a straight line. Two neurons: the boundary stays open. There is a direction in which neither of them is active, and the answer stays one however far we go.
+505|Three neurons: the boundary closes! In every direction, the sum of the last neuron becomes negative when we move away.
+555|On new points, the accuracy is ninety-eight in a hundred. And with eight neurons, the boundary comes close to the circle.
+506|We did not choose these lines for the network. It learned its features from the examples. This answers the question that Lecture 10 left open.
+507|Back to the lamp of the staircase. We wrote a solution for it with two hidden neurons. Let us train this network from a thousand random starts. How often does it reach the solution? Only twenty-eight times in every hundred!
+508|One of the reasons: a rectifier that is not active for any example. Its derivative is always zero, so its weights do not change. It is called a dead ReLU.
+509|With eight hidden neurons: ninety-six in every hundred. The number of neurons that is enough to write the solution may not be enough for the training to reach it.
+510|And handwritten digits? We trained ten neurons, without a hidden layer, on sixty thousand images, by least squares. They were wrong on about ten of every hundred new images.
+511|Then we put three thousand hidden neurons before them, whose weights are random and fixed, and trained the last layer alone. The error fell to two images in every hundred! These are random features.
+512|What if we trained the hidden layer too? A small network with thirty-two hidden neurons has more than twenty-five thousand parameters.
+513|The central difference computes the loss twice for every parameter, each time on all the images. So one step takes more than a third of an hour on our computer. And a thousand steps: two weeks!
+514|So the obstacle is the cost of the gradient. In Lecture 6 we saw a much cheaper way: the reverse mode. How do we apply it to a network of layers? That is the question of the next lecture.
 601|This is the whole board. And we return to our three questions.
-602|What does the neuron lack? That the effect of one input may change with another. The hidden layer gives it that, by carrying the points to easier coordinates.
-603|What is the secret of the kink? Without it, all layers are one layer. With it, every neuron changes the slope of the curve once.
-604|And how far does it take us? To any continuous curve. Width adds the kinks, depth multiplies them.
-605|And the thread that ties it together: the neuron draws a line. The network changes the coordinates in which the line is drawn.
-606|We open the ledger of debts. The lamp of the stairs? Paid. Features that the network learns? We have seen them. And we write two new debts: the cost of the gradient, and the dead ReLU.
-607|Close your notebooks now. Three questions from memory.
-608|First: why are a thousand layers without a kink of no use?
-609|Second: three rectifiers with kinks at zero, one and two. Their weights are one, minus two, and one. What does their sum draw?
-610|Third: which one multiplies the number of kinks, and which one adds them: the width or the depth?
-611|If you answered them in your own words, the lecture is yours. If you stumbled, you know which minute to go back to.
-612|The lecture file has all the proofs, problems with their solutions, and today's program. Build your own curve with your own hands!
-613|In the next lecture we remove this obstacle. Twenty-five thousand derivatives at the cost of two or three passes. The secret is a rule you know from calculus.
-614|Until then, whenever you climb the stairs at night, remember that the lamp above you troubled the scientists for years. See you soon.
+602|Why does a single neuron fail? Because every input changes its sum by the same amount, whatever the other input is. The hidden layer gives us new coordinates, in which one line is enough.
+603|Why does the network not succeed without a kink? Because all its layers equal a single layer. So after every sum there must be an activation function that is not linear.
+604|What can the network compute? It approaches any continuous function. More width adds kinks, and more depth can double the number of pieces. And the cost of training it is the computation of the gradient.
+605|The idea that ties this together: a single neuron separates with a straight line, and the hidden layer learns the coordinates in which this line is enough.
+606|The ledger of debts. The lamp of the staircase? Paid. The function that is not linear? It is the activation function. How does the model learn its features? By training the hidden layer. Two debts are left: the cost of the gradient, for Lecture 12, and the dead ReLU, for Lecture 14.
+607|Answer from memory. Why are a thousand layers without an activation function of no use?
+608|Because the product of the matrices is one matrix, so all the layers equal a single layer.
+609|Three rectifiers, with kinks at zero, one and two. Their weights are one, minus two, and one. What does their sum draw?
+610|One tent. The sum increases from zero to one, then decreases to zero and stays zero.
+611|And twenty rectifiers: how many straight pieces do they draw in a single layer? And how many can they draw in ten layers?
+612|In a single layer, at most twenty-one. In ten layers, they can reach one thousand and twenty-four.
+613|With the lecture comes its file: all the proofs, the programs, and the problems with their solutions. Change the curve in the program, and see how the sum of rectifiers approaches it.
+614|In Lecture 12 we apply the chain rule to a deep network. We compute twenty-five thousand derivatives for the cost of computing the loss two or three times.
+615|Until then, whenever you turn on the lamp of the staircase, remember that one neuron is not enough. See you soon.

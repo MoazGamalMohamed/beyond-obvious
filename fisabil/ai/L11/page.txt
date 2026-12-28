@@ -1,17 +1,17 @@
-title | من عصبون إلى شبكة: مصباح السلّم وسرّ الثنية | From one neuron to a network: the lamp of the stairs and the secret of the bend
-question | عصبون واحد هزمه مصباح سلّم. وأربعة فشلوا ألف مرّة. ثمّ أضفنا إلى كلّ واحد ثنية صغيرة فنجحوا. ما سرّها؟ وإلى أين تصل بنا؟ | One neuron was beaten by the lamp of a staircase, and four failed a thousand times. Then we gave each of them one small bend, and they succeeded. What is its secret, and how far does it take us?
-needs | العصبون من المحاضرة الأولى، والمصفوفات من الرابعة، والميل والنزول من الثامنة، والأرجحيّة من التاسعة | The neuron from Lecture 1, matrices from Lecture 4, slope and descent from Lecture 8, likelihood from Lecture 9
-result | الطبقة المخفيّة لا تثني الخطّ، بل تنقل النقط إلى إحداثيّات أسهل (hidden layer, exclusive or) | The hidden layer does not bend the line, it carries the points to easier coordinates (hidden layer, exclusive or)
-result | ألف طبقة من غير ثنية طبقة واحدة متنكّرة (activation function) | A thousand layers without a bend are one layer in disguise (activation function)
-result | كلّ مقوّم ثنية واحدة، ومجموع المقوّمات يقترب من أيّ منحنى متّصل (ReLU, universal approximation theorem) | Every rectifier is one bend, and sums of rectifiers come as close as we like to any continuous curve (ReLU, universal approximation theorem)
-result | الخطأ بين نقطتين ارتفاع كرة مرميّة: يصير ربعًا إذا ضاعفنا العصبونات (linear interpolation) | The error between two points is the height of a thrown ball: it falls to a quarter when we double the neurons (linear interpolation)
-result | العرض يجمع الثنيات، والعمق يضربها: عشرون عصبونًا ترسم 1024 قطعة (width, depth) | Width adds the bends, depth multiplies them: twenty neurons draw 1024 pieces (width, depth)
+title | من عصبون إلى شبكة: الطبقة المخفيّة ودالّة التنشيط | From one neuron to a network: the hidden layer and the activation function
+question | مصباح الدرج له مفتاحان، وعصبون واحد لا يحلّ مسألته. ودرّبنا أربعة عصبونات ألف مرّة، فلم تنجح مرّة واحدة. ثمّ جعلنا كلّ مجموع سالب صفرًا، فنجحت 684 مرّة. لماذا؟ وماذا تستطيع الشبكة أن تحسب؟ | The lamp of a staircase has two switches, and one neuron cannot solve its problem. We trained four neurons a thousand times, and they never succeeded. Then we set every negative sum to zero, and they succeeded 684 times. Why? And what can a network compute?
+needs | العصبون من المحاضرة الأولى، والمصفوفات من الثالثة، والنزول التدرّجيّ من الثامنة، والإنتروبيا المتقاطعة من التاسعة | The neuron from Lecture 1, matrices from Lecture 3, gradient descent from Lecture 8, cross-entropy from Lecture 9
+result | الطبقة المخفيّة تعطي النقاط إحداثيّات جديدة، يكفي فيها خطّ مستقيم واحد (hidden layer, exclusive or) | The hidden layer gives the points new coordinates, in which one straight line is enough (hidden layer, exclusive or)
+result | بلا دالّة تنشيط، ألف طبقة تساوي طبقة واحدة، لأنّ جداء المصفوفات مصفوفة واحدة (activation function) | Without an activation function, a thousand layers equal one layer, because a product of matrices is one matrix (activation function)
+result | لكلّ مقوّم خطّيّ ثنية واحدة، ومجموع المقوّمات يقترب من أيّ دالّة متّصلة على مجال محدود، بالدقّة التي نريدها (ReLU, universal approximation theorem) | Every rectified linear unit has one kink, and sums of them approximate any continuous function on a bounded interval as closely as we like (ReLU, universal approximation theorem)
+result | خطأ الاستكمال الخطّيّ لا يتجاوز d²/8 في أكبر مشتقّة ثانية: إذا ضاعفنا العصبونات، نقص الحدّ إلى الربع (linear interpolation) | The error of linear interpolation is at most d²/8 times the largest second derivative: twice as many neurons, a quarter of the bound (linear interpolation)
+result | زيادة العرض تضيف ثنيات، وزيادة العمق قد تضاعف عدد القطع المستقيمة: عشرون عصبونًا في عشر طبقات ترسم 1024 قطعة (width, depth) | More width adds kinks, more depth can double the number of straight pieces: twenty neurons in ten layers draw 1024 pieces (width, depth)
 contents | النصّ الكامل مع ستّ مبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with six theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
-code | مصباح السلّم من ألف بداية، ومنحنى يُبنى من ثنيات، وعشر طبقات تطوي خطًّا، وسياج يتعلّم، وثلاثة آلاف سؤال بالقرعة على صور الأرقام، ورسم كلّ الأشكال | The lamp from a thousand starts, a curve built from bends, ten layers that fold a line, a fence that learns, three thousand random questions on the digits, and all figures
-chapter | اللغز: سؤال هزم الآلة | The puzzle: a question that beat the machine
-chapter | أصدقاء على السلّم | Friends on the stairs
-chapter | بلا ثنية لا شيء | Without a bend, nothing
-chapter | كلّ منحنى ثنيات | Every curve is made of bends
-chapter | العمق طيّ | Depth is folding
-chapter | أصدقاء يتعلّمون | Friends that learn
+code | مصباح الدرج من ألف بداية عشوائيّة، ومنحنى نقرّبه بمجموع مقوّمات، ودالّة الخيمة في عشر طبقات، وشبكة تتعلّم نقاط الدائرة، وثلاثة آلاف خاصّيّة عشوائيّة على صور الأرقام، ورسم كلّ الأشكال | The lamp from a thousand random starts, a curve approximated by a sum of rectifiers, the tent map in ten layers, a network that learns the points in a circle, three thousand random features on the digits, and all figures
+chapter | اللغز: مسألة لا يحلّها عصبون واحد | The puzzle: a problem that one neuron cannot solve
+chapter | الطبقة المخفيّة | The hidden layer
+chapter | دالّة التنشيط | The activation function
+chapter | التقريب الشامل | Universal approximation
+chapter | العرض والعمق | Width and depth
+chapter | الشبكة تتعلّم | The network learns
 chapter | السبّورة كلّها | The whole board
