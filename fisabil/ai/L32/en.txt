@@ -29,7 +29,7 @@
 119|A sloping roof, then a roof that does not slope. Hence its name:
 120|This barrier is old. In 1945, von Neumann described a computer that separates memory from the computing unit. Our computers are still built that way.
 121|And in a lecture in 1977, John Backus named the narrow passage between them:
-122|Let us put this into one law. The time of a letter: the bits of a weight, times the number of weights we read, divided by the bandwidth, and by the number of letters that one reading serves.
+122|Let us put this into one law. The time of a letter: the bits of a weight, times the number of weights we read, over eight to make them bytes, then over the bandwidth, and over the number of letters that one reading serves.
 123|Energy follows the same law, because every bit that travels costs a fixed energy. And the law contains four ways to save.
 124|We lower the bits of a weight. Or we lower the number of weights. Or we read only some of them for each letter. Or we serve many letters with one reading. Each way has its part of the lecture.
 125|The last way is known to servers, the big computers that answer people over the internet. They gather the questions of thousands, and read the weights once for all of them. A phone serves one person.
@@ -51,7 +51,7 @@
 215|There we saw how much the loss rises for a small displacement: the slope times the displacement, plus one half of the displacement times the Hessian times the displacement. It is the harmonic approximation.
 216|The first term cancels itself. The slope at the bottom is small, and the error is sometimes to the right and sometimes to the left, so its mean is zero. ⟦BITS3⟧
 217|The second term does not cancel. At the bottom, a displacement lifts the model whether it goes right or left, as a spring stores energy whether we stretch it or press it, in Hooke's law.
-218|So its mean is half the sum of the curvatures: the curvature of the valley along the axis of each weight, times the mean square of that weight's error. The mixed terms die, because the errors are independent.
+218|So its mean is half the sum of the curvatures: the curvature of the valley along the axis of each weight, times the mean square of that weight's error. The mixed terms average to zero: the error of each weight does not depend on the errors of the others, and its mean is zero.
 219|The mean square of the error is Delta squared over twelve. And Delta falls to about half with every bit. So the damage falls four times with every bit we add, and grows four times with every bit we remove.
 220|This is the law on the board. We measure the curvatures once: we move the model in directions chosen by lot, measure the curvature of the valley along them, and take the mean. Then we predict for every number of bits.
 221|⟦BITS4⟧

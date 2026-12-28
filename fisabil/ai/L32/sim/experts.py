@@ -1,8 +1,8 @@
 """experts.py LETTERS.npy OUT.json [steps] : a mixture of experts against a dense model with the same cost per letter.
    dense   : the small machine of Lecture 24 (2 floors, arrows of 64, 4 heads): one thinking layer per floor (64 -> 256 -> 64)
-   experts : the same, but every floor has E = 8 thinking layers (experts) and a gate (a softmax over 8 scores); each letter goes to ONE expert,
-             the one with the largest gate probability, whose answer is multiplied by that probability (Switch Transformer, Fedus et al. 2022).
-             Balance term added to the loss: 0.01 E sum_i f_i P_i, f_i = share of letters sent to expert i, P_i = mean gate probability of expert i
+   experts : the same, but every floor has E = 8 thinking layers (experts) and a router (a softmax over 8 scores); each letter goes to ONE expert,
+             the one with the largest router probability, whose answer is multiplied by that probability (Switch Transformer, Fedus et al. 2022).
+             Balance term added to the loss: lambda E sum_i f_i P_i, lambda = 0.01, f_i = share of letters sent to expert i, P_i = mean router probability of expert i
    greedy  : the same experts without the balance term
 Measured: exam surprise along the way; weights; operations per letter counted by torch for dense and experts; the share of letters of every expert,
 the effective number of experts 1 / sum f_i^2 and the balance term E sum f_i^2 = E / (effective number); which signs each expert of the first floor takes."""
@@ -10,7 +10,7 @@ import json, math, sys, time, numpy as np, torch, torch.nn.functional as F
 from torch import nn
 from common import *
 
-E, SHAPE, B, LR, EVERY, ALPHA = 8, (2, 64, 4), 32, 1e-3, 500, .01
+E, SHAPE, B, LR, EVERY, LAM = 8, (2, 64, 4), 32, 1e-3, 500, .01
 
 
 class Experts(nn.Module):
@@ -42,13 +42,13 @@ def train(kind, Z, X, steps, log):
         if i % EVERY == 0: f.eval(); s = surprise(f, X); f.train(); log.append((i, s)); print('  %-7s step %5d  exam %.4f  %.0f s' % (kind, i, s, time.time() - t0), flush=True)
         if i == steps: break
         x = pages(Z, B, 0, len(Z) - 3_000_000, int(r.integers(1 << 62))); loss = f.loss(x)
-        if kind == 'experts': loss = loss + ALPHA * sum(b.think.balance() for b in f.blocks)
+        if kind == 'experts': loss = loss + LAM * sum(b.think.balance() for b in f.blocks)
         opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(f.parameters(), 1.); opt.step(); sch.step()
     return f
 
 
 if __name__ == '__main__':
-    torch.set_num_threads(int(__import__('os').environ.get('OMP_NUM_THREADS', '4'))); Z = letters(sys.argv[1]); X = exam(Z); steps = int(sys.argv[3]) if len(sys.argv) > 3 else 6000; t0 = time.time(); out = dict(E=E, shape=SHAPE, steps=steps, alpha=ALPHA)
+    torch.set_num_threads(int(__import__('os').environ.get('OMP_NUM_THREADS', '4'))); Z = letters(sys.argv[1]); X = exam(Z); steps = int(sys.argv[3]) if len(sys.argv) > 3 else 6000; t0 = time.time(); out = dict(E=E, shape=SHAPE, steps=steps, lam=LAM)
     from torch.utils.flop_counter import FlopCounterMode
     for kind in ('dense', 'experts', 'greedy'):
         log = []; f = train(kind, Z, X, steps, log); f.eval(); row = dict(log=log, weights=size(f))

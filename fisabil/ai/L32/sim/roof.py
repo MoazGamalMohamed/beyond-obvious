@@ -1,9 +1,9 @@
 """roof.py OUT.json : the wall of memory, measured on this computer.
   W    : bytes per second that the processor reads from the main memory (the sum of a table of 512 MB)
   F    : operations per second on numbers already near the processor (a matrix of 4096 x 4096 times another)
-  t(B) : one layer of n x n weights (n = 8192: 256 MB, larger than every cache) applied to B letters at once
-Prediction of the roofline model (Williams, Waterman and Patterson 2009): t(B) = max(2 n^2 B / F, 4 n^2 / W):
-the weights must come from memory once, whatever B is, and every weight costs two operations (multiply, add) for every letter.
+  t(m) : one layer of n x n weights (n = 8192: 256 MB, larger than every cache) applied to m letters at once (m letters served by one reading)
+Prediction of the roofline model (Williams, Waterman and Patterson 2009): t(m) = max(2 n^2 m / F, 4 n^2 / W):
+the weights (4 bytes each) must come from memory once, whatever m is, and every weight costs two operations (multiply, add) for every letter.
 Run it on a quiet computer: other programs take its memory and its cores."""
 import json, sys, time, torch
 
@@ -19,10 +19,9 @@ if __name__ == '__main__':
     a = torch.rand(128 * 2 ** 20); out['W'] = a.numel() * 4 / best(lambda: a.sum()); del a                                   # bytes per second
     A = torch.randn(4096, 4096); out['F'] = 2 * 4096 ** 3 / best(lambda: A @ A, 3); del A                                     # operations per second
     n = 8192; Wt = torch.randn(n, n); out['n'] = n; out['rows'] = []
-    for Bt in [2 ** k for k in range(12)]:
-        x = torch.randn(Bt, n); t = best(lambda: x @ Wt.T, 7 if Bt < 64 else 3); pred = max(2 * n * n * Bt / out['F'], 4 * n * n / out['W'])
-        out['rows'].append(dict(B=Bt, t=t, pred=pred, per_letter=t / Bt)); print('B %5d  %.4f s  prediction %.4f s  per letter %.2e s' % (Bt, t, pred, t / Bt), flush=True)
-    Wb = Wt.to(torch.bfloat16); xb = torch.randn(1, n, dtype=torch.bfloat16); out['bf16_B1'] = best(lambda: xb @ Wb.T, 7)
-    out['ridge'] = out['F'] / out['W'] * 4 / 2                                                                                   # letters at which both limits meet (4 bytes, 2 operations per weight)
-    print('W %.1f GB/s, F %.1f GFLOP/s, ridge at B = %.0f; 16-bit weights, one letter: %.4f s' % (out['W'] / 1e9, out['F'] / 1e9, out['ridge'], out['bf16_B1']))
+    for m in [2 ** k for k in range(12)]:
+        x = torch.randn(m, n); t = best(lambda: x @ Wt.T, 7 if m < 64 else 3); pred = max(2 * n * n * m / out['F'], 4 * n * n / out['W'])
+        out['rows'].append(dict(m=m, t=t, pred=pred, per_letter=t / m)); print('m %5d  %.4f s  prediction %.4f s  per letter %.2e s' % (m, t, pred, t / m), flush=True)
+    out['ridge'] = out['F'] / out['W'] * 4 / 2                                                                                   # m at which both limits meet (4 bytes, 2 operations per weight)
+    print('W %.1f GB/s, F %.1f GFLOP/s, ridge at m = %.0f' % (out['W'] / 1e9, out['F'] / 1e9, out['ridge']))
     json.dump(out, open(sys.argv[1], 'w'), indent=1)
