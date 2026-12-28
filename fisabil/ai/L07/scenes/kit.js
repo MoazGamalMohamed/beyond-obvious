@@ -5,7 +5,7 @@ export { BAD, OK, PAPER, INK, w, X, code, plot } from '../../L05/scenes/kit.js';
 export { person, say } from '../../L01/scenes/kit.js';
 export { mat, curve, fogland } from '../../L04/scenes/kit.js';
 import { plot } from '../../L05/scenes/kit.js';
-setChain([A`ثلاث قطع`, A`ماذا يطلب المربّع؟`, A`الحلّ`, A`جدول هابل`, A`هل نثق؟`, A`المسطرة`]);
+setChain([A`ثلاث قطع`, A`ماذا يختار المربّع؟`, A`الحلّ`, A`جدول هابل`, A`هل نثق؟`, A`المسطرة`]);
 export const DA = K.c, LI = K.y, KN = K.o, ER = K.r;
 export const HUB = SIM.hub.map(h => [h[1], h[2]]), BEST = [SIM.w, SIM.b], VM = 373.125, RM = .911375;
 // Hubble's plot: distance in 10^6 parsecs, velocity in km/s; o.n = how many points are there, o.lab = names of the axes
