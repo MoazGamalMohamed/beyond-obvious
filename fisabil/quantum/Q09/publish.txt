@@ -1,0 +1,62 @@
+# Lecture 9, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: توزيع المفتاح الكمّيّ BB84 | الحوسبة الكمّيّة من الصفر، المحاضرة 9
+TITLE (en): Quantum key distribution, BB84 | Quantum Computing, Lecture 9
+
+في ديسمبر 2016، أرسل القمر الاصطناعيّ ميسيوس مفتاحًا سرّيًّا بنبضات ضعيفة من الضوء، من بعد يصل إلى 1200 كيلومتر، في الهواء المفتوح. وصلت ملايين البتّات، ثمّ حذف الباحثون معظمها عمدًا. فكيف عرفوا أنّ أحدًا لم يقرأ الباقي؟
+
+ملفّ المحاضرة، وفيه البراهين كلّها وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/quantum-computing/9/
+
+هذه المحاضرة التاسعة من مقرّر كامل في الحوسبة الكمّيّة (quantum computing)، بالعربية الفصحى، من فوتون واحد إلى حدود البحث. نشرح كلّ كلمة في مكانها، وكلّ معادلة ومعناها الفيزيائيّ: نبدأ بلوحة المرّة الواحدة (one-time pad)، ثمّ نكتب بتّات المفتاح في أربع حالات كمّيّة (BB84)، ونحسب كم يفسد المتنصّت وكم يعرف. ثمّ نصحّح الأخطاء (error correction)، ونمحو ما يعرفه (privacy amplification). وبعد ذلك نختبر الأجهزة الحقيقيّة: حالات التمويه (decoy states)، والكواشف التي خُدعت، ومفتاح يحميه اختبار بِل (Bell test).
+
+ما تحتاج إليه: المحاضرات من الأولى إلى الثامنة، واللوغاريتم للأساس 2.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+S.-K. Liao et al., Nature 549, 43 (2017)
+C. H. Bennett, G. Brassard, Theor. Comput. Sci. 560, 7 (2014), reprint of 1984
+C. E. Shannon, Bell Syst. Tech. J. 28, 656 (1949)
+C. A. Fuchs et al., Phys. Rev. A 56, 1163 (1997)
+P. W. Shor, J. Preskill, Phys. Rev. Lett. 85, 441 (2000)
+H.-K. Lo, X. Ma, K. Chen, Phys. Rev. Lett. 94, 230504 (2005)
+L. Lydersen et al., Nature Photonics 4, 686 (2010)
+D. P. Nadlinger et al., Nature 607, 682 (2022)
+S.-K. Liao et al., Phys. Rev. Lett. 120, 030501 (2018)
+Y. Li et al., Nature 640, 47 (2025)
+
+البرنامج الأوّل يعيد التجربة فوتونًا بعد فوتون، وكلّ نتيجة بالقرعة. والثاني يبحث عن أفضل متنصّت، ولا يعرف القانون الذي نثبته. والثالث يصحّح الأخطاء ويرمي نبضات الليزر. ثمّ نقارن أعدادها بقوانين السبّورة. القمر والمقراب والمدن في المشاهد مرسومة، وليست صورًا، والمسافات فيها ليست بمقياس واحد.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #التشفير_الكمي #فيزياء_الكم
+
+=== EN ===
+In December 2016 the satellite Micius sent a secret key with weak pulses of light, from up to 1200 kilometres away, through the open air. Millions of bits arrived, and then the researchers deleted most of them on purpose. How did they know that nobody had read the rest?
+
+The file of the lecture, with all proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/quantum-computing/9/
+
+This is the ninth lecture of a full course on quantum computing in standard Arabic with English captions, from one photon to the edge of research. Every word is explained where it first appears, and every equation with its physical meaning: we begin with the one-time pad, write the bits of the key in four quantum states (BB84), and compute how much an eavesdropper spoils and how much she knows. Then we correct the errors and erase what she knows (privacy amplification). After that we examine the real devices: decoy states, detectors that were deceived, and a key protected by a Bell test.
+
+What you need: Lectures 1 to 8, the logarithm to base 2.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+S.-K. Liao et al., Nature 549, 43 (2017)
+C. H. Bennett, G. Brassard, Theor. Comput. Sci. 560, 7 (2014), reprint of 1984
+C. E. Shannon, Bell Syst. Tech. J. 28, 656 (1949)
+C. A. Fuchs et al., Phys. Rev. A 56, 1163 (1997)
+P. W. Shor, J. Preskill, Phys. Rev. Lett. 85, 441 (2000)
+H.-K. Lo, X. Ma, K. Chen, Phys. Rev. Lett. 94, 230504 (2005)
+L. Lydersen et al., Nature Photonics 4, 686 (2010)
+D. P. Nadlinger et al., Nature 607, 682 (2022)
+S.-K. Liao et al., Phys. Rev. Lett. 120, 030501 (2018)
+Y. Li et al., Nature 640, 47 (2025)
+
+The first program repeats the experiment photon by photon, with every outcome drawn by lot. The second one searches for the best eavesdropper and does not know the law that we prove. The third one corrects errors and throws laser pulses. Then we compare their numbers with the laws on the board. The satellite, the telescope and the cities are drawn, they are not pictures, and their distances are not to one scale.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #quantumcryptography #BB84

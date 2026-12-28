@@ -1,0 +1,23 @@
+% sketch.tex: the two drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{6B3FA0}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K},
+  meter/.pic={\draw[fill=white] (-.34,-.27) rectangle (.34,.27); \draw (-.2,-.12) arc (150:30:.23); \draw[->,line width=.7pt] (0,-.14) -- (.17,.17);}}
+\newcommand{\ket}[1]{|#1\rangle}
+\begin{document}
+% 1 the four states on one circle of the Bloch sphere, and the direction of the listener
+\begin{tikzpicture}[scale=1.75]
+\draw[K!35] (0,0) circle (1); \draw[->,K!55] (0,0) -- (1.65,0) node[right] {$x$}; \draw[->,K!55] (0,0) -- (0,1.6) node[above] {$z$};
+\foreach \a/\c in {90/B,-90/B,0/O,180/O} \draw[->,\c,line width=1.8pt] (0,0) -- (\a:1);
+\node[B,above right=-1pt] at (90:1) {$\ket0$: bit $0$}; \node[B,below] at (-90:1) {$\ket1$: bit $1$}; \node[O,above right=1pt] at (0:1) {$\ket+$: bit $0$}; \node[O,left] at (180:1) {$\ket-$: bit $1$};
+\draw[P,dashed] (-135:1.25) -- (45:1.25) node[above right=-2pt] {$\hat m$}; \draw[P,->] (90:.42) arc (90:45:.42); \node[P] at (67:.6) {$\theta$};
+\end{tikzpicture}
+% 2 the general listener: every photon meets a memory; the memory is measured after the directions are said aloud
+\begin{tikzpicture}
+\draw (0,1.6) -- (8.4,1.6); \draw[P] (1.9,0) -- (6.9,0);
+\node[left] at (0,1.6) {sender $A$}; \pic at (8.75,1.6) {meter}; \node[right] at (9.15,1.6) {receiver $B$}; \node[P,left] at (1.9,0) {memory $E$}; \pic at (7.25,0) {meter}; \node[P,right] at (7.65,0) {guess of the bit};
+\draw[fill=white,line width=1.1pt] (2.9,-.4) rectangle (4.3,2.0); \node at (3.6,.8) {$U$}; \node[above] at (1.3,1.6) {state of the bit}; \draw[K!55,dashed,->] (6.0,2.75) -- (7.25,2.75) -- (7.25,.35); \node[left] at (6.0,2.75) {direction ($z$ or $x$), said aloud};
+\end{tikzpicture}
+\end{document}

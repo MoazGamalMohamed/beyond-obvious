@@ -1,0 +1,125 @@
+1|On the night of 19 December 2016 the satellite Micius passed over a telescope near Beijing and sent it weak pulses of light for two hundred and seventy-three seconds.
+2|The detectors on the ground clicked more than three and a half million times. And every click holds one bit: zero or one.
+3|Then the researchers deleted more than half of them! About 1.7 million bits were left.
+4|And they found that about one in every hundred of these had an error. So they deleted most of the rest too, and ended with three hundred thousand bits.
+5|These bits are a secret key: a random list that the satellite and the station know, and nobody else knows.
+9005|A secret key.
+6|The light came through the open air, from up to twelve hundred kilometres away. So how did they know that nobody had read it on the way?
+7|This is today's puzzle. And two questions go with it: why did they delete more than half? And why was it not enough to correct the errors?
+8|We will find that what protects the key is a law that we proved in Lecture 1.
+10|Our road has eight steps: first we see why we need a key, then we write its bits in four quantum states, then the eavesdropper comes in, and we compute how much she knows and how much she spoils.
+11|After that we catch her and make the key. Then we examine the real devices, and we repeat all of it on the computer.
+101|What do we want now? We want to send a message along an open road, where anybody can read what is on it. And we want nobody but the receiver to understand it.
+102|The message is a list of bits. This one, for example, is a picture: every white square is a one, and every black square a zero.
+103|The sender and the receiver have the same key: a random list of zeros and ones, as long as the message. We add each bit of the message to a bit of the key. If the sum is two, we write zero.
+9103|Exclusive or.
+104|So a key bit of zero leaves the bit as it is, and a key bit of one flips it. Whoever has the key adds it once more, flips back what was flipped, and the message returns.
+105|This is like a transparent sheet with random dots on it. If you lay it over the picture, you see nothing but dots. This method is called the one-time pad.
+9105|The one-time pad.
+106|And what does somebody learn who reads the encrypted message? Nothing at all! Shannon proved it.
+107|The proof: suppose that the message bit is zero. Then the encrypted bit is the key bit itself, that is zero or one with equal chances. Suppose that it is one. Then the encrypted bit is the opposite of the key bit, and it too is zero or one with equal chances.
+108|So the probability of what we see does not change when the message changes. No computer can help here, not even a quantum computer.
+109|But the key has three conditions: it must be random, it must be as long as the message, and we may use it only once.
+110|If we encrypt two pictures with the same key, and the eavesdropper adds the two encrypted messages, the key cancels, and both pictures appear together!
+111|So we need new keys all the time. And here is the problem: how does the key reach both ends?
+112|Every classical signal can be copied, with the original left as it was. So nobody learns that the key was copied. But for a quantum state we have proved that copying is impossible.
+201|What do we want now? We want to write the bits of the key on photons in a way that shows every eavesdropping. This is called quantum key distribution.
+9201|Quantum key distribution.
+202|The first idea: we write zero as horizontal polarization and one as vertical polarization. But these two states are orthogonal, and the eavesdropper measures them in the z direction and leaves no trace.
+203|So we need states that no single measurement tells apart. This is the idea of Bennett and Brassard, from 1984. It is called BB84.
+9203|B B 84.
+204|Each bit has two states. In the z direction: zero is horizontal, and one is vertical. In the x direction: zero is the plus state, and one is the minus state, and their polarization is diagonal.
+205|On the Bloch sphere these are four points on one circle. And the angle between each point and its neighbour is ninety degrees.
+206|For every photon the sender chooses a random bit and a random direction: z or x. Then the sender sends the photon in the matching state.
+207|The receiver does not know this direction. So the receiver also chooses a random direction, measures the photon, and writes down the outcome.
+208|If both chose the same direction, the outcome is always the bit. If the directions differ, the projection is zero, and the outcome is random and has nothing to do with the bit.
+209|After the photons have arrived, each of the two announces the directions, but not the bits. They delete every photon for which the directions differ. This is called sifting.
+9209|Sifting.
+210|The two directions agree half of the time. That is why about half of the clicks were deleted! This answers the first question.
+211|It does no harm if the eavesdropper hears this announcement. She hears the directions, not the bits. And the announcement came late: she no longer has the photon.
+212|Pause the video and think. Why does the eavesdropper not wait for the announcement and keep the photon until then?
+213|Because the announcement begins only after the photon has reached the receiver. There is one photon, and nobody can copy it. So either it stays with the eavesdropper, or it arrives.
+301|What do we want now? We want to put an eavesdropper on the road. She measures every photon and sends a new photon in its place, in the state that she found.
+302|And we look only at the photons that are left after the sifting. For these the directions of the sender and the receiver agree, so the two bits must agree.
+303|The eavesdropper does not know the direction of the sender, so she chooses. Half of the time she chooses the right direction, finds the bit, and sends the same state. No error appears.
+304|In the other half she chooses the other direction. Her outcome is random. And the photon that she sends has its state in the wrong direction, so the outcome of the receiver is random too.
+305|Half of these outcomes are wrong. So errors appear in half of the half, that is in a quarter of the bits. We call this share the error rate, and its symbol is Q.
+9305|The quantum bit error rate.
+306|And how many bits does she know? She knows the half in which she had the right direction, and she guesses the other half and gets half of it right. So she knows seventy-five bits of every hundred.
+307|A clever eavesdropper may say: I will choose neither z nor x. I will measure in the direction exactly between them, and be right for all four states eighty-five times out of every hundred.
+308|Does the receiver then make fewer errors? We compute it for every direction whose angle to z is theta.
+309|If the bit is in z, we multiply the Bloch vector by the cosine twice: once when the eavesdropper measures, and once when the receiver measures. So the probability of being right is one half plus half the square of the cosine.
+310|If the bit is in x, we find the square of the sine in place of the square of the cosine. And the two squares always add up to one!
+311|So the average is three quarters for every angle. And the error rate is always a quarter. No direction in this plane hides the eavesdropper.
+312|The physical meaning: a measurement keeps the component of the Bloch vector that we measured, and erases the other one. If the eavesdropper spoils less in z, she spoils more in x.
+401|What do we want now? We want to give the eavesdropper everything that physics allows. She will not measure the photon directly. She lets it meet a qubit of her own gently, and then lets it go on its way.
+402|She keeps this qubit in a memory. After she has heard the directions, she measures it in the best possible way.
+403|We have seen this before! In Lecture 1 the photon left a trace that shows its path. The trace here is the qubit of the eavesdropper.
+404|If the photon is zero, the qubit of the eavesdropper goes into one state. If it is one, it goes into another state. And the bit in z does not change.
+405|So the eavesdropper tells the two bits apart as well as the two states differ. We call this her knowledge, with the symbol D: zero if she guesses, and one if she is certain.
+406|A bit in x is a superposition of zero and one. The trace spoils this superposition, and so it lowers the fringe visibility, with the symbol V.
+407|And the law that we proved: the square of the visibility in x plus the square of the knowledge in z is not more than one. If we exchange the two directions, the law stays the same.
+408|How is the visibility related to the errors? The visibility is the share of right outcomes minus the share of wrong ones, that is one minus twice Q.
+409|We put this into the law. And we find that the knowledge of the eavesdropper is not more than twice the square root of Q times one minus Q.
+410|This is the heart of the lecture. We measure the error rate, and so we know the most that any eavesdropper can know who treats every photon on its own. It does not matter which device she has.
+411|Let us test the limits. If the error rate is zero, the knowledge is zero. The eavesdropper cannot know anything without leaving a trace.
+412|And at one error in every hundred, as in the satellite experiment, the knowledge is not more than twenty-one hundredths. The eavesdropper is right sixty times out of every hundred, while somebody who knows nothing is right fifty times.
+413|Things turn around at about fifteen hundredths. There the eavesdropper knows as much of the bits as the receiver does.
+414|And this is the best copying machine for these four states. In the last lecture the best fidelity for all states was five sixths. Here there are only four states, and it reaches eighty-five hundredths.
+501|What do we want now? We want to know the error rate, although we do not know which bits are wrong.
+502|The two ends choose a random sample of the bits that are left, announce them, and compare. Then they delete them, because everybody has heard them.
+503|Suppose that the eavesdropper measures every photon. The probability that no error shows in one bit is three quarters. In two bits it is three quarters times three quarters. We multiply once for every bit.
+504|So after ten bits the eavesdropper stays hidden six times out of every hundred. After fifty bits, less than once in a million!
+505|But real devices make errors even when nobody listens. In the satellite experiment the errors came from the light of the sky and from the turning of the polarization while the satellite moved.
+506|We cannot tell these errors from the errors of the eavesdropper. So we assume the worst: every error comes from the eavesdropper.
+507|And how many bits do we compare? The standard deviation of the share falls with the square root of the number. If we compare a hundred thousand bits, we know that the error rate is 1.1 in every hundred, with a deviation of about three in ten thousand.
+508|If the error rate is large, we delete everything and begin again. We lose nothing but random bits, because the message itself has not been sent yet.
+601|What do we want now? The list of the receiver has errors, and the eavesdropper knows something about it. We want two equal lists about which nobody knows anything.
+602|We begin with the errors. We divide the list into groups. In every group we count the ones: is their number even or odd? This is called the parity.
+9602|Parity.
+603|The two ends announce the parity. If they differ, they divide the group into two halves and announce the parity of one half. In this way they reach the wrong bit and correct it.
+604|The eavesdropper hears every parity that we announce, so we delete one bit for each. What is the smallest number that is enough?
+605|We have n bits, with Q times n errors among them, and we do not know where they are. The number of possibilities is two to the power n times h. This h is the information entropy.
+9605|Information entropy.
+606|Every parity answers one question with yes or no, so it removes at most half of the possibilities. So we need at least h bits for every bit. At the error rate of the satellite this is about nine hundredths.
+607|Now the two lists are equal, but the eavesdropper is right sixty times out of every hundred. How do we erase what she knows?
+608|We add two bits of the list into one bit, as we added the message and the key. To know the sum, the eavesdropper must know both of them.
+609|So the two knowledges multiply. Twenty-one hundredths times twenty-one hundredths is only about four hundredths.
+610|And if we add ten bits into one bit, her knowledge becomes about two in ten million! This is called privacy amplification.
+9610|Privacy amplification.
+611|This answers the second question. We make the list shorter in order to erase what the eavesdropper may know. And we do not add every ten bits on their own: we mix the whole list, and so we delete less.
+612|And how much is left? We delete h to correct the errors. Shor and Preskill proved that deleting another h is enough to erase what any eavesdropper knows, even if she collects all the photons and measures them together.
+613|So the share of the key is one minus twice h. It reaches zero when the error rate is eleven hundredths. Above this limit we make no key in this way.
+614|The eavesdropper who measures every photon gives twenty-five hundredths. That is far above this limit. And the satellite, at one hundredth, is far below it.
+701|What do we want now? The proof speaks of one photon. Does the device really send one photon?
+702|The satellite sends weak laser pulses, and the number of photons in them is random. The average is eight tenths. So in forty-five pulses of every hundred there is no photon, in thirty-six there is one, and in nineteen there are two or more.
+703|And here is a loophole! If a pulse holds two photons in the same state, the eavesdropper keeps one and lets the other arrive. Then she waits for the announcement and measures in the right direction. She knows the bit, and no error appears.
+704|She can even stop every pulse that holds one photon. Most of the light is lost on the way in any case, and nobody will suspect it.
+705|The solution: the satellite mixes in weaker pulses, with an average of a tenth of a photon, at random places. They are called decoy states.
+9705|Decoy states.
+706|If nobody interferes, the detector clicks eight times as often for the strong pulses as for the weak ones, like the ratio of the averages.
+707|But if the eavesdropper stops the single photons, the ratio is about forty-one! She does not know which pulses are strong and which are weak, so she cannot hide it.
+708|So the satellite counts the clicks and knows how many of them came from one photon. They are less than half, and the secret comes from them alone. That is why only three hundred thousand bits were left.
+709|The detector is a device too. In 2010 researchers shone strong light on the detectors of two commercial systems, and the detectors clicked as the researchers wanted. They showed that an eavesdropper can learn the whole key without a trace!
+710|The proof was not wrong. But the detector was not what the proof had described. Physics protects the quantum state. It does not protect a device that departs from its description.
+711|So can we do without trusting the device? Yes, with the Bell test of Lecture 7. If the number S exceeds two, the outcomes were not written in advance, so nobody knows them.
+712|In 2022 researchers in Oxford made a key in this way: one and a half million pairs of entangled ions, in eight hours, gave more than ninety-five thousand bits.
+713|Two conditions are left. First: each end must make sure that it is really talking to the other end, so they need a short key at the start. Second: the satellite itself knows the key, so we must trust it.
+714|With these keys scientists in Beijing and Vienna talked by video in 2017, for seventy-five minutes. And in 2025 an experiment was published with a device of only twenty-three kilograms.
+801|What do we want now? We want to repeat the experiment on the computer photon by photon, and let the computer search for the best eavesdropper.
+802|The first test: four hundred thousand photons, with every outcome drawn by lot. Without an eavesdropper we found no error. With an eavesdropper who measures, we found a quarter at every angle.
+803|The second test: the program starts with a random eavesdropper who has a memory of two qubits. Then it improves her, to know more and to spoil less. The program does not know our law.
+804|Every point here is an eavesdropper. We tried three thousand random ones, and all of them fell below the curve. And the best that the search found lies exactly on the curve!
+805|The third test is for the correction of errors. The program corrected twenty thousand bits and announced about ten parities for every hundred bits. The smallest possible number is about nine. So it is very close to the limit.
+901|This is the whole board. And on it are three ideas that we want to stay with you.
+902|First: we write the bit in two directions, so no single measurement tells the four states apart. Its physical meaning: a measurement in one direction erases the component in the other direction.
+903|Second: the error rate fixes what the eavesdropper can know. Its physical meaning: no knowledge without a trace, and the trace weakens the interference.
+904|Third: we can erase partial knowledge. Its mathematical meaning: when we add bits, the knowledges of the eavesdropper multiply, and quickly come close to zero.
+905|And we return to the ledger of debts. A new debt has appeared today. Most keys on the internet are protected today by hard mathematical problems. How does a quantum computer break them? Its date is Lecture 17.
+907|Answer from memory. Why do the two ends announce the directions after the photons have arrived, and not before?
+908|Because if the eavesdropper knows the direction, she measures in it, finds the bit, and leaves no trace.
+909|And why do we assume that every error comes from the eavesdropper?
+910|Because the errors of the device and the errors of the eavesdropper look the same. If we assume the worst, the key is safe in every case.
+911|There are three papers today. The first is by Bennett and Brassard, with the four states and the quarter. The second is on the satellite experiment, with all the numbers of bits. The third is from Oxford, with a key protected by a Bell test.
+912|The second unit is finished, and we now know the qubit and the pair. In the next lecture we build circuits. The gates of an ordinary computer erase their bits, and a quantum gate erases nothing. So how do we compute with it everything that an ordinary computer computes?
+913|Until we meet again.
