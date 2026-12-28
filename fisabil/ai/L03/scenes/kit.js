@@ -4,9 +4,9 @@ export * from 'kit'; export { SIM };
 export { RL, GL, BL, WG, YES, NO, BAD, OK, DARK, PAPER, INK, w, linT, lamp, list, vec, dash, digit, wmap, eye, box, lemon, ref } from '../../L02/scenes/kit.js';
 export { person, say, neuron } from '../../L01/scenes/kit.js';
 import { RL, GL, BL, WG, OK } from '../../L02/scenes/kit.js';
-setChain([A`الجدول يحرّك السهام`, A`آلتان في صفّ`, A`ما لا رجعة فيه`, A`توافق السهمين`, A`عَصَبونات في جدول`]);
+setChain([A`المصفوفة تحوّل المتّجهات`, A`ضرب المصفوفات`, A`المعكوس والمحدّد`, A`الجداء الداخليّ والزاوية`, A`الطبقة`]);
 export const X = 1850, E1 = RL, E2 = GL;
-// ---------- a table of numbers in brackets. R = rows; an entry is a number, a writing, or [either, colour]. Colours of columns: o.cc. Returns the places of its cells
+// ---------- a matrix: numbers in brackets. R = rows; an entry is a number, a writing, or [either, colour]. Colours of columns: o.cc. Returns the places of its cells
 export const mat = (x, y, R, z = 90, o = {}) => {
   const m = R.length, n = R[0].length, cw = o.cw ?? z * 1.3, rh = o.rh ?? z * 1.16, W = cw * n + z * .12, H = rh * m, p = o.p ?? 1, c = o.c || K.w, X0 = j => x + (j - (n - 1) / 2) * cw, Y0 = i => y + (i - (m - 1) / 2) * rh, G = { X: X0, Y: Y0, W, H, l: x - W / 2, r: x + W / 2, t: y - H / 2, b: y + H / 2, cw, rh }; if (p <= 0) return G;
   (o.hr || []).forEach((a, i) => a > 0 && rrect(G.l + 6, Y0(i) - rh / 2 + 5, W - 12, rh - 10, 14, B.rgba(o.hc || K.y, .22 * cl(a)))); (o.hk || []).forEach((a, j) => a > 0 && rrect(X0(j) - cw / 2 + 5, G.t + 4, cw - 10, H - 8, 14, B.rgba((o.cc && o.cc[j]) || K.y, .22 * cl(a))));
@@ -21,7 +21,7 @@ export const basis = (F, A, o = {}) => { const a = mul(A, [1, 0]), b = mul(A, [0
 // a small house: it has a left and a right, an upper and a lower side, so that every motion is seen on it
 const HOUSE = [[.35, .25], [1.95, .25], [1.95, 1.35], [1.15, 2.05], [.35, 1.35]], DOOR = [[.55, .25], [.95, .25], [.95, .95], [.55, .95]], WIN = [[1.3, .8], [1.7, .8], [1.7, 1.2], [1.3, 1.2]], CHIM = [[1.55, 1.7], [1.55, 2.1], [1.78, 2.1], [1.78, 1.5]];
 export const house = (F, A, a = 1) => { if (a <= 0) return; const T = P => F.S(P.map(v => mul(A, v))); clip(...F.r, () => { poly(T(CHIM), '#b98452', a); poly(T(HOUSE), '#e9b45a', a); poly(T(DOOR), '#6b4d3a', a); poly(T(WIN), '#5cc8ea', a); line([...T(HOUSE), T(HOUSE)[0]], { c: '#f4f1e6', w: 4, a }); }); };
-// ---------- colours: Dalton's table M acts on the light of the screen
+// ---------- colours: Dalton's matrix M acts on the light of the screen
 const toLin = v => (v /= 255) <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4), toS = v => Math.round(255 * (v <= .0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - .055));
 const mem = {}; export const dalton = c => { const k = c.join(); if (mem[k]) return mem[k]; const l = c.map(toLin); return mem[k] = SIM.M.map(r => toS(cl(r[0] * l[0] + r[1] * l[1] + r[2] * l[2]))); }, dim = (c, k) => c.map(v => toS(toLin(v) * k)), css = c => `rgb(${c})`;
 export const PINK = SIM.pink[1].srgb, TWIN = SIM.pink[2].srgb;
@@ -36,7 +36,7 @@ const near = (x, y) => { let d = 9; for (let i = 1; i < TWO.length; i++) { const
 let DOTS; const dots = () => { if (DOTS) return DOTS; const r = B.rng(5), L = []; for (let k = 0; k < 26000; k++) { const a = r() * TAU, q = Math.sqrt(r()) * .97, x = q * Math.cos(a), y = q * Math.sin(a), s = k < 5000 ? .05 : k < 12000 ? .037 : .024, e = 1 - Math.hypot(x, y); if (e < s || L.some(v => Math.hypot(v[0] - x, v[1] - y) < v[2] + s + .006)) continue; L.push([x, y, s, near(x, y) < .125 ? 1 : 0, .62 + .38 * r()]); } return DOTS = L; };
 export const plate = (x, y, R, f = c => c, a = 1) => { if (a <= 0) return; alpha(a, () => { const g = B.g; dot(x, y, R, '#e9e6da'); dots().forEach(([u, v, s, k, b]) => { g.fillStyle = css(f(dim(k ? PINK : TWIN, b))); g.beginPath(); g.arc(x + u * R * .97, y + v * R * .97, s * R, 0, TAU); g.fill(); }); ring(x, y, R, { c: '#cfd9de', w: 6 }); }); };
 export const swatch = (x, y, s, c, o = {}) => rrect(x - s / 2, y - s / 2, s, s, 22, css(c), { s: o.s || K.w, w: 4, a: o.a });
-// a machine: a box with a name; arrows go in at the right (we write from the right) and come out at the left
+// a transformation: a box with a name; arrows go in at the right (we write from the right) and come out at the left
 export const machine = (x, y, W, H, m, o = {}) => { const p = o.p ?? 1; if (p <= 0) return; group(x, y, cl(p, 0, 1.1), () => { rrect(-W / 2, -H / 2, W, H, 28, '#1c3a45', { s: o.c || K.y, w: 7 }); for (const k of [-1, 1]) for (const j of [-1, 1]) dot(k * (W / 2 - 26), j * (H / 2 - 26), 7, '#7d8f98'); if (m) put(m, 0, (o.z ?? 100) * .32 + (o.dy ?? 0), o.z ?? 100, { al: 'c', c: o.c || K.y }); }); };
 // a head with a question
 export const head = (id, m = A`سؤال`) => wr(m, X, 230, 110, id, 'w1', { c: K.y });
