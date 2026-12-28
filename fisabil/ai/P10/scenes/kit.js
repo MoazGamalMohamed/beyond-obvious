@@ -1,9 +1,9 @@
-// kit.js: problem video 10. Its chain of six problems and the drawings its pages share (question and answers = gold, key = blue, value and right = green, weight = orange, place = violet, wrong = red)
+// kit.js: problem video 10. Its chain of six problems and the drawings its pages share (query and outputs = gold, key = blue, value and right = green, weight = orange, position = violet, wrong = red)
 import * as B from 'board'; import { setChain, wr, fade, pop } from 'kit'; import { K, A, M, put, q, at, on, line, dot, ring, rrect, poly, alpha, cl, lerp, num, group } from 'board'; import SIM from 'sim';
 export * from '../../L22/scenes/kit.js';
 export { SIM };
 import { INK } from '../../L22/scenes/kit.js';
-setChain([A`سؤال وثلاثة أدراج`, A`من المتردّد إلى الواثق`, A`كم مكانًا تكتب الساعة؟`, A`الآراء تذوب`, A`طرق في البرج`, A`خلط المقاعد`]);
+setChain([A`استعلام وثلاثة أدراج`, A`من المتردّد إلى الواثق`, A`كم موضعًا يميّز الترميز؟`, A`الآراء تذوب`, A`طرق في المحوّل`, A`خلط المقاعد`]);
 export const AN = K.y, GO = K.g, ONE = '#e0786a', TWO = '#e8c56a', THR = '#5cc8ea';
 // the head of a problem: its number in a gold disc and its name
 export const head = (n, m, id) => { const k = pop(id, 'w1', .5); if (k > 0) { dot(1790, 190, 52 * k, K.y); num(n, 1790, 215, 78 * k, { al: 'c', c: '#22303a' }); } wr(m, 1705, 215, 88, id, 'w2', { c: K.y }); };
@@ -12,6 +12,8 @@ export const sumUp = (m1, m2, id, f1, f2) => { wr(A`الخلاصة`, 960, 190, 9
 export const box = (m, x, y, W, H, z, k, c) => { if (k > 0) group(x, y, k, () => { rrect(-W / 2, -H / 2, W, H, 22, '#122730', { s: c, w: 7 }); put(m, 0, z * .34, z, { al: 'c', c }); }); };
 export const bar = (x, y, W, h, c) => { if (h > 0) rrect(x - W / 2, y - h, W, h, Math.min(10, h / 2), c); };
 // a clock with two hands; a, b = how many turns each has made; k = how far it has come in
+// a guest at the round table, seen from above (was in Lecture 21's kit)
+export const guest = (x, y, s, c, a = 0) => { if (s <= 0) return; group(x, y, s, () => { const g = B.g; g.save(); g.rotate(a); rrect(-78, -30, 156, 58, 29, c); dot(-58, 44, 15, '#b98058'); dot(58, 44, 15, '#b98058'); dot(0, 8, 31, '#b98058'); dot(0, -4, 33, '#2b2018'); g.restore(); }); };
 export const two = (x, y, r, a, b, k = 1, o = {}) => { if (k <= 0) return; group(x, y, Math.min(k, 1.05), () => { dot(0, 0, r, o.f || '#f0e8d2'); ring(0, 0, r, { c: o.c || K.p, w: Math.max(5, r * .08) }); const h = (t, l, w, c) => { if (t !== null) line([[0, 0], [r * l * Math.sin(t * 6.2832), -r * l * Math.cos(t * 6.2832)]], { c, w: r * w }); }; h(b, .56, .13, '#1f6f92'); h(a, .8, .08, '#c0392b'); dot(0, 0, r * .09, INK); }); };
 // a friend with an opinion: a head and shoulders of one colour, seen from the front, without a face
 export const friend = (x, y, s, c, k = 1) => { if (k <= 0) return; group(x, y, s * Math.min(k, 1.05), () => { const g = B.g; g.fillStyle = c; g.beginPath(); g.moveTo(-105, 130); g.bezierCurveTo(-105, 20, -50, 0, 0, 0); g.bezierCurveTo(50, 0, 105, 20, 105, 130); g.closePath(); g.fill(); dot(0, -58, 56, '#b98058'); g.fillStyle = '#2b2018'; g.beginPath(); g.arc(0, -66, 58, Math.PI * 1.02, Math.PI * 1.98); g.closePath(); g.fill(); }); };
