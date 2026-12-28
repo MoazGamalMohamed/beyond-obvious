@@ -1,43 +1,43 @@
-1|A model gives two letters the scores two and zero. How often does it write the first if we raise the temperature? And a model that has learned a new lesson: how much does it forget of the old?
-2|These are two of six problems: three about the dice with which the model writes, and three about teaching it to answer.
+1|A model gives two letters the scores two and zero. How often does it write the first if we raise the temperature? And a model trained on a new task: how much does it forget of the old?
+2|These are two of six problems: three about choosing the next letter from the model's distribution, and three about fine-tuning it to answer.
 3|After each question, pause the video and try on your own. Then we solve it together, step by step.
-101|Problem one. Only two letters, with scores two and zero. We divide the scores by the temperature before the softmax.
-102|What is the probability of the first letter at one half, one, and two? Pause, and try.
-103|The solution. The probability is the exponential of the score over the sum of the two exponentials. Divide the numerator and the denominator by the numerator, and what is left is one over one plus the exponential of minus two over the temperature.
+101|Problem one. Only two letters, with scores s one and s two: two and zero. We divide the scores by the temperature tau, before the softmax.
+102|What is the probability of the first letter at tau one half, one, and two? Pause, and try.
+103|The solution. The probability is the exponential of the score over the sum of the two exponentials. We divide numerator and denominator by the numerator, and what is left is: one, over one plus the exponential of minus two over tau.
 104|At one half, the exponential of minus four is very small, so the probability is ninety-eight percent. At one: eighty-eight. And at two: seventy-three.
-105|A second way: the new probability is the old one raised to one over the temperature, then divided by the sum. At one half: the square of eighty-eight hundredths over the sum of the two squares gives ninety-eight again.
-106|The lesson of the problem: a low temperature pulls the probability toward the most likely letter, a high one loosens it. But the most likely letter stays the same at every temperature.
-201|Problem two. A coin lands on heads nine times out of ten. We toss it ten times.
+105|A second way: the new probability is the old one raised to the power one over tau, then divided by the sum. At one half: the square of eighty-eight hundredths, over the sum of the two squares, gives ninety-eight again.
+106|To sum up: a low temperature makes the probability sharper around the most likely letter, and a high one makes it more even. But the most likely letter stays the same at every temperature.
+201|Problem two. A coin whose probability of heads is q, nine tenths. We toss it N times, N equal to ten. And K is the number of heads.
 202|What is the most likely sequence, and its probability? And what is the probability of exactly nine heads? Which is larger? Pause, and try.
 203|The solution. Heads is the more likely side of every toss, and the tosses are independent, so the most likely sequence is all heads. Its probability is nine tenths to the power ten: thirty-five percent.
 204|A sequence with nine heads and one tail is nine times less likely: four percent. But the tail can fall on any of the ten tosses: so these are ten sequences.
-205|So the probability of nine heads is ten times four percent, that is thirty-nine percent: larger than the most likely sequence. And we wrote out all one thousand and twenty-four sequences on the computer, and got the same two numbers.
-206|The lesson of the problem: the most likely is not the usual. The single sequence is more likely, but the count wins. This is why greedy text does not look like what people write.
+205|So the probability of nine heads: ten times four hundredths, which is thirty-nine hundredths. Larger than the probability of the most likely sequence. We wrote all one thousand and twenty-four sequences on the computer, and got the same two numbers.
+206|To sum up: the most likely is not the typical. The single sequence is more likely, but the number of sequences wins. That is why the text of greedy decoding does not look like human speech.
 301|Problem three. The probabilities of five letters, ordered from the largest: six tenths, two tenths, one tenth, then five hundredths twice.
-302|Which letters does nucleus sampling keep at one half, at seventy-five hundredths, and at ninety? And what are their probabilities after dividing? Pause, and try.
-303|The solution. We add up from the largest and stop at the first sum that reaches the limit. At one half the first alone is enough, so its probability becomes one.
+302|Which letters does nucleus sampling keep, at p one half, seventy-five hundredths, and ninety? And what are their probabilities after dividing? Pause, and try.
+303|The solution. We add the probabilities from the largest, and stop at the first sum that reaches the threshold p. At one half: the first alone is enough, so its probability becomes one.
 304|At seventy-five: the first and the second, whose sum is eight tenths. Dividing by it: seventy-five and twenty-five.
 305|At ninety: the first three, whose sum is exactly nine tenths. The probabilities after dividing: two thirds, two ninths, and one ninth.
 306|And if the distribution were flat, four letters with a quarter each, the nucleus at seventy-five would keep three letters, not two.
-307|The lesson of the problem: the nucleus cuts at a fixed sum, not a fixed number. It keeps few letters where the model is sure, and many where it hesitates.
-401|Problem four. A lesson from Lecture 26: the dual of qalam is qalaman. The question is twelve symbols, and the answer seven.
-402|The model gives every symbol of the question one half, and every symbol of the answer nine tenths.
-403|What is the loss in bits per symbol, with the mask and without it? Pause, and try.
-404|The solution. The surprise of a symbol with probability one half is one bit. The surprise of a symbol with probability nine tenths is fifteen hundredths of a bit.
-405|With the mask we count the symbols of the answer alone: fifteen hundredths. Without the mask: twelve bits from the question and about one bit from the answer, over nineteen symbols: sixty-nine hundredths.
-406|The lesson of the problem: without the mask, more than ninety percent of the loss comes from the question, so the model learns to predict the question instead of answering. The mask points the lesson at the answer.
-501|Problem five. Low-rank adaptation: we do not change the matrix itself, we add to it the product of two thin matrices, of rank r.
+307|To sum up: the nucleus cuts the distribution at a fixed total probability, not at a fixed number of letters. It keeps few where the model is sure, and many where it hesitates.
+401|The fourth problem. One of the fine-tuning examples of Lecture 26: the dual of qalam is qalamaan. The question is twelve letters, and the answer seven.
+402|The model gives every letter of the question probability one half, and every letter of the answer nine tenths.
+403|What is the loss in bits per letter, with the loss mask and without it? Pause, and try.
+404|The solution. The surprise of a letter with probability one half: one bit. The surprise of a letter with probability nine tenths: fifteen hundredths of a bit.
+405|With the mask, we count the letters of the answer alone: fifteen hundredths. Without the mask: twelve bits from the question, and about one bit from the answer, over nineteen letters: sixty-nine hundredths.
+406|To sum up: without the mask, more than ninety percent of the loss comes from the question, so the model learns to predict the question instead of answering. The mask puts the training on the answer alone.
+501|The fifth problem. Low-rank adaptation: we do not change the matrix W itself, we add to it the product of two small matrices, B and A, whose rank is r.
 502|How many weights do we add to a square matrix d by d, with d two hundred and fifty-six, at rank one? And when d is four thousand and ninety-six, at rank eight? And what share of all the weights is that? Pause, and try.
-503|The solution. The first thin matrix is r by d, the second d by r. So what we add is two times d times r, and the matrix itself is d by d. The share is two r over d.
+503|The solution. The matrix A is r by d, and B is d by r. So the added weights are: two times d times r, and the matrix itself is d by d. So the ratio is: two r over d.
 504|For the small one: five hundred and twelve weights out of about sixty-five thousand: eight tenths of a percent. For the large one: about sixty-five thousand out of about seventeen million: four tenths of a percent.
-505|The lesson of the problem: the share is two r over d, so it shrinks as the matrix gets wider. This is why this adaptation helps giant models most.
-601|Problem six. One weight between two springs. The old loss is a spring of constant three pulling the weight to zero. The new lesson is a spring of constant one pulling it to one.
-602|Where does the weight settle? How much does the old loss rise? And what if the old spring were very soft, or very stiff? Pause, and try.
-603|The solution. It settles where the two forces are equal. The force of the old is three times the displacement, and the force of the new is one times its distance from one. So the displacement is a quarter.
-604|The general rule: the displacement is the constant of the new over the sum of the two constants. And the old loss rises by one half times three times the square of a quarter: nine hundredths. And gradient descent on the two losses together reached the same quarter.
-605|The two limits: if the old spring is soft, the weight goes to the new lesson without loss. If it is stiff, it does not move, and the lesson is not learned.
-606|The lesson of the problem: learning walks along the soft directions, where the old objects only a little. The stiff direction blocks the motion and keeps the old.
-701|Six problems, and one thread. In the first three the model does not change: we choose how to throw its dice. In the other three we change the model itself: with a mask, with few weights, and with a spring that keeps the old.
-702|And as usual, we checked every answer a second way: the temperature by two formulas, the coin by writing out all sequences, and the spring by gradient descent.
+505|To sum up: the ratio is two r over d, so it shrinks as d grows. That is why this adaptation helps giant models most.
+601|The sixth problem. One weight x. Near the minimum, the old loss is one half h x squared, like the energy of a spring pulling x to zero, and h is its curvature: three. The loss of the new task is a spring of constant k, one, pulling it to one.
+602|Where does the weight settle? How much does the old loss rise? And what if the curvature of the old loss is very small, or very large? Pause, and try.
+603|The solution. It settles where the gradient of the two losses together vanishes, where the two forces are equal: three times x equals one times one minus x. So x is a quarter.
+604|The general rule: x star, the point where it settles, equals k over h plus k. The old loss rises by one half times three times the square of a quarter: nine hundredths. This rise is catastrophic forgetting. And by gradient descent on the two losses together, we reached the same quarter.
+605|The two limits: if h goes to zero, the weight goes to the new task with no rise in the old loss. If h grows without bound, the weight does not move, and the new task is not learned.
+606|To sum up: learning moves along the directions in which the curvature of the old loss is small. A direction in which its curvature is large stops the motion and keeps the old.
+701|Six problems, and one thread. In the first three the model does not change: we choose how to sample from its distribution. In the other three we change the model itself: with the loss mask, with few weights, and with a curvature that keeps the old.
+702|As usual, we checked every answer by a second way: the temperature with two formulas, the coin by writing all the sequences, and the spring by gradient descent.
 703|And in the file of every lecture there are more problems, with their full solutions.
-704|And in Lecture 27 we ask: how do giant models grow, and what does each improvement cost? Until then.
+704|And in Lecture 27, we ask: how do giant models grow, and what does each improvement cost? These are the scaling laws. See you there.

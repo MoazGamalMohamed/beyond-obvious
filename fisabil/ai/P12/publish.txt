@@ -1,18 +1,18 @@
 # Problem video 12 (Lectures 25, 26), texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
-TITLE: النرد والنابض: ستّ مسائل عن اختيار الحرف وتعليم النموذج | الذكاء الاصطناعي من الصفر، مسائل 12
-TITLE (en): The die and the spring: six problems on choosing the next letter and teaching the model | AI from Zero, Problems 12 (in Arabic)
+TITLE: أخذ العيّنات والنسيان: ستّ مسائل عن اختيار الحرف وضبط النموذج | الذكاء الاصطناعي من الصفر، مسائل 12
+TITLE (en): Sampling and forgetting: six problems, Lectures 25-26 | AI from Zero, Problems 12 (in Arabic)
 
-نموذج يعطي حرفين درجتين: اثنين وصفرًا. كم مرّة يكتب الأوّل إذا رفعنا الحرارة؟ ونموذج تعلّم درسًا جديدًا: كم ينسى من القديم؟ ستّ مسائل محلولة خطوة خطوة، وكلّ جواب نفحصه بطريق ثانٍ.
+نموذج يعطي حرفين درجتين: اثنين وصفرًا. كم مرّة يكتب الأوّل إذا رفعنا درجة الحرارة؟ ونموذج تدرّب على مهمّة جديدة: كم ينسى من القديم؟ ستّ مسائل محلولة خطوة خطوة، وكلّ جواب نفحصه بطريق ثانٍ.
 
 بعد كلّ سؤال أوقفوا الفيديو وجرّبوا وحدكم.
 
 المسائل:
-1. الحرارة باليد: احتمال الحرف الأوّل عند ثلاث درجات حرارة، وبطريق ثانٍ (softmax temperature)
+1. درجة الحرارة باليد: احتمال الحرف الأوّل عند ثلاث درجات حرارة، وبطريق ثانٍ (softmax temperature)
 2. العملة: السلسلة الأرجح والعدد الأرجح، ولماذا لا يشبه الاختيار الجشع كلام الناس (greedy decoding)
-3. النواة: أيّ الحروف تبقى عند p = 0.5 و0.75 و0.9 (nucleus sampling, top-p)
-4. القناع: خسارة الجواب وحده، وخسارة السؤال والجواب معًا (loss masking, instruction tuning)
-5. العدّ: كم وزنًا يضيف التكيّف منخفض الرتبة (LoRA)
-6. النابض: كم ينسى النموذج القديم حين يتعلّم الجديد (catastrophic forgetting)
+3. أخذ عيّنات النواة: أيّ الحروف تبقى عند p = 0.5 و0.75 و0.9 (nucleus sampling, top-p)
+4. قناع الخسارة: خسارة الجواب وحده، وخسارة السؤال والجواب معًا (loss masking, instruction tuning)
+5. التكيّف منخفض الرتبة: كم وزنًا يضيف التكيّف منخفض الرتبة (LoRA)
+6. النسيان الكارثيّ: كم ينسى النموذج من القديم حين يتعلّم الجديد (catastrophic forgetting)
 
 المحطّات:
 {CHAPTERS}
@@ -24,17 +24,17 @@ TITLE (en): The die and the spring: six problems on choosing the next letter and
 #الذكاء_الاصطناعي #تعلم_الآلة #LoRA
 
 === EN ===
-A model gives two letters the scores two and zero. How often does it write the first one if we raise the temperature? And a model that learned a new lesson: how much of the old one does it forget? Six problems, solved step by step. Every answer is checked in a second way.
+A model gives two letters the scores two and zero. How often does it write the first one if we raise the temperature? And a model trained on a new task: how much of the old one does it forget? Six problems, solved step by step. Every answer is checked in a second way.
 
 After every question pause the video and try it yourself.
 
 The problems:
 1. Temperature by hand: the probability of the first letter at three temperatures, and by a second way (softmax temperature)
 2. The coin: the most likely sequence and the most likely count, and why greedy text does not sound human (greedy decoding)
-3. The nucleus: which letters survive at p = 0.5, 0.75 and 0.9 (nucleus sampling, top-p)
-4. The mask: the loss of the answer alone, and of question and answer together (loss masking, instruction tuning)
-5. Counting: how many weights low-rank adaptation adds (LoRA)
-6. The spring: how much a model forgets of the old when it learns the new (catastrophic forgetting)
+3. Nucleus sampling: which letters survive at p = 0.5, 0.75 and 0.9 (nucleus sampling, top-p)
+4. The loss mask: the loss of the answer alone, and of question and answer together (loss masking, instruction tuning)
+5. Low-rank adaptation: how many weights low-rank adaptation adds (LoRA)
+6. Catastrophic forgetting: how much a model forgets of the old when it learns the new (catastrophic forgetting)
 
 Chapters:
 {CHAPTERS_EN}
