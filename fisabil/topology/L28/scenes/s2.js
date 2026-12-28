@@ -34,7 +34,7 @@ const must = () => {
 };
 // ---- 207: two Weyl points at one place ----
 const pair = () => {
-  P2(); [[380, M`(+\tfrac{1}{2},\,+\tfrac{3}{2})`, 1, 'w6', 'w14'], [1000, M`(-\tfrac{1}{2},\,-\tfrac{3}{2})`, 0, 'w10', 'w16']].forEach(([x, m, s, c, c2]) => { const a = fade('207', c, .5); if (a <= 0) return; alpha(a, () => rrect(x - 290, 220, 580, 560, 26, PANEL, { s: s ? K.o : K.c, w: 5 })); (s ? tapAt : drainAt)(x, s ? 500 : 470, .80, { a, fall: 150 }); wr(m, x, 690, 92, '207', c, { al: 'c' }); wr(s ? A`منبع` : A`مصبّ`, x, 290, 66, '207', c2, { al: 'c', c: s ? K.o : K.c }); });
+  P2(); [[380, M`(+\tfrac{1}{2},\,+\tfrac{3}{2})`, 1, 'w6', 'w14'], [1000, M`(-\tfrac{1}{2},\,-\tfrac{3}{2})`, 0, 'w10', 'w16']].forEach(([x, m, s, c, c2]) => { const a = fade('207', c, .5); if (a <= 0) return; alpha(a, () => rrect(x - 290, 220, 580, 560, 26, PANEL, { s: s ? K.o : K.c, w: 5 })); (s ? tapAt : drainAt)(x, s ? 500 : 470, .80, { a, fall: 150 }); wr(m, x, 690, 92, '207', c, { al: 'c' }); wr(s ? A`منبع عند {m|-k_{\mathrm{c}}}` : A`مصبّ عند {m|-k_{\mathrm{c}}}`, x, 290, 62, '207', c2, { al: 'c', c: s ? K.o : K.c }); });
   wr(A`نقطتا فايل`, 1850, 340, 88, '207', 'w4', { c: K.y }); wr(A`كلّ حدّ يفتح فجوة`, 1850, 480, 72, '207', 'w18', { c: K.r }); wr(A`يقرن النطاقين،`, 1850, 580, 72, '207', 'w24', {}); wr(A`وقيمتاهما مختلفتان!`, 1850, 680, 72, '207', 'w32', { c: K.g }); wr(A`الدوران هو الذي يبقيهما`, 960, 890, 92, '207', 'w34', { al: 'c', c: K.y }); wr(A`شبه معدن ديراك`, 1300, 1030, 84, '207', 'w41', { al: 'c' }); wr(M`\mathrm{Dirac\ semimetal}`, 640, 1030, 72, '207', 'w41', { al: 'c', c: K.c });
 };
 // ---- 208: a sphere round the crossing ----
