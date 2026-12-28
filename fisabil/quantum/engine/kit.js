@@ -7,7 +7,7 @@ export const pop = (id, f = 0, d = .5) => back(lin(0, d, B.T - at(id, f)));
 export const fade = (id, f = 0, d = .5) => ss(0, d, B.T - at(id, f));
 let CH = []; export const setChain = c => { CH = c; };                    // the logic chain of the lecture, one short phrase a step
 export function page(n, goal, o = {}) {                             // n = step of the logic chain that is lit
-  B.board(); let x = 1850; const z = 37; CH.forEach((m, i) => { const w = B.wd(m, z), c = i === n ? K.y : i < n ? K.w : K.d; put(m, x, 56, z, { c, a: i === n ? 1 : i < n ? .62 : 1 }); x -= w + 20; if (i < CH.length - 1) { arrow(x, 45, x - 34, 45, { c: i < n ? K.s : K.d, w: 2.5, h: 11, a: i < n ? .8 : 1 }); x -= 54; } });
+  (o.bg || B.board)(); let x = 1850; const z = 37; CH.forEach((m, i) => { const w = B.wd(m, z), c = i === n ? K.y : i < n ? K.w : K.d; put(m, x, 56, z, { c, a: i === n ? 1 : i < n ? .62 : 1 }); x -= w + 20; if (i < CH.length - 1) { arrow(x, 45, x - 34, 45, { c: i < n ? K.s : K.d, w: 2.5, h: 11, a: i < n ? .8 : 1 }); x -= 54; } });
   line([[70, 82], [1850, 82]], { c: K.d, w: 1.5, a: .7 });
   if (goal) { const p = o.goalAt ? q(...o.goalAt, .9, u => u) : 1; if (p > 0) { const y = /لم[جحخن]/.test(goal.s) ? 164 : 150; target(1832, y - 16, 15, p); put(goal, 1800, y, 56, { p, c: K.w }); } }        // these letters stand on each other and would touch the line above
 }
@@ -77,8 +77,8 @@ export const hang = (m, x, y, z, sel, name, id, f, o = {}) => {
 
 // ---------- the road of a lecture: five signs, the goat walks from one to the next ----------
 const RD = u => [lerp(1950, -30, u), 850 + 46 * Math.sin(u * 8.5 + .6)], SG = [.125, .3125, .5, .6875, .875];
-export const road = (id, title, cue, icon, cap) => {                    // cue = five cues of line `id`; icon = five drawings round 0,0 in about 210 x 170; cap = five captions
+export const road = (id, title, cue, icon, cap, walker) => {                    // cue = five cues of line `id`; icon = five drawings round 0,0 in about 210 x 170; cap = five captions; walker(x, y, u) draws who walks (default: the goat)
   const t = B.T, p = q(id, -.05, 1.2), P = Array.from({ length: 90 }, (_, i) => RD(i / 89 * p)); line(P, { c: '#4a3a2c', w: 92 }); line(P, { c: '#8a6f52', w: 80 }); line(P, { c: '#d9c9a0', w: 5, dash: [34, 30] }); wr(title, 1850, 190, 104, id, 0, { c: K.y });
   SG.forEach((u, i) => { const [x, y] = RD(u), y0 = y - 380, k = pop(id, cue[i], .5), hot = i === 4 || !on(id, cue[i + 1]); if (k <= 0) return; line([[x, y - 36], [x, y0 + 110]], { c: '#6f5138', w: 16 }); B.group(x, y0, k, () => { B.rrect(-165, -128, 330, 262, 18, '#efe5c8', { s: hot ? K.y : '#8a6a4c', w: hot ? 9 : 6 }); B.group(0, -22, 1, icon[i]); put(cap[i], 0, 108, 50, { al: 'c', c: '#22303a' }); }); B.group(x + 150, y0 - 122, k, () => { dot(0, 0, 36, hot ? K.y : '#c9b98c'); num(i + 1, 0, 19, 56, { al: 'c', c: '#22303a' }); }); });
-  const T = [at(id) - .3, ...cue.map(c => at(id, c) + .25), at(id, 'e') + .6], U = [-.02, ...SG.map(u => u + .035), 1.06]; let i = 0; while (i < T.length - 2 && t > T[i + 1]) i++; const ug = lerp(U[i], U[i + 1], B.io(cl((t - T[i]) / (T[i + 1] - T[i])))), [gx, gy] = RD(ug); goat(gx, gy - 62, 1.9, -1, ug * 150);
+  const T = [at(id) - .3, ...cue.map(c => at(id, c) + .25), at(id, 'e') + .6], U = [-.02, ...SG.map(u => u + .035), 1.06]; let i = 0; while (i < T.length - 2 && t > T[i + 1]) i++; const ug = lerp(U[i], U[i + 1], B.io(cl((t - T[i]) / (T[i + 1] - T[i])))), [gx, gy] = RD(ug); walker ? walker(gx, gy, ug) : goat(gx, gy - 62, 1.9, -1, ug * 150);
 };
