@@ -1,0 +1,14 @@
+// s8.js: lines 801-806, what the seven solutions have in common (three habits), and what comes next
+import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num } from 'board';
+import { pg, wr, fade, done, habits, notebook, flat, SH, INK, pend } from './kit.js';
+const H = [['802', A`عدّوا قبل أن تكاملوا`, () => { flat(-60, -10, 300, SH[0], { N: 9 }); num(1, 172, 40, 170, { al: 'c', c: '#c0392b' }); }, [[A`عدد اللفّات، وفرق الارتفاعين`, 0, 'w7', K.y], [A`الجواب في المسألتين {m|1} و{m|7}`, 1, 'w13', K.c]]],
+  ['803', A`قيسوا بوحدة المادّة`, () => { put(M`\frac{B}{B_D}`, 0, 0, 124, { al: 'c', c: INK }); }, [[A`الوحدة من المادّة نفسها`, 0, 'w4', K.y], [A`عدد واحد لكلّ الموادّ`, 1, 'w10', K.c]]],
+  ['804', A`أين رأيناها؟`, () => { pend(-90, 30, 130, .5 + .6 * Math.sin(B.T * 2) + PI, { c: INK, w: 10, r: 26 }); for (let i = 0; i < 4; i++) { const a = i * PI / 3, x = 20 + i * 62; arrow(x - 34 * Math.sin(a), 20 + 34 * Math.cos(a), x + 34 * Math.sin(a), 20 - 34 * Math.cos(a), { c: '#1f7fa3', w: 9, h: 26 }); } }, [[A`معادلة جديدة أم معادلة نعرفها؟`, 0, 'w4', K.y], [A`اللولب في المجال بندول`, 1, 'w10', K.c]]]];
+const end = () => done(A`سبع مسائل، وثلاث عادات`, '801'), hab = () => habits(A`ثلاث عادات نأخذها معنا`, H);
+const note = () => notebook(A`نريد: أن تحاولوا وحدكم`, '805', 4, [[A`أربع مسائل أخرى`, 'w4', K.y], [A`وحلولها معها`, 'w7', K.g], [A`في دفتر المحاضرتين`, 'w1', K.s]]);
+const next = () => {
+  const t = B.T; pg(4, 8, A`الجلسة القادمة`); alpha(fade('806', 'w4'), () => { const X = 1430, Y = 560, d = 130; for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) { const x = X + i * d, y = Y + j * d; if (i < 2) line([[x, y], [x + d, y]], { c: K.d, w: 7 }); if (j < 1) line([[x, y], [x, y + d]], { c: K.d, w: 7 }); } for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) dot(X + i * d, Y + j * d, 24, K.c); const u = (t * .7) % 4, i = Math.floor(u), f = io(cl((u - i) * 1.6)); dot(X + (i - 2 + f) * d, Y - 40 * Math.sin(PI * f), 20, K.y, { glow: 1.4 }); put(A`الإلكترون في البلّورة`, X, 845, 88, { al: 'c', c: K.c }); });
+  alpha(fade('806', 'w7'), () => { const X = 480, Y = 540, R = 170, a = t * 1.1; ring(X, Y, R, { c: K.d, w: 8 }); arc(X, Y, R, 0, a % TAU, { c: K.y, w: 12 }); const x = X + R * Math.cos(a), y = Y - R * Math.sin(a), f = PI / 2 + (a % TAU) / 2; arrow(x, y, x + 100 * Math.cos(f), y - 100 * Math.sin(f), { c: K.p, w: 11, h: 36 }); dot(x, y, 14, K.w); put(A`طور بيري`, X, 845, 88, { al: 'c', c: K.y }); });
+  wr(A`حاولوا، وأخطئوا، ثمّ حاولوا مرّة أخرى`, 960, 1000, 104, '806', 'w7', { al: 'c', c: K.w });
+};
+export const s8 = [{ n: 'done', from: '801', f: end }, { n: 'habits', from: '802', f: hab }, { n: 'notebook', from: '805', f: note }, { n: 'next', from: '806', f: next }];

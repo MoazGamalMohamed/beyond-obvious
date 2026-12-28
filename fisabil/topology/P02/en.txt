@@ -1,0 +1,130 @@
+1|Welcome to the second problem session. Seven problems from Lectures 3 and 4, solved line by line.
+2|The method is the same as before: we write what we know, then what we want, then we solve, then we doubt the answer.
+3|One thing returns in every problem: a vector of length one, whose tip lies on a sphere. It is called
+9003|a unit vector.
+4|In the first four problems it is the magnetic moment of an atom. In the last three it is a quantum state. The sphere is the same.
+5|After every question, pause the video and try it on your own.
+101|Problem one. Here are four patterns of magnetic moments. How many times does each pattern cover the sphere of directions?
+102|Recall the definition: we move all the vectors to one centre and count how many times their tips cover the sphere. This is the covering number Q. In books it is called
+9102|the skyrmion number.
+103|There is a short way to it. We take half the winding number and multiply it by the difference of two heights: the height of the vector at the centre minus its height far away.
+104|Question: what are the four numbers?
+105|The first is the skyrmion we know. Down at the centre, up far away. The difference is minus two, and the winding is one. So the number is minus one.
+106|In the second, the projection winds twice around the centre, and all the rest stays as it was. So the number is minus two.
+107|In the third, the projection winds against the direction of our walk. Its winding number is minus one, so its covering number is plus one. It is called
+9107|an antiskyrmion.
+108|Compare the first with the third. The same centre, the same edge. Only the sense of winding tells them apart.
+109|The fourth is the meron: down at its centre, in the plane at its edge. The difference is now minus one, so the number is minus one half.
+110|How can the number be a half? Because the edge does not close to one point here. The cloth has a rim, and the rim runs along the equator of the sphere.
+111|Now we doubt. We rotate all the vectors together by the same angle. Does the number change?
+112|No. The definition contains the volume of a box whose edges are three vectors. When we rotate the box, its volume does not change.
+113|But if we reverse every vector, the three edges bring three minus signs, and their product is negative. The number changes its sign.
+114|We ask the computer. We give it only the moments, and do not tell it the winding number. It adds up the areas of triangles on the sphere.
+115|The same four numbers come out. Then we rotate the moments by random angles, and they stay as they are.
+116|The antiskyrmion is not only a drawing. Electron microscopes saw it in 2017, in an alloy of manganese, platinum and tin.
+201|Problem two. The energy of a skyrmion has three terms. What is its radius, and what is its energy?
+202|The first term is the energy of the covering: four pi J. It does not depend on the size.
+203|The second comes from the Dzyaloshinskii-Moriya interaction: it lowers the energy in proportion to the radius.
+204|The third comes from the external field: it raises the energy in proportion to the radius squared. In front of each stands a positive number that depends only on the shape.
+205|Question: at which radius is the energy lowest?
+206|We differentiate the energy with respect to the radius and set the derivative to zero. The radius comes out in one line.
+207|What does it mean? A stronger interaction makes the skyrmion larger, a stronger field makes it smaller. This is what we saw in Lecture 3.
+208|We put this answer into the energy. The field gives back half of what the interaction took away.
+209|The half is no accident. Enlarge the shape by a small fraction: the interaction term changes by that fraction, the field term by twice as much.
+210|At the lowest energy, the energy does not change. So the interaction energy plus twice the field energy equals zero. This is
+9210|Derrick's scaling argument.
+211|The second question: at which field does the energy of the skyrmion become zero, the same as that of parallel moments?
+212|We set the terms to zero and solve for the field. Out comes a number without a unit, times D squared over J.
+213|This is the unit of field that the material itself sets. Measured in it, the answer is the same for all materials.
+214|What does this field mean? Below it, every skyrmion we add lowers the energy. Above it, it raises the energy, and the skyrmion survives only because an energy barrier prevents it from vanishing.
+215|Now we doubt the model itself. We assumed that the shape is fixed and only the size changes. That is an approximation.
+216|So we ask the computer. We leave the whole shape free, and lower the energy step by step, at every field.
+217|The energy vanishes at eight tenths of the unit. And the rule of the half holds at every point.
+301|Problem three. In a thin film, each skyrmion is ninety nanometres from its neighbour. How large is the field that arises from the moments?
+9301|The emergent field.
+302|We know that each covering acts like a flux of Planck's constant over the electron charge. We still need the area.
+303|Skyrmions stand in triangles. So each one owns a rhombus whose side is the distance between neighbours.
+304|Question: how large is the emergent field in tesla?
+305|The area of the rhombus is about seven thousand square nanometres. We divide the flux by it and find six tenths of a tesla.
+306|In a compound of gadolinium, palladium and silicon the distance is about three nanometres. Thirty times smaller, so the area is nine hundred times smaller.
+307|The field is then about five hundred tesla! The strongest steady magnets in laboratories do not reach fifty.
+308|Here we doubt. This answer is right if the spin of the electron follows the moments of the atoms at every step. The smaller the skyrmion, the harder that is.
+309|And this is the second part: we push the skyrmion with a force. In which direction does it move?
+310|Two forces on the skyrmion balance this force. The Magnus force is perpendicular to its velocity, and its size is four pi Q times the velocity.
+311|Friction points against the velocity. Its size is alpha, times a number set by the shape, times the velocity. Alpha is
+9311|the damping coefficient.
+312|Question: the damping coefficient is two hundredths, and the number of the shape is four pi times one point two. What is the angle between the velocity and the force?
+313|The tangent of the angle is the Magnus force over the friction. The four pi and the velocity cancel, and about forty-two remains.
+314|So the angle is eighty-nine degrees! We push it forward, and it moves sideways.
+315|The angle falls to forty-five degrees only when the first force equals the second. That needs a damping about forty times larger.
+316|We ask the computer. We solve the equation of motion for every moment of the lattice and measure the direction of motion. The points lie on the line we calculated.
+401|Problem four, the longest of today. In these crystals the moments twist like a screw. We apply a field perpendicular to the axis of the helix and raise it. At which field does the helix disappear?
+402|We call beta the angle between the moment and the field. It changes along the axis, x.
+403|Here, too, the energy has three terms. The stiffness: the square of the derivative. The field: it raises the energy when the moment tilts away from it. The interaction: each full turn lowers the energy by the same amount.
+404|Question: which equation does beta satisfy at the lowest energy?
+405|We change beta a little, and the energy does not change. An equation comes out: the stiffness times the second derivative equals the field times the sine of the angle.
+406|We know this equation. It is the equation of the pendulum! We put time in place of x and gravity in place of the field, and measure the angle from the top.
+407|So the moments in one row are like successive snapshots of a pendulum that goes round and round. It is slow at the top and fast at the bottom.
+408|That is why most of the moments stay close to the direction of the field, and then a few of them make a full turn within a short distance. This is
+9408|the chiral soliton lattice.
+409|The pendulum conserves its energy. We multiply the equation by the first derivative and integrate. A constant remains, which we call C.
+410|What fixes C? The length of the period. We make the average energy as low as possible, and find a condition on the integral of the derivative over one full turn.
+411|Question: how does the pendulum move when C becomes zero?
+412|It climbs to the top and needs an infinite time for it. So the length of the period becomes infinite. This is the disappearance of the helix.
+413|Its derivative there is simple: twice the root of the field over J, times the sine of half the angle. We integrate it and put it into the condition.
+414|Out comes the field: pi squared over sixteen, in the unit we met in problem two. That is about six tenths.
+415|We ask the computer. We put hundreds of moments in a row, lower their energy, and measure the length of the period at each field.
+416|The length grows slowly at first, then without limit at the field we calculated.
+417|In 2012 researchers saw this lattice with an electron microscope, in a compound of chromium, niobium and sulphur. The measured length of the period follows this curve.
+501|Problem five. We move to the second sphere, the Bloch sphere. We have a system with two states. The matrix of its energy is
+9501|the Hamiltonian.
+502|The components of the vector d are three, zero and four. Both energies are raised by one. We want the two energy levels and the lowest state.
+503|We write the matrix. On the diagonal: one plus four, and one minus four. Off the diagonal: three.
+504|Question: what are the two energy levels?
+505|The length of the vector d is five. So the levels are one plus five and one minus five: six and minus four.
+506|We doubt. The sum of the diagonal is two, and the sum of the levels is two. The determinant is minus twenty-four, which is their product. Correct.
+507|And the lowest state? Its Bloch vector is opposite to the vector d. We divide by five and reverse the signs.
+508|What is the chance of finding it up? We add one to the third component and divide by two. We find one tenth.
+509|The two amplitudes are the roots of the two probabilities. Their signs are opposite, because the first component is negative.
+510|We multiply the matrix by the state, and the same state comes out, with minus four in front. The answer is correct.
+511|What do the opposite signs mean? The coupling here is positive. If the signs are opposite, the coupling lowers the energy. If they are equal, it raises it.
+512|We ask the computer. We choose states at random and lower the energy of each. They all meet at one point of the sphere: opposite to the vector d.
+513|The second question is short: two states, and the probability of finding one in the other is one quarter. What is the angle between their vectors on the sphere?
+514|We add one to the cosine and divide by two. This is the probability. So the cosine is minus one half, and the angle is 120 degrees.
+515|Between the two states themselves there are only sixty degrees. The angle on the sphere is twice the angle between the states. This doubling is the subject of problem six.
+601|Problem six. A neutron moves at about 2200 metres per second and crosses a magnet two centimetres long. Which field turns its spin through two full turns?
+602|We know that the Bloch vector rotates about the field, at a rate proportional to it. For the neutron, each gauss gives about three thousand turns per second.
+603|Question: how many gauss do we need?
+604|We begin with the time of the crossing. We divide the length by the speed: about nine millionths of a second.
+605|Two turns in this time mean 217 thousand turns per second. We divide that by what one gauss gives.
+606|We find seventy-five gauss. This is an ordinary field, close to that of a fridge magnet.
+607|Now we doubt. Do all neutrons have the same speed? No. The slow one stays in the field longer, so its spin turns more.
+608|The difference in the angle is the angle itself times the difference of speed over the speed. So it grows with the number of turns.
+609|Question: what happens to the interference when the number of turns is large?
+610|At one field, some neutrons are at the maximum and others at the minimum. The highest and the lowest approach each other, and the contrast of the fringes falls.
+9610|The fringe contrast.
+611|We sum over the distribution of speeds. The contrast comes out as a negative exponential that contains the square of the number of turns.
+612|We ask the computer. We send two hundred thousand neutrons, each with a random speed, and count those that arrive.
+613|After two turns the oscillation is clear. After tens of turns it fades. The points lie on the curve.
+614|Each neutron still interferes with itself. But the phases have become different, so the sum shows no interference. This is called
+9614|dephasing.
+701|The last problem. The vector d has three parameters: x, y and z. We join the first two in one complex number, called zeta.
+702|The first two components of the vector are the square of zeta. The third is z. So the two levels touch at zero.
+703|Question: how many times does the vector d cover the sphere of directions around this point?
+704|From the bottom of the ball to its top, the third component rises with z. So the vector moves from pole to pole, once.
+705|And when we go once around the axis, the square of the complex number goes round twice. This is from Lecture 1.
+706|The short way of problem one gives the answer. The number is two.
+707|Now we change the material a little. We add a small number c to the square of zeta. Where do the levels touch?
+708|All three components must vanish. z equals zero, and the square of zeta equals minus c. This equation has two roots. The point has become two points!
+709|And the number around each? Close to the root, the square of zeta changes linearly. So the vector d goes round once.
+710|Both signs are positive, because the determinant is the square of a length. Each point has one, and the sum is still two.
+711|We ask the computer. We surround each point with a ball and add up the areas. Then we change c, and the two points move.
+712|One, and one. And around both together two, always. The point splits, and the number is conserved.
+713|That is why we find a point of number two in a material only if a symmetry forbids this change. For example, a crystal that looks the same after a quarter turn.
+714|We shall meet these points inside crystals in Lecture 23. There they get a name: Weyl points.
+801|Seven problems. What do we take with us? Three habits.
+802|The first: before we integrate, we count. The winding number and the difference of two heights gave us the answer in problem one and in problem seven.
+803|The second: we measure in the unit that the material sets. The answer then becomes one number for all materials.
+804|The third: when we write a new equation, we ask where we have seen it before. The helix in a field is a pendulum, and its solution is known.
+805|Four more problems are in the notes of the two lectures, together with their solutions.
+806|In the next session: the electron in the crystal, and the Berry phase. Try, make mistakes, then try once more.
