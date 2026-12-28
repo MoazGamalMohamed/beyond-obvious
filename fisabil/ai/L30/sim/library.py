@@ -3,25 +3,10 @@ Questions: TyDi QA, Arabic part (Clark et al., TACL 2020; Apache 2.0): 14 805 qu
 Library: these pages, and then pages of 100 words cut from the Arabic Wikipedia (dump of 1 November 2023, CC BY-SA), from articles whose title is not among the articles of the questions.
 A word is kept without vowel marks, with one spelling of alef, and without the small pieces that Arabic glues to it: و ف ب ك ل ال in front, ها ان ات ون ين يه ية ه ة ي behind (the "light10" rule of Larkey, Ballesteros & Connell, SIGIR 2002).
 OUT.npz: words (numbers of all pages one after another), start (where each page begins), qwords, qstart, gold (the right page of every question), n_train, surface forms in OUT_vocab.json."""
-import json, re, sys
+import json, sys
 import numpy as np, pyarrow.parquet as pq
-MARK = re.compile('[\u0610-\u061a\u0640\u064b-\u065f\u0670]'); WORD = re.compile('[\u0621-\u063a\u0641-\u064a]+|[0-9]+|[A-Za-z]+'); ALEF = str.maketrans('أإآٱ', 'اااا')
-FRONT = ('وال', 'بال', 'كال', 'فال', 'لل', 'ال'); BACK = ('ها', 'ان', 'ات', 'ون', 'ين', 'يه', 'ية', 'ه', 'ة', 'ي')
+from engine import stem, words                                                          # the same words as in the small search engine
 PAGES, SIZE = 1 << 18, 100
-
-
-def stem(w):
-    """light10: cut one و (if 3 letters remain), one article with its glued letter (if 2 remain), then the endings of the list, each once, if 2 letters remain"""
-    if not '\u0621' <= w[0] <= '\u064a': return w.lower()
-    if w[0] == 'و' and len(w) > 3: w = w[1:]
-    for p in FRONT:
-        if w.startswith(p) and len(w) >= len(p) + 2: w = w[len(p):]; break
-    for s in BACK:
-        if w.endswith(s) and len(w) >= len(s) + 2: w = w[:-len(s)]
-    return w
-
-
-def words(t): return WORD.findall(MARK.sub('', t).translate(ALEF))
 
 
 if __name__ == '__main__':

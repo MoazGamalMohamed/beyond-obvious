@@ -1,0 +1,35 @@
+# Lecture 30, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: كيف يعرف النموذج ما لم يتعلّمه؟ البحث والأدوات وحقن الأوامر | الذكاء الاصطناعي من الصفر، المحاضرة 30
+TITLE (en): How does a model know what it never learned? Search, tools and prompt injection | AI from Zero, Lecture 30 (in Arabic)
+
+تجمّدت أوزانه يوم انتهى تدريبه. ثمّ غيّر الباحثون المكتبة التي يبحث فيها، فتغيّر ما يعرفه، ولم يتغيّر فيه وزن واحد. فأين كانت معرفته؟ في هذه المحاضرة نبني آلة لا تعرف أحدًا، ونعلّمها القراءة وحدها. ونبرهن كم كلمة تكفي لنجد صفحة واحدة بين ملايين الصفحات، وكم حقيقة يحمل السهم الواحد قبل أن تضيع في الضجيج، ونمتحن ذلك في مكتبة من ربع مليون صفحة عربيّة بأسئلة كتبها ناس. ثمّ نعلّم الآلة متى تسأل، ولا معلّم لها إلّا المفاجأة. ونختم بأخطر سؤال: ماذا لو أمرتها الصفحة؟
+
+ملفّ المحاضرة، وفيه البراهين كلّها ومحرّك بحث عربيّ صغير كامل، ومسائل مع حلولها: https://fisabilalilm.com/ai/30/
+
+هذه المحاضرة الثلاثون من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من خليّة واحدة إلى نموذج لغويّ صغير تبنيه بنفسك. فيها التوليد المعزّز بالاسترجاع (retrieval-augmented generation, RAG)، ومعكوس تكرار المستند (inverse document frequency) ودرجة BM25، والتعلّم التباينيّ (contrastive learning)، والبحث الهجين (hybrid search)، واستدعاء الأدوات (tool calling)، وحقن الأوامر (prompt injection).
+
+ما تحتاج إليه: المحاضرات السابعة عشرة، والتاسعة عشرة، والعشرون، والثامنة والعشرون، والتاسعة والعشرون.
+
+المحطّات:
+{CHAPTERS}
+
+المصادر التي رجعنا إليها:
+P. Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS (2020), arXiv:2005.11401
+K. Spärck Jones, A statistical interpretation of term specificity and its application in retrieval, J. Documentation 28, 11 (1972)
+S. Robertson, H. Zaragoza, The Probabilistic Relevance Framework: BM25 and Beyond, Found. Trends Inf. Retr. 3, 333 (2009)
+V. Karpukhin et al., Dense Passage Retrieval for Open-Domain Question Answering, EMNLP (2020), arXiv:2004.04906
+J. H. Clark et al., TyDi QA: A Benchmark for Information-Seeking Question Answering in Typologically Diverse Languages, TACL 8, 454 (2020), arXiv:2003.05002
+L. S. Larkey, L. Ballesteros, M. E. Connell, Improving stemming for Arabic information retrieval, SIGIR (2002)
+O. Weller, M. Boratko, I. Naim, J. Lee, On the Theoretical Limitations of Embedding-Based Retrieval (2025), arXiv:2508.21038
+S. Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models, ICLR (2023), arXiv:2210.03629
+T. Schick et al., Toolformer: Language Models Can Teach Themselves to Use Tools, NeurIPS (2023), arXiv:2302.04761
+N. F. Liu et al., Lost in the Middle: How Language Models Use Long Contexts, TACL 12, 157 (2024), arXiv:2307.03172
+K. Greshake et al., Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (2023), arXiv:2302.12173
+E. Debenedetti et al., AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents, NeurIPS (2024), arXiv:2406.13352
+E. Debenedetti et al., Defeating Prompt Injections by Design (2025), arXiv:2503.18813
+
+الأسئلة من TyDi QA (رخصة Apache 2.0)، والصفحات من ويكيبيديا العربيّة (رخصة CC BY-SA 4.0). وكلّ عدد عن مكتبتنا وآلاتنا محسوب ببرامج المحاضرة.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الذكاء_الاصطناعي #تعلم_الآلة #محركات_البحث #بايثون #machinelearning #llm #rag #promptinjection

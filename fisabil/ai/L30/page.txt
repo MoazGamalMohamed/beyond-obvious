@@ -1,0 +1,17 @@
+title | ابحث ثمّ أجب: كيف يعرف النموذج ما لم يتعلّمه؟ | Search, then answer: how a model knows what it never learned
+question | تغيّرت مكتبة النموذج فتغيّر ما يعرفه، ولم يتغيّر فيه وزن واحد. فكيف يجد صفحة واحدة بين ملايين الصفحات؟ ومتى يبحث ومتى يكفيه ما عنده؟ وهل يصدّق كلّ ما في الصفحة؟ | The library of the model was exchanged and what it knows changed with it, while not one weight did. How does it find one page among millions? When does it search, and when is its own memory enough? Should it believe everything on the page?
+needs | المعلومات والإنتروبيا من المحاضرة التاسعة عشرة، والأسهم والانتباه من السابعة عشرة والعشرين، وقاعدة التقييم الصادقة وتقدير غود وتورينغ من الثامنة والعشرين، والعمق المتسلسل من التاسعة والعشرين | Information and entropy from Lecture 19, word arrows and attention from Lectures 17 and 20, the proper scoring rule and the Good–Turing estimate from Lecture 28, serial depth from Lecture 29
+result | الصفحة تعطي معلومة من خارج الآلة، ولا تعطيها الخطوات؛ وآلة من طابقين لا تعرف أحدًا تتعلّم أن تقرأ صفحة بأسماء لم ترها، وبطابق واحد لا تفعل إلّا أن تقول أكثر الشهور تكرارًا | The page brings information from outside the machine, which steps cannot do; a two-floor machine that knows nobody learns to read pages with names it never saw, while one floor only says the most common month
+result | قانون الكلمات: السؤال يشير إلى صفحة واحدة من N إذا زاد مجموع مفاجآت كلماته على ln N؛ ثلاث مكتبات من ألف صفحة إلى مئة ألف تقع على منحنى واحد بلا عدد نختاره | The law of words: a question points at one page of N when the surprises of its words add up to more than ln N; three libraries from a thousand to a hundred thousand pages fall on one curve with nothing fitted
+result | السهم الواحد يُقسَم بين حقائق الصفحة: لا يحمل أكثر من d/(2 ln N) منها، ولهذا يُقطّع الكتاب قطعًا قصيرة | One arrow is shared by the facts of a page: it carries at most about d/(2 ln N) of them, and this is why books are cut into short pieces
+result | المفاجأة تعلّم الآلة متى تسأل المكتبة: تطلبها في نحو سبعة أسئلة من كلّ مئة؛ والمجهولون ثمانية من كلّ مئة، كما توقّع غود وتورينغ من نصّ التدريب وحده | Surprise teaches the machine when to ask the library: about seven questions in a hundred, while eight in a hundred are about people it never met, as Good and Turing predict from the training text alone
+result | الصفحة معلومة لا أمر: خطّة كُتبت من كلام صاحبها وحده لا تغيّرها أيّ صفحة، كما فُصلت أوامر شبكة الهاتف عن أصوات الناس | A page is information and not an order: a plan written from the owner's words alone cannot be changed by any page, just as telephone networks moved their commands away from the voices
+contents | النصّ الكامل مع المبرهنات وبراهينها، والأشكال، ومسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with theorems and proofs, figures, problems with detailed solutions, a glossary with sources, references
+code | محرّك بحث عربيّ صغير كامل، والقارئة الصغيرة، وقانون الكلمات، وحدّ السهم الواحد، والآلة التي تقرّر وحدها متى تسأل، وكلّ الفحوص | A complete small Arabic search engine, the little reader, the law of words, the limit of one arrow, the machine that decides when to ask, and every check
+chapter | اللغز: من رئيس البيرو؟ | The puzzle: who is president of Peru?
+chapter | من خارج الآلة | From outside the machine
+chapter | كلمات السؤال | The words of the question
+chapter | سهم واحد | One arrow
+chapter | الحلقة | The loop
+chapter | هل نصدّق الصفحة؟ | Do we believe the page?
+chapter | السبّورة كلّها | The whole board
