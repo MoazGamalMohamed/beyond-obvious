@@ -1,0 +1,23 @@
+// s6.js: lines 601-610: the month of birth, p on one month and (1 - p) / 11 on the others; a library that is never wrong gives H(p) = -p ln p - (1 - p) ln((1 - p) / 11): 1.89, 0.56 at p = 0.5, 0.9, equal to the cost c = 1 at p = 0.80;
+// a library wrong with probability r, for a person never seen: I(r) = ln 12 - H(1 - r), equal to 1 at r = 0.35; both limits come out of counts of random draws
+import * as B from 'board'; import { K, M, A, put, q, at, on, cl, lerp, line, arrow, dot, ring, rrect, poly, alpha, group, num } from 'board';
+import { wr, pop, page, head, sumUp, plot, fn, pts, diam, hline, key, tick, pg, shelf, SIM, AN, RIGHT, WRONG, ONE, RARE, SEC, SOFT } from './kit.js';
+const P = 5, H = p => (p > 0 ? -p * Math.log(p) : 0) - (p < 1 ? (1 - p) * Math.log((1 - p) / 11) : 0), INF = SIM.ask.info, RS = [0, .1, .2, .3, .4, .5, .6], S = SIM.ask.S;
+const months = (x0, y0, k) => { for (let i = 0; i < 12; i++) { const u = cl(k * 12 - i); if (u <= 0) continue; const h = (i === 4 ? 300 : 27) * u; rrect(x0 - i * 62 - 46, y0 - h, 46, h, 5, i === 4 ? AN : ONE); } };
+const task = () => { page(P, null); head(6, A`متى نسأل المكتبة؟`, '601'); months(980, 700, q('601', 'w9', 1.6)); wr(M`p`, 980 - 4 * 62 - 23, 375, 60, '601', 'w13', { al: 'c', c: AN }); wr(A`شهور الميلاد`, 610, 780, 48, '601', 'w18', { al: 'c', c: K.s });
+  shelf(300, 930, 220, 160, pop('602', 'w2'), { R: 2 });
+  wr(A`شهر واحد باحتمال {m|p}، وغيره {m|\frac{1-p}{11}}`, 1820, 350, 52, '601', 'w10'); wr(A`تكلفة السؤال: {m|c=1}، باللوغاريتم الطبيعيّ`, 1820, 480, 52, '602', 'w4', { c: RARE });
+  wr(A`مكتبة لا تخطئ: عند أيّ {m|p} نتوقّف عن السؤال؟`, 1820, 640, 50, '603', 'w1', { c: AN }); wr(A`ومكتبة تخطئ باحتمال {m|r}، والنموذج لا يعرف شيئًا:`, 1820, 890, 50, '603', 'w12', { c: AN }); wr(A`عند أيّ {m|r} لا تستحقّ تكلفتها؟`, 1820, 980, 50, '603', 'w23', { c: AN }); };
+const solve = () => { page(P, null);
+  const F = plot(230, 300, 780, 580, [0.4, 1, 0, 2.2], { gx: [[0.4, M`0.4`], [0.6, M`0.6`], [0.8, M`0.8`], [1, M`1`]], gy: [[0, M`0`], [1, M`1`], [2, M`2`]], x: M`p`, y: M`H(p)`, z: 36 });
+  fn(F, H, .4, .9999, q('604', 'w13', 1.6), ONE); hline(F, 1, RARE, q('605', 'w20', .8)); pts(F, [[.5, S['0.5']], [.9, S['0.9']]], q('605', 'w3', 2.5), AN, { full: true }); diam(F.X(.795), F.Y(1), 22, AN, pop('605', 'w23')); key(A`التكلفة {m|c}`, 520, 700, RARE, pop('605', 'w20'), 40);
+  wr(A`مكتبة لا تخطئ تعطينا كلّ ما نجهل:`, 1820, 320, 52, '604', 'w2', { c: K.s }); wr(M`H(p)=-p\ln p-(1-p)\ln\frac{1-p}{11}`, 1820, 440, 52, '604', 'w11', { al: 'r', c: ONE });
+  wr(A`{m|H(0.5)=1.9}: نسأل`, 1820, 610, 58, '605', 'w1', { c: RIGHT }); wr(A`{m|H(0.9)=0.56}: لا نسأل`, 1820, 710, 58, '605', 'w9', { c: WRONG }); wr(M`H(p)=c\ \Rightarrow\ p=0.80`, 1820, 860, 64, '605', 'w20', { al: 'r', c: AN }); };
+const errs = () => { page(P, null);
+  const F = plot(230, 300, 780, 580, [0, .62, 0, 2.6], { gx: [[0, M`0`], [0.2, M`0.2`], [0.4, M`0.4`], [0.6, M`0.6`]], gy: [[0, M`0`], [1, M`1`], [2, M`2`]], x: M`r`, y: M`I(r)`, z: 36 });
+  fn(F, r => Math.log(12) - H(1 - r), 0, .62, q('607', 'w1', 1.4), SEC); hline(F, 1, RARE, q('607', 'w9', .8)); diam(F.X(.349), F.Y(1), 22, AN, pop('607', 'w14')); pts(F, RS.map(r => [r, INF[r === 0 ? '0.0' : String(r)]]), q('609', 'w3', 1.6), SEC, { full: true, r: 12 }); key(A`التكلفة {m|c}`, 990, 600, RARE, pop('607', 'w9'), 40);
+  wr(A`قبل الصفحة: {m|\ln12=2.5}`, 1820, 320, 56, '606', 'w4'); wr(A`وبعدها نثق بها بقدر {m|1-r}`, 1820, 410, 56, '606', 'w12'); wr(M`I(r)=\ln12-H(1-r)`, 1820, 520, 60, '607', 'w1', { al: 'r', c: SEC }); wr(A`المعلومات المتبادلة`, 1820, 600, 48, '607', 'w4', { c: K.s });
+  wr(M`I(r)=c\ \Rightarrow\ r=0.35`, 1820, 700, 62, '607', 'w9', { al: 'r', c: AN }); wr(A`شرط: أن نقول {m|\frac23}، لا {m|1}`, 1820, 820, 54, '608', 'w14', { c: RIGHT });
+  wr(A`من العدّ وحده: {m|0.80} و{m|0.35}`, 1820, 960, 50, '609', 'w7', { c: K.s }); if (on('609', 'w18')) tick(1080, 945, 64, q('609', 'w18', .5)); };
+const sum6 = () => { page(P, null); [0, 1, 2].forEach(i => pg(1260 - i * 300, 500, 190, 250, 1, { s: 5 + i, c: i === 1 ? WRONG : RIGHT })); sumUp(A`قيمة السؤال بقدر ما نجهل`, A`النموذج المعاير يعرف متى يسأل، وكم يثق بما قرأ`, '610', 'w3', 'w8'); };
+export const s6 = [{ n: 'task6', from: '601', f: task }, { n: 'solve6', from: '604', f: solve }, { n: 'errs6', from: '606', f: errs }, { n: 'sum6', from: '610', f: sum6 }];

@@ -1,0 +1,68 @@
+1|A model errs in two steps out of a hundred: how often is its answer right after thirty steps? And a library is wrong on one page in three: should we ask it?
+2|These are two of six problems: three about reasoning step by step, and three about searching a library.
+3|After each question, pause the video and try on your own. Then we solve it together, step by step.
+101|The first problem. We return to the game of cups of Lecture 29: five cups, and a ball under one of them. The model writes its place after every swap.
+102|It errs in a single step with probability epsilon: two hundredths. When it errs, it writes one of the four other cups at random. The number of steps is k, thirty.
+103|What is the probability that all the steps are right? And that the last answer is right? And how small must epsilon be for the last to be right ninety times in a hundred? Pause, and try.
+104|The solution. One step is right with probability one minus epsilon. All the steps are right with this probability to the power k: ninety-eight hundredths, to the thirty. That is about fifty-five hundredths.
+105|But the last answer may be right by coincidence. We describe the step like this: with probability lambda it keeps the place, and otherwise it picks one of the five cups at random.
+106|A random pick is right one time in five. So lambda is one minus five quarters of epsilon: ninety-seven and a half hundredths.
+107|So the probability that the last is right: a fifth for guessing, plus four fifths times lambda to the k. That is fifty-seven hundredths. So in three attempts out of a hundred, coincidence saved an answer whose steps hold an error.
+108|For ninety hundredths: lambda to the thirty equals seven eighths. So epsilon is thirty-five ten-thousandths: one error in every two hundred and eighty steps.
+109|By a second way, we played a million games, and swapped the cups one swap at a time. All steps right: fifty-four and a half hundredths. The last right: fifty-seven.
+110|To sum up: small errors accumulate along the chain. And the longer the chain, the more accurate every step must be.
+201|The second problem. We ask the model the same question n times, and take the most frequent answer. The right answer has probability p, forty hundredths. One particular wrong answer has probability s. The rest are many scattered answers that do not repeat.
+202|How many attempts are enough for the right one to win ninety-nine times in a hundred, if s is thirty hundredths? And if it is twenty? Pause, and try.
+203|The solution. We follow the difference: the votes of the right answer, minus the votes of the wrong one. Every attempt raises it by one with probability p, and lowers it by one with probability s.
+204|So the mean of the difference after n attempts is n times p minus s. And its variance: n times p plus s, minus the square of p minus s.
+205|The central limit theorem makes its distribution normal. For the difference to be positive ninety-nine times in a hundred, its mean must be two and a third standard deviations away from zero.
+206|We square, and out comes n: five and four tenths, times the variance of a single attempt, over the square of the difference of the two probabilities. If s is thirty: about three hundred and seventy attempts. If it is twenty: only about seventy-six.
+207|The physical meaning: this is a random walk with drift. The drift grows like n, and the spread like the square root of n. So the drift wins in the end.
+208|But it wins in its own direction. If the right answer has thirty, and the wrong one forty, a single attempt is right thirty times in a hundred, and a vote of three hundred and seventy is right once in a hundred!
+209|By a second way, the computer ran two hundred thousand votes, and searched for the smallest number that is enough: three hundred and seventy-six, and seventy-eight.
+210|To sum up: what matters is not how often the model is right, but by how much the right answer exceeds the strongest error. Voting strengthens the most likely answer, right or wrong.
+301|The third problem. Two answers: the first has a reward of eleven, and the second ten. The model picks the first with probability p, eighty hundredths. And p is the sigmoid of one parameter, z.
+302|We estimate the policy gradient from each attempt alone: the reward r minus the baseline, times the derivative of the logarithm of the probability of what it picked.
+303|What is the mean of this estimate, and what is its standard deviation, if the baseline is zero? And if it is the mean reward? And what is the best baseline? Pause, and try.
+304|The solution. The derivative of the logarithm of the probability: for the first, one minus p, a fifth. For the second, minus p: minus four fifths. And their mean is zero.
+305|So if we subtract a constant from the reward, the mean of the estimate does not change. It is always p times one minus p, times the difference of the two rewards. Sixteen hundredths.
+306|Without a baseline, the first answer gives two and a fifth, and the second minus eight. A small mean between two large numbers. The standard deviation is four point zero eight.
+307|So for the noise to come down to the size of the signal, we need about six hundred and fifty attempts. With the mean reward, ten and eight tenths, the deviation falls to twenty-four hundredths. Then two or three attempts are enough.
+308|And the best? We differentiate the variance with respect to the baseline. Out comes a mean of the reward, in which the weight of each answer is its probability times the square of its derivative: ten and a fifth.
+309|There both answers give the same estimate: sixteen hundredths. So the variance is zero! This is a special case of two answers. With more answers, the variance shrinks but does not vanish.
+310|By a second way, we drew a million attempts, and tried two hundred baselines: the same mean, and the least variance at ten and a fifth.
+311|To sum up: the baseline does not change the direction of learning, it removes its noise. The model learns not from the reward itself, but from its excess over what was expected.
+401|The fourth problem. A library of N pages: a quarter of a million. Our question has three words. "University" is on one page in fifteen. "Founded" is on one page in fifty. And "Heidelberg" is on only eighty-eight pages.
+402|How many other pages carry the first two words by coincidence? And are the three words enough to find our page alone? Pause, and try.
+403|The solution. The surprisal of a word: the logarithm of the number of all pages, over the number of pages that hold the word. For the first, two and seven tenths. For the second, three and nine tenths. For the third, about eight.
+404|What is needed is the logarithm of N: twelve and four tenths. The first two words sum to six and six tenths, and are not enough: three hundred and thirty-three other pages carry them both.
+405|With all three: fourteen and six tenths. So the excess over what is needed, x, is two and a tenth. And the mean number of other pages: e to the minus x, twelve hundredths.
+406|So the probability that there is no other page, from the Poisson distribution: e to the minus this number. Eighty-nine hundredths.
+407|But words are not always independent. Suppose that half of the pages with Heidelberg hold the word university. Then after Heidelberg, the word university adds only the logarithm of two: seven tenths.
+408|So the sum falls to twelve and a half, and the excess to about a tenth. The probability that our page is alone falls from eighty-nine to forty-one hundredths.
+409|By a second way, we spread the words at random over a quarter of a million pages, and counted. Three hundred and thirty-three pages for the two words. And our page is alone in eighty-nine hundredths.
+410|To sum up: one rare word helps more than two common ones. And a word that we expect from its neighbour adds only a little.
+501|The fifth problem. A library of a million pages, and every page has one vector of one thousand and twenty-four dimensions, of length one. The page holds m facts, which share this vector.
+502|How many facts does the vector carry before they are lost in the noise of the other pages? How many remain if the pages become a million million? And a book of one thousand five hundred facts: how many vectors does it need? Pause, and try.
+503|The solution. The signal is the inner product of the question with the vector of its page: one over the square root of m. The noise is the largest inner product among the other pages: the square root of two log N over d.
+504|The signal shows if it is larger than the noise. We square and invert: m less than d, over two log N. The logarithm of a million is thirteen and eight tenths. So m is thirty-seven facts.
+505|A million million only doubles the logarithm. So the vector carries half the facts: eighteen. We multiplied the library by a million, and divided the capacity by two.
+506|And the book? One thousand five hundred over thirty-seven: forty-one vectors. So we cut the book into at least forty-one passages.
+507|By a second way, we drew a million random vectors, and searched them for our page. With ten facts we always find it. With thirty-seven, two times in three. With seventy-five, nine in a hundred.
+508|So the limit is not a wall, but a region in which the probability falls. If we want to find the page almost always, we put in half this number or less.
+509|To sum up: the capacity of a vector grows with the number of its dimensions, and falls slowly with the size of the library. That is why we cut long texts.
+601|The sixth problem. We ask the model for the month in which a person was born. It gives one month the probability p, and shares the rest equally among the eleven other months. And it is calibrated.
+602|Asking the library has a cost c: one unit of information, with the natural logarithm. So we ask it if it gives us more than that.
+603|If the library is never wrong, at what p do we stop asking? And if it is wrong with probability r, and the model knows nothing about the person, at what r is it not worth its cost? Pause, and try.
+604|The solution. A library that is never wrong removes all that we do not know. So it gives us the entropy H: minus p log p, minus one minus p, times the logarithm of one minus p over eleven.
+605|If p is a half: one and nine tenths, so we ask. If it is ninety hundredths: fifty-six hundredths, so we do not. It equals the cost at about eighty hundredths.
+606|And the library that errs? Before it, what we do not know is the logarithm of twelve: about two and a half. After it, we give the written month only one minus r, and share r among the rest.
+607|The difference of the two is the mutual information between the page and the truth. It falls to the cost when r is thirty-five hundredths.
+608|So a library that is wrong on one page in three is worth asking, for whoever knows nothing. But on one condition: that they say they are two thirds sure, not fully sure.
+609|By a second way, we drew millions of people and pages, and computed the information from the counts alone. The same two limits came out: eighty hundredths, and thirty-five.
+610|To sum up: a question is worth as much as what we do not know. A calibrated model knows when to ask, and how far to trust what it read.
+701|Six problems, and one thread. In the first three we studied how the model reasons: errors that accumulate, a vote that strengthens the most likely answer, and a baseline that removes the noise.
+702|In the other three we studied how it brings in what it does not know: words that find the page, a vector that has a capacity, and a question that has a cost.
+703|As usual, we checked every answer by a second way: we played a million games, ran two hundred thousand votes, and drew a million vectors.
+704|And in the file of every lecture there are more problems, with their full solutions.
+705|And in Lecture 31 we move from words to pictures. How does the model draw a new picture out of pure noise? Until we meet again.

@@ -1,0 +1,46 @@
+# Problem video 14 (Lectures 29, 30), texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: الاستدلال والبحث: ستّ مسائل محلولة | الذكاء الاصطناعي من الصفر، مسائل 14
+TITLE (en): Reasoning and search: six problems, Lectures 29-30 | AI from Zero, Problems 14 (in Arabic)
+
+نموذج يخطئ في خطوتين من كلّ مئة: كم مرّة يصحّ جوابه بعد ثلاثين خطوة؟ ومكتبة تخطئ في صفحة من كلّ ثلاث: هل نسألها؟ ستّ مسائل محلولة خطوة خطوة، وكلّ جواب نفحصه بطريق ثانٍ.
+
+بعد كلّ سؤال أوقفوا الفيديو وجرّبوا وحدكم.
+
+المسائل:
+1. الأخطاء في سلسلة الخطوات: احتمال أن تصحّ الخطوات كلّها، واحتمال أن يصحّ الجواب الأخير (chain of thought, error accumulation)
+2. كم محاولة للتصويت؟ مشي عشوائيّ فيه انجراف، ومتى يضرّ التصويت (self-consistency, majority vote)
+3. خطّ الأساس: المتوسّط نفسه، والضجيج أقلّ (policy gradient, baseline, variance reduction)
+4. أيّ الكلمات تجد الصفحة؟ مجموع المفاجآت مقابل لوغاريتم عدد الصفحات (surprisal, inverse document frequency)
+5. كم حقيقة في متّجه واحد؟ الإشارة والضجيج بين مليون صفحة (embedding capacity, dense retrieval)
+6. متى نسأل المكتبة؟ قيمة السؤال بقدر ما نجهل (mutual information, tool calling)
+
+المحطّات:
+{CHAPTERS}
+
+كلّ عدد محسوب ببرنامج الفيديو. المصادر: Wei et al. 2022, Chain-of-Thought Prompting Elicits Reasoning in Large Language Models; Wang et al. 2023, Self-Consistency Improves Chain of Thought Reasoning in Language Models; Williams 1992, Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning; Spärck Jones 1972, A Statistical Interpretation of Term Specificity and Its Application in Retrieval; Weller et al. 2025, On the Theoretical Limitations of Embedding-Based Retrieval; Schick et al. 2023, Toolformer.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Meditation Impromptu 02", "Gymnopedie No. 1", "Frost Waltz", "Long Note Two", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الذكاء_الاصطناعي #تعلم_الآلة #نماذج_اللغة
+
+=== EN ===
+A model errs in two steps out of a hundred: how often is its answer right after thirty steps? And a library is wrong on one page in three: should we ask it? Six problems, solved step by step. Every answer is checked in a second way.
+
+After every question pause the video and try it yourself.
+
+The problems:
+1. Errors along the chain of steps: the probability that all steps are right, and that the last answer is right (chain of thought, error accumulation)
+2. How many votes? A random walk with drift, and when voting harms (self-consistency, majority vote)
+3. The baseline: the same mean, less noise (policy gradient, baseline, variance reduction)
+4. Which words find the page? The sum of surprisals against the logarithm of the number of pages (surprisal, inverse document frequency)
+5. How many facts in one vector? Signal and noise among a million pages (embedding capacity, dense retrieval)
+6. When to ask the library: a question is worth what we do not know (mutual information, tool calling)
+
+Chapters:
+{CHAPTERS_EN}
+
+Every number is computed by the program of the video. Sources: Wei et al. 2022; Wang et al. 2023; Williams 1992; Spärck Jones 1972; Weller et al. 2025; Schick et al. 2023.
+
+Music: Kevin MacLeod (incompetech.com), "Meditation Impromptu 02", "Gymnopedie No. 1", "Frost Waltz", "Long Note Two", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#artificialintelligence #machinelearning #languagemodels
