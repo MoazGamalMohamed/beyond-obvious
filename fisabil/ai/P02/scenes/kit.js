@@ -1,9 +1,9 @@
-// kit.js: problem video 2. The six problems as a chain, and the drawings borrowed from Lectures 3 and 4 (first arrow red, second green, slope gold, downhill green)
+// kit.js: problem video 2. The six problems as a chain, and the drawings borrowed from Lectures 3 and 4 (first vector red, second green, gradient gold, minus the gradient green)
 import * as B from 'board'; import { setChain, wr, fade, pop } from 'kit'; import { K, A, M, put, line, arrow, dot, rrect, alpha, cl, num, group } from 'board';
 export * from 'kit';
 export { RL, GL, YES, NO, BAD, OK, DARK, PAPER, INK, w, digit, wmap, SIM, CU, ST, SL, DN, mat, plot, curve, person, X } from '../../L04/scenes/kit.js';
 import { BAD } from '../../L04/scenes/kit.js';
-setChain([A`آلة من تجربتين`, A`مرآتان`, A`لون دالتون`, A`كم خطوة؟`, A`أفضل خطوة`, A`عَصَبون ينفجر`]);
+setChain([A`مصفوفة التحويل`, A`انعكاسان متتاليان`, A`الفضاء الصفريّ`, A`عدد الخطوات`, A`أفضل معدّل تعلّم`, A`حدّ الاستقرار`]);
 // the head of a problem: its number in a gold disc and its name
 export const head = (n, m, id) => { const k = pop(id, 'w1', .5); if (k > 0) { dot(1790, 190, 52 * k, K.y); num(n, 1790, 215, 78 * k, { al: 'c', c: '#22303a' }); } wr(m, 1705, 215, 88, id, 'w2', { c: K.y }); };
 export const ask = (m, y, id, f, o = {}) => { const p = fade(id, f); if (p <= 0) return; alpha(p, () => rrect(1836, y - 40, 12, 56, 6, o.c || K.y)); wr(m, 1810, y, o.z ?? 66, id, f, { c: K.w }); };

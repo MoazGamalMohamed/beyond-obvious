@@ -1,90 +1,99 @@
-1|Last time we got into the water together. Today we swim a little further.
-2|Six problems from the third and fourth lectures. Three on matrices, and three on gradient descent.
-3|Among them a mirror that shows you your true face, and a machine that learns well, then explodes in front of you.
+1|In the first problem video we solved problems on the neuron and on vectors. Today we solve problems of the third and fourth lectures.
+2|Six problems: three on matrices, and three on gradient descent.
+3|In one of them we find out why two perpendicular mirrors show us our faces as other people see them. In the last one there is a neuron whose error falls at first, then grows without bound, and we find the reason.
 4|The rule is the same. After every question, pause the video and try with paper and pencil. Then we solve it together.
-101|Problem one. A closed linear machine. We gave it the first basis vector.
-151|Out came two and one.
-102|We gave it the second, and out came minus one and three. Two experiments, no more.
-103|Where does the vector three, two go? And how many times larger do areas become?
-104|And a question in reverse: zero and seven came out of the machine. What went in? Pause and try.
-105|The solution. We write what came out in two columns. This is the matrix of the machine, because its columns are what comes out of the basis vectors.
-106|Three and two means: three steps along the first vector and two along the second. And a linear machine keeps the linear combination.
-107|So the answer is three times the first column plus twice the second. Six minus two: four. Three plus six: nine.
-108|The area comes from the determinant: two times three, minus one times minus one. Six and one: seven. Every area grows seven times.
-109|The determinant is not zero, so nothing was lost on the way. We can go back.
-110|We look for two numbers. The first row: twice the first minus the second equals zero. So the second is twice the first.
-111|The second row: the first, plus three times the second, is seven. That is seven times the first is seven. The first is one and the second is two.
+101|Problem one. A linear transformation whose matrix we do not know.
+151|The output was two and one.
+102|We applied it to the second, and the output was minus one and three. This is all we know.
+152|We applied it to the first basis vector.
+103|What is the output of the vector three and two? And how many times larger do areas become?
+104|The third question goes the other way: the output is zero and seven. What was the input? Pause the video and try.
+105|The solution. We write the two outputs as two columns. This is the matrix of the transformation, because its columns are the outputs of the basis vectors.
+106|The vector three and two is a linear combination: three times the first basis vector, plus two times the second. And a linear transformation keeps the linear combination.
+107|So the output is three times the first column plus twice the second. Six minus two: four. Three plus six: nine.
+108|For the areas we compute the determinant.
+158|Two times three, minus one times minus one. Six and one: seven. So every area becomes seven times larger.
+109|The determinant is not zero, so the inverse exists.
+159|So we can compute the input from the output.
+110|We look for the two components of the input: x one and x two. The first equation: twice x one, minus x two, equals zero. So x two is twice x one.
+111|The second equation: x one, plus three times x two, equals seven. That is, seven times x one equals seven. So the value of x one is one, and the value of x two is two.
 112|We check: the first column once and the second twice. Two minus two: zero. One plus six: seven. Correct.
-113|What to keep: to know a linear machine completely, we do not open it. It is enough to see what it does to the basis vectors.
-201|Problem two. Raise your right hand in front of a mirror. You see an image that raises its left.
-202|Now we put two mirrors at a right angle and look into the corner between them. The image raises its right hand! This is how people see us. Why?
-203|Prove more than that: any two mirrors, one after the other, are a rotation. By what angle? Pause and try.
-204|The solution. We do not need to multiply matrices. It is enough to follow the angle of one vector. We draw it as an arrow at the angle alpha.
-205|The mirror is a line at the angle phi. The arrow and its image are equally far from it, so phi is in the middle between them.
+113|To sum up the problem: to know the whole linear transformation, it is enough to know the outputs of the basis vectors.
+201|Problem two. Raise your right hand in front of a mirror. In the image you see a person who raises the left hand.
+202|Now we place two perpendicular mirrors and look into the corner between them. We see a person who raises the right hand! This is how people see us. Why?
+203|Prove more than that: two reflections, one after the other, equal one rotation.
+253|What is the angle of this rotation? Pause the video and try.
+204|The solution. We do not need to multiply matrices. We take any vector and follow its angle. We draw it as an arrow at the angle alpha.
+205|The mirror is a line at the angle phi. The vector and its image are on its two sides, at equal angles. So phi is the average of the angles of the vector and its image.
 206|So the two angles add up to twice phi. The image is at twice phi minus alpha. Look at the sign of alpha: it flipped!
-207|That is what a mirror does: whoever turns clockwise has an image that turns the other way. That is why right becomes left.
-208|Then the second mirror. We use the same rule again: twice the second phi, minus what came to us.
-209|We open the bracket. Alpha comes back with a plus sign, together with twice the difference between the mirrors.
+207|This is what a reflection means: if the vector turns clockwise, its image turns the other way. That is why a right hand becomes a left hand.
+208|Then the second mirror. We apply the same rule: twice the second phi, minus the angle of the first image.
+209|We expand the brackets. The sign of alpha becomes positive again, and with it comes twice the difference between the angles of the two mirrors.
 210|So every vector turned by the same angle, and its length did not change. This is a rotation, by twice the angle between the mirrors. That is what we had to prove.
-211|Check it with the determinant. Every mirror has determinant minus one. Minus times minus is plus, as for a rotation.
-212|The corner at home: the angle is ninety degrees, so the rotation is one hundred and eighty. You went behind the mirror, then turned round to face yourself.
-213|What to keep: before you multiply matrices, ask what they do to one vector.
-301|Problem three. We return to Dalton. There is a colour on the screen: red three, green two, blue one.
-302|Which are all the colours that look to him exactly like this one? And remember: a lamp cannot give negative light. Pause and try.
-303|
-304|So the difference between the two colours is a vector that the matrix sends to zero. We call it k and look for it.
-305|The second row: eight times the blue is zero. So the blue does not change.
-306|The first: five times the red plus four times the green is zero. So if the red grows by four, the green falls by five.
-307|Any other vector that it sends to zero is a multiple of this one. So all the colours lie on one line: our colour plus t times k.
-308|Now the screen. The red is three plus four t, and it cannot go below zero. So t is not less than minus three quarters.
-309|The green is two minus five t. So t is not more than two fifths. The line became a segment with two ends.
-310|At the first end there is no red at all, and at the second no green. We see green and red. To him the whole segment is one colour.
-311|How much does he miss? Our middle cone says: fourteen minus twenty-one t.
-312|From about thirty to less than six. A large difference, and he does not know of it.
-313|What to keep: if the matrix sends a vector to zero, a whole line of colours becomes one colour. The set of these vectors is called the null space.
-401|We move on to going downhill. Problem four is on the simplest valley: the output is the square of the parameter, and the bottom is at zero.
-451|The parameter is the number that the descent changes.
-402|We always step by minus eta times the derivative. With eta one tenth, how many steps are enough to come a thousand times closer?
-403|And more important: which eta gets us there, and which never does? Pause and try.
-404|The solution. The derivative of the square is twice the number. The new place is the old one, minus eta times twice the old one.
-405|We take out the common factor. We find that every step multiplies by one number that never changes: one minus twice eta.
-406|After k steps we multiply by it k times. With eta one tenth the number is eight tenths. Every step keeps eighty out of every hundred.
+211|We check with the determinant. The determinant of each reflection is minus one. The determinant of two transformations in a row is the product of the two determinants: one, like the determinant of a rotation.
+212|For the two perpendicular mirrors the angle between them is ninety degrees, so the angle of the rotation is one hundred and eighty: half a turn about the line where the two mirrors meet. And a rotation does not make a right hand left.
+213|To sum up the problem: to know the result of two transformations in a row, we take any vector and follow it through the first, then through the second.
+301|Problem three. We return to Dalton's eye, which lacks the middle cone. There is a colour on the screen: the brightness of red is three, of green two, and of blue one.
+302|Which colours can Dalton not tell apart from this one? And remember: the brightness of a lamp cannot be negative. Pause the video and try.
+303|The solution. We write the matrix of his eye: two rows instead of three, because it has only two cones. We want two colours that have the same output.
+304|So the difference between the two colours is a vector that the matrix turns into the zero vector. We call it k, and look for it.
+305|The second row: eight times the blue component equals zero. So the blue component is zero, and the brightness of blue does not change.
+306|The first row: five times the red component, plus four times the green component, equals zero. So if red grows by four, green falls by five.
+307|Every other vector that it turns into the zero vector is a multiple of this one. So all the colours lie on one straight line: our colour, plus t times k, where t is any number.
+308|Now the condition of the screen. The brightness of red is three plus four t, and it cannot be negative. So t is not less than minus three quarters.
+309|The brightness of green is two minus five t. So t is not more than two fifths. The possible colours form a line segment with two ends.
+310|At the first end the brightness of red is zero, and at the second the brightness of green is zero. We see the two ends as two different colours. Dalton sees the whole segment as one colour.
+311|What is the difference that he does not see? We compute the response of our middle cone: fourteen, minus twenty-one times t.
+312|It changes from about thirty to less than six. A large difference, and no cone in Dalton's eye measures it.
+313|To sum up the problem: if the matrix turns a non-zero vector into the zero vector, then a whole line of inputs has one output. All the vectors that become the zero vector are together called the null space.
+401|We turn to gradient descent. Problem four is about the simplest function: the output is the square of the parameter, and the minimum is at zero.
+451|The parameter is the number that gradient descent changes.
+402|In every step we subtract eta times the derivative from the parameter. Eta is the learning rate.
+452|The first question: eta is one tenth. After how many steps is the parameter less than one thousandth of its first value?
+403|The second: which values of eta take us to the minimum, and which never do? Pause the video and try.
+404|The solution. The derivative of the square is twice the parameter. So the new parameter is the old one, minus eta times twice the old one.
+405|We take out the common factor. We find that every step multiplies the parameter by a constant factor: one, minus twice eta.
+406|After a number of steps we have multiplied by this factor the same number of times. Eta is one tenth, so the factor is eight tenths. That is, every step keeps eighty out of every hundred.
 407|We want less than one part in a thousand. Thirty steps are not enough, and thirty-one are.
-408|The second question is all in this number. If its size is less than one, we arrive. Otherwise we do not.
-409|Eta one half: the number is zero. We arrive in a single step!
-410|Larger than one half: the number is negative. We jump to the other side of the valley, but we still get closer.
-411|Eta one: the number is minus one. We jump between the two sides for ever and never go down.
-412|And above one, every jump is longer than the one before. Going down became an explosion! Remember this, we shall see it soon.
-413|What to keep: a small step is slow and a large one is dangerous. Between them is the stability limit, and it is set by how strongly the valley curves.
-501|Problem five. The bowl of Lecture 4, and we stand at one, one. The gradient is two and four.
-502|We have one step against the gradient. How long should it be, to reach the lowest place we can?
-503|Then compute the gradient where you arrived and compare it with the old one. You will find a surprise. Pause and try.
-504|The solution. After the step the first parameter is one minus two eta, and the second is one minus four eta.
-505|We put them into the equation, and the height becomes a function of one number. A question in two dimensions became a question in one.
+408|The same factor answers the second question. If its absolute value is less than one, the parameter approaches zero; otherwise it does not. So the condition is: eta between zero and one.
+409|Eta one half: the factor is zero. We reach the minimum in a single step!
+410|Between one half and one: the factor is negative. The sign of the parameter changes in every step, but it approaches zero.
+411|Eta one: the factor is minus one. The sign changes in every step, and the output never becomes smaller.
+412|Greater than one: the absolute value of the factor is greater than one, and the parameter moves away from zero in every step. This is called divergence.
+462|We shall see it again in problem six.
+413|To sum up the problem: if the learning rate is small, the descent is slow; if it is large, there is divergence. Between them is the stability limit. The larger the curvature of the function, the smaller this limit.
+501|Problem five. The function of the fourth lecture: the square of the first parameter, plus twice the square of the second. We are at one and one, and the gradient there is two and four.
+502|We have one step against the gradient. Which learning rate gives the smallest output after it?
+503|Then compute the gradient at the new point, and compare its direction with the direction of the old one. Pause the video and try.
+504|The solution. After the step the first parameter is one, minus twice eta. The second is one, minus four times eta.
+505|We put them into the function, and the output becomes a function of eta alone. We had two variables, and now we have one.
 506|The minimum is where the derivative is zero. We differentiate with the chain rule.
-507|The first bracket: twice it, times minus two. The second: four times it, times minus four.
-508|We add: seventy-two eta minus twenty. It is zero at five eighteenths. About twenty-eight hundredths.
-509|Before it the derivative is negative, and after it positive. So it really is the bottom of the valley, not the top of a hill.
-510|We arrive at four ninths and minus one ninth. The height is two ninths, and it was three. But it is not zero!
-511|And the surprise. The new gradient is eight ninths and minus four ninths. Its dot product with the old one is zero. A right angle!
-512|It is no accident. If the ground still had a slope in our direction, it would help to make the step longer or shorter. So the best step ends where there is no slope ahead.
-513|If we repeat it, we turn by a right angle every time. A zigzag path that comes closer to the centre and does not walk straight to it.
-514|What to keep: the best step now is not the best way. That is why we shall need smarter tricks in Lecture 8.
+507|The derivative of the first square: twice what is in the brackets, times minus two. The second square is multiplied by two, so its derivative is four times what is in the brackets, times minus four.
+508|We add: seventy-two times eta, minus twenty. This is zero at five over eighteen. About twenty-eight hundredths.
+509|Before this value the derivative is negative, and after it positive. So it is a minimum, not a maximum.
+510|We arrive at four ninths and minus one ninth. The output is now two ninths, and it was three. But the minimum is zero, so we have not reached it yet.
+511|The new gradient is eight ninths and minus four ninths. Its dot product with the old one is zero. So the angle between them is a right angle!
+512|This is no accident. The derivative with respect to eta is minus the dot product of the new gradient and the old one. At the best eta it is zero. So the two gradients are always perpendicular.
+513|If we choose the best eta in every step, the direction changes by a right angle every time. The path is a zigzag: it approaches the minimum, and does not head straight for it.
+563|The English name of this method is:
+514|To sum up the problem: the largest decrease in one step does not give the shortest way to the minimum. In the eighth lecture we learn faster methods.
 601|The last problem is on the computer. One neuron that tells two from three.
-602|Write its error and its gradient, and show it to the checker. Then go down fifty steps with three values of eta. Pause and try.
-603|The solution. Every picture is a row, with a one at its end for the bias. The target is one for a three and minus one for a two.
-604|
-605|And this is the gradient: twice the difference times the picture, then the average. One line that holds seven hundred and eighty-five derivatives.
-606|We do not trust it yet. We move one weight a step forward and a step back, and compare. The two numbers agree to the sixth decimal.
-607|Then we go down. With eta one hundredth: the error is sixteen hundredths, and ninety-six of every hundred are right.
-608|With four hundredths: faster and better. So we get greedy, and try five. The difference is very small.
-609|At first the error falls fast, as if all were well. After ten steps it rises. After fifty: three thousand!
-610|The neuron is now tossing a coin. Fifty out of every hundred. What happened?
-611|Remember problem four. There is a valley in every direction, and every valley has a number that multiplies each step. The valleys are not equal.
-612|In most of them we get closer, so the error falls at first. In the most sharply curved one the number went beyond minus one. The jumps grew there until they drowned everything else.
-613|We computed the limit: forty-six thousandths. Forty is below it, and fifty above. How do we compute it? In Lecture 8.
-614|What to keep: if learning explodes, do not blame the gradient first. Ask the checker, then make the step smaller.
-701|Six problems and six tricks. Ask the machine about the basis vectors. Follow one vector. Look for what gets lost.
-702|Ask by which number every step multiplies. Turn the question into one dimension. And do not trust a gradient the checker has not seen.
+602|Write its mean squared error and its gradient, and check the gradient with the central difference.
+652|Then apply fifty steps of gradient descent, with three values of eta. Pause the video and try.
+603|The solution. Every picture is a row of the matrix, with the constant input at its end for the bias. The wanted output is one for a three, and minus one for a two.
+604|This is the mean squared error in one line: the output minus the wanted one, squared, then averaged. One multiplication by the matrix gives the outputs of all the pictures together.
+605|And this is the gradient: twice the difference times the picture, then the average. One line of the program computes seven hundred and eighty-five derivatives.
+606|We check it before we use it. We increase one weight a little, then decrease it a little, and compute the central difference. The two numbers agree to the sixth decimal place.
+607|Then we apply gradient descent. Eta one hundredth: after fifty steps the mean squared error is sixteen hundredths, and the accuracy on the test pictures is ninety-six out of every hundred.
+608|Eta four hundredths: the error is thirteen hundredths, and the accuracy is ninety-seven. So the descent is faster. Now we try five hundredths. The difference between the two values is small.
+609|At first the error falls fast. Then, after about ten steps, it grows. After fifty steps it is about three thousand!
+610|The accuracy is fifty out of every hundred, like a random choice. What happened?
+611|Remember problem four: every step multiplies by a factor, and the factor depends on the curvature. Here the curvature is not the same in all directions. So every direction has its own factor.
+612|In all the directions except one, the absolute value of the factor is not greater than one. So the error falls at first.
+662|But in the direction of the largest curvature the factor is less than minus one. The error in this direction was very small at the beginning, but it grows with every step.
+613|We computed the stability limit of this neuron: forty-six thousandths. Four hundredths is below it, and five hundredths is above it. How do we compute it? In the eighth lecture.
+614|To sum up the problem: if the error grows during training, we first check the gradient with the central difference. If it is right, we make the learning rate smaller.
+701|Six problems, and six methods. We know the transformation from the outputs of the basis vectors. We follow one vector through two transformations in a row. We look for the null space.
+702|We ask by which factor every step multiplies. We reduce the problem to one variable. And we check the gradient before we use it.
 703|In the file of every lecture there are more problems, with their full solutions.
-704|In Lecture 5 we enter the laboratory. We learn the language of the computer and build our tools with our own hands. See you there.
+704|In the fifth lecture we write programs in Python, and we learn how the computer calculates, and when we can trust its results. See you there.

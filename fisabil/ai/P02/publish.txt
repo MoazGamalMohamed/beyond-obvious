@@ -1,18 +1,18 @@
 # Problem video 2 (Lectures 3 and 4), texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
-TITLE: ستّ مسائل محلولة سطرًا سطرًا: المصفوفات والتدرّج | الذكاء الاصطناعي من الصفر، مسائل 2
-TITLE (en): Six problems solved line by line: matrices and gradients | AI from Zero, Problems 2 (in Arabic)
+TITLE: ستّ مسائل محلولة خطوة خطوة: المصفوفات والنزول التدرّجيّ | الذكاء الاصطناعي من الصفر، مسائل 2
+TITLE (en): Six problems solved step by step: matrices and gradient descent | AI from Zero, Problems 2 (in Arabic)
 
-ستّ مسائل من المحاضرتين الثالثة والرابعة، نحلّها كاملة سطرًا بعد سطر، ونشرح كلّ معادلة: مرآتان تريانك وجهك كما يراه الناس، وكلّ الألوان التي كانت لونًا واحدًا عند جون دالتون، وعصبون يتعلّم جيّدًا ثمّ ينفجر أمامكم، ولماذا.
+ستّ مسائل من المحاضرتين الثالثة والرابعة، نحلّها كاملة خطوة بعد خطوة، ونشرح كلّ معادلة: لماذا ترينا مرآتان متعامدتان وجوهنا كما يراها الناس، وما الألوان التي لا يفرّق جون دالتون بينها، ولماذا يصغر خطأ عصبون في بداية التدريب ثمّ يكبر بلا حدّ.
 
 بعد كلّ سؤال أوقفوا الفيديو وجرّبوا وحدكم.
 
 المسائل:
-1. آلة خطّيّة مغلقة: مصفوفتها (matrix) من تجربتين، والمحدّد (determinant)، وطريق العودة
-2. مرآتان متتاليتان هما دوران (reflections and rotations)
-3. كلّ الألوان التي لا يفرّق دالتون بينها: الفضاء الصفريّ (null space)
-4. كم خطوة إلى أسفل الوادي؟ ومعدّل التعلّم (learning rate) الذي لا يصل أبدًا
-5. أفضل خطوة عكس التدرّج (exact line search)، والزاوية القائمة
-6. عصبون في Python: الخطأ، والتدرّج، والفاحص (gradient check)، ثمّ انفجار
+1. تحويل خطّيّ (linear transformation): مصفوفته من ناتجي متّجهي الأساس، ومحدّده (determinant)، والمدخل من الناتج
+2. انعكاسان متتاليان يساويان دورانًا واحدًا (reflection, rotation)
+3. الألوان التي لا يفرّق دالتون بينها: الفضاء الصفريّ (null space)
+4. عدد خطوات النزول التدرّجيّ (gradient descent)، ومعدّل التعلّم (learning rate) الذي لا يوصلنا إلى القيمة الصغرى
+5. أفضل معدّل تعلّم لخطوة واحدة (exact line search)، والزاوية القائمة بين التدرّجين
+6. تدريب عصبون بلغة Python: التدرّج، وفحصه (gradient check)، وحدّ الاستقرار (stability limit)
 
 
 المحطّات:
@@ -26,17 +26,17 @@ S. Abdleazeem, E. El-Sherif, Int. J. Doc. Anal. Recognit. 11, 127 (2008)
 #الذكاء_الاصطناعي #تعلم_الآلة #بايثون
 
 === EN ===
-Six problems from Lectures 3 and 4, solved completely, line by line, with every equation explained: two mirrors that show you your face as others see it, all the colours that were one colour for John Dalton, and a neuron that learns well, then explodes in front of you, and why.
+Six problems from Lectures 3 and 4, solved completely, step by step, with every equation explained: why two perpendicular mirrors show us our faces as other people see them, which colours John Dalton could not tell apart, and why the error of a neuron falls at the start of training, then grows without bound.
 
 After every question pause the video and try it yourself.
 
 The problems:
-1. A closed linear machine: its matrix from two experiments, the determinant, and the way back
-2. Two mirrors, one after the other, are a rotation
-3. All the colours Dalton could not tell apart: the null space
-4. How many steps to the bottom of the valley? And the learning rate that never arrives
-5. The best step against the gradient (exact line search), and the right angle
-6. A neuron in Python: error, gradient, gradient check, then an explosion
+1. A linear transformation: its matrix from the outputs of the basis vectors, its determinant, and the input from the output
+2. Two reflections, one after the other, equal one rotation
+3. The colours that Dalton could not tell apart: the null space
+4. The number of steps of gradient descent, and the learning rates that never reach the minimum
+5. The best learning rate for one step (exact line search), and the right angle between the two gradients
+6. Training a neuron in Python: the gradient, the gradient check, and the stability limit
 
 
 Chapters:

@@ -1,4 +1,4 @@
-// cover.js: the cover of the video (engine/poster.js): the error that falls and then explodes
+// cover.js: the cover of the video (engine/poster.js): the error that falls first and then grows without bound
 import * as B from 'board'; import { K, A, put, line, dot } from 'board'; import { BAD } from './kit.js';
 export function poster(o = {}) { const g = B.g, q = { ty: 262, ...o }, over = f => { g.save(); g.shadowColor = 'rgba(4,8,18,.95)'; g.shadowBlur = 26 * g.getTransform().a; f(); f(); g.restore(); f(); };
   { const G = g.createRadialGradient(1500, 500, 60, 1100, 640, 1500); G.addColorStop(0, '#7a2a1c'); G.addColorStop(.5, '#2a1a26'); G.addColorStop(1, '#080f18'); g.fillStyle = G; g.fillRect(0, 0, 1920, 1080); }

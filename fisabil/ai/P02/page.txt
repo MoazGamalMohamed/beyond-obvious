@@ -1,19 +1,20 @@
 # English names of the chapters, for engine/chapters.py
 chapter | كيف نعمل | How we work
-chapter | آلة من تجربتين | A machine from two experiments
-chapter | مرآتان | Two mirrors
-chapter | لون دالتون | The colour of Dalton
-chapter | كم خطوة؟ | How many steps?
-chapter | أفضل خطوة | The best step
-chapter | عصبون ينفجر | A neuron explodes
-chapter | ما حملناه | What to take with you
-title | مسائل محلولة 2: المصفوفات والتدرّج | Solved problems 2: matrices and gradients
+chapter | مصفوفة التحويل | The matrix of a transformation
+chapter | انعكاسان متتاليان | Two reflections
+chapter | الفضاء الصفريّ | The null space
+chapter | عدد الخطوات | The number of steps
+chapter | أفضل معدّل تعلّم | The best learning rate
+chapter | حدّ الاستقرار | The stability limit
+chapter | الخلاصة | Summary
+title | مسائل محلولة 2: المصفوفات والنزول التدرّجيّ | Solved problems 2: matrices and gradient descent
 lectures | 3 4 |
-question | لماذا يتعلّم عَصَبون جيّدًا، ثمّ ينفجر؟ | Why does a neuron learn well, then explode?
+question | لماذا يصغر خطأ عَصَبون في بداية التدريب، ثمّ يكبر بلا حدّ؟ | Why does the error of a neuron fall at the start of training, then grow without bound?
 needs | المحاضرتان الثالثة والرابعة | Lectures 3 and 4
-result | آلة خطّيّة مغلقة: مصفوفتها من تجربتين، ومحدّدها، وطريق العودة (determinant) | A closed linear machine: its matrix from two experiments, its determinant and the way back
-result | مرآتان متتاليتان دوران بضعف الزاوية بينهما | Two mirrors one after the other are a rotation by twice the angle between them
-result | الألوان التي لا يفرّق دالتون بينها خطّ واحد (null space) | The colours Dalton could not tell apart form one line (null space)
-result | عدد الخطوات إلى أسفل الوادي، ومعدّل التعلّم الذي لا يصل أبدًا | The number of steps to the bottom of a valley, and the learning rate that never arrives
-result | أفضل خطوة عكس التدرّج، ولماذا يأتي التدرّج الجديد بزاوية قائمة (exact line search) | The best step against the gradient, and why the next gradient is at a right angle
-code | حساب مستقلّ لكلّ جواب في الفيديو، وعَصَبون يتعلّم وينفجر | An independent calculation of every answer in the video, and a neuron that learns and explodes
+result | مصفوفة تحويل خطّيّ من ناتجي متّجهي الأساس، ومحدّدها (determinant)، والمدخل من الناتج بالمعكوس (inverse) | The matrix of a linear transformation from the outputs of the two basis vectors, its determinant, and the input from the output with the inverse
+result | انعكاسان متتاليان يساويان دورانًا بضعف الزاوية بين المرآتين (reflection, rotation) | Two reflections, one after the other, equal a rotation by twice the angle between the mirrors
+result | الألوان التي لا يفرّق دالتون بينها تقع على قطعة مستقيمة، والفرق بينها في الفضاء الصفريّ (null space) | The colours that Dalton could not tell apart lie on a line segment, and their differences are in the null space
+result | عدد خطوات النزول التدرّجيّ (gradient descent)، وقيم معدّل التعلّم التي توصلنا إلى القيمة الصغرى، وحدّ الاستقرار (stability limit) | The number of steps of gradient descent, the learning rates that lead to the minimum, and the stability limit
+result | أفضل معدّل تعلّم لخطوة واحدة (exact line search)، وبرهان أنّ التدرّج الجديد عموديّ على القديم | The best learning rate for one step (exact line search), and a proof that the new gradient is orthogonal to the old one
+result | تدريب عَصَبون بلغة Python: التدرّج، وفحصه بالفرق المركزيّ (central difference)، ولماذا يحدث التباعد (divergence) | Training a neuron in Python: the gradient, its check with the central difference, and why divergence happens
+code | حساب مستقلّ لكلّ جواب في الفيديو، وبرنامج تدريب العَصَبون بثلاث قيم لمعدّل التعلّم | An independent calculation of every answer in the video, and the program that trains the neuron with three learning rates
