@@ -1,0 +1,442 @@
+% notes.tex: written notes of Lecture 11 (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الحوسبة الكمّيّة، المحاضرة 11}}\fancyhead[L]{\small\textarabic{بوّابات قليلة تكفي}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries بوّابات قليلة تكفي}\\[7pt]{\large الحوسبة الكمّيّة (\en{Quantum computing})، المحاضرة 11: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+في المحاضرة السابقة كتبنا كلّ دالّة ببوّابات تُعكس. واليوم نسأل عن كلّ عمليّة كمّيّة، وفيها زوايا لا نهاية لها. ونجد أنّ أربع بوّابات تكفي، ثمّ نحسب كم بوّابة نحتاج.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.8cm}>{\raggedleft\arraybackslash}p{7.2cm}>{\raggedleft\arraybackslash}p{3.5cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+0 & ماذا يبقى للكيوبت المنطقيّ؟ & وضعنا اللغز: أربع بوّابات، وزوايا بلا نهاية & هل تكفي؟\\
+1 & كم محورًا نحتاج؟ & محوران يكفيان لكيوبت واحد (المبرهنة \ref{thm:euler}) & وكيوبتات كثيرة؟\\
+2 & كيف نصنع عمليّة على $n$ كيوبت؟ & دوران الكيوبت الواحد مع النفي المشروط يكفي (المبرهنات من \ref{thm:two} إلى \ref{thm:exact}) & الزوايا ما زالت بلا نهاية\\
+3 & هل تكفي $H$ و$S$؟ & لا: $24$ دورانًا فقط (المبرهنة \ref{thm:cube}) & ماذا نضيف؟\\
+4 & وإذا أضفنا $T$؟ & نقترب من كلّ دوران كما نريد (المبرهنات من \ref{thm:never} إلى \ref{thm:dense}) & بكم بوّابة؟\\
+5 & كيف نقترب بسرعة؟ & المبدّل: عدد البوّابات يتبع عدد الأرقام (المبرهنات من \ref{thm:add} إلى \ref{thm:sk}) & ما أقلّ عدد؟\\
+6 & ما أقلّ عدد من بوّابات $T$؟ & عشر لكلّ رقم عشريّ (المبرهنتان \ref{thm:count} و\ref{thm:lower}) & لماذا نعدّ $T$ وحدها؟\\
+7 & كيف تُصنع $T$ على كيوبت منطقيّ؟ & بحالة سحريّة نختبرها أوّلًا (المبرهنة \ref{thm:inject}) & هل يتّفق ذلك مع حساب لا يعرفه؟\\
+8 & ماذا يجد الحاسوب؟ & العدد، والدقّة، والمبدّل، والتفكيك & ما حالة نصف زوج متشابك؟ (المحاضرة 12)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: البوّابات دورانات (المحاضرة 3)، والنفي المشروط (المحاضرة 6)، والنقل الكمّيّ الآنيّ (المحاضرة 8)، والبوّابات الخمس (المحاضرة 10).
+
+\textbf{الرموز.} $X$ و$Y$ و$Z$ مصفوفات باولي (\en{Pauli matrices})، و$I$ مصفوفة الوحدة. والدوران بزاوية $\delta$ حول المحور $x$ هو
+\begin{equation}R_x(\delta)=\cos\tfrac\delta2\,I-\ii\sin\tfrac\delta2\,X ,\label{eq:R}\end{equation}
+ومثله $R_y$ و$R_z$. و$H$ هادامار، و$S=\mathrm{diag}(1,\ii)$ ربع دورة حول $z$، و$T=\mathrm{diag}(1,\ee^{\ii\pi/4})$ ثُمن دورة حول $z$. ونكتب $U\simeq V$ إذا اختلفتا في طور مشترك (\en{global phase}) فقط، وهو لا يُقاس. و$\varepsilon$ الخطأ: زاوية الدوران الباقي بين ما نريد وما صنعنا، بالراديان. و$t$ عدد بوّابات $T$. وفي ضرب المصفوفات تعمل المصفوفة اليمنى أوّلًا.
+
+\section{لغز: زوايا بلا نهاية}\label{sec:puzzle}
+\want{أن نعرف ما الذي يمنع الكيوبت المنطقيّ من الدوران بأيّ زاوية.}
+في عام 2022 نشر فريق في إنزبروك تجربة على ستّة عشر أيونًا (\en{ion}) في مصيدة أيونات (\en{ion trap}) \cite{postler2022}. كلّ أيون كيوبت، ونبضة الليزر تديره بأيّ زاوية. لكنّ كلّ نبضة فيها خطأ صغير. لذلك وزّع الباحثون حالة كيوبت واحد على سبعة أيونات، بشيفرة ستين (\en{Steane code}) \cite{steane1996}. وهذا هو الكيوبت المنطقيّ (\en{logical qubit}).
+
+\textbf{المشكلة.} التصحيح يلغي كلّ تغيير صغير لا يتوقّعه. فإذا أدرنا الحالة بزاوية صغيرة نريدها، فلا فرق عنده بينها وبين الخطأ. فتبقى للكيوبت المنطقيّ بوّابات معدودة: $H$ و$S$ و$T$ والنفي المشروط (\en{CNOT}).
+
+\textbf{اللغز.} الخوارزميّات تحتاج إلى دورانات بزوايا كثيرة جدًّا. فهل تكفي أربع بوّابات؟ وكم مرّة نستعملها؟
+
+\section{الخطوة الأولى: محوران يكفيان}\label{sec:axes}
+\want{أن نصنع كلّ بوّابة على كيوبت واحد من دورانات حول محورين.}
+كلّ مصفوفة واحديّة (\en{unitary matrix}) على كيوبت واحد هي طور مشترك مضروب في دوران لكرة بلوخ (المحاضرة 3).
+\begin{thm}[زوايا أويلر]\label{thm:euler}
+لكلّ دوران $R$ ثلاث زوايا، بحيث $R=R_z(\varphi)\,R_x(\vartheta)\,R_z(\chi)$.
+\end{thm}
+\begin{proof}
+نرسم على الكرة نقطة $p$ في القطب الأعلى، وسهمًا صغيرًا $u$ يمسّ الكرة عندها. الدوران يحفظ الزوايا والاتّجاه، فإذا عرفنا أين يصل $p$ وإلى أين يشير $u$ عرفنا الدوران كلّه: المحور الثالث عموديّ عليهما.
+
+\emph{النقطة.} نختار $\vartheta$ بين $0$ و$\pi$ ليكون ارتفاع $R_x(\vartheta)p$ هو ارتفاع $Rp$. ثمّ نختار $\varphi$ ليصل $R_z(\varphi)R_x(\vartheta)p$ إلى $Rp$.
+
+\emph{السهم.} الدوران $\left[R_z(\varphi)R_x(\vartheta)\right]^{-1}R$ يعيد $p$ إلى مكانه، فهو دوران حول $z$، ونسمّيه $R_z(\chi)$. نضرب من اليسار فنجد المطلوب.
+\end{proof}
+وتبدّل $H$ المحورين $x$ و$z$، فـ$HR_z(\delta)H=R_x(\delta)$، لأنّ $HZH=X$. إذن تكفي $H$ مع $R_z$ بأيّ زاوية:
+\begin{equation}R=R_z(\varphi)\,H\,R_z(\vartheta)\,H\,R_z(\chi).\label{eq:euler}\end{equation}
+\mean{للدوران ثلاثة أعداد: عددان يقولان أين تصل النقطة، وعدد يقول كيف يدور السهم. والدوران حول $z$ يغيّر الطور النسبيّ وحده، وهو سهل في المختبر.}
+\nextstep{هذه بوّابات على كيوبت واحد. فكيف نصنع عمليّة على كيوبتات كثيرة؟}
+
+\section{الخطوة الثانية: من كيوبت إلى كثير}\label{sec:many}
+\want{أن نصنع أيّ عمليّة على $n$ كيوبت من بوّابات صغيرة.}
+\subsection{دورانات بين حالتين}
+العمليّة $U$ مصفوفة واحديّة فيها $N=2^n$ عمودًا. والعمود رقم $j$ يقول إلى أين تصل الحالة الأساسيّة رقم $j$.
+\begin{thm}[\cite{reck1994}]\label{thm:two}
+كلّ مصفوفة واحديّة $N\times N$ حاصل ضرب $N(N-1)/2$ عمليّة على الأكثر، تعمل كلّ منها على حالتين أساسيّتين فقط، مع أطوار للحالات الأساسيّة.
+\end{thm}
+\begin{proof}
+نفكّك $U$ بدل أن نبنيها. في العمود الأوّل سعتان $a$ و$b$ في مكانين. نضرب من اليسار في عمليّة على هذين المكانين فقط:
+\begin{equation}\frac1{\sqrt{|a|^2+|b|^2}}\begin{pmatrix}a^*&b^*\\-b&a\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=\begin{pmatrix}\sqrt{|a|^2+|b|^2}\\0\end{pmatrix}.\label{eq:givens}\end{equation}
+نكرّر ذلك مع كلّ مكان آخر، $N-1$ مرّة، فلا يبقى في العمود الأوّل إلّا عدد واحد، وطوله $1$. والأعمدة الأخرى متعامدة (\en{orthogonal}) معه دائمًا، فصار مكانها الأوّل صفرًا. وتبقى مصفوفة أصغر، $(N-1)\times(N-1)$، ونعيد معها العمل نفسه. وفي النهاية تبقى أطوار على القطر. وعدد الخطوات $(N-1)+(N-2)+\dots+1=N(N-1)/2$. ثمّ نشغّل العكوس بالترتيب المعاكس، فنجد $U$.
+\end{proof}
+\subsection{دوران بشرط}
+إذا اختلفت الحالتان في كيوبت واحد، فالعمليّة بينهما بوّابة على هذا الكيوبت، بشرط أن تكون للكيوبتات الأخرى قيم معيّنة. وإذا اختلفتا في أكثر من كيوبت، نقلنا إحداهما بالنفي المشروط حتّى تصير جارة للأخرى، ثمّ أعدناها. وإذا كان الشرط $0$ بدل $1$ وضعنا $X$ قبله وبعده.
+\begin{thm}[بشرط واحد \cite{barenco1995}]\label{thm:cond}
+كلّ بوّابة $U$ على كيوبت، بشرط كيوبت آخر، تُصنع من بوّابتي نفي مشروط ودورانات على كيوبت واحد.
+\end{thm}
+\begin{proof}
+\emph{حول $z$.} نطبّق $R_z(\frac\theta2)$، ثمّ نفيًا مشروطًا، ثمّ $R_z(-\frac\theta2)$، ثمّ نفيًا مشروطًا (الشكل \ref{fig:cond}). إذا كان التحكّم $0$ بقي $R_z(-\frac\theta2)R_z(\frac\theta2)=I$. وإذا كان $1$ وجدنا
+\begin{equation}X\,R_z\!\left(-\tfrac\theta2\right)X\ R_z\!\left(\tfrac\theta2\right)=R_z\!\left(\tfrac\theta2\right)R_z\!\left(\tfrac\theta2\right)=R_z(\theta),\label{eq:cond}\end{equation}
+لأنّ $XZX=-Z$: النفي يقلب المحور.
+
+\emph{حول أيّ محور.} نكتب $U=\ee^{\ii\alpha}\,V R_z(\theta)V^{-1}$، حيث $V$ دوران ينقل المحور $z$ إلى محور $U$. نضع $V^{-1}$ في البداية و$V$ في النهاية من غير شرط: إذا لم يعمل $R_z(\theta)$ ألغى كلّ منهما الآخر.
+
+\emph{الطور $\ee^{\ii\alpha}$.} يظهر فقط إذا كان التحكّم $1$، فهو البوّابة $\mathrm{diag}(1,\ee^{\ii\alpha})$ على كيوبت التحكّم.
+\end{proof}
+\fig{.62}{sketch1}{دوران بشرط: نصف الزاوية إلى الأمام، ونفي مشروط، ونصف الزاوية إلى الخلف، ونفي مشروط. إذا كان الأوّل $1$ جُمع النصفان، وإذا كان $0$ ألغى أحدهما الآخر.}{fig:cond}
+ومع شرطين نستعمل حيلة المحاضرة 10: نختار $V$ حيث $V^2=U$، ونطبّق $V$ بشرط $b$، ثمّ $V^{-1}$ بشرط $a\oplus b$، ثمّ $V$ بشرط $a$. فالقوّة الكلّيّة $a+b-(a\oplus b)=2ab$، وهي $V^{2ab}=U^{ab}$. وكلّ شرط جديد يُضاف بالطريقة نفسها.
+\begin{thm}[مجموعة شاملة]\label{thm:exact}
+دورانات الكيوبت الواحد مع النفي المشروط تصنع كلّ عمليّة على $n$ كيوبت بالضبط، ما عدا طورًا مشتركًا.
+\end{thm}
+\begin{proof}
+المبرهنة \ref{thm:two} تفكّك العمليّة إلى خطوات بين حالتين، وأطوار للحالات الأساسيّة، وكلّ منها بوّابة بشروط. والمبرهنة \ref{thm:cond} مع الحيلة السابقة تصنع البوّابة بشروط.
+\end{proof}
+ونسمّي هذه المجموعة مجموعة بوّابات شاملة (\en{universal gate set}).
+\subsection{لكن ليس بسرعة}
+مصفوفة واحديّة $N\times N$ فيها $N^2$ عددًا حقيقيًّا حرًّا، وواحد منها طور مشترك، فيبقى
+\begin{equation}4^n-1\label{eq:params}\end{equation}
+عددًا: $3$ لكيوبت، و$15$ لكيوبتين. وكلّ دوران حول محور ثابت يعطينا عددًا واحدًا. فالدارات التي فيها دورانات أقلّ تصل إلى مجموعة حجمها صفر بين العمليّات كلّها. وعند $n=50$ نحتاج إلى $4^{50}\approx10^{30}$ دورانًا لمعظم العمليّات.
+\mean{يكفي أن يؤثّر كيوبتان أحدهما في الآخر، ولا نحتاج إلى قوّة تجمع الكيوبتات كلّها. لكنّ معظم العمليّات طويل جدًّا. والخوارزميّة الكمّيّة عمليّة نادرة: مفيدة، ودارتها قصيرة.}
+\nextstep{بقيت الدورانات حول $z$ بأيّ زاوية. فهل نضع مكانها بوّابات معدودة؟}
+
+\section{الخطوة الثالثة: بوّابات لا تكفي}\label{sec:cube}
+\want{أن نعرف إلى أين تصل $H$ و$S$.}
+\begin{thm}\label{thm:cube}
+الدورانات التي نصنعها من $H$ و$S$ عددها $24$ بالضبط، وهي دورانات المكعّب. وتصل من $\ket0$ إلى ستّ حالات فقط.
+\end{thm}
+\begin{proof}
+نضع مكعّبًا (\en{cube}) داخل الكرة، ووجوهه نحو $\pm x$ و$\pm y$ و$\pm z$. الدوران $S$ ربع دورة حول $z$، و$H$ تبدّل $x$ و$z$ وتقلب $y$. فكلّ منهما ينقل المكعّب إلى نفسه، ومثلهما كلّ ضرب لهما. ودورانات المكعّب $24$: نختار الوجه الأعلى من ستّة، ثمّ نختار واحدًا من أربعة أرباع.
+
+ونصل إليها كلّها: $H$ تنقل الوجه الأعلى إلى $x$، و$S$ تنقل $x$ إلى $y$ ثمّ $-x$ ثمّ $-y$، و$H$ تنقل $-x$ إلى $-z$. فكلّ وجه يصل إلى الأعلى، و$S$ تعطي الأرباع الأربعة. والحالة $\ket0$ هي القطب الأعلى، فتصل إلى مراكز الوجوه الستّة: $\ket0$ و$\ket1$ و$\ket\pm$ و$(\ket0\pm\ii\ket1)/\sqrt2$.
+\end{proof}
+$H$ و$S$ والنفي المشروط اسمها بوّابات كليفورد (\en{Clifford gates}). وهي تنقل كلّ ضرب من مصفوفات باولي إلى ضرب آخر منها:
+\begin{equation}HXH=Z,\quad HZH=X,\quad SXS^{-1}=Y,\quad SZS^{-1}=Z ,\label{eq:pauli}\end{equation}
+والنفي المشروط ينقل $X\otimes I$ إلى $X\otimes X$، و$I\otimes Z$ إلى $Z\otimes Z$، ولا يغيّر $I\otimes X$ و$Z\otimes I$.
+\begin{thm}[غوتسمان ونيل \cite{gottesman1998,aaronson2004}]\label{thm:gk}
+دارة من بوّابات كليفورد على $n$ كيوبت تبدأ من $\ket{0\dots0}$، ثمّ نقيس في الأساس $\ket0,\ket1$، يحاكيها حاسوب عاديّ بعدد من الخطوات يزيد مع $n$ وعدد البوّابات زيادة حدوديّة (\en{polynomial}).
+\end{thm}
+\textit{الفكرة.} الحالة $\ket{0\dots0}$ هي الوحيدة التي لا تتغيّر حين نطبّق $Z$ على أيّ كيوبت. فنحفظ هذه القائمة من $n$ عمليّة، بدل $2^n$ سعة. وكلّ بوّابة كليفورد تنقل كلّ سطر إلى ضرب آخر من مصفوفات باولي، نكتبه في $2n+1$ بتّ. أمّا $T$ فلا تفعل ذلك: $TXT^{-1}=(X+Y)/\sqrt2$.
+\mean{صنعنا زوج بل بهذه البوّابات ونقلنا بها حالة. فالتشابك وحده لا يجعل الحاسوب الكمّيّ أقوى. نحتاج إلى بوّابة تُخرج المكعّب من شكله.}
+\nextstep{$T$ ثُمن دورة، فلا يعود المكعّب بعدها إلى شكله. فهل تكفي؟}
+
+\section{الخطوة الرابعة: دوران لا يعود}\label{sec:never}
+\want{أن نثبت أنّ $H$ و$T$ تقتربان من كلّ دوران.}
+\subsection{دوران من $H$ و$T$}
+$T\simeq R_z(\frac\pi4)$، و$HTH\simeq R_x(\frac\pi4)$. نطبّق الأوّل ثمّ الثاني. وكلّ دورانين متتاليين دوران واحد، نسمّي زاويته $\theta$ ومحوره $\vec m$. نكتب $c=\cos\frac\pi8$ و$s=\sin\frac\pi8$:
+\begin{equation}A=R_x\!\left(\tfrac\pi4\right)R_z\!\left(\tfrac\pi4\right)=c^2I-\ii\left(sc\,X-s^2Y+sc\,Z\right),\label{eq:A}\end{equation}
+لأنّ $XZ=-\ii Y$. نقارن مع \eqref{eq:R}: معامل $I$ هو جيب تمام نصف الزاوية، فنجد
+\begin{equation}\cos\frac\theta2=\cos^2\frac\pi8=\frac{2+\sqrt2}4,\qquad \theta=62.8^\circ,\qquad \vec m\parallel(sc,\,-s^2,\,sc).\label{eq:theta}\end{equation}
+\begin{thm}\label{thm:never}
+الدوران $A$ لا يعود إلى البداية مهما كرّرناه: لا يوجد عدد $k\ge1$ بحيث $k\theta$ من مضاعفات $360^\circ$.
+\end{thm}
+\begin{proof}
+نضع $x_0=2\cos\theta=4\cos^2\frac\theta2-2$. من \eqref{eq:theta}: $x_0=\dfrac{-1+2\sqrt2}2$. وحين نضاعف الزاوية، $2\cos2\theta=(2\cos\theta)^2-2$، فالعدد $x_j=2\cos(2^j\theta)$ يتبع القاعدة $x_{j+1}=x_j^2-2$. نكتب $x_j=(p_j+q_j\sqrt2)/D_j$ بأعداد صحيحة:
+\begin{equation}p_{j+1}=p_j^2+2q_j^2-2D_j^2,\qquad q_{j+1}=2p_jq_j,\qquad D_{j+1}=D_j^2.\label{eq:double}\end{equation}
+نبدأ من $p_0=-1$ و$D_0=2$، فالمقام (\en{denominator}) $D_j=2^{2^j}$: $2$ و$4$ و$16$ و$256$. والعدد $p_j$ فرديّ دائمًا، لأنّ $p_j^2$ فرديّ والحدّين الآخرين زوجيّان. فالكسر $p_j/D_j$ لا يُختصر، ومقامه يكبر، فقيمه كلّها مختلفة. و$\sqrt2$ عدد أصمّ (\en{irrational number})، فعددان من الشكل $u+v\sqrt2$، حيث $u$ و$v$ كسران، لا يتساويان إلّا إذا تساوى $u$ فيهما. إذن كلّ الأعداد $x_j$ مختلفة، والزوايا $2^j\theta$ كلّها مختلفة. ولو عاد الدوران بعد $k$ مرّة، لبقي عندنا $k$ زاوية فقط، ولتكرّرت.
+\end{proof}
+\subsection{نقترب من كلّ زاوية}
+\begin{lem}[مبدأ برج الحمام، \en{pigeonhole principle}]\label{lem:pigeon}
+لكلّ عدد $M$ وكلّ زاوية $\gamma$، يوجد $k$ بحيث يختلف $k\theta$ عن $\gamma$ بأقلّ من $360^\circ/M$، بعد حذف الدورات الكاملة.
+\end{lem}
+\begin{proof}
+نقسم الدائرة إلى $M$ جزءًا متساويًا، وننظر إلى الزوايا $0,\theta,2\theta,\dots,M\theta$، وعددها $M+1$. فتقع اثنتان في جزء واحد، والفرق بينهما $k_0\theta$ أصغر من $360^\circ/M$، وليس صفرًا (المبرهنة \ref{thm:never}). نكرّر هذا الفرق، فنمشي حول الدائرة بخطوات أصغر من $360^\circ/M$، ونمرّ قرب $\gamma$. وإذا كان الفرق سالبًا مشينا في الجهة الأخرى، وهي تصل أيضًا.
+\end{proof}
+\begin{lem}\label{lem:axes}
+الدورانات حول محورين غير متوازيين $\vec m$ و$\vec m'$، بكلّ الزوايا، تصنع كلّ دوران بعدد محدود من الخطوات.
+\end{lem}
+\begin{proof}
+نفعل كما في المبرهنة \ref{thm:euler}، والقطب هنا $\vec m$. الزاوية بين المحورين $\gamma$، ونأخذها بين $0$ و$90^\circ$، لأنّ $-\vec m'$ يعطي الدورانات نفسها. عندنا نقطة زاويتها عن $\vec m$ هي $\beta$. نديرها حول $\vec m$ حتّى تصير في المستوى الذي فيه المحوران، في الجهة البعيدة عن $\vec m'$. فزاويتها عن $\vec m'$ هي $\beta+\gamma$. وحين ندور حول $\vec m'$ نصف دورة تتغيّر زاويتها عن $\vec m$ باستمرار من $\beta$ إلى $\beta+2\gamma$. فنبدأ من القطب، ونصل إلى أيّ زاوية عن $\vec m$ بعدد محدود من الخطوات، ثمّ إلى أيّ نقطة بدوران حول $\vec m$. والسهم عند القطب نصحّحه في البداية بدوران حول $\vec m$.
+\end{proof}
+\begin{thm}[\cite{boykin2000}]\label{thm:dense}
+لكلّ عمليّة على $n$ كيوبت وكلّ $\varepsilon>0$، توجد دارة من $H$ و$T$ والنفي المشروط تختلف عنها بأقلّ من $\varepsilon$.
+\end{thm}
+\begin{proof}
+إذا بدّلنا ترتيب الدورانين وجدنا $B=R_z(\frac\pi4)R_x(\frac\pi4)$، وزاويته $\theta$ نفسها. و$ZX=\ii Y$، فمحوره $(sc,\,s^2,\,sc)$، وهو لا يوازي $\vec m$. فمن التمهيديّة \ref{lem:pigeon} نقترب من كلّ دوران حول كلّ من المحورين، ومن التمهيديّة \ref{lem:axes} نقترب من كلّ دوران لكيوبت واحد. والمبرهنة \ref{thm:exact} تصنع كلّ عمليّة من عدد محدود من هذه الدورانات مع النفي المشروط، والأخطاء تُجمع فقط (المبرهنة \ref{thm:add}).
+\end{proof}
+\mean{دوران لا يعود إلى البداية يمرّ قريبًا من كلّ زاوية. لا نصل إلى الزاوية تمامًا، لأنّ الدارات معدودة والزوايا غير معدودة، لكنّنا نقترب منها كما نريد.}
+\nextstep{كم مرّة نكرّر؟ وكم يجب أن نقترب؟}
+
+\section{الخطوة الخامسة: المبدّل}\label{sec:comm}
+\want{أن نعرف الدقّة المطلوبة، ثمّ طريقة سريعة تصل إليها.}
+\subsection{الأخطاء تُجمع}
+نقيس المسافة بين عمليّتين بأكبر طول ممكن للفرق: $\|U-V\|=\max\|(U-V)\ket\psi\|$ لكلّ الحالات. وإذا كان بينهما دوران بزاوية صغيرة $\varepsilon$، فهي $2\sin\frac\varepsilon4\approx\frac\varepsilon2$.
+\begin{thm}\label{thm:add}
+خطأ الدارة لا يزيد على مجموع أخطاء بوّاباتها: $\ \|U_M\cdots U_1-V_M\cdots V_1\|\le\sum_j\|U_j-V_j\|$. وتختلف احتمالات النتائج بضعفي هذا العدد على الأكثر.
+\end{thm}
+\begin{proof}
+لبوّابتين: $U_2U_1-V_2V_1=U_2(U_1-V_1)+(U_2-V_2)V_1$. و$U_2$ و$V_1$ تحفظان الأطوال، فطول الحدّين لا يزيد على $\|U_1-V_1\|+\|U_2-V_2\|$. ونكرّر لأيّ عدد. والاحتمال $P=\bra\psi E\ket\psi$، حيث $E$ إسقاط، فإذا اختلفت الحالتان بمقدار $\eta$ اختلف $P$ بأقلّ من $2\eta$: مرّة من اليمين ومرّة من اليسار.
+\end{proof}
+مثال: مليون دوران، والخطأ الكلّيّ أقلّ من $10^{-2}$. فلكلّ دوران $\varepsilon=10^{-8}$، أي ثمانية أرقام عشريّة. والتكرار في التمهيديّة \ref{lem:pigeon} يحتاج إلى نحو $1/\varepsilon=10^8$ مرّة.
+\subsection{دوران من فرق الترتيب}
+لا تتحرّك السيّارة إلى جانبها. لكنّنا ندير المقود ونرجع، ثمّ نديره إلى الجهة الأخرى ونرجع، ثمّ نتقدّم، فتقترب من الرصيف. الترتيب هو الذي صنع الحركة الجديدة. ومع الدورانات نكتب المبدّل (\en{commutator}):
+\begin{equation}[\![V,W]\!]=V\,W\,V^{-1}\,W^{-1}.\label{eq:comm}\end{equation}
+\begin{thm}\label{thm:comm}
+المبدّل $[\![R_x(d),R_y(d)]\!]$ دوران بزاوية $\Theta$، حيث
+\begin{equation}\sin\frac\Theta2=2\sin^2\frac d2\,\sqrt{1-\sin^4\frac d2},\label{eq:Theta}\end{equation}
+فإذا صغرت $d$ صار $\Theta=d^2$ ومحوره $z$.
+\end{thm}
+\begin{proof}
+نكتب $c=\cos\frac d2$ و$s=\sin\frac d2$ هنا، و$V=c-\ii sX$ و$W=c-\ii sY$. ننقل $V^{-1}$ عبر $W$: في $W V^{-1}W^{-1}$ يدور المحور $x$ حول $y$، فنجد
+\[W V^{-1}W^{-1}=c+\ii s\left(\cos d\,X-\sin d\,Z\right).\]
+نضرب من اليسار في $V$، ومعامل $I$ هو $\cos\frac\Theta2=c^2+s^2\cos d=1-2s^4$، لأنّ $\cos d=1-2s^2$. إذن $\sin^2\frac\Theta2=1-(1-2s^4)^2=4s^4(1-s^4)$، وهي \eqref{eq:Theta}. وللزوايا الصغيرة $s\approx\frac d2$، فـ$\frac\Theta2\approx\frac{d^2}2$. والمحور: معاملات $X$ و$Y$ من الرتبة $d^3$، ومعامل $Z$ هو $-\ii\,sc\sin d\approx-\ii\frac{d^2}2$، فالمحور $z$.
+\end{proof}
+\begin{thm}[أخطاء المبدّل تُلغى \cite{dawson2006}]\label{thm:cancel}
+إذا كان $V$ و$W$ قريبين من $I$ بمقدار $\mu$، وصنعنا كلًّا منهما بخطأ $\eta$، فخطأ المبدّل لا يزيد على $8\mu\eta$ وحدود من الرتبة $\eta^2$.
+\end{thm}
+\begin{proof}
+نغيّر $V$ إلى $V+F$، حيث $\|F\|\le\eta$. ومن $(V+F)(V+F)^{-1}=I$ نجد أنّ $V^{-1}$ يتغيّر إلى $V^{-1}-V^{-1}FV^{-1}$ وحدود من الرتبة $\eta^2$. فتغيّر المبدّل
+\[F\,(WV^{-1}W^{-1})-(VWV^{-1})\,F\,(V^{-1}W^{-1}).\]
+لو كان $V=W=I$ لكان هذا $F-F=0$. والقوس الأوّل يختلف عن $I$ بمقدار $\mu$، لأنّه $V^{-1}$ بعد تدوير. والثاني مثله، والثالث بمقدار $2\mu$. فالمجموع لا يزيد على $4\mu\eta$. ومثله حين نغيّر $W$.
+\end{proof}
+\mean{يظهر كلّ دوران في المبدّل مرّة إلى الأمام ومرّة إلى الخلف، فيُلغي معظم خطئه بعضه بعضًا. فمن بوّابات غير دقيقة نصنع دورانًا أدقّ منها.}
+\subsection{من مستوى إلى مستوى}
+عندنا قائمة قصيرة من الدارات، فيها دوران قريب من كلّ دوران بخطأ $\varepsilon_0$. نريد $U$:
+\begin{enumerate}
+\item نختار من المستوى السابق أقرب دوران $U_{j-1}$. فيبقى الفرق $\Delta=U\,U_{j-1}^{-1}$، وزاويته $\varepsilon_{j-1}$.
+\item نكتب $\Delta=[\![V,W]\!]$، وزاوية كلّ من $V$ و$W$ نحو $\sqrt{\varepsilon_{j-1}}$ من \eqref{eq:Theta}، بعد أن ندير المحور $z$ إلى محور $\Delta$.
+\item نقرّب $V$ و$W$ أنفسهما من المستوى السابق: $V_{j-1}$ و$W_{j-1}$.
+\item النتيجة $U_j=[\![V_{j-1},W_{j-1}]\!]\,U_{j-1}$.
+\end{enumerate}
+\begin{thm}[سولوفاي وكيتاييف، \en{Solovay--Kitaev theorem} \cite{dawson2006}]\label{thm:sk}
+إذا كان $\varepsilon_0$ صغيرًا بما يكفي، فعدد البوّابات اللازم للدقّة $\varepsilon$ يتناسب مع $\left(\log\frac1\varepsilon\right)^{a}$ على الأكثر، حيث $a=\ln5/\ln\frac32=3.97$.
+\end{thm}
+\begin{proof}
+\emph{الدقّة.} في المبرهنة \ref{thm:cancel} نضع $\mu\sim\sqrt{\varepsilon_{j-1}}$ و$\eta\sim\varepsilon_{j-1}$، فنجد $\varepsilon_j\le C\varepsilon_{j-1}^{3/2}$، حيث $C$ ثابت. نضرب في $C^2$:
+\begin{equation}C^2\varepsilon_j\le\left(C^2\varepsilon_{j-1}\right)^{3/2}\quad\Longrightarrow\quad \log\frac1{C^2\varepsilon_j}\ge\left(\tfrac32\right)^j\log\frac1{C^2\varepsilon_0}.\label{eq:digits}\end{equation}
+فإذا كان $C^2\varepsilon_0<1$ صار عدد الأرقام الصحيحة مرّة ونصفًا في كلّ مستوى.
+
+\emph{العدد.} في $U_j$ خمس دارات من المستوى السابق: $V$ و$W$ وعكساهما، و$U_{j-1}$. فالعدد $\ell_j=5^j\ell_0$. وعدد المستويات $j=\log(\text{\small الأرقام})/\log\frac32$، فنجد $5^j=(\text{\small الأرقام})^{\ln5/\ln(3/2)}$.
+\end{proof}
+وعكس $T$ لا يحتاج إلى أكثر من $T$ واحدة، لأنّ $T^{-1}=S^{-1}T$. وإذا أردنا ضعف الأرقام ضربنا العدد في $2^{3.97}\approx16$، لا في $10^8$. وفي عام 2023 أثبت كوبربرغ أنّ الأسّ يستطيع أن ينزل إلى أكثر قليلًا من $1.44$ لأيّ مجموعة شاملة \cite{kuperberg2023}.
+\nextstep{هذه طريقة تثبت أنّ العدد صغير. فما أقلّ عدد ممكن؟}
+
+\section{الخطوة السادسة: عشر بوّابات لكلّ رقم}\label{sec:count}
+\want{أقلّ عدد من بوّابات $T$ يكفي لدقّة $\varepsilon$.}
+\begin{thm}[العدّ \cite{matsumoto2008}]\label{thm:count}
+عدد الدورانات التي نصنعها من $H$ و$S$ مع $t$ بوّابة $T$ على الأكثر هو
+\begin{equation}N(t)=24\left(3\cdot2^t-2\right):\qquad 24,\ 96,\ 240,\ 528,\dots\label{eq:N}\end{equation}
+\end{thm}
+\begin{proof}
+\emph{لا يزيد على ذلك.} الدارة هي $c_0\,T\,c_1\,T\cdots T\,c_t$، حيث كلّ $c_i$ واحد من دورانات المكعّب الأربعة والعشرين. منها ثمانية تنقل المحور $z$ إلى نفسه أو إلى عكسه، ونسمّيها $h$. ولكلّ منها $Th=h'T$، حيث $h'$ دوران آخر للمكعّب: الدوران حول $z$ يتبادل مع $T$، و$TX=(TXT^{-1})T$ و$TXT^{-1}\simeq SX$ لأنّ $TXT^{-1}=\ee^{-\ii\pi/4}SX$. فننقل كلّ $h$ إلى اليسار. ويبقى لكلّ $c_i$ بعد $T$ ثلاثة خيارات، $24/8=3$: أين يذهب المحور $z$. وواحد منها $I$. وبين بوّابتين لا نختار $I$، لأنّ $TT=S$ دوران للمكعّب، وتصير بوّابات $T$ أقلّ. فالعدد مع $t$ بوّابة بالضبط
+\[24\times2^{t-1}\times3=36\cdot2^t,\]
+والمجموع $24+36(2+4+\dots+2^t)=72\cdot2^t-48$.
+
+\emph{ولا يقلّ عنه.} أثبت ماتسوموتو وأمانو أنّ هذه الصيغ كلّها مختلفة. وهنا يعدّها البرنامج إلى $t=11$ من غير أن يعرف الصيغة، ويجد العدد نفسه (القسم \ref{sec:sim}).
+\end{proof}
+\begin{thm}[الحدّ الأدنى]\label{thm:lower}
+لكي يكون قرب كلّ دوران دارة خطؤها $\varepsilon$ على الأكثر، يجب أن يكون
+\begin{equation}t\ \ge\ 3\log_2\frac1\varepsilon-1.93 .\label{eq:lower}\end{equation}
+\end{thm}
+\begin{proof}
+للدوران ثلاثة أعداد. ونسبة الدورانات التي زاويتها أصغر من $\varepsilon$ إلى الدورانات كلّها
+\begin{equation}\frac{\varepsilon-\sin\varepsilon}\pi\ \le\ \frac{\varepsilon^3}{6\pi},\label{eq:ball}\end{equation}
+لأنّ الدوران يُكتب نقطة $\left(\cos\frac\delta2,\ \vec n\sin\frac\delta2\right)$ على كرة في أربعة أبعاد، وكثافة الزاوية $\delta$ عليها تتناسب مع $\sin^2\frac\delta2$، وتكاملها $\frac12(\varepsilon-\sin\varepsilon)$، والكلّ عند $\delta=\pi$ هو $\frac\pi2$. نضع هذه الكرة الصغيرة حول كلّ دوران في القائمة. ولكي لا يبقى مكان فارغ: $N(t)\,\varepsilon^3/6\pi\ge1$. ومع $N(t)<72\cdot2^t$ نجد $2^t\ge\dfrac{6\pi}{72\,\varepsilon^3}$، و$\log_2\frac{6\pi}{72}=-1.93$.
+\end{proof}
+فلكي نقسم الخطأ على $2$ نحتاج إلى ثلاث بوّابات $T$. ولكلّ رقم عشريّ $3\log_210=9.97\approx10$. وللدوران حول $z$ وجد روس وسيلينجر عام 2014 طريقة سريعة عددها $3\log_2\frac1\varepsilon$ مع زيادة صغيرة جدًّا \cite{ross2016}. ومثالنا: مليون دوران بدقّة $10^{-8}$ يحتاج إلى ثمانين مليون بوّابة $T$ تقريبًا.
+\mean{كلّ بوّابة $T$ تضاعف عدد الدورانات التي نصل إليها، وللدوران ثلاثة أعداد. فالدقّة تزيد بسرعة، وعدد البوّابات يزيد قليلًا.}
+\nextstep{لماذا نعدّ $T$ وحدها، ولا نعدّ $H$ و$S$؟}
+
+\section{الخطوة السابعة: الحالة السحريّة}\label{sec:magic}
+\want{أن نصنع $T$ على كيوبت منطقيّ.}
+في إنزبروك نطبّق $H$ أو $S$ أو النفي المشروط على كلّ أيون من السبعة وحده، فلا ينتقل خطأ أيون إلى غيره.
+\begin{thm}[إيستن ونيل، \en{Eastin--Knill theorem} \cite{eastin2009}]\label{thm:ek}
+في شيفرة تكشف خطأ أيّ كيوبت واحد، البوّابات المنطقيّة التي نطبّقها على كلّ كيوبت وحده لا تكوّن مجموعة شاملة.
+\end{thm}
+\textit{الفكرة.} لو كانت شاملة لاقتربت من كلّ دوران، ومنها دورانات صغيرة جدًّا. والدوران الصغير مجموع تغييرات صغيرة، كلّ منها على كيوبت واحد. لكنّ الشيفرة تكشف كلًّا منها، أي لا تتركه يغيّر المعلومة. فلا يستطيع مجموعها أن يغيّرها أيضًا.
+
+فلا بدّ من بوّابة تُصنع بطريقة أخرى، وهي هنا $T$. نجهّز كيوبتًا مساعدًا (\en{auxiliary qubit}) في الحالة السحريّة (\en{magic state}) \cite{bravyi2005}:
+\begin{equation}\ket{A}=T\ket+=\frac{\ket0+\omega\ket1}{\sqrt2},\qquad \omega=\ee^{\ii\pi/4}.\label{eq:magic}\end{equation}
+\begin{thm}[\cite{zhou2000}]\label{thm:inject}
+نطبّق نفيًا مشروطًا من كيوبت الحساب $\ket\psi=\alpha\ket0+\beta\ket1$ إلى المساعد $\ket A$، ثمّ نقيس المساعد. إذا وجدنا $0$ صار كيوبت الحساب $T\ket\psi$. وإذا وجدنا $1$ طبّقنا $S$، فصار $T\ket\psi$ أيضًا. واحتمال كلّ نتيجة $\frac12$.
+\end{thm}
+\begin{proof}
+بعد النفي المشروط، والمساعد في اليمين:
+\begin{equation}\frac1{\sqrt2}\Big[\left(\alpha\ket0+\omega\beta\ket1\right)\ket0+\left(\omega\alpha\ket0+\beta\ket1\right)\ket1\Big].\label{eq:inject}\end{equation}
+النتيجة $0$ تترك $\alpha\ket0+\omega\beta\ket1=T\ket\psi$. والنتيجة $1$ تترك $\omega\left(\alpha\ket0+\omega^{-1}\beta\ket1\right)$. و$S$ تضرب سعة $\ket1$ في $\ii=\omega^2$، فنجد $\omega\,T\ket\psi$. وطول كلّ قوس $1$، فالاحتمالان متساويان، ولا تقول النتيجة شيئًا عن $\alpha$ و$\beta$.
+\end{proof}
+\fig{.60}{sketch2}{بوّابة $T$ من حالة سحريّة: نفي مشروط، وقياس المساعد، ثمّ $S$ إذا كانت النتيجة $1$. وكلّ البوّابات على كيوبت الحساب من بوّابات كليفورد.}{fig:inject}
+\mean{نقلنا الصعوبة من البوّابة إلى الحالة. والحالة نستطيع أن نختبرها قبل أن نستعملها، ونتركها إذا لم تنجح، ولا يتأثّر الحساب.}
+في إنزبروك نجح الاختبار في $13.7\pm0.3\,\%$ من المحاولات، وكان متوسّط خطأ بوّابة $T$ المنطقيّة $0.10\pm0.01$ \cite{postler2022}. واستعملوا الحالة التي تقابل دورانًا حول $y$، وبينها وبين $\ket A$ بوّابات كليفورد فقط. ولكلّ بوّابة $T$ حالة سحريّة جديدة، ولذلك نعدّ $T$ وحدها.
+\nextstep{كتبنا قوانين كثيرة. فهل يجدها حاسوب لا يعرفها؟}
+
+\section{الخطوة الثامنة: نختبر ذلك في الحاسوب}\label{sec:sim}
+\want{برامج لا تعرف مبرهنات اليوم.}
+\subsection{العدّ والدقّة}
+يضرب البرنامج الأوّل $H$ و$S$ و$T$ بعضها في بعض، ويحذف كلّ دوران تكرّر. ثمّ يختار $400$ دوران عشوائيًّا، ويبحث لكلّ منها عن أقرب جار في القائمة.
+\fig{.50}{count}{(\en{a}) عدد الدورانات التي نصل إليها، وعدد الحالات من $\ket0$، مع عدد بوّابات $T$. النقاط من البرنامج، والخطوط الصيغتان. (\en{b}) الخطأ إلى أقرب جار. الدوائر متوسّط $400$ دوران عشوائيّ، والمربّعات أكبرها. والخطّ المتّصل ينقسم على $2$ كلّ ثلاث بوّابات، والمتقطّع الحدّ الأدنى \eqref{eq:lower} لأكبر خطأ.}{fig:count}
+عند $t=11$ وجد $147408$ دورانًا، وهو $N(11)$ من \eqref{eq:N}. وابتداء من $t=6$ ينقسم متوسّط الخطأ على $2$ كلّ $3.0$ بوّابات، وتبقى المربّعات فوق الحدّ الأدنى دائمًا (الشكل \ref{fig:count}(\en{b})). والمتوسّط هنا هندسيّ (\en{geometric mean}).
+\subsection{الدوران الذي لا يعود، والمبدّل}
+يضرب البرنامج الثاني المصفوفتين ويقرأ الزاوية من حاصل الضرب: $62.799^\circ$، ويحسب \eqref{eq:double} بأعداد صحيحة من غير تقريب. ولكي تبعد كلّ زاوية عن إحدى المرّات أقلّ من درجة يحتاج إلى $407$ مرّات. أمّا البرنامج الثالث فيبني المستويات من قائمة فيها ثماني بوّابات $T$ على الأكثر:
+\begin{center}\small\begin{tabular}{@{}rrrr@{}}\toprule المستوى $j$ & متوسّط الخطأ $\varepsilon_j$ & متوسّط $t$ & أقلّ عدد ممكن \eqref{eq:lower}\\\midrule
+$0$ & $8.6\times10^{-2}$ & $7$ & $9$\\ $1$ & $6.2\times10^{-2}$ & $32$ & $11$\\ $2$ & $1.1\times10^{-2}$ & $175$ & $18$\\ $3$ & $1.7\times10^{-3}$ & $837$ & $26$\\ $4$ & $9.9\times10^{-5}$ & $4031$ & $38$\\\bottomrule\end{tabular}\end{center}
+والعمود الأخير هو العدد الذي يضمن هذه الدقّة لكلّ الدورانات. ودوران معيّن قد يحتاج إلى أقلّ منه، كما في السطر الأوّل.
+\fig{.50}{commutator}{(\en{a}) زاوية المبدّل $\Theta$ مع زاوية الدورانين $d$. الخطّ المتّصل \eqref{eq:Theta}، والدوائر من البرنامج. والمربّعات خطأ المبدّل حين يكون خطأ كلّ دوران فيه $d^2$. (\en{b}) الخطأ مع عدد بوّابات $T$. الدوائر المستويات من $0$ إلى $4$، والمربّعات تكرار الدوران $A$ حول محوره، والخطّ المتقطّع أقلّ عدد ممكن.}{fig:comm}
+في الشكل \ref{fig:comm}(\en{a}) خطأ كلّ دوران $d^2$، وخطأ المبدّل نحو $d^3$، كما في المبرهنة \ref{thm:cancel}. وفي الشكل \ref{fig:comm}(\en{b}) يصير المبدّل أفضل كلّما زادت الأرقام، ويبقى بعيدًا عن أقلّ عدد. فالمبدّل يثبت أنّ العدد صغير، والطرق الجديدة توفّر البوّابات.
+\subsection{كلّ عمليّة، وأخطاء البوّابات}
+يختار البرنامج الرابع عمليّات عشوائيّة، ويفكّكها كما في المبرهنتين \ref{thm:two} و\ref{thm:cond}، ثمّ يضرب البوّابات مرّة أخرى:
+\begin{center}\small\begin{tabular}{@{}rrrrr@{}}\toprule الكيوبتات $n$ & دورانات بين حالتين & النفي المشروط & كلّ البوّابات & أكبر فرق\\\midrule
+$1$ & $1$ & $0$ & $3$ & $5\times10^{-16}$\\ $2$ & $6$ & $24$ & $74$ & $7\times10^{-16}$\\ $3$ & $28$ & $400$ & $1192$ & $3\times10^{-15}$\\\bottomrule\end{tabular}\end{center}
+وعدد الدورانات هو $N(N-1)/2$ من المبرهنة \ref{thm:two}. وهذه الدارات صحيحة، لكنّها ليست الأقصر. ثمّ يبحث البرنامج عن أقصر دارة لكيوبتين: يغيّر الزوايا ليقترب من عمليّة عشوائيّة (الشكل \ref{fig:errors}(\en{b})). باثنين من النفي المشروط يبقى فرق كبير، وبثلاثة يصير صفرًا \cite{shende2004,vidal2004}.
+\fig{.50}{errors}{(\en{a}) خطأ دارة فيها $M$ بوّابة، وخطأ كلّ منها $\varepsilon=10^{-4}$ حول محور عشوائيّ. الخطّ المتقطّع مجموع الأخطاء، وهو الحدّ في المبرهنة \ref{thm:add}، والمتّصل $\sqrt M\,\varepsilon$. (\en{b}) أصغر مسافة وجدها البرنامج بين عمليّة عشوائيّة على كيوبتين ودارة فيها عدد معيّن من بوّابات \en{CNOT}. لكلّ عدد أربع عمليّات، والمربّعان أصغر مسافة وأكبر مسافة.}{fig:errors}
+وفي الشكل \ref{fig:errors}(\en{a}) لا يتجاوز الخطأ مجموع الأخطاء أبدًا. والأخطاء العشوائيّة تُجمع كخطوات عشوائيّة، فيزيد متوسّطها مثل $\sqrt M$. أمّا الأخطاء التي في الاتّجاه نفسه فتصل إلى الحدّ.
+
+\section{ثلاث أفكار، وسجلّ الديون}\label{sec:debts}
+\subsection{ما نريد أن يبقى}
+\begin{enumerate}
+\item دورانات الكيوبت الواحد مع النفي المشروط تصنع كلّ عمليّة. معناها الفيزيائيّ: يكفي أن يؤثّر كيوبتان أحدهما في الآخر.
+\item $H$ و$T$ تقتربان من كلّ دوران. معناها الفيزيائيّ: دوران لا يعود إلى البداية يمرّ قريبًا من كلّ زاوية.
+\item كلّ رقم عشريّ يحتاج إلى نحو عشر بوّابات $T$. معناها: يتضاعف عدد الدورانات مع كلّ بوّابة، فالدقّة تزيد بسرعة، وعدد البوّابات يزيد قليلًا.
+\end{enumerate}
+\subsection{سجلّ الديون}
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{10.4cm}r@{}}\toprule & ما استعملناه بلا برهان & يُسدّد في\\\midrule
+1 & زوايا الدوران لا نهاية لها. كيف تكفي بوّابات قليلة؟ \textbf{سدّدناه اليوم} (المبرهنات \ref{thm:exact} و\ref{thm:dense} و\ref{thm:sk}) & القسمان \ref{sec:never} و\ref{sec:comm}\\
+2 & كلّ دوران ثلاثة دورانات: $z$ ثمّ $x$ ثمّ $z$ (المحاضرة 3). \textbf{سدّدناه اليوم} (المبرهنة \ref{thm:euler}) & القسم \ref{sec:axes}\\
+3 & كيف تكشف سبعة أيونات خطأ واحد منها؟ & المحاضرة 24\\
+4 & كيف تتحسّن الحالة السحريّة؟ & المحاضرة 31\\
+5 & ما حالة نصف زوج متشابك إذا ضاع نصفه الآخر؟ & المحاضرة 12\\
+6 & الصيغ في \eqref{eq:N} كلّها مختلفة؛ والبرهان الكامل لغوتسمان ونيل ولإيستن ونيل & \cite{matsumoto2008,aaronson2004,eastin2009}\\\bottomrule\end{tabular}\end{center}
+\subsection{أوراق اليوم، وما نقرؤه في كلّ ورقة}
+\begin{enumerate}
+\item بوستلر وآخرون 2022 \cite{postler2022}: بوّابات منطقيّة على سبعة أيونات، وبوّابة $T$ من حالة سحريّة نختبرها أوّلًا.
+\item داوسن ونيلسن 2006 \cite{dawson2006}: الخوارزميّة في تسعة أسطر، وهي الخطوات الأربع في القسم \ref{sec:comm} هنا.
+\item روس وسيلينجر 2016 \cite{ross2016}: أقلّ عدد من بوّابات $T$ للدوران حول $z$.
+\end{enumerate}
+
+\section{المسائل}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textit{كم بوّابة؟} في خوارزميّة $10^4$ دوران حول $z$، ونريد أن يكون الخطأ الكلّيّ أقلّ من $10^{-3}$. (أ) ما الدقّة المطلوبة لكلّ دوران؟ (ب) كم بوّابة $T$ لكلّ دوران، وللخوارزميّة كلّها؟ (ج) كم مرّة نكرّر $A$ لكي نصل إلى هذه الدقّة بالتكرار وحده؟
+\item \textit{زوايا أويلر.} (أ) اكتب $H$ على شكل $R_z\,R_x\,R_z$ ما عدا طورًا مشتركًا. (ب) اصنع $R_y(\delta)$ من $R_x(\delta)$ ودورانين حول $z$. (ج) كم عددًا يصف نقطة على الكرة؟ وكم عددًا يصف دورانًا؟
+\item \textit{بوّابة $S$ بشرط.} تضرب $\ket{ab}$ في $\ii^{ab}$. اصنعها من النفي المشروط وثلاث بوّابات من $T$ و$T^{-1}$. إرشاد: $a+b-(a\oplus b)=2ab$.
+\item \textit{توفولي وبوّابات $T$.} (أ) أثبت أنّ $a+b+c-(a\oplus b)-(b\oplus c)-(a\oplus c)+(a\oplus b\oplus c)=4abc$. (ب) كم بوّابة $T$ أو $T^{-1}$ نحتاج إلى بوّابة \en{CCZ}، وهي $\ket{abc}\to(-1)^{abc}\ket{abc}$؟ (ج) وكيف نجد منها توفولي؟
+\item \textit{ثلاثة على الأقلّ.} (أ) كم عددًا حرًّا في دارة على كيوبتين فيها $k$ بوّابة نفي مشروط ودورانات على كيوبت واحد؟ إرشاد: الدوران حول $z$ يعبر نقطة التحكّم، والدوران حول $x$ يعبر الهدف. (ب) أثبت أنّ معظم العمليّات تحتاج إلى $k\ge3$.
+\item \textit{دورانات تعود ودورانات لا تعود.} (أ) ضع $S$ مكان $T$ في \eqref{eq:A}. ما الزاوية؟ ومتى يعود الدوران؟ (ب) دوران جيب تمام زاويته $\frac35$. أثبت أنّه لا يعود أبدًا.
+\item \textit{حالات سحريّة.} (أ) أثبت أنّ احتمال كلّ نتيجة في المبرهنة \ref{thm:inject} هو $\frac12$ مهما كانت $\alpha$ و$\beta$. (ب) ينجح الاختبار في $13.7\,\%$ من المحاولات. كم محاولة نحتاج في المتوسّط لحالة واحدة؟ ولدوران واحد بثمانية أرقام عشريّة؟ (ج) ماذا يحدث إذا نسينا البوّابة $S$ بعد النتيجة $1$؟
+\item \textit{حالة، لا دوران.} نريد أن نصل من $\ket0$ إلى قرب أيّ نقطة على الكرة بخطأ $\varepsilon$. (أ) اعتمد على أنّ عدد الحالات $12\cdot2^t-6$، وأثبت أنّ $t\ge2\log_2\frac1\varepsilon-1.58$. (ب) كم بوّابة $T$ لكلّ رقم عشريّ؟ (ج) لماذا هو أقلّ من الدوران؟
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item (أ) $\varepsilon=10^{-3}/10^4=10^{-7}$. (ب) $3\log_210^7=69.8$، أي نحو $70$ لكلّ دوران، و$7\times10^5$ للخوارزميّة. (ج) نحو $1/\varepsilon=10^7$ مرّة لكلّ دوران، لأنّ البعد بين المرّات على الدائرة يتناسب مع $1/k$ بعد $k$ مرّة.
+\item (أ) $H\simeq R_z(\frac\pi2)R_x(\frac\pi2)R_z(\frac\pi2)$. نتحقّق بالمحاور: $z$ يبقى مع الأوّل، ثمّ ينقله $R_x$ إلى $-y$، ثمّ ينقله $R_z$ إلى $x$. و$x$ يصير $y$، ثمّ $z$، ثمّ يبقى $z$. فالمحوران تبادلا، وهذا $H$. (ب) $R_z(\frac\pi2)$ ينقل $x$ إلى $y$، فـ$R_y(\delta)=R_z(\frac\pi2)R_x(\delta)R_z(-\frac\pi2)$. (ج) عددان للنقطة، وثلاثة للدوران.
+\item نضع $\omega=\ee^{\ii\pi/4}$، و$\ii^{ab}=\omega^{2ab}=\omega^{a}\,\omega^{b}\,\omega^{-(a\oplus b)}$. نطبّق $T$ على كلّ من الكيوبتين. ثمّ نفي مشروط من الأوّل إلى الثاني يكتب $a\oplus b$ في الثاني، فنطبّق عليه $T^{-1}$، ثمّ نفي مشروط يعيد $b$. فالعدد ثلاث بوّابات من $T$ و$T^{-1}$ واثنتان من النفي المشروط.
+\item (أ) نستعمل $x\oplus y=x+y-2xy$ لكلّ زوج، و$a\oplus b\oplus c=a+b+c-2ab-2bc-2ac+4abc$. فالطرف الأيسر: $(a+b+c)-2(a+b+c)+2(ab+bc+ac)+(a+b+c)-2(ab+bc+ac)+4abc=4abc$. (ب) $(-1)^{abc}=\omega^{4abc}$، وفي المجموع سبعة حدود، لكلّ منها بوّابة واحدة: سبع بوّابات. والنفي المشروط يكتب كلّ جمع ثمّ يعيده \cite{amy2013}. (ج) نضع $H$ على الكيوبت الثالث قبلها وبعدها، لأنّ $HZH=X$. إذن تكفي بوّابات اليوم الأربع لدارات المحاضرة 10 بالضبط، من غير تقريب.
+\item (أ) في البداية دوران على كلّ كيوبت: $3+3$. وبعد كلّ نفي مشروط دورانان جديدان، فيهما ستّة أعداد. لكنّ واحدًا من ثلاثة أعداد التحكّم، وهو دوران حول $z$، يعبر إلى ما قبل النفي ويُجمع مع الدوران السابق. ومثله واحد للهدف حول $x$. فيبقى $4$ لكلّ نفي: $4k+6$ على الأكثر. (ب) نحتاج إلى $15$ عددًا من \eqref{eq:params}. و$k=2$ يعطي $14$، فلا يكفي إلّا لمجموعة حجمها صفر. و$k=3$ يعطي $18\ge15$. والبرنامج وجد أنّه يكفي فعلًا.
+\item (أ) $\cos\frac\theta2=\cos^2\frac\pi4=\frac12$، فـ$\theta=120^\circ$ ويعود بعد ثلاث مرّات. وهو دوران المكعّب حول خطّ بين ركنين. (ب) $x_0=2\cos\theta=\frac65$، ونكتب $x_j=p_j/5^{m_j}$، حيث $m_j=2^j$. فنجد $p_{j+1}=p_j^2-2\cdot25^{m_j}$. العدد $p_0=6$ لا يقبل القسمة على $5$، فمربّعه كذلك، والحدّ الثاني يقبلها، فـ$p_{j+1}$ لا يقبلها. إذن لا يُختصر الكسر، ومقامه يكبر، والزوايا كلّها مختلفة.
+\item (أ) من \eqref{eq:inject}: احتمال $0$ هو $\frac12\left(|\alpha|^2+|\omega\beta|^2\right)=\frac12$. (ب) $1/0.137=7.3$ محاولة لكلّ حالة. ولثمانية أرقام $80$ بوّابة، أي نحو $580$ محاولة. (ج) يبقى الكيوبت في $T^{-1}\ket\psi$ ما عدا طورًا مشتركًا، أي يدور ثُمن دورة إلى الجهة الخطأ.
+\item (أ) النقاط التي تبعد عن نقطة بأقلّ من $\varepsilon$ نسبتها من سطح الكرة $\frac{1-\cos\varepsilon}2\le\frac{\varepsilon^2}4$. فنحتاج إلى $12\cdot2^t\cdot\frac{\varepsilon^2}4\ge1$، أي $2^t\ge\frac1{3\varepsilon^2}$، و$\log_2\frac13=-1.58$. (ب) $2\log_210=6.6$. (ج) للنقطة عددان، وللدوران ثلاثة. فإذا قسمنا الخطأ على $2$ صغرت المساحة $4$ مرّات بدل $8$.
+\end{enumerate}
+
+\section{البرامج}
+\begin{center}\small\begin{tabular}{@{}l>{\raggedleft\arraybackslash}p{10.6cm}@{}}\toprule
+\en{sim/words.py} & يعدّ كلّ الدورانات من $H$ و$S$ و$T$، ويقيس بعد أقرب جار.\\
+\en{sim/angle.py} & زاوية الدوران $A$، ومضاعفتها بأعداد صحيحة، والدائرة بعد مرّات كثيرة.\\
+\en{sim/kitaev.py} & المبدّل وأخطاؤه، ومستويات سولوفاي وكيتاييف.\\
+\en{sim/anyop.py} & تفكيك عمليّات عشوائيّة، وأقلّ عدد من النفي المشروط، وجمع الأخطاء.\\
+\en{notes/figs.py} & يرسم الأشكال \ref{fig:count} و\ref{fig:comm} و\ref{fig:errors} من نتائج البرامج.\\\bottomrule\end{tabular}\end{center}
+وهذا قلب المحاضرة في بضعة أسطر: عدد الدورانات مع كلّ بوّابة $T$ جديدة.
+\begin{english}\begin{lstlisting}
+import numpy as np
+h = 2 ** -.5; H = h * np.array([[1, 1], [1, -1]]); S = np.diag([1, 1j])
+T = np.diag([1, np.exp(1j * np.pi / 4)])
+def key(U):                                             # the same key for U and for U times a global phase
+    v = U.ravel(); p = v[np.argmax(abs(v) > 1e-6)]; return tuple(np.round(v * abs(p) / p, 6) + 0)
+def close(new, seen):                                   # everything that H and S make of the list new
+    out = []
+    while new:
+        U = new.pop(); k = key(U)
+        if k not in seen: seen.add(k); out.append(U); new += [H @ U, S @ U]
+    return out
+seen = set(); level = close([np.eye(2, dtype=complex)], seen)
+for t in range(6):
+    print(t, len(seen), 24 * (3 * 2 ** t - 2)); level = close([T @ U for U in level], seen)
+\end{lstlisting}\end{english}
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+كثيرة حدود & \en{polynomial} & القاهرة، رياضيّات؛ العراق، رياضيّات\\
+مبرهنة & \en{theorem} & ألكسو، فيزياء؛ ألكسو، رياضيّات\\
+مصفوفة & \en{matrix} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+مصفوفة واحديّة & \en{unitary matrix} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+مبدّل & \en{commutator} & ألكسو، فيزياء؛ دمشق، رياضيّات\\
+مصفوفات باولي & \en{Pauli matrices} & دمشق، فيزياء\\
+طور & \en{phase} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الطور المشترك & \en{global phase} & من الأبحاث. «طور» في المعاجم؛ «مشترك» لأنّه للسهمين معًا، ويُسمّى أيضًا الطور الكلّيّ أو العامّ\\
+عدد أصمّ & \en{irrational number} & ألكسو، رياضيّات؛ الخطيب\\
+نبضة & \en{pulse} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بوّابة & \en{gate} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+سعة & \en{amplitude} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+متعامد & \en{orthogonal} & الخطيب؛ دمشق، كيمياء\\
+مصفوفة الوحدة & \en{identity matrix} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+الحاسوب الكمّيّ & \en{quantum computer} & من الأبحاث. مركّب من «حاسوب» (ألكسو، فيزياء) و«كمّيّ»\\
+الحوسبة الكمّيّة & \en{quantum computing} & من الأبحاث. مصدر من «حاسوب» مع «كمّيّ»\\
+الطور النسبيّ & \en{relative phase} & قريب منه: فرق الطور (دمشق، فيزياء)\\
+التشابك & \en{entanglement} & دمشق، فيزياء\\
+دوران & \en{rotation} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بوّابة النفي & \en{NOT gate} & من الأبحاث\\
+أيون & \en{ion} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مصيدة أيونات & \en{ion trap} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+نبضة ليزر & \en{laser pulse} & قريب منه: نبضة؛ ليزر (دمشق، كهرباء)\\
+فراغ & \en{vacuum} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مجال كهربائيّ & \en{electric field} & ألكسو، فيزياء؛ الخطيب\\
+مكعّب & \en{cube} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+بوّابة النفي المشروط & \en{controlled-NOT gate} & قريب منه: مشروط، \en{conditional} (الخطيب)؛ بوّابة النفي أو السلب، \en{NOT gate} (موسوعة الحاسوب)\\
+كيوبت التحكّم & \en{control qubit} & قريب منه: تحكّم، \en{control} (دمشق، رياضيّات)\\
+النقل الكمّيّ الآنيّ & \en{quantum teleportation} & من الأبحاث\\
+تصحيح الأخطاء & \en{error correction} & قريب منه: تصحيح الأخطاء، \en{error correction} (الاتّحاد الدوليّ للاتّصالات)\\
+الكيوبت المنطقيّ & \en{logical qubit} & من الأبحاث. قياسًا على «منطقيّ» (logical) في المعاجم\\
+مجموعة بوّابات شاملة & \en{universal gate set} & من الأبحاث. «شامل» في معجم الخطيب\\
+بوّابات كليفورد & \en{Clifford gates} & من الأبحاث. «بوّابة» في المعاجم؛ «كليفورد» اسم عَلَم\\
+مقام & \en{denominator} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+بسط & \en{numerator} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+دقّة & \en{precision} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+حجم & \en{volume} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+محور & \en{axis} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الكيوبت المساعد & \en{auxiliary qubit} & من الأبحاث. «مساعد» (auxiliary) في المعاجم\\
+الحالة السحريّة & \en{magic state} & من الأبحاث. ترجمة الاسم الإنجليزيّ. وهو اسم اصطلاحيّ لحالة نجهّزها ونختبرها\\
+مبرهنة سولوفاي وكيتاييف & \en{Solovay-Kitaev theorem} & من الأبحاث. «مبرهنة» في المعاجم؛ والباقي اسما عَلَم\\
+مبرهنة إيستن ونيل & \en{Eastin-Knill theorem} & من الأبحاث. «مبرهنة» في المعاجم؛ والباقي اسما عَلَم\\
+\end{longtable}\endgroup
+المعاجم: «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979؛ «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «دمشق، كيمياء» هو معجم مصطلحات الكيمياء، مجمع اللغة العربيّة بدمشق، 2014؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050}). قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{postler2022} L. Postler \emph{et al.}, \emph{Demonstration of fault-tolerant universal quantum gate operations}, \href{https://doi.org/10.1038/s41586-022-04721-1}{Nature 605, 675 (2022)}, \href{https://arxiv.org/abs/2111.12654}{arXiv:2111.12654}.
+\bibitem{steane1996} A. M. Steane, \emph{Error correcting codes in quantum theory}, \href{https://doi.org/10.1103/PhysRevLett.77.793}{Phys. Rev. Lett. 77, 793 (1996)}.
+\bibitem{reck1994} M. Reck, A. Zeilinger, H. J. Bernstein, P. Bertani, \emph{Experimental realization of any discrete unitary operator}, \href{https://doi.org/10.1103/PhysRevLett.73.58}{Phys. Rev. Lett. 73, 58 (1994)}.
+\bibitem{barenco1995} A. Barenco \emph{et al.}, \emph{Elementary gates for quantum computation}, \href{https://doi.org/10.1103/PhysRevA.52.3457}{Phys. Rev. A 52, 3457 (1995)}, \href{https://arxiv.org/abs/quant-ph/9503016}{arXiv:quant-ph/9503016}.
+\bibitem{gottesman1998} D. Gottesman, \emph{The Heisenberg representation of quantum computers}, \href{https://arxiv.org/abs/quant-ph/9807006}{arXiv:quant-ph/9807006}.
+\bibitem{aaronson2004} S. Aaronson, D. Gottesman, \emph{Improved simulation of stabilizer circuits}, \href{https://doi.org/10.1103/PhysRevA.70.052328}{Phys. Rev. A 70, 052328 (2004)}, \href{https://arxiv.org/abs/quant-ph/0406196}{arXiv:quant-ph/0406196}.
+\bibitem{boykin2000} P. O. Boykin, T. Mor, M. Pulver, V. Roychowdhury, F. Vatan, \emph{A new universal and fault-tolerant quantum basis}, Inf. Process. Lett. 75, 101 (2000), \href{https://arxiv.org/abs/quant-ph/9906054}{arXiv:quant-ph/9906054}.
+\bibitem{dawson2006} C. M. Dawson, M. A. Nielsen, \emph{The Solovay-Kitaev algorithm}, Quantum Inf. Comput. 6, 81 (2006), \href{https://arxiv.org/abs/quant-ph/0505030}{arXiv:quant-ph/0505030}.
+\bibitem{kuperberg2023} G. Kuperberg, \emph{Breaking the cubic barrier in the Solovay-Kitaev algorithm}, \href{https://arxiv.org/abs/2306.13158}{arXiv:2306.13158}.
+\bibitem{matsumoto2008} K. Matsumoto, K. Amano, \emph{Representation of quantum circuits with Clifford and $\pi/8$ gates}, \href{https://arxiv.org/abs/0806.3834}{arXiv:0806.3834}.
+\bibitem{ross2016} N. J. Ross, P. Selinger, \emph{Optimal ancilla-free Clifford+T approximation of z-rotations}, Quantum Inf. Comput. 16, 901 (2016), \href{https://arxiv.org/abs/1403.2975}{arXiv:1403.2975}.
+\bibitem{eastin2009} B. Eastin, E. Knill, \emph{Restrictions on transversal encoded quantum gate sets}, \href{https://doi.org/10.1103/PhysRevLett.102.110502}{Phys. Rev. Lett. 102, 110502 (2009)}, \href{https://arxiv.org/abs/0811.4262}{arXiv:0811.4262}.
+\bibitem{bravyi2005} S. Bravyi, A. Kitaev, \emph{Universal quantum computation with ideal Clifford gates and noisy ancillas}, \href{https://doi.org/10.1103/PhysRevA.71.022316}{Phys. Rev. A 71, 022316 (2005)}, \href{https://arxiv.org/abs/quant-ph/0403025}{arXiv:quant-ph/0403025}.
+\bibitem{zhou2000} X. Zhou, D. W. Leung, I. L. Chuang, \emph{Methodology for quantum logic gate construction}, \href{https://doi.org/10.1103/PhysRevA.62.052316}{Phys. Rev. A 62, 052316 (2000)}, \href{https://arxiv.org/abs/quant-ph/0002039}{arXiv:quant-ph/0002039}.
+\bibitem{shende2004} V. V. Shende, I. L. Markov, S. S. Bullock, \emph{Minimal universal two-qubit controlled-NOT-based circuits}, \href{https://doi.org/10.1103/PhysRevA.69.062321}{Phys. Rev. A 69, 062321 (2004)}, \href{https://arxiv.org/abs/quant-ph/0308033}{arXiv:quant-ph/0308033}.
+\bibitem{vidal2004} G. Vidal, C. M. Dawson, \emph{Universal quantum circuit for two-qubit transformations with three controlled-NOT gates}, \href{https://doi.org/10.1103/PhysRevA.69.010301}{Phys. Rev. A 69, 010301(R) (2004)}, \href{https://arxiv.org/abs/quant-ph/0307177}{arXiv:quant-ph/0307177}.
+\bibitem{amy2013} M. Amy, D. Maslov, M. Mosca, M. Roetteler, \emph{A meet-in-the-middle algorithm for fast synthesis of depth-optimal quantum circuits}, IEEE Trans. Comput.-Aided Des. Integr. Circuits Syst. 32, 818 (2013), \href{https://arxiv.org/abs/1206.0758}{arXiv:1206.0758}.
+\end{thebibliography}\end{english}\endgroup
+\end{document}

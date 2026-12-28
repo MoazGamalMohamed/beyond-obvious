@@ -1,0 +1,21 @@
+title | بوّابات قليلة تكفي | A few gates are enough
+question | الخوارزميّات تحتاج إلى دورانات بزوايا كثيرة جدًّا، والزوايا لا نهاية لها. لكنّ الكيوبت المنطقيّ ليس له إلّا أربع بوّابات. فهل تكفي؟ وكم مرّة نستعملها؟ | Algorithms need rotations by very many angles, and there is no end to the angles. But a logical qubit has only four gates. Are they enough, and how many times do we use them?
+needs | المحاضرات من 1 إلى 10، وضرب المصفوفات، واللوغاريتم | Lectures 1 to 10, matrix multiplication, the logarithm
+result | كلّ دوران لكيوبت واحد ثلاثة دورانات حول محورين (زوايا أويلر) | Every rotation of one qubit is three rotations about two axes (Euler angles)
+result | دورانات الكيوبت الواحد مع النفي المشروط تصنع كلّ عمليّة على أيّ عدد من الكيوبتات | Rotations of one qubit, together with the controlled NOT, make every operation on any number of qubits
+result | هادامار وS تعطيان 24 دورانًا فقط، وهي دورانات المكعّب | Hadamard and S give only 24 rotations, the rotations of a cube
+result | هادامار وT تقتربان من كلّ دوران كما نريد، لأنّ حاصل ضربهما دوران لا يعود إلى البداية | Hadamard and T come as close as we want to every rotation, because they make a rotation that never returns to the beginning
+result | عدد البوّابات يتبع عدد الأرقام الصحيحة، ولا يتبع الدقّة نفسها (مبرهنة سولوفاي وكيتاييف) | The number of gates follows the number of correct digits, not the precision itself (Solovay-Kitaev theorem)
+result | كلّ رقم عشريّ يحتاج إلى نحو عشر بوّابات T، ولا توجد طريقة تكفيها بوّابات أقلّ لكلّ الدورانات | Every decimal digit needs about ten T gates, and no method needs fewer for all rotations
+contents | النصّ الكامل مع ثماني عشرة مبرهنة وتمهيديّة، والأشكال، وثماني مسائل مع حلولها، والمراجع | Full text with eighteen theorems and lemmas, figures, eight problems with solutions, references
+code | عدّ كلّ الدورانات من H وS وT، وزاوية الدوران الذي لا يعود، والمبدّل من مستوى إلى مستوى، وتفكيك عمليّات عشوائيّة على ثلاثة كيوبتات | A count of all rotations made of H, S and T, the angle of the rotation that never returns, the commutator level after level, random operations on three qubits taken apart
+chapter | زوايا بلا نهاية | Angles without end
+chapter | محوران يكفيان | Two axes are enough
+chapter | من كيوبت إلى كثير | From one qubit to many
+chapter | بوّابات لا تكفي | Gates that are not enough
+chapter | دوران لا يعود | A rotation that never returns
+chapter | ركن السيّارة | Parking a car
+chapter | عشر بوّابات لكلّ رقم | Ten gates for every digit
+chapter | الحالة السحريّة | The magic state
+chapter | نختبر القوانين في الحاسوب | We test the laws on the computer
+chapter | خلاصة المحاضرة | Summary of the lecture

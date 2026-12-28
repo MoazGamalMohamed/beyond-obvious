@@ -1,0 +1,104 @@
+1|In 2022, researchers in the city of Innsbruck in Austria published an experiment on sixteen ions. An ion is an atom that has lost an electron.
+2|The ions stand in one row, in a vacuum, and an electric field holds them. Every ion is a qubit. A laser pulse rotates its state by any angle we want.
+3|But every pulse has a small error. So the researchers spread the state of one qubit over seven ions. If an error happens in one ion, the others reveal it and it can be corrected.
+4|And here a new problem appeared. The correction cancels every small rotation that it does not expect. If we rotated the state by a small angle on purpose, it would take this for an error and cancel it!
+5|This spread qubit is called the logical qubit.
+9005|The logical qubit.
+6|So only a few gates are left for the logical qubit: Hadamard, S, the controlled NOT, and the T gate. Four buttons, and we cannot choose the angle.
+7|This is today's puzzle: algorithms need rotations by very many angles, and there is no end to the angles. So how can four buttons be enough for us?
+8|This is a debt from Lecture 3. Today we want to prove that they are enough, and to know how many times we press the buttons.
+10|Our road has eight steps. First we make every rotation from two axes, then every operation on many qubits. Then we see gates that are not enough, and how one more gate makes them enough.
+11|After that we compute the number of gates: how to make it small, and what the smallest possible number is. Then we return to the laboratory, and test all of it on the computer.
+101|What do we want now? We want to prove that rotations about only two axes are enough for every gate on one qubit.
+102|On the sphere we draw a point at the north pole, and a small arrow at it. If we know where the point arrived, and where the arrow points, we know the whole rotation.
+103|We begin with the point. We rotate the sphere about x, and the point goes down to the right height. Then we rotate it about z, and the point arrives at its place.
+104|The arrow is left. It may point in another direction. So we correct it at the beginning, while the point is still at the pole: we rotate the sphere about z. The arrow turns, and the point does not move.
+105|So every rotation is three rotations: z, then x, then z. We stated this without a proof in Lecture 3, and this is the proof.
+106|And we know that Hadamard exchanges the two axes. So if we put a rotation about z between two Hadamard gates, it becomes a rotation about x.
+107|The meaning: two kinds are enough for us, Hadamard, and the rotation about z by any angle. And the rotation about z is easy in the laboratory: we change only the relative phase.
+201|What do we want now? We want to make any operation on many qubits from small gates.
+202|Two qubits have four basis states. The operation is a unitary matrix, and each of its columns tells us where one basis state goes.
+203|The idea is to take the operation apart instead of building it. We look for gates that bring every state back to its first place. Then we run these gates backwards, and we find the operation.
+204|We begin with the first state. Its amplitude has spread over the four places. We take two of them and rotate between them, until the amplitude is all in one place and the other becomes zero.
+205|We repeat this three times, and the first state is back in its place. The other states are orthogonal to it, so nothing of them is left in this place. Then we move to the second state, and so on.
+206|How do we rotate between two states only? If they differ in one qubit, like one zero and one one, this is a rotation with a condition: we rotate the second qubit if the first is one.
+207|And if they differ in two qubits, we first move one of them with a controlled NOT, until it is a neighbour of the other. After the rotation we bring it back.
+208|We make the rotation with a condition in four steps: half the angle forwards, then a controlled NOT, then half the angle backwards, then a controlled NOT.
+209|If the control is zero, one half cancels the other. If it is one, the NOT flips the axis, so backwards becomes forwards, and the two halves add up!
+210|If we have two conditions, we use the trick of the previous lecture. So rotations of one qubit, together with the controlled NOT, are enough for every operation. We call them a universal set.
+9210|A universal gate set.
+211|Pause the video and think. We can make every operation. But can we make every operation quickly?
+212|No. To describe an operation on two qubits we need fifteen numbers, and every new qubit multiplies this number by about four. And every rotation in the circuit gives us only one number.
+213|So at fifty qubits, most operations need more than a billion billion billion gates! A quantum algorithm is a rare operation: it is useful, and its circuit is short.
+301|What do we want now? We have rotations about z by any angle. We want to put a few gates in their place. First we try Hadamard and S.
+302|We put a cube inside the sphere, with its faces towards the three axes. The S gate is a quarter turn about z. The cube turns, and it takes the same shape.
+303|And Hadamard exchanges x and z. Every face moves to the place of another face, and the cube takes the same shape again.
+304|So however often we repeat them, the cube goes to itself. How many positions does it have? We choose the top face from six, then turn it by one of four quarters. These are only twenty-four rotations.
+305|And if we begin with the state zero, we reach six points on the sphere, and we will never reach any other.
+306|These gates, together with the controlled NOT, are called the Clifford gates.
+9306|The Clifford gates.
+307|They are very important: with them we made a Bell pair, and with them we teleported the state of a qubit. But Gottesman and Knill proved that an ordinary computer follows them easily, even on thousands of qubits.
+308|So entanglement alone does not make the quantum computer stronger. We need a gate that takes us out of the cube. The T gate is an eighth of a turn, and after it the cube does not return to its shape.
+401|What do we want now? We want to prove that Hadamard and T come close to every rotation.
+402|Now we have two rotations. The T gate is an eighth of a turn about z. We put it between two Hadamard gates, and it becomes an eighth of a turn about x.
+403|We apply the first and then the second. Two rotations in a row are always one rotation, about a new axis, by an angle that we call theta. What is theta?
+404|We multiply the two rotation matrices. Each has a term with the identity matrix, multiplied by the cosine of half the angle. So the cosine of half of theta is the square of this number.
+405|An eighth of a turn is forty-five degrees, and its half is twenty-two and a half. So we find that theta is about sixty-three degrees.
+406|And the important question: if we repeat this rotation, does it ever return to the beginning? If the angle were sixty, for example, it would return after six times, and we would have only six angles.
+407|We write twice the cosine of theta, and we find a fraction whose denominator is two. When we double the angle, we square this number and subtract two.
+408|We double the angle again and again, and look at the denominator: two, then four, then sixteen, then two hundred and fifty-six. It always grows, and we cannot reduce the fraction, because there is an odd number in the numerator.
+409|So every time we find a new angle. But if the rotation returned to the beginning, the number of angles would be finite, and they would repeat! So this rotation never returns.
+410|Now we divide the circle into three hundred and sixty parts. We repeat the rotation three hundred and sixty-one times. So two of them must fall into the same part.
+411|The difference between them is a rotation smaller than one degree, and it is not zero. We repeat it, and walk around the whole circle in steps smaller than a degree. And we can make the step as small as we want.
+412|So we come close to any angle about this axis. If we exchange the order of the two rotations, we find the same angle about another axis. And from two different axes we make every rotation.
+413|This is the answer: Hadamard, T and the controlled NOT are enough for every quantum operation. We do not reach the angle exactly, but we come as close to it as we want.
+501|What do we want now? We want to know how many gates we need, and what precision is required.
+502|A gate preserves the distance between states. So the error made before it does not grow or shrink, and the gate adds its own error to it. So the total error is at most the sum of the errors of the gates.
+503|If the computation has a million rotations, and we want a total error below one hundredth, every rotation needs a precision of one part in a hundred million. These are eight decimal digits.
+504|Repetition alone is very slow. To gain one decimal digit, we repeat about ten times more. So eight digits need a hundred million repetitions!
+505|So we need a cleverer idea, and we take it from parking a car. A car never moves sideways. But we turn the wheel and go back, then turn it the other way and go back, then go forward. And it is closer to the kerb!
+506|We do the same with the sphere: a small rotation about x, then about y, then we reverse the first, then we reverse the second. These four steps are called the commutator.
+9506|The commutator.
+507|If the order did not matter, we would return to the beginning. But it matters. So a very small rotation about z is left, and its angle is the square of the first angle. From one tenth we arrive at one hundredth.
+508|And it has another advantage. Every rotation appears in it once forwards and once backwards, so most of its error cancels. From gates that are not precise we make a rotation that is more precise than they are.
+509|This is the method. From a short list we choose the nearest rotation. A small difference is left. We write the difference as a commutator of two rotations larger than it, and choose them from the same list. Then we do it again with the new difference.
+510|At every level the number of gates becomes five times larger, and the number of correct digits becomes one and a half times larger. This is the Solovay-Kitaev theorem.
+9510|The Solovay-Kitaev theorem.
+511|The meaning: the number of gates follows the number of digits, and not the precision itself. If we want twice the digits, we multiply the number of gates by about sixteen, not by a hundred million.
+601|What do we want now? We want to know the smallest possible number of T gates. They are the hardest gates on the logical qubit, and we will see why.
+602|We count the rotations that we reach. Without T: twenty-four. With at most one: ninety-six. With at most two: two hundred and forty.
+603|After that, every T gate about doubles the number. The reason is that between any two T gates there are only two choices among the gates of the cube. The other choices give a rotation that we have already counted.
+604|Now we imagine around every rotation in the list a small ball that contains the rotations near it. A rotation has three numbers. So if we divide the error by two, the volume of the ball becomes eight times smaller.
+605|To leave no empty place, we need eight times as many rotations. And eight is two times two times two. So three T gates divide the error by two.
+606|For a whole decimal digit we divide the error by ten, so we need a thousand times as many. And a thousand is about two to the power ten. So every decimal digit needs ten T gates!
+607|And there is no method that needs fewer gates for all rotations, because the list would not have enough rotations. In 2014, Ross and Selinger found a fast method that almost reaches this number, for the rotation about z.
+608|Pause the video and compute. We have a million rotations about z, and we want eight decimal digits in each of them. How many T gates do we need?
+609|For every rotation eight times ten, that is eighty gates. For the whole computation eighty million. A large number, but much less than a hundred million for every rotation.
+701|What do we want now? We want to return to Innsbruck, and see how they made the T gate on seven ions.
+702|Hadamard and S are easy there. We apply a simple gate to each of the seven ions separately. If one ion has an error, the error stays in it and does not move to another.
+703|But Eastin and Knill proved that this way does not make a complete universal set. So there must be a hard gate, and here it is the T gate.
+704|The solution is similar to quantum teleportation. We prepare an auxiliary qubit: we begin with the plus state, and rotate it by an eighth of a turn about z. Then we apply a controlled NOT from the data qubit to the auxiliary one, and measure the auxiliary one.
+705|If we find zero, the phase of the auxiliary qubit is now with the amplitude of one in the data qubit. And this is the T gate! If we find one, the phase is with the amplitude of zero, and we correct it with the S gate, which is easy.
+706|The benefit is that we test the auxiliary qubit before we use it, and leave it if it does not pass. Its state is called the magic state.
+9706|A magic state.
+707|In Innsbruck, fourteen attempts of every hundred passed the test. And the error of the T gate on the logical qubit was about ten in a hundred. This was the beginning.
+708|Every T gate needs a new auxiliary qubit, which we prepare and test. That is why we count only T gates, and look for circuits with the smallest number of them.
+801|What do we want now? We want to test what we wrote with programs that do not know our laws.
+802|The first test is counting. The program multiplied the gates by one another, and removed every rotation that repeated. It found that every T gate doubles the number. At eleven gates it reached a hundred and forty-seven thousand rotations.
+803|And look at the points on the sphere. They begin with six, and then fill the whole surface little by little.
+804|The second test is for the precision. The program chose four hundred rotations at random, and searched for the nearest neighbour of each in the list. It needed three T gates every time we divided the error by two.
+805|The third test is for the commutator. After four levels the error became one part in ten thousand, with four thousand T gates in the circuit. The smallest possible number is about forty. So the commutator proves, and the new methods save gates.
+806|The fourth test is for the large operations. The program took operations on three qubits apart into about one thousand two hundred gates. Then it multiplied them again, and the same operation came back.
+807|We also asked it: how many controlled NOT gates are enough for any operation on two qubits? With two, a large error was left in every attempt. With three, it became zero!
+901|This is the whole board. It has three ideas that we want to stay with you.
+902|First: rotations of one qubit, together with the controlled NOT, make every operation. Its physical meaning: it is enough that two qubits act on each other. We need no force that joins all the qubits together.
+903|Second: Hadamard and T come close to every rotation. Its physical meaning: a rotation that never returns to the beginning passes close to every angle.
+904|Third: every decimal digit needs about ten T gates. Its meaning: the number of rotations doubles with every gate, so the precision grows quickly, and the number of gates grows only a little.
+905|And we return to the ledger of debts. Today we paid the debt of Lecture 3. And we have a new debt: how do seven ions reveal an error in one of them? We answer in the lectures on error correction.
+907|Answer from memory. Why are Hadamard and S not enough?
+908|Because each of them moves the cube to itself. So we find only twenty-four rotations.
+909|And why do three T gates divide the error by two?
+910|Because a rotation has three numbers, so we need eight times as many rotations. And every gate doubles the number once.
+911|There are three papers today. The first is from Innsbruck, with gates on a logical qubit. The second is by Dawson and Nielsen, with the method of the commutator. The third is by Ross and Selinger, with the smallest number of T gates.
+912|Until now we knew the state completely, and placed it as a point on the surface of the sphere. But what is the state of half of an entangled pair, if the other half is lost? This is the subject of the next lecture.
+913|Until we meet again.

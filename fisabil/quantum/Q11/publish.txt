@@ -1,0 +1,64 @@
+# Lecture 11, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: أربع بوّابات تكفي الحاسوب الكمّيّ | الحوسبة الكمّيّة من الصفر، المحاضرة 11
+TITLE (en): Four gates are enough: universal gates | Quantum Computing, Lecture 11
+
+في عام 2022، نشر باحثون في إنزبروك تجربة على ستّة عشر أيونًا، ووزّعوا فيها حالة كيوبت واحد على سبعة أيونات لحمايتها من الأخطاء. لكنّ هذا الكيوبت المنطقيّ لا يدور بأيّ زاوية نريدها: ليس له إلّا أربع بوّابات. والخوارزميّات تحتاج إلى دورانات بزوايا لا نهاية لها. فكيف تكفي أربع بوّابات؟ وكم مرّة نستعملها؟
+
+ملفّ المحاضرة، وفيه البراهين كلّها وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/quantum-computing/11/
+
+هذه المحاضرة الحادية عشرة من مقرّر كامل في الحوسبة الكمّيّة (quantum computing)، بالعربية الفصحى، من فوتون واحد إلى حدود البحث. نشرح كلّ كلمة في مكانها، وكلّ معادلة ومعناها الفيزيائيّ: نصنع كلّ دوران من محورين، وكلّ عمليّة من دورانات الكيوبت الواحد والنفي المشروط (controlled NOT). ثمّ نثبت أنّ هادامار (Hadamard) وبوّابة T تقتربان من كلّ دوران. وبعد ذلك نتعلّم من ركن السيّارة فكرة المبدّل (commutator) ومبرهنة سولوفاي وكيتاييف (Solovay-Kitaev theorem)، ونحسب أقلّ عدد من بوّابات T. وأخيرًا نرى كيف تصنع الحالة السحريّة (magic state) بوّابة T في المختبر.
+
+ما تحتاج إليه: المحاضرات من الأولى إلى العاشرة، وضرب المصفوفات، واللوغاريتم.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+L. Postler et al., Nature 605, 675 (2022)
+C. M. Dawson, M. A. Nielsen, Quantum Inf. Comput. 6, 81 (2006)
+N. J. Ross, P. Selinger, Quantum Inf. Comput. 16, 901 (2016)
+A. Barenco et al., Phys. Rev. A 52, 3457 (1995)
+P. O. Boykin et al., Inf. Process. Lett. 75, 101 (2000)
+D. Gottesman, arXiv:quant-ph/9807006 (1998)
+S. Aaronson, D. Gottesman, Phys. Rev. A 70, 052328 (2004)
+B. Eastin, E. Knill, Phys. Rev. Lett. 102, 110502 (2009)
+S. Bravyi, A. Kitaev, Phys. Rev. A 71, 022316 (2005)
+K. Matsumoto, K. Amano, arXiv:0806.3834 (2008)
+G. Kuperberg, arXiv:2306.13158 (2023)
+
+البرنامج الأوّل يعدّ كلّ الدورانات التي تصنعها البوّابات، ولا يعرف القانون الذي نثبته، ثمّ يقيس الدقّة. والثاني يحسب زاوية الدوران الذي لا يعود. والثالث يبني المبدّل من مستوى إلى مستوى. والرابع يفكّك عمليّات عشوائيّة ثمّ يضربها مرّة أخرى. ثمّ نقارن أعدادها بقوانين السبّورة. المصيدة والأيونات في المشاهد مرسومة، وليست صورًا، وأحجامها ليست بمقياس واحد.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #البوابات_الكمية #فيزياء_الكم
+
+=== EN ===
+In 2022 researchers in Innsbruck published an experiment on sixteen ions, in which they spread the state of one qubit over seven ions to protect it from errors. But this logical qubit cannot rotate by any angle we want: it has only four gates. And algorithms need rotations by angles without end. So how can four gates be enough? And how many times do we use them?
+
+The file of the lecture, with all proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/quantum-computing/11/
+
+This is the eleventh lecture of a full course on quantum computing in standard Arabic with English captions, from one photon to the edge of research. Every word is explained where it first appears, and every equation with its physical meaning: we make every rotation from two axes, and every operation from rotations of one qubit and the controlled NOT. Then we prove that Hadamard and the T gate come close to every rotation. After that we learn from parking a car the idea of the commutator and the Solovay-Kitaev theorem, and compute the smallest number of T gates. At the end we see how a magic state makes the T gate in the laboratory.
+
+What you need: Lectures 1 to 10, matrix multiplication, the logarithm.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+L. Postler et al., Nature 605, 675 (2022)
+C. M. Dawson, M. A. Nielsen, Quantum Inf. Comput. 6, 81 (2006)
+N. J. Ross, P. Selinger, Quantum Inf. Comput. 16, 901 (2016)
+A. Barenco et al., Phys. Rev. A 52, 3457 (1995)
+P. O. Boykin et al., Inf. Process. Lett. 75, 101 (2000)
+D. Gottesman, arXiv:quant-ph/9807006 (1998)
+S. Aaronson, D. Gottesman, Phys. Rev. A 70, 052328 (2004)
+B. Eastin, E. Knill, Phys. Rev. Lett. 102, 110502 (2009)
+S. Bravyi, A. Kitaev, Phys. Rev. A 71, 022316 (2005)
+K. Matsumoto, K. Amano, arXiv:0806.3834 (2008)
+G. Kuperberg, arXiv:2306.13158 (2023)
+
+The first program counts all rotations that the gates make, without knowing the law that we prove, and then measures the precision. The second one computes the angle of the rotation that never returns. The third one builds the commutator level after level. The fourth one takes random operations apart and multiplies them again. Then we compare their numbers with the laws on the board. The trap and the ions are drawn, they are not pictures, and their sizes are not to one scale.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #quantumgates #magicstates
