@@ -17,7 +17,7 @@ f_i the share of the letters of expert i, P_i its mean probability at the router
 
 | File | What it does | Numbers to change |
 |---|---|---|
-| sim/roof.py | measures W, F and the time of one layer of 8192 x 8192 weights for m = 1 to 2048 letters (run it on a quiet computer) | n, the list of m |
+| sim/roof.py | measures W, F and the time of one layer of 16384 x 16384 weights for m = 1 to 512 letters (run it on a quiet computer) | n, the list of m |
 | sim/bits.py | rounds the weights of the trained models in groups, measures the error, the variance of the outputs and the test loss; measures K once with Hessian-vector products | BITS, G (weights in a group) |
 | sim/draft.py | speculative decoding with our models, the count of accepted letters, the test of the distribution of two letters, the simpler rule that fails | GAMMAS, PROMPTS, LETTERS |
 | sim/teach.py | the same student trained on the letters, on the teacher's distribution, and on fresh text | D (letters of text), steps |
@@ -37,6 +37,9 @@ f_i the share of the letters of expert i, P_i its mean probability at the router
 | letters of one reading, gamma = 4 | the geometric series: 3.54 | 3.48 |
 | distribution of two letters after a fixed beginning, 10^6 samples | that of the big model; a sample of this size differs by 0.0074 from chance alone | 0.0078 (chi-square test: p = 0.51) |
 | the simpler rule | distance 0.214 from p | 0.213, and it does not shrink with more samples |
-| ROOFLINE | | |
+| speeds of this computer (4 cores) | none: W and F are measured | W = 6.0 x 10^10 bytes/s, F = 6.2 x 10^11 operations/s |
+| time of the layer, 1 letter | at least 4 N / W = 0.0178 s | 0.0182 s |
+| time of the layer, 16 letters | at least 0.0178 s (one reading for all) | 0.0345 s: 1.9 times the time for 16 times the operations |
+| time of the layer, 256 and 512 letters | at least 2 N m / F = 0.221 and 0.442 s | 0.215 and 0.428 s (F itself is known to 3%) |
 | TEACHER | | |
 | EXPERTS | | |
