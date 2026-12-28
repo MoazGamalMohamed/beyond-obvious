@@ -1,0 +1,135 @@
+1|At the bottom of this machine we place the chip of the qubit. We cool it until its temperature comes close to absolute zero, the lowest temperature that is possible.
+2|We count temperature from absolute zero, and the unit is called the kelvin. In the room we have three hundred kelvin. In the chip we have fifteen thousandths of a kelvin. That is more than a hundred times lower than in the space between the galaxies.
+3|On the chip there is one qubit. In this session we work with it step by step: we cool it, then we turn it with a pulse, then we measure it. And if something is wrong with it, we look for the cause.
+4|By calculation we will answer three questions. Why do we cool the qubit to this temperature? How many times do we repeat the measurement until we can trust the number we find? And how long should one measurement last?
+5|This is the first session for solving problems. It has ten problems on the first four lectures. We put them in the order of the work in the laboratory, so we use the results of the first problems in the ones that follow.
+6|The rule is simple: after every question, pause the video and try to solve it on paper. Then go on, and compare your solution with ours line by line.
+7|In every problem we ask four questions: what do we know? What do we want? How do we solve it? And what is the physical meaning of the number we found?
+101|Problem one. The frequency of the qubit is six billion turns a second. We leave it in the machine and send no pulses to it. What is the probability that we find it in state one?
+102|We calculate this twice: at the temperature of the room, and then at the temperature of the chip.
+103|We need a law that we have not mentioned yet. The bodies around the qubit give energy to it and take energy from it at random. The size of this energy is about Boltzmann's constant times the temperature. We call it the thermal energy.
+104|If we leave the qubit for long enough, it reaches thermal equilibrium. Then we divide the probability of the upper level by the probability of the lower one, and we get e to the power of minus the energy difference divided by the thermal energy. This number is called the Boltzmann factor.
+105|Pause the video now, and try.
+106|The solution. First we calculate the energy difference: Planck's constant times the frequency, as we learned in Lecture 3. Then we divide it by the thermal energy.
+107|In the room, the thermal energy is a thousand times larger than the energy difference. So the exponent is close to zero, and the Boltzmann factor is close to one. Therefore the probability of each state is about one half.
+108|This means that the bodies around the qubit move it between the two states all the time. We do not know the state we start from, and we cannot build a computation on it.
+109|In the cold chip the thermal energy is twenty thousand times smaller. So the energy difference becomes nineteen times larger than it.
+110|And e to the power of minus nineteen is about five parts in a billion. So the qubit starts from state zero practically every time.
+111|This is our calculation. In the Zurich chip they found state one three times in every thousand. This is more than we expect. The cause is most likely the thermal radiation that reaches the qubit from the warmer parts of the machine.
+112|We can also turn the law around: from this fraction we calculate the temperature of the qubit itself. We find about fifty thousandths of a kelvin. So the qubit serves here as a thermometer.
+113|And why did the photon of Lecture 1 need no cooling? Because its energy is more than a hundred times larger than the thermal energy in the room. For the same reason the walls of the room do not glow in the dark.
+114|Summary of the problem: before any calculation, we compare the energy difference with the thermal energy. If it is much larger, then we know the state we start from.
+201|Problem two. The qubit is now in state zero, and we want to move it to state one. We send it a pulse of microwaves whose frequency equals its own.
+202|The pulse lasts twenty-five nanoseconds, as in the chip of Google. A nanosecond is one billionth of a second.
+203|First: what must be the frequency of the rotation from zero to one? Second: how many turns does the point make about z in this time?
+204|Third: if the pulse lasts one percent longer, what is the probability that we measure and find zero?
+205|From the upper pole to the lower one is half a turn, in twenty-five nanoseconds. So a full turn takes fifty. Therefore we have twenty million turns in one second. This frequency is called the Rabi frequency.
+206|We choose it by the strength of the electric field in the waves. If we double the field, the frequency doubles, and we reach one in half the time.
+207|And about z? The frequency of the qubit is six billion. We multiply it by the time and get one hundred and fifty turns. So the path on the sphere looks like a helix: in every turn it goes down by about one degree.
+208|This is the resonance that we compared to a swing: one hundred and fifty small pushes, each one at its right moment, move the qubit from zero to one.
+209|Now the time is one percent longer, so the angle of the rotation is one percent larger too. The point passes the lower pole by one degree and eight tenths.
+210|We square the sine of half this angle and get the probability of zero: two and a half in every ten thousand. The time was longer by one part in a hundred, and the probability of the error is forty times smaller than that!
+211|The reason is geometry. The surface of the sphere is horizontal at the pole. If we move away from it a little, the height hardly changes. That is why the probability of the error goes with the square of the angle.
+212|But be careful. If we repeat this pulse ten times, the angle of the error becomes ten times larger, and the probability of the error about a hundred times larger! Errors that all go in the same direction add up quickly.
+213|Now a fourth question, and it is harder. Suppose that the frequency of the pulse is larger than the frequency of the qubit, and that the difference is twenty million turns a second. Do we reach one if we make the pulse as long as we like?
+214|We draw the vector d, which sets the axis of the rotation. The pulse gives it a horizontal component, and the difference between the two frequencies gives it a vertical component.
+215|The two components are equal here, so the axis is tilted by forty-five degrees. The point goes down only to the equator, and then it comes back. So we do not reach one, and its probability never exceeds one half.
+216|Summary of the problem: the length of the pulse sets the angle of the rotation, and its frequency sets the tilt of the axis. A small error in the angle is squared in the probability.
+301|Problem three. Now we want a state that we choose ourselves. The components of its Bloch vector are: six tenths on x, zero on y, and eight tenths on z.
+302|What are the two amplitudes, alpha and beta? And how long is the pulse that takes us to this state from zero?
+303|Is the point on the surface of the sphere? The square of six tenths plus the square of eight tenths equals one. Yes, it is on the surface. So we can write the state with two amplitudes.
+304|The component z is the probability of zero minus the probability of one, and it equals eight tenths. The sum of the two probabilities is one. So the probability of zero is nine tenths, and the probability of one is one tenth.
+305|The length of an amplitude is the square root of the probability. So alpha is three over the root of ten, and beta is one over the root of ten. The horizontal projection lies along x, so the relative phase is zero, and the two amplitudes point in the same direction.
+306|Let us check the solution. We calculate the probability of yes in the direction x in two ways. From the sphere: we add one and six tenths, divide by two, and find eight tenths.
+307|From the two amplitudes: we add them, divide by the root of two, and then square. We get sixteen twentieths, and that is eight tenths too. So our solution is right.
+308|And the length of the pulse? The cosine of the angle is eight tenths, so the angle is about thirty-seven degrees. A rotation of one hundred and eighty degrees takes twenty-five nanoseconds. So this pulse takes only five.
+309|The point goes down from z towards x, so the axis of the rotation is y. We choose the axis by the phase of the waves: if we delay them by a quarter of a cycle, the axis moves from x to y.
+310|Summary of the problem: we describe one state in three ways. On the sphere by a point, on paper by two amplitudes, and in the laboratory by a pulse. From any one of them we calculate the other two.
+401|Problem four. We prepare this state again and again, and we always measure it in the direction z. We expect the probability of zero to be nine tenths.
+402|How many times do we repeat the measurement to know this probability with an error of one percent? And how many times, if we want an error ten times smaller?
+403|We begin with one measurement, and we write down a number for it. If the outcome that we count appears, we write one, and if it does not, we write zero. So the mean of these numbers is the probability itself: nine tenths.
+404|The variance is the mean of the squares minus the square of the mean. So we get the probability of the outcome times the probability of the other outcome: nine tenths times one tenth.
+405|Every measurement is independent of the others, so we add the variances. Then we divide by the number of measurements to get the fraction. So the variance of the fraction is the variance of one measurement divided by the number of measurements.
+406|The square root of the variance is called the standard deviation. It is the size of the error that we expect.
+407|Here it is three tenths over the root of the number of measurements. We want it to be one hundredth. So the root is thirty. Therefore we need nine hundred measurements.
+408|To make the error ten times smaller, the root must become ten times larger. So we need a hundred times more: ninety thousand measurements!
+409|The meaning of the root is that these errors are random: some of them are too large and some too small, so they partly cancel. The errors of the pulse all went in the same direction, so they did not cancel.
+410|And if we do not know the probability beforehand? The variance is never larger than one quarter, and it reaches that value when the probability is one half. So two thousand five hundred measurements are enough for any state.
+411|Summary of the problem: a single measurement does not tell us the probability. Every time we want half the error, we multiply the number of measurements by four.
+501|Problem five. Now we measure in the three directions, two thousand times in each. And we count how many times the outcome was yes.
+502|In x: one thousand four hundred and eighty. In y: one thousand and ten. In z: one thousand eight hundred.
+503|Is this the state that we wanted? And if it is not, is the fault in the pulse, or in something else?
+504|We multiply the fraction of yes by two, subtract one, and get the component. We write them in hundredths: forty-eight on x, one on y, and eighty on z.
+505|From the law of the previous problem we calculate the expected error of each component: about two hundredths.
+506|So the components on y and z are what we wanted. On x, however, we wanted sixty and we found forty-eight. Twelve are missing, and that is six times the expected error. So this is not a coincidence.
+507|We calculate the length of the vector from the squares of its components: ninety-three hundredths. So the point is not on the surface of the sphere but inside it.
+508|Is the fault in the pulse? No. The pulse turns the vector, and a rotation does not change its length. If the angle were wrong, the point would still be on the surface.
+509|So the height stayed as it was, and only the horizontal projection became shorter. We have already seen what does this: it is the trace that the qubit leaves in its surroundings.
+510|The projection was six tenths, and the trace multiplied it by eight tenths. This number is the visibility of the fringes in Lecture 1. Its square, plus the square of the knowledge that the qubit left in its surroundings, equals one. So this knowledge is six tenths.
+511|When the relative phase is lost because of this trace, we call it decoherence.
+512|It is the greatest obstacle for the quantum computer. To deal with it, we isolate the qubit better from its surroundings, and we finish the computation before the trace spreads.
+513|Summary of the problem: if the direction of the Bloch vector has changed, the fault is in the pulse. If its length has become shorter, the qubit has left a trace in its surroundings.
+601|Problem six. We know now how many times to measure. So how long should one measurement last? We send the waves to the resonator beside the qubit, and we record one reading every nanosecond.
+602|If the qubit is in state zero, the reading is plus one. If it is in state one, the reading is minus one. But the devices add a random number to every reading. It is called noise, and its standard deviation is three.
+603|We take the mean of the readings. If it is positive we write zero, and if it is negative we write one.
+604|Suppose that the qubit is in state one. What is the probability of an error if we take nine readings? Thirty-six? Eighty-one? And do we lengthen the measurement without limit?
+605|The noise in one reading is three times larger than the number we are looking for. But the noise in the mean goes down with the root of the number of readings, as in problem four.
+606|We divide three by the root of the number. We find one for the nine readings, one half for the thirty-six, and one third for the eighty-one.
+607|We make an error if the noise of the mean is larger than one. That means larger than one standard deviation, then than two, then than three. We read the probability from the normal distribution.
+608|Sixteen percent, then two percent, then a little more than one in a thousand. The error goes down quickly. So why don't we lengthen the measurement further?
+609|Because the qubit may change while we are measuring it. In the Zurich chip it stays in state one for seven thousand six hundred nanoseconds on average. Then it falls to zero.
+610|If it falls in the first half of the measurement, most of the readings are plus one, and we make an error. The probability of this after eighty-one nanoseconds is five in every thousand.
+611|We add the two probabilities and draw the sum against the time. The first goes down quickly, and the second grows little by little. The smallest error is at about eighty-five nanoseconds.
+612|In Zurich the fidelity reached its largest value at eighty-eight. Our model is simpler than their device, and we chose the size of the noise so that the fidelity is like theirs. But the reason is the same: the balance between the noise and the lifetime of the qubit.
+613|Summary of the problem: if the measurement is short, the noise wins. If it is long, the qubit falls before the measurement is complete. The best time lies between the two.
+701|Problem seven. We return to the photon and the two paths. But now the first beam splitter does not divide equally: nine tenths of the photons go into path zero, and one tenth into path one. The second beam splitter is balanced.
+702|What does the visibility of the fringes become? If we guess the path of the photon before we measure, how many times in a hundred are we right? And what is the relation between the two numbers?
+703|The two amplitudes after the first beam splitter are the root of nine tenths and the root of one tenth. This is the state that we prepared in problem three! Then the longer path turns the second amplitude by the angle phi.
+704|At output zero we add the two amplitudes, divide by the root of two, and square the length. So the probability is one half, plus the cosine of phi times three tenths.
+705|So the largest value is eight tenths, and the smallest is two tenths. We divide the difference between them by their sum, and we get the visibility of the fringes: six tenths.
+706|And the guess? We say every time: path zero, and we are right ninety times in a hundred. We describe the knowledge of the path by a number. If we are right half of the time, it is zero, and if we are always right, it is one. Here it is eight tenths.
+707|And the relation? The square of six tenths plus the square of eight tenths equals one! This is true for every beam splitter, and the proof on the board takes one line.
+708|On the sphere we see the reason. The visibility is the length of the horizontal projection of the Bloch vector, and the knowledge of the path is its height. They are two perpendicular sides, and the hypotenuse is the radius of the sphere. So the trade-off is the theorem of Pythagoras!
+709|And if the photon leaves a trace in its surroundings, the vector becomes shorter, as we saw in problem five. Then the sum of the two squares is less than one.
+710|Summary of the problem: the more we know about the path, the lower the visibility of the fringes. And this happens without any measurement: it is enough that the beam splitter is not balanced.
+801|Problem eight. We apply the gate S to the qubit, and then Hadamard. Each of them is a rotation of the sphere, and any two rotations in a row equal one rotation, as Euler proved.
+802|What is the angle of this rotation? What is its axis? And do they change if we apply Hadamard first?
+803|We follow the three directions. S turns the sphere about z by a quarter of a turn: it takes x to y, it takes y to minus x, and it does not change z. Hadamard swaps x and z, and it reverses y.
+804|We apply them in this order. x arrives at minus y. y arrives at minus z. And z arrives at x.
+805|Now we repeat this. x goes to minus y, then to z, then it comes back to x. It came back after three times. So the angle of the rotation is a third of a turn: one hundred and twenty degrees.
+806|The axis is the direction that the rotation does not move. The rotation takes x to minus y, minus y to z, and z to x. So the axis makes equal angles with these three. It is the diagonal of the cube.
+807|You can try this with your own hands. Hold a cube at two opposite corners and turn it by a third of a turn. Every face takes the place of the face beside it, and the cube looks as it did before.
+808|And if we apply Hadamard first? The angle is the same, but the axis becomes another diagonal of the cube. So the order of the gates matters.
+809|With the two gates S and Hadamard alone we make only twenty-four rotations: the rotations of the cube. So they are not enough to reach every point of the sphere. We will learn what to add to them in Lecture 11.
+810|Summary of the problem: if we know where a gate takes the three directions, we know everything it does.
+901|Problem nine. Two neighbouring atoms of the same kind, and one electron that can be at either of them. We call the first atom zero and the second one one. So this electron is a qubit.
+902|We write its energy as a matrix. On the diagonal we have two and two, because the two atoms are alike. Off the diagonal we have minus one, because the electron can move between them.
+903|The electron is now at the first atom, and we measure its energy. What are the possible outcomes? What is the probability of each? And where do we find the electron after that?
+904|The possible outcomes are the eigenvalues of the matrix. So we look for the states that the matrix multiplies by a number, and in which it changes nothing else. The two atoms are alike, so we try two equal amplitudes, that is, the state plus.
+905|In each row of the product: two minus one equals one. So this is the first eigenstate, and its energy is one. Then we try the state minus, and we find that its energy is three.
+906|State zero is a superposition of these two states with two equal amplitudes. So the probability of each energy is one half.
+907|Look at the number two. We see it on the diagonal, but we never find it when we measure. It is the expectation value: half of one plus half of three.
+908|And after the measurement? Suppose that the outcome is one. The state is now plus, and it has two equal amplitudes. If we look for the electron, we find it at the first atom only half of the time.
+909|We knew the place of the electron, then we measured its energy, and we no longer know its place. This is the uncertainty principle that we proved in Lecture 4.
+910|This matrix also explains why molecules hold together. If the amplitude of the electron spreads over both atoms, its energy goes down from two to one. So we cannot separate the two atoms unless we give them energy. This is the chemical bond in its simplest form.
+911|Summary of the problem: the number on the diagonal is a mean. The outcomes of a measurement are the eigenvalues.
+931|Problem ten. In Lecture 4 the repeated measurement stopped the rotation. Now we turn the question around: can we move the qubit from zero to one by measurement alone, without any gates?
+932|We measure again and again, and every time we tilt the direction of the measurement downwards by the same angle. The last measurement is exactly in the downward direction. We succeed if the outcome is yes every time.
+933|What is the probability of success with two measurements? With ten? With a hundred?
+934|After every yes, the state lies in the direction of the measurement itself. So the angle between the state and the next measurement is the angle of one step: one hundred and eighty degrees over the number of measurements.
+935|The probability of yes in one step is the square of the cosine of half this angle. Then we multiply the probabilities of all the steps.
+936|With two measurements we succeed in a quarter of the attempts. With ten we succeed seventy-eight times in a hundred. And with a hundred we succeed ninety-eight times!
+937|Why does the success grow with the number of measurements? If we double the number, every angle becomes half of what it was, and the probability of failure in one step a quarter of what it was. The steps are twice as many, and each one fails four times less often.
+938|This is the same cause as in the Zeno effect. In Boulder the direction of the measurement stayed fixed, so the state stayed fixed. Here the direction of the measurement turns, and the state turns with it.
+939|Summary of the problem: a measurement changes the state of the qubit, so we can work with it as we work with gates. There is a way of quantum computing whose steps are all measurements.
+961|Before we trust our solutions, we test them with the computer. Every program repeats the experiment step by step: it solves the Schrödinger equation, or it draws the outcomes by lot and counts them. We do not give it the laws that we used.
+962|The first column is our calculation, and the second is the result of the computer. They agree in all the problems.
+963|We return to the three questions we began with. We cool the qubit until the thermal energy is much smaller than the energy difference.
+964|We repeat the measurement hundreds of times, because the error goes down with the root of the number. And one measurement takes about ninety nanoseconds: long enough to overcome the noise, and not long enough for the qubit to fall.
+965|We now have four ideas that we can use in other problems. The first: we compare the two energies before any calculation.
+966|The second: the probability of a transition goes with the square of the angle, as long as the angle is very small. We saw this in the pulse and in the repeated measurement.
+967|The third: the sum of random errors grows with the root of their number. But the sum of errors that all go in the same direction grows with the number itself.
+968|The fourth: we draw the sphere first. The height gives us the probability, the projection gives us the interference, a gate is a rotation, and decoherence shortens the vector.
+969|In the written notes of the four lectures there are thirty problems, each with its full solution. Solve as many of them as you can, and then compare.
+970|In Lecture 5 we add a second qubit. We will find a state that we know completely, and in which we know nothing about either of the two qubits alone!
+971|Until we meet again.
