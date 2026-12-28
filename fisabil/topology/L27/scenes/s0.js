@@ -10,7 +10,7 @@ const mendel = (X, Y, p, hole, o = {}) => { for (let r = 0; r < 4; r++) for (let
 const first = () => {
   P0(); const a = fade('001', -.04, .5), X = 74, Y = 320; sheet(74 + 4 * CW, 576, 8 * CW + 70, 724, { a }); alpha(a, () => { put(M`\mathrm{D.\ Mendeleev,\ 1871}`, X + 4 * CW, 276, 50, { al: 'c', c: '#6b5b34' }); mendel(X, Y, ss(0, 1, linT(at('001'), w('001', 5) + .3)), fade('001', 'w7', .6)); });
   card('mend', 1560, 560, 330, fade('001', 'w2', .5), { rot: .02 }); put(A`مندلييف`, 1560, 862, 72, { al: 'c', c: K.y, a: fade('001', 'w2', .5) });
-  wr(A`جدول وخانات فارغة`, 1850, 230, 80, '001', 'w5', {}); wr(A`وصف سكّانها، قبل أن يراهم أحد!`, 960, 1050, 92, '001', 'w15', { al: 'c', c: K.g });
+  wr(A`جدول وخانات فارغة`, 1850, 230, 80, '001', 'w5', {}); wr(A`وصف سكّانها، قبل أن يراهم أحد!`, 960, 1034, 88, '001', 'w15', { al: 'c', c: K.g });
 };
 // ---- 002: a new metal; one cubic centimetre on a balance ----
 const SILVER = ['#c9d6dc', '#8fa3ad', '#b4c3ca', '#9db0b9', '#eef4f6', '#6f828c'];

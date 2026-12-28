@@ -25,7 +25,7 @@ const three = () => {
   P2(); const Y = [330, 590, 850], id = ['203', '204', '205'], C = [FILM, HOLE, TWOC]; Y.forEach((y, i) => { const a = fade(id[i], -.02, .4); if (a <= 0) return; rrect(50, y - 122, 1820, 246, 26, PANEL, { s: on(id[i]) && !(i < 2 && on(id[i + 1])) ? C[i] : PRIM, w: 5, a }); });
   filmBack(1690, 330, .86, { a: fade('203', -.02, .4) }); swapPH(1690, 590, .92, { a: fade('204', -.02, .4) }); twoCol(1690, 850, .84, { a: fade('205', -.02, .4) });
   wr(A`هل يبقى القانون نفسه؟`, 1500, 278, 60, '203', 'w6', { al: 'r' }); wr(A`تناظر عكس الزمن`, 1500, 354, 54, '203', 'w5', { al: 'r', c: FILM }); wr(M`\mathrm{Time\text{-}reversal\ symmetry}`, 1500, 424, 48, '203', 'w5', { al: 'r', c: K.c }); wr(T1, 860, 360, 90, '203', 'w10', { al: 'r', d: 1.2 }); levelsOf(200, 330, 1, fade('203', 'w17', .5));
-  wr(A`هل تنقلب إشارة الطاقة؟`, 1500, 538, 60, '204', 'w6', { al: 'r' }); wr(A`تناظر الجسيم والثقب`, 1500, 614, 54, '204', 'w5', { al: 'r', c: HOLE }); wr(M`\mathrm{Particle\text{-}hole\ symmetry}`, 1500, 684, 48, '204', 'w5', { al: 'r', c: K.c }); wr(T2F, 860, 620, 90, '204', 'w10', { al: 'r', d: 1.2 }); levelsOf(200, 590, 2, fade('204', 'w17', .5));
+  wr(A`هل تنقلب إشارة الطاقة؟`, 1500, 538, 60, '204', 'w6', { al: 'r' }); wr(A`تناظر الجسيم والثقب`, 1500, 622, 54, '204', 'w5', { al: 'r', c: HOLE }); wr(M`\mathrm{Particle\text{-}hole\ symmetry}`, 1500, 688, 48, '204', 'w5', { al: 'r', c: K.c }); wr(T2F, 860, 620, 90, '204', 'w10', { al: 'r', d: 1.2 }); levelsOf(200, 590, 2, fade('204', 'w17', .5));
   wr(A`هل تصل بين لونين فقط؟`, 1500, 798, 60, '205', 'w2', { al: 'r' }); wr(A`التناظر الكيراليّ`, 1500, 874, 54, '205', 'w7', { al: 'r', c: TWOC }); wr(M`\mathrm{Chiral\ symmetry}`, 1500, 944, 48, '205', 'w7', { al: 'r', c: K.c }); wr(T3, 860, 880, 90, '205', 'w14', { al: 'r', d: 1.2 }); levelsOf(200, 850, 2, fade('205', 'w16', .5));
   put(A`المحاضرة 19`, 1690, 440, 44, { al: 'c', c: K.s, a: fade('203', 'w16', .4) }); put(A`المحاضرة 25`, 1690, 702, 44, { al: 'c', c: K.s, a: fade('204', 'w23', .4) }); put(A`المحاضرة 8`, 1690, 950, 44, { al: 'c', c: K.s, a: fade('205', 'w20', .4) });
 };
@@ -61,7 +61,7 @@ const finger = () => {
 const friends = () => {
   P2(); const X = 860, Y = 596, R = 285, C = { 4: 'w7', 2: 'w11', 1: 'w15', 0: 'w22' }, hot = k => C[k] ? fade('211', C[k], .4) : 0; compass(X, Y, R, { mid: 1, hotMid: on('211', 'w4'), hot, dim: k => C[k] ? 1 : .55 });
   const tag = (x, y, m, f, al, c) => put(m, x, y, 74, { al, c, a: fade('211', f, .4) }); { const f = fade('211', 'w4', .4); rrect(X - 118, Y - 186, 236, 98, 18, 'rgba(12,30,39,.94)', { a: f, s: K.y, w: 4 }); } tag(X, Y - 114, A`الهضبة`, 'w4', 'c', K.y); tag(X, Y + R + 142, A`العازل الطوبولوجيّ`, 'w7', 'c', YNC); tag(X + R + 80, Y + 26, A`سلك مايورانا`, 'w11', 'l', YNC); tag(X + R * .72 + 72, Y - R * .72 + 4, A`سلسلة {m|\mathrm{SSH}}`, 'w15', 'l', K.y); tag(X - 86, Y - R + 6, A`لا يهمّ اللفّ المغزليّ`, 'w24', 'r', K.w);
-  const l = fade('211', 'w11', .5); if (l > 0) group(1560, 830, .86, () => alpha(l, () => { for (let i = 0; i < 3; i++) stone(-150 + 150 * i, 0, 132, {}); })); const s = fade('211', 'w15', .5); twoCol(1580, 540, .92, { a: s });
+  const l = fade('211', 'w11', .5); if (l > 0) group(1560, 830, .86, () => alpha(l, () => { for (let i = 0; i < 3; i++) stone(-150 + 150 * i, 0, 132, {}); })); const s = fade('211', 'w15', .5); twoCol(1580, 486, .86, { a: s });
 };
 const YNC = '#8fd0ec';
 // ---- 212: the letters come from 1926 ----

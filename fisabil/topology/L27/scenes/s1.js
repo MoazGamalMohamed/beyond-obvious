@@ -43,7 +43,7 @@ const shares = () => {
 const avoid = () => {
   const t = B.T; P1(); const X = 640, Y = 620, S = 170, a = fade('105', 0, .4), u = ss(0, 1, linT(at('105', .03), w('105', 7) + .3)), x = v => X + 460 * v, E = v => S * 1.9 * Math.sqrt(v * v + .05), n = 70, U = -1 + 2 * u; alpha(a, () => { for (const s of [-1, 1]) line(Array.from({ length: 2 }, (_, i) => [x(i ? 1 : -1), Y + s * S * 1.9 * (i ? 1 : -1)]), { c: '#5c7a88', w: 4, dash: [14, 12] }); for (const s of [-1, 1]) line(Array.from({ length: n + 1 }, (_, i) => { const v = -1 + 2 * u * i / n; return [x(v), Y - s * E(v)]; }), { c: s > 0 ? X1 : '#5cc8ea', w: 11 }); for (const s of [-1, 1]) { const px = x(U), py = Y - s * E(U); dot(px, py, 24, s > 0 ? X1 : '#5cc8ea'); } });
   const m = fade('105', 'w2', .4); if (m > 0) for (const s of [-1, 1]) arrow(X, Y - s * (E(0) + 30), X, Y - s * (E(0) + 170), { c: K.y, w: 9, h: 34, a: m, p: m });
-  arrow(X - 520, 1010, X + 520, 1010, { c: K.s, w: 5, h: 22, a }); put(A`شيء نغيّره على مهل`, X, 1066, 52, { al: 'c', c: K.s, a }); wr(A`كأنّ بينها قوّة`, 1850, 440, 92, '105', 'w6', {}); wr(A`تنافر المستويات`, 1850, 640, 116, '105', 'w11', { c: K.y }); wr(M`\mathrm{Level\ repulsion}`, 1850, 760, 82, '9105', 0, { c: K.c, al: 'r' });
+  arrow(X - 520, 1010, X + 520, 1010, { c: K.s, w: 5, h: 22, a }); put(A`شيء نغيّره على مهل`, X, 1058, 50, { al: 'c', c: K.s, a }); wr(A`كأنّ بينها قوّة`, 1850, 440, 92, '105', 'w6', {}); wr(A`تنافر المستويات`, 1850, 640, 116, '105', 'w11', { c: K.y }); wr(M`\mathrm{Level\ repulsion}`, 1850, 760, 82, '9105', 0, { c: K.c, al: 'r' });
 };
 // ---- 106: the arrow of energy has three components; all three must vanish at once ----
 const F106 = M`\Delta E=2\sqrt{\Or{x_1^{2}}+\Gr{x_2^{2}}+\Cy{x_3^{2}}}`;
@@ -65,7 +65,7 @@ const balls = () => {
 // ---- 108: the share of small distances grows like a power; the exponent counts ----
 const F108 = M`P(\Or{\varepsilon})\;\propto\;\Or{\varepsilon}^{\,\Y{n}}`;
 const power = () => {
-  P1(); const z = 190, x = 250, y = 600; wr(F108, x, y, z, '108', 'w2', { al: 'l', d: 1.6 }); hang(F108, x, y, z, [0, 3], A`حصّة المسافات الأصغر من {m|\Or{\varepsilon}}`, '108', 'w4', { up: 1, dy: 86, dx: 260, z: 68, c: '#8fd0ec' }); hang(F108, x, y, z, [6, 6], A`عدد ما ينعدم معًا`, '108', 'w16', { dy: 130, z: 84, dx: 60, c: K.y });
+  P1(); const z = 190, x = 250, y = 600; wr(F108, x, y, z, '108', 'w2', { al: 'l', d: 1.6 }); hang(F108, x, y, z, [0, 3], A`حصّة المسافات الأصغر من {m|\Or{\varepsilon}}`, '108', 'w4', { up: 1, dy: 86, dx: 260, z: 68, c: '#8fd0ec' }); hang(F108, x, y, z, [6, 6], A`عدد ما ينعدم معًا`, '108', 'w16', { dy: 156, z: 84, dx: 60, c: K.y });
   wr(A`التنافر ليس قوّة`, 1850, 900, 100, '108', 'w22', {}); wr(A`إنّه عدّ!`, 900, 900, 130, '108', 'w25', { al: 'r', c: K.g });
 };
 export const s1 = [{ n: 'stone', from: '101', f: stone }, { n: 'nucleus', from: '102', f: nucleus }, { n: 'birds', from: '103', f: birds }, { n: 'shares', from: '104', f: shares }, { n: 'avoid', from: '105', f: avoid }, { n: 'arrow', from: '106', f: arrowPage }, { n: 'balls', from: '107', f: balls }, { n: 'power', from: '108', f: power }];
