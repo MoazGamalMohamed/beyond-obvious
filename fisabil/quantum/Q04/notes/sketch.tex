@@ -1,0 +1,47 @@
+% sketch.tex: the four drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{6B3FA0}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+\newcommand{\ket}[1]{|#1\rangle}
+% the curve |x|^p + |y|^p = 1, scaled by #2 and turned by #3 degrees; #4: style
+\newcommand{\shape}[4]{\draw[#4,rotate=#3] plot[domain=0:360,samples=181,smooth cycle,variable=\t] ({#2*sign(cos(\t))*abs(cos(\t))^(2/#1)},{#2*sign(sin(\t))*abs(sin(\t))^(2/#1)});}
+\begin{document}
+% 1 the levels of the ion
+\begin{tikzpicture}
+\draw[->,K!60] (-.6,-.35) -- (-.6,1.75) (-.6,2.05) -- (-.6,4.5) node[left] {$E$}; \draw[K!60] (-.75,1.66) -- (-.45,1.84) (-.75,1.96) -- (-.45,2.14);
+\draw[B,line width=1.9pt] (0,0) -- (4.2,0) node[right] {$E_0,\ \ket0$}; \draw[O,line width=1.9pt] (0,1.15) -- (4.2,1.15) node[right] {$E_1,\ \ket1$}; \draw[K,line width=1.9pt] (0,3.7) -- (4.2,3.7);
+\draw[<->,O,line width=1.2pt] (.7,.08) -- (.7,1.07) node[midway,right=1pt] {$hf$}; \draw[->,P,line width=1.5pt] (2.2,.08) -- (2.2,3.6) node[pos=.68,left=1pt] {$313\ \mathrm{nm}$};
+\draw[->,P!75,line width=1pt,decorate,decoration={snake,amplitude=1.6pt,segment length=8pt,post length=4pt}] (3.1,3.6) -- (3.1,.1);
+\foreach \a in {25,-5,-35} {\draw[->,P!75,line width=1pt,decorate,decoration={snake,amplitude=1.5pt,segment length=7pt,post length=4pt}] (3.35,2.45) -- +(\a:1.55);}
+\end{tikzpicture}
+% 2 the states for three powers, before and after a turn of 20 degrees
+\begin{tikzpicture}
+\foreach \p/\x in {1/0,2/4.6,4/9.2} {\begin{scope}[shift={(\x,0)}]
+\draw[->,K!55] (-1.95,0) -- (2.1,0) node[right=-1pt] {$\alpha$}; \draw[->,K!55] (0,-1.95) -- (0,2.1) node[above=-1pt] {$\beta$};
+\ifnum\p=1 \draw[O,dashed,line width=1.1pt,rotate=20] (1.5,0) -- (0,1.5) -- (-1.5,0) -- (0,-1.5) -- cycle; \draw[B,line width=1.6pt] (1.5,0) -- (0,1.5) -- (-1.5,0) -- (0,-1.5) -- cycle;
+\else \ifnum\p=2 \draw[B,line width=1.6pt] (0,0) circle (1.5); \draw[O,dashed,line width=1.1pt] (0,0) circle (1.5); \else \shape{\p}{1.5}{20}{O,dashed,line width=1.1pt} \shape{\p}{1.5}{0}{B,line width=1.6pt} \fi\fi
+\node at (0,-2.4) {$p=\p$};
+\end{scope}}
+\end{tikzpicture}
+% 3 the projection: keep the part of the outcome, then make its length one again
+\begin{tikzpicture}
+\draw[->,K!55] (-.3,0) -- (4.3,0) node[right] {$\ket0$}; \draw[->,K!55] (0,-.3) -- (0,3.8) node[above] {$\ket1$}; \draw[K!35] (3.2,0) arc (0:90:3.2);
+\draw[->,K,line width=1.7pt] (0,0) -- (48:3.2) node[above right=-2pt] {$\ket\psi$}; \draw[K!60,dashed] (48:3.2) -- ({3.2*cos(48)},0); \draw[K!60,dashed] (48:3.2) -- (0,{3.2*sin(48)}) node[left] {$\beta$};
+\draw[->,B,line width=2.2pt] (0,0) -- ({3.2*cos(48)},0); \node[below=3pt,B] at ({1.6*cos(48)},0) {$\alpha\,\ket0$}; \draw[->,O,line width=1.3pt] ({3.2*cos(48)+.12},.2) -- (3.12,.2); \fill[O] (3.2,0) circle (.07); \node[O,below=3pt] at (3.2,0) {$\ket0$};
+\end{tikzpicture}
+% 4 the turn without and with measurements (N = 4): the average vector keeps only its part along z
+\begin{tikzpicture}
+\begin{scope}
+\draw[K!45] (0,0) circle (2.6); \draw[->,K!60] (0,-3.0) -- (0,3.2) node[above] {$z$}; \draw[->,O,line width=1.5pt] (90:2.8) arc (90:-87:2.8);
+\foreach \a in {45,0,-45} {\draw[->,K!35,line width=1pt] (0,0) -- (\a:2.6);} \draw[->,K!55,line width=1.2pt] (0,0) -- (90:2.6); \draw[->,B,line width=2pt] (0,0) -- (-90:2.6); \fill (90:2.6) circle (.06) (-90:2.6) circle (.06); \node[left] at (-.08,2.8) {$\ket0$}; \node[left] at (-.08,-2.8) {$\ket1$};
+\end{scope}
+\begin{scope}[shift={(8.6,0)}]
+\draw[K!45] (0,0) circle (2.6); \draw[->,K!60] (0,-3.0) -- (0,3.2) node[above] {$z$}; \fill (90:2.6) circle (.06) (-90:2.6) circle (.06); \node[left] at (-.08,2.8) {$\ket0$}; \node[left] at (-.08,-2.8) {$\ket1$};
+\foreach \r/\q in {2.6/1.8385,1.8385/1.3,1.3/.9192,.9192/.65} {\draw[->,O,line width=1.1pt] (90:\r) arc (90:48:\r); \draw[P,dashed,line width=.9pt] (45:\r) -- (0,\q); \fill[P] (0,\q) circle (.055);}
+\draw[->,K!55,line width=1.1pt] (0,0) -- (45:2.6); \draw[->,B,line width=2pt] (0,0) -- (0,.65); \node[O] at (67:2.88) {$\theta$};
+\node[left,P] at (-.06,1.8385) {$\cos\theta$}; \node[left,P] at (-.06,1.3) {$\cos^2\theta$}; \node[left,P] at (-.06,.9) {$\cos^3\theta$}; \node[left,P] at (-.06,.48) {$\cos^4\theta$};
+\end{scope}
+\end{tikzpicture}
+\end{document}
