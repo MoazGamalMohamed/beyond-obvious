@@ -20,11 +20,10 @@ def letter(x, t, c=K, X=.018, Y=.955): x.text(X, Y, f'({t})', transform=x.transA
 D, n, h = P['film']['frames'], P['film']['n'], P['film']['half']; pic = lambda k, i: np.frombuffer(base64.b64decode(D[k][i]), np.uint8).reshape(n, n).T / 255.
 f = plt.figure(figsize=(5.6, 5.5)); gs = f.add_gridspec(2, 3, height_ratios=(1, 1.45), hspace=.34, wspace=.09)
 for j, (k, i, ttl) in enumerate(((0, 0, 'start'), (0, -1, r'$\varphi_1+\varphi_2=0$'), (1, -1, r'$\varphi_1+\varphi_2=180^\circ$'))):
-    a = f.add_subplot(gs[0, j]); a.imshow(pic(k, i), origin='lower', extent=(-h, h, -h, h), cmap='GnBu', vmin=0, vmax=1, interpolation='bilinear'); a.axhline(0, c=K, lw=.8); a.axvline(0, c=K, lw=.8); a.set(xlabel='$x_1$', xticks=(-20, 0, 20), yticks=(-20, 0, 20)); a.set_title(ttl, fontsize=10.5, pad=4)
+    a = f.add_subplot(gs[0, j]); a.imshow(pic(k, i), origin='lower', extent=(-h, h, -h, h), cmap='GnBu', vmin=0, vmax=1, interpolation='bilinear'); a.axhline(0, c=K, lw=.8); a.axvline(0, c=K, lw=.8); a.set(xlabel='$x_1$', xticks=(-15, 0, 15), yticks=(-15, 0, 15)); a.set_title(f'({"abc"[j]}) {ttl}', fontsize=10.5, pad=4)
     if j: a.set_yticklabels([])
     else: a.set_ylabel('$x_2$', labelpad=-4)
-    letter(a, 'abc'[j], X=.03)
-    for (u, v, s) in (((.80, .10, '00'), (.80, .84, '01'), (.12, .10, '10'), (.12, .70 if j < 3 else .84, '11')) if j else ()): a.text(u, v, s, transform=a.transAxes, fontsize=9.5, color=O, ha='center')
+    for (u, v, s) in (((.60, .40, '00'), (.60, .60, '01'), (.40, .40, '10'), (.40, .60, '11')) if j else ()): a.text(u, v, s, transform=a.transAxes, fontsize=10, color=O, ha='center', va='center')     # the result in every corner, written beside the centre, where the density is zero
 a = f.add_subplot(gs[1, :]); R = P['runs']; x = np.degrees([r['phi1'] + r['phi2'] for r in R]); q = np.linspace(-10, 490, 400)
 a.plot(q, (1 + np.cos(np.radians(q))) / 2, '-', c=K, lw=1.2, label=r'$\frac{1}{2}\,[1+\cos(\varphi_1+\varphi_2)]$'); a.plot(x, [r['same'] for r in R], 'o', c=B, mfc='none', mew=1.2, ms=6, label=r'$P(00)+P(11)$'); a.plot(x, [r['one'] for r in R], '^', c=G, mfc='none', mew=1.1, ms=4.6, label=r'$P(0)$, first particle'); a.plot(x, [r['two'] for r in R], 'x', c=O, mew=1.1, ms=4, label=r'$P(0)$, second particle')
 a.set(xlim=(-10, 490), ylim=(-.05, 1.52), xticks=(0, 90, 180, 270, 360, 450), xticklabels=[DEG(str(v)) for v in (0, 90, 180, 270, 360, 450)], yticks=(0, .5, 1), xlabel=r'$\varphi_1+\varphi_2$', ylabel='probability'); a.legend(loc='upper right', ncol=2, columnspacing=1.2, handletextpad=.5); letter(a, 'd', X=.012); save(f, 'pair')
