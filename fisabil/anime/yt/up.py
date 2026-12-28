@@ -1,7 +1,7 @@
 # up.py N PUBLISHAT : uploads case N private with publishAt to Fi Sabil, thumbnail, records state (never twice)
 import sys,os,json,re,time
 sys.path.insert(0,'/mnt/project-files/studio/autopost')
-import yt_upload_fs as F, yt_upload as Y
+import yt_upload_fs as F, yt_upload as Y, fs_en_tags as EN
 from googleapiclient.http import MediaFileUpload
 D='/mnt/project-files/samples/fs_detective/'; ST='/mnt/project-files/studio/autopost/state_fs_detective_yt.json'
 import glob
@@ -11,7 +11,10 @@ def meta(n):
     title=s['العنوان على يوتيوب'].split('\n')[0].strip()
     tags=s['الوسوم']
     d=s['الوصف']+'\n\nالمصادر:\n'+s['المصادر']+'\n\nالموسيقى والشخصيات:\n'+s['الموسيقى والشخصيات']+'\n\n'+tags
-    return title,Y._yt_clean(d),[x.strip('#').replace('_',' ') for x in tags.split()],s
+    # English search terms beside the Arabic ones (moaz, Dec 25 2026): same rules as autopost/fs_en_tags.py
+    v={'kind':'detective','terms':json.load(open(EN.TERMS))[f'detective:case{n}']}
+    tg,d=EN.plan(v,{'tags':[x.strip('#').replace('_',' ') for x in tags.split()],'description':Y._yt_clean(d)})
+    return title,d,tg,s
 if __name__=='__main__':
     n=int(sys.argv[1]);at=sys.argv[2];dry=len(sys.argv)>3
     title,d,tags,_=meta(n); f=glob.glob(D+f'case{n}_*_full_film.mp4'); assert len(f)==1; f=f[0]; th=D+f'case{n}_thumbnail.jpg'
