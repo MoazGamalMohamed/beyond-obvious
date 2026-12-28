@@ -1,0 +1,89 @@
+1|Welcome to the ninth problem session. Seven problems from Lectures 17 and 18.
+2|The method is the same as before: we write what we know, then what we want, then we solve, then we doubt the answer.
+3|In the first four we ask about the anomalous Hall effect: how large is the speed to the side? How large is the shift? What causes it in iron? And in which magnet does it not appear?
+4|In the last three we have a plateau without a field: how many storeys does it need? How far must we cool it? And what happens at the wall that separates two magnets?
+5|After every question, pause the video and try it on your own.
+101|Problem one. We push the tip of a spinning top forward, and it leans to the side. We push an electron in a magnet, also forward, and it drifts to the side. How fast is each of them?
+102|What we know: a disc with a mass of 100 grams and a radius of three centimetres. It turns 32 times a second. We push the tip of its axis with one tenth of a newton, five centimetres from its centre.
+103|We begin with the angular momentum of the disc. It is half the mass, times the square of the radius, times the angular velocity. The result is nine thousandths, and the unit is joule times second.
+104|The force on the arm makes a torque that changes the angular momentum. Question: which way does the tip move? And how fast?
+105|The torque is perpendicular to the force and to the axis, that is, to the side. So the axis leans to the side. The speed of the tip: the square of the arm, times the force, over the angular momentum. About three centimetres every second.
+106|Now the electron. The strength of the coupling between its spin and its momentum is lambda, and the strength of the exchange is J. Both are one tenth, in the units written here. The electric field is one hundred thousand volts per metre.
+107|The speed to the side is the Berry curvature, times the force, over h-bar. The curvature at momentum zero is the square of lambda, over twice the square of J. That is half a square nanometre.
+108|Question: which is faster to the side, the tip of the axis or the electron?
+109|The electron! 76 metres per second. More than two thousand times faster.
+110|The two formulas are alike: a force forward, and a speed to the side. In the top, the rotation connects them. In the electron, the Berry curvature does. If the disc turns the other way, or if we reverse the magnet, the side is reversed.
+111|We ask the computer. We give it Newton's law for the disc, and we do not give it the formula. We push forward, and the tip moves to the side. We take our hands away, and it stops!
+201|Problem two. The same electron. We push it, its momentum grows from zero to K, and it shifts to the side. Does the shift grow whenever we push?
+202|We know that the shift is the sum of the Berry curvature along the path that the momentum has taken. The curvature is largest at momentum zero, and then falls quickly.
+203|We add it up along the path, and a simple formula comes out: lambda over twice J, times the sine of the angle. This is the angle by which the Bloch vector has leaned away from its first direction.
+204|Question: what is the largest possible shift?
+205|The sine is never more than one. So the largest shift is lambda over twice J, that is half a nanometre. Less than two cells of the crystal!
+206|We push until the momentum is one per nanometre. The angle is then 45 degrees, and the shift is 0.35 nanometre.
+207|Question: we go on pushing until the momentum is twice that. Does the shift double?
+208|No. It becomes 0.45. It grew by only 0.10! That is because the equator is now close to the Bloch vector.
+209|The physical meaning: the shift comes from the leaning of the Bloch vector. When the vector comes near the end of its leaning, the shift stops, although the force is still there. And if we double J, the limit becomes half of what it was.
+210|We ask the computer. A crystal whose cell has a side of three tenths of a nanometre. We push the electron in it with Schrodinger's equation. The shift stops a little before the limit, because the formula describes only the region around momentum zero.
+301|Problem three. A bar of iron with a resistivity of ten micro-ohm centimetres and a Hall conductivity of one thousand. How far does the current bend? And what is the cause: the Berry curvature, or the impurities?
+302|We know that the resistivity is the inverse of the conductivity, and that both are matrices. The Hall conductivity here is one hundredth of the conductivity along the bar. So the Hall resistivity is the Hall conductivity, times the square of the resistivity along the bar.
+303|We put in the numbers, and get one tenth of a micro-ohm centimetre. The angle of the bend is less than a degree: six tenths of a degree.
+304|Now we add impurities of the same kind until the resistivity doubles. Question: if the cause is the Berry curvature, what does the Hall resistivity become?
+305|Four times as large! The Hall conductivity does not change, because it comes from the waves of the crystal itself. And the square of the resistivity is now four times as large.
+306|Question: and if the cause is impurities that scatter to one side more than to the other?
+307|It only doubles. Every impurity turns the current by the same share, so the angle of the bend does not change, and the Hall resistivity follows the resistivity along the bar. This is called skew scattering.
+9307|Skew scattering.
+308|In a metal both causes are present. How do we separate them? We divide the Hall resistivity by the resistivity along the bar, and plot the result against it. A straight line comes out.
+309|The slope of the line comes from the Berry curvature. Where it cuts the vertical axis, we read the skew scattering. The slope also has another contribution from the impurities, called the side jump, and this plot does not separate it.
+310|We ask the computer. Electrons collide and change their direction, following Boltzmann's equation. We put in both causes together and add impurities. The dots fall on a line, and the line gives back the two amounts that we put in.
+401|Problem four. Five magnets, without a field from outside. We ask about each of them: does the anomalous Hall effect appear in it?
+402|We look for a symmetry that restores the crystal and reverses the Hall signal. If we find one, the signal is zero. Time reversal reverses the signal. A shift, and half a turn about the normal, do not change it.
+403|The first is a ferromagnet, and all its arrows lie in the plane of the sheet. Question: does a Hall signal appear?
+404|No! Time reversal reverses the arrows, and half a turn about the normal restores them. This magnet has a large net moment, and its signal is zero!
+405|The second is an antiferromagnet, and its arrows are tilted. Time reversal reverses them, and the shift restores them, because the neighbours of the two atoms are alike. So the signal is zero.
+406|The third is an altermagnet: a quarter turn takes the neighbours of the first atom to the neighbours of the second. Its arrows are tilted towards the diagonal of the cell. Question: does the signal appear?
+407|No. Put a mirror upright on the diagonal. An arrow that lies in its plane is reversed, because a spin is a rotation. Then we shift from one atom to the other, and the crystal is as it was. But the mirror has turned right into left. So the signal is zero.
+408|The fourth is the same magnet with its arrows upright, and we squeeze the crystal a little in the x direction. Question: does the signal appear?
+409|Yes! Before the squeeze, time reversal together with a quarter turn forbade it. The squeeze makes the two directions different, so this symmetry is broken. A small net moment appears together with the signal. This is called piezomagnetism.
+9409|Piezomagnetism.
+410|The fifth is the fourth, without spin-orbit coupling. The net moment remains, and the Hall signal disappears! So the net moment is not the cause.
+411|We ask the computer. It adds up the Berry curvature over the occupied seats, that is the occupied states, and we do not tell it about any symmetry. Four zeros come out, and one signal. It is the signal of the altermagnet that we squeezed.
+501|Problem five. We want a plateau without a field, from the building of Lecture 18. Every storey has two rooms, that is two sheets. What we want is called the quantum anomalous Hall effect.
+9501|The quantum anomalous Hall effect.
+502|The bridge inside a storey is half the bridge between two storeys. We measure energies in units of the strong bridge. The strength of the exchange is then 0.12. How many storeys do we need?
+503|We know the condition: the exchange must be larger than the coupling of the two faces. A single storey has two rooms with the weak bridge between them. So the coupling is one half, and no plateau appears.
+504|Two storeys have four rooms and three bridges: weak, strong, weak. The chain is symmetric about its middle. So the amplitude in every room equals the amplitude in the opposite room, or minus it. Two equations remain, not four.
+505|From them comes a quadratic equation, and the coupling is 0.21. Question: how many storeys are enough, then?
+506|Three. The coupling falls to about one half with every storey, by the ratio of the two bridges. It becomes 0.10, which is smaller than the exchange. The plateau appears!
+507|Question: and if the ratio of the two bridges is eight tenths?
+508|The short formula says five. But it is an approximation that works for a thick film. The full matrix says six! This is why we always doubt the answer.
+509|And if the strong bridge is inside the storey? No state on the surface, and no cone. So with this magnet the plateau does not appear, however many storeys we add.
+510|We ask the computer. We change the number of storeys, and it calculates the Chern number from the phases of the waves. If the ratio is one half, the number jumps at the third storey. If it is eight tenths, it jumps at the sixth.
+601|Problem six. The magnet has opened a gap of 28 millielectronvolts on the surface. How far do we have to cool? And what is missing, for the plateau to survive in liquid nitrogen?
+602|We know that the leak is proportional to Boltzmann's factor: e, to the power of minus the activation energy over the temperature. We write the activation energy in kelvin.
+603|If the potential energy were flat, the activation energy would be half the gap. We divide by Boltzmann's constant, and get 162 kelvin.
+604|The value measured in Stanford is 0.41 kelvin. Four hundred times smaller! The cause is the hills and pits of the potential energy.
+605|Question: we want the factor to be one in ten thousand. How far do we have to cool?
+606|The natural logarithm of ten thousand is about nine. So we divide the activation energy by nine: about four hundredths of a kelvin.
+607|What do the two meters read then? Along the bar the whole leak appears: one in ten thousand. In the Hall meter its square appears: it misses one part in a hundred million!
+608|Question: the temperature of liquid nitrogen is 77 kelvin. What activation energy do we need to reach the same factor?
+609|We multiply by a little more than nine, and get 709 kelvin, that is 61 millielectronvolts. The gap is twice that, if the potential energy is flat.
+610|This means that there are two ways ahead: a larger gap, and fewer hills. If we removed the hills alone, it would be enough to cool to 17 kelvin. That is close to the temperature at which the magnetization itself is lost.
+611|We ask the computer. It adds up the contributions of electrons of all energies, with the Fermi distribution. Three films, three curves. Every curve reaches one in ten thousand at the temperature we calculated.
+701|Problem seven. In the middle of the film there is a wall: to its right the arrows point up, to its left they point down. In Stanford they measured the resistance along the upper edge, then along the lower edge. The difference between them was about two. Why?
+702|We know what the Hall meter reads: one in the first half, and minus one in the second. The unit is Planck's constant over the square of the charge.
+703|We walk round a loop through the four wires, and return to the wire where we started. The sum of the voltage differences is zero. This is called Kirchhoff's voltage law.
+9703|Kirchhoff's voltage law.
+704|Question: so what is the difference between the two resistances?
+705|One, minus minus one. That is two! And we have not said a word about what happens at the wall. The difference is two, whatever the wall is like.
+706|The measured values are 1.94 for one direction and 2.01 for the other. Question: can the lower resistance be negative?
+707|Yes! If fewer than half of the electrons return to their own side, the upper one falls below two, and the lower one falls below zero. This is possible because no current enters through these two wires. Between the two ends of the film, the resistance is always positive.
+708|And the heat? In a film without a wall, the power is the square of the current times the resistance between the two ends. The current is 100 nanoamperes, so the power is a quarter of a nanowatt. With a wall that divides the electrons in half, the resistance doubles, and so does the power.
+709|Question: where does the additional heat come out?
+710|At the wall and after it. Two streets with different voltages meet, and their electrons mix. Then electrons fall from high seats to empty seats below them, and their energy comes out as heat.
+711|We ask the computer. 32 walls, six wires, and Schrodinger's equation. The two resistances change whenever we change the wall. And the difference between them is two, every time!
+801|Seven problems. What do we take with us? Three habits.
+802|The first: we look for the symmetry before we calculate. For four magnets we knew that the signal is zero, without a calculation.
+803|The second: we ask what happens in the end. We push without stopping, and the shift stops at a limit. We add storeys, and the coupling falls until the magnet is stronger.
+804|The third: we test the short formula. It said five storeys, and the full matrix said six.
+805|The notes of the two lectures have eight more problems, with their solutions.
+806|In the next session: an insulator without a magnet, and with two streets on its edge. Try, make mistakes, and then try again.
