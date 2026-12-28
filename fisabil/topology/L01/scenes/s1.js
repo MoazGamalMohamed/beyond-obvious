@@ -8,7 +8,7 @@ const head = (u, r = 11) => { const p = walk(u); dot(X0 + p[0] * S, Y0 - p[1] * 
 const linT = (a, b) => lin(a, b, B.T);
 
 const goal1 = () => {                                                     // 101: continuous against whole
-  page(1, null); wr(A`ماذا نريد الآن؟`, 960, 300, 110, '101', 0, { al: 'c', c: K.y, d: .7 }); wr(A`عددًا صحيحًا يولد من أشياء متّصلة`, 960, 460, 92, '101', .3, { al: 'c' });
+  page(1, null); wr(A`ماذا نريد الآن؟`, 960, 300, 110, '101', 0, { al: 'c', c: K.y, d: .7 }); wr(A`كيف يخرج العدد الصحيح من أشياء متّصلة؟`, 960, 478, 92, '101', .3, { al: 'c' });
   const p = fade('101', .06), t = B.T; alpha(p, () => { line([[1080, 700], [1760, 700]], { c: K.c, w: 5 }); dot(1420 + 300 * Math.sin(t * 1.3), 700, 17, K.c, { glow: 3 }); put(A`متّصل: يتغيّر بأيّ مقدار، مهما صغر`, 1760, 810, 50); for (let i = 0; i < 5; i++) { const x = 200 + i * 150; line([[x, 700], [x + 110, 700]], { c: K.s, w: 5 }); num(i, x + 55, 760, 46, { al: 'c', c: K.y }); } const k = Math.floor(t * .9) % 5, u = io(cl((t * .9 % 1) * 3)), k0 = (k + 4) % 5; dot(255 + 150 * lerp(k0, k, u), 680 - 90 * Math.sin(PI * u), 17, K.y, { glow: 3 }); put(A`صحيح: خطوة كاملة، أو لا شيء`, 860, 850, 50); });
 };
 
@@ -19,7 +19,7 @@ const define = () => {                                                    // 112
   const sh = fade('1131', 'w2') * (1 - ss(at('1131', 'e'), at('114') - .1, B.T)); if (sh > 0) alpha(sh, () => { const kx = q('1131', 'w4', .7), ky = q('1131', 'w11', .7); line([[gx, gy], [gx, Y0]], { c: K.s, w: 3, dash: [8, 9], a: kx }); line([[gx, gy], [X0, gy]], { c: K.s, w: 3, dash: [8, 9], a: ky }); line([[X0, Y0], [lerp(X0, gx, kx), Y0]], { c: K.o, w: 13, a: Math.min(1, kx * 4) }); line([[X0, Y0], [X0, lerp(Y0, gy, ky)]], { c: K.g, w: 13, a: Math.min(1, ky * 4) }); });
   if (on('114') && all < .06) { const w0 = walk(.03)[3]; poly([[X0, Y0], ...Array.from({ length: 20 }, (_, i) => { const a = lerp(w0, p[3], i / 19); return [X0 + 150 * Math.cos(a), Y0 - 150 * Math.sin(a)]; })], K.y, .22 * k); }
   if (!on('116', .5)) alpha(1 - ss(at('116', .1), at('116', .5), B.T), () => term(A`المتّجه`, A`vector`, 1840, 222, 50, '112', .72, { id2: '9112', f2: 0 }));
-  const fx = M`x=r\cos\Y{\varphi}`, fy = M`y=r\sin\Y{\varphi}`; wr(fx, 1130, 300, 78, '113', .35); wr(fy, 1130, 400, 78, '113', .7); hang(fx, 1130, 300, 78, [3, 6], null, '1131', 'w1', { c: K.o }); hang(fy, 1130, 400, 78, [3, 6], null, '1131', 'w9', { c: K.g }); note(A`ظلّه الأفقيّ`, 1840, 300, '1131', 'w4', { z: 56, c: K.o }); note(A`ظلّه الرأسيّ`, 1840, 400, '1131', 'w11', { z: 56, c: K.g });
+  const fx = M`x=r\cos\Y{\varphi}`, fy = M`y=r\sin\Y{\varphi}`; wr(fx, 1130, 300, 78, '113', .35); wr(fy, 1130, 400, 78, '113', .7); hang(fx, 1130, 300, 78, [3, 6], null, '1131', 'w1', { c: K.o }); hang(fy, 1130, 400, 78, [3, 6], null, '1131', 'w9', { c: K.g }); note(A`مسقطه الأفقيّ`, 1840, 300, '1131', 'w4', { z: 56, c: K.o }); note(A`مسقطه الرأسيّ`, 1840, 400, '1131', 'w11', { z: 56, c: K.g });
   wr(M`\dd\varphi`, 1130, 540, 84, '114', .4, { c: K.y }); note(A`ما دار السهم في خطوة واحدة`, 1840, 538, '114', .5);
   const m = M`\Y{W}=\frac{1}{2\pi}\oint\dd\varphi`; wr(m, 1130, 760, 118, '115', .3, { d: 2.4 }); term(A`عدد اللفّات`, A`winding number`, 1840, 950, 78, '116', .1, { id2: '9116', f2: 0 });
   if (on('116', .4)) { const b = B.span(m, 1130, 760, 118, 5); ring((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 62, { c: K.r, w: 5, p: q('116', .4, .7) }); wr(A`الطريق مغلق`, 1876, 612, 52, '116', .6, { c: K.r }); }
