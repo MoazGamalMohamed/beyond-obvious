@@ -2,7 +2,7 @@
 import * as B from 'board'; import { setChain, wr, fade, pop } from 'kit'; import { K, A, M, put, q, on, line, arrow, dot, ring, rrect, poly, alpha, cl, lerp, num, group, clip } from 'board'; import SIM from 'sim';
 export * from '../../L12/scenes/kit.js'; export { SIM };
 import { web, chip, DE } from '../../L12/scenes/kit.js';
-setChain([A`إنذار الثلّاجة`, A`شبكة تضرب`, A`توأمان لا يفترقان`, A`رجعة بسيغما`, A`تشريح الفشل`, A`رمية في الهواء`]);
+setChain([A`إنذار الثلّاجة`, A`شبكة تضرب`, A`عصبونان متماثلان`, A`مرور خلفيّ بسيغما`, A`تشريح الفشل`, A`رمية في الهواء`]);
 // the head of a problem: its number in a gold disc and its name
 export const head = (n, m, id) => { const k = pop(id, 'w1', .5); if (k > 0) { dot(1790, 190, 52 * k, K.y); num(n, 1790, 215, 78 * k, { al: 'c', c: '#22303a' }); } wr(m, 1705, 215, 88, id, 'w2', { c: K.y }); };
 export const ask = (m, y, id, f, o = {}) => { const p = fade(id, f); if (p <= 0) return; alpha(p, () => rrect(1836, y - 40, 12, 56, 6, o.c || K.y)); wr(m, 1810, y, o.z ?? 66, id, f, { c: K.w }); };
