@@ -1,7 +1,7 @@
-"""short.py OUT.json [seed] : Lecture 29, part 5. Start with the short road.
-The same machine, the same careless teacher and the same questions of K = 32 swaps with which learn.py learns nothing, because the last place has forgotten the steps (lam^32 = 1e-4).
-One thing changes: the judge looks early. The machine writes all its 32 places, but at first the judge lifts the cup after the 4th swap. When 4 of 5 attempts are right there, he looks after the 8th, then the 16th, and at last the 32nd.
-An attempt is kept, whole, if the place written for that moment is right. The places after it are not judged: there the machine only copies itself (entropy rule of Lecture 28).
+"""short.py OUT.json [seed] : Lecture 29, part 5. Start with the short questions (curriculum learning).
+The same model, the same careless teacher and the same questions of K = 32 swaps with which learn.py learns nothing, because the last place has forgotten the steps (lam^32 = 1e-4).
+One thing changes: the verifier looks early. The model writes all its 32 places, but at first the verifier lifts the cup after the 4th swap. When 4 of 5 attempts are right there, it looks after the 8th, then the 16th, and at last the 32nd.
+An attempt is kept, whole, if the place written for that moment is right. The places after it are not judged: there the model only copies itself (entropy rule of Lecture 28).
 After every round: the error of every one of the 32 steps (e[t]), and the share of right places after 4, 8, 16, 32 steps."""
 import json, sys, time
 from cups import *
@@ -9,7 +9,7 @@ from learn import wrong_steps
 
 
 def run(seed=0, K=32, ladder=(4, 8, 16, 32), goal=.8, most=12, M=16000, eps0=.2, L=1, d=64, B=256, first=1500, again=300):
-    g = torch.Generator().manual_seed(100 + seed); f = machine(K, L, seed, True, d, 4); t0 = time.time(); R = []
+    g = torch.Generator().manual_seed(100 + seed); f = model(K, L, seed, True, d, 4); t0 = time.time(); R = []
     def careless(i): p0 = torch.randint(0, N, (B,), generator=g); S = torch.randint(0, 10, (B, K), generator=g); return p0, S, follow(p0, S, eps0, g)
     def look(k):
         p0, S, P = questions(20000, K, g); A = write(f, p0, S, g=g); e = wrong_steps(p0, S, A).float().mean(0).tolist(); right = [float((A[:, j - 1] == P[:, j - 1]).float().mean()) for j in ladder]

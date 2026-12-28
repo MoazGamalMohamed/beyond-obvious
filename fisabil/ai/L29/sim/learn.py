@@ -1,7 +1,7 @@
 """learn.py OUT.json [k seed] ... : Lecture 29, part 5. Can the check of the final answer alone repair the steps?
 A careless teacher writes the places of the ball for questions of k swaps, and every step of his goes wrong with probability eps0 = 0.2 (to one of the 4 other cups, by dice).
-1. Imitation: the machine learns his pages. The entropy rule of Lecture 28 says that it copies his error rate too.
-2. Rounds: the machine writes a chain for each of M new questions; a chain is kept only if its LAST place is right (nobody looks at the steps); the machine learns the kept chains; again.
+1. Imitation: the model learns his texts. The entropy rule of Lecture 28 says that it copies his error rate too.
+2. Rounds: the model writes a chain for each of M new questions; a chain is kept only if its LAST place is right (nobody looks at the steps); the model learns the kept chains; again.
    Theory (notes, eq. (round)): a step keeps the place with chance lam = 1 - 5 eps/4 and otherwise forgets it (one of the 5 cups by lot), so a kept chain has the step error
    eps' = eps (1 - lam^(k-1)) / (1 + 4 lam^k)."""
 import json, sys, time
@@ -12,12 +12,12 @@ def rule(e, k): lam = 1 - 1.25 * e; return e * (1 - lam ** (k - 1)) / (1 + 4 * l
 
 
 def wrong_steps(p0, S, A):
-    """was every step obeyed? the place before it is the machine's own"""
+    """was every step obeyed? the place before it is the model's own"""
     prev = torch.cat([p0[:, None], A[:, :-1]], 1); return MOVE[S, prev] != A
 
 
 def run(k, seed, M=16000, rounds=9, eps0=.2, L=1, d=64, B=256, first=1500, again=300):
-    g = torch.Generator().manual_seed(100 + seed); f = machine(k, L, seed, True, d, 4); t0 = time.time()
+    g = torch.Generator().manual_seed(100 + seed); f = model(k, L, seed, True, d, 4); t0 = time.time()
     def careless(i): p0 = torch.randint(0, N, (B,), generator=g); S = torch.randint(0, 10, (B, k), generator=g); return p0, S, follow(p0, S, eps0, g)
     train(f, loss_steps, careless, first, 2e-3); R = []
     def look():

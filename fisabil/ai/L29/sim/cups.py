@@ -1,8 +1,8 @@
 """cups.py: the game of Lecture 29. A ball lies under one of n = 5 cups. k swaps are read; where is the ball?
-The page: 16 different pieces: the 5 cups (0..4), the 10 swaps of two cups (5..14), and '=' (15).
-  direct : [p0 s1 s2 ... sK]              the tower says at every place t where the ball is after t swaps. What it says is NOT written on the page.
-  steps  : [p0 s1 s2 ... sK = p1 ... pK]  the same tower reads the same question, then writes the place after every swap. What it wrote is read when it writes the next one.
-Both learn from the same K labels per question, so only one thing differs: does the machine read its own writing?"""
+The text: 16 different tokens: the 5 cups (0..4), the 10 swaps of two cups (5..14), and '=' (15).
+  direct : [p0 s1 s2 ... sK]              the model says at every position t where the ball is after t swaps. What it says is NOT written in the text.
+  steps  : [p0 s1 s2 ... sK = p1 ... pK]  the same model reads the same question, then writes the place after every swap. What it wrote is read when it writes the next one.
+Both learn from the same K labels per question, so only one thing differs: does the model read its own writing?"""
 import itertools, math, numpy as np, torch, torch.nn.functional as F
 from gpt import GPT
 N = 5; PAIRS = list(itertools.combinations(range(N), 2)); EQ = N + len(PAIRS); V = EQ + 1
@@ -28,7 +28,7 @@ def follow(p0, S, eps=0., g=None):
 def ask(p0, S, eq): x = torch.cat([p0[:, None], S + N], 1); return torch.cat([x, torch.full((len(x), 1), EQ)], 1) if eq else x
 
 
-def machine(K, L, seed, steps, d=128, h=4): torch.manual_seed(seed); return GPT(V, 2 * K + 2 if steps else K + 1, d, h, L)
+def model(K, L, seed, steps, d=128, h=4): torch.manual_seed(seed); return GPT(V, 2 * K + 2 if steps else K + 1, d, h, L)
 
 
 def loss_direct(f, p0, S, P): return F.cross_entropy(f(ask(p0, S, False))[:, 1:].flatten(0, 1), P.flatten())
@@ -55,10 +55,10 @@ def answers(f, p0, S):
 
 @torch.no_grad()
 def write(f, p0, S, k=None, tau=1., g=None, start=None):
-    """steps: let the machine write its places by itself, k of them (all K if None). tau = 0: the most probable piece; else sampling at that temperature. start (B, m): places already on the page"""
+    """steps: let the model write its places by itself, k of them (all K if None). tau = 0: the most probable token; else sampling at that temperature. start (B, m): places already in the text"""
     K = S.shape[1]; k = k or K; x = ask(p0, S, True); out = []
     if start is not None: x = torch.cat([x, start], 1); out = [start]
-    d = f.words.weight.shape[1]; old = [(torch.zeros(len(x), b.look.h, 0, d // b.look.h),) * 2 for b in f.blocks]          # nothing is kept yet
+    d = f.embedding.weight.shape[1]; old = [(torch.zeros(len(x), b.attention.h, 0, d // b.attention.h),) * 2 for b in f.layers]          # nothing is kept yet
     for i in range(k - (0 if start is None else start.shape[1])):
         z, old = f(x, old=old); z = z[:, -1, :N]; p = z.argmax(1) if tau == 0 else torch.multinomial(torch.softmax(z / tau, 1), 1, generator=g)[:, 0]; x = p[:, None]; out.append(x)
     return torch.cat(out, 1)

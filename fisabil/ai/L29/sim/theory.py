@@ -1,11 +1,11 @@
 """theory.py OUT.json : the formulas of Lecture 29 checked without any network.
-1. forget : a swap of two cups drawn at random multiplies what we know about the place of the ball (chance above luck) by 1/2.
+1. forget : a swap of two cups drawn at random multiplies what we know about the place of the ball (chance above random guessing) by 1/2.
 2. round  : a chain of k steps, every step wrong with chance e (to one of the 4 other cups). Among the chains whose LAST place is right, a step is wrong with chance
             e' = e (1 - lam^(k-1)) / (1 + 4 lam^k),  lam = 1 - 5e/4.   Checked by summing over all histories (transfer matrices), step by step, and by 400 000 drawn chains.
-3. joins  : how many different rearrangements can m swaps make (the table that a floor needs to join two halves)?
+3. joins  : how many different rearrangements can m swaps make (the table that a layer needs to join two halves)?
    traces : a b a^-1 b^-1 (do a, do b, undo a, undo b) is what is left when the order matters. All such traces of all n! rearrangements, then the traces of these, and so on:
             for 4 cups the sets shrink to 1 (a solvable group), for 5 cups they stay at 60 (Barrington 1989 needs exactly this).
-4. tree   : the example of the board: the most probable road does not lead to the most probable answer.
+4. tree   : the example of the board: the most probable path does not lead to the most probable answer.
 5. votes  : exact chance that the right cup wins among n votes, all counts written out (n <= 9), against 400 000 drawn votes."""
 import itertools, json, sys
 import numpy as np
@@ -44,7 +44,7 @@ def traces(n):
 
 
 R['traces'] = {n: traces(n) for n in (3, 4, 5)}
-roads = [(.4, 5), (.3, 7), (.3, 7)]; R['tree'] = dict(roads=roads, most_probable_road=max(roads)[1], answers={a: sum(p for p, b in roads if b == a) for a in (5, 7)})    # 4.
+paths = [(.4, 5), (.3, 7), (.3, 7)]; R['tree'] = dict(paths=paths, most_probable_path=max(paths)[1], answers={a: sum(p for p, b in paths if b == a) for a in (5, 7)})    # 4.
 
 
 def plural(q, n):                                                                     # 5. exact: all ways to share n votes among 5 cups
