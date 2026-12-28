@@ -1,0 +1,115 @@
+1|Welcome to the third problem session. Seven problems from Lectures 5 and 6, solved line by line.
+2|The method is the same as before: we write what we know, then what we want, then we solve, then we doubt the answer.
+3|The first three problems are about an electron or an atom in a row that repeats. The fourth is about two insulators with the same topological number.
+4|In the last three a loop closes and something remains: in a cat, in a pendulum, and in a quantum state.
+5|After every question, pause the video and try it on your own.
+101|Problem one. An electron in a square lattice, then in a cubic lattice. How wide is the band in each? And with what mass does the electron move near the bottom?
+102|We know the answer for one row. The bridge t is the amplitude of hopping from an atom to its neighbour. The step angle is the phase difference between them.
+103|Each pair of opposite neighbours adds one term to the energy: minus two t, times the cosine of the angle.
+104|Question: how many terms are there in the square lattice, and how many in the cubic one? And how wide is the band in each?
+105|Two terms in the square lattice, three in the cubic one. Each term varies between minus two t and plus two t.
+106|So the band is eight t wide in the square lattice and twelve t in the cubic one. The more neighbours, the wider the band.
+107|Now near the bottom. The angle is small there, so its cosine is about one minus half its square.
+108|So the energy grows with the square of the momentum. That is how the energy of a free particle behaves! But the mass is not the mass of the electron.
+109|We equate the two terms, and the mass comes out: h bar squared, over two t times the square of the distance between two atoms. This is
+9109|the effective mass.
+110|Its meaning: if the hopping is stronger, the mass is smaller; if the hopping is weaker, the mass is larger. It is the crystal that decides how the electron responds to a force.
+111|We put in numbers: t is one electron volt and the distance is a quarter of a nanometre. We find six tenths of the mass of a free electron.
+112|Now we doubt. We give the computer a small lattice and ask for all its levels. The width is smaller than our result, and approaches it as the lattice grows.
+113|Then we place a wave packet at the bottom and push it with a constant force. At first it moves like a particle with this mass.
+114|But later it falls behind. The step angle has grown, and the approximation is no longer valid.
+201|Problem two. A long row of identical atoms, except one: its energy is higher than the others by u. A wave comes from the left. How much of it gets across?
+202|We write what we know. On the left there are two waves: the incoming wave, with amplitude one, and the reflected wave, with amplitude r.
+203|On the right there is one wave, the one that got across, with amplitude s. The squared modulus of s is the probability of crossing.
+204|Question: how many equations do we need to find the two amplitudes?
+205|Two. The first: the different atom has one amplitude, whether we compute it from the left or from the right. So one plus r equals s.
+206|The second is the Schroedinger equation, at this atom alone. It contains its amplitude and the amplitudes of its two neighbours.
+207|We put the first into the second and rearrange. s comes out in one line.
+208|Its squared modulus is one divided by the sum of one and the square of a ratio. On top of the ratio stands u; below it, two t times the sine of the step angle.
+209|What does the lower part mean? It is the speed of the wave, in units of energy. So the answer compares two things: the difference in the energy of the atom and the speed of the electron.
+210|We doubt with two cases that we know. If u is zero, the whole wave crosses. It is not the atom that stops the electron, but its difference from its neighbours.
+211|At the two edges of the band the speed goes to zero, so the whole wave is reflected, however small the difference.
+212|We ask the computer. We send a wave packet towards the atom and solve only the Schroedinger equation. One part crosses and one part is reflected.
+213|Then we count what crossed at different angles, for three values of u. The points lie on the curve.
+214|This was one atom. A wire has many impurities, and waves are reflected from them. That is why a wire keeps some resistance when it is cooled. It is called
+9214|residual resistance.
+301|Problem three comes from Paris. Caesium atoms in an optical lattice, pushed by a constant force. How long is one round? And how far does the atom go before it returns?
+302|We know four quantities: the mass of the atom, the distance between two wells, the acceleration and the width of the band. They are all on the board.
+303|From Lecture 5 we know that the force increases the step angle at a steady rate. So a round is complete when the angle has grown by 360 degrees.
+304|Question: how long is one round?
+305|The force is the mass times the acceleration. The time of a round is Planck's constant over the force times the distance. We find 8.3 milliseconds.
+306|And how far does the atom go? We do not need its speed. Conservation of energy is enough: the work of the force equals the energy that the atom gained in the band.
+307|The largest gain is the width of the band. We divide it by the force and find four micrometres. That is more than nine wells.
+308|And if we double the force? The time becomes half, and the distance becomes half. The largest speed stays as it was.
+309|Now we stand the row upright. The force is now the weight of the atom: its mass times the acceleration of gravity, g.
+310|Question: how many rounds does the atom complete in one second?
+311|We invert the time of a round: the weight times the distance, over Planck's constant. We find about fourteen hundred rounds per second.
+312|Look at this equation. The mass is known precisely, and the distance is half the wavelength of the laser. So if we count the rounds, we know g!
+313|This is what researchers in Florence did in 2006 with strontium atoms. The row of light became a balance for gravity.
+314|We ask the computer. We give it the row of wells, the force and the Schroedinger equation, and no band. The two times are as we calculated, and so are the two distances.
+401|Problem four. In Lecture 5 we said: if two covering numbers are equal, there is a way that does not close the gap, even if it is a long one. Let us find one.
+402|At every momentum this material has a vector, which we call the vector d. Two components come from the sines of the two angles, the third from the cosines. The strength of the bridges is b.
+9402|The vector d.
+403|Question: what is the covering number for every value of b, positive or negative?
+404|Where does the vector point exactly downwards? Where both sines vanish. These are four places and no more.
+405|The height of the vector there: one plus two b. Then one, then one. Then one minus two b.
+406|If b lies between minus one half and one half, all four are positive. The vector never points down, and the number is zero.
+407|Outside this range, one of them becomes negative. So the number is one, on both sides!
+408|Now take two materials: b is one in the first and minus one in the second. We go between them on a straight line, lowering b little by little.
+409|The gap closes twice: at one half, then at minus one half. Both times the material becomes a metal.
+410|Question: can we find another way?
+411|Yes. We do not change b; we shift the momentum. We add one angle to both step angles and increase it from zero to half a turn.
+412|The shift does not change the length of any vector. It moves the vector on the torus from its place to a new one. So the gap is constant all along the way!
+413|After half a turn every sine and every cosine changes sign. It is as if b had become minus one. And this is the second material!
+414|What does it mean to shift the momentum? To add the same amount to the phase of the amplitude at every step from an atom to its neighbour. The density does not change.
+415|We ask the computer. We add up the areas on the sphere and measure the smallest gap on both ways. The first reaches zero twice; the second does not change.
+416|The result: if the gap closes on one way, that is not enough to judge. But if the two numbers differ, it closes on every way.
+501|Problem five. In Lecture 6 the cat twisted its back and needed two loops. A real cat bends its back, and one loop is enough. Why?
+502|We simplify the cat: two equal halves, each with an axis. The two axes tilt from the straight line by the same angle, which we call beta.
+503|Then the direction of the bend goes round the body: to the belly, to one side, to the back, to the other side. After a full round, the cat becomes straight again.
+504|The back never twists. So the two halves rotate together, each about its own axis, against the rotation of the bend.
+505|Question: by how many degrees does the cat turn, if its angular momentum is zero at every moment?
+506|We need the two moments of inertia of a half: the first about its axis, the second about a line perpendicular to it. We call their ratio kappa.
+507|We write the angular momentum along the straight line. It has two terms: the rotation of a half about its axis, and the rotation of the bend in the laboratory. Their sum is zero.
+508|This gives the ratio of the two rotations. We add them up over the whole loop, and the difference between them is the angle by which the cat has turned.
+509|We doubt with an easy case: kappa equals one. Then what remains is two pi times one minus the cosine of beta.
+510|We know this one! It is the area of the cap that the axis of a half draws on the sphere. So the body of the cat is here a carried vector, like the line of swing of Foucault's pendulum.
+511|A half is longer than a ball, so we take kappa equal to one and a half. Which beta gives half a turn?
+512|We get a quadratic equation in the cosine of beta. Its solution: beta is about fifty degrees.
+513|So the angle between the two halves of the cat is about eighty degrees. Its back can do that!
+514|We ask the computer. A cat of twenty-four masses bends its back. We impose only one condition: the angular momentum is zero. It turns by one hundred and eighty degrees.
+515|Kane and Scher published this model in 1969. Then they laid the computer drawings over photographs of a real cat, and they matched.
+601|Problem six. The line of swing of Foucault's pendulum in Paris turns by about 270 degrees a day. We want to find this with a sheet of paper and scissors, without an equation of motion.
+602|From Lecture 6 we know that the line of swing is a carried vector: whenever it sticks out of the surface, we bring it back to the surface.
+603|We put a paper cone on the sphere. It touches the sphere along the circle of Paris. On this circle the surface of the cone coincides with the surface of the sphere.
+604|So carrying the vector on the sphere is the same as carrying it on the cone.
+605|Question: what can we do with the cone to make the calculation easy?
+606|We cut it and lay it flat on the table! It becomes a sector of a disk, with an angle missing.
+607|On a flat sheet nothing sticks out. So the vector stays parallel to itself, from the beginning of the way to its end.
+608|What remains is the angle of the sector. Its radius is the distance from the tip of the cone to the circle. The length of its arc is the circumference of the circle.
+609|We divide the second by the first and find 360 degrees times the sine of the latitude.
+610|We walk along the arc towards the east. Our direction turns by this angle, and the vector does not turn. So we see it turn against us, by the same amount.
+611|We doubt at the two ends. At the pole the Earth makes a full turn under the pendulum. On the equator we get zero, because the cone has become a cylinder.
+612|We ask the computer in two ways. The first is Newton's law for a pendulum on the turning Earth. The second is a vector that we carry step by step. Both answers lie on the same curve.
+613|The angle missing from the disk is the area of the cap above the circle. So the paper has shown us a case of a famous theorem:
+9613|the Gauss-Bonnet theorem.
+701|The last problem. The vector d turns on a cone at a constant speed. In Lecture 6 we assumed that it is slow. Now without approximation: what is the phase of the state after one round?
+702|We ride with the vector on a merry-go-round, and see it standing still. A new vector appears in the equation, which we add along the axis.
+703|The sum of the two vectors is constant. And when the vector is constant, we know the solution.
+704|Question: which state has a Bloch vector that returns to its first place after the round?
+705|The state whose Bloch vector lies along this sum. Seen from the merry-go-round it does not move, and only the phase of the state changes, at a steady rate.
+706|When we step off the merry-go-round, we add half a turn to the phase. The vector made one turn, and the two amplitudes carry half of it.
+707|This is the whole answer: minus pi, minus the length of the sum times the time of the round, over h bar.
+708|And where is the Berry phase? It has not appeared yet. We expand the answer when the speed of rotation, times h bar, is much smaller than the gap.
+709|Three terms come out. The first is the dynamical phase: it grows with the time of the round.
+710|The second contains no time: minus pi times one minus the cosine. It is minus half the area of the cap. This is the Berry phase!
+711|The third decreases as we go slower. If the round takes ten times longer, this term becomes a tenth of what it was.
+712|Where does it come from? The Bloch vector lies along the sum, not exactly along the vector d. So its circle is slightly wider.
+713|We ask the computer. We solve the Schroedinger equation for a full round and subtract the first two terms. The third term remains, and it approaches zero as we go slower.
+714|Only the geometric phase does not depend on the speed. That is why we find it in every slow loop, whatever its duration.
+801|Seven problems. What do we take with us? Three habits.
+802|The first: we change the place from which we look. From the merry-go-round the vector stood still, and on the flat sheet it stayed parallel to itself.
+803|The second: we test the answer at its extremes. When the difference becomes zero, the whole wave crosses. At the pole, the pendulum makes a full turn.
+804|The third: we look for a conserved quantity before we solve an equation of motion. The energy gave us the distance in Paris, and the angular momentum gave us the turn of the cat.
+805|The notes of the two lectures contain five more problems, with their solutions.
+806|In the next session: the Berry curvature, and a state at the end of a row. Try, make mistakes, then try once more.

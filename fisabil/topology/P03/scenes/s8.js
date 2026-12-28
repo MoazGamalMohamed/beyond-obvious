@@ -1,0 +1,15 @@
+// s8.js: lines 801-806, what the seven solutions have in common (three habits), and what comes next
+import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num } from 'board';
+import { pg, wr, fade, done, habits, notebook, view, ball3, arrow3, curve3, sph, cloth3, blend, INK } from './kit.js';
+const wavy = (xa, xb, y, h, c) => line(Array.from({ length: 41 }, (_, i) => { const x = lerp(xa, xb, i / 40); return [x, y - h * Math.sin(x / 11 - B.T * 5)]; }), { c, w: 8 });
+const H = [['802', A`غيّروا مكان النظر`, () => { const g = B.g; g.save(); g.translate(0, 70); g.scale(1, .32); ring(0, 0, 150, { c: '#8a6a4c', w: 16 }); g.restore(); line([[0, 70], [0, -120]], { c: '#8a6a4c', w: 8 }); arrow(0, 70, 116, -70, { c: '#c4470f', w: 15, h: 44 }); }, [[A`من فوق لعبة الخيل: المتّجه واقف`, 0, 'w7', K.y], [A`على الورقة: المتّجه موازٍ لنفسه`, 1, 'w13', K.c]]],
+  ['803', A`اختبروا الأطراف`, () => { wavy(-190, 190, -40, 34, '#1f7fa3'); for (let i = -2; i <= 2; i++) dot(i * 78, 50, 22, '#5d7f92'); }, [[A`بلا اختلاف: تعبر الموجة كلّها`, 0, 'w7', K.y], [A`عند القطب: دورة كاملة`, 1, 'w13', K.c]]],
+  ['804', A`ابحثوا عن المحفوظ`, () => { line([[-150, 60], [150, 60]], { c: INK, w: 9 }); poly([[0, 60], [-34, 120], [34, 120]], INK); for (const s of [-1, 1]) dot(s * 116, 22, 36, s > 0 ? '#c4470f' : '#1f7fa3'); }, [[A`الطاقة: أعطتنا المسافة في باريس`, 0, 'w10', K.y], [A`الزخم الزاويّ: دوران القطّة`, 1, 'w16', K.c]]]];
+const end = () => done(A`سبع مسائل، وثلاث عادات`, '801'), hab = () => habits(A`ثلاث عادات نأخذها معنا`, H);
+const note = () => notebook(A`نريد: أن تحاولوا وحدكم`, '805', 5, [[A`خمس مسائل أخرى`, 'w4', K.y], [A`وحلولها معها`, 'w7', K.g], [A`في دفتر المحاضرتين`, 'w1', K.s]]);
+const next = () => {
+  const t = B.T; pg(4, 8, A`الجلسة القادمة`); alpha(fade('806', 'w4'), () => { const V = view(1430, 560, 150, t * .25, .55); cloth3(V, (u, v) => { const a = u * TAU, b = v * TAU; return [(1 + .42 * Math.cos(b)) * Math.cos(a), (1 + .42 * Math.cos(b)) * Math.sin(a), .42 * Math.sin(b)]; }, 40, 20, (u, v) => { const h = Math.exp(-14 * ((u - .3) ** 2 + (v - .25) ** 2)); return blend('#2f7f96', '#ffb84a', h); }, {}); put(A`انحناء بيري`, 1430, 845, 88, { al: 'c', c: K.c }); });
+  alpha(fade('806', 'w6'), () => { const x0 = 130, d = 100; for (let i = 0; i < 7; i++) line([[x0 + i * d, 620], [x0 + (i + 1) * d, 620]], { c: i % 2 ? K.g : K.p, w: i % 2 ? 17 : 7 }); for (let i = 0; i < 8; i++) { const h = i % 2 ? 0 : 150 * Math.exp(-i * .42) * (.85 + .15 * Math.sin(t * 3)); if (h > 4) line([[x0 + i * d, 590], [x0 + i * d, 590 - h]], { c: K.y, w: 26 }); dot(x0 + i * d, 620, 25, K.c); } put(A`حالة عند طرف الصفّ`, 480, 845, 88, { al: 'c', c: K.y }); });
+  wr(A`حاولوا، وأخطئوا، ثمّ حاولوا مرّة أخرى`, 960, 1000, 104, '806', 'w10', { al: 'c', c: K.w });
+};
+export const s8 = [{ n: 'done', from: '801', f: end }, { n: 'habits', from: '802', f: hab }, { n: 'notebook', from: '805', f: note }, { n: 'next', from: '806', f: next }];

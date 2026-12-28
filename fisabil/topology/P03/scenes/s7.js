@@ -1,0 +1,37 @@
+// s7.js: lines 701-714, problem 7: the phase after a round on a cone, without the condition that the round is slow
+import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, rrect } from 'board';
+import { pg, wr, pop, fade, term, tick, think, answer, row, plotBox, view, ball3, arrow3, curve3, patch3, plate3, sph, linT, w } from './kit.js';
+const G = A`نريد: الطور كلّه بعد دورة واحدة`, TH = PI / 3, GA = .45, O = [0, 0, 0], DC = K.o, SC = K.c, PC = K.p, d = f => sph(TH, f), circ = th => Array.from({ length: 91 }, (_, i) => sph(th, i / 90 * TAU));
+// in units of |d|: the extra vector on the axis is -g, the sum d' = d - g z
+const sum = (f, g = GA) => { const v = d(f); return [v[0], v[1], v[2] - g]; }, TS = Math.atan2(Math.sin(TH), Math.cos(TH) - GA);
+const dial = (x, y, r, a, c) => { ring(x, y, r, { c: K.s, w: 5 }); arrow(x, y, x + r * .84 * Math.cos(a), y - r * .84 * Math.sin(a), { c, w: 11, h: 34 }); };
+const cone = (V, f, o = {}) => ball3(V, O, 1, { grid: o.grid ?? .4, shadow: 1, front: () => { curve3(V, circ(TH), { col: DC, w: 5, back: .3 }); if (o.bl) curve3(V, circ(TS), { col: SC, w: 5, back: .3 }); if (o.cap) patch3(V, O, circ(TH), [0, 0, 1], { c: K.g, a: .5 }); arrow3(V, O, d(f), 1, { foot: 1, w: .30, c: DC }); if (o.extra) arrow3(V, O, [0, 0, -1], GA * 1.0 * o.extra, { foot: 1, w: .30, c: PC }); if (o.sum) { const s = sum(f), l = Math.hypot(...s); arrow3(V, O, s.map(q => q / l), l * o.sum, { foot: 1, w: .30, c: K.y }); } if (o.bl) { arrow3(V, O, sph(TS, f), 1, { foot: 1, w: .26, c: SC }); } if (o.front) o.front(); } });
+// ---- 701 ----
+const ask = () => { const t = B.T; pg(1, 7, G); cone(view(520, 590, 360, .3, .38), t * .9); wr(A`المتّجه {m|\Or{\mathbold d}}`, 1850, 330, 100, '701', 'w3', { c: DC }); wr(M`\text{vector }\Or{\mathbold d}`, 1350, 330, 76, '701', 'w4', { al: 'r', c: K.c }); wr(A`يدور بسرعة ثابتة {m|\Pu{\omega}}`, 1850, 500, 88, '701', 'w5'); wr(A`زاوية المخروط {m|\Gr{\theta}}`, 1850, 640, 88, '701', 'w7', { c: K.g }); wr(A`بلا شرط البطء`, 1850, 800, 100, '701', 'w16', { c: K.y }); wr(A`ما طور الحالة بعد دورة؟`, 1850, 970, 100, '701', 'w19', { c: K.w }); };
+// ---- 702-703: ride with it ----
+const ride = () => {
+  const s3 = on('703', -.02), t = B.T, u = io(linT(w('702', 1), w('702', 7))), f = -.6 + (u < 1 ? .9 * (t - w('702', 7)) * (1 - u) : 0); pg(2, 7, A`نريد: مسألة لا يدور فيها شيء`); const V = view(520, 590, 360, .3, .38); plate3(V, 1.0, 1.0, -1.04, { h: .08, a: .9 }); cone(V, f, { extra: fade('702', 'w12'), sum: s3 ? fade('703', 'w1') : 0 });
+  if (!s3) { wr(A`نركب مع المتّجه`, 1850, 360, 100, '702', 'w1', { c: K.c }); wr(A`فنراه واقفًا`, 1850, 520, 100, '702', 'w7', { c: DC }); wr(A`ويظهر متّجه جديد على المحور`, 1850, 720, 84, '702', 'w9', { c: PC }); wr(M`-\frac{\hbar\Pu{\omega}}{2}\,\hat{\mathbold z}`, 1850, 960, 104, '702', 'w13', { al: 'r' }); return; }
+  wr(M`\Y{\mathbold d'}=\Or{\mathbold d}-\frac{\hbar\Pu{\omega}}{2}\,\hat{\mathbold z}`, 1850, 400, 108, '703', 'w1', { al: 'r' }); wr(A`المجموع ثابت`, 1850, 700, 110, '703', 'w3', { c: K.y }); wr(A`ونعرف حلّ المتّجه الثابت`, 1850, 850, 92, '703', 'w5', { c: K.g });
+};
+// ---- 704-706 ----
+const back = () => {
+  const s5 = on('705', -.02), s6 = on('706', -.02), t = B.T; pg(s5 ? 2 : 1, 7, s6 ? A`نريد: الطور في المختبر` : A`نريد: الحالة التي ترجع إلى مكانها`); const f = s6 ? -.6 + lin(w('706', 1), at('706', 'e'), t) * TAU : -.6; cone(view(500, 580, 350, .3, .38), f, { sum: 1, bl: s5 });
+  if (!s5) { wr(A`أيّ حالة يرجع متّجه بلوخ لها`, 1850, 420, 88, '704', 'w2', { c: K.c }); wr(A`إلى مكانه الأوّل؟`, 1850, 580, 110, '704', 'w10', { c: K.y }); wr(M`\text{Bloch vector}`, 1850, 760, 84, '704', 'w5', { al: 'r', c: K.c }); think('704', 1030, 960); return; }
+  if (!s6) { wr(A`متّجه بلوخ على المجموع {m|\Y{\mathbold d'}}`, 1850, 400, 92, '705', 'w3', { c: K.c }); wr(A`لا يتحرّك`, 1850, 580, 110, '705', 'w12', { c: K.y }); wr(A`ويتغيّر الطور بانتظام`, 1850, 760, 92, '705', 'w14', { c: K.p }); dial(1050, 900, 110, PI / 2 - (t - at('705', 'w14')) * 1.7 * (on('705', 'w14') ? 1 : 0), K.p); return; }
+  wr(A`دار المتّجه {m|\Or{\mathbold d}} دورة كاملة`, 1850, 420, 92, '706', 'w10', { c: DC }); wr(A`وفي السعتين نصف دورة`, 1850, 590, 92, '706', 'w14', { c: K.p }); wr(M`-\pi`, 1850, 800, 160, '706', 'w8', { al: 'r', c: K.p });
+};
+// ---- 707-712: the whole answer and its three terms ----
+const EX = M`\Pu{\varphi}=-\pi-\frac{\left|\Y{\mathbold d'}\right|T}{\hbar}`;
+const terms = () => {
+  const s8 = on('708', -.02), s9 = on('709', -.02), s0 = on('710', -.02), s1 = on('711', -.02), s2 = on('712', -.02), t = B.T; pg(2, 7, s9 ? A`نريد: أين طور بيري؟` : A`نريد: الطور كلّه`);
+  if (!s9) { answer(EX, 960, 440, 160, '707', 'w4', { al: 'c', c: K.w, u: .9 }); wr(A`{m|T}: زمن الدورة`, 1850, 740, 84, '707', 'w10', { c: K.s }); if (s8) { wr(A`أين طور بيري؟`, 1850, 890, 116, '708', 'w1', { c: K.g }); wr(M`\hbar\Pu{\omega}\ll\Delta=2\left|\Or{\mathbold d}\right|`, 110, 900, 104, '708', 'w10'); wr(A`{m|\Delta}: الفجوة`, 110, 1030, 66, '708', 'w17', { al: 'l', c: K.s }); } return; }
+  if (!s2) put(EX, 110, 262, 64); if (!s2) { const z = 100; row(490, M`-\frac{\left|\Or{\mathbold d}\right|T}{\hbar}`, A`الطور الديناميكيّ: يكبر مع الزمن`, '709', 'w5', { z, tz: 80, c: DC }); if (s0) row(710, M`-\pi\left(1-\cos\Gr{\theta}\right)`, A`طور بيري: لا زمن فيه`, '710', 'w1', { z, tz: 80, c: K.g }); if (s1) row(920, M`-\frac{\pi}{2}\,\frac{\hbar\Pu{\omega}}{\Delta}\,\sin^2\!\Gr{\theta}`, A`ينقص كلّما أبطأنا`, '711', 'w1', { z, tz: 80, c: K.p }); if (s0 && !s1) wr(A`ناقص نصف مساحة القبّعة`, 1850, 860, 88, '710', 'w12', { c: K.y }); return; }
+  cone(view(480, 690, 300, .3, .38), t * .8, { bl: 1, grid: .25 }); wr(M`-\frac{\pi}{2}\,\frac{\hbar\Pu{\omega}}{\Delta}\,\sin^2\!\Gr{\theta}`, 1850, 440, 96, '712', 0, { al: 'r', d: .5 }); wr(A`متّجه بلوخ على المجموع`, 1850, 660, 88, '712', 'w4', { c: K.c }); wr(A`لا على المتّجه {m|\Or{\mathbold d}}`, 1850, 800, 88, '712', 'w8', { c: DC }); wr(A`فدائرته أوسع قليلًا`, 1850, 950, 96, '712', 'w13', { c: K.y });
+};
+// ---- 713-714 ----
+const comp = () => {
+  const s = on('714', -.02); pg(s ? 4 : 3, 7, A`نشكّ: دورة كاملة بمعادلة شرودنغر`); const b = plotBox(230, 270, 950, 620, [0, .85], [-1.35, .1]); b.frame({ xt: [0, .2, .4, .6, .8], yt: [-1, -.5, 0], z: 58 }); put(M`\hbar\Pu{\omega}/\Delta`, 705, 1045, 78, { al: 'c' }); put(A`ما يبقى من الطور (راديان)`, 1150, 350, 60, { c: K.s }); line([[b.x(0), b.y(0)], [b.x(.85), b.y(-PI / 2 * .85 * Math.sin(TH) ** 2)]], { c: K.p, w: 7, p: q('713', 'w12', 1), dash: [18, 12] }); SIM.cone.forEach(([g, v], i) => { const p = pop('713', 'w5', .3 + .35 * i); if (p > 0) dot(b.x(g), b.y(v), 18 * p, K.c); }); { const p = pop('713', 'w16', .4); if (p > 0) ring(b.x(0), b.y(0), 28 * p, { c: K.y, w: 7 }); }
+  if (!s) { wr(A`النقاط: الحاسوب`, 1850, 430, 80, '713', 'w4', { c: K.c }); wr(A`طرحنا الحدّين الأوّلين`, 1850, 570, 76, '713', 'w8', { c: K.s }); wr(A`الخطّ: الحدّ الثالث`, 1850, 710, 80, '713', 'w12', { c: K.p }); wr(A`يقترب من الصفر`, 1850, 880, 92, '713', 'w14', { c: K.y }); return; } wr(A`الطور الهندسيّ`, 1850, 430, 100, '714', 'w1', { c: K.g }); wr(A`لا يتعلّق بالسرعة`, 1850, 590, 92, '714', 'w4', { c: K.g }); wr(A`في كلّ حلقة بطيئة`, 1850, 800, 88, '714', 'w9', { c: K.y });
+};
+export const s7 = [{ n: 'ask7', from: '701', f: ask }, { n: 'ride7', from: '702', f: ride }, { n: 'back7', from: '704', f: back }, { n: 'terms7', from: '707', f: terms }, { n: 'comp7', from: '713', f: comp }];
