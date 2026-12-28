@@ -90,7 +90,7 @@ a[1].axhline(0, c=S, lw=.6); a[1].set(xlabel=r'$\Delta N_\Phi$', ylabel='more le
 # ---- 9: two combs, one gate
 f, a = frame(2, 6.0, sharex=True); f.subplots_adjust(hspace=.10)
 for i, F in enumerate(co['film']):
-    for key, c, l, ls in (('field', P, 'the field’s wave slides by one wave', '-'), ('crystal', G, 'the houses slide by one house', (0, (6, 2)))): N = np.array(F[key]['n']); a[i].plot(np.linspace(0, 1, len(N)), N, c=c, ls=ls, lw=1.8, label=l)
+    for key, c, l, ls in (('field', P, 'the field’s wave slides by one wave', '-'), ('crystal', G, 'the cells shift by one cell', (0, (6, 2)))): N = np.array(F[key]['n']); a[i].plot(np.linspace(0, 1, len(N)), N, c=c, ls=ls, lw=1.8, label=l)
     a[i].axhline(0, c=S, lw=.6); a[i].set(ylabel='electrons through the gate', xlim=(0, 1)); a[i].text(.97, .06, rf'$\varphi=1/3,\ n={F["r"]}/3$', transform=a[i].transAxes, ha='right', va='bottom')
 a[0].set_ylim(-.35, 1.75); a[1].set_ylim(-1.5, 1.35); a[1].set_xlabel('part of the slide'); a[0].legend(loc='upper left', bbox_to_anchor=(.07, 1.0)); mark(a); save(f, 'combs')
 

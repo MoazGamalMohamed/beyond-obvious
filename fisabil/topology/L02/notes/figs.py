@@ -30,7 +30,7 @@ a.set(xlim=(1, len(q[0]['G']) - 1), ylim=(2e-3, 1.5), xlabel=r'$r/a$', ylabel=r'
 
 # 2. the energy of one vortex
 v = json.load(open(f'{SIM}/vortex.json')); d = v['disc']; R = np.array(d['R']); f, (a,) = frame(1, 3.3); X = np.geomspace(6, 160, 50)
-a.semilogx(R, d['E'], 'o', c=B, mfc='white', mew=1.2, label='relaxed arrows'); a.semilogx(X, np.pi * np.log(X) + np.mean(np.array(d['E'])[-3:] - np.pi * np.log(R[-3:])), c=K, lw=1.2, label=r'$\pi J\ln(R/a)+E_c$')
+a.semilogx(R, d['E'], 'o', c=B, mfc='white', mew=1.2, label='relaxed spins'); a.semilogx(X, np.pi * np.log(X) + np.mean(np.array(d['E'])[-3:] - np.pi * np.log(R[-3:])), c=K, lw=1.2, label=r'$\pi J\ln(R/a)+E_c$')
 a.set(xlim=(6, 160), xlabel=r'$R/a$', ylabel=r'$E/J$'); a.legend(loc='upper left'); save(f, 'vortex')
 
 # 3. stiffness against temperature, and where it meets the line

@@ -33,7 +33,7 @@ t = np.linspace(0, pi, 200); e = np.array(q['count']); b.plot(t / pi, (1 + np.co
 
 # 3. the neutron's two ways
 q = J('turn'); R, X = np.array(q['rows']), np.array(q['mixed']); f, (a,) = frame(1, 3.5); t = np.linspace(0, 4 * pi, 400); a.plot(t / 2 / pi, (1 + np.cos(t / 2)) / 2, c=K, lw=1.2, label=r'$[1+\cos(\alpha/2)]/2$'); a.plot(t / 2 / pi, (1 + np.cos(t)) / 2, c='#999999', lw=1.1, ls='--', label=r'$(1+\cos\alpha)/2$'); r = R[::2]
-a.plot(r[:, 0] / 2 / pi, r[:, -1], 'o', c=B, label='one arrow', **PT); a.plot(X[:, 0] / 2 / pi, X[:, 1], 's', c=O, label='arrows in all directions', **PT); a.set(xlim=(0, 2), ylim=(-.04, 1.34), xlabel=r'$\alpha/2\pi$', ylabel=r'$I$', yticks=[0, .5, 1]); a.legend(loc='upper center', ncol=2, columnspacing=1.0, handlelength=1.6); save(f, 'turn')
+a.plot(r[:, 0] / 2 / pi, r[:, -1], 'o', c=B, label='one Bloch vector', **PT); a.plot(X[:, 0] / 2 / pi, X[:, 1], 's', c=O, label='Bloch vectors in all directions', **PT); a.set(xlim=(0, 2), ylim=(-.04, 1.34), xlabel=r'$\alpha/2\pi$', ylabel=r'$I$', yticks=[0, .5, 1]); a.legend(loc='upper center', ncol=2, columnspacing=1.0, handlelength=1.6); save(f, 'turn')
 
 # 4. one turn is a way between opposite points, two turns are a loop that shrinks: q = (q0, q1, q3) on the ball |q| = 1 (q2 = 0)
 f = plt.figure(figsize=(4.6, 7.2)); az, el = .55, .30; R3 = np.array([[-np.sin(az), np.cos(az), 0], [-np.cos(az) * np.sin(el), -np.sin(az) * np.sin(el), np.cos(el)], [np.cos(az) * np.cos(el), np.sin(az) * np.cos(el), np.sin(el)]]); qs = lambda th, u: np.array([np.cos(u) * np.sin(th), np.sin(u) * np.cos(u) * (1 - np.cos(th)), np.sin(u) ** 2 + np.cos(u) ** 2 * np.cos(th)])

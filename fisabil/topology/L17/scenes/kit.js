@@ -3,7 +3,7 @@ import * as B from 'board'; import SIM from 'sim'; import { setChain } from 'kit
 import { K, M, A, put, line, arrow, dot, ring, arc, poly, alpha, lerp, cl, ss, lin, TAU, PI, rrect, group, num, clip, rng, rgba } from 'board';
 import { ball, blend, shade, arrow3, paint, view, sph, guard, grad, uni, crs, glow, AA, BB, TP } from '../../L16/scenes/kit.js';
 export * from '../../L16/scenes/kit.js'; export { hall, meter } from 'people'; export { SIM };
-setChain([A`من يسوق إلى الجانب؟`, A`بحر له ساحل`, A`كيف يصنعها المغناطيس؟`, A`مغناطيس محصّلته صفر`, A`في المختبر`]);
+setChain([A`سرعة إلى الجانب`, A`بحر فيرمي وسطح فيرمي`, A`كيف يصنع المغناطيس انحناء بيري؟`, A`مغناطيس محصّلته صفر`, A`في المختبر`]);
 export const PUSH = K.o, CURV = K.g, POS = K.y, NEG = '#6fa8e8', J_ = K.r, S_ = TP, GOLDL = '#ffd98a', IRON = '#8d9aa5', KX = K.c, KY = '#ff9fc6';      // push, curvature, to the left, to the right, strength of the magnet, strength of the turning bridge, gold leaf, iron
 
 // ---------- the spinning top: seen from slightly above; lean = [towards x, towards y] of its axis, f = angle of the spin ----------
@@ -16,6 +16,7 @@ export const top3 = (V, n, f, o = {}) => {
 };
 // ---------- the hidden hand: an open hand drawn as an outline; fingers point to the angle rot ----------
 export const hand = (x, y, s, rot = 0, a = 1, c = '#eaf4f7') => { if (a <= 0 || s <= 0) return; alpha(a, () => group(x, y, s, () => { const g = B.g; g.rotate(rot + PI / 2); const F = [[-31, -30, -10, 66, 19], [-11, -36, -3, 78, 20], [10, -35, 4, 71, 19], [29, -28, 12, 54, 17]], T = [[-34, 26], [-58, 2], [-72, -24]]; for (const [d, col] of [[7, c], [0, '#17262e']]) { rrect(-40 - d / 2, -36 - d / 2, 80 + d, 82 + d, 26, col); F.forEach(([u, v, r, L, w]) => line([[u, v + 6], [u + L * Math.sin(r * PI / 180), v - L * Math.cos(r * PI / 180)]], { c: col, w: w + d })); line(T, { c: col, w: 20 + d }); rrect(-27 - d / 2, 30, 54 + d, 48, 8, col); } line([[-20, -8], [-4, 6], [22, 4]], { c, w: 3, a: .5 }); })); };
+export const aside = (x, y, s, rot = 0, a = 1, c = '#ffd447') => { if (a <= 0 || s <= 0) return; alpha(a, () => group(x, y, s, () => { const u = Math.cos(rot), v = Math.sin(rot); for (const [d, e, h] of [[34, '#0c161b', 74], [22, c, 58]]) arrow(-74 * u, -74 * v, (d > 30 ? 82 : 76) * u, (d > 30 ? 82 : 76) * v, { c: e, w: d, h }); })); };          // the drift to the side, as an arrow
 // ---------- rain and umbrella; slant = how far a drop moves sideways while it falls by one unit ----------
 const DR = (() => { const r = rng(306); return Array.from({ length: 260 }, () => [r(), r(), r()]); })();
 export const rain = (x0, y0, W, H, slant, o = {}) => { const a = o.a ?? 1, n = Math.round((o.n ?? 1) * 150); if (a <= 0) return; clip(x0, y0, W, H, () => { for (let i = 0; i < n; i++) { const [p, q, r] = DR[i], u = (B.T * (.8 + .35 * r) + q) % 1, y = y0 - 60 + (H + 120) * u, x = x0 + ((((p * 1.4 - .2) * W + slant * (y - y0 - H / 2)) % (1.2 * W)) + 1.2 * W) % (1.2 * W) - .1 * W, L = 34 + 20 * r; line([[x - slant * L / 2, y - L / 2], [x + slant * L / 2, y + L / 2]], { c: '#8ecbe8', w: 4, a: a * (.45 + .4 * r) }); } }); };

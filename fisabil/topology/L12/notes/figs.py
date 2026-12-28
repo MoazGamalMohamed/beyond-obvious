@@ -55,7 +55,7 @@ L, D = np.array(d['sizes'], float), np.array(d['spread']); N = np.array([len(d['
 # ---- 4: Laughlin's ring: who moves, and how much charge crosses
 r = J('ring'); f, a = plt.subplots(2, 1, figsize=(4.6, 6.4)); f.subplots_adjust(hspace=.30); l = r['l']; n = 54; seat = 2 * pi * l / r['LX']; m = np.array(r['dirt']['move'][:n]) / seat; c = np.array(r['clean']['move'][:n]) / seat; k = np.arange(1, n + 1)
 a[0].axhline(1, c=K, lw=.7); a[0].plot(k, c, 's', c=O, **{**PT, 'ms': 3.8}, label='clean ring'); a[0].vlines(k, 0, m, color=B, lw=1); a[0].plot(k, m, 'o', c=B, **{**PT, 'ms': 4.2}, label='ring with impurities'); a[0].axhline(0, c=K, lw=.6)
-hi = max(m.max(), 1); a[0].set(xlim=(0, n + 1), ylim=(min(m.min(), 0) - .8, hi * 1.28), xlabel='number of the state', ylabel='step / width of a seat'); a[0].legend(loc='upper right', ncol=2)
+hi = max(m.max(), 1); a[0].set(xlim=(0, n + 1), ylim=(min(m.min(), 0) - .8, hi * 1.28), xlabel='number of the state', ylabel='step / width of a state'); a[0].legend(loc='upper right', ncol=2)
 for key, c, lab in (('clean', O, 'clean ring'), ('dirt', B, 'ring with impurities')): z = r[key]['warm']; a[1].plot(z['N'], z['Q'], c=c, label=lab)
 a[1].axhline(1, c=K, lw=.6, ls=':'); a[1].axhline(2, c=K, lw=.6, ls=':'); a[1].set(xlim=(0, 106), ylim=(-.05, 2.25), xlabel=r'$N_e$', ylabel=r'$Q/e$'); a[1].legend(loc='lower right')
 for i, x in enumerate(a): x.text(.018, .955, f'({"ab"[i]})', transform=x.transAxes, va='top', fontsize=11.5, zorder=9)

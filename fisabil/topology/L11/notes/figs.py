@@ -48,10 +48,10 @@ a.set(xlim=(0, 21.5), ylim=(0, 1.25), xlabel=r'$10^3\,\alpha$', ylabel=r'$E/t$')
 
 # ---- 4: the rings and the sea
 f, a = frame(1, 3.0); a = a[0]; R = s['rings']; r = np.array(R['r']); x = np.linspace(0, 9, 400); fac = 1.
-for l, q in enumerate(R['one']): a.plot(r, q, c=B, lw=.9, alpha=.8, label='one seat' if l == 0 else None)
+for l, q in enumerate(R['one']): a.plot(r, q, c=B, lw=.9, alpha=.8, label='one state' if l == 0 else None)
 for l in range(20): fac = 1 if l == 0 else fac * l; a.plot(x, (x * x / 2)**l / fac * np.exp(-x * x / 2), c=O, lw=.8, ls=(0, (4, 4)), label=r'$(r^2/2\ell^2)^l\,e^{-r^2/2\ell^2}/l!$' if l == 0 else None)
-a.plot(r, R['sea'], c=K, lw=2, label='the 20 seats together'); a.set(xlim=(0, 9), ylim=(0, 1.55), xlabel=r'$r/\ell$', ylabel=r'electrons per flux quantum'); a.legend(loc='upper right'); save(f, 'rings')
+a.plot(r, R['sea'], c=K, lw=2, label='the 20 states together'); a.set(xlim=(0, 9), ylim=(0, 1.55), xlabel=r'$r/\ell$', ylabel=r'electrons per flux quantum'); a.legend(loc='upper right'); save(f, 'rings')
 
 # ---- 5: the straight line and the staircase
-f, a = frame(1, 3.5); a = a[0]; nu, m, e, md = (np.array(st[k]) for k in ('nu', 's', 'err', 'mid')); u = np.linspace(0, 3.6, 9); a.plot(u, u, c=K, lw=1.1, label=r'clean sheet: $\nu$'); a.step(nu, md, where='mid', c=B, lw=1.6, label='with dirt: middle value of the sheets'); a.errorbar(nu, m, e, c=O, marker='o', **{**PT, 'ms': 3.8, 'mew': 1}, elinewidth=.9, label='with dirt: mean value')
+f, a = frame(1, 3.5); a = a[0]; nu, m, e, md = (np.array(st[k]) for k in ('nu', 's', 'err', 'mid')); u = np.linspace(0, 3.6, 9); a.plot(u, u, c=K, lw=1.1, label=r'clean sheet: $\nu$'); a.step(nu, md, where='mid', c=B, lw=1.6, label='with impurities: median of the samples'); a.errorbar(nu, m, e, c=O, marker='o', **{**PT, 'ms': 3.8, 'mew': 1}, elinewidth=.9, label='with impurities: mean value')
 a.set(xlim=(0, 3.6), ylim=(-.1, 4.3), xlabel=r'$\nu$', ylabel=r'$(h/e^2)/R_H$'); a.legend(loc='upper left'); save(f, 'stairs'); print('5 figures')

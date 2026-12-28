@@ -23,7 +23,7 @@ ticks = lambda a: a.set(xlim=(-pi, pi), xticks=[-pi, 0, pi], xticklabels=[r'$-\p
 # 1. the two valleys; the logarithm that beats every spring
 q = J('pairs'); f, (a, b) = frame(2, 7.0, side='rr'); v = q['valleys']; u, y, z = (np.array(v[k]) for k in ('u', 'formula', 'ring')); e0 = y[len(y) // 2]; a.plot(u, 1e3 * (y - e0), c=G, lw=1.3, label=r'formula with $\mathrm{E}(\mu)$'); a.plot(u, 1e3 * (z - e0), 'o', c=B, label='ring of 400 atoms', **PT)
 a.axhline(0, c='#9aa7ad', lw=.8, ls=':'); a.set(xlabel=r'$u$ (Å)', ylabel=r'energy per atom (meV)', xlim=(-.08, .08), ylim=(-17, 31), xticks=[-.08, -.04, 0, .04, .08]); a.legend(loc='upper center')
-v = q['log']; b.semilogx(v['d'], v['gain'], c=G, lw=1.3, label=r'formula with $\mathrm{E}(\mu)$'); b.semilogx(v['pd'], v['points'], 'o', c=B, label='sum over the seats', **PT); b.semilogx(v['d'], v['low'], c=O, ls='--', label='lower bound'); b.set(xlabel=r'$\delta/t$', ylabel=r'$G\,t/\delta^2$', xlim=(1e-6, 1), ylim=(0, 10.5)); b.legend(loc='upper right', bbox_to_anchor=(.94, 1.0)); save(f, 'pairs')
+v = q['log']; b.semilogx(v['d'], v['gain'], c=G, lw=1.3, label=r'formula with $\mathrm{E}(\mu)$'); b.semilogx(v['pd'], v['points'], 'o', c=B, label='sum over the states', **PT); b.semilogx(v['d'], v['low'], c=O, ls='--', label='lower bound'); b.set(xlabel=r'$\delta/t$', ylabel=r'$G\,t/\delta^2$', xlim=(1e-6, 1), ylim=(0, 10.5)); b.legend(loc='upper right', bbox_to_anchor=(.94, 1.0)); save(f, 'pairs')
 
 # 2. the twins: one set of energies, two circles
 q = J('number')['twins']; f, (a, b) = frame(2, 9.0, side='rr', gridspec_kw=dict(height_ratios=[1, 1.5])); s = lambda x: (np.array(x) + pi) % (2 * pi) - pi; x = np.linspace(-pi, pi, 400); y = abs(1 + .5 * np.exp(1j * x)); k = s(q['k']); o = np.argsort(k)
@@ -37,7 +37,7 @@ b.plot(0, 0, 'o', c=K, ms=7); b.text(-.07, -.10, r'$h=0$', ha='right', va='top')
 q = J('number')['guard']; f, (a, b) = frame(2, 6.6); x = np.linspace(0, 1, len(q['show'][0]['paper']))
 for i, w in enumerate(q['show']):
     a.plot(x, w['paper'], c=B, lw=.9, alpha=.75); b.plot(x, w['lifted'], c=G, lw=.9, alpha=.75); a.plot(w['at'], 0, 'o', c=R, ms=5, clip_on=False, zorder=8, label=r'$w$ changes from 0' if i == 0 else None)
-for z, yl in ((a, r'$\Delta$ with $m=0$'), (b, r'$\Delta$ with $m=\sin\pi s$')): z.set(xlabel=r'share of the way, $s$', ylabel=yl, xlim=(0, 1), ylim=(0, 6.8), yticks=[0, 2, 4, 6])
+for z, yl in ((a, r'$\Delta$ with $m=0$'), (b, r'$\Delta$ with $m=\sin\pi s$')): z.set(xlabel=r'fraction of the path, $s$', ylabel=yl, xlim=(0, 1), ylim=(0, 6.8), yticks=[0, 2, 4, 6])
 a.legend(loc='upper right', handletextpad=.2); save(f, 'ways')
 
 # 4. rows by dice: the number from the states against the rule of the products
@@ -48,15 +48,15 @@ m = 1.04 * abs(q[:, 1]).max(); a.set(xlabel=r'$\frac{1}{N}\,\ln\,\prod_j\,|\,t_{
 # 5. rows with ends; the ring with an odd number of atoms
 q = J('ends'); f, (a, b, c) = frame(3, 9.8, side='rrr'); z = q['open']; E = np.array(z['energies']); r = np.array(z['ratio']); n = E.shape[1]
 a.plot(r, E[:, :n // 2 - 1], c=B, lw=.45); a.plot(r, E[:, n // 2 + 1:], c=B, lw=.45); a.plot(r, E[:, n // 2 - 1:n // 2 + 1], c=R, lw=1.7); a.plot(r, abs(1 - r), c=G, lw=1.3, ls='--', label=r'$\pm|t_1-t_2|$'); a.plot(r, -abs(1 - r), c=G, lw=1.3, ls='--'); a.set(xlabel=r'$t_1/t_2$', ylabel=r'$E/t_2$', xlim=(0, 2), ylim=(-3.4, 3.9), xticks=[0, .5, 1, 1.5, 2]); a.legend(loc='upper left')
-z = q['odd']; n = len(z['shift']); x = np.arange(n) - n // 2; b.axhline(0, c='#9aa7ad', lw=.8, ls=':'); b.plot(x, z['shift'], 'o-', c=B, lw=.9, mfc='white', mew=1.1, ms=4); b.set(xlabel=r'atom, $j$', ylabel=r'$(-1)^j(u_{j+1}-u_j)/2$ (Å)', xlim=(-31, 31), ylim=(-.058, .058)); c.bar(x, z['place'], .8, color=O, alpha=.9); c.set(xlabel=r'atom, $j$', ylabel='share of the lonely electron', xlim=(-31, 31), ylim=(0, 1.18 * max(z['place']))); save(f, 'ends')
+z = q['odd']; n = len(z['shift']); x = np.arange(n) - n // 2; b.axhline(0, c='#9aa7ad', lw=.8, ls=':'); b.plot(x, z['shift'], 'o-', c=B, lw=.9, mfc='white', mew=1.1, ms=4); b.set(xlabel=r'atom, $j$', ylabel=r'$(-1)^j(u_{j+1}-u_j)/2$ (Å)', xlim=(-31, 31), ylim=(-.058, .058)); c.bar(x, z['place'], .8, color=O, alpha=.9); c.set(xlabel=r'atom, $j$', ylabel='weight of the edge electron', xlim=(-31, 31), ylim=(0, 1.18 * max(z['place']))); save(f, 'ends')
 
 # 6. the counter of the walker: against time; against the ratio of the bridges; the measured points
 q = J('walker'); f, (a, b, c) = frame(3, 10.2, side='rll'); T = np.array(q['clean']['time']); kk = 2 * pi * np.arange(4000) / 4000
 for (t1, t2), col, m, lab in (((.5, 1), O, 's', r'$t_1=0.5,\ t_2=1$'), ((.8, 1), P, '^', r'$t_1=0.8,\ t_2=1$'), ((1, .5), B, 'o', r'$t_1=1,\ t_2=0.5$')):
     h = t1 + t2 * np.exp(1j * kk); d = np.imag(1j * t2 * np.exp(1j * kk) / h); th = np.array([(d * (1 - np.cos(2 * abs(h) * t))).mean() for t in np.linspace(0, 30, 601)]); a.plot(np.linspace(0, 30, 601), th, c=col, lw=1.1); y = np.array(q['clean']['%g %g' % (t1, t2)]); g = T <= 30; a.plot(T[g][::5], y[g][::5], m, c=col, label=lab, **{**PT, 'ms': 4.4})
 a.set(xlabel=r'$\tau$', ylabel=r'$C(\tau)$', xlim=(0, 30), ylim=(-.75, 2.65), yticks=[0, 1, 2]); a.legend(loc='upper center', ncol=1)
-z = np.array(q['mean']); b.plot([0, 1, 1, 2.3], [0, 0, 1, 1], c=G, lw=1.4, label=r'$w$'); b.plot(z[:, 0], z[:, 1], 'o', c=B, label=r'mean of $C$, 520 bridges', **PT); b.set(xlabel=r'$t_2/t_1$', ylabel=r'mean of $C(\tau)$', xlim=(0, 2.3), ylim=(-.2, 1.3), yticks=[0, .5, 1]); b.legend(loc='center right')
-z = q['article']; s, l, p = np.array(z['short']), np.array(z['long']), np.array(json.load(open(HERE + '/../sim/points.json'))); c.plot([0, 1, 1, 2], [0, 0, 1, 1], c=G, lw=1.4, label=r'$w$'); c.plot(s[:, 0], s[:, 1], c=O, label='24 bridges, 1 ms'); c.plot(l[:, 0], l[:, 1], 's', c=B, label='520 bridges, 18 ms', **PT); c.errorbar(p[:, 0], p[:, 1], p[:, 2], fmt='o', c=K, ms=5, capsize=2.5, lw=1.1, label='Xie et al. 2019'); c.set(xlabel=r'$t_2^{}\,t_2^{\,\prime}\,/\,t_1^{}\,t_1^{\,\prime}$', ylabel=r'mean of $C(\tau)$', xlim=(0, 2), ylim=(-.2, 1.3), yticks=[0, .5, 1]); c.legend(loc='lower right'); save(f, 'walker')
+z = np.array(q['mean']); b.plot([0, 1, 1, 2.3], [0, 0, 1, 1], c=G, lw=1.4, label=r'$w$'); b.plot(z[:, 0], z[:, 1], 'o', c=B, label=r'mean of $C$, 520 hoppings', **PT); b.set(xlabel=r'$t_2/t_1$', ylabel=r'mean of $C(\tau)$', xlim=(0, 2.3), ylim=(-.2, 1.3), yticks=[0, .5, 1]); b.legend(loc='center right')
+z = q['article']; s, l, p = np.array(z['short']), np.array(z['long']), np.array(json.load(open(HERE + '/../sim/points.json'))); c.plot([0, 1, 1, 2], [0, 0, 1, 1], c=G, lw=1.4, label=r'$w$'); c.plot(s[:, 0], s[:, 1], c=O, label='24 hoppings, 1 ms'); c.plot(l[:, 0], l[:, 1], 's', c=B, label='520 hoppings, 18 ms', **PT); c.errorbar(p[:, 0], p[:, 1], p[:, 2], fmt='o', c=K, ms=5, capsize=2.5, lw=1.1, label='Xie et al. 2019'); c.set(xlabel=r'$t_2^{}\,t_2^{\,\prime}\,/\,t_1^{}\,t_1^{\,\prime}$', ylabel=r'mean of $C(\tau)$', xlim=(0, 2), ylim=(-.2, 1.3), yticks=[0, .5, 1]); c.legend(loc='lower right'); save(f, 'walker')
 
 # 7. disorder that makes the number
 q = J('walker')['dice']; f, (a, b) = frame(2, 6.6, side='rr'); z = np.array(q['points']); l = np.array(q['line']); x0, x1 = q['cross']

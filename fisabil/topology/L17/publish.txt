@@ -1,12 +1,12 @@
 # Lecture 17, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
-TITLE: من يدفع الإلكترونات جانبًا داخل الحديد؟ | المادة الطوبولوجية، المحاضرة 17
-TITLE (en): Who pushes the electrons sideways inside iron? | Topological Matter, Lecture 17 (in Arabic)
+TITLE: ما الذي يدفع الإلكترونات جانبًا داخل الحديد؟ | المادة الطوبولوجية، المحاضرة 17
+TITLE (en): What drives the electrons sideways inside iron? | Topological Matter, Lecture 17 (in Arabic)
 
-في سنة 1880 وضع إدوين هول الحديد مكان الذهب، فانساق التيّار إلى الجانب أكثر بعشر مرّات، وإلى الجهة الأخرى! مرّت أكثر من سبعين سنة ولا أحد يعرف يد من هذه. ثمّ ظهرت سنة 2023 في مغناطيس محصّلته تكاد تكون صفرًا. فمن يسوق الإلكترونات إلى الجانب؟
+في سنة 1880 وضع إدوين هول الحديد مكان الذهب، فانساق التيّار إلى الجانب أكثر بعشر مرّات، وإلى الجهة الأخرى! مرّت أكثر من سبعين سنة ولا أحد يعرف السبب. ثمّ ظهر الأثر سنة 2023 في مغناطيس محصّلته تكاد تكون صفرًا. فما الذي يسوق الإلكترونات إلى الجانب؟
 
 ملفّ المحاضرة، وفيه البراهين كلّها وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/topology/17/
 
-هذه المحاضرة السابعة عشرة من مقرّر كامل في المادة الطوبولوجية (topological matter)، من الصفر إلى أبحاث اليوم، بالعربية الفصحى، مع البراهين والمحاكاة. ندفع إلكترونًا واحدًا ونرى السرعة الشاذّة (anomalous velocity) تخرج من أطوار الموجات. ثمّ نجمعها على بحر الإلكترونات، فنجد تأثير هول الشاذّ (anomalous Hall effect)، ونجد أنّ ساحل البحر (Fermi surface) يكفي. ثمّ نسأل من يصنع انحناء بيري (Berry curvature)، فيخرج اثنان: تفاعل التبادل (exchange interaction) واقتران اللفّ بالمدار (spin–orbit coupling). وفي النهاية نبني مغناطيسًا بديلًا (altermagnet) محصّلته صفر، ونصرف حرّاسه واحدًا واحدًا، وندخل المختبر: الحديد، وتيلوريد المنغنيز (MnTe)، ومرشّح سقط.
+هذه المحاضرة السابعة عشرة من مقرّر كامل في المادة الطوبولوجية (topological matter)، من الصفر إلى أبحاث اليوم، بالعربية الفصحى، مع البراهين والمحاكاة. ندفع إلكترونًا واحدًا ونرى السرعة الشاذّة (anomalous velocity) تخرج من أطوار الموجات. ثمّ نجمعها على بحر فيرمي (Fermi sea)، فنجد تأثير هول الشاذّ (anomalous Hall effect)، ونجد أنّ سطح فيرمي (Fermi surface) يكفي. ثمّ نسأل ما الذي يصنع انحناء بيري (Berry curvature)، فيخرج اثنان: تفاعل التبادل (exchange interaction) واقتران اللفّ بالمدار (spin–orbit coupling). وفي النهاية نبني مغناطيسًا بديلًا (altermagnet) محصّلته صفر، ونكسر تناظراته واحدًا واحدًا، وندخل المختبر: الحديد، وتيلوريد المنغنيز (MnTe)، ومرشّح لم ينجح.
 
 ما تحتاج إليه: المحاضرات السادسة والسابعة والثالثة عشرة والسادسة عشرة.
 
@@ -27,18 +27,18 @@ H. Reichlová et al., Nat. Commun. 15, 4961 (2024), CC BY 4.0
 B. Jiang et al., Nat. Phys. 21, 754 (2025)
 P. Keßler et al., npj Spintronics 2, 50 (2024), CC BY 4.0
 
-المحاكاة كلّها محسوبة من معادلة شرودنغر: رزمة موجيّة ندفعها فتنساق إلى الجانب، وبحر من الإلكترونات من ثلاث طرق، ومغناطيس بديل ندير أسهمه إلى كلّ اتّجاه.
+المحاكاة كلّها محسوبة من معادلة شرودنغر: رزمة موجيّة ندفعها فتنساق إلى الجانب، ومواصلة هول من ثلاث طرق، ومغناطيس بديل ندير أسهمه إلى كلّ اتّجاه.
 
 الموسيقى: Kevin MacLeod (incompetech.com), "Echoes of Time v2", "Frost Waltz", "Gymnopedie No. 1", "Meditation Impromptu 02", "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 
 #المادة_الطوبولوجية #فيزياء_الكم #فيزياء
 
 === EN ===
-In 1880 Edwin Hall put iron in the place of gold, and the current drifted to the side ten times more, and in the other direction! For more than seventy years nobody knew whose hand this was. In 2023 it appeared in a magnet whose arrows add up to almost nothing. So who drives the electrons to the side?
+In 1880 Edwin Hall put iron in the place of gold, and the current drifted to the side ten times more, and in the other direction! For more than seventy years nobody knew the cause. In 2023 the effect appeared in a magnet whose net magnetization is almost zero. So what drives the electrons to the side?
 
 The file of the lecture, with all proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/topology/17/
 
-This is the seventeenth lecture of a full course on topological matter, from zero to current research, in standard Arabic with English captions, with proofs and simulations. We push one electron and watch the anomalous velocity come out of the phases of its waves. We add it over the sea of electrons and find the anomalous Hall effect, and we find that the coast of the sea (the Fermi surface) is enough. Then we ask who makes the Berry curvature, and two makers appear: the exchange interaction and spin–orbit coupling. At the end we build an altermagnet, a magnet whose arrows add up to zero, send its guards away one by one, and enter the laboratory: iron, manganese telluride (MnTe), and a candidate that fell.
+This is the seventeenth lecture of a full course on topological matter, from zero to current research, in standard Arabic with English captions, with proofs and simulations. We push one electron and watch the anomalous velocity come out of the phases of its waves. We add it over the Fermi sea and find the anomalous Hall effect, and we find that the Fermi surface is enough. Then we ask what makes the Berry curvature, and two things appear: the exchange interaction and spin–orbit coupling. At the end we build an altermagnet, a magnet with zero net magnetization, break its symmetries one by one, and enter the laboratory: iron, manganese telluride (MnTe), and a candidate that failed.
 
 What you need: Lectures 6, 7, 13 and 16.
 
@@ -59,7 +59,7 @@ H. Reichlová et al., Nat. Commun. 15, 4961 (2024), CC BY 4.0
 B. Jiang et al., Nat. Phys. 21, 754 (2025)
 P. Keßler et al., npj Spintronics 2, 50 (2024), CC BY 4.0
 
-All simulations are computed from Schrödinger's equation: a packet that is pushed and drifts to the side, a sea of electrons counted in three ways, and an altermagnet whose arrows we turn to every direction.
+All simulations are computed from Schrödinger's equation: a packet that is pushed and drifts to the side, the Hall conductance found in three ways, and an altermagnet whose moments we turn to every direction.
 
 Music: Kevin MacLeod (incompetech.com), "Echoes of Time v2", "Frost Waltz", "Gymnopedie No. 1", "Meditation Impromptu 02", "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 

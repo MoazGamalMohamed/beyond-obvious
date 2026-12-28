@@ -87,8 +87,8 @@ f, a = frame(2, 6.6, gap=.34); r = s['walk'][0]; pic = np.array(r['pic'], float)
 gx, gy = np.meshgrid(np.linspace(box[0], box[1], pic.shape[2]), np.linspace(box[2], box[3], pic.shape[1]))
 for i in pick: w = pic[i] ** 2; cx, cy = (gx * w).sum() / w.sum(), (gy * w).sum() / w.sum(); a[0].text(cx + (52 - cx) * .20, cy + (box[3] / 2 - cy) * .30, f"{65 * pick.index(i)}", ha='center', va='center', fontsize=10.5)
 X, Y1, rad = r['hole']; w = np.linspace(pi, 2 * pi, 60); X0, X1 = box[0] + 1, box[1] - 1; a[0].plot(np.r_[X0, X - rad, X + rad * np.cos(w), X + rad, X1, X1, X0, X0], np.r_[Y1, Y1, Y1 + rad * np.sin(w), Y1, Y1, 0, 0, Y1], c=K, lw=1.1); a[0].set(xlabel=r'$x/b$', ylabel=r'$y/b$', xlim=(box[0] - 3, box[1] + 3), ylim=(box[2] - 3, box[3] + 3)); R = s['rough']
-for kind, col, mk, lab in ((1, P, 's', "Lecture 15: two streets"), (0, Y, 'o', 'Haldane: one street')): w = np.array(sorted((r['r'], r['back']) for r in R if r['kind'] == kind)); a[1].plot(w[:, 0], w[:, 1], mk, c=col, **{**PT, 'ls': ':'}, label=lab, clip_on=False, zorder=5)
-a[1].set(xlim=(0, 5.2), ylim=(-.06, 1.12), xlabel=r'$r/b$', ylabel='share that comes back'); a[1].legend(loc='center right', bbox_to_anchor=(1.0, .42)); mark(a[1:]); a[1].texts[0].set_text('(b)'); a[0].text(X, 60, '(a)', ha='center', va='center', fontsize=11.5); save(f, 'rough')
+for kind, col, mk, lab in ((1, P, 's', "Lecture 15: two streets"), (0, Y, 'o', 'Haldane: one edge channel')): w = np.array(sorted((r['r'], r['back']) for r in R if r['kind'] == kind)); a[1].plot(w[:, 0], w[:, 1], mk, c=col, **{**PT, 'ls': ':'}, label=lab, clip_on=False, zorder=5)
+a[1].set(xlim=(0, 5.2), ylim=(-.06, 1.12), xlabel=r'$r/b$', ylabel='fraction reflected'); a[1].legend(loc='center right', bbox_to_anchor=(1.0, .42)); mark(a[1:]); a[1].texts[0].set_text('(b)'); a[0].text(X, 60, '(a)', ha='center', va='center', fontsize=11.5); save(f, 'rough')
 
 # ---- 8: shaking to and fro, and round
 f, a = frame(2, 5.9, gap=.12, sharex=True)

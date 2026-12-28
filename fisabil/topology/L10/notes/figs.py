@@ -37,7 +37,7 @@ p, d, e = J('pump'), J('drive'), J('ends'); th = np.linspace(1e-4, 2 * pi + 1e-4
 # 1. dice: the shapes of the loops, and how many electrons go through every wall
 f, (a,) = frame(1, 3.9); q = np.array(p['dice']); seen = {}
 for w, c in zip(p['ways'], q[:len(p['ways'])]):
-    w = np.array(w); one = round(c[0]) == 1; a.plot(w[:, 0], w[:, 1], c=B if one else O, lw=.8, alpha=.75, label=None if one in seen else ('one electron through every wall' if one else 'no electron')); seen[one] = 1
+    w = np.array(w); one = round(c[0]) == 1; a.plot(w[:, 0], w[:, 1], c=B if one else O, lw=.8, alpha=.75, label=None if one in seen else ('one electron through every cross-section' if one else 'no electron')); seen[one] = 1
 a.plot(0, 0, 'o', c=K, ms=6, label='gap closed'); a.set(xlabel=r'$(t_1-t_2)/t$', ylabel=r'$m/t$', xlim=(-1.6, 2.9), ylim=(-1.35, 1.95)); a.legend(loc='upper right', handlelength=1.5); save(f, 'dice')
 
 # 2. the packet of one cell during the walk; its place, computer against the closed formula

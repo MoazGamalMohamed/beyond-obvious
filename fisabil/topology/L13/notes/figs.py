@@ -30,7 +30,7 @@ for c in p['climb']:
     if main: a[0].plot(q, h, c=col, lw=1.8, label=l, zorder=3)
     else: a[0].plot(q[::25], h[::25], {.1: 'o', .4: 's'}[round(c['F'], 2)], c=col, **{**PT, 'ms': 4.2}, zorder=4, label=rf'$\delta=4t$, $Fa={c["F"] / p["gap"]["4.0"]:.3g}\,\Delta$'.replace('0.025', '0.03'))
 a[0].set(xlim=(0, 2.5), ylim=(-2.6, 4.7), xlabel=r'$\tau/T_B$', ylabel=r'$\bar y/a$'); a[0].legend(loc='upper left', bbox_to_anchor=(.07, 1.0), ncol=2, columnspacing=1.1, handlelength=1.7)
-x, y = np.array(p['haste']).T; a[1].axhline(1, c=K, lw=.9, ls=(0, (5, 3)), label=r'$C=1$'); a[1].plot(x, y, 'o', c=B, **{**PT, 'ls': '-', 'ms': 4.8}, lw=1.1, label=r'$\delta=4t$'); a[1].set(xscale='log', xlim=(.02, 2), ylim=(0, 1.45), xlabel=r'$Fa/\Delta$', ylabel=r'houses in one turn, $\Delta y/a$'); a[1].legend(loc='lower left')
+x, y = np.array(p['haste']).T; a[1].axhline(1, c=K, lw=.9, ls=(0, (5, 3)), label=r'$C=1$'); a[1].plot(x, y, 'o', c=B, **{**PT, 'ls': '-', 'ms': 4.8}, lw=1.1, label=r'$\delta=4t$'); a[1].set(xscale='log', xlim=(.02, 2), ylim=(0, 1.45), xlabel=r'$Fa/\Delta$', ylabel=r'unit cells in one period, $\Delta y/a$'); a[1].legend(loc='lower left')
 mark(a); save(f, 'push')
 
 # ---- 2: where the packet of every row stands: the spiral road, and a road that returns
@@ -53,7 +53,7 @@ f, a = frame(1, 3.5, w=4.9); a = a[0]; first = True
 for u, C in (((-12.4, -8), 0), ((-8, 0), -1), ((0, 8), 1), ((8, 12.4), 0)): a.plot(u, [C, C], c=S, lw=5, alpha=.45, solid_capstyle='butt', label='theory' if first else None, zorder=1); first = False
 for x in (-8, 0, 8): a.plot([x, x], [-1.5, 1.3], c=S, lw=.8, ls=':')
 D = np.array([r['D'] for r in four]); get = lambda k: np.array([np.nan if r.get(k) is None else r[k] for r in four], float)
-for k, (key, m, c, l) in enumerate((('push', 'x', B, 'push the crystal, count houses'), ('sum', 'o', G, 'sum of the Kubo formula'), ('tiles', 's', P, 'phases of the tiles'), ('lanes', '^', O, 'lanes on the edge'))): v = get(key); i = np.arange(len(D)) % 4 == k; i |= np.isnan(v) & False; a.plot(D[i], v[i], m, c=c, **{**PT, 'ms': 5.4, 'mew': 1.4}, label=l, zorder=3)
+for k, (key, m, c, l) in enumerate((('push', 'x', B, 'push the crystal, count unit cells'), ('sum', 'o', G, 'sum of the Kubo formula'), ('tiles', 's', P, 'phases of the tiles'), ('lanes', '^', O, 'lanes on the edge'))): v = get(key); i = np.arange(len(D)) % 4 == k; i |= np.isnan(v) & False; a.plot(D[i], v[i], m, c=c, **{**PT, 'ms': 5.4, 'mew': 1.4}, label=l, zorder=3)
 a.set(xlim=(-12.4, 12.4), ylim=(-1.5, 3.1), yticks=[-1, 0, 1], xlabel=r'$\delta/t$', ylabel=r'$C$'); a.yaxis.set_minor_locator(matplotlib.ticker.NullLocator()); a.legend(loc='upper left', ncol=1); save(f, 'four')
 
 # ---- 5: the zero of the first step visits every place once; the second step has three zeros
