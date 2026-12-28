@@ -1,4 +1,4 @@
-"""run_all.py: the whole computer part of Lecture 26 in one run: the model of Lecture 24 is taught to answer in nine ways, the harmonic picture is checked in two weights, figures, written notes.
+"""run_all.py: the whole computer part of Lecture 26 in one run: the model of Lecture 24 is trained to answer in several ways, the harmonic approximation is checked in two weights, figures, written notes.
    python run_all.py [OUT]            everything, about an hour on four cores (needs the Lecture 24 model and text, see below)
    python run_all.py [OUT] stored     no training: figures and notes from the full results kept in the folder results
 Everything lands in OUT (default: out): t26big.json, spring.json, sim.json, the figures as PDF and PNG, notes.pdf.
@@ -19,11 +19,11 @@ def run(title, *cmd, cwd=None):
 SIM = lambda n: os.path.join(HERE, 'sim', n); IN = lambda n: os.path.join(OUT, n); py = sys.executable; KEPT = lambda n: shutil.copy(os.path.join(HERE, 'results', n + '.json'), OUT)
 M, W = os.environ.get('MODEL', ''), os.environ.get('WIKI', '')
 if not stored and M and W and os.path.exists(M) and os.path.exists(os.path.join(W, 'letters.npy')):
-    run('nine ways to teach the Lecture 24 model to answer', py, SIM('tune.py'), os.path.join(W, 'letters.npy'), M, IN('t26big.json'), STEPS, cwd=HERE + '/sim')
+    run('fine-tuning the Lecture 24 model in several ways', py, SIM('tune.py'), os.path.join(W, 'letters.npy'), M, IN('t26big.json'), STEPS, cwd=HERE + '/sim')
 else:
     KEPT('t26big')
     if not stored: print('\nMODEL and WIKI not given: the stored results/t26big.json is used')
-run('the harmonic picture in two weights', py, SIM('spring.py'), IN('spring.json'), cwd=HERE + '/sim')
+run('the harmonic approximation in two weights', py, SIM('spring.py'), IN('spring.json'), cwd=HERE + '/sim')
 run('what the boards and the notes need, with the checks', py, SIM('pack.py'), OUT, IN('sim.json'), cwd=HERE + '/sim')
 run('figures', py, os.path.join(HERE, 'notes', 'figs.py'), IN('sim.json'), OUT)
 if shutil.which('xelatex'):

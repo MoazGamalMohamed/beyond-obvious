@@ -1,15 +1,15 @@
-"""spring.py OUT.json : the harmonic picture of forgetting, in two weights, checked against its closed forms.
-Old loss (the encyclopedia) near its bottom:  L_old(D) = 1/2 D^T H D            (H: curvature, one soft and one stiff direction)
-New loss (the lesson):                        L_new(D) = 1/2 (D - D_n)^T K (D - D_n)
+"""spring.py OUT.json : the harmonic approximation of forgetting, in two weights, checked against its closed forms.
+Old loss (Wikipedia text) near its minimum:    L_old(D) = 1/2 D^T H D            (H: Hessian, one direction of small curvature 'soft' and one of large curvature 'stiff')
+New loss (the questions):                     L_new(D) = 1/2 (D - D_n)^T K (D - D_n)
 Three ways, each by plain gradient descent from D = 0 (the old weights), the same step size and number of steps:
-  lesson only  : descends L_new alone           -> ends at D_n; the old loss pays 1/2 D_n^T H D_n
+  lesson       : descends L_new alone           -> ends at D_n; the old loss increases by 1/2 D_n^T H D_n
   replay       : descends L_new + L_old         -> ends at D* = (H + K)^-1 K D_n  (balance of the two forces)
-  weak lesson  : descends g^T D + L_old         -> ends at D* = -H^-1 g          (a constant force against a spring: Hooke's law)
+  constant g   : descends g^T D + L_old         -> ends at D* = -H^-1 g          (a constant force and a restoring force: Hooke's law)
 The numerical end points are compared with the formulas; the differences are printed and stored."""
 import json, sys, numpy as np
 a = np.deg2rad(30); R = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
 h_soft, h_stiff = 1.0, 25.0; H = R @ np.diag([h_soft, h_stiff]) @ R.T          # soft direction R[:,0], stiff direction R[:,1]
-K = np.eye(2); Dn = np.array([2.0, 1.5]); g = -0.7 * (R[:, 0] + R[:, 1])          # the weak lesson pushes equally along the soft and the stiff direction
+K = np.eye(2); Dn = np.array([2.0, 1.5]); g = -0.7 * (R[:, 0] + R[:, 1])          # the constant force -g is equal along the soft and the stiff direction
 eta, steps = 0.02, 4000
 
 
@@ -32,6 +32,6 @@ O = dict(H=H.tolist(), h_soft=h_soft, h_stiff=h_stiff, angle_deg=30, K=K.tolist(
          hooke=dict(end=D3.tolist(), formula=D3f.tolist(), soft=soft(D3), stiff=stiff(D3), err=float(abs(D3 - D3f).max()),
                     ratio=abs(soft(D3) / stiff(D3)), ratio_formula=abs((g @ R[:, 0]) / h_soft / ((g @ R[:, 1]) / h_stiff))))
 json.dump(O, open(sys.argv[1], 'w'), indent=1)
-print('lesson only : end', D1.round(4), ' old loss %.3f  new loss %.2e' % (old(D1), new(D1)))
+print('new loss only: end', D1.round(4), ' old loss %.3f  new loss %.2e' % (old(D1), new(D1)))
 print('replay      : end', D2.round(4), ' formula', D2f.round(4), ' |diff| %.1e  old %.3f new %.3f' % (O['replay']['err'], old(D2), new(D2)))
 print('Hooke       : end', D3.round(4), ' formula', D3f.round(4), ' |diff| %.1e  soft/stiff move %.1f (formula %.1f)' % (O['hooke']['err'], O['hooke']['ratio'], O['hooke']['ratio_formula']))

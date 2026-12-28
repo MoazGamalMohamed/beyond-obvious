@@ -1,17 +1,17 @@
-title | من متنبّئ إلى مساعد: الضبط الدقيق | From predictor to assistant: fine-tuning
-question | نموذج قرأ أكثر من مئتي مليون حرف لا يعرف مثنّى كلمة جديدة. لماذا لا يكفي أن نسأله؟ وكيف نعلّمه أن يجيب بأقلّ تغيير؟ وماذا يخسر حين يتعلّم؟ | A model that read more than two hundred million letters does not know the dual of a new word. Why is asking not enough? How do we teach it to answer with the least change? And what does it lose when it learns?
-needs | المفاجأة والإنتروبيا من المحاضرة التاسعة عشرة، ونموذج المحاضرة الرابعة والعشرين، والانتشار الخلفيّ وآدم | Surprise and entropy from Lecture 19, the model of Lecture 24, backpropagation and Adam
-result | نموذجنا الصغير لا يتعلّم من الأمثلة التي في الأمر: صفر من أربعمئة، بمثال أو بثلاثة | Our small model does not learn from examples in the prompt: zero of four hundred, with one example or three
-result | الدرس يجري كالتدريب المسبق، والفرق الوحيد القناع: بقاعدة الجداء، الخسارة على الجواب وحده هي ما نريد، والخسارة على كلّ الحروف لها أرضيّة هي إنتروبيا الأسئلة | The lesson runs like pretraining; the only difference is the mask. By the product rule, the loss on the answer alone is what we want, and the loss on all letters has a floor, the entropy of the questions
-result | ما ضاع بالدرس اسمه النسيان الكارثيّ، وصورته الفيزيائيّة نابض: في التقريب التوافقيّ تقف الأوزان عند توازن القوّتين، والإعادة تعيد النابض | What the lesson made it lose is called catastrophic forgetting; its physical picture is a spring. In the harmonic approximation the weights stop where the two forces balance, and replay brings the spring back
-result | التكيّف منخفض الرتبة يتعلّم القاعدة كلّها في ستّة من كلّ ألف من الأوزان، وينسى أقلّ لأنّه يحرّك أقلّ | Low-rank adaptation learns the whole rule in six of every thousand weights, and forgets less because it moves less
-result | الكلمات المخترعة تكشف ما لا تكشفه المعروفة: بدروس قليلة يحفظ النموذج ويتذكّر، ولا تظهر القاعدة إلّا بامتحان لا يُحفظ | Invented words reveal what known words hide: with few lessons the model memorizes and remembers, and the rule shows only on an exam it cannot have memorized
+title | كيف يجيب النموذج عن سؤال؟ الضبط الدقيق | How does the model answer a question? Fine-tuning
+question | نموذج تدرّب على أكثر من مئتي مليون حرف لا يعطي مثنّى كلمة جديدة. لماذا لا يجيب عن السؤال؟ وكيف ندرّبه على الإجابة بأقلّ عدد من الأوزان الجديدة؟ وماذا ينسى في هذا التدريب؟ | A model trained on more than two hundred million letters does not give the dual of a new word. Why does it not answer the question? How do we train it to answer with the smallest number of new weights? And what does it forget in this training?
+needs | الهسّيّة من المحاضرة الثامنة، والانتشار العكسيّ من الثانية عشرة، والمفاجأة والإنتروبيا من التاسعة عشرة، ونموذج المحاضرة الرابعة والعشرين | The Hessian of Lecture 8, backpropagation of Lecture 12, surprise and entropy of Lecture 19, the model of Lecture 24
+result | نموذجنا الصغير لا يتعلّم من الأمثلة التي في الأمر (prompt): صفر من 400 سؤال، بلا مثال، أو بمثال، أو بثلاثة | Our small model does not learn from the examples in the prompt: zero of 400 questions with no example, with one, or with three
+result | الضبط الدقيق تدريب على أسئلة مع أجوبتها، وقناع الخسارة يحسبها على حروف الجواب وحدها. وبلا قناع للخسارة حدّ أدنى، هو إنتروبيا اختيار السؤال: المحسوب 0.51 بتّ لكلّ حرف، والمقيس 0.52 | Fine-tuning is training on questions with their answers, and the loss mask computes the loss on the letters of the answer only. Without the mask the loss has a lower bound, the entropy of the choice of the question: computed 0.51 bits per letter, measured 0.52
+result | النسيان الكارثيّ: خسارة النموذج على نصّ ويكيبيديا زادت من 2.0 إلى 10.5 بتّ لكلّ حرف. وفي التقريب التوافقيّ تقف الأوزان حيث g + HΔ = 0، كقانون هوك. والإعادة (replay) تعطي 2.2 بتّ | Catastrophic forgetting: the loss of the model on Wikipedia text increased from 2.0 to 10.5 bits per letter. In the harmonic approximation the weights stop where g + HΔ = 0, as in Hooke's law. Replay gives 2.2 bits
+result | التكيّف منخفض الرتبة (LoRA) برتبة واحد: ندرّب 6 من كلّ 1000 من الأوزان، والأجوبة صحيحة في 99.5% من أسئلة الاختبار وفي الكلمات المخترعة كلّها | Low-rank adaptation (LoRA) with rank one: we train 6 of every 1000 weights, and the answers are correct for 99.5% of the test questions and for all the invented words
+result | بثلاثين اسمًا للتدريب: 79% من أسئلة الاختبار، و4 من 24 من الكلمات المخترعة. فالاختبار بكلمات وردت في نصّ التدريب لا يكفي لقياس تعلّم القاعدة | With thirty training nouns: 79% of the test questions, but 4 of 24 for the invented words. A test with words that occurred in the training text is not enough to measure whether the rule was learned
 contents | النصّ الكامل مع المبرهنات وبراهينها، والأشكال، ومسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with theorems and proofs, figures, problems with detailed solutions, a glossary with sources, references
-code | برنامج الضبط بطرقه التسع، والنابض في وزنين، وكلّ الفحوص | The fine-tuning program with its nine ways, the spring in two weights, and every check
-chapter | اللغز: كلمة لا يعرفها النموذج | The puzzle: a word the model does not know
-chapter | السؤال وحده | Asking alone
-chapter | الدرس والقناع | The lesson and the mask
-chapter | ما ضاع بالدرس: النسيان | What got lost in the lesson: forgetting
-chapter | أوزان قليلة: التكيّف منخفض الرتبة | Few weights: low-rank adaptation
-chapter | كم درسًا يكفي؟ | How many lessons are enough?
+code | برنامج الضبط الدقيق بطرقه كلّها، والتقريب التوافقيّ في وزنين، وكلّ الفحوص | The fine-tuning program with all its ways, the harmonic approximation in two weights, and every check
+chapter | اللغز: كلمة مخترعة | The puzzle: an invented word
+chapter | التعلّم السياقيّ | In-context learning
+chapter | الضبط الدقيق وقناع الخسارة | Fine-tuning and the loss mask
+chapter | النسيان الكارثيّ والإعادة | Catastrophic forgetting and replay
+chapter | التكيّف منخفض الرتبة | Low-rank adaptation
+chapter | كم مثالًا يكفي؟ | How many examples are enough?
 chapter | السبّورة كلّها | The whole board

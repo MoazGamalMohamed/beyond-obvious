@@ -1,81 +1,84 @@
 1|Zarmabuq: a word that is in no dictionary. We invented it today.
-2|And yet, if you asked any Arabic speaker for its dual, they would say without hesitation: zarmabuqan.
-3|So we asked the model we trained in Lecture 24, on more than two hundred million letters. We wrote: the dual of zarmabuq is.
-4|It wrote: al-muslimun, the Muslims. The word is correct, and it looks like its old text, but it is not an answer.
-5|So we have three questions. Why does it not answer?
-6|How do we teach it to answer, with the smallest possible change?
-7|And what does it lose when it learns?
-101|What do we want now? To know whether asking is enough.
-102|The model knows one thing: the probability of the next letter, given what came before. The text we write for it before it continues is called the prompt.
-103|So we put solved examples in the prompt: the dual of kitab is kitaban. Then we ask. This is called few-shot prompting.
-104|It learns from the prompt itself, and not one weight changes. This is called in-context learning.
-105|The result with no example, with one example, and with three examples: not a single right answer in four hundred questions.
-106|With the three examples it wrote: min al-muslimin. It saw the examples in its window, and went on the way the encyclopedia goes on.
-107|This is expected. In Lecture 24 we found in it only the beginning of copying. Learning from examples needs the model to copy the pattern, and then apply it to a new word.
-108|In 2020 the huge model GPT-3 learned from the examples in the prompt, and this ability grew with its size. Our model is more than thirty thousand times smaller.
-109|So asking alone is not enough for a small model. We have to change the weights.
-201|What do we want now? To teach it to answer, with solved lessons.
-202|The first training, on the whole text, is called pretraining.
-203|Then we start from its weights and continue training on pairs of a question and an answer. This is called fine-tuning. When the lessons are instructions and their answers, it is called instruction tuning.
-204|Our lessons are of two kinds only. The dual: the dual of kitab is kitaban, and the dual of shajara is shajaratan. And the definite article: putting alif and lam before the noun.
-205|The nouns come from the text itself. A word counts as a noun for us if we find it in the encyclopedia with alif and lam, and we also find its dual. That gives about one thousand one hundred nouns.
-206|We hide two hundred of them for the exam, and we open it only once, at the end. Another hundred we use to choose the learning rate: we try three for each way, and keep the best. The rest are lessons: eight hundred and eight.
-207|And we invented twelve words that are not in the encyclopedia, like zarmabuq. Why? A known word may have its dual memorized. An invented word can only be got right by someone who took the rule.
-208|Now the loss. We compute the surprise on the letters of the answer only, and multiply the letters of the question by zero. These zeros and ones are called the mask.
-209|The lesson runs exactly like pretraining: question and answer are one text, and the model predicts each letter from what came before, letter by letter. The only difference is the mask.
-210|Why the answer only? The log of the probability of question and answer together equals the log of the probability of the question, plus the log of the probability of the answer once the question is known. This is the product rule of probability.
-211|We want only the second term. The first contains a noun we picked at random, which no rule can predict. So the mask sends all the force of learning to what we want.
-212|The result after eight hundred steps: ninety-nine percent of the exam. And the invented words, in the two lessons: twenty-two right out of twenty-four.
-213|Both mistakes are in one word: the b of zarmabuq fell out, and it wrote zarmuqan, and al-zarmuq.
-214|If we had computed the loss on all the letters, the exam would have dropped to ninety-three, and the invented words to nineteen.
-215|This is the difference between a predictor and an assistant. The same model, but it has learned that after a question comes an answer. With this very step, the training of the large assistants began.
-301|What do we want now? To know what the lesson made it lose.
-302|We go back to the encyclopedia and measure the surprise on pages it has not seen. Before the lesson: two bits per letter. After it: ten and a half bits.
-303|Blind guessing among thirty-eight symbols gives five and a quarter bits. So the model became worse than blind!
-304|How? It became confident in letters other than the ones that come. And the surprise punishes wrong confidence without limit.
+2|And yet, if you asked any Arabic speaker for its dual, the answer would come at once: zarmabuqan.
+3|So we asked the model that we trained in Lecture 24 on more than two hundred million letters. We wrote for it: the dual of zarmabuq is.
+4|It generated a word: al-muslimun, the Muslims. It is a correct word that occurs in the training text, but it is not the answer.
+5|We have three questions. Why does the model not answer the question?
+6|How do we train it to answer, with the smallest number of new weights?
+7|And what does it forget in this training?
+101|What do we want now? To know whether the model answers without any change in its weights.
+102|The model computes the probability of the next letter from the context. The text that we give it, so that it generates what comes after, is called the prompt.
+103|So we put solved examples in the prompt: the dual of kitab is kitaban. Then we write the new question. This is called few-shot prompting.
+104|If the model answers, it has used the examples in the context, and not one weight has changed. This is in-context learning.
+105|We asked it four hundred questions: with no example, then with one example, then with three. The number of correct answers: zero in all three cases.
+106|With the three examples it wrote for zarmabuq: min al-muslimin, of the Muslims. It continues the text, as in the texts of Wikipedia.
+107|Why? In-context learning needs copying of a pattern from the context. In Lecture 24 we found only the beginning of copying in our model.
+108|In 2020 the model GPT-3 answered from the examples in the prompt, and this ability grew with the number of weights. It has more than thirty thousand times as many weights as our model.
+109|So the prompt alone is not enough for a small model like ours. We must change the weights.
+201|What do we want now? To train the model on questions with their answers.
+202|The first training, on all the text, is called pretraining.
+203|Then we start from its weights and continue the training on pairs of a question and an answer. This is called fine-tuning. When the examples are instructions with their answers, it is called instruction tuning.
+204|Our examples are of two kinds only. The dual: the dual of kitab is kitaban, the dual of shajara is shajaratan. And the definite article: to put alif and lam before the noun.
+205|We took the nouns from the pretraining text: every word that occurs in it with alif and lam, and whose dual occurs in it. We found about eleven hundred nouns.
+206|Two hundred of them are for the test, used once, at the end. One hundred are for validation: with them we choose the learning rate. The rest are for training: eight hundred and eight nouns.
+207|And we invented twelve words, like zarmabuq. Why? The dual of a real noun occurred in the pretraining text. An invented word needs the rule.
+208|Now the loss: the mean surprise on the letters of the answer only. We multiply the surprise of every letter of the answer by one, and of every letter of the question by zero. These numbers are called the loss mask.
+209|Everything else is exactly like pretraining: the question and the answer are one text, and the model predicts every letter from the letters before it.
+210|Why the answer only? The logarithm of the probability of question and answer together equals the logarithm of the probability of the question, plus the logarithm of the probability of the answer given the question. This is the product rule of probability.
+211|We want the second term only. The first contains a noun that we chose at random from a list, and a random choice cannot be predicted.
+216|We compute what this means. Each time we choose one of 1616 questions: the entropy of the choice is about ten point seven bits. Divided by the number of letters, it gives a lower bound: half a bit per letter.
+217|We trained a second model without a mask, on all the letters. Its loss decreased to 0.52 bits and then stayed constant, close to the lower bound that we computed.
+212|The result with the mask, after eight hundred steps: ninety-nine percent of the test questions. On the invented words: twenty-two correct answers of twenty-four.
+213|Both errors are in zarmabuq: the model left out the letter ba and wrote zarmuqan, and az-zarmuq.
+214|Without the mask: about ninety-three percent, and nineteen of twenty-four.
+215|So the model now answers the question instead of only continuing the text. The training of the large assistants begins with this same method.
+301|What do we want now? To know what the model forgot in fine-tuning.
+302|We compute its loss on the test text from Wikipedia. Before fine-tuning: two bits per letter. After it: ten and a half bits.
+303|If we gave all thirty-eight signs the same probability, the loss would be five and a quarter bits. So the loss of the model has become larger than that of the uniform distribution!
+304|How? It now gives the correct letter a probability near zero. The surprise is minus the logarithm of the probability, so it grows without bound as the probability approaches zero.
 305|This is called catastrophic forgetting. It was described in neural networks in 1989.
-306|A physicist has a clear picture. The old weights sit at the bottom of a valley of the encyclopedia's loss. Near the bottom, the loss rises like the square of the displacement, like the energy of a stretched spring. This is called the harmonic approximation.
-307|Call the displacement delta, and the curvature of the valley a matrix called H. Then the old loss grows by one half delta, times H, times delta. This curvature matrix is called the Hessian.
-308|The new lesson pulls the weights with a force that does not change, minus g, where g is the slope of the new loss. And the valley pulls them back to the bottom with a force of size minus H times delta. This is Hooke's law.
-309|So where do the weights stop? Where the two forces balance: g plus H times delta equals zero. So delta is minus the inverse of H, times g.
-310|Its meaning: in the soft direction, where the encyclopedia does not care, the weights move a lot. In the stiff direction, a little. So they learn the new where it does not cost the old.
-311|But this spring pulls only if the model sees the encyclopedia. In our lesson it did not. So nothing holds the weights, and they go wherever the lesson takes them.
-312|So the first fix: we make each batch two halves: lessons, and pages of the encyclopedia. The spring comes back. This is called replay.
-313|The result: two and a fifth bits on the encyclopedia, instead of ten and a half. The exam: ninety-four. The invented words: eighteen, because the lessons are now half of what they were.
-314|OpenAI also mixed pretraining text into the last steps of its fine-tuning, for the same reason.
-401|What do we want now? To teach it with the smallest possible change.
-402|The second fix leaves the old weights as they are. And to every matrix, call it W, it adds the product of two thin matrices: B times A.
-403|A reads only r directions from the inside, and B writes them to the outside. So the rank of the addition is at most r.
-404|When r is one, the addition is the product of a column and a row: one direction to read, and one direction to write. The whole method is called low-rank adaptation.
-405|We start with B equal to zero. So the addition is zero, and in the first step the model is exactly the old one, letter for letter.
-406|Why not start with both at zero? Because the slope of the loss with respect to B passes through A, and with respect to A it passes through B. If both were zero, neither would ever move. So we start A at random, and B at zero.
-407|How many weights does it learn? A d by d matrix adds only two times d times r. In each layer there are four matrices for attention, and two for the feed-forward network, four times as wide. So the total is eighteen, times d, times r.
-408|We have six layers, and d is two hundred and fifty-six. So at r equal to one: about twenty-eight thousand weights. Six out of every thousand weights of the model.
-409|The result: more than ninety-nine percent of the exam, and it got all twenty-four invented questions right.
-410|Zarmabuq: zarmabuqan. And barghala: barghalatan. The whole rule, in six out of a thousand of the weights.
-411|Rank four and rank sixteen learn many more weights, and did not answer better.
-412|And forgetting? Five and four tenths bits. Less than full fine-tuning, and more than replay. It forgets less because it moves less. And this is what was found in large models too.
-413|And why is this little enough? Because the model already knows the letters and the words. The lesson does not teach it the language; it steers what it has. Researchers measured the number of directions fine-tuning needs, and found it very small. This is called the intrinsic dimension.
-501|What do we want now? To know how many lessons are enough.
-502|We trained on only thirty lessons. It got about four questions out of every five right. Looks good.
-503|But the invented words exposed it: four out of twenty-four.
-504|And the loss on its thirty lessons fell to nearly zero. It memorized them, and did not take the rule. This is the overfitting we saw in Lecture 24.
-505|Why this difference? The exam nouns are real, and their duals are written many times in the encyclopedia. So it learned the shape of the question, and took the answer from its memory. An invented word has nothing to remember.
-506|So an exam of known words may measure memory and not the rule. This is a known problem for large models: they may have read the exam questions themselves. It is called data contamination.
-507|With three hundred lessons: ninety-six percent, and the invented words eighteen. With all the lessons: ninety-nine, and twenty-two.
-508|In huge models, researchers found that a thousand carefully made examples are enough for the model to become a good assistant. Because the knowledge comes from pretraining, and fine-tuning teaches the format.
-509|Our small model shows us the other side. With few lessons it takes the format and remembers. The rule appears only with many lessons, and we see it only with an exam that cannot be memorized.
-601|This is the whole board. And we return to our three questions.
-602|Why does it not answer? Because it continues text, and it is too small to learn from the examples in the prompt.
-603|How do we teach it with the smallest change? With lessons whose loss is on the answer only, and with a low-rank addition. Six out of a thousand of the weights are enough.
-604|And what does it lose? It forgets what it does not see, because the spring of the old does not pull by itself. So we give it back the old, or we move less.
-605|And the thread that ties them: fine-tuning steers what the model has more than it teaches it something new. That is why a little is enough, and that is why an exam of words it has read deceives us.
-606|And we open the book of debts. Paid: how the writer answers a question. A debt waiting: why does making models bigger work, and what does it cost?
-607|Close your notebook now. Three questions from memory.
-608|First: why do we compute the loss on the letters of the answer only?
-609|Second: how many weights does rank r add to a square d by d matrix, and why do we start with B at zero?
-610|Third: why does an invented word reveal what a known word does not?
-611|If you answer them in your own words, the lecture is yours. And if you stumble, you know which minute to go back to.
-612|In the lecture file: all the proofs, problems with their solutions, and the whole fine-tuning program, which your computer can run.
-613|In the next lecture: why the giant models grow, and what that costs.
-614|Until then, if anyone asks you for the dual of zarmabuq, say with confidence: zarmabuqan. That is something a model with four million weights did not know, except with a lesson. Goodbye.
+306|We understand it with an equation. Pretraining ended near a minimum of the Wikipedia loss. Near a minimum, the loss increases with the square of the displacement, like the energy of a spring in physics. This is the harmonic approximation.
+307|We call the displacement of the weights Delta. The old loss increases by one half Delta, times H, times Delta. H is the matrix of second derivatives: the Hessian, from Lecture 8.
+308|We add the loss of the new questions. Near the start we approximate it linearly: g times Delta, and g is the gradient vector.
+309|At the minimum of the sum the gradient is zero: g plus H times Delta equals zero. So Delta is minus the inverse of H, times g.
+315|In physics this is the balance of two forces: a constant force, and a restoring force proportional to the displacement. This is Hooke's law.
+310|The meaning: in a direction where the curvature of the old loss is small, the weights change a lot. In a direction where it is large, they change little. So the model learns the new task, and the old loss increases only a little.
+311|But in fine-tuning we computed the loss of the questions only. The term with H is absent, and nothing limits the increase of the old loss.
+312|So the first solution: half of every batch is questions, and half is texts from Wikipedia. The missing term returns to the loss. This is called replay.
+313|The result: the Wikipedia loss is two point two bits instead of ten and a half. The test: ninety-four percent. The invented words: eighteen, and the model saw half as many questions.
+401|What do we want now? To train the smallest number of weights.
+402|The second solution keeps all the old weights fixed. To every matrix W it adds a product of two matrices: the matrix B times the matrix A. We train only these two.
+403|The matrix A has r rows, and B has r columns. So every column of the product is a linear combination of only r columns. The number of linearly independent columns of a matrix is called its rank. So the rank of the addition is at most r.
+404|When r is one, the addition is the product of a column and a row. The row computes a dot product with the input; the column is multiplied by this number and added to the output. The method is called low-rank adaptation.
+405|We start with the matrix B equal to zero. So the addition is zero, and the output of the model before training does not change.
+406|And why not start with both at zero? By the chain rule, the gradient with respect to B is multiplied by A, and the gradient with respect to A is multiplied by B. If both were zero, both gradients would always be zero. So we choose A at random, and B zero.
+407|How many weights do we train? A d by d matrix needs two times d times r. One layer has four matrices for attention, and two for the feed-forward network, four times as wide. The sum: eighteen times d times r.
+408|We have six layers, and d is two hundred and fifty-six. So for r equal to one: about twenty-eight thousand weights, that is about six of every thousand weights of the model.
+409|The result for r equal to one: more than ninety-nine percent of the test questions. On the invented words, all twenty-four answers are correct.
+410|Zarmabuq: zarmabuqan. And barghala: barghalatan.
+411|With rank four and rank sixteen we trained more weights, and did not find better answers.
+412|The Wikipedia loss is five point four bits: less than with full fine-tuning, more than with replay. So keeping the old weights fixed reduces forgetting and does not prevent it. This was measured in large models too.
+413|Why is this small number enough? Researchers measured the smallest number of random directions in the space of the weights that is enough for fine-tuning. They found it very small. It is called the intrinsic dimension.
+501|What do we want now? To know how many examples are enough.
+502|We trained the model on only thirty nouns. Its answer was correct in about four of every five test questions.
+503|But on the invented words: four correct answers of twenty-four.
+504|The training loss came close to zero. The model memorized the examples and did not learn the rule. This is overfitting.
+505|So why did it answer for the real nouns? Because their duals occurred in the pretraining text, and the correct word already had a large probability. This is not so for the invented words.
+506|So a test on real nouns alone is not enough to measure whether the rule was learned. Large models have a related problem: the test questions themselves may be in the training text. This is called data contamination.
+507|With three hundred nouns: ninety-six percent, and eighteen of the invented words. With eight hundred and eight: ninety-nine, and twenty-two.
+508|In a large model, researchers found that one thousand carefully chosen examples are enough for good answers. They concluded that most of the knowledge comes from pretraining.
+509|So fine-tuning teaches the form of the answer with few examples. The new rule, in our case, needed hundreds of examples.
+601|This is the whole board. We return to our three questions.
+602|Why does it not answer? Because it was trained to predict the next letter in the texts of Wikipedia, and our model is too small to learn from the context.
+603|How do we train it to answer? With questions and their answers, and the loss on the answer only. An addition of rank one is enough. Its physical meaning: we add one direction to every matrix and change nothing else.
+604|And what does it forget? Its loss on the old text increases when this text is absent from training. The physical meaning: a constant force with no restoring force. Replay brings the restoring force back.
+605|The idea that joins all this: fine-tuning is a small change in a trained model. So we always measure two things: what it learned, and what it forgot.
+606|In the ledger of debts: how do we make the model answer a question? Paid. And a new debt: why does the loss decrease as the model gets larger? For the twenty-seventh.
+607|Answer from memory. Why do we compute the loss on the letters of the answer only?
+608|Because we chose the question at random, so it cannot be predicted. We want the probability of the answer given the question.
+609|Why do we start with the matrix B at zero, and not with both at zero?
+610|B is zero so that the output does not change at the start. If both were zero, both gradients would be zero.
+611|And why do we test the model with invented words?
+612|Because their answers did not occur in the training text. A correct answer needs the rule.
+613|With the lecture comes its file: all the proofs, the complete fine-tuning program, and the problems with their solutions. Invent a word, and test the model.
+614|In the next lecture we train models of different sizes, and measure a law that connects the loss with the number of weights and the length of the text.
+615|Until then, if someone asks you for the dual of zarmabuq, you know the rule. See you.
