@@ -9,7 +9,7 @@ export { plotBox, sg } from 'plots';
 export { card } from 'card';
 
 // the five logical steps, one short phrase each; page(n) lights the step we are on
-setChain([A`الاحتمال لا يكفي`, A`السعة سهم`, A`حالة الكيوبت`, A`البوّابة والتداخل`, A`الاختبار`]);
+setChain([A`الاحتمال لا يكفي`, A`السعة`, A`حالة الكيوبت`, A`البوّابة والتداخل`, A`الاختبار`]);
 
 // colours with a fixed meaning through the lecture
 export const PH = K.y;            // the photon / its light
