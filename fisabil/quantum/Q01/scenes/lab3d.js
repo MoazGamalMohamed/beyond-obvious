@@ -34,7 +34,7 @@ function build() {
   // the mirror of path 1 sits on a stage that a crystal pushes
   mesh(new RoundedBoxGeometry(.30, .045, .30, 3, .01), steel, [0, .03 - Y, 0], { to: O.M2 }); O.pz = mesh(new RoundedBoxGeometry(.10, .07, .12, 2, .008), phys(0xd8a53a, { roughness: .4 }), [-.21, .05 - Y, 0], { to: O.M2 });
   // detectors: a tube with a dark window; a ring of light shows a click
-  const det = (dir) => { const g = new THREE.Group(); s.add(g); post(g, Y - .09); const h = new THREE.Group(); g.add(h); h.rotation.y = dir; mesh(new THREE.CylinderGeometry(.092, .092, .34, 44).rotateX(PI / 2), black, [0, 0, .17], { to: h }); mesh(new THREE.CylinderGeometry(.099, .099, .04, 44).rotateX(PI / 2), steel, [0, 0, .02], { to: h }); mesh(new THREE.CylinderGeometry(.099, .099, .03, 44).rotateX(PI / 2), steel, [0, 0, .325], { to: h }); mesh(new THREE.CircleGeometry(.066, 40).rotateY(PI), phys(0x20104a, { roughness: .08, clearcoat: 1 }), [0, 0, -.002], { to: h, cast: false });
+  const det = (dir) => { const g = new THREE.Group(); s.add(g); post(g, Y - .09); const h = new THREE.Group(); g.add(h); h.rotation.y = dir; mesh(new THREE.CylinderGeometry(.092, .092, .332, 44).rotateX(PI / 2), black, [0, 0, .17], { to: h }); mesh(new THREE.CylinderGeometry(.099, .099, .04, 44).rotateX(PI / 2), steel, [0, 0, .02], { to: h }); mesh(new THREE.CylinderGeometry(.099, .099, .03, 44).rotateX(PI / 2), steel, [0, 0, .325], { to: h }); mesh(new THREE.CircleGeometry(.066, 40).rotateY(PI), phys(0x20104a, { roughness: .08, clearcoat: 1 }), [0, 0, -.002], { to: h, cast: false });
     const m = glow(0x7dff9c, .12), rg = mesh(new THREE.TorusGeometry(.080, .0095, 14, 56), m, [0, 0, -.006], { to: h, cast: false, rec: false }), lp = L.point(s, 0x86ffa2, 0, [0, 0, 0], 1.4, 1.8); g.lp = lp; g.m = m; g.hh = h; g.dir = dir; return g; };
   O.Dx = det(PI / 2); O.Dz = det(PI);                                             // Dx looks back along +x, Dz along -z
   // the source: a small vacuum chamber with a glowing cloud
@@ -45,13 +45,13 @@ function build() {
   const strip = (a, b, c, k) => { const p = P[a], q = P[b], l = seg(p, q), m = new THREE.MeshBasicMaterial({ color: C(c), transparent: true, opacity: k, blending: THREE.AdditiveBlending, depthWrite: false }), o = mesh(new THREE.CylinderGeometry(.0034, .0034, l, 10), m, [(p[0] + q[0]) / 2, Y, (p[1] + q[1]) / 2], { to: s, cast: false, rec: false }); if (p[1] === q[1]) o.rotation.z = PI / 2; else o.rotation.x = PI / 2; return m; };
   O.st = { in: [strip('S', 'B1', PH, 0)], a0: [strip('B1', 'M1', A0, 0), strip('M1', 'B2', A0, 0)], a1: [strip('B1', 'M2', A1, 0), strip('M2', 'B2', A1, 0)], o0: [strip('B2', 'D0', PH, 0)], o1: [strip('B2', 'D1', PH, 0)], e1: [strip('B1', 'E1', PH, 0)], e0: [strip('B1', 'E0', PH, 0)] };
   // photons: bright grains with a short tail
-  O.ph = Array.from({ length: 8 }, () => { const g = new THREE.Group(); s.add(g); g.sp = Array.from({ length: 12 }, (_, i) => { const m = new THREE.SpriteMaterial({ map: L.dotTex(), color: C(i ? 0xffc63a : 0xfff3c4).multiplyScalar(i ? 1.1 : 3.2), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), q = new THREE.Sprite(m); g.add(q); return q; }); return g; }); O.pl = L.point(s, 0xffc85a, 0, [0, Y, 0], 1.6, 1.7);
+  O.ph = Array.from({ length: 8 }, () => { const g = new THREE.Group(); s.add(g); g.sp = Array.from({ length: 12 }, (_, i) => { const m = new THREE.SpriteMaterial({ map: L.dotTex(), color: C(i ? 0xffc63a : 0xfff3c4).multiplyScalar(i ? 1.1 : 3.2), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), q = new THREE.Sprite(m); g.add(q); return q; }); return g; }); O.pl = [0, 1].map(() => L.point(s, 0xffc85a, 0, [0, Y, 0], 1.6, 1.7));
   // room light: a cold window high behind, a weak warm one in front
   const k1 = L.sun(s, 0x86b4e6, 1.05, [-3.2, 4.6, -3.4], { sh: 3.2, t: [0, 0, 0] }); k1.shadow.camera.far = 16; k1.shadow.camera.updateProjectionMatrix(); s.add(new THREE.HemisphereLight(0x5a86ac, 0x1a1510, .55)); L.point(s, 0xffb67a, 1.4, [2.6, 1.9, 2.4], 7, 1.7);
   const du = L.cloud(260, .0032, { k: .40 }), dp = du.geometry.attributes.position.array; for (let i = 0; i < 260; i++) dp.set([(r() - .5) * 4.4, .05 + r() * 1.0, (r() - .5) * 3.2], i * 3); s.add(du); O.du = du;
   Z = O;
 }
-// o: two (0..1: the second splitter and the mirrors are there), block (0..1), push (shift of the mirror of path 1), photons [{w, u, a, k}], c0 c1 = click light of exit 0 / 1 (first experiment: back / front detector), arms = light of dust, cam, look, fov
+// o: two (0..1: the second splitter and the mirrors are there), block (0..1), push (shift of the mirror of path 1), photons [{w, u, a, k, d, from}] (from = where the tail may begin), c0 c1 = click light of exit 0 / 1 (first experiment: back / front detector), arms = light of dust, cam, look, fov
 export function shot(o) {
   if (!Z || Z.sc !== B.g.getTransform().a) build(); const { s, c, f } = Z, t = B.T, m = io(o.two ?? 0), lift = (1 - m) * 1.7;
   for (const k of ['B2', 'M1', 'M2']) { Z[k].position.y = Y + lift; Z[k].visible = m > .002; } Z.M2.position.x = P.M2[0] - (o.push ?? 0); Z.M2.position.z = P.M2[1];
@@ -59,8 +59,8 @@ export function shot(o) {
   [[Z.Dx, dx, o.c1 ?? 0], [Z.Dz, dz, o.c0 ?? 0]].forEach(([g, p, l]) => { g.position.set(p[0], Y + hop, p[1]); g.m.color.copy(C(0x7dff9c)).multiplyScalar(.10 + 3.6 * l); g.lp.position.set(p[0] + (g === Z.Dx ? -.12 : 0), Y + hop, p[1] + (g === Z.Dz ? .12 : 0)); g.lp.intensity = .9 * l; });
   const b = o.block ?? 0; Z.block.visible = b > 0; Z.block.position.set(-.92, Y + (1 - io(b)) * 1.3, -.02);
   const a = o.arms ?? .35, S = (k, v) => Z.st[k].forEach(q => { q.opacity = v; }); S('in', a); S('a0', a * m * .9); S('a1', a * m * .9 * (b > .9 ? .12 : 1)); S('o0', a * m * (o.o0 ?? 1)); S('o1', a * m * (o.o1 ?? 0)); S('e1', a * (1 - m)); S('e0', a * (1 - m));
-  let lit = null; Z.ph.forEach((g, i) => { const p = (o.photons || [])[i]; g.visible = !!p && p.u > 0 && p.u < 1; if (!g.visible) return; const k = p.k ?? 1, al = p.a ?? 1; g.sp.forEach((q, j) => { const u = p.u - j * (p.d ?? .008); q.visible = u > 0; if (!q.visible) return; const [x, z] = way(p.w, u); q.position.set(x, Y, z); q.scale.setScalar(k * (j ? .15 * (1 - j / 13) : .085)); q.material.opacity = al * (j ? .30 * (1 - j / 12) : 1); }); if (!lit && al > .3) lit = way(p.w, p.u); });
-  Z.pl.intensity = lit ? .75 : 0; if (lit) Z.pl.position.set(lit[0], Y + .05, lit[1]); const br = 1 + .12 * Math.sin(t * 7.3) + .08 * Math.sin(t * 11.9); Z.win0.material.color.copy(C(0xff8a2c)).multiplyScalar(1.25 * br); Z.win1.material.color.copy(C(0xff8a2c)).multiplyScalar(1.25 * br); Z.sl.intensity = .55 * br; Z.du.position.x = .05 * Math.sin(t * .13);
+  const lit = []; Z.ph.forEach((g, i) => { const p = (o.photons || [])[i]; g.visible = !!p && p.u > 0 && p.u < 1; if (!g.visible) return; const k = p.k ?? 1, al = p.a ?? 1; g.sp.forEach((q, j) => { const u = p.u - j * (p.d ?? .008); q.visible = u > (p.from ?? 0); if (!q.visible) return; const [x, z] = way(p.w, u); q.position.set(x, Y, z); q.scale.setScalar(k * (j ? .15 * (1 - j / 13) : .085)); q.material.opacity = al * (j ? .30 * (1 - j / 12) : 1); }); if (al > .2 && lit.length < 2) lit.push([...way(p.w, p.u), al]); });
+  Z.pl.forEach((l, i) => { const q = lit[i]; l.intensity = q ? .75 * Math.min(1, 1.3 * q[2]) : 0; if (q) l.position.set(q[0], Y + .05, q[1]); }); const br = 1 + .12 * Math.sin(t * 7.3) + .08 * Math.sin(t * 11.9); Z.win0.material.color.copy(C(0xff8a2c)).multiplyScalar(1.25 * br); Z.win1.material.color.copy(C(0xff8a2c)).multiplyScalar(1.25 * br); Z.sl.intensity = .55 * br; Z.du.position.x = .05 * Math.sin(t * .13);
   L.aim(c, o.cam, o.look, 0, o.sh ?? .004, t); c.fov = o.fov ?? 38; f.hasP = false; const im = f.render(s, c, { bloom: .42, ex: o.ex ?? 1.75, gr: .012, sat: 1.08, con: .14, vg: .55, dof: o.dof }); B.g.drawImage(im, 0, 0, 1920, 1080);
 }
 export const mix3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
@@ -72,9 +72,10 @@ const click = (t0, d = .55) => { const u = (B.T - t0) / d; return u < 0 || u > 1
 const EN = { al: 'r', c: K.c };
 
 // ---- 001-003: the room, then one photon beside the camera ----
-const flow1 = (T0, per, dur, n = 6, seed = 3) => { const t = B.T, out = []; let c0 = 0, c1 = 0; const r = rng(seed), side = Array.from({ length: 90 }, () => r() < .5); for (let k = 0; k < 90; k++) { const s = T0 + k * per; if (s > t) break; const u = (t - s) / dur, z = side[k]; if (u < 1) out.push({ w: ['S', 'B1', z ? 'E0' : 'E1'], u }); else { const e = Math.max(0, 1 - (t - s - dur) / .45); if (z) c0 = Math.max(c0, e); else c1 = Math.max(c1, e); } } return { photons: out.slice(-7), c0, c1 }; };
+// In every scene only ONE photon is on its way: the next one starts after the last one was caught (per > dur), as in the experiment.
+const flow1 = (T0, per, dur, seed = 3) => { const t = B.T, r = rng(seed), side = Array.from({ length: 90 }, () => r() < .5), out = []; let c0 = 0, c1 = 0; for (let k = 0; k < 90; k++) { const s = T0 + k * per; if (s > t) break; const u = (t - s) / dur, z = side[k]; if (u < 1) out.push({ w: ['S', 'B1', z ? 'E0' : 'E1'], u }); else { const e = Math.max(0, 1 - (t - s - dur) / .45); if (z) c0 = Math.max(c0, e); else c1 = Math.max(c1, e); } } return { photons: out, c0, c1 }; };
 const room = () => {
-  const t = B.T, k = io(lin(-.5, at('002') - .4, t)); shot({ two: 0, ...flow1(1.2, 1.25, 1.5), cam: mix3([1.5, 1.25, 3.7], [-.1, .74, 2.25], k), look: mix3([-.1, .25, -.6], [-.75, .28, .1], k), fov: lerp(42, 36, k), ex: 1.75 * ss(-.2, 1.4, t), sh: .008 });
+  const t = B.T, k = io(lin(-.5, at('002') - .4, t)); shot({ two: 0, ...flow1(1.2, 1.25, 1.15), cam: mix3([1.5, 1.25, 3.7], [-.1, .74, 2.25], k), look: mix3([-.1, .25, -.6], [-.75, .28, .1], k), fov: lerp(42, 36, k), ex: 1.75 * ss(-.2, 1.4, t), sh: .008 });
   veil(f1('001', 1)); cap(f1('001', 2) * (1 - f1('001', 10, .4)), A`أورسيه، قرب باريس`, 1810, 930, 104); cap(f1('001', 5) * (1 - f1('001', 10, .4)), A`منتصف الثمانينيّات`, 1810, 1025, 66, { c: K.s }); cap(f1('001', 12), A`الضوء، حبّةً حبّة`, 1810, 985, 104, { c: K.y });
 };
 const one = () => {
@@ -83,47 +84,58 @@ const one = () => {
 };
 // ---- 004: the detector and its click ----
 const detector = () => {
-  const t = B.T, h = w('004', 6), k = lin(at('004') - .5, at('005') - .3, t), H = [h, h + 1.5, h + 3.0, h + 4.2]; shot({ two: 0, photons: H.map(q => ({ w: ['S', 'B1', 'E1'], u: 1 - (q - t) / 1.5 })), c1: Math.max(...H.map(q => click(q, .7))), cam: mix3([-.62, .62, 1.42], [-.42, .50, 1.22], k), look: [.06, .28, .58], fov: 33, dof: { f: .95, a: 3, m: 7 } });
+  const t = B.T, h = w('004', 6), k = lin(at('004') - .5, at('005') - .3, t), H = [h, h + 1.5, h + 3.0, h + 4.2]; shot({ two: 0, photons: H.map(q => ({ w: ['S', 'B1', 'E1'], u: 1 - (q - t) / 1.15 })), c1: Math.max(...H.map(q => click(q, .7))), cam: mix3([-.62, .62, 1.42], [-.42, .50, 1.22], k), look: [.06, .28, .58], fov: 33, dof: { f: .95, a: 3, m: 7 } });
   veil(1); cap(f1('004', 3), A`الكاشف`, 1810, 905, 116, { c: K.g }); cap(f1('9004', 1, .5), M`\mathrm{detector}`, 1400, 905, 100, EN); cap(f1('004', 6), A`نقرة واحدة لكلّ فوتون`, 1810, 1010, 72);
 };
 // ---- 005: the splitter ----
 const splitter = () => {
-  const t = B.T, k = lin(at('005') - .5, at('006') - .5, t), a = w('005', 10) + .2, b = w('005', 13) + .2, d = 1.9; shot({ two: 0, photons: [{ w: ['S', 'B1', 'E1'], u: (t - a + .9) / d }, { w: ['S', 'B1', 'E0'], u: (t - b + .9) / d }, { w: ['S', 'B1', 'E1'], u: (t - at('9005') + .3) / d }, { w: ['S', 'B1', 'E0'], u: (t - at('9005') - .9) / d }], cam: mix3([-1.75, .72, 1.62], [-1.28, .66, 1.72], k), look: [-.86, .29, .50], fov: 32, dof: { f: 1.35, a: 3, m: 7 }, arms: .6 });
+  const t = B.T, k = lin(at('005') - .5, at('006') - .5, t), a = w('005', 10) + .2, b = w('005', 13) + .2, d = 1.3; shot({ two: 0, photons: [{ w: ['S', 'B1', 'E1'], u: (t - a + .6) / d }, { w: ['S', 'B1', 'E0'], u: (t - b + .65) / d }, { w: ['S', 'B1', 'E1'], u: (t - at('9005') + .1) / d }], cam: mix3([-1.75, .72, 1.62], [-1.28, .66, 1.72], k), look: [-.86, .29, .50], fov: 32, dof: { f: 1.35, a: 3, m: 7 }, arms: .6 });
   veil(1); const o = 1 - f1('005', 15, .4); cap(f1('005', 10) * o, A`نصفٌ يمرّ`, 1810, 900, 84); cap(f1('005', 13) * o, A`ونصفٌ ينعكس`, 1810, 1010, 84); cap(f1('005', 16), A`شاطرة الحزمة`, 1810, 905, 112, { c: K.y }); cap(f1('9005', 1, .5), M`\mathrm{beam\ splitter}`, 1130, 905, 98, EN);
 };
 // ---- 006-008: what a wave would do, what was counted ----
 const CAM6 = [[.55, 1.02, 2.05], [-.42, .22, .16]];
 const both = () => {
-  const t = B.T, T0 = w('006', 6), H = [0, 1, 2, 3].map(i => w('006', 9) + i * 1.25), ph = []; let c = 0; H.forEach(h => { const u = 1 - (h - t) / 1.6; if (u > 0 && u < 1) { ph.push({ w: ['S', 'B1', 'E1'], u, a: u > .52 ? .45 : 1, k: u > .52 ? .72 : 1 }); if (u > .52) ph.push({ w: ['S', 'B1', 'E0'], u, a: .45, k: .72 }); } c = Math.max(c, click(h)); }); shot({ two: 0, photons: ph, c0: c, c1: c, cam: CAM6[0], look: CAM6[1], fov: 36 });
+  const t = B.T, T0 = w('006', 6), H = [0, 1, 2, 3].map(i => w('006', 9) + i * 1.25), ph = []; let c = 0; H.forEach(h => { const u = 1 - (h - t) / 1.15; if (u > 0 && u < 1) { ph.push({ w: ['S', 'B1', 'E1'], u, a: u > .52 ? .45 : 1, k: u > .52 ? .72 : 1 }); if (u > .52) ph.push({ w: ['S', 'B1', 'E0'], u, a: .45, k: .72 }); } c = Math.max(c, click(h)); }); shot({ two: 0, photons: ph, c0: c, c1: c, cam: CAM6[0], look: CAM6[1], fov: 36 });
   veil(1); cap(f1('006', 4), A`لو كان موجةً تنقسم`, 1810, 910, 92); cap(f1('006', 11), A`ينقران معًا، مرّةً بعد مرّة`, 1810, 1015, 74, { c: K.g });
 };
 const counted = () => {
-  const t = B.T; shot({ two: 0, ...flow1(at('007') - 1.2, .85, 1.4, 6, 5), cam: CAM6[0], look: CAM6[1], fov: 36 }); const a = f1('007', 1, .7), out = f1('008', 14, .6); dim(.68 * a * (1 - out)); const v = a * (1 - out); if (v > 0) alpha(v, () => {
+  const t = B.T; shot({ two: 0, ...flow1(at('007') - 1.2, .95, .9, 5), cam: CAM6[0], look: CAM6[1], fov: 36 }); const a = f1('007', 1, .7), out = f1('008', 14, .6); dim(.68 * a * (1 - out)); const v = a * (1 - out); if (v > 0) alpha(v, () => {
     cap(1, A`النقرات المشتركة في {m|5} ساعات`, 1800, 190, 86); const bar = (y, n, m, id, i, c, big) => { const p = io(lin(0, 1.1, t - w(id, i))); if (p <= 0) return; rrect(1290 - 19 * n * p, y, 19 * n * p, 92, 8, c); cap(p, m, 1800, y + 74, 68, { c }); over(() => num(Math.round(n * p), 1290 - 19 * n * p - 28, y + 80, 104, { al: 'r', c: K.w })); if (big) cap(p, A`على الأقلّ`, 1290 - 19 * n, y - 24, 54, { al: 'l', c: K.s }); };
     bar(360, 50, A`لو انقسم`, '007', 5, '#7f97a4', 1); bar(560, 9, A`ما وُجد`, '007', 13, K.y); cap(f1('008', 6), A`مصادفات: فوتونات وصلت في اللحظة نفسها`, 1800, 800, 66, { c: K.s }); cap(f1('007', 14), M`\text{Grangier, Roger, Aspect, Europhys. Lett. 1, 173 (1986)}`, 960, 985, 46, { al: 'c', c: K.s }); });
   if (out > 0) { veil(out); cap(out, A`يُلتقط كلّه هنا، أو كلّه هناك`, 1810, 985, 98, { c: K.y }); }
 };
 // ---- 009-013: the interferometer. phase(t): the shift of the mirror; share of exit 0 = cos^2(phi/2) ----
 const HI = [[1.15, 2.05, 2.55], [.02, .12, -.16]], T1 = () => [w('011', 1) - .6, w('011', 6)], phase = () => { const [a, b] = T1(); return 6 * PI * io(lin(a, b, B.T)); };
-const flow2 = (T0, per, dur, pr, sd = 9, cut) => { const t = B.T, out = []; let c0 = 0, c1 = 0; const r = rng(sd); for (let k = 0; k < 200; k++) { const s = T0 + k * per, x = r(), y = r(); if (s > t) break; const u = (t - s) / dur, bl = cut !== undefined && s + dur * .35 > cut, path = bl ? (y < .5 ? 1 : 0) : 0, p = bl ? .5 : pr(s + dur * .72), e0 = x < p; if (bl && path) { if (u < .31) out.push({ w: ['S', 'B1', 'M2', 'B2', 'D0'], u }); continue; }       // stopped by the screen
-  const e = e0 ? 'D0' : 'D1'; if (u < 1) { const m = u > .24 && u < .80; out.push({ w: ['S', 'B1', 'M1', 'B2', e], u, a: m && !bl ? .5 : 1, k: m && !bl ? .8 : 1 }); if (m && !bl) out.push({ w: ['S', 'B1', 'M2', 'B2', e], u, a: .5, k: .8 }); } else { const q = Math.max(0, 1 - (t - s - dur) / .5); if (e0) c0 = Math.max(c0, q); else c1 = Math.max(c1, q); } } return { photons: out.slice(-8), c0, c1 }; };
+// fate(k, time at the second splitter, sh) = '0' or '1', the exit that clicks, or 'x', caught by the screen; sh = shut(time at the screen): the screen stands in path 1; until: every photon has arrived by this time.
+// Between the splitters nobody knows the path: a pale cloud on both. If the screen is there and did not catch the photon, it is on path 0.
+export const flow2 = (T0, per, dur, fate, { shut = () => false, until = 1e9 } = {}) => {
+  const t = B.T, n = Math.floor((t - T0) / per), a = seg(P.S, P.B1), b = seg(P.B1, P.M1) + seg(P.M1, P.B2), out = []; let c0 = 0, c1 = 0;
+  for (const k of [n - 1, n]) {
+    const s = T0 + k * per; if (k < 0 || s + dur > until) continue;
+    const sh = shut(s + dur * .32), e = fate(k, s + dur * .85, sh), E = e === '1' ? 'D1' : 'D0', T = a + b + seg(P.B2, P[E]), u = (t - s) / dur, u1 = a / T, us = (a + .62) / T, u2 = (a + b) / T;
+    if (e === 'x' && u > us) { const q = 1 - (u - us) * dur / .5; if (q > 0) out.push({ w: ['S', 'B1', 'M2'], u: (a + .62) / (a + seg(P.B1, P.M2)), a: q, k: 1 + 1.6 * (1 - q), d: .0004 }); continue; }
+    if (u < u1 || u > (sh ? us : u2)) out.push({ w: ['S', 'B1', 'M1', 'B2', E], u, from: u > u2 ? u2 : sh ? u1 : 0 }); else for (const m of ['M1', 'M2']) out.push({ w: ['S', 'B1', m, 'B2', E], u, a: .36, k: 1.35, d: .011 });
+    const q = 1 - (u - 1) * dur / .6; if (u >= 1 && q > 0) { if (e === '1') c1 = Math.max(c1, q); else c0 = Math.max(c0, q); }
+  }
+  return { photons: out, c0, c1 }; };
+export const F0 = () => '0'; const calm = () => [w('009', 10) + .5, 1.6, 1.5, F0, { until: at('011') - .5 }];
 const setup = () => {
-  const t = B.T, a = at('009') - .4, m = lin(w('009', 3) - .2, w('009', 10) + .3, t), k = io(lin(a, at('9009') + .6, t)); shot({ two: m, ...(m >= 1 ? flow2(w('009', 10) + .5, 1.1, 2.6, () => 1) : {}), cam: mix3(CAM6[0], HI[0], k), look: mix3(CAM6[1], HI[1], k), fov: lerp(36, 38, k) });
+  const t = B.T, a = at('009') - .4, m = lin(w('009', 3) - .2, w('009', 10) + .3, t), k = io(lin(a, at('9009') + .6, t)); shot({ two: m, ...flow2(...calm()), cam: mix3(CAM6[0], HI[0], k), look: mix3(CAM6[1], HI[1], k), fov: lerp(36, 38, k) });
   veil(1); cap(f1('009', 12), A`مقياس التداخل`, 1810, 905, 108, { c: K.y }); cap(f1('9009', 1, .5), M`\mathrm{Mach}\text{–}\mathrm{Zehnder\ interferometer}`, 1810, 1010, 80, EN);
 };
 const longer = () => {
-  const t = B.T, k = io(lin(at('010') - .5, at('010') + 1.2, t)), e = .035 * Math.sin((t - at('010')) * 1.5); shot({ two: 1, ...flow2(at('010') - 3, 1.1, 2.6, () => 1), push: .035 + e, cam: mix3(HI[0], [-1.75, .78, .28], k), look: mix3(HI[1], [-.95, .26, -.62], k), fov: 36, dof: { f: 1.2, a: 3 * k, m: 7 } });
+  const t = B.T, k = io(lin(at('010') - .5, at('010') + 1.2, t)), e = .035 * Math.sin((t - at('010')) * 1.5); shot({ two: 1, ...flow2(...calm()), push: .035 + e, cam: mix3(HI[0], [-1.75, .78, .28], k), look: mix3(HI[1], [-.95, .26, -.62], k), fov: 36, dof: { f: 1.2, a: 3 * k, m: 7 } });
   veil(1); cap(f1('010', 2), A`نُطيل طريقًا واحدًا`, 1810, 905, 96); cap(f1('010', 8), M`< 10^{-3}\ \mathrm{mm}`, 1810, 1015, 84, { al: 'r', c: K.o });
 };
 const gauge = (x, m, v, c, a) => { if (a > 0) alpha(a, () => { rrect(x, 250, 92, 520, 12, 'rgba(6,14,19,.72)', { s: '#9fb4bf', w: 4 }); const h = 508 * cl(v); rrect(x + 6, 764 - h, 80, h, 8, c); cap(1, m, x + 46, 852, 58, { al: 'c' }); }); };
 const sway = () => {
-  const t = B.T, [a, b] = T1(), P0 = s => Math.cos(3 * PI * io(lin(a, b, s))) ** 2, k = io(lin(at('011') - .5, at('011') + 1.1, t)), v = P0(t), shut = lin(w('012', 6) - .3, w('012', 6) + .7, t), cut = w('012', 6) + .6, lk = io(lin(at('013') - .3, w('013', 4) + .4, t)), s = shut >= 1 ? 1 : 0, F = flow2(at('011') - 3, .52, 2.3, P0, 21, cut);
+  const t = B.T, [a, b] = T1(), P0 = s => Math.cos(3 * PI * io(lin(a, b, s))) ** 2, k = io(lin(at('011') - .5, at('011') + 1.1, t)), v = P0(t), shut = lin(w('012', 6) - .3, w('012', 6) + .7, t), cut = w('012', 6) + .6, lk = io(lin(at('013') - .3, w('013', 4) + .4, t)), s = shut >= 1 ? 1 : 0, T0 = at('011') - .5, r = rng(21), X = Array.from({ length: 60 }, () => r()), kb = Math.ceil((cut - T0) / .6 - .3), F = flow2(T0, .6, .56, (k, q, sh) => sh ? 'x0xx0x0xx1x01xx1x0x1x0'[(k - kb) % 22] : X[k] < P0(q) ? '0' : '1', { shut: q => q > cut, until: at('014') - .5 });
   const g0 = lerp(v, .25, io(lin(cut + .8, cut + 2.4, t))), g1 = lerp(1 - v, .25, io(lin(w('013', 3) - .1, w('013', 4) + .5, t))); shot({ two: 1, ...F, c0: Math.max(F.c0, .0), push: .02 * Math.sin(6 * PI * io(lin(a, b, t))), block: shut, o1: s ? .7 : 1 - v, o0: s ? .7 : v, cam: mix3(mix3([-1.75, .78, .28], HI[0], k), [2.55, 1.05, .62], lk), look: mix3(mix3([-.95, .26, -.62], HI[1], k), [1.12, .24, -.62], lk), fov: 38 });
   const q = f1('011', 2, .6); gauge(60, A`المخرج {m|0}`, g0, K.y, q); gauge(260, A`المخرج {m|1}`, g1, g1 < .02 ? K.r : K.y, q);
   veil(1); const e1 = 1 - f1('012', 1, .4), e2 = 1 - f1('013', 1, .4); cap(f1('011', 1) * (1 - f1('011', 6, .3)), A`العدّ يتمايل`, 1810, 985, 108, { c: K.y }); cap(f1('011', 11) * e1, A`كلّها تقريبًا من مخرج واحد`, 1810, 915, 84, { c: K.g }); cap(f1('011', 14) * e1, A`والآخر مظلم`, 1810, 1015, 84, { c: K.r }); cap(f1('012', 6) * e2, A`نسدّ أحد الطريقين`, 1810, 985, 104, { c: K.r }); cap(f1('013', 3), A`المخرج المظلم ينير!`, 1810, 915, 108, { c: K.y }); cap(f1('013', 6), A`سددنا طريقًا، فوصل الضوء`, 1810, 1015, 74);
 };
 const riddle = () => {
-  const t = B.T, k = lin(at('014') - .5, at('015') - .5, t); shot({ two: 1, block: .5 + .5 * Math.cos((t - at('014')) * 1.1), ...flow2(at('014') - 3, 1.3, 2.6, () => 1), cam: mix3([.4, 2.9, 3.1], [-.3, 2.7, 3.0], k), look: [0, 0, -.3], fov: 38, dof: { f: 1.2, a: 9, m: 12 } }); dim(.50 * f1('014', 1, .8));
+  const t = B.T, k = lin(at('014') - .5, at('015') - .5, t); const bl = q => .5 + .5 * Math.cos((q - at('014')) * 1.1); shot({ two: 1, block: bl(t), ...flow2(at('014') - .5, 1.3, 1.2, (k, q, sh) => sh ? 'x10x'[k % 4] : '0', { shut: q => bl(q) > .8 }), cam: mix3([.4, 2.9, 3.1], [-.3, 2.7, 3.0], k), look: [0, 0, -.3], fov: 38, dof: { f: 1.2, a: 9, m: 12 } }); dim(.50 * f1('014', 1, .8));
   cap(f1('014', 2), A`لغز اليوم`, 960, 230, 96, { al: 'c', c: K.y }); cap(f1('014', 5), A`الفوتون لا ينقسم`, 960, 450, 116, { al: 'c' }); cap(f1('014', 8), A`فكيف يختلف مصيره`, 960, 660, 108, { al: 'c' }); cap(f1('014', 12), A`إذا فتحنا طريقًا آخر أو سددناه؟`, 960, 830, 108, { al: 'c', c: K.c });
 };
 export const scenes = [{ n: 'room', from: '001', f: room }, { n: 'one', from: '002', f: one }, { n: 'detector', from: '004', f: detector }, { n: 'splitter', from: '005', f: splitter }, { n: 'both', from: '006', f: both }, { n: 'counted', from: '007', f: counted }, { n: 'setup', from: '009', f: setup }, { n: 'longer', from: '010', f: longer }, { n: 'sway', from: '011', f: sway }, { n: 'riddle', from: '014', f: riddle }];

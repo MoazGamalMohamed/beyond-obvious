@@ -1,9 +1,9 @@
 // s0.js: lines 015-017: the title, the road of the lecture, the two tools and the ledger
 import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, alpha, group, num, rrect, TAU, PI } from 'board';
-import { wr, pop, fade, page, road, dial, vec, coin, splitter, photon, plotBox, debt, A0, A1, PH } from './kit.js'; import { shot, over, veil, dim, cap, f1 } from './lab3d.js';
+import { wr, pop, fade, page, road, dial, vec, coin, splitter, photon, plotBox, debt, A0, A1, PH } from './kit.js'; import { shot, over, veil, dim, cap, f1, flow2, F0 } from './lab3d.js';
 // ---- 015: the name of the lecture ----
 const title = () => {
-  const t = B.T, u = lin(at('015') - .5, at('016'), t); shot({ two: 1, photons: [0, .33, .66].flatMap(d => { const v = (t * .22 + d) % 1, m = v > .24 && v < .8; return m ? [{ w: ['S', 'B1', 'M1', 'B2', 'D0'], u: v, a: .5, k: .8 }, { w: ['S', 'B1', 'M2', 'B2', 'D0'], u: v, a: .5, k: .8 }] : [{ w: ['S', 'B1', 'M1', 'B2', 'D0'], u: v }]; }).slice(0, 8), cam: [lerp(-2.6, -1.9, u), 1.05, lerp(2.2, 2.45, u)], look: [.1, .1, -.3], fov: 38 }); dim(.42);
+  const t = B.T, u = lin(at('015') - .5, at('016'), t); shot({ two: 1, ...flow2(at('015') - .5, 2.2, 2.1, F0), cam: [lerp(-2.6, -1.9, u), 1.05, lerp(2.2, 2.45, u)], look: [.1, .1, -.3], fov: 38 }); dim(.42);
   cap(f1('015', 1), A`الحوسبة الكمّيّة من الصفر`, 1810, 330, 84, { c: K.w }); cap(f1('015', 5), A`المحاضرة الأولى`, 1810, 470, 72, { c: K.c }); cap(f1('015', 7), A`*فوتون واحد وطريقان`, 1810, 690, 170, { c: K.y }); cap(f1('015', 11), A`اللبنة الأولى في الحاسوب الكمّيّ`, 1810, 860, 84);
 };
 // ---- 016: the road ----
