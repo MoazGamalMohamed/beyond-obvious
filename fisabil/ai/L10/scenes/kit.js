@@ -1,10 +1,10 @@
-// kit.js: Lecture 10's logic chain, its colours (seen points = blue, new points = gold, truth = green, our curve = orange, noise and bad = red, spring = violet) and the drawings its pages share
+// kit.js: Lecture 10's logic chain, its colours (training points = blue, new points = gold, true curve = green, curve of the model = orange, noise = red, penalty = violet) and the drawings its pages share
 import * as B from 'board'; import { setChain, wr, pop, fade } from 'kit'; import { K, M, A, q, on, put, line, arrow, dot, ring, rrect, poly, alpha, group, lerp, cl, num, clip } from 'board'; import SIM from 'sim';
 export * from 'kit'; export { SIM };
 export { BAD, OK, PAPER, INK, w, X, plot, digit } from '../../L05/scenes/kit.js';
 export { person, say } from '../../L01/scenes/kit.js';
 import { plot, person } from '../../L05/scenes/kit.js'; import { person as man } from '../../L01/scenes/kit.js';
-setChain([A`بارامترات تكفي`, A`أمثلة لم يرها`, A`التحيّز والتباين`, A`التنظيم`, A`أكثر من الأمثلة`]);
+setChain([A`الاستكمال`, A`التدريب والاختبار`, A`التحيّز والتباين`, A`التنظيم`, A`النزول المزدوج`]);
 export const SEEN = K.c, NEW = K.y, TRUE = K.g, CV = K.o, SPR = K.p, truth = x => Math.sin(Math.PI * x);
 export const panel = (x, y, W, H, c = K.d, w = 4) => rrect(x - W / 2, y - H / 2, W, H, 26, '#122730', { s: c, w });
 // a curve given on an even grid of places from -1 to 1; p = drawn part
@@ -12,7 +12,7 @@ export const graph = (F, c, o = {}) => { const n = c.length - 1; clip(F.x, F.y, 
 export const law = (F, f, o = {}) => { const [a, b] = [o.a0 ?? F.r[0], o.a1 ?? F.r[1]]; clip(F.x, F.y, F.W, F.H, () => line(Array.from({ length: 201 }, (_, i) => { const u = lerp(a, b, i / 200); return [F.X(u), F.Y(f(u))]; }), { c: TRUE, w: 7, ...o, a: o.al ?? 1 })); };
 export const pts = (F, o = {}) => SIM.x.forEach((x, i) => dot(F.X(x), F.Y((o.v || SIM.v)[i]), (o.r ?? 17) * cl((o.p ?? 1) * 12 - i), o.c || SEEN));
 export const field = (x, y, W, H, o = {}) => plot(x, y, W, H, [-1.06, 1.06, o.lo ?? -1.9, o.hi ?? 1.9], { gx: [[-1, M`-1`], [0, M`0`], [1, M`1`]], gy: o.gy ?? [[-1, M`-1`], [0, M`0`], [1, M`1`]] });
-export const held = u => { const L = SIM.held, i = Math.min(L.length - 2, Math.floor(u)), f = u - i; return L[i][1].map((a, k) => lerp(a, L[i + 1][1][k], f)); };              // between two springs, u = 0 .. 6
+export const held = u => { const L = SIM.held, i = Math.min(L.length - 2, Math.floor(u)), f = u - i; return L[i][1].map((a, k) => lerp(a, L[i + 1][1][k], f)); };              // between two sizes of the penalty, u = 0 .. 6
 // ---------- the elephant of four complex numbers (Mayer, Khairy, Howard 2010); n = how many of them are used, wag = how far the fifth moves the trunk
 const E4 = [[50, -30], [18, 8], [12, -10], [-14, -60]]; export const ele = (t, n = 4, wag = 0) => { const p = E4.map((c, i) => c.map(v => v * cl(n - i))); let u = p[3][1] * Math.cos(t) + p[0][1] * Math.sin(t) + p[1][1] * Math.sin(2 * t) + p[2][1] * Math.sin(3 * t), v = -(p[0][0] * Math.sin(t) + p[1][0] * Math.sin(2 * t) + p[2][0] * Math.cos(3 * t) + p[3][0] * Math.cos(5 * t)); if (u > 40) v += wag * (u - 40) ** 2 / 55; return [u, v]; };
 export const elephant = (x, y, s, o = {}) => { const n = 400, m = Math.round(n * (o.p ?? 1)), P = []; for (let i = 0; i <= m; i++) { const [u, v] = ele(i / n * 6.28319, o.n ?? 4, o.wag ?? 0); P.push([x + s * u, y - s * v]); } if (o.fill && m === n) poly(P, o.fill, o.fa ?? 1); line(P, { c: o.c || CV, w: o.w ?? 9 }); if (o.eye) { dot(x + s * 20, y - s * 20, 13 * o.eye * (o.w ?? 9) / 9, o.ec || K.w); } };
@@ -20,6 +20,10 @@ export const elephant = (x, y, s, o = {}) => { const n = 400, m = Math.round(n *
 export const coil = (x0, y0, x1, y1, o = {}) => { const n = 180, L = Math.hypot(x1 - x0, y1 - y0), a = Math.atan2(y1 - y0, x1 - x0), k = o.turns ?? 9, r = o.r ?? 24, P = []; for (let i = 0; i <= n; i++) { const u = i / n, e = cl(Math.min(u, 1 - u) * 9), s = Math.sin(u * k * 6.2832) * r * e; P.push([x0 + Math.cos(a) * L * u - Math.sin(a) * s, y0 + Math.sin(a) * L * u + Math.cos(a) * s]); } line(P, { c: o.c || SPR, w: o.w ?? 7, a: o.a }); };
 export const knob = (x, y, r, th, c = K.y, o = {}) => { const g = B.g; dot(x, y, r, '#22333c'); ring(x, y, r, { c, w: r * .13 }); for (let i = 0; i < 9; i++) { const a = -2.36 + i * .59; line([[x + r * 1.2 * Math.sin(a), y - r * 1.2 * Math.cos(a)], [x + r * 1.38 * Math.sin(a), y - r * 1.38 * Math.cos(a)]], { c: K.s, w: r * .07 }); } line([[x, y], [x + r * .8 * Math.sin(th), y - r * .8 * Math.cos(th)]], { c, w: r * .16 }); };
 export const coin = (x, y, r, head) => { dot(x, y, r, '#8a6a1f'); dot(x, y, r * .9, '#e9b949'); ring(x, y, r * .72, { c: '#8a6a1f', w: r * .06 }); if (head) { dot(x, y - r * .16, r * .24, '#8a6a1f'); B.g.fillStyle = '#8a6a1f'; B.g.beginPath(); B.g.ellipse(x, y + r * .42, r * .42, r * .3, 0, Math.PI, 0); B.g.fill(); } else line([[x - r * .3, y], [x + r * .3, y]], { c: '#8a6a1f', w: r * .14 }); };
-// ---------- error of the wide model against the number of questions, logarithmic scale
+// a heading with a line under it, instead of a frame
+export const head = (m, x, y, z, k, c = K.y, h = 270) => { if (k > 0) alpha(cl(k), () => { put(m, x, y, z, { al: 'c', c }); line([[x - h, y + 40], [x + h, y + 40]], { c, w: 6 }); }); };
+// twelve values of parameters as bars; u = 0 large, u = 1 small
+const HW = [.9, -.72, 1, -.8, .62, -1, .76, -.52, .95, -.85, .7, -.9]; export const bars = (y, u, c) => { line([[250, y], [1670, y]], { c: K.s, w: 6 }); HW.forEach((h, i) => { const x = 1590 - i * 114, H = 190 * h * (1 - .84 * u); rrect(x - 34, H > 0 ? y - H : y, 68, Math.abs(H), 8, c); }); };
+// ---------- error on new pictures against the number of features, logarithmic scale
 export const wide = (x, y, W, H, o = {}) => { const l = Math.log10, F = plot(x, y, W, H, [1, 4.33, 0, o.hi ?? .92], { gx: [[1, M`10`], [2, M`100`], [3, M`1000`], [4, M`10000`]], gy: [[.25, M`25\%`], [.5, M`50\%`], [.75, M`75\%`]] }); return { ...F, l }; };
 export const row = (F, k, n, o = {}) => { const R = SIM.second, P = R.map(r => [F.X(Math.log10(r[0])), F.Y(r[k])]), m = R.findIndex(r => r[0] > n), i = m < 0 ? R.length : m; if (i < 1) return; const L = P.slice(0, i); if (m > 0) { const f = cl((Math.log10(n) - Math.log10(R[m - 1][0])) / (Math.log10(R[m][0]) - Math.log10(R[m - 1][0]))); L.push([lerp(P[m - 1][0], P[m][0], f), lerp(P[m - 1][1], P[m][1], f)]); } line(L, { c: CV, w: 9, ...o }); if (o.head) dot(...L[L.length - 1], 17, o.c || CV); };

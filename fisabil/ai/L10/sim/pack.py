@@ -14,5 +14,5 @@ B = P(x, 20); a0 = np.linalg.pinv(B) @ v; N = np.linalg.svd(B)[2][12:]; out['twe
 assert max(np.abs(P(x, 20) @ (a0 + .32 * rng.normal(size=8) @ N) - v)) < 1e-9
 X, n = P(x, 12), 12; H = X.T @ X / n; hold = lambda l: np.linalg.solve(H + l * np.eye(12), X.T @ v / n); lams = [0, 1e-4, 1e-3, 1e-2, .03, .1, C['best']['lam']]; out['held'] = [[l, fit(12, hold(l) if l else np.linalg.pinv(X) @ v)] for l in lams]; out['lam'] = C['best']['lam']; out['h'] = r(C['h'], 4)
 out['spring'] = [[s['lam'], s['anywhere'], s['parameters']] for s in C['spring']]; out['stop'] = C['stop']; out['luck'] = L['one']['hist']; out['lot'] = [dict(p=pic(i), y=u, w=w) for i, u, w in zip(M['lot_index'], M['lot_true'], M['lot_labels'])]
-out['learn'] = M['lot']; out['second'] = [[q[0], q[1], q[2], q[4], q[6], q[8]] for q in D['rows']]                               # questions, error seen, error new, length, error new with a spring, length
+out['learn'] = M['lot']; out['powers'] = {d: r(a, 2) for d, a in C['powers'].items()}; out['second'] = [[q[0], q[1], q[2], q[4], q[6], q[8]] for q in D['rows']]                               # questions, error seen, error new, length, error new with a spring, length
 json.dump(out, open(sys.argv[3], 'w'), separators=(',', ':')); print(len(json.dumps(out)))

@@ -1,17 +1,17 @@
-title | فرط التخصيص والتعميم: هل تفهم الآلة أم تحفظ؟ | Overfitting and generalization: does the machine understand, or only memorize?
-question | أعطينا النموذج 500 صورة رقم مع أجوبة عشوائيّة، فحفظها كلّها. فإذا نجح في الأمثلة التي رآها، فماذا نعرف؟ وكم يضيف كلّ بارامتر (parameter) زائد إلى الخطأ؟ | We gave the model 500 pictures of digits with random answers, and it learned them all by heart. If it succeeds on the examples it has seen, what do we know? And how much does every extra parameter add to the error?
+title | فرط التخصيص والتعميم: متى يصيب النموذج في أمثلة جديدة؟ | Overfitting and generalization: when is a model right on new examples?
+question | درّبنا نموذجًا على 500 صورة رقم، والأجوبة عشوائيّة، فأعطى الجواب المطلوب في كلّ الصور. فإذا كانت الخسارة على أمثلة التدريب صفرًا، فماذا نعرف عن النموذج؟ وكم يضيف كلّ بارامتر (parameter) إلى الخطأ على أمثلة جديدة؟ | We trained a model on 500 pictures of digits with random answers, and it gave the required answer for every picture. If the loss on the training examples is zero, what do we know about the model? And how much does every parameter add to the error on new examples?
 needs | المربّعات الصغرى من المحاضرة السابعة، والانحناء من الثامنة، والأرجحيّة من التاسعة | Least squares from Lecture 7, curvature from Lecture 8, likelihood from Lecture 9
-result | خسارة تساوي صفرًا تقول إنّ البارامترات كفت، ولا تقول إنّ النموذج وجد القاعدة (Lagrange interpolation) | A loss of zero says that the parameters were enough, not that the model found the rule (Lagrange interpolation)
-result | كلّ بارامتر يضيف إلى التباين σ²/n (مربّع سيغما على عدد النقاط): تخفيه خسارة التدريب، وتكشفه خسارة الاختبار (bias, variance) | Every parameter adds σ²/n to the variance: the training loss hides it, the test loss reveals it (bias, variance)
-result | الجزاء على الأوزان يُبقي ما تحدّده البيانات جيّدًا، ويضعف غيره (regularization, weight decay, early stopping) | The penalty on the weights keeps what the data determines well, and weakens the rest (regularization, weight decay, early stopping)
-result | بعد عتبة الاستكمال (interpolation threshold) ينزل الخطأ من جديد: من 85% إلى 4.9% على صور جديدة (double descent) | Beyond the interpolation threshold the error falls again: from 85% to 4.9% on new pictures (double descent)
+result | خسارة تدريب تساوي صفرًا تعني أنّ البارامترات تكفي لمطابقة الأمثلة، ولا تخبرنا بالخطأ على أمثلة جديدة (interpolation, overfitting) | A training loss of zero means that the parameters are enough to match the examples; it does not tell us the error on new examples (interpolation, overfitting)
+result | كلّ بارامتر يضيف إلى التباين σ²/n، أي تباين الضجيج على عدد النقاط: ينقص هذا القدر من خسارة التدريب، ويزيد في الخسارة على قياسات جديدة (bias-variance decomposition) | Every parameter adds σ²/n to the variance, the variance of the noise over the number of points: the training loss goes down by this amount, and the loss on new measurements goes up by it (bias-variance decomposition)
+result | الجزاء على الأوزان يصغّرها حيث لا تكاد البيانات تحدّدها، ولا يكاد يغيّرها حيث تحدّدها البيانات جيّدًا (regularization, weight decay, early stopping) | The penalty on the weights makes them small where the data hardly determines them, and hardly changes them where the data determines them well (regularization, weight decay, early stopping)
+result | بعد عتبة الاستكمال ينقص الخطأ مرّة ثانية: من 85 % عند 1000 خاصّيّة إلى 4.9 % عند 20000، على صور جديدة (interpolation threshold, double descent) | Beyond the interpolation threshold the error decreases a second time: from 85 % at 1000 features to 4.9 % at 20000, on new pictures (interpolation threshold, double descent)
 result | النزول التدرّجيّ من الصفر يصل إلى الحلّ ذي متّجه الأوزان الأقصر (minimum-norm solution) | Gradient descent from zero arrives at the solution with the shortest weight vector (minimum-norm solution)
 contents | النصّ الكامل مع ستّ مبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with six theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
-code | فيل فون نويمان، وكثيرات حدود في 20000 تجربة، وألف طالب وقطعة نقد، وعشرة عصبونات تحفظ أجوبة عشوائيّة، والنزول المزدوج، ورسم كلّ الأشكال | Von Neumann's elephant, polynomials in 20000 experiments, a thousand students and a coin, ten neurons that memorize random answers, double descent, and all figures
-chapter | اللغز: فيل بأربعة أعداد | The puzzle: an elephant from four numbers
-chapter | بارامترات تكفي لكلّ شيء | Parameters enough for anything
-chapter | أمثلة لم يرها النموذج | Examples the model has not seen
+code | الفيل من أربعة أعداد مركّبة، وكثيرات حدود في 20000 تجربة، وألف طالب وقطعة نقد، وعشرة عصبونات مع أجوبة عشوائيّة، والنزول المزدوج، ورسم كلّ الأشكال | The elephant from four complex numbers, polynomials in 20000 experiments, a thousand students and a coin, ten neurons with random answers, double descent, and all figures
+chapter | اللغز: كم بارامترًا في الحساب؟ | The puzzle: how many parameters are in the calculation?
+chapter | بارامترات بعدد النقاط | As many parameters as points
+chapter | التدريب والتحقّق والاختبار | Training, validation and test
 chapter | التحيّز والتباين | Bias and variance
 chapter | التنظيم | Regularization
-chapter | بارامترات أكثر من الأمثلة | More parameters than examples
+chapter | النزول المزدوج | Double descent
 chapter | السبّورة كلّها | The whole board

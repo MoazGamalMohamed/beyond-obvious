@@ -10,7 +10,8 @@ rng = np.random.default_rng(4); v = f(x) + S * rng.normal(size=n); R['v'] = v.to
 fits = {}
 for d in range(1, D + 1):
     a = np.linalg.lstsq(P(x, d), v, rcond=None)[0]; fits[d] = dict(train=float(np.mean((P(x, d) @ a - v) ** 2)), new=float(np.mean((P(x, d) @ a - new) ** 2)), true=float(np.mean((P(g, d) @ a - f(g)) ** 2) + S ** 2), curve=np.round(P(g, d) @ a, 4)[::4].tolist(), top=float(np.abs(P(g, d) @ a).max()))
-R['one'] = fits; N = 20000; V = f(x) + S * rng.normal(size=(N, n)); W = f(x) + S * rng.normal(size=(N, n)); U = []
+R['one'] = fits; R['powers'] = {d: np.linalg.lstsq(np.vander(x, d, increasing=True), v, rcond=None)[0].tolist() for d in (4, 12)}          # the same curves written in the powers of x: w0, w1, w2 ...
+N = 20000; V = f(x) + S * rng.normal(size=(N, n)); W = f(x) + S * rng.normal(size=(N, n)); U = []
 for d in range(1, D + 1):
     H = P(x, d) @ np.linalg.pinv(P(x, d)); F = V @ H; G = V @ (P(g, d) @ np.linalg.pinv(P(x, d))).T; m = F.mean(0)
     U.append(dict(d=d, train=float(((F - V) ** 2).mean()), new=float(((F - W) ** 2).mean()), bias=float(((m - f(x)) ** 2).mean()), var=float(F.var(0).mean()), bias_exact=float(((H @ f(x) - f(x)) ** 2).mean()), var_exact=S * S * d / n, anywhere=float(((G - f(g)) ** 2).mean() + S * S)))
