@@ -1,0 +1,30 @@
+// lab3d.js: the film set of Lecture 17, an artist's picture: the ion trap of Innsbruck with five calcium ions in a row.
+// True to the paper (Monz et al., Science 351, 1068, 2016): a linear trap, five ions held in a vacuum by electric fields, laser light that turns the ions; four ions hold a number, the fifth counts and is read three times.
+// Not to scale: the ions and their distance (a few thousandths of a millimetre). Free: the form of the electrodes and of the chamber, the colours, the light. All ions are of the same kind; the counting ion is drawn in another colour only so that the eye can find it.
+import * as B from 'board'; import { ss, cl, lerp, TAU, PI, rng } from 'board';
+import * as L from 'film/lib.js'; import { std, set, show, p2, spr } from 'film/stage.js'; const { THREE, V, C, mesh, phys, RoundedBoxGeometry } = L; export { p2 };
+export const DI = .42, xi = i => (i - 2) * DI;                                       // ions 0-3 hold the number, ion 4 counts
+const trapB = f => {
+  const s = new THREE.Scene(), r = rng(17), O = { s, c: L.cam(34, 60) }; s.background = C(0x05070c); s.environment = f.env(.62, [0x86b4ea, 0xffc07a], 0x070b12); s.environmentIntensity = .6; s.fog = new THREE.Fog(0x05070c, 12, 26);
+  const gold = new THREE.MeshPhysicalMaterial({ color: 0xffc26a, metalness: 1, roughness: .32, clearcoat: .2 }), steel = new THREE.MeshPhysicalMaterial({ color: 0xaab6be, metalness: 1, roughness: .26 }), bl = [phys(0x39434c, { metalness: .85, roughness: .44, clearcoat: .15 }), phys(0x8a5f28, { metalness: .85, roughness: .46, clearcoat: .1 })], cer = phys(0xd9d2c4, { roughness: .55, clearcoat: .2 }), dark = phys(0x171b21, { roughness: .4, clearcoat: .4 });
+  // four blades: their edges point at the line of the ions
+  const sh = new THREE.Shape(); [[.40, 0], [.62, .085], [1.75, .17], [1.75, -.17], [.62, -.085]].forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y));
+  for (let i = 0; i < 4; i++) { const g = new THREE.Group(); g.rotation.x = PI / 4 + i * PI / 2; s.add(g); const e = new THREE.ExtrudeGeometry(sh, { depth: 4.2, bevelEnabled: true, bevelSize: .012, bevelThickness: .02, bevelSegments: 2 }); e.translate(0, 0, -2.1); e.rotateY(PI / 2); e.rotateX(PI / 2); mesh(e, bl[i % 2], null, { to: g }); }
+  // two pointed electrodes at the ends close the trap
+  for (const e of [1, -1]) { const g = new THREE.Group(); g.position.set(e * 2.0, 0, 0); g.rotation.z = e * PI / 2; s.add(g); mesh(new THREE.CylinderGeometry(.03, .15, .5, 36), gold, [0, .25 * 0, 0], { to: g }); mesh(new THREE.CylinderGeometry(.15, .15, 1.4, 36), gold, [0, -.95, 0], { to: g }); mesh(new THREE.CylinderGeometry(.36, .36, .22, 40), cer, [0, -1.0, 0], { to: g }); }
+  for (const x of [1, -1]) { mesh(new THREE.TorusGeometry(1.95, .13, 20, 90).rotateY(PI / 2), cer, [x * 2.35, 0, 0], { to: s }); for (let i = 0; i < 8; i++) { const a = (i + .5) / 8 * TAU; mesh(new THREE.CylinderGeometry(.07, .07, .34, 6).rotateZ(PI / 2), steel, [x * 2.35, 1.95 * Math.cos(a), 1.95 * Math.sin(a)], { to: s, cast: false }); } }
+  mesh(new THREE.PlaneGeometry(50, 50).rotateX(-PI / 2), std(0x10161c, { roughness: .4, metalness: .55 }), [0, -2.7, 0], { to: s, cast: false });
+  // windows of the vacuum chamber far behind
+  for (const x of [-7, 0, 7]) { const g = new THREE.Group(); g.position.set(x, .9, -9.5); s.add(g); mesh(new THREE.TorusGeometry(2.3, .34, 24, 80), steel, null, { to: g }); mesh(new THREE.CircleGeometry(2.1, 60), new THREE.MeshBasicMaterial({ color: 0x0b1a2a }), [0, 0, -.2], { to: g, cast: false, rec: false }); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; mesh(new THREE.CylinderGeometry(.10, .10, .2, 6).rotateX(PI / 2), dark, [2.62 * Math.cos(a), 2.62 * Math.sin(a), .1], { to: g, cast: false }); } }
+  { const n = 46, cd = L.cloud(n, .5, { k: .5 }), P = cd.geometry.attributes; for (let i = 0; i < n; i++) { P.position.array.set([-9 + 18 * r(), -1.6 + 5.2 * r(), -9.3 + r()], i * 3); const c = C([0xffb35a, 0x5fb4ff, 0xff6a4a, 0x8affc2][Math.floor(r() * 4)]); P.col.array.set([c.r, c.g, c.b], i * 3); P.sz.array[i] = .4 + .8 * r(); } s.add(cd); }
+  O.b = [0, 1, 2, 3, 4].map(i => { const c = i === 4 ? 0x8affc2 : 0x7fb8ff, m = new THREE.MeshPhysicalMaterial({ color: 0x31424f, metalness: .1, roughness: .25, clearcoat: 1, emissive: c, emissiveIntensity: 0 }), g = mesh(new THREE.SphereGeometry(.085, 48, 32), m, [xi(i), 0, 0], { to: s, cast: false }); g.cc = C(c); g.h = spr(s, c, 0); g.w = spr(s, 0xffffff, 0); return g; });
+  O.lb = [.05, .16].map((w, i) => { const q = new L.Ribbon(3, 0x9a6bff, { k: 1, core: i ? .1 : .55 }); s.add(q.o); q.w = w; return q; }); O.li = [0, 1, 2, 3, 4].map(i => L.point(s, i === 4 ? 0x8affc2 : 0x7fb8ff, 0, [xi(i), .05, .05], 2.2, 1.5));
+  const k1 = L.sun(s, 0xdfe9ff, 2.2, [-3.5, 6, 4.5], { sh: 7 }); k1.shadow.camera.far = 22; k1.shadow.camera.updateProjectionMatrix(); s.add(new THREE.HemisphereLight(0x9fb9d8, 0x2a2018, .6)); L.point(s, 0xffb870, 30, [5.0, 2.6, 3.6], 13, 1.7); L.point(s, 0x6f8cff, 22, [-5.0, 1.8, 2.8], 12, 1.8); return O;
+};
+// o.v(i) = brightness of ion i; o.beam = [ion, strength]
+const LD = V(.55, .05, .82).normalize(), W0 = C(0xf1f8ff);
+export const trap = o => {
+  const O = set('trap17', trapB), cp = V(...o.cam), v = o.v || (() => .75), t = B.T, X = i => xi(i) + .008 * Math.sin(t * 2.1 + i * .9); O.b.forEach((g, i) => { const x = X(i), k = cl(v(i)); g.position.x = x; g.material.emissiveIntensity = .05 + 1.9 * k; g.h.position.set(x, 0, 0); g.h.material.color.copy(g.cc).multiplyScalar(.85 * k); g.h.scale.setScalar(.72); g.w.position.set(x, 0, 0); g.w.material.color.copy(W0).multiplyScalar(.75 * k); g.w.scale.setScalar(.22); O.li[i].position.x = x; O.li[i].intensity = .7 * k; });
+  const [bi, P] = o.beam || [0, 0], j = cl(bi, 0, 4), a = Math.floor(j), x = lerp(X(a), X(Math.min(4, a + 1)), j % 1); O.lb.forEach((q, i) => { q.o.visible = P > .005; q.m.uniforms.k.value = (i ? .34 : 1) * P; q.set(u => { const d = lerp(-7, 7, u); return [x - LD.x * d, -LD.y * d, -LD.z * d, 1]; }, lerp(q.w, i ? .30 : .09, P), cp); });
+  show(O, o, { bloom: .42, ex: o.ex ?? 1.15, sat: 1.10, con: .10, vg: .55, dof: o.dof });
+};
