@@ -1,0 +1,122 @@
+1|In 1990, four researchers in the American city of Boulder published an experiment that answers one question: what happens to a qubit if we measure it again and again?
+2|In a device with no air in it they placed about five thousand ions of beryllium. An ion is an atom that has lost or gained electrons.
+3|They held the ions in place with two fields, an electric one and a magnetic one. This device is called an ion trap.
+4|They used two of the energy levels of the ion. We call the first one zero and the second one one. So the ion here is a qubit.
+5|To measure the ion, we light it with a laser pulse. If it is in state zero, it scatters the light in all directions, and we see it bright. If it is in state one, it scatters nothing, and it stays dark.
+6|At the start of the experiment all the ions were in state zero. Then radio waves were sent to them that turn their state from zero to one. This rotation takes about a quarter of a second.
+7|If they measured only once, at the end, they found almost all the ions in state one. That is what we expect.
+8|Then they repeated the experiment and measured four times, at equal intervals. Only a third of the ions reached one!
+9|Then they measured sixty-four times. Almost all the ions stayed in state zero!
+10|The waves are the same, and they last the same time. Only the number of measurements has changed. This is the puzzle of today: how does a measurement keep the qubit from turning?
+11|The name of this phenomenon is the quantum Zeno effect.
+12|Zeno was a philosopher of ancient Greece who said that an arrow in flight does not move, because it is at rest at every instant. We know that this arrow does move. But the qubit in Boulder really did stop.
+13|This matters for the quantum computer, because every calculation that it runs ends with a measurement.
+14|In the past lectures we used two rules without a proof. The first: the probability is the square of the length of the amplitude. The second: after a measurement, the state of the qubit is the state of the outcome that appeared. Today we prove both.
+15|Our road has five steps: first we find out where the square comes from, then we find the state after a measurement and solve the puzzle, then we see what happens inside a measuring device, then we learn the limits of what a measurement can tell us, and then we test all of it on the computer.
+101|What do we want now? We want to know why the probability is the square of the length of the amplitude, and not the length itself.
+102|Even Max Born himself did not write the square at first. In his paper of 1926 he wrote that the amplitude determines the probability. Then he added a footnote before it was printed: the probability is proportional to its square.
+103|Let us suppose that we do not know the rule. We raise the length of the amplitude to an unknown exponent, and look for this exponent.
+104|We have one condition: the sum of the two probabilities is one, for every state, before the gate and after it.
+105|We draw every state as a point: the amplitude of zero on the horizontal axis, and the amplitude of one on the vertical axis. Here we keep to amplitudes whose imaginary part is zero.
+106|If the exponent is one, the sum of the two lengths is one, and the states lie on a rhombus with its corners on the two axes.
+107|If the exponent is two, the sum of the two squares is one, and the states lie on a circle.
+108|A gate carries every point of the figure to a point of the same figure. If one of the points left the figure, the sum of the two probabilities would change.
+109|And we know that a gate acts little by little. So we must be able to turn the figure a little, and then a little more, and find that it stays as it is.
+110|The circle allows this: we turn it by any angle, and it stays as it is. But the rhombus comes back to itself only after a quarter of a turn.
+111|Every exponent has its own figure. But only the circle can be turned little by little. The full proof is in the written notes.
+112|If the exponent were not two, the gates could not carry zero to a superposition. But a beam splitter does exactly that in the laboratory. So the exponent is two. With this we have paid the debt of the first lecture.
+113|Its physical meaning: only the square lets the state turn by any angle while the sum of the two probabilities stays one. No other exponent does this.
+114|And if we had not assumed an exponent at the start, we would still have arrived at the square. Andrew Gleason proved this in 1957.
+115|We take a measurement with three outcomes or more. We assume that the probability of each outcome stays the same, whatever other outcomes we measure together with it. Then the Born rule is the only possible rule.
+116|In the city of Waterloo in Canada, researchers tested this rule in 2010. Their photon passed through three slits, so it had three ways, and each way has an amplitude.
+117|When we square the sum of three amplitudes, we find an interference term for every pair of amplitudes, and no term that joins all three. They looked for such a term in the laboratory and did not find it. If it existed, it would be less than one hundredth of the interference between two slits.
+118|A question: the amplitude of one of the two outcomes became one tenth of what it was. What did its probability become?
+119|It became one hundredth of what it was. When the amplitude gets smaller, the probability gets smaller by much more. Remember this, because it solves the puzzle.
+120|We know how to calculate the probability. What is the state of the qubit after the outcome has appeared?
+201|What do we want now? We want to find the state after a measurement, and to solve the puzzle of Boulder.
+202|A photon disappears when a detector catches it. But an atom or an ion remains after the measurement, so we can measure it once more.
+203|We measure the ion, and at once we repeat the same measurement. We always find the same outcome. We saw this with the silver atoms: all the atoms of the upper line went up again.
+204|So the probability of this outcome has become one. We calculate the probability from the sphere: we add one and the cosine of the angle between the Bloch vector and the direction of the outcome, and divide by two.
+205|The result is one only if this angle is zero. So after the measurement the Bloch vector points exactly in the direction of the outcome. This is the proof of the second rule.
+206|On the board we write it in two steps. We keep the part of the state that belongs to the outcome, and drop the other part. Then we divide by the length of what is left, so that the length of the state is one again.
+207|The part that we kept is the projection of the state vector on the axis of the outcome. The square of its length is the probability of that outcome. That is why this measurement is called a projective measurement.
+208|In the books of quantum mechanics this change is called the collapse of the state.
+209|Its physical meaning: the measurement gives us one bit, and it erases from the state the relative phase and the length of each amplitude.
+210|Now we return to Boulder. The waves turn the Bloch vector by one hundred and eighty degrees, from the upper pole to the lower pole.
+211|We measure twice. At the first measurement we are in the middle of the rotation, and the vector points exactly to the equator. The measurement carries it to one of the two poles, and the two probabilities are equal.
+212|Then the vector turns by another ninety degrees. But now it started from one of the poles, so it reaches the equator once more. The second measurement gives one half and one half. So only half of the ions reach one.
+213|When we increase the number of measurements, the angle of the rotation between two measurements gets smaller. The vector moves a little away from the pole, and then in most cases the measurement takes it back there.
+214|Here we use the square. We make the number of measurements ten times larger. The angle between two measurements becomes one tenth of what it was, and so does the amplitude of the transition to the other pole. So the probability of the transition becomes one hundredth of what it was.
+215|There are ten times as many steps, and the probability of a transition in one step is one hundredth. So the whole probability of a transition is one tenth of what it was. The more measurements there are, the closer it comes to zero.
+216|So the square is the reason for the Zeno effect. If the probability were proportional to the amplitude itself, the rotation would not stop, however often we measured. This is the solution of the puzzle!
+217|We know its physical meaning from the first lecture. Without measurements, we add the amplitudes of the steps, and then square the sum. With measurements, we square every amplitude by itself, and then add the squares. The sum of the squares is much smaller.
+218|Now we write the exact law. The angle of the rotation between two measurements is one hundred and eighty degrees divided by the number of measurements. When the vector turns away from the pole by this angle, its height is multiplied by the cosine of the angle.
+219|Then the measurement carries some of the ions to the upper pole, and some to the lower one. When we take the average over all the ions, the horizontal projection disappears, and the height stays as it is.
+220|This happens again at every measurement. So the height at the end is the cosine raised to an exponent equal to the number of measurements. We subtract it from one and divide by two, and get the probability of state one.
+221|This is the table of the paper itself. Here is the number of measurements, here is our law, and here is what they found in the laboratory. For two measurements: one half, and one half. For eight measurements: twenty-three per cent, and nineteen per cent.
+222|The small difference comes from the laser pulses: they take time, and they carry some ions from one level to another. When the researchers put this into the calculation, it agreed with the measurement, with an uncertainty of about two per cent.
+223|A question: we measure the ion three times, at equal intervals. What is the probability of finding it in state one at the last measurement?
+224|The angle between two measurements is sixty degrees, and its cosine is one half. One half times one half times one half is one eighth. We subtract it from one, then divide by two, and get seven sixteenths.
+225|We know what a measurement does to the state. How does the device do it?
+301|What do we want now? We want to know what happens inside a measuring device, and how long it takes.
+302|We take a device that we know: the magnet of Stern and Gerlach. A silver atom enters it, and its state is a superposition: one amplitude for up, and one for down.
+303|The wave of the atom does not fill the whole device. It stays confined around one place. We call it a wave packet.
+304|The magnet pushes one part of it up, and one part down. So it becomes two packets: the upper one carries the amplitude of up, and the lower one carries the amplitude of down.
+305|So if we find the atom above, we know that its spin is up. Its place tells us its state. The thing that tells us the state is called the pointer.
+306|In Boulder the pointer was the light of the laser. If it was scattered, the ion is in state zero. If it was not scattered, the ion is in state one. So we measure the dark ion too, although it did not scatter a single photon.
+307|And what happens to the relative phase? The phase shows when the two amplitudes meet in one place. The farther apart the two packets are, the weaker the interference between them. So the point moves into the inside of the sphere, and comes closer to the z axis.
+308|Even at this moment the measurement is not complete. If we reverse the force, the two packets meet again, the phase comes back, and the point returns to the surface of the sphere.
+309|But if the atom sticks to the glass plate, many atoms of the plate change with it. To reverse this, we would have to put every one of these atoms back as it was. Nobody can do that.
+310|So a measurement is complete when the trace of the qubit has spread over many atoms, and we can no longer reverse it. This is the moment of measurement.
+311|And nobody has to look. This is what the researchers of Boulder wrote: it does not matter whether there is a detector that counts the photons, because the light itself records the state of the ion.
+312|One question is left on which physicists have not agreed. The calculation gives us the probability of every outcome, but it does not say why this outcome appeared and not the other. This is called the measurement problem.
+313|How long does a measurement take in a quantum computer? On the chip we place beside the qubit an electric circuit with its own frequency. It is called a resonator.
+314|The frequency of the resonator changes a little with the state of the qubit. So we send microwaves to it, and the waves that come back tell us the outcome.
+315|In Zurich, in 2017, the measurement took eighty-eight billionths of a second. And it was right more than ninety-nine times out of every hundred.
+316|So a measurement needs time. Can we see the transition between the two states before it is complete?
+317|At Yale University, in 2019, researchers watched a superconducting circuit while it passed from one energy level to another. This transition is called a quantum jump.
+318|They found that the jump happens little by little, and reaches its middle after about four millionths of a second. They noticed its beginning, and then took the circuit back to the first level before the jump was complete!
+319|We know how a measurement works. What are the limits of what it can tell us?
+401|What do we want now? We want to know: is there a state whose outcome we know before we measure, in every direction?
+402|Everything that we can measure is called an observable.
+403|We write it as a matrix. For the measurement in the z direction we write the matrix Z, which we know from the last lecture. It multiplies the state zero by plus one, and the state one by minus one.
+404|These two numbers, plus one and minus one, are the two possible outcomes. Each of them is called an eigenvalue.
+405|The states zero and one are the two eigenstates, and they are the two possible states after the measurement. This is the general rule of quantum mechanics.
+406|Take care: when we measure, we do not multiply the state by the matrix. The matrix tells us which outcomes can appear, and what the state is after each of them.
+407|The average of the outcomes is the expectation value, and it equals the component of the Bloch vector in the direction of the measurement. But the average does not say how much the outcomes differ from each other.
+408|We describe this difference by one number: we subtract the average from every outcome, square the difference, and then take the average of these squares. This is called the variance.
+409|When we work it out, it is the average of the squares of the outcomes, minus the square of the average. The square of every outcome is one, because it is plus one or minus one. So the variance here is one minus the square of the average.
+410|If the state is at the pole, the variance in the z direction is zero, because the outcome never changes. If it is on the equator, the variance is one, and that is the largest value it can have.
+411|Now we add the variance in x, in y and in z. We get three, minus the sum of the squares of the components. This sum is one, because the point is on the surface of the sphere. So the result is always two!
+412|So there is no state for which the variance is zero in all three directions together. This is the uncertainty principle for one qubit.
+413|Its physical meaning: the reason is not a weakness of our devices. The reason is that the length of the Bloch vector is one. If it points exactly along z, its two other components are zero.
+414|This is like a glass of water that we share among three glasses. If we pour all the water into the first, the other two stay empty. The water here is the sum of the squares, and it is always one.
+415|A measurement in the x direction erases what we knew about the z direction. We saw that with the silver atoms. If we change the order of the two measurements, the outcomes change. So the two measurements do not commute, like the two gates Hadamard and S.
+416|A question: the expectation value in the z direction is three fifths. What is the largest expectation value that we can find in the x direction?
+417|Four fifths. Because the sum of the squares of the components is one: nine twenty-fifths and sixteen twenty-fifths.
+418|Uncertainty is useful too. We prepare the state plus, and measure it in the z direction. We get a bit that cannot be known before the measurement. From these bits we make random numbers, which we use in cryptography.
+419|You may say: perhaps the outcome was fixed before the measurement, and we just do not know it. This is what Einstein thought. In the seventh lecture we will see an experiment that tests this idea.
+420|We have written the laws of measurement. Do they agree with a calculation that does not use them?
+501|What do we want now? We want to test these laws with a program in which we do not write them.
+502|The first test is for the square. We choose an exponent, and search by computer for a beam-splitter matrix: it carries zero to two amplitudes of equal length, and the sum of the two probabilities stays one for every state.
+503|The computer tries many matrices, and calculates how far the sum of the two probabilities is from one. This is the smallest error that it found for each exponent. The error does not reach zero, except for the exponent two!
+504|The second test is for the puzzle of Boulder. We write the Schrödinger equation for the ion and the light together. We do not write any collapse in the program.
+505|A photon comes near the ion. If the ion is in state zero, the photon turns back. If it is in state one, the photon goes on its way. So here the place of the photon is the pointer.
+506|Then we increase the number of photons during the rotation, and calculate at the end the probability of state one. The points come from the Schrödinger equation, the line comes from our law, and they agree. And these are the measurements of Boulder, and they are close to both.
+507|And we follow a single ion. After every photon we look where it went. We find the ion in the same state time after time, and then we find it in the other state. This is the quantum jump.
+508|Then we use light that turns back from the ion in the same way for both states, so it carries no trace of the state. Then the ion completes its rotation, however many photons there are! What stopped the rotation is the trace, and not the light itself.
+601|This is the whole board. It holds three ideas that we want to stay with you.
+602|First: the probability is the square of the length of the amplitude. Its physical meaning: only the square lets the state turn little by little while the sum of the two probabilities stays one.
+603|Second: after a measurement, the state is the state of the outcome that appeared. Its physical meaning: a measurement gives us one bit, and erases the relative phase. And if we repeat it many times, it keeps the state from turning.
+604|Third: a measurement is a trace that the qubit leaves in something else. Its physical meaning: when this trace has spread over many atoms, the measurement is complete, even if nobody looks.
+605|This is why it is hard to build a quantum computer. Every photon that passes the qubit may carry a trace of it before the calculation has ended. So we isolate the qubit from everything around it.
+606|The Zeno effect is useful to us too. We measure the error alone, time after time, and we measure neither alpha nor beta. The measurement keeps the small error from growing. This is what we will build on in the lectures on quantum error correction.
+607|And we return to the ledger of debts. Today we paid two: why the square, and why the state changes after a measurement. The new debt: we said that the qubit and the pointer change together, and we did not write their joint state. We pay it in the next lecture.
+608|Answer from memory. Why can the probability not be the length of the amplitude itself?
+609|Because the states would lie on a rhombus, and not on a circle. And the gates cannot turn the rhombus little by little so that it stays as it is.
+610|And why did the ions not reach state one when they were measured sixty-four times?
+611|Because the angle of the rotation between two measurements was very small, and the probability of a transition is proportional to its square. So the measurement took the ions back to state zero almost every time.
+612|Today's papers are three. The first is from Boulder, with the quantum Zeno effect. The second is from Waterloo, with the test of the square by three slits. The third is from Yale, and it shows that a quantum jump happens little by little.
+613|Now we know the single qubit: its state, its gates and its measurement. In our next session we solve the problems of the four lectures together, step by step.
+614|Then we move on to two qubits. One qubit has two amplitudes, two qubits have four, and ten qubits have more than a thousand. How do we write these states?
+615|Until our next session.
