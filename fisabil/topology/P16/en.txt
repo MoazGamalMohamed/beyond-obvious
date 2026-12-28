@@ -1,0 +1,74 @@
+1|Welcome to the sixteenth problem session, and the last one. Seven problems from Lectures 31 and 32.
+2|The method is the same: we write what we know, then what we want, then we solve, then we doubt the answer.
+3|We begin with fractions without a field. Why does the moiré pattern not grow beyond a limit? How do we read a single line in the drawing of the laboratory? And why do we measure a voltage in a place where the current that we expect does not pass?
+4|Then we turn to the ocean. A wave that crosses the Pacific, then a planet that turns the other way. After them, a magnet with a gap, and a row in which the particle hops only to the right.
+5|After each question, pause the video and try it on your own.
+101|Problem 1. We put graphene on boron nitride. The two lattices are alike, but not equal. A wide pattern appears that repeats. This is
+9101|a moiré pattern.
+102|We know that the step of the graphene lattice is about a quarter of a nanometer. The step of boron nitride is larger by about two percent. The period is the distance after which the pattern repeats.
+103|Question: we lay down the two sheets without any angle between them. After how many steps does an atom lie on top of an atom again?
+104|With every step the difference grows by about two percent. We want a difference of one whole step. So after fifty-six steps they meet. The distance is about fourteen nanometers.
+105|Question: and if we rotate one sheet a little? Does the period grow or shrink?
+106|It shrinks! The rotation adds a second difference, perpendicular to the first. So the whole difference grows, and fewer steps are needed until the two atoms meet.
+107|The physical meaning: here the pattern has a limit that it cannot pass, fourteen nanometers. To get the period at which the fractions appeared, an angle of less than one degree is enough.
+108|We ask the computer. It drew the points of the two lattices and looked for the places where one point lies on another. Then it measured the distance between these places, and it changed the angle. The points fell on the curve of the formula.
+201|Problem 2. In the laboratory they saw a state with a gap at six tenths of an electron per cell. Then they added a small field, and the gap moved. What is this state?
+202|We know Streda's formula: the density equals t times phi, plus s. Phi is the flux in the cell. The slope t is the Hall conductance. The start s is the density of the gap without a field.
+9202|The Streda formula.
+203|Question: we added half a tenth of a flux quantum. The density grew by three hundredths of an electron per cell. What is the slope?
+204|Three over five. So the slope is six tenths, and the start is six tenths. Both numbers are fractions, and they are equal. This is the fractional liquid without a field.
+205|Question: a second state starts at two thirds. We add the same field, and its density falls instead of growing. What has changed?
+206|The slope is now minus two thirds. The size is the same and the sign is reversed. So the magnetization points the other way, and the electrons at the edge go around in the opposite direction. The state is the liquid at two thirds.
+207|The physical meaning: the density alone is not enough. A fraction in the start may come from a crystal. A fraction in the slope needs the repulsion of the electrons.
+208|We ask the computer. It took electrons that do not repel one another, in two crystals with a doubled cell. In both, the start is one half. Then it added one flux quantum after another and counted the levels. The slope is one in the first and zero in the second. No fraction appeared in the slope.
+301|Problem 3. A sample has four contacts on its edge. We send the current in at the first and take it out at the second. Do we measure a voltage between the third and the fourth?
+302|We know that the current here flows only on the edge, in both directions. So there is one resistance between each two neighboring contacts. A measurement far from the path of the current is called
+9302|nonlocal transport.
+303|Question: there are two paths from the first contact to the second. The short one has one resistance, and the long one has three. How does the current divide?
+304|Three quarters of it take the short path, and one quarter takes the long one. The voltage between the two ends is the same, and the resistance of the long path is three times larger.
+305|Question: so what is the voltage between the third and the fourth?
+306|A quarter of the current, through one resistance. In the state of the lecture, the conductance of the edge is three halves. So we divide h by six e squared. Four thousand three hundred ohms!
+307|The physical meaning: if the current flowed inside the sample, the voltage there would be very small. The value that we found does not depend on the length of the sample or on its width.
+308|We ask the computer. We did not tell it about any resistance. It released two hundred thousand electrons. At each contact the electron goes right or left with the same probability. Then it counted the visits. It found a quarter of the value that we would find if the whole current passed.
+401|Problem 4. A wave appears in the west of the Pacific and travels along the equator to the east. When does it arrive? And up to what distance from the equator do we see it?
+9401|The Kelvin wave.
+402|We know its speed: two and four tenths meters per second. The distance: ten thousand kilometers. And we know that the Coriolis force is zero on the equator and grows as we move away from it.
+403|Question: how many days does it need to cross the ocean?
+404|We divide the distance by the speed: about four million seconds. That is forty-eight days, about seven weeks!
+405|Question: the height falls as we move away from the equator. Which two numbers set the width of the wave?
+406|The speed, and beta, which is how much the Coriolis parameter grows with every meter. The only length that we can make from them is the square root of c over beta. Three hundred and twenty kilometers.
+407|The physical meaning: on both sides the Coriolis force pushes the water toward the equator, and the pressure pushes it away. The two forces balance. So the wave stays confined around the equator.
+408|We ask the computer. It put a hill of water on the equator and let it go. A wave went out to the east. It arrived after forty-eight days. Its height falls to one half at a distance of about three hundred and eighty kilometers.
+501|Problem 5. On Earth, two waves cross the gap, and both go to the east. What do we find in the ocean of a planet that is not like Earth?
+502|We know the rule: the number of waves follows the sign of the Coriolis parameter on the two sides. In the north of the Earth it is positive, and in the south it is negative.
+9502|The Coriolis parameter.
+503|Question: a planet turns the other way. In which direction do the two waves go?
+504|To the west. The sign was reversed on both sides, so the difference between them was reversed too. And here too, the two waves go with the rotation of the planet.
+505|Question: imagine a planet that does not exist. Its parameter is zero on the equator, and its sign is positive on both sides. How many waves cross the gap?
+506|None! The two sides are alike, and the difference between them is zero. It is not enough that the parameter is zero on the equator. Its sign must change.
+507|The physical meaning: the equator is like the edge between two materials. The number of waves that travel along it is set by the two sides, not by the shape of the edge itself.
+508|We ask the computer. It calculated the frequencies of the water in the three cases and counted what crosses the gap. In the first: two to the east. In the second: two to the west. In the third: nothing crosses it.
+601|Problem 6. A magnet of a single layer has a hexagonal lattice like graphene. Its moments point up, and a spin wave passes through it. Do its energies have a gap?
+602|We know that the quantum of this wave is the magnon. It hops to the nearest neighbor, and the size of the hop is J times S: two millielectronvolts.
+9602|The magnon.
+603|Question: in graphene the two bands meet at a point. What do we expect here, with the hop to the nearest neighbor alone?
+604|No gap. The lattice is the same, and the two sites of the cell are alike. So the two bands meet, as in graphene.
+605|We add the coupling of Dzyaloshinskii and Moriya, D. Its size is a tenth of J. It adds a phase to the second-neighbor hop, with opposite signs on the two sites. Question: how large is the gap?
+606|At the meeting point, the second-neighbor hops add up with the same sign. So one level rises, and the other falls by the same amount. The gap is six times the square root of three, times D, times S. About two millielectronvolts.
+607|The physical meaning: this energy equals the thermal energy at twenty-four kelvin. The Berry curvature that turns the heat to the side gathers around this gap.
+608|We ask the computer. It took a piece with six hundred and forty-eight moments, calculated all its energies, and then changed D. Without D: no gap. Then the gap grew with D along a straight line.
+701|Problem 7, the last one. A row in which the particle hops only to the right. One step, with size one half. Or two steps, with size one.
+702|We know the rule: the energy of the row is a complex number that draws a closed curve. The number of its turns around an energy is the number of states at the wall. Its name:
+9702|the non-Hermitian skin effect.
+703|Question: how many times does the curve go around zero?
+704|Twice. The long hop is larger, and its phase turns twice in every cycle. The short hop is too small to change the number. So there are two states at zero.
+705|Question: the curve has a large loop, and inside it a small loop. We choose an energy between the two loops, then an energy outside the large one. How many states are there in each case?
+706|Between the two loops the curve goes around once, so there is one state. Outside, it does not go around, so there is nothing at the wall.
+707|The physical meaning: we draw the curve from a row without ends, and so we know what happens at the end. This is the same winding number with which we began in Lecture 1.
+708|We ask the computer. It took a row of sixty sites and looked for states at three energies: zero, one and a fifth, and one and seven tenths. It found two states, then one, then none. All of them are at the right wall.
+801|Seven problems. What do we take with us? Three habits.
+802|First: we change one thing and follow what changes with it. We changed the angle, we changed the field, and we changed the rotation of the planet.
+803|Second: we look for the place where the sign changes. At the equator the sign of the parameter changes, and in the liquid at two thirds the sign of the slope changed.
+804|Third: we ask the inside about what happens at the edge. A closed curve counts the states at the wall, and the north and the south of the ocean set the number of waves between them.
+805|In the files of the two lectures there are fifteen more problems, with their solutions.
+806|This is the last session. Take one of the papers of the last lecture and read it in the same way: what we know, what we want, then we solve, then we doubt. Thank you.
