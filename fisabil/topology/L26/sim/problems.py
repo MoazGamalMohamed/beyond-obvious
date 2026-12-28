@@ -2,13 +2,13 @@
 
 p1  three dances given by a formula, number of half turns: from the crossings of the vertical line, and from the angle followed step by step
 p2  a full turn that is taken off the sphere: smallest distance of the two dancers on the way
-p3  two dancers on a ring whose exchange costs the angle theta: levels (theta / pi + 2 m)^2, from the matrix of the ring
+p3  two dancers on a ring whose exchange costs the angle theta: levels (theta / pi + 2 m)^2, from the matrix of the ring; heat given off by a kilogram of hydrogen whose molecules go from J = 1 to J = 0
 p4  ladder of a vortex: step D^2 / E_F for the measured superconductor and for aluminium
 p5  lowest level of a vortex in a disc against the height mu of the sea: at zero only for mu > 0
 p6  shortest braids that lead the arrow from + Z to the six directions, with exchanges of one sense and of both
-p7  six halves: one exchange between two pairs makes an entangled state (concurrence); eight halves in two groups of four: exchanges that respect the groups never do
-p8  two readings carry a half to another place: which sign it has, for all results
-p9  exchange in seconds: error against duration, from gates.json
+p7  six halves: one exchange between two pairs makes an entangled state (concurrence); eight halves in two groups of four: exchanges that respect the groups never do, one reading of four halves does
+p8  two readings carry a half to another place: which sign it has, for all results; three such moves are the exchange
+p9  exchange in seconds: error against duration, from gates.json; how small the common price must be for a billion exchanges
 p10 fifteen magic states with error eps: error of the one that comes out, from all 2^15 patterns of errors
 p11 a program that reads a braid word"""
 import json, os, sys
@@ -32,9 +32,12 @@ def ring(th, n=600):
     h = np.pi / n; H = np.zeros((n, n), complex); r = np.arange(n); H[r, r] = 2; H[r[:-1], r[1:]] = H[r[1:], r[:-1]] = -1; H[n - 1, 0] = -np.exp(1j * th); H[0, n - 1] = -np.exp(-1j * th); return np.linalg.eigvalsh(H)[:4] / h ** 2
 R['p3'] = [[k, ring(k * np.pi).tolist(), sorted((k + 2 * m) ** 2 for m in range(-3, 4))[:4]] for k in (0., 1 / 3, 1.)]; [print('p3: theta = %.3f pi, levels %s, formula %s' % (k, np.round(a, 4).tolist(), np.round(b, 4).tolist())) for k, a, b in R['p3']]
 
+J1 = 118.48677 * 100 * 6.62607015e-34 * 2.99792458e8; mole, mass = 6.02214076e23, 2.01588e-3                    # measured distance of the levels J = 1 and J = 0 of H2, in joule (Beyer et al. 2019); molar mass in kg
+R['p3h'] = dict(meV=J1 / 1.602176634e-22, heat=.75 * J1 * mole / mass / 1e3); print('p3: J = 1 lies %.2f meV above J = 0; three quarters of a kilogram give off %.0f kJ' % (R['p3h']['meV'], R['p3h']['heat']))
+
 # p4
 K = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'measured.json')))['kong']; w, h = np.array(K['whole']), np.array(K['half']); st, sh = float(np.arange(4) @ w / 14), float((np.arange(5) + .5) @ h / ((np.arange(5) + .5) ** 2).sum()); KB = 8.617333e-5
-R['p4'] = dict(step_whole=st, step_half=sh, sea_at_least=w.max() ** 2 / st, kT=KB * .55e3, aluminium=(.18 ** 2 / 11.7e3) * 1e6, aluminium_mK=.18e-3 ** 2 / 11.7 / KB * 1e3); print('p4: steps %.3f, %.3f meV; the gap is larger than the highest level %.2f meV, so E_F > %.1f meV; kT = %.3f meV; aluminium: step %.2f neV = %.4f mK' % (st, sh, w.max(), R['p4']['sea_at_least'], R['p4']['kT'], R['p4']['aluminium'], R['p4']['aluminium_mK']))
+R['p4'] = dict(step_whole=st, step_half=sh, sea_at_least=[h.max() ** 2 / st, h.max() ** 2 / sh], kT=KB * .55e3, aluminium=(.18 ** 2 / 11.7e3) * 1e6, aluminium_mK=.18e-3 ** 2 / 11.7 / KB * 1e3); print('p4: steps %.3f, %.3f meV; the gap is larger than the highest level %.2f meV, so E_F is above about %.1f to %.1f meV; kT = %.3f meV; aluminium: step %.2f neV = %.4f mK' % (st, sh, h.max(), *R['p4']['sea_at_least'], R['p4']['kT'], R['p4']['aluminium'], R['p4']['aluminium_mK']))
 
 # p5: circle j = 0 with two turns of the pairs, energies in units of h^2 p0^2 / 2 m, pairing D (p_x + i p_y) / p0, disc of radius RD
 import ladder as la
@@ -75,18 +78,23 @@ for _ in range(6000):
     for k in rng.integers(0, 7, rng.integers(1, 40)): u = W[k] @ u
     B = u[np.ix_(code, code)]
     if abs(B.conj().T @ B - np.eye(4)).max() < 1e-9: kept += 1; a = rng.normal(size=(2, 2)) + 1j * rng.normal(size=(2, 2)); a /= np.linalg.norm(a, axis=1)[:, None]; most = max(most, concurrence(B @ np.kron(a[0], a[1])))
-R['p7'].update(kept=kept, largest=float(most)); print('p7: %d of 6000 random braids of eight halves keep the two groups; largest concurrence from product states %.1e' % (kept, most))
+flat = np.zeros(16, complex); flat[code] = .5; Z1, Z2 = -1j * G[0] @ G[1], -1j * G[4] @ G[5]; read = []                                    # both bits lie flat; then the parity of halves 1, 2, 5, 6 is read
+for s in (1, -1): x = (flat + s * Z1 @ Z2 @ flat) / 2; read.append([float(np.linalg.norm(x) ** 2), float(concurrence(x[code] / np.linalg.norm(x)))])
+R['p7'].update(kept=kept, largest=float(most), read=read); print('p7: reading four halves of two flat arrows: (probability, concurrence)', np.round(read, 12).tolist()); print('p7: %d of 6000 random braids of eight halves keep the two groups; largest concurrence from product states %.1e' % (kept, most))
 
 # p8: helpers (3, 4) read as s0, then (2, 3) read as s1: the half 2 has moved to place 4:  P23(s1) P34(s0) g2 = sign * g4 P23(s1) P34(s0)
 g = halves(2); I = np.eye(4); part = lambda a, b, q: (I - 1j * q * g[a - 1] @ g[b - 1]) / 2; rows = []
 for s0, s1 in product((1, -1), repeat=2):
     A = part(2, 3, s1) @ part(3, 4, s0); a, b = A @ g[1], g[3] @ A; sg = [q for q in (1, -1) if abs(a - q * b).max() < 1e-12]; rows.append([s0, s1, sg[0] if sg else 0])
-R['p8'] = rows; print('p8: (s0, s1, sign of the half that arrives at place 4)', rows)
+three = []
+for s0, s1, s2 in product((1, -1), repeat=3):                                  # readings (3,4), (1,3), (2,3), (3,4): half 1 goes to place 4, half 2 to place 1, and the first one from 4 to place 2
+    A = part(3, 4, s0) @ part(2, 3, s2) @ part(1, 3, s1) @ part(3, 4, s0); three.append([s0, s1, s2] + [[q for q in (1, -1) if abs(A @ g[i] - q * g[j] @ A).max() < 1e-12][0] for i, j in ((0, 1), (1, 0))])
+R['p8'] = dict(move=rows, exchange=three); print('p8: (s0, s1, sign of the half that arrives at place 4)', rows); print('p8: (s0, s1, s2, sign of half 1 at place 2, sign of half 2 at place 1)', three, '; always s1 s2 and - s1 s2:', all(a == s1 * s2 and b == -s1 * s2 for _, s1, s2, a, b in three))
 
 # p9
 F = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), 'gates.json')
 if os.path.exists(F):
-    q = json.load(open(F))['speed']; hb = 6.582120e-16 / 20e-6; b = {w: min(q[w]['data'], key=lambda d: d[1]) for w in q}; R['p9'] = dict(unit_ps=hb * 1e12, best={w: [b[w][0], b[w][0] * hb * 1e6, b[w][1]] for w in b}, leak=q['8']['leak']); print('p9: unit of time %.0f ps; best duration, in microseconds, error:' % (hb * 1e12), {w: '%d, %.2f, %.1e' % (v[0], v[1], v[2]) for w, v in R['p9']['best'].items()})
+    q = json.load(open(F))['speed']; hb = 6.582120e-16 / 20e-6; b = {w: min(q[w]['data'], key=lambda d: d[1]) for w in q}; R['p9'] = dict(unit_ps=hb * 1e12, best={w: [b[w][0], b[w][0] * hb * 1e6, b[w][1]] for w in b}, leak=q['8']['leak']); R['p9']['billion'] = dict(price=1e-5 / b['14'][0], rooms=float(np.log(b['14'][0] / 1e-5)), stray=1e-3 / (b['14'][0] * hb)); print('p9: a billion exchanges with total error .1: common price below %.1e t, distance %.1f lengths xi; exchanges in a millisecond: %.0f' % (R['p9']['billion']['price'], R['p9']['billion']['rooms'], R['p9']['billion']['stray'])); print('p9: unit of time %.0f ps; best duration, in microseconds, error:' % (hb * 1e12), {w: '%d, %.2f, %.1e' % (v[0], v[1], v[2]) for w, v in R['p9']['best'].items()})
 
 # p10: fifteen states are numbered by the fifteen non-zero words of four bits; a pattern of errors passes the test if its numbers add up to zero (bit by bit); it is harmful if an odd number of states is wrong
 P = np.arange(2 ** 15); weight = np.array([bin(p).count('1') for p in P]); syn = np.zeros(2 ** 15, int)
