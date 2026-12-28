@@ -1,102 +1,117 @@
 1|A person who watches someone swim a hundred times does not learn to swim. They have to get into the water.
-2|Today we get in together. Six problems from the first and second lectures, solved line by line.
-3|Three on the neuron and three on vectors. The last one we write as a program that runs before your eyes.
+2|Solving problems is like swimming: we learn it by doing it. Today we have six problems from the first and second lectures, and we solve them step by step.
+3|Three on the neuron, and three on vectors.
+53|The last one is a program that we write and run in front of you.
 4|There is one rule. After every question, pause the video, take a sheet of paper, and try it alone.
-5|Five minutes of trying, even if you fail, are worth more than an hour of watching. A mistake is a teacher, as we have seen.
-101|Problem one. This is the neuron of the neighbourhood evenings. The weight of rain is minus one, the weight of the exam is minus three, and the bias is two.
-102|First question: draw the decision boundary. Second: how far from it is each of these two corners?
+5|Try for at least five minutes before you hear the solution. Even an attempt that does not succeed makes the solution clearer.
+101|Problem one. The neuron of the first lecture, which we asked: will the children play ball tonight? The weight of rain is minus one, the weight of the exam is minus three, and the bias is two.
+102|The first question: draw the decision boundary.
+152|The second: how far from it are the two points, zero and zero, then one and one?
 103|Third: what must the bias become, for them to play on the evening of an exam if it does not rain? Pause the video and try.
-104|The solution. We begin with the definition. The weighted sum: every input times its weight, then the bias.
-105|The decision boundary is where the sum is zero, because there the neuron leans neither to yes nor to no.
-106|We move the term of the exam to the other side, then divide by three. We find a line that starts at two thirds, with slope minus one third.
-107|The meaning of the slope: if rain grows by three steps, the exam has to fall by one, because the weight of the exam is three times the weight of rain.
-108|Now the distance. The law from the first lecture: the sum, divided by the length of the arrow of weights.
+104|The solution. We begin with the definition of the weighted sum.
+154|We multiply every input by its weight, add them up, then add the bias.
+105|The decision boundary is the set of points where the sum is zero. On one side of it the sum is positive and the answer is yes; on the other side it is negative and the answer is no.
+106|We move x two, with its coefficient, to the other side, then divide by three. We find a straight line: it cuts the vertical axis at two thirds, and its slope is minus one third.
+107|The meaning of the slope: if x one grows by three, x two falls by one, and we stay on the line. This is because the weight of the exam is three times the weight of rain.
+108|Now the distance. Its formula is from the first lecture: the sum, divided by the length of the weight vector.
 109|The length comes from Pythagoras: one plus nine, under the root. That is the root of ten.
 110|No rain and no exam: the sum is two. Rain and exam together: minus one, minus three, plus two. That is minus two.
-111|So the distance is the same for both corners: two over the root of ten, about sixty-three hundredths. And the sign tells us on which side.
+111|So the distance is the same for the two points: two over the root of ten, about sixty-three hundredths. The sign tells us the side: the first point is on the side of yes, the second on the side of no.
 112|The third question. An exam without rain: the sum is minus three plus the bias. We want it positive.
 113|So the bias must be greater than three. Exactly three is not enough: the sum is zero, and our rule says no at zero.
-114|And what did the line do? The slope does not know the bias, so the line did not turn. It only slid upwards.
-115|What to keep: the weights turn the line and the bias shifts it. Two knobs, each with its own work.
-201|Problem two. The stairway lamp that defeated the neuron: it lights when one of two switches is up, and not when both are up.
-202|We give the neuron a third clue: the first times the second. Can you find weights that succeed in all four cases?
-203|Then a harder question: a staircase with twenty switches, each of which flips the lamp. Is one neuron looking at the switches enough? Pause and try.
-204|The solution. We do not guess the weights. We write what each case demands, then read the answer.
-205|Case one: no switch is up. All inputs are zeros, so only the bias remains. The answer is no, so the bias is zero or less. We take minus one.
-206|Case two: the first alone. Its weight plus the bias is positive, so the weight is greater than one. We take two. The second is the same.
-207|Case four: both together. Two and two, minus one: three. And we want the answer no!
-208|Here the new clue goes to work. It speaks only when both switches are up together. We give it minus four, and the sum becomes minus one.
-209|We check: minus one, one, one, minus one. Four correct cases, with one neuron!
-210|And what happened in geometry? The four points lay in a plane, and no line could separate them. The third clue lifted one of them up.
-211|Now there is room between the two teams for a flat wall. We did not change the neuron. We changed what it sees.
-212|And the long staircase? Suppose that one neuron succeeds. We put eighteen switches down and do not touch them again.
-213|The input of each of these switches is zero, so it drops out of the sum. What is left is a neuron with two inputs that runs the stairway lamp!
+114|And what happened to the line? Its slope does not depend on the bias, so the line did not turn. It moved up and stayed parallel to its first position.
+115|To sum up the problem: the weights set the direction of the line, and the bias shifts it without turning it.
+201|Problem two: the lamp of the stairs, for which one neuron was not enough. It is lit if only one of the two switches is up, and it is off if both are up, or both are down.
+251|This function is called exclusive or.
+202|We give the neuron a third input: the product of the first and the second. Are there weights that give the right answer in all four cases?
+203|Then a harder question: the stairs have twenty switches, and each of them flips the state of the lamp. Is one neuron enough, if its inputs are these switches alone? Pause the video and try.
+204|The solution. We do not guess the weights. We write the condition of every case, then choose weights that satisfy all the conditions.
+205|Case one: no switch is up. All the inputs are zero, so the sum is the bias alone. The right answer is no, so the bias is zero or less. We take minus one.
+206|Case two: only the first switch is up. So its weight plus the bias must be positive, and the weight is greater than one. We take two. Case three is the same, for the second switch.
+207|Case four: both switches are up. Two and two, minus one: three. But the right answer is no, so we want a sum that is not greater than zero.
+208|Here the third input helps. Its value is one in this case, and zero in the other cases. We set its weight to minus four, and the sum becomes minus one.
+209|We calculate the four sums: minus one, one, one, minus one. All four answers are right, with one neuron!
+210|What does this mean in geometry? The four points were in one plane, and no straight line separates yes from no. The third input adds a new axis, and one point rises along it.
+211|In this three-dimensional space there is a plane that separates yes from no. We did not change the rule of the neuron; we changed its inputs.
+212|Now the twenty switches. Suppose that one neuron succeeds. We put eighteen switches down, and we do not change them after that.
+213|The input of each of these switches is zero, so its weight drops out of the sum. What is left is a neuron with two inputs, which gives the right answer for the lamp of the stairs!
 214|And in the first lecture we proved that this is impossible. So the assumption is wrong. That is what we had to show.
-215|Notice the trick. We did not solve a big problem. We found inside it a small problem whose answer we know.
-216|What to keep: when a neuron fails, do not ask about the weights alone. Ask: did we give it the right clue?
-301|Problem three. We teach a neuron the word "or". The answer is yes if at least one of the two inputs is one.
-302|We start from zero and go through the four cases in order, until a whole round passes without a mistake.
-303|How many mistakes will there be? And what does the ceiling say that we proved? Pause, and work it out by hand.
-304|The solution. We write the rule: if we are wrong, we add the example to the weights, with the sign of its right answer. The bias is the weight of an input that is always one.
+264|This method is called proof by contradiction.
+215|Notice: we did not solve the large problem directly. We reduced it to a small problem whose answer we know.
+216|To sum up the problem: if no suitable weights exist, the same neuron may succeed with other inputs. Choosing suitable inputs is called feature engineering.
+301|Problem three. We train a neuron on the OR function.
+351|The answer is yes if one of the two inputs is one, or if both are one.
+302|We begin with weights that are all zero. We go through the four cases in order, and repeat, until a whole round passes without a mistake.
+303|How many mistakes will there be? And what is the upper bound on the number of mistakes that we proved?
+353|Pause the video, and calculate by hand.
+304|The solution. We write the rule: when there is a mistake we add to the weights the example times its right answer, one or minus one. The bias is the weight of the constant input, whose value is always one.
 305|Round one. The first case: the sum is zero, so the answer is no. Correct. We do nothing.
-306|One and zero: the sum is zero, so it says no. The right answer is yes. This is the first mistake. We add the example: one, zero, one.
+306|One and zero: the sum is zero, so it says no. The right answer is yes. This is the first mistake. We add the example together with the constant input: one, zero, one.
 307|Zero and one: the sum is now one, from the bias alone. Yes, correct. The fourth gives two, correct.
 308|Round two. Back to the first: the sum is one, so it says yes. The right answer is no. This is the second mistake. We take one from the bias.
 309|One and zero: correct. Zero and one: the sum is zero. This is the third mistake. We add the example, and all the weights become one.
 310|Round three. The first case is wrong once more, so the bias goes back to zero. This is the fourth mistake. The rest is correct.
 311|Round four passes without a mistake. The learning is over: four mistakes, and the weights are one, one, zero.
-312|The meaning is beautiful: add the two inputs, and say yes if you find anything. That is exactly the word "or"!
-313|Now the ceiling: R squared over g squared. R is the length of the longest example: one, one, one. Its square is three.
-314|And g is the margin of the best arrow. We look for the shortest arrow whose mark on every example is one or more. Then the margin is one over its length.
-315|The first case demands a bias of minus one at most. The second and the third demand two weights, neither of them less than two.
-316|So the shortest arrow is two, two, minus one. Its length is the root of nine, which is three. The margin is one third.
-317|The ceiling is three times nine: twenty-seven. The mistakes were four. The proof promises that we never pass the ceiling, not that we reach it.
-318|What to keep: every correction repairs its own example and may spoil another. And still the road ends.
-401|We move to vectors. Problem four: the two lamps of the lemon. The red is five and one, the green is four and five.
-402|We want two colours. The first is thirteen and eleven, the second three and nine. How much do we take of each lamp? And can the screen show them? Try.
-403|The solution. We solve it once with letters, then put in the numbers. The target is t one and t two.
-404|We remove beta: multiply the first line by five, the second by four, and subtract. What is left is alpha times twenty-one.
-405|And we remove alpha: multiply the second by five and subtract the first. What is left is beta times twenty-one.
-406|The same number in both. It is delta, the area of the parallelogram between the two arrows. If it were zero, we could not divide.
+312|The meaning: the neuron adds the two inputs, and answers yes if the sum is greater than zero. This is the OR function.
+313|Now the upper bound: we divide R by g, then square. R is the length of the longest example: one, one, one. So its square is three.
+314|And g is the margin. We want the largest margin possible.
+364|We look for the shortest weight vector whose mark of correctness is one or more for every example. This mark is the right answer times the sum.
+365|If we divide this vector by its length it becomes a unit vector, and the smallest mark becomes one over its length. That is the margin. So the shorter the vector, the larger its margin.
+315|From case one: the bias is not greater than minus one. From cases two and three: each weight is not less than two.
+316|So the shortest vector is two, two, minus one. Its length is the root of nine, that is three. And the margin is one third.
+317|So the upper bound is three times nine: twenty-seven. And the mistakes are only four. The theorem guarantees that we do not exceed this bound; it does not say that we reach it.
+318|To sum up the problem: every correction brings its example closer to the right answer, and may spoil another example. Even so, the number of mistakes is bounded.
+401|We turn to vectors. Problem four is about the two lamps of the screen in the second lecture. The vector of the red lamp is five and one, and the vector of the green lamp is four and five.
+402|We want two colours. The first is thirteen and eleven, the second is three and nine. What is the brightness of each lamp? And can the screen show both of them? Try it.
+403|The solution. We solve with letters once, then put in the numbers. Alpha is the brightness of the red lamp, and beta is the brightness of the green lamp.
+453|The two components of the wanted colour are t one and t two. So we have two equations.
+404|We eliminate beta: we multiply the first equation by five and the second by four, and subtract. Alpha is left, times twenty-one.
+405|We eliminate alpha: we multiply the second equation by five, and subtract the first from it. Beta is left, times twenty-one.
+406|It is the same number in both cases. It is delta from the second lecture: the area of the parallelogram whose sides are the two vectors. If it were zero, we could not divide.
 407|The first colour. Sixty-five minus forty-four: twenty-one. So alpha is one.
 408|And fifty-five minus thirteen: forty-two. So beta is two. Both weights are positive, so the screen can show it.
 409|The second colour. Fifteen minus thirty-six: minus twenty-one. So alpha is minus one! And beta is two.
-410|A brightness of minus one for the red. No lamp does this. So the screen cannot show this colour.
-411|You may ask: is there no other recipe with positive weights? No. The two arrows are independent, so the address is unique. The proof has closed the door.
-412|In the laboratory there is a trick. We move the red to the side of the wanted colour. Three and five: eight. Nine and one: ten.
-413|And eight and ten is the green twice, exactly. So the two halves of the disc look the same.
-414|What to keep: the sign is not a detail of the calculation. It says what can be made and what cannot.
-501|Problem five. We took the average of the sevens to represent them. But why the average, and not some other seven that we choose?
-502|We want one point to represent a group of points. We measure its unfairness like this: the sum of the squares of its distances from all the points.
-503|Prove that the average is the least unfair of all points, in any number of dimensions. Pause and try.
-504|The solution. We call the average m, and the other point c. On the way from c to the example we pass through m.
-505|So the one arrow became a sum of two: from m to the example, and from c to m. We changed nothing. We added m and took it away.
-506|We square and open the brackets: the square of the first, the square of the second, and twice their dot product. Then we add over all examples.
-507|Look at the last term. The arrow from c to m is the same for all examples, so we take it out of the sum. What is left is the sum of the differences from the average.
-508|And the sum of the differences from the average is zero! That is the definition of the average: what is more here is less there. The whole term drops out.
-509|One line is left. The unfairness of c is the unfairness of the average, plus something never negative: the number of examples times the squared distance between c and the average.
-510|So every point other than the average is more unfair than it. The least is one point and no other. That is what we had to show.
-511|We tried it on five hundred sevens, with c a picture of an eight. We computed each side on its own, and they agreed.
-512|And the physicist smiles. This is the parallel axis theorem: a body turns most easily about the axis through its centre of mass.
-513|What to keep: the average is not a habit. It is the answer to a definite question: who is nearest to all of them together?
-601|The last problem is on the computer. We write the whole reader of Arabic digits, then break it, then repair it.
-602|Write a program that computes ten averages and chooses the nearest of them to each picture. Then move the pictures by three points. Pause and try.
-603|The solution in Python, line by line. We open the file of the training and the file of the test.
-604|Every picture becomes an arrow: seven hundred and eighty-four numbers in a row. We divide by two hundred and fifty-five, so that the ink lies between zero and one.
-605|This line is all the learning. For each digit we take its pictures alone and compute their average. Out come ten ghosts.
-606|And here is the answer: we subtract the picture from the ghosts, square, and add over the points. Then we ask: which ghost has the smallest number?
-607|We run it. Eighty-eight out of every hundred. A complete reader in six lines!
-608|Now we break it. We move the pictures of the test to the right, point after point.
-609|After three points: thirty-three. After five: eleven. It is as if it threw a die with ten faces.
+410|That is, the brightness of the red lamp would have to be negative, and this is impossible. So the screen cannot show this colour. It is outside its color gamut.
+411|You may ask: are there other weights, positive ones, that give the same colour? No. The two vectors are linearly independent, and the coordinates are unique, as we proved in the second lecture.
+412|And how do we measure a negative weight in the laboratory? We move the red lamp to the half of the circle that holds the wanted colour. Three and five: eight. Nine and one: ten.
+413|And eight and ten is the vector of the green lamp times two. So the colours of the two halves match.
+414|To sum up the problem: the sign of a weight has a meaning. A negative weight means that the screen cannot show this colour.
+501|Problem five. In the second lecture we let the average of the pictures of seven represent them all. Why the average, and not another picture?
+502|We want one point that represents a set of points. We measure the distance between it and every point. The error of the representation is the sum of the squared distances.
+503|Prove that this sum is smallest at the average, whatever the number of dimensions. Pause the video and try.
+504|The solution. We call the average m, the other point c, and the example x. We draw the vector from c to x.
+505|This vector is the sum of two vectors: from m to x, and from c to m. We added m and subtracted it, and the value did not change.
+506|We square and expand the brackets: the square of the length of the first, the square of the length of the second, and twice their inner product.
+556|Then we sum over all the examples.
+507|Look at the last term. The vector from c to m is the same for all the examples, so we take it out of the sum. What is left is the sum of the differences from the average.
+508|And the sum of the differences from the average is zero! For the sum of the examples equals their number times the average. So the whole last term drops out.
+509|So the sum at c is the sum at the average, plus the number of examples times the square of the distance between c and the average. This extra term is never negative.
+510|So the sum reaches its minimum at the average and nowhere else, which is what we wanted to prove.
+511|We tested the equation with the computer on five hundred pictures of seven, and took a picture of an eight as c. We calculated the two sides separately, and they agree.
+512|This equation has a name in physics: the parallel axis theorem.
+562|The sum that we calculated corresponds in physics to the moment of inertia.
+563|Among all parallel axes, this moment is smallest about the axis that passes through the centre of mass.
+513|To sum up the problem: the average is the point whose sum of squared distances to the examples is the smallest possible. That is why we chose it.
+601|The last problem is on the computer. We write a program that recognizes handwritten digits, then test it with shifted pictures, then improve it.
+602|Write a program that calculates the average of the pictures of every digit, and chooses for a new picture the nearest average. Then shift the test pictures by three pixels, and calculate the accuracy again. Pause the video and try.
+603|The solution in Python, line by line. We open the file of training pictures and the file of test pictures.
+604|Every picture becomes a vector of seven hundred and eighty-four numbers. We divide by two hundred and fifty-five, so the value of every pixel is between zero and one.
+605|This line is the whole training. For every digit we take its pictures alone, and calculate their average. We get ten averages.
+606|Then we calculate the answer: we subtract the picture from every average, square the differences, and add them up. This gives the squared distance. And we choose the nearest average.
+607|We run it. It is right for eighty-eight of every hundred pictures. And the whole program is seven lines!
+608|Now we shift the test pictures to the right, pixel by pixel, and calculate the accuracy every time.
+609|After three pixels: thirty-three out of a hundred. After five: eleven. A random choice between ten digits is right in ten out of a hundred.
 610|Why? We take the simplest example: a column of ink, four points wide and twenty high.
 611|We move it by one point. The ink leaves twenty points and enters twenty others. So the squared distance is forty.
-612|By two: eighty. By four: a hundred and sixty. Then the number stops, however far the column goes. There is no overlap left to lose.
-613|So the distance does not say that the shape is the same, nor in which direction it moved. It only says: not here.
-614|And the cure? It comes from physics too. We compute the centre of mass of the ink, and move every picture until its centre falls in the middle.
-615|We do this in the training and in the test. The reader comes back to eighty-eight, even if the pictures are moved by five points.
-616|But it cures the shift alone. Not the slant, and not the size. The deeper cure comes in lecture fifteen.
-617|What to keep: break your programs with your own hands. Whoever knows where a thing breaks has understood how it works.
-701|Six problems, and six tricks that work elsewhere. Begin with the definition. Write what each case demands. Work it out once by hand.
-702|Solve with letters first. Add something and take it away, so that what you are looking for appears. Then break the answer, to learn its limits.
+612|Two pixels: eighty. Four: one hundred and sixty. After that the number does not grow, however far the column moves, because the two columns no longer overlap.
+613|The shape did not change, and still the distance became large. This is because it compares every pixel with the pixel at the same position; it does not compare shape with shape.
+614|The solution comes from physics too. In every picture we calculate the centre of mass of the ink.
+664|Then we shift the picture until this centre lies in its middle.
+615|We do this for the training pictures and for the test pictures. The accuracy returns to eighty-eight, even if the pictures are shifted by five pixels.
+616|But this solution treats only the shift, not the slant of the writing and not its size. In the fifteenth lecture we build a neuron that does not care about the place.
+617|To sum up the problem: test your programs with hard examples. When we know where a program fails, we understand what it calculates.
+701|Six problems, and six methods that help in others. We begin with the definition. We write the condition of every case. We calculate once by hand.
+702|We solve with letters first. We add something and subtract it, so that what we are looking for appears. Then we test the solution with hard examples.
 703|In the file of every lecture there are more problems. They are yours, with their complete solutions.
-704|In lecture three we turn the arrows, stretch them and flip them, with nine numbers in a table. Until then.
+704|In the third lecture we rotate vectors, stretch them and reflect them, by multiplying by a table of numbers called a matrix.
+754|See you there.

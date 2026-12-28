@@ -3,7 +3,7 @@ import * as B from 'board'; import { setChain, wr, fade, pop } from 'kit'; impor
 export * from 'kit';
 export { SIM, YES, NO, WG, UU, BAD, OK, DARK, PAPER, INK, w, linT, pt, halo, neuron, plane2, cutLine, boundary, sides, rain, exam, bulb, sw, person, say } from '../../L01/scenes/kit.js';
 export { RL, GL, YEL, plane, vec, dash, digit, wmap, lemon, lamp, box } from '../../L02/scenes/kit.js';
-setChain([A`قراءة عَصَبون`, A`دليل جديد`, A`التعلّم باليد`, A`عنوان اللون`, A`لماذا المتوسّط؟`, A`برنامج يقرأ`]);
+setChain([A`حدّ القرار`, A`مدخل ثالث`, A`قاعدة التعلّم`, A`إحداثيّات اللون`, A`لماذا المتوسّط؟`, A`التعرّف إلى الأرقام`]);
 export const X = 1850;
 // the head of a problem: its number in a gold disc and its name
 export const head = (n, m, id) => { const k = pop(id, 'w1', .5); if (k > 0) { B.dot(1790, 190, 52 * k, K.y); num(n, 1790, 215, 78 * k, { al: 'c', c: '#22303a' }); } wr(m, 1705, 215, 88, id, 'w2', { c: K.y }); };
