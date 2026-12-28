@@ -1,49 +1,49 @@
-1|Six problems from the seventh and eighth lectures. A line looking for its place, and a mountain we go down in the fog.
-2|We start with three points and a sheet of paper. We end with a single line of code in which the descent turns into chaos.
+1|Six problems from the seventh and eighth lectures. The best line for the points, and gradient descent towards it.
+2|We start with three points and a sheet of paper. We end with a rule of a single line, whose motion is chaotic.
 3|The rule is the same: after every question pause the video and try on your own. Then we solve it together.
 101|The first problem. A plant whose height we measure every week. At the start one centimetre. Then four. Then four.
 102|We want the best straight line, the one that makes the mean squared error as small as possible.
 103|What is its slope? What is its bias? And how do we make sure that it really is the best? Pause and try.
 104|The solution. We start from the centre, because the best line passes through it. The mean of the weeks is one, and the mean of the heights is three.
 105|Then we measure everything from the centre. The weeks: minus one, zero, one. The heights: minus two, one, one.
-106|The numerator asks: do they grow together? We multiply each pair and add: two, zero, and one. Three.
-107|The denominator asks: how far apart are the weeks? One, zero, and one. Two. So the slope is three over two: one and a half.
+106|The numerator measures whether they grow together. We multiply each pair and add: two, zero, and one. Three.
+107|The denominator measures how far apart the weeks are. One, zero, and one. Two. So the slope is three over two: one and a half.
 108|And the bias brings the line back to the centre: three, minus one and a half. One and a half again.
 109|The meaning: the plant grows one and a half centimetres every week. And notice: the line does not pass through any of the points!
-110|Let us check it. We subtract the height from what the line says. The errors: a half, minus one, a half. Their sum is zero. This is the condition of the forces.
-111|We multiply each error by its week: zero, minus one, one. Zero again! This is the condition of the torques. The board is at rest.
-112|The loss at this line: a quarter and one and a quarter, over three. A half. Remember this number, for no line goes below it.
+110|Let us check it. We subtract the height from what the line says. The errors: a half, minus one, a half. Their sum is zero. So the derivative with respect to the bias is zero. This is the condition of the forces.
+111|We multiply each error by its week: zero, minus one, one. Zero again! So the derivative with respect to the weight is zero. This is the condition of the torques. The board is at rest.
+112|The loss at this line: a quarter and one and a quarter, over three. A half. Remember this number, for no line has a smaller loss.
 113|What to keep: move the origin to the centre, and only one fraction is left. And do not trust a line before you add up its errors.
-201|The second problem. The same plant, but we have forgotten the formula. So we go down in the fog.
+201|The second problem. The same plant, but we have forgotten the formula. So we reach the solution by gradient descent.
 202|We start from zero: weight zero, bias zero. And the learning rate eta is a quarter.
-203|Walk three steps with your pencil, and write the loss after every step. Then do it again with eta a half. Pause and try.
+203|Compute three steps with your pencil, and write the loss after every step. Then do it again with eta a half. Pause and try.
 204|The solution. Every step is a small table. What the line says, then the error, then the error times the week.
-205|The two slopes come from the seventh lecture. For the weight: twice the mean of error times week. For the bias: twice the mean error.
+205|The two derivatives come from the seventh lecture. With respect to the weight: twice the mean of error times week. With respect to the bias: twice the mean error.
 206|The first step. The line always says zero. So the errors are minus one, minus four, minus four. And the loss is eleven.
-207|The errors add up to minus nine, so the slope for the bias is minus six. Times the week: minus twelve, so the slope for the weight is minus eight.
+207|The errors add up to minus nine, so the derivative with respect to the bias is minus six. Times the week: minus twelve, so the derivative with respect to the weight is minus eight.
 208|The sign is negative, so we turn both parameters up. We multiply by a quarter: the weight is two, and the bias one and a half.
 258|So the weight and the bias are the two parameters.
 209|A single step, and the loss went from eleven to less than one!
-210|The second step. The errors: a half, minus a half, one and a half. We went a little too far, so both slopes became positive, and we go back. The loss is fifty-three hundredths.
-211|The third is a small step, because the slope has become small. Fifty-one hundredths. The bottom is a half. We are almost there!
-212|And now eta is a half. From the same place, with the same slope. The weight is four, and the bias is three.
-213|The loss is twenty and two thirds. We were at eleven! Then thirty-nine. Then seventy-five. We went down along the slope, and climbed the mountain.
-214|What to keep: the slope says which way, not how far. Between a quarter and a half there is a wall. So where is it?
-301|The third problem looks for it. Find the largest eta that does not explode, with a pencil only.
-302|Then change one thing in the table so that eta a half, which has just exploded, works. Pause and try.
-303|The solution. The wall is two over the largest curvature. So we write the curvature matrix.
+210|The second step. The errors: a half, minus a half, one and a half. We went a little too far, so both derivatives became positive, and we go back. The loss is fifty-three hundredths.
+211|The third is a small step, because the gradient has become small. Fifty-one hundredths. The smallest loss is a half. We are almost there!
+212|And now eta is a half. From the same start, with the same gradient. The weight is four, and the bias is three.
+213|The loss is twenty and two thirds. We were at eleven! Then thirty-nine. Then seventy-five. We went against the gradient, and still the loss grew.
+214|What to keep: the gradient gives the direction, not the length of the step. Between a quarter and a half there is a limit that we must not cross. It is called the stability limit.
+301|The third problem looks for this limit. Find the largest eta for which the loss does not explode, with a pencil only.
+302|Then change one thing in the table so that eta a half, which has just failed, works. Pause and try.
+303|The solution. The stability limit is two over the largest curvature. So we write the curvature matrix. It is called the Hessian.
 304|It holds three numbers: the mean of the week squared, the mean of the week, and one. All of them times two.
 305|Out come ten thirds, two, two, and two. Notice that the heights do not appear in it at all!
 306|We look for a direction that the matrix does not turn, but stretches lambda times. Lambda is the eigenvalue.
-307|Moving lambda to the other side says: after the subtraction, the matrix crushes an arrow to zero. So its determinant is zero.
+307|Moving lambda to the other side says: after the subtraction, the matrix turns a vector, one that is not zero, into zero. So its determinant is zero. And this vector is the eigenvector.
 308|We open the determinant, and get a quadratic equation. Its larger root is four point seven seven.
-309|So the wall is at forty-two hundredths. A quarter is below it, and a half is above it. This is what we saw!
-310|And what do we change? What tilts the valley is the number off the diagonal: the mean of the week. Let us make it zero.
-311|We count from the middle week: minus one, zero, one. The plant did not change. We only changed the calendar.
-312|So the matrix becomes diagonal: four thirds, and two. The largest curvature is two, so the wall is at one. And a half is now below it.
+309|So the limit is at forty-two hundredths. A quarter is below it, and a half is above it. This is what we saw!
+310|And what do we change? The number off the diagonal is what couples the weight to the bias: the mean of the week. Let us make it zero.
+311|We count from the middle week: minus one, zero, one. The plant did not change. We only changed where we start to count.
+312|So the matrix becomes diagonal: four thirds, and two. The largest curvature is two, so the limit is one. And a half is now below it.
 313|Even better. Eta times the curvature of the bias is one. So a single step, and it is in its place: three.
 314|And the distance of the weight is multiplied by a third every time. One, then one and a third. After four steps the loss is a half.
-315|What to keep: before you shorten your step, look at where you count from. The valley may be narrow because the zero is in the wrong place.
+315|What to keep: before you make eta smaller, look at where you count from. The curvature may be large because the zero is in the wrong place.
 401|The fourth problem. We found the height from the week. Now we find a plant, and want to know its age from its height.
 402|One says: we turn the same line around. Another says: no, we look for a new best line.
 403|Do we get the same line? And when do they agree? Pause and try.
@@ -52,9 +52,9 @@
 406|Had we turned the first line around, we would get two thirds. Not a half! Two different lines for the same points.
 407|Why? Because the question changed. The first makes the vertical errors small, the errors of the height. The second makes the horizontal ones small, the errors of the age.
 408|And how much do they differ? We multiply the two slopes. Out comes the square of the sum of products, over the two sums of squares.
-409|And this is the cosine of the angle between two arrows, squared! Here it is called the square of the correlation coefficient.
-410|We know from the second lecture that it is never larger than one. It equals one if the two arrows lie along one line, that is, if all the points fall on a line.
-411|For our plant it is three quarters. So each of the two lines is more careful than we expect. Each one leans its answer towards the mean.
+409|And this is the cosine of the angle between two vectors, squared: the vector of the weeks and the vector of the heights. Here the cosine itself is called the correlation coefficient.
+410|We know from the second lecture that it is never larger than one. It equals one if the two vectors lie along one line, that is, if all the points fall on a line.
+411|For our plant it is three quarters. So for each of the two lines the answer is closer to the mean than we expect.
 412|Galton saw this in people in 1886. The children of tall parents are tall, but on average less so than their parents. He called it regression to the middle.
 413|This is where linear regression got its name! And it is no force that pulls on people. The parents of tall children are also, on average, shorter than they are.
 414|What to keep: it is not enough to say the best line. Say: the best line to predict what?
@@ -66,30 +66,31 @@
 506|Read it: do not jump to the new number. Move towards it, a part of the way. The more you have seen, the smaller the part.
 507|Let us try. Six. Then half the way to two: four. Then a third of the way to seven: five. Then a quarter of the way to nine: six.
 508|And the notebook says: twenty-four over four. Six!
-509|And where is the mountain? The loss of one number is half the square of the difference. Its slope is the difference itself. So our rule is descent by dice, with eta one over k!
+509|And where is the gradient descent? The loss of one number is half the square of the difference. Its derivative is the difference itself. So our rule is stochastic gradient descent, with eta one over k!
 510|And what if we keep eta fixed at a half? We unfold the steps one after another.
-511|The last number has weight a half. The one before it a quarter. Then an eighth. A memory that fades! The distant past can hardly be heard.
-512|And which is better? These are measurements with mean three. The one who remembers everything calms down, and the forgetful one trembles.
-513|Then the truth suddenly changes to seven. The forgetful one catches up quickly, and the one who remembers everything is still at five!
-514|What to keep: if the world stands still, cool your step. If it changes, learn to forget.
-601|The last problem is for the computer. A mountain with two valleys: at one, and at minus one. Between them a small peak.
-602|One parameter, and we start from a half. Where does the walker end, for every eta?
-603|First find the wall with a pencil. Then draw with the computer all the places it visits after a long time. Pause and try.
-604|The solution. We differentiate: the slope is x cubed minus x. It is zero in three places: the peak and the two valleys.
-605|We differentiate once more. The curvature in the valley is two. So the wall is at one. At the peak it is minus one, so we escape from it.
-606|And the program? One line that repeats. We let it settle for four thousand steps, then record two hundred places.
-607|We draw. Below one, a single point: the bottom of the valley. As the pencil said.
-608|And above one? We expect it to explode. But it does not explode! It jumps between two places, for ever.
-609|Because this mountain is not a bowl. Whoever moves away from the bottom finds another curvature, which brings him back.
-610|Then the two places become four. Then eight. Then... look! A dust of points. And it jumps between the two valleys.
-611|This is gradient descent, with one parameter and without dice. And it has become chaos!
+511|The last number has the coefficient a half. The one before it a quarter. Then an eighth. So the effect of the old numbers almost disappears. It is called the exponential moving average.
+512|And which is better? These are measurements with mean three. The full mean comes close to it and settles, and the moving average keeps trembling.
+513|Then the true mean suddenly changes to seven. The moving average catches up quickly, and the full mean is still at five!
+514|What to keep: if what we measure is constant, make eta smaller with time. If it changes, keep eta constant.
+601|The last problem is for the computer. A loss function with two minima: at one, and at minus one. Between them a small peak. Physicists call it the double well.
+602|One parameter, x, and we start from a half. Where does the descent end, for every value of eta?
+603|First find the stability limit with a pencil. Then draw with the computer all the values that x passes through after a long time. Pause and try.
+604|The solution. We differentiate: the derivative is x cubed minus x. It is zero in three places: the peak and the two minima.
+605|We differentiate once more. The curvature at the minimum is two. So the stability limit is one. At the peak it is minus one, so we move away from it.
+606|And the program? One line that repeats. We let it run for four thousand steps, then record two hundred values.
+607|We draw. Below one, a single value: the minimum. As we computed with the pencil.
+608|And above one? We expect it to explode. But it does not explode! It jumps between two values, for ever.
+609|Because this function is not quadratic. If x moves away from the minimum, the curvature changes, and it brings x back.
+610|Then the two values become four. Then eight. This is called period doubling.
+660|Then... look! Values that never repeat. And x jumps between the two minima.
+611|This is gradient descent, with one parameter and without randomness. And its motion has become chaos!
 612|But is it really chaos? At eta two we can prove it. We write x as the square root of two, times the cosine of an angle.
 613|The step becomes three x, minus twice the cube. We substitute, and out comes an equation we know: the cosine of three times the angle.
-614|Every step multiplies the angle by three! So a small difference between two walkers grows three times, then nine, then twenty-seven.
-615|Two walkers, one millionth apart. They walk together for eleven steps. And at the twelfth they part!
-616|This is the butterfly of the weather from the fifth lecture. And a little above two, the walker runs away for ever.
-617|What to keep: the wall says when we leave the bottom. It does not say where we go after it.
-701|Six problems, and six tricks. Start from the centre. Write the loss after every step. Change the calendar before you shorten the step.
-702|Ask: the best line for what? Learn when to forget. And do not trust a step whose wall you have not computed.
+614|Every step multiplies the angle by three! So a small difference between two starts grows three times, then nine, then twenty-seven.
+615|Two starts, one millionth apart. They stay together for eleven steps. And at the twelfth they part!
+616|This is the butterfly effect from the fifth lecture. And if eta is even a little above two, x runs away to infinity.
+617|What to keep: the stability limit says when we leave the minimum. It does not say what happens after that.
+701|Six problems, and six tricks. Start from the centre. Write the loss after every step. Move the origin before you make eta smaller.
+702|Ask: the best line to predict what? Keep eta constant if what you measure is changing. And compute the stability limit before you choose the step.
 703|In the file of every lecture there are more problems, with complete solutions.
 704|In the ninth lecture we pay an old debt: why the square, of all things? And how does the neuron say "maybe"? See you then.
