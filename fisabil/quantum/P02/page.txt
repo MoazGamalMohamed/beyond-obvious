@@ -1,0 +1,28 @@
+title | مسائل محلولة 2: كيف نكشف التشابك في جهاز مغلق؟ | Solved problems 2: how do we detect entanglement in a closed device?
+question | جهاز مغلق كُتب عليه «أزواج بِل». فكيف نعرف أنّ أزواجه متشابكة، وما الذي يفسد التشابك، وهل ينجح جهاز مخادع في اختباراتنا؟ | A closed device says "Bell pairs". How do we know that its pairs are entangled, what spoils entanglement, and can a cheating device pass our tests?
+lectures | 5 6 7
+needs | المحاضرات الخامسة والسادسة والسابعة | Lectures 5, 6 and 7
+result | إذا لم نجد ارتباطًا في اتّجاه، فقد يظهر في اتّجاه آخر: لا نستنتج الاستقلال من قياس واحد | If there is no correlation in one direction it may show up in another: one measurement does not prove independence
+result | الأمانة من ثلاثة اتّجاهات قياس، وإذا زادت على النصف فالزوج متشابك | Three directions of measurement give the fidelity, and above one half the pair is entangled
+result | عدد الأزواج التي تصل معًا بالمصادفة نحسبه قبل التجربة، من عدد النقرات وطول النافذة الزمنيّة | The number of pairs that arrive together by chance can be calculated before the experiment, from the click rate and the time window
+result | التفاعل بين الكيوبتين يحدّد سرعة البوّابة، فالنبضة الأقوى وحدها تفسد الشرط | The interaction between two qubits limits the speed of the gate: a stronger pulse alone destroys the condition
+result | يعود التداخل إذا قسنا أثر الطريق في اتّجاه لا يدلّ عليه، ثمّ قسمنا النتائج | The interference returns if the trace of the path is measured in a direction that does not tell the path, and the outcomes are then divided
+result | جهاز بلا تشابك ينجح في شاهد التشابك، ويقف عند S = 2 في اختبار بِل | A device without entanglement passes the entanglement witness, and stops at S = 2 in Bell's test
+code | برنامج يختبر الأجوبة العشرة من غير أن يستعمل قوانين الحلول: معادلة شرودنغر، وقياسات تُختار نتائجها بالقرعة | A program that tests the ten answers without the formulas of the solutions: the Schrödinger equation, and measurements whose outcomes are drawn by lot
+chapter | جهاز مغلق وعشر مسائل | A closed device and ten problems
+chapter | أين يظهر التشابك؟ | 1. Where does entanglement show up?
+chapter | كم في الزوج من التشابك؟ | 2. How much entanglement is in the pair?
+chapter | نقيس في اتّجاه ثالث | 3. Measuring in a third direction
+chapter | أزواج بالمصادفة | 4. Pairs by chance
+chapter | بوّابة مستعجلة | 5. A gate in a hurry
+chapter | الهدف يغيّر كيوبت التحكّم | 6. The target changes the control qubit
+chapter | الممحاة الكمّيّة | 7. The quantum eraser
+chapter | جهاز يخدعنا | 8. A device that cheats
+chapter | كم محاولة تكفي؟ | 9. How many trials are enough?
+chapter | لعبة بثلاث محطّات | 10. A game with three stations
+chapter | ماذا بقي معنا؟ | What stays with us
+ref | W. Tittel, J. Brendel, H. Zbinden, N. Gisin, Violation of Bell inequalities by photons more than 10 km apart, Phys. Rev. Lett. 81, 3563 (1998). | https://doi.org/10.1103/PhysRevLett.81.3563
+ref | D. M. Zajac et al., Resonantly driven CNOT gate for electron spins, Science 359, 439 (2018). | https://doi.org/10.1126/science.aao5965
+ref | M. O. Scully, K. Drühl, Quantum eraser: a proposed photon correlation experiment, Phys. Rev. A 25, 2208 (1982). | https://doi.org/10.1103/PhysRevA.25.2208
+ref | S. Storz et al., Loophole-free Bell inequality violation with superconducting circuits, Nature 617, 265 (2023). | https://doi.org/10.1038/s41586-023-05885-0
+ref | N. D. Mermin, Quantum mysteries revisited, Am. J. Phys. 58, 731 (1990). | https://doi.org/10.1119/1.16503

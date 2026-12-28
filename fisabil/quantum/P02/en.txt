@@ -1,0 +1,126 @@
+1|Suppose that a closed device arrives in our laboratory. Its maker wrote on it: Bell pairs come out of this device. And we cannot open it.
+2|We press the button, and two qubits come out. One goes to the first station, the other goes to the second. Then we measure them, and all we see is a zero or a one at each station.
+3|By calculation we will answer three questions. How do we know that the pair is entangled? What spoils entanglement in the laboratory? And can a cheating device pass our tests?
+4|This is the second session for solving problems, with ten problems on lectures five, six and seven. We start with easy tests, and arrive at a test that no outcomes written in advance can pass.
+5|The rule is the same as before: after every question, pause the video and try the solution on paper. Then continue, and compare your solution with ours.
+101|Problem one. We measure many pairs from the device in the direction z. The two outcomes agree in half of the cases and differ in the other half. So the two qubits seem to be independent.
+102|Then the maker of the device tells us the four amplitudes: three of them are one half, and only the amplitude of one one is minus one half. In Lecture 5 we learned that the entanglement of this state is complete.
+103|Which measurement shows it? We want one direction for each qubit, such that the two outcomes always agree.
+104|The solution. We read the table row by row. The first row is the state of the second qubit if the outcome of the first is zero. It has two equal amplitudes, so this is the state plus.
+105|The second row is its state if the outcome of the first is one. It has one half and minus one half, so this is the state minus.
+106|A measurement in the direction z does not tell plus from minus. In both cases we find zero or one equally often. That is why we saw no correlation.
+107|The direction x does tell them apart. So we measure the first in the direction z and the second in the direction x. That is, we apply Hadamard to the second, and then measure.
+108|We check this by calculation. Hadamard on the second qubit works in each row by itself: it puts the sum of the two amplitudes in the first column and their difference in the second, and divides by the root of two.
+109|In the first row the sum is one and the difference is zero. In the second row the sum is zero and the difference is one. The table becomes the Bell pair! And the two outcomes always agree.
+110|So the maker of the device was not far wrong. Between his pairs and the Bell pair there is one gate on the second qubit. And a local gate does not change the amount of entanglement.
+111|In short: if we find no correlation in one direction, we do not conclude that the qubits are independent. The correlation may show up in another direction.
+201|Problem two. For another device, we know how the pair is made. For the first qubit the probability of zero is three quarters, and of one it is one quarter. The target is in the state zero. Then the CNOT gate acts.
+202|How much entanglement is in this pair? And how long is the Bloch vector of each qubit alone?
+203|And does the entanglement witness of Lecture 6 detect it?
+204|The two amplitudes at the start are the roots of the probabilities: root three over two, and one half. The gate flips the target if the first is one. So the two amplitudes come to stand on the diagonal: with zero zero, and with one one.
+205|The amount of entanglement is twice the determinant. Here the determinant is the product of the two diagonal amplitudes: root three over four. So the amount of entanglement is root three over two, which is 0.87.
+206|We know that the square of the amount of entanglement plus the square of the length of the Bloch vector equals one. The first is three quarters, so the second is one quarter. The length is one half.
+207|We check this. The component along z is the probability of zero minus the probability of one: three quarters minus one quarter, one half. There is no horizontal component, because the two states of the other qubit are orthogonal.
+208|Now the witness. In the direction z the two outcomes always agree, so the correlation coefficient is one.
+209|In the direction x we apply Hadamard to both. If the outcomes agree we add the two amplitudes, if they differ we subtract one from the other, and we divide by two.
+210|We square, and take the probability that they agree minus the probability that they differ. Only twice the product of the two amplitudes is left: root three over two. This is the amount of entanglement itself!
+211|So the sum of the two coefficients is 1.87. It is larger than one, so the witness detects the entanglement.
+212|The physical meaning: a coin can produce the agreement in z alone. What goes beyond one comes from the interference of the two terms.
+213|In short: if the two amplitudes are positive and stand on the diagonal only, the correlation coefficient in x is the amount of entanglement. We read it directly from the outcomes.
+301|Problem three. In Lecture 6 we left a question open. The correlation coefficient was 0.6 in z and 0.3 in x. The sum is less than one, and we did not know whether the pair is entangled.
+302|Now we measure in the third direction, y. We find a correlation coefficient of minus 0.4.
+303|Do we know now that it is entangled? And what is the fidelity of the pair, that is, the probability to find it in the state of the Bell pair?
+304|First we ask: what does the Bell pair itself give? One in z, and one in x. And in y, minus one: the two outcomes always differ.
+305|The reason is that each outcome in the direction y has a state with i or minus i in it. If the outcomes agree, the term one one is multiplied by the square of this number, which is minus one. So one term cancels the other.
+306|The notes of Lecture 6 contain the proof of this law: the fidelity is one, plus the coefficient of z, plus the coefficient of x, minus the coefficient of y, all divided by four.
+307|We test it. For the Bell pair we find four over four, which is one. For the coin we have one in z and zero in the other two directions, so the fidelity is one half.
+308|Then we put in our numbers: one, plus 0.6, plus 0.3, plus 0.4. The sum is 2.3. We divide by four, and the fidelity is about 0.58.
+309|The fidelity of a pair without entanglement never exceeds one half. So this pair is entangled!
+310|Why one half? If the two qubits are independent, their amplitude for the Bell pair is an inner product of two states, divided by the root of two. This product does not exceed one, so the square does not exceed one half.
+311|In short: every new direction gives us new information. If two directions are not enough, we measure in the third.
+401|Problem four. What spoils entanglement in the laboratory? We return to the Geneva experiment of Lecture 5. The visibility of the fringes was 85 percent. Then the researchers subtracted pairs that had arrived together by chance, and it became about 95.
+402|In each village the detector clicks 39,500 times a second. About two thirds of these clicks come from the detector itself, with no photon arriving.
+403|We count two clicks as a pair if they fall together into a short time window: 0.55 nanoseconds. And we count for thirty seconds.
+404|How many pairs do we count by chance? And how many real pairs were there with them?
+405|We take one click in the first village. The probability that a click of the second falls together with it is the number of clicks per second, multiplied by the length of the window. We find two in a hundred thousand.
+406|In thirty seconds the first detector clicks about 1.2 million times. We multiply this by the probability, and find about 26 pairs. This is called an accidental coincidence.
+407|The number of these pairs does not depend on the phase. They add the same number to the largest value and to the smallest value. The difference between them stays, the sum grows, and so the visibility falls.
+408|So we divide the visibility before the subtraction by the visibility after it, and get the share of the real pairs: 89 percent. The accidental ones are 11 percent. They are 26, so there are about 215 real pairs.
+409|We can test this understanding. In a second experiment they added a beam splitter: half of the real pairs were lost, and the accidental ones did not change. So we expect a visibility of 77 percent. They found about 78!
+410|This number matters. In Lecture 7 we learned that Bell's inequality needs a visibility above 71 percent. With more accidental coincidences we could not have violated it, although the pairs are entangled.
+411|In short: we calculate the number of accidental coincidences before the experiment, from the number of clicks and the length of the window. The shorter the window, the fewer they are.
+501|Problem five. Now we want to make the pair ourselves, with two electrons in a chip of silicon. The second has two frequencies: f0 if the first is zero, and f1 if it is one. In this chip they differ by one million cycles per second.
+502|We send a pulse with the frequency f1. How long must it be, to flip the second qubit if the first is one, and to leave it as it was if the first is zero?
+503|And what happens if we are in a hurry, and make it 100 nanoseconds long?
+504|If the first is one, this is resonance. The Bloch vector of the second qubit turns from pole to pole with the Rabi frequency. The duration is that of half a turn.
+505|If the first is zero, the pulse does not match the frequency of the second. Then the vector d has two components: the Rabi frequency in the horizontal plane, and the difference of the two frequencies along z. Its length is the frequency of the rotation.
+506|And this is the idea: in this case we do not prevent the rotation, we make it one full turn in the same time. The second qubit returns to the state from which it started.
+507|So we want the length of the vector d to be twice the Rabi frequency. By the theorem of Pythagoras, the square of the frequency difference is then three times the square of the Rabi frequency.
+508|So the Rabi frequency is the difference divided by the root of three, about 580 thousand cycles per second. Half a turn takes about 870 nanoseconds.
+509|Now we hurry. To arrive in 100 nanoseconds, the Rabi frequency must be five million. That is five times the frequency difference. The vector d becomes almost horizontal, whether the first is zero or one.
+510|So the second qubit flips with a probability of 96 percent, even if the first is zero! No condition is left in the gate, and without a condition there is no entanglement.
+511|But a long pulse does harm as well. The longer it lasts, the larger the trace that the two qubits leave in their surroundings, and the smaller the entanglement between them.
+512|In short: the interaction between the two qubits limits the speed of the gate. We cannot speed it up with a stronger pulse alone.
+601|Problem six. We apply the CNOT gate. The first qubit is in the state plus, and the target is now in the state minus.
+602|Do the two qubits become entangled? And which of them changes its state? Some of you may say: the target, because the gate never flips the control qubit.
+603|We write the four amplitudes. In each row: one half, and minus one half. Then the gate swaps the two amplitudes in the second row only. The second row becomes: minus one half, and one half.
+604|The product of the diagonal is one quarter, and the other product is one quarter too. The determinant is zero, and there is no entanglement.
+605|So we can separate the table. Each row holds the state minus, so the state of the target has not changed. The second row is the first row multiplied by minus one, so the state of the first has become minus.
+606|What changed is the control qubit! It started in the state plus and ended in the state minus.
+607|Why? If we flip the digit of a target in the state minus, its state stays the same and a minus sign appears in front of it. The sign appears only when the first qubit is one, so it is a relative phase of the first qubit. This is called phase kickback.
+608|We see it in the measurement. If we measure the first qubit in the direction z, we find half and half, as before the gate. If we measure it in the direction x, we find that it has flipped every time.
+609|This idea is the basis of the first quantum algorithm that we will study, in Lecture 13: we compute a function in the target, and read the result from the phase of the first qubit.
+610|In short: in the direction z the first qubit controls the second. In the direction x the second controls the first. And the gate is one and the same.
+701|Problem seven. In Lecture 5 we saw the interference of the pair: the share of agreement changes with the phase. Now we add a third qubit that carries a trace of the path.
+702|The state has two terms. In the first all three are zeros, in the other all three are ones, and between the terms there is a relative phase. We apply Hadamard to the first and the second, then measure them.
+703|What is the probability that their outcomes agree? And can we bring the interference back after it has disappeared?
+704|The third qubit tells the terms apart: zero with the first, one with the other. So the two terms do not interfere. The probability of agreement is one half, whatever the phase, even if we never measure the third.
+705|Now we measure the third in the direction x, instead of z. Its outcome does not point to either of the terms. If it is zero, the two terms stay as they were. If it is one, a minus sign appears between them.
+706|Then we divide the outcomes of the first and the second into two lists, by the outcome of the third. In the first list the probability of agreement is one plus the cosine of the phase, over two. The interference is completely back!
+707|In the second list it is one minus the cosine of the phase, over two. When agreement grows in one list it falls in the other. Their average is always one half, so we do not see the interference before we divide.
+708|This is called the quantum eraser, because we removed what tells the path.
+709|Did we change what had happened before? No. We can measure the third an hour after the others, and no outcome that we wrote down changes. What changed is how we divide the list.
+710|Can the owner of the third qubit send a message in this way? No. The complete list does not change, whatever they do. And we can divide it only after their outcomes have reached us.
+711|In short: the interference disappears if a trace of the path remains anywhere. It comes back if we measure the trace in a direction that does not tell the path, and then divide the outcomes.
+801|Problem eight. We return to the closed device. Suppose that its maker cheats us, and that there is no entanglement in it at all. The device sends one and the same vector to both stations; we call it lambda. Its direction is random each time.
+802|The outcome is written in it in advance: if its component along the direction of the measurement is positive, the outcome is plus one, and if it is negative, the outcome is minus one.
+803|What is the correlation coefficient if the angle between the two measurement directions is theta? What does the number S become? And do we detect the cheat?
+804|We draw a circle with all the possible directions of the vector. The first measurement direction divides it into two halves: in one half the outcome is plus, in the other it is minus. The second direction does the same.
+805|The angle between the two dividing lines is theta. So the outcomes differ in two arcs, each with the angle theta. The probability to differ is theta over 180 degrees.
+806|The correlation coefficient is one minus twice this probability. So the graph is a straight line: one at zero, zero at ninety degrees, and minus one at 180.
+807|These are the values of the Bell pair itself at these three angles! And more: the device passes the entanglement witness, because the outcomes always agree in z and in x. The witness assumes that we measure two qubits, and here there is no qubit at all.
+808|But the cheat shows up between these angles. At 45 degrees the device gives one half, and the Bell pair gives 0.71.
+809|So the number S is three halves plus one half, exactly two. The device reached the limit of the cards and did not pass it. The Bell pair reaches 2.83.
+810|Bell's test assumes nothing about what is inside the device. It is enough to choose the measurement directions at random, and to make sure that the two stations do not communicate.
+811|In short: before we trust a test, we ask what it assumes. The fewer the assumptions, the stronger the test.
+901|Problem nine. In the Zurich experiment the number S was about 2.07. This is a small excess. How many trials do we need, so that nobody can say it is chance?
+902|We use the language of success. The best cards succeed in 75 trials out of 100. We demand an excess over this of five times the standard deviation.
+903|How many trials do we need in Zurich? How many would we need if S reached Tsirelson's bound? And how precise must the measurement directions be?
+904|The probability of success is one half plus S over eight. We find about 76 percent. The excess over 75 is less than one in a hundred: about nine in a thousand.
+905|We calculated the standard deviation of a share in the previous session: the root of the probability of success times the probability of failure, divided by the root of the number of trials. The first root is 0.43 here.
+906|We multiply it by five and set it equal to the excess. The root of the number is then about 230, and the number about 54,000. In Zurich they made more than a million.
+907|At Tsirelson's bound the excess is about ten in a hundred, eleven times larger. So the number falls by a factor of about 120, and 440 trials are enough!
+908|And the directions? Suppose the second station made a mistake, and both its directions turned together by 25 degrees. We add the four cosines, and find Tsirelson's bound multiplied by the cosine of the error of the angle.
+909|S becomes 2.56, still larger than two! It falls to two only if the error reaches 45 degrees. So the test does not need very precise directions.
+910|In short: the smaller the excess, the more trials we need. If it falls to one half, we multiply the number of trials by four.
+931|Problem ten. Is there a faster test? We take a device that sends three qubits in the GHZ state to three stations.
+932|In every trial we choose at random one of four settings: x at all three stations, or x at one and y at the other two. The stations succeed if the product of the outcomes is plus one for the first setting, and minus one for the three others.
+933|What is the largest probability of success for cards? And if the stations succeed in every trial, after how many trials does the probability that cards could do this fall below one in a million?
+934|In Lecture 7 we proved that cards cannot satisfy all four settings. But they can satisfy three: we write plus one everywhere, except for the outcome of y at the third station, which is minus one.
+935|So the largest probability of success for cards is three quarters. The GHZ state succeeds always, if the devices are perfect.
+936|The trials are independent, so we multiply the probabilities: three quarters by itself, once for every trial.
+937|After ten successful trials, six in a hundred is left for the cards. After twenty, three in a thousand. After forty-nine, less than one in a million!
+938|So this test is much faster. But three entangled qubits are harder to prepare. And the devices of a laboratory are not perfect, so not every trial succeeds, and we return to the calculation of the average, as in the previous problem.
+939|In short: we do not judge a device by one trial. We calculate the probability that a cheating device reaches the same outcomes, and then add trials until it is very small.
+961|We test our solutions by computer, as we did in the previous session. Every program repeats the experiment step by step and counts the outcomes, and does not know the laws that we used.
+962|Our calculation is in the first column, the result of the computer in the second. They agree in all the problems.
+963|We return to the three questions. How do we know that the pair is entangled? We measure it in more than one direction. A coin can produce the agreement in one direction.
+964|And what spoils entanglement? Clicks that arrived together by chance, a gate that is faster than the interaction allows, and a trace that tells the path.
+965|And does a cheating device pass? It passes the easy tests. In Bell's test the number does not exceed two on average, whatever is inside.
+966|We keep four ideas for other problems. The first: we read the table row by row. Each row is the state of the second qubit after we measure the first.
+967|The second: two terms interfere if no trace is left that tells them apart.
+968|The third: a sign may appear in one qubit although the gate acted on the other. The state belongs to the whole pair.
+969|The fourth: we ask about every test: what is the best that a device without entanglement can do? Then we look for results that go beyond it.
+970|The notes of the three lectures contain twenty-four problems, each with its complete solution. Solve as many as you can, then compare.
+971|In Lecture 8 we use the Bell pair for something new. With it we will move the state of a qubit from the ground to a satellite, and we will not copy it!
+972|See you next time.
