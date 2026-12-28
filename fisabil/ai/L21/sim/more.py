@@ -1,9 +1,9 @@
 """more.py OUT.json : two checks of the deeper pages of Lecture 21.
-1 two meanings: one look with the real arrows of Lecture 17 (arrows17.json: a few words, learned from Arabic Wikipedia, text CC BY-SA), before any learning (W = 1, arrows of length 1, score = cosine). How near is the arrow of 'eye / spring' to other words, alone and in two sentences?
-2 turning instead of adding: q(t) = R_t q, k(s) = R_s k. The score must know only s - t, and no arrow may change its length."""
+1 two meanings: one attention step with the real vectors of Lecture 17 (vectors17.json: a few words, learned from Arabic Wikipedia, text CC BY-SA), before any learning (W = 1, vectors of length 1, score = cosine). How near is the vector of 'eye / spring' to other words, alone and in two sentences?
+2 rotating instead of adding: q(t) = R_t q, k(s) = R_s k. The score must depend only on s - t, and no vector may change its length."""
 import json, os, sys
 import numpy as np
-X = {w: np.array(v) / np.linalg.norm(v) for w, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'arrows17.json'), encoding='utf-8')).items()}; R = {}
+X = {w: np.array(v) / np.linalg.norm(v) for w, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vectors17.json'), encoding='utf-8')).items()}; R = {}
 near = lambda v, w: float(X[w] @ v / np.linalg.norm(v)); WHO, TO = 'عين', ('البصر', 'العينين', 'ينابيع', 'مياه', 'رئيسا')
 def look(words):
     A = np.array([X[w] for w in words]); t = words.index(WHO); a = np.exp(A @ A[t]); a /= a.sum(); return A[t] + a @ A

@@ -1,5 +1,5 @@
-"""depth.py OUT.json : looks stacked on looks, before any learning. How alike do the words become? Mean cosine between the arrows of 12 words, 40 random networks.
-'pure' = the arrow is replaced by what it read; 'added' = what it read is added to the arrow."""
+"""depth.py OUT.json : layers after layers, before any learning. How alike do the words become? Mean cosine between the vectors of 12 words, 40 random networks.
+'pure' = the vector is replaced by the output; 'added' = the output is added to the vector."""
 import json, sys, torch
 from net import Attend
 torch.manual_seed(0); torch.set_grad_enabled(False); d, n, L, S = 64, 12, 12, 40; R = {}

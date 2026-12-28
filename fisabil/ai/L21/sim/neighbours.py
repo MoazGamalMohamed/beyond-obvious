@@ -1,5 +1,5 @@
-"""neighbours.py OUT.json : every word must say who stands before it and who stands after it (one table reads both answers from its arrow).
-Texts of 12 different names out of 30. Without places, one head, two heads (same d, so the same number of weights). Share of right answers on 1000 new texts."""
+"""neighbours.py OUT.json : for every name the network must give the previous and the next one (one matrix reads both answers from its vector).
+Texts of 12 different names out of 30. Without positional encoding, one head, two heads (same d, so the same number of weights). Share of right answers on 1000 new texts."""
 import json, sys, torch, torch.nn.functional as F
 from concurrent.futures import ProcessPoolExecutor
 from net import Net

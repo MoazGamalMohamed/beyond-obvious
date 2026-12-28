@@ -1,16 +1,16 @@
-title | كلّ كلمة تسأل: الانتباه الذاتيّ | Every word asks: self-attention
-question | كيف تقرأ كلّ كلمة كلّ الكلمات معًا؟ ومن يخبرها بالترتيب؟ وهل تكفي نظرة واحدة؟ | How does every word read all the words at once? Who tells it the order? And is one look enough?
-needs | الانتباه من المحاضرة العشرين، وأسهم الكلمات من السابعة عشرة | Attention from Lecture 20, word arrows from Lecture 17
-result | كلّ كلمة تسأل وتجيب في خطوة واحدة، ونضيف ما سمعته ولا نستبدل، وإلّا ذابت الكلمات في سهم واحد بعد نظرتين | Every word asks and answers in one step, and we add what it heard instead of replacing, or the words melt into one arrow after two looks
-result | المكان ساعة: الخطوة دوران، والجداء لا يعرف إلّا المسافة | The place is a clock: a step is a turn, and the product knows only the distance
-result | رأس واحد لا يجيب عن سؤالين، ورأسان بعدد الأوزان نفسه يجيبان بلا خطأ | One head cannot answer two questions; two heads with the same number of weights answer both without error
-result | لغز الحقيبة والسيّارة: 50 من مئة بنظرة واحدة، ومئة من مئة بنظرتين | The riddle of the bag and the car: 50 in a hundred with one look, all with two looks
+title | كيف تفهم الشبكة الجملة؟ الانتباه الذاتيّ | How does a network read a sentence? Self-attention
+question | كيف يعتمد متّجه الكلمة على كلّ كلمات الجملة؟ وكيف يعرف الانتباه ترتيبها؟ وهل تكفي طبقة واحدة؟ | How can the vector of a word depend on all the words of its sentence? How does attention know their order? And is one layer enough?
+needs | الانتباه من المحاضرة العشرين، والتضمين من السابعة عشرة، والدوران من الثالثة | Attention from Lecture 20, the embedding from Lecture 17, rotations from Lecture 3
+result | في الانتباه الذاتيّ، لكلّ كلمة استعلام ومفتاح وقيمة، ونحسب النواتج كلّها معًا. ونجمع الناتج إلى متّجه الكلمة، وإلّا تساوت اتّجاهات المتّجهات بعد طبقتين | In self-attention every word has a query, a key and a value, and all outputs are computed together. We add the output to the vector of the word; otherwise all vectors point in one direction after two layers
+result | ترميز الموضع بالجيب وجيب التمام: الانتقال بين موضعين دوران، والجداء الداخليّ لا يعتمد إلّا على المسافة | Positional encoding with sine and cosine: going from one position to another is a rotation, and the dot product depends only on the distance
+result | رأس واحد لا يعطي الاسم السابق والاسم التالي معًا، ورأسان بعدد الأوزان نفسه يعطيانهما بلا خطأ | One head cannot give both the previous and the next name; two heads with the same number of weights give both without error
+result | مثال الحقيبة والسيّارة: 50 جوابًا صحيحًا من كلّ مئة بطبقة واحدة ورأس واحد، والمئة كلّها بطبقتين | The example of the bag and the car: 50 right in a hundred with one layer and one head, all hundred with two layers
 contents | النصّ الكامل مع خمس مبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with five theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
-code | الانتباه الذاتيّ متعدّد الرؤوس مكتوبًا من المعادلات، ولعبة الجيران، والشبكة التي حلّت لغز الحقيبة | Multi-head self-attention written from the formulas, the game of the neighbours, and the network that solved the riddle of the bag
-chapter | اللغز: من الكبيرة؟ | The puzzle: which one is big?
-chapter | كلّ كلمة تسأل | Every word asks
-chapter | من يخبرها بالترتيب؟ | Who tells it the order?
+code | الانتباه الذاتيّ متعدّد الرؤوس مكتوبًا من المعادلات، وتجربة الاسم السابق والتالي، والشبكة التي تجد الاسم الذي يعود إليه الضمير | Multi-head self-attention written from the formulas, the experiment of the previous and the next name, and the network that finds the name a pronoun refers to
+chapter | اللغز: أيّتهما الكبيرة؟ | The puzzle: which one is big?
+chapter | الانتباه الذاتيّ | Self-attention
+chapter | ترميز الموضع | Positional encoding
 chapter | رؤوس كثيرة | Many heads
-chapter | نظرتان | Two looks
-chapter | الحساب | The bill
+chapter | طبقتان | Two layers
+chapter | التكلفة | The cost
 chapter | السبّورة كلّها | The whole board

@@ -1,79 +1,82 @@
 1|The bag did not fit in the car, because it was big. Which one is big?
 2|The bag! Now we change one word. The bag did not fit in the car, because it was small. Which one is small?
-3|The car! The word "it" did not change, nor its place. But its meaning moved from the bag to the car.
-4|This is an exam that researchers wrote for machines. Easy for us, and it puzzled them for years.
-5|And the arrow we gave to a word is not enough. It is one arrow, in every sentence. We want a word that looks around, then decides what it means.
-6|So we have three questions. How does every word read all the words?
-7|Who tells it the order?
-8|And is one look enough?
-101|What do we want now? That every word knows its sentence.
-102|In the last lecture there was one who asked, and many drawers. Today every drawer asks!
-103|Think of a meeting around a table. Every guest has three things: a question in mind, a badge on the chest, and a piece of news for whoever asks.
-104|A word is like the guest. From its arrow we make a query, a key and a value, with three tables. The same tables for all the words.
-105|Then every word asks the whole sentence, and itself too. This is called self-attention.
-106|We write them all in one table. Every row is a word that asks, every column a word that answers. And every row sums to one.
-107|And this is yesterday's equation itself. But the question became a table of questions, and the answer a table of answers.
-113|Before we go on, let us count rows and columns. The table of questions: a row for each word, and d columns. We multiply it by the table of keys, and d disappears. A square table remains: every word with every word.
-114|Then we multiply by the values, and the table comes back as it went in: the same rows, the same columns. This matters. What comes out of one look can go into the next.
-108|Then the word adds what it heard to its arrow. It does not forget itself, it adds.
-115|With this we pay a debt from Lecture 17. Every word had one arrow, however many its meanings. The Arabic word for eye is the eye of the child, and it is the spring of water too.
-116|Now it goes in with one arrow and comes out with two. If it hears the child it leans towards sight, and if it hears the water it leans towards the spring. The meaning is no longer in the dictionary alone. It is in the sentence.
-109|And we tried forgetting. Every word leaves its arrow and takes the average. After only two looks, all the words had become one arrow!
-110|Like hot tea in a cold room. Whoever always takes the average ends up like the neighbours.
-111|And notice: no word waits for a word. The memory reads a thousand words in a thousand steps, one after another. Here it is one step, for all of them together.
-112|In 2017 researchers removed the memory altogether, and kept the looking. The title of their paper: Attention is all you need.
-201|What do we want now? To pay the debt of the order.
-202|Change the seats around the table. Every guest hears the same news, and leaves with the same answer. The sum does not know the seats.
-203|So let us write the place on the word. Every place has an arrow, and we add it to the arrow of the word.
-204|Which arrow? If we wrote the number of the place, the thousandth place would be a huge number that buries the word under it.
-205|Look at the clock. Three small hands, and they write every moment of the day! The fast one tells the near apart, the slow one tells the far apart.
-206|So we give every place a clock. It has many hands, and every hand turns at its own speed. For every hand we write two numbers: the sine and the cosine. This is called positional encoding.
-207|And why a clock? Because a step is a turn. From the third place to the fourth, or from the hundredth to the next, the hands turn by the same angle.
-208|So "the one before me" is a question written with one table, good for every place.
-211|The proof is from the school book. The sine of the sum of two angles is a mixture of the sine and the cosine of the first. The numbers of the mixture know only the second angle: how far we stepped, not where we were.
-209|And the product of two places? The cosine of the difference between the angles. So it knows only the distance.
-210|A physicist knows this from waves. The phase alone is not measured. What is measured is the difference of phase.
-212|From here comes a newer idea. We do not add the clock to the arrow. We turn the question by the angle of its place, and the key by the angle of its place. What remains when we multiply them?
-213|The difference alone! If both arrows turned together, the angle between them would not change. This is how many open models write the place today.
-301|What do we want now? To ask two questions at once.
-302|A game. Twelve names in a row. And each one must say: who is before me? And who is after me?
-303|First we took the clocks away. Nine in a hundred. Guessing!
-304|And we put the clocks back. Who is after me? A hundred in a hundred. And who is before me? Twelve in a hundred. It learned one side and forgot the other!
-305|Because a look is an average. If it looks half here and half there, it comes back with a mixture of two names, and does not know which is the first.
-306|And the proof is short. For the one before me to win, its weight must be larger. And for the one after me to win, its weight must be the larger. Both cannot be.
-307|So the remedy is to divide. We cut the arrow into two pieces, and every piece has its own question and keys. Every piece is called a head.
-308|Like two reporters at the same event, each with a question. Then we put the two answers side by side, and a last table reads them.
-309|And the result? A hundred in a hundred, for both questions. And with the same number of weights! We added nothing. We only divided.
-311|In the paper of the transformer the arrow has five hundred and twelve numbers, and eight heads with sixty-four each. Eight different looks for about the cost of one.
-310|And this is the map of the two heads. One always looks one step back, the other one step ahead. They shared the work by themselves.
-312|In a real model researchers examined what the heads do. They found a head that looks from the object to its verb, and a head that looks from the pronoun to its owner. Nobody had explained the rules of grammar to them.
-401|What do we want now? To solve the riddle of the bag.
-402|We made thousands of sentences like it, from sixty things. And we ask the network at the word "it": who is meant?
-403|With one look and one head: about fifty in a hundred. Like tossing a coin!
-404|And the reason is clear. It wrote its question before hearing anyone. So it does not know that the last word of the sentence is "big". Then whom should it ask about?
-405|So let it look twice. We put a layer on top of a layer. And in the second, every guest has already heard something.
-406|A hundred in a hundred! And on pairs of things it had never seen together.
-407|And see how. In the first look, the bag looked at the word "big". So it carried a mark: I am the one.
-408|And in the second, the word "it" looked at the one with the mark. And if we say "small", the eye goes to the car.
-409|And let us be fair. Our sentences are one mould. And things are numbers for the network. It learned the rule, and it does not know what a bag is.
-410|And the real exam was passed only by large models, with tens of looks.
-501|What do we want now? To see the bill.
-502|Every word with every word. A thousand words: a million scores. Ten thousand: a hundred million.
-503|So the work grew, and the waiting vanished. It is a good bargain, because computer cards do thousands of products at the same moment.
-506|Is this more than the work of a memory? The memory multiplies by the square of the length of the arrow, once for each word. Attention multiplies by the square of the length of the text, once for each number in the arrow. So as long as the text is shorter than the arrow, attention is cheaper.
-504|But something is missing. Attention carries and mixes. Who thinks about what was heard?
-505|And two looks solved a riddle. So how do we put a hundred looks on top of one another without the tower falling?
+3|The car! The word "because it" did not change, nor did its place in the sentence. But the pronoun in it now refers to the car, not to the bag.
+4|This is an example from a test that researchers wrote for computer programs. It is easy for us, and it stayed hard for them for years. In English it is called the Winograd schema.
+5|In Lecture 17 every word had a vector.
+9|It is the same vector in every sentence, and that is not enough here. We want a vector that changes with the words of the sentence.
+6|So we have three questions. How can the vector of a word depend on all the words of the sentence?
+7|How does attention know the order of the words?
+8|And is one layer of attention enough?
+101|What do we want now? A vector for every word that depends on its sentence.
+102|In the last lecture the query came from the text we write, and the keys and values from the text we had read. Today there is one text, and the queries, the keys and the values all come from it.
+104|From the vector of each word we compute three vectors: the query, the key and the value. We use three matrices of weights, the same ones for all the words.
+105|Then for each word we compute the attention to all the words of the sentence, the word itself among them. This is called self-attention.
+106|We write the weights in one matrix. Every row is for the query of a word, and every column is for the key of a word. The sum of every row is one.
+107|This is the attention equation of the last lecture, written with matrices. The queries are the rows of a matrix, the keys are the rows of a matrix, and so are the values. Each row of the output is a vector for one word.
+113|Let us count rows and columns. The matrix of queries has a row for each word, and d columns. We multiply it by the transpose of the matrix of keys. We find a square matrix: a score for every word with every word.
+114|Then we multiply by the matrix of values. The output has the shape of the input: the same number of rows and the same number of columns. So the output of one layer can be the input of the next.
+108|We do not put the output in place of the vector of the word: we add it. So the meaning of the word itself stays in the new vector.
+115|Here we pay a debt from Lecture 17. Every word had one vector, however many its meanings. The Arabic word «عين» has one vector in "the eye of the child", and also in "the spring of water".
+116|Now the vector changes with the sentence. In the sentence of the child it becomes more similar to the word "sight". In the sentence of the water it becomes more similar to the word "springs". We computed this from the vectors of Lecture 17, without any new training.
+109|What if we put the output in place of the vector, and did not add? We computed this in networks that had not been trained. After only two layers, the vectors of all the words pointed in one direction!
+110|Because a weighted average makes differences smaller, as the differences of temperature between bodies in contact get smaller until they are equal. In English it is called rank collapse.
+111|And notice: the recurrent network reads a thousand words in a thousand steps, because every step waits for the one before it. But self-attention we compute for all the words at the same time.
+112|In 2017 researchers removed the recurrent network altogether, and kept the attention. The title of their paper: Attention is all you need.
+201|What do we want now? That attention knows the order of the words.
+202|If we change the order of the words, the order of the outputs changes with it, and the output of each word stays as it is. A sum does not depend on the order of its terms. In English this is called permutation equivariance.
+203|So let us add to the vector of each word a vector for its position in the sentence.
+204|Which vector? If we wrote the number of the position in it, then at the thousandth position it would be much larger than the numbers of the word. We want small numbers that tell all the positions apart.
+205|A clock has three hands, and each has its own speed. The fast hand tells moments that are close apart, and the slow one tells moments that are far apart. The three angles fix the time.
+206|We do the same with the position t. We choose several values of the angular frequency omega. For each frequency we write two numbers: the sine of the angle omega t, and its cosine. This is called positional encoding.
+207|What is the use of this? Going from a position to the next is a rotation by the angle omega. From the third to the fourth, or from the hundredth to the next: the angle is the same.
+208|So one rotation matrix gives the vector of the previous position, whatever the position is. And the network can learn it.
+211|The proof comes from the rule for the sine of a sum of two angles. We write it as a linear combination of the sine and the cosine of the first. Its coefficients depend only on the second angle: on the displacement, not on the position.
+209|And the dot product of the vectors of two positions? At each frequency we find the cosine of the difference between the two angles. So it depends only on the distance between the two positions.
+210|We know this from waves. When two waves meet, the intensity depends on the phase difference between them, not on the phase of each wave alone.
+212|In a method from 2021 we do not add the vector of the position. We rotate the query by the angle of its position, and we rotate the key by the angle of its position. What does their product depend on?
+213|Only on the difference of the two positions. If both vectors turn by the same angle, the angle between them stays as it is. Many models use this method today. In English it is called rotary position embedding.
+301|What do we want now? That a word takes from two different words in the same layer.
+302|We test this with a clear experiment. Twelve names in a row. For each name we ask for the previous name and the next name.
+303|First, without positional encoding. The accuracy: nine in a hundred. That is the accuracy of a random choice among eleven names.
+304|Then we added positional encoding. The next name: a hundred in a hundred. The previous name: twelve in a hundred. The network learned one of the two answers, and did not learn the other!
+305|Because the output is an average. If the weight is one half on the previous name and one half on the next, the output holds the average of the two names, and nothing in it shows which one came before.
+306|The proof is short. For the answer about the previous name to be right, its weight must be the larger one. For the answer about the next name to be right, its weight must be the larger one. The two conditions cannot hold together.
+307|So the remedy is to divide the vectors. We make the query two parts, and the key and the value too, and we compute the attention in each part alone. Each part is called a head. This is multi-head attention.
+308|Then we put the outputs of the two heads side by side, and multiply by a matrix of weights, which the network learns too.
+309|The result: a hundred in a hundred, for both answers! And the number of weights did not change. We divided the same vector, and added no numbers to it.
+311|In the paper of 2017 the vector has five hundred and twelve numbers, and there are eight heads with sixty-four numbers each. The cost is about the cost of one head that holds all the numbers.
+310|This is the matrix of weights in each head. In one of them the largest weight is on the previous name. In the other it is on the next name. We did not fix the work of each head ourselves.
+312|In a well-known language model researchers examined the weights of the heads. In one of them the largest weight of the object is on its verb, in eighty-seven cases of every hundred.
+313|In a second head the largest weight of the pronoun is on the name it refers to, in about sixty-five cases. And the model was not trained on the rules of grammar.
+401|What do we want now? To know whether one layer is enough. We test it with the example of the bag.
+402|We made thousands of sentences like it, from sixty names of things. We read the answer from the vector of the word "because it": to which name does the pronoun refer?
+403|With one layer and one head, the accuracy is about fifty in a hundred. That is the accuracy of a random choice between two names!
+404|The reason: the query of the word "because it" is computed from its own vector alone, so it does not depend on the adjective at the end of the sentence. The output then holds two names and an adjective, and nothing links the adjective to one of them.
+405|So let us put a second layer after the first. Its queries and keys come from the outputs of the first layer, and these outputs depend on the sentence.
+406|A hundred in a hundred! And the test sentences hold pairs of names that never came together in training.
+407|These are the weights. In the first layer, the largest weight of the word "bag" is on the word "big". So the vector of the bag now depends on the adjective.
+408|In the second layer, the largest weight of the word "because it" is on the bag. If we write "small", it is on the car.
+409|This experiment has a limit. All our sentences have one form. The network learned the rule of this sentence, and did not learn what a bag is or what a car is.
+410|As for the real test, only large models succeeded in it, with tens of layers.
+501|What do we want now? To compute the cost of self-attention.
+502|We compute a score for every word with every word. So for a thousand words: a million scores. For ten thousand: a hundred million.
+503|So the number of operations grows, but none of them waits for another. And a graphics processing unit performs thousands of multiplications at the same time.
+506|Let us compare with the recurrent network. At every word it multiplies the hidden state by a matrix: d squared, times the number of words n. For the scores of attention: n squared, times d. So as long as the text is shorter than d, computing the scores costs less.
+504|One thing is missing. The output of attention is a weighted average of the values. Where is the nonlinear function that we apply to the vector of each word?
+505|Two layers were enough for our example. So how do we put a hundred layers, one after another, so that training stays possible?
 601|This is the whole board. And we return to our three questions.
-602|How does every word read all the words? Each has a query, a key and a value, and all ask all, in one step.
-603|And who tells it the order? A clock on every word. A step is a turn, and the product knows the distance.
-604|And is one look enough? No. Two questions need two heads. And a question that waits for an answer needs two looks.
-605|And the thread that joins them: a word does not carry its meaning with it. It asks its neighbours for it.
-606|We open the ledger of debts. Who tells it the order: paid. And one debt waits: how do we build a tower of looks?
-607|Close the notebook now. Three questions from memory.
-608|First: why do we write the place with a clock, not with a number?
-609|Second: why does one head not know who is before it and who is after it together?
-610|Third: why did the riddle of the bag need two looks?
-611|If you answered them in your own words, the lecture is yours. If you stumbled, you know which minute to go back to.
-612|In the file of the lecture are all the proofs, problems with solutions, and the program of the network that solved the riddle of the bag.
-613|And in the next lecture: we build the transformer piece by piece. The last letter in the name of the most famous model.
-614|Until then, measure the bag before you buy the car. See you.
+602|How does the vector of a word depend on all the words of the sentence? By self-attention. Every word has a query, a key and a value, and we compute all the outputs together.
+603|How does it know the order of the words? By positional encoding. The dot product of two positions depends only on the distance between them.
+604|Is one layer enough? No. If a word takes from two words, we need two heads. And if the query must depend on other words, we need two layers.
+605|The idea that joins this: every word has a vector that changes with its sentence. We compute it from all the words of the sentence.
+606|In the ledger of debts: how attention knows the order of the words. We have paid it. And a new debt: how do we put a hundred layers so that training stays possible? For Lecture 22.
+607|Answer from memory. Why do we write the position with sine and cosine, and not with its number?
+608|Because their numbers do not grow with the position. And because going from one position to another is a rotation that depends on the distance alone.
+609|Why is one head not enough for the previous name and the next name together?
+610|Because each of the two answers needs its own weight to be the larger one. In one head the two conditions cannot hold together.
+611|And why did the example of the bag need two layers?
+612|Because the query in the first layer does not depend on the adjective. The second layer starts from vectors that do depend on it.
+613|With the lecture comes its file: all the proofs, the program of self-attention, and the problems with their solutions. Change the number of heads, and draw the weights of each head.
+614|In the next lecture we join all of this and build the transformer.
+616|It is the letter T in the name GPT.
+615|Until then, write a sentence with a pronoun in it. Then change one word, so that the pronoun refers to another name. See you.
