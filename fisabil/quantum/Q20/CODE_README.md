@@ -25,7 +25,7 @@ The closed formulas (rotation law, bound of the counting, width of the walk, lin
 |---|---|---|
 | p = 0.0112, probability after 7 steps | 0.9996 | sin^2(15 theta), difference below 1e-13 |
 | N = 1024, M = 100, T = 64: outcomes 6, 58, 57, 7 | 0.224, 0.224, 0.183, 0.183 | the same; together 0.81, at least 8/pi^2 |
-| T = 256: error in 81 % of the runs | counting 0.76 key, random drawers 24 | below 12.0; 24.9 |
+| T = 256: error in 81 % of the runs | counting 0.76 key, random drawers 24 | below 7.6; 24.9 |
 | three steps from place 0, direction 0 | 1/8, 1/8, 5/8, 1/8 | the same |
 | width after 100 steps | quantum 54.1, random 10.0 | 54.1, 10 |
 | width with the direction measured in every step | 10.1 | 10 |
