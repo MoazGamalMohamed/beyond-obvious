@@ -1,16 +1,16 @@
-// kit.js: Lecture 7's logic chain, its colours (measured = blue, the line and what it predicts = gold, knobs = orange, error = red) and the drawings its pages share: Hubble's plot, springs, a galaxy, a telescope
+// kit.js: Lecture 7's logic chain, its colours (measured = blue, the line and what it predicts = gold, parameters = orange, error = red) and the drawings its pages share: Hubble's plot, springs, a galaxy, a telescope
 import * as B from 'board'; import { setChain, wr, pop, fade } from 'kit'; import { K, M, A, q, on, put, line, arrow, dot, ring, rrect, poly, alpha, group, lerp, cl, num, clip } from 'board'; import SIM from 'sim';
 export * from 'kit'; export { SIM };
 export { BAD, OK, PAPER, INK, w, X, code, plot } from '../../L05/scenes/kit.js';
 export { person, say } from '../../L01/scenes/kit.js';
 export { mat, curve, fogland } from '../../L04/scenes/kit.js';
 import { plot } from '../../L05/scenes/kit.js';
-setChain([A`ثلاث قطع`, A`ماذا يختار المربّع؟`, A`الحلّ`, A`جدول هابل`, A`هل نثق؟`, A`المسطرة`]);
+setChain([A`ثلاثة عناصر`, A`اختيار الخسارة`, A`الحلّ`, A`بيانات هابل`, A`هل نثق بالخطّ؟`, A`الخطأ النظاميّ`]);
 export const DA = K.c, LI = K.y, KN = K.o, ER = K.r;
 export const HUB = SIM.hub.map(h => [h[1], h[2]]), BEST = [SIM.w, SIM.b], VM = 373.125, RM = .911375;
 // Hubble's plot: distance in 10^6 parsecs, velocity in km/s; o.n = how many points are there, o.lab = names of the axes
 export const GX = [[0, M`0`], [.5, M`0.5`], [1, M`1`], [1.5, M`1.5`], [2, M`2`]], GY = [[0, M`0`], [500, M`500`], [1000, M`1000`]];
-export const hub = (x, y, W, H, o = {}) => { const F = plot(x, y, W, H, [-.08, 2.2, -400, 1300], { gx: o.bare ? [] : GX, gy: o.bare ? [] : GY, z: o.z ?? 48, p: o.p ?? 1 }); if (o.lab !== 0 && !o.bare) { put(A`البعد {m|\Cy{r}} (مليون فرسخ)`, x + W / 2, y + H + 128, 54, { al: 'c', c: K.s, p: o.p ?? 1 }); put(A`السرعة {m|\Cy{v}} (كم في الثانية)`, x, y - 26, 54, { al: 'l', c: K.s, p: o.p ?? 1 }); }
+export const hub = (x, y, W, H, o = {}) => { const F = plot(x, y, W, H, [-.08, 2.2, -400, 1300], { gx: o.bare ? [] : GX, gy: o.bare ? [] : GY, z: o.z ?? 48, p: o.p ?? 1 }); if (o.lab !== 0 && !o.bare) { put(A`البعد {m|\Cy{r}} (مليون فرسخ فلكيّ)`, x + W / 2, y + H + 128, 54, { al: 'c', c: K.s, p: o.p ?? 1 }); put(A`السرعة {m|\Cy{v}} (كم في الثانية)`, x, y - 26, 54, { al: 'l', c: K.s, p: o.p ?? 1 }); }
   const n = o.n ?? 24; HUB.forEach(([a, b], i) => { const k = cl(n - i); if (k > 0) dot(F.X(a), F.Y(b), (o.r ?? 13) * k, o.c || DA, { a: o.a ?? 1 }); }); return F; };
 export const fitline = (F, w, b, o = {}) => clip(F.x, F.y, F.W, F.H, () => line([[F.X(F.r[0]), F.Y(w * F.r[0] + b)], [F.X(F.r[1]), F.Y(w * F.r[1] + b)]], { c: LI, w: 9, ...o }));
 export const spring = (x, y0, y1, o = {}) => { const n = 9, d = y1 - y0, s = o.s ?? 13; if (Math.abs(d) < 4) return; line([[x, y0], ...Array.from({ length: n * 2 }, (_, i) => [x + (i % 2 ? s : -s), y0 + d * (.1 + .8 * (i + .5) / (n * 2))]), [x, y1]], { c: o.c || ER, w: o.w ?? 5, a: o.a ?? 1 }); };

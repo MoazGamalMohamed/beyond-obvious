@@ -1,106 +1,112 @@
-1|1929, on a mountain in California. In front of Edwin Hubble are twenty-four spots of light. For each spot, two numbers: its distance and its speed.
-2|He put the points on paper. Scattered, as if someone had spilled them. Then he drew one line among them.
-3|The line said: the farther the galaxy, the faster it moves away from us. And physicists read in it that the universe is expanding!
-4|But the same line said something else. The age of the universe: two billion years. And the Earth that Hubble stands on is four and a half billion years old!
-5|Did he draw a bad line? No. Today we repeat his calculation from his table, and his own number comes out. It was the best line for those points.
-6|So how can the line be the best line, and the answer be wrong by a factor of about seven?
+1|1929, in an observatory on a mountain in California, the astronomer Edwin Hubble gathered the data of twenty-four galaxies. For each galaxy, two numbers: its distance from us and its speed.
+2|He drew each galaxy as a point: its distance on the horizontal axis, its speed on the vertical axis. The points are scattered, and they do not all lie on one line. So he looked for the straight line closest to them.
+3|The meaning of this line: the farther the galaxy, the faster it moves away from us. From this, physicists concluded that the universe is expanding.
+4|From the same line we calculate the age of the universe, and we find two billion years. But the Earth is four and a half billion years old. How can the Earth be older than the universe?
+5|Did Hubble make a mistake in calculating the line? No. Today we repeat his calculation from his data and find the number he published. It was the best line for those points.
+6|So how can the line be the best line for the data, while the age calculated from it is about seven times too small?
 7|Today we ask three questions. First: what is a learning problem made of?
 8|Second: which line is the best, and how do we find it?
 9|Third: when do we trust it, and when not?
-10|This is the simplest model of the course. But the large models are trained with the very same three pieces.
-101|What do we want now? To turn Hubble's story into a problem that a machine can solve. Three pieces are enough.
-102|The first piece: the data. A table of twenty-four rows. In each row an input and a target. The input is the distance, the target is the speed.
+10|This is the simplest model of the course. But we shall ask the same questions about the large models too.
+101|What do we want now? To put what Hubble did in the form of a learning problem. Every learning problem has three elements: the data, the model and the loss.
+102|The first element: the data. Twenty-four examples, and each example is a galaxy. In each example an input and a target. The input is the distance, and the target is the speed.
 103|The unit of distance is a million parsecs. Light needs more than three million years to cross it.
-104|The speed we know from the colour of light. An ambulance sounds lower as it moves away, because its waves are stretched. So is light: its colour shifts to the red. A redshift.
-105|A negative speed means that the galaxy is approaching. Five in the table approach us, among them our neighbour Andromeda.
-106|The second piece: the model. It is a function with parameters. Multiply the distance by a weight, add the bias, and out comes the predicted speed. We put a hat on it, so that we do not confuse it with the measured one.
+104|We measure the speed from the light of the galaxy. Start with an example from sound: an ambulance moving away from us. The wavelength that reaches us grows, so we hear a lower sound. This is called the Doppler effect.
+105|A negative speed means that the galaxy is approaching. In the data, five galaxies approach us, among them our neighbour Andromeda.
+106|The second element: the model. It is a function with parameters. Multiply the distance by the weight, add the bias, and we get the predicted speed. We put a mark over its symbol to tell it from the measured speed.
 156|The two parameters here are the weight and the bias.
-107|It is the neuron of Lecture 1, without a threshold. And here the weight has a meaning: how much the speed grows with every million parsecs. The bias is the speed at distance zero.
-108|The third piece is one number that says how wrong we are. Start with one point: predicted minus measured. This is the residual.
-109|How do we gather twenty-four errors into one number? First idea: add them as they are.
-110|That is a trap! A positive error erases a negative one. Look at this flat line: its errors add up to zero, and it knows nothing about distance!
-111|So we square every error and take the average. A square is never negative. And twice the error costs four times as much. Its name is the mean squared error.
-112|Any number of this kind, measuring the error of the whole model, is called the loss function.
-113|Data, model, loss. And all of learning is one line: find the parameters that make the loss as small as possible.
-201|What do we want now? To understand what the square chooses. So take a model simpler than a line: one number for all points.
+107|This is the neuron of Lecture 1 without the threshold: its output is the sum itself. Here the weight has a physical meaning: how much the speed grows whenever the distance grows by a million parsecs. And the bias is the speed at distance zero.
+108|The third element is the loss: one number that measures the error of the model. Start with one galaxy. The error is the predicted speed minus the measured speed. In statistics it is called the residual.
+109|How do we summarise twenty-four errors in one number? First idea: take their sum.
+110|That does not work. A positive error cancels a negative one. Look at this horizontal line: its errors add up to zero, although it gives all galaxies the same speed, whatever their distance.
+111|So we square every error, then take the average. A square is never negative, so no error cancels another. And if the error doubles, its square becomes four times larger. As in Lecture 4, its name is the mean squared error.
+112|The function that measures the error of the whole model by one number is called the loss function.
+113|Data, model, loss. And learning means finding the parameters that make the loss as small as possible.
+201|What do we want now? To know how the choice of the loss affects the result. So take a model simpler than a line: one number for all measurements.
 202|Five measurements: one, two, two, three, and twelve. Which single number represents them?
-203|Write the loss and differentiate. The derivative is twice the average error. Set it to zero, and the number is the mean: four.
-204|If we use the absolute value instead of the square, the error without its sign, we get the number that stands in the middle: two. It is called the median.
-205|Look at the faraway number. It pulled the mean towards it, and the median did not move. So the choice of the loss is not a small detail. It decides the answer.
-206|Now a picture from physics. A straight board, and from every point a vertical spring to the board. The farther the board is from a point, the harder that spring pulls.
-207|The energy of a spring grows as the square of its stretch. So the sum of the squares is the energy of all the springs! And the best line is the place where the board comes to rest.
-208|When is a body in equilibrium? When the forces add up to zero and the torques add up to zero. Two conditions, and we have two parameters. Remember them, for they are about to come out of the derivative.
-301|What do we want now? To know where the board comes to rest, as an equation.
-302|Change the bias alone. All predictions rise together by the same amount. The derivative is twice the average error. Set it to zero. This is the condition on the forces!
-303|Change the weight alone. A far point rises more, in proportion to its distance. So each error is multiplied by its distance before we average. Set it to zero. This is the condition on the torques!
-304|The first condition gives us a present. The average prediction equals the average measurement. So the line passes through the centre of the points: the average distance and the average speed.
-305|Move the origin to the centre and measure everything from there. One parameter is left: the slope.
-306|Put it in the second condition and solve. The slope is a fraction. On top: the sum of the deviation of the distance times the deviation of the speed. Below: the sum of the squared deviation of the distance.
-307|What does it say? The top asks: do they grow together? If they do, the term is positive; if they oppose each other, negative. Its average is called the covariance.
-308|The bottom asks: how spread out are the distances? Its average is called the variance.
-309|If all points are at one distance, the denominator is zero and the slope is not determined. That makes sense: whoever stands in one place cannot know how the mountain slopes.
-310|Try it by hand. Three points with centre two, two. The top is one, the bottom is two. So the slope is a half and the bias is one.
-311|Check. The errors: a half, minus one, a half. Their sum is zero. Multiply each error by its distance: a half, minus two, one and a half. Zero again! The board is in equilibrium.
-312|One objection remains. The derivative is zero at a minimum, and also at a maximum. Who guarantees that we are at the minimum? Move the line to any other line and see.
-313|The new error is the old one plus the difference between the two lines. Square it: the old squared, the difference squared, and a mixed term between them.
-314|The difference between two lines is itself a line: a constant plus a number times the distance. And the two conditions say that each of these against the errors gives zero. The mixed term disappears!
-315|What remains is the old loss plus squares. So every move raises the loss. And the proof is Pythagoras once again.
-365|So the loss surface is one bowl, with one minimum. A function with this shape is called a convex function.
-316|Legendre published it in 1805, to find the orbits of comets. He called it the method of least squares.
-401|What do we want now? To take Hubble's table and get his number.
-402|Put the twenty-four rows into the equation. The slope: 454. Every million parsecs adds 454 kilometres per second to the speed.
-403|The bias is minus 41. It is small beside the typical size of an error: the root of the loss, 223.
-453|So the line almost passes through us: distance zero, speed zero.
-404|Now ask the automatic differentiation program of Lecture 6, which never saw our equation: what are the two derivatives of the loss here? Zero and zero. We are at the minimum.
-405|But Hubble's paper says 465. Close to our number, but not our number. And in this course we do not accept the word "close".
-406|Open the paper. Hubble was not standing still! The Sun carries us along at hundreds of kilometres per second. So part of the speed we measure is our own.
-407|So he added three parameters to the model: the velocity of the Sun in the three directions. What multiplies them we know from the place of the galaxy in the sky.
-408|Now each galaxy has four features, and we have four parameters. We write all predictions in one line: the data matrix times the weight vector.
-409|How do we solve for four parameters? With geometry. All measured speeds are one vector, and we draw it as an arrow. All predictions are another vector.
-410|Everything the model can say is a linear combination of the columns of the matrix. So it lies in their span: a flat ground.
-460|The vector of measured speeds rises above it. Where is the nearest point to it on the ground? Straight below: its orthogonal projection!
-411|So the error vector is perpendicular to every column of the matrix. And perpendicular means that the dot product is zero. We write it for all columns at once.
-412|Rearrange, and out come four equations in four unknowns. They are called the normal equations.
-413|Notice: the two conditions of the board are the same thing. The simple line has two columns: the column of ones gives the condition on the forces, the column of distances gives the condition on the torques.
-414|Now write down the place of every galaxy in the sky, and solve. 465! The number printed in the paper.
-415|His average size of the error is 150. Ours is 150. After nearly a century, the same table says the same thing.
-501|What do we want now? To know how far to believe this line. We have three tests and a warning.
-502|The first test: what if Hubble had seen other galaxies? We have only these. So we draw twenty-four rows from the same table at random, with replacement. So some repeat, and some are missing. And we draw the line anew.
-503|We repeat this thousands of times. It is called the bootstrap.
-504|All the lines go up! But the slope swings: ninety of every hundred are between 340 and 580. The rise is firm, the number is approximate.
-505|The second test is harder: a point the line has never seen. A galaxy faster than anything in the table. The line said it is eight million parsecs away, four times the farthest point it had.
-506|They estimated its distance in another way and found about seven. The model said something about what it had not seen, and was not far off. This is the difference between memorising and learning.
-507|The third test: look! Anscombe made these four tables in 1973. The same slope, the same bias, the same loss.
-508|And these are their pictures. A cloud. A curve. A line spoiled by one point. And a column carried by a single point. The numbers are not enough. Always draw!
-509|Why can one point do all this? Remember the board. Whoever pulls far from the centre has the larger torque. Like a door handle: the farther it is from the hinge, the easier the push.
+203|Take the mean squared error and calculate its derivative. We find twice the average error. Set it to zero, and the best number is the mean: four.
+204|If we take the absolute value of the error, its size without the sign, then the best number is the one in the middle when we put the measurements in order: two. It is called the median.
+205|The last measurement, twelve, is an outlier. If we removed it, the mean would become two, and the median would not change. So the choice of the loss changes the result.
+206|Now a picture from physics. A straight board stands for the line, and between each point and the board there is a vertical spring. The force of the spring is proportional to its stretch. This is Hooke's law.
+207|The energy stored in a spring is proportional to the square of its stretch. So the sum of the squared errors is proportional to the energy of all the springs. And the best line is the equilibrium position: the position in which this energy is as small as possible.
+208|When is a rigid body in equilibrium? When the sum of the forces is zero and the sum of the torques is zero. Two conditions, and we have two parameters. We shall now find these same two conditions by differentiation.
+301|What do we want now? An equation that gives us the best line: the value of the weight and the value of the bias.
+302|Change the bias alone. All predictions grow together by the same amount. The derivative of the loss with respect to the bias is twice the average error. Set it to zero, and the sum of the errors is zero. This is the condition on the forces.
+303|Change the weight alone. Each prediction changes by an amount proportional to the distance. So we multiply each error by the distance of its galaxy, then take the average. Set the derivative to zero, and the sum of these products is zero. This is the condition on the torques.
+304|The first condition has a direct consequence: the mean of the predicted speeds equals the mean of the measured speeds. So the line passes through the centre of the points: the mean distance and the mean speed.
+305|So we move the origin to this centre and measure every distance and every speed from it. Only one parameter is left: the weight, which is the slope of the line.
+306|Substitute in the second condition and solve, and the slope is a fraction. In the numerator: multiply the deviation of the distance from its mean by the deviation of the speed from its mean, and add up. In the denominator: the sum of the squared deviations of the distance.
+307|What does the numerator mean? If a galaxy is farther than the mean and faster than the mean, the product is positive. If it is farther and slower, the product is negative. The average of these products is called the covariance.
+308|The denominator measures how the distances spread around their mean. The average of these squares is called the variance.
+309|If all galaxies are at one distance, the denominator is zero and the slope is not determined. The reason is clear: every line through the centre, whatever its slope, has the same loss.
+310|Try the equation on three points, with centre two, two. The numerator is one, the denominator is two. So the slope is a half and the bias is one.
+311|Check the two conditions. The errors: a half, minus one, a half. Their sum is zero. Multiply each error by the distance: a half, minus two, one and a half. Their sum is zero too.
+312|One question remains. The derivative is zero at a minimum, and at a maximum as well. How do we know that our loss is the minimum? We compare it with the loss of any other line.
+313|The error of the other line at each galaxy equals our error plus the difference between the two lines. Square and add up, and we find three terms: the squares of our errors, the squares of the difference, and twice the sum of the products of the two.
+314|The difference between two straight lines is also a straight line: a constant, plus a constant multiplied by the distance. So the sum of the products is zero: the first part by the condition on the forces, the second part by the condition on the torques.
+315|So the loss of any other line equals our loss plus the average of the squared differences. And a square is never negative. So no line has a smaller loss.
+365|And there are no other minima. If we join any two points of the loss surface by a line segment, the segment does not go below the surface. A function with this property is called a convex function.
+316|Legendre published this method in 1805, to calculate the orbits of comets. He called it the method of least squares.
+401|What do we want now? To calculate the best line for Hubble's data and compare it with the number he published.
+402|Substitute the twenty-four galaxies in the equation. We find the slope: 454. That is, the speed grows by 454 kilometres per second whenever the distance grows by a million parsecs.
+403|The bias is minus 41. It is small compared with the usual size of an error. We measure this size by the root mean squared error: 223.
+453|So the line passes near the origin: at distance zero, the speed is close to zero.
+404|We check with the automatic differentiation program of Lecture 6, which does not use our equation. With it we calculate the two derivatives of the loss at this line, and find zero and zero. So we are at the minimum.
+405|But the number that Hubble published is 465. It is close to our number, and not equal to it. What causes the difference?
+406|The cause is stated in his paper. The Sun moves, and we move with it, at hundreds of kilometres per second. So part of the speed we measure is our own speed.
+407|So Hubble added three parameters to the model: the components of the velocity of the Sun in the three directions. Each component is multiplied by a number that we know from the direction of the galaxy in the sky.
+408|Now each galaxy has four features, and the model has four parameters. We write all predictions in one equation: the data matrix times the weight vector.
+409|How do we find the best four parameters? With geometry. The measured speeds are one vector with twenty-four components, and we draw it as an arrow. The predicted speeds are another vector.
+410|Every possible prediction of the model is a linear combination of the columns of the matrix. All these combinations together are the span of the columns.
+460|We draw it as a plane, and the vector of the measured speeds lies outside it. Which point of the plane is nearest to the head of the vector? Its orthogonal projection.
+461|The reason is the theorem of Pythagoras. The distance to any other point is the hypotenuse of a right-angled triangle, and the hypotenuse is longer than the side. This is the previous proof itself, as a drawing.
+411|So the error vector is orthogonal to every column of the matrix. This means that the dot product is zero. And we write the four conditions in one equation.
+412|Substitute the error vector and rearrange, and we find four equations in four unknowns. They are called the normal equations.
+413|In the simple line there are only two columns. The column of ones gives the condition on the forces, and the column of distances gives the condition on the torques. So the two conditions are a special case of these equations.
+414|Now we put in the direction of each galaxy in the sky and solve the four equations. We find 465. It is the number published in the paper.
+415|The mean absolute error is 150 in his paper, and 150 in our calculation. So we have repeated his whole calculation from his data.
+501|What do we want now? To know how far we can trust this line. We shall make three tests, then give a warning.
+502|The first test: how much would the slope change if Hubble had observed other galaxies? We have only these galaxies. So we choose twenty-four of them at random, with replacement. Some are repeated and some are missing. Then we calculate the line again.
+503|We repeat this thousands of times. This way of resampling is called the bootstrap.
+504|All the lines have a positive slope. But the value of the slope changes: in ninety of every hundred cases it lies between 340 and 580. So we trust the sign of the slope, and we know its value only approximately.
+505|The second test: a point that was not used in calculating the line. This is a galaxy whose speed is greater than all the speeds in the data. From its speed, Hubble calculated its distance on the line: about eight million parsecs, four times that of the farthest galaxy in the data.
+506|Then its distance was estimated by an independent method, and it was about seven million. So the line works for predictions outside the data it was calculated from. This is called generalisation.
+507|The third test: draw the data together with the line. Remember the four data sets published by Anscombe. They all have the same best line and the same loss.
+508|But the plot shows that the line works for the first set only. The points of the second lie on a curve. In the third and the fourth, one point changes the slope of the line. So the numbers alone are not enough.
+509|How does one point change the slope of the line? The torque equals the force times its distance from the centre. So a point far from the centre has a larger torque. A door is similar: the farther the handle is from the hinge, the smaller the force that is enough.
 559|In statistics this effect is called leverage.
-510|Now the warning. Turn the question around: we know the speed and predict the distance. Do we get the same line?
-511|No! We get 728. Because the springs are now horizontal. The line is not something hidden in the points. It is the answer to a question, and every question has its own line.
-601|Back to the puzzle. We want to know where Hubble went wrong.
-602|First, how does the line tell the age of the universe? A galaxy twice as far is twice as fast. So distance over speed is one number for all: one over the slope. That long ago, everything was together.
-603|Calculate it with Hubble's slope, if the speeds stayed constant. Two billion years. And the Earth is more than twice as old!
-604|The equation is right. The minimum is right. We have checked the model and the loss. One piece is left that we have not checked: the data.
-605|Suppose that all distances are seven times too small. Correct them: the distance becomes seven times larger, the slope becomes a seventh. And the slope times the distance? Unchanged!
-606|So the prediction has not changed, nor the error, nor the loss. The slope is wrong by a factor of seven, and the loss sees nothing!
-607|Because the error is in the ruler itself, not in the measurements. It always leans the same way. It is called a systematic error.
-608|Hubble's ruler was pulsating stars, whose brightness we know from the time of their pulse. In the 1950s it turned out that they are two kinds, not equally bright. Correction followed correction, and the distances grew.
-609|2001. Thirty-six exploding stars, the farthest at 467 million parsecs. And the whole of Hubble's plot? This dot in the corner.
-610|Put their table into our own equation. Out comes 71. After combining all methods they wrote 72. So the time became about fourteen billion years. The Earth is younger than the universe. At last!
-611|The story is not over. In April 2026 a worldwide team combined all the rulers: 73.5. And the oldest light in the universe says 67.
-612|The gap is seven times the estimated error. Is it a systematic error we have not seen? Or physics we do not know? Nobody knows. And no loss function can answer.
-613|And this is the message. Learning finds the best parameters for the data you gave it. It never asks where they came from. That question is yours.
+510|And the warning: what happens if we turn the question around? We know the speed and predict the distance. Do we get the same line?
+511|No. The slope of the new line is 728. For now we square the error in the distance, not in the speed. So the best line depends on the quantity we predict.
+601|What do we want now? To know why the best line gives a wrong age for the universe.
+602|First, how do we calculate the age of the universe from the line? A galaxy at twice the distance has twice the speed. So if we divide the distance by the speed, we find the same length of time for all galaxies: one over the slope. That long ago, all the distances were zero.
+603|We calculate this time with Hubble's slope, and we assume that the speeds have not changed. We find two billion years, which is less than half the age of the Earth.
+604|The equation is right, and the minimum is right. So we have checked the model and the loss. One element is left that we have not checked: the data.
+605|Suppose that all the distances in the data are seven times smaller than the true ones. We correct them: multiply every distance by seven. Then the slope of the best line becomes a seventh of what it was. But the product of the slope and the distance does not change.
+606|So the predictions do not change, nor the errors, nor the loss. The slope is seven times the true one, and the loss function does not reveal this error.
+607|Because it is an error in the method of measuring distance, it changes all the distances in the same direction, and it does not increase the scatter of the points around the line. It is called a systematic error.
+608|Hubble's measurement relied on stars whose brightness rises and falls regularly. They are called Cepheid variables.
+658|From the period we know their true brightness, and so we calculate their distance. Then, in the 1950s, it turned out that they are two kinds with different brightness. Other corrections followed, and the distances grew.
+609|In 2001, a team published measurements of exploding stars, called supernovae.
+659|Thirty-six of them, the farthest at 467 million parsecs. And all of Hubble's data lie inside this small circle.
+610|We calculate the best line through the origin and find a slope of 71. The team combined the results of all methods and found 72. So the age of the universe became about fourteen billion years, which is greater than the age of the Earth.
+611|The measurement goes on to this day. In April 2026, an international team combined the methods of measuring distance and found 73.5. But the oldest light in the universe, the cosmic microwave background, gives 67.
+612|The difference between the two numbers is seven times the estimated error. In English it is called the Hubble tension.
+662|Is it caused by a systematic error we have not found? Or is our theory of the universe incomplete? We do not know yet. And the loss function alone cannot tell us.
+613|This is the conclusion of the lecture. Learning finds the best parameters for the data we give to the model. But it does not reveal a systematic error in the data. So it is up to us to check how they were measured.
 701|This is the whole board. Back to our three questions.
 702|What is a learning problem made of? Data, a model with parameters, and a loss that measures the error.
-703|Which line is the best? The one where forces and torques balance. Its error vector is perpendicular to every column of the data. And there is only one minimum.
-704|When do we trust it? Draw again, test it on a point it has not seen, and look at the plot. Then ask about the ruler.
-705|And the thread that joins them: the loss sees nothing but the data. If all the data are wrong in the same direction, the best line is wrong with them.
+703|Which line is the best? The one with the smallest possible loss. Its physical meaning is the equilibrium of forces and torques. Its geometric meaning is that the error vector is orthogonal to all the columns of the data.
+704|When do we trust it? We resample, we test it at a point that was not used in calculating it, and we draw the data. Then we ask: how were the data measured?
+705|The idea that joins all this: the loss compares the predictions with the data, not with the truth. If the data contain a systematic error, the same error appears in the best line.
 706|The ledger of debts. Why the square in particular? In Lecture 9, with probability. What do we do when there is no equation for the minimum? In Lecture 8.
 707|Answer from memory. A line whose errors are all positive. Can it be the best?
-708|No. All the springs pull it down. Lower it a little and the loss gets smaller.
+708|No. For the best line, the sum of the errors is zero. Here we lower the bias a little, so all the errors get smaller, and the loss gets smaller.
 709|If we double all the distances, what happens to the slope and to the loss?
 710|The slope becomes half. The loss does not change.
-711|Why is the error vector perpendicular to the columns?
-712|Because the nearest point on the ground is the one straight below us: the orthogonal projection.
-713|With the lecture comes its file: Hubble's complete table, the proofs, and the problems with solutions. Get Hubble's number with your own hands, in ten lines.
-714|In Lecture 8 we find no equation for the minimum. So we go down to it step by step, and see how the descent explodes when the step is a little larger.
-715|Until then, when you see a line among points, do not only ask: is the line right? Ask: who made the ruler? See you next time.
+711|Why is the error vector orthogonal to the columns of the data?
+712|Because the point of the span nearest to the vector of measurements is its orthogonal projection.
+713|With the lecture comes its file: Hubble's complete data, the proofs, and the problems with solutions. Among the problems is a short program that calculates Hubble's number. Write it yourselves first.
+714|In Lecture 8 there is no equation for the minimum. So we look for it by gradient descent, step by step. And we learn why the loss grows without limit if the learning rate exceeds a certain bound.
+715|When you see a line among points, do not only ask: is it the best line? Ask also: how were the points measured? See you next time.
+
+154|So is light: if the galaxy moves away, the wavelength of its light grows. And the longest waves of visible light are the red ones. That is why it is called a redshift.

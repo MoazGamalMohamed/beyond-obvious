@@ -1,7 +1,7 @@
-# Lecture 7: the line that measured the universe (linear regression)
-Message: the loss is a fair judge, the data are the witnesses. A fit can be the best possible and its answer wrong; the loss cannot see an error shared by all points.
-Order: puzzle (1929, 2 billion years) - three pieces - what the square asks for (mean, median, springs) - two conditions, formula, one bottom - Hubble's table: 454, then 465 with the motion of the Sun by the normal equations - three tests and a warning - the ruler - board.
-Debts paid: none new. Debts made: why the square (L9), no formula for the bottom (L8).
+# Lecture 7: linear regression: how to find the best line, and when to trust it
+Message: learning finds the best parameters for the data it is given. The loss compares the predictions with the data, not with the truth, so a systematic error of the data goes into the best line and the loss does not reveal it.
+Order: puzzle (1929, 2 billion years) - three elements (data, model, loss) - the choice of the loss (mean, median, springs) - two conditions, formula, one minimum (convex) - Hubble's data: 454, then 465 with the motion of the Sun by the normal equations - three tests and a warning - the systematic error of the distances - board.
+Debts paid: none new. Debts made: why the square (L9), no formula for the minimum (L8).
 
 ## Sources, with the exact part
 - E. Hubble, PNAS 15, 168 (1929): table 1 p. 169; equation and results p. 170; mean residuals p. 171; figure p. 172; NGC 7619 p. 173.
@@ -11,7 +11,7 @@ Debts paid: none new. Debts made: why the square (L9), no formula for the bottom
 - Two kinds of Cepheids: W. Baade, PASP 68, 5 (1956); AIP history page "hubble-distance-double". Gas clouds taken for stars: A. Sandage, ApJ 127, 513 (1958).
 
 ## Numbers and the program that makes them
-fit.py: 454, -41, 223, 465, 150, 728, 71, ages 2.1 and 13.6 billion years, ruler times 7. trust.py: 337 to 584, 7.8 Mpc. data.py: tables.
+fit.py: 454, -41, 223, 465, 150, 728, 71, ages 2.1 and 13.6 billion years, distances times 7. trust.py: 337 to 584, 7.8 Mpc. data.py: tables.
 
 ## Do not claim
 - that Hubble himself said the universe expands (he mentioned the de Sitter effect, with care); the script says physicists read it in the line.

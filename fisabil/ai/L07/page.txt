@@ -1,19 +1,19 @@
-title | الانحدار الخطّيّ: الخطّ الذي قاس الكون | Linear regression: the line that measured the universe
-question | رسم هابل أفضل خطّ بين 24 مجرّة، فقال الخطّ إنّ الكون أصغر من الأرض. كيف يكون الخطّ هو الأفضل والجواب خاطئًا سبع مرّات؟ | Hubble drew the best line among 24 galaxies, and it said that the universe is younger than the Earth. How can the line be the best and the answer wrong by a factor of seven?
+title | الانحدار الخطّيّ: كيف نجد أفضل خطّ، ومتى نثق به؟ | Linear regression: how to find the best line, and when to trust it
+question | رسم هابل أفضل خطّ لبيانات 24 مجرّة، ومنه نحسب عمرًا للكون أقلّ من عمر الأرض. كيف يكون الخطّ أفضل خطّ، ويكون العمر أقلّ من الحقيقيّ نحو سبع مرّات؟ | Hubble drew the best line for the data of 24 galaxies, and it gives an age of the universe smaller than the age of the Earth. How can the line be the best one, and the age about seven times too small?
 needs | المتّجهات والجداء الداخليّ (dot product) من المحاضرتين الثانية والثالثة، وقاعدة السلسلة من الرابعة | Vectors and the dot product from Lectures 2 and 3, the chain rule from Lecture 4
-result | كلّ مسألة تعلّم ثلاث قطع: بيانات، ونموذج له بارامترات (parameters)، وخسارة (loss function) | Every learning problem has three pieces: data, a model with parameters, a loss (loss function)
-result | أفضل خطّ لوح تشدّه نوابض وهو متّزن: مجموع القوى صفر ومجموع العزوم صفر (least squares, equilibrium) | The best line is a board held by springs in equilibrium: forces and torques add up to zero (least squares, equilibrium)
-result | للميل صيغة واحدة: التغاير على التباين، وللخسارة قيمة صغرى واحدة لا غير (convex function) | One formula for the slope, covariance over variance, and one single minimum of the loss (convex function)
-result | متّجه الأخطاء عموديّ على كلّ عمود في مصفوفة البيانات، ومن هذا نحلّ لأيّ عدد من البارامترات (normal equations) | The error vector is perpendicular to every column of the data matrix, which solves for any number of parameters (normal equations)
-result | من جدول هابل خرج عدده المطبوع نفسه، 465، وحجم الخطأ نفسه، 150 | Hubble's table gives his own printed number, 465, and his own size of the error, 150
-result | إذا أخطأت المسطرة في كلّ الأبعاد بالنسبة نفسها تغيّر الميل ولم تتغيّر الخسارة أبدًا (systematic error) | If the ruler is wrong by one factor for all distances, the slope changes and the loss does not change at all (systematic error)
+result | لكلّ مسألة تعلّم ثلاثة عناصر: بيانات (data)، ونموذج له بارامترات (parameters)، ودالّة خسارة (loss function) | Every learning problem has three elements: data, a model with parameters, and a loss function
+result | المعنى الفيزيائيّ لأفضل خطّ هو الاتّزان (equilibrium): إذا وصل نابض بين كلّ نقطة والخطّ، صار مجموع القوى صفرًا ومجموع العزوم صفرًا (least squares) | The physical meaning of the best line is equilibrium: with a spring between every point and the line, the forces add up to zero and the torques add up to zero (least squares)
+result | الميل هو التغاير على التباين (covariance, variance)، وللخسارة قيمة صغرى واحدة لأنّها دالّة محدّبة (convex function) | The slope is the covariance over the variance, and the loss has one single minimum because it is a convex function
+result | متّجه الأخطاء متعامد مع كلّ عمود في مصفوفة البيانات، ومن ذلك المعادلات السويّة (normal equations) لأيّ عدد من البارامترات | The error vector is orthogonal to every column of the data matrix, which gives the normal equations for any number of parameters
+result | من بيانات هابل نحسب ميله المنشور نفسه، 465 كيلومترًا في الثانية لكلّ مليون فرسخ فلكيّ، ومتوسّط القيمة المطلقة للخطأ نفسه، 150 | Hubble's data give his own published slope, 465 km/s for every million parsecs, and his own mean absolute error, 150
+result | إذا كانت كلّ الأبعاد خاطئة بالعامل نفسه، تغيّر الميل ولم تتغيّر الخسارة: هذا هو الخطأ النظاميّ (systematic error) | If all distances are wrong by the same factor, the slope changes and the loss does not: this is a systematic error
 contents | النصّ الكامل مع المبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
-code | جدول هابل كاملًا مع أماكن المجرّات في السماء، وجدول 2001، وجداول أنسكوم، وكلّ خطّ محسوبًا بأكثر من طريقة، وإعادة السحب 20000 مرّة، ورسم كلّ الأشكال | Hubble's complete table with the places of the galaxies in the sky, the table of 2001, Anscombe's tables, every line found in more than one way, 20000 bootstrap drawings, and all figures
-chapter | اللغز: كون أصغر من الأرض | The puzzle: a universe younger than the Earth
-chapter | ثلاث قطع | Three pieces
-chapter | ماذا يختار المربّع؟ | What does the square choose?
+code | بيانات هابل كاملة مع اتّجاهات المجرّات في السماء، وبيانات عام 2001، ومجموعات بيانات أنسكوم، وكلّ خطّ محسوبًا بأكثر من طريقة، وإعادة المعاينة (bootstrap) عشرين ألف مرّة، ورسم كلّ الأشكال | Hubble's complete data with the directions of the galaxies in the sky, the data of 2001, Anscombe's data sets, every line found in more than one way, 20000 bootstrap samples, and all figures
+chapter | اللغز: عمر الكون أقلّ من عمر الأرض؟ | The puzzle: a universe younger than the Earth?
+chapter | ثلاثة عناصر | Three elements
+chapter | اختيار الخسارة | Choosing the loss
 chapter | الحلّ على الورق | The solution on paper
-chapter | جدول هابل | Hubble's table
+chapter | بيانات هابل | Hubble's data
 chapter | هل نثق بالخطّ؟ | Do we trust the line?
-chapter | خطّ صحيح وجواب خاطئ | A right line, a wrong answer
+chapter | خطّ صحيح ونتيجة خاطئة | A right line, a wrong result
 chapter | السبّورة كلّها | The whole board
