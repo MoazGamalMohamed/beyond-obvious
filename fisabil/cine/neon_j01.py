@@ -758,7 +758,7 @@ def endcard(c, u, i, y=470, a=1.0):
     fill(c, bl, WHITE, a * k); c.drawCircle(0, 50 * sc, 9 * sc, skia.Paint(AntiAlias=True, Color=col(WHITE, a * k)))
     c.restore()
     w = wt(i, "المعلومة", 0.6); k2 = seg(u, w, w + 0.3)
-    tx(c, "المعلومة الجاية ممكن تنقذ حد بتحبه", CX, y + 150, 66, WHITE, a * k2, k2, maxw=W * 0.8)
+    tx(c, "المعلومة الجاية ممكن تنقذ بيها حد بتحبه", CX, y + 150, 66, WHITE, a * k2, k2, maxw=W * 0.8)
 
 def frame(t, shotfn=None):
     surf = skia.Surface(W, H); c = surf.getCanvas(); N.CLOUD_A[0] = 1.0

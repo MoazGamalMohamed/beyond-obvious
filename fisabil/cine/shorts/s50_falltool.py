@@ -102,7 +102,7 @@ def shot(c, i, u, d, t):
         c.drawCircle(hx, hy, 230, skia.Paint(AntiAlias=True, Color=col((245, 240, 232))))
         stroke(c, circle(hx, hy, 230), WHITE, 8, 1.0, glow=0.5)
         for ex in (-80, 80): c.drawCircle(hx + ex, hy + 20, 20, skia.Paint(AntiAlias=True, Color=col((20, 20, 28))))
-        hammer(c, hx + 20, lerp(500, hy - 280, ein(k)), ang=90 + 20 * (1 - k), s=1.6)
+        hammer(c, hx + 20, lerp(640, hy - 280, ein(k)), ang=90 + 20 * (1 - k), s=1.6)
         cr = seg(u, 0.45 * d, 0.65 * d)
         if cr > 0:
             p = skia.Path(); p.moveTo(hx + 20, hy - 230)

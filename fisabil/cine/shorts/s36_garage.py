@@ -61,15 +61,15 @@ def shot(c, i, u, d, t):
         cam(c, lerp(1.15, 1.25, k), 520, 1160, t=t); garage(c, t)
         car(c, t)
         stroke(c, line((CARX - 330, FL - 60), (CARX - 360, FL - 40)), WHITE, 6, 1.0)
-    elif i == 1:                                 # just two minutes to warm it up
+    elif i == 1:                                 # just five minutes to warm it up
         k = seg(u, 0.0, d)
         cam(c, 1.0, CX, 1150, t=t); garage(c, t, fill_=0.1 * k)
         car(c, t)
         clk = (850, 960)
         fill(c, circle(*clk, 90), (16, 16, 22)); stroke(c, circle(*clk, 90), WHITE, 6, 1.0)
-        an = math.radians(-90 + 360 * 2 * k)
+        an = math.radians(-90 + 360 * 5 * k)
         stroke(c, line(clk, (clk[0] + 70 * math.cos(an), clk[1] + 70 * math.sin(an))), YEL, 8, 1.0, glow=1.0)
-        tx(c, ar_num(2) + " د", clk[0], clk[1] + 140, 54, YEL, 1.0, 1, maxw=200)
+        tx(c, ar_num(5) + " د", clk[0], clk[1] + 140, 54, YEL, 1.0, 1, maxw=200)
     elif i == 2:                                 # a little later, your head grows heavy and you fall asleep
         k = smooth(seg(u, 0.1 * d, 0.8 * d))
         cam(c, 2.0, CARX + 40, 1300, t=t); garage(c, t, fill_=0.6, top=1030)   # gas below the caption
@@ -142,7 +142,7 @@ def shot(c, i, u, d, t):
     c.restore()
 
     if i == 0: C("شغلت الموتور… والباب مقفول", -1.0, px=86)
-    elif i == 1: C("دقيقتين بس عشان تسخن", 0.0, color=YEL, px=96)
+    elif i == 1: C("خمس دقايق بس… عشان تسخن", 0.0, color=YEL, px=96)
     elif i == 2: C("راسك تقلت ونمت", 0.0, color=RED, px=108)
     elif i == 3: C("غاز ما لوش لون ولا ريحة", 0.0, color=CO, px=92)
     elif i == 4: C("بيمسك في الدم بدل الأكسجين", 0.0, color=RED, px=84)
