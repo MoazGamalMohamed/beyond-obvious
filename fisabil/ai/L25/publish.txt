@@ -1,14 +1,14 @@
 # Lecture 25, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
-TITLE: النرد ودرجة الحرارة: كيف يختار النموذج حرفه، والاختيار الجشع، وأخذ عيّنات النواة | الذكاء الاصطناعي من الصفر، المحاضرة 25
-TITLE (en): Dice and temperature: sampling, greedy decoding and nucleus sampling | AI from Zero, Lecture 25 (in Arabic)
+TITLE: كيف يختار النموذج الحرف التالي؟ درجة الحرارة | الذكاء الاصطناعي من الصفر، المحاضرة 25
+TITLE (en): Temperature: how a language model chooses the next letter | AI from Zero, Lecture 25
 
-أعطينا نموذجنا بداية نصّ واحدة خمس مرّات، بالأوزان نفسها، فكتب خمسة نصوص مختلفة. ثمّ قلنا: لنأخذ الحرف الأرجح دائمًا، فكتب «المتوسطة المتوسطة المتوسطة» إلى آخر الصفحة. في هذه المحاضرة نرى أنّ النموذج لا يكتب حرفًا بل يعطي احتمالات، ونبرهن أنّ عددًا عشوائيًّا ذا توزيع منتظم يُخرج كلّ حرف باحتماله تمامًا. ثمّ نرى بقطعة نقود لماذا الأرجح ليس النمطيّ: قانون الأعداد الكبيرة والمجموعة النمطيّة. ونضع بارامترًا (parameter) واحدًا بين الجشع والفوضى، درجة الحرارة، فإذا هو توزيع بولتزمان بعينه، وميل الإنتروبيا معه هو السعة الحراريّة. ثمّ نقصّ ذيل التوزيع، بعدد ثابت ثمّ بمجموع احتمالات، ونرى في النهاية ما لا يعطيه أيّ بارامتر.
+أعطينا نموذجنا البداية نفسها خمس مرّات، بالأوزان نفسها، فولّد خمسة نصوص مختلفة. ثمّ أخذنا في كلّ خطوة الحرف الذي احتماله أكبر، فتكرّرت كلمة «المتوسطة» إلى آخر النصّ. في هذه المحاضرة نبرهن أنّ عددًا عشوائيًّا توزيعه منتظم يعطي كلّ حرف باحتماله. ثمّ نرى بقطعة نقد لماذا لا نرى عادة السلسلة التي احتمالها أكبر: قانون الأعداد الكبيرة والمجموعة النمطيّة. ثمّ نقسم الدرجات على درجة الحرارة، فنجد توزيع بولتزمان، ونبرهن أنّ مشتقّة الإنتروبيا تتناسب مع تباين الدرجات، كما في السعة الحراريّة. ثمّ نحذف ذيل التوزيع، بعدد ثابت من الحروف أو بمجموع احتمالات ثابت، ونقيس كلّ طريقة. وفي النهاية نرى ما لا يتغيّر بطريقة الاختيار.
 
 ملفّ المحاضرة، وفيه البراهين كلّها وبرنامج الاختيار كاملًا، ومسائل مع حلولها: https://fisabilalilm.com/ai/25/
 
-هذه المحاضرة الخامسة والعشرون من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من عصبون واحد إلى نموذج لغويّ صغير تبنيه بنفسك. فيها العظمى الليّنة (softmax)، وأخذ العيّنات (sampling)، والعدد العشوائيّ (random number)، والتوزيع المنتظم (uniform distribution)، والبذرة (random seed)، والاختيار الجشع (greedy decoding)، وقانون الأعداد الكبيرة (law of large numbers)، والمجموعة النمطيّة (typical set)، والبارامترات (parameters)، ودرجة الحرارة (temperature)، وتوزيع بولتزمان (Boltzmann distribution)، والسعة الحراريّة (heat capacity)، وذيل التوزيع (tail)، وأخذ عيّنات أعلى كاف (top-k sampling)، وأخذ عيّنات النواة (nucleus sampling, top-p).
+هذه المحاضرة الخامسة والعشرون من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من عصبون واحد إلى نموذج لغويّ صغير تبنيه بنفسك. فيها العظمى الليّنة (softmax)، وأخذ العيّنات (sampling)، والعدد العشوائيّ (random number)، والتوزيع المنتظم (uniform distribution)، والبذرة (random seed)، والاختيار الجشع (greedy decoding)، وقانون الأعداد الكبيرة (law of large numbers)، والمجموعة النمطيّة (typical set)، والبارامترات (parameters)، ودرجة الحرارة (temperature)، وتوزيع بولتزمان (Boltzmann distribution)، والسعة الحراريّة (heat capacity)، وذيل التوزيع (tail)، وطريقتا top-k sampling وnucleus sampling (top-p).
 
-ما تحتاج إليه: المحاضرات التاسعة عشرة، والعشرون، والرابعة والعشرون.
+ما تحتاج إليه: المحاضرات التاسعة، والتاسعة عشرة، والرابعة والعشرون.
 
 المحطّات:
 {CHAPTERS}
@@ -22,7 +22,7 @@ A. Holtzman, J. Buys, L. Du, M. Forbes, Y. Choi, The Curious Case of Neural Text
 C. Meister, T. Pimentel, G. Wiher, R. Cotterell, Locally Typical Sampling, Transactions of the ACL 11, 102 (2023), arXiv:2202.00666
 M. N. Nguyen et al., Turning Up the Heat: Min-p Sampling for Creative and Coherent LLM Outputs, ICLR (2025), arXiv:2407.01082
 
-كلّ عدد في المحاضرة محسوب ببرامجها. النصّ الذي تعلّم منه نموذج المحاضرة الرابعة والعشرين: ويكيبيديا العربيّة (CC BY-SA). الأسماء العربيّة من المعاجم الموحّدة ومعاجم المجامع ومعجم «سوار» (arabterm, CC BY 4.0).
+كلّ عدد في المحاضرة محسوب ببرامجها. نصّ تدريب نموذج المحاضرة الرابعة والعشرين: ويكيبيديا العربيّة (CC BY-SA). الأسماء العربيّة من المعاجم الموحّدة ومعاجم المجامع ومعجم «سوار» (arabterm, CC BY 4.0).
 
 الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 

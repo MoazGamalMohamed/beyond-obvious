@@ -1,14 +1,14 @@
 """puzzle.py LETTERS.npy MODEL.pt OUT.json [which] : the puzzle of the lecture. The beginnings are those of sample.py (the same random generator); we take beginning number `which`.
-From it the model writes 100 letters five times at tau = 1 (five different texts), then once with the greedy choice (tau = 0).
+From it the model generates 100 letters five times at tau = 1 (five different texts), then once with the greedy choice (tau = 0).
 Also the distribution of the next letter right after the beginning at tau = 0.3, 0.5, 1, 2 (its 8 most likely letters) and its entropy in bits.
 On the greedy text: the share of 12-letter strings that already occurred earlier in it (the 'repeat' of sample.py).
-And whole distributions to draw (tau = 1, sorted): right after the beginning ('first_all'), and at two places of the real text that follows the beginning:
-the first place right after «ال» at the start of a word ('after_al') and the first place inside a word, three letters in and more to come, not after «ال» ('inside');
+And whole distributions to draw (tau = 1, sorted): right after the beginning ('first_all'), and at two positions of the real text that follows the beginning:
+the first position right after «ال» at the start of a word ('after_al') and the first position inside a word, three letters in and more to come, not after «ال» ('inside');
 for each: the 38 probabilities, the word around it, and how many letters top-p keeps for p = 0.9."""
 import json, math, sys, numpy as np, torch
 from gpt import GPT
 ABC = ' .' + 'ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي'; V = len(ABC); dec = lambda v: ''.join(ABC[i] for i in v)
-Z = np.load(sys.argv[1], mmap_mode='r'); S = torch.load(sys.argv[2]); T = S['places.weight'].shape[0]; d = S['words.weight'].shape[1]; L = 1 + max(int(k.split('.')[1]) for k in S if k.startswith('blocks.'))
+Z = np.load(sys.argv[1], mmap_mode='r'); S = torch.load(sys.argv[2]); T = S['positions.weight'].shape[0]; d = S['embedding.weight'].shape[1]; L = 1 + max(int(k.split('.')[1]) for k in S if k.startswith('layers.'))
 f = GPT(V, T, d, 8, L); f.load_state_dict(S); f.eval(); which = int(sys.argv[4]) if len(sys.argv) > 4 else 1; W = 300
 g = np.random.default_rng(3); at = g.integers(len(Z) - 3_000_000, len(Z) - T - W, 200)[which]; P = torch.from_numpy(np.array(Z[at:at + T // 2]).astype(np.int64))[None]
 def rep(s): seen, c = set(), 0; [None for i in range(len(s) - 11) if (c := c + (s[i:i + 12] in seen)) is not None and seen.add(s[i:i + 12])]; return c / (len(s) - 11)

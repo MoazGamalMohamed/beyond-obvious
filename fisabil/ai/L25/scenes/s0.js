@@ -1,20 +1,9 @@
-// s0.js: lines 001-006: the same beginning five times gives five texts; the most likely letter every time gives «المناخات المتوسطة المتوسطة...»; the three questions of the lecture
+// s0.js: lines 001-006: the same beginning five times gives five texts; the largest probability at every step repeats itself; the three questions
 import * as B from 'board'; import { K, M, A, put, q, at, on, lin, cl, lerp, line, arrow, dot, ring, rrect, poly, alpha, group, num } from 'board';
-import { wr, pop, fade, page, card, tick, cross, machine, bubble, strip, QU, REAL, GRE, GREY, PAPER, INK } from './kit.js';
+import { wr, pop, fade, page, X, SIM, strip, PAPER, INK, QU, REAL, GRE, HOT, TAIL, NUC, GREY, bars, tower, curve, plot } from './kit.js'; import { TM } from 'parts';
 const P = 9;
-const FIVE = [A`ظلت إبل ومع أثيوبيا لاعتراض تلاهمي الوعيد في الدراجات...`, A`ظل شدة الدراجات العادية كريم الدراجات الواقعة...`, A`ظلت هذه الفئة وهي مجموعة صغيرة من أجرام صنوبر...`, A`ظلت العديد من الكوبامين الشبه والمندون والاختبار...`, A`ظلت اليوم بطلب الأجيال عدد كبير من الصحف...`];
-const five = () => { page(P, null); machine(300, 640, 250, 60, 6, () => pop('001', 'w1', .6)); wr(A`نموذج المحاضرة {m|24}`, 300, 710, 50, '001', 'w2', { al: 'c', c: K.c });
-  wr(A`البداية نفسها، خمس مرّات`, 1820, 200, 70, '001', 'w1', { c: QU }); strip(A`...رياضة الدراجات. ظل`, 1820, 330, 1180, 54, pop('001', 'w3'), QU);
-  wr(A`النموذج نفسه، والأوزان نفسها`, 1820, 450, 54, '001', 'w8', { c: K.s });
-  FIVE.forEach((m, i) => strip(m, 1820, 550 + i * 95, 1180, 44, pop('001', 'w12', .5 + i * .25), K.c));
-  wr(A`خمسة نصوص مختلفة`, 1230, 1040, 56, '001', 'w13', { al: 'c', c: QU }); };
-const greedy = () => { page(P, null); wr(A`فقلنا: لنأخذ الحرف الأرجح دائمًا`, 1820, 210, 66, '002', 'w1'); wr(A`فيكون النصّ الأفضل`, 1820, 320, 58, '002', 'w6', { c: K.s });
-  wr(A`فكتب:`, 1820, 470, 60, '002', 'w9'); const L = [A`ظلت المناخات المتوسطة المتوسطة المتوسطة`, A`المتوسطة المتوسطة المتوسطة والمتوسطة`, A`المتوسطة والمتوسطة والمتوسطة...`];
-  L.forEach((m, i) => strip(m, 1660, 470 + i * 110, 1240, 50, pop('003', i ? 'w5' : 'w1', .5 + i * .35), GRE));
-  wr(A`إلى آخر الصفحة`, 380, 900, 54, '003', 'w5', { al: 'c', c: K.s }); wr(A`فأين ذهب الكلام؟`, 960, 1030, 70, '003', 'w8', { al: 'c', c: QU }); };
-const qs = () => { page(P, null); wr(A`أسئلتنا ثلاثة`, 960, 210, 80, '004', 'w1', { al: 'c', c: QU });
-  [['004', 'w3', 1590], ['005', 'w1', 960], ['006', 'w1', 330]].forEach(([id, f, x]) => { const k = pop(id, f, .5); if (k <= 0) return; alpha(cl(k), () => { rrect(x - 285, 320, 570, 560, 26, '#122730', { s: QU, w: 6 }); }); });
-  wr(A`من أين يأتي`, 1590, 575, 64, '004', 'w3', { al: 'c', c: QU }); wr(A`الاختلاف؟`, 1590, 675, 64, '004', 'w6', { al: 'c', c: QU });
-  wr(A`لماذا لا يكفي`, 960, 575, 64, '005', 'w1', { al: 'c', c: QU }); wr(A`الأرجح؟`, 960, 675, 64, '005', 'w4', { al: 'c', c: QU });
-  wr(A`كيف نضبط`, 330, 575, 64, '006', 'w1', { al: 'c', c: QU }); wr(A`جرأة الكاتب؟`, 330, 675, 64, '006', 'w3', { al: 'c', c: QU }); };
+const FIVE = [A`ظلت إبل ومع أثيوبيا لاعتراض تلاهمي الوعيد...`, A`ظل شدة الدراجات العادية كريم الدراجات...`, A`ظلت هذه الفئة وهي مجموعة صغيرة من أجرام...`, A`ظلت العديد من الكوبامين الشبه والمندون...`, A`ظلت اليوم بطلب الأجيال عدد كبير من الصحف...`];
+const five = () => { page(P, null); tower(230, 1000, 300, 92, 6, 6 * q('001', 'w1', 1), () => K.s); wr(A`البداية نفسها، خمس مرّات`, 1840, 190, 88, '001', 'w5', { c: QU }); strip(A`...رياضة الدراجات. ظل`, 1840, 320, 1360, 70, pop('001', 'w6'), QU); FIVE.forEach((m, i) => strip(m, 1840, 460 + i * 117, 1360, 62, pop('001', 'w14', .3 + i * .2), NUC)); wr(A`نموذج المحاضرة {m|24}`, 250, 400, 56, '001', 'w2', { al: 'c' }); wr(A`خمسة نصوص مختلفة`, 1160, 1060, 60, '001', 'w15', { al: 'c' }); };
+const greedy = () => { page(P, null); wr(A`في كلّ خطوة: الحرف الذي احتماله أكبر`, 960, 210, 92, '002', 'w4', { al: 'c', c: QU }); const L = [A`ظلت المناخات المتوسطة المتوسطة المتوسطة`, A`المتوسطة المتوسطة المتوسطة والمتوسطة`, A`المتوسطة والمتوسطة والمتوسطة...`]; L.forEach((m, i) => strip(m, 1700, 420 + i * 150, 1480, 76, pop('003', i ? 'w5' : -.02, .5 + i * .35), GRE)); wr(A`تكرار إلى آخر النصّ`, 960, 930, 120, '003', 'w5', { al: 'c', c: GRE }); };
+const qs = () => { page(P, null); [['004', A`لماذا تختلف النصوص؟`, 1590, 'w3'], ['005', A`لماذا التكرار؟`, 960, 'w1'], ['006', A`كيف نتحكّم؟`, 330, 'w1']].forEach(([id, m, x, f], i) => { const k = pop(id, f, .5); if (k <= 0) return; alpha(cl(k), () => { put(m, x, 250, 72, { al: 'c', c: QU }); line([[x - 250, 292], [x + 250, 292]], { c: K.d, w: 4 }); }); const p = q(id, f, 1.2, v => v), F = SIM.puzzle.first; if (i < 2) bars((i ? F['0.3'] : F['1.0']).slice(0, 4).map(([, v]) => [null, v]), x + 200, 780, 76, 28, 380, .85, p, j => i ? j ? GREY : GRE : NUC); if (i === 2) [['0.3', NUC], ['2.0', HOT]].forEach(([t, c], j) => { bars(F[t].slice(0, 4).map(([, v]) => [null, v]), x + 230 - j * 250, 780, 38, 12, 380, .85, p, () => c); }); }); };
 export const s0 = [{ n: 'five', from: '001', f: five }, { n: 'greedy', from: '002', f: greedy }, { n: 'qs', from: '004', f: qs }];

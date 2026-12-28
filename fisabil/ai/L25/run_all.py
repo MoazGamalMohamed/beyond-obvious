@@ -1,5 +1,5 @@
-"""run_all.py: the whole computer part of Lecture 25 in one run: the model of Lecture 24 writes in fourteen ways (temperature, top-k, top-p),
-its next-letter distribution is measured on text it never saw, the puzzle of the lecture, the coin (exact), figures, written notes.
+"""run_all.py: the whole computer part of Lecture 25 in one run: the model of Lecture 24 generates text in fourteen ways (temperature, top-k, top-p),
+its next-letter distribution is measured on the test text, the puzzle of the lecture, the coin (exact), figures, written notes.
    python run_all.py [OUT]            everything, about two hours on four cores (needs the Lecture 24 model and text, see below)
    python run_all.py [OUT] stored     no model runs: figures and notes from the full results kept in the folder results
 Everything lands in OUT (default: out): s25big.json, dist.json, puzzle.json, coin.json, sim.json, the figures as PDF and PNG, notes.pdf.
@@ -10,7 +10,7 @@ Needs Python 3 with numpy, torch, matplotlib. The PDF also needs XeLaTeX; withou
 import os, shutil, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); args = [a for a in sys.argv[1:] if a != 'stored']; stored = 'stored' in sys.argv; OUT = os.path.abspath(args[0] if args else 'out'); os.makedirs(OUT, exist_ok=True)
 for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ.setdefault(v, '4')
-BEGINNINGS = 200                                    # beginnings of unseen text for every way of writing (300 letters each)
+BEGINNINGS = 200                                    # beginnings of the test text for every way of choosing (300 letters each)
 WINDOWS = 400                                       # windows of 128 letters for the next-letter distribution (dist.py)
 
 
@@ -23,8 +23,8 @@ M, W = os.environ.get('MODEL', ''), os.environ.get('WIKI', '')
 if not stored and M and W and os.path.exists(M) and os.path.exists(os.path.join(W, 'letters.npy')):
     L = os.path.join(W, 'letters.npy')
     run('the puzzle: one beginning, five texts at tau = 1 and the greedy text', py, SIM('puzzle.py'), L, M, IN('puzzle.json'), 1, cwd=HERE + '/sim')
-    run('the next-letter distribution on unseen text: surprise, entropy and its slope, tail, nucleus', py, SIM('dist.py'), L, M, IN('dist.json'), WINDOWS, cwd=HERE + '/sim')
-    run('fourteen ways of writing from the same model', py, SIM('sample.py'), L, M, IN('s25big.json'), 8, BEGINNINGS, cwd=HERE + '/sim')
+    run('the next-letter distribution on the test text: loss, entropy and its derivative, tail, nucleus', py, SIM('dist.py'), L, M, IN('dist.json'), WINDOWS, cwd=HERE + '/sim')
+    run('fourteen ways of choosing, the same model', py, SIM('sample.py'), L, M, IN('s25big.json'), 8, BEGINNINGS, cwd=HERE + '/sim')
 else:
     for n in ('puzzle', 'dist', 's25big'): KEPT(n)
     if not stored: print('\nMODEL and WIKI not given: the stored results are used')
