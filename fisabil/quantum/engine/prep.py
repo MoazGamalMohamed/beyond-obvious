@@ -108,6 +108,15 @@ def lift(f, t, inf, pos):
     return out
 
 
+def air(f, inf, pos, t):
+    """The arm of a kaf that begins a word reaches back over the word before it («يقيس كم» looks like one word). The space in front of such a letter grows by three quarters of that reach. Returns {place of the space in the text: em}."""
+    over = {}
+    for a, p in zip(inf, pos):
+        d = f.path(a.codepoint)
+        if d and p.x_advance: over[a.cluster] = max(over.get(a.cluster, 0), (p.x_offset + bbox(d)[2] - p.x_advance) / f.e)
+    return {k: .75 * over[k + 1] for k, ch in enumerate(t) if ch == ' ' and over.get(k + 1, 0) > .1}
+
+
 F, MATH = None, {}
 def arabic(s):
     global F
@@ -122,11 +131,11 @@ def arabic(s):
         if c == 'm':                                                        # a formula inside the sentence
             it = MATH[t]; x -= it['w'] + .06; n0 = len(g); g += [[a, round(x + b, 4), y, col, k] for a, b, y, col, k in it['g']]
             ru += [[x + a, y, w, h, col, n0 + max([i for i, q in enumerate(it['g']) if q[1] < a + .02], default=0)] for a, y, w, h, col in it['r']]; x -= .06; continue      # a bar is drawn right after the sign on its left
-        inf, pos = f.shape(t, rtl); w = sum(p.x_advance for p in pos) / f.e; px = x - w; gl = []; up = lift(f, t, inf, pos) if rtl else {}
+        inf, pos = f.shape(t, rtl); more = air(f, inf, pos, t) if rtl else {}; w = sum(p.x_advance for p in pos) / f.e + sum(more.values()); px = x - w; gl = []; up = lift(f, t, inf, pos) if rtl else {}
         for a, p in zip(inf, pos):
             d = f.path(a.codepoint)
             if d: gl.append([pid('A' + d), round(px + p.x_offset / f.e, 4), round(-(p.y_offset + up.get(a.cluster, 0)) / f.e, 4), c, round(1 / f.e, 6)])
-            px += p.x_advance / f.e
+            px += p.x_advance / f.e + more.get(a.cluster, 0)
         g += gl[::-1] if rtl else gl; x -= w
     return {'w': round(-x, 4), 'u': .8, 'd': .35, 'g': [[a, round(b - x, 4), y, c, k] for a, b, y, c, k in g], 'r': [[round(a - x, 4), y, w, h, c, k] for a, y, w, h, c, k in ru], 'rtl': 1}
 

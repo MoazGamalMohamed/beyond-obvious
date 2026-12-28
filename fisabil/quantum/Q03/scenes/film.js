@@ -62,7 +62,7 @@ const two = () => {
 const other = () => {
   const t = B.T, a = at('010') - .5, u = io(lin(a, w('010', 8), t)), g = B.g, G = g.createRadialGradient(800, 500, 100, 960, 540, 1300); G.addColorStop(0, '#0b2233'); G.addColorStop(1, '#020508'); g.fillStyle = G; g.fillRect(0, 0, 1920, 1080); const p = place(45.2, 5.7), m = place(42.3, -83.7), mid = slerp(p, m, lerp(.10, .62, u)); earth({ at: [700, 560], R: 400, az: Math.atan2(mid[1], mid[0]), el: lerp(.62, .72, u) });
   const q = io(lin(w('010', 3), w('010', 8), t)), Q = Array.from({ length: 60 }, (_, i) => proj(slerp(p, m, i / 59 * q).map(v => v * (1 + .16 * Math.sin(PI * i / 59 * q)))));
-  if (q > .02) line(Q, { c: K.y, w: 9 }); const pin = (v, c, k) => { if (k <= 0 || front(v) < .1) return; const [x, y] = proj(v); dot(x, y, 19 * k, c, { glow: 2.4 }); ring(x, y, 34 * k, { c, w: 5 }); }; pin(p, A0, 1); pin(m, K.y, f1('010', 8)); cap(f1('010', 5), A`فريق آخر، الأمر نفسه`, 1840, 430, 84); cap(f1('010', 10), A`جامعة ميشيغن`, 1840, 610, 116, { c: K.y }); cap(f1('010', 11), M`\mathrm{University\ of\ Michigan}`, 1840, 730, 76, EN); cap(f1('010', 2), M`1975`, 1840, 270, 130, { al: 'r', c: K.y });
+  if (q > .02) line(Q, { c: K.y, w: 9 }); const pin = (v, c, k) => { if (k <= 0 || front(v) < .1) return; const [x, y] = proj(v); dot(x, y, 19 * k, c, { glow: 2.4 }); ring(x, y, 34 * k, { c, w: 5 }); }; pin(p, A0, 1); pin(m, K.y, f1('010', 8)); cap(f1('010', 5), A`فريق آخر، الأمر نفسه`, 1840, 430, 84); cap(f1('010', 10), A`جامعة ميشيغن`, 1840, 610, 116, { c: K.y }); cap(f1('010', 11), M`\mathrm{University\ of\ Michigan}`, 1840, 730, 66, EN); cap(f1('010', 2), M`1975`, 1840, 270, 130, { al: 'r', c: K.y });
 };
 // ---- 011: the riddle ----
 const riddle = () => {
