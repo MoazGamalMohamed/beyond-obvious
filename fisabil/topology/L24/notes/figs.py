@@ -67,7 +67,7 @@ a[0].plot(th, r[6, 1] - d * c * c, c=B); a[0].plot(r[:, 0], r[:, 1], c=B, marker
 f, a = frame(1, 3.6); x = a[0]; n = np.array(W['N'], float); g = W['G']; m = lambda k: np.array([np.mean(v) for v in g[k]]); s = lambda k: np.array([np.std(v) / len(v) ** .5 for v in g[k]]); x.plot(n, n, c=G, zorder=1); q = np.array(W['golden']); x.plot(n, q, c=O, zorder=1)
 x.plot(n, m('clean 0.0'), c=G, marker='D', **{**PT, 'ms': 7}); x.errorbar(n, m('smooth 0.15'), s('smooth 0.15'), c=B, marker='o', capsize=2, elinewidth=1, **{**PT, 'ms': 4}); x.errorbar(n, m('sharp 0.6'), s('sharp 0.6'), c=O, marker='s', capsize=2, elinewidth=1, **PT)
 x.set(xlim=(-.3, n.max() + .4), ylim=(-.3, n.max() + .8), xlabel=r'$N_\phi$', ylabel=r'$G\;(e^2/h)$'); x.text(5.0, 7.0, r'$N_\phi$', color=G); x.text(7.1, 2.4, r'$N_\phi\,/\,(1+L/\ell_\chi)$', color=O)
-for y, c, m, l, k in ((9.9, G, 'D', 'clean', 7), (9.0, B, 'o', 'smooth', 4), (8.1, O, 's', 'sharp', 5)): x.plot(.55, y, c=c, marker=m, **{**PT, 'ms': k}); x.text(.95, y, l, va='center', color=c, fontsize=10)
+for y, c, m, l, k in ((9.9, G, 'D', 'clean', 7), (9.0, B, 'o', 'long range', 4), (8.1, O, 's', 'short range', 5)): x.plot(.55, y, c=c, marker=m, **{**PT, 'ms': k}); x.text(.95, y, l, va='center', color=c, fontsize=10)
 save(f, 'wire')
 
 # ---- 8: the plate: lines of the current for two fields, the two voltages
