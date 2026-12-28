@@ -41,7 +41,7 @@
 304|The loss is half the square of the difference. Here it is one half. Now we go back.
 305|The last delta: what we said, minus what is right. One. In Lecture 9 the same form came out of another loss.
 306|We cross the two wires backwards. The first has weight one, so one reaches it. The second has weight minus one, so minus one reaches it.
-307|And at every neuron there is a gate, the slope of its bend. If it is awake its slope is one, and the message passes. If it is asleep its slope is zero, and the message dies there. Here both are awake.
+307|And at every neuron there is a gate, the slope of its bend. If it is awake its slope is one, and the message passes. If it is asleep its slope is zero, and the message stops there. Here both are awake.
 308|Now the share of each weight. It is what came in through it, times the delta of the neuron where it ends.
 309|The two last weights: two times one, two. One times one, one.
 310|Look! The weight that we got wrong has a share of one, and the healthy weight has a share of two. The slope does not know who is guilty. It knows who repairs the most with the smallest move.

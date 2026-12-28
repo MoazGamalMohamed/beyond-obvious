@@ -6,7 +6,7 @@
 103|Is one neuron enough? And if freezing is three times as dangerous, where do we write that? Stop and try.
 104|The solution. One neuron multiplies the temperature by a weight, and adds. So when the place gets warmer, its sum always rises, or always falls.
 105|But we want an alarm at zero, calm at five, and an alarm at ten. Down, and then up. Impossible for one.
-106|So we ask two questions. The first: how many degrees did we go below two? A rectifier whose input is two minus the temperature. It sleeps if we did not go below.
+106|So we ask two questions. The first: how many degrees did we go below two? A rectifier whose input is two minus the temperature. It is zero if we did not go below.
 107|The second: how many degrees did we go above eight? A rectifier whose input is the temperature minus eight.
 108|And the last neuron adds them. The weight of the first is three, because freezing is more dangerous. The weight of the second is one. So here the weight is the danger.
 109|We check. At zero: three times two, six. At five: both are asleep, zero. At ten: two.

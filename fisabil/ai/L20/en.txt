@@ -27,10 +27,10 @@
 201|What do we want now? That the search stays soft when the arrows grow long.
 202|The score is a sum of many products, one for each number in the arrow. And before learning these products are a lottery: some positive, some negative.
 203|Like a walker who tosses a coin before every step. After a hundred steps the walker is not a hundred away, but about ten. The square root of the number of steps.
-209|The proof is short. Square the whole sum. Every product times another one averages to zero, because the positive eats the negative. Only the squares remain. There are d of them, and the average of each is one.
+209|The proof is short. Square the whole sum. Every product times another one averages to zero, because the positive cancels the negative. Only the squares remain. There are d of them, and the average of each is one.
 204|So if the arrow has a thousand numbers, the scores are about thirty. And the exponential has no mercy: one takes the whole share.
 205|We measured it: the largest weight, ninety-seven in a hundred. And the slope became sixteen times smaller. The search is sharp again, and it has not learned anything yet!
-210|Why does the slope die? Differentiate the weight by its score, and out comes: the weight, times one minus the weight. It is the same formula as for the sigmoid in Lecture 9. It is largest at one half, and at one it is zero.
+210|Why does the slope become zero? Differentiate the weight by its score, and out comes: the weight, times one minus the weight. It is the same formula as for the sigmoid in Lecture 9. It is largest at one half, and at one it is zero.
 211|The whole answer behaves the same way. Move the question a little. The answer moves in proportion to the covariance: how much the keys and the values vary together about their average.
 212|A physicist knows this law. What does not fluctuate does not respond. So if one drawer takes the whole share, everything is still, and the lesson does not arrive.
 206|The remedy is one line: we divide every score by the square root of d. Then the slope stays as it is, however long the arrow.
