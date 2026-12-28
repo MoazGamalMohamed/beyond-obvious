@@ -26,7 +26,7 @@ Needed: Python 3 with numpy, scipy, torch, matplotlib, pyarrow. No graphics card
 | sim/wall.py | arrows drawn by lot: how many facts does one arrow carry? against the exact chance | d, N, m |
 | sim/curve.py | four numbers per page find every pair of pages; how tiny is the margin; what noise does | n, noise |
 | sim/reader.py | a machine that knows nobody learns to read a page, with one floor and with two; exact ceiling of the one-floor answer | m (people), steps, h (heads) |
-| sim/calls.py | a machine that learns by itself when to ask the library (the rule of Toolformer) | price c = 1, S (how unequal the people are), seed |
+| sim/calls.py | a machine that learns by itself when to ask the library (the rule of Toolformer) | cost c = 1, S (how unequal the people are), seed |
 | sim/gpt.py | the machine of Lecture 23 (GPT-2 architecture) | V, T, d, h, L |
 | notes/figs.py, notes/notes.tex | figures; the written lecture with proofs and solved problems | |
 

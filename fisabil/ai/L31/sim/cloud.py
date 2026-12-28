@@ -1,5 +1,5 @@
 """cloud.py FOLDER OUT.json : the 60 000 handwritten digits as a cloud of points in 784 dimensions (Lecture 31). No network.
-The directions of largest variance (principal components, Lecture 26) and their variances; the picture of the cloud on the first two of them; the largest variance L gives the first moment of choice on the way back: s^2 = L."""
+The directions of largest variance (principal components: the arrows of the covariance matrix) and their variances; the picture of the cloud on the first two of them; the largest variance L gives the first moment of choice on the way back: s^2 = L."""
 import json, sys, torch
 from net import pictures
 X, y = pictures(sys.argv[1]); mean, spread = float(X.mean()), float(X.std()); X = ((X - mean) / spread).flatten(1); m = X.mean(0); C = torch.cov(X.T); e, V = torch.linalg.eigh(C); e, V = e.flip(0), V.flip(1); g = torch.Generator().manual_seed(2)

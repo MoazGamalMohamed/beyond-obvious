@@ -46,28 +46,29 @@
 310|Its name:
 311|The machine is the convolutional network that we know, but it gives out a picture. It shrinks what it sees twice, until it sees the whole picture. Then it enlarges it twice, until it draws the details. And between the two ways there are bridges.
 312|So it has the shape of the letter U, and that is its name.
-313|We trained it on sixty thousand digits in people's handwriting, with every strength of noise. This is what it sees, and this is what it says. At sigma five, where we see nothing, it brought out the digit.
+313|We trained it on sixty thousand digits in people's handwriting, with every strength of noise. This is what it sees, and this is what it says. At sigma five, where we see nothing, it brought out the shadow of the digit.
 401|What do we want now? A new picture, from snow that was never seen before.
 402|Why not jump straight to the machine's answer? Because the snow could be any digit. So its first answer is the blot. And a blot is not a digit.
 403|So we take a small step towards it, and ask again. There is a little less noise, so fewer pictures are possible, so the answer is clearer.
 404|Let us write it. The new place is the machine's answer, plus what lies between us and it, made smaller by as much as the noise went down. And if we like, we add a small new kick.
 405|A hundred steps. And this is what came out. Digits that nobody wrote!
-406|We showed a thousand of them to the network that reads digits. It was sure of RRR in every hundred. With people's digits: RRR.
+406|We showed a thousand of them to the network that reads digits. It was sure of eighty-three in every hundred. With people's digits: ninety-eight.
 407|We never told it which digit we want. So when did it decide? We stop it on the way, and go on from the same place twice, with different kicks.
 408|If we stop it early, two different digits come out. If we stop it late, the same digit comes out always. So the decision lies between them.
 409|To understand it, take the smallest world. Two pictures only: one, and minus one. The best answer becomes a single neuron, and its weight is one over sigma squared.
 410|And we know this neuron! It is the smallest memory, from Lecture 18, and its equation is that of the magnet. Weight below one: one valley. Above one: two valleys.
 411|So sigma squared is the temperature. And drawing is cooling. Above the Curie point everything is possible. Below it the valley splits, and the ball has to choose.
-412|The cloud of digits is like it. The choice begins when sigma squared falls below the largest variance of the cloud. We computed it from the pictures alone, without any network: sigma RRR. And that is where the curve begins to rise.
+412|The cloud of digits is like it. The choice begins when sigma squared falls below the largest variance of the cloud. We computed it from the pictures alone, without any network: sigma nine point six. There the curve had begun to rise.
 413|And the second witness: the network that reads in noise. From its confidence alone, the rule of Bayes computes this whole curve. A reader that never drew, a painter that never read, and they said the same thing!
 501|What do we want now? To ask for a seven, and have it draw a seven.
 502|The rule of Bayes once more. The probability of the picture, now that we asked for a seven, is the probability of the picture, times the chance that we read it as a seven, over a constant that does not matter to us.
 503|We take the logarithm and the gradient, and the product becomes a sum. Two forces: the first pulls towards the cloud of pictures, the second pulls towards the seven.
-504|And we have seen the second! With it we fooled the network in Lecture 13. Alone, it fools: this is noise with no digit in it, and the network is sure that it is a seven, RRR in a hundred.
+504|And we have seen the second! With it we fooled the network in Lecture 13. Alone, it fools: this is noise with no digit in it, and the network is sure that it is a seven: ninety-nine in a hundred.
 505|But together with the first, it cannot leave the cloud of pictures. So it draws a seven.
 506|And we do not need another network. In its lessons we give the machine the name of the digit, and hide it from time to time. So it learns two answers: with the wish, and without it. And the difference between them is the force of the wish.
 507|And we can pull harder than Bayes says. We multiply this difference by a number larger than one. In Arabic, and in English:
-508|With no extra pull, the wished digit came RRR times in a hundred. With three times the pull: RRR. But the sevens became alike: RRR of their variety was left. Like temperature in writing: clearer, and less varied.
+508|With no extra pull, the wished digit came ninety-nine times in every hundred. With three times the pull, it came every time.
+518|But the pictures of one digit became less varied: from nine tenths of the variety in people's writing to four fifths of it. Like temperature in writing: clearer, and less varied.
 509|And if the wish is a whole sentence? Every word has an arrow. And every patch of the picture asks the words: which of you belongs to me? It is cross-attention, from Lecture 20.
 510|A picture on a screen is about eight hundred thousand numbers. So first we press it into sixteen thousand, draw there, and then unpack. The name of that place:
 511|So this is what happens when you write a sentence and wait for its picture. Snow, then tens of steps, and in every step two forces.

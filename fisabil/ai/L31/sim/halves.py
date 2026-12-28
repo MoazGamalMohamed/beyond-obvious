@@ -7,7 +7,7 @@ from net import *
 
 def lessons(N, half):
     """N pictures with every digit equally often, from as many people of the half as possible. The file holds 100 pictures of each person: ten times the ten digits."""
-    return torch.tensor([(half * 300 + p) * 100 + r * 10 + d for r in range(10) for p in range(300) for d in range(10)][:N])
+    k = torch.tensor([(half * 300 + p) * 100 + r * 10 + d for r in range(10) for p in range(300) for d in range(10)][:N]); return k[k < 59999]                # the last picture of the last person is missing in the file
 
 
 if __name__ == '__main__':

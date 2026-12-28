@@ -4,11 +4,11 @@
   decide  stop on the way at noise s, go on twice with new kicks: is it the same digit? Theory (Bayes): the mean over x of sum_c P(c | x)^2, with P(c | x) of the reader, a network that never drew
   wish    ask for a digit, with the pull of the wish made (1 + w) times stronger: does it come, and how different are ten sevens?
   bayes   D(x, s | c) - D(x, s) = s^2 grad log P(c | x): the left side from the machine that draws, the right side from the network that reads
-  fool    the pull of the reader alone, without the force of the pictures: a sure reader and no digit"""
+  fool    the pull of the reader alone, without the force of the pictures: a sure reader, and we see no digit"""
 import json, sys, torch
 from net import *
 from reader import Reader, says
-what, a, b, folder, out = sys.argv[1:6]; A, B = torch.load(a), torch.load(b); N = Eraser().to(memory_format=torch.channels_last); N.load_state_dict(A['net']); N.eval(); R = Reader(); R.load_state_dict(B['net']); R.eval(); g = torch.Generator().manual_seed(11); D = lambda x, s: clean(N, x, s)
+what, a, b, folder, out = sys.argv[1:6]; A, B = torch.load(a), torch.load(b); N = Eraser().to(memory_format=torch.channels_last); N.load_state_dict(A['net']); N.eval(); R = Reader(); R.load_state_dict(B['net']); R.eval(); torch.set_grad_enabled(what in ('bayes', 'fool')); g = torch.Generator().manual_seed(11); D = lambda x, s: clean(N, x, s)
 snow = lambda n, s=60.: s * torch.randn((n, 1, 28, 28), generator=g); show = lambda x: ((x[:, 0] * A['spread'] + A['mean']).clamp(0, 1) * 255).round().to(torch.uint8).flatten(1).tolist(); read = lambda x: says(R, x, .03).exp()
 if what == 'see':
     T, t = pictures(folder, 'test'); X, y = pictures(folder); T = (T - A['mean']) / A['spread']; r = dict(noise=[0, 1, 2, 5, 8], digits=[], lessons=[[show((X[k:k + 1] - A['mean']) / A['spread'])[0], int(y[k])] for k in (40213, 8120, 51337, 23305, 15002, 60 * 700 + 5)])
@@ -21,7 +21,7 @@ if what == 'new':
 if what == 'decide':
     r = dict(same=[], theory=[], pairs={}); S = strengths(100); keep = []; n = 400
     back(D, snow(n), S, 1., g, keep)
-    for i in range(0, 100, 4):
+    for i in [int(k) for k in sys.argv[6].split(',')] if len(sys.argv) > 6 else (0, 1, 2, 4, 6, *range(8, 100, 4)):          # where to stop
         s, x = float(S[i + 1]), keep[i][2]
         if s > 40 or s < .4: continue
         e1, e2 = (back(D, x, S[i + 1:], 1., g) for _ in range(2)); u, v = read(e1).argmax(1), read(e2).argmax(1); q = says(R, x, s).exp(); k = (u != v).nonzero()[:3, 0] if s > 4 else torch.arange(3); r['pairs'][round(s, 2)] = [show(x[k] / (1 + s * s) ** .5), show(e1[k]), show(e2[k])]; r['same'].append((s, float((u == v).float().mean()))); r['theory'].append((s, float((q ** 2).sum(1).mean()))); print('noise %5.2f  the same digit twice %.3f, expected from the reader %.3f' % (s, r['same'][-1][1], r['theory'][-1][1]), flush=True)
@@ -35,9 +35,9 @@ if what == 'bayes':
     for s in (.5, 1, 2, 3, 4, 6, 8, 12):
         x = T + s * torch.randn(T.shape, generator=g); c = torch.randint(10, (500,), generator=g); u = (clean(N, x, s, c) - clean(N, x, s)).flatten(1); z = x.clone().requires_grad_(); (h,) = torch.autograd.grad(says(R, z, s)[torch.arange(500), c].sum(), z); h = s * s * h.flatten(1)
         r['rows'].append((s, float(torch.cosine_similarity(u, h).median()), float((u * h).sum() / (h * h).sum()), float((u * h).sum() / (u.norm() * h.norm())))); print('noise %5.2f  angle: cosine %.3f (middle of the pictures), %.3f (all together), slope %.3f' % (s, r['rows'][-1][1], r['rows'][-1][3], r['rows'][-1][2]), flush=True)
-if what == 'fool':
-    x = .3 * torch.randn((20, 1, 28, 28), generator=g); c = torch.full((20,), 7); rows = []
-    for i in range(201):
-        z = x.clone().requires_grad_(); l = says(R, z, .03)[torch.arange(20), c]; (h,) = torch.autograd.grad(l.sum(), z); rows.append((i, float(l.exp().mean().detach()))); x = x + .4 * h / h.flatten(1).norm(dim=1)[:, None, None, None].clamp_min(1e-9)
-    r = dict(rows=rows[::10], pictures=show(x[:8])); print('after %d steps the reader says seven with chance %.4f' % rows[-1])
+if what == 'fool':                                                              # snow as strong as a picture; eight steps of length .4 along the slope: together 3.2, against a length of 28 for the snow
+    x = torch.randn((20, 1, 28, 28), generator=g); c = torch.full((20,), 7); rows = []; first = show(x[:8])
+    for i in range(9):
+        z = x.clone().requires_grad_(); l = says(R, z, .03)[torch.arange(20), c]; (h,) = torch.autograd.grad(l.sum(), z); p = l.exp().detach(); rows.append((i, float(p.mean()), float(p.min()))); x = x + .4 * h / h.flatten(1).norm(dim=1)[:, None, None, None].clamp_min(1e-9) if i < 8 else x
+    r = dict(rows=rows, first=first, pictures=show(x[:8])); print('after %d steps the reader says seven with chance %.4f; the smallest of twenty %.4f' % rows[-1])
 json.dump(r, open(out, 'w')); print('written', out)
