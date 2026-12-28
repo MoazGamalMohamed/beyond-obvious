@@ -52,9 +52,12 @@ if __name__ == '__main__':
     # the error bars of the paper: C = 47 +- 3 pF
     R['cross_lo'] = berkeley(C=50e-12)[1]; R['cross_hi'] = berkeley(C=44e-12)[1]
     b = tilted(30.42e-6, 30.572e-6, 47e-12); R['well'] = [list(b[0]), b[1]]
+    R['wells'] = [[I] + (lambda r: [list(r[0]), r[1]])(tilted(I * 1e-6, 30.572e-6, 47e-12)) for I in cross]   # the three wells in which one step is 2 GHz
     R['lc'] = list(lc())
     EC, EJ = .25, 12.5; E = transmon(EJ, EC); R['transmon'] = list(E - E[0]); R['f01'] = E[1] - E[0]; R['f12'] = E[2] - E[1]
     R['formula'] = [np.sqrt(8 * EJ * EC) - EC, -EC]
+    E3, V3, n3 = transmon(EJ, EC, vec=True); ph = np.linspace(-np.pi, np.pi, 121); R['n0'] = [[int(k), p] for k, p in zip(n3, V3[:, 0] ** 2) if abs(k) <= 6]
+    R['phi'] = [list(abs(np.exp(1j * np.outer(ph, n3)) @ V3[:, m]) ** 2 / 2 / np.pi) for m in range(3)]
     R['ng'] = {str(r): [[ng] + list((transmon(r, 1., ng)[:3])) for ng in np.linspace(-1, 1, 81)] for r in (1, 5, 20, 50)}
     # the same qubit frequency 5 GHz for every ratio: charge dispersion and anharmonicity
     ratio = []
