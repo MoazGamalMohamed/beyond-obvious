@@ -1,5 +1,5 @@
-"""draw.py FOLDER OUT.pt RESULT.json [steps] : trains the machine that removes noise (net.py) on the 60 000 handwritten digits. Nobody tells it to draw: its lesson is a picture with noise, its answer the picture without it.
-In 15 of 100 lessons the name of the digit is hidden, so the same machine knows the force of all pictures and the force of one digit."""
+"""draw.py FOLDER OUT.pt RESULT.json [steps] : trains the network that removes noise (net.py) on the 60 000 handwritten digits. Nobody tells it to draw: its input is a picture with noise, its target the picture without it.
+In 15 of 100 training pictures the name of the digit is hidden, so the same network knows the score function of all pictures and that of one digit."""
 import json, sys, time, torch
 from net import *
 folder, out, res = sys.argv[1:4]; steps = int(sys.argv[4]) if len(sys.argv) > 4 else 10000; X, y = pictures(folder); mean, spread = float(X.mean()), float(X.std()); t0 = time.time(); log = []

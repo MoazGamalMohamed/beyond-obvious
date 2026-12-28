@@ -1,5 +1,5 @@
-"""halves.py train FOLDER DIR N HALF [steps] : one machine that learns from N pictures of one half of the writers (HALF = 0: people 1 to 300, HALF = 1: people 301 to 600).
-halves.py compare FOLDER DIR OUT.json [READER.pt] : both machines get the SAME noise and no kicks on the way. Do they draw the same picture? And is it one of the pictures of their lessons?
+"""halves.py train FOLDER DIR N HALF [steps] : one network that learns from N pictures of one half of the writers (HALF = 0: people 1 to 300, HALF = 1: people 301 to 600).
+halves.py compare FOLDER DIR OUT.json [READER.pt] : both networks get the SAME noise and no kicks on the way. Do they draw the same picture? And is it one of their training pictures?
 After Kadkhodaie, Guth, Simoncelli & Mallat, ICLR 2024 (faces); here with handwritten digits of two groups of people that have nobody in common."""
 import glob, json, os, sys, time, torch
 from net import *
@@ -21,5 +21,5 @@ if __name__ == '__main__':
             out = []; near = []; own = []
             for half in (0, 1): M = Eraser(); M.load_state_dict(torch.load(f'{folder}/half_{N}_{half}.pt')); M.eval(); x = back(lambda x, s: clean(M, x, s), snow, S); out.append(x); L = f0(X[lessons(N, half)]); near.append((f0(x) @ L.T).max(1).values); own.append((f0(T[:1000]) @ L.T).max(1).values)
             same = (f0(out[0]) * f0(out[1])).sum(1); r['rows'].append((N, float(same.mean()), float(torch.cat(near).mean()), float(torch.cat(own).mean()), float((torch.cat(near) > .95).float().mean()))); r['pictures'][N] = [show(out[0][:10]), show(out[1][:10])]
-            print('N %5d  two machines, same noise: %.3f; nearest lesson picture %.3f (a real new picture: %.3f); copies %.3f' % r['rows'][-1], flush=True)
+            print('N %5d  two networks, same noise: %.3f; nearest training picture %.3f (a real new picture: %.3f); copies %.3f' % r['rows'][-1], flush=True)
         print('two different real pictures: %.3f' % r['strangers']); json.dump(r, open(sys.argv[4], 'w'))

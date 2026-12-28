@@ -1,98 +1,101 @@
 1|We write a word in ink on still water. It spreads, it fades, and then it is lost. Have you ever seen ink come back to its word?
-2|This machine does something like it. It starts from snow: every point of it was drawn by lot, and there is no picture there. And it ends in a seven that nobody wrote.
-3|Was the seven hidden in the snow? No. The possible pictures of this size, in black and white alone, are a one followed by two hundred and thirty-six zeros. The atoms of the visible universe: eighty zeros only.
-4|If we waited for the lottery alone, not one digit would ever come out. So how does the machine find its way in this crowd?
-5|In 2015, researchers took an idea from statistical physics. We do not teach the machine to draw. We erase a picture step by step, and teach it to go back one single step.
+2|This model does something like it. It starts from a picture that is all noise, like the dots that fill a television screen with no broadcast: every point of it is a random number, and there is no picture there. And it ends in a seven that nobody wrote.
+3|Was the seven hidden in the noise? No. The possible pictures of this size, in black and white alone, are a one followed by two hundred and thirty-six zeros. The atoms of the visible universe: a one followed by eighty zeros only.
+4|If we drew random pictures and waited, not one digit would ever come out. So how does the model find a digit among all these pictures?
+5|In 2015, researchers took an idea from statistical physics. We do not teach the model to draw. We erase a picture with noise step by step, and teach it to go back one single step.
 6|Its name in Arabic, and in English:
 7|So we have three questions today. How does ink come back?
 8|How do we ask for one particular picture?
-9|And does the machine really draw, or does it remember what it has seen?
-101|What do we want now? To erase a picture on a road where we know every step.
-102|A grain of ink is pushed by the water from all sides. We met this Brownian motion in Lecture 13. Every kick is a draw from the bell curve: small, and with no memory of the kicks before it.
-103|Independent kicks add in their squares. So after a hundred kicks we are ten times one kick away, not a hundred.
-104|That is why we do not need to walk. One jump is enough. The new place is the first place plus sigma times one draw from the bell. Sigma says how far we have gone.
-105|Einstein wrote it in 1905: sigma squared grows with time. With it, atoms were counted.
-106|Now the most important move of the lecture. The picture is seven hundred and eighty-four numbers. So it is an arrow. So it is one single point, in a space with that many dimensions.
-107|And all the digits that people might write are a cloud of points there. This cloud is our word written in ink. And every grain in it is a whole picture.
-108|We let the ink spread: to every point of the picture we add a draw from the bell. With sigma one, the noise is as large as the picture. With five, we see nothing.
-109|We see nothing. And the machine? We trained a network to read digits in noise. At five, it still gets three quarters of the pictures right. So the digit is still there, spread over all the points.
-110|At sixty: thirteen in a hundred, and luck alone gives ten. The digit is almost lost.
-111|And whatever the start, the end is one bell. This is what we want: an end that we can draw from ourselves.
-112|So if we know how to go back from it step by step, we draw new snow, and come back to a new picture.
+9|And does the model draw new pictures, or does it copy the pictures it was trained on?
+101|What do we want now? To erase a picture by a process whose every step we know.
+102|A particle of ink is pushed by the molecules of water from every side. This is Brownian motion, which we met in Lecture 13. x k is its place after k kicks. Every kick is small, independent of the ones before it, and drawn from the normal distribution: z, with mean zero and variance one, times the square root of beta. So beta is the variance of one kick.
+103|The variances of independent kicks add up. So after n kicks the variance is n beta, and the standard deviation sigma is the square root of n times the square root of beta. After a hundred kicks we are ten times one kick away, not a hundred.
+104|That is why we do not need to walk kick by kick. One jump is enough. The new place x is the first place x zero, plus sigma times one z from the normal distribution. And sigma, the standard deviation, measures how far we have gone.
+105|Einstein wrote in 1905: sigma squared, the mean square distance, equals two D t. t is the time, and D the diffusion coefficient. D is given by the gas constant R, the temperature of the water T, its viscosity eta, the radius of the particle a, and Avogadro's number, the number of atoms in a mole. So Perrin measured sigma, and counted the atoms.
+106|Now the most important move of the lecture. The picture is seven hundred and eighty-four numbers. So it is one vector. And a vector is one single point, in a space with that many dimensions.
+107|All the digits that people might write are points there, spread with a probability density called p. We draw it as a cloud of points, and it stands for our word written in ink. But every point in it is a whole picture.
+108|And we let the ink spread: to every point of the picture we add a number from the normal distribution. With sigma one, the noise is as large as the picture, because the numbers of a picture have mean zero and standard deviation one. With five, we see nothing.
+109|We do not see. And a model? We trained a network to read digits in noise. At five, it still gets three quarters of the pictures right. So the digit is still there, spread over all the points.
+110|At sixty: thirteen in a hundred, and a random guess gets ten. The digit is almost lost.
+111|If we measure the place from the mean, in units of the standard deviation, then whatever the start, the end is one normal distribution. This is what we want: an end that we can draw samples from ourselves.
+112|So if we know how to go back from it step by step, we draw new noise, and come back to a new picture.
 201|What do we want now? To go back one single step.
-202|A question for you. This grain came here by a small kick. And a kick does not prefer right to left. So is it equally likely that it came from here, or from there?
-203|No! On its right there is a crowd, on its left there is emptiness. More of the grains that arrive come from the crowd. Not because the kick prefers them, but because they are many.
-204|This is the rule of Bayes. The chance that it came from some place is the bell of the kick times the density of the ink there.
-205|The step is small. So the logarithm of the density near us is a straight line, and only its slope matters. And a bell multiplied by the exponential of a straight line stays a bell of the same width, with its centre moved.
-206|So this is the way back: our place now, plus beta times the gradient of the logarithm of the density, plus a new kick of the same size.
-207|Beta is the square of one kick. The gradient is an arrow that points to where the ink is crowded. So spreading is kicks alone. Going back is the same kicks, with someone to guide them.
-208|And we tested it. We filmed a hundred million grains, took all those that stand here now, and ran the film back one step: where were they? The points come from counting, the line from the equation.
-209|And this arrow is a force. In Boltzmann's law, the probability is the exponential of minus the energy over the temperature. Take the logarithm, then the gradient, and out comes minus the slope of the energy: the force that takes a ball down into a valley.
-210|Among statisticians and in machine learning it has a famous name:
-211|And it brings a gift. Z, the sum over all possible pictures, nobody can compute. But it is the same everywhere. So its gradient is zero, and we do not need it.
-212|Now we bring the ink back. We draw fifteen hundred grains from the wide bell, and give them the force.
-213|The word is back! With the kicks alone, from the same start, they only get more lost.
-214|And we broke no law of entropy. Ink does not come back by itself. It was brought back by a force that knows the shape of the word.
-215|So one question is left: who knows the force? Here we knew it because we wrote the word ourselves. But the density of the cloud of pictures, nobody knows.
-301|What do we want now? The force of a cloud whose density we do not know. All we have is pictures from it.
-302|Let us play an easier game. We take a picture, add the noise with our own hands, and ask the machine: what was it like? The loss is the square of the difference.
-303|And we need no teacher to write the answers for us. The picture is the answer. This is how text taught itself in the game of the next word.
-304|What is the best answer? The noisy picture may have come from more than one picture. And the square wants the mean, as we proved in Lecture 7. So the best answer is the mean of all the possible pictures, each as much as it is likely.
-305|If there is little noise, a clear digit comes out. If there is much, all digits become possible, and out comes their mean: a blot.
-306|Now the secret. We write down the density of the ink. Around every picture there is a bell of width sigma, and the density is the sum of the bells. Then we take the derivative.
-307|The derivative of the bell is the bell itself, times the difference: the picture minus our place, over sigma squared. We add them all up and divide by the density. And the sum becomes a mean.
-308|Out comes the most beautiful equation of the lecture. The force is the best answer, minus our place, over sigma squared.
-309|So the force is an arrow, from the noisy picture to the best guess of its origin. Whoever is good at removing noise knows the force. And we never asked it about the density!
+202|A question for you. This particle came here by a small kick. And a kick does not prefer right to left. So is it equally likely that it came from here, or from there?
+203|No! On its right the density is high, on its left it is low. More of the particles that arrive come from where the density is high. Not because the kick prefers them, but because they are many.
+204|This is Bayes' rule. x is our place now, and x prime its place one step before. The probability that it came from x prime is proportional to the distribution of the kick, times the probability density p there.
+205|The step is small. So the logarithm of the density near us is a straight line, and only its slope g matters. And a normal distribution multiplied by the exponential of a straight line stays a normal distribution with the same variance, and its mean moves by beta g.
+206|So this is the way back: our place now, plus beta times the gradient of the logarithm of the density, plus a new kick with the same variance: the square root of beta times z.
+207|The gradient is a vector that points to where the density grows fastest. So spreading is kicks alone. Going back is the same kicks, together with a drift towards high density.
+208|And we checked it by counting. We moved a hundred million particles by one kick. We took every particle that now stands here, and asked: where was it before the kick? The points come from counting, the line from the equation.
+209|This vector has a physical meaning. In the Boltzmann distribution, the probability is the exponential of minus the energy E over the temperature T. Take the logarithm, then the gradient, and out comes minus the gradient of the energy, over the temperature. And minus the gradient of the energy is the force F that takes a ball down into a valley. So this vector is the force over the temperature.
+210|The gradient of the logarithm of the density is called, in Arabic and in English:
+211|And it has a great advantage. The partition function Z, a sum over all possible pictures, nobody can compute. But it does not change with x. So the gradient of its logarithm is zero, and the score function does not need it.
+212|Now we bring the ink back. We draw fifteen hundred particles from a wide normal distribution, and move them by kicks, together with the drift.
+213|The word is back! With the kicks alone, from the same start, they only spread more.
+214|And we broke no second law of thermodynamics. Ink does not come back by itself. It was brought back by a drift that we computed from the shape of the word.
+215|So one question is left: who knows the score function? Here we knew it because we wrote the word ourselves. But the density of the pictures of digits, nobody knows.
+301|What do we want now? The score function of a density that we do not know. All we have is pictures drawn from it.
+302|Let us play an easier game. We take a picture x zero, add the noise with our own hands, and ask the network to estimate the original picture. We call its estimate x zero hat. And the loss L is the square of the difference.
+303|And we need no teacher to write the answers for us. The picture itself is the answer. This is self-supervised learning, as in predicting the next word.
+304|What is the best estimate? The noisy picture may have come from more than one picture. And the squared error is smallest at the mean, as we proved in Lecture 7. So the best estimate is the mean of all the possible pictures, each weighted by its probability. This is the conditional expectation.
+305|If there is little noise, a clear digit comes out. If there is much, all digits become possible, and out comes their mean: a blurred picture that is not a digit.
+306|Now the most important calculation of the lecture. We write down the density of the noisy pictures. Around every picture x i there is a normal distribution, G sigma, with standard deviation sigma. The density is the mean of these distributions over all the pictures, and n is their number. Then we take the derivative.
+307|The derivative of the normal distribution is the distribution itself, times the difference: the picture minus our place, over sigma squared. We add them all up and divide by the density. And the sum becomes a weighted mean of the pictures.
+308|Out comes the most important equation of the lecture. The score function is the best estimate x zero hat, minus our place, over sigma squared.
+309|So the score function is a vector from the noisy picture to the best estimate of its origin. A network that is good at removing noise knows the score function. And we never asked it about the density!
 310|Its name:
-311|The machine is the convolutional network that we know, but it gives out a picture. It shrinks what it sees twice, until it sees the whole picture. Then it enlarges it twice, until it draws the details. And between the two ways there are bridges.
+311|Our network is a convolutional network, from Lecture 15, but it gives out a picture. It shrinks what it sees twice, until it sees the whole picture. Then it enlarges it twice, until it draws the details. And between layers of equal size, skip connections carry the details across directly.
 312|So it has the shape of the letter U, and that is its name.
-313|We trained it on sixty thousand digits in people's handwriting, with every strength of noise. This is what it sees, and this is what it says. At sigma five, where we see nothing, it brought out the shadow of the digit.
-401|What do we want now? A new picture, from snow that was never seen before.
-402|Why not jump straight to the machine's answer? Because the snow could be any digit. So its first answer is the blot. And a blot is not a digit.
-403|So we take a small step towards it, and ask again. There is a little less noise, so fewer pictures are possible, so the answer is clearer.
-404|Let us write it. The new place is the machine's answer, plus what lies between us and it, made smaller by as much as the noise went down. And if we like, we add a small new kick.
+313|We trained it on sixty thousand Arabic digits in people's handwriting, at every value of sigma. This is what it sees, and this is its estimate. At sigma five, where we see nothing, it brought out a faint shape of the digit.
+401|What do we want now? A new picture, from noise that was never seen before.
+402|So why not jump straight to the network's estimate? Because heavy noise could come from any digit. So its first estimate is the mean of all digits: a blurred picture. And a blurred picture is not a digit.
+403|So we take a small step towards it, and ask again. There is a little less noise, so fewer pictures are possible, so the estimate is clearer.
+404|Let us write it. The new place is the network's estimate, plus what lies between us and it, multiplied by sigma prime over sigma. Sigma prime is the noise after the step, and it is smaller than sigma. And if we like, we add a small new kick.
 405|A hundred steps. And this is what came out. Digits that nobody wrote!
-406|We showed a thousand of them to the network that reads digits. It was sure of eighty-three in every hundred. With people's digits: ninety-eight.
-407|We never told it which digit we want. So when did it decide? We stop it on the way, and go on from the same place twice, with different kicks.
-408|If we stop it early, two different digits come out. If we stop it late, the same digit comes out always. So the decision lies between them.
-409|To understand it, take the smallest world. Two pictures only: one, and minus one. The best answer becomes a single neuron, and its weight is one over sigma squared.
-410|And we know this neuron! It is the smallest memory, from Lecture 18, and its equation is that of the magnet. Weight below one: one valley. Above one: two valleys.
-411|So sigma squared is the temperature. And drawing is cooling. Above the Curie point everything is possible. Below it the valley splits, and the ball has to choose.
-412|The cloud of digits is like it. The choice begins when sigma squared falls below the largest variance of the cloud. We computed it from the pictures alone, without any network: sigma nine point six. There the curve had begun to rise.
-413|And the second witness: the network that reads in noise. From its confidence alone, the rule of Bayes computes this whole curve. A reader that never drew, a painter that never read, and they said the same thing!
+406|We showed a thousand of them to the network that reads digits. The mean probability that it gave to the digit it chose was eighty-three in a hundred. With people's digits: ninety-eight.
+407|We never told the model which digit we want. So when did it decide? We stop it halfway, at some sigma, and go on from the same place twice, with different kicks.
+408|If we stop it early, two different digits usually come out. If we stop it late, almost always the same digit comes out. So the decision lies between them.
+409|To understand it, take the simplest possible data. Two pictures only: plus one, and minus one. The best estimate becomes a single neuron: the hyperbolic tangent of x times the weight w. And the weight w is one over sigma squared.
+410|And we know this neuron! In Lecture 18 it was the smallest memory, and its equation was that of the magnet in mean-field theory. Weight below one: one stable point. Above one: two, two valleys of minus the logarithm of the density.
+411|So sigma squared plays the role of the temperature. And drawing is cooling. Above the Curie point, which here is sigma squared equal to one, the two states are equal. Below it the valley splits, and the ball has to choose one of them. This is a phase transition, called:
+412|The pictures of digits are like it. The choice begins when sigma squared falls below lambda, the largest variance of the pictures in one direction, which is the largest eigenvalue of the covariance matrix. We computed it from the pictures alone, without any network: sigma nine point six. There the curve of the same digit in both runs had begun to rise.
+413|And the second witness: the network that reads in noise. From its probabilities alone, Bayes' rule computes this whole curve: if the probability of digit c is P, the probability that it comes out twice is its square, summed over all digits. A network that reads and never drew, and a network that draws and never read, gave almost the same curve: the largest difference between them is eight in a hundred.
 501|What do we want now? To ask for a seven, and have it draw a seven.
-502|The rule of Bayes once more. The probability of the picture, now that we asked for a seven, is the probability of the picture, times the chance that we read it as a seven, over a constant that does not matter to us.
-503|We take the logarithm and the gradient, and the product becomes a sum. Two forces: the first pulls towards the cloud of pictures, the second pulls towards the seven.
-504|And we have seen the second! With it we fooled the network in Lecture 13. Alone, it fools: this is noise with no digit in it, and the network is sure that it is a seven: ninety-nine in a hundred.
-505|But together with the first, it cannot leave the cloud of pictures. So it draws a seven.
-506|And we do not need another network. In its lessons we give the machine the name of the digit, and hide it from time to time. So it learns two answers: with the wish, and without it. And the difference between them is the force of the wish.
-507|And we can pull harder than Bayes says. We multiply this difference by a number larger than one. In Arabic, and in English:
-508|With no extra pull, the wished digit came ninety-nine times in every hundred. With three times the pull, it came every time.
-518|But the pictures of one digit became less varied: from nine tenths of the variety in people's writing to four fifths of it. Like temperature in writing: clearer, and less varied.
-509|And if the wish is a whole sentence? Every word has an arrow. And every patch of the picture asks the words: which of you belongs to me? It is cross-attention, from Lecture 20.
-510|A picture on a screen is about eight hundred thousand numbers. So first we press it into sixteen thousand, draw there, and then unpack. The name of that place:
-511|So this is what happens when you write a sentence and wait for its picture. Snow, then tens of steps, and in every step two forces.
-601|What do we want now? To know whether it draws, or remembers.
-602|And here is what should worry us. We did not give it the cloud. We gave it sixty thousand points of it. And for these points we know the best answer, with no network and no training.
-603|We measure our distance to every picture. We turn the distances into weights with softmax, so the nearest takes more. Then we add up the pictures with their weights. It is attention itself! The pictures are keys, and our place is the query.
-604|We tried it two hundred times, drawing new snow each time. Two hundred pictures came out, all of them training pictures, point for point. So the best possible pupil is a copyist!
-605|And our network was trained for the same goal. A question: so where did the new digits come from?
-606|From what it cannot do! Its weights have no room for sixty thousand pictures. And every neuron sees a small patch, and walks with the same weights everywhere. All that is left for it is to learn what repeats: how a line bends, and where it ends.
-607|Let us give it a hard exam. We split the writers into two halves. One network learns from three hundred people, another from three hundred others. Then we give both the same snow.
-608|They drew almost the same picture! And their lessons have not one picture in common. So they did not learn their lessons. They learned the cloud that the lessons came from.
-609|And if we give each of them ten pictures? Each copied its lessons. It is overfitting, from Lecture 10: it memorizes when the lessons are few, and generalizes when they are many.
-610|And what is repeated is remembered, however many the lessons are. In 2023, researchers drew a hundred and seventy-five million pictures from one of the large models. They found a hundred and nine copies of pictures it was trained on.
-611|So a picture today comes with two questions. Is it a copy of someone's work? And did what it shows happen? Its beauty answers neither. Its source does.
+502|Bayes' rule once more. c is the digit we ask for. The probability of the picture x, now that we asked for c, is the probability of the picture, times the probability that we read it as c, over the probability of c, a constant in which the picture does not appear.
+503|We take the logarithm and the gradient, the product becomes a sum, and the constant disappears. Two terms in the score function: the first pulls towards pictures of digits, the second pulls towards what the network reads as a seven.
+504|And we have seen the second! With it we made the adversarial examples of Lecture 13. Alone, it fools: this is noise with no digit in it, and the network gives a probability of ninety-nine in a hundred that it is a seven.
+505|But together with the first, the picture cannot leave the pictures of digits. So the model draws a seven.
+506|And we do not need a second network. In training we give the network the name of the digit, and hide it in fifteen pictures in every hundred. So it learns two estimates: with the request, and without it. And the difference between them is the term of the request.
+507|And we can pull harder than Bayes says. We multiply this difference by one plus w. w zero is what Bayes says, and w larger than zero pulls harder. Its name, in Arabic and in English:
+508|With w zero, the requested digit came ninety-nine times in every hundred. With w two, that is three times the difference, it came every time.
+518|But the pictures of one digit became less varied: their variance was nine tenths of the variance of people's handwriting, and became four fifths of it. Like temperature in generating text: lower temperature, clearer and less varied.
+509|And if the request is a whole sentence? Every word has a vector. And every small patch of the picture asks the words: which of you belongs to me? It is cross-attention, from Lecture 20.
+510|A picture on a screen is about eight hundred thousand numbers. So first we compress it into about sixteen thousand, remove the noise there, and then decompress. The name of this compressed space:
+511|So this is what happens when you write a sentence and wait for its picture. Noise, then tens of steps, and in every step two terms.
+601|What do we want now? To know whether the model draws new pictures, or copies its training pictures.
+602|And here is what should worry us. We did not give the network the true density. We gave it sixty thousand pictures from it. And for these pictures alone, we know the best estimate by calculation, with no network and no training.
+603|We measure our distance to every training picture x i. We turn the distances into weights w i with softmax, so the nearest takes more. Then we add up the pictures with their weights. It is attention itself! Our place is the query, and the training pictures are the keys, and the values.
+604|We tried it two hundred times, drawing new noise each time. Two hundred pictures came out, all of them training pictures, point for point. So the optimal estimate for the training data copies the training pictures!
+605|And our network was trained to approach this same estimate. A question: so where did the new digits come from?
+606|From what the network cannot do! Its parameters have no room for sixty thousand pictures. And every neuron sees a small patch, and uses the same weights everywhere. All that is left for it is to learn what repeats: how a stroke bends, and where it ends. This is what we built into it in Lecture 15: the inductive bias.
+607|Let us give it a hard exam. We split the writers into two halves. One network learns from the handwriting of three hundred people, another from three hundred others. Then we give both the same noise.
+608|They drew almost the same picture! And their training sets have not one picture in common. So they did not memorize their training pictures. They learned the distribution that the pictures came from.
+659|How alike are they? The correlation coefficient between the two drawings is nine tenths. Between two different handwritten pictures, it is about one fifth.
+609|And if we give each of them ten pictures? Each one copied its training pictures. It is overfitting, from Lecture 10: it memorizes when the training pictures are few, and generalizes when they are many.
+610|And a picture repeated in training is memorized however many pictures there are. In 2023, researchers took the most repeated pictures in the training of one of the large models, and asked it for a hundred and seventy-five million pictures. They found a hundred and nine copies of pictures it was trained on.
+611|So every picture drawn by a model raises two questions. Is it a copy of someone's work? And did what it shows happen? Its beauty answers neither. Its source does.
 701|This is the whole board. And we return to our three questions.
-702|How does ink come back? By a force that points to the crowd. And whoever is good at removing noise knows it.
-703|How do we ask for one particular picture? By a second force, that we add to the first.
-704|Does it draw, or remember? It remembers when the lessons are few or repeated. It draws when they are so many that it cannot learn them by heart.
-705|And the idea is wider than pictures. In 2024, a machine started from atoms scattered by lot, and arranged them into a protein, together with what binds to it.
-706|Close the notebook now. Three questions from memory.
-707|The first: a kick prefers no side. So why does the way back prefer one?
-708|The second: why do we not jump from the snow to the picture in one leap?
-709|The third: why does the best possible pupil copy, while our network does not?
-710|If you answered them in your own words, the lecture is yours. And if you stumbled, you know which minute to return to.
-711|In the lecture's file are all the proofs, problems with their solutions, and a program that trains this machine on your own computer.
-712|Every digit that we drew cost us a hundred questions to the network. And the large models need whole centres. In the last lecture: how do we make them small enough to run in your pocket, without forgetting what they learned?
-713|Until then, if you see ink spreading, remember: to come back, it lacks nothing but someone to guide it. See you soon.
+702|How does ink come back? By the score function, the gradient of the logarithm of the density, which is the best estimate minus our place, over sigma squared. And its physical meaning: a drift equal to the force over the temperature. Kicks alone raise the entropy, and the drift lowers it.
+703|And how do we ask for one particular picture? By a second term in the score function, added to the first and multiplied by one plus w. And its physical meaning: an external force added to the force of the system, like a magnetic field that tilts a magnet towards one side.
+704|And does it copy or draw? It copies when the training pictures are few or repeated. And it draws when they are so many that its parameters have no room for them. And its physical meaning: the choice is a phase transition at sigma squared equal to lambda, and what the model learns is what repeats across the pictures, not the pictures themselves.
+705|The idea that joins them: whoever is good at removing noise knows the score function, and whoever knows the score function can draw samples from the distribution. And the idea is wider than pictures: in 2024, a model started from atoms at random places, and arranged them into a protein, together with what binds to it.
+706|In the ledger of debts: why does a model draw new pictures, and not copy the pictures it was trained on? Paid. And a new debt: how does a large model run on a phone? For Lecture 32.
+707|Answer from memory. A kick prefers no side. So why does the way back prefer one?
+708|Because more of those that arrive come from where the density is high. So Bayes' rule moves the mean of the way back by beta times the gradient of the logarithm of the density.
+709|Why do we not jump from the noise to the picture in one leap?
+710|Because the best estimate from heavy noise is the mean of all digits, a blurred picture. So we take a small step, the noise goes down, and the estimate becomes clearer.
+711|Why does the optimal estimate copy the training pictures, while our network does not?
+712|Because the optimal estimate knows every training picture exactly. The network's parameters are too few to memorize them, and its neurons see small patches with the same weights, so it learns what repeats.
+713|In the lecture file you find all the proofs, problems with solutions, and a program that trains this model on your own computer.
+714|Every digit we drew cost us a hundred passes through the network. And the large models need whole data centres. In the last lecture: how do we make them small enough to run on a phone, without forgetting what they learned?
+715|Until then, if you see ink spreading, remember: spreading alone does not bring it back, and the right drift does. Goodbye.

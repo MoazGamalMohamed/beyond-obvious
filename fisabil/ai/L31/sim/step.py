@@ -1,7 +1,7 @@
-"""step.py OUT.json : one step back, equal kicks, and the world of two pictures (Lecture 31).
-1. Ink on a line with three heaps. A kick of variance b takes every particle from x' to x. We film 10^8 particles, keep those that stand now in a narrow window at x, and ask where they were:
-   Bayes for small b: a bell of variance b with its middle moved by b * d/dx ln p(x). Nothing of this formula enters the film.
-2. Two pictures only, x0 = +1 and x0 = -1. The best guess is D(x, s) = tanh(x / s^2), the neuron of Lecture 18 with weight 1/s^2: two valleys of -ln p_s appear when s^2 < 1.
+"""step.py OUT.json : one step back, equal kicks, and a data set of only two pictures (Lecture 31).
+1. Ink on a line with three heaps. A kick of variance b takes every particle from x' to x. We follow 10^8 particles, keep those that stand now in a narrow window at x, and ask where they were:
+   Bayes for small b: a normal distribution of variance b with its mean moved by b * d/dx ln p(x). Nothing of this formula enters the count.
+2. Two pictures only, x0 = +1 and x0 = -1. The best estimate is x0_hat(x, s) = tanh(x / s^2), the neuron of Lecture 18 with weight 1/s^2: two valleys of -ln p_s appear when s^2 < 1.
    Stop at s, go on twice with new kicks: the same picture? Exact: the mean over x of [P(+1 | x)^2 + P(-1 | x)^2] = mean of (1 + tanh^2(x / s^2)) / 2."""
 import json, sys, numpy as np
 g = np.random.default_rng(4); c, w, a = np.array([-2., .4, 2.2]), np.array([.5, .15, .35]), np.array([.45, .3, .5])                       # places, shares and widths of the heaps
@@ -12,7 +12,7 @@ for _ in range(50):
     for i, u in enumerate(at): d = x0[np.abs(x - u) < .01] - u; n[i] += len(d); m[i] += d.sum(); q[i] += (d * d).sum()
 m /= n; v = q / n - m ** 2; rows = [(float(u), float(M), float(b * slope(np.array(u), b)), float(V / b), float(np.sqrt(b / N))) for u, M, V, N in zip(at, m, v, n)]
 for r in rows: print('at %5.2f  moved by %.4f, formula %.4f (error of the count %.4f); variance over b %.3f' % (r[0], r[1], r[2], r[4], r[3]))
-# ---- 20 000 grains with equal kicks: how far after n of them, in units of one kick? Theory: the square root of n
+# ---- 20 000 particles with equal kicks: how far after n of them, in units of one kick? Theory: the square root of n
 z = np.zeros((20000, 2)); walk = []
 for i in range(1, 151):
     z += g.normal(size=z.shape); walk += [(i, float(np.sqrt((z[:, 0] ** 2).mean())))] if i % 15 == 0 or i in (1, 5, 100) else []

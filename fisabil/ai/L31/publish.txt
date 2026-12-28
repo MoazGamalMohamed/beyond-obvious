@@ -1,35 +1,35 @@
 # Lecture 31, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
-TITLE: كيف ترسم الآلة؟ من الضجيج إلى الصورة | الذكاء الاصطناعي من الصفر، المحاضرة 31
-TITLE (en): How does AI draw? Diffusion models from first principles | AI from Zero, Lecture 31 (in Arabic)
+TITLE: كيف يرسم النموذج؟ من الضجيج إلى الصورة | الذكاء الاصطناعي من الصفر، المحاضرة 31
+TITLE (en): How does a model draw? Diffusion models from noise | AI from Zero, Lecture 31 (in Arabic)
 
-كلمة بالحبر تنتشر في الماء ولا تعود. وآلات الرسم تفعل ما يشبه العودة: تبدأ من ضجيج مسحوب بالقرعة، وتنتهي إلى صورة لم يرها أحد. في هذه المحاضرة نبرهن كيف: خطوة الرجوع دفعة مثل الأولى ومعها قوّة، ومن يحسن إزالة الضجيج يعرف هذه القوّة. ثمّ ندرّب الآلة على ستّين ألف رقم من خطّ الناس، ونراها ترسم، ونقيس متى تختار ما ترسمه: إنّها لحظة تشبه لحظة المغناطيس حين يبرد. ونختم بأصعب سؤال: هل ترسم حقًّا، أم تتذكّر؟
+نكتب كلمة بالحبر على ماء ساكن، فتنتشر ولا تعود. والنموذج الانتشاريّ (diffusion model) يفعل ما يشبه العودة: يبدأ من ضجيج عشوائيّ، وينتهي إلى صورة رقم لم يكتبه أحد. في هذه المحاضرة نبرهن كيف: خطوة الرجوع دفعة عشوائيّة مثل دفعة الانتشار، ومعها انجراف في اتّجاه دالّة الدرجة (score function)، ومن يُحسن إزالة الضجيج يعرف هذه الدالّة. ثمّ ندرّب شبكة على ستّين ألف رقم عربيّ بخطّ ستّمئة شخص، ونراها ترسم، ونقيس متى تختار الرقم الذي ترسمه: لحظة تشبه لحظة المغناطيس حين يبرد تحت نقطة كوري. ونختم بالسؤال الأصعب: هل يرسم النموذج صورًا جديدة، أم ينسخ صور تدريبه؟
 
-ملفّ المحاضرة، وفيه البراهين كلّها ومسائل مع حلولها وبرنامج يدرّب آلة الرسم على حاسوبك: https://fisabilalilm.com/ai/31/
+ملفّ المحاضرة، وفيه البراهين كلّها، ومسائل مع حلولها، وبرنامج يدرّب نموذجًا انتشاريًّا على حاسوبك: https://fisabilalilm.com/ai/31/
 
-هذه المحاضرة الحادية والثلاثون من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من عصبون واحد إلى نموذج لغويّ صغير تبنيه بنفسك. فيها النموذج الانتشاريّ (diffusion model)، وإزالة الضجيج (denoising)، ومعادلة تويدي (Tweedie's formula)، وقوّة الاحتمال (score)، وشبكة U-Net، وانكسار التناظر (symmetry breaking)، والتوجيه (classifier-free guidance)، والفضاء الكامن (latent space).
+هذه المحاضرة الحادية والثلاثون من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من عصبون واحد إلى نموذج لغويّ صغير تبنيه بنفسك. فيها الحركة البراونيّة (Brownian motion)، ومعامل الانتشار (diffusion coefficient)، ودالّة الدرجة (score function)، ودالّة التجزئة (partition function)، وإزالة الضجيج (denoising)، والتوقّع الشرطيّ (conditional expectation)، وصيغة تويدي (Tweedie's formula)، وشبكة U-Net، والكسر التلقائيّ للتناظر (spontaneous symmetry breaking)، والتوجيه بلا مصنِّف (classifier-free guidance)، والانتباه المتقاطع (cross-attention)، والفضاء الكامن (latent space)، والتحيّز الاستقرائيّ (inductive bias).
 
-ما تحتاج إليه: المحاضرات السابعة، والتاسعة، والثالثة عشرة، والخامسة عشرة، والثامنة عشرة، والعشرون.
+ما تحتاج إليه: المحاضرات السابعة، والتاسعة، والعاشرة، والثالثة عشرة، والخامسة عشرة، والثامنة عشرة، والعشرون.
 
 المحطّات:
 {CHAPTERS}
 
 المصادر التي رجعنا إليها:
-J. Sohl-Dickstein et al., Deep Unsupervised Learning using Nonequilibrium Thermodynamics, ICML (2015), arXiv:1503.03585
-J. Ho, A. Jain, P. Abbeel, Denoising Diffusion Probabilistic Models, NeurIPS (2020), arXiv:2006.11239
-Y. Song et al., Score-Based Generative Modeling through Stochastic Differential Equations, ICLR (2021), arXiv:2011.13456
-T. Karras et al., Elucidating the Design Space of Diffusion-Based Generative Models, NeurIPS (2022), arXiv:2206.00364
+J. Sohl-Dickstein et al., Deep Unsupervised Learning using Nonequilibrium Thermodynamics, ICML (2015)
+J. Ho, A. Jain, P. Abbeel, Denoising Diffusion Probabilistic Models, NeurIPS (2020)
+Y. Song et al., Score-Based Generative Modeling through Stochastic Differential Equations, ICLR (2021)
+T. Karras et al., Elucidating the Design Space of Diffusion-Based Generative Models, NeurIPS (2022)
 B. D. O. Anderson, Reverse-time diffusion equation models, Stoch. Proc. Appl. 12, 313 (1982)
 P. Vincent, A Connection Between Score Matching and Denoising Autoencoders, Neural Comput. 23, 1661 (2011)
 J. Ho, T. Salimans, Classifier-Free Diffusion Guidance (2022), arXiv:2207.12598
-R. Rombach et al., High-Resolution Image Synthesis with Latent Diffusion Models, CVPR (2022), arXiv:2112.10752
-G. Raya, L. Ambrogioni, Spontaneous symmetry breaking in generative diffusion models, NeurIPS (2023), arXiv:2305.19693
-G. Biroli, T. Bonnaire, V. de Bortoli, M. Mézard, Dynamical regimes of diffusion models, Nature Commun. 15, 9957 (2024), arXiv:2402.18491
-Z. Kadkhodaie et al., Generalization in diffusion models arises from geometry-adaptive harmonic representations, ICLR (2024), arXiv:2310.02557
-M. Kamb, S. Ganguli, An analytic theory of creativity in convolutional diffusion models, ICML (2025), arXiv:2412.20292
-N. Carlini et al., Extracting Training Data from Diffusion Models, USENIX Security (2023), arXiv:2301.13188
+R. Rombach et al., High-Resolution Image Synthesis with Latent Diffusion Models, CVPR (2022)
+G. Raya, L. Ambrogioni, Spontaneous symmetry breaking in generative diffusion models, NeurIPS (2023)
+G. Biroli, T. Bonnaire, V. de Bortoli, M. Mézard, Dynamical regimes of diffusion models, Nature Commun. 15, 9957 (2024)
+Z. Kadkhodaie et al., Generalization in diffusion models arises from geometry-adaptive harmonic representations, ICLR (2024)
+M. Kamb, S. Ganguli, An analytic theory of creativity in convolutional diffusion models, ICML (2025)
+N. Carlini et al., Extracting Training Data from Diffusion Models, USENIX Security (2023)
 J. Abramson et al., Accurate structure prediction of biomolecular interactions with AlphaFold 3, Nature 630, 493 (2024)
 
-الأرقام المكتوبة بخطّ الناس من مجموعة MADBase (S. Abdelazeem, E. El-Sherif). وكلّ عدد عن آلاتنا محسوب ببرامج المحاضرة.
+الأرقام المكتوبة بخطّ الناس من مجموعة MADBase (S. Abdelazeem, E. El-Sherif). وكلّ عدد عن شبكاتنا محسوب ببرامج المحاضرة.
 
 الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 

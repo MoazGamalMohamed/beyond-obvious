@@ -1,12 +1,12 @@
-"""reader.py FOLDER OUT.pt RESULT.json [steps] : a network that reads a digit in noise, at every strength of noise (Lecture 31).
-How much of the digit is left after the ink has spread? The share of test pictures that it reads right, against the strength of the noise.
+"""reader.py FOLDER OUT.pt RESULT.json [steps] : a network that reads a digit in noise, at every sigma (Lecture 31).
+How much of the digit is left after the noise is added? The share of test pictures that it reads right, against sigma.
 Trained on the first 50 000 pictures (500 people), tested on the test file (100 other people)."""
 import json, math, sys, time, numpy as np, torch, torch.nn as nn, torch.nn.functional as f
 from net import LOW, HIGH, Level, pictures
 
 
 class Reader(nn.Module):
-    """three layers of walking neurons, each followed by a step of 2, then ten answers; the noise angle a multiplies and shifts every map"""
+    """three convolutional layers, each with stride 2, then ten outputs; the noise angle a = arctan(sigma) multiplies and shifts every channel"""
     def __init__(s, c=24):
         super().__init__(); s.c = nn.ModuleList([nn.Conv2d(1, c, 5, padding=2), nn.Conv2d(c, 2 * c, 3, padding=1), nn.Conv2d(2 * c, 4 * c, 3, padding=1)]); s.n = nn.ModuleList([Level(c), Level(2 * c), Level(4 * c)])
         s.w = nn.Parameter(torch.arange(1, 9).float(), requires_grad=False); s.t = nn.ModuleList([nn.Linear(16, 2 * k) for k in (c, 2 * c, 4 * c)]); s.o = nn.Sequential(nn.Linear(4 * c * 9, 128), nn.ReLU(), nn.Linear(128, 10))
@@ -17,7 +17,7 @@ class Reader(nn.Module):
 
 
 def says(R, x, s, B=1000):
-    """logarithms of the ten chances for pictures x with noise of strength s"""
+    """logarithms of the ten probabilities P(c | x) for pictures x with noise of standard deviation s"""
     a = torch.atan(torch.as_tensor(float(s))); return torch.cat([f.log_softmax(R(x[i:i + B] * a.cos(), a.expand(len(x[i:i + B]))), 1) for i in range(0, len(x), B)])
 
 
