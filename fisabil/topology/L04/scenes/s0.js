@@ -49,7 +49,7 @@ const xtal = () => {
   if (t < T8 + 1.2) { alpha(1 - ss(T8 + .6, T8 + 1.1, t), () => { wr(A`غرونوبل`, 1810, 250, 104, '007', 'w2'); wr(M`1975`, 1810, 390, 104, '007', 'w4', { al: 'r', c: K.y }); }); }
   if (on('010', 'w1')) { DEG(al / TAU * 360, 330, 250, 116, on('012', 'w7') ? K.g : on('011', 'w3') && !on('012') ? K.r : K.w); }
   if (on('010', 'w4') && t < at('011')) wr(A`السهم عاد`, 1390, 285, 78, '010', 'w4', { al: 'c', c: K.c });
-  if (on('011') && t < at('012')) { wr(A`تمحو إحداهما الأخرى`, 1560, 1005, 80, '011', 'w7', { al: 'c', c: K.r }); }
+  if (on('011') && t < at('012')) { wr(A`Destructive interference`, 1560, 1050, 56, '011', 'w8', { al: 'c', c: K.c }); wr(A`التداخل الهدّام`, 1560, 970, 80, '011', 'w7', { al: 'c', c: K.r }); }
   if (on('012')) { wr(A`دورتان!`, 1560, 1005, 104, '012', 'w7', { al: 'c', c: K.g }); wr(A`غرونوبل وميشيغن، {m|1975}`, 330, 1040, 56, '012', 'w11', { al: 'c', c: K.s }); }
 };
 // ---- 013: the measured angle ----
@@ -61,7 +61,7 @@ const precise = () => {
 };
 // ---- 014: the riddle ----
 const riddle = () => {
-  const t = B.T; B.board(); wr(A`لغز اليوم`, 1850, 210, 120, '014', 'w3', { c: K.y }); wr(A`السهم يعود بعد دورة`, 1850, 440, 108, '014', 'w5', { c: K.c }); wr(A`وصاحبه يحتاج إلى اثنتين`, 1850, 620, 108, '014', 'w9'); wr(A`فمن هو صاحب السهم؟`, 1850, 860, 124, '014', 'w13', { c: K.y });
+  const t = B.T; B.board(); wr(A`لغز اليوم`, 1850, 210, 120, '014', 'w3', { c: K.y }); wr(A`السهم يعود بعد دورة`, 1850, 440, 108, '014', 'w5', { c: K.c }); wr(A`والموجة تحتاج إلى دورتين`, 1850, 620, 108, '014', 'w9'); wr(A`فما الذي دار نصف دورة؟`, 1850, 860, 108, '014', 'w13', { c: K.y });
   const u = linT(w('014', 5), w('014', 12)), th = 2 * TAU * u, V = view(420, 640, 250, 0, .44), s = fade('014', 'w9'); alpha(s, () => { const g = B.g, G = g.createRadialGradient(420, 560, 30, 420, 560, 330); G.addColorStop(0, 'rgba(92,120,136,.55)'); G.addColorStop(1, 'rgba(92,120,136,0)'); g.fillStyle = G; g.fillRect(60, 200, 720, 760); g.fillStyle = '#1c2f39'; g.beginPath(); g.arc(420, 400, 105, 0, TAU); g.fill(); g.beginPath(); g.moveTo(230, 760); g.bezierCurveTo(230, 500, 610, 500, 610, 760); g.closePath(); g.fill(); put(A`؟`, 420, 455, 170, { al: 'c', c: K.y, a: .55 + .45 * Math.sin(t * 3) ** 2 }); });
   alpha(fade('014', 'w5'), () => { const g = B.g; g.strokeStyle = 'rgba(159,198,213,.6)'; g.lineWidth = 3; g.beginPath(); g.ellipse(420, 640, 250, 250 * Math.sin(.44), 0, 0, TAU); g.stroke(); arrow3(V, O0, [Math.cos(th), Math.sin(th), 0], 1, { foot: 1, w: .46, c: K.c }); });
 };
@@ -73,5 +73,5 @@ const ICON = [
   () => { const V = view(0, 22, 74, 0, .42); arrow3(V, O0, sph(.75, -B.T * 3), 1, { foot: 1, w: .7, c: K.c }); const g = B.g; g.strokeStyle = '#8d8468'; g.lineWidth = 4; g.beginPath(); g.ellipse(0, 22 - 74 * Math.cos(.75) * Math.cos(.42), 50, 21, 0, 0, TAU); g.stroke(); },
   () => { const P = s => Array.from({ length: 31 }, (_, i) => { const x = i / 15 - 1; return [x * 92, -4 - s * 58 * Math.sqrt(x * x + .06)]; }); line(P(1), { c: '#c0392b', w: 9 }); line(P(-1), { c: '#1f7fa3', w: 9 }); },
   () => { ball(-56, 0, 30, '#ffb3a8', '#c0392b'); ring(-56, 0, 50, { c: '#1f7fa3', w: 6 }); put(M`1`, 34, 40, 118, { al: 'c', c: '#a06a00' }); }];
-const CAP = [A`حالتان على كرة`, A`الطاقة سهم`, A`السهم يدور`, A`متى التلامس؟`, A`عدد يحرسه`], way = () => { B.board(); road('015', A`الطريق خمس خطوات`, ['w4', 'w9', 'w13', 'w17', 'w22'], ICON, CAP); };
+const CAP = [A`حالتان على كرة`, A`الطاقة متّجه`, A`كيف تدور الحالة؟`, A`متى التلامس؟`, A`عدد يحميه`], way = () => { B.board(); road('015', A`الطريق خمس خطوات`, ['w4', 'w9', 'w15', 'w20', 'w26'], ICON, CAP); };
 export const s0 = [{ n: 'two', from: '001', f: two }, { n: 'turns', from: '002', f: turns }, { n: 'noarm', from: '006', f: noarm }, { n: 'xtal', from: '007', f: xtal }, { n: 'precise', from: '013', f: precise }, { n: 'riddle', from: '014', f: riddle }, { n: 'way', from: '015', f: way }];

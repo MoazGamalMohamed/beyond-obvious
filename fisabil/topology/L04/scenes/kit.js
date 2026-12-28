@@ -1,7 +1,7 @@
 // kit.js: Lecture 4's logic chain and the drawings its pages share: clock hands, the ball with a state, the crystal with two ways, the neutron, knobs
 import * as B from 'board'; import { setChain } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, arc, poly, alpha, lerp, cl, ss, TAU, PI, rrect, group, lin } from 'board'; import { sph, view, ball3, arrow3, curve3, add, uni, crs, dt } from 'space'; import { shade, blend, clock } from 'parts'; export { clock, knob, table, cell } from 'parts';
 export * from 'kit'; export * from 'arrows'; export * from 'space';
-setChain([A`حالتان على كرة`, A`الطاقة سهم`, A`السهم يدور`, A`لا يتلامسان`, A`عدد يحرس`]);
+setChain([A`حالتان على كرة`, A`من المصفوفة إلى متّجه`, A`متّجه بلوخ يدور`, A`لا يتلامسان`, A`عدد يحمي`]);
 export const UPC = '#f4f1e6', DNC = '#ff9fc6', STC = K.c, ENC = K.o;                      // colours: first state, second state, arrow of the state, arrow of the energy
 export const mixc = u => blend(DNC, UPC, cl(u));                                       // u = share of the first state
 // the ball of directions with its two states at the poles; o.m = arrow of the state, o.d = arrow of the energy (any length), o.path = way of the tip
