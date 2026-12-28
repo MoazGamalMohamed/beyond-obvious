@@ -1,0 +1,82 @@
+1|Welcome to the thirteenth problem session. Seven problems from Lectures 25 and 26.
+2|The method is the same: we write what we know, then what we want, then we solve, then we doubt the answer.
+3|We begin with two electrons: when do they become a pair? Then we ask about an electron without a partner, about two quantum dots, and about a junction that counts electrons.
+4|Then we turn to exchange. A single minus sign evaporates a tank of liquid hydrogen! Then we look for the shortest braid, and we purify states that are not exact.
+5|After each question, pause the video and try it on your own.
+101|Problem 1. There is an attraction between two electrons, but it is weak. In a metal they become a pair. What happens to them in vacuum, with no electrons around them?
+102|We know the condition for a pair. Each state has a term: one over twice its energy plus the binding energy. We add up all the terms and multiply by the strength of the attraction. The result must be one.
+103|Question: in vacuum the density of states falls as the energy becomes small. Does the sum reach one for any attraction?
+104|No! Its largest value is the density of states times the strength of the attraction. If this number is less than one, there is no pair.
+105|Question: in a metal we start from the Fermi level, and the density of states there is not zero. What changes in the sum?
+106|The smaller the binding energy, the larger the sum, without limit. So it reaches one, however weak the attraction! The name of this pair:
+9106|the Cooper pair.
+107|The physical meaning: the other electrons occupy the lower states. So the pair starts from an energy with many states around it. They do not attract the two, but the pair exists because of them.
+108|We ask the computer. It put the two electrons in 1500 levels and looked for the lowest energy. In vacuum: no pair before one. In the metal: there is always a pair.
+201|Problem 2. Inside the superconductor there is an electron that found no partner. What is its charge? And what is its speed?
+202|We know that its state is a superposition: a part electron and a part hole. Its name:
+9202|the quasiparticle.
+203|Its average charge is the charge of the electron times epsilon over E. Epsilon is the energy of the level, measured from the Fermi level. E is its excitation energy: the root of epsilon squared plus delta squared.
+204|Question: what is its charge when epsilon is zero? And when epsilon equals delta?
+205|At zero, its average charge is zero! Half electron, half hole. At delta: seven tenths of the charge of the electron.
+206|Question: the speed is the slope of the excitation energy. What is its speed at the Fermi level?
+207|It is zero too! The speed is the Fermi speed times epsilon over E. The physical meaning: the electron part moves one way, and the hole part moves the other way.
+208|When it crosses the Fermi level, the sign of its charge changes. The superconductor takes the difference, or gives it. So the whole charge is conserved.
+209|We ask the computer. It put a wave packet on a superconducting chain and followed it in time. The charge and the speed came out on the same curve. And at the Fermi level the packet stayed in its place!
+301|Problem 3 comes from Delft. Two quantum dots with hopping and pairing between them, each of 12 microelectronvolts.
+302|We know what we ask of the two gates: the energy of the level is zero in each dot. Then the even number and the odd number have the same energy, and each dot holds
+9302|a Majorana mode.
+303|Question: we made an error in both gates, and the energy of the level became 6 in each dot. What is the difference between even and odd?
+304|Hopping lowers the odd state by 12. Pairing lowers the even state a little more: the root of 6 squared plus 12 squared. The difference is 1.4.
+305|This means that the phases of the two states drift apart in less than half a nanosecond. So the state that we stored changes.
+306|Question: and if we made an error in one gate only, with the other exactly right?
+307|No difference at all! The difference is proportional to the product of the two errors. If one of them is zero, the product is zero.
+308|That is why a long chain protects better. With three dots we multiply three small errors, and the product becomes much smaller.
+309|We ask the computer. It wrote the matrix of the four states and followed the two phases in time. It found the same difference. And with a single error it found zero.
+401|Problem 4. Two superconductors with a thin barrier between them. The name of this:
+9401|the Josephson junction.
+402|How do we know from the outside whether pairs cross it, or electrons one by one? We send a radio wave onto it, with a frequency of three gigahertz.
+403|We know that the current depends on the difference of phase between the two superconductors. The voltage turns this difference at the rate of two e times the voltage over h bar.
+404|Question: the current oscillates with the phase difference. At which voltage does it keep an average that does not vanish?
+405|When the difference makes one full turn, or two, or three, in each oscillation of the wave. Plateaus appear, and the voltage between neighboring plateaus is h times f over two e. Their name:
+9405|the Shapiro steps.
+406|Question: if a single electron crosses, the current depends on half the phase difference. Which steps remain?
+407|Only the even ones! The half turns at half the speed and needs twice the voltage. The step at six microvolts disappears, and the step at twelve remains.
+408|But be careful. An electron from outside flips the sign of this current. If that happens often, the signature is lost. This is quasiparticle poisoning.
+409|We ask the computer. It solved the equation of the junction in time. With pairs, all the steps appeared. With single electrons, the second and the fourth, but neither the first nor the third.
+501|Problem 5. We put liquid hydrogen in an insulated tank. No heat enters from outside, and yet it evaporates! Where does the energy come from?
+502|We know that the hydrogen molecule is two protons that turn around each other. The proton is a fermion. If the two exchange places, the sign of the state flips.
+503|This sign is the product of two signs. The first comes from the rotation: half a turn exchanges the protons. The state is multiplied by minus one if the quantum number J is odd.
+504|The second comes from the spin. The spins of the two protons have four states: three do not change under the exchange, and one changes its sign. Question: which J goes with the three?
+505|The odd one! The product must be minus one. This is orthohydrogen. The single state goes with even J, and it is parahydrogen.
+9505|Ortho and para hydrogen.
+506|At room temperature three quarters of the molecules are ortho. Their lowest J is one, not zero. We cool them quickly, and they stay there, because going down to zero needs a flip of the spin of a proton.
+507|Question: then they go down one after another, and each molecule releases about 15 millielectronvolts. How much heat does a kilogram release?
+508|527 kilojoules. To evaporate a kilogram takes only 445! So the liquid evaporates by itself.
+509|That is why engineers pass it over a catalyst that turns ortho into para before they store it. The sign of an exchange became a step in the factory!
+510|We ask the computer. It solved the rotation of the molecule on a sphere of points and accepted only the states whose sign the exchange flips. It found one state in the lowest level, then nine in the level above it: three times three.
+601|Problem 6. Four Majorana modes carry one quantum bit. We draw its state with
+9601|the Bloch vector.
+602|We know that each exchange turns the vector by a quarter turn. The exchange of the first and the second: around the z axis. The exchange of the second and the third: around the x axis.
+603|Question: we begin with the vector pointing up, on the z axis. What is the shortest braid that puts it on the x axis?
+604|Two exchanges. The turn around x takes it from z to y. Then the turn around z takes it from y to x. In the opposite order we would not have arrived.
+605|Question: we repeat the same exchange again and again. When does the vector return? And when does the state return to what it was?
+606|The vector returns after four. But the state is multiplied by minus one, and it returns to what it was only after eight. This holds for every spin one half.
+607|Question: how many directions can we reach with all possible braids?
+608|Only six! Quarter turns do not leave the axes. So braids alone are not enough for every calculation. We need a state between the axes, and the braid does not protect this one.
+609|We ask the computer. It tried all the braids on the matrices. It reached the six directions, and the farthest takes four exchanges. If we allow both senses, the farthest takes two.
+701|Problem 7. The state that we lack is the magic state. We prepare it with an error probability of one percent, and we want to purify it.
+9701|Magic state distillation.
+702|We know the method. Fifteen copies and four checks. Each check takes eight copies and tells us whether the number of bad ones among them is even or odd. We accept only if all four come out even.
+703|Question: one copy is bad. Does it pass the checks? And if two are bad?
+704|No! Each copy has its own set of checks, different from all the others. One bad copy is detected, and two are detected. The fewest that can pass is three together, in thirty-five arrangements.
+705|Question: a copy is bad with a probability of one percent. What is the error probability after the purification?
+706|Thirty-five times the cube of the probability: about four in a hundred thousand. We purify the products a second time: less than two in a million million!
+707|Question: does the purification help however large the error is?
+708|No. Above fourteen percent, too many bad sets pass, and the error grows instead of shrinking. So the first copies must be good.
+709|We ask the computer. It tried every distribution of bad copies, more than thirty-two thousand. Not one single bad copy passed, and no two. Three passed in thirty-five arrangements.
+801|Seven problems. What do we take with us? Three habits.
+802|The first: we count the states before we calculate. Their density made the pair, and three states out of four evaporated the hydrogen.
+803|The second: we follow the sign. Two protons flipped it, four exchanges flipped it, and an electron from outside flipped it.
+804|The third: we turn the error into a product. Two errors in two dots, and three copies that go bad together. So the small number becomes much smaller.
+805|The files of the two lectures hold fourteen more problems with their solutions.
+806|In the next session: a table of the topological materials, and crystals that are protected by their symmetry. Try, make mistakes, then try again.
