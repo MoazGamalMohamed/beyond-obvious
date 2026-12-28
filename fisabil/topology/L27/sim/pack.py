@@ -13,7 +13,7 @@ out['dice'] = dice
 out['zero'] = {k: dict(n=round(v['n'], 2), s=[float('%.3g' % x) for x in v['share']], levels=r(v['levels'], 2)) for k, v in Z.items()}; out['e'] = Z['A']['e']
 out['rooms'] = {k: dict(E=r(np.array(G[k]['E'])[::3], 3), mark=[int(v) for v in np.array(G[k]['mark'])[::3]], touch=r(G[k]['touch'] if G[k]['touch'] else [], 3), low=round(G[k]['low'], 3)) for k in ('A', 'D', 'DIII')}; out['t'] = r(np.array(G['t'])[::3], 3)
 out['table'] = T['table']; out['masses'] = T['masses']; out['size'] = T['size']
-out['chains'] = {k: dict(left=v['left'], low=[[float('%.2g' % x) for x in q] for q in v['low']]) for k, v in C['rows'].items()}
+out['chains'] = {k: dict(left=v['left'], low=[[float('%.2g' % x) for x in q[:8]] for q in v['low']]) for k, v in C['rows'].items()}
 out['clock'] = [[int(n), int(v['ground'][0]), round(v['r'], 4) if v['r'] else 0, round(v['err'], 4) if v['err'] else 0] for n, v in K.items()]
 out['helium'] = dict(A=[M['A']['T'], M['A']['C']], B=[M['B']['T'], M['B']['C']], a=[E['aA'], E['aB']], gap=E['gap'])
 json.dump(out, open(O, 'w'), separators=(',', ':')); print('packed', round(len(json.dumps(out)) / 1000), 'kB', {k: len(json.dumps(v)) // 1000 for k, v in out.items()})

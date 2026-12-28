@@ -55,6 +55,6 @@ if __name__ == '__main__':
         m = smallest(cl, 1); R[cl] = dict(size=2 ** m['q'], left=[], gap=[], low=[])
         for n in range(1, 5):
             rng = np.random.default_rng(50 * i + n); H = chain(m, n, L, W, rng); c, g, E = count(H, 2 ** m['q'] * n, L); R[cl]['left'].append(c); R[cl]['gap'].append(g)
-            R[cl]['low'].append(sorted(np.sort(np.abs(E))[:8].tolist()))
+            R[cl]['low'].append(sorted(np.sort(np.abs(E))[:24].tolist()))
         print(cl, 'size', 2 ** m['q'], 'silent states at the left end for 1, 2, 3, 4 copies:', R[cl]['left'], ' next level', [round(x, 3) for x in R[cl]['gap']], flush=True)
     json.dump(dict(L=L, W=W, mu=MU, rows=R), open(sys.argv[1], 'w'))

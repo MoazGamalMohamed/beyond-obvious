@@ -85,10 +85,10 @@
 420|The first dies and the second grows, and both rates are close to what we computed.
 421|So the two answers are one. The largest current is also the last current that is stable.
 501|Problem five. A single row of arrows. Each arrow likes to be parallel to its neighbour, and heat shakes it.
-502|In a thin film the agreement fades slowly. How much does a distant arrow remember in a single row?
-503|What we want: the average cosine of the angle between two arrows that are r steps apart. One means full agreement, zero means that all is forgotten.
+502|In a thin film the agreement fades slowly. How does it fade in a single row?
+503|What we want: the average cosine of the angle between two arrows that are r steps apart. One means full agreement, zero means that all agreement is lost.
 504|Question: do you know the game of the broken telephone? Everyone whispers to the next. What is left of the sentence after twenty players?
-505|The trick: we leave the angles and write the differences. In a single row every difference has an energy of its own and knows nothing about the others.
+505|The trick: we leave the angles and write the differences. In a single row every difference has an energy of its own, which does not depend on the others.
 506|And the distant angle is the sum of the differences. So the average of the product becomes the product of the averages: one number, raised to the power r.
 507|What remains is the average for one difference. The weight of each angle is the Boltzmann factor. We add up the cosines with their weights and divide by the sum of the weights.
 508|The two integrals have a name: Bessel functions. But we need only one thing: the ratio is smaller than one.
@@ -118,7 +118,7 @@
 702|What we know is two lengths. The penetration depth, 240 nanometres. And the size of the core, four.
 703|A vortex has an energy for every metre of its length, which we found in Lecture 2. And the logarithm is in it once more.
 704|It starts at the size of the core and stops at lambda, because the current dies beyond it. That is why the energy was finite.
-705|And it has a gain. The vortex brings a flux quantum with it, and the external field pays for whoever lets it in.
+705|And it has a gain. The vortex brings a flux quantum with it, and the energy falls by the field times this quantum.
 706|Question: at which field does the gain cover the energy?
 707|When the two are equal. So the smallest field is the energy divided by the flux quantum.
 708|We put in the numbers: thirteen thousandths of a tesla. This is close to the field of a fridge magnet.
