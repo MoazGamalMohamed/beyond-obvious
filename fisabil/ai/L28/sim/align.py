@@ -1,4 +1,4 @@
-"""align.py OUT.json : Lecture 28, part 3. Teaching a model what people prefer, on a world small enough to solve exactly.
+"""align.py OUT.json : Lecture 28, part 3. Teaching a model what people prefer, on synthetic data small enough to solve exactly.
 One question, K possible answers y. The reference model pi_ref(y) (what pre-training gives). A true reward r(y) (what people like).
 1) KL-regularised goal  J(pi) = E_pi[r] - beta KL(pi || pi_ref).  Claim: the best pi is the Gibbs (Boltzmann) distribution pi*(y) = pi_ref(y) e^{r(y)/beta} / Z.
    Check: plain gradient ascent on the K logits, started far away, must reach the same pi*, and J(pi*) = beta ln Z.
@@ -6,8 +6,8 @@ One question, K possible answers y. The reference model pi_ref(y) (what pre-trai
    Loss -ln sigmoid(beta [ln pi(yw)/pi_ref(yw) - ln pi(yl)/pi_ref(yl)]), no reward model. Claim: as pairs grow, beta ln(pi/pi_ref) -> r + const.
 3) Over-optimisation (Goodhart; Gao, Schulman & Hilton 2023; the length effect: Singhal et al. 2024): answers have a quality and a length, people like length
    only up to a point, and people compared mostly short answers. Reward model A (quality + length) cannot say "too long"; B (with length^2) can.
-   As beta falls the policy moves away (KL grows): the reward model's score always rises (exact: its slope in 1/beta is a variance); the true reward follows
-   it only while their covariance under the policy is positive. 32 reward models per case; the fall is measured run by run (paired), with its standard error."""
+   As beta falls the policy moves away (KL grows): the estimated reward always increases (exact: its derivative with respect to lambda = 1/beta is a variance); the true reward follows
+   it only while their covariance under the policy is positive. 32 reward models per case; the decrease is measured run by run (paired), with its standard error."""
 import json, sys, numpy as np
 OUT = sys.argv[1]; R = {}
 sig = lambda z: 1 / (1 + np.exp(-z))
@@ -36,7 +36,7 @@ def dpo(n, beta=0.5, seed=0, steps=3000):
 R['dpo'] = [dict(n=n, rms=a, corr=b, seen=c) for n in (100, 1000, 10000, 100000) for a, b, c in [dpo(n)]]
 print('dpo', R['dpo'])
 # 3) over-optimisation (Goodhart). K answers, each with a quality g and a length l. People like quality, and fuller answers up to a point:
-#    true reward r = q + 3 l - l^2 (best length 1.5). The reference model writes mostly short answers, so people compare mostly short answers.
+#    true reward r = g + 3 l - l^2 (best length 1.5). The reference model writes mostly short answers, so people compare mostly short answers.
 #    Reward model A reads quality and length, r_hat = u g + w l: it cannot say "too long". Reward model B also has l^2. Both fitted by Bradley-Terry
 #    maximum likelihood (Newton's method, convex) from n pairs drawn from pi_ref. Policy pi_beta ~ pi_ref e^{r_hat / beta}, beta from 5 down to 0.02.
 #    Exact law checked here: d E[r_hat] / d(1/beta) = Var(r_hat) >= 0 and d E[r] / d(1/beta) = Cov(r, r_hat) under pi_beta.

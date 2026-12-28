@@ -1,60 +1,60 @@
-// s5.js: lines 501-507: a learned reward is pushed; the length world (quality + length, people tire of very long answers); the estimator's reward always rises and the true reward rises then falls (32 of 32 runs); the exact slope law and its proof; heat capacity; Goodhart's law; what helps; the same in real models; beta is the rope
+// s5.js: lines 501-507: a reward model r-hat is trained and then maximised; the length data (quality + length, the true reward falls for very long answers); the estimated reward always increases and the true reward increases then decreases (32 of 32 runs); the exact derivative law in lambda = 1/beta and its proof; heat capacity; Goodhart's law; what helps; the same in real models; beta weighs the KL penalty
 import * as B from 'board'; import { K, M, A, put, q, at, on, lin, cl, lerp, line, arrow, dot, ring, rrect, poly, alpha, group, num } from 'board';
-import { wr, pop, fade, page, term, card, tick, cross, target, plot, SIM, trace, vbars, hline, key, rope, TRU, MOD, PRX, IDK, QU, BAD, GREY } from './kit.js';
+import { wr, pop, fade, page, term, card, tick, cross, target, plot, SIM, trace, vbars, hline, key, TRU, MOD, PRX, IDK, QU, BAD, GREY } from './kit.js';
 const P = 4, Go = SIM.good, W = Go.thetaA[1];
-const est = () => { page(P, null); wr(A`ماذا لو كانت المكافأة تقديرًا؟`, 960, 220, 92, '501', 'w4', { al: 'c', c: QU });
-  [[A`اختيارات الناس`, 'w8', K.w], [A`نموذج للمكافأة {m|\hat r}`, 'w4', PRX], [A`ندفع النموذج نحوه`, 'w11', MOD]].forEach(([m, f, c], i) => { const x = 1560 - i * 600, k = pop('502', f); card(m, x, 520, 64, k, { c }); if (i > 0 && k > 0) arrow(x + 300, 520, x + 230, 520, { c: K.s, w: 7, h: 26 }); });
-  wr(A`كلّما صغرت {m|\beta}، دفعنا أكثر`, 960, 760, 80, '502', 'w18', { al: 'c', c: QU }); wr(A`وهذا هو الواقع: لا نعرف {m|r}، بل نقدّرها`, 960, 920, 60, '502', 'w1', { al: 'c', c: K.s }); };
-// the length world: true reward's length part 3l - l^2, the estimator's length part w l, and what the old model writes
+const est = () => { page(P, null); wr(A`حين لا نعرف المكافأة الحقيقيّة، بل نقدّرها`, 960, 220, 80, '501', 'w8', { al: 'c', c: QU });
+  [[A`اختيارات الناس`, 'w6', K.w], [A`نموذج المكافأة {m|\hat r}`, 'w11', PRX], [A`ندرّب النموذج على زيادة {m|\hat r}`, 'w18', MOD]].forEach(([m, f, c], i) => { const x = 1560 - i * 600, k = pop('502', f); card(m, x, 520, 64, k, { c }); if (i > 0 && k > 0) arrow(x + 300, 520, x + 230, 520, { c: K.s, w: 7, h: 26 }); });
+  wr(A`كلّما صغرت {m|\beta}، ابتعد النموذج عن القديم أكثر`, 960, 760, 64, '502', 'w25', { al: 'c', c: QU }); wr(A`وهذا هو الواقع: لا نعرف {m|r}، بل نقدّرها`, 960, 920, 60, '502', 'w1', { al: 'c', c: K.s }); };
+// the length data: the true reward's length part 3l - l^2, the reward model's length part w l, and the lengths the old model writes
 const lengthPlot = (k, x0 = 160, H0 = 130) => { const F = plot(x0, 250, 1000, 480, [0, 4, -4.4, 2.8], { gx: [[0, M`0`], [1.5, M`1.5`], [4, M`4`]], gy: [[-4, M`-4`], [0, M`0`], [2, M`2`]], y: A`أثر الطول في المكافأة`, z: 40, lz: 46, p: k });
   const Hh = plot(x0, 800, 1000, H0, [0, 4, 0, .33], { x: A`الطول {m|\ell}`, z: 40, lz: 46, p: k }); return [F, Hh]; };
 const world = () => { page(P, null); const k = fade('503', 'w1'); const [F, Hh] = lengthPlot(k);
-  if (k > 0) { trace(F, Array.from({ length: 81 }, (_, i) => { const l = i / 20; return [l, 3 * l - l * l]; }), q('503', 'w9', 1.2, v => v), { c: TRU }); vbars(Hh, Go.hist.ref.map((v, j) => [.1 + .2 * j, v]), .2, GREY, q('504', 'w1', .8));
-    trace(F, [[0, 0], [4, 4 * W]], q('504', 'w16', .8, v => v), { c: PRX }); const u = pop('503', 'w15'); if (u > 0) dot(F.X(1.5), F.Y(2.25), 14 * u, TRU);
-    key(A`الحقيقة: {m|3\ell-\ell^2}`, F.x + 400, F.y + F.H - 30, TRU, pop('503', 'w9')); key(A`المقدّر: {m|w\,\ell}`, F.x + 400, F.y + F.H - 100, PRX, pop('504', 'w16')); key(A`ما يكتبه القديم`, Hh.x + Hh.W - 20, Hh.y + 50, GREY, pop('504', 'w1')); }
-  wr(M`r(y)=g_y+3\ell_y-\ell_y^2`, 1820, 300, 64, '503', 'w5', { al: 'r', c: TRU }); wr(A`{m|g_y}: الجودة، {m|\ell_y}: الطول`, 1820, 390, 50, '503', 'w7', { c: K.s });
-  wr(A`أفضل طول {m|1.5}، والطويل جدًّا يتعبهم`, 1820, 480, 50, '503', 'w12'); wr(A`القديم يكتب قصيرًا، فالناس قارنوا قصيرًا`, 1820, 590, 50, '504', 'w1');
-  wr(M`\hat r=u\,g+w\,\ell`, 1820, 710, 64, '504', 'w16', { al: 'r', c: PRX }); wr(A`{m|w\approx0.59}: كلّما طال كان أفضل`, 1820, 800, 50, '504', 'w20', { c: PRX }); };
+  if (k > 0) { trace(F, Array.from({ length: 81 }, (_, i) => { const l = i / 20; return [l, 3 * l - l * l]; }), q('503', 'w14', 1.2, v => v), { c: TRU }); vbars(Hh, Go.hist.ref.map((v, j) => [.1 + .2 * j, v]), .2, GREY, q('504', 'w1', .8));
+    trace(F, [[0, 0], [4, 4 * W]], q('504', 'w19', .8, v => v), { c: PRX }); const u = pop('503', 'w29'); if (u > 0) dot(F.X(1.5), F.Y(2.25), 14 * u, TRU);
+    key(A`المكافأة الحقيقيّة`, F.x + 400, F.y + F.H - 30, TRU, pop('503', 'w14')); key(A`نموذج المكافأة`, F.x + 400, F.y + F.H - 100, PRX, pop('504', 'w19')); key(A`ما يكتبه القديم`, Hh.x + Hh.W - 20, Hh.y + 50, GREY, pop('504', 'w1')); }
+  wr(M`r(y)=g_y+3\ell_y-\ell_y^2`, 1820, 300, 64, '503', 'w14', { al: 'r', c: TRU }); wr(A`{m|g_y}: الجودة، {m|\ell_y}: الطول`, 1820, 390, 50, '503', 'w8', { c: K.s });
+  wr(A`تزيد حتّى الطول {m|1.5}، ثمّ تنقص`, 1820, 480, 50, '503', 'w24'); wr(A`النموذج القديم يكتب أجوبة قصيرة`, 1820, 590, 50, '504', 'w1');
+  wr(M`\hat r=u\,g+w\,\ell`, 1820, 710, 64, '504', 'w19', { al: 'r', c: PRX }); wr(A`{m|w\approx0.6}: كلّما طال زادت المكافأة المقدّرة`, 1820, 800, 50, '504', 'w26', { c: PRX }); };
 const gplot = (k, title = true) => plot(200, 240, 1000, 640, [0, 10.6, -1.2, 5.4], { gx: [[0, M`0`], [2, M`2`], [4, M`4`], [6, M`6`], [8, M`8`], [10, M`10`]], gy: [[0, M`0`], [2, M`2`], [4, M`4`]], x: M`\mathrm{KL}(\pi_\beta\,\|\,\pi_{\mathrm{ref}})`, y: A`المكافأة`, z: 40, lz: 46, p: k });
 const cv = (m, Y) => m.kl.map((x, i) => [x, Y[i]]);
 const push = () => { page(P, null); const k = fade('514', 'w1'), F = gplot(k); if (k <= 0) return;
-  hline(F, Go.ref.true, K.s, q('514', 'w15', .8)); trace(F, cv(Go.A, Go.A.proxy), q('514', 'w3', 1.6, v => v), { c: PRX, dash: [16, 10] }); trace(F, cv(Go.A, Go.A.true), q('514', 'w7', 2.6, v => v), { c: TRU });
-  const a = pop('514', 'w11'), b = pop('514', 'w15'); if (a > 0) ring(F.X(Go.peak.kl), F.Y(Go.peak.true), 24 * a, { c: TRU, w: 6 }); if (b > 0) ring(F.X(Go.end.kl), F.Y(Go.end.true), 24 * b, { c: BAD, w: 6 });
-  key(A`مكافأة المقدّر`, F.x + 560, F.Y(.3), PRX, pop('514', 'w3'), true); key(A`المكافأة الحقيقيّة`, F.x + 560, F.Y(-.35), TRU, pop('514', 'w7')); key(A`نقطة البداية`, F.x + 560, F.Y(-1), K.s, pop('514', 'w15'), true);
+  hline(F, Go.ref.true, K.s, q('514', 'w35', .8)); trace(F, cv(Go.A, Go.A.proxy), q('514', 'w12', 1.6, v => v), { c: PRX, dash: [16, 10] }); trace(F, cv(Go.A, Go.A.true), q('514', 'w16', 2.6, v => v), { c: TRU });
+  const a = pop('514', 'w22'), b = pop('514', 'w28'); if (a > 0) ring(F.X(Go.peak.kl), F.Y(Go.peak.true), 24 * a, { c: TRU, w: 6 }); if (b > 0) ring(F.X(Go.end.kl), F.Y(Go.end.true), 24 * b, { c: BAD, w: 6 });
+  key(A`المكافأة المقدّرة`, F.x + 560, F.Y(.3), PRX, pop('514', 'w12'), true); key(A`المكافأة الحقيقيّة`, F.x + 560, F.Y(-.35), TRU, pop('514', 'w16')); key(A`قيمتها في البداية`, F.x + 560, F.Y(-1.1), K.s, pop('514', 'w35'), true);
   wr(A`{m|\beta} تصغر إلى اليمين`, F.x + F.W, F.y - 24, 40, '514', 'w1', { c: K.s });
-  wr(A`المقدّر يصعد دائمًا`, 1820, 300, 58, '514', 'w3', { c: PRX }); wr(A`القمّة: {m|2.2} عند {m|\mathrm{KL}\approx1.9}`, 1820, 420, 52, '514', 'w11', { c: TRU });
-  wr(A`ثمّ إلى {m|-0.6}، تحت البداية {m|0.87}`, 1820, 520, 52, '514', 'w12', { c: BAD }); wr(A`في التجارب {m|32} كلّها`, 1820, 640, 58, '514', 'w19', { c: QU }); };
-const law = () => { page(P, null); wr(A`قانون دقيق`, 1820, 200, 64, '524', 'w2', { c: QU });
+  wr(A`المقدّرة تزيد دائمًا`, 1820, 300, 58, '514', 'w12', { c: PRX }); wr(A`أكبر قيمة: {m|2.2} عند {m|\mathrm{KL}\approx1.9}`, 1820, 420, 52, '514', 'w20', { c: TRU });
+  wr(A`ثمّ تنقص إلى {m|-0.6}، وهي أقلّ من {m|0.87}`, 1820, 520, 50, '514', 'w26', { c: BAD }); wr(A`في التجارب {m|32} كلّها`, 1820, 640, 58, '514', 'w38', { c: QU }); };
+const law = () => { page(P, null); wr(A`قانون دقيق`, 1820, 200, 64, '524', 'w3', { c: QU }); wr(M`\lambda=1/\beta`, 1300, 200, 56, '524', 'w9', { al: 'r', c: QU });
   const R = (e, a, y, id, f, g, c = K.w) => { wr(e, 760, y, 66, id, f, { al: 'c', c }); wr(a, 1820, y, 50, id, g ?? f, { c: K.s }); };
-  R(M`\frac{d}{db}\,\mathbb{E}_{\pi_\beta}[\hat r]=\mathrm{Var}_{\pi_\beta}(\hat r)\ \ge0`, A`التباين: لا يكون سالبًا`, 310, '524', 'w9', 'w14', PRX); wr(M`\text{variance}`, 1820, 372, 44, '524', 'w14', { al: 'r', c: K.c }); wr(M`\text{covariance}`, 1820, 527, 44, '524', 'w21', { al: 'r', c: K.c });
-  R(M`\frac{d}{db}\,\mathbb{E}_{\pi_\beta}[r]=\mathrm{Cov}_{\pi_\beta}(r,\hat r)`, A`التغاير: قد يكون سالبًا`, 465, '524', 'w18', 'w21', TRU);
-  R(M`b=\frac{1}{\beta},\qquad \pi_\beta(y)=\frac{\pi_{\mathrm{ref}}(y)\,e^{b\,\hat r(y)}}{Z}`, A`البرهان: {m|b} قوّة الدفع`, 620, '564', 'w5', 'w1');
-  R(M`\frac{d}{db}\,\mathbb{E}_{\pi_\beta}[f]=\mathbb{E}[f\,\hat r]-\mathbb{E}[f]\,\mathbb{E}[\hat r]=\mathrm{Cov}(f,\hat r)`, A`لأيّ مقدار {m|f}`, 775, '574', 'w1');
-  wr(A`ومع {m|f=\hat r}: التباين`, 1820, 865, 50, '574', 'w12', { c: K.s });
-  wr(M`C=\frac{d\langle E\rangle}{dT}=\frac{\mathrm{Var}(E)}{T^2}\ \ge0\quad(k_B=1)`, 760, 980, 62, '534', 'w4', { al: 'c', c: QU }); term(A`السعة الحراريّة`, M`\text{heat capacity}`, 1820, 980, 54, '534', 'w4', { id2: '9534', f2: .02 }); };
+  R(M`\frac{d}{d\lambda}\,\mathbb{E}_{\pi_\beta}[\hat r]=\mathrm{Var}_{\pi_\beta}(\hat r)\ \ge0`, A`التباين: لا يكون سالبًا`, 310, '524', 'w15', 'w20', PRX); wr(M`\text{variance}`, 1820, 372, 44, '524', 'w20', { al: 'r', c: K.c }); wr(M`\text{covariance}`, 1820, 527, 44, '524', 'w27', { al: 'r', c: K.c });
+  R(M`\frac{d}{d\lambda}\,\mathbb{E}_{\pi_\beta}[r]=\mathrm{Cov}_{\pi_\beta}(r,\hat r)`, A`التغاير: قد يكون سالبًا`, 465, '524', 'w24', 'w27', TRU);
+  R(M`\pi_\beta(y)=\frac{\pi_{\mathrm{ref}}(y)\,e^{\lambda\,\hat r(y)}}{Z}`, A`البرهان: النموذج الجديد`, 620, '564', 'w3', 'w1');
+  R(M`\frac{d}{d\lambda}\,\mathbb{E}_{\pi_\beta}[f]=\mathbb{E}[f\,\hat r]-\mathbb{E}[f]\,\mathbb{E}[\hat r]=\mathrm{Cov}(f,\hat r)`, A`متوسّط أيّ مقدار {m|f}`, 775, '574', 'w1', 'w2');
+  wr(A`ومع {m|f=\hat r}: التباين`, 1820, 865, 50, '574', 'w14', { c: K.s });
+  wr(M`C=\frac{d\langle E\rangle}{dT}=\frac{\mathrm{Var}(E)}{T^2}\ \ge0`, 760, 980, 62, '534', 'w6', { al: 'c', c: QU }); term(A`السعة الحراريّة`, M`\text{heat capacity}`, 1820, 980, 54, '534', 'w6', { id2: '9534', f2: .02 }); };
 const why = () => { page(P, null); const k = fade('544', -.02); const [F, Hh] = lengthPlot(k); if (k <= 0) return;
-  const a = q('544', 'w7', .6), b = q('544', 'w20', .6); if (a > 0) rrect(F.X(0), F.y, F.X(1.5) - F.X(0), F.H, 0, TRU, { a: .12 * a }); if (b > 0) rrect(F.X(1.5), F.y, F.X(4) - F.X(1.5), F.H, 0, BAD, { a: .12 * b });
+  const a = q('544', 'w4', .6), b = q('544', 'w16', .6); if (a > 0) rrect(F.X(0), F.y, F.X(1.5) - F.X(0), F.H, 0, TRU, { a: .12 * a }); if (b > 0) rrect(F.X(1.5), F.y, F.X(4) - F.X(1.5), F.H, 0, BAD, { a: .12 * b });
   trace(F, Array.from({ length: 81 }, (_, i) => { const l = i / 20; return [l, 3 * l - l * l]; }), 1, { c: TRU }); trace(F, [[0, 0], [4, 4 * W]], 1, { c: PRX }); vbars(Hh, Go.hist.ref.map((v, j) => [.1 + .2 * j, v]), .2, GREY, 1);
-  const e = pop('544', 'w10'); if (e > 0) { const x = Hh.X(Go.end.length); arrow(Hh.X(1.5), Hh.y - 30, lerp(Hh.X(1.5), x, cl(e)), Hh.y - 30, { c: BAD, w: 8, h: 26 }); if (e >= 1) rrect(x - 12, Hh.y, 24, Hh.H, 4, BAD); }
-  wr(A`متّفقان: التغاير موجب`, F.X(.75), F.y + F.H - 30, 46, '544', 'w7', { al: 'c', c: TRU }); wr(A`التغاير سالب`, F.X(2.75), F.y + F.H - 30, 46, '544', 'w22', { al: 'c', c: BAD });
-  wr(A`الدفع القويّ يأخذنا إلى هنا`, 1820, 760, 50, '544', 'w10', { c: BAD }); wr(A`ولم يقارنها أحد`, 1820, 860, 50, '544', 'w17', { c: K.s });
-  wr(A`في القصيرة: المقدّر والحقيقة متّفقان`, 1820, 320, 50, '544', 'w2', { c: TRU }); wr(A`في الطويلة جدًّا: تنزل الحقيقة`, 1820, 420, 50, '544', 'w24', { c: BAD }); };
-const name = () => { page(P, null); const k = pop('505', 'w14'); if (k > 0) alpha(cl(k), () => rrect(200, 330, 1520, 300, 24, '#122730', { s: QU, w: 6 }));
-  wr(A`«المقياس إذا صار هدفًا، كفّ عن أن يكون مقياسًا جيّدًا»`, 960, 500, 74, '505', 'w14', { al: 'c', c: QU });
-  wr(A`تشارلز غودهارت {m|(1975)}`, 1500, 220, 60, '505', 'w4', { al: 'c' }); wr(A`وصاغته ماريلين ستراذرن {m|(1997)}`, 640, 220, 60, '505', 'w9', { al: 'c' });
+  const e = pop('544', 'w13'); if (e > 0) { const x = Hh.X(Go.end.length); arrow(Hh.X(1.5), Hh.y - 30, lerp(Hh.X(1.5), x, cl(e)), Hh.y - 30, { c: BAD, w: 8, h: 26 }); if (e >= 1) rrect(x - 12, Hh.y, 24, Hh.H, 4, BAD); }
+  wr(A`التغاير موجب`, F.X(.75), F.y + F.H - 30, 46, '544', 'w6', { al: 'c', c: TRU }); wr(A`التغاير سالب`, F.X(2.75), F.y + F.H - 30, 46, '544', 'w24', { al: 'c', c: BAD });
+  wr(A`حين تصغر {m|\beta} كثيرًا ينتقل الاحتمال إلى هنا`, 1820, 760, 46, '544', 'w9', { c: BAD }); wr(A`أجوبة لم يقارنها أحد`, 1820, 860, 50, '544', 'w19', { c: K.s });
+  wr(A`في الأجوبة القصيرة: تتّفق المكافأتان`, 1820, 320, 50, '544', 'w2', { c: TRU }); wr(A`في الطويلة جدًّا: تنقص المكافأة الحقيقيّة`, 1820, 420, 50, '544', 'w26', { c: BAD }); };
+const name = () => { page(P, null); const k = pop('505', 'w17'); if (k > 0) alpha(cl(k), () => rrect(200, 330, 1520, 300, 24, '#122730', { s: QU, w: 6 }));
+  wr(A`«المقياس إذا صار هدفًا، كفّ عن أن يكون مقياسًا جيّدًا»`, 960, 500, 74, '505', 'w17', { al: 'c', c: QU });
+  wr(A`تشارلز غودهارت {m|(1975)}`, 1500, 220, 60, '505', 'w5', { al: 'c' }); wr(A`وصاغته ماريلين ستراذرن`, 640, 220, 60, '505', 'w12', { al: 'c' });
   term(A`قانون غودهارت`, M`\text{Goodhart's law}`, 1460, 800, 96, '555', 'w3', { id2: '9505', f2: .02 }); };
 const fix = () => { page(P, null); const k = fade('506', -.02), F = gplot(k); if (k <= 0) return;
-  hline(F, Go.ref.true, K.s, 1); trace(F, cv(Go.ideal, Go.ideal.true), q('506', 'w24', 1, v => v), { c: '#5d7480', w: 16 }); trace(F, cv(Go.A, Go.A.true), 1, { c: TRU, a: .55 }); trace(F, cv(Go.B, Go.B.true), q('506', 'w16', 1.4, v => v), { c: MOD });
-  key(A`المقدّر الأوّل`, F.x + 560, F.Y(.3), TRU, 1); key(A`المقدّر الثاني`, F.x + 560, F.Y(-.35), MOD, pop('506', 'w16')); key(A`من يعرف {m|r}`, F.x + 560, F.Y(-1), '#5d7480', pop('506', 'w24'));
-  wr(A`النزول من القمّة، المقدّر الأوّل:`, 1820, 290, 52, '506', 'w1', { c: TRU });
-  [[M`n=300`, M`2.74\pm0.08`, 'w8'], [M`n=10^3`, M`2.76\pm0.04`, 'w8'], [M`n=10^4`, M`2.84\pm0.01`, 'w10']].forEach(([a, b, f], i) => { const y = 390 + i * 80; wr(a, 1820, y, 50, '506', f, { al: 'r', c: K.s }); wr(b, 1560, y, 50, '506', f, { al: 'r', c: TRU }); });
-  wr(M`\hat r_B=u\,g+w\,\ell+v\,\ell^2`, 1820, 680, 60, '506', 'w16', { al: 'r', c: MOD }); wr(A`{m|v\approx-1.0}: يقول «طويل جدًّا»`, 1820, 770, 50, '506', 'w19', { c: MOD });
-  wr(A`الحقيقة إلى أعلى ما يمكن: {m|4.28}`, 1820, 880, 50, '506', 'w24', { c: MOD }); };
+  hline(F, Go.ref.true, K.s, 1); trace(F, cv(Go.ideal, Go.ideal.true), q('506', 'w49', 1, v => v), { c: '#5d7480', w: 16 }); trace(F, cv(Go.A, Go.A.true), 1, { c: TRU, a: .55 }); trace(F, cv(Go.B, Go.B.true), q('506', 'w25', 1.4, v => v), { c: MOD });
+  key(A`نموذج المكافأة الأوّل`, F.x + 560, F.Y(.45), TRU, 1); key(A`نموذج المكافأة الثاني`, F.x + 560, F.Y(-.35), MOD, pop('506', 'w25')); key(A`أكبر قيمة ممكنة`, F.x + 560, F.Y(-1.15), '#5d7480', pop('506', 'w49'));
+  wr(A`النقصان بعد أكبر قيمة، النموذج الأوّل:`, 1820, 290, 50, '506', 'w13', { c: TRU });
+  [[A`{m|300} اختيار`, M`2.7`, 'w9'], [A`{m|10^4} اختيار`, M`2.8`, 'w11']].forEach(([a, b, f], i) => { const y = 390 + i * 80; wr(a, 1820, y, 50, '506', f, { c: K.s }); wr(b, 1460, y, 50, '506', f, { al: 'r', c: TRU }); });
+  wr(M`\hat r_B=u\,g+w\,\ell+v\,\ell^2`, 1820, 680, 60, '506', 'w25', { al: 'r', c: MOD }); wr(A`{m|v\approx-1}: حدّ لمربّع الطول`, 1820, 770, 50, '506', 'w31', { c: MOD });
+  wr(A`المكافأة الحقيقيّة {m|4.28}: قرب أكبر قيمة ممكنة`, 1820, 880, 48, '506', 'w39', { c: MOD }); };
 const real = () => { page(P, null); wr(A`وفي النماذج الحقيقيّة`, 960, 210, 84, '526', 'w1', { al: 'c', c: QU });
-  [[M`\text{L. Gao, J. Schulman, J. Hilton, ICML (2023)}`, [A`الصعود ثمّ النزول نفسه`, A`ومقدّر أكبر يبلغ قمّة أعلى`], 'w4', 'w12', 380], [M`\text{P. Singhal, T. Goyal, J. Xu, G. Durrett, COLM (2024)}`, [A`أكثر ارتفاع المكافأة يأتي من إطالة الأجوبة`], 'w18', 'w21', 720]].forEach(([c, L, f, g, y]) => { const k = pop('526', f); if (k <= 0) return; alpha(cl(k), () => rrect(200, y - 60, 1520, 110 + L.length * 90, 20, '#122730', { s: K.s, w: 4 })); wr(c, 960, y, 46, '526', f, { al: 'c', c: K.s }); L.forEach((m, i) => wr(m, 960, y + 100 + i * 86, 60, '526', i ? 'w12' : g, { al: 'c' })); }); };
-const ropeP = () => { page(P, null); const t = q('507', 'w6', 1.2), xb = lerp(900, 640, t); dot(1500, 640, 30, '#7a5334'); rrect(1488, 640, 24, 260, 6, '#7a5334'); put(M`\pi_{\mathrm{ref}}`, 1540, 820, 54, { al: 'l', c: GREY });
-  rope(1500, 640, xb, 640, 40 * (1 - t), '#c9a46a', fade('507', 'w6')); dot(xb, 640, 46, MOD); put(M`\pi`, xb, 660, 54, { al: 'c', c: K.bg }); if (on('507', 'w6')) put(M`\beta`, (1500 + xb) / 2, 600, 58, { al: 'c', c: '#c9a46a' });
-  const c = pop('507', 'w16'); if (c > 0) { put(M`\hat r`, 260, 660, 64, { al: 'c', c: PRX, a: c }); arrow(xb - 60, 640, 330, 640, { c: PRX, w: 5, h: 20, a: c * .8, dash: [12, 10] }); }
-  wr(A`دور {m|\beta} ليس زينة`, 1820, 220, 74, '507', 'w1', { c: QU }); wr(A`هو الحبل`, 960, 400, 110, '507', 'w5', { al: 'c', c: '#c9a46a' });
-  wr(A`يربط النموذج بما يعرفه`, 1820, 1000, 60, '507', 'w8'); wr(A`حتّى لا يجري وراء أخطاء من يصحّحه`, 960, 1000, 60, '507', 'w12', { c: PRX }); };
+  [[M`\text{L. Gao, J. Schulman, J. Hilton, ICML (2023)}`, [A`الزيادة ثمّ النقصان نفسهما`, A`ونموذج مكافأة أكبر يعطي قيمة عظمى أعلى`], 'w5', 'w8', 380], [M`\text{P. Singhal, T. Goyal, J. Xu, G. Durrett, COLM (2024)}`, [A`أكثر زيادة المكافأة تأتي من إطالة الأجوبة`], 'w21', 'w24', 720]].forEach(([c, L, f, g, y]) => { const k = pop('526', f); if (k <= 0) return; alpha(cl(k), () => rrect(200, y - 60, 1520, 120 + L.length * 100, 20, '#122730', { s: K.s, w: 4 })); wr(c, 960, y, 46, '526', f, { al: 'c', c: K.s }); L.forEach((m, i) => wr(m, 960, y + 100 + i * 100, 56, '526', i ? 'w12' : g, { al: 'c' })); }); };
+const ropeP = () => { page(P, null); wr(A`لذلك {m|\beta} ضروريّة`, 1820, 220, 74, '507', 'w1', { c: QU });
+  wr(A`جزاء الابتعاد`, 1820, 360, 66, '507', 'w3', { c: BAD }); wr(M`\text{KL penalty}`, 1820, 440, 48, '507', 'w3', { al: 'r', c: K.c });
+  wr(M`J(\pi)=\mathbb{E}_{\pi}\big[\hat r\big]-\beta\,\mathrm{KL}(\pi\,\|\,\pi_{\mathrm{ref}})`, 960, 560, 86, '507', 'w3', { al: 'c', c: QU });
+  wr(A`يُبقي النموذج قريبًا من الأجوبة التي قارنها الناس`, 1820, 760, 60, '507', 'w5');
+  wr(A`فلا يزيد {m|\hat r} حيث يكون تقديره خاطئًا`, 1820, 880, 60, '507', 'w13', { c: PRX }); };
 export const s5 = [{ n: 'est', from: '501', f: est }, { n: 'world', from: '503', f: world }, { n: 'push', from: '514', f: push }, { n: 'law', from: '524', f: law }, { n: 'why', from: '544', f: why }, { n: 'name', from: '505', f: name }, { n: 'fix', from: '506', f: fix }, { n: 'real', from: '526', f: real }, { n: 'rope', from: '507', f: ropeP }];

@@ -1,13 +1,13 @@
 """pack.py RESULTS OUT.json : what the boards of Lecture 28 need, read from calib.json, facts.json and align.json.
-Two small worlds of align.py are rebuilt here with the same seeds and the same lines (so the boards can draw them as bars):
-the 50 answers of the Gibbs check (rng 1) and the 400 answers of the length world (rng 7). Nothing is fitted here."""
+Two small data sets of align.py are rebuilt here with the same seeds and the same lines (so the boards can draw them as bars):
+the 50 answers of the Gibbs check (rng 1) and the 400 answers of the length data (rng 7). Nothing is fitted here."""
 import json, sys, numpy as np
 J = lambda n: json.load(open(f'{sys.argv[1]}/{n}.json')); C, F, A = J('calib'), J('facts'), J('align'); r3 = lambda v: round(float(v), 4)
 o = {}
-# 1) calibration of the Lecture 24 model at three temperatures: points (confidence, accuracy, share of places)
-o['calib'] = {k: dict(pts=[[r3(b['conf']), r3(b['acc']), r3(b['n'] / C['places'])] for b in C[k]['rows'] if b['n'] >= 50], ece=r3(C[k]['ece'])) for k in ('0.5', '1.0', '2.0')}
-o['calib']['places'] = C['places']; o['calib']['acc'] = r3(C['1.0']['acc'])
-# 2) the facts world
+# 1) calibration of the Lecture 24 model at three temperatures: points (confidence, accuracy, share of positions)
+o['calib'] = {k: dict(pts=[[r3(b['conf']), r3(b['acc']), r3(b['n'] / C['positions'])] for b in C[k]['rows'] if b['n'] >= 50], ece=r3(C[k]['ece'])) for k in ('0.5', '1.0', '2.0')}
+o['calib']['positions'] = C['positions']; o['calib']['acc'] = r3(C['1.0']['acc'])
+# 2) the invented facts
 bc = F['by_count']
 o['facts'] = dict(M=F['M'], N=F['N'], mentioned=F['mentioned'], N1=F['N1'], never=F['M'] - F['mentioned'], gt=r3(F['good_turing']), mm=r3(F['missing_mass']),
                   err=r3(F['error_all']), groups=[[k, r3(bc[k]['share']), r3(bc[k]['error']), r3(bc[k]['conf'])] for k in ('0', '1', '2', '3+')],
@@ -24,7 +24,7 @@ s = np.argsort(r); Gb = A['gibbs']
 o['gibbs'] = dict(r=[r3(v) for v in r[s]], ref=[r3(v) for v in np.exp(lref)[s]], pi={str(b): [r3(v) for v in gibbs(lref, r, b)[s]] for b in (1e3, .5, 1e-3)},
                   max_diff=Gb['max_diff'], J=r3(Gb['J_gibbs']), kl_big=Gb['limits']['beta_big_KL'], top_small=Gb['limits']['beta_small_top'])
 o['dpo'] = [[d['n'], r3(d['corr'])] for d in A['dpo']]
-# 4) Goodhart: curves against KL, and the length world of align.py part 3 (rng 7) for the length pages
+# 4) Goodhart: curves against KL, and the length data of align.py part 3 (rng 7) for the length pages
 O = A['overopt']; MA, MB = O['models']['A'], O['models']['B']
 cur = lambda m: dict(kl=[r3(v) for v in m['kl']], true=[r3(v) for v in m['true']], se=[r3(v) for v in m['true_se']], proxy=[r3(v + O['ref']['true']) for v in m['proxy']], length=[r3(v) for v in m['length']])
 o['good'] = dict(A=cur(MA['1000']), B=cur(MB['1000']), ideal=dict(kl=[r3(v) for v in O['ideal']['kl']], true=[r3(v) for v in O['ideal']['true']]), ref=O['ref'], seeds=O['seeds'],

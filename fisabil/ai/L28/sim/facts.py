@@ -1,5 +1,5 @@
 """facts.py OUT.json [steps] : Lecture 28, part 1. Why a model that learned its text well must still invent facts (Kalai & Vempala 2024; Kalai et al. 2025).
-A world of M invented people; each has one birth month out of 12. People are mentioned with Zipf-like rates lam_i ~ 1/i^s, so many are mentioned once and many never.
+Synthetic data of M invented people; each has one birth month out of 12. People are mentioned with Zipf-like rates lam_i ~ 1/i^s, so many are mentioned once and many never.
 Training text: N sentences «ولد NAME في MONTH.» drawn with those rates. A small GPT (gpt.py of Lecture 23) learns the text letter by letter.
 Measured:
   * Good-Turing: N1/N (share of sentences whose person is mentioned exactly once) against the true missing mass (chance that a new question is about a person never mentioned), known here because we made the rates.
