@@ -1,144 +1,147 @@
-1|Our model from Lecture 24 has about five million weights. GPT-3 has one hundred and seventy-five billion.
-2|A weight is a number that usually takes two bytes. A byte is eight bits, and a bit is the answer yes or no. So this model alone needs three hundred and fifty billion bytes.
+1|Our model from Lecture 24 has about five million parameters. The model GPT-3 has one hundred and seventy-five billion. Most of them are the weights of matrices, so today we call them the weights.
+2|A weight is a number that usually takes two bytes. A byte is eight bits, and a bit is a zero or a one. So this model alone needs three hundred and fifty billion bytes.
 3|An ordinary computer cannot hold that, let alone a phone. And yet, in 2025, Apple described a model that runs inside the phone.
 4|It has about three billion weights, and each weight has only two bits. With two bits we can write only four different values. So every weight picks one of four!
-5|And the energy? In 2025, Google measured the questions people ask its model Gemini. Half of them cost less than a quarter of a watt-hour.
+5|And the energy? In 2025, Google measured the energy of the questions that its model Gemini answers. The median was less than a quarter of a watt-hour: half of the questions need less than it.
 6|A watt-hour is the energy of one watt for one hour. A quarter of it lights a small ten-watt lamp for about a minute and a half.
-7|One year earlier, the same question cost thirty-three times more. Among the reasons they gave are methods we learn today.
-8|So we have three questions today. Where does the cost of one letter go?
-9|How many bits does a weight need, so that the model does not forget what it has learned?
-10|Can the small learn from the big? And can the big work at the cost of the small?
+7|One year earlier, the median was thirty-three times larger. Among the reasons they gave are methods we learn today.
+8|So how does a big model run on a phone? We have three questions today. Where does the cost of writing one letter go?
+9|How many bits does a weight need, so that the loss of the model does not rise much?
+10|How does a big model help a small one, and how does the small one help the big one?
 101|What do we want now? To follow one weight in one letter, and see where the cost goes.
 102|In Lecture 27 we counted two operations per weight, for every letter: a multiplication and an addition.
-103|But the weights are kept in memory, and the computing happens in the processor, the part that computes. So for every letter, every weight travels from memory to the processor.
-104|And the travel costs far more than the computing. Here is a well-known table of energies, for one generation of computer chips. Its unit is the picojoule: one part in a thousand billion of a joule.
-105|Multiplying two numbers costs about four picojoules. Reading one number from the distant memory costs six hundred and forty. That is one hundred and seventy times more!
+103|But the weights are kept in memory, and the computing happens in another part of the computer: the processor. So for every letter, every weight moves from memory to the processor.
+104|Moving a weight needs much more energy than computing with it. Here is a well-known table of energies, for one generation of computer chips. Its unit is the picojoule: one part in a thousand billion of a joule.
+105|Multiplying two numbers needs about four picojoules. Reading one number from the main memory needs six hundred and forty: about one hundred and seventy times more!
 106|The reason is the physics of wires. To send a bit, we fill a wire with charge or empty it. The wire acts as a capacitor: its energy is half the capacitance times the square of the voltage.
 107|The voltage does not change much. But the capacitance, the charge the wire holds per volt, grows with its length.
-108|And memory is far away: between it and the processor are centimetres of wire. The multiplication happens in less than a millimetre. So the cost is the distance.
-109|So two speeds rule every computer. How many operations the processor computes per second. And how many bytes memory delivers to it per second.
+108|And memory is far away: between it and the processor are centimetres of wire. The multiplication happens in less than a millimetre. So the longer the path, the larger the energy.
+109|And the time? Two speeds rule it. How many operations the processor computes per second, which we call F. And how many bytes memory delivers to it per second, which we call W.
 110|This second speed has a name:
 111|We measured both on the computer on which we trained our models: ⟦F⟧ billion operations per second, and ⟦W⟧ billion bytes per second.
-112|So if we read one byte, how many operations do we compute with it? This ratio decides who waits for whom: the processor or the memory.
+112|So if we read one byte, how many operations do we compute with it? This ratio decides which one waits for the other: the processor or the memory.
 113|Its name:
 114|When we write one letter, we read four bytes per weight, for only two operations. But our processor can compute ⟦R⟧ operations in the time one byte reaches it. So it waits most of the time.
-115|Let us see it with our own eyes. A layer with sixty-seven million weights. We give it one letter, then two, then four, up to two thousand and forty-eight letters from different texts.
+115|We measure it. A layer with sixty-seven million weights. We give it one letter, then two, then four, up to two thousand and forty-eight letters from different texts. The number of letters per reading we call m.
 116|⟦ROOF1⟧
 117|The reason: the time is the larger of two times. The computing time: two operations per weight and letter, over the speed of the processor. The reading time: four bytes per weight, over the bandwidth.
 118|⟦ROOF2⟧
-119|A sloping roof, then a roof that does not slope. Hence its name:
-120|This barrier is old. In 1945, von Neumann described a computer that separates memory from the computing unit. Our computers are still built that way.
+119|A sloping line, then a horizontal line, like the roof of a house. Hence its name:
+120|This limit is old. In 1945, von Neumann described a computer that separates memory from the computing unit. Our computers are still built that way.
 121|And in a lecture in 1977, John Backus named the narrow passage between them:
-122|Let us put this into one law. The time of a letter: the bits of a weight, times the number of weights we read, over eight to make them bytes, then over the bandwidth, and over the number of letters that one reading serves.
-123|Energy follows the same law, because every bit that travels costs a fixed energy. And the law contains four ways to save.
-124|We lower the bits of a weight. Or we lower the number of weights. Or we read only some of them for each letter. Or we serve many letters with one reading. Each way has its part of the lecture.
-125|The last way is known to servers, the big computers that answer people over the internet. They gather the questions of thousands, and read the weights once for all of them. A phone serves one person.
-126|Along with the weights we read the KV cache from Lecture 23. It grows with the conversation, so it adds to what we read for every letter.
-201|What do we want now? The first way: to lower the bits of a weight. And the question: how much does the model lose?
+122|Let us put this into one law. The time of a letter, t: the number of bits of a weight, b, times the number of weights we read, N, over eight to make them bytes, then over the bandwidth W, and over the number of letters per reading, m.
+123|The energy of moving follows the same law, because moving every bit needs a fixed energy. And the law contains four ways to lower the cost.
+124|We lower the bits of a weight. Or we lower the number of weights. Or we read only some of them for each letter. Or we compute many letters with one reading. Each way has its part of the lecture.
+125|The last way is easy in servers, the big computers that answer people over the internet. They gather the questions of many people, and read the weights once for all of them. A phone answers one person.
+126|Along with the weights we read the KV cache from Lecture 23. It grows with the length of the conversation, so it adds to what we read for every letter.
+201|What do we want now? The first way: to lower the bits of a weight. And the question: how much does the loss rise?
 202|In Lecture 5 we saw that the computer keeps numbers as points on a line, and rounds a number to the nearest point. Today we make the points very few.
-203|We take sixty-four neighbouring weights, lay a ruler from the smallest to the largest, and divide it evenly. With two bits, four marks. With four bits, sixteen marks.
-204|Then we move every weight to the nearest mark, and keep the number of the mark in its place. For each group we keep the two ends of the ruler.
+203|We take sixty-four neighbouring weights, and divide the range from the smallest to the largest evenly. With two bits, four allowed values. With four bits, sixteen values. We call each value a level.
+204|Then we round every weight to the nearest level, and keep the number of the level in its place. For each group we keep the smallest weight and the largest weight.
 205|This is:
-206|The distance between two marks we call the step, and write it capital Delta: the length of the ruler over the number of gaps. The number of gaps is two to the power of the number of bits, minus one.
-207|So how wrong is a weight? Its error lies between half a Delta to the right and half to the left. It favours no place over another. So its distribution is uniform, like the number we drew in Lecture 25.
+206|The distance between two successive levels we call the step, and write it capital Delta: the length of the range over the number of intervals. The number of intervals is two to the power b, minus one.
+207|So how large is the error of a weight? It lies between minus half a Delta and plus half a Delta. Every value between them is almost equally likely. So its distribution is uniform, like the number we drew in Lecture 25.
 208|And the mean of its square: Delta squared over twelve. Why? Take a uniform number between minus one and one: the mean of its square is one third.
-209|Our error is this number times half a Delta. So the mean of its square is a third of a quarter of Delta squared: one twelfth.
-210|This result is old: Bennett wrote it in 1948 for rounded signals. From it comes the engineers' rule: every bit we add divides the square of the error by four.
+209|Our error is this number times half a Delta. So the mean of its square is one third times a quarter of Delta squared. That is Delta squared over twelve.
+210|This result is old: Bennett wrote it in 1948 for rounded signals. From it comes the engineers' rule: every bit we add divides the mean square error by about four.
 211|⟦BITS1⟧
-212|And what reaches the output? Each output is the sum of the weights times the inputs. The errors of the weights are independent, so their variances add, as the kicks of the ink added in the last lecture. ⟦BITS2⟧
-213|But the output is not what matters to us. What matters is the exam: how much does the model's surprise at the text rise, in bits per letter?
-214|Remember the harmonic approximation in Lecture 26. Training left the model near a minimum of the loss. And rounding moves the weights by a small displacement, in a direction nobody chose.
-215|There we saw how much the loss rises for a small displacement: the slope times the displacement, plus one half of the displacement times the Hessian times the displacement. It is the harmonic approximation.
-216|The first term cancels itself. The slope at the bottom is small, and the error is sometimes to the right and sometimes to the left, so its mean is zero. ⟦BITS3⟧
-217|The second term does not cancel. At the bottom, a displacement lifts the model whether it goes right or left, as a spring stores energy whether we stretch it or press it, in Hooke's law.
+212|And how does the error reach the output? Each output is the sum of the weights times the inputs. The errors of the weights are almost independent, so we add their variances, as we added the variances of the kicks in the last lecture. ⟦BITS2⟧
+213|But the output is not what matters to us. What matters is how well the model predicts: how much does the test loss rise, in bits per letter?
+214|Remember the harmonic approximation in Lecture 26. Training left the model near a minimum of the loss. And rounding moves the weights away from it by a small displacement: the vector of the rounding errors.
+215|So the rise of the loss has two terms. The first is the dot product of the gradient and the displacement. The second is one half of the displacement times the Hessian times the displacement. The Hessian is the matrix of second derivatives: the curvature of the loss.
+216|The first term is small. The gradient near the minimum is small, and the error is positive at times and negative at times, so the mean of the term is zero. ⟦BITS3⟧
+217|The second term holds the square of the error, and a square is always positive. Its physical meaning: the energy of a spring. It grows whether we stretch it or press it, as in Hooke's law.
 218|So its mean is half the sum of the curvatures: the curvature of the loss along the axis of each weight, times the mean square of its error. The mixed terms have mean zero: the error of each weight does not depend on the error of any other, and its mean is zero.
-219|The mean square of the error is Delta squared over twelve. And Delta falls to about half with every bit. So the damage falls four times with every bit we add, and grows four times with every bit we remove.
+219|The mean square of the error is Delta squared over twelve. And Delta falls to about half with every bit. So the rise of the loss becomes four times smaller with every bit we add, and four times larger with every bit we remove.
 220|This is the law on the board. We measure the curvatures once: we move the model in random directions, measure the curvature of the loss along them, and take the mean. Then we predict for every number of bits.
 221|⟦BITS4⟧
 222|⟦BITS5⟧ The reason: the displacement is no longer small, so we left the region where the loss looks like a parabola. There the harmonic approximation does not hold.
-223|And why do we make the groups small? Because some weights are much larger than their neighbours. One of them stretches the whole ruler, and the marks move apart for everyone.
-224|A weight that stands out from its neighbours like this is called:
+223|And why do we make the groups small? Because some weights are much larger than the others. One of them widens the range of its whole group, so Delta grows, and the error grows in all its weights.
+224|A value that lies this far from the others is called:
 225|⟦BITS6⟧
-226|Groups have a cost: the two ends of every ruler add half a bit per weight. It is a small cost next to what they save.
-227|The same law answers the question of deleting: which weights do we remove entirely? Deleting is a displacement equal to the weight itself. So its damage is half its curvature times its square.
+226|Groups have a cost: the two ends of every range add half a bit per weight. It is a small cost next to the error it removes.
+227|The same law answers another question: which weights do we set to zero? Here the displacement equals the weight itself. So the rise of the loss is half its curvature along the axis of this weight, times the square of the weight.
 228|This is:
-229|With this very term, Yann LeCun and his colleagues pruned their network in 1989: they removed the weights whose damage is small, not just those whose size is small.
-230|So if memory space is limited, do we fill it with the small model and its many bits, or with the big one and its few bits?
-231|We tried six models from Lectures 24 and 27, each with eight numbers of bits, and plotted the surprise against the memory. ⟦BITS7⟧
+229|With this very term, Yann LeCun and his colleagues pruned their network in 1989: they removed the weights whose removal raises the loss least, not simply the smallest weights.
+230|So if the size of memory is limited, do we fill it with a small model whose weights have many bits, or with a big model whose weights have few bits?
+231|We tried six models from Lectures 24 and 27, each with eight numbers of bits, and plotted the test loss against the memory. ⟦BITS7⟧
 232|This is what Dettmers and Zettlemoyer found in more than thirty-five thousand experiments, on models up to one hundred and seventy-six billion weights: four bits per weight are best in most cases. And among the few things that improved it: small groups, like ours.
 233|So how did Apple get down to two bits? It did not round a finished model. It trained the model while rounding it at every step, so the model learned weights that work after rounding.
 234|Its name:
-235|It was not free: the model lost about three points out of a hundred in two well-known tests. And in the language of our law: a wide bottom has small curvature, so rounding does not harm it much.
+235|It was not free: the model lost about three points out of a hundred in two well-known tests. And our law explains why this training helps: if the curvature at the minimum is small, rounding raises the loss only a little.
 236|⟦BITS8⟧
-301|What do we want now? The second way: fewer weights. A small model that knows what the big one knows.
+301|What do we want now? The second way: fewer weights. We train a small model, and bring its distribution close to that of the big one.
 302|The small model, learning alone, sees in the training data only the letter that came after the context. The big one knows more than that. We ask it: what letter comes after the words: fi al?
 303|It says: mim, sixteen and a half in a hundred. Ain, eight. Qaf, seven. Waw and alif, about six each. And it spreads the rest over the other letters.
-304|These numbers carry knowledge that a single letter does not: which letters are possible, and how possible they are. So let the small model learn this whole distribution. We call the big model the teacher, and the small one the student.
+304|These numbers carry information that a single letter does not: the probability of every possible letter. So let the small model learn this whole distribution. We call the big model the teacher, and its distribution p, for probability. And the small one the student, and its distribution q.
 305|This is:
-306|The loss is the same cross-entropy, with the teacher's distribution in place of the letter. And its slope, as in Lecture 9: what we said, minus what the teacher said.
-307|With the letter alone, the slope is what we said minus the letter. If the teacher is right, the mean of this slope is the same slope. But it swings around it in every example.
-308|And how much does it swing? Its variance is one minus the sum of the squares of the teacher's probabilities. We met this sum in the last lecture: the probability that two random samples agree on one letter.
-309|For our teacher this sum is close to one half. So the variance of the noise in ordinary training is close to one half per letter. The distribution has no noise at all.
+306|The loss is the same cross-entropy, with the teacher's distribution in place of the true letter. And its gradient with respect to the student's scores, as in Lecture 9: q minus p.
+307|With the letter alone, the gradient is q minus a vector that has a one at the letter that came, and zeros. If the letters of the text are drawn from p, the mean of this gradient is q minus p too. But it differs from example to example.
+308|And how much does it differ? Its variance is one minus the sum of the squares of the teacher's probabilities. We met this sum in the last lecture: the probability that two random samples agree on one letter.
+309|For our teacher this sum is close to one half. So the variance of the gradient in ordinary training is close to one half per letter. Training on the distribution does not add this variance.
 310|And we tried it. The student has ⟦S⟧ weights, and with it one million letters of text. Once it learns the letters themselves, once it learns our teacher's distribution over them. And a third time we give it new text at every step.
 311|⟦TEACH1⟧
 312|In 2015, Geoffrey Hinton and his colleagues tried this on the digit reader. A small network that learned alone made mistakes on one hundred and forty-six images out of ten thousand.
 313|The same network learned from a teacher that makes sixty-seven mistakes, and it made only seventy-four.
-314|And they raised the temperature tau, which we saw in Lecture 25. The distribution softens, and its small probabilities show.
+314|And they raised the temperature tau, which we saw in Lecture 25. The probabilities move closer together, and the student learns from the small probabilities too.
 315|Distillation also cuts the number of steps. In the last lecture, a picture needed tens of steps. In 2022, a student learned to take two of its teacher's steps in a single step.
 316|Then the student itself became a teacher, and so on. They went down from eight thousand one hundred and ninety-two steps to four, without the pictures getting much worse.
-401|What do we want now? The third way: a model that knows a lot, and reads few of its weights for each letter.
-402|In Lecture 22, two thirds of the weights were in the thinking part. Let us put in its place eight parts of the same kind, and call each of them an expert.
-403|Before them a small layer reads the letter and gives the experts scores. Softmax turns the scores into probabilities. Then the letter goes to the highest one alone, and its answer is multiplied by its probability.
+401|What do we want now? The third way: a model that has many weights, and reads few of them for each letter.
+402|In Lecture 22, two thirds of the weights were in the feed-forward networks. Let us put in the place of each of them eight networks of the same kind, and call each one an expert.
+403|Before them a small linear layer reads the vector of the letter, and gives each expert a score. Softmax turns the scores into probabilities. Then the letter goes only to the expert with the largest probability, and its output is multiplied by its probability.
 404|This layer is called:
 405|And the whole construction is called:
 406|And the computing? It hardly changed, because each letter passes through one expert. The operations grew by less than one part in a hundred, and the weights became more than five times what they were.
 407|⟦MOE1⟧
-408|But there is a trap in training. The expert that starts a little stronger takes more letters, so it learns more, so it takes more. The rest learn nothing.
-409|So we add a small penalty to the loss. For each expert we compute two numbers: its share of the letters, and its mean probability at the router. We multiply them, add up the result over all the experts, then multiply by their number.
-410|Why does the penalty work here? The share is a count with no slope, so the slope passes through the probability. And if the two numbers were equal for every expert, the penalty would be eight times the sum of the squares of the shares.
-411|And the sum of the squares of numbers that add up to one is smallest when they are equal: one eighth for each expert. So the penalty pushes the router towards fairness.
-412|This sum has a meaning we know: the chance that two letters go to the same expert. Its inverse is the effective number of experts: eight if they are equal, and one if a single expert took all the letters.
+408|But this training has a problem. The expert that takes more letters at the start trains more, so its probability at the router grows, so it takes more. And one that takes no letters does not train.
+409|So we add to the loss a small term, called the penalty term. Each expert has two numbers: its share of the letters, small f, and its mean probability at the router, capital P. We multiply them, add up the products over all the experts, then multiply by their number.
+410|How does this term work? The share is a count of letters, so it has no derivative, and the gradient passes through the probability alone. And if the two numbers were equal for every expert, the term would be eight times the sum of the squares of the shares.
+411|The shares add up to one. So the sum of their squares is smallest when they are equal: one eighth for each expert. So the term pushes the router towards equal shares.
+412|This sum has a meaning we know: the probability that two letters go to the same expert. Its inverse is called the effective number of experts: eight if their shares are equal, and one if a single expert took all the letters.
 413|⟦MOE2⟧
 414|⟦MOE3⟧
-415|This is what the largest models do today. DeepSeek-V3 has six hundred and seventy-one billion weights, and reads only thirty-seven billion of them for each letter.
-416|But note: memory still holds all the experts. Experts save reading and computing, not space. That is why they are more useful in servers than in phones.
-501|What do we want now? The fourth way: that one reading serves many letters, even when one person is in front of the phone.
-502|The idea: the small model writes a quick draft, four letters for example. Then the big one checks all of it in one reading.
-503|From the first part we know why this helps: reading is the cost. So checking four letters together costs about as much as writing one letter.
+415|Large models today are built this way. The model DeepSeek, version three, has six hundred and seventy-one billion parameters, and uses only thirty-seven billion of them for each token.
+416|But note: memory still holds all the experts. This way lowers the reading and the computing, not the size of the memory. That is why it is more useful in servers than in phones.
+501|What do we want now? The fourth way: to compute many letters with one reading, even when there is only one text.
+502|The idea: the small model writes a draft, four letters for example. The number of its letters we call gamma. Then the big one checks all of it in one reading of its weights.
+503|From the first part we know why this helps: reading the weights is most of the cost. So checking four letters together costs about as much as writing one letter.
 504|But what does checking mean? The big model does not write a fixed letter. It takes a random sample from its distribution, as in Lecture 25. So how do we accept a letter it did not choose, without changing its distribution?
 505|The rule: if the big model gives the draft letter a larger probability than the small one gave it, we always accept it. Otherwise we accept it with the ratio of the two probabilities: the big one's probability over the small one's.
 506|If we reject it, we draw a letter in its place in proportion to the difference of the two probabilities, where the big one's probability exceeds the small one's. We stop there, and leave the rest of the draft.
 507|If we accept the whole draft, we take one extra letter from the big model at no cost, because it computed its distribution in the same reading.
 508|This is:
-509|The proof is one line. What is the chance that a given letter comes out? From acceptance: the smaller of its two probabilities. From rejection: what it lacks to reach the big one's probability. The sum is exactly the big one's probability.
-510|So the draft changes nothing of what the big model writes. It changes only the speed.
-511|How much do we accept? The chance of acceptance is the sum of the smaller of the two probabilities: the area the two distributions share when we draw them. We call it alpha.
-512|One minus alpha is what the two distributions do not share. Its name:
-513|So the more alike the two models, the more we accept. And the letters that come out of one reading: one sure letter, plus alpha, plus alpha squared, up to the length of the draft.
+509|The proof is one line. What is the probability that a given letter comes out? From acceptance: the smaller of the two probabilities, p and q. From rejection: what it lacks to reach p. The sum is exactly p.
+510|So the draft does not change the distribution of what the big model writes. It changes only the speed.
+511|How much do we accept? The probability of acceptance, which we call alpha, is the sum of the smaller of the two probabilities over all letters: the area the two distributions share when we draw them.
+512|One minus alpha measures how far the two distributions are from each other. Its name:
+513|So the more alike the two models, the more we accept. And the mean number of letters from one reading: one, plus alpha, plus alpha squared, up to alpha to the power gamma.
 514|Because the second letter stays only if the first stayed, and the third stays only if the two before it stayed.
 515|This sum is called:
 516|⟦DRAFT1⟧
 517|⟦DRAFT2⟧
 518|We also tried a simpler rule that seems reasonable: accept the draft letter if the big model gives it more than the small one, otherwise the big one draws a new letter. ⟦DRAFT3⟧
 519|In 2023, researchers at DeepMind sped up a model with seventy billion weights this way, with a draft written by a model of four billion: two to two and a half times.
-601|This is the whole board. Let us return to our three questions.
-602|Where does the cost of a letter go? To moving the weights from memory, not to computing. Every way we saw today lowers the bits that travel for each letter.
-603|How many bits does a weight need? ⟦END1⟧ because the damage falls four times with every bit. Fewer than that needs training that knows about the rounding.
-604|And the small and the big? The small learns more from the big one's distribution than from the letters. And the big works at lower cost when it checks the small one's draft, and what it writes does not change.
-605|There remains the physicist's question: does this saving have an end? In 1961, Rolf Landauer answered: yes. Erasing one bit releases heat that is no less than a known limit.
-606|Why? Before erasing, the bit was zero or one; after it, it is always zero. Two states became one, so the entropy in the memory fell.
-607|And entropy does not fall in one place unless it rises elsewhere by no less than it fell. This is:
-608|So heat leaves the memory, no less than Boltzmann's constant times the absolute temperature times the logarithm of two. The constant turns temperature into energy, and the logarithm comes from the two states that became one.
-609|This is:
-610|At room temperature it is about three parts in a thousand billion billion of a joule. It was measured in 2012 with a single small bead, held by light between two wells.
-611|Reading one bit from memory today costs about seven billion times more than that. So physics does not stop us from saving most of this energy.
-612|And the brain? At rest it uses about a fifth of the body's energy: about twenty watts, for eighty-six billion neurons. And its memory does not travel: a weight is kept where it is used.
-613|With this our journey is complete. We began with one neuron that gathers its evidence and decides. Then we taught it to correct its error, and built from it networks that saw, remembered and paid attention.
-614|Then our model wrote Arabic letter by letter. We saw machines think step by step, search before they answer, and draw. And today we saw how all of that runs on a phone.
-615|Close the notebook now. Three questions from memory.
-616|The first: why does the time of the layer hardly change when we give it ten letters together instead of one?
-617|The second: why does the damage grow four times every time we remove a bit from a weight?
-618|The third: why does the draft not change what the big model writes?
-619|If you can answer them in your own words, the lecture is yours. And if you stumble, you know which minute to go back to.
-620|The lecture's file has all the proofs, problems with their solutions, and five programs that reproduce every number we said today. After it comes a last video where we solve the problems together.
-621|This is the last lecture of the course. And the idea in everything we saw is one: a model measures its error, then corrects it. Thank you for your company. Goodbye.
+601|What do we want now? We lowered the bits that move for each letter. Do the laws of physics set a limit to this?
+602|In 1961, Rolf Landauer answered: yes. Erasing one bit gives the surroundings an amount of heat that is no less than a definite value.
+603|Why? Before erasing, the bit was zero or one, with equal probabilities. After it, it is always zero. Two states became one, so the entropy of the memory fell.
+604|The entropy of the memory and the surroundings together does not fall. So the entropy of the surroundings must rise by at least what was lost. This is:
+605|So the least heat for erasing a bit is Boltzmann's constant k, times the absolute temperature, capital T, times the logarithm of two. The logarithm comes from the two states that became one.
+606|This is:
+607|At room temperature it is about three times ten to the minus twenty-one joules. An experiment in 2012 came close to it: a small bead in water, held by light in a potential energy with two minima, so the bead is the bit.
+608|Reading a bit from memory in our table needs about seven billion times this value. So the laws of physics allow a large reduction.
+609|The brain is an example. It uses about a fifth of the body's energy at rest: about twenty watts, for eighty-six billion neurons. Its weights are the connections between its neurons. They are kept where they are used, so they do not move for every computation.
+701|This is the whole board. Let us return to our three questions.
+702|Where does the cost of a letter go? Most of it goes to moving the weights from memory, not to computing. Its physical meaning: moving a bit means charging a wire, and the energy grows with the length of the wire.
+703|How many bits does a weight need? ⟦END1⟧ Its physical meaning: the energy of a spring moved a little from its equilibrium position. It grows with the square of the displacement, so every bit we add divides it by four.
+704|How does the big one help the small, and the small help the big? The small learns the distribution of the big one. And the big one checks the draft of the small. Its physical meaning: acceptance and rejection that keep a distribution, like the Metropolis rule in the simulation of thermal systems.
+705|The idea that joins them is one law for the time of a letter: b times N, over eight times W times m. Each way today changed one of its symbols.
+706|In the ledger of debts: how does a big model run on a phone? Paid. And it is the last debt in the ledger.
+707|Answer from memory. We give the layer ten letters together instead of one. Why does its time hardly change?
+708|Because most of the time is the reading of the weights from memory. And it is one reading, for one letter or for ten.
+709|Why does the rise of the loss grow about four times, every time we remove a bit from the weight?
+710|Because the step Delta doubles, and the rise of the loss follows the square of Delta. The first term has mean zero.
+711|Why does the draft not change the distribution of what the big model writes?
+712|Because acceptance gives every letter the smaller of the two probabilities, and rejection adds what it lacks. So the sum is exactly the big model's probability.
+713|The lecture's file has all the proofs, problems with their solutions, and programs that repeat every number we measured today. After it comes a last video where we solve the problems together.
+714|This is the last lecture of the course. We began with one neuron, which adds up its inputs times its weights. Then we trained it with the gradient, and built from it networks that read images, then a transformer that wrote Arabic letter by letter.
+715|The idea in everything we saw is one: a model measures its error, then corrects its parameters. Thank you for your company. Goodbye.

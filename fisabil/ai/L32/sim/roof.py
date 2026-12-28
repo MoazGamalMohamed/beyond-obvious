@@ -1,4 +1,4 @@
-"""roof.py OUT.json : the wall of memory, measured on this computer.
+"""roof.py OUT.json : the limit of memory bandwidth, measured on this computer.
   W    : bytes per second that the processor reads from the main memory (the sum of a table of 512 MB)
   F    : operations per second on numbers already near the processor (a matrix of 4096 x 4096 times another)
   t(m) : one layer of n x n weights (n = 8192: 256 MB, larger than every cache) applied to m letters at once (m letters served by one reading)

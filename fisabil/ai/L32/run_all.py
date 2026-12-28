@@ -1,5 +1,5 @@
-"""run_all.py: the whole computer part of Lecture 32 in one run: the wall of memory on this computer, the weights rounded to few bits,
-a student taught by a teacher, a mixture of experts, a draft checked by the big model, figures, written notes.
+"""run_all.py: the whole computer part of Lecture 32 in one run: the limit of memory bandwidth on this computer, the weights rounded to few bits,
+a small model trained on the probabilities of a large one, a mixture of experts, a draft checked by the big model, figures, written notes.
    python run_all.py [OUT]            everything with the trained models kept in results/models (about an hour and a half on four cores)
    python run_all.py [OUT] models     the eight models themselves first, with the training of Lectures 24 and 27 (about two days on four cores), then everything
    python run_all.py [OUT] stored     no computing: figures and notes from the results kept in results/
@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); args = [a for a in sys.argv[1
 OUT = os.path.abspath(args[0] if args else 'out'); os.makedirs(OUT, exist_ok=True); SIM = lambda n: os.path.join(HERE, 'sim', n); IN = lambda n: os.path.join(OUT, n); py = sys.executable
 KEEP = ('roof', 'bits', 'teach', 'experts', 'draft')
 TRAIN = {'small': (2, 64, 4, 16000), 'mid': (4, 128, 4, 16000), 'big': (6, 256, 8, 16000), 'c1e14_L2d64': (2, 64, 2, 32013), 'c3e14_L3d96': (3, 96, 3, 31420),
-         'c1e15_L4d128': (4, 128, 4, 46232), 'c1e15_L4d192': (4, 192, 6, 21304), 'c3e15_L6d320': (6, 320, 10, 15859)}          # floors, arrow, heads, steps: as in Lectures 24 and 27
+         'c1e15_L4d128': (4, 128, 4, 46232), 'c1e15_L4d192': (4, 192, 6, 21304), 'c3e15_L6d320': (6, 320, 10, 15859)}          # layers, length of a vector, heads, steps: as in Lectures 24 and 27
 
 
 def run(title, *cmd, threads=4):
@@ -27,7 +27,7 @@ else:
     if models:
         M = IN('models'); os.makedirs(M, exist_ok=True); os.environ['MODELS'] = M
         for name, (L, d, h, steps) in TRAIN.items(): run('training ' + name, py, SIM('train.py'), Z, os.path.join(M, name + '.pt'), L, d, h, 128, steps, '1e-3', 32, 0)
-    run('the wall of memory (needs a quiet computer)', py, SIM('roof.py'), IN('roof.json'))
+    run('the limit of memory bandwidth (needs a quiet computer)', py, SIM('roof.py'), IN('roof.json'))
     run('weights rounded to few bits', py, SIM('bits.py'), Z, IN('bits.json'))
     run('a draft checked by the big model', py, SIM('draft.py'), Z, IN('draft.json'))
     run('a teacher and a student', py, SIM('teach.py'), Z, IN('teach.json'))

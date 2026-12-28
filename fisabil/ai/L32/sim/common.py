@@ -1,6 +1,6 @@
 """common.py: what the programs of Lecture 32 share.
-The letters of Arabic Wikipedia (38 signs, made by text.py exactly as in Lectures 24 and 27), the 200 exam pages that those lectures used,
-the trained models (results/models: the models of Lecture 24 and the best model of each size of Lecture 27), and the surprise in bits per letter."""
+The letters of Arabic Wikipedia (38 signs, made by text.py exactly as in Lectures 24 and 27), the 200 test windows that those lectures used,
+the trained models (results/models: the models of Lecture 24 and the best model of each size of Lecture 27), and the loss in bits per letter."""
 import json, math, os, numpy as np, torch, torch.nn.functional as F
 from gpt import GPT
 
@@ -13,12 +13,12 @@ enc = lambda s: [ABC.index(c) for c in s]; dec = lambda v: ''.join(ABC[i] for i 
 def letters(path): return np.load(path, mmap_mode='r')
 
 
-def pages(Z, n, lo, hi, seed):
-    """n pages of T + 1 letters from Z[lo:hi], their starts drawn by lot (the same rule as train.py)"""
+def windows(Z, n, lo, hi, seed):
+    """n windows of T + 1 letters from Z[lo:hi], with random starts (the same rule as train.py)"""
     g = np.random.default_rng(seed); return torch.from_numpy(np.stack([Z[i:i + T + 1] for i in g.integers(lo, hi - T - 1, n)]).astype(np.int64))
 
 
-def exam(Z, n=200): return pages(Z, n, len(Z) - 3_000_000, len(Z), 7)          # the 200 exam pages of Lectures 24 and 27: text that no model read
+def test_text(Z, n=200): return windows(Z, n, len(Z) - 3_000_000, len(Z), 7)          # the 200 test windows of Lectures 24 and 27: text that no model read
 
 
 def load(name, folder=MODELS):
@@ -32,13 +32,13 @@ def size(f): return sum(p.numel() for p in f.parameters())
 
 
 @torch.no_grad()
-def surprise(f, X, B=25):
-    """mean surprise in bits of the letter that came, over every place of the pages X (the exam of Lectures 24 and 27)"""
+def test_loss(f, X, B=25):
+    """test loss: mean of -log2 of the probability given to the true next letter, over every position of the windows X (the test text of Lectures 24 and 27)"""
     s = 0.
     for x in X.split(B): s += float(F.cross_entropy(f(x[:, :-1]).flatten(0, 1), x[:, 1:].flatten(), reduction='sum'))
     return s / (X[:, 1:].numel() * math.log(2))
 
 
 def probs(f, x):
-    """next-letter probabilities at every place of the pages x"""
+    """next-letter probabilities at every position of the windows x"""
     with torch.no_grad(): return torch.softmax(f(x[:, :-1]).float(), -1)

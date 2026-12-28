@@ -3,12 +3,12 @@ the small one (0.11 million) or the middle one (0.81 million) is the draft q: it
 a draft letter x is kept with chance min(1, p(x)/q(x)); at the first refusal a letter is drawn from max(0, p - q), normalised, and the round ends;
 if all gamma are kept, the same pass gives one more letter from p.
 Measured, each against its formula:
-  overlap  : sum_x min(p, q) = 1 - (total variation distance) on the exam text, and on the drafts of real runs
-  kept     : the share of draft letters kept in real runs                   against the mean overlap of the same places
+  overlap  : sum_x min(p, q) = 1 - (total variation distance) on the test text, and on the drafts of real runs
+  kept     : the share of draft letters kept in real runs                   against the mean overlap at the same positions
   per pass : letters written per pass of the big model, gamma = 1 ... 8      against (1 - alpha^(gamma+1)) / (1 - alpha), alpha = mean overlap
   exact    : the first two letters after a fixed beginning, 10^4, 10^5, 10^6 times   against p(x1) p(x2 | x1) exactly; the same for plain sampling from p
              and for a lazy rule (keep the draft letter when p(x) >= q(x), otherwise draw from p), which is NOT exact.
-             floor: the distance that N draws from the exact table itself show, from chance alone (mean of 20 tries)"""
+             floor: the distance that N draws from the exact table itself show, from the finite sample alone (mean of 20 tries)"""
 import json, math, sys, time, numpy as np, torch
 from common import *
 
@@ -50,12 +50,12 @@ def two(p1, q1, p2, q2, N, rule, rng):
 
 
 if __name__ == '__main__':
-    torch.set_num_threads(int(__import__('os').environ.get('OMP_NUM_THREADS', '4'))); Z = letters(sys.argv[1]); X = exam(Z); out = dict(gammas=GAMMAS); t0 = time.time()
+    torch.set_num_threads(int(__import__('os').environ.get('OMP_NUM_THREADS', '4'))); Z = letters(sys.argv[1]); X = test_text(Z); out = dict(gammas=GAMMAS); t0 = time.time()
     P, _ = load('big'); drafts = {n: load(n)[0] for n in ('small', 'mid')}
     pp = torch.cat([probs(P, x).double() for x in X.split(25)])
     for n, Q in drafts.items():
         qq = torch.cat([probs(Q, x).double() for x in X.split(25)]); ov = torch.minimum(pp, qq).sum(-1)
-        out[n] = dict(weights=size(Q), overlap_exam=float(ov.mean()), tv_exam=float(.5 * (pp - qq).abs().sum(-1).mean()), runs=[]); print(n, size(Q), 'overlap on the exam %.4f' % float(ov.mean()), flush=True)
+        out[n] = dict(weights=size(Q), overlap_test=float(ov.mean()), tv_test=float(.5 * (pp - qq).abs().sum(-1).mean()), runs=[]); print(n, size(Q), 'overlap on the test %.4f' % float(ov.mean()), flush=True)
         for gamma in GAMMAS:
             gen = torch.Generator().manual_seed(gamma); tot = dict(passes=0, prop=0, kept=0, over=0., letters=0)
             for k in range(PROMPTS):
