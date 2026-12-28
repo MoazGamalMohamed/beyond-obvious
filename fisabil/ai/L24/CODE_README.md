@@ -11,12 +11,12 @@ Needed: Python 3 with numpy, torch, matplotlib, pyarrow. No graphics card. The t
 
 | File | What it does | Numbers to change |
 |---|---|---|
-| sim/gpt.py | the machine of Lecture 23 (GPT-2 architecture) | V, T, d, h, L |
-| sim/train.py | one training: pages by lot, cross entropy, AdamW, warmup 300, cosine to 10 %, clipping at 1; snapshots of exam, start/inside, agreement, copy, writing | L d h T steps lr pages data (arguments) |
+| sim/gpt.py | the model of Lecture 23 (GPT-2 architecture) | V, T, d, h, L |
+| sim/train.py | one training: random samples of the text, cross-entropy, AdamW, warmup 300, cosine to 10 %, clipping at 1; along the way the test loss, first letter / inside a word, agreement, copying, generated text | L d h T steps lr batch data (arguments) |
 | run_all.py | the four trainings big, mid, small, little | RUNS |
-| sim/tables.py | Witten-Bell counting tables k = 0..6 on the same exam pages | k, letters counted |
-| sim/bench.py | the trained machines on the exam of Lecture 19 | windows |
-| sim/checks.py | first loss against the second-order formula, letters seen, cost 6ND, copy chance, ladder, memorizing | |
+| sim/tables.py | Witten-Bell counting models, k = 0..6 letters of context, on the same test text | k, letters counted |
+| sim/bench.py | the trained models on the test of Lecture 19 | windows |
+| sim/checks.py | first loss against the second-order formula, letters used, cost 6ND, copy chance, steps at which each counting model is passed, overfitting | |
 | sim/problems.py | the numbers of the solved problems, each from its definition, with a simulation for problem 3 | |
 | sim/pack.py | the numbers the board pages of the film need | |
 | notes/figs.py, notes/notes.tex | figures; the written lecture with proofs and solutions | |
@@ -26,8 +26,8 @@ Needed: Python 3 with numpy, torch, matplotlib, pyarrow. No graphics card. The t
 | Check | Expected | Got |
 |---|---|---|
 | first loss, log2 38 + var/(2 ln 2) | 5.35 | 5.37 |
-| share of text never asked, e^(-0.299) | 0.742 | 0.742 (simulated) |
+| share of the text never used, e^(-0.299) | 0.742 | 0.742 (simulated) |
 | H0, H1 of the two-symbol chain | 0.918, 0.667 | 0.918, 0.667 (counted) |
 | 6ND for GPT-3 against the paper | 3.14e23 | 3.15e23 |
-| big machine, exam of Lecture 19 | below the best table 2.171 | 1.96 bits |
-| little machine (1M letters) | exam rises after its best point | best 2.60 at step 3000, end 3.19 |
+| big model, test of Lecture 19 | below the best counting model 2.171 | 1.96 bits |
+| little model (1M letters) | test loss increases after its smallest value | best 2.60 at step 3000, end 3.19 |

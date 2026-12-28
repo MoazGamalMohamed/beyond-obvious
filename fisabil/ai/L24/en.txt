@@ -1,70 +1,75 @@
-1|This is the machine of the last lecture, and its weights are drawn by lot. We told it: write. And it wrote this.
-2|Then we gave it the Arabic encyclopedia, and let it learn for two and a quarter hours, on a free computer. And we told it once more: write.
-3|And it wrote this.
-4|Nobody taught it a single word. No spelling, no grammar, no meaning. We gave it letters only, and one question: what is the next letter?
-5|So we have three questions. How does the machine learn from nothing?
+1|We ask the model of the last lecture to generate text, before any training. Its weights are random, and it generates this.
+2|Then we train it on the text of Arabic Wikipedia, for two and a quarter hours, on an ordinary computer. And we ask once more.
+3|And it generates this.
+4|Most of its words are Arabic, and correct. We gave it no dictionary and no spelling rules. The training had one goal: to predict the next letter.
+5|So we have three questions. How do we train a language model from scratch?
 6|What does it learn first?
-7|And when does it memorize its lessons instead of learning from them?
-101|What do we want now? The whole training recipe, step by step. There is no secret in it.
-102|The encyclopedia is about two hundred and twenty million letters. We lock away the last three million for the exam, so the machine never sees them.
-103|We cut a page by lot, one hundred and twenty-nine letters. So it holds one hundred and twenty-eight lessons: every letter asks about the one after it. This is what the causal mask does.
-104|And we take thirty-two pages together, a mini-batch. So one step holds four thousand and ninety-six lessons.
-105|The loss is the mean surprise over these lessons, in bits. It is the cross entropy: how surprised the model is by the real text.
-106|Before any lesson, we compute what we must see. A machine that knows nothing gives the thirty-eight symbols one and the same probability. So its surprise is the logarithm of thirty-eight, to base two: five and a quarter.
-107|And our machine at the start gave five point four. A little more. Because weights drawn by lot lean a little towards some letters for no reason, and the calculation expects this excess. So the start is sound.
-108|Then the step: the derivative by backpropagation, then Adam, with weight decay. We know all of them already.
-109|What is new is three things. The first: the learning rate starts small, and grows over three hundred steps. Because Adam does not yet know the size of the derivatives, so its first steps are blind. Its name is:
-9109|Warmup.
-110|The second: after the warmup, the rate comes down along half a wave of the cosine, to a tenth of its value. Large steps for the journey, and small ones for the arrival.
-9110|Cosine decay.
-111|The third: if the arrow of the gradient grows longer than one, we shorten it to one, and keep its direction. This is gradient clipping. So one strange batch does not throw the machine far away.
-9111|Gradient clipping.
-112|Sixteen thousand steps, that is sixty-five million lessons. Less than a third of the encyclopedia. So on average the machine does not see a letter even once.
-201|What do we want now? To see what it learns first.
-202|In Lecture nineteen, we built tables that count. A table that does not look at the past, then a table that looks at one letter, then at two letters, up to six letters.
-203|We give them the same exam, with the very same letters. So they become steps on the wall. Every step is one more letter of the past.
-204|And now we let the machine loose on the stairs. After thirty steps, it has passed the first step. It knows which letters are more frequent.
-205|After three hundred, the second. After eight hundred, the third. Then one thousand six hundred, then three thousand six hundred. And at six thousand, it has passed all the tables.
-206|Look at the order. It did not skip a single step. It climbed the same stairs that we climbed by counting, step by step: the near letter first, then the farther one.
-214|And we listen to it as it climbs. We throw the very same dice every time, so nothing changes but what it has learned.
-215|At the start: a soup of letters. After thirty steps: the spaces between the words appeared. After three hundred: the Arabic "the", and syllables that can be pronounced.
-216|After one thousand six hundred: short words, and correct. And after three thousand six hundred, the very same line became: "as was published in Damascus"!
-207|And at the end: two bits a letter. And on the exam of Lecture nineteen, less than the best table, and less than the best network there. Although it saw about two thirds of what they saw.
-208|We split the surprise in two. The first letter of a word, and the letters inside it.
-209|Inside the word, after the first steps, the surprise came down from four point four to two bits. At the start of the word, only from four to three.
-210|Why? Inside the word, the question is a question of spelling. But its start is the choice of the next word. And that choice needs meaning. So spelling comes before meaning.
-211|And a question that nobody taught it. The city is beautiful, and the house is beautiful. Does it put the feminine ending when the noun is feminine?
-212|We ask it with sixteen feminine nouns, sixteen masculine ones, and eight adjectives. At the start: half of the answers are right, because it always puts the space.
-213|After four thousand steps, about nine out of ten are right. And at the end, ninety-five out of a hundred. It learned agreement in gender, from the examples alone.
-301|What do we want now? To know when the machine memorizes instead of learning.
-302|The same machine, and the same recipe. But we gave it only one million letters. So it saw every letter thirty-three times.
-303|At the start, the two curves go together, as we saw. And at three thousand steps, the exam is at its best: two point six bits.
-304|Then they part. The lessons keep coming down to one point four bits, and the exam climbs to more than three. It is overfitting, which we saw in Lecture ten.
-305|And at the end, it became worse than a table that counts in the very same million. Four million weights, memorizing a million letters.
-306|The cure is known. To stop at the best exam, as we learned. Or, and this is better, to give it more text.
-307|And in our big training, the two curves never parted. Because nearly every page is new. So the lesson itself is an exam.
-308|In fact the exam is a little easier than the lessons. It comes from the end of the encyclopedia, and the texts at its end seem to be easier. What matters is that the two curves come down together.
-401|What do we want now? To know what size gives us.
-402|Three machines, the same letters, and the same steps. About one hundred thousand weights, then eight hundred thousand, then four million eight hundred thousand.
-403|The smallest stopped at two point six bits, the middle one at two point three, and the largest at two bits.
-404|From the same letters, the largest took more. And every time we multiply the weights by six or seven, the line comes down by a slightly smaller piece. Is there a law for this? That is the question of Lecture twenty-seven.
-405|And the cost? The largest needed about two thousand million million arithmetic operations. Six times the weights times the lessons: two going forward, and four coming back. Two and a quarter hours on an ordinary computer.
-501|What do we want now? To be fair.
-502|In Lecture twenty-two, we saw the induction head: a head that copies what came after the first time. So we test our machine. Twenty-four letters drawn by lot, then we repeat them.
-503|If it copied, it would get the whole second copy right. By guessing, it gets one in thirty-six right. It got about three times the guess. That is, less than nine out of a hundred. There is the beginning of copying in it, but not copying.
-504|And what it writes is correct words, and sentences without meaning. Spelling has come, and meaning has not come yet.
-505|And then it throws dice at every letter. So how do we tune these dice, to make it bolder or more careful?
-601|This is the whole board. And we return to our three questions.
-602|How does the machine learn from nothing? With one question repeated millions of times: what is the next letter? With warmup, coming down along the cosine, and clipping the derivative.
-603|What does it learn first? The near before the far. Step by step, and spelling before meaning.
-604|And when does it memorize? When the text is little and the weights are many. Then the two curves part.
-605|And the thread that ties them: the text itself is the teacher. Every letter is a question and an answer. And the machine takes from it what it can carry, the nearest first.
-606|We open the ledger of debts. Who teaches the machine? Paid: the text itself. And a debt that waits: how do we tune the dice?
-607|Close the notebook now. Three questions from memory.
-608|The first: why is the loss at the start close to five and a quarter?
-609|The second: why does the surprise inside the word come down faster than the surprise at its start?
-610|The third: what makes the exam curve climb, and the lessons curve come down?
-611|If you answered them in your own words, the lecture is yours. And if you stumbled, you know which minute to go back to.
-612|In the file of the lecture are all the proofs, problems with their solutions, and the whole training program, that you can run on your own computer.
-613|In the next lecture: the dice, and temperature.
-614|And until then, when you read a book, guess the next letter before you see it. And you will find where the hard part is: at the start of the word. Goodbye.
+7|And when does it memorize the training text, without getting better on new text?
+101|What do we want now? The complete training method, step by step. We start with the data.
+102|The text has about two hundred and twenty-two million letters. We keep the last three million for the test, and never train on them.
+103|We choose a random position and take one hundred and twenty-nine letters from there. They hold one hundred and twenty-eight training examples: at each letter we predict the next. And the causal mask keeps it from leaking into the input.
+104|We take thirty-two texts together, a mini-batch. So one training step has four thousand and ninety-six examples.
+105|Then the loss. For each example, we take the probability that the model gave to the correct letter, and compute minus its logarithm: the surprise, in bits. The loss is its average, called the cross-entropy.
+113|It has a meaning we know from Lecture Nineteen: the number of bits per letter when we compress the text with this model. The better the prediction, the smaller the file.
+106|Before training, we compute the loss we expect. The weights are random, so the probabilities are close to equal: one over thirty-eight for each sign of the vocabulary. And the logarithm of thirty-eight to the base two is five and a quarter.
+107|We measure: about five and four tenths. The excess is about a tenth of a bit, because the scores are not exactly equal. In the lecture file we prove that it equals the variance of the scores over twice the natural logarithm of two. So the program starts as we expect.
+108|Then the training step. Backpropagation gives the gradient, and the Adam method changes the weights, with weight decay. All of these are from earlier lectures.
+109|The learning rate has a schedule with two parts. In the first three hundred steps it increases from a small value, because the two averages of Adam come from few steps, so their noise is large. This is called warmup.
+110|Then it decreases along half a period of the cosine, down to a tenth of its value. A large step decreases the loss faster at the start; a small one reduces the gradient noise at the end.
+111|If the length of the gradient vector is more than one, we divide the vector by its length. Its direction stays, and its length becomes one. This is the gradient clipping of Lecture Eighteen, so one unusual batch does not change the weights much.
+112|We repeat for sixteen thousand steps. That is sixty-five million examples, three tenths of the text.
+114|Because the positions are random, some letters are repeated and others are never used. So the number of times a letter is used follows the Poisson distribution. The probability of zero is e to the minus three tenths.
+115|So we never train on seventy-four per cent of the letters. Almost every batch is new text. We will need this result.
+201|What do we want now? To know what the model learns first. And we need something to compare it with.
+202|In Lecture Nineteen we computed the probabilities by counting. A model without context, which knows only how frequent the letters are. Then a model whose context is one letter, then two, up to six.
+203|Each model has its loss on the same test text. So we have seven horizontal lines: from four and four tenths without context, to two and two tenths with six letters.
+204|Now the loss of our model during training. After thirty steps it is below the first line. So it knows how frequent the letters are.
+205|After three hundred, below the second. After eight hundred, below the third. Then one thousand six hundred, then three thousand six hundred. And after six thousand, below all of them.
+206|Why in this order? Look at the distance between the lines. The first previous letter decreases the loss by sixty-five hundredths of a bit. The sixth letter, by only five hundredths.
+217|So the near context carries most of the information, and gradient descent first removes the large part of the loss. But this compares losses. It is not a proof that the model uses the same number of letters.
+214|And we read what it generates during training, with the same random numbers every time. So the difference comes from the weights alone.
+215|Before training: random letters. After thirty steps, the spaces appeared. After three hundred, alif and lam appeared, and syllables one can pronounce.
+216|After one thousand six hundred, words appeared, short and correct. And after three thousand six hundred, the beginning of a sentence: as was published in Damascus.
+207|In the end, two bits per letter. On the test of Lecture Nineteen, its loss is below the best counting model and below the best network there, although its examples are about two thirds of theirs.
+208|We split the loss into two parts: the surprise of the first letter of a word, and the surprise of the letters after it, inside the word.
+209|Inside the word, the surprise decreased from four and four tenths to about two bits. At the first letter, from about four to only three.
+210|Because completing a word needs spelling. But the first letter is the choice of the next word, and this depends on the meaning, and on a longer context.
+211|We test a rule of grammar. We say: the city is beautiful, with the ending ta marbuta; and the house is beautiful, without it. Does the model put this ending after the adjective when the noun is feminine?
+212|Sixteen feminine nouns and sixteen masculine ones, with eight adjectives. We look at which has the larger probability: the ta marbuta or the space. In the first four hundred steps, half of the answers are correct, because it chooses the space every time.
+213|Then the accuracy increases, with fluctuations, and reaches ninety-five per cent. So it learned gender agreement in this construction from the text alone.
+301|What do we want now? To know when the model memorizes the training text.
+302|We train the same model with the same method, on only one million letters. In eight thousand steps we use each letter thirty-three times on average.
+303|At first, the training loss and the test loss decrease together. After three thousand steps, the test loss reaches its lowest value: two and six tenths bits.
+304|Then the training loss keeps decreasing, to one and four tenths bits, and the test loss increases to more than three. This is the overfitting of Lecture Ten.
+309|How do we know that it is memorization? What is useful in every text decreases both losses. What decreases only the training loss is specific to this text. The difference between them at the end is about one and eight tenths bits.
+305|In the end, its loss is larger than that of a counting model made from the same million. About five million weights, for only one million letters.
+306|The remedy is one of two. Early stopping, at the lowest test loss. Or a larger text, which is better.
+307|In our first training, on the large text, the two losses kept decreasing together to the end. Because almost every batch is new text, as we computed. So memorizing does not help.
+308|And here the test loss is slightly smaller than the training loss! The reason seems to be that the end of the text, which is the test, is easier to predict.
+401|What do we want now? To know how the number of weights affects the loss.
+402|Three models, with the same text and the same number of steps. The first has about one hundred thousand weights. The second, eight hundred thousand. The third, four million eight hundred thousand.
+403|The loss of the first: two and sixty-five hundredths bits. The second: two and twenty-eight hundredths. The third: two bits.
+404|We multiplied the number of weights by about seven, and the loss decreased. Then we multiplied it by about six, and it decreased again, but less. Is there a law for this? That is the subject of Lecture Twenty-Seven.
+405|How many arithmetic operations do we need? In each example, each weight takes two operations in the forward pass: a multiplication and an addition. And four in the backward pass. So the total is six, times the number of weights, times the number of examples.
+406|About two thousand million million operations. The computer did them in two and a quarter hours.
+407|We apply the rule to GPT-3: one hundred and seventy-five billion weights, and three hundred billion examples. The result agrees with the published number. And our computer, at this speed, would need about forty-three thousand years!
+501|What do we want now? To measure what this model cannot do.
+502|In Lecture Twenty-Two we studied the induction head: it looks for an earlier position of the same token, and copies what came after it. So we choose twenty-four random letters, then write them a second time.
+503|A model that copies perfectly predicts the whole second time after its first letter. A random choice is right one time in thirty-six, less than three per cent. Our model: eight and a half per cent. The beginning of copying, no more.
+504|And the text it generated: most of its words are correct, but its sentences have no understandable meaning. Its context window is one hundred and twenty-eight letters, only about twenty-two words.
+505|One question remains. The model gives probabilities, and we choose the letter at random with them. Would it be better to choose the largest probability always?
+601|This is the whole board. We return to our three questions.
+602|Training from scratch. Random examples from the text, and the loss is bits per letter. The physical meaning of the start: equal probabilities, that is, the largest entropy.
+603|What does it learn first? How frequent the letters are, then the effect of the near context, then of the farther one. Its physical meaning: what a previous letter adds becomes smaller with distance.
+604|When does it memorize? When the text is small and the weights are many. Then the training loss decreases and the test loss increases. Its physical meaning: more degrees of freedom than measurements.
+605|The idea that ties this together: the text itself gives the input and the target. So every letter is a training example, and we need no human to write the answers.
+606|In the ledger of debts: how does the model learn the language from the text alone? Paid. And a new debt: how do we choose the next letter from the probabilities? For Lecture Twenty-Five.
+607|Answer from memory. Why does the loss start close to five and a quarter?
+608|Because random weights give probabilities that are close to equal. And the logarithm of thirty-eight to the base two is five and a quarter.
+609|Why does the surprise decrease more inside a word than at its first letter?
+610|Because the previous letters of the word determine how it is completed. The first letter is the choice of a new word.
+611|And how do we recognize overfitting?
+612|The training loss decreases, and the test loss increases. The remedy is a larger text, or early stopping.
+613|With the lecture comes its file: all the proofs, the complete training program, and the problems with their solutions. Change the number of layers, and train your own model on your computer.
+614|In the next lecture, we choose the next letter from the probabilities. And we meet temperature once more.
+615|Until then, cover a line in a book and uncover it letter by letter, predicting the next one each time. Notice where you are wrong more often: at the first letter of a word, or inside it? Until we meet.
