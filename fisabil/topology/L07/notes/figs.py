@@ -61,7 +61,7 @@ a.set(xlabel=r'$\delta$', ylabel=r'$C$', xlim=(-6, 6), ylim=(-1.35, 2.1), xticks
 b.plot(X, 2 * np.min([abs(X / 2 + 2), abs(X / 2), abs(X / 2 - 2)], 0), c=G, lw=1.3, label=r'$2\,|\mathbf{d}|$ at $\sin k_x=\sin k_y=0$'); b.plot(D[::6], g[::6], 'o', c=O, label='smallest gap on a net', **PT); b.set(xlabel=r'$\delta$', ylabel=r'$\Delta$', xlim=(-6, 6), ylim=(0, 3), xticks=range(-6, 7, 2)); b.legend(loc='upper left')
 z = q['push']['0']; x, F, u = np.array(z['kx']) % (2 * pi), np.array(z['F']), np.array(z['push']); j = int(np.argmax(F.max(0))); o = np.argsort(x); c.plot(x[o], F[o, j], c=G, lw=1.3, label=f'${CF}$'); c.plot(x[o][::4], u[o, j][::4], 'o', c=B, label="push / $\\hbar\\dot k_x$, Schrödinger's equation", **PT); c.set(xlabel=r'$k_x$', ylabel=f'${CF}$', xlim=(0, 2 * pi), ylim=(-1.2, 8.2), xticks=[0, pi, 2 * pi], xticklabels=['0', r'$\pi$', r'$2\pi$']); c.xaxis.set_minor_locator(plt.NullLocator()); c.legend(loc='upper center'); save(f, 'source')
 
-# 7. the price: metric against number, the empty disc, the ceiling of the gap
+# 7. what the number requires: metric against number, the empty disc, the ceiling of the gap
 q = J('price'); f, (a, b, c) = frame(3, 9.8, side='rrr'); z = np.array(q['bound']); rng = np.random.default_rng(1); g = np.array([0, 3.6])
 for l, d, m in ((2, B, 'o'), (3, O, 's'), (4, P, '^')): w = z[z[:, 0] == l]; a.plot(abs(w[:, 2]) + rng.uniform(-.16, .16, len(w)), w[:, 3], m, c=d, label=f'{l} levels', **{**PT, 'ms': 4.4})
 a.plot(g, g, c=G, lw=1.4); a.set(xlabel=r'$|C|$', ylabel=r'$\int\!\!\int(g_{xx}+g_{yy})\,dk_x\,dk_y/2\pi$', xlim=(-.3, 3.4), ylim=(0, 13.5), xticks=[0, 1, 2, 3]); a.xaxis.set_minor_locator(plt.NullLocator()); a.legend(loc='upper right', bbox_to_anchor=(1.0, .92))

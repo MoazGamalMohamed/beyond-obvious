@@ -29,7 +29,7 @@ q = J('bound'); f, (a, b) = frame(2, 6.4); f.subplots_adjust(hspace=.28); z = np
 a.set(xlim=(8, 1100), ylim=(0, 9), xlabel=r'$t$', ylabel=r'$E/4\pi J$ and $|Q|$'); a.legend(loc='upper right')
 z = np.array(q['size']); X = np.geomspace(1.3, 40, 200); b.semilogx(X, 1 - q['c'] / X ** 2, c=K, lw=1.2, label=r'$1-a^2/6\lambda^2$'); b.semilogx(z[:, 0], z[:, 1], 'o', c=B, label='lattice', **PT); b.axhline(1, c=O, ls='--', lw=1.2, label='smooth arrows'); b.set(xlim=(1.3, 40), ylim=(.9, 1.022), xlabel=r'$\lambda/a$', ylabel=r'$E/4\pi J$'); b.set_xticks([2, 4, 8, 16, 32], ['2', '4', '8', '16', '32']); b.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter()); b.legend(loc='lower right'); save(f, 'bound')
 
-# 3. which state is cheapest: lines = continuum, points = arrows on the lattice
+# 3. which state has the lowest energy: lines = continuum, points = arrows on the lattice
 q = J('phases'); R, C = np.array(q['rows']), np.array(q['line']); f, (a,) = frame(1, 3.9); h = np.linspace(0, 1, 200); k, u = R[:, 1] < -1e-3, C[:, 1] < 0
 a.plot(C[u, 0], C[u, 1], c=P, lw=1.3); a.plot(R[k, 0], R[k, 1], 's', c=P, label='screw', **PT); a.plot(np.append(C[:, 0], q['continuum'][1]), np.append(C[:, 2], 0), c=B, lw=1.3); a.plot(R[:, 0], R[:, 2], 'o', c=B, label='skyrmion lattice', **PT); a.plot(h, -(1 - h) ** 2 / 2, c=G, ls='--', lw=1.3, label=r'cone, $-(1-B/B_D)^2/2$'); a.axhline(0, c=K, lw=1, ls=':', label='all arrows up')
 a.set(xlim=(.08, .95), ylim=(-.44, .03), xlabel=r'$B/B_D$', ylabel=r'$\mathcal{E}\,J/D^2$'); a.legend(loc='lower right'); save(f, 'phases')

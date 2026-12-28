@@ -15,8 +15,8 @@ def run(title, *cmd, cwd=None):
 J = lambda n: os.path.join(OUT, n + '.json')
 STEPS = (('cooper', 'two electrons with a weak attraction, above a full sea and in empty space: is there a bound pair? Then the gap of all pairs together'),
          ('core', 'the free energy of the pairs, at rest and in motion: what is left of it near the critical temperature?'),
-         ('grain', 'a piece of metal with a fixed number of electrons, solved with all its states: what does one more electron cost?'),
-         ('lead', 'the lead crystal of Paris: the price of the lonely electron at every temperature, beside the measured voltages'),
+         ('grain', 'a piece of metal with a fixed number of electrons, solved with all its states: how much energy does one more electron need?'),
+         ('lead', 'the lead crystal of Paris: the free energy of the lonely electron at every temperature, beside the measured voltages'),
          ('dots', 'two rooms with a bridge and a bank between them, for all heights of the two rooms'),
          ('knob', 'three rooms, the middle one on a superconductor: one knob that makes the bridge and the bank equal'),
          ('peak', 'the current that a wire at each room measures, from the matrix of the whole device'),

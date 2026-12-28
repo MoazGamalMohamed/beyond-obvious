@@ -1,8 +1,8 @@
 """count.py OUT.json : how often the arrow of the plane superconductor p + ip covers the ball, against the height mu of the sea (rooms on a square, bridge t = 1, strength of the bank D = 1)
 
-A pair of rooms k, -k has the matrix [[e, 2 D (sin kx + i sin ky)], [conj., -e]] with e = -2 t (cos kx + cos ky) - mu ; price E = its upper level.
+A pair of rooms k, -k has the matrix [[e, 2 D (sin kx + i sin ky)], [conj., -e]] with e = -2 t (cos kx + cos ky) - mu ; excitation energy E = its upper level.
 number   the number of the lower level from the phases round small squares of the zone (the method of Lecture 13); the program knows no formula for it
-price    the smallest price in the whole zone
+energy   the smallest excitation energy in the whole zone
 shapes   the same attraction V, once with pairs of the shape g = sqrt 2 cos(alpha) and once with g = e^{i alpha} (mean of |g|^2 is 1): the equation of the bank, 1 = N0 V <|g|^2 asinh(w / D |g|)>, is solved for D,
          then the energy won, the sum of (E - |e|) over the layer minus D^2 / V, is added up; ratio of the two against 2 / e"""
 import json, sys
@@ -32,6 +32,6 @@ if __name__ == '__main__':
     for m in M:
         C.append(None if min(abs(m - z) for z in (-4, 0, 4)) < 1e-9 else number(lower(m)[1])); P.append(float(lower(m, 240)[0].min()))
     fine = np.linspace(-6, 6, 241); F = [float(lower(m, 120)[0].min()) for m in fine]; w = [abs(c - round(c)) for c in C if c is not None]
-    print('number of the lower level:', [(float(m), None if c is None else round(c)) for m, c in zip(M, C)][::4], 'farthest from a whole number %.1e' % max(w), '; price zero at mu =', [float(m) for m, p in zip(M, P) if p < 1e-9])
+    print('number of the lower level:', [(float(m), None if c is None else round(c)) for m, c in zip(M, C)][::4], 'farthest from a whole number %.1e' % max(w), '; energy zero at mu =', [float(m) for m, p in zip(M, P) if p < 1e-9])
     G = [(v, *shape(lambda a: np.sqrt(2) * np.cos(a), v), *shape(lambda a: np.ones_like(a), v)) for v in (.5, .3, .2)]; R = [[v, d1 / d2, w1 / w2] for v, d1, w1, d2, w2 in G]; print('cos(alpha) against e^{i alpha}: (N0 V, ratio of the banks, ratio of the energies won):', np.round(R, 4).tolist(), '; formulas %.4f, %.4f' % (np.sqrt(2 / np.e), 2 / np.e))
-    json.dump(dict(mu=M.tolist(), number=[None if c is None else round(c) for c in C], worst=max(w), fine=fine.round(4).tolist(), price=np.round(F, 5).tolist(), shapes=R), open(sys.argv[1], 'w'))
+    json.dump(dict(mu=M.tolist(), number=[None if c is None else round(c) for c in C], worst=max(w), fine=fine.round(4).tolist(), energy=np.round(F, 5).tolist(), shapes=R), open(sys.argv[1], 'w'))

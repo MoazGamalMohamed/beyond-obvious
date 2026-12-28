@@ -27,7 +27,7 @@ Needed: Python 3 with numpy, scipy, matplotlib. For the PDF also XeLaTeX (the Ar
 
 Notation is the one of the notes: alpha the direction of the arrow between two particles, or of a momentum; n the number of its half turns; mu the height of the sea of electrons above its bottom (E_F when it is deep), t the bridge between neighbouring rooms, Delta (D and D0 in the programs) the strength of the bank of pairs;
 M the number of turns of the phase of the pairs round a core, j the number of a level, hbar omega_0 the step of the ladder; gamma_1, gamma_2, ... the halves, P = - i gamma_1 gamma_2 the parity of a pair, U_i = (1 + gamma_i gamma_(i+1)) / sqrt 2 the exchange of two neighbours; X, Y, Z the three components of the arrow of four halves;
-d the distance of two vortices, xi the length over which their common price E_1 dies out; tau the duration of an exchange, W the height of a closed room; q the number of eighth turns, N_q the number of turns that they reach.
+d the distance of two vortices, xi the length over which their common energy E_1 dies out; tau the duration of an exchange, W the height of a closed room; q the number of eighth turns, N_q the number of turns that they reach.
 Energies are in units of t = 1 (ladder.py: of E_F), times in units of hbar / t.
 
 The theorems of the notes appear in the comparison, never in the calculation. dance.py adds up small angles and does not know that their sum is a whole number. vortex.py and gates.py know the rooms, the bridges and the bank; they know no signs and no rule of exchange. group.py knows only places and signs, and counts. readings.py throws dice for the results.
@@ -43,7 +43,7 @@ The theorems of the notes appear in the comparison, never in the calculation. da
 | ladder.py: first step of the ladder at Delta_0 = E_F / 4, in units of E_F | 0.0615 | 0.0638 |
 | ladder.py: smallest level for M = 0 and 2; for M = 1 | below 1e-4; half a step | 0; half a step |
 | vortex.py: signs of the two halves after half a turn; after a full turn | +1, -1; -1, -1 | +1, -1; -1, -1 |
-| vortex.py: length over which the common price dies out, in rooms | 1.44 | |
+| vortex.py: length over which the common energy dies out, in rooms | 1.44 | |
 | gates.py: largest distance of a component of the arrow from the rule, twelve braids | 4e-3 | 0 |
 | gates.py: farthest arrow after sixty dances of a trembling hand, in degrees: braid; ordinary arrow | below 0.1; 30 | 0; follows the hand |
 | group.py: number of maps for 4, 6, 8 halves | 192, 23040, 5160960 | 2^(L-1) L! |

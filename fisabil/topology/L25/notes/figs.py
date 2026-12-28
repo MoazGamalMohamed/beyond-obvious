@@ -2,8 +2,8 @@
    python figs.py SIMDIR OUTDIR
 Symbols are those of the notes: T (temperature), T_c (temperature below which lead is a superconductor), U_1, U_2, U_3 (the three waits between four peaks of current, in volts), dE (difference of two waits that follow each other, as an energy), Delta (energy that joins an empty place and a pair; Delta(T) at the temperature T, Delta_0 at zero),
 E_b (binding energy of a pair), w (width of the layer of places that attract), V (attraction between two places), N_0 (places per energy and arrow at the surface of the sea), N_e (number of electrons), N (number of rooms), d (distance of two levels), p (energy of N_e electrons against the mean of its neighbours N_e - 1 and N_e + 1),
-F (free energy per place), mu_1, mu_2, mu_j, mu (what an electron gains when it lives in a room), t (bridge between two rooms), E_even, E_odd (lowest energies with an even and with an odd number of electrons), E_1 (price of one more electron: the difference of the two), G (conductance at the voltage U), U_p (voltage of the peak),
-n_j (chance that room j is occupied; delta n_j = change of it by one more electron), W (width of the random mu_j), B (magnetic field), B_c (field at which the condition of the wire is met), x (place along the wire of length L), a^2 and b^2 (density of the left and of the right half), varphi (difference of the phases of two banks), t_w (weak bridge between two chains), r = mu / 2t, delta (lowest price of the level of an ordinary junction), omega (speed at which varphi turns), P (chance that the level jumps to its partner)."""
+F (free energy per place), mu_1, mu_2, mu_j, mu (what an electron gains when it lives in a room), t (bridge between two rooms), E_even, E_odd (lowest energies with an even and with an odd number of electrons), E_1 (energy of one more electron: the difference of the two), G (conductance at the voltage U), U_p (voltage of the peak),
+n_j (chance that room j is occupied; delta n_j = change of it by one more electron), W (width of the random mu_j), B (magnetic field), B_c (field at which the condition of the wire is met), x (place along the wire of length L), a^2 and b^2 (density of the left and of the right half), varphi (difference of the phases of two banks), t_w (weak bridge between two chains), r = mu / 2t, delta (lowest energy of the level of an ordinary junction), omega (speed at which varphi turns), P (chance that the level jumps to its partner)."""
 import os, sys, json, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, matplotlib.ticker; from matplotlib.colors import LinearSegmentedColormap
 SIM, OUT = sys.argv[1], sys.argv[2]; B, O, G, K, P, S, Y = '#0b5fa5', '#c4470f', '#17845a', '#222222', '#7a4fa3', '#8a9299', '#a8761a'; J = lambda n: json.load(open(f'{SIM}/{n}.json')); PI = np.pi
 MEAS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sim', 'measured.json')))['lead']
@@ -26,7 +26,7 @@ def save(f, name): f.savefig(f'{OUT}/{name}.pdf', dpi=400); f.savefig(f'{OUT}/{n
 def ten(x, axis='y'): getattr(x, axis + 'axis').set_minor_formatter(matplotlib.ticker.NullFormatter())
 
 
-# ---- 1: the lead crystal of Paris: the three waits; the difference of two waits and the price from the theory
+# ---- 1: the lead crystal of Paris: the three waits; the difference of two waits and the free energy from the theory
 L = J('lead'); f, a = frame(2, 6.6, gap=.12); x = a[0]; T = MEAS['T']
 for k, c, m, n, h in (('odd1', B, 'o', '$U_1$', .4866), ('even', O, 's', '$U_2$', .5445), ('odd2', G, '^', '$U_3$', .4975)): x.plot(T, MEAS[k], c=c, lw=.8, zorder=1); x.plot(T, MEAS[k], c=c, marker=m, **PT); x.text(3.35 if k != 'even' else 3.3, h + (.0065 if k == 'odd2' else .0075 if k == 'even' else -.008), n, color=c, ha='center', va='center')
 x.axvline(MEAS['Tc'], c=K, lw=.8, ls=DOT); x.set(xlim=(0, 9.5), ylim=(.47, .56), ylabel='wait (V)'); x.set_xticklabels([]); x.text(7.35, .475, '$T_c$')
@@ -37,9 +37,9 @@ x.set(xlim=(0, 9.5), ylim=(-.6, 5.9), xlabel='$T$ (K)', ylabel=r'$\delta E$ (meV
 C = J('cooper'); r = np.array(C['bind']); f, a = frame(2, 6.2, gap=.30); x = a[0]; g = np.linspace(.09, .55, 200); x.plot(g, 2 / (np.exp(2 / g) - 1), c=B, zorder=1); x.plot(r[:, 0], r[:, 1], c=B, marker='o', **PT); x.set(yscale='log', xlim=(.08, .55), ylim=(1e-10, 1), xlabel='$N_0V$', ylabel='$E_b/w$'); x.yaxis.set_major_locator(matplotlib.ticker.LogLocator(10, numticks=6)); ten(x); x.text(.33, 1e-6, 'above a full sea', color=B, ha='center')
 r = np.array(C['free']); x = a[1]; x.plot(r[:, 0], r[:, 1], c=O, lw=.8, zorder=1); x.plot(r[:, 0], r[:, 1], c=O, marker='s', **PT); x.axvline(1, c=K, lw=.8, ls=DOT); x.set(xlim=(.4, 2.1), ylim=(-.02, .42), xlabel='$N_0V$', ylabel='$E_b/w$'); x.text(.72, .05, 'no pair', ha='center'); x.text(1.33, .24, 'in empty space', color=O, ha='center'); mark(a); save(f, 'cooper')
 
-# ---- 3: the box of pairs: price of every number of electrons
+# ---- 3: the box of pairs: extra energy of every number of electrons
 g = J('grain'); f, a = frame(1, 3.5); x = a[0]
-for k, c, m, n in (('strong', O, 's', r'$V/d=1$'), ('weak', B, 'o', r'$V/d=0.45$'), ('normal', S, '^', r'$V=0$')): x.plot(g[k]['N'], g[k]['price'], c=c, lw=.8, zorder=1); x.plot(g[k]['N'], g[k]['price'], c=c, marker=m, label=n, **PT)
+for k, c, m, n in (('strong', O, 's', r'$V/d=1$'), ('weak', B, 'o', r'$V/d=0.45$'), ('normal', S, '^', r'$V=0$')): x.plot(g[k]['N'], g[k]['extra'], c=c, lw=.8, zorder=1); x.plot(g[k]['N'], g[k]['extra'], c=c, marker=m, label=n, **PT)
 x.axhline(0, c=K, lw=.6, ls=DOT); x.set(xlim=(6.4, 17.6), ylim=(-7.4, 8.6), xlabel='$N_e$', ylabel='$p/d$'); x.set_xticks(range(7, 18, 2)); x.xaxis.set_minor_locator(matplotlib.ticker.MultipleLocator(1)); x.legend(ncol=3, loc='upper center', columnspacing=1.2, handletextpad=.3); save(f, 'grain')
 
 # ---- 4: the bowl of the free energy; the depth against the short formula
@@ -64,7 +64,7 @@ for k, c, n in (('none', K, r'$\mu_1=\mu_2=0$'), ('one', B, r'$\mu_2=40\ \mu\mat
 x.set(xlim=(-100, 100), ylim=(0, .8), xlabel=r'$U$ ($\mu$V)', ylabel=r'$G$ ($e^2/h$)'); x.legend(loc='upper right', handlelength=1.4, borderaxespad=.3)
 H = J('dots')['touch']; m = np.array(H['mu']); x = a[1]; x.plot(m, H['formula'], c=O, zorder=1); x.plot(m[::3], np.array(H['both'])[::3], c=O, marker='s', **PT); x.plot(m[::3], np.array(H['one'])[::3], c=B, marker='o', **PT); x.axhline(0, c=B, lw=1, zorder=1); r = np.array(Q['split']) / Q['t']; x.plot(r[:, 0], r[:, 1], c=K, marker='x', ls='', ms=6, mew=1.3); x.set(xlim=(0, 2.08), ylim=(-.12, float(max(H['formula'])) * 1.12), xlabel=r'$\mu/t$', ylabel=r'$U_p/t$'); x.text(.62 * m.max(), .2, r'one room: $\mu_2=\mu$', color=B, ha='center'); x.text(.42 * m.max(), .62 * max(H['formula']), r'both: $\mu_1=\mu_2=\mu$', color=O, ha='center'); mark(a); save(f, 'peak')
 
-# ---- 7: the chain: what one more electron changes in every room; the price against the length; the price against mu
+# ---- 7: the chain: what one more electron changes in every room; E_1 against the length; E_1 against mu
 h = J('chain'); f, a = frame(3, 9.0, gap=.33); x = a[0]; j = np.arange(1, 13)
 for k, c, m, n, y in (('no halves', O, 's', r'$\mu=3t$', 4.2e-1), ('push', G, '^', r'$\mu=0.8t$, neighbours repel', 1.1e-3), ('two halves', B, 'o', r'$\mu=0.8t$', 4e-7)): z = abs(np.array(h[k]['odd']) - np.array(h[k]['even'])); x.plot(j, z, c=c, lw=.8, zorder=1); x.plot(j, z, c=c, marker=m, **PT); x.text(6.5, y, n, color=c, ha='center')
 x.set(yscale='log', xlim=(.4, 12.6), ylim=(1e-7, 2), xlabel='$j$', ylabel=r'$|\delta n_j|$'); x.set_xticks(range(2, 13, 2)); x.yaxis.set_major_locator(matplotlib.ticker.LogLocator(10, numticks=5)); ten(x)

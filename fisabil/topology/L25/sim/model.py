@@ -7,7 +7,7 @@ Room j = 1 ... N holds no electron or one (all electrons have the same arrow, so
     D_j  the bank: it takes one electron from each of the two rooms, a pair, or puts a pair there
     U    push between neighbours (0 in the lecture; only for a test)
 many(...)  the full matrix of all 2^N occupations, with the signs of electrons (Jordan and Wigner): nothing is approximated
-bogo(...)  the matrix of Bogoliubov and de Gennes, 2N x 2N, rows: electron in room j, then hole in room j. Its positive levels are the prices of the excitations.
+bogo(...)  the matrix of Bogoliubov and de Gennes, 2N x 2N, rows: electron in room j, then hole in room j. Its positive levels are the excitation energies.
 halves(...) the same H for the two halves of every room: c_j = (a_j + i b_j) / 2,  H = (i / 2) sum over j, l of M_jl a_j b_l (true for real t and D), M is N x N
 Energies are in units of the bridge t = 1, hbar = 1."""
 import numpy as np
@@ -47,7 +47,7 @@ def bogo(mu, t, D, ring=False, twist=1.):
     return np.block([[h, d], [-d, -h]])
 
 
-def prices(mu, t, D, **k): return np.linalg.svd(halves(mu, t, D, **k), compute_uv=False)[::-1]                                          # excitation energies, smallest first
+def excitations(mu, t, D, **k): return np.linalg.svd(halves(mu, t, D, **k), compute_uv=False)[::-1]                                          # excitation energies, smallest first
 
 
 if __name__ == '__main__':
@@ -55,5 +55,5 @@ if __name__ == '__main__':
     for ring in (False, True):
         for tw in ((1., -1.) if ring else (1.,)):
             N = 7; mu = rng.normal(size=N); t = 1 + .3 * rng.normal(size=N if ring else N - 1); D = .7 + .3 * rng.normal(size=N if ring else N - 1); H = many(mu, t, D, ring=ring, twist=tw).toarray(); P = parity(N); assert abs(H - H.T).max() < 1e-12 and abs(H[P == 0][:, P == 1]).max() == 0
-            E = np.sort(eigvalsh(H)); p = prices(mu, t, D, ring=ring, twist=tw); b = np.sort(eigvalsh(bogo(mu, t, D, ring=ring, twist=tw))); all_ = np.array([sum(x * (1 if k >> i & 1 else -1) for i, x in enumerate(p)) / 2 for k in range(2 ** N)])
-            even = np.linalg.eigvalsh(H[P == 0][:, P == 0])[0]; odd = np.linalg.eigvalsh(H[P == 1][:, P == 1])[0]; print('ring' if ring else 'open', 'twist', tw, ' halves against matrix of Bogoliubov %.1e' % abs(np.sort(p) - b[N:]).max(), ' lowest energy: all states %.6f, half sum %.6f, |odd - even| %.6f, smallest price %.6f' % (E[0], -p.sum() / 2, abs(odd - even), p[0]), ' whole spectrum, open or one parity only %.1e' % abs(np.sort(all_) - E).max())
+            E = np.sort(eigvalsh(H)); p = excitations(mu, t, D, ring=ring, twist=tw); b = np.sort(eigvalsh(bogo(mu, t, D, ring=ring, twist=tw))); all_ = np.array([sum(x * (1 if k >> i & 1 else -1) for i, x in enumerate(p)) / 2 for k in range(2 ** N)])
+            even = np.linalg.eigvalsh(H[P == 0][:, P == 0])[0]; odd = np.linalg.eigvalsh(H[P == 1][:, P == 1])[0]; print('ring' if ring else 'open', 'twist', tw, ' halves against matrix of Bogoliubov %.1e' % abs(np.sort(p) - b[N:]).max(), ' lowest energy: all states %.6f, half sum %.6f, |odd - even| %.6f, smallest excitation energy %.6f' % (E[0], -p.sum() / 2, abs(odd - even), p[0]), ' whole spectrum, open or one parity only %.1e' % abs(np.sort(all_) - E).max())

@@ -12,8 +12,8 @@ Needed: Python 3 with numpy, scipy, matplotlib. For the PDF also XeLaTeX (the Ar
 |---|---|---|
 | sim/cooper.py | two electrons that attract each other weakly, above a full sea and in empty space; then the gap of all pairs together, also at temperature | G = the list of N0 V |
 | sim/core.py | the free energy of the pairs, at rest and with a common momentum: the two constants of the equations of Ginzburg and Landau, and the size of the core of a vortex | W = the upper end of the energies, the list qs of momenta |
-| sim/grain.py | a piece of metal with a fixed number of electrons, solved with all its states: the price of the odd electron | the attraction g, the number of places |
-| sim/lead.py | the price of the lonely electron in the lead crystal of Paris at every temperature | D0, TC, VOL = gap, critical temperature, volume |
+| sim/grain.py | a piece of metal with a fixed number of electrons, solved with all its states: the extra energy of the odd electron | the attraction g, the number of places |
+| sim/lead.py | the extra free energy of the lonely electron in the lead crystal of Paris at every temperature | D0, TC, VOL = gap, critical temperature, volume |
 | sim/measured.json | points read off the printed curves of Fig. 4 of S. Vlaic and others (2017) | |
 | sim/model.py | a chain of rooms beside a bank of pairs, written twice: all 2^N occupations, and the matrix of electrons and holes | the arguments mu, t, D, U |
 | sim/dots.py | two rooms with a bridge and a bank between them: lowest even and lowest odd energy for all heights of the rooms | the three pairs (t, D) |
@@ -28,9 +28,9 @@ Needed: Python 3 with numpy, scipy, matplotlib. For the PDF also XeLaTeX (the Ar
 | notes/figs.py | the ten figures, theory as lines, simulation as points | colours, ranges |
 | notes/notes.tex | the written lecture with all proofs, ten problems and their solutions | |
 
-Notation is the one of the notes: epsilon the height of a place above the sea of electrons, Delta the strength of the bank, E = sqrt(epsilon^2 + Delta^2) the price of a lonely electron; N0 the number of places per energy and arrow at the surface of the sea, V the attraction, w the width of the layer in which it acts, E_b the binding energy of a pair; xi_0 = hbar v / (pi Delta) the size of a pair;
+Notation is the one of the notes: epsilon the height of a place above the sea of electrons, Delta the strength of the bank, E = sqrt(epsilon^2 + Delta^2) the excitation energy of a lonely electron; N0 the number of places per energy and arrow at the surface of the sea, V the attraction, w the width of the layer in which it acts, E_b the binding energy of a pair; xi_0 = hbar v / (pi Delta) the size of a pair;
 mu_j what an electron gains when it lives in room j, t the bridge between neighbours, D (in the notes Delta) the bank between neighbours, U the push between neighbours; a_j and b_j the two halves of room j, c_j = (a_j + i b_j) / 2; r = mu / 2t;
-in knob.py eps_m and Delta_m the height and the gap of the middle room, l_s and l_r (in the notes lambda_s and lambda_r) the links that keep and turn the arrow; in peak.py Gam the width of a contact; in wire.py Z = g mu_B B / 2 the energy of the arrow in the field, alpha the spin-orbit strength; in josephson.py phi the difference between the phases of the two banks, t_w (tw in the program) the weak bridge, delta the lowest price of an electron in the ordinary junction, om the speed at which phi turns, P the probability of a jump.
+in knob.py eps_m and Delta_m the height and the gap of the middle room, l_s and l_r (in the notes lambda_s and lambda_r) the links that keep and turn the arrow; in peak.py Gam the width of a contact; in wire.py Z = g mu_B B / 2 the energy of the arrow in the field, alpha the spin-orbit strength; in josephson.py phi the difference between the phases of the two banks, t_w (tw in the program) the weak bridge, delta the lowest energy of an electron in the ordinary junction, om the speed at which phi turns, P the probability of a jump.
 Energies are in units of t = 1 if nothing else is said, hbar = 1.
 
 The theorems of the notes appear in the comparison, never in the calculation. grain.py knows a fixed number of electrons and no gap. dots.py and chain.py know the full matrix of all occupations and no halves. peak.py and wire.py compute the reflection of an electron from the matrix of the whole device and do not know what is at its end. josephson.py turns the phase of one bank and follows the lowest states; it knows neither half the angle nor the formula of the jump.
@@ -44,7 +44,7 @@ The theorems of the notes appear in the comparison, never in the calculation. gr
 | cooper.py: gap at zero temperature over k_B T_c for a weak attraction | 1.764 | 1.764 |
 | core.py: constant of the momentum term; of the fourth power | 0.0178; 0.107 | 0.0178; 0.107 |
 | core.py: length X of the equations of Ginzburg and Landau over xi_0 | 0.739 | 0.739 |
-| grain.py: price of the odd electron, strong attraction, in units of the level distance | 4.73 | 4.61 (mean field) |
+| grain.py: extra energy of the odd electron, strong attraction, in units of the level distance | 4.73 | 4.61 (mean field) |
 | grain.py: the same without attraction | 0 | 0 |
 | dots.py: two rooms: largest distance from the formula of the even and odd energies | below 1e-14 | 0 |
 | knob.py: bridge over its formula for weaker and weaker links | 0.9949, 0.9987, 0.9997, 0.9999 | 1 |
@@ -59,7 +59,7 @@ The theorems of the notes appear in the comparison, never in the calculation. gr
 | wire.py: energy of the arrow at which the gap closes, in meV | 1.52 | 1.52 |
 | wire.py: conductance at zero voltage in e^2/h, left end and right end: at 0.97 T; at 1.35 T | 1.65, 0.13; 1.95, 1.96 | false witness; both ends 2 |
 | lead.py: ratio of the theory's energy to the voltage of the microscope (the only fitted number) | 0.078 | |
-| josephson.py: two open chains joined by a weak bridge, lowest price at phi = 0 in units of the bridge | 0.9375 | 0.9375 |
+| josephson.py: two open chains joined by a weak bridge, lowest energy at phi = 0 in units of the bridge | 0.9375 | 0.9375 |
 | josephson.py: even energy after one turn minus odd energy before it, rings of 4, 6, 8, 10 rooms, strong bridge | 3e-2, 4e-3, 2e-4, 6e-5 | 0 for a long chain |
 | josephson.py: probability of a jump, delta = 0.22 Delta, for hbar om = 0.12, 0.3, 0.6 Delta | 0.080, 0.362, 0.599 | 0.074, 0.354, 0.595 |
 | problems.py: first step of Shapiro when only single electrons cross | missing | missing |

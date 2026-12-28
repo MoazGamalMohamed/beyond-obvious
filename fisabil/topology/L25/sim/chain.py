@@ -9,7 +9,7 @@ Energies in units of t; D = t if nothing else is said."""
 import json, sys
 import numpy as np
 from scipy.sparse.linalg import eigsh
-from model import many, parity, prices
+from model import many, parity, excitations
 
 N = 12; W = 1.5; P = parity(N); R = {}; rng = np.random.default_rng(25)
 
@@ -42,7 +42,7 @@ if __name__ == '__main__':
     mu = np.linspace(0, 4, 21); noise = [W * (rng.random(N) - .5) for _ in range(12)]; far = [W * (rng.random(60) - .5) for _ in range(40)]; g = np.zeros((len(mu), len(noise)))
     for i, m in enumerate(mu):
         for k, x in enumerate(noise): a, b = lowest(m - x); g[i, k] = abs(a - b)
-    f = np.array([[prices(m - x, 1., 1.)[0] for x in noise] for m in mu]); L = np.array([np.mean([prices(m - x, 1., 1.)[0] for x in far]) for m in mu])
+    f = np.array([[excitations(m - x, 1., 1.)[0] for x in noise] for m in mu]); L = np.array([np.mean([excitations(m - x, 1., 1.)[0] for x in far]) for m in mu])
     R['gap'] = dict(mu=mu.tolist(), many=g.mean(1).tolist(), spread=g.std(1).tolist(), halves=f.mean(1).tolist(), long=L.tolist(), error=float(abs(g - f).max())); print('odd - even: full matrix against the halves, largest distance %.1e' % abs(g - f).max())
     for m, a, b in zip(mu, g.mean(1), L): print('mu %.1f  12 rooms %.5f   60 rooms %.2e' % (m, a, b))
     for name, m, U in (('two halves', .8, 0.), ('no halves', 3., 0.), ('push', .8, .5)):
@@ -50,6 +50,6 @@ if __name__ == '__main__':
         R[name] = dict(mu=m, U=U, rooms=(m - x).tolist(), even=a, odd=b, A=A, B=B, difference=float(Eo - Ee)); print('%-11s odd - even %.6f; largest change of a room %.4f, change of the sum %.4f; sum A^2 %.4f, sum B^2 %.4f' % (name, Eo - Ee, abs(d).max(), d.sum(), sum(q * q for q in A), sum(q * q for q in B)))
         print('   A^2', np.round(np.square(A), 3), '\n   B^2', np.round(np.square(B), 3))
     r = .4; rows = []
-    for n in range(4, 13): a, b = lowest(np.full(n, .8)); rows.append([n, float(abs(a - b)), float(prices(np.full(n, .8), 1., 1.)[0]), 2 * (1 - r * r) * r ** n])
+    for n in range(4, 13): a, b = lowest(np.full(n, .8)); rows.append([n, float(abs(a - b)), float(excitations(np.full(n, .8), 1., 1.)[0]), 2 * (1 - r * r) * r ** n])
     R['size'] = rows; print('rooms, full matrix, halves, formula:'); [print('  %2d  %.3e  %.3e  %.3e' % tuple(q)) for q in rows]
     json.dump(R, open(sys.argv[1], 'w'))

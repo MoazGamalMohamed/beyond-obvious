@@ -1,6 +1,6 @@
 """cooper.py OUT.json : two electrons that attract each other weakly, above a sea that is full
 
-bind   the matrix of the pair: places k of energy x_k = 0 ... w above the sea (N0 places per energy and arrow), price 2 x_k, and every place joined to every other by -V. Lowest eigenvalue -E_b.
+bind   the matrix of the pair: places k of energy x_k = 0 ... w above the sea (N0 places per energy and arrow), energy 2 x_k, and every place joined to every other by -V. Lowest eigenvalue -E_b.
        Formula (Cooper 1956): E_b = 2 w / (exp(2 / (N0 V)) - 1): there is a bound pair for the weakest attraction
 free   the same two electrons without the sea, in empty space of three dimensions: places grow as the root of the energy. Formula: bound only when N0 V > 1
 gap    many electrons at once: the equation of the gap 1 / V = sum 1 / 2E solved by iteration, against D = w / sinh(1 / (N0 V)); and at temperature: T_c and D(T); ratio D(0) / k_B T_c = pi exp(-gamma) = 1.764

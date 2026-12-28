@@ -1,4 +1,4 @@
-"""price.py OUT : what a whole number costs (Lecture 7; Provost and Vallee 1980, Roy 2014, Peotta and Toermae 2015, Onishi and Fu 2024).
+"""price.py OUT : what a whole number requires (Lecture 7; Provost and Vallee 1980, Roy 2014, Peotta and Toermae 2015, Onishi and Fu 2024).
   distance  neighbouring states: 1 - |<n(k)|n(k + dk)>|^2 = g_xx dkx^2 + 2 g_xy dkx dky + g_yy dky^2. The three numbers g from overlaps, no derivative formula
   bound     (1/2 pi) x sum of (g_xx + g_yy) over the surface against the whole number, for random crystals with 2, 3 and 4 levels, every level
   article     the crystal of the article of 2023 (Yi et al.) (t0 = 0.09, tso = 0.05): whole number and volume (1/pi) x sum of sqrt(det g) against the knob delta

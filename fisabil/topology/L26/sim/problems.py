@@ -8,7 +8,7 @@ p5  lowest level of a vortex in a disc against the height mu of the sea: at zero
 p6  shortest braids that lead the arrow from + Z to the six directions, with exchanges of one sense and of both
 p7  six halves: one exchange between two pairs makes an entangled state (concurrence); eight halves in two groups of four: exchanges that respect the groups never do, one reading of four halves does
 p8  two readings carry a half to another place: which sign it has, for all results; three such moves are the exchange
-p9  exchange in seconds: error against duration, from gates.json; how small the common price must be for a billion exchanges
+p9  exchange in seconds: error against duration, from gates.json; how small the common energy E_1 must be for a billion exchanges
 p10 fifteen magic states with error eps: error of the one that comes out, from all 2^15 patterns of errors
 p11 a program that reads a braid word"""
 import json, os, sys
@@ -94,7 +94,7 @@ R['p8'] = dict(move=rows, exchange=three); print('p8: (s0, s1, sign of the half 
 # p9
 F = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), 'gates.json')
 if os.path.exists(F):
-    q = json.load(open(F))['speed']; hb = 6.582120e-16 / 20e-6; b = {w: min(q[w]['data'], key=lambda d: d[1]) for w in q}; R['p9'] = dict(unit_ps=hb * 1e12, best={w: [b[w][0], b[w][0] * hb * 1e6, b[w][1]] for w in b}, leak=q['8']['leak']); R['p9']['billion'] = dict(price=1e-5 / b['14'][0], rooms=float(np.log(b['14'][0] / 1e-5)), stray=1e-3 / (b['14'][0] * hb)); print('p9: a billion exchanges with total error .1: common price below %.1e t, distance %.1f lengths xi; exchanges in a millisecond: %.0f' % (R['p9']['billion']['price'], R['p9']['billion']['rooms'], R['p9']['billion']['stray'])); print('p9: unit of time %.0f ps; best duration, in microseconds, error:' % (hb * 1e12), {w: '%d, %.2f, %.1e' % (v[0], v[1], v[2]) for w, v in R['p9']['best'].items()})
+    q = json.load(open(F))['speed']; hb = 6.582120e-16 / 20e-6; b = {w: min(q[w]['data'], key=lambda d: d[1]) for w in q}; R['p9'] = dict(unit_ps=hb * 1e12, best={w: [b[w][0], b[w][0] * hb * 1e6, b[w][1]] for w in b}, leak=q['8']['leak']); R['p9']['billion'] = dict(energy=1e-5 / b['14'][0], rooms=float(np.log(b['14'][0] / 1e-5)), stray=1e-3 / (b['14'][0] * hb)); print('p9: a billion exchanges with total error .1: common energy E_1 below %.1e t, distance %.1f lengths xi; exchanges in a millisecond: %.0f' % (R['p9']['billion']['energy'], R['p9']['billion']['rooms'], R['p9']['billion']['stray'])); print('p9: unit of time %.0f ps; best duration, in microseconds, error:' % (hb * 1e12), {w: '%d, %.2f, %.1e' % (v[0], v[1], v[2]) for w, v in R['p9']['best'].items()})
 
 # p10: fifteen states are numbered by the fifteen non-zero words of four bits; a pattern of errors passes the test if its numbers add up to zero (bit by bit); it is harmful if an odd number of states is wrong
 P = np.arange(2 ** 15); weight = np.array([bin(p).count('1') for p in P]); syn = np.zeros(2 ** 15, int)

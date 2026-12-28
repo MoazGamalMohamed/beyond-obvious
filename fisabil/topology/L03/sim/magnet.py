@@ -6,7 +6,7 @@ Modes (every number is printed next to its formula):
   profile  one skyrmion: radius and energy against the field, on the lattice and from the radial equation
   bound    only J: energy of the solution of Belavin and Polyakov against 4 pi J, and its slow collapse on the lattice
   relax    from random arrows to the lattice of skyrmions by slow cooling, Q at every picture, and its diffraction pattern
-  phases   energy per area of the screw, of the lattice of skyrmions and of the arrows all up: the two fields between which the skyrmions are cheapest
+  phases   energy per area of the screw, of the lattice of skyrmions and of the arrows all up: the two fields between which the skyrmions have the lowest energy
   death    the field on one skyrmion is raised until it dies"""
 import sys, json, time, numpy as np
 from numba import njit
@@ -220,9 +220,9 @@ if __name__ == '__main__':
         for bd in np.linspace(.08, .78, 36): e, L, m = hexagon(bd, m); out['line'].append([float(bd), pendulum(bd), e, L / 2 / np.pi])
         C = np.array(out['line']); G = lambda p, bd: round(p * np.interp(bd, C[:, 0], C[:, 3]))                         # the distance found in the continuum is only the place where the search on the lattice starts
         for bd in hs: a, (c, n) = screw(p, bd) / D2(p), crystal(p, bd, G(p, bd)); c /= D2(p); out['rows'].append([bd, a, c, n / p]); print('B/B_D = %.2f: energy per area in D^2/J:  screw %.4f (continuum %.4f)   skyrmions %.4f (%.4f), distance %.2f L_D' % (bd, a, pendulum(bd), c, np.interp(bd, C[:, 0], C[:, 2]), n / p), flush=True)
-        for q in ps:                                                                                                  # the two fields between which the skyrmions are cheapest, for screws of different length
+        for q in ps:                                                                                                  # the two fields between which the skyrmions have the lowest energy, for screws of different length
             D = np.tan(2 * np.pi / q); N = 2 * round(1.6 * q); one_ = lambda bd: energy(settle(one(N, .22 * q), 1., D, bd * D * D), 1., D, bd * D * D, 0.)
-            out['cross'].append([q, zero(lambda bd: (screw(q, bd) - crystal(q, bd, G(q, bd))[0]) / D2(q), .18, .23), zero(one_, .76, .82)]); print('   screw of %d a: skyrmions are cheapest between B/B_D = %.4f and %.4f' % tuple(out['cross'][-1]), flush=True)
+            out['cross'].append([q, zero(lambda bd: (screw(q, bd) - crystal(q, bd, G(q, bd))[0]) / D2(q), .18, .23), zero(one_, .76, .82)]); print('   screw of %d a: skyrmions have the lowest energy between B/B_D = %.4f and %.4f' % tuple(out['cross'][-1]), flush=True)
         z = np.array(out['cross']); out['limit'] = [float(np.polyfit(z[:, 0] ** -2., z[:, i], 1)[1]) for i in (1, 2)]
         out['continuum'] = [zero(lambda bd: pendulum(bd) - hexagon(bd)[0], .21, .25), zero(lone, .76, .82)]; out['disc'] = zero(lambda bd: pendulum(bd) - disc(bd), .2, .23)
         print('   carried to an endless number of sites: %.4f and %.4f' % tuple(out['limit'])); print('   continuum, no lattice at all: %.4f and %.4f;  with a circle in place of the hexagon the first one is %.4f (published with that approximation: 0.2168; published second field 0.8013)' % (*out['continuum'], out['disc']))

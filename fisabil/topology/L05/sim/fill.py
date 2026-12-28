@@ -1,5 +1,5 @@
 """fill.py OUT : why a full ring of electrons carries no current (Lecture 5).
-Forty atoms (wells of wells.py) on a closed ring, n electrons of one spin direction in the n cheapest states of the ring. Then a push F is switched on gently and the Schroedinger equation is solved for
+Forty atoms (wells of wells.py) on a closed ring, n electrons of one spin direction in the n lowest states of the ring. Then a push F is switched on gently and the Schroedinger equation is solved for
 every electron:   i d psi/d tau = [ (p + S)^2/2 + V(x) ] psi,  S = int F d tau       (hbar = mass = 1; the push stands in the momentum, so the ring stays closed)
   current   sum of the mean speeds of all electrons until the push has given h/a, for n = 10, 20, 30, 40 (40 = every place of the first band taken) and for 50 (second band begun)
   sum       largest current against the filling, compared with the slope of the band summed over the taken places
@@ -14,7 +14,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/fill'; quick = 'quick' in sys.
 def ring(N, a, s): M = N * s; dx = a / s; x = np.arange(M) * dx; return x, dx, sum(well(x - n * a, dx) for n in range(N + 1)), 2 * np.pi * np.fft.fftfreq(M, dx)
 
 
-def start(V, p, n):                                                                             # the n cheapest states of the closed ring, in plane waves
+def start(V, p, n):                                                                             # the n lowest states of the closed ring, in plane waves
     M = len(V); W = np.fft.fft(V) / M; i = np.arange(M); H = W[(i[:, None] - i[None, :]) % M] + np.diag(p ** 2 / 2); E, S = eigh(H, subset_by_index=(0, n))
     for j in np.flatnonzero(np.diff(E) < 1e-9 * np.ptp(E)): g = S[:, j:j + 2]; S[:, j:j + 2] = g @ eigh(g.conj().T @ g[-i % M])[1]      # two states of equal energy: take the even and the odd one, which stand still before the push
     return E[:n], np.fft.ifft(S[:, :n], axis=0) * np.sqrt(M)

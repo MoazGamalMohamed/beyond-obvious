@@ -15,7 +15,7 @@ Needed: Python 3 with numpy, scipy, matplotlib. For the PDF also XeLaTeX (the Ar
 | sim/pendulum.py | Newton's equation for a row of equal pendulums joined by weak springs | W0 = angular frequency of one pendulum, c = strength of a spring, N = number of pendulums |
 | sim/wells.py | the Schroedinger equation of an electron in rows and rings of equal wells; the shift by one atom applied to the states of a ring; the row seen by light as in photoemission | U = depth of a well, a = distance of the atoms, N = number of atoms |
 | sim/push.py | a caesium atom in a standing wave of light under a constant push, by split steps | U = depth of the light in recoil energies, ACC = acceleration, lam = wavelength, M = mass |
-| sim/fill.py | forty atoms on a ring, n electrons in the n cheapest states, a push switched on gently; the Schroedinger equation for every electron | N = number of atoms, F = push, U in wells.py |
+| sim/fill.py | forty atoms on a ring, n electrons in the n lowest states, a push switched on gently; the Schroedinger equation for every electron | N = number of atoms, F = push, U in wells.py |
 | sim/roads.py | materials with two orbitals on every atom, H(k) = d(k).sigma; the computer pulls the atoms apart and may never close the gap; closed gaps on straight roads; the map | Rs = the bridges, size of the samples, N = grid on the torus |
 | notes/figs.py | the seven figures, theory as lines, simulation as points | colours, ranges |
 | notes/notes.tex | the written lecture with all proofs and solutions | |

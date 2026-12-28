@@ -19,7 +19,7 @@ if stored:
     for f in glob.glob(os.path.join(HERE, 'results', '*')): shutil.copy(f, OUT)
 else:
     for mode, title in (('count', 'the covering number is an integer: random arrows, polynomials, half a ball'), ('profile', 'one skyrmion: radius and energy against the field'), ('bound', 'only the stiffness: energy against 4 pi J |Q|'),
-                        ('relax', 'random arrows cool to a lattice of skyrmions'), ('phases', 'screw, lattice of skyrmions, arrows all up: which one is cheapest'), ('death', 'the field on one skyrmion grows until it dies')): run(title, sys.executable, sim('magnet.py'), mode, to(mode), *q)
+                        ('relax', 'random arrows cool to a lattice of skyrmions'), ('phases', 'screw, lattice of skyrmions, arrows all up: which one has the lowest energy'), ('death', 'the field on one skyrmion grows until it dies')): run(title, sys.executable, sim('magnet.py'), mode, to(mode), *q)
     for mode, title in (('turn', 'the phase of a spin that is carried round a path'), ('kick', 'a wave of electrons crosses a knot')): run(title, sys.executable, sim('electron.py'), mode, to(mode), *q)
     for name in ('minus', 'plus', 'ring'): run('picture of a narrow wave on a knot: ' + name, sys.executable, sim('electron.py'), 'look', to('look_' + name), name, *q)
     run('a knot is pushed: one layer, two layers, and the rest left by a mesh', sys.executable, sim('move.py'), to('move'), *q)

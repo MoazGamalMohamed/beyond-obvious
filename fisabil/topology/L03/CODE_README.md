@@ -30,7 +30,7 @@ In the programs J, hbar, the mass of the electron and the lattice constant a are
 | Q of a vortex with an upright core | 0.500 | 1/2 |
 | energy of one covering of radius 4a and 16a, only J, unit 4 pi J | 0.9897, 0.9994 | 1 - (a/R)^2/6 = 0.9896, 0.9994 |
 | radius of one skyrmion at B = 0.8 B_D, unit L_D | 0.2374 (lattice) | 0.2373 (radial equation) |
-| the skyrmions are cheapest between | 0.229 B_D and 0.802 B_D (lattice, carried to a -> 0) | 0.230 B_D and 0.801 B_D (continuum) |
+| the skyrmions have the lowest energy between | 0.229 B_D and 0.802 B_D (lattice, carried to a -> 0) | 0.230 B_D and 0.801 B_D (continuum) |
 | spots of the Fourier transform after cooling, distance from the middle | 0.545/a | 2 pi/L_D = 0.524/a |
 | phase of a spin after one eighth of the ball | 0.782 | half the area, pi/4 = 0.785 |
 | sideways momentum of the electrons, p_y L_y, unit h, for Q = -1, +1, -2, 0 | -0.999, +0.999, -1.992, -0.003 | Q |

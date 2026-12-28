@@ -17,7 +17,7 @@ Needed: Python 3 with numpy, scipy, matplotlib. For the PDF also XeLaTeX (the Ar
 | notes/figs.py | the seven figures, theory as lines, simulation as points | colours, ranges |
 | notes/notes.tex | the written lecture with all proofs, seven problems and their solutions | |
 
-Notation is the one of the notes: t1 bridge inside a cell, t2 bridge between cells, m energy of a first atom (-m of a second one), theta angle of the walk, r (R in the programs) its radius, k momentum, T time of one turn, U price of two electrons on one atom.
+Notation is the one of the notes: t1 bridge inside a cell, t2 bridge between cells, m energy of a first atom (-m of a second one), theta angle of the walk, r (R in the programs) its radius, k momentum, T time of one turn, U repulsion energy of two electrons on one atom.
 
 The formulas of the notes appear in the comparison, never in the calculation. pump.py adds up places times probabilities, and the phase of the ring comes from another function. drive.py knows Schroedinger's equation and nothing of packets or curvature. ends.py writes the matrix of the chain and asks for its levels. repel.py has no bands at all.
 

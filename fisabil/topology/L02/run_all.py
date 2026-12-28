@@ -18,7 +18,7 @@ sim = lambda name: os.path.join(HERE, 'sim', name); q = ['quick'] if quick else 
 if stored:
     for f in glob.glob(os.path.join(HERE, 'results', '*')): shutil.copy(f, OUT)
 else:
-    run('one vortex: price, double vortex, flow of Kosterlitz, vortex in a superconductor', sys.executable, sim('vortex.py'), OUT + '/vortex.json')
+    run('one vortex: energy, double vortex, flow of Kosterlitz, vortex in a superconductor', sys.executable, sim('vortex.py'), OUT + '/vortex.json')
     run('arrows at many temperatures and sizes: energy, stiffness, vortices (Monte Carlo)', sys.executable, sim('xy.py'), 'mc', OUT + '/mc.json', *q)
     run('agreement of two arrows at a distance', sys.executable, sim('xy.py'), 'corr', OUT + '/corr.json', *q)
     run('one sample warmed slowly', sys.executable, sim('xy.py'), 'warm', OUT + '/warm.json', *q)

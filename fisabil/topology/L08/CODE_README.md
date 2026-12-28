@@ -31,7 +31,7 @@ Units: electronvolt and angstrom in pairs.py; elsewhere energies in units of a b
 | 200 rings of 40 atoms, from equal distances and a shake by dice | all paired, 100 to one side, 100 to the other | pairs |
 | gain of the electrons, G t / delta^2, at delta / t = 1e-4 | 6.43 | 6.43 (integral), at least 3.19 (bound of the lecture) |
 | best change of the bridge for springs of 21 and 42 eV per square angstrom | 0.3252 and 0.02725 eV | 0.3252 and 0.02725 eV |
-| two electrons per atom: change of the energy less the price of the springs | 9e-16 | 0 |
+| two electrons per atom: change of the energy less the energy of the springs | 9e-16 | 0 |
 | energies of the two rows, largest difference | 4e-16 | 0 |
 | 1200 rows by dice, number from the states | 1200 of 1200 | rule of the products |
 | the same rows, houses begin one atom later | 1 - w in 1200 | 1 - w |

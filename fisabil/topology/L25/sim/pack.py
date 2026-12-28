@@ -5,7 +5,7 @@ import numpy as np
 R, O = sys.argv[1:3]; H = os.path.dirname(os.path.abspath(__file__)); J = lambda n: json.load(open(f'{R}/{n}.json')); r = lambda x, n=3: np.asarray(x, float).round(n).tolist()
 G, D, C, W, K, P, Q = (J(n) for n in ('grain', 'dots', 'chain', 'wire', 'cooper', 'peak', 'problems')); M = json.load(open(H + '/measured.json'))['lead']
 out = dict(paris={k: M[k] for k in ('T', 'odd1', 'even', 'odd2', 'Tc')})
-out['grain'] = {k: dict(g=v['g'], N=v['N'], price=r(v['price'], 4), add=r(v['add'], 4)) for k, v in G.items()}
+out['grain'] = {k: dict(g=v['g'], N=v['N'], price=r(v['extra'], 4), add=r(v['add'], 4)) for k, v in G.items()}
 out['rooms'] = dict(mu=r(D['map']['mu'], 3), **{k: r(D['map'][k], 2) for k in ('bridge', 'equal', 'bank')}, touch={k: r(D['touch'][k], 4) for k in ('mu', 'one', 'both', 'formula')})
 out['chain'] = {n: {k: r(C[m][k], 4) for k in ('rooms', 'even', 'odd', 'A', 'B')} | dict(mu=C[m]['mu'], price=C[m]['difference']) for n, m in (('in', 'two halves'), ('out', 'no halves'), ('push', 'push'))}
 out['gap'] = {k: r(C['gap'][k], 8) for k in ('mu', 'many', 'long')}

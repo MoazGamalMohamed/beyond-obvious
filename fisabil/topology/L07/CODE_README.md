@@ -43,7 +43,7 @@ Units: momentum in units of 1/a, energy in units of the bridge; for the crystal 
 | 300 covers, lamp inside or outside | 1.000, 0.000 | 1, 0 |
 | jumps of the number while the knob goes up | between -4.04 and -3.99, at 0, between 3.99 and 4.04 | -4, 0, 4 |
 | sum of the sideways pushes, lowest level and the next | 1.001, -1.98 | 1, -2 |
-| 150 levels, least price for one unit of the number | 2.4 | at least 1 |
+| 150 levels, least sum of the metric for one unit of the number | 2.4 | at least 1 |
 | empty disc round an electron, delta = 3 and 6, in cells | 1.220, 0.243 | 1.220, 0.243 (metric) |
 | 120 crystals in a field, largest gap divided by the ceiling | 0.998 | at most 1 |
 | the field alone | 1.000 | 1 |

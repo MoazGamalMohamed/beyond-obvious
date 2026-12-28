@@ -15,7 +15,7 @@ if __name__ == '__main__':
     u0, E0, _ = relax(.04 * (-1.)**j, N); ev = energy(u0, N)[2]; gap = ev[N // 2] - ev[N // 2 - 1]; print(f'pairs: u = {np.abs(u0).mean():.4f} Angstrom, gap {gap:.3f} eV')
     g = energy(u0, N + 2)[0] - E0; print(f'two electrons put into the upper band, atoms held still: {g:.3f} eV')
     film = [u0]; u1, E1, it = relax(u0 + .002 * rng.normal(size=N), N + 2, film); s = (-1.)**j * u1; ev1, V1 = energy(u1, N + 2)[2:]; mid = np.where(abs(ev1) < .25 * gap)[0]; f = np.convolve(np.r_[s[-2:], s, s[:2]], np.ones(5) / 5, 'valid'); c = np.where(np.sign(f) != np.sign(np.roll(f, 1)))[0]
-    print(f'atoms free to move: {E1 - E0:.3f} eV after {it} steps, so {1 - (E1 - E0) / g:.0%} cheaper; the pattern changes sign at the atoms {c.tolist()}; levels near the middle of the gap: {np.round(ev1[mid], 3)}')
+    print(f'atoms free to move: {E1 - E0:.3f} eV after {it} steps, so {1 - (E1 - E0) / g:.0%} less energy; the pattern changes sign at the atoms {c.tolist()}; levels near the middle of the gap: {np.round(ev1[mid], 3)}')
     print(f'one wall costs {(E1 - E0) / 2:.3f} eV; long-wall formula 2/pi x half gap = {2 / np.pi * gap / 2:.3f} eV')
     if len(c):
         x = np.arange(-40, 41); y = np.roll(s, 40 - c[0])[:81]; y = y * np.sign(y[-1]); l = min(np.linspace(2, 30, 281), key=lambda l: ((y - np.abs(u0).mean() * np.tanh((x + .5) / l))**2).sum()); print(f'shape of a wall: tanh with width {l:.1f} atoms')

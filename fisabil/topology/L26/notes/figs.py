@@ -1,9 +1,9 @@
 """figs.py: all figures of the notes of Lecture 26, drawn from the files written by the programs in sim/ (dance, count, vortex, ladder, gates, group) and from sim/measured.json.
    python figs.py SIMDIR OUTDIR
-Symbols are those of the notes: alpha (direction of the arrow between the two dancers, or of the momentum), n (number of half turns), s (0 to 1: one dance bent into another), d_min (smallest distance of the two dancers during a dance), mu (height of the sea above the bottom), t (bridge between two rooms), C (number of the lower level), E_min (smallest price in the zone),
+Symbols are those of the notes: alpha (direction of the arrow between the two dancers, or of the momentum), n (number of half turns), s (0 to 1: one dance bent into another), d_min (smallest distance of the two dancers during a dance), mu (height of the sea above the bottom), t (bridge between two rooms), C (number of the lower level), E_min (smallest excitation energy in the zone),
 E_j (levels), hbar omega_0 (step of the ladder), j (number of a level), Delta (strength of the bank), k_F (length of the wave vector at the surface of the sea), kappa = Delta / (hbar v_F), r (distance from the heart), u (amplitude of the electron), E_1 (lowest level), d (distance of two vortices), xi (length over which E_1 falls by e),
 X, Y, Z (components of the arrow made of four halves), tau (duration of an exchange), W (height of the wall round the open rooms), q (number of eighth turns), N_q (number of different turns
-with at most q eighth turns), theta_q (farthest angle between one of 20000 random turns and the nearest of these), E_1 (price of the common state of two halves during the exchange),
+with at most q eighth turns), theta_q (farthest angle between one of 20000 random turns and the nearest of these), E_1 (energy of the common state of two halves during the exchange),
 volume bound (the smallest angle for which N_q equal caps could cover the space of all turns)."""
 import os, sys, json, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, matplotlib.ticker; from matplotlib.colors import LinearSegmentedColormap
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'sim')); import dance
@@ -40,12 +40,12 @@ x = a[2]; x.plot(b['s'], b['d'], c=O); x.plot(b['s'], b['d3'], c=B, ls=DASH); x.
 for y in a[1:]: [y.axvline(j, c=S, lw=.8, ls=DOT, zorder=0) for j in b['jumps']]
 mark(a, low=(1, 2)); save(f, 'dance')
 
-# ---- 2: the price round the surface of the sea for two amplitudes; the number and the smallest price against the height of the sea
-C = J('count'); f, a = frame(3, 8.3, gap=.34); x = a[0]; h = np.linspace(0, 2, 401); x.plot(h, abs(np.cos(PI * h)), c=O, ls=DASH); x.plot(h, np.ones_like(h), c=B); x.set(xlim=(0, 2), ylim=(0, 1.22), xlabel=r'$\alpha/\pi$', ylabel=r'price $/\ \Delta_0$'); x.text(1.0, 1.05, r'$\Delta_0\,\mathrm{e}^{\mathrm{i}\alpha}$', color=B, ha='center'); x.text(1.0, .60, r'$\Delta_0\cos\alpha$', color=O, ha='center')
+# ---- 2: the excitation energy round the surface of the sea for two amplitudes; the number and the smallest excitation energy against the height of the sea
+C = J('count'); f, a = frame(3, 8.3, gap=.34); x = a[0]; h = np.linspace(0, 2, 401); x.plot(h, abs(np.cos(PI * h)), c=O, ls=DASH); x.plot(h, np.ones_like(h), c=B); x.set(xlim=(0, 2), ylim=(0, 1.22), xlabel=r'$\alpha/\pi$', ylabel=r'excitation energy $/\ \Delta_0$'); x.text(1.0, 1.05, r'$\Delta_0\,\mathrm{e}^{\mathrm{i}\alpha}$', color=B, ha='center'); x.text(1.0, .60, r'$\Delta_0\cos\alpha$', color=O, ha='center')
 x = a[1]; m = np.array(C['mu']); ok = [i for i, c in enumerate(C['number']) if c is not None]; ex = np.array([0 if abs(v) > 4 else 1 if v < 0 else -1 for v in m]); ex2 = np.linspace(-6, 6, 1201)
 for lo, hi, v in ((-6, -4, 0), (-4, 0, 1), (0, 4, -1), (4, 6, 0)): x.plot([lo, hi], [v, v], c=S, lw=1.2, zorder=1)
 x.plot(m[ok], [C['number'][i] for i in ok], c=B, marker='o', **PT); x.set(xlim=(-6, 6), ylim=(-1.6, 1.6), ylabel='$C$', yticks=[-1, 0, 1], xlabel=r'$\mu/t$')
-x = a[2]; x.plot(C['fine'], C['price'], c=G); x.set(xlim=(-6, 6), ylim=(0, 2.3), xlabel=r'$\mu/t$', ylabel=r'$E_{\min}/t$')
+x = a[2]; x.plot(C['fine'], C['energy'], c=G); x.set(xlim=(-6, 6), ylim=(0, 2.3), xlabel=r'$\mu/t$', ylabel=r'$E_{\min}/t$')
 for y in a[1:]: [y.axvline(v, c=S, lw=.8, ls=DOT, zorder=0) for v in (-4, 0, 4)]
 mark(a, right=(0,), low=(0,)); save(f, 'pairs')
 
@@ -60,7 +60,7 @@ x = a[2]; R = L['exact']
 for k, c, n in (('1', B, '$M=2$'), ('-1', O, '$M=0$')): x.plot(R[k]['r'], R[k]['formula'], c=c, lw=1.1); x.plot(R[k]['r'][::2], R[k]['numeric'][::2], c=c, marker='o' if k == '1' else 's', **{**PT, 'ms': 4})
 x.axhline(0, c=S, lw=.6, ls=DOT); x.set(xlim=(0, max(R['1']['r'])), xlabel=r'$k_{\mathrm{F}}\,r$', ylabel='$u$ (arb. units)'); x.text(3.2, .52, '$M=2$', color=B); x.text(.9, .82, '$M=0$', color=O); mark(a, right=(2,)); save(f, 'levels')
 
-# ---- 4: the price of one more electron against the distance; the way of the two halves in the exchange
+# ---- 4: the energy of one more electron against the distance; the way of the two halves in the exchange
 f, a = frame(2, 5.2, gap=.42, gridspec_kw=dict(height_ratios=[2.6, 1])); x = a[0]; A = np.array(V['apart']); xi = V['decay']; x.semilogy(A[:, 0], A[:, 1], c=B, marker='o', **PT); q = np.linspace(2, 23, 50); i = A[:, 0] > 5; c0 = np.exp(np.mean(np.log(A[i, 1]) + A[i, 0] / xi)); x.semilogy(q, c0 * np.exp(-q / xi), c=O, lw=1.2); x.set(xlim=(2, 23), ylim=(1e-8, 1), xlabel='$d$ (rooms)', ylabel='$E_1/t$'); x.text(14.5, 2.2e-4, r'$\mathrm{e}^{-d/\xi}$', color=O); plain(x)
 x = a[1]; F = V['film']; W = F['W']; CM = LinearSegmentedColormap.from_list('bw', ['#0b5fa5', '#9cc3e2', '#ffffff', '#f0b89a', '#c4470f']); im = []
 for i in (0, 12, 24, 36, 48): p = [np.array(z, float).reshape(W, W) for z in F['p'][i]]; im.append(p[1].T - p[0].T)
