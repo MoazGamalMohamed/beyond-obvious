@@ -64,11 +64,11 @@
 408|After k steps: if it never forgot, it is right. If it forgot even once, a random guess is left. So the probability that the last one is right: one fifth for the guess, plus four fifths times lambda to the power k.
 409|Now: a wrong step, and a right last answer. How can they go together? Another step must have forgotten the place, and then the guess was right: one fifth, times one minus lambda to the power k minus one.
 410|Then Bayes' rule: we multiply by epsilon, and divide by the probability that the last one is right. Out comes the step error among the attempts we kept, which we call epsilon prime. In the numerator, an error rescued by the guess; in the denominator, every attempt whose end was right.
-411|We read it in two limiting cases. If errors are rare and the road is short, one error spoils the answer. Because a swap never puts two cups into one, the error does not correct itself. Only an attempt that erred twice survives.
+411|We read it in two limiting cases. If errors are rare and the chain of steps is short, one error spoils the answer. Because a swap never puts two cups into one, the error does not correct itself. Only an attempt that erred twice survives.
 412|So the new error is of the order of the square of the old one. That is why it fell fast in a few rounds. And the measured points fall on the equation.
-413|And if the road is long, lambda to the power k goes to zero, so the new error equals the old. The last answer no longer carries information about the steps. With thirty-two swaps, it learned nothing.
+413|And if the chain of steps is long, lambda to the power k goes to zero, so the new error equals the old. The last answer no longer carries information about the steps. With thirty-two swaps, it learned nothing.
 414|So the lesson: we start with short questions, then lengthen. This has a name.
-424|A long road has another remedy: a verifier that checks every step. In 2023, people graded eight hundred thousand steps. The verifier that learned from them was better than one that saw only the last answers. Its name:
+424|A long chain has another remedy: a verifier that checks every step. In 2023, people graded eight hundred thousand steps. The verifier that learned from them was better than one that saw only the last answers. Its name:
 415|Our method is a special case of a general rule. We call the attempt x, its probability under the model pi theta, where theta are its parameters, and its reward R. We want the mean reward J to increase, so we take its gradient. And the gradient of a probability equals the probability times the gradient of its logarithm.
 416|Out comes the gradient of the mean: the mean of the reward times the gradient of the log probability of the attempt. The model here is called the policy, so this gradient is called:
 417|Its meaning: we increase the probability of every attempt in proportion to its reward. If the reward is one for a right answer and zero otherwise, this is exactly our method.
@@ -87,15 +87,15 @@
 601|This is the whole board. And we return to our three questions.
 602|What does writing give it? Not information, but depth: every token passes through the layers again. And its physical meaning: the model is an equation of motion, the written text is its state, and every token is a step in time.
 603|And if it makes a mistake in a step? We sum over paths with a majority vote. And its physical meaning: the probability of an answer is a sum over all paths, as in the path integral. Voting reduces the variance, and does not reduce the bias.
-604|And can it learn from its last answer alone? Yes, with the policy gradient. And its physical meaning: this works as long as information travels from the start of the road to its end, and it decays with length like lambda to the power k.
+604|And can it learn from its last answer alone? Yes, with the policy gradient. And its physical meaning: this works as long as information travels from the start of the chain to its end, and it decays with length like lambda to the power k.
 605|The idea that joins them: what cannot be computed at once with a fixed depth is computed step by step. The cost is more time at inference, not a bigger model.
 606|In the ledger of debts: why is the model right more often if it writes its steps before the answer? Paid. And a new debt: how does a model answer a question whose answer is not in its training data? For Lecture 30.
 607|Answer from memory. Why do the steps add no information, and still help?
 608|Because they are made from the question, but every token gives a new forward pass, so the depth grows.
 609|When does voting save the model, and when does it not?
 610|It saves it when the error comes from random sampling, and the right answer is the most probable one. It does not when the error is in the model itself.
-611|How does the last answer know about an error in the middle, and why does it forget it when the road is long?
-612|Because a swap does not correct an error by itself, only a second error or a guess does. And when the road is long, lambda to the power k goes to zero.
+611|How does the last answer know about an error in the middle, and why does it forget it when the chain of steps is long?
+612|Because a swap does not correct an error by itself, only a second error or a guess does. And when the chain is long, lambda to the power k goes to zero.
 613|With the lecture comes its file: all the proofs, the problems with their solutions, and the whole game of cups, which you can train on your computer in minutes.
 614|In the next lecture we ask: how does a model answer a question whose answer is not in its training data? We give it a library to search, and a calculator.
 615|Until then, when a question is hard for you, take a sheet of paper, and write the first step. Goodbye.
