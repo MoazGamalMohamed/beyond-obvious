@@ -1,0 +1,37 @@
+% sketch.tex: the four drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{6B3FA0}\definecolor{M}{HTML}{B8447C}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+\newcommand{\ket}[1]{|#1\rangle}
+\begin{document}
+% 1 the four directions of measurement
+\begin{tikzpicture}[scale=1.7]
+\draw[K!40] (0,0) circle (1); \draw[K!40] (-1.15,0) -- (0,0) (0,-1.15) -- (0,0);
+\draw[->,O,line width=1.7pt] (0,0) -- (0,1) node[above] {$\vec a_1=\hat z$}; \draw[->,O,line width=1.7pt] (0,0) -- (1,0) node[right] {$\vec a_2=\hat x$};
+\draw[->,B,line width=1.7pt] (0,0) -- (45:1) node[above right=-1pt] {$\vec b_1$}; \draw[->,B,line width=1.7pt] (0,0) -- (135:1) node[above left=-1pt] {$\vec b_2$};
+\draw[G] (90:.42) arc (90:45:.42) node[midway,above right=-3pt] {$45^\circ$}; \draw[M] (0:.24) arc (0:135:.24); \node[M] at (-.42,.16) {$135^\circ$};
+\end{tikzpicture}
+% 2 space and time in Delft
+\begin{tikzpicture}
+\draw[->] (-1,0) -- (8.2,0) node[right] {$x$}; \draw[->] (-1,0) -- (-1,4.6) node[above] {$t$};
+\draw[K!45,line width=2.4pt] (0,0) -- (0,4.4) (6.4,0) -- (6.4,4.4); \draw[<->] (0,-.45) -- (6.4,-.45) node[midway,below] {$1280\ \mathrm{m}$};
+\draw[dashed,O,line width=1.3pt] (0,.5) -- (6.4,4.0); \draw[dashed,B,line width=1.3pt] (6.4,.5) -- (0,4.0);
+\fill[O] (0,.5) circle (.11); \fill[B] (6.4,.5) circle (.11); \node[left] at (-.1,.5) {$1$}; \node[right] at (6.5,.5) {$1$};
+\draw[O,line width=5pt,opacity=.55] (0,.62) -- (0,3.3); \draw[B,line width=5pt,opacity=.55] (6.4,.62) -- (6.4,3.3);
+\fill[O] (0,3.3) circle (.11); \fill[B] (6.4,3.3) circle (.11); \node[left] at (-.1,3.3) {$2$}; \node[right] at (6.5,3.3) {$2$};
+\draw[<->] (7.5,.5) -- (7.5,4.0) node[midway,right] {$4.27\ \mathrm{\mu s}$}; \draw[K!35] (6.6,4.0) -- (7.6,4.0) (6.95,.5) -- (7.6,.5); \node[K!70] at (3.2,3.35) {$x=ct$};
+\end{tikzpicture}
+% 3 the rhombus: sum and difference of two vectors of length one
+\begin{tikzpicture}[scale=2.1]
+\coordinate (O) at (0,0); \coordinate (P) at (48:1); \coordinate (Q) at (112:1); \coordinate (R) at ($(P)+(Q)$);
+\fill[B!10] (O) -- (P) -- (R) -- (Q) -- cycle; \draw[->,B,line width=1.6pt] (O) -- (P) node[right] {$\vec b_1$}; \draw[->,B,line width=1.6pt] (O) -- (Q) node[left] {$\vec b_2$}; \draw[B!60,dashed] (P) -- (R) -- (Q);
+\draw[->,G,line width=1.6pt] (O) -- (R) node[above] {$\vec b_1+\vec b_2$}; \draw[->,O,line width=1.6pt] (Q) -- (P) node[pos=.24,above=1pt] {$\vec b_1-\vec b_2$};
+\end{tikzpicture}
+% 4 the numbers that S can reach
+\begin{tikzpicture}[scale=2.1]
+\draw[line width=7pt,O!55] (0,0) -- (2,0); \draw[line width=7pt,G!55] (2,0) -- (2.828,0); \draw[line width=7pt,K!18] (2.828,0) -- (4,0);
+\foreach \x/\t in {0/0,2/2,2.828/{2\sqrt2},4/4} {\draw (\x,-.16) -- (\x,.16); \node[below] at (\x,-.18) {$\t$};} \node[left] at (-.1,0) {$S$};
+\end{tikzpicture}
+\end{document}

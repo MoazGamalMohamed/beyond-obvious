@@ -1,0 +1,139 @@
+1|In 2015, in the Dutch city of Delft, researchers placed two small pieces of diamond in two laboratories. The distance between the laboratories is 1280 metres.
+2|In each piece we use the spin of one electron, which is a qubit. The researchers made entanglement between the two electrons with photons that travel in an optical fibre.
+3|Then the trial begins. In each laboratory a device chooses at random one of two directions of measurement. Then the electron is measured, and one of two outcomes appears: plus one or minus one.
+4|All of this ends in less than five millionths of a second. So light cannot carry the choice from one laboratory to the other before the outcome appears.
+5|Each laboratory has a first direction and a second direction, so four combinations are possible. And this is the goal: the two outcomes should differ when both laboratories choose the second direction, and agree in the other three combinations.
+6|The experiment ran for 220 hours, and it contains only 245 trials. The two laboratories succeeded in 196 of them, that is in eighty out of every hundred!
+7|So what is strange about that? Suppose that each electron carries a card with it, on which its outcome in every direction was written before the measurement.
+8|We will prove today that such cards succeed in no more than seventy-five out of every hundred trials, on average, whatever is written on them.
+9|This is today's puzzle: how do the two electrons succeed more often than any two cards, when neither of them can know what was chosen for the other?
+10|Behind this puzzle is a question that Einstein, Podolsky and Rosen asked in 1935: was the outcome there before the measurement, and did the measurement only reveal it?
+11|It is also a debt we have owed since Lecture 5: did the two particles agree on their outcomes before they parted?
+12|Our road has eight steps: we meet the cards, then we prove the number that they cannot exceed, then we compute what quantum mechanics says, then we read the results of the laboratories.
+13|After that we find out what exactly has fallen, then we ask whether entanglement itself has a limit, then we see three particles for which a single trial is enough. And we test all of it on the computer.
+101|What do we want now? We want to understand the idea of the card, and to know why it seems reasonable.
+102|We start with an example from daily life. We put the two gloves of a pair into two boxes and send the boxes to two cities. We open one box and find the right glove, so we know at once that the left one is in the other box.
+103|There is no puzzle here at all. Each glove was right or left before we opened the box. We just did not know it.
+104|Now the Bell pair. We said in Lecture 6 that its two outcomes always agree in the z direction, and always agree in the x direction as well.
+105|And here is the argument of Einstein and his two colleagues. We measure the first particle, and we know the outcome of the second before we measure it. The second is far from us, and we did not touch it. So its outcome was in it from the beginning.
+106|This holds in the z direction, and it holds in the x direction. So each particle carries a card with both outcomes on it. The state vector does not mention this card, so they said that quantum mechanics is an incomplete description.
+107|What is written on the card is called the hidden variables.
+9107|Hidden variables.
+108|So can we write cards that look like a Bell pair? Yes, and it is easy. We toss one coin for the z direction and another coin for the x direction, then we write the same two outcomes on both cards.
+109|Then the two stations always agree in both directions, and each outcome alone is random. And that is what a Bell pair does!
+110|But in the last lecture we proved that a coin cannot do this. So what is the difference? There, the coin chose two independent qubits, each with its own Bloch vector. And a qubit never has an outcome known in advance in two perpendicular directions.
+111|The card, however, does not obey the laws of quantum mechanics. We write on it any outcome for every direction. That is why the entanglement witness is not enough to answer Einstein.
+112|Question: the two stations always measure in the same direction, z or x. Can any experiment of this kind prove that the cards do not exist?
+113|No. The cards that we wrote give exactly the same results.
+114|This question stayed open for about thirty years. In 1964 John Bell found the idea: we measure the two particles in two different directions, neither parallel nor perpendicular. What happens to the cards then?
+201|What do we want now? We want one number that we compute from the outcomes, and that the cards cannot exceed.
+202|Each station has two directions. So there are two numbers on the first card: the outcome of the first direction and the outcome of the second direction. There are two numbers on the second card as well. And every number is plus one or minus one.
+203|We multiply the outcome of the first station by the outcome of the second. The product is plus one if they agree and minus one if they differ, as we did in Lecture 6.
+204|There are four combinations, so we have four products. We add three of them, then subtract the fourth, which is the product of the second direction with the second direction. We call the total the number S.
+205|Why do we subtract the fourth? Because the goal in Delft is that the outcomes agree in three combinations and differ in the fourth. If the goal were always reached, the number S would be four.
+206|Now we compute it for two cards. We take the outcome of the first direction as a common factor, and the sum of the two numbers of the second card stays with it. We take the outcome of the second direction as a common factor, and the difference of the two numbers stays with it.
+207|The two numbers of the second card are equal or opposite. If they are equal, the difference is zero. If they are opposite, the sum is zero. So only one term is left, and its value is plus two or minus two.
+208|So for every pair of cards the number S is plus two or minus two. It is never four.
+209|Can the cards change from one trial to the next? Yes, in any way. But the laboratory computes an average. And the average of numbers, each of which is two or minus two, is not more than two.
+210|So this is the result: the sum of three correlation coefficients, minus the fourth, is not more than two. It is called Bell's inequality.
+9210|Bell's inequality.
+211|The form that we wrote was published by four physicists in 1969: Clauser, Horne, Shimony and Holt.
+212|In the language of success: every pair of cards succeeds in at most three combinations and fails in at least one. So the largest probability of success is three quarters.
+213|And we can see it directly. We multiply the four products. Each number on the two cards appears twice, so the result is plus one. But the goal needs three positive products and one negative, and their product is minus one. That is impossible.
+214|And what did we assume? Two things. First: the outcomes are written before the measurement. Second: what is written for the first station does not change when the second station chooses another direction.
+215|The second assumption is called locality.
+9215|Locality.
+216|And we used nothing from quantum mechanics. This proof is simple arithmetic about written numbers, and it holds for every theory in which the two assumptions are true.
+217|Question: plus one is written everywhere on both cards. In which combination do they fail?
+218|In the fourth. The two outcomes always agree, and the fourth combination needs two different outcomes.
+219|We have set a limit for the cards. So what is the number S for a Bell pair?
+301|What do we want now? We want to compute the correlation coefficient of a Bell pair when there is any angle between the two directions of measurement.
+302|We choose all directions in one plane of the Bloch sphere, the plane of the axes z and x. We fix each direction by its angle from the z axis.
+303|The first step: we rotate both qubits by the same angle in this plane. The table of the Bell pair does not change, just as it did not change under the Hadamard gates in the last lecture.
+304|So the two outcomes always agree if the direction is the same, in any direction of this plane, not only in z and x.
+305|The second step: we measure the first qubit in some direction and find plus one, for example. Then the Bloch vector of the second qubit points in this same direction.
+306|Then we measure the second qubit in another direction. We know from Lecture 2 the probability that it gives plus one: the square of the cosine of half the angle between the two directions.
+307|This is the probability of agreement. It gives the correlation coefficient: twice this probability minus one, which is the cosine of the whole angle.
+308|And its physical meaning: if the two directions are parallel, the agreement is complete. If they are perpendicular, there is no correlation. If they are opposite, the disagreement is complete.
+309|Now we choose the four directions. The first station takes z and x. The second takes two directions at forty-five degrees from z, one to its right and one to its left.
+310|So the angle in the first three combinations is forty-five degrees. In the fourth combination it is one hundred and thirty-five.
+311|The correlation coefficient in the first three is one over the square root of two. In the fourth it is the same number with a minus sign. We add the three and subtract the fourth.
+312|So the number S is two times the square root of two, that is 2.83. And this is more than two!
+313|So no cards can give the results of a Bell pair. The probability of success here is eighty-five out of a hundred, instead of seventy-five.
+314|Where does the difference come from? Let us compare two lines. For the simplest cards that always agree at angle zero, the correlation coefficient falls with the angle along a straight line.
+315|In quantum mechanics it is the cosine, and the cosine starts slowly at small angles. At forty-five degrees the straight line gives one half, and the cosine gives about seven tenths.
+316|Question: if the second station chose z and x like the first, what would the number S be?
+317|We add one from z with z, and two zeros from the two perpendicular combinations, then we subtract one from x with x. The result is zero. That is why we need the tilted angles.
+318|The two theories give two different numbers. So what did the laboratory find?
+401|What do we want now? We want to compute the number S from the results of the experiments.
+402|We start with Delft. In the first combination there are fifty-three trials. The two outcomes agreed in forty-six of them and differed in seven. So the correlation coefficient is 0.74.
+403|We do the same for the other three combinations, then we add and subtract. The number S is 2.42. And this is more than two!
+404|But the trials are few. Was it an accident? The researchers computed the probability that cards reach this success or more, and found that it is not more than four in a hundred.
+405|In Zurich, in 2023, researchers repeated the experiment with two superconducting qubits, thirty metres apart. It contains more than a million trials.
+406|They found that the number S is 2.07. The excess is small, but the error is more than twenty times smaller. So we cannot explain it by accident.
+407|And we return to Geneva. In Lecture 5 the correlation coefficient was the cosine of the sum of the two phases, multiplied by the visibility of the fringes. So the two phases here are like the two angles of measurement.
+408|So the largest value of the number S is two times the square root of two, multiplied by the visibility. S exceeds two if the visibility is more than one over the square root of two, that is about seventy-one out of a hundred.
+409|The visibility in Geneva was eighty-five out of a hundred. So the number S is 2.41. The results of the two photons are not written by cards either.
+410|The first to test Bell's inequality in the laboratory were Freedman and Clauser, in 1972. Ten years later Alain Aspect and his colleagues changed the direction of measurement while the photons were on their way.
+411|And in 2022 Aspect, Clauser and Zeilinger received the Nobel Prize in Physics for their experiments with entangled photons.
+412|Question: in an experiment the visibility of the fringes was sixty out of a hundred. Does this experiment exceed Bell's inequality?
+413|No. Sixty is less than seventy-one. Still, the pair may be entangled. Entanglement is a condition for exceeding the inequality, but it is not enough by itself.
+414|The experiments exceeded the number two. So what exactly has fallen?
+501|What do we want now? We want to know what the experiment has proved, and what it has not proved.
+502|One of you may object: perhaps a hidden signal went from one station to the other and changed what is on the card. Every objection of this kind is called a loophole.
+9502|A loophole.
+503|In Delft light needs four and a quarter millionths of a second to cover the distance. Within this time each laboratory finishes the choice and the measurement. So no signal arrives in time.
+504|The second loophole: in the old experiments with photons, as in Geneva, most of the photons were lost. And the pairs that we recorded may not represent all pairs.
+505|In Delft, however, every trial counts. First a signal arrives which says that the two electrons became entangled, then each laboratory gives an outcome every time. That is why the experiment was called loophole-free.
+506|One assumption remains that we cannot do without: that the choice of direction is truly random and has nothing to do with what is on the cards.
+507|So the two assumptions cannot both be true: that the outcomes are written in advance, and that what is chosen in one place does not change what is written in a distant place.
+508|The experiment does not say which of the two assumptions is false. In most books we give up the first: the outcome of the measurement was not there before the measurement. In Bohm's theory we give up the second.
+509|Does this mean that one of the particles sends something to the other? We know of no experiment that shows it. And we proved in the last lecture that the probabilities of each station alone do not change.
+510|The physical meaning: the correlation of the two particles is stronger than every agreement made in advance, but we cannot write a message with it. With this we have paid the debt of Lecture 5.
+511|Question: somebody says that the two particles are like the two gloves of a pair. Which measurement answers him?
+512|We measure in tilted directions, then we compute the number S. The gloves do not exceed two, and the Bell pair does.
+513|Entanglement exceeded the number two. If the goal were always reached, the number would be four. Can entanglement reach it?
+601|What do we want now? We want the largest value of the number S in quantum mechanics.
+602|The correlation coefficient of a Bell pair is the cosine of the angle. So it is the dot product of two vectors, each of length one: the vector of the direction at the first station and the vector of the direction at the second.
+603|We write the number S as we wrote it for two cards, and we put a vector in place of every number. Two terms are left: the first with the sum of the two vectors of the second station, and the other with their difference.
+604|The dot product with a vector of length one is not more than the length of the other vector. So S is not more than the length of the sum plus the length of the difference.
+605|The sum and the difference are the two diagonals of a rhombus whose side is one. They are perpendicular, and the sum of their squares is four. So the sum of the two lengths is largest when they are equal, that is when the rhombus becomes a square.
+606|Then the length of each diagonal is the square root of two, and their sum is two times the square root of two. This is the largest possible number. It is called Tsirelson's bound.
+9606|Tsirelson's bound.
+607|The difference between the two proofs is clear. With the cards one of the two terms was always zero. With the vectors neither of them vanishes.
+608|This proof is for a Bell pair. In the written notes there is a proof for all states and all measurements.
+609|Why does nature stop here and not reach four? The impossibility of sending messages does not explain it by itself. Popescu and Rohrlich found an imagined correlation that reaches four and still carries no message. This question is still open.
+610|Bell's inequality also has a practical use. If a device exceeds the number two, its outcomes were not written down with anybody. So we make random numbers with it, and we are sure of them without opening the device.
+611|Secret keys that no eavesdropper knows are built on this idea. We will return to them in Lecture 9.
+612|Until now we needed the average of many trials. Can the cards fall in a single trial?
+701|What do we want now? We want a contradiction with the cards that needs no average. We find it in the GHZ state of the last lecture.
+702|We have three stations, each with one qubit. Each station measures in the x direction or in the y direction. Then we multiply the three outcomes.
+703|Remember what the two gates do. X only flips the digit. Y also flips the digit, and it multiplies the amplitude by i if the digit is zero, and by minus i if it is one.
+704|We apply X to all three. The first term becomes the other term, and the other becomes the first. So the state does not change. This means that the product of the three outcomes is always plus one.
+705|Then we apply X to one and Y to two. The amplitude is multiplied by i twice, that is by minus one. So the product of the three outcomes is always minus one.
+706|Now the cards. There are two numbers on every card: the outcome of x and the outcome of y. We have three combinations with one x, and the product of the outcomes in each of them is minus one.
+707|We multiply the three combinations together and get minus one. Every y outcome appears twice, so its square is one, and it disappears. The three x outcomes are left, and their product is minus one.
+708|The cards say: always minus one. Quantum mechanics says: always plus one. So a single trial is enough, in an experiment of perfect precision!
+709|In the year 2000 researchers in Austria measured three entangled photons, and their results agreed with quantum mechanics, not with the cards.
+710|The physical meaning: we cannot fill a table with the outcomes of measurements that we did not perform. Such a table contradicts itself.
+711|Question: two stations measured in the x direction, and plus one and minus one appeared. What does the third find in the x direction?
+712|Minus one. The product of the three outcomes must be plus one.
+713|We proved all of this on the board. Can a computer find cards that are smarter than ours?
+801|What do we want now? We want to let the computer search for the best cards, and to repeat the experiment with the Schrödinger equation.
+802|The first test: the program starts with random cards, then changes them, and keeps every change that raises the success. We repeated this a thousand times, and the search stopped at two every time.
+803|The second: we repeat the Delft experiment a million times with the best cards, with 245 trials in each experiment. The cards reached the success of Delft in only about four experiments out of every hundred.
+804|The third: two electrons in silicon. One pulse makes entanglement between them, then another pulse turns each of them to the direction of measurement. The program knows none of today's laws.
+805|Out came the cosine, and not the straight line. The number S is 2.83, which is almost Tsirelson's bound.
+901|This is the whole board. It holds three ideas that we want to stay with you.
+902|First: if the outcomes are written in advance, and what is chosen far away does not change them, then the number S is not more than two. The physical meaning: every agreement made in advance has a limit that we can compute.
+903|Second: the Bell pair exceeds this limit, and the laboratory has seen it. The physical meaning: the two particles do not carry written outcomes like the two gloves of a pair.
+904|Third: entanglement has a limit as well, two times the square root of two. The physical meaning: quantum correlation is stronger than the cards, but it does not reach everything we can imagine, and it carries no message.
+905|We return to the ledger of debts. Today we paid the biggest debt: no agreement made in advance explains the outcomes of the two particles, as long as the choice in one place does not change what is written in the other.
+906|One debt from Lecture 6 remains: is there a machine that copies every state? It is due in the next lecture.
+907|Answer from memory. Why can the number S not be four with the cards?
+908|Because the two numbers of the second card are equal or opposite. So the difference vanishes or the sum vanishes, and two is left.
+909|And why is it not enough to measure in z and x?
+910|Because the cards can give the same results there. The difference appears only in tilted directions.
+911|Today's papers are three. The first is by John Bell, from 1964, and it holds the first proof. The second is from Delft, a loophole-free experiment. The third is from Zurich, with two qubits on two chips.
+912|In the next lecture we use entanglement as a tool. We move the state of a qubit from one place to another, without copying it and without knowing it. Before that comes a problem session, in which we solve problems on entanglement and Bell's inequality.
+913|Until we meet again.
