@@ -1,0 +1,124 @@
+1|In 1975, in the city of Grenoble in France, researchers sent neutrons from a nuclear reactor into a crystal of silicon.
+2|The neutron is one of the particles of the nucleus, and it has no charge. But it has a magnetic moment, like the silver atom. And a measurement of this moment gives one of only two outcomes. So the neutron is a qubit.
+3|The crystal has three plates. The first opens two ways for the neutron. The second directs the two ways so that they meet at the third. Behind it, two detectors count the neutrons.
+4|This is an interferometer for neutrons, like the one we saw in the first lecture.
+5|At any moment there is no more than one neutron in the crystal. So the interference here is between two ways of a single neutron.
+6|Now we place a magnet on one of the two ways. Its magnetic field turns the magnetic moment of the neutron. The stronger the field, the larger the angle of rotation, and the counts at the two detectors change.
+7|We increase the field until the magnetic moment turns through one full turn and comes back to its first direction. We expect the number of neutrons to come back too.
+8|But the number does not come back! The detector that counted the most now counts the fewest.
+9|We increase the field again, until the magnetic moment makes a second turn. Only then does the number come back to what it was at the start.
+10|In the same year, another team found the same thing at the University of Michigan.
+11|This is the puzzle of today: the magnetic moment returns to its direction after one turn, but the state of the neutron returns only after two turns! What changed after the first turn?
+12|This matters for the quantum computer, because every gate on a single qubit is a rotation of this kind.
+13|From the last lecture we have the Bloch sphere: every state has one point on its surface. We also have a debt from it: why do we write on the board half of the angle that we measure in the laboratory?
+14|Our road has five steps: first we find what any gate does to the sphere, then we see the famous gates, then we prove the half angle and solve the puzzle, then we find what turns the state, and then we test all of it on the computer.
+101|What do we want now? We want to know how the points of the sphere move when the state passes through a gate.
+102|Every gate has two properties. The first: if we put in the sum of two states, what comes out is the sum of what comes out for each of them alone. So it is enough to know what comes out for zero and what comes out for one. This property is called linearity.
+103|The second: the gate keeps the length of the state vector, because the sum of the two probabilities stays one. We write the gate as a matrix, and a matrix that keeps the length is called a unitary matrix.
+104|From these two properties we draw an important conclusion. Take two states and add them. The gate keeps the length of the first, the length of the second, and the length of the sum.
+105|The square of the length of the sum has three terms: the square of the first, the square of the second, and the interference term. None of the lengths has changed, so the interference term has not changed either.
+106|We compute the interference term from the inner product, which measures how much the two states are alike. So the inner product of two states does not change when both pass through the same gate.
+107|The inner product fixes the angle between the two points on the sphere. So the gate does not change the distance between any two points.
+108|Its physical meaning: if two states are hard to distinguish, no gate makes it easier.
+109|Imagine a sphere with points drawn on it. We want to move the points and keep the distances between them as they are. There are only two ways: turn the sphere, or take its mirror image and then turn it.
+110|A question: is there a gate that moves every state to the opposite point of the sphere?
+111|Let us try. We choose a gate that exchanges zero and one, and exchanges plus and minus. These four states have moved to the opposite points. But the state plus i stays in its place!
+112|So the gate we are looking for does not exist. Moving every point to the opposite side is like a mirror image: it makes a right hand into a left hand.
+113|No gate can do that, because a gate works little by little. At the beginning the points are in their places, then they move with time, without jumps. And a right hand never becomes a left hand, however we move it.
+114|So every gate on a single qubit is a rotation of the sphere.
+115|About two hundred and fifty years ago, Euler proved that every rotation has an axis. Two opposite points of the sphere do not move, and all other points turn about them by one angle, which we call delta.
+116|Every rotation can be reversed: we turn the sphere about the same axis, by the same angle, but in the other direction. So every quantum gate is reversible.
+117|Its physical meaning: a quantum gate loses no information. An ordinary computer may add two numbers and give us five. From the five alone we do not know whether they were two and three, or one and four.
+118|And a measurement is not a gate. After the measurement we cannot restore the first state, because the outcome does not tell us where the point was on the sphere.
+119|Every gate is a rotation, and every rotation has an axis and an angle. So what is the axis of each famous gate? And what is its angle?
+201|What do we want now? We want to find the axis and the angle of the gates that we meet in every quantum program.
+202|We start with the gate X. It makes zero into one, and one into zero. This is what the NOT gate does in an ordinary computer.
+203|To find its axis, we look for a state that it does not move. The state plus has two equal amplitudes, so if we exchange them the state stays as it is. A state that the gate does not move is called an eigenstate.
+204|So the axis is x. The upper pole has moved to the lower one, so the angle is half a turn. Therefore the gate X is half a turn about the axis x.
+205|The gate Z leaves the amplitude of zero as it is, and multiplies the amplitude of one by minus one. So the two poles do not move, and the relative phase grows by half a turn. It is half a turn about the axis z.
+206|The gate Y is half a turn about the axis y. We saw it a moment ago: it is the one that did not move the state plus i. These three gates are called the Pauli gates.
+207|Rotations about z by a smaller angle have other names: the gate S is a quarter of a turn, and the gate T is an eighth of a turn. We made this rotation in the interferometer, when we made one of the two ways longer.
+208|The Hadamard gate takes zero to plus, and takes plus to zero. So it exchanges the directions z and x. Therefore its axis lies in the middle between them, and its angle is half a turn.
+209|Now we understand what we saw in the first lecture: two beam splitters, one after the other, bring the photon back to the state zero. Half a turn and then half a turn about the same axis bring the point back to its place.
+210|A question: we place three gates in a row: Hadamard, then Z, then Hadamard. We start from zero. Which state do we reach?
+211|Hadamard takes zero to plus, then Z takes it to minus, then Hadamard takes it to one. And if we start from one, we reach zero. So the three gates together are the gate X!
+212|The reason is that the Hadamard gate exchanges the two axes: the rotation was about z, and it became a rotation about x. That is why we used it before the measurement in the last lecture, when we wanted to measure in the direction x.
+213|Does the order of the gates matter? Take a book, and turn it a quarter of a turn about a vertical axis, then a quarter of a turn about a horizontal axis. Then do it again in the opposite order. The book ends up in a different position.
+214|It is the same on the sphere. We start from zero. Hadamard then S: we reach the state plus i. S then Hadamard: we reach the state plus. So these two gates do not commute.
+215|We know how the point turns on the sphere. How does the state vector turn on the board?
+301|What do we want now? We want to prove the half angle, and to solve the puzzle of the neutron.
+302|We start from the state zero and turn the point on the sphere by the angle delta, towards one. The state vector on the board then turns by an angle that we call omega. What is the relation between the two angles?
+303|We use two facts. The first: rotations about one axis add up. If we turn the sphere by thirty degrees and then by another thirty, we have turned it by sixty. It is the same on the board: if delta doubles, omega doubles.
+304|So the ratio of omega to delta is constant, whatever the angle. It is enough to know it at one angle.
+305|The second fact gives us this angle. If delta is one hundred and eighty degrees, we reach one. And a measurement always distinguishes zero from one, so they are orthogonal on the board. Therefore omega is ninety degrees.
+306|Ninety out of one hundred and eighty is one half. The ratio is constant, so omega is always half of delta. And so we have paid the debt.
+307|Its physical meaning: two states that one measurement always distinguishes are ninety degrees apart on the board, and one hundred and eighty degrees apart on the sphere. This is where the half comes from.
+308|Now we write the matrix of the rotation. We start with the axis z: the arrow of zero turns by minus half of delta, and the arrow of one turns by plus half of delta. So the relative phase grows by delta, and the sphere turns by the angle delta.
+309|We write this with the Pauli matrices: the cosine of half delta times the identity matrix, minus i times the sine of half delta times Z. For any other axis, we put its matrix in the place of Z.
+310|Its physical meaning: every rotation is a superposition of two things: that nothing happens at all, and that the sphere makes half a turn. The angle fixes the amplitude of each of them.
+311|A question: we turned the magnetic moment of the neutron by one full turn, that is three hundred and sixty degrees. By what angle did the state vector turn on the board?
+312|It turned by half of that: one hundred and eighty degrees. So it did not return to its first direction. It now points in the opposite direction!
+313|So after one full turn the state is multiplied by minus one, and after two turns it is back as it was. The matrix says the same: the cosine of one hundred and eighty degrees is minus one, and its sine is zero.
+314|But multiplying by minus one is a global phase. And we proved in the last lecture that a global phase changes no probability. So how did its effect show up in Grenoble?
+315|Because the magnet stood on one way only. The arrow of this way alone was reversed, and the arrow of the other way stayed as it was. So the minus sign became a relative phase between the two ways. And a relative phase changes the probability!
+316|At the start, the two arrows agreed at the first detector, so its count was as large as possible. After one turn they were opposite, so it was as small as possible. After two turns they agreed again. And this is the solution of the puzzle!
+317|We write the probability as we wrote the law of the fringes: we add one and the cosine of the phase, then divide by two. The phase here is half of the angle of rotation: delta over two.
+318|The researchers measured the angle of rotation after which the count comes back. They found seven hundred and four degrees, with an error margin of thirty-eight degrees. The law gives seven hundred and twenty.
+319|Three years later they repeated the experiment with higher precision. They found seven hundred and seventeen degrees, with an error margin of four degrees. This agrees with the law.
+320|With our own hands we can make something that comes back only after two turns. We tie a cube to the walls with ribbons, then turn it once, and the ribbons are twisted. We cannot remove this twist while the cube stays still.
+321|Then we turn it a second time in the same direction. Now we move the ribbons around the cube while it stays still, and the whole twist disappears!
+322|So after two turns the ribbons come back as they were, and after one turn they do not. This experiment is attributed to Dirac.
+323|A question: we turned the magnetic moment on the first way by one and a half turns. What is the probability that the neutron reaches the first detector?
+324|The angle of rotation is five hundred and forty degrees, half of it is two hundred and seventy, and its cosine is zero. So the probability is one half.
+325|We know how the state turns. What turns it in the laboratory?
+401|What do we want now? We want to know what turns the state in the laboratory, and how we choose the axis and the angle.
+402|We start with a basic law of quantum mechanics, known to us from experiments. If the state has a definite energy, the arrow of its amplitude turns with time, and its length does not change.
+403|The number of turns of the arrow in one second is called the frequency.
+404|The frequency equals the energy divided by Planck's constant. So the larger the energy, the faster the arrow turns.
+405|The qubit has two energy levels: the energy of the state zero, and the energy of the state one.
+406|So the arrow of alpha turns with one frequency, and the arrow of beta turns with another. The angle between them then changes with time, and this angle is the relative phase phi. Therefore the point on the sphere turns about the axis z.
+407|The frequency of this rotation equals the energy difference between the two levels, divided by Planck's constant.
+408|If we raised both energies by the same amount, the two arrows would turn together by one additional angle. This is a global phase, and it changes no probability. So what shows in the experiment is only the energy difference.
+409|This is what happened to the neutron. In the magnetic field the energy is lower if the moment points along the field, and higher if it points against the field. So the moment turns about the direction of the field. This motion is called precession.
+410|In a magnetic resonance imaging machine, the magnetic moment of the hydrogen nucleus turns in the same way, about sixty-four million turns per second.
+411|We write all of this in one equation: the Schrödinger equation.
+412|On the left is the rate of change of the state with time, multiplied by i and by the reduced Planck constant. On the right is the Hamiltonian multiplied by the state. The Hamiltonian is a matrix from which we compute the energies of the qubit.
+413|The number i has a physical meaning: it makes the change perpendicular to the state vector. So the length of the vector neither grows nor shrinks, it only turns. That is why the sum of the two probabilities stays one.
+414|We write the Hamiltonian of a single qubit with the Pauli matrices: a number times X, plus a number times Y, plus a number times Z. These three numbers are the components of a vector that we call the vector d.
+415|The direction of d is the axis of rotation, and its length is half of the energy difference. Now we know how to make any gate: we choose the axis by the direction of the vector d, and we choose the angle by the time for which it acts.
+416|On the chip there is a problem: the energy difference between zero and one is always there, so the point turns about z and does not move from zero to one. Therefore we send microwaves to the qubit, whose frequency equals its own frequency.
+417|This is like a swing. If we give it a small push each time it goes and comes back, it rises little by little. If we push it with another frequency, it does not rise. This phenomenon is called resonance.
+418|So does the point on the sphere: it moves from the upper pole to the lower one, while it turns fast about z. If we ourselves turn with it about z, we see one slow rotation about a horizontal axis. We say that we are looking from the rotating frame.
+419|We send the waves for a short time, and this is called a pulse.
+420|In Google's chip of 2019, the pulse of a single gate lasted twenty-five billionths of a second.
+421|A question: a pulse turns the point by half a turn, from zero to one. Where does the point arrive if we stop the pulse halfway through its duration?
+422|The point makes only a quarter of a turn, so it arrives at the equator of the sphere. There the probability of each outcome is one half.
+423|We do not need a new device for every axis. Euler proved that every rotation can be made from three rotations: about z, then about x, then about z once more. Their angles are called the Euler angles.
+424|We have written the Schrödinger equation on the board. Is it enough, alone, to give us what the researchers saw in Grenoble?
+501|What do we want now? We want to repeat the experiment of Grenoble in the computer, with the Schrödinger equation alone.
+502|We give the computer the wave of the neutron. It has two components: the first for the moment that points up, and the second for the moment that points down. And we give it the energy of the moment in the magnetic field.
+503|We do not write the half angle in the program, nor the Bloch sphere, nor that the sign flips after one turn.
+504|Watch the wave. It divides over two ways, a part of it passes through the magnetic field, and then the two parts meet.
+505|We repeat the calculation for many values of the field. Each time we compute two things: the direction of the magnetic moment behind the field, and the probability that the neutron reaches the first detector.
+506|The moment is back in its direction after three hundred and sixty degrees. But the probability comes back only after seven hundred and twenty!
+507|The points come from the Schrödinger equation, the line from our law on the board, and they agree.
+508|Then we repeat the calculation for moments that point in different directions, drawn by lot. We find the same curve! That is why the experiment worked in Grenoble, although the moments of the neutrons pointed in all directions.
+509|The second test is for the idea of rotation. We take a photonic chip and choose its dimensions by lot. We send twenty-four states through it, and measure the place of every point before the chip and behind it.
+510|Watch the points. All of them have moved, and the distances between them have not changed.
+511|Then we look for one axis and one angle that carry all the points from their first places to their new places. We found them for every chip that we tried.
+512|No gate in the laboratory is perfect. The angle of rotation can be slightly larger or smaller. In that chip of Google, the average error of a single gate was about one and a half in a thousand. The correction of errors is the subject of later lectures.
+601|This is the whole board. There are three ideas in it that we want to stay with you.
+602|First: every gate on a single qubit is a rotation of the sphere, with an axis and an angle. Its physical meaning: the gate loses no information about the state, so we can always reverse it.
+603|Second: if the sphere turns by an angle, the state vector turns by half of it. Its physical meaning: after one full turn the sign of the state flips. This shows only by interference, if the state has turned on one of the two ways and has not turned on the other.
+604|Third: the Schrödinger equation describes how the state turns with time, and the frequency of the rotation is the energy difference divided by Planck's constant. Its physical meaning: we make the gate when we choose the Hamiltonian, and choose how long it acts.
+605|This rotation is not only for the quantum computer: we measure time with it. The energy difference between two levels in the caesium atom gives about nine billion turns per second. The atomic clock works by counting these turns.
+606|We come back to the ledger of debts. Today we paid the debt of the half angle. What remains is to know why the probability is the square of the length. We answer that in the next lecture.
+607|And the new debt: there are infinitely many angles of rotation. So do we need infinitely many gates? Or are a few gates enough, such as Hadamard and T? We will find out in Lecture 11.
+608|Answer from memory. Why is there no gate that moves every state from its place?
+609|Because the gate is a rotation, and every rotation has two points on its axis that do not move. They are the two eigenstates.
+610|And why does the number of neutrons not come back after one turn?
+611|Because the state vector turned by only half a turn, so its sign flipped on one way.
+612|There are three papers today. The first is from Grenoble, with the neutron experiment. The second is from Michigan, with the same experiment done in another way. The third is from Google, with gates that work by pulses.
+613|And now we look at the next lecture. We saw that every gate can be reversed, and that a measurement cannot.
+614|So what happens to the state at the moment of the measurement? And where does the probability come from?
+615|Until we meet again.
