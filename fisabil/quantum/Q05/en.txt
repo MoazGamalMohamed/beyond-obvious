@@ -1,0 +1,147 @@
+1|In 1998, four researchers from the Swiss city of Geneva published an experiment. In it they sent two photons in two different directions, through optical fibres of the telecom network.
+2|An optical fibre is a thin thread of glass with light travelling inside it.
+3|The first photon reached a village north of the city, and the second reached a village in the south-west. The distance between the two villages is about eleven kilometres.
+4|In each village there is an interferometer. It works like the one we met in Lecture 1: a beam splitter, then two paths, then a second beam splitter, then two detectors. And we can change the phase of one of the two paths.
+5|Remember what we saw there. When the phase changed, the number of photons went up in one detector and down in the other. This is interference.
+6|But in the first village the researchers changed the phase, and the number did not change in either detector! Half of the photons here and half of them there, whatever the phase was. The same in the second village.
+7|In each village there is a list of outcomes. So they compared the two lists: the outcome of each photon, and the outcome of the photon that left the source with it. And they counted the pairs in which the two outcomes were equal.
+8|They found that this number goes up and down whenever they change the phase. The interference appeared in the pair, and it did not appear in either photon alone!
+9|Stranger still, this number depends on the sum of two phases: a phase in the first village, and a phase in the second village.
+10|This is the puzzle of today: each photon alone does not interfere, and the two photons together do. So where does this interference take place?
+11|And we have another puzzle. In 2025, in the German town of Jülich, researchers calculated what fifty qubits do.
+12|They needed more than sixteen thousand processors, in the fastest supercomputer in Europe.
+13|And if they had added a single qubit, they would have needed twice this computer! Why?
+14|The two puzzles have one origin: the way we write the state of more than one qubit.
+15|Our road has seven steps: we write the state of two qubits, then we learn when to multiply amplitudes, then we find a state that does not separate into two states, then we solve the puzzle of Geneva.
+16|After that we measure one of the two qubits alone, then we solve the puzzle of the supercomputer, and then we test all of it.
+101|What do we want now? We want to write the state of two qubits together, as we wrote the state of one qubit.
+102|One qubit has two outcomes: zero, or one. Each outcome has an amplitude, a number that we draw as an arrow, and the square of its length is the probability.
+103|Now we measure two qubits: the first and the second. So the possible outcomes are four: zero zero, zero one, one zero, one one. The first digit is the outcome of the first qubit, and the second digit is the outcome of the second.
+104|This is like throwing two dice. One die has six outcomes. Two dice have thirty-six outcomes, not twelve. The numbers of outcomes are multiplied, not added.
+105|Every joint outcome has an amplitude. So we have four amplitudes, and we put them in a table: the row gives the outcome of the first, and the column gives the outcome of the second.
+106|Then we write them in one line with four terms. Each term has an amplitude, together with the outcome that it belongs to. This is the joint state.
+107|Its physical meaning: the amplitude here belongs to the whole pair, and not to one of the two qubits. The square of its length is the probability that the two outcomes appear together. And the sum of the four squares is one.
+108|The rule of interference does not change. If two paths lead to the same joint outcome, we first add the two amplitudes, and then we square. We will need this to solve the puzzle of Geneva.
+109|Question: all four amplitudes are one half. What is the probability that the two outcomes are equal?
+110|The probability is one half: a quarter for the outcome zero zero, and a quarter for the outcome one one. These are two different outcomes, so we add the two probabilities, and we do not add the two amplitudes.
+111|We know how to write the four amplitudes. How do we calculate them? We begin with two qubits that have nothing to do with each other.
+201|What do we want now? We have two qubits in two rooms, and we have prepared each of them on its own. We want to calculate the amplitudes of the pair from their amplitudes.
+202|The state of the first: alpha with the zero, and beta with the one. The state of the second: gamma with the zero, and delta with the one.
+203|Let us first suppose that the second is in state zero. Then the superposition of the first does not change: the amplitude of zero zero is alpha, and the amplitude of one zero is beta.
+204|Then we put the second in a superposition too. So every term branches into two terms: one multiplied by gamma, and one multiplied by delta.
+205|We get four amplitudes: alpha times gamma, alpha times delta, beta times gamma, and beta times delta. The name of this operation is the tensor product.
+206|We write it with this sign: a circle with a multiplication sign inside it. And the rule is simple: the amplitude of the two outcomes together is the amplitude of the first times the amplitude of the second.
+207|What does it mean to multiply two amplitudes? We multiply the two lengths, and we add the two angles. Each of the two has a physical meaning.
+208|When we multiply the two lengths, the two probabilities are multiplied. This is the rule of independent events. If we toss two coins, the probability that both show heads is a half times a half, which is a quarter.
+209|And when we add the two angles, the two energies are added. An arrow turns with a frequency equal to the energy divided by Planck's constant. The energy of two independent qubits is the sum of the two energies. So the arrow of the pair turns with the sum of the two frequencies.
+210|So the tensor product joins two rules that we know: the probabilities of independent things are multiplied, and their energies are added.
+211|And what does a gate on the first qubit alone do? It does not change the digit of the second. So it works in each column on its own, and mixes the two amplitudes in it.
+212|A gate on the second works in each row on its own. And notice: the gate worked on one qubit, and it changed all four amplitudes.
+213|In books we find the four amplitudes in one column, and with them a matrix of four rows and four columns. It is the tensor product of the matrix of the gate and the identity matrix, the one that changes nothing.
+214|An example: both qubits are in state zero. We apply Hadamard to the first, and then to the second. Every amplitude becomes one half. This is what the first beam splitter does to the two photons of Geneva.
+215|Question: the first is in state one, and the second is in state plus. What are the four amplitudes?
+216|In the first row two zeros, because the outcome of the first is never zero. In the second row two equal amplitudes, each of them one over the square root of two.
+217|From two states we made a table. Is the reverse true? Can we separate every table into two states?
+301|What do we want now? We want a test that tells us whether the table separates into a state for the first and a state for the second.
+302|What does each row say? The first row is the state of the second qubit if the outcome of the first is zero. And the second row is its state if the outcome of the first is one.
+303|When the two qubits are independent, we find gamma and delta in both rows: once multiplied by alpha, and once multiplied by beta. So the state is the same in the two rows, and it does not depend on the outcome of the first.
+304|We test this with two multiplications. We multiply the two amplitudes on the diagonal: the amplitude of zero zero times the amplitude of one one. Then we multiply the other two amplitudes.
+305|If the two qubits are independent, the two products are equal, because each of them holds the same four numbers: alpha, beta, gamma and delta.
+306|The reverse is also true. If the two products are equal, the ratio of the two amplitudes is the same in the two columns. So the two rows hold the same state, and the table separates.
+307|The difference between the two products is called the determinant. If the determinant is zero, the table separates.
+308|Now we take this state: zero zero plus one one, and we divide the sum by the square root of two. The product on the diagonal is one half, and the other product is zero. So the determinant is one half, and the table does not separate!
+309|What does this state say? If the outcome of the first is zero, the second is in state zero. And if it is one, the second is in state one. So we cannot write a state for the second alone.
+310|The name of this is quantum entanglement.
+311|The name comes from Erwin Schrödinger, in 1935.
+312|He wrote that if two systems interact and then part, we cannot give each of them a state of its own. And he said that this is the trait that sets quantum mechanics apart.
+313|How do we calculate the amount of entanglement? We draw every row as a vector. If the two vectors have the same direction, the two qubits are independent. The larger the angle between them, the larger the entanglement.
+314|We calculate it from the area of the figure that the two vectors draw, a parallelogram.
+315|This area is the determinant itself, without its sign, and its largest value is one half. We multiply it by two, and we get the concurrence: zero for two independent qubits, and one for full entanglement.
+316|In Lecture 2 we said that two spheres are not enough to describe two qubits. Now we know why. Each sphere has two angles, so the two spheres hold four numbers.
+317|But the state of the pair has four amplitudes, which is eight numbers. We remove one because the sum of the probabilities is one, and we remove one for the global phase, so six remain.
+318|So the states that separate are very rare, like a line drawn on a page. If we choose a point of the page at random, it will not fall exactly on the line. So almost all states are entangled.
+319|Question: three of the amplitudes are one half, and the amplitude of one one is minus one half. Does this table separate?
+320|It does not separate. The product on the diagonal is minus a quarter, and the other product is a quarter. So the determinant is minus one half and the entanglement is full, although the four probabilities are equal! Here the whole entanglement sits in a single sign.
+321|Now we have a state for the pair, while neither of the two has a state of its own. This is what we need in Geneva.
+401|What do we want now? We want to write the state of the two photons before they reach the last beam splitter.
+402|The two photons began in a crystal lit by a laser. One photon of the laser enters it, and two photons leave it at the same moment, each with half of the energy.
+403|In each village there are two paths. We call the short one zero, and we call the long one one. A photon that takes the long path is late by about a nanosecond, which is about a billionth of a second.
+404|After the first beam splitter the four amplitudes are equal: each of them is one half. This is a table that separates. So there is no entanglement between the two paths so far.
+405|Then the researchers compared the two arrival times. If one of the two paths is short and the other is long, one of the photons arrives after the other. They did not count these pairs. They counted the pairs that arrived together.
+406|This is a measurement, so we use the rule of Lecture 4: we keep the part of the state that agrees with the outcome, we remove the rest, and then we divide by the length. Only the diagonal remains. And this is an entangled state!
+407|So the pair has two paths: the two short ones together, or the two long ones together. And there is no trace that shows which of the two it took, because the moment when the photons left the crystal is not recorded anywhere.
+408|Then we add the two phases. The first phase turns the amplitude of the long path in the first village, and the second phase turns it in the second village.
+409|So the amplitude of zero zero does not turn. But the amplitude of one one turns by the two phases together, because multiplying amplitudes adds the angles. So the relative phase is the sum of the two phases.
+410|Whose phase is this? It is not the first photon's, and it is not the second's. It is the phase between the two paths of the whole pair. So how do we see it in the outcomes?
+501|What do we want now? We want to calculate what the last beam splitter does in each village, and then solve the puzzle.
+502|The beam splitter is the Hadamard gate. It carries state zero to the sum of the two states, and it carries state one to their difference.
+503|We apply it to the two photons. So two arrows reach every joint outcome: the arrow of the two short paths, and the arrow of the two long paths.
+504|The arrow of the short paths has the same sign in all four outcomes. The arrow of the long paths is multiplied by minus one for every outcome that equals one. If the two outcomes are one and one, it is multiplied twice, and the sign is positive again.
+505|So if the two outcomes are equal, we add the two arrows. If they differ, we subtract one from the other. And the angle between the two arrows is the sum of the two phases.
+506|We square as we did in Lecture 1. So the probability that the two outcomes are equal is: one plus the cosine of the sum of the two phases, divided by two. This is the interference that they saw in Geneva.
+507|And what does the list of the first village say on its own? We add the two probabilities of the first row. One of them has plus the cosine, and the other has minus the cosine. So the phase disappears, and one half remains.
+508|This solves the puzzle! The two paths that interfere are two paths of the pair. That is why we do not see the interference in one list, and we see it when we compare the two lists.
+509|This relation between the two lists is called correlation.
+510|In the Geneva paper the visibility of the fringes was eighty-five per cent. Then the researchers subtracted the pairs that arrived together by accident, and it became about ninety-five per cent.
+511|Can we send a message by changing the phase? No, because the other list on its own never changes. To see the interference, both lists must reach us, by telephone or by post.
+512|You may say: perhaps the two photons agreed on their outcomes before they parted. What we have seen today is not enough to answer. In Lecture 7 we find the answer in the measurements of Geneva themselves.
+513|Question: the first phase is ninety degrees, and the second is ninety degrees. What is the probability that the two outcomes are equal?
+514|The probability is zero. The sum of the two phases is a hundred and eighty degrees, and its cosine is minus one. So the two outcomes are always different, although the probability of each outcome on its own is one half!
+515|In 2026, researchers from the Australian city of Canberra published an experiment that is similar to it, with two helium atoms in place of the two photons.
+516|We know where the interference appears. But why did it vanish from the single photon? There is a general law for this, which we saw in Lecture 1.
+601|What do we want now? We want to know what happens to the state of the pair when we measure one of the two qubits. With this we pay two debts.
+602|We measure the first alone. The probability of zero is the sum of the two squares of the first row. After the measurement we keep this row and divide it by its length. It is now the state of the second qubit.
+603|If the two qubits are independent, the second does not change when we measure the first. If they are entangled, the second now has a state of its own, and it depends on the outcome that appeared at the first.
+604|Now we pay the debt of Lecture 4 and write the state of the qubit and the pointer together. The zero has its amplitude alpha, and with it a state of the pointer. The one has its amplitude beta, and with it another state of the pointer.
+605|This is an entangled state, because the two states of the pointer are different. And through this difference the pointer shows us the state of the qubit. So every measurement begins with entanglement.
+606|Does the qubit alone interfere? We apply Hadamard to it. So we add the two rows: alpha times the first state of the pointer, plus beta times the second state of the pointer.
+607|If the two states of the pointer are identical, the interference is complete. If they are orthogonal, the square of the length of the sum is the sum of the two squares, as the Pythagorean theorem says. So no interference term is left.
+608|Between these two limits the interference term is multiplied by the inner product of the two pointer states. We met it in Lecture 2: a number that shows how similar two states are.
+609|If alpha and beta have the same length, the visibility of the fringes equals the length of this inner product.
+610|The visibility and the which-path knowledge are two sides of a right triangle whose hypotenuse is one. So the sum of their squares is one. This is the law of Lecture 1!
+611|With this we pay its debt: what happens to the trace that the photon leaves behind? It is not lost. It is entanglement between the photon and what surrounds it.
+612|And in Geneva each photon is a pointer that shows the path of the other. The two states of this pointer, short and long, are orthogonal. That is why the interference vanished from each photon alone.
+613|We see this on the Bloch sphere. The larger the entanglement, the shorter the Bloch vector of each qubit, and the point goes inside the ball.
+614|The law is simple: the square of the length of the Bloch vector, plus the square of the concurrence, equals one. It is one law for both qubits, so the two vectors always have the same length.
+615|We check it when only two amplitudes are left: zero zero, and one one. The length of the vector is the difference of the two probabilities, and the square of the concurrence is four times their product.
+616|So the sum of the two squares is the square of the sum of the two probabilities, which is one. The proof for all states is in the written notes.
+617|And when the entanglement is full, the length becomes zero. So every measurement on one of them alone gives half and half, in all directions. We know the state of the pair completely, and we know nothing about either of them alone!
+618|Now we understand decoherence: it is entanglement of the qubit with many particles around it that we do not measure.
+619|Question: we found that the Bloch vector of one of the two qubits has length one. Can it be entangled with the other?
+620|It cannot. If the length is one, the concurrence is zero. This is why we take care that the point stays on the surface of the sphere: it means that the qubit has not become entangled with what surrounds it.
+621|We have written the state of two qubits. What happens when we add a third, and then a fourth, until we reach fifty?
+701|What do we want now? We want to know why the calculation of fifty qubits needed the fastest computer in Europe.
+702|Two qubits have four amplitudes. If we add a third, each of the four outcomes becomes two outcomes, so we need eight amplitudes. Every new qubit doubles the number.
+703|So the number of amplitudes is two, raised to an exponent equal to the number of qubits. The name of this increase is exponential growth.
+704|For ten qubits: one thousand and twenty-four amplitudes. For twenty qubits: more than a million. For thirty qubits: more than a billion.
+705|Every amplitude holds two numbers: the real part and the imaginary part. In the memory of a computer we usually write them in sixteen bytes.
+706|So thirty qubits need sixteen gigabytes, the memory of a laptop. But fifty qubits need the memory of a million laptops!
+707|The memory of the supercomputer in Jülich had room for only one eighth of this. So the researchers wrote each amplitude in two bytes only, and accepted a lower precision.
+708|The fifty-first qubit doubles the memory once more. This solves the second puzzle. And with three hundred qubits, the number of amplitudes is larger than the number of atoms in the visible universe.
+709|What does this have to do with entanglement? If the fifty qubits were independent, a hundred amplitudes would be enough, two for each of them. It is entanglement that makes us need the whole list.
+710|Richard Feynman saw an opportunity in this. In 1982 he wrote that nature follows quantum mechanics, so if we want to simulate it, the computer itself must be quantum.
+711|But be careful: we cannot read these amplitudes. If we measure fifty qubits, we get only fifty bits, and all the amplitudes are gone.
+712|So where is the benefit? A gate changes all the amplitudes at once. And in a good algorithm, some amplitudes cancel others at the wrong outcomes, so the right outcome remains. We build the first algorithm of this kind in Lecture 13.
+713|Question: a chip holds three qubits. We apply a gate to the first alone. How many pairs of amplitudes does this gate mix?
+714|Four pairs. The other two qubits have four outcomes, and for each of these outcomes the gate mixes two amplitudes. So one gate changed eight amplitudes.
+715|We have written all the rules of today. Do we find the same results with programs that do not know these rules?
+801|What do we want now? We want to repeat the Geneva experiment with the Schrödinger equation alone. There is no table in the program, and no multiplication of amplitudes.
+802|We have two particles, so the wave depends on two positions: the position of the first and the position of the second. So we draw it in a plane. The horizontal axis is the position of the first, and the vertical axis is the position of the second.
+803|The wave begins as two spots: one spot for the two short paths, and one spot for the two long paths. Then the two spots meet at the two beam splitters, and the wave leaves towards four corners. These are the four outcomes.
+804|If the sum of the two phases is zero, the whole wave goes to the two corners where the two outcomes are equal. If it is a hundred and eighty degrees, it goes to the other two corners.
+805|We repeat the calculation with many phases. The dots come from the Schrödinger equation, the line comes from our law, and the two agree. The probability of zero for each particle alone stays one half.
+806|The second test is about entanglement. We choose two thousand states at random and calculate what a laboratory finds when it measures one qubit. All the dots fall on the quarter circle that our law draws. And we do not find a single state among them that separates!
+807|The third test you can repeat on your own computer. We add one qubit after another, and record the time of one gate. With every new qubit the memory doubles, and the time roughly doubles.
+901|This is the whole board. It holds three ideas that we want to stay with you.
+902|First: every joint outcome has an amplitude. Its physical meaning: the amplitude belongs to the whole pair. So the pair can interfere while neither of the two interferes alone.
+903|Second: if the two qubits are independent, we multiply the amplitudes. If the table does not separate, they are entangled. Its physical meaning: we can know the pair completely, while neither of the two has a state of its own.
+904|Third: every new qubit doubles the number of amplitudes. Its physical meaning: no ordinary computer has room for the state of many entangled qubits. But a measurement gives us only one bit from each qubit.
+905|Back to the ledger of debts. Today we paid two: what happens to the trace that a photon leaves behind, and how we write the state of the qubit and the pointer together.
+906|Now we owe two new debts: how to make entanglement with a gate, and why we can never send a message with it. We pay both in the next lecture.
+907|Answer from memory. Why did the researchers see no interference in the list of one village?
+908|Because the other photon carries the trace of the path. The interference is between the two paths of the pair, and it appears only when we compare the two lists.
+909|And how do we know that a state of two qubits is entangled?
+910|We multiply the two amplitudes on the diagonal, and we multiply the other two amplitudes. If the two products differ, the state is entangled.
+911|Today's papers are three. The first is from Geneva, with two photons eleven kilometres apart. The second is by Schrödinger, with the name of entanglement. The third is from Jülich, with fifty qubits in the memory of a computer.
+912|In the next lecture we make entanglement ourselves. One gate is enough: it flips the second qubit if the first is one. What does it do when the first is in a superposition?
+913|Until our next session.
