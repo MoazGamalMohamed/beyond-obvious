@@ -23,4 +23,4 @@ save(f, 'filters')
 f, a = plt.subplots(figsize=(4.8, 3.3)); C = np.maximum(np.array(T['plain']['curves']), 0); D = np.array(T['plain']['narrow']); best = C.argmax(1) * 5; pick = []
 for goal in (60, 180, 300): k = min((i for i in np.where(D > .7)[0] if i not in pick), key=lambda i: abs((best[i] - goal + 180) % 360 - 180)); pick.append(k)
 for k, c, m in zip(pick, (B, O, G), 'os^'): v = np.append(C[k], C[k][0]) / C[k].max(); t = np.arange(73) * 5; a.plot(t, v, c=c); a.plot(t[::4], v[::4], m, c=c, label=rf'$D={D[k]:.2f}$', **PT)
-a.set(xlabel=r'direction of the edge, $\theta$ (degrees)', ylabel=r'loudest answer, $R(\theta)/R_{\max}$', xlim=(0, 360), ylim=(-.04, 1.35)); a.set_xticks(range(0, 361, 60)); a.legend(loc='upper center', ncol=3); save(f, 'tuning')
+a.set(xlabel=r'direction of the edge, $\theta$ (degrees)', ylabel=r'largest output, $R(\theta)/R_{\max}$', xlim=(0, 360), ylim=(-.04, 1.35)); a.set_xticks(range(0, 361, 60)); a.legend(loc='upper center', ncol=3); save(f, 'tuning')

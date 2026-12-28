@@ -1,14 +1,14 @@
 # Lecture 16, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
-TITLE: لماذا لا تفرّق الآلة بين الباء والنون؟ الشبكة الالتفافيّة من الصفر | الذكاء الاصطناعي من الصفر، المحاضرة 16
-TITLE (en): Why can't a machine tell ب from ن? The convolutional network from scratch | AI from Zero, Lecture 16 (in Arabic)
+TITLE: الباء والنون، والشبكة الالتفافيّة | الذكاء الاصطناعي من الصفر، المحاضرة 16
+TITLE (en): Telling ب from ن: the convolutional network | AI from Zero, Lecture 16 (in Arabic)
 
-طبق ونقطة. النقطة تحته: باء، وفوقه: نون. القطع نفسها، والترتيب مختلف، وشبكة المحاضرة الماضية تخطئ في النصف بالضبط! فكيف تكشف الشبكة الترتيب؟ وأيّ الأشكال تتعلّم أن تكشف، ولم يخبرها أحد؟
+شكل كالطبق، ونقطة. النقطة تحته: باء، وفوقه: نون. القطع نفسها، والترتيب مختلف، وشبكة المحاضرة الماضية تخطئ في النصف بالضبط. فكيف تكشف الشبكة الترتيب؟ وأيّ الأشكال تتعلّم أن تكشف؟
 
 ملفّ المحاضرة، وفيه البراهين كلّها والبرنامج والمسائل مع حلولها: https://fisabilalilm.com/ai/16/
 
-هذه المحاضرة السادسة عشرة من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من عصبون واحد إلى نموذج لغويّ صغير تبنيه بنفسك. نبرهن لماذا لا تكشف طبقة التفاف واحدة الترتيب، ثمّ نبني الشبكة الالتفافيّة (convolutional neural network) من الصفر: القنوات (channels)، والتجميع بالأعلى (max pooling)، ومجال الاستقبال (receptive field)، والانتشار العكسيّ (backpropagation) فيها. ثمّ ننظر إلى مرشّحاتها، فنجد فيها ما وجده هيوبل وفيزل في دماغ القطّة.
+هذه المحاضرة السادسة عشرة من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من عصبون واحد إلى نموذج لغويّ صغير تبنيه بنفسك. نبرهن لماذا لا تكشف طبقة التفاف واحدة الترتيب، ثمّ نبني الشبكة الالتفافيّة (convolutional neural network) من الصفر: القنوات (channels)، والتجميع بالأعلى (max pooling)، ومجال الاستقبال (receptive field)، والانتشار العكسيّ (backpropagation) فيها. ثمّ نفحص مرشّحاتها، فنجد أنّ لأكثرها اتّجاهًا مفضّلًا، كالعصبونات التي درسها هيوبل وفيزل في دماغ القطّة. ونختبر التعلّم المنقول (transfer learning).
 
-ما تحتاج إليه: المحاضرات العاشرة والثانية عشرة والخامسة عشرة.
+ما تحتاج إليه: المحاضرات الأولى والثانية عشرة والخامسة عشرة.
 
 المحطّات:
 {CHAPTERS}
@@ -16,6 +16,10 @@ TITLE (en): Why can't a machine tell ب from ن? The convolutional network from 
 المصادر التي رجعنا إليها:
 A. Krizhevsky, I. Sutskever, G. E. Hinton, ImageNet Classification with Deep Convolutional Neural Networks, NeurIPS 25 (2012)
 D. H. Hubel, Nobel Lecture (1981), nobelprize.org
+W. Luo, Y. Li, R. Urtasun, R. Zemel, Understanding the Effective Receptive Field in Deep Convolutional Neural Networks, NeurIPS 29 (2016), arXiv:1701.04128
+K. Simonyan, A. Zisserman, Very Deep Convolutional Networks for Large-Scale Image Recognition, arXiv:1409.1556
+K. He, X. Zhang, S. Ren, J. Sun, Deep Residual Learning for Image Recognition, arXiv:1512.03385
+J. Yosinski, J. Clune, Y. Bengio, H. Lipson, How transferable are features in deep neural networks?, NeurIPS 27 (2014), arXiv:1411.1792
 S. Abdleazeem, E. El-Sherif, MADBase: Arabic handwritten digits, The American University in Cairo
 
 كلّ عدد في المحاضرة محسوب ببرامجها أو مأخوذ من مصدره، وصور الأرقام جُمعت في الجامعة الأمريكيّة بالقاهرة (MADBase).

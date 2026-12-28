@@ -1,9 +1,9 @@
-"""transfer.py DATADIR OUT.json : what was learned on some digits serves for others. A network of the lecture learns the digits 0 to 4 from all their pictures (1500 steps). Then it must read the digits 5 to 9, of which only n = 5 or 10 pictures each are given.
+"""transfer.py DATADIR OUT.json : what was learned on some digits serves for others. A network of the lecture learns the digits 0 to 4 from all their pictures (1500 steps). Then it must recognize the digits 5 to 9, of which only n = 5 or 10 pictures each are given.
 Three ways, always the same pictures and the same number of steps:
-   new    everything starts again from the lot and all three layers learn
-   moved  the two walking layers are kept as the digits 0 to 4 left them; only the last layer learns
-   lot    the two walking layers stay as the lot made them, untrained; only the last layer learns (is it the learning that helps, or any two layers?)
-Errors in the pictures of the digits 5 to 9 of the exam (5000 pictures, other writers). Two networks of the lessons, five draws of the few pictures each."""
+   new    everything starts again from random weights and all three layers learn
+   moved  the two convolution layers are kept as the digits 0 to 4 left them; only the last layer learns
+   lot    the two convolution layers keep their random weights, untrained; only the last layer learns (is it the learning that helps, or any two layers?)
+Errors in the pictures of the digits 5 to 9 of the test set (5000 pictures, other writers). Two networks of the lessons, five draws of the few pictures each."""
 import json, sys, time
 import numpy as np
 from cnn import two_layers, train
@@ -15,7 +15,7 @@ XT, yT, XV, yV, X, y = load(sys.argv[1]); XT, X = pictures(XT), pictures(X); low
 
 def last(N, x, t, steps=400):
     """only the last layer learns: the answers of the layers below are computed once"""
-    B = 500; f = lambda x: np.concatenate([N.ahead(x[i:i + B], -1).reshape(len(x[i:i + B]), -1) for i in range(0, len(x), B)]); h, g = f(x), f(E); F = N.L[-1]; q = np.random.default_rng(1); P = [q.normal(size=F.P[0].shape).astype(np.float32) / np.sqrt(h.shape[1]), np.zeros(10, np.float32)]; m = [0 * p for p in P]; v = [0 * p for p in P]
+    B = 500; f = lambda x: np.concatenate([N.forward(x[i:i + B], -1).reshape(len(x[i:i + B]), -1) for i in range(0, len(x), B)]); h, g = f(x), f(E); F = N.L[-1]; q = np.random.default_rng(1); P = [q.normal(size=F.P[0].shape).astype(np.float32) / np.sqrt(h.shape[1]), np.zeros(10, np.float32)]; m = [0 * p for p in P]; v = [0 * p for p in P]
     for k in range(1, steps + 1):
         s = h @ P[0].T + P[1]; p = np.exp(s - s.max(1, keepdims=True)); p /= p.sum(1, keepdims=True); p[np.arange(len(t)), t] -= 1; d = p / len(t); G = [d.T @ h, d.sum(0)]
         for i in range(2): m[i] = .9 * m[i] + .1 * G[i]; v[i] = .999 * v[i] + .001 * G[i] ** 2; P[i] = P[i] - .002 * (1 - k / steps) * (m[i] / (1 - .9 ** k)) / (np.sqrt(v[i] / (1 - .999 ** k)) + 1e-8)

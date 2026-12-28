@@ -1,4 +1,4 @@
-"""main.py DATADIR WHICH OUT.json NET.npz : two layers of walkers read handwriting. WHICH = plain | again (another start) | random (the first layer stays as the lot made it) | moved (every training picture is moved by a lot of up to 4 points)"""
+"""main.py DATADIR WHICH OUT.json NET.npz : a network with two convolution layers recognizes handwritten digits. WHICH = plain | again (another start) | random (the first layer keeps its random weights) | moved (every training picture is moved at random by up to 4 pixels)"""
 import json, sys, time
 import numpy as np
 from cnn import two_layers, train
