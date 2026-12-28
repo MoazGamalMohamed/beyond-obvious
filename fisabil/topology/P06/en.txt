@@ -1,0 +1,94 @@
+1|Welcome to the sixth problem session. Seven problems from Lectures 11 and 12.
+2|The method is the same as before: we write what we know, then what we want, then we solve, then we doubt the answer.
+3|In the first three we calculate the Landau levels of a real material, and then we make them without a magnet. In the fourth and the fifth we add impurities.
+4|In the last two we reach the Hall plateau: once from the energy, and once from the edge.
+5|After every question, pause the video and try it on your own.
+101|Problem one. A thin layer of electrons in gallium arsenide, with three thousand electrons in every square micrometre. We put it in a field of ten tesla. How are the electrons spread over the levels?
+102|From Lecture 11 we know: the electron turns in a circle, and its energies are levels at equal distances. They are
+9102|Landau levels.
+103|Every level has a fixed number of seats, and a seat is one quantum state. We want three numbers: the time of one round, the energy between two levels, and the number of filled levels.
+104|The angular velocity of the round, omega c, is the charge of the electron times the field, over the mass. The mass here is the effective mass, less than a tenth of the mass of a free electron.
+105|So one round takes about a quarter of a millionth of a millionth of a second. The energy between two levels is Planck's constant over the time of one round: seventeen millielectronvolts.
+106|But the electron collides with the impurities. In this layer there are thirty-eight millionths of a millionth of a second between two collisions. Question: how many rounds does it complete in between?
+107|We divide one time by the other: about a hundred and sixty rounds. The circle is completed again and again before a collision interrupts it. This is why we see separate levels.
+108|Now we count the seats. Every level has one seat for each quantum of magnetic flux. The flux quantum is Planck's constant over the charge of the electron. So the area of a seat is about four hundred square nanometres.
+109|In a square micrometre there are two thousand four hundred seats and three thousand electrons. The first level fills, and six hundred remain in the second. The filling factor, nu, is about one and a quarter.
+110|Question: if the mass of the electron were doubled, which of these numbers would change?
+111|The time of a round doubles, and the energy between two levels falls to one half. The number of seats stays the same, because the area of a seat comes from the field alone. There is no mass in it.
+112|We ask the computer. We give it an electron that hops on a closed surface crossed by twelve flux quanta, and we count the states below the first gap: twelve states.
+201|Problem two. In 1879 Edwin Hall measured a leaf of gold. He found a straight line, without plateaus. Why?
+202|We know that a plateau needs three conditions: the circle is completed before a collision, the energy between two levels is larger than the thermal energy, and the filled levels are few.
+203|We want to test them one by one, for a leaf one hundred nanometres thick and a field of one fifth of a tesla.
+204|In gold, an electron collides after twenty-seven parts in a million billion of a second. Question: what part of the circle does it cover before it collides?
+205|One part in six thousand six hundred. There is no circle here, only a line that is almost straight. The first condition fails.
+206|The energy between two levels is a thousand times smaller than the thermal energy. The second fails.
+207|And the filled levels are more than a hundred million. If two neighbouring plateaus did appear, the difference between them would be less than one part in a hundred million. The third fails.
+208|But his line was right! Its slope gives the number of electrons, and the collisions leave no trace in it. Question: why?
+209|We write the forces on the average electron. Along the leaf, the electric force makes up for what is lost in the collisions. Across the leaf it does not move, so nothing is lost and nothing has to be made up.
+210|So across the leaf the electric force equals the magnetic force. From this balance alone we get the Hall resistance: the field, over the density of the electrons times their charge.
+211|We ask the computer. We choose the times of the collisions with random numbers, and we change the part of the circle that is covered between them. The Hall resistance stays on the same line. The name of this picture is
+9211|The Drude model.
+301|Problem three. A cloud of sodium atoms, in a trap that pulls them to the centre. The atom is neutral, so a magnetic field does not bend its path the way it bends the path of an electron. And we want Landau levels for it!
+302|The idea is to make the cloud rotate, and to draw its motion as seen by someone who stands on a platform that turns with it, at an angular velocity we call capital omega.
+303|We know that this person sees two extra forces. The first points outward: the centrifugal force. The second is perpendicular to the velocity, and its size is two times the mass times omega times the velocity. Its name is
+9303|The Coriolis force.
+304|Question: which force do we know from the previous two problems that is perpendicular to the velocity and grows with it?
+305|The magnetic force! Its size is the charge times the field times the velocity. So in every equation, in place of the charge times the field we write two times the mass times omega.
+306|The centrifugal force is still there. We choose omega so that it equals the force of the trap. The first points outward, the second inward, and their sum is zero. Only the Coriolis force remains.
+307|We take the results of problem one and replace. Omega c becomes two omega. The area of a seat is Planck's constant over two times the mass times omega.
+308|We turn the cloud a hundred times a second. Then a seat is a square with a side of about four micrometres. The energy between two levels corresponds to a hundred-millionth of a kelvin. So strong cooling is needed!
+309|In Lecture 2 we saw vortices. Around every vortex, the velocity times the length of the circle does not change: it is Planck's constant over the mass. Question: what is the area for each vortex, if the cloud is to rotate at omega?
+310|When the whole cloud rotates together, the product around any circle is two omega times its area. We set it equal to the amount of one vortex. The area is Planck's constant over two times the mass times omega. It is the area of a seat!
+311|We ask the computer. We move an atom in the trap with Newton's law, and it draws an ellipse. On the platform, the same path becomes a perfect circle, like the circle of an electron in the field.
+401|Problem four. An impurity makes the potential energy a round hill. We said that an electron in the field does not go down it, but walks around it on the contour line. Is this always true?
+402|We write the potential energy: minus one half kappa times the square of the distance from the summit. Kappa measures the curvature of the hill. The force points outward, and its size is kappa times the distance.
+403|We try a solution: a circle around the summit with angular velocity omega. The magnetic force inward, minus the force of the hill, equals the mass times the acceleration. We divide by the mass and by the distance.
+404|We get a quadratic equation in omega. Question: how many solutions does it have, and what does each of them mean?
+405|Two solutions. The fast one is close to omega c: it is the round we know. The slow one is close to kappa over the charge times the field: it is the walk along the contour line, and its velocity is
+9405|The drift velocity.
+406|We put in numbers: a hill that falls by one millielectronvolt over fifty nanometres. While the electron walks once around the summit, it completes more than three hundred fast rounds.
+407|Now we increase the curvature of the hill. Question: when does the equation no longer have a real solution?
+408|When what is under the root becomes negative, that is, when kappa exceeds a quarter of the mass times the square of omega c. Then no circle around the summit is left, and the electron goes down the hill.
+409|In our layer this needs a hill that falls by eighty millielectronvolts over the same distance, eighty times our hill. So the walk along the contour line is an approximation, and its error here is less than one percent.
+410|We ask the computer. We give it Newton's law alone. Just before the limit, the electron moves five times farther away and then returns. Just after the limit, it leaves and does not return.
+501|Problem five. In Lecture 12 we played Hex: six-sided cells, some filled with water and the rest dry land. Either the water connects the left and the right, or the land connects the top and the bottom.
+502|We take the smallest board worth playing: four cells. Question: how many different boards can we draw? And in how many of them does the water connect the left and the right?
+503|Every cell has two possibilities. So the number of boards is two to the power four, which is sixteen.
+504|We draw them all and look at each board. The water connects in eight, and the land connects in eight. Exactly one half!
+505|Question: is this a coincidence, or is it one half for every board, however large?
+506|We take a board in which the water connects the two sides. We turn all water into land and all land into water. Then we reflect the board about its diagonal, so that the left becomes the top and the right becomes the bottom. Neighbours remain neighbours.
+507|So the path of water between left and right has become a path of land between top and bottom. The boards of water and the boards of land come in pairs: for each of these there is one of those. The two numbers are equal at every size.
+508|And what does this have to do with the plateau? When half is water and half is land, neither one wins, even if the board grows without limit. Only here does a contour line reach from end to end. This is the problem of
+9508|Percolation.
+509|So in the middle of every Landau level there is a state that extends through the whole sample. There the Hall conductance, the inverse of the Hall resistance, jumps from plateau to plateau.
+510|We ask the computer. We draw all boards with a side of four, more than sixty-five thousand of them. The water connects in half of them, not one board more and not one less.
+601|Problem six. A strip bent into a ring, with a voltage V between its two edges. In its hole there is a flux that we increase slowly. We want the Hall resistance, but from the energy alone.
+602|From Lecture 12 we know: when the flux grows by one quantum, every seat takes the place of its neighbour. So from every filled level one electron crosses from one edge to the other.
+603|The number of filled levels is n. Question: by how much does the energy of the ring grow?
+604|In the end the ring is as it was, except that n electrons have crossed the voltage V. So the increase is n times the charge of the electron times the voltage.
+605|Question: and where did this energy come from?
+606|From the changing flux. It makes a voltage around the ring, which drives the current that flows there. This is
+9606|Faraday's law.
+607|Power is current times voltage. The voltage around the ring is the increase of the flux over the time. The time cancels, and what remains is: the current equals the increase of the energy over the increase of the flux.
+608|We put in what we found. The increase of the energy is n e V, and the increase of the flux is h over e. Then we divide the voltage by the current. The Hall resistance is Planck's constant over n times the square of the charge.
+609|Question: where did the mass enter, or the shape of the ring, or the impurities?
+610|They did not! We used only two things: the ring returns to its state because there is a gap between the levels, and the electrons cross whole, not in fractions. This is why different samples agree on one resistance.
+611|We ask the computer. We solve the Schrodinger equation for every seat, add up the energies, and increase the flux. One level: the energy grows by e V. Two levels: twice that.
+701|The last problem. We measure the resistance with only two wires, from one end of the strip to the other, while we are on the plateau. What do we read?
+702|We know that the current flows in the streets of the edge. A street is a channel in which the electrons move in one direction. On each edge their number equals the number of filled levels, n.
+9702|Edge channels.
+703|In a street no electron turns back. Question: is the resistance between the two ends zero?
+704|No. The upper edge comes from the left end, so its voltage is the voltage of that end. The lower one comes from the right end, so its voltage is the voltage of that one. So what lies between the two ends is the Hall voltage itself!
+705|We read the Hall resistance: Planck's constant over n times the square of the charge.
+706|Now we put a potential barrier in the middle of the strip. K of the streets pass it, and the rest are sent back along the other edge. Question: what does the resistance become?
+707|Only k streets reach the other end. So we write k in place of n. This amount is a sum of two: the Hall resistance as before, and a resistance along the strip made by the barrier.
+708|The last question: on the plateau, no energy is lost in the streets. But the resistance is not zero. So where does the energy turn into heat?
+709|At the two ends, where the electron enters the metal, at two small points in opposite corners. Researchers in Germany saw them with a thin layer of liquid helium. Their name is
+9709|Hot spots.
+710|We ask the computer. A strip with six contacts, and the Schrodinger equation. Two streets, and one passes the barrier. Between the ends: one. Hall: one half. Along the strip: one half. The unit is Planck's constant over the square of the charge.
+801|Seven problems. What do we take with us? Three habits.
+802|The first: before we look for plateaus, we compare a time with a time, and an energy with an energy. A hundred and sixty rounds in our layer, and one part in thousands of a round in gold.
+803|The second: the same equation has the same solutions. We wrote rotation in place of the field, and we got all the Landau levels.
+804|The third: we reach the answer by two ways. The Hall resistance came out of the energy of the ring, and then out of the streets of the edge.
+805|In the notebook of the two lectures there are five more problems, with their solutions.
+806|In the next session: the Hall resistance of a crystal, and Hofstadter's butterfly. Try, make mistakes, then try once more.
