@@ -511,7 +511,7 @@ def s_snakes(S, T):
     """They come out of the ink in three colours. One of them wears Ziad like a scarf."""
     E, W_ = gbook(1.05, sky=(.045, .055, .12))
     f = candle((3.5, 4.7, -.3), 2.2)
-    A = [serpent((.95, .30, .06), (1, .76, .18), 1, .115), serpent((.06, .55, .42), (.70, .90, .30), 2, .125), serpent((.55, .10, .50), (.98, .50, .55), 3, .105)]
+    A = [serpent((.95, .30, .06), (1, .76, .18), 1, .115), serpent((.06, .55, .42), (.70, .90, .30), 2, .125), serpent((.06, .20, .60), (1, .80, .30), 3, .105)]
     z, b = O.ziad((-.85, -.20, pz(-.85)), .4), O.burghi()
 
     def wave(x0, y0, dx, sp, ph, up):
