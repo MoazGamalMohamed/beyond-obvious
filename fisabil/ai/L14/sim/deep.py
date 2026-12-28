@@ -1,5 +1,5 @@
-"""deep.py: a rectifier network of any depth with the four tools of Lecture 14: the size of the start, levelling of every batch, momentum and Adam, cooling.
-W[l] has shape (n_l+1, n_l); pictures are the columns of X. With level=True the sums of every hidden layer are levelled over the batch (mean 0, spread 1) and then get a scale a and a shift b of their own."""
+"""deep.py: a rectifier network of any depth with the four methods of Lecture 14: weight initialization, batch normalization, momentum and Adam, learning rate schedule.
+W[l] has shape (n_l+1, n_l); pictures are the columns of X. With level=True the sums of every hidden layer are normalized over the batch (mean 0, standard deviation 1) and then get a factor a and a shift b, two parameters of every neuron."""
 import numpy as np
 LVL = 1e-5
 
@@ -26,13 +26,13 @@ class Net:
         self.H = H; return s
 
     def slopes(self, X, y):
-        """loss (mean surprise) and its slopes with every parameter, in the order of parameters()"""
-        s = self.forward(X, True); P = X.shape[1]; p = np.exp(s - s.max(0)); p /= p.sum(0); L = float(-np.log(p[y, np.arange(P)] + 1e-30).mean()); D = p; D[y, np.arange(P)] -= 1; D /= P; gW, gb, ga, self.D = [0] * self.K, [0] * self.K, [0] * (self.K - 1), [0] * self.K
+        """loss (mean surprise) and its derivatives with respect to every parameter, in the order of parameters()"""
+        s = self.forward(X, True); P = X.shape[1]; t = s - s.max(0); p = np.exp(t); L = float((np.log(p.sum(0)) - t[y, np.arange(P)]).mean()); p /= p.sum(0); D = p; D[y, np.arange(P)] -= 1; D /= P; gW, gb, ga, self.D = [0] * self.K, [0] * self.K, [0] * (self.K - 1), [0] * self.K
         for l in range(self.K - 1, -1, -1):
             s, z, r = self.memo[l]
             if l < self.K - 1: D = D * (s > 0)
             self.D[l] = D; gb[l] = D.sum(1)
-            if z is not None:  # back through the levelling: every picture of the batch moves the mean and the spread
+            if z is not None:  # back through batch normalization: every picture of the batch changes the mean and the standard deviation
                 ga[l] = (D * z).sum(1); D = D * self.a[l][:, None]; D = r[:, None] * (D - D.mean(1, keepdims=True) - z * (D * z).mean(1, keepdims=True))
             gW[l] = D @ self.H[l].T
             if l: D = self.W[l].T @ D
@@ -65,11 +65,11 @@ def train(net, step, X, y, steps, B=100, seed=1, see=None):
     return T
 
 
-if __name__ == '__main__':  # every slope against the definition, with and without levelling
+if __name__ == '__main__':  # every derivative against its definition, with and without batch normalization
     q = np.random.default_rng(3); X, y = q.normal(size=(7, 12)), q.integers(0, 4, 12)
     for level in (False, True):
         N = Net([7, 6, 5, 4], 1, level=level, dtype=np.float64); N.b = [q.normal(size=c.shape) * .3 for c in N.b]; L, G = N.slopes(X, y); G = [g.copy() for g in G]; worst = 0
         for k, g in zip(N.parameters(), G):
             for i in np.ndindex(k.shape):
                 o = k[i]; k[i] = o + 1e-6; a = N.slopes(X, y)[0]; k[i] = o - 1e-6; b = N.slopes(X, y)[0]; k[i] = o; worst = max(worst, abs((a - b) / 2e-6 - g[i]))
-        print('levelling' if level else 'plain', 'largest difference', worst, 'largest slope', max(abs(g).max() for g in G))
+        print('batch normalization' if level else 'plain', 'largest difference', worst, 'largest derivative', max(abs(g).max() for g in G))

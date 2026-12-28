@@ -1,4 +1,4 @@
-"""scale.py OUT.json : with levelling, the loss does not see the size of the weights that come in: w . slope = 0, the slope at 5 w is a fifth of the slope at w, and plain descent can only make the weights longer; a levelled rectifier is awake for some picture of the batch"""
+"""scale.py OUT.json : with batch normalization the loss does not depend on the length of the weight vectors: w . gradient = 0, the gradient at 5 w is a fifth of the gradient at w, and plain descent can only make the weight vectors longer; a rectifier after batch normalization is active for some picture of the batch"""
 import json, sys
 import numpy as np
 from deep import Net

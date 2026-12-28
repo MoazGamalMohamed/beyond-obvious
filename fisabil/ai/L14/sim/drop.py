@@ -1,6 +1,6 @@
-"""drop.py DATA OUT.json : dropout. A network with two hidden layers of 800 rectifiers learns from only 5000 pictures of handwritten digits, with Adam (eta = 0.001, cooled in a straight line to 0), 4000 steps of 100 pictures.
+"""drop.py DATA OUT.json : dropout. A network with two hidden layers of 800 rectifiers learns from only 5000 pictures of handwritten digits, with Adam (eta = 0.001, decreasing linearly to 0), 4000 steps of 100 pictures.
 keep = 0.5: in a step every hidden neuron is silent with probability 1/2, a new lot for every picture; in the exam all speak, each at half its strength, so that the mean of what arrives stays as it was. keep = 1: nobody is silent.
-Written for three starts each: the errors in the 5000 pictures of the lessons, in 10,000 pictures that the network never saw, and in the same 10,000 when a random half of the hidden neurons is silenced (the other half at double strength, so again the mean stays)."""
+Written for three starts each: the errors in the 5000 training pictures, in 10,000 validation pictures, and in the same 10,000 when a random half of the hidden neurons is removed (the outputs of the other half doubled, so the mean of the sum stays)."""
 import json, sys
 import numpy as np
 from data import load

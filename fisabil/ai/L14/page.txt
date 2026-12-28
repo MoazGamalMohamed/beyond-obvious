@@ -1,18 +1,19 @@
-title | أن يعمل التدريب فعلًا: البداية والتسوية وآدم | Making training work: the start, levelling, and Adam
-question | ثلاث شبكات بينها فرق في عدد واحد. الأولى تموت، والثانية تنفجر، والثالثة تتعلّم. فما هذا العدد؟ | Three networks differ in a single number. The first dies, the second explodes, the third learns. What is this number?
-needs | الزخم من المحاضرة الثامنة، والمقوّم من الحادية عشرة، والانتشار العكسيّ من الثانية عشرة، والحزمة من الثالثة عشرة | Momentum from Lecture 8, the rectifier from Lecture 11, backpropagation from Lecture 12, the batch from Lecture 13
-result | البداية الصحيحة: مربّع العرض اثنان على عدد المداخل، والاثنان تعويض النصف الذي يسكته المقوّم (weight initialization) | The right start: the square of the width is two over the number of inputs, and the two makes up for the half that the rectifier silences (weight initialization)
-result | من حفظ جهارة الإشارة في الذهاب حفظها في الرجوع، فلا يتلاشى التدرّج ولا ينفجر | Whoever keeps the loudness of the signal on the way forward keeps it on the way back, so the gradient neither vanishes nor explodes
-result | تسوية الحزمة لا ترى مقياس الأوزان، فتتعلّم الشبكة من أيّ بداية جرّبناها (batch normalization) | Levelling each batch does not see the size of the weights, so the network learns from every start we tried (batch normalization)
-result | الأعداد لا تكون كلّها تحت متوسّطها، وبهذا يستيقظ المقوّم النائم | Numbers cannot all be below their own mean, and this wakes the sleeping rectifier
-result | آدم يقسم الميل على حجمه المعتاد، فلا يشعر بوحدة الخسارة، وخطوته بقدر الإشارة على الضجيج (Adam) | Adam divides the slope by its usual size, so it does not feel the unit of the loss, and its step follows signal over noise (Adam)
-result | ثلاثة فحوص قبل أيّ تدريب: الخسارة الأولى، وحفظ مئة صورة، والبحث عن جدار الخطوة | Three checks before any training: the first loss, a hundred pictures by heart, and the wall of the step size
-contents | النصّ الكامل مع أربع مبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with four theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
-code | شبكة بأيّ عدد من الطبقات مع البداية والتسوية والزخم وآدم والتبريد، وكلّ التجارب والأشكال | A network of any depth with the start, levelling, momentum, Adam and cooling, and all experiments and figures
+title | أن يعمل التدريب فعلًا: تهيئة الأوزان، وتسوية الحزمة، وطريقة آدم | Making training work: weight initialization, batch normalization, and Adam
+question | ثلاث شبكات لا تختلف إلّا في عدد واحد. الأولى لا تتعلّم، والثانية تكبر خسارتها بلا حدّ، والثالثة تنجح. فما هذا العدد؟ | Three networks differ in a single number. The first does not learn, the loss of the second grows without limit, and the third succeeds. What is this number?
+needs | الزخم وحدّ الاستقرار من المحاضرة الثامنة، والمقوّم الخطّيّ من الحادية عشرة، والانتشار العكسيّ من الثانية عشرة، والحزمة من الثالثة عشرة | Momentum and the stability limit from Lecture 8, the rectifier from Lecture 11, backpropagation from Lecture 12, the batch from Lecture 13
+result | تهيئة الأوزان (weight initialization): مربّع الانحراف المعياريّ للأوزان الأولى اثنان على عدد المداخل، فلا تكبر نواتج الطبقات ولا تصغر | Weight initialization: the squared standard deviation of the first weights is two over the number of inputs, so the outputs of the layers neither grow nor shrink
+result | العامل نفسه يضرب دلتا في المرور الخلفيّ، فلا يتلاشى التدرّج ولا يكبر بلا حدّ | The same factor multiplies delta in the backward pass, so the gradient neither vanishes nor grows without limit
+result | تسوية الحزمة (batch normalization): الناتج لا يعتمد على طول متّجه الأوزان، فينجح التدريب بكلّ القيم التسع التي جرّبناها | Batch normalization: the result does not depend on the length of the weight vector, so the training succeeds with all nine values that we tried
+result | لا يمكن أن تكون الأعداد كلّها أصغر من متوسّطها، ولهذا تعيد تسوية الحزمة المقوّم الميّت (dead ReLU) نشطًا | Numbers cannot all be smaller than their own mean, and this is why batch normalization makes a dead rectifier active again
+result | طريقة آدم (Adam) تقسم متوسّط المشتقّة على حجمها المعتاد، فلا تتغيّر الخطوة إذا ضربنا الخسارة في عدد | Adam divides the average of the derivative by its usual size, so the step does not change when the loss is multiplied by a number
+result | الإسقاط العشوائيّ (dropout) يحذف عصبونات عشوائيًّا في أثناء التدريب، وفائدته تعتمد على البيانات | Dropout removes neurons at random during the training, and its benefit depends on the data
+result | ثلاثة فحوص قبل تدريب أيّ شبكة: الخسارة الأولى، ومئة صورة فقط، وأكبر معدّل تعلّم | Three checks before training any network: the first loss, a hundred pictures only, and the largest learning rate
+contents | النصّ الكامل مع خمس مبرهنات وبراهينها، والأشكال، وتسع مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with five theorems and proofs, figures, nine problems with detailed solutions, a glossary with sources, references
+code | شبكة بأيّ عدد من الطبقات مع تهيئة الأوزان وتسوية الحزمة والزخم وطريقة آدم وجدولة معدّل التعلّم، وكلّ التجارب والأشكال | A network of any depth with weight initialization, batch normalization, momentum, Adam and a learning rate schedule, and all experiments and figures
 chapter | اللغز: عدد واحد | The puzzle: one number
-chapter | التفاعل المتسلسل | The chain reaction
-chapter | التسوية | Levelling
-chapter | نوقظ النائمين | We wake the sleepers
-chapter | لكلّ بارامتر خطوته | A step for each parameter
-chapter | الكلّ معًا | All together
+chapter | تهيئة الأوزان | Weight initialization
+chapter | تسوية الحزمة | Batch normalization
+chapter | المقوّم الميّت | The dead rectifier
+chapter | خطوة تناسب كلّ بارامتر | A step that suits each parameter
+chapter | كلّ الطرق معًا | All the methods together
 chapter | السبّورة كلّها | The whole board

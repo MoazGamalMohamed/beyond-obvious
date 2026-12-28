@@ -1,4 +1,4 @@
-"""adam.py DATADIR OUT.json : (1) error after 500 steps against the learning rate, for three ways of walking, on the ten-layer network with a right start; (2) the same loss written in other units (times 100): who notices; (3) the size of one step"""
+"""adam.py DATADIR OUT.json : (1) error after 500 steps against the learning rate, for plain descent, momentum and Adam, on the ten-layer network with sigma^2 = 2/n; (2) the same loss written in other units (times 100): which method depends on the units; (3) the size of one step"""
 import json, sys, time
 import numpy as np
 from deep import Net, Step, train

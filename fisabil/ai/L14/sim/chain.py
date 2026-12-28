@@ -1,4 +1,4 @@
-"""chain.py OUT.json : a signal through 30 rectifier layers, forward and backward, for three sizes of the start; against the law gain^(2 l); and the half of the 2"""
+"""chain.py OUT.json : the mean square of the outputs through 30 layers of rectifiers, forward and backward, for three standard deviations of the first weights; against the law gain^(2 l); and the half that explains the 2 in sigma^2 = 2/n"""
 import json, sys
 import numpy as np
 q = np.random.default_rng(0); R = {}; n, K = 200, 30; s = q.normal(size=10 ** 6); R['half'] = float((np.maximum(s, 0) ** 2).mean() / (s ** 2).mean()); R['chain'] = {}

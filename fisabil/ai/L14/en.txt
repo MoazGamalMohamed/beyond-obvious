@@ -1,88 +1,93 @@
-1|Three networks. The same pictures, the same program, ten layers in each. Only one number is different between them.
-2|The first learns nothing. Five hundred steps, and it is still guessing.
-3|The second explodes. At the third step its loss was already larger than the computer can write!
-4|The third learns well. It gets three wrong out of a hundred.
-5|So what is this number? It is the standard deviation of the first weights.
-55|That is, the usual size of a weight before the first step. With half of this number the signal fades away, with twice of it it explodes!
-6|So a network can fail before it begins. We have three questions today. Where do we start?
-7|How does a dead neuron come back to work?
+1|Three networks. The same pictures, the same program, and ten hidden layers in each. The difference between them is a single number.
+2|The first does not learn. After five hundred steps its error is still ninety per cent, as if it chose a digit at random.
+3|The loss of the second grows without limit. At the third step it was larger than the largest number that our program can store!
+4|The third succeeds: its loss decreases, and its error is three per cent.
+5|So what is this number? It is the standard deviation of the first weights, sigma.
+55|We choose the first weights at random, with a mean of zero, and sigma is the usual size of a weight. In the first network it is half of the suitable value, and in the second it is twice that value.
+6|So training can fail before the first step. We have three questions today. How do we choose the first weights?
+7|How does a dead rectifier become active again?
 8|And what step length suits each parameter?
-58|A parameter here is any weight or bias.
-101|What do we want now? To know why the signal faded away in the first network, and exploded in the second.
-102|In a nuclear reactor, every neutron releases others. If it releases less than one on average, the reactor goes out. If it releases more, the reaction doubles without limit.
-103|Exactly one: it runs steadily. A deep network is like that: every layer hands the signal to the next one.
-104|We measure the size of the signal by the mean of its squared values.
-154|By how much does one layer multiply it?
-105|The neuron adds its inputs, each multiplied by a random weight. The weights are independent, so it is their squares that add, as we saw with noise. So the mean square is multiplied by the number of inputs, and by the square of the standard deviation, sigma.
-106|Then comes the rectifier. Half of the sums are negative, and it makes them zero. So half of the mean square is left.
-107|We want the whole factor to be one. So sigma squared is two over the number of inputs. That is the secret of the two! It makes up for the half that became zero.
-108|A question. If we start with twice this sigma, how much does the mean square grow after ten layers?
-109|Twice, squared, is four. So every layer multiplies by four. After ten layers: a million! And with half? One part in a million. That is how the signal faded away, and how it exploded.
-110|In the backward pass, delta is multiplied by the same weights, and by the derivative of the rectifier: zero or one. So if the layers have equal sizes, the factor is the same: one. The gradient does not vanish.
-111|Let us check. Thirty layers. The circles are measured, and the lines are our law.
-112|This is called weight initialization. This recipe was written by Kaiming He and his colleagues in 2015.
-113|Now we try nine values of sigma on the digits. Between fading and exploding there is a narrow range. And the value we computed is in the middle of it.
-201|What do we want now? That the network learns, even if the first weights do not suit it.
+101|What do we want now? To calculate how much the outputs grow or shrink from one layer to the next.
+102|In a nuclear reactor every fission releases neutrons, and some of them cause new fissions. The ratio of the number of neutrons in one generation to the number in the generation before it is called the multiplication factor.
+152|If it is less than one, the reaction stops. If it is more than one, the reaction multiplies generation after generation. At exactly one, it runs steadily.
+103|A deep network is like that: every layer multiplies the size of the outputs by a factor. What determines this factor?
+104|We measure the size of the outputs of a layer by the mean of their squares.
+105|A neuron of the next layer adds its inputs, each multiplied by its weight. The weights are independent, with a mean of zero. So in the square of the sum the cross terms are zero on average, and the squares remain, as in a random walk.
+155|So the mean of the square of the sum is the number of inputs, times sigma squared, times the mean square of the inputs.
+106|Then comes the rectifier. Half of the sums are negative, and it makes them zero. So half of the mean square remains.
+107|We want the whole factor to be one. So sigma squared is two over the number of inputs. The two makes up for the half that became zero.
+108|A question. If we double this sigma, how many times does the mean square grow after ten layers?
+109|Two squared is four. So every layer multiplies by four. After ten layers: about a million times! And if we take half of sigma? It shrinks a million times. That is why the first network failed, and why the second failed.
+110|In the backward pass, delta is multiplied by the same weights, and by the derivative of the rectifier: zero or one. So if the layers have equal numbers of neurons, the factor of delta is one too. The gradient does not vanish, as it did in Lecture 12.
+111|We check the law in thirty layers of two hundred neurons each. The dots are measured, and the lines come from the law.
+112|This value was published in 2015. The choice of the first weights is called weight initialization.
+113|Now we train the same network with nine values of sigma. The training succeeds only in a narrow range: from seventy per cent of the value that we calculated to a hundred and twenty per cent.
+201|What do we want now? That the training succeeds even if sigma is not suitable.
 202|One teacher set a hard exam, and another set an easy one. How do we compare the marks? We subtract the class average, then divide by its standard deviation.
-203|We did this to the input in Lecture 8. Today we do it inside the network, at every layer, at every step.
-204|For every hidden neuron: take its weighted sum for each picture of the batch. Subtract the mean. Divide by the standard deviation.
-205|Then give it two new parameters: one we multiply by, and one we add. We do not impose the mean and the deviation: the network learns them.
-206|This is batch normalization. Ioffe and Szegedy wrote it in 2015.
-207|And what did we gain? Multiply all the weights that come in by a thousand. The mean is multiplied by a thousand, and so is the standard deviation. The division cancels the thousand. The answer did not change!
-208|We repeat the experiment with the nine values, from a third of the computed sigma to three times it. They all learn! No fading and no explosion.
-209|It has a drawback. When we use the network, one picture comes, with no batch. So we keep a mean and a standard deviation from the training, and use them.
-210|Why does it make learning faster? The answer is not final. Its authors gave an explanation. Three years later a paper said: no, it is because the loss surface becomes smooth.
-260|That is, the gradient does not change suddenly from one step to the next. So the tool worked before we understood why.
-301|What do we want now? To pay an old debt: the dead rectifier. First we ask: how does it die?
-302|The cause is a large step. The weights change a lot, so the sum becomes negative for every picture. The derivative of the rectifier is then zero for all of them. No gradient reaches it, and it does not come back.
-303|We count the dead neurons. With a moderate learning rate: none. With a rate of two: three quarters of the neurons!
-304|A question. We go on training with a small rate, for fifteen hundred steps. How many dead neurons come back?
-305|Almost none! There were ninety-four, and ninety-four they stayed.
-306|Now we add the normalization. We subtract the mean. And numbers cannot all be below their own average! So there must be a picture for which the sum is positive. Then the gradient arrives again.
-307|How many dead neurons are left? Zero. They all came back to work together. And the error went down with them.
-308|But it is not a guarantee for ever. The parameter that we add can become very negative, and the neuron dies again. We saw this in two neurons.
-401|What do we want now? A debt from Lecture 8: a step that suits each parameter.
-402|Here the physicist objects. Look at the units! If the parameter is in metres and the loss in joules, then the derivative is in joules per metre. How can we subtract that from metres?
-403|We cannot. Unless the unit of eta is square metres per joule. And it is one number, imposed on a hundred thousand parameters, each with its own scale!
-404|The cure is simple: divide the derivative by its usual size. It becomes a number without a unit, close to one. And the unit of eta becomes the unit of the parameter itself.
+203|This is what we did to the inputs in Lecture 8: feature scaling. Today we do it to the sums of the neurons, in every layer and at every step.
+204|We take a hidden neuron, and calculate its sum for each picture of the batch. Then we subtract from these sums their mean, mu, and divide them by their standard deviation, tau.
+205|Then we multiply the result by a new parameter, and add another parameter. So the network learns the mean and the deviation that suit each neuron.
+206|Ioffe and Szegedy published this method in 2015. It is called batch normalization.
+207|What have we gained? We multiply all the weights of the neuron by a thousand. The sum is multiplied by a thousand, and so are the mean and the standard deviation. The division cancels the thousand. So the result does not change!
+257|That is, the result depends on the direction of the weight vector, not on its length.
+208|We repeat the experiment with the same nine values, from thirty per cent of the calculated value to three times it. The training succeeds with all of them!
+209|But it needs a batch. In use, a single picture may come. So we store a mean and a standard deviation for each neuron from the training, and use them.
+210|Why does it speed up the training? Its authors said: because the distribution of the inputs of each layer changes less during training. Three years later another paper tested this explanation, and did not support it.
+260|It found another reason: the loss surface becomes smooth.
+261|That is, its curvature is smaller. The stability limit, as in Lecture 8, is two over the largest curvature. So longer steps succeed.
+262|We checked this in our two networks, with one step in which we make eta larger and larger. Without normalization the loss decreases a little, then increases a lot. With batch normalization it goes on decreasing. Even so, the question is still a subject of research.
+301|What do we want now? To find a solution for the dead rectifier. We begin with the cause.
+302|The cause is a step that is too long. The weights change a lot, so the sum of the neuron becomes negative for every training picture. The derivative of the rectifier is then zero, and the derivatives of all its weights are zero. So these weights do not change after that.
+303|We count the dead rectifiers in a network with one hidden layer. If eta is six tenths or less, there is no dead rectifier. If it is two, three quarters of them die!
+304|A question. We go on training with a small eta, for fifteen hundred steps. How many dead rectifiers become active again?
+305|In three experiments only one rectifier came back. In the first of them, ninety-four out of a hundred and twenty-eight were dead, and ninety-four remained dead.
+306|Now we add batch normalization: we subtract from the sums their mean. Numbers cannot all be smaller than their own mean! So some of them become positive, and there the derivative of the rectifier is one. So the weights change again.
+307|How many dead rectifiers are left? Zero! And if we use it from the beginning, with eta equal to two, no rectifier dies. The error of the network is two per cent instead of four.
+308|But this is not always guaranteed. The parameter that we add can become far less than zero, and the rectifier dies again. This happened to two rectifiers in two of the three experiments.
+309|There is another solution: we give the rectifier a slope of one hundredth for negative sums, instead of zero. Then its derivative is never zero. In English it is called:
+401|What do we want now? The answer to a question from Lecture 8: how does each parameter take a step that suits it?
+402|We look at the units. If the parameter were in metres and the loss in joules, the derivative would be in joules per metre. We cannot subtract it from the parameter!
+403|Unless the unit of eta is square metres per joule. But eta is one number for a hundred and seventy thousand parameters, and each of them has its own scale.
+404|The solution: we divide each derivative by its usual size, the root of its mean square. It becomes a number without a unit. And the unit of eta becomes the unit of the parameter itself.
 405|For each parameter we compute two moving averages.
-455|Each of them forgets the old values little by little. The first is the mean of the derivative. That is momentum, our heavy ball. The second is the mean of the derivative squared. Its root is the usual size.
-406|The step is eta, times the first, over the root of the second. A steady derivative? The ratio is one: a full step. A derivative whose sign keeps changing? The mean is small: a small step.
-407|This is like the ratio of signal to noise.
-457|If the batches agree on the direction, we go. If they disagree, we slow down.
-408|Kingma and Ba wrote it in 2014. With it, or with methods close to it, the large models of today are trained.
-409|A small detail: the two averages start from zero, so at the beginning they are smaller than they should be. We divide each of them by a number that corrects it. This is called bias correction.
-459|Then the length of the first step is exactly eta, for every parameter.
-410|A question. We multiply the whole loss by a hundred. What happens to plain descent? And what happens to Adam?
-411|Plain descent explodes! And Adam's step does not change. The hundred is above and below the line. The unit of the loss is our choice, so it should not change the path.
-412|We tried all three with many learning rates: plain descent, descent with momentum, and Adam. Adam works over a wider range. But if we choose well, the three come close. So it is easier to tune, not always more accurate.
-501|What do we want now? To put all the tools together. One is left: that the learning rate changes with the steps.
-502|In the last lecture the ball trembled around the bottom. So we begin with a large step to go fast, then make it smaller, down to zero, to settle. Like a blacksmith: heat the iron, then cool it slowly.
-503|It is called a learning rate schedule.
-504|And now: ten layers, a right start, normalization, Adam, and a learning rate that shrinks. Twenty seconds. Then we open the test pictures: thirteen mistakes in every thousand!
-505|It was nineteen in the last lecture. And the same network, with a start twice as large and no tools, exploded in three steps.
-510|One tool remains that we did not use. In the last lecture we cut half of the neurons, and the error jumped to thirteen in a hundred. So why not train the network on being cut?
-511|At every step we toss a coin for every neuron. The output of half of them becomes zero, and another half at the next step. So no neuron can rely on one particular neuron. The name of this is:
+455|At every step we multiply the old average by a number less than one, and add a part of the new value to it. The first is the average of the derivative, as in momentum. The second is the average of its square, and the root of it is the usual size.
+406|The step is eta, times the first, over the root of the second. If the derivative is constant, the ratio is one, and the length of the step is eta. If its sign changes again and again, its average is small, and the step is short.
+407|This ratio is like the signal-to-noise ratio.
+457|The signal here is the average of the derivative. The noise is the part of it that changes from batch to batch.
+408|Kingma and Ba published this method in 2014. With it, or with methods close to it, most of the large models of today are trained. It is called Adam.
+409|At the beginning we set both averages to zero. So in the first steps they are smaller than the true average. We divide each of them by a number that corrects it. This is called bias correction.
+459|Then the length of the first step is eta, for every parameter.
+410|A question. We multiply the whole loss by a hundred. What happens in gradient descent? And what happens in Adam?
+411|In gradient descent the step becomes a hundred times longer, and the training fails. In Adam the hundred is in the numerator and in the denominator, so the step does not change. We choose the unit of the loss ourselves, so it should not change the path.
+412|We tried three methods with many learning rates: gradient descent, descent with momentum, and Adam. Adam succeeds over the widest range. But with the best rate for each method the errors are close to each other: about three per cent.
+501|What do we want now? To combine these methods in one network. And we add another method: the learning rate changes with the steps.
+502|In the last lecture, eta over the batch size took the place of the temperature. So we begin with a large eta, and the loss decreases fast. Then we make it smaller, down to zero, and the variance of the parameters around the minimum shrinks.
+552|This is like cooling hot metal slowly, which is called annealing.
+503|Changing the learning rate with the steps is called a learning rate schedule.
+504|Now we train the ten-layer network with weight initialization, batch normalization, Adam, and a learning rate that decreases to zero. The training takes twenty seconds. The test error: thirteen in every thousand!
+505|In the last lecture it was nineteen in every thousand.
+510|One method against overfitting remains. In the last lecture we removed half of the hidden neurons, and the error became thirteen in every hundred. What if we remove neurons during the training?
+511|At every step we set the output of each hidden neuron to zero with probability one half. At the next step we choose at random again. So no neuron depends on one particular other neuron. This is called dropout.
 9511|Dropout.
-512|In the test all of them work, and we multiply every output by one half. Why half? Because the next layer was trained on half of them. So the mean of what reaches it stays as it was. As if we had trained many networks and then taken the mean of their answers.
-513|And we tried it, with only five thousand pictures. In the usual test we gained nothing. Then we cut half of the neurons. The first network was wrong in forty-eight of every thousand; the one trained with dropout, in thirty-six.
-514|Srivastava and colleagues wrote it in 2014, and they measured its benefit. With very few examples it did not help, and with many its benefit shrank. It is a remedy for one thing, called overfitting.
-564|That is, the network memorizes its examples instead of learning the rule.
-506|Before you train any network, three checks. The first: the loss before learning.
-507|A network that knows nothing gives each answer a probability of one tenth. So its loss is the logarithm of ten: two point three. The loss of the one that exploded was sixty-three, before the first step! So the check shows the fault at once.
-508|The second: let it learn a hundred pictures by heart. If it cannot, there is a mistake in the program. Learning by heart is a check here, not a goal.
-509|The third: double the learning rate again and again, until the loss explodes. Then go back a little. The best rate is usually a little below this limit.
+512|In the test we use all the neurons, and multiply their outputs by one half. So the average of what reaches the next layer stays as it was in training. This approximates the average of the answers of many networks.
+513|We tried it with only five thousand training pictures. The test error hardly changed. But if we remove half of the neurons in the test, the error is forty-eight in every thousand. With dropout it is thirty-six.
+514|Srivastava and his colleagues measured its benefit in 2014. In their experiment it did not help with a thousand pictures or fewer. With five thousand, the error decreased from five to three per cent. So the benefit depends on the data.
+506|Before training any network we make three checks. The first: the loss before the first step.
+507|If the ten probabilities are equal, the loss is the natural logarithm of ten: two point three. The second network at the beginning of the lecture had a loss of more than a thousand before the first step!
+508|The second: we train it on a hundred pictures only. The loss must come close to zero. If it does not, there is most likely a mistake in the program.
+509|The third: we double eta again and again, until the loss grows without limit. Then we choose a value below this limit: in our experiments, three times smaller or more.
 601|This is the whole board. We return to our three questions.
-602|Where do we start? From weights with which the signal neither grows nor shrinks. Sigma squared is two over the number of inputs.
-603|How does a dead neuron come back? We subtract the mean. Then the sums cannot all be negative.
-604|And what is the length of the step for each parameter? Eta, times the mean of its derivative, over the usual size of that derivative.
-605|The idea that joins them: what we multiply by at every layer must stay close to one. Otherwise the signal fades away, or explodes.
-606|We open the ledger of debts. The dead rectifier is paid. The vanishing gradient is paid. And a step for each parameter too. What is left is a neuron that does not care about the place.
-607|Close the notebook now. Three questions from memory.
-608|First: we start with two over the number of inputs. Where did the two come from?
-609|Second: why does more training not bring a dead neuron back? And why does normalization bring it back?
-610|Third: why does Adam's step not change when we multiply the loss by a hundred?
-611|If you answered them in your own words, the lecture is yours. If you stumbled, you know which minute to go back to.
-612|In the file of the lecture are all the proofs, problems with their solutions, and the whole program with its four tools.
-613|In the next lecture we pay the last debt: a neuron whose input is a small patch, with the same weights at every place of the picture.
-614|Until then: if something fails in front of you, do not say it is impossible. Perhaps it began from the wrong place. Goodbye.
+602|How do we choose the first weights? At random, with sigma squared equal to two over the number of inputs. Then the outputs neither grow nor shrink from layer to layer.
+603|How does a dead rectifier become active again? With batch normalization: we subtract from the sums their mean, so they cannot all remain negative.
+604|What step length suits each parameter? Eta, times the average of its derivative, over the usual size of that derivative.
+605|The idea that joins this: every layer multiplies the outputs by a factor, and multiplies delta by a factor. We keep both factors close to one. Otherwise they vanish, or grow without limit.
+606|The ledger of debts. The dead rectifier, the vanishing gradient, and a step that suits each parameter: we have paid them all. What is left is a neuron that does not care about the place, for Lecture 15.
+607|Answer from memory. Sigma squared is two over the number of inputs. Where does the two come from?
+608|The rectifier makes half of the sums zero, so half of the mean square remains. The two makes up for this half.
+609|Why does a dead rectifier not become active again, however long we train?
+610|Because its sum is negative for all the pictures. So the derivatives of all its weights are zero, and these weights do not change.
+611|We multiplied the loss by a hundred. Why does the step in Adam not change?
+612|Because the average of the derivative and its usual size are both multiplied by a hundred. So their ratio does not change.
+613|With the lecture comes its file: all the proofs, the program, and the problems with their solutions. Try other values of sigma, and see when the training fails.
+614|In Lecture 15: a neuron whose input is a small patch of the picture, with the same weights at every place. Does it care where the digit is?
+615|Until then: if the training of a network fails, check its first weights and the learning rate before you change the network itself. Goodbye.

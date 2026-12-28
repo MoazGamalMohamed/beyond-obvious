@@ -1,4 +1,4 @@
-"""dead.py DATADIR OUT.json : rectifiers that are asleep for every picture, against the learning rate (one hidden layer of 128, and ten of 100); a loud start of the walk against a slow warming; hot, cold and cooled walks compared on the validation set"""
+"""dead.py DATADIR OUT.json : dead rectifiers (output 0 for every picture) against the learning rate (one hidden layer of 128, and ten of 100); full learning rate from the first step against a learning rate that grows slowly at the start; large, small and decreasing learning rate compared on the validation set"""
 import json, sys, time
 import numpy as np
 from deep import Net, Step, train
