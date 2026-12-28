@@ -54,7 +54,7 @@ def pale(loc, h=.8, r=.13, seed=1, par=None):
     """A tree that has been in the mud for fourteen thousand years: white, broken off, still standing."""
     q = random.Random(seed)
     E = K.empty("pl", loc, par)
-    m = K.pbr("plw", (.88, .83, .74), .8, bump=.6, bscale=14, col2=(.66, .58, .48), cscale=3.)
+    m = K.pbr("plw", (.20, .185, .13), .8, bump=.6, bscale=14, col2=(.10, .075, .045), cscale=3.)
     n, k = 26, 14
     v = []
     for j in range(k + 1):
