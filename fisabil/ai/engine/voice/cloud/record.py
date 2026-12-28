@@ -1,5 +1,5 @@
 """record.py JOB.json SHARD OUT : one of several free computers of GitHub records its share of the lines of a lecture, listens to them and marks them.
-JOB.json = {"lecture": "L01", "takes": 8, "keep": 3, "shards": 12, "n": 12, "first": 0, "ids": [..] (optional), "half": true}
+JOB.json = {"lecture": "L01", "takes": 8, "keep": 3, "shards": 12, "n": 12, "first": 0, "ids": [..] (optional), "half": true, "stop": 190 (optional)}
 A share is every SHARDS-th line. OUT gets the best KEEP takes of every line (ID_k.flac) and marks.json: the same files as the graphics card brings (kaggle/kernel.py).
    python record.py merge IN OUT        puts the shares together in one folder"""
 import glob, json, os, re, shutil, subprocess, sys, time
@@ -33,10 +33,10 @@ sh(f'{PY} {E}/script.py {TOP}/{J["lecture"]}/script.txt {W}/all.json'); L = [l f
 json.dump({'lines': L}, open(f'{W}/full.json', 'w'), ensure_ascii=False); say(len(L), 'lines,', J['takes'], 'takes each')
 sf.write(f'{W}/N_ref.wav', *sf.read(f'{V}/narrator.flac')); shutil.copy(f'{V}/narrator.txt', f'{W}/N_ref.txt')
 BF16 = 'avx512_bf16' in open('/proc/cpuinfo').read(); HALF = '1' if J.get('half') and BF16 else ''; say('numbers of 16 bits' if HALF else 'numbers of 32 bits (this processor has no avx512_bf16: 16 bits would be 4-5 times slower)')
-K = ','.join(str(J.get('first', 0) + i) for i in range(J['takes'])); need = len(L) * J['takes']; env = dict(VREF=W, NOTE='', MODE='ref', DEV='cpu', TH='4', N=str(J.get('n', 12)), HALF=HALF)
+K = ','.join(str(J.get('first', 0) + i) for i in range(J['takes'])); need = len(L) * J['takes']; env = dict(VREF=W, NOTE='', MODE='ref', DEV='cpu', TH='4', N=str(J.get('n', 12)), HALF=HALF, STOP=str(60 * J.get('stop', 1e6)))      # stop: minutes; a slow computer then keeps fewer takes of every line and still finishes in time
 for again in range(3):                                                    # a second start picks up what a crash left out
     sh(f'{PY} {V}/say.py {W}/full.json {T} {K} > {W}/say.log 2>&1', env); print(open(f'{W}/say.log', errors='replace').read()[-700:]); have = len(glob.glob(T + '/*_*.wav')); say('recorded', have, 'of', need)
-    if have >= need: break
+    if have >= need or time.time() - T0 > 60 * J.get('stop', 1e6): break
 F = sorted(glob.glob(T + '/*_*.wav')); TXT = {l[0]: l[2] for l in L}; idof = lambda f: int(os.path.basename(f).split('_')[0]); AR = [f for f in F if re.search('[\u0621-\u064a]', TXT[idof(f)])]
 open(f'{W}/list', 'w').write(' '.join(f'{f}:{idof(f)}' for f in AR)); ev = dict(LINES=f'{W}/full.json', TH='4', HOWPUZZLE=V, PYTHONPATH=V, EMC=f'{W}/emc')
 sh(f'xargs -s 1500000 -a {W}/list -n 100000 {PY} {V}/gop2.py {H}/gop.json > {H}/gop.log 2>&1', ev); say('heard once'); sh(f'xargs -s 1500000 -a {W}/list -n 100000 {PY} {V}/leak.py {H}/leak.json > {H}/leak.log 2>&1', ev); say('heard twice')

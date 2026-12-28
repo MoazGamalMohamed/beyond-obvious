@@ -9,6 +9,7 @@ more than one line. A finished line makes room for the next one.
   NOTE  replaces the manner of speaking of every line ("" = none); in MODE cont there is none
   DEV   cpu (default) or cuda:0;  N = 8 lines at a time;  TH = threads
   HALF  1 = numbers of 16 bits: half the memory, for computers without a graphics card
+  STOP  after so many seconds no new line is begun (the takes come round by round, so every line then has a few takes less)
 """
 import json, math, os, re, sys, time
 import torch
@@ -18,7 +19,7 @@ import soundfile as sf, torch.nn.functional as F
 from voxcpm import VoxCPM
 from voxcpm.modules.minicpm4.model import rotate_half
 
-DEV = torch.device(os.environ.get('DEV', 'cpu')); V = os.environ['VREF']; CONT = os.environ.get('MODE', 'ref') == 'cont'; N, LMAX = int(os.environ.get('N', '8')), int(os.environ.get('LMAX', '896')); NOTE = os.environ.get('NOTE')
+DEV = torch.device(os.environ.get('DEV', 'cpu')); V = os.environ['VREF']; CONT = os.environ.get('MODE', 'ref') == 'cont'; N, LMAX = int(os.environ.get('N', '8')), int(os.environ.get('LMAX', '896')); NOTE = os.environ.get('NOTE'); END = float(os.environ.get('STOP', 'inf'))
 J = json.load(open(sys.argv[1]))['lines']; OUT = sys.argv[2]; os.makedirs(OUT, exist_ok=True); K = [int(x) for x in sys.argv[3].split(',')]; only = {int(x) for x in sys.argv[4].split(',')} if len(sys.argv) > 4 else None
 cap = lambda t: min(220, int(6.25 * (len(re.sub('[^\u0621-\u064a]', '', t)) * .17 + len(re.sub('[^A-Za-z]', '', t)) * .1 + 2.5)))       # longest answer: 6.25 steps a second (English names count too: a long one was cut)
 Q = [(k, i, who, tts, note if NOTE is None else NOTE) for k in K for i, who, tts, show, note in J if not (only and i not in only) and not os.path.exists(f'{OUT}/{i:03d}_{k}.wav')]
@@ -87,8 +88,8 @@ def finish(s):
 @torch.inference_mode()
 def run():
     S = []; q = list(Q); torch.manual_seed(1000 * K[0] + Q[0][1])
-    while q or S:
-        while q and len(S) < N: S.append(prefill(q.pop(0), len(S)))
+    while S or (q and time.time() - T0 < END):
+        while q and len(S) < N and time.time() - T0 < END: S.append(prefill(q.pop(0), len(S)))
         h, r, cond = (torch.stack([s[a] for s in S]) for a in ('h', 'r', 'cond')); mu = torch.cat((m.lm_to_dit_proj(h), m.res_to_dit_proj(r)), -1)
         p = m.feat_decoder(mu=mu, patch_size=m.patch_size, cond=cond.transpose(1, 2).contiguous(), n_timesteps=10, cfg_value=2.0).transpose(1, 2).to(DT); stop = m.stop_head(m.stop_actn(m.stop_proj(h))).argmax(-1).tolist()
         e = m.enc_to_lm_proj(m.feat_encoder(p.unsqueeze(1)))[:, 0]; pos = torch.tensor([s['pos'] for s in S], device=DEV); h = m.fsq_layer(step(lmA, CA, e, pos)); r = step(lmB, CB, m.fusion_concat_proj(torch.cat((h, e), -1)), pos)
