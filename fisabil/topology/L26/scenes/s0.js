@@ -47,7 +47,7 @@ const guards = () => {
 };
 // ---- 005: to compute with braids ----
 const dream = () => {
-  const t = B.T; P0(); const p = ss(0, 1, linT(w('005', 8), w('005', 11) + .5)), z = ss(0, 1, linT(w('005', 12), w('005', 14) + .4)), F = middle(braid([1, 1, 1], 2), 2), Y = 1000, H = 760, a = fade('005', 'w5', .5), X1 = 330, X2 = 830;
+  const t = B.T; P0(); const p = ss(0, 1, linT(w('005', 8), w('005', 11) + .5)), z = ss(0, 1, linT(w('005', 12), w('005', 14) + .4)), F = middle(braid([1, 1, 1], 2), 2), Y = 1000, H = 760, a = fade('005', 0, .5), X1 = 330, X2 = 830;
   const E = (Z, c) => Z.forEach(([x, y], i) => electron(x, y - 6, 46, { look: [0, -.4] })); if (a > 0) { const e1 = strands(F, X1, Y, 190, H, { p, w: 40, a }); E(e1); if (z > 0) alpha(z, () => { const e2 = strands(wobbly(F, .34 * z), X2, Y, 190, H, { p: 1, w: 40, n: 110 }); E(e2); }); }
   wr(A`أن نحسب بالضفائر`, 1850, 270, 104, '005', 'w5', { c: K.y }); wr(A`الطريق يتعرّج`, 1850, 480, 88, '005', 'w12', {}); wr(A`والضفيرة هي هي!`, 1850, 640, 104, '005', 'w15', { c: K.g }); const f = fade('005', 'w17', .4); if (f > 0) { put(M`=`, (X1 + X2) / 2, 640, 150, { al: 'c', c: K.y, a: f }); }
 };
