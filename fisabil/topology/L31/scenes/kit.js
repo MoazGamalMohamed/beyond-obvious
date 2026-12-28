@@ -1,0 +1,29 @@
+// kit.js: Lecture 31's logic chain, its data and the drawings its pages share: the hole, two sheets of atoms turned against each other, the two-layer state at every place of the moire cell, the cells of the pattern with holes on them
+import * as B from 'board'; import SIM from 'sim'; import { setChain } from 'kit';
+import { K, M, A, put, line, arrow, dot, ring, poly, alpha, lerp, cl, ss, TAU, PI, rrect, group, num, clip } from 'board';
+import { view, arrow3, paint } from 'space'; import { blend, ball, glow, mid, hs, el, plot, RIMS, INK } from '../../L30/scenes/kit.js';
+export * from '../../L30/scenes/kit.js'; export { SIM, view, arrow3, paint };
+setChain([A`بديل المجال`, A`النطاق المثاليّ`, A`الحشد`, A`العددان في المختبر`, A`ما بعد الكسور`]);
+// hole orange, upper layer pale cyan, lower layer rose, flux violet, Hall number yellow (slope t), start s green
+export const HO = '#ff9a4a', UPL = '#7fd4ee', LOWL = '#ff8fa8', FX = K.p, TC = K.y, SC = K.g;
+export const hol = (x, y, r = 24, a = 1) => { if (a <= 0 || r <= 0) return; glow(x, y, r * 2.4, r * 2.4, .4 * a, '255,154,74'); alpha(a, () => { ball(x, y, r, '#ffe0c2', '#c9611a'); line([[x - r * .45, y], [x + r * .45, y]], { c: INK, w: r * .2 }); line([[x, y - r * .45], [x, y + r * .45]], { c: INK, w: r * .2 }); }); };
+// ---------- two honeycomb sheets of atoms, the upper turned by the angle g (radians); d = distance of the cells of atoms in pixels; everything inside a disc of radius R ----------
+const HONEY = (d, g, R) => { const P = [], c = Math.cos(g), s = Math.sin(g), n = Math.ceil(R / d * 1.3) + 1; for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) for (const k of [0, 1]) { const x = d * (i + j / 2), y = d * (j * .8660254) + k * d * .57735, X = c * x - s * y, Y = s * x + c * y; if (X * X + Y * Y < R * R) P.push([X, Y]); } return P; };
+export const sheets = (X, Y, R, d, g, o = {}) => { const a = o.a ?? 1, r = o.r ?? d * .17; if (a <= 0) return; alpha(a, () => { dot(X, Y, R + 14, '#0b161c'); const G = B.g; for (const [h, c, p] of [[0, LOWL, 1], [g, UPL, o.p ?? 1]]) { G.save(); G.globalAlpha *= p; G.fillStyle = c; G.beginPath(); for (const [x, y] of HONEY(d, h, R)) { G.moveTo(X + x + r, Y - y); G.arc(X + x, Y - y, r, 0, TAU); } G.fill(); G.restore(); } ring(X, Y, R + 14, { c: RIMS, w: 5 }); }); };
+// ---------- the state of the lower energy at the place (x, y), lengths in units of the moire cell: Bloch vector of the two layers, from the published parameters ----------
+const G6 = [0, 1, 2, 3, 4, 5].map(i => [4 * PI / 3 ** .5 * Math.cos(PI * i / 3), 4 * PI / 3 ** .5 * Math.sin(PI * i / 3)]), PH = -91 * PI / 180;
+export const vlay = (x, y) => { const f = p => -2 * 11.2 * [0, 2, 4].reduce((s, i) => s + Math.cos(G6[i][0] * x + G6[i][1] * y + p), 0); return [f(-PH), f(PH)]; };
+export const tex = (x, y) => { const [u, l] = vlay(x, y); let re = 1, im = 0; for (const i of [1, 2]) { const h = G6[i][0] * x + G6[i][1] * y; re += Math.cos(h); im += Math.sin(h); } re *= -13.3; im *= -13.3; const z = (u - l) / 2, n = Math.hypot(re, im, z); return [-re / n, im / n, -z / n]; };
+export const A1 = [1, 0], A2 = [-.5, 3 ** .5 / 2], cellAt = (u, v) => [u * A1[0] + v * A2[0], u * A1[1] + v * A2[1]];
+// arrows of the two-layer state on the cell; V = view with one cell = V.s pixels; o.p = how much is already drawn, o.m = repeats
+export const texture = (V, o = {}) => { const a = o.a ?? 1, n = o.n ?? 11, m = o.m ?? 1, L = []; if (a <= 0) return; alpha(a, () => { const P = [[0, 0], [m, 0], [m, m], [0, m]].map(([u, v]) => { const c = cellAt(u - m / 2, v - m / 2); return V.p([c[0], c[1], 0]); }); poly(P.map(p => [p[0], p[1]]), 'rgba(28,62,78,.75)'); line([...P, P[0]].map(p => [p[0], p[1]]), { c: RIMS, w: 5 });
+  for (let i = 0; i < n * m; i++) for (let j = 0; j < n * m; j++) { const u = (i + .5) / n, v = (j + .5) / n, k = cl((o.p ?? 1) * 1.6 - (i + j) / (2 * n * m) * .6 * 1.6); if (k <= 0) continue; const c = cellAt(u - m / 2, v - m / 2), q = cellAt(u, v), t = tex(q[0], q[1]); L.push([V.p([c[0], c[1], 0])[2], () => arrow3(V, [c[0], c[1], 0], t, (o.L ?? .092) * 11 / n * k, { w: .062 * 11 / n })]); } paint(L); }); };
+// ---------- the cells of the moire pattern as points of a triangular lattice; f(i, j) = 1 if a hole sits there ----------
+export const cells = (X, Y, d, nx, ny, o = {}) => { const a = o.a ?? 1, at = (i, j) => [X + (i - (nx - 1) / 2 - ((j % 2) ? -.25 : .25)) * d, Y - (j - (ny - 1) / 2) * d * .866]; if (a > 0) alpha(a, () => { for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const [x, y] = at(i, j), R = d * .577; line(Array.from({ length: 7 }, (_, k) => [x + R * Math.cos(PI / 6 + k * PI / 3), y + R * Math.sin(PI / 6 + k * PI / 3)]), { c: o.c || '#4d7f93', w: o.w ?? 4 }); if (o.f && o.f(i, j)) { const p = o.at ? o.at(i, j, x, y) : [x, y]; hol(p[0], p[1], o.r ?? d * .27); } } }); return at; };
+// which of the three places of the crystal with one hole on every three cells
+export const third = (i, j) => (((i - Math.ceil(j / 2)) + 2 * j) % 3 + 30) % 3;
+// ---------- levels as bars; L = list of energies, y(e) = place ----------
+export const bars = (x, w, L, y, c, o = {}) => L.forEach((e, i) => line([[x - w / 2, y(e)], [x + w / 2, y(e)]], { c, w: o.w ?? 8, a: o.a ?? 1 }));
+// a plateau of the Hall resistance at two thirds without a field (simplified drawing)
+export const plateau = (X, Y, W, H, u, o = {}) => plot(X, Y, W, H, .45, .85, 0, 3, { a: o.a ?? 1, yt: [[0, '0'], [1.5, '1.5'], [3, '3']], xt: o.xt || [], f: (x, y) => { const f = v => { const b = 1.05 + .9 * Math.exp(-(((v - .667) / .12) ** 2)); return lerp(b, 1.5, Math.exp(-(((v - .667) / .045) ** 4))); }; line([[x(.667), y(0)], [x(.667), y(3)]], { c: K.d, w: 4, dash: [16, 12] }); line(Array.from({ length: 120 }, (_, i) => { const v = .45 + .4 * i / 119; return [x(v), y(f(v))]; }), { c: K.c, w: 11, p: Math.max(.003, u) }); } });
+// a table of the two Streda numbers: rows of [name, t, s]
