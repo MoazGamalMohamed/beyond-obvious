@@ -1,0 +1,82 @@
+1|Welcome to the fourteenth problem session. Seven problems from Lectures 27 and 28.
+2|The method is the same: we write what we know, then what we want, then we solve, then we doubt the answer.
+3|We begin with two levels that move apart without any force. Then a magnetic field that does not do what we expect. Then a number that is always even, and cones that remove one another.
+4|Then we turn to crystals. A crystal that we know is not an insulator, from the number of its electrons alone! A plate with a third of a charge in every corner. And a band that we know from three numbers.
+5|After each question, pause the video and try it on your own.
+101|Problem 1. We add random impurities to a crystal, and two close levels move apart on average. There is no force between them! So why do they move apart?
+102|We know that the difference between the two levels is twice the length of a vector with n components. The impurities change each component by a random step. Its average is zero, and its standard deviation is delta.
+103|The length of the vector is rho. A step forward, and another backward: the average is zero. Question: and a step perpendicular to the vector, to the right or to the left?
+104|Both make it longer! Draw the triangle: the old length is one side, the step is another side, and the new length is the hypotenuse. The hypotenuse is always longer.
+105|From the theorem of Pythagoras: each perpendicular step adds delta squared over two rho to the length. The number of perpendicular directions is n minus one.
+106|The physical meaning: the closer the two levels are, the more they move apart on average, as if there were a force between them. The name of this:
+9106|level repulsion.
+107|Question: n is two, three or five, depending on the symmetry. What is the ratio of the repulsion in the three kinds?
+108|One to two to four. And the drift is proportional to the inverse of the distance. Long charged wires repel each other in the same way. That is why Dyson described the levels as if they were charges.
+109|We ask the computer. It took two levels, added forty thousand random matrices to them, and computed the average change. It found one, two and four.
+201|Problem 2. Nine spins on a ring, with a magnetic field on each spin. The field breaks time reversal symmetry, so we expect n to be three. But we find two! Why?
+202|We know two things. All the fields lie in the xz plane. And among the Pauli matrices, the entries of sigma x and sigma z are real, and the entries of sigma y are imaginary.
+203|Question: the coupling between neighbors has three terms: x with x, y with y, and z with z. Which of them have real entries?
+204|All of them! Imaginary times imaginary is real. And the field has no y component. So all the entries of the matrix are real.
+205|So the complex conjugate does not change it. This is a symmetry whose square is plus one, so n is two. This type of operator has a name:
+9205|antiunitary operator.
+206|The physical meaning: time reversal flips every spin. Then we rotate the spins by half a turn about y, and the x and z components come back. The field breaks each of the two alone, but not both together.
+207|Question: we remove the whole field. Nine spins remain, an odd number. We reverse time twice. By what is the state multiplied?
+208|By minus one! Each spin gives minus one, and we have nine. So every level is a Kramers pair, and n is five.
+209|We ask the computer. It computed the levels and divided each spacing by its neighbor, the smaller by the larger. Three different ratios came out, each within about one percent of what we expect.
+301|Problem 3. In the table there is an entry for superconducting sheets whose Chern number is always even: two, four, and never one. What forbids the one?
+302|We know that the pairs here are singlets: the total spin of the pair is zero.
+9302|Spin singlet.
+303|Then the vector d is the same at k and at minus k. And the Chern number is the number of times the vector d covers its sphere.
+304|Question: we choose a point on the sphere and count the values of k that reach it. If k reaches it, which other value also reaches it?
+305|Minus k! And with the same sign. Going from k to minus k is half a turn, and a rotation does not reverse the direction of the covering. So the values come two by two, and the number is even.
+306|Question: for triplet pairs, d x and d y change sign at minus k, and d z does not. What happens when minus k is k itself?
+307|d x and d y vanish. This happens at four points, so each point sits on one of the two poles, and it has no partner. If the number of them at the north pole is odd, the Chern number is odd.
+308|The physical meaning: the Chern number counts edge states. With singlet pairs these states come two by two. With triplet pairs, a single state may remain.
+309|We ask the computer. It made three hundred random sheets of each kind. For singlets only even numbers appeared. For triplets both appeared, and the rule of the four points was right for all of them.
+401|Problem 4. On the surface of a topological insulator, three
+9401|Dirac cones.
+402|A mass opens a gap in a cone. We add every mass that time reversal allows. How many cones remain without a gap?
+403|We know the form of the mass: sigma z, with a matrix we call B. The entry in the first row and second column couples the first cone to the second.
+404|Question: time reversal changes the sign of sigma z, and takes the complex conjugate of the numbers. What must B satisfy for the mass to stay as it is?
+405|The complex conjugate of B must be minus B. So all its entries are imaginary. And it is Hermitian, so its diagonal is zero. A single cone cannot get a mass on its own.
+406|If we exchange rows and columns, the sign of every entry changes. This is a skew-symmetric matrix. Question: what is its determinant when it has three rows?
+407|Zero! The exchange does not change the determinant. But here it changes the sign of three rows, so it multiplies the determinant by minus one. A number equal to minus itself is zero.
+408|The physical meaning: cones couple two by two. If their number is odd, one cone remains. If it is even, no cone remains. That is why we find Z2 in the table.
+409|We ask the computer. We did not give it the form of the mass, only the conditions. It found all the masses for every number of cones up to six. What remained: one, zero, one, zero, one, zero.
+501|Problem 5. A crystal with six electrons in its cell. It has two symmetries: time reversal, and
+9501|glide reflection.
+502|We reflect in a mirror, then shift by half a cell. Like footprints in the sand: right, then left. Can this crystal be an insulator?
+503|We know that the six electrons fill the lowest six levels at each momentum. An insulator needs a gap between the sixth and the seventh, at every momentum.
+504|Two glides are a shift by a whole cell, together with a minus sign from the spin. So the eigenvalue of the glide is plus i or minus i, times a phase of half the momentum.
+505|Question: we increase the momentum until we cross the whole Brillouin zone. What happens to this phase?
+506|It grows by only half a turn, so its sign changes. The band that began with plus i ends with minus i. Every band connects to another one, and they must cross.
+507|Then comes time reversal. At zero momentum, a Kramers pair combines two different signs. At the edge of the zone, it combines two equal signs. So the bands are connected four by four.
+508|Question: is the crystal an insulator with six electrons? And with eight?
+509|Six is four plus two. So the sixth and the seventh always touch, and there is no gap. With eight, a gap is possible. The condition is that the repulsion between the electrons is not strong.
+510|We ask the computer. It made twenty-four random crystals with only these two symmetries. After the sixth level: no gap in any of them. After the eighth: a gap in all of them.
+601|Problem 6. A plate in the shape of a hexagon. We filled all the states up to the gap. The inside is neutral, and in the corner there is a third of a charge! Where did the third come from?
+602|We know how to count. How many electrons make the plate neutral? How many states are below the gap? The difference is a whole number. This is the effect we have seen:
+9602|the filling anomaly.
+603|Question: the plate lacks two electrons, and a sixth of a turn does not change it. What is the charge in each corner?
+604|Two over six: a third! The six corners are equal. The sides are neutral, so everything that is missing is at the corners.
+605|This holds for every rotation. In a triangle: thirds. In a square: quarters. In a hexagon: sixths. No other fraction is possible.
+606|Question: at each corner we add a neutral atom, and we change its energies without breaking the symmetry. Does the third change?
+607|No! The atoms come six at a time, and their levels cross the gap six at a time. So the charge of the corner changes by one whole charge or more, and the fraction stays as it is.
+608|The physical meaning: no electron was divided. Two whole electrons are missing, and the symmetry spread this evenly. The fraction is a property of the inside of the crystal, not of the corner.
+609|We ask the computer. It filled two plates with electrons and added up the charge around one corner. In the first, two were missing, and it found a third. In the second, three were missing, and it found a half.
+701|Problem 7. A band about which we know only three numbers: one at Gamma, i at M, and one at X. What do we know about its Chern number?
+702|These are the eigenvalues of rotation. A quarter turn at Gamma and M, and half a turn at X. Their name:
+9702|symmetry indicators.
+703|We know the rule: i to the power C equals the number at Gamma times the number at M, over the number at X. C is the Chern number. Question: what is C?
+704|i to the power C equals i. So C is one! Or five. Or minus three. The powers of i repeat after every four, and the rule gives only the remainder of C divided by four.
+705|Question: another card: one, one, and minus one. Can it be the card of atoms, each electron in its own orbital?
+706|No! The result is minus one, so the remainder is two. And the band of atoms has Chern number zero. So this band is topological, and we did not compute a single integral.
+707|The physical meaning: at these points the momentum returns to itself after the rotation, so the state has an eigenvalue. This value does not change unless the gap closes.
+708|But be careful. If the remainder is zero, C may be zero, and it may be four. Then we add up the Berry curvature over the whole zone.
+709|We ask the computer. It made three bands with the same card and added up the curvature. The Chern numbers came out as one, five and minus three. The remainder is one for all of them.
+801|Seven problems. What do we take with us? Three habits.
+802|First: we count before we calculate. The number of perpendicular directions, the number of electrons in the cell, and the number of missing states.
+803|Second: we look for the partner. The partner of the momentum k is minus k, and a cone couples to another cone. What remains without a partner is the answer.
+804|Third: we ask what remains when the numbers change. Even or odd remained, the fraction at the corner remained, and the remainder after division by four remained.
+805|The notes of the two lectures contain fourteen more problems, with their solutions.
+806|In the next session: a third of a charge that moves on its own, and particles that are neither bosons nor fermions. Try, make mistakes, then try again.

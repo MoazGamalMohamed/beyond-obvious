@@ -1,0 +1,9 @@
+// s0.js: lines 001-005, the seven problems, the four steps of the method, levels, spins, cones, foot prints, a plate, how a pause is used
+import * as B from 'board'; import { K, M, A, put, on, alpha, q } from 'board';
+import { pg, opening, steps, pausePage, fade, pairLevels, ring9, sphere, cone4, seats6, hexa, card7, w, linT } from './kit.js';
+const open = () => opening(A`سبع مسائل من تنافر المستويات إلى بطاقة النطاق`, '001', 'w9');
+const method = () => steps(A`نريد: طريقة واحدة لكلّ مسألة`, '002', ['w1', 'w7', 'w10', 'w13'], 600, 1.05);
+const col = (id, L) => L.forEach(([m, c], i) => put(m, 1850, 420 + 185 * i, 104, { c: [K.y, K.c, K.o, K.g][i], a: fade(id, c) }));
+const first = () => { pg(4, 0, A`نريد: ما يحدّده العدّ والتناظر`); if (on('003', 'w19')) [[380, 0], [620, 1], [860, 2]].forEach(([x], i) => cone4(x, 620, 1, i === 1 ? 0 : 70 * linT(w('003', 19), w('003', 22)), [K.y, K.c, K.o][i])); else if (on('003', 'w14')) sphere(620, 620, 230, { v: [[[.6, -.5, .62], K.y]] }); else if (on('003', 'w7')) ring9(620, 620, 210, { f: 1 }); else pairLevels(q('003', 'w3', 2)); col('003', [[A`مستويان يبتعدان`, 'w2'], [A`لفوف في مجال`, 'w7'], [A`عدد زوجيّ دائمًا`, 'w14'], [A`مخاريط تختفي`, 'w19']]); };
+const last = () => { pg(4, 0, A`نريد: ما تفعله البلّورة`); if (on('004', 'w21')) card7(260, 470, [M`1`, M`i`, M`1`]); else if (on('004', 'w14')) hexa('corners', q('004', 'w15', 1.2), {}); else seats6(6, linT(w('004', 5), w('004', 11))); col('004', [[A`ستّة إلكترونات`, 'w10'], [A`ثُلث في الركن`, 'w14'], [A`ثلاثة أعداد`, 'w22']]); };
+export const s0 = [{ n: 'open', from: '001', f: open }, { n: 'way', from: '002', f: method }, { n: 'first', from: '003', f: first }, { n: 'last', from: '004', f: last }, { n: 'pause', from: '005', f: () => pausePage(A`نريد: أن نحلّ معًا، لا أن نتفرّج`, '005', ['w1', 'w4', 'w7']) }];
