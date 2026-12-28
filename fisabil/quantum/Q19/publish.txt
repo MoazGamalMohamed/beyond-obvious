@@ -1,0 +1,54 @@
+# Lecture 19, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: مليون درج ومفتاح واحد: بحث غروفر | الحوسبة الكمّيّة من الصفر، المحاضرة 19
+TITLE (en): A million drawers, one key: Grover's search | Quantum Computing, Lecture 19
+
+ثمانية أدراج، وفي واحد منها مفتاح. إذا فتحنا درجًا واحدًا ثمّ خمّنّا، نجحنا في ربع المرّات. وفي عام 2017 استعمل باحثون ثلاثة أيونات، ونجحوا بمحاولة واحدة في 44 من كلّ مئة. فكيف تكفي محاولة واحدة لأكثر من الربع؟
+
+ملفّ المحاضرة، وفيه البراهين كلّها وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/quantum-computing/19/
+
+هذه المحاضرة التاسعة عشرة من مقرّر كامل في الحوسبة الكمّيّة (quantum computing)، بالعربية الفصحى، من فوتون واحد إلى حدود البحث. نشرح كلّ كلمة في مكانها، وكلّ معادلة ومعناها الفيزيائيّ: نبني خوارزميّة غروفر (Grover's search) من انعكاسين، ونرسمها دورانًا، ونعرف متى نتوقّف. ثمّ نثبت أنّه لا توجد خوارزميّة أسرع، ونحسب هل هي خطر على مفاتيحنا السرّيّة.
+
+ما تحتاج إليه: المحاضرات الحادية عشرة والثالثة عشرة والثامنة عشرة.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+L. K. Grover, Proc. 28th ACM STOC, 212 (1996), arXiv:quant-ph/9605043
+C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, SIAM J. Comput. 26, 1510 (1997), arXiv:quant-ph/9701001
+C. Figgatt et al., Nature Commun. 8, 1918 (2017), arXiv:1703.10535
+M. Boyer, G. Brassard, P. Høyer, A. Tapp, Fortschr. Phys. 46, 493 (1998), arXiv:quant-ph/9605034
+C. Zalka, Phys. Rev. A 60, 2746 (1999), arXiv:quant-ph/9711070
+R. Babbush et al., PRX Quantum 2, 010103 (2021), arXiv:2011.04149
+
+البرنامج الأوّل يطبّق البوّابات واحدة بعد الأخرى على كلّ السعات، من 4 أدراج إلى 65536. والثاني يبحث وحده عن أفضل خوارزميّة لاستعمال واحد، ولا يجد أفضل من غروفر. والثالث يضع بوّابات عشوائيّة بين الاستعمالات. والرابع يضع أخطاء عشوائيّة. الأدراج والأيونات في المشاهد مرسومة، وليست صورًا.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #خوارزمية_غروفر #فيزياء_الكم
+
+=== EN ===
+Eight drawers, and a key in one of them. If we open one drawer and then guess, we succeed in a quarter of the times. In 2017 researchers used three ions, and succeeded with one try in 44 of every hundred. How can one try be enough for more than a quarter?
+
+The file of the lecture, with all proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/quantum-computing/19/
+
+This is the nineteenth lecture of a full course on quantum computing in standard Arabic with English captions, from one photon to the edge of research. Every word is explained where it first appears, and every equation with its physical meaning: we build Grover's search from two reflections, draw it as a rotation, and learn when to stop. Then we prove that no faster algorithm exists, and calculate whether it is a danger to our secret keys.
+
+What you need: Lectures 11, 13 and 18.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+L. K. Grover, Proc. 28th ACM STOC, 212 (1996), arXiv:quant-ph/9605043
+C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, SIAM J. Comput. 26, 1510 (1997), arXiv:quant-ph/9701001
+C. Figgatt et al., Nature Commun. 8, 1918 (2017), arXiv:1703.10535
+M. Boyer, G. Brassard, P. Høyer, A. Tapp, Fortschr. Phys. 46, 493 (1998), arXiv:quant-ph/9605034
+C. Zalka, Phys. Rev. A 60, 2746 (1999), arXiv:quant-ph/9711070
+R. Babbush et al., PRX Quantum 2, 010103 (2021), arXiv:2011.04149
+
+The first program applies the gates one after the other on all amplitudes, from 4 drawers to 65536. The second searches by itself for the best algorithm with one use, and finds nothing better than Grover. The third puts random gates between the uses. The fourth puts in random errors. The drawers and the ions are drawn, they are not pictures.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #groversalgorithm #quantumphysics

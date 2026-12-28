@@ -11,7 +11,7 @@ def haar(d, rng):
     q, r = np.linalg.qr(rng.normal(size=(d, d)) + 1j * rng.normal(size=(d, d))); return q * (np.diag(r) / abs(np.diag(r)))
 
 
-def best_one_use(N, rng, rounds=400):
+def best_one_use(N, rng, rounds=400, trace=None):
     """N drawers and one place more, where the box does nothing. Up-and-down search: the best measurement for the present start, then the best start for the present measurement"""
     d = N + 1; a = rng.normal(size=d) + 1j * rng.normal(size=d); a /= np.linalg.norm(a); S = np.ones((N, d)) - 2 * np.eye(N, d); U = haar(d, rng); P = 0
     for _ in range(rounds):
@@ -19,6 +19,7 @@ def best_one_use(N, rng, rounds=400):
         o = np.einsum('xj,xj->x', U[:N], psi); W = np.zeros((d, d), complex); W[:N] = np.conj(psi) * o[:, None]
         u, _, v = np.linalg.svd(W); U = u @ v                                    # better measurement: the row x of U is the wanted bra of drawer x
         o = np.einsum('xj,xj->x', U[:N], psi); P = float(np.sum(abs(o) ** 2) / N)
+        if trace is not None: trace.append(P)
         L = U[:N] * S; w, V = np.linalg.eigh(L.conj().T @ L); a = V[:, -1]       # better start: the largest eigenvector of the average success
     return P
 
@@ -35,6 +36,9 @@ if __name__ == '__main__':
     rng = np.random.default_rng(7); R = {'one': {}}
     for N in (4, 8, 16):
         t = sorted(best_one_use(N, rng) for _ in range(12)); R['one'][str(N)] = t; print('one use, N =', N, 'best', round(t[-1], 5), 'worst start', round(t[0], 5))
+    r2 = np.random.default_rng(3); R['trace8'] = []
+    for _ in range(5):
+        t = []; best_one_use(8, r2, 40, t); R['trace8'].append(t)
     N, k = 64, 12; G = 2 * np.ones((N, N)) / N - np.eye(N)
     R['spread'] = {'N': N, 'grover': spread(N, k, [G] * k), 'random': [spread(N, k, [haar(N, rng) for _ in range(k)]) for _ in range(6)]}
     R['spread']['grover_exact'] = [4 * j * j for j in range(k + 1)]

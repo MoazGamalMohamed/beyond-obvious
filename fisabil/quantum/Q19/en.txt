@@ -1,0 +1,105 @@
+1|In front of us are eight closed drawers, and in one of them there is a key. We are allowed to open one drawer. If it is empty, we choose another drawer without seeing what is in it.
+2|In this way we find the key in a quarter of the times: an eighth for the drawer that we opened, and an eighth for the drawer that we chose after it.
+3|In 2017, researchers at the University of Maryland tried the same game with ions. Three ions write eight numbers, and one of them is the wanted one.
+4|And with a single try they found the wanted number in forty-four of every hundred times. If their gates had worked without a single error, they would have found it in seventy-eight.
+5|This is the riddle of today. How can a single try be enough for more than a quarter?
+6|And the drawers have no order. In Shor's algorithm the remainders went around in a ring, so interference revealed their step. Here there is no ring and no step. So what does interference gain?
+7|It gains the square root. With a million drawers we open half a million on average. The quantum computer needs only seven hundred and eighty-five tries.
+8|This algorithm was made by Lov Grover, in 1996.
+9008|Grover's search.
+9|Today we build it from gates that we know, then we draw it as a rotation. After that we prove that no faster algorithm exists. Then we look: is it a danger to our secret keys?
+101|What do we want now? We want to write the problem precisely.
+102|We number the drawers from zero to N minus one. And we have a black box: we put in a number, and it gives one if it is the wanted one, and zero if it is not.
+103|Does this mean that the box knows the answer? No. Think of a sudoku. If we see a complete solution, we quickly know whether it is correct. But finding this solution is hard.
+104|So the box is a program that checks one number. The secret key is the same: we try a key on a locked message, and see whether it opens.
+105|And we count only the uses of the box, as we did in Lecture 13.
+9105|Each use is a query.
+106|The ordinary computer tries one number after another. Each try raises the probability of success by the same amount: one over N. So on average it needs half of the drawers.
+107|The quantum computer begins with a superposition of all numbers. Every number has the same amplitude: one over the square root of N. Its square is one over N, and the sum of the probabilities is one.
+108|Then we use the box once. By the phase kickback that we know, the sign of the wanted amplitude alone is flipped. It becomes negative, and the other amplitudes stay as they were.
+109|Pause the video and think. If we measure now, what is the probability of finding the wanted number?
+110|One over N, as if we had not used the box! The probability is the square of the amplitude, and squaring hides the minus sign. We must turn the difference in sign into a difference in length.
+201|What do we want now? We want to make the wanted amplitude larger.
+202|We begin with four drawers. Every amplitude is a half. After the box we have three amplitudes equal to a half, and the fourth is minus a half. So the mean is a quarter.
+203|Now we reflect every amplitude about this mean. Imagine that the line of the mean is a mirror. What was above it goes below it, at the same distance.
+9203|Reflection about the mean.
+204|We write this as a law. The new amplitude equals two m minus a. Here a is the old amplitude, and m is the mean of the amplitudes. The meaning: the distance from the mean stays the same, and its direction is reversed.
+205|Let us calculate. For the three drawers: twice the quarter minus a half, that is zero. For the wanted one: twice the quarter plus a half, that is one.
+206|The wanted amplitude has become one, and its probability is one. One use of the box, and we find the wanted number among four drawers every time!
+207|The physical meaning is interference. The mean adds all amplitudes. So every new amplitude holds a part of every old amplitude. At the other drawers the parts cancel, and at the wanted one they all add up.
+208|We return to the eight drawers. Let the first amplitude be the unit of length. After the box the mean becomes three quarters. Then we reflect: the other drawers become a half, and the wanted one becomes two and a half.
+209|The square of two and a half is six and a quarter. So the probability grows six and a quarter times: from one eighth to seventy-eight of every hundred. This is the number that we began with!
+210|The experiment found forty-four, because its circuit has ten gates between two ions, and each of them has a small error. Even so, it stayed above a quarter.
+211|Pause the video and think. Eight drawers, but two of them hold a key. What is the probability of success after one use?
+212|Six positive amplitudes and two negative ones. So the mean is half of the unit. We reflect, and the six become zero. So we always find one of the two keys! In the experiment they succeeded in seventy-five of every hundred.
+301|What do we want now? We want to build this reflection from gates that we know.
+302|Every amplitude has two parts: the mean, and its difference from the mean. We want the first part to stay as it is, and the sign of the second to flip.
+303|In Lecture 13 we found what separates them. After a Hadamard on every qubit, the amplitude of the number zero carries the mean alone. The rest of the amplitudes carry the differences.
+304|So, three steps. A Hadamard on every qubit. Then we flip the sign of every number except zero. Then a Hadamard again, and we return to the numbers.
+305|And it is a unitary gate. Reflecting twice brings every amplitude back to its place, and the sum of the probabilities stays one.
+306|Now we have a complete step: the box flips the sign of the wanted one, then we reflect about the mean. And we repeat this step.
+9306|One Grover iteration.
+307|The reflection costs little. For a million drawers, twenty qubits are enough, and about a hundred gates. The box, however, may be a long program. That is why we count its uses.
+308|Pause the video and think. If all drawers are empty, the box does not flip any sign. So what does the reflection do?
+309|It changes no amplitude. Every amplitude equals the mean, and its difference from it is zero. So the reflection does not know where the wanted number is. All the information comes from the box.
+401|What do we want now? We want to know what happens if we repeat the step.
+402|The other drawers always have equal amplitudes. So we need only two numbers, and we draw two axes. The horizontal one for all other drawers together, and the vertical one for the wanted drawer. The state is a vector between them, of length one.
+9402|The state vector.
+403|At the start this vector is close to the horizontal axis. Its angle is theta. Its height is the wanted amplitude. So the sine of theta equals one over the square root of N.
+404|The box flips the sign of the vertical component. So the vector is reflected about the horizontal axis: from theta to minus theta.
+405|And the reflection about the mean leaves the starting state as it is. So it is a reflection about the starting vector. From minus theta to theta there are two angles. Then two more after it, and we arrive at three theta.
+406|Two reflections together are a rotation. Every step turns the vector by the same angle: twice theta.
+9406|Two reflections make a rotation.
+407|Real mirrors do the same. Place two mirrors with an angle between them, and look at the image that was reflected in both. You find it turned by twice the angle between them.
+408|So this is the law of the algorithm. After k steps, the angle is two k plus one, times theta. The probability of success is the square of its sine.
+409|We try it with eight drawers. Theta is about twenty-one degrees. Three times it is sixty-two. The square of its sine is seventy-eight of a hundred, as we found.
+410|And here is where the square root comes from. Every use raises the amplitude by about two over the square root of N. In the ordinary computer we add probabilities. Here we add amplitudes, and then take the square.
+501|What do we want now? We want to know how many steps we need.
+502|We want the vector to reach the vertical axis, that is, a quarter of a turn. Every step is twice theta. With many drawers theta is small, and almost equal to its sine.
+503|So we find the number of steps: pi over four, times the square root of N. The pi over four came from the quarter of a turn. The square root came from the smallness of the angle.
+504|For about a thousand drawers, twenty-five steps. For a million, seven hundred and eighty-five. And if the drawers become a hundred times more, the steps become only ten times more.
+505|Pause the video and think. For eight drawers, we succeeded in seventy-eight after one step, and in ninety-five after two steps. What do we find after four steps?
+506|About one in a hundred! The angle is nine times theta, that is one hundred and eighty-six degrees. The vector has passed the vertical axis, and returned to the horizontal one from the other side.
+507|So the algorithm does not stop by itself at the solution. It is like bread in the oven: taken out too early, it is not baked, and if we are late, it burns.
+508|And we cannot look in the middle. The measurement ends the superposition, and after it we begin again from zero. So we calculate the number of steps before we run it.
+509|If M keys are in the drawers, the sine of theta is the square root of M over N. The angle is larger, so we arrive faster. Four times as many keys mean half of the steps.
+510|But what do we do if we do not know the number of keys? We choose a random number of steps, measure, and check the outcome with the box. If we fail, we repeat. The total number still stays close to the square root.
+511|And there is a more exact way. The step is a rotation, and phase estimation measures the angle of a rotation. So we count the keys before we find them! This is the subject of the next lecture.
+601|What do we want now? We want to know whether anyone can find a faster algorithm.
+602|We take any quantum algorithm, and run it twice. Once with the key in drawer x, and once with all drawers empty. At the end the two states must have moved apart, so that the measurement can tell them from each other.
+603|The gates between the uses are the same in both runs. And they are unitary, so they do not change the distance between the two states. So the distance grows only when the box is used.
+604|How much does it grow in one use? The box flips the amplitude of drawer x alone. From a to minus a, so the difference is two a. This is the most that is possible.
+605|And the algorithm does not know where the key is, so it must succeed with every drawer. But the sum of the squares of the amplitudes is one. So they cannot all be large. The share of one drawer, on average: one over the square root of N.
+606|So after k uses, the average distance is not more than two k over the square root of N.
+607|To always tell the two states apart, we need a distance close to the square root of two. So at least seven tenths of the square root of N are necessary.
+608|And Grover's algorithm needs about eight tenths of the square root of N. It is very close to this limit. Then Zalka proved that it is the best possible, with a finer proof.
+609|The meaning is important. We sometimes hear that the quantum computer tries all solutions at once, and then gives the correct one. This is not true. Every use changes the state by as much as the amplitude that we put on the drawer, and it is small.
+610|Pause the video and think. For a million drawers we write the number with twenty qubits. Is it possible that twenty uses are enough?
+611|No. The proof says at least seven hundred. So if the problem is a black box without a pattern, a quantum computer will not solve it with the speed of Shor's algorithm. That speed came from the ring.
+701|What do we want now? We want to know when this gain is useful to us.
+702|It is not useful in a stored phone book. The box would have to hold the whole list, and reading it a single time needs a million steps. It is useful when the box computes, and does not store.
+703|The famous example is the secret key. Its length is a hundred and twenty-eight bits. The square root divides the exponent by two: from a hundred and twenty-eight to sixty-four.
+704|And two to the power sixty-four is a large number. If we use the box a million times a second, we need four hundred and sixty thousand years! And this is an optimistic estimate, because every use runs the whole encryption.
+705|And if we use a hundred machines? Each machine searches in one part of a hundred. Ordinary computers finish a hundred times faster. For the quantum ones, the square root works against them here: only ten times.
+706|So to finish in ten years, we need two billion quantum machines. That is why these keys are still allowed in the American standards. Whoever wants more safety doubles the length of the key.
+707|Compare this with the lock of the last lecture. A single machine opens it in less than a week, by the estimate. Its remainders hold a ring that interference reveals. In the secret key we know of no pattern.
+708|In 2021, researchers from Google calculated that the gain of the square root alone is not enough for the first machines that correct their errors, because their gates are slow. But Grover's idea enters many other algorithms.
+801|What do we want now? We want to test the laws with programs that do not use them.
+802|The first program applies the gates one after the other, on a thousand and twenty-four amplitudes. The points fall on the curve of the squared sine. The peak comes after twenty-five steps, and after fifty the probability returns almost to zero.
+803|We change the number of drawers, from four to sixty-five thousand, and look for the peak every time. The number of steps agrees with the law.
+804|The second program does not know Grover's algorithm. It searches by itself for the best starting state and the best measurement, for one use and eight drawers. It reaches seventy-eight of every hundred, and never goes above it.
+805|The third puts random gates between the uses. The sum of the squares of the distances then grows like k. With Grover it grows like k squared, because all changes are in one direction. This is the constructive interference that we know.
+806|The fourth puts in random errors, with sixty-four drawers. Without errors we succeed almost always, after six steps.
+807|And if the probability of an error is one in a hundred, for every qubit in every step, we succeed in seventy-seven. With three in a hundred, in one half. So a long search needs logical qubits.
+951|This is the whole board. On it are three ideas that we want to stay with you.
+952|First: we flip the sign of the wanted one, then reflect about the mean. Its physical meaning: interference turns the difference in sign, which is not measured, into a difference in probability that we measure.
+953|Second: every step is a rotation by the same angle. Its physical meaning: the amplitudes add, and then we take the square. So the square root of the number of drawers is enough.
+954|Third: no faster algorithm exists. Its physical meaning: every use changes the state by as much as the amplitude on the wanted one, and the sum of the probabilities is one.
+955|We return to the ledger of debts. We paid one debt: what does interference gain when there is no pattern? The square root, and no more. And the new debt: how do we count the keys before we find them?
+957|Answer from memory. Why do we not measure directly after the box?
+958|Because the box changed only a sign, and did not change any probability. It is the reflection that turns the sign into a larger amplitude.
+959|And why do we lose if we add more steps?
+960|Because the step is a rotation. After a quarter of a turn, the state vector moves away from the wanted one.
+961|Three papers today. The first is Grover's paper. The second holds the proof of the limit, by Bennett and his colleagues. The third is the experiment with ions that we began with.
+962|In the next lecture we take any algorithm that succeeds sometimes, and raise the probability of its success with the same idea. Then we see what a quantum particle does when it walks on a graph.
+963|Until we meet again.

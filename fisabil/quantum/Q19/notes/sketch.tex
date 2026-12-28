@@ -1,0 +1,30 @@
+% sketch.tex: the three drawings of the notes of Lecture 19 (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{6B3FA0}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K},gate/.style={draw=#1,fill=white,text=#1,line width=1.1pt,minimum width=11mm,minimum height=9mm,inner sep=2pt},
+  tall/.style={draw=#1,fill=white,text=#1,line width=1.1pt,minimum width=12mm,minimum height=33mm,inner sep=1pt}}
+\begin{document}
+% 1 amplitudes of eight drawers: start, after the box, after the reflection
+\begin{tikzpicture}[x=1cm,y=.95cm]
+\foreach \t/\y/\a/\w/\m in {a/0/1/1/9,b/-4.4/1/-1/.75,c/-9/.5/2.5/9} {
+  \node at (-.9,\y+1.3) {(\t)}; \draw (0,\y) -- (8,\y);
+  \foreach \z in {0,1,2,3,4,6,7} {\draw[->,B,line width=1.6pt] (\z+.5,\y) -- ++(0,\a);}
+  \draw[->,G,line width=2pt] (5.5,\y) -- ++(0,\w); \ifdim\m pt<5pt \draw[P,dashed] (-.1,\y+\m) -- (8.1,\y+\m) node[right,text=P] {$m=\frac34$};\fi}
+\foreach \z in {0,...,7} {\node at (\z+.5,-9.45) {$\z$};}
+\node[right] at (8.2,1) {$1$}; \node[right] at (8.2,-8.5) {$\frac12$}; \node[right,text=G] at (5.65,-6.6) {$\frac52$}; \node[right,text=G] at (5.65,-5.3) {$-1$}; \node[text=G] at (5.5,-10) {$x$};
+\end{tikzpicture}
+% 2 one step: the box, then H, sign change of every number except 0, H
+\begin{tikzpicture}
+\foreach \y in {0,-1.2,-2.4} {\draw (0,\y) node[left] {$|0\rangle$} -- (11.6,\y); \node[gate=B] at (1.1,\y) {$H$}; \node[gate=B] at (6.0,\y) {$H$}; \node[gate=B] at (9.6,\y) {$H$};}
+\node[tall=P] at (3.6,-1.2) {$O$}; \node[tall=O] at (7.8,-1.2) {$Z_0$};
+\draw[draw=K!45,dashed] (2.3,.95) rectangle (10.8,-3.35); \node at (6.55,1.25) {one Grover iteration, repeated $k$ times}; \node at (7.8,-3.65) {$R$}; \draw[draw=K!70] (5.4,-3.5) -- (7.45,-3.65) (8.15,-3.65) -- (10.2,-3.5);
+\end{tikzpicture}
+% 3 the plane of the two axes: two reflections make a rotation
+\begin{tikzpicture}[scale=5]
+\draw[->] (0,0) -- (1.15,0) node[right] {$|h\rangle$}; \draw[->] (0,-.42) -- (0,1.12) node[above] {$|g\rangle$}; \draw[draw=K!35] (0,0) ++(-24:1) arc (-24:90:1);
+\draw[->,K,line width=1.2pt] (0,0) -- (20.7:1) node[right] {$|s\rangle$}; \draw[->,P,line width=1.2pt] (0,0) -- (-20.7:1) node[right,text=P] {$O|s\rangle$}; \draw[->,G,line width=1.6pt] (0,0) -- (62.1:1) node[above right,text=G] {$RO|s\rangle$};
+\draw[O] (0:.42) arc (0:20.7:.42); \node[O] at (10:.49) {$\theta$}; \draw[O] (0:.42) arc (0:-20.7:.42); \node[O] at (-10:.49) {$\theta$}; \draw[O] (20.7:.55) arc (20.7:62.1:.55); \node[O] at (41:.63) {$2\theta$};
+\end{tikzpicture}
+\end{document}

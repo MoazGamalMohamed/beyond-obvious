@@ -1,0 +1,367 @@
+% notes.tex: written notes of Lecture 19 (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الحوسبة الكمّيّة، المحاضرة 19}}\fancyhead[L]{\small\textarabic{خوارزميّة غروفر}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\md}[1]{\ (\mathrm{mod}\ #1)}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries كيف نبحث بلا نمط؟ خوارزميّة غروفر}\\[7pt]{\large الحوسبة الكمّيّة (\en{Quantum computing})، المحاضرة 19: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+في خوارزميّة شور كشف التداخل نمطًا: بواقي تتكرّر. واليوم نبحث في قائمة لا نمط فيها. فنسأل ماذا يربح التداخل وحده، ثمّ نبرهن أنّه لا يستطيع أن يربح أكثر.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.8cm}>{\raggedleft\arraybackslash}p{7.2cm}>{\raggedleft\arraybackslash}p{3.5cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+0 & كيف تكفي محاولة لأكثر من الربع؟ & وضعنا اللغز: ثلاثة أيونات وثمانية أعداد & ما المسألة بدقّة؟\\
+1 & ماذا يفعل الصندوق بالسعات؟ & يقلب إشارة المطلوب، ولا يغيّر أيّ احتمال (المبرهنة \ref{thm:classical} للحاسوب العاديّ) & كيف نحوّل الإشارة إلى طول؟\\
+2 & كيف نكبّر السعة؟ & نعكس حول المتوسّط (المبرهنة \ref{thm:mean}) & هل هذه بوّابة؟\\
+3 & ممّ نبني الانعكاس؟ & من هادامار وقلب إشارة (المبرهنة \ref{thm:gate}) & ماذا يحدث إذا كرّرنا؟\\
+4 & ما القانون بعد $k$ خطوة؟ & دوران بزاوية $2\theta$ (المبرهنة \ref{thm:rot}) & متى نتوقّف؟\\
+5 & كم خطوة؟ & نحو $\frac\pi4\sqrt{N/M}$ (المبرهنتان \ref{thm:stop} و\ref{thm:unknown}) & هل يوجد أسرع؟\\
+6 & هل توجد خوارزميّة أسرع؟ & لا (المبرهنة \ref{thm:bound}) & هل ينفعنا الجذر؟\\
+7 & متى ينفع؟ & إذا كان الصندوق يحسب ولا يخزّن، وعلى جهاز سريع (المبرهنة \ref{thm:par}) & هل القوانين صحيحة؟\\
+8 & ماذا يجد الحاسوب؟ & تتّفق البرامج مع المبرهنات & كم مفتاحًا يوجد؟ (المحاضرة 20)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: بوّابة هادامار على كلّ كيوبت، والصندوق الأسود، وارتداد الطور (المحاضرة 13)، والبوّابات متعدّدة التحكّم (المحاضرتان 10 و11).
+
+\textbf{الرموز.} $N=2^n$ عدد الأدراج، أي الأرقام $0,\dots,N-1$، و$n$ عدد الكيوبتات. و$M$ عدد الأدراج التي فيها مفتاح، و$x$ رقم درج منها. و$f$ دالّة الصندوق: $f(z)=1$ إذا كان في الدرج $z$ مفتاح، و$f(z)=0$ لغير ذلك. و$a_z$ سعة الرقم $z$، و$m$ متوسّط السعات. و$k$ عدد الخطوات، وهو عدد استعمالات الصندوق. و$\theta$ زاوية البداية، و$P_k$ احتمال النجاح بعد $k$ خطوة. و$\ket s$ حالة البداية. و$O$ بوّابة الصندوق، و$R$ الانعكاس حول المتوسّط. و$p$ احتمال الخطأ على كيوبت واحد في خطوة واحدة. و$S$ عدد الأجهزة.
+
+\section{لغز: محاولة واحدة لأكثر من الربع}\label{sec:puzzle}
+\want{أن نفهم نتيجة تجربة.}
+ثمانية أدراج، وفي واحد منها مفتاح. نفتح درجًا واحدًا، فإذا كان فارغًا اخترنا درجًا آخر من غير أن نرى ما فيه. النجاح باحتمال $\frac18+\frac78\cdot\frac17=\frac14$.
+
+في عام 2017 جرّب باحثون في جامعة ميريلاند اللعبة نفسها بأيونات إيتربيوم في مصيدة \cite{figgatt2017}. ثلاثة كيوبتات تكتب الأعداد الثمانية، والصندوق يُستعمل مرّة واحدة:
+\begin{center}\small\begin{tabular}{@{}rrrr@{}}\toprule المطلوب & الحاسوب العاديّ & التجربة & خوارزميّة غروفر بلا أخطاء\\\midrule
+عدد واحد & $0.250$ & $0.437(2)$ & $0.781$\\ عددان & $0.464$ & $0.753(2)$ & $1.000$\\\bottomrule\end{tabular}\end{center}
+الرقم بين القوسين هو الخطأ التجريبيّ في الخانة الأخيرة.
+
+\textbf{اللغز.} لا ترتيب في الأدراج ولا تكرار. فمن أين جاءت الزيادة على الربع؟
+
+\section{الخطوة الأولى: نعرفه حين نراه}\label{sec:box}
+\want{أن نكتب المسألة بدقّة.}
+الصندوق الأسود (\en{black box}) برنامج يفحص رقمًا واحدًا: ندخل $z$، فيعطي $f(z)$. وهو لا يعرف مكان المفتاح، كما أنّ من يراجع حلّ لعبة سودوكو لا يحتاج إلى أن يعرف الحلّ قبل أن يراه. ونعدّ استعمالات الصندوق (\en{queries}) فقط، لأنّها أطول جزء في البرنامج.
+
+\begin{thm}[البحث العاديّ]\label{thm:classical}
+في القائمة مفتاح واحد في مكان عشوائيّ. بعد فتح $q$ درجًا مختلفًا احتمال أنّنا وجدناه $q/N$. ومتوسّط عدد الأدراج التي نفتحها حتّى نجده $(N+1)/2$.
+\end{thm}
+\begin{proof}
+مكان المفتاح في ترتيب الفتح أيّ من الأماكن $1,\dots,N$ بالاحتمال نفسه $1/N$. فالاحتمال الأوّل مجموع $q$ من هذه، والمتوسّط $\frac1N(1+2+\dots+N)=(N+1)/2$.
+\end{proof}
+كلّ استعمال يزيد \emph{الاحتمال} بمقدار $1/N$.
+
+الحاسوب الكمّيّ يبدأ بهادامار على كلّ كيوبت:
+\begin{equation}
+\ket s=H^{\otimes n}\ket{0}=\frac1{\sqrt N}\sum_{z=0}^{N-1}\ket z .\label{eq:start}
+\end{equation}
+ثمّ يستعمل الصندوق مرّة. وبارتداد الطور من المحاضرة 13 يصير الصندوق بوّابة إشارة:
+\begin{equation}
+O\ket z=(-1)^{f(z)}\ket z .\label{eq:oracle}
+\end{equation}
+تصير سعة المطلوب $-1/\sqrt N$، وتبقى السعات الأخرى $1/\sqrt N$. ومربّع كلّ منها ما زال $1/N$. فإذا قسنا الآن لم نربح شيئًا.
+\mean{الإشارة طور مقداره نصف لفّة. والاحتمال مربّع طول السعة، فلا يظهر فيه الطور. لا يظهر الطور إلّا إذا جمعنا السعة مع سعات أخرى، أي بالتداخل.}
+\nextstep{نحتاج إلى بوّابة تجمع السعات كلّها، فتحوّل الفرق في الإشارة إلى فرق في الطول.}
+
+\section{الخطوة الثانية: نعكس حول المتوسّط}\label{sec:mean}
+\want{أن نجعل سعة المطلوب أكبر.}
+ليكن $m=\frac1N\sum_za_z$ متوسّط السعات (\en{arithmetic mean}). نعكس كلّ سعة حوله: ما كان فوقه يصير تحته على البعد نفسه.
+\begin{thm}[الانعكاس حول المتوسّط، \en{reflection about the mean}]\label{thm:mean}
+البوّابة
+\begin{equation}
+R=2\ket s\bra s-1\label{eq:R}
+\end{equation}
+تنقل كلّ سعة $a_z$ إلى
+\begin{equation}
+a_z'=2m-a_z ,\label{eq:mean}
+\end{equation}
+وهي واحديّة، و$R^2=1$.
+\end{thm}
+\begin{proof}
+$\braket sa=\frac1{\sqrt N}\sum_za_z=\sqrt N\,m$. فالمركّبة رقم $z$ للمتّجه $2\ket s\braket sa$ هي $2\cdot\frac1{\sqrt N}\cdot\sqrt N\,m=2m$، ونطرح منها $a_z$. و$R$ تساوي قرينها، و$R^2=4\ket s\braket ss\bra s-4\ket s\bra s+1=1$، فهي واحديّة.
+\end{proof}
+نكتب \eqref{eq:mean} هكذا: $a_z'-m=-(a_z-m)$. البعد عن المتوسّط يبقى، وينقلب اتّجاهه.
+
+\textbf{أربعة أدراج.} السعات بعد الصندوق $\frac12,\frac12,\frac12,-\frac12$، والمتوسّط $\frac14$. فالأدراج الفارغة: $\frac12-\frac12=0$، والمطلوب: $\frac12+\frac12=1$. استعمال واحد يكفي دائمًا.
+
+\textbf{ثمانية أدراج.} وحدة الطول $1/\sqrt8$. بعد الصندوق سبع سعات قيمتها $1$ وواحدة $-1$، والمتوسّط $\frac68=\frac34$. بعد الانعكاس: $\frac32-1=\frac12$ للأدراج الفارغة، و$\frac32+1=\frac52$ للمطلوب. فالاحتمال $\frac18\cdot\frac{25}4=\frac{25}{32}=0.781$. وهذا هو العدد في جدول القسم \ref{sec:puzzle}، والخطوات في الشكل \ref{fig:bars}.
+\fig{.66}{sketch1}{السعات مع $N=8$ و$x=5$، ووحدة الطول $1/\sqrt8$. (\en{a}) البداية. (\en{b}) بعد الصندوق: تنقلب إشارة المطلوب، والمتوسّط $m=\frac34$ (الخطّ المتقطّع). (\en{c}) بعد الانعكاس حول المتوسّط.}{fig:bars}
+
+\textbf{مفتاحان في ثمانية أدراج.} بعد الصندوق ستّ سعات $1$ واثنتان $-1$، والمتوسّط $\frac12$. بعد الانعكاس تصير الستّ أصفارًا. فننجح دائمًا، وهذا هو السطر الثاني في الجدول. أمّا التجربة فأقلّ من ذلك، لأنّ في دارتها عشر بوّابات بين أيونين، ولكلّ منها خطأ صغير.
+\mean{كلّ سعة جديدة مجموع سعات قديمة: $a_z'=\bigl(\frac2N-1\bigr)a_z+\frac2N\sum_{w\ne z}a_w$. فالانعكاس تداخل بين كلّ الطرق. عند المطلوب إشارة $a_x$ بالناقص، والمعامل أمامها بالناقص أيضًا، فتجتمع الأجزاء كلّها. وعند الأدراج الأخرى يلغي بعضها بعضًا.}
+\nextstep{نحتاج إلى بناء $R$ من بوّابات نعرفها.}
+
+\section{الخطوة الثالثة: الانعكاس بوّابة}\label{sec:gate}
+\want{دارة للبوّابة $R$.}
+\begin{thm}[دارة الانعكاس]\label{thm:gate}
+لتكن $Z_0$ البوّابة التي تبقي $\ket0$ كما هي، وتقلب إشارة كلّ رقم آخر: $Z_0=2\ket0\bra0-1$. فـ
+\begin{equation}
+R=H^{\otimes n}\,Z_0\,H^{\otimes n}.\label{eq:circuit}
+\end{equation}
+وتكفي لها $2n$ بوّابة هادامار، و$2n$ بوّابة نفي، و$2(n-2)$ بوّابة توفولي، وبوّابة $Z$ مشروطة واحدة، مع $n-2$ كيوبتًا للعمل تعود صفرًا.
+\end{thm}
+\begin{proof}
+$H^{\otimes n}\ket0=\ket s$ و$(H^{\otimes n})^2=1$، فـ$H^{\otimes n}(2\ket0\bra0-1)H^{\otimes n}=2\ket s\bra s-1$. والبوّابة $-Z_0$ تقلب إشارة $\ket{0\cdots0}$ وحدها. بوّابات النفي قبلها وبعدها تجعلها قلبًا لإشارة $\ket{1\cdots1}$ وحدها. نحسب في كيوبتات العمل هل أوّل $n-1$ كيوبتًا كلّها $1$، وهذا يحتاج إلى $n-2$ بوّابة توفولي، ثمّ نطبّق $Z$ مشروطة على الكيوبت الأخير، ثمّ نعكس الحساب بـ$n-2$ بوّابة أخرى. والإشارة المشتركة $-1$ لا تُقاس.
+\end{proof}
+ولماذا تنجح هذه الدارة؟ من المحاضرة 13: بعد هادامار على كلّ كيوبت، سعة الرقم $0$ هي $\frac1{\sqrt N}\sum_za_z=\sqrt N\,m$، فهي تحمل المتوسّط وحده. وبقيّة الأرقام تحمل الفروق عن المتوسّط. فقلب إشارة كلّ رقم إلّا الصفر يقلب الفروق ويبقي المتوسّط.
+
+لمليون درج $n=20$، فالدارة $40+40+36+1=117$ بوّابة.
+\fig{.72}{sketch2}{خطوة غروفر (\en{one Grover iteration}): الصندوق $O$، ثمّ الانعكاس $R$ كما في \eqref{eq:circuit}. ونكرّرها $k$ مرّة. ولم نرسم كيوبت ارتداد الطور ولا كيوبتات العمل.}{fig:circuit}
+الخطوة كلّها في الشكل \ref{fig:circuit}. وإذا كانت الأدراج كلّها فارغة لم يقلب الصندوق شيئًا، و$R\ket s=\ket s$، فلا تتغيّر الحالة. فالانعكاس لا يحمل أيّ معلومة عن المطلوب، والمعلومة كلّها تأتي من الصندوق.
+\nextstep{ماذا يحدث إذا كرّرنا الخطوة $RO$؟}
+
+\section{الخطوة الرابعة: كلّ خطوة دوران}\label{sec:rot}
+\want{قانون لاحتمال النجاح بعد $k$ خطوة.}
+نفرض أنّ في $M$ درجًا مفتاحًا، و$0<M<N$. نجمع الأرقام في حالتين متعامدتين:
+\begin{equation}
+\ket g=\frac1{\sqrt M}\sum_{f(z)=1}\ket z,\qquad \ket h=\frac1{\sqrt{N-M}}\sum_{f(z)=0}\ket z .\label{eq:axes}
+\end{equation}
+\begin{thm}[قانون غروفر]\label{thm:rot}
+لتكن $\theta$ الزاوية بين $0$ و$\pi/2$ التي تحقّق
+\begin{equation}
+\sin\theta=\sqrt{\frac MN}.\label{eq:theta}
+\end{equation}
+فبعد $k$ خطوة
+\begin{equation}
+(RO)^k\ket s=\cos\bigl((2k+1)\theta\bigr)\ket h+\sin\bigl((2k+1)\theta\bigr)\ket g,\qquad P_k=\sin^2\bigl((2k+1)\theta\bigr).\label{eq:law}
+\end{equation}
+\end{thm}
+\begin{proof}
+من \eqref{eq:start}: $\ket s=\sqrt{\frac{N-M}N}\ket h+\sqrt{\frac MN}\ket g=\cos\theta\ket h+\sin\theta\ket g$، وهذه حالة $k=0$. ليكن $\ket\varphi=\cos\varphi\ket h+\sin\varphi\ket g$. من \eqref{eq:oracle}: $O\ket\varphi=\ket{-\varphi}$، وهو انعكاس حول محور $\ket h$. ومن \eqref{eq:R}، مع $\braket s{\varphi}=\cos(\varphi-\theta)$:
+$$R\ket\varphi=2\cos(\varphi-\theta)\ket s-\ket\varphi=\ket{2\theta-\varphi},$$
+لأنّ $2\cos(\varphi-\theta)\cos\theta-\cos\varphi=\cos(2\theta-\varphi)$، والعلاقة نفسها مع الجيب. فهو انعكاس حول $\ket s$. إذن $RO\ket\varphi=R\ket{-\varphi}=\ket{\varphi+2\theta}$. ونبدأ من $\varphi=\theta$، فنصل بعد $k$ خطوة إلى $(2k+1)\theta$.
+\end{proof}
+\fig{.44}{sketch3}{خطوة واحدة في مستوى $\ket h$ و$\ket g$. الصندوق $O$ ينقل $\theta$ إلى $-\theta$، ثمّ ينقل $R$ هذه الزاوية إلى $3\theta$. والدوران كلّه $2\theta$.}{fig:plane}
+الشكل \ref{fig:plane} يرسم البرهان: انعكاسان معًا دوران بضعف الزاوية بين محوريهما. والمرايا تفعل الشيء نفسه: الصورة التي تنعكس في مرآتين بينهما زاوية $\theta$ تدور $2\theta$.
+
+مثال مع $N=8$ و$M=1$: $\theta=20.7^\circ$، و$3\theta=62.1^\circ$، و$\sin^2(62.1^\circ)=0.781$.
+\mean{الحالة تتحرّك بين مستويين كما يتحرّك نظام من مستويين (المحاضرة 11): دوران منتظم. ومن هنا جاء الجذر. في كلّ خطوة تزيد \emph{السعة} نحو $2/\sqrt N$ في البداية، فبعد $k$ خطوة تصير السعة نحو $2k/\sqrt N$، والاحتمال نحو $4k^2/N$. وفي البحث العاديّ يزيد \emph{الاحتمال} مباشرة، فيصير $k/N$. وكتب غروفر أنّه وصل إلى خوارزميّته من معادلة شرودنغر \cite{grover2001}: الصندوق مثل طاقة وضع تغيّر الطور عند موضع واحد، والانعكاس مثل طاقة الحركة التي تنشر الموجة بين المواضع.}
+\nextstep{الدوران لا يتوقّف وحده. فمتى نوقفه؟}
+
+\section{الخطوة الخامسة: متى نتوقّف؟}\label{sec:stop}
+\want{أفضل عدد من الخطوات.}
+\begin{thm}[عدد الخطوات]\label{thm:stop}
+ليكن $k^*$ العدد الصحيح الأقرب إلى $\frac\pi{4\theta}-\frac12$. فاحتمال الفشل بعد $k^*$ خطوة لا يزيد على $M/N$. و
+\begin{equation}
+k^*\le\frac\pi{4\theta}\le\frac\pi4\sqrt{\frac NM}.\label{eq:k}
+\end{equation}
+ومع $M$ أصغر كثيرًا من $N$: $k^*\approx\frac\pi4\sqrt{N/M}$.
+\end{thm}
+\begin{proof}
+نريد $(2k+1)\theta=\frac\pi2$، أي $k=\frac\pi{4\theta}-\frac12$. والعدد الصحيح الأقرب يبعد عنه $\frac12$ على الأكثر، فالزاوية تبعد عن $\frac\pi2$ مقدار $\theta$ على الأكثر. فالفشل $\cos^2((2k^*+1)\theta)\le\sin^2\theta=M/N$. و$k^*\le\bigl(\frac\pi{4\theta}-\frac12\bigr)+\frac12$، و$\theta\ge\sin\theta=\sqrt{M/N}$.
+\end{proof}
+\begin{center}\small\begin{tabular}{@{}rrr@{}}\toprule $N$ مع $M=1$ & $k^*$ & متوسّط البحث العاديّ\\\midrule
+$4$ & $1$ & $2.5$\\ $1024$ & $25$ & $512.5$\\ $10^6$ & $785$ & $5\times10^5$\\ $10^8$ & $7854$ & $5\times10^7$\\\bottomrule\end{tabular}\end{center}
+
+\textbf{إذا زدنا الخطوات خسرنا.} مع $N=8$: $P_1=0.781$، و$P_2=0.945$، و$P_3=0.330$، و$P_4=0.012$. بعد أربع خطوات الزاوية $9\theta=186^\circ$، فالمتّجه قريب من $-\ket h$. ولا نستطيع أن نقيس في الوسط لنعرف أين وصلنا: القياس ينهي التراكب، ونبدأ من جديد.
+
+\textbf{إذا لم نعرف $M$.} لا نعرف $\theta$، فلا نعرف $k^*$. لكنّ الصندوق يفحص كلّ ناتج، فنستطيع أن نجرّب.
+\begin{thm}[عدد مفاتيح مجهول، بوير وآخرون \en{Boyer et al.} \cite{boyer1998}]\label{thm:unknown}
+نختار $j$ عشوائيًّا من $0,1,\dots,\ell-1$ بالاحتمال نفسه (وإذا لم يكن $\ell$ صحيحًا أخذنا العدد الصحيح الذي فوقه)، ونطبّق $j$ خطوة ونقيس. فاحتمال النجاح
+\begin{equation}
+\overline P_\ell=\frac12-\frac{\sin(4\ell\theta)}{4\ell\sin(2\theta)}\label{eq:avg}
+\end{equation}
+وهو $\frac14$ على الأقلّ إذا كان $\ell\ge\ell_0=1/\sin(2\theta)$. وإذا بدأنا من $\ell=1$، وضربنا $\ell$ في $\frac65$ بعد كلّ فشل، فمتوسّط مجموع الخطوات أصغر من $9\sqrt{N/M}$، ما دام $0<M\le\frac34N$.
+\end{thm}
+\begin{proof}
+$P_j=\frac12-\frac12\cos((2j+1)2\theta)$، و$\sum_{j=0}^{\ell-1}\cos((2j+1)\alpha)=\frac{\sin(2\ell\alpha)}{2\sin\alpha}$. نضع $\alpha=2\theta$، فنجد \eqref{eq:avg}. وإذا كان $\ell\ge\ell_0$ فالحدّ الثاني لا يزيد على $\frac1{4\ell\sin2\theta}\le\frac14$.
+
+\textit{المجموع.} في الجولة رقم $u$ متوسّط $j$ أصغر من $\ell/2$. قبل أن تصل $\ell$ إلى $\ell_0$: المجموع أصغر من
+$$\tfrac12\ell_0\bigl(1+\tfrac56+(\tfrac56)^2+\dots\bigr)=3\ell_0 .$$
+ وبعدها نصل إلى الجولة رقم $u$ باحتمال $(\frac34)^u$ على الأكثر، و$\ell\le(\frac65)^{u+1}\ell_0$، فالمجموع أصغر من
+$$\tfrac12\cdot\tfrac65\,\ell_0\sum_{u=0}^{\infty}\bigl(\tfrac34\cdot\tfrac65\bigr)^u=\tfrac35\,\ell_0\cdot10=6\ell_0 .$$
+
+والمجموع $9\ell_0$. ومع $M\le\frac34N$: $\ell_0=\frac N{2\sqrt{M(N-M)}}\le\sqrt{N/M}$، فالمجموع أصغر من $9\sqrt{N/M}$.
+\end{proof}
+ومع $M>\frac34N$ يكفي أن نختار درجًا عشوائيًّا. فلا نحتاج إلى معرفة $M$ لنربح الجذر. والعدد $9$ حدّ آمن فقط، والمتوسّط الحقيقيّ أصغر منه.
+
+وتوجد طريقة أدقّ: الخطوة $RO$ دوران، وقيمها الذاتيّة $\ee^{\pm2\ii\theta}$. فتقدير الطور من المحاضرة 16 يقيس $\theta$، ومنها $M$، من غير أن نجد أيّ مفتاح. وهذا في المحاضرة 20.
+\nextstep{الجذر ربح واضح. هل يستطيع أحد أن يربح أكثر؟}
+
+\section{الخطوة السادسة: لا توجد خوارزميّة أسرع}\label{sec:bound}
+\want{حدّ أدنى لكلّ خوارزميّة كمّيّة، لا لغروفر وحدها.}
+أيّ خوارزميّة تستعمل الصندوق $k$ مرّة تُكتب هكذا: $U_k\,O\,U_{k-1}\,O\cdots U_1\,O\,U_0\ket0$. والبوّابات $U_j$ أيّ بوّابات واحديّة، على أيّ عدد من الكيوبتات. وهي لا تتبع مكان المفتاح، لأنّ الخوارزميّة لا تعرفه.
+
+نشغّلها مرّتين: مرّة والمفتاح في الدرج $x$، والحالة بعد $j$ استعمالًا وبوّابته $\ket{\psi_j^x}$، ومرّة والأدراج كلّها فارغة، والحالة $\ket{\psi_j}$. نقيس البعد بينهما: $d_j^x=\bigl\|\ket{\psi_j^x}-\ket{\psi_j}\bigr\|$.
+\begin{thm}[الحدّ الأدنى، بينيت وآخرون \en{Bennett et al.} \cite{bennett1997}]\label{thm:bound}
+بعد $k$ استعمالًا
+\begin{equation}
+\sum_{x=0}^{N-1}(d_k^x)^2\le4k^2 .\label{eq:spread}
+\end{equation}
+وإذا وجدت الخوارزميّة المفتاح في كلّ درج باحتمال $P$ على الأقلّ، فـ
+\begin{equation}
+k\ \ge\ \sqrt{\frac{1-\sqrt{1-P}}2\,N-\frac{\sqrt{PN}}2}\ .\label{eq:bound}
+\end{equation}
+ومع نجاح دائم، $P=1$، وعدد كبير من الأدراج: $k\ge0.707\sqrt N$.
+\end{thm}
+\begin{proof}
+\textit{الاستعمال الواحد.} لتكن $a_{x,j}$ طول الجزء من $\ket{\psi_{j}}$ الذي فيه الرقم $x$ عند مدخل الصندوق. البوّابة $U$ لا تغيّر البعد. والصندوق مع المفتاح في $x$ يقلب إشارة هذا الجزء، ومع الأدراج الفارغة لا يفعل شيئًا. فـ
+$$d_{j+1}^x=\bigl\|O_x\ket{\psi_j^x}-\ket{\psi_j}\bigr\|\le\bigl\|O_x\ket{\psi_j^x}-O_x\ket{\psi_j}\bigr\|+\bigl\|O_x\ket{\psi_j}-\ket{\psi_j}\bigr\|=d_j^x+2a_{x,j}.$$
+\textit{المجموع.} $d_0^x=0$، فـ$d_k^x\le2\sum_{j=0}^{k-1}a_{x,j}$. ومن متباينة كوشي وشفارتز $(d_k^x)^2\le4k\sum_ja_{x,j}^2$. نجمع على $x$، و$\sum_xa_{x,j}^2=1$ لأنّ مجموع الاحتمالات واحد. فنجد $4k\cdot k$.
+
+\textit{ما نحتاج إليه.} ليكن $\Pi_x$ الإسقاط على الحالات التي يعطي فيها القياس الأخير «الدرج $x$»، و$p_x=\|\Pi_x\ket{\psi_k}\|^2$، فـ$\sum_xp_x\le1$. ومن كوشي وشفارتز لكلّ جزء
+$$|\braket{\psi_k}{\psi_k^x}|\le\sqrt{p_xP_x}+\sqrt{(1-p_x)(1-P_x)}\le\sqrt{p_xP_x}+\sqrt{1-P_x},$$
+و$P_x$ احتمال النجاح مع المفتاح في $x$. نأخذ أوّلًا $P_x=P$ لكلّ $x$. فـ$(d_k^x)^2\ge2-2\sqrt{1-P}-2\sqrt{P\,p_x}$. نجمع على $x$، و$\sum_x\sqrt{p_x}\le\sqrt N$، فـ
+$$4k^2\ge2N\bigl(1-\sqrt{1-P}\bigr)-2\sqrt{PN}.$$
+وإذا كان $P_x$ أكبر من $P$ لبعض الأدراج، نستطيع أن نقلّل نجاحها إلى $P$ بأن نغيّر الناتج أحيانًا، من غير استعمال جديد للصندوق.
+\end{proof}
+البعد في المتوسّط، أي الجذر التربيعيّ لمتوسّط $(d_k^x)^2$، لا يزيد إذن على $2k/\sqrt N$. وحالتان متعامدتان بينهما $\sqrt2$. ومن هنا جاء $0.7$.
+
+وخوارزميّة غروفر تحتاج إلى $\frac\pi4\sqrt N=0.785\sqrt N$، أي أكثر من الحدّ بنحو $11\%$. ثمّ برهن زالكا في عام 1999 أنّ هذا الفرق الصغير سببه البرهان، لا الخوارزميّة: لا توجد خوارزميّة تنجح باحتمال أكبر من $\sin^2((2k+1)\theta)$ بعد $k$ استعمالًا، مع $\sin\theta=1/\sqrt N$ \cite{zalka1999}.
+\mean{كلّ استعمال يغيّر الحالة بقدر السعة الموضوعة على المطلوب. والسعات موزّعة، ومجموع مربّعاتها واحد. فالحاسوب الكمّيّ لا «يجرّب كلّ الحلول معًا ثمّ يعطي الصحيح منها». هو يجمع تغيّرات صغيرة في اتّجاه واحد. فإذا كانت المسألة صندوقًا أسود بلا نمط، فلا ربح أكبر من الجذر. وربح شور الأكبر جاء من نمط: بواقٍ تتكرّر.}
+\nextstep{الجذر هو كلّ الربح. متى ينفعنا؟}
+
+\section{الخطوة السابعة: متى ينفعنا هذا الربح؟}\label{sec:use}
+\want{حساب لمسألة حقيقيّة.}
+\textbf{قائمة مخزّنة.} لا ينفع الجذر في دليل هاتف مخزّن. على الصندوق أن يعطي أيّ سطر، ومن غير عتاد خاصّ يمرّ على القائمة كلّها في كلّ استعمال، أي $N$ خطوة. ينفع إذا كان الصندوق \emph{يحسب} $f(z)$ من $z$ بدارة قصيرة.
+
+\textbf{مفتاح سرّيّ.} نظام \en{AES-128} يقفل الرسائل بمفتاح من $128$ بتًّا. والصندوق يجرّب مفتاحًا على رسالة نعرف أصلها. فـ$N=2^{128}$، و$\sqrt N=2^{64}\approx1.8\times10^{19}$. إذا كان زمن الاستعمال الواحد $\tau=10^{-6}\ \mathrm s$، فالزمن
+$$T=\frac\pi4\,2^{64}\,\tau\approx1.45\times10^{13}\ \mathrm s\approx4.6\times10^5\ \text{سنة}.$$
+وهذا تقدير متفائل، لأنّ كلّ استعمال يطبّق التشفير كلّه على كيوبتات منطقيّة.
+
+\begin{thm}[أجهزة كثيرة]\label{thm:par}
+نقسم الأرقام على $S$ جهازًا، ويبحث كلّ منها في جزئه. فالزمن ينقص $\sqrt S$ مرّة. ولكي ينتهي البحث في زمن $T$ نحتاج إلى
+\begin{equation}
+S=\frac{\pi^2}{16}\,\frac{N\tau^2}{T^2}\label{eq:par}
+\end{equation}
+جهازًا. وفي البحث العاديّ ينقص الزمن $S$ مرّة.
+\end{thm}
+\begin{proof}
+لكلّ جهاز $N/S$ رقمًا، فخطواته $\frac\pi4\sqrt{N/S}$، وزمنه $T=\frac\pi4\sqrt{N/S}\,\tau$. نحلّ هذه للعدد $S$. وبرهن زالكا أنّه لا توجد طريقة أفضل لتقسيم العمل \cite{zalka1999}.
+\end{proof}
+مئة جهاز أسرع عشر مرّات فقط. ولكي ينتهي البحث في عشر سنوات نحتاج إلى $2.1\times10^9$ جهازًا. لذلك لا تزال مفاتيح $128$ بتًّا مسموحة في المعايير الأمريكيّة لما بعد الحاسوب الكمّيّ \cite{nist8547}. ومن أراد أمانًا أكبر ضاعف طول المفتاح: مع $256$ بتًّا يصير الزمن $2^{64}$ مرّة أطول.
+
+قارنوا هذا بقفل المحاضرة 18: في المفتاح العامّ حلقة من البواقي، فعدد البوّابات مثل $n^3$. وفي المفتاح السرّيّ لا نعرف نمطًا، فالبحث مثل $2^{n/2}$.
+
+\textbf{أوّل الأجهزة التي تصحّح أخطاءها.} بوّابتها المنطقيّة أبطأ كثيرًا من بوّابة الحاسوب العاديّ. فالجذر لا يعوّض هذا البطء إلّا بعد زمن طويل جدًّا. وحسب باحثون من غوغل في عام 2021 أنّ ربح الجذر وحده لا يكفي لهذه الأجهزة، وأنّ علينا أن نبحث عن ربح أكبر منه \cite{babbush2021}. لكنّ فكرة غروفر تدخل جزءًا في خوارزميّات كثيرة، كما نرى في المحاضرة 20.
+\nextstep{نختبر القوانين ببرامج لا تستعملها.}
+
+\section{الخطوة الثامنة: نختبر القوانين في الحاسوب}\label{sec:sim}
+\want{برامج تعمل بوّابة بوّابة، ولا تعرف المبرهنات.}
+\subsection{قانون الدوران وعدد الخطوات}
+\fig{.50}{rotation}{(\en{a}) احتمال النجاح $P_k$ مع $N=1024$ و$M=1$: النقاط من البرنامج، والخطّ من \eqref{eq:law}. (\en{b}) أفضل عدد خطوات $k^*$: الدوائر مع $M=1$ وتغيّر $N$ من $4$ إلى $65536$، والمربّعات مع $N=1024$ وتغيّر $M$ من $1$ إلى $32$. والخطّ $\frac\pi{4\theta}-\frac12$ من المبرهنة \ref{thm:stop}.}{fig:rotation}
+البرنامج الأوّل يحفظ كلّ السعات، ويطبّق هادامار كيوبتًا بعد كيوبت، وقلب الإشارات. في الشكل \ref{fig:rotation}(\en{a}) القمّة بعد $25$ خطوة وقيمتها $0.9995$، وبعد $50$ خطوة يعود الاحتمال إلى نحو $2\times10^{-4}$. وفي الشكل \ref{fig:rotation}(\en{b}) تقع كلّ النقاط على منحنى واحد إذا رسمناها مع $N/M$، كما يقول القانون: لا يهمّ $N$ ولا $M$ وحدهما، بل نسبتهما.
+\subsection{هل يوجد أفضل؟}
+\fig{.50}{limit}{(\en{a}) مجموع مربّعات الأبعاد $\sum_x(d_k^x)^2$ مع $N=64$: الدوائر لخطوات غروفر، والمربّعات لبوّابات عشوائيّة بين الاستعمالات (ستّ مجموعات). الخطّ المتّصل الحدّ $4k^2$ من \eqref{eq:spread}، والخطّ المنقّط $4k$، والخطّ المتقطّع ما يحتاج إليه النجاح الدائم، $2N-2\sqrt N=112$. (\en{b}) بحث حرّ عن أفضل حالة بداية وأفضل قياس مع استعمال واحد و$N=8$، من خمس بدايات عشوائيّة. والخطّ $\sin^2(3\theta)=25/32$.}{fig:limit}
+في الشكل \ref{fig:limit}(\en{a}) تبقى كلّ النقاط تحت $4k^2$. مع البوّابات العشوائيّة تكون التغيّرات في اتّجاهات مختلفة، فينمو المجموع مثل $4k$، وهذا هو المشي العشوائيّ. ومع غروفر تكون التغيّرات في اتّجاه واحد، فينمو المجموع مثل $4k^2$ في البداية. هذا هو التداخل البنّاء.
+
+والبرنامج في الشكل \ref{fig:limit}(\en{b}) لا يعرف خوارزميّة غروفر. يحسّن القياس ثمّ الحالة جولة بعد جولة. ومن اثنتي عشرة بداية عشوائيّة يصل دائمًا إلى $0.78125$، ولا يتجاوزه. ومع $N=4$ يصل إلى $1$، ومع $N=16$ إلى $0.47266$، وهي قيم $\sin^2(3\theta)$ نفسها.
+\subsection{أخطاء عشوائيّة، وزمن البحث عن مفتاح}
+\fig{.50}{cost}{(\en{a}) احتمال النجاح مع $N=64$ وأخطاء عشوائيّة، من $1500$ تشغيل. $p$ احتمال خطأ $X$ أو $Y$ أو $Z$ على كلّ كيوبت بعد كلّ خطوة. والخطّ المتّصل \eqref{eq:law} بلا أخطاء، والخطوط الأخرى تصل بين النقاط. (\en{b}) زمن البحث عن مفتاح من $128$ بتًّا مع عدد الأجهزة $S$، من \eqref{eq:par}: جهاز كمّيّ يستعمل الصندوق $10^6$ مرّة في الثانية، وحاسوب عاديّ يستعمله $10^9$ مرّة. والخطّ المتقطّع عشر سنوات.}{fig:cost}
+في الشكل \ref{fig:cost}(\en{a}) تنزل القمّة من $0.997$ إلى $0.77$ مع $p=0.01$، وإلى $0.50$ مع $p=0.03$. ويتقدّم مكانها خطوة، لأنّ كلّ خطوة زيادة تضيف أخطاء أيضًا. فالبحث الطويل يحتاج إلى خطأ أصغر كثيرًا من $1/(nk^*)$، أي إلى كيوبتات منطقيّة.
+
+وفي الشكل \ref{fig:cost}(\en{b}) ميل الخطّ الكمّيّ نصف ميل الخطّ العاديّ. فكلّما زاد عدد الأجهزة صغر ربح الحاسوب الكمّيّ. والبحث العاديّ مع جهاز واحد يحتاج إلى نحو $5\times10^{21}$ سنة.
+
+\section{ثلاث أفكار، وسجلّ الديون}\label{sec:debts}
+\subsection{ما نريد أن يبقى}
+\begin{enumerate}
+\item نقلب إشارة المطلوب، ثمّ نعكس حول المتوسّط. معناه الفيزيائيّ: التداخل يحوّل فرق الإشارة، وهو لا يُقاس، إلى فرق في الاحتمال نقيسه.
+\item كلّ خطوة دوران بالزاوية نفسها. معناه الفيزيائيّ: السعات تجتمع، ثمّ نأخذ المربّع. فيكفي جذر عدد الأدراج.
+\item لا توجد خوارزميّة أسرع. معناه الفيزيائيّ: كلّ استعمال يغيّر الحالة بقدر السعة على المطلوب، ومجموع الاحتمالات واحد.
+\end{enumerate}
+\subsection{سجلّ الديون}
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{10.4cm}r@{}}\toprule & ما استعملناه بلا برهان & يُسدّد في\\\midrule
+1 & ماذا يربح التداخل حين لا يوجد نمط؟ (المحاضرة 18). \textbf{سدّدناه اليوم} (المبرهنتان \ref{thm:rot} و\ref{thm:bound}) & القسم \ref{sec:bound}\\
+2 & كيف نعدّ المفاتيح قبل أن نجدها؟ & المحاضرة 20\\
+3 & كيف نصحّح الأخطاء من غير نسخ الحالة؟ (المحاضرة 18) & من المحاضرة 24\\\bottomrule\end{tabular}\end{center}
+\subsection{أوراق اليوم، وما نقرؤه في كلّ ورقة}
+\begin{enumerate}
+\item غروفر 1996 \cite{grover1996}: الورقة الأولى. نقرأ القسم الثالث، وفيه الخطوات، والقسم الرابع عن الانعكاس حول المتوسّط.
+\item بينيت وآخرون 1997 \cite{bennett1997}: برهان الحدّ. نقرأ القسم \en{3.1}، وفيه الحدّ الأدنى للبحث الكمّيّ.
+\item فيغات وآخرون 2017 \cite{figgatt2017}: التجربة التي بدأنا بها. نقرأ جدول النتائج مع عدد مطلوب واحد ومع عددين.
+\end{enumerate}
+
+\section{المسائل}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textit{البحث العاديّ.} في $N=8$ أدراج مفتاح واحد. (أ) ما احتمال النجاح إذا فتحنا ثلاثة أدراج ثمّ خمّنّا؟ (ب) في درجين مفتاح. نفتح درجًا ثمّ نخمّن. بيّن أنّ النجاح $13/28$، وقارن بجدول القسم \ref{sec:puzzle}. (ج) بعد كم درج يصير النجاح أكبر من $0.781$ مع مفتاح واحد؟
+\item \textit{الانعكاس مصفوفة.} مع $N=4$: (أ) اكتب $R$ مصفوفة. (ب) اضربها في السعات $\frac12(1,1,-1,1)$. (ج) تحقّق من أنّ $R^2=1$.
+\item \textit{ستّة عشر درجًا.} مع $N=16$ و$M=1$: (أ) احسب السعات بعد خطوة واحدة من \eqref{eq:mean}. (ب) جد $\theta$، واحسب $P_1$ و$P_2$ و$P_3$ و$P_4$. (ج) كم خطوة نختار؟
+\item \textit{عدد المفاتيح.} (أ) بيّن أنّ خطوة واحدة تكفي دائمًا إذا كان $M=N/4$. (ب) ماذا يحدث إذا كان $M=N/2$؟ (ج) وماذا يحدث إذا كان $M=\frac34N$؟ وماذا نفعل في هذه الحالة؟
+\item \textit{الدارة.} (أ) عدّ بوّابات $R$ مع $n=3$. (ب) الحالة الداخلة $\ket s$. ما الحالة بعد هادامار الأولى، وبعد $Z_0$، وبعد هادامار الأخيرة؟ (ج) كم بوّابة في خوارزميّة غروفر كلّها، من غير الصندوق، لمليون درج؟
+\item \textit{عدد مجهول.} مع $N=1024$ و$M=1$: (أ) احسب $\overline P_\ell$ من \eqref{eq:avg} مع $\ell=16$ ومع $\ell=32$. (ب) إذا كرّرنا مع $\ell=32$ حتّى ننجح، فكم خطوة نحتاج في المتوسّط؟ قارن بـ$k^*$.
+\item \textit{الحدّ.} (أ) ماذا يصير الحدّ \eqref{eq:bound} لعدد كبير من الأدراج إذا اكتفينا بالنجاح في نصف المرّات؟ (ب) كم خطوة تحتاج خوارزميّة غروفر لذلك؟ (ج) تدّعي شركة أنّها تجد مفتاحًا في $10^{12}$ درجًا بعشرة آلاف استعمال لصندوق أسود. ما أكبر احتمال نجاح يسمح به \eqref{eq:spread}؟
+\item \textit{نجاح دائم.} مع $N=8$ و$M=1$ لا نصل إلى $1$. نضيف كيوبتًا، ونديره إلى $\sqrt{1-c^2}\ket0+c\ket1$، ونعدّ الرقم مطلوبًا إذا كان هو المفتاح وكان الكيوبت الجديد $\ket1$. (أ) ما $\sin\theta'$ الجديد؟ (ب) كيف نختار $c$ لننجح دائمًا بعد خطوتين؟ (ج) لماذا لا تكفي خطوة واحدة؟
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item (أ) $\frac38+\frac58\cdot\frac15=\frac12$. وفي الحالة العامّة $(q+1)/N$: التخمين مثل فتح درج آخر. (ب) الفشل أن يكون الدرجان فارغين: $\frac68\cdot\frac57=\frac{15}{28}$. فالنجاح $\frac{13}{28}=0.464$، وهو العدد في الجدول. (ج) نريد $(q+1)/8>0.781$، أي $q+1\ge7$. فنفتح ستّة أدراج ثمّ نخمّن، بدل استعمال واحد.
+\item (أ) كلّ عنصر في $2\ket s\bra s$ هو $\frac24=\frac12$. فعلى القطر $\frac12-1=-\frac12$، وفي بقيّة الأماكن $\frac12$. (ب) السطر الأوّل: $\frac12(-\frac12+\frac12-\frac12+\frac12)=0$، وكذلك الثاني والرابع. والسطر الثالث: $\frac12(\frac12+\frac12+\frac12+\frac12)=1$. (ج) عنصر القطر في $R^2$: $4\cdot\frac14=1$. وخارج القطر: $-\frac14-\frac14+\frac14+\frac14=0$.
+\item (أ) وحدة الطول $\frac14$. بعد الصندوق المتوسّط $\frac{15-1}{16}=\frac78$. فالأدراج الفارغة $\frac74-1=\frac34$، والمطلوب $\frac74+1=\frac{11}4$. و$P_1=\frac1{16}\cdot\frac{121}{16}=0.473$. (ب) $\theta=14.48^\circ$. و$P_1=\sin^2(43.4^\circ)=0.473$، و$P_2=\sin^2(72.4^\circ)=0.908$، و$P_3=\sin^2(101.3^\circ)=0.961$، و$P_4=\sin^2(130.3^\circ)=0.582$. (ج) ثلاث خطوات. ومن المبرهنة \ref{thm:stop}: $\frac{90^\circ}{2\times14.48^\circ}-\frac12=2.61$، والأقرب إليه $3$.
+\item (أ) $\sin\theta=\frac12$، فـ$\theta=30^\circ$، و$3\theta=90^\circ$، و$P_1=1$. وهذه حال $M=1$ مع $N=4$، وحال مفتاحين في ثمانية أدراج. (ب) $\theta=45^\circ$، والزوايا $135^\circ,225^\circ,\dots$، فـ$P_k=\frac12$ دائمًا. المتوسّط بعد الصندوق صفر، والانعكاس حول الصفر يقلب الإشارات فقط. (ج) $\theta=60^\circ$، و$3\theta=180^\circ$، فـ$P_1=0$: الخطوة تضرّنا. نختار درجًا عشوائيًّا وننجح في $\frac34$ من المرّات. أو نضيف كيوبتًا يضاعف عدد الأدراج بأدراج فارغة، فتصير النسبة $\frac38$.
+\item (أ) $6$ هادامار، و$6$ نفي، وبوّابتا توفولي، و$Z$ مشروطة: $15$ بوّابة. (ب) $\ket{000}$، ثمّ $\ket{000}$ لأنّ $Z_0$ لا تغيّرها، ثمّ $\ket s$. فالانعكاس يبقي حالة البداية كما هي. (ج) $20$ هادامار في البداية، ثمّ $785\times117=91\,845$. فالمجموع نحو $9.2\times10^4$ بوّابة.
+\item (أ) $\theta=0.03126$، و$\sin2\theta=0.06247$. مع $\ell=16$: $\sin(2.000)=0.909$، فـ$\overline P=\frac12-\frac{0.909}{3.998}=0.273$. ومع $\ell=32$: $\sin(4.001)=-0.757$، فـ$\overline P=\frac12+\frac{0.757}{7.996}=0.595$. (ب) متوسّط $j$ هو $15.5$، ومتوسّط عدد المحاولات $1/0.595=1.68$. فالخطوات $26$، ومعها استعمال للفحص في كلّ محاولة. وهذا قريب من $k^*=25$، من غير أن نعرف $M$ بدقّة.
+\item (أ) $1-\sqrt{1/2}=0.293$، فـ$k\ge\sqrt{0.146\,N}=0.383\sqrt N$. (ب) $(2k+1)\theta=\frac\pi4$، فـ$k\approx\frac\pi8\sqrt N=0.393\sqrt N$. والفرق أقلّ من $3\%$. (ج) من البرهان: $2N(1-\sqrt{1-P})-2\sqrt{PN}\le4k^2$، و$4k^2=4\times10^8$، و$N=10^{12}$. نقسم على $2N$: $1-\sqrt{1-P}\le2\times10^{-4}+\sqrt P\,10^{-6}$، فـ$P\le4\times10^{-4}$. وخوارزميّة غروفر تعطي $\sin^2(2\times10^{-2})=4\times10^{-4}$. فإذا نجحت الشركة أكثر من ذلك، ففي قائمتها نمط، وليست صندوقًا أسود.
+\item (أ) سعة المطلوب الجديدة $\sin\theta'=c/\sqrt8$. (ب) نريد $5\theta'=90^\circ$، فـ$\sin\theta'=\sin18^\circ=0.3090$. إذن $c=\sqrt8\,\sin18^\circ=0.874$. وهو أصغر من $1$، فهو ممكن. وتبقى الخطوة كما هي، والانعكاس حول حالة البداية الجديدة. (ج) نحتاج إلى $\sin\theta'=\sin30^\circ=\frac12$، فـ$c=\sqrt2$، وهو أكبر من $1$. نستطيع أن نصغّر الزاوية، ولا نستطيع أن نكبّرها. وفي الحالة العامّة يكفي أن نزيد خطوة واحدة على الأكثر لنصل إلى $1$ بالضبط.
+\end{enumerate}
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+تداخل & \en{interference} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+أُسّ & \en{exponent} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+متّجه & \en{vector} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+تراكب & \en{superposition} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+طور & \en{phase} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بوّابة & \en{gate} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+قياس & \en{measurement} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+احتمال & \en{probability} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+سعة & \en{amplitude} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+الحاسوب الكمّيّ & \en{quantum computer} & من الأبحاث. مركّب من «حاسوب» (ألكسو، فيزياء) و«كمّيّ»\\
+الحوسبة الكمّيّة & \en{quantum computing} & من الأبحاث. مصدر من «حاسوب» مع «كمّيّ»\\
+متّجه الحالة & \en{state vector} & ألكسو، فيزياء\\
+دوران & \en{rotation} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+أيون & \en{ion} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ذاكرة & \en{memory} & دمشق، فيزياء؛ الخطيب\\
+ارتداد الطور & \en{phase kickback} & قريب منه: ارتداد (معجم المصطلحات العلميّة والتقنيّة، \en{kickback})\\
+مفتاح سرّيّ & \en{secret key} & قريب منه: مفتاح سرّيّ، \en{secret key} (دمشق، معلوماتيّة)\\
+التشفير & \en{encryption} & قريب منه: تشفير، \en{encryption} (المعجم الكهرتقنيّ الدوليّ)\\
+محور & \en{axis} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+تقدير الطور & \en{phase estimation} & قريب منه: \en{estimation}، تقدير (ألكسو، رياضيّات 58)\\
+صندوق أسود & \en{black box} & الخطيب؛ العلم والتكنولوجيا، ج 1\\
+خوارزميّة & \en{algorithm} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+استعمال الصندوق & \en{query} & قريب منه: استعلام، \en{query} (المعجم الحاسوبيّ الأردنيّ). ونقول «استعمال» لأنّنا نشغّل برنامجًا\\
+المتوسّط الحسابيّ & \en{arithmetic mean} & من الأبحاث\\
+انعكاس & \en{reflection} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الانعكاس حول المتوسّط & \en{reflection about the mean} & قريب منه: انعكاس، \en{reflection} (ألكسو، فيزياء)\\
+خوارزميّة غروفر & \en{Grover's search} & من الأبحاث. «خوارزميّة» و«بحث» في المعاجم؛ «غروفر» اسم عَلَم\\
+خطوة غروفر & \en{Grover iteration} & قريب منه: تكرار، \en{iteration} (دمشق، رياضيّات)\\
+جيب & \en{sine} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بحث & \en{search} & الخطيب؛ دمشق، كيمياء\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل؛ «دمشق، كيمياء» هو معجم مصطلحات الكيمياء، مجمع اللغة العربيّة بدمشق، 2014. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\footnotesize\begin{thebibliography}{99}
+\bibitem{grover1996} L. K. Grover, \emph{A fast quantum mechanical algorithm for database search}, \href{https://doi.org/10.1145/237814.237866}{Proc. 28th Annual ACM Symposium on the Theory of Computing, 212 (1996)}, \href{https://arxiv.org/abs/quant-ph/9605043}{arXiv:quant-ph/9605043}.
+\bibitem{grover2001} L. K. Grover, \emph{From Schrödinger's equation to the quantum search algorithm}, \href{https://doi.org/10.1007/s12043-001-0128-3}{Pramana 56, 333 (2001)}, \href{https://arxiv.org/abs/quant-ph/0109116}{arXiv:quant-ph/0109116}.
+\bibitem{figgatt2017} C. Figgatt, D. Maslov, K. A. Landsman, N. M. Linke, S. Debnath, C. Monroe, \emph{Complete 3-Qubit Grover search on a programmable quantum computer}, \href{https://doi.org/10.1038/s41467-017-01904-7}{Nature Commun. 8, 1918 (2017)}.
+\bibitem{boyer1998} M. Boyer, G. Brassard, P. Høyer, A. Tapp, \emph{Tight bounds on quantum searching}, Fortschr. Phys. 46, 493 (1998), \href{https://arxiv.org/abs/quant-ph/9605034}{arXiv:quant-ph/9605034}.
+\bibitem{bennett1997} C. H. Bennett, E. Bernstein, G. Brassard, U. Vazirani, \emph{Strengths and Weaknesses of Quantum Computing}, \href{https://doi.org/10.1137/S0097539796300933}{SIAM J. Comput. 26, 1510 (1997)}, \href{https://arxiv.org/abs/quant-ph/9701001}{arXiv:quant-ph/9701001}.
+\bibitem{zalka1999} C. Zalka, \emph{Grover's quantum searching algorithm is optimal}, \href{https://doi.org/10.1103/PhysRevA.60.2746}{Phys. Rev. A 60, 2746 (1999)}, \href{https://arxiv.org/abs/quant-ph/9711070}{arXiv:quant-ph/9711070}.
+\bibitem{babbush2021} R. Babbush, J. R. McClean, M. Newman, C. Gidney, S. Boixo, H. Neven, \emph{Focus beyond Quadratic Speedups for Error-Corrected Quantum Advantage}, \href{https://doi.org/10.1103/PRXQuantum.2.010103}{PRX Quantum 2, 010103 (2021)}, \href{https://arxiv.org/abs/2011.04149}{arXiv:2011.04149}.
+\bibitem{nist8547} National Institute of Standards and Technology, \emph{Transition to Post-Quantum Cryptography Standards}, \href{https://csrc.nist.gov/pubs/ir/8547/final}{NIST IR 8547 (2026)}.
+\end{thebibliography}\end{english}\endgroup
+\end{document}
