@@ -1,0 +1,107 @@
+@S0 A wave that travels only to the east
+001|In the spring of 2023 a satellite that measures the seas saw a wave of warm water in the Pacific Ocean. It was less than ten centimetres high and hundreds of kilometres wide.
+002|It was travelling along the equator to the east. A few months later El Niño began, and the weather changed all over the world.
+003|And the measurements always say the same thing. Waves of this kind travel to the east, for thousands of kilometres. Not one of them travels to the west!
+004|We have seen something like this before. In the quantum Hall effect the current runs along the edge in one direction. But the ocean has no edge at the equator, no electrons and no crystal.
+005|So this is the question of our last meeting: does the whole number belong to electrons alone? Or does it belong to every wave?
+006|The road has five steps. We begin with the ocean and compute the number in it. Then we see light travel in one direction. Then we enter a magnet and follow the heat. Then we ask about a system that loses its energy. And in the fifth step we draw the map of what we do not know today.
+@S1 The equator is an edge
+101|What do we want now? We want to know why this wave travels only to the east.
+102|We begin with two forces. The first comes from pressure, from the high place to the low place. The second comes from the rotation of the Earth. It turns the water to its right in the northern half of the Earth, and to its left in the southern half. Its name is the Coriolis force.
+9102|The Coriolis force.
+103|And we write the equations. At every point there are three numbers: the speed of the current to the east, its speed to the north, and the extra height. The first two lines are Newton's law: pressure and Coriolis. The third says: if water gathers in a place, its surface rises.
+104|The letter f is the Coriolis parameter. It is positive in the north, negative in the south, and zero on the equator itself.
+105|We solve far from the equator, where f is constant. Out comes the square of the frequency: f squared, plus the square of the speed times the wave number. So no wave can travel there unless its frequency is above f. This is a gap!
+106|So the two halves of the Earth are like two insulators for slow waves. And the gap closes where f vanishes, that is on the equator. So the question now is: do the two insulators have different numbers?
+107|We collect the two wave numbers and f in one vector. The equations become one sum: every component of the vector, times a matrix. This is how we wrote the two-level system in Lecture 4. But here there are three states, as for a spin of size one.
+108|In a two-level system the Berry phase is half the solid angle. Here, where the spin is one, it is the whole solid angle. The sphere is four pi, that is two turns. So between north and south the number changes by two.
+109|And we know what this means. Where the number changes by two, two waves cross the gap, in one direction. So the equator is an edge! An edge without a wall.
+110|We find the first one with our own hands. Assume that the water never moves to the north. Two lines are left, and they say: the wave travels with one speed, to the east or to the west. The third line is a balance: Coriolis pushes the water to the equator, and pressure pushes it away. Its name is the Kelvin wave.
+9110|A Kelvin wave.
+111|And this balance chooses the direction. If the wave travels to the east, its height falls as we go away from the line, in the north and in the south. If it travels to the west, the height grows without limit. This is impossible. So there is no wave to the west!
+112|We ask the computer. We give it only the three equations, and a heap of water in the west. Out of it comes a wave to the east that does not spread. Then we change the shape of f four times. Each time two waves cross the gap upward, and none crosses it downward.
+113|The measurement in the ocean is two point four metres per second. So the wave crosses ten thousand kilometres in seven weeks. At the coast of America it splits: a part follows the coast to the north and to the south, and a part returns in waves of a different kind, which are slower.
+114|Question: a planet turns opposite to the Earth, and it has an ocean. Which way does this wave travel?
+115|The direction of the Coriolis force changes, so the sign of f flips. The wave travels the other way. In both cases it travels with the rotation of the planet.
+@S2 Light that does not turn back
+201|What do we want now? We have computed the number for a wave of water. So we want to know: what do we need for the number to appear in a wave?
+202|Haldane was one of the first to ask. In 2008 he wrote with Raghu: every wave has a Berry phase, so why not make an edge for light? Two conditions: a gap, and something that breaks time reversal.
+203|In the ocean the rotation of the Earth broke it. For light a magnet breaks it. Rods of ferrite, a magnetic insulator, stand in regular rows. Light then has bands and gaps, like an electron in a crystal. The name is a photonic crystal.
+9203|A photonic crystal.
+204|A team at MIT built it in 2009. They sent microwaves along the edge, then put a metal obstacle in their way. The wave went round the obstacle and carried on, and nothing that could be measured came back!
+205|We know the reason from Lecture 9. To turn back, the wave must find a state with the same frequency that travels backward. There is no such state, neither on the edge nor inside.
+206|There is an important difference between light and the electron. Electrons fill all the seats, that is the quantum states, below the gap, because the Pauli principle forbids two in one state. So the Hall conductance measures the sum over the band. Light does not fill a band. So there is no plateau. Here the number counts the roads of the edge, and we must send the wave with a frequency inside the gap.
+207|We can even make it from mechanics alone. We hang a set of gyroscopes and join them with springs. A gyroscope is strange: if you pull it forward, it moves sideways! So the direction of its spinning breaks time reversal.
+208|We ask the computer. Three hundred gyroscopes in a honeycomb lattice. We give it only the equation of motion. We shake one on the edge, with a frequency inside the gap. The wave travels along the edge in one direction. We cut a piece out of the lattice, and the wave went into the cut and came out.
+209|Do we need a crystal at all? We put the gyroscopes in random places, and join each one to three neighbours. No pattern repeats, so there are no bands. And still the gap stays, and the wave goes round in the same direction!
+210|The ocean is not a crystal either. So this is the answer of the step: we need neither an electron nor a crystal. We need a wave, a gap, and something that breaks time reversal.
+211|Question: in the microwave experiment we switch off the magnet and leave the obstacle in its place. What happens to the wave?
+212|Time reversal comes back. So for every wave that travels forward there is a wave with the same frequency that travels backward. The obstacle sends it back.
+@S3 Heat that turns aside
+301|What do we want now? We want a wave inside a solid, without charge, and we ask: how do we measure the Berry curvature without electricity?
+302|In a magnet the magnetic moments point in one direction. We tilt one of them, its neighbour tilts, then the neighbour of its neighbour. It is a wave! And its energy comes in quanta, like light. The name of one quantum is the magnon.
+9302|A magnon.
+303|The magnon carries energy and angular momentum, and it carries no charge. So the Lorentz force does not act on it. But it is a wave, so it can have a Berry curvature.
+304|Where does the curvature come from here? From Lecture 3: the Dzyaloshinskii-Moriya coupling, which tilts a moment away from its neighbour. When the magnon hops from an atom to the one after its neighbour, this coupling adds a phase to its wave. And this is the Haldane model itself!
+305|In Lecture 17 the curvature gave a velocity to the side. So if we heat one end of the material, the magnons travel to the cold end, and some of them turn aside. One of the two sides becomes warmer than the other. This is the thermal Hall effect.
+9305|The thermal Hall effect.
+306|The formula says: we add the Berry curvature over all states, and every state has a weight that follows the temperature. The magnon is a boson, so it does not fill a band. The result is therefore not a whole number, even if the Chern number of the band is one.
+307|We ask the computer. We compute it twice: once from the curvature. And once without knowing the curvature: we push the magnon slowly in every state, and measure its velocity to the side. The two computations agree, with a difference of about three percent.
+308|A team in Japan measured it in 2010, in a magnetic insulator of vanadium. The signal appeared below seventy kelvin, when the material became a magnet. It is an insulator, no electricity flows in it. So what turns aside is heat.
+309|And now altermagnets. They have two lattices of moments, one up and one down, and the sum is zero. They have two kinds of magnon: one turns clockwise, and the other counterclockwise.
+310|In an ordinary antiferromagnet their two frequencies are equal. But here the coupling of the first lattice is stronger to the east, and the coupling of the second is stronger to the north. So the two frequencies split. The difference is positive to the east, negative to the north, and zero on the diagonal.
+311|We ask the computer. We tilt all the moments a little at random, and let every moment turn round the field of its neighbours. Then we read the frequencies. They all fall on the formula: two curves that split to the east and to the north, and meet on the diagonal.
+312|In the laboratory this splitting was seen with neutrons, in manganese telluride, in 2024. Then the turning direction of the magnon was reversed with a magnetic field, in 2026.
+313|And does heat turn aside in them? The calculation predicted it for magnons. In 2026 a team from China announced that it had measured it. But they wrote that what carries the heat there is the vibration of the atoms, not the magnon. So what passes the curvature on to the vibration? This is an open question.
+314|Question: in an ordinary antiferromagnet the two frequencies are equal, and the two curvatures are opposite. How large is the thermal Hall effect?
+315|Zero. There are as many magnons of one kind as of the other, and they turn to opposite sides. For something to be left, the two frequencies must differ, or both kinds must have the same curvature.
+@S4 An energy that goes round a point
+401|What do we want now? In all that came before, energy was conserved. But light is absorbed, and water has friction. So what is left of the number if the system loses energy or gains it?
+402|For a wave that fades with time we write the energy as a complex number. The real part is the frequency. The imaginary part says how much the wave fades or grows per second. So the energy has become a point in the complex plane.
+403|We take the simplest example: a ring of atoms in which hopping to the right is stronger than hopping to the left. Hatano and Nelson wrote it down in 1996.
+404|When the momentum goes round once, the energy draws a closed curve. We have not seen this before. We choose a point inside the curve and ask: how many times does the curve go round it? Do you remember the goat and the rope? It is the winding number, from the first minutes of this course!
+405|And what does this number mean? We cut the ring, so it has two ends. Hopping to the right is stronger, so all the states gather at the right end! Not one state as in the chains before, but all of them. Its name is the skin effect.
+9405|The non-Hermitian skin effect.
+406|The proof is short. We multiply the amplitude at every atom by a weight that grows from one atom to the next by the same ratio. We choose the ratio so that the two hoppings become equal. The problem becomes an ordinary row, and we know its states and its real energies. Then we go back to the original, and every state grows as we come closer to the right.
+407|And the general rule: the number of times the curve goes round a point is the number of states that gather at the wall with that energy. A number from the inside counts what is at the edge. It is the idea of the whole course, but without an ordinary gap.
+408|We ask the computer. We write thirty rows and choose their hoppings with random numbers. We choose two hundred and thirty-five points. We count the turns from the curve, and we count the states from the row itself. The two numbers are equal in all of them.
+409|And where was it measured? In a sample we have known since Lecture 12! A ring in the quantum Hall state with contacts around it. The current on the edge runs in one direction. So every contact receives only from the one before it. Hopping to the right exists, and to the left it is zero.
+410|We compute the voltages. Of what enters a contact from the edge, half leaves to the ground, and half to the next edge. So the voltage of every contact is half that of the one before: a half, then a quarter, then an eighth. This is exponential decay. It was measured in Germany in 2024.
+411|One thing is left that happens only with loss or gain. Two energies meet, and the two states become one state. If we go round this point once, the two energies change places! They come back only after two turns. Its name is an exceptional point.
+9411|An exceptional point.
+412|Question: we make the hopping equal in both directions. What is the shape of the energy curve? And where are the states?
+413|The curve becomes a straight segment on the axis of real numbers. It goes round nothing. So the number is zero, and the states extend over the whole row.
+@S5 The map of the questions
+501|What do we want now? We have reached the end of what we know. So we want a list of the open questions, and to know where to begin if you want to do research.
+502|The first is a debt from the last lecture: one and a half pairs on the edge. What is the charge of what moves in it? The first step is to measure the shot noise, as was done for a third of the charge.
+503|The second is next to it: is it the anyons that form pairs, in the superconductor that appeared close to the fractions?
+504|The third is the Majorana braids. The proof is written, but nobody has exchanged two halves in a material with a result that everyone accepts.
+505|The fourth is the half quantum of heat in ruthenium chloride. One team found it, and others did not. What is the difference between the samples?
+506|The fifth is the half electron that every flux quantum collects on the face of a topological insulator. What is on both faces together was measured, but not one face alone.
+507|The sixth matters for devices: a Hall plateau without a field needs strong cooling. Is there a material in which the plateau stays at room temperature?
+508|The seventh is from today. Signs of the magnon on the edge were seen. We found no published measurement that follows its wave while it travels in one direction. And what carries the heat in altermagnets?
+509|The eighth is for the mathematicians. The periodic table is complete for electrons that do not repel each other. If they do repel each other in three dimensions, what is the list of all phases?
+510|The ninth: what is left of the numbers if the material is warm, or loses its energy, and has a crowd of particles that repel each other?
+511|The tenth is from the ocean. If f changes suddenly, in a jump, the calculation may give another number of waves. So when is the correspondence between bulk and edge right in a material without atoms?
+512|And how do you begin? Choose one question. Draw one figure of a published paper again, and write the program yourself. Then change one thing. Write down what you expect before you look at the result. If your expectation is wrong, this is where research begins.
+@S6 The whole board
+601|And now we look at the whole board.
+602|The equator is an edge. The number changes by two there, so two waves cross the gap and travel to the east.
+603|We need only a wave, a gap, and something that breaks time reversal. Then light goes round the obstacle and does not turn back.
+604|The magnon has no charge, and it has a Berry curvature. So heat turns to the side.
+605|If the system loses its energy, the energy draws a closed curve. Its winding number counts the states at the wall.
+606|Ten open questions are left. Each has a first step, in the file of the lecture.
+607|And the whole idea in one sentence: the number does not belong to the electron. It belongs to the wave, and to the closed road that its states draw.
+608|And this is the whole course. We began with a rope that winds round a pole. Then a vector went round, then the wave of an electron. The number became a plateau, an edge, and a fraction. And today it became a wave in the ocean.
+609|And now the ledger of debts. We promised you in the first meeting: we will not leave one debt in it. What we borrowed on the way we have proved, except a few results that others proved, and we wrote their references in the file. What is left are questions that science has not answered to this day. So the ledger is empty.
+610|Answer from memory. Why does the Kelvin wave not travel to the west?
+611|Because its height would grow without limit as we go away to the north or to the south.
+612|And why do we see no plateau in the thermal Hall effect of magnons?
+613|Because they are bosons. They do not fill the band, so its full sum does not appear.
+614|And what happens to the states of the row if the energy of the ring goes round a point once?
+615|They all gather at one end.
+616|There are six papers today. The first is by Delplace and two colleagues, and in it the number at the equator is two. The second is by Haldane and Raghu, with the idea of an edge for light and its calculation. The third is the experiment with the obstacle.
+617|The fourth is from Japan, with the heat that turns aside. The fifth has the magnons of altermagnets. The sixth is from Germany, with the Hall ring and the exponential decay.
+618|With the lecture comes its file: all the proofs, the simulations, the problems with their solutions, and the ten questions with their papers.
+619|We began with a goat and a pole. And we arrived where research stands today. On the way we needed only one question: how many times did it wind?
+620|And now the question is yours. Thank you for completing the road to its end. Goodbye.

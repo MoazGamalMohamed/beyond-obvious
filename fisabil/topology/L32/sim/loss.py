@@ -11,7 +11,7 @@ import numpy as np
 
 R = {}; tR, tL, n = 1., .4, 40
 ring = np.diag(np.full(n - 1, tR), -1) + np.diag(np.full(n - 1, tL), 1); row = ring.copy(); ring[0, -1], ring[-1, 0] = tR, tL; e1 = np.linalg.eigvals(ring); s = (tL / tR) ** .5
-e2, v = np.linalg.eig(row.astype(float)); p = (abs(v) ** 2 / (abs(v) ** 2).sum(0)).sum(1) / n; R['row'] = dict(tR=tR, tL=tL, ring=[[round(float(z.real), 4), round(float(z.imag), 4)] for z in e1], open=[[round(float(z.real), 4), round(float(z.imag), 4)] for z in e2], place=p.round(5).tolist())
+e2, v = np.linalg.eig(row.astype(float)); p = (abs(v) ** 2 / (abs(v) ** 2).sum(0)).sum(1) / n; R['row'] = dict(tR=tR, tL=tL, ring=[[round(float(z.real), 4), round(float(z.imag), 4)] for z in e1], open=[[round(float(z.real), 4), round(float(z.imag), 4)] for z in e2], place=[float(f'{x:.4g}') for x in p])
 print('ring: largest imaginary part', abs(e1.imag).max().round(3), 'open row', abs(e2.imag).max().round(6), 'largest energy', e2.real.max().round(4), 'formula 2 sqrt(tR tL) cos', round(2 * s * tR * np.cos(np.pi / (n + 1)), 4), 'weight on the last ten places', p[-10:].sum().round(3))
 grow = p[8:32]; R['row']['slope'] = float(np.polyfit(np.arange(24), np.log(grow), 1)[0]); print('growth per place', round(R['row']['slope'], 3), 'ln(tR/tL)', round(np.log(tR / tL), 3))
 # a packet in the open row: it grows and stops at the wall

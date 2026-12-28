@@ -21,14 +21,14 @@ def h(kx, ky):
 n = 180; G = 2 * np.pi * np.linalg.inv(np.array([a1, a2])).T; s = np.arange(n + 1) / n; K = s[:, None, None] * G[0] + s[None, :, None] * G[1]; e, v = np.linalg.eigh(h(K[..., 0], K[..., 1])); ov = lambda x, y: np.einsum('ijkn,ijkn->ijn', x.conj(), y)
 F = -np.angle(ov(v[:-1, :-1], v[1:, :-1]) * ov(v[1:, :-1], v[1:, 1:]) * ov(v[1:, 1:], v[:-1, 1:]) * ov(v[:-1, 1:], v[:-1, :-1])); em = (e[1:, 1:] + e[:-1, :-1] + e[1:, :-1] + e[:-1, 1:]) / 4; R['chern'] = (F.sum((0, 1)) / 2 / np.pi).round(5).tolist(); print('Chern numbers', R['chern'], 'gap', (e[..., 1].min() - e[..., 0].max()).round(3))
 li2 = lambda q: spence(1 + q)                                                                                 # Li2(-q)
-c2 = lambda q: (1 + q) * np.log((1 + q) / q) ** 2 - np.log(q) ** 2 - 2 * li2(q); Ts = [.1, .2, .3, .5, .75, 1., 1.5]; R['T'] = Ts; R['formula'] = [float(T * (c2(bose(em, T)) * F).sum() / (2 * np.pi) ** 2) for T in Ts]
+c2 = lambda q: (1 + q) * np.log((1 + q) / q) ** 2 - np.log(q) ** 2 - 2 * li2(q); Ts = [.1, .2, .3, .5, .75, 1., 1.5]; R['T'] = Ts; R['formula'] = [-float(T * (c2(bose(em, T)) * F).sum() / (2 * np.pi) ** 2) for T in Ts]; R['curve'] = [[float(T), -float(T * (c2(bose(em, T)) * F).sum() / (2 * np.pi) ** 2)] for T in np.linspace(.04, 1.6, 40)]
 
 # every state is pushed: the wave vector grows slowly to the right, the equation of motion is solved step by step, and the velocity to the side is read. What is left after the slope of the band is taken away is the anomalous velocity (Lecture 17)
 m = 72; s = (np.arange(m) + .5) / m; K = s[:, None, None] * G[0] + s[None, :, None] * G[1]; kx, ky = K[..., 0], K[..., 1]; d = 1e-4; vy = lambda x: (h(x, ky + d) - h(x, ky - d)) / 2 / d; e0, z = np.linalg.eigh(h(kx, ky)); push, dt = .01, .1; x = kx.copy(); got = np.zeros((m, m, 2)); count = 0; mean = lambda z, A: np.einsum('ijkn,ijkl,ijln->ijn', z.conj(), A, z).real
 for step in range(900):
     f = push * np.sin(np.pi / 2 * min(1, step / 600)) ** 2; x = x + f * dt / 2; e1, u = np.linalg.eigh(h(x, ky)); z = np.einsum('ijkn,ijn,ijln,ijlq->ijkq', u, np.exp(-1j * e1 * dt), u.conj(), z); x = x + f * dt / 2
     if step >= 600 and step % 5 == 0: e1, u = np.linalg.eigh(h(x, ky)); A = vy(x); got += (mean(z, A) - mean(u, A)) / push; count += 1
-side = got / count; ek = np.linalg.eigvalsh(h(x, ky)); cell = 2 * np.pi * 2 * np.pi / (3 * 3 ** .5 / 2) / m / m; R['pushed_heat'] = [float(T * (c2(bose(ek, T)) * side).sum() * cell / (2 * np.pi) ** 2) for T in Ts]; R['pushed'] = float(side[..., 0].sum() * cell / 2 / np.pi); print('sum of the sideways velocity of the lower band over 2 pi', round(R['pushed'], 4))
+side = got / count; ek = np.linalg.eigvalsh(h(x, ky)); cell = 2 * np.pi * 2 * np.pi / (3 * 3 ** .5 / 2) / m / m; R['pushed_heat'] = [-float(T * (c2(bose(ek, T)) * side).sum() * cell / (2 * np.pi) ** 2) for T in Ts]; R['pushed'] = float(side[..., 0].sum() * cell / 2 / np.pi); print('sum of the sideways velocity of the lower band over 2 pi', round(R['pushed'], 4))
 for T, a, b in zip(Ts, R['formula'], R['pushed_heat']): print('T', T, 'curvature', round(a, 5), 'pushed', round(b, 5))
 R['scale'] = dict(D=D, B0=B0)
 

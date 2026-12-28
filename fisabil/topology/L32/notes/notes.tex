@@ -1,0 +1,503 @@
+% notes.tex: written notes of Lecture 32 (XeLaTeX). Figures: figs.py. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\m}{\mathbf m}\newcommand{\dv}{\mathbf d}\newcommand{\sv}{\boldsymbol\sigma}\newcommand{\up}{|{\uparrow}\rangle}\newcommand{\dn}{|{\downarrow}\rangle}\newcommand{\ii}{\mathrm i}\newcommand{\ee}{\mathrm e}\newcommand{\px}{\partial_x}\newcommand{\py}{\partial_y}\newcommand{\dd}{\mathrm{d}}\newcommand{\sgn}{\operatorname{sgn}}\newcommand{\oc}{\omega_{\mathrm c}}\newcommand{\Bv}{\mathbf B}\newcommand{\Ev}{\mathbf E}\newcommand{\vv}{\mathbf v}\newcommand{\pv}{\mathbf p}\newcommand{\Av}{\mathbf A}\newcommand{\piv}{\boldsymbol\pi}\newcommand{\nel}{n_{\mathrm e}}\newcommand{\Ne}{N_{\mathrm e}}\newcommand{\NP}{N_\Phi}\newcommand{\ad}{a^\dagger}\newcommand{\lB}{\ell}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\norm}[1]{\lVert #1\rVert}\newcommand{\RH}{R_{\mathrm H}}\newcommand{\Rx}{R_{xx}}\newcommand{\VH}{V_{\mathrm H}}\newcommand{\kB}{k_{\mathrm B}}\newcommand{\Ec}{E_{\mathrm c}}\newcommand{\rv}{\mathbf r}\newcommand{\Rv}{\mathbf R}\newcommand{\xiv}{\boldsymbol\xi}\newcommand{\sq}{{\square}}\newcommand{\kk}{\mathbf k}\newcommand{\dhat}{\hat{\mathbf d}}\newcommand{\Arg}{\operatorname{Arg}}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\ph}{\varphi}\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\cF}{\mathcal F}\newcommand{\KK}{\mathbf K}\newcommand{\qv}{\mathbf q}\newcommand{\Mc}{M_{\mathrm c}}\newcommand{\ns}{n_{\mathrm s}}\newcommand{\Ah}{A_{\mathrm h}}\newcommand{\hb}{\hbar}\newcommand{\cA}{\mathcal A}\newcommand{\Pc}{\mathcal P}\newcommand{\TB}{T_{\mathrm B}}\newcommand{\so}{t_{\mathrm{so}}}\newcommand{\sH}{\sigma_{\mathrm H}}\newcommand{\bra}[1]{\langle #1|}\newcommand{\av}[1]{\langle #1\rangle}\newcommand{\TR}{\mathcal T}\newcommand{\hd}{\hat{\mathbf d}}\newcommand{\Cu}{C_{\uparrow}}\newcommand{\Cd}{C_{\downarrow}}\newcommand{\tran}{^{\mathsf T}}
+\relpenalty=10000 \binoppenalty=10000 \emergencystretch=4em
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}\newtheorem{defi}[thm]{تعريف}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak نريد: #1\par\endgroup}
+\newcommand{\nextstep}[1]{\par\smallskip\begingroup\color{blue!45!black}\nobreak إلى الخطوة التالية: #1\par\endgroup}
+\newcommand{\quo}[1]{\begin{quote}\begin{english}\small ``#1''\end{english}\end{quote}}
+\renewcommand{\topfraction}{.85}\renewcommand{\bottomfraction}{.6}\renewcommand{\textfraction}{.1}\renewcommand{\floatpagefraction}{.88}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\setlength{\headheight}{14.5pt}\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{المادّة الطوبولوجيّة، المحاضرة 32}}\fancyhead[L]{\small\textarabic{من موجات المحيط إلى حدود البحث}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\cE}{\mathcal E}\newcommand{\Ecv}{\boldsymbol{\mathcal E}}
+\newcommand{\Co}{\mathcal C}\newcommand{\So}{\mathcal S}\newcommand{\cc}{\mathcal K}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries من موجات المحيط إلى حدود البحث}\\[7pt]{\large المادّة الطوبولوجيّة (\en{Topological matter})، المحاضرة 32: البراهين والمحاكاة والمسائل}\end{center}
+\section*{خريطة المحاضرة}
+في المحيط موجة تسير على خطّ الاستواء نحو الشرق، ولا تسير نحو الغرب. نبرهن أنّ العدد الذي رأيناه في الإلكترونات هو الذي يحدّد عدد هذه الموجات وجهتها. ثمّ نسأل ما الذي يحتاج إليه العدد حتّى يظهر في موجة، فنجد شرطين: فجوة، وشيء يكسر عكس الزمن. ونطبّقهما على الضوء وعلى الجيروسكوبات. ثمّ ننتقل إلى موجات العزوم في المغناطيس، ونقيس انحناءها بالحرارة. ثمّ نترك حفظ الطاقة، فيظهر عدد جديد من منحنى الطاقة نفسه. وفي النهاية نغلق سجلّ الديون، ونكتب عشرة أسئلة مفتوحة، ومع كلّ سؤال خطوة أولى وورقة تبدأ منها.
+
+% pictures: made by engine/terms.py
+% end of the pictures
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.3cm}>{\raggedleft\arraybackslash}p{7.8cm}>{\raggedleft\arraybackslash}p{3.3cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+0 & لماذا لا تسير الموجة نحو الغرب؟ & القياسات وحدها، بلا تفسير & هل العدد للإلكترون وحده؟\\
+1 & ما الذي يختار الشرق؟ & العدد يتغيّر باثنين عند خطّ الاستواء (المبرهنات \ref{thm:gap} إلى \ref{thm:flow}) & ماذا نحتاج ليظهر العدد؟\\
+2 & هل يكفي الضوء؟ & فجوة، وكسر عكس الزمن (المبرهنتان \ref{thm:tr} و\ref{thm:gyro}) & وموجة داخل مادّة؟\\
+3 & كيف نقيس الانحناء بلا شحنة؟ & بحرارة تنحرف (المبرهنات \ref{thm:dmi} إلى \ref{thm:am}) & وإذا فُقدت الطاقة؟\\
+4 & ماذا يبقى بلا حفظ الطاقة؟ & لفّات الطاقة تعدّ الحالات عند الجدار (المبرهنات \ref{thm:hn} إلى \ref{thm:ep}) & ما الذي لا نعرفه؟\\
+5 & أين يقف البحث؟ & عشرة أسئلة، لكلّ منها خطوة أولى (القسم \ref{sec:open}) & السؤال الآن لكم\\\bottomrule
+\end{tabular}\end{center}
+
+نستعمل هذه الرموز. في المحيط: $x$ نحو الشرق و$y$ نحو الشمال، و$u$ و$v$ مركّبتا سرعة التيّار، و$\eta$ الارتفاع الزائد لسطح الطبقة، و$H_0$ سمكها، و$g_0$ عجلة الثقالة، و$c=\sqrt{g_0H_0}$، و$h=\eta\,g_0/c$ الارتفاع مكتوبًا بوحدة السرعة، و$f$ بارامتر كوريوليس (\en{Coriolis parameter})، و$\beta=\dd f/\dd y$ عند خطّ الاستواء، و$\kk=(k_x,k_y)$ المتّجه الموجيّ، و$\omega$ التردّد. و$\Co$ عدد تشيرن و$\cF$ انحناء بيري، كما عرّفناهما في المحاضرة 7. وفي المغناطيس: $J$ اقتران التبادل، و$D$ اقتران دزيالوشينسكي وموريا، و$S$ مقدار اللفّ المغزليّ، و$T$ درجة الحرارة، و$k_{\mathrm B}$ ثابت بولتزمان، و$\kappa_{xy}$ موصليّة هول الحراريّة. وفي الأنظمة التي تفقد الطاقة: $E$ طاقة مركّبة، و$t_R$ و$t_L$ سعتا القفز نحو اليمين ونحو اليسار، و$N(E)$ عدد لفّات منحنى الطاقة حول النقطة $E$.
+
+\section{اللغز: موجة نحو الشرق وحده}
+\want{أن نعرف ما الذي قيس، وما الغريب فيه.}
+في المحيط الهادي طبقة دافئة فوق ماء بارد. إذا هبّت ريح غربيّة قويّة بضعة أيّام، تكوّنت في الطبقة موجة عرضها مئات الكيلومترات، وارتفاع سطح البحر فيها سنتيمترات. وتقيسها الأقمار الصناعيّة والعوّامات. قاس كسلر وزميلاه سرعتها على خطّ الاستواء نحو $2.4$ متر في الثانية \cite{kess}. وكلّ الموجات التي من هذا النوع تسير نحو الشرق. حلّ ماتسونو معادلاتها سنة 1966 ووجد ذلك \cite{mats}. وفي سنة 2017 بيّن ديلبلاس ومارستون وفينايّ أنّ وراء الحلّ عددًا صحيحًا \cite{delp}. نصل إلى العدد أوّلًا، ثمّ إلى الحلّ، ونقارن.
+
+\nextstep{نكتب معادلات الماء في صورة هاملتونيّ، كما كتبنا الإلكترون.}
+\section{الخطوة الأولى: خطّ الاستواء حافّة}\label{sec:eq}
+\want{أن نحسب العدد في نصفي الأرض، ثمّ نجد الموجات التي يعدّها، ونتحقّق أنّ العددين متساويان.}
+\subsection{المعادلات والفجوة}
+الطبقة رقيقة أمام طول الموجة، فيتحرّك الماء فيها أفقيًّا، ويكفي أن نعرف $u$ و$v$ و$\eta$ في كلّ نقطة. قانون نيوتن فيه قوّتان: الضغط، من المكان المرتفع إلى المنخفض، وقوّة كوريوليس (\en{Coriolis force})، عموديّة على السرعة. وحفظ الماء يعطي المعادلة الثالثة:
+\begin{equation}\frac{\partial u}{\partial t}=fv-c\,\frac{\partial h}{\partial x},\qquad\frac{\partial v}{\partial t}=-fu-c\,\frac{\partial h}{\partial y},\qquad\frac{\partial h}{\partial t}=-c\Big(\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}\Big).\label{eq:sw}\end{equation}
+هذه معادلات المياه الضحلة (\en{shallow water equations}). أهملنا الاحتكاك، والحدود التي فيها ضرب مجهولين، لأنّ الموجة صغيرة. و$f=2\Omega_{\mathrm E}\sin\vartheta$، حيث $\Omega_{\mathrm E}$ سرعة دوران الأرض و$\vartheta$ خطّ العرض: موجب في الشمال، وسالب في الجنوب، وصفر على خطّ الاستواء.
+\begin{thm}[الفجوة]\label{thm:gap}
+إذا كان $f$ ثابتًا فلكلّ $\kk$ ثلاثة تردّدات:
+\begin{equation}\omega_0=0,\qquad\omega_\pm=\pm\sqrt{f^2+c^2|\kk|^2} .\label{eq:gap}\end{equation}
+\end{thm}
+\begin{proof}
+نضع $(u,v,h)\propto\ee^{\ii(\kk\cdot\rv-\omega t)}$ في \eqref{eq:sw} ونضرب في $\ii$، فتصير $\omega\psi=\mathsf H\psi$، حيث
+\begin{equation}\psi=\begin{pmatrix}u\\v\\h\end{pmatrix},\qquad\mathsf H=\begin{pmatrix}0&\ii f&ck_x\\-\ii f&0&ck_y\\ck_x&ck_y&0\end{pmatrix}.\label{eq:Hw}\end{equation}
+والمصفوفة هرميتيّة، فالتردّدات حقيقيّة. ومحدّد $\mathsf H-\omega$ هو $-\omega^3+\omega(f^2+c^2|\kk|^2)$.
+\end{proof}
+فلا تنتشر موجة تردّدها موجب وأقلّ من $|f|$. النطاق الأوسط $\omega_0=0$ هو التوازن بين الضغط وكوريوليس، وفيه تدور الرياح والتيّارات الكبيرة حول مناطق الضغط. وتنغلق الفجوة حيث $f=0$ و$\kk=0$، أي على خطّ الاستواء وحده.
+
+\subsection{العدد}
+\begin{thm}[لفّ مقداره واحد]\label{thm:spin}
+ليكن $\dv=(ck_x,ck_y,f)$. فإنّ $\mathsf H=-\dv\cdot\mathbf L$، والمصفوفات الثلاث $\mathbf L$ تحقّق $[L_x,L_y]=\ii L_z$ ودوراتها، وقيم كلّ منها $1$ و$0$ و$-1$.
+\end{thm}
+\begin{proof}
+نقرأ من \eqref{eq:Hw}: $-L_x$ فيها $1$ في المكانين $(1,3)$ و$(3,1)$، و$-L_y$ فيها $1$ في $(2,3)$ و$(3,2)$، و$-L_z$ فيها $\ii$ في $(1,2)$ و$-\ii$ في $(2,1)$. فحاصل $L_xL_y$ فيه $1$ في $(1,2)$ وحده، و$L_yL_x$ فيه $1$ في $(2,1)$ وحده، والفرق $\ii L_z$. والعلاقتان الباقيتان بالحساب نفسه. ومربّع كلّ مصفوفة قطريّ، فيه الواحد مرّتان والصفر مرّة، وأثرها صفر.
+\end{proof}
+فالمتّجه $\dv$ (\en{vector d}) يقوم هنا بعمل المتّجه الذي كتبناه في المحاضرة 4، لكنّ الحالات ثلاث. والنطاق الأعلى $\omega_+=|\dv|$ هو الحالة التي مسقط $\mathbf L$ فيها على $\dv$ هو $m=-1$.
+\begin{thm}[طور بيري للفّ أيًّا كان مقداره]\label{thm:solid}
+حالة مسقط لفّها على $\hat{\mathbf d}$ هو $m$. إذا دار $\hat{\mathbf d}$ على طريق مغلق يحصر زاوية مجسّمة $\Omega$، فطور بيري $\gamma=-m\,\Omega$. ومجموع الانحناء على الكرة كلّها يعطي $\Co=-2m$.
+\end{thm}
+\begin{proof}
+نصل إلى الاتّجاه $(\theta,\varphi)$ من المحور $z$ بدورانين: $|u\rangle=\ee^{-\ii\varphi L_z}\ee^{-\ii\theta L_y}\ee^{\ii m\varphi}|m\rangle$. والعامل الأخير يجعل الحالة معرّفة عند القطب $\theta=0$. ارتباط بيري في اتّجاه $\varphi$ هو
+\[A_\varphi=\ii\langle u|\partial_\varphi u\rangle=\langle m|\ee^{\ii\theta L_y}L_z\ee^{-\ii\theta L_y}|m\rangle-m=m(\cos\theta-1),\]
+لأنّ الدوران يحوّل $L_z$ إلى $L_z\cos\theta-L_x\sin\theta$، ومتوسّط $L_x$ في $|m\rangle$ صفر. و$A_\theta=\langle m|L_y|m\rangle=0$. فالطور حول الدائرة $\theta$ هو $2\pi m(\cos\theta-1)=-m\Omega$. وأيّ طريق آخر يُملأ بقطع صغيرة، والانحناء نفسه $-m$ لكلّ وحدة زاوية مجسّمة. والكرة $4\pi$، فـ$\Co=-4\pi m/2\pi$.
+\end{proof}
+وحين $m=\frac12$ نرجع إلى نصف الزاوية المجسّمة في المحاضرة 6. وحين $m=-1$ نجد $\Co=2$. وللنطاقات الثلاثة $(2,0,-2)$، ومجموعها صفر.
+
+والآن نثبّت $f>0$ ونمرّ على المستوي $(k_x,k_y)$ كلّه. يمرّ $\hat{\mathbf d}$ على نصف الكرة الأعلى، ومساحته $2\pi$، فيعطي النطاق الأعلى $\Co_+=1$. وحين $f<0$ يمرّ على النصف الأسفل، واتّجاه السطح معكوس، فيعطي $\Co_-=-1$. فالفرق
+\begin{equation}\Co_+-\Co_-=2 .\label{eq:two}\end{equation}
+المستوي هنا بلا حدّ، بخلاف منطقة بريلوان. لذلك لا نثق بكلّ عدد وحده، ونثق بالفرق، لأنّ نصفي الكرة معًا سطح مغلق. وسنرى في القسم \ref{sec:open} أين يصير هذا الشرط سؤالًا مفتوحًا.
+
+\subsection{الموجتان}
+\begin{thm}[موجة كلفن]\label{thm:kelvin}
+ليكن $f(y)$ أيّ دالّة سالبة في الجنوب البعيد وموجبة في الشمال البعيد. فللمعادلات \eqref{eq:sw} حلّ واحد محصور فيه $v=0$، وهو
+\begin{equation}\omega=ck_x,\qquad u=h\propto\exp\Big(-\frac1c\int_0^y f(y')\,\dd y'\Big).\label{eq:kelvin}\end{equation}
+\end{thm}
+\begin{proof}
+حين $v=0$ تصير المعادلتان الأولى والثالثة $\omega u=ck_xh$ و$\omega h=ck_xu$، فـ$\omega=\pm ck_x$ و$u=\pm h$. والثانية توازن: $fu=-c\,\partial_yh$، أي $\partial_yh=\mp(f/c)\,h$. بالإشارة العليا ينقص $h$ في الجهتين. وبالإشارة السفلى يزيد بلا حدّ في الجهتين، فلا يصلح حلًّا.
+\end{proof}
+هذه موجة كلفن (\en{Kelvin wave}). والمعنى الفيزيائيّ في المعادلة الثانية: كوريوليس يدفع الماء إلى خطّ الاستواء، والضغط يدفعه بعيدًا عنه، ويمكن أن يتوازنا إذا سار التيّار تحت القمّة نحو الشرق فقط. ولم نستعمل شكل $f$، بل إشارتها في البعيد. هذا ما نعنيه حين نقول إنّ الموجة محميّة.
+
+قرب خطّ الاستواء $f\approx\beta y$. نقيس الطول بـ$L_e=\sqrt{c/\beta}$ والزمن بـ$1/\sqrt{c\beta}$. وللمحيط الهادي $L_e=324$ كيلومترًا، ووحدة الزمن $1.6$ يوم.
+\begin{thm}[كلّ الموجات قرب خطّ الاستواء، ماتسونو]\label{thm:mats}
+حين $f=\beta y$، وبالوحدتين السابقتين، التردّدات هي $\omega=k_x$، وجذور المعادلة
+\begin{equation}\omega^3-(k_x^2+2n+1)\,\omega-k_x=0,\qquad n=0,1,2,\dots\label{eq:cubic}\end{equation}
+ولا يُقبل من جذور $n=0$ الجذر $\omega=-k_x$، فيبقى منها $\omega=\frac{k_x}2\pm\sqrt{\frac{k_x^2}4+1}$.
+\end{thm}
+\begin{proof}
+نضع $q=u+h$ و$r=u-h$، و$a=(y+\partial_y)/\sqrt2$ و$a^\dagger=(y-\partial_y)/\sqrt2$، وهما مؤثّرا المذبذب التوافقيّ من المحاضرة 11. تصير \eqref{eq:sw}
+\[(\omega-k_x)\,q=\ii\sqrt2\,a^\dagger v,\qquad(\omega+k_x)\,r=\ii\sqrt2\,a\,v,\qquad\omega v=-\tfrac{\ii}{\sqrt2}\,(a\,q+a^\dagger r).\]
+نعوّض بـ$q$ و$r$ في الثالثة: $\omega v=\big[aa^\dagger/(\omega-k_x)+a^\dagger a/(\omega+k_x)\big]v$. فالحلول المحصورة هي حالات المذبذب، $a^\dagger a\,v=n\,v$، و$\omega=(n+1)/(\omega-k_x)+n/(\omega+k_x)$. ونضرب في المقامين فنجد \eqref{eq:cubic}. وحين $n=0$ تتحلّل إلى $(\omega+k_x)(\omega^2-k_x\omega-1)=0$. وإذا كان $\omega=-k_x$ وجب أن يكون $-2k_x\,q=\ii\sqrt2\,a^\dagger v$ مع $a\,v=0$، ثمّ $a^\dagger r=(2k_x-1/k_x)\,v/(\ii\sqrt2)$. ولا يوجد $r$ محصور كهذا، لأنّ $a^\dagger r$ عموديّ دائمًا على الحالة الدنيا $v$، إلّا إذا انعدم القوس، وحينها يكون الجذر من جذور العامل الثاني نفسه. وبقي $v=0$، وهو المبرهنة \ref{thm:kelvin}.
+\end{proof}
+الموجة $n=0$ اسمها موجة ياناي (\en{Yanai wave}). ولكلّ $n\ge1$ ثلاثة جذور: اثنان مقدارهما كبير، وهما موجتا الثقالة (\en{gravity waves}) في الاتّجاهين، وواحد صغير هو موجة روسبي (\en{Rossby wave}).
+\begin{thm}[عدّ الموجات التي تعبر الفجوة]\label{thm:flow}
+موجتان بالضبط ترتفعان من أسفل الفجوة إلى أعلاها حين يزيد $k_x$ من $-\infty$ إلى $\infty$، ولا تنزل موجة. فالعدد هو $\Co_+-\Co_-$.
+\end{thm}
+\begin{proof}
+نختار $\omega_*=\frac45$ وننظر من يمرّ به. موجة كلفن $\omega=k_x$ تمرّ مرّة صاعدة. وموجة ياناي $\omega=\frac{k_x}2+\sqrt{\frac{k_x^2}4+1}$ تزيد دائمًا مع $k_x$، من الصفر إلى ما لا نهاية، فتمرّ مرّة صاعدة. وحين $n\ge1$ نحسب الطرف الأيسر من \eqref{eq:cubic} عند $\omega_*$: هو $\omega_*^3-(2n+1)\omega_*-(\omega_*k_x^2+k_x)$، وأكبر قيمة له على كلّ $k_x$ هي $\omega_*^3-(2n+1)\omega_*+1/4\omega_*$، وهي سالبة. فلا يمرّ أيّ جذر بـ$\omega_*$.
+\end{proof}
+حسبنا العدد مرّتين: من دوران $\hat{\mathbf d}$ في \eqref{eq:two}، ومن الحلول نفسها. ويبقى الاتّفاق حين يتغيّر شكل $f(y)$ تغيّرًا متّصلًا، ما دام $|f|$ في البعيد أكبر من التردّد الذي نعدّ عنده، لأنّ الموجة لا تختفي عند تردّد في الفجوة إلّا إذا هربت إلى البعيد، والفجوة تمنعها.
+
+\subsection{المحاكاة}
+يعرف \en{\texttt{ocean.py}} المعادلات \eqref{eq:sw} وحدها. في اللوحة \en{(a)} من الشكل \ref{fig:equator} أربعة أشكال لـ$f(y)$، وفي كلّ منها ترتفع موجتان ولا تنزل واحدة. وفي اللوحة \en{(b)} التردّدات المحسوبة للشكل المستقيم، وفوقها صيغتا كلفن وياناي. والفرق بينهما أقلّ من $2\times10^{-3}$.
+\fig{0.60}{equator.pdf}{\en{(a)} بارامتر كوريوليس $f$ أمام البعد $y$ عن خطّ الاستواء: مستقيم (\en{straight})، ودرجة ناعمة (\en{smooth step})، ودرجة أشدّ انحدارًا (\en{steeper step})، ومتعرّج (\en{crooked}). \en{(b)} النقط: التردّدات المحسوبة لـ$f=\beta y$ أمام العدد الموجيّ $k_x$، للموجات التي تقع قرب خطّ الاستواء. والخطّان: \eqref{eq:kelvin} لموجة كلفن، وجذر $n=0$ الموجب لموجة ياناي. والخطّ المتقطّع $\omega_*$ الذي نعدّ عنده. ونقط \en{Rossby waves} و\en{gravity waves} لا تصل إليه.}{fig:equator}
+ثمّ نضع كومة من الماء الدافئ في غرب حوض مغلق، ونترك المعادلات تعمل. في الشكل \ref{fig:wave}: اللوحة \en{(a)} شكلا الموجتين على المقطع من الجنوب إلى الشمال، واللوحة \en{(b)} الارتفاع بعد 24 وحدة زمن، أي نحو 37 يومًا، وفيها الكومة الأولى خطّ متقطّع. خرجت منها موجة نحو الشرق بلا تفرّق. وعند الشاطئ الغربيّ بقي جزء وصل إليه بموجات روسبي. واللوحة \en{(c)} مكان القمّة، وسرعتها $0.995\,c$.
+\fig{0.58}{wave.pdf}{\en{(a)} الارتفاع $h$ لموجتي كلفن وياناي عند $k_xL_e=1$: النقط من \en{\texttt{ocean.py}}، والخطّان $\ee^{-y^2/2L_e^2}$ و$-y\,\ee^{-y^2/2L_e^2}$ بعد التقسيم على أكبر قيمة. \en{(b)} خريطة $h$ عند $t\sqrt{c\beta}=24$: الأحمر ارتفاع والأزرق انخفاض، والخطّ المتقطّع مكان البداية. \en{(c)} مكان القمّة $x_{\mathrm c}$ أمام الزمن، والخطّ المتقطّع ميله واحد، أي السرعة $c$.}{fig:wave}
+وفي الغلاف الجوّيّ قاس شو ومارستون وزملاؤهما طور الموجات في الستراتوسفير، من بيانات الطقس، ووجدوا الدوّامة التي يتوقّعها العدد \cite{xu}.
+
+\nextstep{لم نستعمل إلكترونًا ولا بلّورة. فنسأل ما الشروط التي استعملناها حقًّا.}
+\section{الخطوة الثانية: ضوء لا يرتدّ}\label{sec:light}
+\want{أن نعرف ما الذي يكفي ليظهر العدد في موجة أيًّا كان نوعها، ثمّ نختبره حيث لا إلكترون ولا بلّورة.}
+\subsection{لماذا يجب أن ينكسر عكس الزمن}
+\begin{thm}[عكس الزمن يجعل العدد صفرًا]\label{thm:tr}
+لتكن موجة في وسط دوريّ حالاتها $u_{\kk}$ هي حالات مصفوفة هرميتيّة $\mathsf H_{\kk}$، ولم تُضف إلى المعادلات أيّ قوّة تتغيّر إشارتها إذا عكسنا الزمن، أي $\mathsf H_{-\kk}=\mathsf H_{\kk}^*$. فإنّ $\cF(-\kk)=-\cF(\kk)$، وعدد تشيرن لكلّ نطاق صفر.
+\end{thm}
+\begin{proof}
+إذا كان $\mathsf H_{\kk}u_{\kk}=\omega_{\kk}u_{\kk}$ فالمرافق المركّب يعطي $\mathsf H_{-\kk}u^*_{\kk}=\omega_{\kk}u^*_{\kk}$. فعند $-\kk$ التردّد نفسه، والحالة $u^*_{\kk}$. والانحناء $\cF=-2\,\mathrm{Im}\langle\partial_{k_x}u|\partial_{k_y}u\rangle$ تنعكس إشارته بالمرافقة، ولا يتغيّر حين نبدّل إشارتي المشتقّتين معًا. ومجموع دالّة فرديّة على منطقة بريلوان صفر.
+\end{proof}
+وفي المبرهنة نتيجة ثانية: لكلّ موجة تسير إلى الأمام موجة لها التردّد نفسه تسير إلى الخلف. فأيّ حاجز يستطيع أن يردّ الأولى في الثانية. وفي المحيط كسر $f$ هذا الشرط: المصفوفة \eqref{eq:Hw} فيها $\ii f$، ومرافقها ليس $\mathsf H_{-\kk}$ بل المصفوفة التي فيها $-f$.
+
+في الضوء كتب هولدين وراغو الشرط نفسه لمعادلات ماكسويل \cite{hald}. وفي مادّة مغناطيسيّة عازلة مثل الفرّيت (\en{ferrite}) تصير في النفاذيّة المغناطيسيّة عناصر تخيّليّة، إشارتها من جهة المغنطة، وهي تعمل عمل $f$. وصنع وانغ وزملاؤه من قضبان الفرّيت بلّورة فوتونيّة (\en{photonic crystal})، وقاسوا موجات الميكروويف على حافّتها \cite{wang}. وضعوا في الطريق حاجزًا من المعدن، فدارت الموجة حوله ولم يُقس ارتداد. والسبب هو المبرهنة التي برهنّاها في المحاضرة 9: في الفجوة لا توجد حالة تسير إلى الخلف، لا على الحافّة ولا في الداخل.
+
+\subsection{عدد بلا هضبة}
+في المحاضرة 13 كانت مواصلة هول عدد تشيرن لأنّ الإلكترونات تملأ النطاق كلّه، بمبدأ باولي. والفوتونات بوزونات، فلا تملأ نطاقًا بالتساوي. فالمجموع الذي يعطي العدد الصحيح لا يظهر في تيّار. ما يبقى صحيحًا هو عدد طرق الحافّة. ونحتاج إلى مصدر يرسل الموجة بتردّد في الفجوة كي نراه.
+
+\subsection{جيروسكوبات ونوابض}
+نعلّق جيروسكوبًا (\en{gyroscope}) من طرفه. زخمه الزاويّ $L_0$ على محوره، وطول المحور $\ell$، ومكان طرفه الأسفل $\mathbf X=(X,Y)$ صغير. القوّة $\mathbf F$ على الطرف تعطي عزمًا $\ell\,|\mathbf F|$، والعزم يغيّر اتّجاه الزخم الزاويّ. فسرعة الطرف عموديّة على القوّة:
+\begin{equation}\dot{\mathbf X}=\frac{\ell^2}{L_0}\,\mathbf F\times\hat{\mathbf z}\qquad\Longleftrightarrow\qquad\ii\,\dot\psi=-\frac{\ell^2}{L_0}\,(F_x+\ii F_y),\qquad\psi=X+\ii Y .\label{eq:gy1}\end{equation}
+الثقل وحده يعطي $\mathbf F=-m_0g_0\mathbf X/\ell$، فيدور الطرف بتردّد $\Omega_g=m_0g_0\ell/L_0$، و$m_0$ كتلة الجيروسكوب. ونابض ثابته $k_s$ في الاتّجاه $\alpha_{pq}$ يعطي قوّة على هذا الاتّجاه وحده. فمعادلة الجيروسكوب $p$ \cite{nash}
+\begin{equation}\ii\,\dot\psi_p=\Omega_g\psi_p+\frac{\Omega_k}2\sum_{q}\Big[(\psi_p-\psi_q)+\ee^{2\ii\alpha_{pq}}(\psi_p^*-\psi_q^*)\Big],\qquad\Omega_k=\frac{k_s\ell^2}{L_0},\label{eq:gyro}\end{equation}
+والمجموع على الجيران. وإذا عكسنا جهة دوران الجيروسكوبات تغيّرت إشارة $L_0$، فسارت الموجات كلّها إلى الجهة الأخرى.
+\begin{thm}[التردّدات حقيقيّة]\label{thm:gyro}
+نكتب \eqref{eq:gyro} في الصورة $\ii\dot\Psi=\eta\mathsf M\Psi$، حيث $\Psi=(\psi,\psi^*)$ و$\eta$ قطريّة فيها $+1$ للنصف الأوّل و$-1$ للثاني، و$\mathsf M$ مصفوفة طاقة الوضع. إذا كانت الطاقة موجبة لكلّ حركة، فالتردّدات كلّها حقيقيّة، ومع كلّ تردّد $\omega$ التردّد $-\omega$.
+\end{thm}
+\begin{proof}
+$\mathsf M$ هرميتيّة وموجبة، فلها جذر $\mathsf M^{1/2}$. و$\eta\mathsf M=\mathsf M^{-1/2}\big(\mathsf M^{1/2}\eta\mathsf M^{1/2}\big)\mathsf M^{1/2}$. فقيمها الذاتيّة هي قيم المصفوفة الهرميتيّة التي بين القوسين. وتبديل $\psi$ و$\psi^*$ مع أخذ المرافق يترك المعادلة كما هي ويبدّل إشارة $\omega$.
+\end{proof}
+يحلّ \en{\texttt{gyro.py}} هذه المعادلة لنحو ثلاثمئة جيروسكوب، مع $\Omega_k=\Omega_g$، ولا يحسب أيّ عدد. الشكل \ref{fig:gyro} فيه حالتان. في اللوحة \en{(a)} شبيكة خليّة النحل. هززنا جيروسكوبًا على الحافّة بتردّد في الفجوة، فسارت الموجة مع الحافّة في جهة واحدة، ومرّت بالقطع. وفي اللوحة \en{(b)} أماكن عشوائيّة، لكلّ جيروسكوب في الداخل ثلاثة نوابض، كما فعل ميتشل وزملاؤه \cite{mitc}. ولا يوجد زخم، ولا نطاقات. ومع ذلك تبقى الفجوة، وتسير الموجة في الجهة نفسها. واللوحة \en{(c)} تقول لماذا: كلّ ذبذبة تردّدها في الفجوة المشتركة موجودة قرب الحافّة.
+\fig{0.52}{gyro.pdf}{جيروسكوبات تربطها نوابض، و$a$ طول النابض في خليّة النحل. النجمة: الجيروسكوب الذي نهزّه، واللون: السعة $|\psi|$ مقسومة على أكبر سعة، في لحظة واحدة. \en{(a)} خليّة النحل. \en{(b)} أماكن عشوائيّة. \en{(c)} لكلّ ذبذبة: مساهمة الحافّة $P_{\mathrm{edge}}$، وهو جزء مربّع السعة على مسافة ثلاثة نوابض أو أقلّ من الحافّة، أمام تردّدها. المنطقة الملوّنة: الفجوة المشتركة بين الترتيبين.}{fig:gyro}
+وظهر العدد في الصوت أيضًا، إذا دار الهواء في حلقات فكسر عكس الزمن \cite{yang}. وفي الإلكترونات بيّن أغاروالا وشينوي أنّ ترتيب الذرّات ليس شرطًا \cite{agar}. فالشروط: موجة، وفجوة، وشيء يكسر عكس الزمن.
+
+\nextstep{نبحث عن موجة كهذه داخل مادّة صلبة، ولا نحتاج فيها إلى مصدر خارجيّ، لأنّ الحرارة تصنعها.}
+\section{الخطوة الثالثة: حرارة تنحرف}\label{sec:heat}
+\want{أن نكتب معادلة موجات العزوم، ونجد فيها انحناء بيري، ونستخرج ما يقيسه ميزان الحرارة.}
+\subsection{المغنون في نموذج هولدين}
+في مغناطيس على شبيكة خليّة النحل كلّ العزوم في الاتّجاه $z$. نكتب
+\begin{equation}\mathsf H=-J\sum_{\langle ij\rangle}\mathbf S_i\cdot\mathbf S_j+D\sum_{\langle\langle ij\rangle\rangle}\nu_{ij}\,\hat{\mathbf z}\cdot(\mathbf S_i\times\mathbf S_j)-b\sum_iS_i^z,\label{eq:Hm}\end{equation}
+حيث $J>0$ بين الجيران، والحدّ الثاني اقتران دزيالوشينسكي وموريا (المحاضرة 3) بين كلّ ذرّة والتي بعد جارتها، و$\nu_{ij}=\pm1$ جهة الدوران كما في المحاضرة 16، و$b$ طاقة المجال المغناطيسيّ.
+\begin{thm}[المغنون جسيم هولدين]\label{thm:dmi}
+لتكن $|i\rangle$ الحالة التي نقص فيها $S^z$ عند الذرّة $i$ وحدها بمقدار واحد. فإنّ \eqref{eq:Hm} يعمل على هذه الحالات عمل قفز: سعته $-JS$ بين الجيران، و$\pm\ii DS$ بين الذرّة والتي بعد جارتها، وطاقة كلّ ذرّة $3JS+b$. والفجوة عند زاوية منطقة بريلوان $6\sqrt3\,DS$.
+\end{thm}
+\begin{proof}
+نكتب $\mathbf S_i\cdot\mathbf S_j=S_i^zS_j^z+\frac12(S_i^+S_j^-+S_i^-S_j^+)$، و$\hat{\mathbf z}\cdot(\mathbf S_i\times\mathbf S_j)=\frac{\ii}2(S_i^+S_j^--S_i^-S_j^+)$. و$S_j^-S_i^+|i\rangle=2S|j\rangle$. فالحدّ الأوّل ينقل المغنون بسعة $-\frac J2\,2S$، والثاني بسعة $\pm\frac{\ii D}2\,2S$. وحدّ $S^zS^z$ يضيف $JS$ عن كلّ جار من الثلاثة. وهذا نموذج هولدين بطور $\pi/2$ وبلا فرق بين نوعي الذرّات، والفجوة فيه $6\sqrt3$ في سعة القفز الثاني (المحاضرة 16).
+\end{proof}
+فالمغنون (\en{magnon})، وهو كمّ موجة العزوم، له نطاقان عددا تشيرن فيهما $-1$ و$1$. وشحنته صفر، فلا تؤثّر فيه قوّة لورنتس. لكنّ الانحناء يعطيه السرعة الشاذّة التي برهنّاها في المحاضرة 17: $\dot{\rv}=\frac1\hb\nabla_{\kk}\varepsilon-\dot{\kk}\times\cF\hat{\mathbf z}$.
+
+\subsection{تأثير هول الحراريّ}
+\begin{thm}[صيغة ماتسوموتو وموراكامي]\label{thm:heat}
+في صفيحة لها نطاقات $\varepsilon_n(\kk)$ وانحناءات $\cF_n(\kk)$، ودرجة حرارتها تتغيّر ببطء، تيّار الحرارة العموديّ على التغيّر يعطيه
+\begin{equation}\kappa_{xy}=-\frac{k_{\mathrm B}^2T}{\hb}\sum_n\int\!\frac{\dd^2k}{(2\pi)^2}\,c_2(\rho_n)\,\cF_n(\kk),\qquad c_2(\rho)=\int_0^{\rho}\Big(\ln\frac{1+s}{s}\Big)^2\dd s,\label{eq:mm}\end{equation}
+حيث $\rho_n=1/(\ee^{\varepsilon_n/k_{\mathrm B}T}-1)$ توزيع بوز وأينشتاين، و$\kappa_{xy}$ معرّفة بـ$j_x=\kappa_{xy}(-\partial_yT)$، و$j_x$ تيّار الحرارة في وحدة العرض.
+\end{thm}
+\begin{proof}
+المغنون لا يخرج من الصفيحة، فنكتب الحافّة طاقة وضع $U(y)$ تزيد من الصفر في الداخل إلى قيمة كبيرة في الخارج. عند الحافّة العليا $\dot k_y=-U'/\hb$، فالسرعة الشاذّة على الحافّة $\dot x=U'\cF_n/\hb$. وتيّار الطاقة على هذه الحافّة، بعد تغيير متغيّر التكامل من $y$ إلى $\epsilon=\varepsilon_n+U(y)$،
+\[I(T)=\frac1\hb\sum_n\int\!\frac{\dd^2k}{(2\pi)^2}\,\cF_n\int_{\varepsilon_n}^{\infty}\!\epsilon\,\rho(\epsilon)\,\dd\epsilon .\]
+لا يظهر شكل $U$. وعلى الحافّة السفلى التيّار نفسه في الاتّجاه المعاكس. فإذا كانت الحافّتان عند درجتين تختلفان بـ$\Delta T$ بقي التيّار $\Delta T\,\dd I/\dd T$. ونضع $s=\rho(\epsilon)$، أي $\epsilon/k_{\mathrm B}T=\ln\frac{1+s}s$، ونستعمل $\partial\rho/\partial T=-(\epsilon/T)\,\partial\rho/\partial\epsilon$:
+\[\int_{\varepsilon_n}^\infty\epsilon\,\frac{\partial\rho}{\partial T}\,\dd\epsilon=\frac1T\int_{\varepsilon_n}^{\infty}\epsilon^2\Big(-\frac{\partial\rho}{\partial\epsilon}\Big)\dd\epsilon=k_{\mathrm B}^2T\int_0^{\rho_n}\Big(\ln\frac{1+s}s\Big)^2\dd s .\]
+والتيّار الكلّيّ في الصفيحة $j_x$ في عرضها يساوي هذا الفرق، و$\Delta T$ هو $\partial_yT$ في العرض، فالإشارة سالبة.
+\end{proof}
+هذا برهان من تيّار الحافّة، ومنه جاءت النتيجة في \cite{mats11}، بعد الصيغة الأولى في \cite{kats}. ونقرأ من \eqref{eq:mm} ثلاثة أشياء.
+
+الأوّل: الوزن $c_2$ في اللوحة \en{(a)} من الشكل \ref{fig:heat} يزيد من الصفر إلى $\pi^2/3$. عند البرودة الشديدة لا توجد مغنونات فلا يوجد تيّار. وعند $\rho$ الكبير تتساوى الأوزان للنطاقات كلّها، ومجموع أعداد تشيرن صفر، فلا يبقى من الانحناء إلّا ما تركه فرق الأوزان. فلا يظهر عدد صحيح في أيّ درجة حرارة.
+
+الثاني: لو وضعنا توزيع فيرمي وديراك مكان $\rho$ لخرج من نطاق مملوء $\int_{-\infty}^{\infty}t^2\,\dd t/4\cosh^2(t/2)=\pi^2/3$ كاملًا، ومعه عدد تشيرن. وهذا كمّ الحرارة $\pi^2k_{\mathrm B}^2T/3h$ الذي استعملناه في المحاضرة 30. فالفرق بين الهضبة وغيابها هو الفرق بين الفرميون والبوزون، لا بين طوبولوجيا وأخرى.
+
+الثالث: حساب مستقلّ. يدفع \en{\texttt{magnon.py}} كلّ حالة على مهل، ويحلّ معادلة شرودنغر خطوة خطوة، ويقيس سرعتها إلى الجانب، ولا يعرف أيّ انحناء. ثمّ يجمع بالأوزان نفسها. في اللوحة \en{(b)} النقط من هذا الحساب والمنحنى من \eqref{eq:mm}، والفرق نحو $3\%$ حيث الإشارة كبيرة، ويأتي من أنّ الدفع ليس بطيئًا بلا حدّ.
+\fig{0.58}{heat.pdf}{\en{(a)} الوزن $c_2$ أمام $\rho$، وهو متوسّط عدد المغنونات في الحالة، والخطّ المتقطّع $\pi^2/3$. \en{(b)} موصليّة هول الحراريّة لصفيحة واحدة أمام درجة الحرارة، بقيم $D=0.1\,J$ و$b=0.05\,JS$. المنحنى (\en{curvature}): الصيغة \eqref{eq:mm}. النقط (\en{pushed states}): السرعة الجانبيّة المقيسة لكلّ حالة بعد دفعها.}{fig:heat}
+وقاس أونوسي وزملاؤه تأثير هول الحراريّ (\en{thermal Hall effect}) في $\mathrm{Lu_2V_2O_7}$ سنة 2010 \cite{onos}. المادّة عازلة، ومساهمة الإلكترونات فيها أقلّ من $10^{-5}$ واط لكلّ كلفن ومتر، والإشارة المقيسة نحو $10^{-3}$. وتظهر تحت $70$ كلفن، حيث تصير المادّة مغناطيسًا.
+
+\subsection{مغنونان في مغناطيس بديل}
+نأخذ شبيكتين من العزوم، $A$ إلى أعلى و$B$ إلى أسفل، كما في المحاضرة 17. الاقتران بينهما $J_0$ يريد العزمين متعاكسين. وداخل $A$ اقتران $J_1$ نحو الشرق و$J_2$ نحو الشمال، وداخل $B$ العكس. وكلاهما يريد العزمين متوازيين. فربع دورة مع قلب العزوم يعيد البلّورة إلى نفسها، ولا تعيدها إزاحة مع القلب. هذا هو المغناطيس البديل (\en{altermagnet}).
+\begin{thm}[افتراق المغنونين]\label{thm:am}
+للمتّجه الموجيّ $\kk$، بوحدة ثابت الشبيكة، ليكن
+\[\begin{aligned}A_{\kk}&=S\,[4J_0+2J_1(1-\cos k_x)+2J_2(1-\cos k_y)],\\ B_{\kk}&=S\,[4J_0+2J_2(1-\cos k_x)+2J_1(1-\cos k_y)],\qquad\gamma_{\kk}=4J_0S\cos\tfrac{k_x}2\cos\tfrac{k_y}2 .\end{aligned}\]
+فطاقتا المغنونين
+\begin{equation}\hb\omega_{1,2}=\sqrt{\Big(\frac{A_{\kk}+B_{\kk}}2\Big)^2-\gamma_{\kk}^2}\ \pm\frac{A_{\kk}-B_{\kk}}2,\qquad\hb(\omega_1-\omega_2)=2S(J_1-J_2)(\cos k_y-\cos k_x).\label{eq:am}\end{equation}
+\end{thm}
+\begin{proof}
+كلّ عزم يدور حول مجال جيرانه: $\hb\dot{\mathbf S}=\mathbf S\times\mathbf B$. نضع $\psi=S^x+\ii S^y$. إذا كان العزم $\pm S$ على المحور $z$، فالحدّ الأوّل $\ii\hb\dot\psi=B^z\psi\mp S\,(B^x+\ii B^y)$. ونجمع على الجيران بموجة $\ee^{\ii\kk\cdot\rv}$:
+\[\ii\hb\dot\psi_A=A_{\kk}\psi_A+\gamma_{\kk}\psi_B,\qquad\ii\hb\dot\psi_B=-B_{\kk}\psi_B-\gamma_{\kk}\psi_A .\]
+وحلول $\ee^{-\ii\omega t}$ تحقّق $(\hb\omega-A_{\kk})(\hb\omega+B_{\kk})+\gamma_{\kk}^2=0$. الجذر الموجب $\hb\omega_1$ والسالب $-\hb\omega_2$. في الأوّل يدور $\psi$ مع عقارب الساعة إذا نظرنا من أعلى، وفي الثاني عكسها.
+\end{proof}
+ففي المغناطيس المضادّ العاديّ $J_1=J_2$، والتردّدان متساويان. وهنا يفترقان بلا مجال وبلا اقتران بين اللفّ والمدار. والفرق موجب شرقًا وسالب شمالًا وصفر على القطر، وهو الشكل $d$ نفسه الذي رأيناه في نطاقات الإلكترون في المحاضرة 17. الشكل \ref{fig:split} يقارن الصيغة بحركة العزوم نفسها: يميل \en{\texttt{magnon.py}} ألفي عزم بالأعداد العشوائيّة، ويحلّ حركتها، ويقرأ التردّدات. أكبر فرق $8\times10^{-3}\,J_0S$، وهو أصغر من دقّة التردّد المقيس.
+\fig{0.56}{split.pdf}{طاقتا المغنونين $\hb\omega_1$ (أزرق، مع عقارب الساعة) و$\hb\omega_2$ (برتقاليّ، عكسها) في مغناطيس بديل فيه $J_1=0.45\,J_0$ و$J_2=0.05\,J_0$. النقط: من حركة العزوم. المنحنيات: \eqref{eq:am}. \en{(a)} نحو الشرق. \en{(b)} نحو الشمال، وفيه يتبادل المنحنيان. \en{(c)} على القطر، وفيه يتساويان.}{fig:split}
+رُئي هذا الافتراق بالنيوترونات في $\mathrm{MnTe}$ سنة 2024 \cite{liu24}، ثمّ قُلبت جهة الدوران بمجال مغناطيسيّ سنة 2026 \cite{liu26}. وتوقّعه الحساب قبل ذلك في $\mathrm{RuO_2}$ \cite{smej}. وبيّن قياس أدقّ أنّ التأثير المتبادل بين العزوم على مسافات بعيدة يضيف افتراقًا آخر، فيجب فصله عنه \cite{sears}.
+
+وماذا عن الحرارة؟ إذا كان التردّدان متساويين والانحناءان متعاكسين فالحدّان في \eqref{eq:mm} يتلاشيان، و$\kappa_{xy}=0$. وتوقّع هوير وزملاؤه إشارة بلا مجال في عوازل من المغانط البديلة، حين تسمح جهة العزوم أن يكون للمغنونين انحناء واحد \cite{hoye}. وفي سنة 2026 أعلن وان وزملاؤه قياس تأثير هول حراريّ شاذّ في $\mathrm{MnTe}$ و$\mathrm{CrSb}$، وكتبوا أنّ حامل الحرارة فيه اهتزاز الذرّات، أي الفونون (\en{phonon})، لا المغنون \cite{wan}. ما الذي ينقل الانحناء من العزوم إلى الاهتزاز؟ هذا أحد أسئلة القسم \ref{sec:open}.
+
+\nextstep{في كلّ ما سبق بقيت الطاقة محفوظة. والضوء والمغنون يفقدان طاقة. فماذا يبقى؟}
+
+\section{الخطوة الرابعة: طاقة تدور حول نقطة}\label{sec:loss}
+\want{أن نعرف أيّ عدد يظهر حين تكون الطاقة عددًا مركّبًا، وما الذي يعدّه على الجدار.}
+موجة تضعف نكتبها $\ee^{-\ii Et/\hb}$ مع $E=\hb\omega-\ii\hb\Gamma$: الجزء الحقيقيّ تردّد، والتخيّليّ سرعة الضعف $\Gamma$. والهاملتونيّ لم يعد هرميتيًّا (\en{non-Hermitian}). فقيم الطاقة نقط في المستوي المركّب.
+\subsection{حلقة وصفّ}
+\begin{thm}[نموذج هاتانو ونلسون]\label{thm:hn}
+
+في صفّ من $M$ ذرّة \cite{hn} القفز نحو اليمين $t_R$ ونحو اليسار $t_L$، وكلاهما موجب. طاقات الحلقة المغلقة على المنحنى $E(k)=t_R\ee^{-\ii k}+t_L\ee^{\ii k}$، وهو قطع ناقص. وطاقات الصفّ المفتوح حقيقيّة، وحالاته كلّها تتجمّع عند طرف واحد:
+\begin{equation}E_j=2\sqrt{t_Rt_L}\,\cos\frac{\pi j}{M+1},\qquad\psi^{(j)}_n\propto\Big(\frac{t_R}{t_L}\Big)^{n/2}\sin\frac{\pi jn}{M+1},\qquad j=1,\dots,M.\label{eq:hn}\end{equation}
+\end{thm}
+\begin{proof}
+معادلة الصفّ $E\psi_n=t_R\psi_{n-1}+t_L\psi_{n+1}$، مع $\psi_0=\psi_{M+1}=0$. وللحلقة $\psi_n=\ee^{\ii kn}$ تعطي $E(k)$. وللصفّ نكتب $\psi_n=r^n\phi_n$، فتصير $E\phi_n=(t_R/r)\,\phi_{n-1}+t_Lr\,\phi_{n+1}$. نختار $r=\sqrt{t_R/t_L}$، فيتساوى القفزان ويصيران $\sqrt{t_Rt_L}$. وهذا الصفّ العاديّ، وحالاته $\sin$ وطاقاته $2\sqrt{t_Rt_L}\cos$.
+\end{proof}
+اسم الظاهرة تأثير القشرة (\en{non-Hermitian skin effect}). ومعناها أنّ الطرف غيّر طاقات الصفّ كلّها، لا طاقة حالة واحدة. في الشكل \ref{fig:skin} اللوحة \en{(a)} طاقات الحلقة على القطع الناقص، وطاقات الصفّ على قطعة مستقيمة داخله. واللوحة \en{(b)} مجموع أوزان الحالات في كلّ ذرّة، ويزيد نحو اليمين بالمعدّل $\ln(t_R/t_L)$ الذي في \eqref{eq:hn}. وقياسه في الضوء في \cite{weid}.
+\fig{0.58}{skin.pdf}{صفّ من 40 ذرّة مع $t_L=0.4\,t_R$. \en{(a)} طاقات الحلقة (\en{ring}، دوائر) والصفّ المفتوح (\en{open row}، مربّعات) في المستوي المركّب، والخطّ $E(k)$. \en{(b)} متوسّط $|\psi_n|^2$ على الحالات كلّها، $P_n$، أمام رقم الذرّة $n$. والخطّ المتقطّع ميله $\ln(t_R/t_L)$.}{fig:skin}
+
+\subsection{العدد يعدّ حالات الجدار}
+لأيّ مدى من القفز نكتب $E(k)=\sum_{j=-p}^{q}t_j\ee^{-\ii kj}$، حيث $t_j$ سعة القفز $j$ خطوات نحو اليمين. ولنقطة $E$ لا يمرّ بها المنحنى نعرّف عدد اللفّات
+\begin{equation}N(E)=\frac1{2\pi\ii}\oint\frac{\dd E'}{E'-E}\label{eq:N}\end{equation}
+على المنحنى حين يزيد $k$ من صفر إلى $2\pi$. وهذه المعادلة هي أوّل عدد كتبناه في المحاضرة 1.
+\begin{thm}[اللفّات والحالات]\label{thm:index}
+في صفّ يبدأ عند جدار على اليسار ولا ينتهي، عدد الحالات المحصورة عند الجدار بالطاقة $E$ هو $N(E)$ إذا كان موجبًا، وصفر إذا لم يكن. وفي صفّ جداره على اليمين العدد $-N(E)$ إذا كان $N$ سالبًا، وصفر إذا لم يكن.
+\end{thm}
+\begin{proof}
+نجرّب $\psi_n=z^n$ في المعادلة $E\psi_n=\sum_jt_j\psi_{n-j}$. تصير $P(z)=z^q\big(\sum_jt_jz^{-j}-E\big)=0$، و$P$ كثير حدود درجته $p+q$. ليكن $Z$ عدد جذوره داخل الدائرة $|z|=1$. ولا جذر على الدائرة، لأنّ المنحنى لا يمرّ بـ$E$. ومبدأ العدّ في المحاضرة 1 يقول إنّ $P(\ee^{\ii k})$ يدور حول الصفر $Z$ مرّة، وعامل $z^q$ يدور $q$ مرّة، فـ$N=Z-q$. والحالة المحصورة عند الجدار الأيسر مجموع $\sum_ic_iz_i^n$ على الجذور التي في الداخل، وعددها $Z$. والجدار يفرض $\psi_0=\psi_{-1}=\dots=\psi_{1-q}=0$، أي $q$ شرطًا. ومصفوفة الشروط فيها قوى الجذور $z_i^{-m}$، وهي مصفوفة فاندرموند (\en{Vandermonde})، ورتبتها أكبر ما يمكن إذا اختلفت الجذور. فعدد الحلول $\max(Z-q,0)$. وإذا تساوى جذران زدنا الحلّ $nz^n$، والعدّ نفسه. والجدار الأيمن مرآة الأيسر: الجذور في الخارج $p+q-Z$، والشروط $p$، والفرق $q-Z=-N$.
+\end{proof}
+ففي نموذج هاتانو ونلسون مع $t_R>t_L$ يدور المنحنى مع عقارب الساعة، و$N=-1$ لكلّ نقطة في الداخل: حالة عند الجدار الأيمن لكلّ $E$. وهذا ما تقوله \eqref{eq:hn} حين يطول الصفّ. برهن أوكوما وزملاؤه \cite{okum} وتشانغ وزملاؤه \cite{zhk} النتيجة سنة 2020، ومراجعتها في \cite{berg,gohs}. ويختبرها \en{\texttt{loss.py}} بـ30 صفًّا قفزاتها عشوائيّة، و235 نقطة في المستوي المركّب: يعدّ اللفّات من المنحنى، والحالات من مصفوفة الصفّ، ويتّفق العددان في النقط كلّها.
+
+ولا يشترط هذا العدد فجوة بين نطاقين. يكفي أن تكون النقطة $E$ خارج المنحنى. ولا نظير له في الأنظمة التي تحفظ الطاقة، لأنّ $E(k)$ فيها حقيقيّ، فلا يدور حول شيء.
+
+\subsection{حلقة هول}
+نأخذ عيّنة من المحاضرة 12 في هضبة هول، على شكل حلقة لها $M$ نقطة توصيل. الحافّة تحمل التيّار من كلّ نقطة إلى التي بعدها فقط، بمواصلة $g$. ومن كلّ نقطة ذراع إلى الأرض، مواصلتها $g$ أيضًا، لأنّها حافّة أخرى للعيّنة نفسها.
+\begin{thm}[جهود تنقص إلى النصف]\label{thm:hall}
+إذا دخل التيّار $I$ من النقطة الأولى، ولا تصل إليها حافّة من نقطة قبلها، فجهد النقطة $j$ هو $V_j=2^{-j}\,I/g$.
+\end{thm}
+\begin{proof}
+حفظ الشحنة عند النقطة $j$: يدخل $gV_{j-1}$ من الحافّة، ويخرج $gV_j$ إلى الحافّة التالية و$gV_j$ إلى الأرض. فـ$2gV_j=gV_{j-1}$ لـ$j>1$، و$2gV_1=I$.
+\end{proof}
+مصفوفة المواصلة هي \eqref{eq:hn} مع $t_L=0$: قفز إلى جهة واحدة. فالتيّار الكيراليّ على الحافّة صنع صفًّا من نقط التوصيل فيه تأثير القشرة. قاسه أوخكان وزملاؤه في حلقة من $\mathrm{GaAs/AlGaAs}$ \cite{ochk}، ووجدوا التناقص الأسّيّ نفسه. وفي الشكل \ref{fig:point} اللوحة \en{(a)} حلّ معادلات الحفظ لثماني نقط.
+
+\subsection{نقطة استثنائيّة}
+\begin{thm}[دورة تبدّل الطاقتين]\label{thm:ep}
+مرنانان اقترانهما واحد، والفرق بين تردّديهما $\delta$، والثاني يفقد الطاقة بمعدّل $2\Gamma$ أكثر من الأوّل. بعد طرح المتوسّط
+\begin{equation}\mathsf H=\begin{pmatrix}\frac\delta2+\ii\Gamma&1\\1&-\frac\delta2-\ii\Gamma\end{pmatrix},\qquad E_\pm=\pm\sqrt{1+\big(\tfrac\delta2+\ii\Gamma\big)^2}.\label{eq:ep}\end{equation}
+عند $\delta=0$ و$\Gamma=1$ تتساوى الطاقتان وتصير الحالتان حالة واحدة. ودورة صغيرة في المستوي $(\delta,\Gamma)$ حول هذه النقطة تبدّل $E_+$ و$E_-$.
+\end{thm}
+\begin{proof}
+القيم من $\mathsf H^2=\big[1+(\frac\delta2+\ii\Gamma)^2\big]\,\mathbb 1$. وعند النقطة $\mathsf H^2=0$ مع $\mathsf H\ne0$، فلا يمكن أن يكون لها حالتان مستقلّتان، وإلّا كانت صفرًا. وقربها، مع $\Gamma=1+\epsilon$، ما تحت الجذر $\approx-2\epsilon+\ii\delta$. وهو عدد مركّب يدور حول الصفر مرّة حين تدور $(\delta,\epsilon)$ مرّة، فيدور جذره نصف دورة، ويصير $E_+$ في مكان $E_-$.
+\end{proof}
+اسمها نقطة استثنائيّة (\en{exceptional point}). وتشبه نقطة التلامس في المحاضرة 15، لكنّها تختلف عنها في أمرين: الحالتان تتّحدان، والرجوع إلى البداية يحتاج إلى دورتين. اللوحة \en{(b)} من الشكل \ref{fig:point} طريق حول النقطة، وينتهي كلّ لون عند بداية الآخر. واللوحة \en{(c)} طريق بجوارها، ويرجع كلّ لون إلى بدايته.
+\fig{0.56}{point.pdf}{\en{(a)} جهد نقطة التوصيل $j$ في حلقة هول: النقط من حلّ معادلات حفظ الشحنة، والخطّ $2^{-j}$. \en{(b)} الطاقتان $E_\pm$ في \eqref{eq:ep} حين تدور $(\delta,\Gamma)$ حول النقطة الاستثنائيّة: الدائرة بداية كلّ طاقة، وعلامة \en{x} نهايتها. \en{(c)} الطاقتان لطريق مغلق لا يحيط بالنقطة.}{fig:point}
+
+\nextstep{وصلنا إلى آخر ما برهنّاه. فنكتب ما لا يعرفه أحد إلى اليوم، ومن أين نبدأ.}
+\section{الخطوة الخامسة: خريطة الأسئلة}\label{sec:open}
+\want{أن نفرّق بين ما لم نبرهنه نحن وما لم يعرفه أحد، وأن نعطي لكلّ سؤال خطوة يستطيع طالب أن يبدأ بها.}
+كُتبت القائمة في ديسمبر 2026. في العمود الثاني ما نعرفه، وفي الثالث ما نقترحه بداية.
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.7cm}>{\raggedleft\arraybackslash}p{5.3cm}>{\raggedleft\arraybackslash}p{5.3cm}@{}}\toprule
+& السؤال & ما نعرفه & الخطوة الأولى\\\midrule
+1 & زوج ونصف على الحافّة: ما شحنة الذي يتحرّك؟ & المواصلة قيست \cite{kang}، والشحنة لم تُقس & حساب الضجيج الطلقيّ لكلّ حالة مقترحة، كما في المحاضرة 29\\
+2 & هل تتزاوج الأنيونات في الموصل الفائق قرب الكسور؟ & موصل فائق بجوار حالة الثلثين \cite{xusc} & كمّ الفيض في الدوّامة: ما قيمته إذا كان الزوج من أنيونات؟\\
+3 & هل تبدّل أنماط مايورانا الحالة كما في البرهان؟ & قراءة التكافؤ في لقطة واحدة \cite{parity}، ولم يُقبل تبديل في مادّة & محاكاة المحاضرة 26 مع قراءة فيها أخطاء\\
+4 & نصف كمّ الحرارة في $\alpha$-$\mathrm{RuCl_3}$ & هضبة عند النصف في عيّنات \cite{kasa}، وتغيّر بلا هضبة في أخرى \cite{czaj}، ومقارنة بين طرق النموّ \cite{xing} & تطبيق \eqref{eq:mm} على بوزونات لها فجوة، ومقارنتها بالمنحنيين\\
+5 & شحنة النصف على وجه واحد للعازل الطوبولوجيّ & المواصلة النصفيّة قيست \cite{mogi}، والشحنة قيست للوجهين معًا \cite{li} & كم إلكترونًا يجب أن يحسّ به مقياس شحنة قرب الوجه؟\\
+6 & هضبة هول بلا مجال في حرارة الغرفة & بضعة كلفن بلا مجال في أحسن العيّنات \cite{deng} & من المحاضرة 18: أيّ الطاقتين تحدّد الحرارة، الفجوة أم المغنطة؟\\
+7 & المغنون على الحافّة، ومن يحمل الحرارة في المغانط البديلة & إشارات في التيّار النفقيّ \cite{zhang}، وحرارة تُنسب إلى الفونون \cite{wan} & حساب $\kappa_{xy}$ لحافّة فيها مغنون وفونون مقترنان\\
+8 & قائمة الأطوار التي فيها تنافر، في ثلاثة أبعاد & قائمة لإلكترونات عازلة مع عكس الزمن وحفظ الشحنة \cite{wps}، لا لكلّ التناظرات & مثال المحاضرة 27: كيف صار $\mathbb Z$ ثمانية؟\\
+9 & ماذا يبقى من العدد في حالة مخلوطة حارّة أو تفقد الطاقة؟ & أعداد لإلكترونات لا تتنافر، وقياس في الضوء \cite{wangq} & شفرة الطارة في المحاضرة 30 مع أخطاء في القراءة\\
+10 & متى يصحّ التقابل بين الحجم والحافّة في وسط بلا شبيكة؟ & يصحّ حين يتغيّر $f$ ببطء، وقد يفشل حين يقفز \cite{bal,taub} & \en{\texttt{ocean.py}} مع $f$ أشدّ انحدارًا\\\bottomrule
+\end{tabular}\end{center}
+في السؤال العاشر المستوي $(k_x,k_y)$ بلا حدّ. فإذا قفز $f$ في مسافة أصغر من كلّ طول آخر لم يعد الماء قرب القفزة يشبه أيًّا من النصفين، ويتعلّق عدد الموجات بما نفرضه عند القفزة. وفي \cite{delp} و\cite{taub} تجدون الشرط الذي يصلح العدد، وهو حدّ إضافيّ صغير يجعل المستوي كرة.
+
+طريقة تصلح للأسئلة كلّها: اختاروا سؤالًا واحدًا، وأعيدوا رسم شكل واحد من ورقة منشورة، بالبرنامج الذي تكتبونه. ثمّ غيّروا شيئًا واحدًا. واكتبوا توقّعكم قبل أن تنظروا إلى النتيجة.
+
+\section{سجلّ الديون، الصفحة الأخيرة}\label{sec:debts}
+قلنا في المحاضرة الأولى إنّ كلّ ما نستعمله قبل أن نبرهنه يُكتب في سجلّ. هذه حاله اليوم. الديون التي كُتبت لها محاضرة سُدّدت فيها. وبقيت نتائج استعملناها وبرهنها غيرنا، نكتبها هنا كلّها مع مراجعها.
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{9.2cm}>{\raggedleft\arraybackslash}p{5.0cm}@{}}\toprule
+النتيجة & أين تجدون البرهان أو الحساب\\\midrule
+الجدول الدوريّ لكلّ بلّورة، لا قرب التحوّل فقط (المحاضرة 27) & \cite{kit}\\
+قائمة تمثيلات النطاقات في الزمر الفراغيّة كلّها (المحاضرة 28) & \cite{po}\\
+البلازما سائلة عند $m=3$ (المحاضرة 29) & بالحساب: \cite{caillol}\\
+الارتباط بعد التضييق في تصادم الأنيونات (المحاضرة 30) & \cite{rosenow}\\
+عدد حالات الطاقة الصفر على الطارة (المحاضرة 31) & \cite{hr}\\
+وحدانيّة الدالّة التي لها عوامل مفروضة على الطارة (المحاضرة 31) & \cite{wang21}\\
+قيم طاقات الطبقتين في $\mathrm{MoTe_2}$ (المحاضرة 31) & حساب إلكترونيّ: \cite{reddy}\\
+زوج ونصف: ما معنى نصف زوج؟ (المحاضرة 20) & المواصلة في المحاضرة 31. والباقي سؤال مفتوح: السؤال الأوّل\\\bottomrule
+\end{tabular}\end{center}
+أمّا هذه المحاضرة فكلّ مبرهنة فيها مكتوبة ببرهانها. فلا يبقى في السجلّ دَيْن بلا جواب أو مرجع.
+
+\section{أوراق اليوم، والجزء الذي يُقرأ منها}
+\begin{enumerate}[leftmargin=*]
+\item ديلبلاس ومارستون وفينايّ 2017 \cite{delp}، ونسختها المفتوحة \en{arXiv:1702.07583}: ابحثوا عن الصفحة التي تقول إنّ العدد عند خطّ الاستواء اثنان، وقارنوها بـ\eqref{eq:two}.
+\item هولدين وراغو 2008 \cite{hald}، ونسختها المفتوحة \en{arXiv:cond-mat/0503588}: المقدّمة، وفيها الشرطان، ثمّ الحساب لحافّة بين مغنطتين متعاكستين.
+\item وانغ وزملاؤه 2009 \cite{wang}: الشكل الذي فيه الحاجز المعدنيّ، ومعه قياس النفاذ إلى الأمام وإلى الخلف.
+\item أونوسي وزملاؤه 2010 \cite{onos}: الشكل 3، وفيه موصليّة هول الحراريّة أمام المجال عند درجات حرارة مختلفة. ابحثوا عن اختفائها فوق $70$ كلفن.
+\item ليو وزملاؤه 2024 \cite{liu24}: التردّدان المقيسان على اتّجاهين. قارنوا بالشكل \ref{fig:split}، وانتبهوا إلى أنّ شبيكة $\mathrm{MnTe}$ سداسيّة، فأماكن الصفر فيها أكثر.
+\item أوخكان وزملاؤه 2024 \cite{ochk}، ونسختها المفتوحة \en{arXiv:2305.18674}: مصفوفة المواصلة المقيسة، ثمّ الجهود التي تنقص أسّيًّا. طبّقوا عليها المبرهنة \ref{thm:hall}.
+\end{enumerate}
+\section{المسائل}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textbf{موجة الهادي.} خذوا $c=2.4$ متر في الثانية، و$\Omega_{\mathrm E}=7.29\times10^{-5}$ راديان في الثانية، ونصف قطر الأرض $6371$ كيلومترًا. (أ) احسبوا $\beta$ و$L_e$. (ب) على أيّ بعد من خطّ الاستواء يصير ارتفاع موجة كلفن نصف قيمته؟ (ج) في كم يوم تقطع $10^4$ كيلومتر؟
+\item \textbf{كواكب أخرى.} كم موجة تعبر الفجوة، وفي أيّ جهة، إذا كان: (أ) $f=-\beta y$؟ (ب) $f=\beta|y|$؟
+\item \textbf{موجة ياناي.} (أ) ما دورها عند $k_x=0$ في الهادي؟ (ب) برهنوا أنّ سرعة رزمتها موجبة دائمًا. (ج) متى تسير قممها نحو الغرب؟
+\item \textbf{موجات روسبي.} (أ) برهنوا أنّ تردّد موجة روسبي حين يكون $k_x$ صغيرًا هو $-ck_x/(2n+1)$. (ب) ما سرعتها عند $n=1$؟ وفي أيّ جهة تسير؟
+\item \textbf{لفّ مقداره $\frac32$.} (أ) ما أعداد تشيرن الأربعة لـ$\mathsf H=-\dv\cdot\mathbf L$ حين يدور $\hat{\mathbf d}$ على الكرة كلّها؟ (ب) كم طريقًا يعبر الفجوة بين النطاقين الأعلى والذي تحته حين تتغيّر إشارة $d_z$؟
+\item \textbf{فجوة المغنون.} (أ) برهنوا أنّ $\sum_{\mathbf b}\sin(\kk\cdot\mathbf b)$ على متّجهات القفز الثاني الثلاثة يساوي $\pm\frac{3\sqrt3}2$ عند زاويتي منطقة بريلوان. (ب) في مغناطيس $JS=2$ ميلّي إلكترون فولت و$D/J=0.1$: ما الفجوة؟ وعند أيّ درجة حرارة تساوي $k_{\mathrm B}T$؟
+\item \textbf{مغناطيس حارّ.} (أ) برهنوا أنّ $c_2(\rho)\approx\frac{\pi^2}3-\frac1\rho$ حين يكون $\rho$ كبيرًا. (ب) استنتجوا أنّ $\kappa_{xy}$ في \eqref{eq:mm} تقترب من قيمة ثابتة هي
+\[\kappa_\infty=\frac{k_{\mathrm B}}\hb\sum_n\int\!\frac{\dd^2k}{(2\pi)^2}\,\varepsilon_n\,\cF_n .\]
+(ج) لماذا لا نرى هذه القيمة في مغناطيس حقيقيّ؟
+\item \textbf{التناظر يمنع الحرارة.} (أ) برهنوا أنّ ربع دورة لا يغيّر $\kappa_{xy}$، وأنّ عكس الزمن يقلب إشارتها. (ب) استنتجوا أنّ نموذج المبرهنة \ref{thm:am} لا يعطي تأثير هول حراريّ. (ج) كيف يسمح به تغيير جهة العزوم؟
+\item \textbf{لفّتان.} في صفّ قفزاته كلّها نحو اليمين: $t_1=\frac12$ خطوة واحدة، و$t_2=1$ خطوتين. (أ) ارسموا $E(k)$. (ب) ما $N(E)$ عند $E=0$ و$E=1.2$ و$E=1.7$؟ (ج) كم حالة عند الجدار الأيمن في كلّ مرّة؟
+\item \textbf{أذرع أخرى.} في حلقة هول مواصلة كلّ ذراع إلى الأرض $\alpha g$ بدل $g$. (أ) ما النسبة بين جهدي نقطتين متجاورتين؟ (ب) ماذا يحدث حين $\alpha\to0$؟
+\item \textbf{مقياس حسّاس؟} (أ) برهنوا أنّ الفرق بين الطاقتين قرب النقطة الاستثنائيّة، مع $\Gamma=1$، هو $2\sqrt{|\delta|}$ تقريبًا. (ب) قارنوه بنظام يحفظ الطاقة. (ج) هل يكفي هذا لنقول إنّ المقياس صار أدقّ؟
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item (أ) $f=2\Omega_{\mathrm E}\sin\vartheta$ و$y=R_{\mathrm E}\vartheta$، حيث $R_{\mathrm E}$ نصف قطر الأرض. فـ$\beta=2\Omega_{\mathrm E}/R_{\mathrm E}=2.3\times10^{-11}$ لكلّ متر وثانية، و$L_e=\sqrt{c/\beta}=3.2\times10^{5}$ متر. (ب) $\ee^{-y^2/2L_e^2}=\frac12$ عند $y=L_e\sqrt{2\ln2}=3.8\times10^2$ كيلومتر. (ج) $10^7/2.4=4.2\times10^6$ ثانية، أي $48$ يومًا، نحو سبعة أسابيع.
+\item (أ) نبدّل $f\to-f$، فتنعكس إشارة $\dv$ على المحور الثالث، ويصير $\Co_+-\Co_-=-2$: موجتان نحو الغرب. ومن \eqref{eq:kelvin} الحلّ المحصور هو $\omega=-ck_x$. (ب) $f$ موجبة في الجهتين، فالعددان متساويان والفرق صفر. ومن المبرهنة \ref{thm:kelvin}: $\int_0^yf\,\dd y'$ يتغيّر من $-\infty$ إلى $\infty$، فلا يُحصر أيّ من الحلّين. والبرنامج يعطي $(2,0)$ للأرض، و$(0,2)$ لـ(أ)، و$(0,0)$ لـ(ب).
+\item (أ) $\omega=\sqrt{c\beta}$، والدور $2\pi/\sqrt{c\beta}=9.8$ أيّام. (ب) $\dd\omega/\dd k_x=\frac12+k_x/2\sqrt{k_x^2+4}$ بالوحدات نفسها، والحدّ الثاني أصغر من $\frac12$ في المقدار دائمًا. (ج) حين $k_x<0$: تسير القمم نحو الغرب، ورزمة الموجة ومعها الطاقة نحو الشرق.
+\item (أ) في \eqref{eq:cubic} نهمل $\omega^3$ و$k_x^2\omega$، فيبقى $(2n+1)\,\omega=-k_x$. (ب) $c/3$ نحو الغرب، أي $0.8$ متر في الثانية. فالموجة التي ترجع من الشاطئ أبطأ من موجة كلفن ثلاث مرّات. والبرنامج يعطي $0.33\,c$.
+\item (أ) النطاق الأعلى $m=-\frac32$ وعدده $3$، ثمّ $1$ و$-1$ و$-3$. (ب) الأعداد فوق الفجوة العليا مجموعها $3$، فثلاثة طرق. وفي الفجوة الوسطى $3+1=4$.
+\item (أ) عند $\mathbf K$ يضيف كلّ قفز من الثلاثة طورًا $\pm2\pi/3$ بالإشارة نفسها، والمجموع $3\sin(2\pi/3)$. وعند الزاوية الأخرى الإشارة معكوسة. والفجوة ضعف $2DS\cdot\frac{3\sqrt3}2$. (ب) $6\sqrt3\times0.1\times2=2.1$ ميلّي إلكترون فولت، أي $24$ كلفن.
+\item (أ) $\frac{\pi^2}3-c_2(\rho)=\int_\rho^\infty\ln^2(1+\frac1s)\,\dd s\approx\int_\rho^\infty\frac{\dd s}{s^2}$. (ب) الحدّ $\frac{\pi^2}3$ مضروبًا في مجموع أعداد تشيرن صفر. ويبقى $+\frac1{\rho_n}\approx\varepsilon_n/k_{\mathrm B}T$، فيختفي $T$. والحساب العدديّ يعطي $0.271$ و$0.279$ و$0.280$ عند $k_{\mathrm B}T/JS=5$ و$20$ و$80$، والصيغة $0.280$. (ج) لأنّ المغناطيس يفقد ترتيبه قبل ذلك، عند درجة حرارة من رتبة $JS^2/k_{\mathrm B}$، والنظريّة الخطّيّة لا تصلح هناك.
+\item (أ) الدوران يحوّل $j$ و$\nabla T$ معًا، والجزء المضادّ للتماثل من مصفوفة $2\times2$ لا يتغيّر بالدوران. وعكس الزمن يقلب إشارته بعلاقة أونساغر، كما في مواصلة هول. (ب) ربع دورة مع عكس الزمن تناظر للنموذج. فـ$\kappa_{xy}=-\kappa_{xy}=0$. (ج) جهة العزوم مع اقتران اللفّ والمدار تكسر هذا التناظر المركّب إذا لم تعد ربع الدورة تعيد الجهة إلى معكوسها. وهذا هو الشرط في \cite{hoye}.
+\item (أ) $E(k)=\frac12\ee^{-\ii k}+\ee^{-2\ii k}$: منحنى يدور مرّتين حول نقطة الأصل، وفيه عروة صغيرة داخل الكبيرة. (ب) $N(0)=-2$ و$N(1.2)=-1$ و$N(1.7)=0$. (ج) اثنتان، وواحدة، ولا شيء، من المبرهنة \ref{thm:index}، وكذلك من البرنامج.
+\item (أ) $(1+\alpha)\,gV_j=gV_{j-1}$، فالنسبة $1/(1+\alpha)$. (ب) النسبة واحد: لا يخرج شيء إلى الأرض، وتتساوى الجهود على الحافّة، وهذه هضبة هول في المحاضرة 12.
+\item (أ) ما تحت الجذر في \eqref{eq:ep} يساوي $\frac{\delta^2}4+\ii\delta$، وجذره مقداره $\sqrt{|\delta|}$ حين يكون $\delta$ صغيرًا، والفرق ضعفه. (ب) في نظام هرميتيّ الفرق يتغيّر على الأكثر بمقدار $\delta$ نفسه. فإذا كان $\delta=10^{-4}$ كان الفرق هنا $2\times10^{-2}$. (ج) لا يكفي. الحالتان قرب النقطة متقاربتان، والضجيج يزيد أيضًا. فيجب أن نقارن الإشارة بالضجيج، لا الإشارة وحدها \cite{berg}.
+\end{enumerate}
+
+\section{البرامج وما ينبغي أن يظهر}
+\en{\texttt{python run\_all.py}} يشغّل كلّ شيء من الصفر. والعمود الأخير هو الصيغة أو المبرهنة. ولا يعرف أيّ برنامج الجواب الذي يقارَن به.
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{8.6cm}cc@{}}\toprule
+الحساب & البرنامج & الصيغة\\\midrule
+\en{\texttt{ocean.py}}: موجات صاعدة ونازلة، أربعة أشكال لـ$f$ & $2,\ 0$ & المبرهنة \ref{thm:flow}\\
+\en{\texttt{ocean.py}}: أعداد تشيرن حول النقطة، من الأعلى & $2,\ 0,\ -2$ & المبرهنة \ref{thm:solid}\\
+\en{\texttt{ocean.py}}: سرعة القمّة & $0.995\,c$ & $c$\\
+\en{\texttt{gyro.py}}: الفجوة، خليّة النحل & $1.95$ إلى $2.57$ & بلا صيغة\\
+\en{\texttt{gyro.py}}: الفجوة، أماكن عشوائيّة & $1.99$ إلى $2.32$ & بلا صيغة\\
+\en{\texttt{magnon.py}}: $\kappa_{xy}$ عند $k_{\mathrm B}T=JS$، بلا انحناء & $0.141$ & $0.138$\\
+\en{\texttt{magnon.py}}: أكبر فرق عن \eqref{eq:am} & $8\times10^{-3}$ & الدقّة $2\times10^{-2}$\\
+\en{\texttt{loss.py}}: معدّل الزيادة نحو الجدار & $0.916$ & $\ln(t_R/t_L)=0.916$\\
+\en{\texttt{loss.py}}: نقط يتّفق فيها العددان & $235$ من $235$ & المبرهنة \ref{thm:index}\\
+\en{\texttt{loss.py}}: نسبة الجهدين المتجاورين & $0.5$ & $\frac12$\\
+\en{\texttt{problems.py}}: $\kappa_\infty$ & $0.280$ & $0.280$\\\bottomrule
+\end{tabular}\end{center}
+
+\section{ماذا نحمل معنا}
+\begin{enumerate}[leftmargin=*]
+\item العدد ليس للإلكترون. إنّه للموجة، وللطريق المغلق الذي ترسمه حالاتها حين يتغيّر بارامتر.
+\item خطّ الاستواء حافّة بلا جدار، لأنّ بارامتر كوريوليس يغيّر إشارته هناك، فيتغيّر العدد باثنين.
+\item يحتاج العدد إلى فجوة، وإلى شيء يكسر عكس الزمن: دوران الأرض، أو مغناطيس، أو جيروسكوب. ولا يحتاج إلى بلّورة.
+\item الإلكترونات تملأ النطاق فتظهر هضبة. والبوزونات لا تملؤه، فيظهر الانحناء في تيّار حرارة قيمته ليست عددًا صحيحًا.
+\item في المغناطيس البديل يفترق المغنونان بلا مجال، ويتبع افتراقهما شكل البلّورة.
+\item إذا فقد النظام طاقته صار للطاقة نفسها عدد لفّات، وهو يعدّ الحالات التي تتجمّع عند الجدار.
+\item من عنزة تدور حول عمود إلى أسئلة لم يُجب عنها أحد، كان السؤال واحدًا: كم مرّة لفّ؟
+\end{enumerate}
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+عدد اللفّات & \en{winding number} & القاهرة، رياضيّات؛ دمشق، رياضيّات\\
+عدد مركّب & \en{complex number} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+تأثير هول & \en{Hall effect} & ألكسو، فيزياء\\
+تأثير هول الكمّيّ & \en{quantum Hall effect} & قريب منه: تأثير هول (المعجم الكهرتقنيّ الدوليّ)\\
+مواصلة & \en{conductance} & ألكسو، فيزياء؛ الخطيب\\
+مجال مغناطيسيّ & \en{magnetic field} & المعجم الكهرتقنيّ الدوليّ؛ ألكسو، كيمياء\\
+هضبة & \en{plateau} & الخطيب\\
+بلّورة & \en{crystal} & دمشق، فيزياء؛ دمشق، موادّ\\
+عازل & \en{insulator} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+موصل فائق & \en{superconductor} & ألكسو، فيزياء؛ الخطيب\\
+كمّ الفيض & \en{flux quantum} & قريب منه: كمّ فيض (المعجم الكهرتقنيّ الدوليّ)\\
+زاوية مجسّمة & \en{solid angle} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+متّجه & \en{vector} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+اللفّ المغزليّ & \en{spin} & قريب منه: عدد كمّيّ مغزليّ (المعجم الكهرتقنيّ الدوليّ)، ولفّ (ألكسو، رياضيّات). اختيار المقرّر: يجمع «لفّ» و«مغزليّ» الواردين في المعاجم\\
+مغنون & \en{magnon} & دمشق، فيزياء؛ دمشق، موادّ\\
+مغناطيس بديل & \en{altermagnet} & من الأبحاث\\
+مصفوفة & \en{matrix} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+بارامتر & \en{parameter} & القاهرة، رياضيّات؛ ألكسو، كهرباء. وفي معاجم الفيزياء: وسيط (دمشق، ألكسو)\\
+عدد تشيرن & \en{Chern number} & من الأبحاث\\
+القفز & \en{hopping} & دمشق، كهرباء\\
+شبيكة & \en{lattice} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+عدد موجيّ & \en{wave number} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+عازل طوبولوجيّ & \en{topological insulator} & من الأبحاث\\
+زخم زاويّ & \en{angular momentum} & ألكسو، رياضيّات؛ العراق، رياضيّات\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+انحناء & \en{curvature} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+طور & \en{phase} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+طور بيري & \en{Berry phase} & من الأبحاث\\
+انحناء بيري & \en{Berry curvature} & من الأبحاث\\
+قوّة كوريوليس & \en{Coriolis force} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+معادلة الحركة & \en{equation of motion} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+شبيكة خليّة النحل (لقبه: خليّة النحل) & \en{honeycomb lattice} & قريب منه: شبيكة سداسيّة (دمشق، موادّ)\\
+بلّورة فوتونيّة & \en{photonic crystal} & دمشق، فيزياء؛ دمشق، موادّ\\
+تيلوريد المنغنيز & \en{manganese telluride} & قريب منه: منغنيز، تيلوريوم (دمشق، فيزياء)\\
+فاناديوم & \en{vanadium} & دمشق، فيزياء؛ دمشق، موادّ\\
+منغنيز & \en{manganese} & دمشق، فيزياء؛ دمشق، موادّ\\
+سعة & \en{amplitude} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+قوّة & \en{force} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+اقتران & \en{coupling} & دمشق، فيزياء؛ دمشق، كيمياء\\
+مُرَكِّبة & \en{component} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+فونون & \en{phonon} & دمشق، فيزياء\\
+الجزء الحقيقيّ & \en{real part} & دمشق، رياضيّات\\
+بوزون & \en{boson} & المعجم الكهرتقنيّ الدوليّ؛ دمشق، فيزياء\\
+أنيون & \en{anyon} & من الأبحاث\\
+الطاقة & \en{energy} & ألكسو، فيزياء؛ ألكسو، كيمياء\\
+الجدول الدوريّ & \en{periodic table} & ألكسو، فيزياء؛ ألكسو، كيمياء\\
+نيوترون & \en{neutron} & ألكسو، كيمياء؛ المعجم الكهرتقنيّ الدوليّ\\
+بُعد & \en{dimension} & ألكسو، رياضيّات؛ دمشق، فيزياء\\
+متّجه موجيّ & \en{wave vector} & دمشق، فيزياء؛ الخطيب\\
+درجة الحرارة & \en{temperature} & ألكسو، فيزياء؛ ألكسو، كيمياء\\
+أعداد عشوائيّة & \en{random numbers} & دمشق، رياضيّات؛ ألكسو، رياضيّات\\
+المستوى المركّب & \en{complex plane} & القاهرة، رياضيّات\\
+خطّ الاستواء & \en{equator} & ألكسو، رياضيّات؛ دمشق، فيزياء\\
+ضجيج & \en{noise} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+قُطر & \en{diagonal} & ألكسو، رياضيّات؛ دمشق، فيزياء\\
+الضجيج الطلقيّ & \en{shot noise} & قريب منه: ضوضاء طلقيّة (الخطيب)، ضجيج (دمشق، فيزياء)\\
+كرة & \en{sphere} & ألكسو، فيزياء؛ دمشق، رياضيّات\\
+بارامتر كوريوليس & \en{Coriolis parameter} & من الأبحاث\\
+موجة كلفن & \en{Kelvin wave} & من الأبحاث\\
+موجة ياناي & \en{Yanai wave} & من الأبحاث\\
+موجة روسبي & \en{Rossby wave} & من الأبحاث\\
+معادلات المياه الضحلة & \en{shallow water equations} & من الأبحاث\\
+جيروسكوب & \en{gyroscope} & دمشق، فيزياء\\
+فرّيت & \en{ferrite} & دمشق، فيزياء؛ دمشق، موادّ\\
+تأثير هول الحراريّ & \en{thermal Hall effect} & من الأبحاث\\
+تأثير القشرة & \en{non-Hermitian skin effect} & من الأبحاث\\
+نقطة استثنائيّة & \en{exceptional point} & من الأبحاث\\
+\end{longtable}\endgroup
+المعاجم: «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025؛ «ألكسو، كهرباء» هو مسرد الهندسة الكهربائيّة، ألكسو؛ «دمشق، كهرباء» هو معجم مصطلحات الهندسة الكهربائيّة والإلكترونيّة والاتّصالات، مجمع اللغة العربيّة بدمشق، 2016؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979؛ «دمشق، كيمياء» هو معجم مصطلحات الكيمياء، مجمع اللغة العربيّة بدمشق، 2014. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\begin{english}\begin{thebibliography}{99}\small\raggedright
+\bibitem{kess} W. S. Kessler, M. J. McPhaden and K. M. Weickmann, J. Geophys. Res. Oceans \textbf{100}, 10613 (1995). \href{https://doi.org/10.1029/95jc00382}{doi:10.1029/95jc00382}
+\bibitem{mats} T. Matsuno, J. Meteorol. Soc. Jpn. \textbf{44}, 25 (1966). \href{https://doi.org/10.2151/jmsj1965.44.1_25}{doi:10.2151/jmsj1965.44.1\_25}
+\bibitem{delp} P. Delplace, J. B. Marston and A. Venaille, Science \textbf{358}, 1075 (2017). \href{https://doi.org/10.1126/science.aan8819}{doi:10.1126/science.aan8819}
+\bibitem{xu} W. Xu, B. Fox-Kemper, J.-E. Lee, J. B. Marston and Z. Zhu, J. Atmos. Sci. \textbf{81}, 923 (2024). \href{https://doi.org/10.1175/jas-d-23-0133.1}{doi:10.1175/jas-d-23-0133.1}
+\bibitem{hald} F. D. M. Haldane and S. Raghu, Phys. Rev. Lett. \textbf{100}, 013904 (2008). \href{https://doi.org/10.1103/physrevlett.100.013904}{doi:10.1103/physrevlett.100.013904}
+\bibitem{wang} Z. Wang, Y. Chong, J. D. Joannopoulos and M. Soljačić, Nature \textbf{461}, 772 (2009). \href{https://doi.org/10.1038/nature08293}{doi:10.1038/nature08293}
+\bibitem{nash} L. M. Nash, D. Kleckner, A. Read, V. Vitelli, A. M. Turner and W. T. M. Irvine, Proc. Natl. Acad. Sci. U.S.A. \textbf{112}, 14495 (2015). \href{https://doi.org/10.1073/pnas.1507413112}{doi:10.1073/pnas.1507413112}
+\bibitem{mitc} N. P. Mitchell, L. M. Nash, D. Hexner, A. M. Turner and W. T. M. Irvine, Nat. Phys. \textbf{14}, 380 (2018). \href{https://doi.org/10.1038/s41567-017-0024-5}{doi:10.1038/s41567-017-0024-5}
+\bibitem{yang} Z. Yang, F. Gao, X. Shi, X. Lin, Z. Gao, Y. Chong and B. Zhang, Phys. Rev. Lett. \textbf{114}, 114301 (2015). \href{https://doi.org/10.1103/physrevlett.114.114301}{doi:10.1103/physrevlett.114.114301}
+\bibitem{agar} A. Agarwala and V. B. Shenoy, Phys. Rev. Lett. \textbf{118}, 236402 (2017). \href{https://doi.org/10.1103/physrevlett.118.236402}{doi:10.1103/physrevlett.118.236402}
+\bibitem{mats11} R. Matsumoto and S. Murakami, Phys. Rev. Lett. \textbf{106}, 197202 (2011). \href{https://doi.org/10.1103/physrevlett.106.197202}{doi:10.1103/physrevlett.106.197202}
+\bibitem{kats} H. Katsura, N. Nagaosa and P. A. Lee, Phys. Rev. Lett. \textbf{104}, 066403 (2010). \href{https://doi.org/10.1103/physrevlett.104.066403}{doi:10.1103/physrevlett.104.066403}
+\bibitem{onos} Y. Onose, T. Ideue, H. Katsura, Y. Shiomi, N. Nagaosa and Y. Tokura, Science \textbf{329}, 297 (2010). \href{https://doi.org/10.1126/science.1188260}{doi:10.1126/science.1188260}
+\bibitem{liu24} Z. Liu, M. Ozeki, S. Asai, S. Itoh and T. Masuda, Phys. Rev. Lett. \textbf{133}, 156702 (2024). \href{https://doi.org/10.1103/physrevlett.133.156702}{doi:10.1103/physrevlett.133.156702}
+\bibitem{liu26} Z. Liu, H. Kikuchi, Z. Wei, S. Asai, M. Enderle, U. B. Hansen, V. O. Garlea, M. D. Le, G. J. Nilsen, I. A. Zaliznyak and T. Masuda, Phys. Rev. Lett. \textbf{136}, 236705 (2026). \href{https://doi.org/10.1103/m8lc-f8gk}{doi:10.1103/m8lc-f8gk}
+\bibitem{smej} L. Šmejkal, A. Marmodoro, K.-H. Ahn, R. González-Hernández, I. Turek, S. Mankovsky, H. Ebert, S. W. D’Souza, O. Šipr, J. Sinova and T. Jungwirth, Phys. Rev. Lett. \textbf{131}, 256703 (2023). \href{https://doi.org/10.1103/physrevlett.131.256703}{doi:10.1103/physrevlett.131.256703}
+\bibitem{sears} J. Sears, V. O. Garlea, D. Lederman, J. M. Tranquada and I. A. Zaliznyak, Phys. Rev. Lett. \textbf{136}, 226701 (2026). \href{https://doi.org/10.1103/g6dt-rf8c}{doi:10.1103/g6dt-rf8c}
+\bibitem{hoye} R. Hoyer, R. Jaeschke-Ubiergo, K.-H. Ahn, L. Šmejkal and A. Mook, Phys. Rev. B \textbf{111}, L020412 (2025). \href{https://doi.org/10.1103/physrevb.111.l020412}{doi:10.1103/physrevb.111.l020412}
+\bibitem{wan} W. Wan, X. Zhang, Y. Luo, Y. Guo and S. Li, arXiv:2604.03183 (2026). \href{https://arxiv.org/abs/2604.03183}{arXiv:2604.03183}
+\bibitem{hn} N. Hatano and D. R. Nelson, Phys. Rev. Lett. \textbf{77}, 570 (1996). \href{https://doi.org/10.1103/physrevlett.77.570}{doi:10.1103/physrevlett.77.570}
+\bibitem{weid} S. Weidemann, M. Kremer, T. Helbig, T. Hofmann, A. Stegmaier, M. Greiter, R. Thomale and A. Szameit, Science \textbf{368}, 311 (2020). \href{https://doi.org/10.1126/science.aaz8727}{doi:10.1126/science.aaz8727}
+\bibitem{okum} N. Okuma, K. Kawabata, K. Shiozaki and M. Sato, Phys. Rev. Lett. \textbf{124}, 086801 (2020). \href{https://doi.org/10.1103/physrevlett.124.086801}{doi:10.1103/physrevlett.124.086801}
+\bibitem{zhk} K. Zhang, Z. Yang and C. Fang, Phys. Rev. Lett. \textbf{125}, 126402 (2020). \href{https://doi.org/10.1103/physrevlett.125.126402}{doi:10.1103/physrevlett.125.126402}
+\bibitem{berg} E. J. Bergholtz, J. C. Budich and F. K. Kunst, Rev. Mod. Phys. \textbf{93}, 015005 (2021). \href{https://doi.org/10.1103/revmodphys.93.015005}{doi:10.1103/revmodphys.93.015005}
+\bibitem{gohs} J. T. Gohsrich, A. Banerjee and F. K. Kunst, EPL \textbf{150}, 60001 (2025). \href{https://doi.org/10.1209/0295-5075/addf77}{doi:10.1209/0295-5075/addf77}
+\bibitem{ochk} K. Ochkan, R. Chaturvedi, V. Könye \emph{et al.}, Nat. Phys. \textbf{20}, 395 (2024). \href{https://doi.org/10.1038/s41567-023-02337-4}{doi:10.1038/s41567-023-02337-4}
+\bibitem{kang} K. Kang, B. Shen, Y. Qiu, Y. Zeng, Z. Xia, K. Watanabe, T. Taniguchi, J. Shan and K. F. Mak, Nature \textbf{628}, 522 (2024). \href{https://doi.org/10.1038/s41586-024-07214-5}{doi:10.1038/s41586-024-07214-5}
+\bibitem{xusc} F. Xu, Z. Sun, J. Li \emph{et al.}, Science (2026). \href{https://doi.org/10.1126/science.adw7532}{doi:10.1126/science.adw7532}
+\bibitem{parity} M. Aghaee, A. Alcaraz Ramirez, Z. Alam \emph{et al.}, Nature \textbf{638}, 651 (2025). \href{https://doi.org/10.1038/s41586-024-08445-2}{doi:10.1038/s41586-024-08445-2}
+\bibitem{kasa} Y. Kasahara, T. Ohnishi, Y. Mizukami, O. Tanaka, S. Ma, K. Sugii, N. Kurita, H. Tanaka, J. Nasu, Y. Motome, T. Shibauchi and Y. Matsuda, Nature \textbf{559}, 227 (2018). \href{https://doi.org/10.1038/s41586-018-0274-0}{doi:10.1038/s41586-018-0274-0}
+\bibitem{czaj} P. Czajka, T. Gao, M. Hirschberger, P. Lampen-Kelley, A. Banerjee, N. Quirk, D. G. Mandrus, S. E. Nagler and N. P. Ong, Nat. Mater. \textbf{22}, 36 (2023). \href{https://doi.org/10.1038/s41563-022-01397-w}{doi:10.1038/s41563-022-01397-w}
+\bibitem{xing} Y. Xing, R. Namba, K. Imamura, K. Ishihara, S. Suetsugu, T. Asaba, K. Hashimoto, T. Shibauchi, Y. Matsuda and Y. Kasahara, npj Quantum Mater. \textbf{10}, 33 (2025). \href{https://doi.org/10.1038/s41535-025-00749-4}{doi:10.1038/s41535-025-00749-4}
+\bibitem{mogi} M. Mogi, Y. Okamura, M. Kawamura, R. Yoshimi, K. Yasuda, A. Tsukazaki, K. S. Takahashi, T. Morimoto, N. Nagaosa, M. Kawasaki, Y. Takahashi and Y. Tokura, Nat. Phys. \textbf{18}, 390 (2022). \href{https://doi.org/10.1038/s41567-021-01490-y}{doi:10.1038/s41567-021-01490-y}
+\bibitem{li} Y. Li, J. Chen, R. Wang, Y. Zhang, Y. Deng, J. Xie, X. Kou, Y. Liu and T. Liang, arXiv:2509.08701 (2025). \href{https://arxiv.org/abs/2509.08701}{arXiv:2509.08701}
+\bibitem{deng} Y. Deng, Y. Yu, M. Z. Shi, Z. Guo, Z. Xu, J. Wang, X. H. Chen and Y. Zhang, Science \textbf{367}, 895 (2020). \href{https://doi.org/10.1126/science.aax8156}{doi:10.1126/science.aax8156}
+\bibitem{zhang} J. Zhang, M.-H. Zhang, P. Li, Z. Liu, Y. Tao, H. Wang, D.-X. Yao, D. Guo and D. Zhong, ACS Nano \textbf{20}, 700 (2026). \href{https://doi.org/10.1021/acsnano.5c14794}{doi:10.1021/acsnano.5c14794}
+\bibitem{wps} C. Wang, A. C. Potter and T. Senthil, Science \textbf{343}, 629 (2014). \href{https://doi.org/10.1126/science.1243326}{doi:10.1126/science.1243326}
+\bibitem{wangq} Q.-Q. Wang, X.-Y. Xu, Y.-J. Han, C.-F. Li and G.-C. Guo, Sci. Adv. \textbf{12}, eaeh4906 (2026). \href{https://doi.org/10.1126/sciadv.aeh4906}{doi:10.1126/sciadv.aeh4906}
+\bibitem{bal} G. Bal and J. Yu, arXiv:2404.13485 (2024). \href{https://arxiv.org/abs/2404.13485}{arXiv:2404.13485}
+\bibitem{taub} C. Tauber, P. Delplace and A. Venaille, Physical Review Research \textbf{2}, 013147 (2020). \href{https://doi.org/10.1103/physrevresearch.2.013147}{doi:10.1103/physrevresearch.2.013147}
+\bibitem{kit} A. Kitaev, V. Lebedev and M. Feigel’man, AIP Conference Proceedings (2009). \href{https://doi.org/10.1063/1.3149495}{doi:10.1063/1.3149495}
+\bibitem{po} H. C. Po, A. Vishwanath and H. Watanabe, Nat. Commun. \textbf{8}, 50 (2017). \href{https://doi.org/10.1038/s41467-017-00133-2}{doi:10.1038/s41467-017-00133-2}
+\bibitem{caillol} J. M. Caillol, D. Levesque, J. J. Weis and J. P. Hansen, J. Stat. Phys. \textbf{28}, 325 (1982). \href{https://doi.org/10.1007/bf01012609}{doi:10.1007/bf01012609}
+\bibitem{rosenow} B. Rosenow, I. P. Levkivskyi and B. I. Halperin, Phys. Rev. Lett. \textbf{116}, 156802 (2016). \href{https://doi.org/10.1103/physrevlett.116.156802}{doi:10.1103/physrevlett.116.156802}
+\bibitem{hr} F. D. M. Haldane and E. H. Rezayi, Phys. Rev. B \textbf{31}, 2529 (1985). \href{https://doi.org/10.1103/physrevb.31.2529}{doi:10.1103/physrevb.31.2529}
+\bibitem{wang21} J. Wang, J. Cano, A. J. Millis, Z. Liu and B. Yang, Phys. Rev. Lett. \textbf{127}, 246403 (2021). \href{https://doi.org/10.1103/physrevlett.127.246403}{doi:10.1103/physrevlett.127.246403}
+\bibitem{reddy} A. P. Reddy, F. Alsallom, Y. Zhang, T. Devakul and L. Fu, Phys. Rev. B \textbf{108}, 085117 (2023). \href{https://doi.org/10.1103/physrevb.108.085117}{doi:10.1103/physrevb.108.085117}
+\end{thebibliography}
+\end{english}
+\end{document}
