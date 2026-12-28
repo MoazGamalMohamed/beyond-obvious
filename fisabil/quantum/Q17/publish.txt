@@ -1,0 +1,48 @@
+# Lecture 17, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: خوارزميّة شور | الحوسبة الكمّيّة من الصفر، المحاضرة 17
+TITLE (en): Shor's algorithm | Quantum Computing, Lecture 17
+
+في عام 2016 ضرب جهاز من خمسة أيونات عددًا في 7 مرّة بعد مرّة، وقرأ الباحثون أربعة أعداد: 0 و2 و4 و6. ومنها عرفوا أنّ 15 هي 3 في 5، ولم يجرّب الجهاز أيّ قسمة. فكيف يخبرنا الضرب المتكرّر عن العوامل؟
+
+ملفّ المحاضرة، وفيه البراهين كلّها وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/quantum-computing/17/
+
+هذه المحاضرة السابعة عشرة من مقرّر كامل في الحوسبة الكمّيّة (quantum computing)، بالعربية الفصحى، من فوتون واحد إلى حدود البحث. نشرح كلّ كلمة في مكانها، وكلّ معادلة ومعناها الفيزيائيّ: البواقي تدور في حلقة، وطول الحلقة هو الرتبة (order)، ومنتصفها يفصل بين العاملين. ثمّ نجعل الضرب بوّابة كمّيّة، فتكون زواياها أنماط موجة على حلقة، ونبدأ بالعدد واحد لأنّه تراكب الأنماط كلّها. وأخيرًا نستخرج طول الحلقة بالكسر المتسلسل (continued fraction)، ونقارن بأفضل ما يفعله الحاسوب العاديّ.
+
+ما تحتاج إليه: المحاضرات الرابعة والثالثة عشرة والخامسة عشرة والسادسة عشرة.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+P. W. Shor, SIAM J. Comput. 26, 1484 (1997)
+T. Monz et al., Science 351, 1068 (2016)
+J. A. Smolin, G. Smith, A. Vargo, Nature 499, 163 (2013)
+
+البرنامج الأوّل يشغّل الخوارزميّة كلّها على 53 عددًا. والثاني يجرّب كلّ الأسس لنحو 400 عدد، ثمّ يختبر الكسر المتسلسل. والثالث يشغّل تجربة الأيونات الخمسة مع خمسة أسس. ثمّ نقارن النتائج بقوانين السبّورة وبالتجربة. المصيدة والأيونات في المشاهد مرسومة، وليست صورًا، وأحجامها ليست بمقياس واحد.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #خوارزمية_شور #فيزياء_الكم
+
+=== EN ===
+In 2016 a device of five ions multiplied a number by 7, time after time, and the researchers read four numbers: 0, 2, 4 and 6. From them they knew that 15 is 3 times 5, and the device had not tried a single division. How does repeated multiplication tell us about the factors?
+
+The file of the lecture, with all proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/quantum-computing/17/
+
+This is the seventeenth lecture of a full course on quantum computing in standard Arabic with English captions, from one photon to the edge of research. Every word is explained where it first appears, and every equation with its physical meaning: the remainders go round a ring, the length of the ring is the order, and its middle separates the two factors. Then we make multiplication a quantum gate, and its angles are the modes of a wave on a ring. We start with the number one, because it is the superposition of all the modes. At the end we extract the length of the ring with the continued fraction, and compare with the best that an ordinary computer can do.
+
+What you need: Lectures 4, 13, 15 and 16.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+P. W. Shor, SIAM J. Comput. 26, 1484 (1997)
+T. Monz et al., Science 351, 1068 (2016)
+J. A. Smolin, G. Smith, A. Vargo, Nature 499, 163 (2013)
+
+The first program runs the whole algorithm on 53 numbers. The second tries all the bases for about 400 numbers, then tests the continued fraction. The third runs the experiment with five ions for five bases. Then we compare the results with the laws on the board and with the experiment. The trap and the ions are drawn, they are not pictures, and their sizes are not to one scale.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #shorsalgorithm #algorithms

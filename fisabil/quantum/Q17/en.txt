@@ -1,0 +1,107 @@
+1|In 2016, researchers in the Austrian city of Innsbruck published an experiment on five ions held in a vacuum. Four of them write a number, and the fifth is a counting qubit.
+2|The basic gate of the experiment is multiplication. It multiplies the written number by seven, then keeps the remainder after division by fifteen.
+3|Each time, the researchers read an outcome between zero and seven. Zero, two, four and six appeared, each in about a quarter of the runs. The other numbers were rare.
+4|And from these outcomes they knew that fifteen is three times five. We know that from the multiplication table! But the device did not try to divide by three, nor by five.
+5|The same method, on a large device, factors a number of six hundred digits. No ordinary computer today can factor it. Many locks on the internet depend on that.
+6|This is the riddle of today: we multiplied by seven, time after time. So how did that tell us about three and five?
+7|Peter Shor wrote this algorithm in 1994. It joins what we learned in the last three lectures: the function that repeats, the Fourier transform, and phase estimation.
+8|Our road has nine steps. We see why factoring is hard. Then we find a useful function that repeats, and turn its step into factors. That is a debt we have carried since Lecture 15.
+9|Then we make multiplication a gate, measure its angle, and extract the step from the fraction, which is another debt. After that we return to the ions, compute the gain, and test everything on the computer.
+101|What do we want now? We want to know what the problem is, and why it is hard.
+102|A prime number can be divided only by one and by itself, such as three, five and seven.
+9102|A prime number.
+103|Every other number larger than one is a product of primes, in one way only. We call them its prime factors. To find them is to factor the number.
+9103|Factoring.
+104|Multiplying is easy. A computer multiplies two primes of three hundred digits each in less than a moment. But if we give it only the product, we know no fast ordinary way to get the two numbers back.
+105|It is like mixing two colours of paint. Mixing takes a moment, and separating the two colours is very hard.
+106|So we make a lock of it. The website shows the product to everyone, and any person can lock a message with it. Only someone who knows the two factors can open it. This is a famous encryption.
+9106|RSA encryption.
+107|In 2026 a number of 260 digits was factored, after work equal to thirteen years on one graphics processor. The locks of today have more than six hundred digits.
+108|Pause the video and think. We want to factor a number of six hundred digits, so we try to divide it by every smaller number. Why does this way not work?
+109|Because the smaller factor may have three hundred digits. So the number of divisions is itself a number of three hundred digits. And the number of atoms in the visible universe has only about eighty digits!
+201|What do we want now? We want a function that repeats, with a step that knows something about the factors.
+202|We take the remainder after division. We use it every day with the clock: after twelve comes one, because we drop twelve. Here we drop fifteen.
+9202|The remainder.
+203|We start with the number one and multiply by seven, and find seven. We multiply once more, and find forty-nine. We drop forty-five, and four is left.
+204|Four times seven is twenty-eight, and the remainder is thirteen. Thirteen times seven is ninety-one, and the remainder is one. We are back at the start!
+205|So the remainders go round a ring of four numbers. Our function is seven to the power x, then the remainder. Whenever x grows by four, the same value returns.
+206|This is the step r of Lecture 15. Its name in number theory is the order: the smallest positive power that brings us back to the number one.
+9206|The order.
+207|And why do we always return to the start? Because seven and fifteen share no factor. So this multiplication has another one that undoes it. Before every number on the ring there is one number, and after it one number.
+208|If the base shares a factor with our number, we are done without a quantum computer. For an ordinary computer finds the greatest common divisor quickly, by the old method of Euclid.
+9208|The greatest common divisor.
+209|Pause the video and think. We change the base. We multiply by two instead of seven, and drop fifteen as we did before. What is the step?
+210|One, two, four, eight, then sixteen, and its remainder is one. So the step is four again. But it is not always four: with the base eleven it is two.
+301|What do we want now? We know that the step is four, and we want to find the two factors.
+302|Seven to the power four has the remainder one. So if we subtract one, the result can be divided by fifteen.
+303|And this result is a difference of two squares, so we write it as a product: seven squared minus one, times seven squared plus one. That is forty-eight times fifty.
+304|The product can be divided by fifteen, but neither number alone can. So the two factors are split: one is in the forty-eight, and the other in the fifty.
+305|The greatest common divisor of forty-eight and fifteen is three. And of fifty and fifteen it is five. These are the two factors!
+306|The rule for every number: raise the base to half the step. Then subtract one, and add one, and find the greatest common divisor of each result with the number N.
+307|And what is the reason? In the middle of the ring stands four, and its square has the remainder one. So it is a new square root of one, neither plus one nor minus one. Divide four by three and the remainder is plus one; by five, it is minus one.
+308|This root exists because the number has two different factors. With a prime number there is no new root. So the middle of the ring reveals that the number is made of two factors, and separates them.
+309|The method fails in two cases: if the step is odd, or if minus one stands in the middle of the ring. But Shor proved that at least half of the bases succeed. If one base fails, we try another.
+310|Pause the video and think. We factor twenty-one. The base is two, and the step is six. Which two numbers carry the two factors?
+311|Half the step is three, and two to the power three is eight. So the numbers are seven and nine. The greatest common divisor gives seven from the first, and three from the second.
+401|What do we want now? We want to make this multiplication a quantum gate.
+402|Four qubits write the numbers from zero to fifteen. The gate U moves every number to seven times itself, then to the remainder. No two numbers reach the same place. So the gate is unitary, and it has an inverse.
+403|The simplest example is to multiply by two. Every bit moves one place to the left. The bit that falls out is worth sixteen, and its remainder is one, so it comes back from the right! This multiplication only rotates the four bits.
+404|Now we look for its eigenstates. We put an arrow on every number of the ring. Each arrow lags behind the one before it by the same angle.
+405|The gate moves every arrow to the next number. We find the same picture, but all of its arrows have turned by this angle. That is what an eigenstate means.
+406|And the angle is not free. When we complete the ring we return to the first arrow. So r of these angles make full turns. Hence the angle is s over r, where s is a whole number from zero to r minus one.
+407|Its physical meaning: these are the modes of a wave on a ring. A wave on a ring must meet itself after one turn. And the number of modes equals the number of places on the ring.
+9407|Modes on a ring.
+408|Pause the video and think. The step is four, and three binary digits write eight numbers. Which outcomes do we find if we measure the angle of this gate?
+409|The angles are zero, a quarter, a half, and three quarters. Out of eight, these are zero, two, four and six. They are the numbers that the ions wrote!
+501|What do we want now? We want to measure this angle. But phase estimation needs an eigenstate, and we do not know it, because we do not know the step.
+502|The solution is simple: start with the number one. Add up all the modes. At the number one the arrows agree, and the sum grows. At every other number they spread round the circle, and cancel one another.
+503|So the number one is the superposition of all the modes, with equal amplitudes. It is like a knock on a bell: a short knock in one place sets all of its tones going together.
+504|And we know from the last lecture what happens with a superposition of eigenstates. We find one of their angles: s over r. And s is random, each value with the same probability.
+505|One problem is left. Each new digit doubles the number of times we use the gate. If we want four thousand binary digits, the number of times is larger than any device can manage!
+506|But multiplication is different. Multiplying by seven twice is one multiplication by four. So we square the base on an ordinary computer, take the remainder, and build one gate that multiplies by it. This is called repeated squaring.
+9506|Repeated squaring.
+507|So each digit needs one multiplication, even if it stands for a billion times. For a number of two thousand bits, about four thousand controlled multiplications are enough. This is where the great gain comes from.
+508|And we use one counting qubit, as in the last lecture. A controlled multiplication, then a measurement, then we set it back to zero. That is how the fifth ion in Innsbruck worked, three times.
+601|What do we want now? We want to pay the second debt: how do we extract the step from the outcome?
+602|We take twenty-one with the base two, and nine counting qubits. These qubits write 512 numbers. Suppose that we found eighty-five.
+603|Then eighty-five over 512 is very close to s over r. And the denominator r is smaller than twenty-one. Which simple fraction is this?
+604|We turn the fraction over, and find six and two eighty-fifths. This second fraction is very small, so we drop it. Hence the angle is about one sixth of a turn, and the step is six!
+605|If the rest is not small, we turn it over too, and then the next one. We take the whole number, and turn over what is left. This is called the continued fraction. It gives the nearest simple fractions.
+9605|The continued fraction.
+606|And when are we sure? Two different fractions, each with a denominator smaller than N, are more than one over N squared apart. So we ask the device for more than N squared numbers. Then only one fraction can be this close to the outcome.
+607|This means that there are about twice as many counting qubits as bits in the number N. For twenty-one we need nine. For a number of two thousand bits we need about four thousand.
+608|Pause the video and think. We repeated the experiment and found 171, that is about one third. So is the step three?
+609|We test: two to the power three is eight, not one. So the answer is no. The fraction was two over six, and then it was reduced.
+610|So we repeat the experiment. If we find a half in one run and a third in another, we take the least common multiple of the denominators, which is six. At the end we multiply the two factors, and know that the answer is right.
+701|What do we want now? We want to read the first experiment again.
+702|The ordinary computer chooses the base, extracts the denominator, and finds the greatest common divisor. The quantum computer does one thing: it reads an angle of the multiplication gate.
+703|The outcome two means a quarter, and six means three quarters. The denominator is four, which is the right step. The two together appeared in fifty-one of every hundred runs.
+704|Zero tells us nothing useful. And four means a half, so we guess that the step is two. We test it, and find that it does not bring us back to one.
+705|If we repeat the experiment eight times, we succeed in more than ninety-nine of every hundred cases. The researchers tried five bases: two, seven, eight, eleven and thirteen.
+706|Let us be fair. Experiments on small numbers can deceive us. If we know the two factors beforehand, we choose a base whose step is two, and the circuit becomes very easy.
+707|In 2013, three researchers did this on purpose with huge numbers. All they needed was a coin to toss! They said: do not look at the size of the number, look at the length of the step.
+708|In Innsbruck the researchers did not use the answer to build the circuit. That is why we can make it larger. But every multiplication needs many gates, and that is the subject of the next lecture.
+801|What do we want now? We want to compare with an ordinary computer, in a fair way.
+802|An ordinary computer can look for the step too. It multiplies and counts until it is back at one. But the ring is long. For a number of thirty-two bits it usually has about two hundred million places.
+803|And Shor's circuit needs only sixty-four multiplications. Every two extra bits in the number make the ring about four times longer, and add only four multiplications to the circuit.
+804|And what is the source of the gain? Superposition puts all values of x into the circuit together. But that is not enough, for the measurement gives one number. Interference is what makes this number carry the mark of the whole ring.
+805|But counting is not the best that an ordinary computer can do. There are much faster ways, and with them the number of 260 digits was factored. Even so, their time grows faster than any power of the number of bits.
+806|The number of Shor's gates grows roughly like the cube of the number of bits. If the bits double, the work becomes eight times larger. That is a lot, but it is possible.
+807|And we say it honestly: nobody has proved that an ordinary computer cannot do it. We only know that nobody has found a fast way, in long years of research.
+901|What do we want now? We want to test what we wrote, with programs that nobody tells the step.
+902|The first program runs the whole algorithm. We gave it fifty-three numbers, the largest of them 299. It always found the two factors, after three measurements of the quantum device on average.
+903|The second tried all the bases for about four hundred numbers. The share of bases that succeed was never less than one half, as Shor proved, and its average is sixty-nine of every hundred.
+904|The third tested the continued fraction. When the number of possible outcomes was larger than N squared, it was never wrong. When we took away two counting qubits, it was wrong in about thirty of every hundred cases.
+905|The fourth runs the five ions: a controlled multiplication, then a measurement, then a decision. The same four numbers appeared. After eight runs it succeeded in more than ninety-nine of every hundred cases.
+951|This is the whole board. In it are three ideas that we want to stay with you.
+952|First: to factor a number is to find a step. Its meaning: the remainders go round a ring, and the middle of the ring separates the two factors.
+953|Second: the angles of the multiplication gate are fractions, and the step is their denominator. Their physical meaning: these are the modes of a wave on a ring, and the wave meets itself after every turn.
+954|Third: we do not need to know the eigenstate. The physical meaning: all the modes are in the number one, just as one knock sets all the tones of the bell going.
+955|And we return to the ledger of debts. We paid two: we found a useful function that repeats, and extracted the step from the fraction. The new debt: how do we build the multiplication gate from small gates? And how many qubits does a real lock need?
+957|Answer from memory. Why do we start with the number one?
+958|Because we do not know the eigenstates. The number one is a superposition of them all, so the measurement gives us one of their angles.
+959|And why do we not apply the gate a billion times?
+960|Because repeated multiplication is one multiplication by another number. And we find that number by squaring on an ordinary computer.
+961|The papers of today are three. The first is Shor's paper. The second is the Innsbruck experiment. The third warns of experiments that know the answer beforehand.
+962|In the next lecture we build the multiplication gate from addition gates, and compute the size of the device that opens a real lock.
+963|Until we meet again.
