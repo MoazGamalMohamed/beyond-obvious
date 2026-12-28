@@ -19,7 +19,7 @@ const onebit = () => {
 };
 // ---- 606: magnetic resonance imaging ----
 const hosp = () => {
-  const t = B.T, a = fade('606', 'w7'), s = fade('606', 'w11'), c = q('606', 'w18', 1.2), T = t - at('606'); page(P6, A`الكرة نفسها في المستشفى`); mri(430, 560, a); alpha(s, () => { ball({ at: [1010, 470], R: 200, az: .4, el: .27, disc: .4, a: s, arrows: [st(S2(1.05, T * 2.4), { w: 1.4 })], arcs: [{ f: u => S2(1.05, T * 2.4 - 2.4 * (1 - u)), c: K.y, w: .018, fade: .8 }] }); }); if (c > 0) line(Array.from({ length: 161 }, (_, i) => { const u = i / 160; return [780 + 460 * u, 820 - 56 * Math.exp(-1.6 * u) * Math.cos(u * 34 - T * 6)]; }), { c: PHC, w: 7, p: c });
+  const t = B.T, a = fade('606', 'w7'), s = fade('606', 'w11'), c = q('606', 'w18', 1.2), T = t - at('606'); page(P6, A`الكرة نفسها في المستشفى`); mri(430, 560, a); alpha(s, () => { ball({ at: [1010, 470], R: 200, az: .4, el: .27, disc: .4, a: s, arrows: [st(S2(1.05, -T * 2.4), { w: 1.4 })], arcs: [{ f: u => S2(1.05, -T * 2.4 + 2.4 * (1 - u)), c: K.y, w: .018, fade: .8 }] }); }); if (c > 0) line(Array.from({ length: 161 }, (_, i) => { const u = i / 160; return [780 + 460 * u, 820 - 56 * Math.exp(-1.6 * u) * Math.cos(u * 34 - T * 6)]; }), { c: PHC, w: 7, p: c });
   wr(A`يدير العزم المغناطيسيّ`, 1840, 330, 88, '606', 'w9', { c: K.y }); wr(A`لنوى الهيدروجين`, 1840, 460, 88, '606', 'w13'); wr(A`ثمّ يلتقط إشارتها`, 1840, 600, 84, '606', 'w17', { c: PHC }); wr(A`التصوير بالرنين المغناطيسيّ`, 1840, 880, 76, '606', 'w27', { c: K.y }); wr(M`\mathrm{magnetic\ resonance\ imaging}`, 1840, 1000, 70, '9606', 0, { al: 'r', c: K.c });
 };
 // ---- 607: one sphere for three things ----
