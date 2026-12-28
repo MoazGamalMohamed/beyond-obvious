@@ -1,0 +1,96 @@
+1|In front of us is a chest with eight drawers. In one of the drawers there is a key.
+2|In lecture nineteen, Grover's algorithm looked for it with only two steps. It succeeded in about ninety-five of every hundred runs.
+3|But it fails in the other runs. So can we succeed always, and with two steps again?
+4|This is the seventh session for solving problems, with ten problems on lectures nineteen and twenty. Five on the search, four on counting and walking, and the last one answers the question of the chest.
+5|The rule is the same as before: after every question, pause the video and try to solve it on paper. Then continue, and compare your solution with ours.
+101|Problem one. We look for the key in the ordinary way. We open three of the eight drawers. If we do not find it, we guess one of the others.
+102|So what is the probability of success? And how many drawers do we open to reach seventy-eight of every hundred, as Grover's algorithm did with one step?
+103|The solution. The key is in any drawer with the same probability. So the probability that it is in the three that we opened is three eighths.
+104|And if we do not find it, five drawers are left. The guess succeeds in one fifth of these cases. And one fifth of five eighths is one eighth.
+105|The sum is four eighths, that is one half. So a guess is like opening a fourth drawer.
+106|Now the second question. Every drawer adds one eighth. Five drawers and then a guess: six eighths, that is seventy-five of a hundred. This is not enough.
+107|Six drawers and then a guess: seven eighths, that is more than eighty-seven of a hundred. So we need six drawers, and for Grover one step is enough.
+108|The gist of the problem: in the ordinary search every attempt adds the same probability. So the success grows along a straight line.
+201|Problem two. We have sixteen drawers and one key. The amplitude of every drawer at the start is one quarter. We take this quarter as the unit of length, so every amplitude becomes one.
+202|So what is the amplitude of the wanted drawer after one step? And how many steps do we choose to make the success as large as possible?
+203|The solution. The black box turns the sign of the wanted one. So the sum of the amplitudes is fifteen minus one, that is fourteen. And the mean is seven eighths.
+204|Then we reflect about the mean: twice the mean minus the amplitude. For the empty drawers: seven quarters minus one, that is three quarters. For the wanted one: seven quarters plus one, that is eleven quarters.
+205|We square this amplitude and divide by sixteen. So we succeed in forty-seven of every hundred runs.
+206|For the number of steps we use the angle. The sine of theta is one quarter, so theta is about fourteen and a half degrees. And every step adds twice that, twenty-nine degrees.
+207|After two steps we reach seventy-two degrees. After three, a hundred and one. After four, a hundred and thirty. Three steps come closest to ninety, and we succeed in ninety-six of a hundred.
+208|The gist of the problem: for one step we reflect about the mean. For many steps we add the angles.
+301|Problem three. There are many keys in the chest. We try three cases: the keys are in a quarter of the drawers, then in half of them, then in three quarters of them.
+302|So what is the probability of success after one step in each case? And when does the step harm us?
+303|The solution. The square of the sine of theta is the share of the keys. With a quarter, theta is thirty degrees. After one step the angle becomes three times as large, that is ninety. So we always succeed.
+304|With one half, theta is forty-five. Three times that is a hundred and thirty-five. So the probability stays one half, as it was. Here the step neither helps nor harms.
+305|With three quarters, theta is sixty. Three times that is a hundred and eighty. The vector has come back to the horizontal axis, and the probability of success is zero!
+306|If we had opened a random drawer, we would have succeeded in three quarters of the runs. So here the step harmed us.
+307|The remedy is to add as many empty drawers as there are drawers, and this is one qubit. The share becomes three eighths. After one step we succeed in eighty-four of a hundred.
+308|The gist of the problem: a step is a rotation, not always an improvement. So we compute the angle before we turn.
+401|Problem four. In front of us are one thousand and twenty-four drawers, and we do not know the number of the keys. So we do not know when to stop.
+402|That is why we choose the number of steps at random, from zero to thirty-one. Then we measure and check the outcome. If we failed, we do everything again from the start.
+403|We assume that there is one key in them. In how many of every hundred runs do we succeed? And how many steps do we need on average?
+404|The solution. We draw the probability of success against the number of steps. It rises from zero to one at twenty-five steps, then it falls.
+405|If we choose the number at random, we succeed with the average of all these points. That is about sixty of a hundred.
+406|We divide one by six tenths. So on average we need one attempt and seven tenths. Each attempt has fifteen and a half steps. Together that is about twenty-six steps.
+407|If we had known from the start that there is one key, we would have needed twenty-five. The difference is very small. And if there are more keys, the average stays close to one half.
+408|The gist of the problem: if we do not know when to stop, we choose the number of steps at random and check the outcome.
+501|Problem five. A company says that its quantum device finds one key among a million million drawers, and that it uses the black box only ten thousand times.
+502|So what is the largest probability of success that quantum mechanics allows? And what do we conclude if the device succeeds every time?
+503|The solution. The amplitude of the wanted one at the start is one over the square root of the number of drawers, that is one in a million.
+504|Every use of the box adds at most twice that. After ten thousand uses it reaches twenty thousand in a million, that is two in a hundred.
+505|The probability is the square of the amplitude: four in every ten thousand. And Zalka proved that no algorithm can do better than Grover's.
+506|The ordinary search with ten thousand attempts succeeds once in every hundred million. So the gain is large, but it is not enough for this company.
+507|To succeed almost every time we need about eight hundred thousand uses. So if the device of the company always succeeds, there is a pattern in its list that the device uses. It is not a black box.
+508|The gist of the problem: we multiply the number of uses by two, divide by the square root of the number of drawers, then square. So we know whether the promise is possible.
+601|Problem six. We go on to quantum counting. We have two hundred and fifty-six drawers with sixteen keys in them. The circuit has four qubits for counting.
+602|So which numbers does the circuit give us? And what happens if we add three qubits?
+603|The solution. The share of the keys is one sixteenth. So the sine of theta is one quarter. Every step turns by twice theta, that is twenty-nine degrees.
+604|Four qubits divide the circle into sixteen parts, each of twenty-two and a half degrees. So our angle falls between the first mark and the second.
+605|We compute what every mark says. The first means about ten keys, and the second about thirty-seven. These are the two nearest numbers on this scale!
+606|With seven qubits we divide the circle into a hundred and twenty-eight parts. The angle falls near the tenth mark. It means fifteen keys. Now the error is one key.
+607|But we used the box a hundred and twenty-seven times, and this is half the number of drawers. So quantum counting does not gain much with a short list. Its gain shows with long lists.
+608|The gist of the problem: every new qubit makes the scale twice as fine, and needs twice as many steps.
+701|Problem seven. We asked a thousand persons about a proposal, and about half of them agreed. We want to know the share of those who agree in the whole country.
+702|So what is the error of this share? How many persons do we ask to bring it down to one in a thousand? And how many attempts does quantum counting need for the same accuracy?
+703|The solution. We multiply the share of those who agree by the share of the others, divide by the number of persons, then take the root. This is the standard deviation.
+704|The two shares are one half and one half. So the error is one half over the root of a thousand, that is about sixteen in a thousand.
+705|We want one in a thousand, about sixteen times smaller. The root means that the number grows with the square of that. So we ask two hundred and fifty thousand persons!
+706|In quantum counting the error is not larger than pi over T when the share is one half. So about three thousand one hundred attempts are enough.
+707|But this does not help with people. Quantum counting needs a box that we run on a superposition, that is, a program that computes every answer. And a person is not a program.
+708|The gist of the problem: for an error ten times smaller we need a hundred times as many questions, or ten times as many quantum steps.
+801|Problem eight. We go back to the quantum walk. We started from place zero and the direction zero. And these are the amplitudes after three steps.
+802|So what is the probability of every place after the fourth step? And why does the shape lean to the right?
+803|The solution. We start with place one, because it has two amplitudes: two to the right and one to the left. The Hadamard gate puts their sum into the right and their difference into the left. So we find three and one.
+804|In the other places there is one amplitude. The Hadamard gate divides it equally between the two directions. Then the shift moves every part by one place.
+805|We square the amplitudes. At place two we find ten of sixteen. At zero two, and at minus two the same. And at each end one.
+806|The coin gives another shape: the largest probability is in the middle, six of sixteen, and the mean place is zero. In the quantum walk the mean place is one.
+807|The cause of the lean is the start. We started with the direction right alone, so the amplitudes gather on the right. If we start with a balanced superposition of the two directions, the shape becomes symmetric.
+808|The gist of the problem: in every step we add the amplitudes with their signs. We take the square only at the end.
+901|Problem nine. This is a small maze: two trees, each of height three. In it is a person who chooses the doors at random. Just now they have crossed the middle of the maze, from column three to column four.
+902|So what is the probability that they reach the exit before they come back to column three? And what does it become if the height is thirty?
+903|The solution. Every room after the middle has three doors: one door toward the exit, and two doors backward.
+904|For every column we write the probability of arriving. At column three it is zero, and at the exit it is one. And because two doors take them back and one takes them forward, the difference doubles from one column to the next.
+905|So the differences are like one, two, four and eight, and their sum is fifteen. Then from column four the person arrives with probability one in fifteen.
+906|With height thirty we have thirty-one differences, and their sum is more than two billion. So the person arrives once in every two billion times that they cross the middle!
+907|The quantum particle sees a row of columns and crosses it like a wave. Its time of arrival grows with the height along a straight line.
+908|The gist of the problem: every new column divides the probability of arriving by about two. So whoever walks at random gets lost in long mazes.
+931|Problem ten, and in it we go back to the chest. Eight drawers and one key. The angle at the start is about twenty-one degrees. After two steps we go a little beyond ninety.
+932|So how do we change the start in order to succeed always after two steps?
+933|The solution. After two steps we are at five times theta. We want exactly ninety degrees. So we need a theta of eighteen degrees.
+934|This is smaller than our angle. So we have to make the amplitude of the wanted one at the start smaller! Its probability was twelve and a half in a hundred. We want nine and a half.
+935|So we add one qubit and turn it until the probability of one in it is seventy-six in a hundred. And we change what we want: the drawer of the key, together with a one in this qubit.
+936|So we multiply the two probabilities: twelve and a half, times seventy-six in a hundred. We find nine and a half. The angle has become eighteen degrees.
+937|The two steps are as they were: the box, then the reflection about the new start. From eighteen, to fifty-four, to exactly ninety. We succeeded always!
+938|The gist of the problem: we can always make the angle at the start smaller. So we choose a number of steps that goes a little beyond ninety, then we make the angle smaller until we stop right there.
+961|And we test our solutions with the computer. Every program does the problem again step by step, by counting or with the gates, and it does not use the laws that we used.
+962|Our calculation is in the first column, and the result of the computer in the second. They agree in all the problems.
+963|We go back to the chest. We found the key every time, because we stopped the rotation exactly at the axis.
+964|This is on paper. In real devices every gate has a small error. That is why the experiment with the ions succeeded in forty-four of a hundred instead of seventy-eight.
+966|And we take with us four ideas that we use in other problems. The first: we draw the state as a vector in a plane, so the number of steps becomes a calculation of angles.
+967|The second: if the angle does not suit us, we change the start. One qubit is enough for that.
+968|The third: when we hear a big promise, we compare it with the bound of the square root. Then we ask: is there a pattern in the problem?
+969|And the fourth: we add the amplitudes first, then we take the square. Whoever adds the probabilities finds the coin.
+970|In the notes of the two lectures there are sixteen problems, each with its full solution. Solve what you can, then compare.
+971|And in lecture twenty-one we enter the laboratory. We build an electric circuit from a superconducting metal. So how does this circuit become a qubit?
+972|Until our next meeting.

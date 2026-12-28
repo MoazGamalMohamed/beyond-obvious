@@ -1,0 +1,29 @@
+title | مسائل محلولة 7: بحث لا يفشل أبدًا | Solved problems 7: a search that never fails
+question | ثمانية أدراج ومفتاح واحد. تجده خوارزميّة غروفر بخطوتين في نحو 95 من كلّ 100 مرّة. فهل نستطيع أن ننجح دائمًا، وبخطوتين أيضًا؟ | Eight drawers and one key. Grover's algorithm finds it with two steps in about 95 of every 100 runs. Can we succeed always, and with two steps again?
+lectures | 19 20
+needs | المحاضرتان التاسعة عشرة والعشرون | Lectures 19 and 20
+result | في ستّة عشر درجًا أفضل عدد من الخطوات ثلاث، والنجاح 96 من 100؛ والخطوة الرابعة تنزل به إلى 58 | With sixteen drawers the best number of steps is three, with 96 successes in 100; a fourth step brings it down to 58
+result | إذا كانت المفاتيح في ثلاثة أرباع الأدراج، فإنّ خطوة واحدة تجعل احتمال النجاح صفرًا | If three quarters of the drawers hold a key, one step makes the probability of success zero
+result | إذا لم نعرف عدد المفاتيح، يكفي عدد عشوائيّ من الخطوات: 26 خطوة في المتوسّط بدل 25 | If the number of keys is not known, a random number of steps is enough: 26 steps on average instead of 25
+result | بحث بين 10^12 درج بعشرة آلاف استعمال للصندوق الأسود لا ينجح أكثر من 4 مرّات من كلّ 10 000 | A search among 10^12 drawers with ten thousand uses of the black box succeeds at most 4 times in 10 000
+result | لخطأ أصغر عشر مرّات: مئة ضعف من الأسئلة، أو عشرة أضعاف من الخطوات الكمّيّة | For an error ten times smaller: a hundred times as many questions, or ten times as many quantum steps
+result | من يمشي عشوائيًّا في متاهة ارتفاعها 30 يصل من وسطها إلى المخرج مرّة من كلّ ملياري مرّة | Whoever walks at random in a maze of height 30 gets from its middle to the exit once in two billion times
+result | كيوبت واحد إضافيّ يصغّر زاوية البداية إلى 18 درجة، فتنجح خطوتان دائمًا | One more qubit makes the angle at the start 18 degrees, and two steps always succeed
+code | برنامج يختبر الأجوبة العشرة من غير أن يستعمل قوانين الحلول: بالعدّ، وبألعاب عشوائيّة، وبتطبيق البوّابات واحدة بعد الأخرى | A program that tests the ten answers without the formulas of the solutions: by counting, by random games, and by applying the gates one after another
+chapter | ثمانية أدراج ومفتاح | Eight drawers and a key
+chapter | نفتح ثمّ نخمّن | 1. We open, then guess
+chapter | ستّة عشر درجًا | 2. Sixteen drawers
+chapter | مفاتيح كثيرة | 3. Many keys
+chapter | لا نعرف كم مفتاحًا | 4. We do not know how many keys
+chapter | شركة تعد بالكثير | 5. A company that promises too much
+chapter | نعدّ ستّة عشر مفتاحًا | 6. We count sixteen keys
+chapter | استطلاع رأي | 7. An opinion poll
+chapter | الخطوة الرابعة | 8. The fourth step
+chapter | ضائع في المتاهة | 9. Lost in the maze
+chapter | ننجح دائمًا | 10. We always succeed
+chapter | ماذا بقي معنا؟ | What stays with us
+ref | M. Boyer, G. Brassard, P. Høyer, A. Tapp, Tight bounds on quantum searching, Fortschr. Phys. 46, 493 (1998). | https://arxiv.org/abs/quant-ph/9605034
+ref | C. Zalka, Grover's quantum searching algorithm is optimal, Phys. Rev. A 60, 2746 (1999). | https://arxiv.org/abs/quant-ph/9711070
+ref | G. Brassard, P. Høyer, M. Mosca, A. Tapp, Quantum amplitude amplification and estimation, Contemp. Math. 305, 53 (2002). | https://arxiv.org/abs/quant-ph/0005055
+ref | A. M. Childs, R. Cleve, E. Deotto, E. Farhi, S. Gutmann, D. A. Spielman, Exponential algorithmic speedup by a quantum walk, Proc. 35th ACM STOC, 59 (2003). | https://arxiv.org/abs/quant-ph/0209131
+ref | C. Figgatt et al., Complete 3-qubit Grover search on a programmable quantum computer, Nature Commun. 8, 1918 (2017). | https://arxiv.org/abs/1703.10535

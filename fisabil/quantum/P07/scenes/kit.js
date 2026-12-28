@@ -3,7 +3,7 @@ import * as B from 'board'; import { K, M, A, put, line, arrow, dot, ring, arc, 
 export * from '../../P06/scenes/kit.js'; export { key2, drawers, amps, plane2, ang, bbx, sinP, plotBox, vec, TGT, OTH, MEAN, BOX, VEC, ANG, BAD, GREY, QMK } from '../../Q19/scenes/kit.js'; export { man, places, pb as bars, MZ, mzP, maze2, LINE, frameAt, RW, RGT, LFT } from '../../Q20/scenes/kit.js';
 import { TGT, OTH, GREY, plane2, ang } from '../../Q19/scenes/kit.js';
 export const TT = [null, A`نفتح ثمّ نخمّن`, A`ستّة عشر درجًا`, A`مفاتيح كثيرة`, A`لا نعرف كم مفتاحًا`, A`شركة تعد بالكثير`, A`نعدّ ستّة عشر مفتاحًا`, A`استطلاع رأي`, A`الخطوة الرابعة`, A`ضائع في المتاهة`, A`ننجح دائمًا`];
-export const pb = (n, i = -1) => { B.board(); badge(n, 1806, 54, 34); put(TT[n], 1754, n === 10 ? 84 : 76, n === 10 ? 44 : 52, { c: K.y }); TAB.forEach((m, k) => htab(TX(k), 26, 164, m, k === i ? 1 : k < i ? 2 : 0)); line([[66, 104], [1850, 104]], { c: K.d, w: 1.5, a: .7 }); };
+export const pb = (n, i = -1) => { B.board(); badge(n, 1806, 54, 34); put(TT[n], 1754, n === 10 || n === 1 ? 84 : 76, n === 10 ? 44 : n === 1 ? 48 : 52, { c: K.y }); TAB.forEach((m, k) => htab(TX(k), 26, 164, m, k === i ? 1 : k < i ? 2 : 0)); line([[66, 104], [1850, 104]], { c: K.d, w: 1.5, a: .7 }); };
 export const gist = (n, id) => { pb(n, 3); wr(A`خلاصة المسألة`, 1840, 250, 104, id, 0, { c: K.y }); };
 export const DEG = PI / 180, KEYC = '#ffc64a', WOOD = '#8a5530', DRW = '#4a5f6b';
 // a mark on a drawer that is only guessed
