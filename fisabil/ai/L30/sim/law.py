@@ -1,8 +1,8 @@
 """law.py LIB.npz OUT.json : Lecture 30, part 2. How many words does a question need, to point at one page of the library?
-A page is drawn, and m of its different words, by lot. A word w that is found in n_w OTHER pages of the N carries the surprise s_w = ln(N / n_w) (a word of every page: 0).
+A page is drawn, and m of its different words, at random. A word w that is found in n_w OTHER pages of the N carries the surprise s_w = ln(N / n_w) (a word of every page: 0).
 If the words fall into the pages independently of each other, the number of other pages that hold all m words is a Poisson number with the mean N exp(-sum of s_w) = exp(-x),
     x = sum of s_w - ln N,        chance that the page is the only one:  P = exp(-exp(-x)).
-Every N and every m must fall on this one curve. Checked twice: with the words of the library thrown into the pages by lot (independent words), and with the real pages."""
+Every N and every m must fall on this one curve. Checked twice: with the words of the library thrown into the pages at random (independent words), and with the real pages."""
 import json, sys, time
 import numpy as np
 D = np.load(sys.argv[1]); W, S = D['words'], D['start']; G = np.random.default_rng(1); own = int(D['own']); t0 = time.time()

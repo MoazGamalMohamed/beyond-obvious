@@ -1,5 +1,5 @@
 """run_all.py: the whole computer part of Lecture 30 in one run: a library of the Arabic Wikipedia, the law of words, search by words, by vectors and by both, how much one vector carries,
-a machine that learns to read, a machine that learns when to ask, the geometry of four numbers, figures, written notes.
+a model that learns to read, a model that learns when to ask, the geometry of four numbers, figures, written notes.
    python run_all.py [OUT]            everything, about an hour and a half on four cores (430 MB of texts are brought once from their sources)
    python run_all.py [OUT] stored     no training: figures and notes from the full results kept in the folder results
    python sim/engine.py FOLDER "QUESTION"     the small Arabic search engine alone, on your own .txt files; it needs nothing but Python
@@ -8,8 +8,8 @@ To change the experiment, change the numbers named in CODE_README.md and run thi
 Needs Python 3 with numpy, scipy, torch, matplotlib, pyarrow. The PDF also needs XeLaTeX; without it this last step is skipped."""
 import json, os, shutil, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); args = [a for a in sys.argv[1:] if a != 'stored']; stored = 'stored' in sys.argv; OUT = os.path.abspath(args[0] if args else 'out'); os.makedirs(OUT, exist_ok=True)
-for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ.setdefault(v, '1')             # small machines: one core for each program, several programs side by side
-CORES, WORLDS = 4, 4                                # programs at the same time; worlds for the machine that learns when to ask
+for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS'): os.environ.setdefault(v, '1')             # small models: one core for each program, several programs side by side
+CORES, WORLDS = 4, 4                                # programs at the same time; independent data sets (seeds) for the model that learns when to ask
 SIM = lambda n: os.path.join(HERE, 'sim', n); IN = lambda n: os.path.join(OUT, n); J = lambda n: json.load(open(IN(n + '.json'))); py = sys.executable; KEEP = ('law', 'search', 'ranks', 'merge', 'wall', 'reader', 'calls', 'curve')
 
 

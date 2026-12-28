@@ -1,8 +1,8 @@
-"""calls.py OUT.json [SEED] [STEPS] : Lecture 30, part 4. A machine that learns by itself when to ask the library.
-The world of Lecture 28: 4000 people, 12 months of birth, people are mentioned with rates 1/i^1.1. The first text has 12 000 sentences; the machine learns them by heart as far as it can.
+"""calls.py OUT.json [SEED] [STEPS] : Lecture 30, part 4. A model that learns by itself when to ask the library.
+The birthday data of Lecture 28: 4000 people, 12 months of birth, people are mentioned with rates 1/i^1.1. The first text has 12 000 sentences; the model learns them by heart as far as it can.
 It also learns to use an answer that comes from outside: lines «name, SEARCH, month, ANSWER, month» about other people whose month is drawn again every time.
-Then the rule of Toolformer (Schick et al. 2023). Read 12 000 new sentences. For each one ask: how surprised is the machine by the month without the library (s0), and with the library's answer in front of it (s1)?
-The call is written into the text only if s0 - s1 >= 1. The machine learns this text, and with it the decision: SEARCH or ANSWER.
+Then the rule of Toolformer (Schick et al. 2023). Read 12 000 new sentences. For each one ask: how surprised is the model by the month without the library (s0), and with the library's answer in front of it (s1)?
+The call is written into the text only if s0 - s1 >= 1. The model learns this text, and with it the decision: SEARCH or ANSWER.
 Test: 6000 new questions. How often does it search, for people it met 0, 1, 2 ... times? How many answers are right?"""
 import json, math, sys, time, numpy as np, torch, torch.nn.functional as F
 from gpt import GPT
@@ -10,7 +10,7 @@ SEED, STEPS = (int(sys.argv[i]) if len(sys.argv) > i else d for i, d in ((2, 0),
 torch.set_num_threads(1); torch.manual_seed(SEED); g = np.random.default_rng(SEED); M, X, N, S = 4000, 1000, 12000, 1.1; BORN = M + X; ASK, SEARCH, ANSWER, V = BORN + 12, BORN + 13, BORN + 14, BORN + 15
 month = g.integers(0, 12, M); lam = 1 / np.arange(1, M + 1) ** S; lam /= lam.sum(); who = g.choice(M, N, p=lam); cnt = np.bincount(who, minlength=M); fresh = g.choice(M, N, p=lam); seen2 = cnt + np.bincount(fresh, minlength=M); test = g.choice(M, 6000, p=lam)
 plain = lambda a, b: np.stack([np.full(len(a), ASK), a, np.full(len(a), ANSWER), b + BORN, np.full(len(a), -1), np.full(len(a), -1)], 1); call = lambda a, b: np.stack([np.full(len(a), ASK), a, np.full(len(a), SEARCH), b + BORN, np.full(len(a), ANSWER), b + BORN], 1)
-f = GPT(V, 6, 64, 4, 2); f.read = lambda A: f.last(A) @ f.words.weight[BORN:].T; t0 = time.time()      # it never has to say a name: scores only for the 12 months, SEARCH and ANSWER
+f = GPT(V, 6, 64, 4, 2); f.scores = lambda A: f.last(A) @ f.embedding.weight[BORN:].T; t0 = time.time()      # it never has to say a name: scores only for the 12 months, SEARCH and ANSWER
 
 
 def loss(x, decide):

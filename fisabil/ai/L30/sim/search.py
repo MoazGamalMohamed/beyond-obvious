@@ -9,9 +9,9 @@ import numpy as np, torch, torch.nn.functional as F, scipy.sparse as sp
 torch.manual_seed(0); G = np.random.default_rng(0); t0 = time.time(); D = np.load(sys.argv[1]); W, S, QW, QS, gold, ntr, own = (D[k] for k in ('words', 'start', 'qwords', 'qstart', 'gold', 'n_train', 'own')); ntr, own = int(ntr), int(own)
 first = json.load(open(sys.argv[2])); M, V = len(S) - 1, len(first); test = np.arange(ntr, len(gold)); NS = [2 ** k for k in range(8, 19)]
 sys.path.insert(0, __file__.rsplit('/', 1)[0]); from library import stem
-# the order in which pages enter the library: the pages that answer the test questions first, then the others by lot. The library of N pages = the first N of this order
+# the order in which pages enter the library: the pages that answer the test questions first, then the others at random. The library of N pages = the first N of this order
 tg = np.unique(gold[test]); rest = np.setdiff1d(np.arange(M), tg); G.shuffle(rest); order = np.concatenate([tg, rest]); rank = np.empty(M, int); rank[order] = np.arange(M)
-# for a small library (N < number of right pages) every question brings its own page: wrong pages are taken from the pages by lot, so N counts the right page and N - 1 others
+# for a small library (N < number of right pages) every question brings its own page: wrong pages are taken from the pages at random, so N counts the right page and N - 1 others
 others = rest
 
 
@@ -53,19 +53,19 @@ def all_pages(f):
     with torch.no_grad(): return torch.cat([f.text(*bag(W, S, range(a, min(a + 4096, M))), f.P) for a in range(0, M, 4096)])
 
 
-def by_arrows(f):
+def by_vectors(f):
     P = all_pages(f)
     def score(q):
         with torch.no_grad(): return (f.text(*bag(QW, QS, q), f.Q) @ P.T).numpy()
     return score, P
 
 
-torch.set_num_threads(1); f = Two(); s0, _ = by_arrows(f); out['raw'] = find(s0, 'raw'); opt = torch.optim.Adam([dict(params=[f.E], lr=3e-3), dict(params=[f.g], lr=3e-2), dict(params=[*f.Q.parameters(), *f.P.parameters(), f.t], lr=1e-3)]); out['loss'] = []; B = 256
+torch.set_num_threads(1); f = Two(); s0, _ = by_vectors(f); out['raw'] = find(s0, 'raw'); opt = torch.optim.Adam([dict(params=[f.E], lr=3e-3), dict(params=[f.g], lr=3e-2), dict(params=[*f.Q.parameters(), *f.P.parameters(), f.t], lr=1e-3)]); out['loss'] = []; B = 256
 for ep in range(12):
     p = G.permutation(ntr); tot = 0
     for a in range(0, ntr - B + 1, B):
         q = p[a:a + B]; pg = gold[q]; s = f.text(*bag(QW, QS, q), f.Q) @ f.text(*bag(W, S, pg), f.P).T * f.t.exp(); same = torch.tensor(pg[:, None] == pg[None]) & ~torch.eye(B, dtype=torch.bool); l = F.cross_entropy(s.masked_fill(same, -1e9), torch.arange(B)); opt.zero_grad(); l.backward(); opt.step(); tot += float(l.detach())
     out['loss'].append(tot / (ntr // B)); print(f'{time.time() - t0:4.0f} s round {ep + 1}: surprise {out["loss"][-1]:.3f}, scale {float(f.t.exp().detach()):.1f}', flush=True)
-s1, P = by_arrows(f); out['arrows'] = find(s1, 'arrows')
+s1, P = by_vectors(f); out['vectors'] = find(s1, 'vectors')
 def z_(s): return (s - s.mean(1, keepdims=True)) / s.std(1, keepdims=True)
 out['both'] = find(lambda q: z_(by_words(Y, q)) + z_(s1(q)), 'both'); json.dump(out, open(sys.argv[5], 'w')); torch.save(dict(f=f.state_dict(), P=P), sys.argv[5].replace('.json', '.pt'))

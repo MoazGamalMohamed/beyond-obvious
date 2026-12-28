@@ -1,9 +1,9 @@
-"""wall.py OUT.json : Lecture 30, part 3. How much can one vector carry? Checked with vectors drawn by lot, without any text.
-A fact is a vector of length 1 in d dimensions, drawn by lot. The vector of a page with m facts is the direction of their sum. The question is one of the facts.
+"""wall.py OUT.json : Lecture 30, part 3. How much can one vector carry? Checked with vectors drawn at random, without any text.
+A fact is a vector of length 1 in d dimensions, drawn at random. The vector of a page with m facts is the direction of their sum. The question is one of the facts.
   the right page answers with about  1/sqrt(m)      (its other facts share the vector)
   a wrong page answers with a number of mean 0 and spread 1/sqrt(d); the loudest of N wrong pages reaches about sqrt(2 ln N / d)
   so the right page is heard as long as      m < m* = d / (2 ln N).
-Exact chance: the mean of F(s)^N over the answers s of the right page; F(s) = the chance that a vector drawn by lot answers less than s, 1 - I_{1-s^2}((d-1)/2, 1/2) / 2 for s > 0
+Exact chance: the mean of F(s)^N over the answers s of the right page; F(s) = the chance that a vector drawn at random answers less than s, 1 - I_{1-s^2}((d-1)/2, 1/2) / 2 for s > 0
 (the share of the sphere outside a cap; I = regularized incomplete beta function)."""
 import json, sys, math, numpy as np
 from scipy.special import betainc

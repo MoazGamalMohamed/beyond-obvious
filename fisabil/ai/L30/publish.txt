@@ -1,8 +1,8 @@
 # Lecture 30, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
 TITLE: كيف يعرف النموذج ما لم يتعلّمه؟ البحث والأدوات وحقن الأوامر | الذكاء الاصطناعي من الصفر، المحاضرة 30
-TITLE (en): How does a model know what it never learned? Search, tools and prompt injection | AI from Zero, Lecture 30 (in Arabic)
+TITLE (en): How does a model know what it never learned? Search and tools | AI from Zero, Lecture 30 (in Arabic)
 
-تجمّدت أوزانه يوم انتهى تدريبه. ثمّ غيّر الباحثون المكتبة التي يبحث فيها، فتغيّر ما يعرفه، ولم يتغيّر فيه وزن واحد. فأين كانت معرفته؟ في هذه المحاضرة نبني آلة لا تعرف أحدًا، ونعلّمها القراءة وحدها. ونبرهن كم كلمة تكفي لنجد صفحة واحدة بين ملايين الصفحات، وكم حقيقة يحمل السهم الواحد قبل أن تضيع في الضجيج، ونمتحن ذلك في مكتبة من ربع مليون صفحة عربيّة بأسئلة كتبها ناس. ثمّ نعلّم الآلة متى تسأل، ولا معلّم لها إلّا المفاجأة. ونختم بأخطر سؤال: ماذا لو أمرتها الصفحة؟
+تجمّدت أوزان النموذج يوم انتهى تدريبه. ثمّ غيّر الباحثون المكتبة التي يبحث فيها، فتغيّر ما يعرفه، ولم يتغيّر فيه وزن واحد. فأين كانت معرفته؟ في هذه المحاضرة نبني نموذجًا لا يعرف أحدًا، ونعلّمه القراءة وحدها. ونبرهن كم كلمة تكفي لنجد صفحة واحدة بين ملايين الصفحات، وكم حقيقة يحمل المتّجه الواحد (vector) قبل أن تضيع في الضجيج، ونمتحن ذلك في مكتبة من ربع مليون صفحة عربيّة بأسئلة كتبها ناس. ثمّ نعلّم النموذج متى يسأل، ولا معلّم له إلّا المفاجأة (surprisal). ونختم بأخطر سؤال: ماذا لو أمرته الصفحة؟
 
 ملفّ المحاضرة، وفيه البراهين كلّها ومحرّك بحث عربيّ صغير كامل، ومسائل مع حلولها: https://fisabilalilm.com/ai/30/
 
@@ -28,7 +28,7 @@ K. Greshake et al., Not what you've signed up for: Compromising Real-World LLM-I
 E. Debenedetti et al., AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents, NeurIPS (2024), arXiv:2406.13352
 E. Debenedetti et al., Defeating Prompt Injections by Design (2025), arXiv:2503.18813
 
-الأسئلة من TyDi QA (رخصة Apache 2.0)، والصفحات من ويكيبيديا العربيّة (رخصة CC BY-SA 4.0). وكلّ عدد عن مكتبتنا وآلاتنا محسوب ببرامج المحاضرة.
+الأسئلة من TyDi QA (رخصة Apache 2.0)، والصفحات من ويكيبيديا العربيّة (رخصة CC BY-SA 4.0). وكلّ عدد عن مكتبتنا ونماذجنا محسوب ببرامج المحاضرة.
 
 الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 

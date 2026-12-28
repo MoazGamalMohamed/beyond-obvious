@@ -10,5 +10,5 @@ for k, i in enumerate(test):
     R.append([int((x >= x[g]).sum()) for x in (b, a, c)])
 R = np.array(R); one = R == 1; print('first:', one.mean(0), 'words not, vectors yes', float((~one[:, 0] & one[:, 1]).mean()), 'words yes, vectors not', float((one[:, 0] & ~one[:, 1]).mean()), 'either', float((one[:, 0] | one[:, 1]).mean()))
 order = np.argsort(R[:, 1] - R[:, 0]); ex = [dict(q=d['question'][ask[k]], answer=d['answers'][ask[k]]['text'][0], title=d['title'][ask[k]], page=d['context'][ask[k]][:300], ranks=R[k].tolist()) for k in range(len(R))]
-json.dump(dict(first=one.mean(0).tolist(), only_arrows=float((~one[:, 0] & one[:, 1]).mean()), only_words=float((one[:, 0] & ~one[:, 1]).mean()), pages=M, ranks=R.tolist(), examples=[ex[k] for k in order[:60]] + [ex[k] for k in order[-40:]],
+json.dump(dict(first=one.mean(0).tolist(), only_vectors=float((~one[:, 0] & one[:, 1]).mean()), only_words=float((one[:, 0] & ~one[:, 1]).mean()), pages=M, ranks=R.tolist(), examples=[ex[k] for k in order[:60]] + [ex[k] for k in order[-40:]],
                heidelberg=dict(q=[e for e in ex if 'هايدلبرغ' in e['q']][0], words={w: [int(n[ix[stem(w.replace('أ', 'ا'))]]), float(np.log(M / n[ix[stem(w.replace('أ', 'ا'))]]))] for w in ('في', 'متى', 'تأسست', 'جامعة', 'هايدلبرغ')})), open(sys.argv[5], 'w'), ensure_ascii=False)

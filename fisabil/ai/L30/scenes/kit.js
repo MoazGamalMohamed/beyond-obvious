@@ -1,16 +1,16 @@
-// kit.js: Lecture 30's logic chain, its colours (question = gold, what comes from outside = blue, search by words = green, search by arrows = purple, both together = white, wrong or lost = red, the machine's own weights = grey) and the drawings its pages share: a page, a bookcase, the library as a square of points
+// kit.js: Lecture 30's logic chain, its colours (question = gold, what comes from outside = blue, search by words = green, search by vectors = purple, both together = white, wrong or lost = red, the model's own weights = grey) and the drawings its pages share: a page, a bookcase, the library as a square of points
 import * as B from 'board'; import { setChain } from 'kit'; import { K, M, A, put, line, dot, rrect, alpha, group, arrow, cl, lerp, rng } from 'board'; import { PAPER } from '../../L17/scenes/kit.js';
 export * from '../../L29/scenes/kit.js';
-import { machine as _machine } from '../../L23/scenes/kit.js';   // named here so that b.sh also prepares the writing inside Lecture 23's drawings
-setChain([A`من خارج الآلة`, A`كلمات السؤال`, A`سهم واحد`, A`الحلقة`, A`هل نصدّق الصفحة؟`]);
+import { model as _model } from '../../L23/scenes/kit.js';   // named here so that b.sh also prepares the writing inside Lecture 23's drawings
+setChain([A`من خارج النموذج`, A`كلمات السؤال`, A`متّجه واحد`, A`الحلقة`, A`هل نصدّق الصفحة؟`]);
 export const OUT = K.c, WOR = K.g, ARR = K.p, TWO = '#f4f1e6', OLD = '#8fa3ad';
 // a page of the library: paper with o.n lines of writing; o.hot = the line that holds the answer (colour o.hc), o.c = colour of the rim, o.s = seed
 export const pg = (x, y, w, h, k = 1, o = {}) => { if (k <= 0) return; const r = rng(o.s ?? 5), n = o.n ?? 6, d = h / (n + 1.2); group(x, y, Math.min(k, 1.04), () => { rrect(-w / 2, -h / 2, w, h, Math.min(10, w * .06), PAPER, { s: o.c || '#b9a878', w: o.c ? 6 : 3 }); for (let i = 0; i < n; i++) { const L = w * .8 * (i === n - 1 ? .55 : .84 + .16 * r()), b = -h / 2 + (i + 1.1) * d, hot = i === o.hot; line([[w * .4, b], [w * .4 - L, b]], { c: hot ? o.hc || '#d08a00' : '#a39a84', w: d * (hot ? .5 : .28) }); } }); };
-// a bookcase with o.R shelves; the backs of the books are drawn by lot from seed o.s
+// a bookcase with o.R shelves; the backs of the books are drawn at random from seed o.s
 const BACK = ['#b5533c', '#3f7f93', '#c79a3b', '#5d8a55', '#7d5a94', '#a8744a', '#48627d'];
 export const shelf = (x, y, w, h, k = 1, o = {}) => { if (k <= 0) return; const r = rng(o.s ?? 7), R = o.R ?? 4, H = (h - 20) / R; group(x, y, Math.min(k, 1.03), () => { rrect(-w / 2, -h / 2, w, h, 10, '#241b13', { s: '#8a6642', w: 9 }); for (let i = 0; i < R; i++) { const y1 = -h / 2 + 10 + (i + 1) * H; let a = -w / 2 + 16; for (;;) { const b = 17 + r() * 20, u = (H - 12) * (.66 + .3 * r()), c = BACK[Math.floor(r() * BACK.length)]; if (a + b > w / 2 - 14) break; rrect(a, y1 - 8 - u, b, u, 3, c); line([[a + 5, y1 - 8 - u * .76], [a + b - 5, y1 - 8 - u * .76]], { c: '#f0e6d2', w: 3, a: .5 }); a += b + 3; } rrect(-w / 2 + 4, y1 - 8, w - 8, 9, 2, '#8a6642'); } }); };
 // the library as a square of n x n points, painted once: f(i) = colour [r, g, b] of point i
 const TEX = {}, paint = (key, n, f) => TEX[key] ??= (() => { const c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'), I = g.createImageData(n, n); for (let i = 0; i < n * n; i++) { const [a, b, d] = f(i); I.data.set([a, b, d, 255], i * 4); } g.putImageData(I, 0, 0); return c; })();
 export const field = (key, x, y, s, n, f, a = 1) => { if (a <= 0) return; const g = B.g; g.save(); g.globalAlpha *= cl(a); g.imageSmoothingEnabled = false; g.drawImage(paint(key, n, f), x - s / 2, y - s / 2, s, s); g.restore(); };
-// which points are lit when a word stands on `lit` of the n x n points: drawn by lot, the same every time
+// which points are lit when a word stands on `lit` of the n x n points: drawn at random, the same every time
 export const lot = (n, lit, seed) => { const r = rng(seed), P = Uint32Array.from({ length: n * n }, (_, i) => i); for (let i = 0; i < lit; i++) { const j = i + Math.floor(r() * (n * n - i)); [P[i], P[j]] = [P[j], P[i]]; } const S = new Uint8Array(n * n); for (let i = 0; i < lit; i++) S[P[i]] = 1; return S; };
