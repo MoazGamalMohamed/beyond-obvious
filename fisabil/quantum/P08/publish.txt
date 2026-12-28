@@ -1,0 +1,76 @@
+# Problem session 8, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: بوّابة تخطئ 56 مرّة: أيّ خطأ نصلح أوّلًا؟ عشر مسائل محلولة | الحوسبة الكمّيّة من الصفر، مسائل 8
+TITLE (en): A gate that fails 56 times: which error do we repair first? | Quantum Computing, Problems 8 (in Arabic)
+
+رقاقة حقيقيّة من سانتا باربرا فيها خمسة كيوبتات، وبوّابة زد المشروطة فيها تخطئ 56 مرّة من كلّ 10 000. ولهذا الخطأ ثلاثة أسباب: الزمن الذي يمرّ، ونبضة غير دقيقة، وتسرّب إلى المستوى 2. فأيّها نصلح أوّلًا؟ وهل يكفي أن نصلح سببًا واحدًا؟ عشر مسائل على المحاضرات 21 و22 و23: ثلاث على صنع الكيوبت، وثلاث على زمن حياته، وثلاث على قياس أخطائه، والأخيرة تجيب عن سؤال الرقاقة. نحلّها خطوة خطوة، ونشرح معنى كلّ نتيجة. وقد اختبرنا الأجوبة كلّها ببرامج لا تستعمل القوانين التي استعملناها في الحلول.
+
+بعد كلّ سؤال أوقفوا الفيديو وحاولوا، ثمّ قارنوا حلّكم بحلّنا.
+
+المسائل:
+1. نصمّم الكيوبت: طاقة الشحنة وطاقة جوزيفسون (transmon design)
+2. لماذا نبرّد؟ درجة حرارة الكيوبت (thermal population)
+3. متى نوقف البوّابة؟ بوّابة زد المشروطة والتسرّب (controlled Z, leakage)
+4. كم يعيش الكيوبت؟ زمن النزول وخطؤه (relaxation time T1)
+5. أعلى أم أقلّ؟ تجربة رامزي (Ramsey experiment)
+6. أيّ المعدّلين أكبر؟ زمن الترابط (coherence time T2)
+7. خطأ سببه الزمن (coherence limit of a gate)
+8. كاشف لا نثق به: قياس الأداء ببوّابات عشوائيّة (randomized benchmarking)
+9. أربعة أعشار درجة: الخطأ النظاميّ (coherent error)
+10. ماذا نصلح أوّلًا؟ (error budget)
+
+برنامج اختبار الأجوبة: https://fisabilalilm.com/quantum-computing/problems/8/
+
+ما تحتاج إليه: المحاضرات 21 و22 و23 من مقرّر الحوسبة الكمّيّة (quantum computing).
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+R. Barends et al., Nature 508, 500 (2014), arXiv:1402.4848
+J. Koch et al., Phys. Rev. A 76, 042319 (2007), arXiv:cond-mat/0703002
+P. Krantz et al., Appl. Phys. Rev. 6, 021318 (2019), arXiv:1904.06560
+E. Magesan, J. M. Gambetta, J. Emerson, Phys. Rev. Lett. 106, 180504 (2011), arXiv:1009.3639
+L. Ding et al., Phys. Rev. X 13, 031035 (2023), arXiv:2304.06087
+
+رسم الرقاقة في المشاهد الأولى من صنعنا، وعدد الأخطاء ونسب أسبابها الثلاثة من ورقة Barends وزملائه. وأرقام المسائل من 1 إلى 9 اخترناها قريبة من أرقام الأجهزة الحقيقيّة.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Gymnopedie No. 1", "Meditation Impromptu 02", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #الكيوبت #فيزياء_الكم
+
+=== EN ===
+A real chip from Santa Barbara holds five qubits, and its controlled Z gate fails 56 times in every 10 000. The error has three causes: the time that passes, a pulse that is not exact, and leakage to level 2. Which one do we repair first? And is it enough to repair a single cause? Ten problems on lectures 21, 22 and 23: three on making a qubit, three on its lifetime, three on measuring its errors, and the last one answers the question of the chip. We solve them step by step and explain the meaning of every result. All answers were tested by programs that do not use the formulas of the solutions.
+
+After every question pause the video and try, then compare your solution with ours.
+
+The problems:
+1. We design the qubit: charging energy and Josephson energy (transmon design)
+2. Why do we cool? The temperature of the qubit (thermal population)
+3. When do we stop the gate? The controlled Z and its leakage
+4. How long does the qubit live? The relaxation time T1 and its error
+5. Above or below? The Ramsey experiment
+6. Which rate is larger? The coherence time T2
+7. An error caused by time (the coherence limit of a gate)
+8. A detector that we do not trust (randomized benchmarking)
+9. Four tenths of a degree: a systematic error (coherent error)
+10. What do we repair first? (error budget)
+
+The program that tests the answers: https://fisabilalilm.com/quantum-computing/problems/8/
+
+What you need: lectures 21, 22 and 23 of this course on quantum computing.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+R. Barends et al., Nature 508, 500 (2014), arXiv:1402.4848
+J. Koch et al., Phys. Rev. A 76, 042319 (2007), arXiv:cond-mat/0703002
+P. Krantz et al., Appl. Phys. Rev. 6, 021318 (2019), arXiv:1904.06560
+E. Magesan, J. M. Gambetta, J. Emerson, Phys. Rev. Lett. 106, 180504 (2011), arXiv:1009.3639
+L. Ding et al., Phys. Rev. X 13, 031035 (2023), arXiv:2304.06087
+
+The drawing of the chip in the first scenes is ours; the number of errors and the shares of the three causes are from the paper of Barends et al. The numbers of problems 1 to 9 were chosen close to those of real devices.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Gymnopedie No. 1", "Meditation Impromptu 02", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #superconductingqubits #quantumphysics

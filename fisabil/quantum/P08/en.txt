@@ -1,0 +1,96 @@
+1|In front of us is a chip from Santa Barbara. Its results were published in 2014. It holds five qubits in one row.
+2|Its controlled Z gate fails fifty-six times in every ten thousand.
+3|This error has three causes: the time that passes, a pulse that is not exact, and leakage to level two. Which one do we repair first? And is it enough to repair a single cause?
+4|This is the eighth session for solving problems, with ten problems on three lectures. Three on making a qubit, three on its lifetime, three on measuring its errors, and the last one answers the question of the chip.
+5|The rule is the same as before: after every question, pause the video and try to solve it on paper. Then continue, and compare your solution with ours.
+101|Problem one. We want a transmon whose first step has a frequency of six gigahertz. The frequency of the second step is lower by two hundred and twenty megahertz.
+102|What are the charging energy, the capacitance, and the Josephson energy? And is this qubit protected from the charges around it?
+103|The solution. The difference between the two steps is the charging energy. So the charging energy divided by Planck's constant is two hundred and twenty megahertz.
+104|The charging energy is the square of the electron's charge, divided by twice the capacitance. This gives a capacitance of eighty-eight femtofarads.
+105|The first step equals the square root of eight times the product of the two energies, minus the charging energy. So the root is six point two two.
+106|We square this number, then divide it by eight times the charging energy. We find the Josephson energy: twenty-two gigahertz.
+107|This is a hundred times the charging energy. In lecture twenty-one, a ratio of fifty was enough for protection. So this qubit is protected.
+108|Summary of the problem: the difference between the two steps fixes the capacitor. Then the frequency fixes the Josephson junction.
+201|Problem two. We want this qubit to start from level zero. Its frequency is six gigahertz.
+202|Is it enough to put it in liquid helium, at four kelvin? Or do we need twenty millikelvin?
+203|The solution. The probability of one divided by the probability of zero is an exponential. The exponent is minus the energy difference, divided by Boltzmann's constant times the temperature.
+204|We turn the energy difference into a temperature: Planck's constant times the frequency, divided by Boltzmann's constant. We find two hundred and eighty-eight millikelvin.
+205|Liquid helium is fourteen times hotter than that. So the ratio is ninety-three hundredths, and we find the qubit in level one in nearly half of the runs!
+206|At twenty millikelvin the exponent becomes minus fourteen. The ratio is less than one in a million. So we do need this cooling.
+207|And if we find the one once in every hundred runs, we can compute the temperature of the qubit from it: sixty-three millikelvin. So it is hotter than the refrigerator around it.
+208|Summary of the problem: we turn the energy difference into a temperature. If it is ten times larger than the temperature of the qubit, we can neglect the jump upward.
+301|Problem three. We make a controlled Z gate. The frequency of the first qubit is five point nine gigahertz, and of the second five point one. The second step of the first qubit is lower by two hundred and twenty megahertz.
+302|To which frequency do we lower the first qubit? Which coupling finishes the gate in twenty-five nanoseconds? And what happens if we are one nanosecond late?
+303|The solution. We want the state one-one and the state two-zero to have the same energy. In the first there is one step from each qubit. In the second there are two steps of the first qubit.
+304|So the second step of the first qubit has to equal the step of the second qubit. We lower the first qubit to five point three two.
+305|The state comes back with a minus sign after a time of one over two G. So we need a G of twenty megahertz. We divide by the square root of two, and the coupling is fourteen.
+306|If we are one nanosecond late, the state starts a new trip, with an angle of seven degrees. The square of its sine is one and a half in a hundred. This is the leakage to level two.
+307|That is a lot. But it is the square of a small angle. If the delay becomes a tenth of a nanosecond, the leakage becomes a hundred times smaller.
+308|Summary of the problem: equal energies give the frequency, and the coupling gives the time. The leakage is the square of the error in the time.
+401|Problem four. We put the qubit in level one, wait ten microseconds, then measure. We repeat this a thousand times. We find the one seven hundred and eighty times.
+402|What is the relaxation time? How large is the error of this number? And how many times do we find the one if we wait forty microseconds?
+403|The solution. The probability of staying is an exponential. We take the natural logarithm of this ratio and find about minus a quarter. So ten microseconds are a quarter of the relaxation time, and it is forty.
+404|But the count changes if we repeat the measurement. Its standard deviation is the square root of a product of three numbers: a thousand, the probability of one, and the probability of zero. We find thirteen.
+405|We raise the count by thirteen, then lower it by thirteen, and compute again. The relaxation time lies between thirty-eight and forty-three.
+406|After forty microseconds one over e is left, which is thirty-seven in a hundred. So we find the one about three hundred and seventy times.
+407|And a qubit that has stayed in one for forty microseconds is not closer to falling than a new qubit. It stays another forty with the same probability.
+408|Summary of the problem: one measurement is enough to compute the relaxation time. Then we write its error beside it.
+501|Problem five. We think that we know the frequency of the qubit. In a Ramsey experiment we send two pulses with a frequency half a megahertz above our guess.
+502|During ten microseconds the probability swings through five point three cycles. How wrong is our guess? And is the qubit above it or below it?
+503|The solution. The number of cycles per second is the difference between the frequency of the pulse and that of the qubit. We divide five point three by ten. The difference is five hundred and thirty kilohertz.
+504|But the experiment does not tell the two sides apart. The qubit is below the frequency of the pulse by this difference, or above it.
+505|If it is below, it is thirty kilohertz lower than our guess. If it is above, it is one thousand and thirty higher than our guess.
+506|So we repeat the experiment with two pulses half a megahertz below our guess. Now we count four point seven cycles. So the first is right: the qubit is lower by thirty kilohertz.
+507|Why did we move the frequency away on purpose? With the frequency of our guess we would see only a third of a cycle. And it is hard to measure a part of a cycle.
+508|Summary of the problem: a Ramsey experiment measures the difference without its sign. So we measure twice, once from above and once from below.
+601|Problem six. In our qubit, the relaxation time is forty microseconds. The coherence time with an echo is twenty.
+602|How much of the loss of coherence is caused by relaxation, and how much by frequency noise? And which one do we repair first?
+603|The solution. Rates add up. The whole rate is one over twenty. The part of the relaxation is one over twice its time, which is one over eighty.
+604|So relaxation is only a quarter of the rate. The rest comes from the noise, three over eighty. The pure dephasing time is then twenty-seven microseconds.
+605|We try the first repair: we double the relaxation time. The coherence time becomes twenty-three instead of twenty. That is a small gain.
+606|The second repair: we remove all the noise. Only relaxation is left. The coherence time becomes eighty, four times as long.
+607|So we begin with the noise. In lecture twenty-two we saw how: more echo pulses. They do not stop the relaxation, but they cancel the effect of slow frequency noise.
+608|Summary of the problem: we add rates, not times. And we repair the largest rate first.
+701|Problem seven. The same qubit, with a gate of twenty nanoseconds. We assume that the pulse is perfect. So the only error comes from relaxation and dephasing.
+702|How large is the error of the gate? On the chip of Santa Barbara the error of one-qubit gates is eight in ten thousand. Is time enough to explain a number like this?
+703|The solution. We look at the Bloch vector after twenty nanoseconds. Its x and y components shrink with the coherence time. Each of them loses one part in a thousand.
+704|Its z component shrinks with the relaxation time, which is twice as long. So it loses half a part in a thousand.
+705|The error is half of the mean of these losses. Their sum is two and a half in a thousand. We divide it by six and find about four in ten thousand.
+706|This is half of the number they measured. If their qubits had these two times, half of the error would come from time, and the other half from the pulse.
+707|We can reduce it with a shorter gate. But a short pulse leaks the state to level two. So we need a qubit that lives longer.
+708|Summary of the problem: the error caused by time follows the ratio of the length of the gate to the lifetime of the qubit.
+801|Problem eight. We ran sequences of random gates. At the start the outcome is correct in ninety-eight of a hundred runs. After three hundred gates, in eighty. And in very long sequences, in fifty.
+802|How large is the error of a gate? And what do we find after three hundred gates if we use a worse detector, one that starts from ninety?
+803|The solution. We subtract the value at which we end, which is fifty. That leaves forty-eight at the start, and thirty after three hundred gates.
+804|Their ratio is five eighths. It is f multiplied by itself three hundred times.
+805|We take the logarithm and divide by three hundred. So every gate shortens the vector by sixteen in ten thousand. Half of this is the error of the gate: eight in ten thousand.
+806|With the second detector we start from forty above the fifty. Five eighths of it are left, which is twenty-five. So we find seventy-five in a hundred.
+807|The ratio is five eighths in both cases. So we find the same gate error. The error of the detector changes the height of the curve, but not this ratio.
+808|Summary of the problem: we subtract the final value, then take the ratio of two numbers. The error of the detector disappears.
+901|Problem nine. We start from zero and apply half a turn fifty times. We should return to zero, but we find the one three times in every hundred. The reason is that the pulse is a little stronger than it should be.
+902|How many extra degrees are in each pulse? How large is the error of the gate? And how do we repair it?
+903|The solution. The extra angles are around the same axis, so they add up. The probability of one is the square of the sine of half the sum. So half the sum is ten degrees, and the sum is twenty degrees.
+904|We divide by fifty. Each pulse adds four tenths of a degree.
+905|The error of the gate is two thirds of the square of the sine of half this angle. We find eight in a million. This is one hundredth of the error in the previous problem.
+906|Can we neglect it? No. If we repeat this pulse four hundred and fifty times, the sum becomes a hundred and eighty degrees. The outcome is completely reversed!
+907|And its repair is easy. We reduce the strength of the pulse by the ratio of four tenths to a hundred and eighty, which is two in a thousand. Then we repeat the experiment to make sure.
+908|Summary of the problem: repetition magnifies a systematic error. So we use it to see the error, then we repair it.
+931|Problem ten, in which we return to the chip. The researchers measured the causes of the controlled Z error. They found fifty-five percent from relaxation and dephasing, twenty-four from control, and twenty-one from leakage.
+932|Which one do we repair first? And is it enough to repair one cause to bring the error down to one in a thousand?
+933|The solution. We compute the share of every cause in the fifty-six. We find thirty-one from time, thirteen from control, and twelve from leakage.
+934|So time is the largest. If we double the lifetimes, its share drops to one half. The error becomes about forty-one.
+935|We try the other road: we remove the control error and the leakage together, which is very hard. The share of time is left: thirty-one.
+936|And we want ten in ten thousand. So one cause is not enough. Even with perfect control, we need qubits that live three times longer.
+937|This is what the researchers wrote: better materials for a longer lifetime, and more exact pulses. In 2023, a circuit of another kind reached eight in ten thousand.
+938|Summary of the problem: we write the list of causes and begin with the largest. After every repair, we write the list again.
+961|Now we test our solutions with the computer. Every program follows the qubit step by step, or repeats the experiment thousands of times, and does not use the laws that we used.
+962|Our results are in the first column, and those of the computer in the second. They are close to each other in all problems.
+963|Back to the chip. Time is the largest cause, so we begin with it. But repairing a single cause is not enough.
+964|And even if we reach one error in every thousand, a program with a thousand gates runs without an error in only thirty-seven of a hundred runs.
+966|We take four ideas with us, useful in other problems. The first: we compare an energy with an energy, and a time with a time. The ratio tells us what to neglect.
+967|The second: we add up the rates, and repair the largest of them first.
+968|The third: a systematic error adds up with itself. We repeat the gate to see it, then we repair it.
+969|The fourth: we take the ratio of two numbers from the same detector, and its error disappears.
+970|The notes of the three lectures hold twenty-four problems, each with its full solution. Solve as many as you can, then compare.
+971|In lecture twenty-four we correct errors after they happen. But we can not copy a qubit, and if we measure it, the superposition is lost. So how do we correct a qubit that we do not see?
+972|See you next time.

@@ -1,0 +1,29 @@
+title | مسائل محلولة 8: أيّ خطأ نصلح أوّلًا؟ | Solved problems 8: which error do we repair first?
+question | بوّابة في رقاقة حقيقيّة تخطئ 56 مرّة من كلّ 10 000، ولخطئها ثلاثة أسباب. فأيّها نصلح أوّلًا؟ وهل يكفي أن نصلح سببًا واحدًا؟ | A gate on a real chip fails 56 times in every 10 000, and its error has three causes. Which one do we repair first? And is it enough to repair a single cause?
+lectures | 21 22 23
+needs | المحاضرات الحادية والعشرون والثانية والعشرون والثالثة والعشرون | Lectures 21, 22 and 23
+result | كيوبت تردّده 6 غيغاهرتز، وتردّد درجته الثانية أقلّ بمقدار 220 ميغاهرتز، يحتاج إلى مكثّف مواسعته 88 فيمتو فاراد | A qubit of 6 GHz whose second step is lower by 220 MHz needs a capacitance of 88 fF
+result | في الهيليوم السائل نجد الكيوبت في المستوى 1 في نصف المرّات تقريبًا؛ وعند 20 ميلّي كلفن أقلّ من مرّة من كلّ مليون | In liquid helium we find the qubit in level 1 in nearly half of the runs; at 20 mK less than once in a million
+result | إذا أوقفنا بوّابة زد المشروطة متأخّرين نانوثانية واحدة، تسرّب 1.6 من كلّ 100 إلى المستوى 2 | If we stop the controlled Z one nanosecond too late, 1.6 of every 100 leak to level 2
+result | من 780 نتيجة في ألف قياس نحسب زمن النزول 40 ميكرو ثانية، ونحسب خطأه أيضًا: بين 38 و43 | From 780 outcomes in a thousand measurements we compute a relaxation time of 40 microseconds, and its error too: between 38 and 43
+result | مضاعفة زمن النزول ترفع زمن الترابط من 20 إلى 23 ميكرو ثانية فقط؛ وإلغاء الضجيج يرفعه إلى 80 | Doubling the relaxation time raises the coherence time from 20 to only 23 microseconds; removing the noise raises it to 80
+result | نبضة تزيد أربعة أعشار درجة: خطؤها 8 من كلّ مليون، لكنّها تقلب النتيجة بعد 450 مرّة | A pulse with four tenths of a degree too much: its error is 8 in a million, but it reverses the outcome after 450 pulses
+result | إصلاح سبب واحد لا يكفي للوصول إلى خطأ من كلّ ألف؛ وحتّى مع تحكّم دقيق تمامًا نحتاج إلى أزمنة حياة أطول ثلاث مرّات | Repairing one cause is not enough to reach one error in a thousand; even with perfect control we need lifetimes three times longer
+code | برنامج يختبر الأجوبة العشرة من غير أن يستعمل قوانين الحلول: بمستويات الطاقة كلّها، وبمعادلة شرودنغر، وبآلاف الكيوبتات التي تنزل عشوائيًّا | A program that tests the ten answers without the formulas of the solutions: with all energy levels, with the Schrödinger equation, and with thousands of qubits that relax at random
+chapter | رقاقة من سانتا باربرا | A chip from Santa Barbara
+chapter | نصمّم الكيوبت | 1. We design the qubit
+chapter | لماذا نبرّد؟ | 2. Why do we cool?
+chapter | متى نوقف البوّابة؟ | 3. When do we stop the gate?
+chapter | كم يعيش الكيوبت؟ | 4. How long does the qubit live?
+chapter | أعلى أم أقلّ؟ | 5. Above or below?
+chapter | أيّ المعدّلين أكبر؟ | 6. Which rate is larger?
+chapter | خطأ سببه الزمن | 7. An error caused by time
+chapter | كاشف لا نثق به | 8. A detector that we do not trust
+chapter | أربعة أعشار درجة | 9. Four tenths of a degree
+chapter | ماذا نصلح أوّلًا؟ | 10. What do we repair first?
+chapter | ماذا بقي معنا؟ | What stays with us
+ref | R. Barends et al., Superconducting quantum circuits at the surface code threshold for fault tolerance, Nature 508, 500 (2014). | https://arxiv.org/abs/1402.4848
+ref | J. Koch et al., Charge-insensitive qubit design derived from the Cooper pair box, Phys. Rev. A 76, 042319 (2007). | https://arxiv.org/abs/cond-mat/0703002
+ref | P. Krantz et al., A quantum engineer's guide to superconducting qubits, Appl. Phys. Rev. 6, 021318 (2019). | https://arxiv.org/abs/1904.06560
+ref | E. Magesan, J. M. Gambetta, J. Emerson, Scalable and robust randomized benchmarking of quantum processes, Phys. Rev. Lett. 106, 180504 (2011). | https://arxiv.org/abs/1009.3639
+ref | L. Ding et al., High-fidelity, frequency-flexible two-qubit fluxonium gates with a transmon coupler, Phys. Rev. X 13, 031035 (2023). | https://arxiv.org/abs/2304.06087

@@ -1,0 +1,23 @@
+// p8.js: lines 801-808: problem 8: random sequences read by two detectors
+import * as B from 'board'; import { K, M, A, put, q, at, on, ss, io, cl, lerp, line, arrow, dot, alpha, num, rrect } from 'board';
+import { wr, fade, w, linT, pb, hold, gist, big, axes, lab, law, gates, SIM, TGT, BAD, GREY, PTS, RD, RN } from './kit.js';
+const P = 8, G1 = TGT, G2 = RD, F = .625 ** (1 / 300), D = SIM.bench.points;
+const graph = (o = {}) => { const X = axes(190, 290, 720, 580, [-60, 2060], [.42, 1.04], [0, 1000, 2000], [.5, 1]); line([[X.x(-60), X.y(.5)], [X.x(2060), X.y(.5)]], { c: '#8ea3ae', w: 4, dash: [14, 12] }); if (o.n1 > 0) law(X, m => .5 + .48 * F ** m, 0, 2050 * o.n1, { c: G1, w: 6 }); if (o.n2 > 0) law(X, m => .5 + .40 * F ** m, 0, 2050 * o.n2, { c: G2, w: 6 }); D.forEach(([m, a, b]) => { if (m <= 2050 * (o.p1 ?? 0)) dot(X.x(m), X.y(a), 11, G1); if (m <= 2050 * (o.p2 ?? 0)) dot(X.x(m), X.y(b), 11, G2); }); lab(A`النتيجة الصحيحة`, 550, 258, 66, G1); lab(A`عدد البوّابات {m|m}`, 550, 1030, 66); return X; };
+const big3 = (X, k) => [[0, .98], [300, .80]].forEach(([m, p], i) => { if (k[i] > 0) dot(X.x(m), X.y(p), 21, K.y, { a: k[i] }); });
+// ---- 801, 802 ----
+const know = () => { const b = on('802', -.05), id = b ? '802' : '801', d = b ? 1 - .7 * ss(at(id, 'e'), at(id, 'e') + .5, B.T) : 1; pb(P, b ? 1 : 0); alpha(d, () => { if (!b && !on(id, 'w8')) { gates(130, 520, 7, 88, 7 * linT(w(id, 3), w(id, 7)), { rnd: 4 }); lab(A`بوّابات عشوائيّة`, 510, 720, 90, RN); } else { const X = graph({ n1: b ? 1 : linT(w(id, 22), w(id, 27)) }); big3(X, b ? [1, 1] : [fade(id, 'w9'), fade(id, 'w17')]); } });
+  if (!b) { big(M`P(0)=0.98`, 1840, 380, 116, id, 'w13'); big(M`P(300)=0.80`, 1840, 620, 116, id, 'w18'); big(M`P(\infty)=0.50`, 1840, 860, 116, id, 'w23'); }
+  else { wr(A`كم خطأ البوّابة {m|r}؟`, 1812, 370, 104, id, 'w1', { c: BAD }); wr(A`وكاشف أسوأ:`, 1840, 620, 108, id, 'w10', { c: G2 }); big(M`P(0)=0.90`, 1840, 780, 108, id, 'w14', { c: G2 }); big(M`P(300)=\ ?`, 1840, 960, 108, id, 'w16', { c: K.y }); hold('802', '803', 490, 580, 112, { bg: 1 }); } };
+// ---- 803, 804: heights above one half ----
+const ratio = () => { const b = on('804', -.05), id = b ? '804' : '803'; pb(P, 2); const X = graph({ n1: 1 }), u = b ? 1 : fade(id, 'w11'), v = b ? 1 : fade(id, 'w14'); big3(X, [1, 1]); line([[X.x(0), X.y(.5)], [X.x(0), X.y(.98)]], { c: K.y, w: 12, a: u }); line([[X.x(300), X.y(.5)], [X.x(300), X.y(.80)]], { c: K.o, w: 12, a: v }); put(M`48`, X.x(0) + 52, X.y(.62), 62, { al: 'c', c: K.y, a: u }); put(M`30`, X.x(300) + 66, X.y(.56), 80, { al: 'c', c: K.o, a: v });
+  if (!b) { wr(A`نطرح القيمة الأخيرة`, 1840, 340, 92, id, 'w2', { c: K.y }); big(M`P(m)-0.50=A\,f^{\,m}`, 1840, 540, 96, id, 'w4'); big(M`0.98-0.50=\Y{0.48}`, 1840, 760, 96, id, 'w10'); big(M`0.80-0.50=\Or{0.30}`, 1840, 960, 96, id, 'w14'); }
+  else { big(M`\tfrac{\Or{0.30}}{\Y{0.48}}=\tfrac58`, 1840, 440, 136, id, 'w2'); big(M`f^{\,300}=\Gr{\tfrac58}`, 1840, 800, 136, id, 'w6'); } };
+// ---- 805 ----
+const logf = () => { pb(P, 2); const id = '805'; graph({ n1: 1, p1: 1 }); big(M`\ln f=\tfrac{\ln(5/8)}{300}`, 1840, 370, 108, id, 'w2'); big(M`1-f=16\times10^{-4}`, 1840, 590, 104, id, 'w10'); big(M`r=\tfrac{1-f}{2}`, 1840, 790, 104, id, 'w15'); big(M`r=\Rd{8\times10^{-4}}`, 1840, 990, 116, id, 'w20'); };
+// ---- 806, 807 ----
+const other = () => { const b = on('807', -.05), id = b ? '807' : '806'; pb(P, 2); const n = b ? 1 : linT(w(id, 4), w(id, 14)), X = graph({ n1: 1, n2: n, p1: b ? 1 : 0, p2: b ? 1 : 0 }); if (!b) { dot(X.x(0), X.y(.9), 19, K.y, { a: fade(id, 'w4') }); dot(X.x(300), X.y(.75), 19, K.y, { a: fade(id, 'w15') }); }
+  if (!b) { big(M`0.90-0.50=0.40`, 1840, 390, 100, id, 'w4', { c: G2 }); big(M`0.40\times\tfrac58=0.25`, 1840, 620, 104, id, 'w9', { c: G2 }); big(M`P(300)=\Y{0.75}`, 1840, 880, 116, id, 'w15'); }
+  else { wr(A`النسبة {m|\tfrac58} في الحالتين`, 1840, 360, 96, id, 'w1', { c: K.y }); wr(A`{m|r} لم يتغيّر`, 1840, 580, 112, id, 'w6', { c: TGT }); wr(A`الكاشف يغيّر الارتفاع`, 1840, 800, 88, id, 'w10', { c: G2 }); wr(A`ولا يغيّر النسبة`, 1840, 980, 104, id, 'w15', { c: K.y }); } };
+// ---- 808 ----
+const sum = () => { gist(P, '808'); const id = '808'; graph({ n1: 1, n2: 1, p1: 1, p2: 1 }); wr(A`نطرح القيمة الأخيرة`, 1840, 480, 92, id, 'w3'); wr(A`ثمّ نسبة عددين`, 1840, 690, 108, id, 'w7', { c: K.y }); wr(A`يختفي خطأ الكاشف`, 1840, 920, 96, id, 'w10', { c: TGT }); };
+export const scenes = [{ n: 'know8', from: '801', f: know }, { n: 'ratio8', from: '803', f: ratio }, { n: 'log8', from: '805', f: logf }, { n: 'other8', from: '806', f: other }, { n: 'sum8', from: '808', f: sum }];
