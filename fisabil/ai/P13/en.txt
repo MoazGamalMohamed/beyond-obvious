@@ -1,61 +1,61 @@
-1|Three models with the same budget: where is the bottom of the valley? And a model knows its answer is right seventy times in a hundred: does it gain if it says ninety?
-2|These are two of six problems: three about the cost of improvement, and three about the honesty of numbers.
+1|Three models with the same budget: which size gives the least loss? And a model knows that its answer is right seventy times in a hundred: does it gain if it says ninety?
+2|These are two of six problems: three about scaling laws, and three about the calibration of the model and its reward.
 3|After each question, pause the video and try on your own. Then we solve it together, step by step.
-101|Problem one. With a budget of ten to the fifteen, we trained three models. The logarithms of their sizes: six, six and a half, and seven.
-102|The middle one has the least surprise: two and a fifth bits per letter. The smallest is above it by fourteen hundredths, and the largest by six hundredths.
-103|Where is the vertex of the parabola through the three points? How many letters per weight are there at it? And how much does a model half the optimum lose? Pause, and try.
-104|The solution. We write the parabola around its vertex: the least surprise, plus kappa times the square of the distance from the vertex. Kappa is the curvature.
-105|The second difference measures the curvature: fourteen plus six, twenty hundredths. It equals kappa times twice the square of the step, and the step is one half. So kappa is four tenths.
-106|The vertex leans toward the lower end. Its distance from the middle: the step times the difference of the two ends, over twice their sum. One half times eight hundredths, over forty hundredths: one tenth.
-107|So the vertex is at six point six: about four million weights. And the least surprise is only four thousandths below the middle one.
-108|And the letters? The compute is six times the size times the letters, so the letters are forty-two million: about ten letters per weight.
-109|Half the optimum lies one logarithm of two away, so it loses kappa times its square: about four hundredths of a bit.
-110|A second way: we let the computer fit the parabola to the three points, then search for the lowest of two million points: the same vertex, and the same curvature.
-111|Summary of the problem: three points are enough for the bottom of the valley. And the bottom is flat: half the size loses only a little, and afterwards writes every letter at half the cost.
-201|Problem two. The surface of surprise from Lecture 27: the floor, an excess caused by a small model, and an excess caused by little reading. The tokens it reads are the compute over six times the size.
-202|In 2024 researchers fitted it again to the trainings of Hoffmann and colleagues: alpha about thirty-five hundredths, and beta about thirty-seven.
-203|At the best split of the budget, what is the ratio of the last two terms? And with what exponent does the optimal size grow with the compute? Pause, and try.
-204|The solution. We differentiate with respect to the size. The model term falls by alpha times itself over the size. The reading term rises by beta times itself over the size, because the tokens shrink when the size grows.
-205|At the optimum the two slopes are equal, like water in communicating vessels: alpha times the model term equals beta times the reading term. So the ratio of the two terms is beta over alpha: one point zero five. They are almost equal.
-206|From the same equation: the size to the power alpha plus beta is proportional to the compute to the power beta. So the exponent is beta over alpha plus beta: fifty-one hundredths.
-207|With all the numbers, and with the budget of the model of Hoffmann and colleagues, about six times ten to the twenty-three: the optimal size is seventy-two billion weights, and the tokens about one thousand three hundred billion.
+101|The first problem. With a budget C of ten to the fifteen operations, we trained three models. And x is the base-ten logarithm of the number of weights N: six, six and a half, and seven.
+102|The middle one has the least test loss, L: two and a fifth bits per letter. The smallest is above it by fourteen hundredths, and the largest by six hundredths.
+103|Where is the vertex of the parabola through the three points? How many training letters per weight are there? And how much does the loss of a model half the optimal size rise? Pause, and try.
+104|The solution. We write the parabola around its vertex x star: the least loss, L min, plus kappa times the square of the distance from the vertex. Kappa is the curvature.
+105|The second difference measures the curvature: fourteen plus six, twenty hundredths. It is kappa times twice the square of the step h, and h is a half. So kappa is four tenths.
+106|The vertex leans toward the end with the lower loss. Its distance from the middle: h times the difference of the two ends, over twice their sum. A half times eight hundredths, over forty hundredths: a tenth.
+107|So x star is six point six, and the optimal size N opt is about four million weights. And the least loss is only four thousandths below the middle one.
+108|And the letters? The budget is six times N times D, where D is the number of training letters. So D is forty-two million: about ten letters per weight.
+109|Half the optimum is the logarithm of two away, so its loss rises by kappa times its square: about four hundredths of a bit.
+110|By a second way, we let the computer fit the parabola to the three points, then search for the lowest point among two million points: the same vertex, and the same curvature.
+111|To sum up: three points are enough for the vertex of the isoFLOP curve. And the bottom is flat: half the size raises the loss only a little, and afterwards writes every letter at half the cost.
+201|The second problem. The test loss of Lecture 27 has three terms: E, the irreducible loss. A over N to the alpha, a rise caused by too few weights. And B over D to the beta, a rise caused by too few training tokens. And D is C over six N.
+202|In 2024 researchers fitted this formula again to the trainings of Hoffmann and colleagues: alpha about thirty-five hundredths, and beta about thirty-seven.
+203|At the best split of the budget, what is the ratio of the last two terms? And with what exponent does the optimal size grow with the budget? Pause, and try.
+204|The solution. We differentiate with respect to N. The weights term falls by alpha times itself over N. The tokens term rises by beta times itself over N, because D shrinks when N grows.
+205|At the optimum the derivative vanishes, so the two slopes are equal, as the water level is equal in communicating vessels: alpha times the weights term equals beta times the tokens term. So the ratio of the two terms is beta over alpha: one point zero five. They are nearly equal.
+206|From the same equation: N to the power alpha plus beta is proportional to C to the power beta. So the exponent a, beta over alpha plus beta: fifty-one hundredths.
+207|With all the numbers, and the budget of the model of Hoffmann and colleagues, about six times ten to the twenty-three: the optimal size is seventy-two billion weights, and the tokens about one thousand three hundred billion.
 208|This is very close to what they actually chose: seventy billion weights, on one thousand four hundred billion tokens.
-209|A second way: the computer searched for the least surprise at five budgets, with no formula. The ratio of the two terms is one point zero five at all of them, and the slope of the size is fifty-one hundredths.
-210|Summary of the problem: at the optimum neither excess dominates the other. And because alpha and beta are close, the size and the tokens grow together, each roughly as the square root of the compute.
-301|Problem three. An answer of ten letters counts as right only if all its letters are right. Each letter is right with probability p, independently of the others.
+209|By a second way, the computer searched for the lowest loss at five budgets, without the formula: the ratio of the two terms is one point zero five in all of them, and the slope of the size fifty-one hundredths.
+210|To sum up: at the optimum neither term dominates the other. And because alpha and beta are close, the size and the number of tokens grow together, each roughly as the square root of the budget.
+301|The third problem. An answer of ten letters counts as right only if all its letters are right: the exact match metric. Each letter is right with probability p, independently of the others.
 302|What share of answers is right when p is seventy hundredths, eighty, ninety, and ninety-five? And at what p are half of them right? Pause, and try.
-303|The solution. The letters are independent, so we multiply their probabilities: p to the tenth. Three percent, then eleven, then thirty-five, then sixty.
+303|The solution. The letters are independent, so we multiply their probabilities: capital P, the probability of the whole answer, equals p to the ten. Three percent, then eleven, then thirty-five, then sixty.
 304|Half are right when p is the tenth root of one half: ninety-three hundredths.
-305|Look at the two curves. The accuracy of the letters climbs calmly from seventy to ninety-five. The accuracy of the whole answer jumps from three to sixty. The model improved calmly; it was the ruler that jumped.
-306|And the logarithm of full accuracy is minus ten times the surprise of the right letter: a straight line with no jump.
-307|A second way: we wrote four hundred thousand answers, letter by letter, at random: three, eleven, thirty-five and sixty. And at ninety-three hundredths, half of them were right.
-308|Summary of the problem: an all-or-nothing measure makes a jump out of a calm improvement. So before we say an ability appeared suddenly, we ask: with which ruler did we measure it?
-401|Problem four. An answer is truly right seventy times in a hundred. The model states a probability q, and we score it by surprise: minus the logarithm of the probability it gave to what happened.
-402|What is the mean surprise if it says one half, seventy hundredths, or ninety? And which statement gives the least? Pause, and try.
-403|The solution. Seventy times in a hundred the surprise is minus the log of q. Thirty times, minus the log of one minus q. The mean is their sum with these two weights.
+305|Look at the two curves. The accuracy of the letters rises gently from seventy to ninety-five. The accuracy of the whole answer jumps from three to sixty. The model improved gently, and it is the metric that jumped.
+306|And the logarithm of capital P is minus ten times s, where s is the surprise of the correct letter: a straight line without a jump.
+307|By a second way, we wrote four hundred thousand answers, letter by letter at random: three, eleven, thirty-five, and sixty. And at ninety-three hundredths, half of them were right.
+308|To sum up: an all-or-nothing metric makes a jump out of gentle improvement. So before we say that an emergent ability appeared suddenly, we ask: with what metric did we measure it?
+401|The fourth problem. An answer is in truth right with probability p, seventy hundredths. The model states a probability q, and we score it by the surprise: minus the logarithm of the probability it gave to what happened, y.
+402|What is the mean surprise, S of q, if it says one half, seventy hundredths, or ninety? And which statement gives the least? Pause, and try.
+403|The solution. In seventy cases out of a hundred, the surprise is minus the logarithm of q. In thirty, minus the logarithm of one minus q. So the mean is their sum with these two weights.
 404|At one half: the log of two, sixty-nine hundredths. At seventy: sixty-one. At ninety: seventy-six. So the least is at the truth itself.
-405|The proof: the slope is minus seven tenths over q, plus three tenths over one minus q. It vanishes at q equal to seventy hundredths, and there is the least value. The excess above it is the Kullback-Leibler divergence.
-406|Modesty at one half pays eight hundredths, and exaggeration at ninety pays fifteen hundredths. A second way: we drew the outcome a million times and tried ninety-nine statements: the least surprise is at seventy hundredths.
-407|Summary of the problem: surprise is a scale that accepts neither exaggeration nor modesty, and that is why it is called a proper scoring rule. Whoever is trained on it is pushed to say exactly what it knows.
+405|The proof: the derivative is minus seven tenths over q, plus three tenths over one minus q. It vanishes at q seventy hundredths, and there is the least value. The excess above it is the Kullback-Leibler divergence.
+406|Underconfidence at one half adds eight hundredths to the surprise, and overconfidence at ninety adds fifteen hundredths. By a second way, we drew a million random outcomes, and tried ninety-nine statements: the least surprise is at seventy hundredths.
+407|To sum up: the surprise punishes both overconfidence and underconfidence, and that is why it is called a proper scoring rule. A model trained on it is pushed to be calibrated: to state exactly the probability it knows.
 501|Problem five. A text of twenty sentences about ten people. One is mentioned six times, one four times, two twice each, and six are mentioned once each.
-502|What is the probability that a new question asks about a person never mentioned? And a calibrated model always answers with a birth month: how often is it wrong? Pause, and try.
-503|The solution. The Good-Turing estimate of the missing mass: the number of people mentioned once, over the number of sentences. Six over twenty: three tenths.
+502|What is the probability that a new question asks about a person never mentioned? And a calibrated model that never says I do not know, and always answers with the month of birth: how often is it wrong? Pause, and try.
+503|The solution. The Good-Turing estimate of the missing mass m zero: N one, the number mentioned once, over N, the number of sentences. Six over twenty: three tenths.
 504|Why? Take one sentence out of the text, and treat it as a new question. Its person is absent from the nineteen other sentences only if they were mentioned once. That happens in six sentences out of twenty.
 505|The calibrated model knows those it saw, and guesses among twelve months for the rest, so it is wrong in eleven of them. Its error is three tenths times eleven over twelve: about twenty-seven percent.
-506|A second way: a program took out each sentence in turn: six out of twenty. And in the world of the lecture, four thousand people, over three hundred draws: the estimate and the true missing mass are both eighty-two thousandths.
-507|Summary of the problem: whoever appeared once was very close to not appearing at all. So their number measures what is missing, and a model that never stays silent is wrong there by as much.
-601|Problem six. Three answers, with probabilities in the old model: one half, three tenths, and two tenths. Their rewards: zero, one, and two.
-602|We want a new model that raises the reward without moving far from the old one, and beta here is the weight of the distance, equal to one. What is the best model? What is its objective? Compare it with staying with the old model, and with jumping to the best answer. Pause, and try.
-603|The solution. The best model is the Boltzmann distribution: the old probability, times the exponential of the reward over beta, divided by the partition function.
-604|One half times one, three tenths times e, and two tenths times e squared: one half, eighty-two hundredths, and about one and a half. Their sum is the partition function: about two and four fifths.
+506|By a second way, a program took out each sentence in turn: six of twenty. And in the world of the lecture, four thousand people, in three hundred random trials: the estimate and the true missing mass are both eighty-two thousandths.
+507|To sum up: whoever appeared once was very close to not appearing. So their number measures the missing mass, and a model that never says I do not know is wrong on it in proportion. This is hallucination.
+601|The sixth problem. Three answers, with probabilities in the old model pi ref: a half, three tenths, and two tenths. Their rewards r: zero, one, and two.
+602|We want a new model pi that raises the mean reward without moving far from the old one. So the objective J: the mean reward, minus beta times the Kullback-Leibler divergence, with beta equal to one. What is the best pi? And what is J there? Compare it with staying on the old model, and with jumping to the best answer. Pause, and try.
+603|The solution. The best model, pi star, is the Boltzmann distribution: the old probability, times the exponential of the reward over beta, divided by Z, the partition function.
+604|A half times one, three tenths times e, and two tenths times e squared: a half, eighty-two hundredths, and about one and a half. Their sum is Z: about two and four fifths.
 605|So the new probabilities are eighteen hundredths, twenty-nine, and fifty-three. Most goes to the best answer, but the model does not abandon the other two.
-606|The objective there is beta times the logarithm of the partition function: one point zero three. Staying with the old model gives its reward alone, with no distance: seven tenths.
-607|Jumping to the third answer: a reward of two, minus a distance of log five, leaving thirty-nine hundredths.
-608|The two limits: a very large beta keeps the old model as it is, and a very small beta jumps to the best answer.
-609|A second way: we climbed the slope of the objective from a far point, with no formula: we reached the same probabilities, and the same objective.
-610|Summary of the problem: neither staying is best, nor jumping. The best is a balance between them, like the Boltzmann distribution in physics: the reward pulls, the old model holds, and beta decides who wins.
-701|Six problems, and one thread. In the first three we counted the cost of improvement: the bottom of the valley, the balance of the vessels, and a jump made by the ruler.
-702|In the other three we asked about honesty: a scale that rewards the truth, a count of what we have not seen, and a balance between the reward and the old model.
-703|And as usual, we checked every answer a second way: by searching for the lowest point, by drawing at random hundreds of thousands of times, and by climbing the slope.
+606|J at pi star is beta times the logarithm of Z: one point zero three. Staying on the old model gives its mean reward alone, with no divergence: seven tenths.
+607|Jumping to the third answer: a reward of two, minus a divergence equal to the logarithm of five, leaves thirty-nine hundredths.
+608|The two limits: a very large beta keeps the old model as it is, and beta going to zero jumps to the best answer.
+609|By a second way, we climbed the gradient of J from a distant point, without the formula: we reached the same probabilities, and the same objective.
+610|To sum up: neither staying is best, nor jumping. The best is a balance between them, like the Boltzmann distribution in physics: the reward pulls toward the best, the divergence holds on to the old, and beta decides which of them wins.
+701|Six problems, and one thread. In the first three we studied scaling laws: the vertex of the isoFLOP curve, the optimal split of the budget, and a jump made by the metric.
+702|In the other three we asked about the honesty of the model: a proper scoring rule, a count of the missing mass, and a balance between the reward and the old model.
+703|As usual, we checked every answer by a second way: by searching for the lowest point, by random trials hundreds of thousands of times, and by gradient ascent.
 704|And in the file of every lecture there are more problems, with their full solutions.
 705|And in Lecture 29 we return to our model that writes and answers. Is it right more often if it writes its steps before the answer? Until we meet again.

@@ -4,13 +4,13 @@ import json, math, sys
 import numpy as np, torch
 from scipy.optimize import minimize_scalar
 rng = np.random.default_rng(13); torch.manual_seed(13); R = {}
-# 1  the valley from three points: least squares through the three (log10 N, loss) points, then the lowest point found by a fine scan
+# 1  the isoFLOP curve from three points: least squares through the three (log10 N, loss) points, then the lowest point found by a fine scan
 x, y = np.array([6., 6.5, 7.]), np.array([2.34, 2.20, 2.26]); C = 1e15
 c2, c1, c0 = np.polyfit(x, y, 2); X = np.linspace(5.5, 7.5, 2_000_001); Y = np.polyval([c2, c1, c0], X); i = int(Y.argmin())
 N_opt = 10 ** X[i]; D_opt = C / (6 * N_opt)
 R['valley'] = dict(kappa=c2, x_opt=X[i], N_opt=N_opt, L_min=Y[i], D_opt=D_opt, D_per_N=D_opt / N_opt,
                    half_loss=float(np.polyval([c2, c1, c0], X[i] - math.log10(2)) - Y[i]), fit_residual=float(abs(np.polyval([c2, c1, c0], x) - y).max()))
-# 2  the communicating vessels: the surface of Besiroglu et al. 2024 (Table 1), minimised numerically over N for each budget, D = C / (6 N)
+# 2  the compute-optimal split: the test loss of Besiroglu et al. 2024 (Table 1), minimised numerically over N for each budget, D = C / (6 N)
 E, A, B, al, be = 1.8172, 482.01, 2085.43, 0.3478, 0.3658
 def best(C):
     f = lambda u: E + A / (10 ** u) ** al + B / (C / (6 * 10 ** u)) ** be
@@ -21,18 +21,18 @@ for v in V.values(): v['ratio'] = v['model'] / v['data']
 slope = np.polyfit(np.log10(Cs), np.log10([V[f'{c:.3g}']['N'] for c in Cs]), 1)[0]
 ch = V['5.76e+23']; R['vessels'] = dict(params=dict(E=E, A=A, B=B, alpha=al, beta=be), by_C=V, a_slope=slope,
                      chin=dict(N=ch['N'], D=ch['D'], D_per_N=ch['D'] / ch['N'], ratio=ch['ratio']))
-# 3  the jump: answers of k = 10 letters, each letter right with probability p, drawn one by one; the share of answers right in full
+# 3  emergent abilities and the exact match metric: answers of k = 10 letters, each letter right with probability p, drawn one by one; the share of answers right in full
 k, n = 10, 400_000; U = torch.rand(n, k, dtype=torch.float64)
 R['jump'] = {str(p): dict(full=float((U < p).all(1).double().mean()), letters=float((U < p).double().mean())) for p in (0.7, 0.8, 0.9, 0.95)}
 R['jump_half'] = float(U.max(1).values.median())                                              # all ten right when the largest of the ten draws is below p
 R['jump_at_0.933'] = float((U < 0.933).all(1).double().mean())
-# 4  an honest rule: the outcome drawn a million times with p = 0.7; the mean surprise (ln) of each forecast q, and the q that makes it least
+# 4  a proper scoring rule: the outcome drawn a million times with p = 0.7; the mean surprise (ln) of each forecast q, and the q that makes it least
 p = 0.7; hit = rng.random(1_000_000) < p
 S = lambda q: float(np.where(hit, -np.log(q), -np.log(1 - q)).mean())
 Q = np.round(np.arange(0.01, 1.0, 0.01), 2); SQ = [S(q) for q in Q]
 R['honest'] = dict(S={str(q): S(q) for q in (0.5, 0.7, 0.9)}, q_best=float(Q[int(np.argmin(SQ))]), share=float(hit.mean()))
 R['honest']['extra'] = {q: R['honest']['S'][q] - R['honest']['S']['0.7'] for q in ('0.5', '0.9')}
-# 5  Good and Turing: twenty sentences; take each sentence out in turn and ask whether its person is still in the other nineteen
+# 5  the Good-Turing estimate of the missing mass: twenty sentences; take each sentence out in turn and ask whether its person is still in the other nineteen
 text = ['A'] * 6 + ['B'] * 4 + ['C'] * 2 + ['D'] * 2 + list('EFGHIJ'); rng.shuffle(text)
 new = sum(text[j] not in (text[:j] + text[j + 1:]) for j in range(len(text)))
 R['gt'] = dict(N=len(text), people=len(set(text)), left_out_new=int(new), share=new / len(text), err=new / len(text) * 11 / 12)
@@ -41,7 +41,7 @@ lam = np.arange(1, 4001) ** -1.1; lam /= lam.sum(); n1, m0 = [], []
 for _ in range(300):
     c = rng.multinomial(12000, lam); n1.append((c == 1).sum() / 12000); m0.append(lam[c == 0].sum())
 R['gt_world'] = dict(N1_over_N=float(np.mean(n1)), m0=float(np.mean(m0)), sd=float(np.std(m0)))
-# 6  Boltzmann with three answers: climb J = E_pi[r] - beta KL(pi || pref) on the logits, by its slope, from a far start; no formula
+# 6  reward and KL divergence, three answers: climb J = E_pi[r] - beta KL(pi || pi_ref) on the scores, by gradient ascent, from a far start; no formula
 pref, r = torch.tensor([0.5, 0.3, 0.2], dtype=torch.float64), torch.tensor([0., 1., 2.], dtype=torch.float64)
 J = lambda P, b: float((P * r).sum() - b * (P * (P / pref).log()).sum())
 def climb(b, steps=20000):

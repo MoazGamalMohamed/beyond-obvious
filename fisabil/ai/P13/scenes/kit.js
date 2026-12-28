@@ -3,7 +3,7 @@ import * as B from 'board'; import { setChain, wr, fade, pop } from 'kit'; impor
 export * from '../../L27/scenes/kit.js'; import { plot } from '../../L27/scenes/kit.js';
 export { bars } from '../../L25/scenes/kit.js';
 export { SIM };
-setChain([A`الوادي`, A`الأواني المستطرقة`, A`القفزة`, A`قاعدة صادقة`, A`غود وتورنغ`, A`بولتزمان`]);
+setChain([A`منحنى الحساب الثابت`, A`التقسيم الأمثل للميزانيّة`, A`القدرات الطارئة`, A`قاعدة تقييم صادقة`, A`الكتلة المفقودة`, A`المكافأة والتباعد`]);
 export const AN = K.y, MOD = K.o, READ = K.g, OLDC = '#8fa3ad', NEWC = K.g, LET = K.c, WHOLE = K.o, TRUE = K.g, BAD = K.r;
 // the head of a problem: its number in a gold disc and its name
 export const head = (n, m, id) => { const k = pop(id, 'w1', .5); if (k > 0) { dot(1790, 190, 52 * k, K.y); num(n, 1790, 215, 78 * k, { al: 'c', c: '#22303a' }); } wr(m, 1705, 215, 88, id, 'w2', { c: K.y }); };
