@@ -37,12 +37,12 @@ def shots(T):
 
 def cloudsea(seed=1, k=1., y=(1.2, 15), warm=1.):
     """Above the clouds at sunset: pink cushions to the horizon, a violet ceiling. Returns the clouds."""
-    K.world((.30, .22, .52), .9 * k)
+    K.world((.07, .30, .38), .9 * k)
     K.light("SUN", (-6, 7, 2.6), 3.2 * k * warm, (1, .52, .26), .05, (0, 0, 0))
     K.light("AREA", (-3.4, -3.6, 3.2), 150 * k, (1, .74, .50), 1.2, (0, 0, 1))
     K.light("AREA", (3.6, -2.6, 2.6), 90 * k, (.40, .60, 1), 1.5, (0, 0, 1))
     q = random.Random(seed)
-    m = [K.pbr("cls%d" % i, c, 1., sss=.5, emit=c, es=.10) for i, c in enumerate(((1, .80, .78), (.98, .66, .70), (1, .88, .72)))]
+    m = [K.pbr("cls%d" % i, c, 1., sss=.5, emit=c, es=.10) for i, c in enumerate(((1, .84, .55), (.98, .70, .36), (1, .92, .74)))]
     CL = []
     for i in range(64):
         yy = lerp(y[0], y[1], (i / 64) ** 1.3)
@@ -148,9 +148,13 @@ def s_sun(S, T):
     q = random.Random(4)
     pm = K.pbr("ppr", (1, .85, .35), .3, emit=(1, .70, .18), es=1.6)
     PP = [(K.prim("ico_sphere", "pp", pm, None, subdivisions=2, radius=q.uniform(.02, .045)), [q.random() for _ in range(4)]) for _ in range(90)]
-    ML = K.empty("ml", (0, 0, 0))                                                        # the pepper mill
-    wd = K.pbr("trs", (.30, .14, .06), .3, coat=.7)
-    V.lathe("m", [(0, -.30), (.13, -.30), (.14, -.24), (.09, -.05), (.12, .12), (.10, .16), (.13, .24), (.10, .34), (.03, .38), (.04, .43), (0, .45)], wd, ML, n=50)
+    ML = K.empty("ml", (0, 0, 0))                                                        # a squat tin shaker: green tin, steel lid full of holes
+    wd, st = K.pbr("trs", (.05, .30, .16), .35, coat=.6), K.pbr("mls", (.75, .72, .62), .25, metal=1)
+    V.lathe("m", [(0, -.24), (.20, -.24), (.21, -.22), (.21, .10), (.20, .12), (0, .12)], wd, ML, n=50)
+    V.lathe("m", [(.225, .06), (.225, .17), (.19, .22), (.10, .245), (0, .25)], st, ML, n=50)
+    for h in range(7):
+        r_, a_ = (0, 0) if h == 0 else (.10, h * PI / 3)
+        K.prim("uv_sphere", "m", K.pbr("mlh", (.02, .02, .02), .9), ML, loc=(r_ * math.cos(a_), r_ * math.sin(a_), .247), scale=(.022, .022, .008))
     ML.scale = (1.7,) * 3
     z = O.ziad((-1.30, -.40, .05), .5)
     a0 = T.w(1, min(2, len(T.lines[1]["words"]) - 1)) - T.w(1)
