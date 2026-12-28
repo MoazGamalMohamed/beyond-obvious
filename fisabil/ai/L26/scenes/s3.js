@@ -3,7 +3,7 @@ import * as B from 'board'; import { K, M, A, put, q, at, on, lin, cl, lerp, lin
 import { wr, pop, fade, page, term, card, tick, cross, plot, valley, trace, key, SIM, QU, ANS, OLD, FULL, MIX, BAD } from './kit.js';
 const P = 2, S = SIM.spring, W = SIM.ways;
 // a horizontal bar of length v (bits) from the right edge x0, scale s px per bit
-const price = () => { page(P, null); wr(A`ثمن الدرس`, 960, 200, 80, '301', 'w4', { al: 'c', c: QU });
+const price = () => { page(P, null); wr(A`ماذا ضاع بالدرس؟`, 960, 200, 80, '301', 'w4', { al: 'c', c: QU });
   wr(A`المفاجأة {m|\mathcal{L}} على صفحات من الموسوعة لم يرها، بالبتّ لكلّ حرف`, 1820, 310, 52, '302', 'w4', { c: K.s });
   [[A`قبل الدرس`, SIM.base_bits, OLD, M`2.00`, 'w10', '302'], [A`بعد الدرس`, W.full.bits, FULL, M`10.53`, 'w15', '302'], [A`التخمين الأعمى`, SIM.blind, K.o, M`\log_2 38=5.25`, 'w1', '303']].forEach(([m, v, c, n, f, id], i) => { const k = pop(id, f, .8), y = 440 + i * 120; if (k <= 0) return; alpha(cl(k * 2), () => put(m, 1820, y + 18, 54, { c: K.w })); const w = 90 * v * cl(k); rrect(1360 - w, y - 30, w, 60, 8, c); alpha(cl(k * 2 - 1), () => put(n, 1336 - w, y + 20, 50, { al: 'r', c })); });
   wr(A`صار أسوأ من الأعمى!`, 960, 840, 76, '303', 'w11', { al: 'c', c: BAD });

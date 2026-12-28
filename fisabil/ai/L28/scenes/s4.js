@@ -16,7 +16,7 @@ const bt = () => { page(P, null); wr(A`يختار الناس الأوّل باح
 const goal = () => { page(P, null);
   [[M`\pi`, A`النموذج الجديد`, '405', 'w4', MOD], [M`\pi_{\mathrm{ref}}`, A`النموذج القديم`, '405', 'w16', GREY]].forEach(([m, a, id, f, c], i) => { const y = 220 + i * 90; wr(m, 1800, y, 62, id, f, { al: 'r', c }); wr(a, 1640, y, 56, id, f); });
   wr(A`أن يرفع متوسّط المكافأة`, 900, 220, 56, '405', 'w8', { c: TRU }); wr(A`وألّا يبتعد كثيرًا عن القديم`, 900, 310, 56, '405', 'w12', { c: BAD });
-  wr(M`\mathrm{KL}(\pi\,\|\,\pi_{\mathrm{ref}})=\sum_y\pi(y)\ln\frac{\pi(y)}{\pi_{\mathrm{ref}}(y)}`, 960, 480, 74, '406', 'w3', { al: 'c' }); wr(A`الإنتروبيا النسبيّة من المحاضرة {m|19}`, 1820, 650, 54, '406', 'w3', { c: K.s });
+  wr(M`\mathrm{KL}(\pi\,\|\,\pi_{\mathrm{ref}})=\sum_y\pi(y)\ln\frac{\pi(y)}{\pi_{\mathrm{ref}}(y)}`, 960, 480, 74, '406', 'w3', { al: 'c' }); wr(A`الإنتروبيا النسبيّة من المحاضرة {m|19}`, 1820, 650, 54, '406', 'w3', { c: K.s }); wr(M`\text{relative entropy}`, 1820, 716, 46, '406', 'w3', { al: 'r', c: K.c });
   term(A`تباعد كولباك ولايبلر`, M`\text{Kullback–Leibler divergence}`, 1100, 650, 54, '406', 'w16', { id2: '9406', f2: .02 });
   wr(M`J(\pi)=\mathbb{E}_{\pi}\big[r\big]-\beta\,\mathrm{KL}(\pi\,\|\,\pi_{\mathrm{ref}})`, 960, 810, 92, '456', 'w1', { al: 'c', c: QU });
   [[M`\mathbb{E}_\pi[r]`, A`متوسّط المكافأة تحت النموذج الجديد`, 'w2'], [M`\beta`, A`بارامتر: كم نخاف من الابتعاد`, 'w8']].forEach(([m, a, f], i) => { const y = 950 + i * 78; wr(m, 1800, y, 54, '456', f, { al: 'r', c: QU }); wr(a, 1620, y, 52, '456', f); }); };
@@ -28,7 +28,7 @@ const gibbs = () => { page(P, null); wr(A`أفضل نموذج له شكل واح
 const boltz = () => { page(P, null); term(A`توزيع بولتزمان`, M`\text{Boltzmann distribution}`, 1820, 210, 74, '408', 'w5', { id2: '9408', f2: .02 }); wr(A`من المحاضرة {m|9}`, 1820, 300, 50, '408', 'w7', { c: K.s });
   wr(A`التعلّم`, 1500, 410, 62, '458', 'w1', { al: 'c', c: MOD }); wr(A`الفيزياء`, 640, 410, 62, '458', 'w1', { al: 'c', c: PRX }); if (on('458', 'w1')) line([[1080, 360], [1080, 960]], { c: K.d, w: 3 });
   [[M`\pi^*\propto\pi_{\mathrm{ref}}\,e^{r/\beta}`, M`p\propto e^{-E/T}`, null, '458', 'w1'], [A`المكافأة {m|r}`, A`ناقص الطاقة {m|-E}`, null, '458', 'w4'], [A`البارامتر {m|\beta}`, A`درجة الحرارة {m|T}`, null, '458', 'w6'],
-   [A`أفضل هدف {m|J^*=\beta\ln Z}`, A`ناقص الطاقة الحرّة {m|-F=T\ln Z}`, null, '458', 'w10'], [M`Z`, A`دالّة التجزئة`, null, '468', 'w5']].forEach(([a, b, , id, f], i) => { const y = 520 + i * 105; wr(a, 1500, y, 58, id, f, { al: 'c' }); wr(b, 640, y, 58, id, f, { al: 'c' }); });
+   [A`أفضل هدف {m|J^*=\beta\ln Z}`, A`ناقص الطاقة الحرّة {m|\text{(free energy)}}: {m|-F=T\ln Z}`, null, '458', 'w10'], [M`Z`, A`دالّة التجزئة`, null, '468', 'w5']].forEach(([a, b, , id, f], i) => { const y = 520 + i * 105; wr(a, 1500, y, 58, id, f, { al: 'c' }); wr(b, i === 3 ? 600 : 640, y, i === 3 ? 50 : 58, id, f, { al: 'c' }); });
   wr(M`\text{partition function}`, 640, 1040, 46, '9468', .02, { al: 'c', c: K.c }); };
 const lim = () => { page(P, null); wr(A`نختبر النهايتين`, 1820, 200, 66, '409', 'w1', { c: QU });
   [['1000.0', M`\beta=10^{3}`, A`لا نتحرّك عن القديم`, 'w3', GREY], ['0.5', M`\beta=0.5`, A`بينهما: الميزان`, 'w16', TRU], ['0.001', M`\beta=10^{-3}`, A`كلّنا إلى أعلى جواب`, 'w9', BAD]].forEach(([b, m, a, f, c], i) => { const x0 = 1260 - i * 560, k = fade('409', f);

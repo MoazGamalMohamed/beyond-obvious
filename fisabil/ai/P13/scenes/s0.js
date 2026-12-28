@@ -9,6 +9,6 @@ const start = () => { page(-1, null);
   wr(A`هل يربح؟`, 1400, 960, 92, '001', 'w17', { al: 'c', c: AN }); };
 const L = [A`الوادي`, A`الأواني المستطرقة`, A`القفزة`, A`قاعدة صادقة`, A`غود وتورنغ`, A`بولتزمان`];
 const list = () => { page(-1, null); L.forEach((m, i) => { const y = 240 + i * 150, k = cl(pop('002', 'w4') * 6 - i * .9); if (k <= 0) return; alpha(k, () => { dot(1640, y, 52, i < 3 ? MOD : TRUE); num(i + 1, 1640, y + 26, 76, { al: 'c', c: INK }); put(m, 1540, y + 28, 88, {}); }); });
-  wr(A`ثمن التحسّن`, 520, 400, 96, '002', 'w8', { al: 'c', c: MOD }); wr(A`صدق الأرقام`, 520, 790, 96, '002', 'w12', { al: 'c', c: TRUE }); };
+  wr(A`تكلفة التحسّن`, 520, 400, 96, '002', 'w8', { al: 'c', c: MOD }); wr(A`صدق الأرقام`, 520, 790, 96, '002', 'w12', { al: 'c', c: TRUE }); };
 const game = () => { page(-1, null); [[A`أوقفوا الفيديو`, 'w4', K.y], [A`حاولوا وحدكم`, 'w6', K.o], [A`ثمّ نحلّ معًا`, 'w8', K.g]].forEach(([m, w, c], i) => { const y = 300 + i * 270; box(m, 960, y, 900, 200, 110, pop('003', w), c); if (i) arrow(960, y - 160, 960, y - 110, { c: K.s, w: 9, h: 28, p: q('003', w, .4) }); }); };
 export const s0 = [{ n: 'start', from: '001', f: start }, { n: 'list', from: '002', f: list }, { n: 'game', from: '003', f: game }];

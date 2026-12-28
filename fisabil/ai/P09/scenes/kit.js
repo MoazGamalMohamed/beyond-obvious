@@ -4,7 +4,7 @@ export * from '../../L19/scenes/kit.js';
 export { cell, loop, valley, ball, V } from '../../L18/scenes/kit.js';
 export { SIM };
 import { PAPER, INK } from '../../L19/scenes/kit.js';
-setChain([A`إلى قاع الوادي`, A`كم تعيش الرسالة؟`, A`كتاب من أربع كلمات`, A`ثمن الثقة`, A`كلمة على المسطرة`, A`كاتب أم ناسخ؟`]);
+setChain([A`إلى قاع الوادي`, A`كم تعيش الرسالة؟`, A`كتاب من أربع كلمات`, A`كم تخسر الثقة؟`, A`كلمة على المسطرة`, A`كاتب أم ناسخ؟`]);
 export const AN = K.y, GO = K.g, MSG = K.o;
 // the head of a problem: its number in a gold disc and its name
 export const head = (n, m, id) => { const k = pop(id, 'w1', .5); if (k > 0) { dot(1790, 190, 52 * k, K.y); num(n, 1790, 215, 78 * k, { al: 'c', c: '#22303a' }); } wr(m, 1705, 215, 88, id, 'w2', { c: K.y }); };

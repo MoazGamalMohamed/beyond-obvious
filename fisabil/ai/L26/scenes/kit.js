@@ -2,7 +2,7 @@
 import * as B from 'board'; import { setChain } from 'kit'; import { K, M, A, put, line, dot, ring, rrect, poly, alpha, group, cl, lerp } from 'board'; import { PAPER, INK, plot } from '../../L24/scenes/kit.js';
 export * from '../../L24/scenes/kit.js'; export { term, target, under } from 'kit';
 import { machine as _machine } from '../../L23/scenes/kit.js';   // named here so that b.sh also prepares the writing inside Lecture 23's drawings
-setChain([A`السؤال وحده`, A`الدرس`, A`ثمن الدرس`, A`أوزان قليلة`, A`كم درسًا؟`]);
+setChain([A`السؤال وحده`, A`الدرس`, A`ما ضاع بالدرس`, A`أوزان قليلة`, A`كم درسًا؟`]);
 export const QU = K.y, ANS = K.g, OLD = '#8fa3ad', FULL = K.p, MIX = K.g, LORA = K.c, BAD = K.r, GREY = '#8fa3ad';
 // a speech bubble of paper: m inside, k = how far it has popped
 export const bubble = (m, x, y, z, k, c = K.s) => { if (k <= 0) return; const w = B.wd(m, z) + z * 1.2, h = z * 1.75; group(x, y, Math.min(k, 1.06), () => { poly([[w * .28, h / 2 - 6], [w * .28 + z * .7, h / 2 + z * .75], [w * .28 - z * .5, h / 2 - 6]], PAPER); rrect(-w / 2, -h / 2, w, h, z * .42, PAPER, { s: c, w: 7 }); put(m, 0, z * .32, z, { al: 'c', c: INK }); }); };

@@ -13,7 +13,7 @@
 104|We measure the loudness of the signal by its mean square. By how much does one layer multiply it?
 105|The neuron adds its inputs, each multiplied by a weight from the lot. And a lot adds squares, as we saw with noise. So the loudness is multiplied by the number of inputs, and by the square of the width.
 106|Then comes the rectifier. Half of the sums are negative, and it silences them. So half of the loudness is left.
-107|We want the whole factor to be one. So the square of the width is two over the number of inputs. That is the secret of the two! It is the price of the half that fell asleep.
+107|We want the whole factor to be one. So the square of the width is two over the number of inputs. That is the secret of the two! It makes up for the half that fell asleep.
 108|A question. If we start with twice this width, how much does the loudness grow after ten layers?
 109|Twice, squared, is four. And four, ten times over: a million! And half? One part in a million. That is how one died and the other exploded.
 110|The message that comes back crosses the same weights and the same doors. So the factor is the same. If we keep the way forward, we keep the way back. The message does not fade.
@@ -28,7 +28,7 @@
 206|This is batch normalization. Ioffe and Szegedy wrote it in 2015.
 207|And what did we gain? Multiply all the weights that come in by a thousand. The mean is multiplied by a thousand, and so is the deviation. The division cancels the thousand. The answer did not change!
 208|We repeat the nine starts, from a third of the right size to three times it. They all learn! The two walls are gone.
-209|It has a price. When we use the network, one picture comes, with no batch. So we keep a mean and a deviation from the training, and use them.
+209|It has a drawback. When we use the network, one picture comes, with no batch. So we keep a mean and a deviation from the training, and use them.
 210|Why does it make learning faster? Here we are humble. Its authors gave an explanation. Three years later a paper said: no, it is because the mountain becomes smooth. The tool works before we understand all of it.
 301|What do we want now? To pay an old debt: the dead rectifier. First we ask: who put it to sleep?
 302|The large step. A violent jump pushes its weights to the negative side, so its sum is negative for every picture. Its slope is zero. It does not come back.

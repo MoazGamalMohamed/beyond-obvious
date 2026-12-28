@@ -37,7 +37,7 @@
 303|And c is always more than zero. So the best is always to guess. Most benchmarks of models today grade this way. We are training them to be students who guess.
 304|The proposed cure: say in the question itself: answer if your confidence is above t. A mistake costs t over one minus t, and I don't know is zero.
 305|Now guessing gives c, minus one minus c times t over one minus t. And that is more than zero exactly when c is larger than t.
-306|So the best rule is simple: answer if your confidence exceeds t, otherwise say I don't know. At t equal to three quarters, a mistake costs three points.
+306|So the best rule is simple: answer if your confidence exceeds t, otherwise say I don't know. At t equal to three quarters, the penalty for a mistake is three points.
 307|We try this on our machine. We let it answer only above a threshold we choose. With the old grading, the best threshold is zero: always answer.
 308|With the new grading, the best threshold is near ninety-six in a hundred. It stays silent on eight questions in every hundred, and its mistakes fall from about eight to about one.
 309|And why is the threshold not seventy-five? Because the machine is more confident than it should be about people it never saw: it says seventy-five in a hundred, and it is right in ten. So silence works as far as the confidence is honest, and the exam decides whether silence is worth anything.

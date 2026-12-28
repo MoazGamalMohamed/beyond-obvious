@@ -3,11 +3,11 @@
 import * as B from 'board'; import { K, M, A, put, q, at, on, lin, cl, lerp, line, arrow, dot, ring, rrect, poly, alpha, group, num } from 'board';
 import { wr, pop, fade, page, term, card, tick, under, SIM, QU, OPS, SIZE, DATA, BC, LG } from './kit.js';
 const P = 0;
-const ops = () => { page(P, null); wr(A`ثمن التدريب`, 960, 190, 80, '101', 'w4', { al: 'c', c: QU });
+const ops = () => { page(P, null); wr(A`تكلفة التدريب {m|\text{(training cost)}}`, 960, 190, 80, '101', 'w4', { al: 'c', c: QU });
   wr(A`إلى الأمام: ضربة وجمعة لكلّ وزن في كلّ حرف`, 1820, 340, 54, '102', 'w1'); wr(M`y\ \leftarrow\ y+w\,x`, 520, 340, 84, '102', 'w6', { al: 'c', c: SIZE }); wr(A`عمليّتان`, 1820, 430, 54, '102', 'w15', { c: OPS });
   term(A`عمليّة بالفاصلة العائمة`, M`\text{floating-point operation, FLOP}`, 1820, 530, 52, '102', 'w16', { id2: '9102', f2: .02 });
-  wr(A`إلى الخلف: ميلان لكلّ ضربة`, 1820, 670, 54, '103', 'w1'); wr(M`\frac{\partial\mathcal{L}}{\partial w}=\delta\,x,\qquad \frac{\partial\mathcal{L}}{\partial x}=\delta\,w`, 560, 690, 70, '103', 'w7', { al: 'c', c: SIZE });
-  wr(M`\delta=\partial\mathcal{L}/\partial y`, 560, 800, 44, '103', 'w7', { al: 'c', c: K.s }); wr(A`ضعف الأمام: أربع عمليّات`, 1820, 760, 54, '103', 'w17', { c: OPS });
+  wr(A`الانتشار العكسيّ: ميلان لكلّ ضربة`, 1820, 670, 54, '103', 'w1'); wr(M`\text{backpropagation}`, 1820, 728, 42, '103', 'w2', { al: 'r', c: SIZE }); wr(M`\frac{\partial\mathcal{L}}{\partial w}=\delta\,x,\qquad \frac{\partial\mathcal{L}}{\partial x}=\delta\,w`, 560, 690, 70, '103', 'w7', { al: 'c', c: SIZE });
+  wr(M`\delta=\partial\mathcal{L}/\partial y`, 560, 800, 44, '103', 'w7', { al: 'c', c: K.s }); wr(A`ضعف الأمام: أربع عمليّات`, 1820, 812, 54, '103', 'w17', { c: OPS });
   wr(M`C\approx 6\,N\,D`, 960, 930, 116, '104', 'w9', { al: 'c', c: OPS });
   wr(A`{m|C}: الحساب، {m|N}: عدد الأوزان، {m|D}: عدد الحروف المقروءة`, 960, 1040, 46, '104', 'w13', { al: 'c', c: K.s }); };
 const CT = SIM.count, R = SIM.big; const NM = [M`1.1\times10^{5}`, M`8.1\times10^{5}`, M`4.8\times10^{6}`, M`2.5\times10^{7}`];   // the four counted shapes, N as in results/law.json

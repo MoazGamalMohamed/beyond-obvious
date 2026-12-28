@@ -35,13 +35,13 @@
 212|Is there a shorter way? Sometimes. For a ball thrown in a vacuum, one equation is enough. In air we walked with it step by step, in Lecture 6.
 213|Our game has a shorter way too. We compose every two swaps, and get one rearrangement of the cups. Then we compose every two rearrangements, and so on. So five rounds are enough for twenty-four swaps.
 214|But it is an expensive way. Whoever follows only the ball needs a table of fifty rows: five places times ten swaps. Whoever composes two rearrangements needs a table of three thousand six hundred rows.
-215|So depth can be bought with width, at a very high price.
+215|So depth can be bought with width, at a very high cost.
 216|Researchers have two theorems. The first: a tower with a fixed number of floors that writes its steps can imitate any computer, step by step.
 217|The second: if it does not write, there are questions for which no fixed number of floors is enough. This one rests on a famous conjecture in the theory of computation, which nobody has proved yet.
 218|And why five cups, not four? We measure how much the order matters. We do two things, then undo the first, then the second. If the order did not matter, we would be back at the start. So what remains is the trace of the order.
 219|Four cups have twenty-four arrangements. Their traces are twelve, the traces of the traces are four, then one. The trace has died. Five cups have a hundred and twenty, then sixty, then sixty, and it never dies.
 220|So for four cups a fixed number of wide floors is enough, however long the question. For five we know of no number that is enough. The same property is what stops equations of the fifth degree from being solved by roots.
-301|What do we want now? To know the price of writing. Every piece is a draw from probabilities, and what is written is not erased.
+301|What do we want now? To know the danger of writing. Every piece is a draw from probabilities, and what is written is not erased.
 302|If every step is right ninety-five times in a hundred, then all twenty-four steps are right only twenty-nine times in a hundred.
 303|So we are not content with one road. Here are three roads from the question. The first has probability forty in a hundred, and ends at five. Each of the other two has thirty, and both end at seven.
 304|Whoever takes the most probable road says: five. But the probability of an answer is the sum over the roads that end at it. So seven has sixty in a hundred.
@@ -53,7 +53,7 @@
 310|So can voting save the one that answers at once? With one floor, it too is right on these questions twenty-nine times in a hundred. It voted the same number of times, and reached only thirty-four!
 311|So voting removes the error of the draw, and does not remove ignorance. We know these two from Lecture 10: variance and bias.
 312|In a mathematics exam for the best students in 2024, the model o1 was right seventy-four times in a hundred. With a vote of sixty-four attempts: eighty-three.
-313|The price is clear. Every piece climbs the whole tower, so a thousand pieces cost a thousand climbs. But we pay it only for the hard question, and we need no bigger tower.
+313|The cost is clear. Every piece climbs the whole tower, so a thousand pieces cost a thousand climbs. But we pay it only for the hard question, and we need no bigger tower.
 401|What do we want now? A machine whose steps are more often right. The first idea: a teacher who writes the steps, and the machine imitates, as in Lecture 26.
 402|So we made a careless teacher: by lot, one step in five is wrong. And the machine erred just like the teacher: twenty in a hundred. For the surprise is smallest when it states the probabilities as they are, errors included.
 403|So can it get ahead of its teacher? Yes, if we have a judge. This judge does not know the steps. The judge lifts the last cup, and says: the ball is here, or it is not.

@@ -51,13 +51,13 @@
 309|The fastest is when the two have the same size. Then each is the square root of beta. And with the best choice, the number of steps grows not with the condition number but with its square root.
 310|Let us test it. A valley with condition number one thousand. The walker: 3454 steps. The ball: 204!
 311|Polyak wrote it down in 1964 and called it the method of the heavy ball. Today its idea is inside most training tools.
-401|What do we want now? To lower the price of a step. The slope is an average over all examples. A billion examples? We read them all to take a single step!
+401|What do we want now? To lower the cost of a step. The slope is an average over all examples. A billion examples? We read them all to take a single step!
 402|A bold idea: ask one example, chosen by lot. Its answer is mostly wrong. But the average of these answers is exactly the right slope.
 403|A trembling compass. Not true on a single look, true on average. It is called stochastic gradient descent.
 404|Back to the neuron of Lecture 4 that tells two from three. How close is the slope of a small batch to the slope of all the pictures? We measure the cosine of the angle.
-405|One picture: about a quarter. Thirty-two: 0.85. A thousand: 0.99. So a small batch knows the direction, at a far lower price.
+405|One picture: about a quarter. Thirty-two: 0.85. A thousand: 0.99. So a small batch knows the direction, at a far lower cost.
 406|Now a race. Each gets twelve thousand pictures and sees them once. The first looks at all of them, then steps. The second steps after every thirty-two.
-407|The first took one step, and his loss is 0.70. The second took 375, and his loss is 0.13. For the same price!
+407|The first took one step, and his loss is 0.70. The second took 375, and his loss is 0.13. At the same cost!
 408|But the die never rests. At the bottom the true slope is zero, and the slope of a single example is not. So the walker keeps trembling.
 409|By how much? We calculate it for one parameter. Each step forgets a part of the old tremble and adds a new one. So it settles at this number. And the experiment on Hubble's table agrees.
 410|The meaning: the step is like a temperature. Wide? A lot of trembling. And a smith knows the remedy: heat the metal, then cool it slowly. This is called annealing.

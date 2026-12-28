@@ -89,7 +89,7 @@
 \textbf{وميل الوزن نفسه؟} الوزن عدد واحد عمل في كلّ خطوة. ليكن $u_t=w\,h_{t-1}+x_t$ مجموع الخطوة $t$، و$h_t=\tanh u_t$. نتخيّل لكلّ خطوة نسختها $w_t$ من الوزن، ونشتقّ مع كلّ نسخة، ثمّ نساوي النسخ كلّها بـ$w$. فقاعدة السلسلة تجمع:
 \begin{equation}\label{eq:bptt}\pa Lw=\sum_{t=1}^{T}\pa L{u_t}\,h_{t-1} ,\qquad \pa L{u_t}=\pa L{h_T}\,(1-h_t^2)\prod_{k=t+1}^{T}w\,(1-h_k^2) .\end{equation}
 هكذا جمعنا أنصبة الأماكن في المحاضرة الخامسة عشرة، وهنا نجمع أنصبة اللحظات. واسمه الانتشار العكسيّ عبر الزمن (\en{backpropagation through time}). وفي \eqref{eq:bptt} ترى الداء كلّه: نصيب اللحظة $t$ يحمل $T-t$ عاملًا. فإذا كانت العوامل أصغر من $1$، لم يبق في المجموع إلّا نصيب اللحظات الأخيرة.
-\begin{thm}[ثمن الأمان]\label{thm:price}ليكن $w>1$. ما يبقى من الرسالة بعد خطوة، وأكبر دفعة ثابتة لا تقلب الجواب:
+\begin{thm}[ما نخسره بالأمان]\label{thm:price}ليكن $w>1$. ما يبقى من الرسالة بعد خطوة، وأكبر دفعة ثابتة لا تقلب الجواب:
 \begin{equation}\label{eq:price}s=w\,(1-h_*^2)<1,\qquad x_c=w\,h_c-\operatorname{artanh}h_c,\quad h_c=\sqrt{1-\tfrac1w} .\end{equation}
 وكلّما كبر $w$ كبرت $x_c$ وصغر $s$.\end{thm}
 \begin{proof}\textbf{الميل.} من $h_*=\tanh(wh_*)$ نجد $w=\operatorname{artanh}(h_*)/h_*$، فـ$s=(1-h_*^2)\operatorname{artanh}(h_*)/h_*$. ومن المتسلسلة $\operatorname{artanh}h=h+\tfrac{h^3}3+\tfrac{h^5}5+\cdots$:

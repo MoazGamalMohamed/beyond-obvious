@@ -34,5 +34,5 @@ const result = () => { page(P, null);
   if (on('110', 'w18')) tick(1240, 975, 80, q('110', 'w18', .5)); };
 const sum1 = () => { page(P, null); const F = valleyPlot(560, 260, 800, 400, 34); pointsOn(F, 1); fn(F, par, 5.82, 7.18, 1, LET, { w: 6 }); diam(F.X(XS), F.Y(LMIN), 20, AN, 1);
   dot(F.X(XH), F.Y(par(XH)), 14, MOD); wr(M`N_{\rm opt}/2`, F.X(XH) - 26, F.Y(par(XH)) - 24, 36, '111', 'w10', { al: 'r', c: MOD });
-  sumUp(A`ثلاث نقاط تكفي لرأس الوادي`, A`والقاع مسطّح: نصف الحجم يكتب كلّ حرف بنصف الثمن`, '111', 'w3', 'w8'); };
+  sumUp(A`ثلاث نقاط تكفي لرأس الوادي`, A`والقاع مسطّح: نصف الحجم يكتب كلّ حرف بنصف التكلفة`, '111', 'w3', 'w8'); };
 export const s1 = [{ n: 'task1', from: '101', f: task }, { n: 'solve1', from: '104', f: solve }, { n: 'result1', from: '107', f: result }, { n: 'sum1', from: '111', f: sum1 }];

@@ -1,10 +1,10 @@
 1|We trained twenty-two models, and gave each model a budget of compute: a number of operations it may not exceed.
 2|With a budget of ten to the fourteen, the model with seven and a half million weights ended at three bits per letter. And the one with eight hundred thousand: two and a half.
 3|So bigger is not always better. But with thirty times the compute, the same big model went below two bits: the lowest surprise in all our trainings.
-4|So we have three questions. How do we count the price of training?
+4|So we have three questions. How do we count the cost of training?
 5|And how do we split the budget between the size of the model and what it reads?
 6|And what does the next step cost?
-101|What do we want now? To count the price of training.
+101|What do we want now? To count the cost of training.
 102|Every weight, for every letter, multiplies once and adds once when the letter goes forward: two operations. And the name of one of them: a floating-point operation.
 103|And backpropagation computes two slopes for every multiplication: the slope of the loss with respect to the weight, and with respect to what came into it. So it costs twice the forward pass: four operations.
 104|So the total is six operations per weight per letter. The compute equals six, times the number of weights, times the number of letters it reads.
@@ -32,7 +32,7 @@
 308|So our three points side with Kaplan. Then who is right?
 401|What do we want now? A second, independent method.
 402|We write the surprise in one equation with three terms. The first is constant: a surprise that no model removes, because it is the entropy of the language itself. And its name: the irreducible loss.
-403|The second: the price of a small model, falling with the size with exponent alpha. And the third: the price of little reading, falling with the letters with exponent beta.
+403|The second is an excess caused by a small model, falling with the size with exponent alpha. And the third is an excess caused by little reading, falling with the letters with exponent beta.
 404|And we want the least surprise with the compute fixed. And the tool: the Lagrange multiplier.
 405|And its meaning here is simple: at the best point, the last operation we spend on size gains exactly what it would have gained on reading. Otherwise, we would move it to the better one.
 406|Like water in communicating vessels: it does not settle until its surface is level. And from this balance comes the exponent of the size: beta, over alpha plus beta.
@@ -42,7 +42,7 @@
 410|And Meta measured it for Llama 3, with budgets thousands of times larger than ours and more: fifty-three hundredths.
 411|And Porian and colleagues showed, in 2024, that Kaplan's large exponent came from an incomplete count of the operations, a long warmup on the small budgets, and settings not tuned for each size. And after correcting them: about one half.
 412|So the lesson: an exponent we measure at small scale, and then extend its line to the giants, may deceive us. And this extension is extrapolation.
-501|What do we want now? To know the price of the next step.
+501|What do we want now? To know the cost of the next step.
 502|The surprise above the floor also falls with the compute by a power law. So to halve it, we multiply the compute by a fixed number: tens or hundreds of times, in our two methods. And the next half costs the same factor once again.
 503|And this is what economists call diminishing returns. Progress does not stop, but each step costs more than the one before.
 504|And the letters have a limit too. Published human text may be used up in training between 2026 and 2032, by the estimate of Villalobos and colleagues.
@@ -50,13 +50,13 @@
 506|And copying a random string rose above chance only at the largest budgets. So the ability follows the surprise, not the size. And some of the published jumps came from measures that know only full right or full wrong.
 507|So scaling lowers the surprise by a law we measure. But it does not tell us where the model errs, nor when it makes things up while confident.
 601|This is the whole board. And we return to our three questions.
-602|How do we count the price? Six operations per weight per letter.
+602|How do we count the cost? Six operations per weight per letter.
 603|And how do we split the budget? Where the last operation gains as much on size as on reading. And for the large budgets, the two grow roughly together.
 604|And what does the next step cost? A fixed factor of compute, for every halving of the surprise above the floor.
-605|And the thread that ties them: the model improves by a law we measure, and its price grows by a law we measure too.
+605|And the thread that ties them: the model improves by a law we measure, and its cost grows by a law we measure too.
 606|And we open the ledger of debts. How the models grow: paid. And a debt waits: what does the surprise not tell us?
 607|Close your notebooks now. Three questions from memory.
-608|The first: where does the six in the price of training come from?
+608|The first: where does the six in the cost of training come from?
 609|The second: why must the sum of the two exponents be one?
 610|The third: why may an exponent measured on small models deceive us?
 611|If you answered them in your own words, the lecture is yours. And if you stumbled, you know which minute to return to.

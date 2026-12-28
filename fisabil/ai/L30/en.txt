@@ -27,7 +27,7 @@
 206|Now we build the law. How many other pages carry all our words by accident? If the words are independent, we multiply their probabilities. And multiplying becomes adding in the logarithm.
 207|So their number, on average, is the number of pages N times e to the minus the sum of the surprises.
 208|When it falls below one, our page stands alone. And that is the condition: the sum of the surprises of the words is larger than the logarithm of N.
-209|It means that picking one page out of N takes an amount of information equal to the logarithm of N. The words pay this price, each one as much as its surprise.
+209|It means that picking one page out of N takes an amount of information equal to the logarithm of N. The words bring it, each one as much as its surprise.
 210|A question for you. A library of one million pages. Every word of your question is on one page in a hundred. How many words are enough?
 211|Three words bring us to the edge: a hundred times a hundred times a hundred is a million. The fourth one decides. That is why we type only a few words into a search engine, and it is enough.
 212|Let us test it. We draw a page, and draw words from it. How often was it the only one? With a thousand pages, then ten thousand, then a hundred thousand.
@@ -45,7 +45,7 @@
 307|The more pages there are, the higher the loudest of them. We saw it in Lecture 15, when we searched for a five in the noise. The loudest is the square root of two times the logarithm of N, over d.
 308|And how loud is the right page? It holds many facts, m of them, and it has one arrow, of length one. They share it. The part of each fact is one over the square root of m. Pythagoras!
 309|So we hear the fact as long as one over the square root of m is larger than the loudest of the others. We square and turn it over. Out comes: m is smaller than d over two times the logarithm of N.
-310|d is what the arrow has room for. The logarithm of N is the price of choosing among the pages, once more. And m is how many facts one arrow can carry before they are lost in the noise.
+310|d is what the arrow has room for. The logarithm of N is the information needed to choose among the pages, once more. And m is how many facts one arrow can carry before they are lost in the noise.
 311|We test it with arrows drawn by lot, in four libraries from a hundred pages to a hundred thousand. The circles are measured, the lines are theory.
 312|Let us put in the researchers' numbers: an arrow of seven hundred and sixty-eight numbers, and twenty-one million pages. Out comes twenty-three facts. That is why a book is cut into short pieces, each with its own arrow.
 313|With real pages it is worse, because many of them speak about the same topic. We took four thousand arrows. One arrow for every page, and we find sixty in a hundred. One for every two pages: thirty. One for every four: ten.
@@ -60,7 +60,7 @@
 406|The model does not press a button. All it does is write pieces, as it always did. The program around it reads the request and carries it out.
 407|But when should it ask? If it always asks, it wastes time. If it never asks, it makes things up, as we saw. And we have no teacher to tell it in every sentence: ask here.
 408|In 2023, researchers found a teacher: surprise. We read a new text and measure two things. How surprised was the machine by what was written, when it had no tool? And how surprised is it with the tool's answer in front of it?
-409|The difference is the information we gained. If it is more than a limit that we choose, we write the request into the text. If not, we delete it. And the limit is the price of the request.
+409|The difference is the information we gained. If it is more than a limit that we choose, we write the request into the text. If not, we delete it. And the limit is the cost of the request.
 410|Then the machine learns this text as it learns any text. And with it, it learns when to ask. Nobody told it anything.
 411|Whoever had a month it knew by heart, it answered by itself. Whoever it had not seen in training, it asked about. And we never told it whom it knows and whom it does not.
 412|And it rose from ninety to ninety-nine right answers in a hundred, though it asks the library in only a tenth of the questions.

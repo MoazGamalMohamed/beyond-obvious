@@ -4,7 +4,7 @@ export * from 'kit'; export { SIM };
 export { BAD, OK, PAPER, INK, w, X, code, plot, digit } from '../../L05/scenes/kit.js';
 export { person, say } from '../../L01/scenes/kit.js';
 import { plot, digit } from '../../L05/scenes/kit.js';
-setChain([A`من عدد إلى احتمال`, A`ثمن الثقة الكاذبة`, A`دَين المربّع`, A`ليلة الإطلاق`, A`عشرة أجوبة`]);
+setChain([A`من عدد إلى احتمال`, A`كم تخسر الثقة الكاذبة؟`, A`دَين المربّع`, A`ليلة الإطلاق`, A`عشرة أجوبة`]);
 export const panel = (x, y, W, H, c = K.d, w = 4) => rrect(x - W / 2, y - H / 2, W, H, 26, '#122730', { s: c, w });
 export const YS = K.o, NS = K.c, SU = K.y, PR = K.g, LS = K.r;
 export const sig = s => 1 / (1 + Math.exp(-s)), pT = t => sig(SIM.w * t + SIM.b);

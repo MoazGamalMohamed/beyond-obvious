@@ -1,7 +1,7 @@
 title | أن يعمل التدريب فعلًا: البداية والتسوية وآدم | Making training work: the start, levelling, and Adam
 question | ثلاث شبكات بينها فرق في عدد واحد. الأولى تموت، والثانية تنفجر، والثالثة تتعلّم. فما هذا العدد؟ | Three networks differ in a single number. The first dies, the second explodes, the third learns. What is this number?
 needs | الزخم من المحاضرة الثامنة، والمقوّم من الحادية عشرة، والانتشار العكسيّ من الثانية عشرة، والحزمة من الثالثة عشرة | Momentum from Lecture 8, the rectifier from Lecture 11, backpropagation from Lecture 12, the batch from Lecture 13
-result | البداية الصحيحة: مربّع العرض اثنان على عدد المداخل، والاثنان ثمن النصف الذي يسكته المقوّم (weight initialization) | The right start: the square of the width is two over the number of inputs, and the two is the price of the half that the rectifier silences (weight initialization)
+result | البداية الصحيحة: مربّع العرض اثنان على عدد المداخل، والاثنان تعويض النصف الذي يسكته المقوّم (weight initialization) | The right start: the square of the width is two over the number of inputs, and the two makes up for the half that the rectifier silences (weight initialization)
 result | من حفظ جهارة الإشارة في الذهاب حفظها في الرجوع، فلا يتلاشى التدرّج ولا ينفجر | Whoever keeps the loudness of the signal on the way forward keeps it on the way back, so the gradient neither vanishes nor explodes
 result | تسوية الحزمة لا ترى مقياس الأوزان، فتتعلّم الشبكة من أيّ بداية جرّبناها (batch normalization) | Levelling each batch does not see the size of the weights, so the network learns from every start we tried (batch normalization)
 result | الأعداد لا تكون كلّها تحت متوسّطها، وبهذا يستيقظ المقوّم النائم | Numbers cannot all be below their own mean, and this wakes the sleeping rectifier

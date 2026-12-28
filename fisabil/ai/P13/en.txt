@@ -12,7 +12,7 @@
 109|Half the optimum lies one logarithm of two away, so it loses kappa times its square: about four hundredths of a bit.
 110|A second way: we let the computer fit the parabola to the three points, then search for the lowest of two million points: the same vertex, and the same curvature.
 111|Summary of the problem: three points are enough for the bottom of the valley. And the bottom is flat: half the size loses only a little, and afterwards writes every letter at half the cost.
-201|Problem two. The surface of surprise from Lecture 27: the floor, plus the cost of a small model, plus the cost of little reading. The tokens it reads are the compute over six times the size.
+201|Problem two. The surface of surprise from Lecture 27: the floor, an excess caused by a small model, and an excess caused by little reading. The tokens it reads are the compute over six times the size.
 202|In 2024 researchers fitted it again to the trainings of Hoffmann and colleagues: alpha about thirty-five hundredths, and beta about thirty-seven.
 203|At the best split of the budget, what is the ratio of the last two terms? And with what exponent does the optimal size grow with the compute? Pause, and try.
 204|The solution. We differentiate with respect to the size. The model term falls by alpha times itself over the size. The reading term rises by beta times itself over the size, because the tokens shrink when the size grows.
@@ -21,7 +21,7 @@
 207|With all the numbers, and with the budget of the model of Hoffmann and colleagues, about six times ten to the twenty-three: the optimal size is seventy-two billion weights, and the tokens about one thousand three hundred billion.
 208|This is very close to what they actually chose: seventy billion weights, on one thousand four hundred billion tokens.
 209|A second way: the computer searched for the least surprise at five budgets, with no formula. The ratio of the two terms is one point zero five at all of them, and the slope of the size is fifty-one hundredths.
-210|Summary of the problem: at the optimum no cost dominates the other. And because alpha and beta are close, the size and the tokens grow together, each roughly as the square root of the compute.
+210|Summary of the problem: at the optimum neither excess dominates the other. And because alpha and beta are close, the size and the tokens grow together, each roughly as the square root of the compute.
 301|Problem three. An answer of ten letters counts as right only if all its letters are right. Each letter is right with probability p, independently of the others.
 302|What share of answers is right when p is seventy hundredths, eighty, ninety, and ninety-five? And at what p are half of them right? Pause, and try.
 303|The solution. The letters are independent, so we multiply their probabilities: p to the tenth. Three percent, then eleven, then thirty-five, then sixty.

@@ -1,0 +1,97 @@
+1|We write a word in ink on still water. It spreads, it fades, and then it is lost. Have you ever seen ink come back to its word?
+2|This machine does something like it. It starts from snow: every point of it was drawn by lot, and there is no picture there. And it ends in a seven that nobody wrote.
+3|Was the seven hidden in the snow? No. The possible pictures of this size, in black and white alone, are a one followed by two hundred and thirty-six zeros. The atoms of the visible universe: eighty zeros only.
+4|If we waited for the lottery alone, not one digit would ever come out. So how does the machine find its way in this crowd?
+5|In 2015, researchers took an idea from statistical physics. We do not teach the machine to draw. We erase a picture step by step, and teach it to go back one single step.
+6|Its name in Arabic, and in English:
+7|So we have three questions today. How does ink come back?
+8|How do we ask for one particular picture?
+9|And does the machine really draw, or does it remember what it has seen?
+101|What do we want now? To erase a picture on a road where we know every step.
+102|A grain of ink is pushed by the water from all sides. We met this Brownian motion in Lecture 13. Every kick is a draw from the bell curve: small, and with no memory of the kicks before it.
+103|Independent kicks add in their squares. So after a hundred kicks we are ten times one kick away, not a hundred.
+104|That is why we do not need to walk. One jump is enough. The new place is the first place plus sigma times one draw from the bell. Sigma says how far we have gone.
+105|Einstein wrote it in 1905: sigma squared grows with time. With it, atoms were counted.
+106|Now the most important move of the lecture. The picture is seven hundred and eighty-four numbers. So it is an arrow. So it is one single point, in a space with that many dimensions.
+107|And all the digits that people might write are a cloud of points there. This cloud is our word written in ink. And every grain in it is a whole picture.
+108|We let the ink spread: to every point of the picture we add a draw from the bell. With sigma one, the noise is as large as the picture. With five, we see nothing.
+109|We see nothing. And the machine? We trained a network to read digits in noise. At five, it still gets three quarters of the pictures right. So the digit is still there, spread over all the points.
+110|At sixty: thirteen in a hundred, and luck alone gives ten. The digit is almost lost.
+111|And whatever the start, the end is one bell. This is what we want: an end that we can draw from ourselves.
+112|So if we know how to go back from it step by step, we draw new snow, and come back to a new picture.
+201|What do we want now? To go back one single step.
+202|A question for you. This grain came here by a small kick. And a kick does not prefer right to left. So is it equally likely that it came from here, or from there?
+203|No! On its right there is a crowd, on its left there is emptiness. More of the grains that arrive come from the crowd. Not because the kick prefers them, but because they are many.
+204|This is the rule of Bayes. The chance that it came from some place is the bell of the kick times the density of the ink there.
+205|The step is small. So the logarithm of the density near us is a straight line, and only its slope matters. And a bell multiplied by the exponential of a straight line stays a bell of the same width, with its centre moved.
+206|So this is the way back: our place now, plus beta times the gradient of the logarithm of the density, plus a new kick of the same size.
+207|Beta is the square of one kick. The gradient is an arrow that points to where the ink is crowded. So spreading is kicks alone. Going back is the same kicks, with someone to guide them.
+208|And we tested it. We filmed a hundred million grains, took all those that stand here now, and ran the film back one step: where were they? The points come from counting, the line from the equation.
+209|And this arrow is a force. In Boltzmann's law, the probability is the exponential of minus the energy over the temperature. Take the logarithm, then the gradient, and out comes minus the slope of the energy: the force that takes a ball down into a valley.
+210|Among statisticians and in machine learning it has a famous name:
+211|And it brings a gift. Z, the sum over all possible pictures, nobody can compute. But it is the same everywhere. So its gradient is zero, and we do not need it.
+212|Now we bring the ink back. We draw fifteen hundred grains from the wide bell, and give them the force.
+213|The word is back! With the kicks alone, from the same start, they only get more lost.
+214|And we broke no law of entropy. Ink does not come back by itself. It was brought back by a force that knows the shape of the word.
+215|So one question is left: who knows the force? Here we knew it because we wrote the word ourselves. But the density of the cloud of pictures, nobody knows.
+301|What do we want now? The force of a cloud whose density we do not know. All we have is pictures from it.
+302|Let us play an easier game. We take a picture, add the noise with our own hands, and ask the machine: what was it like? The loss is the square of the difference.
+303|And we need no teacher to write the answers for us. The picture is the answer. This is how text taught itself in the game of the next word.
+304|What is the best answer? The noisy picture may have come from more than one picture. And the square wants the mean, as we proved in Lecture 7. So the best answer is the mean of all the possible pictures, each as much as it is likely.
+305|If there is little noise, a clear digit comes out. If there is much, all digits become possible, and out comes their mean: a blot.
+306|Now the secret. We write down the density of the ink. Around every picture there is a bell of width sigma, and the density is the sum of the bells. Then we take the derivative.
+307|The derivative of the bell is the bell itself, times the difference: the picture minus our place, over sigma squared. We add them all up and divide by the density. And the sum becomes a mean.
+308|Out comes the most beautiful equation of the lecture. The force is the best answer, minus our place, over sigma squared.
+309|So the force is an arrow, from the noisy picture to the best guess of its origin. Whoever is good at removing noise knows the force. And we never asked it about the density!
+310|Its name:
+311|The machine is the convolutional network that we know, but it gives out a picture. It shrinks what it sees twice, until it sees the whole picture. Then it enlarges it twice, until it draws the details. And between the two ways there are bridges.
+312|So it has the shape of the letter U, and that is its name.
+313|We trained it on sixty thousand digits in people's handwriting, with every strength of noise. This is what it sees, and this is what it says. At sigma five, where we see nothing, it brought out the digit.
+401|What do we want now? A new picture, from snow that was never seen before.
+402|Why not jump straight to the machine's answer? Because the snow could be any digit. So its first answer is the blot. And a blot is not a digit.
+403|So we take a small step towards it, and ask again. There is a little less noise, so fewer pictures are possible, so the answer is clearer.
+404|Let us write it. The new place is the machine's answer, plus what lies between us and it, made smaller by as much as the noise went down. And if we like, we add a small new kick.
+405|A hundred steps. And this is what came out. Digits that nobody wrote!
+406|We showed a thousand of them to the network that reads digits. It was sure of RRR in every hundred. With people's digits: RRR.
+407|We never told it which digit we want. So when did it decide? We stop it on the way, and go on from the same place twice, with different kicks.
+408|If we stop it early, two different digits come out. If we stop it late, the same digit comes out always. So the decision lies between them.
+409|To understand it, take the smallest world. Two pictures only: one, and minus one. The best answer becomes a single neuron, and its weight is one over sigma squared.
+410|And we know this neuron! It is the smallest memory, from Lecture 18, and its equation is that of the magnet. Weight below one: one valley. Above one: two valleys.
+411|So sigma squared is the temperature. And drawing is cooling. Above the Curie point everything is possible. Below it the valley splits, and the ball has to choose.
+412|The cloud of digits is like it. The choice begins when sigma squared falls below the largest variance of the cloud. We computed it from the pictures alone, without any network: sigma RRR. And that is where the curve begins to rise.
+413|And the second witness: the network that reads in noise. From its confidence alone, the rule of Bayes computes this whole curve. A reader that never drew, a painter that never read, and they said the same thing!
+501|What do we want now? To ask for a seven, and have it draw a seven.
+502|The rule of Bayes once more. The probability of the picture, now that we asked for a seven, is the probability of the picture, times the chance that we read it as a seven, over a constant that does not matter to us.
+503|We take the logarithm and the gradient, and the product becomes a sum. Two forces: the first pulls towards the cloud of pictures, the second pulls towards the seven.
+504|And we have seen the second! With it we fooled the network in Lecture 13. Alone, it fools: this is noise with no digit in it, and the network is sure that it is a seven, RRR in a hundred.
+505|But together with the first, it cannot leave the cloud of pictures. So it draws a seven.
+506|And we do not need another network. In its lessons we give the machine the name of the digit, and hide it from time to time. So it learns two answers: with the wish, and without it. And the difference between them is the force of the wish.
+507|And we can pull harder than Bayes says. We multiply this difference by a number larger than one. In Arabic, and in English:
+508|With no extra pull, the wished digit came RRR times in a hundred. With three times the pull: RRR. But the sevens became alike: RRR of their variety was left. Like temperature in writing: clearer, and less varied.
+509|And if the wish is a whole sentence? Every word has an arrow. And every patch of the picture asks the words: which of you belongs to me? It is cross-attention, from Lecture 20.
+510|A picture on a screen is about eight hundred thousand numbers. So first we press it into sixteen thousand, draw there, and then unpack. The name of that place:
+511|So this is what happens when you write a sentence and wait for its picture. Snow, then tens of steps, and in every step two forces.
+601|What do we want now? To know whether it draws, or remembers.
+602|And here is what should worry us. We did not give it the cloud. We gave it sixty thousand points of it. And for these points we know the best answer, with no network and no training.
+603|We measure our distance to every picture. We turn the distances into weights with softmax, so the nearest takes more. Then we add up the pictures with their weights. It is attention itself! The pictures are keys, and our place is the query.
+604|We tried it two hundred times, drawing new snow each time. Two hundred pictures came out, all of them training pictures, point for point. So the best possible pupil is a copyist!
+605|And our network was trained for the same goal. A question: so where did the new digits come from?
+606|From what it cannot do! Its weights have no room for sixty thousand pictures. And every neuron sees a small patch, and walks with the same weights everywhere. All that is left for it is to learn what repeats: how a line bends, and where it ends.
+607|Let us give it a hard exam. We split the writers into two halves. One network learns from three hundred people, another from three hundred others. Then we give both the same snow.
+608|They drew almost the same picture! And their lessons have not one picture in common. So they did not learn their lessons. They learned the cloud that the lessons came from.
+609|And if we give each of them ten pictures? Each copied its lessons. It is overfitting, from Lecture 10: it memorizes when the lessons are few, and generalizes when they are many.
+610|And what is repeated is remembered, however many the lessons are. In 2023, researchers drew a hundred and seventy-five million pictures from one of the large models. They found a hundred and nine copies of pictures it was trained on.
+611|So a picture today comes with two questions. Is it a copy of someone's work? And did what it shows happen? Its beauty answers neither. Its source does.
+701|This is the whole board. And we return to our three questions.
+702|How does ink come back? By a force that points to the crowd. And whoever is good at removing noise knows it.
+703|How do we ask for one particular picture? By a second force, that we add to the first.
+704|Does it draw, or remember? It remembers when the lessons are few or repeated. It draws when they are so many that it cannot learn them by heart.
+705|And the idea is wider than pictures. In 2024, a machine started from atoms scattered by lot, and arranged them into a protein, together with what binds to it.
+706|Close the notebook now. Three questions from memory.
+707|The first: a kick prefers no side. So why does the way back prefer one?
+708|The second: why do we not jump from the snow to the picture in one leap?
+709|The third: why does the best possible pupil copy, while our network does not?
+710|If you answered them in your own words, the lecture is yours. And if you stumbled, you know which minute to return to.
+711|In the lecture's file are all the proofs, problems with their solutions, and a program that trains this machine on your own computer.
+712|Every digit that we drew cost us a hundred questions to the network. And the large models need whole centres. In the last lecture: how do we make them small enough to run in your pocket, without forgetting what they learned?
+713|Until then, if you see ink spreading, remember: to come back, it lacks nothing but someone to guide it. See you soon.

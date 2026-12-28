@@ -26,7 +26,7 @@ const push = () => { page(P, null); const k = fade('514', 'w1'), F = gplot(k); i
   wr(A`ثمّ إلى {m|-0.6}، تحت البداية {m|0.87}`, 1820, 520, 52, '514', 'w12', { c: BAD }); wr(A`في التجارب {m|32} كلّها`, 1820, 640, 58, '514', 'w19', { c: QU }); };
 const law = () => { page(P, null); wr(A`قانون دقيق`, 1820, 200, 64, '524', 'w2', { c: QU });
   const R = (e, a, y, id, f, g, c = K.w) => { wr(e, 760, y, 66, id, f, { al: 'c', c }); wr(a, 1820, y, 50, id, g ?? f, { c: K.s }); };
-  R(M`\frac{d}{db}\,\mathbb{E}_{\pi_\beta}[\hat r]=\mathrm{Var}_{\pi_\beta}(\hat r)\ \ge0`, A`التباين: لا يكون سالبًا`, 310, '524', 'w9', 'w14', PRX);
+  R(M`\frac{d}{db}\,\mathbb{E}_{\pi_\beta}[\hat r]=\mathrm{Var}_{\pi_\beta}(\hat r)\ \ge0`, A`التباين: لا يكون سالبًا`, 310, '524', 'w9', 'w14', PRX); wr(M`\text{variance}`, 1820, 372, 44, '524', 'w14', { al: 'r', c: K.c }); wr(M`\text{covariance}`, 1820, 527, 44, '524', 'w21', { al: 'r', c: K.c });
   R(M`\frac{d}{db}\,\mathbb{E}_{\pi_\beta}[r]=\mathrm{Cov}_{\pi_\beta}(r,\hat r)`, A`التغاير: قد يكون سالبًا`, 465, '524', 'w18', 'w21', TRU);
   R(M`b=\frac{1}{\beta},\qquad \pi_\beta(y)=\frac{\pi_{\mathrm{ref}}(y)\,e^{b\,\hat r(y)}}{Z}`, A`البرهان: {m|b} قوّة الدفع`, 620, '564', 'w5', 'w1');
   R(M`\frac{d}{db}\,\mathbb{E}_{\pi_\beta}[f]=\mathbb{E}[f\,\hat r]-\mathbb{E}[f]\,\mathbb{E}[\hat r]=\mathrm{Cov}(f,\hat r)`, A`لأيّ مقدار {m|f}`, 775, '574', 'w1');

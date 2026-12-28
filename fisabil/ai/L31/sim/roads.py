@@ -1,7 +1,7 @@
 """roads.py WHAT DRAW.pt READER.pt FOLDER OUT.json : what the machine of draw.py does on the way back from noise (Lecture 31). WHAT is one of
+  see     three test digits with noise 0, 1, 2, 5, 8: what the machine sees and what it says; and six pictures of its lessons with their names
   new     1000 pictures from new noise, no wish: how sure is the reader, which digits come out, and what happens with fewer steps
-  decide  stop on the way at noise s, go on twice with new kicks: is it the same digit? Theory (Bayes): the mean over x of sum_c P(c | x)^2, with P(c | x) of the reader, a network that never drew;
-          and the first moment of choice, s^2 = the largest variance of the cloud of pictures (largest eigenvalue of its covariance)
+  decide  stop on the way at noise s, go on twice with new kicks: is it the same digit? Theory (Bayes): the mean over x of sum_c P(c | x)^2, with P(c | x) of the reader, a network that never drew
   wish    ask for a digit, with the pull of the wish made (1 + w) times stronger: does it come, and how different are ten sevens?
   bayes   D(x, s | c) - D(x, s) = s^2 grad log P(c | x): the left side from the machine that draws, the right side from the network that reads
   fool    the pull of the reader alone, without the force of the pictures: a sure reader and no digit"""
@@ -10,19 +10,21 @@ from net import *
 from reader import Reader, says
 what, a, b, folder, out = sys.argv[1:6]; A, B = torch.load(a), torch.load(b); N = Eraser().to(memory_format=torch.channels_last); N.load_state_dict(A['net']); N.eval(); R = Reader(); R.load_state_dict(B['net']); R.eval(); g = torch.Generator().manual_seed(11); D = lambda x, s: clean(N, x, s)
 snow = lambda n, s=60.: s * torch.randn((n, 1, 28, 28), generator=g); show = lambda x: ((x[:, 0] * A['spread'] + A['mean']).clamp(0, 1) * 255).round().to(torch.uint8).flatten(1).tolist(); read = lambda x: says(R, x, .03).exp()
+if what == 'see':
+    T, t = pictures(folder, 'test'); X, y = pictures(folder); T = (T - A['mean']) / A['spread']; r = dict(noise=[0, 1, 2, 5, 8], digits=[], lessons=[[show((X[k:k + 1] - A['mean']) / A['spread'])[0], int(y[k])] for k in (40213, 8120, 51337, 23305, 15002, 60 * 700 + 5)])
+    for k in (1306, 2003, 3412): x = [T[k:k + 1] + s * torch.randn((1, 1, 28, 28), generator=g) for s in r['noise']]; r['digits'].append(dict(digit=int(t[k]), x=[show(v / (1 + s * s) ** .5)[0] for v, s in zip(x, r['noise'])], d=[show(D(v, max(s, .03)))[0] for v, s in zip(x, r['noise'])]))
 if what == 'new':
-    keep = []; S = strengths(100); x = back(D, snow(1000), S, 1., g, keep); p = read(x); r = dict(sure=float((p.max(1).values > .9).float().mean()), digits=torch.bincount(p.argmax(1), minlength=10).tolist(), pictures=show(x[:64]), way=[(s, show(d[:12]), show(v[:12] / (1 + s * s) ** .5)) for s, d, v in keep[::5]], steps=[])
+    keep = []; S = strengths(100); x = back(D, snow(1000), S, 1., g, keep); p = read(x); r = dict(sure=float((p.max(1).values > .9).float().mean()), digits=torch.bincount(p.argmax(1), minlength=10).tolist(), pictures=show(x[:64]), steps=[])
+    k = int(((p.argmax(1) == 7) & (p.max(1).values > .99)).nonzero()[0]); r['way'] = [(s, show(d[k:k + 1])[0], show(v[k:k + 1] / (1 + float(S[i + 1]) ** 2) ** .5)[0]) for i, (s, d, v) in enumerate(keep) if i % 3 == 0] + [(.03, show(x[k:k + 1])[0], show(x[k:k + 1])[0])]
     T, t = pictures(folder, 'test'); q = read((T - B['mean']) / B['spread']); r['test'] = float((q.max(1).values > .9).float().mean()); print('sure of the new pictures %.3f, of real ones %.3f; digits' % (r['sure'], r['test']), r['digits'])
     for n in (1, 2, 3, 5, 8, 12, 20, 30, 50, 100): x = back(D, snow(500), strengths(n)); p = read(x); r['steps'].append((n, float((p.max(1).values > .9).float().mean()), show(x[:6]))); print('steps %3d  sure %.3f' % r['steps'][-1][:2], flush=True)
 if what == 'decide':
-    X, y = pictures(folder); X = ((X - A['mean']) / A['spread']).flatten(1); C = torch.cov(X.T); e = torch.linalg.eigvalsh(C); r = dict(largest=float(e[-1]), top=e[-6:].flip(0).tolist(), start=float(e[-1]) ** .5, same=[], theory=[]); S = strengths(100); keep = []; n = 400
-    # the largest spread of the ten mean pictures alone: the part of the cloud that separates the digits
-    M = torch.stack([X[y == c].mean(0) for c in range(10)]); f10 = torch.stack([(y == c).float().mean() for c in range(10)]); m = (f10[:, None] * M).sum(0); r['between'] = float(torch.linalg.eigvalsh(((M - m) * f10[:, None]).T @ (M - m))[-1])
-    back(D, snow(n), S, 1., g, keep); print('largest variance %.1f: s = %.2f; between the ten means %.1f: s = %.2f' % (r['largest'], r['start'], r['between'], r['between'] ** .5))
+    r = dict(same=[], theory=[], pairs={}); S = strengths(100); keep = []; n = 400
+    back(D, snow(n), S, 1., g, keep)
     for i in range(0, 100, 4):
         s, x = float(S[i + 1]), keep[i][2]
         if s > 40 or s < .4: continue
-        u, v = (read(back(D, x, S[i + 1:], 1., g)).argmax(1) for _ in range(2)); q = says(R, x, s).exp(); r['same'].append((s, float((u == v).float().mean()))); r['theory'].append((s, float((q ** 2).sum(1).mean()))); print('noise %5.2f  the same digit twice %.3f, expected from the reader %.3f' % (s, r['same'][-1][1], r['theory'][-1][1]), flush=True)
+        e1, e2 = (back(D, x, S[i + 1:], 1., g) for _ in range(2)); u, v = read(e1).argmax(1), read(e2).argmax(1); q = says(R, x, s).exp(); k = (u != v).nonzero()[:3, 0] if s > 4 else torch.arange(3); r['pairs'][round(s, 2)] = [show(x[k] / (1 + s * s) ** .5), show(e1[k]), show(e2[k])]; r['same'].append((s, float((u == v).float().mean()))); r['theory'].append((s, float((q ** 2).sum(1).mean()))); print('noise %5.2f  the same digit twice %.3f, expected from the reader %.3f' % (s, r['same'][-1][1], r['theory'][-1][1]), flush=True)
 if what == 'wish':
     r = dict(rows=[]); X, y = pictures(folder); X = (X - A['mean']) / A['spread']; v0 = float(torch.stack([X[y == c].var(0).sum() for c in range(10)]).mean())
     for w in (0, .5, 1, 2, 4, 8):

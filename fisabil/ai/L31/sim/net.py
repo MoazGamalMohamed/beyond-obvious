@@ -10,10 +10,16 @@ import math, numpy as np, torch, torch.nn as nn, torch.nn.functional as f
 LOW, HIGH = math.atan(.03), math.atan(60.)                                   # the smallest and the largest noise
 
 
+class Level(nn.Module):
+    """layer normalization (Lecture 14): at every place the numbers of all maps get mean 0 and spread 1"""
+    def __init__(s, c): super().__init__(); s.n = nn.LayerNorm(c)
+    def forward(s, x): return s.n(x.permute(0, 2, 3, 1)).permute(0, 3, 1, 2)
+
+
 class Block(nn.Module):
     """two layers of walking neurons beside a bridge (Lectures 15 and 14); the noise strength and the wanted digit are added to every map"""
     def __init__(s, a, b, e):
-        super().__init__(); s.n1, s.c1, s.e, s.n2, s.c2 = nn.GroupNorm(8, a), nn.Conv2d(a, b, 3, padding=1), nn.Linear(e, b), nn.GroupNorm(8, b), nn.Conv2d(b, b, 3, padding=1); s.k = nn.Conv2d(a, b, 1) if a != b else nn.Identity(); nn.init.zeros_(s.c2.weight); nn.init.zeros_(s.c2.bias)
+        super().__init__(); s.n1, s.c1, s.e, s.n2, s.c2 = Level(a), nn.Conv2d(a, b, 3, padding=1), nn.Linear(e, b), Level(b), nn.Conv2d(b, b, 3, padding=1); s.k = nn.Conv2d(a, b, 1) if a != b else nn.Identity(); nn.init.zeros_(s.c2.weight); nn.init.zeros_(s.c2.bias)
     def forward(s, x, e): return s.k(x) + s.c2(f.silu(s.n2(s.c1(f.silu(s.n1(x))) + s.e(e)[:, :, None, None])))
 
 
@@ -22,7 +28,7 @@ class Eraser(nn.Module):
     def __init__(s, c=32, e=96):
         super().__init__(); s.w = nn.Parameter(torch.arange(1, 17).float(), requires_grad=False); s.t = nn.Sequential(nn.Linear(32, e), nn.SiLU(), nn.Linear(e, e)); s.y = nn.Embedding(11, e)   # 10 = no wish
         s.i, s.a, s.d1, s.b, s.d2 = nn.Conv2d(1, c, 3, padding=1), Block(c, c, e), nn.Conv2d(c, 2 * c, 3, 2, 1), Block(2 * c, 2 * c, e), nn.Conv2d(2 * c, 3 * c, 3, 2, 1); s.m1, s.m2 = Block(3 * c, 3 * c, e), Block(3 * c, 3 * c, e)
-        s.u1, s.g, s.u2, s.h = nn.Conv2d(3 * c, 2 * c, 1), Block(4 * c, 2 * c, e), nn.Conv2d(2 * c, c, 1), Block(2 * c, c, e); s.n, s.o = nn.GroupNorm(8, c), nn.Conv2d(c, 1, 3, padding=1); nn.init.zeros_(s.o.weight); nn.init.zeros_(s.o.bias)
+        s.u1, s.g, s.u2, s.h = nn.Conv2d(3 * c, 2 * c, 1), Block(4 * c, 2 * c, e), nn.Conv2d(2 * c, c, 1), Block(2 * c, c, e); s.n, s.o = Level(c), nn.Conv2d(c, 1, 3, padding=1); nn.init.zeros_(s.o.weight); nn.init.zeros_(s.o.bias)
     def forward(s, z, a, y):
         t = a[:, None] * s.w; e = f.silu(s.t(torch.cat([t.cos(), t.sin()], 1)) + s.y(y)); up = lambda v: f.interpolate(v, scale_factor=2)
         p = s.a(s.i(z), e); q = s.b(s.d1(p), e); r = s.m2(s.m1(s.d2(q), e), e); q = s.g(torch.cat([up(s.u1(r)), q], 1), e); p = s.h(torch.cat([up(s.u2(q)), p], 1), e); return s.o(f.silu(s.n(p)))

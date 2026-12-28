@@ -18,13 +18,13 @@
 110|And the cover brings a gift. A page of sixty-four letters is sixty-four lessons, in one computation. Every place asks: what comes after me? And it does not see the answer.
 201|What do we want now? To follow a sentence from door to door.
 202|At the door there is text, and the network knows only numbers. Do we give every word a number? In our text there are four hundred thousand different words, and almost half of them came only once. And Zarambuq is not among them!
-203|Or do we give every letter a number? Thirty-six letters are enough for every word in the world. But the text gets long. And the price of looking is the square of its length.
+203|Or do we give every letter a number? Thirty-six letters are enough for every word in the world. But the text gets long. And the cost of looking is the square of its length.
 204|Between the two there is a trick from compression programs. We ask: which two neighbours meet most often? Alif and lam, more than three million times. So we glue them, and count them as one piece. Then we ask again.
 205|Ya and ta marbuta. Then: al, with the mim. Then: fi. After five thousand glueings a word is less than two pieces. And we never told it what a root is, or what a prefix is!
 206|And Zarambuq? It enters, in small pieces. So no word is unknown any more. The trick is called byte pair encoding. And the piece is called a token.
 207|Let us be fair. The table of GPT-2 learned from a text that is mostly English. So an English sentence: nine pieces. The same sentence in Arabic: thirty-four! The new tables are fairer.
 209|So why did Arabic cost more? The computer writes an English letter in one byte, and an Arabic one in two. And the table glues what repeats, and Arabic is rare in its text.
-210|And the price is real. The same window holds a quarter of the text, and the same sentence needs four times as many steps.
+210|And the cost is real. The same window holds a quarter of the text, and the same sentence needs four times as many steps.
 208|Then every number takes its arrow from the table of arrows. And we add to it the arrow of the place. We used to have clocks. Here it is a second table, which the network learns.
 301|What do we want now? That the arrow becomes a word.
 302|The arrows passed through all the floors. Level, then look at what has passed, then add. Level, then think, then add. And at the top there is one arrow for every place.
@@ -41,9 +41,9 @@
 405|A question. At every new word, do we compute the whole page again?
 406|No! And this is the second gift of the cover. The past does not know what came after it, so it does not change. We compute its keys and values once, and we keep them.
 407|So to write five hundred and twelve letters, five hundred and twelve arrows enter the tower, instead of a hundred and thirty-one thousand. And the answer is the same. This is called the KV cache.
-409|Its price is room in the computer. For every piece, on every floor, a key and a value. In GPT-2: eighteen thousand numbers for every piece, and nineteen million for the whole window.
+409|Its cost is room in the computer. For every piece, on every floor, a key and a value. In GPT-2: eighteen thousand numbers for every piece, and nineteen million for the whole window.
 410|And if the window is full? The place after the last one has no arrow in the table. So we cut from the beginning. And what is cut, for the machine, never was.
-408|Writing like this has a price. What is written cannot be erased. So if it makes a mistake in a word, it goes on from the mistake.
+408|Writing like this has a drawback. What is written cannot be erased. So if it makes a mistake in a word, it goes on from the mistake.
 501|What do we want now? To count the weights of a real machine.
 502|GPT-2, the year two thousand and nineteen. The table of pieces: fifty thousand pieces, each with an arrow of seven hundred and sixty-eight numbers. Thirty-eight and a half million.
 503|The looking: twenty-eight million. The thinking: fifty-seven. The rest is small. So the total is a hundred and twenty-four million weights. Our program counted them, and got the same number!

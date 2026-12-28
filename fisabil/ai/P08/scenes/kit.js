@@ -9,6 +9,7 @@ export const head = (n, m, id) => { const k = pop(id, 'w1', .5); if (k > 0) { do
 export const ask = (m, y, id, f, o = {}) => { const p = fade(id, f); if (p <= 0) return; alpha(p, () => rrect(1836, y - 40, 12, 56, 6, o.c || K.y)); wr(m, 1810, y, o.z ?? 66, id, f, { c: K.w }); };
 export const sumUp = (m1, m2, id, f1, f2) => { wr(A`الخلاصة`, 960, 190, 92, id, 'w1', { al: 'c', c: K.y }); wr(m1, 960, 890, 84, id, f1, { al: 'c' }); if (m2) wr(m2, 960, 1032, 76, id, f2, { al: 'c', c: K.y }); };
 export const box = (m, x, y, W, H, z, k, c) => { if (k > 0) group(x, y, k, () => { rrect(-W / 2, -H / 2, W, H, 22, '#122730', { s: c, w: 7 }); put(m, 0, z * .34, z, { al: 'c', c }); }); };
+export const bare = (m, x, y, W, H, z, k, c) => { if (k > 0) group(x, y, k, () => put(m, 0, z * .34, z, { al: 'c', c })); };   // an equation or a number: no frame
 // a row of numbers in boxes, centres x + i d; a(i) = how far box i has come in; c = colour of its frame and number
 export const seq = (V, x, y, d, a, c = K.w, o = {}) => V.forEach((v, i) => { const k = a(i); if (k <= 0) return; const S = o.S ?? d * .8, H = o.H ?? S * .72, C = typeof c === 'function' ? c(i) : c; alpha(cl(k), () => { rrect(x + i * d - S / 2, y - H / 2, S, H, 12, '#14252e', { s: C, w: 5 }); num(v, x + i * d, y + H * .24, H * .66, { al: 'c', c: C }); }); });
 // the letter as it is written: a long flat dish and dots that are cut by the pen. D = how far each dot has come in [right, left, higher], o.b = 0: no dish

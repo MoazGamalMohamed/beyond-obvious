@@ -2,13 +2,13 @@
 How much of the digit is left after the ink has spread? The share of test pictures that it reads right, against the strength of the noise.
 Trained on the first 50 000 pictures (500 people), tested on the test file (100 other people)."""
 import json, math, sys, time, numpy as np, torch, torch.nn as nn, torch.nn.functional as f
-from net import LOW, HIGH, pictures
+from net import LOW, HIGH, Level, pictures
 
 
 class Reader(nn.Module):
     """three layers of walking neurons, each followed by a step of 2, then ten answers; the noise angle a multiplies and shifts every map"""
     def __init__(s, c=24):
-        super().__init__(); s.c = nn.ModuleList([nn.Conv2d(1, c, 5, padding=2), nn.Conv2d(c, 2 * c, 3, padding=1), nn.Conv2d(2 * c, 4 * c, 3, padding=1)]); s.n = nn.ModuleList([nn.GroupNorm(8, c), nn.GroupNorm(8, 2 * c), nn.GroupNorm(8, 4 * c)])
+        super().__init__(); s.c = nn.ModuleList([nn.Conv2d(1, c, 5, padding=2), nn.Conv2d(c, 2 * c, 3, padding=1), nn.Conv2d(2 * c, 4 * c, 3, padding=1)]); s.n = nn.ModuleList([Level(c), Level(2 * c), Level(4 * c)])
         s.w = nn.Parameter(torch.arange(1, 9).float(), requires_grad=False); s.t = nn.ModuleList([nn.Linear(16, 2 * k) for k in (c, 2 * c, 4 * c)]); s.o = nn.Sequential(nn.Linear(4 * c * 9, 128), nn.ReLU(), nn.Linear(128, 10))
     def forward(s, z, a):
         t = a[:, None] * s.w; t = torch.cat([t.cos(), t.sin()], 1)

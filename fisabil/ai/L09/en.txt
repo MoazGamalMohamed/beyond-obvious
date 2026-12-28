@@ -37,7 +37,7 @@
 205|Then we flip the sign, and the peak becomes a valley. So the loss of every example is: minus the logarithm of the probability we gave to what really happened.
 206|We write it in one line. Y is one? The first term remains. Y is zero? The second remains. Its name is cross entropy.
 207|Its meaning is surprise. You said ninety-nine percent, and it happened? You pay almost nothing. You said one half? You pay seven tenths, whether it happened or not.
-208|And if you said one percent, and it happened? Four and six tenths. And if you said "impossible", and it happened? The price has no end! This is a loss that does not forgive false confidence.
+208|And if you said one percent, and it happened? Four and six tenths. And if you said "impossible", and it happened? A loss without end! It does not forgive false confidence.
 209|So does it teach the truth? Back to the coin, and we look for the bottom of the valley. The slope is zero. Out comes seven tenths exactly. The best the neuron can do is to tell the truth.
 210|The square also chooses seven tenths. But the plain distance chooses one. It always says yes! A loss that teaches lying.
 211|So the square is truthful and the logarithm is truthful. Then why do we leave the square here? Because the neuron does not jump to the bottom. It walks to it, by the slope.

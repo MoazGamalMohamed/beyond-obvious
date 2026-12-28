@@ -2,7 +2,7 @@
 import * as B from 'board'; import { setChain } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, rrect, poly, alpha, group, cl, lerp } from 'board'; import { PAPER, INK, plot } from '../../L24/scenes/kit.js';
 export * from '../../L24/scenes/kit.js'; export { term, target, under } from 'kit';
 import { machine as _machine } from '../../L23/scenes/kit.js';   // named here so that b.sh also prepares the writing inside Lecture 23's drawings
-setChain([A`الثمن`, A`الوادي`, A`قانون القوّة`, A`الحدود الثلاثة`, A`الخطوة التالية`]);
+setChain([A`التكلفة`, A`الوادي`, A`قانون القوّة`, A`الحدود الثلاثة`, A`الخطوة التالية`]);
 export const QU = K.y, OPS = K.o, SIZE = K.c, DATA = K.g, GREY = '#8fa3ad';
 export const BC = { '1e14': K.c, '3e14': K.g, '1e15': K.o, '3e15': K.p };
 export const LG = Math.log10;

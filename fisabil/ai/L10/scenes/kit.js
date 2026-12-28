@@ -4,7 +4,7 @@ export * from 'kit'; export { SIM };
 export { BAD, OK, PAPER, INK, w, X, plot, digit } from '../../L05/scenes/kit.js';
 export { person, say } from '../../L01/scenes/kit.js';
 import { plot, person } from '../../L05/scenes/kit.js'; import { person as man } from '../../L01/scenes/kit.js';
-setChain([A`بارامترات تكفي`, A`أسئلة لم ترها`, A`ثمن البارامتر`, A`النابض`, A`ما بعد الجدار`]);
+setChain([A`بارامترات تكفي`, A`أسئلة لم ترها`, A`نصيب كلّ بارامتر`, A`النابض`, A`ما بعد الجدار`]);
 export const SEEN = K.c, NEW = K.y, TRUE = K.g, CV = K.o, SPR = K.p, truth = x => Math.sin(Math.PI * x);
 export const panel = (x, y, W, H, c = K.d, w = 4) => rrect(x - W / 2, y - H / 2, W, H, 26, '#122730', { s: c, w });
 // a curve given on an even grid of places from -1 to 1; p = drawn part

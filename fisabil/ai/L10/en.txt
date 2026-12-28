@@ -47,7 +47,7 @@
 304|With ten, the average is right, but each of them goes its own way. That spread is called the variance.
 305|So the distance between our curve and a new measurement has three pieces: the noise of the new measurement, the bias, and wherever our own table happened to go.
 306|We square and take the average. The mixed terms die, because the noise is independent and its average is zero. What remains: sigma squared, plus the bias squared, plus the variance.
-307|The first is a floor that nobody gets below. The second shrinks with the parameters. And the third? It is the price. Let us compute it.
+307|The first is a floor that nobody gets below. The second shrinks with the parameters. And the third grows with them. Let us compute it.
 308|Twelve points, so the noise is an arrow in a space of twelve dimensions. It prefers no direction over another. So every direction holds one share: sigma squared.
 309|The parameters open some of these directions to the curve, one direction for every parameter. Least squares projects the arrow onto them. So the curve swallows all the noise it finds there.
 310|So every parameter swallows one share. The number of parameters is d, and we divide by the number of points n. So the variance is sigma squared times d over n. That is all there is to it!
@@ -55,12 +55,12 @@
 312|So the noise we swallowed hits us twice. We think we are closer, and we are farther. And the gap between the two is twice the share.
 313|Whoever has studied heat knows this division. In equilibrium, every degree of freedom takes one share of the energy. Here, every parameter takes one share of the noise.
 314|And we test it. The lines are paper, the dots are twenty thousand tables. At twelve parameters: zero on the old, and twice the noise on the new. Just as the paper said.
-315|Between the points the price is higher, especially at the edges. That is where we saw the jump.
+315|Between the points the variance is higher, especially at the edges. That is where we saw the jump.
 316|And in this line is the first cure. The n in the denominator. Five hundred points instead of twelve, with the same parameters, and the curve returns to the truth. Data is the strongest cure.
 317|A question. Many parameters, few points, and we cannot measure more. Do we throw the parameters away?
 318|That is one solution. But there is a more beautiful one. We keep them, and tie each one of them to a spring.
 401|What do we want now? To hold the parameters without throwing them away. Look at the wild curve. To jump like that, it needs large weights that pull against each other.
-402|So we put a price on a large weight. We add to the loss lambda times the sum of the squares of the weights. This is regularization.
+402|So we put a penalty on a large weight. We add to the loss lambda times the sum of the squares of the weights. This is regularization.
 403|And the physicist sees springs. The energy of a spring goes with the square of its length. So every weight is tied to zero by a spring, and lambda is its stiffness.
 404|In the descent, the slope of this term is twice lambda times the weight. So before every step the weight loses a small part of itself. That is why it is called weight decay.
 405|So who wins? The data is a spring too. It pulls the weight to what it wants, with a stiffness of half the curvature, h. And lambda pulls it to zero.

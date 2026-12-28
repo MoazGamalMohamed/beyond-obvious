@@ -50,7 +50,7 @@
 320|Every addition or multiplication on the way forward is one operation. On the way back, each of the two inputs needs one multiplication and one addition. That is four.
 321|One and four: five. So all the derivatives, together with the result, cost at most five runs. Whatever the number of parameters! This is the cheap gradient principle.
 322|Why does backward win? Because the parameters are a billion and the error is one number. Whoever starts from the parameters starts a billion times. Whoever starts from the error starts once.
-323|The price is paid elsewhere. On the way back, multiplication needs the numbers of the way forward, so we must keep them all. We gain time and pay with memory.
+323|The cost is paid elsewhere. On the way back, multiplication needs the numbers of the way forward, so we must keep them all. We gain time and pay with memory.
 401|What do we want now? A machine that draws the graph by itself, then goes back through it by itself.
 402|The trick is beautiful. We let every number remember three things: its value, its parents, and how it returns the impact to them.
 403|This is multiplication. The value: the product. The parents: the two numbers. The two rules: for the first, the impact times the second; for the second, the impact times the first.
@@ -68,9 +68,9 @@
 501|What do we want now? To trust. And trust has two names here: the checker, and the second calculation.
 502|We mix all the operations in one equation, ugly on purpose. Forty-two derivatives. The largest difference from the checker: less than one part in a billion.
 503|Then the neuron of Lecture 4 and twelve thousand pictures. There we took the derivative by hand. The machine never saw our paper, and it gave the same numbers, to the last digit a computer keeps.
-504|And the price? We take a neuron and raise its parameters from ten to a hundred thousand, and measure the time on a logarithmic scale.
+504|And the cost? We take a neuron and raise its parameters from ten to a hundred thousand, and measure the time on a logarithmic scale.
 505|The checker climbs. At a hundred thousand parameters it needs thirty-five minutes. The way back finished the same work in two hundredths of a second!
-506|Together with the result, the price was twice a single run. And the proof promised us five at most.
+506|Together with the result, the cost was twice a single run. And the proof promised us five at most.
 507|Now back to the park. We put Linnainmaa's question to the weather of Lorenz from Lecture 5.
 508|Eight hundred steps with short numbers. Twenty-seven thousand operations, and each one rounds. We write down the error of every one of them.
 509|Then we walk backward once, and know the impact of every operation on the final weather. And we sum: the impact times the error.

@@ -1,4 +1,4 @@
-1|At the end of the last lecture we ran into a wall. A small network with twenty-five thousand parameters, and we do not know how to teach it at a price we can pay.
+1|At the end of the last lecture we ran into a wall. A small network with twenty-five thousand parameters, and we do not know how to teach it at a cost we can afford.
 51|A parameter is a number that we turn like a knob.
 2|Imagine it as a machine of levers and wires. The knobs are on one side. On the other side there is a single needle that points to the loss.
 3|We want to know how much each knob moves this needle. So we push the first a little, and look. Then the second. Then the third. A thousand steps like this take two weeks!
@@ -8,7 +8,7 @@
 7|You will see the two weeks become less than a minute. And this is the idea by which every large model that talks to you today learns.
 8|So we have three questions. How does a small effect travel along a long chain?
 9|Why is it so much cheaper to come back from the end?
-10|And where is the price? Nothing is free.
+10|And where is the cost? Nothing is free.
 101|What do we want now? To follow a small push along a chain, from its beginning to its end.
 102|Three levers, one after the other. The first doubles the motion: we push its end by one millimetre, and the other end moves two.
 103|The second multiplies by three. The third takes one half. How far does the needle move?
@@ -31,7 +31,7 @@
 207|Why not start from the beginning? We can. We choose a parameter and follow its effect to the end. Then we know its slope alone. And we repeat for the second.
 208|But at the end there is one number: the loss. One walk back from it, and every parameter knows its share.
 209|Matrices say the same thing. A row times a table, times a table, times a table. From whichever end we begin to multiply, the result is the same.
-210|But the price is not the same! A row times a table stays a row. A table times a table is a whole table.
+210|But the cost is not the same! A row times a table stays a row. A table times a table is a whole table.
 211|Ten tables with a million numbers in each. From the side of the loss: ten million multiplications. From the other side: nine billion!
 212|A question. If the machine were turned around, one knob and a thousand needles, from which end would we begin?
 213|From the side of the knob. We always begin at the narrower end. And learning is lucky: its parameters are many, and its loss is one number.
@@ -63,7 +63,7 @@
 504|Now let the network descend. A thousand steps, which needed two weeks. Go!
 505|Finished. Forty-two seconds on our computer.
 506|And the error on digits it has not seen: three in a hundred! Thirty blind questions were wrong on twenty-six. These are thirty-two questions, but they learned what to ask.
-507|So where is the price? In the memory. The way back needs everything that was said on the way, so we forget nothing until we return.
+507|So where is the cost? In the memory. The way back needs everything that was said on the way, so we forget nothing until we return.
 508|And there is a danger on the way back. Every gate multiplies the message. The gate of sigma is never more than a quarter. After ten gates: less than one part in a million!
 509|Like the whispering game. The message reaches the first layers without a voice, so they hardly learn. This is called the vanishing gradient.
 510|A rectifier that is awake has a gate of one, and the message passes whole. One that sleeps has a gate of zero. This is why nobody wakes it up.
@@ -72,9 +72,9 @@
 601|This is the whole board. And we return to our three questions.
 602|How does an effect travel? It is multiplied along the path, and added over all paths.
 603|Why do we come back from the end? Because it is the narrower end. One loss, and many parameters.
-604|And where is the price? The time of two or three passes, and a memory that keeps the way.
+604|And where is the cost? The time of two or three passes, and a memory that keeps the way.
 605|And the thread that ties it together: do not push every knob to see the needle. Pull the needle once, and feel all the knobs.
-606|We open the ledger of debts. The price of the slope? Paid. The dead rectifier? We know why it does not wake up, but we have not woken it yet. And we write a new debt: the message that fades.
+606|We open the ledger of debts. The cost of the slope? Paid. The dead rectifier? We know why it does not wake up, but we have not woken it yet. And we write a new debt: the message that fades.
 607|Close your notebooks now. Three questions from memory.
 608|First: what does delta mean? Say it in one sentence.
 609|Second: zero came in through a weight. What is its share of the loss? And why?

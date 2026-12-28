@@ -15,3 +15,4 @@ export const chart = (C, o = {}) => { const top = o.top ?? 3, [x, y, W, H] = [22
   if (o.ln) line([[x, F.Y(Math.log(10))], [x + W, F.Y(Math.log(10))]], { c: K.y, w: 4, dash: [16, 14], a: .7 }); C.forEach(([v, c, p, m]) => { if (p > 0) clip(x, y, W, H, () => line(v.map((s, i) => [x + (i + .5) / (m || v.length) * W, F.Y(s)]), { c, w: 8, p: cl(p) })); }); return F; };
 // a written result in a coloured frame
 export const box = (m, x, y, W, H, z, k, c) => { if (k > 0) group(x, y, k, () => { rrect(-W / 2, -H / 2, W, H, 22, '#122730', { s: c, w: 7 }); put(m, 0, z * .34, z, { al: 'c', c }); }); };
+export const bare = (m, x, y, W, H, z, k, c) => { if (k > 0) group(x, y, k, () => put(m, 0, z * .34, z, { al: 'c', c })); };   // an equation or a number: no frame
