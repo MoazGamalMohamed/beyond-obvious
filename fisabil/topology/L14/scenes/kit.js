@@ -2,7 +2,7 @@
 import * as B from 'board'; import SIM from 'sim';
 import { setChain, electron } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, arc, poly, alpha, lerp, cl, ss, io, lin, at, TAU, PI, rrect, group, num, clip } from 'board'; import { blend, shade } from 'parts'; import { plotBox } from 'plots';
 export * from 'kit'; export * from 'chain'; export { clock, knob, ball, shade, blend, hex, TM, dossier } from 'parts'; export { card, photo, ratio } from 'card'; export { plotBox, sg } from 'plots';
-setChain([A`المجال على الجسور`, A`الورقة سلسلة`, A`نقرأ الفراشة`, A`رقمان على كلّ جناح`, A`إلى المختبر`]);
+setChain([A`المجال في جسور القفز`, A`الورقة سلسلة`, A`نقرأ الفراشة`, A`عددان لكلّ جناح`, A`إلى المختبر`]);
 export const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), EL = '#5cc8ea', FLD = K.p, CR = K.g, NUM = K.y, WARM = '#ff9f6e', COOL = '#4fc3e8';          // colours: electrons, field and flux, crystal, whole numbers, positive, negative
 export const since = (id, f) => Math.max(0, B.T - at(id, f)), src = (m, x, y, p, z = 42) => put(m, x, y, z, { al: 'c', c: K.s, a: p }), mid = (m, x, z) => x - B.wd(m, z) / 2, right = (m, x, z) => x - B.wd(m, z);
 export const grad = (x0, y0, x1, y1, S) => { const G = B.g.createLinearGradient(x0, y0, x1, y1); S.forEach(([a, c]) => G.addColorStop(a, c)); return G; };

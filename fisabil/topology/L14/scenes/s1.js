@@ -5,7 +5,7 @@ const T = () => B.T, HAND = '#c9a6ff', dial = (x, y, r, turns, o = {}) => clock(
 // ---- 101: the field over the crystal ----
 const aim = () => {
   const S = 180, X = 140, Y = 930, a = q('101', 'w7', .8); page(0, A`نريد: ماذا يغيّر المجال في البلّورة؟`, { goalAt: ['101', 'w4'] }); const P = sheet(X, Y, S, 6, 4, { hut: 1.1, a: fade('101', .02) }); for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) { const [x, y] = P(i, j), p = cl(a * 3 - (i + j) * .3); plot(x, y, S, { a: .85 * p }); out(x + S / 2, y - S / 2, 1.7, p); }
-  wr(A`المجال`, 1850, 420, 112, '101', 'w7', { c: '#c99bff' }); wr(A`فوق البلّورة`, 1850, 560, 100, '101', 'w8', { c: CR }); wr(A`ماذا يغيّر؟`, 1850, 800, 124, '101', 'w11', { c: K.y });
+  wr(A`البلّورة`, 1850, 420, 112, '101', 'w7', { c: '#c99bff' }); wr(A`في مجال مغناطيسيّ`, 1850, 560, 88, '101', 'w9', { c: CR }); wr(A`ماذا يغيّر؟`, 1850, 800, 124, '101', 'w12', { c: K.y });
 };
 // ---- 102: two ideas we have ----
 const two = () => {
@@ -16,9 +16,9 @@ const two = () => {
 };
 // ---- 103 + 9103: a hop is a road: the bridge keeps its strength and gets an angle ----
 const phase = () => {
-  const y = 560, x0 = 330, x1 = 1590, u = io(linT(w('103', 12), w('103', 16) + .3)), go = on('103', 'w12'), x = lerp(x0 + 70, x1 - 70, u), th = .21; page(0, A`نريد: أثر المجال في القفزة`); for (let i = 0; i < 6; i++) for (const yy of [400, 720]) out(430 + i * 212, yy, 1.4, .5); plank(x0, y, x1, y, { w: 34 }); hut(x0, y + 52, 2.3); hut(x1, y + 52, 2.3); const a = q('103', 'w11', .8); if (a > 0) { const cx = 960, cy = y + 2; dot(cx, cy, 62, '#1b1430'); ring(cx, cy, 62, { c: FLD, w: 6 }); put(M`\Pu{\theta}`, cx, cy + 26, 84, { al: 'c', a }); }
+  const y = 560, x0 = 330, x1 = 1590, u = io(linT(w('103', 12), w('103', 17) + .3)), go = on('103', 'w12'), x = lerp(x0 + 70, x1 - 70, u), th = .21; page(0, A`نريد: أثر المجال في القفزة`); for (let i = 0; i < 6; i++) for (const yy of [400, 720]) out(430 + i * 212, yy, 1.4, .5); plank(x0, y, x1, y, { w: 34 }); hut(x0, y + 52, 2.3); hut(x1, y + 52, 2.3); const a = q('103', 'w11', .8); if (a > 0) { const cx = 960, cy = y + 2; dot(cx, cy, 62, '#1b1430'); ring(cx, cy, 62, { c: FLD, w: 6 }); put(M`\Pu{\theta}`, cx, cy + 26, 84, { al: 'c', a }); }
   if (go) { electron(x, y - 58, 44, { look: [.8, 0] }); dial(x, y - 176, 66, -th * u); }
-  wr(A`القفزة طريق!`, 1850, 850, 92, '103', 'w4', {}); wr(A`قوّة الجسر كما هي`, 1850, 975, 78, '103', 'w6', { c: '#6fe0c4' }); term(A`طور بايرلز`, M`\mathrm{Peierls\ phase}`, 1000, 850, 84, '103', 'w18', { id2: '9103', f2: 'w2' }); wr(A`زاوية على كلّ جسر`, 1000, 975, 72, '103', 'w11', { c: '#c99bff' });
+  wr(A`القفزة طريق!`, 1850, 850, 92, '103', 'w4', {}); wr(A`قوّة الجسر كما هي`, 1850, 975, 78, '103', 'w6', { c: '#6fe0c4' }); term(A`طور بايرلز`, M`\mathrm{Peierls\ phase}`, 1000, 850, 84, '103', 'w20', { id2: '9103', f2: 'w2' }); wr(A`زاوية على كلّ جسر`, 1000, 975, 72, '103', 'w11', { c: '#c99bff' });
 };
 // ---- 104: the formula and its meaning ----
 export const PH = M`\Pu{\theta}=-\frac{e}{\hbar}\int\mathbold{A}\cdot\dd\mathbold{l}`;
@@ -29,9 +29,9 @@ const formula = () => {
 // ---- 105: the easiest way to write the field: the bridges to the right are bare, the bridges upwards carry angles that grow from column to column ----
 const F105 = .11;
 const choice = () => {
-  const S = 196, X = 160, Y = 930, nx = 5, ny = 4; page(0, A`نريد: أسهل كتابة`); const a = q('105', 'w14', .5), P = sheet(X, Y, S, nx, ny, { hut: 1.05, side: 1, up: 1 }); if (on('105', 'w11')) for (let i = 0; i < nx - 1; i++) for (let j = 0; j < ny; j++) { const [x, y] = P(i, j), p = q('105', 'w11', .5); line([[x + 40, y], [x + S - 40, y]], { c: K.w, w: 8, a: .35 * p }); }
-  for (let i = 0; i < nx; i++) { const p = cl(linT(w('105', 17) + i * .32, w('105', 17) + i * .32 + .5)); for (let j = 0; j < ny - 1; j++) { const [x, y] = P(i, j); if (p > 0) dial(x, y - S / 2, 46 * p, -F105 * i); } num(String(i), P(i, 0)[0], Y + 96, 64, { al: 'c', c: K.s, a }); }
-  wr(A`نختار الأسهل`, 1850, 370, 84, '105', 'w7', { c: K.s }); wr(A`إلى اليمين:`, 1850, 540, 84, '105', 'w10', {}); wr(A`بلا زاوية`, 1850, 645, 92, '105', 'w12', { c: '#6fe0c4' }); wr(A`إلى الأعلى:`, 1850, 830, 84, '105', 'w15', {}); wr(A`تكبر من عمود إلى عمود`, 1850, 940, 72, '105', 'w18', { c: '#c99bff' });
+  const S = 196, X = 160, Y = 930, nx = 5, ny = 4; page(0, A`نريد: أسهل كتابة`); const a = q('105', 'w18', .5), P = sheet(X, Y, S, nx, ny, { hut: 1.05, side: 1, up: 1 }); if (on('105', 'w15')) for (let i = 0; i < nx - 1; i++) for (let j = 0; j < ny; j++) { const [x, y] = P(i, j), p = q('105', 'w15', .5); line([[x + 40, y], [x + S - 40, y]], { c: K.w, w: 8, a: .35 * p }); }
+  for (let i = 0; i < nx; i++) { const p = cl(linT(w('105', 21) + i * .32, w('105', 21) + i * .32 + .5)); for (let j = 0; j < ny - 1; j++) { const [x, y] = P(i, j); if (p > 0) dial(x, y - S / 2, 46 * p, -F105 * i); } num(String(i), P(i, 0)[0], Y + 96, 64, { al: 'c', c: K.s, a }); }
+  wr(A`نختار الأسهل`, 1850, 370, 84, '105', 'w11', { c: K.s }); wr(A`Gauge`, 1850, 450, 56, '105', 'w7', { al: 'r', c: K.c }); wr(A`إلى اليمين:`, 1850, 540, 84, '105', 'w14', {}); wr(A`بلا زاوية`, 1850, 645, 92, '105', 'w16', { c: '#6fe0c4' }); wr(A`إلى الأعلى:`, 1850, 830, 84, '105', 'w19', {}); wr(A`تكبر من عمود إلى عمود`, 1850, 940, 72, '105', 'w22', { c: '#c99bff' });
 };
 // ---- 106: the closed walk round one square ----
 export const LOOP = M`-2\pi\Pu{\varphi}`;
@@ -44,16 +44,16 @@ const loop = () => {
 // ---- 107: phi, the hero of the day ----
 export const FI = M`\Pu{\varphi}=\frac{B\,a^2}{h/e}`;
 const hero = () => {
-  const z = 140, x = right(FI, 1760, z), y = 545; page(0, A`نريد: معنى هذا العدد`); wr(FI, x, y, z, '107', 'w5', { d: 2.2 }); hang(FI, x, y, z, [2, 2], A`المجال`, '107', 'w12', { z: 60, up: 1, dy: 46, dx: -120, c: '#c99bff' }); hang(FI, x, y, z, [3, 4], A`مساحة المربّع`, '107', 'w14', { z: 60, up: 1, dy: 46, dx: 20 }); hang(FI, x, y, z, [5, 7], A`كمّ الفيض`, '107', 'w17', { z: 60, dy: 78, dx: 0 });
-  const S = 210, X = 130, Y = 930, on2 = on('107', 'w21'), P = sheet(X, Y, S, 4, 4, { hut: 1.2 }); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const [a, b] = P(i, j), first = i === 1 && j === 1, p = first ? fade('107', 'w5') : fade('107', 'w22', .4) * cl(1 - .001); if (p <= 0) continue; plot(a, b, S, { a: .85 * p }); out(a + S / 2, b - S / 2, 1.7, p); if (on2) arrow(a + 26, b - 26, a + S * .36, b - S * .36, { c: K.y, w: 8, h: 26, p: q('107', 'w23', .6) }); }
-  wr(A`لكلّ بيت مربّع`, 1850, 900, 80, '107', 'w21', { c: CR }); wr(A`نصيب البيت من الفيض`, 1850, 1005, 88, '107', 'w25', { c: K.y });
+  const z = 140, x = right(FI, 1760, z), y = 545; page(0, A`نريد: معنى هذا العدد`); wr(FI, x, y, z, '107', 'w5', { d: 2.2 }); hang(FI, x, y, z, [2, 2], A`المجال`, '107', 'w13', { z: 60, up: 1, dy: 46, dx: -120, c: '#c99bff' }); hang(FI, x, y, z, [3, 4], A`مساحة المربّع`, '107', 'w15', { z: 60, up: 1, dy: 46, dx: 20 }); hang(FI, x, y, z, [5, 7], A`كمّ الفيض`, '107', 'w18', { z: 60, dy: 78, dx: 0 });
+  const S = 210, X = 130, Y = 930, on2 = on('107', 'w22'), P = sheet(X, Y, S, 4, 4, { hut: 1.2 }); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const [a, b] = P(i, j), first = i === 1 && j === 1, p = first ? fade('107', 'w5') : fade('107', 'w23', .4) * cl(1 - .001); if (p <= 0) continue; plot(a, b, S, { a: .85 * p }); out(a + S / 2, b - S / 2, 1.7, p); if (on2) arrow(a + 26, b - 26, a + S * .36, b - S * .36, { c: K.y, w: 8, h: 26, p: q('107', 'w24', .6) }); }
+  wr(A`لكلّ بيت مربّع`, 1850, 900, 80, '107', 'w22', { c: CR }); wr(A`عدد كموم الفيض في البيت`, 1850, 1005, 76, '107', 'w26', { c: K.y });
 };
 // ---- 108: phi = 1 is no field ----
 const one = () => {
   const S = 300, X = 210, Y = 800, u = io(linT(w('108', 5), w('108', 11) + .3)), v = 4 * u, k = Math.min(3, Math.floor(v)), f = v - k, C = [[X, Y], [X + S, Y], [X + S, Y - S], [X, Y - S]], p = [lerp(C[k][0], C[(k + 1) % 4][0], f), lerp(C[k][1], C[(k + 1) % 4][1], f)], gone = fade('108', 'w21', .8); page(0, A`نريد: القيم التي تكفينا`);
   plot(X, Y, S, { a: .8 * (1 - gone) }); out(X + S / 2, Y - S / 2, 2.4, 1 - gone); for (let i = 0; i < 4; i++) plank(...C[i], ...C[(i + 1) % 4], { w: 22 }); for (const [x, y] of C) hut(x, y + 34, 1.4); electron(p[0], p[1] - 34, 36, { look: [.5, 0] }); dial(790, 580, 130, -u, {}); if (u > 0) arc(790, 580, 158, PI / 2, PI / 2 - TAU * u + 1e-6 > PI / 2 ? PI / 2 : PI / 2 - TAU * u, { c: K.y, w: 12 });
-  put(M`\Pu{\varphi}=1`, 1840, 380, 140, { al: 'r', p: q('108', 'w2', .8) }); wr(A`دورة كاملة`, 1850, 540, 100, '108', 'w10', { c: K.y }); wr(A`لا يعرف إلّا البيوت والجسور`, 1850, 680, 64, '108', 'w17', { c: K.s }); wr(A`فلا يرى مجالًا!`, 1850, 790, 92, '108', 'w21', { c: '#ff8d7a' });
-  const X0 = 1040, X1 = 1780, y = 960, a = fade('108', 'w24'), s = q('108', 'w28', .8); alpha(a, () => { line([[X0 - 60, y], [X1 + 60, y]], { c: K.s, w: 6 }); if (s > 0) line([[X0, y], [lerp(X0, X1, s), y]], { c: FLD, w: 16 }); for (const [t, x] of [['0', X0], ['1', X1]]) { line([[x, y - 24], [x, y + 24]], { c: K.w, w: 7 }); num(t, x, y + 92, 70, { al: 'c' }); } put(M`\Pu{\varphi}`, (X0 + X1) / 2, y - 34, 80, { al: 'c' }); });
+  put(M`\Pu{\varphi}=1`, 1840, 380, 140, { al: 'r', p: q('108', 'w2', .8) }); wr(A`دورة كاملة`, 1850, 540, 100, '108', 'w10', { c: K.y }); wr(A`ليس في نموذجنا إلّا البيوت والجسور`, 1850, 680, 56, '108', 'w15', { c: K.s }); wr(A`فلا أثر للمجال!`, 1850, 790, 92, '108', 'w21', { c: '#ff8d7a' });
+  const X0 = 1040, X1 = 1780, y = 960, a = fade('108', 'w26'), s = q('108', 'w30', .8); alpha(a, () => { line([[X0 - 60, y], [X1 + 60, y]], { c: K.s, w: 6 }); if (s > 0) line([[X0, y], [lerp(X0, X1, s), y]], { c: FLD, w: 16 }); for (const [t, x] of [['0', X0], ['1', X1]]) { line([[x, y - 24], [x, y + 24]], { c: K.w, w: 7 }); num(t, x, y + 92, 70, { al: 'c' }); } put(M`\Pu{\varphi}`, (X0 + X1) / 2, y - 34, 80, { al: 'c' }); });
 };
 // ---- 109: from column to column, phi = 1/3 ----
 const walk = () => {
