@@ -10,7 +10,7 @@ const pen = (V, u, a = 0, o = {}) => { const [b, f] = OCT(u), p = sph(b, f, 1.06
 // ---- 118: the pen of lecture 3 ----
 const G2 = A`نريد: الفكرة نفسها على كرة`;
 const recall = () => {
-  const t = B.T; page(0, G2, { goalAt: ['118', 'w1'] }); const V = view(640, 620, 370, .1, .42), T = [w('118', 12) - .2, w('118', 15) + .4, w('118', 18) + .4, w('118', 21) + .5], u = t < T[1] ? io(lin(T[0], T[1], t)) : t < T[2] ? 1 + io(lin(T[1], T[2], t)) : 2 + io(lin(T[2], T[3], t)), a = fade('118', 'w6', .6); alpha(a, () => { ball3(V, [0, 0, 0], 1, { shadow: 1 }); if (u > .02) road3(V, u, { col: K.w, w: 8 }); if (u > .3) pen(V, 0, 0, { c: '#8ea3ae', a: .55 }); pen(V, Math.min(u, 2.999)); });
+  const t = B.T; page(0, G2, { goalAt: ['118', 'w1'] }); const V = view(640, 620, 370, .1, .42), T = [w('118', 12) - .2, w('118', 15) + .4, w('118', 18) + .4, w('118', 21) + .5], u = t < T[1] ? io(lin(T[0], T[1], t)) : t < T[2] ? 1 + io(lin(T[1], T[2], t)) : 2 + io(lin(T[2], T[3], t)), a = fade('118', 'w2', .6); alpha(a, () => { ball3(V, [0, 0, 0], 1, { shadow: 1 }); if (u > .02) road3(V, u, { col: K.w, w: 8 }); if (u > .3) pen(V, 0, 0, { c: '#8ea3ae', a: .55 }); pen(V, Math.min(u, 2.999)); });
   wr(A`القلم`, 1500, 330, 104, '118', 'w7', { al: 'c', c: K.o }); wr(A`حملناه ولم نُدره`, 1500, 480, 92, '118', 'w9', { al: 'c' }); wr(A`عاد وقد دار!`, 1500, 760, 124, '118', 'w22', { al: 'c', c: K.y });
 };
 
