@@ -1,0 +1,28 @@
+// s1.js: lines 101-111, problem 1: how far the state at the end of a row reaches
+import * as B from 'board'; import SIM from 'sim'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, alpha, TAU, PI, num, rrect } from 'board';
+import { pg, wr, pop, fade, think, answer, plotBox, row2, bars, cellsOf, AC, BC, IN, OUT, w } from './kit.js';
+const G = A`نريد: كم خليّة تمتدّ فيها الحالة؟`, D = SIM.end, S13 = i => i % 2 ? .98 : .36;
+const row = (y, h, p) => { const X = Array.from({ length: 10 }, (_, i) => 200 + i * 168); alpha(p, () => bars(X, y - 62, X.map((_, i) => i % 2 ? 0 : 9 ** (-i / 2)), h, 66)); row2(200, 168, 10, y, 46, S13); cellsOf(X, y, 128); return X; };
+const ask = () => { pg(1, 1, G); row(560, 250, fade('101', 'w10')); put(M`\Gr{t_1}=1`, 284, 690, 88, { al: 'c', a: fade('101', 'w4') }); put(M`\Pu{t_2}=3`, 452 + 336, 690, 88, { al: 'c', a: fade('101', 'w7') }); wr(A`عند الطرف حالة {m|E=0}`, 1850, 830, 100, '101', 'w10', { c: K.c }); wr(A`في خليّة واحدة؟ أم في مئة؟`, 1850, 990, 112, '101', 'w16', { c: K.y }); };
+const know = () => {
+  const s3 = on('103', -.02), s4 = on('104', -.02); pg(s3 ? 1 : 0, 1, G); const X = row(490, 210, 1), AM = [M`1`, M`-\frac13`, M`\frac19`]; if (on('102', 'w13')) AM.forEach((m, j) => put(m, X[2 * j], j ? 625 : 612, 58, { al: 'c', c: K.y, a: fade('102', 'w13') }));
+  if (!s3) { wr(M`a_{n+1}=-\frac13\,a_n`, 110, 900, 104, '102', 'w13', { c: K.y }); wr(A`على الذرّات الأولى وحدها`, 1850, 790, 92, '102', 'w4'); wr(A`حالة الحافّة`, 1850, 930, 104, '102', 'w22', { c: K.y }); wr(M`\text{edge state}`, 1850, 1040, 84, '9102', 0, { al: 'r', c: K.c }); return; }
+  if (!s4) { wr(A`{m|N}: عدد الخلايا`, 1850, 800, 100, '103', 'w4'); wr(A`خارجها أقلّ من {m|10^{-3}} من الاحتمال`, 1850, 960, 100, '103', 'w7', { c: K.y }); return; }
+  wr(A`كم يبقى خارج الأولى؟`, 1850, 800, 108, '104', 'w1'); wr(A`وخارج خليّتين؟`, 1850, 950, 108, '104', 'w7', { c: K.y }); think('104', 190, 950);
+};
+const solve = () => {
+  const s7 = on('107', -.02); pg(2, 1, G); const X = row(430, 190, 1), k = s7 ? 0 : on('106', 'w22') ? 3 : on('106', 'w16') ? 2 : on('106', 'w4') ? 1 : 0; if (k) { const x = X[2 * k] - 84; line([[x, 215], [x, 520]], { c: K.r, w: 9, dash: [22, 13] }); arrow(x + 20, 250, x + 190, 250, { c: K.r, w: 10, h: 32 }); }
+  if (!s7) { wr(A`الاحتمال مربّع السعة`, 1850, 610, 80, '105', 'w1', { c: K.s }); wr(M`P_{n+1}=\frac19\,P_n`, 110, 660, 100, '105', 'w4'); wr(A`خارج الأولى: {m|\frac19}`, 1850, 765, 76, '106', 'w13'); wr(A`خارج خليّتين: {m|\left(\frac19\right)^{2}}`, 1850, 960, 76, '106', 'w16'); answer(M`P(n>N)=\left(\frac19\right)^{N}`, 110, 900, 104, '106', 'w19', { u: .95 }); return; }
+  wr(M`9^3=729<1000`, 110, 680, 112, '107', 'w1', { c: K.r }); wr(A`لا تكفي`, 1850, 680, 100, '107', 'w7', { c: K.r }); wr(M`9^4=6561>1000`, 110, 840, 112, '107', 'w10', { c: K.g }); answer(M`N=4`, 110, 1010, 124, '107', 'w16', { u: .22 }); wr(A`أربع خلايا`, 1850, 1010, 104, '107', 'w16', { c: K.y });
+};
+const half = () => {
+  const s9 = on('109', -.02); pg(s9 ? 2 : 1, 1, A`نريد: نصف الاحتمال في الخليّة الأولى`); const X = Array.from({ length: 10 }, (_, i) => 200 + i * 168); bars(X, 400, X.map((_, i) => i % 2 ? 0 : .5 ** (i / 2)), 190, 66); row2(200, 168, 10, 462, 46, i => i % 2 ? .75 : .53); cellsOf(X, 462, 128);
+  if (!s9) { wr(M`\Gr{t_1}=1,\quad \Pu{t_2}=\,?`, 110, 710, 124, '108', 'w4'); wr(A`في الأولى: {m|\frac12}`, 1850, 710, 108, '108', 'w13', { c: K.y }); think('108', 190, 930); return; }
+  wr(M`\left(\frac{\Gr{t_1}}{\Pu{t_2}}\right)^{2}=\frac12`, 110, 730, 112, '109', 'w1'); wr(A`ما يبقى خارج الأولى`, 1850, 710, 92, '109', 'w1', { c: K.s }); answer(M`\Pu{t_2}=\sqrt2\approx1.4`, 110, 980, 124, '109', 'w10', { u: .24 });
+};
+const mean = () => { const t = B.T - at('110', 'w4'), u = t < 0 ? 0 : .5 - .5 * Math.cos(t * .62), r = lerp(.33, .985, cl(u)), n = 11, X = Array.from({ length: n }, (_, i) => 160 + i * 160), S = Array.from({ length: 6 }, (_, j) => r ** (2 * j)).reduce((a, b) => a + b, 0); pg(3, 1, A`نريد: معنى الجواب`); bars(X, 500, X.map((_, i) => i % 2 ? 0 : r ** i / S * (r > .9 ? 1 : 1)), 270, 62); row2(160, 160, n, 560, 45, i => i % 2 ? .95 : .95 * r + .02); wr(A`كلّما تقارب الجسران، امتدّت إلى الداخل`, 1850, 745, 96, '110', 'w1', { c: K.c }); wr(A`{m|\Gr{t_1}=\Pu{t_2}}: تنغلق الفجوة`, 1850, 915, 96, '110', 'w9', { c: K.r }); wr(A`ولا حالة محصورة`, 1850, 1045, 88, '110', 'w13'); };
+const test = () => {
+  pg(3, 1, A`نشكّ: صفّ من 40 خليّة`); const b = plotBox(250, 250, 940, 680, [.5, 6.5], [-6, .3]); [[0, M`1`], [-2, M`10^{-2}`], [-4, M`10^{-4}`], [-6, M`10^{-6}`]].forEach(([v, m]) => { line([[b.x(.5), b.y(v)], [b.x(6.5), b.y(v)]], { c: K.d, w: 3 }); put(m, 232, b.y(v) + 20, 58, { al: 'r' }); }); const L = x => Math.log10(8 / 9 * 9 ** (1 - x)); line([[b.x(1), b.y(L(1))], [b.x(6.4), b.y(L(6.4))]], { c: K.y, w: 7, p: q('111', 'w4', 1.2) }); D.P.slice(0, 6).forEach((p, i) => { const s = lin(.25 * i, .25 * i + .3, B.T - at('111', 'w7')); if (s > 0) dot(b.x(i + 1), b.y(Math.log10(p)), 21 * s, K.c); }); b.frame({ xt: [1, 2, 3, 4, 5, 6], yt: [], z: 58 }); put(M`n`, 720, 1050, 80, { al: 'c' }); put(M`P_n`, 1110, 340, 88, { al: 'c' });
+  wr(A`النقاط: من الحاسوب`, 1850, 370, 84, '111', 'w4', { c: K.c }); wr(M`P_n=\frac89\left(\frac19\right)^{n-1}`, 1850, 560, 76, '111', 'w4', { al: 'r', c: K.y }); wr(A`في أربع خلايا:`, 1850, 780, 92, '111', 'w13'); wr(M`1-2\times10^{-4}`, 1850, 930, 100, '111', 'w16', { al: 'r', c: K.g });
+};
+export const s1 = [{ n: 'ask1', from: '101', f: ask }, { n: 'know1', from: '102', f: know }, { n: 'solve1', from: '105', f: solve }, { n: 'half1', from: '108', f: half }, { n: 'mean1', from: '110', f: mean }, { n: 'test1', from: '111', f: test }];

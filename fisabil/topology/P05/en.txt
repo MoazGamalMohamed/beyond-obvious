@@ -1,0 +1,95 @@
+1|Welcome to the fifth problem session. Seven problems from Lectures 9 and 10, solved line by line.
+2|The method is the same as before: we write what we know, then what we want, then we solve, then we doubt the answer.
+3|The first three problems are about the edge state: how far it reaches, and when its energy changes. The fourth is about a charge smaller than the charge of the electron.
+4|The last three are about the pump. At the end of them we return to the fourth problem by another way.
+5|After every question, pause the video and try it on your own.
+101|Problem one. A row has an inner bridge of one and an outer bridge of three. At its end there is a state with zero energy. Does it extend over one cell, or over a hundred?
+102|From Lecture 9 we know: it is on the first atoms only. The amplitude in every cell is the amplitude in the cell before it, times minus one third. Its name is
+9102|An edge state.
+103|We want a number of cells, called N, such that less than one part in a thousand of the probability remains outside them.
+104|Question: how much remains outside the first cell? And how much remains outside two cells?
+105|The probability is the square of the amplitude. So the probability of every cell is a ninth of the one before it.
+106|So what comes after the first cell is a copy of the whole row, divided by nine. One ninth remains outside it. Outside two cells, a ninth of a ninth. Outside N cells, one ninth to the power N.
+107|Nine to the power three is 729, less than a thousand. To the power four it is more than six thousand. So the answer is four cells.
+108|Now we turn the question around. The inner bridge stays one. How large do we make the outer one, so that half of the probability is in the first cell?
+109|What remains outside it is the square of the ratio of the two bridges. We set it to one half, and the outer bridge is the square root of two.
+110|What it means: the closer the two bridges, the deeper the state reaches into the row. When they are equal, the gap closes, and the state is no longer confined to the end.
+111|We ask the computer. We give it forty cells and do not mention an edge state. In four cells it collects all of the probability except about two parts in ten thousand.
+201|Problem two. A short row of five cells. Its outer bridge is five millielectronvolts and the inner one is half of that. We put an electron at the left end. When do we find it at the right end?
+202|We know that every end has a state. In a short row their tails meet, and the level splits: one level above zero and one below it. We call the distance of each from zero epsilon.
+203|Every cell multiplies epsilon by the ratio of the bridges, which is one half. For five cells it comes out as about a tenth of a millielectronvolt.
+204|In each of the two levels, the probability of each end is one half. Question: how do we then describe an electron at the left end alone?
+205|We add the two levels. At the left they have the same sign, and at the right they have opposite signs, so they cancel each other at the right. This is superposition.
+206|The amplitude of each level turns with time, at a rate set by its energy. So a phase difference grows between them. When it reaches half a turn, the sign of one is reversed relative to the other.
+207|Now they cancel at the left and add up at the right. The electron has arrived!
+208|The energy difference between them is two epsilon, and we need half a turn. So the time is Planck's constant over four epsilon: about nine parts in a million million of a second.
+209|What it means: think of two pendulums joined by a spring with a small constant. We move the first, and all of the motion passes to the second, then comes back. The smaller the spring constant, the longer the wait.
+210|And in ten cells? Five more cells, and each one doubles the time. So it is thirty-two times longer.
+211|We ask the computer. We solve the Schrodinger equation and watch. It arrives on time, and its probability in the middle of the row stays small all along the way! The name of this is
+9211|Quantum tunnelling.
+301|Problem three. The inner bridge is one half. We set the outer bridge to zero, and in its place we put a third bridge that skips a whole cell. Its value is one.
+302|Question: how many states are there at the left end?
+303|We follow the bridges. The first cell is joined to the third, then to the fifth. The second is joined to the fourth, then to the sixth. These are two rows with no bridge between them!
+304|In each row, the inner bridge is one half and the one between cells is one. So each row has its state. The answer is two states, each with zero energy.
+305|Now we bring back the outer bridge, and it joins the two rows. In the previous problem, when the two tails met, the level split.
+306|Question: does it split here too?
+307|No! We ask where the two states are. Both are on first atoms, and a bridge only joins a first atom to a second one. So there is no bridge from one state to the other.
+308|In the previous problem, the left state was on first atoms and the right state on second atoms. So the bridge joined them.
+309|What it means: all states of one end are on one kind of atom. Their energies do not change, as long as every bridge joins two different kinds. This is
+9309|Chiral symmetry.
+310|We ask the computer. We increase the outer bridge little by little: the two levels do not move. A hundred rows with random bridges: they do not move.
+311|Then we add a bridge that joins first atoms to first atoms. They split at once, because this bridge breaks the symmetry.
+401|Problem four. We take electrons whose spins all point up. The charge around the soliton is half the charge of the electron. We want a third! What do we change?
+402|We know that this charge is the angle through which the vector d turns from one side to the other, measured in turns. Its name is
+9402|Fractional charge.
+403|We make the two atoms different: the energy of the first is m, and of the second minus m. The vector has two components. The horizontal one is delta, and its sign is reversed between the two sides. The vertical one is m, the same on both sides.
+404|Question: how large must m be for the angle between the two vectors to be a third of a turn?
+405|A third of a turn is 120 degrees. The two vectors are symmetric about the vertical axis. So each is sixty degrees away from it, and thirty above the horizontal.
+406|The tangent of thirty degrees is m over delta. So their ratio is one over the square root of three, a little less than six tenths.
+407|We doubt with two cases that we know. If m is zero, the half comes back. If m is very large, the two vectors fall on each other, and the charge becomes zero.
+408|How do we understand the zero? When m is large, all electrons are on the second atoms, on the right and on the left. No difference remains between the two sides.
+409|This third is a negative charge, with the level of the soliton occupied. If one electron leaves it, the charge becomes positive with the size of two thirds, because the difference between the two is the charge of one electron.
+410|We ask the computer. We give it a row with a soliton and count the electrons around it, and we do not mention any angle. It gives a third, and differs from it by about one part in a thousand.
+411|But this third is our own choice. If m changes a little, it changes too. In Lecture 29 there is a third that does not change.
+501|Problem five. We change two parameters together: the difference between the two bridges, and the energy m of the atom. So we draw a closed way on the diagram. How many electrons move from every cell to the next?
+502|From Lecture 10 we know: the number of electrons is the number of times the way goes around the point where the gap closes.
+503|Two circles with their centre at a distance of five tenths from the point. The radius of the first is four tenths, and of the second six tenths. Question: how much does each of them pump?
+504|The first does not reach the point, so the point is outside it. The answer is zero. The second goes around it. The answer is one. We made the radius a little larger, and the number jumped!
+505|Between them is a circle with a radius of five tenths, which passes through the point itself. There the gap closes, and the number has no meaning.
+506|This way looks like a figure of eight. Its two loops turn in opposite directions. The point is in the right loop only, and that loop turns clockwise. So the answer is minus one.
+507|In the laboratory, we let each parameter oscillate about the point with the same frequency. Question: how do we reverse the direction of the pump?
+508|We change which of the two is ahead. If the first is thirty degrees ahead, they draw an ellipse that turns one way. If it is thirty degrees behind, it turns the other way. This difference between them is
+9508|The phase difference.
+509|If they oscillate together with no difference, they draw a straight line through the point. There is no turn and no pumping.
+510|We put in numbers. We take a gap of one millielectronvolt. The turning has to be slow, so that the electrons do not jump above the gap. So we make about two billion rounds a second, and the current is less than half a nanoampere.
+511|We ask the computer. We follow the electrons on a ring, and we mention neither the point nor the turns. The same numbers come out for all of the ways.
+601|Problem six. A wave of potential moves to the right along a row of atoms. The electrons fill the lowest band. Which way do they move?
+602|We begin with a wave that is three atoms long. There is an electron in each of its low places. When it advances by one length, every electron moves with it to the next low place. So every round moves one electron to the right.
+603|Now we make the wave shorter. Its length is one atom and a half, and it also moves to the right. Question: which way do the electrons move?
+604|To the left! Because the electrons feel only the values of the potential at the atoms. Let us draw these values alone.
+605|Another wave passes through these points, three atoms long. At the atoms, the values of the two waves are the same!
+606|When the short wave moves to the right, the long one moves to the left. And the long one carries the electrons, as we have seen.
+607|You have seen this in films: a wheel turns forward, and on the screen it seems to turn backward, because the camera takes only separate pictures. The English name of this is
+9607|Aliasing.
+608|The general rule: every q atoms hold p lengths of the wave. When the wave advances by one atom, the same picture returns, displaced by one atom.
+609|So the electrons are displaced by one atom, plus any multiple of q. From this comes the rule: the number of the pump, C, times p, equals one plus a multiple of q.
+610|We test it. In our second wave, p is two and q is three. Minus one times two equals one minus three. Correct!
+611|We ask the computer about four waves. All of them agree with the rule. When p is three and q is five, every round moves two electrons to the right.
+701|The last problem. We turn the pump by half a round only, and only in the right half of the row. We change nothing in the left half. What charge appears between them?
+702|At the start, the inner bridge is the stronger one in the whole row. So the electrons are in the middle of the cells.
+703|After half a round, the outer bridge becomes the stronger one in the right half. Question: where are the electrons there now?
+704|On the walls between the cells. Each of them has moved half a cell to the right. In the left half they stayed where they were.
+705|So in the place between the two halves, half an electron is missing. The charge is positive, and its size is half the charge of the electron.
+706|But we know this place! On its left the inner bridge is stronger, and on its right the outer one. It is
+9706|A soliton.
+707|In Lecture 9 we found its charge by counting, and now we have found it by motion. The answer is the same.
+708|What if we make half a round in the other direction? We reach the same bridges. Question: do we find the same charge?
+709|No. The electrons move half a cell to the left, so the charge is minus one half. The difference between the two answers is one electron: it has entered the level of the soliton.
+710|Half a round from here and half a round from there make a full round. So a full round must move exactly one electron!
+711|We ask the computer. We solve the Schrodinger equation for every electron, turn slowly, then count. One half, and in the other direction minus one half. The difference from one half is about one part in a thousand.
+801|Seven problems. What do we take with us? Three habits.
+802|First: we ask where the state is before we calculate its energy. Two states on one kind of atom: no bridge joins them, so the level does not split.
+803|Second: we draw the vector or the way, then look how much it turned. A third of a turn gave a third of the charge, and a full turn moved one electron.
+804|Third: we reach the answer by two ways. Half of the charge came out of counting, and then it came out of half a round of the pump.
+805|In the notes of the two lectures there are seven more problems, with their solutions.
+806|In the next session: a magnetic field, Landau levels and the Hall plateau. Try, make mistakes, then try once more.
