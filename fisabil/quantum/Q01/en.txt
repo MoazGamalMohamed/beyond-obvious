@@ -27,12 +27,12 @@
 110|We have seen this in water. When crest meets crest, the wave grows. When crest meets trough, it goes still. This is interference.
 111|So the photon is caught like a grain, and spreads like a wave. Which number describes both of these together?
 201|What do we want now? A number for each path, one that can erase another number, and that gives us a probability at the end.
-202|We draw an arrow for each path. It has a length, and it has an angle. Its name is the amplitude, or the probability amplitude.
+202|For each path there is a number, which we draw as an arrow with a length and an angle. The name of this number is the amplitude, or the probability amplitude.
 203|The length of the arrow says how much this path contributes to the result. Its angle is called the phase.
 204|What turns the arrow? The path itself. A wave repeats after a certain distance, called the wavelength. With each repetition, the arrow makes one full turn.
 205|So if one path is longer than the other, we divide the extra length by the wavelength, and we know by how many turns it is ahead. We call this angle phi.
 206|A number that has a length and an angle has a well known name: the complex number.
-207|We write it in two parts: how far we walk to the right, and how far we climb. The letter i marks the climb, and it means: turn the arrow by a quarter turn.
+207|It has two parts. The real part says how far we go to the right, and the imaginary part says how far we go up. With the second part we write the letter i, and it means: turn the arrow by a quarter turn.
 208|Turn it a quarter turn, then another quarter: half a turn. The arrow now points in the opposite direction. That is why i squared is minus one.
 209|We will often see this short symbol: e to the i phi. It is the arrow whose length is one and whose angle is phi. Nothing more.
 210|Now the rules of the arrows. There are three. First: two steps, one after the other. We multiply the amplitudes: the lengths multiply, and the angles add.
@@ -47,20 +47,20 @@
 219|And this solves half of the riddle! At the dark exit, two opposite arrows meet. We blocked a path, and the other arrow was left alone. Its length is a half, its probability a quarter. So the exit lit up.
 220|And if we put something on the path that records the passing photon? The two paths then leave two different traces. So we do not add the arrows, we add the probabilities, and the interference disappears.
 221|Now we have the rules of the arrows. But drawing the arrows every time takes long. Can we write all of this in a single line?
-301|What do we want now? To write the state of the photon. The state is all we need in order to compute the probability of any answer.
-302|If we ask the photon where it is, it has only two answers. We call the first path zero, and the second path one.
+301|What do we want now? To write the state of the photon. The state is all we need in order to compute the probability of any outcome of a measurement.
+302|If we measure where the photon is, we find it in one of the two paths. So this measurement has only two outcomes. We call the first path zero, and the second path one.
 303|We put the name inside this bracket. It is not a number, it is a name tag that means: a state. Paul Dirac introduced it, and it is called a ket.
 304|And this is the line we want. Alpha is the amplitude of the first path, and beta the amplitude of the second. Two arrows, each with its tag. The letter psi is the whole state.
 305|And if neither of the two arrows is zero, this is superposition. It does not mean that the photon split. It means that the two paths have two amplitudes at the same time, and that the angle between them changes the result.
-306|Anything that has two answers, and whose state we write with this line, we call a quantum bit, or a qubit.
+306|Any system whose measurement has two outcomes, and whose state we write with this line, we call a quantum bit, or a qubit.
 307|Compare these three. The bit in your computer is a switch: either zero or one. The coin under the palm has two probabilities, and both are positive numbers. The qubit has two arrows, which may agree and may be opposite.
 308|The photon is not the only qubit. The spin of the electron is a qubit. An atom with two levels is a qubit. A superconducting circuit is a qubit. The name changes, and the equation stays.
-309|What does a measurement say? The Born rule answers: the probability of zero is the squared length of alpha, and the probability of one is the squared length of beta.
-310|And there must be an answer. So the two probabilities add up to one. This is the normalization condition.
+309|How do we compute the probability of each outcome? With the Born rule: the probability of zero is the squared length of alpha, and the probability of one is the squared length of beta.
+310|The measurement always gives one of the two outcomes, so the two probabilities add up to one. This is the normalization condition.
 311|It has a geometric meaning. The square of one side plus the square of the other equals one. It is the theorem of Pythagoras! The state is a vector of length one, and alpha and beta are its components.
-312|So we also write it as a column of two numbers. The column of zero is one, zero. The column of one is zero, one. Two perpendicular axes: if the answer is one of them, it is not the other.
-313|Pay attention to the measurement. It does not show us alpha and beta. It gives one answer, and the state becomes that answer. Ask again at once, and the same answer returns.
-314|So to know the probability, we prepare the same state thousands of times and count the answers. That is what they did near Paris.
+312|So we also write it as a column of two numbers. The column of zero is one, zero. The column of one is zero, one. They are two orthogonal vectors: if the outcome is one of them, it is not the other.
+313|Pay attention to the measurement. It does not show us alpha and beta. It gives us one outcome: zero or one. Then the state becomes this outcome. If we repeat the measurement at once, we find the same outcome.
+314|So to know the probability, we prepare the same state thousands of times and count how many times each outcome appeared. That is what they did near Paris.
 315|A question: alpha is three fifths, and beta is i times four fifths. What is the probability of one?
 316|Sixteen out of twenty-five, that is sixty-four percent. The letter i turned the arrow and did not change its length, so its effect does not show in this measurement.
 317|And here is a problem. Two states: in the first the arrows agree, in the second they are opposite. Both give half and half. How do we see the difference? We need something that adds the two arrows.
@@ -99,7 +99,7 @@
 510|So we cannot know the path completely and also see the interference completely. Nobody has to look. It is enough that the photon leaves a trace in its surroundings. And this is one of the biggest problems of the quantum computer.
 601|This is the whole board. In it are three ideas that we want to stay with you.
 602|First: nature adds the amplitudes before it squares them. The physical meaning: the amplitude of the first path can cancel the amplitude of the second. Remember the exit that lit up when we blocked a path.
-603|Second: the state of the qubit is two amplitudes, alpha and beta, with length one. The physical meaning: the photon has two possible answers, and one of them must come.
+603|Second: the state of the qubit is two amplitudes, alpha and beta, with length one. The physical meaning: the measurement has two possible outcomes, and one of them must come.
 604|Third: a gate turns the state and keeps its length. The physical meaning: no photon is lost. From this condition alone came the minus sign, and from the minus sign came the interference.
 605|Here is the secret of the quantum computer. People say it tries all the answers at once. That is half of the truth, because a measurement gives us only one answer.
 606|The other half: we choose the gates so that the arrows cancel each other at the wrong answers and agree at the right one. What we saw today is the simplest example of that.
@@ -110,6 +110,6 @@
 611|And what is the difference between superposition and a single path that we do not know?
 612|The difference is the phase. In superposition we add the amplitudes, and interference appears. In the other case we add the probabilities, and it does not.
 613|Three papers today. The first, from Orsay: one photon and two paths. The second, from Innsbruck: interaction-free measurement. The third, by Englert: the trade between path and visibility.
-614|Now we look to the next lecture. Alpha and beta hold four numbers: two lengths and two angles. The normalization condition removes one. And if we turn both arrows together, no answer changes, so we remove one more.
+614|Now we look to the next lecture. Alpha and beta hold four numbers: two lengths and two angles. The normalization condition removes one. And if we turn both arrows together, no probability changes, so we remove one more.
 615|Two numbers are left, and they fix a point on the surface of a sphere. So the states of the qubit are the points of this sphere, and the gates rotate it. It is the Bloch sphere.
 616|Until our next meeting.
