@@ -4,7 +4,7 @@ python3 teleport.py OUT.json
     i d|Psi>/dt = 2 pi H(t) |Psi>,   H = f1 S1z + f2 S2z + f3 S3z + J (Sa.Sb - 1/4) + 2 F cos(2 pi f t + phase) (S1x + S2x + S3x)        (MHz, microseconds)
 
 The numbers are those of Lecture 6 (D. M. Zajac et al., Science 359, 439 (2018)); the third electron is 200 MHz above the second. The interaction is on only between the pair that needs it. No rotating frame.
-Five pulses: (1) half turn of electron 2, (2) electrons 2 and 3 entangled, (3) electrons 1 and 2 with the same pulse, (4) quarter turn of electron 1, then electrons 1 and 2 are measured.
+Four pulses: (1) half turn of electron 2, (2) electrons 2 and 3 entangled, (3) electrons 1 and 2 with the same pulse, (4) quarter turn of electron 1, then electrons 1 and 2 are measured.
 The program is not told what to do at the end: it only compares the Bloch vector of electron 3 with the one that was put in electron 1, for each of the four outcomes, and finds the rotation between them."""
 import json, sys
 import numpy as np

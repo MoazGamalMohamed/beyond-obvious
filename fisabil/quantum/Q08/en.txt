@@ -1,0 +1,139 @@
+1|In 2017 researchers set up a telescope in an observatory in the mountains of Tibet, at a height of 5100 metres. They pointed it at a satellite.
+2|In the observatory there is a photon that carries a quantum state. This photon has two amplitudes: one for horizontal vibration and one for vertical vibration. So it is a qubit. The direction in which the electric field of light vibrates is called polarization.
+9002|Polarization.
+3|The researchers wanted this state to reach the satellite Micius, which we met in Lecture 6. The distance went up to 1400 kilometres.
+4|But they did not send this photon to the satellite. They measured it on the ground together with another photon, and both photons ended in the detectors.
+5|And still the state appeared on a third photon at the satellite. And this third photon never met the first one!
+6|The researchers tried six states, on 32 nights. At the satellite the outcome of the measurement was right eighty times out of every hundred.
+7|Is that a lot? We will prove today that whoever measures the photon, and then tells the satellite the outcome, is right no more than sixty-seven times out of every hundred, on average.
+8|This is today's puzzle: how did the state reach the satellite, when the photon that carried it stayed on the ground and nobody learned the state from the measurement?
+9|On the way we pay a debt from Lecture 6: is there a machine that copies every quantum state?
+10|Our road has eight steps: we start with copying, then we compute what one can reach by measuring and sending, then we move the state with a Bell pair, then we find out what exactly has moved.
+11|After that we read the results of the laboratories, then we send two bits with one qubit, then we build a quantum network, and we test all of it on the computer.
+101|What do we want now? We want a machine that takes in a qubit in any state and gives out two qubits, each of them in that same state.
+102|If this machine existed, it would help us here. Most photons are lost on the way to the satellite, and not even one in ten thousand arrives. If we had many copies, we would send them one after another until one arrives.
+103|We saw in Lecture 6 that the CNOT gate copies zero and one, but does not copy the plus state. Can a better machine do it?
+104|Suppose that we have a machine that copies zero and one perfectly. We put in zero with a new qubit, and zero zero comes out. We put in one with a new qubit, and one one comes out.
+105|Now we put in a superposition: alpha on zero plus beta on one. The machine is a quantum system, so it is like every gate: it acts on each term separately and does not change its amplitude.
+106|So what comes out is alpha on zero zero plus beta on one one. And this is an entangled pair, not two copies.
+107|What did we want? We wanted two independent qubits, each in the original state. So we multiply the state by itself, expand the brackets, and find four terms.
+108|We compare the two lines. In what we wanted there are two terms, zero one and one zero, each with the amplitude alpha times beta. These two terms do not come out of the machine. So the two lines are equal only if one of the two amplitudes is zero.
+109|So the machine that copies zero and one copies no superposition of them. With this we have paid the debt: there is no machine that copies every state. This is called the no-cloning theorem.
+9109|The no-cloning theorem.
+110|And its physical meaning: copying needs the amplitude to be multiplied by itself. Gates never do that. They multiply the amplitudes by fixed numbers and then add them.
+111|Then why can we copy computer files? Because a bit is zero or one and is never in a superposition. The two states are orthogonal, so we measure to know which one we have, and then we make another like it.
+112|The theorem is related to Lecture 6. Suppose that copying is possible. The first station measures its qubit of a Bell pair in the z direction or in the x direction. Then the Bloch vector of the other qubit lies on the same axis.
+113|Then the second station makes a thousand copies of its qubit, measures them, and learns which axis the first one chose. That is a message faster than light! If copying were possible, the no-communication theorem would fall.
+114|Question: is there a machine that copies the two states plus and minus?
+115|Yes, because they are orthogonal. But this machine copies neither zero nor one.
+116|We cannot copy the state. So can we measure it and then send what we have learned?
+201|What do we want now? We want to compute the best that one can reach by measuring the unknown qubit and then sending the outcome by telephone.
+202|First we need a number that tells us how good the result is. We met it in Lecture 6: the probability of finding the qubit in the state that we wanted. It is called the fidelity.
+9202|Fidelity.
+203|We compute it from the Bloch sphere. Every state has a vector. If the angle between the two vectors is theta, the fidelity is the squared cosine of half of theta.
+204|We measure the unknown qubit in the z direction. Its Bloch vector makes the angle theta with z. So we find zero with a probability equal to the squared cosine of half of theta. Then the second station prepares the state zero, and its fidelity is this same number.
+205|And we find one with a probability equal to the squared sine of half of theta. The fidelity of the state one is this same number too.
+206|We multiply each probability by its fidelity and then add. So the fidelity is one plus the squared cosine of theta, all over two.
+207|If the state is at a pole, the fidelity is one. If it is on the equator, the fidelity is one half, as if we were guessing.
+208|We do not know the state, so we compute the average over the whole sphere. The length of the Bloch vector is one, so the squares of its three components add up to one. The three directions are equivalent, so the average of each square is one third.
+209|So the average fidelity is one plus one third, over two, that is two thirds. These are the sixty-seven out of every hundred.
+210|Is there a better way to measure? In 1995 two physicists proved that there is none. That is why we call two thirds the classical limit.
+9210|The classical limit.
+211|And its physical meaning: measuring the qubit gives us one bit. But the place of the state on the sphere needs two angles. And one bit is not enough to describe them.
+212|Question: a friend gives us a thousand qubits, all in the same unknown state. Can we find the state with good accuracy?
+213|Yes. We measure a third of them in the x direction, a third in y, and a third in z. The averages give us the components of the Bloch vector. But today's problem is about one single qubit.
+214|So copying is impossible, and measuring gives no more than two thirds. Yet the satellite experiment reached eighty out of a hundred. What did it use?
+301|What do we want now? We want to move the state from the first station to the second. And we have two things: a Bell pair and a telephone.
+302|This idea was published by Charles Bennett and five other researchers in 1993. It is called quantum teleportation.
+9302|Quantum teleportation.
+303|We have three qubits. The first is in the unknown state, with the amplitudes alpha and beta. The second and the third are a Bell pair. The first and the second are in the first station, and the third is in the second station.
+304|We write the state of all three together. With alpha there are two terms from the Bell pair, and with beta the same two terms. So there are four terms.
+305|The first step: a CNOT gate. The control qubit is the first, and the target is the second. In the two terms of beta the first is one, so the second flips.
+306|The second step: we measure the second qubit. Suppose that we found zero. Then only two terms remain: alpha, with the first and the third both zero, and beta, with the first and the third both one.
+307|Look at the third qubit. The amplitude alpha is now with its zero, and the amplitude beta with its one! But it is entangled with the first, so we are not finished yet.
+308|And what did this measurement tell us? It told us that the first and the third agree. It told us nothing about alpha and beta, so they stayed as they were.
+309|The third step: we measure the first, to end the entanglement. Here we have to be careful. If we measured it in the z direction, we would learn which of the two terms we have, so one term would remain and the state would be lost.
+310|So we measure it in the x direction: we apply Hadamard, then we measure. Hadamard spreads each term equally over the two outcomes, so the outcome does not point to either term. And both terms stay together.
+311|If we find zero, the third is now in the state alpha on zero plus beta on one. And this is the unknown state itself!
+312|If we find one, the minus sign from Hadamard appears: alpha on zero minus beta on one. The second station corrects it with the Z gate.
+313|And what if the outcome of the second qubit was one? Then the first and the third are different. So the second station flips its qubit with the X gate.
+314|So there are four outcomes, and each has its correction: nothing, or X, or Z, or X and then Z.
+315|The first station sends the two outcomes by telephone, and they are two ordinary bits. Then the second applies the correction. Now the third is exactly in the unknown state, and the fidelity is one!
+316|The steps of the first station are the Bell circuit in reverse, as we promised in Lecture 6. They tell us which of the four Bell states we have. This is called a Bell measurement.
+9316|Bell measurement.
+317|Question: the first station found one for the first qubit and zero for the second. What is the correction?
+318|The Z gate. The two digits are in their places, and only the sign has changed.
+319|But did we not prove that copying is impossible? And did the state arrive faster than light?
+401|What do we want now? We want to know what exactly moved, and what did not.
+402|First: do we have two copies now? No. We measured the first qubit, so it became zero or one, and no trace of alpha or beta is left in it. The state was moved, not copied.
+403|Second: what did the first station learn about the state? The probability of each of the four outcomes is one quarter, whatever alpha and beta are. So it learned nothing.
+404|And this is the secret of the success. A measurement that reveals something about the state changes it. But the Bell measurement reveals the relation between two qubits, and not the state of either of them.
+405|Third: what does the second station see before the call arrives? There are four possible states: the original Bloch vector, or this vector after a rotation by 180 degrees about one of the three axes.
+406|We add the four vectors and find zero. So the second station finds each outcome with probability one half, in every direction. It knows nothing before the call.
+407|And the call is no faster than light. So the state does not arrive faster than light either, although the name sounds as if it were instant.
+408|Fourth: did any matter move? No. The first qubit did not leave its place. The third was already at the second station, and then it took the state of the first. What moved is the state alone.
+409|And the physical meaning: to move a state we need entanglement that we shared before, and two bits that we send now. Neither of them is enough alone.
+410|After the teleportation the entanglement between the second and the third is over. So we need a new Bell pair for every state that we move.
+411|Question: to describe the state we need two angles, each with endless digits. And the first station sent only two bits. Did it describe the state with them?
+412|No. The two bits do not describe the state, they only select the correction. The second station does not know the two angles either. The state is in its qubit, but it cannot read it with one measurement.
+413|We proved that the fidelity reaches one on the board. What did the laboratory find?
+501|What do we want now? We want to solve the puzzle of the satellite, and to know why the fidelity was eighty out of a hundred and not a hundred.
+502|On the ground the researchers made a Bell pair of two photons. One stayed in the observatory, and the other went to the satellite. Then they made a Bell measurement on the first photon and the photon that stayed.
+503|So the fidelity is eighty out of a hundred, which is more than two thirds. Nobody can reach it with a measurement and a telephone alone. What moved the state is the entanglement together with the two bits. And this solves the puzzle!
+504|This experiment has limits that we must mention. The Bell measurement there told apart only two of the four states, and the other trials were not counted. And the correction was applied to the recorded outcomes, not to the photon.
+505|In Delft, in 2014, researchers moved a state between two pieces of diamond, three metres apart. There they told apart all four states and applied the correction in every trial.
+506|Then they computed the fidelity twice. Without the correction: fifty out of a hundred, as if we were guessing. With the correction: seventy-seven out of a hundred. This is what we proved: nothing arrives before the call.
+507|Why does the fidelity not reach a hundred? The main reason is that the entanglement in the laboratory is not perfect.
+508|Take a pair that has a state vector and an amount of entanglement C. The average fidelity of teleportation is two plus C, all over three. The proof is in the written notes.
+509|We read its meaning. If the entanglement is perfect, the fidelity is one. If there is no entanglement, the fidelity is two thirds, and this is the classical limit! So everything above two thirds comes from the entanglement.
+510|Question: the amount of entanglement of a pair is one half. What is the average fidelity of teleportation?
+511|Five sixths. Two plus one half, over three, that is about eighty-three out of a hundred.
+512|We moved a qubit with a Bell pair and two bits. Can we do the reverse: move two bits with a Bell pair and a qubit?
+601|What do we want now? We want a message of two bits to arrive, and we send only one qubit.
+602|A qubit alone is not enough. The message has four possibilities, and measuring a qubit has only two outcomes.
+603|But the two stations share a Bell pair. And we saw in Lecture 6 that a local gate at the first station takes the pair from one Bell state to another.
+604|So each message has its gate. Zero zero: nothing. Zero one: the X gate. One zero: the Z gate. One one: X and then Z. After that the first station sends its qubit.
+605|Now both qubits are at the second station. It makes a Bell measurement on them, and learns which of the four states it has. And these are the two bits!
+606|This method is called superdense coding.
+9606|Superdense coding.
+607|And where was the message on the way? If someone caught the qubit that was sent and measured it, they would find zero or one equally often, for every message. The message is in the relation between the two qubits, and not in either of them.
+608|We put the two operations side by side. A Bell pair with two bits moves a qubit. A Bell pair with a qubit moves two bits. So entanglement is like fuel: it moves nothing by itself, and it is used up when we use it.
+609|Question: the first station applied the X gate, and has not sent its qubit yet. Can the second station know the message?
+610|No. The probabilities of the qubit that it has did not change. This is the no-communication theorem.
+611|All of this needs a Bell pair between the two stations. How do we make it between two distant cities?
+701|What do we want now? We want a Bell pair between two cities 1000 kilometres apart, and we have optical fibres.
+702|In the best fibres half of the photons are lost about every fifteen kilometres. So half of them remain, then half of what remained, then half of that again.
+703|After 1000 kilometres one photon remains out of every ten to the power twenty. If we sent a billion photons per second, we would wait about three thousand years for one photon to arrive!
+704|In today's networks there are devices that amplify the signal on the way. But to amplify a signal of one photon means to copy its state, and copying is impossible.
+705|The solution is a station in the middle. We make a Bell pair between it and the first city, and another pair between it and the second city. So the station has two qubits.
+706|Then the station makes a Bell measurement on its two qubits, and so it moves the state of one of them to the second city. This qubit was entangled with the first city. After the correction, the qubits of the two cities are a Bell pair, and they never met!
+707|This is called entanglement swapping.
+9707|Entanglement swapping.
+708|Its benefit is that no photon travels the whole distance. If a photon is lost in one part, we repeat that part alone, and we keep the other pairs in a quantum memory. The device that does this is called a quantum repeater.
+9708|A quantum repeater.
+709|We need this inside the quantum computer as well. Instead of one big device we build small modules and connect them with Bell pairs.
+710|In 2025 researchers in Oxford did this between two modules about two metres apart. They did not move a state, but applied a gate to two ions, each in its own module. Its fidelity was eighty-six out of a hundred.
+711|And the physical meaning: we do not send the state itself through the fibre. We send halves of Bell pairs, and they are all alike. If one is lost we make another, and we use the state only after the pair has arrived.
+712|Question: between the two cities there are three stations, and every two neighbours share a Bell pair. How many Bell measurements do we need to connect the two cities?
+713|Three, one measurement in each station. We use four pairs, and we get one pair between the two cities.
+714|We proved all of this on the board. Will a computer find a copying machine that we did not think of?
+801|What do we want now? We want to let the computer search for the best copying machine, and to repeat the teleportation with the Schrödinger equation.
+802|The first test: the program starts with a random machine, then it changes it, and keeps the change if the fidelity of the two copies did not go down. The program knows no theorem.
+803|We repeated the search 400 times, and the fidelity never went above five sixths, that is about eighty-three out of a hundred. This is the limit that Bužek and Hillery found in 1996.
+804|It also searched for the best measurement, and it stopped at two thirds. So approximate copying is possible, and perfect copying is not.
+805|The second test: three electrons in silicon, and pulses of microwaves. We wrote no correction in the program. We only asked it to compare the Bloch vector of the third with the vector that the first had.
+806|It found that the three other outcomes differ from the outcome zero zero by a rotation of 180 degrees, about x, or y, or z. And these are the corrections that we wrote!
+807|After the correction the fidelity was above ninety-nine out of a hundred. Then we reduced the entanglement little by little, and the points fell on the line of our equation, from one to two thirds.
+901|This is the whole board. There are three ideas on it that we want to stay with you.
+902|First: there is no machine that copies every state. Its physical meaning: quantum mechanics acts on each term separately, and copying needs the amplitudes to be multiplied by themselves.
+903|Second: a Bell pair with two bits moves any state. Its physical meaning: the state moves and matter does not, it disappears from the first place, and it does not arrive before light.
+904|Third: entanglement is used up when we use it. Its physical meaning: everything above the classical limit comes from entanglement, and every time we need new pairs.
+905|We return to the ledger of debts. Today we paid the debt of the copying machine.
+906|And a new debt appeared. We protect the bits of a computer from errors by making copies of them. How do we protect a qubit, when copying is impossible? It is due in Lecture 24.
+907|Answer from memory. Why do we measure the first qubit in the x direction, and not in the z direction?
+908|Because a measurement in the z direction leaves only one term, so alpha or beta is lost.
+909|And why does the state not arrive before the call?
+910|Because the second station does not know which of the four corrections it needs. And the average of the four vectors is zero.
+911|Today's papers are three. The first is by Bennett and his colleagues, with the idea of teleportation. The second is the satellite experiment. The third is from Delft, with the fidelity without the correction and with it.
+912|In the next lecture we turn the no-cloning theorem into a useful tool. Whoever listens in on our qubits cannot copy them, so they leave a trace. With this we make a secret key.
+913|Until we meet again.
