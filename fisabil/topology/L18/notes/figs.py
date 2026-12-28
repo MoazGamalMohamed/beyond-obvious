@@ -30,7 +30,7 @@ for x_ in a: x_.set(xticks=[], yticks=[]); x_.minorticks_off(); x_.tick_params(w
 x.set(xlim=(-3.4, 4.6), ylim=(-.55, 6.35)); N = 3
 for n in range(N):
     y = 2.1 * n; x.add_patch(Rectangle((-1.75, y - .28), 3.5, 1.5, fc='#f3f5f7', ec='#c9d0d6', lw=.8, zorder=0))
-    for k in (0, 1): yy = y + .95 * k; x.plot([-1.45, 1.45], [yy, yy], c='#39434b', lw=2.2, zorder=3); x.plot(0, yy, 'o', ms=12, mfc='#d8e6f3' if k == 0 else '#f7d6c6', mec=B if k == 0 else O, mew=1.4, zorder=5); x.text(1.95, yy, r'room 1, $+s$' if k == 0 else r'room 2, $-s$', va='center', fontsize=10, color=B if k == 0 else O)
+    for k in (0, 1): yy = y + .95 * k; x.plot([-1.45, 1.45], [yy, yy], c='#39434b', lw=2.2, zorder=3); x.plot(0, yy, 'o', ms=12, mfc='#d8e6f3' if k == 0 else '#f7d6c6', mec=B if k == 0 else O, mew=1.4, zorder=5); x.text(1.95, yy, r'sheet 1, $+s$' if k == 0 else r'sheet 2, $-s$', va='center', fontsize=10, color=B if k == 0 else O)
     x.plot([0, 0], [y, y + .95], c=S, lw=1.5, zorder=2); x.text(-.17, y + .47, r'$t_1(\mathbf{k})$', ha='right', va='center', fontsize=10.5)
     if n < N - 1: x.plot([0, 0], [y + .95, y + 2.1], c=K, lw=5, zorder=2, solid_capstyle='butt'); x.text(-.2, y + 1.52, r'$t_2$', ha='right', va='center', fontsize=11.5)
     arr(x, (-1.2, y - .12), (-1.2, y + 1.1), P, 2., ms=13)
@@ -40,7 +40,7 @@ x = a[1]; x.set(xlim=(-.6, 9.6), ylim=(-1.25, 5.1)); x.add_patch(Rectangle((1, .
 for n, (u, v) in {2: (3, 3.35), 3: (6, 3.35), 6: (3, .1), 5: (6, .1)}.items(): x.add_patch(Rectangle((u - .28, v), .56, .45, fc='#d6b356', ec=K, lw=.8)); x.text(u, v + (.72 if v > 1 else -.32), str(n), ha='center', va='center', fontsize=11)
 x.text(.72, 1.95, '1', ha='center', va='center', fontsize=11); x.text(8.27, 1.95, '4', ha='center', va='center', fontsize=11)
 for u, v in (((7.6, 3.12), (4.9, 3.12)), ((4.4, 3.12), (1.3, 3.12)), ((1.24, 2.95), (1.24, .95)), ((1.3, .78), (4.2, .78)), ((4.7, .78), (7.6, .78)), ((7.76, .95), (7.76, 2.95))): arr(x, u, v, O, 1.8, ms=13)
-x.text(4.5, 2.24, r'$J>0$:  $C=-1$', ha='center', va='center', fontsize=12); x.plot([2.35], [1.55], 'o', ms=12, mfc='none', mec=P, mew=1.5); x.plot([2.35], [1.55], 'o', ms=3.5, c=P); x.text(2.75, 1.55, 'arrows out of the page', va='center', fontsize=9.5, color=P)
+x.text(4.5, 2.24, r'$J>0$:  $C=-1$', ha='center', va='center', fontsize=12); x.plot([2.35], [1.55], 'o', ms=12, mfc='none', mec=P, mew=1.5); x.plot([2.35], [1.55], 'o', ms=3.5, c=P); x.text(2.75, 1.55, 'magnetization out of the page', va='center', fontsize=9.5, color=P)
 arr(x, (-.5, 1.95), (.4, 1.95), K, 1.3); x.text(-.1, 2.22, r'$I$', ha='center', fontsize=12); arr(x, (8.62, 1.95), (9.5, 1.95), K, 1.3); x.text(9.1, 2.22, r'$I$', ha='center', fontsize=12)
 x.text(4.5, 4.62, r'along: $(V_2-V_3)/I$', ha='center', va='center', fontsize=10.5); x.text(4.5, -.88, r'Hall: $(V_2-V_6)/I$', ha='center', va='center', fontsize=10.5); mark(a); save(f, 'setup')
 
@@ -57,26 +57,26 @@ for x, name, JJ in ((a[0], 'bare', 0.), (a[1], 'magnet', F['J'])):
     else:
         for j in range(E.shape[1]): m = T[:, j] > .5; x.scatter(k[~m], E[~m, j], s=3.2, c='#b9c0c6', lw=0, zorder=2, rasterized=True); x.scatter(k[m], E[m, j], s=5, c=G, lw=0, zorder=3, rasterized=True)
         for g in (1, -1): x.plot(w, g * np.sqrt(s0 ** 2 * np.sin(w) ** 2 + JJ ** 2), c=K, lw=1., ls=(0, (5, 3)), zorder=6, label=r'$\pm\sqrt{s^2\sin^2 k_x+J^2}$' if g > 0 else None)
-        x.plot([], [], 'o', ms=4, c=G, label='lives at the two faces'); x.annotate('', (0, -JJ), (0, JJ), arrowprops=dict(arrowstyle='<->', color=P, lw=1.3, shrinkA=0, shrinkB=0), zorder=7); x.text(.09, 0, r'$2J$', color=P, va='center', fontsize=12, zorder=7)
+        x.plot([], [], 'o', ms=4, c=G, label='at the two faces'); x.annotate('', (0, -JJ), (0, JJ), arrowprops=dict(arrowstyle='<->', color=P, lw=1.3, shrinkA=0, shrinkB=0), zorder=7); x.text(.09, 0, r'$2J$', color=P, va='center', fontsize=12, zorder=7)
     x.set(xlim=(-1.6, 1.6), ylim=(-1.05, 1.05), ylabel=r'energy $E/t_2$'); x.legend(loc='upper center' if name == 'bare' else 'lower center', ncol=2, columnspacing=.9, handletextpad=.3, fontsize=8.8, borderaxespad=.2, frameon=True, framealpha=.93, edgecolor='none').set_zorder(8)
 a[1].set_xlabel(r'$k_x$  (with $k_y=0$)'); mark(a, low=(0,), box=(0, 1)); save(f, 'cone')
 
 # ---- 3: a half collects near each face
-f, a = frame(2, 6.6, gap=.26, sharex=True); n = np.arange(1, 9); ST = (('same', B, 'o', 'all arrows up'), ('down', O, 's', 'all arrows down'), ('opposite', G, '^', 'up below, down above'))
+f, a = frame(2, 6.6, gap=.26, sharex=True); n = np.arange(1, 9); ST = (('same', B, 'o', 'magnetization up'), ('down', O, 's', 'magnetization down'), ('opposite', G, '^', 'up below, down above'))
 for name, c, m, lab in ST: a[0].plot(n, F['floors'][name]['s'], c=c, lw=1.1); a[0].plot(n, F['floors'][name]['s'], m, c=c, **PT, label=lab); a[1].step(np.r_[n - .5, 8.5], np.r_[0, F['floors'][name]['sum']], where='post', c=c, lw=1.2, alpha=.9); a[1].plot(n + .5, F['floors'][name]['sum'], m, c=c, **PT)
-a[0].axhline(0, c=S, lw=.6); a[0].set(ylim=(-.5, .5), ylabel=r'$\sigma_{xy}$ of one floor $/\,(e^2/h)$'); a[0].legend(loc='upper center'); [a[1].axhline(v, c=S, lw=.7, ls=(0, (2, 2))) for v in (-1, -.5, .5, 1)]; a[1].axhline(0, c=S, lw=.6); a[1].axvline(4.5, c=S, lw=.7)
-a[1].set(xlim=(.4, 8.7), ylim=(-1.2, 1.2), yticks=[-1, -.5, 0, .5, 1], xlabel='number of the floor, from below', ylabel=r'sum of $\sigma_{xy}$ up to this floor'); a[1].set_yticklabels([r'$-1$', r'$-1/2$', '0', r'$1/2$', '1']); mark(a); save(f, 'halves')
+a[0].axhline(0, c=S, lw=.6); a[0].set(ylim=(-.5, .5), ylabel=r'$\sigma_{xy}$ of one layer $/\,(e^2/h)$'); a[0].legend(loc='upper center'); [a[1].axhline(v, c=S, lw=.7, ls=(0, (2, 2))) for v in (-1, -.5, .5, 1)]; a[1].axhline(0, c=S, lw=.6); a[1].axvline(4.5, c=S, lw=.7)
+a[1].set(xlim=(.4, 8.7), ylim=(-1.2, 1.2), yticks=[-1, -.5, 0, .5, 1], xlabel='number of the layer, from below', ylabel=r'sum of $\sigma_{xy}$ up to this layer'); a[1].set_yticklabels([r'$-1$', r'$-1/2$', '0', r'$1/2$', '1']); mark(a); save(f, 'halves')
 
 # ---- 4: the whisper and the condition
 f, a = frame(3, 9.8, gap=.32); c = F['chain']; z = np.array([q for q in Q['whisper'] if q[1] == .5]); a[0].semilogy(c['N'], c['law'], c=B, lw=1.2, label=r'$t_2(1-r^2)\,r^N$'); a[0].semilogy(c['N'], c['tz'], 'o', c=O, **PT, label='smallest level of the matrix'); a[0].semilogy(z[:, 0], z[:, 3], 'x', c=K, ms=4, mew=1., label=r'exact, $u(r)$')
-a[0].set(xlim=(0, 13), ylim=(1e-4, 1), xlabel=r'number of floors $N$', ylabel=r'whisper $t_z/t_2$'); a[0].legend(loc='lower left')
+a[0].set(xlim=(0, 13), ylim=(1e-4, 1), xlabel=r'number of layers $N$', ylabel=r'coupling $t_z/t_2$'); a[0].legend(loc='lower left')
 L = F['levels']; j = np.array(L['J']); w = L['tz']; E = np.array(L['E'])
 for q, (g, h) in enumerate(((1, 1), (1, -1), (-1, 1), (-1, -1))): a[1].plot(j, g * w + h * j, c=[B, G, G, B][q], lw=1.2, label={0: r'$\pm(t_z+J)$', 1: r'$\pm(t_z-J)$'}.get(q))
 a[1].plot(j[::4], E[::4], 'o', c=K, **{**PT, 'ms': 4}); [a[1].axvline(v, c=S, lw=.7, ls=(0, (2, 2))) for v in (-w, w)]; a[1].text(w + .008, -.34, r'$J=t_z$', fontsize=10); a[1].text(-w - .008, -.34, r'$J=-t_z$', fontsize=10, ha='right'); a[1].set(xlim=(-.3, .3), ylim=(-.38, .38), xlabel=r'exchange $J/t_2$', ylabel=r'energy at $\mathbf{k}=0$, $E/t_2$'); a[1].legend(loc='upper center', ncol=2)
 M = F['map']; jm = np.array(M['J']); CC = np.array(M['C']); d = jm[1] - jm[0]; a[2].pcolormesh(np.r_[jm - d / 2, jm[-1] + d / 2], np.arange(.5, 7), CC, cmap=matplotlib.colors.ListedColormap(['#8fb8dc', '#f4f4f4', '#eab08f']), vmin=-1.5, vmax=1.5, rasterized=True)
 for nn, tz in zip(M['N'], M['tz']): [a[2].plot([g * tz] * 2, [nn - .5, nn + .5], c=K, lw=1.6) for g in (1, -1)]
 for v, t in ((-.30, r'$C=+1$'), (.30, r'$C=-1$')): a[2].text(v, 4.5, t, ha='center', va='center', fontsize=12)
-a[2].text(0, 1.5, r'$C=0$', ha='center', va='center', fontsize=12); a[2].set(xlim=(-.42, .42), ylim=(.5, 6.5), xlabel=r'exchange $J/t_2$', ylabel=r'number of floors $N$'); a[2].yaxis.set_minor_locator(matplotlib.ticker.NullLocator()); mark(a, right=(0,), box=(1,)); save(f, 'whisper')
+a[2].text(0, 1.5, r'$C=0$', ha='center', va='center', fontsize=12); a[2].set(xlim=(-.42, .42), ylim=(.5, 6.5), xlabel=r'exchange $J/t_2$', ylabel=r'number of layers $N$'); a[2].yaxis.set_minor_locator(matplotlib.ticker.NullLocator()); mark(a, right=(0,), box=(1,)); save(f, 'whisper')
 
 # ---- 5: who steals the plateau
 f, a = frame(2, 7.0, gap=.32); sx = np.logspace(-4.2, .3, 200); R, H = sx / (sx ** 2 + 1), 1 / (sx ** 2 + 1); a[0].loglog(sx, R, c=O, label=r'along: $R$'); a[0].loglog(sx, 1 - H, c=B, label=r'Hall: $1-R_{\mathrm{H}}$')
@@ -90,7 +90,7 @@ f, a = frame(2, 6.8, gap=.32); q = W['field']; j = np.array([v['J'] for v in q])
 a[0].plot(j, sxy, 'o', c=B, **PT, label='bar with six wires'); [a[0].axvline(v, c=S, lw=.7, ls=(0, (2, 2))) for v in (-tw, tw)]; a[0].text(tw + .012, .55, r'$J=t_z$', fontsize=10); a[0].set(xlim=(-.42, .42), ylim=(-1.2, 1.2), xlabel=r'exchange $J/t_2$, the same everywhere', ylabel=r'$\sigma_{xy}\,/\,(e^2/h)$'); a[0].legend(loc='upper right')
 q = W['flip']; u = [v['p'] for v in q]; a[1].axhline(0, c=S, lw=.6)
 for y, c, m, lab in (([(v['left'] + v['right']) / 2 for v in q], B, 'o', r'Hall: $R_{\mathrm{H}}$'), ([(v['up'] + v['down']) / 2 for v in q], O, 's', r'along: $R$')): a[1].plot(u, y, c=c, lw=1.1); a[1].plot(u, y, m, c=c, **PT, label=lab)
-a[1].set(xlim=(-.03, 1.03), ylim=(-1.2, 1.2), xlabel=r'share $q$ of the film whose arrows have turned', ylabel=r'reading $/\,(h/e^2)$'); a[1].legend(loc='upper left', bbox_to_anchor=(.05, 1)); mark(a, low=(0,)); save(f, 'flip')
+a[1].set(xlim=(-.03, 1.03), ylim=(-1.2, 1.2), xlabel=r'fraction $q$ of the film with reversed magnetization', ylabel=r'reading $/\,(h/e^2)$'); a[1].legend(loc='upper left', bbox_to_anchor=(.05, 1)); mark(a, low=(0,)); save(f, 'flip')
 
 # ---- 7: electrons that come in through wire 1
 def pic(o, i=0): return np.frombuffer(base64.b64decode(o['d']), np.uint8).reshape(o['n'], o['ny'], o['nx'])[i] / 255.
@@ -106,6 +106,6 @@ mark(a, box=(0, 1, 2), right=(0, 1, 2)); save(f, 'light')
 # ---- 8: one wall
 f, a = frame(2, 7.0, gap=.32); w = np.array(W['wall']['each']); u = np.linspace(0, .97, 300); a[0].plot(u, 1 / (1 - u), c=O, lw=1.2, label=r'above: $1/(1-p)$'); a[0].plot(u, (2 * u - 1) / (1 - u), c=B, lw=1.2, label=r'below: $(2p-1)/(1-p)$'); a[0].plot(w[:, 1], w[:, 2], 'o', c=O, **{**PT, 'ms': 4}); a[0].plot(w[:, 1], w[:, 3], 's', c=B, **{**PT, 'ms': 4})
 for v in Q['answers']['rosen']: a[0].plot([v['p']] * 2, [v['high'], v['low']], '*', c=K, ms=9, mec='white', mew=.6, zorder=8, label='Stanford 2017' if v['low'] < .3 else None)
-a[0].axhline(0, c=S, lw=.6); a[0].axvline(.5, c=S, lw=.7, ls=(0, (2, 2))); a[0].set(xlim=(0, 1), ylim=(-1.4, 8), xlabel=r'share $p$ that comes back to its own side', ylabel=r'resistance $/\,(h/e^2)$'); a[0].legend(loc='upper left', bbox_to_anchor=(.06, 1))
-p = np.sort(w[:, 1]); n = len(p); a[1].plot([0, 1], [0, 1], c=K, lw=1.1, ls=(0, (5, 3)), label='even spread'); a[1].step(np.r_[0, p, 1], np.r_[0, np.arange(1, n + 1) / n, 1], where='post', c=G, lw=1.4, label='64 walls'); a[1].plot([p.mean()], [.5], 'D', c=G, **PT, label=r'mean of $p$'); a[1].set(xlim=(0, 1), ylim=(0, 1), xlabel=r'share $p$', ylabel=r'part of the walls with a smaller $p$'); a[1].legend(loc='lower right'); mark(a); save(f, 'wall')
+a[0].axhline(0, c=S, lw=.6); a[0].axvline(.5, c=S, lw=.7, ls=(0, (2, 2))); a[0].set(xlim=(0, 1), ylim=(-1.4, 8), xlabel=r'fraction $p$ that returns to its own side', ylabel=r'resistance $/\,(h/e^2)$'); a[0].legend(loc='upper left', bbox_to_anchor=(.06, 1))
+p = np.sort(w[:, 1]); n = len(p); a[1].plot([0, 1], [0, 1], c=K, lw=1.1, ls=(0, (5, 3)), label='uniform distribution'); a[1].step(np.r_[0, p, 1], np.r_[0, np.arange(1, n + 1) / n, 1], where='post', c=G, lw=1.4, label='64 walls'); a[1].plot([p.mean()], [.5], 'D', c=G, **PT, label=r'mean of $p$'); a[1].set(xlim=(0, 1), ylim=(0, 1), xlabel=r'share $p$', ylabel=r'part of the walls with a smaller $p$'); a[1].legend(loc='lower right'); mark(a); save(f, 'wall')
 print('figures ready')
