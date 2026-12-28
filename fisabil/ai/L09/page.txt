@@ -2,15 +2,15 @@ title | التصنيف والاحتمال: كيف يقول العَصَبون «
 question | نظروا إلى الرحلات التي تضرّرت فلم يروا أثرًا للبرد. ماذا كان سيقول عَصَبون واحد لو رأى الرحلات كلّها، ومتى نصدّقه؟ | They looked at the damaged flights and saw no effect of the cold. What would a single neuron have said about all the flights, and when should we believe it?
 needs | قاعدة السلسلة من المحاضرة الرابعة، وخطّ هابل من السابعة، والنزول من الثامنة | The chain rule from Lecture 4, Hubble's line from Lecture 7, descent from Lecture 8
 result | مجموع العَصَبون هو لوغاريتم نسبة الاحتمالين، والأدلّة المستقلّة تُجمع فيه (logistic regression, odds) | The sum of a neuron is the logarithm of the odds, and independent evidence adds up in it (logistic regression, odds)
-result | الخسارة هي المفاجأة، وميلها ما قلناه ناقص ما حدث (cross entropy) | The loss is the surprise, and its slope is what we said minus what happened (cross entropy)
-result | المربّع يخرج من جرس غاوس: مبدأ واحد وراء الخسارتين (maximum likelihood) | The square comes from the Gaussian bell: one principle behind both losses (maximum likelihood)
+result | الخسارة هي المفاجأة (surprise)، ومشتقّتها الاحتمال ناقص الجواب الصحيح (cross entropy) | The loss is the surprise, and its derivative is the probability minus the correct answer (cross entropy)
+result | المربّع يخرج من التوزيع الطبيعيّ: مبدأ واحد وراء الخسارتين، هو الأرجحيّة العظمى (maximum likelihood) | The square comes from the normal distribution: one principle is behind both losses (maximum likelihood)
 result | المنحنى نفسه هو توزيع فيرمي وديراك، والأجوبة العشرة توزيع بولتزمان (softmax) | The same curve is the Fermi-Dirac distribution, and ten answers are a Boltzmann distribution (softmax)
-result | من الرحلات الثلاث والعشرين: احتمال الضرر عند حرارة الإطلاق 0.9996، وما يحتمله الجدول من 0.80 إلى 1 (extrapolation) | From the 23 flights: damage at the launch temperature with probability 0.9996, and the table allows 0.80 to 1 (extrapolation)
+result | من الرحلات الثلاث والعشرين: احتمال الضرر عند درجة حرارة الإطلاق 0.9996، ومجال الثقة (confidence interval) من 0.80 إلى 1، وهذا استقراء خارجيّ (extrapolation) | From the 23 flights: damage at the launch temperature with probability 0.9996, and a confidence interval from 0.80 to 1; this is extrapolation
 contents | النصّ الكامل مع المبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
-code | جدول الرحلات والمنحنى وما يحتمله الجدول، وثلاث خسارات، وعشرة عصبونات على 60000 رقم وامتحان ثقتها، ورسم كلّ الأشكال | The table of the flights, the curve and its range, three losses, ten neurons on 60000 digits with a test of their confidence, and all figures
+code | جدول الرحلات والمنحنى ومجال الثقة، وثلاث خسارات، وعشرة عصبونات على 60000 رقم ومعايرة احتمالاتها، ورسم كلّ الأشكال | The table of the flights, the curve and its confidence interval, three losses, ten neurons on 60000 digits with the calibration of their probabilities, and all figures
 chapter | اللغز: الرحلات التي لم يرسمها أحد | The puzzle: the flights nobody drew
 chapter | من عدد إلى احتمال | From a number to a probability
-chapter | كم تخسر الثقة الكاذبة؟ | How much does false confidence lose?
+chapter | أيّ خسارة للاحتمال؟ | Which loss for a probability?
 chapter | دَين المربّع | The debt of the square
 chapter | ليلة الإطلاق | The night of the launch
 chapter | عشرة أجوبة | Ten answers
