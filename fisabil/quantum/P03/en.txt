@@ -1,0 +1,119 @@
+1|Suppose that we have two laboratories in two cities, and between them an optical fibre 600 kilometres long. In each laboratory there is a small quantum computer.
+2|We want the two computers to work together. So we must move the state of a qubit between them, exchange secret messages, and run a long computation.
+3|By calculation we will answer three questions. How does the state of a qubit arrive intact? How do we make sure that nobody reads our messages? And what spoils a long computation?
+4|This is the third session for solving problems, with ten problems on lectures eight, nine and ten. Four on moving a state, three on secrecy, and three on computation.
+5|The rule is the same as before: after every question pause the video and try to solve it on paper. Then continue, and compare your solution with ours.
+101|Problem one. In Lecture 8 we proved that no machine copies every state. And we said that one machine can copy the two states plus and minus, because they are orthogonal.
+102|Now we want to build it from two gates that we know: Hadamard, and the controlled NOT. The second qubit starts in the state zero.
+103|What is the circuit? And what comes out of it if we put in the state zero?
+104|The solution. We know how to copy zero and one. The controlled NOT flips the second if the first is one, so the second becomes the same as the first.
+105|So we turn the problem into a problem that we know. Hadamard turns plus into zero, and minus into one. Then we copy. Then we apply Hadamard to both qubits, and return to plus or minus.
+106|Let us test it. We put in minus, and it becomes one. After copying: one and one. Then minus and minus. Two correct copies came out!
+107|Now we put in the state zero. It is an equal superposition of plus and minus. The circuit acts on each term separately, so two terms come out: plus plus, and minus minus.
+108|We write the table of amplitudes of each term. The first has four halves. The second has two halves on the diagonal, and minus one half in the two other places. We add the two tables, then divide by the square root of two.
+109|Only the diagonal remains, with one over the square root of two in each of its places. This is a Bell pair!
+110|And what is the fidelity of each copy? If we measure one qubit of a Bell pair, we find zero in half of the runs. So the fidelity is one half, as if we were guessing.
+111|In short: the copying machine succeeds in one direction. If we put in a state from a direction perpendicular to it on the Bloch sphere, an entangled pair comes out, not two copies.
+201|Problem two. We move the state of a qubit between the two laboratories. But the pair that reached us is not the pair that we used in Lecture 8.
+202|It has two terms: zero one with a positive amplitude, and one zero with a negative amplitude. So the two qubits are always different.
+203|We carry out the same steps of teleportation. What is the correction for each of the four outcomes? And must we repair the pair first?
+204|The solution. The first qubit is in the unknown state, with amplitudes alpha and beta. So we write four terms: with alpha the two terms of the pair, and with beta the same two terms.
+205|We apply the controlled NOT. In the two terms of beta the first is one, so the second flips. Then we measure the second. Suppose that we found zero.
+206|Two terms remain: alpha with the third qubit in one, and minus beta with the third in zero. So the two amplitudes are not in their places, and there is a minus sign between them.
+207|Then we measure the first after Hadamard. If we find zero, the minus sign remains, and the correction is X, then Z. If we find one, the sign flips and disappears, and X is enough.
+208|And if the outcome of the second is one, the two amplitudes are in their places. With zero in the first we need Z. With one we need nothing at all!
+209|We compare this with the table of Lecture 8. There the outcome zero zero needed no correction. Here it is one one. The corrections are the same, but their places have changed.
+210|So we do not repair the pair. All four Bell states are good for teleportation, and the entanglement in them is the same. It is enough to know which one we have, and choose the correction that fits.
+211|In short: an error that we know, we correct. An error that we do not know lowers the fidelity, and this is the subject of the next problem.
+301|Problem three. In the Delft experiment the pair was not perfect. The researchers estimated the probability of finding it in the wanted Bell state at 87 in a hundred.
+302|We describe this with a simple model. In a share of the runs a perfect Bell pair arrives. In the rest, noise arrives: two qubits whose outcomes are random, with no correlation between them.
+303|What is the share of perfect pairs in Delft? What is the fidelity of teleportation with them? And at what share is the pair no longer of any use?
+304|The solution. Two qubits have four Bell states. Noise prefers none of them, so we find the wanted state by chance in a quarter of the runs.
+305|So the probability of the wanted state is the share of perfect pairs, plus a quarter of the rest. We put in 87 in a hundred, and find that the share is about 83 in a hundred.
+306|Now teleportation. With the perfect pair the fidelity is one. With noise a random state arrives, so the fidelity is one half. The average is one plus the share, all divided by two.
+307|For Delft we find 91 in a hundred. But they measured 77. So the pair is not the only cause. The rest comes from errors of the gates and of the measurements.
+308|When is the pair of no use? When teleportation does not exceed the classical limit, which is two thirds. We set the average equal to two thirds, and find that the share is one third.
+309|And at one third, the probability of the Bell state is one third plus a quarter of two thirds, which is one half. And one half is the limit of entanglement from the previous session! We reached the same limit in two ways.
+310|The physical meaning: in this model, if the pair is entangled, it does better than measuring and telephoning. If it is not entangled, it does not help.
+311|In short: we measure the fidelity of the pair before we use it. It tells us the best fidelity that teleportation can reach.
+401|Problem four. How do we make a Bell pair between the two cities? Over every hundred kilometres of fibre, one photon in a hundred arrives.
+402|We place five stations on the way. The way is divided into six equal parts. In each part we try to make a Bell pair, and one attempt in a hundred succeeds.
+403|How many attempts do we need on average if we send the photon directly? And how many with the stations?
+404|The solution. Directly, we multiply one hundredth by itself six times. One photon arrives out of every million million.
+405|Now the stations without memory. All six parts must succeed in the same attempt. So we multiply the six probabilities, and find the same number! The stations alone did not help us.
+406|With memory, every part keeps its pair if it succeeds, and waits for the other parts. So we calculate in stages. At the beginning six try together, and one of them succeeds after a hundred divided by six, about 17 attempts.
+407|Then five remain, and we wait 20. Then four: 25. Then three: 33. Then two: 50. And the last part alone needs a hundred.
+408|We add the six stages, and find about 245 attempts, instead of a million million!
+409|Then every station makes a Bell measurement on its two qubits. After five measurements and one correction, the two qubits of the cities become a Bell pair.
+410|The physical meaning: without memory we multiply probabilities. With memory we add waiting times. The more stations we add, the faster the difference between them grows.
+411|In short: it is the memory that makes the stations useful. But it must keep the state during all these attempts, and this is difficult in the laboratory.
+501|Problem five. We move on to secret messages. The first laboratory sent a message of four bits, encrypted with a key. On the way we saw: one, one, zero, one.
+502|Then it used the same key for a second message, and this is a big mistake. On the way we saw: zero, zero, zero, one.
+503|What does the eavesdropper know about the two messages? And what does she know if she learns in another way that the first message is one, zero, one, one?
+504|The solution. Every encrypted message is the sum of the message and the key. The eavesdropper adds the two encrypted messages, so the key enters the sum twice. Every bit added to itself is zero, so the key cancels itself.
+505|What remains is the sum of the two messages: one, one, zero, zero. They differ in the first two bits, and agree in the last two. The eavesdropper learned this without a key.
+506|If she knows the first message, she adds it to this result and finds the second: zero, one, one, one. If she adds it to the first encrypted message, she finds the whole key!
+507|We can see it in two pictures. Each of them after encryption is a field of random dots. We add the two encrypted pictures, and both pictures appear together: the satellite, and the key.
+508|The reason is that each encrypted message alone is random. But the shared key creates a correlation between them, and in this correlation there is information about the two messages.
+509|In short: we never use any bit of the key twice. We need a new key for every message, and this is what quantum key distribution gives us.
+601|Problem six. In Lecture 9 we discarded half of the photons in sifting. We want to discard less. So both sides choose the direction z in ninety runs out of a hundred, and the direction x in ten.
+602|The eavesdropper learned this. So she measures every photon in the direction z, then sends in its place a photon in the state that she found.
+603|How much remains after sifting? What error rate does this eavesdropper cause? And how do we detect her?
+604|The solution. A photon is kept if the two directions agree. z with z: 81 in a hundred. x with x: one in a hundred. So 82 in a hundred remain, instead of 50.
+605|Now the eavesdropper. In the z list she measured in the right direction. So there is no error from her there, and she knows every bit in it.
+606|In the x list her measurement erased the x component of the Bloch vector. So half of the receiver's bits are wrong. But this list is very short.
+607|We calculate the error rate in both lists together, and find only six in a thousand! This is less than the error rate in the satellite experiment. So we think that the way is safe, while the eavesdropper knows almost the whole key.
+608|The solution is to calculate the error in each list separately. Zero in z, and 50 in a hundred in x. We detect her at once.
+609|The physical meaning: the law that we proved connects the two directions. What the eavesdropper knows in z appears as errors in x. So the short list is not for the key, it is for detecting the eavesdropper.
+610|In short: we may choose z more often than x, and the key becomes longer. But we do not merge the two lists, because the average hides what appears in each of them.
+701|Problem seven. The two sides have a million bits after sifting. Before that they announced a sample of ten thousand bits, and found 500 different bits in it. So the error rate is five in a hundred.
+702|How many bits remain in the key? And can we trust that the error rate in the million is also five in a hundred?
+703|The solution. We calculate h, the information entropy from Lecture 9. At five in a hundred we find about 29 in a hundred.
+704|We remove this amount twice: once to correct the errors between the two lists, and once to erase what the eavesdropper may know. About 430 thousand bits remain.
+705|But the sample may differ from the rest by chance. We know by how much from the standard deviation of a proportion. Here it is about two in a thousand.
+706|So we assume the worst, and add five times the standard deviation. The error rate becomes about six in a hundred, and about 340 thousand bits remain.
+707|We lost 90 thousand bits because we were not sure. With a larger sample we would lose less here. But every bit that we announce in the sample is discarded, so we look for a number in between.
+708|In short: we do not ask for the longest possible key. We assume the worst error rate that the sample allows, then calculate a length that we can guarantee.
+801|Problem eight. We move on to computation. We want a gate that exchanges two qubits if the control qubit is one. If it is zero, it does nothing at all. Its name is the Fredkin gate.
+9801|The Fredkin gate.
+802|We have only two gates: the controlled NOT, and the Toffoli gate. How do we make Fredkin out of three gates?
+803|The solution. We begin without a condition. How do we exchange two bits by addition alone? We call them b and c.
+804|The first gate adds the second to the first, so the place of b now holds the sum. The second gate adds this sum to c. c with itself is zero, so b remains.
+805|The third adds b to the sum, so c remains. The two have changed places, with three controlled NOT gates!
+806|Now the condition. Do we put it on all three gates? We do not need to. If we remove the middle one, the first and the third remain. They are equal, so one cancels the other.
+807|So we put the condition on the middle one alone, and it becomes a Toffoli gate. This is the solution: controlled NOT, then Toffoli, then controlled NOT.
+808|This gate has something that we do not find in Toffoli. It moves bits from place to place, and flips none of them. So the number of ones before it is the number of ones after it.
+809|In short: to put a condition on a circuit, we look for the gate whose removal makes the rest cancel. Then we put the condition on it alone.
+901|Problem nine. Two qubits reached us from two devices, and we do not know the state of either. We want to know one thing: are they in the same state?
+902|We use the gate of the previous problem. The control qubit starts in zero. We apply Hadamard to it, then Fredkin to all three, then Hadamard to it once more, then we measure it alone.
+903|What is the probability of finding one? And how many trials do we need to discover that the two states are different?
+904|The solution. After Fredkin two terms remain. With zero, the two qubits are in their places. With one, they have changed places.
+905|We know the law from Lecture 10. The visibility of the interference is the length of the inner product between the state that goes with zero and the state that goes with one.
+906|We multiply place by place. In the first place we find the inner product of the two unknown states. In the second we find it once more, in the opposite order. So the visibility is the square of its length.
+907|The probability of one is a half, minus half of this square. If the two states are equal, we never find one! If they are orthogonal, we find it in half of the trials.
+908|Take an example in between, where the square is eight tenths. We find one in one trial out of ten. After 66 trials the difference stays hidden only once in a thousand. And every trial needs two new qubits.
+909|The name of this circuit is the swap test.
+9909|The swap test.
+910|The meaning: we learned the relation between the two states, and did not learn either of them. We saw this before in the Bell measurement.
+911|In short: if we find one, even a single time, the two states are different. A zero does not prove that they are equal, but it raises our confidence, trial after trial.
+931|Problem ten. We add two numbers of 32 bits each. We want to keep the interference, so we reverse the computation after moving out the last carry. We need 126 Toffoli gates.
+932|Suppose that each gate fails 21 times in a thousand, like the Harvard gate of Lecture 10, and that the errors are independent.
+933|What is the probability that the computation ends without any error? And what error is allowed in each gate, if we want to succeed nine times out of ten?
+934|The solution. We multiply the probability that a gate succeeds by itself, once for every gate. After ten gates we find 81 in a hundred. After 126 we find only seven in a hundred!
+935|There is a faster calculation. We multiply the number of gates by the error of a gate, and find the average number of errors in the computation: about 2.6. The probability that no error happens is e to the power of minus this number.
+936|To succeed nine times out of ten, the average must be about a tenth of an error. We divide by the number of gates, and find about eight in ten thousand. This is 25 times less than the error of this gate!
+937|Weak traces follow the same law. If a hundred qubits each carry a weak trace of the input, and each lowers the visibility by five in a thousand, the visibility drops to 61 in a hundred.
+938|The physical meaning: it is not enough to improve the gate, because a longer computation always needs a better gate. So we need to detect errors and correct them during the computation. This is the subject of Lecture 24.
+939|In short: before we run a circuit, we multiply the number of its gates by the error of a gate. If the result is larger than one, the computation fails most of the time.
+961|We test our solutions by computer. Every program repeats the experiment step by step and counts the outcomes, and does not know the laws that we used.
+962|Our calculation is in the first column, the result of the computer in the second. They agree in all the problems.
+963|We return to the three questions. How does the state of a qubit arrive intact? We do not send it through the fibre. We make a Bell pair in parts with memory, then move the state with it.
+964|How do we keep the messages secret? We use the key once, calculate the error in each direction separately, and assume the worst that the sample allows.
+965|And what spoils a long computation? Small errors and weak traces, whose number grows as the computation gets longer.
+966|We keep four ideas for other problems. The first: we turn the problem into a problem that we know, then return. This is how we copied plus and minus.
+967|The second: probabilities are multiplied when everything must succeed together. So we look for a way to keep what has succeeded.
+968|The third: we ask about the relation between two qubits, and do not measure either of them alone. This is how the Bell measurement and the swap test work.
+969|The fourth: we do not merge two different lists into one average. The average may hide what we are looking for.
+970|The notes of the three lectures contain twenty-four problems, each with its complete solution. Solve as many as you can, then compare.
+971|In Lecture 11 we ask: there is no end to the angles of rotation, and in the laboratory there are only a few gates. How do we come close to any rotation that we want?
+972|See you next time.

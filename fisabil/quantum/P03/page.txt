@@ -1,0 +1,29 @@
+title | مسائل محلولة 3: كيوبت ومفتاح وحساب بين مدينتين | Solved problems 3: a qubit, a key and a computation between two cities
+question | حاسوبان كمّيّان صغيران في مدينتين. كيف تصل بينهما حالة كيوبت سليمة، وكيف نتأكّد من سرّيّة الرسائل، وما الذي يفسد حسابًا طويلًا؟ | Two small quantum computers in two cities. How does the state of a qubit arrive intact, how do we make sure that the messages stay secret, and what spoils a long computation?
+lectures | 8 9 10
+needs | المحاضرات الثامنة والتاسعة والعاشرة | Lectures 8, 9 and 10
+result | آلة تنسخ الحالتين + و− نسخًا صحيحًا تخرج زوج بِل إذا أدخلنا الحالة 0 | A machine that copies the states + and − correctly gives a Bell pair if the state 0 goes in
+result | حالات بِل الأربع تصلح كلّها للنقل: يتغيّر التصحيح، ولا نحتاج إلى إصلاح الزوج | All four Bell states are good for teleportation: only the correction changes, the pair needs no repair
+result | خمس محطّات مع ذاكرة: نحو 245 محاولة لزوج بين مدينتين، بدل مليون مليون من غير ذاكرة | Five stations with a memory: about 245 attempts for a pair between two cities, instead of a million million without it
+result | متنصّت يقيس في اتّجاه واحد يصنع خطأ متوسّطه ستّة من ألف، ونكشفه إذا حسبنا الخطأ في كلّ اتّجاه وحده | An eavesdropper who measures in one direction causes an average error of six in a thousand, and is detected if the error of each direction is calculated separately
+result | بوّابة فريدكين من ثلاث بوّابات، لأنّ الشرط يكفي على الوسطى وحدها | The Fredkin gate from three gates, because a condition on the middle one is enough
+result | اختبار التبديل يعرف العلاقة بين حالتين مجهولتين، ولا يعرف أيًّا منهما | The swap test learns the relation between two unknown states, and neither of the states
+code | برنامج يختبر الأجوبة العشرة من غير أن يستعمل قوانين الحلول: قياسات تُختار نتائجها بالقرعة، وفوتونات تُعدّ واحدًا واحدًا | A program that tests the ten answers without the formulas of the solutions: measurements whose outcomes are drawn by lot, and photons counted one by one
+chapter | كيوبت بين مدينتين | A qubit between two cities
+chapter | آلة تنسخ + و− | 1. A machine that copies + and −
+chapter | زوج غير الذي توقّعناه | 2. Not the pair we expected
+chapter | زوج فيه ضجيج | 3. A noisy pair
+chapter | ستّة أجزاء وذاكرة | 4. Six parts and a memory
+chapter | مفتاح استعملناه مرّتين | 5. A key used twice
+chapter | متنصّت يقيس في z وحده | 6. An eavesdropper who measures only in z
+chapter | ما طول المفتاح؟ | 7. How long is the key?
+chapter | تبديل بشرط | 8. An exchange with a condition
+chapter | هل الحالتان متساويتان؟ | 9. Are the two states equal?
+chapter | حساب طويل | 10. A long computation
+chapter | ماذا بقي معنا؟ | What stays with us
+ref | W. Pfaff et al., Unconditional quantum teleportation between distant solid-state quantum bits, Science 345, 532 (2014). | https://doi.org/10.1126/science.1253512
+ref | H.-J. Briegel, W. Dür, J. I. Cirac, P. Zoller, Quantum repeaters: the role of imperfect local operations in quantum communication, Phys. Rev. Lett. 81, 5932 (1998). | https://doi.org/10.1103/PhysRevLett.81.5932
+ref | H.-K. Lo, H. F. Chau, M. Ardehali, Efficient quantum key distribution scheme and a proof of its unconditional security, J. Cryptology 18, 133 (2005). | https://doi.org/10.1007/s00145-004-0142-y
+ref | E. Fredkin, T. Toffoli, Conservative logic, Int. J. Theor. Phys. 21, 219 (1982). | https://doi.org/10.1007/BF01857727
+ref | H. Buhrman, R. Cleve, J. Watrous, R. de Wolf, Quantum fingerprinting, Phys. Rev. Lett. 87, 167902 (2001). | https://doi.org/10.1103/PhysRevLett.87.167902
+ref | S. J. Evered et al., High-fidelity parallel entangling gates on a neutral-atom quantum computer, Nature 622, 268 (2023). | https://doi.org/10.1038/s41586-023-06481-y
