@@ -79,6 +79,15 @@ jobs:
           OUTDIR: ${{ github.workspace }}/out
           PYTHONUNBUFFERED: "1"
         run: python fisabil/topology/engine/voice/kaggle/kernel.py
+      - name: Measure the ending of every feminine t (taa.py)
+        continue-on-error: true
+        timeout-minutes: 60
+        env:
+          TH: "4"
+        run: |
+          for t in out/[LP][0-9][0-9].tar; do [ -f "$t" ] || continue; L=$(basename $t .tar); mkdir -p /tmp/x; tar xf $t -C /tmp/x
+            python fisabil/topology/engine/voice/taa.py /tmp/x/$L/ta.json $L $(ls /tmp/x/$L/*_*.flac | grep -v "/9[0-9][0-9][0-9]_") || true
+            [ -s /tmp/x/$L/ta.json ] && tar rf $t -C /tmp/x $L/ta.json; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
