@@ -4,14 +4,15 @@ export * from 'kit'; export { SIM };
 export { BAD, OK, PAPER, INK, w, X, code, plot, digit } from '../../L05/scenes/kit.js';
 export { person, say } from '../../L01/scenes/kit.js';
 import { plot, digit } from '../../L05/scenes/kit.js';
-setChain([A`من عدد إلى احتمال`, A`أيّ خسارة للاحتمال؟`, A`دَين المربّع`, A`ليلة الإطلاق`, A`عشرة أجوبة`]);
+setChain([A`من عدد إلى احتمال`, A`أيّ خسارة للاحتمال؟`, A`لماذا المربّع؟`, A`بيانات تشالنجر`, A`عشر فئات`]);
 export const panel = (x, y, W, H, c = K.d, w = 4) => rrect(x - W / 2, y - H / 2, W, H, 26, '#122730', { s: c, w });
 export const YS = K.o, NS = K.c, SU = K.y, PR = K.g, LS = K.r;
 export const sig = s => 1 / (1 + Math.exp(-s)), pT = t => sig(SIM.w * t + SIM.b);
 export const graph = (F, f, o = {}) => { const a = o.a0 ?? F.r[0], b = o.a1 ?? F.r[1], P = []; for (let i = 0; i <= 200; i++) { const u = lerp(a, b, i / 200); P.push([F.X(u), F.Y(f(u))]); } clip(F.x, F.y, F.W, F.H, () => line(P, { c: PR, w: 9, ...o, a: o.al ?? 1 })); };
-// the table of the flights: temperature of the joint in degrees Celsius, 1 = a ring was damaged. o.no = progress of the flights without damage
+// the data of the flights: temperature of the joint in degrees Celsius, y = 1 if a ring was damaged. o.yes, o.no = progress of the flights with and without damage
 export const flights = (F, o = {}) => { const seen = {}; SIM.T.forEach((t, i) => { const y = SIM.y[i], k = t + '|' + y, n = seen[k] = (seen[k] ?? -1) + 1, p = y ? (o.yes ?? 1) : cl((o.no ?? 1) * 16 - SIM.y.slice(0, i).filter(v => !v).length); dot(F.X(t), F.Y(y) + (y ? 1 : -1) * n * 24, 14 * p, y ? YS : NS); }); };
-export const table = (x, y, W, H, o = {}) => { const F = plot(x, y, W, H, [-3, 29, o.lo ?? -.12, o.hi ?? 1.12], { gx: [[0, M`0`], [10, M`10`], [20, M`20`]], gy: o.gy ?? [[0, M`0`], [.5, M`0.5`], [1, M`1`]] }); if (o.lab !== 0) put(A`درجة حرارة الوصلة، {m|{}^\circ\mathrm{C}}`, x + W / 2, y + H + 118, 54, { al: 'c', c: K.s }); return F; };
+// the axes of these data; o.yl = label of the vertical axis
+export const table = (x, y, W, H, o = {}) => { const F = plot(x, y, W, H, [-3, 29, o.lo ?? -.12, o.hi ?? 1.12], { gx: [[0, M`0`], [10, M`10`], [20, M`20`]], gy: o.gy ?? [[0, M`0`], [.5, M`0.5`], [1, M`1`]] }); put(A`درجة حرارة الوصلة، {m|{}^\circ\mathrm{C}}`, x + W / 2, y + H + 118, 54, { al: 'c', c: K.s }); put(o.yl || A`الجواب الصحيح {m|y}، والاحتمال {m|\Gr{p}}`, x + 6, y - 22, 50, { al: 'l', c: K.s }); return F; };
 // a rocket on the pad, side view: brown tank, two white boosters, the orbiter; o.joint = glow on the joints
 export const shuttle = (x, y, s, o = {}) => group(x, y, s, () => { const g = B.g, R = (a, b, c, d, r, col, e) => rrect(a, b, c, d, r, col, { s: '#0a1216', w: 4, ...e });
   R(-42, -330, 84, 520, 40, '#b8662f'); [[-78, 1], [78, 1]].forEach(([u]) => { g.fillStyle = '#e9ecec'; g.strokeStyle = '#0a1216'; g.lineWidth = 4; g.beginPath(); g.moveTo(u - 25, 230); g.lineTo(u - 25, -230); g.quadraticCurveTo(u, -300, u + 25, -230); g.lineTo(u + 25, 230); g.closePath(); g.fill(); g.stroke(); [-110, 10, 130].forEach(v => line([[u - 25, v], [u + 25, v]], { c: o.joint ? K.r : '#77858c', w: o.joint ? 6 + 3 * Math.sin(B.T * 4) : 4 })); poly([[u - 25, 230], [u + 25, 230], [u + 36, 268], [u - 36, 268]], '#59656c'); });

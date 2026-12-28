@@ -1,98 +1,104 @@
-1|The evening of January 27, 1986. A cold night in Florida. In the morning, seven people will go up in the shuttle Challenger.
-2|Between the parts of the rocket are rubber rings that keep the hot gas from escaping. And rubber stiffens in the cold. Will the rings hold tomorrow?
-3|That night they looked at the earlier flights whose rings had been damaged. Every dot is a flight. There is damage in the cold, and in the warmth too. No clear pattern shows.
-4|So the shuttle took off in the morning. After seventy-three seconds, we lost the seven.
-5|When the commission wrote its report, it drew the same plot again. But it added the flights in which nothing had happened. See where they fall!
-6|All of them in the warmth. And the four cold flights were all damaged. The answer was in the table. But half of it was in flights nobody had drawn: the flights without damage.
+1|The evening of January 27, 1986. A cold night in Florida. In the morning, seven people will board the space shuttle Challenger.
+2|The shuttle has two rockets, and each rocket is assembled from segments. Between the segments are rubber rings that keep the hot gas from leaking. They are called O-rings.
+52|Rubber stiffens in the cold. Will the rings prevent a leak tomorrow?
+3|That night the officials looked at the flights whose rings had been damaged. The horizontal axis is the temperature, the vertical axis is the number of cases of damage, and every dot is a flight. Damage had happened in the cold, and in the warmth too. So they saw no clear pattern.
+4|The shuttle took off in the morning. After seventy-three seconds it broke up in the air, and all seven died.
+5|When the commission of inquiry wrote its report, it drew the same plot again, and added the flights in which no ring had been damaged. See where they fall!
+6|All of them above eighteen degrees Celsius. But in every one of the four coldest flights, rings were damaged. So the data were there. But the first plot left out the flights without damage.
 7|If we had asked a model that night: will a ring be damaged tomorrow? "Yes" is not enough for us, and "no" is not enough. We want a probability from it.
-8|Today we ask three questions. How does a neuron say "maybe", that is, how does it give out a probability?
+8|Today we ask three questions. How does a neuron give a probability?
 9|With which loss does it learn the right probability?
-10|And if it gives a large probability, do we believe it? On the way we pay an old debt: why the square, of all things?
-101|What do we want now? A neuron that takes in a temperature and gives out a probability.
-102|What is a probability? If I say seven tenths, the meaning is: out of a hundred times that I say it, the thing happens about seventy times. And a probability never goes below zero, nor above one.
-103|We have twenty-three flights. We write one if a ring or more was damaged, and zero if all of them were sound. Seven ones and sixteen zeros. This kind of question is called classification.
-104|We try the line of Lecture 7. At zero degrees the line says: a hundred and seventy percent! And in the warmth it says: less than zero. This is not a probability.
-105|And the threshold of Lecture 1? It gives zero or one, and nothing in between. And its derivative is zero before the jump and after it, so there is no gradient to descend with.
-106|So we need a function that is a bridge. Into it goes the sum of the neuron: any number. Out of it comes a probability between zero and one. We will build it in two steps.
-107|Step one: instead of asking about "yes" alone, we divide the probability of yes by the probability of no. Eight tenths over two tenths: four to one. These are the odds.
-108|The upper bound is gone! The ratio starts at zero and grows without limit. But the lower bound is still there: every probability below one half has its ratio squeezed between zero and one.
-109|Step two: the logarithm. The logarithm of a number is the exponent to which we raise the base to get this number. The base here is a number called e, about two and seven tenths.
-110|It has two properties. It turns multiplication into addition. And its derivative at any number is one over that number. That is why we chose this base and no other.
-111|So we take the logarithm of the ratio. One half becomes zero. Four to one, and one to four, are at the same distance from zero. And the result is any number: with no lower and no upper bound. So the sum of the neuron is the logarithm of the odds!
-112|Now we go the other way: from the sum to the probability. The odds equal e to the power s. We solve for the probability, and out comes: one over one plus e to the minus s.
-113|Look at its shape. A quiet climb from zero to one. In the middle it gives one half, at the ends it approaches zero and one. It is the sigmoid, because it resembles the letter S.
-114|A neuron that ends with it is called logistic regression. The sum is as before: a weight times the temperature, plus a bias. Then the sigmoid.
-115|You may ask: a thousand curves look like this. Why this one? Every independent piece of evidence multiplies the odds by a number. And the logarithm turns multiplication into addition. So our judgement becomes a weighted sum: this is the neuron!
-116|An example. Two sets of measurements, each spread in the shape of a bell, and the two bells have the same width. We take one measurement at x. From which of the two did it come?
-117|We divide the height of the first bell by the second, and take the logarithm. The square of x appears twice, so it vanishes! What remains is a straight line: a weight times x, plus a bias.
-118|We test the proof. We draw four million random points, and count at every place. The dots come from counting, the curve from the equation. And the largest gap between them is less than half a percent.
-119|A physicist knows this curve. An electron with one energy level in front of it. Does it occupy it? The probability is the same curve. And the sum here is the energy difference from the chemical potential, divided by Boltzmann's constant times the temperature.
-120|At a low temperature the curve becomes sharp. At a high temperature it becomes gentle. So a large weight is like a low temperature: a sharp curve, almost a threshold. And so Lecture 1 comes back to us as a special case.
+10|And if it gives a large probability, do we trust it? On the way we pay a debt from Lecture 7: why the square, of all things?
+101|What do we want now? A neuron whose input is a temperature, and whose output is a probability.
+102|What is a probability? If the probability of an event is seven tenths, the meaning is: in a hundred cases like this one, the event happens about seventy times. And a probability is never less than zero, nor greater than one.
+103|We have twenty-three flights. The input is the temperature of the joint, the place where the rings are. The right answer we call y: one if a ring or more was damaged, and zero if all of them were sound.
+153|Seven ones and sixteen zeros. When the right answer is a class, not a measured quantity, the problem is called classification.
+104|We try the straight line of Lecture 7. At zero degrees it gives a hundred and seventy percent! And at twenty-seven degrees it gives a negative number. So its output is not a probability.
+105|And the threshold of Lecture 1? It gives zero or one, and nothing in between. And its derivative is zero before the jump and after it. So gradient descent does not work with it.
+106|So we need another function. Its input is the sum of the neuron, we call it s, and it is any number: positive or negative. Its output is a probability, we call it p, and it lies between zero and one. We reach this function in two steps.
+107|Step one: we divide the probability of yes by the probability of no. For example: eight tenths over two tenths is four. This number is called the odds.
+108|The odds have no upper bound: as the probability approaches one, they grow without limit. But they have a lower bound, which is zero. And every probability below one half has odds between zero and one.
+109|Step two: the logarithm. The logarithm of a number is the exponent to which we raise the base to get this number. The base here is a number called e, about two and seven tenths. This is the natural logarithm.
+110|It has two properties. The logarithm of a product is the sum of the logarithms. And its derivative at any positive number is one over that number. The second property is the reason why we choose this base.
+111|So we take the logarithm of the odds. If the probability is one half, the odds are one, and the logarithm is zero. Above one half the logarithm is positive. Below it, it is negative. So the logarithm takes all values, as the sum of the neuron does. Therefore we let the sum be the logarithm of the odds.
+112|Now we go back from the sum to the probability. The odds equal e to the power s. We solve this equation and find the probability: one, divided by the sum of two numbers: one, and e to the minus s.
+113|We plot this function. If the sum is zero, it gives one half. If the sum is large and positive, it approaches one. If the sum is negative and large in size, it approaches zero. It is called the sigmoid, because its graph resembles the letter S.
+114|Now the model is complete. We calculate the sum as we always did: the weight times the temperature, plus the bias. Then we calculate the sigmoid of this sum. This model is called logistic regression.
+164|Its name says regression, but we use it for classification.
+115|Many functions have a graph close to this one. So why do we choose this function? From Bayes' theorem: every independent measurement multiplies the odds by a factor. And the logarithm of a product is a sum, with one term for every measurement. If every term is a weight times the measurement, then this is the sum of a neuron.
+116|And this is true in an important example. We have measurements whose answer is yes, and measurements whose answer is no. Each set has a bell-shaped distribution, called the normal distribution.
+117|Both sets here have the same sigma. We take a measurement of value x, divide the height of the "yes" distribution by the height of the "no" distribution, and take the logarithm. The square of x appears twice with the same coefficient, so the two cancel. What remains is a weight times x, plus a bias.
+118|We test the proof. We generate at random three million measurements whose answer is no, and one million whose answer is yes. We count the fraction of yes at every value. The dots come from counting, the curve from the equation. The largest difference between them is less than half a percent.
+119|This function is well known in physics. One energy level: does an electron occupy it, or does it stay empty? The probability that it is occupied is the same sigmoid. It is called the Fermi-Dirac distribution.
+169|The sum here is the chemical potential minus the energy of the level, divided by Boltzmann's constant times the temperature. The energy at which the probability is one half is the chemical potential.
+120|At a low temperature the curve is sharp. At a high temperature its slope is smaller. The weight of the neuron acts in the same way: the larger the weight, the sharper the curve, and the closer it is to the step function, that is, to the threshold of Lecture 1.
 121|A question before we go on. If we flip the sign of the sum, what happens to the probability?
-122|It becomes one minus what it was. Flipping the sign is exchanging yes and no.
-201|What do we want now? A loss: a number that measures how wrong the probability given by the neuron was.
-202|We begin with a coin. We tossed it ten times, and heads came seven times. We do not know its probability. So we try every possible value: if it were the right one, what is the probability of seeing what we saw?
-203|At one half: one in a thousand. At seven tenths: more than two in a thousand. At nine tenths: half of one. This probability, when we read it as a function of the unknown value, is called the likelihood.
+122|It becomes one minus what it was. Flipping the sign of the sum means asking about no instead of yes.
+201|What do we want now? A loss that measures the error in the probability given by the neuron.
+202|We begin with a coin. We tossed it ten times: heads came seven times, and tails three times. We do not know the probability of heads. So we try every possible value for it: if this value were true, what is the probability of getting these results?
+203|If the probability of heads is one half, it is one in a thousand. If it is seven tenths, more than two in a thousand. If it is nine tenths, half of one in a thousand. This probability, seen as a function of the unknown value, is called the likelihood.
 253|We choose the value that makes it as large as possible. This is the method of maximum likelihood.
-204|But it is a long product. Ten thousand examples mean ten thousand numbers smaller than one. We multiply them, and in the computer the result collapses to zero. The logarithm saves us once more: the product becomes a sum, and the maximum stays where it is.
-205|Then we flip the sign, and the maximum becomes a minimum. So the loss of every example is: minus the logarithm of the probability we gave to what really happened.
-206|We write it in one line. Y is one? The first term remains. Y is zero? The second remains. Its name is cross entropy.
-207|Its meaning is surprise. You said ninety-nine percent, and it happened? The loss is almost zero. You said one half? The loss is seven tenths, whether it happened or not.
-208|And if you said one percent, and it happened? Four and six tenths. And if you said "impossible", and it happened? A loss without end! So the greater the confidence in a wrong answer, the larger the loss, without limit.
-209|So does it teach the right probability? Back to the coin, and we look for the minimum. The derivative is zero, and out comes seven tenths exactly: the fraction that we saw.
-210|The square also chooses seven tenths. But the absolute value chooses the median, as we saw in Lecture 7. And here the median is one: always yes! So it cannot teach a probability.
-211|So the square and the logarithm choose the same probability. Then why do we leave the square here? Because we do not jump to the minimum. We descend to it by the derivative.
-212|So we compute the derivative. First the derivative of the sigmoid: the probability times one minus the probability. It is largest at one half, and almost zero near zero and near one.
-213|Then the chain rule. The answer is yes. The derivative of the loss: minus one over the probability. We multiply it by the derivative of the sigmoid, and the probability cancels! What remains: the probability minus one.
-214|And if the answer is no, the probability alone remains. Both cases in one line: the probability, minus the right answer. The simplest derivative possible!
-215|With respect to the weight, we multiply by the input: the difference times x. It is the very rule of Lecture 4. So a weight that multiplies a large input changes more.
-216|With the square this cancellation does not happen. The derivative of the sigmoid stays multiplied by the difference. So if the neuron is wrong while confident, the derivative is almost zero. This is called saturation.
-217|We test. The answer is yes, and the sum is minus eight: the neuron is sure of no. How many steps until the probability exceeds nine tenths? The logarithm: nineteen steps. The square: one thousand five hundred and forty-two!
-218|And a last property. The curvature of the logarithmic loss is never negative. So it is a convex function, as it was in Lecture 7. But the square after the sigmoid has a plateau on which the descent almost stops.
-301|What do we want now? To pay the old debt. Why was the square right for Hubble's line?
-302|We ask the same question: what is the probability of what we saw? Every speed is the line, plus noise. The noise is a sum of many small independent causes. And such a sum is spread in the shape of a bell. This is the central limit theorem.
-303|This is the bell of Gauss, called the normal distribution.
-353|Its height is proportional to e raised to an exponent: minus the square of the distance from the mean, over twice the square of the width. And the width, sigma, is the standard deviation.
-304|Now we take minus the logarithm, as we did a moment ago. The exponent remains, plus a constant. And what is in the exponent? The square! We did not choose it, it came out of the normal distribution.
-305|So the rule is always one: the largest likelihood, that is, the least surprise. If the distribution of the noise is normal, out comes the square. If the answer is yes or no, out comes cross entropy. The debt is paid!
-401|What do we want now? To go back to that night, with one neuron and two parameters.
-451|The two parameters are the weight and the bias.
-402|We scale the temperatures as we have learned, then descend. The weight and the bias start at zero, so the neuron gives one half to every flight. After seventy steps the loss settles.
-403|At eighteen degrees: one half. And the weight has a clear meaning. Every time the air cools by one degree, the odds are multiplied by one and a half.
-404|That night the expected temperature was about zero. So what does the neuron give? The probability that a ring is damaged: more than ninety-nine percent.
-405|Do we believe it? Not so fast. The coldest flight in the table was at twelve degrees. We are asking about a temperature for which there are no data. This is extrapolation.
-406|So we draw all the curves that agree with the table, not only the best one. This range is called the confidence interval.
-456|At zero it becomes very wide. But the smallest probability in it is eighty percent!
-407|Let us be precise. This is the probability of damage to a ring, not of the disaster. Seven flights were damaged and came back. In 1989 three statisticians computed the probability of the disaster itself.
-408|Thirteen percent at least. Had they waited for the warmth, it would have dropped to about two. And all the numbers were there on that night.
-409|And what if we give the neuron the first plot alone? Seven flights, and the answer of all of them is yes. So it learns a single answer: yes, in the cold and in the heat. The choice of the examples spoiled the answer. This is called selection bias.
-410|Feynman was a member of the commission of inquiry. He ended his appendix with this sentence: for a successful technology, reality must take precedence over public relations, for nature cannot be fooled.
-501|What do we want now? Not every question is yes or no. Which digit is this? Ten answers. So we take ten neurons, and each has its own sum.
-502|We want ten probabilities that add up to one. The recipe is the same: we raise e to every sum, so it becomes positive. Then we divide by their sum.
-503|An example: two, one, and zero. They become 7.4, 2.7, and one. After the division: 67 percent, 24, and 9.
-504|The largest takes more, but it does not take everything. That is why it is called the soft maximum. And if there are only two answers, the sigmoid comes back to us.
-505|This too is from physics. A particle with energy levels in front of it. The probability of every level is e to the minus energy over temperature, divided by the sum. It is the Boltzmann distribution.
-506|The loss is as before: minus the logarithm of the probability of the right digit. And the derivative is as before: for every neuron, its probability minus the right answer. The whole proof is in the file.
-507|We train on sixty thousand pictures. Passing over all of them once is called an epoch.
-557|At the beginning it gives every digit a probability of one tenth. After twenty epochs it is right on ninety-six out of every hundred pictures it has never seen.
-508|Look at its probabilities. This is a seven, and it is confident. And this one? It spreads the probability over many answers. We hesitate too!
-509|So do we believe these probabilities? We collect all the pictures where it said seventy percent, and count: was it right on seventy of every hundred? This agreement is called calibration.
-510|If the calibration were perfect, the dots would fall on the diagonal. They are close to it, and slightly above: it is right more often than it says. And when it says more than ninety-nine, it is wrong about twice in a thousand.
-511|Now we give it noise with no digit in it. What does it say? It does not say "I do not know". It picks a digit, and the average of its probability is eighty-nine percent!
-512|Because we asked it: which of the ten digits? We did not ask: is this a digit? Its probabilities can be trusted for pictures that resemble the training pictures. For anything else we have no guarantee, like zero degrees on that night. We call such an input out of distribution.
-513|The same function and the same loss are in the language models. But the answers are not ten, they are tens of thousands of word pieces. The question: what is the next piece? And the loss: minus the logarithm of the probability of the piece that came.
+204|The likelihood is the product of the probabilities of all the examples, if they are independent. With ten thousand examples, the result is smaller than the smallest number the computer can represent, so it writes zero. Therefore we take the logarithm, and the product becomes a sum. The logarithm is an increasing function, so the maximum stays at the same probability.
+205|Then we put a minus sign, and the maximum becomes a minimum. So the loss of every example is minus the logarithm of the probability that the model gave to what really happened.
+206|We write it in one equation. If y is one, the first term remains. If it is zero, the second term remains. It is called cross entropy.
+207|Minus the logarithm of the probability has a name too: the surprise.
+257|If the model gave an event ninety-nine percent, and it happened, the surprise is close to zero. If it gave one half, the surprise is seven tenths, whether the event happened or not.
+208|If it gave one percent, and the event happened, the surprise is four and six tenths. If it gave zero, and the event happened, it is infinite. So the greater the confidence in a wrong answer, the larger the loss, and there is no limit to it.
+209|Does this loss give the right probability? We go back to the coin, and look for the minimum of the loss. We set the derivative to zero, and find exactly seven tenths: the fraction of heads in the tosses.
+210|The square also gives seven tenths. But the absolute value of the error gives the median, as we saw in Lecture 7. The median here is one, that is, always heads. So it is not suited to learning a probability.
+211|So the square and the logarithm give the same probability. Then why do we not use the square here? Because we look for the minimum by gradient descent. And the descent depends on the derivative.
+212|So we calculate the derivative with respect to the sum. We begin with the sigmoid: its derivative is the probability times one minus the probability. Its largest value is one quarter, when the probability is one half. And it is almost zero when the probability approaches zero or one.
+213|Then we use the chain rule. If the right answer is yes, the derivative of the loss with respect to the probability is minus one over the probability. We multiply it by the derivative of the sigmoid, and the probability cancels. What remains: the probability, minus one.
+214|And if the right answer is no, the probability alone remains. Both cases in one equation: the probability, minus the right answer.
+215|The derivative with respect to the weight: this difference, times the input x. With respect to the bias: the difference alone. It has the form of the derivative in Lecture 4: the difference, times the input.
+216|With the square this cancellation does not happen: the derivative of the sigmoid stays as a factor in the result. So if the probability is near zero, and the right answer is yes, the derivative is very small, although the error is large. This is called saturation.
+217|We test this. The right answer is yes, and we start from a sum of minus eight, that is, from a probability below one in a thousand. The learning rate is one. How many steps do we need until the probability exceeds nine tenths? With the logarithm: nineteen steps. With the square: one thousand five hundred and forty-two!
+218|One last property. The second derivative of the logarithmic loss is never negative. So it is a convex function, like the loss of Lecture 7. But the square after the sigmoid is not a convex function. It has a plateau, a part that is almost horizontal, where the descent almost stops.
+301|What do we want now? To know why the square was suitable for Hubble's line. So we use the same method: maximum likelihood.
+302|Every measured speed is the value of the line, plus noise. We assume that the noise is a sum of many small independent causes. Such a sum has a distribution close to the normal distribution. This is the central limit theorem.
+303|The mean of the distribution is the value of the line. So its height at the measured speed is proportional to e raised to an exponent: minus the square of the error, over twice the square of sigma.
+166|Its height is proportional to e raised to an exponent: minus the square of the distance from the mean, over twice the square of sigma. Sigma measures the width of the bell, and it is the standard deviation.
+304|Now we take minus the logarithm, as we did a moment ago. We find the square of the error, over twice the square of sigma, plus a constant. If sigma is the same in all the measurements, then the largest likelihood means the smallest mean squared error.
+305|So the rule is the same: we make the likelihood as large as possible. If the distribution of the noise is normal, we get the square. If the answer is yes or no, we get cross entropy. With this we have paid the debt.
+401|What do we want now? To train one neuron on the data of the twenty-three flights. It has two parameters: the weight and the bias.
+402|We begin with feature scaling as in Lecture 8: we subtract from the temperatures their mean, and divide by their standard deviation. Then we start gradient descent with a weight and a bias equal to zero, so the neuron gives one half for every flight. After seventy steps the loss hardly changes.
+403|At eighteen degrees the probability is one half. And the weight has a clear meaning: every time the joint is colder by one degree, the odds are multiplied by one and a half.
+404|The temperature expected for the day of the launch was about zero. What does the neuron give there? The probability that a ring is damaged: more than ninety-nine percent.
+405|Do we trust this number? The coldest flight in the data was at twelve degrees. We are asking the model about a temperature with no data near it. This is called extrapolation.
+406|So we draw all the curves whose likelihood is close to the maximum likelihood, not only the best curve. The range of these curves is called the confidence interval.
+466|We choose it so that the confidence level is ninety-five percent. This means: if we collected new data many times, and calculated the interval each time, it would contain the true value in about ninety-five of every hundred times.
+456|At zero degrees the interval extends from eighty percent to almost a hundred percent. It is wide, but the smallest probability in it is large.
+407|This is the probability of damage to a ring, not the probability of the disaster. Rings were damaged in seven flights, and all of them came back safely. In 1989 three statisticians calculated the probability of the disaster itself.
+408|At the temperature of the launch: thirteen percent at least. Had they waited until it reached sixteen degrees, it would have dropped to about two percent. And all the data needed for the calculation were there on that night.
+409|And what if we train the neuron on the flights of the first plot alone? Seven flights, and the right answer in all of them is yes. So it learns to give a probability close to one at every temperature. These examples were selected according to their answer. This is called selection bias.
+410|The physicist Richard Feynman was a member of the commission of inquiry. He ended his appendix to the report with this sentence: for a successful technology, reality must take precedence over public relations, for nature cannot be fooled.
+501|What do we want now? A classification with more than two answers. Which digit is in this picture? There are ten possible answers. So we take ten neurons, for every digit a neuron with its own sum.
+502|We want ten probabilities that add up to one. So we raise e to every sum, to get positive numbers. Then we divide each number by their total.
+503|An example with three answers, whose sums are two, then one, then zero. We raise e to them, and find 7.4, 2.7, and one. Their total is about eleven. After the division: 67 percent, 24, and 9.
+504|The largest sum gives the largest probability, but the other probabilities do not become zero. That is why this function is called the soft maximum, softmax.
+554|If there are only two answers, it is the sigmoid, and its input is the difference between the two sums.
+505|This function too is well known in physics. A particle in thermal equilibrium has many energy levels. The probability of each level is proportional to e raised to an exponent: minus the energy of the level, over Boltzmann's constant times the temperature. It is called the Boltzmann distribution.
+506|The loss is the same cross entropy: minus the logarithm of the probability of the right digit. Its derivative with respect to the sum of each neuron: its probability, minus the right answer, which is one for the neuron of the right digit, and zero for the others. The proof is in the file.
+507|We train the ten neurons on sixty thousand pictures of handwritten digits. Passing over all the examples once is called an epoch.
+557|At the beginning the model gives every digit a probability of one tenth. After twenty epochs it gives the right answer in ninety-six of every hundred pictures on which it was not trained.
+508|Look at its probabilities. This picture is a seven, and the probability of seven is close to one. But in this one the digit is not clear, and the probability is spread over several digits.
+509|Do we trust these probabilities? We take all the pictures in which it gave its answer a probability close to seventy percent, and count: was its answer right in about seventy of every hundred? The agreement of the probabilities with the fractions of right answers is called calibration.
+510|If the calibration were perfect, the dots would fall on the diagonal. They are close to it, and slightly above: the fraction of right answers is slightly larger than the probability. And when the probability exceeds ninety-nine percent, the model is wrong in about two pictures of every thousand.
+511|Now we give it pictures of random noise, with no digit in them. What does it give? It picks a digit for every picture, and the average probability that it gives to this digit is eighty-nine percent!
+512|The reason is that the ten probabilities always add up to one, even when there is no digit in the picture. "This is not a digit" is not among the answers. And we checked the calibration only on pictures that resemble the training pictures. The noise pictures do not resemble them, just like zero degrees in the data of the flights. This is called an input out of distribution.
+513|The same function and the same loss are in the language models. But there the possible answers are tens of thousands: words and parts of words. The question: what is the next word? And the loss: minus the logarithm of the probability of the word that really came. This is the subject of Lecture 19.
 601|This is the whole board. Back to our three questions.
-602|How does the neuron give out a probability? Its sum is the logarithm of the odds. And the sigmoid turns it back into a probability.
-603|With which loss? Cross entropy: minus the logarithm of the probability we gave to what happened. Its derivative: the probability, minus the right answer. So the larger the error, the larger the step.
-604|And do we believe it? Yes, if we have checked its calibration. And only on inputs that resemble the training examples.
-605|The thread that ties them together: the largest likelihood of what happened, from all the examples: those whose answer is yes, and those whose answer is no.
-606|And the ledger of debts. We paid the square. One is left: what happens when there are many parameters and few examples? For Lecture 10.
+602|How does a neuron give a probability? Its sum is the logarithm of the odds. And the sigmoid turns this sum into a probability.
+603|With which loss does it learn? Cross entropy: minus the logarithm of the probability that it gave to what really happened. Its derivative with respect to the sum: the probability, minus the right answer. So the larger the error, the larger the step.
+604|Do we trust its probability? Yes, if we have checked its calibration, and if the input resembles the training examples.
+605|The idea that ties this together: we choose the parameters that make the likelihood of the data as large as possible. And we take all the data: those whose answer is yes, and those whose answer is no.
+606|The ledger of debts. Why the square, of all things? Paid. One is left: many parameters and few examples, what happens then? For Lecture 10.
 607|Answer from memory. The sum of the neuron is zero. What probability does it give?
-608|One half. Because the odds are one.
-609|The neuron gave three tenths. And the answer was yes. What is the derivative of the loss with respect to the sum?
-610|Minus seven tenths. Descent goes against the derivative, so the sum increases.
+608|One half. The logarithm of the odds is zero, so the odds are one.
+609|The neuron gave a probability of three tenths, and the right answer was yes. What is the derivative of the loss with respect to the sum?
+610|Minus seven tenths. The descent goes against the sign of the derivative, so the sum increases, and the probability increases.
 611|And why do we not use the square after the sigmoid?
-612|Because of saturation: the derivative is almost zero when the neuron is wrong and confident.
-613|With the lecture comes its file: all the proofs, the programs, the table of the flights, and the problems with their solutions. Delete one flight from the table, and see how much the answer changes.
-614|In Lecture 10 we will build a model that is never wrong on the examples it has seen. Then we give it new examples, and it is badly wrong.
+612|Because of saturation: the derivative is almost zero when the neuron gives a large probability to a wrong answer.
+613|With the lecture comes its file: all the proofs, the programs, the data of the flights, and the problems with their solutions. Delete one flight from the data, train again, and see how much the probability changes.
+614|In Lecture 10 we build a model whose loss is zero on the examples on which it was trained. Then we give it new examples, and it is badly wrong.
 615|Until then, when somebody gives you an answer, ask: with what probability? See you.

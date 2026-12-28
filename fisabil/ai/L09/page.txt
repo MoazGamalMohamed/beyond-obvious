@@ -1,17 +1,17 @@
-title | التصنيف والاحتمال: كيف يقول العَصَبون «ربّما»؟ | Classification and probability: how does a neuron say "maybe"?
-question | نظروا إلى الرحلات التي تضرّرت فلم يروا أثرًا للبرد. ماذا كان سيقول عَصَبون واحد لو رأى الرحلات كلّها، ومتى نصدّقه؟ | They looked at the damaged flights and saw no effect of the cold. What would a single neuron have said about all the flights, and when should we believe it?
-needs | قاعدة السلسلة من المحاضرة الرابعة، وخطّ هابل من السابعة، والنزول من الثامنة | The chain rule from Lecture 4, Hubble's line from Lecture 7, descent from Lecture 8
-result | مجموع العَصَبون هو لوغاريتم نسبة الاحتمالين، والأدلّة المستقلّة تُجمع فيه (logistic regression, odds) | The sum of a neuron is the logarithm of the odds, and independent evidence adds up in it (logistic regression, odds)
-result | الخسارة هي المفاجأة (surprise)، ومشتقّتها الاحتمال ناقص الجواب الصحيح (cross entropy) | The loss is the surprise, and its derivative is the probability minus the correct answer (cross entropy)
-result | المربّع يخرج من التوزيع الطبيعيّ: مبدأ واحد وراء الخسارتين، هو الأرجحيّة العظمى (maximum likelihood) | The square comes from the normal distribution: one principle is behind both losses (maximum likelihood)
-result | المنحنى نفسه هو توزيع فيرمي وديراك، والأجوبة العشرة توزيع بولتزمان (softmax) | The same curve is the Fermi-Dirac distribution, and ten answers are a Boltzmann distribution (softmax)
-result | من الرحلات الثلاث والعشرين: احتمال الضرر عند درجة حرارة الإطلاق 0.9996، ومجال الثقة (confidence interval) من 0.80 إلى 1، وهذا استقراء خارجيّ (extrapolation) | From the 23 flights: damage at the launch temperature with probability 0.9996, and a confidence interval from 0.80 to 1; this is extrapolation
+title | التصنيف والاحتمال: كيف يعطي العَصَبون احتمالًا؟ | Classification and probability: how does a neuron give a probability?
+question | نظر المسؤولون إلى الرحلات التي تضرّرت حلقاتها، فلم يروا نمطًا واضحًا مع درجة الحرارة. ما الاحتمال الذي يعطيه عَصَبون تدرّب على الرحلات كلّها، ومتى نثق به؟ | The managers looked at the flights with damaged rings and saw no clear pattern with the temperature. What probability does a neuron give that was trained on all the flights, and when can we trust it?
+needs | قاعدة السلسلة من المحاضرة الرابعة، وخطّ هابل من السابعة، والنزول التدرّجيّ من الثامنة | The chain rule from Lecture 4, Hubble's line from Lecture 7, gradient descent from Lecture 8
+result | مجموع العَصَبون هو لوغاريتم نسبة الاحتمالين، والدالّة السينيّة تحوّله إلى احتمال، وكلّ قياس مستقلّ يضيف حدًّا إلى المجموع (logit, sigmoid, logistic regression) | The sum of a neuron is the logarithm of the odds, the sigmoid turns it into a probability, and every independent measurement adds a term to the sum (logit, sigmoid, logistic regression)
+result | خسارة الاحتمال هي الإنتروبيا المتقاطعة، ومشتقّتها بالنسبة إلى المجموع: الاحتمال ناقص الجواب الصحيح. ومع المربّع تتشبّع المشتقّة: 1542 خطوة بدل 19 (cross entropy, saturation) | The loss of a probability is the cross entropy, and its derivative with respect to the sum is the probability minus the correct answer. With the square the derivative saturates: 1542 steps instead of 19 (cross entropy, saturation)
+result | مربّع الخطأ يأتي من ضجيج توزيعه طبيعيّ: طريقة واحدة تعطي الخسارتين، هي الأرجحيّة العظمى (maximum likelihood) | The squared error comes from noise with a normal distribution: one method gives both losses (maximum likelihood)
+result | الدالّة نفسها في الفيزياء: توزيع فيرمي وديراك لمستوى واحد، وتوزيع بولتزمان لعدّة مستويات (Fermi-Dirac distribution, softmax) | The same function in physics: the Fermi-Dirac distribution for one level, the Boltzmann distribution for several levels (Fermi-Dirac distribution, softmax)
+result | من الرحلات الثلاث والعشرين: احتمال ضرر في حلقة عند درجة حرارة الإطلاق أكبر من 99 %، ومجال الثقة من 80 % إلى 100 %، وهذا استقراء خارجيّ (confidence interval, extrapolation) | From the 23 flights: the probability of a damaged ring at the launch temperature is above 99 %, with a confidence interval from 80 % to 100 %; this is extrapolation (confidence interval, extrapolation)
 contents | النصّ الكامل مع المبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
-code | جدول الرحلات والمنحنى ومجال الثقة، وثلاث خسارات، وعشرة عصبونات على 60000 رقم ومعايرة احتمالاتها، ورسم كلّ الأشكال | The table of the flights, the curve and its confidence interval, three losses, ten neurons on 60000 digits with the calibration of their probabilities, and all figures
-chapter | اللغز: الرحلات التي لم يرسمها أحد | The puzzle: the flights nobody drew
+code | بيانات الرحلات، واحتمال الضرر ومجال الثقة، وثلاث دوالّ خسارة، وعشرة عصبونات على 60000 رقم ومعايرة احتمالاتها، ورسم كلّ الأشكال | The data of the flights, the probability of damage and its confidence interval, three loss functions, ten neurons on 60000 digits with the calibration of their probabilities, and all figures
+chapter | اللغز: الرحلات التي أهملها الرسم الأوّل | The puzzle: the flights that the first plot left out
 chapter | من عدد إلى احتمال | From a number to a probability
 chapter | أيّ خسارة للاحتمال؟ | Which loss for a probability?
-chapter | دَين المربّع | The debt of the square
-chapter | ليلة الإطلاق | The night of the launch
-chapter | عشرة أجوبة | Ten answers
+chapter | لماذا المربّع؟ | Why the square?
+chapter | بيانات تشالنجر | The Challenger data
+chapter | عشر فئات | Ten classes
 chapter | السبّورة كلّها | The whole board
