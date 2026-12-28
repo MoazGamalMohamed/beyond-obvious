@@ -1,103 +1,104 @@
-1|A mountain in the fog. On it two walkers, each seeing only what is under his feet. They start at the same place with the same rule: measure the slope, and step against it.
-2|And the mountain is real: it is the loss surface of Hubble's table. The height is the loss, and the bottom is the minimum: Hubble's line.
-52|And the walker is gradient descent: it changes the weight and the bias against the gradient, step after step. The number that multiplies the gradient is the learning rate.
-3|The learning rate of the first is 0.49. It zigzags, comes closer, and reaches the bottom.
-4|The learning rate of the second is 0.50. The step is wider by a hair.
-5|And it goes up! Every step is farther than the one before. After about four hundred steps it is a trillion times higher than its start!
-6|Between the two numbers there is a limit that we do not see, and nobody warns us of it. It is called the stability limit.
+1|In Lecture 7 we calculated the best line for Hubble's data with a formula. Today we find it in another way: we start with any line, then we change the weight and the bias step after step, and the loss becomes smaller.
+2|And this is the loss surface of Hubble's data, seen from above. The two axes are the weight and the bias, and every point here stands for one line. At the centre is the minimum: Hubble's line.
+52|The method is called gradient descent.
+3|We try the method twice, from the same start. The first time the learning rate is 0.49. The path zigzags, but it reaches the minimum.
+4|The second time the learning rate is 0.50. The difference is only one in a hundred.
+5|But this time the loss grows! Every step takes us farther away than the one before. After about four hundred steps the loss is a trillion times larger than at the start!
+6|So there is a limit between the two numbers. If the learning rate is below it, we arrive. If it is above it, we move away. It is called the stability limit.
 56|What sets it?
-7|The question is not a game. The large models learn today with this line, and this number is among the most important choices of their makers.
-8|Today we ask four questions. How far do we step? How do we go fast in a narrow valley?
-9|How do we walk when there is too much data to look at every time?
-10|And what if the loss surface is not a single bowl? There we will repeat a published experiment: the calculation expects an explosion, and the explosion does not happen!
-101|What do we want now? To find the stability limit with a pen. So we start with one parameter and one bowl.
+7|This is an important question today. The large models are trained with methods built on this equation, and the learning rate is among the most important numbers that we choose before the training.
+8|Today we ask four questions. The first: how do we choose the learning rate? The second: how do we reduce the number of steps?
+9|The third: what do we do if calculating the gradient from all the examples takes a long time?
+10|The fourth: what if the loss has more than one minimum? There we will repeat a published experiment: the calculation expects the loss to grow without limit, and this does not happen!
+101|What do we want now? To calculate the stability limit. We start with the simplest case: one parameter and a quadratic loss.
 151|The parameter here is one weight that we change.
-102|As we move in the bowl, the derivative changes. How much does it change if we move forward by one? This is the curvature, the second derivative. Its symbol is lambda.
-103|A narrow cup: its derivative changes quickly, so lambda is large. A wide dish: lambda is small.
-104|In this bowl, the derivative equals lambda times the distance from the bottom. A physicist knows this: it is the force of a spring! The farther you go, the harder it pulls you.
-105|Put this into the line of descent. The new distance is the old one, minus eta times lambda times the old one. Take out the old one, and what remains is: one minus eta lambda.
-106|See how simple it is. Every step multiplies our distance from the bottom by one number. And this number alone says whether we arrive.
-107|Eta lambda is a fifth? The number is four fifths. We come closer from one side, slowly.
-108|And if it is one? Then the number is zero. One step, and we are at the bottom!
-109|If it passes one, the number becomes negative. We jump over the bottom to the other side. But we come closer.
-110|At two: minus one. We jump right and left forever, and do not descend at all.
-111|Above two? Every jump is wider than the one before. And the derivative grows as we go farther, so the next step grows too. This is divergence.
-112|So this is the stability limit: eta smaller than two over lambda. The narrower the valley, the shorter the step must be.
-113|What about a surface that is not a perfect bowl? It is enough to know its largest curvature. The new loss is no more than this: the old one, minus eta times the bracket times the square of the derivative.
-114|The square is positive. And the bracket is positive as long as we are under the same limit. So every step makes the loss smaller. This result is called the descent lemma.
-164|It holds for every smooth surface whose largest curvature we know.
-201|What do we want now? To return to the loss surface of Hubble's table. It has two parameters: the weight and the bias.
-202|This is its map. Every line is at one height. They are not circles! It is a long and narrow valley.
-203|Here the gradient is a vector. We write it as we wrote the derivative a moment ago: curvature times the distance from the bottom. But the distance has become a vector, and the curvature a matrix: the matrix of second derivatives, called the Hessian.
-204|A matrix turns vectors. Except in two perpendicular directions, which it does not turn but only stretches. Each of them is an eigenvector, and the amount of stretch is called the eigenvalue.
-205|Here these two directions are one across the valley and one along it. And in each of them we are back to a single parameter. Two independent springs!
-206|Across the valley the curvature is about four. Along it, about four tenths.
-207|So the largest curvature sets the stability limit: two over 4.07. That is 0.49 and a little more! The rate of the first is under it, the rate of the second is above it.
-208|Let us check the calculation. Take eta equal to 0.7. The calculation says: each jump is the last one times minus 1.85. And the experiment gives the same number.
-209|Here we pay a debt. When we trained the neuron of the digits, we said that the limit of eta is 0.046. Now we know why: its largest curvature is 43. And two over this is the stability limit.
-210|And here is the trouble. The narrow side forces a short step, and the long road needs a long one. So we zigzag a lot and advance a little.
-211|One number measures this slowness: the largest curvature over the smallest. It is called the condition number.
-212|If it grows ten times, the number of steps grows ten times as well. Here it is about ten.
-213|Now remember the unit of measurement. In Lecture 7 we changed the unit of distance, and the loss did not change. Does the number of steps change?
-214|Measure distance in millions of light years instead of millions of parsecs. The bottom is at the same height. But the condition number jumps from ten to forty-five!
-215|And thirty-six steps became a hundred and fifty-five. The unit does not change the answer, but it changes the road to it.
-216|So let us choose a unit that makes the condition number small. Subtract the mean from the distances, then divide by their standard deviation. This is called feature scaling.
-217|Look at the valley. It has become a round bowl! And in a round bowl the steepest descent points exactly at the bottom. How many steps do we need? One!
-301|What do we want now? With a billion parameters we cannot always make the valley round. If we do not change the loss surface, we change the rule of descent.
-302|Gradient descent does not keep its velocity. It starts every step anew. But a heavy ball keeps it: it has momentum.
-303|Across the valley the gradients oppose each other: right, left, right. They cancel. Along the valley they all point the same way. So they add up!
-304|We write it down. The new velocity is beta times the old velocity, minus eta times the gradient. Then we move with this velocity.
-305|Beta is the momentum coefficient. If it is zero we are back to gradient descent. If it is nine tenths and the gradient is constant, the velocity becomes ten times the ordinary step.
-306|Move the old velocity to the other side. Out comes: acceleration equals a downward force minus friction. It is Newton's law! And one minus beta is the friction.
-307|We can choose the friction. Too little? The ball swings for a long time. Too much? It crawls as if in honey. Between them is a place where it arrives as fast as possible. This is critical damping.
-308|What do we gain? Look for a solution that is multiplied by one number at every step. Out comes a quadratic equation with two numbers, and their product is beta.
-309|The fastest is when the two have the same size. Then each is the square root of beta. And with the best choice, the number of steps grows not with the condition number but with its square root.
-310|Let us test it. A valley with condition number one thousand. Gradient descent: 3454 steps. The heavy ball: 204!
-311|Polyak wrote it down in 1964 and called it the heavy-ball method.
-361|Today its idea is inside most training tools.
-401|What do we want now? To lower the cost of a step. The gradient is an average over all examples. A billion examples? We read them all to take a single step!
-402|A bold idea: take one example, chosen at random. Its gradient is mostly wrong. But the average of these gradients is exactly the right gradient.
-403|It is wrong on a single look, and right on average. So it is an unbiased estimate.
+102|Whenever the parameter changes, the derivative changes. By how much does the derivative change if the parameter grows by one? This is the curvature, the second derivative. Its symbol is lambda.
+103|If the curve is narrow, the derivative changes quickly, so the curvature is large. If it is wide, the curvature is small.
+104|For a quadratic function the derivative equals the curvature times the distance from the minimum. This is like the equation of a spring: the force equals the spring constant times the extension.
+105|Put this into the equation of gradient descent. The new distance equals the old distance, minus eta times lambda times the old distance. We take out the old distance as a common factor, and what remains is: one minus eta lambda.
+106|So every step multiplies the distance from the minimum by the same factor. If the absolute value of the factor is less than one, we come closer. If it is more than one, we move away.
+107|If eta times lambda is a fifth, the factor is four fifths. We come closer from one side, slowly.
+108|If it is one, the factor is zero. We arrive in a single step!
+109|If it is more than one, the factor becomes negative. The sign of the distance changes at every step, but we still come closer.
+110|At two the factor is minus one. The sign changes at every step, and the loss does not become smaller.
+111|If it is more than two, the distance grows at every step. As the distance grows, the derivative grows, and so does the next step. This is divergence.
+112|So this is the stability limit: eta less than two over lambda. The larger the curvature, the smaller the learning rate must be.
+113|And if the loss is not quadratic? It is enough to know its largest curvature. The new loss is no more than this: the old loss, minus eta times what is between the brackets, times the square of the derivative.
+114|The square is positive. What is between the brackets is positive as long as eta is below the same limit. So every step makes the loss smaller, unless the derivative is zero. This result is called the descent lemma.
+164|It holds for every smooth function whose largest curvature we know.
+201|What do we want now? To return to the loss surface of Hubble's data. It has two parameters: the weight and the bias.
+202|Every contour line passes through points with the same loss. These lines are not circles but ellipses: long in one direction, and short in the direction perpendicular to it.
+203|Here the gradient is a vector. Its equation is like the equation of the derivative: the curvature times the distance from the minimum. But the distance has become a vector, and the curvature a matrix: the matrix of second derivatives, called the Hessian.
+204|A matrix usually changes the direction of a vector. But the Hessian is symmetric, so it has two perpendicular directions that do not change: a vector along them is only multiplied by a number. It is called an eigenvector, and the number is the eigenvalue.
+205|These two directions are the axes of the ellipse: the short one and the long one. Along each axis we are back to the problem of a single parameter: one curvature, and one factor.
+206|Along the short axis the curvature is about four. Along the long axis, about four tenths.
+207|The largest curvature sets the stability limit: two over 4.07, a little more than 0.49. The first learning rate is below it, and the second is above it.
+208|We check the calculation with an experiment. Take eta equal to 0.7. The calculation gives a factor of minus 1.85. And the experiment gives the same number.
+209|Here we pay a debt. When we trained the neuron of the digits, we said that the limit of eta is 0.046. Now we know why: the largest curvature of its loss is 43. And two over this number is the stability limit.
+210|Now the number of steps. The largest curvature forces a small learning rate. Along the long axis the curvature is small, so every step makes little progress. The path zigzags, and the steps are many.
+211|One number measures this slowness: the ratio of the largest curvature to the smallest. It is called the condition number.
+212|If the condition number becomes ten times larger, the number of steps becomes about ten times larger. The condition number here is about ten.
+213|Now the unit of measurement. In Lecture 7 we multiplied all the distances by seven, and the loss did not change. A change of unit is also a multiplication by a number. Does the number of steps change?
+214|We measure the distance in millions of light years instead of millions of parsecs. The minimum of the loss does not change. But the condition number grows from ten to forty-five!
+215|And the number of steps grows from thirty-six to a hundred and fifty-five. The unit does not change the best line, but it changes the number of steps to it.
+216|So we choose a unit that makes the condition number small. We subtract the mean from the distances, then divide by their standard deviation. This is called feature scaling.
+217|The contour lines become circles, and the condition number becomes one. The direction against the gradient now points exactly at the minimum. How many steps do we need? One!
+301|What do we want now? To reduce the steps when the condition number is large. In a model with a billion parameters we cannot always make it small. So we change the rule of descent.
+302|In gradient descent every step depends on the current gradient alone. The new rule adds to it a part of the previous step. This is called momentum.
+303|Along the short axis the sign of the gradient changes from step to step, so the gradients cancel each other. Along the long axis the sign stays the same, so they add up.
+304|We write the equation. The new velocity vector equals beta times the old velocity vector, minus eta times the gradient. Then we add it to the weight vector.
+305|Beta is the momentum coefficient, and its value is between zero and one. If it is zero we are back to gradient descent. If it is nine tenths and the gradient is constant, the velocity becomes ten times the ordinary step.
+306|We subtract the old velocity from both sides and find: the acceleration, the change of the velocity, equals a force against the gradient, minus a friction force. This is Newton's second law! And the friction coefficient is one minus beta.
+307|The friction sets the motion. If it is small, the parameter swings around the minimum for a long time. If it is large, it comes closer slowly. Between them is a value with which we arrive in the fewest steps. It is called critical damping.
+308|How many steps do we save? We look for a solution that is multiplied by a fixed number at every step. For this number we find a quadratic equation. It has two solutions, and their product is beta.
+309|The approach is fastest when the two solutions have the same absolute value; then each of them is the square root of beta. With the best choice of eta and beta, the number of steps is proportional not to the condition number but to its square root.
+310|We test it. We take a loss whose condition number is one thousand. Gradient descent needs 3454 steps. With momentum: 204!
+311|Polyak published this method in 1964, and it is called the heavy-ball method.
+361|Today momentum is a part of the most widely used training methods.
+401|What do we want now? To reduce the calculation in every step. The gradient is an average over all the examples. If there are a billion examples, we calculate a billion gradients for a single step!
+402|The solution: we choose one example at random and calculate its gradient alone. This gradient differs from the full gradient. But its average over all possible choices is exactly the full gradient.
+403|So it is an estimate that may be wrong every single time, but its average is right. It is called an unbiased estimate.
 404|Back to the neuron of Lecture 4 that tells two from three. We take a small batch of the pictures.
 454|How close is its gradient to the gradient of all the pictures? We measure the cosine of the angle between them.
-405|One picture: about a quarter. Thirty-two: 0.85. A thousand: 0.99. So a small batch knows the direction, at a far lower cost.
-406|Now a race. Each gets twelve thousand pictures and sees them once. The first looks at all of them, then steps. The second steps after every thirty-two.
-407|The first took one step, and his loss is 0.70. The second took 375, and his loss is 0.13. At the same cost!
+405|For one picture: about a quarter. For thirty-two pictures: 0.85. For a thousand pictures: 0.99. So the direction of the batch gradient is close to the right direction, at a far lower cost.
+406|Now we compare two methods. Each has twelve thousand pictures and uses them once. The first calculates the gradient from all the pictures, then steps. The second steps after every thirty-two pictures.
+407|The first took one step, and the loss became 0.70. The second took 375 steps, and the loss became 0.13. At the same cost!
 408|But this estimate has noise.
-458|At the bottom the right gradient is zero, and the gradient of a single example is not. So the parameter keeps swinging around the bottom.
-409|By how much? We take one parameter and calculate its variance. Each step makes the old variance smaller and adds a new one. So it settles at this number. And the experiment on Hubble's table agrees.
-410|The meaning: the learning rate is like a temperature. The larger it is, the more noise. And a smith knows the remedy: heat the metal, then cool it slowly. This is called annealing.
-411|And we make eta smaller, slowly. The first is one, the second a half, the third a third, and so on. Out comes the average of all the measurements we have seen so far, exactly. And without storing any of them!
+458|At the minimum the full gradient is zero, and the gradient of a single example is not. So the parameter keeps swinging around the minimum.
+409|By how much does it swing? We take one parameter and calculate its variance. Every step makes the old variance smaller and adds a new variance. The variance stays constant when what is lost equals what is added. And the experiment on Hubble's data agrees with the calculation.
+410|So the larger the learning rate, the larger the variance. This is like temperature: the higher it is, the more random motion there is. A smith heats the metal, then cools it slowly. This is called annealing.
+411|And we make eta smaller, slowly. In the first step it is one, in the second a half, in the third a third, and so on. The parameter then is exactly the average of all the previous measurements, and we do not need to store them.
 412|Robbins and Monro set the two conditions in 1951. The sum of the learning rates is infinite, so that we can arrive from anywhere. The sum of their squares is finite, so that the noise fades away.
-501|What do we want now? To pay the debt of Lecture 4. Behind the mountain there may be a deeper valley. And the bottom that we reached is only a local minimum.
-502|So what does descent promise us? Not the deepest valley. It promises that the loss gets smaller, and that it stops where the gradient is zero. And where is the gradient zero? At a bottom, on a peak, and in a third place.
-503|
-504|For a place to be a bottom, it must rise in every direction. Take random curvatures. One parameter: a bottom half of the time. Two parameters: fifteen in a hundred. Six: four times in a million!
-505|The loss surface of a network is not entirely random. But the idea remains: the more parameters there are, the harder it is for the surface to rise in every direction at once.
-506|Do we get stuck on the saddle? Only if we stand exactly in its middle. The smallest deviation grows at every step. And the gradient noise gives us this deviation for free!
-507|Now the last experiment. A small network learns a thousand pictures. A fixed eta, the gradient of all the pictures, and no momentum. On the way we measure the largest curvature at every step.
-508|Eta is 0.4. So the stability limit is at a curvature of five. And look: the curvature climbs by itself! Descent leads us into narrower and narrower valleys.
-509|Until it reaches the limit. Now the calculation says: explosion. But it does not explode! The curvature stays there: 5.02.
-510|Double eta, and the limit comes down to two and a half. And the curvature comes down with it. The loss jumps up and down, but in the long run it falls.
-511|Cohen and his colleagues published this in 2021, for many networks. This is their figure. They called it the edge of stability.
-512|Why does it not explode? Because the valley is not a perfect bowl. When the jumps widen, they push the parameters towards a place with less curvature, and the jumps become smaller. This is self-stabilization.
-562|Then the valley narrows once more, and the cycle repeats.
-513|So the learning rate does not only set the speed. It also sets the valley in which we end. Parts of this theory are still open. Perhaps you will complete it.
+501|What do we want now? To pay the debt of Lecture 4: the local minima. The loss may have many minima. The one that we reached may not be the smallest of them, so it is called a local minimum.
+502|So what does gradient descent guarantee? Not the smallest value. It guarantees that the loss becomes smaller and that the gradient approaches zero. And where is the gradient zero? At a minimum, at a maximum, or at a point of a third kind.
+503|An example is the middle of a horse's saddle. From front to back the middle is a minimum. From right to left the middle is a maximum. It is called a saddle point.
+504|A point is a minimum if the curvature is positive in every direction. Take random Hessians. With one parameter this happens in half of the cases. With two parameters, in fifteen cases out of a hundred. With six parameters, in four cases out of a million!
+505|The Hessian of a real network is not random. But the idea remains: the more parameters there are, the less likely it is that the curvature is positive in every direction at once.
+506|Does the descent stop at the saddle point? It stops if it is exactly there. But the smallest deviation in the direction of negative curvature grows at every step. And the gradient noise gives this deviation.
+507|Now the last experiment. We train a small network on a thousand pictures. A fixed eta, the gradient of all the pictures, and no momentum. We measure the largest curvature of the loss during the training.
+508|Eta is 0.4. So the stability limit is at a curvature of five. And look: the largest curvature grows during the training! The descent reaches places with larger and larger curvature.
+509|Until it reaches the limit. Now the calculation expects divergence. But the divergence does not happen! The curvature stays close to the limit: 5.02.
+510|We double eta, and the limit becomes two and a half. The curvature stops at the new limit. The loss goes up and down from step to step, but in the long run it becomes smaller.
+511|Cohen and his colleagues published this in 2021, for many networks. This is a figure from their paper. They called it the edge of stability.
+512|Why does the divergence not happen? Because the loss is not quadratic. When the oscillation grows, it pushes the parameters to a place with less curvature, and the oscillation becomes smaller. This is self-stabilization.
+562|Then the curvature grows once more, and the cycle repeats.
+513|So the learning rate does not set the speed alone. It also sets the curvature of the place where the training ends. Parts of this theory are still an open problem. Perhaps one of you will complete it.
 601|This is the whole board. Back to our four questions.
-602|How far do we step? Less than two over the largest curvature. Because every step multiplies the distance by a number, and the size of this number must stay smaller than one.
-603|How do we go fast in a narrow valley? Make it round with the right units, or roll a ball that has momentum.
-604|And if there is a lot of data? Take a small batch. Many noisy steps are better than one exact step.
-605|And if the loss is not a bowl? No promise of the deepest valley. And the curvature climbs up to the edge of stability.
-606|And the thread that joins them: the gradient says where, the curvature says how far. Whoever knows only the gradient may see the loss grow while meaning to descend.
-607|The ledger of debts. Why the square in particular? In Lecture 9. And how does every parameter get a step that suits it? When we train a deep network.
-608|Answer from memory. The curvature is ten. Which eta arrives in one step? And what is the stability limit?
-609|We arrive in one step with a tenth. And the stability limit is two tenths.
-610|Your loss jumps up and down, and grows. What do you do?
+602|How do we choose the learning rate? Less than two over the largest curvature. Because every step multiplies the distance from the minimum by a factor, and the absolute value of this factor must be less than one.
+603|How do we reduce the number of steps? We make the condition number smaller by feature scaling, or we use momentum.
+604|And if there are many examples? We calculate the gradient from a small batch. Many steps with noise are better than one exact step at the same cost.
+605|And if the loss has many minima? The descent does not guarantee the smallest of them. And in a network the largest curvature grows up to the edge of stability.
+606|The idea that joins them: the gradient sets the direction of the step, and the curvature sets the largest possible learning rate. If we pass it, the loss grows, even when the direction of the step is right.
+607|The ledger of debts. The size of the step and the local minima: both paid. What remains: why the square in particular? For Lecture 9. And how does every parameter get a step that suits it? For Lecture 14.
+608|Answer from memory. The curvature is ten. With which eta do we arrive in one step? And what is the stability limit?
+609|We arrive in one step if eta is a tenth. And the stability limit is two tenths.
+610|The loss of your model goes up and down, and grows in the long run. What do you do?
 611|We make the learning rate smaller. We have passed the stability limit.
-612|Why does descent with small batches not settle at the bottom?
+612|Why does the parameter keep swinging around the minimum in stochastic gradient descent?
 613|Because the gradient there is zero only on average, and the gradient of every batch is different. So we make eta smaller, slowly.
-614|With the lecture comes its file: all the proofs, the programs, and the problems with solutions. Repeat the experiment of the edge. It takes about a minute on an ordinary computer.
-615|In Lecture 9 we ask the machine a question whose answer is yes or no. It is not enough that it answers. We want it to say how sure it is.
-616|Until then, try the two numbers with your own hands: 0.49, then 0.50. See you next time.
+614|With the lecture comes its file: all the proofs, the programs, and the problems with solutions. Repeat the experiment of the edge of stability; it takes about a minute on an ordinary computer.
+615|In Lecture 9 we ask the model a question whose answer is yes or no. It is not enough that it answers. We also want from it the probability of each answer.
+616|Until then, try the two numbers yourselves: 0.49, then 0.50. See you next time.
 
 453|Descending with it is called stochastic gradient descent.
+53|We change the weight and the bias against the direction of the gradient. We multiply the gradient by a number called the learning rate; its symbol is eta.
