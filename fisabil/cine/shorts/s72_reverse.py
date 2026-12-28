@@ -159,7 +159,7 @@ def shot(c, i, u, d, t):
     elif i == 3: C("مساحة ورا العربية… ما بتبانش", 0.0, color=YEL, px=82)
     elif i == 4: C("الطفل القاعد بيستخبى فيها كله", 0.0, color=RED, px=82)
     elif i == 5: C("العربية أعلى… المساحة أطول", 0.0, color=YEL, px=88)
-    elif i == 6: step(c, u, 1); C("لف حوالين العربية قبل ما تركب", 0.3, color=GREEN, px=80)
+    elif i == 6: step(c, u, 1); C("لف حوالين عربيتك قبل ما تركب", 0.3, color=GREEN, px=80)
     elif i == 7: step(c, u, 2); C("العيال فين؟ مع حد كبير", 0.3, color=GREEN, px=92)
     elif i == 8: step(c, u, 3); C("ارجع بالراحة… وبص في الكاميرا", 0.3, color=GREEN, px=80)
     elif i == 9: C("مش متأكد؟ انزل وبص بنفسك", 0.0, color=CYAN, px=88)

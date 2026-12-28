@@ -111,14 +111,14 @@ def shot(c, i, u, d, t):
         ped_top(c, 600, RB + 60, -90, t, cone=1.0, cone_w=lerp(75, 14, k), L=lerp(700, 90, k))
         car_top(c, lerp(-200, 200, u / d), LANE, 0, s=0.5)
         glow_blob(c, lerp(-200, 200, u / d), LANE, 160, RED, 0.3 * k)
-    elif i == 5:                                 # two seconds without looking, the car closes more than 30 metres
-        sec = min(2.0, 2.0 * seg(u, 0.05 * d, 0.75 * d))
+    elif i == 5:                                 # one second without looking, the car closes more than 15 metres
+        sec = seg(u, 0.05 * d, 0.75 * d)
         cam(c, 0.62, 620, 1150, t=t); road_top(c, t)
-        x0 = -300; x = x0 + 17 * PXM * sec
+        x0 = -300 + 17 * PXM; x = x0 + 17 * PXM * sec
         car_top(c, x, LANE, 0, s=0.5)
         ped_top(c, 1000, RB + 60, -90, t, cone=0.9, cone_w=14, L=90)
-        span(c, x0, x0 + 34 * PXM, RB + 160, "أكتر من ٣٠ متر", a=seg(u, 0.7 * d, 0.85 * d), px=80)
-        ring(c, 620, 520, 110, sec / 2, "ثانيتين", RED, px=50)
+        span(c, x0, x0 + 17 * PXM, RB + 160, "أكتر من ١٥ متر", a=seg(u, 0.7 * d, 0.85 * d), px=80)
+        ring(c, 620, 520, 110, sec, "ثانية", RED, px=50)
     elif i == 6:                                 # one: phone away and earphones out before you cross
         k = smooth(seg(u, 0.1 * d, 0.6 * d))
         cam(c, 1.4, 560, 1200, t=t); street_side(c, t)
@@ -154,10 +154,10 @@ def shot(c, i, u, d, t):
 
     if i == 0: C("بتعدي الشارع… وعينك على الموبايل", -1.0, px=78)
     elif i == 1: C("والسماعات في ودانك", 0.0, px=100)
-    elif i == 2: C("ما شفتش العربية… ولا سمعتها", 0.0, color=RED, px=84)
+    elif i == 2: C("ما شفتش عربية جاية… ولا سمعتها", 0.0, color=RED, px=84)
     elif i == 3: C("ستين كيلو… سبعتاشر متر كل ثانية", 0.0, color=YEL, px=78)
     elif i == 4: C("عينك في الموبايل… ما بتشوفش الجنب", 0.0, color=YEL, px=76)
-    elif i == 5: C("ثانيتين بس… أكتر من تلاتين متر", 0.0, color=RED, px=80)
+    elif i == 5: C("ثانية واحدة… أكتر من ١٥ متر", 0.0, color=RED, px=80)
     elif i == 6: step(c, u, 1); C("شيل الموبايل… وطلع السماعات", 0.3, color=GREEN, px=82)
     elif i == 7: step(c, u, 2); C("بص شمال… ويمين… وشمال تاني", 0.3, color=GREEN, px=82)
     elif i == 8: step(c, u, 3); C("عدي من المكان المخصص… وبص للسواق", 0.3, color=GREEN, px=72)

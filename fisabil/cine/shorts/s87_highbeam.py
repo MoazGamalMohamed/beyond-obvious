@@ -158,8 +158,11 @@ def shot(c, i, u, d, t):
         outro(c, u, d, i, t)
     c.restore()
 
+    if i in (0, 1, 2, 6, 7, 8):                           # quiet band behind the caption: no road line or dust colour under the words
+        c.drawRect(skia.Rect.MakeLTRB(0, 0, W, 560), skia.Paint(Shader=skia.GradientShader.MakeLinear(
+            [(0, 0), (0, 560)], [col((12, 10, 10), 0.9), col((12, 10, 10), 0.9), col((12, 10, 10), 0.0)], [0.0, 0.72, 1.0])))
     if i == 0: C("سايق بالليل… واللي جاي منور العالي", -1.0, color=YEL, px=74)
-    elif i == 1: C("عينك اتعمت لحظات", 0.0, px=100)
+    elif i == 1: C("عينك اتعمت شوية", 0.0, px=100)
     elif i == 2: C("وما شفتش الراجل اللي بيعدي", 0.0, color=RED, px=80)
     elif i == 3: C("نني عينك بالليل مفتوح على الآخر", 0.0, color=YEL, px=74)
     elif i == 4: C("النور القوي بيغرق عينك… والصورة تبيض", 0.0, color=YEL, px=66)
