@@ -410,7 +410,7 @@ def s_who(S, T):
             K.prim("uv_sphere", "e", em, o, loc=(.075 * s, -.115, .08), scale=(.062, .03, .062))
             K.prim("uv_sphere", "p", bk, o, loc=(.075 * s, -.142, .08), scale=(.026, .012, .026))
         K.prim("cone", "o", K.pbr("gol", (1, .66, .22), .22, 1.), o, loc=(0, -.15, .02), rot=(PI / 2 + .5, 0, 0), radius1=.025, radius2=0, depth=.07, vertices=12)
-        K.tube("b", [(x - .6, y + .02, zz - .30), (x, y + .02, zz - .24), (x + .8, y + .06, zz - .10)], .05, K.pbr("brw", (.50, .26, .12), .8, bump=.9, bscale=5), None, [.8, 1, .5])
+        K.tube("b", [(x - .6, y + .02, zz - .30), (x, y + .02, zz - .24), (x + .8, y + .06, zz - .10)], .05, O.oldbark(), None, [.8, 1, .5])
         OW.append((o, i))
     K.light("AREA", (-1.4, -3.0, 1.9), 48, (1, .62, .32), .8, (0, 0, 1.1))
 
@@ -455,7 +455,7 @@ def s_student(S, T):
     aR = K.tube("s", [(0, 0, 1.28), (-.2, 0, 1.0), (-.42, 0, .9)], .045, ink, E)
     O.bristle((-2.15, .1, .72), 1.0, 11, .3)
     for m in bpy.data.materials:                                                         # everything on the ridge is ink
-        if m.name.startswith(("brw", "brd", "brn")):
+        if m.name.startswith(("brw", "elderbark", "brd", "brn")):
             b = m.node_tree.nodes["Principled BSDF"]
             for l in list(b.inputs["Base Color"].links):
                 m.node_tree.links.remove(l)

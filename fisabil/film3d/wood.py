@@ -158,12 +158,34 @@ def stump(loc=(0, 0, 0), r=.62, h=.46, seed=3., n=30.):
     return E, m
 
 
+def oldbark():
+    """Wood that has stood in the wind for thousands of years: grey-brown, furrowed from top to bottom."""
+    m = bpy.data.materials.get("elderbark")
+    if not m:
+        m = K.pbr("elderbark", (.17, .115, .065), .95)
+        nt = m.node_tree
+        N, L = nt.nodes.new, nt.links.new
+        b, tc, mp, n, r, bp = nt.nodes["Principled BSDF"], N("ShaderNodeTexCoord"), N("ShaderNodeMapping"), N("ShaderNodeTexNoise"), N("ShaderNodeValToRGB"), N("ShaderNodeBump")
+        mp.inputs["Scale"].default_value = (16, 16, 1.1)
+        n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = 1.6, 6
+        e = r.color_ramp.elements
+        e[0].position, e[0].color, e[1].position, e[1].color = .38, (.050, .030, .018, 1), .64, (.30, .215, .125, 1)
+        bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 1., .05
+        L(tc.outputs["Object"], mp.inputs[0])
+        L(mp.outputs[0], n.inputs["Vector"])
+        L(n.outputs[0], r.inputs[0])
+        L(n.outputs[0], bp.inputs["Height"])
+        L(r.outputs[0], b.inputs["Base Color"])
+        L(bp.outputs[0], b.inputs["Normal"])
+    return m
+
+
 def bristle(loc=(0, 0, 0), s=1., seed=1, rot=0., green=True):
     """An old bristlecone: a twisted, half bare trunk that has argued with the wind for four thousand years."""
     E = K.empty("bri", loc)
     E.scale, E.rotation_euler = (s,) * 3, (0, 0, rot)
     q = random.Random(seed)
-    w = K.pbr("brw", (.50, .26, .12), .8, bump=.9, bscale=5, col2=(.74, .50, .28), cscale=2.5)
+    w = oldbark()
     d = K.pbr("brd", (.20, .09, .045), .9, bump=1., bscale=6)
     nd = [K.pbr("brn%d" % i, c, .85, sss=.15) for i, c in enumerate(((.05, .17, .10), (.09, .26, .11), (.03, .12, .11)))]
     T = []

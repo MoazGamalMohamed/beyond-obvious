@@ -316,9 +316,10 @@ def sleeper(loc=(0, 0, 0), s=1.):
     TR = O.bristle(loc, s, 2, .5)
     f = K.empty("fc", (loc[0] + .10 * s, loc[1] - .40 * s, 1.12 * s))
     f.scale = (s,) * 3
-    brk = K.pbr("lid", (.62, .36, .17), .7, bump=.4, bscale=12)
+    brk = K.pbr("lid", (.40, .27, .13), .9, bump=.8, bscale=14)
     for q in (-1, 1):
-        K.prim("uv_sphere", "e", brk, f, loc=(.13 * q, .05, 0), scale=(.10, .08, .10))
+        K.prim("uv_sphere", "e", brk, f, loc=(.13 * q, .05, 0), scale=(.115, .07, .070))
+        K.tube("e", [(.13 * q - .11, -.02, .10 - .02 * q), (.13 * q, -.05, .135), (.13 * q + .11, -.02, .10 + .02 * q)], .022, brk, f, [.4, 1, .4])   # a heavy brow of bark
         K.tube("e", [(.13 * q - .09, -.030, -.03), (.13 * q, -.050, -.055), (.13 * q + .09, -.030, -.03)], .012, K.pbr("5k", (.01, .01, .02), .04, coat=1.), f)
     M = K.prim("uv_sphere", "e", K.pbr("mth", (.16, .03, .02), .6), f, loc=(0, -.01, -.24), scale=(.05, .04, .04))
     Cc = K.empty("nc", (loc[0] + .08 * s, loc[1], 2.02 * s))
@@ -502,7 +503,7 @@ def s_thirst(S, T):
     O.bristle((.55, .5, 0), 1.2, 4, 2.4, False)
     gn = K.pbr("brn1", (.09, .30, .11), .85, sss=.15)
     E = K.empty("lg", (-.05, -.02, 1.72))
-    K.tube("lb", [(.45, .30, 1.35), (.15, .10, 1.50), (-.05, -.02, 1.66)], .06, K.pbr("brw", (.50, .26, .12), .8, bump=.9, bscale=5), None, [1, .7, .3])
+    K.tube("lb", [(.45, .30, 1.35), (.15, .10, 1.50), (-.05, -.02, 1.66)], .06, O.oldbark(), None, [1, .7, .3])
     for i in range(6):
         o = K.prim("ico_sphere", "g", gn, E, loc=(.11 * math.cos(i * 1.1), .09 * math.sin(i * 1.1), .05 + .03 * (i % 3)), scale=(1, 1, .75), subdivisions=4, radius=.115)
         for v in o.data.vertices:

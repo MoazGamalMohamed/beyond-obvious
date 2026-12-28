@@ -87,33 +87,6 @@ def s_sun(S, T):
     return anim
 
 
-def elder(*a, **k):
-    """A bristlecone whose bare wood is grey-brown and furrowed from top to bottom."""
-    T = O.bristle(*a, **k)
-    m = bpy.data.materials.get("elderbark")
-    if not m:
-        m = K.pbr("elderbark", (.17, .115, .065), .95)
-        nt = m.node_tree
-        N, L = nt.nodes.new, nt.links.new
-        b, tc, mp, n, r, bp = nt.nodes["Principled BSDF"], N("ShaderNodeTexCoord"), N("ShaderNodeMapping"), N("ShaderNodeTexNoise"), N("ShaderNodeValToRGB"), N("ShaderNodeBump")
-        mp.inputs["Scale"].default_value = (16, 16, 1.1)
-        n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = 1.6, 6
-        e = r.color_ramp.elements
-        e[0].position, e[0].color, e[1].position, e[1].color = .38, (.050, .030, .018, 1), .64, (.30, .215, .125, 1)
-        bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 1., .05
-        L(tc.outputs["Object"], mp.inputs[0])
-        L(mp.outputs[0], n.inputs["Vector"])
-        L(n.outputs[0], r.inputs[0])
-        L(n.outputs[0], bp.inputs["Height"])
-        L(r.outputs[0], b.inputs["Base Color"])
-        L(bp.outputs[0], b.inputs["Normal"])
-    for o in bpy.data.objects:
-        for sl in getattr(o, "material_slots", ()):
-            if sl.material and sl.material.name.startswith("brw"):
-                sl.material = m
-    return T
-
-
 def ridge(k=1., night=False, seed=3):
     """The high place where they live: pale stone, thin air. Returns h."""
     if night:
@@ -134,7 +107,7 @@ def ridge(k=1., night=False, seed=3):
 def s_guard(S, T):
     """Sunrise on the ridge. A small fence, a warm scarf, and a ranger one metre tall."""
     h = ridge()
-    TR = elder((1.05, .95, h(1.05, .95)), 1.0, 5)
+    TR = O.bristle((1.05, .95, h(1.05, .95)), 1.0, 5)
     wd = K.pbr("fnc", (.94, .90, .80), .7, bump=.2, bscale=14)
     for i in range(15):
         a = PI * .95 + 1.10 * PI * i / 14
@@ -208,13 +181,13 @@ def s_leaf(S, T):
 def s_family(S, T):
     """He has brought a photograph of her and holds it up beside every tree he meets."""
     h = ridge(1.)
-    TR = [elder((x, y, h(x, y)), s, i + 11, r) for i, (x, y, s, r) in enumerate(((1.45, .95, .95, .4), (-1.7, 1.3, .85, 2.), (.1, 3.2, .9, 4.), (3.4, 2.8, 1., 1.), (-3.8, 3.4, 1., 3.)))]
+    TR = [O.bristle((x, y, h(x, y)), s, i + 11, r) for i, (x, y, s, r) in enumerate(((1.45, .95, .95, .4), (-1.7, 1.3, .85, 2.), (.1, 3.2, .9, 4.), (3.4, 2.8, 1., 1.), (-3.8, 3.4, 1., 3.)))]
     b = O.burghi()
     PH = K.empty("ph", (0, 0, 0))
     go = K.pbr("gol", (1, .66, .22), .22, 1.)
     K.prim("cube", "p", go, PH, scale=(.17, .015, .21), size=2, bevel=.012)
     K.prim("cube", "p", K.pbr("phs", (.98, .72, .50), .7, emit=(1, .6, .35), es=.10), PH, loc=(0, -.014, 0), scale=(.145, .005, .185), size=2)
-    e = elder((0, 0, 0), .12, 5)
+    e = O.bristle((0, 0, 0), .12, 5)
     e.parent, e.location, e.scale = PH, (0, -.022, -.17), (.12, .02, .12)
 
     def anim(t, lt, u):
@@ -233,7 +206,7 @@ def s_secret(S, T):
     q = random.Random(9)
     TR = []
     for i, (x, y) in enumerate(((1.10, 1.10), (-.35, 2.5), (2.75, 2.2), (-2.9, 2.0), (1.3, 4.4), (-1.8, 4.6), (4.2, 4.2), (-4.6, 4.3), (3.0, 6.6), (-.2, 7.0), (-3.6, 7.2), (6.0, 6.6))):
-        TR.append(elder((x, y, h(x, y)), 1.0 + .1 * q.random(), 5, .2 * (i > 0) * i))
+        TR.append(O.bristle((x, y, h(x, y)), 1.0 + .1 * q.random(), 5, .2 * (i > 0) * i))
     st = K.pbr("sta", (1, 1, 1), .5, emit=(.9, .95, 1), es=3.)
     for i in range(90):
         K.prim("ico_sphere", "st", st, None, loc=(q.uniform(-22, 22), 38, q.uniform(6, 22)), subdivisions=1, radius=q.uniform(.03, .09))
