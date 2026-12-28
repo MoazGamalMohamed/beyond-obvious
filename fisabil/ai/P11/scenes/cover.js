@@ -1,4 +1,4 @@
-// cover.js: the cover of the video (engine/poster.js): a machine with an empty mind and the number it will say first
+// cover.js: the cover of the video (engine/poster.js): a model that has learned nothing and the first loss we know in advance, ln V
 import * as B from 'board'; import { K, A, M, put, rrect, dot, line } from 'board';
 export function poster(o = {}) { const g = B.g, q = { ty: 300, ...o }, over = f => { g.save(); g.shadowColor = 'rgba(4,8,18,.95)'; g.shadowBlur = 26 * g.getTransform().a; f(); f(); g.restore(); f(); };
   { const G = g.createRadialGradient(960, 700, 60, 960, 620, 1400); G.addColorStop(0, '#3d4a66'); G.addColorStop(.5, '#1f2740'); G.addColorStop(1, '#0a0e1a'); g.fillStyle = G; g.fillRect(0, 0, 1920, 1080); }

@@ -2,6 +2,8 @@
 import * as B from 'board'; import { setChain, wr, fade, pop } from 'kit'; import { K, A, M, put, q, at, on, line, dot, ring, rrect, poly, alpha, cl, lerp, num, group } from 'board'; import SIM from 'sim';
 export * from '../../L25/scenes/kit.js';
 export { SIM };
+// a die: the random choice of the next token by its probability (sampling); was in Lecture 24's kit
+export const die = (x, y, s, n, r = 0) => group(x, y, s, () => { const g = B.g; g.save(); g.rotate(r); rrect(-60, -60, 120, 120, 22, '#f3efe0', { s: '#22303a', w: 5 }); const D = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, 1], [-1, 1], [1, -1]], 5: [[-1, -1], [1, 1], [-1, 1], [1, -1], [0, 0]], 6: [[-1, -1], [1, 1], [-1, 1], [1, -1], [-1, 0], [1, 0]] }[n]; D.forEach(([a, b]) => dot(a * 31, b * 31, 11, '#22303a')); g.restore(); });
 setChain([A`الحرارة باليد`, A`العملة`, A`النواة`, A`القناع`, A`العدّ`, A`النابض`]);
 export const AN = K.y, HOT = K.o, OLDC = '#8fa3ad', NEWC = K.g, LO = K.c;
 // the head of a problem: its number in a gold disc and its name
