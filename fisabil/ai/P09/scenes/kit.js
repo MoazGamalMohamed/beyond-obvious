@@ -1,10 +1,10 @@
-// kit.js: problem video 9. Its chain of six problems and the drawings its pages share (memory, truth and answers = gold, past = blue, surprise and message = orange, table = violet, right = green, wrong = red)
+// kit.js: problem video 9. Its chain of six problems and the drawings its pages share (state, true values and answers = gold, context = blue, surprise and gradient = orange, counting model = violet, right = green, wrong = red)
 import * as B from 'board'; import { setChain, wr, fade, pop } from 'kit'; import { K, A, M, put, q, at, on, line, dot, ring, rrect, poly, alpha, cl, lerp, num, group } from 'board'; import SIM from 'sim';
 export * from '../../L19/scenes/kit.js';
 export { cell, loop, valley, ball, V } from '../../L18/scenes/kit.js';
 export { SIM };
 import { PAPER, INK } from '../../L19/scenes/kit.js';
-setChain([A`إلى قاع الوادي`, A`كم تعيش الرسالة؟`, A`كتاب من أربع كلمات`, A`كم تخسر الثقة؟`, A`كلمة على المسطرة`, A`كاتب أم ناسخ؟`]);
+setChain([A`إلى النقطة الثابتة`, A`كم يعيش التدرّج؟`, A`كتاب من أربع كلمات`, A`كم تخسر الثقة؟`, A`الترميز الحسابيّ`, A`كاتب أم ناسخ؟`]);
 export const AN = K.y, GO = K.g, MSG = K.o;
 // the head of a problem: its number in a gold disc and its name
 export const head = (n, m, id) => { const k = pop(id, 'w1', .5); if (k > 0) { dot(1790, 190, 52 * k, K.y); num(n, 1790, 215, 78 * k, { al: 'c', c: '#22303a' }); } wr(m, 1705, 215, 88, id, 'w2', { c: K.y }); };

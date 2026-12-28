@@ -1,17 +1,17 @@
 # Problem video 9 (Lectures 18 and 19), texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
-TITLE: كم تخسر الثقة؟ ستّ مسائل عن الذاكرة والكلمة التالية | الذكاء الاصطناعي من الصفر، مسائل 9
-TITLE (en): What does it cost to be sure? Six problems on memory and the next word | AI from Zero, Problems 9 (in Arabic)
+TITLE: كم تخسر الثقة؟ ستّ مسائل عن الشبكة التكراريّة والحرف التالي | الذكاء الاصطناعي من الصفر، مسائل 9
+TITLE (en): What does it cost to be sure? Six problems on recurrent networks | AI from Zero, Problems 9 (in Arabic)
 
-لاعب واثق تسعين من مئة، والعملة عادلة. كم يدفع؟ ستّ مسائل محلولة خطوة خطوة عن الشبكة التي تتذكّر، وعن لعبة الكلمة التالية، وكلّ جواب نفحصه بطريق ثانٍ.
+لاعب واثق تسعين من مئة، والعملة عادلة. كم يخسر؟ ستّ مسائل محلولة خطوة خطوة عن الشبكة التكراريّة (recurrent network) وحالتها الخفيّة، وعن النموذج اللغويّ الذي يتوقّع الحرف التالي، وكلّ جواب نفحصه بطريق ثانٍ.
 
 بعد كلّ سؤال أوقفوا الفيديو وجرّبوا وحدكم.
 
 المسائل:
-1. إلى قاع الوادي: أين تستقرّ ذاكرة عصبون واحد، وبأيّ سرعة؟ (fixed point, critical slowing down)
-2. كم تعيش الرسالة؟ 4 خطوات في الوادي، و135 خلف الباب (vanishing gradient, half-life)
-3. كتاب من أربع كلمات: جدول باليد، وكلمة لم نقرأها أرجح من كلمة قرأناها (Markov chain, bigram table)
-4. كم تخسر الثقة: لماذا الصدق أرخص (cross-entropy, relative entropy)
-5. كلمة على المسطرة: كلمة كاملة في بتّين (arithmetic coding)
+1. إلى النقطة الثابتة: أين تستقرّ الحالة الخفيّة لعصبون واحد، وبأيّ سرعة؟ (fixed point, critical slowing down)
+2. كم يعيش التدرّج؟ 4 خطوات بلا بوّابة، و135 مع البوّابة (vanishing gradient, gate, time constant, half-life)
+3. كتاب من أربع كلمات: نموذج عدّ باليد، وكلمة لم نقرأها أرجح من كلمة قرأناها (Markov chain, bigram model)
+4. كم تخسر الثقة؟ لماذا خسارة الاحتمال الصادق أقلّ (cross-entropy, relative entropy, proper scoring rule)
+5. الترميز الحسابيّ: كلمة كاملة في بتّين، وفكّ الترميز (arithmetic coding)
 6. كاتب أم ناسخ؟ برنامج من ثلاثة أسطر، ومسألة برمجة (n-gram text generation, overfitting)
 
 المحطّات:
@@ -24,16 +24,16 @@ TITLE (en): What does it cost to be sure? Six problems on memory and the next wo
 #الذكاء_الاصطناعي #تعلم_الآلة #الشبكات_العصبية
 
 === EN ===
-A player is ninety per cent sure, and the coin is fair. What does he pay? Six problems, solved step by step, on the network that remembers and on the game of the next word. Every answer is checked in a second way.
+A player is ninety per cent sure, and the coin is fair. How much does he lose? Six problems, solved step by step, on the recurrent network and its hidden state, and on the language model that predicts the next letter. Every answer is checked in a second way.
 
 After every question pause the video and try it yourself.
 
 The problems:
-1. Down to the bottom of the valley: where does the memory of one neuron settle, and how fast? (fixed point, critical slowing down)
-2. How long does the message live? 4 steps in the valley, 135 behind the door (vanishing gradient, half-life)
-3. A book of four words: a table by hand, and a word we never read that is likelier than one we did (Markov chain)
-4. The price of being sure: why honesty is cheaper (cross-entropy, relative entropy)
-5. A word on the ruler: a whole word in two bits (arithmetic coding)
+1. To the fixed point: where does the hidden state of one neuron settle, and how fast? (fixed point, critical slowing down)
+2. How long does the gradient live? 4 steps without a gate, 135 with the gate (vanishing gradient, gate, time constant, half-life)
+3. A book of four words: a counting model by hand, and a word we never read that is likelier than one we did (Markov chain)
+4. How much does confidence lose? Why the honest probability loses less (cross-entropy, relative entropy, proper scoring rule)
+5. Arithmetic coding: a whole word in two bits, and decoding
 6. Writer or copier? A program of three lines (n-gram text generation, overfitting)
 
 Chapters:
