@@ -1,4 +1,4 @@
-"""run_all.py: the whole computer part of Lecture 30 in one run: a library of the Arabic Wikipedia, the law of words, search by words, by arrows and by both, how much one arrow carries,
+"""run_all.py: the whole computer part of Lecture 30 in one run: a library of the Arabic Wikipedia, the law of words, search by words, by vectors and by both, how much one vector carries,
 a machine that learns to read, a machine that learns when to ask, the geometry of four numbers, figures, written notes.
    python run_all.py [OUT]            everything, about an hour and a half on four cores (430 MB of texts are brought once from their sources)
    python run_all.py [OUT] stored     no training: figures and notes from the full results kept in the folder results
@@ -29,12 +29,12 @@ if stored:
 else:
     DATA = os.path.abspath(os.environ.get('WIKI') or os.path.join(HERE, 'data')); all4 = {v: '4' for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS')}; LIB, VOC, NET = IN('lib.npz'), IN('lib_vocab.json'), IN('search.pt')
     run('the texts: Arabic Wikipedia and the questions of TyDi QA', (py, SIM('get.py'), DATA))
-    if not os.path.exists(DATA + '/arrows.npz'):                                                                    # the word arrows of Lecture 17, made again by its three programs
-        run('words and their numbers', (py, SIM('words.py'), DATA + '/0.parquet', DATA), env=all4); run('neighbours', (py, SIM('pairs.py'), DATA), env=all4); run('word arrows (Lecture 17)', (py, SIM('arrows.py'), DATA, DATA + '/arrows.npz', '300'), env=all4)
-    run('the library and its questions; one arrow for many facts; four numbers for all pairs; two readers; when to ask', (py, SIM('library.py'), DATA + '/0.parquet', DATA, LIB), (py, SIM('wall.py'), IN('wall.json')), (py, SIM('curve.py'), IN('curve.json')),
+    if not os.path.exists(DATA + '/vectors.npz'):                                                                    # the word vectors of Lecture 17, made again by its three programs
+        run('words and their numbers', (py, SIM('words.py'), DATA + '/0.parquet', DATA), env=all4); run('neighbours', (py, SIM('pairs.py'), DATA), env=all4); run('word vectors (Lecture 17)', (py, SIM('vectors.py'), DATA, DATA + '/vectors.npz', '300'), env=all4)
+    run('the library and its questions; one vector for many facts; four numbers for all pairs; two readers; when to ask', (py, SIM('library.py'), DATA + '/0.parquet', DATA, LIB), (py, SIM('wall.py'), IN('wall.json')), (py, SIM('curve.py'), IN('curve.json')),
         *[(py, SIM('reader.py'), IN('reader_%d.json' % L), L) for L in (1, 2)], *[(py, SIM('calls.py'), IN('calls_%d.json' % s), s) for s in range(WORLDS)])
     json.dump({**J('reader_1'), **J('reader_2')}, open(IN('reader.json'), 'w')); json.dump(dict(seeds=[J('calls_%d' % s) for s in range(WORLDS)]), open(IN('calls.json'), 'w'))
-    run('the law of words', (py, SIM('law.py'), LIB, IN('law.json'))); run('search by words, by arrows, by both', (py, SIM('search.py'), LIB, VOC, DATA + '/arrows.npz', DATA + '/vocab.json', IN('search.json')), env=all4)
+    run('the law of words', (py, SIM('law.py'), LIB, IN('law.json'))); run('search by words, by vectors, by both', (py, SIM('search.py'), LIB, VOC, DATA + '/vectors.npz', DATA + '/vocab.json', IN('search.json')), env=all4)
     run('every question in the whole library; longer and longer pieces', (py, SIM('ranks.py'), LIB, VOC, NET, DATA, IN('ranks.json')), (py, SIM('merge.py'), LIB, VOC, NET, IN('merge.json')))
 run('figures', (py, os.path.join(HERE, 'notes', 'figs.py'), OUT, OUT))
 if shutil.which('xelatex'):

@@ -1,9 +1,9 @@
 """curve.py OUT.json : Lecture 30, notes. Four numbers per page are enough to find every PAIR of pages, but the margin is tiny.
-Page a of n sits at the angle t = 2 pi a / n; its arrow is (cos t, sin t, cos 2t, sin 2t) / sqrt 2. The question for the pages {a, b} is the arrow of the numbers of
+Page a of n sits at the angle t = 2 pi a / n; its vector is (cos t, sin t, cos 2t, sin 2t) / sqrt 2. The question for the pages {a, b} is the vector of the numbers of
 g(t) = -(1 - cos(t - ta)) (1 - cos(t - tb)): zero at the two pages, negative everywhere else. All pairs are checked: do the two pages win, and by how much?
-Theory: the smallest margin is about 0.086 (2 pi / n)^4. Then every number of every arrow gets a noise of spread e: how many pairs are still found?"""
+Theory: the smallest margin is about 0.086 (2 pi / n)^4. Then every number of every vector gets a noise of spread e: how many pairs are still found?"""
 import json, sys, numpy as np
-G = np.random.default_rng(0); arrows = lambda t: np.stack([np.cos(t), np.sin(t), np.cos(2 * t), np.sin(2 * t)], -1) / 2 ** .5
+G = np.random.default_rng(0); vectors = lambda t: np.stack([np.cos(t), np.sin(t), np.cos(2 * t), np.sin(2 * t)], -1) / 2 ** .5
 
 
 def questions(ta, tb):
@@ -12,7 +12,7 @@ def questions(ta, tb):
 
 
 def check(n, noise=0., most=200000):
-    t = 2 * np.pi * np.arange(n) / n; P = arrows(t) + noise * G.normal(size=(n, 4)); a, b = np.triu_indices(n, 1)
+    t = 2 * np.pi * np.arange(n) / n; P = vectors(t) + noise * G.normal(size=(n, 4)); a, b = np.triu_indices(n, 1)
     if len(a) > most: k = G.choice(len(a), most, replace=False); a, b = a[k], b[k]
     low, ok = np.inf, 0
     for i in range(0, len(a), 20000):

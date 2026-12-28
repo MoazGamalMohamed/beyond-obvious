@@ -1,4 +1,4 @@
-# Lecture 18: a network with a memory, and why it forgets (code)
+# Lecture 18: a recurrent network, and why it forgets (code)
 
 One command makes every number, every figure and the written notes:
 
@@ -11,12 +11,12 @@ Needed: Python 3 with numpy, torch, matplotlib. No graphics card, no data to dow
 
 | File | What it does | Numbers to change |
 |---|---|---|
-| sim/cells.py | the two networks written out: plain, and with a gate; Adam; the slope cut to length 1 | d, where the gate starts (`shut`), size of W at the start |
-| sim/recall.py | the key, T empty letters, the question | T, steps, number of keys K |
-| sim/latch.py | one neuron that hears itself: resting places, slope, largest push, life with noise, the loop | w, size of the noise |
+| sim/cells.py | the two networks written out: plain, and with a gate; Adam; gradient clipping to length 1 | d, where the gate starts (`shut`), size of W at the start |
+| sim/recall.py | the first letter, T letters without meaning, the question | T, steps, number of first letters K |
+| sim/latch.py | one recurrent neuron: fixed points, derivative, largest constant input, life with noise, the hysteresis loop | w, size of the noise |
 | sim/slope.py | length of dL/dh(t) along the text, with a check against the definition | T |
-| sim/gate.py | a marked number to keep; the doors opened | T, d |
-| sim/bag.py | n digits read and said again by one memory of d numbers | n, d, steps |
+| sim/gate.py | a marked number to keep; the values of the gate z | T, d |
+| sim/bag.py | n digits read and said again by one hidden state of d numbers | n, d, steps |
 | sim/problems.py | numbers of the solved problems, found by running, not from the formulas | |
 | notes/figs.py | the figures | colours, ranges |
 | notes/notes.tex | the written lecture with all proofs and solutions | |
@@ -25,11 +25,11 @@ Needed: Python 3 with numpy, torch, matplotlib. No graphics card, no data to dow
 
 | Check | Program | Expected |
 |---|---|---|
-| slope of one neuron at rest, w = 2 | .1664 | w (1 - h h) = .1664 |
-| largest push, w = 2 and 1.25 | .5328, .0778 | theorem 3: .5328, .0778 |
+| derivative of one neuron at its stable fixed point, w = 2 | .1664 | w (1 - h h) = .1664 |
+| largest constant input, w = 2 and 1.25 | .5328, .0778 | theorem 3: .5328, .0778 |
 | dL/dh against the definition | equal to three digits | equal |
-| key after 20 empty letters, plain | 12 % | guessing is 12.5 % |
-| key after 100 empty letters, with a gate | 100 % | |
+| first letter after 20 letters, plain | 12 % | guessing is 12.5 % |
+| first letter after 100 letters, with a gate | 100 % | |
 | marked number: plain, always 0, with a gate | .585, .577, .007 | |
 
 Times are for one core.

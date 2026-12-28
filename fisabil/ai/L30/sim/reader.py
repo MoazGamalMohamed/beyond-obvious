@@ -1,9 +1,9 @@
 """reader.py OUT.json [FLOORS, for example 12] : Lecture 30, part 1. A machine that knows nobody, and reads.
 The page: m = 8 people, each a name and then a month of birth; then the mark «؟» and one of the names. The machine must say the month.
-The arrow of a name is drawn by lot and never trained, and the months are drawn again for every page: nothing can be learned by heart, only reading can be learned.
+The vector of a name is drawn by lot and never trained, and the months are drawn again for every page: nothing can be learned by heart, only reading can be learned.
 Lecture 29 taught us to begin with the short road: the training pages have up to 2 people, then up to 4 when 95 of 100 answers are right, then up to 8. After the page come 8 questions about names drawn from it.
 The test page always has 8 people and one question.
-Test: names that were never seen. With one floor and with two. (Two are needed: first every month must take the arrow of the name before it, then the question can look for its own name.)
+Test: names that were never seen. With one floor and with two. (Two are needed: first every month must take the vector of the name before it, then the question can look for its own name.)
 Then the library is exchanged: a world of 4000 people in two editions, all months drawn again; the machine is asked with pages of one edition or the other."""
 import json, math, sys, time, torch, torch.nn.functional as F
 from fractions import Fraction
@@ -26,7 +26,7 @@ def lesson(B, n):
 
 
 def clocks(T, d):
-    """the table of places of Lecture 21: d/2 clock hands of different speed, together an arrow as long as that of a word; one place back = every hand turned back by its own angle"""
+    """the table of places of Lecture 21: d/2 clock hands of different speed, together a vector as long as that of a word; one place back = every hand turned back by its own angle"""
     p = torch.arange(T)[:, None] * 100. ** (-torch.arange(d // 2) / (d // 2 - 1)); return torch.stack([p.sin(), p.cos()], 2).flatten(1) * .02 * math.sqrt(2)
 
 

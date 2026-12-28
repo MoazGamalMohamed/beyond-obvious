@@ -1,5 +1,5 @@
-"""gate.py OUT.json : the door watched at work. T = 40 numbers by lot between -1 and 1; one of them, at a place by lot in the first ten, carries a mark. At the end: what was the marked number? A number between -1 and 1 cannot be held by two valleys: somebody has to keep it as it is.
-Error = root mean square distance on 1000 new texts; saying always 0 gives .577. Then the doors z are opened: at the mark, and at all other letters after it."""
+"""gate.py OUT.json : the gate z watched at work. T = 40 numbers by lot between -1 and 1; one of them, at a place by lot in the first ten, carries a mark. At the end: what was the marked number? A number between -1 and 1 cannot be held by two valleys: somebody has to keep it as it is.
+Error = root mean square distance on 1000 new texts; saying always 0 gives .577. Then the values of z are read: at the mark, and at all other letters after it."""
 import json, sys, time
 import torch
 from cells import Net

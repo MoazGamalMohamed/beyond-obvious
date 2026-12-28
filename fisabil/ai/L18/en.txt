@@ -1,65 +1,74 @@
 1|The cat that the boy saw, in the garden of the house, behind the old wall: "hungry" as we say it of a he, or "hungry" as we say it of a she?
-2|Of a she! You did not think. A word from the beginning of the sentence waited in your memory until you needed it.
-3|Let us ask a machine something easier. We give it a letter, then letters that mean nothing, then we ask: what was the first letter?
-4|With five empty letters it is never wrong. With twenty, after four thousand lessons, it answers like someone who throws dice!
-5|Stranger still: we trained a network on ten letters, then gave it sixty. And it remembered! So it can remember, but it cannot learn to.
-6|So we have three questions. How does a network remember?
-7|Why does it not learn to remember?
+2|The feminine one! You did not have to think. A word from the beginning of the sentence waited in your memory until you needed it.
+3|Let us test a network with an easier question. We give it a letter, then letters without meaning, then we ask: what was the first letter?
+4|After five letters without meaning all the answers are right. After twenty letters, and four thousand training steps: one right answer in every eight. Like a random choice!
+5|Stranger still: we trained a network on ten letters, then gave it sixty. It was right ninety-three times in a hundred! So the network is able to keep the letter, but training on long texts does not reach such weights.
+6|So we have three questions. How does a network keep what it has read?
+7|And why is it hard for it to learn this?
 8|And how do we repair it? And is the repair enough?
-101|What do we want now? To read a sentence whose length we do not know, and the order matters.
-102|Our old networks have a fixed number of inputs. And sentences grow and shrink.
-103|So here is the trick: neurons that hear themselves. They read one word, together with what is left in their memory from before. This is called a recurrent network.
-104|This is its equation. The new memory equals the hyperbolic tangent of three terms: the old memory times its weights, plus the word times its weights, plus the bias.
-105|The hyperbolic tangent is a curve that squeezes every number between minus one and one. So the memory cannot grow without limit.
-106|To understand it, we spread it out in time. One copy for every word, with the same weights in all the copies. So it is a deep network, and its depth is the length of the text!
-107|Does it see order? One, then minus one: a negative memory. Minus one, then one: a positive one. The bag says zero both times, and the memory sees the difference.
-201|What do we want now? The smallest memory possible. One neuron that keeps one answer: yes, or no.
-202|It hears only itself, through one weight. Where does it settle? Where the curve meets the line: what comes out equals what went in.
-203|If the weight is smaller than one, there is one meeting, at zero. Tell it what you like, it will forget.
-204|If it is larger than one, two valleys appear: one for yes, and one for no. The ball stays where we put it. This is a memory!
-205|A physicist knows this equation. It is the magnet! Every spin hears the mean of its neighbours. And a weight of one is the
-206|But the empty letters push the ball. How much can it bear? With a weight of one and a quarter: a small push. With a weight of two: seven times that.
-207|So the deep valley is safer. A question. Why don't we dig the deepest valley, and be done?
-301|What do we want now? That the network finds its weights by itself. But the error shows at the end of the text, and its cause is at the beginning.
-302|So the message walks back step by step. At every step it is multiplied by the slope of the curve. This is the chain rule.
-308|The weight is one, and it worked at every step. So its slope is the sum of what arrives at every step. That is how we summed over the places of the patch, and here we sum over the moments. It is called backpropagation through time.
-303|At the bottom of the valley, with a weight of two, the slope is only a sixth. After ten steps less than one part in fifty million of the message is left.
-304|What does a small slope mean? Move the ball a little and it returns to the bottom. So the end does not feel the beginning.
-305|Stop here. What protects the memory from noise is the very thing that erases the message! The valley cannot tell a push of noise from a push of learning.
-306|Bengio and two colleagues proved this in 1994. And we know the name:
-307|We measured it in our network before it learned. Every six steps back, the message became two hundred times smaller or more. After twenty steps: nothing.
-309|There is another side. We multiplied by a factor smaller than one, and it vanished. What if it were one and a tenth? After a hundred steps the message grows more than thirteen thousand times! This is the exploding gradient.
-310|The explosion is the lesser evil. We see it at once, and the remedy is easy: if the message grows too long, we shorten it and keep its direction. The vanishing is silent. We cannot enlarge news that never arrived.
-401|What do we want now? A memory that changes only when we want it to.
-402|Imagine a notebook in a room with a door. Door shut: the notebook stays as it is. Door open: we write something new in it.
-403|So the equation: the new memory equals one minus the opening, times the old, plus the opening, times the new. A weighted average, nothing more.
-404|And who opens the door? A neuron! It reads the word and the memory, and says a number between zero and one. It learns like all the others. Its name is
-405|And the message that walks back? Now it is multiplied by one minus the opening. If the door is shut it returns whole. No valley to erase it, but a level road.
-406|We repeat the same experiment. Twenty letters, forty, a hundred! The old network throws dice, and the one with the door is never wrong.
-407|We looked at the doors after learning. They were not shut! The network left them ajar, a fifth of the way. And this is enough: a narrow door, a slow forgetting.
-408|The first who built such a road were Hochreiter and Schmidhuber, in 1997. Its name is
-409|And this is its form as we know it today. Two memories: a long one that is kept, and a short one that everyone sees. And three gates: for forgetting, for writing, and for reading.
-410|The long one: the old times the gate of forgetting, plus the new times the gate of writing. It is a sum with no squeezing in it, so the message passes. And the short one is what the gate of reading lets out.
-411|And our one door? A special case: we forget as much as we write. This is the idea of its smaller sister. We chose it because it is enough to see the reason.
-501|What do we want now? To know how much it can carry. We read it a telephone number and say: repeat it.
-502|With sixteen numbers in its memory: two digits without a mistake. Four: wrong in one of every seven. Eight: wrong in half of them.
-503|A larger memory carries more, but it fills up too. And this is not only a flaw of learning. Let us prove it.
-504|The memory has a limited number of states, and there are more texts than that. So two texts must fall into one state. Then there is one answer for both, and one of the two is certainly wrong.
-505|This is the pigeonhole principle. One bag, in which we put two words, or a whole book!
-508|This is how networks began to translate, in 2014. One network reads the sentence and puts it in a single arrow; it is called the encoder. Another writes the translation from it; it is called the decoder. And they measured it: the longer the sentence, the worse the translation.
-506|And a second flaw: the queue. Word one thousand waits for the nine hundred and ninety-nine before it. Even if we owned a thousand computers.
-507|So what do you do, when you forget what stood at the top of the page?
+101|What do we want now? A network that reads a sentence whose length we do not know, and that knows the order of its words.
+102|The earlier networks have a fixed number of inputs. And the number of words changes from sentence to sentence.
+103|So we make the output of a layer return to it as an input. At every step it reads one word, together with its own output of the step before. This is called a recurrent neural network.
+153|This output is a vector that sums up what the network has read so far. It is called the hidden state.
+104|This is its equation. The new state equals the hyperbolic tangent of three terms: a matrix of weights times the previous state, plus another matrix times the vector of the word, plus the bias.
+105|And this is the curve of the hyperbolic tangent.
+155|It is an activation function whose values lie between minus one and one. So the state cannot grow without limit.
+106|To understand it, we draw it step after step. One copy for every word, and the same weights in all the copies, as in the convolutional network, but in time. So it is a deep network, and its depth is the number of words!
+107|Does it know the order? We try a single neuron. We give it one, then minus one: its state is negative. Minus one, then one: positive. The sum is zero both times, but the state differs. So the network knows the order.
+201|What do we want now? To understand how the state keeps something. We begin with the smallest example: one neuron that keeps one answer: yes, or no.
+202|Its only input is its previous output, times the weight. Where does it settle? Where the new output equals the previous output, that is, where the curve cuts this line. This is called a fixed point.
+203|If the weight is smaller than one, it has one fixed point, which is zero. So the state approaches zero at every step, from any start. This is forgetting.
+204|If it is larger than one, two stable fixed points appear: a positive one for yes, and a negative one for no. The state stays at the point on whose side it began. So the neuron keeps the answer!
+254|We know a picture of this motion: every step of it is a step of gradient descent, on a function that has two minima. It is called a double well.
+205|A physicist knows this equation. It is the equation of the magnet in mean-field theory! Every spin is affected by the average of the rest. And the weight corresponds to the Curie temperature divided by the temperature.
+255|Below the Curie temperature the magnet stays magnetized without an external field. Like the neuron whose weight is larger than one.
+206|But the letters without meaning also enter the neuron. What is the largest constant input that does not change the answer it keeps? If the weight is one and a quarter: 0.08. If it is two: about seven times that.
+207|So the larger the weight, the better the answer is kept against noise. A question: why don't we choose a large weight, then, and be done?
+301|What do we want now? That the network finds its weights by gradient descent. But the loss is computed at the end of the text, and its cause is at the beginning.
+302|So the backward pass returns from the last step to the first. At every step we multiply by the derivative of the state with respect to the previous state. It is the weight, times the derivative of the hyperbolic tangent. This is the chain rule.
+308|The same weight enters every step. So the derivative with respect to it is the sum of what we compute at all the steps. In the convolutional network we summed over the places, and here we sum over time. It is called backpropagation through time.
+303|At the fixed point, with a weight of two, this derivative is only a sixth. So after ten steps about one part in sixty million of the gradient is left.
+304|The meaning of a small derivative: if we change the state a little, it returns to the fixed point. So a small change at the beginning hardly changes the end.
+305|Stop here. The return to the fixed point is what protects the state from noise. And it is the same thing that makes the gradient vanish! So the better the network keeps, the harder it is for it to learn.
+306|Bengio and two colleagues proved this in 1994. And the name comes from Lecture 12: the vanishing gradient.
+307|We measured it in our network before the training. Every six steps back, the length of the gradient vector became two hundred times smaller or more. So after twenty steps about one part in a hundred million is left.
+309|There is an opposite case. If the factor is larger than one, the gradient grows at every step. If it is 1.1, it grows after a hundred steps more than thirteen thousand times! This is called the exploding gradient.
+310|Its remedy is easy. If the length of the gradient vector exceeds a limit that we choose, we shrink it until it equals this limit, and keep its direction. It is called gradient clipping.
+360|For the vanishing, enlarging is no help. The share of the distant words in the sum is very small, and if we enlarge it, the share of the near words grows with it.
+401|What do we want now? A state that changes only when an important word comes.
+402|Imagine a door in front of the state. If it is shut, the previous state stays as it is. If it is open, a new value takes its place.
+403|The equation: the new state equals one minus z, times the previous state, plus z times the new value. And z is a number between zero and one. So this is a weighted average.
+404|And who computes z? Another neuron! It reads the word and the previous state, and its activation function is the sigmoid. It learns its weights like the others. It is called a gate.
+405|And the backward pass? The factor now has a new term: one minus z. If z is close to zero, we multiply by a number close to one. So the gradient does not vanish.
+406|We repeat the same experiment. Twenty letters, forty, a hundred! The first network is like a random choice, and the network with a gate is never wrong.
+407|We computed the mean of z after the training: 0.2. So the gate is not completely shut, but the factor is now about eight tenths, not a sixth. This is enough for the gradient to reach the beginning of the text.
+408|The first who built such a network were Hochreiter and Schmidhuber, in 1997. Its name is
+409|And this is its form today. It has two vectors: the cell state, which keeps, and the hidden state, which is the output. And three gates: the forget gate, the input gate, and the output gate.
+410|The cell state: the previous one times the forget gate, plus the new value times the input gate. The factor in the backward pass is the forget gate itself, so the gradient does not vanish if the gate is close to one. And the output is what the output gate lets through.
+411|Our network with one gate is a special case: its forget gate is one minus its input gate. This is the idea of the gated recurrent unit, of 2014.
+501|What do we want now? To know how much one vector can carry. The network reads digits, then writes them in the same order.
+502|A hidden state of sixteen numbers. Two digits: not a single mistake. Four digits: wrong in one of every seven. Eight: wrong in half of them.
+503|A state of sixty-four numbers carries more, but its error also grows as the digits increase. And training is not the only reason. Let us prove it.
+504|The computer stores the state in a limited number of bits, so the number of its values is limited. The long texts are more numerous. So two texts must give one state. Then the answer is the same for both, and one of the two is certainly wrong.
+505|This is the pigeonhole principle.
+555|The length of the vector is fixed, whether the network has read two words or a whole book! This problem is called
+508|This is how networks began to translate, in 2014. One network reads the sentence and puts it in one vector; it is called the encoder.
+558|Another writes the translation from it; it is called the decoder.
+559|And they measured its quality: the longer the sentence, the worse the translation.
+506|The second problem: the steps come one after another. Word one thousand waits for nine hundred and ninety-nine steps before it, even if we owned a thousand computers.
+507|And you, what do you do if you forget what stood at the top of the page?
 601|This is the whole board. We return to our three questions.
-602|How does a network remember? It hears itself. Two valleys, and a ball that stays where it was put.
-603|Why does it not learn this? Because the valley that keeps the memory erases the message.
-604|How do we repair it? With a door. A level road for the message, and a neuron that decides when to write. And the bag stays small.
-605|The thread that joins them: keeping is not enough. The news of the error must reach its place.
-606|We open the ledger of debts. How does it remember the order: paid. A new debt: how does it look back, without carrying everything?
-607|Close your notebook now. Three questions from memory.
-608|The first: when does one neuron become a memory? And what has it to do with the magnet?
-609|The second: why can a safe memory and a message that arrives not live together?
-610|The third: what gets lost, if there are more texts than states?
-611|If you answered in your own words, the lecture is yours. If you stumbled, you know which minute to return to.
-612|In the file of the lecture are all the proofs, problems with solutions, and the program of both networks from scratch.
-613|In the next lecture, a single game: what is the next word? From this alone, the machine learns the language.
-614|Until then, if you forget something, do not be sad. Perhaps the door was only ajar. See you there.
+602|How does a network keep what it has read? Its hidden state returns to it as an input. And if the weight is larger than one, the state stays at a fixed point.
+603|And why is it hard for it to learn this? Because the return to the fixed point protects the state from noise, and makes the gradient vanish.
+604|And how do we repair it? With a gate, which makes the state a weighted average, so the gradient reaches the beginning of the text. But the length of the vector stays fixed.
+605|And the idea that joins all this: it is not enough that the network is able to keep something. The gradient must reach the step at which the keeping begins.
+606|And the ledger of debts. How does the network know the order of the words: paid. And a new debt: how does the network return to a distant word, without putting the whole text in one vector? For the twentieth.
+607|Answer from your memory. When does a single neuron keep an answer, yes or no?
+608|If its weight is larger than one. Then it has two stable fixed points, like the magnet below the Curie temperature.
+609|Why does the gradient vanish when the state is kept well?
+610|Because the derivative of the state with respect to the previous one is small at the fixed point. And we multiply by it at every step.
+611|And what does the gate change?
+612|It adds one minus z to this derivative. So if z is small, the derivative comes close to one.
+613|With the lecture comes its file: all the proofs, the program of both networks from scratch, and the problems with their solutions. Change the number of letters, and see when each network goes wrong.
+614|And in Lecture 19, a single question: what is the next word? From this question alone, the network learns the language.
+615|Until then, read a long sentence, and see: which word at its beginning did you need at its end? Goodbye.

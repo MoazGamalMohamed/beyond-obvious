@@ -1,5 +1,5 @@
 """gpt.py: the whole machine of Lecture 23, the architecture of GPT-2 (2019), written from the formulas. Every piece comes from an earlier lecture.
-   signs -> table of arrows + table of places -> L blocks (level, look BACK, add; level, think, add) -> level -> one score for every sign of the vocabulary
+   signs -> table of vectors + table of places -> L blocks (level, look BACK, add; level, think, add) -> level -> one score for every sign of the vocabulary
 The only new line is the cover: a word gives the score minus infinity to every word that comes after it."""
 import math, torch
 from torch import nn
@@ -23,13 +23,13 @@ class Block(nn.Module):
 
 
 class GPT(nn.Module):
-    """V = signs in the vocabulary, T = context window, d = length of an arrow, h = heads, L = floors"""
+    """V = signs in the vocabulary, T = context window, d = length of a vector, h = heads, L = floors"""
     def __init__(s, V, T, d, h, L, cover=True):
         super().__init__(); s.T = T; s.words, s.places = nn.Embedding(V, d), nn.Embedding(T, d); s.blocks = nn.ModuleList(Block(d, h, cover) for _ in range(L)); s.last = nn.LayerNorm(d)
         for n, p in s.named_parameters():
             if p.dim() == 2: nn.init.normal_(p, 0, .02 / math.sqrt(2 * L) if n.endswith(('look.o.weight', 'think.2.weight')) else .02)
             elif n.endswith('bias'): nn.init.zeros_(p)
-    def read(s, X): return s.last(X) @ s.words.weight.T            # the exit uses the table of the entrance: score = dot product with the arrow of every sign
+    def read(s, X): return s.last(X) @ s.words.weight.T            # the exit uses the table of the entrance: score = dot product with the vector of every sign
     def forward(s, x, floors=False, old=None):
         a = 0 if old is None else old[0][0].shape[2]; X = s.words(x) + s.places(torch.arange(a, a + x.shape[1], device=x.device)); H, new = [X], []
         for i, b in enumerate(s.blocks): X, c = b(X, None if old is None else old[i]); H.append(X); new.append(c)

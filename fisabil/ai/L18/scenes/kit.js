@@ -1,14 +1,14 @@
-// kit.js: Lecture 18's logic chain, its colours (memory = gold, letter = blue, message of the error = orange, door = green, wrong = red) and the drawings its pages share
+// kit.js: Lecture 18's logic chain, its colours (state = gold, input = blue, gradient = orange, gate = green, wrong = red) and the drawings its pages share
 import * as B from 'board'; import { setChain } from 'kit'; import { K, M, A, put, line, dot, ring, rrect, poly, group, alpha, arrow, lerp } from 'board'; import SIM from 'sim';
 export { wr, pop, fade, page, tick, cross } from 'kit'; export { SIM }; export { X, plot, curve, lot, PAPER, INK, card, say, dash } from '../../L17/scenes/kit.js';
 import { PAPER, INK, card, say, plot, curve } from '../../L17/scenes/kit.js';
-setChain([A`تسمع نفسها`, A`أصغر ذاكرة`, A`لماذا لا تتعلّم؟`, A`باب للذاكرة`, A`حقيبة واحدة`]);
+setChain([A`الشبكة التكراريّة`, A`عصبون يحفظ`, A`تلاشي التدرّج`, A`البوّابة`, A`متّجه واحد`]);
 export const ME = K.y, IN = K.c, MSG = K.o, DOOR = K.g, BAD = K.r, ID = K.s;
-// a neuron with the number it remembers: gold for +, blue for -, dark for 0
+// a neuron with its state: gold for +, blue for -, dark for 0
 export const cell = (x, y, r, v, k = 1, o = {}) => { if (k <= 0) return; group(x, y, Math.min(k, 1.1), () => { const u = Math.max(-1, Math.min(1, v)), m = (a, b) => Math.round(lerp(a, b, Math.abs(u))); dot(0, 0, r, u >= 0 ? `rgb(${m(27, 255)},${m(48, 209)},${m(58, 92)})` : `rgb(${m(27, 92)},${m(48, 195)},${m(58, 232)})`); ring(0, 0, r, { c: o.c || K.s, w: o.w || 6 }); }); };
 // an arrow that leaves a neuron on top and comes back to it
 export const loop = (x, y, r, p = 1, o = {}) => { const R = r * .95, P = []; for (let i = 0; i <= 50; i++) { const t = -.62 + (Math.PI + 1.24) * i / 50; P.push([x + R * Math.cos(t) * (o.f ? -1 : 1), y - r - R * .75 - R * Math.sin(t)]); } line(P, { c: o.c || ME, w: o.w || 11, p }); if (p >= .98) { const [a, b] = P[50], [c, d] = P[46], L = Math.hypot(a - c, b - d), u = (a - c) / L, v = (b - d) / L, h = o.h || 36; poly([[a + u * h * .8, b + v * h * .8], [a - v * h * .5, b + u * h * .5], [a + v * h * .5, b - u * h * .5]], o.c || ME); } };
-// the valleys of one neuron that hears itself: u = what it hears, u(next) = w tanh(u) + x, h = tanh(u). V'(u) = u - w tanh(u) - x: every step moves the ball down the slope of V
+// the double well of one recurrent neuron: u = its net input, u(next) = w tanh(u) + x, h = tanh(u). V'(u) = u - w tanh(u) - x: every step is a step of gradient descent on V with learning rate 1
 export const V = (u, w, x = 0) => u * u / 2 - w * Math.log(Math.cosh(u)) - x * u;
 // V drawn: middle x, zero of V at the height y, sx points for each unit of u, sy for each unit of V; returns the place of a point of the curve
 export const valley = (x, y, sx, sy, w, o = {}) => { const U = o.U ?? 3.2, at = u => [x + u * sx, y - V(u, w, o.x || 0) * sy], P = []; for (let i = 0; i <= 160; i++) P.push(at(-U + i / 80 * U)); line(P, { c: o.c || K.s, w: 10, p: o.p ?? 1, a: o.a ?? 1 }); return at; };

@@ -1,4 +1,4 @@
-"""arrows.py DIR OUT.npz [steps] : the game of the lecture. Every word gets an arrow W[w], and a second one C[c] for its work as a neighbour. One neuron sees a pair and says how likely it is that the pair came from the text:
+"""vectors.py DIR OUT.npz [steps] : the game of the lecture. Every word gets a vector W[w], and a second one C[c] for its work as a neighbour. One neuron sees a pair and says how likely it is that the pair came from the text:
 sigma(W[w] . C[c]). For every true pair k pairs are drawn by lot, the neighbour from the lot q. We do not draw them: the mean over all draws is known, so every step sees all pairs at once,
    loss = - sum over w, c of  N[w,c] ln sigma(x) + k N[w] q[c] ln sigma(-x),   x = W[w] . C[c],     slope with x = (N + k N q) sigma(x) - N"""
 import sys, time

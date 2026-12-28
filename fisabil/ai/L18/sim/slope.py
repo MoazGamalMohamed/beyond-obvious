@@ -1,4 +1,4 @@
-"""slope.py OUT.json : how much does the loss at the end still feel the memory at time t? Length of dL/dh(t), geometric mean over 200 sequences of 62 letters: for networks at the start (names with 0), and for networks that learned the short task (T = 10).
+"""slope.py OUT.json : how much does the loss at the end still depend on the hidden state at time t? Length of dL/dh(t), geometric mean over 200 sequences of 62 letters: for networks at the start (names with 0), and for networks that learned the short task (T = 10).
 Checked for one sequence against the definition: h(t) moved by a little, the rest of the text read again."""
 import json, sys
 import torch

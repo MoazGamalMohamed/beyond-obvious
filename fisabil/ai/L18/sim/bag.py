@@ -1,4 +1,4 @@
-"""bag.py OUT.json : one memory of d numbers for a whole text. n random digits are read, then the network says them again in the same order. How many can it carry? Share of right digits on 1000 new texts; guessing gives 1/10."""
+"""bag.py OUT.json : one hidden state of d numbers for a whole text. n random digits are read, then the network says them again in the same order. How many can it carry? Share of right digits on 1000 new texts; guessing gives 1/10."""
 import json, sys, time
 import torch
 from cells import Net

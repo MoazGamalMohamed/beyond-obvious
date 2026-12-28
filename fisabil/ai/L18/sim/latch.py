@@ -1,6 +1,6 @@
-"""latch.py OUT.json : the smallest memory: one neuron that hears itself, h -> tanh(w h + x). For w > 1 it holds one bit: h = +h* or -h*. Two numbers for every w:
-   slope = d h(t+1) / d h(t) at rest, what is left of the learning message after each step back;   push = the steady push x that just turns the bit over (found by trying, no formula).
-And with random pushes: how long does a bit live?"""
+"""latch.py OUT.json : the smallest example: one neuron whose output returns to it, h -> tanh(w h + x). For w > 1 it holds one bit: h = +h* or -h*. Two numbers for every w:
+   slope = d h(t+1) / d h(t) at the stable fixed point: the factor of the gradient for each step back;   push = the largest constant input x that does not turn the bit over (found by trying, no formula).
+And with random inputs: how long does a bit live?"""
 import json, sys
 import numpy as np
 R = dict(w=[], rest=[], slope=[], push=[]); f = lambda h, w, x=0.: np.tanh(w * h + x)

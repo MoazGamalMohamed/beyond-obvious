@@ -1,7 +1,7 @@
-"""cells.py: the two networks of the lecture, written out. Symbols as on the board: x(t) what is read, h(t) the memory, W memory to memory, U letter to memory, b bias, z(t) the gate, g(t) the new content.
+"""cells.py: the two networks of the lecture, written out. Symbols as on the board: x(t) what is read, h(t) the hidden state, W state to state, U letter to state, b bias, z(t) the gate, g(t) the new value.
    plain:   h(t) = tanh(W h(t-1) + U x(t) + b)
    gated:   z(t) = sigma(Wz h(t-1) + Uz x(t) + bz),  g(t) = tanh(W h(t-1) + U x(t) + b),  h(t) = (1 - z(t)) h(t-1) + z(t) g(t)
-A letter enters as a lamp (one-hot), so U x is a row of a table."""
+A letter enters as a one-hot vector, so U x is one column of the matrix U, stored here as a row."""
 import os
 import torch
 torch.set_num_threads(int(os.environ.get('THREADS', 1)))
@@ -21,7 +21,7 @@ class Net:
         z = torch.sigmoid(h @ s.Wz + s.Uz[x] + s.bz); s.z = z; return (1 - z) * h + z * g
 
     def read(s, X, keep=False):
-        """X: letters, one row for each sequence. Returns the last memory (and all of them)"""
+        """X: letters, one row for each sequence. Returns the last hidden state (and all of them)"""
         h = torch.zeros(len(X), s.d); H = [h]
         for t in range(X.shape[1]):
             h = s.step(h, X[:, t])
@@ -31,7 +31,7 @@ class Net:
     def answer(s, h): return h @ s.V + s.a
 
     def learn(s, loss, eta=.003, clip=1.):
-        """one step of Adam (Lecture 14), the slope cut to length 1 when it is longer (Lecture 14)"""
+        """one step of Adam (Lecture 14), the gradient clipped to length 1 when it is longer (Lecture 14)"""
         G = torch.autograd.grad(loss, s.P); n = torch.sqrt(sum((g * g).sum() for g in G)); c = min(1., clip / (float(n) + 1e-12)); s.t += 1
         with torch.no_grad():
             for p, g, m, v in zip(s.P, G, s.m, s.v): m.mul_(.9).add_(.1 * c * g); v.mul_(.999).add_(.001 * (c * g) ** 2); p -= eta * (m / (1 - .9 ** s.t)) / (torch.sqrt(v / (1 - .999 ** s.t)) + 1e-8)

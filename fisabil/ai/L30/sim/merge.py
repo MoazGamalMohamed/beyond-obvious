@@ -1,6 +1,6 @@
 """merge.py LIB.npz VOCAB.json SEARCH.pt OUT.json : Lecture 30, part 3. The same library, cut into longer and longer pieces.
-B = 4096 pieces, each made of m pages (m = 1, 2, 4 ... 64): the page that answers the question and m - 1 pages by lot, or m pages by lot. A piece has one arrow: the direction of the sum of the arrows of its pages.
-How often is the right piece the first of the 4096? By arrows, and by words (BM25 of the joined text)."""
+B = 4096 pieces, each made of m pages (m = 1, 2, 4 ... 64): the page that answers the question and m - 1 pages by lot, or m pages by lot. A piece has one vector: the direction of the sum of the vectors of its pages.
+How often is the right piece the first of the 4096? By vectors, and by words (BM25 of the joined text)."""
 import json, sys, numpy as np, torch, scipy.sparse as sp, torch.nn.functional as F
 G = np.random.default_rng(5); D = np.load(sys.argv[1]); W, S, QW, QS, gold, ntr = (D[k] for k in ('words', 'start', 'qwords', 'qstart', 'gold', 'n_train')); ntr = int(ntr); M, V = len(S) - 1, len(json.load(open(sys.argv[2])))
 z = torch.load(sys.argv[3]); P = z['P'].numpy(); f = z['f']; test = np.arange(ntr, len(gold)); tg = np.unique(gold[test]); B, MS = 4096, (1, 2, 4, 8, 16, 32, 64)

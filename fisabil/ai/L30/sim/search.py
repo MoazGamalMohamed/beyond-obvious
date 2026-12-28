@@ -1,7 +1,7 @@
-"""search.py LIB.npz WORDS.json ARROWS.npz VOCAB17.json OUT.json : Lecture 30, parts 2 and 3. Real questions in Arabic, the right page among N pages: found by words, by arrows, by both.
+"""search.py LIB.npz WORDS.json ARROWS.npz VOCAB17.json OUT.json : Lecture 30, parts 2 and 3. Real questions in Arabic, the right page among N pages: found by words, by vectors, by both.
 words : the score of a page is the sum, over the words that it shares with the question, of the surprise ln((N - n + 1/2)/(n + 1/2) + 1) of the word, times a factor that grows slowly with repeats and is smaller on long pages (BM25, k1 = 0.9, b = 0.4)
-arrows: every word has an arrow of 100 numbers (those of Lecture 17); the arrow of a text is the direction of the sum of its words' arrows, each with a weight; score = dot product.
-        The word arrows, their weights and one table for questions and one for pages are then trained on the 14 805 training questions: 256 questions and their 256 pages at a time, and the loss is the
+vectors: every word has a vector of 100 numbers (those of Lecture 17); the vector of a text is the direction of the sum of its words' vectors, each with a weight; score = dot product.
+        The word vectors, their weights and one table for questions and one for pages are then trained on the 14 805 training questions: 256 questions and their 256 pages at a time, and the loss is the
         surprise of the right page among the 256 (the loss of DPR, Karpukhin et al. 2020; the softmax of Lecture 13).
 Test: 921 questions that were not used."""
 import json, sys, time
@@ -34,7 +34,7 @@ def find(score, name):
 
 
 out = dict(N=NS, questions=len(test)); out['sum'] = find(lambda q: by_words(U, q), 'sum'); out['words'] = find(lambda q: by_words(Y, q), 'words')
-# ---- arrows
+# ---- vectors
 Z = np.load(sys.argv[3])['W']; v17 = json.load(open(sys.argv[4])); d = Z.shape[1]; E0 = np.zeros((V, d), np.float32); c0 = np.zeros(V); ix = {w: i for i, w in enumerate(first)}
 sid = {}
 for i, w in enumerate(first): sid[stem(w)] = i
@@ -42,7 +42,7 @@ Zu = Z / np.linalg.norm(Z, axis=1, keepdims=True)
 for i, w in enumerate(v17['words']):
     s = sid.get(stem(w.translate(str.maketrans('أإآٱ', 'اااا'))))
     if s is not None: c = v17['count'][i]; E0[s] += c * Zu[i]; c0[s] += c
-has = c0 > 0; E0[has] /= c0[has, None]; E0[~has] = G.normal(0, .3 / d ** .5, ((~has).sum(), d)); print('word stems with an arrow from Lecture 17:', int(has.sum()), flush=True)
+has = c0 > 0; E0[has] /= c0[has, None]; E0[~has] = G.normal(0, .3 / d ** .5, ((~has).sum(), d)); print('word stems with a vector from Lecture 17:', int(has.sum()), flush=True)
 
 
 class Two(torch.nn.Module):
