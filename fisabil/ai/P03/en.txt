@@ -54,7 +54,7 @@
 409|We check on paper. We open the bracket and differentiate: twice the input times the weight, plus the bias. Twelve and one: thirteen.
 410|And we check with the checker, by hand. We raise the weight by a tenth, then lower it by a tenth. The two results differ by two and six tenths. Over a fifth: thirteen.
 411|What this number means: if the weight grows by one hundredth, the result grows by about thirteen hundredths.
-412|The lesson: whoever came in by two doors answers for both. Whoever forgets a door finds seven or six.
+412|The lesson: if a number enters two operations, add up its impact from both. Whoever forgets one of them finds seven or six.
 501|The fifth problem can be drunk. A jug with six spoons of sugar and three glasses of water. The sweetness is the sugar over the water: two.
 502|What is the impact of the sugar on the sweetness? And the impact of the water?
 503|Then multiply each impact by its number, and add. Zero always comes out. Why? Pause and try.
@@ -64,7 +64,8 @@
 507|Now we add. A third times six: two. Minus two thirds times three: minus two. The sum is zero.
 508|It is no accident. Double the sugar and the water together. The jug is bigger, and the taste is the same!
 509|Every mixture is a point. The mixtures with the same taste lie on one ray from zero. Walking along the ray changes nothing.
-510|The change is the gradient dotted with the step. So the dot product of the gradient with the arrow of the ray is zero: a right angle. And this is our very sum!
+510|The change is the dot product of the gradient with the step vector.
+560|And the dot product of the gradient with the vector along the ray is zero: a right angle. This is our very sum!
 511|Physicists love this: every symmetry forces an equation. Here it is useful too. We write division into the machine and add. If zero does not come out, the rule has a mistake.
 512|The lesson: if the problem has a symmetry, you have a free checker.
 601|The last problem, by computer. A pendulum swings and fades. Twenty-five measurements in six seconds, made by the computer, with noise added.
@@ -76,10 +77,10 @@
 606|And the checker? The two numbers agree to the eighth decimal.
 607|Then we descend, from omega one and a half. The wave squeezes, settles, and passes through the points. Only sixteen steps!
 608|And the parameters: three tenths, and two. These are the numbers we made the measurements with. It heard the pendulum!
-609|We get greedy and start from five. After two hundred steps the curve is asleep. The error hardly moves. Has the learning stopped?
+609|We get greedy and start from five. After two hundred steps the curve has become flat. The error hardly changes. Has the learning stopped?
 610|We ask the gradient. It is about a hundred times smaller, but it is not zero. So we are not at the bottom of the valley. We are on a plateau.
-611|How did we get there? The machine found a quick gain: to be silent. Whoever swings at the wrong time makes a larger error than one who keeps still.
-612|So it raised the fading. And when the curve goes silent, the impact of omega weakens with it. So it walks very slowly.
+611|How did we get there? The descent found a quick way to make the error smaller: to let the whole curve fade. A curve that swings at the wrong time makes a larger error than a flat curve.
+612|So c grew, and the curve became flat. Then the derivative with respect to omega becomes very small, and omega changes very slowly.
 613|We wait. Three hundred. Four hundred. Then it suddenly falls into the valley, and finds the same two numbers!
 614|And if we had started from ten? Sixteen thousand steps. But look at the points: one period is about three seconds, so omega is about two. From there five steps are enough.
 615|The lesson: when learning goes quiet, ask: is this the bottom of the valley, or a plateau? And choose your start with your mind.

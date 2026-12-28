@@ -11,11 +11,12 @@
 10|Third: how do we build a machine that does this by itself? And how do we know it makes no mistake?
 11|At the end we open that student's thesis. In it, in typescript, is the line that trains every large model today.
 101|What do we want now? One name for everything that enters our machine and comes out of it.
-102|One number. Then a list of numbers, the vector. Then a table, the matrix. And what comes after the table?
+102|One number. Then a list of numbers, the vector. Then a table of numbers, the matrix.
+152|And what comes after the matrix?
 103|A stack of tables. A hundred pictures, each with twenty-eight rows and twenty-eight columns. The name that covers them all: a tensor.
 104|Every tensor has a shape. And every place in the shape has a meaning: which picture? Which row? Which column?
 105|A warning for those who studied physics. There a tensor is more than a table: when we turn the axes, its numbers change by a known rule. Here it is only a table of numbers.
-106|Why do we collect numbers like this? Because one operation then works on the whole stack. A hundred pictures times the table of weights: one line of the program.
+106|Why do we collect numbers like this? Because one operation then works on the whole stack. A hundred pictures times the matrix of weights: one line of the program.
 107|A hundred rows by three columns, times three by five. Out comes a hundred by five. Every picture got five answers.
 201|What do we want now? To open any calculation and see what it is made of.
 202|Take a small neuron. One input times a weight, plus the bias, minus the target, all squared. This is the error.
@@ -40,7 +41,7 @@
 310|Did you notice? One walk backward, and we have the impact of all of them: the weight, the bias, the input and the target.
 311|What if we use the same number twice? Then two arrows leave its circle, to two circles.
 312|We move it a little. The first child moves and the second child moves. The result changes by the impact of the first times its motion, plus the impact of the second times its motion.
-313|This is our dot product from Lecture 4: the gradient dotted with the step. We divide by the step and reach the rule.
+313|This is our dot product from Lecture 4: the gradient dotted with the step vector. We divide by the step and reach the rule.
 314|The impact of a circle: the sum over its children of the impact of the child, times what the arrow to it passes on. That is the whole equation.
 315|It has one condition: we never compute the impact of a circle before we know the impact of all its children. So we walk along the row from the last to the first. Which was to be proved.
 316|The name of this way: reverse mode.
@@ -49,7 +50,7 @@
 319|Now the second question. Why is it cheaper? We count the operations.
 320|Every addition or multiplication on the way forward is one operation. On the way back, each of the two inputs needs one multiplication and one addition. That is four.
 321|One and four: five. So all the derivatives, together with the result, cost at most five runs. Whatever the number of parameters! This is the cheap gradient principle.
-322|Why does backward win? Because the parameters are a billion and the error is one number. Whoever starts from the parameters starts a billion times. Whoever starts from the error starts once.
+322|Why does reverse mode win? Because the parameters are a billion and the error is one number. Whoever starts from the parameters starts a billion times. Whoever starts from the error starts once.
 323|The cost is paid elsewhere. On the way back, multiplication needs the numbers of the way forward, so we must keep them all. We gain time and pay with memory.
 401|What do we want now? A machine that draws the graph by itself, then goes back through it by itself.
 402|The trick is beautiful. We let every number remember three things: its value, its parents, and how it returns the impact to them.
@@ -58,9 +59,9 @@
 405|And this is the way back. We put the circles in a row. We set all impacts to zero, and the impact of the last one to one.
 406|Then we walk from the end. Every number returns to its parents their shares, and we add. Look at the plus sign: it is our sum over the children.
 407|That is all! It is called automatic differentiation. Not an approximation with a small step, and not algebra that grows on paper. Real numbers and the chain rule.
-408|What is left are the tables. We multiply the table of pictures by the table of weights. What is the impact of one weight?
+408|What is left are the matrices. We multiply the matrix of pictures by the matrix of weights. What is the impact of one weight?
 409|One weight touches all the pictures. In each picture it multiplies its pixel and enters the answer. So it has as many children as there are pictures.
-410|So we sum over the pictures: the pixel times the impact of the answer. This is a product of two matrices! The transposed table of pictures, times the impact of the answers.
+410|So we sum over the pictures: the pixel times the impact of the answer. This is a product of two matrices! The transposed matrix of pictures, times the impact of the answers.
 411|And the shape is a witness. Three by a hundred, times a hundred by five: three by five. Exactly the shape of the weights. Every weight has its impact.
 412|One last rule, a surprising one. If we copied the bias to a hundred pictures on the way forward, on the way back we add a hundred impacts. A copy comes back as a sum, and a sum comes back as a copy.
 413|A question. We ask the machine to go back twice, and forget to set the impacts to zero. What do we find?
@@ -75,7 +76,7 @@
 508|Eight hundred steps with short numbers. Twenty-seven thousand operations, and each one rounds. We write down the error of every one of them.
 509|Then we walk backward once, and know the impact of every operation on the final weather. And we sum: the impact times the error.
 510|Out comes nine and a third millionths. We repeat the calculation with long numbers to see the true error. The same number, to four digits!
-511|Twenty-seven thousand suspects and one trial. And each of them learned their share of the responsibility.
+511|Twenty-seven thousand rounding errors, and one backward pass. And we know the impact of each of them on the last answer.
 601|What do we want now? Something that looks nothing like a neuron. Our machine does not know what a network is. It knows only addition and multiplication.
 602|A ball, and a basket six metres away. We have two parameters: the speed forward and the speed upward.
 603|On the way there is air that resists, by the square of the speed. So there is no ready formula for the answer. We compute the flight step by step, a hundred and twenty steps.
@@ -95,7 +96,7 @@
 617|He was not alone. Others found it before him and after him, in chemistry, weather and networks. A good idea is born more than once.
 701|This is the whole board. We return to our three questions.
 702|What is any calculation made of? Small operations in a graph, and each operation knows its own derivative.
-703|Why backward? Because the error is one and the parameters are many. We start where there is one.
+703|And why reverse mode? Because the error is one number and the parameters are many. We start from the one number.
 704|How do we build it? Every number remembers its parents, then we walk from the end and add. And we check before we trust.
 705|One question ties them together: who is responsible? Nobody knows the whole answer. But each one knows its neighbour, and that is enough.
 706|The ledger of debts. Today we paid the debt of the derivatives that the computer finds by itself. The chain in a deep network remains, for Lecture 12.

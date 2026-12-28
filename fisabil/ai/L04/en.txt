@@ -5,7 +5,7 @@
 5|There was no longer a way to anything better. And yet the bacteria set off in straight lines, as if they had found the right direction!
 6|This is the photograph of their paths. At the top the tricked ones, in the middle those that nobody tricked. So what does this cell really feel?
 7|And we have a puzzle like it. A machine that makes many mistakes, with seven hundred and eighty-five parameters. Which parameter do we change? And which way?
-57|A parameter is a number that we turn like a knob, and the answer of the machine changes.
+57|A parameter is a number that we change, and the answer of the machine changes with it.
 8|It is like standing on a mountain in fog. We look for the valley and see only the ground under our feet.
 9|We shall ask three questions. The first: if I change one parameter a little, how much does the output change?
 10|The second: with many parameters, where is the steepest direction? And the third: how does a cell know it, when it does not know where it is?
@@ -23,12 +23,12 @@
 111|Now take a magnifying glass. Enlarge the curve at one point, then again, then again. It becomes a line! And the derivative is the slope of this line.
 112|Let us write this as an equation. The new output: the old one, plus the derivative times the step, plus a small remainder.
 113|How small? For the square it is the step squared. If the step shrinks a hundred times, the remainder shrinks ten thousand times. So it disappears first.
-114|And the meaning is great: every smooth machine, seen from very close, becomes a linear machine. A table with one number in it, the derivative!
+114|
 115|We need three rules. The first: the derivative of a sum is the sum of the derivatives. And a constant factor comes out as it is.
 116|The second is for products. Both sides of a rectangle grow a little, so the area gains two strips, and a small corner that we neglect. Each strip: the growth of one side times the other side.
 117|The third is the most important. The output of one machine enters another, like gears. The first multiplies the step by its derivative, then the second multiplies it by its own.
 118|So the two derivatives multiply. Because of this line alone can deep networks learn. Its name is the chain rule.
-119|And you know it from Lecture 3: for two linear machines in a row we multiply their tables. Here the table is a single number.
+119|
 120|A question. We multiply a number by three, subtract six, then square. What is the derivative of all this at five?
 121|The inner machine gives nine, and its derivative is three. The square at nine has the derivative eighteen. Three times eighteen: fifty-four.
 201|What do we want now? To go down to the lowest place, knowing only the slope under our feet.
@@ -47,11 +47,11 @@
 301|What do we want now? Two parameters instead of one. The output is now a height above a map. What does slope mean here?
 302|We hold the second parameter fixed and move only the first. Now we are back to what we know. This is the partial derivative.
 303|An example: the first squared, plus twice the second squared. The first partial derivative is twice the first, the second is four times the second. At one and one: two and four.
-304|We put them in an arrow. This arrow is the gradient. Its symbol is a triangle turned upside down, called nabla.
+304|We put them in a vector, and draw it as an arrow.
 305|Now we move in both directions together. We walk first with the first parameter, then with the second. Each time: the derivative times the step.
-306|So the whole change is two times the first step, plus four times the second. Do you see it? It is a dot product! The gradient with the arrow of the step.
-307|In other words: the gradient is a row of a table. A smooth machine is linear from close up, and the gradient is its table.
-308|So the slope in some direction is the gradient dotted with an arrow of length one. This is the directional derivative.
+306|
+307|
+308|
 309|And from Lecture 3 we know its value: the length of the gradient times the cosine of the angle. Everything about the slope lies in one angle.
 310|Let us test it. We measure the slope around the point in twenty-four directions. Here are the measured points, exactly on the cosine curve.
 311|From this curve we read three results. The first: the largest slope is at the angle zero. So the gradient points to the steepest climb, and its length is how steep that is.
@@ -61,13 +61,13 @@
 315|And this is a walker in the fog. At every step he measures the gradient under his feet and walks against it. He never saw the valley, and yet he arrived.
 316|But take care: the arrow does not point to the valley! It points to the steepest descent here. That is why the path bends, and why we must ask again after every step.
 317|A question. The gradient is two and four. In which direction do we walk, to keep our height as it is?
-318|Along an arrow whose dot product with the gradient is zero. For example two and minus one: four minus four. Or exactly the opposite.
+318|
 319|And this is the page we promised. Cauchy, 1847. He wants the orbit of a body in the sky, and he has six unknowns.
 320|He says: take the steps to be minus theta times the derivatives. Then the output falls by theta times the sum of their squares. It is our own line!
 321|Then he says: repeat, and the value becomes smaller and smaller. Six numbers for him, billions for us, and the line is the same. Its name is gradient descent.
 401|What do we want now? We return to the drop. The bacterium has no map, and it cannot measure the gradient. But it swims.
 402|We call the concentration of the food c. The cell moves, so the concentration around it changes with time. How much does it change in a second?
-403|The place changes with time, and the concentration changes with the place. Two machines in a row! So the answer: the gradient dotted with the velocity.
+403|
 404|So it needs no map. It is enough to remember what was a little while ago. If the food grows with time, the cell is swimming uphill.
 405|The rest is a simple rule. More food? Keep going. Less? Tumble quickly, and try another direction, by chance.
 406|The name of this sense: chemotaxis.
@@ -78,7 +78,7 @@
 411|With the sense: after a single minute, ninety-five of every hundred are on the side of the food. One derivative, and a little chance!
 412|And the tricked one? It tumbles once in five seconds instead of once a second. Straight paths that lead nowhere. Just as in the photograph.
 413|So shall we teach the machine this way? Try a direction by chance: if it is better we stay, if not we go back.
-414|With two parameters, no harm. But remember: in many dimensions random arrows are almost perpendicular. So most directions neither climb nor descend.
+414|
 415|With seven hundred and eighty-five parameters, the slope in a random direction is about thirty-five times weaker than the gradient. And the more parameters, the worse it gets.
 501|What do we want now? We want a single neuron to go down in the fog. It sees the picture of a digit and says: two, or three?
 502|And we have a problem. The neuron of Lecture 1 says yes or no. So the number of its mistakes is a staircase: flat, then a jump. And the derivative on a stair is zero!
@@ -112,3 +112,5 @@
 614|With the lecture comes its file: all the proofs, the programs, and the problems with their solutions.
 615|In the next video we solve problems on matrices and gradients, line by line. Then we enter the lab and learn a language in which you talk to the computer.
 616|Until then, if you lose your way in the fog, ask the ground under your feet. Until we meet.
+
+354|This vector is the gradient. Its sign is an upside-down triangle, called nabla.
