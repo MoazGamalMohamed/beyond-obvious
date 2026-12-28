@@ -1,0 +1,74 @@
+1|Welcome to the eleventh problem session. Seven problems from Lectures 21 and 22.
+2|The method is the same: we write what we know, then what we want, then we solve, then we doubt the answer.
+3|The first three are about sheets: when do two opposite streets stay on the edge? When does a bridge open a gap between them? And can zero and zero give one?
+4|The last four are about a crystal: we count its signs, read its face, calculate the resistance of the face, and then learn why a star appears on it!
+5|After each question, pause the video and try it on your own.
+101|Problem 1. We roll a sheet into a tube and slowly raise the flux through it, from zero to half a flux quantum. We look at the energies of its end. Are there two streets on the edge of the sheet that cannot be removed?
+102|We know from the last session: at zero and at one half, the energies come in pairs, Kramers pairs. We also know the number nu: we count the lines that cross the middle of the gap. One if the count is odd, zero if it is even. Its name:
+9102|the Z2 invariant.
+103|Question: at zero flux there is one pair in the gap. We raise the flux: one partner climbs to the upper band, and the other goes down to the lower one. What is nu?
+104|One. Put the horizontal line wherever you like in the gap. Above the pair the rising line crosses it, below the pair the falling line does. Once!
+105|Question: and if both partners climb together?
+106|Zero. Above the pair there are two crossings, and below it none at all. Both numbers are even.
+107|So at zero flux we see no difference between the two materials: each has one pair. The difference appears only when we reach half a quantum.
+108|We ask the computer. Two materials, and we change the end of the tube at random twelve times. In the first, one line always crosses the middle. In the second: zero or two.
+201|Problem 2. An edge has two streets, and their energy lines meet. The speed on the first is four times the speed on the second. Between them is a bridge of strength 10 millielectronvolts. What happens where they meet?
+202|We know the energies of two coupled states: the average, plus or minus the square root of a sum of two squares. The first is the square of half the difference, and the second is the square of the strength of the bridge.
+203|Question: if both streets go in the same direction, does the bridge open a gap?
+204|No, however strong it is! Both slopes are positive, so each line keeps rising and passes through every energy. The electron moves between the two streets and never comes back.
+205|Question: and if they are opposite, how wide is the gap?
+206|With equal speeds the width would be twice the strength of the bridge: twenty. But the slopes differ: the lowest point of the upper branch and the highest point of the lower one are not at the same momentum. So the gap is narrower.
+207|We multiply by the square root of the product of the two speeds and divide by their average. That gives four fifths of twenty: sixteen.
+208|The physical meaning: to return, an electron needs a street that leads back. A Hall edge is protected because it has no street in the other direction. The helical edge does have an opposite street, and only time reversal protects it.
+209|We ask the computer: the Schrödinger equation, and a bridge 100 nanometers long. In the same direction, everyone crosses. In opposite directions, everyone whose energy lies in the gap returns.
+301|Problem 3. In the lecture we saw that one and one make zero. Now we have two identical sheets, each with nu equal to zero. Can the answer for both together become one?
+302|We know the short way: a sheet has four points that time reversal does not change. Each level has a sign there, plus or minus. Its name is parity:
+9302|the parity eigenvalue.
+303|The sheet has two levels. The upper one is round, its energy is m and its sign is plus. The lower one has two lobes, its energy is minus m and its sign is minus. Now we put a bridge of strength t between the sheets.
+304|Each level splits into two: a sum and a difference. Inversion swaps the two sheets. So the sign of the sum does not change, and the sign of the difference flips.
+305|Question: we slowly make the bridge stronger. When does an occupied level cross an empty one?
+306|When the bridge equals m. The round difference level comes down, the other difference level goes up, and they change places. And their signs are different!
+307|This happens only at the center of the Brillouin zone. At the other three points the distance between the levels is much larger than the bridge. So exactly one sign has flipped, and the answer has become one!
+308|Were we wrong to add, then? No. Adding is correct as long as the gap stays open. Here it closed and then opened again. In the laboratory a helical edge was made from two layers, neither of which has one alone.
+309|We ask the computer. The gap closes at t equal to m. Before that there is nothing on the edge of the strip. After it, two lines cross the gap!
+401|Problem 4. The crystal has eight points, with a sign at each. We choose the signs at random. What is the probability that the crystal is a strong topological insulator?
+402|We know the rule: multiply the eight signs. If the result is minus, the crystal is strong, and every face of it has surface states.
+403|Question: how many patterns of signs are possible? And how many of them are strong?
+404|Two choices for each point: 256. If we flip one sign, the product flips too. So each strong crystal has one partner that is not strong. Exactly half of them are strong!
+405|Question: we start with an ordinary crystal whose signs are all minus. How many signs must we flip to make it strong?
+406|One, or three: an odd number, at any place. In bismuth selenide one sign flips, at the center.
+407|And if we flip two signs, one above the other? The lower slice has one, and the upper slice has one. Both are odd, as if we had stacked odd sheets on top of each other. This is the weak topological insulator.
+408|We ask the computer. It counted all patterns and found one half. Then it took 24 random crystals and followed the positions of the packets in them. It agreed with the signs in every one!
+501|Problem 5. The face of a crystal was measured at an energy inside the gap. Two rings appeared: one around the center and one around the corner. These lines are called
+9501|the Fermi contour.
+502|We take a quarter of the Brillouin zone. Its corners are four points that time reversal does not change. We know that its sides are the edges of slices, and that the number of crossings is odd if the slice is odd.
+503|Question: how many times does the contour cross each side? And is the crystal strong?
+504|Once. So all four sides are odd. A strong crystal needs two opposite sides that differ. So it is not strong!
+505|But it is not ordinary either. Four of its slices are odd. It is weak.
+506|Question: a third, small ring appeared, which does not surround any corner. Does the answer change?
+507|No. It crosses a side only an even number of times. It can also shrink and disappear if we change the atoms of the face. The first two rings are protected by the inside of the crystal.
+508|We ask the computer. We built a crystal whose sign flips at two points, cut it, and calculated the energies of its face. The two rings appeared! And four of the six slices are odd.
+601|Problem 6. A surface state is not scattered straight back. Is its resistance zero, then? And if it is not zero, how much smaller is it?
+602|We know from the lecture: the probability that the electron turns by an angle beta contains the squared cosine of half of beta. So one half to the side, and zero straight back.
+603|Not all turns count the same for the resistance. A small one loses only a little of the forward momentum, and a large one loses much of it. So the weight of each turn is one minus the cosine of beta.
+604|Question: we take impurities much smaller than the wavelength. We compare with an ordinary electron that has the same speed and turns to all directions equally. What is the ratio of the two resistances?
+605|We add the weight times the probability over all angles. For the ordinary electron it is one. For the surface state it is half the average of the squared sine, and that average is one half. So the ratio is one quarter!
+606|So forbidding the straight return does not make the resistance zero. It removes the turns that count most, and weakens the ones close to them.
+607|Question: and if the impurities are larger than the wavelength?
+608|Then everyone turns only a little, and hardly any electron of either kind is scattered back. So the ratio approaches one, and the difference between them is lost.
+609|We ask the computer. It solves the Boltzmann equation for all directions together. The ratio starts at one quarter for small impurities, and then approaches one.
+701|Problem 7. On the face of bismuth telluride, the Fermi contour is a circle at low energy. As the energy rises, it becomes a star with six tips! But the symmetry of the face is threefold. Where do the six come from?
+702|We know the equation of the cone: the speed, times the momentum, times two of the spin matrices, sigma x and sigma y. We are looking for a third term, with sigma z. So let us ask symmetry: what does it allow?
+703|Question: time reversal flips the momentum and flips sigma z. Can the factor in front of sigma z be a constant? Or the momentum? Or its square?
+704|Neither the constant nor the square: the power must be odd. The first power does not work, because the face does not change when we turn it by a third of a circle, and a vector does. So the first allowed term is the cube of the momentum times the cosine of three times its angle.
+705|The direction of sigma z is perpendicular to the other two, so we add the squares. And the square of a cosine does not tell plus from minus. So the three became six!
+706|Question: the energy is a quarter of an electronvolt. In which direction is the tip? And what is its momentum?
+707|Where the cosine is zero. There only the cone is left, so we divide the energy by the speed: about one per nanometer. In the other direction the third term adds energy, so a momentum of eight tenths is enough.
+708|Does this term open a gap at the tip of the cone? No. The momentum there is zero, so the term is zero too. The physical meaning: away from the center, the spin leaves the plane of the face a little, first up, then down. Liang Fu found this in 2009.
+709|We ask the computer. We did not give it the third term. We gave it only the symmetry, and all terms up to the third power. It found a single term with sigma z: our own term!
+801|Seven problems. What do we take with us? Three habits.
+802|The first: we do not ask how many, but even or odd. That is how we read the tube, the eight signs and the two rings.
+803|The second: before adding we ask whether the gap has closed. If it has, zero and zero can give one.
+804|The third: we ask symmetry before we calculate. It wrote the third term for us and gave us the star.
+805|The notes of the two lectures have twelve more problems, with their solutions.
+806|In the next session: two points that disappear only when they meet, and two fields, electric and magnetic, that carry electrons between them. Try, make mistakes, then try again.
