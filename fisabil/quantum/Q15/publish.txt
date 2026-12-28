@@ -1,0 +1,50 @@
+# Lecture 15, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: تحويل فورييه الكمّيّ | الحوسبة الكمّيّة من الصفر، المحاضرة 15
+TITLE (en): The quantum Fourier transform | Quantum Computing, Lecture 15
+
+واحد، وثلاثة، وخمسة، وسبعة: أربعة أعداد بينها خطوة ثابتة. وضع الباحثون ثلاثة أيونات في تراكب هذه الأعداد. وإذا قسناها وجدنا عددًا واحدًا، لا يخبرنا بالخطوة. لكنّهم أداروا الأيونات بنبضات ليزر قبل القياس، فظهرت الخطوة. فماذا فعلت النبضات؟
+
+ملفّ المحاضرة، وفيه البراهين كلّها وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/quantum-computing/15/
+
+هذه المحاضرة الخامسة عشرة من مقرّر كامل في الحوسبة الكمّيّة (quantum computing)، بالعربية الفصحى، من فوتون واحد إلى حدود البحث. نشرح كلّ كلمة في مكانها، وكلّ معادلة ومعناها الفيزيائيّ: نبني تحويل فورييه الكمّيّ (quantum Fourier transform) من أسهم تدور، ونعرف أين تظهر الذرى، ولماذا يشبه ذلك شبكة انعراج (diffraction grating). ثمّ نبني دارته من جدول الضرب الذي تعلّمناه في المدرسة، ونقارنه بتحويل فورييه السريع (fast Fourier transform) في هواتفنا. وأخيرًا نقيس الكيوبتات مبكّرًا، فلا نحتاج إلى أيّ بوّابة بينها. وهذا التحويل في قلب خوارزميّة شور، التي نصل إليها في المحاضرة 17.
+
+ما تحتاج إليه: المحاضرتان الثالثة عشرة والرابعة عشرة.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+J. Chiaverini et al., Science 308, 997 (2005)
+R. B. Griffiths, C.-S. Niu, Phys. Rev. Lett. 76, 3228 (1996)
+E. Bäumer et al., Phys. Rev. Lett. 133, 150602 (2024)
+D. Coppersmith, IBM Research Report RC19642 (1994), arXiv:quant-ph/0201067
+
+البرنامج الأوّل يتابع الدارة بوّابة بوّابة ويقارنها بالجمع المباشر، ثمّ يجرّب دوالّ عشوائيّة تتكرّر. والثاني يشغل ثلاثة أيونات مع الأخطاء المنشورة. ثمّ نقارن النتائج بقوانين السبّورة وبالتجربة. المصيدة والأيونات في المشاهد مرسومة، وليست صورًا، وأحجامها ليست بمقياس واحد.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #تحويل_فورييه #فيزياء_الكم
+
+=== EN ===
+One, three, five and seven: four numbers with a fixed step between them. Researchers put three ions in a superposition of these numbers. If we measure them, we find one number, and it does not tell us the step. But they turned the ions with laser pulses before the measurement, and the step appeared. What did the pulses do?
+
+The file of the lecture, with all proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/quantum-computing/15/
+
+This is the fifteenth lecture of a full course on quantum computing in standard Arabic with English captions, from one photon to the edge of research. Every word is explained where it first appears, and every equation with its physical meaning: we build the quantum Fourier transform from arrows that turn, learn where the peaks appear, and why this is like a diffraction grating. Then we build its circuit from the multiplication table that we learned at school, and compare it with the fast Fourier transform in our phones. At the end we measure the qubits early, and need no gate between them. This transform is at the heart of Shor's algorithm, which we reach in Lecture 17.
+
+What you need: Lectures 13 and 14.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+J. Chiaverini et al., Science 308, 997 (2005)
+R. B. Griffiths, C.-S. Niu, Phys. Rev. Lett. 76, 3228 (1996)
+E. Bäumer et al., Phys. Rev. Lett. 133, 150602 (2024)
+D. Coppersmith, IBM Research Report RC19642 (1994), arXiv:quant-ph/0201067
+
+The first program follows the circuit gate by gate and compares it with the direct sum, then tries random functions that repeat. The second one runs three ions with the published errors. Then we compare the results with the laws on the board and with the experiment. The trap and the ions are drawn, they are not pictures, and their sizes are not to one scale.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #quantumfouriertransform #algorithms

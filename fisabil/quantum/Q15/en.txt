@@ -1,0 +1,93 @@
+1|In 2005, researchers in the American city of Boulder held three ions in vacuum. Each ion is a qubit: if it is one, it shines under the laser, and if it is zero, it stays dark.
+2|Three bits write eight numbers, from zero to seven. The researchers put the ions in a superposition of four of them: one, three, five and seven. So the step between them is two.
+3|If we measure now, we find one number of the four, five for example. And the number five alone tells us nothing about the step.
+4|But the researchers did not measure directly. They turned the ions with laser pulses, and then measured. The outcome was zero or four, in about nine of every ten runs!
+5|Then they tried two numbers only: three and seven. So the step is now four. And four outcomes appeared: zero, two, four and six. The step became larger, and the outcomes came closer together!
+6|This is the riddle of today: how did the pulses reveal the step, when it is not in any single number?
+7|There is another strange thing in the experiment. This transform usually needs a gate between every two ions. But the researchers carried it out without any gate between two ions!
+8|Our road has nine stations. We write the problem of the step, then build a transform that sees it, and learn where the peaks appear. Then we see what happens when the step does not fit the number of numbers.
+9|After that we build the circuit from the multiplication table, count its gates, and then do without most of them. At the end we return to the ions, and to the computer.
+101|What do we want now? We want to write the problem precisely.
+102|In the previous lecture we added the secret to the input without carry, and found the partner. Today we use ordinary addition. Each time the input grows by a fixed step, the value of the function comes back. We call this step r.
+103|It is like wallpaper: the same drawing comes back after a fixed distance. The usual name of this step is the period.
+9103|The period.
+104|Repetition is everywhere: in waves, in crystals, and in numbers too. In Lecture 17 we will see that factoring a large number comes down to finding a step like this.
+105|We begin as we did with Simon. A superposition of all inputs, then the box once, then we measure the register of the value. Only the inputs that give this value are left.
+106|With Simon, two inputs were left. Today a long row is left: a first input, then we add r again and again. The first input is the start. It is random, and changes in every run.
+107|Pause the video and think. We measured the input directly in two runs, and found five, then eleven. Is the step six?
+108|We do not know. The start changed between the two runs, so the difference does not come from the step alone. We need a measurement that does not depend on the start, and shows only the step.
+201|What do we want now? We want to build a transform that reveals the repetition.
+202|The Hadamard gate gives each input a sign: plus or minus. That is, the arrow of the amplitude stays as it is, or turns by half a turn. This is enough for two partners. The long row needs smaller angles.
+203|So we let the arrow turn little by little. Every outcome y has a fixed speed of rotation: each time the input grows by one, the arrow turns by y eighths of a turn.
+204|For the outcome one, an eighth of a turn. For the outcome two, a quarter. And for the outcome four, half a turn, so the old signs come back: plus, minus, plus, minus.
+205|This is the equation: the input x goes to every outcome y, with an arrow of the same length. Its angle is x times y, divided by the number of all numbers, in turns.
+206|Then we add the arrows that arrive at the same outcome, and find its amplitude. This is called the quantum Fourier transform.
+9206|The quantum Fourier transform.
+207|It is like a prism. Mixed light enters the prism, and each colour leaves at its own place. Each outcome y is like a colour: its probability is large if the amplitudes repeat with its frequency.
+208|And what if we had one qubit? There are two numbers, and the angle is zero or half a turn. So Hadamard is the Fourier transform of one qubit!
+301|What do we want now? We want to know which outcomes appear. We begin with a step that divides the number of numbers without remainder.
+302|In the row, the input grows by r each time. So the arrow turns by a fixed angle between each input and the next: r times y, divided by the number of numbers.
+303|If this angle is a number of full turns, every arrow comes back to the direction of the arrow before it. So all arrows add up.
+304|If it is not a number of full turns, the arrows spread around the circle and cancel each other, so their sum is zero.
+305|So only the multiples of the number of numbers over r appear. This is the most important equation of today. We call each of these outcomes a peak.
+306|Back to the ions. Eight over two is four, so zero and four appear. Eight over four is two, so zero, two, four and six appear. This is what the researchers found!
+307|And where did the start go? It turns all arrows together by the same angle. This is a global phase, which does not change the probability.
+308|Its physical meaning: the light used to pass through two slits, and now it passes through a row of slits. This is a diffraction grating.
+9308|A diffraction grating.
+309|The closer the slits, the farther apart the bright fringes. The more slits there are, the sharper the fringes. And if we move the whole grating, the fringes stay where they are.
+401|What do we want now? We want to know what happens when the division does not give a whole number.
+402|The researchers tried a step close to three. Eight over three is two and two thirds. But the outcome is always a whole number.
+403|So we take the nearest outcome, which is three. The arrows do not coincide exactly. They open a little, like a fan. But their sum stays large.
+404|How much of it is left? In the worst case the peak falls halfway between two outcomes. Then the arrows open over half a turn. We put each arrow at the head of the one before it. They draw half a circle, and their sum is the diameter.
+405|The diameter over half of the circumference is two over pi. Its square is about four tenths. So the probability of the nearest outcome is never less than forty percent of the probability of the peak.
+406|If we add qubits, the precision grows. With ten qubits we have more than a thousand numbers. The error stays one half at most, and one half out of a thousand is a very small error.
+407|Pause the video and think. If the outcome is zero, what do we learn from it about the step?
+408|We learn nothing, because zero is a peak for every step. So we repeat the experiment. Every other outcome gives us a fraction, with the step in its denominator. In Lecture 17 we will see how to extract it.
+501|What do we want now? We want to build this transform from gates.
+502|In the angle there is a product: x times y. So we multiply as we learned at school: every bit of x with every bit of y. With three bits we have a table of nine cells.
+503|The first bit has the value four, the second two, the third one. In each cell we multiply the two values, then divide by eight. This gives the angle in turns.
+504|Three cells contain full turns. A full turn brings the arrow back to its place, so we drop them.
+505|Three cells contain half a turn. If the two bits are one and one, a minus sign appears. This is the Hadamard gate!
+506|In the three cells that are left: a quarter, a quarter, and an eighth. Here the arrow turns by a small angle if the two bits are one and one. This is called the controlled phase gate.
+9506|The controlled phase gate.
+507|So the whole circuit has six gates: three Hadamard gates and three phase gates. All of them came out of the multiplication table!
+508|And note the order. The first bit of x meets the last bit of y in half a turn. So the first qubit gives us the last bit of the outcome. That is why we read the bits in reversed order.
+601|What do we want now? We want to count the gates.
+602|With n qubits, the number of gates is n times n plus one, over two. For forty qubits this is eight hundred and twenty gates.
+603|The ordinary computer has a famous method called the fast Fourier transform. Here it needs more than forty million million operations!
+9603|The fast Fourier transform.
+604|Pause the video and think. In our phones, this fast transform analyses sound and pictures. Can we put the quantum transform in its place?
+605|No. The fast transform gives us all the amplitudes. With the quantum one, a measurement gives us a single number. So it is useful when a few outcomes are enough, as in finding the step.
+606|We can also leave out gates. Most of the angles in the large table are very small: a thousandth of a turn, or a millionth.
+607|Don Coppersmith showed in 1994 that leaving them out does only little harm. The number of gates is then close to the number of qubits times a small number.
+701|What do we want now? We want to understand how the researchers did without the gates between the ions.
+702|Look at the first qubit. After Hadamard, no gate changes its bit. It only controls the angles of the other qubits, and then we measure it at the end.
+703|So why wait? We measure it now. If the outcome is one, we turn the arrow of the second qubit by a quarter of a turn. If it is zero, we leave it as it is.
+704|The gate between two qubits has become a pulse on one qubit, and an ordinary computer decides it. This is called the semiclassical Fourier transform.
+9704|The semiclassical Fourier transform.
+705|The probabilities do not change. The phase gate does not flip the bit of the controlling qubit. So measuring before it gives the same as measuring after it.
+706|Let us try this with the step two. The first ion always gives zero, and so does the second. The third gives zero or one. It is the largest bit of the outcome, so we read zero or four.
+707|So every qubit needs only a pulse, a Hadamard gate and a measurement. This idea was published by Robert Griffiths and his colleague Niu in 1996.
+801|What do we want now? We want to compare our laws with the experiment.
+802|The researchers repeated every experiment five thousand times. With the step two, the outcome four appeared in fifty-four of every hundred runs. Our law gives fifty.
+803|With the step three, three and five together appeared in thirty of every hundred runs. The law gives forty-three. This state needs entanglement, and is harder to prepare.
+804|Time adds errors too. The third ion is measured after three and a half milliseconds. In this time some of the coherence is lost, and the probability of an error reaches about thirteen percent.
+805|In 2024 an experiment with the same method was published, on a superconducting chip. With sixteen qubits, the transform succeeded in more than half of the runs.
+806|With thirty-seven, it succeeded in more than one of every hundred. If the outcomes were random, it would succeed once in more than a hundred billion runs!
+901|What do we want now? We want to test what we wrote with programs that do not know our laws.
+902|The first program follows the circuit gate by gate, and compares it with the direct sum of the arrows. Up to ten qubits, the difference was less than one part in a million million.
+903|The second chooses random functions and random steps. With twelve qubits, the outcome fell on the number nearest to a peak in about eighty of every hundred runs. Forty is only the worst case.
+904|The third left out the small angles. Fifty gates of seventy-eight were left, and the probability fell only by about one percent. But if we keep only twenty-three gates, the peaks are lost.
+905|The fourth runs the three ions: it turns an ion, then measures it, then decides. We put in the published errors, and tried all eight numbers. Zero appeared in eighty-five of every hundred runs. In the experiment it was eighty-seven.
+951|This is the whole board. It holds three ideas that we want to stay with you.
+952|First: the Fourier transform gives every input an arrow that turns, and every outcome a speed of rotation. Its physical meaning: it is a prism that separates the frequencies.
+953|Second: the peaks appear at the multiples of the number of numbers over the step. Their physical meaning: they are the fringes of a diffraction grating. They follow the distance between the slits, not their place.
+954|Third: we can measure the controlling qubit early. Its physical meaning: after the measurement the bit becomes ordinary information, and a wire is enough to carry it to the next pulse.
+955|We return to the ledger of debts. We paid a debt of the previous lecture: we learned how to read the step. Two debts are left: how do we extract it from the fraction? And where do we find a useful function that repeats?
+957|Answer from memory. Why does the random start not affect the outcomes?
+958|Because it turns all arrows by the same angle, and a global phase does not change the probability.
+959|And why does a phone not replace its fast transform by a quantum one?
+960|Because the measurement does not give the amplitudes. It gives one number each time.
+961|There are three papers today. The first is the experiment with the three ions. The second, by Griffiths and Niu, is about the early measurement. The third is the experiment with thirty-seven qubits.
+962|In the next lecture we turn the problem around. We have a gate that turns the arrow by an angle that we do not know, and we want to read this angle bit by bit. This is called phase estimation.
+963|Until we meet again.
