@@ -45,8 +45,8 @@
 38|Today we need only calculus and complex numbers.
 39|Today we ask three questions. The first: where does a whole number come from in this continuous world?
 40|The second: why do impurities not change it? And the third: what happens when it is forced to change?
-41|And at the end we will see it alive, in a ring of metal where a current flows with no battery.
-101|What do we want now? We want a whole number to be born from continuous things.
+41|And at the end we will see it in the laboratory: a ring of metal where a current flows with no battery.
+101|What do we want now? We want to see how a whole number comes out of continuous things.
 102|Let us leave the electrons for a while. Here are a pole and a goat, and between them this elastic rope.
 103|The goat is free to walk as it likes. It speeds up, slows down, and turns back.
 104|At sunset, it returns to the point where it started.
@@ -59,7 +59,7 @@
 111|So, to the board. We look from above, and put the pole at the origin.
 112|The rope has become an arrow. Its length is r, and its angle is φ. Its name in mathematics: a vector.
 113|From these two we know the position of the goat: x and y.
-1131|The cosine gives the shadow of the arrow on the horizontal axis, and the sine gives its shadow on the vertical axis.
+1131|The cosine gives the projection of the arrow on the horizontal axis, and the sine gives its projection on the vertical axis.
 114|Each time our goat moves a little, the arrow turns a little.
 115|We add up these small angles along the whole road, then divide the sum by one full turn.
 116|This is the winding number. The circle on the integral sign says that the road is closed.
@@ -99,7 +99,7 @@
 148|Let us see it with our own eyes. Our goat walks as it pleases, and the curve below draws the sum.
 149|The sum goes up, goes down, and passes through every fraction.
 150|And now our goat comes close to its starting point. Two, exactly!
-151|And how did the computer count? It does not know the curve, only many of its points.
+151|And how did the computer count? It has many points of the curve, not the whole curve.
 152|So it divides each point by the one before it, takes the small angle, and adds up.
 153|And this sum is not an approximation. It is always a whole number.
 154|Multiply all these ratios: every point appears once in a numerator and once in a denominator. The product is one.
@@ -107,39 +107,39 @@
 156|The first is one. The second is zero, because the point is outside. The third is minus two, because it turns clockwise.
 157|We have our first whole number. But curves in the laboratory are not clean.
 158|Will our number hold against impurities?
-201|What do we want now? We want to dirty the circle: push its points at random, then look at its number.
+201|What do we want now? We want to deform the circle, as impurities would: shift its points at random, then look at its number.
 202|Its length has changed, and so has its area. What happened to the winding number?
 203|It did not change at all. And we have two proofs of that.
 204|The first is in words. If we change the curve a little, the integral changes a little, as long as the denominator does not vanish.
 205|But it cannot be a fraction. To go from one to two, it would have to pass through everything in between.
 206|And everything in between is forbidden. So it never moves.
-207|The second proof uses calculus. Call the amount of dirt s, and ask: how does the integral change with it?
-2071|We begin with the clean curve, then we displace all its points. And s makes all these displacements grow together, starting from zero.
+207|The second proof uses calculus. Call the amount of deformation s, and ask: how does the integral change with it?
+2071|We begin with the original curve, then we displace all its points. And s makes all these displacements grow together, starting from zero.
 208|Differentiate the integrand, and two terms appear. Their sum is the time derivative of this quantity.
 2081|This quantity says how much the displacement stretched the arrow at this point, and how much it turned it.
 209|The integral of a derivative is the difference between the two ends. Here the two ends are one point. So the result is zero.
-210|Notice the difference: we did not say that the effect of impurities is small. We said that it is zero.
-211|This means: impurities add some turning here, and remove some there, and the account balances when we come back.
+210|Notice the difference: we did not say that the effect of the deformation is small. We said that it is zero.
+211|This means: the deformation adds some turning here, and removes some there, and the account balances when we come back.
 212|Compare this with the area of the curve. Its integral looks much like ours, but it has no denominator.
-213|As for the area, the slightest push changes it. Nothing protects it.
-214|One question is left: how much dirt can this number take?
+213|As for the area, the slightest deformation changes it. Nothing protects it.
+214|One question is left: how much deformation can this number take?
 215|Imagine a shepherd walking around the pole, and now our goat is tied to the shepherd.
 216|It runs ahead, falls behind, and sways right and left.
 217|If the rope is always shorter than the shepherd's distance from the pole, the pole can never come between them.
 218|So each time the shepherd goes around, the goat goes around too. The two numbers are equal.
-219|The proof of this story is short. Write the dirty curve as the original one times this bracket.
+219|The proof of this story is short. Write the deformed curve as the original one times this bracket.
 220|When complex numbers multiply, angles add. So windings add too.
 221|And the bracket stays inside this disc around one. So it cannot wind around zero.
 222|What protects the number is the shortest distance between the curve and zero. This is the gap.
-223|And noise smaller than this gap has no effect at all.
+223|So a deformation smaller than this gap never changes the number.
 224|This is the second idea: the gap protects the number.
-225|Now to the laboratory. We dirty the circle twenty thousand times, then raise the noise and repeat.
-226|The area scatters from the first moment, and the stronger the noise, the wider it scatters.
+225|Now to the computer. We deform the circle twenty thousand times, then raise the deformation and repeat.
+226|The area scatters with the smallest deformation, and the larger it is, the wider the area scatters.
 227|As for the winding number, we asked the computer twenty thousand times, and every time it answered: one.
-228|It is a plateau! It breaks down only when the noise grows so large that some curves touch zero.
+228|It is a plateau! It breaks down only when the deformation grows so large that some curves touch zero.
 229|Does it not remind you of Klitzing's plateau?
-230|Think with me: if the noise stays smaller than the gap, and goes on for a million years, what happens to the number?
-231|It stays as it is. Time does not help the noise. What counts is the gap.
+230|Think with me: if the deformation stays smaller than the gap, and goes on for a million years, what happens to the number?
+231|It stays as it is. The length of time changes nothing. What counts is the gap.
 232|So our number is protected. But the plateau in Grenoble does end, and another begins after it.
 233|So how does something that does not change, change?
 301|Now we want to see the number while it changes, and to catch the exact moment.
@@ -177,10 +177,10 @@
 328|The number changed by three, because the curve passed through zero three times.
 329|So we know how the number jumps: there has to be a zero. Now let us turn the idea around.
 330|If the number differs between two places, do we always find a zero between them?
-401|So far the number has been defending itself. Now it will attack.
+401|So far we have asked: when does the number stay? Now we ask: what does this number force?
 402|We will see that it forces things to exist that we never looked for.
 403|Here is a disc, with arrows on its edge. We go around the edge, and the arrow makes one full turn.
-404|The task: fill the inside with arrows that change smoothly, and none of them may vanish. Can we do it?
+404|The task: fill the inside with arrows, that is, with a vector field that changes smoothly and vanishes nowhere. Can we do it?
 405|Ask the barber: at the back of the head there is a whorl that no comb can remove.
 406|The proof is easy. We shrink the circle step by step. As long as the arrow does not vanish, the number stays one.
 407|But when the circle becomes very small, all its arrows look alike, and then the number is zero.
@@ -206,9 +206,9 @@
 427|But so far we have seen only ropes, circles and equations.
 428|So where is this arrow in nature?
 501|At Princeton, two researchers started a current in a coiled wire, then disconnected the battery.
-502|They watched the field for more than a month. And the calculation says: this current will live more than a hundred thousand years.
+502|They watched the field for more than a month. And the calculation says: this current will last more than a hundred thousand years.
 503|And in hospitals today, the MRI machine works on the same idea.
-504|Why does the current not die? Because it is guarded by our whole number.
+504|Why does the current not stop? Because a whole number protects it.
 505|Cool some metals enough, and their resistance vanishes. This is a superconductor.
 506|In it the electrons move in pairs, and all the pairs share one wave. This we write in the ledger of debts.
 507|This wave has an amplitude, which tells how many pairs there are at every place.
@@ -228,14 +228,14 @@
 520|So the flux in the hole does not rise smoothly. It climbs a staircase. The name of one step: the flux quantum.
 521|Two teams saw this staircase in the same summer: one at Stanford, the other in Germany.
 522|And they found the step to be half of what was expected. That is the evidence: the electrons walk in pairs.
-523|Now we understand why the current lives. To weaken, its number would have to drop.
+523|Now we understand why the current lasts. To weaken, its number would have to drop.
 524|And a whole number cannot drop a little. The arrow has to vanish somewhere on the ring.
-525|That is, superconductivity has to die there, if only for an instant.
+525|That is, superconductivity has to vanish there, if only for an instant.
 526|Let us do it on purpose. In this ring the winding number is one. Now we heat a small spot of it.
 527|Here is the ring, and here is the curve that its arrows draw.
 528|As the heating grows, the curve bends towards zero. And the number is still one.
 529|Closer, and closer, and now it has touched zero!
-530|The number jumped to zero, and in the same instant the current died. This is a phase slip.
+530|The number jumped to zero, and in the same instant the current stopped. This is a phase slip.
 531|Compare this scene with the circle that we shifted. It is the same scene.
 532|This is how the switch of an MRI magnet works: a small piece of the superconducting wire is heated.
 533|Can heat do this by itself? Yes, but the probability falls exponentially as the wire gets thicker.
@@ -262,7 +262,7 @@
 615|No. It survives a deformation that does not touch zero.
 616|Does the number depend on the curve crossing itself?
 617|No, it depends only on the turning around zero.
-618|And why does the current in the ring not die?
+618|And why does the current in the ring not stop?
 619|Because the number drops only if the arrow vanishes somewhere.
 620|This is our road. We begin with what the eye can see, then enter quantum mechanics.
 621|From there to the Hall effect, then to an insulator that conducts on its edges, then to the superconductor.
