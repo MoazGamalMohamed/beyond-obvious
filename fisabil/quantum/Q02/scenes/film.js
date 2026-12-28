@@ -64,7 +64,7 @@ const spin = () => {
 };
 // ---- 012-013: a second magnet for the upper atoms; then it is tilted ----
 const D2 = defl(X.n1) * 0 + .105 / 1.06 / 2 * 1.06 ** 2 + .105 * (X.plate2 - X.n1), GR = '134,217,143', RD = '255,138,92';
-const spots = th => { const p = Math.cos(th / 2) ** 2; return { k: 1, kind: 'spots', sp: [[D2 * Math.sin(th), D2 * Math.cos(th), p, GR], [-D2 * Math.sin(th), -D2 * Math.cos(th), 1 - p, RD]] }; };
+export const spots = th => { const p = Math.cos(th / 2) ** 2; return { k: 1, kind: 'spots', sp: [[D2 * Math.sin(th), D2 * Math.cos(th), p, GR], [-D2 * Math.sin(th), -D2 * Math.cos(th), 1 - p, RD]] }; };
 const share = (v, m, id, n) => { const a = f1(id, n, .5); if (a <= 0) return; cap(a, A`إلى القطب الحادّ`, 70, 205, 62, { al: 'l', c: K.g }); alpha(a, () => { rrect(70, 250, 118, 520, 14, 'rgba(6,14,19,.72)', { s: '#9fb4bf', w: 4 }); const h = 506 * cl(v); if (h > 2) rrect(77, 763 - h, 104, h, 9, K.g); for (const q of [.25, .5, .75]) line([[70, 770 - 520 * q], [92, 770 - 520 * q]], { c: '#cfe3ea', w: 4 }); }); };
 const again = () => {
   const t = B.T, two = lin(w('012', 7) - .3, w('012', 11), t), a = at('012') - .5, k = io(lin(a, w('012', 9), t)); shot({ cam: mix3([1.9, .80, 3.5], [3.9, .80, 3.1], k), look: mix3([-.45, -.02, -.3], [1.15, .02, -.1], k), fov: 40, two, stop: ss(w('012', 3), w('012', 5), t), atoms: two > .97 ? second(800, 0) : stream(700, { tint: 1, end: X.plate2 }).filter(q => q[0] < X.stop || (q[1] > .02 && t < w('012', 7) && q[0] < X.plate)), plate: two > .97 ? { ...spots(0), k: 1, sp: spots(0).sp.map(q => [q[0], q[1], q[2] * f1('012', 16, .8), q[3]]) } : {} });
