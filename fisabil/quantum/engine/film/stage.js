@@ -1,0 +1,15 @@
+// stage.js: what the film sets of every lecture need: one renderer for all sets, sets that are built once, the camera, places of points on the canvas. Used from Lecture 4 on (Lectures 1-3 have their own copies).
+import * as B from 'board'; import { lerp, cl, io, lin, TAU } from 'board'; import * as L from 'film/lib.js'; const { THREE, V, C } = L;
+export const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .6, ...o }), UP = V(0, 1, 0);
+export const tex = (wd, h, f, o = {}) => { const c = document.createElement('canvas'); c.width = wd; c.height = h; f(c.getContext('2d'), wd, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (o.rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...o.rep); } return t; };
+let FM = null, SET = {}, CAM = null; const film = () => { const sc = B.g.getTransform().a; if (!FM || FM.sc !== sc) { FM = new L.Film(sc); SET = {}; } return FM; };
+export const set = (n, f) => SET[n] || (film(), SET[n] || (SET[n] = f(FM)));             // a set is built the first time it is used
+export const show = (O, o, fx) => { const c = O.c; CAM = c; L.aim(c, o.cam, o.look, o.roll ?? 0, o.sh ?? .004, B.T); c.fov = o.fov ?? 36; FM.hasP = false; B.g.drawImage(FM.render(O.s, c, { gr: .012, ...fx }), 0, 0, 1920, 1080); };
+export const p2 = v => { const q = V(...v).project(CAM); return [960 + 960 * q.x, 540 - 540 * q.y]; };        // place of a point of the set on the canvas
+export const spr = (to, c, k = 1, o = {}) => { const m = new THREE.SpriteMaterial({ map: L.dotTex(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, ...o }); m.color.copy(C(c)).multiplyScalar(k); const q = new THREE.Sprite(m); to.add(q); return q; };
+// a rod between two points
+export const rod = (a, b, r, m, to, o = {}) => { const A = V(...a), D = V(...b).sub(A), l = D.length(), q = L.mesh(new THREE.CylinderGeometry(o.r1 ?? r, r, l, o.n ?? 20), m, null, { to, cast: o.cast }); q.position.copy(A).addScaledVector(D, .5); q.quaternion.setFromUnitVectors(UP, D.normalize()); return q; };
+// a ring with a rectangular section (radii r0 < r1, height h, centre y = 0), from the angle a0 to a1; angle 0 = +z, growing towards +x
+export const band = (r0, r1, h, a0 = 0, a1 = TAU) => { const S = new THREE.Shape(), n = Math.max(12, Math.ceil((a1 - a0) * 20)), P = (r, a) => [r * Math.sin(a), -r * Math.cos(a)]; for (let i = 0; i <= n; i++) { const p = P(r1, lerp(a0, a1, i / n)); i ? S.lineTo(...p) : S.moveTo(...p); } for (let i = n; i >= 0; i--) S.lineTo(...P(r0, lerp(a0, a1, i / n))); S.closePath(); return new THREE.ExtrudeGeometry(S, { depth: h, bevelEnabled: false, curveSegments: 1 }).translate(0, 0, -h / 2).rotateX(-Math.PI / 2); };
+// a camera that travels from station to station: K = [[time, cam, look, fov], ...]
+export const travel = (t, K) => { let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++; const [a, c0, l0, f0] = K[i], [b, c1, l1, f1] = K[i + 1], u = io(lin(a, b, t)), m = (p, q) => p.map((v, j) => lerp(v, q[j], u)); return { cam: m(c0, c1), look: m(l0, l1), fov: lerp(f0, f1, u) }; };
