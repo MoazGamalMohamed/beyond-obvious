@@ -1,0 +1,74 @@
+1|Welcome to the twelfth problem session. Seven problems from Lectures 23 and 24.
+2|The method is the same: we write what we know, then what we want, then we solve, then we doubt the answer.
+3|We begin with a single Weyl point: is it a source or a sink? And when does it split into two? Then we travel with an electron that circles the whole crystal.
+4|Then we put the crystal in two fields, count what moves, and expose a meter that deceives us. We finish with a particle whose lifetime tells us the number of colors of the quarks!
+5|After each question, pause the video and try it on your own.
+101|Problem 1. A Weyl point, and we know the vector d near it:
+9101|the vector d.
+102|Its first component: q x plus q z. The second: two q y. The third: q x minus q z. Is the point a source of the Berry curvature or a sink?
+103|We know from the lecture: we put the speeds in a matrix, and the sign of its determinant is the charge. Plus for a source, minus for a sink.
+104|Question: what is the determinant? And what kind of point is it?
+105|The first term is minus two, and the second is minus two. The sum is minus four. It is a sink!
+106|Question: a perturbation adds 20 millielectronvolts to the first component and 40 to the second. Does a gap open?
+107|No. We look for the place where all three components return to zero. Three equations, three unknowns. A solution exists, and the point has moved there.
+108|The physical meaning: a small perturbation does not remove the point. It changes its place, and it does not change its charge.
+109|We ask the computer. It added up the flux of the curvature out of the box around the point: minus one. Then it searched for the smallest gap, and found the point where we had calculated it.
+201|Problem 2. At another point, the first and second components grow with the square of the momentum, not with the momentum itself. The determinant of the speeds is zero! What is its charge?
+202|The determinant does not answer us here. So we return to the meaning: the charge is the number of times that the direction of the vector d covers the whole sphere.
+203|Question: we go around the axis once. How many times does the vector d turn?
+204|Twice, because squaring doubles the angle. So it covers the sphere twice, and the charge is two. It is a double source.
+205|Question: we add a small number to the first component. What happens to the double source?
+206|It splits into two sources, each with charge one. The sum is still two!
+207|What keeps the two in one place, then? The symmetry of the crystal. If a quarter turn leaves it unchanged, the turn flips both components. So the number that we add equals its own negative: it is zero.
+208|We ask the computer. It added twelve perturbations that respect the quarter turn: one point remained. Then it added others without the symmetry: two points appeared every time!
+301|Problem 3 comes from an experiment. A thin slab of cadmium arsenide in a magnetic field perpendicular to its faces. Its resistance oscillated as the field grew. Can we calculate the frequency of the oscillations?
+302|We know the path: the electron travels along the arc of the upper face, goes down through the inside, along the arc of the lower face, and up again. Its name:
+9302|the Weyl orbit.
+303|The time on the arc is proportional to its length Q, and it becomes shorter as the field grows. The time inside is proportional to the thickness, and the field does not change it.
+304|In each round the phase grows by the energy times the time of the round, divided by h bar. Each time it grows by two pi, a new level crosses the Fermi level and an oscillation appears.
+305|Question: what is the frequency? The arc is eight tenths per nanometer long, and the Fermi energy is 192 millielectronvolts.
+306|The length of the arc times the Fermi energy, divided by pi times the charge times the speed: 56 tesla. They measured about 61. And we adjusted nothing in the calculation!
+307|Question: the thickness of the slab does not appear in this frequency. How do we know that the electron went through the inside?
+308|The thickness shifts the oscillations. When it grows by about ten nanometers, they are late by one full oscillation. In a slab shaped like a triangle the thickness varies, so the oscillations cancel each other. And that is what they saw!
+309|We ask the computer. It calculated the levels of a whole slab in the field, and we told it nothing about an orbit. The levels passed the energy that we chose at the rate given by the formula.
+401|Problem 4. At the source, the electrons of the chiral level move against the field, whatever their energy. We said in the lecture: without a battery there is no current. How do we prove that for any crystal?
+402|We know that the speed is the slope of the energy. And we know that the momentum of a crystal is a ring: we leave at its right end and return at the left.
+403|Question: we add the slope of the energy for the occupied states over the whole ring. What is the sum?
+404|Zero! Because we return to the energy where we started. Whatever we climbed, we came down.
+405|The mistake of someone who expects a current is to look at one point only. The same level returns at the sink.
+406|Question: and if the Fermi level at the source is higher than the one at the sink by one millielectronvolt, in a field of one tesla?
+407|Then the two no longer cancel. The current density is the squared charge over the square of Planck's constant, times the difference, times the field. Nine amperes per square millimeter! Its name:
+9407|the chiral magnetic effect.
+408|We ask the computer. It added the speeds of all the occupied states in the layered crystal. With one Fermi level it found zero. With two levels it found what the formula says.
+501|Problem 5. We put the crystal in a magnetic field of one tesla, and add an electric field of one volt per meter. How many electrons move from the sink to the source?
+502|We know the number per second in each cubic millimeter: the squared charge over the square of Planck's constant, times the two fields. The result has twenty digits!
+503|But it does not grow forever. Impurities bring the electron back after the leaking time: five millionths of a millionth of a second.
+504|Question: when the number has settled, how many electrons have moved out of every hundred thousand?
+505|We multiply the rate by the leaking time, and divide by the number of electrons there. Only two!
+506|Question: does the effect of these two show in the resistance?
+507|Yes, clearly! The conductivity along the field more than doubles.
+508|The physical meaning: the ordinary current is also made by few electrons. A weak field shifts the Fermi sphere by a tiny amount. And what moves between the two points stays there fifty times longer.
+509|We ask the computer. It counted the states one by one, and followed the pump and the leak in time. The number settled at the same value: two in every hundred thousand.
+601|Problem 6. A new crystal carries two voltmeters: one in the middle and one on the edge. In the magnetic field, the reading of the middle one fell by seven percent, and that of the edge by seventy-eight. Which one do we believe?
+602|We know that the field narrows the current. The narrowing depends on one number, which we call u: the conductivity along the field divided by the conductivity to the side.
+603|Question: how do we get u from the two meters when we do not know the resistivity?
+604|We divide the reading of the edge by the reading of the middle. The resistivity is in both, so it drops out. What is left is a number that depends on u alone. From the curve: u is five.
+605|Question: how much did the resistivity really fall?
+606|If it had not fallen, the middle meter would have read twice as much with this narrowing. So it fell to one half!
+607|Each meter alone deceived us, and the two together gave us the answer.
+608|We ask the computer. We gave it a plate with u equal to five and half of the old resistivity. It calculated the voltage everywhere, and the two meters read what we said at the beginning.
+701|Problem 7. The neutral pion decays into two photons, and the chiral anomaly gives us its lifetime. It contains quarks, and each quark has a color. How many colors are there?
+702|Color here is not what the eye sees. It is the charge of the strong nuclear force, and it comes in several kinds. A photon does not tell them apart.
+703|We know that each color adds the same term to the anomaly: the square of the charge of the first quark, minus the square of the charge of the second. Four ninths minus one ninth. That is one third.
+704|Question: the probability of the decay contains the square of this sum. With three colors instead of one, how many times larger is it?
+705|Nine times! With one color the width of the decay is less than one electronvolt. With three it is about seven and three quarters.
+706|The measurement of 2020: seven and eight tenths. So there are three colors! With two or four, the answer would be far off.
+707|Question: the two photons leave in opposite directions. How does the electric field of one of them lie relative to that of the other?
+708|Perpendicular to it. The anomaly contains the electric field of one photon times the magnetic field of the other. These two are parallel only if the two electric fields are perpendicular.
+709|We ask the computer. It put the pion in a box and added the probability of every pair of photons. The same width came out. And every parallel pair gave zero.
+801|Seven problems. What do we take with us? Three habits.
+802|The first: we count the whole charge. The point moves and splits, and the sum does not change.
+803|The second: we do not judge from one point or from one meter. The current and the resistance deceived those who were content with one.
+804|The third: we put the numbers into the formula. That is how we learned that two in a hundred thousand are enough, and how we counted the colors of the quarks.
+805|The notes of the two lectures have thirteen more problems, with their solutions.
+806|In the next session: the superconducting wire with half an electron at each end. Try, make mistakes, then try again.
