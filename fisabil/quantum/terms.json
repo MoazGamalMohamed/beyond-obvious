@@ -71,7 +71,7 @@
   "أثر أهارونوف": "تأثير أهارونوف وبوم",
   "نظرية (?:بلوخ|ستوكس)": "مبرهنة",
   "وحدوي": "واحديّ",
-  "العزم الزاوي": "الزخم الزاويّ",
+  "العزم الزاوي": "الزخم الزاويّ", "(?<![\u0621-\u064a])(?:ال)?عقرب": "السعة", "مقبض|مقابض": "بارامتر", "(?<![\u0621-\u064a])الثمن(?![\u0621-\u064a])": "التكلفة",
   "عدد الدوران\\b": "عدد اللفّات"
  },
  "terms": [
@@ -425,7 +425,7 @@
   {"en": "column vector", "ar": "متّجه عمود", "src": ["damascus_maths", "dstt_1"]},
   {"en": "orthogonal", "ar": "متعامد", "src": ["khatib_scientific_technical", "damascus_chemistry"]},
   {"en": "cosine law", "ar": "قانون جيب التمام", "src": ["damascus_maths"]},
-  {"en": "coincidence", "ar": "مصادفة", "src": ["khatib_scientific_technical"]},
+  {"en": "coincidence", "ar": "مصادفة", "exact": 1, "src": ["khatib_scientific_technical"]},
   {"en": "superconducting", "ar": "فائق التوصيل", "src": ["at_physics"]},
   {"en": "Pythagorean theorem", "ar": "مبرهنة فيثاغورس", "src": ["damascus_maths"]},
   {"en": "chip", "ar": "شريحة", "src": ["khatib_scientific_technical", "electropedia"]},
@@ -465,6 +465,7 @@
   {"en": "entanglement", "ar": "التشابك", "src": ["damascus_physics"], "keys": ["entanglement"], "also": ["quantum entanglement"]},
   {"en": "orthogonal states", "ar": "حالتان متعامدتان", "src": [], "note": "«متعامد» في معجم الخطيب"},
   {"en": "measurement axis", "ar": "اتّجاه السؤال", "src": [], "note": "«محور القياس»؛ والسؤال هنا هو القياس"},
+  {"en": "pure state", "ar": "حالة نقيّة", "src": [], "note": "قياسًا على «حالة مختلطة» في معجم دمشق للفيزياء"},
   {"en": "mixed state", "ar": "حالة مختلطة", "src": ["damascus_physics"]},
   {"en": "Holevo bound", "ar": "حدّ هوليفو", "src": [], "note": "«حدّ» في المعاجم؛ «هوليفو» اسم عَلَم"}
  ]

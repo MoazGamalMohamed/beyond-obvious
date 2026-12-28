@@ -1,0 +1,70 @@
+% sketch.tex: the five drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{6B3FA0}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+\newcommand{\ket}[1]{|#1\rangle}
+% a magnet seen from the side: the upper pole is an edge, the lower one a groove
+\newcommand{\magnet}[2]{\begin{scope}[shift={(#1)},rotate=#2]\draw[K,fill=K!12] (-.62,1.35) -- (.62,1.35) -- (.62,.72) -- (0,.34) -- (-.62,.72) -- cycle;\draw[K,fill=K!12] (-.62,-1.35) -- (.62,-1.35) -- (.62,-.52) -- (.3,-.52) -- (0,-.72) -- (-.3,-.52) -- (-.62,-.52) -- cycle;\end{scope}}
+% orthographic view of the unit sphere: point (x,y,z) -> screen, camera 20 degrees above the horizon, x to the lower left, y to the right
+\newcommand{\pt}[4]{\coordinate (#1) at ({2.35*(-.5*(#2)+.866*(#3))},{2.35*(-.296*(#2)-.171*(#3)+.940*(#4))});}
+\begin{document}
+% 1 the experiment with a second, tilted magnet
+\begin{tikzpicture}
+\draw[K,fill=O!14] (-4.9,-.42) rectangle (-3.95,.42); \fill[O] (-3.95,0) circle (.07); \draw[K,line width=2pt] (-3.1,.09) -- (-3.1,.62) (-3.1,-.09) -- (-3.1,-.62); \draw[K,line width=2pt] (-2.3,.06) -- (-2.3,.62) (-2.3,-.06) -- (-2.3,-.62);
+\draw[->,B,line width=1.2pt] (-3.9,0) -- (-1.35,0);
+\draw[K,fill=K!12] (-1.2,1.15) -- (1.2,1.15) -- (1.2,.42) -- (-1.2,.42) -- cycle; \draw[K,fill=K!12] (-1.2,-1.15) -- (1.2,-1.15) -- (1.2,-.42) -- (-1.2,-.42) -- cycle;
+\draw[B,line width=1.2pt] (-1.35,0) -- (-.7,0); \draw[->,B,line width=1.2pt] (-.7,0) .. controls (.4,.02) and (.9,.14) .. (2.55,.62); \draw[O,line width=1.2pt] (-.7,0) .. controls (.4,-.02) and (.9,-.14) .. (2.2,-.52); \draw[K,line width=2.2pt] (2.2,-.2) -- (2.2,-.9);
+\node[B,above] at (1.85,.52) {$\ket0$}; \node[O,below] at (1.72,-.5) {$\ket1$};
+\draw[->,K!60] (-5.4,-1.5) -- (-5.4,-.3) node[above] {$z$};
+\begin{scope}[shift={(4.55,.62)}]\begin{scope}[rotate=-32]\draw[K,fill=K!12] (-.62,1.4) -- (.62,1.4) -- (.62,.86) -- (0,.42) -- (-.62,.86) -- cycle;\draw[K,fill=K!12] (-.62,-1.4) -- (.62,-1.4) -- (.62,-.56) -- (.3,-.56) -- (0,-.78) -- (-.3,-.56) -- (-.62,-.56) -- cycle;\draw[->,G,line width=1.4pt] (0,0) -- (0,2.15);\end{scope}
+\draw[K!60,dashed] (0,0) -- (0,2.2); \draw[K] (0,1.72) arc (90:58:1.72); \node at (74:1.98) {$\theta$}; \node[G] at (1.42,1.78) {$\vec n$}; \fill[B] (0,0) circle (.09);\end{scope}
+\draw[->,B,line width=1.2pt] (2.55,.62) -- (4.3,.62);
+\draw[->,G,line width=1.2pt] (6.0,.95) -- (7.1,1.35); \draw[->,O,line width=1.2pt] (6.0,.3) -- (7.1,-.1); \node[right] at (7.12,1.38) {$P$}; \node[right] at (7.12,-.12) {$1-P$};
+\end{tikzpicture}
+% 2 half of the angle: the two amplitudes on the board, the needle in the laboratory
+\begin{tikzpicture}
+\begin{scope}
+\draw[->,K!55] (0,0) -- (3.5,0) node[right] {$\ket0$}; \draw[->,K!55] (0,0) -- (0,3.5) node[above] {$\ket1$}; \draw[K!45] (2.9,0) arc (0:90:2.9);
+\draw[->,K,line width=1.6pt] (0,0) -- (33:2.9); \draw[->,B,line width=1.6pt] (0,0) -- ({2.9*cos(33)},0); \draw[->,O,line width=1.6pt] ({2.9*cos(33)},0) -- (33:2.9);
+\node[B,below] at ({1.45*cos(33)},-.05) {$|\alpha|=\cos\frac\theta2$}; \node[O,right,fill=white,inner sep=2pt] at ({2.9*cos(33)+.06},{1.45*sin(33)}) {$|\beta|=\sin\frac\theta2$}; \draw[P] (.95,0) arc (0:33:.95); \node[P] at (16.5:1.28) {$\frac\theta2$}; \node[above left] at (36:1.75) {$1$};
+\end{scope}
+\begin{scope}[shift={(8.6,1.35)}]
+\draw[K!45] (0,0) circle (1.75); \draw[->,K!55] (0,-2.1) -- (0,2.35) node[above] {$z$}; \fill (0,1.75) circle (.06) (0,-1.75) circle (.06); \node[left] at (-.05,1.98) {$\ket0$}; \node[left] at (-.05,-1.98) {$\ket1$};
+\draw[->,K,line width=1.6pt] (0,0) -- (24:1.75); \draw[P] (0,.62) arc (90:24:.62); \node[P] at (57:.88) {$\theta$}; \draw[G,dashed] (24:1.75) -- (0,{1.75*sin(24)}); \draw[->,G,line width=1.4pt] (0,0) -- (0,{1.75*sin(24)}); \node[G,left] at (-.03,{.88*sin(24)}) {$\cos\theta$};
+\end{scope}
+\end{tikzpicture}
+% 3 two equal arrows
+\begin{tikzpicture}
+\draw[->,B,line width=1.6pt] (0,0) -- (0:2.5) node[midway,below] {$\frac12$}; \draw[->,O,line width=1.6pt] (2.5,0) -- ++(66:2.5) node[midway,right=2pt] {$\frac12$}; \draw[K!45,dashed] (0,0) -- (66:2.5) -- ($(2.5,0)+(66:2.5)$);
+\draw[->,G,line width=1.6pt] (0,0) -- ($(2.5,0)+(66:2.5)$); \node[G,above left=-2pt] at (33:2.2) {$\cos\frac\theta2$};
+\draw[P] (.62,0) arc (0:33:.62); \node[P] at (15:1.0) {$\frac\theta2$}; \draw[K!55,dotted] (2.5,0) -- (3.6,0); \draw[K] (3.15,0) arc (0:66:.65); \node at ($(2.5,0)+(33:.92)$) {$\theta$};
+\end{tikzpicture}
+% 4 the Bloch sphere
+\begin{tikzpicture}
+\shade[inner color=white,outer color=B!16] (0,0) circle (2.35); \draw[K!50] (0,0) circle (2.35);
+\draw[K!40] plot[domain=0:360,samples=100,smooth cycle] ({2.35*(-.5*cos(\x)+.866*sin(\x))},{2.35*(-.296*cos(\x)-.171*sin(\x))});
+\pt{X}{1}{0}{0}\pt{Y}{0}{1}{0}\pt{Z}{0}{0}{1}\pt{S}{0}{0}{-1}\pt{Xa}{1.62}{0}{0}\pt{Ya}{0}{1.36}{0}\pt{Za}{0}{0}{1.25}\pt{XX}{-1}{0}{0}\pt{YY}{0}{-1}{0}
+\draw[->,K!70] (0,0) -- (Xa) node[below left=-2pt] {$x$}; \draw[->,K!70] (0,0) -- (Ya) node[right] {$y$}; \draw[->,K!70] (0,0) -- (Za) node[above] {$z$}; \draw[K!30,dashed] (0,0) -- (XX) (0,0) -- (YY) (0,0) -- (S);
+\pt{R}{.4967}{.5919}{.6347}\pt{F}{.4967}{.5919}{0}
+\draw[O,line width=1.4pt] (0,0) -- (F); \draw[O,dashed] (F) -- (R); \draw[->,K,line width=1.8pt] (0,0) -- (R); \fill[K] (R) circle (.07); \node[right=2pt] at (R) {$\vec r$};
+\draw[P] plot[domain=0:50.6,samples=30] ({2.35*.42*(-.5*sin(\x)*cos(50)+.866*sin(\x)*sin(50))},{2.35*.42*(-.296*sin(\x)*cos(50)-.171*sin(\x)*sin(50)+.940*cos(\x))}); \node[P] at (.32,1.22) {$\theta$};
+\draw[O] plot[domain=0:50,samples=30] ({2.35*.36*(-.5*cos(\x)+.866*sin(\x))},{2.35*.36*(-.296*cos(\x)-.171*sin(\x))}); \node[O] at (-.06,-.55) {$\varphi$};
+\fill (Z) circle (.06) (S) circle (.06) (X) circle (.05) (Y) circle (.05); \node[left=3pt] at ($(Z)+(-.02,.12)$) {$\ket0$}; \node[below=3pt] at (S) {$\ket1$}; \node[above left=0pt] at (X) {$\ket+$}; \node[below=3pt] at (Y) {$\ket{+\mathrm i}$};
+\end{tikzpicture}
+% 5 the probability from the projection, and three magnets in a row
+\begin{tikzpicture}
+\begin{scope}
+\draw[K!45] (0,0) circle (1.9); \draw[->,G,line width=1.6pt] (0,0) -- (62:1.9); \draw[G!60,dashed] (0,0) -- (242:1.9); \node[G] at (62:2.25) {$\vec n$}; \node[G] at (242:2.28) {$-\vec n$}; \fill[G] (242:1.9) circle (.06);
+\draw[->,K,line width=1.6pt] (0,0) -- (8:1.9); \node[right] at (8:1.95) {$\vec r$}; \coordinate (F) at (62:{1.9*cos(54)}); \draw[K!70,dashed] (8:1.9) -- (F); \fill (F) circle (.055); \draw[K] ($(F)+(242:.17)$) -- ++(332:.17) -- ++(62:.17);
+\draw[K] (8:.62) arc (8:62:.62); \node at (34:.88) {$\Theta$}; \draw[<->,O,line width=1.1pt] ($(242:1.9)+(152:.38)$) -- ($(F)+(152:.38)$) node[midway,sloped,above] {$1+\vec r\cdot\vec n$};
+\end{scope}
+\begin{scope}[shift={(4.6,0)}]
+\foreach \x/\n in {0/z,2.7/x,5.4/z} {\draw[K,fill=K!10] (\x,-.55) rectangle (\x+1.25,.55); \node at (\x+.62,0) {$\n$};}
+\draw[->,B,line width=1.2pt] (-1.0,0) -- (-.05,0); \draw[->,B,line width=1.2pt] (1.3,.3) -- (2.62,.3) node[midway,above] {$\ket0$}; \draw[O,line width=1.2pt] (1.3,-.3) -- (1.85,-.3); \draw[K,line width=2.2pt] (1.85,-.62) -- (1.85,.0);
+\draw[->,B,line width=1.2pt] (4.0,.3) -- (5.32,.3) node[midway,above] {$\ket+$}; \draw[O,line width=1.2pt] (4.0,-.3) -- (4.55,-.3); \draw[K,line width=2.2pt] (4.55,-.62) -- (4.55,.0);
+\draw[->,B,line width=1.2pt] (6.7,.3) -- (7.6,.62) node[right] {$\frac12$}; \draw[->,O,line width=1.2pt] (6.7,-.3) -- (7.6,-.62) node[right] {$\frac12$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

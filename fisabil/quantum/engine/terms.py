@@ -87,7 +87,7 @@ def pictures(*L):
 
 def check():
     D = load(); bad = 0
-    for p in sorted(glob.glob(f'{HERE}/L[0-9][0-9]/script.txt') + glob.glob(f'{HERE}/L[0-9][0-9]/scenes/*.js') + glob.glob(f'{HERE}/L[0-9][0-9]/notes/notes.tex') + glob.glob(f'{HERE}/L[0-9][0-9]/p*.txt')):
+    for p in sorted(glob.glob(f'{HERE}/[LQ][0-9][0-9]/script.txt') + glob.glob(f'{HERE}/[LQ][0-9][0-9]/scenes/*.js') + glob.glob(f'{HERE}/[LQ][0-9][0-9]/notes/notes.tex') + glob.glob(f'{HERE}/[LQ][0-9][0-9]/p*.txt')):
         for i, l in enumerate(open(p, encoding='utf-8'), 1):
             s = strip(l) if 'قريب منه' not in l else ''
             for old, new in D['old'].items():
@@ -95,7 +95,7 @@ def check():
     print(bad, 'old names')
 
 def web():
-    D = load(); d = D['dictionaries']; L = sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob(f'{HERE}/L[0-9][0-9]/script.txt')); use = {n: {t['en'] for t in used(n)} for n in L}
+    D = load(); d = D['dictionaries']; L = sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob(f'{HERE}/[LQ][0-9][0-9]/script.txt')); use = {n: {t['en'] for t in used(n)} for n in L}
     print(json.dumps({'data': D['data'], 'dictionaries': {k: v['full'] for k, v in d.items()}, 'terms': [{'ar': t['ar'], 'en': t['en'], 'lectures': [int(n[1:]) for n in L if t['en'] in use[n]], 'sources': [d[s]['short'] for s in t.get('src', [])], 'near': t.get('near', ''), 'nickname': t.get('nick', '')} for t in D['terms']]}, ensure_ascii=False, indent=0))
 
 if __name__ == '__main__':
