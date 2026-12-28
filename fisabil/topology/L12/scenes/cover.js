@@ -11,5 +11,5 @@ export function poster(o = {}) {
   for (const k of ['back', 'left', 'right', 'front']) glow(edge(E[k])(D));
   const run = [['front', .12], ['front', .37], ['front', .62], ['front', .87], ['right', .3], ['right', .68], ['left', .35], ['left', .72]]; for (const [k, u] of run) { const p = D.on(...E[k](u), .05); g.save(); g.shadowColor = 'rgba(40,14,0,.7)'; g.shadowBlur = 24 * S; g.shadowOffsetY = 10 * S; electron(p[0], p[1] - 26, 36, { look: [.8, .2] }); g.restore(); electron(p[0], p[1] - 26, 36, { look: [.8, .2] }); }
   { let m = [0, 0, -1]; for (let u = .3; u < .85; u += .01) for (let v = .2; v < .8; v += .01) if (ROUGH.at(u, v) > m[2]) m = [u, v, ROUGH.at(u, v)]; const p = D.on(m[0], m[1], 0); goat(p[0], p[1] - 34, .95, 1, 0, { still: 1 }); }          // the goat on the highest hill
-  if (!q.bare) over(() => { put(A`الوسخ`, q.tx, 330, 250, { c: '#ffb27a', p: 1 }); put(A`يصنع`, q.tx, 600, 200, { c: K.w, p: 1 }); put(A`الدقّة!`, q.tx, 920, 290, { c: K.y, p: 1 }); });
+  if (!q.bare) over(() => { put(A`الشوائب`, q.tx, 330, 220, { c: '#ffb27a', p: 1 }); put(A`تصنع`, q.tx, 600, 200, { c: K.w, p: 1 }); put(A`الدقّة!`, q.tx, 920, 290, { c: K.y, p: 1 }); });
 }

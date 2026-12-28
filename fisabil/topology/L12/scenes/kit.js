@@ -3,7 +3,7 @@ import * as B from 'board'; import SIM from 'sim';
 import { setChain, electron, goat } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, arc, poly, alpha, lerp, cl, ss, io, lin, at, TAU, PI, rrect, group, num, clip, rng } from 'board';
 import { blend, hex } from 'parts';
 export * from 'kit'; export * from 'space'; export * from 'chain'; export { clock, knob, table, cell, ball, shade, blend, hex, TM, dossier, debt } from 'parts'; export { card, photo, ratio } from 'card'; export { plotBox, sg } from 'plots';
-setChain([A`المشّاء الذي لا ينزل`, A`لا تعادل`, A`من يدفع عن الغائبين؟`, A`شارع باتّجاه واحد`, A`كم من الوسخ؟`]);
+setChain([A`إلكترون لا ينزل من الجبل`, A`لعبة لا تعادل فيها`, A`لماذا لا ينقص التيّار؟`, A`قناة الحافّة`, A`كم من الشوائب نحتمل؟`]);
 export const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), EL = '#5cc8ea', FLD = K.p, EF = K.g, SEA = '#2478a6', LAND = '#b58a4e';          // colours: electrons, magnetic field, electric field, water, dry land
 export const src = (m, x, y, p, z = 42) => put(m, x, y, z, { al: 'c', c: K.s, a: p });
 export const grad = (x0, y0, x1, y1, S) => { const G = B.g.createLinearGradient(x0, y0, x1, y1); S.forEach(([a, c]) => G.addColorStop(a, c)); return G; };

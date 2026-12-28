@@ -15,7 +15,7 @@ def run(title, *cmd, cwd=None):
 
 STEPS = (('walk', 'three electrons as waves: round a hill, round a valley, along the wall', ()), ('hills', 'all states of the lowest step on a landscape', ()),
          ('lakes', '9200 landscapes: at which level does the water cross?', ()), ('ring', 'the ring of Laughlin, one flux quantum in time', ()),
-         ('bar', 'eight bars with six contacts', ()), ('dust', 'how much dirt: %s sheets' % SHEETS, (SHEETS,)))
+         ('bar', 'eight bars with six contacts', ()), ('dust', 'how many impurities: %s sheets' % SHEETS, (SHEETS,)))
 for name, title, more in STEPS: run(title, sys.executable, os.path.join(HERE, 'sim', name + '.py'), os.path.join(OUT, name + '.json'), *more)
 run('figures', sys.executable, os.path.join(HERE, 'notes', 'figs.py'), OUT, OUT)
 if shutil.which('xelatex'):
