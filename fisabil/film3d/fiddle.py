@@ -177,7 +177,8 @@ def hall(k=1., y=4.2, seed=1, frames=True):
             x, w, h = -5.2 + 2.6 * i + q.uniform(-.2, .2), q.uniform(.55, .85), q.uniform(.6, .85)
             z = 2.25
             K.prim("cube", "h", go, None, loc=(x, y - .10, z), scale=(w + .10, .05, h + .10), bevel=.04, size=2)
-            c1, c2 = [(q.uniform(.03, .5), q.uniform(.05, .4), q.uniform(.05, .5)) for _ in range(2)]
+            _ = [(q.uniform(.03, .5), q.uniform(.05, .4), q.uniform(.05, .5)) for _ in range(2)]
+            c1, c2 = (((.03, .22, .22), (.30, .34, .10)), ((.42, .22, .04), (.12, .16, .08)), ((.02, .09, .20), (.05, .32, .30)), ((.10, .22, .05), (.45, .34, .10)), ((.36, .12, .03), (.03, .14, .17)))[(i + seed) % 5]      # old landscapes: sea, field, night, meadow, dusk
             K.prim("cube", "h", K.pbr("ptg%d%d" % (seed, i), c1, .7, col2=c2, cscale=1.5, bump=.4, bscale=14), None, loc=(x, y - .15, z), scale=(w, .02, h), size=2)
             if i % 2:                                                                    # portraits of violins nobody remembers
                 E, _, _ = violin(None, False, False, .8)

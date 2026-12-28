@@ -569,7 +569,7 @@ def s_chair(S, T):
 def fiddle_case(par=None):
     """A violin case. Returns (E, lid)."""
     E = K.empty("vc", (0, 0, 0), par)
-    lt_, ve, go = K.pbr("vcl", (.05, .035, .04), .45, coat=.5, bump=.3, bscale=50), K.pbr("vlv", (.60, .02, .04), .8, sss=.1, bump=.2, bscale=60), K.pbr("gol", (1, .66, .22), .22, 1.)
+    lt_, ve, go = K.pbr("vcl", (.05, .035, .04), .45, coat=.5, bump=.3, bscale=50), K.pbr("vlv", (.32, .012, .018), .8, sss=.1, bump=.2, bscale=60), K.pbr("gol", (1, .66, .22), .22, 1.)
     n, P = 80, []
     for i in range(n):
         a = 2 * PI * i / n
@@ -612,7 +612,7 @@ def s_case(S, T):
         E.location, E.rotation_euler = (lerp(2.0, .02, k), -.35, .77), (0, 0, .12 + .5 * (1 - k))
         o = ease(seg(lt, a, a + .6))
         L.rotation_euler.x = 1.75 * o
-        G.data.energy = 9 * o
+        G.data.energy = 2.2 * o
         hands(z, HANG, ((lerp(.36, .44, k), -.52, lerp(1.05, 1.18, k), .1, .8), (-.34, -.34, 1.05, .1, .6)), ease(seg(lt, .1, .5)))
         K.face(z, brows=lerp(.1, .5, o), lids=.15, jaw=T.amp(t, "Z"), yaw=lerp(.2, -.1, u), pitch=.06, blink=lt - 1.3)
         S3.wear(z)
