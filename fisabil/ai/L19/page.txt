@@ -1,17 +1,17 @@
 title | ما الكلمة التالية؟ | What is the next word?
-question | كيف تتعلّم آلة النحو وحدود الكلمات من لعبة واحدة: ما الحرف التالي؟ وماذا لا تتعلّم منها؟ | How does a machine learn grammar and the borders of words from one game: what is the next letter? And what does it not learn?
-needs | المفاجأة من المحاضرة التاسعة، وفرط التخصيص من العاشرة، والأسهم من السابعة عشرة، والبوّابة من الثامنة عشرة | Surprise from Lecture 9, overfitting from Lecture 10, word arrows from Lecture 17, the gate from Lecture 18
+question | كيف تتعلّم شبكة المؤنّث والمذكّر وحدود الكلمات، ولم نطلب منها إلّا احتمال الحرف التالي؟ وما حدود هذا النموذج؟ | How does a network learn feminine and masculine forms and the borders of words, when we ask it only for the probability of the next letter? And what are the limits of this model?
+needs | المفاجأة من المحاضرة التاسعة، وفرط التخصيص من العاشرة، والتضمين من السابعة عشرة، والبوّابة من الثامنة عشرة | Surprise from Lecture 9, overfitting from Lecture 10, the embedding from Lecture 17, the gate from Lecture 18
 result | احتمال كلّ نصّ هو حاصل ضرب احتمالات الحرف التالي، بلا تقريب | The probability of any text is the product of the probabilities of the next letter, without approximation
-result | متوسّط المفاجأة لا ينزل تحت الإنتروبيا، والزيادة لها معادلة الطاقة الحرّة | The mean surprise never goes below the entropy, and the excess has the equation of the free energy
-result | التوقّع ضغط: مجموع المفاجآت هو طول الملفّ | Prediction is compression: the sum of the surprises is the length of the file
-result | جدول العدّ يتحسّن حتّى ستّ علامات من الماضي، ثمّ يسوء | A table of counts improves up to six signs of the past, then gets worse
-result | الشبكة تتعلّم نهاية المؤنّث ولم يشرحها لها أحد | The network learns the feminine ending, which nobody explained to it
+result | متوسّط المفاجأة لا يقلّ عن الإنتروبيا، والزيادة هي الإنتروبيا النسبيّة (relative entropy)، ولها معادلة الطاقة الحرّة | The mean surprise is never below the entropy, and the excess is the relative entropy, which has the equation of the free energy
+result | مجموع المفاجآت هو طول الملفّ المضغوط بالبتّات تقريبًا | The sum of the surprises is nearly the length of the compressed file in bits
+result | نموذج العدّ يتحسّن حتّى سياق من ستّ علامات، ثمّ يسوء | A counting model improves up to a context of six signs, then gets worse
+result | الشبكة تتعلّم التاء المربوطة للمؤنّث، ولم نطلب منها ذلك | The network learns the feminine ending, which we never asked of it
 contents | النصّ الكامل مع أربع مبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with four theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
-code | الكتاب والدبّوس، وجدول العدّ على مئة مليون حرف، والشبكتان، والضغط ذهابًا وإيابًا | The book and the pin, the table of counts on a hundred million letters, both networks, compression there and back
+code | طريقة شانون للكتابة، ونموذج العدّ على مئة مليون حرف، والشبكتان، والضغط ذهابًا وإيابًا | Shannon's way of writing, the counting model on a hundred million letters, both networks, compression there and back
 chapter | اللغز: أكمل الجملة | The puzzle: finish the sentence
-chapter | كتاب ودبّوس | A book and a pin
-chapter | كم فوجئنا؟ | How surprised are we?
-chapter | جدار العدّ | The wall of counting
-chapter | السهام تتقاسم | Arrows that share
-chapter | ما لا تعرفه | What it does not know
+chapter | نموذج يعدّ | A model that counts
+chapter | متوسّط المفاجأة | The mean surprise
+chapter | حين يطول السياق | When the context gets longer
+chapter | نموذج لغويّ بشبكة | A language model with a network
+chapter | حدود النموذج | The limits of the model
 chapter | السبّورة كلّها | The whole board

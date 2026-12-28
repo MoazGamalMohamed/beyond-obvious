@@ -1,5 +1,5 @@
-"""write.py OUT.json LETTERS.npy : Shannon's way of writing with a book and a pin (1948). To add a sign: take the last k signs, open the book at a place by lot,
-read on until these k signs are met, copy the sign that follows. No table and no network. k = 0 ... 12. Also: length of the longest piece of the result that stands
+"""write.py OUT.json LETTERS.npy : Shannon's way of writing with a book (1948). To add a sign: take the last k signs, open the book at a random place,
+read on until these k signs are met, copy the sign that follows. No count table and no network. k = 0 ... 12. Also: length of the longest piece of the result that stands
 word for word in the book (for k = 12 it copies)."""
 import json, sys
 import numpy as np

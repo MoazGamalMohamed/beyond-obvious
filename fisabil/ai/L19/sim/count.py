@@ -1,11 +1,11 @@
-"""count.py OUT.json LETTERS.npy : the table that counts. For every length k of the past (0 to 10 signs) it counts in the first N signs of the text what followed
-every past, and is then asked for the next sign of 1 000 000 signs at the end of the text, which it never saw.
-bits  = mean of -log2 p, with p_k = (n(past, sign) + d(past) p_{k-1}(sign)) / (n(past) + d(past)): n counts, d(past) = how many different signs followed it
-        (Witten and Bell); p_{-1} = 1/38. A past never met gives back p_{k-1}.
-own   = the same mean on 1 000 000 signs of the counted text itself, by pure counting n(past, sign)/n(past)
-new   = part of the 1 000 000 questions whose past was never met; zero = part whose answer the pure count calls impossible (or cannot judge)
-pasts = different pasts met; possible = 38^k
-old6  = bits of the table with k = 6 at the places whose last 8 signs were never met (compare probe.py, unseen)"""
+"""count.py OUT.json LETTERS.npy : the counting model. For every length k of the context (0 to 10 signs) it counts in the first N signs of the text what followed
+every context, and is then asked for the next sign of 1 000 000 signs at the end of the text, which it never saw.
+bits  = mean of -log2 p, with p_k = (n(context, sign) + d(context) p_{k-1}(sign)) / (n(context) + d(context)): n counts, d(context) = how many different signs followed it
+        (Witten and Bell); p_{-1} = 1/38. A context never met gives back p_{k-1}.
+own   = the same mean on 1 000 000 signs of the counted text itself, by pure counting n(context, sign)/n(context)
+new   = part of the 1 000 000 questions whose context was never met; zero = part whose answer the pure count calls impossible (or cannot judge)
+pasts = different contexts met; possible = 38^k
+old6  = bits of the counting model with k = 6 at the places whose last 8 signs were never met (compare probe.py, unseen)"""
 import json, sys, time
 import numpy as np
 L = np.load(sys.argv[2]).astype(np.int64); M = 1_000_000; test = L[-M - 20:]; q = np.arange(20, 20 + M); K = 10; out = dict(signs=len(L), test=M, sizes={})

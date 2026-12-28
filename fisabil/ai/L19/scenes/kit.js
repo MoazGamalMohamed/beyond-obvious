@@ -1,8 +1,8 @@
-// kit.js: Lecture 19's logic chain, its colours (past = blue, next sign = gold, surprise = orange, table that counts = purple, network = green, wrong = red) and the drawings its pages share
+// kit.js: Lecture 19's logic chain, its colours (context = blue, next sign = gold, surprise = orange, counting model = purple, network = green, wrong = red) and the drawings its pages share
 import * as B from 'board'; import { setChain } from 'kit'; import { K, M, A, put, line, dot, ring, rrect, poly, group, alpha, arrow, lerp, wd } from 'board'; import SIM from 'sim';
 export { wr, pop, fade, page, tick, cross } from 'kit'; export { SIM }; export { X, plot, curve, lot, PAPER, INK, card, say, dash } from '../../L17/scenes/kit.js'; export { door, sheet } from '../../L18/scenes/kit.js';
 import { PAPER, INK, card } from '../../L17/scenes/kit.js';
-setChain([A`كتاب ودبّوس`, A`كم فوجئنا؟`, A`جدار العدّ`, A`السهام تتقاسم`, A`ما لا تعرفه`]);
+setChain([A`نموذج يعدّ`, A`متوسّط المفاجأة`, A`سياق أطول`, A`نموذج بشبكة`, A`حدود النموذج`]);
 export const PA = K.c, NX = K.y, SU = K.o, TA = K.p, NE = K.g, BAD = K.r, ID = K.s, HID = { c: K.p, f: '#e9dcf2' }, WIN = { c: K.y, f: '#f7e3ae' };
 // a rain cloud
 export const cloud = (x, y, s, c, a = 1) => a <= 0 ? 0 : alpha(a, () => group(x, y, s, () => { [[-120, 0, 80], [-30, -55, 105], [85, -25, 88], [150, 20, 60], [-190, 28, 52]].forEach(([u, v, r]) => dot(u, v, r, c)); rrect(-210, 10, 400, 72, 36, c); }));

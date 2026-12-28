@@ -3,7 +3,7 @@ bits    : bits per sign on the 1 000 000 unseen signs; unseen = the same, only a
 end     : 'كان/كانت + noun + (more words) + adjective without its last letter': the probability of ة as the next sign. 12 nouns x 6 adjectives for each length.
           right = part of the pairs in which the feminine sentence gets the larger probability of ة
 line    : surprise of every sign of a sentence
-write   : 300 signs written by the door network, every sign drawn by its probability; three starts, the first one is kept for the film"""
+write   : 300 signs written by the gated network, every sign sampled with its probability; three starts, the first one is kept for the film"""
 import json, sys
 import numpy as np, torch
 from text import ABC, write

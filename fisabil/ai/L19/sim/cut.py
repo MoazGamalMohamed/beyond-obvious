@@ -1,5 +1,5 @@
 """cut.py OUT.json LETTERS.npy : who told the machine that there are words? All spaces and full stops are removed from the text. The same counting as in count.py
-(past of K = 5 letters, 80 000 000 letters) then gives every letter of an unseen text its surprise -log2 p. Rule: cut before a letter whose surprise is
+(context of K = 5 letters, 80 000 000 letters) then gives every letter of an unseen text its surprise -log2 p. Rule: cut before a letter whose surprise is
 larger than that of the letter before it and at least that of the letter after it, and larger than H bits. H is chosen on another piece of text (tune).
 Compared with the true places of the spaces: hit = part of our cuts that are true, found = part of the true places that we cut; lot = the same number of cuts by lot."""
 import json, sys

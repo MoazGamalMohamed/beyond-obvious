@@ -12,8 +12,8 @@ Needed: Python 3 with numpy, torch, matplotlib, pyarrow, and about 12 GB of memo
 | File | What it does | Numbers to change |
 |---|---|---|
 | sim/get.py, sim/text.py | bring the text; make it one line of 38 signs | which letters are kept |
-| sim/count.py | the table of counts, k = 0 to 10, on 10^6, 10^7, 10^8 signs | K, sizes |
-| sim/write.py | Shannon's book and pin | k |
+| sim/count.py | the counting model, context length k = 0 to 10, on 10^6, 10^7, 10^8 signs | K, sizes |
+| sim/write.py | Shannon's way of writing with a book opened at random | k |
 | sim/net.py | the two networks and their learning | sizes, minutes |
 | sim/probe.py | both networks are asked: surprise, feminine and masculine, writing alone | nouns, adjectives, words between |
 | sim/code.py | the text becomes one number and comes back | how many signs |
@@ -28,7 +28,7 @@ Needed: Python 3 with numpy, torch, matplotlib, pyarrow, and about 12 GB of memo
 | Check | Program | Expected |
 |---|---|---|
 | no knowledge | 5.248 bits | log2 38 = 5.248 |
-| best table | 2.171 bits at k = 6 | |
+| best counting model | 2.171 bits at k = 6 | |
 | the text after compression and back | the same text, sign for sign | the same |
 | length of the compressed text | sum of the surprises | at most 2 bits more (theorem 3) |
 | Markov chain run for 400 000 steps | vowels .432 | .432 |

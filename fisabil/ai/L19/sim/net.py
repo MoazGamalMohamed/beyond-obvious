@@ -1,6 +1,6 @@
 """net.py OUT.pt LETTERS.npy KIND MINUTES THREADS : a network that guesses the next sign. Text and test of count.py (first 100 000 000 signs; last 1 000 000).
-window: the last 16 signs, an arrow of 24 numbers for each, two layers of 768 and 512 rectifiers, 38 numbers (Bengio et al. 2003, with letters for words).
-door:   the network with doors of Lecture 18 (GRU), 512 numbers of memory, reading pieces of 128 signs.
+window: the last 16 signs, a vector of 24 numbers for each, two layers of 768 and 512 rectifiers, 38 numbers (Bengio et al. 2003, with letters for words).
+door:   the gated network of Lecture 18 (GRU), a hidden state of 512 numbers, reading pieces of 128 signs.
 Adam, cosine schedule over the time given. Prints and keeps bits per sign on the test text as it learns."""
 import json, sys, time
 import numpy as np, torch
