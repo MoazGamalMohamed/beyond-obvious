@@ -1,18 +1,18 @@
 # Problem video 4 (Lectures 7 and 8), texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
-TITLE: خطوة أوسع قليلًا، فصار التعلّم فوضى: ستّ مسائل محلولة | الذكاء الاصطناعي من الصفر، مسائل 4
-TITLE (en): A slightly larger step, and learning becomes chaos: six problems | AI from Zero, Problems 4 (in Arabic)
+TITLE: معدّل تعلّم أكبر قليلًا، ثمّ فوضى: ستّ مسائل محلولة | الذكاء الاصطناعي من الصفر، مسائل 4
+TITLE (en): A slightly larger learning rate, then chaos | AI from Zero, Problems 4 (in Arabic)
 
-ستّ مسائل من المحاضرتين السابعة والثامنة، نحلّها كاملة سطرًا بعد سطر، ونشرح كلّ معادلة: أفضل خطّ من ثلاث نقط بالورقة والقلم، ثمّ الخطّ نفسه بالنزول التدرّجيّ خطوة خطوة، ثمّ الجدار الذي تنفجر عنده الخطوة. وفي النهاية سطر واحد من البرمجة يتحوّل فيه النزول إلى فوضى، ونبرهن على ذلك.
+ستّ مسائل من المحاضرتين السابعة والثامنة، نحلّها كاملة سطرًا بعد سطر، ونشرح كلّ معادلة: أفضل خطّ من ثلاث نقط بالورقة والقلم، ثمّ الخطّ نفسه بالنزول التدرّجيّ خطوة خطوة، ثمّ حدّ الاستقرار الذي تتباعد بعده الخسارة. وفي النهاية أمر واحد في البرنامج يصير فيه النزول التدرّجيّ فوضى، ونبرهن على ذلك.
 
 بعد كلّ سؤال أوقفوا الفيديو وجرّبوا وحدكم.
 
 المسائل:
 1. أفضل خطّ لثلاث نقط بالقانون (linear regression)، وفحصه بشرطين
-2. ثلاث خطوات من النزول التدرّجيّ (gradient descent) باليد، ثمّ خطوة تنفجر
-3. الجدار من مصفوفة الانحناء (eigenvalue)، وتغيير التقويم الذي يبعده
-4. الطول من العمر والعمر من الطول: خطّان مختلفان، ومعامل الارتباط (correlation)، ومن أين جاء اسم الانحدار (regression)
-5. متوسّط بلا دفتر (running mean): نزول بالنرد، ومتى ننسى
-6. جبل له واديان: من نقطة واحدة إلى مكانين إلى أربعة إلى الفوضى (chaos)، وبرهان بجيب التمام
+2. ثلاث خطوات من النزول التدرّجيّ (gradient descent) باليد، ثمّ معدّل تعلّم أكبر تتباعد معه الخسارة
+3. حدّ الاستقرار من القيمة الذاتيّة (eigenvalue)، وطرح المتوسّط الذي يرفعه
+4. الطول من العمر والعمر من الطول: خطّان مختلفان، ومعامل الارتباط (correlation coefficient)، والانحدار نحو المتوسّط (regression toward the mean)
+5. المتوسّط المحدَّث (running mean) نزول تدرّجيّ عشوائيّ، والمتوسّط المتحرّك الأسّيّ (exponential moving average)
+6. البئر المزدوجة (double well): قيمة واحدة، ثمّ قيمتان، ثمّ أربع، ثمّ فوضى (chaos)، وبرهان بجيب التمام
 
 المحطّات:
 {CHAPTERS}
@@ -25,17 +25,17 @@ F. Galton, Regression towards mediocrity in hereditary stature, J. Anthropol. In
 #الذكاء_الاصطناعي #تعلم_الآلة #فيزياء
 
 === EN ===
-Six problems from Lectures 7 and 8, solved completely, line by line, with every equation explained: the best line through three points with pencil and paper, the same line by gradient descent step by step, and the wall at which the step explodes. At the end, one line of code in which the descent becomes chaos, and a proof of it.
+Six problems from Lectures 7 and 8, solved completely, line by line, with every equation explained: the best line through three points with pencil and paper, the same line by gradient descent step by step, and the stability limit beyond which the loss diverges. At the end, one line of code in which gradient descent becomes chaos, and a proof of it.
 
 After every question pause the video and try it yourself.
 
 The problems:
 1. The best line through three points by the formula (linear regression), tested with two conditions
-2. Three steps of gradient descent by hand, then a step that explodes
-3. The wall from the curvature matrix (eigenvalues), and a change of calendar that moves it away
-4. Height from age and age from height: two different lines, the correlation, and where the name regression comes from
-5. A mean without a notebook (running mean): descent by dice, and when to forget
-6. A mountain with two valleys: from one place to two, to four, to chaos, and a proof with a cosine
+2. Three steps of gradient descent by hand, then a larger learning rate with which the loss diverges
+3. The stability limit from the largest eigenvalue, and subtracting the mean, which raises it
+4. Height from age and age from height: two different lines, the correlation coefficient, and regression toward the mean
+5. The running mean is stochastic gradient descent; the exponential moving average
+6. The double well: one value, then two, then four, then chaos, and a proof with a cosine
 
 Chapters:
 {CHAPTERS_EN}

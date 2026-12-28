@@ -2,8 +2,19 @@
 chapter | كيف نعمل | How we work
 chapter | نبتة وثلاث نقط | A plant and three points
 chapter | ثلاث خطوات باليد | Three steps by hand
-chapter | أين الجدار؟ | Where is the wall?
-chapter | خطّان لجدول واحد | Two lines for one table
-chapter | متوسّط بلا دفتر | A mean without a notebook
-chapter | خطوة تصير فوضى | A step that becomes chaos
-chapter | ما حملناه | What to take with you
+chapter | أين حدّ الاستقرار؟ | Where is the stability limit?
+chapter | خطّان للنقط نفسها | Two lines for the same points
+chapter | تحديث المتوسّط | Updating a mean
+chapter | النزول والفوضى | Descent and chaos
+chapter | الخلاصة | Summary
+title | مسائل محلولة 4: الانحدار الخطّيّ والنزول التدرّجيّ | Solved problems 4: linear regression and gradient descent
+lectures | 7 8 |
+question | ماذا يحدث إذا زاد معدّل التعلّم على حدّ الاستقرار؟ | What happens when the learning rate passes the stability limit?
+needs | المحاضرتان السابعة والثامنة | Lectures 7 and 8
+result | أفضل خطّ لثلاث نقط (linear regression)، وفحصه بشرط القوى وشرط العزوم | The best line through three points (linear regression), tested by the balance of forces and of torques
+result | ثلاث خطوات من النزول التدرّجيّ (gradient descent) باليد، وخسارة تتباعد حين يكبر معدّل التعلّم | Three steps of gradient descent by hand, and a loss that diverges when the learning rate is larger
+result | حدّ الاستقرار من أكبر قيمة ذاتيّة (eigenvalue) للهسّيّة، ولماذا يكبر حين نطرح المتوسّط من المدخلات | The stability limit from the largest eigenvalue of the Hessian, and why it grows when the mean is subtracted from the inputs
+result | خطّ الطول من العمر وخطّ العمر من الطول: جداء الميلين مربّع معامل الارتباط (correlation coefficient)، والانحدار نحو المتوسّط (regression toward the mean) | The line for height from age and the line for age from height: the product of the slopes is the square of the correlation coefficient, and regression toward the mean
+result | المتوسّط الذي نحدّثه مع كلّ عدد نزول تدرّجيّ عشوائيّ معدّل تعلّمه 1/k، والمتوسّط المتحرّك الأسّيّ (exponential moving average) | A mean updated with every number is stochastic gradient descent with learning rate 1/k, and the exponential moving average
+result | نزول تدرّجيّ في بئر مزدوجة (double well): تضاعف الدورة (period doubling)، ثمّ فوضى (chaos) نبرهن عليها عند معدّل تعلّم يساوي 2 | Gradient descent in a double well: period doubling, then chaos, proved at learning rate 2
+code | حساب مستقلّ لكلّ جواب في الفيديو، وبرنامج البئر المزدوجة | An independent calculation of every answer in the video, and the double-well program
