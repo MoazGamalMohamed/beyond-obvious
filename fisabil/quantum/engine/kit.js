@@ -9,7 +9,7 @@ let CH = []; export const setChain = c => { CH = c; };                    // the
 export function page(n, goal, o = {}) {                             // n = step of the logic chain that is lit
   (o.bg || B.board)(); let x = 1850; const z = 37; CH.forEach((m, i) => { const w = B.wd(m, z), c = i === n ? K.y : i < n ? K.w : K.d; put(m, x, 56, z, { c, a: i === n ? 1 : i < n ? .62 : 1 }); x -= w + 20; if (i < CH.length - 1) { arrow(x, 45, x - 34, 45, { c: i < n ? K.s : K.d, w: 2.5, h: 11, a: i < n ? .8 : 1 }); x -= 54; } });
   line([[70, 82], [1850, 82]], { c: K.d, w: 1.5, a: .7 });
-  if (goal) { const p = o.goalAt ? q(...o.goalAt, .9, u => u) : 1; if (p > 0) { const y = /لم[جحخن]/.test(goal.s) ? 164 : 150; target(1832, y - 16, 15, p); put(goal, 1800, y, 56, { p, c: K.w }); } }        // these letters stand on each other and would touch the line above
+  if (goal) { const p = o.goalAt ? q(...o.goalAt, .9, u => u) : 1; if (p > 0) { const y = Math.min(172, Math.max(150, 92 - B.span(goal, 0, 0, 56, 0, -1)[1])); target(1832, y - 16, 15, p); put(goal, goal.s[0] === 'ك' ? 1786 : 1800, y, 56, { p, c: K.w }); } }        // letters that stand on each other reach high: such a title goes down until it is free of the line above
 }
 export const target = (x, y, r, p = 1) => { ring(x, y, r, { c: K.y, w: 3, p }); dot(x, y, r * .38 * cl(p * 2 - 1), K.y); };
 export const term = (ar, en, x, y, z, id, f, o = {}) => { const [x0] = wr(ar, x, y, z, id, f, { c: o.c || K.y }); wr(en, x0 - z * .45, y, z * .92, o.id2 || id, o.f2 ?? f + .2, { c: o.c2 || K.c, al: 'r' }); };

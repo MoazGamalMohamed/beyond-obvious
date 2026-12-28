@@ -30,7 +30,7 @@ export const vpt = (x, y, s, d, k, u) => { const [a, b] = along(WAY[k], u); retu
 export const vil = (x, y, s, d, o = {}) => { if ((o.a ?? 1) <= 0) return; const P = (u, v) => [x + d * s * u, y + s * v], G = (k, c, w, a = 1) => line(WAY[k].map(p => P(...p)), { c, w: w * s, a }); alpha(o.a ?? 1, () => {
   if (o.in !== 0) G('in', K.y, 7, .55); G('l', '#0b151b', 20); G('l', A1, 9, o.long ?? .9); G('s', A0, 9, o.short ?? .9); G('o0', K.y, 6 + 6 * (o.l0 ?? 0), .3 + .6 * (o.l0 ?? 0)); G('o1', K.y, 6 + 6 * (o.l1 ?? 0), .3 + .6 * (o.l1 ?? 0));
   if (o.ph != null) { const [X, Y] = P(0, -158); ring(X, Y, 47 * s, { c: PHC, w: 5 * s }); dot(X, Y, 44 * s, '#2a1f10'); arrow(X, Y, X + 38 * s * Math.cos(o.ph), Y - 38 * s * Math.sin(o.ph), { c: PHC, w: 8 * s, h: 19 * s }); if (Math.abs(o.ph) > .06) arc(X, Y, 20 * s, 0, o.ph, { c: PHC, w: 4 * s }); }
-  for (const u of [-180, 180]) { const [X, Y] = P(u, 0); group(X, Y, s, () => splitter(0, 0, d > 0 ? '/' : '\\', { hot: o.hot })); }
+  for (const u of [-180, 180]) { const [X, Y] = P(u, 0); group(X, Y, s, () => splitter(0, 0, (d > 0) === (u < 0) ? '/' : '\\', { hot: o.hot })); }
   if (o.det !== 0) { const [X0, Y0] = P(318, 0), [X1, Y1] = P(180, 134); group(X0, Y0, s, () => det(0, 0, [-d, 0], { lit: (o.l0 ?? 0) > .02 ? o.l0 : 0 })); group(X1, Y1, s, () => det(0, 0, [0, -1], { lit: (o.l1 ?? 0) > .02 ? o.l1 : 0 })); if (o.ex) alpha(o.ex, () => { const [a, b] = P(318, -52), [c, e] = P(245, 178); num(0, a, b, 70 * s, { al: 'c', c: A0 }); num(1, c, e, 70 * s, { al: 'c', c: A1 }); }); }
   (o.pt || []).forEach(([k, u, a, c]) => { if (u > 0 && u < 1 && (a ?? 1) > 0) { const [X, Y] = vpt(x, y, s, d, k, u); photon(X, Y, { r: 17 * s, a: a ?? 1, c }); } });
 }); };

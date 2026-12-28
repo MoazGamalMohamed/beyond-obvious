@@ -27,7 +27,7 @@ const watch = (it, x, y, z, o) => { let b = [1e9, 1e9, -1e9, -1e9]; const m = g.
 export function ink(it, x, y, z, o = {}) { if (spy.mute) return; if (spy.on && (o.p ?? 1) > 0 && it.g.length) watch(it, x, y, z, o);                            // it = item, x y = start of the baseline, z = size of one em in px
   const p = o.p ?? 1; if (p <= 0) return; const G = it.g, n = G.length, lag = Math.max(2.5, n * .18), old = g.globalAlpha, a0 = old * cl(o.a ?? 1); if (a0 <= 0) return;
   for (let i = 0; i < n + it.r.length; i++) {
-    const R = i >= n ? it.r[i - n] : null; let u; if (p >= 1) u = 1; else { const k = R ? firstRight(it, R) : i; u = cl((p * (n + lag) - k) / lag); } if (u <= 0) continue;
+    const R = i >= n ? it.r[i - n] : null; let u; if (p >= 1) u = 1; else { const k = R ? R[5] ?? firstRight(it, R) : i; u = cl((p * (n + lag) - k) / lag); } if (u <= 0) continue;
     if (R) { g.globalAlpha = a0; g.fillStyle = R[4] || o.c || K.w; g.fillRect(x + R[0] * z, y + R[1] * z, R[2] * z * io(u), Math.max(1.6, R[3] * z)); continue; }
     const q = G[i], c = (!o.mono && q[3]) || o.c || K.w, s = q[4] * z; g.save(); g.translate(x + q[1] * z, y + q[2] * z); g.scale(s, flip(q[0]) ? -s : s); const P = pth(q[0]);
     if (u < 1) { const L = LEN[q[0]]; g.globalAlpha = a0; g.strokeStyle = c; g.lineWidth = 1.7 / s; g.lineJoin = 'round'; const m = cl(u / .72); g.setLineDash([L * m, L]); g.stroke(P); g.setLineDash([]); g.globalAlpha = a0 * ss(.45, 1, u); } else g.globalAlpha = a0;

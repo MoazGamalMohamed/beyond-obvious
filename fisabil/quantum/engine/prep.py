@@ -1,6 +1,6 @@
 """prep.py OUT.json FILE.js ... : every formula M`...` and every piece of Arabic writing A`...` used in the scenes -> outlines of its glyphs.
 Formulas: LaTeX with the Euler fonts (eulervm), then dvisvgm; Arabic: HarfBuzz with Aref Ruqaa, whose Latin letters are Euler too, so both look like one hand.
-Units: 1 = one em, baseline at y = 0, y grows downwards. Item: {w, u, d, g: [[path, x, y, colour, scale]...] in writing order, r: rules [[x, y, w, h, colour]...]}
+Units: 1 = one em, baseline at y = 0, y grows downwards. Item: {w, u, d, g: [[path, x, y, colour, scale]...] in writing order, r: rules [[x, y, w, h, colour, number of the sign after which it is drawn (Arabic lines only)]...]}
 Arabic markup {y|...} colours a part (y yellow, c cyan, r red, g green, s grey, o orange, p purple, t teal)."""
 import sys, re, json, os, subprocess, tempfile, hashlib
 import xml.etree.ElementTree as ET
@@ -117,17 +117,18 @@ def arabic(s):
         if c == 'm': runs.append((t, c, False)); continue
         c = COL.get(c, '')
         for m in re.finditer(r'[A-Za-z0-9][A-Za-z0-9 .,:/+%\'’()–-]*[A-Za-z0-9%)]|[A-Za-z0-9]|[^A-Za-z0-9]+', t): runs.append((m[0], c, not re.match('[A-Za-z0-9]', m[0])))
-    x, g, up, dn = 0.0, [], 0, 0                                            # pen moves to the left: x goes from 0 to -width
+    x, g, ru = 0.0, [], []                                                  # pen moves to the left: x goes from 0 to -width; ru = the bars of fractions and roots
     for t, c, rtl in runs:
         if c == 'm':                                                        # a formula inside the sentence
-            it = MATH[t]; x -= it['w'] + .06; g += [[a, round(x + b, 4), y, col, k] for a, b, y, col, k in it['g']]; x -= .06; continue
+            it = MATH[t]; x -= it['w'] + .06; n0 = len(g); g += [[a, round(x + b, 4), y, col, k] for a, b, y, col, k in it['g']]
+            ru += [[x + a, y, w, h, col, n0 + max([i for i, q in enumerate(it['g']) if q[1] < a + .02], default=0)] for a, y, w, h, col in it['r']]; x -= .06; continue      # a bar is drawn right after the sign on its left
         inf, pos = f.shape(t, rtl); w = sum(p.x_advance for p in pos) / f.e; px = x - w; gl = []; up = lift(f, t, inf, pos) if rtl else {}
         for a, p in zip(inf, pos):
             d = f.path(a.codepoint)
             if d: gl.append([pid('A' + d), round(px + p.x_offset / f.e, 4), round(-(p.y_offset + up.get(a.cluster, 0)) / f.e, 4), c, round(1 / f.e, 6)])
             px += p.x_advance / f.e
         g += gl[::-1] if rtl else gl; x -= w
-    return {'w': round(-x, 4), 'u': .8, 'd': .35, 'g': [[a, round(b - x, 4), y, c, k] for a, b, y, c, k in g], 'r': [], 'rtl': 1}
+    return {'w': round(-x, 4), 'u': .8, 'd': .35, 'g': [[a, round(b - x, 4), y, c, k] for a, b, y, c, k in g], 'r': [[round(a - x, 4), y, w, h, c, k] for a, y, w, h, c, k in ru], 'rtl': 1}
 
 
 if __name__ == '__main__':
