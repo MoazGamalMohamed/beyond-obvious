@@ -1,0 +1,14 @@
+// s8.js: lines 801-806, what the seven solutions have in common (three habits), and what comes next
+import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, rrect } from 'board';
+import { pg, wr, fade, done, habits, notebook, row2, bars, atom, INK } from './kit.js';
+const H = [['802', A`نعدّ قبل أن نحسب`, () => { for (let i = 0; i < 4; i++) line([[-120 + i * 52, -70], [-120 + i * 52, 70]], { c: INK, w: 13 }); line([[-150, 60], [70, -60]], { c: '#c4470f', w: 13 }); line([[130, -70], [130, 70]], { c: INK, w: 13 }); }, [[A`الأضلاع مرّتين: عرفنا المخمّسات`, 0, 'w5', K.y], [A`المجاهيل: عرفنا المستوى الأوسط`, 1, 'w11', K.c]]],
+  ['803', A`نسأل عن المجموع`, () => { const V = [40, 110, 70, 130, 55]; V.forEach((v, i) => rrect(-170 + i * 70, 90 - v, 48, v, 5, '#1f7fa3')); line([[-190, 9], [190, 9]], { c: '#c4470f', w: 11, dash: [26, 14] }); }, [[A`الإزاحة تختلف من إلكترون إلى آخر`, 0, 'w8', K.y], [A`والمتوسّط خليّة واحدة`, 1, 'w13', K.c]]],
+  ['804', A`القانون مع شروطه`, () => { rrect(-120, -100, 240, 200, 14, '#ffffff', { s: INK, w: 7 }); for (let i = 0; i < 3; i++) { rrect(-92, -72 + i * 56, 36, 36, 5, null, { s: '#1d6b45', w: 7 }); line([[-84, -54 + i * 56], [-74, -42 + i * 56], [-58, -72 + i * 56]], { c: '#1d6b45', w: 8 }); line([[-36, -54 + i * 56], [90, -54 + i * 56]], { c: '#8a6a4c', w: 9 }); } }, [[A`السقف: حين لا يكون العدد صفرًا`, 0, 'w6', K.y], [A`الطور ثابت: ما دام التناظر قائمًا`, 1, 'w13', K.c]]]];
+const end = () => done(A`سبع مسائل، وثلاث عادات`, '801'), hab = () => habits(A`ثلاث عادات نأخذها معنا`, H);
+const note = () => notebook(A`نريد: أن تحاولوا وحدكم`, '805', 5, [[A`خمس مسائل أخرى`, 'w4', K.y], [A`وحلولها معها`, 'w7', K.g], [A`في دفتر المحاضرتين`, 'w1', K.s]]);
+const next = () => {
+  const t = B.T; pg(4, 8, A`الجلسة القادمة`); alpha(fade('806', 'w4'), () => { const n = 9, X = Array.from({ length: n }, (_, i) => 1050 + i * 95); bars(X, 560, X.map((_, i) => i % 2 ? 0 : Math.exp(-i * .5) * (.9 + .1 * Math.sin(t * 3))), 220, 40); row2(1050, 95, n, 600, 32, i => i % 2 ? .95 : .4, { w: 34 }); put(A`حالة عند الطرف`, 1430, 820, 92, { al: 'c', c: K.y }); });
+  alpha(fade('806', 'w7'), () => { const Y = x => 520 + 70 * Math.sin((x - t * 90) / 58); line(Array.from({ length: 101 }, (_, i) => [110 + i * 7.6, Y(110 + i * 7.6) + 34]), { c: K.g, w: 10 }); for (let k = 0; k < 3; k++) { const x = 110 + (t * 90 + 58 * TAU * k - 110 + 29 * PI + 116 * TAU) % (174 * TAU); if (x < 870) dot(x, Y(x), 27, K.o); } put(A`مضخّة تنقل الإلكترونات`, 490, 820, 92, { al: 'c', c: K.g }); });
+  wr(A`حاولوا، وأخطئوا، ثمّ حاولوا مرّة أخرى`, 960, 1000, 104, '806', 'w10', { al: 'c', c: K.w });
+};
+export const s8 = [{ n: 'done', from: '801', f: end }, { n: 'habits', from: '802', f: hab }, { n: 'notebook', from: '805', f: note }, { n: 'next', from: '806', f: next }];

@@ -1,0 +1,97 @@
+1|Welcome to the fourth problem session. Seven problems from Lectures 7 and 8, solved line by line.
+2|The method is the same as before: we write what we know, then what we want, then we solve, then we doubt the answer.
+3|The first four problems are about curvature and surfaces: a football, then the Earth, then the momentum page.
+4|The last three are about a row with two atoms in every cell. In every problem there is a number that does not change, even when everything around it does.
+5|After every question, pause the video and try it on your own.
+101|Problem one. A football is made of pentagons and hexagons, and three faces meet at every corner. It has twelve pentagons. Can we make a ball with eleven?
+102|From Lecture 7 we know: corners minus edges plus faces equals two, for every closed surface without a hole. This is
+9102|Euler's formula.
+103|We call the number of pentagons P and the number of hexagons X. The number of faces is their sum.
+104|Question: how many edges does this ball have? And how many corners?
+105|We count the edges of the faces: five for each pentagon and six for each hexagon. But every edge lies between two faces, so we have counted it twice.
+106|And every corner lies between three faces, so we have counted it three times. We divide by two, then by three.
+107|We put all this into Euler's formula. The number of hexagons disappears! What remains is a sixth of the number of pentagons, and it equals two.
+108|So there are twelve pentagons, whatever the number of hexagons. Not eleven, and not thirteen.
+109|What it means: at a corner, three angles of hexagons fill 360 degrees, so nothing is missing there. Every pentagon removes sixty. And the total missing angle is 720.
+110|What if we made a torus out of the hexagons instead of a ball? Its total missing angle is zero, so it needs no pentagon.
+111|We ask the computer. We scatter points on the ball that repel each other, and draw a cell around each point. We do not tell it how many edges a cell has.
+112|Thirty-two points: twelve pentagons. Three hundred points: nineteen pentagons! Did we make a mistake?
+113|No. Seven cells appeared that have seven edges each. Each of them adds sixty degrees and cancels one pentagon. Nineteen minus seven: twelve!
+201|Problem two. An ant walks on a large ball and never leaves its surface. How does it know that the surface is curved? And how does it measure the curvature?
+202|It walks from one point, in every direction, over a fixed distance that we call r. The ends of the paths lie on a circle. Then it measures the circumference of the circle.
+203|Question: what is the circumference of this circle? Is it two pi r?
+204|We look from outside. The path of the ant is an arc, so the distance from the circle to its axis is shorter than the path.
+205|This distance is the radius of the ball times the sine of the angle. The angle is the path over the radius of the ball. We multiply by two pi and get the circumference.
+206|But the ant does not know the radius of the ball. So we expand the sine, since the circle is small. We get the circumference on flat paper, minus a term that grows with the cube of the path.
+207|The ant divides this deficit by the cube of the path, multiplies by three, and divides by pi. The result is one over the square of the radius. It is called
+9207|The Gaussian curvature.
+208|The ant measured the curvature without leaving the surface! We did the same on the momentum page: we divided the phase of a tile by its area, and we did not leave the page.
+209|Let us put in the numbers of the Earth: a circle with a radius of one thousand kilometres. Its circumference is 26 kilometres shorter than that of the same circle on paper.
+210|This is why the peel of an orange tears when we lay it flat. The circumference of its rim is shorter than a flat circle needs.
+211|We ask the computer. Hundreds of paths, each made of small straight steps. After every step we put the ant back on the surface. Then we measure the circumference.
+212|The smaller the circle of the ant, the closer its measurement comes to the true curvature.
+301|Problem three. All states of a band are occupied, and its Chern number is one. A constant force acts on the electrons in the forward direction until they complete a Bloch round. How far do they move sideways?
+302|We know that the curvature gives a sideways velocity. It is the product of the rate of change of the momentum and the curvature. It is called
+9302|The anomalous velocity.
+303|Question: is the displacement the same for all electrons?
+304|No. The sideways momentum does not change. Every electron passes along one line of the momentum page and collects the curvature on that line only.
+305|Now we compute the average. All states of the band are occupied, so there are electrons on every line. And the sum over the lines is the sum over the whole page.
+306|We know the total curvature of the page: two pi times the Chern number. So the average displacement is the Chern number times the length of the cell. Exactly one cell!
+307|What about the usual velocity, the slope of the energy? The energy returns to its first value at the end of the page, so the average of its slope is zero.
+308|Let us put in numbers: a thousand volts per metre, and a cell half a nanometre long. The round takes eight billionths of a second, and the sideways speed is six centimetres per second.
+309|Slow! But the band contains very many electrons. So a current appears sideways that can be measured, and the Chern number sets its size. This is the Hall effect.
+310|We ask the computer and do not mention any curvature. We solve Schroedinger's equation with the force forward once and backward once, then subtract. This removes the usual velocity.
+311|Some electrons moved by three cells, others by less than a third of a cell. The average is one!
+312|If the Chern number is zero, some move to the right and some to the left. The average is zero.
+401|Problem four. A thin crystal whose cell is 0.4 nanometres long, with one electron in every cell. The Chern number is one. What is the largest possible gap?
+402|From Lecture 7 we know the ceiling of the gap, its upper bound: two pi, times h-bar squared, times the density of electrons, divided by the mass of the electron and by the Chern number.
+403|Question: how many electrons are there in a square nanometre? And what is the ceiling?
+404|The density is one over the area of the cell: six and a quarter electrons per square nanometre. So the ceiling is three electronvolts.
+405|The thermal energy at room temperature is one fortieth of an electronvolt. The ceiling is more than a hundred times larger!
+406|So this ceiling does not forbid such an insulator from working at room temperature. Then why is the gap so small in twisted layers?
+407|Because the area of the cell there is hundreds of times larger. The density is hundreds of times smaller, and so is the ceiling.
+408|We doubt, with a case that we know. We remove the crystal and leave the magnetic field alone, with as many electrons as flux quanta. Then the gap equals the ceiling exactly.
+409|We ask the computer. We start from there, then increase the potential of the crystal little by little. The gap goes down, then it closes.
+410|Then it opens and grows until it passes the ceiling! Question: is the law wrong?
+411|No. When the gap closed, the Chern number changed and became zero. And this ceiling exists only if the number is not zero.
+501|Problem five. A row with two atoms in every cell, a first and a second. At its end we add one more first atom without a partner. The bridges are all different, as we like.
+502|We measure the energy from the energy of a single atom, so that is our zero. We want to know: does this row have a level exactly at zero?
+503|We know the chiral symmetry: every bridge joins a first atom to a second one. So in the equation of a second atom only the amplitudes of its two first neighbours appear.
+504|We set the amplitudes on the second atoms to zero. Question: how many equations remain? And how many unknowns?
+505|The equations of the first atoms are satisfied, since everything in them is zero. One equation remains for each second atom. The unknowns are the amplitudes on the first atoms, and there is one more of them.
+506|There are more unknowns than equations, so there must be a solution that is not zero! And we did not ask for the value of any bridge.
+507|What does this state look like? From the equation of each second atom: the ratio of the next amplitude to the previous one is minus the inner bridge over the outer bridge.
+508|We multiply all the ratios. If the product of the outer bridges is larger, the amplitude is larger at the left end. If it is smaller, at the right end. It is called
+9508|A zero mode.
+509|What it means: one atom finds no partner. When we change the bridges, the state moves from one end to the other, and its energy does not change.
+510|We ask the computer: three hundred rows with random bridges. In every row there is a level exactly in the middle, and its amplitudes are on the first atoms only.
+601|Problem six. To the inner and the outer bridge we add a third one that skips a whole cell. The inner bridge is one. When is the winding number zero, or one, or two?
+602|We know that the vector of the bridges, called h, is the sum of three vectors. The first is fixed, the second makes one turn, and the third makes two.
+9602|The vector h.
+603|We write it as a complex number, and call the number that turns z. Then the vector of the bridges becomes a polynomial whose highest term is z squared.
+604|It has two roots, two values at which it vanishes. Question: how are the two roots related to the winding number?
+605|We write it as a product of two factors: z minus the first root, times z minus the second root. The angle of the product is the sum of the two angles.
+606|Each factor is a vector from the root to z. If the root is inside the circle, the vector makes a full turn. If it is outside, the vector tilts and comes back, without completing a turn.
+607|So the winding number is the number of roots inside the circle! And when a root crosses the circle, the vector vanishes and the gap closes.
+608|If the second bridge is larger than the sum of the other two, one root is inside and the other is outside. The number is one.
+609|Otherwise both roots are on the same side. Their product is one over the third bridge. If the third bridge is larger than one, both are inside and the number is two. If it is smaller, the number is zero.
+610|We ask the computer. Hundreds of rows with two ends and random bridges. We count the pairs of levels whose energy is zero. They agree with the phase diagram in every row.
+611|Why does the number of states at the end equal the winding number? That is the subject of Lecture 9.
+701|The last problem. We cut all the inner bridges and make the two atoms different: the energy of the first is m, and that of the second is minus m. What is the Zak phase?
+702|We know one answer: when the two atoms are alike, the phase is pi.
+703|The probability of each electron is shared by two atoms: a first one in its own cell and a second one in the neighbouring cell. The probability on the second is larger, because its energy is lower. We call this probability p.
+704|Question: when the step angle makes a full turn, which of the two amplitudes turns?
+705|Only the second, because it is in the neighbouring cell. So the size of the phase is a full turn times the probability on the second atom.
+706|If m is zero, the probability is one half and the phase is pi. If m becomes large, the probability becomes one. And a full turn is the same as zero!
+707|So the phase went gradually from half a turn to zero, and the gap did not close. The difference between the two atoms broke the chiral symmetry that protected it.
+708|Now we go once around the point at which the gap closes. We change the difference between the two bridges, and the difference between the two atoms. Question: does the phase return to its first value?
+709|In the first half of the round it increases from zero to pi. In the second half m changes its sign. So the phase does not go back; it continues from pi to two pi.
+710|The phase tells us where the electron sits in its cell. If it increases by a full turn, all electrons have moved by one cell. This is
+9710|The Thouless pump.
+711|We ask the computer. A ring of sixty cells, and we compute the places of the electrons. Around the point: one turn. If we go round far away from it: zero.
+801|Seven problems. What do we take with us? Three habits.
+802|The first: we count before we compute. We counted the edges twice, and found the pentagons. We counted the unknowns, and found that the row has a level in the middle.
+803|The second: we ask for the sum, not for the parts. The displacement differs from one electron to another, and the average is one cell.
+804|The third: we keep the law together with its conditions. The gap passed the ceiling because the number had become zero. The phase changed because the symmetry was broken.
+805|The notes of the two lectures contain five more problems, with their solutions.
+806|In the next session: a state at the end of a row, and a pump that moves electrons. Try, make mistakes, then try once more.
