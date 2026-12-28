@@ -24,7 +24,7 @@ const trapB = f => {
 // o.v(i) = brightness of ion i; o.beam = [ion, strength]
 const LD = V(.55, .05, .82).normalize(), W0 = C(0xf1f8ff);
 export const trap = o => {
-  const O = set('trap17', trapB), cp = V(...o.cam), v = o.v || (() => .75), t = B.T, X = i => xi(i) + .008 * Math.sin(t * 2.1 + i * .9); O.b.forEach((g, i) => { const x = X(i), k = cl(v(i)); g.position.x = x; g.material.emissiveIntensity = .05 + 1.9 * k; g.h.position.set(x, 0, 0); g.h.material.color.copy(g.cc).multiplyScalar(.85 * k); g.h.scale.setScalar(.72); g.w.position.set(x, 0, 0); g.w.material.color.copy(W0).multiplyScalar(.75 * k); g.w.scale.setScalar(.22); O.li[i].position.x = x; O.li[i].intensity = .7 * k; });
+  const O = set('trap17', trapB), cp = V(...o.cam), v = o.v || (() => .75), t = B.T, X = i => xi(i) + .008 * Math.sin(t * 2.1 + i * .9); O.b.forEach((g, i) => { const x = X(i), k = cl(v(i)); g.visible = v(i) > -.5; g.position.x = x; g.material.emissiveIntensity = .05 + 1.9 * k; g.h.position.set(x, 0, 0); g.h.material.color.copy(g.cc).multiplyScalar(.85 * k); g.h.scale.setScalar(.72); g.w.position.set(x, 0, 0); g.w.material.color.copy(W0).multiplyScalar(.75 * k); g.w.scale.setScalar(.22); O.li[i].position.x = x; O.li[i].intensity = .7 * k; });
   const [bi, P] = o.beam || [0, 0], j = cl(bi, 0, 4), a = Math.floor(j), x = lerp(X(a), X(Math.min(4, a + 1)), j % 1); O.lb.forEach((q, i) => { q.o.visible = P > .005; q.m.uniforms.k.value = (i ? .34 : 1) * P; q.set(u => { const d = lerp(-7, 7, u); return [x - LD.x * d, -LD.y * d, -LD.z * d, 1]; }, lerp(q.w, i ? .30 : .09, P), cp); });
   show(O, o, { bloom: .42, ex: o.ex ?? 1.15, sat: 1.10, con: .10, vg: .55, dof: o.dof });
 };
