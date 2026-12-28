@@ -1339,3 +1339,4 @@ LEX.update({"فبيطلّع": ("فَبِيْطَلَّع", "", "moaz"), "وبي�
             "هيطلّع": ("هَيْطَلَّع", "", "moaz")})
 # Dec 28 rewords away from «العربية» (gate: its ال vowel never matches moaz's own)
 LEX.update({"راكنة": ("رَاكْنَة", "", "author"), "ثانيتين": ("سَانِيتِين", "", "author"), "الصندوق": ("الصَّنْدُوق", "", "author"), "المكشوف": ("المَكْشُوف", "", "author"), "فرملت": ("فَرْمِلِت", "", "author")})
+LEX.update({"شغّله": ("شَغَّلُه", "", "author")})  # imperative «turn it on» (P063 L9), not «شُغْلُه» his work
