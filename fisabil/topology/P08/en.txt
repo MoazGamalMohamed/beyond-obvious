@@ -1,0 +1,97 @@
+1|Welcome to the eighth problem session. Seven problems from Lectures 15 and 16.
+2|The method is the same as before: we write what we know, then what we want, then we solve, then we doubt the answer.
+3|In the first four we stay with graphene: when does a gap open in it? Why do its plateaus appear at room temperature? And how does the electron cross barriers?
+4|In the last three we turn the angle in the Haldane model, open the gap with light, and then calculate how wide a strip must be.
+5|After every question, pause the video and try it on your own.
+101|Problem one. Every atom in graphene has three equal bridges, and a bridge is the hopping to a neighbouring atom. The two bands meet at two points, the tips of the two cones.
+102|We strengthen the third bridge alone. Where do the two tips go? And when does the gap open?
+103|We know that the energy is the length of the sum of three vectors. The length of a vector is the strength of its bridge, and its angle comes from the momentum. The energy is zero when the three vectors close a triangle.
+104|Let the third be one and a half times each of the other two. Question: what is the angle between the two equal vectors?
+105|From the law of cosines: the cosine of the angle is half the square of the ratio, minus one. So the angle is 83 degrees. It was 120.
+106|The triangle can be closed in two ways, one the mirror image of the other. So the angles of the two tips are opposite. The stronger the bridge, the closer the tips.
+107|Question: when do they meet?
+108|When the third becomes twice each of them. Then the three vectors lie on one line, and the angle is zero. After that the triangle can never be closed, so the gap opens.
+109|At the meeting itself something remarkable happens. Along the strong bridge the energy grows in proportion to the momentum, with twice the usual speed. Across it, the energy grows with the square of the momentum. So the same electron has no mass in one direction, and has a mass in the other!
+110|Why was it possible for the two tips to disappear? Because the Berry phase round the first is pi, and round the second minus pi, and their sum is zero. This is called the merging of Dirac points.
+9110|Merging of Dirac points.
+111|We ask the computer. It searches the whole Brillouin zone for places where the energy is zero, while we strengthen the bridge. It finds two points that approach each other and meet. Then the gap grows in a straight line.
+201|Problem two. Hall plateaus were measured in graphene at room temperature, at 45 teslas. Why do they not appear there in gallium arsenide?
+202|We know the condition: the distance between Landau levels must be much larger than the thermal energy. So we calculate the first distance in both materials.
+203|In gallium arsenide the electron has an effective mass. The distance is h-bar times the frequency of its rotation in the field, and this frequency is the charge of the electron times the field, over the mass.
+9203|The cyclotron frequency.
+204|So there the distance grows with the field in a straight line. In graphene, the energy is the speed times the momentum. The field fixes the area of the circle of momentum, and the radius comes from its root. So the distance grows with the square root of the field.
+205|Question: in which of the two materials is the distance larger in a weak field?
+206|In graphene. The root grows fast at the beginning and then slows down. The straight line starts below it, and then catches up.
+207|We put in the numbers. In graphene 0.24 electronvolt, which corresponds to 2700 kelvin. In gallium arsenide 0.08, which corresponds to 900 kelvin.
+208|Room temperature is 300 kelvin. If the Fermi level lies in the middle of the gap, heat fills about one fifth of the states in the next level of gallium arsenide. In graphene, one in a hundred.
+209|Question: when are the two distances equal?
+210|We set the two formulas equal and square them, and find about 400 teslas. The strongest steady fields in the laboratory are about 45. So the distance in graphene is larger in all these fields.
+211|We ask the computer. A strip of the honeycomb, with the field in the phases of its jumps. We do not give it a cone. Beside it a strip for the ordinary electron. The dots come from the computer, the two lines from the two formulas.
+301|Problem three. In graphene the electron crosses a barrier higher than its energy, if it comes straight at it. What if it comes at an angle?
+302|Its energy is 0.08 electronvolt. The height of the barrier is 0.20, and its width is 100 nanometres. We want an angle at which the electron always crosses.
+303|We know that the momentum around the tip is the energy over the speed. Outside, the energy is 0.08 away from the tip of the cone. Inside the barrier, 0.12. So the momentum inside is one and a half times larger.
+304|The barrier does not change along its length. So the component of the momentum along it does not change. The component perpendicular to it we calculate with the theorem of Pythagoras.
+3041|Inside, the energy lies below the tip of the cone. So the velocity of the electron is opposite to its momentum, and the path bends to the other side. This is called negative refraction.
+9304|Negative refraction.
+305|Inside the barrier, the wave is reflected from both faces, back and forth. Question: when does all reflection disappear?
+306|When the width of the barrier is half a wavelength, or two halves, or three halves, and so on. Then the perpendicular component times the width is a multiple of pi, and every reflection cancels the one before it. This is called a Fabry-Perot resonance.
+9306|A Fabry-Perot resonance.
+307|We put in the numbers. At the angle zero, the product is slightly less than six pi. The more the electron is tilted, the smaller it gets, until it approaches four and a half pi.
+308|Question: how many angles satisfy the condition?
+309|One! Between four and a half and six there is only one whole number: five. We solve the equation, and the angle is 55 degrees.
+310|At the angle zero it crosses as well, but for a different reason. The barrier does not turn the Bloch vector over, so the electron is not reflected, whatever the width.
+311|We ask the computer. It calculates the amplitude atom by atom across the barrier. Two peaks appear: at zero, and at about 54 degrees. The difference is small, because the cone is an approximation near the tip.
+401|Problem four. We put two sheets of graphene one above the other, as in graphite. This is called bilayer graphene.
+9401|Bilayer graphene.
+402|What is the energy of the electron there? What are the numbers of the plateaus? And does it cross the barrier as it did before?
+403|We know that some atoms lie above others, and the electron jumps easily between them. Two atoms remain, one in each sheet. To move between them, it jumps in the first sheet, then to the second, then jumps in the second.
+404|Every jump within a sheet gives one factor of the momentum. Two jumps, so the square of the momentum! The energy is therefore the square of the momentum over twice the mass. The electron has a mass, and there is no gap.
+405|The Bloch vector turns twice round the tip, so the Berry phase is two pi. Question: are the plateaus shifted by half a step, as in the single sheet?
+406|No. A phase of two pi is a full turn, and it changes nothing. In the field, the energy of level N is h-bar omega c, times the square root of N times N minus one.
+407|Question: how many levels have energy zero?
+408|Two: N equals zero, and N equals one. Every level has four seats, that is four states, for every flux quantum: two valleys, and two directions of the spin. So there are eight seats at zero.
+409|When the Fermi level lies at zero, half of them are occupied. So the first plateau is four, then eight, then twelve. This is what was measured in 2006.
+410|And the barrier? The vector turns twice, so it is the same for the forward wave and the reflected one, and inside the barrier it is reversed. So the wave finds no state to carry it inside. If the electron comes straight at a wide barrier, it is reflected.
+411|We ask the computer. We give it the atoms of the two sheets, in a field. At zero there are two states in every valley, and in the single sheet one state. When the barrier is fifteen nanometres wide, less than one in a thousand crosses.
+501|Problem five. In the honeycomb we add the hopping to the next nearest neighbour. It picks up an angle from the field, which we call phi. This is the Haldane model.
+9501|The Haldane model.
+502|We raise the energy of the first atom by three tenths of t, and lower the second by the same amount. The hopping to the next nearest neighbour is one tenth of t. We turn phi through a full circle. When does the gap close? And what is the Chern number?
+503|We know the mass at each tip. It has two parts. The first, m, comes from the difference between the two atoms, and is the same at both tips. The second comes from the field: we add it at the first tip, and subtract it at the second.
+504|The second part is three, times the root of three, times the hopping to the next nearest neighbour, times the sine of phi. Question: at which angles are the two parts equal?
+505|When the sine is one over the root of three: at 35 degrees, and at 145. There the mass vanishes at the second tip.
+506|When the sine is negative, with the same size, the mass vanishes at the first tip: at 215 and at 325.
+507|So the four angles divide the circle. Between the first two, the signs of the two masses are opposite, and the number is one. Between the other two, the number is minus one. Elsewhere it is zero.
+508|Question: at the angle zero, the gap is six tenths of t. At 90 degrees, about four tenths. In which of them is the Chern number not zero?
+509|At 90, where the gap is smaller! The size of the gap does not fix the number. The signs of the two masses do.
+510|The physical meaning: the sign tells us where the wave sits, on the first atom or on the second, in the filled band at the tip. If it is the same atom at both tips, the number is zero. If it differs, the number is one, or minus one.
+511|We ask the computer. At every angle it adds up the Berry phases over the tiles of the cake, that is the torus. The numbers come out: zero, one, zero, minus one, zero. They change at the same four angles.
+601|Problem six. We shine circularly polarized light on graphene. The energy of the photon is 0.19 electronvolt, and the electric field is 26 million volts per metre. What is the gap?
+602|We know that this field pushes the electron in a circle, so its momentum turns round the tip of the cone. We call the energy on this circle W: the speed times its radius.
+603|We move to a frame of reference that turns with this field. There the vector d stands still. But the rotation adds a component along the axis: half the photon energy.
+9603|The rotating frame.
+604|The length of the vector follows from the theorem of Pythagoras. Then we return to the laboratory, and subtract half the photon energy. What remains is the mass.
+605|We put in the numbers. W is 0.09 electronvolt. Question: what is the gap?
+606|Twice the mass: 71 millielectronvolts. In the paper from Hamburg, for this same light, 69.
+607|Question: we lower the field to one half. Does the gap fall to one half?
+608|By more than that! It becomes 20 millielectronvolts, less than a third of the first. When the light is weak, the gap is proportional to the square of the field. The electron absorbs a photon and then gives it back, and each of the two steps brings one factor of the field.
+609|Question: we restore the field, and double the photon energy. Does the gap grow?
+610|No, it becomes only ten! Fast light changes its direction before the momentum gets far from the tip, so the circle shrinks. That is why we choose light of low frequency, and not visible light.
+611|We ask the computer. We turn the field through a full circle, moment by moment, and measure the phase that each state at the tip picks up. From the difference of the two phases we find the gap. The dots fall on the line of the formula.
+701|Problem seven. A strip of the Haldane model. On every edge there is a channel in one direction, and the two directions are opposite. How wide must the strip be, so that the electron does not come back?
+702|We know that the state that moves back lies on the opposite edge. So nothing comes back unless the wave reaches from one edge to the other.
+703|The edge state extends a little into the inside. Every time we go a distance xi further, the amplitude falls to about one third. Xi is called the decay length.
+9703|The decay length.
+704|It is h-bar times the speed, over the mass. Question: if the gap grows, does the edge state become wider or narrower?
+705|Narrower, because the mass is in the denominator. The energy of the state lies in the gap, and the larger the gap, the faster the wave falls off inside.
+706|We take graphene, with a hopping to the next nearest neighbour of one tenth of the first hopping. The mass is about one and a half electronvolts, and xi is four tenths of a nanometre: about three bridges.
+707|The probability is the square of the amplitude. So the probability of coming back falls with twice the width over xi in the exponent. We want it to be one in a billion.
+708|Question: what is the width?
+709|The natural logarithm of a billion is about 21. Half of it, times xi: about four nanometres!
+710|The mass of Hamburg is about forty times smaller. So xi is about 19 nanometres, and the width about 200. A small gap needs a wide sheet.
+711|We ask the computer. It calculates the energies of the strip from the jumps, and measures the difference between the energies of the two edges. With every nanometre, the difference falls about ten times. This is what xi says.
+801|Seven problems. What do we take with us? Three habits.
+802|The first: we draw before we calculate. One triangle gave us the place of the two tips, and when they meet.
+803|The second: we ask how the answer changes when we double what is given. With the root, or with the square? That is how we learned why graphene wins, and which light to choose.
+804|The third: we look at the sign before the size. The signs of the two masses gave the Chern number, and the size of the gap did not.
+805|The notes of the two lectures have five more problems, with their solutions.
+806|In the next session: the Hall effect in magnets, without a field from outside. Try, make mistakes, and then try again.

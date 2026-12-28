@@ -1,0 +1,8 @@
+// s0.js: lines 001-005, the seven problems, the four steps of the method, graphene and the Haldane model, how a pause is used
+import * as B from 'board'; import { K, M, A, put, on, alpha, PI, TAU } from 'board';
+import { pg, opening, steps, pausePage, fade, honey, patch, cellField, heart, strip, cones } from './kit.js';
+const open = () => opening(A`سبع مسائل من المحاضرتين الخامسة عشرة والسادسة عشرة`, '001', 'w7');
+const method = () => steps(A`نريد: طريقة واحدة لكلّ مسألة`, '002', ['w1', 'w7', 'w10', 'w13'], 600, 1.05);
+const first = () => { pg(4, 0, A`نريد: الغرافين`); cones(480, 600, 270, 250, { m: 60 * fade('003', 'w8') }); [[A`متى تنفتح الفجوة؟`, 'w7'], [A`هضابه في حرارة الغرفة`, 'w11'], [A`عبور الحواجز`, 'w16']].forEach(([m, c], i) => put(m, 1850, 420 + 210 * i, 112, { c: [K.y, K.c, K.o][i], a: fade('003', c) })); };
+const last = () => { pg(4, 0, A`نريد: نموذج هالدين`); const X = 480, Y = 800, S = 92, H = patch(130, 830, 280, 900, X, Y, S), h = heart(X, Y, S); H.forEach(([i, j]) => { const [x, y] = h(i, j); if (x > 200 && x < 760 && y > 330 && y < 820) cellField(x, y, S, 1, { sym: 1 }); }); honey(X, Y, S, H, { r: 15 }); [[A`ندير الزاوية`, 'w4'], [A`نفتح الفجوة بالضوء`, 'w8'], [A`كم عرض الشريط؟`, 'w12']].forEach(([m, c], i) => put(m, 1850, 420 + 210 * i, 112, { c: [K.y, K.c, K.o][i], a: fade('004', c) })); };
+export const s0 = [{ n: 'open', from: '001', f: open }, { n: 'way', from: '002', f: method }, { n: 'first', from: '003', f: first }, { n: 'last', from: '004', f: last }, { n: 'pause', from: '005', f: () => pausePage(A`نريد: أن نحلّ معًا، لا أن نتفرّج`, '005', ['w1', 'w4', 'w7']) }];
