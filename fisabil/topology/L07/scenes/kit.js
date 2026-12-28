@@ -1,7 +1,7 @@
 // kit.js: Lecture 7's logic chain and the drawings its pages share: boxes with flat faces and their missing angles, figures of cubes, the page of momentum with its tiles, the doughnut, the crystal of the article, the lamp
 import * as B from 'board'; import { setChain } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, arc, poly, alpha, lerp, cl, ss, TAU, PI, rrect, group, rgba, num, use, n1 } from 'board'; import { ball, shade, blend } from 'parts'; import { tone, crs, uni, dt } from 'space';
 export * from 'kit'; export * from 'space'; export { clock, knob, table, cell, ball, shade, blend, TM, guard, dossier } from 'parts'; export { card, photo, ratio } from 'card';
-setChain([A`الانحناء`, A`بلا حافة`, A`خطوط التاريخ`, A`المنبع`, A`ثمن العدد`]);
+setChain([A`الانحناء`, A`بلا حافة`, A`خطوط التاريخ`, A`المنبع`, A`شروط العدد`]);
 export const FC = K.g, EC = K.o, SC = K.c, NC = K.y, XC = K.p, KX = K.c, KY = '#ff9fc6', HA = K.w, HB = '#ff9fc6', INK = '#16232b';         // colours: curvature and tile phase, energy arrow, state arrow, whole numbers, angle between two clocks, the two momenta, the two hands
 export const O = [0, 0, 0], add = (a, b, k = 1) => [a[0] + k * b[0], a[1] + k * b[1], a[2] + k * b[2]], len = v => Math.hypot(...v), mid = P => P.reduce((s, p) => add(s, p, 1 / P.length), O);
 export const deg = (v, x, y, z, o = {}) => { const al = o.al || 'c'; if ((o.a ?? 1) <= 0) return; if (al === 'r') x -= z * .28; const w = num(String(v), x, y, z, { c: K.w, ...o, al }), b = al === 'l' ? x + w : al === 'c' ? x + w / 2 : x; ring(b + z * .13, y - z * .60, z * .10, { c: o.c || K.w, w: z * .05, a: (o.a ?? 1) * ss(.6, 1, o.p ?? 1) }); return w; };             // a whole number of degrees

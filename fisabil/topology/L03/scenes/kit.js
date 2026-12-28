@@ -1,7 +1,7 @@
 // kit.js: Lecture 3's logic chain and the drawings its pages share; the arrows in space come from engine/space.js, everything else from engine/kit.js
 import * as B from 'board'; import { setChain } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, alpha, lerp, cl, TAU, PI } from 'board'; import { tint } from 'space';
 export * from 'kit'; export * from 'arrows'; export * from 'space';
-setChain([A`السهم يتحرّر`, A`كم تغطية؟`, A`ثمن التغطية`, A`الإلكترون يعدّ`, A`تتحرّك وتموت`]);
+setChain([A`السهم يتحرّر`, A`كم تغطية؟`, A`طاقة التغطية`, A`الإلكترون يعدّ`, A`تتحرّك وتموت`]);
 // films from the simulations: angle and height of every arrow as bytes, N rows of M arrows, row 0 at the bottom
 const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), HEX = c => { const n = parseInt(c.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; }, TC = Array.from({ length: 256 }, (_, i) => HEX(tint(i / 127.5 - 1)));
 export const reel3 = m => { if (m.R) return m.R; const a = bytes(m.a), z = bytes(m.z), { F, N, M: W } = m, v = (k, i, j) => { const n = (k * N + j) * W + i, h = z[n] / 127.5 - 1, r = Math.sqrt(Math.max(0, 1 - h * h)), t = a[n] / 256 * TAU; return [r * Math.cos(t), r * Math.sin(t), h]; }; return m.R = { F, N, M: W, v, at: (u, i, j) => { const k = cl(u) * (F - 1), k0 = Math.floor(k), f = k - k0; i = (i % W + W) % W; j = (j % N + N) % N; const p = v(k0, i, j); if (f < .01 || k0 + 1 >= F) return p; const q = v(k0 + 1, i, j), r = [0, 1, 2].map(c => lerp(p[c], q[c], f)), n = Math.hypot(...r) || 1; return r.map(x => x / n); } }; };

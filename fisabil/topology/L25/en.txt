@@ -1,17 +1,17 @@
 @S0 A lump of lead that counts
 001|Take a lump of lead, smaller than a virus. It holds about twenty thousand electrons. Now add a single one. The lead will know! It will know that the number has become odd.
-002|This is what physicists in Paris saw in 2017. They let the electrons in one by one and measured the price of each. The first was cheap, the second dear, the third cheap.
-003|And it happens only in the cold. More than seven degrees above absolute zero, lead is like any other metal, and the price is nearly the same for all. Below that, it becomes a superconductor. And the counting begins!
+002|This is what physicists in Paris saw in 2017. They let the electrons in one by one and measured the energy of each one. It was small for the first, large for the second, and small for the third.
+003|And it happens only in the cold. More than seven degrees above absolute zero, lead is like any other metal, and the energy is nearly the same for all. Below that, it becomes a superconductor. And the counting begins!
 004|The second puzzle is a man. In 1937, Ettore Majorana wrote an equation for a particle that is its own opposite. A year later he took a ship from Palermo to Naples, and then he vanished. Nobody knows what became of him.
 005|And the third puzzle comes from our last meeting. Can we split a single electron, and put its two halves at two ends?
-006|We shall see today that the three puzzles are one story. The lead counts because the lone electron in it pays a price. And if we split it into two halves, the price is gone!
+006|We shall see today that the three puzzles are one story. The lead counts because the lone electron in it needs energy. And if we split it into two halves, this energy becomes zero!
 007|The road has five steps. The bank of pairs. Then half an electron and half a hole. Then two rooms and a bank. Then the chain. Then the court.
 @S1 The bank of pairs
-101|What do we want now? We want to know why the lone one pays a price. And before that: why do electrons walk in pairs, although they repel each other?
+101|What do we want now? We want to know why the lone one needs energy. And before that: why do electrons walk in pairs, although they repel each other?
 102|Imagine a soft mattress. Someone walks across it and leaves a hollow that comes back slowly. Whoever comes after leans into it. So it is with the electron: it passes quickly, and heavy positive atoms lean towards it. Before they return, an electron that comes later is attracted to them.
 103|But this attraction is weak. If the two electrons were alone in empty space, it would not bind them: in three dimensions, a weak attraction binds nobody.
 104|In 1956, Leon Cooper looked at what lies below the two. There is the Fermi sea, and all its states are taken. So there is no place for them except above the surface. The attraction works in a thin layer of width w. And in this layer the states are crowded.
-105|Let us write the amplitude of the pair in each state: the strength of the attraction, times the sum of the amplitudes, over the price of the state. The price has two parts: the height above the surface, twice, because they are two, and the binding energy.
+105|Let us write the amplitude of the pair in each state: the strength of the attraction, times the sum of the amplitudes, over the energy of the state. This energy has two parts: the height above the surface, twice, because they are two, and the binding energy.
 106|We add up all the states, the sum of the amplitudes drops out, and one condition remains: the attraction times this sum equals one. The smaller the binding energy, the larger the sum, without end. So there must be a solution, however weak the attraction! This solution is called the Cooper pair.
 9106|The Cooper pair.
 107|And this is its binding energy: twice the width of the layer, with an exponential whose sign is negative. In the exponent stands two, over the attraction times the density of states. So it never becomes zero, but it is very small, and heat breaks the pair. That is why we see it only in the cold.
@@ -21,22 +21,23 @@
 9110|Fermion parity.
 111|Now we put one place next to the bank, with room for two electrons whose arrows are opposite. So it is empty, or it holds a pair, or it holds a lone electron.
 112|The bank connects the empty place with the pair: it gives a pair and takes a pair. Its strength is Delta. So they are two states with a bridge between them, that is, a coupling, as in Lecture 4. And the bridge lowers the energy: epsilon, minus a root that holds epsilon squared and Delta squared. Epsilon is the height of the place above the surface.
-113|But the lone one blocks the place! No pair comes in, and no pair goes out. So it stays at epsilon, without a gain. The difference between the two is its price: the whole root. Its cheapest place is at the surface, and there the price is Delta. This is the gap of the superconductor.
-114|This is why the lead counts. An even number is all pairs. Then comes one without a partner, and it pays Delta. Then comes the next one, they become a pair, and they get the price back.
+113|But the lone one blocks the place! No pair comes in, and no pair goes out. So it stays at epsilon, without a gain. The difference between the two is its excitation energy: the whole root. Its lowest energy is at the surface, and there it is Delta. This is the gap of the superconductor.
+9113|The excitation energy.
+114|This is why the lead counts. An even number is all pairs. Then comes one without a partner, and it pays Delta. Then comes the next one, they become a pair, and they get the energy back.
 115|Let us ask the computer. Twelve levels, and an attraction that moves pairs between them. We tell it nothing about a gap. We solve the whole equation without approximation, and we add the electrons one by one.
-116|The price goes up and down: odd, even, odd. And when we switch off the attraction, the difference disappears. And here are the points from Paris: the two prices part when the lead becomes a superconductor.
+116|The energy goes up and down: odd, even, odd. And when we switch off the attraction, the difference disappears. And here are the points from Paris: the two energies part when the lead becomes a superconductor.
 117|And how large is a pair? Delta gives us a time: h bar over Delta. We multiply it by the Fermi velocity and divide by pi. In aluminium this gives more than one and a half micrometres: thousands of atoms! Over shorter distances the wave does not change. So this is the size of the core of a vortex. We have paid a second debt.
 118|A question. Take a lump a billion times larger, in the same cold. It is still a superconductor, but it has forgotten how to count! Why?
-119|Because the lone electron finds many places in it, and heat loves plenty. The more places it has, the lower its price, until it becomes zero. This was also the gain of the vortex in Lecture 2.
+119|Because the lone electron finds many places in it, and heat loves plenty. The more places it has, the lower its free energy, until it becomes zero. This was also the gain of the vortex in Lecture 2.
 @S2 Half an electron and half a hole
 201|What do we want now? We want to know who this lone one is. Is it an electron like any other?
-202|We glue a gold wire to the bank and send an electron along it, with an energy smaller than Delta. It reaches the door and cannot enter: it does not have the price.
+202|We glue a gold wire to the bank and send an electron along it, with an energy smaller than Delta. It reaches the door and cannot enter: it does not have enough energy.
 203|But pairs enter for free! So it takes a partner from the wire, and they go in together. The place of the partner stays empty. We call the empty place a hole, and it walks back along the same way. This is called Andreev reflection.
 9203|Andreev reflection.
 204|An electron went, and a hole came back. So how many charges went in? Two! So the conductance of each channel is twice the unit: two, times the charge squared, over Planck's constant. Keep this number, we shall ask for it in court.
 205|So the bank turns the electron into a hole, and the hole into an electron. The lone one is a mixture: an amplitude for the electron, and an amplitude for the hole.
 206|Let us write its matrix. On the diagonal stands the energy of the electron, epsilon, and the energy of the hole, minus epsilon, because a hole is a missing electron. Off the diagonal stands Delta, the strength of the bank. We know this matrix: it has an energy arrow, as in Lecture 4.
-207|The length of the arrow is the very price that we found. Far above the surface the arrow stands up, and the lone one is all electron. Far below, it turns over, and it is all hole. At the surface it lies down: half an electron, half a hole. And its average charge is zero!
+207|The length of the arrow is the very energy that we found. Far above the surface the arrow stands up, and the lone one is all electron. Far below, it turns over, and it is all hole. At the surface it lies down: half an electron, half a hole. And its average charge is zero!
 208|Now look out for a trick. We have written every level twice: once in the language of electrons, and once in the language of holes. So every energy above zero has a twin below it. And the two mean the same: filling the first is emptying its twin. This is called particle-hole symmetry.
 209|So what if a single level stands alone at zero? Its twin is at minus zero, that is, at zero. So it is its own twin! Filling it is the same as emptying it.
 210|We call it gamma, and we write: gamma equals gamma dagger. A particle that is its own opposite! This is what Majorana wrote before he vanished. He was thinking of the neutrino, and we are still asking about it today.
@@ -56,7 +57,7 @@
 307|Now let us make them equal: t equals Delta. Then even and odd have the same energy! A lone electron comes in, and it pays nothing.
 308|So where is it? Let us ask the first room: how likely is it that you are occupied? In the even state it says: one half. And in the odd state it says: one half. The second room says the same. An electron came in, and neither of them saw it!
 309|You know the lamp of a staircase. It has two switches, at the bottom of the stairs and at the top. Look at one switch: is the lamp on or off? You cannot tell. The answer lies in the two switches together.
-310|And these are the two halves. The first gamma touches only the first room, and the second gamma touches only the second. Each of them flips the parity at no price. And only someone who asks both together knows the parity.
+310|And these are the two halves. The first gamma touches only the first room, and the second gamma touches only the second. Each of them flips the parity without any energy. And only someone who asks both together knows the parity.
 311|In 2023 this device was built in Delft. A thin wire of indium and antimony, with a superconductor on it, and a room on each side of it. Below it there is a gate, and its voltage is turned until t and Delta are equal.
 312|And this is their map: the energy of the first room against the energy of the second. Who is stronger? If the bridge wins, the two islands of odd join. If the bank wins, the two islands of even join. And when they are equal, the two lines cross. Their measurement is here, and our calculation is there.
 313|And where the two lines cross, a peak appeared in the conductance of both rooms at once, at zero voltage. They called it the poor man's Majorana. For it has only two rooms, and little protection.
@@ -71,13 +72,13 @@
 405|So if t and Delta are equal, the third is zero! Two links remain, and they alternate: mu, then two t, then mu. Do you not recognise it? It is the chain of Lecture 8! But in place of each atom stands half an electron.
 406|So if mu is weak, every half leaves its brother and holds on to a half of the neighbour. And at the two ends two halves are left, and nobody holds them! They are called Majorana zero modes.
 9406|Majorana zero modes.
-407|Together, the two halves are a place for one electron. It enters or leaves, and the price is zero. Half of it is here, and half of it is at the far end of the chain. We have split a single electron!
+407|Together, the two halves are a place for one electron. It enters or leaves, and the energy is zero. Half of it is here, and half of it is at the far end of the chain. We have split a single electron!
 408|And how long do they live? We join the chain into a ring and draw the energy arrow. It has two components: mu, and with it two t times the cosine. Then two Delta times the sine. If mu is smaller than two t, the arrow makes one full turn: the winding number is one! And if mu is larger, it does not turn.
-409|And on the ring this has a beautiful meaning. Every momentum has a partner that is its opposite, and the two enter the bank as a pair. Except two momenta: zero, and the edge. Each of them is its own partner! When the winding number is one, an electron lives in one of them and leaves the other empty. So the number is odd, and the price is zero.
+409|And on the ring this has a beautiful meaning. Every momentum has a partner that is its opposite, and the two enter the bank as a pair. Except two momenta: zero, and the edge. Each of them is its own partner! When the winding number is one, an electron lives in one of them and leaves the other empty. So the number is odd, and the energy is zero.
 410|And the protection? For even and odd to part, the two halves must meet. Between them lies the whole chain, and each room multiplies the difference by a fraction: mu over two t. If the fraction is one half, ten rooms make the difference a thousand times smaller.
 411|Let us ask the computer. Twelve rooms, each with a random mu. We write down all the states, more than four thousand of them. And we do not mention any halves. Then we add an electron.
-412|The number went up by one. And in every room the probability stayed as it was! And the price? Less than one part in a hundred thousand of the strength of the bridge.
-413|Then we raised mu above two t. The electron paid its price, and the rooms knew about it. And then we made the neighbours repel each other, and the secret was still kept.
+412|The number went up by one. And in every room the probability stayed as it was! And the energy? Less than one part in a hundred thousand of the strength of the bridge.
+413|Then we raised mu above two t. The electron needed energy, and the rooms knew about it. And then we made the neighbours repel each other, and the secret was still kept.
 414|A question. We measure the charge at one end. Do we find half the charge of the electron?
 415|No! What was split is the state, not the charge. In each half there is as much electron as there is hole, so it is neutral. As for the charge that really divides, we meet it in Lecture 29.
 @S5 The court
@@ -98,14 +99,14 @@
 512|No! This stranger alone flips the parity. We call this poisoning. Distance protects from every touch, except one that brings an electron in or takes one out. This is why they measure how long the parity lives: more than a millisecond.
 @S6 The whole board
 601|And now let us look at the whole board.
-602|A superconductor is a bank of pairs, so the lone electron pays a price. Remember the lump of lead.
+602|A superconductor is a bank of pairs, so the lone electron needs energy. Remember the lump of lead.
 603|And whoever stands alone at zero is its own opposite, and is half an electron. Remember Majorana.
 604|In the chain the two halves move apart, and whoever looks at one place does not learn the secret. Remember the lamp of the staircase.
 605|And a lone peak at one end is no proof. Remember the false testimony.
 606|And the whole idea in one sentence: a single message, half of it at one end and half at the other, that nobody can read by looking at one end.
 607|And now the ledger of debts. Today we struck out two old ones: why the pairs share a single wave, and what sets the size of the core of a vortex.
 608|And we add one: what happens when two halves exchange their places? We pay it in the next meeting.
-609|And answer from memory. Why does the lone electron pay a price in lead?
+609|And answer from memory. Why does the lone electron need energy in lead?
 610|Because it blocks a place for the pairs. No pair comes in and none goes out, and the gain of that place is lost.
 611|And why does a single room not know that an electron came in?
 612|Because the answer lies with the two halves together, and the room sees only one of them. Like someone who sees one switch and does not see the lamp.

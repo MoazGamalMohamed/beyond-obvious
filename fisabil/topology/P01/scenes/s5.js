@@ -17,7 +17,7 @@ const phone = () => {
 // ---- 505-506: write the differences ----
 const trick = () => {
   const s6 = on('506', -.02); pg(2, 5, A`نريد: متوسّطًا واحدًا بدل متوسّط الصفّ كلّه`); const x0 = 130, d = 150, n = 6, Y = 370; string(x0, d, Y, n, 100, { amp: 1.6 }); for (let i = 0; i < n - 1; i++) { const p = back(lin(0, .4, B.T - w('505', 4) - i * .12)); if (p > 0) { put([M`\Or{\delta_0}`, M`\Or{\delta_1}`, M`\Or{\delta_2}`, M`\Or{\delta_3}`, M`\Or{\delta_4}`][i], x0 + (i + .5) * d, Y + 118, 70 * p, { al: 'c' }); arc(x0 + (i + .5) * d, Y + 40, 34, PI * 1.15, PI * 1.85, { c: K.o, w: 5 }); } }
-  const o = { x: 110, z: 96, tz: 76 }; wr(M`\Or{\delta_j}=\Y{\theta_{j+1}}-\Y{\theta_j}`, 1850, 320, 92, '505', 'w5', { al: 'r' }); wr(M`E=-J\sum_j\cos\Or{\delta_j}`, 1850, 470, 92, '505', 'w9', { al: 'r' }); wr(A`لكلّ فرق ثمنه وحده`, 1850, 680, 80, '505', 'w13', { c: K.o }); if (!s6) return;
+  const o = { x: 110, z: 96, tz: 76 }; wr(M`\Or{\delta_j}=\Y{\theta_{j+1}}-\Y{\theta_j}`, 1850, 320, 92, '505', 'w5', { al: 'r' }); wr(M`E=-J\sum_j\cos\Or{\delta_j}`, 1850, 470, 92, '505', 'w9', { al: 'r' }); wr(A`لكلّ فرق طاقته وحده`, 1850, 680, 80, '505', 'w13', { c: K.o }); if (!s6) return;
   row(640, M`\Y{\theta_r}-\Y{\theta_0}=\Or{\delta_0}+\Or{\delta_1}+\cdots+\Or{\delta_{r-1}}`, null, '506', 'w1', { ...o, z: 84 }); wr(M`\bigl\langle\ee^{\ii(\Or{\delta_0}+\cdots+\Or{\delta_{r-1}})}\bigr\rangle=\langle\ee^{\ii\Or{\delta}}\rangle^{\,r}`, 110, 800, 96, '506', 'w5', { d: 1.6 }); answer(M`C(r)=\langle\cos\delta\rangle^{\,r}`, 110, 970, 124, '506', 'w12'); wr(A`الفروق مستقلّة`, 1850, 790, 76, '506', 'w8', { c: K.s }); wr(A`{m|\delta} و{m|-\delta} بالوزن نفسه: الجيب يختفي`, 1850, 970, 68, '506', 'w11', { c: K.s });
 };
 // ---- 507-509: the average of one difference ----

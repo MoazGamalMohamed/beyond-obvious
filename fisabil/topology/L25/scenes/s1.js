@@ -3,8 +3,8 @@ import * as B from 'board'; import { K, M, A, put, q, at, on, ss, cl, lerp, line
 import { page, wr, pop, fade, hang, cross, tick, linT, w, since, glow, electron, blend, shade, card, src, seq, plotBox, named, goat, duo, single, bank, bill, tag, seaOf, pushAway, runner, clock, paid, bow, SIM, EVEN, ODD, BANKC, HTC, PRICE } from './kit.js';
 // ---- 101: what we want ----
 const want = () => {
-  const t = B.T; page(0, A`نريد: لماذا يدفع الوحيد ثمنًا؟`, { goalAt: ['101', 'w4'] }); const p = pop('101', 'w4', .5); single(1420, 600, 104 * Math.min(1.04, p), { look: [0, .5], blink: t % 3.1 < .1 ? .1 : 1 }); const v = pop('101', 'w8', .5); if (v > 0) tag(1560, 560, 1.15 * Math.min(1.05, v), { rot: -.22 + .05 * Math.sin(t * 2) });
-  const d = pop('101', 'w13', .5), r = on('101', 'w17'), k = r ? .16 * Math.abs(Math.sin(t * 5)) : 0; duo(560, 600, 96 * Math.min(1.04, d), { d: 1.35 + k, look: r ? null : [0, .1], arms: 1 }); pushAway(330, 790, 420, q('101', 'w17', .5)); wr(A`أزواجًا؟`, 560, 900, 100, '101', 'w16', { al: 'c' }); wr(A`وهي تتنافر!`, 560, 340, 78, '101', 'w17', { al: 'c', c: K.r });
+  const t = B.T; page(0, A`نريد: لماذا يحتاج الوحيد إلى طاقة؟`, { goalAt: ['101', 'w4'] }); const p = pop('101', 'w4', .5); single(1420, 600, 104 * Math.min(1.04, p), { look: [0, .5], blink: t % 3.1 < .1 ? .1 : 1 }); const v = pop('101', 'w8', .5); if (v > 0) tag(1560, 560, 1.15 * Math.min(1.05, v), { rot: -.22 + .05 * Math.sin(t * 2) });
+  const d = pop('101', 'w14', .5), r = on('101', 'w18'), k = r ? .16 * Math.abs(Math.sin(t * 5)) : 0; duo(560, 600, 96 * Math.min(1.04, d), { d: 1.35 + k, look: r ? null : [0, .1], arms: 1 }); pushAway(330, 790, 420, q('101', 'w18', .5)); wr(A`أزواجًا؟`, 560, 900, 100, '101', 'w17', { al: 'c' }); wr(A`وهي تتنافر!`, 560, 340, 78, '101', 'w18', { al: 'c', c: K.r });
 };
 // ---- 102: the mattress, and the lattice of positive atoms ----
 const RED = ['#ffb3a0', '#c4442f']; const ion = (x, y, r) => { const g = B.g, G = g.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r); G.addColorStop(0, RED[0]); G.addColorStop(1, RED[1]); g.fillStyle = G; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); line([[x - r * .42, y], [x + r * .42, y]], { c: '#fff', w: r * .2 }); line([[x, y - r * .42], [x, y + r * .42]], { c: '#fff', w: r * .2 }); };
@@ -34,7 +34,7 @@ const under0 = () => {
 const eqn = () => {
   const t = B.T; page(0, null); seaOf(80, 720, 620, 320, {}); rrect(80, 420, 620, 296, 0, 'rgba(255,210,74,.10)'); const h = 190; line([[110, 720 - h], [670, 720 - h]], { c: '#eaf6fb', w: 7 }); duo(390, 720 - h - 52, 44, {}); const e = fade('105', 'w17', .5); arrow(166, 718, 166, 720 - h + 4, { c: HTC, w: 9, h: 30, a: e }); put(M`\Gr{\varepsilon_k}`, 192, 645, 86, { al: 'l', a: e }); put(A`الحالة`, 690, 720 - h - 26, 52, { al: 'r', c: K.s }); put(A`السطح`, 690, 702, 48, { al: 'r', c: '#8fd6f5' });
   named(1285, 560, 156, '105', [[M`g_k=`, 'w1', A`سعة الزوج`, { z: 56, dy: 140 }], [M`\frac{\Cy{V}\ \sum_{k'} g_{k'}}{2\,\Gr{\varepsilon_k}+\Y{E_b}}`, 'w7']], { al: 'c', gap: 20 });
-  wr(A`قوّة الجذب`, 1060, 330, 58, '105', 'w7', { al: 'c', c: K.c }); wr(A`مجموع السعات`, 1590, 330, 58, '105', 'w10', { al: 'c' }); wr(A`ثمن الحالة`, 1850, 830, 84, '105', 'w13', { c: PRICE }); wr(A`الارتفاع مرّتين، لأنّهما اثنان`, 1850, 930, 62, '105', 'w17', { c: K.g }); wr(A`وطاقة الربط`, 1850, 1018, 62, '105', 'w23', { c: K.y });
+  wr(A`قوّة الجذب`, 1060, 330, 58, '105', 'w7', { al: 'c', c: K.c }); wr(A`مجموع السعات`, 1590, 330, 58, '105', 'w10', { al: 'c' }); wr(A`طاقة الحالة`, 1850, 830, 84, '105', 'w13', { c: PRICE }); wr(A`الارتفاع مرّتين، لأنّهما اثنان`, 1850, 930, 62, '105', 'w17', { c: K.g }); wr(A`وطاقة الربط`, 1850, 1018, 62, '105', 'w23', { c: K.y });
 };
 // ---- 106: the condition: the sum grows without end when the binding becomes small ----
 const cond = () => {
