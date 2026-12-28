@@ -3,7 +3,7 @@ import * as B from 'board'; import SIM from 'sim'; import { setChain } from 'kit
 import { K, M, A, put, line, arrow, dot, ring, arc, poly, alpha, lerp, cl, ss, io, lin, at, TAU, PI, rrect, group, num, clip, rng } from 'board';
 import { S3, NEXT, grad, blend, shade, arrow3, paint, sheetIn, place, AA, BB, V1, V2, goat, ball, bridge, atom } from 'honey';
 export * from 'honey'; export { SIM };
-setChain([A`من يمنع العدد؟`, A`الطريق المختصر`, A`الخريطة`, A`شارع في اتّجاه واحد`, A`إلى المختبر`]);
+setChain([A`أيّ تناظر يجعل العدد صفرًا؟`, A`الطريق المختصر`, A`مخطّط الأطوار`, A`شارع في اتّجاه واحد`, A`إلى المختبر`]);
 export const UPF = '#d2b3ff', DNF = '#9a76f2', TP = '#1fd1a7', WATER = '#58b7e6', NEUT = '#7f939d';      // field that rises, field that falls, strength of the shortcut, water, bridges that need no colour today
 
 // ---------- the hearts: middle of the cell whose top atom is the first atom of house (i, j) of honey(X, Y, S) ----------
