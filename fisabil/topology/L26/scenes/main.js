@@ -3,5 +3,6 @@ import { play } from 'play'; import { s0 } from './s0.js'; import { s1 } from '.
 export const { at, dur, init, draw, frame, layout, poster: cover, mute, list } = play([...s0, ...s1, ...s1b, ...s2, ...s2b, ...s2c, ...s3, ...s3b, ...s4, ...s4b, ...s5, ...s5b, ...s6], { poster, over: tags([
   ['103', 'w9', A`الخيط`, A`الخطّ العالميّ`, M`\mathrm{World\ line}`, 1392, 976],
   ['311', 'w17', A`السكّة الجانبيّة`, A`الوصلة التائيّة`, M`\mathrm{T\ junction}`, 384, 976],
+  ['312', 'w6', A`الغرفة`, A`موقع في السلسلة`, M`\mathrm{Site}`, 990, 600],
   ['402', 'w8', A`المصباح`, A`عدد الانشغال`, M`\mathrm{Occupation\ number}`, 960, 976],
 ]) });
