@@ -11,13 +11,13 @@ const two = () => {
 };
 // ---- 004: the row of light ----
 const zurich = () => {
-  const t = B.T; sky([[0, '#0b1218'], [1, '#1b2a33']]); const u = linT(w('004', 16), w('004', 27) + .2), n = Math.min(5, Math.floor(u * 5 + 1e-6)), Y = 470, X0 = 110, a = 236, N = 5; for (let i = 0; i < 7; i++) line([[0, 1046 - i * 6], [1920, 1046 - i * 6]], { c: '#2d3f49', w: 3, a: .5 });
+  const t = B.T; sky([[0, '#0b1218'], [1, '#1b2a33']]); const u = linT(w('004', 21), w('004', 34) + .2), n = Math.min(5, Math.floor(u * 5 + 1e-6)), Y = 470, X0 = 110, a = 236, N = 5; for (let i = 0; i < 7; i++) line([[0, 1046 - i * 6], [1920, 1046 - i * 6]], { c: '#2d3f49', w: 3, a: .5 });
   const g = B.g, h = x => 58 * Math.cos(TAU * 2 * (x - X0) / a), sh = u * 5, hl = x => 40 * Math.cos(TAU * ((x - X0) / a - .5 - sh)), P = Array.from({ length: 237 }, (_, i) => { const x = X0 + i * 5; return [x, Y + h(x) * -1 + hl(x) * .9]; });
   for (const k of [0, 1]) { g.fillStyle = grad(0, Y - 190, 0, Y + 190, [[0, 'rgba(255,60,50,0)'], [.5, k ? 'rgba(255,190,70,.20)' : 'rgba(255,70,60,.34)'], [1, 'rgba(255,60,50,0)']]); g.fillRect(60, Y - 190, 1290, 380); } poly([...P, [X0 + 1180, Y + 330], [X0, Y + 330]], grad(0, Y - 60, 0, Y + 320, [[0, 'rgba(170,48,46,.95)'], [.5, 'rgba(120,38,40,.65)'], [1, 'rgba(60,24,28,0)']])); line(P, { c: '#ff8f7a', w: 8 });
   const c = xbar(u * 5 * TAU) * .943 + .5 * .057, yv = x => { const i = cl((x - X0) / 5, 0, 236), k = Math.floor(i), m = Math.min(236, k + 1); return lerp(P[k][1], P[m][1], i - k); }; clip(X0, 0, 1180, 1080, () => { for (let j = -6; j < N + 1; j++) { const x = X0 + (j + c) * a; if (x > X0 - 30 && x < X0 + 1210) electron(x, yv(x) - 30, 30, { look: [.3, .2] }); } });
-  const e = fade('004', 'w9'); wr(A`زيورخ {m|2023}`, 1850, 210, 118, '004', 'w6', { c: K.y }); wr(A`صفّ بالليزر`, 1850, 350, 92, '004', 'w12', {}); put(A`الدورة`, 1850, 560, 92, { p: q('004', 'w16', .4) }); if (on('004', 'w16')) num(String(n), 1560, 566, 140, { al: 'r', c: K.y });
+  const e = fade('004', 'w9'); wr(A`زيورخ {m|2023}`, 1850, 210, 118, '004', 'w6', { c: K.y }); wr(A`صفّ بالليزر`, 1850, 350, 92, '004', 'w12', {}); wr(A`Optical lattice`, 1850, 430, 58, '004', 'w14', { al: 'r', c: K.c }); put(A`الدورة`, 1850, 560, 92, { p: q('004', 'w21', .4) }); if (on('004', 'w21')) num(String(n), 1560, 566, 140, { al: 'r', c: K.y });
   if (has('walter')) card('walter', 1610, 790, 540, fade('004', 'w8'), { rot: .015, sweep: q('004', 'w10', 1.2) });
-  const f = fade('004', 'w22'); alpha(f, () => { const x0 = 130, d = 220, y = 900; line([[x0, y], [x0 + 5 * d, y]], { c: '#cfe3ea', w: 6 }); for (let i = 0; i <= 5; i++) { line([[x0 + i * d, y - 24], [x0 + i * d, y + 10]], { c: '#cfe3ea', w: 6 }); num(String(i), x0 + i * d, y + 76, 60, { al: 'c', c: K.s }); } const x = x0 + 4.717 * u * d; poly([[x, y - 8], [x - 24, y - 56], [x + 24, y - 56]], EL); });
+  const f = fade('004', 'w27'); alpha(f, () => { const x0 = 130, d = 220, y = 900; line([[x0, y], [x0 + 5 * d, y]], { c: '#cfe3ea', w: 6 }); for (let i = 0; i <= 5; i++) { line([[x0 + i * d, y - 24], [x0 + i * d, y + 10]], { c: '#cfe3ea', w: 6 }); num(String(i), x0 + i * d, y + 76, 60, { al: 'c', c: K.s }); } const x = x0 + 4.717 * u * d; poly([[x, y - 8], [x - 24, y - 56], [x + 24, y - 56]], EL); });
 };
 // ---- 005-006: the screw of Archimedes ----
 const LEN = 1180, RAD = 96, PIT = 236, screw = (X, Y, f, turn, fill) => { const g = B.g; g.save(); g.translate(X, Y); g.rotate(f); const u = turn % 1;
@@ -34,7 +34,7 @@ const archimedes = () => {
 // ---- 007: the promise ----
 const promise = () => {
   const t = B.T; sand(960, 540, 960, 540, 1, { frame: 0 }); const f = lerp(-.35, .15, io(linT(at('007'), at('007', 'e')))); glow(960, 560, 300, 210, .55 * fade('007', 'w6')); well(960, 610, 2.7); shepherd(960 + 700 * Math.cos(f), 610 - 330 * Math.sin(f), 1.9, { ph: t * 6, dir: -1 });
-  rrect(70, 50, 780, 260, 24, 'rgba(28,18,10,.72)', { a: fade('007', 'w1') }); wr(A`بئر في صحراء`, 800, 160, 100, '007', 'w6', { c: K.y }); wr(A`عندها تنغلق الفجوة`, 800, 278, 72, '007', 'w7', {}); group(1470, 190, 1.0, () => debt(0, 0, fade('007', 'w10', .4), A`البئر: ندور حولها دورة`, 58)); put(A`اليوم!`, 330, 960, 190, { al: 'c', c: '#5a1f12', p: q('007', 'w17', .5) });
+  rrect(70, 50, 780, 260, 24, 'rgba(28,18,10,.72)', { a: fade('007', 'w1') }); wr(A`نقطة نسمّيها البئر`, 800, 160, 100, '007', 'w6', { c: K.y }); wr(A`عندها تنغلق الفجوة`, 800, 278, 72, '007', 'w7', {}); group(1470, 190, 1.0, () => debt(0, 0, fade('007', 'w12', .4), A`البئر: ندور حولها دورة`, 58)); put(A`اليوم!`, 330, 960, 190, { al: 'c', c: '#5a1f12', p: q('007', 'w17', .5) });
 };
 // ---- 008: the road ----
 const ic = [
@@ -43,5 +43,5 @@ const ic = [
   () => { put(M`1`, 0, 56, 170, { al: 'c', c: '#8a5d08' }); },
   () => { line([[-92, 22], [40, 22]], { c: '#4d6a78', w: 8 }); poly([[92, 22], [38, -8], [38, 52]], '#4d6a78'); for (const k of [0, 1, 2]) line([[-92 + k * 16, 22], [-112 + k * 16, -2]], { c: '#c0392b', w: 6 }); put(A`؟`, 0, -20, 76, { al: 'c', c: '#c0392b' }); },
   () => { line(Array.from({ length: 41 }, (_, i) => [-96 + i * 4.8, 20 + 26 * Math.cos(i / 40 * TAU * 3)]), { c: '#c0392b', w: 9 }); for (const k of [-1, 0, 1]) dot(k * 64, 24, 14, '#1f7fa3'); }];
-const way = () => { sky([[0, '#1b3742'], [1, '#5a4a2c']]); road('008', A`الطريق`, ['w4', 'w7', 'w13', 'w21', 'w25'], ic, [A`ندور ونراقب`, A`أين الإلكترون؟`, A`واحد، بالبرهان`, A`من يحمله؟`, A`في المختبر`]); };
+const way = () => { sky([[0, '#1b3742'], [1, '#5a4a2c']]); road('008', A`الطريق`, ['w4', 'w7', 'w13', 'w21', 'w25'], ic, [A`ندور ونراقب`, A`أين الإلكترون؟`, A`واحد، بالبرهان`, A`حامل التيّار`, A`في المختبر`]); };
 export const s0 = [{ n: 'two', from: '001', f: two }, { n: 'zurich', from: '004', f: zurich }, { n: 'screw', from: '005', f: archimedes }, { n: 'promise', from: '007', f: promise }, { n: 'way', from: '008', f: way }];

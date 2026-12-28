@@ -3,7 +3,7 @@ import * as B from 'board'; import SIM from 'sim'; import CARDS from 'cards';
 import { setChain, electron, fade } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, arc, poly, alpha, lerp, cl, ss, io, lin, at, TAU, PI, rrect, group, num, clip, rng } from 'board';
 import { shade } from 'parts'; import { bridge, atom, glow, wall, bytes, IN, OUT } from 'chain';
 export * from 'kit'; export * from 'space'; export * from 'chain'; export { clock, knob, table, cell, ball, shade, blend, TM, dossier, debt } from 'parts'; export { card, photo, ratio } from 'card'; export { plotBox, sg } from 'plots';
-setChain([A`دورة حول البئر`, A`أين الإلكترون؟`, A`واحد بالضبط`, A`من يحمله؟`, A`في المختبر`]);
+setChain([A`دورة حول البئر`, A`أين الإلكترون؟`, A`واحد بالضبط`, A`ما الذي يحمل التيّار؟`, A`في المختبر`]);
 export const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), has = k => k in CARDS;
 export const EL = '#5cc8ea', src = (m, x, y, p, z = 42) => put(m, x, y, z, { al: 'c', c: K.s, a: p });                  // colour of the electrons and of their place; a source line
 export const seq = (x, y, z, L) => { for (const [m, p] of L) { put(m, x, y, z, { al: 'l', p }); x += B.wd(m, z) + z * .16; } return x; };          // pieces of one formula, each with its own moment
