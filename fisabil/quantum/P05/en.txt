@@ -1,0 +1,99 @@
+1|In front of us are three closed boxes. In the first there is a secret number. In the second there is a function that repeats after a fixed step. And in the third there is a gate that turns the arrow by an angle that we do not know.
+2|We cannot open any of them. We send in qubits, and we measure what comes out.
+3|So how do we learn what is inside with the smallest number of uses? And how do we know that what we found is correct?
+4|This is the fifth session for solving problems, with ten problems on lectures fourteen, fifteen and sixteen. Three on the secret, three on the step, and four on the angle.
+5|The rule is the same as before: after every question, pause the video and try to solve it on paper. Then continue, and compare your solution with ours.
+101|Problem one. The first box holds a secret of three bits: one, zero, one. We give it a number, and it adds, without carrying, the bits of the number that stand opposite a one in the secret.
+102|But someone changed the box. Now it adds an extra bit to every result, and we do not know whether it is zero or one.
+103|How many uses does an ordinary computer need to learn the secret and the extra bit? And what does the quantum computer find from a single use?
+104|The solution. The ordinary computer first sends in zeros, and finds the extra bit alone. Then it sends in a one in a single place, once for each bit. So it needs four uses.
+105|And fewer is not enough. There are sixteen possibilities, and every use gives one bit, so it divides them by two.
+106|The quantum computer uses all the inputs in a superposition, so the values of the function become signs. And the extra bit, if it is one, turns all the signs around together.
+107|This is a global phase, and it changes no probability. So we read the secret, one, zero, one, from a single use. But we do not learn the extra bit.
+108|If we want it, we send in zeros, as the ordinary computer did. That makes two uses in all instead of four. And with a secret of a hundred bits, it is still two instead of a hundred and one.
+109|The summary of the problem: interference reads the differences between the signs. What changes all the signs together does not show.
+201|Problem two. This is Simon's box with four bits. Any two inputs with the secret between them have the same value.
+202|We ran the circuit four times, and these are the results on the board.
+203|What is the secret? And was one of the runs of no use?
+204|The solution. We know from lecture fourteen that every result gives a condition on the secret: we take the bits of the secret that stand opposite a one in the result, and their sum without carrying is zero.
+205|The first result has a one in the first and the second place. So the first bit of the secret equals the second. And the second result says that the second equals the third.
+206|The third one says that the first equals the third. But we knew this already! It is the sum of the first two results, and it told us nothing new.
+207|The fourth says that the third equals the fourth. So the four bits are equal: all zero or all one. The secret cannot be all zeros, so it is four ones.
+208|Now we test the secret. We send in a number, and then its partner. If the two values are equal, the secret is correct. This needs only two uses.
+209|The summary of the problem: every independent result divides the number of possibilities by two. The solution is hard to find, and easy to test.
+301|Problem three. In a room there are twenty-three persons. And in Simon's box there is a secret of forty bits, which means about a thousand billion inputs.
+302|What is the probability that two persons in the room have the same birthday? And how many inputs does an ordinary computer need to find two partners with probability one half?
+303|The solution. We calculate the probability that no two agree. The second person has three hundred and sixty-four days of the year left, the third has one day less, and so on.
+304|We multiply these probabilities, and find forty-nine in a hundred. So the probability that two agree is fifty-one in a hundred. More than one half!
+305|The reason is that we count pairs, not persons. Among twenty-three persons there are two hundred and fifty-three pairs.
+306|The box is the same. The number of pairs grows like the square of the number of inputs. So about the square root of the number of possible inputs is enough: roughly one million two hundred thousand inputs.
+307|The quantum computer needs thirty-nine independent conditions. If it runs the circuit forty-nine times, the probability that it fails is less than one in a thousand.
+308|The summary of the problem: with every two additional bits the work of the ordinary computer doubles. The quantum computer needs only two more runs.
+401|Problem four. We open the problems of the second box. The numbers go from zero to seven, and the step is four. One time we found the superposition of one and five, another time the superposition of three and seven.
+402|We apply the Fourier transform to each of them. Which results do we find each time? And what changes between the two times?
+403|The solution. We take the result one. Whenever the input grows by one, the arrow turns by an eighth of a turn. The two inputs are four apart, so between the arrows there is half a turn. They are opposite, so we never find one.
+404|With the result two the arrow turns twice as fast. Between the two arrows there is a full turn, and they point the same way. The same happens with zero, four and six.
+405|So there are four possible results: zero, two, four and six. Each has a quarter of the runs. And the distance between them is eight over the step, which is two.
+406|And with three and seven? The difference between the inputs is again four, so the angle between the two arrows is as it was. But both arrows have turned together, because the beginning changed.
+407|So the angles of the amplitudes change, and no probability changes. That is why we can collect the results of the two times, although their beginnings are different.
+408|The summary of the problem: the distance between the inputs decides where the results appear. The beginning changes only the angles, like a diffraction grating that we have moved to the side.
+501|Problem five. In the experiment with three ions, the researchers prepared the superposition of one, three, four and six. The step here is roughly three, and eight cannot be divided by three.
+502|We apply the Fourier transform and measure. What is the probability of the result zero? And of three? And of five?
+503|The solution. With the result zero no arrow turns. We add four equal arrows, take the square of the sum, and divide it by four inputs and by eight numbers. We find one half.
+504|With the result three, the angle of every arrow is the input times three over eight. We leave out the full turns, and what stays is three eighths, one eighth, one half and one quarter.
+505|We put every arrow at the head of the one before it. The first two arrows give the square root of two upward. The third goes to the left, and the fourth goes up. The square of the length of the sum is about six point eight.
+506|We divide it by thirty-two, and find twenty-one in a hundred. The result five has the same probability, because five is eight minus three, so every arrow turns in the other direction.
+507|Together the two make forty-three in a hundred. The researchers found about thirty. And they wrote that the preparation of this state was not precise, because it needs entanglement between two ions.
+508|The summary of the problem: the place of the peak is eight over three, about two point seven. The nearest number is three, and that is why it appeared.
+601|Problem six. We want the Fourier transform on fifty qubits. The smallest angle that our machine can set is one turn over two to the power fifteen. So we leave out every gate with a smaller angle.
+602|How many gates are left? How large can the error be at most? And if we double the number of qubits, do we need a much more precise machine?
+603|The solution. Without leaving out anything we need fifty times fifty-one, over two. That is one thousand two hundred and seventy-five gates.
+604|After leaving out, every qubit keeps fifteen gates at most, and the last qubits have fewer. Six hundred and forty-five are left, about one half.
+605|The error is at most the number of qubits, times two pi, over two to the power fifteen. This is about one in a hundred.
+606|If we double the number of qubits, this error doubles. To bring it back, we make the exponent sixteen instead of fifteen. Only one binary digit!
+607|This matters for the next lecture. Shor's algorithm needs thousands of qubits, but it does not need angles that are thousands of times more precise.
+608|The summary of the problem: the very small angles are many, but their sum is small. So we leave them out, and the number of gates becomes close to the number of qubits times a small number.
+701|Problem seven. In the third box there is a gate, and we have its eigenstate. Let us suppose that its angle is three eighths of a turn.
+702|We have one counting qubit. Which turn do we make before each measurement? Which digits do we find? And how many times do we use the gate?
+703|The solution. Three eighths is one quarter plus one eighth. So its digits after the point are zero, one, one. And we start with the last digit.
+704|We apply the gate four times. Four times three eighths is one turn and a half. So the arrow turned by half a turn, and we find one. This is the third digit.
+705|Then we apply it twice, and the arrow turns by three quarters of a turn. The third digit is one, so we turn it back by a quarter of a turn. Half a turn is left, and we find one.
+706|Then we apply it once, and it turns by three eighths. The two digits together are a quarter and an eighth, which is three eighths. We turn it back by this amount, nothing is left of the angle, and we find zero.
+707|So we found the three digits with three measurements, and with seven uses of the gate. Every new digit roughly doubles the number of uses.
+708|The summary of the problem: we start with the last digit because it is the only one that does not mix with others. Then we remove the effect of every digit that we know.
+801|Problem eight. Now the angle is one third of a turn. Its binary digits never end. And we have only two counting qubits.
+802|What is the probability of each result? And how many counting qubits do we need to know the angle with an error below a thousandth of a turn, and succeed ninety-nine times in every hundred?
+803|The solution. Two qubits write four numbers. Four times one third is one and one third. So the angle lies between one and two, and it is closer to one.
+804|For each result we add four arrows. For the result one, there is only one twelfth of a turn between each arrow and the next. The arrows are close together, and we find seventy in a hundred.
+805|For the result two the angle is larger: one sixth of a turn. We find nineteen in a hundred. The two other results have eleven in a hundred together.
+806|Now the second question. One in a thousand needs ten digits, because two to the power ten is more than a thousand. And we add qubits for safety.
+807|Without any addition we fail, in the worst case, in about twenty of a hundred. Every additional qubit divides this by two. So five are enough: fifteen counting qubits in all.
+808|The summary of the problem: the qubits for the digits give the precision. The additional qubits give the safety.
+901|Problem nine. We want to measure the angle of a plate with an error of one thousandth of a radian. And in every pass through the plate, one photon in a hundred is lost.
+902|How many passes do we need if every photon passes once? How many do we need with the method of many passes? And is it best to increase the passes without end?
+903|The solution. With one pass for each photon, the error is one over the square root of the number. So we need a million photons.
+904|With many passes, without loss, the error is one and a half times the Heisenberg limit. About five thousand passes are enough: two hundred times fewer!
+905|But let us count the loss. After thirty-two passes, seventy-two photons in every hundred are left. After one thousand and twenty-four passes, three in every hundred thousand are left!
+906|So every additional pass makes the angle larger, and makes fewer photons arrive. The gain from each pass grows up to a hundred passes for one photon, and then it falls.
+907|This happens in every quantum machine. A gate that fails once in a hundred is not repeated more than about a hundred times. To gain more precision, we must reduce the errors.
+908|The summary of the problem: the Heisenberg limit needs a machine that makes no errors. With errors, there is a best number of passes.
+931|Problem ten. In the third box we put the NOT gate, X. We start with the state zero, which is not one of its eigenstates. And we use one counting qubit, once.
+932|What do we read in the counting qubit? In which state is the second qubit afterwards? And what do we find if we repeat the measurement?
+933|The solution. The two eigenstates of the NOT gate are plus and minus. With plus the arrow does not turn. With minus it turns by half a turn, because the sign is reversed.
+934|The state zero is a superposition of the two, with equal amplitudes. The term with plus writes zero in the counting qubit. The term with minus writes one.
+935|So we find zero in half of the runs, and the second qubit is then in the state plus. We find one in the other half, and it is then in the state minus.
+936|If we repeat the measurement, we always find the same result. The second qubit is now in an eigenstate, and there is no superposition of the two in it any more.
+937|This is a measurement of the qubit in the direction x, without touching it with a detector! With this idea we discover errors in quantum error correction, beginning with lecture twenty-four.
+938|The summary of the problem: a controlled gate between two Hadamards measures the gate itself. And we read the result from the counting qubit.
+961|We test our solutions with the computer. Every program repeats the experiment step by step and counts the results, and it does not know the laws that we used.
+962|Our calculation is in the first column, and the result of the computer in the second. They agree in all the problems.
+963|Let us return to the three boxes. We read the secret from a few uses, because the signs of the function add up at a result that points to it.
+964|We read the step from the distance between the results, whatever the beginning was.
+965|And we read the angle digit after digit, because we multiply it, and then compare it with an arrow that did not turn.
+966|We take four ideas with us for other problems. The first: what turns together does not show. We measure only differences of angles.
+967|The second: every independent result divides the possibilities by two. So a small number of them is enough.
+968|The third: we put the arrows head to tail. If they are close together, the probability is large, and if they are spread around the circle, it is zero.
+969|The fourth: precision needs more time, and the errors decide how long we can wait.
+970|In the notes of the three lectures there are twenty-four problems, each with its full solution. Solve what you can, then compare.
+971|And in lecture seventeen we put the three boxes into one algorithm, and with it we break a number into its factors!
+972|Until our next meeting.
