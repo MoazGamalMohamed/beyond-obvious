@@ -20,13 +20,14 @@ while min(len(v) for v in out.values()) < 40:
     G = []
     for t in range(n, n + m):                                                                    # each helper receives products and sums of earlier qubits
         for _ in range(rng.integers(1, 3)): k = rng.integers(0, 3); G.append((*rng.choice(t, k, replace=False).tolist(), t))
-    val = np.zeros(2 ** n, int)
+    val, rest = np.zeros(2 ** n, int), []
     for x in range(2 ** n):
         a = np.zeros(2 ** Q); a[x << (Q - n)] = 1
         for g in G: a = gate(g, a)
-        val[x] = bit(int(np.argmax(a)), n + m - 1)
+        end = int(np.argmax(a)); val[x] = bit(end, n + m - 1); rest.append(end >> 1 & 2 ** m - 1)
     kind = 'constant' if val.sum() in (0, 2 ** n) else 'balanced' if val.sum() == 2 ** (n - 1) else None
     if kind is None or len(out[kind, 'left']) >= 40: continue
+    R.setdefault('rest ' + kind, []).append([val.tolist(), rest])                                # the table of the function and what stays on the helpers for each input (for the comparison in notes/figs.py)
     a = np.zeros(2 ** Q); a[1] = 1
     for q in [*range(n), Q - 1]: a = h(a, q)
     for g in G: a = gate(g, a)

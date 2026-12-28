@@ -1,0 +1,24 @@
+% sketch.tex: the two drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{6B3FA0}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K},ctl/.style={circle,fill=#1,inner sep=1.7pt},gate/.style={draw=#1,fill=white,text=#1,line width=1.1pt,minimum width=9mm,minimum height=7.5mm,inner sep=2pt},
+  pics/not/.style={code={\draw[#1] (0,0) circle (.17); \draw[#1] (-.17,0) -- (.17,0) (0,-.17) -- (0,.17);}},
+  pics/met/.style={code={\draw[draw=B,fill=white,line width=1.1pt] (-.5,-.4) rectangle (.5,.4); \draw[B] (-.3,-.15) arc (160:20:.32); \draw[B,->] (0,-.18) -- (.27,.24);}}}
+\newcommand{\ket}[1]{|#1\rangle}
+\begin{document}
+% 1 one photon, two paths, a glass plate for the value 1
+\begin{tikzpicture}
+\draw[B,->] (-1.6,0) -- (-.45,0); \draw[B] (-.45,0) -- (0,0) (0,0) -- (0,2.4) -- (6,2.4) (0,0) -- (6,0) -- (6,2.4); \draw[B,->] (6,2.4) -- (7.5,2.4) node[right] {$0$}; \draw[B,->] (6,2.4) -- (6,3.7) node[above] {$1$};
+\foreach \x/\y in {0/0,6/2.4} \draw[G,line width=2pt] (\x-.38,\y-.38) -- (\x+.38,\y+.38); \foreach \x/\y in {0/2.4,6/0} \draw[K,line width=2.6pt] (\x-.38,\y-.38) -- (\x+.38,\y+.38);
+\foreach \y/\l in {2.4/0,0/1} {\draw[O,fill=O!18,line width=1.1pt] (2.7,\y-.42) rectangle (3.3,\y+.42); \node[above] at (3,\y+.42) {$(-1)^{f(\l)}$};}
+\node[left] at (-1.6,0) {$\ket0$}; \node[text=G] at (.75,-.55) {$H$}; \node[text=G] at (6.75,2.95) {$H$}; \node at (1.3,2.72) {$x=0$}; \node at (1.3,.32) {$x=1$};
+\end{tikzpicture}
+% 2 the circuit
+\begin{tikzpicture}
+\draw (0,1.5) node[left] {$\ket{0\dots0}$} -- (6.9,1.5); \draw (0,0) node[left] {$\ket-$} -- (6.9,0) node[right] {$\ket-$}; \draw (.32,1.3) -- (.52,1.7) node[above] {$n$};
+\node[gate=B,minimum width=11mm] at (1.5,1.5) {$H^{\otimes n}$}; \node[draw=O,fill=O!10,text=O,line width=1.1pt,minimum width=15mm,minimum height=24mm] at (3.4,.75) {$U_f$}; \node[gate=B,minimum width=11mm] at (5.3,1.5) {$H^{\otimes n}$}; \pic at (6.9,1.5) {met}; \node[right] at (7.5,1.5) {$z$};
+\node at (2.25,-.85) {$\sum_x\ket x$}; \node at (4.75,-.85) {$\sum_x(-1)^{f(x)}\ket x$};
+\end{tikzpicture}
+\end{document}

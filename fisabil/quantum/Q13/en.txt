@@ -1,0 +1,97 @@
+1|In 1998 researchers in the United States published an experiment on half a millilitre of a liquid. In this liquid there are molecules of chloroform.
+2|In the molecule there are a carbon atom, a hydrogen atom, and three chlorine atoms. The hydrogen nucleus has a spin, and the nucleus of this carbon has one too. So these are two qubits in one molecule.
+3|Then the researchers put a small function into the molecule: we give it a bit, and it gives us a bit. And they asked one question: are its two values equal or different?
+4|This question is like a coin. A real coin has two different sides. A fake one has two equal sides. How do we know?
+5|We look at the first side, then we turn the coin and look at the second. We need two looks. An ordinary computer too computes the function twice.
+6|But the molecule used the function only once. And the result was correct for all possible functions!
+7|This is the puzzle of today: how do we learn from one look whether the two sides are equal?
+8|And we know that a measurement gives one result of the superposition. It does not give us everything in it. So where did the information about the two values come from?
+10|Our way has eight steps. We write the question exactly, then we see that superposition alone is not enough. Then we write the value of the function in the phase, and make the two paths interfere.
+11|After that we go from one bit to many bits, and compute what we really gain. Then we return to the liquid, and test all of it on the computer.
+101|What do we want now? We want to write the question exactly, and to count how many times we use the function.
+102|For one bit there are only four functions. The first always gives zero, and the second always gives one. The third gives the same bit, and the fourth flips it.
+103|In the first and the second the two values are equal. We call this a constant function.
+9103|A constant function.
+104|In the third and the fourth, half of the values are zero, and half are one. We call this a balanced function.
+9104|A balanced function.
+105|And we do not know which function we have. It is in a black box: we put a value in, and a value comes out, and we do not see what is inside.
+9105|A black box.
+106|And we count the uses of the box. Computing the function may take very long, and every use of it has a cost. This way of counting is fair to both computers.
+107|The ordinary computer puts in a zero, and finds, for example, a zero. The function may be the first, which is constant, and it may be the third, which is balanced. So a second use is necessary.
+108|The quantum computer uses the same box, but in its reversible form from Lecture 10: the input x stays, and we add f of x to a second qubit.
+201|What do we want now? We want to put in both values together, in one use.
+202|We put the input in the superposition plus, and the second qubit in zero. Then we use the box once. We get two terms: zero with f of zero, and one with f of one.
+203|So both values appeared in one state! The name of this is quantum parallelism.
+9203|Quantum parallelism.
+204|But what do we find when we measure? We find one of the two terms. So we learn only one value, and we do not choose which one. This is worse than the ordinary computer!
+205|So let us make the two terms interfere: we apply Hadamard to the input. Here a problem appears. If the two values are different, the second qubit knows the input.
+206|We computed this in the last lecture: the trace makes the coherence zero, and no interference is left. The measurement gives half and half.
+207|So we want to write the value of the function in the superposition, without leaving a trace in the second qubit.
+301|What do we want now? We want to write the value of the function in the sign of the amplitude.
+302|We change one thing: we begin with the second qubit in the state minus, which is zero minus one. If the box flips it, it becomes one minus zero. And this is the same state, multiplied by minus one!
+303|So if the value of the function is zero, the state does not change. If it is one, the minus sign appears. In both cases the second qubit stays as it was.
+304|And whose sign is this? It multiplies the whole term. So we write it with the input: minus one to the power f of x. The value of the function is now in the phase of the first qubit.
+305|The name of this is phase kickback.
+9305|Phase kickback.
+306|Imagine a man on ice who pushes a wall. The wall does not move, and it is the man who goes back. It is the same here: the gate acts on the second qubit, and the change appears in the first.
+307|Its physical meaning: the second qubit is in the same state in both terms. So it knows nothing about the input, and the interference stays complete.
+308|Pause the video and think. What happens if we begin with the second qubit in the state plus?
+309|The NOT does not change the state plus, so no sign appears. We left no trace, but we wrote nothing either. It is the minus sign that carries the information.
+401|What do we want now? We want to compare the two signs with one measurement.
+402|After the box we have two terms: zero with the first sign, and one with the second sign.
+403|If the function is constant, the two signs are equal, and this is the state plus. If it is balanced, they are different, and this is the state minus. The common sign cannot be measured.
+404|The states plus and minus are orthogonal, so one measurement distinguishes them. We apply Hadamard: plus becomes zero, and minus becomes one.
+405|And this is the whole circuit: Hadamard, then the box once, then Hadamard, then the measurement. Zero means that the function is constant, and one means that it is balanced. Its name is Deutsch's algorithm.
+9405|Deutsch's algorithm.
+406|And we know it from the first lecture! It is the interferometer: a beam splitter, then two paths, then a beam splitter. The box puts in each path a glass plate that delays the photon by half a wave, or it does not put it.
+407|If it puts it in both paths, or in neither of them, the photon leaves through the first output. If it puts it in one path, the photon leaves through the second.
+408|So what did we learn? We learned whether the two values are equal, and we did not learn either of them. One measurement gave us one bit, but it is the bit that we want.
+409|Pause the video and think. We found one, so the function is balanced. What is f of zero?
+410|We do not know. The function may be the third or the fourth, and the difference between them is a common sign that cannot be measured. We gained the relation between the two values, and gave up the values themselves.
+501|What do we want now? We want to do the same with a function of many bits.
+502|For ten bits there are 1024 inputs, and each of them has a value: zero or one. Someone told us that the function is either constant or balanced. We want to know which.
+503|The ordinary computer may look at half of the values, and find that all are zero. And still all the rest may be one! So to be certain, it may need half plus one: 513 times.
+504|As for the quantum one, we begin with ten qubits in zero, and apply Hadamard to each of them. We get the superposition of all inputs, and each of them has the same amplitude.
+505|Then we use the box once, with the last qubit in the state minus. Every amplitude takes its sign: 1024 signs from one use.
+506|Then we apply Hadamard to every qubit again. And we compute the amplitude of the result that has only zeros. Every input arrives there with the same amplitude. So we add all the signs.
+507|So this amplitude is the average of the signs. This is the most important equation of today: one amplitude, and in it all values of the function.
+508|If the function is constant, all arrows point in one direction. The average is one or minus one, so we always find the zeros. If it is balanced, half of the arrows cancel the other half, so we never find the zeros.
+509|One use instead of 513! This is the algorithm of Deutsch and Jozsa, from 1992.
+9509|The Deutsch-Jozsa algorithm.
+510|Its physical meaning: this is the interference of more than a thousand paths at one point. We do not know any wave alone. We see their sum.
+511|Pause the video and think. With four qubits we read zero, one, zero, zero. Is the function constant?
+512|No, it is balanced. It is enough to find a one anywhere. And the place of this one tells us something about the shape of the function. We will use this in the next lecture.
+601|What do we want now? We want to know whether this gain is real.
+602|The ordinary computer can choose the inputs at random. If the function is balanced, every look is like the toss of a coin. So it soon finds two different values.
+603|And if it sees the same value eleven times, it says that the function is constant. The probability to be wrong with a balanced function is less than one in a thousand, whatever the number of bits.
+604|So the large gain is when we want to be completely certain. If we accept a small error, the gain is small. And all real machines make small errors.
+605|The second condition is what they told us: either constant or balanced. If a quarter of the values are one, the average of the signs is a half, and we find the zeros in a quarter of the runs. So one run tells us nothing certain.
+606|The third condition is that the box is clean. If computing the function leaves garbage bits, the interference is lost. This is why we run the computation backwards, as we learned in Lecture 10.
+607|So why is it important? Because it opened the door. It has the three steps that we will see in the great algorithms: a superposition of all inputs, then a phase for each of them, then interference.
+701|What do we want now? We want to return to the liquid, and see how the researchers made this.
+702|They put the tube in a strong magnetic field. In it every nucleus has a frequency: 500 million turns per second for hydrogen, and a quarter of that for carbon. The name of this method is nuclear magnetic resonance.
+9702|Nuclear magnetic resonance.
+703|A pulse at the first frequency turns only hydrogen, and a pulse at the second turns only carbon. Hydrogen is the input, and carbon is the second qubit.
+704|And the two nuclei act on each other. If hydrogen is zero, carbon falls a little behind. If it is one, carbon runs a little ahead. After about two thousandths of a second, the difference becomes half a turn.
+705|With a pulse before this and pulses after it, it becomes the controlled-NOT gate. And this is the third function. By changing the pulses they made all four functions.
+706|Then they measured hydrogen. It turns, and makes an electric signal in a coil around the tube. With the two constant functions its line pointed up, and with the two balanced ones it pointed down.
+707|And this was not one molecule, but about a billion billion molecules together, and the coil adds their signals. The computation ended in seven thousandths of a second, long before the coherence is lost.
+708|But this method does not grow. In a warm liquid the signal becomes about half as strong with every new qubit. This is why researchers moved to ions and superconducting chips.
+801|What do we want now? We want to test what we wrote, with programs that do not know our laws.
+802|The first test is for the liquid. The program solved the equation of motion of the two nuclei, and it had only the pulses and the times. The line of hydrogen pointed up twice, and down twice, as in the experiment.
+803|The second is for random functions, from one bit to ten. With every balanced function the probability of the zeros was zero, and with the constant ones it was one.
+804|The ordinary computer found two different values after three looks on average. But with a constant function it needed 513 looks to be certain.
+805|The third is for the garbage bits. When the program left them, it found the zeros for constant functions in about a third of the runs instead of all of them. After it ran the computation backwards, the result was always correct again.
+806|The fourth is for functions that are neither constant nor balanced. The probability of the zeros lay on the curve that we expect: the square of the average of the signs.
+901|This is the whole board. In it there are three ideas that we want to stay with you.
+902|First: superposition alone is not enough, and the use comes from interference. Its physical meaning: a measurement gives one result, so we make the amplitudes add up in the result that we want.
+903|Second: we write the value of the function in the phase. Its physical meaning: the second qubit stays as it was, so no trace is left in it that destroys the interference.
+904|Third: we measure a property of the whole function, and do not read its values. Its physical meaning: one amplitude is the sum of many paths, and every path has one value of the function.
+905|And we return to the ledger of debts. Today we paid the debt of Lecture 10: what do we gain from interference? And we have a new debt: does the gain stay large if we accept a small error?
+907|Answer from memory. Why do we put the second qubit in the state minus, and not in zero?
+908|Because the NOT multiplies the state minus by minus one. So the value of the function appears as a sign in the input, and no trace is left in the second qubit.
+909|And why do we never find the zeros with a balanced function?
+910|Because half of the signs are plus and half are minus. They cancel each other, and the amplitude becomes zero.
+911|There are three papers today. The first is for the experiment in the liquid. The second is by Deutsch, from 1985, where the question appears for the first time. The third is by Cleve and colleagues, and it has the phase kickback.
+912|In the next lecture we put a secret in the box: a hidden number of many bits. We find it with one use! Then we see a function where the gain stays exponential, even if we accept small errors.
+913|Until we meet again.

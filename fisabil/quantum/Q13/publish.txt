@@ -1,0 +1,54 @@
+# Lecture 13, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: سؤال واحد يكفي: أوّل خوارزميّة كمّيّة | الحوسبة الكمّيّة من الصفر، المحاضرة 13
+TITLE (en): One question is enough: the first quantum algorithm | Quantum Computing, Lecture 13
+
+قطعة نقد لها وجهان. لكي تعرف هل هما متساويان، تنظر مرّتين. وفي عام 1998 سأل باحثون السؤال نفسه عن دالّة صغيرة، وعرفوا النتيجة من استعمال واحد للدالّة! وكان حاسوبهم جزيئات في نصف ملّيلتر من سائل. فمن أين جاءت المعلومة عن القيمتين معًا؟
+
+ملفّ المحاضرة، وفيه البراهين كلّها وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/quantum-computing/13/
+
+هذه المحاضرة الثالثة عشرة من مقرّر كامل في الحوسبة الكمّيّة (quantum computing)، بالعربية الفصحى، من فوتون واحد إلى حدود البحث. نشرح كلّ كلمة في مكانها، وكلّ معادلة ومعناها الفيزيائيّ: نرى أوّلًا لماذا لا يكفي التوازي الكمّيّ (quantum parallelism). ثمّ نكتب قيمة الدالّة في الطور بارتداد الطور (phase kickback)، ونبني خوارزميّة دويتش (Deutsch's algorithm) وخوارزميّة دويتش وجوزا (Deutsch-Jozsa algorithm). وبعد ذلك نسأل بصراحة: متى نربح، ومتى لا نربح؟ وأخيرًا نرى كيف نُفّذت الخوارزميّة بالرنين المغناطيسيّ النوويّ (NMR).
+
+ما تحتاج إليه: المحاضرات من الأولى إلى الثانية عشرة.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+I. L. Chuang et al., Nature 393, 143 (1998)
+J. A. Jones, M. Mosca, J. Chem. Phys. 109, 1648 (1998)
+D. Deutsch, Proc. R. Soc. Lond. A 400, 97 (1985)
+D. Deutsch, R. Jozsa, Proc. R. Soc. Lond. A 439, 553 (1992)
+R. Cleve et al., Proc. R. Soc. Lond. A 454, 339 (1998)
+L. DiCarlo et al., Nature 460, 240 (2009)
+
+البرنامج الأوّل يحلّ معادلة حركة النواتين في السائل، ويعرف النبضات والأزمنة فقط. والثاني يتابع السعات مع دوالّ عشوائيّة، ويعدّ نظرات الحاسوب العاديّ. والثالث يبني الدالّة من بوّابات تترك بتّات متبقّية. ثمّ نقارن النتائج بقوانين السبّورة. الجزيئات والمغناطيس في المشاهد مرسومة، وليست صورًا، وأحجامها ليست بمقياس واحد.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #خوارزميات #فيزياء_الكم
+
+=== EN ===
+A coin has two sides. To know whether they are equal, you look twice. In 1998 researchers asked the same question about a small function, and learned the result from one use of the function! Their computer was molecules in half a millilitre of a liquid. Where did the information about the two values together come from?
+
+The file of the lecture, with all proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/quantum-computing/13/
+
+This is the thirteenth lecture of a full course on quantum computing in standard Arabic with English captions, from one photon to the edge of research. Every word is explained where it first appears, and every equation with its physical meaning: first we see why quantum parallelism is not enough. Then we write the value of the function in the phase with phase kickback, and build Deutsch's algorithm and the Deutsch-Jozsa algorithm. After that we ask honestly: when do we gain, and when not? At the end we see how the algorithm was carried out with nuclear magnetic resonance.
+
+What you need: Lectures 1 to 12.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+I. L. Chuang et al., Nature 393, 143 (1998)
+J. A. Jones, M. Mosca, J. Chem. Phys. 109, 1648 (1998)
+D. Deutsch, Proc. R. Soc. Lond. A 400, 97 (1985)
+D. Deutsch, R. Jozsa, Proc. R. Soc. Lond. A 439, 553 (1992)
+R. Cleve et al., Proc. R. Soc. Lond. A 454, 339 (1998)
+L. DiCarlo et al., Nature 460, 240 (2009)
+
+The first program solves the equation of motion of the two nuclei in the liquid, and knows only the pulses and the times. The second one follows the amplitudes with random functions, and counts the looks of an ordinary computer. The third one builds the function from gates that leave garbage bits. Then we compare the results with the laws on the board. The molecules and the magnet are drawn, they are not pictures, and their sizes are not to one scale.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #algorithms #deutschjozsa
