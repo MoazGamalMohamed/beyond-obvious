@@ -4,7 +4,7 @@ import { K, M, A, put, line, arrow, dot, ring, poly, alpha, lerp, cl, ss, io, TA
 import { view, arrow3, ball3, curve3, crs, dt } from 'space'; import { dancer } from 'chain'; import { blend, shade } from 'parts';
 import { glow, electron, half } from '../../L25/scenes/kit.js';
 export * from '../../L25/scenes/kit.js'; export { SIM, dancer };
-setChain([A`حلبة الرقص`, A`قلب الدوّامة`, A`من يدفع الإشارة؟`, A`الضفيرة تحسب`, A`الحكم`]);
+setChain([A`تبادل جسيمين`, A`قلب الدوّامة`, A`أيّهما تنقلب إشارته؟`, A`الضفيرة تحسب`, A`ماذا رأى المختبر؟`]);
 // the four strands (halves 1 to 4), the sign plus and the sign minus that has to be paid, the phase of the pairs, n and M (whole numbers), the turn of an amplitude, the wall and the open room
 export const SC = ['#ffffff', '#ff9fc6', '#5cc8ea', '#b48cff'], PLUS = K.y, MINUS = '#ff6f61', PAIR = '#b48cff', ELC = '#5cc8ea', HLC = '#ff9a7a', OPEN = '#2b6f8c', SHUT = '#14272f', WOOD = '#7a4c30';
 export const NEED = [M`\mathrm{V}`, M`\gamma_1`, M`\gamma_2`, M`\gamma_3`, M`\gamma_4`, M`\Pu{\varphi}`, M`\Pu{\Delta}`];

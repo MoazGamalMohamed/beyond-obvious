@@ -73,6 +73,6 @@ const ask = () => {
 const pull = () => {
   page(0, G8); const z = ss(0, 1, linT(w('113', 2), w('113', 4) + .8)); pair(z, 1, 1); const f = z * (1 - ss(0, 1, q('113', 'w12', .6)));
   if (f > 0) for (const x of [1350, 540]) { arrow(x, 250, x, 170, { c: K.g, w: 12, h: 36, a: f }); arrow(x, 1000, x, 1068, { c: K.g, w: 12, h: 36, a: f }); }
-  const a = pop('113', 'w5', .5), b = pop('113', 'w9', .5); if (a > 0) { put(M`\Y{n}=0`, 1580, 620, 104 * a, { al: 'l' }); tick(1690, 740, 84, q('113', 'w7', .5)); } if (b > 0) { put(M`\Y{n}=2`, 780, 620, 104 * b, { al: 'l' }); wr(A`لا تنسى!`, 1050, 790, 92, '113', 'w17', { c: K.y }); }
+  const a = pop('113', 'w5', .5), b = pop('113', 'w9', .5); if (a > 0) { put(M`\Y{n}=0`, 1580, 620, 104 * a, { al: 'l' }); tick(1690, 740, 84, q('113', 'w7', .5)); } if (b > 0) { put(M`\Y{n}=2`, 780, 620, 104 * b, { al: 'l' }); wr(A`ملفوفة!`, 1050, 790, 92, '113', 'w16', { c: K.y }); }
 };
 export const s1b = [{ n: 'random', from: '107', f: random }, { n: 'bend', from: '108', cue: 'w7', f: bend }, { n: 'phase', from: '109', f: phase }, { n: 'matrix', from: '110', f: matrix }, { n: 'order', from: '111', f: order }, { n: 'ask', from: '112', f: ask }, { n: 'pull', from: '113', f: pull }];

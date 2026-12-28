@@ -5,16 +5,16 @@ const G8 = A`نريد: أين نجده في المختبر؟`, G9 = A`نريد: 
 // ---- 213: graphene, 2025: the resistance of the superconductor remembers the field ----
 const graphene = () => {
   page(1, G8, { goalAt: ['213', 'w1'] }); card('hanT', 600, 300, 800, fade('213', 'w5', .5)); card('hys', 600, 752, 610, fade('213', 'w19', .6)); src(M`\mathrm{Han\ et\ al.,\ Nature\ 643,\ 654\ (2025),\ Fig.\ 3(j)}`, 600, 1050, fade('213', 'w19', .6), 38);
-  wr(A`الغرافين، 2025`, 1850, 300, 96, '213', 'w5', { c: K.y }); wr(A`موصل فائق`, 1850, 450, 84, '213', 'w17', {}); wr(A`مقاومته تتذكّر المجال`, 1850, 590, 84, '213', 'w19', { c: '#ff8a7a' }); wr(A`كالمغناطيس`, 1850, 720, 84, '213', 'w25', {}); wr(A`الأنصاف لم تثبت فيه بعد`, 1850, 930, 78, '213', 'w26', { c: K.s });
+  wr(A`الغرافين، 2025`, 1850, 300, 96, '213', 'w5', { c: K.y }); wr(A`موصل فائق`, 1850, 450, 84, '213', 'w17', {}); wr(A`مقاومته تتبع تاريخ المجال`, 1850, 590, 84, '213', 'w19', { c: '#ff8a7a' }); wr(A`كالمغناطيس`, 1850, 720, 84, '213', 'w29', {}); wr(A`الأنصاف لم تثبت فيه بعد`, 1850, 930, 78, '213', 'w30', { c: K.s });
 };
 // ---- 214: Fu and Kane, 2008: the surface already has the turn; an ordinary superconductor is laid on it ----
 const trickPage = () => {
-  const t = B.T; page(1, G8); card('fukT', 600, 300, 900, fade('214', 'w5', .5)); const V = view(610, 745, 215, .52, .50, .03), a = fade('214', 'w12', .6), z = ss(0, 1, q('214', 'w26', 1.1));
+  const t = B.T; page(1, G8); card('fukT', 600, 300, 900, fade('214', 'w5', .5)); const V = view(610, 745, 215, .52, .50, .03), a = fade('214', 'w12', .6), z = ss(0, 1, q('214', 'w27', 1.1));
   if (a > 0) alpha(a, () => { plate3(V, 1.45, .95, 0, { c: '#2b6f8c', h: .46 }); });
-  if (a > 0) { const S = [], n = 12, k = linT(w('214', 15), w('214', 19) + .4); for (let i = 0; i < n; i++) { const h = i / n * TAU, x = 1.0 * Math.cos(h), y = .62 * Math.sin(h), d = [-Math.sin(h), Math.cos(h), 0], u = cl(k * 1.7 - i / n * .7); if (u > 0) S.push([V.d([x, y, 0])[2], () => arrow3(V, [x, y, .10], d, .37 * u, { w: .8, c: '#ffb45e' })]); } S.sort((p, s) => p[0] - s[0]).forEach(e => e[1]()); }
+  if (a > 0) { const S = [], n = 12, k = linT(w('214', 15), w('214', 20) + .4); for (let i = 0; i < n; i++) { const h = i / n * TAU, x = 1.0 * Math.cos(h), y = .62 * Math.sin(h), d = [-Math.sin(h), Math.cos(h), 0], u = cl(k * 1.7 - i / n * .7); if (u > 0) S.push([V.d([x, y, 0])[2], () => arrow3(V, [x, y, .10], d, .37 * u, { w: .8, c: '#ffb45e' })]); } S.sort((p, s) => p[0] - s[0]).forEach(e => e[1]()); }
   if (z > 0) alpha(z, () => { plate3(V, 1.45, .95, .30 + .5 * (1 - z), { c: '#6a5ab0', a: .72, h: .16 }); });
   put(A`عازل طوبولوجيّ`, 610, 1045, 72, { al: 'c', c: '#8fd0ec', a });
-  wr(A`فو وكين، 2008`, 1850, 300, 92, '214', 'w5', { c: K.y }); wr(A`السهم يدور مع اتّجاهه`, 1850, 700, 80, '214', 'w15', { c: '#ffb45e' }); wr(A`الدورة التي تنقصنا!`, 1850, 840, 92, '214', 'w20', { c: K.y }); wr(A`وفوقه: موصل فائق عاديّ`, 1850, 980, 76, '214', 'w27', { c: PAIR });
+  wr(A`فو وكين، 2008`, 1850, 300, 92, '214', 'w5', { c: K.y }); wr(A`اللفّ يدور مع اتّجاهه`, 1850, 700, 80, '214', 'w15', { c: '#ffb45e' }); wr(A`الدورة التي تنقصنا!`, 1850, 840, 92, '214', 'w21', { c: K.y }); wr(A`وفوقه: موصل فائق عاديّ`, 1850, 980, 76, '214', 'w28', { c: PAIR });
 };
 // ---- 215: iron, tellurium, selenium: both in one crystal; a tip goes from vortex to vortex ----
 const crystal = () => {

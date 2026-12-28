@@ -2,7 +2,7 @@
 import * as B from 'board'; import { K, M, A, put, q, at, on, ss, cl, lerp, io, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rrect, clip } from 'board';
 import { page, wr, pop, fade, cross, tick, linT, w, since, glow, src, hs, card, ratio, volt, judge, electron, hb, sign, bloch, braid, middle, strands, wobbly, SC, PLUS, MINUS, EX, EY, EZ, TM } from './kit.js';
 import { PANEL } from './s4.js'; import { watch } from './s3b.js';
-const G1 = A`نريد: هل رآها أحد؟`, G2 = A`نريد: الحكم`, NEEDC = [1];
+const G1 = A`نريد: هل رآها أحد؟`, G2 = A`نريد: ماذا رأى المختبر؟`, NEEDC = [1];
 const note = (m, x, y, a, z = 36, al = 'c') => { if (a > 0) put(m, x, y, z, { al, c: K.s, a }); };
 // ---- 506: an interferometer in a Hall layer: the wave splits at the two gates, one part goes round the island ----
 const inter = () => {
@@ -15,16 +15,16 @@ const inter = () => {
 };
 // ---- 507: Delft ----
 const delft = () => {
-  page(4, G1); const a = q('507', 'w4', .6), b = q('507', 'w14', .6); card('two', 520, 350, 740, a, {}); note(M`\mathrm{Zatelli\ et\ al.,\ arXiv{:}2607.09511\ (2026),\ Figs.\ 1(a),\ 2(b)}`, 520, 1040, fade('507', 'w5', .4)); card('osc', 520, 775, 600, b, {}); wr(A`2. دلفت`, 1850, 330, 92, '507', 'w1', { c: '#5cc8ea' }); wr(A`سلسلتان: غرفتان وغرفتان`, 1850, 470, 72, '507', 'w4', {}); wr(A`أداروا سهم الأنصاف!`, 1850, 620, 80, '507', 'w14', { c: K.g });
-  const c = fade('507', 'w20', .4), d = fade('507', 'w23', .4); put(A`بوصل نصفين`, 1850, 770, 72, { al: 'r', a: c }); put(A`لا بضفيرة`, 1850, 880, 72, { al: 'r', c: MINUS, a: d }); if (d > 0) { strands(middle(braid([1], 2), 2), 1420, 930, 70, 190, { w: 22, a: d }); cross(1420, 835, 150, q('507', 'w24', .4)); } const e = fade('507', 'w26', .4); put(M`26\ \mathrm{ns}`, 1850, 1020, 110, { al: 'r', c: K.y, a: e }); watch(1500, 1000, .0001, e);
+  page(4, G1); const a = q('507', 'w4', .6), b = q('507', 'w14', .6); card('two', 520, 350, 740, a, {}); note(M`\mathrm{Zatelli\ et\ al.,\ arXiv{:}2607.09511\ (2026),\ Figs.\ 1(a),\ 2(b)}`, 520, 1040, fade('507', 'w5', .4)); card('osc', 520, 775, 600, b, {}); wr(A`2. دلفت`, 1850, 330, 92, '507', 'w1', { c: '#5cc8ea' }); wr(A`سلسلتان: غرفتان وغرفتان`, 1850, 470, 72, '507', 'w4', {}); wr(A`أداروا بتًّا من الأنصاف!`, 1850, 620, 80, '507', 'w14', { c: K.g });
+  const c = fade('507', 'w23', .4), d = fade('507', 'w26', .4); put(A`بوصل نصفين`, 1850, 770, 72, { al: 'r', a: c }); put(A`لا بضفيرة`, 1850, 880, 72, { al: 'r', c: MINUS, a: d }); if (d > 0) { strands(middle(braid([1], 2), 2), 1420, 930, 70, 190, { w: 22, a: d }); cross(1420, 835, 150, q('507', 'w27', .4)); } const e = fade('507', 'w31', .4); put(M`26\ \mathrm{ns}`, 1850, 1020, 110, { al: 'r', c: K.y, a: e }); watch(1500, 1000, .0001, e);
 };
 // ---- 508: the processor ----
 const processor = () => {
-  page(4, G1); const a = q('508', 'w2', .6), b = q('508', 'w13', .6), c = q('508', 'w16', .6); card('andT', 600, 290, 760, a, {}); card('wor', 220, 750, 540 * ratio('wor'), b, {}); card('bra', 760, 750, Math.min(720, 500 * ratio('bra')), c, {}); note(M`\mathrm{Andersen\ et\ al.,\ Nature\ 618,\ 264\ (2023),\ Fig.\ 3}`, 790, 1058, fade('508', 'w13', .4)); wr(A`3. المعالجات الكمّيّة`, 1850, 330, 88, '508', 'w1', { c: '#ff9fc6' }); wr(A`حالة مكتوبة ببرنامج`, 1850, 480, 76, '508', 'w10', {}); wr(A`في كلّ زوج فرميون!`, 1850, 640, 84, '508', 'w16', { c: K.g }); wr(A`كما تقول قاعدتنا`, 1850, 750, 70, '508', 'w21', { c: K.s }); wr(A`يحرسها البرنامج،`, 1850, 900, 80, '508', 'w25', {}); wr(A`لا المادّة`, 1850, 1010, 80, '508', 'w30', { c: MINUS });
+  page(4, G1); const a = q('508', 'w2', .6), b = q('508', 'w13', .6), c = q('508', 'w16', .6); card('andT', 600, 290, 760, a, {}); card('wor', 220, 750, 540 * ratio('wor'), b, {}); card('bra', 760, 750, Math.min(720, 500 * ratio('bra')), c, {}); note(M`\mathrm{Andersen\ et\ al.,\ Nature\ 618,\ 264\ (2023),\ Fig.\ 3}`, 790, 1058, fade('508', 'w13', .4)); wr(A`3. المعالجات الكمّيّة`, 1850, 330, 88, '508', 'w1', { c: '#ff9fc6' }); wr(A`حالة مكتوبة ببرنامج`, 1850, 480, 76, '508', 'w10', {}); wr(A`في كلّ زوج فرميون!`, 1850, 640, 84, '508', 'w16', { c: K.g }); wr(A`كما تقول قاعدتنا`, 1850, 750, 70, '508', 'w21', { c: K.s }); wr(A`يحميها البرنامج،`, 1850, 900, 80, '508', 'w25', {}); wr(A`لا المادّة`, 1850, 1010, 80, '508', 'w31', { c: MINUS });
 };
 // ---- 509: the verdict ----
 const verdict = () => {
-  page(4, G2, { goalAt: ['509', 'w3'] }); wr(A`حتى نهاية 2026`, 960, 290, 92, '509', 'w4', { al: 'c', c: K.y }); const R = [[A`البرهان`, A`مكتوب`, 'w10', 1], [A`القاعدة`, A`ظهرت في المعالجات`, 'w12', 1], [A`مادّة تحرس نفسها`, A`لم يثبت بعد بلا خلاف`, 'w16', 0]]; R.forEach(([m, n, c, ok], i) => { const a = fade('509', c, .5), y = 470 + i * 200; if (a <= 0) return; alpha(a, () => { PANEL(170, y - 85, 1580, 170); put(m, 1690, y + 24, 86, { al: 'r', c: ok ? '#fff' : '#ffcf6e' }); }); const k = i === 2 ? 'w23' : i === 1 ? 'w13' : 'w11'; put(n, 960, y + 22, 78, { al: 'r', c: ok ? K.g : MINUS, a: fade('509', k, .4) }); if (ok) tick(260, y, 92, q('509', k, .5)); else if (on('509', k)) put(M`?`, 260, y + 44, 130 * pop('509', k, .4), { al: 'c', c: MINUS }); });
+  page(4, G2, { goalAt: ['509', 'w3'] }); wr(A`حتى نهاية 2026`, 960, 290, 92, '509', 'w4', { al: 'c', c: K.y }); const R = [[A`البرهان`, A`مكتوب`, 'w10', 1], [A`القاعدة`, A`ظهرت في المعالجات`, 'w12', 1], [A`مادّة حقيقيّة`, A`لم يثبت بعد بلا خلاف`, 'w16', 0]]; R.forEach(([m, n, c, ok], i) => { const a = fade('509', c, .5), y = 470 + i * 200; if (a <= 0) return; alpha(a, () => { PANEL(170, y - 85, 1580, 170); put(m, 1690, y + 24, 86, { al: 'r', c: ok ? '#fff' : '#ffcf6e' }); }); const k = i === 2 ? 'w22' : i === 1 ? 'w13' : 'w11'; put(n, 960, y + 22, 78, { al: 'r', c: ok ? K.g : MINUS, a: fade('509', k, .4) }); if (ok) tick(260, y, 92, q('509', k, .5)); else if (on('509', k)) put(M`?`, 260, y + 44, 130 * pop('509', k, .4), { al: 'c', c: MINUS }); });
 };
 // ---- 510: the judge's chair ----
 const chair = () => {
