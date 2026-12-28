@@ -1,13 +1,14 @@
 """short.py OUT.json [seed] : Lecture 29, part 5. Start with the short road.
 The same machine, the same careless teacher and the same questions of K = 32 swaps with which learn.py learns nothing, because the last place has forgotten the steps (lam^32 = 1e-4).
-One thing changes: the judge lifts the cup early. In the first rounds after 4 written places, then after 8, 16 and at last 32. An attempt is kept if the place under the lifted cup is right.
+One thing changes: the judge looks early. The machine writes all its 32 places, but in the first rounds the judge lifts the cup after the 4th swap, then after the 8th, the 16th and at last the 32nd.
+An attempt is kept, whole, if the place written for that moment is right. The places after it are not judged: there the machine only copies itself (entropy rule of Lecture 28).
 After every round: the error of every one of the 32 steps (e[t]), and the share of right places after 4, 8, 16, 32 steps."""
 import json, sys, time
 from cups import *
 from learn import wrong_steps
 
 
-def run(seed=0, K=32, ladder=(4, 8, 16, 32), each=3, M=16000, eps0=.2, L=1, d=64, B=256, first=1500, again=300):
+def run(seed=0, K=32, ladder=(4, 8, 16, 32), each=2, M=16000, eps0=.2, L=1, d=64, B=256, first=1500, again=300):
     g = torch.Generator().manual_seed(100 + seed); f = machine(K, L, seed, True, d, 4); t0 = time.time(); R = []
     def careless(i): p0 = torch.randint(0, N, (B,), generator=g); S = torch.randint(0, 10, (B, K), generator=g); return p0, S, follow(p0, S, eps0, g)
     def look(k):
@@ -16,7 +17,7 @@ def run(seed=0, K=32, ladder=(4, 8, 16, 32), each=3, M=16000, eps0=.2, L=1, d=64
     train(f, loss_steps, careless, first, 2e-3); look(0)
     for k in ladder:
         for r in range(each):
-            p0, S, P = questions(M, K, g); A = write(f, p0, S, k=k, g=g); ok = A[:, -1] == P[:, k - 1]; p0, S, A = p0[ok], S[ok], A[ok]
+            p0, S, P = questions(M, K, g); A = write(f, p0, S, g=g); ok = A[:, k - 1] == P[:, k - 1]; p0, S, A = p0[ok], S[ok], A[ok]
             def kept(i): j = torch.randint(0, len(p0), (B,), generator=g); return p0[j], S[j], A[j]
             train(f, loss_steps, kept, again, 1e-3, 20); look(k); R[-1]['kept'] = int(ok.sum())
     return dict(K=K, seed=seed, ladder=list(ladder), each=each, rounds=R, seconds=time.time() - t0)
