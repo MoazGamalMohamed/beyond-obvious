@@ -27,6 +27,7 @@ class Aurora:
     """Curtains of light with rays in them: green at the foot, red at the top, as in the real one. move(t, k) every frame."""
 
     def __init__(self, bands=((GREEN, RED, 24, 3.0, 9, .9), (RED, VIOLET, 30, 6.0, 12, .8), (GREEN, VIOLET, 36, 4.0, 10, .6)), n=150, x=30, seed=0.):
+        n, x = 3 * n, 3 * x                                                              # they run far past both edges of any picture
         self.O, self.n, self.x, self.s = [], n, x, seed
         for i, (lo, hi, y, h, w, es) in enumerate(bands):
             N = 14

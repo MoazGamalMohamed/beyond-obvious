@@ -347,9 +347,6 @@ def s_craft(S, T):
 def s_poor(S, T):
     """He looks up through a telescope with a handkerchief in the other hand."""
     A = W.night(1.0, W.VIOLET, (0, 0, 1.3), seed=145.)
-    A.x = 60                                                                             # the curtains run far past both edges of the picture
-    for o_ in A.O:
-        o_[0].location.x = 25
     W.desert(145, flat=9)
     b = W.burghi()
     go = K.pbr("gol", (1, .66, .22), .22, 1.)

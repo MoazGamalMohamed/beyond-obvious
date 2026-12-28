@@ -176,8 +176,10 @@ def s_light(S, T):
             a = 2 * PI * k / 3 + .4
             K.tube("t", [(0, 0, .62), (.24 * math.cos(a), .24 * math.sin(a), 0)], .018, K.pbr("rkw", (.30, .10, .04), .5, coat=.4), E)
         J = K.empty("tj", (0, 0, .68), E)
-        V.lathe("t", [(0, -.28), (.035, -.28), (.035, -.10), (.075, -.08), (.075, .42), (.10, .44), (.10, .56), (.085, .56)], (st, go)[i % 2], J, n=36)
-        K.prim("cylinder", "t", K.pbr("lns2", (.35, .60, 1), .02, coat=1., emit=(.3, .6, 1), es=.35), J, loc=(0, 0, .52), radius=.09, depth=.01, vertices=36)
+        cb = (K.pbr("tlt", (.03, .26, .30), .35, coat=.6), K.pbr("tlo", (.80, .26, .05), .4, coat=.5), K.pbr("tly", (.90, .56, .10), .4, coat=.5))[i % 3]
+        for z0, z1, r_, m in ((-.30, -.22, .045, bk), (-.22, .0, .060, cb), (-.02, .02, .074, go), (.02, .26, .080, cb), (.24, .28, .094, go), (.28, .50, .104, cb), (.48, .54, .122, go)):   # square-shouldered tubes with brass rings
+            K.prim("cylinder", "t", m, J, loc=(0, 0, (z0 + z1) / 2), radius=r_, depth=z1 - z0, vertices=48, bevel=.004)
+        K.prim("cylinder", "t", K.pbr("lns2", (.35, .60, 1), .02, coat=1., emit=(.3, .6, 1), es=.35), J, loc=(0, 0, .538), radius=.105, depth=.01, vertices=36)
         TS.append((E, J, i))
     b = W.burghi()
     z = W.ziad((1.75, -.35, 0), -.3)
@@ -503,15 +505,26 @@ def s_reads(S, T):
 
 
 def s_you(S, T):
-    """He takes the camera by the shoulder, a candle in the other hand, and asks the one who watches."""
+    """He takes the camera by the shoulder, a lantern in the other hand, and asks the one who watches."""
     A = W.night(1.0, W.GREEN, (0, 0, 1.4), seed=155.)
     h = W.desert(155, flat=8)
     c = City(12, x=9, y0=9.5, y1=24)
     for i in range(NB):
         c.on(i, 0)
     z = W.ziad((.05, -.10, 0), 0)
-    from f613_blackout import candle
-    E, fl, L = candle(None, .18, 13)
+    E, br = K.empty("lnt", (0, 0, 0)), K.pbr("gol", (1, .66, .22), .22, 1.)               # an old lantern with four posts and a roof
+    for z_, r_, d_ in ((-.40, .100, .030), (-.375, .085, .02), (-.150, .085, .02), (-.125, .100, .030)):
+        K.prim("cylinder", "l", br, E, loc=(0, 0, z_), radius=r_, depth=d_, vertices=48, bevel=.005)
+    K.prim("cone", "l", br, E, loc=(0, 0, -.085), radius1=.092, radius2=.022, depth=.06, vertices=48)
+    for q in range(4):
+        x_, y_ = .078 * math.cos(q * PI / 2 + .4), .078 * math.sin(q * PI / 2 + .4)
+        K.prim("cylinder", "l", br, E, loc=(x_, y_, -.262), radius=.007, depth=.23, vertices=12)
+    K.tube("l", [(-.085, 0, -.13), (-.075, 0, -.03), (0, 0, .005), (.075, 0, -.03), (.085, 0, -.13)], .007, br, E)
+    K.prim("cylinder", "l", K.pbr("lgl", (1, .85, .6), .05, coat=1., alpha=.18, emit=(1, .6, .2), es=.4), E, loc=(0, 0, -.262), radius=.070, depth=.21, vertices=48).visible_shadow = False
+    fl = K.prim("ico_sphere", "l", K.pbr("lfl", (1, .7, .25), .4, emit=(1, .56, .12), es=9.), E, loc=(0, 0, -.28), scale=(.024, .024, .055), subdivisions=4)
+    fl.visible_shadow = False
+    L = K.light("POINT", (0, -.12, -.26), 13, (1, .62, .28), .06)
+    L.parent = E
     d = T.we(7) - T.w(7) + .5
 
     def anim(t, lt, u):
@@ -520,11 +533,12 @@ def s_you(S, T):
         n = seg(lt, 0, d * .9) * NB
         for i in range(NB):
             c.on(i, 1. if n < i else 0.)
-        hands(z, HANG, ((.24, -.42, 1.20, .1, .2), (lerp(-.34, -.20, k), lerp(-.34, -.62, k), lerp(1.05, 1.36, k), .0, lerp(.5, .9, k))), ease(seg(lt, .05, .4)))
+        hands(z, HANG, ((.30, -.42, 1.50, .1, .2), (lerp(-.34, -.20, k), lerp(-.34, -.62, k), lerp(1.05, 1.36, k), .0, lerp(.5, .9, k))), ease(seg(lt, .05, .4)))
         K.face(z, brows=.6 + .2 * math.sin(lt * 2), lids=.02, jaw=T.amp(t, "Z"), yaw=.06 * math.sin(lt * 1.4), pitch=.02 - .05 * k, blink=(lt % 2.6) - 1.3)
         S3.wear(z)
-        E.location = z.matrix_world @ Vector((.24, -.47, 1.23))
-        fl.scale = (.018, .018, .042 * (1 + .25 * math.sin(t * 21)))
+        E.location = z.matrix_world @ Vector((.30, -.47, 1.52))
+        E.rotation_euler = (.05 * math.sin(lt * 2.1), .09 * math.sin(lt * 2.6), .3)
+        fl.scale = (.024, .024, .055 * (1 + .25 * math.sin(t * 21)))
         L.data.energy = 13 * (1 + .14 * math.sin(t * 17))
         q = ease(u)
         cam((lerp(-.8, .35, q), lerp(-2.7, -1.85, q), lerp(1.35, 1.58, q)), (.03, 0, lerp(1.34, 1.48, q)), 29, roll=lerp(-.07, .05, u))

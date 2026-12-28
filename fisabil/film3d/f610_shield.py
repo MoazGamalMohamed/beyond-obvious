@@ -145,6 +145,8 @@ def s_where(S, T):
             K.tube("l", [(x, q * .03, .0), (x + .02, q * .09, -.01), (x + .03, q * .11, -.055)], .013, gm, LZ)
     AM = K.empty("am", (.09, -.05, .04), LZ)
     K.tube("l", [(0, 0, 0), (.02, -.02, .10), (.01, -.02, .20)], .014, gm, AM)
+    for q in (-1, 0, 1):                                                                 # three fingers, the middle one no longer than the others
+        K.tube("l", [(.01, -.02, .19), (.01 + q * .035, -.022, .225 - .008 * abs(q))], .009, gm, AM)
     e = Z5.eyes(LZ, .020, .026, -.052, .09)
     LZ.scale = (1.7,) * 3
 

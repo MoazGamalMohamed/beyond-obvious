@@ -476,7 +476,6 @@ def beach():
 def s_cuba(S, T):
     """Palms, a small harbour, a guitar in a rocking boat, and right overhead, where it never comes, the red sky."""
     A = W.night(1.5, W.RED, (0, 0, 1.2), bands=((W.RED, W.VIOLET, 14, 5.0, 14, 1.1), (W.RED, (1, .35, .1), 21, 3.5, 17, .9), (W.VIOLET, W.RED, 28, 4.0, 20, .8)), seed=120.)
-    A.x = 52                                                                             # the curtains run far past both edges of the picture
     f = beach()
     F = palm((-2.2, .5, 0), 1.0, 1, .55) + palm((2.9, 1.0, 0), .85, 2, -.5) + palm((-3.6, 1.6, 0), .8, 3, .3)
     BT = K.empty("bt", (.9, 4.4, 0))
