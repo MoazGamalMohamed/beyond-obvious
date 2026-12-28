@@ -1,4 +1,4 @@
-"""telegraph.py OUT.json : a loop with two paths, and quasiholes that enter and leave the island inside it at random moments. Every quasihole inside shifts the phase by one third of a turn.
+"""telegraph.py OUT.json : a loop with two paths, and quasiholes that enter and leave the area inside it at random moments. Every quasihole inside shifts the phase by one third of a turn.
 First: the current at a fixed gate, against time. Then the gate is moved slowly, and the phase shifts are found again from the record alone: three waves with free phases are fitted, as in the experiment of 2025.
 The same is done with one fifth of a turn (the state at one fifth)."""
 import json

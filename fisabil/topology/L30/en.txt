@@ -1,0 +1,119 @@
+@S0 Three levels, and never a fourth
+001|In 2025 a team at Harvard University published an experiment on graphene. They made a small ring in it, and the current runs around the ring. They filled one third of a Landau level. Then they left the device as it was, and recorded the current for fifty minutes.
+002|They touched nothing. And still the current jumped! It stays at one value for a while, then goes suddenly to another. There are three such values. There is no fourth.
+003|We can guess the cause: quasiholes enter and leave. But one may enter, or five, or seven. Why then do we see only three values?
+004|At the end of the last lecture a riddle was left. We led one quasihole a full circle round another. If it were a boson or a fermion, the wave function would come back as it was. It does not. And we shall see that both riddles have one answer.
+005|So this particle is not a boson, and not a fermion. Its name is anyon.
+9005|Anyons.
+006|The road has five steps. First we calculate the angle that an exchange adds. Then we see how the laboratory measured it. Then we put the liquid on a torus, and find states that no local measurement can tell apart. Then we build a simple model in which we prove every step. Then we learn what needs a symmetry, and what does not.
+@S1 An angle between zero and pi
+101|What do we want now? We want to calculate the angle that is added to the phase when two quasiholes exchange their places. We call it theta.
+102|We remember the lecture on braids. Two exchanges, one after the other, are one full circle of one of them round the other. In three dimensions we lift this path over the particle, then we shrink it to a point. So the full circle changes nothing.
+103|So twice theta is a full turn, or zero. Theta is zero for a boson and pi for a fermion, and there is nothing else. But on a surface we cannot lift the path. Theta may then be any angle. This is why Frank Wilczek called them anyons, in 1982.
+104|But "may" is not enough for us. We want the value of theta for the quasihole. The tool comes from Lecture 6: we move the quasihole slowly round a circle, and calculate the Berry phase.
+105|We write its function. It has one factor for every electron: the place of the electron, minus the place of the quasihole. If the electron is inside the circle, this difference makes a full turn. If it is outside, the difference swings a little and comes back. It is the goat and the post of Lecture 1!
+106|So the rule is simple: the Berry phase is one full turn for every electron inside the path. It is as if the quasihole counts the electrons that it went round.
+107|In this liquid the number of electrons is one third of the number of flux quanta. So every flux quantum adds a third of a turn to the phase. For an electron it adds a full turn. So the charge of the quasihole is one third. This is a fourth way to the third that we know.
+108|Now we put inside a quasihole that does not move, and repeat the same circle. We know that around it a third of an electron is missing. So the number inside is smaller by a third, and the phase changes by a third of a turn. Its place does not matter, as long as it is inside.
+109|This is a full circle round it. An exchange is half of that. So theta is pi over three. Not zero, and not pi! Arovas, Schrieffer and Wilczek calculated it in 1984.
+9109|Fractional statistics.
+110|The physical meaning: the two quasiholes are far apart, and there is no force between them. Still the phase changes. We saw something like it in Lecture 6: an electron that goes round a closed coil and never enters its field. Every quasihole acts on the others as if it were a small coil.
+111|Let us ask the computer. We move forty electrons with random numbers. We carry the quasihole through sixty steps. At every step we calculate the overlap of the state with the next one, then we add the phases. We never tell the program about one third.
+112|When it goes round alone: five turns, because there are five electrons inside. When another one like it is inside: less by a third. When we move that one outside, the first number returns. Then we let the two exchange places, and the difference was a sixth of a turn: pi over three.
+113|A question: we put three quasiholes together in one place, and lead a fourth one round them. By how much does the phase change?
+114|Three thirds: a full turn. As if nothing had changed. And this is reasonable: three quasiholes are one missing electron. Here the answer about the experiment begins: three inside are like zero.
+@S2 How do we measure the angle?
+201|What do we want now? We want a device that turns this phase into a current that we can measure.
+202|A phase alone cannot be measured. We measure only the difference of two phases, when two waves meet. So we take a strip of this liquid and make it narrow in two places. At the first narrowing, part of the wave goes over to the other edge. The rest goes on to the second narrowing, and part of it goes over there.
+203|Then the two parts meet. One of them went round the area between the two narrowings. So the difference of their phases is the phase of a full circle round this area. The device is called a Fabry-Perot interferometer.
+9203|The Fabry-Perot interferometer.
+204|We write this difference. The first term comes from the flux: a third of a turn for every flux quantum that crosses the area. The second comes from the quasiholes: a third of a turn for each one inside.
+205|We change the first term slowly, with the voltage of a gate that makes the area larger or smaller. The current goes up and down like a wave. The second term jumps. A quasihole enters, and the whole wave shifts by a third of a turn.
+206|After three of them the first wave returns. So there are only three waves! This is the answer to our riddle. Heat lets the quasiholes enter and leave, and their number changes all through the experiment. But the current depends only on the remainder when we divide the number by three.
+207|Let us ask the computer. Quasiholes enter and leave by random numbers, between one and seven of them. The voltage is fixed. Here are three values. Then we change the voltage slowly.
+208|Then we gave this record alone to an independent program. We did not give it the angle, nor the number of quasiholes. It found three waves, each a third of a turn from the next. This is how the Harvard team read its experiment.
+209|Before them, in 2020, James Nakamura and his colleagues saw these jumps in gallium arsenide. The area is about one micrometre wide. The theory says that the jump is a third of a turn. The mean of what they measured agrees with one third, within the error of the measurement.
+210|Why did the laboratory need thirty-six years? Because the quasihole is charged. When it enters, it acts on the edge, so the area changes, and the flux in it changes. This change cancels the third that we are looking for! The solution: conducting layers close by, which weaken this effect.
+211|In the same year came evidence from Paris, in another way. They sent two weak currents of quasiparticles that meet at a narrowing. Then they measured the correlation between the two outgoing currents. For pi over three, the theory says minus two. They measured minus 2.1, with an error of 0.1.
+212|In 2026 they began to control the number. Two teams placed a small empty island inside the ring, and put quasiparticles into it one by one. Hundreds of jumps appeared, one for every quasiparticle that enters.
+213|A question: we repeat the experiment at the plateau of one fifth. How many values of the current do we see, at a fixed voltage?
+214|Five. Around a quasihole there, a fifth of an electron is missing. So each one that enters adds a fifth of a turn. And after five we are back at the beginning.
+215|So the angle is real. And it has a consequence larger than two particles: it imposes something on the whole liquid.
+@S3 Three states that no local measurement can tell apart
+301|What do we want now? We want to know why there were three ground states on the torus. We saw them in the last lecture, and now we prove them.
+302|We start from the ground state. We take out of it a quasihole together with its opposite partner. Then we carry one of them round the torus, along the long direction, until it meets its partner from the other side. They vanish together. We call this operation T one.
+303|We do the same along the short direction: T two. After each operation the liquid is again in a ground state. Is it the state that we started from?
+304|We do the first, then the second, then we undo the first, then we undo the second. We draw the paths on the torus after cutting it open. And we find that all together they are something we know: a quasihole that makes a full circle round another!
+305|So the result is a third of a turn in the phase. The order matters, then: T one and then T two is not the same as the reverse. For numbers, the order of a product does not matter. So the two operations are not numbers, they are matrices. And a matrix needs more than one state.
+306|How many states? We take an eigenstate of the first operation. We apply the second to it, and the eigenvalue turns by a third of a turn. So this is another state. We apply it again: a third state. The third time, we return to the first eigenvalue. So the number of states is three, or more!
+307|The physical meaning: the angle and the number of states are one fact. On the sphere there is one state. On the torus, three. On a surface with two holes, nine. So the number of ground states tells us the shape of the surface!
+308|How do these three states differ? Take two strips of paper. Glue the ends of the first, and you get a ring. Give the second half a twist and then glue it. Now look at a small piece of each strip. The two pieces are exactly alike! The difference appears only when we go all the way round.
+309|It is the same here: no local measurement can tell the three states apart. Compare them with a magnet. It also has two states of lowest energy: magnetisation up, or down. But a compass needle at any place tells us which.
+310|In a magnet there is an order that comes from breaking a symmetry. This liquid broke no symmetry, and still it has an order. Xiao-Gang Wen called it topological order.
+9310|Topological order.
+311|Let us ask the computer. Six electrons that repel each other on a torus, with weak impurities at random places. We try two shapes with the same area. On the wide torus there is a liquid. On the very thin one the electrons stand in a row, as in a crystal. In both of them there are three ground states.
+312|In the row, the impurities pulled the energies of the three states apart, because in each state the electrons stand at other places. In the liquid, the difference was about twenty times smaller. The impurities can hardly tell the states apart!
+313|A question: on the sphere there is one ground state. Why does our proof not work there?
+314|Because on the sphere we can shrink every closed path to a point. So it has no two paths like T one and T two.
+315|Now imagine a piece of information written in these states. No impurity can read it, so none can spoil it. In 1997 Alexei Kitaev built from this idea a model that we can solve completely.
+@S4 The toric code
+401|What do we want now? We want a simple model that has anyons, and in it we prove everything we have said without any approximation.
+402|A net of squares drawn on a torus. On every edge there is one qubit, that is a system with two states. We draw the first state as a string on the edge, and the second as an empty edge.
+403|The energy has two rules. The first is for the nodes: the energy is lower when the number of strings at the node is even. Then no string ends there. So all the strings are closed loops.
+404|The second is for the squares: we flip the four edges of the square, an empty edge becomes a string, and a string becomes empty. The energy is lower when the state stays as it is. Every square touches a node with two edges, or does not touch it. So flipping it does not break the first rule.
+405|So the ground state is a superposition of all the shapes of closed loops, all with equal amplitudes. The model is called the toric code.
+9405|The toric code.
+406|We cut the torus along a line, and count the strings that cross it. Is the number even or odd? Flipping any square does not change the answer. We draw a second line in the other direction. Two answers times two answers: there are four ground states!
+407|Now we break the two rules. We flip one edge, and we get a string with two ends. Each end is a particle, which moves when we make the string longer. We call it e. And if the sign of the state changes when we flip a square, then there is a particle of the second kind in this square. We call it m.
+408|We put m in a square, and lead e round it. Four steps, and they flip the four edges of the square. But this is the flip of the square itself! And we said that here it changes the sign. So e came back to its place, and the state became minus what it was!
+409|A larger path is the product of the squares inside it. So its shape does not matter, only the number of m particles inside it. As the quasihole counted the electrons, e counts the m.
+410|And there is a surprise. e alone is a boson, and m alone is a boson. But when we join them into one particle, it is a fermion! And there is not one electron in the whole model.
+411|Let us ask the computer. Eighteen qubits, that is about two hundred and sixty-two thousand amplitudes. We give it only the two rules. Then we add a weak random field on every qubit.
+412|It found four states of lowest energy, then a gap. The random field separated them by less than a thousandth of the gap. Then it led e round a square. If the square is empty: plus one. If there is an m in it: minus one.
+413|This order has a sign that we can measure. We take a patch of the net, with k nodes around it. At each node, a string may cross or not. But strings do not end inside, so the number of all the crossings is even. If we know them all but one, we know the last. The entanglement entropy is the number of independent answers: k minus one.
+9413|Topological entanglement entropy.
+414|This missing one does not grow or shrink, however large the patch. In an ordinary material it is zero. In 2021 the Google team wrote this state on thirty-one qubits. They measured what is missing, and found ninety-five per cent of one unit.
+415|The model is also useful. When a qubit goes wrong, an open string with two ends appears. We see the two ends, and do not read the qubits. Then we join the nearest ends, the string closes, and the state returns. The information is lost only if a string goes all the way round the torus. There is also a version on a flat sheet, called the surface code.
+9415|The surface code.
+416|Let us ask the computer. We flip the qubits with a probability that we choose, then repair them from the ends alone. We repeat this ten thousand times for every point.
+417|The curves meet near ten per cent. Below this threshold, a larger net fails less. Above it, it fails more. These are the hundreds of qubits that we mentioned in the lecture on braids. And in Google's device, when the net grew from five to seven, the error became less than half.
+418|A question: e goes round two squares, and there is an m in each of them. What is the sign of the state after the circle?
+419|Positive: minus one times minus one. At one third we returned after three, and here we return after two.
+@S5 What needs a symmetry?
+501|What do we want now? We want to tell this order apart from the materials that we studied before. At their ends we also saw halves. Were they anyons?
+502|We take the simplest example: a row of atoms, each with spin one. We imagine that every one is the sum of two halves. Each half joins with a half of its neighbour, so that their sum is zero. One half is left alone at each end! This is called the Haldane chain.
+9502|The Haldane chain.
+503|Let us ask the computer. Twelve atoms and one rule: every two neighbours prefer opposite directions. We never tell it about halves.
+504|If we close the row into a ring, there is one ground state with a gap above it. If we open it, four states appear near the bottom. The total spin on each side of the row is one half. In 2021 they were seen in a chain of triangular molecules of carbon.
+505|But these halves are not anyons. They exist only at the ends, and nothing like them moves inside. And if we break the symmetry with an alternating field, the energies of these states move apart.
+506|So we write a table. The Haldane chain is protected by a symmetry. On a ring it has one state. Nothing is missing from its entanglement. The topological insulator is of the same kind. But the liquid at one third and the toric code need no symmetry at all. They have anyons inside. And the number of states depends on the shape of the surface.
+507|One question is left from the lecture on braids. The braids of Majorana modes are not enough for every computation. Is there an anyon whose braids are enough? Yes, in theory. It has one rule: when two of them meet, either they vanish, or one of the same kind remains.
+9507|Fibonacci anyons.
+508|We count its states. One, then two, then three, then five, then eight. They are the Fibonacci numbers! Every particle that we add multiplies the number of states by the golden ratio, nearly. And this is not a whole number. So we cannot say: one particle has so many states. The states belong to the whole group.
+509|Let us ask the computer. We try all the braids, up to thirteen exchanges. We choose a random rotation of the Bloch vector, and repeat this twenty times. How near does the best braid come?
+510|The braids of Majorana modes stop at twenty-four rotations, and the error stays above forty degrees. The braids of Fibonacci anyons become more and more. At thirteen exchanges the error was four degrees. The longer the braid, the smaller it is.
+511|Where have we seen them? In quantum processors. In 2024 a team in China wrote a Fibonacci state on twenty-seven qubits and braided its anyons. In 2026 an experiment was published with anyons of a simpler kind, which made all the gates that are needed, by braiding and fusion. But these are states that a program writes. They did not appear by themselves in a material.
+512|In materials, we measure heat. An edge with one Majorana mode carries half a quantum of heat. At the plateau of five halves they measured two and a half quanta, in 2018. And in a magnet of ruthenium and chlorine, a team in Japan announced that it had measured the half, and others did not find it. The dispute goes on, at the end of 2026.
+513|A question: a row of atoms has a half at its end. Those who found it said: we have seen an anyon! Which experiment do we ask them for?
+514|To break the symmetry. If the half disappears, then the symmetry was protecting it. And an anyon needs a surface, so that one of them can go round the other. In a row there is no room to go round.
+@S6 The whole board
+601|Now we look at the whole board.
+602|The quasihole counts the electrons that it goes round. Around every quasihole a third is missing. So the exchange angle is pi over three.
+603|In the interferometer, each one that enters shifts the wave by a third of a turn. So there are three values.
+604|On the torus, this angle imposes three ground states, and no local measurement tells them apart. Remember the two strips of paper.
+605|The toric code is closed strings. The end of a string is a particle, and a circle round the other particle changes the sign.
+606|The Haldane chain is protected by a symmetry. Topological order does not need one.
+607|The whole idea in one sentence: in a flat world the exchange angle can lie between zero and pi, and the liquid that has such particles has more than one ground state on the torus.
+608|Now the ledger of debts. We crossed out one from the lecture on braids: where do we find a particle that is neither a boson nor a fermion?
+609|One debt is left from the lecture on Kramers pairs: at the edge there was a pair and a half. What does half a pair mean?
+610|And answer from memory. Why are there no point anyons in three dimensions?
+611|Because the full circle shrinks there to a point. Only two angles are left: zero and pi.
+612|And why did the current jump between three values, and no more?
+613|Because three quasiholes add a full turn, and a full turn does not change the current.
+614|And what is the difference between the two states of a magnet and the three states on the torus?
+615|A compass needle at one place tells the two states of the magnet apart. The states of the torus are told apart only by a path that goes all the way round the torus.
+616|There are six papers today. The first is by Arovas, Schrieffer and Wilczek, with the calculation of the angle. The second is by Nakamura, with the jumps. The third is by the Harvard team, with the three values.
+617|The fourth is by Kitaev, with the toric code. The fifth is by the Google team, with the measurement of the entanglement. The sixth is about the chain of triangular molecules. The fifth and the sixth are free for everyone to read.
+618|With the lecture comes its file: all the proofs, the simulation, and the problems with their solutions.
+619|We end with a riddle. All the fractions that we have seen needed a field that is close to ten tesla or more. And in 2023 a plateau was measured at two thirds, with no magnetic field there!
+620|What took the place of the field? We answer in our next lecture. Until then.
