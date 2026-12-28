@@ -7,6 +7,9 @@ L, Z, G, T, C, K, E = (J(n) for n in ('levels', 'zero', 'rooms', 'table', 'chain
 u = np.array(U['U238'][:28]); rng = np.random.default_rng(12); rain = np.sort(rng.uniform(u[0] - 11, u[-1] + 11, 28)); out['lines'] = dict(U=r(u, 2), rain=r(rain, 2))
 out['nuclei'] = dict(count=L['nuclei']['count'], number=len(U), bins=L['bins'], p=r(L['nuclei']['p']), err=r(L['nuclei']['err']), below=[r(L['nuclei']['below'][k], 4) if not isinstance(L['nuclei']['below'][k], list) else r(L['nuclei']['below'][k][0], 4) for k in L['nuclei']['below']])
 out['three'] = {str(n): dict(e=L[b]['share'][0], s=[float('%.3g' % v) for v in L[b]['share'][1]], n=round(L[b]['power'] + 1, 2)) for n, b in ((2, 'beta1'), (3, 'beta2'), (5, 'beta4'))}
+dice = []                                                                    # six throws: a real symmetric matrix of 14 rows filled with random numbers (lower half) and its levels, for the page of the computer
+for _ in range(6): m = rng.uniform(-1, 1, (14, 14)); m = np.tril(m) + np.tril(m, -1).T; dice.append([r(m[np.tril_indices(14)], 2), r(np.linalg.eigvalsh(m), 2)])
+out['dice'] = dice
 out['zero'] = {k: dict(n=round(v['n'], 2), s=[float('%.3g' % x) for x in v['share']], levels=r(v['levels'], 2)) for k, v in Z.items()}; out['e'] = Z['A']['e']
 out['rooms'] = {k: dict(E=r(np.array(G[k]['E'])[::3], 3), mark=[int(v) for v in np.array(G[k]['mark'])[::3]], touch=r(G[k]['touch'] if G[k]['touch'] else [], 3), low=round(G[k]['low'], 3)) for k in ('A', 'D', 'DIII')}; out['t'] = r(np.array(G['t'])[::3], 3)
 out['table'] = T['table']; out['masses'] = T['masses']; out['size'] = T['size']
