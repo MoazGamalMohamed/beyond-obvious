@@ -4,10 +4,11 @@
 import * as B from 'board'; import { ss, io, cl, lerp, TAU, PI, rng } from 'board';
 import * as L from 'film/lib.js'; const { THREE, V, C, mesh, phys, glow, RoundedBoxGeometry } = L;
 import { A0, A1, DETC } from './kit.js';
-const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .6, ...o }), UP = V(0, 1, 0);
-const tex = (wd, h, f, o = {}) => { const c = document.createElement('canvas'); c.width = wd; c.height = h; f(c.getContext('2d'), wd, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (o.rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...o.rep); } return t; };
+export const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .6, ...o }), UP = V(0, 1, 0);
+export const tex = (wd, h, f, o = {}) => { const c = document.createElement('canvas'); c.width = wd; c.height = h; f(c.getContext('2d'), wd, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (o.rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...o.rep); } return t; };
 let FM = null, SET = {}, CAM = null; const film = () => { const sc = B.g.getTransform().a; if (!FM || FM.sc !== sc) { FM = new L.Film(sc); SET = {}; } return FM; }, set = (n, f) => SET[n] || (film(), SET[n] || (SET[n] = f(FM)));
-const show = (O, o, fx) => { const c = O.c; CAM = c; L.aim(c, o.cam, o.look, o.roll ?? 0, o.sh ?? .004, B.T); c.fov = o.fov ?? 36; FM.hasP = false; B.g.drawImage(FM.render(O.s, c, { gr: .012, ...fx }), 0, 0, 1920, 1080); };
+export { set };
+export const show = (O, o, fx) => { const c = O.c; CAM = c; L.aim(c, o.cam, o.look, o.roll ?? 0, o.sh ?? .004, B.T); c.fov = o.fov ?? 36; FM.hasP = false; B.g.drawImage(FM.render(O.s, c, { gr: .012, ...fx }), 0, 0, 1920, 1080); };
 export const p2 = v => { const q = V(...v).project(CAM); return [960 + 960 * q.x, 540 - 540 * q.y]; };        // place of a point of the set on the canvas
 const spr = (to, c, k = 1, o = {}) => { const m = new THREE.SpriteMaterial({ map: L.dotTex(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, ...o }); m.color.copy(C(c)).multiplyScalar(k); const q = new THREE.Sprite(m); to.add(q); return q; };
 
