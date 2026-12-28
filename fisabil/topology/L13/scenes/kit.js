@@ -3,7 +3,7 @@ import * as B from 'board'; import SIM from 'sim';
 import { setChain, electron, goat } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, arc, poly, alpha, lerp, cl, ss, io, lin, at, TAU, PI, rrect, group, num, clip } from 'board';
 import { blend, hex, shade } from 'parts'; import { view, cloth3, crs, uni } from 'space'; import { bridge, atom, IN, OUT } from 'chain';
 export * from 'kit'; export * from 'space'; export * from 'chain'; export { clock, knob, ball, shade, blend, hex, TM, dossier } from 'parts'; export { card, photo, ratio } from 'card'; export { plotBox, sg } from 'plots';
-setChain([A`المجال يغيّر الزخم`, A`من البيوت إلى الأوم`, A`عدد تشيرن لكلّ مستوى`, A`ورقة بلا زخم`, A`ثلاثة أسماء لعدد واحد`]);
+setChain([A`المجال يغيّر الزخم`, A`من البيوت إلى الأوم`, A`عدد تشيرن لكلّ مستوى`, A`عدد تشيرن مع الشوائب`, A`ثلاثة أسماء لعدد واحد`]);
 export const linT = (a, b) => lin(a, b, B.T), w = (id, n) => at(id, 'w' + n), EL = '#5cc8ea', KX = K.c, KY = '#ff9fc6', FC = K.g, PUSH = K.o, FLD = K.p, WARM = '#ff9f6e';          // colours: electrons, the two momenta, curvature, push and voltage, magnetic field and flux
 export const src = (m, x, y, p, z = 42) => put(m, x, y, z, { al: 'c', c: K.s, a: p }), mid = (m, x, z) => x - B.wd(m, z) / 2, right = (m, x, z) => x - B.wd(m, z);
 export const grad = (x0, y0, x1, y1, S) => { const G = B.g.createLinearGradient(x0, y0, x1, y1); S.forEach(([a, c]) => G.addColorStop(a, c)); return G; };
