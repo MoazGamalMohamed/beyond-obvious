@@ -4,7 +4,7 @@ import { K, M, A, put, line, arrow, dot, ring, poly, alpha, lerp, cl, ss, TAU, P
 import { blend, shade, glow, electron, goat, view, arrow3, add, TAP, DRAIN } from '../../L23/scenes/kit.js';
 export * from '../../L23/scenes/kit.js'; export { SIM };
 export const EL = '#ffb45e', BF = '#b48cff', SEAC = '#2478a6', DN = '#ff9fc6', UP = '#ffffff', MU = '#1fd1a7', LEAK = K.r, GLASS = '#d9eef6', WATER = '#37a0d0', CLOTH = '#8c2c3a';      // electric field, magnetic field, the sea, the two arrows, the difference of the two surfaces, the leak
-setChain([A`الشارع الوحيد`, A`الأنبوب الخفيّ`, A`صنبور الإلكترونات`, A`المقاومة التي تهبط`, A`كرسيّ القاضي`]);
+setChain([A`المستوى الكيراليّ`, A`من أين تأتي؟`, A`في مجال ضعيف`, A`مقاومة تهبط`, A`القياس الصحيح`]);
 // ---------- the chiral level of the building: E_0 = J - |t1 + t2 exp(i k_z)|, J = t2 = 1, t1 = 1/2; tap at -K0, drain at +K0 ----------
 export const K0 = SIM.K ?? 1.8235, E0 = k => 1 - Math.hypot(.5 + Math.cos(k), Math.sin(k)), sideCol = k => blend('#a9b8bf', k < 0 ? TAP : DRAIN, cl((Math.abs(k) / K0) ** 2));      // the colour of the hand is strong at the points and is lost at the bottom of the sea
 // ---------- glass, water, table, cloth ----------
@@ -51,7 +51,7 @@ export const pipe = (P, o = {}) => {
     if (o.el !== 0) for (let j = 0; j < n; j++) { const k = -K0 + (j + .5) * d - s; if (k < -P.km + .06) continue; const p = P.p(k), up = E0(k) > .004 && k < 0; if (up) glow(p[0], p[1], R * 2.3, R * 2.3, .55, '255,210,74'); electron(p[0], p[1], R, { look: [s > 0 ? -.8 : 0, s > 0 ? (k < 0 ? -.5 : .5) : 0] }); if (up) ring(p[0], p[1], R + 5, { c: TAP, w: 4 }); }
     if (o.el !== 0 && s > .02 && o.holes !== 0) for (let j = 0; j < s / d - .35; j++) { const k = K0 - (j + .5) * d; if (k < 0) break; const p = P.p(k); if (k > K0 - s + .4 * d) ring(p[0], p[1], R, { c: DRAIN, w: 4, dash: [7, 6] }); }
     const c = o.cloth ?? 0; if (c > 0) { const xa = x(-1.34), xb = x(1.34); drape(xa, xb, y(0) - 26, P.Y + P.H / 2 - 4, 1 - c, { hw: 9, sr: 15 }); if (c > .02) { rrect(xa - 14, y(0) - 42, xb - xa + 28, 22, 8, '#8a5a2b', { s: '#5a3817', w: 4, a: cl(c * 3) }); } }
-    if (o.marks) { put(A`الصنبور`, x(-K0), P.Y - P.H / 2 - 18, o.mz ?? 56, { al: 'c', c: TAP, a: o.marks }); put(A`البالوعة`, x(K0), P.Y - P.H / 2 - 18, o.mz ?? 56, { al: 'c', c: DRAIN, a: o.marks }); } });
+    if (o.marks) { put(A`المنبع`, x(-K0), P.Y - P.H / 2 - 18, o.mz ?? 56, { al: 'c', c: TAP, a: o.marks }); put(A`المصبّ`, x(K0), P.Y - P.H / 2 - 18, o.mz ?? 56, { al: 'c', c: DRAIN, a: o.marks }); } });
 };
 // ---------- a wave of light that flies from (x0, y0) towards (x1, y1): p = share of its way ----------
 export const photon = (x0, y0, x1, y1, o = {}) => { const a = o.a ?? 1, p = cl(o.p ?? 1), L = Math.hypot(x1 - x0, y1 - y0), u = [(x1 - x0) / L, (y1 - y0) / L], n = [-u[1], u[0]], l = L * p, A0 = o.A ?? 20, lam = o.lam ?? 52, t = B.T, m = Math.max(2, Math.round(l / 5)); if (a <= 0 || l < 8) return; const P = Array.from({ length: m + 1 }, (_, i) => { const d = (l - 26) * i / m, e = Math.min(1, d / 40, (l - 26 - d) / 34), v = A0 * Math.max(0, e) * Math.sin(TAU * (d / lam - t * (o.v ?? 1.6))); return [x0 + u[0] * d + n[0] * v, y0 + u[1] * d + n[1] * v]; }); line(P, { c: o.c || '#ffe28a', w: o.w ?? 8, a, glow: 1 }); const e = [x0 + u[0] * l, y0 + u[1] * l], h = 30; poly([e, [e[0] - u[0] * h + n[0] * h * .5, e[1] - u[1] * h + n[1] * h * .5], [e[0] - u[0] * h - n[0] * h * .5, e[1] - u[1] * h - n[1] * h * .5]], o.c || '#ffe28a', a); };
