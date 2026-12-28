@@ -1,7 +1,7 @@
 // kit.js: Lecture 15's logic chain, its colours (picture = white, weights = orange, answers = gold, right = green, wrong = red, symmetry = violet) and the drawings its pages share
 import * as B from 'board'; import { setChain, wr } from 'kit'; import { K, M, A, put, line, dot, ring, rrect, poly, group, alpha, clip, arrow } from 'board'; import SIM from 'sim';
 export * from '../../L14/scenes/kit.js'; export { SIM };
-setChain([A`الالتفاف`, A`التناظر`, A`إشارة في الضجيج`, A`التجميع بالأعلى`, A`ما خسرناه`]);
+setChain([A`الالتفاف`, A`التناظر`, A`البحث عن شكل`, A`القيمة العظمى`, A`حدود الشبكة`]);
 export const PI_ = K.w, WE = K.o, AN = K.y, GO = K.g, NO_ = K.r, SY = K.p;
 // a picture [height, width, bytes]; sg = signed map (gold above zero, blue below); u = part of the places already written, line after line
 const CAN = new Map(), mx = (a, b, u) => a.map((v, i) => Math.round(v + (b[i] - v) * u)); export const raw = d => d.B || (d.B = Uint8Array.from(atob(d[2]), c => c.charCodeAt(0)));

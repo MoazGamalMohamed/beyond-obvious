@@ -1,4 +1,4 @@
-"""find.py DATADIR OUT.json : a five hidden in noise on a large page, looked for by a neuron that walks over the page with the picture of the five as its weights: how often it finds the right place, against the theory for independent places"""
+"""find.py DATADIR OUT.json : a five hidden in noise on a large page, searched with a filter whose weights are the picture of the five: how often it finds the right place, against the theory for independent places"""
 import json, sys
 import numpy as np
 from data import load

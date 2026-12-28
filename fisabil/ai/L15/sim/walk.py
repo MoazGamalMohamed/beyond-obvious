@@ -1,4 +1,4 @@
-"""walk.py DATADIR OUT.json NET.npz : 64 neurons with a patch of 11 x 11 that walk over the picture; each reports only its loudest answer; ten outputs read the 64 reports. Its error, and the error when the digit moves over a larger page, against the network of Lecture 13 that looks at fixed places"""
+"""walk.py DATADIR OUT.json NET.npz : 64 filters of 11 x 11 at every place of the picture; of each feature map only the maximum is kept (max pooling), then ten output neurons. Its error, and the error when the digit moves over a larger page, against the network of Lecture 13 whose weights belong to fixed places"""
 import json, sys, time
 import numpy as np
 from data import load
@@ -26,7 +26,7 @@ class Walker:
 
     def slopes(self, X, y, side):
         s = self.forward(X, side); B = len(y); C, j, h = self.memo; p = np.exp(s - s.max(1, keepdims=True)); p /= p.sum(1, keepdims=True); L = float(-np.log(p[np.arange(B), y] + 1e-30).mean()); D = p; D[np.arange(B), y] -= 1; D /= B; d = (D @ self.P[2]) * (h > 0)
-        return L, [np.einsum('bk,bkf->kf', d, C[np.arange(B)[:, None], j]), d.sum(0), D.T @ h, D.sum(0)]   # only the loudest place teaches
+        return L, [np.einsum('bk,bkf->kf', d, C[np.arange(B)[:, None], j]), d.sum(0), D.T @ h, D.sum(0)]   # only the place of the maximum has a derivative
 
     def error(self, X, y, side, B=250): return float(np.mean(np.concatenate([self.forward(X[:, i:i + B], side).argmax(1) != y[i:i + B] for i in range(0, X.shape[1], B)])))
 

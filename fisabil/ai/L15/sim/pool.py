@@ -1,7 +1,7 @@
-"""pool.py DATADIR WALK.json OUT.json [mean flat] : why the loudest answer and not the mean of the map? The network of walk.py (same start, same lessons, same steps) with two other ways to sum up a map:
+"""pool.py DATADIR WALK.json OUT.json [mean flat] : why the maximum and not the mean of the map? The network of walk.py (same first weights, same training pictures, same steps) with two other ways to sum up a map:
    mean : every answer passes the rectifier, then the mean over all places
    flat : the mean of the map without a rectifier. By exchanging two sums it is (sum of the weights) x (all the ink) / places + b, so all 64 neurons see one number, the ink
-Measured: the error on the page of the lessons (40 x 40) and on a page of 64 x 64 at places drawn at random, as walk.py did for the loudest answer"""
+Measured: the error on the page of the lessons (40 x 40) and on a page of 64 x 64 at places drawn at random, as walk.py did for the maximum"""
 import json, os, sys, time
 import numpy as np
 from data import load
@@ -20,7 +20,7 @@ class Mean(Walker):
 
     def slopes(self, X, y, side):
         z = self.forward(X, side); B = len(y); C, s, h = self.memo; n = C.shape[1]; p = np.exp(z - z.max(1, keepdims=True)); p /= p.sum(1, keepdims=True); L = float(-np.log(p[np.arange(B), y] + 1e-30).mean()); D = p; D[np.arange(B), y] -= 1; D /= B
-        u = np.broadcast_to((self.g * (D @ self.P[2]) / n)[:, None], s.shape) * (1 if self.flat else s > 0); u = u.astype(C.dtype)                 # every place that spoke teaches
+        u = np.broadcast_to((self.g * (D @ self.P[2]) / n)[:, None], s.shape) * (1 if self.flat else s > 0); u = u.astype(C.dtype)                 # every active place has a derivative
         return L, [u.reshape(-1, K).T @ C.reshape(-1, F * F), u.sum((0, 1)), D.T @ h, D.sum(0)]
 
 

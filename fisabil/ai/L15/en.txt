@@ -1,89 +1,95 @@
-1|In the late fifties, two scientists put a thin wire next to one single neuron in the brain of a cat. And they listened.
-2|They showed its eye dots, for long hours. And the neuron hardly sent an electric pulse.
-3|Then they put in a new glass slide. And the neuron sent many pulses! The dot was not the cause. It was the edge of the glass: a thin line of shadow, in one definite direction.
+1|In the late fifties, two scientists put a thin wire next to one single neuron in the brain of a cat, to listen to its electric pulses.
+2|They showed its eye dots, for three or four hours. The neuron hardly responded.
+3|Then they put in a new glass slide. The neuron sent many pulses! The dot was not the cause. It was the shadow of the edge of the glass: a straight dark line, in one definite direction.
 4|They were Hubel and Wiesel, and they won a Nobel Prize. They found that every neuron here responds to a small patch of the picture, not to the whole picture. This patch is called the receptive field.
-5|And our network? Every hidden neuron in it is connected to all the points of the picture. When we moved the digit by four points, it got sixty-three out of a hundred wrong!
+5|And our network? Every hidden neuron in it is connected to all the pixels of the picture. When we moved the digit by four pixels, it got sixty-three out of a hundred wrong!
 6|So our questions today are three. What does a neuron compute when its input is a small patch?
 7|What do we gain if we use the same weights at every place of the picture?
-8|And how does the network read the digit wherever it falls?
-101|What do we want now? To find an edge. An edge is a place where the light changes suddenly.
-102|We begin with one line of a picture. Dark, dark, then light, light. And a neuron whose two inputs are neighbouring points.
-103|Its weights: minus one, and one. So its weighted sum is the difference between the two points.
-104|Dark and dark: zero. Light and light: zero. And at the edge alone: one!
-105|This we know. The difference between two values, over the distance between them, approximates the derivative. And the distance here is one point. It is called a finite difference.
-106|Now a whole picture. We take a patch of three by three. So the neuron has nine weights: a negative column, a column of zeros, and a positive column. These weights are called the filter.
-107|We put the filter at the corner of the picture. We multiply every weight by the point under it, and add. One number. Then we move it by one point, and do it again.
-108|And this is the equation. The answer at every place: the weights of the filter, times the points of the patch that begins there. And the weights do not depend on the place. This is called weight sharing.
-109|We put the answers in a new picture. Where are the large values? At the vertical edges. And if we turn the filter by a quarter turn, it detects the horizontal edges.
-110|And if every weight is one ninth? The answer becomes the mean of the nine points. The picture becomes blurred, as in a lens out of focus.
+8|And how does the network recognize the digit wherever it falls?
+101|What do we want now? A neuron that detects an edge in the picture. An edge is a place where the brightness changes suddenly.
+102|We begin with one line of a picture. A dark pixel is zero, and a bright one is one. And a neuron whose two inputs are neighbouring pixels.
+103|Its weights: minus one, and one. So its weighted sum is the right pixel minus the left one.
+104|Two dark ones: zero. Two bright ones: zero. And at the edge alone: one!
+105|We know this from Lecture Four. The difference between two values, divided by the distance between them, approximates the derivative. Here the distance is one pixel. It is called a finite difference.
+106|Now a whole picture. We take a patch of three by three. So the neuron has nine weights: a negative column, a column of zeros, and a positive column. These weights are called the filter, or the kernel.
+107|We put the filter at the corner of the picture. We multiply every weight by the pixel under it, and add. One number. Then we move it by one pixel, and do it again.
+108|And this is the equation. The output at every place: the sum of the weights of the filter, each multiplied by its pixel in the patch that begins there. The weights do not depend on the place. This is called weight sharing.
+109|We put the outputs in a new picture. Where are the large values? At the vertical edges: positive if the brightness grows to the right, negative if it falls. And if we turn the filter by a quarter turn, it detects the horizontal edges.
+110|And if every weight is one ninth? The output is the mean of the nine pixels. The picture becomes blurred, as in a lens out of focus.
 111|This operation is called convolution. And the new picture is called a feature map.
 151|In books of mathematics, the filter is flipped in a convolution before multiplying. Without the flip, its name is cross-correlation.
-152|Here the weights are learned, so in networks there is no difference between the two. And people say convolution for both.
+152|Here the weights are learned, so the network learns them flipped or not flipped. That is why people say convolution for both operations.
 201|What do we want now? To understand why the weights are the same at every place. Only to save parameters? No. The reason is symmetry.
-202|The laws of physics do not change if we move the laboratory by a metre. And a seven stays a seven if we move it by a point.
-203|So we ask one condition of the layer: if the picture moves, the answer moves with it. Its English name is:
-204|We take twelve points on a ring, so that it has no end. The layer is a matrix of weights: twelve by twelve. One hundred and forty-four weights.
-205|The condition: move, then multiply by the matrix, equals: multiply by the matrix, then move. And this is an equation between two matrices.
-206|And what does it say about the weights? The weight between two points equals the weight between their next neighbours. So every diagonal of the matrix is one number! It is called a circulant matrix.
+202|A symmetry of a thing is a transformation that does not change it. The laws of physics do not change if we move the laboratory by a metre. And a seven stays a seven if we move it by a pixel.
+203|So we ask one condition of the layer: if the picture moves, the output moves with it by the same amount. Its English name is:
+204|We take twelve pixels on a ring, so that it has no end. The layer is a matrix of weights: twelve by twelve. One hundred and forty-four weights.
+205|Moving by one pixel is a matrix too, T. So the condition is: move, then multiply by the weights, equals: multiply by the weights, then move. That is, the product of the two matrices does not depend on the order.
+206|What does this mean for the weights? The weight between two pixels equals the weight between the next two. So every diagonal of the matrix is one number! It is called a circulant matrix.
 207|A question. How many free weights are left to us?
-208|Only twelve! Because the weight depends on nothing but the displacement between the two points. And this is convolution itself. We did not choose it. Symmetry imposed it.
+208|Only twelve! Because the weight depends on nothing but the displacement between the two pixels. And this is convolution itself. We did not choose it. Symmetry imposed it.
 209|And the converse is true. Every linear layer that satisfies the condition is a convolution, and every convolution satisfies the condition.
-210|In our picture, from all points to all points: more than six hundred thousand weights. With a filter of three by three: nine!
+210|In our picture, from all pixels to all pixels: more than six hundred thousand weights. With a filter of three by three: nine!
+260|But the small patch is not imposed by symmetry. It is a second choice: we assume that neighbouring pixels are enough to detect an edge.
 211|The condition has a consequence that the physicist knows. A sine wave goes in, and a sine wave of the same wavelength comes out. Only the amplitude and the phase change.
-251|So the waves are the eigenvectors of every convolution. The proof is in the file.
-212|Let us try. The longest wave: one and the same light everywhere. And the shortest wave: light, dark, light, dark.
-213|The difference of two neighbours wipes out the long one, for in it the neighbours are equal. And it doubles the short one, for in it the neighbours are opposite. And the mean of two neighbours keeps the long one, and wipes out the short one.
-214|And every wave between them has a ratio: its amplitude when it comes out, over its amplitude when it goes in. The circles are measured, and the line is the equation.
+251|Because moving the wave by a pixel multiplies it by one number, and a convolution is a sum of moved waves. So the waves are the eigenvectors of every convolution.
+212|Let us try. The longest wave: one value in all the pixels. The shortest wave: the sign changes from every pixel to its neighbour.
+213|The difference of two neighbours is zero in the long one, and twice the amplitude in the short one. The mean of two neighbours keeps the long one as it is, and makes the short one zero.
+214|Every wave between them has a ratio: the amplitude that comes out, over the amplitude that goes in. The circles are from the program, and the line is from the equation.
 215|The name of this curve is the frequency response.
-216|Now we understand. An edge is a jump, and there is no jump without short waves. The difference of neighbours keeps them, so it detects the edge. The mean wipes them out, so the picture becomes blurred.
-217|And the physicist knows the curve of the difference. A row of atoms, and between every two neighbours a spring. The force of the spring is proportional to the difference of their displacements. So the same curve gives the frequency of every wave in the crystal. It is called the dispersion relation.
+265|Every line of the picture is a sum of waves, short and long. This is called Fourier analysis.
+216|An edge is a jump in brightness, and there is no jump without short waves. The difference of neighbours keeps them, so it detects the edge. The mean removes them, so the picture becomes blurred.
+217|And the physicist knows the curve of the difference. A row of atoms, with a spring between every two neighbours. The force of the spring is proportional to the difference of their displacements. So the frequency of every wave in the crystal is proportional to this same curve. It is called the dispersion relation.
 301|What do we want now? To search with a convolution for a shape that we know. This is a page of noise, and a five is hidden in it. Do you see it?
-302|Neither do I! The standard deviation of the noise is larger than the value of the ink.
+302|Neither do I! The standard deviation of the noise is larger than the brightness of the digit.
 303|So we take a filter whose weights are the picture of the five itself. And we compute the convolution at ten thousand places.
-304|What does it give at the right place? Every weight is multiplied by a point equal to it. So we add squares. All positive, so the sum is large.
-305|And the noise is sometimes positive and sometimes negative, so it cancels itself. The standard deviation of its sum: sigma, times the root of the sum of the squares.
+304|What does it give at the right place? Every weight is multiplied by a pixel equal to it. So we add the squares of the weights. All positive, so the sum is large.
+305|The noise is sometimes positive and sometimes negative, so it cancels itself, except for a little. The standard deviation of what is left: sigma, times the root of the sum of the squares.
 306|We divide the first by the second: the length of the vector of weights, over sigma. Here it is eight. It is called the signal-to-noise ratio.
-307|We draw the answer at every place. One single high peak! Here the five was.
+356|With other weights, this ratio would be multiplied by the cosine of the angle between the two vectors. And that never exceeds one. So the best linear filter is the shape itself.
+307|We draw the output at every place. One single high peak! Here the five was.
 308|The name of this filter is the matched filter.
 309|With it the first detection of gravitational waves was confirmed.
-359|They calculated the shape of the wave from Einstein's equations, and used it as a filter on the record. The signal-to-noise ratio was twenty-four.
-310|But the many places have a drawback. Ten thousand places mean ten thousand chances for the noise to look like a five by accident. Physicists call it:
-311|A question. We weaken the signal little by little. When do we lose it?
-312|The largest value of the noise alone in all these places is about four standard deviations. Below four we do not find it, and above it we do. The circles are measured, and the line is theory.
-401|What do we want now? To read the digit wherever it falls. The feature map says where the shape is. And we ask: is it there at all?
+359|They calculated the shape of the wave from Einstein's equations, and used it as a filter on the data of the two detectors. The signal-to-noise ratio was twenty-four.
+310|But we searched in many places. Ten thousand places mean ten thousand chances for the noise to look like a five by accident. Its English name is:
+311|A question. We lower the signal-to-noise ratio little by little. When do we fail to find the five?
+312|The largest value of the noise alone in all these places is about four standard deviations. So at three we find the five one time in four. And at six, ninety-eight times out of a hundred.
+362|And if the places become a hundred times more, this limit grows by only one standard deviation. Because the normal distribution falls very fast.
+401|What do we want now? To recognize the digit wherever it falls. The feature map gives the place of the shape. And we ask: is it in the picture at all?
 402|So we take from every map only its maximum. If it is large, the shape is present at some place.
-403|If the picture moves, the peak moves. But its height does not change! So the answer does not change. This is called invariance.
+403|If the picture moves, the place of the maximum moves. But the value itself does not change! This is called invariance.
 404|And taking the maximum is called max pooling.
+454|In the brain of the cat too there are two kinds. Simple cells detect the line at one definite place. And complex cells detect it wherever it falls in their receptive field.
 405|And where do the weights come from? We do not write them. The network learns them. One weight is used in many places, so the derivative with respect to it is the sum of what comes from all these places. This is the chain rule.
-406|And with max pooling, the delta reaches one place only: the place of the maximum. Everywhere else the derivative is zero.
-407|So this is our network. Sixty-four filters, each of them eleven by eleven. Then the maximum of every map. Then a layer of ten neurons.
-408|How many parameters? Eight and a half thousand. It was a hundred thousand.
-458|The parameters are everything that the network learns.
+406|With max pooling, delta reaches one place only: the place of the maximum. Everywhere else the derivative is zero.
+407|So this is our network. Sixty-four filters, each of them eleven by eleven. Then the maximum of every map, and then the rectifier. Then a layer of ten neurons.
+408|How many parameters? Eight and a half thousand. In Lecture Thirteen it was a hundred thousand.
 409|A question. The parameters are twelve times fewer. So does it make more mistakes, or fewer?
-410|Fewer! Fifteen in a thousand, and it was nineteen. Because we built into it something that we know about the world, so it did not need to learn it. Its English name is:
-411|Now we move the digit. The error of the network of Lecture Thirteen rises fast. And this one? A straight line. Not one answer changed!
-412|And we put it on a larger page, at any place. We never trained it for this. And still it reads it, because of the symmetry.
+410|Fewer! Fifteen in a thousand, and it was nineteen. We built into it something that we know: a shape stays the same if it moves. So the network does not need to learn it. Its English name is:
+411|Now we move the digit. The error of the network of Lecture Thirteen grows fast. And this one? A horizontal line. The class of not one picture changed!
+412|And we put it on a larger page, at any place. We never trained it for this. And still it recognizes it, because of the symmetry.
 413|One question is left. The mean of the map does not change either when the picture moves. So why did we take the maximum?
-414|Because every weight passes over every point. So the mean is proportional to the sum of the weights, times the sum of the ink. The shape is lost, and the network got more than half of the digits wrong!
-415|And if we apply the rectifier before the mean, the shape is not lost: it misses two out of a hundred. But make the page larger, and it misses about forty! Because the empty space makes the mean smaller.
+414|Because every weight is multiplied once by every pixel. So the mean depends on the sum of the weights and the sum of the pixels, and does not depend on the shape. The network got more than half of the digits wrong!
+415|If we apply the rectifier before the mean, the output does depend on the shape: it misses two out of a hundred. But make the page larger, and it misses about forty! Because the empty space makes the mean smaller.
 416|But the maximum does not change, however much empty space we add.
-501|What do we want now? To be fair. The network knows whether a shape is present, and does not know where.
-502|We cut the digit in two halves, and pull one away from the other. It is no longer a digit. But the network still reads it, ninety-one times out of a hundred!
+501|What do we want now? To know the limits of this network. The maximum shows whether the shape is present, and does not show where.
+502|We cut the digit in two halves, and pull one away from the other. It is no longer a digit. But the network still gives the same digit, ninety-one times out of a hundred!
 503|Because it detects the pieces, and does not know their arrangement. A face is not just two eyes and a mouth. It is their arrangement.
-504|And another warning: do not impose a symmetry that is not in the world. Turn a seven, in Arabic digits, upside down, and it becomes an eight! Moving does not change the meaning, and turning over changes it.
-505|The solution is layers. A convolution, then a pooling in a small neighbourhood, then a convolution over the map that comes out. Edges, then corners, then shapes. And this is the next lecture.
-506|Many own this idea. Fukushima built a network like this in nineteen eighty. And LeCun and his colleagues trained one with backpropagation in eighty-nine.
+504|And a warning: we do not impose a symmetry that is not in the world. If we turn a seven, in Arabic digits, upside down, it becomes an eight! Moving does not change the meaning, and turning over changes it.
+554|Fewer parameters do not mean less computing. Every filter is used at nine hundred places. So the multiplications are about seventy times more.
+505|How do we keep the arrangement? With layers. A convolution, then the maximum over a small patch and not over the whole picture, then a convolution over the map that comes out. So the approximate place of every shape remains.
+506|This idea has a history. Fukushima built a network modelled on the simple and complex cells in nineteen eighty. And LeCun and his colleagues trained a convolutional network with backpropagation in eighty-nine.
 601|This is the whole board. And we return to our three questions.
 602|What does a neuron compute when its input is a patch? A weighted sum that detects an edge, or a shape that looks like its weights.
-603|And what do we gain by sharing the weights? Fewer parameters, and an answer that moves with the picture. This is what symmetry imposes.
-604|And how do we read the digit wherever it falls? We take the maximum of every map, so the place has no effect.
-605|And the idea that joins them: what you know about the world, put it into the network. And leave the rest for it to learn.
-606|We open the ledger of debts. A neuron that does not care about the place: paid. And a new debt: a network that knows the arrangement of the pieces.
-607|Close your notebooks now. Three questions from memory.
-608|The first: why do the two weights, minus one and one, detect the edge alone?
-609|The second: why does the symmetry impose weight sharing? Do the proof again on a ring.
-610|The third: if the page grows, why is it harder to find the five in the noise?
-611|If you answered them in your own words, the lecture is yours. And if you stumbled, you know which minute to return to.
-612|In the file of the lecture are all the proofs, problems with their solutions, and the whole program of the network.
-613|In the next lecture, we build layers of convolutions, and examine their weights, to see which shapes they have learned to detect.
-614|Until then, if you see something that does not change, ask: which symmetry keeps it constant? Until we meet.
+603|And what do we gain by sharing the weights? Fewer parameters, and an output that moves with the picture. This is what symmetry imposes.
+604|And how do we recognize the digit wherever it falls? We take the maximum of every map, so the place has no effect.
+605|And the idea that joins all this: what we know about the world, we build into the network. And we leave the rest for it to learn.
+606|The ledger of debts. A neuron that does not care about the place: paid. And a new debt: a network that knows the arrangement of the pieces, for Lecture Sixteen.
+607|Answer from memory. Why do the two weights, minus one and one, detect the edge alone?
+608|Because their sum is the difference between two pixels. And that is zero wherever the brightness does not change.
+609|Why does symmetry impose weight sharing?
+610|Because the output moves with the picture. So the weight between two pixels equals the weight between the next two. It depends on nothing but the displacement.
+611|Why is it harder to find the five on a larger page?
+612|Because there are more places. So the largest value of the noise alone is larger, though it grows very slowly.
+613|With the lecture comes its file: all the proofs, the program, and the problems with their solutions. Try other filters, and see which shapes they detect.
+614|In Lecture Sixteen, we build layers of convolutions, and examine their weights, to find out which shapes they have learned to detect.
+615|Until then, if you see something that does not change, ask: which symmetry keeps it constant? Until we meet.

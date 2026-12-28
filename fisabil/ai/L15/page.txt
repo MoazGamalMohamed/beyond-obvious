@@ -1,18 +1,18 @@
 title | الالتفاف: الأوزان نفسها في كلّ مكان من الصورة | Convolution: the same weights at every place of a picture
-question | رقم مختبئ في ضجيج أقوى منه، لا تراه العين. كيف يجده عَصَبون واحد، أوزانه هي نفسها في كلّ مكان؟ | A digit is hidden in noise stronger than itself, and no eye sees it. How does one neuron find it, with the same weights at every place?
-needs | المشتقّة من المحاضرة السابعة، وقاعدة السلسلة من الثانية عشرة، والشبكة التي تقرأ خطّ اليد من الثالثة عشرة | The derivative from Lecture 7, the chain rule from Lecture 12, the network that reads handwriting from Lecture 13
-result | وزنان، ناقص واحد وواحد، يحسبان الفرق المنتهي (finite difference) ويكشفان الحافة | Two weights, minus one and one, compute the finite difference and detect the edge
-result | كلّ طبقة خطّيّة يتحرّك جوابها مع الصورة (translation equivariance) هي التفاف، والعكس صحيح | Every linear layer that is equivariant under translation is a convolution, and the converse holds
+question | رقم مختبئ في ضجيج أقوى منه، لا تراه العين. كيف يكشفه عَصَبون واحد، أوزانه هي نفسها في كلّ مكان؟ | A digit is hidden in noise stronger than itself, and no eye sees it. How does one neuron find it, with the same weights at every place?
+needs | الفرق المنتهي من المحاضرة الرابعة، وقاعدة السلسلة من الثانية عشرة، والشبكة التي تقرأ خطّ اليد من الثالثة عشرة | The finite difference from Lecture 4, the chain rule from Lecture 12, the network that reads handwriting from Lecture 13
+result | وزنان، ناقص واحد وواحد، يحسبان الفرق المنتهي (finite difference) ويكشفان الحافّة | Two weights, minus one and one, compute the finite difference and detect the edge
+result | كلّ طبقة خطّيّة يتحرّك ناتجها مع الصورة (translation equivariance) هي التفاف، والعكس صحيح | Every linear layer that is equivariant under translation is a convolution, and the converse holds
 result | أحسن الأوزان لإيجاد شكل في الضجيج هي الشكل نفسه (matched filter) | The best weights for finding a shape in noise are the shape itself (matched filter)
 result | البحث في أماكن كثيرة يرفع عتبة الكشف ببطء (look-elsewhere effect): جذر ضعف لوغاريتم عددها | Searching many places raises the detection threshold slowly (look-elsewhere effect): the root of twice the logarithm of their number
-result | القيمة العظمى لا تتغيّر إذا تحرّك الرقم، فتقرؤه الشبكة أينما وقع (max pooling) | The maximum does not change when the digit moves, so the network reads it wherever it falls (max pooling)
-result | وما خسرناه: تكشف الشبكة القطع ولا تعرف ترتيبها | What we lose: the network detects the pieces and does not know their arrangement
+result | القيمة العظمى لا تتغيّر إذا تحرّك الرقم، فتتعرّف إليه الشبكة أينما وقع (max pooling) | The maximum does not change when the digit moves, so the network recognizes it wherever it falls (max pooling)
+result | تكشف الشبكة القطع ولا تعرف ترتيبها | The network detects the pieces and does not know their arrangement
 contents | النصّ الكامل مع أربع مبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with four theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
 code | شبكة التفافيّة صغيرة مع تدريبها، والبحث في الضجيج، وكلّ التجارب والأشكال | A small convolutional network with its training, the search in noise, and all experiments and figures
-chapter | اللغز: حافة الزجاج | The puzzle: the edge of the glass
+chapter | اللغز: ظلّ حافّة الزجاج | The puzzle: the shadow of the edge of the glass
 chapter | المرشّح والالتفاف | The filter and the convolution
 chapter | التناظر | Symmetry
-chapter | إشارة في الضجيج | A signal in the noise
+chapter | البحث عن شكل في الضجيج | Searching for a shape in noise
 chapter | التجميع بالأعلى | Max pooling
-chapter | ما خسرناه | What we lost
+chapter | حدود هذه الشبكة | The limits of this network
 chapter | السبّورة كلّها | The whole board

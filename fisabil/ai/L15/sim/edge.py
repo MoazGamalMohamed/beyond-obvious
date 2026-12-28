@@ -1,4 +1,4 @@
-"""edge.py DATADIR OUT.json : a neuron with a few weights that walks: a step of light seen by (-1, 1); four small patterns on one digit; the same digit moved; blur"""
+"""edge.py DATADIR OUT.json : a filter with a few weights: a step of brightness and the filter (-1, 1); four small patterns on one digit; the same digit moved; blur"""
 import base64, json, sys
 import numpy as np
 from data import load

@@ -1,4 +1,4 @@
-"""price.py DATADIR NET.npz OUT.json : what the walkers lost and what they must not be given: a digit cut into two halves that are pulled apart, and a seven turned upside down"""
+"""price.py DATADIR NET.npz OUT.json : the limits of the network: a digit cut into two halves that are pulled apart, and a seven turned upside down"""
 import json, sys
 import numpy as np
 from data import load

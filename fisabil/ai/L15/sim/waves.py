@@ -1,5 +1,5 @@
 """waves.py OUT.json : what a layer that respects translation does to each wave, measured on a ring of 24 points
-   diff, mean : put the wave cos(k j) in, walk with the weights (-1, 1) or (1/2, 1/2), and divide the height that comes out by the height that went in
+   diff, mean : put the wave cos(k j) in, walk with the weights (-1, 1) or (1/2, 1/2), and divide the amplitude that comes out by the amplitude that goes in
    chain      : 24 atoms on the ring, a spring between neighbours (stiffness K = 1, mass m = 1). Newton's equation is integrated from the wave cos(k j) at rest, and the frequency is read from the times of its zeros"""
 import json, sys
 import numpy as np

@@ -1,12 +1,12 @@
-# Lecture 15: convolution, a neuron that looks at a patch
+# Lecture 15: convolution, a neuron whose input is a small patch
 Message: what you know about the world, put it into the network; symmetry imposes the shared weights.
-Order: puzzle (Hubel and Wiesel's cat) - an edge, two weights = derivative, the patch walks, its maps, names - symmetry on a ring: WT = TW, twelve free weights, waves - a five in noise, matched filter, gravitational waves, the price of many places - whether, not where: max pooling, learning, the network, moved digits - what was lost: arrangement; a wrong symmetry; layers - board.
+Order: puzzle (Hubel and Wiesel's cat) - an edge, two weights = derivative, the filter at every place, its maps, names - symmetry on a ring: WT = TW, twelve free weights, waves - a five in noise, matched filter, gravitational waves, the price of many places - max pooling (simple and complex cells), learning, the network, moved digits - limits: arrangement; a wrong symmetry; 69 times more products; layers - board.
 Debt paid: a neuron that does not care about the place (L13). Open: a network that knows how the pieces fit together (L16).
 
 ## Sources, with the exact part
-- Hubel, Nobel Lecture 1981 (nobelprize.org): the slide's edge; "The response had nothing to do with the black dot."
+- Hubel, Nobel Lecture 1981 (nobelprize.org): the slide's edge; "The response had nothing to do with the black dot."; "For 3 or 4 hours we got absolutely nowhere."; the complex cell: the line "works anywhere in the receptive field".
 - LIGO and Virgo, PRL 116, 061102 (2016), abstract: "matched-filter signal-to-noise ratio of 24".
-- Fukushima, Biol. Cybern. 36, 193 (1980); LeCun et al., Neural Comput. 1, 541 (1989): title and year only.
+- Fukushima, Biol. Cybern. 36, 193 (1980); LeCun et al., Neural Comput. 1, 541 (1989): title and year; Fukushima abstract: S-cells similar to simple cells, C-cells similar to complex cells.
 
 ## Do not claim
 - that symmetry makes the patch small: symmetry gives equal weights, locality is a second choice (notes, section 2).
