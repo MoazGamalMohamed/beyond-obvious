@@ -1,19 +1,19 @@
-title | بايثون: مختبرنا | Python: our laboratory
-question | كيف نخاطب الحاسوب، وكيف يحفظ الأعداد، ومتى يفسد خطأ صغير كلّ شيء؟ | How do we talk to a computer, how does it keep numbers, and when does a small error spoil everything?
+title | بايثون: كيف يحسب الحاسوب، ومتى نثق بحسابه؟ | Python: how a computer calculates, and when we can trust it
+question | كيف نكتب برنامجًا، وكيف يحفظ الحاسوب الأعداد، ومتى يكبر الخطأ الصغير ومتى يتلاشى؟ | How do we write a program, how does a computer keep numbers, and when does a small error grow and when does it fade away?
 needs | المشتقّة والنزول التدرّجيّ من المحاضرة الرابعة. ولا يلزم أن تكون كتبت برنامجًا من قبل | The derivative and gradient descent from Lecture 4. You need not have written a program before
-result | كلّ برنامج في هذه السلسلة من ثلاثة أشياء: متغيّر (variable) وحلقة (loop) ودالّة (function) | Every program of this series is made of three things: a variable, a loop and a function
-result | الحاسوب ينقل كلّ عدد إلى أقرب نقطة يعرفها، والخطأ النسبيّ لا يزيد على اثنين أسّ ناقص 53 (rounding) | The computer moves every number to the nearest point it knows, and the relative error is at most two to the power minus 53 (rounding)
-result | الصفيف (array) يجعل السطر الواحد يعمل على مليون عدد، وأسرع من الحلقة بنحو مئتي مرّة على حاسوبنا | An array lets one line work on a million numbers, about two hundred times faster than a loop on our computer
-result | أربعة جداول لها الملخّص نفسه ورسومها مختلفة تمامًا، فارسم قبل أن تحسب | Four tables with the same summary have four different pictures, so draw before you calculate
-result | في نموذج لورنز يكبر الخطأ عشرة أضعاف كلّ وحدتين ونصف من الزمن (chaos) | In the model of Lorenz an error grows ten times every two and a half units of time (chaos)
-result | الحكم: في أيّ عدد تضرب الخطوة الخطأ؟ أقلّ من واحد يموت، وأكبر من واحد ينفجر | The verdict: by what number does a step multiply the error? Below one it dies, above one it explodes
+result | كلّ برنامج في هذه السلسلة مبنيّ من ثلاثة أشياء: متغيّر (variable) وحلقة (loop) ودالّة (function) | Every program of this series is made of three things: a variable, a loop and a function
+result | الحاسوب يدوّر كلّ عدد إلى أقرب عدد يستطيع حفظه (rounding)، والخطأ النسبيّ (relative error) لا يزيد على اثنين أُسّ ناقص 53 | The computer rounds every number to the nearest number it can store, and the relative error is at most two to the power minus 53
+result | بالصفيف (array) يحسب السطر الواحد مليون عدد، أسرع من الحلقة بنحو مئتي مرّة على حاسوبنا | With an array, one line calculates with a million numbers, about two hundred times faster than a loop on our computer
+result | أربع مجموعات من البيانات لها المتوسّط نفسه والانحراف المعياريّ (standard deviation) نفسه، ورسومها مختلفة تمامًا، فنرسم البيانات قبل التدريب | Four data sets with the same mean and the same standard deviation have completely different pictures, so we draw the data before training
+result | في نموذج لورنز يكبر الخطأ عشرة أضعاف كلّ وحدتين ونصف من الزمن، وهذه هي الفوضى (chaos) | In the model of Lorenz an error grows ten times every two and a half units of time, and this is chaos
+result | كلّ خطوة تضرب الخطأ في عامل: إذا كانت قيمته المطلقة أصغر من واحد تلاشى الخطأ (stable)، وإذا كانت أكبر من واحد كبر (unstable) | Every step multiplies the error by a factor: if its absolute value is below one the error fades away (stable), if it is above one the error grows (unstable)
 contents | النصّ الكامل مع المبرهنات والتعريفات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with theorems, definitions and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
-code | برنامج لورنز في عشرة أسطر ومقارنته بجدولي ورقته، ونموّ الخطأ وتكلفة كلّ خانة، واختبار حدّ التدوير بكسور دقيقة، وجداول أنسكوم، وعصبون يُدرَّب بأعداد قصيرة، ورسم كلّ الأشكال | The program of Lorenz in ten lines against the two tables of his paper, the growth of an error and the cost of each decimal, a test of the rounding bound with exact fractions, the tables of Anscombe, a neuron trained with short numbers, and all figures
+code | برنامج لورنز في عشرة أسطر ومقارنته بجدولي ورقته، ونموّ الخطأ وزمن التنبّؤ الذي تزيده كلّ خانة، واختبار أكبر خطأ في التدوير بكسور دقيقة، ومجموعات أنسكوم، وعصبون يُدرَّب بدقّة منخفضة (low precision)، ورسم كلّ الأشكال | The program of Lorenz in ten lines against the two tables of his paper, the growth of an error and the time of prediction that each decimal adds, a test of the rounding bound with exact fractions, the data sets of Anscombe, a neuron trained in low precision, and all figures
 chapter | اللغز: فنجان قهوة | The puzzle: a cup of coffee
-chapter | لغة نخاطب بها الحاسوب | A language to talk to the computer
-chapter | كيف يحفظ الأعداد؟ | How does it keep numbers?
+chapter | البرنامج | The program
+chapter | كيف يحفظ الحاسوب الأعداد؟ | How does a computer keep numbers?
 chapter | الصفيف | The array
-chapter | ارسم قبل أن تحسب | Draw before you calculate
+chapter | نرسم البيانات | We draw the data
 chapter | تجربة لورنز | The experiment of Lorenz
-chapter | خطأ يكبر وخطأ يموت | An error that grows, an error that dies
+chapter | خطأ يكبر وخطأ يتلاشى | An error that grows, an error that fades away
 chapter | السبّورة كلّها | The whole board
