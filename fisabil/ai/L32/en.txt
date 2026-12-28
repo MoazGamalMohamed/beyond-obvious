@@ -47,15 +47,15 @@
 211|⟦BITS1⟧
 212|And what reaches the output? Each output is the sum of the weights times the inputs. The errors of the weights are independent, so their variances add, as the kicks of the ink added in the last lecture. ⟦BITS2⟧
 213|But the output is not what matters to us. What matters is the exam: how much does the model's surprise at the text rise, in bits per letter?
-214|Remember the valley in Lecture 26. Training left the model near the bottom. Rounding moves the weights a small distance, in a direction nobody chose.
+214|Remember the harmonic approximation in Lecture 26. Training left the model near a minimum of the loss. And rounding moves the weights by a small displacement, in a direction nobody chose.
 215|There we saw how much the loss rises for a small displacement: the slope times the displacement, plus one half of the displacement times the Hessian times the displacement. It is the harmonic approximation.
 216|The first term cancels itself. The slope at the bottom is small, and the error is sometimes to the right and sometimes to the left, so its mean is zero. ⟦BITS3⟧
 217|The second term does not cancel. At the bottom, a displacement lifts the model whether it goes right or left, as a spring stores energy whether we stretch it or press it, in Hooke's law.
-218|So its mean is half the sum of the curvatures: the curvature of the valley along the axis of each weight, times the mean square of that weight's error. The mixed terms average to zero: the error of each weight does not depend on the errors of the others, and its mean is zero.
+218|So its mean is half the sum of the curvatures: the curvature of the loss along the axis of each weight, times the mean square of its error. The mixed terms have mean zero: the error of each weight does not depend on the error of any other, and its mean is zero.
 219|The mean square of the error is Delta squared over twelve. And Delta falls to about half with every bit. So the damage falls four times with every bit we add, and grows four times with every bit we remove.
-220|This is the law on the board. We measure the curvatures once: we move the model in directions chosen by lot, measure the curvature of the valley along them, and take the mean. Then we predict for every number of bits.
+220|This is the law on the board. We measure the curvatures once: we move the model in random directions, measure the curvature of the loss along them, and take the mean. Then we predict for every number of bits.
 221|⟦BITS4⟧
-222|⟦BITS5⟧ The reason: the displacement is no longer small, so we have left the part of the valley that looks like a parabola. There the harmonic approximation does not hold.
+222|⟦BITS5⟧ The reason: the displacement is no longer small, so we left the region where the loss looks like a parabola. There the harmonic approximation does not hold.
 223|And why do we make the groups small? Because some weights are much larger than their neighbours. One of them stretches the whole ruler, and the marks move apart for everyone.
 224|A weight that stands out from its neighbours like this is called:
 225|⟦BITS6⟧
@@ -71,20 +71,20 @@
 235|It was not free: the model lost about three points out of a hundred in two well-known tests. And in the language of our law: a wide bottom has small curvature, so rounding does not harm it much.
 236|⟦BITS8⟧
 301|What do we want now? The second way: fewer weights. A small model that knows what the big one knows.
-302|When the small model learns alone, it sees in a lesson only the letter that came next. The big one knows more than that. We ask it: which letter comes after "fi al"?
+302|The small model, learning alone, sees in the training data only the letter that came after the context. The big one knows more than that. We ask it: what letter comes after the words: fi al?
 303|It says: mim, sixteen and a half in a hundred. Ain, eight. Qaf, seven. Waw and alif, about six each. And it spreads the rest over the other letters.
-304|These numbers carry knowledge that a single letter does not: which letters are possible, and how possible they are. So let the small model learn this whole distribution.
+304|These numbers carry knowledge that a single letter does not: which letters are possible, and how possible they are. So let the small model learn this whole distribution. We call the big model the teacher, and the small one the student.
 305|This is:
 306|The loss is the same cross-entropy, with the teacher's distribution in place of the letter. And its slope, as in Lecture 9: what we said, minus what the teacher said.
-307|With the letter alone, the slope is what we said minus the letter. If the teacher is right, the mean of this slope is the same slope. But it swings around it in every lesson.
-308|And how much does it swing? Its variance is one minus the sum of the squares of the teacher's probabilities. We met this sum in the last lecture: the chance that two draws agree on one letter.
-309|For our teacher this sum is close to one half. So the variance of the noise in an ordinary lesson is close to one half per letter. The distribution has no noise at all.
+307|With the letter alone, the slope is what we said minus the letter. If the teacher is right, the mean of this slope is the same slope. But it swings around it in every example.
+308|And how much does it swing? Its variance is one minus the sum of the squares of the teacher's probabilities. We met this sum in the last lecture: the probability that two random samples agree on one letter.
+309|For our teacher this sum is close to one half. So the variance of the noise in ordinary training is close to one half per letter. The distribution has no noise at all.
 310|And we tried it. The student has ⟦S⟧ weights, and with it one million letters of text. Once it learns the letters themselves, once it learns our teacher's distribution over them. And a third time we give it new text at every step.
 311|⟦TEACH1⟧
 312|In 2015, Geoffrey Hinton and his colleagues tried this on the digit reader. A small network that learned alone made mistakes on one hundred and forty-six images out of ten thousand.
 313|The same network learned from a teacher that makes sixty-seven mistakes, and it made only seventy-four.
 314|And they raised the temperature tau, which we saw in Lecture 25. The distribution softens, and its small probabilities show.
-315|Distillation also shortens the road. In the last lecture, a picture needed tens of steps. In 2022, a student learned to take two of its teacher's steps in a single step.
+315|Distillation also cuts the number of steps. In the last lecture, a picture needed tens of steps. In 2022, a student learned to take two of its teacher's steps in a single step.
 316|Then the student itself became a teacher, and so on. They went down from eight thousand one hundred and ninety-two steps to four, without the pictures getting much worse.
 401|What do we want now? The third way: a model that knows a lot, and reads few of its weights for each letter.
 402|In Lecture 22, two thirds of the weights were in the thinking part. Let us put in its place eight parts of the same kind, and call each of them an expert.
@@ -105,7 +105,7 @@
 501|What do we want now? The fourth way: that one reading serves many letters, even when one person is in front of the phone.
 502|The idea: the small model writes a quick draft, four letters for example. Then the big one checks all of it in one reading.
 503|From the first part we know why this helps: reading is the cost. So checking four letters together costs about as much as writing one letter.
-504|But what does checking mean? The big model does not write a particular letter. It draws by lot from its distribution, as in Lecture 25. So how do we accept a letter it did not draw, without changing its distribution?
+504|But what does checking mean? The big model does not write a fixed letter. It takes a random sample from its distribution, as in Lecture 25. So how do we accept a letter it did not choose, without changing its distribution?
 505|The rule: if the big model gives the draft letter a larger probability than the small one gave it, we always accept it. Otherwise we accept it with the ratio of the two probabilities: the big one's probability over the small one's.
 506|If we reject it, we draw a letter in its place in proportion to the difference of the two probabilities, where the big one's probability exceeds the small one's. We stop there, and leave the rest of the draft.
 507|If we accept the whole draft, we take one extra letter from the big model at no cost, because it computed its distribution in the same reading.
