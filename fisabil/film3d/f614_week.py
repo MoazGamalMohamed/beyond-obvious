@@ -345,19 +345,25 @@ def s_craft(S, T):
 
 
 def s_poor(S, T):
-    """He looks up through a telescope with a handkerchief in the other hand; one tear hangs on the eyepiece."""
+    """He looks up through a telescope with a handkerchief in the other hand."""
     A = W.night(1.0, W.VIOLET, (0, 0, 1.3), seed=145.)
+    A.x = 60                                                                             # the curtains run far past both edges of the picture
+    for o_ in A.O:
+        o_[0].location.x = 25
     W.desert(145, flat=9)
     b = W.burghi()
     go = K.pbr("gol", (1, .66, .22), .22, 1.)
     TL = K.empty("tl", (.62, -.30, 1.42))
     TL.rotation_euler = (0, .85, -.35)
-    V.lathe("t", [(0, 0), (.055, 0), (.055, .05), (.035, .06), (.045, .34), (.065, .36), (.075, .95), (.10, .98), (.10, 1.12), (0, 1.12)], go, TL, n=50)
+    te, bk = K.pbr("tlt", (.03, .26, .30), .35, coat=.6), K.pbr("tlb", (.03, .03, .035), .5)
+    for z0, z1, r_, m in ((.0, .10, .070, bk), (.10, .36, .095, te), (.34, .39, .112, go), (.39, .74, .125, te), (.72, .77, .145, go), (.77, 1.08, .160, te), (1.06, 1.13, .185, go)):   # three square-shouldered tubes, brass rings
+        K.prim("cylinder", "t", m, TL, loc=(0, 0, (z0 + z1) / 2), radius=r_, depth=z1 - z0, vertices=60, bevel=.006)
+    K.prim("cylinder", "t", K.pbr("tlg", (.10, .45, .55), .03, coat=1., emit=(.10, .55, .60), es=.35), TL, loc=(0, 0, 1.128), radius=.160, depth=.012, vertices=60)
+    K.prim("cylinder", "t", go, TL, loc=(-.02, -.17, .56), rot=(PI / 2, 0, 0), radius=.045, depth=.06, vertices=40, bevel=.006)   # the focus wheel
     for q in (-.35, 0, .4):
         K.tube("t", [(.85, -.45, 1.55), (.85 + q, -.45 + .4 * abs(q) + .15, 0)], .022, K.pbr("rkw", (.30, .10, .04), .5, coat=.4))
     HK = K.mesh("hk", [(0, 0, 0)] * 121, [(j * 11 + i, j * 11 + i + 1, (j + 1) * 11 + i + 1, (j + 1) * 11 + i) for j in range(10) for i in range(10)], K.pbr("hkc", (.95, .30, .35), .9, sss=.3))
     HK.modifiers.new("t", "SOLIDIFY").thickness = .006
-    tr = K.prim("ico_sphere", "tr", K.pbr("tea", (.35, .65, 1), .05, coat=1., emit=(.3, .6, 1), es=.3), None, subdivisions=4, radius=.030)
 
     def anim(t, lt, u):
         A.move(t)
@@ -373,9 +379,6 @@ def s_poor(S, T):
                 co += (h.x + x * g + .03 * math.sin(j * .7 + lt * 7), h.y - .06 + .05 * math.sin(i * 1.4 + j * .4) * g, h.z + .02 + z)
         HK.data.vertices.foreach_set("co", co)
         HK.data.update()
-        g = (lt * .9) % 1
-        tr.location = Vector((.66, -.33, 1.36)) + Vector((0, 0, -.9 * max(0, g - .55) ** 2 * 5))
-        tr.scale = (min(1, g * 3), min(1, g * 3), min(1, g * 3) * 1.3)
         cam((lerp(-1.3, .8, ease(u)), lerp(-2.4, -3.2, u), lerp(1.7, 1.3, u)), (.28, 0, lerp(1.35, 1.42, u)), 28, roll=lerp(-.09, .07, u))
         return {}
     return anim
