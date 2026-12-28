@@ -1,0 +1,56 @@
+# Lecture 23, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: كم مرّة تخطئ بوّابة كمّيّة؟ وكيف نقيس ذلك؟ | الحوسبة الكمّيّة من الصفر، المحاضرة 23
+TITLE (en): How often does a quantum gate go wrong? Randomized benchmarking | Quantum Computing, Lecture 23
+
+في عام 2025 نفّذ باحثون في أكسفورد بوّابات على أيون واحد، وقالوا إنّ البوّابة تخطئ مرّة واحدة في كلّ سبعة ملايين مرّة تقريبًا. لكنّ قياس الأيون نفسه يخطئ مرّة في كلّ ألف! فكيف نقيس شيئًا أصغر كثيرًا من خطأ القياس نفسه؟
+
+ملفّ المحاضرة، وفيه البراهين وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/quantum-computing/23/
+
+هذه المحاضرة الثالثة والعشرون من مقرّر كامل في الحوسبة الكمّيّة (quantum computing)، بالعربية الفصحى، من فوتون واحد إلى حدود البحث. نشرح كلّ كلمة في مكانها، وكلّ معادلة ومعناها الفيزيائيّ: أمانة البوّابة (gate fidelity)، والخطأ النظاميّ (systematic error)، والسير العشوائيّ (random walk)، وبوّابات كليفورد (Clifford gates)، وقياس الأداء ببوّابات عشوائيّة (randomized benchmarking)، واللغط (crosstalk)، والتسرّب (leakage)، ولماذا لا تكفي أفضل البوّابات لخوارزميّة كبيرة.
+
+ما تحتاج إليه: المحاضرات الثانية والرابعة والحادية عشرة والثانية والعشرون.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+E. Magesan, J. M. Gambetta, J. Emerson, Phys. Rev. Lett. 106, 180504 (2011), arXiv:1009.3639
+E. Magesan et al., Phys. Rev. Lett. 109, 080505 (2012), arXiv:1203.4550
+R. Barends et al., Nature 508, 500 (2014), arXiv:1402.4848
+M. C. Smith et al., Phys. Rev. Lett. 134, 230601 (2025), arXiv:2412.04421
+L. Ding et al., arXiv:2304.06087
+A. C. Hughes et al., arXiv:2510.17286
+T. Proctor et al., arXiv:1702.01853
+
+البرنامج الأوّل يقيس كيوبتًا بخمسة أخطاء معروفة. والثاني يغيّر الكاشف. والثالث يقيس بوّابة زد المشروطة مع 11520 بوّابة كليفورد. والرابع يعيد تجربة أكسفورد 600 مرّة. نقاط أكسفورد من أعداد الأخطاء في ورقتهم، ونقاط سانتا باربرا مقروءة من شكل ورقة عام 2014. والشريحة والأيون والدارات في المشاهد مرسومة، وليست صورًا.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #كيوبت #فيزياء_الكم
+
+=== EN ===
+In 2025, researchers in Oxford carried out gates on a single ion, and reported that the gate goes wrong about once in every seven million times. But the measurement of the ion itself goes wrong once in every thousand! How do we measure something much smaller than the error of the measurement?
+
+The file of the lecture, with the proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/quantum-computing/23/
+
+This is the twenty-third lecture of a full course on quantum computing in standard Arabic with English captions, from one photon to the edge of research. Every word is explained where it first appears, and every equation with its physical meaning: gate fidelity, systematic errors, the random walk, Clifford gates, randomized benchmarking, crosstalk, leakage, and why the best gates are not enough for a large algorithm.
+
+What you need: Lectures 2, 4, 11 and 22.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+E. Magesan, J. M. Gambetta, J. Emerson, Phys. Rev. Lett. 106, 180504 (2011), arXiv:1009.3639
+E. Magesan et al., Phys. Rev. Lett. 109, 080505 (2012), arXiv:1203.4550
+R. Barends et al., Nature 508, 500 (2014), arXiv:1402.4848
+M. C. Smith et al., Phys. Rev. Lett. 134, 230601 (2025), arXiv:2412.04421
+L. Ding et al., arXiv:2304.06087
+A. C. Hughes et al., arXiv:2510.17286
+T. Proctor et al., arXiv:1702.01853
+
+The first program measures a qubit with five known errors. The second changes the detector. The third measures the controlled-Z gate with the 11520 Clifford gates. The fourth repeats the Oxford experiment 600 times. The Oxford points come from the numbers of errors in their paper; the Santa Barbara points are read from a figure of the paper of 2014. The chip, the ion and the circuits are drawn, they are not pictures.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #qubit #quantumphysics

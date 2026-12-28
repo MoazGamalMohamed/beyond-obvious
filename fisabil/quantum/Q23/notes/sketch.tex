@@ -1,0 +1,26 @@
+% sketch.tex: the three drawings of the notes of Lecture 23 (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{6B3FA0}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K},gate/.style={draw=#1,fill=white,text=#1,line width=1.1pt,minimum width=9mm,minimum height=8mm,inner sep=2pt}}
+\begin{document}
+% 1 one sequence: random gates, each followed by the error, the gate that brings the state back, one reading
+\begin{tikzpicture}
+\draw (0,0) -- (12.4,0); \node[left] at (0,0) {$|0\rangle$};
+\foreach \x/\n in {.9/C_1,3.1/C_2,6.7/C_m} {\node[gate=B] at (\x,0) {$\n$}; \node[gate=O] at (\x+1.05,0) {$E$};}
+\node[fill=white] at (5.35,0) {$\cdots$}; \node[gate=G,minimum width=19mm] at (9.45,0) {$(C_m\cdots C_1)^{-1}$}; \node[gate=O] at (11.2,0) {$E$}; \node[gate=K] at (12.5,0) {0 or 1};
+\draw[<->] (.45,-.85) -- (8.2,-.85) node[midway,below] {$m$ random gates, each with its error}; \node at (9.45,-1.1) {back to $|0\rangle$}; \node at (12.5,-1.1) {one reading};
+\end{tikzpicture}
+% 2 the average over the 24 rotations turns an ellipse into a circle
+\begin{tikzpicture}
+\draw (0,1.2) circle (1.5); \draw[O,line width=1.3pt,rotate around={25:(0,1.2)}] (0,1.2) ellipse (1.42 and .9); \node at (0,-.75) {one error $E$};
+\draw[->] (2.1,1.2) -- (4.3,1.2) node[midway,above] {average of} node[midway,below] {$C^{-1}E\,C$};
+\draw (6.4,1.2) circle (1.5); \draw[G,line width=1.6pt] (6.4,1.2) circle (1.08); \draw[->,G] (6.4,1.2) -- (7.48,1.2) node[midway,above,text=G] {$f$}; \draw[->] (6.4,1.2) -- (5.34,2.26) node[midway,above,xshift=3pt] {$1$}; \node at (6.4,-.75) {a shorter vector in every direction};
+\end{tikzpicture}
+% 3 interleaved: the gate under test after every random gate
+\begin{tikzpicture}
+\foreach \y in {0,1} \draw (0,\y) -- (11.6,\y); \foreach \x/\n in {.9/C_1,4.1/C_2,8.1/C_m} {\node[gate=B,minimum height=19mm] at (\x,.5) {$\n$}; \draw[P,line width=1.4pt] (\x+1.4,0) -- (\x+1.4,1); \fill[P] (\x+1.4,0) circle (3pt) (\x+1.4,1) circle (3pt); \node[text=P] at (\x+1.4,-.45) {$Z$};}
+\node[fill=white] at (6.75,0) {$\cdots$}; \node[fill=white] at (6.75,1) {$\cdots$}; \node[gate=G,minimum height=19mm] at (11,.5) {back};
+\end{tikzpicture}
+\end{document}

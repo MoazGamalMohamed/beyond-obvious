@@ -1,0 +1,94 @@
+1|In 2025, researchers in Oxford published an experiment on a single calcium ion. They held it above a chip and carried out gates on it with microwaves.
+2|They reported that the gate goes wrong about once in every seven million times. Nobody before them had measured a better gate.
+3|But the measurement of the ion itself is not perfect. It gives a wrong result about once in every thousand times.
+4|So the error of the measurement is thousands of times larger than the error of the gate!
+5|This is today's puzzle: how do we measure something much smaller than the error of the measurement itself?
+6|In the last lecture we learned where the errors of a qubit come from, and that each of them is written with X, Y and Z. Now we want a number: how often does a real gate go wrong?
+7|We start with the definition of the error of a gate. Then we repeat the gate, and find that repeating can mislead us. Then we repair that with random gates. At the end, we learn what this number does not tell.
+101|What do we want now? We want to write the quality of a gate as one number.
+102|We start from a state that we know, and carry out the gate. We know the state that should come out. So we measure: did this state come out, or the opposite one?
+103|The probability of the opposite state depends on the state we started from. An extra rotation about the Z axis does not change the state 0. But it changes the phase of a superposition.
+104|So we take the average over all the states on the Bloch sphere. This is the definition of the error of the gate, and its symbol is r.
+105|And one minus r is the probability that the gate works as we want.
+9105|It is called the gate fidelity.
+106|An example: the qubit turns six degrees more than we want. On average, we find the opposite state about twice in every thousand times. So a small error in the angle is a much smaller error in the probability.
+107|Pause the video and think. We carry out the Oxford gate once, then measure. We repeat this a million times. How many errors do we find, and where do they come from?
+108|We find about a thousand errors, all from the measurement. The gate may not go wrong even once! In this way we cannot see it.
+201|What do we want now? We want to make the small error large.
+202|How do we measure the thickness of a sheet of paper with a ruler? We put five hundred sheets on top of each other, measure them all, and divide by five hundred. We have divided the error of the ruler as well!
+203|It is the same here. We carry out thousands of gates, then measure once at the end. The error of the measurement comes once, and the errors of the gates add up.
+204|This is what they did in Oxford. Only two gates, then thousands, up to thirty thousand gates in a row. For each number they repeated the experiment three thousand times.
+205|We draw the share of wrong results against the number of gates, and find a sloping line. Its start is the error of the measurement, and its slope is the error of the gate. The two numbers are separated!
+206|Pause the video and think. The thicknesses of the sheets add up. Do the probabilities of error always add up in this way?
+207|No! If the error is an extra rotation, it is the angles that add up. And that changes everything in the calculation.
+301|What do we want now? We want to see how an error grows when it repeats in the same direction.
+302|Suppose that the pulse is a little stronger than it should be. The qubit turns one extra degree with every gate.
+9302|This is a systematic error.
+303|After ten gates ten degrees, and after a hundred a hundred degrees. The probability goes with the square of the angle. So ten gates make it a hundred times larger, not ten times!
+304|This is useful when we set up the device. In Oxford they repeated the same pulse many times, until the smallest error in its strength showed. Then they corrected it.
+9304|This is calibration.
+305|But it does not give the error of the gate. If we put half a turn between the two gates, the second error cancels the first, as we saw with the echo. An error that exists disappears!
+306|The gate is the same, and the result depends on the order of the gates: large in one order, zero in another. We want a number for the gate alone.
+307|Pause the video and think. How do we stop the errors from all gathering in one direction?
+308|We change the direction of the error at random, after every gate.
+401|What do we want now? We want an order in which the probabilities of the errors add up, like the thickness of the sheets.
+402|One person walks a hundred steps in one direction, and gets a hundred steps away. Another walks a hundred steps, and picks a random direction before each step. They get about ten steps away.
+9402|This is a random walk.
+403|In a random walk, the average of the squared distance equals the number of steps. The probability of error is the square of an angle. So with random gates, the probability grows like the number of gates. This is what we want!
+404|And which gates do we choose? Look at a cube. We put any of its six faces on top, and then turn it into four positions. These are twenty-four rotations.
+9404|They are the Clifford gates for one qubit.
+405|Why these? Because any two of these rotations, one after the other, are one of them. So however many gates there are, one gate at the end is enough to return to where we began.
+406|So we start from 0, carry out random gates, and then the gate that brings us back. The correct result is always known: 0. Every 1 that we find is an error that happened.
+407|Then we choose another random order, repeat the experiment, and take the average.
+9407|This method is called randomized benchmarking.
+501|What do we want now? We want to prove that the result gives r, whatever kind of error the gate has.
+502|Every error changes the Bloch vector. It turns it a little, or makes it shorter. And it may do so in one direction more than in another.
+503|Now we put one of the twenty-four rotations before the error, and after it the rotation that undoes it. Then we take the average over all of them.
+504|The cube does not distinguish X, Y and Z. So the average does not distinguish them either. Only one thing is left of the error: a shorter vector, by the same factor in every direction. We call this factor f.
+505|After one gate the length of the vector is f. After two gates, f times f. And after m gates, f to the power m. This is an exponential function again.
+506|So the probability of the correct result is A times f to the power m, plus C. The error of the measurement is all in A and C. The rate of the fall comes from the gate alone.
+507|If the whole length of the vector is gone, we are wrong half of the time. That is why r is one half of one minus f. From the rate of the fall we know the error of the gate.
+508|Pause the video and think. We use a bad detector, which is wrong once in every five times. What changes in the curve?
+509|The curve starts from a lower place. But it falls at the same rate. So the error of the gate that we calculate does not change.
+601|What do we want now? We want to calculate the error of the Oxford gate ourselves, from their results.
+602|They carried out the experiment fifteen thousand times, and found fifty wrong results. From the start of the line we know that about sixteen of them came from the measurement.
+603|So thirty-four errors are left for the gates. And how many gates did they carry out? Two hundred and twenty-five million! We divide: one error in about seven million.
+604|This is the solution of the puzzle. They did not see the error of one gate. They counted the errors of hundreds of millions of gates. And the error of the measurement came only once, at the end of every experiment.
+605|Now two qubits. In Santa Barbara, in 2014, they measured the controlled-Z gate on a superconducting chip. For two qubits there are more than eleven thousand Clifford gates.
+606|We build each of them from several pulses and from the controlled Z. So the first curve gives the average of all their errors together. We want one of them.
+607|So we repeat the experiment and put the controlled Z after every random gate. The curve falls faster. The extra comes from this gate alone.
+9607|This is interleaved benchmarking.
+608|From the two curves they calculated its error: less than six in every thousand. A gate on two qubits is much harder than a gate on one.
+701|What do we want now? We want to know what this number does not tell.
+702|Here are two gates with the same error: one in every ten thousand. The error of the first is random. The error of the second is systematic: it turns 1.4 degrees too far.
+703|We carry out each of them a hundred times in a row. The first goes wrong once in every hundred experiments. But the second has turned a hundred and forty degrees. It goes wrong in 88 out of every 100!
+704|So r describes a program whose order is random. Algorithms are not like that. This is why we calibrate the gates first, until the systematic error is small.
+705|The number also describes a gate that works alone. But a small part of the pulse on one qubit reaches its neighbour. So the error grows when the gates work together.
+9705|This is crosstalk.
+706|And the transmon may reach level 2, where it is neither 0 nor 1. X, Y and Z do not describe that.
+9706|This is leakage.
+707|That is why we also measure the whole device, with random circuits on all the qubits together. We will need them when we talk about quantum advantage.
+801|What do we want now? We want to know whether the best gates are enough for a large algorithm.
+802|The hardest is the gate on two qubits, because one of them must act on the other. In 2014 its error in circuits was six in every thousand. Nine years later, less than one in every thousand.
+803|And in 2025, a gate on two ions reached less than one error in every ten thousand times.
+804|Pause the video and think. A program has a billion gates, and each of them goes wrong once in every ten thousand times. How many errors do we expect?
+805|A hundred thousand errors on average! And a single error may be enough to lose the result.
+806|The probability that no error happens is e to the minus N r, where N is the number of gates. So the longest program that succeeds has about one over r gates. This is the meaning of the error of a gate.
+807|So ten thousand gates are possible. But a billion needs a gate that is a hundred thousand times better, and nobody knows how to make it. So we must correct the errors during the computation.
+901|What do we want now? We want to test this method, with programs in which we know the error of the gate beforehand.
+902|The first program has one qubit, and we try five different errors on it. We calculated r from its definition. Then we measured it with a thousand random orders. The difference is less than one percent.
+903|The second has three detectors; the worst is wrong once in every five times. The curves were different, and r stayed the same.
+904|The third has two qubits. With a random error, we found the error of the controlled Z as we had put it in. When we added a systematic error, the result was larger than the true one by about a quarter. So the method has limits!
+905|The fourth repeated the Oxford experiment six hundred times from the beginning. The results differed by the amount that the researchers wrote in their paper.
+951|This is the whole board. There are three ideas on it that we want to stay with you.
+952|First: repeating makes the small error visible. Its physical meaning: the error of the measurement comes once, and the error of the gate comes with every gate.
+953|Second: a random order turns all errors into one kind. Its physical meaning: the angles do not gather in one direction, so the probabilities add up.
+954|Third: r is an average. Its physical meaning: it tells about how many gates we can carry out before the first error, if the errors are random.
+955|Back to the ledger of debts. Today we paid one: how do we measure the error of a gate? A larger one is left: how do we know which error happened, without measuring the state and ending its superposition?
+957|Answer from memory. Why did we choose random gates, and not repeat the same gate?
+958|Because systematic errors gather or cancel each other. So the result depends on the order, not on the gate alone.
+959|And where does the error of the measurement appear in the curve?
+960|At its start and its end, not in the rate of its fall. Because we measure only once, whatever the number of gates.
+961|Today's papers are three. The first is from 2011, with the proof of the method. The second is the experiment of Santa Barbara on two qubits. The third is the experiment of Oxford.
+962|We have a gate that goes wrong once in every ten thousand times. And we need a billion gates without a single error. So how do we make a good qubit out of many qubits that have errors? This is where our next lecture begins.
+963|Until we meet again.

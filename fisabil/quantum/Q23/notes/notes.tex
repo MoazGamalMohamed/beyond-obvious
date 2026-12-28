@@ -1,0 +1,335 @@
+% notes.tex: written notes of Lecture 23 (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الحوسبة الكمّيّة، المحاضرة 23}}\fancyhead[L]{\small\textarabic{خطأ البوّابة وقياسه}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\md}[1]{\ (\mathrm{mod}\ #1)}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries كم مرّة تخطئ بوّابة كمّيّة؟ وكيف نقيس ذلك؟}\\[7pt]{\large الحوسبة الكمّيّة (\en{Quantum computing})، المحاضرة 23: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+عرفنا في المحاضرة السابقة من أين تأتي أخطاء الكيوبت. واليوم نريد عددًا واحدًا: كم مرّة تخطئ بوّابة حقيقيّة؟
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.8cm}>{\raggedleft\arraybackslash}p{7.2cm}>{\raggedleft\arraybackslash}p{3.5cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+0 & كيف نقيس شيئًا أصغر من خطأ القياس؟ & وضعنا اللغز: خطأ البوّابة أصغر من خطأ القياس بآلاف المرّات & ما خطأ البوّابة؟\\
+1 & ما خطأ البوّابة؟ & احتمال الحالة المعاكسة، في المتوسّط على كرة بلوخ (المبرهنة \ref{thm:def}) & كيف نراه؟\\
+2 & كيف نكبّره؟ & نكرّر البوّابة ونقيس مرّة واحدة (المبرهنة \ref{thm:slope}) & هل تُضاف الاحتمالات دائمًا؟\\
+3 & وإذا كان الخطأ نظاميًّا؟ & تُضاف الزوايا، فينمو الاحتمال مثل $m^2$ (المبرهنة \ref{thm:same}) & كيف نمنع ذلك؟\\
+4 & كيف تُضاف الاحتمالات؟ & ببوّابات عشوائيّة من زمرة كليفورد (المبرهنتان \ref{thm:walk} و\ref{thm:group}) & هل يكفي عدد واحد؟\\
+5 & لماذا يكفي عدد واحد؟ & المتوسّط على $24$ دورانًا يترك متّجهًا أقصر فقط (المبرهنتان \ref{thm:twirl} و\ref{thm:rb}) & ماذا تقول التجارب؟\\
+6 & ماذا قاسوا؟ & أيون: $1.5\times10^{-7}$. وبوّابة زد المشروطة في دارة: $5.6\times10^{-3}$ (المبرهنة \ref{thm:int}) & ما الذي لا يقوله العدد؟\\
+7 & ما الذي يخفيه؟ & نوع الخطأ، واللغط، والتسرّب & هل تكفي أفضل البوّابات؟\\
+8 & كم بوّابة ننفّذ؟ & نحو $\frac1r$ (المبرهنة \ref{thm:len}) & هل الطريقة صحيحة؟\\
+9 & ماذا يجد الحاسوب؟ & تتّفق مع التعريف، ولها حدود مع الأخطاء النظاميّة & كيف نصلح الأخطاء؟ (المحاضرة 24)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: متّجه بلوخ (المحاضرة 2)، والدوران (المحاضرة 4)، والبوّابات (المحاضرة 11)، وأخطاء الكيوبت (المحاضرة 22).
+
+\textbf{الرموز.} $\vec v$ متّجه بلوخ (\en{Bloch vector}). و$r$ خطأ البوّابة، و$F=1-r$ أمانتها (\en{gate fidelity}). و$m$ عدد البوّابات في متتالية واحدة، و$n$ عدد مرّات التجربة. و$a$ خطأ القياس. و$\theta$ زاوية خطأ. و$C$ بوّابة من زمرة كليفورد (\en{Clifford group})، و$E$ الخطأ الذي يأتي بعد بوّابة، والمصفوفة $M$ والمتّجه $\vec c$ يصفانه. و$P$ احتمال النتيجة الصحيحة، و$f$ نسبة طول المتّجه بعد بوّابة إلى طوله قبلها. و$A$ و$C_0$ عددان يأتيان من القياس، وفي الفيديو كتبنا $C$ مكان $C_0$. و$N$ عدد بوّابات البرنامج. و$d$ بُعد فضاء الحالات: $2$ لكيوبت و$4$ لكيوبتين.
+
+\section{لغز: أصغر من خطأ القياس}\label{sec:puzzle}
+\want{أن نفهم نتيجة تجربة.}
+في عام 2025 أمسك سميث وآخرون في أكسفورد أيون كالسيوم واحدًا على بعد $40\ \mu\mathrm m$ من شريحة، ونفّذوا عليه بوّابات بموجات دقيقة، زمن كلّ منها $13\ \mu\mathrm s$ \cite{smith2025}. ووجدوا أنّ البوّابة تخطئ باحتمال $(1.5\pm0.4)\times10^{-7}$، أي مرّة في كلّ سبعة ملايين. لكنّ قياس الأيون نفسه يعطي نتيجة خاطئة باحتمال $1.1\times10^{-3}$.
+
+\textbf{اللغز.} خطأ القياس أكبر من خطأ البوّابة بنحو سبعة آلاف مرّة. فكيف قاسوا الأصغر بجهاز يخطئ أكثر منه؟
+
+\section{الخطوة الأولى: ما خطأ البوّابة؟}\label{sec:def}
+\want{عددًا واحدًا يصف جودة البوّابة.}
+نبدأ من حالة $\ket\psi$ نعرفها، وننفّذ البوّابة، ثمّ نقيس: هل خرجت الحالة التي نريدها، أم المعاكسة لها على كرة بلوخ؟ واحتمال المعاكسة يتبع $\ket\psi$. فنعرّف $r$: متوسّط هذا الاحتمال على كلّ حالات كرة بلوخ.
+
+نكتب البوّابة الحقيقيّة في خطوتين: البوّابة التي نريدها، ثمّ الخطأ $E$. وكلّ خطأ في كيوبت واحد يغيّر متّجه بلوخ هكذا: $\vec v\to M\vec v+\vec c$، حيث $M$ مصفوفة $3\times3$ و$\vec c$ متّجه ثابت.
+\begin{thm}[خطأ البوّابة]\label{thm:def}
+\begin{equation}
+r=\frac12\left(1-\frac{\operatorname{tr}M}3\right).\label{eq:def}
+\end{equation}
+وإذا كان الخطأ دورانًا بالزاوية $\theta$ حول أيّ محور، فإنّ $r=\frac23\sin^2\frac\theta2\approx\frac{\theta^2}6$.
+\end{thm}
+\begin{proof}
+نريد المتّجه $\vec v$ وطوله $1$، فخرج $M\vec v+\vec c$. واحتمال المعاكسة $\frac12\left(1-\vec v\cdot(M\vec v+\vec c)\right)$ (المحاضرة 2). والمتوسّط على الكرة: $\langle v_iv_j\rangle=\frac13\delta_{ij}$ و$\langle v_i\rangle=0$. فـ$\langle\vec v\cdot M\vec v\rangle=\frac13\operatorname{tr}M$، ويختفي $\vec c$. وأثر مصفوفة الدوران $1+2\cos\theta$، فـ$r=\frac{1-\cos\theta}3=\frac23\sin^2\frac\theta2$.
+\end{proof}
+\mean{الدوران لا يغيّر حالة على محوره، ويغيّر حالة عموديّة عليه أكثر من غيرها. والمتوسّط $\frac23$ من أكبر احتمال. ومع $\theta=6^\circ$ نجد $r=0.0018$: خطأ صغير في الزاوية، خطأ أصغر كثيرًا في الاحتمال، لأنّ الاحتمال مربّع.}
+\nextstep{لو نفّذنا بوّابة أكسفورد مرّة واحدة ثمّ قسنا، وأعدنا ذلك مليون مرّة، لوجدنا نحو $1100$ خطأ من القياس، ولا نكاد نجد خطأ من البوّابة.}
+
+\section{الخطوة الثانية: نكرّر البوّابة}\label{sec:repeat}
+\want{أن نفصل خطأ البوّابة عن خطأ القياس.}
+نقيس سمك ورقة بمسطرة هكذا: نضع $500$ ورقة بعضها فوق بعض، ونقيسها معًا، ثمّ نقسم على $500$. فينقسم خطأ المسطرة أيضًا. وهنا ننفّذ $m$ بوّابة، ثمّ نقيس مرّة واحدة.
+\begin{thm}[البداية والميل]\label{thm:slope}
+إذا كانت كلّ بوّابة تقلب النتيجة باحتمال $r$، من غير صلة بين بوّابة وأخرى، والقياس يخطئ باحتمال $a$، فاحتمال النتيجة الخاطئة
+\begin{equation}
+1-P(m)=\frac12-\left(\frac12-a\right)(1-2r)^m\approx a+r\,m\qquad(r\,m\ll1,\ a\ll1).\label{eq:line}
+\end{equation}
+\end{thm}
+\begin{proof}
+ليكن $q_j$ احتمال أن يكون عدد الانقلابات فرديًّا بعد $j$ بوّابة. فـ$q_{j+1}=q_j(1-r)+(1-q_j)r$، أي $\frac12-q_{j+1}=(1-2r)\left(\frac12-q_j\right)$. فـ$\frac12-q_m=\frac12(1-2r)^m$. والقياس انقلاب آخر احتماله $a$، فيضرب في $(1-2a)$. وللقيم الصغيرة $(1-2r)^m\approx1-2rm$.
+\end{proof}
+\fig{.50}{paper}{تجربتان. النقاط: القياس. (\en{a}) أيون واحد في أكسفورد: عدد النتائج الخاطئة في كلّ ألف مع عدد البوّابات $m$، من الأعداد التي في الورقة \cite{smith2025}، والخطأ الإحصائيّ جذر العدد. والخطّ \eqref{eq:line}. (\en{b}) كيوبتان في سانتا باربرا: احتمال النتيجة الصحيحة $P$، قرأنا النقاط من الشكل \en{3b} في الورقة \cite{barends2014}. والخطّان \eqref{eq:rb}، والعددان $f_1$ و$f_2$ من الورقة، والارتفاع وحده بالملاءمة.}{fig:paper}
+\mean{خطأ القياس بداية الخطّ، وخطأ البوّابة ميله. وفي الشكل \ref{fig:paper}(\en{a}) خمسة أعداد من البوّابات، من $2$ إلى $30\,000$، ولكلّ منها $3000$ مرّة.}
+\nextstep{افترضنا أنّ احتمالات الأخطاء تُضاف. وهذا ليس صحيحًا دائمًا.}
+
+\section{الخطوة الثالثة: خطأ في جهة واحدة}\label{sec:same}
+\want{أن نرى كيف ينمو خطأ يتكرّر كما هو.}
+إذا كانت النبضة أقوى قليلًا ممّا يجب، دار الكيوبت الزاوية الزائدة $\theta$ نفسها كلّ مرّة. وهذا خطأ نظاميّ (\en{systematic error}).
+\begin{thm}[الزوايا تُضاف]\label{thm:same}
+بعد $m$ بوّابة، لكلّ منها الدوران الزائد $\theta$ حول المحور نفسه، احتمال النتيجة الخاطئة لحالة عموديّة على المحور $\sin^2\frac{m\theta}2\approx\frac{m^2\theta^2}4$.
+\end{thm}
+\begin{proof}
+الدورانات حول محور واحد تُجمع زواياها، فالزاوية كلّها $m\theta$. والاحتمال $\frac{1-\cos m\theta}2$.
+\end{proof}
+\mean{عشر بوّابات تجعل الاحتمال أكبر $100$ مرّة، لا $10$ مرّات. ولهذا فائدة: نكرّر النبضة نفسها حتّى يظهر أصغر خطأ في قوّتها، ثمّ نصلحه. وهذه هي المعايرة (\en{calibration}). لكنّ هذا العدد لا يصف البوّابة: إذا وضعنا بين كلّ بوّابتين نصف لفّة حول محور عموديّ، تغيّرت إشارة الخطأ واختفى، كما في الصدى (المحاضرة 22).}
+\nextstep{نبحث عن ترتيب لا تجتمع فيه الأخطاء ولا تختفي.}
+
+\section{الخطوة الرابعة: بوّابات عشوائيّة}\label{sec:random}
+\want{ترتيبًا تُضاف فيه احتمالات الأخطاء.}
+\begin{thm}[المشي العشوائيّ، \en{random walk}]\label{thm:walk}
+من يمشي $m$ خطوة طول كلّ منها $1$، وجهة كلّ خطوة عشوائيّة ولا صلة لها بما قبلها، يكون متوسّط مربّع بعده عن البداية $m$.
+\end{thm}
+\begin{proof}
+البعد $\vec d=\sum_j\vec s_j$، فـ$d^2=\sum_js_j^2+\sum_{i\ne j}\vec s_i\cdot\vec s_j$. الأوّل $m$. ومتوسّط كلّ جداء في الثاني صفر، لأنّ جهة $\vec s_j$ عشوائيّة مهما كانت $\vec s_i$.
+\end{proof}
+\mean{مئة خطوة في جهة واحدة تبعدنا $100$، ومئة خطوة عشوائيّة تبعدنا نحو $10$. واحتمال الخطأ يتبع مربّع الزاوية، ومربّع المسافة هنا $m$. فمع جهات عشوائيّة ينمو الاحتمال مثل $m$، وهذا هو السلوك الذي نحتاج إليه في \eqref{eq:line}.}
+
+وأيّ بوّابات نختار؟ نأخذ الدورانات التي تعيد مكعّبًا إلى مكانه: أيّ وجه من ستّة إلى أعلى، ثمّ أربعة أوضاع. فهي $6\times4=24$. وهي بوّابات كليفورد لكيوبت واحد.
+\begin{thm}[زمرة]\label{thm:group}
+جداء أيّ دورانين من الأربعة والعشرين واحد منها، وكذلك عكس كلّ دوران منها.
+\end{thm}
+\begin{proof}
+كلّ منها يضع المكعّب على نفسه، فدوران بعد آخر يضعه على نفسه أيضًا، وكذلك عكسه. وكلّ دوران يضع المكعّب على نفسه موجود في القائمة، لأنّ مكان وجه واحد ووضعه يحدّدان الدوران كلّه.
+\end{proof}
+\mean{مهما كان عدد البوّابات، تكفي بوّابة واحدة لنعود إلى البداية: $(C_m\cdots C_1)^{-1}$ واحدة من الأربعة والعشرين أيضًا. فلا يزيد طول الطريق، والنتيجة الصحيحة معروفة دائمًا.}
+\fig{.80}{sketch1}{متتالية واحدة: $m$ بوّابة عشوائيّة، وبعد كلّ منها الخطأ $E$. ثمّ البوّابة التي تعيد الحالة إلى $\ket0$، ثمّ قياس واحد. ونأخذ المتوسّط على متتاليات كثيرة.}{fig:seq}
+والشكل \ref{fig:seq} يبيّن الطريقة كلّها، واسمها قياس الأداء ببوّابات عشوائيّة (\en{randomized benchmarking}) \cite{knill2008,magesan2011}.
+\nextstep{نبرهن أنّها تعطي $r$، مهما كان نوع الخطأ.}
+
+\section{الخطوة الخامسة: لماذا يكفي عدد واحد؟}\label{sec:proof}
+\want{أن نبرهن أنّ كلّ خطأ يصير، في المتوسّط، متّجهًا أقصر فقط.}
+\begin{thm}[المتوسّط على المكعّب]\label{thm:twirl}
+لأيّ خطأ $\vec v\to M\vec v+\vec c$، المتوسّط على الدورانات الأربعة والعشرين
+\begin{equation}
+\frac1{24}\sum_CC^{-1}MC=f\,I,\qquad\frac1{24}\sum_CC^{-1}\vec c=0,\qquad f=\frac{\operatorname{tr}M}3 .\label{eq:twirl}
+\end{equation}
+\end{thm}
+\begin{proof}
+نسمّي المتوسّط الأوّل $T$. إذا أخذنا دورانًا $D$ من الزمرة، فـ$D^{-1}TD=T$، لأنّ $CD$ يمرّ على الزمرة كلّها حين يمرّ $C$ عليها (المبرهنة \ref{thm:group}). ونأخذ لـ$D$ نصف لفّة حول $Z$، وهي تقلب إشارة $x$ و$y$. فالعنصر $T_{xz}$ يساوي ناقص نفسه، فهو صفر، وكذلك $T_{zx}$ و$T_{yz}$ و$T_{zy}$. ومن نصف لفّة حول $X$ نجد $T_{xy}=T_{yx}=0$. ثمّ نأخذ ثلث لفّة حول قطر المكعّب، وهي تبدّل المحاور الثلاثة دوريًّا، فـ$T_{xx}=T_{yy}=T_{zz}$. فـ$T=fI$. وأثر $C^{-1}MC$ هو أثر $M$، فـ$3f=\operatorname{tr}M$. والمتوسّط الثاني متّجه لا يغيّره أيّ دوران من الزمرة، وهذا المتّجه هو الصفر.
+\end{proof}
+\fig{.62}{sketch2}{إلى اليسار خطأ يجعل متّجهات بلوخ أقصر في جهة أكثر من أخرى. وإلى اليمين متوسّطه على الدورانات الأربعة والعشرين: النسبة $f$ نفسها في كلّ الجهات.}{fig:twirl}
+\mean{المكعّب لا يفرّق بين $X$ و$Y$ و$Z$، فلا يفرّق بينها المتوسّط أيضًا (الشكل \ref{fig:twirl}). والخطأ تصفه تسعة أعداد في $M$ وثلاثة في $\vec c$، ولا يبقى منها إلّا عدد واحد.}
+\begin{thm}[قياس الأداء ببوّابات عشوائيّة]\label{thm:rb}
+إذا كان الخطأ $E$ نفسه بعد كلّ بوّابة، فاحتمال النتيجة الصحيحة، في المتوسّط على كلّ المتتاليات التي طولها $m$،
+\begin{equation}
+P(m)=A\,f^m+C_0,\qquad r=\frac{1-f}2 ,\label{eq:rb}
+\end{equation}
+والعددان $A$ و$C_0$ يتبعان الإعداد والقياس والخطأ بعد البوّابة الأخيرة، ولا يتبعان $m$.
+\end{thm}
+\begin{proof}
+المتتالية من اليمين إلى اليسار: $E\,(C_m\cdots C_1)^{-1}\,E\,C_m\cdots E\,C_2\,E\,C_1$. نسمّي $D_j=C_j\cdots C_1$. فـ$C_j=D_jD_{j-1}^{-1}$، وتصير المتتالية
+\[
+E\,\big(D_m^{-1}E\,D_m\big)\cdots\big(D_2^{-1}E\,D_2\big)\big(D_1^{-1}E\,D_1\big).
+\]
+وإذا كانت $C_j$ عشوائيّة لا صلة بينها، فكذلك $D_j$. فنأخذ متوسّط كلّ قوس وحده، ومن \eqref{eq:twirl} يضرب كلّ منها المتّجه في $f$. فيبقى $E$ الأخير، والمتّجه قبله $f^m\,\vec v_0$. والاحتمال دالّة خطّيّة في المتّجه: ثابت زائد عدد في $f^m$. وأخيرًا نعوّض $\operatorname{tr}M=3f$ في \eqref{eq:def}.
+\end{proof}
+\mean{سرعة نزول المنحنى من البوّابة وحدها. وبدايته ونهايته من القياس. فكاشف يخطئ مرّة من خمس يخفض البداية، ولا يغيّر $f$.}
+
+\textbf{ما افترضناه.} افترضنا أنّ الخطأ واحد بعد كلّ البوّابات، ولا يتغيّر مع الزمن. وإذا اختلف قليلًا من بوّابة إلى أخرى، بقي المنحنى أسّيًّا تقريبًا، وصار $f$ من متوسّط الأخطاء \cite{magesan2011}. وما الذي نقيسه بالضبط حين تختلف الأخطاء سؤال أدقّ، ناقشه بروكتور وآخرون \cite{proctor2017}.
+
+\textbf{ولأكثر من كيوبت.} البرهان نفسه مع زمرة كليفورد لكيوبتين، وفيها $11\,520$ بوّابة، يعطي $r=\frac{d-1}d(1-f)$، و$d=4$.
+\nextstep{نقرأ التجربتين بهذا القانون.}
+
+\section{الخطوة السادسة: نقرأ التجارب}\label{sec:exp}
+\want{أن نحسب الأخطاء من النتائج نفسها.}
+\subsection{أيون أكسفورد}
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule عدد البوّابات $m$ & $2$ & $7501$ & $15\,001$ & $22\,500$ & $30\,000$\\\midrule نتائج خاطئة من $3000$ & $2$ & $11$ & $7$ & $16$ & $14$\\\bottomrule\end{tabular}\end{center}
+المجموع $50$ نتيجة خاطئة من $15\,000$. ومن بداية الخطّ $a=1.1\times10^{-3}$، فنحو $16$ منها من القياس، وتبقى $34$. وعدد البوّابات $3000\times75\,004=225$ مليونًا. فـ
+\begin{equation}
+r\approx\frac{34}{2.25\times10^8}=1.5\times10^{-7}.\label{eq:oxford}
+\end{equation}
+\mean{لم يروا خطأ بوّابة واحدة. عدّوا أخطاء مئات الملايين من البوّابات، وخطأ القياس لم يأت إلّا مرّة في نهاية كلّ تجربة. وهذا حلّ اللغز.}
+
+\subsection{بوّابة لكيوبتين في سانتا باربرا}
+بوّابة كليفورد لكيوبتين تُصنع من عدّة نبضات ومن بوّابة زد المشروطة. فالمنحنى يعطي متوسّط أخطائها معًا. ونريد خطأ زد المشروطة وحدها.
+\fig{.70}{sketch3}{المتتالية الثانية: بوّابة زد المشروطة بعد كلّ بوّابة عشوائيّة.}{fig:inter}
+\begin{thm}[بوّابة بين البوّابات العشوائيّة، \en{interleaved benchmarking}]\label{thm:int}
+ليكن $f_1$ من بوّابات عشوائيّة وحدها، و$f_2$ حين نضع بوّابة زد المشروطة بعد كلّ منها. إذا كان خطأ البوّابات العشوائيّة يجعل المتّجه أقصر بالنسبة نفسها في كلّ الجهات، فخطأ زد المشروطة
+\begin{equation}
+r=\frac{d-1}d\left(1-\frac{f_2}{f_1}\right),\qquad d=4 .\label{eq:int}
+\end{equation}
+\end{thm}
+\begin{proof}
+زد المشروطة من زمرة كليفورد، فالبوّابتان معًا بوّابة عشوائيّة واحدة من الزمرة، والمبرهنة \ref{thm:rb} تعطي منحنى أسّيًّا نسبته $f_2$. والخطأ الأوّل ضرب في $f_1$، فيخرج من المتوسّط، ويبقى متوسّط خطأ زد وحده، ونسبته $f_Z$. فـ$f_2=f_1f_Z$.
+\end{proof}
+في الشكل \ref{fig:paper}(\en{b}) المتتاليتان في تجربة بارندس وآخرين \cite{barends2014}، والشكل \ref{fig:inter} يبيّن الثانية. كتبوا $r=0.0189$ للأولى و$0.0244$ للثانية، فـ$f_1=0.9748$ و$f_2=0.9675$. ومن \eqref{eq:int} خطأ زد المشروطة $0.0056$، وزمنها $43\ \mathrm{ns}$.
+\mean{المنحنى الثاني ينزل أسرع، وما زاد جاء من بوّابة واحدة. وفكرة ماغيسان وآخرين \cite{magesan2012} فيها شرط: إذا كانت الأخطاء نظاميّة، فقد تجتمع أخطاء البوّابتين أو يلغي بعضها بعضًا، ولا تصحّ $f_2=f_1f_Z$. وسنرى ذلك في القسم \ref{sec:sim}.}
+\nextstep{ما الذي لا نعرفه بعد أن نعرف $r$؟}
+
+\section{الخطوة السابعة: ما لا يقوله العدد}\label{sec:limits}
+\want{حدود هذا العدد.}
+\textbf{نوع الخطأ.} بوّابتان لهما $r=10^{-4}$. خطأ الأولى عشوائيّ. وخطأ الثانية دوران زائد، ومن المبرهنة \ref{thm:def} زاويته $\theta=1.4^\circ$. ننفّذ كلًّا منهما $100$ مرّة متتالية. الأولى تخطئ باحتمال $\frac12\left(1-(1-2r)^{100}\right)=0.01$. والثانية دارت $140^\circ$، واحتمال خطئها $\sin^2 70.2^\circ=0.88$. فـ$r$ يصف برنامجًا ترتيبه عشوائيّ. ولهذا نعاير البوّابات أوّلًا.
+
+\textbf{اللغط (\en{crosstalk}).} نقيس البوّابة وهي وحدها. وحين تعمل بوّابات كثيرة معًا، يصل جزء من نبضة كيوبت إلى جاره، فيزيد الخطأ.
+
+\textbf{التسرّب (\en{leakage}).} قد يصل الترانزمون إلى المستوى $2$، ومصفوفات باولي لا تصف ذلك، لأنّها تعمل بين $\ket0$ و$\ket1$ فقط.
+
+\textbf{الجهاز كلّه.} ولهذا نقيس أيضًا دارات عشوائيّة على كلّ الكيوبتات معًا، ومنها عدد اسمه الحجم الكمّيّ (\en{quantum volume}) \cite{cross2019}. وسنعود إليها في المحاضرة 30.
+\nextstep{هل تكفي أفضل البوّابات لخوارزميّة كبيرة؟}
+
+\section{الخطوة الثامنة: أطول برنامج}\label{sec:length}
+\want{أن نحوّل $r$ إلى عدد بوّابات.}
+\begin{thm}[برنامج بلا خطأ]\label{thm:len}
+إذا كان كلّ من $N$ بوّابة يخطئ باحتمال $r$ من غير صلة بين بوّابة وأخرى، فاحتمال ألّا يحدث أيّ خطأ $(1-r)^N\approx\ee^{-Nr}$، ومتوسّط رقم البوّابة التي يحدث فيها أوّل خطأ $\frac1r$.
+\end{thm}
+\begin{proof}
+$\ln(1-r)\approx-r$. والمتوسّط $\sum_{N\ge0}(1-r)^N=\frac1r$، لأنّ متوسّط عدد صحيح موجب هو مجموع احتمالات أن يزيد على $0$، وعلى $1$، وهكذا.
+\end{proof}
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{6.2cm}rrr@{}}\toprule بوّابة لكيوبتين & العام & $r$ & $\frac1r$\\\midrule
+دارة فائقة التوصيل \cite{barends2014} & $2014$ & $5.6\times10^{-3}$ & $180$\\
+دارة فائقة التوصيل \cite{ding2023} & $2023$ & $7.8\times10^{-4}$ & $1300$\\
+أيونان \cite{hughes2025} & $2025$ & $8.4\times10^{-5}$ & $12\,000$\\\bottomrule\end{tabular}\end{center}
+\mean{عشرة آلاف بوّابة ممكنة. ومليار بوّابة، كلّ منها تخطئ باحتمال $10^{-4}$، فيها مئة ألف خطأ في المتوسّط. فنحتاج إلى بوّابة أفضل نحو مئة ألف مرّة، ولا أحد يعرف كيف يصنعها. فعلينا أن نصلح الأخطاء أثناء الحساب (المحاضرة 24).}
+\nextstep{نختبر الطريقة حيث نعرف الخطأ من قبل.}
+
+\section{الخطوة التاسعة: نختبر الطريقة في الحاسوب}\label{sec:sim}
+\want{برامج نضع فيها الخطأ بأنفسنا، وتنفّذ التجربة بوّابة بعد بوّابة، ولا تستعمل القوانين.}
+\subsection{التكرار: في جهة واحدة، وفي جهات عشوائيّة}
+\fig{.50}{grow}{احتمال النتيجة الخاطئة مع عدد البوّابات، والخطأ درجة واحدة زائدة حول $X$. المربّعات: البوّابة نفسها. والدوائر: بوّابات عشوائيّة، المتوسّط على $4000$ متتالية. والخطّان: المبرهنة \ref{thm:same}، و$r\,m+\sin^2\frac\theta2$.}{fig:grow}
+في الشكل \ref{fig:grow} بعد نحو $100$ بوّابة: $0.56$ مع البوّابة نفسها، و$0.005$ مع بوّابات عشوائيّة. والحدّ $\sin^2\frac\theta2$ يأتي من الخطأ بعد البوّابة الأخيرة: الحالة قبلها $\ket0$ دائمًا، فلا متوسّط على الكرة.
+\subsection{كيوبت واحد: خمسة أخطاء وثلاثة كواشف}
+\fig{.50}{bench}{(\en{a}) الخطأ نفسه مع ثلاثة كواشف؛ والنسبتان في المفتاح احتمال أن يخطئ الكاشف مع $\ket0$ ومع $\ket1$. الخطوط ملاءمة \eqref{eq:rb}. (\en{b}) $r$ من البوّابات العشوائيّة مقابل $r$ من التعريف، لخمسة أخطاء. والخطّ تساويهما.}{fig:bench}
+نحسب $r$ أوّلًا من التعريف: $200\,000$ حالة على كرة بلوخ، ومتوسّط احتمال الحالة المعاكسة. ثمّ نقيسه بألف متتالية لكلّ طول. وفي الشكل \ref{fig:bench}(\en{b}):
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{6.4cm}rr@{}}\toprule الخطأ بعد كلّ بوّابة & من التعريف & من البوّابات العشوائيّة\\\midrule
+دوران زائد $6^\circ$ حول $X$ & $0.00182$ & $0.00181$\\ دوران زائد $8^\circ$ حول $Z$ & $0.00324$ & $0.00326$\\ نزول وضياع طور ($\frac t{T_1}=0.0125$ و$\frac t{T_2}=0.0075$) & $0.00458$ & $0.00460$\\ دوران ونزول معًا & $0.00486$ & $0.00486$\\ متّجه أقصر بنسبة $1\%$ & $0.00500$ & $0.00500$\\\bottomrule\end{tabular}\end{center}
+والفرق أقلّ من $1\%$ في كلّها. وفي الشكل \ref{fig:bench}(\en{a}) تختلف المنحنيات، و$r$ من الكواشف الثلاثة $0.0048$ و$0.0048$ و$0.0049$.
+\subsection{كيوبتان، وحدود الطريقة}
+\fig{.50}{cz}{(\en{a}) متتاليات لكيوبتين من $11\,520$ بوّابة كليفورد، من غير زد المشروطة بين البوّابات ومعها؛ الخطأ عشوائيّ. والخطّان ملاءمة \eqref{eq:rb}. (\en{b}) خطأ زد المشروطة من التعريف، ومن \eqref{eq:int}. وعمود الخطأ انحرافان معياريّان.}{fig:cz}
+يبني البرنامج الزمرة كلّها من أرباع لفّات ومن زد المشروطة، ويضع الخطأ على النبضات نفسها. مع النزول وضياع الطور وحدهما يعطي \eqref{eq:int} المقدار $0.00347\pm0.00007$، والتعريف $0.00355$. ثمّ نضيف إلى زد المشروطة طورًا زائدًا ثابتًا، $0.07$ راديان. فالتعريف $0.0043$، والطريقة تعطي $0.0053$ (الشكل \ref{fig:cz}(\en{b})). الفرق نحو الربع، وهو أكبر كثيرًا من الخطأ الإحصائيّ. فزد المشروطة موجودة أيضًا داخل البوّابات العشوائيّة، وخطؤها النظاميّ يجتمع مع نفسه من بوّابة إلى التي بعدها.
+\subsection{نعيد تجربة أكسفورد}
+\fig{.50}{replay}{نتائج $600$ تجربة في الحاسوب، لها أعداد البوّابات والمرّات نفسها، وفيها $r=1.5\times10^{-7}$ وخطأ القياس $1.1\times10^{-3}$. والشريط: النتيجة في الورقة \cite{smith2025}.}{fig:replay}
+نضع أخطاء عشوائيّة في كلّ متتالية، ونحسب $r$ من عدد النتائج الخاطئة. في الشكل \ref{fig:replay} الانحراف المعياريّ $0.41\times10^{-7}$، وفي الورقة $0.4\times10^{-7}$. فالخطأ الذي كتبوه يأتي من صغر عدد الأخطاء: نحو $34$ فقط.
+
+\section{ثلاث أفكار، وسجلّ الديون}\label{sec:debts}
+\subsection{ما نريد أن يبقى}
+\begin{enumerate}
+\item التكرار يُظهر الخطأ الصغير. معناه الفيزيائيّ: خطأ القياس يأتي مرّة واحدة، وخطأ البوّابة يأتي مع كلّ بوّابة.
+\item الترتيب العشوائيّ يجعل كلّ الأخطاء من نوع واحد. معناه الفيزيائيّ: لا تجتمع الزوايا في جهة واحدة، فتُضاف الاحتمالات.
+\item $r$ عدد متوسّط. معناه الفيزيائيّ: ننفّذ نحو $\frac1r$ بوّابة قبل أوّل خطأ، إذا كانت الأخطاء عشوائيّة.
+\end{enumerate}
+\subsection{سجلّ الديون}
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{10.4cm}r@{}}\toprule & ما استعملناه بلا برهان & يُسدّد في\\\midrule
+1 & كيف نقيس خطأ بوّابة؟ (المحاضرة 22). \textbf{سدّدناه اليوم} & الأقسام \ref{sec:repeat} إلى \ref{sec:exp}\\
+2 & كيف نعرف أيّ خطأ حدث، من غير أن نقيس الكيوبت وننهي تراكبه؟ & المحاضرة 24\\
+3 & دارات عشوائيّة على جهاز كامل & المحاضرة 30\\\bottomrule\end{tabular}\end{center}
+\subsection{أوراق اليوم، وما نقرؤه في كلّ ورقة}
+\begin{enumerate}
+\item ماغيسان وغامبيتا وإيمرسون 2011 \cite{magesan2011}: برهان الطريقة. نقرأ الصفحتين الأوليين.
+\item بارندس وآخرون 2014 \cite{barends2014}: كيوبتان. نقرأ الشكل \en{3}.
+\item سميث وآخرون 2025 \cite{smith2025}: تجربة اليوم. نقرأ الملخّص وجدول الأخطاء.
+\end{enumerate}
+
+\section{المسائل}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textit{المتوسّط على الكرة.} بوّابة تدور $3^\circ$ زائدة حول $Z$. ما احتمال الحالة المعاكسة إذا بدأنا (أ) من $\ket0$، (ب) من $\frac{\ket0+\ket1}{\sqrt2}$؟ (ج) احسب $r$.
+\item \textit{ضياع الطور وحده.} بوّابة زمنها $t$ على كيوبت لا ينزل، وترابطه ينقص بالعامل $\ee^{-t/T_2}$. (أ) جد $r$ حين يكون $t\ll T_2$. (ب) في أكسفورد $t=13\ \mu\mathrm s$ والزمن المقيس $T_2=69\ \mathrm s$. احسب هذا الجزء من الخطأ، وقارنه بالقيمة في الورقة: $0.64\times10^{-7}$.
+\item \textit{كم ننتظر؟} نريد أن نقيس $r=10^{-9}$ بالدقّة النسبيّة نفسها، أي بنحو $34$ خطأ من البوّابات. (أ) كم بوّابة ننفّذ؟ (ب) كم يومًا، وزمن البوّابة $13\ \mu\mathrm s$؟
+\item \textit{بوّابتان بالخطأ نفسه.} $r=10^{-4}$. (أ) إذا كان الخطأ دورانًا، فما زاويته؟ (ب) قارن احتمال النتيجة الخاطئة بعد $10$ بوّابات متتالية: خطأ عشوائيّ، ثمّ دوران زائد في جهة واحدة.
+\item \textit{دورانان هما واحد.} ربع لفّة حول $X$، ثمّ ربع لفّة حول $Y$. (أ) اكتب مصفوفة الدوران كلّه. (ب) بيّن من الأثر أنّه ثلث لفّة، وجد محوره.
+\item \textit{كاشف رديء.} كاشف يخطئ باحتمال $0.15$ إذا كانت الحالة $\ket0$، و$0.25$ إذا كانت $\ket1$. نبدأ من $\ket0$ ونعود إليه، والخطأ بعد البوّابة الأخيرة صغير نهمله. جد $A$ و$C_0$. كم $P$ في البداية، وبعد متتالية طويلة جدًّا؟
+\item \textit{من المنحنيين.} $f_1=0.9748$ و$f_2=0.9675$ لكيوبتين. (أ) احسب متوسّط خطأ بوّابة كليفورد. (ب) احسب خطأ زد المشروطة. (ج) كم مرّة ننفّذها متتالية حتّى يصير احتمال ألّا يحدث خطأ $\frac12$، إذا كانت الأخطاء عشوائيّة؟
+\item \textit{مليار بوّابة.} (أ) ما $r$ الذي يجعل برنامجًا فيه $10^9$ بوّابة ينجح باحتمال $\frac12$؟ (ب) كم مرّة هذا أصغر من $8.4\times10^{-5}$؟
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item (أ) صفر: $\ket0$ على محور الدوران. (ب) المتّجه عموديّ على المحور، فالاحتمال $\sin^2(1.5^\circ)=6.9\times10^{-4}$. (ج) $r=\frac23\sin^2(1.5^\circ)=4.6\times10^{-4}$.
+\item (أ) $M$ قطريّة، وعناصرها $\kappa$ و$\kappa$ و$1$، و$\kappa=\ee^{-t/T_2}$. فـ$r=\frac12\left(1-\frac{2\kappa+1}3\right)=\frac{1-\kappa}3\approx\frac t{3T_2}$.
+
+(ب) $\frac{13\times10^{-6}}{3\times69}=6.3\times10^{-8}$، وهو يتّفق مع الورقة. فأكبر جزء من خطأ البوّابة ضياع الطور.
+\item (أ) $\frac{34}{10^{-9}}=3.4\times10^{10}$ بوّابة. (ب) $3.4\times10^{10}\times13\ \mu\mathrm s=4.4\times10^5\ \mathrm s$، أي نحو $5$ أيّام من غير توقّف.
+\item (أ) $\sin^2\frac\theta2=1.5\times10^{-4}$، فـ$\theta=0.0245$ راديان، أي $1.4^\circ$. (ب) العشوائيّ: $\frac12\left(1-(1-2r)^{10}\right)=0.001$. والدوران: $\sin^2(7.0^\circ)=0.015$، وهو أكبر $15$ مرّة.
+\item (أ) ربع لفّة حول $X$: $(x,y,z)\to(x,-z,y)$. ثمّ ربع لفّة حول $Y$: $(x,y,z)\to(z,y,-x)$. فالدوران كلّه $(x,y,z)\to(y,-z,-x)$، ومصفوفته
+\[
+\begin{pmatrix}0&1&0\\0&0&-1\\-1&0&0\end{pmatrix}.
+\]
+(ب) الأثر $0=1+2\cos\theta$، فـ$\cos\theta=-\frac12$ و$\theta=120^\circ$. والمحور متّجه لا يتغيّر: $x=y$ و$y=-z$، فهو $\frac1{\sqrt3}(1,1,-1)$، أي قطر من أقطار المكعّب.
+\item احتمال النتيجة $0$ هو $\frac{1+z}2(0.85)+\frac{1-z}2(0.25)=0.55+0.30\,z$، و$z=f^m$. فـ$A=0.30$ و$C_0=0.55$. وفي البداية $P=0.85$، وبعد متتالية طويلة $0.55$. وفي البرنامج نطلب نصف المرّات أن تكون النتيجة الصحيحة $1$، فيصير المتوسّط $C_0=\frac12$ والبداية $0.80$ (الشكل \ref{fig:bench}).
+\item (أ) $\frac34(1-0.9748)=0.0189$. (ب) $\frac34\left(1-\frac{0.9675}{0.9748}\right)=0.0056$. (ج) $\ee^{-Nr}=\frac12$، فـ$N=\frac{\ln2}{0.0056}=124$.
+\item (أ) $r=\frac{\ln2}{10^9}=6.9\times10^{-10}$. (ب) $\frac{8.4\times10^{-5}}{6.9\times10^{-10}}=1.2\times10^5$.
+\end{enumerate}
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+متّجه & \en{vector} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+تراكب & \en{superposition} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+كرة بلوخ & \en{Bloch sphere} & من الأبحاث. «كرة» في المعاجم؛ «بلوخ» اسم عَلَم\\
+طور & \en{phase} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+موجات دقيقة & \en{microwaves} & ألكسو، فيزياء\\
+نبضة & \en{pulse} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بوّابة & \en{gate} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+قياس & \en{measurement} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+كاشف & \en{detector} & المعجم الكهرتقنيّ الدوليّ؛ ألكسو، كيمياء. ويقال أيضًا: مكشاف\\
+احتمال & \en{probability} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+شريحة & \en{chip} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+الحوسبة الكمّيّة & \en{quantum computing} & من الأبحاث. مصدر من «حاسوب» مع «كمّيّ»\\
+متّجه بلوخ & \en{Bloch vector} & من الأبحاث. «متّجه» في المعاجم؛ «بلوخ» اسم عَلَم\\
+دوران & \en{rotation} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+أيون & \en{ion} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مكعّب & \en{cube} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+ذاكرة & \en{memory} & دمشق، فيزياء؛ الخطيب\\
+أمانة & \en{fidelity} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بوّابات كليفورد & \en{Clifford gates} & من الأبحاث. «بوّابة» في المعاجم؛ «كليفورد» اسم عَلَم\\
+حجم & \en{volume} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+محور & \en{axis} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+خوارزميّة & \en{algorithm} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+دالّة & \en{function} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+المشي العشوائيّ & \en{random walk} & قريب منه: \en{random walk}، سير عشوائيّ (ألكسو، فيزياء 243)؛ مشية عشوائيّة (دمشق، فيزياء 394)\\
+تسرّب & \en{leakage} & ألكسو، فيزياء؛ الخطيب\\
+ترانزمون & \en{transmon} & قريب منه: من الأبحاث: اسم مركّب من \en{transmission line} و\en{plasmon}، يُكتب كما يُلفظ\\
+بوّابة زد المشروطة & \en{controlled-Z gate} & قريب منه: على وزن «بوّابة النفي المشروط»\\
+أمانة البوّابة & \en{gate fidelity} & قريب منه: \en{fidelity}، أمانة\\
+قياس الأداء ببوّابات عشوائيّة & \en{randomized benchmarking} & قريب منه: \en{benchmark}، قياس الأداء\\
+قياس بوّابة بين البوّابات العشوائيّة & \en{interleaved benchmarking} & قريب منه: \en{benchmark}، قياس الأداء\\
+معايرة & \en{calibration} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+زمرة & \en{group} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+ميل & \en{slope} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+لغط & \en{crosstalk} & المعجم الكهرتقنيّ الدوليّ؛ العلم والتكنولوجيا، ج 1\\
+خطأ نظاميّ & \en{systematic error} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+خطأ عشوائيّ & \en{random error} & دمشق، رياضيّات؛ الخطيب\\
+الحجم الكمّيّ & \en{quantum volume} & قريب منه: \en{volume}، حجم\\
+\end{longtable}\endgroup
+المعاجم: «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\footnotesize\begin{thebibliography}{99}
+\bibitem{knill2008} E. Knill, D. Leibfried, R. Reichle, J. Britton, R. B. Blakestad, J. D. Jost, C. Langer, R. Ozeri, S. Seidelin, D. J. Wineland, \emph{Randomized benchmarking of quantum gates}, \href{https://doi.org/10.1103/PhysRevA.77.012307}{Phys. Rev. A 77, 012307 (2008)}, \href{https://arxiv.org/abs/0707.0963}{arXiv:0707.0963}.
+\bibitem{magesan2011} E. Magesan, J. M. Gambetta, J. Emerson, \emph{Scalable and robust randomized benchmarking of quantum processes}, \href{https://doi.org/10.1103/PhysRevLett.106.180504}{Phys. Rev. Lett. 106, 180504 (2011)}, \href{https://arxiv.org/abs/1009.3639}{arXiv:1009.3639}.
+\bibitem{magesan2012} E. Magesan et al., \emph{Efficient measurement of quantum gate error by interleaved randomized benchmarking}, \href{https://doi.org/10.1103/PhysRevLett.109.080505}{Phys. Rev. Lett. 109, 080505 (2012)}, \href{https://arxiv.org/abs/1203.4550}{arXiv:1203.4550}.
+\bibitem{barends2014} R. Barends et al., \emph{Superconducting quantum circuits at the surface code threshold for fault tolerance}, \href{https://doi.org/10.1038/nature13171}{Nature 508, 500 (2014)}, \href{https://arxiv.org/abs/1402.4848}{arXiv:1402.4848}.
+\bibitem{proctor2017} T. Proctor, K. Rudinger, K. Young, M. Sarovar, R. Blume-Kohout, \emph{What randomized benchmarking actually measures}, \href{https://arxiv.org/abs/1702.01853}{arXiv:1702.01853 (2017)}.
+\bibitem{cross2019} A. W. Cross, L. S. Bishop, S. Sheldon, P. D. Nation, J. M. Gambetta, \emph{Validating quantum computers using randomized model circuits}, \href{https://arxiv.org/abs/1811.12926}{arXiv:1811.12926}.
+\bibitem{ding2023} L. Ding et al., \emph{High-fidelity, frequency-flexible two-qubit fluxonium gates with a transmon coupler}, \href{https://arxiv.org/abs/2304.06087}{arXiv:2304.06087 (2023)}.
+\bibitem{smith2025} M. C. Smith et al., \emph{Single-qubit gates with errors at the $10^{-7}$ level}, \href{https://doi.org/10.1103/42w2-6ccy}{Phys. Rev. Lett. 134, 230601 (2025)}, \href{https://arxiv.org/abs/2412.04421}{arXiv:2412.04421}.
+\bibitem{hughes2025} A. C. Hughes et al., \emph{Trapped-ion two-qubit gates with $>99.99\%$ fidelity without ground-state cooling}, \href{https://arxiv.org/abs/2510.17286}{arXiv:2510.17286 (2025)}.
+\end{thebibliography}\end{english}\endgroup
+\end{document}

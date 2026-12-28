@@ -1,0 +1,21 @@
+title | كم مرّة تخطئ بوّابة كمّيّة؟ وكيف نقيس ذلك؟ | How often does a quantum gate go wrong, and how do we measure it?
+question | بوّابة تخطئ مرّة في كلّ سبعة ملايين، وجهاز القياس يخطئ مرّة في كلّ ألف. فكيف نقيس شيئًا أصغر كثيرًا من خطأ القياس؟ | A gate goes wrong once in seven million times, and the measurement once in a thousand. How do we measure something much smaller than the error of the measurement?
+needs | المحاضرات 2 و4 و11 و22: متّجه بلوخ، والدوران، والبوّابات، وأخطاء الكيوبت | Lectures 2, 4, 11 and 22: the Bloch vector, rotations, gates and the errors of a qubit
+result | خطأ البوّابة r هو احتمال الحالة المعاكسة، في المتوسّط على كلّ حالات كرة بلوخ | The error r of a gate is the probability of the opposite state, averaged over all states of the Bloch sphere
+result | نكرّر البوّابة آلاف المرّات ونقيس مرّة واحدة: بداية المنحنى من القياس، وسرعة نزوله من البوّابة | We repeat the gate thousands of times and measure once: the start of the curve comes from the measurement, the rate of its fall from the gate
+result | ببوّابات عشوائيّة من زمرة كليفورد يصير كلّ خطأ متّجهًا أقصر فقط، فاحتمال النتيجة الصحيحة A fᵐ + C، وخطأ البوّابة r = (1 − f)/2 | With random Clifford gates every error only makes the Bloch vector shorter, so the probability of the correct result is A fᵐ + C, and the error is r = (1 − f)/2
+result | العدد لا يقول كلّ شيء: بوّابتان لهما r نفسه، تخطئ إحداهما بعد 100 تكرار في 1% من المرّات، والأخرى في 88% | The number does not tell everything: of two gates with the same r, one is wrong in 1% of the runs after 100 repetitions, the other in 88%
+result | أطول برنامج ينجح فيه نحو 1/r بوّابة، ولهذا نحتاج إلى تصحيح الأخطاء | The longest program that succeeds has about 1/r gates, and this is why we need error correction
+contents | النصّ الكامل مع البراهين، والأشكال، وثماني مسائل مع حلولها، والمراجع | Full text with the proofs, figures, eight problems with solutions, references
+code | قياس الأداء لكيوبت بخمسة أخطاء وثلاثة كواشف، ولكيوبتين مع 11520 بوّابة كليفورد، وإعادة تجربة أكسفورد 600 مرّة | Benchmarking of one qubit with five errors and three detectors, of two qubits with the 11520 Clifford gates, and 600 repetitions of the Oxford experiment
+chapter | أصغر من خطأ القياس | Smaller than the error of the measurement
+chapter | ما خطأ البوّابة؟ | What is the error of a gate?
+chapter | نكرّر البوّابة | We repeat the gate
+chapter | خطأ في جهة واحدة | An error in one direction
+chapter | بوّابات عشوائيّة | Random gates
+chapter | لماذا يكفي عدد واحد؟ | Why is one number enough?
+chapter | نقرأ التجارب | We read the experiments
+chapter | ما لا يقوله العدد | What the number does not tell
+chapter | هل تكفي أفضل البوّابات؟ | Are the best gates enough?
+chapter | نختبر الطريقة | We test the method
+chapter | ثلاث أفكار تبقى | Three ideas that stay

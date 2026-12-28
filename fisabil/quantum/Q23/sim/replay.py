@@ -1,4 +1,4 @@
-"""replay.py MEASURED.json OUT.json: the experiment of 2025 played again. (1) The two numbers from its 50 counts. (2) Two thousand invented experiments, shot by shot with the same lengths, to see how far chance moves the result."""
+"""replay.py MEASURED.json OUT.json: the experiment of 2025 played again. (1) The two numbers from its 50 counts. (2) Six hundred invented experiments, shot by shot with the same lengths, to see how far chance moves the result."""
 import json, sys
 import numpy as np
 from scipy.optimize import minimize
