@@ -4,7 +4,7 @@ import { K, M, A, put, line, arrow, dot, ring, arc, poly, alpha, lerp, cl, ss, l
 import { ball, blend, shade, view, grad, glow, arrow3, paint, film, electron, fount3, sheetIn, S3 } from '../../L16/scenes/kit.js'; import { lane, body, round, spotOn } from '../../engine/bar.js';
 export * from '../../L16/scenes/kit.js'; export { lane, body, wires, run, round, spotOn, dial, way, stream, WIRE, RIM, BODY, AT } from '../../engine/bar.js'; export { atom, bridge } from 'chain'; export { SIM };
 export const UP = '#ffffff', DN = '#ff9fc6', POS = K.y, NEG = '#6fa8e8', J_ = K.r, S_ = '#1fd1a7', LAW = K.g, HILL = '#b58a4e', INSIDE = '#2c5d73', STONE = '#8d9aa5', ink = '#22303a';      // arrow up, arrow down; C = +1, C = -1; magnet; turning bridges and shortcut; the law; hills; levels of the inside; stone
-setChain([A`الفيلم بالعكس`, A`نسختان متعاكستان`, A`السهم يختار المسار`, A`نخلط النسختين`, A`في المختبرات`]);
+setChain([A`عكس الزمن`, A`نسختان متعاكستان`, A`السهم يحدّد المسار`, A`نقرن النسختين`, A`في المختبرات`]);
 // ---------- an arrow in the plane of the board round its middle: th = angle from the vertical, clockwise ----------
 export const spin = (x, y, L, th, c, o = {}) => { const s = Math.sin(th), k = Math.cos(th); arrow(x - s * L / 2, y + k * L / 2, x + s * L / 2, y - k * L / 2, { c, w: o.w ?? L * .11, h: o.h ?? L * .32, a: o.a ?? 1 }); };
 // an electron with its arrow: up = 1 white and up, 0 pink and down; o.th = any angle of the arrow
