@@ -79,8 +79,8 @@
 307|With the letter alone, the gradient is q minus a vector that has a one at the letter that came, and zeros. If the letters of the text are drawn from p, the mean of this gradient is q minus p too. But it differs from example to example.
 308|And how much does it differ? Its variance is one minus the sum of the squares of the teacher's probabilities. We met this sum in the last lecture: the probability that two random samples agree on one letter.
 309|For our teacher this sum is close to one half. So the variance of the gradient in ordinary training is close to one half per letter. Training on the distribution does not add this variance.
-310|And we tried it. The student has ⟦S⟧ weights, and with it one million letters of text. Once it learns the letters themselves, once it learns our teacher's distribution over them. And a third time we give it new text at every step.
-311|⟦TEACH1⟧
+310|And we tried it. The student has three hundred and fifty thousand weights, and with it one million letters of text. Once it learns the letters themselves, once it learns our teacher's distribution over them. And a third time we give it new text at every step.
+311|After four thousand steps, the test loss from the letters was two and eight tenths of a bit per letter. With new text it was about one tenth lower. With the teacher's distribution it was sixteen hundredths lower. So the teacher's distribution on old text helped the student more than new text.
 312|In 2015, Geoffrey Hinton and his colleagues tried this on the digit reader. A small network that learned alone made mistakes on one hundred and forty-six images out of ten thousand.
 313|The same network learned from a teacher that makes sixty-seven mistakes, and it made only seventy-four.
 314|And they raised the temperature tau, which we saw in Lecture 25. The probabilities move closer together, and the student learns from the small probabilities too.
@@ -92,14 +92,14 @@
 404|This layer is called:
 405|And the whole construction is called:
 406|And the computing? It hardly changed, because each letter passes through one expert. The operations grew by less than one part in a hundred, and the weights became more than five times what they were.
-407|⟦MOE1⟧
+407|We tried it in a small model of two layers. The test loss fell from two point eight six to two point six four bits per letter, with almost the same number of operations.
 408|But this training has a problem. The expert that takes more letters at the start trains more, so its probability at the router grows, so it takes more. And one that takes no letters does not train.
 409|So we add to the loss a small term, called the penalty term. Each expert has two numbers: its share of the letters, small f, and its mean probability at the router, capital P. We multiply them, add up the products over all the experts, then multiply by their number.
 410|How does this term work? The share is a count of letters, so it has no derivative, and the gradient passes through the probability alone. And if the two numbers were equal for every expert, the term would be eight times the sum of the squares of the shares.
 411|The shares add up to one. So the sum of their squares is smallest when they are equal: one eighth for each expert. So the term pushes the router towards equal shares.
 412|This sum has a meaning we know: the probability that two letters go to the same expert. Its inverse is called the effective number of experts: eight if their shares are equal, and one if a single expert took all the letters.
-413|⟦MOE2⟧
-414|⟦MOE3⟧
+413|Without the penalty term, one expert in the first layer took almost all the letters. So the effective number is one, though there are eight experts.
+414|With the penalty term, the shares came close to each other, and the effective number became seven and seven tenths. This is the model whose loss we measured: two point six four. Without this term, it was two point seven one.
 415|Large models today are built this way. The model DeepSeek, version three, has six hundred and seventy-one billion parameters, and uses only thirty-seven billion of them for each token.
 416|But note: memory still holds all the experts. This way lowers the reading and the computing, not the size of the memory. That is why it is more useful in servers than in phones.
 501|What do we want now? The fourth way: to compute many letters with one reading, even when there is only one text.

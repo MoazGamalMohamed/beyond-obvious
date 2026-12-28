@@ -41,5 +41,9 @@ f_i the share of the letters of expert i, P_i its mean probability at the router
 | time of the layer, 1 letter | at least 4 N / W = 0.0178 s | 0.0182 s |
 | time of the layer, 16 letters | at least 0.0178 s (one reading for all) | 0.0345 s: 1.9 times the time for 16 times the operations |
 | time of the layer, 256 and 512 letters | at least 2 N m / F = 0.221 and 0.442 s | 0.215 and 0.428 s (F itself is known to 3%) |
-| TEACHER | | |
-| EXPERTS | | |
+| gradient of the student's scores from the teacher's distribution | q - p | equal to 2 x 10^-16 |
+| variance of the gradient that the letters add | 1 - sum p^2 = 0.5147 per letter (1000 random letters at every place) | 0.5144 |
+| test loss of the student after 4000 steps, bits per letter | none: a measurement | 2.80 from the letters, 2.69 with new text at every step, 2.64 from the teacher's distribution on the same letters (teacher: 2.00) |
+| operations per letter, dense and 8 experts | the router adds 2 x 64 x 8 x 2 = 2048 | 2.670 x 10^5 and 2.691 x 10^5 |
+| effective number of experts (layers 1, 2) | between 1 and 8; the penalty pushes to 8 | 7.7, 7.7 with the penalty; 1.0, 2.3 without it |
+| test loss after 6000 steps, bits per letter | none: a measurement | 2.86 dense, 2.64 experts with the penalty, 2.71 without it |

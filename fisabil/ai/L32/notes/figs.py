@@ -44,7 +44,7 @@ f, a = plt.subplots(figsize=(4.8, 3.5)); mm = np.geomspace(.7, 900, 400)
 a.plot(mm, np.minimum(F, 2 * Wb * mm / 4), c=O, lw=1.6, label=r'roofline, $\min(F,\;Wm/2)$')
 a.plot(m, ops, 'o', c=B, **PT, label=r'measured, $2Nm/t(m)$')
 a.axvline(R['ridge'], c=GR, ls=':', lw=1.2); a.text(R['ridge'] * 1.12, F * .05, r'$m^*=%s$' % NUM['roofRidge'], color=GR, fontsize=10)
-a.text(.05, .30, 'limited by\nthe memory', transform=a.transAxes, fontsize=9, color=K); a.text(.97, .93, 'limited by\nthe processor', transform=a.transAxes, fontsize=9, color=K, ha='right', va='top')
+a.text(.03, .62, 'limited by\nthe memory', transform=a.transAxes, fontsize=9, color=K); a.text(.97, .93, 'limited by\nthe processor', transform=a.transAxes, fontsize=9, color=K, ha='right', va='top')
 a.set(xscale='log', yscale='log', xlim=(.7, 900), ylim=(F / 60, F * 3), xlabel='letters served by one reading, $m$', ylabel='operations per second')
 top = a.secondary_xaxis('top', functions=(lambda v: v / 2, lambda v: 2 * v)); top.set_xlabel('arithmetic intensity $I=m/2$ (operations per byte)', fontsize=10)
 a.legend(loc='lower right'); save(f, 'roof')
@@ -106,7 +106,7 @@ a.plot(runs['hard'][:, 0], runs['hard'][:, 1], '-', c=O, label='from the letters
 a.plot(runs['soft'][:, 0], runs['soft'][:, 1], '-', c=B, label=r"from the teacher's $p$, the same letters")
 a.plot(runs['plenty'][:, 0], runs['plenty'][:, 1], '--', c=G, label='from the letters, fresh text every step')
 a.axhline(te['test'], c=GR, ls=':', lw=1.3, label='the teacher itself')
-lo = min(te['test'], *(runs[k][:, 1].min() for k in runs)); a.set(xlabel='training step', ylabel='test loss $S$ (bits per letter)', xlim=(0, runs['hard'][-1, 0]), ylim=(lo - .08, lo + .9)); a.legend(loc='upper right', fontsize=8.5); save(f, 'teach')
+lo = min(te['test'], *(runs[k][:, 1].min() for k in runs)); a.set(xlabel='training step', ylabel='test loss $S$ (bits per letter)', xlim=(0, runs['hard'][-1, 0]), ylim=(lo - .08, lo + 1.5)); a.legend(loc='lower left', bbox_to_anchor=(.0, .08), fontsize=8.5); save(f, 'teach')
 
 # ---------------------------------------------------------------- mixture of experts
 Ex = J('experts'); E = Ex['E']; d, e_, g_ = Ex['dense'], Ex['experts'], Ex['greedy']
@@ -123,7 +123,7 @@ a.legend(loc='upper right', fontsize=8.5); panel(a, '(a)', y=.12)
 xs = np.arange(1, E + 1); wdt = .38
 c.bar(xs - wdt / 2, e_['layers'][0]['share'], wdt, color=B, label='with the penalty'); c.bar(xs + wdt / 2, g_['layers'][0]['share'], wdt, color=O, label='no penalty')
 c.axhline(1 / E, c=K, ls=':', lw=1.2, label=r'equal share $1/E$'); c.set(xlabel='expert $i$ (first layer)', ylabel=r'share of the letters, $f_i$', xlim=(.4, E + .6), ylim=(0, 1.05 * max(max(e_['layers'][0]['share']), max(g_['layers'][0]['share'])) + .08))
-c.set_xticks(xs); c.xaxis.set_minor_locator(matplotlib.ticker.NullLocator()); c.legend(loc='upper right', fontsize=8.5); panel(c, '(b)'); save(f, 'experts')
+c.set_xticks(xs); c.xaxis.set_minor_locator(matplotlib.ticker.NullLocator()); c.legend(loc='upper center', fontsize=8.5); panel(c, '(b)'); save(f, 'experts')
 
 # ---------------------------------------------------------------- the draft and the check
 Dr = J('draft'); f, (a, c) = plt.subplots(2, 1, figsize=(4.8, 6.0), gridspec_kw=dict(hspace=.34))
@@ -136,11 +136,11 @@ for k, col, mk in (('small', O, 's'), ('mid', B, 'o')):
 a.plot([0, 8.3], [1, 1], ':', c=GR, lw=1.1); a.text(5.6, 1.06, 'no draft', color=GR, fontsize=9)
 a.set(xlim=(0, 8.3), ylim=(.8, None), xlabel=r'letters in a draft, $\gamma$', ylabel='letters per pass of the big model'); a.legend(loc='upper left', fontsize=8); panel(a, '(a)', x=.9, y=.12)
 X = Dr['exact']; Ns = np.array([r['N'] for r in X['rows']])
-for k, col, mk, lab in (('spec', B, 'o', 'speculative rule'), ('plain', G, '^', r'drawing from $p$ itself'), ('lazy', O, 's', 'lazy rule')):
+for k, col, mk, lab in (('spec', B, 'o', 'speculative rule'), ('plain', G, '^', r'drawing from $p$ itself'), ('lazy', O, 's', 'simpler rule')):
     c.plot(Ns, [r[k]['tv'] for r in X['rows']], mk + '-', c=col, **PT, lw=1, label=lab)
 c.plot(Ns, [r['floor'] for r in X['rows']], ':', c=K, lw=1.3, label='finite sample alone')
-c.axhline(X['lazy_tv'], c=O, ls='--', lw=1, label=r'lazy rule, exact distance')
-c.set(xscale='log', yscale='log', xlabel='number of draws', ylabel='distance from $p(x_1)\\,p(x_2|x_1)$', xlim=(Ns[0] / 1.6, Ns[-1] * 1.6)); c.legend(loc='lower left', fontsize=8.5); panel(c, '(b)', x=.9)
+c.axhline(X['lazy_tv'], c=O, ls='--', lw=1, label=r'simpler rule, exact distance')
+c.set(xscale='log', yscale='log', xlabel='number of draws', ylabel='distance from $p(x_1)\\,p(x_2|x_1)$', xlim=(Ns[0] / 1.6, Ns[-1] * 1.6)); c.legend(loc='lower left', fontsize=8.5); panel(c, '(b)', x=.9, y=.8)
 save(f, 'draft')
 last = X['rows'][-1]; put('lazyTV', '%.3f' % X['lazy_tv']); put('tvPQ', '%.2f' % X['tv_pq']); put('pSpec', '%.2f' % last['spec']['p']); put('pPlain', '%.2f' % last['plain']['p'])
 put('chiLazy', sci(last['lazy']['chi2'])); put('dofLazy', '%d' % last['lazy']['dof']); put('tvSpecLast', sci(last['spec']['tv'])); put('floorLast', sci(last['floor'])); put('startText', X['start'])
