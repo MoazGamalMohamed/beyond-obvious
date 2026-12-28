@@ -1,0 +1,71 @@
+% sketch.tex: the five drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{6B3FA0}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+\newcommand{\ket}[1]{|#1\rangle}
+% orthographic view of the unit sphere: point (x,y,z) -> screen, camera 20 degrees above the horizon, x to the lower left, y to the right
+\newcommand{\pt}[5]{\coordinate (#1) at ({#5*(-.5*(#2)+.866*(#3))},{#5*(-.296*(#2)-.171*(#3)+.940*(#4))});}
+% a circle about the axis z at the height h with the radius q, from the angle a to the angle b
+\newcommand{\ring}[6]{\draw[#1] plot[domain=#4:#5,samples=60] ({#6*#3*(-.5*cos(\x)+.866*sin(\x))},{#6*(#3*(-.296*cos(\x)-.171*sin(\x))+.940*(#2))});}
+\begin{document}
+% 1 the neutron interferometer: three plates cut from one crystal, a magnet on the lower way
+\begin{tikzpicture}
+\foreach \x/\n in {0/1,3.4/2,6.8/3} {\draw[K,fill=K!10] (\x,-1.75) rectangle (\x+.34,1.75); \draw[K!45,line width=.35pt] \foreach \y in {-1.6,-1.4,...,1.65} {(\x+.05,\y) -- (\x+.29,\y)}; \node[above] at (\x+.17,1.78) {\n};}
+\draw[->,B,line width=1.3pt] (-2.4,-1.05) -- (-1.1,-.4825); \draw[B,line width=1.3pt] (-1.1,-.4825) -- (.17,.07);
+\draw[B,line width=1.3pt] (.17,.07) -- (3.57,1.2) -- (6.97,.07); \draw[O,line width=1.3pt] (.17,.07) -- (3.57,-1.06) -- (6.97,.07);
+\draw[->,G,line width=1.3pt] (6.97,.07) -- (8.9,.72); \draw[->,G!55!K,line width=1.3pt] (6.97,.07) -- (8.9,-.58);
+\draw[K,fill=O!18] (4.45,-1.35) rectangle (5.95,.02); \node at (5.2,-.18) {$B$}; \draw[O,line width=1.3pt] (4.45,-.773) -- (5.95,-.273);
+\draw[->,K,line width=1.2pt] (4.72,-1.26) -- +(90:.36); \draw[->,K,line width=1.2pt] (5.08,-1.14) -- +(40:.36); \draw[->,K,line width=1.2pt] (5.5,-.86) -- +(-15:.36);
+\draw[K,fill=G!18] (8.95,.48) rectangle (9.75,.98); \draw[K,fill=K!12] (8.95,-.84) rectangle (9.75,-.34); \node[right] at (9.8,.73) {$P$}; \node[right] at (9.8,-.59) {$1-P$};
+\end{tikzpicture}
+% 2 the state vector on the board turns by omega = delta/2, the point on the sphere by delta
+\begin{tikzpicture}
+\begin{scope}
+\draw[->,K!55] (0,0) -- (3.3,0) node[right] {$\ket0$}; \draw[->,K!55] (0,0) -- (0,3.3) node[above] {$\ket1$}; \draw[K!40] (2.7,0) arc (0:90:2.7);
+\draw[->,K!55,line width=1.2pt] (0,0) -- (0:2.7); \draw[->,K,line width=1.7pt] (0,0) -- (35:2.7); \draw[->,P] (1.1,0) arc (0:35:1.1); \node[P] at (17:1.75) {$\omega=\frac\delta2$};
+\end{scope}
+\begin{scope}[shift={(7.6,1.3)}]
+\draw[K!45] (0,0) circle (1.75); \draw[->,K!55] (0,-2.1) -- (0,2.3) node[above] {$z$}; \fill (0,1.75) circle (.06) (0,-1.75) circle (.06); \node[left] at (-.05,1.98) {$\ket0$}; \node[left] at (-.05,-1.98) {$\ket1$};
+\draw[->,K!55,line width=1.2pt] (0,0) -- (0,1.75); \draw[->,K,line width=1.7pt] (0,0) -- (20:1.75); \draw[->,O] (0,.7) arc (90:20:.7); \node[O] at (55:1.02) {$\delta$}; \draw[->,O,line width=1.1pt] (80:1.98) arc (80:32:1.98);
+\end{scope}
+\end{tikzpicture}
+% 3 the Hadamard gate: half a turn about the axis in the middle between x and z (view along the axis y)
+\begin{tikzpicture}
+\draw[K!45] (0,0) circle (2); \draw[->,K!65] (0,-2.3) -- (0,2.6) node[above] {$z$}; \draw[->,K!65] (-2.3,0) -- (2.6,0) node[right] {$x$};
+\draw[P,line width=1.5pt] (225:2.45) -- (45:2.45); \node[P,right] at ($(45:2.45)+(.32,-.1)$) {$\vec n=\frac1{\sqrt2}(1,0,1)$}; \draw[->,P,line width=1.1pt] ($(45:2.25)+(135:.32)$) arc (135:-150:.32 and .14);
+\foreach \a/\l/\p in {90/\ket0/above left,0/\ket+/below right,270/\ket1/below left,180/\ket-/above left} {\fill (\a:2) circle (.07); \node[\p] at (\a:2) {$\l$};}
+\draw[<->,O,line width=1.2pt] (90:1.88) .. controls (.95,.95) .. (0:1.88); \draw[<->,B,line width=1.2pt] (270:1.88) .. controls (-.95,-.95) .. (180:1.88); \draw[P] (0:.55) arc (0:45:.55); \node[P] at (22:.92) {$45^\circ$};
+\end{tikzpicture}
+% 4 the vector d: axis and speed of the rotation
+\begin{tikzpicture}
+\begin{scope}
+\shade[inner color=white,outer color=B!16] (0,0) circle (2.1); \draw[K!50] (0,0) circle (2.1); \ring{K!35}{0}{1}{0}{360}{2.1}
+\pt{X}{1.45}{0}{0}{2.1}\pt{Y}{0}{1.32}{0}{2.1}\pt{Z}{0}{0}{1.28}{2.1} \draw[->,K!60] (0,0) -- (X) node[below left=-2pt] {$x$}; \draw[->,K!60] (0,0) -- (Y) node[right] {$y$}; \draw[->,K!60] (0,0) -- (Z) node[above] {$z$};
+\pt{D}{0}{.62}{.785}{2.1} \draw[->,P,line width=2pt] (0,0) -- (D) node[right=1pt] {$\vec d$};
+% the circle of r about d: centre c0 = cos(35) d, radius sin(35); two unit vectors across d: (1,0,0) and (0,.785,-.62)
+\draw[O,line width=1.2pt] plot[domain=0:360,samples=90,smooth cycle] ({2.1*(-.5*(.5736*cos(\x))+.866*(.5079+.4503*sin(\x)))},{2.1*(-.296*(.5736*cos(\x))-.171*(.5079+.4503*sin(\x))+.940*(.6430-.3556*sin(\x)))});
+\coordinate (R) at ({2.1*(-.5*(.5736*cos(100))+.866*(.5079+.4503*sin(100)))},{2.1*(-.296*(.5736*cos(100))-.171*(.5079+.4503*sin(100))+.940*(.6430-.3556*sin(100)))});
+\draw[->,O,line width=1.4pt] plot[domain=215:268,samples=20] ({2.1*(-.5*(.5736*cos(\x))+.866*(.5079+.4503*sin(\x)))},{2.1*(-.296*(.5736*cos(\x))-.171*(.5079+.4503*sin(\x))+.940*(.6430-.3556*sin(\x)))});
+\draw[->,K,line width=1.7pt] (0,0) -- (R); \node[below=2pt] at (R) {$\vec r$};
+\end{scope}
+\begin{scope}[shift={(5.2,-1.6)}]
+\draw[->,K!60] (0,0) -- (0,3.6) node[left] {$E$}; \draw[B,line width=1.8pt] (.5,.7) -- (2.3,.7) node[right] {$E_0,\ \ket0$}; \draw[O,line width=1.8pt] (.5,2.6) -- (2.3,2.6) node[right] {$E_1,\ \ket1$}; \draw[<->,K] (1.4,.78) -- (1.4,2.52) node[midway,right] {$hf_{01}$};
+\end{scope}
+\end{tikzpicture}
+% 5 the drive: in the laboratory the point goes round z many times on its way down; in the rotating frame it goes straight about x
+\begin{tikzpicture}
+\begin{scope}
+\shade[inner color=white,outer color=B!16] (0,0) circle (2.0); \draw[K!50] (0,0) circle (2.0); \ring{K!35}{0}{1}{0}{360}{2.0}
+\draw[O,line width=1pt] plot[domain=0:180,samples=700,smooth] ({2.0*sin(\x)*(-.5*cos(-90-14*\x)+.866*sin(-90-14*\x))},{2.0*(sin(\x)*(-.296*cos(-90-14*\x)-.171*sin(-90-14*\x))+.940*cos(\x))});
+\pt{Za}{0}{0}{1}{2.0}\pt{Zb}{0}{0}{-1}{2.0} \fill (Za) circle (.07) (Zb) circle (.07); \node[above] at (Za) {$\ket0$}; \node[below] at (Zb) {$\ket1$};
+\end{scope}
+\begin{scope}[shift={(5.9,0)}]
+\shade[inner color=white,outer color=B!16] (0,0) circle (2.0); \draw[K!50] (0,0) circle (2.0); \ring{K!35}{0}{1}{0}{360}{2.0}
+\pt{D}{.95}{0}{0}{2.0}\pt{X}{1.5}{0}{0}{2.0} \draw[->,K!60] (0,0) -- (X) node[below left=-2pt] {$x$}; \draw[->,P,line width=2pt] (0,0) -- (D) node[below right=-1pt] {$\vec d$};
+\draw[->,O,line width=1.4pt] plot[domain=0:172,samples=80,smooth] ({2.0*(-.866*sin(\x))},{2.0*(.171*sin(\x)+.940*cos(\x))});
+\pt{Za}{0}{0}{1}{2.0}\pt{Zb}{0}{0}{-1}{2.0} \fill (Za) circle (.07) (Zb) circle (.07); \node[above] at (Za) {$\ket0$}; \node[below] at (Zb) {$\ket1$};
+\end{scope}
+\end{tikzpicture}
+\end{document}
