@@ -1,0 +1,76 @@
+1|Welcome to the fifteenth problem session. Seven problems from Lectures 29 and 30.
+2|The method is the same: we write what we know, then what we want, then we solve, then we doubt the answer.
+3|We begin with the liquid that contains a third of a charge. We count its states as we count the riders of a bus. Then we ask: how near do two electrons come? What does the noise hide? And why does the circle grow although the field is strong?
+4|Then we turn to anyons. We put five quasiholes in one place. We draw the toric code on a cube. Then we calculate how many physical qubits one qubit needs.
+5|After each question, pause the video and try it on your own.
+101|Problem 1. A round bus has twelve seats and four riders. The condition: there are two empty seats, or more, between neighboring riders. In how many ways can they sit?
+102|We know that a seat here is a quantum state of the electron, in the lowest Landau level, on a torus. The condition keeps the electrons apart. So the number of ways is the number of ground states.
+103|Question: how many seats stay empty? And how do we share them between the riders?
+104|Eight, with two between neighboring riders. So we choose only the seat of the first rider. After three seats, the same arrangement returns. The answer is three ways.
+105|Question: and if we add one seat, so that there are thirteen?
+106|Thirteen ways! The extra seat goes into one gap, which now has three seats. And this gap can begin at any seat.
+107|The physical meaning: we added one quantum of flux. The long gap moves around the torus as if it were a particle with a charge of one third. This is
+9107|the quasihole.
+108|We ask the computer. We did not tell it about the bus. It calculated the energies of four electrons that repel one another on a torus. With twelve flux quanta: three states with zero energy. With thirteen: thirteen states.
+201|Problem 2. We choose one electron and measure the density of the other electrons around it. What is the shape of this density as we come close to it?
+202|We know the wave function. In the full level, we multiply by the difference between the positions of each two electrons. In Laughlin's function at one third, we multiply by the cube of this difference. The probability is the square of the function.
+203|Question: the distance is small, and we make it half of what it was. By what factor does the probability fall in each case?
+204|In the full level: the square of the distance, so four times. At one third: the exponent is six, so sixty-four times!
+205|Question: so around each electron there is a region where the density is lower. We add up all that is missing. How many electrons are missing?
+206|One! In both cases. We counted all the electrons except the one we chose. And the density of the liquid is uniform, so the electron is missing only around the chosen one.
+207|The physical meaning: the electron and what is missing around it are neutral together. The farther the electrons stay from one another, the lower the repulsion energy. Its name:
+9207|the exchange-correlation hole.
+208|We ask the computer. It chose the places of the electrons with random numbers, following the square of the function. Then it counted. It found the two exponents: about two and about six. The missing number is one, with an error of about four percent.
+301|Problem 3. We measured the noise of the current, and the slope gave two thirds of the electron charge. Is there a particle in the liquid with this charge?
+302|We know the rule of the rain. The charges arrive independently, at random moments. Their noise is two times the charge of a drop times the current. This is
+9302|shot noise.
+303|We try another possibility: half of the current is carried by electrons, and half by particles with a third of the charge. Question: what slope do we measure?
+304|The charges are independent, so we add the two noises. One half times one, plus one half times one third. The sum is two thirds!
+305|The physical meaning: the slope is an average charge. Each kind enters the average in proportion to the current that it carries. There is no single particle here with two thirds of the charge.
+306|Question: how do we tell the two possibilities apart in the laboratory?
+307|We change the voltage and the temperature. If the drops are of two kinds, their proportions change, and the slope changes. If they are of one kind, the slope stays at one value.
+308|We ask the computer. It chose random moments of arrival and changed the proportions of the two kinds. The slope moved from one third to one along a straight line. At one half: two thirds.
+401|Problem 4. The field is near ten tesla. In this field, an electron moves in a very small circle. But the laboratory found much larger circles. Why?
+402|We know that each electron takes two vortices with it. So it feels only what remains: the whole field, minus two flux quanta for each electron. Its name:
+9402|the composite fermion.
+403|The electron density here makes the two flux quanta equal to about ten tesla. Question: the field is ten and a half. How much remains? And by what factor does the circle grow?
+404|Half a tesla remains. The radius is proportional to one over the field. So the circle is about twenty times larger: its radius is a sixth of a micrometer.
+405|Question: we lower the field a little, to nine and a half. In which direction does the composite fermion turn?
+406|In the opposite direction! Nine and a half minus ten is minus one half. And the field in the laboratory did not change its direction.
+407|The physical meaning: what turns here is not an electron alone, but an electron with two vortices. The circles that the laboratory saw in 1993 are evidence of that.
+408|We ask the computer. It followed a particle at this density step by step, once in the whole field and once in what remains of it. It found the two circles, and their ratio is about twenty.
+501|Problem 5. At one fifth, the charge of a quasihole is one fifth. We put five of them in one place. What is this cluster: a boson, a fermion, or something between them?
+502|We know the exchange angle of two quasiholes: pi over five. So each of them is
+9502|an anyon.
+503|Question: we exchange two clusters, and each contains two quasiholes. How many times is this angle added?
+504|Four times. Each one of the first cluster is exchanged with each one of the second. If the number is n, the angle is n squared times pi over five.
+505|Question: let n be five. What is the angle? And what is the particle?
+506|Twenty-five over five: five pi. We remove two full turns, and pi remains. So it is a fermion!
+507|The physical meaning: five fifths together mean that one whole electron is missing. The electron is a fermion. So the sign minus one must come back. If it did not, our calculation would be wrong.
+508|We ask the computer. It put the cluster at the center and counted how many electrons are missing around it. It found about one fifth for each quasihole. From this number it calculated the angle. The points fell on the curve of n squared.
+601|Problem 6. We drew the toric code and found four ground states. Today we draw the same code on the surface of a cube. How many states do we find?
+9601|The toric code.
+602|We know the rules. A qubit on every edge. A condition for every corner, and a condition for every square. And each independent condition divides the number of states by two.
+603|Question: the cube has twelve edges, eight corners and six squares. How many independent conditions are there?
+604|Twelve, and not fourteen. Every edge has two ends, so the product of all the corner conditions is one. The last condition adds nothing. The same holds for the last square.
+605|Twelve qubits and twelve conditions. So only one ground state remains!
+606|Question: we build from cubes a surface with one hole, then a surface with two holes. How many states does each have?
+607|Four, then sixteen. Each hole adds two qubits that no condition fixes, so we multiply the number by four. The name of this:
+9607|topological degeneracy.
+608|The physical meaning: every loop on the cube can shrink to a point. A loop that goes around a hole cannot. These loops are what distinguishes the states.
+609|We ask the computer. It wrote the conditions for three surfaces and counted the independent ones. It found one, four, and sixteen. Then it calculated the energies of the cube. It found one ground state, with a gap above it.
+701|Problem 7 comes from the laboratory. In 2024, the Google team published the results of a surface code of width seven.
+9701|The surface code.
+702|In each cycle of correction, the probability of an error is a little more than one in a thousand. Each time the width grows by two, the error is divided by about two and a tenth. We want less than one in a million.
+703|That is, we want an error about 1,400 times smaller. Question: how many times do we increase the width?
+704|Nine times are not enough, and ten are. Each time we add two. So the width is seven plus twenty: twenty-seven.
+705|Question: the number of physical qubits is twice the square of the width, minus one. How many do we need?
+706|One thousand four hundred and fifty-seven. And all of them keep one qubit!
+707|The physical meaning: the qubits grow with the square of the width, and the error falls exponentially. The number of qubits grew fifteen times, and the error became about two thousand times smaller. The condition is that we are below the threshold.
+708|We ask the computer. It took a model simpler than the device: the qubits flip at random, then we repair with the smallest number of changes. From three to five, then to seven: the error was divided by almost the same number.
+801|Seven problems. What do we take with us? Three habits.
+802|First: we turn the question into counting. We counted the seats, we counted what is missing around the electron, and we counted the independent conditions.
+803|Second: we ask what lies behind the number that we measure. Two thirds of the charge was an average. And the field that we measured is not the one that turns the particle.
+804|Third: we test the rule in a case whose answer we know. Five fifths must be a fermion, and on the torus we must find four states.
+805|In the files of the two lectures there are thirteen more problems, with their solutions.
+806|The next session is the last: fractions without a field, and the waves of the ocean. Try, make mistakes, then try again.
