@@ -1,12 +1,12 @@
-// kit.js: Lecture 4's logic chain, its colours (curve and concentration = blue, step h = orange, slope and gradient = gold, what goes down = green, the rest = violet, first knob = red, second = green as in Lecture 3) and the drawings its pages share
+// kit.js: Lecture 4's logic chain, its colours (curve and concentration = blue, step h = orange, slope and gradient = gold, what goes down = green, the rest = violet, first parameter = red, second = green as in Lecture 3) and the drawings its pages share
 import * as B from 'board'; import { setChain, wr, pop, fade } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, rrect, poly, alpha, group, lerp, cl, TAU, PI, num, clip } from 'board'; import SIM from 'sim';
 export * from 'kit'; export { SIM };
 export { RL, GL, BL, WG, YES, NO, BAD, OK, DARK, PAPER, INK, w, linT, digit, wmap, ref } from '../../L02/scenes/kit.js';
 export { person, say, neuron } from '../../L01/scenes/kit.js';
 export const X = 1850;
-setChain([A`المشتقّة`, A`أين الأسفل؟`, A`التدرّج`, A`حاسّة البكتيريا`, A`عَصَبون ينزل`]);
+setChain([A`المشتقّة`, A`القيمة الصغرى`, A`التدرّج`, A`الانجذاب الكيميائيّ`, A`عَصَبون يتعلّم`]);
 export const CU = K.c, ST = K.o, SL = K.y, DN = K.g, RE = K.p;
-// ---------- a table of numbers in brackets. R = rows; an entry is a number, a writing, or [either, colour]. Colours of columns: o.cc. Returns the places of its cells
+// ---------- a matrix: numbers in brackets. R = rows; an entry is a number, a writing, or [either, colour]. Colours of columns: o.cc. Returns the places of its cells
 export const mat = (x, y, R, z = 90, o = {}) => {
   const m = R.length, n = R[0].length, cw = o.cw ?? z * 1.3, rh = o.rh ?? z * 1.16, W = cw * n + z * .12, H = rh * m, p = o.p ?? 1, c = o.c || K.w, X0 = j => x + (j - (n - 1) / 2) * cw, Y0 = i => y + (i - (m - 1) / 2) * rh, G = { X: X0, Y: Y0, W, H, l: x - W / 2, r: x + W / 2, t: y - H / 2, b: y + H / 2, cw, rh }; if (p <= 0) return G;
   (o.hr || []).forEach((a, i) => a > 0 && rrect(G.l + 6, Y0(i) - rh / 2 + 5, W - 12, rh - 10, 14, B.rgba(o.hc || K.y, .22 * cl(a)))); (o.hk || []).forEach((a, j) => a > 0 && rrect(X0(j) - cw / 2 + 5, G.t + 4, cw - 10, H - 8, 14, B.rgba((o.cc && o.cc[j]) || K.y, .22 * cl(a))));

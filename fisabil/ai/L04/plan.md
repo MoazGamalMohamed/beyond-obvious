@@ -1,15 +1,15 @@
-# Lecture 4: «المشتقّة والتدرّج: أين الأسفل؟» (derivatives and gradients)
+# Lecture 4: «المشتقّة والتدرّج: كيف نجد القيمة الصغرى؟» (derivatives and gradients)
 
-Question: how does a cell without eyes find food, and a machine with 785 parameters find fewer mistakes? Both know only the slope where they stand. Three parts: how much does the output change, where is the steepest descent, how does the bacterium know it?
+Question: how does a cell without eyes find food, and which of the 785 parameters of a neuron do we change to make its error smaller? In both cases only the rate of change at the present point is known. Three parts: how much does the output change, in which direction is the change fastest, how does the bacterium find it?
 
-Chain (head of every page): المشتقّة ← أين الأسفل؟ ← التدرّج ← حاسّة البكتيريا ← عَصَبون ينزل
+Chain (head of every page): المشتقّة ← القيمة الصغرى ← التدرّج ← الانجذاب الكيميائيّ ← عَصَبون يتعلّم
 
 Steps
-1. Derivative. Function, rate of change of the square at 3, limit in words, magnifier: a smooth curve is a line from close up; new = old + derivative times step + remainder; sum, product, chain rule = product of the tables of Lecture 3.
-2. Down. Against the slope; proof that a small step goes down; zero slope at the bottom (and on a hill); the computer's best step; two-sided checker.
-3. Gradient. Partial derivatives, change = gradient dot step, slope in a direction = |gradient| cos, three results, map with contour lines, the arrow does not point to the valley, Cauchy 1847.
-4. Bacterium. dc/dt = gradient dot velocity: time instead of space; run or tumble; the trick explained; 400 cells; why pure chance fails with many parameters.
-5. A neuron goes down. Mistakes are a staircase; squared error; gradient = twice the difference times the picture; one step by hand; 12000 pictures; the checker; 50 steps against chance; too large a step.
+1. Derivative. Function, rate of change of the square at 3, limit in words, magnifier: the curve comes close to its tangent line; new = old + derivative times step + remainder (linear approximation); sum, product, chain rule = product of the matrices of Lecture 3.
+2. Minimum. Step against the sign of the derivative; proof that a small enough step makes the function smaller; derivative zero at a minimum (and at a maximum); local minimum; the best step for a computer; central difference.
+3. Gradient. Partial derivatives, change = gradient dot step, directional derivative = |gradient| cos, three results, map with contour lines, minus the gradient does not point to the minimum, Cauchy 1847.
+4. Bacterium. dc/dt = gradient dot velocity: time instead of space; run or tumble; the experiment explained; 400 cells; why random search fails with many parameters.
+5. A neuron learns. The number of mistakes is a step function; mean squared error; gradient = twice the difference times the vector of the picture; one step by hand; 12000 pictures; the gradient check; 50 steps against random search; a learning rate too large.
 
 | Line | Said | Source |
 |---|---|---|
@@ -25,6 +25,6 @@ Steps
 | 511-514 | 12000 pictures; 1570 and 2; 12 digits; 1 to .16, .89; 96 % of 2000 | learn.py |
 | 516 | 3 to 3.96 | slope.py |
 
-Our choices: the cell's rule is a straight line in the slope (rate = L0 (1 - q s), q = 0.8), stronger than in a weak natural gradient; the height maps are drawings; the staircase of mistakes is a sketch.
+Our choices: the cell's rule is a straight line in the slope (rate = L0 (1 - q s), q = 0.8), stronger than in a weak natural gradient; the height maps are drawings; the step function of the mistakes is a sketch.
 
-Do not claim: that the arrow points to the valley; that zero slope means the lowest place; that descent always ends at the deepest valley; that the bacterium walks along the gradient (it only lengthens good runs); that Macnab and Koshland used E. coli; that a smaller step h is always better in a computer; that chance never learns (after 1000 steps it reaches 0.27).
+Do not claim: that minus the gradient points to the minimum; that a zero derivative means a minimum; that gradient descent always ends at the smallest value; that the bacterium walks along the gradient (it only lengthens good runs); that Macnab and Koshland used E. coli; that a smaller step h is always better in a computer; that chance never learns (after 1000 steps it reaches 0.27).
