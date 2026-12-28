@@ -1,0 +1,118 @@
+@S0 A plateau at one third
+001|In 1982, Daniel Tsui and two colleagues published a measurement of the Hall resistance in a chip of gallium arsenide. Their question was: what happens when there are more flux quanta than electrons?
+002|At about two kelvin they saw the plateaus that we know, with whole numbers. Then they cooled the chip below half a kelvin. A new plateau appeared at fifteen tesla. Its resistance is three times the one that Klitzing measured.
+003|So the number that we read from this plateau is one third! And in Lecture 13 we proved that this number can only be whole. Was the proof wrong?
+004|The proof is right. But it began with an assumption: every electron moves alone, as if the other electrons were not there. Today we drop this assumption. The electrons repel each other, and from this repulsion alone comes the plateau at one third.
+005|What they measured is called the fractional quantum Hall effect. Tsui, Stormer and Laughlin received the Nobel Prize for it in 1998.
+9005|The fractional quantum Hall effect.
+006|The road has five steps. We ask first: what decides where the electrons are, in a level that is mostly empty? Then we write the wave function that Laughlin wrote. Then we add one flux quantum, and a third of a charge appears. Then we measure this third in the laboratory. Then we learn why other fractions appear, and why there is no plateau at one half.
+@S1 All the seats at one energy
+101|What do we want now? We want to know what decides where the electrons are, when the Landau level is filled to one third.
+102|From Lecture 11: in a strong field the electrons gather in one energy level. It has one seat, that is one quantum state, for every flux quantum that crosses the sheet. The filling factor is the number of electrons over the number of seats. Today it is one third.
+103|Imagine a bus with twelve seats and four passengers. All the seats have the same price. In how many ways can they sit? Four hundred and ninety-five, and the price prefers none of them.
+104|But every passenger keeps away from the others. So only a few ways are left: two empty seats between each passenger and the next. The electrons keep apart too, because they repel each other.
+105|Here is what makes the problem hard. For ten electrons and thirty seats there are thirty million arrangements, all with one energy! So we cannot say: solve the problem without the repulsion, then add it as a small correction. Without the repulsion there is no single solution to start from.
+106|How large is the energy of the repulsion? At fifteen tesla, about seventeen millielectronvolts. The next level is higher by twenty-six. So we shall assume that the electrons stay in the first level. This approximation is good, but not perfect.
+107|Now we write the shape of a seat. We gather the two coordinates of the electron in one complex number: z equals x plus i y, measured in magnetic lengths. Seat number m is z to the power m, times a function that falls off far from the centre.
+108|Its physical meaning: this seat is a ring. The larger m, the wider the ring. When we go once round the centre, the phase of the wave turns m times. It is the winding number of Lecture 1!
+109|Now we take two electrons. Their centre does not matter, only where one is relative to the other. So we do the same with their difference: z one minus z two, to the power m.
+110|Here the exponent is always odd. When we exchange two electrons, the wave function must change its sign. This is the Pauli principle for electrons. The difference changes its sign, so m must be one, or three, or five.
+111|What differs between them is the distance. If the exponent is one, the two electrons are near: about three magnetic lengths apart. If it is three, they are four apart. So each exponent has its own energy of repulsion, and the largest belongs to the exponent one.
+112|So the whole repulsion, inside this level, is a short list of numbers: an energy for the exponent one, an energy for three, an energy for five. Duncan Haldane wrote it in 1983.
+9112|Haldane pseudopotentials.
+113|A question: two electrons in this level, with their spins in the same direction. Can their difference stand to the power two?
+114|No. An even exponent does not change the sign under exchange. And it is the strong field that put all the spins in one direction.
+115|The problem has become clearer. The largest energy belongs to the exponent one. Is there a wave function in which no pair at all has the exponent one?
+@S2 A wave function in one line
+201|What do we want now? We want a wave function for all the electrons in which every pair stays apart.
+202|We hold all the electrons fixed except one, and move it alone. As a function of its position, the wave function is a polynomial. It has zeros: places where it vanishes, so this electron is never found there.
+203|How many zeros does it have? As many as its highest exponent, and that is the number of flux quanta. At one third there are three zeros for each of the other electrons. The Pauli principle puts one of them on that electron. Where are the other two?
+204|When the whole level is full, nothing is left to choose. There is one zero for each of the other electrons. The wave function is the product of all the differences, every pair once.
+205|In 1983 Robert Laughlin proposed that all three zeros sit on the other electron. He wrote the same product, and raised every difference to the power three.
+9205|The Laughlin wave function.
+206|Its physical meaning: if two electrons come together to half their distance, the probability falls sixty-four times. So around every electron there is a region almost empty of others. And this function has no parameter to adjust!
+207|Let us count its seats. Each electron has a difference with each of the others, and the exponent is three. So its highest exponent is about three times the number of electrons. That is three seats for each electron. This is the one third.
+208|Here the proof is short. Suppose the list has a single energy, the energy of the exponent one. In the Laughlin function the exponent of every pair is three or more, so its energy is zero. The energy of repulsion is never negative. So there is no lower energy, and this is exactly the ground state.
+209|But the real repulsion also has the energies of the exponents three, five and above. So the Laughlin function is not its exact solution. Is it near to the solution?
+210|We ask the computer. We put eight electrons on a sphere, with a magnetic monopole at its centre, like the one in the lecture on Weyl points. The program knows one thing: the electrons repel each other by Coulomb's law. We do not tell it about the Laughlin function.
+211|These are its energies. One ground state, and a gap above it! Then we compared this state with the Laughlin function. The overlap is more than ninety-nine per cent. A function with no parameters, that Laughlin wrote in one line!
+212|This answers our first puzzle. What opened the gap? The repulsion. All the gaps that protected our numbers until today could be calculated for one electron. This one appears only when the electrons repel each other.
+213|And what is this state? It is not a crystal, because its density is the same everywhere. It is a liquid. To compress it we need the energy of the gap. So it is an incompressible liquid.
+9213|An incompressible quantum liquid.
+214|From the gap to the plateau the road is that of Lecture 12. If we add a little charge, the impurities localise it, and the Hall current does not change. But what is this charge that we add?
+@S3 A hole that carries a third
+301|What do we want now? We want to add one flux quantum to this liquid, and calculate how much charge moves.
+302|We make a small hole in the sheet and put a thin coil in it, as we did in the Laughlin ring. We raise the flux in the coil slowly, from zero to one flux quantum.
+303|Faraday's law says: a changing flux makes an electric field that circles the coil. The Hall effect says: the current is perpendicular to this field. So it flows from the centre to the rim.
+304|We add up the whole current. The charge that went out equals the Hall conductivity times the flux quantum. The conductivity is one third of the charge squared over the Planck constant. The flux quantum is the Planck constant over the charge. What is left: a third of a charge!
+305|And what do we do with the coil? A whole flux quantum turns the phase by one full turn. The electrons do not feel it, as we learned in Lecture 6. It is as if the coil were not there. And the lack that stayed around the centre is a true state of the sheet itself.
+306|It is called a quasihole. It is not a particle that we added. It is a local lack in the density of the liquid, which moves like a particle with a third of a charge.
+9306|A quasihole.
+307|The Laughlin function says it in another way. We put a new zero at one point, for all the electrons together. We put a second one, then a third, at the same point. Three zeros are what surrounds every electron. So it is as if we had taken an electron from this point!
+308|So three quasiholes equal one missing electron. They are identical, so each has one third. This second proof uses no field and no current.
+309|We test it by counting. The square of the Laughlin function is a probability. Laughlin noticed that it has a form that we know: charges that repel each other, on a plane, at a fixed temperature. Such matter is called a plasma.
+310|So we move fifty electrons by random numbers, with this probability. Then we put the new zero at the centre, and count: how many electrons are missing inside each circle?
+311|After a short distance the number settles: one third. With two zeros, two thirds. When we repeat the calculation with a full level, the lack is one whole electron.
+312|A question: another plateau appeared when one fifth of the level was filled. What is the charge of the quasihole there?
+313|One fifth. The differences stand to the power five, so five zeros equal an electron. And notice: no electron was split. The total charge of the sheet stays a whole number, and what is missing at the centre has been added at the edge.
+314|Back to the bus, to see the third with our own eyes. A passenger, then two empty seats. This arrangement has three forms: it begins at the first seat, or the second, or the third. This is the state of the sheet when we roll it into a thin cylinder.
+315|Between one form and the next we put one extra empty seat. We do so in three places. Three extra seats would have been enough for one electron. So a third of an electron is missing at each of the three places. We saw something like it in the chain: the soliton, with half a charge around it.
+316|Now back to the proof of the whole numbers. It needed a condition that we did not stop at: a single ground state, which returns to itself when we add a flux quantum. Here, on the torus, there are three states. A flux quantum takes the first to the second, and then to the third.
+317|So it returns to the start only after three flux quanta. In this whole cycle one whole charge crosses. So each flux quantum carries a third of a charge. The old proof has not fallen. The whole number is there, but it belongs to the three states together!
+@S4 How do we measure the third?
+401|What do we want now? We want to measure the charge of what carries the current. The plateau is not enough: it says how much charge has passed, and not in what pieces.
+402|Listen to the rain on a tin roof. Large drops make a broken sound. A drizzle sounds smooth, even if the same amount of water falls. So from the sound we know the size of the drop.
+403|Now by calculation. Each drop arrives independently of the others. If the mean number of drops is N, the variance is N too. This is the Poisson distribution, and its proof is in the file of the lecture.
+404|Here the drop is a charge that we call q. We find that the noise of the current is two q times the current. Twice the current gives twice the noise. And the slope is the charge of the drop! It is called shot noise.
+9404|Shot noise.
+405|Where do we find the drops? We narrow the sheet with two electrodes until its two edges come close. Then a small current passes from one edge to the other by tunnelling. It crosses the liquid itself, so a single quasiparticle can pass.
+406|In 1997 two groups measured this noise: one at the Weizmann Institute, and one at Saclay near Paris. The temperature was below one fifth of a kelvin.
+407|These are the points of Saclay, which we read off the fourth figure of their paper. And these are two lines: one for a whole charge, and one for a third. The points lie on the line of the third!
+408|Why does the line begin as a curve? Because heat makes the drops cross in both directions. At zero there is no current, and yet there is noise. The slope appears when the energy of the voltage is larger than the thermal energy.
+409|We test the formula with the computer. We let drops fall by random numbers, in both directions. We add them up and calculate the variance. Then we make the drop one third, and repeat.
+410|The slope falls to one third. Then we went back to the points of Saclay, left the charge unknown, and searched for the best line. One third came out, and the error of this value is four per cent.
+411|A question: let us make the charge one third, and keep the current as it is. What does the number of drops become? And why is the noise smaller, then?
+412|The number becomes three times larger, so the variance is three times larger. But the charge enters squared, and the square of a third is a ninth. Three over nine: one third.
+413|There are different ways to measure. In a paper published in 2026, a small empty island was made inside the liquid, in two layers of graphene. Its charge changed in steps. When the filling factor was one and a third, the step was a third of a charge.
+414|We know now that the third is real. But the Laughlin function explains one third and one fifth. In the laboratory two fifths and three sevenths appeared too. Where do they come from?
+@S5 The family of fractions
+501|What do we want now? We want one rule that gives the fractions that appear, and says why no plateau appears at one half.
+502|Look at the list. One third, then two fifths, then three sevenths, then four ninths. From the other side: two thirds, then three fifths, then four sevenths. The two lists come nearer to one half.
+503|In 1989 Jainendra Jain looked at the Laughlin function and wrote the exponent three as one plus two. So the cube of the difference is the difference times the square of the difference.
+504|The first part we know: it is a full Landau level! The second part puts two zeros on every electron. Around every zero the phase turns once. So it is a vortex.
+505|Let us take the electron with its two vortices as one particle. It is called a composite fermion.
+9505|The composite fermion.
+506|How does the field act on this particle? When it goes round another one, the two vortices add two turns to its phase. The field turns the phase the opposite way. So each of the particles cancels two flux quanta.
+507|So the field that acts on the composite fermions is the whole field, minus two flux quanta for every electron. At one third there were three quanta for each electron. One is left. So their first level is full!
+508|If the composite fermions fill two levels, each of them has half a quantum. We add the two: two quanta and a half. The filling factor is the inverse of this: two fifths! With three levels, three sevenths. This is the list.
+509|This means a great deal. The electrons repel each other strongly, and behave as if they were composite fermions that hardly repel each other. The fractional plateau of the electrons is an integer plateau of the composite fermions.
+510|We test this with the computer. We solve the problem of the repulsion from its beginning, for six electrons, then seven, then eight, and change the flux each time. Then we ask: does the angular momentum of the ground state equal what Jain's rule says?
+511|When the levels are full, or have one particle more or one less, the rule is right in all the cases: seventeen. When there is more than one extra, it is wrong in most of them. Between the composite fermions there is a repulsion that we have not counted here.
+512|Now to one half. Two quanta for each electron. We subtract two, and zero is left! So on average no field acts on the composite fermions. And the field in the laboratory is ten tesla! So they fill the states up to a Fermi level, as in a metal. There is no gap, so there is no plateau.
+513|Halperin, Lee and Read explained this in 1993. In the same year an experiment measured the paths of the current near one half. They were large circles, with the radius that follows from the field that is left, and not from the whole field.
+514|A question: at three sevenths, how many flux quanta are there for each electron? And how much of it is left for the composite fermion?
+515|Seven over three, that is two and a third. We subtract two, and a third of a quantum is left. So three levels are full.
+516|This liquid also vibrates. Around every electron there is a round empty region. If we give it energy, it becomes an oval that rotates. A gravitational wave changes the shape of a circle in this way, so this vibration was named a chiral graviton. It was observed with light in 2024: at one third it rotates in one direction only.
+517|One fraction is left that does not enter the list: five halves, and it has a plateau. The proposed explanation is that the composite fermions form pairs, as in the superconductor that has Majorana modes.
+518|So the one rule gave us three things. If the levels are full, a plateau appears at a fraction. If the field that is left is zero, there is no plateau. And if the fermions gather in pairs, the plateau of five halves appears.
+@S6 The whole board
+601|Now we look at the whole board.
+602|When all the seats have one energy, the repulsion alone decides the ground state. Remember the bus.
+603|The Laughlin function puts three zeros on every electron. So every pair stays apart, and a gap appears.
+604|One flux quantum pushes out a third of a charge. Three quanta push out a whole electron.
+605|The noise says how large the charge of the drop is. It said: one third. Remember the rain.
+606|A composite fermion is an electron with two vortices. Each fraction of the list has its number of full levels.
+607|The whole idea in one sentence: when electrons with equal seats repel each other, they make a liquid with a gap, and what moves in it carries a part of the charge of the electron.
+608|Now the ledger of debts. We crossed out an old one, from Lecture 11: what happens if only a third of the level is filled, and the electrons repel each other?
+609|One debt is left from the lecture on braids: where do we find a particle that is neither a boson nor a fermion?
+610|Answer from memory. Why is the exponent of the difference between two electrons odd?
+611|Because exchanging them changes the sign of the difference, and it must change the sign of the wave function.
+612|And where did the third go that was missing at the centre?
+613|To the edge. The total charge of the sheet does not change, and stays a whole number.
+614|And why is there no plateau at one half?
+615|Because the field that is left for the composite fermions is zero. So there are no levels and no gap.
+616|Six papers today. The first has the plateau of one third. The second has the Laughlin function. The third, by Haldane, has the sphere and the list of energies.
+617|The fourth is on the noise of the third at Saclay. The fifth, by Jain, has the composite fermion. The sixth is on the island in graphene, and anyone can read it.
+618|With the lecture comes its file: all the proofs, the simulations, and the problems with their solutions.
+619|We end with a riddle. Take one quasihole and lead it once all the way round another. If it were a boson or a fermion, the wave function would return as it was. But here it does not!
+620|What is this particle, then? And why can it exist only in a flat world? We answer when we next meet. Until then!

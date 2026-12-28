@@ -1,6 +1,6 @@
 # Lecture 28: when the crystal protects topology (code)
 
-One command makes every number, every figure and the written notes, in TIME_HERE on an ordinary computer:
+One command makes every number, every figure and the written notes, in about two minutes on an ordinary computer:
 
     python run_all.py out
 
