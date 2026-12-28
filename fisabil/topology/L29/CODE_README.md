@@ -1,6 +1,6 @@
 # Lecture 29: a third of an electron (code)
 
-One command makes every number, every figure and the written notes, in TIME_HERE on an ordinary computer:
+One command makes every number, every figure and the written notes, in about four minutes on an ordinary computer:
 
     python run_all.py out
 
