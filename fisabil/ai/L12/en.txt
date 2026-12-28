@@ -1,87 +1,89 @@
-1|At the end of the last lecture we stopped in front of an obstacle. A small network with twenty-five thousand parameters, and we do not know how to teach it at a cost we can afford.
-51|A parameter is a number that the network changes when it learns.
-2|Imagine it as a machine of levers and wires. On one side there are arms: the parameters. On the other side there is a single pointer that reads the loss.
-3|We want to know how much each parameter moves this pointer. So we push the first a little, and look. Then the second. Then the third. A thousand steps like this take two weeks!
-4|But what if we took hold of the pointer itself, and pulled it once?
-5|All the arms are pushed at the same moment! The arm that has a large effect is pushed with a large force, and the one that has a small effect with a small force.
-6|One pull, instead of twenty-five thousand pushes. Today we make this pull out of numbers.
-7|You will see the two weeks become less than a minute. And this is the idea by which every large model that talks to you today learns.
-8|So we have three questions. How does a small effect travel along a long chain?
-9|Why is it so much cheaper to come back from the end?
-10|And where is the cost? Nothing is free.
-101|What do we want now? To follow a small change through a chain, from its beginning to its end.
-102|Three levers, one after the other. The first doubles the motion: we push its end by one millimetre, and the other end moves two.
-103|The second multiplies by three. The third takes one half. How far does the pointer move?
-104|Two times three times one half: three millimetres. Effects in a chain are not added. They are multiplied.
-105|And every smooth function, seen from close enough, is a lever. Its slope is its ratio: how much the output moves when the input moves a little.
-106|Let us write it. The weight moves the sum, and the sum moves the loss. So the derivative of the loss with respect to the weight is its derivative with respect to the sum, times the derivative of the sum with respect to the weight. This is the chain rule.
-107|We read each term. The first: how much the loss grows for each small increase of the sum. The second: how much the sum grows for each small increase of the weight. And this is the input itself!
-108|We try it. The input is three and the weight is one, so the sum is three. The loss is half the square of the sum. The first derivative is three, the second is three. The answer is nine.
-109|And we test it with the definition. We raise the weight by one hundredth. The loss rises by about nine hundredths. Correct!
-110|And if the road splits? A parameter moves two neurons, and both of them move the loss. Two effects arrive together, so we add them.
-111|The whole rule is one sentence: multiply along the path, and add over all paths.
-112|But count the paths! Ten layers, a hundred neurons in each. From the first to the last: a hundred billion billion paths.
-113|No computer walks them all. We need a trick.
-201|What do we want now? To add over all the paths without walking them.
-202|Look at one neuron. Thousands of paths enter it. But from here to the end they all continue along the same paths. Why compute these again every time?
-203|So we write one number beside it: how much does the loss rise if its sum rises a little? We call it the sensitivity of the neuron, and its symbol is delta.
-204|We begin at the end, because delta is known there. Then we go back. Every neuron takes from the neurons that come after it the delta of each one, and the weight of the wire that joins them.
-205|It multiplies each delta by the weight of its wire, and adds. Then it multiplies by the derivative of its own activation function. It needs nothing beyond the next layer.
-206|So we cross every wire once. About a hundred thousand wires, instead of a hundred billion billion paths!
-207|Why not start from the beginning? We can. We choose a parameter and follow its effect to the end. Then we know its derivative alone. And we repeat for the second.
-208|But at the end there is one number: the loss. One backward pass from it, and we know its derivative with respect to every parameter.
-209|Matrices say the same thing. From the loss we begin with a row of numbers, which is a vector.
-259|We multiply it by a matrix, then by a matrix, then by a matrix. And from whichever end we begin to multiply, the result is the same.
-210|But the cost is not the same! A vector times a matrix stays a vector. A matrix times a matrix is a whole matrix.
-211|Ten matrices with a million numbers in each. From the side of the loss: ten million multiplications. From the other side: nine billion!
-212|A question. If it were the other way round, one parameter and a thousand outputs, from which end would we begin?
-213|From the side of the parameter. We always begin at the end that has fewer numbers. And learning is lucky: its parameters are many, and its loss is one number.
-301|What do we want now? To do it once by hand, with all its numbers.
-302|We return to the network of the stairs. But somebody made a mistake in one weight: minus one instead of minus two.
-303|Both switches are up. We walk forward. The first says two, the second says one. Two minus one: one. Light! And the right answer is dark.
-304|The loss is half the square of the difference. Here it is one half. Now we go back.
-305|The last delta: what we said, minus what is right. One. In Lecture 9 the same form came out of another loss.
-306|We cross the two wires backwards. The first has weight one, so one reaches it. The second has weight minus one, so minus one reaches it.
-307|Then we multiply by the derivative of the activation function. An active neuron has derivative one, so delta passes as it is. An inactive one has derivative zero, so nothing passes. Here both are active.
-308|Now the derivative of the loss with respect to each weight. It is the input that passes through it, times the delta of the neuron where it ends.
-309|The two last weights: two times one, two. One times one, one.
-310|Look! The weight that we got wrong has derivative one, and the healthy weight has derivative two. The derivative does not say which weight is wrong. It says which one lowers the loss more, if both move by the same amount.
-311|And the weights of the first layer? One came in through each of them. So their derivatives are delta itself. With the biases: nine derivatives from one backward pass.
-312|We test them with the definition. All nine are right. Then we take one step down, and the loss falls from one half to eight hundredths!
-401|What do we want now? To write what we did for any network. Four lines are enough.
-402|The first: a pass forward, in which we store what went into every layer, and what came out of it.
-403|The second: delta at the end. What the network predicted, minus what is right.
-404|The third goes back one layer. The same wires, in the other direction. The rows of the matrix become columns. This is the transpose of the matrix.
-454|Then, at every neuron, we multiply by the derivative of the activation function.
-405|The fourth: the derivative of every weight. The input that passes through the weight, times the delta of the neuron where it ends.
-406|This is the backward pass. And the whole method is called backpropagation.
-407|And now we understand the machine of levers. Walking forward is motion. Coming back is force. And the force returns through the same wires, with the same ratios.
-408|Why? Because work is not lost in a machine without friction. Force times motion here equals force times motion there. This is the principle of virtual work.
-409|So an arm that moves the pointer three times as far as itself is pushed by the pointer with three times its force. One pull measures all the derivatives.
-410|Do we believe the four lines? We tested them with the definition, on sixty pictures, parameter after parameter. The largest difference: less than one part in a billion.
-501|What do we want now? To measure the cost.
-502|Sixty thousand pictures. We measure the time of the loss alone, then the time of the whole gradient. The ratio: about two and a half. Not fifty thousand!
-503|And this is not luck. There is a theorem: the whole gradient costs a few times the loss, however many parameters there are. A thousand, or a thousand billion.
-504|Now let the network descend. A thousand steps, which needed two weeks. Go!
-505|Finished. Forty-two seconds on our computer.
-506|And the error on digits it has not seen: three in a hundred! Thirty random features were wrong on twenty-six. These are thirty-two features, but they have learned.
-507|So where is the cost? In the memory. The backward pass needs the outputs of all the layers, so we store them until we return.
-508|And there is a danger in the backward pass. Every layer multiplies delta by the derivative of the activation. The derivative of the sigmoid is never more than a quarter. After ten layers: less than one part in a million!
-509|Like the whispering game. Delta reaches the first layers very small, so they hardly learn. This is called the vanishing gradient.
-510|An active rectifier has derivative one, and delta passes whole. An inactive one has derivative zero. So delta does not reach its weights, and they never change.
-511|And who found this idea? In 1970, on a sunny afternoon, in a park in Copenhagen, it came to a Finnish student named Seppo Linnainmaa.
-512|Others found it too, more than once. And in 1986 Rumelhart, Hinton and Williams showed what it does in networks: it lets them invent their own features.
-601|This is the whole board. And we return to our three questions.
-602|How does an effect travel? It is multiplied along the path, and added over all paths.
-603|Why do we come back from the end? Because it is the narrower end. One loss, and many parameters.
-604|And where is the cost? The time of two or three passes, and a memory that keeps the way.
-605|And the thread that ties it together: we do not move the parameters one by one. We begin from the loss, and one backward pass gives us all the derivatives.
-606|We open the ledger of debts. The cost of the gradient? Paid. The dead rectifier? We know the reason, but we have not cured it yet. And we write a new debt: the vanishing gradient.
-607|Close your notebooks now. Three questions from memory.
-608|First: what does delta mean? Say it in one sentence.
-609|Second: a weight has input zero. What is the derivative of the loss with respect to it? And why?
-610|Third: why do we begin from the loss, and not from the parameters?
-611|If you answered them in your own words, the lecture is yours. If you stumbled, you know which minute to go back to.
-612|The lecture file has all the proofs, problems with their solutions, and today's program. Its heart is ten lines!
-613|In the next lecture we write a complete network with our own hands, one that reads handwriting. And we look inside it: which features did it learn?
-614|Until then, if one day you make a mistake, do not look for the guilty one. Look for the smallest move that repairs the most. See you soon.
+1|In the last lecture we stopped at an obstacle: the cost of the gradient. A small network has more than twenty-five thousand weights and biases. We call them the parameters.
+2|Imagine a machine of connected levers. On one side there is an arm for every parameter. On the other side there is a single pointer, which shows the value of the loss.
+3|We move one arm a little and see how far the pointer moves. The ratio of the two motions is the derivative with respect to this parameter. Then a second arm, then a third. A thousand steps in this way: two weeks!
+4|Now we start from the other side. We push the pointer itself with a small force, once.
+5|A force appears at every arm, at the same moment! And the force at each arm is proportional to the derivative with respect to its parameter.
+6|One measurement instead of twenty-five thousand. Today we do the same with numbers: we apply the reverse mode of Lecture 6 to a network of layers.
+7|You will see the two weeks become less than a minute. The large language models of today are trained with this method.
+8|So we have three questions. How does a small change in one weight travel through the layers to the loss?
+9|What do we compute at each neuron, so that we do not repeat the calculation?
+10|And how much does the whole gradient cost?
+101|What do we want now? To follow a small change in one weight until it reaches the loss.
+102|We begin with three connected levers. The first doubles the motion: we move its end by one millimetre, and the other end moves by two.
+103|The second makes the motion three times as large. The third makes it half. So how far does the pointer move?
+104|Two times three times one half: three millimetres. In a chain we multiply the ratios. We do not add them.
+105|Close to any point, a smooth function acts like a lever: it multiplies a small change by a fixed number. This number is its derivative. In Lecture 6 we called it the local derivative.
+106|Now to the neuron. The weight changes the sum, and the sum changes the loss. So the derivative of the loss with respect to the weight is its derivative with respect to the sum, times the derivative of the sum with respect to the weight. This is the chain rule.
+107|The equation has two factors. The first: the increase of the loss divided by a small increase of the sum. The second: the increase of the sum divided by a small increase of the weight. The weight multiplies the input, so the second factor is the input itself.
+108|An example: the input is three and the weight is one, so the sum is three. The loss is half the square of the sum, so the first factor is the sum: three. The second is the input: three. So the derivative is nine.
+109|We test it with the definition. We increase the weight by one hundredth, and the loss increases by about nine hundredths. Their ratio is nine, as we calculated.
+110|The output of a neuron may enter two neurons, so the change reaches the loss along two paths. We add what arrives along both, just as we summed over the children in Lecture 6.
+111|So the whole rule is one sentence: we multiply along every path from the weight to the loss, and we add over all the paths.
+112|But how many paths are there? In a network of ten layers with a hundred neurons each, the number of paths from the first layer to the last is a hundred billion billion!
+113|A computer that handles a billion paths every second needs more than three thousand years. So we need another method.
+201|What do we want now? To add over all the paths without computing each path on its own.
+202|Take one neuron in the middle. Many paths arrive at it. But from there they all continue to the loss along the same paths. So why should we compute this common part again every time?
+203|We compute it once and write it at the neuron as a single number. This number is the derivative of the loss with respect to the sum of the neuron. We call it the sensitivity of the neuron, and its symbol is delta.
+253|It is the adjoint of the sum, as we called it in Lecture 6. Its meaning: how much the loss increases for every small increase of the sum.
+204|We begin at the end, because the delta of the last neuron follows directly from the loss. Then we move backward, one layer after another. Each neuron needs two things from the layer after it: the delta of every neuron there, and the weight that connects it to that neuron.
+205|Why? If the sum of the neuron increases a little, its output increases by this amount times the derivative of the activation function. The output enters the next layer, and every sum there increases by the increase of the output times the weight.
+255|So we take the delta of each neuron in the next layer, multiply it by the weight that connects the two, and add. Then we multiply by the derivative of the activation function. We need nothing further away than the next layer.
+206|So we use every weight once. Between the ten layers there are ninety thousand weights. Ninety thousand multiplications are enough, instead of a hundred billion billion paths!
+209|We see the same difference in matrices. The derivative through successive layers is a product of matrices. On the side of the loss, this product begins with a row vector.
+259|We multiply the vector by one matrix, then the result by the second, then by the third. Or we multiply the matrices first. The result is the same, because the position of the brackets does not change it.
+210|But the cost is different. When we multiply a vector by a matrix, we use every number of the matrix once. When we multiply a matrix by a matrix, we use every number once for each row of the other.
+211|Ten matrices, with a million numbers in each. If we start from the vector: ten million multiplications. If we start from the other side: nine billion!
+212|A question. We know delta at a neuron. What is the derivative of the loss with respect to a weight that enters this neuron?
+213|Delta times the input that this weight multiplies. This is the chain rule: delta is the first factor, and the input is the second. So once we know delta at every neuron, we know all the derivatives.
+301|What do we want now? To calculate all the derivatives once by hand.
+302|We return to the network of the staircase lamp, with its two hidden neurons. We put one wrong weight in it: its value is minus one instead of minus two.
+303|Both switches are up, so the inputs are one and one. We calculate the outputs from the beginning to the end, and this is the forward pass.
+353|The output of the first neuron is two, and the output of the second is one. The output of the network: two minus one, which is one. So the lamp shines. The correct answer is zero.
+304|The loss is half the square of the difference between the output and the correct answer, so here it is one half. Now we start from it and move backward. This is the backward pass.
+305|The delta of the last neuron: the output minus the correct answer, which is one. It is the same formula that we found in Lecture 9 with the cross-entropy.
+306|We move to the two hidden neurons. The weight of the first is one, so we multiply delta by one: one. The weight of the second is minus one, so we get minus one.
+307|Then we multiply by the derivative of the activation function. An active rectifier has the derivative one, an inactive one has zero. Here both are active, so delta does not change.
+308|Now the derivative of the loss with respect to each weight. For short we call it the derivative of the weight. It is delta times the input that this weight multiplies.
+309|The last two weights: one times two is two, and one times one is one.
+310|Look! The wrong weight has the derivative one, and the correct weight has the derivative two. So the derivative does not tell us which weight is wrong. It only tells us how much the loss changes when each weight changes a little.
+311|And the weights of the first layer? Both inputs are one, so the derivatives are delta itself. The input of a bias is always one, so its derivative is delta too. Nine derivatives with one backward pass.
+312|We test them with the central difference: all nine are correct. Then we change every parameter a little, against its derivative, and the loss decreases from one half to eight hundredths!
+401|What do we want now? To write what we did for any network of layers. Four equations are enough.
+402|The first is for the forward pass. We multiply the matrix of weights by the outputs of the previous layer and add the biases. Then we apply the activation function, and we store the outputs.
+403|The second: the delta of the last layer. The output of the network minus the correct answer.
+404|The third moves delta one layer back. A row of the matrix holds the weights that enter a neuron. A column holds the weights that leave a neuron. Now we sum over what leaves it, so we turn the columns into rows. This is called the transpose of the matrix.
+454|Then we multiply each number by the derivative of the activation function at its neuron.
+405|The fourth: the derivatives with respect to the weights. The delta of each neuron times each output of the previous layer. For the bias, the derivative is delta itself.
+406|The last three equations are the backward pass. The whole method is called backpropagation.
+407|Now we return to the machine of levers. In the forward pass, motion travels from the arm to the pointer. In the backward pass, force travels from the pointer to the arm, and it is multiplied by the same ratios.
+408|Why? Because no work is lost in a machine without friction. The force at the arm times its displacement equals the force at the pointer times its displacement. This is the principle of virtual work.
+409|So if the pointer moves three times as far as the arm, the force at the arm is three times the force at the pointer. The force is multiplied by the derivative. So a single force measures all the derivatives.
+410|Are the four equations correct? We tested them with the central difference on sixty pictures, one parameter after another. The largest difference is less than one part in a billion.
+501|What do we want now? To measure the cost of the gradient.
+502|Sixty thousand pictures. We measure the time of the loss alone, then the time of the loss with the whole gradient. The ratio is about two and a half. With the central difference it would be more than fifty thousand!
+503|The reason is clear. For each example, a weight takes part in three multiplications: one in the forward pass, one in the calculation of delta, and one in its own derivative.
+553|So the loss with the whole gradient costs at most three times the loss alone, however many parameters there are. This is the cheap gradient principle of Lecture 6.
+504|Now we train the network for a thousand steps. With the central difference it took two weeks. How long does it take with backpropagation?
+505|Forty-two seconds on our computer.
+506|We test it on new pictures. With thirty random features we are wrong on twenty-six pictures of every hundred. This network has thirty-two features that it learned from the examples, and it is wrong on only three!
+507|There is another cost: memory. We store the outputs of all the layers until we use them for the derivatives of the weights. So the memory grows with the number of layers and with the number of pictures that we process together.
+508|The backward pass has a problem. In every layer we multiply delta by the derivative of the activation function. The derivative of the sigmoid is never larger than one quarter. The product of ten such derivatives is less than one part in a million!
+509|So if the weights are not large, delta is very small when it reaches the first layers, and their weights hardly change. This is called the vanishing gradient.
+510|An active rectifier has the derivative one, so it does not make delta smaller. A rectifier that is not active for any example always has the derivative zero, so its weights never change. This is the dead rectifier of the last lecture.
+511|Reverse mode was published by Linnainmaa in 1970, as we saw in Lecture 6. In 1986 Rumelhart, Hinton and Williams applied it to networks in a famous paper.
+512|In it they showed what distinguishes this method from the earlier ones: the hidden layer learns useful new features that nobody wrote.
+601|This is the whole board. We return to our three questions.
+602|How does the change reach the loss? We multiply along every path, and we add over all the paths.
+603|What do we compute at each neuron? Its sensitivity delta, from the deltas of the layer after it. And the derivative for each weight: delta times its input.
+604|How much does the whole gradient cost? The time of computing the loss two or three times, and a memory that stores the outputs of the layers.
+605|The idea that brings this together: the parameters are many, and the loss is a single number. So we start from the loss and get all the derivatives with one backward pass.
+606|The ledger of debts. The chain rule in a deep network? We have paid this debt. The cost of the gradient? Two or three times. Two debts are left for the fourteenth: the dead rectifier and the vanishing gradient.
+607|Answer from memory. What is the meaning of delta at a neuron?
+608|The derivative of the loss with respect to the sum of this neuron: how much the loss increases for every small increase of the sum.
+609|A weight whose input is zero: what is the derivative of the loss with respect to it? And why?
+610|Zero. The weight is multiplied by zero, so it changes neither the sum nor the loss.
+611|And a network with a million weights: how many multiplications do the loss and the whole gradient need for one example?
+612|About three million. One million for the forward pass, one million for delta, and one million for the derivatives of the weights.
+613|The lecture comes with its file: all the proofs, the program, and the problems with their solutions. Increase the number of layers in the program and test the derivatives with the central difference.
+614|In Lecture 13 we write a complete network that recognises handwritten digits. We look into its hidden layer: which features did it learn?
+615|Until then, draw a small network and calculate its derivatives by hand, from the loss to the weights. See you next time.

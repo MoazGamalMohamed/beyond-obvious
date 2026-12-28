@@ -1,17 +1,17 @@
 title | الانتشار العكسيّ وقاعدة السلسلة: أسبوعان في 42 ثانية | Backpropagation and the chain rule: two weeks in 42 seconds
-question | أخطأت الشبكة في جواب واحد، وفيها 25450 بارامترًا (parameter). فما نصيب كلّ بارامتر من هذا الخطأ؟ وهل نعرف الأنصبة كلّها بشدّة واحدة؟ | The network got one answer wrong, and it has 25450 parameters. What is the share of each parameter in that error? And can one pull tell us all the shares?
-needs | المصفوفات من المحاضرة الرابعة، والميل والنزول من الثامنة، والأرجحيّة من التاسعة، والشبكة من الحادية عشرة | Matrices from Lecture 4, slope and descent from Lecture 8, likelihood from Lecture 9, the network from Lecture 11
-result | الأثر يُضرب على طول الطريق ويُجمع على كلّ الطرق (chain rule) | An effect is multiplied along the path and added over all paths (chain rule)
-result | نبدأ من الطرف الأضيق: خسارة واحدة وبارامترات كثيرة (reverse mode) | We begin at the narrower end: one loss and many parameters (reverse mode)
-result | نصيب كلّ وزن: حسّاسيّة رأسه في ما دخل من ذيله (backpropagation) | The share of a weight: the sensitivity at its head times what came in at its tail (backpropagation)
-result | المشي إلى الأمام حركة، والرجوع قوّة، لأنّ الشغل لا يضيع (principle of virtual work) | Walking forward is motion, coming back is force, because work is not lost (principle of virtual work)
-result | كلّ الميول بتكلفة مرورين أو ثلاثة، مهما كثرت البارامترات، وبذاكرة تحفظ الطريق | All slopes at the cost of two or three passes, however many parameters there are, and a memory that keeps the way
+question | شبكة صغيرة فيها 25450 بارامترًا (parameter). إذا حسبنا المشتقّات واحدة بعد واحدة، احتاج التدريب إلى أسبوعين. فكيف نحسبها كلّها معًا في أقلّ من دقيقة؟ | A small network has 25450 parameters. If we compute the derivatives one after another, the training takes two weeks. How do we compute them all together in less than a minute?
+needs | المصفوفات من المحاضرة الثالثة، والتدرّج والنمط العكسيّ من السادسة، والنزول التدرّجيّ من الثامنة، والإنتروبيا المتقاطعة من التاسعة، والشبكة من الحادية عشرة | Matrices from Lecture 3, the gradient and the reverse mode from Lecture 6, gradient descent from Lecture 8, cross-entropy from Lecture 9, the network from Lecture 11
+result | المشتقّات تُضرب على طول كلّ طريق، وتُجمع على الطرق كلّها (chain rule) | Derivatives are multiplied along every path and added over all paths (chain rule)
+result | نحسب عند كلّ عصبون عددًا واحدًا، دلتا: مشتقّة الخسارة بالنسبة إلى مجموعه (sensitivity, adjoint) | At every neuron we compute one number, delta: the derivative of the loss with respect to its sum (sensitivity, adjoint)
+result | مشتقّة الخسارة بالنسبة إلى وزن: دلتا العصبون الذي يدخل فيه الوزن، في مدخل هذا الوزن (backpropagation) | The derivative of the loss with respect to a weight: delta of the neuron that the weight enters, times the input of that weight (backpropagation)
+result | في آلة الروافع، تنتقل الحركة إلى الأمام، وتنتقل القوّة إلى الخلف وتُضرب في المشتقّة، لأنّ الشغل لا يضيع (principle of virtual work) | In a machine of levers, motion passes forward, and force passes backward multiplied by the derivative, because no work is lost (principle of virtual work)
+result | تكلفة الخسارة مع التدرّج كلّه ثلاثة أمثال تكلفتها وحدها على الأكثر، مهما كثرت البارامترات، ومعها ذاكرة تحفظ نواتج الطبقات (cheap gradient principle) | The loss with its whole gradient costs at most three times the loss alone, however many parameters there are, plus a memory that keeps the outputs of the layers (cheap gradient principle)
 contents | النصّ الكامل مع أربع مبرهنات وبراهينها، والأشكال، وثماني مسائل مع حلولها المفصّلة، ومعجم الأسماء ومصادرها، والمراجع | Full text with four theorems and proofs, figures, eight problems with detailed solutions, a glossary with sources, references
-code | الانتشار العكسيّ لأيّ عدد من الطبقات في عشرة أسطر، وفحصه بالتعريف على 25450 بارامترًا، وقياس تكلفته، وألف خطوة على 60000 رقم، ورسم كلّ الأشكال | Backpropagation for any number of layers in ten lines, its check by the definition on 25450 parameters, its cost measured, a thousand steps on 60000 digits, and all figures
-chapter | اللغز: إبرة واحدة وآلاف البارامترات | The puzzle: one needle and thousands of parameters
-chapter | السلسلة تضرب | The chain multiplies
-chapter | من أيّ طرف نبدأ؟ | From which end?
-chapter | رجعة كاملة باليد | One full walk back by hand
-chapter | أربعة أسطر | Four lines
-chapter | الجدار يسقط | The wall falls
+code | الانتشار العكسيّ لأيّ عدد من الطبقات في عشرة أسطر، وفحصه بالفرق المركزيّ على 25450 بارامترًا، وقياس تكلفته، وألف خطوة على 60000 صورة، ورسم كلّ الأشكال | Backpropagation for any number of layers in ten lines, its check with the central difference on 25450 parameters, its cost measured, a thousand steps on 60000 pictures, and all figures
+chapter | اللغز: مشتقّات كثيرة وخسارة واحدة | The puzzle: many derivatives and one loss
+chapter | قاعدة السلسلة | The chain rule
+chapter | حسّاسيّة العصبون | The sensitivity of a neuron
+chapter | حساب كامل باليد | A full calculation by hand
+chapter | الانتشار العكسيّ: أربع معادلات | Backpropagation: four equations
+chapter | تكلفة التدرّج | The cost of the gradient
 chapter | السبّورة كلّها | The whole board

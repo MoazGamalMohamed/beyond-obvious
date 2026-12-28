@@ -91,7 +91,7 @@
 502|And we have a problem. The neuron of Lecture 1 answers yes or no. So if we change a weight a little, the number of mistakes stays the same, and then it jumps. Between the jumps the derivative is zero!
 503|When the derivative is zero, we do not know how to change the weight. So we drop the threshold and take the weighted sum itself. We want it to be one for a three, and minus one for a two.
 504|The error on one picture: the output minus the target, all squared. So the error is never negative, and it grows as the output moves away from the target. Then we take the average over all pictures.
-505|We take the derivative with respect to one weight, by the chain rule. The derivative of the square: twice the difference. The derivative of the weighted sum: the number that multiplies the weight, which is the pixel.
+505|We take the derivative with respect to one weight, by the chain rule. The derivative of the square: twice the difference. The derivative of the weighted sum: the number that multiplies the weight, which is the value of the pixel.
 506|So the whole gradient is twice the difference times the vector of the picture. The meaning: the brighter a pixel, the more the error changes with its weight. A dark pixel is zero, so its weight does not change the error.
 507|Then we step against the gradient. If the output is larger than the target, we subtract a part of the picture's vector from the weights. If it is smaller, we add it. Is this not the rule of Lecture 1?
 508|There we began with the rule and then proved that it works. Today we computed it from the derivative. What is new is that the correction is proportional to the difference.
