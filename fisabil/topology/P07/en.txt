@@ -1,0 +1,85 @@
+1|Welcome to the seventh problem session. Seven problems from Lectures 13 and 14.
+2|The method is the same as before: we write what we know, then what we want, then we solve, then we doubt the answer.
+3|The first four are about the Chern number of a crystal: how much current does it give? When is it zero? And when does it change?
+4|In the last three we add a magnetic field: we calculate rows of the butterfly by hand, and then we go to the laboratory.
+5|After every question, pause the video and try it on your own.
+101|Problem one. A sheet of a flat crystal whose filled band has Chern number one. So it is a Chern insulator.
+102|The sheet is one millimetre long, and the voltage between its ends is one millivolt. The house, that is the unit cell, has a side of half a nanometre. How many electrons drift to the side, and what is the current?
+103|We know from Lecture 13: the force changes the momentum of the electron until it completes a round and comes back. In that round the filled band drifts to the side by one house, on average.
+104|We start with the force: the charge of the electron times the voltage, over the length of the sheet. Times the length of a house, that gives its work on one house: five parts in ten billion of an electron volt.
+105|Question: how much time does one round need?
+106|Planck's constant over that work: about eight millionths of a second.
+107|Now we draw a line along the sheet. There are two million houses on it. In every round, one electron crosses the line at every house. So two million cross.
+108|The current is the charge of those who cross, over the time of the round: 39 nanoamperes. If we divide the voltage by the Hall resistance, we find the same number.
+109|Question: when does this calculation fail? And are we far from that?
+110|It fails when the work of the force on one house comes close to the energy gap. The gap here is ten millielectron volts, which is twenty million times larger than the work.
+111|We ask the computer. We give it the Schrödinger equation for all states of the band. When the force is small, the band drifts by one house. When its work comes close to the gap, about a quarter of the electrons go to the upper band, and the drift is no longer a whole number.
+201|Problem two. A crystal has more than one band, and the Chern number of each is known. We fill them all. What is the sum of the numbers?
+202|We know that the Chern number is the sum of the Berry curvature over all momenta. This curvature is given by the Kubo formula.
+203|Let us read it. The curvature of band n is a sum of contributions. Each of the other bands, call it m, gives one contribution. In the numerator: the velocity to the right times the velocity upward, between the two bands. In the denominator: the square of the energy difference.
+204|Question: exchange n and m. What happens to the denominator? And what happens to the numerator?
+205|The denominator does not change, because it is the square of the difference. The numerator becomes its complex conjugate. We take only its imaginary part, so its sign is reversed.
+206|So the contribution of m to the curvature of n equals the contribution of n to the curvature of m, with the opposite sign. We add all the bands, and every pair cancels. The sum is zero!
+207|The physical meaning: all states are occupied. Two electrons cannot share one quantum state. So there is no place to move to, and no current to the side.
+208|Question: but every Landau level has the number one, and the sum is never zero! Did we make a mistake?
+209|No. The proof needs a finite number of bands, so that we can fill them all. The Landau levels have no last one. Above every level there is another level.
+210|In a crystal the number of bands is finite. So if some of the numbers are positive, others must be negative.
+211|We ask the computer. We put the crystal in a field, with a third of a flux quantum in every house. Three bands, with the numbers one, minus two, and one. The sum is zero.
+301|Problem three. In most crystals the Chern number is zero. What is the reason? And why was it not zero in the crystal of Lecture 13?
+302|We film an electron that moves to the right, and then we play the film from its end. We see it move to the left. This is called time reversal.
+303|So the momentum k becomes minus k, and the amplitude becomes its complex conjugate. The crystal is symmetric if one condition holds: the Hamiltonian at minus k is the conjugate of the Hamiltonian at k.
+304|We want the curvature at minus k. The Kubo formula has two velocities, and the velocity is the derivative of the Hamiltonian with respect to the momentum. Question: what is the velocity at minus k?
+305|The conjugate of the velocity at k, with the opposite sign, because the momentum increases here when it decreases there.
+306|The numerator has two velocities, so the two minus signs cancel. The conjugate remains, and it reverses the sign of the imaginary part. So the curvature at minus k is minus the curvature at k.
+307|The physical meaning: we push the electrons forward. The one with momentum k drifts to the left, and the one with momentum minus k drifts to the right, by the same amount. The sum is zero, and the Chern number is zero.
+308|And this is the crystal of Lecture 13, described by the vector d. The condition asks that its components x and z do not change when k is reversed, and that the component y changes its sign. Question: which component breaks the condition?
+309|The x component. It contains the sine of the angle, and the sine is reversed with k. So this hopping between the houses breaks time-reversal symmetry, as a magnet does. If we reverse its sign, the Chern number becomes minus one.
+310|We ask the computer to draw the curvature at every momentum. In a symmetric crystal, every positive value has an equal negative value opposite it. In our crystal no half cancels the other, and the sum is one.
+401|Problem four. The same crystal has a parameter that we call delta. As we increase it, the Chern number is zero, then minus one, then one, then zero. Why does it change by two in the middle?
+402|We know that the number changes only when the gap closes. The gap is twice the length of the vector d. So it closes where all three components vanish together.
+403|The first and the second contain sines. The sine vanishes at two angles: zero and pi. That gives four places in the Brillouin zone.
+404|The third component: half of delta, plus two t times the sum of the cosines. Question: at which delta does it vanish at each place?
+405|At the first place the cosines are one and one, so delta is minus eight t. At the last they are minus one and minus one, so delta is eight t. At the two others they are one and minus one, so delta is zero.
+406|So at zero the gap closes at two places at once! Each place changes the number by one. The sign remains.
+407|The sign comes from two slopes: the slope of the first component to the right, and the slope of the second one upward. At the first and the last place their product is negative. At the two others the product is positive.
+408|We start from zero. At minus eight t we subtract one. At zero we add one and one. At eight t we subtract one. Zero, minus one, one, zero!
+409|Question: we make the hopping to the right a little stronger than the hopping upward. What happens to this change by two?
+410|The two places are no longer alike. The gap closes at one of them, and then at the other, and the number passes through zero: minus one, zero, one. The change by two was two changes at one moment, brought together by the symmetry of the crystal.
+411|We ask the computer. We add up the curvature in both crystals while delta grows. In the first, the number changes in the middle once, by two. In the second it changes twice, by one each time.
+501|Problem five. A square lattice in a magnetic field, with half a flux quantum in every house. We want all the energies, by hand.
+502|We know that when we go round one square, the phase of the wave turns by half a turn. So the amplitude is multiplied by minus one.
+503|We put this sign on the bridges that go up, that is on the hopping upward, in one column, and leave the next one. So the large house is two columns. For them we write Harper's equation.
+504|These are two equations for two amplitudes. The energy of the first column is minus two t times the cosine of k. The energy of the second is the opposite. The hopping between them is minus two t times the cosine of the other momentum. Question: what are the two energies?
+505|This is the two-level problem of Lecture 4. The vector d has two components, and the energies are plus its length and minus its length.
+506|The length is largest when both cosines are one: two times the square root of two, times t. Without a field, the largest energy was four t. Why did it decrease?
+507|Because there are two ways to the house at the opposite corner of the square: right and then up, or up and then right. The two amplitudes have opposite signs. This is destructive interference. It weakens the spreading, and the range of energies becomes narrower.
+508|The length becomes zero when both cosines vanish. There the two bands touch. Around the touching point, the energy grows in a straight line with the distance from it. So the shape is two cones that meet at their tips.
+509|Question: the velocity is the slope of the energy with the momentum. How does the velocity of the electron change near the tip, when we increase its energy?
+510|It does not change! The slope of the cone is constant. If the hopping t is one electron volt and the house is a quarter of a nanometre long, the velocity is 760 kilometres per second. We will meet this cone in graphene, without any field.
+511|We ask the computer. The sheet has 576 houses, and nothing but the hoppings and their signs. All the energies come out as we calculated them. At zero there are four states: two for every touching point.
+601|Problem six. One row of Hofstadter's butterfly: the flux of one house is three sevenths of a quantum. So we have seven bands, with six gaps between them. We want the Chern number of every band.
+602|We know the rule. We fill r bands. Then r equals three times C plus seven times s. C is the Chern number of everything below the gap, and s is the second number of the gap. It is a Diophantine equation.
+603|It has more than one solution. If we increase C by seven and decrease s by three, the sum stays the same. In the square lattice we choose the solution in which C is smallest in size: from minus three to three.
+604|Question: we filled one band. What is C, and what is s?
+605|C is minus two, and s is one. Minus six plus seven equals one.
+606|And two bands? We double the solution, and C becomes minus four. That is too large. We add seven, and it is three. In this way we fill the table: minus two, three, one, minus one, minus three, two.
+607|These are the numbers of everything below the gaps. Question: how do we find the number of a single band?
+608|We subtract every number from the one after it. We get: minus two, five, then minus two three times, then five, then minus two. The sum is zero, as we proved in problem two.
+609|Look at the third gap: C is one, and s is zero. This is the first Landau level! The crystal split it into three bands, with the numbers minus two, five, and minus two. And the sum stayed one.
+610|We ask the computer. It does not know the rule. It adds up the phases of the states over the doughnut of momenta, that is the torus, below every gap. The same six numbers come out.
+701|Problem seven. We put a layer of graphene on another and turn the upper one a little. Wide spots appear and repeat. This is called a moiré pattern.
+702|Each of these spots is a wide house for the electron. We want a house with a side of 25 nanometres. What is the angle? And what field shows us the butterfly?
+703|We know the formula: the side of the new house equals the side of the house of graphene, over twice the sine of half the angle. The smaller the angle, the larger the house.
+704|The side of the house of graphene is about a quarter of a nanometre, so the new one is a hundred times larger. The angle is a little more than half a degree.
+705|Question: in an ordinary crystal, one flux quantum in every house needs tens of thousands of teslas. How much does it need here?
+706|The side is a hundred times larger, so the area is ten thousand times larger, and the field is smaller by the same ratio. We calculate the area of the rhombus, and the field comes out: about seven and a half teslas. A third of a quantum is at two and a half.
+707|The temperature remains. Let the hopping t be two millielectron volts. The gap at one third is three minus the square root of three, times t. Question: what temperature corresponds to it?
+708|The gap is two and a half millielectron volts. We divide by Boltzmann's constant and find about thirty kelvins. We must be much colder than that. In the laboratory we choose one kelvin or less.
+709|This is an estimate, because the formula of the gap is for a square lattice, and the house of graphene is a rhombus. The field needs no approximation, because it comes from the area alone.
+710|We ask the computer. We give it the positions of the atoms in the two layers and turn the upper one. Then we search: where do the atoms of the two layers meet again? We find six places around the centre, 25 nanometres away.
+801|Seven problems. What do we take with us? Three habits.
+802|The first: we begin with the symmetry, before the calculation. Time-reversal symmetry gave us zero, without any integral.
+803|The second: we add up all the numbers at the end. The sum over the bands is zero. If something else comes out, we calculate again.
+804|The third: if the field we need is very large, we make the house larger. What enters the equation is the field times the area, not the field alone.
+805|The notes of the two lectures have five more problems, with their solutions.
+806|In the next session: graphene, and a Hall plateau without a field. Try, make mistakes, then try again.
