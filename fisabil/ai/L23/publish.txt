@@ -1,14 +1,14 @@
 # Lecture 23, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
-TITLE: غطِّ المستقبل! عمارة GPT كاملة من الصفر | الذكاء الاصطناعي من الصفر، المحاضرة 23
-TITLE (en): Cover the future! The complete GPT architecture from scratch | AI from Zero, Lecture 23 (in Arabic)
+TITLE: كيف يولّد ChatGPT النصّ؟ نموذج GPT من الصفر | الذكاء الاصطناعي من الصفر، المحاضرة 23
+TITLE (en): How GPT generates text, from scratch | AI from Zero, Lecture 23 (in Arabic)
 
-شبكتان من حجم واحد ونصّ واحد. الأولى أصابت في كلّ سؤال، والثانية أخطأت كثيرًا. ثمّ طلبنا منهما أن تكتبا، فكتبت الثانية كلمات، والأولى حساء حروف! كانت تغشّ: الحرف التالي مكتوب أمامها. في هذه المحاضرة نغطّي المستقبل، ونجمع كلّ ما بنيناه في آلة واحدة، هي العمارة التي بُني عليها ChatGPT، ونعدّ أوزان GPT-2 واحدًا واحدًا.
+شبكتان من المحوّل، عدد أوزانهما واحد ونصّ التدريب واحد. في الاختبار كانت نسبة صواب الأولى 99 من مئة، والثانية 51. ثمّ طلبنا منهما أن تولّدا نصًّا، فولّدت الثانية كلمات عربيّة، وأكثر ما ولّدته الأولى ليس كلمات! والسبب تسرّب البيانات. في هذه المحاضرة نمنع هذا التسرّب بالقناع السببيّ، ونبني نموذج GPT كاملًا: من النصّ إلى المتّجهات، ومن المتّجهات إلى الاحتمالات، ثمّ التدريب والتوليد. ونعدّ أوزان GPT-2 واحدًا واحدًا.
 
-ملفّ المحاضرة، وفيه البراهين كلّها والآلة كاملة في أقلّ من ستّين سطرًا، ومسائل مع حلولها: https://fisabilalilm.com/ai/23/
+ملفّ المحاضرة، وفيه البراهين كلّها والنموذج كاملًا في أقلّ من ستّين سطرًا، والمسائل مع حلولها: https://fisabilalilm.com/ai/23/
 
-هذه المحاضرة الثالثة والعشرون من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من عصبون واحد إلى نموذج لغويّ صغير تبنيه بنفسك. فيها القناع السببيّ (causal mask)، وترميز أزواج البايتات (byte pair encoding)، والقطعة (token)، والانحدار الذاتيّ (autoregressive generation)، والذاكرة الوسيطة (KV cache).
+هذه المحاضرة الثالثة والعشرون من مقرّر كامل في الذكاء الاصطناعي (artificial intelligence)، بالعربية الفصحى، من عصبون واحد إلى نموذج لغويّ صغير تبنيه بنفسك. نشرح القناع السببيّ (causal mask)، وترميز أزواج البايتات (byte pair encoding)، والقطعة (token)، ومصفوفة التضمين (embedding matrix)، والتوليد بالانحدار الذاتيّ (autoregressive generation)، وذاكرة المفاتيح والقيم (KV cache).
 
-ما تحتاج إليه: المحاضرة الثانية والعشرون.
+ما تحتاج إليه: المحاضرات التاسعة والتاسعة عشرة والحادية والعشرون والثانية والعشرون.
 
 المحطّات:
 {CHAPTERS}
@@ -19,9 +19,11 @@ A. Radford et al., Language Models are Unsupervised Multitask Learners (2019)
 R. Sennrich, B. Haddow, A. Birch, Neural Machine Translation of Rare Words with Subword Units (2016), arXiv:1508.07909
 O. Press, L. Wolf, Using the Output Embedding to Improve Language Models (2017), arXiv:1608.05859
 T. B. Brown et al., Language Models are Few-Shot Learners (2020), arXiv:2005.14165
+R. Child et al., Generating Long Sequences with Sparse Transformers (2019), arXiv:1904.10509
 J. Devlin et al., BERT (2018), arXiv:1810.04805
+B. Zhang, R. Sennrich, Root Mean Square Layer Normalization (2019), arXiv:1910.07467
 
-كلّ عدد في المحاضرة محسوب ببرامجها. النصّ الذي تعلّمت منه الشبكات: ويكيبيديا العربيّة (CC BY-SA).
+كلّ عدد في المحاضرة محسوب ببرامجها. نصّ التدريب: ويكيبيديا العربيّة (CC BY-SA).
 
 الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 

@@ -1,5 +1,5 @@
-"""pieces.py LETTERS.npy OUT.json : byte pair encoding (Sennrich, Haddow, Birch 2016), learned on Arabic Wikipedia: start from letters, join the most frequent pair of neighbours, again and again.
-Then GPT-2's own table of pieces (from huggingface.co/openai-community/gpt2, if the computer is online): the same sentence in English and in Arabic."""
+"""pieces.py LETTERS.npy OUT.json : byte pair encoding (Sennrich, Haddow, Birch 2016), learned on Arabic Wikipedia: start from letters, merge the most frequent pair of neighbours, again and again.
+Then the pieces of GPT-2 (from huggingface.co/openai-community/gpt2, if the computer is online): the same sentence in English and in Arabic."""
 import json, sys, collections, urllib.request, numpy as np
 ABC = ' .' + 'ءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي'; Z = np.load(sys.argv[1], mmap_mode='r'); text = ''.join(ABC[i] for i in np.array(Z[:60_000_000])); W = collections.Counter(text.replace('.', ' ').split()); K = int(sys.argv[3]) if len(sys.argv) > 3 else 5000
 words = [w for w in W]; n = [W[w] for w in words]; S = [list(w) for w in words]; C = collections.Counter(); where = collections.defaultdict(set)
@@ -45,5 +45,5 @@ try:
             out += s
         assert all(p in voc for p in out); return out
     R['gpt2'] = dict(size=len(voc), en=len(gpt2('The city was beautiful and the sea was calm')), ar=len(gpt2('كانت المدينة جميلة وكان البحر هادئا')), pieces=[bytes(back[c] for c in p).decode('utf8', 'replace') for p in gpt2('The city was beautiful and the sea was calm')])
-except OSError as e: print('GPT-2 table not fetched:', e)
+except OSError as e: print('the pieces of GPT-2 were not fetched:', e)
 json.dump(R, open(sys.argv[2], 'w'), ensure_ascii=False); print(json.dumps(R, ensure_ascii=False)[:3000])

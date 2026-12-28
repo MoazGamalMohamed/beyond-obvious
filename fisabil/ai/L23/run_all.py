@@ -1,7 +1,7 @@
 """run_all.py: the whole computer part of Lecture 23 in one run: data, simulations, figures, written notes.
    python run_all.py [OUT]            everything, about forty minutes on four cores (the text is fetched once, 260 MB; WIKI=folder uses a copy that is already there)
    python run_all.py [OUT] stored     no simulation: figures and notes from the full results kept in the folder results
-Everything lands in OUT (default: out): count, pieces, cheat, look, checks (.json), the learned network (cheat.pt), the figures as PDF and PNG, notes.pdf.
+Everything lands in OUT (default: out): count, pieces, cheat, look, checks (.json), the trained network (cheat.pt), the figures as PDF and PNG, notes.pdf.
 To change the experiment, change the numbers named in CODE_README.md in the files in sim/ and run this again.
 Needs Python 3 with numpy, torch, matplotlib, pyarrow. The PDF also needs XeLaTeX; without it this last step is skipped."""
 import os, shutil, subprocess, sys, time
@@ -21,8 +21,8 @@ else:
     if not os.path.exists(L):
         if not os.path.exists(os.path.join(DATA, '0.parquet')): run('the text', py, SIM('get.py'), DATA)
         run('letters', py, SIM('text.py'), os.path.join(DATA, '0.parquet'), DATA)
-    run('the weights of GPT-2 and GPT-3, counted', py, SIM('count.py'), IN('count')); run('gluing pieces of words', py, SIM('pieces.py'), L, IN('pieces')); run('with the cover and without it', py, SIM('cheat.py'), L, IN('cheat'))
-    run('the learned network, opened', py, SIM('look.py'), L, IN('cheat'), IN('look')); run('the theorems against numbers', py, SIM('checks.py'), L, IN('checks'))
+    run('the weights of GPT-2 and GPT-3, counted', py, SIM('count.py'), IN('count')); run('byte pair encoding', py, SIM('pieces.py'), L, IN('pieces')); run('with the causal mask and without it', py, SIM('cheat.py'), L, IN('cheat'))
+    run('the trained network, examined', py, SIM('look.py'), L, IN('cheat'), IN('look')); run('the theorems against numbers', py, SIM('checks.py'), L, IN('checks'))
 run('figures', py, os.path.join(HERE, 'notes', 'figs.py'), OUT, OUT)
 if shutil.which('xelatex'):
     shutil.copy(os.path.join(HERE, 'notes', 'notes.tex'), OUT)
