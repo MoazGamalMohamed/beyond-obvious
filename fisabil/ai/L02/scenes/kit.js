@@ -1,7 +1,7 @@
 // kit.js: Lecture 2's logic chain, its colours (three lamps = red, green, blue; weights = gold; yes = blue ink, no = orange ink as in Lecture 1) and the drawings its pages share
 import * as B from 'board'; import { setChain, wr, pop } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, rrect, alpha, group, lerp, cl, ss, TAU, PI, num, poly } from 'board'; import SIM from 'sim';
 export * from 'kit'; export { SIM };
-setChain([A`السهم والقائمة`, A`التركيبة الخطّيّة`, A`كم سهمًا يكفي؟`, A`الصورة سهم`, A`فضاء غريب`]);
+setChain([A`المتّجه`, A`التركيبة الخطّيّة`, A`كم متّجهًا يكفي؟`, A`الصورة متّجه`, A`الأبعاد الكثيرة`]);
 export const RL = '#ff6a5c', GL = '#86d98f', BL = '#6f9bff', WG = K.y, YEL = '#ffe92e', ORG = '#ff9a2e', TUR = '#1fd1a7', YES = K.c, NO = K.o, BAD = K.r, OK = K.g, DARK = '#0b171d', PAPER = '#efe5c8', INK = '#22303a';
 export const w = (id, n) => B.at(id, 'w' + n), linT = (a, b) => B.lin(a, b, B.T);
 export const C = SIM.colour, WAVE = SIM.wave;

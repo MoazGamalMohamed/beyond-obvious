@@ -40,7 +40,7 @@ const turq = () => {
 // ---- 014-015: digits written by hand ----
 const hands = () => {
   page(P, null); const t = B.T, S = 132, X0 = 140, Y0 = 215; SIM.grid.forEach((s, i) => { const c = i % 10, r = Math.floor(i / 10), k = back(cl((t - at('014', 'w5') + .3) * 2.2 - (c + r) * .16)); if (k <= 0) return; const x = X0 + (9 - c) * (S + 30), y = Y0 + r * (S - 4), z = (S - 16) * k; digit(s, x + S / 2 - z / 2, y + S / 2 - z / 2, z, { s: 0 }); });
-  wr(A`كتبها 700 إنسان بأيديهم`, 1850, 1040, 78, '014', 'w8', { c: K.y }); wr(A`والسرّ: نخلط الصور كالألوان`, 80, 1040, 70, '015', 'w7', { al: 'l', c: K.c });
+  wr(A`كتبها 700 إنسان بأيديهم`, 1850, 1040, 78, '014', 'w8', { c: K.y }); wr(A`نجمع الصور بأوزان، كالألوان`, 80, 1040, 66, '015', 'w7', { al: 'l', c: K.c });
 };
 // ---- 016-017: the three questions ----
 const plan = () => {
