@@ -1,7 +1,7 @@
 // kit.js: Lecture 6's logic chain and the drawings its pages share: the cat of two halves, the cat of twelve balls, the film of 1894, somebody on a swivel chair, plots, travellers
 import * as B from 'board'; import { setChain } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, arc, poly, alpha, lerp, cl, ss, TAU, PI, rrect, group, rgba, clip } from 'board'; import { ball, shade, blend } from 'parts'; import { photo } from 'card';
 export * from 'kit'; export * from 'space'; export { clock, knob, table, cell, ball, shade, blend, TM, guard, dossier } from 'parts'; export { card, photo, ratio } from 'card';
-setChain([A`حلقة تُدير`, A`على مهل`, A`الساعة والطريق`, A`نصف المساحة`, A`ما لم تلمسه`]);
+setChain([A`حلقة تُدير`, A`على مهل`, A`للطور جزءان`, A`نصف المساحة`, A`ما لم تلمسه`]);
 export const FR = K.o, BK = '#9db4c4', AR = K.g, EC = K.o, SC = K.c, RC = K.g, FX = K.p;         // colours: front half, back half, area, energy (and clock part), arrow of the state, road part, flux
 const add = (a, b, k = 1) => [a[0] + k * b[0], a[1] + k * b[1], a[2] + k * b[2]], X = [1, 0, 0], nrm = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
 export const belly = f => [0, Math.sin(f), -Math.cos(f)];                                       // direction of the belly after a turn by f round the axis of the body (0 = down); seen from the front, f grows against the clock

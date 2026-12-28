@@ -10,9 +10,9 @@ const dk = (x, y, b) => uni([-b * Math.sin(x), b * Math.sin(y), 1 + b * (Math.co
 // ---- 515: the push leads the electron once round, its energy arrow draws a loop on the ball ----
 const LP = RN.loops.b1.slice(4 * 97, 5 * 97), MID = uni([0, 1, 2].map(i => LP.reduce((a, v) => a + v[i], 0)));
 const zak = () => {
-  page(4, A`نريد: ماذا يبقى لإلكترون البلّورة؟`); const u1 = linT(w('515', 5), w('515', 9) + .2), u2 = linT(w('515', 10) - .1, w('515', 15) + .2), R = [305, 610, 150], k = TAU * (u1 + u2), e = onR(k, R), V = view(830, 610, 255, -.62, .38), g = io(linT(w('515', 17) - .1, w('515', 19) + .3)); ringP(R); put(A`الزخم`, R[0], R[1] + 22, 74, { al: 'c', c: PK });
-  electron(e[0], e[1], 36, { look: [Math.cos(k), -Math.sin(k)] }); const b = fade('515', 'w10', .4); alpha(Math.max(.25, b), () => ball3(V, O, 1, { shadow: 1 })); const n = Math.round(96 * u2); if (g > 0) patch3(V, O, LP, MID, { c: AR, a: .55 * cl(g * 2) }); if (n > 1) curve3(V, LP.slice(0, n + 1), { col: K.w, w: 9 }); if (b > 0) arrow3(V, O, LP[n % 97], .98, { foot: 1, c: EC, w: .44, a: b }); wr(A`سهم الطاقة`, 830, 985, 80, '515', 'w11', { al: 'c', c: EC }); const gam = G1(2.2);
-  clock(1500, 560, 190, .92, gam * g, K.w, { a: fade('515', 'w16', .4) }); if (g > 0) arc(1500, 560, 92, PI / 2, PI / 2 + gam * g, { c: RC, w: 12 }); wr(M`\Gr{\gamma}=\tfrac12\,\Gr{\Omega}`, 1500, 875, 128, '515', 'w18', { al: 'c' }); term(A`طور زاك`, M`\mathrm{Zak\ phase}`, 1850, 1020, 92, '515', 'w22', { id2: '9515', f2: 0 });
+  page(4, A`نريد: ماذا يبقى لإلكترون البلّورة؟`); const u1 = linT(w('515', 5), w('515', 9) + .2), u2 = linT(w('515', 10) - .1, w('515', 15) + .2), R = [305, 610, 150], k = TAU * (u1 + u2), e = onR(k, R), V = view(830, 610, 255, -.62, .38), g = io(linT(w('515', 17) - .1, w('515', 20) + .3)); ringP(R); put(A`الزخم`, R[0], R[1] + 22, 74, { al: 'c', c: PK });
+  electron(e[0], e[1], 36, { look: [Math.cos(k), -Math.sin(k)] }); const b = fade('515', 'w10', .4); alpha(Math.max(.25, b), () => ball3(V, O, 1, { shadow: 1 })); const n = Math.round(96 * u2); if (g > 0) patch3(V, O, LP, MID, { c: AR, a: .55 * cl(g * 2) }); if (n > 1) curve3(V, LP.slice(0, n + 1), { col: K.w, w: 9 }); if (b > 0) arrow3(V, O, LP[n % 97], .98, { foot: 1, c: EC, w: .44, a: b }); wr(A`المتّجه {m|\mathbold{d}}`, 830, 985, 80, '515', 'w11', { al: 'c', c: EC }); const gam = G1(2.2);
+  clock(1500, 560, 190, .92, gam * g, K.w, { a: fade('515', 'w16', .4) }); if (g > 0) arc(1500, 560, 92, PI / 2, PI / 2 + gam * g, { c: RC, w: 12 }); wr(M`\Gr{\gamma}=\tfrac12\,\Gr{\Omega}`, 1500, 875, 128, '515', 'w19', { al: 'c' }); term(A`طور زاك`, M`\mathrm{Zak\ phase}`, 1850, 1020, 92, '515', 'w23', { id2: '9515', f2: 0 });
 };
 
 // ---- 516: Munich 2013: two rows of wells, the difference is half a turn ----
@@ -21,7 +21,7 @@ const row = (y, s, a, p) => { if (a <= 0) return; alpha(a, () => { const x0 = 90
 const munich = () => {
   page(4, A`نريد: هل قيس هذا الطور؟`); card('munich', 960, 330, 1500, fade('516', 'w2', .5), { sweep: q('516', 'w7', 1.4, u => u) }); put(A`{m|\text{Atala et al., Nature Physics 9, 795 (2013)}}`, 960, 465, 46, { al: 'c', c: K.s, a: fade('516', 'w4') });
   const a = fade('516', 'w12', .5), p = q('516', 'w13', .8); row(600, 1, a, p); row(870, 0, a, p); const h = io(linT(w('516', 14), w('516', 17))), ph = [RN.chains[0], RN.chains[1]]; clock(1010, 595, 105, .9, ph[0] * h, K.w, { a }); clock(1010, 870, 105, .9, ph[1] * h, K.w, { a }); if (h > 0) arc(1010, 870, 52, PI / 2, PI / 2 + ph[1] * h, { c: RC, w: 10 });
-  wr(A`الفرق: نصف دورة`, 1850, 620, 100, '516', 'w16', { c: RC }); wr(M`\Gr{\gamma_2}-\Gr{\gamma_1}=0.97(2)\,\pi`, 1850, 775, 78, '516', 'w19', { al: 'r' }); wr(A`وسرّ هذا النصف`, 1850, 912, 76, '516', 'w23', { c: K.y }); wr(A`في المحاضرة {m|8}`, 1850, 1018, 76, '516', 'w27', { c: K.y });
+  wr(A`الفرق: نصف دورة`, 1850, 620, 100, '516', 'w16', { c: RC }); wr(M`\Gr{\gamma_2}-\Gr{\gamma_1}=0.97(2)\,\pi`, 1850, 775, 78, '516', 'w19', { al: 'r' }); wr(A`وسبب هذا النصف`, 1850, 912, 76, '516', 'w23', { c: K.y }); wr(A`في المحاضرة {m|8}`, 1850, 1018, 76, '516', 'w27', { c: K.y });
 };
 
 // ---- 517: two momenta: go round in the first, note the phase, move the second a little ----

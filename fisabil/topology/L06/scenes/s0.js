@@ -60,8 +60,8 @@ const beam = () => {
 // ---- 008: the picture itself ----
 const real86 = () => {
   B.board(); const S = .744, h = 900, wd = h * ratio('hitachi') * S, x0 = 70, y0 = 90, X = v => x0 + v / 549 * wd, Y = v => y0 + v / 361 * h, a = fade('008', .0, .5); alpha(a, () => { rrect(x0 - 12, y0 - 12, wd + 24, h + 24, 8, '#dfe5e2'); photo('hitachi', .0, 0, S, 1, x0, y0, wd, h); }); put(A`{m|\text{Tonomura 2006 (CC BY)}}`, x0, 1050, 34, { al: 'l', c: K.s, a });
-  const p = q('008', 'w4', .7), r = q('008', 'w8', 1.0); for (const y of [153, 193]) { line([[X(240), Y(y - 10)], [X(320), Y(y - 10)], [X(320), Y(y + 11)], [X(240), Y(y + 11)], [X(240), Y(y - 10)]], { c: K.y, w: 6, p }); line([[X(238), Y(y)], [X(8), Y(y)]], { c: K.y, w: 5, p: r, dash: [22, 14] }); line([[X(322), Y(y)], [X(541), Y(y)]], { c: K.y, w: 5, p: r, dash: [22, 14] }); }
-  wr(A`في الثقب: مضيء`, 1860, 330, 70, '008', 'w4', { c: K.y }); wr(A`في الخارج: مظلم`, 1860, 440, 70, '008', 'w11', { c: K.w }); wr(A`كيف عرف`, 1860, 680, 84, '008', 'w15', { c: K.c }); wr(A`مجالًا`, 1860, 790, 84, '008', 'w18', { c: K.c }); wr(A`لم يلمسه؟`, 1860, 900, 84, '008', 'w19', { c: K.c });
+  const p = q('008', 'w7', .7), r = q('008', 'w11', 1.0); for (const y of [153, 193]) { line([[X(240), Y(y - 10)], [X(320), Y(y - 10)], [X(320), Y(y + 11)], [X(240), Y(y + 11)], [X(240), Y(y - 10)]], { c: K.y, w: 6, p }); line([[X(238), Y(y)], [X(8), Y(y)]], { c: K.y, w: 5, p: r, dash: [22, 14] }); line([[X(322), Y(y)], [X(541), Y(y)]], { c: K.y, w: 5, p: r, dash: [22, 14] }); }
+  wr(A`في الثقب: مضيء`, 1860, 330, 70, '008', 'w7', { c: K.y }); wr(A`Interference fringes`, 1870, 525, 42, '008', 'w4', { al: 'r', c: K.c }); wr(A`في الخارج: مظلم`, 1860, 440, 70, '008', 'w14', { c: K.w }); wr(A`كيف أثّر`, 1860, 680, 84, '008', 'w18', { c: K.c }); wr(A`في الإلكترون مجال`, 1860, 790, 76, '008', 'w20', { c: K.c }); wr(A`لم يلمسه؟`, 1860, 900, 84, '008', 'w23', { c: K.c });
 };
 
 // ---- 009: one answer: a closed loop, and a trace ----
@@ -74,7 +74,7 @@ const answer = () => {
 // ---- 010: the electron of the last lecture ----
 const lastTime = () => {
   B.board(); const t = B.T, u = io(linT(w('010', 2), w('010', 9) + .2)), X = 1320, Y = 540, R = 285, f = PI + TAU * u; ring(X, Y, R, { c: K.c, w: 10, glow: 1 }); arc(X, Y, R + 34, PI, PI + TAU * u, { c: K.c, w: 5, a: .6 }); dot(X - R, Y, 16, K.s); electron(X + R * Math.cos(f), Y - R * Math.sin(f), 46, { look: [Math.sin(f), Math.cos(f)] }); put(A`حلقة الزخم`, X, Y + 24, 84, { al: 'c', c: K.c, a: fade('010', .02) }); if (u >= 1) tick(X - R - 100, Y, 80, q('010', 'w9', .5));
-  const a = 2.05 * u; clock(500, 560, 250, 1, a, K.w, { a: fade('010', .02) }); const p = q('010', 'w12', .6); if (p > 0) { arrow(500, 560, 500, 560 - 215, { c: K.s, w: 10, h: 36, a: .7 * p }); arc(500, 560, 140, PI / 2, PI / 2 + a, { c: AR, w: 11, p }); } wr(A`عاد الزخم`, X, 1010, 96, '010', 'w7', { al: 'c', c: K.c }); wr(A`وسعته لم تعد`, 500, 960, 96, '010', 'w11', { al: 'c' });
+  const a = 2.05 * u; clock(500, 560, 250, 1, a, K.w, { a: fade('010', .02) }); const p = q('010', 'w12', .6); if (p > 0) { arrow(500, 560, 500, 560 - 215, { c: K.s, w: 10, h: 36, a: .7 * p }); arc(500, 560, 140, PI / 2, PI / 2 + a, { c: AR, w: 11, p }); } wr(A`عاد الزخم`, X, 1010, 96, '010', 'w7', { al: 'c', c: K.c }); wr(A`وطور سعته تغيّر`, 500, 960, 96, '010', 'w11', { al: 'c' });
 };
 
 // ---- 011: the road ----
@@ -85,5 +85,5 @@ const ic = [
   () => { clock(-62, 0, 62, 1, -B.T * 1.6, K.w); line(Array.from({ length: 30 }, (_, i) => [22 + 86 * i / 29, 26 * Math.sin(i / 29 * 6.5)]), { c: '#2f7a48', w: 13 }); },
   () => { const V = VB(); ball3(V, [0, 0, 0], 1, {}); patch3(V, [0, 0, 0], OCT, sph(.96, -.95 + PI / 4), { c: AR, a: .8 }); curve3(V, OCT, { col: '#ffffff', w: 5 }); },
   () => { donut(0, 0, 74, { B: 1, run: B.T * .5 }); const P = Array.from({ length: 40 }, (_, i) => { const f = i / 39 * TAU; return [112 * Math.cos(f), 78 * Math.sin(f) * (1 + .06 * Math.cos(3 * f))]; }); line(P, { c: '#1c6d92', w: 6 }); }];
-const way = () => { sky('#1b3742', '#2c5a52'); road('011', A`الطريق`, ['w6', 'w11', 'w17', 'w22', 'w28'], ic, [A`حلقة تُدير`, A`على مهل`, A`الساعة والطريق`, A`نصف المساحة`, A`ما لم تلمسه`]); };
+const way = () => { sky('#1b3742', '#2c5a52'); road('011', A`الطريق`, ['w6', 'w10', 'w16', 'w21', 'w27'], ic, [A`حلقة تُدير`, A`على مهل`, A`للطور جزءان`, A`نصف المساحة`, A`ما لم تلمسه`]); };
 export const s0 = [{ n: 'drop', from: '001', f: drop }, { n: 'strips', from: '003', f: strips }, { n: 'offended', from: '004', f: offended }, { n: 'nobody', from: '005', f: nobody }, { n: 'small', from: '006', f: small }, { n: 'beam', from: '007', f: beam }, { n: 'real86', from: '008', f: real86 }, { n: 'answer', from: '009', f: answer }, { n: 'lastTime', from: '010', f: lastTime }, { n: 'way', from: '011', f: way }];
