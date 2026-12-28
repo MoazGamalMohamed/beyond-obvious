@@ -27,7 +27,7 @@ const trick = () => {
 // ---- 304-3041: the equation of the chain ----
 const Fa = M`\Te{t_1}\,\Gr{z}^{n}+\Pu{t_2}\,\Gr{z}^{n+1}+\Cy{t_3}\,\Gr{z}^{n+2}=0`, Fq = M`\Te{t_1}+\Pu{t_2}\,\Gr{z}+\Cy{t_3}\,\Gr{z}^2=0`, F2 = M`\Te{t_1}+\Pu{t_2}\,\Gr{z}=0\ \ \Rightarrow\ \ \Gr{z}=-\frac{\Te{t_1}}{\Pu{t_2}}=-r`;
 const equation = () => {
-  page(2, G3); const two = on('3041', -.02), k = q('304', 'w5', .8); wr(Fa, 960, 370, 120, '304', 'w1', { al: 'c', d: 2.2 }); if (k > 0 && !two) { put(A`نقسم على {m|\Gr{z}^{n}}`, 1850, 474, 76, { c: K.g, p: k }); } wr(Fq, 960, 620, 160, '304', 'w13', { al: 'c', d: 3 }); const X = 960 - wd(Fq, 160) / 2; hang(Fq, X, 620, 160, IN, A`داخل البيت`, '304', 'w13', { c: IN, dy: 74 }); hang(Fq, X, 620, 160, OUT, A`إلى البيت التالي`, '304', 'w16', { c: OUT, dy: 74 }); hang(Fq, X, 620, 160, K.c, A`إلى الذي بعده`, '304', 'w20', { c: K.c, dy: 74 }); if (two) wr(F2, 960, 920, 108, '3041', 'w1', { al: 'c', d: 3 });
+  page(2, G3); const two = on('3041', -.02), k = q('304', 'w5', .8); wr(Fa, 960, 370, 120, '304', 'w1', { al: 'c', d: 2.2 }); if (k > 0 && !two) { put(A`نقسم على {m|\Gr{z}^{n}}`, 1850, 486, 66, { c: K.g, p: k }); } wr(Fq, 960, 620, 160, '304', 'w13', { al: 'c', d: 3 }); const X = 960 - wd(Fq, 160) / 2; hang(Fq, X, 620, 160, IN, A`داخل البيت`, '304', 'w13', { c: IN, dy: 74 }); hang(Fq, X, 620, 160, OUT, A`إلى البيت التالي`, '304', 'w16', { c: OUT, dy: 74 }); hang(Fq, X, 620, 160, K.c, A`إلى الذي بعده`, '304', 'w20', { c: K.c, dy: 74 }); if (two) wr(F2, 960, 920, 108, '3041', 'w1', { al: 'c', d: 3 });
 };
 // ---- 305: the arrow of the bridges once more ----
 const Fh = M`\Or{h}(\Gr{z})=\Te{t_1}+\Pu{t_2}\,\Gr{z}+\Cy{t_3}\,\Gr{z}^2`, Fe = M`\Gr{z}=\ee^{\ii k}`;
