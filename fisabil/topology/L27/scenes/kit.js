@@ -3,7 +3,7 @@ import * as B from 'board'; import SIM from 'sim'; import { setChain } from 'kit
 import { K, M, A, put, line, arrow, dot, ring, poly, alpha, lerp, cl, ss, TAU, PI, rrect, group, num, clip } from 'board';
 import { blend, shade, ball } from 'parts'; import { glow } from '../../L26/scenes/kit.js';
 export * from '../../L26/scenes/kit.js'; export { SIM, blend, shade, ball };
-setChain([A`تنافر المستويات`, A`عشرة أصناف`, A`سور أم حجر؟`, A`العجلة`, A`أين ينتهي علمه؟`]);
+setChain([A`تنافر المستويات`, A`عشرة أصناف`, A`سور أم حجر؟`, A`العجلة`, A`ما لا يشمله الجدول`]);
 // the three questions: film violet, hole orange, two colours of atoms teal; the answers: integer gold, yes or no cyan, even numbers pink, empty dark
 export const FILM = K.p, HOLE = K.o, TWOC = '#1fd1a7', ZC = K.y, YN = K.c, EVC = '#ff9fc6', EMPTY = '#1b3641', RIM = '#8fb3c4', INK = '#22303a', PANEL = 'rgba(18,48,60,.62)', PRIM = '#3d5a67';
 export const NEED = [M`\mathrm{V}`, M`\gamma_1`, M`\gamma_2`, M`\gamma_3`, M`\gamma_4`, M`\Pu{\varphi}`, M`\Pu{\Delta}`];

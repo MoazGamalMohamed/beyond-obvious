@@ -19,7 +19,7 @@ const nucleus = () => {
   const t = B.T; P1(); const a = fade('102', 'w1', .5), t0 = w('102', 8), t1 = w('102', 20) + .5, e = 360 * cl(linT(t0, t1)), y = 930, near = Math.min(...EV.map(v => e > v ? (e - v) : 99)), hot = t < t1 + .3 && e > 0 ? cl(1 - near / 9) : 0; axisE(y, fade('102', 'w11', .5)); nucl(470, 480, 172, { a, hot, shake: hot });
   if (t > t0 && t < t1 + .2) { const u = ((t - t0) * 1.25) % 1, x = lerp(60, 300, u); ball(x, 480, 30, '#ffffff', '#6f8290'); line([[x - 100, 480], [x - 46, 480]], { c: K.s, w: 5, dash: [14, 10], a: .8 }); }
   EV.forEach(v => { if (e > v) { const f = cl((e - v) / 7); line([[GX(v), y], [GX(v), y - 190]], { c: blend('#ffffff', '#8fd0ec', f), w: 9 - 2 * f }); } }); if (e > 0 && e < 360) poly([[GX(e), y - 4], [GX(e) - 16, y + 24], [GX(e) + 16, y + 24]], K.y);
-  put(M`{}^{238}\mathrm{U}`, 700, 400, 92, { al: 'l', c: K.w, a: fade('102', 'w7', .4) }); put(A`نيوترون بطيء`, 60, 330, 64, { al: 'l', c: NEUT, a: fade('102', 'w9', .4) }); wr(A`نواة اليورانيوم`, 1850, 330, 96, '102', 'w6', { c: K.y }); wr(A`تبتلع النيوترون`, 1850, 470, 80, '102', 'w18', {}); wr(A`كلّ خطّ مستوى طاقة`, 1850, 610, 86, '102', 'w22', { c: '#8fd0ec' });
+  put(M`{}^{238}\mathrm{U}`, 700, 400, 92, { al: 'l', c: K.w, a: fade('102', 'w7', .4) }); put(A`نيوترون بطيء`, 60, 330, 64, { al: 'l', c: NEUT, a: fade('102', 'w9', .4) }); wr(A`نواة اليورانيوم`, 1850, 330, 96, '102', 'w6', { c: K.y }); wr(A`تمتصّ النيوترون`, 1850, 470, 80, '102', 'w18', {}); wr(M`\mathrm{Resonance}`, 1850, 705, 64, '102', 'w26', { al: 'r', c: K.c }); wr(A`كلّ خطّ رنين: مستوى طاقة`, 1850, 610, 70, '102', 'w22', { c: '#8fd0ec' });
 };
 // ---- 103: rain on a wire, birds on a wire ----
 const COL = ['#5cc8ea', '#ffb04a', '#86d98f', '#ff9fc6', '#c7a2ff'];
@@ -45,13 +45,13 @@ const avoid = () => {
   const m = fade('105', 'w2', .4); if (m > 0) for (const s of [-1, 1]) arrow(X, Y - s * (E(0) + 30), X, Y - s * (E(0) + 170), { c: K.y, w: 9, h: 34, a: m, p: m });
   arrow(X - 520, 1010, X + 520, 1010, { c: K.s, w: 5, h: 22, a }); put(A`شيء نغيّره على مهل`, X, 1058, 50, { al: 'c', c: K.s, a }); wr(A`كأنّ بينها قوّة`, 1850, 440, 92, '105', 'w6', {}); wr(A`تنافر المستويات`, 1850, 640, 116, '105', 'w11', { c: K.y }); wr(M`\mathrm{Level\ repulsion}`, 1850, 760, 82, '9105', 0, { c: K.c, al: 'r' });
 };
-// ---- 106: the arrow of energy has three components; all three must vanish at once ----
+// ---- 106: the vector d has three components; all three must vanish at once ----
 const F106 = M`\Delta E=2\sqrt{\Or{x_1^{2}}+\Gr{x_2^{2}}+\Cy{x_3^{2}}}`;
 const arrowPage = () => {
-  const t = B.T; P1(); const a = fade('106', 'w5', .5), V = view(560, 640, 250, .50, .30, 0), z = 1 - .93 * ss(0, 1, linT(w('106', 19), w('106', 27))), h = .5 + .35 * Math.sin(t * .6), d = [.62 * z, .52 * z, .78 * z], L = Math.hypot(...d);
+  const t = B.T; P1(); const a = fade('106', 'w5', .5), V = view(560, 640, 250, .50, .30, 0), z = 1 - .93 * ss(0, 1, linT(w('106', 18), w('106', 24))), h = .5 + .35 * Math.sin(t * .6), d = [.62 * z, .52 * z, .78 * z], L = Math.hypot(...d);
   if (a > 0) alpha(a, () => { [[1, 0, 0], [0, 1, 0], [0, 0, 1]].forEach((e, i) => { const c = [X1, X2, X3][i], p0 = V.p(e.map(x => -1.15 * x)), p1 = V.p(e.map(x => 1.15 * x)); line([p0, p1], { c: '#4d6f7d', w: 4 }); }); const P = (x, y, zz) => V.p([x, y, zz]), O = P(0, 0, 0), T = P(...d), Q = P(d[0], d[1], 0); line([O, P(d[0], 0, 0)], { c: X1, w: 13 }); line([P(d[0], 0, 0), Q], { c: X2, w: 13 }); line([Q, T], { c: X3, w: 13 }); arrow(O[0], O[1], T[0], T[1], { c: '#ff8f4a', w: 16, h: 46 }); if (z > .4) { put(M`\Or{x_1}`, P(d[0] * .5, 0, 0)[0] - 10, P(d[0] * .5, 0, 0)[1] + 74, 66, { al: 'c' }); put(M`\Gr{x_2}`, P(d[0], d[1] * .5, 0)[0] + 66, P(d[0], d[1] * .5, 0)[1] + 40, 66, { al: 'c' }); put(M`\Cy{x_3}`, T[0] + 54, (Q[1] + T[1]) / 2 + 20, 66, { al: 'l' }); put(M`\mathbold{d}`, (O[0] + T[0]) / 2 - 56, (O[1] + T[1]) / 2 - 14, 84, { al: 'c', c: '#ff8f4a' }); } });
   const b = fade('106', 'w12', .5); if (b > 0) alpha(b, () => { const X = 985, Y = 660, S = 250; for (const s of [-1, 1]) line([[X - 90, Y - s * S * L], [X + 90, Y - s * S * L]], { c: s > 0 ? X1 : '#5cc8ea', w: 12 }); if (L > .12) { arrow(X, Y + S * L - 10, X, Y - S * L + 10, { c: K.y, w: 6, h: 24 }); arrow(X, Y - S * L + 10, X, Y + S * L - 10, { c: K.y, w: 6, h: 24 }); } line([[X - 110, Y], [X + 110, Y]], { c: K.s, w: 3, dash: [10, 10] }); put(M`\Delta E`, X + 112, Y - 40, 70, { al: 'l', c: K.y, a: L > .2 ? 1 : 0 }); });
-  wr(A`لا قوّة هنا!`, 1850, 330, 104, '106', 'w2', { c: K.r }); wr(A`سهم الطاقة`, 560, 290, 70, '106', 'w7', { al: 'c', c: '#ff8f4a' }); wr(F106, 1850, 500, 72, '106', 'w15', { al: 'r', d: 1.2 }); wr(A`تنعدم كلّها`, 1850, 790, 88, '106', 'w22', {}); wr(A`في لحظة واحدة!`, 1850, 910, 88, '106', 'w26', { c: K.y }); wr(M`\Or{x_1}=\Gr{x_2}=\Cy{x_3}=0`, 1850, 1030, 80, '106', 'w22', { al: 'r' });
+  wr(A`لا قوّة هنا!`, 1850, 330, 104, '106', 'w2', { c: K.r }); wr(A`المتّجه {m|\Or{\mathbold d}}`, 560, 290, 70, '106', 'w7', { al: 'c', c: '#ff8f4a' }); wr(M`\mathrm{vector\ }\Or{\mathbold d}`, 560, 372, 52, '106', 'w8', { al: 'c', c: K.c }); wr(F106, 1850, 500, 72, '106', 'w15', { al: 'r', d: 1.2 }); wr(A`تنعدم المركّبات`, 1850, 790, 88, '106', 'w21', {}); wr(A`كلّها معًا!`, 1850, 910, 88, '106', 'w24', { c: K.y }); wr(M`\Or{x_1}=\Gr{x_2}=\Cy{x_3}=0`, 1850, 1030, 80, '106', 'w21', { al: 'r' });
 };
 // ---- 107: a ball on a thread, on a board, in a room ----
 const THROW = Array.from({ length: 150 }, (_, i) => [hs(i + 11) * 2 - 1, hs(i + 311) * 2 - 1, hs(i + 811) * 2 - 1]), EPS = .22;
@@ -65,7 +65,7 @@ const balls = () => {
 // ---- 108: the share of small distances grows like a power; the exponent counts ----
 const F108 = M`P(\Or{\varepsilon})\;\propto\;\Or{\varepsilon}^{\,\Y{n}}`;
 const power = () => {
-  P1(); const z = 190, x = 250, y = 600; wr(F108, x, y, z, '108', 'w2', { al: 'l', d: 1.6 }); hang(F108, x, y, z, [0, 3], A`حصّة المسافات الأصغر من {m|\Or{\varepsilon}}`, '108', 'w4', { up: 1, dy: 86, dx: 260, z: 68, c: '#8fd0ec' }); hang(F108, x, y, z, [6, 6], A`عدد ما ينعدم معًا`, '108', 'w16', { dy: 156, z: 84, dx: 60, c: K.y });
-  wr(A`التنافر ليس قوّة`, 1850, 900, 100, '108', 'w22', {}); wr(A`إنّه عدّ!`, 900, 900, 130, '108', 'w25', { al: 'r', c: K.g });
+  P1(); const z = 190, x = 250, y = 600; wr(F108, x, y, z, '108', 'w2', { al: 'l', d: 1.6 }); hang(F108, x, y, z, [0, 3], A`نسبة المسافات الأصغر من {m|\Or{\varepsilon}}`, '108', 'w4', { up: 1, dy: 86, dx: 260, z: 68, c: '#8fd0ec' }); hang(F108, x, y, z, [6, 6], A`عدد ما ينعدم معًا`, '108', 'w16', { dy: 156, z: 84, dx: 60, c: K.y });
+  wr(A`التنافر ليس قوّة`, 1850, 900, 100, '108', 'w22', {}); wr(A`بل هذا العدد!`, 900, 900, 104, '108', 'w28', { al: 'r', c: K.g });
 };
 export const s1 = [{ n: 'stone', from: '101', f: stone }, { n: 'nucleus', from: '102', f: nucleus }, { n: 'birds', from: '103', f: birds }, { n: 'shares', from: '104', f: shares }, { n: 'avoid', from: '105', f: avoid }, { n: 'arrow', from: '106', f: arrowPage }, { n: 'balls', from: '107', f: balls }, { n: 'power', from: '108', f: power }];

@@ -10,7 +10,7 @@ const mendel = (X, Y, p, hole, o = {}) => { for (let r = 0; r < 4; r++) for (let
 const first = () => {
   P0(); const a = fade('001', -.04, .5), X = 74, Y = 320; sheet(74 + 4 * CW, 576, 8 * CW + 70, 724, { a }); alpha(a, () => { put(M`\mathrm{D.\ Mendeleev,\ 1871}`, X + 4 * CW, 276, 50, { al: 'c', c: '#6b5b34' }); mendel(X, Y, ss(0, 1, linT(at('001'), w('001', 5) + .3)), fade('001', 'w7', .6)); });
   card('mend', 1560, 560, 330, fade('001', 'w2', .5), { rot: .02 }); put(A`مندلييف`, 1560, 862, 72, { al: 'c', c: K.y, a: fade('001', 'w2', .5) });
-  wr(A`جدول وخانات فارغة`, 1850, 230, 80, '001', 'w5', {}); wr(A`وصف سكّانها، قبل أن يراهم أحد!`, 960, 1034, 88, '001', 'w15', { al: 'c', c: K.g });
+  wr(A`جدول وخانات فارغة`, 1850, 230, 80, '001', 'w5', {}); wr(A`وصف العناصر الناقصة، قبل أن يراها أحد!`, 960, 1034, 80, '001', 'w15', { al: 'c', c: K.g });
 };
 // ---- 002: a new metal; one cubic centimetre on a balance ----
 const SILVER = ['#c9d6dc', '#8fa3ad', '#b4c3ca', '#9db0b9', '#eef4f6', '#6f828c'];
@@ -28,9 +28,9 @@ const letter = () => {
 };
 // ---- 004: the metal falls into its box; what a table counts ----
 const falls = () => {
-  P0(); const u = ss(0, 1, linT(at('004', .02), w('004', 5))), X = 74, Y = 320, x = X + 2.5 * CW, y = Y + 3.5 * CH, v = cl(u); sheet(74 + 4 * CW, 576, 8 * CW + 70, 724); put(M`\mathrm{D.\ Mendeleev,\ 1871}`, X + 4 * CW, 276, 50, { al: 'c', c: '#6b5b34' }); mendel(X, Y, 1, 1, { fill: ss(.8, 1, v) });
+  P0(); const u = ss(0, 1, linT(at('004', .02), w('004', 6))), X = 74, Y = 320, x = X + 2.5 * CW, y = Y + 3.5 * CH, v = cl(u); sheet(74 + 4 * CW, 576, 8 * CW + 70, 724); put(M`\mathrm{D.\ Mendeleev,\ 1871}`, X + 4 * CW, 276, 50, { al: 'c', c: '#6b5b34' }); mendel(X, Y, 1, 1, { fill: ss(.8, 1, v) });
   const yy = lerp(150, y, v * v), k = lerp(1.5, 1, v); if (v < 1) glow(x, yy, 120, 120, .6, '255,210,74'); group(x, yy, k, () => { rrect(-CW / 2 + 4, -CH / 2 + 4, CW - 8, CH - 8, 8, '#cfe8d2', { s: '#17845a', w: 5 }); put(M`\mathrm{Ga}`, 0, 8, 66, { al: 'c', c: '#0e4a32' }); num('69.7', 0, 54, 36, { al: 'c', c: '#17845a' }); });
-  wr(A`الجدول`, 1850, 330, 100, '004', 'w3', { c: K.y }); wr(A`لا يسجّل`, 1850, 500, 88, '004', 'w9', {}); wr(A`ما وجدناه`, 1850, 610, 88, '004', 'w11', {}); wr(A`إنّه يعدّ`, 1850, 790, 104, '004', 'w13', { c: K.g }); wr(A`ما يمكن أن يوجد!`, 1850, 920, 88, '004', 'w15', { c: K.g });
+  wr(A`الجدول`, 1850, 330, 100, '004', 'w4', { c: K.y }); wr(A`لا يسجّل`, 1850, 500, 88, '004', 'w11', {}); wr(A`ما وجدناه`, 1850, 610, 88, '004', 'w13', {}); wr(A`إنّه يرتّب كلّ`, 1850, 790, 100, '004', 'w16', { c: K.g }); wr(A`ما يمكن أن يوجد!`, 1850, 920, 88, '004', 'w19', { c: K.g });
 };
 // ---- 005: the second table: ten rows, a column for every number of dimensions ----
 const second = () => {
@@ -43,12 +43,12 @@ const stairs = (x, y, s, p) => { const P = []; for (let i = 0; i <= 80; i++) { c
 const lampPair = (x, y, s, v) => { for (const [k, b] of [[-1, 0], [1, 1]]) { const X = x + k * 98 * s, L = b && v; if (L) glow(X, y - 20 * s, 170 * s, 170 * s, .7, '255,214,120'); dot(X, y - 30 * s, 62 * s, L ? '#ffe9a8' : '#4a5f6b'); ring(X, y - 30 * s, 62 * s, { c: L ? '#ffd24a' : '#7f95a6', w: 6 }); rrect(X - 26 * s, y + 28 * s, 52 * s, 40 * s, 6, '#9fb4bf'); } };
 const salt = (x, y, s) => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const a = x + s * (-120 + 80 * i), b = y + s * (-120 + 80 * j); if (i < 3) line([[a, b], [a + 80 * s, b]], { c: '#5c7a88', w: 5 }); if (j < 3) line([[a, b], [a, b + 80 * s]], { c: '#5c7a88', w: 5 }); } for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) dot(x + s * (-120 + 80 * i), y + s * (-120 + 80 * j), ((i + j) % 2 ? 20 : 31) * s, (i + j) % 2 ? '#c3a2ff' : '#86d98f'); };
 const kinds = () => {
-  P0(); const X = [1560, 960, 360], C = ['w7', 'w10', 'w16'], Z = ['w9', 'w13', 'w21'], H = [A`الهضبة`, A`العازل الطوبولوجيّ`, A`ملح الطعام`], N = [A`عدد صحيح`, A`نعم أو لا`, A`صفر`], G = [ZC, YN, '#a9c3cd'];
-  X.forEach((x, i) => { const a = fade('006', C[i], .5), k = pop('006', Z[i], .5); if (a <= 0) return; alpha(a, () => { rrect(x - 275, 190, 550, 500, 26, 'rgba(18,48,60,.62)', { s: '#3d5a67', w: 4 }); [() => stairs(x, 425, .98, ss(0, 1, linT(w('006', 7), w('006', 9) + .3))), () => lampPair(x, 435, 1.12, on('006', 'w13')), () => salt(x, 410, 1)][i](); put(H[i], x, 646, 66, { al: 'c', c: K.w }); }); if (k > 0) group(x, 868, k, () => put(N[i], 0, 0, 92, { al: 'c', c: G[i] })); });
-  wr(A`فمن يقرّر؟`, 960, 1035, 116, '006', 'w22', { al: 'c', c: K.y });
+  P0(); const X = [1560, 960, 360], C = ['w7', 'w10', 'w16'], Z = ['w9', 'w13', 'w21'], H = [A`هضبة هول`, A`العازل الطوبولوجيّ`, A`ملح الطعام`], N = [A`عدد صحيح`, A`نعم أو لا`, A`صفر`], G = [ZC, YN, '#a9c3cd'];
+  X.forEach((x, i) => { const a = fade('006', C[i], .5), k = pop('006', Z[i], .5); if (a <= 0) return; alpha(a, () => { rrect(x - 275, 190, 550, 500, 26, 'rgba(18,48,60,.62)', { s: '#3d5a67', w: 4 }); [() => stairs(x, 425, .98, ss(0, 1, linT(w('006', 10), w('006', 14) + .3))), () => lampPair(x, 435, 1.12, on('006', 'w19')), () => salt(x, 410, 1)][i](); put(H[i], x, 646, 66, { al: 'c', c: K.w }); }); if (k > 0) group(x, 868, k, () => put(N[i], 0, 0, 92, { al: 'c', c: G[i] })); });
+  wr(A`فمن يقرّر؟`, 960, 1035, 116, '006', 'w28', { al: 'c', c: K.y });
 };
 // ---- 007: the five steps ----
-const path = () => { page(9, null); road('007', A`الطريق خمس خطوات`, ['w4', 'w10', 'w14', 'w17', 'w19'], [
+const path = () => { page(9, null); road('007', A`الطريق خمس خطوات`, ['w4', 'w10', 'w14', 'w19', 'w21'], [
   () => { line([[-132, 34], [132, 34]], { c: '#7a6a4a', w: 5 }); [-104, -48, 6, 72, 112].forEach((x, i) => bird(x, 34, .74, { c: ['#2f7fb0', '#c4470f', '#17845a', '#7a4fa3', '#a8761a'][i], look: i % 2 ? -1 : 1 })); }, () => compass(0, 0, 74, { mid: 0, rb: .2, names: 0 }), () => wheel(0, 0, 84, 0, { r0: .30, show: 3 }), () => { wheel(0, 0, 78, B.T * .5, { r0: .30 }); const P = Array.from({ length: 15 }, (_, i) => { const h = -2.3 + i / 14 * 1.5; return [96 * Math.cos(h), 96 * Math.sin(h)]; }); line(P, { c: '#b2402f', w: 8 }); arrow(P[12][0], P[12][1], P[14][0] + 5, P[14][1] + 5, { c: '#b2402f', w: 8, h: 26 }); }, () => { rrect(-110, -70, 150, 140, 8, '#cdbf97', { s: '#8a7d5c', w: 4 }); for (let i = 1; i < 4; i++) { line([[-110, -70 + 35 * i], [40, -70 + 35 * i]], { c: '#8a7d5c', w: 3 }); line([[-110 + 37.5 * i, -70], [-110 + 37.5 * i, 70]], { c: '#8a7d5c', w: 3 }); } put(M`\mathrm{?}`, 92, 40, 124, { al: 'c', c: '#b2402f' }); }],
-  [A`نعدّ ما ينعدم`, A`ثلاثة أسئلة`, A`نصنع عجلة`, A`ثم نديرها`, A`ماذا لا يعرف؟`]); };
+  [A`نعدّ ما ينعدم`, A`ثلاثة أسئلة`, A`نرتّبها على عجلة`, A`ثم نديرها`, A`ماذا لا يشمل؟`]); };
 export const s0 = [{ n: 'first', from: '001', f: first }, { n: 'metal', from: '002', f: metal }, { n: 'letter', from: '003', f: letter }, { n: 'falls', from: '004', f: falls }, { n: 'second', from: '005', f: second }, { n: 'kinds', from: '006', f: kinds }, { n: 'path', from: '007', f: path }];
