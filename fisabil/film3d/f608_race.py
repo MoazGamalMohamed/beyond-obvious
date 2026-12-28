@@ -409,7 +409,7 @@ def s_cloud(S, T):
     """One of the loops on the rim swells, stretches, tears, and a mountain of fire rolls away from the Sun."""
     space(5)
     E, f = sun((-5.0, 6.0, 0), 5.2)
-    cs = (((1, .20, .03), (1, .20, .02), .9), ((.95, .06, .10), (1, .05, .08), .7), ((.75, .05, .45), (.9, .06, .5), .55))
+    cs = (((1, .30, .03), (1, .26, .02), .55), ((.80, .07, .03), (1, .06, .02), .40), ((1, .48, .06), (1, .42, .03), .45))
     ms = [K.pbr("cm%d" % i, c, .85, sss=.2, emit=e, es=k) for i, (c, e, k) in enumerate(cs)]
     r = random.Random(3)
     PF = []
@@ -423,7 +423,7 @@ def s_cloud(S, T):
     fl = K.pbr("flp2", (1, .55, .12), .6, emit=(1, .42, .06), es=2.6)
     N = 40
     ST = [K.mesh("st", [(0, 0, 0)] * (N * 6), [(j * 6 + q, j * 6 + (q + 1) % 6, (j + 1) * 6 + (q + 1) % 6, (j + 1) * 6 + q) for j in range(N - 1) for q in range(6)], fl) for _ in range(5)]
-    lights((1, 4, 0), 2.2)
+    lights((1, 4, 0), 1.1)
 
     def anim(t, lt, u):
         f(t)
