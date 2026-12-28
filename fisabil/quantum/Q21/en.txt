@@ -1,0 +1,110 @@
+1|In 1985, three researchers at Berkeley put an electric circuit into a refrigerator. Its temperature was less than one thirtieth of a degree above absolute zero.
+2|In the circuit there are two metals, with a very thin insulating layer between them. Its area is small, but we can see it with an ordinary microscope. And in the two metals there are billions of electrons.
+3|They sent microwaves to it with a fixed frequency: two billion oscillations per second. Then they changed the current in the circuit little by little.
+4|The circuit could have responded at every current. But it responded at three values only. Three peaks appeared!
+5|Every peak is a transition from one energy level to the level above it. So the circuit has energy levels, like an atom. And in 2025, the three received the Nobel Prize for this work.
+6|This is the riddle of today. In an atom there are few electrons. Here there are billions. How do they get energy levels together, as if they were a single particle?
+7|And we also have a debt. All our algorithms are written on paper. Can we make a qubit from a circuit like this one?
+8|Yes. And the best known qubit of this kind is called the transmon.
+9008|The transmon.
+9|We begin with a simple circuit that does not work, then we replace a single part of it, and it works. Then we rotate the qubit, measure it, and join it to its neighbour.
+101|What do we want now? We want a list of what we ask from a real qubit.
+102|The physicist DiVincenzo wrote it in 2000, and it has five conditions. First: two levels for zero and one, in a system of which we can make many copies.
+103|Second: that we begin from zero. Third: that the state lasts much longer than the time of a gate. Fourth: gates that are enough for every algorithm. And fifth: that we can measure any qubit we want.
+104|Atoms come ready: they are all alike, and their levels do not change. But we do not choose them. As for the circuit, we draw it ourselves, and choose its levels as we like.
+105|In return, no circuit is exactly like another one, and the material around it spoils its state. Today we go through the list, condition by condition. And we begin with the two levels.
+201|What do we want now? We want the simplest circuit that has energy levels.
+202|It has two parts. The capacitor: two plates on which the charge gathers. And the inductor: a coiled wire, in which the current makes a magnetic flux.
+9202|A capacitor, and an inductor.
+203|The charge leaves the capacitor, passes through the coil, then comes back. So it oscillates like a mass on a spring. And the energy moves between the electric field and the magnetic field.
+204|The energy of the circuit has two parts. The first is the square of the charge, divided by twice the capacitance. It is like the kinetic energy, and the capacitance is like the mass.
+205|The second is the square of the magnetic flux, divided by twice the inductance of the coil. It is like the energy of a spring when we stretch it.
+206|And from quantum mechanics we know the levels of a spring: a ladder with equal steps. Every step is Planck's constant times the frequency. And we choose a frequency close to that of a Wi-Fi network: five gigahertz.
+207|We make the circuit from a superconducting metal. An ordinary metal has a resistance that turns energy into heat, so no clear level remains. In this metal no resistance appears.
+9207|A superconductor.
+208|And we cool it a lot, so that it begins from zero. At one degree above absolute zero, heat lifts it to the higher levels. At one fiftieth of a degree, we find it in zero almost always. This is the second condition.
+209|Pause the video and think. We send a wave to this circuit that takes it from level zero to level one. Does it stop there?
+210|No! The steps are equal, so the same wave takes it from one to two, then to three. It climbs the whole ladder, and we have no qubit. We need a ladder with different steps.
+301|What do we want now? We want a part that we put in the place of the coil, so that the steps become different.
+302|We take two superconducting metals, with an insulator about one nanometre thick between them. This is the Josephson junction.
+9302|A Josephson junction.
+303|In a superconducting metal, the electrons move in pairs, called Cooper pairs. And all the pairs are in one state, with one phase.
+9303|Cooper pairs.
+304|This is the solution of the riddle. We do not need billions of phases. In the circuit there is one variable: the phase difference between the two sides, phi. And its Schrödinger equation is like the equation of a single particle.
+305|The pairs cross the insulator without a battery. And the current is the critical current times the sine of phi. If the two phases are equal, there is no current. The largest current comes when there is a quarter turn between them.
+9305|The critical current.
+306|And if we connect a battery, the pairs have two different energies on the two sides. The phase turns at a rate that follows the energy, as we know from Schrödinger's equation. So phi turns with time, and its rate is given by the voltage.
+307|From the current and the voltage we calculate the energy: minus the Josephson energy, times the cosine of phi. The energy is smallest when the two phases are equal. And it grows as they move apart.
+308|And we know this equation: it is the energy of a pendulum! The angle is phi, gravity is the Josephson energy, and the mass is the capacitor.
+309|If the pendulum swings a little, it is like a spring. If it swings a lot, the swing becomes slower, because the force that brings it back grows less than the angle. So the frequency goes down, and the steps of the ladder get closer to each other as we climb!
+310|We return to the three peaks. The current changes the shape of the well, and the steps become smaller. And because they are different, the wave fits every step at another current. Three steps, and three peaks.
+401|What do we want now? We want to calculate these steps.
+402|To move a single electron to the plate, we need the charging energy. A pair has twice the charge, and the energy goes like the square. So for one pair it is four times as large.
+9402|The charging energy.
+403|So this is the equation of the circuit. The first term is four charging energies, times the square of the number of pairs that moved: n. The second term is minus the Josephson energy, times the cosine of phi. The first is the motion of the pendulum, and the second is its height.
+404|n and phi are like momentum and position. If one of them is definite, the other one is not. So the pendulum is never at rest, not even in the lowest level.
+405|We approximate the cosine for small angles. The first term has the square of phi: a spring. And its step is the square root of eight, times the Josephson energy, times the charging energy.
+406|The second term is negative, and it has phi to the power four. Its effect appears only when the angle is large. That is why it lowers the higher levels more.
+407|And we calculate the average in every level. If the Josephson energy grows, this term becomes larger. But the angle also becomes smaller, because gravity is stronger. So one cancels the other, and only the charging energy remains.
+408|The result is easy to read. The first step is smaller by one charging energy. And every step after it is smaller than the one before it by another charging energy.
+409|We take numbers close to real devices. The Josephson energy is fifty times the charging energy. So the first step is 4.7 gigahertz. And the second is 4.4.
+410|The difference is small, but it is enough. The wave that fits the first step does not fit the second. So we have two levels alone: a qubit! And the name of this difference is the anharmonicity.
+9410|Anharmonicity.
+411|Pause the video and think. The difference is the charging energy. And it grows if we make the capacitor smaller. So why don't we choose the smallest capacitor?
+412|Because a small capacitor is sensitive to every charge nearby. And this is the story of the first qubit of this kind.
+501|What do we want now? We want a qubit that is not spoiled by what is around it.
+502|In 1999, Nakamura and two colleagues made a very small circuit. They saw the state oscillate between zero and one. But they saw it for about two nanoseconds only!
+503|In the material around the circuit, there are charges that move. Every charge attracts the pairs or repels them. So a number that we do not know enters the equation: the outside charge.
+9503|Charge noise.
+504|This number changes the frequency of the qubit from one moment to the next. And the phase turns with this frequency. So after a short time, we do not know where the phase has arrived.
+505|In 2007, Koch and his colleagues at Yale found a simple solution: we add a large capacitor. So the charging energy becomes smaller, and the ratio of the two energies becomes larger.
+506|We keep the frequency of the qubit at five gigahertz, and calculate how much the outside charge changes it. If the two energies are equal, it changes it by six gigahertz. If the ratio is fifty, the change is more than half a million times smaller!
+507|Why? We return to the pendulum. The effect of the outside charge appears only if the pendulum makes a full turn, and passes the highest point. Otherwise it is a phase that we can remove from the equation.
+508|And a heavy pendulum reaches the top only by tunnelling. The probability of this goes down exponentially as the ratio grows.
+9508|Tunnelling.
+509|As for the difference between the two steps, it goes down slowly, like one over the square root of the ratio. So we lost a little of the difference, and gained an exponential protection. This is the whole idea of the transmon.
+510|And in 2025, researchers at Princeton made a transmon whose state lasts more than a thousandth of a second. We began with two nanoseconds!
+601|What do we want now? We want to make the gates. And we begin with one qubit.
+602|We put a wire close to the circuit, and send a pulse of microwaves into it, with the frequency of the qubit. The field pushes the pairs back and forth, and the Bloch vector turns. This is the resonance we know from the third lecture.
+603|The angle of rotation is the area under the curve of the pulse. One area gives half a turn: this is the X gate. And half the area: a quarter turn, and we arrive at an equal superposition.
+604|And the phase of the wave chooses the axis of rotation. If the wave begins at its crest, we turn about x. If we delay it by a quarter of a cycle, we turn about y.
+605|A rotation about z is even easier. We send no pulse at all. We change the phase of the next pulses in the computer. What matters is the angle between the qubit and the pulse.
+606|So what is the shortest possible pulse? A short pulse contains many frequencies. If the frequency of the second step is among them, the state leaks to level two, and leaves the qubit.
+9606|Leakage.
+607|We calculated this. A pulse of five nanoseconds makes an error about three times in every hundred. And at twenty nanoseconds, the error goes down to less than twice in every hundred thousand.
+608|Pause the video and think. The difference between the two steps is now half of what it was. What do we do with the length of the pulse?
+609|We double it. The width of the frequencies goes like one over the length of the pulse. And now we read the third condition. If the state lasts a thousandth of a second, and a gate takes twenty nanoseconds, then we have time enough for fifty thousand gates.
+701|What do we want now? We want to know the outcome: zero or one?
+702|We saw in the fourth lecture that beside the qubit there is another circuit, the resonator. And its frequency follows the state of the qubit. Now we learn why.
+703|The frequency of the resonator is seven gigahertz, far from the frequency of the qubit. So no energy moves between them. But the levels of each one push the levels of the other one a little.
+9703|Dispersive readout.
+704|And the push differs between zero and one. So we find two frequencies for the resonator, with about two megahertz between them.
+705|This is like a glass that we tap. From the tone we know whether it is full or empty. We do not touch what is in it, and we do not look at it.
+706|We send a wave whose frequency is in the middle between the two. It comes back from the resonator, and its phase has turned by a quarter of a turn: in one direction with zero, and in the other direction with one. So we read the phase.
+707|And this wave that comes back is the trace we have been talking about since the first lecture. It carries the knowledge of the state, so the superposition ends.
+708|And no energy moves to the qubit. So if we find one, then measure a second time quickly, we find one again. And this is the fifth condition.
+801|What do we want now? We want the last condition: a gate between two qubits.
+802|We put a small capacitor between the two circuits, so the charge of the first pushes the charge of the second. If two states of the pair have the same energy, the pair moves from one of them to the other, then comes back.
+803|And here is a beautiful idea. The state one-one is close to the state two-zero, in which the first qubit is in level two. So we change the frequency of the first with a magnetic flux, until the two energies are equal.
+804|The state goes to two-zero, then comes back. It is a full trip between two levels, like the neutron of the third lecture. So it comes back with a minus sign!
+805|The other states find no state with their energy, so they stay as they are. Only the sign of one-one changes. And the name of this gate is the controlled Z.
+9805|Controlled Z.
+806|With a Hadamard before it and after it on the second qubit, it becomes the CNOT gate. In our calculation, the trip takes thirty-six nanoseconds.
+807|Notice what happened. Level two was a problem in the short pulse. Here it became a tool. And with this the list is complete.
+901|What do we want now? We want to test these laws, with programs that do not use them.
+902|The first program returns to Berkeley. It solves Schrödinger's equation for the well, and takes only the critical current and the capacitance from the paper. It finds three values of the current, which agree with the measured peaks within the error of the measurement.
+903|The second calculates the effect of the outside charge. The points go down exponentially with the ratio, as the law says. As for the difference between the two steps, it goes down much more slowly.
+904|The third sends pulses to seven levels. The longer the pulse, the faster the error goes down. In a real device there are other errors too, which we study in the next lecture.
+905|The fourth joins two circuits. It finds two frequencies for the resonator with two megahertz between them, as the law says. And it finds that the state one-one comes back with a minus sign, in more than ninety-nine of every hundred times.
+951|This is the whole board. And on it are three ideas that we want to stay with you.
+952|First: a superconducting circuit is one quantum particle. Its physical meaning: all the Cooper pairs have one phase, so the circuit has energy levels.
+953|Second: the Josephson junction makes the steps of the ladder different. Its physical meaning: the pendulum becomes slower when it goes higher, so the wave fits one step only.
+954|Third: the large capacitor protects the qubit. Its physical meaning: the effect of the outside charge appears only if the pendulum makes a full turn, and this is very rare.
+955|And we return to the ledger of debts. We paid the debt of the last lecture: we made a real qubit, and it has the five conditions. The new debt is in the third condition. We said how long the state lasts. But how do we measure this time, and what ends it?
+957|Answer from memory. Why are the coil and the capacitor not enough for us?
+958|Because the steps of the ladder are equal. So the wave that moves it from zero to one goes on climbing.
+959|And how do we measure the qubit without giving it energy?
+960|We measure the frequency of the resonator beside it. This frequency follows its state.
+961|The papers of today are three. The first is the Berkeley experiment. The second is the paper of Koch and his colleagues on the transmon. The third is a wide review by Krantz and his colleagues, which they wrote as a guide for engineers.
+962|In the next lecture, we put the qubit in level one, and wait. It returns to zero by itself. And sometimes its phase is lost before that. So who is it that measures it, when we do not see?
+963|Until we meet again.
