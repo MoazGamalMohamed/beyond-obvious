@@ -1,8 +1,8 @@
-// kit.js: problem video 8. Its chain of six problems and the drawings its pages share (values = white, weights = orange, answers = gold, right and small = green, wrong = red, sensitivities and messages = violet)
+// kit.js: problem video 8. Its chain of six problems and the drawings its pages share (values = white, weights = orange, outputs = gold, right and small = green, wrong = red, sensitivities and derivatives = violet)
 import * as B from 'board'; import { setChain, wr, fade, pop } from 'kit'; import { K, A, M, put, q, on, line, dot, ring, rrect, poly, alpha, cl, num, group } from 'board'; import SIM from 'sim';
 export * from '../../L16/scenes/kit.js'; export { SIM };
 import { bowl, DO, BO } from '../../L16/scenes/kit.js';
-setChain([A`الفرق في الفرق`, A`بارامترات وضربات`, A`حرف التاء`, A`صغيران أم كبير؟`, A`الرسالة تعود`, A`عند الطرف`]);
+setChain([A`الفرق في الفرق`, A`البارامترات والحساب`, A`حرف التاء`, A`صغيران أم كبير؟`, A`المرور الخلفيّ`, A`عند الطرف`]);
 export const MSG = K.p;
 // the head of a problem: its number in a gold disc and its name
 export const head = (n, m, id) => { const k = pop(id, 'w1', .5); if (k > 0) { dot(1790, 190, 52 * k, K.y); num(n, 1790, 215, 78 * k, { al: 'c', c: '#22303a' }); } wr(m, 1705, 215, 88, id, 'w2', { c: K.y }); };

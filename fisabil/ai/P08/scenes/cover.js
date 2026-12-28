@@ -1,4 +1,4 @@
-// cover.js: the cover of the video (engine/poster.js): two small windows against a big one
+// cover.js: the cover of the video (engine/poster.js): two small filters against one big filter
 import * as B from 'board'; import { K, A, M, put, line, dot, ring, rrect, group } from 'board';
 export function poster(o = {}) { const g = B.g, q = { ty: 330, ...o }, over = f => { g.save(); g.shadowColor = 'rgba(4,8,18,.95)'; g.shadowBlur = 26 * g.getTransform().a; f(); f(); g.restore(); f(); };
   { const G = g.createRadialGradient(960, 760, 60, 960, 640, 1400); G.addColorStop(0, '#1d4d4a'); G.addColorStop(.5, '#122a33'); G.addColorStop(1, '#080f16'); g.fillStyle = G; g.fillRect(0, 0, 1920, 1080); }
