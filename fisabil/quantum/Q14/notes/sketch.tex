@@ -1,0 +1,25 @@
+% sketch.tex: the two drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{6B3FA0}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K},ctl/.style={circle,fill=#1,inner sep=1.7pt},gate/.style={draw=#1,fill=white,text=#1,line width=1.1pt,minimum width=9mm,minimum height=7.5mm,inner sep=2pt},
+  pics/not/.style={code={\draw[#1] (0,0) circle (.17); \draw[#1] (-.17,0) -- (.17,0) (0,-.17) -- (0,.17);}},
+  pics/met/.style={code={\draw[draw=B,fill=white,line width=1.1pt] (-.5,-.4) rectangle (.5,.4); \draw[B] (-.3,-.15) arc (160:20:.32); \draw[B,->] (0,-.18) -- (.27,.24);}}}
+\newcommand{\ket}[1]{|#1\rangle}
+\begin{document}
+% 1 the circuit of Bernstein and Vazirani for s = 101
+\begin{tikzpicture}
+\foreach \i/\s in {1/1,2/0,3/1} {\draw (0,-\i) node[left] {$\ket0$} -- (9.2,-\i); \node[gate=B] at (1.2,-\i) {$H$}; \node[gate=B] at (7.1,-\i) {$H$}; \pic at (9.2,-\i) {met}; \node[right] at (9.8,-\i) {$s_\i=\s$};}
+\draw (0,-4.1) node[left] {$\ket-$} -- (9.2,-4.1) node[right] {$\ket-$}; \draw[O,fill=O!10,line width=1.1pt] (2.2,-.45) rectangle (5.6,-4.6); \node[text=O,above] at (3.9,-.45) {$U_f$};
+\foreach \i in {1,2,3} \draw (2.2,-\i) -- (5.6,-\i); \draw (2.2,-4.1) -- (5.6,-4.1);
+\draw (3.1,-1) node[ctl=K] {} -- (3.1,-4.27); \pic at (3.1,-4.1) {not}; \draw (4.7,-3) node[ctl=K] {} -- (4.7,-4.27); \pic at (4.7,-4.1) {not};
+\foreach \i/\s in {1/-,2/+,3/-} \node[above] at (6.12,-\i) {$\ket\s$};
+\end{tikzpicture}
+% 2 the circuit of Simon
+\begin{tikzpicture}
+\draw (0,1.6) node[left] {$\ket{0\dots0}$} -- (7.1,1.6); \draw (0,0) node[left] {$\ket{0\dots0}$} -- (7.1,0); \foreach \y in {0,1.6} \draw (.32,\y-.2) -- (.52,\y+.2) node[above] {$n$};
+\node[gate=B,minimum width=11mm] at (1.6,1.6) {$H^{\otimes n}$}; \node[draw=O,fill=O!10,text=O,line width=1.1pt,minimum width=15mm,minimum height=26mm] at (3.5,.8) {$U_f$}; \node[gate=B,minimum width=11mm] at (5.4,1.6) {$H^{\otimes n}$}; \pic at (7.1,1.6) {met}; \node[right] at (7.7,1.6) {$y$}; \pic at (7.1,0) {met}; \node[right] at (7.7,0) {$v=f(x_0)$};
+\node at (2.4,-.95) {$\sum_x\ket x\ket0$}; \node at (5.0,-.95) {$\sum_x\ket x\ket{f(x)}$};
+\end{tikzpicture}
+\end{document}

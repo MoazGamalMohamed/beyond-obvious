@@ -1,0 +1,54 @@
+# Lecture 14, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: السرّ المخفيّ: خوارزميّة سايمون | الحوسبة الكمّيّة من الصفر، المحاضرة 14
+TITLE (en): The hidden secret: Simon's algorithm | Quantum Computing, Lecture 14
+
+صندوق أسود يخفي عددًا من ستّة بتّات، ولا يعطي إلّا بتًّا واحدًا في كلّ استعمال. اللاعب العاديّ يستعمله مرّة، ثمّ يخمّن، فيربح مرّة من كلّ 32. وفي عام 2023 ربحت شريحة كمّيّة في ثلاثة أرباع المرّات تقريبًا! فكيف نعرف ستّة بتّات من استعمال واحد؟
+
+ملفّ المحاضرة، وفيه البراهين كلّها وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/quantum-computing/14/
+
+هذه المحاضرة الرابعة عشرة من مقرّر كامل في الحوسبة الكمّيّة (quantum computing)، بالعربية الفصحى، من فوتون واحد إلى حدود البحث. نشرح كلّ كلمة في مكانها، وكلّ معادلة ومعناها الفيزيائيّ: نكتب عددًا سرّيًّا في دالّة، ثمّ نقرؤه من إشاراتها بخوارزميّة برنستين وفازيراني (Bernstein-Vazirani algorithm). ثمّ نخفي سرًّا أصعب، ونرى بمسألة يوم الميلاد (birthday problem) لماذا يعجز عنه الحاسوب العاديّ. وبعد ذلك نجده بالتداخل: خوارزميّة سايمون (Simon's algorithm)، وهي التي ألهمت شور خوارزميّته المشهورة. وأخيرًا نرى ماذا يبقى من هذا الربح في شرائح حقيقيّة لها أخطاء.
+
+ما تحتاج إليه: المحاضرتان الثانية عشرة والثالثة عشرة.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+D. R. Simon, SIAM J. Comput. 26, 1474 (1997)
+B. Pokharel, D. A. Lidar, Phys. Rev. Lett. 130, 210602 (2023)
+P. Singkanipa et al., Phys. Rev. X 15, 021082 (2025)
+E. Bernstein, U. Vazirani, SIAM J. Comput. 26, 1411 (1997)
+R. Cleve et al., Proc. R. Soc. Lond. A 454, 339 (1998)
+P. W. Shor, SIAM J. Comput. 26, 1484 (1997)
+
+البرنامج الأوّل يلعب لعبة التخمين مع أخطاء البوّابات والقياس المنشورة. والثاني يختار دوالّ سايمون عشوائيًّا، ويتابع السعات كلّها، ويعدّ استعمالات الحاسوب العاديّ. ثمّ نقارن النتائج بقوانين السبّورة. الشرائح في المشاهد مرسومة، وليست صورًا، وأحجامها ليست بمقياس واحد.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #خوارزميات #فيزياء_الكم
+
+=== EN ===
+A black box hides a number of six bits, and gives only one bit in each use. An ordinary player uses it once, then guesses, and wins one game in 32. In 2023 a quantum chip won in about three quarters of the games! How can we learn six bits from one use?
+
+The file of the lecture, with all proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/quantum-computing/14/
+
+This is the fourteenth lecture of a full course on quantum computing in standard Arabic with English captions, from one photon to the edge of research. Every word is explained where it first appears, and every equation with its physical meaning: we write a secret number in a function, then read it from its signs with the Bernstein-Vazirani algorithm. Then we hide a harder secret, and the birthday problem shows why an ordinary computer cannot find it. After that we find it with interference: this is Simon's algorithm, which inspired Shor's famous algorithm. At the end we see what remains of this gain in real chips with errors.
+
+What you need: Lectures 12 and 13.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+D. R. Simon, SIAM J. Comput. 26, 1474 (1997)
+B. Pokharel, D. A. Lidar, Phys. Rev. Lett. 130, 210602 (2023)
+P. Singkanipa et al., Phys. Rev. X 15, 021082 (2025)
+E. Bernstein, U. Vazirani, SIAM J. Comput. 26, 1411 (1997)
+R. Cleve et al., Proc. R. Soc. Lond. A 454, 339 (1998)
+P. W. Shor, SIAM J. Comput. 26, 1484 (1997)
+
+The first program plays the guessing game with the published errors of the gates and of the measurement. The second one chooses Simon's functions at random, follows all amplitudes, and counts the uses of an ordinary computer. Then we compare the results with the laws on the board. The chips are drawn, they are not pictures, and their sizes are not to one scale.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #algorithms #simonsalgorithm

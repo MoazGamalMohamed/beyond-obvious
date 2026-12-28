@@ -1,0 +1,102 @@
+1|In 2023 two researchers in California published an experiment on superconducting chips. Each chip has twenty-seven qubits.
+2|The experiment was a game between a referee and a player. The referee chooses a secret number of six bits, and hides it in a black box.
+3|The player uses the box only once, then guesses the number. After every guess the referee chooses a new secret.
+4|But the box gives only one bit in each use. So the ordinary player learns one bit of the six, and guesses the other five.
+5|It wins once in every thirty-two games. The quantum chip won in about three quarters of the games!
+6|This is the riddle of today: how do we learn six bits from one use, when the box gives only one bit?
+7|We have a debt from the previous lecture. The gain was large when we want to be completely sure, and small if we accept a small error. Is there a problem in which the gain stays large in both cases?
+8|Our road has nine steps. We write the secret in a function, then we read it from its signs. Then we hide a harder secret, and see why the ordinary computer cannot find it.
+9|After that we find it with interference. Then we return to the chip, and test all of this on the computer.
+101|What do we want now? We want to hide a number in a function.
+102|Imagine a lamp and six switches. Some of the switches are wired to the lamp. If we press a wired switch, the lamp changes: from dark to bright, or from bright to dark.
+103|The secret is which switches are wired. We write it as a number of six bits: one for a wired switch, and zero for a switch that is not wired. We call this number s.
+104|We choose the switches that we press. This is the input x. After that we look only at the lamp: is it bright or dark?
+105|This is the function: we multiply each bit of the secret s by the matching bit of x, then we add the products without carry.
+106|The meaning of the product: a switch has an effect only if it is wired and we pressed it. The meaning of addition without carry: two wired switches together bring the lamp back to where it was.
+107|The ordinary computer presses one switch each time. So it needs six uses for six bits, and a hundred uses for a hundred bits.
+108|There is no faster way. Every use gives it one bit, and the secret has a hundred bits.
+201|What do we want now? We want to read the whole secret from one use.
+202|We begin as in the previous lecture: a superposition of all inputs, and the last qubit in the state minus, then the box once. The value of the function becomes a sign in the amplitude of each input.
+203|Here the function is a sum. So the sign of the sum is a product of signs, and every qubit has a sign of its own.
+204|If the bit of the secret is zero, its qubit stays in the state plus. If it is one, a minus sign appears in front of the one, and the qubit is now in the state minus.
+205|So every qubit has its own state, and there is no entanglement between them. In every qubit there is one bit of the secret: plus for zero, and minus for one.
+206|Then we apply Hadamard to every qubit. Plus becomes zero, and minus becomes one. Then we measure, and read the whole secret!
+207|One use instead of a hundred. This is the algorithm of Bernstein and Vazirani.
+9207|The Bernstein-Vazirani algorithm.
+208|Its physical meaning: every qubit is an interferometer, like the one of the first lecture. The box delays one of the two paths by half a wave, in the interferometers that match a one in the secret.
+209|Pause the video and think. The box has one output, which gives one bit. So where did the hundred bits appear?
+210|They appeared in the input qubits themselves. We sent all of them in the state plus, and some came out in the state minus. The output qubit stayed as it was.
+301|What do we want now? We want to know whether this gain is large.
+302|A hundred uses became one. This is a real gain. But a hundred uses are easy work for an ordinary computer. So we look for a secret that it cannot find.
+303|In 1994 Daniel Simon wrote this problem. We put in a number of n bits, and a number of n bits comes out of the box.
+304|Every value that comes out has exactly two inputs. If we add the secret s to the first input without carry, we find the second one. We call it the partner.
+305|Here is an example with three bits, and its secret is one one zero. The input zero zero zero gives five. Its partner is one one zero, and it gives five too.
+306|The input zero zero one gives two. Its partner is one one one, and it gives two as well. The difference between any two partners is the secret itself.
+307|Imagine a large hall in which everybody is a twin. The step from the seat of any person to the seat of the twin is the same in the whole hall. The secret is this step.
+308|And the hall is dark. In every use of the box we light one seat, and see one face. How many seats do we light until we know the step?
+401|What do we want now? We want to calculate how many uses the ordinary computer needs.
+402|One value does not help it, because the values are random. It knows the secret only when it finds the same value twice. Then it adds the two inputs without carry, and finds the secret.
+403|This is like a known problem: how many people in a room are enough for two of them to share a birthday? Twenty-three people make the probability larger than one half!
+9403|The birthday problem.
+404|The reason is that we count the pairs. Among twenty-three people there are two hundred and fifty-three pairs, and every pair is a chance.
+405|It is the same here. If we used the box k times, we have about half of k squared pairs. The probability that any pair are partners is about one over two to the power n.
+406|So k squared must be close to two to the power n. That is, k is close to two to the power of half of n.
+407|For a hundred bits this is two to the power fifty, about a million billion. With a million uses per second, the computer works for more than thirty years!
+408|Pause the video and think. If the ordinary computer may be wrong now and then, does its work become easy?
+409|No. If it uses the box a billion times, the probability that it finds two partners is less than one in a million million. So this problem stays hard even if we accept a small error.
+501|What do we want now? We want to bring the two partners together in one state.
+502|We prepare two registers of qubits. The first is for the input, and it is in a superposition of all inputs. The second is for the value, and it begins at zero. Then we use the box once.
+503|Then we measure the second register alone. Suppose we found five. What remains in the first register is only the two inputs that give five.
+504|They are the two partners! Now they are in one superposition, with the same amplitude. One use brought them together.
+505|But if we measure the first register now, we find only one of the two, and the other is lost. And if we repeat the experiment, we find another value and two other partners.
+506|So we need a measurement that does not tell us what the input is, but what the relation between the two partners is.
+507|Pause the video and think. What changes if we leave the second register alone and do not measure it?
+508|Nothing changes in the outcomes of the first register. We saw in Lecture 12 that the state of one part of the system is not affected by measuring the other part. We measured it only to make the explanation easier.
+601|What do we want now? We want to make the two partners interfere.
+602|We apply Hadamard to every qubit of the first register. Then every input x reaches every outcome y, and carries a sign. The sign comes from the sum of the bits of x multiplied by the bits of y, without carry.
+603|To every outcome there are two paths: one from the first input, and one from its partner. So its amplitude is the sum of two arrows.
+604|The partner is the first input plus the secret. So the difference between the two signs comes from the secret alone: the sum of the bits of s multiplied by the bits of y.
+605|If this sum is zero, the two arrows point the same way, and they add up. If it is one, they are opposite, and one cancels the other.
+606|So we find only the outcomes whose sum with the secret is zero. This is the most important equation of today.
+607|In our example four of the eight outcomes appear, each with the same probability. The other four never appear.
+608|The physical meaning is like the double-slit experiment. The two partners are the two slits, and the secret is the distance between them.
+9608|The double slit.
+609|Each time the place of the slits changes, but the distance between them is fixed. The dark fringes follow this distance alone, so they do not change.
+701|What do we want now? We want to calculate the secret from these outcomes.
+702|Every outcome is an equation for the bits of the secret. Suppose we found one one zero. Then the first and the second bit add up to zero without carry, so they are equal.
+703|We had eight possible numbers, and four remain. Every new equation removes half of them.
+704|Then we repeat the experiment and find zero zero one. So the third bit of the secret is zero. Two numbers remain: zero zero zero, and one one zero. The first is impossible, because the two partners are different. So this is the secret!
+705|An outcome may repeat, and then we learn nothing from it. But that does not cost us much. On average the number of bits n plus six tenths is enough.
+706|For a hundred bits a hundred and one uses are enough, instead of a million billion! This is Simon's algorithm.
+9706|Simon's algorithm.
+707|Every time the secret grows by two bits, the work of the ordinary computer doubles, and the quantum work grows by only two uses. This is an exponential gain.
+9707|An exponential speedup.
+708|Pause the video and think. In the first algorithm one use was enough. Why is it not enough here?
+709|Because here every outcome is one equation, with one bit of information about the secret. The secret has a hundred bits, so we need about a hundred outcomes.
+710|This idea opened a large door. Peter Shor wrote that Simon's algorithm was what inspired his famous algorithm. We will reach it in Lecture 17.
+801|What do we want now? We want to see what happens in a real device.
+802|In the chip the gates make small errors, and the coherence is lost with time. For a secret of twenty-six bits the circuit has up to forty-four CNOT gates.
+803|Meanwhile many qubits are waiting. So the two researchers sent them pulses that flip them again and again. The delay that a qubit gathers before the pulse is cancelled by what it gathers after it. The name of this is dynamical decoupling.
+9803|Dynamical decoupling.
+804|With six bits the chip won sixty times in a hundred. With these pulses it became seventy-five.
+805|With twenty-six bits the second chip won about two times in a thousand. This looks small. But the ordinary player wins once in thirty-three million!
+806|In 2025 came the turn of Simon's problem, on two chips with one hundred and twenty-seven qubits each. The secret had twenty-nine bits, with at most four ones.
+807|The device needed fewer than sixty uses on average. The ordinary computer needs more than a hundred and fifty, and a quantum computer without errors needs sixteen.
+808|Is this a practical use? Not yet. The researchers put the secret in the box themselves. But they proved that the gain appears in a real device, with all its errors.
+901|What do we want now? We want to test what we wrote with programs that do not know our laws.
+902|The first test is the guessing game. In an ideal device the program always found the secret. Then we put in the published errors of the gates and of the measurement, and it found the secret eighty-four times in a hundred. The device wins less often, because coherence is lost in it too.
+903|The second is for Simon's functions. The program chose random functions, from two bits to ten. The quantum computer needed the number of bits plus six tenths, as we expected.
+904|The ordinary computer needed forty looks with ten bits. With twenty bits it needed more than one thousand two hundred. So it follows the square root of the number of inputs.
+905|In the third we put in small errors. We flipped every bit of the outcome with a small probability. With one in a hundred the program found the secret, and needed a few more outcomes. With ten in a hundred it is often wrong.
+951|This is the whole board. It holds three ideas that we want to stay with you.
+952|First: the sign of a sum is a product of signs. Its physical meaning: every qubit is an interferometer of its own, and reads its bit of the secret.
+953|Second: interference shows the relation between two inputs, and does not show the inputs themselves. Its physical meaning: the fringes follow the distance between the slits, and not their place.
+954|Third: the gain is exponential if there is a hidden order in the function. Its physical meaning: the ordinary computer looks at scattered values, and interference reaches what connects them all.
+955|We return to the ledger of debts. We paid the debt of the previous lecture: yes, there is a problem in which the gain stays large with a small error. And we have a new debt: when do we find this secret in a problem that we did not make ourselves?
+957|Answer from memory. Why does every qubit come out of the first algorithm without entanglement?
+958|Because the function is a sum, so its sign splits into a sign for every qubit alone.
+959|And why does half of the outcomes never appear in Simon's algorithm?
+960|Because the two partners reach them with opposite signs, so one cancels the other.
+961|There are three papers today. The first is by Simon, from 1994. The second is for the guessing game on the chip. The third is for Simon's problem on one hundred and twenty-seven qubits.
+962|In the next lecture we change one thing: the value repeats after equal steps, like a wave. How do we read the length of the step? Here we need the quantum Fourier transform.
+963|Until we meet again.
