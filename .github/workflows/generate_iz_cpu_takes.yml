@@ -76,8 +76,13 @@ jobs:
           # Dec 25: memory log once a minute, to see whether the hung takes (silent in "Generating audio") are swapping
           ( while sleep 60; do echo "mem $(date -u +%H:%M) $(free -m | awk '/Mem/{printf "used=%s avail=%s ", $3, $7} /Swap/{printf "swap=%s", $3}') load=$(cut -d" " -f1 /proc/loadavg)"; done ) &
           MEMLOG=$!
-          nice -n 10 python gen_cpu_iz.py "$EP"
+          # Dec 28: 5 of 12 takes on bf16 runners still hung until the 50 min job timeout, and GitHub keeps no log for a
+          # timed-out job. Healthy steps take 18-28 min, so stop at 36 min: SIGABRT makes faulthandler print where
+          # every thread is stuck, and the job fails with its log kept.
+          rc=0
+          timeout -s ABRT 36m nice -n 10 python -X faulthandler gen_cpu_iz.py "$EP" || rc=$?
           kill $MEMLOG || true
+          if [ "$rc" -ne 0 ]; then echo "::error::take ${EP}@${IZ_SEED} ended with rc=$rc (124 = stuck past 36 min, traceback above)"; exit "$rc"; fi
       - uses: actions/upload-artifact@v4
         with:
           name: take-${{ matrix.ep }}-s${{ matrix.seed }}
