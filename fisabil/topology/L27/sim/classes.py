@@ -1,7 +1,7 @@
 """classes.py : the ten symmetry classes, written once for all programs of Lecture 27.
 
 A gapped one-particle matrix H (zero energy lies in the gap) may obey
-  T : T H(k) T^-1 = +H(-k),  T antiunitary, T^2 = +1 or -1   (the film run backwards)
+  T : T H(k) T^-1 = +H(-k),  T antiunitary, T^2 = +1 or -1   (the time reversal)
   C : C H(k) C^-1 = -H(-k),  C antiunitary, C^2 = +1 or -1   (particle <-> hole)
   S : S H(k) S^-1 = -H(k),   S unitary,     S^2 = 1           (the chiral symmetry)
 T = U_T K and C = U_C K, where K is complex conjugation. The table below lists (T^2, C^2, S); 0 means "absent".

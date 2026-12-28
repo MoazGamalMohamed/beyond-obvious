@@ -1,10 +1,10 @@
-"""zero.py OUT.json [SAMPLES] : how near does the lowest level of a random room come to zero energy?
+"""zero.py OUT.json [SAMPLES] : how near does the lowest level of a random system come to zero energy?
 
 For each of the ten classes a Hermitian matrix is filled with random numbers and then made to obey the symmetries of the class, nothing else:
   H -> (H + T H T^-1)/2,   H -> (H - C H C^-1)/2,   H -> (H - S H S^-1)/2.
-E_1 is the distance of the nearest level from zero (in units of its median). If n numbers have to vanish together before a level can touch zero, the share of rooms with E_1 < e grows as e^n.
+E_1 is the distance of the nearest level from zero (in units of its median). If n numbers have to vanish together before a level can touch zero, the share of systems with E_1 < e grows as e^n.
 The program measures n: with x = E_1 below a cut e_c, the most likely exponent is 1 / mean(ln(e_c / x)).
-It also keeps the levels of one room of each class for the picture of the compass.
+It also keeps the levels of one system of each class for the picture of the compass.
 """
 import json
 import sys

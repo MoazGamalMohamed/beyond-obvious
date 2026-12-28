@@ -1,9 +1,9 @@
 """clock.py OUT.json N[,N...] LEVELS : N Majorana halves at one end of a chain, joined four at a time by random numbers.
 
 H = sum_{i<j<k<l} J_ijkl  g_i g_j g_k g_l,   J random and real.
-The film run backwards leaves every half as it is (g -> g) and turns i into -i. A pair term i g_i g_j is then forbidden, a term of four is allowed: this is the only rule used here.
+Time reversal leaves every half as it is (g -> g) and turns i into -i. A pair term i g_i g_j is then forbidden, a term of four is allowed: this is the only rule used here.
 For every N the program finds (a) how many states share the lowest energy, (b) the mean of r = min(s, s')/max(s, s') of neighbouring distances s, s' between the levels of one parity.
-Random matrices of the three laws s, s^2, s^4 give 0.5307, 0.5996, 0.6744 (Y. Y. Atas et al., Phys. Rev. Lett. 110, 084101 (2013)); numbers thrown at random give 0.3863.
+Random matrices of the three laws s, s^2, s^4 give 0.5307, 0.5996, 0.6744 (Y. Y. Atas et al., Phys. Rev. Lett. 110, 084101 (2013)); random numbers give 0.3863.
 """
 import itertools
 import json
@@ -12,7 +12,7 @@ import numpy as np
 
 
 def halves(N):
-    """each half as (flip, function of the basis states giving the sign or phase): Jordan-Wigner with ceil(N/2) lamps"""
+    """each half as (flip, function of the basis states giving the sign or phase): Jordan-Wigner with ceil(N/2) spins"""
     q = (N + 1) // 2; b = np.arange(2 ** q, dtype=np.int64); out = []
     for i in range(N):
         j = i // 2; below = np.zeros_like(b)

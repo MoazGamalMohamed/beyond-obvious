@@ -5,7 +5,7 @@ p2  rows of levels laid over each other: the share of near neighbours grows with
 p3  a force out of counting: the mean change of a distance in a small random step, times the distance, for n = 2, 3, 5
 p4  a magnet that lies in one plane does not break the reversal: nine spins, mean ratio <r> of neighbouring distances for three fields
 p5  the three questions put to five matrices H(k): the program looks for T, C and S itself
-p6  a room of four halves: energies and parity of the lowest state from the many-particle matrix, against the Pfaffian
+p6  a system of four halves: energies and parity of the lowest state from the many-particle matrix, against the Pfaffian
 p7  the sheet of Lecture 20 with first one and then both momenta covered: allowed masses and class at every step
 p8  Chern number of superconductors made of singlet and of triplet pairs, by plaquettes: even, odd
 p9  N cones on one surface: how many are left when all allowed masses are switched on at random
@@ -201,7 +201,7 @@ def heat(T, L=2400):
     m = np.arange(-int(18 * T * L / (2 * np.pi)) - 1, int(18 * T * L / (2 * np.pi)) + 2); k = 2 * np.pi * np.hypot(*np.meshgrid(m, m)) / L; x = np.minimum(k / T, 60) / 2; return float(np.sum((x / np.cosh(x)) ** 2) / L ** 2)
 h = [[T, heat(T)] for T in (.02, .04, .08)]; form = 9 * zeta3 / (4 * math.pi); M = json.load(open(os.path.join(HERE, 'measured.json')))['helium']
 n = 6.02214076e23 / 36.84e-6; kF = (3 * math.pi ** 2 * n) ** (1 / 3); D = 1.764 * M['Tc'] * 1e-3; g = 2.78                                 # molar volume 36.84 cm^3, heat of the normal liquid 2.78 R T per mole (zero pressure)
-N0 = 3 * g * n / (2 * math.pi ** 2 * kB)                                      # states at the sea level for one spin, per volume and energy
+N0 = 3 * g * n / (2 * math.pi ** 2 * kB)                                      # states at the Fermi level for one spin, per volume and energy
 want = {q: M[q]['S'] * 1e-6 / (M[q]['V'] * 1e-9) * form * kB * (kF / D) ** 2 * 1e-6 / (2 * math.sqrt(2 * math.pi) * N0 * kB * D * kB) for q in 'AB'}   # C_surface / C_inside = want T^2 / [(Delta/T)^1.5 exp(-Delta/T)], T in mK
 inside = lambda T, x=1.: (x * D * 1e3 / T) ** 1.5 * np.exp(-x * D * 1e3 / T); got = {}; more = {}
 for q in 'AB':                                                               # measured: r = 1 + a T^2 / inside(T), one number a for each cell (helium.py shows that the power 2 fits)

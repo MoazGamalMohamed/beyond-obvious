@@ -1,9 +1,9 @@
 """levels.py OUT.json [SAMPLES] : how near do two neighbouring levels come?
 
 1. Measured: 24 heavy and middle-weight nuclei (resonances.json). In every nucleus the distances between neighbours are divided by their mean.
-2. Computed: random hermitian matrices that know nothing but their symmetry: real symmetric (film run backwards, T^2 = +1), complex (no symmetry), quaternion (T^2 = -1, every level twice).
+2. Computed: random hermitian matrices of which only the symmetry is given: real symmetric (time reversal, T^2 = +1), complex (no symmetry), quaternion (T^2 = -1, every level twice).
    The levels of the middle are measured in units of their local mean distance (semicircle law).
-3. Compared with Wigner's guess p(s) = a s^beta exp(-b s^2), a and b fixed by "total one, mean one"; and with numbers thrown at random, p(s) = exp(-s).
+3. Compared with Wigner's guess p(s) = a s^beta exp(-b s^2), a and b fixed by "total one, mean one"; and with random numbers, p(s) = exp(-s).
 The power beta is measured from the share of distances below s, which must grow like s^(beta+1).
 """
 import json
@@ -40,8 +40,8 @@ if __name__ == '__main__':
     h = np.histogram(S, bins)[0]; R['nuclei'] = dict(count=len(S), p=(h / len(S) / .25).tolist(), err=(np.sqrt(np.maximum(h, 1)) / len(S) / .25).tolist(), below={str(x): float((S < x).mean()) for x in (.1, .2, .3)}, s=np.round(np.sort(S), 4).tolist())
     a1, c1 = wigner(1); W = lambda x: 1 - math.exp(-c1 * x * x)
     k = 10; tail = lambda v: np.concatenate([v[:k], [v[k:].sum()]]); chi = lambda f: float(np.sum((tail(h) - len(S) * tail(f)) ** 2 / (len(S) * tail(f)))); pw = np.diff([W(x) for x in bins]); pp = np.diff(1 - np.exp(-bins)); R['chi2'] = dict(wigner=chi(pw), random=chi(pp), bins=k + 1)  # the far bins, which hold few distances, are counted together
-    print('nuclei', len(N), 'distances', len(S), ' share below 0.1, 0.2, 0.3:', [round(R['nuclei']['below'][k], 4) for k in ('0.1', '0.2', '0.3')], ' Wigner', [round(W(x), 4) for x in (.1, .2, .3)], ' thrown at random', [round(1 - math.exp(-x), 4) for x in (.1, .2, .3)])
-    print('chi square over', R['chi2']['bins'], 'bins: Wigner', round(R['chi2']['wigner'], 1), ' thrown at random', round(R['chi2']['random'], 1))
+    print('nuclei', len(N), 'distances', len(S), ' share below 0.1, 0.2, 0.3:', [round(R['nuclei']['below'][k], 4) for k in ('0.1', '0.2', '0.3')], ' Wigner', [round(W(x), 4) for x in (.1, .2, .3)], ' taken at random', [round(1 - math.exp(-x), 4) for x in (.1, .2, .3)])
+    print('chi square over', R['chi2']['bins'], 'bins: Wigner', round(R['chi2']['wigner'], 1), ' taken at random', round(R['chi2']['random'], 1))
     for b, n, k in ((1, 200, 4 * m), (2, 200, 2 * m), (4, 100, 2 * m)):
         s = distances(b, n, k, b); lo = np.array([.05, .08, .12, .17, .23, .3, .4, .5]) if b < 4 else np.array([.15, .2, .25, .3, .37, .45, .55, .65]); F = np.array([(s < x).mean() for x in lo]); w = np.sqrt(F * len(s)); M = np.stack([np.log(lo), np.ones(len(lo)), lo ** 2], 1); slope = np.linalg.lstsq(M * w[:, None], np.log(F) * w, rcond=None)[0][0] - 1  # log F = (beta+1) log s + const + curvature s^2
         a, c = wigner(b); H = np.histogram(s, np.arange(0, 3.51, .1))[0] / len(s) / .1; g = np.arange(.05, 3.5, .1); th = a * g ** b * np.exp(-c * g * g); R[f'beta{b}'] = dict(count=len(s), h=H.tolist(), power=float(slope), a=a, c=c, share=[lo.tolist(), F.tolist()])

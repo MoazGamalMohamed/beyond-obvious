@@ -1,4 +1,4 @@
-"""chains.py OUT.json [CELLS] [NOISE] : ten noisy chains, one for every symmetry class, and the silent states at their ends.
+"""chains.py OUT.json [CELLS] [NOISE] : ten noisy chains, one for every symmetry class, and the zero modes at their ends.
 
 The smallest Dirac matrices of a class in one direction (found by masses.smallest) are put on a chain:
   H(k) = sin(k) G_1 + (mu - cos k) G_0,  mu = 0.4  (between k = 0 and k = pi the mass changes its sign).
@@ -56,5 +56,5 @@ if __name__ == '__main__':
         for n in range(1, 5):
             rng = np.random.default_rng(50 * i + n); H = chain(m, n, L, W, rng); c, g, E = count(H, 2 ** m['q'] * n, L); R[cl]['left'].append(c); R[cl]['gap'].append(g)
             R[cl]['low'].append(sorted(np.sort(np.abs(E))[:24].tolist()))
-        print(cl, 'size', 2 ** m['q'], 'silent states at the left end for 1, 2, 3, 4 copies:', R[cl]['left'], ' next level', [round(x, 3) for x in R[cl]['gap']], flush=True)
+        print(cl, 'size', 2 ** m['q'], 'zero modes at the left end for 1, 2, 3, 4 copies:', R[cl]['left'], ' next level', [round(x, 3) for x in R[cl]['gap']], flush=True)
     json.dump(dict(L=L, W=W, mu=MU, rows=R), open(sys.argv[1], 'w'))

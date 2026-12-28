@@ -1,10 +1,10 @@
 """figs.py: all figures of the notes of Lecture 27, drawn from the files written by the programs in sim/ (levels, zero, rooms, table, chains, clock, helium, problems) and from sim/resonances.json, sim/measured.json.
    python figs.py SIMDIR OUTDIR
 Symbols are those of the notes: s (distance of two neighbouring levels divided by the mean distance), p(s) (its distribution), P(epsilon) (share of distances smaller than epsilon), n (how many numbers must vanish),
-E_1 (distance of the level that is nearest to zero, divided by its median), theta (the angle that turns the knobs of a room), N_- (number of levels below zero), Pf (Pfaffian), q (place of a class on the compass),
+E_1 (distance of the level that is nearest to zero, divided by its median), phi (the angle that changes the parameters of a small system), N_- (number of levels below zero), Pf (Pfaffian), q (place of a class on the compass),
 d (number of directions of the crystal), N (number of Majorana halves at one end), <r> (mean of the smaller of two neighbouring distances divided by the larger), C and C_in (heat capacity of the cell, and of the
-inside of the liquid alone), T (temperature), a (size of the additional part, C - C_in in units of the inside, for one cell), rho (length of the arrow between two levels), delta (size of one random step),
-mu (height of the sea), t (hopping), C (Chern number), C_2 (second Chern number), m (mass)."""
+inside of the liquid alone), T (temperature), a (size of the additional part, C - C_in in units of the inside, for one cell), rho (length of the vector of the n numbers), delta (size of one random step),
+mu (chemical potential), t (hopping), C (Chern number), C_2 (second Chern number), m (mass)."""
 import json, math, os, sys
 import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, matplotlib.ticker
 HERE = os.path.dirname(os.path.abspath(__file__)); SIM, OUT = sys.argv[1], sys.argv[2]; B, O, G, K, P, S, Y = '#0b5fa5', '#c4470f', '#17845a', '#222222', '#7a4fa3', '#8a9299', '#a8761a'; J = lambda n: json.load(open(f'{SIM}/{n}.json')); PI = np.pi
@@ -37,14 +37,14 @@ def wig(n):
 # ---- 1: three lists of levels; the distances of 24 nuclei; the share of small distances for nuclei and for three kinds of random matrices
 L = J('levels'); f, a = frame(3, 9.6, gap=.30, gridspec_kw=dict(height_ratios=[1, 1.35, 1.5])); x = a[0]; rng = np.random.default_rng(12); u = np.array(RES['U238'][:28]); w = np.diff(u).mean(); u = (u - u[0]) / w; rain = np.sort(rng.uniform(0, 27, 28))
 X = rng.normal(size=(200, 200)); e = np.linalg.eigvalsh((X + X.T) / 2)[86:114]; e = (e - e[0]) / np.diff(e).mean()
-for i, (v, c, n) in enumerate(((rain, S, 'thrown at random'), (u, O, r'$^{238}$U + neutron'), (e, B, 'random real matrix'))): x.vlines(v, 2 - i + .08, 2 - i + .62, color=c, lw=1.4); x.text(13.5, 2 - i + .80, n, color=c, ha='center', va='center')
+for i, (v, c, n) in enumerate(((rain, S, 'random numbers'), (u, O, r'$^{238}$U + neutron'), (e, B, 'random real matrix'))): x.vlines(v, 2 - i + .08, 2 - i + .62, color=c, lw=1.4); x.text(13.5, 2 - i + .80, n, color=c, ha='center', va='center')
 x.set(xlim=(-1, 28), ylim=(0, 3.05), xlabel='energy / mean distance of neighbours', yticks=[]); x.minorticks_off(); x = a[1]; b = np.array(L['bins']); mid = (b[1:] + b[:-1]) / 2; g = np.linspace(0, 3.5, 300); a2, c2 = wig(2)
 x.plot(g, np.exp(-g), c=S, ls=DASH); x.plot(g, a2 * g * np.exp(-c2 * g * g), c=B); x.errorbar(mid, L['nuclei']['p'], L['nuclei']['err'], c=O, marker='o', capsize=2, **{**PT, 'mfc': O, 'ms': 4}); x.set(xlim=(0, 3.5), ylim=(0, 1.05), xlabel='$s$', ylabel='$p(s)$')
 x.text(1.42, .84, '24 nuclei', color=O); x.text(2.05, .37, '$p_2(s)$', color=B); x.text(.33, .80, r'$e^{-s}$', color=S, ha='left'); x = a[2]; s = np.array(L['nuclei']['s']); q = np.array([.05, .07, .1, .14, .2, .28, .4, .55])
 for n, k, c, m in ((2, 'beta1', B, 's'), (3, 'beta2', G, '^'), (5, 'beta4', P, 'D')):
     an, cn = wig(n); h = np.logspace(-1.5, 0, 200); F = np.array([np.trapezoid(an * z ** (n - 1) * np.exp(-cn * z * z), z) for z in [np.linspace(0, v, 200) for v in h]]); x.loglog(h, F, c=c); e_, y_ = L[k]['share']; x.plot(e_, y_, c=c, marker=m, **PT); x.text({2: .075, 3: .105, 5: .215}[n], {2: 1.5e-3, 3: 2.4e-4, 5: 1.3e-4}[n], f'$n={n}$', color=c)
 F = np.array([(s < v).mean() for v in q]); x.errorbar(q, F, np.sqrt(F / len(s)), c=O, marker='o', capsize=2, zorder=5, **{**PT, 'mfc': O, 'ms': 4.5}); h = np.logspace(-1.5, 0, 50); x.plot(h, 1 - np.exp(-h), c=S, ls=DASH)
-x.set(xlim=(.03, 1), ylim=(1e-5, 1), xlabel=r'$\varepsilon$', ylabel=r'$P(\varepsilon)$'); x.text(.075, .115, 'thrown at random', color=S, rotation=20); few(x); few(x, 'x'); mark(a, right=(1,)); save(f, 'distances')
+x.set(xlim=(.03, 1), ylim=(1e-5, 1), xlabel=r'$\varepsilon$', ylabel=r'$P(\varepsilon)$'); x.text(.075, .115, 'random numbers', color=S, rotation=20); few(x); few(x, 'x'); mark(a, right=(1,)); save(f, 'distances')
 
 # ---- 2: the levels of one random matrix of every class
 Z = J('zero'); f, a = frame(1, 4.1, w=5.6); x = a[0]
@@ -63,12 +63,12 @@ f, a = frame(2, 6.6, gap=.34); x = a[0]; h = np.logspace(-1.4, .1, 20)
 for k, c, m in (('D', O, 'o'), ('AIII', Y, 's'), ('C', B, '^'), ('CII', P, 'D')):
     e, y = np.array(Z[k]['e']), np.array(Z[k]['share']); ok = y > 0; n = NUM[k]; x.loglog(e[ok], y[ok], c=c, marker=m, **PT); x.plot(h, y[2] * (h / e[2]) ** n, c=c, lw=1.1)
 for k, e, y, c in (('D', .052, .043, O), ('AIII', .044, .0042, Y), ('C', .0435, 5.4e-4, B), ('CII', .215, 4.0e-4, P)): x.text(e, y, f'{k}: $n={NUM[k]}$', color=c, ha='left' if k != 'CII' else 'left', va='bottom' if k != 'CII' else 'top')
-x.set(xlim=(.04, 1.2), ylim=(1e-5, 1.2), xlabel=r'$\varepsilon$', ylabel=r'share of rooms with $E_1<\varepsilon$'); few(x); few(x, 'x'); x = a[1]
+x.set(xlim=(.04, 1.2), ylim=(1e-5, 1.2), xlabel=r'$\varepsilon$', ylabel=r'share of systems with $E_1<\varepsilon$'); few(x); few(x, 'x'); x = a[1]
 for i, k in enumerate(TEN): full = NUM[k] == 1; x.plot([i - .36, i + .36], [NUM[k]] * 2, c=S, lw=5, alpha=.45, solid_capstyle='butt'); x.errorbar([i], [Z[k]['n']], [Z[k]['error']], c=O if full else B, marker='o', capsize=2, **{**PT, 'mfc': O if full else 'white'})
-x.axhline(1.5, c=K, lw=.8, ls=DOT); x.text(9.4, 1.38, 'wall', ha='right', va='top', color=O); x.text(9.4, 1.62, 'stone', ha='right', va='bottom', color=B); x.set(xlim=(-.6, 9.6), ylim=(.4, 4.6), xticks=range(10), yticks=[1, 2, 3, 4], ylabel='$n$', xlabel='class'); x.set_xticklabels(TEN); x.xaxis.set_minor_locator(matplotlib.ticker.NullLocator()); x.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+x.axhline(1.5, c=K, lw=.8, ls=DOT); x.text(9.4, 1.38, 'one number', ha='right', va='top', color=O); x.text(9.4, 1.62, 'several numbers', ha='right', va='bottom', color=B); x.set(xlim=(-.6, 9.6), ylim=(.4, 4.6), xticks=range(10), yticks=[1, 2, 3, 4], ylabel='$n$', xlabel='class'); x.set_xticklabels(TEN); x.xaxis.set_minor_locator(matplotlib.ticker.NullLocator()); x.yaxis.set_minor_locator(matplotlib.ticker.NullLocator())
 mark(a, right=(0,), low=(0,)); save(f, 'zero')
 
-# ---- 4: three rooms whose knobs are turned slowly
+# ---- 4: three small systems whose parameters change slowly
 R = J('rooms'); f, a = frame(3, 9.0, gap=.16, sharex=True); t = np.array(R['t']) / PI
 for x, k, c, yl in zip(a, ('A', 'D', 'DIII'), (Y, O, P), (5.0, 5.0, 5.0)):
     E = np.array(R[k]['E']); x.plot(t, E, c=c, lw=1.0); x.axhline(0, c=K, lw=.8); x.set(xlim=(0, 2), ylim=(-yl, yl + (1.1 if k == 'A' else 0)), ylabel='$E$'); q = np.array(R[k]['mark']); [x.axvline(v / PI, c=S, lw=.6, ls=DOT, zorder=0) for v in (R[k]['touch'] or [])]
@@ -76,7 +76,7 @@ for x, k, c, yl in zip(a, ('A', 'D', 'DIII'), (Y, O, P), (5.0, 5.0, 5.0)):
     if k == 'D': edges = [0, *np.array(R[k]['touch']) / PI, 2]; [x.axvspan(l, r, color=O, alpha=.13, lw=0, zorder=0) for l, r in zip(edges, edges[1:]) if q[np.searchsorted(t, (l + r) / 2)] > 0]
     x.text(.985, .045, k, transform=x.transAxes, ha='right', color=c, bbox=PAD)
 i = a[2].inset_axes([.15, .715, .24, .17]); E = np.array(R['DIII']['E']); i.plot(t, E, c=P, lw=1.0); i.axhline(0, c=K, lw=.7); i.set(xlim=(1.115, 1.145), ylim=(-.28, .28), xticks=[], yticks=[-.2, 0, .2]); i.tick_params(labelsize=8); i.minorticks_off(); i.set_facecolor('white')
-a[2].annotate('', (1.10, .35), (.80, 2.3), arrowprops=dict(arrowstyle='->', color=S, lw=.8)); a[2].set_xlabel(r'$\theta/\pi$'); mark(a, low=(0, 1, 2)); save(f, 'rooms')
+a[2].annotate('', (1.10, .35), (.80, 2.3), arrowprops=dict(arrowstyle='->', color=S, lw=.8)); a[2].set_xlabel(r'$\varphi/\pi$'); mark(a, low=(0, 1, 2)); save(f, 'rooms')
 
 # ---- 5: the table as the computer found it
 T = J('table'); f, a = plt.subplots(figsize=(5.8, 4.9)); COL = {'Z': '#f0c766', 'Z2': '#9fd0ea', '2Z': '#f1b3cb', '0': '#eef1f3'}; TX = {'Z': r'$\mathbb{Z}$', 'Z2': r'$\mathbb{Z}_2$', '2Z': r'$2\mathbb{Z}$', '0': ''}
@@ -86,11 +86,11 @@ for i, k in enumerate(TEN):
 for d in range(8): a.text(d, 10.85, str(d), ha='center', va='center')
 a.text(-.95, 10.85, '$d$', ha='center', va='center'); a.text(-1.62, 10.85, '$q$', ha='center', va='center'); a.plot([-1.9, 7.5], [10.52, 10.52], c=K, lw=.9); a.plot([-1.9, 7.5], [8.32, 8.32], c=K, lw=.6); a.plot([-1.9, 7.5], [.12, .12], c=K, lw=.9); a.plot([-1.9, 7.5], [11.2, 11.2], c=K, lw=.9); a.set(xlim=(-1.95, 7.55), ylim=(.05, 11.25)); a.axis('off'); save(f, 'table')
 
-# ---- 6: noisy chains: silent states at the left end for one to four copies, class by class; the lowest levels of BDI and D
+# ---- 6: noisy chains: zero modes at the left end for one to four copies, class by class; the lowest levels of BDI and D
 C = J('chains')['rows']; f, a = frame(2, 6.6, gap=.34); x = a[0]; sty = dict(CII=(P, 'D', '-'), BDI=(G, 's', '-'), AIII=(Y, '^', '--'), DIII=(B, 'v', '-'), D=(O, 'o', '-'), AII=(S, 'x', '-'))
 for k, (c, m, ls) in sty.items(): x.plot([1, 2, 3, 4], C[k]['left'], c=c, marker=m, ls=ls, lw=1.2, mfc='white' if m != 'x' else c, mew=1.2, ms=6 if k != 'AIII' else 8, zorder=4 if k == 'BDI' else 3)
 for k, xx, yy, ha in (('CII', 3.0, 6.75, 'right'), ('BDI, AIII', 3.45, 4.15, 'right'), ('DIII', 3.10, 1.95, 'left'), ('D', 2.95, 1.22, 'right'), ('A, AI, AII, C, CI', 4.1, -.80, 'right')): x.text(xx, yy, k, color={'CII': P, 'BDI, AIII': G, 'DIII': B, 'D': O}.get(k, S), ha=ha)
-x.set(xlim=(.8, 4.2), ylim=(-1.1, 9), xticks=[1, 2, 3, 4], xlabel='number of copies', ylabel='silent states at the left end'); x.xaxis.set_minor_locator(matplotlib.ticker.NullLocator()); x = a[1]
+x.set(xlim=(.8, 4.2), ylim=(-1.1, 9), xticks=[1, 2, 3, 4], xlabel='number of copies', ylabel='zero modes at the left end'); x.xaxis.set_minor_locator(matplotlib.ticker.NullLocator()); x = a[1]
 for k, c, off in (('BDI', G, -.21), ('D', O, .21)):
     for n in range(4):
         v = np.array(C[k]['low'][n]); z = C[k]['left'][n]; v = v[v < .62]
@@ -119,7 +119,7 @@ x.text(.170, .0365, r'$T^{2}$', color=K); x.text(.190, .0196, r'$T^{0}$', color=
 Q = J('problems'); f, a = frame(2, 6.6, gap=.34); x = a[0]; g = np.linspace(.01, 3, 300); E1 = lambda s: math.erfc(math.sqrt(PI) * s / 2)
 for M, c in (('1', B), ('2', G), ('4', O)):
     h = .004; k = int(M); y = [(E1((v + h) / k) ** k - 2 * E1(v / k) ** k + E1((v - h) / k) ** k) / h ** 2 for v in g]; x.plot(g, y, c=c); v = np.array(Q['p2'][M]['h']); s = np.arange(len(v)) * .1 + .05; x.plot(s[::2], v[::2], c=c, marker='o', **{**PT, 'ms': 4})
-x.plot(g, np.exp(-g), c=S, ls=DASH); x.set(xlim=(0, 3), ylim=(0, 1.02), xlabel='$s$', ylabel='$p(s)$'); x.text(1.28, .70, 'one row', color=B); x.text(.13, .43, 'two', color=G, bbox=PAD); x.text(.17, .665, 'four', color=O, bbox=PAD); x.text(.17, .90, 'thrown at random', color=S); x = a[1]
+x.plot(g, np.exp(-g), c=S, ls=DASH); x.set(xlim=(0, 3), ylim=(0, 1.02), xlabel='$s$', ylabel='$p(s)$'); x.text(1.28, .70, 'one block', color=B); x.text(.13, .43, 'two', color=G, bbox=PAD); x.text(.17, .665, 'four', color=O, bbox=PAD); x.text(.17, .90, 'random numbers', color=S); x = a[1]
 for n, c, m in (('2', B, 's'), ('3', G, '^'), ('5', P, 'D')): v = np.array(Q['p3'][n]); x.axhline(int(n) - 1, c=c, lw=1); x.errorbar(v[:, 0], v[:, 1], v[:, 2], c=c, marker=m, capsize=2, **PT); x.text(1.70, int(n) - 1 + .14, f'$n={n}$', color=c, ha='center')
 x.set(xlim=(.4, 2.15), ylim=(0, 4.8), xlabel=r'$\rho$', ylabel=r'mean step $\times\,2\rho/\delta^2$'); mark(a, right=(0,)); save(f, 'push')
 

@@ -1,4 +1,4 @@
-"""rooms.py OUT.json : the first column of the table (no directions at all): a small room whose knobs are turned at random.
+"""rooms.py OUT.json : the first column of the table (no directions at all): a small system whose parameters change at random.
 
 A(t) = cos(t) A_1 + sin(t) A_2 + ... is a slow random walk among the matrices that obey the symmetries of a class. The program follows the levels and writes down every moment at which a level
 touches zero. For class A (nothing), class D (particle-hole, C^2 = +1) and class DIII (T^2 = -1 and C^2 = +1).
