@@ -2,68 +2,68 @@
 001|Mendeleev arranged the elements in a table and left some of its boxes empty. Then he did something close to magic: he described the missing elements before anyone had seen them.
 002|In 1875 a chemist from France found a new metal and called it gallium. He measured its density: 4.7 grams in every cubic centimetre.
 003|Mendeleev wrote: measure again! The answer is 5.9 grams. They measured again, and it was as he had said. And Mendeleev had never seen this metal.
-004|How can a table know a substance that nobody has seen? Because it does not list what we found. It counts what can exist!
+004|How do we find in a table a substance that nobody has seen? Because the table does not only record what we have found. It puts in order everything that can exist!
 005|In 2008 physicists began another table. Not for the elements, but for insulators and superconductors. Ten rows, and one column for every number of dimensions. It is called the periodic table of topology.
 9005|The periodic table of topology.
-006|It holds the answer to the question we carry with us. The number of the plateau is one of the integers. The answer of the topological insulator is yes or no. The number of table salt is always zero. What decides this?
-007|The road has five steps. We count what must vanish. Then we ask three questions. Then we make a wheel. Then we turn it. Then we ask: what does the table not know?
+006|It holds the answer to the question we carry with us. The Chern number of the Hall plateau is one of the integers. The answer of the topological insulator is yes or no. The number of table salt is always zero. What decides this?
+007|The road has five steps. We count what must vanish. Then we ask three questions. Then we arrange the answers on a wheel. Then we turn it. Then we ask: what does the table leave out?
 @S1 How many numbers must vanish?
 101|What do we want now? The whole table rests on symmetry. So we want to see what symmetry alone does to energy levels.
-102|We go to one of the most crowded systems there is: the uranium nucleus. We shoot slow neutrons at it and raise the energy gently. At certain energies the nucleus swallows the neutron. Every one of these lines is an energy level.
+102|We go to one of the most crowded systems there is: the uranium nucleus. We shoot slow neutrons at it and raise the energy gently. At certain energies the nucleus absorbs the neutron. Every one of these lines is a resonance, that is, an energy level.
 103|How are the lines spread? If they fell like rain, we would find many lines touching each other. But these are like birds on a wire: no bird sits right against its neighbour!
 104|From twenty-four nuclei we collected about twelve hundred distances. How many of them are smaller than a tenth of the average? If the levels had fallen like rain: one in every ten distances. In the nuclei: one in every hundred!
 105|So the levels keep away from each other, as if there were a force between them. This is called level repulsion.
 9105|Level repulsion.
-106|But there is no force here! We return to the vector d of Lecture 4. The distance between the two levels is twice its length. So for them to meet, all its components must vanish at the same moment.
+106|But there is no force here! We return to the vector d of Lecture 4. The distance between the two levels is twice its length. So for them to meet, all its components must vanish together.
 107|And is that rare? Throw a small ball onto a thread, then onto a board, then into a room. We want it near the centre. On the thread it is easy. On the board it is harder. In the room it is much harder.
 108|So we write: the share of distances smaller than epsilon grows like epsilon to the power n. And the exponent n is the number of things that must vanish together. So what causes the repulsion is not a force but this number!
-109|And symmetry decides this number. Without symmetry: three, as we saw at the Weyl points. If the film run backwards returns every state to itself, the matrix is real and one component is lost: two remain.
-110|And for Kramers pairs: five! Each level is a pair, and the bridge between two pairs holds four numbers. The fifth is the difference of their heights.
+109|And symmetry decides this number. Without symmetry: three, as we saw at the Weyl points. If time reversal is a symmetry and its square is one, the matrix is real and one component vanishes: two remain.
+110|And for Kramers pairs: five! Each level is a pair, and the coupling between two pairs holds four numbers. The fifth is the difference of their energies.
 111|So the law has three forms and no fourth. Freeman Dyson proved it in 1962 and called it the threefold way.
 9111|The threefold way.
-112|We ask the computer. It takes a large matrix and fills it by throwing dice. All it knows from us is the symmetry.
+112|We ask the computer. It takes a large matrix and fills it with random numbers. All we give it is the symmetry.
 113|The exponents that came out: two, three and five. And the points of the real nuclei lie on the first curve. So the rule that we found by counting holds in the nucleus of uranium!
 114|And even to buses! In a city in Mexico every driver flees from the bus ahead, to find more passengers. Two physicists measured the distances and found the second curve!
-115|A question: when the nucleus swallows the neutron, its number of particles becomes odd. So every state has a Kramers partner. Then why did we find the exponent two, and not five?
-116|Because the nucleus prefers no direction. So we run the film backwards and turn the nucleus by half a turn as well. Then we do it once more. Two minus signs appear: one from the film and one from the full turn. Their product is plus!
-117|So an ordinary symmetry sorts the levels into rows and then leaves the calculation. And the symmetries that remain after this sorting are the ones that build the table.
+115|A question: when the nucleus absorbs the neutron, its number of particles becomes odd. So every state has a Kramers partner. Then why did we find the exponent two, and not five?
+116|Because the law of the nucleus does not change if we turn it. So we reverse time, and turn the nucleus by half a turn with it. And we repeat this once more. Two minus signs appear: one from the time reversal, and one from the full turn. And their product is plus!
+117|So an ordinary symmetry, such as rotation, divides the levels into groups, and then leaves the calculation. The symmetries that remain after this division are the ones on which we build the table.
 @S2 Three questions and ten classes
 201|What do we want now? We want a complete list of every symmetry that changes the number of things that must vanish.
-202|We sorted, and every symmetry of the ordinary kind has left. So take a single row: a matrix that cannot be divided any further. What is left to ask it? Only three questions.
-203|The first question: if we run the film backwards, does the law stay the same? We write: T H equals H T. We know this from the Kramers pairs.
-204|The second: if we exchange particles and holes, does the sign of the energy flip? C H equals minus H C. So every level above zero has its twin below zero. We know this from the superconductor.
-205|The third: do the bridges always run between two colours of atoms, and never within one colour? S H equals minus H S. That is the SSH chain.
-206|And the first question has three answers, not two. We run the film backwards twice. That is a symmetry of the ordinary kind, and the ordinary ones have left the calculation. So nothing remains of it but one phase for all the states.
-207|But the reversed film reverses every phase. We multiply the square by T from the right, and then from the left, and the result is the same. So the phase equals its own reverse! Only plus one and minus one do that. So there are three answers: no, yes with plus, and yes with minus.
-208|The same for the hole: three. That makes nine. And the third question? S is T times C. So the two answers fix it, except when both are absent: then S alone may remain. Nine and one: ten classes!
+202|We divided, and every symmetry of the ordinary kind has left. So take a single group: a matrix that cannot be divided any further. What is left to ask about it? Only three questions.
+203|The first question: if we reverse time, does the law stay the same? We write: T H equals H T. We know this from the Kramers pairs.
+204|The second: if we exchange particles and holes, does the sign of the energy flip? C H equals minus H C. So every level above zero has its twin below zero. This is the particle-hole symmetry, and we know it from the superconductor.
+205|The third: is the hopping always between two kinds of atoms, and never within one kind? S H equals minus H S. This is the chiral symmetry, and we know it from the SSH chain.
+206|And the first question has three answers, not two. We reverse time twice. That is a symmetry of the ordinary kind, and the ordinary ones have left the calculation. So nothing remains of it but one phase for all the states.
+207|But time reversal reverses every phase. We multiply the square by T from the right, and then from the left, and the result is the same. So the phase equals its own reverse! That is true only if the square is plus one or minus one. So there are three answers: no, yes with plus, and yes with minus.
+208|The second question has three answers as well. That makes nine. And the third question? S is the product of T and C. So the two answers fix it, except when both are absent: then S alone may remain. Nine and one: ten classes!
 9208|The tenfold way.
-209|We draw eight of them on a compass. The square of the film: plus is up, minus is down. The square of the hole: plus is to the right, minus is to the left. Eight directions for eight classes. The two that remain stand at the centre.
+209|We draw eight of them on a compass. The square of T: plus is up, minus is down. The square of C: plus is to the right, minus is to the left. Eight directions for eight classes. The two that remain stand at the centre.
 210|And these are their fingerprints. The computer drew the levels of one random matrix from each class. In the south every level is a pair. In the east and the west every level has its twin below zero.
-211|And everything we have studied has its place here. The plateau is at the centre. The topological insulator is in the south. The Majorana wire is in the east. The SSH chain is in the north-east. And in the north are the crystals in which spin does not matter.
+211|And everything we have studied has its place here. The Hall plateau is at the centre. The topological insulator is in the south. The Majorana wire is in the east. The SSH chain is in the north-east. And in the north are the crystals in which spin does not matter.
 212|And the strange letters on the directions? The mathematician Élie Cartan wrote them in 1926, while sorting kinds of symmetric spaces. He did not know that he was sorting insulators!
-213|A question: in the Kitaev chain, as we wrote it, all numbers are real. So the reversed film looks the same. Now we drive a supercurrent through it, and its numbers become complex. To which direction does it move?
-214|From the north-east to the east. The symmetry of the film is lost, and the symmetry of the hole remains. No current and no magnet can break it! In a superconductor we write every electron twice: as a particle and as a hole.
-@S3 A wall or a stone?
+213|A question: in the Kitaev chain, as we wrote it, all numbers are real. So time reversal does not change it. Now we drive a supercurrent through it, and its numbers become complex. To which direction does it move?
+214|From the north-east to the east. The time-reversal symmetry is broken, and the particle-hole symmetry remains. No current and no magnet can break it! In a superconductor we write every electron twice: as a particle and as a hole.
+@S3 When is a box filled?
 301|What do we want now? We fill the table, beginning with the simplest column: no dimensions. A small room with levels in it, like the quantum dot.
-302|And when do we say that two rooms are of one kind? If we can change the first into the second gently, and no level touches the zero line.
-303|We begin with the plateau: no symmetry. We count the levels below zero. This number changes only if a level crosses. So the answer is one of the integers. The north is the same. In the south the levels cross in pairs, and the number is always even.
+302|And when do we say that two rooms are of one kind? If we can change the first into the second gently, and no level touches the zero line, that is, the Fermi energy.
+303|We begin with the centre: no symmetry. We count the levels below zero. This number changes only if a level crosses. So the answer is one of the integers. The north is the same. In the south the levels cross in pairs, and the number is always even.
 304|And in the east? Every level has its twin, so half of them are always below zero, and counting does not help us here! But when the twins touch at zero, the parity of the electrons flips. If they touch again, it returns. So the answer is yes or no.
 305|In the other directions one number is not enough. For the level to touch the zero line, two numbers or more must vanish together. We know that this is rare. We can even avoid it every time!
 306|And our goat shows the difference. If it is one number, it is a wall across the field: she must cross it. If it is two numbers, it is a stone in the middle of the field: she walks around it and arrives.
 307|So the wall separates two kinds, and the stone separates nothing. This is the whole rule: a box is filled if what must vanish is a single number. It is empty if it is more.
 308|We ask the computer. In every direction, four hundred thousand random rooms. And we measure how near the nearest level comes to zero.
-309|And the exponent that came out is that very number. In the north, the north-east, the east and the south: one. A wall! In the other directions: two, three and four. A stone!
-310|Then we shook a room from the east gently. It touched the zero line fourteen times, and each time the parity flipped. Then a room from the south-east: it came near and never touched it.
+309|And the exponent that came out is that very number. In the north, the north-east, the east and the south: one, like the wall. In the other directions: two, three and four, like the stone.
+310|Then we changed a room from the east gently. Its levels touched the zero line fourteen times, and each time the parity flipped. Then a room from the south-east: its levels came near and never touched it.
 311|So we write the answers on a wheel inside the compass. We begin in the north: the integers. Then yes or no, twice. Then an empty box. Then the even numbers. The three that remain are empty.
 312|A question: two rooms from the east, and the answer of each is odd. We put them side by side. What is their answer together?
 313|Even! Odd and odd make even. And this is the difference between the two answers. Integers pile up. But the answer of two copies of yes is no! And this is how we test every box: we put one copy beside another.
-@S4 The wheel turns
+@S4 From one column to the whole table
 401|What do we want now? This is one column, without dimensions. We want the chains, the sheets and the crystals. Must we count again in every column?
-402|Look at the moment of the transition. Near it all insulators look alike: one term for each momentum and one term for the mass. The energy is the root of the sum of the squares. We saw this in the chain, in graphene and on the surface of bismuth compounds.
-403|So the gap closes when the mass vanishes. If the symmetry allows one mass, it is a wall. If it allows two masses, we go around zero with the gap open. It is the same question: how many numbers must vanish?
-404|And now the trick. This is the sheet of the plateau: a term for the first momentum, a term for the second momentum and a term for the mass. Cover the second momentum with your hand. What remains? A chain!
+402|Look at the moment of the transition. Near it all insulators look alike, and the Dirac equation describes them: one term for each momentum and one term for the mass. The energy is the root of the sum of the squares. We saw this in the chain, in graphene and on the surface of bismuth compounds.
+403|So the gap closes when the mass vanishes. If the symmetry allows one mass, it is like the wall. If it allows two masses, we go around zero with the gap open. It is the same question: how many numbers must vanish?
+404|And now the trick. This is the Hall sheet: a term for the first momentum, a term for the second momentum and a term for the mass. Cover the term of the second momentum with your hand. What remains? A chain!
 405|But the matrix under your hand has not gone. It flips the sign of everything that remains. And that is the third question: S! The momentum that we covered has left us a symmetry.
-406|Cover the first momentum too. Only the mass remains: one level in a small room! So when the Chern number of the sheet jumps, a level crosses in the room. The two numbers change together!
+406|Cover the term of the first momentum too. Only the mass remains: one level in a small room! So when the Chern number of the sheet jumps, a level crosses in the room. The two numbers change together!
 407|And on the compass? Take a superconducting sheet, from the east. It has C, and its square is plus. We multiply C by the matrix that we covered and find a T, and its square is plus as well. So we went back one step, to the north-east.
 408|And the calculation is the same in every direction. Every dimension that we cover takes us one step back. So every dimension that we add turns the wheel by one step! What stands in a box depends only on the difference: the place of the class, q, minus the number of dimensions, d.
 409|After eight steps the wheel is back where it was. That is why we call the table periodic. Mathematicians call this Bott periodicity.
@@ -74,38 +74,38 @@
 413|Eighty boxes. In the filled ones a single mass, in the empty ones two masses or more. And the table printed in the journals? Eighty out of eighty!
 414|Then it built one chain of every class and filled it with impurities. It counted the zero modes at the end, for one copy, then two, then three. In the north-east: one, two, three. In the east: one, zero, one!
 415|A question: on the surface of the topological insulator there is one cone, which impurities cannot remove. If we put two copies into one crystal, its surface has two cones. Do they survive?
-416|No! Two copies of yes: no. The two cones mix and a gap opens between them. If the answer were an integer, both would have stayed.
-@S5 What the table does not know
-501|What do we want now? We want to see materials from this table in the laboratory. Then we ask: what does the table not know?
-502|The strangest of them all is a liquid: helium three. We cool it to a few thousandths of a degree above absolute zero. Then its atoms walk in pairs, and it flows without friction. Its place on the compass is the south-east.
+416|No! Two copies of yes: no. The two cones couple and a gap opens between them. If the answer were an integer, both would have stayed.
+@S5 What the table leaves out
+501|What do we want now? We want to see materials from this table in the laboratory. Then we ask: what does the table leave out?
+502|The strangest of them all is a liquid: helium three. We cool it to a few thousandths of a degree above absolute zero. Then its atoms walk in pairs, and it flows without friction: this is superfluidity. Its place on the compass is the south-east.
 9502|Superfluid helium three.
-503|And the wheel says: in three dimensions its number is an integer, and there is a cone on its surface. How do we see a cone on the surface of a liquid? With heat!
+503|And the table says: in three dimensions its number is an integer, and there is a cone on its surface. How do we see a cone on the surface of a liquid? With heat!
 512|The inside of the liquid has a gap, so it hardly accepts any heat. In Grenoble, in 2020, they measured its heat capacity and found an excess that follows the square of the temperature. That is what a cone on the surface does.
 504|The table describes defects as well. This is a vortex in a superconducting sheet. We surround it with a circle, and the circle has one dimension. So we subtract: two minus one. The vortex stands in the box of the chain! That is why we found half an electron at the end of the chain and in the heart of the vortex.
-505|So what does the table not know? It asked three questions and did not ask whether there is a mirror in the crystal. It counted what has a gap, so it has no place for the Weyl points. And it counted electrons that do not interact with each other.
+505|So what does the table leave out? We built it on three questions, and we did not ask about the symmetry of the crystal, such as mirror symmetry. It holds only what has a gap, so there is no place in it for Weyl points. And it holds electrons that do not interact with one another.
 506|Does the interaction change the number? Take eight chains from the north-east. At the end there are eight halves, and the table says that they stay. But in 2010 Fidkowski and Kitaev found an interaction that breaks no symmetry and moves all of them away from zero!
 507|We ask the computer. We take halves of electrons and let every four of them interact with a random strength. How many states have the lowest energy?
 508|At eight, sixteen and twenty-four: a single state. So after eight we are back at zero, as if we counted on a clock with eight numbers! And the distances between the levels? They follow our three forms and repeat every eight. So the eight directions of the compass have appeared here as well!
 509|There are still boxes in the table that people disagree about. For the superconducting sheets and crystals there are many candidate materials, and the debate is open at the end of 2026. And a box for which we know no material tells us what to look for, as the boxes of Mendeleev did.
-510|A question: turn the small wheel at the centre. The plateau returns when we add two dimensions. So it lives in two dimensions and in four! And we live in three. Can we measure it?
+510|A question: turn the small wheel at the centre. The number of the plateau returns when we add two dimensions. So it is found in two dimensions and in four! And we live in three. Can we measure it?
 511|Yes! Remember the Thouless pump: a parameter that we turn takes the place of a momentum. So a sheet and two parameters make four! Two groups saw it in 2018: once with light in glass, and once with cold atoms.
 @S6 The whole board
 601|Now we look at the whole board.
 602|The repulsion of the levels is not a force. Its cause is the number of things that must vanish together. Remember the birds on the wire.
 603|Symmetry answers three questions, and ten classes come out. Remember the compass and its directions.
 604|A box is filled if what vanishes is a single number. Remember the goat: the wall stops her, the stone does not.
-605|And every new dimension turns the wheel by one step. Remember the hand over the momentum.
+605|And every dimension that we add turns the wheel by one step. Remember the hand over the term of the momentum.
 606|And the whole idea in one sentence: if a single number is enough to close the gap, there is topology. If we need more than one, the box is empty.
-607|Now the ledger of debts. Today we struck out a large one: who decides that our number is an integer, or only yes and no?
+607|Now the ledger of debts. Today we struck out a large one: what decides that our number is an integer, or only yes and no?
 608|And we add a new debt: if the electron interacts with its neighbours, what is left of our numbers?
 609|Now answer from memory. Why ten classes and not nine?
 610|Because the first question has three answers and the second has three. And if both symmetries are absent, S alone may remain.
 611|And why is a box empty?
 612|Because the symmetry allows a second mass. So we go around zero, and the gap never closes.
 613|And why is one column enough to know the whole table?
-614|Because the momentum that we cover leaves a symmetry behind, and the mass does not change.
+614|Because the term of the momentum that we cover leaves a symmetry behind, and the mass does not change.
 615|Six papers today. The first is Dyson's, with the three forms. The second is by Altland and Zirnbauer, with the ten classes. The third and the fourth hold the table.
 616|The fifth holds the interaction of the eight halves. The sixth is from Grenoble, with the surface of helium.
 617|With the lecture comes its file: all the proofs, the simulations, and the problems with their solutions.
 618|We end with a riddle. In tin telluride the two bands are inverted at four points. Four is an even number, so the table says: zero. Then people looked at its surface and found cones!
-619|Which question did the table forget to ask? And how do we search all the crystals that we know? We answer at our next meeting. Until then.
+619|Which question is missing from the table? And how do we search all the crystals that we know? We answer at our next meeting. Until then.
