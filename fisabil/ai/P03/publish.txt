@@ -1,18 +1,18 @@
 # Problem video 3 (Lectures 5 and 6), texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
-TITLE: حاسوب واثق ومخطئ، وآلة تسمع بندولًا: ستّ مسائل محلولة | الذكاء الاصطناعي من الصفر، مسائل 3
-TITLE (en): A confident wrong computer and a machine that hears a pendulum: six problems | AI from Zero, Problems 3 (in Arabic)
+TITLE: حاسوب يخطئ بلا تحذير، وبندول متخامد: ستّ مسائل محلولة | الذكاء الاصطناعي من الصفر، مسائل 3
+TITLE (en): A computer that errs without warning, and a damped pendulum: six problems | AI from Zero, Problems 3 (in Arabic)
 
-ستّ مسائل من المحاضرتين الخامسة والسادسة، نحلّها كاملة سطرًا بعد سطر، ونشرح كلّ معادلة: لماذا لا يعرف الحاسوب العُشر، وكيف يجيب بثقة جوابًا خاطئًا، وبرنامج يفشل ولا يقول لنا، وآلة تتعلّم من 25 نقطة كيف يتأرجح بندول.
+ستّ مسائل من المحاضرتين الخامسة والسادسة، نحلّها كاملة سطرًا بعد سطر، ونشرح كلّ معادلة: لماذا لا يستطيع الحاسوب كتابة العُشر تمامًا، وكيف يعطي جوابًا خاطئًا بلا تحذير، وبرنامج يفشل بلا رسالة خطأ، ومعادلة حركة بندول من 25 قياسًا.
 
 بعد كلّ سؤال أوقفوا الفيديو وجرّبوا وحدكم.
 
 المسائل:
-1. العُشر بالنظام الثنائيّ (binary)، وبرهانان على أنّه لا ينتهي
+1. العُشر في النظام الثنائيّ (binary system)، وبرهانان على أنّ خاناته لا تنتهي
 2. الأرقام التي تضيع عند الطرح (catastrophic cancellation)، وإصلاحها
 3. قائمة ناقص عمود: خطأ البثّ (broadcasting) الذي لا يعطي رسالة، وما يتعلّمه العصبون بسببه
-4. وزن يخرج منه سهمان: الاشتقاق إلى الوراء (reverse mode) باليد، بثلاث طرق
-5. قاعدة القسمة، وتناظر (symmetry) يفحصها مجّانًا
-6. بندول يخفت (damped oscillation): عمليّتان جديدتان في آلتنا، وهضبة (plateau) في طريق التعلّم
+4. وزن يدخل في عمليّتين: المرور الخلفيّ (backward pass) باليد، والقرين (adjoint) بثلاث طرق
+5. قاعدة خارج القسمة (quotient rule)، ومبرهنة أويلر للدوالّ المتجانسة (Euler's theorem on homogeneous functions) لفحصها
+6. الاهتزاز المتخامد (damped oscillation): عمليّتان جديدتان في برنامجنا، وهضبة (plateau) في طريق النزول التدرّجيّ
 
 المحطّات:
 {CHAPTERS}
@@ -25,17 +25,17 @@ S. Abdleazeem, E. El-Sherif, Int. J. Doc. Anal. Recognit. 11, 127 (2008)
 #الذكاء_الاصطناعي #بايثون #تعلم_الآلة
 
 === EN ===
-Six problems from Lectures 5 and 6, solved completely, line by line, with every equation explained: why a computer does not know one tenth, how it confidently gives a wrong answer, a program that fails without telling us, and a machine that learns from 25 points how a pendulum swings.
+Six problems from Lectures 5 and 6, solved completely, line by line, with every equation explained: why a computer cannot write one tenth exactly, how it gives a wrong answer without any warning, a program that fails with no error message, and the equation of motion of a pendulum from 25 measurements.
 
 After every question pause the video and try it yourself.
 
 The problems:
-1. One tenth in binary, and two proofs that it never ends
+1. One tenth in the binary system, and two proofs that its digits never end
 2. Digits lost in a subtraction (catastrophic cancellation), and the repair
 3. A list minus a column: the broadcasting error that gives no message, and what the neuron learns from it
-4. A weight with two arrows: reverse mode by hand, checked in three ways
-5. The rule for division, and a symmetry that checks it for free
-6. A damped oscillation: two new operations in our machine, and a plateau on the way
+4. A weight that enters two operations: the backward pass by hand, and its adjoint found in three ways
+5. The quotient rule, and Euler's theorem on homogeneous functions to check it
+6. Damped oscillation: two new operations in our program, and a plateau on the way of gradient descent
 
 Chapters:
 {CHAPTERS_EN}

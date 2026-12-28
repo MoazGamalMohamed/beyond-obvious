@@ -1,5 +1,5 @@
 """check.py DATADIR OUT.json : the numbers of problem video 3, computed without the formulas of the board, and what the boards draw from them. Needs ../L06/tape.py.
-1 one tenth in binary · 2 the lost digits · 3 the silent error of shapes · 4 one parameter, two arrows · 5 the symmetry of division · 6 a pendulum that fades (the program is swing.py)."""
+1 one tenth in the binary system · 2 the lost digits · 3 an error of shapes without a message · 4 one parameter in two operations · 5 the quotient rule and Euler's theorem on homogeneous functions · 6 a damped pendulum (the program is swing.py)."""
 import base64, decimal, json, math, os, sys
 from fractions import Fraction
 import numpy as np
@@ -21,7 +21,7 @@ def pick(z): k = (z['y'] == 2) | (z['y'] == 3); X = z['X'][k].reshape(-1, 784) /
 
 (X, y), (V, u) = pick(np.load(sys.argv[1] + '/train.npz')), pick(np.load(sys.argv[1] + '/test.npz')); N = len(X); print('3. pictures', N, 'mean of y', y.mean(), 'numbers in the table', N * N, 'GB', N * N * 8 / 1e9)
 b64 = lambda v: base64.b64encode(np.round(255 * v[:784]).astype(np.uint8).tobytes()).decode(); O['two'] = [b64(v) for v in X[y < 0][[40, 700, 1500, 2600]]]; O['three'] = [b64(v) for v in X[y > 0][[40, 700, 1500, 2600]]]
-n = 1000; Xs, ys = T(X[:n], need=False), y[:n]                    # the machine itself, on 1000 pictures, with y as a column and as a list
+n = 1000; Xs, ys = T(X[:n], need=False), y[:n]                    # the program of Lecture 6 itself, on 1000 pictures, with y as a column and as a list
 for name, target in (('column', ys[:, None]), ('list', ys)):
     w = np.random.default_rng(1).normal(0, .02, 785); E = []
     for k in range(200): W = T(w); r = (Xs @ W - target) ** 2; L = r.sum() * (1 / r.v.size); L.backward(); E.append(float(L.v)); w = w - .02 * W.g

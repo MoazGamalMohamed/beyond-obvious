@@ -1,6 +1,6 @@
 import numpy as np
 import os, sys; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'L06'))
-from tape import T                                             # the machine of Lecture 6 (L06/tape.py)
+from tape import T                                             # the program of Lecture 6 (L06/tape.py)
 T.exp = lambda a: T(np.exp(a.v), (a,), (lambda g: g * np.exp(a.v),))
 T.sin = lambda a: T(np.sin(a.v), (a,), (lambda g: g * np.cos(a.v),))
 
