@@ -68,7 +68,7 @@ def prepare():
 def repeats():
     rng = np.random.default_rng(4); o = {}
     for n in (100, 225, 400, 900, 2500, 10000): o[n] = float(np.std(rng.binomial(1, .9, (2000, n)).mean(1) if n < 1000 else np.concatenate([(rng.random((200, n)) < .9).mean(1) for _ in range(10)])))
-    s = np.concatenate([(rng.random((2000, 900)) < .9).mean(1) for _ in range(10)]); return {'std': o, 'std900': float(s.std()), 'hist': np.histogram(s, bins=np.arange(.8695, .9306, .002))[0].tolist(), 'runs': (rng.random((6, 900)) < .9).cumsum(1)[:, 9::10].tolist()}
+    s = np.concatenate([(rng.random((2000, 900)) < .9).mean(1) for _ in range(10)]); return {'std': o, 'std900': float(s.std()), 'hist': np.histogram(s * 900, bins=np.arange(782.5, 838, 2))[0].tolist(), 'runs': (rng.random((6, 900)) < .9).cumsum(1)[:, 9::10].tolist()}
 
 
 def fault():

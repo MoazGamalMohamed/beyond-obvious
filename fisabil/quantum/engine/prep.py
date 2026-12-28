@@ -91,6 +91,23 @@ def bbox(d):
     return [round(v, 2) for v in (min(X), min(Y), max(X), max(Y))] if X and Y else [0, 0, 0, 0]
 
 
+def lift(f, t, inf, pos):
+    """In this hand a long chain of joined letters begins high and comes down to the line. The font leaves the alef in front of it on the line, so that it looks lost (الضجيج, المجموع).
+    Here such an alef goes up with the chain: before lam the two tops are level, before another letter it takes the height of that letter. Returns {place in the text: units}."""
+    at, out, mark = {}, {}, lambda ch: '\u064b' <= ch <= '\u0655' or ch == '\u0670'
+    for a, p in zip(inf, pos):
+        if a.cluster not in at or p.x_advance > at[a.cluster][1]: at[a.cluster] = (a.codepoint, p.x_advance, p.y_offset)          # the letter itself, not its marks
+    top = lambda i: bbox(f.path(i))[3]
+    for k, ch in enumerate(t):
+        if ch not in 'اأإآ' or k not in at or (k and t[k - 1] not in ' «(' and not (t[k - 1] in 'وف' and (k == 1 or t[k - 2] in ' «('))): continue      # the first alef of a word, also after «و» and «ف»
+        n = k + 1
+        while n < len(t) and mark(t[n]): n += 1
+        if n not in at or not 'ء' <= t[n] <= 'ي' or t[n] in 'ءاأإآدذرزو': continue
+        h = top(at[n][0]) + at[n][2] - top(at[k][0]) if t[n] == 'ل' else at[n][2]
+        if h > 60: out[k] = h
+    return out
+
+
 F, MATH = None, {}
 def arabic(s):
     global F
@@ -104,10 +121,10 @@ def arabic(s):
     for t, c, rtl in runs:
         if c == 'm':                                                        # a formula inside the sentence
             it = MATH[t]; x -= it['w'] + .06; g += [[a, round(x + b, 4), y, col, k] for a, b, y, col, k in it['g']]; x -= .06; continue
-        inf, pos = f.shape(t, rtl); w = sum(p.x_advance for p in pos) / f.e; px = x - w; gl = []
+        inf, pos = f.shape(t, rtl); w = sum(p.x_advance for p in pos) / f.e; px = x - w; gl = []; up = lift(f, t, inf, pos) if rtl else {}
         for a, p in zip(inf, pos):
             d = f.path(a.codepoint)
-            if d: gl.append([pid('A' + d), round(px + p.x_offset / f.e, 4), round(-p.y_offset / f.e, 4), c, round(1 / f.e, 6)])
+            if d: gl.append([pid('A' + d), round(px + p.x_offset / f.e, 4), round(-(p.y_offset + up.get(a.cluster, 0)) / f.e, 4), c, round(1 / f.e, 6)])
             px += p.x_advance / f.e
         g += gl[::-1] if rtl else gl; x -= w
     return {'w': round(-x, 4), 'u': .8, 'd': .35, 'g': [[a, round(b - x, 4), y, c, k] for a, b, y, c, k in g], 'r': [], 'rtl': 1}
