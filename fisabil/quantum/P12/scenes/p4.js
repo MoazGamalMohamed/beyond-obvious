@@ -1,0 +1,19 @@
+// p4.js: lines 401-408: problem 4: distillation once and twice: the error and the number of states
+import * as B from 'board'; import { K, M, A, put, on, at, ss, io, cl, lerp, line, arrow, dot, ring, rrect, alpha, num } from 'board'; import { cross } from 'kit';
+import { fade, w, linT, pb, hold, gist, tx, fx, lab, ket, scale, L0, L1, PHI, TGT, BAD, GREY } from './kit.js';
+const P = 4, KT = M`|T\rangle`, MAG = K.p, P0 = M`p=10^{-2}`, P1 = M`p_1`, P2 = M`p_2`;
+const know = () => { const b = on('402', -.05), id = b ? '402' : '401'; pb(P, b ? 1 : 0); for (let i = 0; i < 15; i++) { const k = b ? 1 : cl(linT(w(id, 5), w(id, 8)) * 15 - i); if (k > 0) ket(120 + 118 * (i % 5), 330 + 150 * Math.floor(i / 5), 48, KT, MAG, { a: k, z: .8 }); } alpha(b ? 1 : fade(id, 'w9'), () => { arrow(356, 710, 356, 800, { c: K.s, w: 10, h: 36 }); ket(356, 900, 76, KT, TGT, { z: .8 }); });
+  if (!b) { tx(A`{m|15} حالة سحريّة`, 350, id, 'w5', 104, MAG); tx(A`تعطي حالة واحدة`, 560, id, 'w9', 96, TGT); fx(M`p\ \to\ 35\,p^{3}`, 840, id, 'w13', 124); }
+  else { fx(M`p=0.01`, 330, id, 'w2', 116); tx(A`{m|5\times10^{10}} بوّابة`, 540, id, 'w8', 100); tx(A`هل تكفي مرّة؟`, 770, id, 'w13', 108, K.y); tx(A`كم حالة ندفع؟`, 980, id, 'w20', 108, K.y, 1812); hold('402', '403', 780, 800, 100, { bg: 1 }); } };
+const marks = (a, b) => scale(330, -12, [[1e-2, P0, BAD, 1], [3.6e-5, P1, PHI, a], [1.6e-12, P2, TGT, b]]);
+const once = () => { const b = on('404', -.05), id = b ? '404' : '403'; pb(P, 2); marks(b ? 1 : fade(id, 'w16'), 0); lab(A`خطأ الحالة`, 330, 1020, 76);
+  if (!b) { fx(M`(10^{-2})^{3}=10^{-6}`, 360, id, 'w2', 104); fx(M`35\times10^{-6}`, 600, id, 'w9', 116); fx(M`p_1=\Y{3.5\times10^{-5}}`, 850, id, 'w16', 104); }
+  else { fx(M`5\times10^{10}\times3.5\times10^{-5}`, 370, id, 'w2', 78); fx(M`\approx\Rd{2\times10^{6}}`, 590, id, 'w7', 124); tx(A`بوّابة خاطئة`, 740, id, 'w8', 88); tx(A`لا تكفي مرّة`, 970, id, 'w9', 112, BAD); } };
+const twice = () => { const id = '405'; pb(P, 2); marks(1, fade(id, 'w5')); lab(A`خطأ الحالة`, 330, 1020, 76); alpha(fade(id, 'w5'), () => arrow(590, 440, 590, 820, { c: TGT, w: 9, h: 34 })); fx(M`p_2=35\,p_1^{3}`, 350, id, 'w1', 112); fx(M`=\Y{1.5\times10^{-12}}`, 550, id, 'w5', 108); fx(M`5\times10^{10}\,p_2<0.1`, 790, id, 'w12', 92); tx(A`وهذا يكفي`, 1000, id, 'w22', 112, TGT); };
+// fifteen groups of fifteen; bad = the groups that the checks refuse (2 of 15, close to 14 of 100)
+const tree = (k, bad = 0) => { for (let i = 0; i < 15; i++) { const g = cl(k * 15 - i), x = 60 + 178 * (i % 5), y = 220 + 190 * Math.floor(i / 5), no = bad > 0 && (i === 3 || i === 11); if (g <= 0) continue; alpha(g, () => { rrect(x, y, 160, 150, 14, '#152a34', { s: no ? BAD : '#5d7783', w: no ? 7 : 4 }); for (let j = 0; j < 15; j++) dot(x + 24 + 28 * (j % 5), y + 34 + 40 * Math.floor(j / 5), 9, no ? BAD : MAG); if (no) cross(x + 80, y + 75, 56, bad, BAD); }); } alpha(cl(k * 3 - 2), () => { arrow(500, 800, 500, 870, { c: K.s, w: 10, h: 34 }); ket(500, 962, 70, KT, TGT, { z: .8 }); }); };
+const pay = () => { const b = on('407', -.05), id = b ? '407' : '406'; pb(P, 2); tree(b ? 1 : linT(w(id, 3), w(id, 9)), b ? fade(id, 'w4') : 0);
+  if (!b) { tx(A`كم ندفع؟`, 350, id, 'w1', 116, K.w, 1812); fx(M`15\times15`, 610, id, 'w6', 130); fx(M`=\Y{225}`, 830, id, 'w12', 140); }
+  else { tx(A`{m|14} من مئة مرفوضة`, 350, id, 'w5', 88, BAD); fx(M`\frac{225}{0.86}`, 640, id, 'w18', 124); fx(M`\approx\Y{260}`, 910, id, 'w21', 140); } };
+const sum = () => { gist(P, '408'); const id = '408'; marks(1, 1); lab(A`خطأ الحالة`, 330, 1020, 76); tx(A`الخطأ: مكعّب ما قبله`, 480, id, 'w3', 84, TGT); tx(A`والتكلفة: {m|15} ضعفًا`, 690, id, 'w6', 88, PHI); tx(A`نبدأ بأنقى حالة`, 930, id, 'w12', 100, K.y); };
+export const scenes = [{ n: 'know4', from: '401', f: know }, { n: 'once4', from: '403', f: once }, { n: 'twice4', from: '405', f: twice }, { n: 'pay4', from: '406', f: pay }, { n: 'sum4', from: '408', f: sum }];

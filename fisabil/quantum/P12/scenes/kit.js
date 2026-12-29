@@ -1,0 +1,16 @@
+// kit.js: twelfth problem session (Lectures 31 and 32). The head of a problem with the names of this session, signs of readouts, a scale of powers of ten; everything else comes from the tenth and eleventh sessions and from the two lectures.
+import * as B from 'board'; import { K, M, A, put, line, arrow, dot, ring, rrect, alpha, num, cl, lerp, ss, PI, TAU } from 'board'; import { wr } from 'qc'; import { badge, TX } from '../../P01/scenes/kit.js'; import { TAB, htab } from '../../P02/scenes/kit.js';
+export * from '../../P11/scenes/kit.js'; import { L0, L1, PHI, TGT, BAD, HLP, lab } from '../../P11/scenes/kit.js';
+export { LR, bd, colX, rowZ, two, NEWX, ket, fun, lock } from '../../Q31/scenes/kit.js'; export { at144, sheet144, wires, col, base, quest } from '../../Q32/scenes/kit.js'; export { mzi } from 'qc';
+export const TT = [null, A`دوران لا يراه اللوح`, A`قراءة تخطئ`, A`اقرأ التصحيح`, A`تقطير مرّتين`, A`أيّ الآلتين أفضل؟`, A`حدث يصيب عشرين نسخة`, A`شفرة أم ألواح؟`, A`متى يسبق الجذر؟`, A`موجة واحدة`, A`هل هي متشابكة؟`];
+export const pb = (n, i = -1) => { B.board(); badge(n, 1806, 54, 34); put(TT[n], 1754, [3, 9].includes(n) ? 80 : 76, n === 6 ? 44 : 50, { c: K.y }); TAB.forEach((m, k) => htab(TX(k), 26, 164, m, k === i ? 1 : k < i ? 2 : 0)); line([[66, 104], [1850, 104]], { c: K.d, w: 1.5, a: .7 }); };
+export const gist = (n, id) => { pb(n, 3); wr(A`خلاصة المسألة`, 1840, 250, 104, id, 0, { c: K.y }); };
+// a colour between a and b (k from 0 to 1)
+export const blend = (a, b, k) => { const p = parseInt(a.slice(1), 16), q = parseInt(b.slice(1), 16); return '#' + [16, 8, 0].map(s => Math.round(lerp(p >> s & 255, q >> s & 255, cl(k))).toString(16).padStart(2, '0')).join(''); };
+// one readout in a square: s = +1 or -1; bad = it is wrong
+export const PLUS = M`+`, MINUS = M`-`; export const sign = (x, y, z, s, o = {}) => alpha(o.a ?? 1, () => { const c = o.c ?? (s > 0 ? TGT : BAD); rrect(x - z / 2, y - z / 2, z, z, z * .16, B.rgba(o.f ?? L0, .20), { s: c, w: 6 }); put(s > 0 ? PLUS : MINUS, x, y + z * .27, z * .86, { al: 'c', c }); });
+// a scale of powers of ten from 10^top (above) to 10^bot (below); marks = [[value, drawing, colour, strength] ...]
+const PW = { 0: M`1`, '-2': M`10^{-2}`, '-4': M`10^{-4}`, '-6': M`10^{-6}`, '-8': M`10^{-8}`, '-10': M`10^{-10}`, '-12': M`10^{-12}` };
+export const scale = (x, bot, marks, o = {}) => { const y = v => 230 - 680 * Math.log10(v) / -bot; line([[x, 230], [x, 910]], { c: '#c9d6dc', w: 7 }); for (let k = 0; k >= bot; k -= 2) { line([[x - 16, y(10 ** k)], [x + 16, y(10 ** k)]], { c: '#c9d6dc', w: 5 }); put(PW[k], x - 40, y(10 ** k) + 18, 58, { al: 'r', c: K.s }); } marks.forEach(([v, m, c, a], i) => { if (a <= 0) return; alpha(cl(a), () => { dot(x, y(v), 22, c); put(m, x + 60, y(v) + 26, 84, { al: 'l', c }); }); }); return y; };
+// horizontal bars: rows = [[name, share 0..1, drawing at the end, colour, strength] ...]
+export const hbars = (y0, dy, rows, o = {}) => rows.forEach(([n, v, m, c, a = 1], i) => { if (a <= 0) return; const y = y0 + dy * i, W = 560; alpha(cl(a * 2), () => { put(n, 90, y - 54, 60, { al: 'l', c: K.s }); rrect(90, y - 20, Math.max(7, W * v * cl(a)), 62, 8, B.rgba(c, .75)); put(m, 90 + Math.max(7, W * v * cl(a)) + 24, y + 30, 72, { al: 'l', c }); }); });

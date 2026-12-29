@@ -1,0 +1,4 @@
+// cover.js: the cover of the twelfth problem session: 120 qubits that all give the same result, and the coin
+import { K, A, M, put } from 'board'; import { cat120 } from './lab3d.js'; import { right } from '../../Q30/scenes/film.js'; import { over, PHI } from './kit.js';
+export const poster = () => { cat120({ cam: [-5.2, 3.7, 8.2], look: [2.5, .5, 0], fov: 41, v: 0, a: 1.15, sup: 0, coin: [2.5, .17], cx: -2.4, cz: 1.2 }); right(700);
+  over(() => { put(A`*عشر مسائل`, 1850, 300, 190, { c: K.y }); put(A`محلولة خطوة خطوة`, 1850, 440, 108, { c: K.y }); put(M`\mathrm{ten\ solved\ problems}`, 1850, 560, 80, { al: 'r', c: K.c }); put(A`{m|120} كيوبتًا تتّفق دائمًا:`, 1850, 730, 88, { c: K.w }); put(A`تشابك أم قطعة نقود؟`, 1850, 880, 92, { c: PHI }); put(A`الحوسبة الكمّيّة من الصفر {m|\cdot} مسائل المحاضرتين {m|31} و{m|32}`, 1850, 1010, 52, { c: K.s }); }); };
