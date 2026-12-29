@@ -3,7 +3,7 @@ import * as B from 'board'; import { K, M, A, put, q, at, on, ss, cl, lerp, io, 
 import { card } from 'card'; import { page, wr, pop, fade, cross, tick, linT, w, glow, src, SIM, INK, mid, blend, hs, TM, plot, view, torus, longC, onT, curve3, net, box, flip, loops, HE, VE, partE, partM, EC, MC, ST, RIMS, EDGE, fr } from './kit.js';
 const P4 = () => page(3, A`نريد: نموذجًا نحلّه كلّه`, { goalAt: ['401', 'w4'] }), PINK = '#ff9fc6', none = new Set();
 // ---- 401 ----
-const ask = () => { P4(); const E = loops(5, 5, Math.floor(B.T * .8) % 6); net(180, 300, 130, 5, E, { a: fade('401', 'w4', .5) }); wr(A`نموذج بسيط`, 1850, 430, 110, '401', 'w4', { c: K.y }); wr(A`فيه أنيونات`, 1850, 620, 96, '401', 'w8', {}); wr(A`والبرهان بلا تقريب`, 1850, 810, 96, '401', 'w14', { c: K.g }); };
+const ask = () => { P4(); const E = loops(5, 5, Math.floor(B.T * .8) % 6); net(180, 300, 130, 5, E, { a: fade('401', 'w4', .5) }); wr(A`نموذج بسيط`, 1850, 430, 110, '401', 'w4', { c: K.y }); wr(A`فيه أنيونات`, 1850, 620, 96, '401', 'w8', {}); wr(A`والبرهان بلا تقريب`, 1850, 810, 96, '401', 'w10', { c: K.g }); };
 // ---- 402: the net on the torus; the two states of an edge ----
 const lattice = () => {
   P4(); const a = fade('402', -.03, .4), V = view(480, 600, 285, 0, .88, 0), nu = 16, nv = 8; torus(V, { a }); alpha(a, () => { for (let i = 0; i < nu; i++) curve3(V, Array.from({ length: 31 }, (_, k) => onT(TAU * i / nu, TAU * k / 30, .008)), { col: '#d9f4ff', w: 3, back: 0, c0: onT(TAU * i / nu, PI, -.42), a: .75 }); for (let j = 0; j < 5; j++) curve3(V, Array.from({ length: 73 }, (_, k) => onT(TAU * k / 72, -.35 + j * TAU / nv, .008)), { col: '#d9f4ff', w: 3, back: 1, a: .75 }); });
