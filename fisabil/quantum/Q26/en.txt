@@ -1,0 +1,86 @@
+1|In Zurich there is a small chip, very cold, with seventeen transmon qubits on it. Each of them is connected to its neighbours only.
+2|Nine of them carry together the state of one qubit. The other eight are helpers, measured about every microsecond, again and again.
+3|In 2022 the researchers published their results: they found the errors and corrected them in sixteen rounds, one after another.
+4|This is today's puzzle: each helper touches at most four qubits, so it sees only a small part of the chip. How can these small measurements protect a state that is spread over the whole chip?
+5|In the last lecture, Shor's stabilizer touched six qubits, and the code distance was three. We want a larger distance without larger stabilizers.
+6|The solution is a code that we draw on a chessboard. Today we build it square by square, and then we see how it finds the errors even when the measurement itself is wrong.
+101|What do we want now? We want small stabilizers, each one between qubits that are neighbours.
+102|We place nine qubits in three rows and number them from one to nine. Four squares appear between them, and at the corners of each square there are four qubits.
+103|We colour the squares like a chessboard. A blue square is a stabilizer of X: an X on every qubit at its corners. An orange one is a stabilizer of Z.
+104|At the edges we add half squares, each touching two qubits. The halves at the top and the bottom are of X, those at the right and the left are of Z.
+105|Let us write one of them. The orange square at the top is Z2 Z3 Z5 Z6. Its physical meaning: is the number of ones in these four qubits even or odd? This is exactly the measurement of the parity.
+106|Pause the video and think. X and Z on the same qubit do not commute. Can we measure a blue square and its orange neighbour together?
+107|Yes. Look at the two neighbours: they share two qubits, not one. So we meet a minus sign twice, and minus times minus is plus. The two stabilizers commute.
+108|Now we count. We have four squares and four halves, that is eight stabilizers on nine qubits. Each stabilizer divides the number of possible states by two. One qubit remains.
+109|Now we enlarge the board. With d qubits along a side, there are d squared in all, and d squared minus one stabilizers. So one logical qubit always remains, and no stabilizer touches more than four. This is the surface code.
+9109|The surface code.
+201|What do we want now? We want to see what one error does to the squares.
+202|The bit flips in qubit five, in the middle of the board. This is an X error. The blue squares do not see it, because they are made of X too.
+203|But the parity changes in the two orange squares around it. We draw a square lit when the outcome of its measurement has changed. So one error lights two squares.
+204|A Z error is exactly the same, but it lights the blue squares. A Y error lights both kinds. So we have two similar problems, and it is enough to solve one: X errors and orange squares.
+205|Now a larger board, and two errors in two qubits with an orange square between them. This square changes twice, so it returns to what it was. Only the two squares at the ends are lit.
+206|When the errors follow one another from square to square, we call them a connected chain of errors. The measurement does not see the chain itself, it sees only its two ends.
+9206|An error chain. We only see its ends.
+207|Imagine a tunnel under the ground. We see the entrance and the exit, and we do not see the way between them. Does it hurt us that we do not know the way?
+301|What do we want now? We want to know which errors light no square, and which of them change the state.
+302|The first case: a chain that returns to its beginning. It is a loop without ends, and no square is lit. The smallest loop is four qubits around a blue square.
+303|But X on the corners of the blue square is the stabilizer itself, and a stabilizer leaves the state as it is. So this loop does no harm.
+304|A large loop is similar: it is the product of the blue squares inside it. So it does not change the state either. This is why it does not matter which way the chain took: two ways between the same ends make a loop together.
+305|The second case: a chain from the upper edge to the lower edge. There is no orange square beyond the edge. So the two ends disappear, and no square is lit.
+306|But this chain is not a product of stabilizers. It is X on the logical qubit: it flips its state, and no measurement tells us. This is the error that we fear.
+307|Pause the video and think. What is the smallest number of errors that connects the upper edge to the lower one without lighting any square?
+308|Take two neighbouring rows of qubits. The orange squares between them touch every qubit in both rows exactly once. If none of them is lit, the number of errors in the two rows together is even.
+309|So either the number is odd in every row, or it is even in every row. In the odd case, every row has at least one error, and there are d rows.
+310|So the logical qubit changes only with at least d errors. The code distance is the length of the side, d. We enlarge the board and the distance grows, while the stabilizers stay small.
+311|This is an idea from topology. The shape and the length of the chain do not matter, only one question: does it cross the board from edge to edge? Kitaev started this idea in 1997, on the surface of a torus. Then, with Bravyi, he moved it to a board with edges.
+401|What do we want now? We see lit squares, and we want to choose a correction.
+402|Every lit square is the end of a chain. So we connect the ends in pairs, or we connect an end to the edge. Then we flip the qubits on the line.
+403|But there are many ways to connect them. Which one do we choose? If the error probability p is small, every extra error multiplies the probability by a small number. So the most likely explanation is the one with the fewest errors.
+404|We choose the connection whose total length is as small as possible. It is called minimum-weight matching. The program that does this is called the decoder.
+9404|Minimum-weight perfect matching. The program is called a decoder.
+405|Pause the video and think. On the board of nine, the orange square at the top is lit alone. The error is in qubit two, or in qubit three. Which one do we correct?
+406|Either one! If we choose wrongly, we have X on both of them together. And this is the blue half square at the top, a stabilizer that changes nothing.
+407|When do we fail? When the error and the correction together make a chain from edge to edge. An example on a board of side five: three errors in one column. The shorter connection uses two qubits. So we complete the column with our own hands!
+408|So the errors must fill more than half of the way. The board of three corrects any one error, the board of five any two, and the board of seven any three.
+501|What do we want now? We want to measure one square with real gates. And here we pay the debt of the last lecture.
+502|We place a helper qubit in the middle of each square. For an orange square we start from zero, then four CNOT gates from the corners to the helper. The helper then carries the parity of the four, and we measure it.
+503|For a blue square we start from the plus state and reverse the direction of the gates. Now the helper is the control. Then we apply a Hadamard and measure.
+504|And here is the problem. The helper flips in the middle of the way, after two gates. The two remaining gates carry the flip to two qubits. One error has become two!
+505|Pause the video and think. If the helper flips after the first gate, the error spreads to three qubits. Is this harder?
+506|No, it is easier. X on all four is a stabilizer that changes nothing. So X on three of them equals X on the fourth alone. The hard case is only the two.
+507|The solution is in the order. The dangerous chain of X runs from top to bottom. If the two errors fall one above the other, we have made two steps of three, with a single error. And the state is lost.
+508|But if they fall side by side in one row, we have advanced only one step. So we finish a blue square with two qubits of one row, and an orange one with two qubits of one column.
+509|Our program tried every possible error in every gate, every preparation and every measurement: 1257 cases. With the order we chose, all of them can be corrected. With the other order, there are errors that we cannot tell apart.
+510|Notice: we did not add one qubit or one gate. We only changed the order. With this we have paid the debt.
+601|What do we want now? We want to correct the errors although the measurement itself is sometimes wrong.
+602|One square is lit. Did a qubit flip, or was the readout wrong? From a single round we cannot know. So we repeat the measurement, round after round.
+603|We compare each round with the one before it, and put a mark where the outcome changed. The flip of a qubit stays, so it puts two marks in the same round, in two neighbouring squares.
+604|Pause the video and think. The readout was wrong once in one square, then it was right again. Where do the marks appear?
+605|In the same square, in two rounds that follow each other, because the outcome changed and then returned. So the error of a qubit is a line in space, and the error of a readout is a line in time.
+606|We put the rounds on top of each other, layer over layer, and we get a picture with three dimensions: two for space and one for time. The problem is the same: we connect the ends with the smallest total length.
+607|How many rounds do we need? About d rounds. Then the direction of time is not weaker than the two directions of space: d readout errors are needed too, to deceive us in all the rounds.
+701|What do we want now? We want to return to Zurich and read what they measured.
+702|The side of the board is three. Nine data qubits and eight helpers, seventeen in all. Every round takes 1.1 microseconds.
+703|The order of the gates is the one we found: the last two gates of each square do not lie along the dangerous chain.
+704|They do not really flip the qubits. The computer keeps the errors in a list and corrects the result at the end. So no gates are added that could be wrong themselves.
+705|The result? In every round the logical qubit is wrong about three times in a hundred. This is after removing the runs in which a transmon left to its third level.
+706|The lifetime of the logical qubit is about sixteen microseconds. This is about half the lifetime of a single transmon! The correction works, but the seventeen together live shorter than one.
+707|Why? Because the gate between two qubits is wrong about 1.5 times in a hundred, and every round has twenty-four of them. So the measurement itself puts in many errors. Would a larger board help?
+801|What do we want now? We want to try larger boards on the computer.
+802|We throw random errors on the board, with probability p for each qubit. We give the program only the lit squares. It connects the ends, and then we look: did the state survive?
+803|At first we assume that the measurement is never wrong, and p is three in a hundred. The board of three loses the state thirteen times in a thousand, the board of five six times, and the board of seven fewer than three. So the larger board is better.
+804|Now we let the readout be wrong too, once in a hundred, like the qubits, for ten rounds. If we believe each round by itself, the state is lost five times in a hundred on the board of three, and eighteen times on the board of seven. Here the larger board is worse!
+805|If we compare all the rounds, it turns around. The board of three loses the state thirty-four times in a thousand, the board of five ten times, and the board of seven fewer than twice.
+806|But look at the other end of the plot. When p grows, the curves cross. Beyond the crossing, the larger board becomes worse than the smaller one. Where is this limit, and why does it exist?
+951|This is the whole board, with three ideas that we want to stay with you.
+952|First: we measure only neighbours. The physical meaning: every measurement is small and local, while the state is spread over the whole board. So no helper knows it.
+953|Second: the measurement sees the ends of the chains. The physical meaning: the path of the error does not matter to us. What matters is that it does not cross the board from edge to edge.
+954|Third: we correct in space and time together. The physical meaning: the measurement is a part of the experiment and is wrong like the rest of it, so we repeat it and compare.
+955|Back to the ledger of debts. Today we paid one: how we stop a helper from spreading its error. The debt of the threshold remains: when is the larger board better? Today we saw the crossing with our own eyes.
+957|Answer from memory. Why does a blue square commute with its orange neighbour?
+958|Because they share two qubits. The minus sign appears twice and cancels itself.
+959|And why does a loop do no harm, while a chain from edge to edge does?
+960|Because the loop is a product of stabilizers, and stabilizers do not change the state. The chain from edge to edge is X on the logical qubit.
+961|Three papers today. The paper of Bravyi and Kitaev, with the board that has edges. The paper of Dennis and colleagues, with the connection of the ends and the repeated measurement. And the Zurich experiment.
+962|In the next lecture we look for the crossing point, which is called the threshold. Then we see a chip in which the larger board really became better.
+963|Until we meet again.
