@@ -1,0 +1,101 @@
+1|One year after measuring the errors of their gates, researchers in Santa Barbara put nine qubits in a single row. Each of them lives for about thirty microseconds.
+2|Five of them hold the information. After about six microseconds, the information was lost eight times less often than if a single qubit had held it.
+3|The other four stand guard. In every round, measuring them shows where an error is, if one happened. But it never shows what is in the five!
+4|This is today's puzzle: how do we know the place of the error, when we do not know the state that it has hit?
+5|In the last lecture we saw that we need a billion gates without a single error. Nobody makes a gate that precise. So we have to correct the errors during the computation.
+6|We start with an ordinary bit and repeat it. Then we see three obstacles that forbid this for a qubit, and get past them one by one. Then we return to the chip and understand what they did.
+101|What do we want now? We want to protect an ordinary bit, a zero or a one.
+102|We send it through a line that flips it once in every ten times. So instead of sending it once, we repeat it three times, and whoever receives it goes with the majority. This is the repetition code.
+9102|The repetition code.
+103|When do we still go wrong? When two or three of them flip. Two can flip in three ways. So the probability is three times p squared, minus twice p cubed.
+104|If p is one tenth, the error becomes twenty-eight in a thousand. If it is one in ten thousand, it becomes three in every hundred million! The smaller p is, the more we gain.
+105|Pause the video and think. If the line flips the bit six times out of ten, does repeating help?
+106|No, it does harm! The majority is wrong sixty-five times in a hundred instead of sixty. Repeating helps when the error is less than one half. This condition will come back in another form.
+201|What do we want now? We want to do the same with a qubit in a superposition. Three obstacles stand before us.
+202|The first: repeating is copying. In the eighth lecture we proved that no machine can copy every state.
+203|The second: to know the majority, we have to measure. And measuring ends the superposition that we want to protect.
+204|The third: a bit flips or does not flip. But a qubit can turn by a degree, or a tenth of a degree, or any angle. How do we correct errors when there is no end to their number?
+205|This is why some physicists thought that the quantum computer was impossible. Then, in 1995, Peter Shor came with a way to correct its errors.
+206|Pause the video and think. A friend has written a secret letter, and you want to correct a mistake in it. Do you have to know the letter, or is it enough to know the mistake?
+207|The mistake alone is enough. If we find a measurement that shows the place of the error and does not show the state, we have succeeded. This is what we shall look for.
+301|What do we want now? We want to put the state of one qubit into three qubits, without copying.
+302|We have alpha on zero plus beta on one, and beside it two qubits in zero. We apply the controlled-NOT gate from the first to the second, then from the first to the third.
+303|Zero becomes zero zero zero. One becomes one one one. So we find alpha on the first, plus beta on the second. This is an entangled state.
+304|Is this copying? No. If we had copied the state three times, the result would have eight terms. Here there are only two. So we have not broken the no-cloning theorem.
+305|Where are alpha and beta now? Not in any one of the three qubits. They are in the state of all of them together. This is why the flip of one qubit is not enough to lose them.
+306|But be careful. If we measured any one of the three and found it zero, all of them would become zeros and the superposition would end. So we must measure something else.
+307|This state is called the logical qubit. In meaning it is one qubit; three physical qubits carry it.
+9307|A logical qubit.
+308|Now one error happens: the second qubit flips. The first term becomes zero one zero, and the second becomes one zero one.
+309|Look carefully. In both terms, the second one differs from its two neighbours. So the error looks the same, whatever alpha and beta are. This is what we need.
+401|What do we want now? We want to know whether two qubits are equal, without knowing what is in them.
+402|Imagine a balance with two pans, and two closed boxes. If the pans balance, we know that the two weights are equal. But we do not know how much either of them weighs!
+403|Our balance is another qubit that starts from zero. It is called the ancilla, or helper, qubit.
+9403|An ancilla qubit.
+404|We apply the controlled NOT to it twice: from the first, then from the second. If the two are equal, it does not flip, or it flips twice, so it stays zero. If they differ, it flips once. So it records the parity, which we met in the ninth lecture.
+405|Let us calculate. After the error on the second qubit, the first term begins with zero and one. They differ, and the helper is one. The second term begins with one and zero. And the helper is one again!
+406|So the helper is one in both terms, and it is not entangled with the three. We measure it, and always find one. Alpha and beta stay as they were.
+407|This is what we saw in the first lecture. A superposition ends if each term leaves a different trace. Here the two terms left the same trace, so nothing tells them apart.
+408|We put a second helper between the second and the third. The two outcomes have four cases. Zero zero: no qubit has flipped. And each of the three qubits has one of the other three. The two outcomes together are called the syndrome.
+9408|The syndrome.
+409|It is a word from medicine: signs that appear together, from which the doctor knows the illness that cannot be seen.
+410|Pause the video and think. The first helper is zero and the second is one. Which qubit has flipped? And how do we correct it?
+411|The first is like the second, and the third is different. So the error is in the third. We apply X to it once more, and it returns to what it was.
+412|The code has a limit. If the first and the second flip together, only the third is different. The same syndrome appears!
+413|So we flip the third, and now all three have flipped. Alpha takes the place of beta. We go wrong if two or three flip, with the same probability that we calculated for the bit.
+414|This is the solution of the puzzle: the helper measures only the difference. So we know the place of the error, and we do not know the state that it has hit.
+501|What do we want now? We want to get past the third obstacle: a rotation by any angle.
+502|The first qubit turns by an angle theta about the X axis. The matrix of this rotation is the cosine of half theta times the identity matrix, minus i times the sine of half theta times X.
+503|So the state of the three qubits is a sum of two terms. In the first, nothing has changed at all. In the second, the first qubit has flipped completely. There is no term with half a flip!
+504|Now we measure the two helpers. The first term gives zero zero, the second one zero. So this measurement tells the two terms apart. It ends their superposition, and one term is left.
+505|An example: twenty degrees. The probability of the flip is the square of the sine of ten degrees. In ninety-seven times out of a hundred we find zero zero, and the rotation has vanished completely. In three times we find a full flip, and we know how to correct it.
+506|Pause the video and think. The state came back whole every time. So where did the angle go?
+507|It went into the probability of the outcome. A larger angle means more flips. We do not need to know it in order to correct. The measurement has turned an error of any angle into an error that happened or did not happen.
+508|This has another benefit. In the last lecture we saw that small angles add up. A hundred rotations of two degrees make two hundred degrees!
+509|But if we measure the syndrome after every rotation, the angles do not add up. We find one flip in three experiments out of a hundred, and we correct it.
+510|In the twenty-second lecture we wrote every error as a sum of I, X, Y and Z. Now we understand what that is good for: measuring the syndrome picks one term of this sum. But we have tried X only.
+601|What do we want now? We want to try the other error: Z, which flips the sign of the one.
+602|We apply it to the first qubit. The plus becomes a minus: alpha on zero zero zero, minus beta on one one one. The phase of the superposition has changed.
+603|And the helpers? The qubits are equal in each term. So the outcome is zero zero. The error did happen, and no helper has recorded it!
+604|What is worse, Z on any of the three does the same thing. So the probability of this error is now about three times larger than it was for one qubit.
+605|Pause the video and think. We have a code that protects from X. How do we make from it a code that protects from Z?
+606|We use the Hadamard gate. It turns zero and one into plus and minus. And Z turns the state plus into minus, just as X turns zero into one.
+607|So we put a Hadamard on each of the three. We find alpha on plus plus plus, plus beta on minus minus minus. Then we compare the neighbours in the same way, and we know where the phase flip happened.
+608|But this code does not see X! Each of the two codes protects from one error, and makes the other more likely.
+609|A real qubit suffers both errors. So we need both codes together. This is what Shor did with nine qubits, and it is the subject of the next lecture.
+701|What do we want now? We want to keep the state for a long time, not to correct it just once.
+702|So we measure the syndrome again in every round. The round has to be short, so that two qubits do not flip in the same round.
+703|Before every round, we return the helper to zero. The trace of the error has moved to it, and we wipe it off. The helper carries the errors out of the system, as a refrigerator carries heat out of its inside.
+704|But the helper is a qubit too, and its measurement can be wrong. If we believe it at once, we flip a healthy qubit, and make the error with our own hands!
+705|So we look at the outcomes in time. If the measurement was wrong, the outcome changes in one round, then goes back. If a qubit that holds the state has flipped, it changes and stays. Repeating in time reveals the error of the helper.
+706|We do not have to apply X to the qubit at once. It is enough that an ordinary computer records that it has flipped, then corrects the result at the end. This is what they did in Santa Barbara.
+707|And we add more qubits. With five that hold the state, we go wrong if three flip. With nine, if five flip. So the probability has an exponent that grows with the number of qubits.
+708|Pause the video and think. Does it always help to add qubits?
+709|No, because every qubit that we add makes errors too. We tried this on a computer. If the error of each step is five in a hundred, nine qubits are much better than three. If it is fifteen, they are worse!
+710|Between them there is a limit close to ten in a hundred. Below it, adding helps; above it, it does harm. It is called the threshold.
+9710|The threshold.
+801|What do we want now? We want to see how much correction helps in real devices.
+802|It began in 1998, with three nuclei in one molecule, inside a liquid. In 2012, researchers at Yale tried both codes on three transmons. All of that was done once, without repeating.
+803|Then came the chip of Santa Barbara, with eight rounds one after another. A single qubit lost the information about twenty times in a hundred. With five qubits in the row, seven. With nine, about two.
+804|The information in this measurement was a zero or a one. But they also tried an entangled state. After two rounds in which no error was recorded, it was still entangled. So measuring the parity did not end the superposition.
+805|In 2021, researchers at Google raised the number of qubits from five to twenty-one, about half of them helpers. The error of one round became more than a hundred times smaller.
+806|With every two new qubits that hold the information, the error was divided by about three. This is the exponent that we calculated, showing up in the laboratory.
+807|Then they reached one error in every ten billion rounds. There the improvement stopped. About once an hour, many neighbouring qubits go wrong at the same moment. They did not know the cause.
+808|The code assumes that the errors are independent. And it protects from one kind only. So these experiments did not yet protect a whole qubit.
+901|What do we want now? We want to test all of this with programs that do not use the formulas we have proved.
+902|The first program follows all the amplitudes of five qubits: three and two helpers. We start from a random state, flip the qubits at random, then measure the two helpers and correct. The error came out as we had calculated.
+903|And we turned one qubit by ten different angles, up to half a turn. The state came back whole every time.
+904|The second takes the errors of the Santa Barbara chip as they wrote them, and repeats the eight rounds. The information was lost five times in a hundred instead of seven, and one and a half times instead of two.
+905|So the calculation is close to the experiment, but a little better than it. We left out, for example, the leakage to level two, and the chip does have it.
+951|This is the whole board. It holds three ideas that we want to stay with you.
+952|First: we spread the state, we do not copy it. The physical meaning: alpha and beta are in all the qubits together, so the flip of one qubit is not enough to lose them.
+953|Second: we measure the parity, we do not measure the state. The physical meaning: the outcome is the same in both terms, so the superposition stays, and only the place of the error shows.
+954|Third: the measurement makes the error complete or nothing. The physical meaning: a rotation by any angle becomes a flip that we know how to correct, or vanishes completely.
+955|We return to the ledger of debts. Today we have paid one: how to know the error without measuring the state. We owe two: how do we protect from X and Z together? And where does the threshold come from?
+957|Answer from memory. Why does measuring the helper not end the superposition of the logical qubit?
+958|Because the helper is in the same state in both terms. So its outcome does not tell alpha from beta.
+959|And why do we not measure a helper once and believe it?
+960|Because its outcome may be wrong. So we repeat it, to tell an error of the measurement from an error of the state itself.
+961|There are three papers today. The first, from Yale, has both codes on three qubits. The second is the experiment with the nine qubits in Santa Barbara. The third is Google's experiment with twenty-one qubits.
+962|We have a code that protects from X, and another that protects from Z. Can we put one inside the other? This is where our next lecture begins.
+963|Until we meet again.

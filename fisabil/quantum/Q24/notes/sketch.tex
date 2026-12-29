@@ -1,0 +1,31 @@
+% sketch.tex: the three drawings of the notes of Lecture 24 (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{6B3FA0}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K},gate/.style={draw=#1,fill=white,text=#1,line width=1.1pt,minimum width=8mm,minimum height=7mm,inner sep=2pt}}
+\newcommand{\cn}[4]{\draw[#4,line width=1.1pt] (#1,#2) -- (#1,#3); \fill[#4] (#1,#2) circle (2.6pt); \draw[#4,line width=1.1pt,fill=white] (#1,#3) circle (5pt); \draw[#4,line width=1.1pt] (#1-.176,#3) -- (#1+.176,#3) (#1,#3-.176) -- (#1,#3+.176);}
+\begin{document}
+% 1 the whole circuit: spread the state, an error, two parities, a repair
+\begin{tikzpicture}
+\foreach \y in {0,-1,-2} \draw (0,\y) -- (12.6,\y); \foreach \y in {-3.1,-4.1} \draw[P] (4.6,\y) -- (9.6,\y);
+\node[left] at (0,0) {$\alpha|0\rangle+\beta|1\rangle$}; \node[left] at (0,-1) {$|0\rangle$}; \node[left] at (0,-2) {$|0\rangle$}; \node[left,text=P] at (4.6,-3.1) {$|0\rangle$}; \node[left,text=P] at (4.6,-4.1) {$|0\rangle$};
+\cn{.8}{0}{-1}{B} \cn{1.6}{0}{-2}{B} \node[gate=O,minimum height=27mm] at (3.1,-1) {$E$};
+\cn{5.3}{0}{-3.1}{P} \cn{6.1}{-1}{-3.1}{P} \cn{7.1}{-1}{-4.1}{P} \cn{7.9}{-2}{-4.1}{P}
+\node[gate=G] at (9.6,-3.1) {$s_1$}; \node[gate=G] at (9.6,-4.1) {$s_2$}; \node[gate=G,minimum height=27mm,minimum width=12mm] at (11.4,-1) {repair}; \draw[->,G] (10,-3.1) -- (11.2,-3.1) -- (11.2,-2.4); \draw[->,G] (10,-4.1) -- (11.6,-4.1) -- (11.6,-2.4);
+\node[text=B] at (1.2,.6) {spread}; \node[text=O] at (3.1,.6) {error}; \node[text=P] at (6.6,.6) {two parities}; \node[text=G] at (9.6,-4.85) {measure};
+\end{tikzpicture}
+% 2 the four syndromes
+\begin{tikzpicture}
+\foreach \i/\bad/\a/\b in {0/9/0/0,1/0/1/0,2/1/1/1,3/2/0/1} {\begin{scope}[xshift=\i*3.5cm] \foreach \q in {0,1,2} {\draw[B,line width=1.2pt] (\q,0) circle (.3); \ifnum\q=\bad \draw[O,line width=1.8pt] (\q-.2,-.2) -- (\q+.2,.2) (\q-.2,.2) -- (\q+.2,-.2); \fi} \foreach \h/\v in {.5/\a,1.5/\b} {\draw[P] (\h-.4,-.28) -- (\h-.1,-.9) (\h+.4,-.28) -- (\h+.1,-.9); \node[draw=P,fill=white,text=G,line width=1.1pt,minimum size=6mm,inner sep=0pt] at (\h,-1.2) {\v};} \end{scope}}
+\foreach \i/\t in {0/{no flip},1/{first},2/{second},3/{third}} \node at (\i*3.5+1,.75) {\t};
+\end{tikzpicture}
+% 3 round after round: a flip stays, a wrong reading goes away
+\begin{tikzpicture}
+\draw[->] (-1.9,.4) -- (-1.9,-3.5) node[midway,left] {time};
+\foreach \x/\ttl in {0/{a qubit is flipped},6/{a helper is read wrongly}} \node at (\x+1.5,1.15) {\ttl};
+\foreach \x/\k/\va in {.75/0/0,2.25/0/0,.75/1/1,2.25/1/1,.75/2/1,2.25/2/1,.75/3/1,2.25/3/1,6.75/0/0,8.25/0/0,6.75/1/0,8.25/1/1,6.75/2/0,8.25/2/0,6.75/3/0,8.25/3/0} {\ifnum\va=1 \colorlet{now}{O}\else\colorlet{now}{G}\fi \node[draw=P,text=now,line width=1.1pt,minimum size=7mm,inner sep=0pt] at (\x,-\k) {\va};}
+\foreach \k/\n in {0/1,1/2,2/3,3/4} {\node[left] at (.05,-\k) {round \n}; \node[left] at (6.05,-\k) {round \n};}
+\node[text=O] at (1.5,-3.8) {it changes and stays}; \node[text=O] at (7.5,-3.8) {it changes and comes back};
+\end{tikzpicture}
+\end{document}

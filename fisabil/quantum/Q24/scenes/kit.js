@@ -1,0 +1,24 @@
+// kit.js: Lecture 24 (the idea of error correction). The logic chain, axes with the numbers of this lecture, qubits that hold a digit, helper qubits, terms of a state, the balance, the chain of nine.
+import * as B from 'board'; import { setChain } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, arc, alpha, poly, rrect, num, cl, lerp, ss, io, TAU, PI, rng } from 'board'; import { plotBox } from 'plots';
+import SIM from 'sim';
+import { PHI, L0, L1, L2, TGT, BAD, GREY, PTS } from '../../Q22/scenes/kit.js'; export * from '../../Q22/scenes/kit.js'; export { cnot, wires, WIRE } from '../../Q06/scenes/kit.js'; export { SIM };
+export const CHAIN = [A`نكرّر البتّ`, A`ثلاث عقبات`, A`نوزّع الحالة`, A`المتلازمة`, A`أيّ زاوية`, A`قلب الطور`, A`دورات كثيرة`, A`المختبر`, A`الاختبار`]; setChain(CHAIN);
+// colours of this lecture: digit 0 cyan (L0), digit 1 pink (L1), helper qubit violet (HLP), outcome green (TGT), error red (BAD), angle orange (PHI), measured points cream (PTS), the state that is stored yellow
+export const HLP = L2, a_ = M`\Cy{\alpha}`, b_ = M`\Pk{\beta}`, PL = M`+`, MI = M`-`, QM = M`?`, X_ = M`X`, Z_ = M`Z`, H_ = M`H`, p_ = M`p`;
+const NUM = { 0: M`0`, 1: M`1`, 2: M`2`, 4: M`4`, 5: M`5`, 7: M`7`, 8: M`8`, 9: M`9`, 10: M`10`, 15: M`15`, 16: M`16`, 20: M`20`, 21: M`21`, 24: M`24`, 32: M`32`, 40: M`40`, 60: M`60`, 90: M`90`, 180: M`180`, 100: M`100`, .5: M`0.5`, .1: M`0.1`, .2: M`0.2`, .3: M`0.3`, .4: M`0.4`, .6: M`0.6`, .01: M`10^{-2}`, .001: M`10^{-3}`, .0001: M`10^{-4}`, .05: M`0.05`, .15: M`0.15`, 1e-5: M`10^{-5}` };
+const marks = (P, x, y, H, xs, ys, z) => { xs.forEach(v => { line([[P.x(v), y + H], [P.x(v), y + H - 16]], { c: '#9fb4bf', w: 3 }); put(NUM[v], P.x(v), y + H + z + 4, z, { al: 'c', c: K.s }); }); ys.forEach(v => { line([[x, P.y(v)], [x + 16, P.y(v)]], { c: '#9fb4bf', w: 3 }); put(NUM[v], x - 14, P.y(v) + z * .33, z, { al: 'r', c: K.s }); }); };
+export const axes = (x, y, W, H, X, Y, xs = [], ys = [], o = {}) => { const P = plotBox(x, y, W, H, X, Y); P.frame({}); marks(P, x, y, H, xs, ys, o.z ?? 58); return P; };
+// logarithmic height, ordinary width
+export const lax = (x, y, W, H, X, Y, xs = [], ys = [], z = 58) => { const P = plotBox(x, y, W, H, X, Y); P.frame({}); const Q = { x: P.x, y: v => P.y(Math.log10(v)) }; marks(Q, x, y, H, xs, ys, z); return Q; };
+// a qubit with what it holds: 0, 1, '+', '-', '?'; o.hit = an error happened here
+const VC = v => v === 0 ? L0 : v === 1 ? L1 : v === '+' ? K.y : v === '-' ? PHI : '#c9d6dc';
+export const qd = (x, y, r, v, o = {}) => alpha(o.a ?? 1, () => { const c = o.c ?? VC(v); if (o.hit > 0) { ring(x, y, r * 1.32, { c: BAD, w: r * .16, a: o.hit }); } dot(x, y, r, '#14303c'); ring(x, y, r, { c, w: Math.max(4, r * .11) }); if (v === '+' || v === '-') put(v === '+' ? PL : MI, x, y + r * .42, r * 1.35, { al: 'c', c }); else if (v === '?') put(QM, x, y + r * .46, r * 1.35, { al: 'c', c }); else if (v !== null) num(v, x, y + r * .46, r * 1.35, { al: 'c', c }); });
+export const row = (x, y, r, dx, V, o = {}) => V.forEach((v, i) => qd(x + dx * i, y, r, v, { ...o, hit: o.hit && o.hit[i] ? o.hit[i] : 0 }));
+// a helper qubit: a violet square; its outcome is green
+export const hq = (x, y, s, v, o = {}) => alpha(o.a ?? 1, () => { rrect(x - s, y - s, 2 * s, 2 * s, s * .34, '#241c38', { s: o.c ?? HLP, w: Math.max(4, s * .13) }); if (v === '?') put(QM, x, y + s * .5, s * 1.45, { al: 'c', c: HLP }); else if (v !== null) num(v, x, y + s * .5, s * 1.45, { al: 'c', c: TGT }); });
+// one term of the state: its amplitude, then three digits
+export const term3 = (x, y, r, m, V, o = {}) => alpha(o.a ?? 1, () => { put(m, x - r * 2.3, y + r * .5, r * 2.0, { al: 'c' }); row(x, y, r, r * 2.8, V, o); });
+// a balance with two pans; u = -1..1 which side is lower
+export const scale = (x, y, s, u, o = {}) => alpha(o.a ?? 1, () => { const L = s, t = .22 * u, c = '#c9d6dc'; line([[x, y], [x, y + 1.25 * s]], { c, w: 14 }); line([[x - .45 * s, y + 1.25 * s], [x + .45 * s, y + 1.25 * s]], { c, w: 18 }); const E = [-1, 1].map(e => [x + e * L * Math.cos(t), y + e * L * Math.sin(t)]); line(E, { c: K.y, w: 14 }); dot(x, y, 20, K.y); E.forEach(([X, Y], i) => { const b = Y + .62 * s; line([[X - .42 * s, b], [X, Y], [X + .42 * s, b]], { c, w: 5 }); line([[X - .5 * s, b], [X + .5 * s, b]], { c, w: 12 }); rrect(X - .3 * s, b - .52 * s, .6 * s, .48 * s, 10, '#3a5a68', { s: '#8fb7c8', w: 6 }); put(QM, X, b - .14 * s, .42 * s, { al: 'c', c: K.w }); }); });
+// the chain of nine seen from above: five that hold the state, four that measure
+export const nine = (x, y, d, o = {}) => { for (let i = 0; i < 9; i++) { const X = x + d * i; if (i < 8) line([[X, y], [X + d, y]], { c: '#4c6673', w: 5 }); } for (let i = 0; i < 9; i++) { const X = x + d * i; if (i % 2) hq(X, y, d * .30, o.h ? o.h[(i - 1) / 2] : null, { a: o.ha ?? 1 }); else qd(X, y, d * .38, o.v ?? '?', { a: o.da ?? 1, c: o.v === undefined ? K.y : undefined, hit: o.hit && o.hit[i / 2] }); } };

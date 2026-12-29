@@ -1,0 +1,21 @@
+title | كيف نصحّح خطأً في حالة لا نعرفها؟ | How do we correct an error in a state that we do not know?
+question | في رقاقة من تسعة كيوبتات، تحفظ خمسة منها المعلومة وتحرسها أربعة. تبيّن الأربعة مكان الخطأ، ولا تبيّن أبدًا ماذا في الخمسة. فكيف يكون ذلك؟ | In a chip of nine qubits, five hold the information and four guard it. The four show the place of an error, and never what is in the five. How can that be?
+needs | المحاضرات 1 و6 و8 و9 و22: التراكب، وبوّابة النفي المشروط، وامتناع الاستنساخ، والتكافؤ، وأخطاء الكيوبت | Lectures 1, 6, 8, 9 and 22: superposition, the controlled NOT, no-cloning, parity and the errors of a qubit
+result | نوزّع الحالة على ثلاثة كيوبتات ولا ننسخها: α|000⟩ + β|111⟩، فلا يكفي انقلاب كيوبت واحد لتضيع | We spread the state over three qubits, without copying it: α|000⟩ + β|111⟩, so the flip of one qubit is not enough to lose it
+result | كيوبتان مساعدان يقيسان التكافؤ وحده، والنتيجة نفسها في الحدّين، فيبقى التراكب ونعرف مكان الخطأ | Two helper qubits measure only the parity; the outcome is the same in both terms, so the superposition stays and we know the place of the error
+result | دوران بأيّ زاوية يصير بعد القياس انقلابًا كاملًا أو لا شيء | A rotation by any angle becomes, after the measurement, a full flip or nothing
+result | يهبط الخطأ من p إلى 3p² − 2p³، لكنّ الشفرة لا ترى قلب الطور، وتوأمها لا ترى قلب البتّ | The error falls from p to 3p² − 2p³, but the code does not see a phase flip, and its twin does not see a bit flip
+result | مع مساعدين يخطئون أيضًا، تنفع زيادة الكيوبتات تحت عتبة قريبة من 10% فقط | With helpers that make errors too, more qubits help only below a threshold of about 10%
+contents | النصّ الكامل مع البراهين، والأشكال، وثماني مسائل مع حلولها، والمراجع | Full text with the proofs, figures, eight problems with solutions, references
+code | شفرة الكيوبتات الثلاثة بكلّ سعاتها، وشفرة التكرار دورة بعد دورة مع مساعدين يخطئون، ورقاقة الكيوبتات التسعة بأخطائها المنشورة | The three-qubit code with all its amplitudes, the repetition code round after round with faulty helpers, and the chip of nine qubits with its published errors
+chapter | نعرف الخطأ ولا نعرف الحالة | We know the error, not the state
+chapter | نكرّر البتّ | We repeat the bit
+chapter | ثلاث عقبات | Three obstacles
+chapter | نوزّع ولا ننسخ | We spread, we do not copy
+chapter | نقيس الاختلاف وحده | We measure only the difference
+chapter | خطأ بأيّ زاوية | An error of any angle
+chapter | خطأ لا يراه المساعد | An error that the helper does not see
+chapter | ندور ونعيد | Round after round
+chapter | ماذا فعل المختبر؟ | What did the laboratory do?
+chapter | نختبر الشفرة | We test the code
+chapter | ثلاث أفكار تبقى | Three ideas that stay

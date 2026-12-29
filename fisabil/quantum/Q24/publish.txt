@@ -1,0 +1,54 @@
+# Lecture 24, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: كيف نصحّح خطأً في حالة لا نعرفها؟ | الحوسبة الكمّيّة من الصفر، المحاضرة 24
+TITLE (en): How to correct an error in an unknown state: the three-qubit code | Quantum Computing, Lecture 24
+
+في عام 2015 وضع باحثون في سانتا باربرا تسعة كيوبتات في صفّ واحد. خمسة منها تحفظ المعلومة، وأربعة تحرسها. تبيّن الأربعة مكان الخطأ، ولا تبيّن أبدًا ماذا في الخمسة! فكيف نعرف مكان الخطأ، ونحن لا نعرف الحالة التي أصابها؟
+
+ملفّ المحاضرة، وفيه البراهين وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/quantum-computing/24/
+
+هذه المحاضرة الرابعة والعشرون من مقرّر كامل في الحوسبة الكمّيّة (quantum computing)، بالعربية الفصحى، من فوتون واحد إلى حدود البحث. نشرح كلّ كلمة في مكانها، وكلّ معادلة ومعناها الفيزيائيّ: تصحيح الأخطاء الكمّيّة (quantum error correction)، وشفرة التكرار (repetition code)، والكيوبت المنطقيّ (logical qubit)، والكيوبت المساعد (ancilla)، والتكافؤ (parity)، والمتلازمة (syndrome)، وقلب البتّ وقلب الطور (bit flip, phase flip)، والعتبة (threshold).
+
+ما تحتاج إليه: المحاضرات الأولى والسادسة والثامنة والتاسعة والثانية والعشرون.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+J. Kelly et al., Nature 519, 66 (2015), arXiv:1411.7403
+M. D. Reed et al., Nature 482, 382 (2012), arXiv:1109.4948
+Google Quantum AI, Nature 595, 383 (2021), arXiv:2102.06132
+Google Quantum AI, Nature 638, 920 (2025), arXiv:2408.13687
+D. G. Cory et al., Phys. Rev. Lett. 81, 2152 (1998), arXiv:quant-ph/9802018
+P. W. Shor, Phys. Rev. A 52, R2493 (1995)
+
+البرنامج الأوّل يتبع كلّ السعات لخمسة كيوبتات. والثاني يعيد قياس المتلازمة دورة بعد دورة، والمساعدات تخطئ أيضًا، ثمّ يأخذ أخطاء رقاقة سانتا باربرا كما نشروها. نقاط التجارب من أعداد الأوراق نفسها. والرقاقة والدارات في المشاهد مرسومة، وليست صورًا.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #كيوبت #فيزياء_الكم
+
+=== EN ===
+In 2015, researchers in Santa Barbara put nine qubits in a single row. Five hold the information and four guard it. The four show the place of an error, and never what is in the five! How do we know the place of the error, when we do not know the state that it has hit?
+
+The file of the lecture, with the proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/quantum-computing/24/
+
+This is the twenty-fourth lecture of a full course on quantum computing in standard Arabic with English captions, from one photon to the edge of research. Every word is explained where it first appears, and every equation with its physical meaning: quantum error correction, the repetition code, logical and ancilla qubits, parity, the syndrome, bit flips and phase flips, and the threshold.
+
+What you need: Lectures 1, 6, 8, 9 and 22.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+J. Kelly et al., Nature 519, 66 (2015), arXiv:1411.7403
+M. D. Reed et al., Nature 482, 382 (2012), arXiv:1109.4948
+Google Quantum AI, Nature 595, 383 (2021), arXiv:2102.06132
+Google Quantum AI, Nature 638, 920 (2025), arXiv:2408.13687
+D. G. Cory et al., Phys. Rev. Lett. 81, 2152 (1998), arXiv:quant-ph/9802018
+P. W. Shor, Phys. Rev. A 52, R2493 (1995)
+
+The first program follows all the amplitudes of five qubits. The second measures the syndrome round after round, with helpers that make errors too, then takes the errors of the Santa Barbara chip as they were published. The points of the experiments are the numbers of the papers. The chip and the circuits are drawn, they are not pictures.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #qubit #quantumphysics
