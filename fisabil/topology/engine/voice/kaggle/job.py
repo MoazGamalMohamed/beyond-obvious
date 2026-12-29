@@ -79,6 +79,21 @@ def rest(j, done):
     j['ids'] = ids; j['lectures'] = [l for l in j['lectures'] if ids[l]]; log(j['name'], 'still needs', {l: len(v) for l, v in ids.items()}); return j
 
 
+def start(J):
+    """a session without a graphics card (four processors, at most 12 hours, no weekly limit): only started here; its results are fetched later with "attach"."""
+    J.setdefault('repo', os.environ.get('GITHUB_REPOSITORY', '')); J.setdefault('branch', os.environ.get('GITHUB_REF_NAME', '')); J['cpu'] = True; slug = 'topology-voice-' + re.sub('[^a-z0-9]', '', J['name'].lower()); K = f'/tmp/kernel_{slug}'; os.makedirs(K, exist_ok=True)
+    open(K + '/kernel.py', 'w').write(open(H + '/kernel.py').read().replace('__JOB__', json.dumps(J)))
+    json.dump({'id': f'{user}/{slug}', 'title': slug.replace('-', ' '), 'code_file': 'kernel.py', 'language': 'python', 'kernel_type': 'script', 'is_private': True, 'enable_gpu': False, 'enable_internet': True, 'dataset_sources': []}, open(K + '/kernel-metadata.json', 'w'))
+    log(J['name'], run('kernels', 'push', '-p', K)[-300:])
+
+
+if 'start' in J:
+    who(); [start(j) for j in J['start']]; time.sleep(J.get('look', 300)); who(); os.makedirs(OUT, exist_ok=True); sys.exit(0)
+if 'fetch' in J:                                                          # brings the results of sessions that have ended; the others are only named
+    for name in J['fetch']:
+        kid = f'{user}/topology-voice-{name}'; w = state(kid); log(name, w)
+        if ended(w): os.makedirs(f'{OUT}/{name}', exist_ok=True); log(run('kernels', 'output', kid, '-p', f'{OUT}/{name}')[-200:]); T = f'{OUT}/{name}/log.txt'; print(open(T).read()[-1500:] if os.path.exists(T) else 'no log', flush=True)
+    sys.exit(0)
 if 'chain' in J:
     for n, j in enumerate(J['chain']):
         if j.get('rest') and not rest(j, [f"{OUT}/{a['name']}" for a in J['chain'][:n]])['lectures']: continue

@@ -40,6 +40,7 @@ for l in JOB['lectures']:
     for i, who, tts, show, note in json.load(open(f'{W}/{l}.json'))['lines']:
         if l not in only or i in only[l]: ALL['lines'].append([n * 100000 + i, who, tts, show, note])
 if HOME: k, n = (int(x) for x in os.environ['SHARD'].split('/')); ALL['lines'] = ALL['lines'][k::n]
+if JOB.get('share'): k, n = (int(x) for x in JOB['share'].split('/')); ALL['lines'] = ALL['lines'][k::n]               # a session without a graphics card takes its part of the lines
 json.dump(ALL, open(f'{W}/all.json', 'w'), ensure_ascii=False); T = f'{W}/takes'; os.makedirs(T, exist_ok=True); say(len(ALL['lines']), 'lines,', JOB['takes'], 'takes each')
 import torch, soundfile as sf, numpy as np
 CARD = torch.cuda.device_count() > 0; DEV = 'cuda:0' if CARD else 'cpu'; G = max(1, torch.cuda.device_count()); say('graphics cards:', [torch.cuda.get_device_name(g) for g in range(torch.cuda.device_count())])
@@ -69,6 +70,8 @@ for l in JOB['lectures']:
         R = sorted(rows[i], key=rank); M[i % 100000] = [dict(r, take=r['take'][len(str(i)) + 1:], rank=round(rank(r), 2)) for r in R]
         for r in R[:JOB.get('keep', 3)]:
             y, s = sf.read(f'{T}/{r["take"]}.wav'); sf.write(f'{D}/{i % 100000:03d}_{r["take"].split("_")[1]}.flac', y, s, subtype='PCM_16')
-    json.dump(M, open(f'{D}/marks.json', 'w'), ensure_ascii=False); sh(f'cd {OUT} && tar cf {l}.tar {l} && rm -r {l}'); b = [v[0] for v in M.values()]; a = [r for r in b if r['words'] is not None]
+    json.dump(M, open(f'{D}/marks.json', 'w'), ensure_ascii=False)
+    if JOB.get('cpu'): sh(f'TH=4 PYTHONPATH={V} HOWPUZZLE={V} {PY} {V}/taa.py {D}/ta.json {l} $(ls {D}/*_*.flac | grep -v "/9[0-9][0-9][0-9]_")', log=f'{OUT}/taa.log')   # the ending of every feminine t
+    sh(f'cd {OUT} && tar cf {l}.tar {l} && rm -r {l}'); b = [v[0] for v in M.values()]; a = [r for r in b if r['words'] is not None]
     say(l, len(M), 'lines; best takes: words mark above 2:', sum(r['words'] > 2 for r in a), '| narrator below .84:', sum(r.get('line', 1) < .84 for r in a), '| weakest window below .62:', sum(r.get('low', 1) < .62 for r in a), '| tone above -40:', sum((r.get('tone') or -60) > -40 for r in b))
 say('end')
