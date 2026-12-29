@@ -1,0 +1,94 @@
+1|In 2016, researchers asked a chip of transmons about the smallest molecule we know: hydrogen. What is its energy, as the distance between its two atoms changes?
+2|Chemists want high precision: an error below two thousandths of a unit called the hartree. A small error in the energy changes the speed of a reaction ten times.
+3|They tried two methods. The first we know: phase estimation. It has a proof that guarantees the right energy. But it missed by about ten thousandths.
+4|The second is much simpler: a short circuit with one angle in it. They tried a thousand values of this angle and took the lowest energy. The error was less than one thousandth!
+5|And stranger still: they calculated the right angle on paper, and put it in the same circuit. The error became more than ten times larger.
+6|This is the riddle of today. Why did the search succeed, where the correct calculation failed? And how far does this search take us, when the problem grows?
+101|What do we want now? We want to know how many gates we can carry out, before the result is lost.
+102|Let one gate fail with probability e. The probability that it succeeds is one minus e. If the number of gates is G, we multiply this number by itself G times.
+103|If a gate fails once in a thousand, then after a thousand gates about a third of the runs are still sound. After six thousand, which is the simulation of the previous lecture, one run in four hundred is left.
+104|Pause the video and think. We can double the number of qubits, or cut the error of a gate in half. Which one gives us a longer circuit?
+105|The error of the gate. The allowed number is about one over e, so half the error means twice the gates. New qubits do not make the circuit longer, unless we correct errors with them.
+106|The physicist John Preskill named this era in 2018: machines of intermediate size, with noise in them. Tens or hundreds of qubits, whose errors are not corrected.
+9106|Noisy intermediate-scale quantum: NISQ.
+107|So the first rule today is: a short circuit. And from it came the idea: we give the quantum computer the least work possible, and leave the rest to the ordinary computer.
+201|What do we want now? We want to find the lowest energy of the molecule with a short circuit.
+202|We begin with any state psi. It has amplitudes for the states of fixed energy. If we measure the energy many times, we find an average: every energy multiplied by its probability.
+203|And an average never falls below the smallest number in it. The average mark of a class is not below the lowest mark. So the average energy is larger than the lowest energy, or equal to it.
+204|This is the whole proof. It is called the variational principle. Its physical meaning: whenever we find a state with a lower energy, we come closer to the right answer. The search for less does not deceive us.
+9204|The variational principle.
+205|So we make a loop. The quantum computer prepares a state with an angle in it, and measures the energy. The ordinary computer looks at the number, and proposes another angle. We repeat, until the energy falls no more.
+9205|The variational quantum eigensolver, or VQE.
+206|Hydrogen needs two qubits. The Hamiltonian has five terms made of Pauli matrices. In front of each term is a number g, which the ordinary computer calculates from the distance between the two atoms.
+207|The circuit begins from zero one. It means: both electrons are in the lowest state of the molecule. Then we rotate by an angle theta, and mix in the other state: one zero.
+208|This is what the program found. We change theta, and the energy draws a valley. Exactly at the bottom of the valley it touches the lowest energy. It never goes below it.
+209|Pause the video and think. We repeat this search at every distance between the two atoms, and draw the lowest energy. What does the lowest place in this new curve mean?
+210|It is the distance in the stable molecule: about three quarters of an angstrom. And the height from the bottom to the far distances is the dissociation energy. All the chemistry is in this curve.
+301|What do we want now? We want to solve the riddle. Why did the search beat a method that has a proof?
+302|The first reason is length. The circuit of the search needed about four hundred nanoseconds. The circuit of phase estimation needed sixteen hundred. So it has more errors.
+303|The second reason is the shape of the valley. The bottom is flat. If we are away from it by an angle delta, the energy rises like delta squared. And the square of a small number is much smaller than the number.
+304|But phase estimation reads the turning itself. Every extra turn that the gates make enters the energy as it is. The error here is like delta, not like its square.
+305|The third reason is the most beautiful. Suppose that the chip always turns more than we ask, by a fixed amount. Then the angle that we calculated on paper gives a wrong state.
+306|But the search tries other angles. It finds an angle that is smaller by the same amount, and goes down to the bottom. And nobody even knows that there is an error in the chip!
+307|Pause the video and think. Which errors does this search not repair?
+308|Random errors. They change from run to run, so no single angle cancels them. They lift the whole valley, together with its bottom.
+309|And this solves the riddle. The calculation asks about an ideal chip. The search asks the chip in front of us: what is the best angle for you? But does the search stay easy with a larger molecule?
+401|What do we want now? We want to count the measurements. The energy is an average, and an average needs many runs.
+402|Every measurement gives plus one or minus one. With a number M of measurements, the error of the average shrinks like one over the square root of M. We have seen this since the first lecture.
+403|The program tried it on hydrogen. With a hundred measurements for each term, the error is large. For the precision that chemists want, we need twelve thousand for each term.
+404|Pause the video and think. We want an error ten times smaller. How many times more measurements do we need?
+405|A hundred times, because the number is like one over the square of the error. Phase estimation needs only ten times more. We won a short circuit, and paid with more measurements.
+406|In 2015, researchers estimated this number for larger molecules. For the water molecule: about a thousand million. For a small molecule of iron and sulfur: ten million million. And this is for one energy!
+407|With a million measurements per second, this is about four months for one angle. Researchers have found ways to measure many terms together, and the number fell. But the square remained.
+501|What do we want now? We want to try the same idea on a problem without any chemistry.
+502|Ten people, and some of them cannot stand each other. We divide them between two rooms, to separate the largest number of quarrelling pairs. With a hundred people, there are more divisions than we could ever try.
+503|We give each person a qubit: zero for the first room, one for the second. And for every quarrelling pair: one minus Z Z, over two. It is one if they are apart, and zero if they are together.
+504|We add all the terms and find C: the number of separated pairs. This looks like the Ising model of the previous lecture. So we know its gates.
+505|One layer has two steps. The first turns the phase of every division according to its number C, by an angle gamma. The second turns every qubit about x, by an angle beta. Then we search for the best two angles.
+9505|The quantum approximate optimization algorithm, or QAOA.
+506|We know the physical meaning from Grover. The first step puts a mark on the good divisions. The second mixes the amplitudes, and interference strengthens these and weakens those.
+507|In our program there are fifteen quarrels, and no division separates more than twelve. A random division separates seven and a half on average. One layer separates ten. Three layers, more than eleven.
+508|Pause the video and think. Every layer improves the result. So do we add many layers on a machine with noise?
+509|No. With an error of one in a hundred for each gate, the result improves up to three layers, and then goes down. The errors win over what the new layer adds.
+510|This is what researchers at Google saw on a real chip: the best result was at three layers. And they wrote honestly: no quantum processor today beats the good ordinary methods in these problems.
+601|What do we want now? We want to enlarge the circuit: more qubits, and hundreds of angles. How do we search then?
+602|We cannot try all the angles. So we do as water does on a mountain: we go down with the slope. We know the slope from two measurements: we increase the angle by a quarter turn, then decrease it by a quarter turn. Half the difference is exactly the slope.
+603|In 2018, researchers asked a simple question: how large is this slope, in a long circuit whose angles are random? We asked it again in our program.
+604|With two qubits we see mountains and valleys. With six, low hills. With ten, the surface is almost level.
+605|And the rule is clear: every qubit that we add makes the mean of the squared slope half of what it was. It shrinks like one over two to the power n.
+606|Why? The long random circuit spreads the state over all the amplitudes. The measurement adds many numbers, half of them positive and half negative, and they cancel each other. What remains is almost zero, wherever we are.
+607|These are the barren plateaus that researchers fear. Imagine someone looking for a well in a flat desert, with closed eyes. The ground under their feet does not tell them where to walk.
+9607|Barren plateaus.
+608|Pause the video and think. With fifty qubits, how many measurements do we need to see this slope above the error of measurement?
+609|Two to the power fifty: a thousand million million. The very number that we ran away from in the previous lecture! It was the number of amplitudes in the table. Now it is the number of measurements.
+610|There are ways out. A short circuit. Or angles with a physical meaning, which we start close to the answer, as we did with hydrogen. The plateau appears when we know nothing about the problem.
+611|But researchers asked a hard question: if the circuit is so simple that it has a clear slope, can the ordinary computer not calculate it too? In many known cases they found that it can.
+701|What do we want now? We want a better result from the same machine, without correction.
+702|The trick is strange. We cannot reduce the noise, but we can increase it! We run the circuit as it is, then with slightly more noise, then with more. And we see how the result changes.
+703|Then we extend the line backwards, to a noise of zero. We tried it on a row of six spins. The machine measured 0.54. After the extension we found 0.79. The right value is 0.80!
+704|This is extrapolation to zero noise. It does not correct the circuit itself. Every run has its errors, but the average comes closer to the right value.
+9704|Zero-noise extrapolation.
+705|Pause the video and think. Every point that we measured has a small measurement error. What happens to it when we extend the line backwards?
+706|It grows. In our example about three times, so we need nine times as many measurements. The longer the circuit, the weaker the signal, and the worse the result. So this trick makes the circuit a little longer, not without limit.
+707|In 2023, researchers at IBM did this with 127 qubits and nearly three thousand gates. Where we know the answer, the result was close to it. And it seemed that the ordinary computer could not catch up.
+708|Only weeks later, other researchers calculated the same quantities on a laptop. Some in ten seconds, and some in four minutes. And with higher precision.
+709|This does not mean that the experiment failed. The machine gave good results, in a circuit of a length that nobody had reached before. But the competitor improves too.
+801|What do we want now? We want an honest account: what can the machines of today do, and what can they not do?
+802|They can carry out circuits with thousands of gates. They can test models of physics, and give averages close to the right ones. And they improve every year.
+803|Nobody has yet proved that the search over angles beats the best ordinary calculation, in a problem that we need.
+804|There are three obstacles in its way. The error of the gate shortens the circuit. The square of the precision multiplies the measurements. The flat surface hides the way. All three grow with the size of the problem.
+805|Pause the video and think. Someone said: the method worked with two qubits, so it will work with a hundred. What do you ask them?
+806|We ask three questions. How many gates? How many measurements? Where does the search begin? If they have no number for each question, the success of the small example is not enough.
+807|The work goes on. In a recent experiment, seventy-seven qubits proposed possible places for the electrons in a molecule of iron and sulfur, and a supercomputer completed the rest. The two machines work together, and the best ordinary methods are still the reference.
+951|This is the whole board. On it are three ideas that we want to stay with you.
+952|First: the average energy does not fall below the lowest energy. Its physical meaning: every state with a lower energy is closer to the answer. So we can search.
+953|Second: a search on the machine itself repairs the constant error. Its physical meaning: another angle makes up for the extra turn. But no angle makes up for a random error.
+954|Third: in a long random circuit the slope disappears. Its physical meaning: the state is spread over all the amplitudes, so one measurement does not see the trace of one angle.
+955|In the ledger of debts there are still two: when do we say that the quantum computer has won? And how do we compute on a protected state?
+957|Answer from memory. Why does the average energy not fall below the lowest energy?
+958|Because it is an average. An average is never below the smallest number in it.
+959|And why did the angle that they calculated on paper not succeed?
+960|Because the real chip turns more than we ask, or less. The search finds the angle that suits it.
+961|Three papers today. The first is about the hydrogen molecule on a chip. The second is about the surface that has no slope. The third is the experiment with 127 qubits.
+962|In the next lecture we ask: how do we choose a problem in which the quantum machine beats every ordinary computer, and how do we make sure?
+963|Until our next meeting.
