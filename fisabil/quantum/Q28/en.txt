@@ -1,0 +1,94 @@
+1|In 2025, researchers in Berkeley put a molecule in a strong magnetic field. It is called toluene: a ring of six carbon atoms, with hydrogen atoms around it.
+2|It has nine nuclei with spin: one carbon nucleus and eight hydrogen nuclei. Each of them is a small magnet that acts on its neighbours.
+3|They started from the carbon nucleus and let its trace spread through the whole molecule. Then they reversed the motion with pulses, and the trace came back to the carbon. This is called the echo.
+4|Then they repeated the experiment, and before the way back they moved the far end of the molecule a little. The echo became weaker. From this they knew the distance between two hydrogen nuclei: about a quarter of a nanometre.
+5|But how does an echo become a distance? We must calculate what the nuclei do together. With nine nuclei this is easy. With fifty, the memory of the largest computer is not enough. And the molecule does it alone, without any calculation!
+6|This is the riddle of today. Then researchers at Google answered the same question with nine qubits. So how do we make a qubit behave like a nucleus? We write a model, then we turn it into gates, then we return to the echo.
+101|What do we want now? We want to know why the ordinary computer fails.
+102|One spin has two amplitudes: the amplitude of zero and the amplitude of one. Every spin that we add doubles the number. So with N spins we need two to the power N amplitudes.
+103|With nine nuclei: five hundred and twelve amplitudes. Any computer can hold them. With thirty: more than a billion, and they fill the memory of a personal computer.
+104|With fifty we need eighteen million gigabytes. We saw in Lecture 5 that the memory of the largest computers could hold fifty only by compressing the numbers.
+105|Pause the video and think. If we add one nucleus to the fifty, how much memory do we add?
+106|We double the whole memory. So one nucleus needs a second computer of the same size. With a hundred nuclei, the number of amplitudes is larger than the number of atoms in the bodies of a hundred people.
+107|Here comes the idea of Richard Feynman, from 1982. We do not write the amplitudes in a table. We put them in another quantum system. So for fifty nuclei, fifty qubits are enough.
+201|What do we want now? We want a simple model that we can write in one line.
+202|We put spins in a row. Each one is up, which is zero, or down, which is one. In the row there are two effects.
+203|The first is between two neighbours. We write it: minus J, times the first Z, times the second Z. If they point in the same direction, the energy goes down by J. If they differ, it goes up. Its meaning: neighbours prefer to agree.
+204|The second is a transverse magnetic field. We write it: minus B times X, for every spin. We know that X flips zero and one. Its meaning: the field turns the spin over, little by little.
+205|We add all the terms and find the Hamiltonian. This model is called the Ising model in a transverse field.
+9205|The transverse-field Ising model.
+206|The Hamiltonian fixes the motion. From the Schrödinger equation: the state after a time t is e to the minus i H t, times the first state. We choose units in which the reduced Planck constant is one.
+207|Pause the video and think. We start with all spins up. What happens if the field B is zero?
+208|Nothing that can be measured changes. The neighbours agree, and the state only takes a global phase. So the motion comes from the two effects together: one flips, and one ties each spin to its neighbour.
+301|What do we want now? We want to make the effect of each term alone, with the gates that we know.
+302|We begin with the easy one. e to the i B t X is a rotation about the x axis on the Bloch sphere. The angle grows with time. So this is a gate on one qubit.
+303|And the term of two neighbours? If they agree, the phase of the state turns one way, and if they differ, it turns the other way. So we need only one question: do they differ?
+304|We know a gate that answers it: the CNOT gate. After it, the second qubit is zero if they agree, and one if they differ.
+305|Then we rotate the second qubit about the z axis, so every possibility gets its phase. Then a CNOT gate a second time.
+306|Pause the video and think. The state has its phases. So why do we need the last gate?
+307|To give the second qubit back as it was. This is the uncomputation that we saw with Shor. If we left it, it would hold the answer to our question, instead of the spin that it stands for.
+308|Its physical meaning: between the two qubits there is no energy like the energy of the two nuclei. But the gates give them the same phases. And phases are all that energy makes.
+401|What do we want now? We want to put the terms together, as they act in nature at the same moment.
+402|And here is an obstacle. The computer carries out one term after another. And the order matters: a rotation about x and then about z is not a rotation about z and then about x. Try it with a book in your hands.
+403|But make the two rotations small. The difference almost disappears! A small step here, a small step there, and the state moves close to the right path.
+404|Let us prove it. We call the first term A, the second C, and the step delta. We expand the two exponentials. The one agrees, and the term with delta agrees: A plus C. The first difference comes at delta squared.
+405|The difference is half of delta squared, times A C minus C A. This is called the commutator. It measures how much the order matters. If it is zero, we never make an error.
+9405|The commutator.
+406|The number of steps is m, and the length of each step is t over m. We add their errors: t squared over two m, times the size of the commutator. The more steps we take, the smaller the difference. This is the Trotter formula.
+9406|The Trotter formula.
+407|Researchers in Innsbruck tried it in 2011 with two ions. With one step, the motion matched the model at sixty-one percent. With four, ninety-one.
+408|And this is a row of eight, in our program. The line comes from the Schrödinger equation, the points from the gates. With two steps we go far away. With sixteen we almost walk on the line.
+409|Pause the video and think. What happens to the error if we double the number of steps?
+410|It becomes half of what it was. And we can do more: half a rotation for the field, then the whole term of the neighbours, then the other half. This symmetry cancels the first difference, so what remains becomes a quarter with every doubling.
+501|What do we want now? We want to count the gates, and compare them with the amplitudes.
+502|In one step there are three gates for every two neighbours, and one gate for every qubit. So the number is about four gates per qubit. If we double the length of the row, we only double the gates.
+503|And how many steps? The program looked for the number that keeps the error below one in a hundred. With four qubits: nine symmetric steps. With eight: thirteen. So the number grows slowly.
+504|We extend this pattern to fifty qubits. We need about thirty steps, that is about six thousand gates. The ordinary computer needs a thousand million million amplitudes.
+505|Pause the video and think. We add one spin to the fifty. How many gates do we add?
+506|Four gates in every step, that is about a hundred and twenty gates. And the whole table of the ordinary computer doubles. This is the difference.
+507|And what is the secret? In nature, not every particle acts on all the others. Each one has its neighbours, so the number of terms is small. Seth Lloyd proved in 1996 that this is enough: Feynman was right.
+601|What do we want now? We want to simulate electrons. They make chemistry and materials.
+602|We draw sites where an electron can stand. At every site there is a place for spin up and a place for spin down. We give each place a qubit: one if there is an electron in it, and zero if it is empty.
+603|In the simplest model there are two numbers. J: the energy of hopping to the neighbouring site. And U: the energy of repulsion if two electrons meet on one site. This is the Hubbard model, and it holds one struggle: motion or repulsion?
+9603|The Hubbard model.
+604|Electrons have a rule that qubits do not know. If two electrons exchange their places, the sign of the amplitude changes. Without this sign there would be no atoms as we know them. So where do we get it from?
+605|We number the places in one row. If an electron jumps over other places, we multiply by minus one for every electron that it passes over. And we know the gate that does this: Z on every qubit between them.
+606|This is the transformation of Jordan and Wigner, from 1928! They wrote it before any computer. With it, every hop becomes gates on qubits.
+9606|The Jordan-Wigner transformation.
+607|Pause the video and think. An electron jumps from the first place to the fifth. Between them are three places, and two of them hold electrons. What is the sign?
+608|Minus times minus is plus. If there were one electron between them, the sign would be minus. An empty place changes nothing.
+609|We tried this on two sites and two electrons, with four qubits. When the repulsion is zero, the two electrons are together half of the time. When it grows, each electron stands on its own site.
+610|Its physical meaning: a material with many electrons, in which no current flows, because the repulsion stopped them. It is called a Mott insulator, after the physicist Nevill Mott.
+9610|A Mott insulator.
+611|And how did we read the energy? The phase of every state with a fixed energy turns at a rate that follows its energy. The program recorded the turning, as in phase estimation. Two peaks appeared, at the two right energies.
+612|In 2025, researchers at Quantinuum put the Hubbard model on thirty-six sites, in a computer of ninety-eight ions. They measured the trace of pairs of electrons, like the pairs of superconductivity.
+701|What do we want now? We want to return to the molecule of Berkeley, and understand how an echo measures a distance.
+702|We take the row of spins. We run the gates forward, then we run them in the reverse order, with every angle of opposite sign. So everything returns as it was. This is the perfect echo.
+703|And now we flip a distant spin, between the way there and the way back. If the trace of the first spin has not reached it, the first returns as it was. If the trace has arrived, the way back is spoiled, and the echo becomes weak.
+704|And this is what the program found, in a row of eleven. If we flip a close neighbour, the echo weakens quickly. If we flip one farther away, the echo stays complete for a longer time, and then weakens.
+705|Pause the video and think. At a distance of three steps, the echo weakened after one point six. At a distance of six, after three and a half. When does it weaken at a distance of nine?
+706|After about five and a half. The time grows with the distance, because the trace spreads at a nearly constant speed. So the echo has become a ruler: we measure the time, and we know the distance.
+707|In the papers this measurement is called an out-of-time-order correlator. Because we go and return in time, and touch the system in the middle.
+9707|The out-of-time-order correlator, or OTOC.
+708|In the molecule, the effect between two nuclei follows the cube of the distance. If we double the distance, it becomes eight times weaker. So every small change of the distance changes the echo.
+709|The researchers calculated the echo for many distances, and chose the one that matches the laboratory. The ordinary computer gave 2.47 angstrom. Nine qubits gave 2.44.
+710|The value known before: 2.46. So both results are right, within the experimental error. And this solves the riddle: the qubits did not calculate a table, they repeated the motion of the nuclei themselves.
+801|What do we want now? We want to be honest: what does quantum simulation not give us?
+802|First, reading. The qubits hold many amplitudes, but the measurement gives one bit from each qubit. So we do not read the whole state. We choose one quantity, like the echo, and repeat the experiment to calculate its average.
+803|Second, the beginning. A simple state is easy to prepare. But the state of lowest energy may be hard to prepare on any computer. Even nature does not always reach it: glass is an example.
+804|Third, the errors of the gates. If a gate fails once in a thousand, then in six thousand gates we fail about six times. So we need error correction, or a short circuit.
+805|Pause the video and think. Someone said: an ordinary computer can never simulate a hundred spins. Is this true?
+806|Not always. If the entanglement stays small, the amplitudes can be compressed, and the ordinary computer succeeds. The hard case is a motion in which entanglement spreads everywhere.
+807|Researchers at Google measured an echo like this with sixty-five qubits, in about two hours. They estimated that a supercomputer needs three years. But this is an estimate for the best method they knew. When do we trust it? This is the question of Lecture 30.
+951|This is the whole board. On it are three ideas that we want to stay with you.
+952|First: the number of amplitudes doubles with every particle. Its physical meaning: a table is not enough, but one qubit for each particle is enough.
+953|Second: small steps join what does not commute. Its physical meaning: if the step is short, the order no longer matters.
+954|Third: the echo weakens when the trace arrives. Its physical meaning: the trace spreads at a limited speed, so time becomes distance.
+955|And we return to the ledger of debts. Two debts are left in it: how do we compute on a protected state? And today we add: when do we say that the quantum computer has won?
+957|Answer from memory. How do we make the effect of the term of two neighbours with gates?
+958|A CNOT gate, then a rotation about z, then a CNOT gate a second time.
+959|And what does the commutator measure?
+960|It measures how much the order matters. If it is zero, we do not need small steps.
+961|Three papers today. Feynman's idea from 1982. Then Lloyd's proof. Then the experiment of the echo, from Berkeley and Google.
+962|In the next lecture we ask: what can the machines of today do, while they make errors and do not correct them?
+963|Until our next meeting.
