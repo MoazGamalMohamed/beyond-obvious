@@ -168,7 +168,7 @@ def stage_duo(ctx, t, act, beat):
                 C.burst(ctx, bx + 150, by - 360, 64, "HOP!", size=28)
     elif act == "payoff":
         C.rest(ctx, t, act, beat)
-        ctx.save(); ctx.translate(E.BRUNO_X + 120, GROUND_Y - 300); ctx.rotate(-0.08)   # the rules card
+        ctx.save(); ctx.translate(E.BRUNO_X - 255, GROUND_Y - 330); ctx.rotate(-0.08)   # the rules card (Dec 29: moved left of Bruno, it covered his eye)
         D.rrect(ctx, -90, -110, 180, 220, 12); D.fill_stroke(ctx, WHITE, lw=6)
         D.text(ctx, "RULES", 0, -70, 34, color=(0.46, 0.36, 0.76), sw=0)
         for k in range(4):
