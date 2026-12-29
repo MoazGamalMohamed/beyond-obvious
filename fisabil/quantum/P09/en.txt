@@ -1,0 +1,96 @@
+1|In front of us is a row of ions. Let us suppose that an error hits each of them twice in every thousand.
+2|We want to store the state of one qubit in them. And we know three codes: one of nine ions, one of seven, and one of five.
+3|Which one do we choose? How many times smaller does the loss of the state become? And when does a code do harm instead of good?
+4|This is the ninth session for solving problems, with ten problems on two lectures. Five on the code of three, four on the codes of nine and of five, and the last one answers the question we began with.
+5|The rule is the same as before: after every question, pause the video and try to solve it on paper. Then continue, and compare your solution with ours.
+101|Problem one. In lecture twenty-four we spread the state over three qubits. Now we spread it over five. Each of them flips with probability p.
+102|What is the probability that the state is lost? Compute it when p is ten in a hundred, then when it is one in a hundred. And compare it with the code of three.
+103|The solution. We repair by majority vote. So the state is lost if three or more flip.
+104|We choose three of five, which gives ten ways. The probability of each is p cubed, times the probability that the other two are not flipped.
+105|Then we add the ways in which four or five flip. Their probability is much smaller.
+106|If p is ten in a hundred, we find about nine in a thousand. For the code of three it is twenty-eight in a thousand. So the code of five is about three times better.
+107|And if p is one in a hundred, we find about one in a hundred thousand. So the code of five is thirty times better.
+108|Summary of the problem: every two qubits that we add raise the power by one. And the gain grows as p gets smaller.
+201|Problem two. A student said: the code of three is three copies of the qubit. So it breaks the no-cloning theorem!
+202|Let us test this claim. We take alpha and beta equal, and measure the first qubit and the second. What is the probability that the two outcomes differ? And what would it be if they were two copies?
+203|The solution. The state of the code here is: zero zero zero, plus one one one, over the square root of two. In each of the two terms, the first and the second are equal.
+204|So the two outcomes never differ. The probability is zero.
+205|And if they were two copies, each of them would be in the state plus. We multiply the two states, and find four terms with the same amplitude.
+206|The two outcomes differ in two of them: zero one, and one zero. So the probability is one half.
+207|The laboratory can tell the two cases apart. In the code, there is no alpha and no beta in any single qubit. They are in the three together, and this is entanglement.
+208|Summary of the problem: we spread the state, we did not copy it. So we did not break the theorem.
+301|Problem three. We have five qubits in a row, and between every two neighbours a helper qubit. The outcome of the helper is zero if the two neighbours are equal, and one if they differ.
+302|Which qubits do we repair if the outcomes were: zero, one, one, zero? And if they were: zero, one, zero, zero?
+303|The solution. In the first list, the second differs from the third, and the third differs from the fourth.
+304|This has two explanations. Either the third flipped alone, or the other four all flipped.
+305|One flip is more probable than four. So we repair the third.
+306|In the second list, only the second differs from the third. So either the first and the second flipped, or the last three did. We repair the first and the second.
+307|Are we certain? If p is one in a hundred, two flips are ninety-nine times more probable than three. So we are wrong once in every hundred.
+308|Summary of the problem: every list of outcomes has two explanations. We choose the one with fewer flips.
+401|Problem four. In the code of three, the second qubit turned by forty degrees about the X axis. And we do not know that this happened.
+402|What are the possible outcomes of the two helpers? What is the probability of each? And what do we do after them?
+403|The solution. We write the rotation as a sum of two terms. The first changes nothing, and its amplitude is the cosine of half the angle. The second is X, and the size of its amplitude is the sine of half the angle.
+404|With the first term, the two helpers give zero zero. With the second, the middle qubit has flipped, so it differs from both neighbours. The outcomes are one one.
+405|Half the angle is twenty degrees. We square the two amplitudes. We find zero zero in eighty-eight of a hundred, and one one in twelve.
+406|If we find zero zero, the whole rotation has disappeared, and we do nothing. If we find one one, the error has become a complete flip, and we apply X to the second.
+407|In every case, the state comes back complete. And we did not need to know the angle!
+408|Summary of the problem: the angle decides the probability of every outcome. And the outcome alone decides the repair.
+501|Problem five. A qubit flips once every sixty microseconds on average. And we repair with the code of three once every microsecond.
+502|What is the probability that the state is lost during six microseconds? And what does it become if we repair only every three microseconds?
+503|The solution. We call the time between one repair and the next a cycle. The cycle is one microsecond long, so a qubit flips in it with probability one in sixty. This is p.
+504|The state is lost in a cycle if two flip. The probability of that is three times p squared, that is, about eight in ten thousand.
+505|In six microseconds there are six cycles. We add these small probabilities, and find five in a thousand.
+506|A single qubit without a code flips in this time with probability nine in a hundred. So the code is eighteen times better.
+507|If we repair every three microseconds, p becomes three times larger, and its square nine times. But there are three times fewer cycles. So the loss becomes three times larger: about fifteen in a thousand.
+508|Summary of the problem: we repeat the repair quickly, before two qubits flip in one cycle.
+601|Problem six. Shor's code has nine qubits and eight stabilizers. Six of them are products of Z on two neighbours inside a group. Two are products of X on six qubits.
+602|The error Y hit the eighth qubit. Which stabilizers change their value? Write the syndrome, without writing any amplitude.
+603|The solution. We write the error under each stabilizer, and count the places that hold two different letters. If the number is odd, the value has changed, and the outcome is one.
+604|The eighth qubit is in the middle of the third group. Two stabilizers of Z touch it: the fifth and the sixth. So the value of each of them changes.
+605|The seventh stabilizer acts on the first and second groups, so it does not touch it. But the eighth stabilizer touches it, and its value changes.
+606|So the syndrome is: four zeros, then one one, then zero, then one.
+607|The laboratory reads it in the other direction. The fifth and the sixth together point to X on the eighth qubit. And the last one points to Z in the third group. X with Z is Y.
+608|Summary of the problem: we look only at the stabilizers that touch the qubit, and we count. We need no amplitude.
+701|Problem seven. Shor's code repairs any error in one qubit. So what happens if the error hits two qubits?
+702|Which of these pairs does the code repair? X on the first and the fourth. Or X on the first and the second. Or Z on the first, and X on the ninth. Or Z on the first and the fourth.
+703|The solution. In the first pair, one qubit has flipped in each of the first and second groups. Every group repairs itself, so the state comes back complete.
+704|In the second, two qubits have flipped in the same group. The outcome points to the third, and we flip it too. This multiplies beta by minus one, and the state is lost.
+705|In the third, Z shows up in the two stabilizers of X, and X shows up in the stabilizers of Z. They do not mix, we repair both, and the state comes back complete.
+706|In the fourth, the signs of the first and second groups have changed. So the third looks like the different one, and we change its sign too. Alpha and beta change places, and the state is lost.
+707|How many pairs does it repair? The computer tried all possible pairs, three hundred and twenty-four of them. The state came back complete with two hundred and seven.
+708|Summary of the problem: a code distance of three guarantees the repair of one error. It does not guarantee two, but it often repairs them.
+801|Problem eight. The code of five has four stabilizers. The first is: X, Z, Z, X, I. Then we move the letters one place to the right, and find the next stabilizer. And so on.
+802|Can we measure the first and the second stabilizer together? Then we measured all four, and the outcomes were: one, one, one, zero. Which error happened?
+803|The solution. We write the second under the first. In the second place there are two different letters: Z and X. The same in the fourth: X and Z. But in the third it is Z and Z, and they are equal.
+804|So the number of different places is two, which is even. Therefore we can measure them together.
+805|Now we look for the error that changed the first three and did not change the fourth. We look at the third place. Its letters in the four stabilizers are: Z, Z, X, I.
+806|The letter that differs from Z and from X is Y. So Y hit the third qubit.
+807|Is there another error in one qubit with these outcomes? No. There are fifteen errors, and each has a syndrome of its own.
+808|Summary of the problem: we read the stabilizers column by column. Every column shows the effect of the errors in its place.
+901|Problem nine. In Shor's code, some ions were lost, and we know their places. So we put new ions there.
+902|Do we get the state back if the first and the second are lost? If the whole first group is lost? And if the first, the second and the fourth are lost?
+903|The solution. We look for an error on the lost places alone, which changes the state and does not change any stabilizer. If there is none, we get the state back.
+904|In the first case two qubits are lost, and the code distance is three. So no such error exists on two qubits. The answer is yes.
+905|In the second, the product of X on the three qubits changes the sign of beta, and does not show in any stabilizer. So we do not know whether it happened or not. The answer is no.
+906|In the third, three are lost too. But an error made of X needs a whole group. And an error made of Z needs one qubit from every group. The third group is untouched. So the answer is yes!
+907|The number alone is not enough, the places matter. Three of nine can be lost in eighty-four ways. And we get the state back in fifty-four of them.
+908|Summary of the problem: we look for a change that does not show, on the qubits that were lost. If we do not find one, the whole state is in what remains.
+931|Problem ten, in which we return to the ions. The error hits every ion twice in a thousand. The state is lost with a probability that follows p squared. The number in front of it is thirteen for the code of nine, sixteen for that of seven, and ten for that of five.
+932|How many times better is each code than a single ion? And if the measurement of the stabilizers also fails, how much error do we allow it?
+933|The solution. p squared is four in a million. We multiply it by each number. So the state is lost fifty-two times in a million with the nine, sixty-five with the seven, and forty with the five.
+934|In a single ion without a code, the state is lost two thousand times in a million. So the nine is thirty-eight times better, the seven thirty, and the five fifty.
+935|The code of five is the best here. But we supposed that the measurement of the stabilizers is perfectly accurate.
+936|Now let us suppose that the measurement fails too. The code is useful only if the sum stays below two thousand in a million. So the measurement may not fail more than about twice in a thousand.
+937|And this is a hard condition! Measuring the stabilizers of Shor's code takes twenty-four gates. If every error in them loses the state, a gate must fail less than once in every ten thousand.
+938|Summary of the problem: we always compare the code with one qubit without a code. And we count the errors of the measurement too.
+961|We test our solutions with the computer. The program follows all the amplitudes, or repeats the experiment many times, and it does not use the laws that we used.
+962|Our calculation is in the first column, and the result of the computer in the second. They are close in all the problems.
+963|We return to the ions. Each of the three codes is better than one ion, if the measurement is accurate.
+964|But every helper in the Maryland experiment was wrong about once in every four times. So the hardest part of error correction today is the measurement of the stabilizers.
+966|We take with us four ideas that we will use in other problems. The first: we choose the smallest error that explains the outcomes.
+967|The second: the measurement turns a rotation into a complete flip, or wipes it out. So we do not need the angle.
+968|The third: we count the places that hold two different letters. Then we know what changes, and what we can measure together.
+969|The fourth: the state is lost if it changes and that does not show in any stabilizer. So we look for this change first.
+970|In the notes of the two lectures there are sixteen problems, each with its complete solution. Solve what you can, then compare.
+971|In lecture twenty-six, we want a code in which no stabilizer touches more than four neighbours, and whose distance grows as we wish. How do we draw it on a surface?
+972|Until we meet again.

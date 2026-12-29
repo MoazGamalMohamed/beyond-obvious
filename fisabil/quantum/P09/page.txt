@@ -1,0 +1,28 @@
+title | مسائل محلولة 9: أيّ شفرة نختار؟ | Solved problems 9: which code do we choose?
+question | خطأ يصيب كلّ أيون مرّتين من كلّ ألف، وعندنا ثلاث شفرات: من تسعة أيونات، ومن سبعة، ومن خمسة. فأيّها نختار؟ ومتى تضرّ الشفرة بدل أن تنفع؟ | An error hits every ion twice in a thousand, and we have three codes: of nine ions, of seven and of five. Which one do we choose? And when does a code do harm instead of good?
+lectures | 24 25
+needs | المحاضرتان الرابعة والعشرون والخامسة والعشرون | Lectures 24 and 25
+result | إذا انقلب كلّ كيوبت مرّة من كلّ مئة، فشفرة الخمسة أفضل من شفرة الثلاثة ثلاثين مرّة | If every qubit flips once in a hundred, the code of five is thirty times better than the code of three
+result | الشفرة ليست نسخًا: نتيجتا كيوبتين في الشفرة لا تختلفان أبدًا، ونتيجتا نسختين تختلفان في نصف المرّات | The code is not a set of copies: the outcomes of two qubits of the code never differ, those of two copies differ half of the time
+result | دوران بمقدار 40 درجة: القياس يمحوه في 88 من كلّ مئة، ويجعله انقلابًا كاملًا في 12، وتعود الحالة كاملة في كلّ مرّة | A rotation of 40 degrees: the measurement wipes it out in 88 of a hundred and turns it into a complete flip in 12, and the state always comes back complete
+result | شفرة شور تصحّح 207 من 324 زوجًا من الأخطاء، مع أنّ مسافتها 3 | Shor's code repairs 207 of the 324 pairs of errors, although its distance is 3
+result | إذا ضاعت ثلاثة أيونات نعرف أماكنها، استعدنا الحالة في 54 من 84 طريقة | If three ions are lost and we know their places, we get the state back in 54 of 84 ways
+result | مع خطأ 0.002 في كلّ أيون: شفرة الخمسة أفضل من أيون واحد خمسين مرّة، إذا كان القياس دقيقًا؛ ولا نسمح للقياس بأن يخطئ أكثر من مرّتين من كلّ ألف | With an error of 0.002 per ion, the code of five is fifty times better than one ion if the measurement is accurate; the measurement may not fail more than twice in a thousand
+code | برنامج يختبر الأجوبة العشرة من غير أن يستعمل قوانين الحلول: يجد حالتي الشفرة من مثبّتاتها وحدها، ويتبع السعات كلّها، ويجرّب كلّ خطأ ممكن | A program that tests the ten answers without the formulas of the solutions: it finds the two code states from the stabilizers alone, follows all amplitudes and tries every possible error
+chapter | صفّ من الأيونات | A row of ions
+chapter | خمسة بدل ثلاثة | 1. Five instead of three
+chapter | هل نسخنا الحالة؟ | 2. Did we copy the state?
+chapter | نقرأ أربعة مساعدين | 3. We read four helpers
+chapter | أربعون درجة | 4. Forty degrees
+chapter | متى نعيد التصحيح؟ | 5. How often do we repair?
+chapter | المتلازمة بالعدّ | 6. The syndrome by counting
+chapter | خطآن معًا | 7. Two errors at once
+chapter | شفرة الخمسة | 8. The code of five
+chapter | أيونات ضائعة | 9. Lost ions
+chapter | ماذا نختار؟ | 10. What do we choose?
+chapter | ماذا بقي معنا؟ | What stays with us
+ref | P. W. Shor, Scheme for reducing decoherence in quantum computer memory, Phys. Rev. A 52, R2493 (1995). | https://doi.org/10.1103/PhysRevA.52.R2493
+ref | R. Laflamme, C. Miquel, J. P. Paz, W. H. Zurek, Perfect quantum error correcting code, Phys. Rev. Lett. 77, 198 (1996). | https://arxiv.org/abs/quant-ph/9602019
+ref | A. M. Steane, Error correcting codes in quantum theory, Phys. Rev. Lett. 77, 793 (1996). | https://doi.org/10.1103/PhysRevLett.77.793
+ref | M. Grassl, T. Beth, T. Pellizzari, Codes for the quantum erasure channel, Phys. Rev. A 56, 33 (1997). | https://arxiv.org/abs/quant-ph/9610042
+ref | L. Egan et al., Fault-tolerant control of an error-corrected qubit, Nature 598, 281 (2021). | https://arxiv.org/abs/2009.11482

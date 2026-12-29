@@ -1,0 +1,76 @@
+# Problem session 9, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: أيّ شفرة تحمي الكيوبت أكثر؟ عشر مسائل محلولة في تصحيح الأخطاء | الحوسبة الكمّيّة من الصفر، مسائل 9
+TITLE (en): Which code protects a qubit best? Ten solved problems on error correction | Quantum Computing, Problems 9 (in Arabic)
+
+عندنا صفّ من الأيونات، ونفرض أنّ الخطأ يصيب كلًّا منها مرّتين من كلّ ألف. نريد أن نحفظ فيها حالة كيوبت واحد، ونعرف ثلاث شفرات: من تسعة أيونات، ومن سبعة، ومن خمسة. فأيّها نختار؟ وكم مرّة يصير ضياع الحالة أقلّ؟ ومتى تضرّ الشفرة بدل أن تنفع؟ عشر مسائل على المحاضرتين 24 و25: خمس على شفرة الثلاثة، وأربع على شفرتي التسعة والخمسة، والأخيرة تجيب عن سؤال البداية. نحلّها خطوة خطوة، ونشرح معنى كلّ نتيجة. وقد اختبرنا الأجوبة كلّها ببرامج لا تستعمل القوانين التي استعملناها في الحلول.
+
+بعد كلّ سؤال أوقفوا الفيديو وحاولوا، ثمّ قارنوا حلّكم بحلّنا.
+
+المسائل:
+1. خمسة كيوبتات بدل ثلاثة (repetition code)
+2. هل نسخنا الحالة؟ الشفرة ومبرهنة امتناع الاستنساخ (no-cloning theorem)
+3. نقرأ أربعة مساعدين: المتلازمة (syndrome)
+4. أربعون درجة: القياس يحوّل الدوران (digitization of errors)
+5. متى نعيد التصحيح؟ دورة التصحيح (error correction cycle)
+6. المتلازمة بالعدّ في شفرة شور (Shor code, stabilizers)
+7. خطآن معًا: ماذا تعني المسافة 3؟ (code distance)
+8. شفرة الخمسة (five-qubit code)
+9. أيونات ضائعة نعرف أماكنها (erasure errors)
+10. أيّ شفرة نختار؟ ومتى تضرّ؟ (break-even)
+
+برنامج اختبار الأجوبة: https://fisabilalilm.com/quantum-computing/problems/9/
+
+ما تحتاج إليه: المحاضرتان 24 و25 من مقرّر الحوسبة الكمّيّة (quantum computing).
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+P. W. Shor, Phys. Rev. A 52, R2493 (1995)
+R. Laflamme et al., Phys. Rev. Lett. 77, 198 (1996), arXiv:quant-ph/9602019
+A. M. Steane, Phys. Rev. Lett. 77, 793 (1996)
+M. Grassl, T. Beth, T. Pellizzari, Phys. Rev. A 56, 33 (1997), arXiv:quant-ph/9610042
+L. Egan et al., Nature 598, 281 (2021), arXiv:2009.11482
+
+رسم الأيونات في المشاهد الأولى من صنعنا، على مثال تجربة ميريلاند (Egan وزملاؤه). والخطأ 0.002 في كلّ أيون فرض اخترناه للمسألة، وليس رقمًا من التجربة.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Gymnopedie No. 1", "Meditation Impromptu 02", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #تصحيح_الأخطاء #فيزياء_الكم
+
+=== EN ===
+We have a row of ions, and we suppose that an error hits each of them twice in every thousand. We want to store the state of one qubit in them, and we know three codes: of nine ions, of seven and of five. Which one do we choose? How many times smaller does the loss of the state become? And when does a code do harm instead of good? Ten problems on lectures 24 and 25: five on the code of three, four on the codes of nine and five, and the last one answers the question we began with. We solve them step by step and explain the meaning of every result. All answers were tested by programs that do not use the formulas of the solutions.
+
+After every question pause the video and try, then compare your solution with ours.
+
+The problems:
+1. Five qubits instead of three (repetition code)
+2. Did we copy the state? The code and the no-cloning theorem
+3. We read four helpers: the syndrome
+4. Forty degrees: the measurement changes the rotation (digitization of errors)
+5. How often do we repair? The error correction cycle
+6. The syndrome by counting in Shor's code (stabilizers)
+7. Two errors at once: what does a distance of 3 mean? (code distance)
+8. The five-qubit code
+9. Lost ions whose places we know (erasure errors)
+10. Which code do we choose, and when does it do harm? (break-even)
+
+The program that tests the answers: https://fisabilalilm.com/quantum-computing/problems/9/
+
+What you need: lectures 24 and 25 of this course on quantum computing.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+P. W. Shor, Phys. Rev. A 52, R2493 (1995)
+R. Laflamme et al., Phys. Rev. Lett. 77, 198 (1996), arXiv:quant-ph/9602019
+A. M. Steane, Phys. Rev. Lett. 77, 793 (1996)
+M. Grassl, T. Beth, T. Pellizzari, Phys. Rev. A 56, 33 (1997), arXiv:quant-ph/9610042
+L. Egan et al., Nature 598, 281 (2021), arXiv:2009.11482
+
+The drawing of the ions in the first scenes is ours, after the Maryland experiment (Egan et al.). The error of 0.002 per ion is an assumption made for the problem, not a number from the experiment.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Gymnopedie No. 1", "Meditation Impromptu 02", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #errorcorrection #quantumphysics
