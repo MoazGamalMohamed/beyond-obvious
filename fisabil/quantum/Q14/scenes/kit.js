@@ -2,7 +2,7 @@
 import * as B from 'board'; import { setChain } from 'kit'; import { K, M, A, put, line, arrow, dot, ring, arc, poly, alpha, group, rrect, num, cl, lerp, ss, io, rng, TAU, PI } from 'board';
 import { A0, A1, gate, meter } from 'qc'; import { bbox, KS, HG } from '../../Q13/scenes/kit.js'; import { WIRE } from '../../Q06/scenes/kit.js'; import SIM from 'sim';
 export * from 'qc'; export { laptop } from '../../Q05/scenes/kit.js'; export { road8, book, WIRE } from '../../Q06/scenes/kit.js'; export { disc, DIR, rnd } from '../../Q12/scenes/kit.js'; export { bbox, KS, HG, CON, BAL, FC, LOST, sarrow } from '../../Q13/scenes/kit.js'; export { plotBox } from 'plots'; export { SIM };
-export const CHAIN = [A`سرّ في دالّة`, A`في الإشارات`, A`سرّ أصعب`, A`العاديّ يعجز`, A`مدخلان معًا`, A`التداخل`, A`من النتائج`, A`في الشريحة`, A`الاختبار`]; setChain(CHAIN);
+export const CHAIN = [A`سرّ في دالّة`, A`في الإشارات`, A`سرّ أصعب`, A`العاديّ يعجز`, A`مدخلان معًا`, A`التداخل`, A`من النتائج`, A`في الرقاقة`, A`الاختبار`]; setChain(CHAIN);
 export const WORDS = [A`*سجلّ الديون`, A`السداد`, A`الثاني`, A`الأوّل`];                    // words that the drawings of earlier lectures write
 // colours of this lecture: the secret s yellow, a result y green, the function and its values orange, the partners in the colour of their common value
 export const SEC = K.y, RES = K.g, QM = M`?`, EQ = M`=`, OP = M`\oplus`, SS = M`s`, XX = M`x`, YY = M`y`, VC = { 5: '#ff9f6b', 2: '#7fd8ff', 7: '#c7a2ff', 0: '#8affc2' }, F8 = SIM.ex;
