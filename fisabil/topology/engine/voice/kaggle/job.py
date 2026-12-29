@@ -92,6 +92,9 @@ if 'start' in J:
 if 'fetch' in J:                                                          # brings the results of sessions that have ended; the others are only named
     for name in J['fetch']:
         kid = f'{user}/topology-voice-{name}'; w = state(kid); log(name, w)
+        t0 = time.time()
+        while not ended(w) and time.time() - t0 < 60 * J.get('wait', 0): time.sleep(30); w = state(kid) or w
+        log(name, w)
         if ended(w): os.makedirs(f'{OUT}/{name}', exist_ok=True); log(run('kernels', 'output', kid, '-p', f'{OUT}/{name}')[-200:]); T = f'{OUT}/{name}/log.txt'; print(open(T).read()[-1500:] if os.path.exists(T) else 'no log', flush=True)
     sys.exit(0)
 if 'chain' in J:
