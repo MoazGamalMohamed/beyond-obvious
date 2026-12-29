@@ -100,17 +100,17 @@ def arabic(s):
         if c == 'm': runs.append((t, c, False)); continue
         c = COL.get(c, '')
         for m in re.finditer(r'[A-Za-z0-9][A-Za-z0-9 .,:/+%\'’()–-]*[A-Za-z0-9%)]|[A-Za-z0-9]|[^A-Za-z0-9]+', t): runs.append((m[0], c, not re.match('[A-Za-z0-9]', m[0])))
-    x, g, up, dn = 0.0, [], 0, 0                                            # pen moves to the left: x goes from 0 to -width
+    x, g, ru = 0.0, [], []                                            # pen moves to the left: x goes from 0 to -width
     for t, c, rtl in runs:
         if c == 'm':                                                        # a formula inside the sentence
-            it = MATH[t]; x -= it['w'] + .06; g += [[a, round(x + b, 4), y, col, k] for a, b, y, col, k in it['g']]; x -= .06; continue
+            it = MATH[t]; x -= it['w'] + .06; g += [[a, round(x + b, 4), y, col, k] for a, b, y, col, k in it['g']]; ru += [[round(x + a, 4)] + b for a, *b in it['r']]; x -= .06; continue
         inf, pos = f.shape(t, rtl); w = sum(p.x_advance for p in pos) / f.e; px = x - w; gl = []
         for a, p in zip(inf, pos):
             d = f.path(a.codepoint)
             if d: gl.append([pid('A' + d), round(px + p.x_offset / f.e, 4), round(-p.y_offset / f.e, 4), c, round(1 / f.e, 6)])
             px += p.x_advance / f.e
         g += gl[::-1] if rtl else gl; x -= w
-    return {'w': round(-x, 4), 'u': .8, 'd': .35, 'g': [[a, round(b - x, 4), y, c, k] for a, b, y, c, k in g], 'r': [], 'rtl': 1}
+    return {'w': round(-x, 4), 'u': .8, 'd': .35, 'g': [[a, round(b - x, 4), y, c, k] for a, b, y, c, k in g], 'r': [[round(a - x, 4)] + b for a, *b in ru], 'rtl': 1}
 
 
 if __name__ == '__main__':
