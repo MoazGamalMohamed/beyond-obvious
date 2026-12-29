@@ -45,7 +45,7 @@ const name = () => { page(P, null); const k = pop('505', 'w17'); if (k > 0) alph
   term(A`قانون غودهارت`, M`\text{Goodhart's law}`, 1460, 800, 96, '555', 'w3', { id2: '9505', f2: .02 }); };
 const fix = () => { page(P, null); const k = fade('506', -.02), F = gplot(k); if (k <= 0) return;
   hline(F, Go.ref.true, K.s, 1); trace(F, cv(Go.ideal, Go.ideal.true), q('506', 'w49', 1, v => v), { c: '#5d7480', w: 16 }); trace(F, cv(Go.A, Go.A.true), 1, { c: TRU, a: .55 }); trace(F, cv(Go.B, Go.B.true), q('506', 'w25', 1.4, v => v), { c: MOD });
-  key(A`نموذج المكافأة الأوّل`, F.x + 560, F.Y(.45), TRU, 1); key(A`نموذج المكافأة الثاني`, F.x + 560, F.Y(-.35), MOD, pop('506', 'w25')); key(A`أكبر قيمة ممكنة`, F.x + 560, F.Y(-1.15), '#5d7480', pop('506', 'w49'));
+  key(A`نموذج المكافأة الأوّل`, F.x + 560, F.Y(.28), TRU, 1); key(A`نموذج المكافأة الثاني`, F.x + 560, F.Y(-.35), MOD, pop('506', 'w25')); key(A`أكبر قيمة ممكنة`, F.x + 560, F.Y(-1.15), '#5d7480', pop('506', 'w49'));
   wr(A`النقصان بعد أكبر قيمة، النموذج الأوّل:`, 1820, 290, 50, '506', 'w13', { c: TRU });
   [[A`{m|300} اختيار`, M`2.7`, 'w9'], [A`{m|10^4} اختيار`, M`2.8`, 'w11']].forEach(([a, b, f], i) => { const y = 390 + i * 80; wr(a, 1820, y, 50, '506', f, { c: K.s }); wr(b, 1460, y, 50, '506', f, { al: 'r', c: TRU }); });
   wr(M`\hat r_B=u\,g+w\,\ell+v\,\ell^2`, 1820, 680, 60, '506', 'w25', { al: 'r', c: MOD }); wr(A`{m|v\approx-1}: حدّ لمربّع الطول`, 1820, 770, 50, '506', 'w31', { c: MOD });

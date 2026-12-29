@@ -12,7 +12,7 @@ const task = () => { page(P, null); head(4, A`قاعدة تقييم صادقة`,
 const solve = () => { page(P, null);
   const F = plot(200, 330, 690, 560, [0.3, 0.98, 0.55, 1.05], { gx: [[0.3, M`0.3`], [0.5, M`0.5`], [0.7, M`0.7`], [0.9, M`0.9`]], gy: [[0.6, M`0.6`], [0.8, M`0.8`], [1, M`1`]], x: M`q`, y: M`S(q)`, z: 36 });
   fn(F, S, 0.3, 0.98, q('403', 'w18', 1.2), LET); pts(F, [0.5, 0.7, 0.9].map(x => [x, S(x)]), q('404', 'w1', 1.6), AN, { full: true });
-  const kh = pop('406', 'w1'); if (kh > 0) { hline(F, SM, TRUE, kh); [[0.5, LET, M`0.08`, 'w1', 22], [0.9, BAD, M`0.15`, 'w8', -92]].forEach(([x, c, m, w, dx]) => { const u = pop('406', w); if (u <= 0) return; alpha(cl(u), () => line([[F.X(x), F.Y(SM)], [F.X(x), F.Y(S(x))]], { c, w: 6 })); wr(m, F.X(x) + dx, F.Y((SM + S(x)) / 2) + 14, 40, '406', w, { c }); }); }
+  const kh = pop('406', 'w1'); if (kh > 0) { hline(F, SM, TRUE, kh); [[0.5, LET, M`0.08`, 'w1', -96, 10], [0.9, BAD, M`0.15`, 'w8', -88, 0]].forEach(([x, c, m, w, dx, up]) => { const u = pop('406', w); if (u <= 0) return; alpha(cl(u), () => line([[F.X(x), F.Y(SM)], [F.X(x), F.Y(S(x))]], { c, w: 6 })); wr(m, F.X(x) + dx, F.Y(SM) - 12 - up, 38, '406', w, { c }); }); }
   key(A`نقص الثقة`, F.X(0.86), F.Y(1.0), LET, pop('406', 'w1'), 36); key(A`فرط الثقة`, F.X(0.86), F.Y(0.94), BAD, pop('406', 'w10'), 36);
   wr(M`S(q)=-p\ln q-(1-p)\ln(1-q)`, 1820, 330, 60, '403', 'w2', { al: 'r' });
   [[M`S(0.5)=\ln2=0.69`, 'w1'], [M`S(0.7)=0.61`, 'w9'], [M`S(0.9)=0.76`, 'w13']].forEach(([m, w], i) => wr(m, 1820, 440 + i * 75, 54, '404', w, { al: 'r', c: i === 1 ? TRUE : K.w }));
