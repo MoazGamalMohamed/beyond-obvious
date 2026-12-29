@@ -14,9 +14,9 @@ const ask = () => {
 };
 // ---- 204-205: from the outside ----
 const out = () => {
-  const s5 = on('205', -.02); pg(2, 2, A`نريد: محيط الدائرة، ونحن ننظر من الخارج`); const X = 470, Y = 690, R = 400, b = .75; ring(X, Y, R, { c: K.c, w: 7 }); line([[X, Y + 40], [X, Y - R - 60]], { c: K.d, w: 5, dash: [18, 12] });
-  const P = [X + R * Math.sin(b), Y - R * Math.cos(b)]; arc(X, Y, R, PI / 2, PI / 2 - b, { c: PC, w: 15, p: q('204', 'w4', .8) }); put(M`\Y{r}`, X + (R + 45) * Math.sin(b / 2), Y - (R + 45) * Math.cos(b / 2) + 14, 100, { al: 'c' }); if (on('204', 'w7')) { line([[X, P[1]], P], { c: RC, w: 12, p: q('204', 'w7', .6) }); put(M`\Rd{\rho}`, (X + P[0]) / 2 - 30, P[1] + 84, 100, { al: 'c' }); } dot(P[0], P[1], 18, K.o);
-  if (s5) { line([[X, Y], P], { c: K.c, w: 7 }); line([[X, Y], [X, Y - R]], { c: K.c, w: 7 }); put(M`R`, X + 205, Y - 130, 90, { c: K.c, al: 'c' }); arc(X, Y, 95, PI / 2, PI / 2 - b, { c: K.p, w: 8, p: q('205', 'w10', .5) }); if (on('205', 'w10')) put(M`\Pu{\frac rR}`, X + 62, Y - 122, 60, { al: 'c' }); }
+  const s5 = on('205', -.02); pg(2, 2, A`نريد: محيط الدائرة، ونحن ننظر من الخارج`); const X = 470, Y = 665, R = 375, b = .75; ring(X, Y, R, { c: K.c, w: 7 }); line([[X, Y + 40], [X, Y - R - 60]], { c: K.d, w: 5, dash: [18, 12] });
+  const P = [X + R * Math.sin(b), Y - R * Math.cos(b)]; arc(X, Y, R, PI / 2, PI / 2 - b, { c: PC, w: 15, p: q('204', 'w4', .8) }); put(M`\Y{r}`, X + (R + 45) * Math.sin(b / 2), Y - (R + 45) * Math.cos(b / 2) + 14, 100, { al: 'c' }); if (on('204', 'w7')) { line([[X, P[1]], P], { c: RC, w: 12, p: q('204', 'w7', .6) }); put(M`\Rd{\rho}`, (X + P[0]) / 2 - 40, P[1] - 26, 78, { al: 'c' }); } dot(P[0], P[1], 18, K.o);
+  if (s5) { line([[X, Y], P], { c: K.c, w: 7 }); line([[X, Y], [X, Y - R]], { c: K.c, w: 7 }); put(M`R`, X + 205, Y - 130, 90, { c: K.c, al: 'c' }); arc(X, Y, 95, PI / 2, PI / 2 - b, { c: K.p, w: 8, p: q('205', 'w10', .5) }); if (on('205', 'w10')) put(M`\Pu{\frac rR}`, X + 50, Y - 158, 60, { al: 'c' }); }
   if (!s5) { wr(A`{m|\Rd{\rho}}: من الدائرة إلى محورها`, 1850, 430, 92, '204', 'w7'); wr(A`{m|\Rd{\rho}} أقصر من {m|\Y{r}}`, 1850, 620, 120, '204', 'w10', { c: K.y }); return; }
   wr(M`\Rd{\rho}=R\,\sin\Pu{\frac{r}{R}}`, 1850, 390, 120, '205', 'w1', { al: 'r' }); wr(A`{m|\Pu{r/R}}: زاوية الطريق`, 1850, 590, 88, '205', 'w10'); answer(M`\Or{L}=2\pi R\,\sin\frac{r}{R}`, 1850, 850, 128, '205', 'w17', { al: 'r', u: .95 });
 };
