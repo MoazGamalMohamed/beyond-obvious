@@ -3,7 +3,7 @@
 Sources: L01/page.txt (title, question, what one must know, main results: kind | Arabic | English), the text for YouTube (summary, chapters), the captions (transcript with times),
 the bibliography of the notes (references with their links), and the state file of the uploads (video id, date).
 A problem video P01 has no notes; its page.txt names the lectures it belongs to (row lectures)."""
-import json, os, re, subprocess, sys
+import unicodedata, json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); code, D = sys.argv[1:3]; STATE = os.path.join(os.environ.get('AUTOPOST', '/mnt/project-files/studio/autopost'), 'state_fs_ai_yt.json')
 read = lambda *p: open(os.path.join(*p), encoding='utf-8').read(); rows = [[x.strip() for x in l.split('|')] for l in read(HERE, code, 'page.txt').split('\n') if l.strip()]
 one = lambda k: next(dict(ar=r[1], en=r[2]) for r in rows if r[0] == k); sec = lambda s: sum(int(x) * 60 ** i for i, x in enumerate(reversed(s.split(':'))))
@@ -11,7 +11,7 @@ one = lambda k: next(dict(ar=r[1], en=r[2]) for r in rows if r[0] == k); sec = l
 
 def plain(t):                                                              # TeX of the bibliography as plain text
     for a, b in ((r"\'e", 'é'), (r'\"a', 'ä'), (r'\"o', 'ö'), (r'\"u', 'ü'), (r"\'{e}", 'é'), (r'\ss{}', 'ß'), (r'\ss ', 'ß'), (r'\`a', 'à'), (r'\`e', 'è'), (r'\v{c}', 'č'), (r'\o ', 'ø'), ('---', ', '), ('--', '–'), ('~', ' '), (r'\,', ' '), (r'\&', '&')): t = t.replace(a, b)
-    t = re.sub(r'\\href\{[^}]*\}\{([^}]*)\}', r'\1', t); t = re.sub(r'\\(?:emph|textbf|textit|mathrm|LR|foreignlanguage\{english\})\{([^{}]*)\}', r'\1', t); t = re.sub(r'\$([^$]*)\$', r'\1', t); t = t.replace('\\sim', '~').replace('\\%', '%'); assert not re.search(r'[\\{}]', t), t; return ' '.join(t.split())
+    t = re.sub(r'\\href\{[^}]*\}\{([^}]*)\}', r'\1', t); t = re.sub(r'\\(?:emph|textbf|textit|mathrm|LR|foreignlanguage\{english\})\{([^{}]*)\}', r'\1', t); t = re.sub(r'\\(["\'`^~])\{?([A-Za-z])\}?', lambda m: unicodedata.normalize('NFC', m[2] + {'"': '\u0308', "'": '\u0301', '`': '\u0300', '^': '\u0302', '~': '\u0303'}[m[1]]), t); t = re.sub(r'\$([^$]*)\$', r'\1', t); t = t.replace('\\sim', '~').replace('\\%', '%'); assert not re.search(r'[\\{}]', t), t; return ' '.join(t.split())
 
 
 def srt(lang):
