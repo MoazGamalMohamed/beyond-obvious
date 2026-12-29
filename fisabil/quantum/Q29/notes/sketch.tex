@@ -1,0 +1,52 @@
+% sketch.tex: the three drawings of the notes of Lecture 29 (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K},gb/.style={draw=#1,fill=white,minimum size=.62cm,inner sep=2pt,rounded corners=1.5pt}}
+\newcommand{\cx}[3]{\draw[K] (#1,#2) -- (#1,#3); \fill[K] (#1,#2) circle (.075); \draw[K] (#1,#3) circle (.17); \draw[K] (#1-.17,#3) -- (#1+.17,#3); \draw[K] (#1,#3-.17) -- (#1,#3+.17);}
+\begin{document}
+% 1 the circuit of hydrogen
+\begin{tikzpicture}
+\foreach \y/\n/\s in {0/1/0,-1.2/2/1} {\draw[K!70] (0,\y) -- (8.6,\y); \node[left] at (0,\y) {$|\s\rangle$};}
+\node[gb=B] at (.95,0) {$R_x(\frac{\pi}{2})$}; \node[gb=B] at (.95,-1.2) {$H$};
+\cx{2.35}{-1.2}{0}\node[gb=O] at (3.95,0) {$R_z(2\theta)$};\cx{5.55}{-1.2}{0}
+\node[gb=B] at (7.2,0) {$R_x(-\frac{\pi}{2})$}; \node[gb=B] at (7.2,-1.2) {$H$};
+\node[right] at (8.7,-.6) {$\cos\theta\,|01\rangle+\sin\theta\,|10\rangle$};
+\end{tikzpicture}
+% 2 the graph and its best cut
+\begin{tikzpicture}
+\foreach \k in {0,...,4} {\coordinate (a\k) at ({90+72*\k}:2.3); \coordinate (b\k) at ({90+72*\k}:1.15);}
+\draw[O,dashed] (a0) -- (a1);
+\draw[G,line width=1.5pt] (a1) -- (a2);
+\draw[G,line width=1.5pt] (a2) -- (a3);
+\draw[G,line width=1.5pt] (a3) -- (a4);
+\draw[G,line width=1.5pt] (a4) -- (a0);
+\draw[G,line width=1.5pt] (a0) -- (b0);
+\draw[G,line width=1.5pt] (a1) -- (b1);
+\draw[G,line width=1.5pt] (a2) -- (b2);
+\draw[O,dashed] (a3) -- (b3);
+\draw[G,line width=1.5pt] (a4) -- (b4);
+\draw[G,line width=1.5pt] (b0) -- (b2);
+\draw[G,line width=1.5pt] (b1) -- (b3);
+\draw[O,dashed] (b2) -- (b4);
+\draw[G,line width=1.5pt] (b3) -- (b0);
+\draw[G,line width=1.5pt] (b4) -- (b1);
+\draw[K,fill=white] (a0) circle (.24); \node at (a0) {\small $0$};
+\draw[K,fill=white] (a1) circle (.24); \node at (a1) {\small $0$};
+\draw[K,fill=B!25] (a2) circle (.24); \node at (a2) {\small $1$};
+\draw[K,fill=white] (a3) circle (.24); \node at (a3) {\small $0$};
+\draw[K,fill=B!25] (a4) circle (.24); \node at (a4) {\small $1$};
+\draw[K,fill=B!25] (b0) circle (.24); \node at (b0) {\small $1$};
+\draw[K,fill=B!25] (b1) circle (.24); \node at (b1) {\small $1$};
+\draw[K,fill=white] (b2) circle (.24); \node at (b2) {\small $0$};
+\draw[K,fill=white] (b3) circle (.24); \node at (b3) {\small $0$};
+\draw[K,fill=white] (b4) circle (.24); \node at (b4) {\small $0$};
+\end{tikzpicture}
+% 3 the layers
+\begin{tikzpicture}
+\foreach \j in {1,...,4} {\draw[K!70] (0,-.75*\j) -- (9.4,-.75*\j); \node[gb=G] at (.55,-.75*\j) {$H$}; \node[left] at (0,-.75*\j) {$|0\rangle$};}
+\foreach \x/\n in {1.35/1,5.55/p} {\draw[O,fill=white,rounded corners=2pt] (\x,-.4) rectangle (\x+1.5,-3.35); \node at (\x+.75,-1.88) {$e^{-i\gamma_{\n}C}$}; \foreach \j in {1,...,4} \node[gb=B] at (\x+2.4,-.75*\j) {$e^{-i\beta_{\n}X}$};}
+\fill[white] (4.65,-.4) rectangle (5.35,-3.35); \node at (5,-1.88) {$\cdots$}; \node[right] at (9.45,-1.88) {measure};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,364 @@
+% notes.tex: written notes of Lecture 29 (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/nisq.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الحوسبة الكمّيّة، المحاضرة 29}}\fancyhead[L]{\small\textarabic{آلات اليوم}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\md}[1]{\ (\mathrm{mod}\ #1)}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries آلات اليوم: ماذا تستطيع؟}\\[7pt]{\large الحوسبة الكمّيّة (\en{Quantum computing})، المحاضرة 29: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+في المحاضرة 28 حسبنا كم بوّابة تحتاج إليها محاكاة الطبيعة، فوجدنا الآلاف. وآلات اليوم تخطئ، ولا تصحّح أخطاءها. فماذا نستطيع أن نحسب بها؟ الفكرة هنا أن نعطي الحاسوب الكمّيّ دارة قصيرة فيها زوايا، وأن يبحث الحاسوب العاديّ عن أفضل الزوايا.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.1cm}>{\raggedleft\arraybackslash}p{6.9cm}>{\raggedleft\arraybackslash}p{3.5cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+0 & لماذا غلب البحث الحساب؟ & وضعنا اللغز من تجربة على جزيء الهيدروجين & كم بوّابة نستطيع؟\\
+1 & كم بوّابة ننفّذ؟ & نحو $1/e$، حيث $e$ خطأ البوّابة & ماذا نفعل بدارة قصيرة؟\\
+2 & كيف نبحث عن أدنى طاقة؟ & المبدأ التغيّريّ (المبرهنة \ref{thm:var}) & لماذا نجح مع آلة تخطئ؟\\
+3 & لماذا نجح البحث؟ & الخطأ الثابت يعوّضه تغيير الزاوية، والقاع مسطّح (المبرهنة \ref{thm:flat}) & كم قياسًا يكلّف؟\\
+4 & كم قياسًا نحتاج؟ & مئة ضعف لكلّ رقم عشريّ جديد (المبرهنة \ref{thm:shots}) & هل يصلح لغير الكيمياء؟\\
+5 & كيف نقسم مجموعة؟ & طبقات من خطوتين (المبرهنة \ref{thm:qaoa}) & وماذا عن مئات الزوايا؟\\
+6 & كيف نجد الطريق؟ & الميل من قياسين (المبرهنة \ref{thm:shift})، لكنّه يختفي في دارة عشوائيّة (المبرهنة \ref{thm:haar}) & هل نقلّل أثر الضجيج؟\\
+7 & كيف نقترب من ضجيج صفر؟ & نزيد الضجيج، ثمّ نستكمل إلى الصفر & بماذا نثق؟\\
+8 & ماذا نستطيع اليوم؟ & ثلاثة أسئلة لكلّ ادّعاء & متى يتفوّق الحاسوب الكمّيّ؟ (المحاضرة 30)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: تقدير الطور (المحاضرة 16)، وغروفر (المحاضرة 19)، وخطأ البوّابة (المحاضرة 23)، والهاملتونيّ وبوّاباته (المحاضرة 28).
+
+\textbf{الرموز.} $e$ احتمال أن تخطئ بوّابة على كيوبتين، و$\ee=2.718$ أساس اللوغاريتم الطبيعيّ. و$G$ عدد البوّابات. و$E$ القيمة المتوقّعة للطاقة (\en{expectation value})، أي متوسّطها، و$E_0$ الطاقة الدنيا. ووحدة الطاقة الهارتري (\en{hartree})، وهي $27.2$ إلكترون فولت. و$R$ المسافة بين النواتين. و$\theta$ زاوية في الدارة، و$\theta^*$ أفضل قيمة لها، و$\delta$ البعد عنها. و$M$ عدد قياسات الحدّ الواحد، و$\Delta$ الخطأ الإحصائيّ. و$C$ عدد الأزواج المنفصلة، و$p$ عدد الطبقات، و$\gamma$ و$\beta$ زاويتا الطبقة. و$n$ عدد الكيوبتات. و$\lambda$ عدد نضرب فيه الضجيج.
+
+\section{لغز: زاوية صحيحة وجواب خاطئ}\label{sec:puzzle}
+\want{أن نفهم لماذا نجحت طريقة بسيطة حيث فشلت طريقة لها برهان.}
+في عام 2016 حسب باحثون طاقة جزيء الهيدروجين على رقاقة ترانزمونات \cite{omalley2016}. والكيميائيّون يريدون دقّة $1.6\times10^{-3}$ هارتري، لأنّ خطأ بهذا الحجم يغيّر سرعة التفاعل نحو خمس مرّات في درجة حرارة الغرفة، وخطأ أكبر منه بقليل يغيّرها عشر مرّات. وقارن الباحثون خطأ طاقة التفكّك (\en{dissociation energy}) بثلاث طرائق:
+\begin{center}\begin{tabular}{@{}rr@{}}\toprule
+الطريقة & الخطأ بالهارتري\\\midrule
+تقدير الطور (\en{phase estimation}) & $(10\pm10)\times10^{-3}$\\
+دارة قصيرة، والزاوية من البحث & $(0.8\pm0.5)\times10^{-3}$\\
+الدارة القصيرة نفسها، والزاوية من الحساب على الورق & $11\times10^{-3}$\\\bottomrule
+\end{tabular}\end{center}
+\textbf{اللغز.} الزاوية المحسوبة على الورق هي الصحيحة. فلماذا أعطت خطأ أكبر من الزاوية التي وجدها البحث؟
+
+\section{الخطوة الأولى: كم بوّابة نستطيع؟}\label{sec:budget}
+\want{عدد البوّابات التي ننفّذها قبل أن تضيع النتيجة.}
+إذا أخطأت البوّابة باحتمال $e$، ولم تتعلّق الأخطاء بعضها ببعض، فإنّ احتمال أن تنجح $G$ من البوّابات كلّها
+\begin{equation}
+P=(1-e)^G\approx\ee^{-eG}.\label{eq:budget}
+\end{equation}
+فعند $G=1/e$ يبقى $P\approx0.37$، ثمّ ينزل بسرعة:
+\begin{center}\begin{tabular}{@{}rcccc@{}}\toprule
+$G$ مع $e=0.001$ & $100$ & $1000$ & $3000$ & $6000$\\\midrule
+$P$ & $0.90$ & $0.37$ & $0.050$ & $0.0025$\\\bottomrule
+\end{tabular}\end{center}
+والعدد $6000$ قريب ممّا احتاجت إليه محاكاة المحاضرة 28. وإذا كانت الدارة من $n$ كيوبتًا، وفي كلّ طبقة $n/2$ من البوّابات، فعدد الطبقات $\frac{2}{en}$ تقريبًا. فزيادة الكيوبتات وحدها تجعل الدارة أقلّ عمقًا، لا أطول.
+
+سمّى جون بريسكل هذا العصر عام 2018: آلات متوسّطة الحجم فيها ضجيج (\en{noisy intermediate-scale quantum, NISQ}) \cite{preskill2018}.
+\mean{كلّ بوّابة تترك جزءًا صغيرًا من الحالة للبيئة. وبعد $1/e$ من البوّابات تصير الحالة التي في الرقاقة غير الحالة التي أردناها في معظم المرّات.}
+\nextstep{نعطي الحاسوب الكمّيّ أقلّ عمل ممكن، ونترك الباقي للحاسوب العاديّ.}
+
+\section{الخطوة الثانية: نبحث عن أدنى طاقة}\label{sec:var}
+\want{طريقة تجد الطاقة الدنيا بدارة قصيرة.}
+نكتب أيّ حالة $\ket\psi=\sum_nc_n\ket{E_n}$، حيث $\ket{E_n}$ حالات الطاقة الثابتة، و$E_0\le E_1\le\cdots$. وإذا قسنا الطاقة مرّات كثيرة وجدنا المتوسّط
+\begin{equation}
+E=\bra\psi H\ket\psi=\sum_n|c_n|^2E_n.\label{eq:mean}
+\end{equation}
+\begin{thm}[المبدأ التغيّريّ، \en{variational principle}]\label{thm:var}
+لكلّ حالة $E\ge E_0$. وإذا كان $E_1>E_0$ فإنّ
+\begin{equation}
+1-|c_0|^2\le\frac{E-E_0}{E_1-E_0}.\label{eq:fid}
+\end{equation}
+\end{thm}
+\begin{proof}
+مجموع الاحتمالات $\sum_n|c_n|^2=1$، فنكتب $E-E_0=\sum_n|c_n|^2(E_n-E_0)$. كلّ حدّ فيه موجب أو صفر، فالمجموع كذلك. والحدّ $n=0$ يساوي صفرًا، وكلّ حدّ آخر $|c_n|^2(E_1-E_0)$ على الأقلّ، فالمجموع $(1-|c_0|^2)(E_1-E_0)$ على الأقلّ.
+\end{proof}
+\mean{متوسّط الأعداد لا يكون أصغر من أصغرها. فالبحث عن طاقة أقلّ لا يخدعنا: كلّما نزلت الطاقة اقتربنا من $E_0$، وبحسب \eqref{eq:fid} اقتربت الحالة نفسها من الحالة الدنيا (\en{ground state}).}
+
+فنصنع دورة: الحاسوب الكمّيّ يحضّر حالة فيها زوايا ويقيس طاقتها، والحاسوب العاديّ يقترح زوايا جديدة. واسمها حاسب القيم الذاتيّة التغيّريّ (\en{variational quantum eigensolver, VQE}) \cite{peruzzo2014}.
+
+\textbf{الهيدروجين على كيوبتين.} بعد استعمال تناظر الجزيء يبقى
+\begin{equation}
+H=g_0+g_1Z_1+g_2Z_2+g_3Z_1Z_2+g_4X_1X_2+g_5Y_1Y_2.\label{eq:h2}
+\end{equation}
+الأعداد $g$ تتغيّر مع المسافة $R$، ويحسبها الحاسوب العاديّ. وعند $R=0.75$ أنغستروم \cite{omalley2016}
+\[(g_0,g_1,g_2,g_3,g_4,g_5)=(0.2252,\,-0.4347,\,0.3435,\,0.5716,\,0.0910,\,0.0910).\]
+نبدأ من $\ket{01}$، ومعناها أنّ الإلكترونين معًا في الحالة الأدنى طاقة من حالات الإلكترون الواحد في الجزيء. وحدّا $g_4$ و$g_5$ يربطانها بالحالة $\ket{10}$ وحدها. فتكفي زاوية واحدة، والدارة في الشكل \ref{fig:h2}:
+\begin{equation}
+\ket{\psi(\theta)}=\ee^{-\ii\theta Y_1X_2}\ket{01}=\cos\theta\,\ket{01}+\sin\theta\,\ket{10}.\label{eq:ansatz}
+\end{equation}
+\fig{.62}{sketch1}{دارة الهيدروجين. بوّابتا النفي المشروط هما البوّابتان الوحيدتان على كيوبتين.}{fig:h2}
+
+\textbf{شكل الوادي.} نحسب $\bra{01}H\ket{01}=a=g_0+g_1-g_2-g_3=-1.1246$، و$\bra{10}H\ket{10}=b=g_0-g_1+g_2-g_3=0.4318$، و$\bra{10}H\ket{01}=c=g_4+g_5=0.1820$. فالطاقة
+\begin{equation}
+E(\theta)=a\cos^2\theta+b\sin^2\theta+c\sin2\theta=E_0+2r\sin^2(\theta-\theta^*),\label{eq:valley}
+\end{equation}
+حيث $r=\sqrt{\left(\frac{b-a}2\right)^2+c^2}=0.7992$، و$E_0=\frac{a+b}2-r=-1.1456$، و$\tan2\theta^*=-\frac{2c}{b-a}$، فنجد $\theta^*=-0.115$.
+
+\fig{.50}{hydrogen}{جزيء الهيدروجين على كيوبتين. (\en{a}) الطاقة مع الزاوية عند $R=0.75$ أنغستروم: النقاط من بوّابات الدارة، والخطّ المعادلة \eqref{eq:valley}. (\en{b}) أدنى طاقة وجدها البحث عند كلّ مسافة: النقاط من البرنامج، والخطّ أصغر قيمة ذاتيّة للمصفوفة \eqref{eq:h2}. والسهم الارتفاع إلى المسافات البعيدة، بالهارتري.}{fig:hydrogen}
+
+البرنامج لا يعرف المعادلة \eqref{eq:valley}: يضرب مصفوفات البوّابات، ثمّ يحسب المتوسّط. والاثنان متّفقان في الشكل \ref{fig:hydrogen}(\en{a}). ونعيد البحث عند كلّ مسافة، فنجد المنحنى في الشكل \ref{fig:hydrogen}(\en{b}). أخفض نقطة فيه هي المسافة في الجزيء المستقرّ، والارتفاع منها إلى المسافات البعيدة هو طاقة التفكّك: $0.203$ هارتري في هذا النموذج الصغير (مدار واحد لكلّ ذرّة)، والقيمة المقيسة $0.17$ تقريبًا. فالنموذج نفسه له حدود، والبحث يعطي أفضل جواب داخله.
+\nextstep{نحلّ اللغز: ماذا يفعل البحث حين تخطئ الآلة؟}
+
+\section{الخطوة الثالثة: لماذا نجح البحث؟}\label{sec:why}
+\want{أن نعرف أيّ أخطاء يصلحها البحث، وأيّها لا يصلحها.}
+\textbf{الطول.} في دارة البحث بوّابتان على كيوبتين. وفي دارة تقدير الطور التي نحاكيها 16. وفي التجربة استغرقت الأولى نحو $0.4$ ميكروثانية، والثانية نحو $1.6$ \cite{omalley2016}.
+
+\textbf{القاع المسطّح.} نبتعد عن أفضل زاوية بمقدار $\delta$.
+\begin{thm}[الخطأ من الرتبة الثانية]\label{thm:flat}
+لتكن $K$ مصفوفة هرميّة قيمها الذاتيّة بين $-1$ و$1$، و$E_{\max}$ أكبر طاقة. إذا طبّقنا $\ee^{-\ii\delta K}$ على الحالة الدنيا، فإنّ
+\begin{equation}
+0\le E-E_0\le(E_{\max}-E_0)\,\delta^2.\label{eq:flat}
+\end{equation}
+\end{thm}
+\begin{proof}
+الحالة الجديدة $\ket\phi=\ee^{-\ii\delta K}\ket{E_0}$. والجزء منها المتعامد مع $\ket{E_0}$ طوله $\|\ket\phi-\ket{E_0}\braket{E_0}{\phi}\|\le\|\ket\phi-\ket{E_0}\|$، لأنّ المسقط أقرب نقطة. ولكلّ قيمة ذاتيّة $k$ لدينا $|\ee^{-\ii\delta k}-1|=2|\sin(\delta k/2)|\le|\delta|$، فهذا الطول $|\delta|$ على الأكثر. فاحتمال كلّ الطاقات الأخرى معًا $\delta^2$ على الأكثر، وكلّ واحدة منها تزيد على $E_0$ بالمقدار $E_{\max}-E_0$ على الأكثر.
+\end{proof}
+وللهيدروجين من \eqref{eq:valley}: $E-E_0=2r\sin^2\delta\approx1.6\,\delta^2$، وهو الحدّ \eqref{eq:flat} نفسه، لأنّ $2r=E_{\max}-E_0$ في الحالتين $\ket{01}$ و$\ket{10}$.
+\mean{عند القاع لا ميل. فالخطأ الصغير في الحالة يعطي في الطاقة مربّعه. أمّا تقدير الطور فيقرأ زاوية دارت بعد زمن $t$، وكلّ دوران زائد $\delta$ يدخل في الطاقة كما هو: $\delta/t$.}
+
+\textbf{مقارنة بالبرنامج.} نعطي البوّابة على كيوبتين عيبًا: تدير كلّ كيوبت من الاثنين حول $z$ بزاوية زائدة $f$. وننفّذ الطريقتين بالبوّابة المعيبة نفسها:
+\begin{center}\begin{tabular}{@{}rcccc@{}}\toprule
+$f$ & $0.01$ & $0.02$ & $0.05$ & $0.1$\\\midrule
+خطأ البحث & $0.0003$ & $0.0014$ & $0.0085$ & $0.034$\\
+خطأ تقدير الطور & $0.13$ & $0.27$ & $0.67$ & $1.33$\\\bottomrule
+\end{tabular}\end{center}
+ضعف العيب يعطي أربعة أضعاف الخطأ في البحث، وضعفين في تقدير الطور (الشكل \ref{fig:errors}(\en{a})).
+
+\textbf{الخطأ الثابت، وحلّ اللغز.} لنفرض أنّ الرقاقة تدير دائمًا أكثر ممّا نطلب بمقدار ثابت $\delta_0$. فإذا طلبنا $\theta$ نفّذت $\theta+\delta_0$، والطاقة التي نقيسها $E(\theta+\delta_0)$: الوادي نفسه، لكنّه انتقل إلى جانب. إذا أدخلنا زاوية الورق $\theta^*$ وجدنا خطأ $2r\sin^2\delta_0$. أمّا البحث فيجد $\theta^*-\delta_0$، ويصل إلى القاع تمامًا، ولا يعرف أحد أنّ في الرقاقة خطأ. هذا هو حلّ اللغز: الحساب يسأل عن رقاقة مثاليّة، والبحث يسأل عن الرقاقة التي أمامنا.
+
+\textbf{ما لا يصلحه البحث.} الخطأ العشوائيّ يتغيّر من مرّة إلى مرّة. إذا صارت الحالة عشوائيّة تمامًا باحتمال $q$، فمتوسّط كلّ مصفوفة باولي فيها صفر، ويبقى من \eqref{eq:h2} العدد $g_0$:
+\begin{equation}
+E_q(\theta)=(1-q)\,E(\theta)+q\,g_0.\label{eq:lift}
+\end{equation}
+مكان القاع لا يتغيّر، لكنّه يرتفع بالمقدار $q(g_0-E_0)=1.37\,q$. ولكي يبقى تحت $1.6\times10^{-3}$ نحتاج إلى $q<0.0012$.
+\nextstep{ربحنا دارة قصيرة. فماذا دفعنا؟}
+
+\section{الخطوة الرابعة: كم قياسًا؟}\label{sec:shots}
+\want{عدد القياسات لدقّة معلومة.}
+كلّ قياس لمصفوفة باولي يعطي $+1$ أو $-1$. فإذا كان متوسّطها $\langle P\rangle$، فتباين (\en{variance}) النتيجة الواحدة $1-\langle P\rangle^2$. نكتب $H=g_0+\sum_ig_iP_i$.
+\begin{thm}[عدد القياسات]\label{thm:shots}
+إذا قسنا كلّ حدّ $M$ من المرّات، كان الخطأ الإحصائيّ في الطاقة
+\begin{equation}
+\Delta=\frac{\sigma}{\sqrt M},\qquad\sigma^2=\sum_ig_i^2\left(1-\langle P_i\rangle^2\right).\label{eq:shots}
+\end{equation}
+وإذا وزّعنا القياسات على الحدود بأفضل طريقة، كفى العدد الكلّيّ
+\begin{equation}
+M_{\text{tot}}=\frac{\bigl(\sum_i|g_i|\bigr)^2}{\Delta^2}.\label{eq:total}
+\end{equation}
+\end{thm}
+\begin{proof}
+القياسات مستقلّة، فتباين المتوسّط لحدّ واحد $\frac{1-\langle P_i\rangle^2}{M}$، والتباينات تُجمع بعد الضرب في $g_i^2$. وإذا أعطينا الحدّ $i$ عددًا $M_i$، فالتباين الكلّيّ $\sum_ig_i^2/M_i$ على الأكثر. نختار $M_i=M_{\text{tot}}\,|g_i|/\sum_j|g_j|$، فنجد $\bigl(\sum_i|g_i|\bigr)^2/M_{\text{tot}}$. ومن متباينة كوشي وشفارتز لا يوجد توزيع أفضل.
+\end{proof}
+للهيدروجين عند القاع $\langle Z_1\rangle=-\langle Z_2\rangle=0.974$، و$\langle Z_1Z_2\rangle=-1$، و$\langle X_1X_2\rangle=\langle Y_1Y_2\rangle=-0.228$. فنجد $\sigma=0.178$، ونحتاج إلى $M=(0.178/0.0016)^2\approx12\,000$ لكلّ حدّ. والنقاط في الشكل \ref{fig:errors}(\en{b}) من قياسات عشوائيّة، لا من المعادلة.
+
+\fig{.50}{errors}{(\en{a}) خطأ الطاقة مع عيب البوّابة $f$، للطريقتين. النقاط من البرنامج، والخطّان المتقطّعان يتبعان $f$ و$f^2$. (\en{b}) خطأ الطاقة مع عدد القياسات. النقاط من 4000 تكرار لكلّ عدد، والخطّ المعادلة \eqref{eq:shots}. والخطّ المتقطّع الأفقيّ هو الدقّة التي يريدها الكيميائيّون.}{fig:errors}
+\mean{لنكسب رقمًا عشريًّا جديدًا نحتاج إلى مئة ضعف من القياسات. أمّا تقدير الطور فيحتاج إلى زمن أطول عشر مرّات فقط، لأنّ الطور يتجمّع مع الزمن. فالدارة القصيرة تُدفع كلفتها قياسات.}
+
+\textbf{جزيئات أكبر.} قدّر فيكر وهيستنغز وتروير عام 2015 أنّ جزيء الماء يحتاج إلى $10^8$ حتّى $10^9$ قياس لطاقة واحدة بخطأ $10^{-3}$ هارتري، وأنّ جزيئًا فيه ذرّتا حديد وذرّتا كبريت يحتاج إلى نحو $10^{13}$ \cite{wecker2015}. وبمليون قياس في الثانية هذه $10^7$ ثانية، أي نحو أربعة أشهر، لزاوية واحدة. وُجدت بعد ذلك طرائق تقيس حدودًا كثيرة معًا فتنقص العدد، لكنّ $1/\Delta^2$ يبقى.
+\nextstep{نجرّب الفكرة في مسألة لا كيمياء فيها.}
+
+\section{الخطوة الخامسة: أفضل تقسيم}\label{sec:qaoa}
+\want{أن نقسم مجموعة على غرفتين، ونفصل أكبر عدد من الأزواج المتخاصمة.}
+نرسم بيانًا (\en{graph}): كلّ شخص رأس (\en{vertex})، وكلّ خصام خطّ بين رأسين. نعطي كلّ شخص بتًّا: $0$ للغرفة الأولى، و$1$ للثانية. وقيمة $Z_iZ_j$ هي $+1$ إذا اجتمعا، و$-1$ إذا افترقا. فعدد الأزواج المنفصلة
+\begin{equation}
+C=\sum_{(i,j)}\frac{1-Z_iZ_j}2.\label{eq:cut}
+\end{equation}
+\fig{.24}{sketch2}{بيان من عشرة رؤوس و15 خطًّا، وأحد أفضل التقسيمات. الخطوط الخضراء الاثنا عشر بين الغرفتين، والمتقطّعة الثلاثة داخل غرفة.}{fig:graph}
+هذا نموذج إيزينغ من المحاضرة 28، ومعه نعرف أنّ $\ee^{-\ii\gamma C}$ دوران لكلّ خطّ بين نفيين مشروطين. والخوارزميّة الكمّيّة التقريبيّة للاستمثال (\en{quantum approximate optimization algorithm, QAOA}) \cite{farhi2014} تبدأ من تراكب متساوٍ لكلّ التقسيمات، ثمّ تكرّر طبقة من خطوتين (الشكل \ref{fig:layers}):
+\begin{equation}
+\ket{\psi}=\ee^{-\ii\beta_p\sum_jX_j}\,\ee^{-\ii\gamma_pC}\cdots\ee^{-\ii\beta_1\sum_jX_j}\,\ee^{-\ii\gamma_1C}\,\ket{+\cdots+}.\label{eq:qaoa}
+\end{equation}
+\fig{.66}{sketch3}{دارة من $p$ طبقات.}{fig:layers}
+\mean{الخطوة الأولى تدير طور كلّ تقسيم بحسب عدد الأزواج التي يفصلها. والثانية تمزج السعات بين التقسيمات المتجاورة، فيقوّي التداخل ما كثر $C$ فيه. وهذه فكرة غروفر، لكنّ العلامة هنا متدرّجة، والزوايا نبحث عنها.}
+\begin{thm}[طبقة واحدة]\label{thm:qaoa}
+في بيان لكلّ رأس فيه $d$ من الجيران، ولا مثلّث فيه، متوسّط كلّ خطّ بعد طبقة واحدة
+\begin{equation}
+\Bigl\langle\frac{1-Z_iZ_j}2\Bigr\rangle=\frac12+\frac12\sin4\beta\,\sin\gamma\,\cos^{d-1}\gamma,\label{eq:one}
+\end{equation}
+وأكبر قيمة له $\ \frac12+\frac1{2\sqrt d}\left(1-\frac1d\right)^{(d-1)/2}$، عند $\beta=\frac\pi8$ و$\tan\gamma=\frac1{\sqrt{d-1}}$.
+\end{thm}
+\begin{proof}
+ننقل البوّابات إلى المقيس. من $\ee^{\ii\beta X}Z\ee^{-\ii\beta X}=Z\cos2\beta+Y\sin2\beta$ نجد أنّ $Z_iZ_j$ تصير
+\[\cos^22\beta\,Z_iZ_j+\tfrac12\sin4\beta\,(Z_iY_j+Y_iZ_j)+\sin^22\beta\,Y_iY_j.\]
+\textbf{الحدّ الأوّل.} $Z_iZ_j$ تتبادل مع $C$، ومتوسّطها في $\ket{+\cdots+}$ صفر.
+
+\textbf{الحدّ الثاني.} لا يؤثّر في $Y_j$ من $C$ إلّا الخطوط التي تصل إلى $j$، وكلّ واحد منها يضربه في $\ee^{\pm\ii\gamma Z_jZ_k}=\cos\gamma\pm\ii\sin\gamma\,Z_jZ_k$. ومتوسّط الجداء في $\ket{+\cdots+}$ ليس صفرًا إلّا إذا بقيت مصفوفات $X$ وحدها. فنحتاج إلى $Z_i$ ثانية تلغي الأولى، ولا تأتي إلّا من الخطّ $(i,j)$: نأخذ منه $\sin\gamma$، ومن الخطوط الأخرى $\cos^{d-1}\gamma$، ويبقى $Z_jY_j$، أي $X_j$ مع عامل من $\ii$. وبعد جمع الإشارات $\langle Z_iY_j\rangle=\langle Y_iZ_j\rangle=-\sin\gamma\cos^{d-1}\gamma$.
+
+\textbf{الحدّ الثالث.} يحتاج $Y_iY_j$ إلى $Z_i$ واحدة و$Z_j$ واحدة، من غير أن تبقى $Z_k$. وهذا يحتاج إلى رأس $k$ جار للاثنين معًا، أي إلى مثلّث. فمتوسّطه صفر. نجمع: $\langle Z_iZ_j\rangle=-\sin4\beta\sin\gamma\cos^{d-1}\gamma$. وأكبر قيمة لـ$\sin\gamma\cos^{d-1}\gamma$ نجدها من مشتقّتها.
+\end{proof}
+\textbf{مقارنة بالبرنامج.} البيان في الشكل \ref{fig:graph} فيه $d=3$، فالمبرهنة تعطي $0.6925$ لكلّ خطّ، و$15\times0.6925=10.4$ من $12$. والبرنامج، وهو يبحث عن الزاويتين ولا يعرف المبرهنة، وجد العدد نفسه. وفي حلقة من عشرة ($d=2$) النتيجة $0.75$، ومع $p$ طبقة $\frac{2p+1}{2p+2}$ ما دامت الحلقة أطول من $2p$ \cite{wang2018}. والتقسيم العشوائيّ يفصل نصف الخطوط، أي $7.5$.
+
+\textbf{مع أخطاء.} كلّ خطّ يحتاج في كلّ طبقة إلى بوّابتين على كيوبتين. فالطبقة الواحدة $30$ بوّابة:
+\begin{center}\begin{tabular}{@{}rcccccc@{}}\toprule
+عدد الطبقات $p$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$\\\midrule
+متوسّط $C$ بلا خطأ & $10.4$ & $11.1$ & $11.7$ & $11.9$ & $12.0$ & $12.0$\\
+مع $e=0.01$ & $10.2$ & $10.6$ & $10.7$ & $10.5$ & $10.4$ & $9.9$\\
+مع $e=0.03$ & $9.7$ & $9.7$ & $9.3$ & $8.8$ & $8.7$ & $8.2$\\\bottomrule
+\end{tabular}\end{center}
+\fig{.50}{cut}{نسبة متوسّط $C$ إلى أكبر قيمة له. (\en{a}) بلا أخطاء: النقاط من البحث، والخطّ المتقطّع $\frac{2p+1}{2p+2}$، والشرطة الحمراء المبرهنة \ref{thm:qaoa}. وعند $p=5$ تصل حلقة من عشرة إلى $1$. (\en{b}) البيان في الشكل \ref{fig:graph} مع خطأ $e$ لكلّ بوّابة على كيوبتين. وخطّ النقاط السفليّ التقسيم العشوائيّ.}{fig:cut}
+كلّ طبقة تضيف تداخلًا وتضيف أخطاء، فيوجد عدد أفضل. ورأى باحثو غوغل ذلك على رقاقة حقيقيّة عام 2021: أفضل نتيجة عند ثلاث طبقات، وكتبوا أنّه لا يوجد معالج كمّيّ يغلب الطرائق العاديّة في هذه المسائل \cite{harrigan2021}. وثمّة حدّ عامّ: إذا طالت الدارة مع ضجيج، اقتربت حالتها من حالة يحسبها الحاسوب العاديّ بسهولة \cite{franca2021}.
+\nextstep{في المسائل الكبيرة مئات الزوايا. فكيف نجد أفضلها؟}
+
+\section{الخطوة السادسة: سطح بلا ميل}\label{sec:plateau}
+\want{أن نعرف في أيّ اتّجاه نغيّر الزوايا، وأن نعرف متى لا نستطيع.}
+لا نستطيع أن نجرّب كلّ القيم لمئات الزوايا. فننزل مع الميل (\en{slope}). والميل نقيسه بالدارة نفسها.
+\begin{thm}[الميل من قياسين، \en{parameter-shift rule}]\label{thm:shift}
+إذا ظهرت الزاوية $\theta$ في بوّابة واحدة $\ee^{-\ii\theta P/2}$، حيث $P^2=1$، فإنّ
+\begin{equation}
+\frac{\dd E}{\dd\theta}=\frac{E(\theta+\frac\pi2)-E(\theta-\frac\pi2)}2.\label{eq:shift}
+\end{equation}
+\end{thm}
+\begin{proof}
+من $P^2=1$ نجد $\ee^{-\ii\theta P/2}=\cos\frac\theta2-\ii P\sin\frac\theta2$. والطاقة تضرب هذه البوّابة في قرينها، فلا يظهر فيها إلّا $\cos^2\frac\theta2$ و$\sin^2\frac\theta2$ و$\sin\frac\theta2\cos\frac\theta2$. فنكتب $E(\theta)=u+v\cos\theta+w\sin\theta$، حيث $u$ و$v$ و$w$ لا تتغيّر مع $\theta$. والمشتقّة $-v\sin\theta+w\cos\theta$، وهي نصف الفرق بين القيمتين عند $\theta+\frac\pi2$ و$\theta-\frac\pi2$.
+\end{proof}
+هذا ليس تقريبًا بخطوة صغيرة. القاعدة مضبوطة مع خطوة كبيرة، فلا يغطّي خطأ القياس الفرق بين القيمتين \cite{mitarai2018}.
+
+\textbf{لكن كم يبلغ الميل؟} سأل ماكلين وزملاؤه عام 2018 عن دارة طويلة زواياها عشوائيّة \cite{mcclean2018}. حالتها تشبه حالة عشوائيّة تمامًا.
+\begin{thm}[متوسّط الحالة العشوائيّة]\label{thm:haar}
+لتكن $N=2^n$، و$\ket\psi$ حالة عشوائيّة لا تفضّل أيّ اتّجاه، و$P$ مصفوفة باولي غير مصفوفة الوحدة. عندئذ متوسّط $\bra\psi P\ket\psi$ صفر، ومتوسّط مربّعه
+\begin{equation}
+\overline{\bra\psi P\ket\psi^2}=\frac1{2^n+1}.\label{eq:haar}
+\end{equation}
+\end{thm}
+\begin{proof}
+نختار الأساس الذي تكون فيه $P$ قطريّة: نصف قيمها $s_k=+1$ ونصفها $-1$. ولتكن $x_k=|\psi_k|^2$، فيكون $\bra\psi P\ket\psi=\sum_ks_kx_k$. الاتّجاهات متساوية، فمتوسّط $x_k$ هو $\frac1N$ لكلّ $k$، ومجموع $s_k$ صفر، فالمتوسّط صفر.
+
+وللمربّع نحتاج إلى $\overline{x_k^2}$ و$\overline{x_jx_k}$. نكتب $\psi_k=\frac{z_k}{\|z\|}$، حيث أجزاء $z_k$ الحقيقيّة والتخيّليّة أعداد عشوائيّة مستقلّة لها توزيع غاوس نفسه. فالأعداد $y_k=|z_k|^2$ مستقلّة ولها توزيع أسّيّ، و$\overline{y_k^2}=2\,\overline{y_k}^2$، بينما $\overline{y_jy_k}=\overline{y_k}^2$. والقسمة على المجموع لا تغيّر النسبة، فنجد $\overline{x_k^2}=2\,\overline{x_jx_k}$. ومن $\bigl(\sum_kx_k\bigr)^2=1$ نجد $N\,\overline{x_k^2}+N(N-1)\,\overline{x_jx_k}=1$، أي $\overline{x_jx_k}=\frac1{N(N+1)}$. فالمتوسّط المطلوب
+\[N\,\overline{x_k^2}+\Bigl(\sum_{j\ne k}s_js_k\Bigr)\overline{x_jx_k}=\frac{2N-N}{N(N+1)}=\frac1{N+1},\]
+لأنّ $\sum_{j\ne k}s_js_k=\bigl(\sum_ks_k\bigr)^2-N=-N$.
+\end{proof}
+نجمع المبرهنتين \ref{thm:shift} و\ref{thm:haar}. إذا كانت الحالتان في \eqref{eq:shift} عشوائيّتين، فمن $(x-y)^2\le2x^2+2y^2$ نجد
+\begin{equation}
+\overline{\Bigl(\frac{\dd E}{\dd\theta}\Bigr)^2}\le\frac14\cdot\frac{4}{2^n+1}=\frac1{2^n+1}.\label{eq:bp}
+\end{equation}
+\begin{center}\begin{tabular}{@{}rccccc@{}}\toprule
+$n$ & $2$ & $4$ & $6$ & $8$ & $10$\\\midrule
+متوسّط مربّع الميل، من البرنامج & $0.090$ & $0.026$ & $0.0066$ & $0.0018$ & $0.00045$\\
+الحدّ \eqref{eq:bp} & $0.200$ & $0.059$ & $0.0154$ & $0.0039$ & $0.00098$\\\bottomrule
+\end{tabular}\end{center}
+\fig{.50}{plateau}{متوسّط مربّع الميل في دارات عشوائيّة، والمقيس $Z_1Z_2$. (\en{a}) مع عدد الكيوبتات، والعمق $8n$: النقاط من البرنامج، والخطّ المتقطّع الحدّ \eqref{eq:bp}. (\en{b}) مع عمق الدارة: في الدارة القصيرة لا يصغر الميل مع $n$.}{fig:plateau}
+كلّ كيوبت نضيفه يجعل متوسّط مربّع الميل نصف ما كان. وهذه هي الهضاب الجرداء (\en{barren plateaus}). ومع $n=50$ يكون الميل نحو $2^{-25}=3\times10^{-8}$. ولكي نراه فوق خطأ القياس $1/\sqrt M$ نحتاج إلى $M\approx2^{50}\approx10^{15}$. وهو العدد نفسه الذي هربنا منه في المحاضرة 28: كان عدد السعات، فصار عدد القياسات.
+\mean{الدارة الطويلة العشوائيّة توزّع الحالة على كلّ السعات. فكلّ متوسّط يجمع أعدادًا كثيرة، نصفها موجب ونصفها سالب، ويلغي بعضها بعضًا أينما وقفنا على السطح.}
+
+\textbf{مخارج، وسؤال صعب.} الشكل \ref{fig:plateau}(\en{b}) يبيّن المخرج الأوّل: دارة قصيرة مع مقيس على كيوبتين متجاورين. والثاني زوايا لها معنى فيزيائيّ، نبدؤها قريبًا من الجواب، كما فعلنا مع الهيدروجين. لكنّ سيريزو وزملاءه لاحظوا أنّ البراهين على وجود الميل تستعمل بنية بسيطة في الدارة، وأنّ هذه البنية نفسها تسمح للحاسوب العاديّ، في حالات كثيرة معروفة، بأن يحسب النتيجة، أحيانًا بعد قياسات أوّليّة من الآلة الكمّيّة \cite{cerezo2025}. وهذه ملاحظة عن الحالات المعروفة، لا برهان على كلّ الحالات. وفي المراجعة \cite{larocca2025} تفصيل المخارج.
+\nextstep{نترك البحث، ونسأل كيف نأخذ من الآلة نفسها نتيجة أفضل.}
+
+\section{الخطوة السابعة: نستكمل إلى ضجيج صفر}\label{sec:zne}
+\want{نتيجة أقرب إلى الصحيح، بلا تصحيح للأخطاء.}
+لا نستطيع أن ننقص الضجيج، لكنّنا نستطيع أن نزيده. نشغّل الدارة وخطأ كلّ بوّابة $\lambda e$، حيث $\lambda=1$ هي الآلة كما هي، ثمّ $1.2$، ثمّ $1.6$. ونسمّي المتوسّط المقيس $F(\lambda)$، ونمدّ الخطّ إلى $\lambda=0$. هذا هو الاستكمال إلى ضجيج صفر (\en{zero-noise extrapolation}) \cite{temme2017}، وهو من طرائق تخفيف الأخطاء (\en{error mitigation}).
+
+\textbf{لماذا شكل أسّيّ؟} من \eqref{eq:budget} احتمال ألّا يقع خطأ $\ee^{-\lambda eG}$. فإذا كانت المرّات التي وقع فيها خطأ تعطي متوسّطًا قريبًا من الصفر، كان $F(\lambda)\approx F(0)\,\ee^{-\alpha\lambda}$. هذا نموذج، لا مبرهنة. ولهذا نختبره.
+
+\textbf{اختبار.} نأخذ صفًّا من ستّة لفّات من المحاضرة 28، مع $J=1$ و$B=0.5$، وخطأ $e=0.02$ لكلّ بوّابة من عشر في الخطوة:
+\begin{center}\begin{tabular}{@{}rcccccc@{}}\toprule
+$t$ (عدد البوّابات) & $F(1)$ & $F(1.2)$ & $F(1.6)$ & خطّ مستقيم & أسّيّ & بلا ضجيج\\\midrule
+$1\ (50)$ & $0.540$ & $0.500$ & $0.429$ & $0.722$ & $0.791$ & $0.796$\\
+$2.4\ (120)$ & $0.265$ & $0.220$ & $0.153$ & $0.447$ & $0.665$ & $0.729$\\\bottomrule
+\end{tabular}\end{center}
+\fig{.50}{mitigate}{صفّ من ستّة لفّات على آلة خطؤها $e=0.02$. (\en{a}) عند $t=1$: النقاط ما تعطيه الآلة، والخطّان طريقتان للمدّ إلى الصفر. (\en{b}) مع الزمن: الآلة، والنتيجة بعد المدّ الأسّيّ، والحركة المضبوطة من معادلة شرودنغر.}{fig:mitigate}
+في المثال الأوّل يقع خطأ في معظم المرّات، ومع ذلك وصلنا إلى $0.791$، والصحيح $0.796$. وفي الثاني يبقى فرق $0.06$: كلّما طالت الدارة ساء الاستكمال.
+
+\textbf{الكلفة.} ليكن لكلّ نقطة خطأ إحصائيّ $\Delta$. المدّ يجمع لوغاريتمات النقاط بأوزان $w_i$ من طريقة المربّعات الصغرى، وهي هنا $2.14$ و$0.79$ و$-1.93$، ومجموعها $1$. فخطأ النتيجة
+\begin{equation}
+\Delta_0=\Delta\,F(0)\sqrt{\sum_i\frac{w_i^2}{F(\lambda_i)^2}}\approx4.9\,\Delta.\label{eq:cost}
+\end{equation}
+ومن المبرهنة \ref{thm:shots} نحتاج إلى $4.9^2\approx24$ ضعفًا من القياسات عند كلّ نقطة. وعند $t=2.4$ يصير العامل $10.3$، والقياسات نحو $105$ أضعاف.
+\mean{النقاط كلّها في جهة واحدة من الصفر. فخطأ صغير في كلّ نقطة يحرّك الطرف البعيد من الخطّ كثيرًا. وحين تضعف الإشارة $F(\lambda)$ يكبر الخطأ أكثر.}
+
+\textbf{على آلة حقيقيّة.} طبّق باحثو \en{IBM} هذه الفكرة عام 2023 على $127$ كيوبتًا، في دارة فيها $60$ طبقة و$2880$ بوّابة نفي مشروط \cite{kim2023}. في الحالات التي نعرف جوابها كانت النتيجة قريبة من الصحيح، وفي الحالات الأصعب لم تلحق بها طرائق عاديّة جرّبها الباحثون. ثمّ نشر تيندال وزملاؤه بعد أسابيع حسابًا للمقادير نفسها على حاسوب محمول، في ثوان لبعضها ودقائق لبعضها، وبدقّة أعلى \cite{tindall2024}. فالتجربة أعطت نتائج صحيحة لدارة بهذا الطول، لكنّها لم تثبت أنّ الحاسوب العاديّ عاجز.
+\nextstep{نجمع ما تعلّمناه في حساب صادق.}
+
+\section{الخطوة الثامنة: ماذا تستطيع آلات اليوم؟}\label{sec:honest}
+\want{ثلاثة أسئلة نسألها لكلّ ادّعاء.}
+تستطيع أن تنفّذ دارات فيها آلاف البوّابات، وأن تعطي متوسّطات قريبة من الصحيح. ولم يثبت أحد بعد أنّ البحث بالزوايا يغلب أفضل حساب عاديّ في مسألة نحتاج إليها. وأمامه ثلاث عقبات، كلّها تكبر مع حجم المسألة. ومنها ثلاثة أسئلة:
+\begin{enumerate}
+\item كم بوّابة؟ نقارن $G$ بالعدد $1/e$ (المعادلة \ref{eq:budget}).
+\item كم قياسًا؟ نقارن $\bigl(\sum|g_i|\bigr)^2/\Delta^2$ بسرعة الآلة (المعادلة \ref{eq:total}).
+\item من أين يبدأ البحث؟ إذا بدأ من زوايا عشوائيّة في دارة طويلة، فلا ميل (المعادلة \ref{eq:bp}).
+\end{enumerate}
+والعمل مستمرّ. في تجربة حديثة اقترح $77$ كيوبتًا المواضع الممكنة للإلكترونات في جزيء من الحديد والكبريت، ثمّ حلّ حاسوب فائق المسألة داخل هذه المواضع وحدها \cite{robledo2025}. هنا لا تُقاس الطاقة على الآلة الكمّيّة أصلًا، فلا نحتاج إلى قياسات \eqref{eq:total}. لكنّ أفضل الطرائق العاديّة لا تزال هي المرجع الذي نقارن به.
+
+\section{ثلاث أفكار، وسجلّ الديون}\label{sec:debts}
+\subsection{ما نريد أن يبقى}
+\begin{enumerate}
+\item متوسّط الطاقة لا ينزل تحت الطاقة الدنيا. معناه الفيزيائيّ: كلّ حالة طاقتها أقلّ، أقرب إلى الجواب، فنستطيع أن نبحث.
+\item البحث على الآلة نفسها يصلح الخطأ الثابت. معناه الفيزيائيّ: زاوية أخرى تعوّض الدوران الزائد. أمّا الخطأ العشوائيّ فلا تعوّضه زاوية.
+\item في دارة طويلة عشوائيّة يختفي الميل. معناه الفيزيائيّ: الحالة موزّعة على كلّ السعات، فلا يرى قياس واحد أثر زاوية واحدة.
+\end{enumerate}
+\subsection{سجلّ الديون}
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{10.4cm}r@{}}\toprule & ما استعملناه بلا برهان & يُسدّد في\\\midrule
+1 & متى نقول إنّ الحاسوب الكمّيّ تفوّق؟ & المحاضرة 30\\
+2 & كيف نحسب على حالة محميّة؟ (المحاضرة 24) & المحاضرة 31\\\bottomrule\end{tabular}\end{center}
+\subsection{أوراق اليوم، وما نقرؤه في كلّ ورقة}
+\begin{enumerate}
+\item أومالي وزملاؤه 2016 \cite{omalley2016}: الطريقتان على رقاقة واحدة، وجدول الأعداد $g$ لكلّ مسافة.
+\item ماكلين وزملاؤه 2018 \cite{mcclean2018}: لماذا يختفي الميل في الدارات العشوائيّة.
+\item كيم وزملاؤه 2023 \cite{kim2023}: الاستكمال إلى ضجيج صفر على 127 كيوبتًا.
+\end{enumerate}
+
+\section{المسائل}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textit{ميزانيّة البوّابات.} خطأ البوّابة على كيوبتين $e=5\times10^{-4}$. (أ) كم بوّابة ننفّذ إذا أردنا $P\ge0.1$؟ (ب) عندنا $100$ كيوبت، وفي كلّ طبقة $50$ بوّابة. كم طبقة؟ (ج) ماذا يتغيّر إذا صار الخطأ نصف ما كان؟ وإذا صارت الكيوبتات $200$؟
+\item \textit{المبدأ التغيّريّ.} كيوبت واحد، و$H=X+Z$، والحالة $\cos\theta\ket0+\sin\theta\ket1$. (أ) احسب $E(\theta)$ وأصغر قيمة لها. (ب) احسب $E$ عند $\theta=90^\circ$. (ج) ماذا تقول \eqref{eq:fid} عن الحالة في (ب)؟ قارن بالقيمة المضبوطة.
+\item \textit{وادي الهيدروجين.} من الأعداد $g$ عند $R=0.75$: (أ) احسب $a$ و$b$ و$c$. (ب) احسب $E_0$ و$\theta^*$. (ج) كم تخطئ الطاقة إذا بقينا عند $\ket{01}$؟ وكم مرّة هذا أكبر من الدقّة المطلوبة؟
+\item \textit{خطأ ثابت وخطأ عشوائيّ.} (أ) تدير الرقاقة أكثر ممّا نطلب بمقدار $\delta_0=0.05$. ما خطأ الطاقة بزاوية الورق؟ وبعد البحث؟ (ب) ما أكبر $\delta_0$ يبقى معه خطأ زاوية الورق تحت $1.6\times10^{-3}$؟ (ج) ما أكبر $q$ في \eqref{eq:lift} لهذه الدقّة؟
+\item \textit{عدد القياسات.} لجزيء الماء $\sum|g_i|\approx36$ هارتري. (أ) كم قياسًا لخطأ $10^{-3}$؟ (ب) كم يستغرق هذا بعشرة آلاف قياس في الثانية؟ (ج) وكم يستغرق إذا أردنا خطأ $10^{-4}$؟
+\item \textit{طبقة واحدة.} بيان بلا مثلّثات، لكلّ رأس فيه أربعة جيران. (أ) ما أفضل $\gamma$ و$\beta$؟ (ب) ما متوسّط كلّ خطّ؟ (ج) في بيان من $24$ رأسًا و$36$ خطًّا، وخطأ البوّابة $e=0.005$، كم طبقة ننفّذ قبل أن يصير $G=1/e$؟
+\item \textit{ميل صغير.} (أ) من \eqref{eq:bp}، ما أكبر ميل نتوقّعه مع $n=30$؟ (ب) كم قياسًا نحتاج لنراه؟ (ج) وكم سنة نحتاج مع $n=50$، بمليون قياس في الثانية؟
+\item \textit{الاستكمال.} قسنا $F(1)=0.54$ و$F(1.6)=0.43$. (أ) استكمل إلى الصفر بخطّ مستقيم، ثمّ بشكل أسّيّ. (ب) خطأ كلّ نقطة $0.01$. ما خطأ النتيجة الأسّيّة؟ (ج) كم ضعفًا من القياسات نحتاج ليعود الخطأ إلى $0.01$؟
+\end{enumerate}
+
+\section{حلول المسائل}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item (أ) من $\ee^{-eG}\ge0.1$ نجد $G\le\frac{\ln10}{e}=4605$. (ب) $4605/50=92$ طبقة. (ج) نصف الخطأ يعطي ضعف البوّابات: $184$ طبقة. أمّا $200$ كيوبت ففي طبقتها $100$ بوّابة، فتبقى $46$ طبقة فقط.
+\item (أ) $E=\cos2\theta+\sin2\theta=\sqrt2\cos(2\theta-45^\circ)$. أصغر قيمة $-\sqrt2$، عند $2\theta=225^\circ$، أي $\theta=112.5^\circ$. (ب) $E=-1$. (ج) $E_0=-\sqrt2$ و$E_1=\sqrt2$، فنجد $1-|c_0|^2\le\frac{\sqrt2-1}{2\sqrt2}=0.146$. والقيمة المضبوطة $\sin^2(22.5^\circ)=0.146$. فالحدّ هنا مساواة، لأنّ للكيوبت طاقتين فقط.
+\item (أ) $a=0.2252-0.4347-0.3435-0.5716=-1.1246$، و$b=0.2252+0.4347+0.3435-0.5716=0.4318$، و$c=0.1820$. (ب) $r=\sqrt{0.7782^2+0.1820^2}=0.7992$، و$E_0=-0.3464-0.7992=-1.1456$. و$\tan2\theta^*=-0.1820/0.7782=-0.2339$، فنجد $\theta^*=-0.115$. (ج) $a-E_0=0.0210$ هارتري، وهو أكبر من $1.6\times10^{-3}$ بثلاث عشرة مرّة.
+\item (أ) $2r\sin^2\delta_0=1.598\times0.0025=0.0040$ هارتري. وبعد البحث صفر. (ب) $\delta_0=\sqrt{0.0016/1.598}=0.032$، أي $1.8^\circ$. (ج) $q\le\frac{0.0016}{0.2252+1.1456}=1.2\times10^{-3}$.
+\item (أ) $36^2/10^{-6}=1.3\times10^9$. (ب) $1.3\times10^5$ ثانية، أي يوم ونصف، لزاوية واحدة. (ج) مئة ضعف: $150$ يومًا.
+\item (أ) $\tan\gamma=\frac1{\sqrt3}$، أي $\gamma=30^\circ$، و$\beta=\frac\pi8=22.5^\circ$. (ب) $\frac12+\frac14\left(\frac34\right)^{3/2}=0.662$. (ج) في الطبقة $72$ بوّابة، و$1/e=200$، فالجواب طبقتان، ويبقى مكان لأقلّ من طبقة ثالثة.
+\item (أ) الجذر التربيعيّ لمتوسّط المربّع $\frac1{\sqrt{2^{30}+1}}=3.1\times10^{-5}$ على الأكثر. (ب) من $1/\sqrt M\approx3.1\times10^{-5}$ نجد $M\approx2^{30}\approx10^9$. (ج) $2^{50}/10^6=1.1\times10^9$ ثانية، أي نحو $36$ سنة، لميل واحد.
+\item (أ) الميل $\frac{0.43-0.54}{0.6}=-0.183$، فالخطّ المستقيم يعطي $0.723$. والأسّيّ: $\alpha=\frac{\ln(0.54/0.43)}{0.6}=0.380$، فالنتيجة $0.54\,\ee^{0.380}=0.789$. (ب) $\ln F(0)=\frac{1.6\ln F(1)-\ln F(1.6)}{0.6}$. فالخطأ النسبيّ $\frac1{0.6}\sqrt{\left(\frac{1.6}{0.54}\right)^2+\left(\frac1{0.43}\right)^2}\times0.01=0.063$، والخطأ $0.789\times0.063=0.050$. (ج) خمسة أضعاف الخطأ تحتاج إلى $25$ ضعفًا من القياسات.
+\end{enumerate}
+
+% glossary: made by engine/terms.py
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\footnotesize\begin{thebibliography}{99}
+\bibitem{omalley2016} P. J. J. O'Malley et al., \emph{Scalable quantum simulation of molecular energies}, \href{https://doi.org/10.1103/PhysRevX.6.031007}{Phys. Rev. X 6, 031007 (2016)}, \href{https://arxiv.org/abs/1512.06860}{arXiv:1512.06860}.
+\bibitem{preskill2018} J. Preskill, \emph{Quantum computing in the NISQ era and beyond}, \href{https://doi.org/10.22331/q-2018-08-06-79}{Quantum 2, 79 (2018)}.
+\bibitem{peruzzo2014} A. Peruzzo et al., \emph{A variational eigenvalue solver on a photonic quantum processor}, \href{https://doi.org/10.1038/ncomms5213}{Nat. Commun. 5, 4213 (2014)}.
+\bibitem{wecker2015} D. Wecker, M. B. Hastings, M. Troyer, \emph{Progress towards practical quantum variational algorithms}, \href{https://doi.org/10.1103/PhysRevA.92.042303}{Phys. Rev. A 92, 042303 (2015)}, \href{https://arxiv.org/abs/1507.08969}{arXiv:1507.08969}.
+\bibitem{farhi2014} E. Farhi, J. Goldstone, S. Gutmann, \emph{A quantum approximate optimization algorithm}, \href{https://arxiv.org/abs/1411.4028}{arXiv:1411.4028 (2014)}.
+\bibitem{wang2018} Z. Wang, S. Hadfield, Z. Jiang, E. G. Rieffel, \emph{Quantum approximate optimization algorithm for MaxCut: a fermionic view}, \href{https://doi.org/10.1103/PhysRevA.97.022304}{Phys. Rev. A 97, 022304 (2018)}.
+\bibitem{harrigan2021} M. P. Harrigan et al., \emph{Quantum approximate optimization of non-planar graph problems on a planar superconducting processor}, \href{https://doi.org/10.1038/s41567-020-01105-y}{Nat. Phys. 17, 332 (2021)}, \href{https://arxiv.org/abs/2004.04197}{arXiv:2004.04197}.
+\bibitem{franca2021} D. Stilck Fran\c{c}a, R. Garc\'ia-Patr\'on, \emph{Limitations of optimization algorithms on noisy quantum devices}, \href{https://doi.org/10.1038/s41567-021-01356-3}{Nat. Phys. 17, 1221 (2021)}.
+\bibitem{mitarai2018} K. Mitarai, M. Negoro, M. Kitagawa, K. Fujii, \emph{Quantum circuit learning}, \href{https://doi.org/10.1103/PhysRevA.98.032309}{Phys. Rev. A 98, 032309 (2018)}.
+\bibitem{mcclean2018} J. R. McClean, S. Boixo, V. N. Smelyanskiy, R. Babbush, H. Neven, \emph{Barren plateaus in quantum neural network training landscapes}, \href{https://doi.org/10.1038/s41467-018-07090-4}{Nat. Commun. 9, 4812 (2018)}, \href{https://arxiv.org/abs/1803.11173}{arXiv:1803.11173}.
+\bibitem{cerezo2025} M. Cerezo et al., \emph{Does provable absence of barren plateaus imply classical simulability?}, \href{https://doi.org/10.1038/s41467-025-63099-6}{Nat. Commun. 16, 7907 (2025)}, \href{https://arxiv.org/abs/2312.09121}{arXiv:2312.09121}.
+\bibitem{larocca2025} M. Larocca et al., \emph{Barren plateaus in variational quantum computing}, \href{https://doi.org/10.1038/s42254-025-00813-9}{Nat. Rev. Phys. 7, 174 (2025)}, \href{https://arxiv.org/abs/2405.00781}{arXiv:2405.00781}.
+\bibitem{temme2017} K. Temme, S. Bravyi, J. M. Gambetta, \emph{Error mitigation for short-depth quantum circuits}, \href{https://doi.org/10.1103/PhysRevLett.119.180509}{Phys. Rev. Lett. 119, 180509 (2017)}.
+\bibitem{kim2023} Y. Kim et al., \emph{Evidence for the utility of quantum computing before fault tolerance}, \href{https://doi.org/10.1038/s41586-023-06096-3}{Nature 618, 500 (2023)}.
+\bibitem{tindall2024} J. Tindall, M. Fishman, E. M. Stoudenmire, D. Sels, \emph{Efficient tensor network simulation of IBM's Eagle kicked Ising experiment}, \href{https://doi.org/10.1103/PRXQuantum.5.010308}{PRX Quantum 5, 010308 (2024)}, \href{https://arxiv.org/abs/2306.14887}{arXiv:2306.14887}.
+\bibitem{robledo2025} J. Robledo-Moreno et al., \emph{Chemistry beyond the scale of exact diagonalization on a quantum-centric supercomputer}, \href{https://doi.org/10.1126/sciadv.adu9991}{Sci. Adv. 11, eadu9991 (2025)}, \href{https://arxiv.org/abs/2405.05068}{arXiv:2405.05068}.
+\end{thebibliography}\end{english}\endgroup
+\end{document}

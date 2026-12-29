@@ -156,7 +156,7 @@ def mitigate():
         cur[str(g)] = row
     L = np.array(G[1:]); Y = np.array([[r[1] for r in cur[str(g)]] for g in G[1:]]); lin = [float(np.polyval(np.polyfit(L, y, 1), 0)) for y in Y.T]; ex = [float(np.sign(y[0]) * np.exp(np.polyval(np.polyfit(L, np.log(np.abs(y)), 1), 0))) for y in Y.T]
     w = np.linalg.pinv(np.vander(L, 2))[1]; exact = [float((np.abs((V * np.exp(-1j * e * s * d)) @ V.conj().T[:, 0]) ** 2) @ m) for s in range(13)]
-    return {'curves': cur, 'linear': [[r[0], y] for r, y in zip(cur['1'], lin)], 'exponential': [[r[0], y] for r, y in zip(cur['1'], ex)], 'schroedinger': [[s * d, y] for s, y in enumerate(exact)], 'gates': 2 * (N - 1), 'e': e0, 'weights': w.tolist(), 'spread': float(np.sqrt(np.sum(w ** 2)))}
+    return {'curves': cur, 'linear': [[r[0], y] for r, y in zip(cur['1'], lin)], 'exponential': [[r[0], y] for r, y in zip(cur['1'], ex)], 'schroedinger': [[s * d, y] for s, y in enumerate(exact)], 'gates': 2 * (N - 1), 'e': e0, 'weights': w.tolist(), 'spread': float(np.sqrt(np.sum(w ** 2))), 'spread_exp': [float(ex[s] * np.sqrt(np.sum((w / Y[:, s]) ** 2))) for s in range(13)]}
 
 
 if __name__ == '__main__':
