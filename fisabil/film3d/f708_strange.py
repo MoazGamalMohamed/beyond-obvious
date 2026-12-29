@@ -379,9 +379,13 @@ def s_food(S, T):
     gs = K.pbr("fmg", (.45, .85, .10), .9, sss=.4, alpha=.5, emit=(.4, .8, .05), es=.25)
     GS = [K.prim("ico_sphere", "g", gs, None, subdivisions=3, radius=.09) for _ in range(12)]
     TH = K.empty("th", (.93, .15, 1.13))
-    TH.rotation_euler = (1.2, .5, 0)
-    K.tube("t", [(0, 0, 0), (0, 0, .15), (0, 0, .34)], .022, K.pbr("thg", (.92, .96, 1), .05, coat=1.), TH)
-    K.prim("uv_sphere", "t", K.pbr("rdk", (.90, .03, .03), .5, emit=(1, .05, .03), es=.5), TH, loc=(0, 0, .36), scale=(.035, .035, .045))
+    TH.rotation_euler = (.30, 1.0, 0)
+    K.prim("cube", "t", K.pbr("thg", (.93, .84, .62), .35, coat=.6), TH, loc=(0, 0, .27), scale=(.075, .014, .19), bevel=.03, size=2)   # a wide wall thermometer with marks: a thin white stick reads as a cigarette
+    rd = K.pbr("rdk", (.85, .05, .03), .4, coat=.6)
+    K.prim("cube", "t", rd, TH, loc=(0, -.018, .25), scale=(.013, .006, .13), size=2)
+    K.prim("uv_sphere", "t", rd, TH, loc=(0, -.015, .12), scale=(.036, .02, .036))
+    for j in range(6):
+        K.prim("cube", "t", K.pbr("tkk", (.05, .10, .10), .6), TH, loc=(.045, -.017, .19 + .045 * j), scale=(.018, .004, .004), size=2)
     b = O.burghi()
 
     def anim(t, lt, u):
@@ -538,12 +542,16 @@ def s_meal(S, T):
     sp = K.pbr("sup2", ICE, .1, coat=1., emit=ICE, es=1.3)
     for i in range(5):
         x = -1.9 + .95 * i
-        E, ey, m = trunk((x, 1.02, 0), .60, 3.9, 11. + i, True)
+        E, ey, m = trunk((x, 1.02, 0), .60, 3.0, 11. + i, True)
         E.scale = (.52,) * 3
         c = O.LEAF[i] if i % 2 else (.10, .34, .10)
         g = K.pbr("tpf%d" % i, c, .85, bump=.6, bscale=14)
-        for j in range(5):
-            K.prim("ico_sphere", "g", g, E, loc=(.45 * math.cos(j * 1.26), .45 * math.sin(j * 1.26), 2.7 + .25 * (j % 2)), subdivisions=4, radius=.62)
+        rq = random.Random(40 + i)                                              # a bushy head of many small tufts that covers the top of the trunk
+        for j in range(46):
+            zf = 1 - 1.55 * (j + .5) / 46
+            an, rr = j * 2.39996, math.sqrt(max(0, 1 - zf * zf))
+            K.prim("ico_sphere", "g", g, E, loc=(.74 * rr * math.cos(an), .74 * rr * math.sin(an), 2.95 + .68 * zf), subdivisions=3, radius=rq.uniform(.19, .29))
+        K.prim("ico_sphere", "g", g, E, loc=(0, 0, 2.95), scale=(1, 1, .92), subdivisions=3, radius=.72)
         K.mesh("n", [(-.42, -.66, 1.0), (.42, -.66, 1.0), (.0, -.86, .42)], [(0, 1, 2)], K.pbr("cre", (.96, .88, .76), .9), E, smooth=False).modifiers.new("t", "SOLIDIFY").thickness = .03
         TR.append((E, ey, m, i))
         B_ = K.empty("bw", (x, .22, .605))
