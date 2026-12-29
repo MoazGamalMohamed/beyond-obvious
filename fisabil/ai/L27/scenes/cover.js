@@ -6,4 +6,4 @@ export function poster(o = {}) { const g = B.g, q = { ...o }, over = f => { g.sa
   ['1e14', '3e14', '1e15'].forEach(k => { const b = Bd[k], c = b.par, P = []; for (let i = 0; i <= 80; i++) { const x = LG(b.N[0]) - .08 + (LG(b.N[5]) - LG(b.N[0]) + .16) * i / 80; P.push([X(x), Y(c[0] * x * x + c[1] * x + c[2])]); } line(P, { c: BC[k], w: 12 });
     const x = X(b.logN_opt), y = Y(b.L_opt); poly([[x, y - 26], [x + 26, y], [x, y + 26], [x - 26, y]], BC[k]); });
   const v = ['1e14', '3e14', '1e15'].map(k => [X(Bd[k].logN_opt), Y(Bd[k].L_opt)]); line(v, { c: QU, w: 6 });
-  if (!q.bare) over(() => { put(A`قوانين التدريج`, 960, 900, 150, { al: 'c', p: 1, c: K.y }); }); }
+  if (!q.bare) over(() => { put(A`قوانين التدريج`, 960, 900, 230, { al: 'c', p: 1, c: K.y }); }); }
