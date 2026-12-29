@@ -1,0 +1,36 @@
+% sketch.tex: the four drawings of the notes of Lecture 28 (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K},gb/.style={draw=#1,fill=white,minimum size=.62cm,inner sep=1pt,rounded corners=1.5pt}}
+\newcommand{\cx}[3]{\draw[K] (#1,#2) -- (#1,#3); \fill[K] (#1,#2) circle (.075); \draw[K] (#1,#3) circle (.17); \draw[K] (#1-.17,#3) -- (#1+.17,#3); \draw[K] (#1,#3-.17) -- (#1,#3+.17);}
+\begin{document}
+% 1 the term of two neighbours from gates
+\begin{tikzpicture}
+\foreach \y/\n in {0/1,-1.2/2} {\draw[K!70] (0,\y) -- (5.2,\y); \node[left] at (0,\y) {$\n$};}
+\cx{1.1}{0}{-1.2}\cx{4.1}{0}{-1.2}\node[gb=O,minimum width=1.7cm] at (2.6,-1.2) {$R_z(-2Jt)$};
+\node[right] at (5.4,-.6) {$=\;e^{\,iJt\,Z_1Z_2}$};
+\end{tikzpicture}
+% 2 one simple step on five spins
+\begin{tikzpicture}
+\foreach \j in {1,...,5} {\draw[K!70] (0,-\j) -- (8.1,-\j); \node[left] at (0,-\j) {$\j$}; \node[gb=B,minimum width=1.75cm] at (6.85,-\j) {$R_x(-2B\delta)$};}
+\foreach \x/\a/\b in {.35/1/2,.35/3/4,3.05/2/3,3.05/4/5} {\cx{\x}{-\a}{-\b}\cx{\x+2.2}{-\a}{-\b}\node[gb=O,minimum width=1.6cm,font=\footnotesize] at (\x+1.1,-\b) {$R_z(-2J\delta)$};}
+\end{tikzpicture}
+% 3 a hop over other places and its string of Z
+\begin{tikzpicture}
+\foreach \j in {1,...,5} {\draw[K!60] (\j*1.3,0) circle (.36); \node[below] at (\j*1.3,-.5) {$\j$};}
+\foreach \j in {2,4} \fill[B!75] (\j*1.3,0) circle (.27);
+\fill[O] (1.3,0) circle (.27); \draw[->,O] (1.4,.45) to[out=60,in=120] (6.4,.45);
+\foreach \j in {2,3,4} \node[gb=G] at (\j*1.3,-1.55) {$Z_{\j}$};
+\node at (3.9,1.95) {$(-1)(-1)=+1$};
+\end{tikzpicture}
+% 4 the echo: forward, flip, backward
+\begin{tikzpicture}
+\foreach \j in {1,...,5} \draw[K!70] (0,-.62*\j) -- (7.4,-.62*\j);
+\node[left] at (0,-.62) {spin $1$ in $|0\rangle$}; \node[left] at (0,-2.17) {the others at random};
+\draw[O,fill=white,rounded corners=2pt] (.6,-.3) rectangle (2.6,-3.42); \node at (1.6,-1.86) {$e^{-iHt}$};
+\draw[B,fill=white,rounded corners=2pt] (4.6,-.3) rectangle (6.6,-3.42); \node at (5.6,-1.86) {$e^{+iHt}$};
+\node[gb=G] at (3.6,-2.48) {$X_r$}; \node[right] at (7.4,-.62) {measure $Z_1$: mean $F_r(t)$};
+\end{tikzpicture}
+\end{document}

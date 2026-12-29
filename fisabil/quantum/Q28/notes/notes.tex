@@ -1,0 +1,377 @@
+% notes.tex: written notes of Lecture 28 (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/nature.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الحوسبة الكمّيّة، المحاضرة 28}}\fancyhead[L]{\small\textarabic{محاكاة الطبيعة}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\md}[1]{\ (\mathrm{mod}\ #1)}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries محاكاة الطبيعة}\\[7pt]{\large الحوسبة الكمّيّة (\en{Quantum computing})، المحاضرة 28: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+رأينا خوارزميّات لتحليل الأعداد وللبحث، ثمّ رأينا كيف نحمي الكيوبتات. واليوم نعود إلى الفكرة التي بدأ منها كلّ هذا: أن نستعمل نظامًا كمّيًّا نتحكّم به، لنعرف ما يفعله نظام كمّيّ آخر. واسمها المحاكاة الكمّيّة (\en{quantum simulation}).
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.1cm}>{\raggedleft\arraybackslash}p{6.9cm}>{\raggedleft\arraybackslash}p{3.5cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+0 & كيف يصير الصدى مسافة؟ & وضعنا اللغز من تجربة على جزيء & كيف نحسب حركة النوى؟\\
+1 & لماذا يعجز الحاسوب العاديّ؟ & حالة $N$ من اللفّات المغزليّة تحتاج إلى $2^N$ من السعات & ما النظام الذي نحاكيه؟\\
+2 & ما أبسط نموذج؟ & نموذج إيزينغ في مجال مستعرض (المعادلة \ref{eq:ising}) & كيف نصنع كلّ حدّ؟\\
+3 & كيف يصير الحدّ بوّابة؟ & نفي مشروط، ثمّ دوران، ثمّ نفي مشروط (المبرهنة \ref{thm:gate}) & الحدود لا تتبادل\\
+4 & كيف نجمع الحدود؟ & خطوات صغيرة، والخطأ $\frac{t^2}{2m}\|[A,C]\|$ على الأكثر (المبرهنة \ref{thm:trotter}) & كم بوّابة؟\\
+5 & كم بوّابة نحتاج؟ & عدد البوّابات يكبر مثل قوّة من $N$، لا مثل $2^N$ & وماذا عن الإلكترونات؟\\
+6 & من أين نأتي بالإشارة؟ & سلسلة من $Z$ (المبرهنة \ref{thm:jw}) & كيف نقرأ شيئًا مفيدًا؟\\
+7 & كيف يقيس الصدى مسافة؟ & الأثر ينتشر بسرعة ثابتة تقريبًا & متى نثق بالنتيجة؟\\
+8 & ما الذي لا تعطيه المحاكاة؟ & القراءة، والبداية، وأخطاء البوّابات & متى يتفوّق الحاسوب الكمّيّ؟ (المحاضرة 30)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: بوّابة النفي المشروط (المحاضرة 5)، والدوران على كرة بلوخ (المحاضرة 2)، وتقدير الطور (المحاضرة 16)، وعكس الحساب (المحاضرة 18).
+
+\textbf{الرموز.} $N$ عدد اللفّات المغزليّة، وهو عدد الكيوبتات. و$H$ الهاملتونيّ (\en{Hamiltonian}). و$t$ الزمن، ونختار وحدات يكون فيها ثابت بلانك المخفّض $\hbar=1$. و$J$ طاقة الاقتران بين جارين، وفي نموذج هابرد طاقة القفز. و$B$ شدّة المجال المستعرض، مكتوبة بوحدة الطاقة. و$m$ عدد الخطوات، و$\delta=t/m$ طول الخطوة. و$A$ و$C$ الحدّان اللذان نقسم إليهما $-\ii H$. و$[A,C]=AC-CA$ المبدّل (\en{commutator}). و$\|M\|$ معيار المصفوفة: أكبر عدد تضرب به طول متّجه. و$U$ طاقة التنافر في نموذج هابرد. و$F_r(t)$ الصدى حين نقلب اللفّ الذي يبعد $r$ مواضع.
+
+\section{لغز: صدى يقيس مسافة}\label{sec:puzzle}
+\want{أن نفهم كيف يعطي الصدى مسافة بين نواتين.}
+وضع باحثون في بيركلي جزيء التولوين (\en{toluene}) في بلّورة سائلة وفي مجال مغناطيسيّ شدّته $11.7$ تسلا \cite{google2025molecule}. في الجزيء تسع نوى لها لفّ مغزليّ نصف: نواة كربون-13 واحدة، وثماني نوى هيدروجين. بدؤوا من نواة الكربون، وتركوا أثرها ينتشر إلى جاراتها. ثمّ عكسوا الحركة بنبضات، فعاد الأثر: هذا هو الصدى (\en{echo}). وحين حرّكوا الطرف البعيد من الجزيء قبل العودة، ضعف الصدى. ومن مقدار ضعفه وجدوا المسافة بين نواتي هيدروجين متجاورتين في الحلقة.
+
+\textbf{اللغز.} لنحوّل الصدى إلى مسافة، يجب أن نحسب ما تفعله النوى معًا. مع تسع نوى يكفي أيّ حاسوب. ومع خمسين لا تكفي ذاكرة أكبر حاسوب. ثمّ حسب باحثو غوغل الصدى نفسه بتسعة كيوبتات. فكيف نجعل الكيوبت يتصرّف مثل نواة؟
+
+\section{الخطوة الأولى: لماذا يعجز الحاسوب العاديّ؟}\label{sec:memory}
+\want{أن نعدّ الأعداد التي نحتاج إليها لنكتب حالة.}
+للفّ مغزليّ واحد سعتان. وكلّ لفّ نضيفه يضاعف عدد الاحتمالات، فحالة $N$ من اللفّات فيها $2^N$ من السعات. وكلّ سعة عدد عقديّ، نكتبه في 16 بايتًا:
+\begin{center}\begin{tabular}{@{}rcccc@{}}\toprule
+$N$ & $9$ & $30$ & $50$ & $100$\\\midrule
+عدد السعات $2^N$ & $512$ & $1.1\times10^9$ & $1.1\times10^{15}$ & $1.3\times10^{30}$\\
+الذاكرة بالبايت & $8.2\times10^3$ & $1.7\times10^{10}$ & $1.8\times10^{16}$ & $2.0\times10^{31}$\\\bottomrule
+\end{tabular}\end{center}
+في جسم الإنسان نحو $7\times10^{27}$ ذرّة. فعدد السعات لمئة لفّ أكبر من عدد الذرّات في أجسام مئة إنسان، وهو $7\times10^{29}$.
+
+\textbf{فكرة فاينمان.} كتب ريتشارد فاينمان عام 1982 أنّ الطبيعة كمّيّة، فمن يريد أن يحاكيها فليصنع المحاكاة من شيء كمّيّ \cite{feynman1982}. لا نكتب السعات في جدول، بل نضعها في نظام كمّيّ آخر نتحكّم به. فلخمسين نواة يكفي خمسون كيوبتًا.
+\mean{الجدول يكتب كلّ احتمال وحده. أمّا النظام الكمّيّ فيحمل الاحتمالات كلّها معًا، لأنّ هذا ما تفعله الحالة نفسها.}
+\nextstep{نختار نظامًا نكتبه في سطر واحد.}
+
+\section{الخطوة الثانية: نموذج إيزينغ}\label{sec:ising}
+\want{نموذجًا بسيطًا فيه اقتران وفيه حركة.}
+نضع $N$ من اللفّات المغزليّة في صفّ. الحالة $\ket0$ إلى الأعلى، والحالة $\ket1$ إلى الأسفل. والهاملتونيّ
+\begin{equation}
+H=-J\sum_{j=1}^{N-1}Z_jZ_{j+1}-B\sum_{j=1}^{N}X_j.\label{eq:ising}
+\end{equation}
+\begin{itemize}
+\item $-JZ_jZ_{j+1}$: طاقته $-J$ إذا كان الجاران في الاتّجاه نفسه، و$+J$ إذا اختلفا. فالجاران يفضّلان أن يتّفقا.
+\item $-BX_j$: مجال مغناطيسيّ مستعرض (\en{transverse field})، أي عموديّ على اتّجاه $z$. و$X$ يقلب $\ket0$ و$\ket1$، فالمجال يقلب اللفّ شيئًا فشيئًا.
+\end{itemize}
+اسم هذا النموذج: نموذج إيزينغ في مجال مستعرض (\en{transverse-field Ising model}). ومن معادلة شرودنغر $\ii\frac{\dd}{\dd t}\ket{\psi}=H\ket{\psi}$ نجد الحركة:
+\begin{equation}
+\ket{\psi(t)}=\ee^{-\ii Ht}\ket{\psi(0)}.\label{eq:motion}
+\end{equation}
+\textbf{حالة سهلة للاختبار.} إذا كان $B=0$ وبدأنا من $\ket{00\cdots0}$، فإنّ $\ket{\psi(t)}=\ee^{\ii J(N-1)t}\ket{00\cdots0}$: طور مشترك لا يغيّر شيئًا نقيسه.
+\mean{الحركة تأتي من الحدّين معًا: واحد يقلب، وواحد يربط الجار بجاره. ولو كان عندنا المجال وحده، لدار كلّ لفّ وحده، وبقيت الحالة بلا تشابك.}
+\nextstep{نصنع أثر كلّ حدّ بالبوّابات.}
+
+\section{الخطوة الثالثة: كلّ حدّ بوّابة}\label{sec:gate}
+\want{دارة تعطي $\ee^{\ii BtX}$، ودارة تعطي $\ee^{\ii JtZ_1Z_2}$.}
+حدّ المجال سهل. الدوران حول المحور $x$ بزاوية $\theta$ هو $R_x(\theta)=\ee^{-\ii\theta X/2}$. فنجد $\ee^{\ii BtX}=R_x(-2Bt)$، وهي بوّابة على كيوبت واحد. أمّا حدّ الجارين فنكتبه بثلاث بوّابات.
+\begin{thm}[حدّ الجارين]\label{thm:gate}
+لتكن $\mathrm{CNOT}$ بوّابة النفي المشروط، والتحكّم من الكيوبت الأوّل. عندئذ
+\begin{equation}
+\ee^{\ii JtZ_1Z_2}=\mathrm{CNOT}\;\bigl(\ee^{\ii JtZ_2}\bigr)\;\mathrm{CNOT}=\mathrm{CNOT}\;R_z^{(2)}(-2Jt)\;\mathrm{CNOT}.\label{eq:zz}
+\end{equation}
+\end{thm}
+\begin{proof}
+نبدأ من الحالة $\ket{a,b}$، حيث $a$ و$b$ صفر أو واحد. بعد النفي المشروط الأوّل نجد $\ket{a,a\oplus b}$، والبتّ الثاني يقول هل يختلفان. والدوران يضرب الحالة في $\ee^{\ii Jt(-1)^{a\oplus b}}$. والنفي المشروط الثاني يعيد $\ket{a,b}$. لكنّ $(-1)^{a\oplus b}=(-1)^a(-1)^b$، وهذه قيمة $Z_1Z_2$ في الحالة $\ket{a,b}$. فالطرفان متساويان على كلّ حالة من حالات الأساس، ومن الخطّيّة على كلّ حالة.
+\end{proof}
+\fig{.52}{sketch1}{حدّ الجارين من ثلاث بوّابات.}{fig:gate}
+البوّابة الأخيرة عكس الحساب (\en{uncomputation})، كما في خوارزميّة شور. ولو حذفناها، لبقي في الكيوبت الثاني الجواب عن سؤالنا، بدل اللفّ الذي يمثّله.
+\mean{لا توجد بين الكيوبتين طاقة مثل طاقة النواتين. لكنّ البوّابات تعطيهما الأطوار نفسها، والأطوار هي كلّ ما تصنعه الطاقة في معادلة شرودنغر.}
+\nextstep{في الطبيعة تعمل الحدود كلّها معًا، والحاسوب ينفّذها واحدًا بعد واحد.}
+
+\section{الخطوة الرابعة: خطوات صغيرة}\label{sec:trotter}
+\want{أن نعرف خطأنا حين ننفّذ الحدود واحدًا بعد واحد.}
+نكتب $-\ii H=A+C$، حيث $A=\ii J\sum Z_jZ_{j+1}$ و$C=\ii B\sum X_j$. إذا كان $AC=CA$ فإنّ $\ee^{At}\ee^{Ct}=\ee^{(A+C)t}$. لكنّهما لا يتبادلان. وننشر لخطوة صغيرة $\delta$:
+\begin{align}
+\ee^{A\delta}\ee^{C\delta}&=1+(A+C)\delta+\tfrac12\left(A^2+C^2+2AC\right)\delta^2+O(\delta^3),\nonumber\\
+\ee^{(A+C)\delta}&=1+(A+C)\delta+\tfrac12\left(A^2+C^2+AC+CA\right)\delta^2+O(\delta^3).\nonumber
+\end{align}
+والفرق $\frac12\delta^2(AC-CA)=\frac12\delta^2[A,C]$. والمبرهنة التالية تعطي حدًّا صحيحًا لكلّ $\delta$، لا للصغير وحده.
+\begin{thm}[صيغة تروتر وخطؤها]\label{thm:trotter}
+لكلّ $t$ ولكلّ عدد من الخطوات $m$
+\begin{equation}
+\left\|\left(\ee^{At/m}\ee^{Ct/m}\right)^m-\ee^{(A+C)t}\right\|\le\frac{t^2}{2m}\bigl\|[A,C]\bigr\|.\label{eq:trotter}
+\end{equation}
+\end{thm}
+\begin{proof}
+\textbf{خطوة واحدة.} لتكن $S(\tau)=\ee^{A\tau}\ee^{C\tau}$. نشتقّ: $S'(\tau)=\left(A+\ee^{A\tau}C\ee^{-A\tau}\right)S(\tau)=\left(A+C+R(\tau)\right)S(\tau)$، حيث
+\[R(\tau)=\ee^{A\tau}C\ee^{-A\tau}-C=\int_0^\tau\ee^{As}[A,C]\,\ee^{-As}\,\dd s.\]
+$\ee^{As}$ واحديّة، فلا تغيّر المعيار، و$\|R(\tau)\|\le\tau\|[A,C]\|$. ونحلّ المعادلة التفاضليّة:
+\[S(\delta)-\ee^{(A+C)\delta}=\int_0^\delta\ee^{(A+C)(\delta-\tau)}R(\tau)S(\tau)\,\dd\tau.\]
+فمعيار الفرق $\int_0^\delta\tau\|[A,C]\|\,\dd\tau=\frac{\delta^2}2\|[A,C]\|$ على الأكثر.
+
+\textbf{خطوات كثيرة.} لمصفوفتين واحديّتين $S$ و$W$ نكتب $S^m-W^m=\sum_{k=0}^{m-1}S^{k}(S-W)W^{m-1-k}$، فالمعيار $m\|S-W\|$ على الأكثر. ونضع $\delta=t/m$: $m\times\frac{t^2}{2m^2}\|[A,C]\|$.
+\end{proof}
+هذه صيغة تروتر (\en{Trotter formula}) \cite{trotter1959}، وحدّ خطئها بالمبدّل في \cite{childs2021}.
+
+\textbf{خطوة متناظرة.} ننفّذ نصف دوران المجال، ثمّ حدّ الجارين كلّه، ثمّ النصف الآخر: $S_2(\delta)=\ee^{C\delta/2}\ee^{A\delta}\ee^{C\delta/2}$. هذه الخطوة تحقّق $S_2(-\delta)S_2(\delta)=1$. وإذا كتبنا $S_2(\delta)=\ee^{G(\delta)}$ فإنّ $G(-\delta)=-G(\delta)$، فلا توجد في $G$ إلّا قوى فرديّة. فالحدّ $\delta^2$ يختفي، وخطأ الخطوة $\delta^3$، والخطأ كلّه $\frac{t^3}{m^2}$ في عدد ثابت.
+
+\textbf{في الحاسوب.} صفّ من ثمانية، $J=B$، يبدأ من $\ket{00\cdots0}$. الخطّ في الشكل \ref{fig:steps}(\en{a}) من معادلة شرودنغر، والنقاط من البوّابات وحدها. والخطأ في الشكل \ref{fig:steps}(\en{b}) هو طول الفرق بين الحالتين:
+\begin{center}\begin{tabular}{@{}rccccc@{}}\toprule
+$m$ (مع $Jt=1$) & $4$ & $8$ & $16$ & $32$ & $64$\\\midrule
+خطوة بسيطة & $0.486$ & $0.251$ & $0.128$ & $0.064$ & $0.032$\\
+خطوة متناظرة & $0.099$ & $0.024$ & $0.0059$ & $0.0015$ & $0.0004$\\
+الحدّ \eqref{eq:trotter} & $2.38$ & $1.19$ & $0.59$ & $0.30$ & $0.15$\\\bottomrule
+\end{tabular}\end{center}
+\fig{.50}{steps}{صفّ من ثمانية لفّات، $J=B$. (\en{a}) متوسّط $Z$ مع الزمن: الخطّ من معادلة شرودنغر، والنقاط من البوّابات بعدد $m$ من الخطوات البسيطة حتّى الزمن $2$. (\en{b}) خطأ الحالة عند $Jt=1$ مع عدد الخطوات: النقاط من البرنامج، والخطّ الأحمر المتقطّع الحدّ \eqref{eq:trotter}، والأزرق المتقطّع يتبع $1/m^2$.}{fig:steps}
+\mean{المبدّل يقيس كم يهمّ الترتيب. إذا كانت الخطوة قصيرة، لم يكد كلّ حدّ يغيّر الحالة قبل أن يعمل الآخر، فلا يهمّ من يبدأ. وضعف عدد الخطوات يعطي نصف الخطأ في الخطوة البسيطة، وربعه في المتناظرة.}
+\textbf{في المختبر.} جرّب باحثو إنزبروك هذا عام 2011 بأيوني كالسيوم \cite{lanyon2011}. النموذج $H=J\,X_1X_2+B(Z_1+Z_2)$ مع $J=2B$، وقاسوا مطابقة العمليّة كلّها (\en{process fidelity}):
+\begin{center}\begin{tabular}{@{}rcccc@{}}\toprule
+$m$ & $1$ & $2$ & $3$ & $4$\\\midrule
+محاكاتنا، بلا أخطاء & $61\%$ & $92\%$ & $96\%$ & $98\%$\\
+القياس & $61\pm1\%$ & & & $91\pm1\%$\\\bottomrule
+\end{tabular}\end{center}
+مع أربع خطوات صار خطأ الصيغة $2\%$ فقط، والباقي أخطاء البوّابات. فالخطوات الأكثر تنقص خطأ الصيغة، وتزيد أخطاء البوّابات.
+\nextstep{نعدّ البوّابات.}
+
+\section{الخطوة الخامسة: كم بوّابة نحتاج؟}\label{sec:count}
+\want{أن نقارن عدد البوّابات بعدد السعات.}
+في الصفّ $N-1$ من الأزواج، ولكلّ زوج ثلاث بوّابات، ولكلّ كيوبت دوران واحد (الشكل \ref{fig:onestep}). فالخطوة الواحدة $3(N-1)+N=4N-3$ بوّابة.
+\fig{.62}{sketch2}{خطوة بسيطة على خمسة لفّات: $4\times5-3=17$ بوّابة.}{fig:onestep}
+\textbf{كم خطوة؟} نقدّر المبدّل. $[Z_1Z_2,X_1]=2\ii Y_1Z_2$، ومعياره $2$. وكلّ زوج يعطي حدّين كهذا، فمعيار المبدّل $4JB(N-1)$ على الأكثر. ومن المبرهنة \ref{thm:trotter}، يبقى الخطأ تحت $\varepsilon$ إذا كان
+\begin{equation}
+m\ge\frac{2JB(N-1)\,t^2}{\varepsilon}.\label{eq:need}
+\end{equation}
+فعدد البوّابات كلّها يتبع $N^2t^2/\varepsilon$ على الأكثر. وهذا عدد يكبر مثل قوّة من $N$، لا مثل $2^N$.
+
+والبرنامج بحث عن أصغر عدد يكفي فعلًا، مع $Jt=1$ و$\varepsilon=0.01$ (الشكل \ref{fig:need}(\en{a})): مع أربعة كيوبتات $110$ خطوات بسيطة أو $9$ متناظرة، ومع ثمانية $208$ أو $13$. والعدد المتناظر يتبع $\sqrt N$ تقريبًا.
+
+\textbf{خمسون لفًّا.} نمدّ هذا النمط: $m\approx4.5\sqrt{50}\approx30$ خطوة، و$197$ بوّابة في الخطوة، أي نحو $6000$ بوّابة. وهذا تمديد لنمط رأيناه حتّى عشرة، وليس برهانًا. والحاسوب العاديّ يحتاج إلى $10^{15}$ من السعات. وإذا أضفنا لفًّا واحدًا، زادت البوّابات نحو $4\times30=120$، وتضاعف الجدول كلّه (الشكل \ref{fig:need}(\en{b})).
+\fig{.50}{need}{(\en{a}) أصغر عدد من الخطوات يبقي خطأ الحالة تحت $0.01$، مع $Jt=1$ و$J=B$. (\en{b}) عدد السعات $2^N$ وعدد البوّابات مع الخطوة المتناظرة. المربّعات من البرنامج، والخطّ المتقطّع تمديد النمط $m\propto\sqrt N$.}{fig:need}
+\mean{لماذا ينجح هذا؟ لأنّ التأثير في الطبيعة محلّيّ: لكلّ جسيم جيرانه. فعدد الحدود يكبر مع $N$، لا مع عدد الحالات. وأثبت سيث لويد عام 1996 أنّ هذا يكفي لكلّ نظام تأثيراته محلّيّة \cite{lloyd1996}.}
+\nextstep{اللفّات تشبه الكيوبتات. فماذا عن الإلكترونات؟}
+
+\section{الخطوة السادسة: إلكترونات على كيوبتات}\label{sec:hubbard}
+\want{أن نكتب الإلكترونات بالكيوبتات، ومعها إشارة التبادل.}
+\subsection{نموذج هابرد}
+نضع الإلكترونات على مواضع. في كلّ موضع $j$ مكان للفّ الأعلى ومكان للفّ الأسفل:
+\begin{equation}
+H=-J\sum_{\langle i,j\rangle,\sigma}\left(a^\dagger_{i\sigma}a_{j\sigma}+a^\dagger_{j\sigma}a_{i\sigma}\right)+U\sum_j n_{j\uparrow}n_{j\downarrow}.\label{eq:hubbard}
+\end{equation}
+$a^\dagger_{i\sigma}a_{j\sigma}$ يأخذ إلكترونًا من الموضع $j$ إلى جاره $i$، ولفّه $\sigma$ لا يتغيّر. و$n_{j\sigma}=a^\dagger_{j\sigma}a_{j\sigma}$ عدد الإلكترونات في المكان. و$J$ طاقة القفز (\en{hopping})، وفي كتب كثيرة رمزها $t$، ونحن نحفظ $t$ للزمن. و$U$ طاقة التنافر إذا اجتمع إلكترونان في موضع \cite{hubbard1963}.
+
+\subsection{الإشارة}
+الإلكترونات فرميونات (\en{fermions}): إذا تبادل اثنان مكانيهما، تغيّرت إشارة السعة. وفي لغة المؤثّرات
+\begin{equation}
+a_ja_k+a_ka_j=0,\qquad a_ja_k^\dagger+a_k^\dagger a_j=\delta_{jk}.\label{eq:anti}
+\end{equation}
+ومؤثّرات كيوبتين مختلفين تتبادل بلا إشارة. فنصنع الإشارة من $Z$.
+\begin{thm}[تحويل يوردان وفيغنر]\label{thm:jw}
+نرقّم الأماكن $1,2,\dots$ في صفّ، ونكتب $\sigma_j=\ket0\bra1$ على الكيوبت $j$. عندئذ تحقّق المؤثّرات
+\begin{equation}
+a_j=Z_1Z_2\cdots Z_{j-1}\,\sigma_j\label{eq:jw}
+\end{equation}
+المعادلات \eqref{eq:anti}. والقفز بين المكانين $j<k$ يصير
+\begin{equation}
+a_j^\dagger a_k+a_k^\dagger a_j=\tfrac12\left(X_jZ_{j+1}\cdots Z_{k-1}X_k+Y_jZ_{j+1}\cdots Z_{k-1}Y_k\right).\label{eq:hop}
+\end{equation}
+\end{thm}
+\begin{proof}
+من $\sigma=\ket0\bra1$ نجد $Z\sigma=\sigma$ و$\sigma Z=-\sigma$. ليكن $j<k$. في $a_ja_k$ تلتقي $\sigma_j$ بـ$Z_j$ التي في سلسلة $a_k$، والباقي يتبادل، و$Z^2=1$:
+\[a_ja_k=(\sigma_jZ_j)Z_{j+1}\cdots Z_{k-1}\sigma_k,\qquad a_ka_j=(Z_j\sigma_j)Z_{j+1}\cdots Z_{k-1}\sigma_k.\]
+والقوسان متعاكسان في الإشارة، فالمجموع صفر. والحجّة نفسها مع $a_k^\dagger$. وعلى المكان نفسه $\sigma\sigma^\dagger+\sigma^\dagger\sigma=\ket0\bra0+\ket1\bra1=1$. أمّا القفز، فنكتب $\sigma=\frac12(X+\ii Y)$ و$\sigma^\dagger Z=\sigma^\dagger$، ونجد $a_j^\dagger a_k=\sigma_j^\dagger Z_{j+1}\cdots Z_{k-1}\sigma_k$. ونجمعه مع قرينه، فتبقى $XX$ و$YY$ وحدهما.
+\end{proof}
+\fig{.52}{sketch3}{إلكترون (برتقاليّ) يقفز من المكان الأوّل إلى الخامس. يمرّ فوق إلكترونين (أزرق)، فالإشارة زائد. والمكان الفارغ لا يغيّر شيئًا.}{fig:hop}
+\mean{$Z$ تعطي $+1$ لمكان فارغ، و$-1$ لمكان فيه إلكترون. فجداء $Z$ على الأماكن التي بينهما يعدّ الإلكترونات التي مرّ فوقها الإلكترون، ويعطي الإشارة الصحيحة. كتب يوردان وفيغنر هذا التحويل عام 1928، قبل أيّ حاسوب \cite{jordan1928}.}
+\subsection{موضعان وإلكترونان}
+أبسط حالة نستطيع أن نحلّها باليد: إلكترون إلى الأعلى وآخر إلى الأسفل، على موضعين. عندنا حالتان متناظرتان تهمّاننا: كلّ إلكترون في موضعه، $\ket s$، والإلكترونان معًا في موضع، $\ket d$. وفي هذا الأساس
+\begin{equation}
+H=\begin{pmatrix}0&-2J\\-2J&U\end{pmatrix},\qquad
+E_\pm=\frac{U\pm\sqrt{U^2+16J^2}}2,\qquad
+P_d=\frac12\left(1-\frac U{\sqrt{U^2+16J^2}}\right).\label{eq:two}
+\end{equation}
+و$P_d$ احتمال أن يجتمعا في الحالة الدنيا (\en{ground state}). إذا كان $U=0$، فهو نصف. وإذا كبر $U$، صغر مثل $4J^2/U^2$. وعند $U=4J$: $E_-=-0.83J$ و$E_+=4.83J$ و$P_d=0.15$. وكتب البرنامج الأماكن الأربعة على أربعة كيوبتات، ووجد الأعداد نفسها (الشكل \ref{fig:hubbard}(\en{a})).
+\fig{.50}{hubbard}{نموذج هابرد على موضعين مع إلكترونين. (\en{a}) الطاقات: النقاط من المصفوفات على أربعة كيوبتات، والخطوط المتقطّعة من \eqref{eq:two}، ومعها حالة طاقتها $U$، وثلاث حالات طاقتها صفر. (\en{b}) شدّة كلّ تردّد في حركة الحالة عند $U=4J$: المنحنى من البوّابات وحدها، والخطّان الرأسيّان الطاقتان $E_\pm$.}{fig:hubbard}
+\mean{التنافر الكبير يوقف القفز. فمادّة فيها إلكترون واحد لكلّ موضع قد لا يمرّ فيها تيّار، لا لأنّ الأماكن امتلأت، بل لأنّ الإلكترونات يدفع بعضها بعضًا. اسمها عازل موت (\en{Mott insulator}) \cite{mott1949}.}
+\textbf{كيف نقرأ الطاقة؟} نبدأ من حالة $\ket\psi=\sum_nc_n\ket{E_n}$. عندئذ
+\begin{equation}
+\braket{\psi}{\psi(t)}=\sum_n|c_n|^2\,\ee^{-\ii E_nt}.\label{eq:signal}
+\end{equation}
+كلّ طاقة تدير طورها بسرعتها. ومن تحويل فورييه لهذه الإشارة تظهر قمّة عند كلّ $E_n$، كما في تقدير الطور (المحاضرة 16). وجد البرنامج قمّتين عند $-0.82J$ و$4.82J$ (الشكل \ref{fig:hubbard}(\en{b})). والفرق الصغير من طول الخطوة ومن مدّة التسجيل.
+
+\textbf{في المختبر.} في عام 2025 وضع باحثو كوانتينيوم نموذج هابرد على $36$ موضعًا في حاسوب من $98$ أيونًا، وقاسوا ارتباط أزواج الإلكترونات، مثل أزواج الموصليّة الفائقة (\en{superconductivity}) \cite{quantinuum2025}.
+\nextstep{نعود إلى الجزيء.}
+
+\section{الخطوة السابعة: الصدى مسطرة}\label{sec:echo}
+\want{أن نفهم كيف يقيس الصدى مسافة.}
+نأخذ صفًّا من اللفّات. نشغّل الدارة إلى الأمام، $\ee^{-\ii Ht}$. ثمّ نقلب اللفّ الذي يبعد $r$ مواضع عن الأوّل، بالبوّابة $X_r$. ثمّ نشغّل الدارة إلى الخلف، $\ee^{+\ii Ht}$: البوّابات بالترتيب المعكوس، وكلّ زاوية بإشارة معكوسة. ونقيس $Z_1$ (الشكل \ref{fig:scheme}). إذا بدأ اللفّ الأوّل في $\ket0$ والباقي بلا ترتيب، فالمتوسّط
+\begin{equation}
+F_r(t)=\frac1{2^N}\operatorname{Tr}\left[Z_1\,X_r(t)\,Z_1\,X_r(t)\right],\qquad X_r(t)=\ee^{\ii Ht}X_r\,\ee^{-\ii Ht}.\label{eq:otoc}
+\end{equation}
+\fig{.74}{sketch4}{الصدى: ذهاب، ثمّ قلب لفّ بعيد، ثمّ عودة.}{fig:scheme}
+\begin{thm}[متى يبقى الصدى كاملًا؟]\label{thm:echo}
+إذا كان $X_r(t)$ يتبادل مع $Z_1$، فإنّ $F_r(t)=1$. وفي كلّ حال
+\begin{equation}1-F_r(t)=\frac1{2^{N+1}}\operatorname{Tr}\left(K^\dagger K\right),\qquad K=[Z_1,X_r(t)].\end{equation}
+\end{thm}
+\begin{proof}
+$Z_1$ و$X_r(t)$ مصفوفتان هرميّتان، ومربّع كلّ منهما $1$. فنجد $K^\dagger K=2-Z_1X_r(t)Z_1X_r(t)-X_r(t)Z_1X_r(t)Z_1$. ونأخذ الأثر، والحدّان الأخيران لهما الأثر نفسه: $\operatorname{Tr}K^\dagger K=2\times2^N\left(1-F_r\right)$.
+\end{proof}
+\mean{عند $t=0$ لا علاقة للّفّ البعيد بالأوّل، فالمبدّل صفر والصدى كامل. ثمّ ينتشر $X_r(t)$ من جار إلى جار. وحين يصل إلى اللفّ الأوّل يكبر المبدّل، ويضعف الصدى. فزمن الضعف هو زمن وصول الأثر.}
+\textbf{في الحاسوب.} صفّ من $11$ لفًّا، والهاملتونيّ $H=\sum J Z_jZ_{j+1}+0.9J\sum X_j+0.8J\sum Z_j$. أضفنا مجالًا على اتّجاه $z$ حتّى لا يكون النموذج خاصًّا (نموذج إيزينغ في مجال مستعرض وحده له حلّ دقيق، ويعود فيه الأثر بانتظام). ونسمّي زمن الوصول $t_r$ الزمن الذي ينزل فيه الصدى إلى $0.8$ (الشكل \ref{fig:echo}):
+\begin{center}\begin{tabular}{@{}rccccc@{}}\toprule
+$r$ & $1$ & $3$ & $5$ & $6$ & $9$\\\midrule
+$t_r$ (بوحدة $\hbar/J$) & $0.44$ & $1.63$ & $2.88$ & $3.55$ & $5.59$\\\bottomrule
+\end{tabular}\end{center}
+الزمن يزيد مع المسافة في خطّ مستقيم تقريبًا، والسرعة $1.5$ موضع في وحدة الزمن. ووجود حدّ أعلى للسرعة في كلّ نظام تأثيراته محلّيّة مبرهنة لليب وروبنسون \cite{lieb1972}.
+\fig{.50}{echo}{صفّ من $11$ لفًّا. (\en{a}) الصدى $F_r$ مع الزمن، حين نقلب اللفّ الذي يبعد $r$ مواضع عن الأوّل. الخطّ المنقّط عند $0.8$. (\en{b}) زمن الوصول مع المسافة. الخطّ المتقطّع يمرّ بالنقاط من $r=3$.}{fig:echo}
+واسم $F_r$ في الأوراق: معامل ارتباط خارج ترتيب الزمن (\en{out-of-time-order correlator}, \en{OTOC})، لأنّنا نذهب ونعود في الزمن، ونلمس النظام في الوسط.
+
+\subsection{من الصدى إلى أنغستروم}
+في الجزيء يتبع الاقتران بين نواتين مكعّب المسافة، $J_{ij}\propto1/r_{ij}^3$. فإذا تغيّرت المسافة قليلًا، تغيّر الاقتران، وتغيّر الصدى. والطريقة: نحسب الصدى لمسافات كثيرة، ونختار المسافة التي تطابق القياس. والنتائج للمسافة بين نواتي هيدروجين متجاورتين في الحلقة \cite{google2025molecule}:
+\begin{center}\begin{tabular}{@{}rl@{}}\toprule
+حساب الصدى على حاسوب عاديّ & $2.47\pm0.01$ أنغستروم\\
+حساب الصدى على تسعة كيوبتات من \en{Willow} & $2.44\pm0.04$ أنغستروم\\
+القيمة المعروفة من طرق أخرى & $2.46\pm0.01$ أنغستروم\\\bottomrule
+\end{tabular}\end{center}
+\textbf{حلّ اللغز.} الكيوبتات لم تحسب جدولًا من السعات. أعادت حركة النوى نفسها، ببوّابات تعطي الأطوار نفسها. ومع تسع نوى يستطيع الحاسوب العاديّ أن يفعل ذلك أيضًا، ولهذا نستطيع أن نقارن النتيجتين.
+\nextstep{نسأل: ما حدود هذه الطريقة؟}
+
+\section{الخطوة الثامنة: أين يقف الوعد؟}\label{sec:limits}
+\want{أن نعرف ما لا تعطيه المحاكاة الكمّيّة.}
+\begin{itemize}
+\item \textbf{القراءة.} القياس يعطي بتًّا واحدًا من كلّ كيوبت. فلا نقرأ الحالة كلّها، بل نختار مقدارًا واحدًا ونعيد التجربة. ومع $M$ من المرّات يكون الخطأ الإحصائيّ في متوسّط $Z$ نحو $1/\sqrt M$.
+\item \textbf{البداية.} تحضير $\ket{00\cdots0}$ سهل. لكنّ الحالة الدنيا قد يصعب تحضيرها على أيّ حاسوب، حتّى الكمّيّ. والطبيعة نفسها لا تصل إليها دائمًا: الزجاج مثال على ذلك.
+\item \textbf{أخطاء البوّابات.} إذا أخطأت البوّابة مرّة من كلّ ألف، ففي $6000$ بوّابة نتوقّع ستّة أخطاء، واحتمال ألّا يقع أيّ خطأ $\ee^{-6}=0.25\%$. فنحتاج إلى التصحيح، أو إلى دارة قصيرة.
+\item \textbf{متى ينجح الحاسوب العاديّ؟} إذا بقي التشابك قليلًا، أمكن ضغط السعات. فالصعب هو حركة ينتشر فيها التشابك إلى كلّ مكان، لا كلّ حركة لمئة لفّ.
+\end{itemize}
+قاس باحثو غوغل صدى كهذا بـ$65$ كيوبتًا في $2.1$ ساعة لكلّ دارة، وقدّروا أنّ حاسوبًا فائقًا يحتاج إلى $3.2$ سنة \cite{google2025otoc}. وهذا تقدير لأفضل طريقة عرفوها، لا برهان على أنّه لا توجد طريقة أفضل. فمتى نثق بتقدير كهذا؟ هذا سؤال المحاضرة 30.
+
+\section{ثلاث أفكار، وسجلّ الديون}\label{sec:debts}
+\subsection{ما نريد أن يبقى}
+\begin{enumerate}
+\item عدد السعات يتضاعف مع كلّ جسيم. معناه الفيزيائيّ: الجدول لا يكفي، لكنّ كيوبتًا واحدًا لكلّ جسيم يكفي.
+\item خطوات صغيرة تجمع ما لا يتبادل. معناه الفيزيائيّ: إذا كانت الخطوة قصيرة، لم يعد الترتيب مهمًّا.
+\item الصدى يضعف حين يصل الأثر. معناه الفيزيائيّ: ينتشر الأثر بسرعة محدودة، فيصير الزمن مسافة.
+\end{enumerate}
+\subsection{سجلّ الديون}
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{10.4cm}r@{}}\toprule & ما استعملناه بلا برهان & يُسدّد في\\\midrule
+1 & كيف نحسب على حالة محميّة؟ (المحاضرة 24) & المحاضرة 31\\
+2 & متى نقول إنّ الحاسوب الكمّيّ تفوّق؟ & المحاضرة 30\\\bottomrule\end{tabular}\end{center}
+\subsection{أوراق اليوم، وما نقرؤه في كلّ ورقة}
+\begin{enumerate}
+\item فاينمان 1982 \cite{feynman1982}: لماذا لا يكفي الحاسوب العاديّ لمحاكاة الطبيعة.
+\item لويد 1996 \cite{lloyd1996}: البرهان على أنّ الخطوات الصغيرة تكفي لكلّ نظام تأثيراته محلّيّة.
+\item بيركلي وغوغل 2025 \cite{google2025molecule}: الصدى في جزيئين، وحسابه على رقاقة \en{Willow}.
+\end{enumerate}
+
+\section{المسائل}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textit{الذاكرة.} كلّ سعة $16$ بايتًا. (أ) كم بايتًا لـ$35$ لفًّا مغزليًّا؟ (ب) عندنا $10^{15}$ بايت. ما أكبر $N$؟ (ج) وإذا تضاعفت الذاكرة كلّ سنتين، فكم لفًّا نربح في عشرين سنة؟
+\item \textit{البوّابات الثلاث.} (أ) تتبّع $\ket{11}$ ثمّ $\ket{01}$ في الدارة \eqref{eq:zz}، واكتب الطور في كلّ خطوة. (ب) ماذا تعطي الدارة نفسها إذا حذفنا البوّابة الأخيرة وبدأنا من $\ket{11}$؟
+\item \textit{المبدّل والخطوات.} (أ) بيّن أنّ $[Z_1Z_2,X_1]=2\ii Y_1Z_2$. (ب) من \eqref{eq:need}، كم خطوة تكفي لـ$N=8$ و$J=B=1$ و$t=1$ و$\varepsilon=0.01$؟ (ج) البرنامج وجد $208$. لماذا العدد أصغر؟
+\item \textit{الخطوة المتناظرة.} (أ) بيّن أنّ $S_2(-\delta)S_2(\delta)=1$. (ب) من الجدول، قدّر خطأ الخطوة المتناظرة عند $m=100$ و$N=8$. (ج) كم مرّة هي أدقّ من البسيطة؟ وكم بوّابة تزيد؟
+\item \textit{إشارة القفز.} ستّة أماكن، والإلكترونات في $2$ و$3$ و$5$. (أ) يقفز الإلكترون من $2$ إلى $6$. ما الإشارة؟ (ب) اكتب حدّ القفز بين $2$ و$6$ بمصفوفات باولي. (ج) كم بوّابة نفي مشروط نحتاج لحدّ واحد منه، إذا جمعنا التكافؤ كما في \eqref{eq:zz}؟
+\item \textit{موضعان.} $U=8J$. (أ) احسب $E_-$ و$E_+$ و$P_d$. (ب) بيّن أنّ $E_-\approx-4J^2/U$ إذا كان $U\gg J$، وقارن. (ج) ما الزمن الذي يعود فيه الطور النسبيّ بين الحالتين إلى قيمته الأولى؟
+\item \textit{سرعة الأثر.} من جدول الصدى: (أ) احسب السرعة من $r=3$ إلى $r=9$. (ب) متى يضعف الصدى عند $r=12$ في صفّ أطول؟ (ج) لماذا لم نستعمل $r=1$؟
+\item \textit{المسافة من الاقتران.} $J_{ij}\propto1/r^3$. (أ) كم يتغيّر الاقتران إذا كانت المسافة $2.44$ بدل $2.46$ أنغستروم؟ (ب) نريد خطأ $0.01$ أنغستروم في المسافة $2.46$. بأيّ دقّة يجب أن نعرف الاقتران؟
+\end{enumerate}
+
+\section{حلول المسائل}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item (أ) $2^{35}\times2^4=2^{39}=5.5\times10^{11}$ بايت، أي $550$ غيغابايت. (ب) $2^N\le10^{15}/16=6.25\times10^{13}$، و$\log_2$ لهذا العدد $45.8$. فأكبر $N$ هو $45$. (ج) تتضاعف الذاكرة عشر مرّات، وكلّ مضاعفة تضيف لفًّا واحدًا: عشرة لفّات فقط.
+\item (أ) $\ket{11}\to\ket{10}\to\ee^{+\ii Jt}\ket{10}\to\ee^{+\ii Jt}\ket{11}$: متّفقان. و$\ket{01}\to\ket{01}\to\ee^{-\ii Jt}\ket{01}\to\ee^{-\ii Jt}\ket{01}$: مختلفان. (ب) $\ee^{+\ii Jt}\ket{10}$: الطور صحيح، لكنّ الكيوبت الثاني يحمل الفرق، لا اللفّ الثاني.
+\item (أ) $Z_2$ يتبادل مع $X_1$، فالمبدّل $(Z_1X_1-X_1Z_1)Z_2$. ومن $ZX=\ii Y$ و$XZ=-\ii Y$ نجد $2\ii Y_1Z_2$. (ب) $m\ge2\times7/0.01=1400$. (ج) الحدّ لأسوأ حالة، ونحن بدأنا من حالة واحدة. وقدّرنا معيار المبدّل بمجموع معايير حدوده، $28$، وهو في الحقيقة $19.0$. وأخطاء الخطوات لا تجتمع كلّها في الاتّجاه نفسه.
+\item (أ) $S_2(-\delta)=\ee^{-C\delta/2}\ee^{-A\delta}\ee^{-C\delta/2}$، وكلّ أسّ يلغي جاره في الجداء. (ب) عند $m=64$ الخطأ $3.7\times10^{-4}$، فعند $100$: $3.7\times10^{-4}\times(0.64)^2=1.5\times10^{-4}$. (ج) خطأ البسيطة عند $100$ نحو $0.0205$، فالمتناظرة أدقّ نحو $140$ مرّة. ونصف الدوران في آخر الخطوة ونصفه في أوّل التالية يصيران دورانًا واحدًا. فلا تزيد إلّا $N=8$ بوّابات في الدارة كلّها.
+\item (أ) يمرّ فوق $3$ و$4$ و$5$، وفي اثنين منها إلكترونان. فالإشارة $(-1)^2=+1$. (ب) $\frac12\left(X_2Z_3Z_4Z_5X_6+Y_2Z_3Z_4Z_5Y_6\right)$. (ج) الحدّ على خمسة كيوبتات. نجمع تكافؤ خمسة في كيوبت واحد بأربع بوّابات، ثمّ ندوّر، ثمّ أربع لعكس الحساب: $8$ بوّابات، ومعها بوّابات على كيوبت واحد تحوّل $X$ و$Y$ إلى $Z$.
+\item (أ) $\sqrt{64+16}=8.944$. $E_-=-0.472J$، و$E_+=8.472J$، و$P_d=\frac12(1-0.894)=0.053$. (ب) $\sqrt{U^2+16J^2}\approx U+\frac{8J^2}U$، فنجد $E_-\approx-\frac{4J^2}U=-0.5J$، والفرق $6\%$. (ج) $T=\frac{2\pi}{E_+-E_-}=\frac{2\pi}{8.944J}=0.70/J$.
+\item (أ) $\frac{9-3}{5.59-1.63}=1.52$ موضع في وحدة الزمن. (ب) $5.59+\frac3{1.52}=7.6$. (ج) في البداية لا يتبع الأثر سرعة ثابتة: الجار الأوّل يتأثّر مباشرة، ونقطة واحدة قريبة لا تخبر عن السرعة.
+\item (أ) $(2.46/2.44)^3=1.025$، أي $2.5\%$. (ب) $\frac{\Delta J}{J}=3\frac{\Delta r}r=3\times\frac{0.01}{2.46}=1.2\%$.
+\end{enumerate}
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+مجال مغناطيسيّ & \en{magnetic field} & المعجم الكهرتقنيّ الدوليّ؛ ألكسو، كيمياء\\
+ثابت بلانك & \en{Planck constant} & المعجم الكهرتقنيّ الدوليّ\\
+عازل & \en{insulator} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+اللفّ المغزليّ & \en{spin} & قريب منه: عدد كمّيّ مغزليّ (المعجم الكهرتقنيّ الدوليّ)، ولفّ (ألكسو، رياضيّات). اختيار المقرّر: يجمع «لفّ» و«مغزليّ» الواردين في المعاجم\\
+كرة بلوخ & \en{Bloch sphere} & من الأبحاث. «كرة» في المعاجم؛ «بلوخ» اسم عَلَم\\
+الهاملتونيّ & \en{Hamiltonian} & قريب منه: هملتونيّ (دمشق، فيزياء)\\
+مبدّل & \en{commutator} & ألكسو، فيزياء؛ دمشق، رياضيّات\\
+الحالة الدنيا & \en{ground state} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+معادلة شرودنغر & \en{Schrödinger equation} & ألكسو، كيمياء\\
+القفز & \en{hopping} & دمشق، كهرباء\\
+طور & \en{phase} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الطور المشترك & \en{global phase} & من الأبحاث. «طور» في المعاجم؛ «مشترك» لأنّه للسهمين معًا، ويُسمّى أيضًا الطور الكلّيّ أو العامّ\\
+تناظر & \en{symmetry} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+تنافر & \en{repulsion} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بوّابة & \en{gate} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+قياس & \en{measurement} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+سعة & \en{amplitude} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+الحاسوب الكمّيّ & \en{quantum computer} & من الأبحاث. مركّب من «حاسوب» (ألكسو، فيزياء) و«كمّيّ»\\
+الحوسبة الكمّيّة & \en{quantum computing} & من الأبحاث. مصدر من «حاسوب» مع «كمّيّ»\\
+التشابك & \en{entanglement} & دمشق، فيزياء\\
+دوران & \en{rotation} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ثابت بلانك المخفّض & \en{reduced Planck constant} & المعجم الكهرتقنيّ الدوليّ\\
+أيون & \en{ion} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مكعّب & \en{cube} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+إلكترون & \en{electron} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+جزيء & \en{molecule} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ذاكرة & \en{memory} & دمشق، فيزياء؛ الخطيب\\
+بوّابة النفي المشروط & \en{controlled-NOT gate} & قريب منه: مشروط، \en{conditional} (الخطيب)؛ بوّابة النفي أو السلب، \en{NOT gate} (موسوعة الحاسوب)\\
+عكس الحساب & \en{uncomputation} & من الأبحاث\\
+محور & \en{axis} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+تقدير الطور & \en{phase estimation} & قريب منه: \en{estimation}، تقدير (ألكسو، رياضيّات 58)\\
+نواة & \en{nucleus} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+كربون & \en{carbon} & دمشق، فيزياء؛ دمشق، موادّ\\
+هيدروجين & \en{hydrogen} & دمشق، موادّ؛ ألكسو، كيمياء\\
+تقدير & \en{estimate} & الخطيب؛ العلم والتكنولوجيا، ج 2\\
+محاكاة & \en{simulation} & الخطيب\\
+المحاكاة الكمّيّة & \en{quantum simulation} & من الأبحاث. «محاكاة» (\en{simulation}) في المعاجم، مع «كمّيّ»\\
+نموذج إيزينغ & \en{Ising model} & دمشق، موادّ\\
+المجال المستعرض & \en{transverse field} & قريب منه: «مجال مغناطيسيّ» و«مستعرض» في معجم ألكسو، فيزياء\\
+فرميون & \en{fermion} & دمشق، فيزياء\\
+صدى & \en{echo} & المعجم الكهرتقنيّ الدوليّ\\
+الموصليّة الفائقة & \en{superconductivity} & ألكسو، فيزياء\\
+تولوين & \en{toluene} & ألكسو، كيمياء؛ دمشق، كيمياء\\
+تبادل & \en{exchange} & ألكسو، كيمياء\\
+نموذج هابرد & \en{Hubbard model} & من الأبحاث، على اسم الفيزيائيّ جون هابرد\\
+صيغة تروتر & \en{Trotter formula} & من الأبحاث، على اسم الرياضيّ هيل تروتر\\
+تحويل يوردان وفيغنر & \en{Jordan-Wigner transformation} & من الأبحاث، على اسمي باسكوال يوردان ويوجين فيغنر\\
+عازل موت & \en{Mott insulator} & من الأبحاث. «عازل» (\en{insulator}) في معجم ألكسو، فيزياء، والاسم للفيزيائيّ نيفل موت\\
+معامل ارتباط خارج ترتيب الزمن & \en{out-of-time-order correlator} & من الأبحاث. «ارتباط» (\en{correlation}) في المعاجم\\
+\end{longtable}\endgroup
+المعاجم: «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «دمشق، كهرباء» هو معجم مصطلحات الهندسة الكهربائيّة والإلكترونيّة والاتّصالات، مجمع اللغة العربيّة بدمشق، 2016؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني؛ «دمشق، كيمياء» هو معجم مصطلحات الكيمياء، مجمع اللغة العربيّة بدمشق، 2014. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\footnotesize\begin{thebibliography}{99}
+\bibitem{google2025molecule} Google Quantum AI and collaborators, \emph{Quantum computation of molecular geometry via many-body nuclear spin echoes}, \href{https://arxiv.org/abs/2510.19550}{arXiv:2510.19550 (2025)}.
+\bibitem{feynman1982} R. P. Feynman, \emph{Simulating physics with computers}, \href{https://doi.org/10.1007/BF02650179}{Int. J. Theor. Phys. 21, 467 (1982)}.
+\bibitem{trotter1959} H. F. Trotter, \emph{On the product of semi-groups of operators}, \href{https://doi.org/10.1090/S0002-9939-1959-0108732-6}{Proc. Am. Math. Soc. 10, 545 (1959)}.
+\bibitem{childs2021} A. M. Childs, Y. Su, M. C. Tran, N. Wiebe, S. Zhu, \emph{Theory of Trotter error with commutator scaling}, \href{https://doi.org/10.1103/PhysRevX.11.011020}{Phys. Rev. X 11, 011020 (2021)}.
+\bibitem{lanyon2011} B. P. Lanyon et al., \emph{Universal digital quantum simulation with trapped ions}, \href{https://doi.org/10.1126/science.1208001}{Science 334, 57 (2011)}, \href{https://arxiv.org/abs/1109.1512}{arXiv:1109.1512}.
+\bibitem{lloyd1996} S. Lloyd, \emph{Universal quantum simulators}, \href{https://doi.org/10.1126/science.273.5278.1073}{Science 273, 1073 (1996)}.
+\bibitem{hubbard1963} J. Hubbard, \emph{Electron correlations in narrow energy bands}, \href{https://doi.org/10.1098/rspa.1963.0204}{Proc. R. Soc. Lond. A 276, 238 (1963)}.
+\bibitem{jordan1928} P. Jordan, E. Wigner, \emph{\"Uber das Paulische \"Aquivalenzverbot}, \href{https://doi.org/10.1007/BF01331938}{Z. Phys. 47, 631 (1928)}.
+\bibitem{mott1949} N. F. Mott, \emph{The basis of the electron theory of metals, with special reference to the transition metals}, \href{https://doi.org/10.1088/0370-1298/62/7/303}{Proc. Phys. Soc. A 62, 416 (1949)}.
+\bibitem{quantinuum2025} E. Granet, S.-H. Lin, K. Hémery et al., \emph{Superconducting pairing correlations on a trapped-ion quantum computer}, \href{https://arxiv.org/abs/2511.02125}{arXiv:2511.02125 (2025)}.
+\bibitem{lieb1972} E. H. Lieb, D. W. Robinson, \emph{The finite group velocity of quantum spin systems}, \href{https://doi.org/10.1007/BF01645779}{Commun. Math. Phys. 28, 251 (1972)}.
+\bibitem{google2025otoc} Google Quantum AI and collaborators, \emph{Observation of constructive interference at the edge of quantum ergodicity}, \href{https://doi.org/10.1038/s41586-025-09526-6}{Nature 646, 825 (2025)}, \href{https://arxiv.org/abs/2506.10191}{arXiv:2506.10191}.
+\end{thebibliography}\end{english}\endgroup
+\end{document}
