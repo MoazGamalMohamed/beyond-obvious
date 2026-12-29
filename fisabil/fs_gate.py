@@ -241,10 +241,21 @@ def dist(a, b):
     return float(D[n, m])
 
 
+BANK_MISHEARD = {
+    "وِعِشْرِين": [["w", "aa", "E", "$$", "ii", "m"], ["w", "a", "$", "t", "ii", "n"]],
+    "مَحَدِّش": [["m", "a", "H", "a", "dd", "a", "t", "u"], ["w", "a", "H", "a", "dd", "i", "l"]],
+}
+
+
 class Native:
     """moaz's reading as the standard: word renderings + vowel outcome statistics (private, never in the repo)"""
     def __init__(self):
         self.bank = json.load(open(os.path.join(PRIV, "wordbank.json")))
+        # Dec 29: renderings that are the listener's mis-hearings of his recordings, not his reading (wrong or missing
+        # consonants): «وعشرين» heard [w aa E $$ ii m] / [w a $ t ii n], «محدش» [.. dd a t u] / [w a H a dd i l],
+        # one «تجربة» run on over a whole sentence. They failed every correct take as "unlike_moaz".
+        for w, bad in BANK_MISHEARD.items():
+            if w in self.bank: self.bank[w] = [r for r in self.bank[w] if r not in bad]
         self.tab = {}
         for k, v in json.load(open(os.path.join(PRIV, "conf_moaz.json"))).items():
             self.tab[tuple(json.loads(k))] = {(tuple(json.loads(o)) if o != '"drop"' else "drop"): c for o, c in v.items()}
