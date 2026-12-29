@@ -404,17 +404,17 @@ def s_self(S, T):
         sh = .025 * math.sin(lt * 60) * (dr < 1)
         place(b, .12 + sh, -.05, 0, -.10 + .03 * math.sin(lt * 47) * (dr < 1))
         C.act(t, 0, look=(math.cos(w), math.sin(w)) if dr < 1 else (.8, -.2), wide=1, brow=-.6 if dr < 1 else .8, tilt=.12 * math.sin(w * .5) * (dr < 1), arms=(1.45, 1.5), blink=9, shake=.8 * (dr < 1))
-        D.location = (lerp(-1.18, -.80, dr), -.06, .04)
+        D.location = (lerp(-1.18, -.80, dr), -.06, .20)
         D.rotation_euler = (0, 0, PI / 2)
         R.rotation_euler.y = lt * 14 * (dr < 1)
         D.scale = (lerp(1, .001, seg(u, .57, .62)),) * 3
-        ST.location, ST.rotation_euler = (lerp(-1.45, .24, pl), -.05, .05), (lt * 2, 0, 0)
+        ST.location, ST.rotation_euler = (lerp(-1.45, .24, pl), -.05, .21), (lt * 2, 0, 0)
         ST.scale = (1, 1, 1) if pl > 0 else (.001,) * 3
         for c in ST.children:
             c.hide_render = ST.location.x + c.location.x < .20
         for o, r in zip(ch, R0):
             k = (lt * 1.8 + r[0]) % 1
-            o.location = (-.18 - .9 * r[1] * k, -.12 - .5 * r[2] * k, .74 + .75 * k - 1.3 * k * k)
+            o.location = (-.18 - .9 * r[1] * k, -.12 - .5 * r[2] * k, .90 + .75 * k - 1.3 * k * k)
             o.rotation_euler = (9 * k, 7 * k, 0)
             o.hide_render = dr >= 1 or dr <= .1
         g = ease(seg(lt, .2, .7))

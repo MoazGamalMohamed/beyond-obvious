@@ -334,17 +334,25 @@ def s_build(S, T):
 
 
 def s_soil(S, T):
-    """A plate of soil, garnished with a worm. The guest has already pushed it away twice."""
+    """A pot of soil with a spoon in it, and a sprout for garnish. The guest has already pushed it away twice."""
     autumn(12.)
     E, ey, m = trunk((.80, .85, 0), .56, 6., 8., True)
     b = O.burghi()
     PL = K.empty("pl", (0, 0, 0))
-    V.lathe("p", [(0, 0), (.14, 0), (.27, .04), (.275, .055), (.14, .018), (0, .018)], K.pbr("plt", (.96, .97, .98), .12, coat=1.), PL, n=60)
-    so = K.pbr("soi", (.13, .055, .02), 1., bump=1., bscale=14)
-    o = K.prim("ico_sphere", "p", so, PL, loc=(0, 0, .05), scale=(1, 1, .75), subdivisions=5, radius=.17)
-    for v in o.data.vertices:
-        v.co *= 1 + .25 * K.fbm(v.co.x * 12, v.co.y * 12, v.co.z * 12, 3)
-    W_ = K.tube("w", [(0, 0, 0)] * 5, .020, K.pbr("wrm", (.95, .42, .40), .4, sss=.3, coat=.5), PL, [1, 1.1, 1, .9, .6])
+    V.lathe("p", [(0, 0), (.13, 0), (.185, .20), (.215, .20), (.225, .27), (.195, .27), (.18, .22), (0, .22)], K.pbr("pot", (.85, .30, .11), .7, bump=.2, bscale=14), PL, n=60)
+    so = K.pbr("soi", (.16, .085, .045), 1., bump=1., bscale=30)
+    o = K.prim("cylinder", "p", so, PL, loc=(0, 0, .235), radius=.185, depth=.03, vertices=48)
+    q = random.Random(4)
+    for i in range(46):                                                                  # crumbs
+        r, a = .17 * math.sqrt(q.random()), q.uniform(0, 2 * PI)
+        K.prim("ico_sphere", "p", so, PL, loc=(r * math.cos(a), r * math.sin(a), .25), rot=(i, i * 2, i), scale=(1, .8, .7), subdivisions=2, radius=q.uniform(.012, .026))
+    gr = K.pbr("spr", (.16, .62, .12), .5, sss=.2, coat=.3)
+    SP = K.empty("sp", (-.05, 0, .25), PL)
+    K.tube("p", [(0, 0, 0), (.01, 0, .07), (0, 0, .15)], .011, gr, SP, [1.2, 1, .8])
+    for q_ in (-1, 1):
+        K.prim("uv_sphere", "p", gr, SP, loc=(.065 * q_, 0, .18), rot=(0, -.5 * q_, 0), scale=(.075, .038, .012), segments=30, ring_count=16, radius=1)
+    ml = K.pbr("spo", (.80, .82, .85), .2, metal=1)
+    K.tube("p", [(.10, -.03, .24), (.15, -.04, .40), (.21, -.05, .54)], .012, ml, PL, [1, .9, 1.6])
     LV = O.Leaves(40, ((-3.4, 3.4), (-1.2, 3), (0, 4)), 22)
 
     def anim(t, lt, u):
@@ -359,9 +367,7 @@ def s_soil(S, T):
         place(b, -.62, -.25, .05 * abs(math.sin(lt * 5)), lerp(.9, .15, ease(seg(lt, .9, 1.3))))
         C.act(t, T.amp(t, "B"), look=(lerp(.6, 0, ease(seg(lt, .9, 1.3))), .1), wide=.9, brow=-.5, tilt=.12 * math.sin(lt * 5), arms=(lerp(1.1, 1.7, k), 1.0), blink=lt - .8)
         O.hold(PL, .03, .10 * math.sin(lt * 5), 1)
-        for i, p in enumerate(W_.data.splines[0].bezier_points):
-            p.co = (.10 + .03 * math.sin(lt * 7 + i * 1.2) * i * .5, -.08, .10 + .060 * i)
-            p.handle_left_type = p.handle_right_type = "AUTO"
+        SP.rotation_euler = (0, .16 * math.sin(lt * 5 + .6), 0)
         cam((lerp(-1.4, .5, ease(u)), lerp(-3.0, -3.3, u), lerp(1.6, 1.25, u)), (.05, 0, lerp(1.10, 1.20, u)), 27, roll=lerp(.09, -.06, u))
         return {}
     return anim
