@@ -32,13 +32,13 @@ def budget():
 
 ROWS = json.load(open(os.path.join(HERE, 'hydrogen.json')))['rows']; TERMS = ['Z0', 'Z1', 'Z0Z1', 'X0X1', 'Y0Y1']; MAT = [op(2, {0: Z}), op(2, {1: Z}), op(2, {0: Z, 1: Z}), op(2, {0: X, 1: X}), op(2, {0: Y, 1: Y})]
 def Hmol(r): return r[1] * np.eye(4) + sum(c * m for c, m in zip(r[2:7], MAT))
-def ansatz(a, f=0., d=0.):                                                           # exp(-i a X0 Y1) |01> from gates: change of axes, CNOT, turn about z, CNOT, axes back
-    B = np.kron(Had, rx(np.pi / 2)); C = cx(2, 0, 1, f); v = np.zeros(4, complex); v[1] = 1; return B.conj().T @ C @ np.kron(I2, rz(2 * a + d)) @ C @ B @ v
+def ansatz(a, f=0., d=0.):                                                           # exp(-i a X0 Y1) on the state of lowest mean energy (paper's qubit 0 in 1, its qubit 1 in 0; the board writes the paper's qubit 1 first: |01>), from gates: change of axes, CNOT, turn about z, CNOT, axes back
+    B = np.kron(Had, rx(np.pi / 2)); C = cx(2, 0, 1, f); v = np.zeros(4, complex); v[2] = 1; return B.conj().T @ C @ np.kron(I2, rz(2 * a + d)) @ C @ B @ v
 def energy(H, v): return float(np.vdot(v, H @ v).real)
 def best(H, f=0., d=0.):
     a = np.linspace(-np.pi / 2, np.pi / 2, 181); e = [energy(H, ansatz(x, f, d)) for x in a]; k = int(np.argmin(e)); s = minimize_scalar(lambda x: energy(H, ansatz(x, f, d)), bounds=(a[k] - .02, a[k] + .02), method='bounded', options={'xatol': 1e-10}); return float(s.x), float(s.fun)
 def hydrogen():
-    v = ansatz(.3); P = np.kron(X, Y); w = (np.cos(.3) * np.eye(4) - 1j * np.sin(.3) * P)[:, 1]; out = {'gate': float(np.abs(v - w).max()), 'curve': []}
+    v = ansatz(.3); P = np.kron(X, Y); w = (np.cos(.3) * np.eye(4) - 1j * np.sin(.3) * P)[:, 2]; out = {'gate': float(np.abs(v - w).max()), 'curve': []}
     for r in ROWS: H = Hmol(r); e = np.linalg.eigvalsh(H); a, b = best(H); out['curve'].append([r[0], float(e[0]), a, b, energy(H, ansatz(0.)), *e[1:].tolist()])
     H = Hmol(next(r for r in ROWS if r[0] == .75)); out['scan'] = [[float(a), energy(H, ansatz(a))] for a in np.linspace(-np.pi / 2, np.pi / 2, 181)]
     out['terms'] = [[float(a), *[energy(m, ansatz(a)) for m in MAT]] for a in np.linspace(-np.pi / 2, np.pi / 2, 91)]; A = np.linspace(-np.pi / 2, np.pi / 2, 61)
