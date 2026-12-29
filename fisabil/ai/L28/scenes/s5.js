@@ -3,7 +3,7 @@ import * as B from 'board'; import { K, M, A, put, q, at, on, lin, cl, lerp, lin
 import { wr, pop, fade, page, term, card, tick, cross, target, plot, SIM, trace, vbars, hline, key, TRU, MOD, PRX, IDK, QU, BAD, GREY } from './kit.js';
 const P = 4, Go = SIM.good, W = Go.thetaA[1];
 const est = () => { page(P, null); wr(A`حين لا نعرف المكافأة الحقيقيّة، بل نقدّرها`, 960, 220, 80, '501', 'w8', { al: 'c', c: QU });
-  [[A`اختيارات الناس`, 'w6', K.w], [A`نموذج المكافأة {m|\hat r}`, 'w11', PRX], [A`ندرّب النموذج على زيادة {m|\hat r}`, 'w18', MOD]].forEach(([m, f, c], i) => { const x = 1560 - i * 600, k = pop('502', f); card(m, x, 520, 64, k, { c }); if (i > 0 && k > 0) arrow(x + 300, 520, x + 230, 520, { c: K.s, w: 7, h: 26 }); });
+  [[A`اختيارات الناس`, 'w6', K.w], [A`نموذج المكافأة {m|\hat r}`, 'w11', PRX], [A`ندرّب النموذج على زيادة {m|\hat r}`, 'w18', MOD]].forEach(([m, f, c], i) => { const x = 1560 - i * 600, k = pop('502', f); card(m, x, 520, 56, k, { c }); if (i > 0 && k > 0) arrow(x + 340, 520, x + 270, 520, { c: K.s, w: 7, h: 26 }); });
   wr(A`كلّما صغرت {m|\beta}، ابتعد النموذج عن القديم أكثر`, 960, 760, 64, '502', 'w25', { al: 'c', c: QU }); wr(A`وهذا هو الواقع: لا نعرف {m|r}، بل نقدّرها`, 960, 920, 60, '502', 'w1', { al: 'c', c: K.s }); };
 // the length data: the true reward's length part 3l - l^2, the reward model's length part w l, and the lengths the old model writes
 const lengthPlot = (k, x0 = 160, H0 = 130) => { const F = plot(x0, 250, 1000, 480, [0, 4, -4.4, 2.8], { gx: [[0, M`0`], [1.5, M`1.5`], [4, M`4`]], gy: [[-4, M`-4`], [0, M`0`], [2, M`2`]], y: A`أثر الطول في المكافأة`, z: 40, lz: 46, p: k });
