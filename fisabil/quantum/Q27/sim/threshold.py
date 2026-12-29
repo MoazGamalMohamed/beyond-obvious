@@ -4,7 +4,7 @@ The code is only a drawing: d x d qubits on the corners of a chessboard, a check
    perfect  every qubit flips with probability p, the readout is perfect; boards up to d = 17
    rounds   the readout is wrong with probability p too, d rounds
    circuit  the whole circuit: every gate, every preparation, every readout and every waiting qubit fails with probability p, 2 d rounds. The map "which failure lights which marks" is found by trying every single failure once
-   fit      p_th and the exponent from the circuit points
+   show     examples for the drawings: chains that cross the board of seven, random flips on the board of seventeen with the chosen correction
    check    the pairs of PyMatching against the exact pairing by trying all ways, on 300 small cases
 Symbols: p probability of a failure, p_L probability that the state is lost, eps = error of the logical qubit in one round, Lambda = eps(d) / eps(d + 2).
 Fixed seeds: a second run gives the same numbers. Needs numpy and pymatching (free, github.com/oscarhiggott/PyMatching)."""
@@ -177,7 +177,34 @@ def check():
     return [same, n]
 
 
-PARTS = ('chains', 'check', 'perfect', 'rounds', 'circuit')
+def show():
+    d = 7; m, E = ends(d); g = RNG(27); N = [[] for _ in range(m)]
+    for q, (a, b) in enumerate(E):
+        if isinstance(b, str): N[a].append((b, q))
+        else: N[a].append((b, q)); N[b].append((a, q))
+    ways = {}
+    while len(ways) < 14:                                                      # random walks over the Z squares that never use a square twice
+        q0 = int(g.integers(d)); v = E[q0][0]; seen, W = {v}, [q0]
+        while True:
+            o = [(w, q) for w, q in N[v] if q != W[-1] and w != 'T' and w not in seen]
+            if not o or len(W) > 13: break
+            w, q = o[int(g.integers(len(o)))]; W.append(q)
+            if w == 'U': ways[tuple(W)] = 1; break
+            seen.add(w); v = w
+    out = {'ways': sorted(map(list, ways), key=len), 'big': []}; d = 17; m, E = ends(d); M = matcher(m, E); Z = [c for c in layout(d) if c[0] == 'Z']
+    for p, want in ((.05, 0), (.14, 1)):                                       # below and above the crossing: one example in which the state survives, one in which it is lost
+        while True:
+            e = g.random(d * d) < p; y = np.zeros(m, np.uint8)
+            for j in np.flatnonzero(e):
+                for v in E[j]:
+                    if not isinstance(v, str): y[v] ^= 1
+            f = M.decode(y)
+            if int((e ^ f)[:d].sum() % 2) == want: break
+        out['big'].append({'p': p, 'e': np.flatnonzero(e).tolist(), 'y': [Z[i][1:3] for i in np.flatnonzero(y)], 'fix': np.flatnonzero(f).tolist(), 'lost': int(((e ^ f)[:d]).sum() % 2)})
+    return out
+
+
+PARTS = ('chains', 'check', 'perfect', 'rounds', 'circuit', 'show')
 if __name__ == '__main__':
     R = json.load(open(sys.argv[1])) if os.path.exists(sys.argv[1]) else {}
     for w in sys.argv[2:] or PARTS:
