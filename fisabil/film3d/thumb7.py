@@ -19,7 +19,7 @@ except ImportError:
 def s_thumb(S, T):
     B1.scene(1., 1.1)
     O.bristle((.95, .9, 0), 1.42, 5, 0.)
-    y = Eyes(None, (1.02, .30, 1.95), .21, 1.05, (.50, .26, .12))
+    y = Eyes(None, (1.02, .30, 1.95), .21, 1.05, (.20, .135, .075))
     mo = K.pbr("tmo", (.05, .012, .01), .6)
     K.prim("uv_sphere", "tm", mo, None, loc=(1.02, .32, 1.44), scale=(.16, .10, .24), segments=48, ring_count=30)
     td = K.pbr("ttd", (.55, .85, 1), .05, emit=(.25, .60, 1), es=.35, coat=1.)
