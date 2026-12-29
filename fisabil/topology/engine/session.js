@@ -22,7 +22,7 @@ export const card = (k, x, y, s, o = {}) => { if (s <= 0) return; group(x, y, s,
 // ---- the pages that begin and end a session ----
 const PLACE = k => S.icons.length === 6 ? [1550 - (k % 3) * 590, k < 3 ? 420 : 838] : k < 4 ? [1668 - k * 472, 420] : [1432 - (k - 4) * 472, 838];
 export const cards = (s, o = {}) => { for (let k = 0; k < S.icons.length; k++) { const [x, y] = PLACE(k); card(k, x, y, s(k), { hot: o.hot === k }); } };
-export const opening = (goal, id, cue) => { pg(-1, 0, goal); const t = B.T, a = at(id, cue) - .2; cards(k => 1.08 * back(lin(0, .5, t - a - k * .42))); };
+export const opening = (goal, id, cue) => { pg(-1, 0, goal); const t = B.T, a = Math.min(at(id, cue), at(id, 'w2')) - .2; cards(k => 1.08 * back(lin(0, .5, t - a - k * .42))); };
 const DO = [() => { for (let i = 0; i < 3; i++) { line([[-60, -46 + i * 46], [70, -46 + i * 46]], { c: '#8a6a4c', w: 9 }); dot(98, -46 + i * 46, 11, '#1f7fa3'); } },
   () => { ring(0, 0, 76, { c: '#c0392b', w: 13 }); ring(0, 0, 42, { c: '#c0392b', w: 11 }); dot(0, 0, 15, '#c0392b'); },
   () => { const g = B.g; for (let i = 0; i < 3; i++) line([[-90, -34 + i * 40], [30 - i * 34, -34 + i * 40]], { c: '#8a6a4c', w: 8 }); g.save(); g.translate(20, 34); g.rotate(-.9); rrect(0, -13, 104, 26, 4, '#e0a92e'); rrect(104, -13, 20, 26, 6, '#c9543c'); poly([[0, -13], [0, 13], [-32, 0]], '#f0d9b0'); poly([[-20, -5], [-20, 5], [-32, 0]], INK); g.restore(); },
