@@ -1,7 +1,7 @@
 // s8.js: lines 801-806, what the seven solutions have in common (three habits), and what comes next
 import * as B from 'board'; import { K, M, A, put, line, dot, ring, rrect, alpha, PI, TAU } from 'board';
 import { pg, wr, fade, done, habits, notebook, electron, volt, INK } from './kit.js';
-const H = [['802', A`نعدّ الشحنة كلّها`, () => put(M`1+1=2`, 0, 26, 112, { al: 'c', c: INK }), [[A`تنتقل وتنقسم`, 0, 'w4', K.y], [A`والمجموع ثابت`, 1, 'w8', K.c]]],
+const H = [['802', A`نعدّ الشحنة كلّها`, () => put(M`1+1=2`, 0, 26, 112, { al: 'c', c: INK }), [[A`تنتقل وتنقسم`, 0, 'w4', K.y], [A`وحاصل الجمع ثابت`, 1, 'w8', K.c]]],
   ['803', A`لا نكتفي بواحد`, () => { volt(-70, 0, 56, -.7, { c: '#1f7fa3' }); volt(70, 0, 56, .6, { c: '#c4470f' }); }, [[A`نقطتان، ومقياسان`, 0, 'w5', K.y], [A`التيّار، والمقاومة`, 1, 'w11', K.c]]],
   ['804', A`نضع الأرقام`, () => put(M`2\times10^{-5}`, 0, 26, 100, { al: 'c', c: INK }), [[A`اثنان يكفيان`, 0, 'w8', K.y], [A`والألوان ثلاثة`, 1, 'w15', K.c]]]];
 const end = () => done(A`سبع مسائل، وثلاث عادات`, '801'), hab = () => habits(A`ثلاث عادات نأخذها معنا`, H);
