@@ -1,0 +1,82 @@
+1|In 2023, researchers at Google published an experiment on the surface code. They started with a board of side three, then enlarged it to five. Did it become better?
+2|Only very little. In each round the logical qubit was wrong about three times out of a hundred, on both boards.
+3|Then they made a new chip, named Willow. They enlarged the board from three to five, and then to seven. Each time the error became about half of what it was.
+4|This is today's puzzle. Every transmon we add makes errors like the others. Why does adding help on one chip, and hardly help on another?
+5|We saw this in the computer: curves that cross at a border called the threshold. We used it without a proof. Today we pay this debt.
+6|First we count the ways in which the state is lost. Then we put an error in every gate. Then we compute how many qubits we need to bring the error down to one in a million.
+101|What do we want now? We want the probability of one single chain that crosses the board.
+102|Remember when the state is lost: when the errors and the correction together make a chain from edge to edge. Let n be the number of qubits in this chain.
+103|Some of these qubits had an error first, and the others were flipped by the correction. But the decoder always chooses the smaller number. So the errors are at least half of the chain.
+104|Which half? Every qubit in the chain is either faulty or sound. So the number of choices is at most two to the power n.
+105|If the probability of each error is p, then the probability of n over two errors together is p to the power n over two. We multiply by the number of choices and find an upper bound: two times the square root of p, all to the power n.
+106|Its physical meaning: every step added to the chain multiplies its probability by the same number. If p is one in a hundred, the square root is a tenth, and the number is a fifth.
+107|Pause the video and think. What is the upper bound for the probability of a chain of seven qubits, if p is one in a hundred?
+108|One fifth to the power seven: about thirteen in a million. So a long chain is very rare, and this is good for the large board. But how many chains are there in it?
+201|What do we want now? We want to count the ways from edge to edge.
+202|We walk on the orange squares. We enter a square through one corner, and three corners are left to go out through. So there are at most three choices in each step.
+203|We can start from any qubit in the first row, and there are d of them. So the number of ways is at most d times three to the power n.
+204|The program tried this on the board of seven. It counted the shortest ways one by one and found 296. Then, with two more steps, 977. Then more than two thousand.
+205|Pause the video and think. Our upper bound for the shortest ways is more than five thousand, and the true number is below three hundred. Why?
+206|Because many steps go back up, or end at the two sides, and we counted them all. That does not matter: an upper bound is enough for us, and it is easy to compute.
+207|So we have two numbers that compete. With every step, the probability of a chain gets smaller, and the number of chains gets larger. Which one wins?
+301|What do we want now? We want to multiply the two numbers and see which one wins.
+302|In every step we multiply by two times the square root of p for the probability, and by three for the number of ways. The product is six times the square root of p. We call it r.
+303|r says who wins. If it is smaller than one, the long chains, all together, are rarer than the short ones. If it is larger than one, the number of ways wins.
+304|This is exactly like an epidemic. If a patient infects fewer than one person on average, the epidemic stops and ends. If a patient infects more than one, it spreads quickly.
+305|The shortest chain has length d. So we add the chains from d upwards, and find an upper bound for losing the state: d times r to the power d, over one minus r.
+306|If r is smaller than one, r to the power d shrinks faster than d grows. So we enlarge the board, and the error becomes as small as we want.
+307|Pause the video and think. r is six times the square root of p. At what value of p does r become one?
+308|One over thirty-six, about three in a hundred. Below this value, enlarging always helps. This proves that the threshold exists!
+309|Physicists have known this argument since 1936. With it Peierls proved that a magnet stays ordered if we cool it below a certain temperature.
+401|What do we want now? The proof counted more than there is. We want the place of the threshold itself.
+402|We start with a measurement that is always right. We throw random errors on larger boards, of side five, nine and seventeen: two hundred thousand trials for each point.
+403|The curves cross near ten in a hundred. The threshold is more than three times the bound of the proof, because the proof counted many ways that never arrive.
+404|Look at the shape. The larger the board, the steeper the curve. On a board without end it becomes a single step: below the threshold the state always survives, and above it we know nothing about the state.
+405|This is called a phase transition, like water when it freezes. A small change in p changes the behaviour of the whole board.
+9405|A phase transition.
+406|Now we let the measurement be wrong with the same probability. The curves cross near three in a hundred. The threshold has gone down to about a third.
+407|Pause the video and think. With the rounds we walk in three dimensions: four directions in space and two in time. What does the proof say now?
+408|We enter through one, and five are left. Five times two times the square root of p must be smaller than one. So the bound of the proof is one in a hundred. More ways, so a smaller threshold.
+501|What do we want now? We want the threshold of a real device, in which every gate makes errors.
+502|We write the whole circuit in the program. Every gate, every preparation and every readout fails with probability p. And every qubit gets an error between the rounds with the same probability.
+503|Then we do what we did in the last lecture: we try every error alone, and write down which marks appear. On the board of nine we tried eighty-five thousand possible errors.
+504|In the orange squares no error leaves more than two marks. So the problem has not changed: we join the ends two by two.
+505|And the result? The curves cross near one in a hundred.
+506|Why ten times less? Because p is now the error of a single gate. And every qubit goes through four gates in each round, and waits. The helper is prepared and read as well.
+507|So a gate must succeed more than ninety-nine times out of a hundred. This is hard, but the best chips do it today. That is why many have chosen the surface code.
+601|What do we want now? We are below the threshold, and we want to know how much we gain when we enlarge the board.
+602|We know that the state is lost only by more than half of the way: two errors on the board of three, three on the board of five. So every two steps in the side add one error, that is, they multiply by p once more.
+603|At the threshold the error does not change with the side. So the number we multiply by is p over its value at the threshold. The error of the logical qubit follows this ratio, and the exponent is d plus one, over two.
+604|We call the inverse of this ratio Lambda. It is the error suppression factor of the code. Its meaning: how many times the error of the logical qubit shrinks when we add two to the side.
+9604|Lambda, the error suppression factor.
+605|We test the rule. If p is four in a thousand, the rule gives two and a half. The program gives about two and a quarter, from one board to the next. So the rule is a good approximation.
+606|Pause the video and think. On a chip with Lambda equal to two, how much do we add to the side to make the error a thousand times smaller?
+607|Two to the power ten is about a thousand. So we need ten steps, each adding two: twenty qubits in the side.
+608|The qubits together with the helpers are twice d squared, minus one. So a board of side twenty-seven needs more than fourteen hundred transmons. And this is for one logical qubit!
+609|If the error of the gates becomes half of what it was, Lambda doubles, and a much smaller board is enough. So we improve the gate first, and then we enlarge the board.
+701|What do we want now? We want to return to the puzzle and read the numbers of the two chips.
+702|On the first chip the error was 303 out of ten thousand, and then it became 291. So Lambda is very close to one. That chip was at the threshold itself!
+703|Willow has 105 transmons. The error was 65 out of ten thousand. Then thirty, on the board of five. Then fourteen, on the board of seven.
+704|So Lambda is 2.14. This is the first time we clearly see the surface code below the threshold, from three to seven.
+705|In the Zurich experiment the logical qubit lived shorter than a single transmon. Here it lived about three hundred microseconds, and the best transmon on the chip less than half of that.
+706|What changed between the two chips? The lifetime of the transmon became three times what it was: from twenty microseconds to sixty-eight. The gates became better, and so did the decoder.
+707|Then they added errors on purpose and measured the three boards. The curves crossed in the laboratory, as they crossed in the computer.
+708|One more condition is left: speed. New results arrive about every microsecond. If the decoder is slower than that, the results pile up. On the board of five it kept up with them, for a million rounds in a row.
+801|What do we want now? We want to know where this improvement stops.
+802|The researchers tried a simpler code, the repetition code, which protects from one kind of error only. They reached a distance of twenty-nine, and the error shrank eight times with each step.
+803|Then it stopped, at one in ten billion. The cause is something rare that happens about once every hour: many neighbouring qubits go wrong together.
+804|Pause the video and think. Which step of our proof falls if neighbours go wrong together?
+805|The step where we multiplied the probabilities. Taking p for each error is right if the errors are independent. So the threshold is a promise with a condition: errors that are small, and nearly independent.
+806|Today we protected a stored state. The threshold theorem is stronger than that: we can also compute, for as long as we want, if the error of every gate is below the threshold. How do we compute on a protected state?
+951|This is the whole board. On it are three ideas that we want to stay with you.
+952|First: two numbers compete. Its physical meaning: with every step the probability of a chain gets smaller and the number of chains gets larger. The threshold is where they are equal.
+953|Second: below the threshold, adding helps. Its physical meaning: parts that make few errors build together something better than every part in it.
+954|Third: Lambda says how much we gain. Its physical meaning: how many times we are below the threshold. The larger it is, the smaller the board we need.
+955|And we return to the ledger of debts. Today we paid the debt of the threshold. And we wrote a new one: how do we compute on a protected state? We pay it in Lecture 31.
+957|Answer from memory. Why is at least half of the chain made of real errors?
+958|Because the decoder chooses the smallest number of flips. So it never flips more than the errors did.
+959|And what does it mean that Lambda is smaller than one?
+960|It means that we are above the threshold. The more we enlarge the board, the more the error of the logical qubit grows.
+961|Three papers today. The paper of Dennis and colleagues, with today's proof. Google's experiment at the threshold. Then the Willow experiment, below it.
+962|After this lecture we solve the problems of error correction together. Then we ask: what do we do with a quantum computer? We begin with simulating nature itself.
+963|Until our next meeting.
