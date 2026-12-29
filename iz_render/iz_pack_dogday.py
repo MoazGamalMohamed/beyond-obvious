@@ -26,13 +26,56 @@ PAGE_COLS = ((1.0, 0.80, 0.84), (0.80, 0.90, 1.0), (0.84, 0.96, 0.80), (1.0, 0.9
 DAYS = (("WEDNESDAY", "husky", 2), ("THURSDAY", "dachshund", 3), ("FRIDAY", "poodle2", 4), ("SATURDAY", "pug2", 1),
         ("SUNDAY", "husky2", 0), ("MONDAY", "poodle", 0), ("TUESDAY", "pug", 1))
 PX, PY, PW, PH = 540, 370, 700, 760                                   # calendar page: centre x, top, size
-TUG_U = 0.76
-COVER_U = 0.70                                                        # cold open: the pug waves from TUESDAY
+COVER_U = 0.44                                                        # cold open: the pug waves from TUESDAY (Dec 29: TUESDAY now shows u ~0.36-0.52)
 
 
-def _u(t):
-    sp = next(((a, t0, t1) for a, t0, t1 in E._TL.spans if a == "gag"), None)
-    return 0.0 if sp is None else min(1.0, max(0.0, (t - sp[1]) / max(0.1, sp[2] - sp[1])))
+_BK = {}
+
+
+def _beats():
+    """Gag moments from the sung words (Dec 29: every take skips the calendar setup lines, so the calendar
+    follows the words, not fixed fractions of the gag): MONDAY, TUESDAY, the search, the tug."""
+    tl = E._TL
+    if _BK.get("tl") is tl:
+        return _BK
+    g0, g1 = next(((t0, t1) for a, t0, t1 in tl.spans if a == "gag"), (0.0, 1.0))
+
+    def word(stem, frac):
+        for ln in tl.lines:
+            for w in ln.get("words") or ():
+                if E.norm_txt(str(w[0])).startswith(stem) and g0 - 0.3 <= float(w[1]) <= g1:
+                    return float(w[1])
+        return g0 + frac * (g1 - g0)
+    _BK.clear()
+    _BK.update(tl=tl, g0=g0, g1=g1, mon=word("monday", 0.12), tue=word("tuesday", 0.36),
+               where=word("where", 0.52), tug=word("gives", 0.80) - 0.15)
+    return _BK
+
+
+MON, TUE, SUN = DAYS[5], DAYS[6], DAYS[4]
+SEARCH = (DAYS[6],) + DAYS[:5]                                        # TUESDAY, then WEDNESDAY..SUNDAY: no page for Bruno
+
+
+def cal_state(t):
+    """(top page, page underneath, fold, phase); phase is flip / show / search / tug."""
+    B = _beats()
+    if t < B["tue"] - 0.30:
+        a = B["g0"]
+        b = min(B["mon"] - 0.08, a + 0.25)
+        if t < b:
+            return SUN, MON, min(1.0, max(0.0, (t - a) / max(0.05, b - a))), "flip"
+        return MON, TUE, 0.0, "show"
+    if t < B["where"]:
+        a, b = B["tue"] - 0.30, B["tue"] - 0.10
+        if t < b:
+            return MON, TUE, (t - a) / (b - a), "show"
+        return TUE, DAYS[0], 0.0, "show"
+    if t < B["tug"]:
+        n = len(SEARCH) - 1
+        x = (t - B["where"]) / max(0.1, B["tug"] - B["where"]) * n
+        i = min(n - 1, int(x))
+        return SEARCH[i], SEARCH[i + 1], x - i, "search"
+    return SUN, MON, 0.0, "tug"
 
 
 def _ease(k):
@@ -99,31 +142,19 @@ def page(ctx, t, day, breed, col, fold=0.0, tug=0.0):
     ctx.close_path(); D.fill_stroke(ctx, col if k > 0 else (0.96, 0.96, 0.98), lw=7)
     if k > 0:
         D.rrect(ctx, -PW / 2 + 30, 40, PW - 60, 120, 16); D.fill_stroke(ctx, WHITE, lw=5)
-        D.text(ctx, day, 0, 100, 60, color=INK, sw=0)                   # fits inside both close-ups (x 335-753)
+        D.font(ctx, 60, True)
+        size = min(60, int(60 * 330 / max(1.0, D.text_w(ctx, day))))    # Dec 29: <= 330 px wide, inside both close-ups (x 335-753)
+        D.text(ctx, day, 0, 100, size, color=INK, sw=0)
         dog_face(ctx, 0, 440, 1.5, breed, t, wave=1.0 if day in ("MONDAY", "TUESDAY") else 0.0)
     ctx.restore()
 
 
-def calendar(ctx, t, u):
-    """Which page shows: a fast flip through the week, then MONDAY, TUESDAY, then a flutter while he tugs."""
-    if u < 0.50:
-        rate = 0.05
-        i = int(u / rate)
-        f = (u % rate) / rate
-        cur = DAYS[i % 5]
-        nxt = DAYS[(i + 1) % 5]
-    elif u < 0.62:
-        cur, nxt, f = DAYS[5], DAYS[6], 0.0
-        if u < 0.53:
-            cur, nxt, f = DAYS[4], DAYS[5], (u - 0.50) / 0.03
-    elif u < TUG_U:
-        cur, nxt, f = DAYS[6], DAYS[0], 0.0
-        if u < 0.65:
-            cur, nxt, f = DAYS[5], DAYS[6], (u - 0.62) / 0.03
-    else:
-        cur, nxt, f = DAYS[6], DAYS[0], 0.0
+def calendar(ctx, t):
+    """MONDAY flips in, then TUESDAY, a fast search through the rest of the week while he asks where his
+    day is, then he tugs at the last page (SUNDAY)."""
+    cur, nxt, f, ph = cal_state(t)
     page(ctx, t, nxt[0], nxt[1], PAGE_COLS[nxt[2]])                     # the page underneath
-    tug = _ease((u - TUG_U) / 0.05) * (0.6 + 0.4 * math.sin(t * 7)) if u > TUG_U else 0.0
+    tug = _ease((t - _beats()["tug"]) / 0.27) * (0.6 + 0.4 * math.sin(t * 7)) if ph == "tug" else 0.0
     page(ctx, t, cur[0], cur[1], PAGE_COLS[cur[2]], fold=min(0.999, f), tug=tug)
     for k in range(6):                                                  # the rings
         x = PX - PW / 2 + 70 + k * (PW - 140) / 5
@@ -135,13 +166,12 @@ def paint_back(ctx, t, act, Pp):
     C.backdrop(ctx, Pp, room=True)
     beat = 60.0 / E._TL.bpm
     if act == "gag":
-        u = _u(t)
-        if u < 0.5 or u > TUG_U:                                        # loose pages fluttering in the wind, behind the calendar
+        if cal_state(t)[3] != "show":                                   # loose pages fluttering in the wind, behind the calendar
             for i in range(5):
                 ph = (t * 0.7 + i / 5) % 1.0
                 ctx.save(); ctx.translate(1100 - 1300 * ph, 300 + 160 * i + 60 * math.sin(t * 2 + i)); ctx.rotate(t * 2 + i)
                 ctx.rectangle(-40, -30, 80, 60); D.fill_stroke(ctx, PAGE_COLS[i], lw=4); ctx.restore()
-        calendar(ctx, t, u)
+        calendar(ctx, t)
     elif act == "hook":
         def flip(x, y, i):
             k = abs(math.cos(math.pi * (t / beat + 0.2 * i)))
@@ -180,13 +210,14 @@ def paint_back(ctx, t, act, Pp):
 
 def stage_duo(ctx, t, act, beat):
     if act == "gag":
-        u = _u(t)
-        E.kiki(ctx, t, "happy" if u < TUG_U else "shock", "point", (-0.6, -0.4), dx=960 - E.KIKI_X, dy=0, scale=0.62)
-        if u < TUG_U:
-            flip = int(t * 4) % 2 == 0 and u < 0.5
-            E.bruno(ctx, t, "excited" if u < 0.5 else "sly", "up" if flip else "point", (0.2, -0.8),
+        ph = cal_state(t)[3]
+        E.kiki(ctx, t, "happy" if ph != "tug" else "shock", "point", (-0.6, -0.4), dx=960 - E.KIKI_X, dy=0, scale=0.62)
+        if ph != "tug":
+            busy = ph in ("flip", "search")
+            flip = int(t * 4) % 2 == 0 and busy
+            E.bruno(ctx, t, "excited" if ph != "search" else "sly", "up" if flip else "point", (0.2, -0.8),
                     dx=-90, dy=0, scale=0.96)
-            if u < 0.5 and int(t * 2) % 2 == 0:
+            if ph == "search" and int(t * 4) % 2 == 0:
                 C.burst(ctx, 300, 380, 66, "FLIP!", size=28)
         else:                                                           # tugging at the page corner
             pull = 30 * math.sin(t * 7)
