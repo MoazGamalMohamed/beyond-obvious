@@ -4,7 +4,7 @@ import { K, M, A, put, line, arrow, dot, ring, poly, alpha, lerp, cl, ss, TAU, P
 import { blend, shade, glow, electron, goat, view, arrow3, add, TAP, DRAIN } from '../../L23/scenes/kit.js';
 export * from '../../L23/scenes/kit.js'; export { SIM };
 export const EL = '#ffb45e', BF = '#b48cff', SEAC = '#2478a6', DN = '#ff9fc6', UP = '#ffffff', MU = '#1fd1a7', LEAK = K.r, GLASS = '#d9eef6', WATER = '#37a0d0', CLOTH = '#8c2c3a';      // electric field, magnetic field, the sea, the two arrows, the difference of the two surfaces, the leak
-setChain([A`المستوى الكيراليّ`, A`من أين تأتي؟`, A`في مجال ضعيف`, A`مقاومة تهبط`, A`القياس الصحيح`]);
+setChain([A`المستوى الكيراليّ`, A`من أين تأتي؟`, A`في مجال ضعيف`, A`مقاومة تهبط`, A`كيف نقيس؟`]);
 // ---------- the chiral level of the building: E_0 = J - |t1 + t2 exp(i k_z)|, J = t2 = 1, t1 = 1/2; tap at -K0, drain at +K0 ----------
 export const K0 = SIM.K ?? 1.8235, E0 = k => 1 - Math.hypot(.5 + Math.cos(k), Math.sin(k)), sideCol = k => blend('#a9b8bf', k < 0 ? TAP : DRAIN, cl((Math.abs(k) / K0) ** 2));      // the colour of the hand is strong at the points and is lost at the bottom of the sea
 // ---------- glass, water, table, cloth ----------
