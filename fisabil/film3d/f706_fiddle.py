@@ -123,9 +123,12 @@ def s_fake(S, T):
     X = D.tick("no", rd, PH, 2.3, .020)
     X.location = (0, -.05, .02)
     ST = K.empty("stm", (0, 0, 0))
-    K.prim("cylinder", "s", K.pbr("smp", (.55, .20, .06), .35, coat=.6), ST, loc=(0, 0, .05), radius=.21, depth=.09, vertices=60, bevel=.02)
-    K.prim("cylinder", "s", rd, ST, loc=(0, 0, -.005), radius=.20, depth=.02, vertices=60)
-    V.lathe("s", [(.05, .09), (.035, .20), (.075, .30), (.05, .37), (0, .39)], K.pbr("smp", (.55, .20, .06), .35, coat=.6), ST, n=40)
+    gn, br = K.pbr("smp", (.02, .16, .12), .3, coat=.7), K.pbr("smb", (.85, .60, .22), .25, metal=1)   # a wide block with a bridge handle, held from above
+    K.prim("cube", "s", gn, ST, loc=(0, 0, .055), scale=(.23, .17, .045), bevel=.025, size=2)
+    K.prim("cube", "s", rd, ST, loc=(0, 0, -.002), scale=(.21, .15, .010), size=2)
+    for q in (-1, 1):
+        K.prim("cube", "s", br, ST, loc=(.15 * q, 0, .16), scale=(.022, .035, .075), bevel=.008, size=2)
+    K.prim("cube", "s", gn, ST, loc=(0, 0, .235), scale=(.185, .036, .028), bevel=.02, size=2)
     n = len(T.lines[3]["words"])
     a = T.w(3, n - 1) - T.w(3) + .3
 
@@ -133,12 +136,12 @@ def s_fake(S, T):
         up = ease(seg(lt, .3, a - .25))
         dn = seg(lt, a - .10, a) ** 2
         bk = ease(seg(lt, a + .25, a + .7))
-        zz = lerp(lerp(.98, 1.72, up), .86, dn) + .42 * bk
+        zz = lerp(lerp(.98, 1.46, up), .86, dn) + .32 * bk
         ST.location, ST.rotation_euler = (.38 + .30 * bk, -.62, zz), (.42 * dn * (1 - bk), .5 * bk, 0)
         X.scale = (2.3 * (lt > a) + 1e-3,) * 3
         h = math.exp(-max(0, lt - a) * 7) * (lt > a)
         TB.location.z = .66 - .02 * h
-        F.pose(t, look=(-.1, -.6 * dn), wide=.3 + .4 * dn, brow=-.7, nod=-.10 * up + .22 * dn - .16 * bk, tilt=.05, lean=.10 * dn, a=(.12 + .2 * bk, -.70, max(.75, zz - .12)), b=(-.30, -.46, .74), blink=lt - .9)
+        F.pose(t, look=(-.1, -.6 * dn), wide=.3 + .4 * dn, brow=-.7, nod=-.10 * up + .22 * dn - .16 * bk, tilt=.05, lean=.10 * dn, a=(.12 + .33 * bk, -.80, (zz + .22 - .03 * bk) / 1.06), b=(-.30, -.46, .74), blink=lt - .9)
         hands(z, HANG, ((lerp(.36, .54, up), -.40, lerp(1.05, 1.30, up), .1, .8), (-.36, -.30, 1.05, .1, .6)), ease(seg(lt, .1, .4)))
         K.face(z, brows=lerp(.3, 1, dn), lids=lerp(.12, 0, dn), jaw=T.amp(t, "Z"), yaw=lerp(-.25, .3, dn), blink=lt - 1.2)
         S3.wear(z)
