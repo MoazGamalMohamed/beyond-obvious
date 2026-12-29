@@ -38,7 +38,7 @@ def office(warm=1., red=1., tgt=(0, 0, 1.1)):
     K.world((.012, .010, .028), 1)
     wl = K.pbr("owl", (.17, .075, .035), .75, bump=.5, bscale=6, col2=(.10, .04, .022), cscale=1.6)
     E = K.empty("of", (0, 1.7, 0))
-    for i in range(22):
+    for i in range(-14, 40):                                                            # the wall runs past the edge of every picture
         x = -3.3 + .3 * i
         if .55 < x < 1.95:
             K.prim("cube", "o0", wl, E, loc=(x, 0, .55), scale=(.144, .04, .55), bevel=.006, size=2)
