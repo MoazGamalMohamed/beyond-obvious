@@ -34,6 +34,7 @@ sh(f'cd /tmp && {PY} -c "from huggingface_hub import snapshot_download as s, hf_
 
 # one table for all lectures: line id = lecture * 100000 + its own id
 num = lambda l: int(l[1:]) + 500 * (l[0] == 'P')                     # L01 -> 1, the problem session P01 -> 501
+BEGIN = time.time()
 ALL = {'lines': []}; only = JOB.get('ids', {})
 for l in JOB['lectures']:
     sh(f'{PY} {E}/engine/script.py {E}/{l}/script.txt {W}/{l}.json'); n = num(l)
@@ -48,10 +49,14 @@ K = [str(JOB.get('first', 0) + k) for k in range(JOB['takes'])]
 sf.write(f'{W}/N_ref.wav', *sf.read(f'{V}/narrator.flac')); open(f'{W}/N_ref.txt', 'w').write(open(f'{V}/narrator.txt').read())
 base = dict(VREF=W, NOTE=JOB.get('note', ''), MODE=JOB.get('mode', 'ref'), DEV=DEV, TH='2' if CARD else str(os.cpu_count() or 4), N=str(JOB.get('n', 16) if CARD else 8))
 for again in range(3):                                                    # a second and third start pick up what a crash or a full memory left out
-    rc = together([(f'{PY} {V}/say.py {W}/all.json {T} {",".join(K[g::G])}', dict(base, CUDA_VISIBLE_DEVICES=str(g)), f'{OUT}/say{g}.log') for g in range(G) if K[g::G]])
+    rc = together([(f'timeout {int(max(60, 9 * 3600 - time.time() + BEGIN))} {PY} {V}/say.py {W}/all.json {T} {",".join(K[g::G])}', dict(base, CUDA_VISIBLE_DEVICES=str(g)), f'{OUT}/say{g}.log') for g in range(G) if K[g::G]])
     have = len(glob.glob(f'{T}/*_*.wav')); say('recorded', have, 'of', len(ALL['lines']) * len(K), rc, '|', tail(f'{OUT}/say0.log', 2))
-    if have >= len(ALL['lines']) * len(K): break
+    if have >= len(ALL['lines']) * len(K) or time.time() - BEGIN > 8.5 * 3600: break
     base['N'] = str(max(4, int(base['N']) * 2 // 3))
+
+os.makedirs(f'{W}/raw', exist_ok=True)                                    # every take is saved before the listening: a session that ends too early loses only the tests
+for f in glob.glob(f'{T}/*_*.wav'): sf.write(f'{W}/raw/{os.path.basename(f)[:-4]}.flac', *sf.read(f))
+sh(f'cd {W} && tar cf {OUT}/raw.tar raw')
 
 F = sorted(glob.glob(f'{T}/*_*.wav')); TXT = {l[0]: l[2] for l in ALL['lines']}; idof = lambda f: int(os.path.basename(f).split('_')[0]); AR = [f for f in F if re.search('[\u0621-\u064a]', TXT[idof(f)])]
 P = min(4, os.cpu_count() or 4) if CARD else 2; H = f'{W}/heard'; os.makedirs(H, exist_ok=True); ev = lambda k: dict(LINES=f'{W}/all.json', TH='1' if CARD else '2', HOWPUZZLE=V, PYTHONPATH=V, EARDEV=DEV, CUDA_VISIBLE_DEVICES=str(k % G), EMC=f'{W}/emc{k}')
@@ -74,4 +79,4 @@ for l in JOB['lectures']:
     if JOB.get('cpu'): sh(f'TH=4 PYTHONPATH={V} HOWPUZZLE={V} {PY} {V}/taa.py {D}/ta.json {l} $(ls {D}/*_*.flac | grep -v "/9[0-9][0-9][0-9]_")', log=f'{OUT}/taa.log')   # the ending of every feminine t
     sh(f'cd {OUT} && tar cf {l}.tar {l} && rm -r {l}'); b = [v[0] for v in M.values()]; a = [r for r in b if r['words'] is not None]
     say(l, len(M), 'lines; best takes: words mark above 2:', sum(r['words'] > 2 for r in a), '| narrator below .84:', sum(r.get('line', 1) < .84 for r in a), '| weakest window below .62:', sum(r.get('low', 1) < .62 for r in a), '| tone above -40:', sum((r.get('tone') or -60) > -40 for r in b))
-say('end')
+sh(f'rm -f {OUT}/raw.tar'); say('end')
