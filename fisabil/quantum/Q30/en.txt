@@ -1,0 +1,91 @@
+1|In 2019, Google announced big news. A chip with fifty-three qubits finished a job in two hundred seconds. They estimated that the largest supercomputer needs ten thousand years.
+2|Five years later, researchers in China did the same job on a large ordinary computer. Not in ten thousand years, but in eighty-six seconds!
+3|And the story repeated itself in the summer of 2026. IBM ran a circuit on seventy qubits in a quarter of an hour. About two weeks later, other researchers calculated it in thirty-seven minutes.
+4|But the story did not end. IBM changed the shape of the circuit. And the same researchers wrote: our method cannot do this one.
+5|This is today's puzzle. When do we say that the quantum computer is truly ahead? And how do we check a result, if nobody can calculate it?
+9005|Quantum advantage.
+101|What do we want now? We want to agree on the rules of the race before we ask who won.
+102|There are three rules. The same problem for both. The same allowed error. And against the quantum machine stands the best ordinary method that anyone knows, not the first one that comes to mind.
+103|So what is the problem? Factoring numbers needs a very long circuit, and today's machines cannot bear it. So researchers chose a problem that suits the machine: the random circuit.
+9103|A random circuit.
+104|We throw dice, and they choose a gate for every qubit. Then we join every two neighbours with a gate on two qubits. We repeat this twenty times. Then we measure, and read a string of zeros and ones.
+105|We run the same circuit again and again, and each time another string comes out. What is asked: a million strings with the right probabilities. This is sampling.
+9105|Sampling.
+106|Pause the video and think. Why do we choose the gates at random, and not a well-ordered circuit?
+107|Because order gives a shortcut. If the circuit has a symmetry, an ordinary computer may use it to calculate quickly. A random circuit leaves no shortcut that we know. It is a playing field for the race, not a useful problem.
+201|What do we want now? We want to know the shape of the probabilities that come out of a random circuit.
+202|Point laser light at a rough wall. You will not see an even spot, but bright points and dark points. This is called a speckle pattern. Its cause is interference: many waves arrive at every point, with random phases.
+9202|Speckle.
+203|A random circuit does the same thing with strings. Many paths arrive at every string, and every path has an amplitude. So some strings become likely, and some hardly ever appear.
+204|We call the number of strings capital N. We multiply the probability p by N, and get a number x. If x equals one, the string is ordinary. If it is larger than one, the string is bright.
+205|How many strings have an x above a number t? The amplitude is a sum of many arrows in random directions, so it is a random walk in the plane. The fraction follows from that: e to the minus t.
+206|We asked the program. Sixteen qubits, with sixty-five thousand strings. The points come from the circuit, the line from the rule. Thirty-seven out of every hundred strings are brighter than the average.
+207|This pattern is the fingerprint of the circuit. We change one thing: we let a single gate fail in the middle. Another pattern comes out, with no relation to the first. There are bright points, but in other places.
+208|So a good machine is one that reads the bright strings more often. This is where the test comes from.
+301|What do we want now? We want one score for the machine, that tells us how often the circuit ran without any fault.
+302|We take every string that the machine read. We calculate its x on an ordinary computer, from the ideal circuit. Then we take the mean.
+303|Pause the video and think. A machine gives completely random strings, all with the same probability. What is its mean x?
+304|One, because the mean of x over all the strings is one. The ideal machine reads the bright strings more often, so its mean becomes exactly two.
+305|We subtract one, and get the score F. One for the ideal machine, zero for a machine that knows nothing about the circuit. It is called cross-entropy benchmarking.
+9305|Cross-entropy benchmarking.
+306|Its physical meaning is simple. A run without an error has the mean two. A run with a single error gives another pattern, so its mean is one. So F is the fraction of clean runs.
+307|The program tried this on twelve qubits, with errors in the gates. The score and the fidelity go down together. And with them goes the rule that we know: one minus e, to the power G.
+308|And Google's score? Two parts in a thousand! In every thousand runs, the circuit worked without an error only twice. But it is not zero. With a million strings, the error of the measurement is one part in a thousand. That is why they repeated the experiment with ten circuits.
+309|And here is a problem. To know x, we need an ordinary computer that calculates the circuit! Where it fails, we cannot give a direct score. So the researchers measured easier circuits, and then estimated the rest.
+401|What do we want now? We want to sit in the rival's place. How does an ordinary computer calculate a random circuit?
+402|The first way: we write all the amplitudes in memory. For fifty-three qubits, nine thousand million million amplitudes. Every new qubit doubles the memory and the time. We saw this in the running time of our own program.
+403|The second way: we do not keep the table. We follow one path from the beginning of the circuit to its end, and multiply its amplitudes. Then the next path, and we add. The memory here is very small, but the number of paths is enormous.
+404|Pause the video and think. This way works for every quantum circuit. So is there a number that a quantum computer can calculate, and an ordinary computer can never calculate?
+405|No. Everything that a quantum machine calculates, an ordinary computer calculates too, if we wait long enough. So the whole race is about time.
+406|Between the two ways there is a smarter one. We cut the chip into two halves. Each half is small and easy. But every gate that we cut splits into two cases. So with K cut gates, we add two to the power K paths.
+407|And here is the most beautiful trick. The score of Google's machine is two parts in a thousand. So the rival does not need all the paths. Two in a thousand of them are enough!
+408|The program tried it. Twelve qubits, and nine cut gates. We added only a quarter of the paths, and the fidelity was a quarter. We added one part in sixteen, and it was one part in sixteen.
+409|With these ideas, and with a smarter cut each time, the time fell from ten thousand years in the first estimate, to fifteen hours in 2022, and then to eighty-six seconds.
+9409|Tensor networks.
+410|So the first number was not a lie. It was an estimate for the best method they knew at that time. But the best method that we know is not the best possible method.
+501|What do we want now? We want to know where the quantum machine can win. It is not free either.
+502|If the circuit is short, there is little entanglement, and the ordinary computer calculates it. If it is very long, errors pile up and the score becomes almost zero. So a win is possible in a window between them.
+503|A small score hurts the machine twice. If it is F, we need one over F squared strings to see it. And at the same time the rival has less work, because it adds a smaller part of the paths.
+504|In 2022 came a proof. If every gate has a fixed error, and the circuit grows, then there is an ordinary method whose time does not grow exponentially. It is not practical today, but it says something important.
+505|Pause the video and think. What does this proof say about the future of a quantum computer, as long as it does not correct its errors?
+506|It says: more qubits alone are not enough. An advantage that grows with the size of the problem needs errors that shrink with it. And we know no way to do that except correction.
+507|The window becomes wider when the error of a gate goes down. In 2024, Google published a larger circuit: sixty-seven qubits, and about nine hundred gates on two qubits. Until today, we have found nobody who published a calculation of it.
+508|How long does a supercomputer need for it? The paper itself gives two numbers. Ten thousand years, if we use all of its memory. And twelve years, if we add all of its disks. So always look at what the number assumes.
+601|What do we want now? We want to know if there is a proof, not only an estimate.
+602|The theory of complexity does not count seconds. It asks: how does the number of steps grow when the problem becomes larger? If it grows like a fixed power, such as the square or the cube, we call the problem easy.
+9602|Computational complexity.
+603|The problems that are easy for an ordinary computer form a class called P. Those that are easy for a quantum computer form a class called BQP. The second contains the first, because a quantum circuit can carry out every ordinary calculation.
+604|Factoring numbers is in the second class, by Shor's algorithm. We know no easy ordinary method for it. But nobody has proved that there is none! So until today, there is no proof that the two classes are different.
+605|Pause the video and think. Someone said: the quantum computer tries all the solutions at once, so it solves every hard problem. Where was this person wrong?
+606|In the reading. The measurement gives one random solution. We gain only if interference makes the wrong solutions cancel each other. For a search in an unsorted list, the most that interference can give is the square root, and that is Grover's gain.
+607|And random circuits? We have strong evidence. To calculate the probability of one string exactly is as hard as the hardest counting problems that we know. This is proved.
+608|But the proof is about the exact calculation, and the real machine makes errors, few or many. Between them there is a gap that is not closed yet. So the theory says: do not expect an easy way for all circuits. It says nothing about one particular circuit.
+701|What do we want now? We want a result that we can check, even if an ordinary computer cannot calculate it. Researchers have tried four ideas.
+702|The first idea: a number that another machine can measure. This is the echo of Lecture 28. Google measured it with sixty-five qubits in two hours, and estimated three years for a supercomputer.
+703|In December 2026, two researchers published an ordinary calculation that comes close to these measurements. They described fully the twenty-eight qubits with the largest effect, and turned the rest into a random field. They needed less than ten minutes for a circuit. The paper has not been reviewed yet.
+704|The second idea: we hide one very bright string, known only to us, and ask the machine for it. The check is easy. But the circuit lost its randomness, so researchers found a shortcut in it, and calculated it in about an hour on a single graphics processor.
+705|The third idea: the circuit is a witness for itself. We put checks in it that reveal most errors when they happen, as we did in the error-correcting codes. So we know that the fidelity is at least about thirty-five out of a hundred, without calculating the circuit. This is the circuit of IBM.
+706|The fourth idea turns speed itself into evidence. We send a new circuit, and ask for a string from it within two seconds. A supercomputer needs a hundred seconds. If the strings come fast and with a good score, they come from a quantum measurement, and a quantum measurement is random.
+707|So in 2025 came random numbers that can be trusted by someone who does not trust the machine. This is a first useful application of random circuits.
+9707|Certified randomness.
+708|Pause the video and think. Which problem in this course is hard to solve, but easy to check with paper and pencil?
+709|Factoring a number. We multiply the two factors, and look. We do not need to trust anyone. But it needs a machine that corrects its errors, and that is the next lecture.
+801|What do we want now? We want to read any announcement with a fair eye. We do not believe it too quickly, and we do not reject it too quickly.
+802|The first question: is it one problem for both, with the same error? The second: how did they check the result?
+803|The third: which ordinary method did they compare with, and for how many months have others tried to beat it? The fourth: does the difference grow when the problem grows, with the errors as they are?
+804|Pause the video and think. A company says: we solved in one minute what an ordinary computer needs a thousand years to solve. Which question do you begin with?
+805|A thousand years with which method? Nobody measured this number. It is an estimate. And we have seen ten thousand years become eighty-six seconds.
+806|So where are we at the end of 2026? In sampling, circuits have been run that nobody has calculated until now. For a useful problem, no advantage has yet been shown that has lasted against the best replies.
+807|This is not a failure. An announcement, then a reply, then a stronger announcement. This is how science works. On the way the machines became better, and the ordinary methods became better with them.
+951|This is the whole board. It holds three ideas that we want to stay with you.
+952|First: the score F is the fraction of clean runs. Its physical meaning: interference makes a pattern of light and dark, and one error turns it into another pattern.
+953|Second: an ordinary computer can always do it, and the race is about time. Its physical meaning: every quantum result is a sum of paths. Their number is what tires the rival.
+954|Third: errors help the rival. Its physical meaning: every error wipes out a part of the interference, and what has no interference, an ordinary computer can calculate.
+955|In the ledger of debts, today we paid the debt of the random circuits, and we know when to call it an advantage. One debt is left: how do we calculate with a protected state?
+957|Answer from memory. What is the mean x of an ideal machine? And what is it for a machine that knows nothing about the circuit?
+958|Two for the first, and one for the second. The difference between the mean and one is the score.
+959|And why was it easier for the rival to imitate a machine whose score is two parts in a thousand?
+960|Because it adds only two in a thousand of the paths. The fraction of the paths that it adds is the fidelity that it reaches.
+961|Today's papers are three. Google's announcement of 2019. The calculation that needed eighty-six seconds. And the IBM circuit that is a witness for itself.
+962|In the next lecture we ask: how do we apply a gate to protected information, without revealing it? And how many qubits do we need to break a real code?
+963|See you next time.
