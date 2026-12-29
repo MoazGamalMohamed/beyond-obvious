@@ -49,7 +49,10 @@ if what == 'up':
 elif what == 'captions':
     y, v = youtube(), state['uploaded'][code]['id']
     for lang, name in (('ar', 'العربية'), ('en', 'English')):
+        if sys.argv[4:] and lang not in sys.argv[4:]: continue                                      # python publish.py captions L02 FOLDER en: only this language
         y.captions().insert(part='snippet', body=dict(snippet=dict(videoId=v, language=lang, name=name, isDraft=False)), media_body=MediaFileUpload(os.path.join(sys.argv[3], '%s_%s.srt' % (code, lang)), mimetype='application/octet-stream')).execute(); print('captions', lang)
+elif what == 'cover':                                                                          # the cover alone (when the day's quota was used up at the upload)
+    youtube().thumbnails().set(videoId=state['uploaded'][code]['id'], media_body=MediaFileUpload(os.path.join(sys.argv[3], code + '_cover.jpg'))).execute(); print('cover set')
 elif what == 'text':
     s, loc = snippet(code, sys.argv[3]); y = youtube(); y.videos().update(part='snippet,localizations', body=dict(id=state['uploaded'][code]['id'], snippet=s, localizations=loc)).execute(); print('texts written')
 elif what == 'check':
