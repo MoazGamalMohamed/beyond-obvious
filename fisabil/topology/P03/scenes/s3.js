@@ -4,7 +4,7 @@ import { pg, wr, pop, fade, term, tick, think, answer, row, plotBox, valleys, vy
 const G = A`نريد: زمن الدورة، والمسافة`, D = SIM.paris;
 // the place of the atom in Paris (micrometre) at the share s of a round, from the program
 const place = (s, k = 0) => { const [T, X] = D.rows[k], P = k ? 4.14 : 8.28, t = (s % 1) * P; let i = 0; while (i < T.length - 2 && T[i + 1] < t) i++; return lerp(X[i], X[i + 1], cl((t - T[i]) / (T[i + 1] - T[i]))); };
-const light = (y, s, o = {}) => { const a = 150, x0 = 260; valleys(110, 1810, x0, y, -48, a, { w: 7 }); const X = x0 + place(s) / .426 * a; caes(X, vy(X, x0, y, -48, a) - 32, 32, { look: [.7, .1] }); push(X + 46, vy(X, x0, y, -48, a) - 32, 130); put(M`\Pu{F}`, X + 110, vy(X, x0, y, -48, a) - 60, 80, { al: 'c' }); return X; };
+const light = (y, s, o = {}) => { const a = 150, x0 = 260; valleys(110, 1810, x0, y, -48, a, { w: 7 }); const X = x0 + place(s) / .426 * a; caes(X, vy(X, x0, y, -48, a) - 32, 32, { look: [.7, .1] }); push(X + 46, vy(X, x0, y, -48, a) - 32, 130); put(M`\Pu{F}`, X + 110, vy(X, x0, y, -48, a) - 100, 80, { al: 'c' }); return X; };
 // ---- 301-302 ----
 const ask = () => {
   const s2 = on('302', -.02), t = B.T; pg(s2 ? 0 : 1, 3, G); light(410, Math.max(0, (t - at('301', 'w10')) / 6)); if (!s2) { wr(A`زمن الدورة؟`, 1850, 720, 116, '301', 'w14', { c: K.y }); wr(A`وأبعد مسافة؟`, 1850, 890, 116, '301', 'w16', { c: K.g }); return; }
