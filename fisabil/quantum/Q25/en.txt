@@ -1,0 +1,95 @@
+1|In 2021, researchers in Maryland lined up fifteen ions above a chip, inside a vacuum chamber.
+2|Nine of them carry together the state of one qubit. Then the researchers changed one ion on purpose: they flipped its bit, or its phase, or both together.
+3|Beside them are four helper ions. From their outcomes, the researchers knew the kind of the error and its place.
+4|This is today's puzzle: the possible errors are infinitely many, while the outcomes of the helpers are limited in number. So how are they enough to correct every possible error?
+5|In the last lecture we found two codes. The first protects from X and does not see Z. The second protects from Z and does not see X.
+6|Today we put one inside the other, as Shor did. Then we prove that it protects from every error in one qubit. And at the end we look for the smallest code that does this.
+101|What do we want now? We want one code that sees X and Z together.
+102|We start with the code that protects from Z: alpha on plus plus plus, plus beta on minus minus minus. Every symbol here is one qubit, and its bit can flip.
+103|So we protect each of the three with the first code: in place of each qubit we put a group of three qubits.
+104|The state plus becomes: zero zero zero, plus one one one, over the square root of two. And the state minus is the same, but the sign between the two terms is a minus.
+105|So we have three groups, each with three qubits. The total is nine.
+106|The whole state is like this. With alpha, the signs of the three groups are all plus. With beta, they are all minus. This is the Shor code.
+9106|The nine-qubit Shor code.
+107|It is like a box inside a box. The inner one keeps out the water, and the outer one keeps it from breaking. One of them alone is not enough.
+108|We make it in the same order. Two controlled NOTs, then a Hadamard on three qubits. Then two controlled NOTs in every group. So eight two-qubit gates are enough.
+201|What do we want now? We want to find a bit flip in any of the nine.
+202|Inside every group, the qubits are equal in each term. So we measure the parity of the neighbours, as we learned. Two helpers for each group, six for the three.
+203|An example: the fifth qubit flips. It is in the middle of the second group. Its two helpers become one and one, and the other four stay zero. So we apply X to the fifth.
+204|And every group corrects itself alone. If one qubit flipped in each group, we would correct all three together!
+205|Pause the video and think. What happens if two qubits flip in the same group?
+206|The outcome points to the third, which is sound. We flip it, and now all three have flipped. So each term takes the place of the other.
+207|In a group whose sign is plus, nothing changes at all. And in one whose sign is minus, the state is multiplied by minus one. So the sign of beta alone changes, and the state is lost.
+301|What do we want now? We want to find a phase flip.
+302|We apply Z to one qubit. The sign of the term one one one changes in its group. So the group that was plus is now minus, and the one that was minus is now plus.
+303|So with alpha and with beta, one group has become different from the other two. We compare the signs of the groups, as we compared the bits.
+304|And how do we know the sign? We saw it a moment ago. If we flip all three, the state plus stays as it is, and the state minus is multiplied by minus one.
+305|So X on the three qubits together is a quantity that we can measure, and its value is the sign. And X on six qubits, from two groups, has as its value the product of the two signs: plus one if they are equal, and minus one if they differ.
+306|We measure it with a helper that starts in the state plus. We apply from it a controlled NOT to the six, then a Hadamard on it, then we measure it. The sign moves to the phase of the helper, as it did in the Deutsch algorithm.
+307|Two comparisons are enough: between the first and the second, then between the second and the third. So we have eight outcomes in all.
+308|Pause the video and think. The two outcomes point to the second group. Which of its three qubits is the one that changed? And how do we correct it?
+309|We do not know, and we do not need to know! Z on any of them changes the state in the same way. So we apply Z to any one of the three, and the state comes back whole.
+401|What do we want now? We want to go back to the puzzle: an error of any kind.
+402|We start with Y. It is X and Z together, multiplied by i. So it shows in the outcomes of the bits, and in the outcomes of the signs too.
+403|So we have three kinds in nine places: twenty-seven possible errors. And each has a syndrome from which we know how to correct it.
+404|Now an error of any kind. In the twenty-second lecture we found that every error in one qubit is written as a sum of four terms: I, X, Y and Z.
+405|So the state of the nine qubits after the error is a sum of four terms too. And each of them has a different syndrome.
+406|Then we measure the syndrome. One term of the four is left, and we know which one it is. So we correct it, and the state comes back whole.
+407|An example: you applied a Hadamard gate to the first qubit without wanting to. And Hadamard is X plus Z, over the square root of two. So in half of the cases the outcomes point to X, and in the other half to Z. In both cases we know how to correct.
+408|And we did not say that the error is a rotation. The ion may fall to the zero, or become entangled with its surroundings. This too is a sum of the four terms, so the same proof applies to it.
+409|Pause the video and think. Someone took one ion of the nine, and put in its place another ion in a random state. Do we get the state back?
+410|Yes! Everything that happens to one ion is a sum of the four. So there is nothing of the information in any single ion that could be lost.
+411|This is the solution of the puzzle. We do not correct infinitely many errors. We correct three kinds only, and the measurement turns every other error into one of them, or wipes it out.
+501|What do we want now? We want a shorter way to describe the code. Writing the state of a hundred qubits needs more amplitudes than can be written.
+502|Look at the eight quantities that we measure. Six of them are the product of Z on two neighbouring qubits. And two are the product of X on six. Before any error, the value of each of them is plus one.
+503|This means that each of them leaves the state as it is, whatever alpha and beta are. This is why they are called the stabilizers.
+9503|Stabilizers.
+504|So instead of writing the state, we write what does not change it. We describe a square in the same way: a shape that comes back as it was after a quarter of a turn.
+505|And how does an error show in them? On one qubit, if we change the order of X and Z, the sign changes. The same goes for Y with each of them.
+506|So we write the error under the stabilizer, and we count the places with two different letters. If their number is odd, the value becomes minus one. If it is even, it does not change.
+507|An example: Y on the fifth. It meets the Z stabilizer on the fourth and the fifth in one place, so its value becomes minus one. And it meets each of the two X stabilizers in one place too. We found the syndrome by counting alone, and we did not write a single amplitude.
+508|Pause the video and think. We learned that we do not measure X and Z together. So how do we measure one stabilizer made of X, and another made of Z?
+509|We count. The Z stabilizer on the first and the second, and the X stabilizer on the first six, meet in two places. So the sign changes twice, and comes back as it was. So we can measure them together.
+510|And why eight stabilizers? Nine qubits have a space of dimension five hundred and twelve. And every stabilizer keeps half of it. So after eight, only two dimensions are left: one logical qubit.
+601|What do we want now? We want to know when the code fails.
+602|It fails if the state has changed, and no stabilizer has changed. We saw an example: X on the three qubits of a group. It changed the sign of beta, and all the outcomes stayed zero.
+603|Another example: Z on one qubit from each group. The signs of alpha all become minus, and the signs of beta all become plus. So alpha and beta have changed places.
+604|And if we do this on purpose, it is a gate on the logical qubit! If it happens by mistake, the state is lost.
+605|The smallest number of qubits that is enough for a change like this is here three. It is called the distance of the code.
+9605|The code distance.
+606|It means: between two correct states there are three steps. After one step, we know which of them is closer. After two steps, we choose the wrong state. So a distance of three corrects one error, and a distance of five corrects two.
+607|Pause the video and think. Two qubits were lost, and we know which ones. Is a distance of three enough?
+608|Yes. We know the place. And the distance says that any change in two qubits shows in the stabilizers, or does not harm the state. So with an error whose place we know, we can bear twice as many.
+609|And can we increase the distance? We take five groups, with five qubits in each. So the distance is five, and the number of qubits is twenty-five. But the X stabilizer is now on ten qubits in place of six. We will come back to this problem.
+701|What do we want now? We want to know the smallest code that corrects any error in one qubit.
+702|One year after the Shor code, the British physicist Andrew Steane found a code of seven qubits. And Laflamme and his colleagues found a code of five.
+703|Would four be enough? Suppose that they are. The distance of the code is three. So we get the state back if two of its qubits are lost.
+704|Now I give you two of the four, and I keep two. From what you hold, two qubits are lost, so you get the state back. And from what I hold, two qubits are lost, so I get it back too!
+705|So we have two copies of a state that we do not know. And this is forbidden by the no-cloning theorem. So four are not enough, and five is the smallest.
+706|And in the code of five there is a beautiful count. It has four stabilizers, so the number of possible syndromes is sixteen. The possible errors in one qubit are fifteen. And with them is the case of no error. So every case has a syndrome of its own, and not one is left over.
+707|But the smallest is not always the best. In the code of seven, for example, we apply Hadamard to each qubit alone, and this makes a Hadamard on the logical qubit. And no error moves from one qubit to another. This does not happen in the code of five.
+801|What do we want now? We want to see what happens in the ions themselves.
+802|The Maryland researchers used a code that is close to the Shor code. It has the same nine ions, and four stabilizers. Each of them is on six ions: two made of X and two made of Z.
+803|They applied Y to the first ion. One helper of each kind changed, as the calculations say. But every helper is wrong about once in four. For measuring the four stabilizers needs many gates.
+804|Then they measured the error of the preparation and the readout. In a single ion, about five in a thousand. In the logical qubit, three in a thousand. So the nine together are better than one!
+805|But the superposition in a single ion lasts about six hundred milliseconds. In the logical qubit after the correction, less than eighty. For they corrected only once, at the end, and did not repeat the correction as time went on.
+806|In the same year, researchers at Honeywell put one logical qubit in seven ions, with the Steane code. They measured the syndrome and corrected, time after time, while the experiment was still running.
+807|So the code works as we calculated. The problem is in measuring it: the more qubits there are in one stabilizer, the larger the error of its measurement.
+901|What do we want now? We want to test all of this with a program that does not use our theorems.
+902|We give the program only the stabilizers. It finds by itself the two states of the code. Then it follows five hundred and twelve amplitudes, puts the errors in them, measures the stabilizers, and corrects.
+903|First, an error in one qubit: a rotation by any angle about any axis, then a fall to the zero, then a new qubit in its place. The state came back whole every time.
+904|Then random errors in all the qubits, with probability p for each. If p is one in a hundred, the state is lost less than twice in a thousand. And near ten in a hundred, the code does not help at all.
+905|And why does the code help when p is small? Because the state is lost only by two errors at least. So the probability follows the square of p. We calculated the number in front of it, and found thirteen. So if p becomes ten times smaller, what is lost becomes a hundred times smaller.
+906|And the code of five is a little better than the code of nine. For every qubit that we add is another place for an error. But here we assumed that we measure the stabilizers perfectly.
+951|This is the whole board. On it are three ideas that we want to stay with you.
+952|First: we put a code inside a code. Its physical meaning: we find a bit flip by comparing inside the group, and a phase flip by comparing between the groups.
+953|Second: if we correct X and Z, we correct any error at all. Its physical meaning: every error is a sum of four terms, and the measurement picks one of them.
+954|Third: we describe the code by what does not change it. Its physical meaning: a stabilizer is a quantity whose value we know in advance. If it has changed, then some error has happened.
+955|Back to the ledger of debts. Today we paid one: how do we protect from X and Z together. The debt of the threshold is still open. And we add a new one: if the helper makes an error while it measures six qubits, it may carry the error to them. How do we prevent that?
+957|Answer from memory. Why do we not need to know which qubit in the group was hit by Z?
+958|Because Z on any of the three changes the same sign. So the correction is the same in all cases.
+959|And why is there no code of four qubits that corrects every error?
+960|Because we could split it into two halves, and get the state back from each half. Then we would have copied it.
+961|Today's papers are three. Shor's paper, with the code of nine. The paper of Laflamme and his colleagues, with the code of five. And the experiment with ions in Maryland.
+962|We want a code whose distance grows as we wish, in which every stabilizer touches only four neighbours. Does it exist? Yes, and it is drawn on a surface. This is the subject of our next lecture.
+963|Until we meet again.

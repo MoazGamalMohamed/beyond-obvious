@@ -1,0 +1,4 @@
+// cover.js: the cover of Lecture 25: the row of ions, one of them red, and the promise
+import { K, A, M, put } from 'board'; import { ions, DATA, HELP } from './lab3d.js'; import { over } from './kit.js'; import { right } from './film.js';
+export const poster = () => { ions({ cam: [-4.2, 1.8, 3.9], look: [1.0, .65, 0], fov: 38, d: .9, h: .7, i: .1, bad: i => i === DATA[2] ? 1 : 0, say: i => i === HELP[0] || i === HELP[2] ? 1 : 0 }); right(760);
+  over(() => { put(A`*شفرة واحدة`, 1840, 260, 160, { c: K.y }); put(A`*ضدّ كلّ خطأ`, 1840, 520, 160, { c: K.y }); put(A`يصيب واحدًا من تسعة كيوبتات`, 1840, 735, 76, { c: K.w }); put(M`\mathrm{Shor's\ nine\text{-}qubit\ code}`, 1840, 880, 76, { al: 'r', c: K.c }); put(A`الحوسبة الكمّيّة من الصفر {m|\cdot} {m|25}`, 1850, 1020, 62, { c: K.s }); }); };
