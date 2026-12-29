@@ -17,7 +17,7 @@ for c in ('alone', 'around', 'outside', 'cluster', 'half', 'exchange'): run('a q
 run('quasiholes that enter and leave the area of an interferometer', py, S('telegraph'), J('telegraph'))
 run('electrons that repel each other on a torus, with and without impurities', py, S('torus'), J('torus'))
 run('the toric code on eighteen qubits', py, S('toric'), J('toric'))
-run('errors and their repair', py, S('decoder'), J('decoder'))
+run('errors and their repair', py, S('decoder'), J('decoder'), 10000)
 run('the Haldane chain', py, S('haldane'), J('haldane'))
 run('all braids of three particles', py, S('fibonacci'), J('fibonacci'))
 run('the answers of the problems, each found a second time without its formula', py, S('problems'), J('problems'))
