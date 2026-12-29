@@ -1,0 +1,28 @@
+title | مسائل محلولة 10: كم ترانزمونًا لنحفظ حالة يومًا؟ | Solved problems 10: how many transmons keep a state for a day?
+question | يعيش الكيوبت المنطقيّ على رقاقة اليوم أقلّ من ميلّي ثانية، ونريد أن نحفظ حالته يومًا كاملًا. فكم ترانزمونًا نحتاج؟ وهل يكفي أن نكبّر اللوح؟ | The logical qubit on a chip of today lives less than a millisecond, and we want to keep its state for a whole day. How many transmons do we need? And is a bigger board enough?
+lectures | 26 27
+needs | المحاضرتان السادسة والعشرون والسابعة والعشرون | Lectures 26 and 27
+result | لوح التسعة يصحّح كلّ خطأ واحد، ويصحّح 18 زوجًا من أزواج الأخطاء الستّة والثلاثين | The board of nine repairs every single error, and 18 of the 36 pairs of errors
+result | ثماني سلاسل من ثلاثة كيوبتات تقطع لوح التسعة، وكلّها تغيّر الحالة التغيير نفسه | Eight chains of three qubits cross the board of nine, and all of them change the state in the same way
+result | إذا انقلب كلّ كيوبت مرّة من كلّ مئة، ضاعت الحالة على لوح التسعة أقلّ من مرّتين من كلّ ألف | If every qubit flips once in a hundred, the state on the board of nine is lost less than twice in a thousand
+result | خطأ واحد في المساعد يضيّع الحالة إذا كان ترتيب البوّابات سيّئًا، ولا يضيّعها إذا بدّلنا بوّابتين | One error on the helper loses the state if the order of the gates is bad, and does no harm if we exchange two gates
+result | إذا صغر خطأ البوّابة مرّتين ونصفًا، نزل عدد الخطوات اللازمة من 30 إلى 10 | If the error of the gate becomes two and a half times smaller, the number of steps falls from 30 to 10
+result | فاكّ شفرة يحتاج إلى 1.3 ميكرو ثانية لكلّ جولة، والجولات تصل كلّ 1.1 ميكرو ثانية: يتأخّر 180 ميلّي ثانية بعد ثانية واحدة، وبرنامجان معًا لا يتأخّران | A decoder that needs 1.3 microseconds per round, while rounds arrive every 1.1 microseconds, is 180 milliseconds late after one second; two programs together do not fall behind
+result | يوم كامل بأعداد Willow: لوح ضلعه 69، أي 9521 ترانزمونًا؛ وبنصف الخطأ 2449 فقط، إذا لم يخطئ الجميع معًا | A whole day with the numbers of Willow: a board of side 69, or 9521 transmons; with half the error only 2449, if errors never hit all of them together
+code | برنامج يختبر الأجوبة العشرة من غير أن يستعمل قوانين الحلول: يعرف رسم اللوح وحده، ويتبع السعات كلّها، ويجرّب كلّ نمط من الانقلابات | A program that tests the ten answers without the formulas of the solutions: it knows only the drawing of the board, follows all amplitudes and tries every pattern of flips
+chapter | حالة تعيش يومًا | A state that lives for a day
+chapter | خطآن في مكانين | 1. Two errors in two places
+chapter | سلسلتان مختلفتان | 2. Two different chains
+chapter | تسعة أم واحد؟ | 3. Nine or one?
+chapter | لكلّ لون ترتيب | 4. Every colour has its order
+chapter | تفسيران متساويان | 5. Two equal explanations
+chapter | طريق واحد | 6. Only one path
+chapter | كم نحسّن البوّابات؟ | 7. How much better must the gates be?
+chapter | فاكّ شفرة متأخّر | 8. A late decoder
+chapter | مرّة كلّ ساعة | 9. Once an hour
+chapter | يوم كامل | 10. A whole day
+chapter | ماذا بقي معنا؟ | What stays with us
+ref | S. B. Bravyi, A. Yu. Kitaev, Quantum codes on a lattice with boundary (1998). | https://arxiv.org/abs/quant-ph/9811052
+ref | E. Dennis, A. Kitaev, A. Landahl, J. Preskill, Topological quantum memory, J. Math. Phys. 43, 4452 (2002). | https://arxiv.org/abs/quant-ph/0110143
+ref | Google Quantum AI and collaborators, Quantum error correction below the surface code threshold, Nature 638, 920 (2025). | https://arxiv.org/abs/2408.13687
+ref | O. Higgott, C. Gidney, Sparse Blossom: correcting a million errors per core second with minimum-weight matching, Quantum 9, 1600 (2025). | https://arxiv.org/abs/2303.15933

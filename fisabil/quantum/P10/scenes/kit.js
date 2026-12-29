@@ -1,22 +1,20 @@
-// kit.js: ninth problem session (Lectures 24 and 25). The head of a problem with the names of this session, and the drawings that several problems share; everything else comes from the earlier sessions and from the two lectures.
+// kit.js: tenth problem session (Lectures 26 and 27). The head of a problem with the names of this session, the board of nine, one frame for all plots; everything else comes from the ninth session and from the two lectures.
 import * as B from 'board'; import { K, M, A, put, line, arrow, dot, ring, rrect, alpha, num, cl, lerp, ss, PI, TAU } from 'board'; import { wr } from 'qc'; import { badge, TX } from '../../P01/scenes/kit.js'; import { TAB, htab, big } from '../../P02/scenes/kit.js'; import { plotBox } from 'plots';
-export * from '../../P08/scenes/kit.js';
-export { qd, row, hq, nine, HLP, a_, b_, PL, MI } from '../../Q24/scenes/kit.js'; export { sg, grp, nineg, only, lets, ST, nums, stabs, LX, LY, LZ, LI, LC, LG } from '../../Q25/scenes/kit.js'; import { qd, HLP } from '../../Q24/scenes/kit.js'; import { LG, LC, LI, grp } from '../../Q25/scenes/kit.js'; import { L0, L1, PHI, TGT, BAD, GREY } from '../../P08/scenes/kit.js';
-export const TT = [null, A`خمسة بدل ثلاثة`, A`هل نسخنا الحالة؟`, A`نقرأ أربعة مساعدين`, A`أربعون درجة`, A`متى نعيد التصحيح؟`, A`المتلازمة بالعدّ`, A`خطآن معًا`, A`شفرة الخمسة`, A`أيونات ضائعة`, A`ماذا نختار؟`];
-export const pb = (n, i = -1) => { B.board(); badge(n, 1806, 54, 34); put(TT[n], 1754, n === 5 ? 88 : 76, n === 5 ? 42 : 52, { c: K.y }); TAB.forEach((m, k) => htab(TX(k), 26, 164, m, k === i ? 1 : k < i ? 2 : 0)); line([[66, 104], [1850, 104]], { c: K.d, w: 1.5, a: .7 }); };
+export * from '../../P09/scenes/kit.js'; export { board, at2, LAY, lit, seg, chain, hits, layers, mark, gx, CO, way, SIM } from '../../Q27/scenes/kit.js'; import { board, LAY, way } from '../../Q27/scenes/kit.js'; import { BAD, TGT, HLP, PHI, L0, hq } from '../../Q25/scenes/kit.js';
+export const TT = [null, A`خطآن في مكانين`, A`سلسلتان مختلفتان`, A`تسعة أم واحد؟`, A`لكلّ لون ترتيب`, A`تفسيران متساويان`, A`طريق واحد`, A`كم نحسّن البوّابات؟`, A`فاكّ شفرة متأخّر`, A`مرّة كلّ ساعة`, A`يوم كامل`];
+export const pb = (n, i = -1) => { B.board(); badge(n, 1806, 54, 34); put(TT[n], n === 7 ? 1738 : 1754, n === 7 ? 80 : 76, n === 7 ? 44 : 52, { c: K.y }); TAB.forEach((m, k) => htab(TX(k), 26, 164, m, k === i ? 1 : k < i ? 2 : 0)); line([[66, 104], [1850, 104]], { c: K.d, w: 1.5, a: .7 }); };
 export const gist = (n, id) => { pb(n, 3); wr(A`خلاصة المسألة`, 1840, 250, 104, id, 0, { c: K.y }); };
-// one line of text at the right; one formula at the right
 export const tx = (m, y, id, f, z = 104, c = K.w, x = 1840) => wr(m, x, y, z, id, f, { c }); export const fx = (m, y, id, f, z = 112) => big(m, 1840, y, z, id, f);
-// colours of the three codes
-export const C3 = PHI, C5 = TGT, C7 = '#7fc4ff', C9 = K.y;
-// logarithmic axes with powers of ten
-const TEN = { 1: M`1`, .1: M`0.1`, .01: M`0.01`, .001: M`10^{-3}`, 1e-4: M`10^{-4}`, 1e-5: M`10^{-5}`, 1e-6: M`10^{-6}` };
-export const ll = (x, y, W, H, X, Y, xs, ys, z = 56) => { const lg = Math.log10, P = plotBox(x, y, W, H, X.map(lg), Y.map(lg)), Q = { x: v => P.x(lg(v)), y: v => P.y(lg(v)) }; P.frame({}); xs.forEach(v => { line([[Q.x(v), y + H], [Q.x(v), y + H - 16]], { c: '#9fb4bf', w: 3 }); put(TEN[v], Q.x(v), y + H + z + 4, z, { al: 'c', c: K.s }); }); ys.forEach(v => { line([[x, Q.y(v)], [x + 16, Q.y(v)]], { c: '#9fb4bf', w: 3 }); put(TEN[v], x - 14, Q.y(v) + z * .33, z, { al: 'r', c: K.s }); }); return Q; };
-export const polyl = (Q, D, o) => D.length > 1 && line(D.map(([a, b]) => [Q.x(a), Q.y(b)]), o);
-// letters with I, and a digit list
-export const l5 = (x, y, d, s, z, o = {}) => alpha(o.a ?? 1, () => [...s].forEach((c, i) => put(c === 'I' ? LI : LG[c], x + d * i, y + z * .34, z, { al: 'c', c: c === 'I' ? '#61777f' : LC[c] })));
-export const digs = (x, y, d, s, z, o = {}) => alpha(o.a ?? 1, () => [...s].forEach((c, i) => num(+c, x + d * i, y + z * .34, z, { al: 'c', c: o.c ?? (c === '1' ? TGT : '#7b919b') })));
-// nine qubits in three groups with letters of errors: E = { number of the qubit: 'X' | 'Y' | 'Z' | '?' }
-const Q_ = M`?`;
-export const gr9 = (x, y, r, dx, dy, S, E = {}, o = {}) => alpha(o.a ?? 1, () => { for (let j = 0; j < 3; j++) grp(x, y + dy * j, r, dx, S && S[j], { hit: [1, 2, 3].map(i => E[3 * j + i] ? (o.k ?? 1) : 0), hot: o.hot && o.hot[j] }); Object.entries(E).forEach(([q, c]) => { const i = (q - 1) % 3, j = Math.floor((q - 1) / 3); put(c === '?' ? Q_ : LG[c], x + dx * i, y + dy * j + r * .42, r * 1.2, { al: 'c', c: c === '?' ? BAD : LC[c], a: o.k ?? 1 }); }); });
-export const bar = (x, y0, w, h, c, o = {}) => alpha(o.a ?? 1, () => rrect(x - w / 2, y0 - h, w, h, Math.min(8, h / 2), B.rgba(c, .4), { s: c, w: 6 }));
+// the board of nine: qubits are given by their numbers 1-9; o.X, o.Z = flips of the two kinds, o.fix = corrected qubits (green rings), o.fa = their strength, o.l = strength of the light
+export const BX = 190, BY = 270, BD = 300;
+const odd = (k, E) => LAY(3).map(s => s.k === k && s.q.filter(i => E.includes(i + 1)).length % 2 === 1);
+export const nine9 = (o = {}) => { const X = o.X ?? [], Z = o.Z ?? [], h = o.h ?? 1, lx = odd('Z', X), lz = odd('X', Z), hit = {}, lt = {}; X.forEach(i => { hit[i - 1] = h; lt[i - 1] = 'X'; }); Z.forEach(i => { hit[i - 1] = h; lt[i - 1] = 'Z'; });
+  board(o.x ?? BX, o.y ?? BY, o.D ?? BD, 3, { num: 1, hit, let: lt, lit: j => (lx[j] || lz[j]) ? o.l ?? 1 : 0, ...o.b, under: o.under, top: T => { (o.fix ?? []).forEach(i => { const [x, y] = T.q(i - 1), r = (o.D ?? BD) * .23; ring(x, y, r, { c: TGT, w: (o.D ?? BD) * .035, a: o.fa ?? 1 }); }); if (o.top) o.top(T); } }); };
+export const path = (W, o = {}) => way(o.x ?? BX, o.y ?? BY, o.D ?? BD, 3, W.map(i => i - 1), { r: 0, w: 22, ...o });
+export const cut = (W, c, a = 1, dx = 0) => alpha(a, () => { const P = W.map(i => [BX + BD * ((i - 1) % 3) + dx, BY + BD * Math.floor((i - 1) / 3)]); line(P, { c, w: 16 }); });
+// the order of the four gates of one square: O = numbers of the qubits, (r, c) = place of the square, n0 = the gates after the error are yellow
+export const order4 = (T, O, r, c, k = 4) => { const [cx, cy] = T.s({ r, c }); O.forEach((i, n) => { if (n >= k) return; const [x, y] = T.q(i - 1), X = lerp(cx, x, .50), Y = lerp(cy, y, .50); line([[cx, cy], [lerp(cx, x, .70), lerp(cy, y, .70)]], { c: '#ffe0bd', w: 6, a: .7 }); dot(X, Y, 28, n > 1 ? K.y : '#ffe0bd'); num(n + 1, X, Y + 18, 50, { al: 'c', c: '#0e181e' }); }); hq(cx, cy, 26, null); };
+export const EIGHT = [[1, 4, 7], [1, 4, 8], [2, 5, 7], [2, 5, 8], [2, 6, 9], [3, 5, 7], [3, 5, 8], [3, 6, 9]];
+// a frame: X, Y ranges, ly = powers of ten, xs, ys = [[value, label] ...], top, bot = names of the axes
+export const axes = o => { const f = o.ly ? Math.log10 : v => v, g = o.lx ? Math.log10 : v => v, P0 = plotBox(o.x ?? 230, 290, o.W ?? 680, 600, o.X.map(g), o.Y.map(f)), P = { x: v => P0.x(g(v)), y: v => P0.y(f(v)) }; P0.frame({}); const xl = o.x ?? 230; put(o.top, xl + (o.W ?? 680) / 2, 252, 60, { al: 'c', c: K.s }); o.xs.forEach(([v, m]) => { line([[P.x(v), 890], [P.x(v), 874]], { c: '#9fb4bf', w: 3 }); put(m, P.x(v), 952, 56, { al: 'c', c: K.s }); }); o.ys.forEach(([v, m]) => { line([[xl, P.y(v)], [xl + 16, P.y(v)]], { c: '#9fb4bf', w: 3 }); put(m, xl - 14, P.y(v) + 18, 54, { al: 'r', c: K.s }); }); put(o.bot, xl + (o.W ?? 680) / 2, 1042, 62, { al: 'c', c: K.s }); return P; };
+export const dots = (x, y, n, c, per, s, r, a = 1) => { for (let i = 0; i < n; i++) dot(x + s * (i % per), y + s * Math.floor(i / per), r, c, { a }); };

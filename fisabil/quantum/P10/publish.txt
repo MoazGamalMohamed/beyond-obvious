@@ -1,0 +1,74 @@
+# Problem session 10, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: كم ترانزمونًا لنحفظ حالة كيوبت يومًا كاملًا؟ عشر مسائل محلولة | الحوسبة الكمّيّة من الصفر، مسائل 10
+TITLE (en): How many transmons keep a qubit alive for a whole day? Ten solved problems | Quantum Computing, Problems 10 (in Arabic)
+
+يعيش الكيوبت المنطقيّ على رقاقة اليوم أقلّ من ميلّي ثانية، ونريد أن نحفظ حالته يومًا كاملًا. فكم ترانزمونًا نحتاج؟ وهل يكفي أن نكبّر اللوح؟ عشر مسائل على المحاضرتين 26 و27: خمس على الشفرة السطحيّة، وأربع على العتبة، والأخيرة تجيب عن سؤال البداية. نحلّها خطوة خطوة، ونشرح معنى كلّ نتيجة. وقد اختبرنا الأجوبة كلّها ببرامج لا تستعمل القوانين التي استعملناها في الحلول.
+
+بعد كلّ سؤال أوقفوا الفيديو وحاولوا، ثمّ قارنوا حلّكم بحلّنا.
+
+المسائل:
+1. خطآن في مكانين: متى تعود الحالة؟ (surface code)
+2. سلسلتان مختلفتان، والتغيير واحد (logical operator)
+3. تسعة كيوبتات أم كيوبت واحد؟ نقطة التعادل (break-even)
+4. لكلّ لون ترتيب: خطأ الكيوبت المساعد (hook error)
+5. تفسيران متساويان: خطأ في القراءة أم انقلابان؟ (measurement error)
+6. طريق واحد: عتبة شفرة التكرار (threshold of the repetition code)
+7. كم نحسّن البوّابات؟ عامل كبت الخطأ (error suppression factor)
+8. فاكّ شفرة متأخّر (decoder)
+9. مرّة كلّ ساعة: خطأ يصيب الجميع معًا (correlated errors)
+10. يوم كامل: كم ترانزمونًا نحتاج؟ (logical memory)
+
+برنامج اختبار الأجوبة: https://fisabilalilm.com/quantum-computing/problems/10/
+
+ما تحتاج إليه: المحاضرتان 26 و27 من مقرّر الحوسبة الكمّيّة (quantum computing).
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+S. B. Bravyi, A. Yu. Kitaev, Quantum codes on a lattice with boundary (1998), arXiv:quant-ph/9811052
+E. Dennis, A. Kitaev, A. Landahl, J. Preskill, J. Math. Phys. 43, 4452 (2002), arXiv:quant-ph/0110143
+Google Quantum AI and collaborators, Nature 638, 920 (2025), arXiv:2408.13687
+O. Higgott, C. Gidney, Quantum 9, 1600 (2025), arXiv:2303.15933
+
+الأعداد 0.0014 و2.14 و1.1 ميكرو ثانية من ورقة Willow. وحساب اليوم الكامل تقدير لنا: يفترض أنّ القاعدة نفسها تبقى صحيحة حتّى ضلع 69، ولم يصنع أحد لوحًا بهذا الحجم بعد. والرقاقة في المشاهد مرسومة، وليست صورة.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Gymnopedie No. 1", "Meditation Impromptu 02", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #تصحيح_الأخطاء #فيزياء_الكم
+
+=== EN ===
+The logical qubit on a chip of today lives less than a millisecond, and we want to keep its state for a whole day. How many transmons do we need? And is a bigger board enough? Ten problems on lectures 26 and 27: five on the surface code, four on the threshold, and the last one answers the question we began with. We solve them step by step and explain the meaning of every result. All answers were tested by programs that do not use the formulas of the solutions.
+
+After every question pause the video and try, then compare your solution with ours.
+
+The problems:
+1. Two errors in two places: when does the state come back? (surface code)
+2. Two different chains, one and the same change (logical operator)
+3. Nine qubits or one? The break-even point
+4. Every colour has its order: the error of the helper qubit (hook error)
+5. Two equal explanations: a wrong readout or two flips? (measurement error)
+6. Only one path: the threshold of the repetition code
+7. How much better must the gates be? The error suppression factor
+8. A late decoder
+9. Once an hour: an error that hits everything at once (correlated errors)
+10. A whole day: how many transmons do we need? (logical memory)
+
+The program that tests the answers: https://fisabilalilm.com/quantum-computing/problems/10/
+
+What you need: lectures 26 and 27 of this course on quantum computing.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+S. B. Bravyi, A. Yu. Kitaev, Quantum codes on a lattice with boundary (1998), arXiv:quant-ph/9811052
+E. Dennis, A. Kitaev, A. Landahl, J. Preskill, J. Math. Phys. 43, 4452 (2002), arXiv:quant-ph/0110143
+Google Quantum AI and collaborators, Nature 638, 920 (2025), arXiv:2408.13687
+O. Higgott, C. Gidney, Quantum 9, 1600 (2025), arXiv:2303.15933
+
+The numbers 0.0014, 2.14 and 1.1 microseconds are from the Willow paper. The calculation for a whole day is our estimate: it assumes that the same rule stays true up to a side of 69, and nobody has built a board of this size yet. The chip in the scenes is drawn, it is not a picture.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Gymnopedie No. 1", "Meditation Impromptu 02", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #errorcorrection #quantumphysics
