@@ -1,0 +1,101 @@
+1|In the first lecture, we sent one photon toward a half-silvered mirror. And we asked: which path did it take?
+2|From this question we built everything that came after: the qubit, entanglement, the algorithms, and the code that protects. Now we can write a program that opens a real lock.
+3|But no machine in the world can run it. We need about a hundred thousand qubits. The chips on which the protected boards have worked have about a hundred.
+4|This is our last puzzle. What is missing? Is it only the number of qubits? Or are there questions that nobody can answer?
+5|We chose four open questions. In each one we calculate what we know, and then we stop where the knowledge stops.
+9005|Open questions.
+101|What do we want now? We want to compare today's machines by two numbers. How often does the gate between two qubits fail? And how much time does one round need?
+102|We begin with the transmon, a circuit that we make ourselves. A round of correction on Willow takes about one microsecond. And the gate on today's chips fails about four times in every thousand.
+103|An ion is an atom that lost an electron. We hold it with an electric field. In 2025, a gate was published that fails eight times in every hundred thousand. It is one of the best ever published.
+104|But it is slow. This gate needs two hundred microseconds. And in a machine of ninety-eight ions, the ions travel in order to meet. So a whole layer needs fifty-five milliseconds.
+105|The third: neutral atoms held by laser light. Their strength is the number. Researchers held more than six thousand atoms together. The gate fails about five times in every thousand, and a round takes four milliseconds.
+106|Pause the video and calculate. A calculation needs ten billion rounds. How much time does it need on the transmon? And how much on the atoms?
+107|Three hours on the transmon. And more than a year on the atoms! But an atom travels, and meets any other atom, so it needs fewer rounds. So one number is not enough for a comparison.
+108|On these machines, tens of logical qubits have worked together. But in most of the experiments they detect the error and drop the attempt. They do not correct it.
+109|And the physical meaning is the same in all machines. A well isolated qubit keeps its state for a long time, but it is hard to act on it. One that answers us quickly also answers the noise.
+110|And there is a fourth idea: the topological qubit. The material itself protects it, because the information is spread between two far ends. But the experimental evidence is still disputed.
+111|So this is our first question. Can speed, precision and number come together in one machine? Nobody knows.
+201|What do we want now? We want to know: if the machine becomes a thousand times larger, does the protection stay as we expect?
+202|In lecture twenty-seven we saw the threshold theorem. The more we enlarge the code, the faster the error falls. But it has a condition: the errors must be small and nearly independent.
+203|Nature does not promise us that. A particle of the cosmic rays passes through the chip and leaves energy in it. Many electron pairs break, and many qubits go wrong together. We call them correlated errors.
+9203|Correlated errors.
+204|We test it with the simplest protection we know. We write one bit in many copies, and then we take the majority.
+205|Every copy is wrong five times in a hundred. With thirteen copies, the majority is wrong about once in a million.
+206|Now we add a rare event. Once in every thousand rounds, all the copies become random. The error falls at first, then it stops at five in ten thousand. And more copies do not help!
+207|Pause the video and think. The event comes once in every thousand rounds. So why did the error stop at half of this number?
+208|Because random copies give a random majority, so it is right half of the time. The number of copies does not enter the calculation. This is the error floor. We cannot go below it by enlarging alone.
+9208|An error floor.
+209|And if the event hits only nine neighbouring copies? The fall is delayed, and then it returns. A code that is larger than the event can bear it.
+210|This really happened. In Google's first chips, the event came every ten seconds. Then they changed the design of the junction, and it came once an hour.
+211|So the floor went down to one in ten billion.
+212|In December 2026, researchers put a radioactive source near chips like these. They saw errors correlated in space and in time. The result supports the idea that cosmic rays are a major cause.
+213|The large machine needs a floor that is thousands of times lower. So this is our second question. Which rare events have we not seen yet? We will not know before we build the machine and wait.
+301|What do we want now? We want the same protection with fewer qubits.
+302|In a board of side twelve, we need a hundred and forty-four qubits. All of them carry one logical qubit.
+303|In 2024, researchers from IBM published a code of the same size. A hundred and forty-four qubits. But it carries twelve logical qubits! The name of its family: low-density parity-check codes.
+9303|Low-density parity-check codes.
+304|We checked it with the program. It built the checks of the code from their rule, and counted the independent ones: sixty-six of each kind. A hundred and forty-four, minus a hundred and thirty-two. Twelve are left.
+305|Then it looked for the smallest error that changes the information and that no check sees. It found one on twelve qubits, and nothing smaller. So the distance is the same, and the load is twelve times larger.
+306|Pause the video and think. On the board, every square touches four neighbours. What does the new code need that the board does not have?
+307|Long wires. Every check touches six qubits, and some of them are far away. This is not an accident. In 2009, Bravyi, Poulin and Terhal proved a limit for every code whose checks are only between neighbours.
+308|We multiply the number of logical qubits by the square of the distance, and divide by the number of all qubits. For the board, the result is one. For the new code, twelve.
+309|And the theorem says: on a flat surface, with neighbours only, this result does not go above a fixed number, however large the code is.
+310|What it means physically: a patch smaller than the distance knows nothing about the information. So every logical qubit needs a patch of its own. Long wires allow the pieces of information to share the space.
+311|We also test it in another way: qubits that get lost, as atoms escape from the laser light.
+312|We store twelve logical qubits twice. Once in the new code, and once in twelve small boards, with a hundred and ninety-two qubits.
+313|We lose three out of every ten. In the small boards, we lose a piece of information in ninety-two attempts out of a hundred. In the new code, in one attempt!
+314|In December 2026, the first gates on a small code of this family were published.
+315|A chip of thirty-six qubits that carries four logical qubits. But each of them still goes wrong about six times in every hundred rounds.
+316|And the theory promises more. Since 2021 we know codes in which the load and the distance grow together, as a fixed fraction of the number of qubits. But they are large, and their wires are hard.
+317|So this is our third question. What is the smallest number of qubits that is enough, if we also count the wires and the time?
+401|What do we want now? We want to know: if we build the machine, what will we calculate with it?
+402|In thirty years we found few ideas. The hidden period, the heart of Shor's algorithm. The simulation of nature. And search, which is Grover's algorithm.
+403|The gain in search is the square root. That may not be enough, because every protected gate is much slower than a step of an ordinary computer. Researchers from Google calculated this in 2021.
+404|They asked: how long must we work until the quantum machine is ahead? Against one processor, two and a half hours. Against a million processors, two hundred and eighty years! So we need a gain larger than the square root.
+405|In 2024 came a new idea from Google: a problem about the best solution, solved by interference and error correction together. It is called decoded quantum interferometry.
+9405|Decoded quantum interferometry.
+406|We take a small example. We have ten points. At every point, five values out of eleven are allowed. We look for a polynomial with six coefficients that passes through allowed values at as many points as possible.
+407|If we choose at random, it succeeds at four and a half points on average. The known ordinary method fixes six points, and leaves the rest to luck. It reaches seven point eight.
+408|The quantum idea is interference. Every condition becomes a wave over all solutions. Its amplitude is positive where the condition holds, and negative where it does not. We add the waves, and the amplitude grows at the good solutions.
+409|Pause the video and think. To add the waves, a helper qubit writes down which wave we chose. What does this trace do to the interference?
+410|It wipes it out, as we have seen since the first lecture. So we must erase the trace: we look at the result, and conclude which waves we added. We know this problem. It is error correction itself!
+411|The program ran the circuit on one million seven hundred thousand solutions. With one wave we reached six points. With three, eight point one. This is better than the ordinary method.
+412|What it means physically: the more errors we can correct, the more waves we add, and the sharper the interference pattern becomes.
+413|This is a small example that any computer can calculate. But for large problems of this kind, we know no fast ordinary method that keeps up.
+414|And the quantum calculation needs about six million Toffoli gates. Breaking the lock needs more than six billion!
+415|But it is a problem with a special structure. In the problems that matter to people, the competition is hard.
+416|In November 2026, researchers compared the cost for seven molecules. The ordinary calculation was cheaper for six of them.
+417|So this is our fourth question, and the most important one. Where is the problem that matters to people, and in which the quantum gain is large and certain?
+501|What do we want now? We want a question deeper than engineering. Do the rules of quantum mechanics stay true in a large machine?
+502|We calculate the size of the state. Three hundred qubits need a table of amplitudes. The number of its entries has ninety-one digits. This is more than the number of atoms in the universe that we see!
+503|So is this table real? The equations work as if it exists. But physics is an experimental science. How far have the experiments come?
+504|In 2026, a group in Vienna published an interference experiment with small grains of sodium. Every grain has more than seven thousand atoms. And the grain still follows Schrödinger's equation, like the photon of the first lecture.
+505|And researchers from IBM made one entangled state of a hundred and twenty qubits. Its fidelity was above one half. That is enough to prove entanglement among all of them.
+506|One old question is left. We saw why interference disappears when the qubit becomes entangled with its surroundings. But why does this particular outcome appear, and not the other one?
+507|Some physicists say: this is the world, and nothing is missing. Others suggest that a large superposition collapses by itself. These are the collapse models. We can test them, and the sodium experiment narrowed their range.
+9507|Collapse models.
+508|Pause the video and think. We built a large machine, and we know all the sources of noise. But it fails more often than we calculate. Did we fail?
+509|This could be the greatest discovery in a century. The quantum computer is a calculating machine, and also a test of quantum mechanics. If it works, we calculate with it. If it fails for a reason that we do not know, we learn something new about nature.
+601|What do we want now? We want to see the whole road. Everything we learned goes back to four ideas.
+602|The first idea: amplitudes are added, and the probability is the square of the length. From it came the gates, Shor's algorithm and Grover's algorithm. All of them arrange the interference, until the wrong outcomes cancel each other.
+603|The second: the whole may be known, while its parts are random. This is entanglement. From it came Bell's inequality, teleportation, and the secret key.
+604|The third: any trace that stays outside wipes out the interference. From it came noise, and uncomputation. We saw it today too, when we erased the trace of the waves.
+605|The fourth: we measure the relation, and we do not measure the value. From it came the codes that correct, among them the surface code, and the calculation with a protected state.
+606|One photon and two mirrors hold the first idea and the third. Two photons hold the second. Three qubits hold the fourth. The rest is a building on this foundation.
+701|What do we want now? We want you to continue the road by yourselves. Here are three ways to begin.
+702|The first: try it with your own hands. The file of every lecture has a program that runs on your computer. Change one number, and predict the result before you run it. And some companies let you try a real chip, free of charge and through the network.
+703|The second: read one paper every week. And ask about every paper: what did they measure? What did they calculate? And what did they assume?
+704|The third: take an open question, and make it smaller. For example: how many copies does the protection need, if the event hits twenty copies? Today's program is enough for this calculation. This is how research begins.
+705|The quantum computer needs different people. Those who know materials, those who write programs, and those who love mathematics. So wherever you are, there is a question close to you.
+951|This is the last board. It holds three ideas that we want to stay with you.
+952|First: protection corrects what it knows. What it means physically: small independent errors disappear when we enlarge the code. And one event larger than the code makes a floor.
+953|Second: space has a limit. What it means physically: on a flat surface, with neighbours only, every protected piece of information needs a patch of its own. Whoever wants more pays with longer wires.
+954|Third: every quantum gain is an interference pattern. What it means physically: the question is always how to make the amplitudes grow at the outcome we want, with no trace outside.
+955|The ledger of debts was closed in the last lecture. Today we open another ledger: the ledger of open questions. It has four lines without a solution. And this ledger is yours.
+957|Answer from memory. A rare event spoils all the copies once in every million rounds. Where does the floor stop?
+958|At half in a million, however many copies we add.
+959|A code has seventy-two qubits, carries twelve, and its distance is six. What is its number, if we multiply and divide? And do you expect short wires to be enough for it?
+960|Twelve times thirty-six, over seventy-two. The result is six. This is six times the board. And we do find long wires in its checks.
+961|Today's papers are three. The IBM code that carries twelve logical qubits. The interference that looks for the best solution. And the interference of the sodium grains.
+962|We began with one photon and one question. We end with four questions that nobody can answer. This is the sign of a science that is still growing.
+963|Thank you for walking the whole road with us. Until we meet on another road.

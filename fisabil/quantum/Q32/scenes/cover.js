@@ -1,0 +1,4 @@
+// cover.js: the cover of Lecture 32: the laboratory of the first lecture and the four open questions
+import { K, A, M, put } from 'board'; import { shot } from '../../Q01/scenes/lab3d.js'; import { over, quest, L0, BAD, TGT, PHI } from './kit.js'; import { right } from './film.js';
+export const poster = () => { shot({ two: 1, ex: 2.1, photons: [{ w: ['S', 'B1', 'M1', 'B2', 'D0'], u: .42 }, { w: ['S', 'B1', 'M2', 'B2', 'D0'], u: .42 }], cam: [-2.0, 1.0, 2.5], look: [.4, .12, -.3], fov: 38 }); right(700);
+  over(() => { put(A`*أسئلة بلا حلّ`, 1840, 340, 200, { c: K.y }); put(A`ما الذي ينقص الحاسوب الكمّيّ؟`, 1840, 550, 88, { c: K.w }); [0, 1, 2, 3].forEach(i => quest(1750 - 220 * i, 730, 80, 1, [L0, BAD, TGT, PHI][i])); put(A`الحوسبة الكمّيّة من الصفر {m|\cdot} {m|32}`, 1850, 1000, 62, { c: K.s }); }); };
