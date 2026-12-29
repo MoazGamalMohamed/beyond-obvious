@@ -24,5 +24,5 @@ export const TEN = Array.from({ length: 10 }, (_, i) => [1740 - i * 172, [330, 4
 export const ten = (o = {}) => web(TEN, { w: 2, ec: () => K.d, ...o });
 export const route = (P, c, p, w = 8) => line(P.map((r, i) => [TEN[i][0], TEN[i][1][r]]), { c, w, p });
 // a number that travels on an edge
-export const chip = (m, x, y, k, c = DE, z = 58, W = 96) => { if (k > 0) group(x, y, k, () => { rrect(-W / 2, -40, W, 80, 18, '#2a1518', { s: c, w: 5 }); put(m, 0, 20, z, { al: 'c', c }); }); };
+export const chip = (m, x, y, k, c = DE, z = 58, W = 96) => { if (k > 0) group(x, y, k, () => { rrect(-W / 2, -47, W, 94, 18, '#2a1518', { s: c, w: 5 }); put(m, 0, 17, z, { al: 'c', c }); }); };
 export const learnt = SIM.run;
