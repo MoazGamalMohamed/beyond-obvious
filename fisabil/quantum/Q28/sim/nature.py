@@ -101,7 +101,7 @@ def echo():
             for j in range(N): v = one(v, gx[back], j, N)
             v = v * (q.conj() if back else q)
         return v
-    g = RNG(3); T = list(range(0, 61, 3)); M = np.zeros((N, len(T))); R = 3
+    g = RNG(3); T = list(range(0, 61, 2)); M = np.zeros((N, len(T))); R = 3
     for _ in range(R):
         v = g.normal(size=dim) + 1j * g.normal(size=dim); v[dim // 2:] = 0; v /= np.linalg.norm(v); last = 0      # spin 1 in state 0, the others at random
         for i, k in enumerate(T):
