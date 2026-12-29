@@ -74,7 +74,7 @@ const three = () => {
 // ---- 313: the check: the train of Lecture 11 ----
 export const JT = M`j=\frac{e\,\Pu{B}}{h}\cdot e\cdot\frac{\Gr{E}}{\Pu{B}}`, JR = M`j=\Y{1}\cdot\frac{e^2}{h}\,\Gr{E}`;
 const train = () => {
-  const t = T(), z = 140, x = mid(JT, 960, z), y = 420; page(2, A`نريد: تحقّقًا من طريق آخر`); wr(JT, x, y, z, '313', 'w11', { d: 3 }); hang(JT, x, y, z, [2, 4], A`كثافة المقاعد`, '313', 'w13', { z: 66, dy: 110, dx: -60, c: EL }); hang(JT, x, y, z, [6, 6], A`الشحنة`, '313', 'w16', { z: 66, dy: 130, dx: 0, c: K.w }); hang(JT, x, y, z, [8, 9], A`سرعة القطار`, '313', 'w18', { z: 66, dy: 110, dx: 60, c: K.g }); strikeG(JT, x, y, z, 3, 3, q('313', 'w21', .5)); strikeG(JT, x, y, z, 9, 9, q('313', 'w22', .5));
+  const t = T(), z = 140, x = mid(JT, 960, z), y = 420; page(2, A`نريد: تحقّقًا من طريق آخر`); const tr0 = fade('313', 'w2', .5) * (1 - fade('313', 'w10', .5)); if (tr0 > 0) put(A`قطار المحاضرة {m|11}`, 960, 560, 120, { al: 'c', c: K.y, a: tr0 }); wr(JT, x, y, z, '313', 'w11', { d: 3 }); hang(JT, x, y, z, [2, 4], A`كثافة المقاعد`, '313', 'w13', { z: 66, dy: 110, dx: -60, c: EL }); hang(JT, x, y, z, [6, 6], A`الشحنة`, '313', 'w16', { z: 66, dy: 130, dx: 0, c: K.w }); hang(JT, x, y, z, [8, 9], A`سرعة القطار`, '313', 'w18', { z: 66, dy: 110, dx: 60, c: K.g }); strikeG(JT, x, y, z, 3, 3, q('313', 'w21', .5)); strikeG(JT, x, y, z, 9, 9, q('313', 'w22', .5));
   const Z = 160, X = mid(JR, 960, Z), Y = 900; wr(JR, X, Y, Z, '313', 'w24', { d: 2.2 }); if (on('313', 'w35')) { hang(JR, X, Y, Z, K.y, A`واحد!`, '313', 'w35', { z: 88, dy: 120, dx: -140 }); }
 };
 // ---- 314: the meaning ----

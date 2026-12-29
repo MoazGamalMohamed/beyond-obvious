@@ -1,10 +1,12 @@
 // s1.js: lines 101-116: the two clouds of an atom, their order in the wall and in the filling, a nucleus with eighty charges, the thermometer, the quantum well, its two limits, a number that has to pass through zero, two lifts, the computed meeting, why the round level falls fast, band inversion, one tip
 import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, TAU, PI, num, group, rrect, clip, rng } from 'board';
 import { SIM, N, page, wr, pop, fade, term, cross, tick, hang, seq, linT, w, since, src, view, card, glow, electron, ball, nucleus, cones, honey, TM, plotBox, sg, sandwich, cloud, cabin, blend, ROU, LOB, BREAD, SILV, LAB, PEN } from './kit.js';
+import { T1, T2, gauge } from './s0.js';
 const L = SIM.ladder; export const e1 = d => { const u = (d - L.d[0]) / (L.d[L.d.length - 1] - L.d[0]) * (L.d.length - 1), i = Math.max(0, Math.min(L.d.length - 2, Math.floor(u))); return lerp(L.E1[i], L.E1[i + 1], u - i); }, h1 = d => { const u = (d - L.d[0]) / (L.d[L.d.length - 1] - L.d[0]) * (L.d.length - 1), i = Math.max(0, Math.min(L.d.length - 2, Math.floor(u))); return lerp(L.H1[i], L.H1[i + 1], u - i); };
 // ---- 101-102: two clouds ----
 const clouds = () => {
   page(0, A`نريد: ماذا يفعل السمك بالطاقة؟`, { goalAt: ['101', 'w4'] }); const a = pop('102', 'w9', .6), b = pop('102', 'w18', .6), t = B.T;
+  const pre = fade('101', 'w3', .5) * (1 - fade('102', .01, .4)); if (pre > 0) { const th = lerp(T1, T2, .5 - .5 * Math.cos(Math.max(0, t - w('101', 5)) * 1.7)), V = view(880, 660, 205, .44, .38, .02); alpha(pre, () => { sandwich(V, 3.6, 2.2, .5, th, { a: 1, lift: 0, street: 0, u: 0 }); gauge(V, 1.8, -1.1, th, A`السمك`, 1, 1, 78); }); }
   if (a > 0) cloud(1330, 600, 270 * a, 0, { dots: linT(w('102', 9), w('102', 17) + .6), nuc: 6, fog: .62 }); if (b > 0) cloud(500, 600, 300 * b, 1, { dots: linT(w('102', 18), w('102', 24)), nuc: 6, fog: .62, sign: fade('102', 'w20') });
   wr(A`Two orbitals`, 960, 150, 60, '102', 'w7', { al: 'c', c: K.c }); wr(A`كرويّ`, 1330, 310, 92, '102', 'w12', { al: 'c', c: ROU }); wr(A`له فصّان`, 500, 310, 92, '102', 'w19', { al: 'c', c: LOB }); wr(A`تصل إلى النواة`, 1330, 980, 84, '102', 'w16', { al: 'c', c: ROU }); wr(A`عند النواة: صفر`, 500, 980, 84, '102', 'w21', { al: 'c', c: LOB });
   const p = fade('102', 'w17'); if (p > 0) ring(1330, 600, 34 + 5 * Math.sin(t * 4), { c: K.y, w: 5, a: p }); const r = fade('102', 'w23'); if (r > 0) ring(500, 600, 34 + 5 * Math.sin(t * 4), { c: K.r, w: 5, a: r });

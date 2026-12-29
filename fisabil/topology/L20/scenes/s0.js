@@ -1,9 +1,9 @@
 // s0.js: lines 001-008: two sandwiches from Wuerzburg that differ only in the thickness of their filling, one insulates, the edges of the other conduct, the number of Lecture 19, a cake and its ants, the pen that knew the thickness a year before, the two questions, the five steps
 import * as B from 'board'; import { K, M, A, put, q, at, on, ss, lin, cl, lerp, line, arrow, dot, ring, poly, alpha, TAU, PI, num, group, rrect, clip, rng } from 'board';
 import { SIM, page, wr, pop, fade, road, cross, tick, hang, linT, w, since, view, card, glow, electron, ball, body, plate, walker, spin, sandwich, cloud, cabin, ruler, pen, flask, zig, khan, needles, field, blend, ROU, LOB, BREAD, SILV, PEN, LAB, POS, NEG } from './kit.js';
-const T1 = .55, T2 = .73;                                                               // thicknesses drawn ten nanometres to the unit
+export const T1 = .55, T2 = .73;                                                               // thicknesses drawn ten nanometres to the unit
 // a double arrow beside the filling with the thickness as a number
-const gauge = (V, x, y, t, m, side, p, z = 84) => { if (p <= 0) return; const a = V.p([x, y, -t / 2]), b = V.p([x, y, t / 2]), X = a[0] + side * 46, Y = (a[1] + b[1]) / 2; for (const [u, s] of [[a, 1], [b, -1]]) { line([[u[0] + side * 8, u[1]], [X + side * 16, u[1]]], { c: K.y, w: 4, p }); arrow(X, Y, X, u[1], { c: K.y, w: 6, h: 16, p }); } put(m, X + side * 34, Y + z * .32, z, { al: side > 0 ? 'l' : 'r', c: K.y, a: p }); };
+export const gauge = (V, x, y, t, m, side, p, z = 84) => { if (p <= 0) return; const a = V.p([x, y, -t / 2]), b = V.p([x, y, t / 2]), X = a[0] + side * 46, Y = (a[1] + b[1]) / 2; for (const [u, s] of [[a, 1], [b, -1]]) { line([[u[0] + side * 8, u[1]], [X + side * 16, u[1]]], { c: K.y, w: 4, p }); arrow(X, Y, X, u[1], { c: K.y, w: 6, h: 16, p }); } put(m, X + side * 34, Y + z * .32, z, { al: side > 0 ? 'l' : 'r', c: K.y, a: p }); };
 // ---- 001: the same slices ----
 const two = () => {
   const t = B.T; page(9, null); const s = 150, az = .42 + .03 * Math.sin(t * .5), V = view(1400, 660, s, az, .40, .02), U = view(470, 660, s, az, .40, .02), a = fade('001', 'w7', .5), b = fade('001', 'w9', .5); wr(A`فورتسبورغ {m|2007}`, 1850, 215, 100, '001', 'w1', { c: K.y }); sandwich(V, 3.6, 2.2, .46, T1, { a }); sandwich(U, 3.6, 2.2, .46, T2, { a: b });

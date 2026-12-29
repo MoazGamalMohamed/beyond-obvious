@@ -6,7 +6,7 @@ const edge = (x0, x1, y0, h, p = 1) => { if (p <= 0) return; rrect(x0, y0 - h, (
 const curve = (f, x0, x1, y0, s, o = {}, n = 100) => line(Array.from({ length: n + 1 }, (_, i) => { const u = i / n; return [lerp(x0, x1, u), y0 - s * f(u)]; }), { w: 10, ...o });
 // ---- 301-302: two conditions ----
 const conditions = () => {
-  const t = B.T; page(2, A`نريد: أن نجد الشارع في المعادلة نفسها`, { goalAt: ['301', 'w4'] }); const X0 = 170, X1 = 1150, Y = 790, p = q('302', 'w1', .8); edge(X0, X1, Y, 450, p); put(M`\Te{y}`, X1 + 44, Y + 66, 84, { al: 'c', a: p }); put(A`الحافّة`, X0 + 20, Y + 160, 66, { al: 'c', c: BREAD, a: p }); electron(X0 + 90, Y - 60 - 8 * Math.abs(Math.sin(t * 2)), 30, { a: p * (1 - fade('302', 'w8', .4)), look: [.6, 0] });
+  const t = B.T; page(2, A`نريد: أن نجد الشارع في المعادلة نفسها`, { goalAt: ['301', 'w4'] }); const X0 = 170, X1 = 1150, Y = 790, p = q('301', 'w4', .8); edge(X0, X1, Y, 450, p); put(M`\Te{y}`, X1 + 44, Y + 66, 84, { al: 'c', a: p }); put(A`الحافّة`, X0 + 20, Y + 160, 66, { al: 'c', c: BREAD, a: p }); electron(X0 + 90, Y - 60 - 8 * Math.abs(Math.sin(t * 2)), 30, { a: p * (1 - fade('302', 'w8', .4)), look: [.6, 0] });
   const f = u => 2.35 * (Math.exp(-3.2 * u) - Math.exp(-13 * u)), a = q('302', 'w8', 1.6, u => u); if (a > 0) curve(f, X0, X1, Y, 260, { c: K.y, p: a }); const z = pop('302', 'w19', .5); if (z > 0) ring(X0, Y, 34 * z, { c: K.r, w: 9 });
   wr(A`شرطان لموجة الشارع`, 1850, 330, 78, '302', 'w4', { c: K.y }); wr(A`{m|1}: تتلاشى في الداخل`, 1850, 540, 78, '302', 'w7', {}); wr(A`طاقتها في الفجوة`, 1850, 645, 64, '302', 'w12', { c: K.s }); wr(A`{m|2}: صفر عند الحافّة`, 1850, 840, 84, '302', 'w16', { c: K.r }); wr(A`الشطيرة تنتهي هناك`, 1850, 945, 64, '302', 'w22', { c: K.s });
 };

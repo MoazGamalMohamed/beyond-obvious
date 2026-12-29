@@ -8,7 +8,7 @@ export const twin = (x, y, W, v, o = {}) => cones(x, y, W, W * 1.06, { m: Math.a
 // ---- 101-102: two tips, two halves ----
 const FC = M`\Y{C}=\tfrac12\bigl(\sgn\Rd{m_K}-\sgn\Rd{m_{K'}}\bigr)`;
 const halves = () => {
-  const t = B.T; page(0, A`نريد: ما الذي يجعل عدد تشيرن صفرًا؟`, { goalAt: ['101', 'w4'] }); const a = fade('102', 'w5', .6), X = [265, 735]; alpha(a, () => { [[X[0], V1, A`الرأس الأوّل`, M`\Rd{m_K}`, 1, 'w11'], [X[1], V2, A`الرأس الثاني`, M`\Rd{m_{K'}}`, -1, 'w29']].forEach(([x, c, l, m, d, u]) => { cones(x, 560, 160, 170, { m: 44 }); put(l, x, 850, 62, { al: 'c', c }); wr(m, x + 185, 580, 74, '102', 'w10', { al: 'c' }); whirl(x, 262, 46, d * t * 2.2, d, { c, w: 8, a: fade('102', u, .5) }); }); });
+  const t = B.T; page(0, A`نريد: ما الذي يجعل عدد تشيرن صفرًا؟`, { goalAt: ['101', 'w4'] }); const a = fade('101', 'w5', .6), X = [265, 735]; alpha(a, () => { [[X[0], V1, A`الرأس الأوّل`, M`\Rd{m_K}`, 1, 'w11'], [X[1], V2, A`الرأس الثاني`, M`\Rd{m_{K'}}`, -1, 'w29']].forEach(([x, c, l, m, d, u]) => { cones(x, 560, 160, 170, { m: 44 }); put(l, x, 850, 62, { al: 'c', c }); wr(m, x + 185, 580, 74, '102', 'w10', { al: 'c' }); whirl(x, 262, 46, d * t * 2.2, d, { c, w: 8, a: fade('102', u, .5) }); }); });
   wr(M`\Y{+\tfrac12}\,\sgn\Rd{m_K}`, X[0], 990, 84, '102', 'w13', { al: 'c' }); wr(M`\Y{-\tfrac12}\,\sgn\Rd{m_{K'}}`, X[1], 990, 84, '102', 'w22', { al: 'c' });
   const z = 74, y = 560, x0 = 1845 - B.wd(FC, z), H = (s, n, c, o) => hang(FC, x0, y, z, s, n, '102', c, o); wr(FC, 1845, y, z, '102', 'w29', { al: 'r', d: 1.6 }); H([0, 0], A`عدد تشيرن`, 'w29', { dy: 120, z: 54, dx: 60 }); H([5, 7], A`إشارة الكتلة`, 'w32', { up: 1, dy: 78, c: K.w, z: 54 }); H([10, 10], A`يدور بالعكس`, 'w33', { dy: 200, c: V2, z: 54, dx: 90 });
 };

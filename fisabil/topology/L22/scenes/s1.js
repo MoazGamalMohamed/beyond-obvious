@@ -43,7 +43,7 @@ const climb = () => {
 };
 // ---- 110: the new number ----
 const fresh = () => {
-  const t = B.T; page(0, null); [[1410, 'w18', 1, 0, 'w22'], [510, 'w23', 1, 1, 'w27']].forEach(([X, id, lo, hi, r], i) => { const a = fade('110', i ? id : 'w12', .5), p = pop('110', r, .5); if (a <= 0) return; rrect(X - 400, 170, 800, 560, 24, 'rgba(20,48,62,.55)', { s: '#6f93a3', w: 4, a }); const V = cubeView(X - 60, 445, 120); alpha(a, () => tower(V, null)); const l = V.p([1, -1, -1]), h = V.p([1, -1, 1]); answer(l[0] + 100, l[1] + 40, lo, 150, { p: a }); answer(h[0] + 100, h[1] + 40, hi, 150, { p: a }); put(i ? A`اتّفقتا` : A`اختلفتا`, X - 235, 262, 80, { al: 'c', c: i ? EVEN : ODD, a: fade('110', i ? 'w21' : 'w17', .4) }); void p; });
+  const t = B.T; page(0, null); [[1410, 'w18', 1, 0, 'w22'], [510, 'w23', 1, 1, 'w27']].forEach(([X, id, lo, hi, r], i) => { const a = fade('110', i ? id : 'w3', .5), p = pop('110', r, .5); if (a <= 0) return; rrect(X - 400, 170, 800, 560, 24, 'rgba(20,48,62,.55)', { s: '#6f93a3', w: 4, a }); const V = cubeView(X - 60, 445, 120); alpha(a, () => tower(V, null)); const l = V.p([1, -1, -1]), h = V.p([1, -1, 1]); answer(l[0] + 100, l[1] + 40, lo, 150, { p: a }); answer(h[0] + 100, h[1] + 40, hi, 150, { p: a }); put(i ? A`اتّفقتا` : A`اختلفتا`, X - 235, 262, 80, { al: 'c', c: i ? EVEN : ODD, a: fade('110', i ? 'w21' : 'w17', .4) }); void p; });
   [[1410, 'w19', 1], [510, 'w23', 0]].forEach(([X, r, v]) => { const p = pop('110', r, .5); if (p > 0) { put(M`\Y{\nu_0}=`, X + 20, 870, 150, { al: 'r', a: cl(p) }); num(String(v), X + 60, 872, 175 * Math.min(1.05, p), { al: 'l', c: v ? ODD : EVEN }); } });
   wr(A`{m|\Y{\nu_0}}: هل تختلف العليا عن السفلى؟`, 960, 1035, 78, '110', 'w25', { al: 'c', c: K.y });
 };
