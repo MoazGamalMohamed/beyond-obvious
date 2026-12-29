@@ -56,7 +56,7 @@ def glossary(n):
     o.append(r'\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot')
     for t in used(n):
         src = t.get('src', [])[:2]; seen += [s for s in src if s not in seen]
-        w = '؛ '.join(d[s]['short'] for s in src) or (f"قريب منه: {latin(t['near'])}" if t.get('near') else 'من الأبحاث')
+        w = '؛ '.join(d[s]['short'] for s in src) or ((latin(t['near']) if t['near'].startswith('من الأبحاث') else f"قريب منه: {latin(t['near'])}") if t.get('near') else 'من الأبحاث')
         if t.get('note'): w += '. ' + t['note']
         o.append(rf"{esc(t['ar'])}{' (لقبه: ' + t['nick'] + ')' if t.get('nick') else ''} & \en{{{esc(t['en'])}}} & {esc(w)}\\")
     full = '؛ '.join(f"«{d[s]['short']}» هو {latin(d[s]['full'])}" for s in seen)

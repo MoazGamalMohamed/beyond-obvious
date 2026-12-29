@@ -3,6 +3,7 @@ The code is only a drawing: d x d qubits on the corners of a chessboard, a check
    build    the checks for d = 3, 5, 7, 9: do they commute? how many are independent? the smallest set of flips that no check sees and that is not a product of checks
    state    d = 3 with all 512 amplitudes: the state is made by measuring the checks, one or two errors are put in, the checks are measured, the state is repaired
    flips    every qubit flips with probability p, perfect measurement, the ends are joined in pairs with the smallest number of flips; d = 3, 5, 7
+   count    all patterns of 2, 3, 4 flips on d = 3, 5, 7, one after the other: how many lose the state?
    lies     the measurement itself is wrong with probability q = p, ten rounds: the state is lost if we believe one round, or if we compare all rounds
    order    d = 3, the whole circuit with 8 helpers: every single fault of every gate is tried, for two orders of the four gates; do two faults look the same and need different repairs?
    show     examples for the film: flips, checks that changed, pairs
@@ -136,6 +137,15 @@ def flips(ds=(3, 5, 7), n=20000):
         for p in (.01, .02, .03, .04, .05, .06, .07, .08, .09, .10, .11, .12, .13, .14):
             N = n * (4 if p < .045 else 1); E = (g.random((N, d * d)) < p).astype(int); out[d].append([p, sum(one(s, e) for e in E) / N, N])
     return out
+def count(ds=((3, 2), (5, 3), (7, 4))):
+    """no chance here: every pattern of w = (d + 1) / 2 flips is tried once; how many lose the state? and how many shortest rows of d flips from top to bottom are there?"""
+    out = {}
+    for d, w in ds:
+        s = Side(d); n = lost = 0; ways = {i: 1 for i, a in enumerate(s.E[:d])}
+        for c in itertools.combinations(range(d * d), w): e = np.zeros(d * d, int); e[list(c)] = 1; n += 1; lost += int(one(s, e))
+        for r in range(1, d): ways = {q: sum(v for k, v in ways.items() if any(s.H[i, k] and s.H[i, q] for i in range(s.m))) for q in range(r * d, r * d + d)}
+        out[d] = {'flips': w, 'patterns': n, 'lost': lost, 'shortest rows': sum(ways.values())}
+    return out
 def rounds(s, p, q, R, g, all_=True):
     """R rounds; before each, every qubit flips with p; every outcome is wrong with q; a last perfect round. all_ = compare all rounds; else believe every round by itself"""
     d = s.d; e = np.zeros(d * d, int)
@@ -206,6 +216,6 @@ def show():
     return out
 if __name__ == '__main__':
     import os; R = json.load(open(sys.argv[1])) if os.path.exists(sys.argv[1]) else {}
-    for w in sys.argv[2:] or ('build', 'state', 'flips', 'lies', 'order', 'test_pairs', 'show'):
+    for w in sys.argv[2:] or ('build', 'state', 'flips', 'count', 'lies', 'order', 'test_pairs', 'show'):
         t = time.time(); R[w] = {'good': order(GOOD), 'swapped': order(SWAP)} if w == 'order' else globals()[w](); print('%-6s %.1f s' % (w, time.time() - t), str(R[w])[:900], flush=True)
     json.dump(R, open(sys.argv[1], 'w'), default=int)

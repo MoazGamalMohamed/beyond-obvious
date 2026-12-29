@@ -1,0 +1,4 @@
+// code.js: the board of the surface code as data, the same drawing rule as in sim/surface.py: qubit = row * d + column; a square (r, c) has its upper left corner at (r, c); X where r + c is even.
+export const layout = d => { const out = []; for (let r = -1; r < d; r++) for (let c = -1; c < d; c++) { const k = (r + c) % 2 === 0 ? 'X' : 'Z', q = [[r, c], [r, c + 1], [r + 1, c], [r + 1, c + 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < d && b < d).map(([a, b]) => a * d + b), h = r === -1 || r === d - 1, v = c === -1 || c === d - 1; if (q.length === 4 || (q.length === 2 && (k === 'X') === h && h !== v)) out.push({ k, r, c, q, half: q.length === 2 }); } return out; };
+const M = {}; export const LAY = d => M[d] ||= layout(d);
+export const lit = (d, E, k = 'Z') => LAY(d).map(s => s.k === k && s.q.filter(i => E.includes(i)).length % 2 === 1);           // the squares whose outcome changed

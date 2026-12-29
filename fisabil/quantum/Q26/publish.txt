@@ -1,0 +1,50 @@
+# Lecture 26, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: الشفرة السطحيّة: حالة يحميها الجيران | الحوسبة الكمّيّة من الصفر، المحاضرة 26
+TITLE (en): The surface code: a state protected by neighbours | Quantum Computing, Lecture 26
+
+في عام 2022 نشر باحثون في زيورخ نتائج رقاقة عليها سبعة عشر كيوبتًا. تسعة منها تحمل معًا حالة كيوبت واحد، وكلّ مساعد يلمس أربعة كيوبتات على الأكثر. فهو لا يرى إلّا جزءًا صغيرًا من الرقاقة. فكيف تحمي هذه القياسات الصغيرة حالة موزّعة على الرقاقة كلّها؟
+
+ملفّ المحاضرة، وفيه البراهين وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/quantum-computing/26/
+
+هذه المحاضرة السادسة والعشرون من مقرّر كامل في الحوسبة الكمّيّة (quantum computing)، بالعربية الفصحى، من فوتون واحد إلى حدود البحث. نشرح كلّ كلمة في مكانها، وكلّ معادلة ومعناها الفيزيائيّ: الشفرة السطحيّة (surface code)، وسلسلة الأخطاء (error chain)، والمطابقة بأقلّ وزن (minimum-weight perfect matching)، وفاكّ الشفرة (decoder)، وترتيب بوّابات القياس، وتكرار القياس في الزمن.
+
+ما تحتاج إليه: المحاضرات الرابعة والخامسة والرابعة والعشرون والخامسة والعشرون.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+S. B. Bravyi, A. Yu. Kitaev, Quantum codes on a lattice with boundary (1998), arXiv:quant-ph/9811052
+E. Dennis, A. Kitaev, A. Landahl, J. Preskill, J. Math. Phys. 43, 4452 (2002), arXiv:quant-ph/0110143
+A. Yu. Kitaev, Ann. Phys. 303, 2 (2003), arXiv:quant-ph/9707021
+S. Krinner et al., Nature 605, 669 (2022), arXiv:2112.03708
+
+البرنامج يعرف رسم اللوح فقط، ومنه يصنع المثبّتات، ويضع أخطاء عشوائيّة، ويصل الأطراف، ثمّ ينظر: هل بقيت الحالة؟ وأعداد التجربة من الورقة نفسها. والرقاقة في المشاهد مرسومة، وليست صورة.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #كيوبت #فيزياء_الكم
+
+=== EN ===
+In 2022, researchers in Zurich published the results of a chip with seventeen qubits. Nine of them carry the state of one qubit together, and every helper touches four qubits at most. It sees only a small part of the chip. So how do these small measurements protect a state that is spread over the whole chip?
+
+The file of the lecture, with the proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/quantum-computing/26/
+
+This is the twenty-sixth lecture of a full course on quantum computing in standard Arabic with English captions, from one photon to the edge of research. Every word is explained where it first appears, and every equation with its physical meaning: the surface code, error chains, minimum-weight perfect matching, the decoder, the order of the measuring gates, and repeated measurement in time.
+
+What you need: Lectures 4, 5, 24 and 25.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+S. B. Bravyi, A. Yu. Kitaev, Quantum codes on a lattice with boundary (1998), arXiv:quant-ph/9811052
+E. Dennis, A. Kitaev, A. Landahl, J. Preskill, J. Math. Phys. 43, 4452 (2002), arXiv:quant-ph/0110143
+A. Yu. Kitaev, Ann. Phys. 303, 2 (2003), arXiv:quant-ph/9707021
+S. Krinner et al., Nature 605, 669 (2022), arXiv:2112.03708
+
+The program knows only the drawing of the board. From it, it makes the stabilizers, puts in random errors, joins the ends, and then looks: is the state still there? The numbers of the experiment are the numbers of the paper. The chip in the scenes is drawn, it is not a picture.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #qubit #quantumphysics

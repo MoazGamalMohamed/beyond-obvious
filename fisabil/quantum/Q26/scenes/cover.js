@@ -1,0 +1,4 @@
+// cover.js: the cover of Lecture 26: the chip with one red qubit and its two lit neighbours, and the promise
+import { K, A, M, put } from 'board'; import { chip17, SQ } from './lab3d.js'; import { over } from './kit.js'; import { right } from './film.js';
+export const poster = () => { chip17({ cam: [-4.2, 5.4, 6.2], look: [1.9, 0, 0], fov: 38, d: .8, h: .6, link: .35, bad: i => i === 4 ? 1 : 0, say: j => SQ[j].k === 'Z' && SQ[j].q.includes(4) ? 1 : 0 }); right(760);
+  over(() => { put(A`*الشفرة`, 1840, 270, 170, { c: K.y }); put(A`*السطحيّة`, 1840, 530, 170, { c: K.y }); put(A`كلّ مساعد يرى أربعة جيران فقط`, 1812, 735, 72, { c: K.w }); put(M`\mathrm{surface\ code}`, 1840, 880, 100, { al: 'r', c: K.c }); put(A`الحوسبة الكمّيّة من الصفر {m|\cdot} {m|26}`, 1850, 1020, 62, { c: K.s }); }); };

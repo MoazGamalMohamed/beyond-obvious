@@ -1,0 +1,20 @@
+title | الشفرة السطحيّة | The surface code
+question | كلّ مساعد يلمس أربعة كيوبتات على الأكثر، فلا يرى إلّا جزءًا صغيرًا من الرقاقة. فكيف تحمي هذه القياسات الصغيرة حالة موزّعة على الرقاقة كلّها؟ | Every helper touches four qubits at most, so it sees only a small part of the chip. How do these small measurements protect a state that is spread over the whole chip?
+needs | المحاضرات 4 و5 و24 و25: مصفوفات باولي، وبوّابة النفي المشروط، والمثبّتات ومسافة الشفرة | Lectures 4, 5, 24 and 25: the Pauli matrices, the CNOT gate, stabilizers and the code distance
+result | نضع الكيوبتات على لوح شطرنج، وعلى كلّ مربّع مثبّتًا بين جيران: يكبر اللوح وتبقى المثبّتات صغيرة | We put the qubits on a chessboard, and on every square a stabilizer between neighbours: the board grows and the stabilizers stay small
+result | القياس يرى طرفي سلسلة الأخطاء، والحالة لا تتغيّر إلّا إذا قطعت السلسلة اللوح من حافّة إلى حافّة | The measurement sees the two ends of an error chain, and the state changes only if the chain crosses the board from edge to edge
+result | مسافة الشفرة هي طول الضلع، ونصحّح بأن نصل الأطراف بأقلّ مجموع من الأطوال | The code distance is the side of the board, and we correct by joining the ends with the smallest total length
+result | ترتيب بوّابات القياس وحده يمنع المساعد من أن ينشر خطأه | The order of the measuring gates alone stops a helper from spreading its error
+result | القياس يخطئ أيضًا، فنكرّره ونصل الأطراف في المكان والزمن معًا | The measurement is wrong at times too, so we repeat it and join the ends in space and time
+contents | النصّ الكامل مع البراهين، والأشكال، وثماني مسائل مع حلولها، والمراجع | Full text with the proofs, figures, eight problems with solutions, references
+code | الشفرة السطحيّة من رسمها وحده: المثبّتات، والحالة بكلّ سعاتها، ووصل الأطراف، والقراءة الخاطئة، وترتيب البوّابات | The surface code from its drawing alone: the checks, the state with all amplitudes, the matching, wrong readouts, the order of the gates
+chapter | سبعة عشر كيوبتًا في زيورخ | Seventeen qubits in Zurich
+chapter | مربّعات على لوح | Squares on a board
+chapter | خطأ وجيرانه | An error and its neighbours
+chapter | الحلقة والحافّة | The loop and the edge
+chapter | نصل الأطراف | We join the ends
+chapter | كيف نقيس مربّعًا؟ | How do we measure a square?
+chapter | القياس يخطئ أيضًا | The measurement is wrong at times too
+chapter | ماذا فعل المختبر؟ | What did the laboratory do?
+chapter | نختبر الشفرة | We test the code
+chapter | ثلاث أفكار تبقى | Three ideas that stay
