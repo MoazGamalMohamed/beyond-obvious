@@ -7,3 +7,14 @@ chapter | قاعدة تقييم صادقة | A proper scoring rule
 chapter | الكتلة المفقودة | The missing mass
 chapter | المكافأة والتباعد | Reward and divergence
 chapter | التدريج والمعايرة | Scaling and calibration
+title | مسائل محلولة 13: التدريج والمعايرة | Solved problems 13: scaling and calibration
+lectures | 27 28 |
+question | ثلاثة نماذج بالميزانيّة نفسها: أيّ حجم يعطي أقلّ خسارة؟ | Three models with the same budget: which size gives the least loss?
+needs | المحاضرتان السابعة والعشرون والثامنة والعشرون | Lectures 27 and 28
+result | منحنى الحساب الثابت: رأس القطع المكافئ من ثلاثة تدريبات، والحروف لكلّ وزن، وتكلفة نصف الحجم (isoFLOP curve, compute-optimal size) | The isoFLOP curve: the vertex of the parabola from three trainings, letters per weight, and the cost of half the size (isoFLOP curve, compute-optimal size)
+result | التقسيم الأمثل للميزانيّة: توازن حدّي خسارة الاختبار عند الأمثل، وأسّ الحجم الأمثل (Chinchilla scaling law) | The compute-optimal split: the balance of the two terms of the test loss at the optimum, and the exponent of the optimal size (Chinchilla scaling law)
+result | القدرات الطارئة: صواب الحروف يصعد بهدوء، وصواب الجواب كلّه يقفز (emergent abilities, exact match) | Emergent abilities and the metric: letter accuracy climbs gently, whole-answer accuracy jumps (emergent abilities, exact match)
+result | قاعدة تقييم صادقة: المفاجأة أقلّ ما تكون عند الحقيقة (proper scoring rule, KL divergence) | A proper scoring rule: surprise is least at the truth (proper scoring rule, KL divergence)
+result | الكتلة المفقودة: تقدير غود وتورنغ، وكم يخطئ نموذج لا يقول «لا أعرف» (missing mass, hallucination) | The missing mass: the Good-Turing estimate, and how often a model that never says "I do not know" is wrong (missing mass, hallucination)
+result | المكافأة والتباعد: أفضل نموذج بين المكافأة والنموذج القديم (Boltzmann distribution, RLHF objective) | Reward and divergence: the best model between the reward and the old model (Boltzmann distribution, RLHF objective)
+code | حساب مستقلّ لكلّ جواب في الفيديو | An independent calculation of every answer in the video

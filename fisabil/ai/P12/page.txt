@@ -7,3 +7,14 @@ chapter | قناع الخسارة | The loss mask
 chapter | التكيّف منخفض الرتبة | Low-rank adaptation
 chapter | النسيان الكارثيّ | Catastrophic forgetting
 chapter | أخذ العيّنات والنسيان | Sampling and forgetting
+title | مسائل محلولة 12: أخذ العيّنات والنسيان | Solved problems 12: sampling and forgetting
+lectures | 25 26 |
+question | نموذج تدرّب على مهمّة جديدة: كم ينسى من القديم؟ | A model trained on a new task: how much of the old one does it forget?
+needs | المحاضرتان الخامسة والعشرون والسادسة والعشرون | Lectures 25 and 26
+result | درجة الحرارة باليد: احتمال الحرف الأوّل عند ثلاث درجات حرارة، وبطريق ثانٍ (softmax temperature) | Temperature by hand: the probability of the first letter at three temperatures, and by a second way (softmax temperature)
+result | العملة: السلسلة الأرجح والعدد الأرجح، ولماذا لا يشبه الاختيار الجشع كلام الناس (greedy decoding) | The coin: the most likely sequence and the most likely count, and why greedy text does not sound human (greedy decoding)
+result | أخذ عيّنات النواة: أيّ الحروف تبقى عند p = 0.5 و0.75 و0.9 (nucleus sampling, top-p) | Nucleus sampling: which letters survive at p = 0.5, 0.75 and 0.9 (nucleus sampling, top-p)
+result | قناع الخسارة: خسارة الجواب وحده، وخسارة السؤال والجواب معًا (loss masking, instruction tuning) | The loss mask: the loss of the answer alone, and of question and answer together (loss masking, instruction tuning)
+result | التكيّف منخفض الرتبة: كم وزنًا يضيف التكيّف منخفض الرتبة (LoRA) | Low-rank adaptation: how many weights low-rank adaptation adds (LoRA)
+result | النسيان الكارثيّ: كم ينسى النموذج من القديم حين يتعلّم الجديد (catastrophic forgetting) | Catastrophic forgetting: how much a model forgets of the old when it learns the new (catastrophic forgetting)
+code | حساب مستقلّ لكلّ جواب في الفيديو | An independent calculation of every answer in the video

@@ -7,3 +7,14 @@ chapter | الخسارة الأولى | The first loss
 chapter | حرف واحد من السياق | One letter of context
 chapter | تكلفة نموذج كبير | The cost of a large model
 chapter | العدّ قبل التدريب | Counting before training
+title | مسائل محلولة 11: نموذج GPT وتدريبه | Solved problems 11: the GPT model and its training
+lectures | 23 24 |
+question | نموذج لم يتعلّم شيئًا بعد: كم تكون خسارته الأولى؟ | A model that has learned nothing yet: what will its first loss be?
+needs | المحاضرتان الثالثة والعشرون والرابعة والعشرون | Lectures 23 and 24
+result | القناع باليد: أوزان الانتباه بعد القناع السببيّ، وبطريق ثانٍ (causal mask, softmax) | The causal mask by hand: attention weights after the causal mask, and by a second way (softmax)
+result | ذاكرة المفاتيح والقيم: كم عددًا يحفظ GPT-3 وهو يكتب؟ (KV cache) | The K V cache: how many numbers GPT-3 keeps while it writes (KV cache)
+result | الدمج باليد: كتاب وكتب ومكتب وكاتب (byte pair encoding) | Byte pair merges by hand: kitab, kutub, maktab, katib (byte pair encoding)
+result | الخسارة الأولى: لماذا تبدأ عند ln V؟ (cross entropy at initialization) | The first loss: why training starts at ln V (cross entropy at initialization)
+result | حرف واحد من السياق: لا يزيد متوسّط المفاجأة أبدًا (conditional entropy, Markov chain) | One letter of context: it never raises the mean surprise (conditional entropy, Markov chain)
+result | تكلفة نموذج كبير: C ≈ 6ND لتدريب GPT-3 (training compute) | The cost of a large model: C ≈ 6ND for GPT-3 (training compute)
+code | حساب مستقلّ لكلّ جواب في الفيديو | An independent calculation of every answer in the video

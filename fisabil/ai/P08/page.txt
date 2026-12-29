@@ -7,3 +7,14 @@ chapter | صغيران أم كبير؟ | Two small filters or one big one?
 chapter | المرور الخلفيّ | The backward pass
 chapter | عند الطرف | At the edge
 chapter | الصغير فوق الصغير | Small on top of small
+title | مسائل محلولة 8: الالتفاف والشبكة الالتفافيّة | Solved problems 8: convolution and the convolutional network
+lectures | 15 16 |
+question | مرشّحان 3×3 أم مرشّح واحد 5×5؟ | Two filters of 3×3 or one of 5×5?
+needs | المحاضرتان الخامسة عشرة والسادسة عشرة | Lectures 15 and 16
+result | الفرق في الفرق: مرشّح يقيس التسارع، وبرهان أنّ التفافين لا مقوّم بينهما التفاف واحد (second finite difference, composition of convolutions) | The difference of the differences: a filter that measures acceleration, and a proof that two convolutions with no rectifier between them are one convolution
+result | البارامترات والحساب: بارامترات أقلّ 12 مرّة، وعمليّات ضرب أكثر 69 مرّة (weight sharing, parameters and multiplications) | Parameters and computation: 12 times fewer parameters, 69 times more multiplications (weight sharing)
+result | حرف التاء: نصمّم عصبونًا بأيدينا، و«و» المنطقيّة بالانحياز، ووزن سالب يمنعه من الثاء (logical AND, bias as a threshold) | The letter ta: a neuron made by hand, a logical AND set by the bias, and a negative weight that keeps out the tha
+result | صغيران أم كبير؟ مجال الاستقبال نفسه، و18 مقابل 25 من الأوزان، والمقوّم الخطّيّ بينهما (receptive field, exclusive or) | Two small or one big? the same receptive field, 18 against 25 weights, and the rectifier between them (receptive field, exclusive or)
+result | المرور الخلفيّ: الانتشار العكسيّ باليد عبر الالتفاف، ومجموع يجب أن يُحفظ يفحصه (backpropagation through a convolution, transpose) | The backward pass: backpropagation through a convolution by hand, and a sum that must be conserved to check it
+result | عند الطرف: أين ينكسر التكافؤ مع الإزاحة؟ مسألة برمجة (translation equivariance, zero padding, periodic boundaries) | At the edge: where does translation equivariance break? A code problem (zero padding, periodic boundaries)
+code | حساب مستقلّ لكلّ جواب في الفيديو | An independent calculation of every answer in the video
