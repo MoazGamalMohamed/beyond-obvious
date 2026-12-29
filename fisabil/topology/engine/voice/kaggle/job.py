@@ -81,14 +81,14 @@ def rest(j, done):
 
 def start(J):
     """a session without a graphics card (four processors, at most 12 hours, no weekly limit): only started here; its results are fetched later with "attach"."""
-    J.setdefault('repo', os.environ.get('GITHUB_REPOSITORY', '')); J.setdefault('branch', os.environ.get('GITHUB_REF_NAME', '')); J['cpu'] = True; slug = 'topology-voice-' + re.sub('[^a-z0-9]', '', J['name'].lower()); K = f'/tmp/kernel_{slug}'; os.makedirs(K, exist_ok=True)
-    open(K + '/kernel.py', 'w').write(open(H + '/kernel.py').read().replace('__JOB__', json.dumps(J)))
+    J.setdefault('repo', os.environ.get('GITHUB_REPOSITORY', '')); J.setdefault('branch', os.environ.get('GITHUB_REF_NAME', '')); J['cpu'] = True; J['sha'] = os.environ.get('GITHUB_SHA', ''); slug = 'topology-voice-' + re.sub('[^a-z0-9]', '', J['name'].lower()); K = f'/tmp/kernel_{slug}'; os.makedirs(K, exist_ok=True)
+    open(K + '/kernel.py', 'w').write(open(H + ('/../../draw_kaggle.py' if J.get('draw') else '/kernel.py')).read().replace('__JOB__', json.dumps(J)))
     json.dump({'id': f'{user}/{slug}', 'title': slug.replace('-', ' '), 'code_file': 'kernel.py', 'language': 'python', 'kernel_type': 'script', 'is_private': True, 'enable_gpu': False, 'enable_internet': True, 'dataset_sources': []}, open(K + '/kernel-metadata.json', 'w'))
     log(J['name'], run('kernels', 'push', '-p', K)[-300:])
 
 
 if 'start' in J:
-    who(); [start(j) for j in J['start']]; time.sleep(J.get('look', 300)); who(); os.makedirs(OUT, exist_ok=True); sys.exit(0)
+    who(); [start(j) for j in J['start']]; time.sleep(J.get('look', 60)); who(); os.makedirs(OUT, exist_ok=True); sys.exit(0)
 if 'fetch' in J:                                                          # brings the results of sessions that have ended; the others are only named
     for name in J['fetch']:
         kid = f'{user}/topology-voice-{name}'; w = state(kid); log(name, w)
