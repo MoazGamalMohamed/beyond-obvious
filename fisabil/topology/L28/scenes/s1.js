@@ -20,7 +20,7 @@ const fold = () => {
 // ---- 103: the operator of the mirror and the Hamiltonian ----
 const F103 = M`\Y{M}\,H(\mathbold{k})=H(\mathbold{k})\,\Y{M}`;
 const operator = () => {
-  P1(); const V = view(420, 720, 190, .62, .32, .05); cubeK(V, { plane: 1, f: () => { const p = V.p([0, .2, .1]); dot(p[0], p[1], 20, K.r); put(M`\mathbold{k}`, p[0] + 30, p[1] - 10, 72, {}); } }); wr(F103, 1850, 450, 150, '103', 'w3', { al: 'r', d: 1.4 }); hang(F103, 1850 - B.wd(F103, 150), 450, 150, [0, 0], A`مؤثّر المرآة`, '103', 'w9', { z: 64, dy: 100, dx: 40 }); wr(A`على مستوى المرآة`, 1850, 270, 70, '103', 'w1', { c: '#bfe9ff' });
+  P1(); const V = view(380, 760, 175, .62, .32, .05); cubeK(V, { plane: 1, f: () => { const p = V.p([0, .2, .1]); dot(p[0], p[1], 20, K.r); put(M`\mathbold{k}`, p[0] + 30, p[1] - 10, 72, {}); } }); wr(F103, 1850, 450, 150, '103', 'w3', { al: 'r', d: 1.4 }); hang(F103, 1850 - B.wd(F103, 150), 450, 150, [0, 0], A`مؤثّر المرآة`, '103', 'w9', { z: 64, dy: 100, dx: 40 }); wr(A`على مستوى المرآة`, 1850, 270, 70, '103', 'w1', { c: '#bfe9ff' });
   wr(A`لكلّ حالة عددان:`, 1850, 760, 84, '103', 'w14', {}); wr(A`طاقتها {m|E}`, 1850, 890, 84, '103', 'w18', { c: K.c }); wr(A`وقيمة ذاتيّة للمرآة {m|\Y{m}}`, 1850, 1010, 84, '103', 'w19', { c: K.y });
 };
 // ---- 104: two mirrors turn the spin by a full turn ----
@@ -56,7 +56,7 @@ const four = () => {
 };
 const bl = (V, top, col, lines) => { const F = [[[-1, -1], [1, -1]], [[1, -1], [1, 1]], [[1, 1], [-1, 1]], [[-1, 1], [-1, -1]]]; F.forEach(([p, r]) => { const n = [(p[0] + r[0]) / 2, (p[1] + r[1]) / 2, 0]; if (V.d(n)[2] <= 0) return; const Q = [[...p, -1], [...r, -1], [...r, top(...r)], [...p, top(...p)]].map(V.p); poly(Q, Math.abs(n[0]) > .5 ? '#2c5d73' : '#23495b'); line([...Q, Q[0]], { c: '#0e181e', w: 3 }); }); const T = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => V.p([x, y, top(x, y)])); poly(T, col); line([...T, T[0]], { c: '#0e181e', w: 3 }); if (lines) [[[-1, -1], [1, 1]], [[-1, 1], [1, -1]]].forEach(L => line(L.map(([x, y]) => V.p([x, y, top(x, y)])), { c: '#e8f8ff', w: 8 })); };
 const cut = () => {
-  P1(); [[480, 0, 0, A`سطح عموديّ على المرآة`, K.g, 'w17', A`المخاريط محميّة`], [1440, .55, 'w22', A`سطح مائل`, K.r, 'w23', A`لا مرآة، ولا حماية`]].forEach(([x, s, c, m, col, c2, m2], j) => { const a = fade('110', c, .5), V = view(x, 620, 190, .5, .42, .02), top = (u, v) => .9 - s * (.9 - u * .35 + v * .9) ; if (a <= 0) return; alpha(a, () => { rrect(x - 440, 190, 880, 830, 26, PANEL, { s: PRIM, w: 4 }); bl(V, top, j ? '#5f7886' : '#d6a13a', !j); }); wr(m, x, 290, 76, '110', c, { al: 'c' }); wr(m2, x, 970, 84, '110', j ? 'w30' : 'w15', { al: 'c', c: col }); });
+  P1(); [[480, 0, 0, A`سطح عموديّ على المرآة`, K.g, 'w17', A`المخاريط محميّة`], [1440, .55, 'w22', A`سطح مائل`, K.r, 'w23', A`لا مرآة، ولا حماية`]].forEach(([x, s, c, m, col, c2, m2], j) => { const a = fade('110', c, .5), V = view(x, 590, 185, .5, .42, .02), top = (u, v) => .9 - s * (.9 - u * .35 + v * .9) ; if (a <= 0) return; alpha(a, () => { rrect(x - 440, 190, 880, 830, 26, PANEL, { s: PRIM, w: 4 }); bl(V, top, j ? '#5f7886' : '#d6a13a', !j); }); wr(m, x, 290, 76, '110', c, { al: 'c' }); wr(m2, x, 985, 84, '110', j ? 'w30' : 'w15', { al: 'c', c: col }); });
 };
 // ---- 111: the test: two copies and a random coupling ----
 const test = () => {
