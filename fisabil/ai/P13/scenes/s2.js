@@ -10,10 +10,10 @@ const task = () => { page(P, null); head(2, A`التقسيم الأمثل للم
   wr(A`مطابقة {m|2024} لتدريبات هوفمان وزملائه: {m|\alpha=0.348,\ \ \beta=0.366}`, 960, 800, 52, '202', 'w1', { al: 'c', c: K.s });
   wr(A`عند أفضل تقسيم: ما النسبة بين الحدّين الأخيرين؟`, 960, 920, 56, '203', 'w1', { al: 'c', c: AN }); wr(A`وبأيّ أسّ يكبر الحجم الأمثل مع الميزانيّة؟`, 960, 1040, 56, '203', 'w10', { al: 'c', c: AN }); };
 const solve = () => { page(P, null);
-  wr(M`\frac{\partial\mathcal{L}}{\partial N}=-\frac{\alpha}{N}\,\frac{A}{N^{\alpha}}+\frac{\beta}{N}\,\frac{B}{D^{\beta}}`, 960, 300, 78, '204', 'w2', { al: 'c' });
-  wr(A`لأنّ {m|D} تقلّ حين تكبر {m|N}`, 960, 455, 52, '204', 'w22', { al: 'c', c: K.s });
-  wr(M`\alpha\,\frac{A}{N^{\alpha}}=\beta\,\frac{B}{D^{\beta}}`, 680, 590, 84, '205', 'w14', { al: 'c' });
-  wr(M`\frac{A/N^{\alpha}}{B/D^{\beta}}=\frac{\beta}{\alpha}=1.05`, 680, 765, 78, '205', 'w23', { al: 'c', c: AN });
+  wr(M`\frac{\partial\mathcal{L}}{\partial N}=-\frac{\alpha}{N}\,\frac{A}{N^{\alpha}}+\frac{\beta}{N}\,\frac{B}{D^{\beta}}`, 960, 230, 78, '204', 'w2', { al: 'c' });
+  wr(A`لأنّ {m|D} تقلّ حين تكبر {m|N}`, 960, 385, 52, '204', 'w22', { al: 'c', c: K.s });
+  wr(M`\alpha\,\frac{A}{N^{\alpha}}=\beta\,\frac{B}{D^{\beta}}`, 680, 550, 78, '205', 'w14', { al: 'c' });
+  wr(M`\frac{A/N^{\alpha}}{B/D^{\beta}}=\frac{\beta}{\alpha}=1.05`, 680, 765, 70, '205', 'w23', { al: 'c', c: AN });
   vessels(1440, 760, .5, pop('205', 'w9')); wr(M`\alpha\,A/N^{\alpha}`, 1295, 830, 44, '205', 'w14', { al: 'c', c: MOD }); wr(M`\beta\,B/D^{\beta}`, 1585, 830, 44, '205', 'w19', { al: 'c', c: READ });
   wr(M`N^{\alpha+\beta}\propto C^{\beta}\ \ \Rightarrow\ \ N_{\rm opt}\propto C^{a},\quad a=\frac{\beta}{\alpha+\beta}=0.51`, 960, 960, 68, '206', 'w4', { al: 'c' }); };
 const nums = () => { page(P, null);

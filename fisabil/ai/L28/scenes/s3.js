@@ -3,7 +3,7 @@ import * as B from 'board'; import { K, M, A, put, q, at, on, lin, cl, lerp, lin
 import { wr, pop, fade, page, term, card, tick, cross, target, plot, SIM, trace, key, TRU, MOD, PRX, IDK, QU, BAD, GREY } from './kit.js';
 const P = 2, G = SIM.grade;
 // a table of points: rows [name, value, colour, id, cue]
-const table = (R, x, y, z = 64) => R.forEach(([m, v, c, id, f], i) => { const yy = y + i * z * 1.6; wr(m, x, yy, z, id, f, { c }); wr(v, x - 420, yy, z, id, f, { al: 'r', c }); });
+const table = (R, x, y, z = 64) => R.forEach(([m, v, c, id, f], i) => { const yy = y + i * z * 1.6 + (z === 60 ? [0, 14, 38][i] : 0); wr(m, x, yy, z, id, f, { c }); wr(v, x - 420, yy, z, id, f, { al: 'r', c }); });
 const exam = () => { page(P, null); wr(A`لماذا لا يقول: لا أعرف؟`, 960, 200, 80, '301', 'w6', { al: 'c', c: QU });
   table([[A`صحيح`, M`1`, TRU, '302', 'w6'], [A`خطأ`, M`0`, BAD, '302', 'w10'], [A`لا أعرف`, M`0`, IDK, '302', 'w12']], 1820, 360);
   const [a] = wr(A`الثقة:`, 1820, 720, 64, '302', 'w22'); wr(M`c`, a - 20, 720, 64, '302', 'w23', { al: 'r', c: MOD });
