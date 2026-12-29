@@ -1,0 +1,2 @@
+# look.sh FILMDIR OUT.jpg FIRST LAST : last frame-ish of every finished piece from FIRST to LAST
+cd $1; r=/tmp/look_$$; mkdir -p $r; for i in $(seq $3 $4); do f=$(printf p%04d.mp4 $i); [ -s $f ] && { for t in 4.5 9.5; do ffmpeg -v error -y -ss $t -i $f -frames:v 1 -vf "scale=640:-1,drawtext=text='$i @$t':fontsize=16:fontcolor=lime:x=4:y=340" $r/$(printf %04d $i)_$t.jpg; done; }; done; montage $r/*.jpg -tile 4x -geometry +3+3 $2; rm -r $r

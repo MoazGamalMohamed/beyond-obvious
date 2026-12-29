@@ -34,3 +34,8 @@ pages are filmed, change the gap after it so that the clock of the following lin
 4. Notes: `QNN/notes/notes.tex` with xelatex (needs texlive-lang-arabic for bidi.sty).
 
 The chosen voice lines and the clock of every finished lecture are kept in the project folder `studio/quantum_course/_work/LNN_build.tar`; with them and this folder the film can be made again.
+
+## After the recording: the short scripts in engine/run (used from lecture 6 on)
+In this order, with BLD = the build letter or number (bldBLD.sh) and Q = the folder: `choose.sh BLD Q JOBNAME` (best take of every line), `addlines.sh BLD Q TAG` (cut only the lines not cut yet; TAG = a new digit 3 to 9 each time),
+`hearlist.sh BLD Q "ids"` (free transcription of the doubtful lines), `mergelines.sh BLD Q` (all lines and the clock), `sh engine/b.sh Q`, `node engine/ends.js`, `python3 addpause.py Q/script.txt TIME:SECONDS ...` (longer pause before a page leaves too early; then the clock and the build again),
+`startfilm.sh BLD`, `python3 engine/mix.py ...`, `look.sh FILM OUT.jpg FIRST LAST` (two pictures of every piece), `joincheck.sh BLD LNN`, `deliver.sh LNN Q BLD`. They expect the folders of /home/user/work.
