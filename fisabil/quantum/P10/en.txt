@@ -1,0 +1,96 @@
+001|In front of us is a chip that carries a board of the surface code. Its logical qubit lives less than a millisecond.
+002|And we want to keep its state for a whole day.
+003|So how many transmons do we need? And is it enough to make the board bigger?
+004|This is the tenth problem session, with ten problems on two lectures. Five are on the surface code, four on the threshold, and the last one answers the question of the beginning.
+005|The rule is the same as before: after every question, pause the video and try to solve it on paper. Then go on, and compare your solution with ours.
+101|Problem one. On the board of nine, we number the qubits from one to nine, row after row. The error X hits two qubits together.
+102|The first time: five and six. The second time: five and eight. Which squares light up each time? And does the state come back?
+103|The solution. We look at the orange squares. The first time, both qubits touch the square above them. Its sign changes twice, so it stays dark.
+104|Two squares light up: one below qubit five, the other below qubit six. We flip five and six, and the state comes back completely.
+105|The decoder may join the two ends to the bottom edge instead, and flip eight and nine. That is right too, because the four together are a blue square, a stabilizer that does not change the state.
+106|The second time, only the square above qubit five lights up. The nearest edge is the top one. So we flip qubit two, or qubit three.
+107|And then a chain is complete: two, five and eight, from the top of the board to the bottom. The state is lost, and no square shows it!
+108|Summary of the problem: the board of nine guarantees the repair of one error. Two errors lose the state if they lie on a path from edge to edge.
+201|Problem two. A chain of X goes down the first column: qubits one, four and seven. Another chain goes down the third column: three, six and nine.
+202|Do they change the state in the same way? And how many chains of three qubits change it like this?
+203|The solution. We multiply the two chains. We find X on six qubits: the first column and the third column.
+204|Now we multiply the four blue squares. Every qubit in the middle column lies in two squares. So it flips twice, and returns to what it was.
+205|What is left is exactly the two columns. So the two chains differ by stabilizers only, and stabilizers do not change the state. Their change is one and the same.
+206|Then we count the chains. From qubit one there are two paths to the bottom. From qubit two there are three, and from qubit three there are three. The sum is eight chains.
+207|The computer tried every three qubits, eighty-four groups. It found that eight of them change the state in this way.
+208|Summary of the problem: it does not matter where the chain crosses the board. What matters is that it went from edge to edge.
+301|Problem three. Every qubit flips with probability p, and the measurement is accurate. Of all the possible pairs on the board of nine, eighteen pairs lose the state.
+302|How many times better is the board than a single qubit, if p is one in a hundred? And at what value are they equal?
+303|The solution. The probability of each pair is about p squared. So the probability of losing the state is eighteen p squared.
+304|If p is one in a hundred, we find eighteen in every ten thousand. A single qubit flips a hundred times in every ten thousand. So the board is five and a half times better.
+305|They are equal if eighteen p squared equals p. Then p is one eighteenth, about six in a hundred.
+306|The computer adds up all the patterns of errors, and finds seven and a half in a hundred. We neglected the probability that the other seven qubits stay correct.
+307|This is the break-even point, not the threshold. At the threshold we compare a board with a bigger board. Here we compare one board with a qubit without a code.
+308|Summary of the problem: we count the smallest errors that lose the state. Their number tells us when the code helps.
+401|Problem four. We measure an orange square whose qubits are four, five, seven and eight. The error Z hits the helper after the second gate.
+402|Does the state come back if the order of the gates is four, five, seven, eight? And if it is four, seven, five, eight?
+403|The solution. Here the helper is the target of every gate. And in a CNOT gate, the error Z passes from the target to the control qubit.
+404|In the first order, the gates of seven and eight are left. So Z lands on these two, and they are neighbours in the last row.
+405|One blue square lights up, and we repair nine or six. With nine, a chain from left to right is complete. The state is lost, and there was only one error!
+406|In the second order, Z lands on five and eight, one above the other. Two squares light up, we repair two qubits, and the state comes back.
+407|And why do we reverse the order when the square is blue? Because the chains of X go from top to bottom, and the chains of Z go from left to right.
+408|Summary of the problem: we choose the order in which an error of the helper does not make two steps at once along the path of the chain.
+501|Problem five. We measure two neighbouring orange squares for six rounds. The first has qubits one and four, and lights up from the second round on. The second is below it, and lights up from the third round on.
+502|What happened? What do we repair if a readout is wrong with the same probability as a flip? And if it is wrong four times as often?
+503|The solution. We have two marks: one in the second round, the other in the third. They have two explanations, each with two errors.
+504|The first explanation: the shared qubit, number four, flipped, and one readout was wrong in the second round. It may be the readout of the first square or of the second. That makes two ways.
+505|The second explanation: qubit one flipped, and then seven or eight flipped. That is two ways again. And the difference between the explanations is a chain that crosses the board!
+506|If a readout error and a flip have the same probability, the two explanations are equal. Whatever we choose, we are wrong half of the time.
+507|If the readout is wrong four times as often, the first explanation becomes four times more likely. So we repair qubit four, and we are right about four times out of five.
+508|Summary of the problem: the number of errors alone is not enough. The decoder also needs the probability of every kind of error.
+601|Problem six. In the repetition code we put the qubits in one row, and their number is d. It protects against flips only. The measurement is accurate. So only one chain changes the state: the whole row.
+602|Where is its threshold, by the argument of lecture twenty-seven? And what is the upper bound on losing the state, if p is one in ten and d is eleven?
+603|The solution. In the surface code we multiplied by three for the number of paths. Here we multiply only by one, because there is a single path however long the row is.
+604|And we calculate the probability of the chain more accurately: at least half of it failed, and the rest is correct. So the factor of each step is two times the square root of p times one minus p.
+605|This factor becomes one when p is one half. So the threshold is fifty in a hundred! That is the largest possible, because at one half we know nothing about the qubit.
+606|If p is one in ten, the factor is six tenths. We raise it to the power eleven, and find about four in a thousand.
+607|The computer finds three in ten thousand. So the upper bound is right, but it is twelve times larger than the value itself.
+608|Summary of the problem: it is the number of paths that lowers the threshold. But the repetition code does not protect against phase errors, so it is not enough alone.
+701|Problem seven. On a chip we found that the error suppression factor Lambda is one point six. We want it to become four. The threshold is one in a hundred.
+702|How many times smaller must the error of the gates be? And how many steps in the side do we need, before and after that, to make the error of the logical qubit a million times smaller?
+703|The solution. Lambda is the threshold divided by p, approximately. So we divide one in a hundred by one point six. The gate error now is about six in a thousand.
+704|For Lambda to be four, we need two and a half in a thousand. So the gate error must become two and a half times smaller.
+705|Then we calculate the number of steps: the logarithm of a million divided by the logarithm of Lambda. That is thirty steps before the improvement, and ten after it.
+706|Every step adds two to the side. So we add sixty qubits to the side before the improvement, and only twenty after it.
+707|The computer tested this rule with a circuit in which every gate fails. It found one and a half, then three point seven. So the rule is a good approximation.
+708|Summary of the problem: Lambda gives us the number of steps. And a small improvement of the gate spares us a very big board.
+801|Problem eight. The results of a new round arrive every one point one microseconds. The decoder needs one point three microseconds for every round.
+802|How late is it after one second? And what changes if two programs, working at the same time, share the rounds?
+803|The solution. In every round the delay grows by the difference between the two times: two tenths of a microsecond.
+804|In one second there are about nine hundred thousand rounds. We multiply, and find one hundred and eighty milliseconds.
+805|And that is a lot! The logical qubit of Willow lives about three hundred microseconds. This delay is six hundred times longer than its lifetime.
+806|If the next gate waits for the result of the correction, it waits all this time. And in the next second the delay doubles.
+807|With two programs, a round reaches each of them every two point two microseconds. That is longer than what it needs. So they keep up with the rounds, and the delay does not grow.
+808|Summary of the problem: we must process the rounds faster than they arrive. If we are slower, even by a little, the delay grows without end.
+901|Problem nine. Something rare hits the whole chip once an hour, and the state is lost. The error of the board of seven is fourteen in ten thousand per round. And Lambda is two point one four.
+902|What is the smallest error per round that we can reach? And beyond which side does adding more not help?
+903|The solution. In an hour there are more than three billion rounds. Once out of this number is three in ten billion for every round.
+904|This is close to what the Willow researchers measured with the repetition code. There the error stopped at about one in ten billion.
+905|Now we start from the board of seven, and divide the error by Lambda at every step. We go below this value after twenty-one steps.
+906|So the side is seven plus forty-two, that is forty-nine. Beyond it, the rare event is the main cause, and it does not shrink when the board grows.
+907|So the board protects us from small, scattered errors. But an error that hits all the qubits together must be stopped at its cause, in the chip itself.
+908|Summary of the problem: the theorem proves that the error becomes as small as we like, if the errors are independent. A common error stops that, even if it is rare.
+931|Problem ten, in which we return to the question of the beginning. We want to keep the state for a whole day, and lose it with a probability of one in a hundred at most. We start with the numbers of Willow.
+932|What error is allowed in every round? How many transmons do we need? And is that enough?
+933|The solution. In a day there are about seventy-eight billion rounds. We divide one in a hundred by this number. So the error allowed per round is about one in eight thousand billion.
+934|We start from the board of seven, and divide by Lambda at every step. We need thirty-one steps, and the side becomes sixty-nine.
+935|The number of transmons is twice the square of the side, minus one: nine thousand five hundred, and a little more.
+936|If the error of every part became half of what it is today, fourteen steps would be enough, and a side of thirty-five. Then we need about two thousand four hundred transmons.
+937|And is that enough? No! The rare event happens about once an hour. If we do not prevent it, the state is lost before the day ends, however big the board is.
+938|Summary of the problem: we need two things together. A big board below the threshold, and a chip whose qubits do not all fail at once.
+961|We test our solutions with the computer. The program knows only the drawing of the board. It puts the errors on it and repairs them. It does not use the laws that we used.
+962|Our calculation is in the first column, and the result of the computer in the second. Where we calculated an upper bound, the result of the computer was smaller.
+963|We return to the chip. One state that lives for a day needs thousands of transmons. And nobody has made this yet.
+964|If the error of the gates falls to one half, this number falls by about four. So the way to a smaller computer starts with a better gate.
+966|We take with us four ideas that we will use in other problems. The first: the state is lost by a chain from edge to edge, and it does not matter where it passes.
+967|The second: we compare the explanations and choose the most likely one. Counting alone is not enough.
+968|The third: Lambda gives us the side, and the side gives us the number of transmons.
+969|The fourth: every proof has its conditions. So we always test: are the errors independent? And is the decoder faster than the measurement?
+970|In the notes of the two lectures there are sixteen problems, each with its complete solution. Solve what you can, then compare.
+971|Now we know how to protect the state. So what do we do with a quantum computer? In lecture twenty-eight we start with the first answer: we use it to simulate nature itself.
+972|Until we meet again.
