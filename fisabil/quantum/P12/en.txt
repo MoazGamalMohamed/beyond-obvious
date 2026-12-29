@@ -1,0 +1,96 @@
+1|Here are a hundred and twenty qubits. We measure them, and they all agree: all zeros, or all ones.
+2|We repeat the experiment a thousand times, and every time the qubits agree.
+3|So are they entangled? Or did somebody toss a coin, and then prepare all of them with the same value?
+4|This is the twelfth and last session for solving problems, with ten problems on the last two lectures. Five on protected calculation, and five on the open questions. The last one answers the question we started with.
+5|The rule is the same as before: after each question, pause the video and try to solve it on paper. Then go on, and compare your solution with ours.
+101|Problem one. We have a board of side three. We turn every qubit in it by three degrees around Z, then measure the checks, and all of them say that the board is healthy.
+102|How far did the protected state turn? How far does it turn if we double the angle? And why does a larger board help us?
+103|Solution. To change the protected state, Z has to act on three qubits that cross the board. The amplitude of Z on one qubit is about half the angle.
+104|So the amplitude for three together is the cube of this half. This board has eight such ways, and their amplitudes add. The amplitude becomes theta cubed, and the angle is twice the amplitude: two theta cubed.
+105|We calculate it in radians. Three degrees: about five in a hundred. Twice its cube: three in ten thousand. This is less than two hundredths of a degree.
+106|If we double the angle, what is left grows eight times, because it follows the cube. With a board of side five, it follows the fifth power.
+107|The physical meaning: every change shorter than the width of the board leaves a mark in the checks. When we see no mark, only the change that crosses the whole board is left, and its amplitude is very small.
+108|In short: protection refuses every small rotation, whether it is an error or a gate that we want. This is why we needed the magic state.
+201|Problem two. We merge two boards, each of side three. The result of the joint measurement is the product of four new checks. The readout of each check is wrong once in a hundred.
+202|How often is the product wrong with one readout? How often if we read each check three times and take the majority? And what if the readout is wrong three times in a hundred?
+203|Solution. The product is spoiled if one of the four checks flips. So its probability is about four times that of one: four in a hundred. That is a lot.
+204|With three readouts, the majority is wrong if two readouts are wrong. There are three ways to choose the two. So we multiply three by the square of the error: three in ten thousand.
+205|Then we multiply by the four checks, and find twelve in ten thousand. The error went down more than thirty times!
+206|Now we make the readout error three times larger. The final error follows the square, so it grows about nine times. We find one in a hundred.
+207|The physical meaning: the state is healthy in all these cases, but we wrote down a wrong result. So we apply the wrong correction, and spoil the state with our own hands.
+208|In short: we do not trust a single readout. This is why every gate between two boards takes as many rounds as the side of the board.
+301|Problem three. We carry out a CNOT with three measurements and a helper qubit that starts as 0. The first: X X on the helper and the target. The second: Z Z on the control and the helper. The third: X on the helper.
+302|The results were plus, then minus, then minus. What do we apply, and on which qubit? Try it when the control is zero plus one, and the target is zero.
+303|Solution. After the first measurement the helper and the target agree: zero zero, plus one one. They have become entangled.
+304|The second gave minus. So the control and the helper differ. If the control is 0, the target is 1. This is the opposite of what we want, so we flip the target with X.
+305|The third gave minus too. So the state in which the helper is 1 takes a minus sign. It is the state in which the control is 0. We repair the sign with Z on the control.
+306|The result: zero zero, plus one one. It is a Bell state, just as the CNOT gives.
+307|The general rule: X on the target if the second result is minus. Z on the control if the product of the first and the third is minus. The results themselves are random, so they tell us nothing about the state.
+308|In short: the measurement carries out the gate, and the correction removes what chance has left. It is enough to write it in our notebook.
+401|Problem four. Distillation takes fifteen magic states and gives one. The new error is thirty-five times the cube of the old error.
+402|We start with an error of one in a hundred. Our calculation has fifty billion T gates. Is one distillation enough? And if we distil twice, how many states do we pay?
+403|Solution. The cube of one in a hundred is one in a million. We multiply it by thirty-five. So after the first time: thirty-five in a million.
+404|Of fifty billion gates, about two million go wrong. So once is not enough.
+405|We distil a second time, and find one and a half errors in a million million. In the whole calculation there is less than a tenth of an error on average. This is enough.
+406|And how many do we pay? Fifteen states, each made from fifteen. We find two hundred and twenty-five.
+407|But the first time refuses fourteen attempts in a hundred, because the checks see one error or more. So the number rises to about two hundred and sixty.
+408|In short: the error goes down with the cube, and the cost is multiplied by fifteen. This is why we start with the purest state we can make.
+501|Problem five. Two estimates for breaking the same lock. The first: nine hundred thousand transmons, five days, and a round of one microsecond. The second: a hundred thousand atoms, ninety-seven days, and a round of one millisecond.
+502|Which machine is better? Calculate the number of qubits times the number of days. Then calculate it times the number of rounds.
+503|Solution. With days: the transmons four and a half million, the atoms about ten million. So the atom machine costs twice as much.
+504|Now we count the rounds. In five days: four hundred and thirty billion rounds. In ninety-seven days of slow rounds: only eight billion.
+505|We multiply by the number of qubits. Now the atom machine is four hundred and fifty times cheaper!
+506|How did it win here and lose there? Its calculation is much shorter, because the atoms move and meet. But its round is a thousand times slower.
+507|The first measure matters to those who wait for the result. The second matters to those who design the code. And it tells us where to work: a round ten times faster turns the three months into ten days.
+508|In short: before we compare two machines, we ask with which measure. The number of qubits alone is not enough.
+601|Problem six. We protect one bit with many copies and a majority vote. Each copy is wrong five times in a hundred. Once in every thousand rounds comes an event that makes twenty copies random.
+602|This is the question we left for you in the last lecture. How many copies do we need, so that the error is less than one in a million rounds?
+603|Solution. The event comes once in a thousand. So it is enough that the majority is wrong once in a thousand events. We look at the rounds in which the event happens.
+604|We call the number of copies d. Of the twenty that were hit, ten are wrong on average. Of the rest, five in a hundred are wrong. So with thirty-seven copies, about eleven are wrong.
+605|This number changes from one time to the next. Its spread is the root of the sum of two variances: five from the copies that were hit, and eight tenths from the rest. We find 2.4.
+606|The majority is wrong if this number passes half of the copies. In the normal distribution, this happens once in a thousand if the half is 3.1 spreads away.
+607|So half of the copies has to be larger than the average by seven and a half. The smallest odd number that does it: thirty-seven. The program found the same number.
+608|In short: we survive the event if the code is about twice its size. So before we build the machine, we ask about the largest event in it.
+701|Problem seven. We want twelve logical qubits with distance twelve. There are two ways: twelve boards, or the code with a hundred and forty-four qubits.
+702|Every check has a helper qubit that measures it. How many qubits does each way need? And why do we find this ratio between them?
+703|Solution. A board of side twelve has a hundred and forty-four qubits. It carries one, so it has one check less. The sum is two hundred and eighty-seven.
+704|We multiply by twelve, and find three thousand four hundred and forty-four.
+705|The new code has a hundred and forty-four qubits, and the same number of checks. The sum is two hundred and eighty-eight. Twelve times less!
+706|This ratio is not a coincidence. The boards need the square of the distance for every logical qubit. We divide this by the number of qubits of the code, and find the number that the theorem of short wires limits.
+707|So the number in the theorem is what we gain from the code. With short wires, this gain cannot pass a fixed limit, however large we make the code.
+708|In short: we save qubits and pay with long wires. Which one is easier in the laboratory? This is what the chips are testing today.
+801|Problem eight. A problem needs N steps on an ordinary computer, whose step is a tenth of a microsecond. The quantum machine needs only the square root of N, but its step is thirty milliseconds.
+802|How long must the quantum machine run before it wins? How long against a million processors? And what if the gain is the fourth root?
+803|Solution. The step of the quantum machine is three hundred thousand times slower. So the root has to save at least this number. The root of N is then three hundred thousand.
+804|We multiply it by the time of a step, and find nine thousand seconds: two and a half hours. Before this time, the ordinary computer always wins.
+805|A million processors divide the time of the rival by a million. So the root has to grow a million times, and the time with it. We find two hundred and eighty-five years!
+806|The fourth root saves more. The gain is now the cube of the number of quantum steps. So we take the cube root of three hundred thousand: only sixty-seven steps.
+807|This is two seconds. Against a million processors we multiply by a hundred only: about three minutes. The difference between the two gains is like the difference between minutes and centuries.
+808|In short: the gain on paper is not enough. We divide the time of the quantum step by the time of the ordinary step, then ask when the gain makes up for it.
+901|Problem nine. Ten points, and at each of them five allowed values out of eleven. The score is the number of points that succeed. A random choice gives four and a half on average.
+902|For each point we write a wave, and we add the ten waves to the constant state, with two equal weights. Then we measure. What is the average score now?
+903|Solution. We choose the height of the wave: positive where the point succeeds, negative where it does not. We make its average zero, and the average of its square one. The score is four and a half, plus about half the sum of the waves.
+904|The sum of ten independent waves has a square of ten on average. So we divide it by the root of ten, to keep the sum of the probabilities at one. Then we add it to the constant state, and square.
+905|When we square, the interference term appears: the constant times the sum of the waves. It raises the probability of every solution whose sum is positive. The average of the sum becomes the root of ten: three and a sixth.
+906|The square of the waves adds a small part, and we find three and a quarter. We take half of it and add it to four and a half. The score is about six and a sixth.
+907|And if we add a hundred waves instead of ten? The gain becomes the root of a hundred. The random part grows with the number of points, and the gain of a single wave only with its root. So we need products of more waves.
+908|In short: the whole gain comes from the interference term. If a trace outside says which wave we took, the gain is lost.
+931|Problem ten, where we return to the question of the beginning. We have two boxes. In the first are a hundred and twenty qubits in a superposition: all zeros, plus all ones.
+932|In the second is a mixture: we toss a coin, then put in all zeros or all ones. Which measurement tells them apart? And what is the fidelity of the mixture with the superposition?
+933|Solution. If we measure Z on every qubit, the qubits agree in both boxes. So their agreement proves nothing.
+934|We measure X on every qubit, and multiply all the results. X on all of them swaps the zeros and the ones. The superposition does not change under this swap. So the product is always plus one.
+935|But the mixture holds only zeros, or only ones. There is nothing to interfere. So the product is plus one half of the time and minus one half of the time, and its average is zero.
+936|The fidelity is half the sum of the two numbers: the probability of agreement, and what is left of the interference. For the superposition it is one. For the mixture it is exactly one half.
+937|We saw that anything above one half needs entanglement of all the qubits. The experiment with a hundred and twenty reached fifty-six in a hundred. So the qubits really are entangled.
+938|In short: agreement alone is not enough. We look for interference, as we looked for it with the first photon.
+961|And we test our solutions with the computer. The program multiplies the gates, throws the errors at random, then counts. It does not use the laws that we used.
+962|Our result is in the first column, and the result of the computer in the second. The small differences come from rounding, and from the random choice.
+963|We return to the laboratory. In the first lecture we had one photon and two paths. Since that day we have solved more than a hundred problems together.
+964|The question we started with today is the question of that photon: did it take both ways together, or did it choose one? In both cases, interference gave the answer.
+966|We keep four ideas that we can use in other problems. The first: we look at the power. The square and the cube make a small error very small.
+967|The second: we ask about the largest event, not only about the average error.
+968|The third: before we compare two machines, we choose the measure: qubits, time, or wires.
+969|The fourth: if we want to prove that an effect is quantum, we look for interference.
+970|The notes of the two lectures have sixteen problems, each with its full solution. Solve as many as you can, then compare.
+971|This is the last session of the course. From now on the problems come from you: take a new paper, ask a small question, and calculate it. Then test your calculation with a program.
+972|Thank you. See you soon.
