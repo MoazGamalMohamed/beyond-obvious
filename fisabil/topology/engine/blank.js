@@ -10,6 +10,6 @@ const { chromium } = require('playwright'), fs = require('fs');
     const n = F[0].length, base = new Uint8Array(n), s = F.filter((_, i) => i % Math.max(1, Math.floor(F.length / 240)) === 0), v = new Uint8Array(s.length); for (let i = 0; i < n; i++) { for (let k = 0; k < s.length; k++) v[k] = s[k][i]; v.sort(); base[i] = v[Math.floor(s.length * .12)]; }
     return F.map((a, j) => { let m = 0; for (let i = 0; i < n; i++) if (a[i] - base[i] > 9) m++; return [T[j], m / n]; });
   }, [from, to]);
-  let i = 0, k = 0; while (i < E.length) { let j = i; while (j < E.length && E[j][1] < .0011) j++; if (j > i) { const a = E[i][0], b = j < E.length ? E[j][0] : E[E.length - 1][0]; if (b - a >= MIN) { k++; const l = L.filter(x => x[0] <= a + .3).pop(); console.log(`${a.toFixed(1)} - ${b.toFixed(1)}  ${(b - a).toFixed(1)} s empty, line ${l ? l[1] : ''}`); } i = j; } else i++; }
+  let i = 0, k = 0; while (i < E.length) { let j = i; while (j < E.length && E[j][1] < +(process.env.THR || .0011)) j++; if (j > i) { const a = E[i][0], b = j < E.length ? E[j][0] : E[E.length - 1][0]; if (b - a >= MIN) { k++; const l = L.filter(x => x[0] <= a + .3).pop(); console.log(`${a.toFixed(1)} - ${b.toFixed(1)}  ${(b - a).toFixed(1)} s empty, line ${l ? l[1] : ''}`); } i = j; } else i++; }
   console.log(`${E.length} moments, ${k} empty spans of ${MIN} s or more`); await br.close();
 })();
