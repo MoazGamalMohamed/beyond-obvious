@@ -1,0 +1,114 @@
+1|On the Willow chip, a protected state lived longer than any transmon on the chip. But it was only stored. Nobody calculated anything with it.
+2|In the summer of 2026, researchers put two protected boards on one chip. Then they joined the boards until they became one board, and separated them again.
+3|After the separation, the two pieces of information were entangled. They had applied a gate between them, and nobody knew what was in them.
+4|This is today's puzzle. Protection prevents every change of the state. A calculation is a change of the state. So how do we calculate with a protected state?
+9004|Fault-tolerant quantum computing.
+5|And there is a second question. In lecture eighteen we saw that the estimate for a machine that opens a real lock fell from twenty million qubits to about a hundred thousand. The same lock, and the same gate error. So where did the rest go?
+101|What do we want now? We want to apply a gate to a protected state, and keep the protection as it is.
+102|We remember the board of nine. The blue squares measure X, and the orange squares measure Z. A chain of X along a whole column is seen by no square, but it exchanges the protected zero and the protected one.
+103|This chain was an error that we feared. Today we make it with our own hands. It is the X gate on the logical qubit. And a chain of Z along a whole row is the Z gate.
+104|And the CNOT? We put one board above another. We apply a CNOT between every qubit and the one below it. Nine small gates, and the result is a CNOT between the two protected states.
+105|The reason is simple. If the upper board has a column of X, the gates copy it to the same column of the lower board. So the target flips.
+106|The biggest advantage is in the protection. One faulty gate hits one qubit in each board. And each board corrects one error.
+107|We call this kind a transversal gate: every qubit acts alone, or with its partner in another board. So an error does not spread inside a board.
+9107|A transversal gate.
+108|Pause the video and think. The T gate is an eighth of a turn about Z. We apply it to each of the nine qubits. What do the squares say?
+109|The program tried it on all the amplitudes. The orange squares stayed at plus one. But the mean of the X squares fell to one half in two of them, and to zero in the other two. The state has left the code!
+201|What do we want now? We want to know: is this a fault of our board, or a law for every code?
+202|We start with a simpler experiment. We rotate each of the nine qubits about Z, by a small angle theta. And we ask: how far did the protected state turn?
+203|The state of a qubit that turned a little has two terms. A large term that did not change. And a small term where a Z happened, with an amplitude of about half theta.
+204|Then we measure the squares. A Z on one qubit leaves a mark. If we see no mark, the large term is left. The qubit is back where it was. The squares have cancelled the rotation!
+205|But one thing survives: a whole row of three Z, because it leaves no mark. Its amplitude is half theta, times half theta, times half theta.
+206|There are eight of these chains, as we counted in the problems of lecture twenty-six. And the angle is twice the amplitude. So the protected state turns by an angle phi: two times theta cubed.
+207|The program found the same. Ten degrees on every qubit turn the protected state by six tenths of a degree. Two degrees: five thousandths of a degree.
+208|What it means physically: the squares do not know what we intend. To them, a small rotation is a small error, so they cancel it. What protects from small errors refuses small gates.
+209|And this is a law for every code. We prove it in three steps. First: if we had a transversal gate for every angle, we could choose a very small angle.
+210|Second: a small rotation is a sum of terms. And in each term there is an operator on one qubit.
+211|Third: the code detects every error on one qubit. So each term either leaves a mark, or does not change the protected state at all. The sum, then, calculates nothing.
+212|So the number of transversal gates is limited, like the twenty-four rotations of the cube. Alone they are not enough for every calculation. This is the theorem of Eastin and Knill.
+9212|The Eastin-Knill theorem.
+213|So in every code there is at least one hard gate. In the surface code, it is the T gate.
+301|What do we want now? We want the CNOT on a real chip. The chip is flat, and every transmon is connected only to its neighbours. So we cannot put a board above a board.
+302|We put the two boards side by side. Between them we leave a column of three qubits, each in the state zero.
+303|Then we start to measure new squares that cover this column. The two boards become one: three rows and seven columns. We call this a merge. And the whole method is called lattice surgery.
+9303|Lattice surgery.
+304|Among the new squares there are four blue ones that measure X. We multiply their four results. Every qubit in the middle column appears twice. And X twice cancels itself.
+305|What is left is the column on its left and the column on its right. Each of them is X on a logical qubit. So we have measured the product of the first X and the second X!
+306|What it means physically: we learned whether the two states agree, and we did not learn the value of either. This is the measurement that makes entanglement.
+307|The program tried it on twenty-one qubits, that is, two million amplitudes. Each of the four results is random. But their product was, every time, the product of X on the two boards.
+308|Then we separate. We measure Z on the three qubits in the middle, and go back to the old squares. The two boards are back, each of them is protected, and they are entangled.
+309|One problem is left: readout errors. One wrong result among the four changes the sign of the whole product. So we repeat the measurement and take the most frequent result.
+310|With a readout error of one in a hundred, a single round is wrong four times in every hundred. After five rounds, five times in every hundred thousand.
+311|So the boards stay joined for a number of rounds equal to the side d. With a board of side twenty-five, every measurement of this kind takes twenty-five microseconds. This is the speed of a protected computer.
+312|And the CNOT is three measurements with a helper board in the state zero. XX on the helper and the target. Then ZZ on the control and the helper. Then X on the helper alone. The results tell us which correction to write down.
+313|The program tried two hundred random states, and all eight sets of results appeared. Every time, the outcome was exactly a CNOT.
+314|This is what the researchers did in the summer of 2026. On a chip with a hundred and seven qubits they ran Hadamard, S and the CNOT, on boards of side three. So we have solved half of the puzzle.
+401|What do we want now? We want the T gate. The theorem closes the direct road. So we take another road.
+402|In lecture eleven we met the magic state: zero, plus omega times one. Omega is an arrow of length one, turned by an eighth of a turn. It is the phase that the T gate makes.
+403|We put this state on a second board, beside the board we calculate on. Then we measure ZZ by surgery.
+404|If we find plus one, the two boards agree. Two terms are left: zero zero with the amplitude alpha, and one one with the amplitude beta times omega. The phase is now with beta. And this is the T gate!
+405|If we find minus one, the phase is with alpha. So we apply S, which multiplies beta by omega squared. Then beta has an extra phase again, equal to omega. And this is what we want.
+406|Finally we measure X on the second board, and it separates. The result stays on the board of the calculation.
+407|What it means physically: all the steps here are easy and protected. The hard gate has become a state that we prepare in advance. If it is spoiled, we leave it and prepare another one. And the calculation has lost nothing.
+408|But how do we put it on the board? We turn one transmon by an eighth of a turn, then we grow the board around it. We call this injection. The beginning has no protection. So the state keeps an error of about one in a thousand, like the error of one gate.
+9408|Magic state injection.
+409|Pause the video and think. Our calculation has six and a half billion Toffoli gates, and each of them needs magic states. Is an error of one in a thousand good enough?
+410|No. Millions of errors would happen in a single run. We need a state with an error below one in ten billion. Where do we get it?
+501|What do we want now? We want a pure state, and we have only noisy ones.
+502|The idea is from Bravyi and Kitaev. There is a code of fifteen qubits in which the T gate is transversal! The theorem is not broken, because the hard gate in this code is Hadamard.
+503|We take fifteen noisy magic states, and with each of them we apply a T gate to one qubit. One magic state comes out of the code. And the code checks it.
+504|How does it check? We give the qubits numbers from one to fifteen, and we write every number with four bits.
+505|We have four checks. Every check looks at one bit, and measures the parity of the errors on the qubits where this bit is one.
+506|If one state is wrong, we read its own number in the checks. None of the numbers is zero. So we always detect the error, and start again.
+507|If two are wrong, we add the two numbers bit by bit, as a CNOT does. The sum is zero only if the two numbers are equal. And they are different. So we detect these too.
+508|And if three are wrong? Take the numbers one, two and three. We add their bits, and we find zero. Three errors went through, and no check saw them!
+509|Pause the video and calculate. How many groups of three numbers have bits that add up to zero?
+510|We choose the first from fifteen, and the second from fourteen. Then the third is fixed. And we have counted each group six times. So: fifteen times fourteen over six. Thirty-five groups.
+511|So the error of the state that comes out is thirty-five p cubed. Here p is the error of a state that goes in. It is cubed because three errors must happen together. And thirty-five is the number of ways that are not detected.
+512|We put in one in a thousand. The error becomes three and a half in a hundred million. We repeat it once more, and it becomes smaller than any calculation we know needs.
+513|The program tried every possible pattern: 32,768 of them. Of the patterns with three errors, exactly thirty-five went through. And the error agreed with the cubic law.
+514|We call this distillation, as we distil salty water. We take much that has impurities, and collect a little that is pure. We pay fifteen states for one state. And if we distil twice, two hundred and twenty-five.
+9514|Magic state distillation.
+515|In 2025, researchers tried it on atoms held by lasers. They took five protected states, each with a fidelity of ninety-five in a hundred. One state came out, with a fidelity above ninety-nine.
+601|What do we want now? We want the same pure state, in less space. Distillation needs many boards at the same time.
+602|In 2024, Gidney and two colleagues came with another idea. We plant one magic state in a small code. We check it while it is small. If it passes, we grow it. This is called the cultivation of a magic state.
+9602|Magic state cultivation.
+603|How do we check it without spoiling it? The state has a direction on the Bloch sphere that we know. So we measure the spin along this very direction. A good state always gives plus one, and it does not change.
+604|The program tried it on a code of seven qubits, and put every possible error after every gate. Before the check: a hundred and seventy-seven possible errors. Sixteen of them spoiled the state, and we did not detect them.
+605|After the check: three hundred and twenty possible errors, because the circuit is longer. And not a single one is left that we do not detect!
+606|The state is spoiled only by two errors together. So the error goes with p squared, not with p. If p is one in a thousand, it falls from twelve hundred in a million to four.
+607|At the end of 2025, Google published this experiment on the Willow chip. The error fell forty times, to about one in ten thousand. They kept eight attempts in every hundred.
+608|In November 2026, an experiment was published on an IBM chip that everyone can use. The error is about two in a hundred thousand. Neither paper has been reviewed yet.
+609|Pause the video and think. They left ninety-two attempts in every hundred. Why do we accept that here, and not in the calculation itself?
+610|Because the magic state has not entered the calculation yet. If it is spoiled while it is small, we lose a fraction of a second. If the calculation is spoiled in the middle, we lose everything before it.
+701|What do we want now? We want to put together everything we learned, and calculate the machine that opens the lock, as Gidney calculated it in 2025.
+702|We start with the magic states. Cultivation gives an error of one in ten million. Then one distillation: eight states go in, and one state for one Toffoli gate comes out. Its error is twenty-eight p squared.
+703|We multiply this error by the number of Toffoli gates. We find two in a thousand. So on this side the whole calculation succeeds, except twice in every thousand runs.
+704|Now the space. We have two hundred and fifty-seven boards at work. A board of side twenty-five takes 1352 qubits, with the helpers and the lanes between the boards.
+705|And 1280 logical qubits wait for their turn. We do not calculate with them now. So we store them in smaller boards, watched by shared checks. Four hundred and thirty are enough for each of them.
+706|We add: five hundred and fifty thousand for the store. Three hundred and forty-seven thousand for the work. The sum is less than nine hundred thousand qubits.
+707|And the time? Six factories give one state every twenty-five microseconds. We multiply by the number of gates and find about two days. With uncomputation and the other steps, five days.
+708|Pause the video and calculate. In 2019: twenty million qubits, in eight hours. In 2025: nine hundred thousand, in five days. Multiply the number by the time. How much did we gain?
+709|A hundred and sixty million qubit-hours, then a hundred and seven million. We did not gain a factor of twenty! Most of the change is an exchange: less space for more time.
+801|What do we want now? We want to put all the estimates on one map. The horizontal axis is the time. The vertical axis is the number of qubits. Along every slanted line, the product is constant.
+802|From 2019 to 2025 we walked almost along one slanted line.
+803|Then other codes came, in which one group carries many logical qubits.
+804|The estimate of 2026: less than a hundred thousand, in a month. Or about four hundred thousand, in one day. And this point lies below the line, by a factor of about twelve!
+805|But it needs connections between transmons that are far apart. This is harder to build than a board that needs only neighbours.
+806|And an estimate for a machine of atoms: about a hundred thousand atoms, in ninety-seven days. Its round takes one millisecond, a thousand times slower.
+807|The smallest number we know: about twenty-three thousand, in three days. But it assumes qubits of a special kind, whose bit never flips. This is a big condition.
+808|Pause the video and think. Every point on the map is a calculation on paper. What do these estimates assume that nobody has built yet?
+809|A machine with tens of thousands of qubits, all of them good. It works for days without a stop. And no large errors hit many of them together. The chips on which the boards have worked have a little more than a hundred.
+810|So the distance is still a factor of hundreds. But what we need is falling, and what we have is growing. This is why the locks began to change before the machine exists.
+951|This is the whole board. It holds three ideas that we want to stay with you.
+952|First: protection refuses small gates. What it means physically: whoever cancels every small rotation that comes from noise also cancels our small rotation.
+953|Second: we calculate by measuring. What it means physically: we measure a relation between two states, and we measure neither of them. So the information stays protected, and entanglement is born.
+954|Third: the hard gate is a state that we prepare. What it means physically: we check it far from the calculation, and leave what is spoiled. Only the pure state enters the calculation.
+955|And we return to the ledger of debts. Today we paid the last debt in it: how to calculate with a protected state. The ledger that we opened in the first lecture is closed.
+957|Answer from memory. We merged two boards, and multiplied the results of the new blue squares. What did we measure? And what did we not learn?
+958|We measured the product of the first X and the second X. And we did not learn the value of either alone.
+959|And why does the error in distillation fall with p cubed?
+960|Because one error or two errors are always detected. The first thing that passes without a mark is three errors together.
+961|Today's papers are three. Lattice surgery on a chip with a hundred and seven qubits. The cultivation of a magic state on Willow. And Gidney's estimate for a machine below one million.
+962|In the next lecture we reach the end of the road. Where does this science stand today? And which questions can nobody answer yet?
+963|See you next time.
