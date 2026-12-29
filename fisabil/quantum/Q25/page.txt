@@ -1,0 +1,21 @@
+title | شفرة واحدة تصحّح كلّ خطأ في كيوبت واحد | One code that corrects every error in one qubit
+question | الأخطاء الممكنة في كيوبت واحد لا نهاية لعددها، ونتائج الكيوبتات المساعدة عددها محدود. فكيف تكفي هذه النتائج لتصحيح كلّ خطأ ممكن؟ | The possible errors in one qubit are infinitely many, while the outcomes of the helper qubits are limited in number. How are they enough to correct every possible error?
+needs | المحاضرات 4 و8 و22 و24: مصفوفات باولي، وامتناع الاستنساخ، وأخطاء الكيوبت، وشفرات الكيوبتات الثلاثة | Lectures 4, 8, 22 and 24: the Pauli matrices, no-cloning, the errors of a qubit, and the three-qubit codes
+result | نضع شفرة داخل شفرة: نجد قلب البتّ بالمقارنة داخل كلّ مجموعة من ثلاثة، وقلب الطور بالمقارنة بين إشارات المجموعات | We put a code inside a code: a bit flip is found by comparing inside each group of three, a phase flip by comparing the signs of the groups
+result | إذا صحّحنا X وZ، صحّحنا كلّ خطأ في كيوبت واحد: كلّ خطأ مجموع أربعة حدود، والقياس يختار واحدًا منها | If we correct X and Z, we correct every error in one qubit: every error is a sum of four terms, and the measurement picks one of them
+result | المثبّتات الثمانية تصف الشفرة من غير أيّ سعة، ونحسب المتلازمة بالعدّ وحده | The eight stabilizers describe the code without a single amplitude, and the syndrome is found by counting alone
+result | مسافة الشفرة ثلاثة: تصحّح خطأ واحدًا لا نعرف مكانه، أو ضياع كيوبتين نعرف مكانهما | The code has distance three: it corrects one error in an unknown place, or the loss of two qubits in known places
+result | أصغر شفرة تصحّح أيّ خطأ في كيوبت واحد من خمسة كيوبتات، وشفرة من أربعة تخالف مبرهنة امتناع الاستنساخ | The smallest code that corrects any error in one qubit has five qubits; four would contradict the no-cloning theorem
+contents | النصّ الكامل مع البراهين، والأشكال، وثماني مسائل مع حلولها، والمراجع | Full text with the proofs, figures, eight problems with solutions, references
+code | شفرات التسعة والسبعة والخمسة بكلّ سعاتها، والبرنامج يجد حالتي الشفرة من المثبّتات وحدها | The codes of nine, seven and five qubits with all their amplitudes; the program finds the code states from the stabilizers alone
+chapter | تسعة أيونات وحالة واحدة | Nine ions and one state
+chapter | شفرة داخل شفرة | A code inside a code
+chapter | قلب البتّ داخل المجموعة | A bit flip inside the group
+chapter | قلب الطور بين المجموعات | A phase flip between the groups
+chapter | كلّ خطأ في كيوبت واحد | Every error in one qubit
+chapter | نصف الشفرة بما لا يغيّرها | We describe the code by what does not change it
+chapter | مسافة الشفرة | The code distance
+chapter | أصغر شفرة ممكنة | The smallest possible code
+chapter | ماذا فعل المختبر؟ | What did the laboratory do?
+chapter | نختبر الشفرة | We test the code
+chapter | ثلاث أفكار تبقى | Three ideas that stay

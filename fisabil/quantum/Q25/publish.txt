@@ -1,0 +1,54 @@
+# Lecture 25, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: شفرة واحدة تصحّح كلّ خطأ في كيوبت واحد | الحوسبة الكمّيّة من الصفر، المحاضرة 25
+TITLE (en): One code against every single-qubit error: Shor's nine-qubit code | Quantum Computing, Lecture 25
+
+في عام 2021 حمل باحثون في ميريلاند حالة كيوبت واحد على تسعة أيونات، ثمّ غيّروا أيونًا واحدًا عمدًا. ومن أربعة أيونات مساعدة عرفوا نوع الخطأ ومكانه. لكنّ الأخطاء الممكنة لا نهاية لعددها! فكيف تكفي نتائج معدودة لتصحيح كلّ خطأ ممكن؟
+
+ملفّ المحاضرة، وفيه البراهين وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/quantum-computing/25/
+
+هذه المحاضرة الخامسة والعشرون من مقرّر كامل في الحوسبة الكمّيّة (quantum computing)، بالعربية الفصحى، من فوتون واحد إلى حدود البحث. نشرح كلّ كلمة في مكانها، وكلّ معادلة ومعناها الفيزيائيّ: شفرة شور (Shor code)، والمثبّتات (stabilizers)، والمتلازمة (syndrome)، ومسافة الشفرة (code distance)، وشفرة ستين Steane من سبعة كيوبتات، وأصغر شفرة من خمسة كيوبتات، ومبرهنة امتناع الاستنساخ (no-cloning theorem).
+
+ما تحتاج إليه: المحاضرات الرابعة والثامنة والثانية والعشرون والرابعة والعشرون.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+P. W. Shor, Phys. Rev. A 52, R2493 (1995)
+A. M. Steane, Phys. Rev. Lett. 77, 793 (1996)
+R. Laflamme, C. Miquel, J. P. Paz, W. H. Zurek, Phys. Rev. Lett. 77, 198 (1996), arXiv:quant-ph/9602019
+D. Gottesman, Stabilizer codes and quantum error correction (1997), arXiv:quant-ph/9705052
+L. Egan et al., Nature 598, 281 (2021), arXiv:2009.11482
+C. Ryan-Anderson et al., Phys. Rev. X 11, 041058 (2021), arXiv:2107.07505
+
+البرنامج يأخذ المثبّتات وحدها، ويجد حالتي الشفرة، ويتبع 512 سعة، ويضع الأخطاء، ويقيس، ويصحّح. ونقاط التجربة من أعداد الورقة نفسها. والأيونات والرقاقة والدارات في المشاهد مرسومة، وليست صورًا.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #كيوبت #فيزياء_الكم
+
+=== EN ===
+In 2021, researchers in Maryland carried the state of one qubit on nine ions, then changed one ion on purpose. From four helper ions they knew the kind of the error and its place. But the possible errors are infinitely many! How can a limited number of outcomes be enough to correct every possible error?
+
+The file of the lecture, with the proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/quantum-computing/25/
+
+This is the twenty-fifth lecture of a full course on quantum computing in standard Arabic with English captions, from one photon to the edge of research. Every word is explained where it first appears, and every equation with its physical meaning: the Shor code, stabilizers, the syndrome, the code distance, Steane's seven-qubit code, the five-qubit code, and why four qubits are impossible.
+
+What you need: Lectures 4, 8, 22 and 24.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+P. W. Shor, Phys. Rev. A 52, R2493 (1995)
+A. M. Steane, Phys. Rev. Lett. 77, 793 (1996)
+R. Laflamme, C. Miquel, J. P. Paz, W. H. Zurek, Phys. Rev. Lett. 77, 198 (1996), arXiv:quant-ph/9602019
+D. Gottesman, Stabilizer codes and quantum error correction (1997), arXiv:quant-ph/9705052
+L. Egan et al., Nature 598, 281 (2021), arXiv:2009.11482
+C. Ryan-Anderson et al., Phys. Rev. X 11, 041058 (2021), arXiv:2107.07505
+
+The program is given only the stabilizers. It finds the two code states, follows 512 amplitudes, puts in the errors, measures, and corrects. The points of the experiment are the numbers of the paper. The ions, the chip and the circuits are drawn, they are not pictures.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #qubit #quantumphysics
