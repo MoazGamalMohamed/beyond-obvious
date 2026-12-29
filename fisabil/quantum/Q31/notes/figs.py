@@ -38,7 +38,7 @@ b.plot(u, (1 + 15 * s ** 8) / 16, '-', color=BLU, label=r'$\left[1+15(1-2p)^8\ri
 
 # 3 the map (published estimates)
 f, a = plt.subplots(figsize=(5.4, 4.2)); u = np.geomspace(3, 6000, 3); [a.plot(u, k / u, '-', color='#b5b5b5', lw=.9) for k in (1e6, 1e7, 1e8, 1e9)]; P = L['papers']
-for k, c, m, s, (x, y), ha in (('2019', ORA, 's', '2019', (8, 2), 'left'), ('2025', BLU, 'o', '2025', (8, 2), 'left'), ('2026a', GRN, 'D', '2026, long links', (8, -14), 'center'), ('2026b', GRN, 'D', '2026, long links', (8, 3), 'left'), ('2026c', '#6a3fb0', '^', '2026, atoms', (4, 8), 'center'), ('2026d', RED, 'v', '2026, cat qubits', (12, 8), 'center')):
+for k, c, m, s, (x, y), ha in (('2019', ORA, 's', '2019', (8, 2), 'left'), ('2025', BLU, 'o', '2025', (8, 2), 'left'), ('2026a', GRN, 'D', '2026, long links', (-14, -14), 'center'), ('2026b', GRN, 'D', '2026, long links', (8, 3), 'left'), ('2026c', '#6a3fb0', '^', '2026, atoms', (4, 8), 'center'), ('2026d', RED, 'v', '2026, cat qubits', (12, 8), 'center')):
     v = P[k]; a.plot(v[1], v[0], m, color=c, ms=6.5); a.annotate(s, (v[1], v[0]), xytext=(x, y), textcoords='offset points', fontsize=9.5, color=c, ha=ha)
 a.text(3.4, 1.35e8 / 3.4, r'$10^8$ qubit hours', color='#777777', fontsize=8.5, rotation=0); a.text(3.4, 1.35e6 / 3.4, r'$10^6$', color='#777777', fontsize=8.5)
 a.set(xscale='log', yscale='log', xlabel='time (hours)', ylabel='number of physical qubits', xlim=(3, 6000), ylim=(6e3, 1e8)); save(f, 'map')
