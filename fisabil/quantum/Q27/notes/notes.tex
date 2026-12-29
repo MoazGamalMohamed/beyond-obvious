@@ -1,0 +1,284 @@
+% notes.tex: written notes of Lecture 27 (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/threshold.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الحوسبة الكمّيّة، المحاضرة 27}}\fancyhead[L]{\small\textarabic{العتبة}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\md}[1]{\ (\mathrm{mod}\ #1)}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries العتبة}\\[7pt]{\large الحوسبة الكمّيّة (\en{Quantum computing})، المحاضرة 27: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+في المحاضرة السابقة رأينا في الحاسوب منحنيات تتقاطع: تحت نقطة التقاطع ينفع اللوح الأكبر، وفوقها يضرّ. واليوم نبرهن أنّ هذه النقطة موجودة، ونجد مكانها حين تخطئ كلّ بوّابة، ونحسب كم كيوبتًا نحتاج.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.1cm}>{\raggedleft\arraybackslash}p{6.9cm}>{\raggedleft\arraybackslash}p{3.5cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+0 & لماذا تنفع الزيادة في رقاقة، ولا تكاد تنفع في أخرى؟ & وضعنا اللغز من تجربتين & ما الذي يقرّر؟\\
+1 & ما احتمال سلسلة واحدة تقطع اللوح؟ & $(2\sqrt p)^n$ على الأكثر (المبرهنة \ref{thm:one}) & كم سلسلة في اللوح؟\\
+2 & كم طريقًا؟ & $d\,3^{n-1}$ على الأكثر (المبرهنة \ref{thm:count}) & من ينتصر؟\\
+3 & لماذا توجد عتبة؟ & إذا كان $p<\frac1{36}$، نفعت الزيادة دائمًا (المبرهنة \ref{thm:thr}) & أين العتبة نفسها؟\\
+4 & أين هي في الحاسوب؟ & قرب $10\%$، ومع قراءة خاطئة قرب $3\%$ (المبرهنة \ref{thm:space}) & وإذا أخطأت كلّ بوّابة؟\\
+5 & ما عتبة جهاز حقيقيّ؟ & قرب $1\%$ & كم نربح تحتها؟\\
+6 & كم مرّة يصغر الخطأ؟ & $\Lambda\approx p_{\mathrm{th}}/p$ في كلّ خطوتين من الضلع (المعادلة \eqref{eq:law}) & هل يحدث ذلك في المختبر؟\\
+7 & ماذا قاسوا؟ & $\Lambda=2.14$، والكيوبت المنطقيّ أطول عمرًا من أفضل ترانزمون & أين يتوقّف التحسّن؟\\
+8 & ماذا يبقى؟ & أخطاء نادرة تصيب الجيران معًا & كيف نحسب على حالة محميّة؟ (المحاضرة 31)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: المثبّتات ومسافة الشفرة (المحاضرة 25)، والشفرة السطحيّة وفاكّ الشفرة وتكرار القياس (المحاضرة 26)، ومتسلسلة هندسيّة.
+
+\textbf{الرموز.} $d$ عدد الكيوبتات في ضلع اللوح، وهو مسافة الشفرة. و$p$ احتمال الخطأ: في الأقسام \ref{sec:one} إلى \ref{sec:where} احتمال أن ينقلب كيوبت واحد، وفي القسم \ref{sec:circuit} احتمال أن تخطئ بوّابة واحدة. و$p_{\mathrm L}$ احتمال أن تضيع الحالة. و$\varepsilon_d$ خطأ الكيوبت المنطقيّ في جولة واحدة على لوح ضلعه $d$. و$p_{\mathrm{th}}$ العتبة (\en{threshold}). و$n$ عدد الكيوبتات في سلسلة، و$r$ عامل الخطوة الواحدة. و$\Lambda$ (لامدا) عامل كبت الخطأ (\en{error suppression factor}).
+
+\section{لغز: رقاقتان ولوح يكبر}\label{sec:puzzle}
+\want{أن نعرف متى تنفع الزيادة.}
+في عام 2023 نشر باحثو غوغل خطأ الكيوبت المنطقيّ في جولة واحدة على لوحين \cite{google2023}. ثمّ أعادوا القياس على رقاقة جديدة، اسمها \en{Willow}، مع لوح ثالث \cite{google2025}:
+\begin{center}\begin{tabular}{@{}rccc@{}}\toprule
+خطأ الجولة $\varepsilon_d$ & $d=3$ & $d=5$ & $d=7$\\\midrule
+الرقاقة الأولى & $3.03\%$ & $2.91\%$ & \\
+\en{Willow} & $0.65\%$ & $0.30\%$ & $0.14\%$\\\bottomrule
+\end{tabular}\end{center}
+\textbf{اللغز.} كلّ ترانزمون نضيفه يخطئ مثل غيره. فلماذا تنفع الزيادة في رقاقة، ولا تكاد تنفع في أخرى؟
+
+\section{الخطوة الأولى: احتمال سلسلة واحدة}\label{sec:one}
+\want{حدًّا أعلى لاحتمال أن تقطع سلسلة معيّنة اللوح.}
+ينقلب كلّ كيوبت باحتمال $p$، ولا علاقة لكيوبت بآخر (أخطاء مستقلّة)، والقياس بلا خطأ. ليكن $E$ مجموعة الكيوبتات التي انقلبت، و$F$ مجموعة الكيوبتات التي يقلبها فاكّ الشفرة. وفاكّ الشفرة يختار $F$ بأقلّ عدد ممكن. ومن المحاضرة السابقة، لا تضيع الحالة إلّا إذا كان في $E$ و$F$ معًا سلسلة $C$ من الحافّة إلى الحافّة، وكلّ كيوبت فيها إمّا في $E$ وإمّا في $F$.
+\begin{thm}[سلسلة واحدة]\label{thm:one}
+لتكن $C$ سلسلة من الحافّة إلى الحافّة فيها $n$ من الكيوبتات. احتمال أن تظهر في $E$ و$F$ معًا هو $\left(2\sqrt p\right)^n$ على الأكثر.
+\end{thm}
+\begin{proof}
+كيوبتات $C$ التي ليست في $E$ هي في $F$. ولنفرض أنّ عدد التي في $F$ أكبر من عدد التي في $E$. نبدّل بينهما في $F$: نترك قلب الأولى، ونقلب الثانية. لا يتغيّر أيّ مربّع مضيء، لأنّ $C$ كلّها لا تضيء شيئًا. لكنّ عدد القلبات نقص، و$F$ أقلّ عدد. وهذا تناقض. فالأخطاء الحقيقيّة في $C$ عددها $k\ge\frac n2$. ونجمع الاحتمالات:
+\begin{equation}
+P(C)\le\sum_{k\ge n/2}\binom nk p^k\le p^{n/2}\sum_{k}\binom nk=2^n\,p^{n/2}=\left(2\sqrt p\right)^n.\label{eq:one}
+\end{equation}
+في الخطوة الثانية $p^k\le p^{n/2}$ لأنّ $p<1$ و$k\ge\frac n2$.
+\end{proof}
+\fig{.42}{sketch1}{سلسلة من سبعة كيوبتات تقطع لوحًا ضلعه سبعة، والمربّعات البرتقاليّة وحدها. الأحمر أخطاء حقيقيّة (\en{error})، والأخضر قلبها التصحيح (\en{correction}). الأحمر هو النصف أو أكثر.}{fig:half}
+\mean{$2^n$ عدد الطرق لاختيار الكيوبتات الخاطئة من السلسلة، و$p^{n/2}$ احتمال أن تخطئ نصف السلسلة على الأقلّ. وكلّ خطوة تضيفها السلسلة تضرب احتمالها في العدد نفسه. إذا كان $p=0.01$، كان هذا العدد $0.2$، فاحتمال سلسلة من سبعة $0.2^7=1.3\times10^{-5}$ على الأكثر.}
+\nextstep{السلسلة الطويلة نادرة. لكن كم سلسلة في اللوح؟}
+
+\section{الخطوة الثانية: كم طريقًا؟}\label{sec:count}
+\want{أن نعدّ السلاسل من الحافّة إلى الحافّة.}
+\begin{thm}[عدد السلاسل]\label{thm:count}
+عدد السلاسل التي تقطع اللوح وفيها $n$ من الكيوبتات هو $d\,3^{\,n-1}$ على الأكثر.
+\end{thm}
+\begin{proof}
+تبدأ السلسلة من كيوبت في الصفّ الأوّل: $d$ من الاختيارات. ويدخل الطريق كلّ مربّع برتقاليّ من زاوية، فتبقى ثلاث زوايا يخرج من إحداها (الشكل \ref{fig:square}). فلكلّ كيوبت من الـ$n-1$ الباقية ثلاثة اختيارات على الأكثر.
+\end{proof}
+\fig{.30}{sketch2}{مربّع برتقاليّ واحد. ندخل من الزاوية الحمراء، وتبقى ثلاثة مخارج.}{fig:square}
+عدّ البرنامج السلاسل واحدة واحدة (الشكل \ref{fig:chains}(\en{a})). على لوح السبعة وجد $296$ من أقصر السلاسل، والحدّ الأعلى $7\times3^6=5103$. فالحدّ واسع: كثير من الخطوات يرجع إلى الأعلى أو ينتهي عند الجانبين. لكنّه سهل، ويكفي للبرهان.
+\fig{.50}{chains}{(\en{a}) عدد السلاسل من الحافّة إلى الحافّة حسب طولها: النقاط من العدّ واحدة واحدة، والخطوط $d\,3^{n-1}$ من المبرهنة \ref{thm:count}. (\en{b}) احتمال ضياع الحالة مع ضلع اللوح، والقياس بلا خطأ، من $200\,000$ تجربة لكلّ نقطة. تحت $p=0.10$ يصغر، وفوقه يكبر. والخطوط بين النقاط لتقود العين.}{fig:chains}
+\mean{عندنا عددان يتنافسان. مع كلّ خطوة يصغر احتمال السلسلة الواحدة، ويكبر عدد السلاسل. في لغة الفيزياء: الأوّل يشبه الطاقة، والثاني هو الإنتروبيا (\en{entropy}).}
+\nextstep{نضربهما.}
+
+\section{الخطوة الثالثة: العتبة موجودة}\label{sec:proof}
+\want{أن نبرهن أنّ الزيادة تنفع إذا كان الخطأ صغيرًا.}
+\begin{thm}[العتبة]\label{thm:thr}
+إذا كان $r=6\sqrt p<1$، فإنّ
+\begin{equation}
+p_{\mathrm L}\le\frac{d\,r^{\,d}}{1-r},\label{eq:bound}
+\end{equation}
+ويصغر هذا الحدّ إلى الصفر حين يكبر $d$. فالعتبة موجودة، وهي $\frac1{36}\approx2.8\%$ على الأقلّ.
+\end{thm}
+\begin{proof}
+إذا ضاعت الحالة، ففي $E$ و$F$ سلسلة واحدة على الأقلّ من الحافّة إلى الحافّة. واحتمال أن يحدث واحد من أحداث كثيرة هو مجموع احتمالاتها على الأكثر. وكلّ سلسلة فيها $d$ على الأقلّ. فمن المبرهنتين \ref{thm:one} و\ref{thm:count}
+\begin{equation}
+p_{\mathrm L}\le\sum_{n\ge d}d\,3^{\,n-1}\left(2\sqrt p\right)^n\le d\sum_{n\ge d}r^{\,n}=\frac{d\,r^{\,d}}{1-r}.\label{eq:sum}
+\end{equation}
+وحين يكبر الضلع اثنين يُضرب الحدّ في $\frac{d+2}d\,r^2$، وهذا يقترب من $r^2<1$. فالحدّ يصغر أسّيًّا. و$r<1$ حين يكون $p<\frac1{36}$.
+\end{proof}
+\begin{center}\begin{tabular}{@{}rcccc@{}}\toprule
+$p=0.01$، $r=0.6$ & $d=11$ & $d=21$ & $d=31$ & $d=41$\\\midrule
+الحدّ \eqref{eq:bound} & $1.0\times10^{-1}$ & $1.2\times10^{-3}$ & $1.0\times10^{-5}$ & $8.2\times10^{-8}$\\\bottomrule
+\end{tabular}\end{center}
+\mean{$r$ هو كلّ ما نحتاج إليه: عامل الخطوة الواحدة. $2\sqrt p$ للاحتمال، و$3$ لعدد الطرق. وهذا مثل الوباء: إذا نقل المريض العدوى إلى أقلّ من واحد في المتوسّط، توقّف الوباء. وإذا نقلها إلى أكثر من واحد، انتشر.}
+\textbf{اسم هذه الحجّة.} استعمل بايرلز الطريقة نفسها عام 1936 ليبرهن أنّ المغناطيس في بعدين يبقى مرتّبًا إذا بردناه تحت درجة حرارة معيّنة \cite{peierls1936} (الشكل \ref{fig:peierls}). هناك تكون السلسلة حدًّا بين عزوم إلى الأعلى وعزوم إلى الأسفل. واحتمالها $\ee^{-2Jn/k_{\mathrm B}T}$، حيث $J$ طاقة الاقتران بين جارين، و$k_{\mathrm B}$ ثابت بولتزمان، و$T$ درجة الحرارة. وعدد الحدود $3^n$ تقريبًا. فالعتبة مثل درجة الحرارة الحرجة: مكان تحوّل طوريّ (\en{phase transition}). وطبّق دينيس وآخرون هذه الحجّة على الشفرة السطحيّة \cite{dennis2002}.
+\fig{.38}{sketch3}{حجّة بايرلز. الأسهم عزوم مغناطيسيّة، والجزيرة الحمراء انقلبت. وطول الحدّ حولها يقرّر احتمالها.}{fig:peierls}
+\nextstep{البرهان عدّ أكثر ممّا يوجد. فأين العتبة نفسها؟}
+
+\section{الخطوة الرابعة: أين العتبة؟}\label{sec:where}
+\want{أن نجد مكان التقاطع في الحاسوب.}
+البرنامج لا يعرف المبرهنة. يعرف رسم اللوح فقط، ويرمي الأخطاء، ويصل الأطراف بأقلّ وزن، ثمّ ينظر: هل انقلب الكيوبت المنطقيّ؟ ويستعمل لوصل الأطراف برنامج \en{PyMatching} \cite{higgott2025}، وقارنّاه بعدّ كلّ الطرق في 300 حالة صغيرة: اتّفقا في كلّها.
+
+\textbf{القياس بلا خطأ.} تتقاطع المنحنيات قرب $p=0.10$ (الشكل \ref{fig:cross}(\en{a})). ووجد حساب أدقّ على ألواح أكبر $10.3\%$ \cite{wang2003}. وكلّما كبر اللوح صار المنحنى أشدّ انحدارًا. وعلى لوح بلا نهاية يصير درجة واحدة، من $0$ إلى $\frac12$: تحت العتبة تبقى الحالة، وفوقها لا نعرف عنها شيئًا.
+
+\textbf{القياس يخطئ أيضًا}، بالاحتمال $p$ نفسه، و$d$ من الجولات. تتقاطع المنحنيات قرب $p=0.03$ (الشكل \ref{fig:cross}(\en{b})). والحساب الأدقّ $2.9\%$ \cite{wang2003}.
+\fig{.50}{crossings}{احتمال ضياع الحالة على ألواح مختلفة. (\en{a}) القياس بلا خطأ، $200\,000$ تجربة لكلّ نقطة. الخطّ الرأسيّ المتقطّع هو حدّ البرهان $\frac1{36}$. (\en{b}) القياس يخطئ باحتمال $p$ أيضًا، و$d$ من الجولات، و$100\,000$ تجربة لكلّ نقطة. الخطّ الرأسيّ المتقطّع هو حدّ البرهان $\frac1{100}$. والخطوط بين النقاط لتقود العين.}{fig:cross}
+\begin{thm}[العتبة في المكان والزمن]\label{thm:space}
+إذا أخطأ كلّ كيوبت وكلّ قراءة باحتمال $p$ في كلّ من $R$ من الجولات، فإنّ
+\begin{equation}
+p_{\mathrm L}\le\frac{dR\,r^{\,d}}{1-r},\qquad r=10\sqrt p,\label{eq:spacetime}
+\end{equation}
+فالعتبة $\frac1{100}$ على الأقلّ.
+\end{thm}
+\begin{proof}
+السلسلة الآن طريق في ثلاثة أبعاد. ولكلّ مربّع في كلّ جولة أربعة كيوبتات على الأكثر في المكان، وخطوتان في الزمن: إلى الجولة السابقة وإلى التالية. ندخل من واحد من الستّة، فتبقى خمسة. وتبدأ السلسلة من واحد من $d$ كيوبتات في واحدة من $R$ جولات. والمبرهنة \ref{thm:one} لا تتغيّر، لأنّ خطوة الزمن خطأ باحتمال $p$ أيضًا. فنضع $5$ مكان $3$، و$dR$ مكان $d$، في \eqref{eq:sum}.
+\end{proof}
+\mean{بعد ثالث يفتح طرقًا أكثر للسلسلة. والطرق الأكثر تعني عتبة أصغر.}
+\nextstep{نضع خطأ في كلّ بوّابة.}
+
+\section{الخطوة الخامسة: خطأ في كلّ بوّابة}\label{sec:circuit}
+\want{عتبة نستطيع أن نقارنها بجهاز.}
+نكتب الدارة كلّها كما في المحاضرة 26، بترتيب البوّابات الصحيح. وكلّ جزء يخطئ باحتمال $p$ واحد:
+\begin{itemize}
+\item بعد كلّ بوّابة بين كيوبتين، واحد من جداءات باولي الـ$15$، بالتساوي؛
+\item إعداد المساعد في الحالة الأخرى، وقراءة خاطئة؛
+\item وعلى كلّ كيوبت بيانات بين الجولات، $X$ أو $Y$ أو $Z$ بالتساوي.
+\end{itemize}
+ولا نحتاج إلى نظريّة لنعرف أيّ علامات يتركها كلّ خطأ. نجرّب كلّ خطأ وحده، ونكتب ما يظهر: $2418$ خطأ على لوح الثلاثة، و$13\,230$ على لوح الخمسة، و$85\,014$ على لوح التسعة، كلّ منها مع $2d$ من الجولات. ولا يضع أيّ خطأ أكثر من علامتين في المربّعات البرتقاليّة. فالمسألة لم تتغيّر: نصل الأطراف اثنين اثنين.
+
+تتقاطع المنحنيات قرب $p=1.0\%$ (الشكل \ref{fig:circuit}(\en{a})).
+\mean{لماذا نقصت العتبة عشر مرّات؟ لأنّ $p$ الآن خطأ بوّابة واحدة. وكلّ كيوبت يمرّ في أربع بوّابات في كلّ جولة، ثمّ ينتظر. والمساعد يُعدّ ويمرّ في أربع بوّابات ويُقرأ. فتجتمع أخطاء كثيرة في كلّ جولة. ومعنى العتبة: يجب أن تنجح البوّابة أكثر من $99$ مرّة من كلّ مئة.}
+\nextstep{نحن تحت العتبة. كم نربح؟}
+
+\section{الخطوة السادسة: عامل كبت الخطأ}\label{sec:lambda}
+\want{قاعدة تقول كم كيوبتًا نحتاج.}
+لا تضيع الحالة إلّا بـ$\frac{d+1}2$ من الأخطاء على الأقلّ (المحاضرة 26). فحين يصغر $p$ يتبع الخطأ $p^{(d+1)/2}$. وعند العتبة لا يتغيّر مع الضلع. وأبسط قاعدة تحقّق الشرطين:
+\begin{equation}
+\varepsilon_d\approx a\left(\frac p{p_{\mathrm{th}}}\right)^{\frac{d+1}2},\qquad
+\Lambda=\frac{\varepsilon_d}{\varepsilon_{d+2}}\approx\frac{p_{\mathrm{th}}}p.\label{eq:law}
+\end{equation}
+و$a$ عدد لا يتعلّق بالضلع. وهذه قاعدة تقريبيّة، لا مبرهنة، فنختبرها (الشكل \ref{fig:circuit}(\en{b})):
+\begin{center}\begin{tabular}{@{}rcccc@{}}\toprule
+$p$ & $\varepsilon_3/\varepsilon_5$ & $\varepsilon_5/\varepsilon_7$ & $\varepsilon_7/\varepsilon_9$ & $p_{\mathrm{th}}/p$\\\midrule
+$0.003$ & $3.0$ & $3.0$ & $3.6$ & $3.3$\\
+$0.004$ & $2.2$ & $2.3$ & $2.4$ & $2.5$\\
+$0.005$ & $1.9$ & $1.8$ & $1.8$ & $2.0$\\\bottomrule
+\end{tabular}\end{center}
+\fig{.50}{circuit}{كلّ بوّابة وإعداد وقراءة وانتظار يخطئ باحتمال $p$، و$2d$ من الجولات. (\en{a}) خطأ الكيوبت المنطقيّ في جولة: النقاط من البرنامج، والخطوط المتقطّعة القاعدة \eqref{eq:law} مع $p_{\mathrm{th}}=1.0\%$ وعدد واحد $a=0.0165$ لكلّ الألواح. (\en{b}) عامل الكبت: النقاط من البرنامج، والخطّ المتقطّع $p_{\mathrm{th}}/p$.}{fig:circuit}
+\mean{$\Lambda$ تقول كم مرّة يصغر الخطأ كلّما زدنا الضلع اثنين. وتقول أيضًا كم مرّة نحن تحت العتبة.}
+\textbf{كم كيوبتًا؟} من لوح ضلعه $d_0$ وخطؤه $\varepsilon_0$ إلى خطأ $\varepsilon$ نحتاج إلى عدد من الخطوات
+\begin{equation}
+m\ge\frac{\ln(\varepsilon_0/\varepsilon)}{\ln\Lambda},\qquad d=d_0+2m,\qquad N=2d^2-1,\label{eq:need}
+\end{equation}
+و$N$ عدد الترانزمونات، مع المساعدات. ومن \en{Willow}: $\varepsilon_7=1.43\times10^{-3}$ و$\Lambda=2.14$. فلخطأ $10^{-6}$ نجد $m=9.6$، أي عشر خطوات، و$d=27$، و$N=1457$. وهذا ما كتبه الباحثون أيضًا \cite{google2025}.
+
+وإذا صار خطأ كلّ جزء نصف ما كان، صارت $\Lambda$ ضعف ما كانت تقريبًا، وصغر $\varepsilon_7$ نفسه نحو $2^4$ مرّة. وعندها يكفي $d=13$، أي $337$ ترانزمونًا (مع $\Lambda\approx4.5$ من محاكاتهم). فنحسّن البوّابة أوّلًا، ثمّ نكبّر اللوح.
+\nextstep{نعود إلى المختبر.}
+
+\section{الخطوة السابعة: ماذا فعل المختبر؟}\label{sec:exp}
+\want{أن نحلّ اللغز بأعداد الرقاقتين.}
+\begin{center}\begin{tabular}{@{}rll@{}}\toprule
+ما قاسوه & 2023 \cite{google2023} & \en{Willow} \cite{google2025}\\\midrule
+$\varepsilon_3$ & $3.028(23)\%$ & $0.650(6)\%$\\
+$\varepsilon_5$ & $2.914(16)\%$ & $0.303(3)\%$\\
+$\varepsilon_7$ & & $0.143(3)\%$\\
+$\Lambda$ & $1.04$ & $2.14(2)$\\
+متوسّط عمر الترانزمون $T_1$ & $20\ \mu\mathrm{s}$ & $68\ \mu\mathrm{s}$\\\bottomrule
+\end{tabular}\end{center}
+\textbf{حلّ اللغز.} كانت الرقاقة الأولى عند العتبة نفسها، فلم يتغيّر الخطأ مع الضلع. و\en{Willow} تحت العتبة بنحو مرّتين. لم تتغيّر الشفرة، بل تغيّرت أجزاؤها.
+\begin{itemize}
+\item \textbf{الكلّ أفضل من أجزائه.} عاش الكيوبت المنطقيّ $291(6)\ \mu\mathrm{s}$، وأفضل ترانزمون على الرقاقة $119(13)\ \mu\mathrm{s}$، ووسيط الترانزمونات $85(7)\ \mu\mathrm{s}$. وفي زيورخ كان الكيوبت المنطقيّ أقلّ عمرًا من ترانزمون واحد (المحاضرة 26).
+\item \textbf{التقاطع في المختبر.} أضافوا أخطاء عن قصد، فتقاطعت منحنيات الألواح الثلاثة، كما في الحاسوب.
+\item \textbf{السرعة.} تأتي نتائج جديدة كلّ $1.1\ \mu\mathrm{s}$. وعلى لوح الخمسة لحق فاكّ الشفرة بها مليون جولة متتالية، بتأخير متوسّطه $63\ \mu\mathrm{s}$ لا يكبر مع الزمن. وإذا كان أبطأ من النتائج، تراكمت بلا نهاية.
+\end{itemize}
+\nextstep{أين يتوقّف التحسّن؟}
+
+\section{الخطوة الثامنة: ماذا يبقى؟}\label{sec:rest}
+\want{أن نعرف حدود ما برهنّاه.}
+\textbf{أخطاء ليست مستقلّة.} جرّب الباحثون شفرة التكرار، وتحمي من نوع واحد من الأخطاء، حتّى $d=29$. وكان $\Lambda=8.4(1)$. ثمّ توقّف الخطأ عند $10^{-10}$ في الجولة، بسبب حدث نادر، مرّة كلّ ساعة تقريبًا، تخطئ فيه كيوبتات كثيرة متجاورة معًا \cite{google2025}. وفي المبرهنة \ref{thm:one} ضربنا احتمالات الأخطاء، وهذا صحيح إذا كانت مستقلّة. فالعتبة وعد بشرط: أخطاء صغيرة، ومستقلّة تقريبًا.
+
+\textbf{مبرهنة العتبة} (\en{threshold theorem}). برهنّا اليوم أنّنا نستطيع أن نحفظ حالة. والمبرهنة العامّة أقوى: إذا كان خطأ كلّ بوّابة تحت عتبة ما، استطعنا أن ننفّذ أيّ دارة، مهما طالت، بخطأ صغير كما نريد. وعدد الكيوبتات والبوّابات الإضافيّة يكبر ببطء: قوّة من لوغاريتم طول الدارة. برهنها أهارونوف وبن أور \cite{aharonov1997}، وكيتايف \cite{kitaev1997}، ونيل ولافلام وزورك \cite{knill1998}. أمّا كيف نطبّق بوّابة على حالة محميّة، فدين نسدّده في المحاضرة 31.
+
+\section{ثلاث أفكار، وسجلّ الديون}\label{sec:debts}
+\subsection{ما نريد أن يبقى}
+\begin{enumerate}
+\item عددان يتنافسان. معناه الفيزيائيّ: مع كلّ خطوة يصغر احتمال السلسلة، ويكبر عدد السلاسل. والعتبة حيث يتساويان.
+\item تحت العتبة تنفع الزيادة. معناه الفيزيائيّ: أجزاء تخطئ قليلًا تصنع معًا شيئًا أفضل من كلّ جزء فيه.
+\item $\Lambda$ تقول كم نربح. معناه الفيزيائيّ: كم مرّة نحن تحت العتبة. وكلّما كبرت، كفى لوح أصغر.
+\end{enumerate}
+\subsection{سجلّ الديون}
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{10.4cm}r@{}}\toprule & ما استعملناه بلا برهان & يُسدّد في\\\midrule
+1 & من أين تأتي العتبة؟ (المحاضرة 24). \textbf{سدّدناه اليوم} & القسم \ref{sec:proof}\\
+2 & كيف نحسب على حالة محميّة؟ & المحاضرة 31\\
+3 & دارات عشوائيّة على جهاز كامل (المحاضرة 23) & المحاضرة 30\\\bottomrule\end{tabular}\end{center}
+\subsection{أوراق اليوم، وما نقرؤه في كلّ ورقة}
+\begin{enumerate}
+\item دينيس وآخرون 2002 \cite{dennis2002}: الحجّة التي تعدّ السلاسل، وعلاقة العتبة بالمغناطيس.
+\item غوغل 2023 \cite{google2023}: لوحان عند العتبة. نقرأ الشكل الذي يقارن $\varepsilon_3$ و$\varepsilon_5$.
+\item غوغل 2025 \cite{google2025}: ثلاثة ألواح تحت العتبة. نقرأ الشكل الأوّل، ثمّ شكل شفرة التكرار.
+\end{enumerate}
+
+\section{المسائل}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textit{الحدّ الأعلى.} القياس بلا خطأ، و$p=0.0025$. (أ) احسب $r$. (ب) احسب الحدّ \eqref{eq:bound} للضلعين $5$ و$11$. (ج) ماذا يقول الحدّ عند $p=0.05$؟ وهل يعني هذا أنّ الزيادة تضرّ؟
+\item \textit{عدّ باليد.} على لوح التسعة المثبّتات البرتقاليّة $Z_1Z_4$ و$Z_2Z_3Z_5Z_6$ و$Z_4Z_5Z_7Z_8$ و$Z_6Z_9$. جد كلّ السلاسل من ثلاثة كيوبتات من الأعلى إلى الأسفل، وقارن عددها بالحدّ $d\,3^{n-1}$.
+\item \textit{لوح آخر.} في شفرة أخرى يلمس كلّ مثبّت ثلاثة كيوبتات، لا أربعة. ما $r$ من الحجّة نفسها؟ وما حدّ العتبة؟ ولماذا هو أكبر؟
+\item \textit{حدّ أدقّ.} (أ) إذا كان $k\ge\frac n2$ و$p<\frac12$، بيّن أنّ $p^k(1-p)^{n-k}\le\left(p(1-p)\right)^{n/2}$. (ب) جد حدّ العتبة الجديد مكان $\frac1{36}$.
+\item \textit{المكان والزمن.} $p=0.0025$، والقراءة تخطئ أيضًا، و$R=d$. ما أصغر ضلع فرديّ يجعل الحدّ \eqref{eq:spacetime} أصغر من $10^{-6}$؟
+\item \textit{أعداد \en{Willow}.} (أ) احسب $\varepsilon_3/\varepsilon_5$ و$\varepsilon_5/\varepsilon_7$. (ب) إذا كانت العتبة $1\%$، فما الخطأ الذي يكافئ $\Lambda=2.14$ في بوّابة واحدة في نموذج القسم \ref{sec:circuit}؟ (ج) لماذا لا نقول إنّ هذا هو خطأ بوّاباتهم؟
+\item \textit{كم ترانزمونًا؟} ابدأ من $\varepsilon_7=1.43\times10^{-3}$. (أ) جد $d$ و$N$ لخطأ $10^{-10}$ مع $\Lambda=2.14$. (ب) وإذا كانت $\Lambda=4.5$ و$\varepsilon_7=8.9\times10^{-5}$؟
+\item \textit{عمر الكيوبت المنطقيّ.} $\varepsilon_7=1.43\times10^{-3}$ متوسّط خطأ حالات $Z$ وحالات $X$، والجولة $1.1\ \mu\mathrm{s}$. (أ) من $\varepsilon=\frac12(1-\ee^{-t/T})$ جد $T$ لهذه الحالات. (ب) تتغيّر حالات $Y$ بخطأ $X$ وبخطأ $Z$ معًا، فعمرها نصف ذلك. احسب متوسّط معدّلات الاضمحلال $1/T$ للأنواع الثلاثة، ثمّ العمر. (ج) قارن بـ$291\ \mu\mathrm{s}$.
+\end{enumerate}
+
+\section{حلول المسائل}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item (أ) $r=6\times0.05=0.3$. (ب) $\frac{5\times0.3^5}{0.7}=1.7\times10^{-2}$، و$\frac{11\times0.3^{11}}{0.7}=2.8\times10^{-5}$. (ج) $r=1.34>1$، فالمتسلسلة لا تتقارب، والحدّ لا يقول شيئًا. ولا يعني هذا أنّ الزيادة تضرّ: وجدت المحاكاة أنّها تنفع حتّى $p\approx0.10$.
+\item من الصفّ الأوّل إلى الثاني: $1$ مع $4$، وكلّ من $2$ و$3$ مع كلّ من $5$ و$6$. ومن الثاني إلى الثالث: كلّ من $4$ و$5$ مع كلّ من $7$ و$8$، و$6$ مع $9$. فالسلاسل: $1\,4\,7$ و$1\,4\,8$؛ و$2\,5\,7$ و$2\,5\,8$ و$3\,5\,7$ و$3\,5\,8$؛ و$2\,6\,9$ و$3\,6\,9$. عددها $8$، والحدّ $3\times3^2=27$.
+\item ندخل من واحد، فيبقى اثنان. $r=2\times2\sqrt p=4\sqrt p$، والحدّ $p<\frac1{16}=6.3\%$. الطرق أقلّ، فالكثرة أضعف، والعتبة أكبر. لكنّ كلّ مثبّت يعطي معلومات عن كيوبتات أقلّ، فنحتاج إلى مثبّتات أكثر.
+\item (أ) $p^k(1-p)^{n-k}=\left(p(1-p)\right)^{n/2}\left(\frac p{1-p}\right)^{k-n/2}$، والعامل الأخير $1$ على الأكثر. (ب) $6\sqrt{p(1-p)}=1$، أي $p(1-p)=\frac1{36}$، و$p=0.0286$ بدل $0.0278$.
+\item $r=10\times0.05=0.5$، والحدّ $2d^2\,2^{-d}$. عند $d=29$: $3.1\times10^{-6}$. وعند $d=31$: $9.0\times10^{-7}$. فالضلع $31$.
+\item (أ) $\frac{6.50}{3.03}=2.15$ و$\frac{3.03}{1.43}=2.12$. (ب) $p=\frac{1\%}{2.14}=0.47\%$. (ج) في الرقاقة أخطاء مختلفة: البوّابة، والقراءة، والانتظار، والتسرّب، ولكلّ منها قيمة. وفاكّ الشفرة الذي استعملوه مختلف أيضًا. فالعدد $0.47\%$ خطأ واحد يكافئها كلّها في نموذجنا.
+\item (أ) $\frac{\ln(1.43\times10^{7})}{\ln2.14}=\frac{16.5}{0.761}=21.7$، أي $22$ خطوة. $d=7+44=51$، و$N=2\times51^2-1=5201$. (ب) $\frac{\ln(8.9\times10^{5})}{\ln4.5}=\frac{13.7}{1.50}=9.1$، أي $10$ خطوات. $d=27$، و$N=1457$. فالبوّابات الأفضل مرّتين تنقص الترانزمونات أكثر من ثلاث مرّات.
+\item (أ) $\ee^{-t/T}=1-2\varepsilon$، و$T\approx\frac{t}{2\varepsilon}=\frac{1.1}{0.00286}=385\ \mu\mathrm{s}$. (ب) المعدّلات $\frac1{385}$ و$\frac1{385}$ و$\frac2{385}$، ومتوسّطها $\frac43\times\frac1{385}$. فالعمر $\frac34\times385=288\ \mu\mathrm{s}$. (ج) يتّفق مع $291(6)\ \mu\mathrm{s}$.
+\end{enumerate}
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+مبرهنة & \en{theorem} & ألكسو، فيزياء؛ ألكسو، رياضيّات\\
+إنتروبيا & \en{entropy} & الخطيب؛ ألكسو، كيمياء\\
+تحوّل طوريّ & \en{phase transition} & دمشق، فيزياء؛ دمشق، موادّ\\
+حدّ أعلى & \en{upper bound} & القاهرة، رياضيّات؛ دمشق، رياضيّات\\
+عامل كبت الخطأ & \en{error suppression factor} & من الأبحاث. «كبت» (\en{suppression}) في معجم الخطيب، و«عامل» في المعاجم\\
+أُسّ & \en{exponent} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+بوّابة & \en{gate} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+قياس & \en{measurement} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+احتمال & \en{probability} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+الحاسوب الكمّيّ & \en{quantum computer} & من الأبحاث. مركّب من «حاسوب» (ألكسو، فيزياء) و«كمّيّ»\\
+الحوسبة الكمّيّة & \en{quantum computing} & من الأبحاث. مصدر من «حاسوب» مع «كمّيّ»\\
+درجة الحرارة & \en{temperature} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ذاكرة & \en{memory} & دمشق، فيزياء؛ الخطيب\\
+الكيوبت المنطقيّ & \en{logical qubit} & من الأبحاث. قياسًا على «منطقيّ» (logical) في المعاجم\\
+تقريب & \en{approximation} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+شفرة سطحيّة & \en{surface code} & من الأبحاث. «شفرة» و«سطحيّ» في المعاجم\\
+العتبة & \en{threshold} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ترانزمون & \en{transmon} & من الأبحاث: اسم مركّب من \en{transmission line} و\en{plasmon}، يُكتب كما يُلفظ\\
+شفرة التكرار & \en{repetition code} & قريب منه: \en{repetition code}، شفرة التكرار (الاتّحاد الدوليّ للاتّصالات)\\
+فاكّ الشفرة & \en{decoder} & القاهرة، رياضيّات\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050}). قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\footnotesize\begin{thebibliography}{99}
+\bibitem{peierls1936} R. Peierls, \emph{On Ising's model of ferromagnetism}, \href{https://doi.org/10.1017/S0305004100019174}{Proc. Camb. Phil. Soc. 32, 477 (1936)}.
+\bibitem{aharonov1997} D. Aharonov, M. Ben-Or, \emph{Fault-tolerant quantum computation with constant error}, Proc. 29th ACM STOC, 176 (1997), \href{https://arxiv.org/abs/quant-ph/9611025}{arXiv:quant-ph/9611025}.
+\bibitem{kitaev1997} A. Yu. Kitaev, \emph{Quantum computations: algorithms and error correction}, \href{https://doi.org/10.1070/RM1997v052n06ABEH002155}{Russ. Math. Surv. 52, 1191 (1997)}.
+\bibitem{knill1998} E. Knill, R. Laflamme, W. H. Zurek, \emph{Resilient quantum computation}, \href{https://doi.org/10.1126/science.279.5349.342}{Science 279, 342 (1998)}.
+\bibitem{dennis2002} E. Dennis, A. Kitaev, A. Landahl, J. Preskill, \emph{Topological quantum memory}, \href{https://doi.org/10.1063/1.1499754}{J. Math. Phys. 43, 4452 (2002)}, \href{https://arxiv.org/abs/quant-ph/0110143}{arXiv:quant-ph/0110143}.
+\bibitem{wang2003} C. Wang, J. Harrington, J. Preskill, \emph{Confinement-Higgs transition in a disordered gauge theory and the accuracy threshold for quantum memory}, \href{https://doi.org/10.1016/S0003-4916(02)00019-2}{Ann. Phys. 303, 31 (2003)}, \href{https://arxiv.org/abs/quant-ph/0207088}{arXiv:quant-ph/0207088}.
+\bibitem{google2023} Google Quantum AI, \emph{Suppressing quantum errors by scaling a surface code logical qubit}, \href{https://doi.org/10.1038/s41586-022-05434-1}{Nature 614, 676 (2023)}, \href{https://arxiv.org/abs/2207.06431}{arXiv:2207.06431}.
+\bibitem{google2025} Google Quantum AI and collaborators, \emph{Quantum error correction below the surface code threshold}, \href{https://doi.org/10.1038/s41586-024-08449-y}{Nature 638, 920 (2025)}, \href{https://arxiv.org/abs/2408.13687}{arXiv:2408.13687}.
+\bibitem{higgott2025} O. Higgott, C. Gidney, \emph{Sparse Blossom: correcting a million errors per core second with minimum-weight matching}, \href{https://doi.org/10.22331/q-2025-01-20-1600}{Quantum 9, 1600 (2025)}, \href{https://arxiv.org/abs/2303.15933}{arXiv:2303.15933}.
+\end{thebibliography}\end{english}\endgroup
+\end{document}

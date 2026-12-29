@@ -1,0 +1,54 @@
+# Lecture 27, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: العتبة: متى يكون الأكبر أفضل؟ | الحوسبة الكمّيّة من الصفر، المحاضرة 27
+TITLE (en): The threshold: when is bigger better? | Quantum Computing, Lecture 27
+
+في عام 2023 كبّر باحثو غوغل لوح الشفرة السطحيّة من ثلاثة إلى خمسة، فلم يكد الخطأ يتغيّر. ثمّ صنعوا رقاقة اسمها Willow، فصار الخطأ نصف ما كان تقريبًا في كلّ مرّة كبّروا فيها اللوح. وكلّ ترانزمون نضيفه يخطئ مثل غيره. فلماذا تنفع الزيادة في رقاقة، ولا تكاد تنفع في أخرى؟
+
+ملفّ المحاضرة، وفيه البراهين وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/quantum-computing/27/
+
+هذه المحاضرة السابعة والعشرون من مقرّر كامل في الحوسبة الكمّيّة (quantum computing)، بالعربية الفصحى، من فوتون واحد إلى حدود البحث. نشرح كلّ كلمة في مكانها، وكلّ معادلة ومعناها الفيزيائيّ: العتبة (threshold) وبرهان وجودها، وعدد سلاسل الأخطاء، والتحوّل الطوريّ (phase transition)، وعامل كبت الخطأ لامدا (error suppression factor)، وعدد الكيوبتات التي نحتاج إليها.
+
+ما تحتاج إليه: المحاضرتان الخامسة والعشرون والسادسة والعشرون.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+R. Peierls, Proc. Camb. Phil. Soc. 32, 477 (1936)
+E. Dennis, A. Kitaev, A. Landahl, J. Preskill, J. Math. Phys. 43, 4452 (2002), arXiv:quant-ph/0110143
+C. Wang, J. Harrington, J. Preskill, Ann. Phys. 303, 31 (2003), arXiv:quant-ph/0207088
+Google Quantum AI, Nature 614, 676 (2023), arXiv:2207.06431
+Google Quantum AI and collaborators, Nature 638, 920 (2025), arXiv:2408.13687
+O. Higgott, C. Gidney, Quantum 9, 1600 (2025), arXiv:2303.15933
+
+البرنامج لا يعرف مبرهنة العتبة: يضع أخطاء عشوائيّة على اللوح، ويصل الأطراف، ثمّ ينظر: هل بقيت الحالة؟ وأعداد التجربتين من الورقتين نفسيهما. والرقاقة في المشاهد مرسومة، وليست صورة.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #كيوبت #فيزياء_الكم
+
+=== EN ===
+In 2023, researchers at Google enlarged the board of the surface code from three to five, and the error hardly changed. Then they made a chip called Willow, and the error fell by about half each time the board grew. Every transmon we add fails like the others. Why does adding more help on one chip, and hardly help on another?
+
+The file of the lecture, with the proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/quantum-computing/27/
+
+This is the twenty-seventh lecture of a full course on quantum computing in standard Arabic with English captions, from one photon to the edge of research. Every word is explained where it first appears, and every equation with its physical meaning: the threshold and the proof that it exists, the number of error chains, the phase transition, the error suppression factor Lambda, and the number of qubits we need.
+
+What you need: Lectures 25 and 26.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+R. Peierls, Proc. Camb. Phil. Soc. 32, 477 (1936)
+E. Dennis, A. Kitaev, A. Landahl, J. Preskill, J. Math. Phys. 43, 4452 (2002), arXiv:quant-ph/0110143
+C. Wang, J. Harrington, J. Preskill, Ann. Phys. 303, 31 (2003), arXiv:quant-ph/0207088
+Google Quantum AI, Nature 614, 676 (2023), arXiv:2207.06431
+Google Quantum AI and collaborators, Nature 638, 920 (2025), arXiv:2408.13687
+O. Higgott, C. Gidney, Quantum 9, 1600 (2025), arXiv:2303.15933
+
+The program does not know the threshold theorem: it puts random errors on the board, joins the ends, and then looks: is the state still there? The numbers of the two experiments are the numbers of the papers. The chip in the scenes is drawn, it is not a picture.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #qubit #quantumphysics

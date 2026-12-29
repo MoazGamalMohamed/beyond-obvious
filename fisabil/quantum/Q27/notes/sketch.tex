@@ -1,0 +1,161 @@
+% sketch.tex: the three drawings of the notes of Lecture 27 (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{R}{HTML}{C0392B}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+
+\begin{document}
+% 1 a chain that crosses the board of seven: real errors and the correction
+\begin{tikzpicture}[scale=.8]
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (0,0) arc[start angle=90,end angle=270,radius=.5] -- cycle;
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (1,0) rectangle (2,-1);
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (3,0) rectangle (4,-1);
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (5,0) rectangle (6,-1);
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (0,-1) rectangle (1,-2);
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (2,-1) rectangle (3,-2);
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (4,-1) rectangle (5,-2);
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (6,-1) arc[start angle=90,end angle=-90,radius=.5] -- cycle;
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (0,-2) arc[start angle=90,end angle=270,radius=.5] -- cycle;
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (1,-2) rectangle (2,-3);
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (3,-2) rectangle (4,-3);
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (5,-2) rectangle (6,-3);
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (0,-3) rectangle (1,-4);
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (2,-3) rectangle (3,-4);
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (4,-3) rectangle (5,-4);
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (6,-3) arc[start angle=90,end angle=-90,radius=.5] -- cycle;
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (0,-4) arc[start angle=90,end angle=270,radius=.5] -- cycle;
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (1,-4) rectangle (2,-5);
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (3,-4) rectangle (4,-5);
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (5,-4) rectangle (6,-5);
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (0,-5) rectangle (1,-6);
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (2,-5) rectangle (3,-6);
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (4,-5) rectangle (5,-6);
+\filldraw[fill=O!16,draw=O!70,line width=.5pt] (6,-5) arc[start angle=90,end angle=-90,radius=.5] -- cycle;
+\draw[K!55,line width=1.6pt] (6, 0) -- (5, -1) -- (4, -2) -- (4, -3) -- (5, -4) -- (6, -5) -- (6, -6);
+\filldraw[draw=K,fill=white,line width=.6pt] (0,0) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (1,0) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (2,0) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (3,0) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (4,0) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (5,0) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (0,-1) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (1,-1) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (2,-1) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (3,-1) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (4,-1) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (6,-1) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (0,-2) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (1,-2) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (2,-2) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (3,-2) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (5,-2) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (6,-2) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (0,-3) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (1,-3) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (2,-3) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (3,-3) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (5,-3) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (6,-3) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (0,-4) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (1,-4) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (2,-4) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (3,-4) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (4,-4) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (6,-4) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (0,-5) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (1,-5) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (2,-5) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (3,-5) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (4,-5) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (5,-5) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (0,-6) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (1,-6) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (2,-6) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (3,-6) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (4,-6) circle (.11);
+\filldraw[draw=K,fill=white,line width=.6pt] (5,-6) circle (.11);
+\fill[R] (6, 0) circle (.18);
+\fill[G] (5, -1) circle (.18);
+\fill[R] (4, -2) circle (.18);
+\fill[R] (4, -3) circle (.18);
+\fill[G] (5, -4) circle (.18);
+\fill[G] (6, -5) circle (.18);
+\fill[R] (6, -6) circle (.18);
+\fill[R] (7.6,-2.3) circle (.18);\node[right] at (7.9,-2.3) {error};
+\fill[G] (7.6,-3.3) circle (.18);\node[right] at (7.9,-3.3) {correction};
+\node at (3,.75) {top edge};\node at (3,-6.75) {bottom edge};
+\end{tikzpicture}
+% 2 one square: one way in, three ways out
+\begin{tikzpicture}[scale=2.4]
+\filldraw[fill=O!16,draw=O!70] (0,0) rectangle (1,1);
+\draw[R,->,line width=1.6pt] (.1,.9) -- (.45,.55);
+\draw[B,->,line width=1.3pt] (.55,.55) -- (.9,.9);\draw[B,->,line width=1.3pt] (.45,.45) -- (.1,.1);\draw[B,->,line width=1.3pt] (.55,.45) -- (.9,.1);
+\fill[R] (0,1) circle (.07);
+\foreach \x/\y/\k in {1/1/1,0/0/2,1/0/3} \node[circle,draw=B,fill=white,inner sep=2pt] at (\x,\y) {\k};
+\end{tikzpicture}
+% 3 the argument of Peierls: an island of reversed moments and its border
+\begin{tikzpicture}[scale=.8]
+\draw[B,->,line width=1.2pt] (0,-0.3) -- (0,0.3);
+\draw[B,->,line width=1.2pt] (1,-0.3) -- (1,0.3);
+\draw[B,->,line width=1.2pt] (2,-0.3) -- (2,0.3);
+\draw[B,->,line width=1.2pt] (3,-0.3) -- (3,0.3);
+\draw[B,->,line width=1.2pt] (4,-0.3) -- (4,0.3);
+\draw[B,->,line width=1.2pt] (5,-0.3) -- (5,0.3);
+\draw[B,->,line width=1.2pt] (6,-0.3) -- (6,0.3);
+\draw[B,->,line width=1.2pt] (0,-1.3) -- (0,-0.7);
+\draw[B,->,line width=1.2pt] (1,-1.3) -- (1,-0.7);
+\draw[B,->,line width=1.2pt] (2,-1.3) -- (2,-0.7);
+\draw[B,->,line width=1.2pt] (3,-1.3) -- (3,-0.7);
+\draw[B,->,line width=1.2pt] (4,-1.3) -- (4,-0.7);
+\draw[B,->,line width=1.2pt] (5,-1.3) -- (5,-0.7);
+\draw[B,->,line width=1.2pt] (6,-1.3) -- (6,-0.7);
+\draw[B,->,line width=1.2pt] (0,-2.3) -- (0,-1.7);
+\draw[B,->,line width=1.2pt] (1,-2.3) -- (1,-1.7);
+\draw[R,->,line width=1.2pt] (2,-1.7) -- (2,-2.3);
+\draw[K,line width=1.6pt] (1.5,-2.5) -- (1.5,-1.5);
+\draw[K,line width=1.6pt] (1.5,-1.5) -- (2.5,-1.5);
+\draw[R,->,line width=1.2pt] (3,-1.7) -- (3,-2.3);
+\draw[K,line width=1.6pt] (3.5,-2.5) -- (3.5,-1.5);
+\draw[K,line width=1.6pt] (2.5,-1.5) -- (3.5,-1.5);
+\draw[B,->,line width=1.2pt] (4,-2.3) -- (4,-1.7);
+\draw[B,->,line width=1.2pt] (5,-2.3) -- (5,-1.7);
+\draw[B,->,line width=1.2pt] (6,-2.3) -- (6,-1.7);
+\draw[B,->,line width=1.2pt] (0,-3.3) -- (0,-2.7);
+\draw[B,->,line width=1.2pt] (1,-3.3) -- (1,-2.7);
+\draw[R,->,line width=1.2pt] (2,-2.7) -- (2,-3.3);
+\draw[K,line width=1.6pt] (1.5,-3.5) -- (1.5,-2.5);
+\draw[K,line width=1.6pt] (1.5,-3.5) -- (2.5,-3.5);
+\draw[R,->,line width=1.2pt] (3,-2.7) -- (3,-3.3);
+\draw[R,->,line width=1.2pt] (4,-2.7) -- (4,-3.3);
+\draw[K,line width=1.6pt] (4.5,-3.5) -- (4.5,-2.5);
+\draw[K,line width=1.6pt] (3.5,-3.5) -- (4.5,-3.5);
+\draw[K,line width=1.6pt] (3.5,-2.5) -- (4.5,-2.5);
+\draw[B,->,line width=1.2pt] (5,-3.3) -- (5,-2.7);
+\draw[B,->,line width=1.2pt] (6,-3.3) -- (6,-2.7);
+\draw[B,->,line width=1.2pt] (0,-4.3) -- (0,-3.7);
+\draw[B,->,line width=1.2pt] (1,-4.3) -- (1,-3.7);
+\draw[B,->,line width=1.2pt] (2,-4.3) -- (2,-3.7);
+\draw[R,->,line width=1.2pt] (3,-3.7) -- (3,-4.3);
+\draw[K,line width=1.6pt] (3.5,-4.5) -- (3.5,-3.5);
+\draw[K,line width=1.6pt] (2.5,-4.5) -- (2.5,-3.5);
+\draw[K,line width=1.6pt] (2.5,-4.5) -- (3.5,-4.5);
+\draw[B,->,line width=1.2pt] (4,-4.3) -- (4,-3.7);
+\draw[B,->,line width=1.2pt] (5,-4.3) -- (5,-3.7);
+\draw[B,->,line width=1.2pt] (6,-4.3) -- (6,-3.7);
+\draw[B,->,line width=1.2pt] (0,-5.3) -- (0,-4.7);
+\draw[B,->,line width=1.2pt] (1,-5.3) -- (1,-4.7);
+\draw[B,->,line width=1.2pt] (2,-5.3) -- (2,-4.7);
+\draw[B,->,line width=1.2pt] (3,-5.3) -- (3,-4.7);
+\draw[B,->,line width=1.2pt] (4,-5.3) -- (4,-4.7);
+\draw[B,->,line width=1.2pt] (5,-5.3) -- (5,-4.7);
+\draw[B,->,line width=1.2pt] (6,-5.3) -- (6,-4.7);
+\draw[B,->,line width=1.2pt] (0,-6.3) -- (0,-5.7);
+\draw[B,->,line width=1.2pt] (1,-6.3) -- (1,-5.7);
+\draw[B,->,line width=1.2pt] (2,-6.3) -- (2,-5.7);
+\draw[B,->,line width=1.2pt] (3,-6.3) -- (3,-5.7);
+\draw[B,->,line width=1.2pt] (4,-6.3) -- (4,-5.7);
+\draw[B,->,line width=1.2pt] (5,-6.3) -- (5,-5.7);
+\draw[B,->,line width=1.2pt] (6,-6.3) -- (6,-5.7);
+\end{tikzpicture}
+\end{document}
