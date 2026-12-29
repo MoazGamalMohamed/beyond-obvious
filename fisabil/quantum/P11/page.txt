@@ -1,0 +1,27 @@
+title | مسائل محلولة 11: حاسوب عاديّ أخذ درجة أعلى من الآلة الكمّيّة المثاليّة | Solved problems 11: an ordinary computer with a higher score than an ideal quantum machine
+question | درجة الآلة الكمّيّة المثاليّة في اختبار الدارات العشوائيّة واحد. وحاسوب عاديّ أخذ 1.08. فهل تفوّق عليها؟ | An ideal quantum machine gets the score one in the test with random circuits. An ordinary computer got 1.08. Did it win?
+lectures | 28 29 30
+needs | المحاضرات الثامنة والعشرون والتاسعة والعشرون والثلاثون | Lectures 28, 29 and 30
+result | لخطأ قدره 0.0001 تحتاج الطريقة البسيطة إلى نحو 20 ألف خطوة، والمتناظرة إلى 123 خطوة فقط | For an error of 0.0001 the simple method needs about 20 thousand steps, the symmetric one only 123
+result | آلة فيها 100 كيوبت، وخطأ بوّابتها 5 من 10 آلاف: 92 طبقة قبل أن تنزل المرّات السليمة إلى العُشر. ومع 200 كيوبت: 46 طبقة فقط | A machine with 100 qubits whose gates fail 5 times in 10 thousand: 92 layers before the clean runs fall to one tenth. With 200 qubits only 46
+result | طاقة جزيء الماء بخطأ 0.001 هارتري، بقياس كلّ حدّ وحده: يوم ونصف لزاوية واحدة. وبخطأ أصغر عشر مرّات: 150 يومًا | The energy of water with an error of 0.001 hartree, every term measured alone: a day and a half for one angle. With an error ten times smaller: 150 days
+result | الاستكمال إلى ضجيج صفر يعطي 0.79، لكنّ الخطأ العشوائيّ يكبر من 0.01 إلى 0.05 | Extrapolation to zero noise gives 0.79, but the random error grows from 0.01 to 0.05
+result | درجة دارة عام 2019 من أخطاء أجزائها: 0.0015، ونحتاج إلى 11 مليون سلسلة لتكون الدرجة خمسة أضعاف انتشارها | The score of the 2019 circuit from the errors of its parts: 0.0015, and we need 11 million strings to make it five times larger than its spread
+result | غروفر على 2 أسّ 60 مكانًا: 23 ساعة بدل 18 عامًا، ومليون معالج عاديّ ينتهي في 10 دقائق | Grover with 2 to the power 60 places: 23 hours instead of 18 years; a million ordinary processors finish in 10 minutes
+result | من يختار أقوى سلسلة من كلّ أربع سلاسل يأخذ 1.08، ونكشفه بالسلاسل الضعيفة: اثنتان من مئة بدل تسع | Who chooses the strongest of every four strings gets 1.08, and the weak strings give it away: two in a hundred instead of nine
+code | برنامج يختبر الأجوبة العشرة من غير أن يستعمل قوانين الحلول: يضرب المصفوفات، ويختار الأخطاء عشوائيًّا، ويتبع السعات كلّها | A program that tests the ten answers without the formulas of the solutions: it multiplies matrices, chooses errors at random and follows all amplitudes
+chapter | أعلى من الدرجة الكاملة | Higher than the full score
+chapter | البوّابة الأخيرة | 1. The last gate
+chapter | كم خطوة نحتاج؟ | 2. How many steps do we need?
+chapter | إشارة القفزة | 3. The sign of the hop
+chapter | عرض الدارة وطولها | 4. Width and length of a circuit
+chapter | كم نبعد عن القاع؟ | 5. How far from the bottom?
+chapter | يوم ونصف لزاوية واحدة | 6. A day and a half for one angle
+chapter | نحو ضجيج صفر | 7. Towards zero noise
+chapter | كم سلسلة نقرأ؟ | 8. How many strings do we read?
+chapter | سباق مع غروفر | 9. A race with Grover
+chapter | درجة فوق الواحد | 10. A score above one
+chapter | ماذا بقي معنا؟ | What stays with us
+ref | A. M. Childs et al., Theory of Trotter error with commutator scaling, Phys. Rev. X 11, 011020 (2021). | https://arxiv.org/abs/1912.08854
+ref | D. Wecker, M. B. Hastings, M. Troyer, Progress towards practical quantum variational algorithms, Phys. Rev. A 92, 042303 (2015). | https://arxiv.org/abs/1507.08969
+ref | F. Arute et al., Quantum supremacy using a programmable superconducting processor, Nature 574, 505 (2019). | https://arxiv.org/abs/1910.11333

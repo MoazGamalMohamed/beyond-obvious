@@ -1,0 +1,4 @@
+// cover.js: the cover of the eleventh problem session: the chip and the supercomputer, ten problems
+import { K, A, M, put } from 'board'; import { hall } from '../../Q30/scenes/lab3d.js'; import { right } from '../../Q30/scenes/film.js'; import { over } from './kit.js';
+export const poster = () => { hall({ cam: [-1.5, 1.5, 4.3], look: [1.35, .2, -.5], fov: 38, on: 1, busy: 1 }); right(700);
+  over(() => { put(A`*عشر مسائل`, 1850, 310, 200, { c: K.y }); put(A`محلولة خطوة خطوة`, 1850, 460, 112, { c: K.y }); put(M`\mathrm{ten\ solved\ problems}`, 1850, 590, 82, { al: 'r', c: K.c }); put(A`حاسوب عاديّ أخذ درجة`, 1850, 740, 88, { c: K.w }); put(A`أعلى من الآلة المثاليّة!`, 1850, 890, 88, { c: K.w }); put(A`الحوسبة الكمّيّة من الصفر {m|\cdot} مسائل المحاضرات {m|28} و{m|29} و{m|30}`, 1850, 1010, 50, { c: K.s }); }); };

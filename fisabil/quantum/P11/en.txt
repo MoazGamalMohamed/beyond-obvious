@@ -1,0 +1,96 @@
+1|Here is an ideal quantum machine that never makes an error. Its score in the test of random circuits: one.
+2|An ordinary computer takes the same test, and gets a higher score: one point zero eight!
+3|How did it get more than a machine without errors? And did it really win?
+4|This is the eleventh session for solving problems, with ten problems on three lectures. Three on simulating nature, four on today's machines, and three on quantum advantage. The last one answers the question we started with.
+5|The rule is the same as before: after each question, pause the video and try to solve it on paper. Then go on, and compare your solution with ours.
+101|Problem one. We simulate two neighbouring spins with three gates: a CNOT, then a rotation of the second qubit around Z, then the CNOT once more.
+102|The rotation gives the digit 0 the phase plus J t, and the digit 1 the phase minus J t. What becomes of the state one one? What becomes of the state zero one? And what happens if we leave out the last gate?
+103|Solution. We start from one one. The control qubit is 1, so the second one flips to 0. And 0 takes the phase plus J t.
+104|Then the last gate flips it once more, and the state is one one again. Only its phase has changed.
+105|Now we start from zero one. The control qubit is 0, so the second one stays 1 and takes the phase minus J t. The last gate changes nothing.
+106|So if the two neighbours agree the phase is plus, and if they differ it is minus. This is what the coupling energy does in nature.
+107|Now we leave out the last gate. From one one we arrive at one zero. The phase is right, but the second qubit no longer stands for the second spin. It only says: do they agree?
+108|In short: we compute the difference between the two qubits, turn the phase, then undo the computation. Without this undoing, the next step goes wrong.
+201|Problem two. We simulate eight spins in sixty-four steps. The error of the simple method: thirty-two in a thousand. Of the symmetric method: thirty-seven in a hundred thousand.
+202|We want the error to be one in ten thousand. How many steps does each method need?
+203|Solution. We call the number of steps m. In the simple method the error goes like one over m. If we double the steps, it is half of what it was.
+204|We want it 320 times smaller. So we multiply the number of steps by 320, and find more than twenty thousand steps.
+205|In the symmetric method the error goes like one over m squared. If we double the steps, it is a quarter of what it was.
+206|We want it 3.7 times smaller. So we multiply the number of steps by the square root of this number, and find only 123 steps!
+207|Does a symmetric step cost more? Hardly. Half a rotation at the end of one step, and half at the start of the next, are one rotation. So we add eight gates in the whole circuit.
+208|In short: before adding steps, we ask how the error shrinks with them. A better order saved us twenty thousand steps.
+301|Problem three. Six places in a row, with electrons in the second, the third and the fifth. One electron hops from place two to place six.
+302|What is the sign of the amplitude after the hop? What is it if there is an electron in the fourth place too? We write the hop with Pauli matrices: how many CNOT gates does each term need?
+303|Solution. We count the electrons it passes over. One in the third place, one in the fifth. Minus times minus, so the sign is plus. The fourth place is empty, so it does not change the sign.
+304|If there is an electron in the fourth place, the number is three. So the sign is minus.
+305|On the qubits there are two terms. In the first: X at both ends, and Z on every place between them. The second is the same, but with Y at both ends.
+306|Each term acts on five qubits. We collect the parity in one of them with four CNOT gates. Then we turn it around Z, then undo the computation with four more. The number is eight.
+307|The physical meaning: electrons are identical. When one passes over another, they exchange their order. And every exchange changes the sign of the amplitude.
+308|In short: the number of electrons on the way decides the sign. The length of the way decides the number of gates.
+401|Problem four. A machine has a hundred qubits, and every layer has fifty two-qubit gates. A gate fails five times in ten thousand.
+402|We want at least a tenth of the runs to be free of errors. How many layers can we run? And how many if there are two hundred qubits?
+403|Solution. We call the number of gates G. We multiply the success probability of a gate by itself G times. Because the error is small, we write this as an exponential function.
+404|We want it to equal one tenth. So we divide the natural logarithm of ten by the error of the gate, and find 4600 gates.
+405|There are fifty in every layer. So we can run 92 layers.
+406|With two hundred qubits there are a hundred gates in a layer. The number we are allowed is the same. So only 46 layers are left!
+407|The area is fixed: the width of the circuit times its length. When the width grows, the length shrinks. The area grows only if the error of the gate gets smaller.
+408|In short: the number of qubits alone does not describe a machine. Always ask for the error of its gates.
+501|Problem five. One qubit, with the Hamiltonian X plus Z. We prepare a state with one angle in it: theta.
+502|What is the lowest energy? At which angle? And if we stop at ninety degrees, what is the probability of finding the qubit in the upper level?
+503|Solution. The mean of Z is the cosine of two theta. The mean of X is the sine of two theta. The energy is their sum.
+504|They are two waves of the same length, so their sum is one wave, with the amplitude root two. So the lowest energy is minus root two, at 112 and a half degrees.
+505|We see this on the Bloch sphere. The field points halfway between X and Z. In the lowest energy, the Bloch vector points against the field.
+506|At ninety degrees the energy is minus one. This is about four tenths above the bottom. We divide it by the difference between the two levels, which is two root two.
+507|We find about fifteen percent. This is the probability we asked for. The energy is a mean: the larger the probability of the upper level, the higher the mean.
+508|In short: the height above the bottom tells us how far our state is from the ground state. But we need the difference between the two levels.
+601|Problem six. The energy of a water molecule is a sum of many terms, each with a number g in front of it. The sum of these numbers, without their signs: about 36 hartree.
+602|We want an error of one thousandth of a hartree, and we measure ten thousand times a second. How long does it take? And how long if we want an error ten times smaller?
+603|Solution. We share the measurements among the terms, and a term with a larger number gets more of them. The error of the energy is then the sum over root M, where M is the number of all the measurements.
+604|So M is the square of the sum divided by the square of the error we want. We find 1300 million measurements.
+605|We divide by ten thousand and find 130 thousand seconds. This is a day and a half! And it is for a single angle in the circuit.
+606|With an error ten times smaller we need a hundred times more: 150 days.
+607|The computer tried this with a thousand terms whose numbers add up to 36, and with random results for every measurement. The error was one thousandth, as we calculated.
+608|In short: a short circuit needs many measurements. The smaller the error we want, the faster their number grows: with the square.
+701|Problem seven. We measured a mean value after a circuit, and found 0.54. Then we multiplied the noise by 1.6, and found 0.43.
+702|What is the value without noise? Calculate it with a straight line, then with an exponential function. And if the error of each value is 0.01, what is the error of the result?
+703|Solution. Between the two values the mean dropped by 0.11. So the slope is about 0.18. We add it to the first value, and find 0.72.
+704|With the exponential function we do the same with the logarithm. We find 0.79.
+705|Which one do we choose? We saw in problem four that the number of runs without errors falls like an exponential function. So we choose the second result.
+706|But the two values are close together, and zero is far from them. Every small error in them grows on the way to zero. The error of the result becomes 0.05.
+707|To bring the error back to 0.01 we need 25 times more measurements. The number goes with the square of five.
+708|In short: extrapolation brings us closer to the right value, but it magnifies the random error. And we must know the shape of the curve before we extend it.
+801|Problem eight. The circuit of 2019 has 1113 one-qubit gates, 430 two-qubit gates, and 53 measurements.
+802|The error of every kind is written on the board. What score do we expect? And how many strings must we read, for the score to be five times its own spread?
+803|Solution. The score is the probability that no part of the circuit fails. We multiply every number by its error and add up. We find about six and a half errors in each run.
+804|The probability that none of them happens is an exponential function of minus six and a half. So the score is about one and a half in a thousand.
+805|The researchers found two and a quarter in a thousand. So the estimate is close. The difference is there because some errors do not change the result, and the errors are not all independent.
+806|Now the number of strings. The spread of the score is one over root M. So we need 25 over the square of the score: eleven million strings.
+807|The researchers collected thirty million, from ten circuits. Their score was about ten times larger than its error.
+808|In short: the errors of the gates decide the score, and the score decides the number of strings. If it is ten times smaller, we need a hundred times more.
+901|Problem nine. We search for one place among two to the power sixty. The ordinary computer tries a thousand million places a second. The quantum machine corrects its errors, so one step of Grover takes a tenth of a millisecond.
+902|Who wins? And who wins if the rival uses a million processors?
+903|Solution. The ordinary computer finds the place after half of the tries on average. So it needs eighteen years.
+904|Grover needs pi over four, times the square root of the number of places. The root here is two to the power thirty. We find 840 million steps.
+905|We multiply by the time of a step, and find 23 hours. About one day, instead of eighteen years!
+906|But the rival shares the places among a million processors, and finishes in about ten minutes. It beats the quantum machine.
+907|Can we share the work of Grover too? We can. But a million quantum machines make it only a thousand times faster, because the number of steps follows the root of the number of places.
+908|In short: the gain of the square root is real, but it is easily lost. A slow step is enough, and a rival that shares the work. This is why we look for problems with an exponential gain.
+931|Problem ten, where we return to the question we started with. An ordinary computer has calculated the probabilities of all the strings of a small circuit. Then it takes four strings at random, and gives us the most probable of them. And it does this again and again.
+932|What is its score on average? And how can we discover that it does not work like the ideal machine?
+933|Solution. We call x the ratio of the probability of a string to the mean. The score is the mean of x minus one. If we take a single string at random, the score is zero.
+934|Now four strings in order. Their values of x have an exponential distribution. So the mean of the smallest is a quarter. Then three are left, and we add a third. Then a half, then one.
+935|We add the four and find 2.08. We subtract one, so the score is 1.08. Higher than the ideal machine!
+936|How do we discover it? We look at the weak strings, with a probability below half of the mean. The ideal machine gives nine of them in every hundred. This computer gives only two.
+937|So it did not win: it solved another problem. Every string should appear with its own probability. This computer chooses only the strong strings. And before it could choose, it had to calculate all the probabilities.
+938|In short: the score is one number, and one number is not enough for a verdict. We first ask: did the two solve the same problem?
+961|We test our solutions with a computer. The program multiplies the matrices, chooses the errors at random, then counts. It does not use the laws that we used.
+962|Our calculation is in the first column, and the result of the computer in the second. The small differences come from rounding, and from the random choices.
+963|Back to the hall. The chip and the supercomputer have been racing since 2019. Whenever one of them moves ahead, the other tries to catch up.
+964|So if you read news about this race, ask: how many gates? How many measurements? What is the error of a gate? And is it the same problem?
+966|We take with us four ideas to use in other problems. The first: the error of the gate decides how many gates we can run.
+967|The second: if we want an error ten times smaller, we need a hundred times more measurements.
+968|The third: we look at how the error shrinks with the number of steps, before we add more. The symmetric order is better than thousands of steps.
+969|The fourth: we compare with the best rival, and on the same problem.
+970|The notes of the three lectures have twenty-four problems, each with its full solution. Solve as many of them as you can, then compare.
+971|Now we know what holds back today's machines: the errors of the gates. And we know how to protect a state at rest. So how do we apply a gate to a protected state? This is the question of Lecture 31.
+972|See you in the next one.
