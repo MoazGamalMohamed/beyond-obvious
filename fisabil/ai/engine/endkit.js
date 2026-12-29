@@ -1,0 +1,15 @@
+// endkit.js: the last pages of a lecture, the same in every lecture: the whole board in three open columns, the ledger of debts, the questions from memory, the file of the lecture, the next lecture. Every writing is as large as its place allows (fit)
+import * as B from 'board'; import { K, A, put, wd, q, at, on, cl, line, dot, rrect, alpha, num } from 'board'; import { wr, pop, fade, tick } from 'kit'; import { TM } from 'parts';
+const PAPER = '#efe6cc', INK = '#22303a';
+export const fit = (m, z, W) => Math.min(z, W / wd(m, 1));
+// cols: C = [[line, title, x, [[writing, cue, colour, size], ...]], ...]; the rows stand at y = 415, 585, 745; the last row of a column is its physical meaning, in grey
+export const cols = (first, title, C) => { if (!on(C[0][0], -.02)) { wr(title, 960, 600, 150, first, 'w3', { al: 'c', c: K.y }); return; }
+  C.forEach(([id, t, x, R], i) => { const k = pop(id, 'w1', .5); if (k <= 0) return; const act = i === 2 || !on(C[i + 1][0]); alpha(cl(k), () => { put(t, x, 235, fit(t, 72, 580), { al: 'c', c: K.y }); line([[x - 270, 275], [x + 270, 275]], { c: act ? K.y : K.d, w: act ? 8 : 4 }); });
+    R.forEach(([m, f, c, z], j) => wr(m, x, [415, 585, 745][j], fit(m, z ?? (j === R.length - 1 ? 64 : 84), 550), id, f, { al: 'c', c: c ?? (j === R.length - 1 ? K.s : K.w) })); }); };
+// ledger: the debt that is paid (cue a = its text, b = paid) and the new one (cue c, d = its lecture n)
+export const ledger = (id, R) => { alpha(fade(id, -.05), () => { rrect(240, 200, 1440, 760, 20, PAPER); for (let i = 0; i < 18; i++) dot(290 + i * 79, 200, 11, '#101c23'); put(A`سجلّ الديون`, 1600, 345, 100, { c: '#b2402f' }); put(A`المحاضرة`, 460, 345, 64, { al: 'c', c: '#7a6f55' }); line([[300, 400], [1620, 400]], { c: '#b9a878', w: 4 }); R.forEach((r, i) => line([[300, 640 + i * 210], [1620, 640 + i * 210]], { c: '#d3c69f', w: 3 })); });
+  R.forEach(([m, f, d, g], i) => { const y = 575 + i * 210, z = fit(m, 80, 1000); wr(m, 1600, y, z, id, f, { c: INK }); if (d === 'paid') { line([[1600 - wd(m, z) - 10, y - z * .32], [1610, y - z * .32]], { c: '#3a8a52', w: 8, p: q(id, g, .6) }); wr(A`سُدّد`, 460, y, 84, id, g, { al: 'c', c: '#3a8a52' }); } else { const k = pop(id, g, .7); if (k > 0) num(d, 460, y + 6, 100 * k, { al: 'c', c: '#b2402f' }); } }); };
+// recall: Q = [[question line, answer line, question, answer, cue, cue], ...]
+export const recall = Q => { wr(A`من الذاكرة`, 1800, 190, 88, Q[0][0], 'w1', { c: K.y }); Q.forEach(([a, b, m, r, g, f], i) => { const y = 340 + i * 270; if (!on(a, -.02)) return; const old = i < 2 && on(Q[i + 1][0]) ? .5 : 1; alpha(old, () => { num(i + 1, 1830, y, 88, { al: 'c', c: K.y, a: fade(a, 0) }); wr(m, 1740, y, fit(m, 76, 1440), a, g); wr(r, 1740, y + 125, fit(r, 64, 1560), b, f, { c: K.g }); }); TM(180, y - 20, at(a, 'e'), at(b)); }); };
+// file: what comes with the lecture
+export const file = (id, R) => { wr(A`في ملفّ المحاضرة:`, 1600, 300, 92, id, 'w1', { c: K.y }); R.forEach(([m, f], i) => { const k = pop(id, f), y = 480 + i * 150; if (k > 0) tick(1540, y - 26, 64 * k, 1); wr(m, 1450, y, fit(m, 80, 1250), id, f); }); };

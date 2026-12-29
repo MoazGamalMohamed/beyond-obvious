@@ -1,27 +1,22 @@
 // s7.js: lines 701-715: the whole board (three answers, their formulas and their physical meaning), the idea that joins them and reaches past pictures (AlphaFold 3), the ledger of debts, three questions from memory with their answers, the file of the lecture, the next lecture, goodbye
 import * as B from 'board'; import { K, M, A, put, q, at, on, lin, cl, lerp, line, arrow, dot, ring, rrect, poly, alpha, group, num } from 'board';
 import { wr, pop, fade, page, card, tick, QU, BAD, OLD, WRI, CLEAN, NOI, FOR, WISH, CLO, SIM, pool, grains } from './kit.js';
+import { cols, ledger, recall } from '../../engine/endkit.js';
 const P = 9;
-const board = () => { page(P, null); wr(A`السبّورة كلّها`, 960, 185, 76, '701', 'w1', { al: 'c', c: QU });
-  const C = [['702', A`كيف يعود الحبر؟`, 1590, [[M`\nabla\ln p=\frac{\hat x_0-x}{\sigma^2}`, 'w4', FOR, 58], [M`\nabla\ln p=\frac{F}{T}`, 'w19', K.w, 58]], [A`الدفعات تزيد الإنتروبيا، والانجراف ينقصها`, 'w24']],
-    ['703', A`كيف نطلب صورة بعينها؟`, 960, [[M`\nabla\ln p(x)`, 'w8', CLO, 58], [M`+\,(1+w)\,\nabla\ln P(c\mid x)`, 'w13', WISH, 50]], [A`قوّة خارجيّة، كمجال مغناطيسيّ`, 'w20']],
-    ['704', A`هل ينسخ أم يرسم؟`, 330, [[A`صور قليلة أو مكرّرة: ينسخ`, 'w5', BAD, 44], [A`صور كثيرة: يرسم`, 'w12', WRI, 54]], [A`تحوّل طور عند {m|\sigma^2=\Lambda}`, 'w22']]];
-  C.forEach(([id, t, x, E, [n, g]]) => { const k = pop(id, 'w1', .5); if (k <= 0) return; alpha(cl(k), () => rrect(x - 295, 250, 590, 560, 22, '#122730', { s: QU, w: 5 })); wr(t, x, 340, 52, id, 'w1', { al: 'c', c: QU }); E.forEach(([m, f, c, z], i) => wr(m, x, 475 + i * 145, z, id, f, { al: 'c', c })); wr(n, x, 765, 36, id, g, { al: 'c', c: K.s }); });
-};
+const board = () => { page(P, null); const T = A`السبّورة كلّها`; cols('701', T, [
+    ['702', A`كيف يعود الحبر؟`, 1590, [[M`\nabla\ln p=\frac{\hat x_0-x}{\sigma^2}`, 'w4', FOR, 76], [M`\nabla\ln p=\frac{F}{T}`, 'w19', K.w, 76], [A`الانجراف ينقص الإنتروبيا`, 'w24']]],
+    ['703', A`كيف نطلب صورة بعينها؟`, 960, [[M`\nabla\ln p(x)`, 'w8', CLO], [M`+\,(1+w)\,\nabla\ln P(c\mid x)`, 'w13', WISH], [A`قوّة خارجيّة، كمجال مغناطيسيّ`, 'w20']]],
+    ['704', A`هل ينسخ أم يرسم؟`, 330, [[A`صور قليلة أو مكرّرة: ينسخ`, 'w5', BAD], [A`صور كثيرة: يرسم`, 'w12', WRI], [A`تحوّل طور عند {m|\sigma^2=\Lambda}`, 'w22']]]]); };
 // atoms: random places, then a folded chain with a small partner
 const FOLD = Array.from({ length: 64 }, (_, i) => { const u = i / 63, a = u * 15; return [Math.cos(a) * (210 - 90 * u) + 190 * Math.sin(u * 5), Math.sin(a) * 120 - 150 + 300 * u]; }), SNOW = (() => { const r = B.rng(31); return Array.from({ length: 76 }, () => [(r() - .5) * 860, (r() - .5) * 560]); })();
 const atoms = () => { page(P, null); wr(A`من يزيل الضجيج يعرف دالّة الدرجة، ومن يعرفها يسحب من التوزيع`, 960, 190, 62, '705', 'w4', { al: 'c', c: QU }); wr(A`والفكرة أوسع من الصور`, 960, 300, 70, '705', 'w20', { al: 'c' }); const k = q('705', 'w28', 1.4, v => v), u = q('705', 'w35', 2.2), X = 1300, Y = 590, at_ = i => { const [a, b] = SNOW[i], [c, d] = i < 64 ? FOLD[i] : [-330 + 40 * Math.cos(i * 1.05), 60 + 40 * Math.sin(i * 1.05)]; return [X + lerp(a, c, u), Y + lerp(b, d, u)]; }; if (u > .02) line(Array.from({ length: 64 }, (_, i) => at_(i)), { c: CLO, w: 9, a: u * .8 }); for (let i = 0; i < 76; i++) { const s = cl(k * 40 - i * .5); if (s > 0) dot(...at_(i), 13 * s, i < 64 ? CLO : FOR); }
   wr(A`ذرّات في أماكن عشوائيّة`, 1300, 960, 60, '705', 'w31', { al: 'c', c: NOI, a: 1 - u }); wr(A`بروتين، وما يرتبط به`, 1300, 960, 60, '705', 'w36', { al: 'c' }); wr(M`\text{AlphaFold 3}`, 420, 460, 92, '705', 'w24', { al: 'c', c: K.c }); wr(M`\text{Abramson et al.,}`, 420, 570, 48, '705', 'w24', { al: 'c', c: K.s }); wr(M`\text{Nature 630, 493 (2024)}`, 420, 640, 48, '705', 'w24', { al: 'c', c: K.s }); };
-const debts = () => { page(P, null); wr(A`سجلّ الديون`, 960, 220, 90, '706', 'w1', { al: 'c', c: QU });
-  card(A`سُدّد: لماذا يرسم النموذج صورًا جديدة، ولا ينسخ صور تدريبه؟`, 960, 450, 48, pop('706', 'w4'), { c: K.g }); const k = pop('706', 'w13'); if (k > 0) tick(1820, 450, 60, q('706', 'w13', .5));
-  card(A`دين جديد: كيف يعمل نموذج كبير على هاتف؟`, 960, 680, 52, pop('706', 'w14'), { c: QU }); wr(A`المحاضرة الثانية والثلاثون`, 960, 800, 44, '706', 'w22', { al: 'c', c: K.s }); };
-const QA = [['707', 'w4', A`الدفعة لا تفضّل جهة. فلماذا يفضّل الرجوع جهة؟`, '708', A`القادمون من الكثافة الكبيرة أكثر؛ فبايز ينقل المتوسّط {m|\beta\,\nabla\ln p}`],
-  ['709', 'w1', A`لماذا لا نقفز من الضجيج إلى الصورة قفزة واحدة؟`, '710', A`أفضل تقدير من ضجيج كثير صورة باهتة؛ فنخطو قليلًا، فيتّضح التقدير`],
-  ['711', 'w1', A`لماذا ينسخ التقدير الأمثل صور التدريب، ولا تنسخها شبكتنا؟`, '712', A`بارامترات الشبكة أقلّ من أن تحفظها، وعصبوناتها ترى رقعًا صغيرة بالأوزان نفسها`]];
-const quiz = () => { page(P, null); wr(A`أجيبوا من ذاكرتكم`, 960, 200, 80, '707', 'w1', { al: 'c', c: QU });
-  QA.forEach(([id, f, m, ia, ma], i) => { const y = 380 + i * 240, k = pop(id, f); if (k <= 0) return; alpha(cl(k), () => { rrect(150, y - 80, 1620, 200, 20, '#122730', { s: K.s, w: 4 }); dot(1700, y - 5, 40, QU); }); put([M`1`, M`2`, M`3`][i], 1700, y + 14, 50, { al: 'c', c: K.bg, a: k }); wr(m, 1620, y + 15, 42, id, f); wr(ma, 1620, y + 90, 38, ia, 'w1', { c: K.g }); }); };
-const end = () => { page(P, null); const h = q('715', 'w4', .8); if (h < 1) alpha(1 - h, () => { wr(A`في ملفّ المحاضرة:`, 1500, 260, 62, '713', 'w1', { c: QU });
-    [[A`البراهين كلّها`, 'w4'], [A`مسائل مع حلولها`, 'w6'], [A`برنامج يدرّب هذا النموذج على حاسوبكم`, 'w9']].forEach(([m, f], i) => { const k = pop('713', f); if (k > 0) tick(1460, 355 + i * 90, 50 * k, 1); wr(m, 1400, 380 + i * 90, 54, '713', f); });
-    wr(A`كلّ رقم: {m|100} مرور عبر الشبكة`, 960, 720, 60, '714', 'w1', { al: 'c' }); wr(A`المحاضرة الأخيرة: كيف يعمل النموذج على هاتف؟`, 960, 850, 64, '714', 'w16', { al: 'c', c: FOR }); });
+const debts = () => { page(P, null); ledger('706', [[A`لماذا يرسم جديدًا، ولا ينسخ؟`, 'w4', 'paid', 'w13'], [A`كيف يعمل نموذج كبير على هاتف؟`, 'w16', 32, 'w22']]); };
+const quiz = () => { page(P, null); recall([['707', '708', A`الدفعة لا تفضّل جهة، فلماذا يفضّل الرجوع جهة؟`, A`القادمون من الكثافة الكبيرة أكثر: ينتقل المتوسّط {m|\beta\,\nabla\ln p}`, 'w4', 'w1'],
+  ['709', '710', A`لماذا لا نقفز من الضجيج إلى الصورة قفزة واحدة؟`, A`التقدير من ضجيج كثير صورة باهتة؛ نخطو قليلًا، فيتّضح`, 'w1', 'w1'],
+  ['711', '712', A`لماذا ينسخ التقدير الأمثل، ولا تنسخ شبكتنا؟`, A`بارامتراتها قليلة، وعصبوناتها ترى رقعًا صغيرة بالأوزان نفسها`, 'w1', 'w1']]); };
+const end = () => { page(P, null); const h = q('715', 'w4', .8); if (h < 1) alpha(1 - h, () => { wr(A`في ملفّ المحاضرة:`, 1600, 250, 84, '713', 'w1', { c: QU });
+    [[A`البراهين كلّها`, 'w4'], [A`مسائل مع حلولها`, 'w6'], [A`برنامج يدرّب هذا النموذج على حاسوبكم`, 'w9']].forEach(([m, f], i) => { const k = pop('713', f); if (k > 0) tick(1540, 366 + i * 125, 60 * k, 1); wr(m, 1450, 392 + i * 125, 72, '713', f); });
+    wr(A`كلّ رقم: {m|100} مرور عبر الشبكة`, 960, 820, 76, '714', 'w1', { al: 'c' }); wr(A`المحاضرة الأخيرة: كيف يعمل النموذج على هاتف؟`, 960, 970, 80, '714', 'w16', { al: 'c', c: FOR }); });
   if (h > 0) alpha(h, () => { const u = lin(at('715', 'w9'), at('715', 'e'), B.T); pool(960, 500, 1300, 620, h); grains(SIM.ink.back, 40 * Math.min(1, u * 1.25), 993, 462, 215, 1300, 620, { a: lerp(.6, .95, u), r: 5 }); }); wr(A`الانتشار وحده لا يعيده، والانجراف الصحيح يعيده`, 960, 990, 72, '715', 'w9', { al: 'c', c: QU }); };
 export const s7 = [{ n: 'board', from: '701', f: board }, { n: 'atoms', from: '705', f: atoms }, { n: 'debts', from: '706', f: debts }, { n: 'quiz', from: '707', f: quiz }, { n: 'end', from: '713', f: end }];
