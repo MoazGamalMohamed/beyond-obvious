@@ -237,11 +237,24 @@ def cremona(k=1.):
     K.prim("cube", "w", sk, None, loc=(1.45, 2.14, 1.75), scale=(.55, .01, .75), size=2)
     for x, z, a, b in ((-.58, 0, .05, .82), (.58, 0, .05, .82), (0, .78, .62, .05), (0, -.80, .68, .06)):
         K.prim("cube", "w", wd, None, loc=(1.45 + x, 2.08, 1.75 + z), scale=(a, .07, b), bevel=.015, size=2)
-    tr = K.pbr("trf", (.80, .28, .12), .9)
-    for i in range(5):                                                                   # roofs of the town, and its tower
-        K.prim("cone", "w", tr, None, loc=(1.05 + .20 * i, 2.12, 1.08 + .07 * (i % 2)), radius1=.15, radius2=.01, depth=.20, vertices=4, rot=(0, 0, PI / 4))
-    K.prim("cube", "w", K.pbr("twr", (.72, .24, .12), .9), None, loc=(1.55, 2.125, 1.45), scale=(.06, .008, .40), size=2)
-    K.prim("cone", "w", K.pbr("cre", (.96, .88, .76), .9), None, loc=(1.55, 2.12, 1.93), radius1=.07, radius2=.005, depth=.16, vertices=8)
+    tr, ho = K.pbr("trf", (.62, .20, .09), .9), K.pbr("hou", (.80, .62, .36), .9)
+    st, dk = K.pbr("twr", (.58, .50, .38), .9), K.pbr("twd", (.10, .08, .07), .9)
+    flat = K.empty("flat", (0, 2.12, 0))                                                 # roofs without depth: they stay inside the frame
+    flat.scale = (1, .1, 1)
+    for i, (x, w, h) in enumerate(((1.02, .13, .20), (1.24, .12, .13), (1.80, .13, .17), (1.94, .09, .25))):   # houses of the town
+        K.prim("cube", "w", ho, None, loc=(x, 2.126, 1.0 + h / 2), scale=(w * .86, .004, h / 2), size=2)
+        K.prim("cone", "w", tr, flat, loc=(x, 0, 1.0 + h + .045), radius1=w * 1.45, radius2=.02, depth=.09, vertices=4, rot=(0, 0, PI / 4))
+        for q in (-.4, .4):
+            K.prim("cube", "w", dk, None, loc=(x + q * w, 2.119, 1.0 + h * .6), scale=(.016, .003, .024), size=2)
+    for z, w, h in ((1.24, .155, .24), (1.60, .125, .12)):                               # a stout bell tower in two storeys, a clock, two arches
+        K.prim("cube", "w", st, None, loc=(1.52, 2.124, z), scale=(w, .006, h), size=2)
+        K.prim("cube", "w", ho, None, loc=(1.52, 2.116, z + h), scale=(w + .02, .008, .014), size=2)
+    for q in (-.05, .05):
+        K.prim("cube", "w", dk, None, loc=(1.52 + q, 2.114, 1.60), scale=(.026, .003, .06), size=2)
+    K.prim("cylinder", "w", K.pbr("cre", (.96, .88, .76), .9), None, loc=(1.52, 2.114, 1.36), rot=(PI / 2, 0, 0), radius=.07, depth=.008, vertices=40)
+    for p, l in ((0, .05), (1.9, .035)):
+        K.prim("cube", "w", dk, None, loc=(1.52 + math.sin(p) * l / 2, 2.107, 1.36 + math.cos(p) * l / 2), rot=(0, p, 0), scale=(.005, .002, l / 2), size=2)
+    K.prim("cone", "w", tr, flat, loc=(1.52, 0, 1.80), radius1=.20, radius2=.02, depth=.14, vertices=4, rot=(0, 0, PI / 4))
     K.tube("l", [(-3.6, 1.2, 2.52), (0, 1.2, 2.40), (3.6, 1.2, 2.52)], .010, K.pbr("rop", (.75, .60, .40), .9))
     H = []
     for i in range(5):
