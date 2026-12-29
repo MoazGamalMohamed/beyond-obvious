@@ -27,3 +27,30 @@ C. Olsson et al., In-context Learning and Induction Heads (2022), arXiv:2209.118
 الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 
 #الذكاء_الاصطناعي #تعلم_الآلة #الشبكات_العصبية #بايثون #machinelearning #gpt #llm
+
+=== EN ===
+Before training, the model generates random letters. After two and a quarter hours of training on the text of the Arabic Wikipedia, on an ordinary computer, most of its words are correct, and the training had a single goal: to predict the next letter. In this lecture we explain the whole method of training, measure what the model learns first by comparing it with counting models, and see when overfitting begins, how the loss changes with the number of weights, and how many operations we need.
+
+The file of the lecture, with all proofs, the programs and the problems with solutions: https://fisabilalilm.com/ai/24/
+
+This is the twenty-fourth lecture of a full course on artificial intelligence in standard Arabic with English captions, from one neuron to a small language model that you build yourself. In it: the mini-batch, cross-entropy, warmup, cosine decay of the learning rate, gradient clipping, the Poisson distribution, overfitting, early stopping and the induction head.
+
+What you need: Lectures 19 and 23.
+
+Chapters:
+{CHAPTERS_EN}
+
+Sources:
+D. P. Kingma, J. Ba, Adam: A Method for Stochastic Optimization (2014), arXiv:1412.6980
+I. Loshchilov, F. Hutter, SGDR: Stochastic Gradient Descent with Warm Restarts (2016), arXiv:1608.03983
+I. Loshchilov, F. Hutter, Decoupled Weight Decay Regularization (2017), arXiv:1711.05101
+P. Goyal et al., Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour (2017), arXiv:1706.02677
+R. Pascanu, T. Mikolov, Y. Bengio, On the difficulty of training recurrent neural networks (2013), arXiv:1211.5063
+J. Kaplan et al., Scaling Laws for Neural Language Models (2020), arXiv:2001.08361
+C. Olsson et al., In-context Learning and Induction Heads (2022), arXiv:2209.11895
+
+Every number in the lecture is computed by its programs. Training text: Arabic Wikipedia (CC BY-SA).
+
+Music: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#artificialintelligence #machinelearning #gpt #llm

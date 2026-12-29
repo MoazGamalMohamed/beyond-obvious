@@ -33,3 +33,36 @@ O. Sainz et al., NLP Evaluation in trouble: On the Need to Measure LLM Data Cont
 الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 
 #الذكاء_الاصطناعي #تعلم_الآلة #الشبكات_العصبية #بايثون #machinelearning #llm #finetuning #lora
+
+=== EN ===
+We invented a word, zarambuq, and every speaker of Arabic knows its dual form. We asked the model that we had trained on more than two hundred million letters, and it answered with the Arabic word for "the Muslims". In this lecture we measure why examples in the prompt are not enough for it. We train it on questions with their answers, and prove with the product rule why we compute the loss on the letters of the answer alone. Then we measure what it forgot: its loss on Wikipedia text rose from two bits to ten and a half. We understand this with the harmonic approximation and Hooke's law, and treat it with replay, and with low-rank adaptation, which trains six of every thousand weights. At the end we see why we test the model with invented words.
+
+The file of the lecture, with all proofs, the programs and the problems with solutions: https://fisabilalilm.com/ai/26/
+
+This is the twenty-sixth lecture of a full course on artificial intelligence in standard Arabic with English captions, from one neuron to a small language model that you build yourself. In it: few-shot prompting, in-context learning, pretraining, fine-tuning, instruction tuning, the loss mask, catastrophic forgetting, the Hessian, Hooke's law, replay, low-rank adaptation (LoRA), the intrinsic dimension and data contamination.
+
+What you need: Lectures 8, 12, 19 and 24.
+
+Chapters:
+{CHAPTERS_EN}
+
+Sources:
+T. B. Brown et al., Language Models are Few-Shot Learners, NeurIPS (2020)
+C. Olsson et al., In-context Learning and Induction Heads, Transformer Circuits Thread (2022), arXiv:2209.11895
+J. Wei et al., Finetuned Language Models Are Zero-Shot Learners, ICLR (2022)
+L. Ouyang et al., Training language models to follow instructions with human feedback, NeurIPS (2022)
+Z. Shi et al., Instruction Tuning With Loss Over Instructions, NeurIPS (2024)
+M. McCloskey, N. J. Cohen, Catastrophic Interference in Connectionist Networks, Psychology of Learning and Motivation 24, 109 (1989)
+A. Robins, Catastrophic Forgetting, Rehearsal and Pseudorehearsal, Connection Science 7, 123 (1995)
+J. Kirkpatrick et al., Overcoming catastrophic forgetting in neural networks, PNAS 114, 3521 (2017), arXiv:1612.00796
+E. J. Hu et al., LoRA: Low-Rank Adaptation of Large Language Models, ICLR (2022)
+D. Biderman et al., LoRA Learns Less and Forgets Less, TMLR (2024), arXiv:2405.09673
+A. Aghajanyan, S. Gupta, L. Zettlemoyer, Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning, ACL (2021), arXiv:2012.13255
+C. Zhou et al., LIMA: Less Is More for Alignment, NeurIPS (2023)
+O. Sainz et al., NLP Evaluation in trouble: On the Need to Measure LLM Data Contamination for each Benchmark, Findings of EMNLP (2023), arXiv:2310.18018
+
+Every number in the lecture is computed by its programs. The model of Lecture 24 learned from the text of the Arabic Wikipedia (CC BY-SA). The Arabic terms come from the unified dictionaries, the dictionaries of the academies and "Sawar" (arabterm, CC BY 4.0).
+
+Music: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#artificialintelligence #machinelearning #llm #finetuning #lora

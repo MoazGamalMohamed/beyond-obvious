@@ -24,3 +24,27 @@ C. Guo et al., On Calibration of Modern Neural Networks, ICML (2017), arXiv:1706
 الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 
 #الذكاء_الاصطناعي #تعلم_الآلة #رياضيات #الاحتمالات #machinelearning #logisticregression
+
+=== EN ===
+On a cold night in 1986 the managers looked at a plot of the flights with damaged rings. The flights without damage were not in it. What is the probability that a ring is damaged the next day? We train one neuron on all the flights, then ask: when can we trust its probability?
+
+The file of the lecture, with all proofs, the programs, the flight data and the problems with solutions: https://fisabilalilm.com/ai/9/
+
+This is the ninth lecture of a full course on artificial intelligence in standard Arabic with English captions, from one neuron to a small language model that you build yourself. We turn the sum of a neuron into a probability (odds, logit, sigmoid), prove why it is the sigmoid and no other function (Bayes' theorem), and find the same function in the Fermi-Dirac and Boltzmann distributions. We derive cross-entropy from maximum likelihood, and the squared error from it too. Then we compute from the flight data the probability of damage and its confidence interval (logistic regression), sort pictures of digits into ten classes (softmax), and check the calibration of the probabilities.
+
+What you need: Lectures 4, 7 and 8.
+
+Chapters:
+{CHAPTERS_EN}
+
+Sources:
+Report of the Presidential Commission on the Space Shuttle Challenger Accident, vol. 1, pp. 145-146; vol. 2, Appendix F (R. P. Feynman), Washington (1986)
+S. R. Dalal, E. B. Fowlkes, B. Hoadley, J. Am. Stat. Assoc. 84, 945 (1989)
+D. R. Cox, J. R. Stat. Soc. B 20, 215 (1958)
+C. Guo et al., On Calibration of Modern Neural Networks, ICML (2017), arXiv:1706.04599
+
+Every number in the lecture is computed by its programs or taken from its source, and the pictures of digits were collected at the American University in Cairo (MADBase).
+
+Music: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#artificialintelligence #machinelearning #logisticregression

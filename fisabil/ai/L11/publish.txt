@@ -24,3 +24,27 @@ M. Telgarsky, Benefits of depth in neural networks, COLT (2016), arXiv:1602.0448
 الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 
 #الذكاء_الاصطناعي #تعلم_الآلة #الشبكات_العصبية #رياضيات #machinelearning #neuralnetworks
+
+=== EN ===
+The lamp of a staircase has two switches: you turn it on downstairs and off upstairs. One neuron can never solve its problem. We trained four neurons a thousand times from random weights, and they never succeeded. Then we set every negative sum to zero, and they succeeded 684 times. Why?
+
+The file of the lecture, with all proofs, the programs and the problems with solutions: https://fisabilalilm.com/ai/11/
+
+This is the eleventh lecture of a full course on artificial intelligence in standard Arabic with English captions, from one neuron to a small language model that you build yourself. We write by hand a network that solves exclusive or (XOR) with a hidden layer, and prove that layers without an activation function equal a single layer. Then we approximate any continuous curve by a sum of rectifiers (ReLU), and compute an upper bound for the error (universal approximation theorem). We see why more width adds folds, while more depth can multiply the number of pieces. At the end the network learns its features from examples, and we compute the cost of its training.
+
+What you need: Lectures 1, 3, 8 and 9.
+
+Chapters:
+{CHAPTERS_EN}
+
+Sources:
+M. Minsky, S. Papert, Perceptrons (MIT Press, 1969)
+G. Cybenko, Approximation by superpositions of a sigmoidal function, Math. Control Signals Syst. 2, 303 (1989)
+K. Hornik, M. Stinchcombe, H. White, Multilayer feedforward networks are universal approximators, Neural Networks 2, 359 (1989)
+M. Telgarsky, Benefits of depth in neural networks, COLT (2016), arXiv:1602.04485
+
+Every number in the lecture is computed by its programs or taken from its source, and the pictures of digits were collected at the American University in Cairo (MADBase).
+
+Music: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#artificialintelligence #machinelearning #neuralnetworks

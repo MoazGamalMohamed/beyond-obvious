@@ -23,3 +23,26 @@ W. Baur, V. Strassen, The complexity of partial derivatives, Theor. Comput. Sci.
 الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 
 #الذكاء_الاصطناعي #تعلم_الآلة #الشبكات_العصبية #رياضيات #machinelearning #backpropagation
+
+=== EN ===
+A small network has 25450 parameters. If we change the parameters one after another and measure how the loss changes, its training takes two weeks. How do we compute all the derivatives together, and train it in 42 seconds?
+
+The file of the lecture, with all proofs, the programs and the problems with solutions: https://fisabilalilm.com/ai/12/
+
+This is the twelfth lecture of a full course on artificial intelligence in standard Arabic with English captions, from one neuron to a small language model that you build yourself. We prove the chain rule, define the sensitivity of a neuron (delta), compute by hand all the derivatives of a small network, and write backpropagation in four equations. We understand it with a machine of levers: in the forward pass the motion is passed on, in the backward pass the force (principle of virtual work). Then we measure the cost of the gradient, and train a network on 60000 handwritten digits.
+
+What you need: Lectures 3, 6, 8, 9 and 11.
+
+Chapters:
+{CHAPTERS_EN}
+
+Sources:
+D. E. Rumelhart, G. E. Hinton, R. J. Williams, Learning representations by back-propagating errors, Nature 323, 533 (1986)
+A. Griewank, Who invented the reverse mode of differentiation?, Documenta Mathematica, Extra Volume ISMP, 389 (2012)
+W. Baur, V. Strassen, The complexity of partial derivatives, Theor. Comput. Sci. 22, 317 (1983)
+
+Every number in the lecture is computed by its programs or taken from its source, and the pictures of digits were collected at the American University in Cairo (MADBase).
+
+Music: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#artificialintelligence #machinelearning #backpropagation

@@ -33,3 +33,36 @@ E. Debenedetti et al., Defeating Prompt Injections by Design (2025), arXiv:2503.
 الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 
 #الذكاء_الاصطناعي #تعلم_الآلة #محركات_البحث #بايثون #machinelearning #llm #rag #promptinjection
+
+=== EN ===
+The weights of the model were frozen on the day its training ended. Then researchers changed the library in which it searches, and what it knew changed, without a change in a single weight. So where was its knowledge? In this lecture we build a model that knows nobody, and teach it only to read. We prove how many words are enough to find one page among millions, and how many facts a single vector carries before they are lost in noise, and test it in a library of a quarter of a million Arabic pages, with questions written by people. Then we teach the model when to ask, with surprise as its only teacher. We end with the most dangerous question: what if the page gives it an order?
+
+The file of the lecture, with all proofs, the programs and the problems with solutions: https://fisabilalilm.com/ai/30/
+
+This is the thirtieth lecture of a full course on artificial intelligence in standard Arabic with English captions, from one neuron to a small language model that you build yourself. In it: retrieval-augmented generation (RAG), inverse document frequency and the BM25 score, contrastive learning, hybrid search, tool calling and prompt injection.
+
+What you need: Lectures 17, 19, 20, 28 and 29.
+
+Chapters:
+{CHAPTERS_EN}
+
+Sources:
+P. Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS (2020), arXiv:2005.11401
+K. Spärck Jones, A statistical interpretation of term specificity and its application in retrieval, J. Documentation 28, 11 (1972)
+S. Robertson, H. Zaragoza, The Probabilistic Relevance Framework: BM25 and Beyond, Found. Trends Inf. Retr. 3, 333 (2009)
+V. Karpukhin et al., Dense Passage Retrieval for Open-Domain Question Answering, EMNLP (2020), arXiv:2004.04906
+J. H. Clark et al., TyDi QA: A Benchmark for Information-Seeking Question Answering in Typologically Diverse Languages, TACL 8, 454 (2020), arXiv:2003.05002
+L. S. Larkey, L. Ballesteros, M. E. Connell, Improving stemming for Arabic information retrieval, SIGIR (2002)
+O. Weller, M. Boratko, I. Naim, J. Lee, On the Theoretical Limitations of Embedding-Based Retrieval (2025), arXiv:2508.21038
+S. Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models, ICLR (2023), arXiv:2210.03629
+T. Schick et al., Toolformer: Language Models Can Teach Themselves to Use Tools, NeurIPS (2023), arXiv:2302.04761
+N. F. Liu et al., Lost in the Middle: How Language Models Use Long Contexts, TACL 12, 157 (2024), arXiv:2307.03172
+K. Greshake et al., Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (2023), arXiv:2302.12173
+E. Debenedetti et al., AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents, NeurIPS (2024), arXiv:2406.13352
+E. Debenedetti et al., Defeating Prompt Injections by Design (2025), arXiv:2503.18813
+
+Questions from TyDi QA (Apache 2.0), pages from the Arabic Wikipedia (CC BY-SA 4.0). Every number about our library and our models is computed by the programs of the lecture.
+
+Music: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#artificialintelligence #machinelearning #llm #rag #promptinjection

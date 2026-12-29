@@ -24,3 +24,27 @@ S. Abdleazeem, E. El-Sherif, MADBase: Arabic handwritten digits, The American Un
 الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 
 #الذكاء_الاصطناعي #تعلم_الآلة #الشبكات_العصبية #بايثون #machinelearning #neuralnetworks
+
+=== EN ===
+In six seconds we train a network that recognizes handwritten digits. It is right for 98 of every 100 pictures, written by people whose handwriting it never saw in training. We look at the features that its hidden layer learned, and then make a picture that we read as five and that the network calls zero, with a probability of 97%. So when should we not trust its answer?
+
+The file of the lecture, with all proofs, the programs and the problems with solutions: https://fisabilalilm.com/ai/13/
+
+This is the thirteenth lecture of a full course on artificial intelligence in standard Arabic with English captions, from one neuron to a small language model that you build yourself. We prove why the noise of the gradient goes as one over the square root of the batch size, and see how stochastic gradient descent resembles Brownian motion. We split the data into training, validation and test sets, draw the weights of the network as pictures, make an adversarial example, check the calibration of the network and repair it with a single number (temperature scaling), and hand to a human the pictures for which the confidence of the network is below a limit that we choose.
+
+What you need: Lectures 8, 9, 11 and 12.
+
+Chapters:
+{CHAPTERS_EN}
+
+Sources:
+I. J. Goodfellow, J. Shlens, C. Szegedy, Explaining and Harnessing Adversarial Examples, arXiv:1412.6572 (2014)
+Y. LeCun, L. Bottou, Y. Bengio, P. Haffner, Gradient-based learning applied to document recognition, Proc. IEEE 86, 2278 (1998)
+C. Guo, G. Pleiss, Y. Sun, K. Q. Weinberger, On Calibration of Modern Neural Networks, Proc. ICML, PMLR 70, 1321 (2017)
+S. Abdleazeem, E. El-Sherif, MADBase: Arabic handwritten digits, The American University in Cairo
+
+Every number in the lecture is computed by its programs or taken from its source, and the pictures of digits were collected at the American University in Cairo (MADBase).
+
+Music: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#artificialintelligence #machinelearning #neuralnetworks

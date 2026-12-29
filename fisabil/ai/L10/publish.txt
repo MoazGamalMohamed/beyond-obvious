@@ -24,3 +24,27 @@ C. Zhang et al., Understanding deep learning requires rethinking generalization,
 الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 
 #الذكاء_الاصطناعي #تعلم_الآلة #رياضيات #فيزياء #machinelearning #overfitting
+
+=== EN ===
+In spring 1953 the young physicist Freeman Dyson showed Enrico Fermi a calculation that agreed with Fermi's measurements. Fermi asked: how many parameters are in your calculation? Does the agreement come from a correct calculation, or from many parameters? Today we ask our model the same question.
+
+The file of the lecture, with all proofs, the programs (the elephant is one of them) and the problems with solutions: https://fisabilalilm.com/ai/10/
+
+This is the tenth lecture of a full course on artificial intelligence in standard Arabic with English captions, from one neuron to a small language model that you build yourself. We see how a model fits the training examples together with their noise (overfitting), and prove that a loss of zero means only that the parameters are enough to fit the examples (interpolation). We measure the error on new examples (validation set, test set), and compute what every parameter adds to the variance (bias-variance decomposition). Then we add a penalty on large weights (regularization, weight decay, early stopping), and reach double descent: more parameters than examples, and the error stays small because the weights are small.
+
+What you need: Lectures 7, 8 and 9.
+
+Chapters:
+{CHAPTERS_EN}
+
+Sources:
+F. Dyson, A meeting with Enrico Fermi, Nature 427, 297 (2004)
+J. Mayer, K. Khairy, J. Howard, Drawing an elephant with four complex parameters, Am. J. Phys. 78, 648 (2010)
+M. Belkin, D. Hsu, S. Ma, S. Mandal, PNAS 116, 15849 (2019), arXiv:1812.11118
+C. Zhang et al., Understanding deep learning requires rethinking generalization, ICLR (2017), arXiv:1611.03530
+
+Every number in the lecture is computed by its programs or taken from its source, and the pictures of digits were collected at the American University in Cairo (MADBase).
+
+Music: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#artificialintelligence #machinelearning #overfitting

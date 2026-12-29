@@ -36,3 +36,39 @@ A. Bérut et al., Experimental verification of Landauer's principle linking info
 الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 
 #الذكاء_الاصطناعي #تعلم_الآلة #فيزياء #بايثون #machinelearning #quantization #llm #physics
+
+=== EN ===
+GPT-3 has 175 billion parameters, and they need 350 billion bytes. Yet today models with billions of weights run inside a phone. In this lecture we follow one weight during one letter, and find that the cost is not in the arithmetic, but in moving the weights from the memory. We write this in one law, and then change its symbols one after another: fewer bits for a weight, a small model that learns from a large one, experts of which every letter is read by only one, and a draft that the small model writes and the large one checks, without a change in the distribution of what it writes. We prove every step and measure it on our models. We end with the least energy that the laws of physics allow.
+
+The file of the lecture, with all proofs, the programs and the problems with solutions: https://fisabilalilm.com/ai/32/
+
+This is the thirty-second and last lecture of a full course on artificial intelligence in standard Arabic with English captions, from one neuron to a small language model that you build yourself. In it: memory bandwidth, the roofline model, quantization, outliers, pruning, quantization-aware training, knowledge distillation, mixture of experts, speculative decoding, the total variation distance and Landauer's principle.
+
+What you need: Lectures 3, 5, 9, 22, 23, 25 and 26.
+
+Chapters:
+{CHAPTERS_EN}
+
+Sources:
+M. Horowitz, Computing's Energy Problem (and what we can do about it), ISSCC (2014)
+S. Han et al., Learning both Weights and Connections for Efficient Neural Networks, NIPS (2015)
+S. Williams, A. Waterman, D. Patterson, Roofline: An Insightful Visual Performance Model, Commun. ACM 52, 65 (2009)
+W. R. Bennett, Spectra of Quantized Signals, Bell Syst. Tech. J. 27, 446 (1948)
+Y. LeCun, J. S. Denker, S. A. Solla, Optimal Brain Damage, NIPS (1989)
+T. Dettmers, L. Zettlemoyer, The case for 4-bit precision, ICML (2023)
+Apple Intelligence Foundation Language Models: Tech Report (2025), arXiv:2507.13575
+C. Elsworth et al., Measuring the environmental impact of delivering AI at Google Scale (2025), arXiv:2508.15734
+G. Hinton, O. Vinyals, J. Dean, Distilling the Knowledge in a Neural Network (2015), arXiv:1503.02531
+T. Salimans, J. Ho, Progressive Distillation for Fast Sampling of Diffusion Models, ICLR (2022)
+N. Shazeer et al., Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer, ICLR (2017)
+DeepSeek-AI, DeepSeek-V3 Technical Report (2024), arXiv:2412.19437
+Y. Leviathan, M. Kalman, Y. Matias, Fast Inference from Transformers via Speculative Decoding, ICML (2023)
+C. Chen et al., Accelerating Large Language Model Decoding with Speculative Sampling (2023), arXiv:2302.01318
+R. Landauer, Irreversibility and Heat Generation in the Computing Process, IBM J. Res. Dev. 5, 183 (1961)
+A. Bérut et al., Experimental verification of Landauer's principle linking information and thermodynamics, Nature 483, 187 (2012)
+
+Training texts from the Arabic Wikipedia (CC BY-SA). Every number about our models is computed by the programs of the lecture.
+
+Music: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#artificialintelligence #machinelearning #quantization #llm #physics

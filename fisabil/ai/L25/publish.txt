@@ -27,3 +27,30 @@ M. N. Nguyen et al., Turning Up the Heat: Min-p Sampling for Creative and Cohere
 الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 
 #الذكاء_الاصطناعي #تعلم_الآلة #الشبكات_العصبية #بايثون #machinelearning #llm #sampling #temperature
+
+=== EN ===
+We gave our model the same beginning five times, with the same weights, and it generated five different texts. Then we took the most probable letter at every step, and one word was repeated to the end of the text. In this lecture we prove that a random number with a uniform distribution gives every letter its probability. With a coin we see why we usually do not meet the most probable sequence: the law of large numbers and the typical set. Then we divide the scores by a temperature, find the Boltzmann distribution, and prove that the derivative of the entropy is proportional to the variance of the scores, as in the heat capacity. We cut the tail of the distribution in two ways and measure each. At the end we see what does not change with the way of choosing.
+
+The file of the lecture, with all proofs, the programs and the problems with solutions: https://fisabilalilm.com/ai/25/
+
+This is the twenty-fifth lecture of a full course on artificial intelligence in standard Arabic with English captions, from one neuron to a small language model that you build yourself. In it: softmax, sampling, the random seed, greedy decoding, the law of large numbers, the typical set, temperature, the Boltzmann distribution, heat capacity, top-k sampling and nucleus sampling (top-p).
+
+What you need: Lectures 9, 19 and 24.
+
+Chapters:
+{CHAPTERS_EN}
+
+Sources:
+C. E. Shannon, A Mathematical Theory of Communication, Bell System Technical Journal 27, 379 and 623 (1948)
+T. M. Cover, J. A. Thomas, Elements of Information Theory, 2nd ed., Wiley (2006), chapter 3
+D. H. Ackley, G. E. Hinton, T. J. Sejnowski, A Learning Algorithm for Boltzmann Machines, Cognitive Science 9, 147 (1985)
+A. Fan, M. Lewis, Y. Dauphin, Hierarchical Neural Story Generation, ACL (2018), arXiv:1805.04833
+A. Holtzman, J. Buys, L. Du, M. Forbes, Y. Choi, The Curious Case of Neural Text Degeneration, ICLR (2020), arXiv:1904.09751
+C. Meister, T. Pimentel, G. Wiher, R. Cotterell, Locally Typical Sampling, Transactions of the ACL 11, 102 (2023), arXiv:2202.00666
+M. N. Nguyen et al., Turning Up the Heat: Min-p Sampling for Creative and Coherent LLM Outputs, ICLR (2025), arXiv:2407.01082
+
+Every number in the lecture is computed by its programs. The model of Lecture 24 learned from the text of the Arabic Wikipedia (CC BY-SA). The Arabic terms come from the unified dictionaries, the dictionaries of the academies and "Sawar" (arabterm, CC BY 4.0).
+
+Music: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#artificialintelligence #machinelearning #llm #sampling #temperature

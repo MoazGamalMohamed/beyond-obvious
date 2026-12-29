@@ -31,3 +31,34 @@ C. E. Shannon, Prediction and Entropy of Printed English, Bell System Technical 
 الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 
 #الذكاء_الاصطناعي #تعلم_الآلة #الشبكات_العصبية #بايثون #machinelearning #llm #scalinglaws #chinchilla
+
+=== EN ===
+We trained nineteen language models from zero, each with a fixed budget of computation. With the small budget the larger model had the higher loss, and with a budget thirty times larger it had the lowest loss of all our trainings. In this lecture we compute the cost of training, six operations for every weight and every letter, and check it with the counting tool of the library. For every budget we draw the curve of equal computation, a parabola whose vertex is the best size. We find that the best size grows as a power law, prove with a Lagrange multiplier where the balance between weights and training letters lies, and compare with what Kaplan, Hoffmann and Meta found. Then we learn why small budgets give a wrong exponent, what the next step costs, and whether abilities appear suddenly.
+
+The file of the lecture, with all proofs, the programs and the problems with solutions: https://fisabilalilm.com/ai/27/
+
+This is the twenty-seventh lecture of a full course on artificial intelligence in standard Arabic with English captions, from one neuron to a small language model that you build yourself. In it: FLOP, forward and backward pass, isoFLOP curves, the harmonic approximation, power laws, scaling laws, the irreducible loss, the Lagrange multiplier, curve fitting, extrapolation and diminishing returns.
+
+What you need: Lectures 12, 19, 23, 24 and 26.
+
+Chapters:
+{CHAPTERS_EN}
+
+Sources:
+J. Kaplan et al., Scaling Laws for Neural Language Models, arXiv:2001.08361 (2020)
+J. Hoffmann et al., Training Compute-Optimal Large Language Models, NeurIPS (2022)
+T. Besiroglu, E. Erdil, M. Barnett, J. You, Chinchilla Scaling: A Replication Attempt, arXiv:2404.10102 (2024)
+T. Porian, M. Wortsman, J. Jitsev, L. Schmidt, Y. Carmon, Resolving Discrepancies in Compute-Optimal Scaling of Language Models, NeurIPS (2024)
+T. Pearce, J. Song, Reconciling Kaplan and Chinchilla Scaling Laws, TMLR (2024)
+Llama Team, AI @ Meta, The Llama 3 Herd of Models, arXiv:2407.21783 (2024)
+N. Sardana, J. Portes, S. Doubov, J. Frankle, Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws, ICML (2024)
+P. Villalobos et al., Will We Run Out of Data? Limits of LLM Scaling Based on Human-Generated Data, ICML (2024)
+J. Wei et al., Emergent Abilities of Large Language Models, TMLR (2022)
+R. Schaeffer, B. Miranda, S. Koyejo, Are Emergent Abilities of Large Language Models a Mirage?, NeurIPS (2023)
+C. E. Shannon, Prediction and Entropy of Printed English, Bell System Technical Journal 30, 50 (1951)
+
+Every number in the lecture is computed by its programs, from the trainings that we ran. The models learned from the Arabic Wikipedia (CC BY-SA). The Arabic terms come from the unified dictionaries, the dictionaries of the academies and "Sawar" (arabterm, CC BY 4.0).
+
+Music: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#artificialintelligence #machinelearning #llm #scalinglaws #chinchilla

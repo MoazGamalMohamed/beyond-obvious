@@ -28,3 +28,31 @@ B. Zhang, R. Sennrich, Root Mean Square Layer Normalization (2019), arXiv:1910.0
 الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 
 #الذكاء_الاصطناعي #تعلم_الآلة #الشبكات_العصبية #بايثون #machinelearning #gpt #llm
+
+=== EN ===
+Two transformer networks with the same number of weights and the same training text. In the test the first was right 99 times of 100, the second 51. Then we asked both to generate text: the second generated Arabic words, and most of what the first generated are not words! The reason is data leakage. In this lecture we stop this leakage with the causal mask, and build the whole GPT model: from text to vectors, from vectors to probabilities, then training and generation. And we count the weights of GPT-2 to the last one.
+
+The file of the lecture, with all proofs, the programs and the problems with solutions: https://fisabilalilm.com/ai/23/
+
+This is the twenty-third lecture of a full course on artificial intelligence in standard Arabic with English captions, from one neuron to a small language model that you build yourself. We explain the causal mask, byte pair encoding, the token, the embedding matrix, autoregressive generation and the KV cache.
+
+What you need: Lectures 9, 19, 21 and 22.
+
+Chapters:
+{CHAPTERS_EN}
+
+Sources:
+A. Vaswani et al., Attention Is All You Need (2017), arXiv:1706.03762
+A. Radford et al., Language Models are Unsupervised Multitask Learners (2019)
+R. Sennrich, B. Haddow, A. Birch, Neural Machine Translation of Rare Words with Subword Units (2016), arXiv:1508.07909
+O. Press, L. Wolf, Using the Output Embedding to Improve Language Models (2017), arXiv:1608.05859
+T. B. Brown et al., Language Models are Few-Shot Learners (2020), arXiv:2005.14165
+R. Child et al., Generating Long Sequences with Sparse Transformers (2019), arXiv:1904.10509
+J. Devlin et al., BERT (2018), arXiv:1810.04805
+B. Zhang, R. Sennrich, Root Mean Square Layer Normalization (2019), arXiv:1910.07467
+
+Every number in the lecture is computed by its programs. Training text: Arabic Wikipedia (CC BY-SA).
+
+Music: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#artificialintelligence #machinelearning #gpt #llm

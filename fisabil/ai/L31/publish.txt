@@ -34,3 +34,37 @@ J. Abramson et al., Accurate structure prediction of biomolecular interactions w
 الموسيقى: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
 
 #الذكاء_الاصطناعي #تعلم_الآلة #فيزياء #بايثون #machinelearning #diffusionmodels #generativeai #physics
+
+=== EN ===
+We write a word with ink on still water: it spreads and never comes back. A diffusion model does something like coming back: it starts from random noise and ends at a picture of a digit that nobody wrote. In this lecture we prove how. A backward step is a random kick, like the kick of diffusion, with a drift along the score function, and whoever removes noise well knows this function. Then we train a network on sixty thousand Arabic digits in the handwriting of six hundred people, watch it draw, and measure when it chooses the digit that it draws: a moment that resembles a magnet cooling below its Curie point. We end with the hardest question: does the model draw new pictures, or copy its training pictures?
+
+The file of the lecture, with all proofs, the programs and the problems with solutions: https://fisabilalilm.com/ai/31/
+
+This is the thirty-first lecture of a full course on artificial intelligence in standard Arabic with English captions, from one neuron to a small language model that you build yourself. In it: Brownian motion, the diffusion coefficient, the score function, the partition function, denoising, conditional expectation, Tweedie's formula, the U-Net, spontaneous symmetry breaking, classifier-free guidance, cross-attention, the latent space and inductive bias.
+
+What you need: Lectures 7, 9, 10, 13, 15, 18 and 20.
+
+Chapters:
+{CHAPTERS_EN}
+
+Sources:
+J. Sohl-Dickstein et al., Deep Unsupervised Learning using Nonequilibrium Thermodynamics, ICML (2015)
+J. Ho, A. Jain, P. Abbeel, Denoising Diffusion Probabilistic Models, NeurIPS (2020)
+Y. Song et al., Score-Based Generative Modeling through Stochastic Differential Equations, ICLR (2021)
+T. Karras et al., Elucidating the Design Space of Diffusion-Based Generative Models, NeurIPS (2022)
+B. D. O. Anderson, Reverse-time diffusion equation models, Stoch. Proc. Appl. 12, 313 (1982)
+P. Vincent, A Connection Between Score Matching and Denoising Autoencoders, Neural Comput. 23, 1661 (2011)
+J. Ho, T. Salimans, Classifier-Free Diffusion Guidance (2022), arXiv:2207.12598
+R. Rombach et al., High-Resolution Image Synthesis with Latent Diffusion Models, CVPR (2022)
+G. Raya, L. Ambrogioni, Spontaneous symmetry breaking in generative diffusion models, NeurIPS (2023)
+G. Biroli, T. Bonnaire, V. de Bortoli, M. Mézard, Dynamical regimes of diffusion models, Nature Commun. 15, 9957 (2024)
+Z. Kadkhodaie et al., Generalization in diffusion models arises from geometry-adaptive harmonic representations, ICLR (2024)
+M. Kamb, S. Ganguli, An analytic theory of creativity in convolutional diffusion models, ICML (2025)
+N. Carlini et al., Extracting Training Data from Diffusion Models, USENIX Security (2023)
+J. Abramson et al., Accurate structure prediction of biomolecular interactions with AlphaFold 3, Nature 630, 493 (2024)
+
+Handwritten digits: MADBase (S. Abdelazeem, E. El-Sherif). Every number about our networks is computed by the programs of the lecture.
+
+Music: Kevin MacLeod (incompetech.com), "Gymnopedie No. 1", "Long Note Two", "Meditation Impromptu 02", "Echoes of Time v2", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#artificialintelligence #machinelearning #diffusionmodels #generativeai #physics
