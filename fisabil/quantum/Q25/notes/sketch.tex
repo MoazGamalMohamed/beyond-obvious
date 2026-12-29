@@ -1,0 +1,27 @@
+% sketch.tex: the two drawings of the notes of Lecture 25 (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{6B3FA0}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K},gate/.style={draw=#1,fill=white,text=#1,line width=1.1pt,minimum width=8mm,minimum height=7mm,inner sep=2pt}}
+\newcommand{\cn}[4]{\draw[#4,line width=1.1pt] (#1,#2) -- (#1,#3); \fill[#4] (#1,#2) circle (2.6pt); \draw[#4,line width=1.1pt,fill=white] (#1,#3) circle (5pt); \draw[#4,line width=1.1pt] (#1-.176,#3) -- (#1+.176,#3) (#1,#3-.176) -- (#1,#3+.176);}
+\begin{document}
+% 1 the circuit that makes the code
+\begin{tikzpicture}[yscale=.72]
+\foreach \q in {1,...,9} \draw (0,-\q) -- (7.4,-\q);
+\node[left] at (0,-1) {$\alpha|0\rangle+\beta|1\rangle$}; \foreach \q in {2,...,9} \node[left] at (0,-\q) {$|0\rangle$}; \foreach \q in {1,...,9} \node[right] at (7.4,-\q) {\q};
+\draw[O,line width=1.1pt] (.9,-1) -- (.9,-4) (1.7,-1) -- (1.7,-7); \foreach \x/\y in {.9/4,1.7/7} {\fill[O] (\x,-1) circle (2.6pt); \node[circle,draw=O,fill=white,line width=1.1pt,inner sep=0pt,minimum size=10pt] (t) at (\x,-\y) {}; \draw[O,line width=1.1pt] (t.west) -- (t.east) (t.north) -- (t.south);}
+\foreach \y in {1,4,7} \node[gate=O,minimum height=6mm] at (3,-\y) {$H$};
+\foreach \g/\x in {1/5,4/5,7/5} {\foreach \k/\dx in {1/0,2/.9} {\draw[B,line width=1.1pt] (\x+\dx,-\g) -- (\x+\dx,-\g-\k); \fill[B] (\x+\dx,-\g) circle (2.6pt); \node[circle,draw=B,fill=white,line width=1.1pt,inner sep=0pt,minimum size=10pt] (t) at (\x+\dx,-\g-\k) {}; \draw[B,line width=1.1pt] (t.west) -- (t.east) (t.north) -- (t.south);}}
+\foreach \g in {1,4,7} \draw[G,line width=1.1pt] (8.1,-\g+.25) -- (8.35,-\g+.25) -- (8.35,-\g-2.25) -- (8.1,-\g-2.25);
+\foreach \g/\n in {1/first,4/second,7/third} \node[text=G,right] at (8.4,-\g-1) {\n\ group};
+\node[text=O] at (1.9,-.1) {signs}; \node[text=B] at (5.45,-.1) {groups};
+\end{tikzpicture}
+% 2 the syndrome by counting: Y on the fifth qubit
+\begin{tikzpicture}[x=.78cm,y=.72cm]
+\foreach \x in {1,...,9} \node[font=\small,text=black!60] at (\x,1) {\x};
+\foreach \r in {0,...,3} \fill[O!22] (4.6,-\r-.36) rectangle (5.4,-\r+.36);
+\foreach \r/\n/\row in {0/3/{I,I,I,Z,Z,I,I,I,I},1/4/{I,I,I,I,Z,Z,I,I,I},2/7/{X,X,X,X,X,X,I,I,I},3/8/{I,I,I,X,X,X,X,X,X}} {\node[left] at (.2,-\r) {$S_\n$}; \foreach \c [count=\x] in \row {\colorlet{now}{black!35}\if\c X\colorlet{now}{B}\fi\if\c Z\colorlet{now}{O}\fi \node[text=now] at (\x,-\r) {\c};} \node[text=O,right] at (9.8,-\r) {$-1$};}
+\draw (.4,-3.6) -- (9.6,-3.6); \node[left] at (.2,-4.2) {error}; \foreach \c [count=\x] in {I,I,I,I,Y,I,I,I,I} {\colorlet{now}{black!35}\if\c Y\colorlet{now}{P}\fi \node[text=now] at (\x,-4.2) {\c};}
+\end{tikzpicture}
+\end{document}
