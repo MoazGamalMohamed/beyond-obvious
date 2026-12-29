@@ -17,4 +17,6 @@ def bill(**new):
 def papers(): return {k: [q, h, c, w, q * h, q * h * 3600 / c] for k, (q, h, c, w) in PAPERS.items()}
 
 
-if __name__ == '__main__': print(json.dumps(bill(), indent=1)); [print(k, '%.3g qubits  %.4g h  %.3g qubit-hours  %.3g qubit-rounds' % (v[0], v[1], v[4], v[5]), v[3]) for k, v in papers().items()]
+if __name__ == '__main__':                                                     # bill.py [OUT.json]
+    import sys; R = {'bill': bill(), 'papers': papers(), 'inputs': IN}; print(json.dumps(R['bill'], indent=1)); [print(k, '%.3g qubits  %.4g h  %.3g qubit-hours  %.3g qubit-rounds' % (v[0], v[1], v[4], v[5]), v[3]) for k, v in R['papers'].items()]
+    if len(sys.argv) > 1: json.dump(R, open(sys.argv[1], 'w'))

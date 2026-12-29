@@ -84,6 +84,7 @@ def grow(pairs=True):
     return out
 
 
-if __name__ == '__main__':
-    import time; t = time.time(); print('gate', gate()); print('distil', distil()); print(time.time() - t); print(grow(False)); print(time.time() - t)
-    if len(sys.argv) > 1: print(grow()); print(time.time() - t)
+if __name__ == '__main__':                                                     # magic.py [OUT.json]
+    import json, time; t = time.time(); R = {'gate': gate(), 'distil': distil(), 'grow': grow()}
+    print(json.dumps(R, indent=1), '%.1f s' % (time.time() - t))
+    if len(sys.argv) > 1: json.dump(R, open(sys.argv[1], 'w'))

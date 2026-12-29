@@ -88,9 +88,10 @@ def cnot():                                                                    #
     return {'worst': float(worst), 'cases': len(seen)}
 
 
-if __name__ == '__main__':
-    import time; t = time.time()
-    print('rotate'); [print('  every qubit %4.0f deg -> protected state %.5f deg   chance of no mark %.3f  in code %.6f' % tuple(x)) for x in rotate()]
-    for k, x in whole().items(): print(k, [round(m, 3) for m in x['squares']], ''.join(x['kinds']))
-    for sd in (1, 2, 3): print(merge(sd))
-    print(rounds()); print(cnot()); print(time.time() - t)
+if __name__ == '__main__':                                                     # surgery.py [OUT.json]
+    import json, sys, time; t = time.time(); R = {'rotate': rotate(), 'whole': whole(), 'merge': [merge(k) for k in (1, 2, 3)], 'rounds': rounds(), 'cnot': cnot()}
+    for x in R['rotate']: print('every qubit %4.0f deg -> protected state %.5f deg   chance of no mark %.3f  in code %.6f' % tuple(x))
+    for k, x in R['whole'].items(): print(k, [round(m, 3) for m in x['squares']], ''.join(x['kinds']))
+    for x in R['merge']: print('merge: results', x['results'], 'product', x['joint'], 'X1X2 %.3f' % x['mid']['X1X2'], 'X1 before %.3f, after %.3f' % (x['before']['X1'], x['after']['X1']))
+    print(R['rounds'], R['cnot'], '%.1f s' % (time.time() - t))
+    if len(sys.argv) > 1: json.dump(R, open(sys.argv[1], 'w'))
