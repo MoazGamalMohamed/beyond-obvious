@@ -1,0 +1,80 @@
+# Lecture 32, texts for YouTube. The chapter times are written by engine/chapters.py from the clock. Nothing is published without moaz's OK.
+TITLE: ما الذي ينقص الحاسوب الكمّيّ؟ أسئلة بلا حلّ | الحوسبة الكمّيّة من الصفر، المحاضرة 32
+TITLE (en): What is a quantum computer still missing? Open questions | Quantum Computing, Lecture 32
+
+كتبنا برنامجًا يكسر شفرة حقيقيّة، ولا توجد آلة تنفّذه. ما الذي ينقصنا؟ هل هو عدد الكيوبتات فقط؟ أربعة أسئلة لا يعرف أحد حلّها: أيّ كيوبت؟ وما الأحداث النادرة التي لم نرها؟ وما أقلّ عدد يكفي؟ وأين المسألة التي تهمّ الناس؟
+
+ملفّ المحاضرة، وفيه البراهين وبرامج المحاكاة والمسائل مع حلولها: https://fisabilalilm.com/quantum-computing/32/
+
+هذه المحاضرة الثانية والثلاثون والأخيرة من مقرّر كامل في الحوسبة الكمّيّة (quantum computing)، بالعربية الفصحى، من فوتون واحد إلى حدود البحث. نشرح كلّ كلمة في مكانها، وكلّ معادلة ومعناها الفيزيائيّ: الأخطاء المترابطة (correlated errors)، وأرضيّة الخطأ (error floor)، وشفرات التكافؤ قليلة الكثافة (LDPC codes)، والتداخل الكمّيّ بفكّ الشفرة (decoded quantum interferometry)، ونماذج الانهيار (collapse models).
+
+ما تحتاج إليه: المحاضرات الثانية عشرة، والرابعة والعشرون، والسادسة والعشرون، والسابعة والعشرون، والحادية والثلاثون.
+
+المحطّات:
+{CHAPTERS}
+
+الأوراق التي رجعنا إليها:
+Google Quantum AI, Nature 638, 920 (2025)
+A. C. Hughes et al., arXiv:2510.17286 (2025)
+A. Ransford et al., arXiv:2511.05465 (2025)
+D. Bluvstein et al., arXiv:2506.20661 (2025)
+H. J. Manetsch et al., Nature 647, 60 (2025)
+M. McEwen et al., Phys. Rev. Lett. 133, 240601 (2024)
+V. D. Kurilovich et al., arXiv:2506.18228 (2025)
+H. D. Pinckney et al., arXiv:2603.13460 (2026)
+S. Bravyi et al., Nature 627, 778 (2024)
+S. Bravyi, D. Poulin, B. Terhal, Phys. Rev. Lett. 104, 050503 (2010)
+G. Liu et al., arXiv:2612.22522 (2026)
+P. Panteleev, G. Kalachev, STOC 2022, 375
+R. Babbush et al., PRX Quantum 2, 010103 (2021)
+S. P. Jordan et al., Nature 646, 831 (2025)
+T. Khattar et al., arXiv:2510.10967
+C. Gidney, arXiv:2505.15917 (2025)
+H. Koh et al., arXiv:2611.34889 (2026)
+S. Pedalino et al., Nature 649, 866 (2026)
+A. Javadi-Abhari et al., arXiv:2510.09520 (2025)
+
+البرنامج يرمي الأخطاء ويجمع السعات، ثمّ نقارن نتيجته بالمعادلات. وأعداد التجارب والتقديرات من الأوراق نفسها. والأجهزة في المشاهد مرسومة، وليست صورًا.
+
+الموسيقى: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#الحوسبة_الكمية #كيوبت #فيزياء_الكم
+
+=== EN ===
+We wrote a program that breaks a real code, and there is no machine that can run it. What is missing? Only the number of qubits? Four questions that nobody can answer yet: which qubit? Which rare events have we not seen? What is the smallest number that is enough? And where is the problem that people care about?
+
+The file of the lecture, with the proofs, the simulation programs and the problems with solutions: https://fisabilalilm.com/quantum-computing/32/
+
+This is the thirty-second and last lecture of a full course on quantum computing in standard Arabic with English captions, from one photon to the edge of research. Every word is explained where it first appears, and every equation with its physical meaning: correlated errors, the error floor, low-density parity-check codes, decoded quantum interferometry, and collapse models.
+
+What you need: Lectures 12, 24, 26, 27 and 31.
+
+Chapters:
+{CHAPTERS_EN}
+
+Papers:
+Google Quantum AI, Nature 638, 920 (2025)
+A. C. Hughes et al., arXiv:2510.17286 (2025)
+A. Ransford et al., arXiv:2511.05465 (2025)
+D. Bluvstein et al., arXiv:2506.20661 (2025)
+H. J. Manetsch et al., Nature 647, 60 (2025)
+M. McEwen et al., Phys. Rev. Lett. 133, 240601 (2024)
+V. D. Kurilovich et al., arXiv:2506.18228 (2025)
+H. D. Pinckney et al., arXiv:2603.13460 (2026)
+S. Bravyi et al., Nature 627, 778 (2024)
+S. Bravyi, D. Poulin, B. Terhal, Phys. Rev. Lett. 104, 050503 (2010)
+G. Liu et al., arXiv:2612.22522 (2026)
+P. Panteleev, G. Kalachev, STOC 2022, 375
+R. Babbush et al., PRX Quantum 2, 010103 (2021)
+S. P. Jordan et al., Nature 646, 831 (2025)
+T. Khattar et al., arXiv:2510.10967
+C. Gidney, arXiv:2505.15917 (2025)
+H. Koh et al., arXiv:2611.34889 (2026)
+S. Pedalino et al., Nature 649, 866 (2026)
+A. Javadi-Abhari et al., arXiv:2510.09520 (2025)
+
+The program throws the errors and adds the amplitudes, and we compare its result with the formulas afterwards. The numbers of the experiments and of the estimates are the numbers of the papers. The devices in the scenes are drawn, they are not pictures.
+
+Music: Kevin MacLeod (incompetech.com), "Long Note Two", "Dreams Become Real", licensed under Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+
+#quantumcomputing #qubit #quantumphysics

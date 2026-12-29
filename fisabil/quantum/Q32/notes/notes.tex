@@ -1,0 +1,336 @@
+% notes.tex: written notes of Lecture 32 (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/questions.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الحوسبة الكمّيّة، المحاضرة 32}}\fancyhead[L]{\small\textarabic{أسئلة بلا حلّ}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\newcommand{\lcm}{\operatorname{lcm}}\newcommand{\md}[1]{\ (\mathrm{mod}\ #1)}
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries أسئلة بلا حلّ}\\[7pt]{\large الحوسبة الكمّيّة (\en{Quantum computing})، المحاضرة 32: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+بدأنا الطريق بفوتون واحد ومسارين. ووصلنا في المحاضرة 31 إلى برنامج يكسر شفرة حقيقيّة، لكن لا توجد آلة تنفّذه. في هذه المحاضرة الأخيرة نختار أربعة أسئلة مفتوحة (\en{open questions}). في كلّ سؤال نبرهن ما يمكن برهانه، ونحسب ما يمكن حسابه، ثمّ نقول بوضوح أين تقف المعرفة.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.1cm}>{\raggedleft\arraybackslash}p{6.9cm}>{\raggedleft\arraybackslash}p{3.5cm}@{}}\toprule
+& السؤال & ما نعرفه & ما لا نعرفه\\\midrule
+0 & ما الذي ينقصنا؟ & نحتاج نحو $100\,000$ كيوبت، والموجود نحو $100$ & هل العدد وحده يكفي؟\\
+1 & أيّ كيوبت؟ & لكلّ نوع ميزة: السرعة أو الدقّة أو العدد & هل تجتمع في آلة واحدة؟\\
+2 & هل تبقى الحماية في آلة كبيرة؟ & الأخطاء المترابطة تصنع أرضيّة (المبرهنة \ref{thm:floor}) & ما الأحداث التي لم نرها؟\\
+3 & هل توجد شفرة تحمل أكثر؟ & نعم (المبرهنة \ref{thm:k})، وثمنها أسلاك طويلة (المبرهنة \ref{thm:bpt}) & ما أقلّ عدد يكفي؟\\
+4 & ماذا نحسب بالآلة؟ & الجذر لا يكفي، والتداخل يحلّ مسائل خاصّة (المبرهنة \ref{thm:dqi}) & أين المسألة التي تهمّ الناس؟\\
+5 & هل تصمد ميكانيكا الكمّ؟ & نجحت في كلّ تجربة حتّى اليوم & هل تصمد في آلة كبيرة؟\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: المثبّتات (المحاضرة 25)، واللوح (المحاضرة 26)، ومبرهنة العتبة (المحاضرة 27)، والأمانة (المحاضرة 12).
+
+\textbf{الرموز.} $n$ عدد كيوبتات الشفرة، و$k$ عدد الكيوبتات المنطقيّة التي تحملها، و$d$ مسافتها: عدد الكيوبتات في أصغر خطأ يغيّر المعلومة ولا يراه أيّ فحص. وفي القسم \ref{sec:floor} نحمي بتًّا واحدًا بنسخ، و$d$ عدد النسخ، و$p$ احتمال خطأ النسخة، و$g$ احتمال الحدث النادر في الجولة، و$r$ عدد النسخ التي يصيبها. وفي القسم \ref{sec:what} نبدأ رموزًا جديدة، ونعرّفها هناك. و$S(A)$ إنتروبيا المنطقة $A$.
+
+\section{لغز: برنامج بلا آلة}\label{sec:puzzle}
+\want{أن نفصل بين نقص العدد ونقص المعرفة.}
+حساب المحاضرة 31 يحتاج في أحدث التقديرات إلى نحو $100\,000$ كيوبت. والرقاقات التي نجحت عليها الألواح المحميّة فيها نحو $100$ كيوبت \cite{willow2025}. قد نظنّ أنّ ما ينقصنا هو المصنع فقط. لكنّ أربعة أسئلة لا يعرف أحد حلّها، وكلّ منها قد يغيّر الطريق كلّه.
+
+\section{السؤال الأوّل: أيّ كيوبت؟}\label{sec:which}
+\want{أن نقارن آلات اليوم بأعداد من الأبحاث نفسها.}
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{3.6cm}ccc@{}}\toprule
+النوع & خطأ بوّابة الكيوبتين & زمن & عدد\\\midrule
+ترانزمون \cite{willow2025} & نحو $4\times10^{-3}$ & $1.1\ \mu\mathrm{s}$ (جولة) & $105$\\
+أيونات، أفضل بوّابة \cite{hughes2025} & $8.4\times10^{-5}$ & $226\ \mu\mathrm{s}$ (بوّابة) & $2$\\
+أيونات، آلة \en{Helios} \cite{helios2025} & $7.9\times10^{-4}$ & $55\ \mathrm{ms}$ (طبقة) & $98$\\
+ذرّات متعادلة \cite{bluvstein2025,manetsch2025} & $5\times10^{-3}$ & نحو $4\ \mathrm{ms}$ (جولة) & أكثر من $6000$\\\bottomrule
+\end{tabular}\end{center}
+العدد $6000$ ذرّة من تجربة أمسكت الذرّات وحفظت حالاتها، ولم تنفّذ عليها حسابًا كاملًا. وأعمدة الجدول من تجارب مختلفة، فلا نجمعها في آلة واحدة.
+
+\textbf{الزمن.} حساب من $10^{10}$ جولة يحتاج إلى
+\[10^{10}\times1.1\,\mu\text{s}\approx3\ \text{h},\qquad10^{10}\times4\,\text{ms}=4\times10^7\ \text{s}\approx1.3\ \text{years}.\]
+لكنّ المقارنة بهذا العدد وحده ظالمة. الذرّات والأيونات تنتقل، فيلتقي أيّ اثنين منها. فتستطيع شفرة أكثف (القسم \ref{sec:dense}) وبوّابات مستعرضة، ويقلّ عدد الجولات.
+\mean{القاعدة واحدة في كلّ الآلات. الكيوبت الضعيف الاتّصال بما حوله يحفظ حالته طويلًا، ونحن أيضًا جزء ممّا حوله، فتصير بوّاباته بطيئة. والقويّ الاتّصال سريع، ويسمع الضجيج أيضًا.}
+
+\textbf{فكرة رابعة: الكيوبت الطوبولوجيّ} (\en{topological qubit}). نوزّع المعلومة بين طرفين بعيدين في مادّة خاصّة، فلا يصل إليها ضجيج يعمل في مكان واحد. الفكرة واضحة، لكنّ الدليل التجريبيّ على وجود هذه الحالات في الأسلاك ما زال موضع خلاف.
+\nextstep{نفترض أنّنا اخترنا الكيوبت، وبنينا آلة كبيرة. فهل تعمل الحماية كما نتوقّع؟}
+
+\section{السؤال الثاني: أحداث نادرة وكبيرة}\label{sec:floor}
+\want{خطأ الحماية إذا أصاب حدث واحد كيوبتات كثيرة معًا.}
+مبرهنة العتبة (المحاضرة 27) تفترض أنّ الأخطاء صغيرة وشبه مستقلّة. لكنّ جسيمًا من الأشعّة الكونيّة (\en{cosmic rays}) يترك طاقة في الرقاقة، فتنكسر أزواج كوبر حوله، وتخطئ كيوبتات كثيرة معًا. هذه أخطاء مترابطة (\en{correlated errors}).
+
+نختبر الأثر بأبسط حماية: بتّ واحد في $d$ نسخ، و$d$ عدد فرديّ، ونأخذ بالأغلبيّة. إذا كانت الأخطاء مستقلّة، فاحتمال أن تخطئ الأغلبيّة
+\begin{equation}
+M_d=\sum_{j>d/2}\binom dj p^j(1-p)^{d-j}\;\leq\;\bigl(4p(1-p)\bigr)^{d/2}.\label{eq:maj}
+\end{equation}
+الجزء $\binom djp^j(1-p)^{d-j}$ احتمال أن تخطئ $j$ نسخ بالضبط. والحدّ الأعلى يأتي من أنّ $p^j(1-p)^{d-j}\leq\bigl(p(1-p)\bigr)^{d/2}$ حين تكون $j>d/2$ و$p<\frac12$، ومن أنّ مجموع المعاملات لا يزيد على $2^d$. فالخطأ ينزل نزولًا أسّيًّا مع عدد النسخ.
+
+\begin{thm}[أرضيّة الخطأ، \en{error floor}]\label{thm:floor}
+في كلّ جولة يقع، باحتمال $g$، حدث يجعل $r$ نسخ عشوائيّة. فخطأ الأغلبيّة هو $P_d=(1-g)M_d+g\,W_d$، حيث $W_d$ خطأ الأغلبيّة إذا وقع الحدث.
+\begin{enumerate}[leftmargin=*,label=(\arabic*)]
+\item إذا أصاب الحدث كلّ النسخ ($r=d$)، فإنّ $W_d=\frac12$، و$P_d\to\frac g2$ حين يكبر $d$.
+\item إذا كان $r$ عددًا ثابتًا، فإنّ $W_d\leq(2p)^{-r}M_d$ حين $p\leq\frac12$، فيعود الخطأ إلى النزول الأسّيّ.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(1) كلّ نسخة صحيحة باحتمال $\frac12$. إذا بدّلنا كلّ صحيحة بخاطئة وكلّ خاطئة بصحيحة، بقي الاحتمال كما هو، وانقلبت الأغلبيّة. فاحتمال أغلبيّة خاطئة يساوي احتمال أغلبيّة صحيحة، ومجموعهما $1$ لأنّ $d$ عدد فرديّ. و$M_d\to0$، فيبقى $\frac g2$.
+
+(2) نقارن احتمال كلّ نمط من الأخطاء في الحالتين. النسخ خارج الحدث لا تتغيّر. وداخله يصير احتمال كلّ نسخة $\frac12$، وكان $p$ أو $1-p$، وكلاهما لا يقلّ عن $p$. فاحتمال النمط يكبر على الأكثر $\left(\frac1{2p}\right)^r$ مرّة. نجمع على كلّ الأنماط ذات الأغلبيّة الخاطئة، فنجد $W_d\leq(2p)^{-r}M_d$. و$r$ ثابت، فالمضروب ثابت، و$M_d$ ينزل أسّيًّا.
+\end{proof}
+\mean{التكبير يشتري الحماية من الأخطاء المستقلّة فقط. حدث واحد أكبر من الشفرة لا يهمّه كم نسخة كتبنا، ولذلك لا يظهر $d$ في $\frac g2$. أمّا الحدث المحدود فتتحمّله شفرة أكبر منه.}
+
+\fig{.50}{floor}{(\en{a}) خطأ الأغلبيّة $P_d$ مع عدد النسخ $d$، و$p=0.05$ و$g=10^{-3}$: بلا حدث، ومع حدث يصيب $r=9$ نسخ، ومع حدث يصيب الكلّ. النقاط من البرنامج، والخطوط من \eqref{eq:maj} والمبرهنة \ref{thm:floor}، والخطّ المتقطّع $g/2$. (\en{b}) نسبة المحاولات التي تضيع فيها معلومة، مع نسبة الكيوبتات الضائعة $E$: اثنا عشر كيوبتًا منطقيًّا في شفرة واحدة، أو في اثني عشر لوحًا.}{fig:floor}
+\textbf{مقارنة بالبرنامج.} البرنامج لا يستعمل المعادلة: يرمي أخطاء عشوائيّة في ستّة ملايين جولة من كلّ نوع، ويعدّ. مع $13$ نسخة وحدث يصيب $9$، يعطي القانون $1.25\times10^{-4}$، ويجد البرنامج $1.23\times10^{-4}$. ومع حدث يصيب الكلّ يقف الاثنان عند $5\times10^{-4}$ (الشكل \ref{fig:floor}(\en{a})).
+
+\textbf{على الرقاقات.} في رقاقات غوغل الأولى كان الحدث يأتي نحو مرّة كلّ عشر ثوان. ثمّ غيّروا فجوة الموصليّة الفائقة على جانبي الوصلة، فلم تعد الأزواج المكسورة تعبرها بسهولة \cite{mcewen2024}. وعلى رقاقة ويلو وصلت شفرة التكرار إلى أرضيّة نحو $10^{-10}$ في الجولة، من أحداث تأتي نحو مرّة في الساعة \cite{willow2025}، ثمّ دُرست هذه الأحداث وحدها \cite{kurilovich2025}. وفي ديسمبر 2026 وضع باحثون مصدرًا مشعًّا قرب رقاقات مشابهة، ورأوا أخطاء مترابطة في المكان والزمن. والنتيجة تؤيّد أنّ الأشعّة الكونيّة سبب كبير \cite{pinckney2026}.
+\nextstep{الحماية تكلّف كيوبتات كثيرة. هل نستطيع أن نحمي أكثر بالعدد نفسه؟}
+
+\section{السؤال الثالث: شفرة تحمل أكثر}\label{sec:dense}
+\want{عدد الكيوبتات المنطقيّة $k$ من فحوص الشفرة، وحدّه إذا كانت الأسلاك قصيرة.}
+نكتب كلّ فحص سطرًا من $0$ و$1$: الواحد حيث يلمس الفحص كيوبتًا. فحوص $X$ تعطي المصفوفة $H_X$، وفحوص $Z$ تعطي $H_Z$. والحساب كلّه بقاعدة $1+1=0$. والفحوص تتبادل إذا اشترك كلّ فحص $X$ مع كلّ فحص $Z$ في عدد زوجيّ من الكيوبتات، أي $H_XH_Z^{\mathsf T}=0$.
+\begin{thm}[كم تحمل الشفرة؟]\label{thm:k}
+$k=n-\operatorname{rank}H_X-\operatorname{rank}H_Z$، والرتبة عدد الأسطر المستقلّة.
+\end{thm}
+\begin{proof}
+الحالات كلّها فضاء بعده $2^n$. كلّ فحص مستقلّ يقسم الفضاء نصفين متساويين: نتيجته $+1$ أو $-1$. ونبرهن التساوي: حاصل ضرب أيّ مجموعة غير فارغة من الفحوص المستقلّة مصفوفة باولي غير الوحدة، وأثرها (\en{trace}) صفر. والإسقاط على الحالات التي تعطي $+1$ لكلّ الفحوص المستقلّة $S_1,\dots,S_m$ هو $\prod_i\frac{1+S_i}2$. وعندما نفكّ الأقواس يبقى حدّ واحد أثره غير صفر، وهو $2^{-m}I$. فبعد الفضاء المحميّ $2^{n-m}$، أي $k=n-m$ كيوبتًا.
+\end{proof}
+\textbf{شفرة 2024} \cite{bravyi2024}. نرتّب $72$ خليّة في حلقة من $12$ في حلقة من $6$، وفي كلّ خليّة كيوبتان. و$x$ إزاحة بخطوة في الحلقة الأولى، و$y$ في الثانية. والفحوص:
+\begin{equation}
+A=x^3+y+y^2,\quad B=y^3+x+x^2,\qquad H_X=(A\,|\,B),\quad H_Z=(B^{\mathsf T}\,|\,A^{\mathsf T}).\label{eq:bb}
+\end{equation}
+الإزاحات تتبادل، فيكون $H_XH_Z^{\mathsf T}=AB+BA=2AB=0$. كلّ فحص يلمس ستّة كيوبتات: ثلاثة من $A$ وثلاثة من $B$. فهذه من عائلة شفرات التكافؤ قليلة الكثافة (\en{low-density parity-check codes})، لأنّ عدد الآحاد في كلّ سطر يبقى صغيرًا مهما كبرت الشفرة. بنى البرنامج المصفوفتين، ووجد رتبة كلّ منهما $66$، فيكون $k=144-132=12$. ثمّ بحث بحثًا عشوائيًّا عن أصغر خطأ يغيّر المعلومة، فوجد خطأ على $12$ كيوبتًا، ولم يجد أصغر منه. هذا يعطي $d\leq12$، والورقة تبرهن $d=12$.
+
+\fig{.92}{sketch1}{الكيوبتات الـ$144$ على ورقة من $12\times6$ خليّة، حوافّها المتقابلة متّصلة. الخطوط: كيوبتات فحصين من نوع $X$. والنقاط الحمراء: خطأ على $12$ كيوبتًا وجده البرنامج، لا يراه أيّ فحص ويغيّر المعلومة.}{fig:sheet}
+
+\begin{thm}[برافي وبولان وتيرهال \cite{bravyi2010}]\label{thm:bpt}
+إذا وُضعت الكيوبتات على سطح مستوٍ بكثافة محدودة، وكان كلّ فحص داخل قرص نصف قطره ثابت، فإنّ
+\begin{equation}
+\frac{k\,d^2}{n}\leq c,\label{eq:bpt}
+\end{equation}
+و$c$ عدد ثابت لا يعتمد على $n$ و$k$ و$d$.
+\end{thm}
+\begin{proof}
+\emph{الخطوة الأولى: كلّ ثلاث مناطق.} نقسم الكيوبتات ثلاث مناطق $A$ و$B$ و$C$. نقول إنّ المنطقة قابلة للإصلاح إذا أمكن أن نستعيد المعلومة بعد ضياعها كلّها. فإذا كانت $A$ قابلة للإصلاح فهي لا تعرف شيئًا عن المعلومة (المحاضرة 24). نجعل الكيوبتات المنطقيّة متشابكة تشابكًا تامًّا مع $k$ كيوبتات خارجيّة نسمّيها $R$، فيكون $S(R)=k$. و«لا تعرف شيئًا» تعني $S(AR)=S(A)+k$. والحالة الكلّيّة نقيّة، فإنتروبيا كلّ جزء تساوي إنتروبيا الباقي: $S(AR)=S(BC)$. فنجد
+\[S(A)+k=S(BC)\leq S(B)+S(C),\qquad S(B)+k=S(AC)\leq S(A)+S(C),\]
+والسطر الثاني إذا كانت $B$ أيضًا قابلة للإصلاح. نجمع السطرين، فتُحذف $S(A)$ و$S(B)$، ويبقى
+\begin{equation}
+k\leq S(C)\leq|C|.\label{eq:holo}
+\end{equation}
+
+\emph{الخطوة الثانية: نختار المناطق.} نقسم السطح مربّعات ضلعها $\ell$ (الشكل \ref{fig:abc}). المنطقة $C$ أقراص صغيرة عند الرؤوس، و$B$ شرائط على الأضلاع بين الأقراص، و$A$ ما يبقى داخل المربّعات. ونأخذ عرض الشرائط والأقراص ثابتًا، وأكبر من قطر الفحص، فلا يلمس فحص واحد قطعتين مختلفتين من $A$، ولا قطعتين من $B$. فإذا كانت كلّ قطعة قابلة للإصلاح، فالمنطقة كلّها قابلة للإصلاح. والسبب: خذ خطأ على المنطقة لا يراه أيّ فحص. كلّ فحص يلمس قطعة واحدة على الأكثر، فجزء الخطأ في كلّ قطعة لا يراه أيّ فحص أيضًا. والقطعة قابلة للإصلاح، فهذا الجزء لا يغيّر المعلومة، ولا يغيّرها حاصل ضرب الأجزاء.
+
+كلّ قطعة من $B$ فيها من رتبة $\ell$ كيوبتًا، فهي قابلة للإصلاح إذا كان عددها أصغر من $d$. وقطعة $A$ فيها من رتبة $\ell^2$ كيوبتًا. وهنا نستعير خطوة من الورقة الأصليّة بلا برهان: مع الفحوص المتجاورة يكفي أن يكون عدد الكيوبتات على \emph{حافّة} القطعة أصغر من $d$. فنأخذ $\ell=a\,d$، و$a$ عدد صغير ثابت. وعدد الرؤوس من رتبة $n/\ell^2$، وفي كلّ قرص عدد ثابت من الكيوبتات. فيكون $|C|\leq c\,n/d^2$، و\eqref{eq:holo} تعطي \eqref{eq:bpt}.
+\end{proof}
+\fig{.40}{sketch2}{المناطق الثلاث في البرهان. ضلع المربّع من رتبة $d$. المعلومة كلّها «تمرّ» من $C$، وعدد كيوبتاتها من رتبة $n/d^2$.}{fig:abc}
+\mean{رقعة أصغر من المسافة لا تعرف شيئًا عن المعلومة. ومع أسلاك قصيرة تحتاج كلّ معلومة إلى رقعة مساحتها من رتبة $d^2$ لا تتقاسمها مع غيرها. الأسلاك الطويلة تكسر شرط المبرهنة، فتتقاسم المعلومات المكان نفسه.}
+
+للّوح $k=1$ و$n=d^2$، فالعدد $1$. وللشفرة الجديدة $\frac{12\times12^2}{144}=12$. وأكبر أخواتها، وفيها $288$ كيوبتًا ومسافتها $18$، تعطي $13.5$. والعدد $12$ لا يخالف المبرهنة، لأنّ $c$ غير معروف بالضبط، لكنّ الأسلاك الطويلة موجودة فعلًا: في كلّ فحص كيوبتان بينهما $6$ خطوات على الورقة.
+
+\textbf{اختبار آخر: كيوبتات تضيع.} نحفظ $12$ كيوبتًا منطقيًّا بطريقتين، ونضيّع كلّ كيوبت باحتمال $E$. كيف نعرف أنّ المعلومة ضاعت؟ مجموعة ضائعة $L$ قاتلة إذا وُجد خطأ يغيّر المعلومة وكلّه داخل $L$. الأخطاء من $Z$ داخل $L$ التي لا يراها أيّ فحص $X$ عددها $2^a$، حيث $a=|L|-\operatorname{rank}(H_X|_L)$. ومنها ما هو حاصل فحوص، وهذا لا يغيّر شيئًا، وعددها $2^b$، حيث $b=\operatorname{rank}H_Z-\operatorname{rank}(H_Z|_{\text{خارج }L})$. فالمجموعة قاتلة إذا كان $a>b$، ونفحص النوع الآخر بتبديل $X$ و$Z$. ومع $E=0.3$ تخسر الألواح الاثنا عشر ($192$ كيوبتًا) في $92\%$ من المحاولات، والشفرة الجديدة ($144$ كيوبتًا) في $1\%$ (الشكل \ref{fig:floor}(\en{b})).
+
+\textbf{التجربة.} في ديسمبر 2026 نُشرت أولى البوّابات على شفرة صغيرة من هذه العائلة: $36$ كيوبتًا تحمل $4$ كيوبتات منطقيّة، والخطأ $5.8\%$ لكلّ كيوبت منطقيّ في كلّ جولة \cite{liu2026}. فالفكرة تعمل، والخطأ ما زال كبيرًا. ومن جهة النظريّة برهن بانتيليف وكالاتشيف وجود شفرات قليلة الكثافة يكبر فيها $k$ و$d$ معًا بنسبة ثابتة من $n$ \cite{panteleev2022}. وفي هذه الشفرات يكبر $kd^2/n$ بلا حدّ، فلا يمكن أن تكون أسلاكها قصيرة.
+\nextstep{إذا بنينا الآلة، فماذا نحسب بها؟}
+
+\section{السؤال الرابع: ماذا نحسب؟}\label{sec:what}
+\want{متى يكفي الربح لنسبق الحاسوب العاديّ؟}
+\textbf{الجذر التربيعيّ لا يكفي.} مسألة تحتاج $N$ خطوة على حاسوب عاديّ، وزمن خطوته $t_c$، وعندنا $m$ معالجًا يعملون معًا. والآلة الكمّيّة تحتاج $\sqrt N$ خطوة، وزمن خطوتها المحميّة $t_q$. تسبق الآلة الكمّيّة حين $\sqrt N\,t_q<N\,t_c/m$، أي حين $\sqrt N>m\,t_q/t_c$. فأقصر زمن تعمله قبل أن تسبق هو
+\begin{equation}
+T^*=\sqrt{N^*}\;t_q=m\,\frac{t_q^2}{t_c}.\label{eq:cross}
+\end{equation}
+حسبت مجموعة من غوغل عام 2021 مثالًا بأعداد معقولة، فوجدت $T^*=2.4$ ساعة ضدّ معالج واحد \cite{babbush2021}. والمعادلة تقول إنّ الزمن يتناسب مع $m$. فضدّ مليون معالج: $2.4\times10^6$ ساعة، أي نحو $280$ عامًا. ومع ربح أكبر، $N^{1/4}$ مثلًا، ينزل الزمن في المثال نفسه، وضدّ مليون معالج، إلى نحو دقيقتين (المسألة 6).
+\mean{زمن الخطوة المحميّة يظهر مربّعًا. فالآلة البطيئة تدفع مرّتين: مرّة لأنّ كلّ خطوة أبطأ، ومرّة لأنّها تحتاج مسألة أكبر كي تسبق.}
+
+\textbf{فكرة 2024: التداخل الكمّيّ بفكّ الشفرة} (\en{decoded quantum interferometry}) \cite{jordan2025}. نبدأ رموزًا جديدة. $q$ عدد أوّليّ، والحساب كلّه بباقي القسمة على $q$. نبحث عن كثيرة حدود (\en{polynomial}) $x(t)=x_0+x_1t+\cdots+x_{n-1}t^{n-1}$، والمعاملات $x_0,\dots,x_{n-1}$ هي الحلّ $x$ الذي نبحث عنه. وعندنا $m$ نقطة $t_1,\dots,t_m$. وفي كلّ نقطة $r$ قيم مسموحة من $q$. والدرجة $s(x)$ عدد النقاط التي تمرّ فيها $x(t)$ بقيمة مسموحة. نريد $x$ درجته كبيرة. مثالنا: $q=11$ و$n=6$ و$m=10$ و$r=5$.
+
+لكلّ نقطة $i$ نكتب دالّة موجبة إذا تحقّق الشرط، وسالبة إذا لم يتحقّق:
+\begin{equation}
+h_i(x)=\frac{\mathbf 1_i(x)-r/q}{\sqrt{\frac rq\left(1-\frac rq\right)}},\label{eq:h}
+\end{equation}
+حيث $\mathbf 1_i(x)=1$ إذا تحقّق الشرط و$0$ إذا لم يتحقّق. القسمة تجعل متوسّطها على كلّ الحلول $0$، ومتوسّط مربّعها $1$. ثمّ نجمع حواصل ضرب $k$ شروط مختلفة:
+\begin{equation}
+u_k(x)=\binom mk^{-1/2}\sum_{|K|=k}\ \prod_{i\in K}h_i(x),\qquad\ket\Psi=\frac1{\sqrt{q^n}}\sum_x\Bigl(\sum_{k=0}^{\ell}w_k\,u_k(x)\Bigr)\ket x,\quad\sum_kw_k^2=1.\label{eq:state}
+\end{equation}
+$K$ مجموعة من $k$ نقاط، و$\ell$ أكبر عدد من الموجات نضربها معًا، و$w_k$ أوزان نختارها.
+\begin{thm}[كم نربح؟]\label{thm:dqi}
+إذا كان $2\ell+1\leq n$، فمتوسّط الدرجة عندما نقيس $\ket\Psi$
+\begin{equation}
+\langle s\rangle=\frac{mr}q+\frac{\sqrt{r(q-r)}}q\;w^{\mathsf T}\!A\,w,\label{eq:mean}
+\end{equation}
+و$A$ مصفوفة أسطرها من $0$ إلى $\ell$، على قطرها $A_{kk}=k\,\dfrac{q-2r}{\sqrt{r(q-r)}}$، وبجانب القطر $A_{k,k-1}=A_{k-1,k}=\sqrt{k(m-k+1)}$، والباقي أصفار. وأفضل أوزان هي المتّجه الذاتيّ لأكبر قيمة ذاتيّة.
+\end{thm}
+\begin{proof}
+نختار $x$ عشوائيًّا من كلّ الحلول، ونرمز للمتوسّط بـ$\mathbb E$. قيم كثيرة الحدود في أيّ $n$ نقاط مختلفة مستقلّة، وكلّ قيمة متساوية الاحتمال، لأنّ كلّ $n$ قيم تحدّد كثيرة حدود واحدة بالضبط. فأيّ $n$ من الدوالّ $h_i$ مستقلّة، ومتوسّط كلّ منها $0$ ومتوسّط مربّعها $1$.
+
+\emph{التعامد.} في $\mathbb E[u_ku_{k'}]$ نضرب مجموعتين $K$ و$K'$، وفيهما على الأكثر $2\ell$ نقطة. إذا كانت نقطة في واحدة فقط، ظهر $\mathbb E[h_i]=0$. فلا يبقى إلّا $K=K'$، والنتيجة $1$ إذا $k=k'$ و$0$ في غير ذلك. فالحالة $\ket\Psi$ طولها $1$.
+
+\emph{الدرجة.} من \eqref{eq:h}: $s=\frac{mr}q+\frac{\sqrt{r(q-r)}}q\sum_ih_i$. فنحتاج إلى $\mathbb E[u_kh_iu_{k'}]$ مجموعًا على $i$، وفيه على الأكثر $2\ell+1\leq n$ نقطة، فكلّها مستقلّة. ولا يبقى إلّا نوعان. الأوّل: $K=K'\cup\{i\}$. لكلّ $K$ من $k$ نقاط $k$ اختيارات لـ$i$، فالمجموع
+\[\frac{k\binom mk}{\sqrt{\binom mk\binom m{k-1}}}=k\sqrt{\frac{m-k+1}k}=\sqrt{k(m-k+1)}.\]
+والثاني: $K=K'$ و$i$ فيها. لكلّ $K$ يوجد $k$ اختيارات، وكلّ منها يعطي $\mathbb E[h_i^3]$. و$\mathbf 1_i$ تساوي $1$ باحتمال $r/q$، فنحسب مباشرة $\mathbb E[h_i^3]=\frac{q-2r}{\sqrt{r(q-r)}}$. وهذا قطر $A$. والمقدار $w^{\mathsf T}Aw$، مع $|w|=1$، أكبره أكبر قيمة ذاتيّة.
+\end{proof}
+\textbf{وأين تصحيح الأخطاء؟} الدارة تبدأ بتراكب من المجموعات $K$ في كيوبتات مساعدة، ثمّ تكتب الموجة التي تقابلها. وتحويل فورييه لحاصل ضرب $k$ من الدوالّ $h_i$ يقع على متّجهات من الشكل $\sum_{i\in K}y_i\,(1,t_i,\dots,t_i^{n-1})$، حيث $y_i\neq0$. الكيوبتات المساعدة تعرف $K$ و$y$، وهذا أثر يمحو التداخل. فيجب أن نستنتج $K$ و$y$ من المتّجه نفسه، ثمّ نمحوهما. و$y$ «خطأ» أصاب $k$ مواقع، والمتّجه «متلازمته» في شفرة مسافتها $n+1$. فالاستنتاج ممكن بنتيجة واحدة حين $2\ell<n+1$ (المحاضرة 24). وفي مثالنا $\ell\leq3$.
+
+\textbf{مقارنة بالبرنامج.} حسب البرنامج كلّ السعات، وعددها $11^6=1\,771\,561$، خطوة خطوة، بلا المعادلة \eqref{eq:mean}، ولم تقع موجتان مختلفتان على متّجه واحد.
+\begin{center}\begin{tabular}{@{}rcccc@{}}\toprule
+$\ell$ & $0$ & $1$ & $2$ & $3$\\\midrule
+البرنامج & $4.545$ & $6.166$ & $7.286$ & $8.126$\\
+المعادلة \eqref{eq:mean} & $4.545$ & $6.166$ & $7.286$ & $8.124$\\\bottomrule
+\end{tabular}\end{center}
+الاختلاف الصغير عند $\ell=3$ حقيقيّ، وله سبب: $2\ell+1=7$ أكبر من $n=6$. فالمحو ما زال ممكنًا، لكنّ سبع قيم لكثيرة حدود من ستّة معاملات ليست مستقلّة، فتظهر حدود صغيرة لا تحسبها المبرهنة. والطريقة العاديّة تمرّ بستّ نقاط نختارها، وتترك الأربع الباقية للحظّ: $6+4\times\frac5{11}=7.82$. فمع $\ell=3$ سبق التداخل الطريقة العاديّة (الشكل \ref{fig:dqi}).
+\fig{.50}{dqi}{(\en{a}) متوسّط الدرجة $\langle s\rangle$ مع أكبر عدد موجات $\ell$: النقاط من البرنامج، والخطّ من \eqref{eq:mean}، والخطّ المتقطّع الطريقة العاديّة. (\en{b}) احتمال كلّ درجة $s$: بالاختيار العشوائيّ، وبعد قياس $\ket\Psi$ مع $\ell=3$.}{fig:dqi}
+\mean{كلّما صحّحنا أخطاء أكثر، جمعنا موجات أكثر، فصار نمط التداخل أدقّ. وإذا لم نمحُ الأثر عاد المتوسّط إلى $4.545$ كالاختيار العشوائيّ.}
+
+\textbf{ماذا نعرف، وماذا لا نعرف؟} المثال الصغير يحلّه أيّ حاسوب. أمّا للمسائل الكبيرة من هذا النوع فلا نعرف طريقة عاديّة سريعة تصل إلى الدرجة نفسها. هذا ليس برهانًا على أنّها غير موجودة. وتقدير 2026 يحتاج إلى نحو $6$ ملايين بوّابة توفولي \cite{khattar2025}، وكسر \en{RSA-2048} يحتاج إلى نحو $6.5$ مليار \cite{gidney2025}. وفي المسائل التي تهمّ الناس مباشرة المنافسة أصعب: مقارنة من نوفمبر 2026 على سبعة جزيئات وجدت الحساب العاديّ أرخص في ستّة منها \cite{koh2026}.
+\nextstep{وسؤال أخير أعمق من الهندسة: هل القواعد نفسها صحيحة في آلة كبيرة؟}
+
+\section{هل تصمد ميكانيكا الكمّ؟}\label{sec:qm}
+\want{أن نعرف ما الذي اختبرناه حتّى اليوم.}
+حالة $300$ كيوبت جدول من $2^{300}\approx2\times10^{90}$ سعة، وهذا أكبر من عدد الذرّات في الكون المرئيّ، ونحو $10^{80}$. لم يختبر أحد هذه القواعد على حالة بهذا الحجم. فماذا اختبرنا؟
+
+\textbf{كتلة كبيرة.} في 2026 نشرت مجموعة فيينّا تداخل حبيبات من الصوديوم، في كلّ منها أكثر من $7000$ ذرّة \cite{pedalino2026}. النتيجة تتّفق مع معادلة شرودنغر، وتستبعد جزءًا من نماذج الانهيار (\en{collapse models})، وهي نماذج ينهار فيها التراكب الكبير وحده.
+
+\textbf{عدد كبير.} جهّز باحثون من \en{IBM} حالة $\ket G=\frac{\ket{0\cdots0}+\ket{1\cdots1}}{\sqrt2}$ من $120$ كيوبتًا بأمانة $0.56$ \cite{javadi2025}. ولماذا يكفي أن تكون الأمانة أكبر من النصف؟
+\begin{thm}[النصف حدّ التشابك الكلّيّ]\label{thm:half}
+إذا أمكن أن نقسم الكيوبتات مجموعتين بلا تشابك بينهما، في كلّ حالة من خليط $\rho$، فأمانته مع $\ket G$ لا تتجاوز $\frac12$.
+\end{thm}
+\begin{proof}
+يكفي أن نبرهن ذلك لحالة نقيّة $\ket a\ket b$، لأنّ أمانة الخليط متوسّط. نكتب $a_0,a_1$ لسعتي $\ket{0\cdots0}$ و$\ket{1\cdots1}$ في $\ket a$، ومثلهما $b_0,b_1$ في $\ket b$. فالأمانة $\frac12|a_0b_0+a_1b_1|^2$. ومن متباينة كوشي وشفارتز:
+\[|a_0b_0+a_1b_1|^2\leq\left(|a_0|^2+|a_1|^2\right)\left(|b_0|^2+|b_1|^2\right)\leq1.\qedhere\]
+\end{proof}
+\textbf{ما يبقى مفتوحًا.} فكّ الترابط (المحاضرة 12) يفسّر لماذا يختفي التداخل. لكنّه لا يقول لماذا تظهر هذه النتيجة بالذات ولا تظهر الأخرى. بعض الفيزيائيّين لا يرى نقصًا في النظريّة، وبعضهم يقترح نماذج الانهيار، وهذه يمكن اختبارها.
+\mean{الحاسوب الكمّيّ آلة حساب، وهو أيضًا أكبر اختبار لميكانيكا الكمّ. إذا نجح حسبنا به. وإذا زاد خطؤه على كلّ ضجيج نعرفه، فقد نكون وجدنا فيزياء جديدة.}
+
+\section{الطريق كلّه في أربع أفكار}\label{sec:road}
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{5.2cm}>{\raggedleft\arraybackslash}p{9.6cm}@{}}\toprule
+الفكرة & ما جاء منها\\\midrule
+السعات تُجمع، والاحتمال مربّع الطول & البوّابات (2–4)، وتقدير الطور وشور وغروفر (13–20)، ومحاكاة الطبيعة (28)، وتداخل اليوم\\
+الكلّ معلوم، وأجزاؤه عشوائيّة & التشابك، ومتباينة بل، ونقل الحالة، والمفتاح السرّيّ (5–9)\\
+أيّ أثر في الخارج يمحو التداخل & مصفوفة الكثافة (12)، وعكس الحساب (13)، والضجيج (22، 23)، ومحو أثر الموجات اليوم\\
+نقيس العلاقة، ولا نقيس القيمة & الشفرات والألواح (24–27)، والحساب على حالة محميّة (31)\\\bottomrule
+\end{tabular}\end{center}
+
+\section{ثلاث أفكار، وسجلّ الأسئلة المفتوحة}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textbf{الحماية تصحّح ما تعرفه.} \emph{معناه الفيزيائيّ:} الأخطاء الصغيرة المستقلّة تختفي بالتكبير، وحدث واحد أكبر من الشفرة يصنع أرضيّة.
+\item \textbf{المكان له حدّ.} \emph{معناه الفيزيائيّ:} على سطح مستوٍ ومع الجيران فقط، تحتاج كلّ معلومة محميّة إلى رقعة لها. ومن يريد أكثر يحتاج أسلاكًا أطول.
+\item \textbf{كلّ ربح كمّيّ نمط تداخل.} \emph{معناه الفيزيائيّ:} نجعل السعات تقوى عند النتيجة التي نريدها، بلا أثر في الخارج.
+\end{enumerate}
+\textbf{سجلّ الأسئلة المفتوحة.} (1) أيّ كيوبت يجمع السرعة والدقّة والعدد؟ (2) أيّ أحداث نادرة لم نرها بعد؟ (3) ما أقلّ عدد من الكيوبتات يكفي، إذا حسبنا الأسلاك والزمن؟ (4) أين المسألة التي تهمّ الناس، ويكون فيها الربح الكمّيّ كبيرًا ومؤكّدًا؟ وأغلقنا سجلّ الديون في المحاضرة 31، إلّا خطوة واحدة نستعيرها اليوم في برهان المبرهنة \ref{thm:bpt}، وبرهانها في الورقة الأصليّة.
+
+\section{المسائل}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textbf{الزمن.} حساب يحتاج $10^{10}$ طبقة. كم يحتاج من الزمن على آلة طبقتها $55\ \mathrm{ms}$؟ وكم مرّة يجب أن ينزل عدد الطبقات كي ينتهي الحساب في شهر؟
+\item \textbf{الأغلبيّة.} احسب بيدك $M_3$ و$M_5$ من \eqref{eq:maj} مع $p=0.05$. وقارن $M_5$ بالحدّ الأعلى.
+\item \textbf{الأرضيّة.} حدث يفسد كلّ النسخ باحتمال $g=10^{-6}$ في الجولة، و$p=0.05$. ما الأرضيّة؟ ومن أيّ عدد من هذه الأعداد يصبح تكبير الشفرة بلا فائدة: $M_{13}=1.0\times10^{-6}$، $M_{17}=3.3\times10^{-8}$، $M_{21}=1.1\times10^{-9}$؟
+\item \textbf{حدث أكبر.} الحدث يصيب $20$ نسخة باحتمال $g=10^{-3}$، و$p=0.05$. كم نسخة نحتاج كي ينزل الخطأ تحت $10^{-6}$؟ (اكتب المجموع، ثمّ احسبه بالبرنامج.)
+\item \textbf{شفرة من 72.} شفرة فيها $72$ كيوبتًا، ورتبة كلّ من $H_X$ و$H_Z$ هي $30$، ومسافتها $6$. احسب $k$ و$kd^2/n$. وكم كيوبتًا تحتاج الألواح لتحمل العدد نفسه بالمسافة نفسها؟
+\item \textbf{الجذر.} بيّن أنّ $T^*$ مع ربح $N\to N^{1/4}$ هو $t_q\left(m\,t_q/t_c\right)^{1/3}$. ثمّ احسبه إذا كان $t_q=0.03\ \mathrm{s}$ و$t_c=10^{-7}\ \mathrm{s}$ و$m=1$، وقارنه بالربح التربيعيّ.
+\item \textbf{موجة واحدة.} في مثال التداخل احسب بيدك $\langle s\rangle$ مع $\ell=1$ من \eqref{eq:mean}.
+\item \textbf{التشابك الكلّيّ.} خليط: نصفه $\ket{0\cdots0}$ ونصفه $\ket{1\cdots1}$. ما أمانته مع $\ket G$؟ وماذا تقول المبرهنة \ref{thm:half}؟ وما القياس الذي يفرّق بينه وبين $\ket G$؟
+\end{enumerate}
+
+\section{حلول المسائل}
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item $10^{10}\times0.055=5.5\times10^8\ \mathrm{s}$، أي نحو $17$ عامًا. والشهر $2.6\times10^6\ \mathrm{s}$. فيجب أن ينزل العدد نحو $210$ مرّات.
+\item $M_3=3p^2(1-p)+p^3=0.007125+0.000125=0.00725$. و
+\[M_5=10p^3(1-p)^2+5p^4(1-p)+p^5=1.128\times10^{-3}+2.97\times10^{-5}+3\times10^{-7}=1.16\times10^{-3}.\]
+والحدّ الأعلى $(0.19)^{5/2}=0.0157$. فهو صحيح، لكنّه ليس قريبًا. ما يهمّنا فيه أنّه ينزل أسّيًّا.
+\item الأرضيّة $g/2=5\times10^{-7}$. مع $13$ نسخة الخطأ $1.0\times10^{-6}+5\times10^{-7}$، ومع $17$: $3.3\times10^{-8}+5\times10^{-7}=5.3\times10^{-7}$، ومع $21$: $5.0\times10^{-7}$. فبعد $17$ نسخة لا نربح إلّا قليلًا جدًّا.
+\item نختار $i$ من النسخ المصابة و$j$ من الباقي:
+\[W_d=\sum_{i+j>d/2}\binom{20}i2^{-20}\binom{d-20}jp^j(1-p)^{d-20-j},\qquad P_d=(1-g)M_d+gW_d.\]
+البرنامج يعطي $4.2\times10^{-4}$ مع $21$ نسخة، و$4.1\times10^{-5}$ مع $29$، و$6.7\times10^{-6}$ مع $33$، و$7.7\times10^{-7}$ مع $37$. فنحتاج $37$ نسخة، ونحو ضعف حجم الحدث.
+\item $k=72-60=12$. و$\frac{12\times36}{72}=6$. والألواح: $12$ لوحًا، في كلّ منها $36$ كيوبتًا، فالمجموع $432$. أي $6$ أضعاف، وهو العدد نفسه الذي وجدناه من $kd^2/n$. وهذا ليس مصادفة: نسبة العددين $\frac{k\,d^2}n$ بالضبط.
+\item الآلة الكمّيّة تسبق حين $N^{1/4}t_q<N\,t_c/m$، أي $N^{3/4}>m\,t_q/t_c$، فيكون $N^{1/4}=\left(m\,t_q/t_c\right)^{1/3}$، ونضرب في $t_q$. مع الأعداد: $t_q/t_c=3\times10^5$، وجذرها التكعيبيّ $67$، فيكون $T^*=2\ \mathrm{s}$. والتربيعيّ: $t_q^2/t_c=9000\ \mathrm{s}$، أي $2.5$ ساعة. وضدّ مليون معالج نضرب الأوّل في $100$ فقط: $200\ \mathrm{s}$. أمّا الثاني فنضربه في مليون.
+\item $A=\begin{pmatrix}0&\sqrt{10}\\\sqrt{10}&a\end{pmatrix}$، حيث $a=\frac{11-10}{\sqrt{30}}=0.183$. أكبر قيمة ذاتيّة $\frac a2+\sqrt{\frac{a^2}4+10}=0.091+3.164=3.255$. و$\frac{\sqrt{30}}{11}=0.498$. فيكون $\langle s\rangle=\frac{50}{11}+0.498\times3.255=4.545+1.621=6.166$. وهو ما وجده البرنامج.
+\item الأمانة $\frac12\cdot\frac12+\frac12\cdot\frac12=\frac12$. والمبرهنة تسمح بهذا العدد بلا تشابك، فالنصف لا يكفي، ويجب أن نتجاوزه. ولا يفرّق بينهما أيّ قياس لـ$Z$: في الحالتين تتّفق كلّ الكيوبتات. نقيس $X$ على كلّ الكيوبتات ونضرب النتائج: مع $\ket G$ الناتج $+1$ دائمًا، ومع الخليط $+1$ أو $-1$ بالتساوي. فالفرق في التداخل، لا في الأعداد وحدها.
+\end{enumerate}
+
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+كثيرة حدود & \en{polynomial} & القاهرة، رياضيّات؛ العراق، رياضيّات\\
+مبرهنة & \en{theorem} & ألكسو، فيزياء؛ ألكسو، رياضيّات\\
+تداخل & \en{interference} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+تراكب & \en{superposition} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+أثر & \en{trace} & الخطيب؛ ألكسو، كيمياء\\
+معادلة شرودنغر & \en{Schrödinger equation} & ألكسو، كيمياء\\
+بوّابة & \en{gate} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+فوتون & \en{photon} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+احتمال & \en{probability} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+سعة & \en{amplitude} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+الحاسوب الكمّيّ & \en{quantum computer} & من الأبحاث. مركّب من «حاسوب» (ألكسو، فيزياء) و«كمّيّ»\\
+الحوسبة الكمّيّة & \en{quantum computing} & من الأبحاث. مصدر من «حاسوب» مع «كمّيّ»\\
+التشابك & \en{entanglement} & دمشق، فيزياء\\
+أيون & \en{ion} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ضجيج & \en{noise} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مجال كهربائيّ & \en{electric field} & ألكسو، فيزياء؛ الخطيب\\
+إلكترون & \en{electron} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+معالج & \en{processor} & دمشق، فيزياء؛ الخطيب\\
+ذاكرة & \en{memory} & دمشق، فيزياء؛ الخطيب\\
+أمانة & \en{fidelity} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+التكافؤ & \en{parity} & الخطيب\\
+متباينة بل & \en{Bell inequality} & قريب منه: متباينة، \en{inequality} (ألكسو، رياضيّات؛ القاهرة، رياضيّات)\\
+متباينة & \en{inequality} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+مفتاح سرّيّ & \en{secret key} & قريب منه: مفتاح سرّيّ، \en{secret key} (دمشق، معلوماتيّة)\\
+تصحيح الأخطاء & \en{error correction} & قريب منه: تصحيح الأخطاء، \en{error correction} (الاتّحاد الدوليّ للاتّصالات)\\
+عكس الحساب & \en{uncomputation} & من الأبحاث\\
+بوّابة توفولي & \en{Toffoli gate} & من الأبحاث. «بوّابة منطقيّة» في المعاجم؛ «توفولي» اسم عَلَم\\
+الكيوبت المنطقيّ & \en{logical qubit} & من الأبحاث. قياسًا على «منطقيّ» (logical) في المعاجم\\
+دقّة & \en{precision} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+الدور & \en{period} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+خوارزميّة & \en{algorithm} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+شفرة سطحيّة & \en{surface code} & من الأبحاث. «شفرة» و«سطحيّ» في المعاجم\\
+العتبة & \en{threshold} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بحث & \en{search} & الخطيب؛ دمشق، كيمياء\\
+ترانزمون & \en{transmon} & من الأبحاث: اسم مركّب من \en{transmission line} و\en{plasmon}، يُكتب كما يُلفظ\\
+أغلبيّة & \en{majority} & قريب منه: \en{majority}، غالبيّة، أكثريّة (الخطيب)\\
+كيوبت مساعد & \en{helper qubit (ancilla)} & من الأبحاث: \en{ancilla}، كيوبت يساعد في القياس ولا يحمل المعلومة\\
+أخطاء مترابطة & \en{correlated errors} & قريب منه: \en{correlation}، ترابط\\
+محاكاة & \en{simulation} & الخطيب\\
+طبقة & \en{layer} & ألكسو، كيمياء؛ الخطيب\\
+الأشعّة الكونيّة & \en{cosmic rays} & الخطيب؛ ألكسو، فيزياء\\
+أرضيّة الخطأ & \en{error floor} & من الأبحاث، قياسًا على «أرضيّة الضجيج» (\en{noise floor}) في المعجم الموحّد لهندسة الطيران\\
+التداخل الكمّيّ بفكّ الشفرة & \en{decoded quantum interferometry} & من الأبحاث. «تداخل» (\en{interference}) في معاجم الفيزياء\\
+نموذج الانهيار & \en{collapse model} & من الأبحاث. «انهيار» (\en{collapse}) في معجم دمشق للموادّ\\
+كيوبت طوبولوجيّ & \en{topological qubit} & من الأبحاث. «طوبولوجيّ» (\en{topological}) في معاجم الرياضيّات\\
+\end{longtable}\endgroup
+المعاجم: «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979؛ «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «دمشق، كيمياء» هو معجم مصطلحات الكيمياء، مجمع اللغة العربيّة بدمشق، 2014. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\footnotesize\begin{thebibliography}{99}
+\bibitem{willow2025} Google Quantum AI and Collaborators, \emph{Quantum error correction below the surface code threshold}, \href{https://doi.org/10.1038/s41586-024-08449-y}{Nature 638, 920 (2025)}, \href{https://arxiv.org/abs/2408.13687}{arXiv:2408.13687}.
+\bibitem{hughes2025} A. C. Hughes et al., \emph{Trapped-ion two-qubit gates with $>99.99\%$ fidelity without ground-state cooling}, \href{https://arxiv.org/abs/2510.17286}{arXiv:2510.17286 (2025)}.
+\bibitem{helios2025} A. Ransford et al., \emph{Helios: A 98-qubit trapped-ion quantum computer}, \href{https://arxiv.org/abs/2511.05465}{arXiv:2511.05465 (2025)}.
+\bibitem{bluvstein2025} D. Bluvstein et al., \emph{Architectural mechanisms of a universal fault-tolerant quantum computer}, \href{https://arxiv.org/abs/2506.20661}{arXiv:2506.20661 (2025)}.
+\bibitem{manetsch2025} H. J. Manetsch et al., \emph{A tweezer array with 6100 highly coherent atomic qubits}, \href{https://doi.org/10.1038/s41586-025-09641-4}{Nature 647, 60 (2025)}, \href{https://arxiv.org/abs/2403.12021}{arXiv:2403.12021}.
+\bibitem{mcewen2024} M. McEwen et al., \emph{Resisting high-energy impact events through gap engineering in superconducting qubit arrays}, \href{https://doi.org/10.1103/PhysRevLett.133.240601}{Phys. Rev. Lett. 133, 240601 (2024)}.
+\bibitem{kurilovich2025} V. D. Kurilovich et al., \emph{Correlated error bursts in a gap-engineered superconducting qubit array}, \href{https://arxiv.org/abs/2506.18228}{arXiv:2506.18228 (2025)}.
+\bibitem{pinckney2026} H. D. Pinckney et al., \emph{Characterization of radiation-induced errors in superconducting qubits protected with various gap-engineering strategies}, \href{https://arxiv.org/abs/2603.13460}{arXiv:2603.13460 (2026)}.
+\bibitem{bravyi2024} S. Bravyi et al., \emph{High-threshold and low-overhead fault-tolerant quantum memory}, \href{https://doi.org/10.1038/s41586-024-07107-7}{Nature 627, 778 (2024)}, \href{https://arxiv.org/abs/2308.07915}{arXiv:2308.07915}.
+\bibitem{bravyi2010} S. Bravyi, D. Poulin, B. Terhal, \emph{Tradeoffs for reliable quantum information storage in 2D systems}, \href{https://doi.org/10.1103/PhysRevLett.104.050503}{Phys. Rev. Lett. 104, 050503 (2010)}, \href{https://arxiv.org/abs/0909.5200}{arXiv:0909.5200}.
+\bibitem{liu2026} G. Liu et al., \emph{Demonstration of low-overhead logical operations on a bivariate bicycle code}, \href{https://arxiv.org/abs/2612.22522}{arXiv:2612.22522 (2026)}.
+\bibitem{panteleev2022} P. Panteleev, G. Kalachev, \emph{Asymptotically good quantum and locally testable classical LDPC codes}, \href{https://doi.org/10.1145/3519935.3520017}{Proc. 54th ACM STOC, 375 (2022)}, \href{https://arxiv.org/abs/2111.03654}{arXiv:2111.03654}.
+\bibitem{babbush2021} R. Babbush et al., \emph{Focus beyond quadratic speedups for error-corrected quantum advantage}, \href{https://doi.org/10.1103/PRXQuantum.2.010103}{PRX Quantum 2, 010103 (2021)}, \href{https://arxiv.org/abs/2011.04149}{arXiv:2011.04149}.
+\bibitem{jordan2025} S. P. Jordan et al., \emph{Optimization by decoded quantum interferometry}, \href{https://doi.org/10.1038/s41586-025-09527-5}{Nature 646, 831 (2025)}, \href{https://arxiv.org/abs/2408.08292}{arXiv:2408.08292}.
+\bibitem{khattar2025} T. Khattar et al., \emph{Verifiable quantum advantage via optimized DQI circuits}, \href{https://arxiv.org/abs/2510.10967}{arXiv:2510.10967 (version of 2026)}.
+\bibitem{gidney2025} C. Gidney, \emph{How to factor 2048 bit RSA integers with less than a million noisy qubits}, \href{https://arxiv.org/abs/2505.15917}{arXiv:2505.15917 (2025)}.
+\bibitem{koh2026} H. Koh et al., \emph{The price of quantum advantage in computational chemistry}, \href{https://arxiv.org/abs/2611.34889}{arXiv:2611.34889 (2026)}.
+\bibitem{pedalino2026} S. Pedalino et al., \emph{Probing quantum mechanics with nanoparticle matter-wave interferometry}, \href{https://doi.org/10.1038/s41586-025-09917-9}{Nature 649, 866 (2026)}, \href{https://arxiv.org/abs/2507.21211}{arXiv:2507.21211}.
+\bibitem{javadi2025} A. Javadi-Abhari et al., \emph{Big cats: entanglement in 120 qubits and beyond}, \href{https://arxiv.org/abs/2510.09520}{arXiv:2510.09520 (2025)}.
+\end{thebibliography}\end{english}\endgroup
+\end{document}
