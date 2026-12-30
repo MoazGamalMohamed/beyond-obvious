@@ -349,7 +349,13 @@ def s_axe(S, T):
     freezer(.95)
     E = cutwood(.50)
     E.location, E.rotation_euler = (.72, -.05, .56), (0, 0, -1.12)
-    AX = axe(False, 1.9)
+    AX = axe(False, 1.5)
+
+    def held(G, th, yaw):
+        """The robot holds the end of the handle at G; th = 0 upright, pi/2 the head lies to the left with its edge down."""
+        R = Matrix.Rotation(yaw, 3, "Z") @ Matrix(((-math.cos(th), 0, -math.sin(th)), (0, -1, 0), (-math.sin(th), 0, math.cos(th))))
+        AX.rotation_euler = R.to_euler()
+        AX.location = Vector(G) + R @ Vector((0, 0, .36 * 1.5))
     q = random.Random(5)
     ch = K.pbr("chp", (.86, .56, .26), .8)
     CH = [(K.prim("cube", "c", ch, None, scale=(q.uniform(.02, .06), q.uniform(.02, .04), .008), size=2), [q.uniform(-1, 1) for _ in range(3)] + [q.random()]) for _ in range(36)]
@@ -367,9 +373,10 @@ def s_axe(S, T):
         g = lt - h0
         if g < 0:
             k = seg(lt, .1, h0) ** 3
-            AX.location, AX.rotation_euler = (lerp(1.45, 1.12, k), -.35, lerp(2.5, .95, k)), (0, lerp(.2, 1.75, k), -.4)
+            held((lerp(1.90, 1.98, k), -.30, lerp(1.25, 1.12, k)), lerp(-.25, 1.62, k), .10)
         else:
-            AX.location, AX.rotation_euler = (1.62 + .12 * math.sin(g * 1.5), -.35, 1.45 + .05 * math.sin(g * 2)), (0, .35 + .10 * math.sin(g * 2), -.3)
+            e = ease(seg(g, .22, .75))
+            held((lerp(1.98, 1.84, e), -.30, lerp(1.12, 1.16, e) + .02 * math.sin(g * 2)), lerp(1.62, .28, e) + .04 * math.sin(g * 2), .10)
         for o, r in CH:
             o.hide_render = g < 0 or g > 1.1
             o.location = (.85 + 1.5 * r[0] * max(0, g), -.25 - 1.2 * abs(r[1]) * max(0, g), max(.02, .75 + (2.4 + r[2]) * max(0, g) - 4.9 * max(0, g) ** 2))
@@ -662,7 +669,13 @@ def s_stamp(S, T):
     y = Eyes(SU, (0, -.58, .12), .14, 1.12, (.95, .42, .04))
     K.tube("s", [(-.20, -.60, -.20), (0, -.63, -.27), (.20, -.60, -.20)], .028, K.pbr("mst7", (.50, .13, .02), .8), SU)
     SP = K.empty("sp", (0, 0, 0))                                                        # the stamp
-    V.lathe("t", [(0, 0), (.60, 0), (.60, .10), (.30, .16), (.10, .24), (.08, .50), (.15, .60), (.13, .74), (0, .80)], K.pbr("trs", (.30, .14, .06), .3, coat=.7), SP, n=70)
+    gn = K.pbr("smp", (.02, .16, .12), .3, coat=.7)                                      # a wide block with a bridge handle; the sun holds it with both hands
+    V.lathe("t", [(0, 0), (.60, 0), (.61, .05), (.60, .13), (.57, .16), (0, .17)], gn, SP, n=70)
+    for q_ in (-1, 1):
+        K.prim("cube", "t", K.pbr("smb", (.85, .60, .22), .25, metal=1), SP, loc=(.34 * q_, 0, .27), scale=(.035, .045, .12), bevel=.01, size=2)
+        K.tube("t", [(.22 * q_, .0, .40), (.52 * q_, .06, .52), (.66 * q_, .25, .85), (.44 * q_, .45, 1.10)], .055, c, SP)
+        K.prim("uv_sphere", "t", a, SP, loc=(.20 * q_, -.01, .41), scale=(.10, .085, .085))
+    K.prim("cube", "t", gn, SP, loc=(0, 0, .40), scale=(.40, .045, .035), bevel=.02, size=2)
     K.prim("torus", "t", K.pbr("inkb", ICE, .1, coat=1., emit=ICE, es=1.0), SP, loc=(0, 0, .0), major_radius=.55, minor_radius=.035, major_segments=90)
     b = O.burghi()
     q = random.Random(3)
@@ -674,7 +687,7 @@ def s_stamp(S, T):
         k = seg(lt, h0 - .30, h0) ** 3
         zz = lerp(1.35, .24, k) if g < 0 else .24 + 1.25 * ease(seg(g, .30, .75))
         SP.location = (.55, .10, zz)
-        SP.rotation_euler = (0, 0 if g < .3 else -.35 * ease(seg(g, .3, .75)), 0)
+        SP.rotation_euler = (0, 0 if g < .3 else -.12 * ease(seg(g, .3, .75)), 0)
         SU.location = (.55 + (0 if g < .3 else .15 * ease(seg(g, .3, .75))), .55, zz + 1.28)
         SU.rotation_euler.y = .08 * math.sin(lt * 5)
         y.look(-.2, -.7, 0)
