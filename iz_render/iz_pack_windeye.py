@@ -136,7 +136,7 @@ def paint_back(ctx, t, act, Pp):
             D.label(ctx, "WINDOW", 0, 0, 60, WHITE, (0.30, 0.66, 0.40))
             ctx.restore()
     else:
-        x, y, w, h = 800, 860, 230, 250                                  # a modern bright window, curtains blowing
+        x, y, w, h = 735, 860, 210, 250                                  # a modern bright window, curtains blowing (Dec 30: was x 800 w 230, the right curtain ran off the frame)
         C.wall_window(ctx, x, y, w, h, sky=(0.62, 0.84, 1.0))
         C.sun(ctx, t, x + 170, y + 60, 36)
         for sg in (-1, 1):
