@@ -29,6 +29,7 @@ n(14)+".s_drawer":[B(-1,"dr","rod",p=(-.72,-.17,.48),axis=X,r=.03),B(1,"dr","rod
 n(14)+".s_bigger":[B(1,"sto","side",p=(.17,0,0),nrm=X,w=.12),B(-1,"sto","side",p=(-.17,0,0),nrm=(-1,0,0),w=.12)],
 n(14)+".s_tuesday":[B(-1,"dr","rod",p=(0,0,.10),r=.072)],
 n(14)+".s_today":[B(-1,"ph","edge",p=(0,0,-.13),nrm=Y,inn=U,w=.02)],
+n(14)+".s_dark":[dict(who="Z",side=1,obj="ln",how="rod",p=[0,0,-.05],r=.03,t0=2.0)],
 n(15)+".s_leaf":[B(1,"pn","rod",p=(0,0,.10),r=.018),B(-1,"fo","edge",p=(-.06,.01,-.215),nrm=Y,inn=U,w=.03)],
 n(15)+".s_family":[B(1,"ph","edge",p=(0,0,-.195),nrm=Y,inn=U,w=.03)],
 n(15)+".s_map":[B(1,"","edge",p=(.865,-.76,.80),nrm=Y,inn=(-1,0,0),w=.02,world=True,t0=.5),B(-1,"","edge",p=(-.865,-.76,.80),nrm=Y,inn=X,w=.02,world=True,t0=.5)],

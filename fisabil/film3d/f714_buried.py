@@ -618,10 +618,10 @@ def s_dark(S, T):
     """Up there, they close their eyes one by one. Down here, the street goes out, house after house, and Ziad lights a match."""
     roof(.75)
     W_ = town(5)
-    ct = curtains(4, (1, .10, .20), .45, .26, "ct4")
+    ct = curtains(4, (1, .07, .03), .45, .26, "ct4")
     SA = [satel(s) for s in (.62, .48, .54)]
     z, b = O.ziad((-1.05, -.15, 0), .4), O.burghi()
-    CN = K.prim("cylinder", "ln", K.pbr("wax", (.95, .86, .66), .5, sss=.6), None, radius=.030, depth=.20, vertices=36, bevel=.008)
+    CN = K.prim("cylinder", "ln", K.pbr("wax", (.80, .50, .18), .5, sss=.3), None, radius=.030, depth=.26, vertices=36, bevel=.008)
     f = K.prim("uv_sphere", "fm", K.pbr("flm", (1, .62, .18), .5, emit=(1, .50, .12), es=5.), None, scale=(.022, .022, .06))
     L = K.light("POINT", (0, -.3, 1.4), 0, (1, .56, .22), .08)
     nw = len(T.lines[11]["words"])
@@ -643,16 +643,16 @@ def s_dark(S, T):
         for l, e in zip(KY, E0):
             l.data.energy = e * lerp(1, .34, d)
         c = ease(seg(lt, a + .6, a + .9))
-        L.data.energy = 26 * c * (1 + .10 * math.sin(t * 17))
+        L.data.energy = 13 * c * (1 + .10 * math.sin(t * 17))
         k = ease(seg(lt, .1, .5))
         hands(z, HANG, ((lerp(.36, lerp(.52, .24, c), k), lerp(-.32, -.46, c), lerp(1.05, lerp(1.50, 1.22, c), k), .1, lerp(.8, .3, c)), (-.36, -.32, 1.08, .1, .6)), k)
         K.face(z, brows=lerp(.6, .2, c), lids=.06, jaw=T.amp(t, "Z"), yaw=lerp(.3, .1, c), pitch=lerp(-.08, .02, c), blink=lt - 1.7)
         S3.wear(z)
-        CN.location = (-.67, -.66, 1.28)
+        CN.location = (-.74, -.60, 1.27)
         CN.scale = (max(.001, c),) * 3
-        f.location = CN.location + Vector((0, 0, .16))
+        f.location = CN.location + Vector((0, 0, .185))
         f.scale = (.022 * c + .0001, .022 * c + .0001, (.06 + .012 * math.sin(t * 15)) * c + .0001)
-        L.location = CN.location + Vector((0, -.12, .20))
+        L.location = CN.location + Vector((0, -.16, .30))
         place(b, .72, -.20, 0, lerp(-.1, -.5, c))
         C.act(t, 0, look=(lerp(0, -.5, c), lerp(.9, 0, c)), wide=1, brow=-.8, nod=lerp(-.14, 0, c), arms=(lerp(1.2, 2.0, d),) * 2, tilt=.03 * math.sin(lt * 30) * d, blink=9)
         cam((lerp(-1.5, .4, ease(u)), lerp(-4.2, -4.6, u), lerp(.9, 1.5, u)), (.0, .2, lerp(1.62, 1.36, ease(u))), 25, roll=lerp(-.06, .04, u))
@@ -668,7 +668,7 @@ def grove(k=1., col=(.0, .85, .30), seed=31, n=16, r0=6.):
     K.light("AREA", (0, 6, 5), 220 * k, (.25, 1, .65), 2.4, (0, 0, 1))
     h = O.ground(seed, 4., col=(.04, .13, .07), col2=(.07, .20, .08), amp=.8)
     O.forest(n, seed, r0, 15, h, cols=[(.06, .24, .14), (.05, .20, .16), (.10, .28, .12)])
-    A, B = curtains(4, col, .75, .30, "gr"), curtains(2, (.9, .02, .35), .50, .28, "gp")
+    A, B = curtains(4, col, .75, .30, "gr"), curtains(2, (.95, .05, .04), .50, .28, "gp")
 
     def move(lt):
         A(lt, 1, (-13, 13, 17, .8, 4.6, 6.))

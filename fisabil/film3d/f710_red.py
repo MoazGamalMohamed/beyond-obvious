@@ -35,13 +35,60 @@ def shots(T):
 RED = (1, .06, .03)
 
 
+def glow(name, col, al, es):
+    """Light for a hanging veil: bright near the lower edge, thin rays, gone at the top and at both ends (no cut-out edges)."""
+    m = K.bpy.data.materials.new(name)
+    m.use_nodes = True
+    N, L = m.node_tree.nodes, m.node_tree.links.new
+    N.clear()
+    uv, sx, em, tr, mx, ou = (N.new("ShaderNode" + q) for q in ("UVMap", "SeparateXYZ", "Emission", "BsdfTransparent", "MixShader", "OutputMaterial"))
+    L(uv.outputs[0], sx.inputs[0])
+
+    def ramp(src, pts):
+        r = N.new("ShaderNodeValToRGB")
+        r.color_ramp.interpolation = "EASE"
+        e = r.color_ramp.elements
+        e[0].position, e[0].color = pts[0][0], (pts[0][1],) * 3 + (1,)
+        e[1].position, e[1].color = pts[-1][0], (pts[-1][1],) * 3 + (1,)
+        for p, v in pts[1:-1]:
+            e.new(p).color = (v, v, v, 1)
+        L(src, r.inputs[0])
+        return r.outputs[0]
+
+    def mul(a, b):
+        q = N.new("ShaderNodeMath")
+        q.operation = "MULTIPLY"
+        L(a, q.inputs[0])
+        if isinstance(b, (int, float)):
+            q.inputs[1].default_value = b
+        else:
+            L(b, q.inputs[1])
+        return q.outputs[0]
+    mp, ns = N.new("ShaderNodeMapping"), N.new("ShaderNodeTexNoise")
+    mp.inputs["Scale"].default_value = (1, .03, 1)
+    ns.inputs["Scale"].default_value, ns.inputs["Detail"].default_value = 24., 3
+    L(uv.outputs[0], mp.inputs[0])
+    L(mp.outputs[0], ns.inputs[0])
+    a = mul(ramp(sx.outputs[1], [(0, 0), (.10, 1), (.30, .62), (.62, .20), (1, 0)]), ramp(sx.outputs[0], [(0, 0), (.22, 1), (.78, 1), (1, 0)]))
+    a = mul(mul(a, ramp(ns.outputs[0], [(.28, .25), (.68, 1)])), al)
+    em.inputs[0].default_value, em.inputs[1].default_value = tuple(col) + (1,), es
+    L(a, mx.inputs[0])
+    L(tr.outputs[0], mx.inputs[1])
+    L(em.outputs[0], mx.inputs[2])
+    L(mx.outputs[0], ou.inputs[0])
+    return m
+
+
 def curtains(n_=5, col=RED, es=.55, al=.30, name="ctr"):
     """Red light that hangs and waves. Returns move(lt, g, box) with box = (x0, x1, y0, dy, z0, height)."""
     CS = []
     for i in range(n_):
         n, m = 120, 8
         c = (col[0], min(1, col[1] * (.5 + .4 * i)), col[2])
-        o = K.mesh("ct", [(0, 0, 0)] * ((n + 1) * (m + 1)), [(j * (n + 1) + a, j * (n + 1) + a + 1, (j + 1) * (n + 1) + a + 1, (j + 1) * (n + 1) + a) for j in range(m) for a in range(n)], K.pbr("%s%d" % (name, i), c, .9, alpha=al, emit=c, es=es), None)
+        o = K.mesh("ct", [(0, 0, 0)] * ((n + 1) * (m + 1)), [(j * (n + 1) + a, j * (n + 1) + a + 1, (j + 1) * (n + 1) + a + 1, (j + 1) * (n + 1) + a) for j in range(m) for a in range(n)], glow("%s%d" % (name, i), c, min(.95, al * 2.9), es * 1.7), None)
+        uv = o.data.uv_layers.new()
+        for lp in o.data.loops:
+            uv.data[lp.index].uv = ((lp.vertex_index % (n + 1)) / n, lp.vertex_index // (n + 1) / m)
         o.visible_shadow = False
         CS.append((o, i, n, m))
 
@@ -52,7 +99,7 @@ def curtains(n_=5, col=RED, es=.55, al=.30, name="ctr"):
                 k = a / n
                 x = lerp(x0 + .1 * i * (x1 - x0) * .3, x1 - .1 * (n_ - 1 - i) * (x1 - x0) * .3, k)
                 e = math.sin(PI * k) ** .6                                               # it dies away at both ends, like real light
-                f = (.45 + .30 * math.sin(k * 11 + i * 2 - lt) + .25 * math.sin(k * 29 + i * 5 + lt * 1.6)) * H * e * g
+                f = (.85 + .22 * math.sin(k * 9 + i * 2 - lt) + .12 * math.sin(k * 21 + i * 5 + lt * 1.6)) * H * g
                 y = y0 + dy * i + H * .12 * math.sin(k * 9 + lt * 1.3 + i)
                 zz = z0 + H * .14 * math.sin(k * 7 + i * 1.7 + lt * .7) + (1 - e) * H * .25
                 for j in range(m + 1):
