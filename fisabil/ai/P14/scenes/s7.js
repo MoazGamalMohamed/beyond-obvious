@@ -2,8 +2,8 @@
 import * as B from 'board'; import { K, M, A, put, q, at, on, cl, lerp, line, arrow, dot, ring, rrect, poly, alpha, group, num } from 'board';
 import { wr, pop, page, box, tick, AN, RIGHT, ONE } from './kit.js';
 const thread = () => { page(5, null); wr(A`ستّ مسائل، وخيط واحد`, 960, 200, 104, '701', 'w1', { al: 'c', c: AN });
-  box(A`الاستدلال`, 1420, 400, 640, 160, 84, pop('701', 'w10'), RIGHT); [[A`أخطاء تتراكم`, 'w12'], [A`تصويت يقوّي الأرجح`, 'w14'], [A`خطّ أساس يزيل الضجيج`, 'w17']].forEach(([m, w], i) => wr(m, 1700, 610 + i * 135, 66, '701', w, { c: RIGHT }));
-  box(A`البحث`, 500, 400, 640, 160, 84, pop('702', 'w4'), ONE); [[A`كلمات تجد الصفحة`, 'w10'], [A`متّجه له سعة`, 'w13'], [A`سؤال له تكلفة`, 'w16']].forEach(([m, w], i) => wr(m, 780, 610 + i * 135, 66, '702', w, { c: ONE })); };
+  wr(A`الاستدلال`, 1700, 430, 100, '701', 'w10', { c: RIGHT }); [[A`أخطاء تتراكم`, 'w12'], [A`تصويت يقوّي الأرجح`, 'w14'], [A`خطّ أساس يزيل الضجيج`, 'w17']].forEach(([m, w], i) => wr(m, 1700, 610 + i * 135, 66, '701', w, { c: RIGHT }));
+  wr(A`البحث`, 780, 430, 100, '702', 'w4', { c: ONE }); [[A`كلمات تجد الصفحة`, 'w10'], [A`متّجه له سعة`, 'w13'], [A`سؤال له تكلفة`, 'w16']].forEach(([m, w], i) => wr(m, 780, 610 + i * 135, 66, '702', w, { c: ONE })); };
 const ways = () => { page(5, null); wr(A`كلّ جواب بطريق ثانٍ`, 960, 250, 120, '703', 'w3', { al: 'c', c: AN }); [[A`مليون لعبة`, 'w8'], [A`مئتا ألف تصويت`, 'w11'], [A`مليون متّجه`, 'w15']].forEach(([m, w], i) => { const y = 480 + i * 200; wr(m, 1360, y, 110, '703', w); if (on('703', w)) tick(520, y - 34, 90, q('703', w, .5)); }); };
 // a little picture of n x n squares that goes from noise (u = 0) to a simple house (u = 1); fixed noise, no picture of a model is shown
 const rnd = [...Array(256)].map((_, i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); });
