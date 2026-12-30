@@ -2,7 +2,7 @@
 cd /home/user/qc_fix/repo/fisabil/quantum; D=/mnt/project-files/studio/quantum_course; X=/home/user/work/oldmix; mkdir -p $X
 LIST="$*"; for L in $LIST; do case $L in L*) Q=Q${L#L};; *) Q=$L;; esac
  rm -rf $X/*; tar xf $D/_work/${L}_build.tar -C $X; B=$X/${L}_build; F=$D/$L/${L}_video.mp4
- for f in $B/lines/*.flac; do ffmpeg -v error -y -i $f -c:a pcm_s16le ${f%.flac}.wav; done
+ for f in $B/lines/*.flac; do ffmpeg -v error -y -i $f -c:a pcm_s16le ${f%.*}.wav; done
  python3 engine/mix.py $Q $B/tl.json $B/lines /home/user/work/music $X/m.wav 2>&1 | tail -1; rm -rf $B
  cp $F $X/v.mp4; r=$(python3 /tmp/repair.py $X/m.wav $X/v.mp4); echo "$L before: $r"
  set -- $r; if python3 -c "import sys;sys.exit(0 if $1>-25 and $2<.003 and '$4'=='True' else 1)"; then
