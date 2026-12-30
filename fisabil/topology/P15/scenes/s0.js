@@ -1,7 +1,7 @@
 // s0.js: lines 001-005, the seven problems, the four steps of the method, seats, the hole round an electron, rain, circles, clusters, the cube, a patch, how a pause is used
 import * as B from 'board'; import { K, M, A, put, on, alpha, q } from 'board';
 import { pg, opening, steps, pausePage, fade, bus, around, rain, orbit, cluster, cube, patch, w, linT } from './kit.js';
-const open = () => opening(A`سبع مسائل من الحافلة المستديرة إلى البتّ المحميّ`, '001', 'w9');
+const open = () => opening(A`سبع مسائل من الحافلة المستديرة إلى الشفرة السطحيّة`, '001', 'w9');
 const method = () => steps(A`نريد: طريقة واحدة لكلّ مسألة`, '002', ['w1', 'w7', 'w10', 'w13'], 600, 1.05);
 const col = (id, L) => L.forEach(([m, c], i) => put(m, 1850, 420 + 185 * i, 104, { c: [K.y, K.c, K.o, K.g][i], a: fade(id, c) }));
 const first = () => { pg(4, 0, A`نريد: السائل الذي فيه ثُلث شحنة`); if (on('003', 'w21')) orbit({ small: 1 }); else if (on('003', 'w18')) rain(); else if (on('003', 'w14')) around('g3'); else bus(620, 620, 210, 12, [0, 3, 6, 9].map(i => i + Math.floor(B.T / 1.5) % 3), {}); col('003', [[A`نعدّ الحالات`, 'w7'], [A`كم يقتربان؟`, 'w15'], [A`ماذا يخفي الضجيج؟`, 'w18'], [A`دائرة أكبر`, 'w22']]); };
