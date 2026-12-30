@@ -4,7 +4,7 @@ import { wr, pop, fade, page, card, tick, QU, BAD, OLD, WRI, CLEAN, NOI, FOR, WI
 import { cols, ledger, recall } from '../../engine/endkit.js';
 const P = 9;
 const board = () => { page(P, null); const T = A`السبّورة كلّها`; cols('701', T, [
-    ['702', A`كيف يعود الحبر؟`, 1590, [[M`\nabla\ln p=\frac{\hat x_0-x}{\sigma^2}`, 'w4', FOR, 76], [M`\nabla\ln p=\frac{F}{T}`, 'w19', K.w, 76], [A`الانجراف ينقص الإنتروبيا`, 'w24']]],
+    ['702', A`كيف يعود الحبر؟`, 1590, [[M`\nabla\ln p=\frac{\hat x_0-x}{\sigma^2}`, 'w4', FOR, 58], [M`\nabla\ln p=\frac{F}{T}`, 'w19', K.w, 58], [A`الانجراف ينقص الإنتروبيا`, 'w24']]],
     ['703', A`كيف نطلب صورة بعينها؟`, 960, [[M`\nabla\ln p(x)`, 'w8', CLO], [M`+\,(1+w)\,\nabla\ln P(c\mid x)`, 'w13', WISH], [A`قوّة خارجيّة، كمجال مغناطيسيّ`, 'w20']]],
     ['704', A`هل ينسخ أم يرسم؟`, 330, [[A`صور قليلة أو مكرّرة: ينسخ`, 'w5', BAD], [A`صور كثيرة: يرسم`, 'w12', WRI], [A`تحوّل طور عند {m|\sigma^2=\Lambda}`, 'w22']]]]); };
 // atoms: random places, then a folded chain with a small partner

@@ -2,7 +2,7 @@
 import * as B from 'board'; import { K, M, A, put, q, at, on, lin, cl, lerp, line, arrow, dot, ring, rrect, alpha, group } from 'board';
 import { wr, pop, fade, page, term, cross, PAPER, INK, QU, BAD, OLD, CLEAN, NOI, FOR, SIM, pic, film, pool, grains } from './kit.js';
 const P = 9;
-const ink = () => { page(P, null); const u = lin(at('001', 'w8') - .2, at('001', 'w11') + 1.6, B.T), k = pop('001', 'w4', .6), n = q('001', 'w2', 1.3, v => v); pool(960, 545, 1500, 740, k); if (k > .5) grains(SIM.ink.out, 40 * u, 998, 500, 248, 1500, 740, { a: cl(k * 2 - 1) * lerp(.95, .55, u) * cl(n * 1.2), r: 5.4 });
+const ink = () => { page(P, null); const u = lin(at('001', 'w8') - .2, at('001', 'w11') + 1.6, B.T), k = pop('001', 'w1', .6), n = q('001', 'w2', 1.3, v => v); pool(960, 545, 1500, 740, k); if (k > .5) grains(SIM.ink.out, 40 * u, 998, 500, 248, 1500, 740, { a: cl(k * 2 - 1) * lerp(.95, .55, u) * cl(n * 1.2), r: 5.4 });
   wr(A`هل يعود الحبر إلى كلمته؟`, 960, 1020, 88, '001', 'w12', { al: 'c', c: QU }); };
 const snow = () => { page(P, null); const W = SIM.way, u = lin(at('002', 'w23'), at('002', 'w28') + .5, B.T); film(W.x, u, 960, 520, 700, pop('002', 'w4', .6), { c: u >= 1 ? CLEAN : NOI });
   const a = 1 - cl(u * 4); if (a > 0) { wr(A`ضجيج`, 1640, 420, 120, '002', 'w8', { al: 'c', c: NOI, a }); wr(A`كلّ نقطة عدد عشوائيّ`, 1640, 540, 52, '002', 'w19', { al: 'c', a }); }
