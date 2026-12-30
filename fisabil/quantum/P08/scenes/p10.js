@@ -1,12 +1,13 @@
 // p10.js: lines 931-938: problem 10: the list of the causes of error in the chip of Santa Barbara
 import * as B from 'board'; import { K, M, A, put, q, at, on, ss, io, cl, lerp, line, arrow, dot, alpha, group, num, rrect } from 'board'; import { travel } from 'film/stage.js';
 import { wr, fade, w, linT, pb, hold, gist, big, axes, lab, cap, f1, SIM, TGT, BAD, GREY, PTS, TIM, CTL, LEK } from './kit.js'; import { CAUSE } from './s0.js'; import { chip5 } from './lab3d.js'; import { right } from '../../Q23/scenes/film.js';
-const P = 10, Y0 = 930, U = 11.2, SH = [30.8, 13.4, 11.8], CC = [TIM, CTL, LEK];
+const P = 10, Y0 = 930, U = 11.2, SH = [30.8, 13.4, 11.8], CC = [TIM, CTL, LEK], SUM = SH[0] + SH[1] + SH[2];
 // a column of three parts; v = sizes (errors in ten thousand)
 const pile = (x, wd, v, m = [], a = [1, 1, 1]) => { let y = Y0; v.forEach((k, i) => { const h = k * U; if (h > 3) alpha(a[i], () => { rrect(x - wd / 2, y - h, wd, h - 5, 8, B.rgba(CC[i], .34), { s: CC[i], w: 6 }); if (m[i] && h > 70) put(m[i], x, y - h / 2 + 26, 84, { al: 'c', c: CC[i] }); }); y -= h; }); return y; };
 const NM = [M`31`, M`13`, M`12`], goalL = (a = 1) => { line([[90, Y0 - 10 * U], [910, Y0 - 10 * U]], { c: TGT, w: 6, dash: [18, 14], a }); };
 // ---- 931, 932 ----
-const know = () => { const b = on('932', -.05), id = b ? '932' : '931', d = b ? 1 - .7 * ss(at(id, 'e'), at(id, 'e') + .5, B.T) : 1; pb(P, b ? 1 : 0); const a = b ? [1, 1, 1] : [fade(id, 'w14'), fade(id, 'w22'), fade(id, 'w26')]; alpha(d, () => { pile(330, 260, SH, [], a); [[M`55\%`, 0, 15.4], [M`24\%`, 1, 37.5], [M`21\%`, 2, 50]].forEach(([m, i, c]) => { put(m, 330, Y0 - c * U + 28, 84, { al: 'c', c: CC[i], a: a[i] }); group(690, Y0 - c * U, i ? .72 : 1, () => CAUSE[i](a[i])); }); });
+const know = () => { const b = on('932', -.05), id = b ? '932' : '931', d = b ? 1 - .7 * ss(at(id, 'e'), at(id, 'e') + .5, B.T) : 1; pb(P, b ? 1 : 0); const a = b ? [1, 1, 1] : [fade(id, 'w14'), fade(id, 'w22'), fade(id, 'w26')]; if (!b) { const g = fade(id, 'w1') * (1 - fade(id, 'w14')), h = SUM * U; alpha(g, () => { rrect(200, Y0 - h, 260, h - 5, 8, B.rgba(BAD, .3), { s: BAD, w: 6 }); put(M`56`, 330, Y0 - h / 2 + 45, 130, { al: 'c', c: BAD }); put(A`من {m|10\,000}`, 330, Y0 + 85, 64, { al: 'c', c: GREY }); }); }
+  alpha(d, () => { pile(330, 260, SH, [], a); [[M`55\%`, 0, 15.4], [M`24\%`, 1, 37.5], [M`21\%`, 2, 50]].forEach(([m, i, c]) => { put(m, 330, Y0 - c * U + 28, 84, { al: 'c', c: CC[i], a: a[i] }); group(690, Y0 - c * U, i ? .72 : 1, () => CAUSE[i](a[i])); }); });
   if (!b) { wr(A`خطأ زد المشروطة`, 1840, 340, 104, id, 'w10', { c: K.y }); wr(A`النزول وضياع الطور`, 1840, 570, 92, id, 'w19', { c: TIM }); wr(A`التحكّم`, 1840, 760, 112, id, 'w25', { c: CTL }); wr(A`التسرّب`, 1840, 950, 112, id, 'w29', { c: LEK }); }
   else { wr(A`أيّها نصلح أوّلًا؟`, 1840, 380, 108, id, 'w1', { c: K.y }); wr(A`هل يكفي سبب واحد`, 1840, 640, 100, id, 'w4', { c: BAD }); wr(A`لنصل إلى {m|\Gr{\tfrac{1}{1000}}}؟`, 1840, 850, 112, id, 'w10'); hold('932', '933', 490, 600, 112, { bg: 1 }); } };
 // ---- 933 ----
