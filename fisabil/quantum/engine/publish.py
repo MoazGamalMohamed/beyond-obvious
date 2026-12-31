@@ -1,6 +1,7 @@
 """publish.py: one finished lecture on YouTube. Nothing here runs without moaz's OK for that lecture.
    python publish.py up L01 2027-01-04T18:00:00Z FOLDER    private upload with a date, cover, texts in Arabic and English; the id goes into the state file
    python publish.py captions L01 FOLDER                   Arabic and English captions
+   python publish.py cover L01 FOLDER                      the cover again (when the daily quota stopped it)
    python publish.py text L01 FOLDER                       writes the title and the description again (after a change in the text file)
    python publish.py check L01                             what YouTube has: state, date, captions, premiere
 FOLDER holds L01_video.mp4, L01_publish.txt, L01_cover.jpg, L01_ar.srt, L01_en.srt. A Premiere cannot be set here: it is one click in YouTube Studio.
@@ -53,6 +54,8 @@ if what == 'up':
         if p: print('%3d %%' % (100 * p.progress()), flush=True)
     state['uploaded'][code] = dict(id=a['id'], publishAt=when, title=s['title'], premiere=False); save(); print('https://youtu.be/' + a['id'], a['status'])
     y.thumbnails().set(videoId=a['id'], media_body=MediaFileUpload(os.path.join(folder, code + '_cover.jpg'))).execute(); print('cover set')
+elif what == 'cover':
+    youtube().thumbnails().set(videoId=state['uploaded'][code]['id'], media_body=MediaFileUpload(os.path.join(sys.argv[3], code + '_cover.jpg'))).execute(); print('cover set')
 elif what == 'captions':
     y, v = youtube(), state['uploaded'][code]['id']
     for lang, name in (('ar', 'العربية'), ('en', 'English')):
