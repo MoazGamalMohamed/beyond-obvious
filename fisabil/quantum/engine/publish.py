@@ -12,8 +12,8 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
-POST = os.environ.get('AUTOPOST', '/mnt/project-files/studio/autopost'); TOKEN, STATE = os.path.join(POST, 'token_fisabil.json'), os.path.join(POST, 'state_fs_course_yt.json'); CHANNEL = 'UC2L4wx8oIv2M_udbBtMGZHQ'
-AUTH = 'https://www.googleapis.com/auth/'; TAGS = ['المادة الطوبولوجية', 'فيزياء المادة المكثفة', 'فيزياء الكم', 'ميكانيكا الكم', 'محاضرات فيزياء بالعربية', 'topological matter', 'condensed matter physics', 'topology in physics', 'physics lecture', 'physics in Arabic']
+POST = os.environ.get('AUTOPOST', '/mnt/project-files/studio/autopost'); TOKEN, STATE = os.path.join(POST, 'token_fisabil.json'), os.path.join(POST, 'state_fs_quantum_yt.json'); CHANNEL = 'UC2L4wx8oIv2M_udbBtMGZHQ'
+AUTH = 'https://www.googleapis.com/auth/'; TAGS = ['الحوسبة الكمية', 'الحاسوب الكمي', 'الكيوبت', 'ميكانيكا الكم', 'فيزياء الكم', 'محاضرات فيزياء بالعربية', 'في سبيل العلم', 'quantum computing', 'quantum computer', 'qubit', 'quantum mechanics', 'quantum computing course', 'quantum computing in Arabic']
 
 
 def youtube():
@@ -36,7 +36,14 @@ def snippet(code, folder):
     ar, en, body, eng = texts(code, folder); return dict(title=ar, description=body, tags=TAGS, categoryId='27', defaultLanguage='ar', defaultAudioLanguage='ar'), {'en': dict(title=en, description=eng)}
 
 
-state = json.load(open(STATE)) if os.path.exists(STATE) else {'uploaded': {}}; what, code = sys.argv[1:3]
+def save():                                                                    # two copies: the project folder can be full
+    t = json.dumps(state, ensure_ascii=False, indent=1); open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uploaded.json'), 'w').write(t)
+    try:
+        with open(STATE, 'w') as f: f.write(t)
+    except OSError as e: print('STATE NOT WRITTEN in the project folder:', e, '- copy engine/uploaded.json there')
+
+
+LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uploaded.json'); have = [json.load(open(f)) for f in (LOCAL, STATE) if os.path.exists(f) and os.path.getsize(f)]; state = max(have, key=lambda s: len(s['uploaded'])) if have else {'uploaded': {}}; what, code = sys.argv[1:3]
 if what == 'up':
     when, folder = sys.argv[3:5]; assert code not in state['uploaded'], 'already uploaded'
     s, loc = snippet(code, folder); y = youtube(); body = dict(snippet=s, localizations=loc, status=dict(privacyStatus='private', publishAt=when, selfDeclaredMadeForKids=False, embeddable=True))
@@ -44,7 +51,7 @@ if what == 'up':
     while a is None:
         p, a = r.next_chunk()
         if p: print('%3d %%' % (100 * p.progress()), flush=True)
-    state['uploaded'][code] = dict(id=a['id'], publishAt=when, title=s['title'], premiere=False); json.dump(state, open(STATE, 'w'), ensure_ascii=False, indent=1); print('https://youtu.be/' + a['id'], a['status'])
+    state['uploaded'][code] = dict(id=a['id'], publishAt=when, title=s['title'], premiere=False); save(); print('https://youtu.be/' + a['id'], a['status'])
     y.thumbnails().set(videoId=a['id'], media_body=MediaFileUpload(os.path.join(folder, code + '_cover.jpg'))).execute(); print('cover set')
 elif what == 'captions':
     y, v = youtube(), state['uploaded'][code]['id']
@@ -55,6 +62,6 @@ elif what == 'text':
 elif what == 'check':
     y, v = youtube(), state['uploaded'][code]['id']; i = y.videos().list(part='snippet,status,contentDetails,liveStreamingDetails,processingDetails,localizations', id=v).execute()['items'][0]
     print('https://youtu.be/' + v, '|', i['snippet']['title']); print(i['status']); print({k: i['contentDetails'].get(k) for k in ('duration', 'definition', 'caption')}, i.get('processingDetails', {}).get('processingStatus'), 'premiere:', i['snippet']['liveBroadcastContent'], i.get('liveStreamingDetails')); print('languages', list(i.get('localizations', {})))
-    if i['snippet']['liveBroadcastContent'] == 'upcoming': state['uploaded'][code]['premiere'] = True; json.dump(state, open(STATE, 'w'), ensure_ascii=False, indent=1)
+    if i['snippet']['liveBroadcastContent'] == 'upcoming': state['uploaded'][code]['premiere'] = True; save()
     try: print('captions', [(c['snippet']['language'], c['snippet']['status']) for c in y.captions().list(part='snippet', videoId=v).execute()['items']])
     except Exception as e: print('captions cannot be read:', str(e)[:120])
