@@ -2,8 +2,8 @@
 import * as B from 'board'; import { K, M, A, put, q, at, on, ss, io, cl, lerp, line, arrow, dot, ring, rrect, alpha, num, rng } from 'board';
 import { wr, fade, w, linT, pb, hold, gist, tx, fx, lab, row, bar, plotBox, lets, ST, SIM, C5, C7, C9, TGT, BAD, GREY, HLP } from './kit.js';
 const P = 10, CD = [[9, C9, M`13\,p^2`, '52'], [7, C7, M`16\,p^2`, '65'], [5, C5, M`10\,p^2`, '40']];
-const codes = a => CD.forEach(([n, c, m], i) => alpha(a[i], () => { const y = 290 + 270 * i; for (let k = 0; k < n; k++) { dot(110 + 92 * k, y, 34, '#14303c'); ring(110 + 92 * k, y, 34, { c, w: 7 }); } put(m, 480, y + 146, 92, { al: 'c', c }); }));
-const know = () => { const b = on('932', -.05), id = b ? '932' : '931', d = b ? 1 - .7 * ss(at(id, 'e'), at(id, 'e') + .5, B.T) : 1; pb(P, b ? 1 : 0); alpha(d, () => codes(b ? [1, 1, 1] : [fade(id, 'w22'), fade(id, 'w26'), fade(id, 'w29')]));
+const codes = (a, g = [1, 1, 1]) => CD.forEach(([n, c, m], i) => alpha(g[i], () => { const y = 290 + 270 * i; for (let k = 0; k < n; k++) { dot(110 + 92 * k, y, 34, '#14303c'); ring(110 + 92 * k, y, 34, { c, w: 7 }); } put(m, 480, y + 146, 92, { al: 'c', c, a: a[i] }); }));
+const know = () => { const b = on('932', -.05), id = b ? '932' : '931', d = b ? 1 - .7 * ss(at(id, 'e'), at(id, 'e') + .5, B.T) : 1; pb(P, b ? 1 : 0); alpha(d, () => codes(b ? [1, 1, 1] : [fade(id, 'w22'), fade(id, 'w26'), fade(id, 'w29')], b ? [1, 1, 1] : ['w2', 'w4', 'w5'].map(k => fade(id, k))));
   if (!b) { tx(A`خطأ في كلّ أيون`, 340, id, 'w7', 104, BAD); fx(M`p=\tfrac{2}{1000}`, 560, id, 'w11', 124); tx(A`تضيع الحالة`, 780, id, 'w14', 108); tx(A`مثل مربّع {m|p}`, 950, id, 'w18', 108, K.y); }
   else { tx(A`كم مرّة أفضل`, 340, id, 'w1', 108, K.y, 1812); tx(A`من أيون واحد؟`, 500, id, 'w7', 108); tx(A`والقياس يخطئ أيضًا:`, 760, id, 'w11', 92, HLP); tx(A`كم نسمح به؟`, 975, id, 'w18', 108, HLP, 1812); hold('932', '933', 490, 560, 112, { bg: 1 }); } };
 // one dot = the state is lost once in a million rounds
