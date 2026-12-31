@@ -336,7 +336,7 @@ VIS = {
                                                                     ("الشرق", None, 1500, 470), ("الغرب", None, 420, 470)]),
     ("c7", 3): dict(kind="duo", mood_E="shock", props=[("1f9ed", "بوصلة", 960, 250, 210), ("274c", "بوصلة", 960, 250, 190)]),
     ("c7", 4): dict(kind="photo", photo=PYR_NIGHT, move="in", focus=(0.5, 0.85)),
-    ("c7", 5): dict(kind="number", text="٢ سم", on="سانتيين", photo=PYR_AIR),
+    ("c7", 5): dict(kind="number", text="٢ سم", on="سانتي", photo=PYR_AIR),
     ("c7", 6): dict(kind="number", text="١٤٦ متر", on="مِيَّة", photo=PYR_LOW),
     ("c7", 7): dict(kind="photo", photo=LINCOLN, move="in"),
     ("c7", 8): dict(kind="number", text="٣٨٠٠ سنة", on="تلات", photo=PYR_NIGHT),
@@ -344,7 +344,7 @@ VIS = {
     ("c7", 10): dict(kind="photo", photo=GALLERY, move="in", blur=0),
     ("c7", 11): dict(kind="number", text="٤٧ متر", on="سبعة", photo=GALLERY),
     ("c7", 12): dict(kind="number", text="٢٠١٧", on="ألفين", photo=GREAT2),
-    ("c7", 13): dict(kind="number", text="٢٠٢٣", on="ألفين", photo=PYR_LOW),
+    ("c7", 13): dict(kind="number", text="٢٠٢٣", on="ممر", photo=PYR_LOW),
     ("c7", 14): dict(kind="photo", photo=PYR_NIGHT, move="out", focus=(0.5, 0.85)),
     # end
     ("end", 0): dict(kind="duo", mood_E="smug", props=[("1f6f8", "فضائيين", 960, 250, 210), ("274c", "خالص", 960, 250, 190)]),
