@@ -2,6 +2,7 @@
    python publish.py up L01 2027-01-04T18:00:00Z FOLDER    private upload with a date, cover, texts in Arabic and English; the id goes into the state file
    python publish.py captions L01 FOLDER                   Arabic and English captions
    python publish.py text L01 FOLDER                       writes the title and the description again (after a change in the text file)
+   python publish.py date L01 2027-01-04T18:00:00Z         moves a video that is still private to another day
    python publish.py check L01                             what YouTube has: state, date, captions, premiere
 FOLDER holds L01_video.mp4, L01_publish.txt, L01_cover.jpg, L01_ar.srt, L01_en.srt. A Premiere cannot be set here: it is one click in YouTube Studio.
 Needs google-api-python-client. Refuses every channel except the Arabic one."""
@@ -52,6 +53,10 @@ elif what == 'captions':
         y.captions().insert(part='snippet', body=dict(snippet=dict(videoId=v, language=lang, name=name, isDraft=False)), media_body=MediaFileUpload(os.path.join(sys.argv[3], '%s_%s.srt' % (code, lang)), mimetype='application/octet-stream')).execute(); print('captions', lang)
 elif what == 'text':
     s, loc = snippet(code, sys.argv[3]); y = youtube(); y.videos().update(part='snippet,localizations', body=dict(id=state['uploaded'][code]['id'], snippet=s, localizations=loc)).execute(); print('texts written')
+elif what == 'date':
+    y, v = youtube(), state['uploaded'][code]['id']; i = y.videos().list(part='status', id=v).execute()['items'][0]; assert i['status']['privacyStatus'] == 'private', 'not private any more'
+    r = y.videos().update(part='status', body=dict(id=v, status=dict(privacyStatus='private', publishAt=sys.argv[3], selfDeclaredMadeForKids=False, embeddable=True))).execute()
+    state['uploaded'][code]['publishAt'] = sys.argv[3]; json.dump(state, open(STATE, 'w'), ensure_ascii=False, indent=1); print(code, r['status']['privacyStatus'], r['status'].get('publishAt'))
 elif what == 'check':
     y, v = youtube(), state['uploaded'][code]['id']; i = y.videos().list(part='snippet,status,contentDetails,liveStreamingDetails,processingDetails,localizations', id=v).execute()['items'][0]
     print('https://youtu.be/' + v, '|', i['snippet']['title']); print(i['status']); print({k: i['contentDetails'].get(k) for k in ('duration', 'definition', 'caption')}, i.get('processingDetails', {}).get('processingStatus'), 'premiere:', i['snippet']['liveBroadcastContent'], i.get('liveStreamingDetails')); print('languages', list(i.get('localizations', {})))
