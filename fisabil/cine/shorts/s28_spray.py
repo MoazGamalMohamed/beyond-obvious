@@ -161,7 +161,7 @@ def shot(c, i, u, d, t):
     elif i == 4: C("كل ما تسخن… الغاز يزق أكتر", 0.0, color=ORANGE, px=84)
     elif i == 5: C("تنفجر… والغاز بيولع", 0.0, color=RED, px=100)
     elif i == 6: step(c, u, 1); C("ابعدها عن البوتاجاز والدفاية", 0.3, color=GREEN, px=84)
-    elif i == 7: step(c, u, 2); C("مش في العربية في الشمس", 0.3, color=RED, px=90)
+    elif i == 7: step(c, u, 2); C("مش في عربيتك في الشمس", 0.3, color=RED, px=90)
     elif i == 8: step(c, u, 3); C("عمرك ما ترش ناحية نار", 0.3, color=RED, px=92)
     elif i == 9: C("ولا تخرمها… ولا ترميها في النار", 0.0, color=RED, px=76)
 

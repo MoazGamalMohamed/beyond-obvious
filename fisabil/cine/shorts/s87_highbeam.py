@@ -161,14 +161,14 @@ def shot(c, i, u, d, t):
     if i in (0, 1, 2, 6, 7, 8):                           # quiet band behind the caption: no road line or dust colour under the words
         c.drawRect(skia.Rect.MakeLTRB(0, 0, W, 560), skia.Paint(Shader=skia.GradientShader.MakeLinear(
             [(0, 0), (0, 560)], [col((12, 10, 10), 0.9), col((12, 10, 10), 0.9), col((12, 10, 10), 0.0)], [0.0, 0.72, 1.0])))
-    if i == 0: C("سايق بالليل… واللي جاي منور العالي", -1.0, color=YEL, px=74)
+    if i == 0: C("سايق بالليل… والنور العالي في عينك", -1.0, color=YEL, px=74)
     elif i == 1: C("عينك اتعمت شوية", 0.0, px=100)
     elif i == 2: C("وما شفتش الراجل اللي بيعدي", 0.0, color=RED, px=80)
     elif i == 3: C("نني عينك بالليل مفتوح على الآخر", 0.0, color=YEL, px=74)
     elif i == 4: C("النور القوي بيغرق عينك… والصورة تبيض", 0.0, color=YEL, px=66)
     elif i == 5: C("عينك محتاجة ثواني عشان ترجع تشوف", 0.0, color=CYAN, px=70)
     elif i == 6: step(c, u, 1); C("بص على الخط اللي على اليمين", 0.3, color=GREEN, px=80)
-    elif i == 7: step(c, u, 2); C("هدي السرعة لحد ما عينك ترجع", 0.3, color=GREEN, px=78)
+    elif i == 7: step(c, u, 2); C("هدي السرعة… واستنى عينك ترجع", 0.3, color=GREEN, px=78)
     elif i == 8: step(c, u, 3); C("وطي نورك أول ما تشوف عربية جاية", 0.3, color=GREEN, px=70)
     elif i == 9: C("الإزاز والنضارة نضاف", 0.0, color=CYAN, px=92)
 

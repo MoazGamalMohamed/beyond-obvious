@@ -43,9 +43,9 @@ def smoke(c, x0, x1, y0, y1, t, a=1.0, n=26, drift=0.0):
         glow_blob(c, x, y, 70 + 60 * q[3], SMOKE, 0.30 * a)
 
 
-def room(c, a=1.0):
+def room(c, a=1.0, top=True):
     dark(c); floor(c)
-    stroke(c, line((60, FL - 800), (1020, FL - 800)), DIM, 3, 0.5 * a, glow=0)
+    if top: stroke(c, line((60, FL - 800), (1020, FL - 800)), DIM, 3, 0.5 * a, glow=0)
 
 
 def door(c, t, opn=0.0, hot=1.0, seal=0.0, a=1.0):
@@ -144,7 +144,7 @@ def shot(c, i, u, d, t):
         ring(c, 820, FL - 820, 70, k, "ثانية", RED, px=40)
     elif i == 6:                                 # one: before you open, touch the door and handle with the back of your hand
         k = smooth(seg(u, 0.1 * d, 0.5 * d))
-        cam(c, 1.35, 640, FL - 360, t=t); room(c); door(c, t, hot=0.6)
+        cam(c, 1.35, 640, FL - 360, t=t); room(c, top=False); door(c, t, hot=0.6)
         x = 420
         hd = mix(point(hip(x), PS, 1, 0, 24, -10), (DX0 + 120, FL - 420), k) if u < 0.55 * d else \
             mix((DX0 + 120, FL - 420), (HANDLE[0] - 40, HANDLE[1]), smooth(seg(u, 0.55 * d, 0.75 * d)))

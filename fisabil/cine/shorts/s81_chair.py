@@ -105,7 +105,7 @@ def shot(c, i, u, d, t):
         stroke(c, line((bx, SHY), (bx, FL - 300)), WOOD, 10, 1.0, glow=0.3)
         arrow(c, hand[0] - 180, hand[1] - 50, hand[0] - 40, hand[1] - 50, YEL, 8, k, head=24)
         arrow(c, hand[0] - 40, hand[1] + 50, hand[0] - 180, hand[1] + 50, RED, 8, seg(u, 0.4 * d, 0.7 * d), head=24)
-        text(c, "نفس القوة", hand[0] - 60, hand[1] + 130, 40, WHITE, seg(u, 0.6 * d, 0.8 * d))
+        text(c, "نفس القوة", hand[0] + 94, hand[1] + 60, 34, WHITE, seg(u, 0.6 * d, 0.8 * d))
     elif i == 5:                                 # and no friction holds the chair, so it runs from under you
         k = smooth(seg(u, 0.1 * d, 0.8 * d))
         cam(c, 1.0, 600, FL - 480, t=t); dark(c); floor(c); shelf(c)
@@ -152,7 +152,7 @@ def shot(c, i, u, d, t):
 
     if i == 0: C("طلعت على كرسي المكتب… عشان توصل للرف", -1.0, px=70)
     elif i == 1: C("ومديت إيدك ناحية الرف", 0.0, px=90)
-    elif i == 2: C("والكرسي جري لورا… ووقعت", 0.0, color=RED, px=88)
+    elif i == 2: C("والكرسي جري لورا… وقعت", 0.0, color=RED, px=88)
     elif i == 3: C("العجل بيتحرك بأقل احتكاك", 0.0, color=YEL, px=86)
     elif i == 4: C("تزق الرف… يزقك لورا بنفس القوة", 0.0, color=CYAN, px=76)
     elif i == 5: C("مفيش احتكاك يمسك الكرسي", 0.0, color=RED, px=86)

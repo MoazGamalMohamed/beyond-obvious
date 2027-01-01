@@ -137,7 +137,7 @@ def shot(c, i, u, d, t):
     elif i == 1: C("واحد صدع… والتاني نعسان", 0.0, color=RED, px=92)
     elif i == 2: C("ومحدش شاكك في حاجة", 0.0, color=RED, px=100)
     elif i == 3: C("الفحم بيطلع أول أكسيد الكربون", 0.0, color=YEL, px=78)
-    elif i == 4: C("ما لوش لون ولا ريحة", 0.0, color=RED, px=104)
+    elif i == 4: C("ملوش لون ولا ريحة", 0.0, color=RED, px=104)
     elif i == 5: C("بيمسك في دمك أقوى من الأكسجين", 0.0, color=YEL, px=78)
     elif i == 6: C("المخ ما ياخدش أكسجين", 0.0, color=RED, px=100)
     elif i == 7: step(c, u, 1); C("ما تولعش فحم في أوضة مقفولة", 0.3, color=GREEN, px=80)

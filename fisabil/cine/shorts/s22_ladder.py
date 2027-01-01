@@ -82,7 +82,7 @@ def shot(c, i, u, d, t):
                hands=((hx - 60, hy - 330 + 260 * k), (hx + 80, hy - 320 + 250 * k)), feet=((hx + 120, hy + 40), (hx + 150, hy + 10)))
         stroke(c, line((150, FL - 800), (150, FL)), YEL, 5, 1 - k * 0.3, glow=0.8, dash=(18, 12))
         for yy in (FL - 800, FL): stroke(c, line((120, yy), (180, yy)), YEL, 5, 1.0)
-        tx(c, "٣ م", 150, FL - 400, 70, YEL, 1.0, 1, maxw=200)
+        tx(c, "٣ م", 150, FL - 880, 70, YEL, 1.0, 1, maxw=200)
     elif i in (3, 4, 5):                         # the push at the foot; flatter = bigger; past friction it slides
         cam(c, 1.0, CX, 1000, t=t); room(c, t, bulb=0.0)
         if i == 3: ang = 62; k = seg(u, 0.1 * d, 0.5 * d)
