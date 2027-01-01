@@ -45,7 +45,7 @@ def smoke(c, x0, x1, y0, y1, t, a=1.0, n=26, drift=0.0):
 
 def room(c, a=1.0):
     dark(c); floor(c)
-    stroke(c, line((60, FL - 900), (1020, FL - 900)), DIM, 3, 0.5 * a, glow=0)
+    stroke(c, line((60, FL - 800), (1020, FL - 800)), DIM, 3, 0.5 * a, glow=0)
 
 
 def door(c, t, opn=0.0, hot=1.0, seal=0.0, a=1.0):

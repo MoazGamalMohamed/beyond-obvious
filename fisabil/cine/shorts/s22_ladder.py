@@ -100,7 +100,7 @@ def shot(c, i, u, d, t):
         text(c, "زقة", foot[0] - push * k / 2, FL - 100, 52, RED, k, maxw=200)
     elif i == 6:                                 # one: the 1-in-4 rule
         k = smooth(seg(u, 0.1 * d, 0.6 * d)); m = smooth(seg(u, 0.5 * d, 0.9 * d))
-        cam(c, 1.0, CX, 1000, t=t); room(c, t)
+        cam(c, 0.86, 700, 1010, t=t); room(c, t)
         foot, top = ends(75.5)
         ladder(c, foot, top)
         stroke(c, line((WALLX + 40, top[1]), (WALLX + 40, top[1] + (FL - top[1]) * k)), YEL, 6, 1.0, glow=1.0, dash=(18, 12))
@@ -133,15 +133,15 @@ def shot(c, i, u, d, t):
         if out: xmark(c, 900, 760, 70, seg(u, 0.15 * d, 0.3 * d), 1.0, w=12)
         else: check(c, 900, 760, 70, seg(u, w + 0.2, w + 0.5))
     elif i == 9:                                 # three points of contact, always
-        cam(c, 1.0, CX, 1000, t=t); room(c, t)
+        cam(c, 1.0, 660, 960, t=t); room(c, t)
         foot, top = ends(75.5)
         ladder(c, foot, top)
-        climber(c, foot, top, 0.35, t)
-        ft = along(foot, top, 0.35); ft2 = along(foot, top, 0.45); h1 = along(foot, top, 0.71); h2 = along(foot, top, 0.77)
+        climber(c, foot, top, 0.35, t, reach=along(foot, top, 0.86))
+        ft = along(foot, top, 0.35); ft2 = along(foot, top, 0.45); h1 = along(foot, top, 0.71); h2 = along(foot, top, 0.86)
         for j, p in enumerate((h1, h2, ft)):
             g = seg(u, 0.15 * d + 0.2 * j, 0.35 * d + 0.2 * j)
-            stroke(c, circle(p[0], p[1], 40), GREEN, 6, g, glow=1.2)
-            tx(c, ar_num(j + 1), p[0] - 110, p[1], 60, GREEN, g, 1, maxw=100)
+            stroke(c, circle(p[0], p[1], 34), GREEN, 6, g, glow=1.2)
+            tx(c, ar_num(j + 1), p[0] + (110 if j < 2 else -110), p[1], 60, GREEN, g, 1, maxw=100)
     else:
         outro(c, u, d, i, t)
     c.restore()

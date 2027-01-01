@@ -75,7 +75,7 @@ def shot(c, i, u, d, t):
     elif i == 1:                                 # minutes later: it bursts
         k = seg(u, 0.0, 0.65 * d); b = seg(u, 0.65 * d, d)
         cam(c, lerp(1.9, 2.3, k), CANX - 40, TOPY - 160, t=t, shake=10 * (1 - b) * (b > 0)); kitchen_can(c, t, swell=k, burst=b)
-        tx(c, "+" + ar_num(1 + int(9 * k)) + " د", CANX - 180, TOPY - 300, 60, YEL, 1.0 - b, 1, maxw=300)
+        text(c, ar_num(3 + int(7 * k)) + " دقايق", CANX - 165, TOPY - 290, 38, YEL, 1.0 - b, maxw=300)
         if b > 0: fireball(c, CANX, TOPY - 160, b, t)
     elif i == 2:                                 # fire sprays across the whole kitchen
         k = seg(u, 0.0, d)
@@ -98,7 +98,8 @@ def shot(c, i, u, d, t):
         for sg in (-1, 1):
             for m in range(3): arrow(c, CX - 60 + sg * 90, top + 80 + 120 * m, CX - 60 + sg * lerp(170, 260, k), top + 80 + 120 * m, lerp_c(GAS, RED, k), lerp(6, 14, k), 1.0, head=lerp(18, 34, k))
         heatwaves(c, CX - 60, 1520, t, 1.0, n=4, spread=70)
-        thermo(c, 950, 1350, 520, 0.2 + 0.75 * k, "°" + ar_num(int(lerp(25, 60, k))), lerp_c(YEL, RED, k))
+        thermo(c, 850, 1350, 520, 0.2 + 0.75 * k, " ", lerp_c(YEL, RED, k))
+        tx(c, "°" + ar_num(int(lerp(25, 60, k))), 850, 1470, 70, lerp_c(YEL, RED, k), 1.0, 1, maxw=300)
     elif i == 5:                                 # until it gives way, and the gas burns
         k = seg(u, 0.0, 0.45 * d); b = seg(u, 0.45 * d, 0.85 * d)
         cam(c, 1.0, CX, 1000, t=t, shake=8 * k * (b == 0)); dark(c)
