@@ -1357,3 +1357,4 @@ LEX.update({"دروسك": ("دُرُوسِك", "", "author"), "المكفوفي�
 # moaz Jan 1 20:08Z (F01): «مايل» light ي (maayil, short i); «فِرَق» (teams) = kasra ف + fatha ر (NOT «فَرْق» difference)
 LEX.update({"مايل": ("مَايِل", "", "moaz"), "فِرَق": ("فِرَق", "teams", "moaz")})
 LEX.update({"وفِرَق": ("وِفِرَق", "and teams", "moaz")})
+LEX.update({"نظرية": ("نَظَرِيَّة", "", "author")})
