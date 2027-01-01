@@ -56,7 +56,8 @@ def one(n):
     if n in FILM: src=f'فيلم «{FILM[n]}»';full=f'الفيلم كامل على قناتنا: «{FILM[n]}».'
     else: k=int(cc[1:]);src=f'المحاضرة {k}، {LEC[cc[0]]}';full=f'المحاضرة كاملة على قناتنا: «{LEC[cc[0]]}، المحاضرة {k}».'
     mu='Investigations' if n in (111,120,129,138,144) else MUS[n%5]
-    return f'## FS-E{n} | {src} | {W[dt.weekday()]} {day} {M[m][1]} 2027، 7 صباحًا بتوقيت الوسط ({z})\nالعنوان: {t}\nالوصف: {d} {full}\nالمصدر: {s}\nالموسيقى: {mu}, Kevin MacLeod (incompetech.com), CC BY 4.0\nالتعليق الأول: {c}\nالوسوم: {g}\nالفيديو المرتبط (Related video): {src}\n'
+    import re as _r; ar=[x.strip() for x in _r.split('،',g) if _r.match('[\u0621-\u064a ]+$',x.strip())]; h=[{'t':'#المادة_الطوبولوجية','q':'#الحوسبة_الكمية','a':'#الذكاء_الاصطناعي'}.get('' if n in FILM else cc[0],'#علوم'),'#'+ar[0].replace(' ','_') if ar else '', '#في_سبيل_العلم']
+    return f'## FS-E{n} | {src} | {W[dt.weekday()]} {day} {M[m][1]} 2027، 7 صباحًا بتوقيت الوسط ({z})\nالعنوان: {t}\nالوصف: {d} {full}\nالمصدر: {s}\nالموسيقى: {mu}, Kevin MacLeod (incompetech.com), CC BY 4.0\nالتعليق الأول: {c}\nالوسوم: {g}\nالهاشتاغات: {" ".join(dict.fromkeys(x for x in h if x))}\nالفيديو المرتبط (Related video): {src}\n'
 if __name__=='__main__':
     o,a,b=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]);open(o,'w').write('# شورتات الدعوة: نصوص النشر\n\n'+'\n'.join(one(n) for n in range(a,b+1)))
     for n in T: assert len(T[n][0])<=95,(n,len(T[n][0]))

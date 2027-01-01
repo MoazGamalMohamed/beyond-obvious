@@ -1,7 +1,7 @@
 """ck.py SET [MAX] : best take of every line (a reworded line counts only its takes >= 4) -> L/SET/pick.json; lecture lines -> L/SET/ln (trim, level, word times), clock tl1NN.json, mix1NN.json, voices fin1NN/"""
 import json,os,re,subprocess as sp,sys,glob
 S=sys.argv[1];D=f'L/{S}';J=json.load(open(f'L/{S}.json'))['lines'];RW={'e106_111':[703,804,909,1002],'e112_117':[1201,1210,1304,1403,1404,1506,1602,1701,1703]}
-try: RW.update(json.load(open('L/rw.json')))
+try: [RW.__setitem__(k,sorted({*RW.get(k,[]),*v})) for k,v in json.load(open("L/rw.json")).items()] #(json.load(open('L/rw.json')))
 except FileNotFoundError: pass
 b={}
 for f in sorted(glob.glob(D+'/best_*/best.json')):
