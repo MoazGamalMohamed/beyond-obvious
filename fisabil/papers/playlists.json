@@ -1,12 +1,57 @@
-{"note": "Created only after moaz approves the first video. Main list holds every film, a subject list opens with its first film. fs_playlist_sync.py: add state_fs_papers_yt.json -> main title, and rec['subject'] -> the subject title.",
- "main": {"title": "ورقة واحدة", "description": "في كلّ فيديو ورقة علميّة واحدة مهمّة، نشرحها بلغة سهلة: السؤال، والفكرة، والنتيجة، وأين يجب أن نشكّ. One important scientific paper per video, explained simply in standard Arabic, with English captions."},
+{
+ "note": "Created only after moaz approves the first video. Main list holds every film, a subject list opens with its first film. fs_playlist_sync.py: add state_fs_papers_yt.json -> main title, and rec['subject'] -> the subject title.",
+ "main": {
+  "title": "ورقة واحدة",
+  "description": "في كلّ فيديو ورقة علميّة واحدة مهمّة، نشرحها بلغة سهلة: السؤال، والفكرة، والنتيجة، وأين يجب أن نشكّ. One important scientific paper per video, explained simply in standard Arabic, with English captions."
+ },
  "subjects": {
-  "mind": "ورقة واحدة: العقل والتعلّم", "physics": "ورقة واحدة: الفيزياء", "life": "ورقة واحدة: الأحياء والطبّ",
-  "earth_space": "ورقة واحدة: الأرض والفضاء", "ai": "ورقة واحدة: الذكاء الاصطناعيّ", "society": "ورقة واحدة: المجتمع"},
+  "mind": "ورقة واحدة: العقل والتعلّم",
+  "physics": "ورقة واحدة: الفيزياء",
+  "life": "ورقة واحدة: الأحياء والطبّ",
+  "earth_space": "ورقة واحدة: الأرض والفضاء",
+  "ai": "ورقة واحدة: الذكاء الاصطناعيّ",
+  "society": "ورقة واحدة: المجتمع"
+ },
  "candidates": {
-  "mind": ["Karpicke & Roediger, Science 319, 966 (2008): film 1", "Loftus & Palmer, J. Verbal Learn. Verbal Behav. 13, 585 (1974): one word changes what a witness remembers"],
-  "physics": ["Novoselov et al., Science 306, 666 (2004): graphene with sticky tape", "Ashkin et al., Opt. Lett. 11, 288 (1986): holding a grain with light"],
-  "life": ["Marshall & Warren, Lancet 323, 1311 (1984): a bacterium in the stomach causes ulcers", "Takahashi & Yamanaka, Cell 126, 663 (2006): a skin cell becomes young again"],
-  "earth_space": ["Alvarez et al., Science 208, 1095 (1980): a thin layer of clay and the end of the dinosaurs", "Mayor & Queloz, Nature 378, 355 (1995): the first planet round another sun"],
-  "ai": ["Silver et al., Nature 550, 354 (2017): a program that learns Go by playing itself", "Obermeyer et al., Science 366, 447 (2019): an algorithm that is unfair by choosing the wrong number"],
-  "society": ["Granovetter, Am. J. Sociol. 78, 1360 (1973): why jobs come from distant friends", "Watts & Strogatz, Nature 393, 440 (1998): why the world is small"]}}
+  "mind": [
+   "Karpicke & Roediger, Science 319, 966 (2008): film 1",
+   "Loftus & Palmer, J. Verbal Learn. Verbal Behav. 13, 585 (1974): one word changes what a witness remembers"
+  ],
+  "physics": [
+   "Novoselov et al., Science 306, 666 (2004): graphene with sticky tape",
+   "Ashkin et al., Opt. Lett. 11, 288 (1986): holding a grain with light"
+  ],
+  "life": [
+   "Marshall & Warren, Lancet 323, 1311 (1984): a bacterium in the stomach causes ulcers",
+   "Takahashi & Yamanaka, Cell 126, 663 (2006): a skin cell becomes young again"
+  ],
+  "earth_space": [
+   "Alvarez et al., Science 208, 1095 (1980): a thin layer of clay and the end of the dinosaurs",
+   "Mayor & Queloz, Nature 378, 355 (1995): the first planet round another sun"
+  ],
+  "ai": [
+   "Silver et al., Nature 550, 354 (2017): a program that learns Go by playing itself",
+   "Obermeyer et al., Science 366, 447 (2019): an algorithm that is unfair by choosing the wrong number"
+  ],
+  "society": [
+   "Granovetter, Am. J. Sociol. 78, 1360 (1973): why jobs come from distant friends",
+   "Watts & Strogatz, Nature 393, 440 (1998): why the world is small"
+  ]
+ },
+ "plan": {
+  "E04 Jan 24": "earth_space: Alvarez et al., Science 208, 1095 (1980)",
+  "E05 Jan 31": "ai: Silver et al., Nature 550, 354 (2017)",
+  "E06 Feb 7": "society: Watts & Strogatz, Nature 393, 440 (1998)",
+  "E07 Feb 14": "mind: Loftus & Palmer, J. Verbal Learn. Verbal Behav. 13, 585 (1974)",
+  "E08 Feb 21": "physics: Ashkin et al., Opt. Lett. 11, 288 (1986)",
+  "E09 Feb 28": "life: Takahashi & Yamanaka, Cell 126, 663 (2006)",
+  "E10 Mar 7": "earth_space: Mayor & Queloz, Nature 378, 355 (1995)",
+  "E11 Mar 14": "ai: Obermeyer et al., Science 366, 447 (2019)",
+  "E12 Mar 21": "society: Granovetter, Am. J. Sociol. 78, 1360 (1973)",
+  "E13 Mar 28": "mind: O'Keefe & Dostrovsky, Brain Res. 34, 171 (1971)",
+  "E14 Apr 4": "physics: Hau et al., Nature 397, 594 (1999)",
+  "E15 Apr 11": "life: Jinek et al., Science 337, 816 (2012)",
+  "E16 Apr 18": "earth_space: Rubin, Ford & Thonnard, Astrophys. J. 238, 471 (1980)",
+  "E17 Apr 25": "ai: Jumper et al., Nature 596, 583 (2021)"
+ }
+}
