@@ -1,0 +1,2 @@
+cd /home/user/work/eng/tmpE01; V=/home/user/work/eng/fisabil/papers/engine; P=/home/user/work/vv/bin/python; export HOWPUZZLE=$V/voice TMPD=$PWD BUILD=/home/user/work/eng/distE01 NODE_PATH=$(npm root -g)
+$P $V/voice/choose.py E01 picks.json $PWD/m ta=$PWD/taa.json en=$PWD/en.json "$@" && $P $V/lines.py full.json picks.json lines 2>&1 | grep -v -i loading | tail -15 && HEAD=.45 python3 $V/tl.py full.json tl.json lines/lines.json && sh $V/b.sh E01
