@@ -29,7 +29,8 @@ def commit(j, line):
         return
     log = f'swap_logs/{os.environ.get("GITHUB_RUN_ID", "local")}_{shard}.txt'
     os.makedirs("swap_logs", exist_ok=True); open(log, "a", encoding="utf-8").write(line + "\n")
-    sh = (f'git add --sparse "{j["base"]}" "{log}" && git commit -qm "FS swap: {line}" && '
+    msg = line.replace('"', "'").replace("`", "'").replace("$", "S").replace("\\", "/")
+    sh = (f'git add --sparse "{j["base"]}" "{log}" && git commit -qm "FS swap: {msg}" && '
           'for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase --autostash origin "$GITHUB_REF_NAME" && '
           'git push -q origin "HEAD:$GITHUB_REF_NAME" && break; git rebase --abort 2>/dev/null; sleep $((i*5+RANDOM%7)); done')
     subprocess.run(["bash", "-c", sh])
@@ -86,8 +87,17 @@ for j in jobs:
     # heard «… r < s < y m l» = «رقصوا أيام لحد», refused because the donor line's own split put an n in «أيام»).
     # The signal checks (join, pause, pace, slivers) still run; the line is flagged for moaz's ear in the review reel.
     env["FS_SWAP_WORDS_CHECK"] = "0" if j.get("words_check") is False else "1"
-    rc = subprocess.run(cmd, env=env).returncode
-    res.append(f'{j["code"]} L{j["line"]} [{j["words"]}] ' + ("OK" if rc == 0 else "NO CLEAN DONOR (take kept)" if rc == 3 else f"FAIL rc={rc}"))
+    pr = subprocess.run(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+    rc = pr.returncode; sys.stdout.write(pr.stdout); sys.stdout.flush()
+    why = ""
+    if rc != 0:      # Jan 1: say WHY (best take's flags / the error), so the next step (reword, LEX) needs no re-run
+        import re as _re
+        tk = [(int(m.group(1)), m.group(2)) for m in _re.finditer(r"take \d+: score=(\d+) (.*)", pr.stdout)]
+        if tk:
+            why = " | best: " + min(tk)[1].replace("pauses=[] ", "").replace("same=[] ", "").replace("heavy=[] ", "")[:300]
+        else:
+            why = " | " + " ".join(pr.stdout.strip().splitlines()[-1:])[:300]
+    res.append(f'{j["code"]} L{j["line"]} [{j["words"]}] ' + ("OK" if rc == 0 else "NO CLEAN DONOR (take kept)" if rc == 3 else f"FAIL rc={rc}") + why)
     print(res[-1], flush=True)
     commit(j, res[-1])
 
