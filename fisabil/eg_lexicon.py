@@ -1343,3 +1343,6 @@ LEX.update({"شغّله": ("شَغَّلُه", "", "author")})  # imperative «t
 LEX.update({"والمساحة": ("وِالمِسَاحَة", "", "author"), "ومديرهم": ("وِمُدِيرْهُم", "", "author"), "والأرضية": ("وِالأَرْضِيَّة", "", "author")})  # F01 rewords Dec 30
 LEX.update({"دفتر": ("دَفْتَر", "", "author"), "رفعوا": ("رَفَعُوا", "", "author"), "يحلوا": ("يِحِلُّوا", "", "author"), "والتيران": ("وِالتِّيرَان", "", "author"), "بتهجم": ("بِتِهْجِم", "", "author")})  # F01-F03 rewords Dec 30 (2)
 LEX.update({"طرقة": ("طُرْقَة", "", "author"), "مستخبية": ("مِسْتَخَبِّيَة", "", "author")})  # F0107 L13 reword Dec 31
+
+# Jan 1: moaz own recordings say «مليار» as mulyaar ([m u l y a r]) -> align (F0307 L10 kept failing as milyuur)
+LEX.update({"مليار": ("مُلْيَار", "", "moaz")})
