@@ -1,0 +1,2 @@
+# works through L/rqueue, one film at a time ("106" lecture, "d111" detective); only one heavy job (voice or film) runs at any time
+cd /home/user/inv; while :; do J=$(head -1 L/rqueue 2>/dev/null); [ -z "$J" ] && { sleep 3; continue; }; sed -i 1d L/rqueue; case $J in d*) flock L/cpu.lock sh L/godet.sh ${J#d} 4;; *) flock L/cpu.lock sh L/go.sh $J 4;; esac > L/rq_$J.log 2>&1; sh L/sheet.sh ${J#d}; echo "$(date -u +%T) $J $(grep -hE 'I:|sil|ERR|rror' L/rq_$J.log | tr '\n' ' ')" >> L/rq.log; done

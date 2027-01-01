@@ -4,7 +4,7 @@ export const breaks = o => Object.assign(BRK, o);
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, u) => a + (b - a) * u;
 export const ss = (a, b, x) => { const u = clamp((x - a) / (b - a || 1e-9)); return u * u * (3 - 2 * u); }, lin = (a, b, x) => clamp((x - a) / (b - a || 1e-9));
 export const back = u => { u = clamp(u); return u ? 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2) : 0; };
-export const CAP = '"BB","BL"', BIG = '"LZ","BL"';
+export const CAP = '"BB","BL"', BIG = '"LZ","BX"';
 export function word(g, s, x, y, size, o = {}) { const k = o.k ?? 1; if (k <= 0 || (o.a ?? 1) <= 0) return; g.save(); g.globalAlpha *= o.a ?? 1; g.translate(x, y); g.rotate(o.rot ?? 0); g.scale(k, k); g.direction = o.ltr ? 'ltr' : 'rtl'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `${o.w ?? 400} ${size}px ${o.font ?? BIG}`; g.lineJoin = 'round'; g.strokeStyle = o.st ?? 'rgba(6,16,26,.92)'; g.lineWidth = o.lw ?? size * .2; g.strokeText(s, 0, 0); g.fillStyle = o.c ?? '#fff'; g.fillText(s, 0, 0); g.restore(); }
 // the spoken line, two rows at most; the word being said lights up
 export function caption(g, l, t, o = {}) {
@@ -16,4 +16,4 @@ export function caption(g, l, t, o = {}) {
   pg.forEach((r, ri) => { const rw = r.reduce((a, i) => a + wd[i] + sp, -sp); for (const ps of [0, 1]) { let x = 540 + rw / 2; for (const i of r) { const on = t >= l.w[i][0] - .03 && t < (l.w[i + 1]?.[0] ?? l.w[i][1] + .2) - .03, y = y0 + (ri - (pg.length - 1) / 2) * size * 1.32, cx = x - wd[i] / 2; g.save(); g.translate(cx, y); if (on) g.scale(1.06, 1.06); if (!ps) { g.strokeStyle = 'rgba(6,14,24,.95)'; g.lineWidth = size * .26; g.strokeText(ws[i], 0, 0); } else { g.fillStyle = on ? (o.hi ?? '#ffd24a') : (o.c ?? '#fff'); g.fillText(ws[i], 0, 0); } g.restore(); x -= wd[i] + sp; } } }); g.restore();
 }
 export const pill = (g, s, x, y, size, o = {}) => { const k = o.k ?? 1; if (k <= 0) return; g.save(); g.translate(x, y); g.scale(k, k); g.font = `800 ${size}px ${CAP}`; g.direction = 'rtl'; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(s).width + size * 1.1, h = size * 1.75; g.fillStyle = o.bg ?? '#ffd24a'; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h / 2); g.fill(); g.fillStyle = o.c ?? '#10202c'; g.fillText(s, 0, size * .05); g.restore(); };
-export async function fonts(base) { for (const [n, f, o] of [['BB', 'bb-ar.woff2', { weight: '400 800' }], ['LZ', 'lz-ar.woff2', {}], ['BL', 'bb-la.woff2', { weight: '400 800' }]]) { const ff = new FontFace(n, `url(${base}/${f})`, o); await ff.load(); document.fonts.add(ff); } }
+export async function fonts(base) { for (const [n, f, o] of [['BB', 'bb-ar.woff2', { weight: '400 800' }], ['LZ', 'lz-ar.woff2', {}], ['BL', 'bb-la.woff2', { weight: '400 800' }], ['BX', 'bx.woff2', {}]]) { const ff = new FontFace(n, `url(${base}/${f})`, o); await ff.load(); document.fonts.add(ff); } }
