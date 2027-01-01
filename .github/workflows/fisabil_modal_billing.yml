@@ -1,0 +1,23 @@
+name: Fi Sabil - Modal billing report (read-only)
+on:
+  push:
+    branches: [claude/project-thread-xrdc6n]
+    paths: [modal_assets/billing_check.txt]
+jobs:
+  billing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Modal spend this month and last month (no containers started)
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          pip install -q -U modal
+          export MODAL_TOKEN_ID="$(printf %s "$MODAL_TOKEN_ID" | tr -d '[:space:]')" MODAL_TOKEN_SECRET="$(printf %s "$MODAL_TOKEN_SECRET" | tr -d '[:space:]')"
+          modal --version
+          echo "== this month (daily) =="; modal billing report --for "this month" --resolution d || true
+          echo "== last month =="; modal billing report --for "last month" || true
+          echo "== Dec 19 on, by resource =="; modal billing report --start 2026-12-19 --show-resources || true
