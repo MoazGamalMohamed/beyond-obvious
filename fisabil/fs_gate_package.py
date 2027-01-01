@@ -11,8 +11,11 @@ while os.path.exists(f"{SRC}/L{n:02d}.json"):
     mix+=[a,np.zeros(int((0.45 if j["text"].rstrip().endswith(("؟",".","!")) else 0.3)*sr),np.float32)]; n+=1
 # moaz Dec 20 07:05Z (P017 test): a line the gate FAILED must never reach a video.
 # Refuse to package unless every failed line carries moaz's own ear OK (take JSON "ear_ok").
+def _rushed(j):   # moaz Jan 1 F01 test: a word >=32 phones/s (and >1.6x the line) was swallowed = hard
+    import re as _re
+    return any(float(m.group(1))>=32 for h in j.get("hes",[]) for m in [_re.search(r"rushed: (\d+) phones/s",str(h))] if m)
 def _hard(j):   # real gate failures; ranking points (hes, soft not_like_moaz / vowel_rare) don't block
-    return bool(j.get("ear_bad") or j.get("heavy_bad") or j.get("voice_bad") or
+    return bool(j.get("ear_bad") or j.get("heavy_bad") or j.get("voice_bad") or _rushed(j) or
                 any(len(f) > 1 and (f[1] in ("heavy_light", "unlike_moaz") or (f[1] == "not_like_moaz" and len(f) > 2 and float(f[2].rsplit("distance ", 1)[-1].rstrip(")")) >= 1.0)) for f in j.get("sound", [])))
 bad=[l["i"] for l in lines if _hard(json.load(open(f"{SRC}/L{l['i']:02d}.json"))) and not json.load(open(f"{SRC}/L{l['i']:02d}.json")).get("ear_ok")]
 if bad and not os.environ.get("FS_PACKAGE_FORCE_MOAZ_OK"):

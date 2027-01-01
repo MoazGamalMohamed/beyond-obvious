@@ -7,6 +7,7 @@ when its take has no voice slip, every listener heard every word, and no hard so
 left; vo_gate (fisabil_tts) then only re-runs the one-speaker check. Lines that are not r5_ok keep the short held.
 """
 import os, sys, json, shutil
+import re
 import soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from fisabil_eps import EPS, VOICE
@@ -24,6 +25,7 @@ for i, (who, text, _o) in enumerate(ep["lines"]):
     if who == "E" and "mergedM" not in str(j.get("model", "")) and not os.environ.get("FS_ALLOW_STOCK"):
         flags.append("Mariam take not from her trained model (%s)" % j.get("model", "no stamp"))
     if j["voice_bad"]: flags.append("voice slip")
+    flags += ["rushed: " + str(h) for h in j.get("hes", []) if (lambda m: m and float(m.group(1)) >= 32)(re.search(r"rushed: (\d+) phones/s", str(h)))]   # moaz Jan 1
     if j["ear_bad"]: flags.append("not heard: " + ", ".join(j["ear_bad"]))
     if j.get("heavy_bad"): flags.append("heavy/light: " + ", ".join(j["heavy_bad"]))
     flags += [f"{s[1]}: {s[0]}" for s in j["sound"] if len(s) > 1 and s[1] in HARD and "ضَغْط" not in s[0] and "ضَّغْط" not in s[0]]

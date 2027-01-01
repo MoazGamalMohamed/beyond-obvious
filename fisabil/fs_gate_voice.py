@@ -219,6 +219,8 @@ for i in idx:
             _med=float(np.median([x[0] for x in _rates])) if len(_rates)>=3 else 0
             for _r,k,w in _rates:
                 if _med and _r>1.6*_med: hes=list(hes)+[(k,w,"rushed: %.0f phones/s vs line %.0f"%(_r,_med))]
+                # moaz Jan 1 F01 test: swallowed words (>=32 phones/s, e.g. F0106 L5 140, F0101 L2/L5 40) are a HARD fail
+                if _med and _r>1.6*_med and _r>=32: r["bad"]=list(r["bad"])+["%s (rushed %.0f phones/s)"%(w,_r)]
         except Exception as e: print("pace check:",e)
         # moaz Dec 13 23:36Z: «كده» is keda (one d), never kedda
         for j,t in enumerate(toks):
