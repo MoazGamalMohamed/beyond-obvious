@@ -1349,3 +1349,5 @@ LEX.update({"مليار": ("مُلْيَار", "", "moaz")})
 
 # moaz Jan 1 03:38Z (F01): «هتغرز» kasra on ر; «اتبنى» final short a (gate rule)
 LEX.update({"هتغرز": ("هَتِغْرِز", "", "moaz"), "بتغرز": ("بِتِغْرِز", "", "moaz")})
+# Jan 1: words of the F01 / P051 rewords (author entries)
+LEX.update({"بضيع": ("بَضِيع", "", "author"), "والحجارة": ("وِالحِجَارَة", "", "author"), "وحجارة": ("وِحِجَارَة", "", "author"), "تطلعلها": ("تِطْلَعْلَهَا", "", "author")})
