@@ -1,7 +1,6 @@
 {
  "k": 4,
- "path": "/tmp/takes/FS-P058/L01.c0.wav",
- "score": 0,
+ "score": 4,
  "ear_bad": [],
  "sound": [],
  "pauses": [],
@@ -9,7 +8,10 @@
  "same": [],
  "vowel": [],
  "heavy_bad": [],
- "hes": [],
+ "hes": [
+  "«اللي» 0.26s, dip 40 ms before the next word (he: ~0.14 s, no dip)",
+  "shadda on ي not confirmed: والعربية"
+ ],
  "unref": [
   "وِالعَرَبِيَّة",
   "شَافِتْهُوش"
@@ -17,44 +19,48 @@
  "heard": {
   "W": "والعربية اللي جاية ما شفتهوش",
   "E": "والعربيه اللي جايه ما شافتهوش",
-  "C": "والعربية اللي جاية ما شفتهوش"
+  "C": "والعربية الليه جاية ما شفتهوش"
  },
- "phones": "w a l E a r b ii y a t l i j a y a m aa $ a f i t h uu",
- "ipa": "w a a l a r b iː a l iː ɡ a iː a m aː ʃ a f i t h uː ʃ",
+ "phones": "w a l E a r a b ii y a a l ii g r ii yy a m aa $ a f t u h uu $",
+ "ipa": "w u a l a r a b iː ʔ l iː ɡ a iː a m aː ʃ a f t u h uː ʃ",
  "words": [
   [
    "والعربية",
    0.0,
-   0.67
+   0.74
   ],
   [
    "اللي",
-   0.67,
-   0.87
+   0.74,
+   1.0
   ],
   [
    "جاية",
-   0.87,
-   1.19
+   1.0,
+   1.36
   ],
   [
    "ما",
-   1.19,
-   1.35
+   1.36,
+   1.48
   ],
   [
    "شافتهوش.",
-   1.35,
-   2.11
+   1.48,
+   2.16
   ]
  ],
- "say": "وِالعَرَبِيَّة اللِّي جاية مَا شَافِتْهُوش.",
- "i": 1,
+ "say": "وِالعَرَبِيَّة اللِّي جَايَّة مَا شافتهوش.",
  "text": "والعربية اللي جاية ما شافتهوش.",
- "takes": 1,
- "sec": 60,
- "all_scores": [
-  0
- ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-P058_L01_line/L01.c6.wav",
+   "say": "وِالعَرَبِيَّة اللِّي جَايَّة مَا شافتهوش.",
+   "pace": 0.06
+  }
+ ]
 }
