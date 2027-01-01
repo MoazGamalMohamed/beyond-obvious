@@ -81,11 +81,13 @@ def prepare():
 
 
 # moaz Dec 19 01:52Z: Modal unlocked, monthly cap $29 -> T4 GPU shards; spend is booked in modal_assets/spend.json
-RATE_PER_H = 1.0          # T4 $0.59/h + 4 cores + 16 GiB ~ $0.91/h, rounded UP so the ledger never under-counts
-CAP = 0.0                 # moaz Dec 19 05:46Z: Modal shows $2.80 left of $29 -> NO new Modal runs this month (ledger undercounted)
+RATE_PER_H = 1.6          # Jan 1: Dec real bill ~$28 vs ledger ~$17.6 -> x1.6 so the ledger never under-counts again
+CAP = 24.0                # moaz Jan 1 07:25Z: use Modal up to his $29 limit (January spend $0 by `modal billing report`); $5 kept as margin
+SHARD_MIN = 100           # Jan 1 (Dec 19 lesson: 15 shards ran 40 min and returned nothing): short shards, ~2-3 lines each
+MAX_SHARDS = 6            # Dec 19 lesson: few parallel containers
 
 
-@app.function(image=img, volumes={"/vol": vol}, gpu="T4", cpu=4.0, memory=16384, timeout=4 * 3600)
+@app.function(image=img, volumes={"/vol": vol}, gpu="T4", cpu=4.0, memory=16384, timeout=SHARD_MIN * 60)
 def shard(i, n):
     p = _private(); m, e = _models(p)
     env = dict(os.environ, FS_DEVICE="cuda", FS_THREADS="4", FS_VOICE_MODEL=m, FS_VOICE_MODEL_E=e, FS_SSL_REF="0",
@@ -124,13 +126,23 @@ def main():
     spent += json.load(open(os.path.join(HERE, "spend.json"))).get(month, 0.0) if os.path.exists(os.path.join(HERE, "spend.json")) else 0.0
     book = {month: 0.0}
     print(f"{len(cfg['jobs'])} jobs in {n} shards -> {n} Modal T4 containers; booked this month ${spent:.2f} of ${CAP}", flush=True)
-    if spent >= CAP:
-        print("MODAL MONTHLY BUDGET REACHED: not starting (use the GitHub CPU swap workflow)", flush=True); sys.exit(4)
+    if n > MAX_SHARDS:
+        print(f"refusing: {n} shards > MAX_SHARDS {MAX_SHARDS}", flush=True); sys.exit(5)
+    # Dec 19 lesson: book the WORST case BEFORE launch (every shard to its timeout + start-up + the merge), then
+    # replace it with the measured minutes at the end; a run that would pass the cap does not start at all
+    worst = round((n * (SHARD_MIN + 5) + 30) / 60 * RATE_PER_H, 2)
+    if spent + worst > CAP:
+        print(f"MODAL BUDGET: this run could cost ${worst:.2f}; month ${spent:.2f} + that > ${CAP}: not starting", flush=True); sys.exit(4)
+    book[month] = worst; json.dump(book, open(led, "w"), indent=1)
+    print(f"pre-booked worst case ${worst:.2f}", flush=True)
     print("voices:", prepare.remote(), flush=True)
+    book[month] = round(30 / 60 * RATE_PER_H, 3)       # the merge/prepare container (upper bound)
     allres = []
     for res in shard.starmap([(i, n) for i in range(n)], return_exceptions=True):
         if isinstance(res, Exception):
-            print("SHARD FAILED", repr(res)[:800], flush=True); continue
+            print("SHARD FAILED", repr(res)[:800], flush=True)
+            book[month] = round(book[month] + (SHARD_MIN + 5) / 60 * RATE_PER_H, 3); json.dump(book, open(led, "w"), indent=1)
+            continue
         with tarfile.open(fileobj=io.BytesIO(res.pop("tar")), mode="r:gz") as tf:
             tf.extractall(src)
         print(f"=== shard {res['shard']} rc={res['rc']} {res['min']} min ===\n{res['log'][-6000:]}", flush=True)
