@@ -26,6 +26,7 @@ for i, (who, text, _o) in enumerate(ep["lines"]):
         flags.append("Mariam take not from her trained model (%s)" % j.get("model", "no stamp"))
     if j["voice_bad"]: flags.append("voice slip")
     flags += ["rushed: " + str(h) for h in j.get("hes", []) if (lambda m: m and float(m.group(1)) >= 32)(re.search(r"rushed: (\d+) phones/s", str(h)))]   # moaz Jan 1
+    flags += ["اللي sliver: " + str(h) for h in j.get("hes", []) if "dip" in str(h) and "اللي" in str(h)]   # FS_RULES §3
     if j["ear_bad"]: flags.append("not heard: " + ", ".join(j["ear_bad"]))
     if j.get("heavy_bad"): flags.append("heavy/light: " + ", ".join(j["heavy_bad"]))
     flags += [f"{s[1]}: {s[0]}" for s in j["sound"] if len(s) > 1 and s[1] in HARD and "ضَغْط" not in s[0] and "ضَّغْط" not in s[0]]

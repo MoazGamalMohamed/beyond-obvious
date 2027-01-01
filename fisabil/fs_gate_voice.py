@@ -205,8 +205,10 @@ for i in idx:
         heavy_bad=[(w,y) for _i,w,y in rep if w!="voice" and any("said light" in r for r in y)]   # moaz Dec 7: water مَيَّة = HEAVY meem
         syms=fs_gate.hear_t(S,p); sfl,unref=fs_gate.sound_flags(tg,syms,NAT)
         hes=fs_gate.run_on_flags(p,wv)
+        # FS_RULES §3 ("no sliver/pause after «اللي»", a [GATE] rule) was only a ranking point: hard from Jan 1 (below)
         gfl=fs_gate.geem_flags(tg,ph)+fs_gate.ipa_q_flags(tg,ph); sfl=list(sfl)+[(None,)+g for g in gfl]
         r=ear.judge(p,text)
+        if any("dip" in str(_h) and "اللي" in str(_h) for _h in hes): r["bad"]=list(r["bad"])+["اللي (sliver/dip after it)"]
         if "واحدة" in FT.bare(text) and any("واحد" not in h for h in r["heard"].values()):   # moaz: واحدة WITH its alif
             r["bad"]=list(r["bad"])+["واحدة"]
         # moaz Dec 13 20:50Z: «واحدة» skimmed (0.22 s in A08 L0, natural 0.34-0.38 s) and «بس؟» said "bassa/bassah"

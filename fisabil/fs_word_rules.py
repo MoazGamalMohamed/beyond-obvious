@@ -254,6 +254,12 @@ def check(tok, tg, per, pause=False, after_word=False):
         if not any(x in ("t", "T", "tt", "TT", "^") for x in q[-2:]):      # ^ = θ, the listener's t/θ class
             out.append(f"{b}: final ت before the pause not heard ({' '.join(per)})")
     out += moaz_vowels(b, per)
+    if b in AUTO_VOW and AUTO_VOW[b][0] == tg and per:     # a context spelling (homograph) is not moaz's word
+        _save = MOAZ_VOWELS.get(b); MOAZ_VOWELS[b] = AUTO_VOW[b][1]
+        try: out += moaz_vowels(b, per)
+        finally:
+            if _save is None: MOAZ_VOWELS.pop(b, None)
+            else: MOAZ_VOWELS[b] = _save
     return out
 
 
@@ -281,6 +287,46 @@ for _w, _rules in {
         "والحجر": [("ح", "a"), ("ج", "a")], "للحجر": [("ح", "a"), ("ج", "a")], "بالحجر": [("ح", "a"), ("ج", "a")], "فالحجر": [("ح", "a"), ("ج", "a")],
         "هتغرز": [("ر", "i")], "تغرز": [("ر", "i")], "بتغرز": [("ر", "i")], "وكور": [("ك", "u")]}.items():
     MOAZ_VOWELS[_w] = _rules
+
+
+# moaz Jan 1 (coordinator: "where the checker lets an old ruling through as a soft warning, make it a hard fail"):
+# every lexicon word whose source is moaz now has its vowels CHECKED, not only fed to the voice (الحجر passed with a
+# damma although the lexicon said fatha). Vowels on a و/ف/ب/ل prefix, the ال article and the word-final letter are
+# left out (they move with the neighbours/pause). Hand-written MOAZ_VOWELS entries win.
+H={'\u064e':'a','\u0650':'i','\u064f':'u','\u0652':'0'}
+def _lex_vowels(diac, MV_PH):
+    out=[]; s=diac
+    i=0; pos=0
+    letters=[]
+    while i<len(s):
+        ch=s[i]; i+=1
+        if ch in H or ch=='\u0651' or ch in '\u064b\u064c\u064d': continue
+        v=None; j=i
+        while j<len(s) and (s[j] in H or s[j] in '\u0651\u064b\u064c\u064d'):
+            if s[j] in H: v=H[s[j]]
+            j+=1
+        letters.append((ch,v))
+    bare=''.join(c for c,_ in letters)
+    start=0
+    if bare[:1] in 'وفبل' and len(bare)>4: start=1
+    if bare[start:start+2]=='ال': start+=2
+    for k,(c,v) in enumerate(letters):
+        if k<start or v is None or c not in MV_PH: continue
+        if k==len(letters)-1: continue          # word-final vowel: pause-dependent
+        out.append((c,v))
+    return out
+
+AUTO_VOW = {}      # bare word -> (moaz's vowelled form, rules); applied only when the line's target IS that form
+try:
+    import eg_lexicon as _EL
+    for _k, _v in _EL.LEX.items():
+        if isinstance(_v, tuple) and len(_v) > 2 and str(_v[2]).startswith("moaz"):
+            _kb = bare(_k)
+            if _kb not in MOAZ_VOWELS:
+                _r = _lex_vowels(_v[0], MV_PH)
+                if _r: AUTO_VOW[_kb] = (_v[0], _r)
+except Exception as _e:
+    print("fs_word_rules: lexicon vowels not loaded:", _e)
 
 
 def _base(x):

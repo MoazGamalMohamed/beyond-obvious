@@ -13,6 +13,7 @@ while os.path.exists(f"{SRC}/L{n:02d}.json"):
 # Refuse to package unless every failed line carries moaz's own ear OK (take JSON "ear_ok").
 def _rushed(j):   # moaz Jan 1 F01 test: a word >=32 phones/s (and >1.6x the line) was swallowed = hard
     import re as _re
+    if any("dip" in str(h) and "اللي" in str(h) for h in j.get("hes",[])): return True   # FS_RULES §3 اللي sliver
     return any(float(m.group(1))>=32 for h in j.get("hes",[]) for m in [_re.search(r"rushed: (\d+) phones/s",str(h))] if m)
 def _hard(j):   # real gate failures; ranking points (hes, soft not_like_moaz / vowel_rare) don't block
     return bool(j.get("ear_bad") or j.get("heavy_bad") or j.get("voice_bad") or _rushed(j) or
