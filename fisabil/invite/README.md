@@ -9,4 +9,6 @@ Self-contained vertical Shorts taken from a finished lecture or film. Each expla
 - Picture: `b.sh goat 1`, `render.js`; the detective one with render3.js of its engine
 - `texts.md` title, description, tags, first comment of each
 
+- FS-E103 (quantum, lecture 1) `src/path.js`, FS-E104 (AI, lecture 2) `src/lemon.js`, FS-E105 (detective film 2) `detective/v2.js`: lines in `lines_e103_105.py` (301.., 401.., 501..), clocks `mkb.py` / `mk5.sh`, `sheet.sh` = stills of every line, `join.sh` = final file + loudness
+
 Rules: one idea with its answer, never a trailer; the first picture is already the riddle; captions without vowel marks; the invitation names the full video and never says «بكرة»; goes out after the full video is public.
