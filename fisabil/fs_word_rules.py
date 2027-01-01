@@ -132,6 +132,9 @@ def check(tok, tg, per, pause=False, after_word=False):
     # Jan 1 (cadence listener, P084 L6 «وعينهم» heard like «عنهم»): the long ii of «عين» must be heard
     if re.fullmatch(r"[وبلف]?(?:ال|لل)?عين(?:ي|ك|كم|ه|ها|هم|نا|يه)?", b) and not any(x in ("ii", "II", "ee", "EE") for x in per):
         out.append(f"عين: long ii not heard ({' '.join(per)})")
+    # Jan 1 (cadence listener, P050 L2 «لراسك» "rasat", P062 L6 «عمرك» "3umrat"): a final ك heard as t is a wrong word
+    if g.endswith("ك") and per and per[-1] in ("t", "tt", "T") :
+        out.append(f"final ك heard as t ({' '.join(per)})")
     # Jan 1 (cadence listener, P066 L4 heard "m oo a"): water «المية» = mayya; a long u/o after the م is a wrong word
     if re.fullmatch(r"[وبلف]?(?:ال|لل)?مي[ةه]", b):
         m = next((i for i, x in enumerate(per) if x in ("m", "mm", "M")), None)

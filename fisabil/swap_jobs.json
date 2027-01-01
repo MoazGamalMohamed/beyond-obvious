@@ -1,15 +1,35 @@
 {
- "shards": 1,
+ "shards": 3,
  "jobs": [
   {
-   "code": "FS-F0105",
-   "base": "gpu_takes_d16/FS-F0105",
-   "line": 6,
+   "code": "FS-P050",
+   "base": "gpu_takes_d16/FS-P050",
+   "line": 2,
    "words": "*",
    "k": 20,
    "min_clean": 1,
    "keep_top": 3,
-   "why": "Jan 1: «أوي» failed the ear, reworded «طريق طويل مايل»"
+   "why": "Jan 1: new rule final ك heard as t (cadence listener P050 L2 / P062 L6)"
+  },
+  {
+   "code": "FS-P045",
+   "base": "gpu_takes_d16/FS-P045",
+   "line": 0,
+   "words": "*",
+   "k": 20,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "Jan 1: new rule final ك heard as t (cadence listener P050 L2 / P062 L6)"
+  },
+  {
+   "code": "FS-F0202",
+   "base": "gpu_takes_d16/FS-F0202",
+   "line": 2,
+   "words": "*",
+   "k": 20,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "Jan 1: new rule final ك heard as t (cadence listener P050 L2 / P062 L6)"
   }
  ]
 }
