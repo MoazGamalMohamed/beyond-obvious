@@ -4,10 +4,9 @@ import * as B from 'board'; import { K, M, A, put, at, on, ss, lin, io, cl, lerp
 import { I as I0, paper, w, f1, pop, wr, sheet, scaleAt, tick, cross } from '../../E01/scenes/kit.js';
 export * from '../../E01/scenes/kit.js';
 export const I = { ...I0, el: '#1f6fa8', hole: '#d9772b', c: '#3f4d57', c2: '#61717c', plate: '#7a5ba8', tape: '#e8c25a' };
-const STEPS = [A`السؤال`, A`العقبة`, A`الفكرة`, A`النتيجة`, A`لماذا؟`, A`الشكّ`, A`غدًا`];
-export const page = n => { paper(); if (n == null) return; const X = i => 1795 - 190 * i; line([[X(0), 52], [X(6), 52]], { c: I.pale, w: 4 }); line([[X(0), 52], [X(n), 52]], { c: I.gold, w: 5 }); STEPS.forEach((m, i) => { dot(X(i), 52, i === n ? 13 : 9, i <= n ? I.gold : I.pale); put(m, X(i), 118, i === n ? 50 : 42, { al: 'c', c: i === n ? I.ink : I.soft, a: i === n ? 1 : .6 }); }); };
-// the conclusion of a part: always the same strip at the foot of the page
-export const concl = (m, id, k, z = 88) => { const u = f1(id, k, .5); if (u <= 0) return; group(0, 60 * (1 - u), 1, () => alpha(u, () => { sheet(110, 905, 1700, 145, { s: I.gold, w: 7, r: 22 }); rrect(1540, 905, 270, 145, 22, I.gold); put(A`الخلاصة`, 1675, 1003, 84, { al: 'c', c: '#fffaf0' }); wr(m, 1500, 1006, z, id, k, { c: I.ink }); })); };
+export const page = () => paper();
+// the idea of a part: one bold line at the foot of the page, with a gold stroke under it
+export const concl = (m, id, k, z = 88) => { const u = f1(id, k, .5); if (u <= 0) return; alpha(u, () => { rrect(0, 898, 1920, 182, 0, 'rgba(250,244,226,.86)'); }); wr(m, 960, 1000, z * 1.12, id, k, { al: 'c', c: I.ink }); line(Array.from({ length: 30 }, (_, i) => [960 + (i / 29 - .5) * 1100 * u, 1046 + 5 * Math.sin(i * .5)]), { c: I.gold, w: 10 }); };
 // a flat piece of graphene seen from an angle: nx x nz cells; lift(x, z) = height of a point, s = size of a bond
 const S3 = Math.sqrt(3);
 const cells = new Map(); const hexes = (nx, nz) => { const k = nx + '|' + nz; if (cells.has(k)) return cells.get(k); const P = [], N = new Map(); for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) for (const q of [0, 1]) { const x = (i + (j % 2) / 2 + q / 2) * S3, z = j * 1.5 + q * .5 * 1; N.set(`${i},${j},${q}`, P.length); P.push([x, z]); } const E = []; for (let a = 0; a < P.length; a++) for (let b = a + 1; b < P.length; b++) if (Math.abs(Math.hypot(P[a][0] - P[b][0], P[a][1] - P[b][1]) - 1) < .06) E.push([a, b]); const cx = nx * S3 / 2, cz = (nz * 1.5 - 1) / 2; P.forEach(p => { p[0] -= cx; p[1] -= cz; }); const r = { P, E }; cells.set(k, r); return r; };

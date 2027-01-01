@@ -2,8 +2,7 @@
 import * as B from 'board'; import { K, M, A, put, at, on, ss, lin, io, cl, lerp, line, arrow, dot, ring, arc, poly, alpha, rrect, group, num, rng, n1, TAU, PI } from 'board';
 import { I as I0, sheet, tick, cross, paper, wr, w, f1, pop, scaleAt } from '../../E02/scenes/kit.js'; export * from '../../E02/scenes/kit.js';
 export const I = { ...I0, bact: '#7a4fa8', acid: '#b9c23a', ulc: '#c23b2e', wall: '#e7a7a0', wall2: '#cf8079', muc: '#9fc9de' };
-const STEPS = [A`المعروف`, A`الملاحظة`, A`التجربة`, A`النتيجة`, A`السبب؟`, A`الشكّ`, A`غدًا`];
-export const page = n => { paper(); if (n == null) return; const X = i => 1795 - 190 * i; line([[X(0), 52], [X(6), 52]], { c: I.pale, w: 4 }); line([[X(0), 52], [X(n), 52]], { c: I.gold, w: 5 }); STEPS.forEach((m, i) => { dot(X(i), 52, i === n ? 13 : 9, i <= n ? I.gold : I.pale); put(m, X(i), 118, i === n ? 50 : 40, { al: 'c', c: i === n ? I.ink : I.soft, a: i === n ? 1 : .6 }); }); };
+export const page = () => paper();
 // one bacterium: a bent rod of one and a half waves with a bundle of tails at one end
 export const bact = (x, y, s, r = 0, o = {}) => group(x, y, s, () => { const g = B.g, t = B.T * 5 + (o.ph ?? 0), c = o.c || I.bact; g.save(); g.rotate(r); g.lineCap = g.lineJoin = 'round'; for (let k = 0; k < 4; k++) { g.strokeStyle = c; g.globalAlpha *= 1; g.lineWidth = 3; g.beginPath(); for (let i = 0; i <= 14; i++) { const u = i / 14, X = 62 + 70 * u, Y = (k - 1.5) * 15 * u + 9 * u * Math.sin(u * 8 - t + k * .7) - 10; i ? g.lineTo(X, Y) : g.moveTo(X, Y); } g.stroke(); }
   const P = () => { g.beginPath(); for (let i = 0; i <= 30; i++) { const u = i / 30, X = -66 + 132 * u, Y = 17 * Math.sin(u * TAU * 1.25 + .3); i ? g.lineTo(X, Y) : g.moveTo(X, Y); } }; P(); g.strokeStyle = '#3d2460'; g.lineWidth = 34; g.stroke(); P(); g.strokeStyle = c; g.lineWidth = 27; g.stroke(); g.translate(0, -6); P(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 7; g.stroke(); g.restore(); });
