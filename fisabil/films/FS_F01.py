@@ -103,7 +103,7 @@ SCRIPT = [
     ("c2", "E", "يعني جابوه في مركب؟", "felucca on the Nile"),
     ("c2", "P", "بالظبط… والدليل كان مستخبي في كهف جنب البحر الأحمر.", "Red Sea coast cave"),
     # ---------------- 3 ----------------
-    ("c3", "P", "سنة ألفين وتلاتاشر… فريق علماء كان بيحفر في وادي الجرف.", "Wadi al-Jarf"),
+    ("c3", "P", "ومن كام سنة… فريق علماء كان بيحفر في وادي الجرف.", "Wadi al-Jarf"),
     ("c3", "P", "ولقوا أقدم ورق بردي مكتوب في التاريخ!", "papyrus"),
     ("c3", "P", "وفيه دفتر بتاع واحد اسمه ميرر.", "name card Merer"),
     ("c3", "E", "يوميات؟! زي اللي بكتبها في الكشكول؟", "Mariam's notebook"),
@@ -146,7 +146,7 @@ SCRIPT = [
     ("c5", "P", "ناس بتقول كان طريق مستقيم… وناس بتقول كان بيلف حوالين الهرم.", "spiral ramp diagram"),
     ("c5", "P", "وفي فكرة إن الطريق كان جوه الهرم نَفْسُه!", "internal ramp diagram"),
     ("c5", "E", "طب مين فيهم الصح؟", ""),
-    ("c5", "P", "سنة ألفين وتمنتاشر… لقوا في محجر قديم طريق مايل أوي.", "Hatnub ramp"),
+    ("c5", "P", "وفي محجر قديم… لقوا طريق مايل أوي.", "Hatnub ramp"),
     ("c5", "P", "وعلى جنبه سلالم… وخروم لعمدان خشب كانوا بيلفوا عليها الحبال.", "post holes"),
     ("c5", "P", "والطريق ده من أيام خوفو نَفْسُه.", "date Khufu"),
     ("c5", "E", "يعني كانوا بيشدوا الحجر لفوق… زي الونش؟", ""),
@@ -177,14 +177,14 @@ SCRIPT = [
     ("c7", "P", "بغلطة أصغر من جزء صغير من درجة!", "1/15 of a degree"),
     ("c7", "E", "من غير بوصلة؟!", ""),
     ("c7", "P", "من غير بوصلة… يمكن استخدموا النجوم أو الشمس.", "stars over Giza"),
-    ("c7", "P", "والأرضية تحته مفيهاش ميل تقريبًا… الفرق حوالي اتنين سانتي على أكتر من ميتين متر.", "level line 230 m"),
+    ("c7", "P", "والأرضية تحته مفيهاش ميل… الفرق حوالي اتنين سانتي بس على أكتر من ميتين متر.", "level line 230 m"),
     ("c7", "P", "وطوله كان مِيَّة وستة وأربعين متر.", "146 m"),
     ("c7", "P", "وفضل أعلى مبنى في الدنيا… لحد ما اتبنت كنيسة في إنجلترا.", "Lincoln Cathedral"),
     ("c7", "P", "بعد حوالي تلات تلاف وتمنميت سنة!", "timeline"),
     ("c7", "E", "تلات تلاف وتمنميت سنة؟! ده العمارة اللي جنبنا وقعت بعد عشرين سنة!", "Mariam deadpan"),
     ("c7", "P", "وجواه ممر عالي اسمه البهو الكبير… طوله حوالي سبعة وأربعين متر.", "Grand Gallery"),
     ("c7", "E", "سبعة وأربعين متر؟! ده أطول من شارعنا!", ""),
-    ("c7", "P", "وسنة ألفين وسبعتاشر… لقوا جواه فراغ كبير محدش يعرف إيه هو.", "ScanPyramids big void"),
+    ("c7", "P", "وبأجهزة جديدة… لقوا جواه فراغ كبير محدش يعرف إيه هو.", "ScanPyramids big void"),
     ("c7", "P", "ومن كام سنة… أكدوا إن فيه ممر مستخبي جوه الهرم من ناحية الشَّمال.", "2023 corridor"),
     ("c7", "P", "يعني الهرم لسه مخبي أسرار.", "pyramid at night"),
     # ---------------- ending (loops back to the first line) ----------------
@@ -225,7 +225,7 @@ OBELISK_WIDE = "File:Unfinished Obelisk - Aswan - Egypt (4058823772).jpg"
 OBELISK_SIDE = "File:Assuan Unvollendeter Obelisk 34.jpg"
 WALL = dict(kind="ramp", ramp="sledge", style="wall", statue=True, crew=14)
 # c5 lines 6-7: the Hatnub quarry ramp (found 2018); line 7 carries the drawing on and lights up the post holes
-HATNUB6 = dict(kind="ramp", ramp="hatnub", labels=[("٢٠١٨", "ألفين", 1560, 130)])
+HATNUB6 = dict(kind="ramp", ramp="hatnub", labels=[("٢٠١٨", "محجر", 1560, 130)])
 HATNUB7 = dict(kind="ramp", ramp="hatnub", cont=True, holes_on="وخروم", labels=[("٢٠١٨", None, 1560, 130), ("سلالم", "سلالم", 860, 450)])
 
 VIS = {
@@ -275,7 +275,7 @@ VIS = {
     ("c2", 18): dict(kind="duo", mood_E="smug", props=[("26f5", "مركب", 960, 250, 210)]),
     ("c2", 19): dict(kind="photo", photo=ISS_EGYPT, move="in"),
     # c3: Merer's diary
-    ("c3", 0): dict(kind="number", text="٢٠١٣", on="ألفين", photo=ISS_EGYPT),
+    ("c3", 0): dict(kind="number", text="٢٠١٣", on="سنة", photo=ISS_EGYPT),
     ("c3", 1): dict(kind="duo", mood_P="smug", props=[("1f4dc", "بردي", 960, 250, 230)]),
     ("c3", 2): dict(kind="duo", mood_P="smug", props=[("1f4dc", 0, 960, 250, 230)]),
     ("c3", 3): dict(kind="duo", mood_E="happy", props=[("1f4d3", "الكشكول", 960, 250, 200)]),
@@ -343,7 +343,7 @@ VIS = {
     ("c7", 9): dict(kind="duo", mood_E="shock", props=[("1f3e2", "العمارة", 960, 250, 200)]),
     ("c7", 10): dict(kind="photo", photo=GALLERY, move="in", blur=0),
     ("c7", 11): dict(kind="number", text="٤٧ متر", on="سبعة", photo=GALLERY),
-    ("c7", 12): dict(kind="number", text="٢٠١٧", on="ألفين", photo=GREAT2),
+    ("c7", 12): dict(kind="number", text="٢٠١٧", on="جديدة", photo=GREAT2),
     ("c7", 13): dict(kind="number", text="٢٠٢٣", on="ممر", photo=PYR_LOW),
     ("c7", 14): dict(kind="photo", photo=PYR_NIGHT, move="out", focus=(0.5, 0.85)),
     # end
