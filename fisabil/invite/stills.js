@@ -1,0 +1,4 @@
+const{chromium}=require('/opt/node22/lib/node_modules/playwright');const fs=require('fs');
+(async()=>{const[,,b,out,sc,...ts]=process.argv;const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files']});const p=await br.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()=='error'&&console.log(m.text().slice(0,400)));
+await p.goto('file:///home/user/inv/out/index.html');await p.addScriptTag({path:`/home/user/inv/out/${b}.js`});console.log('dur',await p.evaluate(s=>SH.init(s,'file:///home/user/inv/out'),+sc));
+for(const t of ts){const t0=Date.now(),u=await p.evaluate(t=>SH.frame(t),+t);fs.writeFileSync(`${out}_${t}.jpg`,Buffer.from(u.split(',')[1],'base64'));console.log(t,Date.now()-t0)}await br.close()})()

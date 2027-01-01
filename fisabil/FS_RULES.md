@@ -121,6 +121,7 @@ This file is the **index and the rules those two do not carry** (voices, languag
 - **No-regression check before every sample** (see §0). **[GATE `fs_noregress.py`]**
 - **Platforms:** all 5 — YouTube, TikTok, Instagram, Facebook, Threads. Current FS slots (UTC): A 17:00, B 20:00, P 13:00, T 18:30, line 6 21:00, lab 15:00. Report **per channel**, never aggregate.
 - **Daily live verification:** the daily-posting routine checks every FS account against what is **actually live**, and catches up any gap the same day.
+- **Invitation Shorts (on top of the daily 3).** moaz, 2027-01-01: *"make shorts out of it, where we have sort of self contained short and we invite the audience to watch the full lecture or movie … make sure the video does add value and engaging as any other short … (not too demanding of course)"*. One complete idea with its answer, new vertical pictures (never a crop or a trailer), one light invitation in the last seconds that names the full video, out only after that video is public, never «بكرة». Ids FS-E101 and up. Code and texts: `fisabil/invite/`. **[PROCESS]**
 
 ---
 

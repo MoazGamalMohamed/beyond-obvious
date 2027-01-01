@@ -1,0 +1,1 @@
+cd /home/user/inv; npx esbuild src/$1.js --bundle --outfile=out/$1.js --format=iife --global-name=SH --alias:timeline=./tl$2.json --alias:three=./node_modules/three --log-level=error; printf '<!doctype html><meta charset=utf-8><body style="margin:0;background:#000"><canvas id=c></canvas>' > out/index.html
