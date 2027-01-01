@@ -1,23 +1,19 @@
 {
  "k": 4,
- "path": "/tmp/takes/FS-F0201/L03.c0.wav",
- "score": 1,
+ "score": 2,
  "ear_bad": [],
- "sound": [
-  [
-   "وِعِشْرِين",
-   "not_like_moaz",
-   "said [w a E i $ r ii n], he says [w aa E $$ ii m] (distance 1.4)"
-  ]
- ],
+ "sound": [],
  "pauses": [],
  "voice_bad": [],
  "same": [],
  "vowel": [],
  "heavy_bad": [],
- "hes": [],
+ "hes": [
+  "rushed: 62 phones/s vs line 29"
+ ],
  "unref": [
   "خَمْسَة",
+  "وِعِشْرِين",
   "المَخَدَّة"
  ],
  "heard": {
@@ -25,42 +21,46 @@
   "E": "خمسه و عشرين سنه علي المخده",
   "C": "خمسة وعشرين سنة على المخدة"
  },
- "phones": "x A m s a w a E i $ r ii n s a n a E a l aa l m a x A dd a a",
- "ipa": "f a m s a w a a ʃ r iː n s a n a a l ɛ l m a x a d a",
+ "phones": "h a m s a w a E i $ r ii n s a n a E a l aa l m a x A dd a",
+ "ipa": "x a m s w a ʃ r iː n s a n a l ɛ l m ə x a d d a",
  "words": [
   [
    "خمسة",
    0.0,
-   0.207
+   0.08
   ],
   [
    "وعشرين",
-   0.207,
-   0.65
+   0.08,
+   0.36
   ],
   [
    "سنة",
-   0.65,
-   1.07
+   0.36,
+   1.02
   ],
   [
    "على",
-   1.07,
-   1.21
+   1.02,
+   1.16
   ],
   [
    "المخدة؟!",
-   1.21,
-   1.67
+   1.16,
+   1.66
   ]
  ],
  "say": "خَمْسَة وِعِشْرِين سَنَة عَلَى المَخَدَّة؟",
- "i": 3,
  "text": "خمسة وعشرين سنة على المخدة؟!",
- "takes": 1,
- "sec": 765,
- "all_scores": [
-  1
- ],
- "model": "/tmp/m/mergedM3"
+ "model": "/tmp/m/mergedM3",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-F0201_L03_line/L03.c2.wav",
+   "say": "خَمْسَة وِعِشْرِين سَنَة عَلَى المَخَدَّة؟",
+   "pace": 0.11
+  }
+ ]
 }
