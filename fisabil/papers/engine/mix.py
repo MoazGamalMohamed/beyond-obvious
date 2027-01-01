@@ -31,6 +31,10 @@ for name, a, b, off, g, fi, fo in Q['music']:
     x = np.frombuffer(raw, np.float32).reshape(-1, 2)[:n].copy(); x = np.pad(x, ((0, n - len(x)), (0, 0))); x *= V / rms(x) * db(g); q = np.arange(n) / S; e = np.minimum(1, q / fi) * np.minimum(1, (q[-1] - q) / fo); a = int(t0 * S)
     bus[a:a + n] += x * (np.sin(np.clip(e, 0, 1) * np.pi / 2) ** 2)[:, None] * (1 + duck[a:a + n, None] * (db(5) - 1))       # 5 dB more where nobody speaks
 wet = np.zeros_like(bus)
+# ticks [time, how many, how many a second, level]: the dry clicks of a cell; the scene draws them at the same moments (tick j at t + j/r + .22/r*sin(7.3 j))
+for t, n, r, g in Q.get('ticks', []):
+    for j in range(n):
+        a = int((at(t) + j / r + .22 / r * np.sin(7.3 * j)) * S); q = np.arange(int(.05 * S)) / S; x = (np.sin(2 * np.pi * 1500 * q) + .5 * np.sin(2 * np.pi * 2900 * q)) * np.exp(-q * 160) * V * db(g) * 2; x = x[:max(0, N - a)]; bus[a:a + len(x)] += x[:, None]
 for t, fs, g in Q['bells']:
     a = int(at(t) * S); q = np.arange(int(3.2 * S)) / S
     for j, f in enumerate(fs):
