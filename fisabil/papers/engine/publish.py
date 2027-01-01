@@ -14,8 +14,10 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
-POST = os.environ.get('AUTOPOST', '/mnt/project-files/studio/autopost'); TOKEN, STATE = os.path.join(POST, 'token_fisabil.json'), os.path.join(POST, 'state_fs_quantum_yt.json'); CHANNEL = 'UC2L4wx8oIv2M_udbBtMGZHQ'
-AUTH = 'https://www.googleapis.com/auth/'; TAGS = ['الحوسبة الكمية', 'الحاسوب الكمي', 'الكيوبت', 'ميكانيكا الكم', 'فيزياء الكم', 'محاضرات فيزياء بالعربية', 'في سبيل العلم', 'quantum computing', 'quantum computer', 'qubit', 'quantum mechanics', 'quantum computing course', 'quantum computing in Arabic']
+POST = os.environ.get('AUTOPOST', '/mnt/project-files/studio/autopost'); TOKEN, STATE = os.path.join(POST, 'token_fisabil.json'), os.path.join(POST, 'state_fs_papers_yt.json'); CHANNEL = 'UC2L4wx8oIv2M_udbBtMGZHQ'
+AUTH = 'https://www.googleapis.com/auth/'
+
+TAGS = []                                                                       # every film has its own, at the end of its text file
 
 
 def youtube():
@@ -29,7 +31,7 @@ def youtube():
 
 
 def texts(code, folder):
-    t = open(os.path.join(folder, code + '_publish.txt'), encoding='utf-8').read().strip().split('\n'); ar, en = t[0].removeprefix('TITLE: '), t[1].removeprefix('TITLE (en): '); (body, eng) = (x.strip() for x in '\n'.join(t[2:]).split('=== EN ==='))
+    raw = open(os.path.join(folder, code + '_publish.txt'), encoding='utf-8').read(); raw, TAGS[:] = raw.split('=== FIRST COMMENT')[0], [x.strip() for x in raw.split('=== TAGS ===')[1].strip().split('\n')[0].split(',')]; t = raw.strip().split('\n'); ar, en = t[0].removeprefix('TITLE: '), t[1].removeprefix('TITLE (en): '); (body, eng) = (x.strip() for x in '\n'.join(t[2:]).split('=== EN ==='))
     assert t[0].startswith('TITLE: ') and t[1].startswith('TITLE (en): ') and max(len(ar), len(en)) <= 100 and max(len(body.encode()), len(eng.encode())) < 5000 and not re.search('[<>]|CHAPTERS', ar + en + body + eng), 'text file'
     return ar, en, body, eng
 
@@ -53,7 +55,7 @@ if what == 'up':
     while a is None:
         p, a = r.next_chunk()
         if p: print('%3d %%' % (100 * p.progress()), flush=True)
-    state['uploaded'][code] = dict(id=a['id'], publishAt=when, title=s['title'], premiere=False); save(); print('https://youtu.be/' + a['id'], a['status'])
+    state['uploaded'][code] = dict(id=a['id'], publishAt=when, title=s['title'], premiere=False, subject=os.environ['SUBJECT']); save(); print('https://youtu.be/' + a['id'], a['status'])
     y.thumbnails().set(videoId=a['id'], media_body=MediaFileUpload(os.path.join(folder, code + '_cover.jpg'))).execute(); print('cover set')
 elif what == 'cover':
     youtube().thumbnails().set(videoId=state['uploaded'][code]['id'], media_body=MediaFileUpload(os.path.join(sys.argv[3], code + '_cover.jpg'))).execute(); print('cover set')
