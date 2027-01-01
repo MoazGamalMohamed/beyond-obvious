@@ -1,0 +1,3 @@
+// main.js: «ورقة واحدة» 1, list of the pages in their order
+import { play } from 'play'; import { scenes as s0 } from './s0.js'; import { scenes as s1 } from './s1.js'; import { scenes as s2 } from './s2.js'; import { scenes as s3 } from './s3.js'; import { scenes as s5 } from './s5.js'; import { scenes as s6 } from './s6.js'; import { poster } from './cover.js';
+export const { at, dur, init, draw, frame, layout, poster: cover, mute, list } = play([...s0, ...s1, ...s2, ...s3, ...s5, ...s6], { poster });
