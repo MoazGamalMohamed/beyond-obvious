@@ -221,7 +221,7 @@ def check(tok, tg, per, pause=False, after_word=False):
         # moaz Dec 19 01:31Z (P018 «امسك فيها»): sukun on the ك - no vowel slipped in before the next word
         if per[-1] in VOW and len(per) >= 2 and per[-2] in ("k", "kk", "K"):
             out.append(f"{b}: sukun on ك ({' '.join(per)})")
-    if b.endswith("فرق") and b in ("فرق", "الفرق", "والفرق", "بفرق"):
+    if b.endswith("فرق") and b in ("فرق", "الفرق", "والفرق", "بفرق") and "فِرَق" not in tg:
         # moaz Dec 19 01:30Z (B15 «مفيش فرق»): sukun on ر (farq)
         k = next((i for i, x in enumerate(per) if x in ("r", "R", "rr")), None)
         if k is not None and k + 1 < len(per) and per[k + 1] in VOW:
@@ -268,7 +268,24 @@ def check(tok, tg, per, pause=False, after_word=False):
         q = [x for x in per if x not in VOW]
         if not any(x in ("t", "T", "tt", "TT", "^") for x in q[-2:]):      # ^ = θ, the listener's t/θ class
             out.append(f"{b}: final ت before the pause not heard ({' '.join(per)})")
-    out += moaz_vowels(b, per)
+    if "فِرَق" in tg:
+        # moaz Jan 1 20:08Z (F01 «شغالين في فرق», «زي فرق الكورة»): teams = «فِرَق», kasra on ف, fatha on ر
+        kf = next((i for i, x in enumerate(per) if x in ("f", "ff")), None)
+        kr = next((i for i, x in enumerate(per) if x in ("r", "R", "rr")), None)
+        if kf is None or kf + 1 >= len(per) or per[kf + 1] not in ("i", "I", "e"):
+            out.append(f"فرق (teams): moaz wants kasra on ف ({' '.join(per)})")
+        if kr is None or kr + 1 >= len(per) or per[kr + 1] not in A:
+            out.append(f"فرق (teams): moaz wants fatha on ر ({' '.join(per)})")
+    else:
+        out += moaz_vowels(b, per)
+    # moaz Jan 1 20:08Z (F01): «مايل» light ي = maayil, a SHORT i after the ي (heard maayiil / mayl = wrong)
+    if re.fullmatch(r"[وبلف]?(?:ال)?مايل[ةه]?", b):
+        k = next((i for i, x in enumerate(per) if x in ("y", "yy", "Y")), None)
+        if k is None or per[k] == "yy" or k + 1 >= len(per) or per[k + 1] not in ("i", "I", "e"):
+            out.append(f"مايل: light ي with a short i (maayil) ({' '.join(per)})")
+    # moaz Jan 1 20:08Z (F01): «شوية بشوية» - the first شوية ends in h/a, never t
+    if b == "شوية" and tg == "شُوَيَّة" and per and per[-1] in ("t", "T", "d", "tt"):
+        out.append(f"شوية: final ة said as t ({' '.join(per)})")
     if b in AUTO_VOW and AUTO_VOW[b][0] == tg and per:     # a context spelling (homograph) is not moaz's word
         _save = MOAZ_VOWELS.get(b); MOAZ_VOWELS[b] = AUTO_VOW[b][1]
         try: out += moaz_vowels(b, per)
