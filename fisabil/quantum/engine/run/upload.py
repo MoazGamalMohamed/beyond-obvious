@@ -28,7 +28,11 @@ def page(c):                                                  # the website read
 atexit.register(lambda: [page(d['video']) for d in days if d['video'] in have()])          # also after a stop
 for d in days:
     c = d['video']
-    if c in have(): assert have()[c]['publishAt'] == d['publishAt'] and 'up' in done.get(c, []), c + ': the records do not agree'
+    if c in have():
+        assert 'up' in done.get(c, []), c + ': the records do not agree'
+        if have()[c]['publishAt'] != d['publishAt']:             # the calendar was changed
+            r = subprocess.run([sys.executable, os.path.join(E, 'publish.py'), 'date', c, d['publishAt']], capture_output=True, text=True); print(c, 'new date', d['publishAt'], 'ok' if r.returncode == 0 else 'STOPPED: ' + (r.stdout + r.stderr)[-300:], flush=True)
+            if r.returncode: sys.exit(1)
 for d in days:                                                # covers left behind
     if 'up' in done.get(d['video'], []) and 'cover' not in done[d['video']]: step('cover', d)
 for d in [d for d in days if 'up' not in done.get(d['video'], [])][:films]: step('up', d)
