@@ -241,7 +241,7 @@ for i in idx:
             # moaz Dec 17 17:52Z ("why the mistakes keep repeating"): his rulings as FAMILY rules (fs_word_rules):
             # hundreds damma (تسعمية came back after تلتمية was fixed), بدو fatha, موجة fatha on ج, غرّق shadda, ماراثون ث
             if j<len(_per) and j<len(tg):
-                for _wp in _WR.check(t,tg[j],_per[j],j in brk):
+                for _wp in _WR.check(t,tg[j],_per[j],j in brk,j>0 and (j-1) not in brk):
                     r["bad"]=list(r["bad"])+[bt]; print("   word rule:",bt,_wp," ".join(_per[j]),flush=True)
                 for _c in _WR.shadda_soft(tg[j],_per[j]):       # unreliable letters / word-final: ranking only
                     hes=list(hes)+[(j,t,"shadda on %s not confirmed: %s"%(_c,bt))]

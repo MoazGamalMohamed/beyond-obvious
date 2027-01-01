@@ -104,7 +104,7 @@ def shadda_soft(tg, per):
     return [c for c, last in shaddas(tg) if (c not in SH_HARD or last) and not _heard2(c, per)]
 
 
-def check(tok, tg, per, pause=False):
+def check(tok, tg, per, pause=False, after_word=False):
     """problems of ONE word: tok = script token, tg = its spoken target, per = phones heard for it (list),
     pause = a punctuation break follows the word (FT.line_targets brk)"""
     b = bare(tok); g = bare(tg); out = []
@@ -125,6 +125,20 @@ def check(tok, tg, per, pause=False):
     # moaz Dec 29 09:12Z («تنقذ» in the new PoD outro came out «تنأز»): the ق of the انقاذ family is a heavy q, not a hamza
     if re.fullmatch(r"[وبلف]?(?:[تيبنأاه]|بت|بي|هت|هي|ات)?[تأا]?نق[ذز].*|[وفبل]?(?:ال)?[إا]نقا[ذز].*", b) and not any(x in ("q", "qq") for x in per):
         out.append(f"انقاذ family: ق must be a heavy q, not a hamza ({' '.join(per)})")
+    # moaz Jan 1 03:38Z (F01): «كور» = ku-war, 3 letters, no long aa
+    if re.fullmatch(r"[وبلف]?(?:ال)?كور", b) and any(x in ("aa", "AA") for x in per):
+        out.append(f"كور said with a long aa ({' '.join(per)})")
+    # moaz Jan 1 03:38Z (2013/2018 «وتلاتاشر/وتمنتاشر», "as I mentioned many times"): the ت and ش of -taashar must be
+    # said in full (t + long aa, then sh + a), never skimmed
+    if re.fullmatch(r".*تاشر", b):
+        kt = next((i for i in range(len(per) - 1, -1, -1) if _base(per[i]) in ("t", "T") and i + 1 < len(per) and per[i + 1] in ("aa", "AA")), None)
+        ks = next((i for i in range(len(per)) if _base(per[i]) == "$" and i + 1 < len(per) and per[i + 1] in ("a", "A", "aa", "AA")), None)
+        if kt is None or ks is None or ks < kt:
+            out.append(f"-taashar skimmed: t+aa and sh+a must both be heard ({' '.join(per)})")
+    # moaz Jan 1 03:38Z (F01 «ده اتبنى» heard «< i d b a n a»: "we don't pronounce the alif"): the alif of an ات- verb
+    # (hamzat wasl: اتبنى اتشال اتقطع…) is silent after another word: da-tbana, never a glottal stop + i
+    if after_word and re.fullmatch(r"ات[^ن].{1,}", b) and per and per[0] == "<":
+        out.append(f"{b}: the alif is silent after a word (no glottal stop) ({' '.join(per)})")
     # moaz Dec 27 19:38Z (P036 outro «تنقذ» heard «تنقص»): a z the script wants (ز, or ذ spoken z) must not come out s/ص
     zs = [i for i, ch in enumerate(g) if ch == "ز"]
     if zs and not any(x in ("z", "zz", "Z", "ZZ") for x in per) and any(x in ("s", "S", "ss", "SS") for x in per):
@@ -261,7 +275,11 @@ for _w, _rules in {
         # moaz Dec 21 «بيبعت» + Dec 24 04:07Z «الموز بيبرد» (B20): sukun on the stem ب (bi-yib-rad, bi-yib-3at).
         "بيبرد": [("ب", "i"), ("ب", "0")], "عرقك": [("ع", "a"), ("ر", "a")], "وعرقك": [("ع", "a"), ("ر", "a")], "العرق": [("ع", "a"), ("ر", "a")], "بالعرق": [("ع", "a"), ("ر", "a")], "عرق": [("ع", "a"), ("ر", "a")], "هيبرد": [("ب", "0")], "يبرد": [("ب", "0")], "وبيبرد": [("ب", "i"), ("ب", "0")],
         "بيبردوها": [("ب", "i"), ("ب", "0")], "بيبعت": [("ب", "i"), ("ب", "0")], "وبيبعت": [("ب", "i"), ("ب", "0")],
-        "هيبعت": [("ب", "0")], "يبعت": [("ب", "0")]}.items():
+        "هيبعت": [("ب", "0")], "يبعت": [("ب", "0")],
+        # moaz Jan 1 03:38Z (F01): «نقلوا» fatha on ق; «الحجر» fatha on ح and ج (never damma); «هتغرز» kasra on ر
+        "نقلوا": [("ق", "a")], "ونقلوا": [("ق", "a")], "حجر": [("ح", "a"), ("ج", "a")], "الحجر": [("ح", "a"), ("ج", "a")],
+        "والحجر": [("ح", "a"), ("ج", "a")], "للحجر": [("ح", "a"), ("ج", "a")], "بالحجر": [("ح", "a"), ("ج", "a")], "فالحجر": [("ح", "a"), ("ج", "a")],
+        "هتغرز": [("ر", "i")], "تغرز": [("ر", "i")], "بتغرز": [("ر", "i")], "وكور": [("ك", "u")]}.items():
     MOAZ_VOWELS[_w] = _rules
 
 

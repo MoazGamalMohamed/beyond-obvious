@@ -1346,3 +1346,6 @@ LEX.update({"طرقة": ("طُرْقَة", "", "author"), "مستخبية": ("م
 
 # Jan 1: moaz own recordings say «مليار» as mulyaar ([m u l y a r]) -> align (F0307 L10 kept failing as milyuur)
 LEX.update({"مليار": ("مُلْيَار", "", "moaz")})
+
+# moaz Jan 1 03:38Z (F01): «هتغرز» kasra on ر; «اتبنى» final short a (gate rule)
+LEX.update({"هتغرز": ("هَتِغْرِز", "", "moaz"), "بتغرز": ("بِتِغْرِز", "", "moaz")})
