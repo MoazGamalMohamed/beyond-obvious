@@ -82,7 +82,7 @@ def prepare():
 
 # moaz Dec 19 01:52Z: Modal unlocked, monthly cap $29 -> T4 GPU shards; spend is booked in modal_assets/spend.json
 RATE_PER_H = 1.6          # Jan 1: Dec real bill ~$28 vs ledger ~$17.6 -> x1.6 so the ledger never under-counts again
-CAP = 24.0                # moaz Jan 1 07:25Z: use Modal up to his $29 limit (January spend $0 by `modal billing report`); $5 kept as margin
+CAP = 29.0                # moaz Jan 1 07:34Z: "use 29$ no worries" (January spend $0 by `modal billing report`); worst case pre-booked, rate x1.6
 SHARD_MIN = 100           # Jan 1 (Dec 19 lesson: 15 shards ran 40 min and returned nothing): short shards, ~2-3 lines each
 MAX_SHARDS = 6            # Dec 19 lesson: few parallel containers
 
