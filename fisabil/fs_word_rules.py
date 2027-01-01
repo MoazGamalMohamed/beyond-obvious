@@ -109,7 +109,8 @@ def check(tok, tg, per, pause=False, after_word=False):
     pause = a punctuation break follows the word (FT.line_targets brk)"""
     b = bare(tok); g = bare(tg); out = []
     if not per:
-        return out
+        # Jan 1 (cadence listener, P022 L7): a list number at the line start swallowed whole
+        return [f"{b} not heard at all"] if re.fullmatch(r"[وف]?(?:اتنين|تلاتة|واحد)", b) else out
     for c in shadda_hard(tg, per):
         out.append(f"shadda on {c} not heard")
     for c in MOAZ_SHADDA.get(b, ()):                  # moaz named this shadda: hard even on a 'soft' letter
@@ -125,6 +126,12 @@ def check(tok, tg, per, pause=False, after_word=False):
     # moaz Dec 29 09:12Z («تنقذ» in the new PoD outro came out «تنأز»): the ق of the انقاذ family is a heavy q, not a hamza
     if re.fullmatch(r"[وبلف]?(?:[تيبنأاه]|بت|بي|هت|هي|ات)?[تأا]?نق[ذز].*|[وفبل]?(?:ال)?[إا]نقا[ذز].*", b) and not any(x in ("q", "qq") for x in per):
         out.append(f"انقاذ family: ق must be a heavy q, not a hamza ({' '.join(per)})")
+    # Jan 1 (cadence listener, P022 L7 / P052 L7: list number «اتنين» swallowed or heard "min"): its t and n must be heard
+    if re.fullmatch(r"[وف]?اتنين", b) and not (any(x in ("t", "tt", "T") for x in per) and any(x in ("n", "nn") for x in per)) and not ("^" in per and "n" in per):
+        out.append(f"اتنين swallowed (t/n not heard: {' '.join(per)})")
+    # Jan 1 (cadence listener, P084 L6 «وعينهم» heard like «عنهم»): the long ii of «عين» must be heard
+    if re.fullmatch(r"[وبلف]?(?:ال|لل)?عين(?:ي|ك|كم|ه|ها|هم|نا|يه)?", b) and not any(x in ("ii", "II", "ee", "EE") for x in per):
+        out.append(f"عين: long ii not heard ({' '.join(per)})")
     # Jan 1 (cadence listener, P066 L4 heard "m oo a"): water «المية» = mayya; a long u/o after the م is a wrong word
     if re.fullmatch(r"[وبلف]?(?:ال|لل)?مي[ةه]", b):
         m = next((i for i, x in enumerate(per) if x in ("m", "mm", "M")), None)
