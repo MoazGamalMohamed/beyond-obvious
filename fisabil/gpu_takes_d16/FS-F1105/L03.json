@@ -1,13 +1,17 @@
 {
  "k": 6,
- "path": "/tmp/takes/FS-F1105_r3/L03.c2.wav",
- "score": 1,
+ "score": 2,
  "ear_bad": [],
  "sound": [
   [
    "نَهَار",
    "not_like_moaz",
    "said [t a n h aa r], he says [n h a r] (distance 1.0)"
+  ],
+  [
+   "الشِّتَا",
+   "not_like_moaz",
+   "said [i $$ i t a], he says [$ t i t a] (distance 0.8)"
   ]
  ],
  "pauses": [],
@@ -25,54 +29,56 @@
   "E": "بس نهار الصيف اطول من نهار الشتا",
   "C": "بس نهار الصيف أطول من نهار الشتا"
  },
- "phones": "b a s t a n h aa r u SS II f a < A T w a l m i n h aa r i $$ i t E i",
- "ipa": "b ɛ s t ə n h aʊ d ə s iː f a t uː a l m ɪ n n ə h aʊ r ə ʃ ɪ t ə",
+ "phones": "b aa s t a n h aa r u SS I f < A T w a l m i n n a h aa r i $$ i t a",
+ "ipa": "m ɛ s t ʊ n h a r ʊ s iː f a t ɔ n m ɪ n n a h ɔ r ə ʃ ɪ d",
  "words": [
   [
    "بس",
    0.0,
-   0.26
+   0.27
   ],
   [
    "نهار",
-   0.26,
-   0.62
+   0.27,
+   0.61
   ],
   [
    "الصيف",
-   0.62,
-   1.02
+   0.61,
+   0.91
   ],
   [
    "أطول",
-   1.02,
-   1.5
+   0.91,
+   1.35
   ],
   [
    "من",
-   1.5,
-   1.68
+   1.35,
+   1.56
   ],
   [
    "نهار",
-   1.68,
-   2.06
+   1.56,
+   1.88
   ],
   [
    "الشتا.",
-   2.06,
-   2.48
+   1.88,
+   2.26
   ]
  ],
- "say": "بس نَهَار الصِّيف أَطْوَل مِن نَهَار الشِّتَا.",
- "i": 3,
+ "say": "بس نهار الصِّيف أَطْوَل مِن نهار الشِّتَا.",
  "text": "بس نهار الصيف أطول من نهار الشتا.",
- "takes": 3,
- "sec": 138,
- "all_scores": [
-  5,
-  3,
-  1
- ],
- "model": "/tmp/m/merged860"
+ "model": "/vol/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-F1105_L03_line/L03.c16.wav",
+   "say": "بس نهار الصِّيف أَطْوَل مِن نهار الشِّتَا.",
+   "pace": 0.1
+  }
+ ]
 }

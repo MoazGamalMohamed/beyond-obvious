@@ -1,13 +1,12 @@
 {
  "k": 4,
- "path": "/tmp/takes/FS-F1006/L09.c1.wav",
- "score": 1,
+ "score": 5,
  "ear_bad": [],
  "sound": [
   [
    "عَنْدِنَا",
    "not_like_moaz",
-   "said [E a n d a n a], he says [E a d i l a] (distance 1.3)"
+   "said [E i n d], he says [E a d i l a] (distance 1.0)"
   ]
  ],
  "pauses": [],
@@ -15,7 +14,10 @@
  "same": [],
  "vowel": [],
  "heavy_bad": [],
- "hes": [],
+ "hes": [
+  "rushed: 19 phones/s vs line 11",
+  "rushed: 18 phones/s vs line 11"
+ ],
  "unref": [
   "بِينِّي",
   "وِبِينُه",
@@ -23,47 +25,50 @@
   "وِمَلْح"
  ],
  "heard": {
-  "W": "عندنا بني وبين عيش وملح",
-  "E": "عندنا بني وبينه عيش وملح",
-  "C": "عندنا بيني وبينه عيش وملح"
+  "W": "عندنا بين مي وبين عيش وملح",
+  "E": "عندنا بيني وبينه عيش وملح",
+  "C": "ندنا بني وبينو عيش وملح"
  },
- "phones": "E a n d a n a b i n y u b ii n u E ii $ u w a m a l H H",
- "ipa": "a n d i n a b i n uː b iː n uː iː ʃ u m a l ħ",
+ "phones": "E i n d b i nn ii w a b ii n u E ii $ h u m a l H H",
+ "ipa": "a n d i n b i m n iː w b iː n u h iː ʃ u m a l ħ",
  "words": [
   [
    "عندنا،",
    0.0,
-   0.44
+   0.47
   ],
   [
    "بيني",
-   0.52,
-   0.82
+   0.47,
+   0.97
   ],
   [
    "وبينه",
-   0.82,
-   1.2
+   0.97,
+   1.29
   ],
   [
    "عيش",
-   1.2,
-   1.48
+   1.29,
+   1.57
   ],
   [
    "وملح.",
-   1.48,
-   1.96
+   1.57,
+   1.97
   ]
  ],
- "say": "عندنا: بِينِّي وبينه عِيش وِمَلْح.",
- "i": 9,
+ "say": "عندنا: بِينِّي وِبِينُه عِيش وِمَلْح.",
  "text": "عندنا: بيني وبينه عيش وملح.",
- "takes": 2,
- "sec": 101,
- "all_scores": [
-  5,
-  1
- ],
- "model": "/tmp/m/merged860"
+ "model": "/vol/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-F1006_L09_line/L09.c7.wav",
+   "say": "عندنا: بِينِّي وِبِينُه عِيش وِمَلْح.",
+   "pace": 0.02
+  }
+ ]
 }
