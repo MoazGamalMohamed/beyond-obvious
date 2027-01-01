@@ -125,6 +125,11 @@ def check(tok, tg, per, pause=False, after_word=False):
     # moaz Dec 29 09:12Z («تنقذ» in the new PoD outro came out «تنأز»): the ق of the انقاذ family is a heavy q, not a hamza
     if re.fullmatch(r"[وبلف]?(?:[تيبنأاه]|بت|بي|هت|هي|ات)?[تأا]?نق[ذز].*|[وفبل]?(?:ال)?[إا]نقا[ذز].*", b) and not any(x in ("q", "qq") for x in per):
         out.append(f"انقاذ family: ق must be a heavy q, not a hamza ({' '.join(per)})")
+    # Jan 1 (cadence listener, P066 L4 heard "m oo a"): water «المية» = mayya; a long u/o after the م is a wrong word
+    if re.fullmatch(r"[وبلف]?(?:ال|لل)?مي[ةه]", b):
+        m = next((i for i, x in enumerate(per) if x in ("m", "mm", "M")), None)
+        if m is not None and any(x in ("uu", "UU", "oo", "OO") for x in per[m + 1:m + 3]):
+            out.append(f"مية said mooya ({' '.join(per)})")
     # moaz Jan 1 03:38Z (F01): «كور» = ku-war, 3 letters, no long aa
     if re.fullmatch(r"[وبلف]?(?:ال)?كور", b) and any(x in ("aa", "AA") for x in per):
         out.append(f"كور said with a long aa ({' '.join(per)})")
