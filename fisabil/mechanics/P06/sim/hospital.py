@@ -17,11 +17,11 @@ def rk4(f, y, dt, n, every=0):                                                  
     return np.array(out) if every else y
 
 # ---- 1. a bag of fluid on a cord of 25 cm in an ambulance. The hook goes up and down by a. Left alone the bag loses a tenth of its swing in every swing
-l = .25; w0 = np.sqrt(g / l); f0 = w0 / 2 / PI; ga = 2 * .1 * f0; A_ = np.linspace(0, .012, 25)
+l = .25; w0 = np.sqrt(g / l); f0 = w0 / 2 / PI; ga = 2 * .1 * f0; A_ = np.linspace(0, .012, 49)
 bag = lambda a, w: lambda t, y: np.array([y[1], -ga * y[1] - (g - a * w * w * np.cos(w * t)) / l * np.sin(y[0])])
-def swing(a, w, T=120, n=100): dt = 2 * PI / np.max(w) / n; N = int(T / dt); s = rk4(bag(a, w), np.array([np.full(np.broadcast(a, w).shape, np.radians(.5)), np.zeros(np.broadcast(a, w).shape)]), dt, N, 5); return np.arange(len(s)) * 5 * dt, np.degrees(s[:, 0])
-t, th = swing(A_, 2 * w0); top = np.abs(th[-len(t) // 12:]).max(0); mid = np.abs(th[len(t) // 4:len(t) // 3]).max(0); ac = A_[np.argmax(top > mid)]; rule = .1 * l / 2 / PI
-fr = np.linspace(.5, 3., 126) * f0; t2, th2 = swing(np.full(126, .008), 2 * PI * fr); top2 = np.abs(th2[-len(t2) // 10:]).max(0)
+def swing(a, w, T=240, n=60): dt = 2 * PI / np.max(w) / n; N = int(T / dt); s = rk4(bag(a, w), np.array([np.full(np.broadcast(a, w).shape, np.radians(3)), np.zeros(np.broadcast(a, w).shape)]), dt, N, 5); return np.arange(len(s)) * 5 * dt, np.degrees(s[:, 0])
+t, th = swing(A_, 2 * w0); top = np.abs(th[-len(t) // 12:]).max(0); mid = np.abs(th[len(t) // 12:len(t) // 6]).max(0); ac = A_[np.argmax(top > mid)]; rule = .1 * l / 2 / PI
+fr = np.linspace(.5, 3., 101) * f0; t2, th2 = swing(np.full(101, .008), 2 * PI * fr); top2 = np.abs(th2[-len(t2) // 10:]).max(0)
 t3, th3 = swing(np.array([.008, .002]), 2 * w0 * np.ones(2), 40); k = max(1, len(t3) // 900)
 J['bag'] = {'f0': f0, 'a_mm': R_(A_ * 1e3, 2), 'top': R_(top, 2), 'ac_mm': ac * 1e3, 'rule_mm': rule * 1e3, 'fr': R_(fr, 3), 'top_f': R_(top2, 2), 't': R_(t3[::k], 3), 'big': R_(th3[::k, 0], 2), 'small': R_(th3[::k, 1], 3)}
 assert ac - 1.5 * A_[1] < rule < ac + .5 * A_[1], (ac, rule, top); say(1, 'tone %.2f /s; the swing starts above a = %.1f to %.1f mm (rule %.1f); largest at a hook rhythm of %.2f f0' % (f0, (ac - A_[1]) * 1e3, ac * 1e3, rule * 1e3, fr[np.argmax(top2)] / f0))
@@ -66,7 +66,7 @@ def width(s, n=4000):
     f = L / 2 / s; A = np.array([[1, 0], [-1 / (2 * f), 1]]); D = np.array([[1, L], [0, 1]]); B = np.array([[1, 0], [1 / f, 1]]); M = A @ D @ B @ D @ A; best = None
     y = np.array([1., 0.]); P = []
     for _ in range(n): P.append(y); y = M @ y
-    P = np.array(P); return np.abs(P[:, 0]).max() / np.abs(P[:, 1]).max()                         # length over slope of the same ray: proportional to the square of the width
+    P = np.array(P); return np.sqrt(np.mean(P[:, 0] ** 2) / np.mean(P[:, 1] ** 2))                # mean distance over mean slope of the same ray: proportional to the square of the width
 sw = np.linspace(.2, .97, 155); wd = np.array([width(s) for s in sw]); j = np.argmin(wd); pf = np.polyfit(sw[j - 9:j + 10], wd[j - 9:j + 10], 4); rr = np.roots(np.polyder(pf)); best = float(rr[np.argmin(abs(rr - sw[j]))].real)
 J['beam'] = {'s': R_(s_[:48], 3), 'mu': R_(np.degrees(mu), 2), 'sw': R_(sw, 3), 'width': R_(wd / L, 3), 'best': best, 'ray_ok': R_(xs[:24, 0, 30], 3), 's_ok': float(s_[30]), 'out': [float(big[47]), float(np.log10(big[49]))]}
 for i in range(48): assert abs(np.sin(mu[i] / 2) - s_[i]) < 6e-3
@@ -87,7 +87,7 @@ def line(mass, stiff, dt, steps, drive=None, hand=None, watch=(), u=None, v=None
 
 # ---- 5. the pulse in the aorta: slices of blood that keep their volume, inside rings of an elastic wall. Blood leaves a slice, the ring shrinks, its pressure falls
 rho, Ra, hw = 1060., .0115, .0017
-def artery(E, Lz=1.2, nz=600, T=.28):
+def artery(E, Lz=2., nz=600, T=.28):
     dz = Lz / nz; A0 = PI * Ra ** 2; A = np.full(nz, A0); q = np.zeros(nz + 1); dt = 2e-5; t = np.arange(int(T / dt)) * dt; w = []; i1, i2 = int(.1 / dz), int(.6 / dz)
     for tt in t:
         p = E * hw / Ra * (np.sqrt(A / A0) - 1) / Ra * Ra                                          # hoop of thickness h and radius R: pressure times radius equals tension, tension = E h (change of the radius over the radius)
@@ -134,10 +134,10 @@ mh = np.ones(2); mh[1] = 5; W, *_ = line(mh, np.ones(1), .01, 60000, hand=np.sin
 # ---- 10. the cochlea: a channel of liquid over a strip whose every place has its own tone (Greenwood's map of the human ear). 3500 slices, one steady tone at a time
 Lc = .035; n = 3500; xc = (np.arange(n) + .5) * Lc / n; fp = 165.4 * (10 ** (2.1 * (1 - xc / Lc)) - .88); wp = 2 * PI * fp; dx = Lc / n; G = 2 * 1000. / (2e-3 * 1.4)
 def ear(f): w = 2 * PI * f; Y = 1 / (wp ** 2 * (1 + .04j) - w * w); ab = np.zeros((3, n), complex); ab[0, 1:] = 1; ab[2, :-1] = 1; ab[1] = -2 + G * w * w * Y * dx * dx; ab[1, 0] += -1; b = np.zeros(n, complex); b[0] = -2.; p = solve_banded((1, 1), ab, b); return p * Y
-fs = [250, 500, 1000, 2000, 4000, 8000]; pl = []; en = []; sh = []; dl = []
+fs = [250, 500, 1000, 2000, 4000, 8000]; pl = []; en = []; sh = []; dl = []; ph = []
 for f in fs:
-    d = ear(f); i = int(np.argmax(np.abs(d))); pl.append(xc[i] * 1e3); en.append(R_(np.abs(d[::14]) / np.abs(d[i]), 3)); sh.append(R_((d[::14] * np.exp(-1j * np.angle(d[i]))).real / np.abs(d[i]), 3)); d2 = ear(f * 1.002); d1 = ear(f * .998); dl.append(-(np.angle(d2[i] / d1[i])) / (2 * PI * f * .004) * 1e3)
+    d = ear(f); i = int(np.argmax(np.abs(d))); pl.append(xc[i] * 1e3); en.append(R_(np.abs(d[::14]) / np.abs(d[i]), 3)); sh.append(R_((d[::14] * np.exp(-1j * np.angle(d[i]))).real / np.abs(d[i]), 3)); ph += [np.unwrap(np.angle(d))[::14] - np.unwrap(np.angle(d))[i]] if f == 1000 else []; d2 = ear(f * 1.002); d1 = ear(f * .998); dl.append(-(np.angle(d2[i] / d1[i])) / (2 * PI * f * .004) * 1e3)
 own = lambda f: Lc * (1 - np.log10(f / 165.4 + .88) / 2.1) * 1e3
-J['ear'] = {'f': fs, 'place': R_(pl, 2), 'map': R_([own(f) for f in fs], 2), 'x': R_(xc[::14] * 1e3, 2), 'env': en, 'wave': sh, 'delay_ms': R_(dl, 2)}
+J['ear'] = {'f': fs, 'place': R_(pl, 2), 'map': R_([own(f) for f in fs], 2), 'x': R_(xc[::14] * 1e3, 2), 'env': en, 'wave': sh, 'phase': R_(ph[0], 3), 'delay_ms': R_(dl, 2)}
 assert all(0 < own(f) - p < 3 for f, p in zip(fs, pl)) and all(a > b for a, b in zip(dl, dl[1:])); say(10, 'places of the largest swing', R_(pl, 1), 'mm; places with the same own tone', R_([own(f) for f in fs], 1), '; arrival', R_(dl, 1), 'ms')
 if len(sys.argv) > 1: json.dump(J, open(sys.argv[1], 'w'))

@@ -1,0 +1,3 @@
+// cover.js: the cover of problem session 6: the ear of the sleeping girl answers
+import * as B from 'board'; import { K, A, put, PI } from 'board'; import { shotBaby } from './ward3d.js';
+export const poster = () => { const g = B.g; shotBaby({ b: .62 }, { cam: [1.9, 1.1, 6.2], look: [-.7, .15, 0], fov: 38 }); const d = g.createLinearGradient(0, 0, 1050, 0); d.addColorStop(0, 'rgba(20,12,16,.92)'); d.addColorStop(.6, 'rgba(20,12,16,.6)'); d.addColorStop(1, 'rgba(20,12,16,0)'); g.fillStyle = d; g.fillRect(0, 0, 1920, 1080); g.save(); g.shadowColor = 'rgba(12,6,8,.95)'; g.shadowBlur = 30; put(A`*أذن`, 905, 380, 210, { c: K.w }); put(A`*تردّ!`, 905, 670, 230, { c: K.y }); put(A`مسائل محلولة`, 905, 950, 110, { c: K.c }); g.restore(); };

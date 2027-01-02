@@ -30,7 +30,10 @@ if not HOME: sh('nvidia-smi -L; df -h /tmp /kaggle/working | tail -2; nproc; fre
 if not HOME: sh(f'git clone -q --depth 1 --filter=blob:none --sparse -b {JOB["branch"]} https://github.com/{JOB["repo"]}.git {W}/r && cd {W}/r && git sparse-checkout set fisabil/mechanics/engine ' + ' '.join(f'fisabil/mechanics/{l}' for l in JOB['lectures']))
 if not HOME: sh('pip install -q --no-deps voxcpm==2.0.3 && pip install -q einops addict simplejson sortedcontainers argbind inflect wetext==0.2.1 modelscope onnxruntime librosa soundfile')
 if sh(f'cd /tmp && {PY} -c "import voxcpm; from voxcpm import VoxCPM; print(\'voice model program ready\')"'): sh('pip install -q voxcpm==2.0.3')
-sh(f'cd /tmp && {PY} -c "from huggingface_hub import snapshot_download as s, hf_hub_download as h; s(\'openbmb/VoxCPM2\'); s(\'MostafaMaroof/w2v-bert-2.0-arabic-phoneme-asr\'); s(\'MostafaMaroof/wav2vec2-arabic-phoneme-asr\'); import shutil; shutil.copy(h(\'Wespeaker/wespeaker-voxceleb-resnet34-LM\', \'voxceleb_resnet34_LM.onnx\'), \'{W}/spk.onnx\')"')
+get = lambda: sh(f'cd /tmp && {PY} -c "from huggingface_hub import snapshot_download as s, hf_hub_download as h; s(\'openbmb/VoxCPM2\'); s(\'MostafaMaroof/w2v-bert-2.0-arabic-phoneme-asr\'); s(\'MostafaMaroof/wav2vec2-arabic-phoneme-asr\'); import shutil; shutil.copy(h(\'Wespeaker/wespeaker-voxceleb-resnet34-LM\', \'voxceleb_resnet34_LM.onnx\'), \'{W}/spk.onnx\')"')   # the model server sometimes answers 'too many requests': wait and ask again
+for k in range(8):
+    if not get(): break
+    time.sleep(60 + 45 * k)
 
 # one table for all lectures: line id = lecture * 100000 + its own id
 num = lambda l: int(l[1:]) + 500 * (l[0] == 'P')                     # L01 -> 1, the problem session P01 -> 501
