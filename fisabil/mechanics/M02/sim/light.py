@@ -36,7 +36,7 @@ if __name__ == '__main__':
     for deg in map(float, sys.argv[2].split(',')) if len(sys.argv) > 2 else (20., 35., 50.):
         A = waves(np.radians(deg)); a1, a2, p2 = heading(A, (zi - 9, zi - 6)), heading(A, (zi + 3, zi + 11)), centre(A, (zi + 3, zi + 11)); q = np.radians(deg); P, Q = (17 - 14 * np.sin(q), 14 * np.cos(q)), (np.polyval(p2, zi + 10), 10.); xs = np.linspace(P[0], Q[0], 20001)
         t = np.hypot(xs - P[0], P[1]) / C1 + np.hypot(Q[0] - xs, Q[1]) / C2; xm = xs[t.argmin()]; xb = np.polyval(p2, zi)
-        r = dict(set=deg, a1=float(np.degrees(a1)), a2=float(np.degrees(a2)), law=float(np.degrees(np.arcsin(np.sin(a1) * C2 / C1))), cross=float(xb), least=float(xm)); out['runs'].append(r); print({k: round(v, 2) for k, v in r.items()}, 'sin ratio %.3f (1.33)' % (np.sin(a1) / np.sin(a2)))
+        r = dict(set=deg, a1=float(np.degrees(a1)), a2=float(np.degrees(a2)), law=float(np.degrees(np.arcsin(np.sin(a1) * C2 / C1))), cross=float(xb), least=float(xm), w10=float(Q[0])); out['runs'].append(r); print({k: round(v, 2) for k, v in r.items()}, 'sin ratio %.3f (1.33)' % (np.sin(a1) / np.sin(a2)))
         assert abs(r['a2'] - r['law']) < .8 and abs(xb - xm) < .5
         if deg == 50. or len(out['runs']) == 1:
             S = 2; B = A[::S, ::S]; m = np.abs(B).max(); e = lambda q: base64.b64encode(np.clip(q / m * 127, -127, 127).astype(np.int8).tobytes()).decode(); out['field'] = dict(w=B.shape[1], h=B.shape[0], W=W, Z=Z, re=e(B.real), im=e(B.imag), a=r)

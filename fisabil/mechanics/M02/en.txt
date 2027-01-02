@@ -1,0 +1,114 @@
+1|In June of sixteen ninety-six, Johann Bernoulli published a challenge to the mathematicians. One question, about a ball and a ramp.
+2|We have two points. The second is lower than the first, but not exactly under it. We let a ball slide without friction from the first to the second. What shape of ramp brings it there in the least time?
+3|The question reached Newton as he came home from work. It is told that he did not sleep until he had the answer, at four in the morning.
+4|Let us try too. Three ramps, with the same start and the same end. The first is straight, and it is the shortest.
+5|The second is an arc of a circle. Galileo thought that it was the fastest. And the third is a curve that we will discover today.
+6|Question: we release the balls at the same moment. Which one arrives first?
+7|The third is first, then the ball on the arc, and the gap is small. And the one that took the shortest way came last!
+8|And there is something stranger. If we move the end point farther away, the fastest ramp goes down below the end, and then climbs up to it!
+9|So why is the shortest way not the fastest? And how do we find the fastest, when the number of shapes has no end?
+10|In the first lecture we gave the path a number, the action. Today we give the ramp another number, the time of descent.
+11|And we will come out with one equation that works for the ramp, for light, for the pendulum, and for everything we will study in this course.
+12|Our way has five steps: we write down the time of descent, then we derive the equation, then we find the fastest ramp,
+13|then we test it with the computer and with the bending of light, and then we pay a debt from the first lecture: when is the action not the least?
+101|What do we want now? We want to calculate the time of descent for any ramp, whatever its shape.
+102|We cut the ramp into small pieces. The length of a piece, divided by the speed of the ball on it, is its time. Then we add up all the times.
+103|We draw x to the side and y downwards. Careful: here y is the depth below the start. In the first lecture it was the height.
+104|We begin with the speed. The total energy does not change. What the ball loses in potential energy, it gains in kinetic energy.
+105|Half the mass times the speed squared equals the weight times the depth. The mass is on both sides, so we cancel it. The speed is the square root of two g y.
+106|And it means: only the depth fixes the speed. Not the mass, and not the shape of the ramp. So the three balls reach the end with the same speed, but at different times.
+107|Then the length. The piece is the hypotenuse of this right triangle. The first side is a step to the side, and the second is this step times the slope. Pythagoras gives us the length.
+108|We divide the length by the speed, then add up, and we get the time of descent. Its symbol is tau. The shape of the ramp goes in, and a number of seconds comes out. So it is a functional, like the action.
+109|In this law there are two wishes that pull against each other. The numerator wants a short way. And the denominator wants a large depth, so that the ball is fast.
+110|Question: on the straight ramp, how much of the time does the first quarter of the way take?
+111|Half of the time! The acceleration is constant, and the distance grows as the square of the time. The beginning is slow, and that is where time is lost.
+112|So let us make the beginning steeper, to gain speed early. But if we overdo it, straight down and then flat, the way gets longer, and the time grows again.
+113|So the fastest lies between the two. We want to find it by calculation, not by trial.
+201|What do we want now? We want one equation that tells us which curve makes the sum stationary, whatever it is that we add up.
+202|Every point of the curve has three numbers: the position x, the depth y, and the slope. We put them into a function that we call F, then we add up F along the way.
+203|For the ramp, F is the time for every metre that we cover to the side. In the first lecture, F was the Lagrangian, and time stood in the place of x.
+204|And we do what we did with the path of the ball: we add a small variation, epsilon times eta, and the two ends stay fixed. So the depth changes by epsilon eta, and the slope changes by epsilon times the slope of eta.
+205|How much does F change? We change one of its numbers, keep the others fixed, and measure the rate of change. This is the partial derivative.
+9205|The partial derivative.
+206|So the change of F has two terms: its derivative with respect to the depth, times the change of depth, plus its derivative with respect to the slope, times the change of slope.
+207|Question: the curve itself fixes the slope. So how can we change it and keep the depth fixed?
+208|Because F is like a device with three knobs, and we test each knob alone. This is a property of the device. Only after that do we put in the numbers of the curve.
+209|We add up the two terms along the way. In the first there is eta, and in the second the slope of eta. And we know how to move the derivative: integration by parts.
+210|The derivative moves over to the other factor, and the sign changes. Nothing is left from the two ends, because eta is zero there.
+211|Now everything is multiplied by eta. And the sum must be zero for every variation. So what stands between the brackets is zero at every point.
+212|And this is the equation of Euler and Lagrange: the change along the way of the derivative of F with respect to the slope, equals the derivative of F with respect to the depth.
+9212|The Euler-Lagrange equation.
+213|What does it mean? We put the Lagrangian in the place of F, and go back to the ball of the first lecture. Its derivative with respect to the velocity is the mass times the velocity. This is the momentum.
+9213|Momentum.
+214|And its derivative with respect to the height is minus the weight. This is the force. So the equation says: the rate of change of the momentum equals the force. It is Newton's second law!
+215|And we test it with a question whose answer we know: what is the shortest line between two points? We add up length instead of time. The length does not depend on the depth, so its derivative with respect to the depth is zero.
+216|So its derivative with respect to the slope is constant, and then the slope is constant. This is the straight line. The equation works, so let us put the time into it.
+301|What do we want now? We want the ramp that makes the time of descent stationary.
+302|Notice something that makes the calculation easy: in the time of descent there are a depth and a slope, but there is no x. So the rule does not change with position.
+303|Then there is a quantity that does not change: F, minus the slope times the derivative of F with respect to the slope.
+304|Let us prove it. How does F change along the way? Through the change of depth, and through the change of slope.
+305|And the derivative of the product has two terms. We subtract, and the two terms with the change of slope cancel.
+306|What is left is the slope times a bracket that we know: the bracket of Euler and Lagrange, and it is zero. So the quantity is constant. This result is called the Beltrami identity.
+9306|The Beltrami identity.
+307|Its idea matters more than its calculation: when the rule does not change with position, we find a conserved quantity. In the same way the conservation of energy will come out in lectures six and seven.
+308|We apply it to the time of descent. After simplifying, one line is left: the depth times a bracket with one plus the square of the slope. The result does not change, so we call it two r.
+309|Read this line. At the start the depth is zero, so the slope must be infinite. The fastest ramp starts vertically! Speed first.
+310|And when the depth reaches two r, the slope becomes zero. This is the lowest point.
+311|So what is this curve? Take a wheel of radius r, put a mark on its rim, and roll it under a horizontal line. And follow the mark.
+312|The mark draws a curve called the cycloid.
+9312|The cycloid.
+313|We call the angle that the wheel has turned theta. The centre has moved by r theta, because the wheel does not slip. And from the triangle inside the wheel we know the place of the mark.
+314|Is it our curve? We calculate the slope from theta, and put it into the line from before. Theta cancels completely, and two r is left. Yes, it is the same!
+315|So this is the answer to Bernoulli: the curve of least time is the cycloid.
+9315|The brachistochrone.
+316|And we choose r so that the curve passes through the end point. We go one and a half metres to the side, and one metre down. The radius comes out as half a metre.
+317|The time is left, and it holds a surprise. We divide the length of the piece by the speed, and the depth disappears. What is left is the square root of r over g, times the change of theta.
+318|So the ball follows a mark on a wheel that turns at a constant rate! The ball speeds up, and the wheel turns steadily.
+319|The wheel turns about half a turn, so the time is sixty-nine hundredths of a second. The arc takes seventy hundredths. And the straight ramp, eighty-one.
+320|And when the end is far away, the wheel turns more than half a turn. So the curve goes down below the end, and then climbs. The ball buys speed with depth, and pays it back at the end.
+321|The cycloid has another gift that we do not expect. Huygens knew it before Bernoulli's question. We release four balls from four places on the same curve. Which one reaches the bottom first?
+322|They all reach it at the same moment! The far ball starts from a steeper place. And so this curve is also called the curve of equal time.
+9322|The tautochrone.
+323|And the reason: the acceleration along the cycloid is proportional to the distance from the bottom, as in a spring. And in a spring the time of one oscillation is the same, however wide the swing.
+324|An important question is left. The equation says stationary, it does not say least. So let us ask the computer.
+401|What do we want now? We want to test the answer in two independent ways: we ask the computer, and then we ask light itself.
+402|We give the computer sixty straight pieces at random depths, and it knows one thing: how to calculate the time of each piece. It does not know the Euler-Lagrange equation, and it does not know the cycloid.
+403|And at every step it moves the depths in the direction that lowers the time. Watch.
+404|The points fell onto the cycloid. And the gap between them is less than one millimetre!
+405|And is there a ramp left that we did not try, and that is faster? No. If we write the time with the square root of the depth instead of the depth, it becomes like a bowl with a single bottom. The proof is in the lecture notes.
+406|And light has a principle like ours, Fermat's principle: between two points, light takes a way whose time is stationary. Most often it is the least time.
+9406|Fermat's principle.
+407|Imagine a lifeguard on the beach who runs on sand faster than they swim. To reach the swimmer quickly, they run a longer distance on the sand, and swim a shorter one.
+408|And the speed of light in water is also less than in air. So where does it cross the surface? We move the crossing point a little. The way in air gets longer by the sine of its angle, and the way in water gets shorter by the sine of its angle.
+409|And when the time is stationary, what we lose above the surface, we gain below it. So the sine over the speed has one value, above the surface and below it. This is the law of refraction.
+9409|Snell's law of refraction.
+410|And this is a program that solves the wave equation alone, and knows nothing about least time. The beam bends, and the angle agrees with the law, to about one part in a hundred.
+411|And here is Bernoulli's wonderful idea. He cut the ramp into thin layers. The lower we go, the greater the speed of the ball, so the way bends at every layer, and the sine over the speed stays constant.
+412|And this constant is the same as Beltrami's constant! So the fastest ramp is the path of light, if its speed grew with depth as the speed of the ball does.
+413|And how does light know the shortest time? The answer is in the waves, and we write it in the ledger of debts. But first we pay an old debt.
+501|What do we want now? We want to know when the stationary is the least, and when it is not.
+502|We begin with airplanes around the Earth. The shortest way on the surface of a sphere is part of a circle whose centre is the centre of the Earth. But the circle joins the two cities on both sides: once by the short way, and once by the long way.
+503|And both ways satisfy the Euler-Lagrange equation. We push the short one aside a little, and it gets longer. And we push the long one aside a little, and it gets shorter! It is stationary, but it is not the shortest.
+504|And the dividing line is half of the circle. If the way is shorter than that, it is the least.
+505|In mechanics it is the same. Take a mass on a spring. And remember the third term from the first lecture, the one with epsilon squared. It decides.
+506|For the ball there was a single square in it, so it is never negative. For the spring there are two squares: the kinetic energy of the variation, minus its potential energy.
+507|The variation begins at zero and returns to zero. So when the trip takes longer, the variation moves more slowly, and its kinetic energy gets smaller. But the mean of its potential energy does not change.
+508|And the two terms balance when the trip takes half the time of one oscillation. Before that, the action is the least. And after it, it is not.
+509|We test this with the computer. We begin with the short trip, and try four hundred variations with random shapes. All of them raise the action.
+510|Then we make the trip longer than half an oscillation. The variation with one hump lowers the action, and the one with a hump and a dip raises it. This is the pass between the two mountains!
+511|But the law of motion is the same in the two trips, because it needs only that the action be stationary. So the right word is stationary.
+512|And so we have paid the first debt.
+601|This is the whole board. And on it there are three ideas.
+602|First: the fastest way is not the shortest. Its physical meaning: the speed that we gain at the beginning serves us along the whole way.
+603|Second: the Euler-Lagrange equation finds the stationary curve for any sum. Its physical meaning, when the sum is the action: the rate of change of the momentum equals the force.
+604|Third: a rule that does not change with position gives us a constant quantity. Its physical meaning: light bends again and again, and the sine over the speed stays as it is.
+605|And Bernoulli's question is still alive. At the University of Bonn, researchers moved a single atom over a small distance, and looked for the least time that leaves its quantum state unchanged. The best path is close to this: the atom speeds up in the first half, and slows down in the second half.
+606|In the ledger of debts there are three: why does the difference of the two energies work for all systems? Why did we not write down the force of the ramp on the ball? And how does light find its way?
+607|Answer from memory. Why does the fastest ramp start vertically?
+608|Because the ball is slow at the beginning. And going straight down gives it speed over the shortest way.
+609|And if we repeat the race on the Moon, where gravity is one sixth of ours, does the shape of the fastest ramp change?
+610|No. The value of g multiplies all the times by one number. So the shape is the same, and the winner is the same, but the race takes about two and a half times as long.
+611|The papers of today are three: the solution of Johann Bernoulli, with the idea of the layers, and the solution of Newton, published without a name, both from the year sixteen ninety-seven. And the third is the experiment with the atom in Bonn.
+612|And now we look at the next lecture. A pendulum that hangs from a pendulum. If we write down the forces, we find a tension in every rod that changes its direction at every moment.
+613|But two angles are enough to describe the whole motion. So does our equation work for angles, as it works for metres?
+614|This is the subject of the third lecture. Until we meet again.

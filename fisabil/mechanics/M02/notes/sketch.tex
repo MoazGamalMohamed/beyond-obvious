@@ -1,0 +1,39 @@
+% sketch.tex: the four drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+\begin{document}
+% 1 a ramp, one small piece of it, and a changed ramp with the same ends
+\begin{tikzpicture}[x=3.6cm,y=-3.6cm]
+\draw[->] (-.05,0) -- (1.75,0) node[right] {$x$}; \draw[->] (0,-.05) -- (0,1.2) node[below] {$y$};
+\draw[K,line width=1.6pt,domain=0:175.83,samples=90,variable=\t] plot ({.5007*(\t*3.14159/180-sin(\t))},{.5007*(1-cos(\t))});
+\draw[B,dashed,line width=1.2pt,domain=0:175.83,samples=90,variable=\t] plot ({.5007*(\t*3.14159/180-sin(\t))},{.5007*(1-cos(\t))-.24*sin(180*.5007*(\t*3.14159/180-sin(\t))/1.5)});
+\fill[G] (0,0) circle (2.4pt); \fill[O] (1.5,1) circle (2.4pt); \node[right] at (1.53,1) {$(x_1,\,y_1)$}; \node[above left] at (0,0) {$0$};
+\draw[G,->] (.8,.871) -- (.8,.64) node[pos=.45,right] {$\varepsilon\,\eta(x)$}; \node[below] at (.5,.86) {$y(x)$}; \node[B] at (.86,.48) {$y+\varepsilon\eta$};
+\end{tikzpicture}
+% 2 the wheel that draws the cycloid
+\begin{tikzpicture}[x=3.4cm,y=-3.4cm]
+\draw[->] (-.05,0) -- (3.45,0) node[right] {$x$}; \draw[->] (0,-.05) -- (0,1.2) node[below] {$y$};
+\draw[B,line width=1.6pt,domain=0:360,samples=120,variable=\t] plot ({.5*(\t*3.14159/180-sin(\t))},{.5*(1-cos(\t))});
+\coordinate (C) at (1.0472,.5); \draw[K!70] (C) circle[x radius=.5,y radius=.5]; \coordinate (P) at ({1.0472-.5*sin(120)},{.5-.5*cos(120)}); \coordinate (Q) at (1.0472,0);
+\draw[G] (C) -- (Q); \draw[G] (C) -- (P) node[midway,below right=-2pt] {$r$}; \draw[->,G] ($(C)+(0,-.15)$) arc[start angle=90,end angle=210,x radius=.15,y radius=-.15]; \node[G] at (.81,.37) {$\theta$};
+\fill[O] (P) circle (2.6pt) node[below left] {$(x,\,y)$}; \fill (C) circle (1.6pt); \draw[<->,O] (0,-.1) -- (1.0472,-.1) node[midway,above] {$r\,\theta$}; \draw[<->] (1.571,.03) -- (1.571,.97) node[pos=.75,right] {$2r$};
+\end{tikzpicture}
+% 3 refraction: the crossing point is moved a little
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[B!12] (-3.2,-2.3) rectangle (3.4,0); \draw[B] (-3.2,0) -- (3.4,0); \draw[K!60,dashed] (0,2.3) -- (0,-2.3);
+\draw[K,line width=1.5pt] (-2.7,1.9) -- (0,0) -- (1.55,-2.0); \draw[O,dashed,line width=1.1pt] (-2.7,1.9) -- (.6,0) -- (1.55,-2.0); \draw[G,line width=2pt] (0,0) -- (.6,0) node[midway,above] {$\delta$};
+\draw (0,.8) arc[start angle=90,end angle=144.9,radius=.8]; \node at (-.42,1.08) {$\alpha_1$}; \draw (0,-.9) arc[start angle=-90,end angle=-52.2,radius=.9]; \node at (.3,-1.2) {$\alpha_2$};
+\fill[G] (-2.7,1.9) circle (2.2pt); \fill[O] (1.55,-2.0) circle (2.2pt); \node at (2.8,.45) {$v_1$}; \node at (2.8,-.45) {$v_2$};
+\end{tikzpicture}
+% 4 thin layers
+\begin{tikzpicture}[x=3.6cm,y=-3.6cm]
+\foreach \i in {0,...,5} {\fill[B!\the\numexpr 30-4*\i\relax] (0,\i/6) rectangle (1.75,\i/6+1/6); \draw[B!60,line width=.5pt] (0,\i/6) -- (1.75,\i/6);}
+\draw[K,line width=1.6pt] (0,0) -- (.0503,.1667) -- (.1465,.3333) -- (.2885,.5) -- (.4854,.6667) -- (.7659,.8333) -- (1.3187,1);
+\draw[O,->] (1.5,.083) -- (1.56,.083); \draw[O,->] (1.5,.417) -- (1.63,.417); \draw[O,->] (1.5,.75) -- (1.68,.75) node[midway,above] {$v$};
+\draw[K!60,dashed] (.2885,.36) -- (.2885,.74); \draw (.2885,.64) arc[start angle=-90,end angle=-40,x radius=.14,y radius=-.14]; \node at (.37,.71) {$\alpha$};
+\draw[->] (-.1,0) -- (-.1,1.05) node[left] {$y$};
+\end{tikzpicture}
+\end{document}

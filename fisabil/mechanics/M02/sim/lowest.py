@@ -22,5 +22,5 @@ if __name__ == '__main__':
     s = np.array(out['curve']); i = np.where(np.diff(np.sign(s[:, 1])))[0][0]; z = s[i, 0] - s[i, 1] * (s[i + 1, 0] - s[i, 0]) / (s[i + 1, 1] - s[i, 1]); out['zero'] = float(z); print('the single hump stops raising S at tau = %.3f period' % z); assert abs(z - .5) < .01
     # the sphere: lengths of the two arcs of a great circle when they are pushed aside (numbers on a globe of radius 1)
     def length(c, e, k=1, n=4001): s = np.linspace(0, 1, n); th = e * np.sin(k * np.pi * s); f = c * s; P = np.array([np.cos(th) * np.cos(f), np.cos(th) * np.sin(f), np.sin(th)]); return float(np.sqrt((np.diff(P, axis=1) ** 2).sum(0)).sum())
-    out['sphere'] = [dict(deg=d, L=length(np.radians(d), 0), bent=length(np.radians(d), .2)) for d in (120, 240)]; print(out['sphere']); assert out['sphere'][0]['bent'] > out['sphere'][0]['L'] and out['sphere'][1]['bent'] < out['sphere'][1]['L']
+    out['sphere'] = [dict(deg=d, L=length(np.radians(d), 0), bent=length(np.radians(d), .2)) for d in (120, 240)]; out['sphere_curve'] = [[float(d), (length(np.radians(d), .02) - length(np.radians(d), 0)) / .02 ** 2] for d in range(40, 351, 10)]; print(out['sphere']); assert out['sphere'][0]['bent'] > out['sphere'][0]['L'] and out['sphere'][1]['bent'] < out['sphere'][1]['L']
     json.dump(out, open(sys.argv[1], 'w'), separators=(',', ':'))

@@ -1,0 +1,371 @@
+% notes.tex: written notes of Lecture 2 of analytical mechanics (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، المحاضرة 2}}\fancyhead[L]{\small\textarabic{أسرع منحدر}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries أسرع منحدر}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، المحاضرة 2: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+في يونيو 1696 سأل يوهان برنولي علماء الرياضيّات: كرة تنزلق بلا احتكاك بين نقطتين، فأيّ منحدر يوصلها في أقلّ زمن؟ أقصر منحدر هو المستقيم، لكنّه ليس الأسرع. والجواب يحتاج إلى معادلة واحدة، هي معادلة أويلر ولاغرانج (\en{Euler--Lagrange equation})، وعليها يقوم المقرّر كلّه. وكلّ خطوة تجيب عن السؤال الذي تركته الخطوة السابقة:
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.2cm}>{\raggedleft\arraybackslash}p{5.9cm}>{\raggedleft\arraybackslash}p{4.1cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & كم زمن النزول على منحدر معيّن؟ & المعادلة \ref{eq:tau}: تكامل فيه العمق والميل & عدد المنحدرات لا نهاية له، فأيّها الأسرع؟\\
+2 & ما شرط المنحنى المستقرّ لأيّ مجموع؟ & معادلة أويلر ولاغرانج (المبرهنة \ref{thm:EL}) & ماذا تعطي لزمن النزول؟\\
+3 & ما أسرع منحدر؟ & الدويريّ، وهو منحنى ترسمه عجلة (المبرهنة \ref{thm:cyc}) & هل هو الأصغر فعلًا، أم مستقرّ فقط؟\\
+4 & كيف نختبره؟ & برهان، وحاسوب، وانكسار الضوء (المبرهنة \ref{thm:min}) & هل المستقرّ هو الأصغر دائمًا؟\\
+5 & متى لا يكون الأصغر؟ & على الكرة بعد نصف الدائرة، وفي النابض بعد نصف زمن الدورة (المبرهنة \ref{thm:half}) & هل تصلح المعادلة لأيّ إحداثيّات؟ (المحاضرة 3)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: المحاضرة الأولى، وفيها الفعل والانحراف والتكامل بالتجزئة. والشرطة فوق الرمز تعني المشتقّة بالنسبة إلى $x$: $y'=\dd y/\dd x$. والنقطة تعني المشتقّة بالنسبة إلى الزمن.
+
+\section{الخطوة الأولى: زمن النزول}
+\want{عدد واحد لكلّ منحدر، مهما كان شكله.}
+نضع البداية عند $x=0$ و$y=0$، ونقيس $x$ نحو الجانب و$y$ نحو الأسفل. فالرمز $y$ هنا هو العمق تحت البداية، وكان في المحاضرة الأولى الارتفاع. المنحدر هو الدالّة $y(x)$، والنهاية عند $(x_1,y_1)$ (الشكل \ref{fig:ramp}). وفي الأمثلة $x_1=1.5\ \mathrm{m}$ و$y_1=1\ \mathrm{m}$ و$g=10\ \mathrm{m/s^2}$.
+\fig{.5}{sketch1}{منحدر $y(x)$ من البداية إلى $(x_1,y_1)$، ومنحدر مجاور $y+\varepsilon\eta$ له الطرفان نفسهما. العمق $y$ يقاس نحو الأسفل.}{fig:ramp}
+
+\textbf{السرعة.} لا احتكاك، فالطاقة الكلّيّة لا تتغيّر. الكرة تبدأ من السكون، وما تفقده من طاقة الوضع تكسبه من طاقة الحركة: $\tfrac12mv^2=mgy$. فيكون
+\begin{equation}v=\sqrt{2gy}.\label{eq:v}\end{equation}
+\mean{السرعة يحدّدها العمق وحده. لا تدخل فيها الكتلة ولا شكل المنحدر. فعلى كلّ المنحدرات تصل الكرة بالسرعة نفسها، $\sqrt{2gy_1}=4.5\ \mathrm{m/s}$، لكن في أزمنة مختلفة.}
+
+\textbf{الطول.} قطعة صغيرة من المنحدر وتر في مثلّث قائم ضلعاه $\dd x$ و$\dd y=y'\,\dd x$، فطولها $\dd s=\sqrt{1+y'^2}\,\dd x$.
+
+\textbf{الزمن.} زمن القطعة $\dd s/v$. نجمع القطع كلّها فنحصل على زمن النزول (\en{time of descent}):
+\begin{equation}\tau[y]=\int\frac{\dd s}{v}=\int_0^{x_1}\sqrt{\frac{1+y'^2}{2gy}}\;\dd x .\label{eq:tau}\end{equation}
+ندخل شكلًا فيخرج عدد، فهو داليّ (\en{functional}) مثل الفعل.
+\mean{في هذا القانون رغبتان متعارضتان. البسط يريد طريقًا قصيرًا، أي ميلًا صغيرًا. والمقام يريد عمقًا كبيرًا، لتكون الكرة سريعة.}
+
+\textbf{المنحدر المستقيم.} التسارع عليه ثابت، فالمسافة تتناسب مع مربّع الزمن، والربع الأوّل من الطريق يأخذ نصف الزمن. والزمن كلّه
+\begin{equation}\tau=\sqrt{\frac{2\,(x_1^2+y_1^2)}{g\,y_1}}=0.81\ \mathrm{s}.\label{eq:line}\end{equation}
+البداية بطيئة، فنجعلها أشدّ انحدارًا. لكن إذا بالغنا، فنزلنا عموديًّا ثمّ سرنا أفقيًّا، طال الطريق، وصار الزمن
+\begin{equation}\sqrt{\frac{2y_1}{g}}+\frac{x_1}{\sqrt{2gy_1}}=0.78\ \mathrm{s}.\end{equation}
+والشكل \ref{fig:race} يقارن المستقيم وقوس الدائرة والمنحنى الذي سنجده. ظنّ غاليليو في عام 1638 أنّ القوس هو الأسرع \cite{galileo1638}، وهو قريب من ذلك.
+\fig{.6}{race}{(a) ثلاثة منحدرات بين النقطتين نفسيهما. (b) موضع الكرة $x$ على كلّ منها في كلّ لحظة، محسوبًا من قانون نيوتن. النقطة في آخر كلّ خطّ هي لحظة الوصول.}{fig:race}
+\nextstep{الأسرع يقع بين المستقيم والعموديّ. نريد أن نجده بالحساب، لا بالتجريب.}
+
+\section{الخطوة الثانية: معادلة أويلر ولاغرانج}
+\want{معادلة واحدة للمنحنى الذي يجعل المجموع مستقرًّا، مهما كان الشيء الذي نجمعه.}
+\subsection{الصورة العامّة}
+نكتب المجموع هكذا:
+\begin{equation}I[y]=\int_0^{x_1}F\bigl(y,y',x\bigr)\,\dd x ,\qquad y(0)=0,\quad y(x_1)=y_1 .\label{eq:I}\end{equation}
+لكلّ نقطة من المنحنى ثلاثة أعداد: العمق $y$، والميل $y'$، والموضع $x$، والدالّة $F$ تعطي من هذه الأعداد ما نجمعه عند النقطة. لزمن النزول $F=\sqrt{(1+y'^2)/(2gy)}$، وهو الزمن لكلّ متر نقطعه نحو الجانب. وللفعل $F=L=T-U$، ومكان $x$ الزمن $t$، ومكان $y'$ السرعة $\dot y$.
+
+المشتقّة الجزئيّة (\en{partial derivative}) $\partial F/\partial y$ هي معدّل تغيّر $F$ إذا غيّرنا $y$ وحده وأبقينا $y'$ و$x$ ثابتين. يبدو هذا مستحيلًا، لأنّ المنحنى يحدّد ميله. لكنّها صفة للدالّة $F$، لا للمنحنى: $F$ جهاز له ثلاثة مفاتيح نختبر كلًّا منها وحده، ثمّ نضع فيه أعداد المنحنى.
+
+\subsection{المعادلة}
+\begin{lem}[التمهيديّة الأساسيّة لحساب التغيّرات]\label{lem:bump}
+لتكن $f$ دالّة متّصلة على $[0,x_1]$. إذا كان $\int_0^{x_1}f\eta\,\dd x=0$ لكلّ دالّة ملساء بما يكفي $\eta$ تحقّق $\eta(0)=\eta(x_1)=0$، فإنّ $f=0$ في كلّ نقطة.
+\end{lem}
+\begin{proof}
+إذا كان $f>0$ عند نقطة داخليّة بقيت موجبة على فترة قصيرة $(a,b)$ حولها. نختار $\eta=(x-a)^4(b-x)^4$ داخل الفترة وصفرًا خارجها، فيكون التكامل موجبًا، وهذا تناقض. وإذا كان $f<0$ أعدنا البرهان مع $-f$. ومن الاتّصال $f=0$ عند الطرفين أيضًا.
+\end{proof}
+\begin{thm}[معادلة أويلر ولاغرانج]\label{thm:EL}
+لتكن مشتقّات $F$ الأولى والثانية متّصلة، وليكن $y$ منحنى مشتقّته الثانية متّصلة. المجموع \eqref{eq:I} مستقرّ عند $y$ إذا تحقّقت المعادلة
+\begin{equation}\frac{\dd}{\dd x}\frac{\partial F}{\partial y'}=\frac{\partial F}{\partial y}\label{eq:EL}\end{equation}
+عند كلّ نقطة، وفقط إذا تحقّقت.
+\end{thm}
+\begin{proof}
+نضيف انحرافًا $\varepsilon\eta$ صفرًا عند الطرفين. يتغيّر $y$ بمقدار $\varepsilon\eta$، ويتغيّر الميل بمقدار $\varepsilon\eta'$، فيكون
+\begin{equation}F(y+\varepsilon\eta,\,y'+\varepsilon\eta',\,x)-F(y,y',x)=\varepsilon\left(\frac{\partial F}{\partial y}\,\eta+\frac{\partial F}{\partial y'}\,\eta'\right)+O(\varepsilon^2).\end{equation}
+نجمع على الطريق، ثمّ ننقل المشتقّة عن $\eta'$ بالتكامل بالتجزئة (\en{integration by parts}):
+\begin{equation}\int_0^{x_1}\frac{\partial F}{\partial y'}\,\eta'\,\dd x=\left[\frac{\partial F}{\partial y'}\,\eta\right]_0^{x_1}-\int_0^{x_1}\frac{\dd}{\dd x}\!\left(\frac{\partial F}{\partial y'}\right)\eta\,\dd x .\end{equation}
+الحدّ بين القوسين المربّعين صفر لأنّ $\eta$ صفر عند الطرفين. فمعامل $\varepsilon$ في $I$ هو
+\begin{equation}\int_0^{x_1}\left(\frac{\partial F}{\partial y}-\frac{\dd}{\dd x}\frac{\partial F}{\partial y'}\right)\eta\,\dd x .\label{eq:coef}\end{equation}
+إذا تحقّقت \eqref{eq:EL} فهو صفر لكلّ $\eta$. وإذا كان صفرًا لكلّ $\eta$ طبّقنا التمهيديّة \ref{lem:bump} على ما بين القوسين، فخرجت \eqref{eq:EL}.
+\end{proof}
+
+\subsection{ما معناها؟}
+نضع اللاغرانجيّ مكان $F$ لكرة المحاضرة الأولى، و$y$ هنا ارتفاعها: $L=\tfrac12m\dot y^2-mgy$. عندئذ
+\begin{equation}\frac{\partial L}{\partial\dot y}=m\dot y,\qquad\frac{\partial L}{\partial y}=-mg .\end{equation}
+الأوّل هو الزخم (\en{momentum})، والثاني هو القوّة.
+\mean{معدّل تغيّر الزخم يساوي القوّة. معادلة أويلر ولاغرانج للفعل هي قانون نيوتن الثاني (\en{Newton's second law}).}
+
+\textbf{اختبار نعرف جوابه.} ما أقصر خطّ بين نقطتين؟ نجمع الطول: $F=\sqrt{1+y'^2}$. لا يدخل فيه $y$، فيكون $\partial F/\partial y=0$، وتقول المعادلة إنّ $\partial F/\partial y'=y'/\sqrt{1+y'^2}$ ثابت. وهذه دالّة متزايدة في الميل، فالميل ثابت، والخطّ مستقيم.
+\nextstep{المعادلة تعمل. نضع فيها زمن النزول.}
+
+\section{الخطوة الثالثة: أسرع منحدر}
+\want{حلّ المعادلة \eqref{eq:EL} لزمن النزول.}
+\subsection{حين لا يظهر الموضع}
+\begin{thm}[متطابقة بلترامي، \en{Beltrami identity}]\label{thm:bel}
+إذا لم يظهر $x$ صراحة في $F$، أي $F=F(y,y')$، فإنّ كلّ حلّ للمعادلة \eqref{eq:EL} يحقّق
+\begin{equation}F-y'\,\frac{\partial F}{\partial y'}=\mathrm{const.}\label{eq:bel}\end{equation}
+وإذا تحقّقت \eqref{eq:bel} وكان $y'\neq0$ على فترة، تحقّقت \eqref{eq:EL} عليها.
+\end{thm}
+\begin{proof}
+على طول المنحنى $\dfrac{\dd F}{\dd x}=\dfrac{\partial F}{\partial y}y'+\dfrac{\partial F}{\partial y'}y''$. ومن مشتقّة حاصل الضرب $\dfrac{\dd}{\dd x}\!\left(y'\dfrac{\partial F}{\partial y'}\right)=y''\dfrac{\partial F}{\partial y'}+y'\dfrac{\dd}{\dd x}\dfrac{\partial F}{\partial y'}$. نطرح فيحذف الحدّان اللذان فيهما $y''$:
+\begin{equation}\frac{\dd}{\dd x}\!\left(F-y'\frac{\partial F}{\partial y'}\right)=y'\left(\frac{\partial F}{\partial y}-\frac{\dd}{\dd x}\frac{\partial F}{\partial y'}\right).\end{equation}
+القوس الأيمن هو قوس المعادلة \eqref{eq:EL}، ومنه النتيجتان.
+\end{proof}
+\mean{حين لا تتغيّر القاعدة مع الموضع نجد مقدارًا محفوظًا. وإذا كان الزمن مكان الموضع صار هذا المقدار هو الطاقة، مع إشارة ناقص: $L-\dot y\,\partial L/\partial\dot y=-(T+U)$. نعود إلى هذه الفكرة في المحاضرتين 6 و7.}
+
+\subsection{معادلة المنحدر}
+لزمن النزول $\partial F/\partial y'=y'/\sqrt{2gy\,(1+y'^2)}$، فيكون
+\begin{equation}F-y'\frac{\partial F}{\partial y'}=\frac{1+y'^2-y'^2}{\sqrt{2gy\,(1+y'^2)}}=\frac1{\sqrt{2gy\,(1+y'^2)}}=\mathrm{const.}\end{equation}
+فالمقدار تحت الجذر ثابت. نسمّي الثابت $2r$:
+\begin{equation}y\,(1+y'^2)=2r .\label{eq:2r}\end{equation}
+\mean{عند البداية $y=0$، فلا بدّ أن يكون الميل لا نهائيًّا: أسرع منحدر يبدأ عموديًّا، لأنّ الكرة تحتاج إلى السرعة أوّلًا. وعند العمق $y=2r$ يصير الميل صفرًا، وهذه أدنى نقطة.}
+
+\subsection{المنحنى الذي ترسمه عجلة}
+\begin{thm}[منحنى الزمن الأقصر، \en{brachistochrone}]\label{thm:cyc}
+حلّ المعادلة \eqref{eq:2r} الذي يبدأ من $(0,0)$ هو الدويريّ (\en{cycloid}):
+\begin{equation}x=r(\theta-\sin\theta),\qquad y=r(1-\cos\theta).\label{eq:cyc}\end{equation}
+ولكلّ نهاية $(x_1,y_1)$ فيها $x_1>0$ و$y_1>0$ يوجد $r>0$ واحد وزاوية واحدة $0<\theta_1<2\pi$ يمرّ عندهما المنحنى بها.
+\end{thm}
+\begin{proof}
+نكتب العمق $y=r(1-\cos\theta)$، وهو يأخذ كلّ القيم من $0$ إلى $2r$. من \eqref{eq:2r}
+\begin{equation}y'^2=\frac{2r-y}{y}=\frac{1+\cos\theta}{1-\cos\theta},\qquad y'=\frac{\sin\theta}{1-\cos\theta}.\end{equation}
+ولمّا كان $\dd y=r\sin\theta\,\dd\theta$ كان $\dd x=\dd y/y'=r(1-\cos\theta)\,\dd\theta$، ومنه $x=r(\theta-\sin\theta)$. وبعد أدنى نقطة، $\theta>\pi$، يصير الميل سالبًا ويصعد المنحنى.
+
+للنهاية نحتاج إلى $\dfrac{\theta_1-\sin\theta_1}{1-\cos\theta_1}=\dfrac{x_1}{y_1}$. الطرف الأيسر يبدأ من $0$ ويكبر بلا حدّ عندما تقترب $\theta_1$ من $2\pi$. وإشارة مشتقّته إشارة البسط
+\begin{equation}(1-\cos\theta)^2-(\theta-\sin\theta)\sin\theta=4\sin\tfrac\theta2\left(\sin\tfrac\theta2-\tfrac\theta2\cos\tfrac\theta2\right)>0\qquad(0<\theta<2\pi),\end{equation}
+لأنّ $\sin u>u\cos u$ عندما $0<u<\pi$. فهو متزايد دائمًا ويأخذ القيمة $x_1/y_1$ مرّة واحدة. ثمّ $r=y_1/(1-\cos\theta_1)$.
+\end{proof}
+\textbf{لماذا عجلة؟} ندحرج عجلة نصف قطرها $r$ تحت خطّ أفقيّ بلا انزلاق، وعلى حافتها علامة (الشكل \ref{fig:wheel}). إذا دارت بزاوية $\theta$ تقدّم مركزها $r\theta$، لأنّ القوس الذي لامس الخطّ يساوي المسافة. والعلامة خلف المركز بمقدار $r\sin\theta$ وفوقه بمقدار $r\cos\theta$، فنحصل على \eqref{eq:cyc}.
+\fig{.72}{sketch2}{العجلة تحت الخطّ الأفقيّ، والعلامة عند $(x,y)$. دارت العجلة بزاوية $\theta$ فتقدّم مركزها $r\theta$. أدنى نقطة عند $\theta=\pi$ وعمقها $2r$.}{fig:wheel}
+
+لنهايتنا $x_1/y_1=1.5$، فيخرج $\theta_1=3.07$ و$r=0.50\ \mathrm{m}$. العجلة تدور نحو نصف دورة.
+
+\subsection{الزمن}
+من \eqref{eq:cyc} يكون $\dd s=\sqrt{\dd x^2+\dd y^2}=r\sqrt{2(1-\cos\theta)}\,\dd\theta$، والسرعة $v=\sqrt{2gr(1-\cos\theta)}$. نقسم فيختفي العمق:
+\begin{equation}\frac{\dd s}{v}=\sqrt{\frac rg}\;\dd\theta,\qquad \tau=\sqrt{\frac rg}\;\theta_1=0.69\ \mathrm{s}.\label{eq:time}\end{equation}
+\mean{الكرة تتبع علامة على عجلة سرعة دورانها ثابتة، $\dot\theta=\sqrt{g/r}$. الكرة تتسارع والعجلة تدور بانتظام.}
+وزمن القوس $0.70\ \mathrm{s}$، وزمن المستقيم $0.81\ \mathrm{s}$ (الشكل \ref{fig:race}).
+
+\textbf{حين تكون النهاية بعيدة.} إذا كان $x_1/y_1>\pi/2$ كان $\theta_1>\pi$، فينزل المنحنى تحت النهاية ثمّ يصعد إليها. الكرة تشتري السرعة بالعمق، ثمّ تردّه في الآخر.
+
+\subsection{منحنى الزمن المتساوي}
+\begin{thm}[\en{tautochrone}]\label{thm:taut}
+كرة تبدأ من السكون من أيّ موضع على الدويريّ \eqref{eq:cyc} تبلغ أدنى نقطة بعد الزمن نفسه $\pi\sqrt{r/g}$.
+\end{thm}
+\begin{proof}
+نقيس على طول المنحنى البعد $s$ عن أدنى نقطة. من $\dd s=2r\sin\tfrac\theta2\,\dd\theta$ يكون $s=4r\cos\tfrac\theta2$ قبل أدنى نقطة. والارتفاع فوقها $2r-y=2r\cos^2\tfrac\theta2=s^2/(8r)$. فالطاقة $\tfrac12m\dot s^2+\dfrac{mg}{8r}s^2$ ثابتة. نشتقّها بالنسبة إلى الزمن:
+\begin{equation}\ddot s=-\frac{g}{4r}\,s .\label{eq:taut}\end{equation}
+هذه معادلة النابض، وحلّها من السكون $s=s_0\cos\!\left(\tfrac12\sqrt{g/r}\;t\right)$. تبلغ الكرة $s=0$ عندما $\tfrac12\sqrt{g/r}\;t=\pi/2$، مهما كان $s_0$.
+\end{proof}
+عرف هويغنز هذه الخاصّيّة قبل سؤال برنولي \cite{huygens1673}. والشكل \ref{fig:taut} يختبرها بقانون نيوتن على المنحنى نفسه.
+\fig{.56}{taut}{أربع كرات تُترك من السكون عند زوايا بداية مختلفة $\theta_0$. النقاط من قانون نيوتن على المنحنى، والخطوط حلّ المعادلة \ref{eq:taut}. كلّها تبلغ القاع في اللحظة نفسها.}{fig:taut}
+\nextstep{المعادلة تقول إنّ الدويريّ مستقرّ. فهل هو الأصغر حقًّا؟}
+
+\section{الخطوة الرابعة: الاختبار}
+\want{برهانًا على أنّه الأصغر، ثمّ اختبارين لا يعرفان المعادلة: حاسوب يبحث، وموجة تنكسر.}
+\subsection{لا منحدر أسرع}
+\begin{thm}[الدويريّ هو الأسرع]\label{thm:min}
+بين كلّ المنحدرات $y(x)$ التي تبدأ من $(0,0)$ وتصل إلى $(x_1,y_1)$ وعمقها موجب بينهما، الدويريّ الذي في المبرهنة \ref{thm:cyc} له أصغر زمن، ولا يساويه منحدر آخر.
+\end{thm}
+\begin{proof}
+نكتب الزمن بجذر العمق بدل العمق: $z=\sqrt{2y}$، أي $y=z^2/2$ و$y'=zz'$. من \eqref{eq:tau}
+\begin{equation}\tau=\frac1{\sqrt g}\int_0^{x_1}G(z,z')\,\dd x,\qquad G(z,p)=\sqrt{\frac1{z^2}+p^2}.\end{equation}
+والمعنى بسيط: $z=v/\sqrt g$، فنحن نصف المنحدر بسرعة الكرة بدل عمقها. العدد $G$ هو طول المتّجه $(1/z,\,p)$. الدالّة $1/z$ محدّبة (\en{convex})، والطول محدّب ويزيد مع مركّبته الأولى الموجبة، فالدالّة $G$ محدّبة في المتغيّرين معًا. والدالّة المحدّبة تقع فوق مماسّها:
+\begin{equation}G(z+\zeta,\,z'+\zeta')\ \ge\ G(z,z')+\frac{\partial G}{\partial z}\,\zeta+\frac{\partial G}{\partial p}\,\zeta' .\end{equation}
+ليكن $z$ للدويريّ، و$z+\zeta$ لأيّ منحدر آخر له الطرفان نفسهما. نكامل من $\delta>0$ إلى $x_1$. الدويريّ يحقّق معادلة أويلر ولاغرانج، فيبقى بعد التكامل بالتجزئة حدّ الطرف $-\frac{\partial G}{\partial p}\zeta$ عند $x=\delta$. ولمّا كان $|\partial G/\partial p|=|p|/\sqrt{1/z^2+p^2}\le1$ وكان $\zeta(\delta)\to0$ عندما $\delta\to0$، اختفى هذا الحدّ. فزمن المنحدر الآخر ليس أقلّ. والمساواة تحتاج إلى $\zeta=0$ في كلّ مكان، لأنّ $1/z$ محدّبة بلا أيّ قطعة مستقيمة.
+\end{proof}
+\mean{إذا رسمنا الزمن مقابل شكل المنحدر وجدنا وعاءً له قاع واحد. لا يوجد قاع ثانٍ يختبئ فيه منحدر أسرع.}
+
+\subsection{الحاسوب يبحث}
+نعطي البرنامج $60$ قطعة مستقيمة أعماقها عشوائيّة. التسارع على كلّ قطعة ثابت، فزمنها طولها مقسومًا على متوسّط سرعتي طرفيها. ولا يعرف البرنامج غير هذا. وفي كلّ خطوة يحرّك الأعماق في الاتّجاه الذي ينقص الزمن. تنتهي النقاط على الدويريّ، والفرق أقلّ من $1\ \mathrm{mm}$ (الشكل \ref{fig:search}).
+\fig{.6}{search}{(a) المنحدر في أربع مراحل من البحث، والخطّ الأسود هو الدويريّ. (b) الزمن في كلّ خطوة، والخطّ المتقطّع من المعادلة \ref{eq:time}.}{fig:search}
+
+\subsection{الضوء يختار الزمن أيضًا}
+مبدأ فيرما (\en{Fermat's principle}): بين نقطتين يسلك الضوء طريقًا زمنه مستقرّ، وهو في الأغلب أقلّ زمن. نأخذ نقطة في الهواء حيث السرعة $v_1$، ونقطة في الماء حيث السرعة $v_2<v_1$، ونحرّك نقطة العبور مسافة صغيرة $\delta$ (الشكل \ref{fig:snell}).
+\fig{.44}{sketch3}{إذا تحرّكت نقطة العبور مسافة $\delta$ طال طريق الهواء بمقدار $\delta\sin\alpha_1$، وقصر طريق الماء بمقدار $\delta\sin\alpha_2$.}{fig:snell}
+
+يتغيّر الزمن إلى الرتبة الأولى بمقدار $\dfrac{\delta\sin\alpha_1}{v_1}-\dfrac{\delta\sin\alpha_2}{v_2}$، وعند الاستقرار يكون صفرًا:
+\begin{equation}\frac{\sin\alpha_1}{v_1}=\frac{\sin\alpha_2}{v_2}.\label{eq:snell}\end{equation}
+هذا قانون الانكسار (\en{Snell's law}).
+\mean{ما نخسره فوق السطح نكسبه تحته. مثل المنقذ على الشاطئ: يركض مسافة أطول على الرمل لأنّه يسبح أبطأ.}
+
+\textbf{اختبار مستقلّ.} البرنامج الثاني يحلّ معادلة الموجة (\en{wave equation}) $\partial^2u/\partial t^2=c^2\nabla^2u$ وحدها، حيث $u$ ارتفاع الموجة و$c$ سرعتها في كلّ وسط، ونسبة السرعتين $1.33$. لا يعرف الأشعّة ولا الزمن الأقلّ. نقيس اتّجاه الحزمة في الماء من طور الموجة (الشكل \ref{fig:light}):
+\begin{center}\small\begin{tabular}{@{}rccc@{}}\toprule
+الزاوية في الهواء $\alpha_1$ & $21^\circ$ & $35^\circ$ & $50^\circ$\\\midrule
+الزاوية في الماء $\alpha_2$ من الموجة & $15.5^\circ$ & $26.2^\circ$ & $35.5^\circ$\\
+من المعادلة \eqref{eq:snell} & $15.4^\circ$ & $25.8^\circ$ & $35.1^\circ$\\\bottomrule
+\end{tabular}\end{center}
+الفرق نحو جزء من مئة، لأنّ الحزمة عرضها بضعة أطوال موجيّة والشبكة لها خطوة.
+\fig{.6}{light}{(a) زاوية الانكسار مع زاوية السقوط: النقاط من معادلة الموجة، والخطّ من المعادلة \ref{eq:snell}. (b) الزمن الزائد إذا عبر الضوء بعيدًا عن نقطة أقلّ زمن. النقطة على كلّ منحنى هي الموضع الذي عبرت عنده الموجة. رفعنا كلّ منحنى $0.3$ عن الذي تحته لتظهر النقاط.}{fig:light}
+
+\subsection{فكرة برنولي: المنحدر طبقات}
+نقسم المنحدر طبقات رقيقة. السرعة داخل كلّ طبقة ثابتة تقريبًا، وهي $v=\sqrt{2gy}$ (الشكل \ref{fig:layers}). إذا كان الضوء هو الذي ينزل، انكسر عند كلّ حدّ بحسب \eqref{eq:snell}، فبقي المقدار $\sin\alpha/v$ كما هو. والزاوية $\alpha$ من العموديّ، أي $\tan\alpha=\dd x/\dd y=1/y'$، فيكون $\sin\alpha=1/\sqrt{1+y'^2}$. ومنه
+\begin{equation}\frac{\sin\alpha}{v}=\frac1{\sqrt{2gy\,(1+y'^2)}}=\mathrm{const.}\end{equation}
+\fig{.42}{sketch4}{طبقات رقيقة تزيد فيها السرعة مع العمق. ينكسر الطريق عند كلّ حدّ مبتعدًا عن العموديّ، ويبقى $\sin\alpha/v$ ثابتًا.}{fig:layers}
+\mean{ثابت بلترامي هو قانون الانكسار مكتوبًا لطبقات لا نهاية لها. فأسرع منحدر هو مسار الضوء في وسط تزيد سرعته مع العمق كما تزيد سرعة الكرة. بهذه الفكرة حلّ برنولي مسألته \cite{bernoulli1697}.}
+\nextstep{كان الدويريّ هو الأصغر فعلًا. فهل المستقرّ هو الأصغر دائمًا؟ هذا دين من المحاضرة الأولى.}
+
+\section{الخطوة الخامسة: متى لا يكون المستقرّ هو الأصغر؟}
+\want{الحدّ الذي يفصل بين الحالتين، في مثال نراه ثمّ في الميكانيكا.}
+\subsection{طريقان حول الأرض}
+أقصر طريق على سطح كرة جزء من دائرة عظمى (\en{great circle})، مركزها مركز الكرة. والدائرة العظمى تصل بين مدينتين من الجهتين: طريق قصير وطريق طويل. نأخذ نصف القطر $1$ وطول الطريق الزاويّ $\Phi$. نقيس على طوله الزاوية $\phi$ من $0$ إلى $\Phi$، ونزيحه إلى الجانب بزاوية صغيرة $\varepsilon\eta(\phi)$. طول الطريق الجديد
+\begin{equation}\ell=\int_0^\Phi\sqrt{\cos^2(\varepsilon\eta)+\varepsilon^2\eta'^2}\,\dd\phi=\Phi+\tfrac12\varepsilon^2\int_0^\Phi\left(\eta'^2-\eta^2\right)\dd\phi+O(\varepsilon^4).\label{eq:sphere}\end{equation}
+لا حدّ فيه $\varepsilon$ وحده، فالطريقان كلاهما مستقرّ. ومع $\eta=\sin(\pi\phi/\Phi)$ يكون الحدّ الأخير $\tfrac14\varepsilon^2\Phi(\pi^2/\Phi^2-1)$. هو موجب إذا كان $\Phi<\pi$، وسالب إذا كان $\Phi>\pi$.
+\mean{الطريق القصير إذا أزحناه طال. والطريق الطويل إذا أزحناه قصر، لأنّه يقترب من الجانب الآخر من الكرة. والحدّ الفاصل نصف الدائرة.}
+
+\subsection{كتلة على نابض}
+للنابض $U=\tfrac12ky^2$، ولنكتب $\omega=\sqrt{k/m}$. زمن الدورة $2\pi/\omega$. على المسار الحقيقيّ يختفي الحدّ الذي فيه $\varepsilon$، ويبقى بلا أيّ تقريب
+\begin{equation}S[y+\varepsilon\eta]-S[y]=\tfrac12\varepsilon^2\int_0^\tau\left(m\dot\eta^2-k\eta^2\right)\dd t .\label{eq:second}\end{equation}
+اسم هذا الحدّ التغيّر الثاني (\en{second variation}). في الكرة التي تسقط كان فيه $m\dot\eta^2$ وحده، فلا يكون سالبًا. وفي النابض طاقة حركة الانحراف ناقص طاقة وضعه.
+\begin{thm}[نصف زمن الدورة]\label{thm:half}
+ليكن $y$ مسارًا حقيقيًّا لكتلة على نابض مدّته $\tau$. إذا كان $\tau<\pi/\omega$ ففعله أصغر من فعل كلّ مسار آخر له الطرفان نفسهما والزمن نفسه. وإذا كان $\tau>\pi/\omega$ فليس الأصغر.
+\end{thm}
+\begin{proof}
+إذا كان $\tau<\pi/\omega$ نختار $t_0>0$ صغيرًا ليكون $0<\omega(t+t_0)<\pi$ طوال الرحلة، ونضع $q(t)=\omega\cot\omega(t+t_0)$. لهذه الدالّة $\dot q=-\omega^2-q^2$. وبحساب مباشر
+\begin{equation}(\dot\eta-q\eta)^2=\dot\eta^2-\omega^2\eta^2-\frac{\dd}{\dd t}\left(q\,\eta^2\right).\end{equation}
+نكامل. الحدّ الأخير صفر لأنّ $\eta$ صفر عند الطرفين، فيكون $\int_0^\tau(\dot\eta^2-\omega^2\eta^2)\,\dd t=\int_0^\tau(\dot\eta-q\eta)^2\,\dd t\ge0$. والمساواة تعني $\dot\eta=q\eta$ في كلّ لحظة، ومع $\eta(0)=0$ يبقى $\eta=0$.
+
+إذا كان $\tau>\pi/\omega$ نأخذ $\eta=\sin(\pi t/\tau)$، فيكون الفرق
+\begin{equation}\tfrac14m\varepsilon^2\tau\left(\frac{\pi^2}{\tau^2}-\omega^2\right)<0 .\label{eq:one}\end{equation}
+فوجدنا مسارًا فعله أقلّ.
+\end{proof}
+\mean{الانحراف يبدأ من الصفر ويعود إليه. فإذا طال زمن الرحلة صار الانحراف أبطأ، فقلّت طاقة حركته، وبقي متوسّط طاقة وضعه كما هو. يتعادلان عند نصف زمن الدورة.}
+وإذا كان للانحراف قمّة وقاع، $\eta=\sin(2\pi t/\tau)$، حلّ $4\pi^2/\tau^2$ محلّ $\pi^2/\tau^2$، فيبقى الفرق موجبًا حتّى $\tau=2\pi/\omega$. ففي اتّجاه ينقص الفعل، وفي اتّجاه آخر يزيد: هذا ممرّ بين جبلين، أي نقطة سرجيّة (\en{saddle point}).
+
+\textbf{بالحاسوب.} نضيف إلى المسار الحقيقيّ $400$ انحراف أشكالها عشوائيّة. إذا كانت $\tau$ ثلاثة أعشار زمن الدورة زاد الفعل معها كلّها. وإذا كانت ثمانية أعشار أنقصته قمّة واحدة. والشكل \ref{fig:lowest} يعرض الكرة والنابض معًا، والمعادلتان \eqref{eq:sphere} و\eqref{eq:second} واحدة في الحقيقة: $\Phi$ مكان $\omega\tau$.
+\fig{.6}{lowest}{تغيّر المجموع مع $\eta$ لها قمّة واحدة. (a) طول طريق على سطح كرة مع طوله الزاويّ $\Phi$. (b) فعل كتلة على نابض، $m=1\ \mathrm{kg}$ وزمن الدورة $1\ \mathrm{s}$. النقاط من الجمع المباشر، والخطوط من الصيغ. تحت الصفر لا يكون المستقرّ هو الأصغر.}{fig:lowest}
+
+قانون الحركة واحد قبل نصف زمن الدورة وبعده، لأنّه يحتاج إلى الاستقرار فقط. فالكلمة الصحيحة هي المستقرّ، وهكذا سدّدنا الدين الأوّل.
+
+\section{ثلاث أفكار، وسجلّ الديون}\label{sec:debts}
+\subsection{ما نريد أن يبقى}
+\begin{enumerate}
+\item أسرع طريق ليس الأقصر. \textbf{معناه:} السرعة التي نكسبها في البداية تنفعنا في الطريق كلّه.
+\item معادلة أويلر ولاغرانج تجد المنحنى المستقرّ لأيّ مجموع. \textbf{معناها} حين يكون المجموع هو الفعل: معدّل تغيّر الزخم يساوي القوّة.
+\item القاعدة التي لا تتغيّر مع الموضع تعطينا مقدارًا ثابتًا. \textbf{معناها:} ينكسر الضوء مرّة بعد مرّة، ويبقى $\sin\alpha/v$ كما هو.
+\end{enumerate}
+\subsection{سؤال برنولي اليوم}
+في جامعة بون نقل باحثون ذرّة سيزيوم واحدة في أمواج من الضوء، وبحثوا عن أقلّ زمن تبقى معه حالتها الكمّيّة كما هي \cite{lam2021}. أفضل مسار قريب من الحلّ البسيط: تتسارع الذرّة في النصف الأوّل وتتباطأ في النصف الثاني، وفوقه اهتزازات سريعة. فإذا كان أكبر تسارع ممكن $a$ والمسافة $d$، كان زمن الحلّ البسيط $2\sqrt{d/a}$.
+\subsection{سجلّ الديون}
+\begin{center}\small\begin{tabular}{@{}rl@{}}\toprule
+ما استعرناه أو تركناه & متى نسدّده\\\midrule
+لماذا يصلح $T-U$ لكلّ الأنظمة والإحداثيّات & المحاضرة 3\\
+لماذا لم نكتب قوّة المنحدر على الكرة & المحاضرة 4\\
+كيف يجد الضوء طريقه & المحاضرة 31\\\bottomrule
+\end{tabular}\end{center}
+\textit{ملاحظة.} كرتنا تنزلق بلا احتكاك. وإذا تدحرجت كرة مصمتة صغيرة بلا انزلاق ذهب جزء من الطاقة إلى الدوران، وحلّ $\tfrac57g$ محلّ $g$. تطول كلّ الأزمنة بالنسبة نفسها، ولا يتغيّر شكل أسرع منحدر.
+\subsection{الأوراق والكتب}
+\cite{bernoulli1697}: حلّ يوهان برنولي وفكرة الطبقات. \cite{newton1697}: حلّ نيوتن، نُشر بلا اسم. \cite{lam2021}: أقلّ زمن لنقل ذرّة. ومن الكتب: \cite{goldstein} القسمان 2.1 و2.2، و\cite{taylor} الفصل 6، و\cite{landau} القسمان 1 و2، و\cite{feynmanlec} المجلّد الأوّل، الفصل 26.
+
+\section{المسائل}
+\begin{enumerate}
+\item \textbf{المستقيم.} استخرج المعادلة \eqref{eq:line} من \eqref{eq:tau}، ثمّ برهن أنّ الربع الأوّل من الطريق يأخذ نصف الزمن.
+\item \textbf{القمر والحجم.} كيف يتغيّر أقلّ زمن إذا صارت الجاذبيّة سدس ما كانت؟ وإذا كبر المنحدر كلّه أربع مرّات؟ وهل يتغيّر شكل الأسرع؟
+\item \textbf{غشاء الصابون.} بين حلقتين متوازيتين غشاء مساحته أصغر ما يمكن، $2\pi\int y\sqrt{1+y'^2}\,\dd x$، حيث $y(x)$ نصف قطره. استعمل متطابقة بلترامي لتبرهن أنّ $y=a\cosh\frac{x-b}a$.
+\item \textbf{الانعكاس.} برهن من مبدأ فيرما أنّ زاوية الانعكاس عن مرآة مستوية تساوي زاوية السقوط. ثمّ أعط مثالًا لمرآة تتساوى عليها أزمنة كلّ الطرق بين نقطتين.
+\item \textbf{ضوء في أقواس.} في وسط تزيد فيه السرعة مع العمق هكذا: $v=\kappa y$، حيث $\kappa$ ثابت. برهن أنّ مسار الضوء قوس من دائرة مركزها على السطح $y=0$.
+\item \textbf{النهاية البعيدة.} لتكن $x_1=3\ \mathrm{m}$ و$y_1=0.5\ \mathrm{m}$ و$g=10\ \mathrm{m/s^2}$. أوجد $\theta_1$ و$r$ وأدنى نقطة وزمن النزول، وقارن بالمستقيم.
+\item \textbf{بالحاسوب.} في \en{\texttt{sim/slide.py}} اجعل الكرة تبدأ بسرعة أوّليّة كأنّها سقطت قبل البداية مسافة $0.2\ \mathrm{m}$. أوجد أسرع منحدر إلى النهاية نفسها. هل يبدأ عموديًّا؟ وأيّ مقدار يبقى ثابتًا على طوله؟
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}
+\item على المستقيم $y=y_1x/x_1$ والميل $y_1/x_1$، فيكون $\tau=\sqrt{\dfrac{1+y_1^2/x_1^2}{2gy_1/x_1}}\displaystyle\int_0^{x_1}\frac{\dd x}{\sqrt x}=\sqrt{\dfrac{2(x_1^2+y_1^2)}{gy_1}}$. وإذا وقفنا عند $x=x_1/4$ صار التكامل $2\sqrt{x_1}/2$، وهو نصف قيمته الكاملة.
+\item من \eqref{eq:tau} يخرج $1/\sqrt g$ من التكامل، فيطول كلّ زمن $\sqrt6\approx2.5$ مرّة، ولا يتغيّر ترتيب المنحدرات ولا شكل الأسرع. وإذا كبر المنحدر أربع مرّات ($x\to4x$ و$y\to4y$) بقي الميل، وصار $\dd x/\sqrt y$ ضِعف ما كان، فتضاعف الزمن. والشكل يكبر ولا يتغيّر: $\theta_1$ تتبع النسبة $x_1/y_1$ وحدها.
+\item $F=y\sqrt{1+y'^2}$ ليس فيه $x$، فيكون $F-y'\,\partial F/\partial y'=y/\sqrt{1+y'^2}=a$، أي $y'^2=y^2/a^2-1$. نضع $y=a\cosh u$ فيخرج $a\sinh u\;u'=\pm\sinh u$، أي $u=\pm(x-b)/a$. هذا منحنى السلسلة (\en{catenary})، وهو شكل السلسلة المعلّقة. وإذا ابتعدت الحلقتان كثيرًا لم يوجد حلّ، فينقطع الغشاء.
+\item نعكس النقطة الأولى في المرآة. طول كلّ طريق يمسّ المرآة يساوي طول الطريق من صورتها، وأقصرها المستقيم، فتتساوى الزاويتان. والمثال مرآة على شكل قطع ناقص (\en{ellipse})، والنقطتان بؤرتاه: مجموع البعدين واحد لكلّ نقطة على المرآة، فكلّ الطرق زمنها مستقرّ، وليس فيها أقصر.
+\item $\sin\alpha/v$ ثابت، فنكتب $y=R\sin\alpha$ حيث $R$ ثابت. و$\dd x=\tan\alpha\,\dd y=R\sin\alpha\,\dd\alpha$، فيكون $x=x_0-R\cos\alpha$. ومنه $(x-x_0)^2+y^2=R^2$. لهذا تعود الموجات الزلزاليّة (\en{seismic waves}) إلى سطح الأرض: سرعتها تزيد مع العمق، فتنحني إلى أعلى.
+\item النسبة $x_1/y_1=6>\pi/2$، فالمنحنى ينزل تحت النهاية. الحلّ العدديّ $\theta_1=4.75$ و$r=0.52\ \mathrm{m}$، وأدنى نقطة $2r=1.0\ \mathrm{m}$. والزمن $\sqrt{r/g}\;\theta_1=1.1\ \mathrm{s}$، وزمن المستقيم $1.9\ \mathrm{s}$.
+\item السرعة $\sqrt{2g(y+0.2)}$، فيكفي أن نزيد العمق عند حساب الزمن:
+\begin{english}\begin{lstlisting}
+from slide import *
+y0 = .2; x = np.linspace(0, A, 61)
+def f(z):
+    t, d = travel(x, np.r_[0, z, B] + y0)
+    return t, d[1:-1]
+z = minimize(f, B * x[1:-1] / A, jac=True, method='L-BFGS-B',
+             options=dict(maxiter=5000, ftol=1e-15, gtol=1e-10)).x
+Y = np.r_[0, z, B] + y0; slope = np.diff(Y) / np.diff(x)
+print(f(z)[0], (Y[1:] + Y[:-1]) / 2 * (1 + slope ** 2))
+\end{lstlisting}\end{english}
+الزمن $0.50\ \mathrm{s}$، والمستقيم $0.52\ \mathrm{s}$. والمقدار $(y+0.2\ \mathrm{m})(1+y'^2)=1.23\ \mathrm{m}$ واحد على القطع كلّها، وهذه متطابقة بلترامي. وميل البداية $\sqrt{1.23/0.2-1}\approx2.3$، فالمنحدر لا يبدأ عموديًّا: للكرة سرعة من البداية. والمنحنى هو الدويريّ نفسه، مقطوعًا من وسطه.
+\end{enumerate}
+
+\section{البرامج}
+ثلاثة برامج مستقلّة، ولا يعرف أيّ منها النتيجة التي يختبرها:
+\begin{itemize}
+\item \en{\texttt{sim/slide.py}}: البحث عن أسرع منحدر من زمن القطع وحده، ثمّ سباق المنحدرات بقانون نيوتن، ثمّ الكرات الأربع.
+\item \en{\texttt{sim/light.py}}: معادلة الموجة بين وسطين، وقياس زاوية الحزمة.
+\item \en{\texttt{sim/lowest.py}}: فعل النابض مع انحرافات عشوائيّة، وأطوال الطرق على الكرة.
+\end{itemize}
+قلب البرنامج الأوّل هذه الأسطر:
+\begin{english}\begin{lstlisting}
+def travel(x, y):                       # the time on a chain of straight pieces
+    ds = np.hypot(np.diff(x), np.diff(y)); v = np.sqrt(2 * G * y)
+    return np.sum(2 * ds / (v[1:] + v[:-1]))
+\end{lstlisting}\end{english}
+والأمر \en{\texttt{python run\_all.py out}} يعيد كلّ الأرقام والأشكال وهذا الملفّ من البداية.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+فعل & \en{action} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+داليّ & \en{functional} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+طاقة الحركة & \en{kinetic energy} & الخطيب\\
+طاقة الوضع & \en{potential energy} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+التكامل بالتجزئة & \en{integration by parts} & ألكسو، رياضيّات؛ الخطيب\\
+انحراف & \en{variation} & الخطيب\\
+نقطة سرجيّة & \en{saddle point} & دمشق، رياضيّات؛ الخطيب\\
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مسار & \en{path} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+معادلة أويلر ولاغرانج & \en{Euler-Lagrange equation} & قريب منه: معادلة أويلر-لاغرانج (دمشق، رياضيّات)\\
+حزمة & \en{beam} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مشتقّة & \en{derivative} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+تسارع & \en{acceleration} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+قانون نيوتن الثاني & \en{Newton's second law} & دمشق، كهرباء\\
+لاغرانجيّ & \en{Lagrangian} & العلم والتكنولوجيا، ج 2\\
+زمن النزول & \en{time of descent} & من الأبحاث\\
+منحنى الزمن الأقصر & \en{brachistochrone} & ألكسو، فيزياء؛ العلم والتكنولوجيا، ج 1\\
+الدويريّ & \en{cycloid} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+منحنى الزمن المتساوي & \en{tautochrone} & قريب منه: تاوتُكرون (القاهرة، رياضيّات)\\
+مشتقّة جزئيّة & \en{partial derivative} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+متطابقة بلترامي & \en{Beltrami identity} & من الأبحاث\\
+مبدأ فيرما & \en{Fermat's principle} & القاهرة، رياضيّات\\
+قانون الانكسار & \en{Snell's law} & قريب منه: قانون سنيل (القاهرة، رياضيّات)\\
+انكسار & \en{refraction} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+معادلة الموجة & \en{wave equation} & دمشق، فيزياء\\
+دائرة عظمى & \en{great circle} & القاهرة، رياضيّات؛ دمشق، رياضيّات\\
+دالّة محدّبة & \en{convex function} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+التغيّر الثاني & \en{second variation} & من الأبحاث\\
+منحنى السلسلة & \en{catenary} & ألكسو، رياضيّات؛ الخطيب\\
+قطع ناقص & \en{ellipse} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ميل & \en{slope} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+موجات زلزاليّة & \en{seismic waves} & من الأبحاث\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «دمشق، كهرباء» هو معجم مصطلحات الهندسة الكهربائيّة والإلكترونيّة والاتّصالات، مجمع اللغة العربيّة بدمشق، 2016؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{bernoulli1697} Joh. Bernoulli, \emph{Curvatura radii in diaphanis non uniformibus, solutioque problematis a se in Actis 1696, p. 269, propositi, de invenienda linea brachystochrona}, Acta Eruditorum, May 1697, 206--211.
+\bibitem{newton1697} [I. Newton], \emph{Epistola missa ad praenobilem virum D. Carolum Mountague \dots\ in qua solvuntur duo problemata mathematica a Johanne Bernoullo \dots\ proposita}, Phil. Trans. R. Soc. 19, 384 (1697).
+\bibitem{galileo1638} G. Galilei, \emph{Discorsi e dimostrazioni matematiche intorno a due nuove scienze}, Leiden (1638).
+\bibitem{huygens1673} C. Huygens, \emph{Horologium oscillatorium}, Paris (1673).
+\bibitem{lam2021} M. R. Lam et al., \emph{Demonstration of quantum brachistochrones between distant states of an atom}, \href{https://doi.org/10.1103/PhysRevX.11.011035}{Phys. Rev. X 11, 011035 (2021)}.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002).
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976).
+\bibitem{taylor} J. R. Taylor, \emph{Classical Mechanics}, University Science Books (2005).
+\bibitem{feynmanlec} R. P. Feynman, R. B. Leighton, M. Sands, \emph{The Feynman Lectures on Physics}, vol. I, ch. 26, \href{https://www.feynmanlectures.caltech.edu/I_26.html}{Optics: the principle of least time}.
+\end{thebibliography}\end{english}\endgroup
+\end{document}
