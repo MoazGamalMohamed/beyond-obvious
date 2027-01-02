@@ -1,0 +1,130 @@
+1|In nineteen seventy-five, at the nuclear reactor of the University of Michigan, three researchers sent neutrons towards a crystal of silicon, and began to count what comes out of it.
+2|The neutron is one of the particles of the atomic nucleus. Its electric charge is zero, but it has a mass, so the Earth attracts it just as it attracts a ball.
+3|They cut the crystal until three parallel slabs were left in it, standing on one base.
+4|The first slab splits the beam of neutrons into two roads. The second slab turns the two roads back towards each other. At the third slab they meet. This is the neutron interferometer.
+5|Behind the third slab stand two detectors. Every neutron that reaches a detector gives one click, and the researchers count the clicks.
+6|First they set the device level. The two roads have the same length and the same height.
+7|Then they tilted the device, little by little. Now the first road climbs and then runs level, and the second road runs level and then climbs.
+8|Look closely: the same length, the same climb, the same meeting point. The two roads differ only in the order.
+9|And yet the number of clicks in the detector rose and fell, again and again, as the tilt grew!
+10|Did gravity change the motion of the neutron? Let us calculate. In one second it covers about two thousand seven hundred metres. And the greatest height it climbs is less than one and a half centimetres.
+11|This climb slows the neutron down, but by less than one part in ten million of its speed.
+12|And during the whole trip, the neutron falls by less than a hundred-thousandth of a millimetre.
+13|This is the riddle of the day: the same start, the same end, and a speed that hardly changes. So what was different between the two roads?
+14|What was different is a number that does not show at any single moment. We add it up along the whole path, from its beginning to its end.
+15|Mechanics knew this number more than a hundred years before the experiment. And the mechanics that starts from it, instead of starting from the forces, is called analytical mechanics.
+16|With it we will derive the laws of motion in this course, from the fall of a ball to the orbits of the planets.
+17|Our road today has five steps: we define this number, then we use it to compare the paths of a ball, then we prove that the law of falling comes out of it,
+18|then we understand what it says and what it does not say, and then we test it on the computer and return to the neutron.
+19|We need velocity and acceleration, the derivative and the integral. We explain every new word in its place. And what we borrow without proof, we write in the ledger of debts.
+101|What do we want now? A number that describes a whole trip, not one moment of it.
+102|Like the meter of a taxi. At every moment it adds a small amount, and on arrival we read the total. And two roads between the same two places can give two different totals.
+103|We begin with the simplest trip: a ball that we throw upwards, and catch after one second.
+104|We draw the height of the ball against time. Its symbol is y. This whole curve is what we call the path.
+105|So the path says where the ball is at every moment. If its speed changes along the same road, the path has changed.
+106|And what does our meter add at every moment? We need two energies. The first is the kinetic energy: the work we do to bring the ball from rest to its speed.
+107|Work is force times distance. Force is mass times acceleration. So for a constant force we get one half of the mass times the square of the speed.
+108|We call it T. Its meaning: if the speed doubles, the kinetic energy becomes four times as large.
+109|The second is the potential energy: the work we do to lift the ball without making it faster.
+110|It is the weight of the ball times its height. And the weight is the mass times g, the acceleration of falling. We call it U. If the height doubles, the potential energy only doubles.
+111|Our meter takes the difference between them: T minus U. This difference is called the Lagrangian, and its symbol is L.
+112|Why do we subtract, and not add? An important question. We answer it in the fourth step.
+113|We divide the time of the trip into short and equal moments. In every moment we multiply the Lagrangian by the length of the moment, and then we add up the results.
+114|When we make the moments shorter and shorter, the sum becomes an integral. This integral is the number we want: the action, and its symbol is S.
+115|Its physical meaning: speed raises the action, and height lowers it.
+116|Its unit is the joule second: we multiply the joule by the second, we do not divide. And this is the unit of Planck's constant! Planck himself named his constant the quantum of action.
+117|Let us watch the meter together with the ball. Near the hand the ball is fast and low, so the number grows. Near the top it is slow and high, so the number falls. Then it grows again on the way back.
+118|The mass of the ball is two hundred and forty grams, and the trip lasts one second. The result is minus one joule second. So the whole trip has become a single number.
+119|We write it like this: S, and then y in brackets. We put in a whole path, and one number comes out. Everything that takes a function and gives a number is called a functional.
+120|A question: exactly at the top, what is the sign of the Lagrangian?
+121|At the top the speed is zero, so the kinetic energy is zero. And the potential energy has its largest value. So the Lagrangian is negative.
+122|Now we have a number for every path. Does this number tell the true path from the others?
+201|What do we want now? To compare paths that have the same start and the same end: from the hand back to the hand, in one second.
+202|And we round g to ten, to keep the numbers easy.
+203|The first path: the ball does not leave the hand. No speed and no height, so the action is zero.
+204|But height lowers the action. So let us lift the ball! The second path: it climbs at a constant speed to one metre and a quarter, and comes back at the same speed.
+205|Its speed is two and a half metres per second, so the kinetic energy is three quarters of a joule during the whole trip.
+206|The potential energy grows from zero to three joules, and then returns to zero. So its average is one and a half joules.
+207|The action is the difference between the two averages, times the duration of the trip: minus three quarters. Less than zero.
+208|A question: if we double the height and keep the time as it is, what happens to the action?
+209|The speed doubles, so the kinetic energy becomes four times as large. But the average potential energy only doubles. So the two averages are equal, and the action returns to zero.
+210|And here is the meaning. Height lowers the action, but the time is limited. The greater the height, the greater the speed must be, and speed raises the action. So the smallest action lies at a middle height.
+211|We draw the action for every height. The smallest value is at one metre and a quarter. And this is the height of the real ball! For in half a second it falls one metre and a quarter.
+212|But the speed of the real ball changes at every moment. Its path is the well known parabola.
+213|On it, the average kinetic energy is one joule, and the average potential energy is two joules. So the action is minus one. Smaller than the action of the triangle!
+214|And we use more straight pieces. Two pieces: minus zero point seven five. Four: minus zero point nine four. Ten: minus zero point nine nine. We come closer to minus one, and we never go below it.
+215|But we tried only a few paths, and the number of paths is infinite. How can we be sure that the action of the parabola is the smallest? We need a proof.
+301|What do we want now? A proof that covers all the paths at once.
+302|Imagine that you stand in a valley with your eyes closed. How do you know that you are at the bottom?
+303|You take a small step. If the ground is sloping, your height changes in proportion to the step. And if you are at the bottom, your height hardly changes.
+304|We do the same with the path. We take the path that we want to test, and add a small variation to it. The shape of the variation we call eta, and its size we call epsilon.
+305|And we set one condition: eta is zero at the start, and zero at the end.
+306|A question: why do we set this condition?
+307|Because we compare paths that have the same start and the same end. So the two ends do not move.
+308|We calculate the speed of the new path: the speed of the original path, plus epsilon times the speed of eta. The dot above the letter means: the derivative with respect to time.
+309|We square this sum, and three terms come out: the first without epsilon, the second with epsilon, and the third with the square of epsilon.
+310|The potential energy is simpler. The height has grown by epsilon times eta, so we multiply this increase by the weight.
+311|Now we collect all of it in the action. The first term: the action of the original path. The second is proportional to epsilon, like the sloping ground. And the third is proportional to the square of epsilon.
+312|At the bottom of the valley the slope is zero. So the second term must vanish, whatever the shape of the variation.
+313|But it contains both eta and the speed of eta. We want to write it with eta alone. So we begin from a derivative that we know: the derivative of a product.
+314|The derivative of the velocity times eta has two terms: the acceleration times eta, plus the velocity times the speed of eta.
+315|We add this up over the whole trip. The sum of the changes is the value at the end minus the value at the start. At both ends eta is zero, so the sum is zero.
+316|So we can move the derivative from eta to the velocity, and only the sign changes. This is integration by parts.
+317|The second term has become one sum: the acceleration plus g, in brackets, times eta, with minus the mass in front.
+318|And it must be zero for every variation. Suppose that the bracket is not zero at some moment. We choose a variation around this moment alone, and then the sum is not zero. This is a contradiction.
+319|So the bracket must be zero at every moment: the acceleration equals minus g. And this is the law of free fall!
+320|We did not ask about the force at any moment. We set one condition on the whole trip, and out came the law of motion at every moment.
+321|The third term is left: one half of the mass times the square of the speed of the variation. A square is never negative, so the action of the other paths is always larger. Now we are sure: the smallest action is minus one.
+322|So the true path of the ball has the smallest action. The name of this law is the principle of least action.
+323|But this name contains a word that can mislead us. And our question about the subtraction still has no answer.
+401|What do we want now? To answer three questions that everyone asks who sees this principle for the first time.
+402|The first question: why do we subtract the potential energy? Let us try adding it. We repeat the same proof with a plus sign.
+403|Out comes: the acceleration equals plus g. That is, balls fall upwards! This is not our world. So it is experiment that chooses the subtraction.
+404|And why does this same difference work for other systems? This is a debt, and we pay it in Lecture 3.
+405|And do not confuse the action with the energy. T plus U is the total energy, and it does not change during the whole trip. But T minus U changes at every moment.
+406|The second question: is the action always the smallest? No. The law of motion came out of one condition: that the slope is zero.
+407|There is no slope at the bottom of a valley, and there is no slope either on a pass between two mountains. There we climb if we turn towards the mountain, and we go down if we follow the pass. So it is not the lowest point.
+408|That is why the more precise name is the principle of stationary action.
+409|The word stationary does not mean that the object stands still. It means: if the path changes a little, the action does not change in proportion to the variation, but in proportion to its square.
+410|In the example of the ball we proved that it is the smallest. When it is not the smallest, we write in the ledger of debts.
+411|The third question: how does the ball take the right path from the very beginning? Does it know the future?
+412|No. Take a small piece of the path. If we could lower the action of this piece alone, the action of the whole path would fall. So the principle holds for every piece, however small.
+413|And for a very small piece, the principle becomes the law that we proved: the acceleration equals minus g. So the ball does not know the future. It responds to gravity where it is, at every moment.
+414|So we have two formulations of one law. Newton's formulation speaks about the moment, and the formulation with the action speaks about the trip.
+415|And why do we need the second one? Because the action is one number, without vectors. We write it in the coordinates that we choose. The conservation laws come out of it. And the same idea describes light, gravity and the quantum world.
+416|It remains to test the principle with an independent calculation, and then to return to the neutron.
+501|What do we want now? To test the principle with a computer that does not know the law of falling.
+502|We give it the start and the end, and thirty-nine points between them with random heights. And we give it the definition of the action. Nothing more.
+503|In every step it moves the points a little, in the direction that lowers the action. This is gradient descent, and it is also how neural networks learn.
+504|Watch. The jagged path becomes smooth, and then takes a shape that we know.
+505|The points come from the computer, and the line from the board. And the acceleration at every point is minus ten. We never told it that!
+506|Then we change one line: we put in the potential energy of a spring in place of gravity. And the same program finds another motion: an oscillation. The system changed, and the principle is the same.
+507|And now we return to the neutron. The same length and the same time, so the kinetic energy does not tell the two roads apart.
+508|But the road that climbed first ran its level part at the top, so its potential energy is greater. The difference between the two actions is the weight of the neutron, times the height, times the time of the level run.
+509|And at the greatest tilt the difference is almost zero: after the decimal point come thirty-two zeros, and then a three. What shall we compare it with?
+510|With Planck's constant, because its unit is the unit of action. And here the difference is almost five times Planck's constant. Not small at all!
+511|Quantum mechanics gives each road a number, which we draw as an arrow. It is called the amplitude.
+512|Every time the action grows by one Planck constant, the arrow makes a full turn. The angle of the arrow is called the phase.
+513|When the two roads meet and the two arrows agree, the number of clicks grows. When they are opposite, it falls. We borrow this rule today, and we write it in the ledger of debts.
+514|And we test it at once: we solve the wave equation of the neutron on the two roads, in a program that does not know the action.
+515|And this is the result. The peaks lie where the difference of the actions is zero, or one, or two, or three, or four times Planck's constant.
+516|In the first experiment the number of turns came out about one tenth smaller than calculated. One of the reasons is that the crystal bends a little under its own weight. In later experiments the difference became about one part in a hundred.
+517|And this is the solution of the riddle: the two roads agree in the start, the end and the length, and differ in the action.
+518|And the ball? If we divide its action by Planck's constant, we get a number with thirty-four digits. If its path changes a little, its arrow makes more turns than we can count, and the arrows cancel one another.
+519|Except around the stationary path: there the action hardly changes, so the arrows agree. That is why we see the ball on one path. We complete this idea in Lecture 31.
+601|This is the whole board. It holds three ideas that we want to stay with you.
+602|First: the whole path has one number, the action. Its physical meaning: speed raises it, height lowers it, and the true path balances the two.
+603|Second: the action of the true path is stationary. Its physical meaning: what we demand of the whole trip equals the law of motion at every moment.
+604|Third: the measuring unit of the action is Planck's constant. Its physical meaning: if the action of two roads differs, the difference shows in the number of clicks, even when the length and the speed are equal.
+605|And this is the method of analytical mechanics for every system: we write the kinetic energy and the potential energy, and the equation of motion comes out.
+606|And this is the road of the course: from the ball to the planets, then waves, then bodies that spin, then chaos, then light and quantum mechanics.
+607|In the ledger of debts there are three today: why does the same difference work for all systems? When is the action not the smallest? And why does the arrow turn with the action?
+608|Answer from memory. We doubled the height of the triangle, and the action returned to zero. Why?
+609|Because the kinetic energy became four times as large, and the potential energy only doubled.
+610|And if the potential energy is zero everywhere, how does the object move?
+611|The acceleration is zero, so it moves in a straight line at a constant speed. And this is Newton's first law.
+612|Today's papers are three. The first: the neutron and gravity. The second is from Stanford, forty-seven years later: they measured the deflection of the atoms, and it was not enough to explain the difference in phase. The third is by Feynman: the phase of every path is set by its action.
+613|And now we look at the next lecture. We release three balls on three ramps, from the same start to the same end. Which one arrives first?
+614|The straight ramp is the shortest, but a longer ramp beats it! So which ramp is the fastest?
+615|To answer, we need the Euler-Lagrange equation. It works for every problem of this kind.
+616|Until we meet again.

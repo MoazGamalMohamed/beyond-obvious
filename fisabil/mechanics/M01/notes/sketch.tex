@@ -1,0 +1,27 @@
+% sketch.tex: the two drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+\newcommand{\slab}[2]{\draw[K,fill=K!12] (#1-.07,-.45) rectangle (#1+.07,#2);}
+\begin{document}
+% 1 the interferometer seen from the side, turned by the angle alpha
+\begin{tikzpicture}
+\slab{0}{2.5}\slab{3.4}{2.5}\slab{6.8}{2.5}
+\draw[->,K!70,line width=1.1pt] (-2.0,0) -- (-.07,0);
+\draw[O,line width=1.5pt] (0,0) -- (3.4,1.9) -- (6.8,1.9); \draw[B,line width=1.5pt] (0,0) -- (3.4,0) -- (6.8,1.9);
+\draw[->,K!70,line width=1.1pt] (6.8,1.9) -- (8.3,1.9); \draw[->,K!70,line width=1.1pt] (6.8,1.9) -- (8.1,2.63);
+\node[O] at (1.5,1.25) {$1$}; \node[B] at (5.3,.68) {$2$}; \node[above,O] at (5.1,1.9) {$U=mgH$}; \node[below,B] at (1.75,0) {$U=0$};
+\draw[<->,G] (7.45,0) -- (7.45,1.85) node[midway,right] {$H=H_0\sin\alpha$}; \draw[K!45,dashed] (3.5,0) -- (7.6,0);
+\draw[<->,K!80] (0,-.75) -- (3.4,-.75) node[midway,below] {$\ell$};
+\end{tikzpicture}
+% 2 a path, a changed path with the same ends, and the change
+\begin{tikzpicture}
+\draw[->] (-.2,0) -- (6.9,0) node[right] {$t$}; \draw[->] (0,-.2) -- (0,3.4) node[above] {$y$};
+\draw[K,line width=1.6pt,domain=0:6,samples=80] plot (\x,{2.1*4*\x/6*(1-\x/6)});
+\draw[B,dashed,line width=1.2pt,domain=0:6,samples=80] plot (\x,{2.1*4*\x/6*(1-\x/6)+.95*sin(30*\x)*(1+.55*sin(60*\x))});
+\draw[->,G] (1.9,{2.1*4*1.9/6*(1-1.9/6)}) -- (1.9,{2.1*4*1.9/6*(1-1.9/6)+.95*sin(57)*(1+.55*sin(114))}) node[midway,right] {$\varepsilon\,\eta(t)$};
+\fill[O] (0,0) circle (2.4pt) (6,0) circle (2.4pt); \node[below] at (6,-.05) {$\tau$}; \node[below left] at (0,0) {$0$}; \node at (4.3,1.55) {$y(t)$}; \node[B] at (4.6,2.75) {$y+\varepsilon\eta$};
+\end{tikzpicture}
+\end{document}

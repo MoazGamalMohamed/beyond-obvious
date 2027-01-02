@@ -1,0 +1,126 @@
+{
+ "data": {
+  "name": "arabterm",
+  "url": "https://huggingface.co/datasets/forzagreen/arabterm",
+  "licence": "CC BY 4.0"
+ },
+ "dictionaries": {
+  "at_physics": {
+   "short": "ألكسو، فيزياء",
+   "full": "المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989"
+  },
+  "damascus_physics": {
+   "short": "دمشق، فيزياء",
+   "full": "معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015"
+  },
+  "cairo_math": {
+   "short": "القاهرة، رياضيّات",
+   "full": "معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019"
+  },
+  "at_mathematics_astronomy": {
+   "short": "ألكسو، رياضيّات",
+   "full": "المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990"
+  },
+  "damascus_maths": {
+   "short": "دمشق، رياضيّات",
+   "full": "معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018"
+  },
+  "damascus_materials": {
+   "short": "دمشق، موادّ",
+   "full": "معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025"
+  },
+  "khatib_scientific_technical": {
+   "short": "الخطيب",
+   "full": "معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018"
+  },
+  "electropedia": {
+   "short": "المعجم الكهرتقنيّ الدوليّ",
+   "full": "المعجم الكهرتقنيّ الدوليّ (IEC 60050)"
+  },
+  "at_chemistry": {
+   "short": "ألكسو، كيمياء",
+   "full": "المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992"
+  },
+  "damascus_chemistry": {
+   "short": "دمشق، كيمياء",
+   "full": "معجم مصطلحات الكيمياء، مجمع اللغة العربيّة بدمشق، 2014"
+  },
+  "damascus_electrical": {
+   "short": "دمشق، كهرباء",
+   "full": "معجم مصطلحات الهندسة الكهربائيّة والإلكترونيّة والاتّصالات، مجمع اللغة العربيّة بدمشق، 2016"
+  },
+  "iraq_math": {
+   "short": "العراق، رياضيّات",
+   "full": "معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979"
+  },
+  "dstt_1": {
+   "short": "العلم والتكنولوجيا، ج 1",
+   "full": "معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل"
+  },
+  "dstt_2": {
+   "short": "العلم والتكنولوجيا، ج 2",
+   "full": "معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني"
+  }
+ },
+ "old": {
+  "(?<!محا)(?:السبين|سبيني|سبين\\b)": "اللفّ المغزليّ",
+  "عدد اللف(?!ا)\\b": "عدد اللفّات",
+  "جهد بيري|وصل(?:ة)? بيري": "ارتباط بيري",
+  "قاعدة باولي": "مبدأ الاستبعاد لباولي",
+  "النهاية الذرية": "الحدّ الذرّيّ",
+  "أثر أهارونوف": "تأثير أهارونوف وبوم",
+  "نظرية (?:بلوخ|ستوكس)": "مبرهنة",
+  "وحدوي": "واحديّ",
+  "العزم الزاوي": "الزخم الزاويّ",
+  "(?<![ء-ي])(?:ال)?عقرب(?! الساعات| الدقائق)": "السعة",
+  "مقبض|مقابض": "بارامتر",
+  "(?<![ء-ي])الثمن(?![ء-ي])": "التكلفة",
+  "عدد الدوران\\b": "عدد اللفّات"
+ },
+ "terms": [
+  {"en": "action", "ar": "فعل", "src": ["at_physics", "damascus_physics", "cairo_math", "at_mathematics_astronomy", "damascus_maths", "khatib_scientific_technical", "electropedia", "at_chemistry", "damascus_chemistry", "iraq_math", "dstt_1"]},
+  {"en": "Lagrangian", "ar": "دالّة لاغرانج", "src": ["damascus_physics"]},
+  {"en": "functional", "ar": "داليّ", "src": ["damascus_physics", "damascus_maths", "electropedia", "dstt_2"]},
+  {"en": "principle of least action", "ar": "مبدأ الفعل الأقلّ", "src": ["khatib_scientific_technical"]},
+  {"en": "principle of stationary action", "ar": "مبدأ الفعل المستقرّ", "src": [], "note": "على مثال «مبدأ الفعل الأقلّ» في معجم الخطيب"},
+  {"en": "kinetic energy", "ar": "طاقة الحركة", "src": ["khatib_scientific_technical"]},
+  {"en": "potential energy", "ar": "طاقة الوضع", "src": ["at_physics", "cairo_math", "khatib_scientific_technical", "electropedia", "iraq_math"]},
+  {"en": "work", "ar": "شغل", "src": ["at_physics", "cairo_math", "at_mathematics_astronomy", "khatib_scientific_technical", "electropedia", "at_chemistry", "iraq_math"]},
+  {"en": "integration by parts", "ar": "التكامل بالتجزئة", "src": ["at_mathematics_astronomy", "khatib_scientific_technical", "iraq_math"]},
+  {"en": "calculus of variations", "ar": "حساب التغيّرات", "src": ["cairo_math", "at_mathematics_astronomy", "dstt_1"]},
+  {"en": "variation", "ar": "انحراف", "src": ["khatib_scientific_technical"]},
+  {"en": "parabola", "ar": "قطع مكافئ", "src": ["damascus_physics", "at_mathematics_astronomy", "damascus_maths", "khatib_scientific_technical", "iraq_math"]},
+  {"en": "free fall", "ar": "سقوط حرّ", "src": ["khatib_scientific_technical", "dstt_2"]},
+  {"en": "saddle point", "ar": "نقطة سرجيّة", "src": ["damascus_maths", "khatib_scientific_technical", "damascus_chemistry"]},
+  {"en": "gradient descent", "ar": "النزول التدرّجيّ", "src": []},
+  {"en": "neural network", "ar": "شبكة عصبيّة", "src": []},
+  {"en": "spring", "ar": "نابض", "src": ["at_physics", "damascus_physics", "khatib_scientific_technical"]},
+  {"en": "neutron", "ar": "نيوترون", "src": ["khatib_scientific_technical", "electropedia", "at_chemistry"]},
+  {"en": "crystal", "ar": "بلّورة", "src": ["damascus_physics", "damascus_materials", "khatib_scientific_technical", "at_chemistry", "damascus_chemistry", "dstt_1"]},
+  {"en": "interferometer", "ar": "مقياس التداخل", "src": ["at_physics", "khatib_scientific_technical", "electropedia", "damascus_electrical", "dstt_2"]},
+  {"en": "detector", "ar": "كاشف", "src": ["electropedia", "at_chemistry", "damascus_electrical", "dstt_1"]},
+  {"en": "Planck constant", "ar": "ثابت بلانك", "src": ["electropedia"]},
+  {"en": "amplitude", "ar": "سعة", "src": ["damascus_physics", "at_mathematics_astronomy", "damascus_maths", "khatib_scientific_technical", "electropedia", "at_chemistry", "iraq_math", "dstt_1"]},
+  {"en": "phase", "ar": "طور", "src": ["at_physics", "damascus_physics", "at_mathematics_astronomy", "damascus_maths", "damascus_materials", "khatib_scientific_technical", "electropedia", "at_chemistry", "damascus_chemistry", "damascus_electrical", "iraq_math"]},
+  {"en": "path", "ar": "مسار", "src": ["at_physics", "cairo_math", "damascus_maths", "khatib_scientific_technical", "electropedia", "damascus_electrical"]},
+  {"en": "vector", "ar": "متّجه", "src": ["damascus_physics", "cairo_math", "at_mathematics_astronomy", "damascus_maths", "khatib_scientific_technical", "at_chemistry", "damascus_chemistry", "damascus_electrical", "iraq_math"]},
+  {"en": "analytical mechanics", "ar": "الميكانيكا التحليليّة", "src": [], "near": "ميكانيك تحليلي (دمشق، فيزياء)"},
+  {"en": "conservation law", "ar": "قانون الحفظ", "src": ["dstt_1"]},
+  {"en": "Euler-Lagrange equation", "ar": "معادلة أويلر ولاغرانج", "src": [], "near": "معادلة أويلر-لاغرانج (دمشق، رياضيّات)"},
+  {"en": "wave packet", "ar": "رزمة موجيّة", "src": ["khatib_scientific_technical"]},
+  {"en": "probability", "ar": "احتمال", "src": ["damascus_physics", "cairo_math", "at_mathematics_astronomy", "damascus_maths", "khatib_scientific_technical", "electropedia", "damascus_chemistry", "damascus_electrical"]},
+  {"en": "wavelength", "ar": "طول الموجة", "src": ["damascus_physics", "damascus_materials", "khatib_scientific_technical", "damascus_chemistry", "damascus_electrical"]},
+  {"en": "interference", "ar": "تداخل", "src": ["at_physics", "damascus_physics", "damascus_materials", "khatib_scientific_technical", "electropedia", "at_chemistry", "damascus_chemistry", "damascus_electrical", "dstt_2"]},
+  {"en": "beam", "ar": "حزمة", "src": ["at_physics", "damascus_physics", "damascus_materials", "damascus_chemistry", "dstt_1"]},
+  {"en": "theorem", "ar": "مبرهنة", "src": ["at_physics", "at_mathematics_astronomy", "damascus_maths", "damascus_chemistry", "damascus_electrical", "iraq_math"]},
+  {"en": "lemma", "ar": "تمهيديّة", "src": ["cairo_math", "khatib_scientific_technical", "dstt_2"]},
+  {"en": "derivative", "ar": "مشتقّة", "src": ["at_physics", "cairo_math", "at_mathematics_astronomy", "khatib_scientific_technical", "iraq_math"]},
+  {"en": "integral", "ar": "تكامل", "src": ["damascus_physics", "damascus_maths", "khatib_scientific_technical", "damascus_electrical", "dstt_2"]},
+  {"en": "acceleration", "ar": "تسارع", "src": ["at_physics", "damascus_physics", "cairo_math", "at_mathematics_astronomy", "damascus_maths", "khatib_scientific_technical", "damascus_chemistry", "damascus_electrical", "iraq_math", "dstt_1"]},
+  {"en": "velocity", "ar": "سرعة", "src": ["at_physics", "cairo_math", "at_mathematics_astronomy", "khatib_scientific_technical", "electropedia", "at_chemistry", "damascus_chemistry", "damascus_electrical", "iraq_math"]},
+  {"en": "complex number", "ar": "عدد مركّب", "src": ["cairo_math", "at_mathematics_astronomy", "khatib_scientific_technical"]},
+  {"en": "Schrödinger equation", "ar": "معادلة شرودنغر", "src": ["at_chemistry"]},
+  {"en": "Newton's second law", "ar": "قانون نيوتن الثاني", "src": ["damascus_electrical"]},
+  {"en": "Lagrangian", "ar": "لاغرانجيّ", "src": ["dstt_2"]}
+ ]
+}

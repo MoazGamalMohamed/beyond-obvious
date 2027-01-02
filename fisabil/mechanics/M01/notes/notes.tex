@@ -1,0 +1,337 @@
+% notes.tex: written notes of Lecture 1 of analytical mechanics (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، المحاضرة 1}}\fancyhead[L]{\small\textarabic{العدد المخفيّ في كلّ مسار}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries العدد المخفيّ في كلّ مسار}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، المحاضرة 1: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+في عام 1975 قسم ثلاثة باحثين حزمة نيوترونات إلى طريقين، وأمالوا الجهاز. بقي الطول واحدًا والبداية والنهاية واحدة، ومع ذلك تغيّر عدد النقرات في الكاشف. الذي اختلف بين الطريقين عدد نجمعه على طول المسار كلّه، واسمه الفعل (\en{action}). ومن هذا العدد نفسه تخرج قوانين الحركة، وهذا موضوع المقرّر. الطريق لغز وخمس خطوات، وكلّ خطوة تجيب عن السؤال الذي تركته الخطوة السابقة:
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.2cm}>{\raggedleft\arraybackslash}p{5.9cm}>{\raggedleft\arraybackslash}p{4.1cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+0 & ما الذي اختلف بين الطريقين؟ & لا الطول ولا الزمن ولا السرعة، بل ترتيب الصعود & أيّ عدد يرى هذا الترتيب؟\\
+1 & ما الفعل؟ & $S=\int_0^\tau(T-U)\,\dd t$، وقيمته لرمية الكرة $-1\ \mathrm{J\,s}$ & هل يميّز المسار الحقيقيّ؟\\
+2 & ما فعل المسارات الأخرى؟ & كلّ مسار جرّبناه فعله أكبر (المعادلتان \ref{eq:tri} و\ref{eq:poly}) & وماذا عن المسارات التي لم نجرّبها؟\\
+3 & كيف نبرهن ذلك لكلّ مسار؟ & الفعل مستقرّ إذا كان $\ddot y=-g$، وفقط إذا كان كذلك (المبرهنة \ref{thm:main}) & لماذا $T-U$؟ وهل هو دائمًا الأصغر؟\\
+4 & ماذا يقول المبدأ؟ & المستقرّ غير الأصغر، والمبدأ يصحّ لكلّ قطعة صغيرة (المبرهنتان \ref{thm:min} و\ref{thm:piece}) & هل يصدق في حساب مستقلّ؟\\
+5 & كيف نختبره؟ & الحاسوب يجد السقوط الحرّ من الفعل وحده، وقمم النيوترون تقع عند مضاعفات $h$ & كيف نعمل مع أيّ طاقتين؟ (المحاضرة 2)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: السرعة والتسارع، والمشتقّة والتكامل. وكلّ ما نستعمله بلا برهان مكتوب في سجلّ الديون في القسم \ref{sec:debts}، ومعه المحاضرة التي تسدّده. والنقطة فوق الرمز تعني المشتقّة بالنسبة إلى الزمن: $\dot y=\dd y/\dd t$ هي السرعة، و$\ddot y=\dd^2y/\dd t^2$ هو التسارع.
+
+\section{اللغز: نيوترون واحد وطريقان}
+\want{أن نعرف ماذا رأى الباحثون، وأن نتأكّد بالأرقام من أنّ الجاذبيّة لا تكاد تغيّر حركة النيوترون.}
+النيوترون (\en{neutron}) جسيم من نواة الذرّة، شحنته صفر وكتلته $m=1.67\times10^{-27}\ \mathrm{kg}$. أرسل الباحثون \cite{cow1975} نيوترونات طول موجتها $\lambda=1.445\times10^{-10}\ \mathrm{m}$ نحو بلّورة سيليكون قُطع منها ثلاثة ألواح متوازية على قاعدة واحدة. اللوح الأوّل يقسم الحزمة إلى طريقين، والثاني يعيد كلًّا منهما نحو الآخر، وعند الثالث يلتقيان، وخلفه كاشفان (\en{detectors}). هذا هو مقياس التداخل النيوترونيّ (\en{neutron interferometer}).
+
+يدور الجهاز حول محور الحزمة الداخلة بزاوية $\alpha$. عند $\alpha=0$ يقع الطريقان في مستوى أفقيّ واحد. وعند $\alpha\ne0$ يرتفع أحد الضلعين الأفقيّين فوق الآخر بمقدار $H=H_0\sin\alpha$ (الشكل \ref{fig:roads}). الطريق $1$ يصعد ثمّ يسير أفقيًّا مسافة $\ell$، والطريق $2$ يسير أفقيًّا المسافة نفسها ثمّ يصعد.
+\fig{.72}{sketch1}{الطريقان بين الألواح الثلاثة بعد الإمالة بزاوية $\alpha$. الطريق $1$ يصعد أوّلًا، فيكون ضلعه الأفقيّ على ارتفاع $H$، وفيه $U=mgH$. الطريق $2$ يصعد أخيرًا، وضلعه الأفقيّ على الارتفاع $0$. طول كلّ ضلع أفقيّ $\ell$.}{fig:roads}
+
+سرعة النيوترون من علاقة دي بروي $v=h/(m\lambda)$، حيث $h=6.63\times10^{-34}\ \mathrm{J\,s}$ ثابت بلانك. والمساحة بين الطريقين $A=\ell H_0=1.05\times10^{-3}\ \mathrm{m^2}$ \cite{abele2012}. ومن أبعاد البلّورة:
+\begin{center}\small\begin{tabular}{@{}rll@{}}\toprule
+الكمّيّة & الرمز والحساب & القيمة\\\midrule
+السرعة & $v=h/(m\lambda)$ & $2.7\times10^{3}\ \mathrm{m/s}$\\
+طول الضلع الأفقيّ & $\ell$ & $3.8\times10^{-2}\ \mathrm{m}$\\
+زمن السير عليه & $t_\ell=\ell/v$ & $1.4\times10^{-5}\ \mathrm{s}$\\
+أكبر ارتفاع في التجربة ($\alpha=30^\circ$) & $H=\tfrac12H_0$ & $1.4\times10^{-2}\ \mathrm{m}$\\
+نقص السرعة في الأعلى & $\delta v/v\approx gH/v^2$ & $1.8\times10^{-8}$\\
+السقوط في أثناء الرحلة & $\tfrac12g(2t_\ell)^2$ & $3.7\times10^{-9}\ \mathrm{m}$\\\bottomrule
+\end{tabular}\end{center}
+\mean{الجاذبيّة لا تكاد تغيّر سرعة النيوترون ولا موضعه. ومع ذلك زاد عدد النقرات ونقص مرّة بعد مرّة حين زادت $\alpha$. فالمختلف بين الطريقين ليس شيئًا يظهر في لحظة واحدة.}
+\nextstep{نحتاج إلى عدد نجمعه على طول الرحلة كلّها. فماذا نجمع؟}
+
+\section{الخطوة الأولى: الفعل}
+\want{تعريف عدد واحد لرحلة كاملة، ومعنى كلّ حدّ فيه.}
+\subsection{المسار والطاقتان}
+نرمي كرة كتلتها $m$ إلى أعلى ونلتقطها بعد زمن $\tau$. المسار (\en{path}) هو الدالّة $y(t)$ التي تعطي ارتفاع الكرة في كلّ لحظة $t$ بين $0$ و$\tau$. فإذا تغيّر توقيت الحركة تغيّر المسار، ولو بقي الخطّ الذي ترسمه الكرة في الهواء هو نفسه.
+
+طاقة الحركة (\en{kinetic energy}) هي الشغل الذي يوصل الكرة من السكون إلى السرعة $v$. القوّة $m\dot v$ على مسافة $v\,\dd t$ تعطي $\int m\dot v\,v\,\dd t=\int\frac{\dd}{\dd t}\!\left(\tfrac12mv^2\right)\dd t$، أي
+\begin{equation}T=\tfrac12m\dot y^2 .\end{equation}
+وطاقة الوضع (\en{potential energy}) هي الشغل الذي يرفع الكرة ببطء إلى الارتفاع $y$، وهو الوزن $mg$ في المسافة:
+\begin{equation}U=mgy,\end{equation}
+حيث $g$ تسارع السقوط. إذا تضاعفت السرعة صارت $T$ أربعة أضعاف، وإذا تضاعف الارتفاع تضاعفت $U$ فقط. وعلى هذا الفرق يقوم كلّ ما يلي.
+
+\subsection{التعريف}
+اللاغرانجيّ (\en{Lagrangian})، ويسمّى أيضًا دالّة لاغرانج، هو $L=T-U$. ونقسم زمن الرحلة إلى لحظات طول كلّ منها $\Delta t$، ونجمع $L\,\Delta t$. وحين تصغر $\Delta t$ يصير المجموع تكاملًا:
+\begin{equation}S[y]=\int_0^{\tau}L\,\dd t=\int_0^{\tau}\left(\tfrac12m\dot y^2-mgy\right)\dd t .\label{eq:S}\end{equation}
+هذا هو الفعل (\en{action}). القوسان المربّعان يذكّران بأنّ المُدخل مسار كامل والمُخرج عدد واحد. وما يأخذ دالّة ويعطي عددًا اسمه الداليّ (\en{functional}). والوحدة جول في ثانية، وهي وحدة ثابت بلانك $h$.
+\mean{السرعة تزيد الفعل، والارتفاع ينقصه. فالفعل يقيس الموازنة بينهما على الرحلة كلّها.}
+
+للمسار الحقيقيّ $y=\tfrac12gt(\tau-t)$ تكون $\dot y=g(\tau/2-t)$، فيكون
+\begin{equation}\int_0^{t}L\,\dd t'=mg^2\left(\frac{\tau^2t}{8}-\frac{\tau t^2}{2}+\frac{t^3}{3}\right),\qquad S=-\frac{mg^2\tau^3}{24}.\label{eq:par}\end{equation}
+نأخذ في المحاضرة كلّها $m=0.24\ \mathrm{kg}$ و$\tau=1\ \mathrm{s}$ و$g=10\ \mathrm{m/s^2}$، فيكون $mg^2\tau^3=24\ \mathrm{J\,s}$ والفعل $S=-1\ \mathrm{J\,s}$. في الشكل \ref{fig:meter}(a) الطاقتان والفرق والمجموع، وفي الشكل \ref{fig:meter}(b) ما جُمع حتّى اللحظة $t$: يزيد قرب اليد حيث الكرة سريعة ومنخفضة، وينقص قرب القمّة حيث هي بطيئة ومرتفعة.
+\fig{.62}{meter}{(a) طاقة الحركة $T$ وطاقة الوضع $U$ واللاغرانجيّ $L=T-U$ والطاقة الكلّيّة $T+U$ على المسار الحقيقيّ. المجموع ثابت، والفرق يتغيّر في كلّ لحظة. (b) الفعل المجموع من البداية حتّى اللحظة $t$: النقاط مجموع على لحظات قصيرة، والخطّ هو المعادلة \ref{eq:par}.}{fig:meter}
+\nextstep{صار لكلّ مسار عدد. فهل يميّز هذا العدد المسار الحقيقيّ من غيره؟}
+
+\section{الخطوة الثانية: نقارن بين المسارات}
+\want{أن نحسب $S$ لمسارات تبدأ من اليد وتعود إليها في الزمن نفسه $\tau$.}
+\textbf{الكرة في اليد.} $y=0$ طوال الوقت، فيكون $S=0$.
+
+\textbf{المثلّث.} تصعد الكرة بسرعة ثابتة إلى ارتفاع $h_0$ ثمّ تنزل بالسرعة نفسها. السرعة $2h_0/\tau$، ومتوسّط الارتفاع $h_0/2$، فيكون
+\begin{equation}S(h_0)=\frac{2mh_0^2}{\tau}-\frac{mgh_0\tau}{2}.\label{eq:tri}\end{equation}
+الحدّ الأوّل بمربّع الارتفاع، والثاني بالارتفاع نفسه. ولذلك يعطي مثلّث ارتفاعه $1.25\ \mathrm{m}$ فعلًا مقداره $-0.75\ \mathrm{J\,s}$، ومثلّث ضِعف الارتفاع يعطي $0$. وأصغر قيمة عند $h_0=g\tau^2/8=1.25\ \mathrm{m}$، وهو ارتفاع القطع المكافئ نفسه.
+
+\textbf{أكثر من ضلعين.} نضع على القطع المكافئ $n+1$ نقطة على أزمنة متساوية، ونصل بينها بخطوط مستقيمة. في كلّ قطعة طولها الزمنيّ $\tau/n$ يكون القطع المكافئ أعلى من الخطّ المستقيم بمقدار $\tfrac12gs(\tau/n-s)$، حيث $s$ الزمن من بداية القطعة. وهذا هو المسار الحقيقيّ لرمية مدّتها $\tau/n$. والمعادلة \ref{eq:quad} أدناه تقول إنّ الزيادة في الفعل هي $\int\tfrac12m\dot\eta^2\,\dd t$، أي $\tfrac1{24}mg^2(\tau/n)^3$ لكلّ قطعة، وعدد القطع $n$:
+\begin{equation}S_n=-\frac{mg^2\tau^3}{24}\left(1-\frac1{n^2}\right).\label{eq:poly}\end{equation}
+\fig{.62}{compare}{(a) فعل المسارات المثلّثة مع ارتفاعها $h_0$: النقاط من المحاكاة، والخطّ من المعادلة \ref{eq:tri}. الخطّ المتقطّع فعل القطع المكافئ. (b) فعل مسار من $n$ قطع مستقيمة على القطع المكافئ: النقاط من المحاكاة، والخطّ من المعادلة \ref{eq:poly}.}{fig:compare}
+\mean{إذا بقيت الكرة منخفضة خسرت ما يعطيه الارتفاع، وإذا صعدت كثيرًا احتاجت إلى سرعة كبيرة. والمسار الحقيقيّ يوازن بينهما (الشكل \ref{fig:compare}).}
+\nextstep{كلّ مسار جرّبناه فعله أكبر من $-1\ \mathrm{J\,s}$. لكنّ المسارات لا تنتهي، فنحتاج إلى برهان لها كلّها معًا.}
+
+\section{الخطوة الثالثة: البرهان}
+\want{أن نستخرج قانون الحركة من شرط واحد على الرحلة كلّها.}
+\subsection{الفكرة: لا ميل في القاع}
+من يقف في وادٍ مغمض العينين يعرف أنّه في القاع بخطوة صغيرة. إذا كانت الأرض مائلة تغيّر ارتفاعه بقدر الخطوة، وإذا كان في القاع لم يكد يتغيّر: يتغيّر بقدر مربّع الخطوة. نفعل مثل ذلك مع المسارات.
+
+نأخذ مسارًا $y$، ونضيف إليه انحرافًا (\en{variation}) $\varepsilon\eta(t)$. الدالّة $\eta$ شكل الانحراف، والعدد $\varepsilon$ حجمه. ونقارن مسارات لها الطرفان نفسهما، فيكون
+\begin{equation}\eta(0)=\eta(\tau)=0 .\label{eq:ends}\end{equation}
+\fig{.56}{sketch2}{المسار $y(t)$، ومسار مجاور $y+\varepsilon\eta$ له الطرفان نفسهما. السهم هو الانحراف في إحدى اللحظات.}{fig:eta}
+\subsection{الفعل بعد الانحراف}
+سرعة المسار الجديد $\dot y+\varepsilon\dot\eta$. نربّعها ونضع الارتفاع الجديد في $U$، ثمّ نرتّب الحدود بحسب قوى $\varepsilon$:
+\begin{equation}S[y+\varepsilon\eta]=S[y]+\varepsilon\int_0^{\tau}\left(m\dot y\,\dot\eta-mg\,\eta\right)\dd t+\varepsilon^2\int_0^{\tau}\tfrac12m\dot\eta^2\,\dd t .\label{eq:three}\end{equation}
+الحدّ الذي فيه $\varepsilon$ مثل الأرض المائلة، والحدّ الذي فيه $\varepsilon^2$ مثل القاع. نقول إنّ الفعل مستقرّ (\en{stationary}) عند $y$ إذا كان معامل $\varepsilon$ صفرًا لكلّ انحراف $\eta$.
+
+\subsection{التكامل بالتجزئة}
+في معامل $\varepsilon$ نجد $\eta$ و$\dot\eta$ معًا، ونريد $\eta$ وحدها. من مشتقّة حاصل الضرب $\frac{\dd}{\dd t}(\dot y\,\eta)=\ddot y\,\eta+\dot y\,\dot\eta$. نكامل على الرحلة كلّها، فيصير الطرف الأيسر $\dot y(\tau)\eta(\tau)-\dot y(0)\eta(0)=0$ بحسب \eqref{eq:ends}، فيكون
+\begin{equation}\int_0^\tau\dot y\,\dot\eta\,\dd t=-\int_0^\tau\ddot y\,\eta\,\dd t .\label{eq:parts}\end{equation}
+هذا هو التكامل بالتجزئة (\en{integration by parts}). ومعامل $\varepsilon$ في \eqref{eq:three} يصير
+\begin{equation}-m\int_0^\tau(\ddot y+g)\,\eta\,\dd t .\label{eq:first}\end{equation}
+
+\begin{lem}[التمهيديّة الأساسيّة لحساب التغيّرات]\label{lem:bump}
+لتكن $f$ دالّة متّصلة على $[0,\tau]$. إذا كان $\int_0^\tau f\eta\,\dd t=0$ لكلّ $\eta$ ملساء تحقّق \eqref{eq:ends}، فإنّ $f=0$ في كلّ لحظة.
+\end{lem}
+\begin{proof}
+نفرض أنّ $f(t_0)>0$ في لحظة $t_0$ بين الطرفين. الدالّة متّصلة، فهناك فترة قصيرة $(a,b)$ حول $t_0$ تبقى فيها $f>0$. نختار $\eta(t)=(t-a)^4(b-t)^4$ داخل الفترة، وصفرًا خارجها. لها مشتقّة أولى وثانية وثالثة متّصلة، وهي صفر عند الطرفين وموجبة داخل الفترة، فيكون $\int_0^\tau f\eta\,\dd t>0$، وهذا يناقض الفرض. وإذا كان $f(t_0)<0$ أعدنا البرهان مع $-f$. فالدالّة $f$ صفر بين الطرفين، ومن الاتّصال تكون صفرًا عند الطرفين أيضًا.
+\end{proof}
+
+\begin{thm}[من الفعل إلى قانون الحركة]\label{thm:main}
+ليكن $y$ مسارًا تسارعه متّصل. الفعل \eqref{eq:S} مستقرّ عند $y$ بين مسارات لها الطرفان نفسهما والزمن نفسه إذا كان $\ddot y=-g$ في كلّ لحظة، وفقط إذا كان كذلك.
+\end{thm}
+\begin{proof}
+معامل $\varepsilon$ هو \eqref{eq:first}. إذا كان $\ddot y=-g$ فهو صفر. وإذا كان صفرًا لكلّ $\eta$ طبّقنا التمهيديّة \ref{lem:bump} على $f=\ddot y+g$، فيكون $\ddot y=-g$.
+\end{proof}
+\mean{لم نسأل عن القوّة. اشترطنا شرطًا واحدًا على الرحلة كلّها، فخرج قانون السقوط الحرّ (\en{free fall}) في كلّ لحظة.}
+
+\textbf{لا شيء خاصّ بالجاذبيّة.} إذا كانت $U(y)$ أيّ دالّة ملساء، فالخطوات نفسها تعطي $m\ddot y=-U'(y)$. والطرف الأيمن هو القوّة، فهذا قانون نيوتن الثاني (\en{Newton's second law}).
+
+\begin{thm}[في مجال منتظم: الفعل هو الأصغر]\label{thm:min}
+إذا كان $\ddot y=-g$ فإنّ لكلّ $\eta$ تحقّق \eqref{eq:ends}
+\begin{equation}S[y+\eta]-S[y]=\int_0^\tau\tfrac12m\dot\eta^2\,\dd t\ \ge 0,\label{eq:quad}\end{equation}
+والمساواة إذا كان $\eta=0$ فقط.
+\end{thm}
+\begin{proof}
+نضع $\varepsilon=1$ في \eqref{eq:three}. الحدّ الثاني صفر بالمبرهنة \ref{thm:main}، والحدّ الثالث تكامل مربّع. وإذا كان صفرًا فالسرعة $\dot\eta=0$ في كلّ لحظة، فيبقى $\eta$ ثابتًا، وهو صفر عند الطرف. ولا يتطلّب البرهان أن تكون $\dot\eta$ متّصلة، فيصحّ أيضًا لمسارات فيها زوايا.
+\end{proof}
+اسم هذه النتيجة التاريخيّ مبدأ الفعل الأقلّ (\en{principle of least action}). وفي الشكل \ref{fig:variation} نختبر المعادلة \eqref{eq:quad} لثلاثة أشكال من الانحراف.
+\fig{.62}{variation}{(a) المسار الحقيقيّ $y$ وثلاثة مسارات مجاورة بحجم $\varepsilon=0.3\ \mathrm{m}$: $\eta_1=\sin(\pi t/\tau)$، و$\eta_2=\sin(2\pi t/\tau)$، و$\eta_3$ نتوء قصير حول اللحظة $0.3\ \mathrm{s}$. (b) زيادة الفعل مع $\varepsilon$: النقاط من المحاكاة، والخطوط من المعادلة \ref{eq:quad}. لا ميل عند $\varepsilon=0$.}{fig:variation}
+\nextstep{بقي سؤالان: لماذا $T-U$؟ وهل الفعل دائمًا هو الأصغر؟}
+
+\section{الخطوة الرابعة: ماذا يقول المبدأ، وماذا لا يقول}
+\want{أن نجيب عن ثلاثة أسئلة يسألها كلّ من يرى المبدأ أوّل مرّة.}
+\subsection{لماذا نطرح؟}
+نعيد البرهان مع $T+U$. يتغيّر في \eqref{eq:three} حدّ واحد: تصير $-mg\eta$ هي $+mg\eta$، فيخرج $\ddot y=+g$. في هذا العالم تسقط الكرات إلى أعلى. التجربة هي التي تختار الطرح. أمّا أنّ الفرق $T-U$ نفسه يصلح للأنظمة الأخرى، ولكلّ الإحداثيّات، فهو دين نسدّده في المحاضرة 3.
+
+ولا نخلط بين الفعل والطاقة. المجموع $T+U$ على المسار الحقيقيّ ثابت، لأنّ $\frac{\dd}{\dd t}\!\left(\tfrac12m\dot y^2+mgy\right)=m\dot y(\ddot y+g)=0$. أمّا الفرق $T-U$ فيتغيّر في كلّ لحظة (الشكل \ref{fig:meter}(a)).
+
+\subsection{مستقرّ، لا أصغر}
+قانون الحركة خرج من شرط واحد: أن يختفي الميل. والميل يختفي في قاع الوادي، ويختفي أيضًا في ممرّ بين جبلين، وهو نقطة سرجيّة (\en{saddle point}): نصعد نحو الجبل، وننزل مع الممرّ. فالاسم الأدقّ مبدأ الفعل المستقرّ (\en{principle of stationary action}). المستقرّ هنا وصف للفعل، لا للجسم: إذا انحرف المسار قليلًا تغيّر الفعل بقدر مربّع الانحراف. والمسألة 5 تعطي مثالًا لا يكون فيه الفعل هو الأصغر: نابض ننتظر فيه أكثر من نصف دورة.
+
+\subsection{هل تعرف الكرة المستقبل؟}
+\begin{thm}[المبدأ يصحّ لكلّ قطعة]\label{thm:piece}
+إذا كان الفعل مستقرًّا عند $y$ على $[0,\tau]$، فهو مستقرّ عند $y$ على كلّ فترة $[a,b]$ داخلها، والطرفان $y(a)$ و$y(b)$ ثابتان.
+\end{thm}
+\begin{proof}
+كلّ انحراف على $[a,b]$ يكون صفرًا عند $a$ و$b$ هو انحراف على $[0,\tau]$ إذا جعلناه صفرًا خارج الفترة. لا يتغيّر الفعل خارج $[a,b]$، فمعامل $\varepsilon$ واحد في الحالتين. والزوايا عند $a$ و$b$ لا تغيّر التكامل بالتجزئة، لأنّ $\eta$ صفر هناك.
+\end{proof}
+وفي القطعة القصيرة جدًّا لا يبقى من المبدأ إلّا القانون $\ddot y=-g$ عند تلك اللحظة. فالكرة لا تقارن بين رحلات، ولا تعرف أين ستصل. إنّها تستجيب للجاذبيّة حيث هي. وصيغة نيوتن وصيغة الفعل تقولان القانون نفسه: الأولى عن اللحظة، والثانية عن الرحلة.
+
+\subsection{لماذا نحتاج إلى الصيغة الثانية؟}
+الفعل عدد واحد بلا متّجهات، فنكتبه بالإحداثيّات التي تناسب المسألة (المحاضرتان 2 و3). والتماثل في الفعل يعطي قانون حفظ (المحاضرة 6). وبالفكرة نفسها نكتب معادلات الضوء (المحاضرة 30)، وهي الجسر إلى ميكانيكا الكمّ (المحاضرة 31).
+\nextstep{نختبر المبدأ بحساب لا يعرف قانون السقوط، ثمّ نعود إلى النيوترون.}
+
+\section{الخطوة الخامسة: الاختبار، ثمّ حلّ اللغز}
+\want{حاسوب يعرف تعريف الفعل ولا يعرف $\ddot y=-g$، ثمّ فرق الفعل بين طريقي النيوترون.}
+\subsection{الحاسوب يبحث عن المسار}
+نقسم الزمن إلى $40$ جزءًا، فتكون بين الطرفين $39$ نقطة $y_1,\dots,y_{39}$ نختار ارتفاعاتها عشوائيًّا. ونصل بينها بخطوط مستقيمة، فيصير الفعل دالّة في $39$ عددًا. في كلّ خطوة نحسب كيف يتغيّر الفعل إذا تحرّكت نقطة واحدة، ثمّ نحرّك كلّ نقطة قليلًا في الاتّجاه الذي ينقصه. هذا هو النزول التدرّجيّ (\en{gradient descent})، وبه تتعلّم الشبكات العصبيّة (\en{neural networks}) أيضًا.
+
+النتيجة في الشكل \ref{fig:descent}. تقف النقاط على القطع المكافئ بخطأ أصغر من $10^{-7}\ \mathrm{m}$، والتسارع بين كلّ ثلاث نقاط متتالية $-10.0\ \mathrm{m/s^2}$. ولهذا التطابق سبب: إذا وضعنا مشتقّة الفعل بالنسبة إلى $y_i$ صفرًا خرج $m(y_{i+1}-2y_i+y_{i-1})/\Delta t^2=-mg$، والقطع المكافئ يحقّق هذه المعادلة بلا خطأ. والبرنامج نفسه مع $U=\tfrac12ky^2$ يجد اهتزاز النابض، ومع $T+U$ يجد القطع المكافئ مقلوبًا.
+\fig{.62}{descent}{(a) المسار في أربع مراحل من البحث، والخطّ هو القطع المكافئ. (b) الفرق بين الفعل $S$ في كلّ خطوة وأصغر قيمة وصل إليها $S_{\min}$.}{fig:descent}
+
+\subsection{فرق الفعل بين الطريقين}
+\begin{thm}[فرق الفعل في تجربة النيوترون]\label{thm:neutron}
+لتكن $\Delta S=S_2-S_1$. إلى الرتبة الأولى في $g$
+\begin{equation}\Delta S=mgH\,t_\ell,\qquad \frac{\Delta S}{h}=\frac{m^2g\lambda A\sin\alpha}{h^2}.\label{eq:dS}\end{equation}
+\end{thm}
+\begin{proof}
+نبدأ من حركة حرّة ($g=0$) بسرعة ثابتة على الضلعين. إذا أضفنا $U$ صغيرة تغيّر المسار قليلًا، لكنّ فعل الحركة الحرّة مستقرّ، فتغيّر المسار لا يغيّر $\int T\,\dd t$ إلّا بمربّع هذا التغيّر، أي بالرتبة الثانية في $g$. فيبقى إلى الرتبة الأولى $-\int U\,\dd t$ على المسار القديم. الضلعان المائلان متوازيان ومتساويان، ويعطيان العدد نفسه في الطريقين. والضلع الأفقيّ في الطريق $1$ على الارتفاع $H$ يعطي $-mgHt_\ell$، وفي الطريق $2$ يعطي $0$. فيكون $\Delta S=mgHt_\ell$. وأخيرًا $t_\ell=\ell/v=\ell m\lambda/h$ و$\ell H=A\sin\alpha$.
+\end{proof}
+\textit{ملاحظة.} قارنّا هنا في زمن واحد. وإذا قارنّا عند طاقة واحدة $E$، كما في حزمة ثابتة، فالذي يدخل في الطور هو $\int p\,\dd x$، حيث $p=mv$. السرعة على الضلع الأعلى أقلّ بمقدار $\delta v\approx gH/v$، فيكون الفرق $m\,\delta v\,\ell=mgH\,t_\ell$. النتيجة واحدة.
+
+عند $\alpha=30^\circ$ يكون $\Delta S=3.2\times10^{-33}\ \mathrm{J\,s}$، أي $4.8\,h$. العدد صغير بالجول ثانية، وكبير إذا قسناه بثابت بلانك.
+
+\subsection{السهم والطور}
+نستعير من ميكانيكا الكمّ قاعدتين، ونكتبهما في سجلّ الديون. لكلّ طريق سعة (\en{amplitude})، عدد مركّب نرسمه سهمًا. وزاوية السهم هي الطور (\en{phase})
+\begin{equation}\varphi=2\pi\,\frac{S}{h},\label{eq:phase}\end{equation}
+فيدور السهم دورة كاملة كلّما زاد الفعل بمقدار $h$. وعند اللقاء نجمع السهمين، واحتمال النقرة يتناسب مع مربّع طول المجموع. سهمان طولاهما متساويان وبينهما الزاوية $2\pi\Delta S/h$ يعطيان عند أحد المخرجين
+\begin{equation}P=\left|\frac{1+\ee^{2\pi\ii\,\Delta S/h}}{2}\right|^2=\cos^2\!\left(\pi\,\frac{\Delta S}{h}\right).\label{eq:P}\end{equation}
+فالقمم عند $\Delta S=0,\pm h,\pm2h,\dots$
+
+\subsection{معادلة الموجة وحدها}
+لا نختبر القاعدة بالقاعدة. البرنامج الثاني يحلّ معادلة شرودنغر (\en{Schrödinger equation}) لرزمة موجيّة على الطريقين، ولا يعرف المسار ولا الفعل ولا \eqref{eq:phase}. على كلّ طريق
+\begin{equation}\ii\hbar\,\frac{\partial\psi_k}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi_k}{\partial x^2}+U_k(x)\,\psi_k,\qquad k=1,2,\qquad \hbar=\frac{h}{2\pi},\end{equation}
+ويمرّ نصف الموجة من طريق إلى آخر في موضعي اللقاء. وبرنامج ثالث يجمع $(T-U)\,\dd t$ على الطريقين من التعريف، ولا يعرف الموجة. ثمّ نضع نتيجة الأوّل فوق نتيجة الثاني (الشكل \ref{fig:neutron}). القمم التسع عند الأعداد الصحيحة بفرق أصغر من $10^{-2}$، وأكبر بعد عن المعادلة \eqref{eq:P} هو $0.03$، وسببه أنّ الرزمة قصيرة وأنّ الميل بين الارتفاعين له طول.
+\fig{.62}{neutron}{(a) نسبة ما يصل إلى أحد المخرجين مع فرق الفعل: النقاط من معادلة الموجة، والخطّ من المعادلة \ref{eq:P}. (b) فرق الفعل مع زاوية الميل $\alpha$: المربّعات من جمع $(T-U)\,\dd t$، والخطّ من المعادلة \ref{eq:dS}.}{fig:neutron}
+
+\subsection{والتجربة؟}
+نكتب \eqref{eq:dS} بوحدة الزاوية: $2\pi\Delta S/h=q\sin\alpha$. الحساب يعطي $q=59.8$، وقيست في التجربة الأولى $q=54.3\pm2.0$ \cite{cow1975,abele2012}. الفرق نحو العُشر، ومعظمه لأنّ البلّورة تنحني تحت وزنها حين تميل، فيتغيّر الطريقان قليلًا. وفي التجارب التالية، بعد حساب هذا الأثر وقياسه، صار الفرق نحو جزء من مئة \cite{abele2012}.
+
+وفي عام 2022 أجرى فريق من ستانفورد تجربة بذرّات الروبيديوم قرب كتلة من التنغستن \cite{overstreet2022}. قاسوا انحراف الذرّات، فوجدوا أنّه لا يكفي ليفسّر فرق الطور. والحساب من الفعل على طول الطريقين يوافق القياس.
+
+\subsection{ولماذا نرى الكرة على مسار واحد؟}
+فعل الكرة $1\ \mathrm{J\,s}$، فيكون $|S|/h\approx1.5\times10^{33}$. في صيغة فاينمان \cite{feynman1948} لكلّ مسار ممكن سهم طوره \eqref{eq:phase}. حول المسار المستقرّ $\varphi-\varphi_0=\kappa\varepsilon^2$، فتتّفق الأسهم المجاورة ويطول مجموعها. وبعيدًا عنه تدور بسرعة ويلغي بعضها بعضًا (الشكل \ref{fig:arrows}). الذي يبقى انحرافات حجمها نحو $1/\sqrt\kappa$. لشكل الانحراف $\eta_1$ وكرتنا يكون
+\begin{equation}\kappa=\frac1\hbar\int_0^\tau\tfrac12m\dot\eta_1^2\,\dd t=\frac{\pi^2m}{4\hbar\tau},\qquad \frac1{\sqrt\kappa}\approx1.3\times10^{-17}\ \mathrm{m},\end{equation}
+وهذا أصغر من نصف قطر البروتون بعشرات المرّات. فلا نرى حول المسار أيّ عرض.
+\fig{.6}{arrows}{(a) جيب تمام الطور $\varphi=20\,\varepsilon^2$، والطور نفسه مقسومًا على $20$. المنطقة الملوّنة حيث تبقى الأسهم متقاربة. (b) الأسهم موضوعة رأسًا بعد ذيل من $\varepsilon=-1$ إلى $\varepsilon=1$. الجزء الأخضر من المنطقة الملوّنة، وهو يعطي معظم المجموع (السهم الأزرق). والطرفان يلتفّان حول نفسيهما.}{fig:arrows}
+\mean{الطريقان يتّفقان في البداية والنهاية والطول، ويختلفان في الفعل، والنيوترون يقيس هذا الفرق بوحدة $h$. والكرة تتبع المسار المستقرّ لأنّ أسهم المسارات الأخرى يلغي بعضها بعضًا.}
+
+\section{ثلاث أفكار، وسجلّ الديون}\label{sec:debts}
+\subsection{ما نريد أن يبقى}
+\begin{enumerate}
+\item للمسار كلّه عدد واحد، $S=\int_0^\tau(T-U)\,\dd t$. \textbf{معناه:} السرعة تزيده، والارتفاع ينقصه، والمسار الحقيقيّ يوازن بينهما.
+\item المسار الحقيقيّ فعله مستقرّ. \textbf{معناها:} ما نشترطه على الرحلة كلّها يساوي قانون الحركة في كلّ لحظة.
+\item وحدة قياس الفعل هي $h$. \textbf{معناها:} إذا اختلف الفعل بين طريقين ظهر الاختلاف في عدد النقرات، ولو تساوى الطول والسرعة.
+\end{enumerate}
+\subsection{سجلّ الديون}
+\begin{center}\small\begin{tabular}{@{}rl@{}}\toprule
+ما استعرناه أو تركناه & متى نسدّده\\\midrule
+متى لا يكون الفعل هو الأصغر، بوجه عامّ & المحاضرة 2\\
+لماذا يصلح $T-U$ لكلّ الأنظمة والإحداثيّات & المحاضرة 3\\
+لماذا يدور السهم مع الفعل: $\varphi=2\pi S/h$ & المحاضرة 31\\\bottomrule
+\end{tabular}\end{center}
+\subsection{الأوراق والكتب}
+\cite{cow1975}: المعادلة التي تعطي فرق الطور، والشكل الذي يزيد فيه العدّ وينقص مع زاوية الميل. \cite{overstreet2022}: فرق الطور الذي لا يفسّره انحراف الذرّات. \cite{feynman1948}: طور المسار هو الفعل مقسومًا على $\hbar$. ومن الكتب: \cite{goldstein} الفصل 2 (القسمان 2.1 و2.3)، و\cite{landau} القسم 2، و\cite{taylor} الفصلان 6 و7، و\cite{feynmanlec} المجلّد الثاني، الفصل 19. وأوّل صيغة للمبدأ بهذا الشكل عند هاملتون \cite{hamilton1834,hamilton1835}.
+
+\section{المسائل}
+\begin{enumerate}
+\item \textbf{المثلّث.} استخرج المعادلة \eqref{eq:tri}، ثمّ أوجد الارتفاع الذي يكون عنده الفعل أصغر ما يمكن بين المثلّثات، وقيمة الفعل عنده. كم نسبتها إلى فعل القطع المكافئ؟
+\item \textbf{بلا قوّة.} ليكن $U=0$، والمسار من $y(0)=0$ إلى $y(\tau)=d$. برهن أنّ السرعة الثابتة تعطي أصغر فعل، واكتب الزيادة في الفعل لأيّ مسار آخر.
+\item \textbf{رمية مائلة.} لجسم في المستوى $L=\tfrac12m(\dot x^2+\dot y^2)-mgy$. اجعل $x$ و$y$ ينحرفان مستقلّين، واستخرج قانون كلّ منهما.
+\item \textbf{هل قيمة الفعل مطلقة؟} (أ) أضف إلى $U$ ثابتًا $C$. كيف يتغيّر الفعل؟ وهل يتغيّر قانون الحركة؟ (ب) أضف إلى $L$ المشتقّة $\dd F/\dd t$ لدالّة ملساء $F(y,t)$، وأجب عن السؤالين.
+\item \textbf{حين لا يكون الأصغر.} لنابض $U=\tfrac12ky^2$، وليكن $\omega=\sqrt{k/m}$. المسار $y=0$ يحقّق قانون الحركة. احسب $S[\varepsilon\eta]$ عندما $\eta=\sin(\pi t/\tau)$، وبيّن أنّ الفعل ينقص عن قيمته على المسار الحقيقيّ إذا كان $\tau>\pi/\omega$. ماذا يحدث مع $\eta=\sin(n\pi t/\tau)$ إذا كان $n$ كبيرًا؟
+\item \textbf{النيوترون.} من \eqref{eq:dS}، عند أيّ زاوية $\alpha$ تظهر أوّل قمّة بعد $\alpha=0$؟ وكم قمّة نرى بين $-30^\circ$ و$30^\circ$؟ وماذا يتغيّر إذا ضاعفنا طول الموجة؟
+\item \textbf{بالحاسوب.} في \en{\texttt{sim/action.py}} اجعل الجاذبيّة تضعف مع الارتفاع: $U=mga\left(1-\ee^{-y/a}\right)$، حيث $a=1\ \mathrm{m}$. أوجد المسار، وتحقّق من أنّ $m\ddot y=-mg\,\ee^{-y/a}$ عند كلّ نقطة. ولماذا صارت القمّة أخفض؟
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}
+\item السرعة $\pm2h_0/\tau$، فيكون $T=2mh_0^2/\tau^2$ ثابتًا وتكامله $2mh_0^2/\tau$. ومتوسّط الارتفاع $h_0/2$، فتكامل $U$ هو $mgh_0\tau/2$. المشتقّة $4mh_0/\tau-mg\tau/2=0$ تعطي $h_0=g\tau^2/8$، والفعل عنده $-mg^2\tau^3/32$. النسبة $24/32=3/4$، وهي المعادلة \eqref{eq:poly} عندما $n=2$.
+\item نكتب $y=d\,t/\tau+\eta$ مع $\eta(0)=\eta(\tau)=0$. الحدّ المختلط $m(d/\tau)\int_0^\tau\dot\eta\,\dd t=0$، فيكون $S=\dfrac{md^2}{2\tau}+\int_0^\tau\tfrac12m\dot\eta^2\,\dd t$. الزيادة غير سالبة، وهي صفر إذا كان $\eta=0$ فقط. هذا قانون نيوتن الأوّل من الفعل.
+\item نضع $x+\varepsilon\xi$ و$y+\varepsilon\eta$، والانحرافان $\xi$ و$\eta$ صفر عند الطرفين. معامل $\varepsilon$ هو $-m\int_0^\tau\ddot x\,\xi\,\dd t-m\int_0^\tau(\ddot y+g)\,\eta\,\dd t$. نأخذ $\eta=0$ فيخرج $\ddot x=0$، ثمّ $\xi=0$ فيخرج $\ddot y=-g$. الحركتان الأفقيّة والرأسيّة مستقلّتان.
+\item (أ) يصير الفعل $S-C\tau$ لكلّ المسارات، فلا يتغيّر ترتيبها ولا القانون. (ب) يزيد الفعل بمقدار $F(y(\tau),\tau)-F(y(0),0)$. الطرفان ثابتان، فالزيادة واحدة لكلّ المسارات، ولا يتغيّر القانون. فالذي له معنى هو فرق الفعل بين مسارين لهما الطرفان نفسهما، وهذا ما يقيسه النيوترون.
+\item $S[\varepsilon\eta]=\tfrac12\varepsilon^2\int_0^\tau(m\dot\eta^2-k\eta^2)\,\dd t=\tfrac14m\varepsilon^2\tau\left(\dfrac{\pi^2}{\tau^2}-\omega^2\right)$. وهو سالب إذا كان $\tau>\pi/\omega$، أي بعد نصف دورة، والفعل على المسار الحقيقيّ $y=0$ هو $0$. فالمسار الحقيقيّ ليس الأصغر. ولشكل له $n$ أنصاف موجة يحلّ $n^2\pi^2/\tau^2$ محلّ $\pi^2/\tau^2$، فيكون الفعل موجبًا عندما $n>\omega\tau/\pi$. في اتّجاهات ينقص الفعل، وفي اتّجاهات يزيد: هذا ممرّ بين جبلين.
+\item من \eqref{eq:dS} مع $m^2g\lambda A/h^2=9.53$: القمّة الأولى عند $\sin\alpha=1/9.53$، أي $\alpha\approx6.0^\circ$. وعند $30^\circ$ يكون $\Delta S/h=4.76$، فنرى القمم $0,\pm1,\dots,\pm4$، وعددها $9$. وإذا ضاعفنا $\lambda$ مع بقاء المساحة $A$ صارت السرعة نصفًا وزمن السير ضِعفًا، فيتضاعف $\Delta S$ ويقترب ما بين القمم.
+\item نضيف إلى البرنامج دالّة الطاقة الجديدة، ونستدعي بها الدالّة \en{\texttt{search}}:
+\begin{english}\begin{lstlisting}
+U = lambda y: M * G * (1 - np.exp(-y))
+y, hist, frames = search(y0, U=U, steps=10000)
+a = np.diff(y, 2) / (TAU / N) ** 2
+print(max(abs(M * a + M * G * np.exp(-y[1:-1]))), y.max())
+\end{lstlisting}\end{english}
+يطبع السطر الأخير أكبر بعد عن قانون الحركة بالنيوتن: $3\times10^{-3}\ \mathrm{N}$، والوزن $2.4\ \mathrm{N}$. وليس صفرًا لأنّ المسار قطع مستقيمة، وهو يصغر مع مربّع $\Delta t$: إذا ضاعفنا عدد القطع صار نحو الربع. وأكبر ارتفاع $0.70\ \mathrm{m}$ بدل $1.25\ \mathrm{m}$: الجاذبيّة الأضعف تحتاج إلى وقت أطول لتعيد الكرة من الارتفاع نفسه، والزمن هنا ثابت، فترتفع الكرة أقلّ.
+\end{enumerate}
+
+\section{البرامج}
+ثلاثة برامج مستقلّة، ولا يعرف أيّ منها النتيجة التي يختبرها:
+\begin{itemize}
+\item \en{\texttt{sim/action.py}}: الفعل من تعريفه، وفعل المسارات المختلفة، والبحث بالنزول التدرّجيّ.
+\item \en{\texttt{sim/neutron.py}}: أرقام الجهاز، ثمّ معادلة الموجة على الطريقين، ثمّ جمع $(T-U)\,\dd t$ للجسم.
+\item \en{\texttt{sim/ramps.py}}: سباق المنحدرات الثلاثة في آخر المحاضرة، من قانون نيوتن على طول كلّ منحدر. وهو بداية المحاضرة 2.
+\end{itemize}
+قلب البرنامج الأوّل هذه الأسطر:
+\begin{english}\begin{lstlisting}
+def action(y, tau=TAU, U=fall, sign=-1):
+    dt = tau / (len(y) - 1); v = np.diff(y) / dt; a, b = y[:-1], y[1:]
+    mean_U = (U(a) + 4 * U((a + b) / 2) + U(b)) / 6
+    return np.sum(.5 * M * v ** 2 + sign * mean_U) * dt
+\end{lstlisting}\end{english}
+والأمر \en{\texttt{python run\_all.py out}} يعيد كلّ الأرقام والأشكال وهذا الملفّ من البداية.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+فعل & \en{action} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+دالّة لاغرانج & \en{Lagrangian} & دمشق، فيزياء\\
+داليّ & \en{functional} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+مبدأ الفعل الأقلّ & \en{principle of least action} & الخطيب\\
+مبدأ الفعل المستقرّ & \en{principle of stationary action} & من الأبحاث. على مثال «مبدأ الفعل الأقلّ» في معجم الخطيب\\
+طاقة الحركة & \en{kinetic energy} & الخطيب\\
+طاقة الوضع & \en{potential energy} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+شغل & \en{work} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+التكامل بالتجزئة & \en{integration by parts} & ألكسو، رياضيّات؛ الخطيب\\
+انحراف & \en{variation} & الخطيب\\
+قطع مكافئ & \en{parabola} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+سقوط حرّ & \en{free fall} & الخطيب؛ العلم والتكنولوجيا، ج 2\\
+نقطة سرجيّة & \en{saddle point} & دمشق، رياضيّات؛ الخطيب\\
+النزول التدرّجيّ & \en{gradient descent} & من الأبحاث\\
+شبكة عصبيّة & \en{neural network} & من الأبحاث\\
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+نيوترون & \en{neutron} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+بلّورة & \en{crystal} & دمشق، فيزياء؛ دمشق، موادّ\\
+مقياس التداخل & \en{interferometer} & ألكسو، فيزياء؛ الخطيب\\
+كاشف & \en{detector} & المعجم الكهرتقنيّ الدوليّ؛ ألكسو، كيمياء\\
+ثابت بلانك & \en{Planck constant} & المعجم الكهرتقنيّ الدوليّ\\
+سعة & \en{amplitude} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+طور & \en{phase} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مسار & \en{path} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+متّجه & \en{vector} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+قانون الحفظ & \en{conservation law} & العلم والتكنولوجيا، ج 1\\
+معادلة أويلر ولاغرانج & \en{Euler-Lagrange equation} & قريب منه: معادلة أويلر-لاغرانج (دمشق، رياضيّات)\\
+حزمة & \en{beam} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مشتقّة & \en{derivative} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+تكامل & \en{integral} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+تسارع & \en{acceleration} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+معادلة شرودنغر & \en{Schrödinger equation} & ألكسو، كيمياء\\
+قانون نيوتن الثاني & \en{Newton's second law} & دمشق، كهرباء\\
+لاغرانجيّ & \en{Lagrangian} & العلم والتكنولوجيا، ج 2\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل؛ «دمشق، كهرباء» هو معجم مصطلحات الهندسة الكهربائيّة والإلكترونيّة والاتّصالات، مجمع اللغة العربيّة بدمشق، 2016. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{cow1975} R. Colella, A. W. Overhauser, S. A. Werner, \emph{Observation of gravitationally induced quantum interference}, \href{https://doi.org/10.1103/PhysRevLett.34.1472}{Phys. Rev. Lett. 34, 1472 (1975)}.
+\bibitem{abele2012} H. Abele, H. Leeb, \emph{Gravitation and quantum interference experiments with neutrons}, \href{https://doi.org/10.1088/1367-2630/14/5/055010}{New J. Phys. 14, 055010 (2012)}.
+\bibitem{overstreet2022} C. Overstreet, P. Asenbaum, J. Curti, M. Kim, M. A. Kasevich, \emph{Observation of a gravitational Aharonov--Bohm effect}, \href{https://doi.org/10.1126/science.abl7152}{Science 375, 226 (2022)}.
+\bibitem{feynman1948} R. P. Feynman, \emph{Space-time approach to non-relativistic quantum mechanics}, \href{https://doi.org/10.1103/RevModPhys.20.367}{Rev. Mod. Phys. 20, 367 (1948)}.
+\bibitem{hamilton1834} W. R. Hamilton, \emph{On a general method in dynamics}, \href{https://doi.org/10.1098/rstl.1834.0017}{Phil. Trans. R. Soc. 124, 247 (1834)}.
+\bibitem{hamilton1835} W. R. Hamilton, \emph{Second essay on a general method in dynamics}, \href{https://doi.org/10.1098/rstl.1835.0009}{Phil. Trans. R. Soc. 125, 95 (1835)}.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002).
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976).
+\bibitem{taylor} J. R. Taylor, \emph{Classical Mechanics}, University Science Books (2005).
+\bibitem{feynmanlec} R. P. Feynman, R. B. Leighton, M. Sands, \emph{The Feynman Lectures on Physics}, vol. II, ch. 19, \href{https://www.feynmanlectures.caltech.edu/II_19.html}{The principle of least action}.
+\end{thebibliography}\end{english}\endgroup
+\end{document}

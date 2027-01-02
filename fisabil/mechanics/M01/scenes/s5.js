@@ -35,7 +35,7 @@ const roads = () => {
 };
 const ratio = () => {
   const d = on('510', -.03), t = B.T; page(P5, d ? A`نقارنه بثابت بلانك` : A`الفرق عند أكبر ميل`); if (!d) { const s = '0.' + '0'.repeat(32) + '3', k = Math.floor(lerp(2, s.length, linT(w('509', 9), w('509', 14)))); num(s.slice(0, k), 130, 470, 96, { al: 'l', c: K.y }); wr(A`جول ثانية`, 1810, 660, 92, '509', 'w14'); wr(M`\Y{S_2-S_1}=3.2\times10^{-33}\ \mathrm{J\cdot s}`, 960, 860, 120, '509', 'w14', { al: 'c' }); return; }
-  wr(M`h=6.6\times10^{-34}\ \mathrm{J\cdot s}`, 1810, 400, 110, '510', 'w1', { al: 'r', c: K.c }); wr(A`وحدته وحدة الفعل`, 1810, 550, 84, '510', 'w4', { c: K.s }); wr(M`\frac{\Y{S_2-S_1}}{\Cy{h}}\approx 4.8`, 130, 560, 140, '510', 'w8', { al: 'l' }); const a = fade('510', 'w8'); alpha(a, () => { for (let i = 0; i < 5; i++) { const v = cl(4.76 - i), g = ss(0, 1, (t - w('510', 8)) * 2 - i * .5); rrect(160 + i * 330, 780, 310, 120, 10, null, { s: '#3c5562', w: 4 }); if (v * g > 0) rrect(160 + i * 330, 780, 310 * v * g, 120, 10, rgba(K.c, .8)); put(M`h`, 315 + i * 330, 980, 78, { al: 'c', c: K.c }); } });
+  wr(M`h=6.6\times10^{-34}\ \mathrm{J\cdot s}`, 1810, 400, 110, '510', 'w1', { al: 'r', c: K.c }); wr(A`وحدته وحدة الفعل`, 1810, 550, 84, '510', 'w4', { c: K.s }); wr(M`\frac{\Y{S_2-S_1}}{\Cy{h}}\approx 4.8`, 110, 580, 116, '510', 'w8', { al: 'l' }); const a = fade('510', 'w8'); alpha(a, () => { for (let i = 0; i < 5; i++) { const v = cl(4.76 - i), g = ss(0, 1, (t - w('510', 8)) * 2 - i * .5); rrect(160 + i * 330, 780, 310, 120, 10, null, { s: '#3c5562', w: 4 }); if (v * g > 0) rrect(160 + i * 330, 780, 310 * v * g, 120, 10, rgba(K.c, .8)); put(M`h`, 315 + i * 330, 980, 78, { al: 'c', c: K.c }); } });
 };
 // ---- 511-513: the arrow of a road ----
 const amp = () => {
@@ -48,7 +48,7 @@ const meet = () => {
 };
 // ---- 514-516: the wave equation, its peaks, the experiment ----
 const solve = () => {
-  const t = B.T, F = NU.film, u = (((t - at('514')) / 7) % 1.08) * (F.length - 1), i = Math.min(F.length - 1, Math.floor(u)), X = v => 120 + 1680 * (v - 20) / 760, Yr = [470, 800], up = [210, 610], lift = 90; page(P5, A`برنامج يحلّ معادلة الموجة، ولا يعرف الفعل`); const Yx = (r, x) => Yr[r] - lift * ss(up[r] - 12, up[r] + 12, x);
+  const t = B.T, F = NU.film, u = (((t - at('514')) / 7) % 1.08) * (F.length - 1), i = Math.max(0, Math.min(F.length - 1, Math.floor(u))), X = v => 120 + 1680 * (v - 20) / 760, Yr = [470, 800], up = [210, 610], lift = 90; page(P5, A`برنامج يحلّ معادلة الموجة، ولا يعرف الفعل`); const Yx = (r, x) => Yr[r] - lift * ss(up[r] - 12, up[r] + 12, x);
   [0, 1].forEach(r => { const c = r ? R2 : R1; line(Array.from({ length: 150 }, (_, k) => { const x = 20 + 760 * k / 149; return [X(x), Yx(r, x)]; }), { c: '#4b6572', w: 5 }); const P = []; F[i][r].forEach((p, k) => { const x = (k + .5) * 3.2; if (x > 20 && x < 780) P.push([X(x), Yx(r, x) - p * 1500]); }); line(P, { c, w: 8 }); num(r + 1, 76, Yr[r] + 24, 78, { al: 'c', c }); }); [160, 660].forEach(x => { line([[X(x), 330], [X(x), 830]], { c: K.s, w: 4, dash: [14, 14] }); put(A`لقاء`, X(x), 900, 62, { al: 'c', c: K.s }); }); wr(A`الموجة وحدها، من معادلة شرودنغر`, 1810, 1020, 76, '514', 'w3', { c: K.y });
 };
 const result = () => {
