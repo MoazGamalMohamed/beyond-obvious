@@ -1492,3 +1492,4 @@ LEX.update({k: v for k, v in {"فوقه": ("فُوقُه", "on it (T018)", "auth
 LEX.update({"دماغِك": ("دِمَاغِك", "your head, to Mariam (B86)", "author"), "إنتِ": ("إِنْتِي", "you, to Mariam (B86)", "author")})
 LEX.update({k: v for k, v in {"تركن": ("تِرْكِن", "to park (P072)", "author")}.items() if k not in LEX})
 LEX.update({k: v for k, v in {"يمسكه": ("يِمْسِكُه", "holds it (P022)", "author"), "الصدمة": ("الصَّدْمَة", "the shock (P044)", "author"), "قطعه": ("قَطَعُه", "he cut it (T009)", "author")}.items() if k not in LEX})
+LEX.update({k: v for k, v in {"فتحت": ("فَتَحْت", "you opened (P080)", "author"), "وسحبوا": ("وِسَحَبُوا", "and they pulled (T008)", "author")}.items() if k not in LEX})
