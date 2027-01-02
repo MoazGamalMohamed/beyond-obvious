@@ -23,7 +23,7 @@ BEATS = [
     dict(shot="hook", who="E", mood="happy", arms="cheer", sticker=("أسرع!", "أسرع"),
          props=[P("1f30d", w=0, x=820, y=520, size=260, anim="spin"), P("1f3d6_fe0f", w="والإجازة", x=250, y=560, size=200, anim="pop")]),
     dict(shot="scene", bg="space", who="P", props=[P("1f30d", w=0, x=540, y=760, size=360, anim="spin"),
-         P("23f1_fe0f", w="ساعة", x=820, y=420, size=200, anim="shake")], number=("يوم = ١ ساعة", "ساعة", 470, 380, 96),
+         P("23f1_fe0f", w="ساعة", x=850, y=590, size=170, anim="shake")], number=("يوم = ١ ساعة", "ساعة", 470, 380, 96),
          kick="هتطيري"),
     dict(shot="scene", bg="space", who="P", props=[P("1f30d", w=0, x=420, y=760, size=380, anim="spin"),
          P("1f9cd", w="هتطير", x=820, y=520, size=200, anim="fly")], arrow=("هتطير", 860, 440, 600, 700),
