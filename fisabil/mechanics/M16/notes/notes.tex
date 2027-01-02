@@ -1,0 +1,277 @@
+% notes.tex: written notes of Lecture 16 of analytical mechanics (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/foucault.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، المحاضرة 16}}\fancyhead[L]{\small\textarabic{بندول فوكو}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries بندول فوكو}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، المحاضرة 16: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+باريس، 1851. كرة معلّقة بسلك طوله $67\ \mathrm m$ ترسم خطًّا في الرمل، والخطّ يدور نحو إحدى عشرة درجة في الساعة \cite{sommeria2017}. الأرض هي التي تدور. لكن بعد دورة كاملة ترجع الأرض إلى مكانها، والبندول دار $271^\circ$ فقط. \textbf{السؤال: أين ذهبت $89^\circ$؟} الجواب أنّها مساحة الأرض شمال باريس، مقيسة بزاوية. وفي الطريق إليه نتعلّم كيف نكتب الميكانيكا على أرض تدور.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.7cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{4.0cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & كيف نصف حركة واحدة من مكانين؟ & اللاغرانجيّ رقم لا يتغيّر بتغيير الإحداثيّات & ما المعادلة على القرص؟\\
+2 & ماذا يرى من يقف على القرص؟ & قوّتان: الطاردة المركزيّة وكوريوليس (المبرهنة \ref{thm:rot}) & هل تدير قوّة صغيرة بندولًا؟\\
+3 & ماذا يفعل بندول في القطب؟ & دورة كاملة كلّ يوم (المبرهنة \ref{thm:pole}) & وفي باريس؟\\
+4 & كم يدور في باريس؟ & $\Omega\sin\lambda$ (المبرهنة \ref{thm:lat}) & لماذا لا يرجع؟\\
+5 & من أدار السهم؟ & الانحناء: الزاوية هي المساحة (المبرهنة \ref{thm:area}) & من يشعر بالدوران غير البندول؟\\
+6 & متى يظهر دوران الأرض؟ & حين يطول زمن الرحلة (عدد روسبي) & وإذا لم يكن للدوران محور ثابت؟ (المحاضرة 17)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: الإحداثيّات المعمّمة ومعادلة أويلر ولاغرانج (المحاضرة الثالثة)، والحدّ المغناطيسيّ في اللاغرانجيّ (الثامنة). في كلّ ما يأتي $m$ كتلة الكرة، و$t$ الزمن، و$\Omega$ سرعة دوران الأرضيّة، ولكوكبنا $\Omega=7.29\times10^{-5}\ \mathrm{s^{-1}}$، أي دورة واحدة بين النجوم في $23$ ساعة و$56$ دقيقة.
+
+\section{الخطوة الأولى: حركة واحدة، وورقتان}
+\want{حركة واحدة من أرض ثابتة ومن قرص يدور.}
+ندفع كرة على قرص أملس يدور مرّة كلّ أربع ثوانٍ. من سقف ثابت نراها تسير في خطّ مستقيم. ومن يقف على القرص يراها تنحني (الشكل \en{\ref{fig:papers}a}). الحركة واحدة، والاختلاف في الورقة التي نرسم عليها. فالسؤال «من على حقّ؟» ليس سؤالًا جيّدًا. والسؤال الجيّد: ما المعادلة التي يكتبها كلّ واحد؟
+
+دالّة لاغرانج رقم. نستطيع أن نحسب طاقة الحركة التي يراها السقف، ونكتبها بأرقام القرص، ثمّ نطبّق معادلة أويلر ولاغرانج كالعادة. هذا ما ربحناه في المحاضرة الثالثة: المعادلة لها الصورة نفسها في كلّ إحداثيّات، حتّى لو كانت الإحداثيّات تدور.
+\fig{.56}{papers}{(a) كرة بلا أيّ قوّة على قرص نصف قطره $1$. الأزرق طريقها من الخارج، والبرتقاليّ طريقها على القرص، والنقطة السوداء البداية. (b) بندول فوق القطب كما يرسم على الأرضيّة، وفيه ستّ عشرة ذبذبة في الدورة الواحدة. البندول الحقيقيّ في باريس فيه نحو خمسة آلاف ذبذبة في اليوم.}{fig:papers}
+\nextstep{نكتب طاقة الحركة بأرقام القرص.}
+
+\section{الخطوة الثانية: القوّتان}
+\want{معادلة الحركة كما يكتبها من يقف على القرص.}
+\fig{.5}{sketch1}{المحاور $x,y$ مرسومة على القرص، وتدور بالزاوية $\Omega t$ عن المحورين الثابتين $X,Y$. والقوّتان على كرة سرعتها على القرص $\vec v$: الطاردة المركزيّة إلى الخارج، وكوريوليس عموديّة على $\vec v$ إلى يمينها.}{fig:axes}
+نضع $x,y$ مكان الكرة على القرص (الشكل \ref{fig:axes}). السرعة التي يراها السقف قطعتان: سرعة الكرة على القرص، زائد سرعة القرص تحتها، $\vec v_{\mathrm{out}}=\vec v+\vec\Omega\times\vec r$. ومركّبتاها على محوري القرص $\dot x-\Omega y$ و$\dot y+\Omega x$. فاللاغرانجيّ لكرة حرّة
+\begin{equation}L=\tfrac12m\left[(\dot x-\Omega y)^2+(\dot y+\Omega x)^2\right]=\underbrace{\tfrac12m(\dot x^2+\dot y^2)}_{1}+\underbrace{m\Omega\,(x\dot y-y\dot x)}_{2}+\underbrace{\tfrac12m\Omega^2(x^2+y^2)}_{3}.\label{eq:L}\end{equation}
+\begin{thm}[معادلة الحركة على أرض تدور]\label{thm:rot}
+على أرض تدور بسرعة ثابتة $\Omega$ يضاف إلى القوى $\vec F$ حدّان:
+\begin{equation}m\ddot{\vec r}=\vec F+2m\,\dot{\vec r}\times\vec\Omega+m\Omega^2\vec r_\perp ,\label{eq:rot}\end{equation}
+حيث $\vec r_\perp$ البعد عن محور الدوران.
+\end{thm}
+\begin{proof}
+في المستوى: $\partial L/\partial\dot x=m(\dot x-\Omega y)$ و$\partial L/\partial x=m\Omega(\dot y+\Omega x)$. فمعادلة أويلر ولاغرانج $m\ddot x-m\Omega\dot y=m\Omega\dot y+m\Omega^2x$، أي $m\ddot x=2m\Omega\dot y+m\Omega^2x$. وبالطريقة نفسها $m\ddot y=-2m\Omega\dot x+m\Omega^2y$. وإذا كان $\vec\Omega$ على المحور $z$ فهاتان مركّبتا \eqref{eq:rot}. والاتّجاه $z$ لا يتغيّر. وإذا كانت هناك طاقة وضع أضافت $\vec F=-\nabla U$.
+\end{proof}
+الحدّ الأخير هو \textbf{القوّة الطاردة المركزيّة} (\en{centrifugal force})، من الحدّ 3 في \eqref{eq:L}. والحدّ $2m\dot{\vec r}\times\vec\Omega$ هو \textbf{قوّة كوريوليس} (\en{Coriolis force})، من الحدّ 2.
+\mean{لم نضع أيّ قوّة جديدة. الحدّان هما ثمن الكتابة على ورقة تدور. والطاردة المركزيّة تتبع المكان، فيشعر بها الساكن. وكوريوليس تتبع السرعة، فلا يشعر بها إلّا من يتحرّك، وهي عموديّة على السرعة فلا تبذل شغلًا.}
+\textbf{لماذا $2$؟} من يمشي من المركز إلى الخارج بسرعة $v$ يتغيّر شيئان معه. سرعة القرص تحته $\Omega r$ تزيد بمعدّل $\Omega v$. واتّجاه سرعته نفسها يدور مع القرص، وهذا تغيّر آخر $\Omega v$ في الاتّجاه نفسه.
+
+\textbf{اختبار.} حسبنا طريق الكرة مرّتين: مرّة في خطّ مستقيم بلا قوّة ثمّ قرأناه على القرص، ومرّة على القرص بالقوّتين. الفرق بين الطريقين أقلّ من $10^{-10}\ \mathrm m$.
+\subsection{الدوران والمغناطيس}
+في المحاضرة الثامنة كان حدّ المجال المغناطيسيّ المنتظم $B$ في اللاغرانجيّ $\frac12eB(x\dot y-y\dot x)$، حيث $e$ الشحنة. وهو الحدّ 2 بعينه إذا وضعنا
+\begin{equation}eB\;\longleftrightarrow\;2m\Omega .\label{eq:map}\end{equation}
+\begin{thm}[مبرهنة لارمور]\label{thm:larmor}
+شحنة $e$ كتلتها $m$ مرتبطة بمركز بقوّة لا تتبع إلّا البعد. في مجال مغناطيسيّ ضعيف $B$ تبقى حركتها كما كانت بلا مجال، لكنّها تدور كلّها حول اتّجاه المجال بالسرعة $\Omega_L=-eB/2m$، إلى المرتبة الأولى في $B$.
+\end{thm}
+\begin{proof}
+ننظر من أرض تدور بالسرعة $\Omega_L$. طاقة الوضع لا تتغيّر، لأنّها تتبع البعد فقط. والحدّ الأوسط $(\frac12eB+m\Omega_L)(x\dot y-y\dot x)$ صفر. ويبقى $\frac12m\Omega_L^2r^2$ وما يضيفه المجال من المرتبة نفسها، وهي من المرتبة الثانية في $B$.
+\end{proof}
+وفي البرنامج شحنة مرتبطة بمركز في مجال ضعيف: يدور خطّها بالسرعة $eB/2m$ في حدود جزء من مئة. هذه صورة بندول فوكو داخل الذرّة \cite{goldstein}. وسنحتاج إليها في المحاضرة الثامنة عشرة.
+\nextstep{نعلّق بندولًا فوق مركز القرص.}
+
+\section{الخطوة الثالثة: بندول في القطب}
+\want{حركة بندول معلّق فوق القطب الشماليّ.}
+ننظر أوّلًا من الفضاء. السلك يشدّ الكرة نحو الوسط ولا يشدّها إلى الجانب، فاتّجاه التأرجح ثابت بين النجوم، والأرض تدور تحته. فمن يقف على الأرض يراه يدور بالعكس، أي مع عقارب الساعة، دورة كلّ يوم.
+
+والآن من الأرض. للتأرجح الصغير شدّ البندول $-m\omega_0^2\vec r$، حيث $\omega_0=\sqrt{g/l}$ و$l$ طول السلك. من \eqref{eq:rot}
+\begin{equation}\ddot x=-\omega_0^2x+2\Omega\dot y,\qquad \ddot y=-\omega_0^2y-2\Omega\dot x .\label{eq:pole}\end{equation}
+تركنا الطاردة المركزيّة، لأنّ $\Omega^2/\omega_0^2\approx4\times10^{-8}$. ونجمع المعادلتين في رقم مركّب واحد $z=x+\ii y$:
+\begin{equation}\ddot z+2\ii\Omega\,\dot z+\omega_0^2z=0 .\label{eq:z}\end{equation}
+\begin{thm}[البندول في القطب]\label{thm:pole}
+كلّ حلّ للمعادلة \eqref{eq:z} هو $z(t)=\ee^{-\ii\Omega t}\,\zeta(t)$، حيث $\zeta$ حركة بندول عاديّ تردّده $\sqrt{\omega_0^2+\Omega^2}$.
+\end{thm}
+\begin{proof}
+نضع $z=\ee^{-\ii\Omega t}\zeta$. فيكون $\dot z=\ee^{-\ii\Omega t}(\dot\zeta-\ii\Omega\zeta)$ و$\ddot z=\ee^{-\ii\Omega t}(\ddot\zeta-2\ii\Omega\dot\zeta-\Omega^2\zeta)$. نعوّض فتختفي $\dot\zeta$ ويبقى $\ddot\zeta+(\omega_0^2+\Omega^2)\zeta=0$.
+\end{proof}
+\mean{الضرب في $\ee^{-\ii\Omega t}$ هو الانتقال إلى ورقة تدور عكس الأرض، أي الرجوع إلى النجوم. هناك لا توجد كوريوليس، والبندول عاديّ. وعلى الأرض يبقى العامل $\ee^{-\ii\Omega t}$: سهم يدور دورة كلّ يوم مع عقارب الساعة. طريقان، وجواب واحد.}
+\subsection{كيف تفعلها قوّة صغيرة؟}
+الكرة تسير بسرعة إنسان يمشي، $v\approx1.1\ \mathrm{m/s}$. فقوّة كوريوليس على الوزن $2\Omega v/g\approx1/60\,000$. لكنّها في الذهاب تدفع إلى يمين الكرة، وفي الإياب إلى يمينها أيضًا. واليمين انقلب لأنّ الاتّجاه انقلب، فالدفعتان تديران الخطّ في الاتّجاه نفسه، وتتجمّع الدفعات ذبذبة بعد ذبذبة.
+\subsection{التجربة في القطب}
+في شتاء 2001 علّق تاون وبيرد وبيكر كرة كتلتها $25\ \mathrm{kg}$ بسلك طوله $33\ \mathrm m$ في بيت درج في محطّة القطب الجنوبيّ. وقاسوا دورة كاملة في $24$ ساعة، والخطأ $50$ دقيقة \cite{southpole}.
+\nextstep{باريس ليست في القطب.}
+
+\section{الخطوة الرابعة: باريس}
+\want{سرعة دوران البندول عند خطّ العرض $\lambda$.}
+\fig{.42}{sketch2}{عند خطّ العرض $\lambda$ نقسم $\vec\Omega$ قسمين: $\Omega\sin\lambda$ يخرج من الأرض إلى أعلى، و$\Omega\cos\lambda$ ينام على الأرض نحو الشمال.}{fig:split}
+\begin{thm}[قانون الجيب]\label{thm:lat}
+خطّ بندول تأرجحه صغير عند خطّ العرض $\lambda$ يدور على الأرض بالسرعة $\Omega\sin\lambda$، مع عقارب الساعة شمال خطّ الاستواء وعكسها جنوبه.
+\end{thm}
+\begin{proof}
+نأخذ $x$ نحو الشرق و$y$ نحو الشمال و$z'$ إلى أعلى. في هذه المحاور $\vec\Omega=\Omega(0,\cos\lambda,\sin\lambda)$ (الشكل \ref{fig:split}). والكرة تتحرّك أفقيًّا، لأنّ سرعتها الرأسيّة أصغر من الأفقيّة بنسبة السعة إلى $l$. فقوّة كوريوليس
+\begin{equation}2m\,\vec v\times\vec\Omega=2m\Omega\left(\dot y\sin\lambda,\;-\dot x\sin\lambda,\;\dot x\cos\lambda\right) .\label{eq:cor3}\end{equation}
+المركّبتان الأفقيّتان هما ما في \eqref{eq:pole} مع $\Omega\sin\lambda$ مكان $\Omega$. والمركّبة الرأسيّة يحملها السلك: تغيّر شدّه جزءًا من عشرات الآلاف. والطاردة المركزيّة تميل اتّجاه الشاقول قليلًا، وهو اتّجاه ثابت على الأرض. فتنطبق المبرهنة \ref{thm:pole}.
+\end{proof}
+\mean{القسم الذي يخرج من الأرض يدير أرض الغرفة كما يدور القرص. والقسم النائم يقلب الغرفة ولا يدير أرضها.}
+\textbf{اختبار الطرفين.} في القطب $\sin\lambda=1$ فدورة كلّ يوم. وعند خطّ الاستواء $\sin\lambda=0$ فلا دوران. وفي باريس $\lambda=48.85^\circ$ و$\sin\lambda=0.753$، فيدور الخطّ $11.3^\circ$ في الساعة و$271^\circ$ في الدورة. وكلّ ذبذبة تزيح طرف الخطّ، على بعد ثلاثة أمتار، نحو ميليمترين.
+
+\textbf{اختبار من الفضاء.} في البرنامج كرة تدور وعليها ثلاثة عشر بندولًا من القطب إلى القطب، وبندول في باريس. والمحاور ثابتة بين النجوم، والقوى اثنتان فقط: الجاذبيّة نحو مركز الأرض، وشدّ سلك لا يطول. فوقعت النقاط كلّها على المنحنى (الشكل \en{\ref{fig:paris}a})، والفرق أقلّ من درجة في الدورة.
+\fig{.5}{paris}{(a) دوران الخطّ في دورة واحدة للأرض عند كلّ خطّ عرض. النقاط من البرنامج، والخطّ $360^\circ\sin\lambda$، والدائرة الزرقاء باريس. (b) بندول على أرض ساكنة خطّه قطع ناقص: القطع يدور وحده. رسمناه بسعة كبيرة ($a=0.45\,l$) حتّى نرى الأثر.}{fig:paris}
+\subsection{لماذا السلك طويل؟}
+إذا دُفعت الكرة قليلًا إلى الجانب صار الخطّ قطعًا ناقصًا، نصفا محوريه $a$ و$b$. وشدّ البندول ليس نابضًا تامًّا، فيدور القطع وحده (الشكل \en{\ref{fig:paris}b})، كما دار مدار عطارد في المحاضرة العاشرة، بالسرعة
+\begin{equation}\frac38\,\omega_0\,\frac{ab}{l^2}\label{eq:ell}\end{equation}
+حتّى لو كانت الأرض ساكنة (المسألة السادسة). لبندول طوله متر وسعته عشرة سنتيمترات وعرضه $b=1\ \mathrm{cm}$ هذه السرعة أكبر من أثر الأرض عشرين مرّة. ولسلك فوكو، $l=67\ \mathrm m$ و$a=3\ \mathrm m$، هي أقلّ من جزءين من مئة. لذلك السلك طويل. ولذلك أحرق الخيط ولم يترك الكرة بيده.
+\subsection{القسم النائم: كرة تسقط إلى الشرق}
+في السقوط السرعة رأسيّة، $\dot z'=-gt$. ولها نصيب في مركّبة الشرق من \eqref{eq:cor3} تركناه للبندول، وهو $-2m\Omega\,\dot z'\cos\lambda$. فالتسارع نحو الشرق $2\Omega g t\cos\lambda$. نكامل مرّتين:
+\begin{equation}d=\tfrac13\,\Omega\,g\,t^3\cos\lambda .\label{eq:east}\end{equation}
+\mean{من الفضاء: قبّة البانثيون أبعد عن محور الأرض من أرضيّته، فهي أسرع نحو الشرق، والكرة تحمل هذه السرعة معها.}
+من ارتفاع $67\ \mathrm m$ في باريس $d=8\ \mathrm{mm}$. وفي 1831 أسقط رايش كرات في بئر منجم عمقها $158.5\ \mathrm m$ في فرايبرغ، فوجد في المتوسّط $28\ \mathrm{mm}$ نحو الشرق \cite{reich1832}. والمعادلة تعطي $27.6\ \mathrm{mm}$، والبرنامج الذي يتبع الكرة من الفضاء يعطي الرقم نفسه.
+\nextstep{عرفنا الرقم. لكن لماذا لم يرجع البندول مع باريس إلى اتّجاهه؟}
+
+\section{الخطوة الخامسة: السهم الذي لا يديره أحد}
+\want{أن نفهم $89^\circ$ بلا قوى.}
+نمشي على كرة وفي أيدينا سهم نائم على سطحها، ولا نديره أبدًا: في كلّ خطوة نأخذ منه ما يخرج من السطح فقط، ونتركه موازيًا لما كان. هذا \textbf{النقل المتوازي} (\en{parallel transport}). نبدأ من القطب، وننزل إلى خطّ الاستواء، ونمشي شرقًا ربع دورة، ونرجع إلى القطب. لم ندر السهم في أيّ خطوة، ومع ذلك يعود مائلًا $90^\circ$.
+\begin{thm}[الزاوية هي المساحة]\label{thm:area}
+إذا حملنا سهمًا بالنقل المتوازي حول طريق مغلق على كرة نصف قطرها $R$، عاد مائلًا بالزاوية
+\begin{equation}\alpha=\frac A{R^2} ,\label{eq:area}\end{equation}
+حيث $A$ المساحة التي درنا حولها، واتّجاه الميل اتّجاه المشي.
+\end{thm}
+\begin{proof}
+\emph{مثلّث من القطب.} ننزل على خطّ طول، ونمشي على خطّ الاستواء زاوية $\beta$، ونرجع على خطّ طول. على كلّ واحدة من هذه الدوائر العظمى يبقى السهم على زاوية ثابتة من الطريق. السهم أمامنا في النزول، فهو نحو الجنوب طوال الطريق، ويصل إلى القطب على خطّ الطول الثاني: مائلًا بالزاوية $\beta$. ومساحة المثلّث $\beta R^2$، لأنّه الجزء $\beta/2\pi$ من نصف الكرة $2\pi R^2$.
+
+\emph{مثلّث من القطب إلى خطّ عرض.} ننزل إلى خطّ العرض $\lambda$ ونمشي عليه زاوية صغيرة $\beta$. عند خطّ العرض يدور اتّجاه الشمال بالنسبة إلى السهم بالزاوية $\beta\sin\lambda$ (المخروط في الأسفل)، فيعود السهم مائلًا $\beta-\beta\sin\lambda$. ومساحة هذا المثلّث $\beta R^2(1-\sin\lambda)$.
+
+\emph{أيّ طريق.} نقسم المساحة إلى قطع رفيعة من هذا النوع أو إلى فرق قطعتين. الضلع المشترك بين قطعتين نقطعه مرّة في كلّ اتّجاه، فيلغي دوران السهم عليه نفسه. فزاوية الطريق كلّه مجموع زوايا القطع، كما أنّ المساحة مجموع مساحاتها.
+\end{proof}
+\mean{انحناء الكرة هو الذي يدير السهم. على ورقة مسطّحة يرجع كما كان دائمًا. والزاوية لا تعرف الكتلة ولا السرعة، بل الطريق وحده.}
+وهذا ما نعرفه من المثلّثات: مثلّثنا له ثلاث زوايا قائمة، مجموعها $270^\circ$، والزيادة على $180^\circ$ هي $90^\circ$، وهي أيضًا مساحته على $R^2$.
+\subsection{البندول يحمل سهمًا}
+السلك يبقي التأرجح على سطح الأرض، ولا شيء يدير الخطّ حول الشاقول. فاتّجاه البندول يُنقل نقلًا متوازيًا، وباريس تأخذه معها على دائرة عرضها. والمساحة شمال الدائرة \textbf{قبّعة كرويّة} (\en{spherical cap}):
+\begin{equation}\frac A{R^2}=2\pi(1-\sin\lambda)\;\longrightarrow\;360^\circ(1-0.753)=89^\circ .\label{eq:cap}\end{equation}
+\textbf{هذه هي الدرجات الضائعة.} السهم عاد مائلًا $89^\circ$ في اتّجاه دوران الأرض، أي شرقًا. ونحن على الأرض نقول: دار $271^\circ$ مع عقارب الساعة، لأنّ $271+89=360$. فالمبرهنتان \ref{thm:lat} و\ref{thm:area} تقولان الشيء نفسه.
+\subsection{ورقة ومقصّ}
+\fig{.72}{sketch3}{إلى اليسار: مخروط يلمس الكرة على دائرة خطّ العرض $\lambda$، وطول ضلعه إلى الدائرة $s=R/\tan\lambda$. إلى اليمين: المخروط بعد أن نقصّه ونفرده. السهم يبقى موازيًا لنفسه، وعند الإغلاق تظهر الزاوية $\alpha$.}{fig:cone}
+نضع على الكرة مخروطًا يلمسها على دائرة باريس (الشكل \ref{fig:cone}). السطحان متلامسان على طول الطريق، فالنقل المتوازي واحد عليهما. والمخروط يُفرد بلا تمزيق، وعليه النقل المتوازي هو التوازي المعتاد. طول الدائرة $2\pi R\cos\lambda$، ونصف قطرها على الورقة $s=R/\tan\lambda$. فزاوية الورقة
+\begin{equation}\frac{2\pi R\cos\lambda}{R/\tan\lambda}=2\pi\sin\lambda .\label{eq:cone}\end{equation}
+والشريحة التي تنقصها $2\pi(1-\sin\lambda)$، وهي $89^\circ$ لباريس.
+
+\textbf{اختبار.} في البرنامج سهم يُحمل خطوة خطوة، ولا يعرف البرنامج المخروط ولا المساحة. حول خمس دوائر عرض (الشكل \en{\ref{fig:arrow}a})، ثمّ حول ثماني طرق متعرّجة قسنا مساحتها بعدّ نقاط رميناها على الكرة بلا نظام (الشكل \en{\ref{fig:arrow}b}). تساوى الرقمان في كلّ مرّة.
+\fig{.5}{arrow}{(a) ميل السهم بعد دورة على خطّ العرض $\lambda$. النقاط من البرنامج والخطّ \eqref{eq:cap}. (b) ثماني طرق متعرّجة: ميل السهم بجانب المساحة، والخطّ $\alpha=A/R^2$.}{fig:arrow}
+وهذه فكرة كبيرة: زاوية تأتي من الطريق وحده. أختها في ميكانيكا الكمّ \textbf{طور بيري} (\en{Berry phase})، وهي في مقرّر الطوبولوجيا.
+\nextstep{من غير البندول يشعر بدوران الأرض؟}
+
+\section{الخطوة السادسة: من يشعر بالدوران؟}
+\want{متى يظهر دوران الأرض ومتى يختفي.}
+\subsection{عدد روسبي}
+جسم سرعته $v$ يقطع المسافة $\ell$ في زمن $\ell/v$. وتسارع كوريوليس $2\Omega v\sin\lambda$ يزيحه إلى الجانب نحو $\Omega\sin\lambda\,\ell^2/v$. فالإزاحة على الطريق تقارن برقم واحد، هو \textbf{عدد روسبي} (\en{Rossby number}):
+\begin{equation}\mathrm{Ro}=\frac{v}{2\Omega\sin\lambda\;\ell} .\label{eq:ro}\end{equation}
+\mean{هو زمن دوران الأرض على زمن الرحلة. إذا كان صغيرًا غلب الدوران، وإذا كان كبيرًا لم نشعر به.}
+لإعصار $\ell=500\ \mathrm{km}$ و$v=10\ \mathrm{m/s}$ عند $45^\circ$: $\mathrm{Ro}\approx0.2$. ولحوض المطبخ، $30\ \mathrm{cm}$ و$10\ \mathrm{cm/s}$: $\mathrm{Ro}\approx3\times10^3$، والماء ينحرف أقلّ من عشر الميليمتر. فأصغر حركة قديمة في الماء تغلب دوران الأرض، والحكاية المشهورة خطأ.
+
+في البرنامج هواء يُشدّ نحو ضغط منخفض والأرض تحته تدور (الشكل \ref{fig:storm}). لا يصل إلى المركز مباشرة، بل يلتفّ حوله: عكس عقارب الساعة شمالًا، ومعها جنوبًا. وعند خطّ الاستواء $\sin\lambda=0$، ولا تكاد الأعاصير تولد قريبًا منه.
+\fig{.56}{storm}{هواء يبدأ ساكنًا على الأرض وينجذب إلى ضغط منخفض (العلامة في الوسط). وللأرض احتكاك صغير مع الهواء. (a) عند $45^\circ$ شمالًا. (b) عند $45^\circ$ جنوبًا. النقاط السوداء البداية.}{fig:storm}
+\subsection{الحوض الهادئ}
+في 1962 ملأ شابيرو حوضًا عرضه ستّ أقدام ($1.83\ \mathrm m$)، وتركه يهدأ يومًا كاملًا، ثمّ فتح في وسطه ثقبًا قطره $9.5\ \mathrm{mm}$ \cite{shapiro1962}. بعد نحو ربع ساعة بدأ الماء يدور عكس عقارب الساعة، وانتهى بدورة كلّ ثلاث ثوانٍ أو أربع. وفي أستراليا أعيدت التجربة فدار الماء بالعكس \cite{trefethen1965}.
+
+الحساب سطر واحد. الماء الساكن في الحوض يدور مع الأرض بالسرعة $\Omega\sin\lambda$. وحين يُشدّ إلى الوسط يبقى زخمه الزاويّ $mr^2\dot\varphi$ محفوظًا. من $r_1=0.91\ \mathrm m$ إلى حافّة الثقب $r_2=4.8\ \mathrm{mm}$ تكبر السرعة $(r_1/r_2)^2\approx3.7\times10^4$ مرّة. فتصير دورة الأرض عند $42^\circ$ دورة كلّ $3.5\ \mathrm s$. والبرنامج الذي يتبع الماء من الفضاء يعطي الرقم نفسه. الاحتكاك في هذا الحساب متروك، فالاتّفاق مع القياس تقريبيّ.
+\subsection{هل كوريوليس قوّة حقيقيّة؟}
+لا يوجد جسم يدفع بها. وهي تتبع الكتلة دائمًا، فلا تظهر الكتلة في التسارع. هاتان علامتان على أنّنا نحن الذين ندور. ونعرف قوّة أخرى تتبع الكتلة دائمًا: الجاذبيّة. من هذه الملاحظة بدأ أينشتاين، ونعود إليها في المحاضرة التاسعة والعشرين.
+\subsection{نيوترون يشعر بالأرض}
+في المحاضرة الأولى سار نيوترون في طريقين معًا. على أرض تدور يضيف الحدّ 2 من \eqref{eq:L} إلى الفعل $\int m\vec\Omega\cdot(\vec r\times\dot{\vec r})\,\dd t$، وتكامل $\frac12\vec r\times\dd\vec r$ حول الطريقين هو المساحة بينهما $\vec A$. ففرق الطور
+\begin{equation}\Delta\varphi=\frac{2m}\hbar\,\vec\Omega\cdot\vec A .\label{eq:sagnac}\end{equation}
+قاسه فيرنر وشتاودنمان وكوليلا في 1979 \cite{werner1979}. لمساحة $8.86\ \mathrm{cm^2}$ الحساب $92^\circ$، وأعيد القياس بعد ذلك بدقّة فكان $95^\circ$. وبرنامجنا يجمع فعل نيوترون حرّ في محاور لا تدور، بين مرايا تتحرّك مع الأرض، فيعطي $91.5^\circ$.
+\mean{ضع $eB$ مكان $2m\Omega$ كما في \eqref{eq:map} تجد تأثير أهارونوف وبوم. ومرّة أخرى: زاوية تقيس مساحة.}
+\subsection{مربّع من الضوء}
+في محطّة فيتسل في ألمانيا مربّع ضلعه أربعة أمتار، يدور فيه شعاعان باتّجاهين. الأرض تدور، فيطول طريق أحدهما ويقصر طريق الآخر، فيختلف تردّداهما (المسألة الثامنة). وبه يُقاس تغيّر طول اليوم بأجزاء من الألف من الثانية \cite{schreiber2023}.
+
+\section{الفكرة الأعمق: زاوية تقيس مساحة}
+ظهرت الفكرة ثلاث مرّات. السهم على الكرة: $A/R^2$. والنيوترون على أرض تدور: $2m\Omega A/\hbar$. والإلكترون حول مغناطيس (المحاضرة الثامنة): $eBA/\hbar$. في كلّ مرّة ندور دورة كاملة ونرجع إلى المكان نفسه، ولا نرجع إلى الحالة نفسها. والفرق لا يتبع السرعة، بل ما أحاط به الطريق.
+
+\section{مسائل}
+\begin{enumerate}
+\item عند أيّ خطّ عرض يدور البندول نصف دورة في الدورة الواحدة للأرض؟ وكم مساحة القبّعة شمال هذا الخطّ؟
+\item سيّارة كتلتها $1500\ \mathrm{kg}$ تسير بسرعة $30\ \mathrm{m/s}$ قرب باريس. احسب قوّة كوريوليس الأفقيّة عليها. هل يشعر بها السائق؟
+\item كرة ساكنة بين النجوم، على بعد $r$ من محور قرص يدور. ماذا يرى من يقف على القرص؟ تحقّق من أنّ القوّتين تعطيان هذه الحركة.
+\item نرمي كرة إلى أعلى فتصل إلى الارتفاع $h$ ثمّ ترجع. بيّن أنّها تقع إلى الغرب، أبعد أربع مرّات من كرة تسقط من $h$. لماذا الغرب؟
+\item احمل سهمًا على خطّ الاستواء دورة كاملة. كم ميله من \eqref{eq:area}؟ وماذا يصير المخروط هنا؟
+\item أثبت المعادلة \eqref{eq:ell} بحساب متوسّط الحدّين اللذين أهملناهما في البندول الكرويّ.
+\item بندول في باريس يفقد عُشر سعته كلّ ربع ساعة. كم تبقى سعته بعد ساعتين؟ وكم درجة دار؟ كيف نجعله يتأرجح يومًا كاملًا ولا نديره؟
+\item شعاعان يدوران باتّجاهين في مربّع ضلعه $a$، والأرض تدور بالسرعة $\Omega_\perp$ حول العمود على المربّع. بيّن أنّ الفرق بين تردّديهما $\Delta f=\dfrac{4A\,\Omega_\perp}{\lambda_0P}$، حيث $A$ المساحة و$P$ المحيط و$\lambda_0$ طول موجة الضوء. احسبه لمربّع أفقيّ ضلعه أربعة أمتار عند $49.1^\circ$ و$\lambda_0=633\ \mathrm{nm}$.
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}
+\item $360^\circ\sin\lambda=180^\circ$، أي $\lambda=30^\circ$، وهو خطّ عرض القاهرة. والقبّعة $A=2\pi R^2(1-\frac12)=\pi R^2$، ربع سطح الأرض.
+\item $2m\Omega v\sin\lambda=2\times1500\times7.29\times10^{-5}\times30\times0.753=4.9\ \mathrm N$. هذا وزن نصف كيلوغرام على سيّارة وزنها خمسة عشر ألف نيوتن، فلا يشعر بها.
+\item يراها تدور في دائرة نصف قطرها $r$ بالسرعة $\Omega r$ عكس اتّجاه القرص. فكوريوليس $2m\Omega^2r$ إلى الداخل، والطاردة المركزيّة $m\Omega^2r$ إلى الخارج. والمجموع $m\Omega^2r$ إلى الداخل، وهو ما تحتاج إليه هذه الدائرة.
+\item التسارع نحو الشرق $-2\Omega\cos\lambda\,\dot z'$ و$\dot z'=v_0-gt$. نكامل مرّتين: $x=-\Omega\cos\lambda\,(v_0t^2-\frac13gt^3)$. وعند الرجوع $t=2v_0/g$ فيكون $x=-\frac43\Omega\cos\lambda\,v_0^3/g^2$. وزمن السقوط من $h$ هو $t_h=v_0/g$، فالمقدار أربعة أمثال \eqref{eq:east}، والإشارة سالبة: إلى الغرب. والسبب من الفضاء: الكرة تصعد فيبعد مكانها عن المحور، وزخمها الزاويّ محفوظ، فتتأخّر زاويتها عن الأرض طوال الرحلة.
+\item نصف الكرة $A=2\pi R^2$، فالميل $360^\circ$: يرجع السهم كما كان. والمخروط يصير أسطوانة، لأنّ $s=R/\tan\lambda$ لا نهاية له. وهي تُفرد إلى شريط مستقيم، فلا شريحة ناقصة.
+\item لكلّ وحدة كتلة، نكتب البندول الكرويّ بالإحداثيّين الأفقيّين: $\delta H=\dfrac{g r^4}{8l^3}-\dfrac{(r\dot r)^2}{2l^2}$. في القطع الناقص $r^2=S+D\cos2\omega_0t$، حيث $S=\frac{a^2+b^2}2$ و$D=\frac{a^2-b^2}2$. فالمتوسّطان $\langle r^4\rangle=S^2+\frac12D^2$ و$\langle(r\dot r)^2\rangle=\frac12\omega_0^2D^2$. ومع $D^2=S^2-a^2b^2$ و$\ell_z=\omega_0ab$:
+\[\langle\delta H\rangle=\frac{\omega_0^2}{8l^2}\left(-\frac{S^2}2+\frac{3\ell_z^2}{2\omega_0^2}\right).\]
+وكما في المحاضرة العاشرة سرعة دوران القطع هي المشتقّة بالنسبة إلى الزخم الزاويّ $\ell_z$ مع ثبات الطاقة $\omega_0^2S$: $\dfrac{3\ell_z}{8l^2}=\dfrac38\omega_0\dfrac{ab}{l^2}$. وفي البرنامج يوافقها الحساب الكامل في حدود جزءين من مئة.
+\item في ساعتين ثمانية أرباع، فيبقى $0.9^8=0.43$ من السعة، وقد دار $23^\circ$. وفي المتاحف اليوم حلقة من مغناطيس كهربائيّ حول أعلى السلك تدفعه نحو الوسط في كلّ ذبذبة، وهي دفعة متماثلة حول المركز فلا تفضّل اتّجاهًا.
+\item الضوء يقطع المحيط في زمن $P/c$، ونقطة على المربّع تتقدّم في هذا الزمن. فرق الطول بين الطريقين $\Delta P=4A\Omega_\perp/c$، بمعادلة المساحة نفسها. والشعاع يأخذ التردّد الذي يكمل موجات صحيحة في المحيط، فيكون $\Delta f/f=\Delta P/P$ و$f=c/\lambda_0$. والرقم: $\Omega_\perp=\Omega\sin\lambda=5.5\times10^{-5}\ \mathrm{s^{-1}}$ و$A/P=1\ \mathrm m$، فيكون $\Delta f\approx350\ \mathrm{Hz}$، نغمة نسمعها.
+\end{enumerate}
+
+\section{البرامج}
+ملفّ \en{sim/foucault.py} يحسب كلّ رقم في هذه المحاضرة: القرص، وأربعة عشر بندولًا على كرة تدور، والسهم المحمول، والهواء حول ضغط منخفض، والحوض الهادئ، والنيوترون، والقطع الناقص، والكرة التي تسقط، والشحنة في مجال ضعيف. الأجسام تتحرّك بقانون نيوتن في محاور لا تدور، ولا يعرف البرنامج قوّة كوريوليس ولا الجيب ولا مساحة القبّعة إلّا عند المقارنة في آخر كلّ اختبار. والأشكال من \en{notes/figs.py}، والرسوم من \en{notes/sketch.tex}. وأمر واحد يصنع كلّ شيء: \en{python run\_all.py out}.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+دالّة لاغرانج & \en{Lagrangian} & دمشق، فيزياء\\
+طاقة الحركة & \en{kinetic energy} & الخطيب\\
+نيوترون & \en{neutron} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+طور & \en{phase} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مسار & \en{path} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+معادلة أويلر ولاغرانج & \en{Euler-Lagrange equation} & قريب منه: معادلة أويلر-لاغرانج (دمشق، رياضيّات)\\
+مبرهنة & \en{theorem} & ألكسو، فيزياء؛ ألكسو، رياضيّات\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+لاغرانجيّ & \en{Lagrangian} & العلم والتكنولوجيا، ج 2\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+قطع ناقص & \en{ellipse} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الزخم الزاويّ & \en{angular momentum} & ألكسو، رياضيّات؛ العراق، رياضيّات\\
+مخروط & \en{cone} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+احتكاك & \en{friction} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مدار & \en{orbit} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+المجال المغناطيسيّ & \en{magnetic field} & المعجم الكهرتقنيّ الدوليّ؛ ألكسو، كيمياء\\
+تأثير أهارونوف وبوم & \en{Aharonov-Bohm effect} & من الأبحاث\\
+رائد فضاء & \en{astronaut} & الخطيب؛ العلم والتكنولوجيا، ج 1\\
+بندول & \en{pendulum} & الخطيب؛ العراق، رياضيّات\\
+انحناء & \en{curvature} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+دوامة & \en{vortex} & دمشق، موادّ\\
+ضغط & \en{pressure} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مجال & \en{field} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+قوّة كوريوليس & \en{Coriolis force} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+القوّة الطاردة المركزيّة & \en{centrifugal force} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+النقل المتوازي & \en{parallel transport} & من الأبحاث\\
+خطّ العرض & \en{latitude} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+خطّ الاستواء & \en{equator} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+قبّعة كرويّة & \en{spherical cap} & دمشق، رياضيّات\\
+عدد روسبي & \en{Rossby number} & من الأبحاث\\
+مبرهنة لارمور & \en{Larmor's theorem} & العلم والتكنولوجيا، ج 2\\
+إعصار & \en{hurricane} & العلم والتكنولوجيا، ج 2\\
+ضغط منخفض & \en{low pressure} & الخطيب\\
+جيب & \en{sine} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بندول فوكو & \en{Foucault pendulum} & من الأبحاث\\
+طور بيري & \en{Berry phase} & من الأبحاث\\
+\end{longtable}\endgroup
+المعاجم: «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{sommeria2017} J. Sommeria, \emph{Foucault and the rotation of the Earth}, \href{https://doi.org/10.1016/j.crhy.2017.11.003}{C. R. Physique 18, 520 (2017)}.
+\bibitem{southpole} M. Town, R. Bird, A. Baker, the South Pole Foucault pendulum (2001), \href{https://www.southpolestation.com/trivia/00s/southpolefoucault.html}{southpolestation.com}.
+\bibitem{reich1832} F. Reich, \emph{Fallversuche \"uber die Umdrehung der Erde}, Freiberg (1832): 106 drops from 158.5 m, mean deviation 28.4 mm to the east.
+\bibitem{shapiro1962} A. H. Shapiro, \emph{Bath-tub vortex}, \href{https://doi.org/10.1038/1961080b0}{Nature 196, 1080 (1962)}.
+\bibitem{trefethen1965} L. M. Trefethen et al., \emph{The bath-tub vortex in the southern hemisphere}, \href{https://doi.org/10.1038/2071084a0}{Nature 207, 1084 (1965)}.
+\bibitem{werner1979} S. A. Werner, J.-L. Staudenmann, R. Colella, \emph{Effect of Earth's rotation on the quantum mechanical phase of the neutron}, \href{https://doi.org/10.1103/PhysRevLett.42.1103}{Phys. Rev. Lett. 42, 1103 (1979)}.
+\bibitem{schreiber2023} K. U. Schreiber et al., \emph{Variations in the Earth's rotation rate measured with a ring laser interferometer}, \href{https://doi.org/10.1038/s41566-023-01286-x}{Nature Photonics 17, 1054 (2023)}.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002), sections 4.10 and 5.9.
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976), section 39.
+\end{thebibliography}\end{english}\endgroup
+\end{document}

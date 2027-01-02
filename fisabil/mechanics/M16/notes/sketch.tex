@@ -1,0 +1,29 @@
+% sketch.tex: the three drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{R}{HTML}{B3262E}\definecolor{P}{HTML}{7A4FB5}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+\begin{document}
+% 1 the axes of the floor and the two forces
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[K!40] (0,0) circle (2.6); \draw[K!45,->] (0,0) -- (3.1,0) node[right,K!70] {$X$}; \draw[K!45,->] (0,0) -- (0,3.1) node[above,K!70] {$Y$};
+\begin{scope}[rotate=28] \draw[B,->] (0,0) -- (3.1,0) node[right,B] {$x$}; \draw[B,->] (0,0) -- (0,3.1) node[above,B] {$y$}; \end{scope}
+\draw[B] (1.0,0) arc (0:28:1.0); \node[B] at (14:1.35) {$\Omega t$};
+\coordinate (p) at (100:1.5); \draw[G,->,line width=1.5pt] (p) -- ++(150:1.25) node[left,G] {$\vec v$}; \draw[R,->,line width=1.5pt] (p) -- ++(60:1.15) node[above right,R] {$2m\,\vec v\times\vec\Omega$}; \draw[P,->,line width=1.5pt] (p) -- ++(100:.95) coordinate (w); \draw[P!50,line width=.5pt] (w) ++(.05,.1) -- (-.62,3.15) node[above,P] {$m\Omega^2\vec r$}; \fill[O] (p) circle (.13);
+\draw[O,->] (-70:2.9) arc (-70:-38:2.9); \node[O] at (-52:3.3) {$\vec\Omega$};
+\end{tikzpicture}
+% 2 the turning split in two at the latitude lambda
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[K!60] (0,0) circle (2.3); \draw[K!40,dashed] (-2.3,0) -- (2.3,0); \draw[O,->,line width=1.5pt] (0,2.3) -- (0,3.9) node[above,O] {$\vec\Omega$}; \draw[K!40,dashed] (0,-2.3) -- (0,2.3);
+\coordinate (p) at (48.85:2.3); \draw[B] (0,0) -- (p); \draw[B] (.7,0) arc (0:48.85:.7); \node[B] at (24:1.0) {$\lambda$};
+\draw[O,->,line width=1.5pt] (p) -- ++(0,1.6) coordinate (q); \draw[G,->,line width=1.5pt] (p) -- ++(48.85:1.2048) coordinate (u) node[right,G] {$\Omega\sin\lambda$}; \draw[P,->,line width=1.5pt] (p) -- ++(138.85:1.0529) coordinate (n); \node[P,anchor=east] at (-.15,2.95) (nl) {$\Omega\cos\lambda$}; \draw[P!50,line width=.5pt] (nl.east) -- ($(n)+(-.06,.04)$); \draw[K!40,dashed] (u) -- (q) -- (n); \fill[K] (p) circle (.06);
+\end{tikzpicture}
+% 3 the cone that touches the ball, and the cone laid flat
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[K!60] (0,0) circle (1.9); \coordinate (a) at (0,2.523); \draw[B,line width=1.3pt] (a) -- (48.85:1.9) -- ($(a)!1.22!(48.85:1.9)$); \draw[B,line width=1.3pt] (a) -- (131.15:1.9) -- ($(a)!1.22!(131.15:1.9)$); \draw[G] (48.85:1.9) arc (0:-180:1.2503 and .28); \draw[G,dashed] (48.85:1.9) arc (0:180:1.2503 and .28);
+\draw[K!50] (0,0) -- (48.85:1.9); \draw[K!50] (0,0) -- (1.9,0); \draw[K] (.55,0) arc (0:48.85:.55); \node at (24:.85) {$\lambda$}; \node[B] at (1.25,2.2) {$s$}; \node at (.55,.95) {$R$};
+\begin{scope}[shift={(6.3,.5)}] \draw[B,line width=1.3pt] (0,0) -- (90:2) arc (90:-181.1:2) -- cycle; \draw[G] (90:1.66) arc (90:-181.1:1.66); \draw[R,<->] (90:.8) arc (90:178.9:.8); \node[R] at (135:1.15) {$\alpha$}; \node[G] at (-45:1.25) {$s$};
+\foreach \t in {90,45,0,-45,-90,-135,-180} \draw[G,->,line width=1.1pt] (\t:1.66) -- ++(0,.5); \end{scope}
+\end{tikzpicture}
+\end{document}
