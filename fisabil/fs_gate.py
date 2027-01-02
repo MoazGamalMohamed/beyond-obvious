@@ -186,6 +186,17 @@ def hear_t(S, path):
     return out
 
 
+def first_word_alone(S, path, end, extra=0.03):
+    """phones of the line's first word heard ALONE (cut at its end, silence around it): inside the whole line the
+    listeners repair a clipped count word (Jan 2 2027, cadence listener: P043 L9 «تلاتة:» = "alamat")."""
+    import tempfile, numpy as np, soundfile as sf
+    a, sr = sf.read(path, dtype="float32"); a = a.mean(1) if a.ndim > 1 else a
+    z = np.zeros(int(0.3 * sr), "float32")
+    with tempfile.NamedTemporaryFile(suffix=".wav") as f:
+        sf.write(f.name, np.r_[z, a[:int((end + extra) * sr)], z], sr)
+        return hear_t(S, f.name)
+
+
 def _targets(words):
     T = []
     for wi, w in enumerate(words):

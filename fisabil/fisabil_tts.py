@@ -169,7 +169,10 @@ def ctx_spell(text):
         return m.group(1) + "وَلَا"
     # moaz Dec 16 20:39Z: «شوية هوا» = shuwayyit hawa (construct: the taa is heard); «شوية شوية» stays shuwayya
     # moaz Jan 1 20:08Z (F01): «شوية بشوية» = both ة said as h (shwayya b-shwayya), never t
-    text = re.sub(r"(?<![\u0621-\u064A])شوية(?=\s+(?![وب]?شوية)[\u0621-\u064A])", "شُوَيِّت", text)
+    # Jan 2 2027: only before a NOUN («شوية هوا»). «أحس شوية من أماكن», «كمان شوية مع…», «بعد شوية هتلاقيها» = shuwayya
+    text = re.sub(r"(?<![\u0621-\u064A])(?<!بعد )(?<!قبل )(?<!كمان )شوية(?=\s+(?![وب]?شوية)(?!(?:من|مع|في|على|عن|لحد|لغاية|عشان|لما|بس|"
+                  r"كمان|اللي|الأول|لكن|زي|إن|إنه|إنها|لو|صغيرين|صغيرة|بنفسجي)(?![\u0621-\u064A]))(?!ه[تنيا][\u0621-\u064A]{2})[\u0621-\u064A])",
+                  "شُوَيِّت", text)
     # moaz Dec 19 01:30Z (B15): past «خد» (he took) = «خَد» (FATHA on خ); «خُد» stays only for the imperative (take!)
     text = re.sub(r"(?<![\u0621-\u064A])((?:مين|هو|اللي|حد|ما|مين اللي)\s+)خد(?![\u0621-\u064A])", lambda m: m.group(1) + "خَد", text)
     # moaz Dec 17 (T003): «على بعد X» = distance, buʕd (damma on ب), not baʕd (after)

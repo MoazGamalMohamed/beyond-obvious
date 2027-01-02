@@ -172,7 +172,19 @@ def _hundred_head(tok, h, n):
     if not m.group(1) and "ِ" not in tok:
         return False
     nb = n[1:] if n.startswith("و") else n
-    return n not in _NUMW and nb not in _NUMW and n not in ("ألف", "ألفين", "مليون")  # «مية ألف» is in CONSTRUCT already
+    # Jan 2 2027: «تلتمية ألف كيلو», «أربعمية مليون» count thousands / millions = tultumiit alf, like any counted noun
+    return n not in _NUMW and nb not in _NUMW and n != "ألفين"
+
+
+# Jan 2 2027 («إنتي شايفة الشمس», «الناس محتاجة الملح» were voiced shayfit / miHtaagit): an active participle + its object
+# is never iḍāfa, the ة stays silent (shayfa sh-shams)
+PARTICIPLE = set("شايفة عايزة محتاجة فاكرة عارفة لابسة ماسكة شايلة واخدة سامعة حاطة راكبة فاهمة حافظة ناسية مستنية لاقية "
+                 "قادرة جايبة كاتبة مالية مغطية متغطية مصدقة حاسة ضاربة قافلة فاتحة سايبة رامية مخبية واكلة شاربة قارية دارسة "
+                 "داخلة خارجة طالعة نازلة رايحة جاية ماشية قاعدة واقفة نايمة".split())
+
+CONSTRUCT |= {  # Jan 2 2027, read through F01-F11: noun + its genitive, the ة is said as t
+    ("سنة", "تمنمية"), ("وسنة", "ألف"), ("حقنة", "تمرين"), ("مية", "بيت"), ("ناحية", "بحيرة"), ("ناحية", "مية"), ("ناحية", "نار"),
+}
 
 
 def construct_set(text):
@@ -183,7 +195,9 @@ def construct_set(text):
             out.add(i)
         elif (h, n) in CONSTRUCT or ((h, n) not in PLAIN and _possessed(n)):
             out.add(i)
-        elif (h, n) not in PLAIN and n.startswith("ال") and h not in NUMBERS:
+        elif h in ("بتاعة", "وبتاعة") and n not in FUNC and (h, n) not in PLAIN:
+            out.add(i)                              # «بتاعة X» = bitaaʕit X, always (Jan 2 2027: «بتاعة كل سنة», «بتاعة حد»)
+        elif (h, n) not in PLAIN and n.startswith("ال") and n not in FUNC and h not in NUMBERS and h.lstrip("وف") not in PARTICIPLE and h not in PARTICIPLE:
             out.add(i)                              # undecided pair (fs_make check refuses these): iḍāfa default
     return out
 

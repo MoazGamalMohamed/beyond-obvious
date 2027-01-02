@@ -251,6 +251,13 @@ def check(tok, tg, per, pause=False, after_word=False):
         q = [x.rstrip("0123456789")[:1] if len(x) == 2 and x[0] == x[1] else x for x in per if x not in VOW]
         if not any(x in FIN[b[-1]] for x in q[-2:]):
             out.append(f"{b}: final {b[-1]} before the pause not heard ({' '.join(per)})")
+    # Jan 2 2027 (cadence listener, P043 L9 «تلاتة:» heard "alamat", P084 L8 "tana"; the word listeners repair it inside the
+    # line): in the count word «تلاتة» the l is followed by a LONG aa and then by t/th (the listener's l/n mix-up is fine)
+    if re.fullmatch(r"[وف]?تلاتة", b) and not re.sub(r"[\u064B-\u0652]+$", "", tg).endswith("ت"):
+        k = next((i for i, x in enumerate(per) if i > 0 and x in ("l", "ll", "L", "n")), None)
+        c = None if k is None else next((x for x in per[k + 1:] if x not in VOW), None)
+        if k is None or k + 1 >= len(per) or per[k + 1] not in ("aa", "AA") or c not in ("t", "T", "tt", "TT", "^", "^^", "s", "d"):
+            out.append(f"{b}: not said in full ({' '.join(per)})")
     # Dec 21 (B16 «الصغيرة بتنمو» said «…رَتِ»): a word ending in ة that is NOT written as a construct (target ends in
     # a/ه, not ت) must not end in a t sound.
     if b.endswith("ة") and len(b) > 1 and b[-2] not in "طت" and not re.sub(r"[\u064B-\u0652]+$", "", tg).endswith("ت") and per and \

@@ -42,6 +42,11 @@ def rules(c, i, j):
         if n < len(per) and n < len(tg):
             bad += [r for r in W.check(t, tg[n], per[n], n in brk, n > 0 and (n - 1) not in brk)
                     if fs_second.confirmed(r, t, per, n, j.get("ipa"), j.get("heard"))]
+            b = FT.bare(t).strip("،,.؟!…:«»")
+            if b.endswith("ة") and re.sub("[\u064b-\u0652]", "", tg[n]).endswith("ت") and per[n]:      # construct: the taa is said
+                T = {"t", "tt", "T", "TT", "d", "dd"}
+                if not (set(per[n][-2:]) & T) and not (n + 1 < len(per) and per[n + 1] and per[n + 1][0] in T):
+                    bad.append(f"{b}: construct t missing ({' '.join(per[n])})")
     return bad
 
 

@@ -249,6 +249,12 @@ for i in idx:
                     r["bad"]=list(r["bad"])+[bt]; print("   word rule:",bt,_wp," ".join(_per[j]),flush=True)
                 for _c in _WR.shadda_soft(tg[j],_per[j]):       # unreliable letters / word-final: ranking only
                     hes=list(hes)+[(j,t,"shadda on %s not confirmed: %s"%(_c,bt))]
+            if j==0 and bt=="تلاتة" and 0 in brk and wv:       # a tip's number: heard alone it must still be whole
+                try:
+                    _iso=fs_gate.first_word_alone(S,p,wv[0][2])
+                    if any("not said in full" in _w for _w in _WR.check(t,tg[0],_iso,True,False)):
+                        r["bad"]=list(r["bad"])+[bt]; print("   number heard alone:"," ".join(_iso),flush=True)
+                except Exception as _e: print("   first word alone:",_e,flush=True)
             # moaz Dec 18 04:31Z (T003 v6 «بالظبط seems that you skipped the baa»): the phone listener writes the b of a
             # final «بْط» from habit; the AUDIO must show the b released (2 bursts after the last vowel: b, then the stop)
             if j<len(tg) and re.search(r"بْ[طتدكق]$",tg[j]) and len(wv)==len(toks):
