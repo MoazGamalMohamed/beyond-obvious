@@ -1,0 +1,318 @@
+% notes.tex: written notes of Lecture 6 of analytical mechanics (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، المحاضرة 6}}\fancyhead[L]{\small\textarabic{ما لا يلاحظه الفعل}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries ما لا يلاحظه الفعل}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، المحاضرة 6: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+في سنة 136 قبل الميلاد كتب فلكيّو بابل على لوح من الطين أنّ الشمس اختفت كلّها في النهار. نعيد حركة القمر إلى ذلك اليوم بالحساب، ونجعل الأرض تدور بسرعتها اليوم، فيقع ظلّ القمر على بعد نحو خمسة آلاف كيلومتر غرب بابل. الحساب صحيح واللوح صحيح. فالأرض نفسها كانت تدور أسرع. ومن جهة أخرى يبتعد القمر عنّا نحو أربعة سنتيمترات كلّ سنة. والذي يربط الأمرين مقدار ينتقل من الأرض إلى القمر ولا يتغيّر مجموعه. فلماذا لا يتغيّر؟ من أين تأتي قوانين الحفظ (\en{conservation laws})؟
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.1cm}>{\raggedleft\arraybackslash}p{5.9cm}>{\raggedleft\arraybackslash}p{4.2cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & كيف نعرف ما يبقى ثابتًا قبل الحلّ؟ & إحداثيّ غائب من اللاغرانجيّ، فزخمه ثابت & لماذا يغيب مع $r,\varphi$ ولا يغيب مع $x,y$؟\\
+2 & ما السبب الذي لا يتعلّق بالإحداثيّات؟ & التناظر: تغيير لا يلاحظه اللاغرانجيّ & ماذا يخرج من التناظر؟\\
+3 & ما المقدار المحفوظ؟ & $C=\sum_kp_kK_k$ (المبرهنة \ref{thm:noether}) & هل تعمل في مسائل جديدة؟\\
+4 & ماذا تعطي المبرهنة؟ & الزخم، وقانون نيوتن الثالث، والزخم الزاويّ، ومقدار اللولب & من أبطأ الأرض؟\\
+5 & ماذا عن الأرض والقمر؟ & اليوم يطول نحو $2\times10^{-3}\ \mathrm{s}$ كلّ قرن (المعادلة \ref{eq:day}) & ومتى تُحفظ الطاقة؟ (المحاضرة 7)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: الفعل، ومعادلة أويلر ولاغرانج، والإحداثيّات المعمّمة. النقطة فوق الرمز مشتقّة بالنسبة إلى الزمن.
+
+\section{الخطوة الأولى: الإحداثيّ الغائب}
+\want{أن نعرف ما الذي لا يتغيّر قبل أن نحلّ أيّ معادلة.}
+\subsection{قرصان على الجليد}
+قرصان كتلة كلّ منهما $m$ على جليد أملس، وبينهما نابض قسوته $k$ وطوله الطبيعيّ $r_0$. موضعاهما $x_1$ و$x_2$. نختار إحداثيّين (الشكل \ref{fig:pair}): موضع المنتصف والمسافة
+\begin{equation}X=\tfrac12(x_1+x_2),\qquad r=x_2-x_1 .\label{eq:Xr}\end{equation}
+إذن $x_1=X-r/2$ و$x_2=X+r/2$. نضع السرعتين في طاقة الحركة فتُمحى الحدود التي فيها $\dot X\dot r$:
+\begin{equation}L=m\,\dot X^2+\tfrac14m\,\dot r^2-\tfrac12k\,(r-r_0)^2 .\label{eq:Lpair}\end{equation}
+\fig{.5}{sketch1}{قرصان ونابض. الإحداثيّ $X$ موضع المنتصف، والإحداثيّ $r$ المسافة بين القرصين.}{fig:pair}
+تظهر $\dot X$ ولا تظهر $X$. فمعادلة أويلر ولاغرانج لها
+\begin{equation}\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot X}=\frac{\partial L}{\partial X}=0\qquad\Longrightarrow\qquad p_X=\frac{\partial L}{\partial\dot X}=2m\,\dot X=m\dot x_1+m\dot x_2=\text{ثابت}.\label{eq:pX}\end{equation}
+الإحداثيّ الذي تظهر سرعته في اللاغرانجيّ ولا يظهر هو يسمّى \textbf{إحداثيًّا دوريًّا} (\en{cyclic coordinate})، والمقدار $p_k=\partial L/\partial\dot q_k$ هو \textbf{الزخم المعمّم} (\en{generalized momentum}) للإحداثيّ $q_k$. فزخم كلّ إحداثيّ دوريّ ثابت.
+\mean{غياب $X$ يقول إنّ الجليد متشابه في كلّ مكان. لو نقلنا التجربة كلّها مترًا لما تغيّر فيها شيء.}
+
+\subsection{كوكب حول الشمس}
+كوكب كتلته $m$، والشمس ثابتة في نقطة الأصل. طاقة الجاذبيّة $U(r)$ تتعلّق بالبعد وحده:
+\begin{equation}L=\tfrac12m\left(\dot r^2+r^2\dot\varphi^2\right)-U(r).\label{eq:Lplanet}\end{equation}
+الغائب هو $\varphi$، وزخمه
+\begin{equation}\ell=\frac{\partial L}{\partial\dot\varphi}=m\,r^2\,\dot\varphi=\text{ثابت}.\label{eq:ell}\end{equation}
+هذا هو \textbf{الزخم الزاويّ} (\en{angular momentum}). وحين يصغر $r$ يكبر $\dot\varphi$: الكوكب القريب من الشمس أسرع، والراقصة على الجليد تضمّ ذراعيها فتدور أسرع ولا أحد يدفعها.
+
+\subsection{الإحداثيّ الغائب علامة وليس سببًا}
+نكتب المسألة نفسها بالإحداثيّين $x$ و$y$:
+\begin{equation}L=\tfrac12m\left(\dot x^2+\dot y^2\right)-U\!\left(\sqrt{x^2+y^2}\right).\label{eq:Lxy}\end{equation}
+لا أحد غائب. لكنّ الكوكب هو هو، وزخمه الزاويّ ثابت كما كان. فغياب حرف يتعلّق باختيارنا، والثبات لا يتعلّق به.
+\nextstep{نحتاج إلى سؤال نسأله للاغرانجيّ نفسه، وجوابه واحد في كلّ الإحداثيّات.}
+
+\section{الخطوة الثانية: ماذا لا يلاحظ اللاغرانجيّ؟}
+\want{تعريف للتناظر لا يتعلّق بالإحداثيّات.}
+كرة ملساء ومكعّب. نديرهما قليلًا ونحن مغمضو العيون. المكعّب يكشف الدوران، والكرة لا تكشفه. \textbf{التناظر} (\en{symmetry}) تغيير لا يلاحظه أحد. وفي الميكانيكا الذي نسأله هو اللاغرانجيّ، والذي نغيّره هو الحركة.
+
+ننقل كلّ نقطة من المسار بمقدار صغير:
+\begin{equation}q_k(t)\ \to\ q_k(t)+\varepsilon\,K_k(q),\label{eq:shift}\end{equation}
+حيث $\varepsilon$ عدد صغير، و$K_k$ \textbf{الإزاحة} (\en{shift}): سهم في كلّ نقطة يقول إلى أين ننقلها. والسرعة تتغيّر معها بمقدار $\varepsilon\,\dot K_k$. فتغيّر اللاغرانجيّ، مع إهمال $\varepsilon^2$، هو
+\begin{equation}\delta L=\varepsilon\sum_k\left[\frac{\partial L}{\partial q_k}\,K_k+\frac{\partial L}{\partial\dot q_k}\,\dot K_k\right].\label{eq:dL}\end{equation}
+نقول إنّ الانتقال \eqref{eq:shift} \textbf{تناظر مستمرّ} (\en{continuous symmetry}) للاغرانجيّ إذا كان $\delta L=0$ لكلّ حركة، الحقيقيّة وغيرها. والكلمة «مستمرّ» تعني أنّنا نستطيع أن نجعل $\varepsilon$ صغيرًا كما نريد.
+
+\textbf{مثال: الدوران.} دوران صغير بزاوية $\varepsilon$ ينقل النقطة $(x,y)$ في اتّجاه عموديّ على نصف القطر، وبمسافة $\varepsilon r$ (الشكل \ref{fig:turn}). فالإزاحة
+\begin{equation}K_x=-y,\qquad K_y=x .\label{eq:Krot}\end{equation}
+\fig{.42}{sketch2}{إزاحة الدوران. السهم عموديّ على نصف القطر، وطوله يكبر مع البعد. النقطة تنتقل بمقدار $\varepsilon\vec K$.}{fig:turn}
+نجرّبه على الكوكب \eqref{eq:Lxy}. التغيّر في مربّع السرعة $2\varepsilon(-\dot x\dot y+\dot y\dot x)=0$، والتغيّر في مربّع البعد $2\varepsilon(-xy+yx)=0$. كلّ سهم دار ولم يتغيّر طوله. إذن $\delta L=0$، ولم يلاحظ اللاغرانجيّ شيئًا، مع أنّ $x$ و$y$ حاضران.
+\mean{التناظر يقول: ليس في الفضاء حول الشمس اتّجاه خاصّ. والإحداثيّ الغائب هو الحالة السهلة التي تكون فيها $K$ عددًا ثابتًا لإحداثيّ واحد وصفرًا لغيره.}
+\nextstep{عندنا التناظر. فما الذي يبقى ثابتًا؟}
+
+\section{الخطوة الثالثة: مبرهنة نويثر}
+\want{أن يخرج من التناظر مقدار لا يتغيّر.}
+\subsection{الفكرة: تغيّر الفعل يأتي من الطرفين}
+نأخذ حركة حقيقيّة من $t_1$ إلى $t_2$، وننقلها كلّها بالتناظر (الشكل \ref{fig:ends}). نحسب تغيّر الفعل بطريقتين.
+\fig{.56}{sketch3}{الحركة الحقيقيّة $q(t)$ والحركة المنقولة $q(t)+\varepsilon K$. الطرفان تحرّكا أيضًا.}{fig:ends}
+
+\textbf{الأولى:} اللاغرانجيّ لم يلاحظ في أيّ لحظة، $\delta L=0$، فمجموعه لم يتغيّر: $\delta S=0$.
+
+\textbf{الثانية:} نكامل \eqref{eq:dL} بالتجزئة كما في المحاضرة الثانية:
+\begin{equation}\delta S=\varepsilon\int_{t_1}^{t_2}\sum_k\left[\frac{\partial L}{\partial q_k}-\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q_k}\right]K_k\,\dd t+\varepsilon\left[\sum_kp_k\,K_k\right]_{t_1}^{t_2}.\label{eq:dS}\end{equation}
+الحركة حقيقيّة، فالقوس داخل التكامل صفر بمعادلة أويلر ولاغرانج. لا يبقى إلّا الطرفان. والطريقتان تعطيان العدد نفسه، إذن $\sum_kp_kK_k$ عند $t_2$ يساوي قيمته عند $t_1$. واللحظتان أيّ لحظتين.
+
+\begin{thm}[مبرهنة نويثر، \en{Noether's theorem}]\label{thm:noether}
+ليكن $\delta L=\varepsilon\,\dd F/\dd t$ لكلّ حركة حين ننقلها بالإزاحة $\varepsilon K_k(q,t)$، حيث $F(q,t)$ دالّة معروفة. عندئذ يكون المقدار
+\begin{equation}C=\sum_kp_k\,K_k-F ,\qquad p_k=\frac{\partial L}{\partial\dot q_k},\label{eq:C}\end{equation}
+ثابتًا على كلّ حركة حقيقيّة. وإذا كان $\delta L=0$ فإنّ $F=0$ و$C=\sum_kp_kK_k$.
+\end{thm}
+\begin{proof}
+نشتقّ بالنسبة إلى الزمن على حركة حقيقيّة. معادلة أويلر ولاغرانج تقول $\dot p_k=\partial L/\partial q_k$، فيكون
+\[\frac{\dd}{\dd t}\sum_kp_kK_k=\sum_k\left[\frac{\partial L}{\partial q_k}\,K_k+\frac{\partial L}{\partial\dot q_k}\,\dot K_k\right]=\frac{\delta L}{\varepsilon}=\frac{\dd F}{\dd t}.\]
+التساوي الثاني هو \eqref{eq:dL}. إذن $\dd C/\dd t=0$.
+\end{proof}
+اسم $C$ \textbf{المقدار المحفوظ} (\en{conserved quantity}). والحالة $F\neq0$ نحتاج إليها للكرة الساقطة في القسم \ref{sec:fall}.
+
+\mean{ننظر إلى كرة تتحرّك على أرض مستوية في اتّجاه واحد. في هذا الاتّجاه لا ميل، فلا قوّة، فلا شيء يغيّر الزخم فيه. المبرهنة تقول الشيء نفسه لكلّ اتّجاه متشابه، حتّى لو كان هذا «الاتّجاه» دورانًا أو حركة لولبيّة.}
+
+\subsection{ماذا استعملنا، وماذا لم نستعمل؟}
+استعملنا أنّ للنظريّة فعلًا، وأنّ الحركة الحقيقيّة تجعله ساكنًا. لم نستعمل نابضًا ولا جاذبيّة ولا عدد الأجسام. لذلك تعمل المبرهنة في الكهرباء والضوء وفي ميكانيكا الكمّ أيضًا. وفي المقابل، إذا كانت في المسألة قوّة لا تدخل في $L$، كالاحتكاك، فالبرهان لا يشملها، وعلينا أن ننظر في كلّ حالة وحدها (القسم \ref{sec:third} والمحاضرة السابعة).
+
+\textbf{لماذا لا تعطينا المرآة شيئًا؟} صورة الحركة في المرآة تناظر أيضًا. لكن لا يوجد نصف مرآة، فلا توجد $\varepsilon$ صغيرة، والبرهان يبدأ بها. في الميكانيكا التي ندرسها هنا لا يعطي التناظر المتقطّع (\en{discrete symmetry}) مقدارًا من هذا النوع.
+
+\subsection{اختبار فكرة الطرفين}
+كرة كتلتها $1\ \mathrm{kg}$ في الهواء من لحظة إلى لحظة بعدها بمقدار $1.2\ \mathrm{s}$. البرنامج يجمع الفعل من صورة المسار مباشرة، ثمّ ينقل المسار كلّه ويجمع مرّة أخرى. نقارن $\delta S/\varepsilon$ بفرق $\sum_kp_kK_k$ بين الطرفين، والوزن يعمل إلى أسفل:
+\begin{center}\small\begin{tabular}{@{}lcc@{}}\toprule
+ننقل المسار & $\delta S/\varepsilon$ من الجمع & فرق الطرفين\\\midrule
+جانبًا & $0$ & $0$\\
+إلى أعلى & $-12.0$ & $-12.0$\\
+نديره حول نقطة الأصل & $-21.6$ & $-21.6$\\\bottomrule
+\end{tabular}\end{center}
+تغيّر الفعل يأتي من الطرفين وحدهما في الحالات الثلاث. والانتقال جانبًا وحده لا يلاحظه الوزن، فيكون الزخم الأفقيّ محفوظًا.
+
+\subsection{صاحبة المبرهنة}
+في سنة 1915 دعا دافيد هيلبرت وفيليكس كلاين عالمة الرياضيّات إيمي نويثر إلى غوتنغن، لتساعدهما في أسئلة الطاقة في نظريّة أينشتاين الجديدة. لم تسمح لها الجامعة بالتدريس باسمها حتّى سنة 1919، فأُعلنت محاضراتها باسم هيلبرت \cite{mactutor}. ونشرت المبرهنة سنة 1918 \cite{noether1918}.
+\nextstep{نجرّب المبرهنة على تناظرات نعرفها، ثمّ على تناظر لا نعرف قانونه.}
+
+\section{الخطوة الرابعة: نجرّب المبرهنة}
+\want{أن نحصل على المقادير المحفوظة من الأسئلة وحدها.}
+\subsection{ننقل كلّ الأجسام معًا: الزخم وقانون نيوتن الثالث}\label{sec:third}
+أجسام كتلها $m_i$ ومواضعها $\vec x_i$، والطاقة الكامنة تتعلّق بالمسافات بينها فقط. ننقلها كلّها بالمقدار نفسه في الاتّجاه $x$، فالإزاحة $K=1$ لكلّ إحداثيّ $x_i$ وصفر لغيره. المسافات لا تتغيّر ولا السرعات. إذن
+\begin{equation}C=\sum_ip_{i,x}=\sum_im_i\,\dot x_i=\text{ثابت}.\label{eq:P}\end{equation}
+والاتّجاهان الآخران مثله، فمجموع الزخوم كلّه محفوظ.
+
+لجسمين يكون $\dot{\vec p}_1+\dot{\vec p}_2=0$، أي $\vec F_1=-\vec F_2$. هذا قانون نيوتن الثالث.
+\mean{القوّتان متساويتان ومتعاكستان لأنّ المكان متشابه. لو زادت إحداهما على الأخرى لتحرّك الجسمان وحدهما نحو مكان يفضّله الفضاء.}
+
+\textbf{اختبار.} قرصان كتلة كلّ منهما $1\ \mathrm{kg}$ ونابض يحتكّ من داخله. قوّة الاحتكاك لا تدخل في $L$، لكنّها تعمل على امتداد الخطّ بين القرصين وتتعلّق بسرعة أحدهما بالنسبة إلى الآخر، فهي أيضًا متساوية ومتعاكسة. في الشكل \ref{fig:pucks} تنقص الطاقة إلى نصفها تقريبًا، والمجموع $1.6\ \mathrm{kg\,m/s}$ لا يتغيّر.
+\fig{.6}{pucks}{قرصان ونابض يحتكّ من داخله، بقانون نيوتن وحده. (a) زخم كلّ قرص $p_1$ و$p_2$ يتغيّر، والمجموع ثابت. (b) الطاقة $E$ تنقص.}{fig:pucks}
+
+\subsection{ندير كلّ الأجسام معًا: الزخم الزاويّ}
+الطاقة الكامنة تتعلّق بالمسافات فقط، فالدوران حول أيّ محور تناظر. نأخذ المحور $z$ والإزاحة \eqref{eq:Krot} لكلّ جسم:
+\begin{equation}C=\sum_i\left(x_i\,p_{i,y}-y_i\,p_{i,x}\right)=\text{ثابت}.\label{eq:Lz}\end{equation}
+للكوكب وحده $C=xp_y-yp_x$، وهو نفسه $mr^2\dot\varphi$ من \eqref{eq:ell} (المسألة 2). خرج بالإحداثيّين $x$ و$y$ من دون إحداثيّ غائب. والمحور أيّ محور، فنحصل على ثلاثة مقادير هي مركّبات المتّجه $\vec\ell=\sum_i\vec x_i\times\vec p_i$.
+
+\subsection{كرة في الهواء: تناظر بمعنى أوسع}\label{sec:fall}
+$L=\tfrac12m(\dot x^2+\dot y^2)-mgy$، والارتفاع $y$. إذا نقلنا الكرة أفقيًّا لم يلاحظ الوزن، فيكون $p_x$ محفوظًا. وإذا رفعناها بمقدار $\varepsilon$ نقص اللاغرانجيّ:
+\[\delta L=-\varepsilon\,mg=\varepsilon\,\frac{\dd}{\dd t}(-mg\,t).\]
+العدد الثابت لا يغيّر معادلات الحركة، فالكرة تسقط من أيّ ارتفاع كما تسقط من غيره. وهذه هي الحالة $F=-mgt$ في المبرهنة \ref{thm:noether}:
+\begin{equation}C=p_y+m\,g\,t=\text{ثابت}.\label{eq:fall}\end{equation}
+\mean{الزخم الرأسيّ ينقص كلّ ثانية بمقدار الوزن: $\dot p_y=-mg$. خرج قانون نيوتن من سؤال عن التناظر.}
+
+\subsection{اللولب: مقدار لم نكن نعرفه}
+جسيم كتلته $m$ يتحرّك حول لولب يجذبه. ليكن محور اللولب $z$، وليرتفع السلك بمقدار $c$ كلّما دار زاوية مقدارها $1\ \mathrm{rad}$. نسمّي $c$ \textbf{خطوة اللولب}. إذا رفعنا الجسيم لاحظ اللولب، وإذا أدرناه لاحظ أيضًا. فلا $p_z$ محفوظ ولا $\ell$. لكن إذا أدرناه بزاوية $\varepsilon$ ورفعناه في الوقت نفسه بمقدار $c\,\varepsilon$، كما يتحرّك البرغيّ في الخشب، انطبق اللولب على نفسه. فالإزاحة
+\begin{equation}K_x=-y,\qquad K_y=x,\qquad K_z=c ,\label{eq:Kscrew}\end{equation}
+والمقدار المحفوظ
+\begin{equation}C=x\,p_y-y\,p_x+c\,p_z=\ell+c\,p_z .\label{eq:screw}\end{equation}
+\textbf{اختبار.} البرنامج يجمع قوّة الجذب من قطع السلك الصغيرة واحدة واحدة، ويتبع قانون نيوتن. لا يعرف \eqref{eq:screw}. في الشكل \ref{fig:screw} يتغيّر $\ell$ ويتغيّر $c\,p_z$، والمجموع خطّ مستقيم.
+\fig{.6}{screw}{جسيم قرب لولب يجذبه، بقانون نيوتن وحده. الكتلة 1، ونصف قطر اللولب 1، والخطوة $c=0.35$. الزخم الزاويّ $\ell$ والحدّ $c\,p_z$ يتغيّران، ومجموعهما ثابت.}{fig:screw}
+\mean{لم يكن عندنا قانون لهذا المقدار. سألنا ما الذي لا يلاحظه اللولب، فأخبرتنا المبرهنة ماذا نجمع.}
+
+\subsection{ملخّص: من التناظر إلى المقدار المحفوظ}
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{4.9cm}>{\raggedleft\arraybackslash}p{4.3cm}>{\raggedleft\arraybackslash}p{5.2cm}@{}}\toprule
+ما لا يلاحظه اللاغرانجيّ & الإزاحة & المقدار المحفوظ\\\midrule
+ننقل كلّ الأجسام في الاتّجاه $x$ & $K_{x_i}=1$ & مجموع الزخوم $\sum_ip_{i,x}$\\
+ندير كلّ الأجسام حول $z$ & $K_{x_i}=-y_i$، $K_{y_i}=x_i$ & الزخم الزاويّ $\sum_i(x_ip_{i,y}-y_ip_{i,x})$\\
+ندور ونصعد مع اللولب & المعادلة \eqref{eq:Kscrew} & $\ell+c\,p_z$\\
+ننتقل في الزمن & المحاضرة السابعة & الطاقة، بشروط نراها هناك\\\bottomrule
+\end{tabular}\end{center}
+\nextstep{نعود إلى لوح بابل.}
+
+\section{الخطوة الخامسة: من أبطأ الأرض؟}
+\want{أن نحسب من ابتعاد القمر كم يطول اليوم.}
+\subsection{نصيبان ومجموع واحد}
+الأرض والقمر وحدهما في الفضاء تقريبًا. ندير كلّ ذرّاتهما معًا فلا يلاحظ شيء، فمجموع الزخم الزاويّ محفوظ:
+\begin{equation}\ell_1+\ell_2=C,\qquad\ell_1=I\,\Omega,\qquad\ell_2=\mu\,a^2\dot\varphi .\label{eq:two}\end{equation}
+$\Omega=7.3\times10^{-5}\ \mathrm{rad/s}$ سرعة دوران الأرض حول نفسها، و$I=8.0\times10^{37}\ \mathrm{kg\,m^2}$ عزم قصورها الذاتيّ. و$a=3.84\times10^8\ \mathrm{m}$ بعد القمر، و$\dot\varphi$ سرعته الزاويّة. والكتلة $\mu=Mm/(M+m)$، حيث $M$ كتلة الأرض و$m$ كتلة القمر، تأتي من أنّ الجسمين يدوران حول مركز كتلتهما. أهملنا ميل محور الأرض على المدار، ودوران القمر حول نفسه لأنّه صغير جدًّا.
+
+على مدار دائريّ تعادل الجاذبيّة الحدّ الطارد المركزيّ: $\mu a\dot\varphi^2=GMm/a^2$. إذن
+\begin{equation}a^3\dot\varphi^2=G(M+m),\qquad\ell_2=\mu\sqrt{G(M+m)\,a}\ .\label{eq:orbit}\end{equation}
+العددان
+\[\ell_1=5.9\times10^{33}\ \mathrm{J\,s},\qquad\ell_2=2.9\times10^{34}\ \mathrm{J\,s}.\]
+القمر أصغر من الأرض كثيرًا، لكنّه بعيد، فنصيبه نحو خمسة أمثال نصيبها.
+
+\subsection{كيف ينتقل الزخم الزاويّ؟}
+جاذبيّة القمر أقوى على الماء القريب منه وأضعف على الماء البعيد، فيرتفع الماء في الجهتين. هذا هو \textbf{المدّ} (\en{tide}). والأرض تدور أسرع من القمر، والماء يحتكّ بها، فتحمل الانتفاخ معها إلى الأمام (الشكل \ref{fig:tide}). فيشدّ القمر الانتفاخ القريب إلى الخلف وتبطئ الأرض. والانتفاخ يشدّ القمر إلى الأمام فيكسب زخمًا زاويًّا، ومن \eqref{eq:orbit} يكبر $a$.
+\fig{.62}{sketch4}{الأرض والمدّ والقمر من فوق القطب الشماليّ، والأحجام ليست على مقياس واحد. الانتفاخ يسبق القمر، والقوّتان بينهما متساويتان ومتعاكستان.}{fig:tide}
+القمر الأبعد أبطأ في مداره، مع أنّ الانتفاخ يشدّه إلى الأمام. فالشغل الذي يأخذه يذهب إلى الصعود بعيدًا عن الأرض.
+
+\textbf{والاحتكاك؟} الماء يحتكّ بقاع البحار، وجزء من الطاقة يصير حرارة. لكنّ الاحتكاك قوى بين ذرّات، وهي أيضًا لا تعرف اتّجاهًا خاصًّا. فما تخسره ذرّة تكسبه الأخرى. الطاقة تختبئ في حركة الذرّات العشوائيّة، والزخم الزاويّ لا مكان يختبئ فيه.
+
+\subsection{عالم صغير في الحاسوب}
+كوكب من 28 كتلة بينها نوابض تحتكّ، وقمر كتلته $0.3$ من كتلة الكوكب. كلّ قوّة تعمل على امتداد الخطّ بين جسمين، والبرنامج لا يعرف قانون حفظ. جعلنا الكوكب ليّنًا والقمر قريبًا لنرى في 60 شهرًا ما يحتاج في الحقيقة إلى مليارات السنين. النتيجة في الشكل \ref{fig:world}: الكوكب يبطئ، والقمر يبتعد، والطاقة تنقص، ومجموع الزخم الزاويّ ثابت.
+\fig{.6}{world}{العالم الصغير. (a) نصيب دوران الكوكب $\ell_1$ ونصيب المدار $\ell_2$ والمجموع، بوحدات البرنامج. (b) البعد $a$ والطاقة $E$ مقسومين على قيمتيهما في البداية. الطاقة تهبط بسرعة في اللحظات الأولى لأنّ الكوكب يتمدّد حين يبدأ الدوران. والبعد يهتزّ لأنّ المدار ليس دائرة تامّة.}{fig:world}
+
+\subsection{الأرض الحقيقيّة}
+أشعّة الليزر التي تعود من المرايا على القمر تقول إنّ $\dot a=3.8\times10^{-2}\ \mathrm{m}$ كلّ سنة \cite{williams2016}. من \eqref{eq:orbit}، $\ell_2$ يتناسب مع $\sqrt a$، فيكسب المدار كلّ سنة
+\begin{equation}\dot\ell_2=\frac{\dot a}{2a}\,\ell_2\approx1.4\times10^{24}\ \mathrm{J\,s}.\label{eq:gain}\end{equation}
+وهذا ما تخسره الأرض: $I\dot\Omega=-\dot\ell_2$. وطول اليوم $T=2\pi/\Omega$، فيكون $\dot T/T=-\dot\Omega/\Omega=\dot\ell_2/\ell_1$. في قرن واحد
+\begin{equation}\Delta T=8.64\times10^4\ \mathrm{s}\times\frac{1.4\times10^{26}}{5.9\times10^{33}}\approx2\times10^{-3}\ \mathrm{s}.\label{eq:day}\end{equation}
+حسبنا نصيب القمر وحده. والشمس ترفع مدًّا أصغر، فيصير المتوقّع من المدّين معًا $2.3\times10^{-3}\ \mathrm{s}$ كلّ قرن \cite{stephenson2016}.
+
+\textbf{كيف يصير هذا ثلاث ساعات؟} إذا زاد طول اليوم بانتظام بمقدار $\beta$ كلّ قرن، فبعد $n$ قرن يتأخّر كلّ يوم $\beta n$. ونجمع على $36525$ يومًا في كلّ قرن:
+\begin{equation}\text{التأخّر}=\tfrac12\,\beta\,n^2\times36525 .\label{eq:late}\end{equation}
+المرجع هو يوم القرن التاسع عشر، فمن سنة 136 قبل الميلاد نحو $19.5$ قرنًا. ومع القيمة المقيسة $\beta=1.8\times10^{-3}\ \mathrm{s}$ يخرج نحو $3.5$ ساعة. في هذه المدّة تدور الأرض نحو $50^\circ$، وهي عند خطّ عرض بابل نحو خمسة آلاف كيلومتر. هذا هو مكان الظلّ في أوّل المحاضرة.
+
+\subsection{القياس من الكسوفات، والفرق الباقي}
+جمع ستيفنسون وموريسون وهوهنكيرك الكسوفات القديمة من بابل والصين واليونان ومن كتب الفلكيّين العرب، ووجدوا أنّ اليوم يطول $(1.78\pm0.03)\times10^{-3}\ \mathrm{s}$ كلّ قرن \cite{stephenson2016}. وهذا أقلّ من $2.3\times10^{-3}\ \mathrm{s}$. فشيء يسرّع الأرض قليلًا.
+
+أكبر سبب هو الجليد القديم. كان يضغط على أرض الشمال، وذاب قبل آلاف السنين، والأرض هناك ما زالت ترتفع (\en{post-glacial rebound}). فتقترب كتلة من المحور، وينقص $I$، ويكبر $\Omega$. الأرض تضمّ ذراعيها. وتأثير هذا الارتفاع نقيسه من حركة الأقمار الصناعيّة أيضًا.
+
+\subsection{إلى متى؟}
+ينتقل الزخم الزاويّ ما دام الانتفاخ يسبق القمر، أي ما دام اليوم أقصر من الشهر. وحين يتساويان، $\Omega=\dot\varphi$، يقف المدّ تحت القمر وينتهي الانتقال. نحسب هذا اليوم في المسألة 6. والكوكب القزم بلوتو وقمره شارون وصلا إلى هذه الحالة: كلّ منهما يرى وجهًا واحدًا من الآخر.
+
+\section{أين نستعمل هذا؟}
+\textbf{مقراب هابل.} ليس حوله في الفضاء ما يدفعه. فيدير عجلة في داخله، والمجموع صفر، فيدور هو في الاتّجاه الآخر. يقف حين تقف العجلة، ولا يستهلك وقودًا (المسألة 4).
+
+\textbf{في كلّ مسألة جديدة} نسأل قبل الحساب: ما الذي لا يلاحظه ما حول الجسم؟ كلّ جواب يعطينا معادلة محلولة من أوّلها، أي معادلة من الدرجة الأولى بدلًا من الثانية.
+
+\textbf{في الفيزياء الحديثة} صار الطريق معكوسًا. نقيس ما يبقى محفوظًا، ونستنتج منه التناظر، ثمّ نكتب الفعل الذي له هذا التناظر.
+
+\section{مسائل}
+\begin{enumerate}
+\item \textbf{ماذا يبقى؟} جسيم يجذبه جسم ثابت. ما المقادير المحفوظة، من مركّبات $\vec p$ و$\vec\ell$، إذا كان الجسم: (أ) صفيحة مستوية لا نهاية لها؟ (ب) سلكًا مستقيمًا لا نهاية له؟ (ج) كرتين متباعدتين؟ (د) حلقة رقيقة؟
+\item \textbf{الجواب نفسه.} برهن أنّ $xp_y-yp_x=mr^2\dot\varphi$. ثمّ برهن أنّ قيمة $\sum_kp_kK_k$ لا تتغيّر إذا وصفنا التناظر نفسه بأيّ إحداثيّات أخرى.
+\item \textbf{قطار يسير بسرعة ثابتة.} أجسام طاقتها الكامنة تتعلّق بالمسافات فقط. ننظر إليها من قطار، فتنتقل كلّها بمقدار $\varepsilon t$. استعمل المبرهنة \ref{thm:noether} لتجد المقدار المحفوظ. ما معناه؟
+\item \textbf{العجلة داخل المقراب.} عزم قصور المقراب $8\times10^4\ \mathrm{kg\,m^2}$، وعزم قصور العجلة $0.8\ \mathrm{kg\,m^2}$، والاثنان ساكنان. نريد أن يدور المقراب $90^\circ$ في ربع ساعة. كم دورة في الدقيقة يجب أن تدور العجلة؟
+\item \textbf{جليد القطبين.} يذوب جليد قريب من القطبين، ويرتفع ماء البحار في كلّ مكان مترًا واحدًا. كم يطول اليوم؟ مساحة البحار $3.6\times10^{14}\ \mathrm{m^2}$، ونصف قطر الأرض $6.4\times10^6\ \mathrm{m}$. أهمل اليابسة وانحناء الأرض تحت الحمل.
+\item \textbf{اليوم الأخير.} استعمل \eqref{eq:two} و\eqref{eq:orbit} لتجد بعد القمر وطول اليوم حين يتساوى اليوم والشهر. أهمل الشمس. $G=6.67\times10^{-11}$، و$M=5.97\times10^{24}\ \mathrm{kg}$، و$m=7.35\times10^{22}\ \mathrm{kg}$.
+\item \textbf{بالحاسوب.} استعمل الدالّة \en{\texttt{rk4}} من \en{\texttt{sim/noether.py}} لجسيم كتلته 1 في مستوٍ، طاقته $U=\tfrac12(x^2+b\,y^2)$. احسب أكبر تغيّر في $\ell$ حين $b=1$ وحين $b=1.2$. فسّر النتيجة.
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}
+\item (أ) الصفيحة في المستوي $xy$ لا تلاحظ الانتقال في $x$ و$y$ ولا الدوران حول $z$: المحفوظ $p_x$ و$p_y$ و$\ell_z$. (ب) السلك على المحور $z$: المحفوظ $p_z$ و$\ell_z$. (ج) الكرتان على المحور $z$: لا يبقى إلّا الدوران حول الخطّ الواصل بينهما، فالمحفوظ $\ell_z$. (د) الحلقة في المستوي $xy$ ومركزها على $z$: $\ell_z$ وحده أيضًا.
+\item نضع $x=r\cos\varphi$ و$y=r\sin\varphi$. ثمّ $x\dot y-y\dot x=r^2\dot\varphi(\cos^2\varphi+\sin^2\varphi)$، لأنّ حدّي $\dot r$ يُمحيان. وفي الحالة العامّة لتكن $Q_j(q)$ إحداثيّات أخرى. من المحاضرة الثالثة $\partial\dot Q_j/\partial\dot q_k=\partial Q_j/\partial q_k$. فيكون
+\[p_k=\sum_jP_j\,\frac{\partial Q_j}{\partial q_k},\qquad\sum_kp_kK_k=\sum_jP_j\sum_k\frac{\partial Q_j}{\partial q_k}\,K_k=\sum_jP_j\,K'_j .\]
+والمجموع الداخليّ هو الإزاحة نفسها بالإحداثيّات الجديدة.
+\item الإزاحة $K=t$ لكلّ $x_i$، والسرعة تزيد $\varepsilon$. المسافات لا تتغيّر، فيكون $\delta L=\varepsilon\sum_im_i\dot x_i=\varepsilon\,\dd F/\dd t$ مع $F=\sum_im_ix_i$. إذن
+\[C=t\sum_ip_{i,x}-\sum_im_ix_i=\text{ثابت}.\]
+نقسم على الكتلة كلّها: موضع مركز الكتلة يساوي سرعته في الزمن مع عدد ثابت. مركز الكتلة يسير في خطّ مستقيم بسرعة ثابتة، مهما كانت القوى بين الأجسام.
+\item سرعة المقراب $\dfrac{\pi/2}{900\ \mathrm{s}}=1.7\times10^{-3}\ \mathrm{rad/s}$، وزخمه الزاويّ $1.4\times10^2\ \mathrm{J\,s}$. المجموع صفر، فللعجلة المقدار نفسه في الاتّجاه الآخر: $1.4\times10^2/0.8\approx1.7\times10^2\ \mathrm{rad/s}$، أي نحو $1.7\times10^3$ دورة في الدقيقة. وحين نوقف العجلة يقف المقراب.
+\item كتلة الماء $3.6\times10^{17}\ \mathrm{kg}$. كانت قريبة من المحور فلا تزيد $I$، وصارت قشرة كرويّة رقيقة عزم قصورها $\tfrac23mR^2=\tfrac23\times3.6\times10^{17}\times(6.4\times10^6)^2\approx9.8\times10^{30}\ \mathrm{kg\,m^2}$. الزخم الزاويّ $I\Omega$ ثابت، فيكون
+\[\frac{\Delta T}{T}=\frac{\Delta I}{I}=1.2\times10^{-7},\qquad\Delta T\approx1\times10^{-2}\ \mathrm{s}.\]
+هذا أكبر من أثر المدّ في خمسة قرون. لذلك نستطيع أن نرى ذوبان الجليد في طول اليوم.
+\item حين يتساويان $\Omega=\dot\varphi=\sqrt{G(M+m)/a^3}$. ومجموع الزخم الزاويّ هو مجموع اليوم $C=3.4\times10^{34}\ \mathrm{J\,s}$:
+\[I\,\sqrt{\frac{G(M+m)}{a^3}}+\mu\sqrt{G(M+m)\,a}=C .\]
+الحدّ الأوّل صغير. نهمله أوّلًا فنجد $a\approx5.6\times10^8\ \mathrm{m}$. ثمّ نعوّض هذه القيمة فيه ونعيد الحساب مرّة أو مرّتين: $a\approx5.5\times10^8\ \mathrm{m}$، أي $1.4$ من البعد الحاليّ. واليوم والشهر عندئذ نحو $47$ من أيّامنا. وللمعادلة حلّ ثانٍ قريب جدًّا من الأرض، لا يصل إليه قمر يبتعد. ولن تصل الأرض إلى ذلك اليوم قبل أن تتغيّر الشمس.
+\item \quad
+\begin{english}\begin{lstlisting}
+for b in (1., 1.2):
+    f = lambda s: np.array([s[2], s[3], -s[0], -b * s[1]])
+    x, y, u, v = rk4(f, np.array([1., 0, 0, .6]), .01, 4000).T
+    print(b, np.ptp(x * v - y * u))          # 3e-11, then 1.2
+\end{lstlisting}\end{english}
+حين $b=1$ تتعلّق الطاقة الكامنة بالبعد وحده، فالدوران تناظر و$\ell$ ثابت. وحين $b=1.2$ يصير في المستوي اتّجاه خاصّ، فيلاحظ اللاغرانجيّ الدوران، ويتغيّر $\ell$.
+\end{enumerate}
+
+\section{البرامج}
+\begin{itemize}
+\item \en{\texttt{sim/noether.py}}: القرصان، والكوكب، واللولب، والعالم الصغير، واختبار الطرفين، وأرقام الأرض والقمر. لا أحد يقول للبرنامج ما الذي يبقى ثابتًا. والأسطر الأخيرة من كلّ جزء تقيس التغيّر.
+\item \en{\texttt{notes/figs.py}}: الأشكال.
+\end{itemize}
+قلب برنامج القرصين هذان السطران. القوّة واحدة، وتعمل على القرصين بإشارتين متعاكستين:
+\begin{english}\begin{lstlisting}
+F = k * (x2 - x1 - l0) + c * (v2 - v1)      # spring, and friction inside it
+return np.array([v1, v2, F / m, -F / m])
+\end{lstlisting}\end{english}
+والأمر \en{\texttt{python run\_all.py out}} يعيد كلّ الأرقام والأشكال وهذا الملفّ من البداية.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+فعل & \en{action} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+طاقة الحركة & \en{kinetic energy} & الخطيب\\
+شغل & \en{work} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مسار & \en{path} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+قانون الحفظ & \en{conservation law} & العلم والتكنولوجيا، ج 1\\
+معادلة أويلر ولاغرانج & \en{Euler-Lagrange equation} & قريب منه: معادلة أويلر-لاغرانج (دمشق، رياضيّات)\\
+مبرهنة & \en{theorem} & ألكسو، فيزياء؛ ألكسو، رياضيّات\\
+مشتقّة & \en{derivative} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+لاغرانجيّ & \en{Lagrangian} & العلم والتكنولوجيا، ج 2\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+الزخم المعمّم & \en{generalized momentum} & قريب منه: اندفاع معمَّم (دمشق، فيزياء)\\
+الزخم الزاويّ & \en{angular momentum} & ألكسو، رياضيّات؛ العراق، رياضيّات\\
+تناظر & \en{symmetry} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+إحداثيّ دوريّ & \en{cyclic coordinate} & العلم والتكنولوجيا، ج 1\\
+مبرهنة نويثر & \en{Noether's theorem} & من الأبحاث\\
+مقدار محفوظ & \en{conserved quantity} & من الأبحاث\\
+تناظر مستمرّ & \en{continuous symmetry} & من الأبحاث\\
+التناظر المتقطّع & \en{discrete symmetry} & من الأبحاث\\
+المدّ & \en{tide} & قريب منه: مدّ وجزر (دمشق، فيزياء)\\
+كسوف & \en{eclipse} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ارتفاع الأرض بعد ذوبان الجليد & \en{post-glacial rebound} & من الأبحاث\\
+الإزاحة & \en{shift} & دمشق، فيزياء؛ الخطيب\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{noether1918} E. Noether, \emph{Invariante Variationsprobleme}, Nachr. Ges. Wiss. G\"ottingen, Math.-Phys. Kl., 235 (1918). English translation by M. A. Tavel: \href{https://arxiv.org/abs/physics/0503066}{arXiv:physics/0503066}.
+\bibitem{stephenson2016} F. R. Stephenson, L. V. Morrison, C. Y. Hohenkerk, \emph{Measurement of the Earth's rotation: 720 BC to AD 2015}, \href{https://doi.org/10.1098/rspa.2016.0404}{Proc. R. Soc. A 472, 20160404 (2016)}.
+\bibitem{williams2016} J. G. Williams, D. H. Boggs, \emph{Secular tidal changes in lunar orbit and Earth rotation}, \href{https://doi.org/10.1007/s10569-016-9702-3}{Celest. Mech. Dyn. Astron. 126, 89 (2016)}.
+\bibitem{mactutor} J. J. O'Connor, E. F. Robertson, \emph{Emmy Amalie Noether}, \href{https://mathshistory.st-andrews.ac.uk/Biographies/Noether_Emmy/}{MacTutor, University of St Andrews}.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002).
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976).
+\bibitem{taylor} J. R. Taylor, \emph{Classical Mechanics}, University Science Books (2005).
+\end{thebibliography}\end{english}\endgroup
+\end{document}

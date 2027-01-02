@@ -1,0 +1,30 @@
+% sketch.tex: the four drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{7A4FB5}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+\begin{document}
+% 1 two pucks on ice
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[K!60] (-.4,0) -- (7.4,0); \draw[line width=1.1pt,K!75,decorate,decoration={coil,aspect=0,amplitude=3.5pt,segment length=7pt}] (2.3,.3) -- (5.3,.3); \foreach \x in {1.9,5.7} \draw[line width=1.2pt,fill=B!18] (\x-.45,0) rectangle (\x+.45,.6); \node at (1.9,.3) {$m$}; \node at (5.7,.3) {$m$};
+\draw[<->,G,line width=1.1pt] (1.9,1.15) -- (5.7,1.15) node[midway,above] {$r$}; \draw[dashed,K!60] (3.8,-.75) -- (3.8,.95); \draw[->,O,line width=1.2pt] (-.4,-.6) -- (3.8,-.6) node[midway,below] {$X$}; \draw (-.4,-.75) -- (-.4,-.1);
+\end{tikzpicture}
+% 2 the shift of a rotation
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[->] (-.5,0) -- (4.5,0) node[right] {$x$}; \draw[->] (0,-.5) -- (0,3.9) node[above] {$y$}; \draw[B,line width=1.3pt] (0,0) -- (28:3.8) node[midway,below right=-2pt] {$r$}; \draw[B,dashed,line width=1.1pt] (0,0) -- (48:3.8);
+\draw[G] (28:1.15) arc[start angle=28,end angle=48,radius=1.15]; \node[G] at (38:1.45) {$\varepsilon$}; \draw[K!45] (28:3.8) arc[start angle=28,end angle=62,radius=3.8]; \draw[->,O,line width=1.5pt] (28:3.8) -- ++(118:1.9) node[above right=-1pt] {$\vec K=(-y,\,x)$}; \fill (28:3.8) circle (2.6pt) node[right=3pt] {$(x,y)$}; \fill (0,0) circle (2pt);
+\end{tikzpicture}
+% 3 the real path and the shifted path
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[->] (-.2,0) -- (7.2,0) node[right] {$t$}; \draw[->] (0,-.2) -- (0,3.9) node[above] {$q$}; \draw[B,line width=1.5pt] (1.2,1) .. controls (2.6,3.1) and (4,.6) .. (6,2.1) node[pos=.55,below=3pt] {$q(t)$}; \draw[O,line width=1.5pt,dashed] (1.2,1.9) .. controls (2.6,4.1) and (4,1.6) .. (6,3.2) node[pos=.55,above=4pt] {$q(t)+\varepsilon K$};
+\draw[->,G,line width=1.5pt] (1.2,1) -- (1.2,1.84) node[midway,left] {$\varepsilon K$}; \draw[->,G,line width=1.5pt] (6,2.1) -- (6,3.14) node[midway,right] {$\varepsilon K$}; \foreach \x/\l/\h in {1.2/1/1,6/2/2.1} {\draw[dashed,K!55] (\x,0) -- (\x,\h); \node[below] at (\x,0) {$t_\l$};} \fill (1.2,1) circle (2.2pt); \fill (6,2.1) circle (2.2pt);
+\end{tikzpicture}
+% 4 the tide, seen from above the north pole
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[rotate=28] \draw[B,line width=1.1pt,fill=B!15] (0,0) ellipse[x radius=1.75,y radius=1.28]; \coordinate (T) at (1.75,0); \coordinate (T2) at (-1.75,0); \end{scope} \draw[line width=1.1pt,fill=G!18] (0,0) circle (1.2); \draw[->,B,line width=1.3pt] (200:.75) arc[start angle=200,end angle=430,radius=.75] node[left=3pt] {$\Omega$};
+\coordinate (M) at (5.6,0); \draw[K!45,dashed] (-10:5.6) arc[start angle=-10,end angle=30,radius=5.6]; \draw[K!45,dashed] (0,0) -- (M); \draw[fill=K!12,line width=1.1pt] (M) circle (.34) node[below right=5pt] {$m$}; \node at (.05,-.3) {$M$};
+\draw[->,O,line width=1.5pt] (T) -- ($(T)!.34!(M)$); \draw[->,O,line width=1.5pt] (M) -- ($(M)!.28!(T)$); \draw[->,G,line width=1.2pt] (5.6,.5) -- (5.6,1.5) node[right] {$\dot{\varphi}$};
+\draw[G] (1.35,0) ++(0,0) arc[start angle=0,end angle=28,radius=1.35];
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,100 @@
+1|A clay tablet from Babylon. The astronomers wrote on it more than two thousand years ago: on this day the whole Sun disappeared.
+2|We know the motion of the Moon well. So we calculate back to that day, and let the Earth turn as it turns now. The shadow of the Moon falls far from Babylon, thousands of kilometres to the west!
+3|Question: the calculation is right, and the tablet is right. So what has changed?
+4|The Earth itself! It was turning faster, and the day was shorter. It slows down a little every century.
+5|And the Moon is moving away from us. The astronauts left mirrors on its surface. We send laser light to them and measure how long it takes to come back. The answer: about four centimetres every year.
+6|Is there a relation between the two? Yes. There is a quantity that leaves the Earth and goes into the Moon, and its sum never changes.
+7|But why does it not get lost? Where do the laws of conservation come from? In 1918 Emmy Noether answered with one theorem.
+8|Our way has five steps: we look for a missing coordinate, then we ask what the Lagrangian does not notice,
+9|then we prove the theorem, then we try it, and at the end we come back to the Earth and the Moon.
+101|What do we want now? We want to know what does not change, before we solve any equation.
+102|We begin with a small example. Two equal pucks on ice, with a spring between them. We push them, and they move along and oscillate.
+103|We choose two coordinates: capital X, the place of the middle between them, and r, the distance between them.
+104|And we write the Lagrangian. The kinetic energy contains the two velocities, and the potential energy contains r. Look carefully. Which letter is missing?
+105|X! Its velocity appears, and it does not appear itself. So the derivative with respect to it is zero. And its equation says: its momentum does not change.
+106|And its momentum is the momentum of the two pucks together. We have solved nothing, and we know what stays! A coordinate whose velocity appears, and which does not appear itself, is called a cyclic coordinate.
+9106|A cyclic coordinate.
+107|And the meaning: the absence of X means that the ice is the same everywhere. If we moved the whole experiment by a metre, nothing in it would change.
+108|A second example: a planet around the Sun. We describe it by the distance r and the angle phi. Gravity depends on the distance alone. So the missing one here is phi.
+109|And its momentum: m, times r squared, times phi dot. This is the angular momentum, and it is constant. So when the planet comes near, it goes faster.
+110|And this is the secret of the dancer on the ice. She pulls her arms in and turns faster, and nobody pushes her.
+111|Question: we write the same problem of the planet with x and y. Which coordinate is missing now?
+112|None! Both are inside the root. But the planet is the same planet, and its angular momentum is constant as before. So the missing coordinate is a sign, and not the cause. What is the cause?
+201|What do we want now? We want a question that we ask the Lagrangian itself, and whose answer does not depend on the coordinates that we choose.
+202|Close your eyes for a moment. In front of you are a smooth ball and a cube, and we turn them a little. Open your eyes. Which of them do you know has turned?
+203|The cube shows that it was turned, and the ball does not. So a symmetry is a change that nobody notices.
+9203|A symmetry.
+204|And in mechanics, the one that we ask is the Lagrangian. We change the motion, and look: has the Lagrangian changed?
+205|And how do we change the motion? We move every point of the path. The arrow says where to, and we call it the shift. And we multiply it by a very small number, epsilon.
+206|If we want to move everything to the right, the shift is the same everywhere.
+207|And if we want to turn the whole motion, the arrow is perpendicular to the radius, and it grows as we go away from the centre. So its coordinates are: minus y, then x.
+208|Question: we go back to the planet with x and y. We turn the whole orbit around the Sun by a small angle. What changes in the Lagrangian?
+209|Nothing at all. The arrow of the velocity has turned, and its length has not changed. And the distance from the Sun has not changed. So the Lagrangian did not notice!
+210|And we check it by calculation. The turn takes a little from the velocity of x and adds a little to the velocity of y. And when we add the two squares, one change cancels the other.
+211|And this answer does not depend on the letters. With r and phi a letter is missing, and with x and y none is missing. But the symmetry is there in both cases. This is the cause that we are looking for.
+212|And one condition: we want a continuous symmetry, one that we can make as small as we like. The ball shows no turn at all. But the cube deceives us only if it turns by a quarter of a turn, or by a half.
+301|What do we want now? We have a symmetry, and we want a quantity that does not change to come out of it.
+302|This is a real motion, from a first moment to a second moment. We move all of it by the symmetry, and we get a path close to it.
+303|We calculate the action on the two paths. The Lagrangian did not notice the shift at any moment. So its sum, that is the action, has not changed.
+304|And we know another thing about the action. Around the real motion, if we hold the two ends and move the middle a little, the action does not change.
+305|Question: but here we have moved the two ends too. So where can a change of the action come from?
+306|From the two ends only! We integrate by parts, as in Lecture 2. The term in the middle is zero by the Euler-Lagrange equation. What remains is: the momentum times the shift at the end, minus the same at the beginning.
+307|And the action has not changed, so the difference is zero. What we find at the end is what was there at the beginning!
+308|And the two moments are any two moments. So the momentum times the shift is constant during the whole motion. This is Noether's theorem.
+9308|Noether's theorem.
+309|We say it in words: for every continuous symmetry of the Lagrangian there is a conserved quantity. And we calculate it like this: every momentum times its shift, and then we add.
+310|And we check it in one line. We differentiate the sum with respect to time. We know the derivative of the momentum from the Euler-Lagrange equation. Out comes the change of the Lagrangian itself, and it is zero.
+311|And we tested the idea of the two ends on the computer. A ball in the air from one moment to another. We move its path sideways, then upwards, then we turn it. And every time the change of the action is equal to the difference of the two ends.
+312|And what is the physics behind this? Look at a ball on the ground. If the ground is level in one direction, there is no force in this direction, and nothing changes the momentum in it.
+313|And notice what we did not use: no spring, no gravity, no number of bodies. So the theorem works in every theory that has an action: in mechanics, in electricity and light too, and in the quantum world.
+314|And who is behind the theorem? Hilbert and Klein invited Emmy Noether to Göttingen, to help them with the theory of Einstein. The university did not allow her to teach, so her lectures were announced under the name of Hilbert.
+315|Question: our picture in the mirror is a symmetry too. Does the mirror give us a conserved quantity here?
+316|No. There is no half of a mirror! The mirror is like the cube, we cannot make it small. And our proof needs a small epsilon.
+401|What do we want now? We want to try the theorem on three symmetries.
+402|The first: we move all the bodies together. The shift is one for every body, so the conserved quantity is the sum of the momenta. The condition is that the potential energy depends only on the distances between them.
+403|And with it comes a present. The sum is constant, so what one body loses, the other gains. This is Newton's third law! And its cause is that space is the same everywhere.
+404|And we test it with the two pucks and the spring, and we let the spring rub inside itself. The momentum of each puck changes. The energy decreases. But the sum never changes.
+405|The second: we turn all the bodies together. We multiply every momentum by its shift, and out comes the angular momentum: x times the momentum of y, minus y times the momentum of x.
+406|This time it came out with x and y, and with no missing coordinate! Its cause is that space has no special direction.
+407|Question: we throw a ball far away, and the weight acts downwards. Which shift does the weight not notice? And which momentum stays?
+408|We move it horizontally, and its height stays the same. So its horizontal momentum is conserved. But if we move it upwards, the weight notices, and the vertical momentum changes.
+409|A deeper question: if we raise the whole experiment by a metre, the Lagrangian decreases by a constant number. But the ball falls as it did before. Is this a symmetry?
+410|Yes, in a wider sense. The constant number does not change the equations. We subtract it from the sum, and a new conserved quantity comes out: the vertical momentum, plus the weight times the time.
+411|And it means that the momentum decreases every second by the amount of the weight. This is Newton's law itself, and it came out of a question about symmetry!
+412|And this is a method for every problem: ask what the surroundings of the body do not notice, and you will know what stays constant.
+413|The third is harder. A particle moves around a screw that attracts it. We move it upwards, and the screw notices. We turn it, and the screw notices too.
+414|So neither the momentum nor the angular momentum is conserved. Is anything left that is constant? Think of a screw in the wood.
+415|The screw turns and rises together! If we turn the particle and raise it along with the thread, the screw does not notice. So the conserved quantity is: the angular momentum, plus the rise of the screw times the vertical momentum.
+416|And we test it. A program that knows only Newton's law and the force of the screw. The angular momentum changes. The vertical momentum changes. And the sum is a straight line!
+417|We had no law for this quantity. We asked about the symmetry, and it told us what to add. This is the power of the theorem.
+418|And a fourth symmetry is left: to move in time. The experiment of today is like the experiment of tomorrow. This gives us the energy, and we leave it for the next lecture.
+501|What do we want now? We want to know who slowed the Earth, and to test the answer with numbers.
+502|The Earth and the Moon are almost alone in space. We turn them together, and nothing notices. So the total angular momentum is conserved: the rotation of the Earth around itself, plus the motion of the Moon around it.
+503|Question: which is bigger, the share of the Earth from its rotation, or the share of the Moon from its orbit?
+504|The Moon is much smaller, but it is very far away. So its share is about five times the share of the Earth!
+505|And how does it pass from this one to that one? The Moon pulls the seas, and the water rises on two sides. This is the tide.
+506|And the Earth turns faster than the Moon goes around, so it carries the tide forward with it. The Moon pulls the tide back, and the Earth slows down. And the tide pulls the Moon forward, so its orbit widens.
+507|Question: the water rubs against the Earth, and a part of the energy becomes heat. Is a part of the angular momentum lost too?
+508|No. Friction is forces between atoms, and they too know no special direction. What one atom loses, the other gains. The energy hides in the heat, and the angular momentum has no place to hide.
+509|And we saw it on the computer. A planet of masses with springs between them that rub, a moon, and Newton's law. The planet turns more slowly, the moon moves away, and the energy decreases. And the sum is constant.
+510|And now the real Earth. From the recession of the Moon we calculate what its orbit has gained. And this is what the Earth has lost. So the day must get longer, by about two thousandths of a second every century.
+511|This is very little! But it adds up day after day. And over two thousand years the clock of the Earth falls behind by more than three hours. This is why the shadow fell far from Babylon.
+512|And the scientists collected the old eclipses from Babylon, China and Greece, and from the books of the Arab astronomers. They found that the day gets longer by one and eight tenths of a thousandth of a second every century.
+513|Question: this is a little less than what the tide does alone. So who speeds up the Earth? Remember the dancer.
+514|In the ice age the ice was pressing on the land of the north. Then it melted, and the land there is still rising. So the mass comes nearer to the axis, as the dancer pulls in her arms. And this is the biggest cause of the difference.
+515|And a last question: does the Moon move away for ever? When does the transfer stop?
+516|When the day becomes as long as the month. Then the tide stands under the Moon and does not pull it forward. Pluto and its moon Charon have arrived there: each of them sees one face of the other.
+601|This is the whole board. And it has three ideas.
+602|First: for every continuous symmetry there is a conserved quantity, the momentum times the shift. And its physical meaning: in a direction that is the same everywhere there is no force.
+603|Second: the sameness of space gives momentum, and the sameness of directions gives angular momentum. And its physical meaning: the laws of conservation describe the space that we live in.
+604|Third: a conserved quantity passes from one to another and is not lost. And its physical meaning: if the Earth slows down, the Moon must move away.
+605|And engineers use this every day. The Hubble space telescope finds nothing to push against. So it turns a wheel inside itself, and it turns in the other direction.
+606|And in the book of debts: we have paid the momentum, and the energy is left. And light and friction are left.
+607|Answer from memory. A particle moves beside a straight and very long wire, and the wire attracts it. What stays constant?
+608|The wire does not notice if we move along it, or if we go around it. So the constants are its momentum along the wire, and its angular momentum around it.
+609|And if the ice of the two poles melts, and its water spreads over all the seas: does the day get longer or shorter?
+610|Longer. The mass has moved away from the axis, like a dancer who stretches out her arms.
+611|And the papers of today are two: the paper of Noether from 1918, and the paper of Stephenson, Morrison and Hohenkerk on the old eclipses.
+612|And in the next lecture we move in time. When is the energy conserved? And when a swing stops by itself, where did its energy go?
+613|And we shall meet friction at last, and put it into the equation of Lagrange.
+614|This is the subject of Lecture 7. Until we meet again.
