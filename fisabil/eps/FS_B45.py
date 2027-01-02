@@ -7,7 +7,7 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Monkeys_Spinning_Monkeys")
 EP = dict(code="FS-B45", kind="ليه", title="ليه بتدوخ بعد ما تلف حوالين نَفْسك؟ 😵‍💫", hook="ليه بتدوخ؟",
           music=_m, credit=_c, lines=lines(
-    ("E", "لفّيت حوالين نَفْسي كتير… الدنيا بتلف بيا!"),
+    ("E", "كل ما أَلِفّ حوالين نَفْسي… الدنيا كلها بتلف!"),
     ("P", "ودنِك فيها أنابيب صغيرة مليانة مَيَّة."),
     ("P", "لما بتلفي… المَيَّة دي بتلف معاكي، ولما تقفي بتكمل لف!"),
     ("E", "يعني مخي فاكر إني لسه بلف؟"),
@@ -20,7 +20,7 @@ CAPTION = "لفيت حوالين نفسك ودُخت؟ ده اللي بيحصل 
 PIN = "جرب تبص على نقطة واحدة وإنت بتلف… دخت أقل؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="dizzy", arms="up", sticker=("الدنيا بتلف!", "بتلف"),
-         props=[P("1f635_200d_1f4ab", w=0, x=820, y=500, size=240, anim="spin"), P("1f300", w="لفّيت", x=250, y=560, size=200, anim="spin")]),
+         props=[P("1f635_200d_1f4ab", w=0, x=820, y=500, size=240, anim="spin"), P("1f300", w="أَلِفّ", x=250, y=560, size=200, anim="spin")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f442", w="ودنِك", x=380, y=720, size=260, anim="pop"),
          P("1f4a7", w="مَيَّة", x=780, y=720, size=220, anim="drop")], labels=[("أنابيب مَيَّة", "أنابيب", 540, 380)]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f300", w="بتلفي", x=540, y=720, size=300, anim="spin")],

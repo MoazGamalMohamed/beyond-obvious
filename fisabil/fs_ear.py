@@ -57,6 +57,10 @@ def _cost(a, b, final=False):
 def align(script, heard):
     """letter alignment of script (with word ids) to heard letters; returns per script word: list of errors
     (kind, script_letter, heard_letter)"""
+    # Jan 2 2027 (P049 L4): «مِيَّة متر» is SAID «mīt mitr» (the guide asks for it); a listener writing «ميت متر» heard it
+    # right. Hundred only (kasra on م), right before the thing counted; water «مَيَّة» + t stays an error.
+    if "ميت" in norm(heard).split():
+        script = re.sub(r"(?<!\S)مِيَّة(?= (?:متر|كيلو|سنة|ألف|جرام|لتر|مليون|يوم|ساعة|واحد)\b)", "ميت", script)
     sw = norm(script).split()
     s = [(c, wi) for wi, w in enumerate(sw) for c in w]
     h = norm(heard).replace(" ", "")
