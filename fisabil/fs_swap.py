@@ -367,7 +367,10 @@ def whole_line(base, code, L, K):
             print("voice margin n/a:", e); return 0.0
     vm = {id(c): vmargin(c) for c in ok}
     print("whole-line voice margins:", sorted(round(v, 3) for v in vm.values()))
-    pick = min(ok, key=lambda c: (vm[id(c)] < 0.0, round(pace(c), 2) > 0.10, c["score"], -vm[id(c)], pace(c)))
+    # Jan 2 2027 (P038 L4): a take with «الرُّصيف» was installed over two flawless ones for +0.008 against -0.03 of voice
+    # margin, while approved lines of the same episode sit at -0.01 ... -0.10 (Sarah-like Mariam, A14, was -0.07). A margin
+    # is a doubt only below -0.05; above it a take without any soft flag wins.
+    pick = min(ok, key=lambda c: (vm[id(c)] < -0.05, round(pace(c), 2) > 0.10, c["score"], -vm[id(c)], pace(c)))
     # moaz Dec 19 20:19Z (A14 L4 re-voiced, "has not changed at all"): the line sat ~15 Hz under the same speaker's
     # other lines of the episode (112 vs 125-131 Hz) = "another man". FS_F0_TARGET (Hz): among the clean takes, take
     # the one whose median pitch is closest to the speaker's other lines.
@@ -389,6 +392,8 @@ def whole_line(base, code, L, K):
         rest = sorted([c for c in ok if c is not pick], key=lambda c: (c["score"], pace(c)))
         for n_, c in enumerate([pick] + rest[:int(os.environ["FS_KEEP_TOP"]) - 1]):
             shutil.copy(c["path"], os.path.join(cd, f"L{L:02d}_ok{n_}.wav"))
+            json.dump({k: v for k, v in c.items() if k != "path"}, open(os.path.join(cd, f"L{L:02d}_ok{n_}.json"), "w"),
+                      ensure_ascii=False, indent=1)
             print(f"kept L{L:02d}_ok{n_} score {c['score']} voice margin {vm[id(c)]:+.3f}")
     bk = os.path.join(base, "_before_swap"); os.makedirs(bk, exist_ok=True)
     for ext in ("wav", "json"):
