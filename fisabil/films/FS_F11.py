@@ -27,9 +27,9 @@ Facts (checked; rounded on screen):
 
 TITLE = "مين اللي قرر إن اليوم أربعة وعشرين ساعة؟"
 SLOT = "2027-03-26T17:00:00Z"   # US DST from Mar 14 2027: 12 PM Chicago = 17:00Z
-NEXT = "الجمعة الجاية: فيلم جديد… والسؤال هتعرفوه من الصورة"   # chained to the April film once that is slated
+NEXT = "عندك سؤال محيّرك؟ اكتبه تحت!"   # last film of the set: no promise (moaz Dec 30: no new long films)
 COMMENT = "لو اليوم كان خمسة وعشرين ساعة… كنت هتعمل إيه بالساعة الزيادة؟ 👇"
-NUDGE = "تابعنا… فيلم جديد كل جمعة"
+NUDGE = "تابعنا… كل يوم حاجة جديدة"
 
 CHAPTERS = [
     ("cold", ""),

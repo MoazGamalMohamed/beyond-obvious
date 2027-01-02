@@ -23,11 +23,11 @@ Facts (checked; rounded on screen):
 
 TITLE = "إزاي نهر واحد عمل مصر كلها؟"
 SLOT = "2027-02-05T18:00:00Z"
-NEXT = "الجمعة الجاية: قلبك بيدق مِيَّة ألف مرة في اليوم… إزاي؟"
+NEXT = "قريب: قلبك بيدق مِيَّة ألف مرة في اليوم… إزاي؟"
 COMMENT = "لو رجعت أيام الفيضان… كنت هتبقى فلاح ولا بتقيس النيل؟ 👇"
 # Growth pattern (moaz Dec 9): no spoken subscribe line; on screen the NUDGE after the payoff, then NEXT;
 # COMMENT is the pinned first comment (a question, never a link).
-NUDGE = "تابعنا… فيلم جديد كل جمعة"
+NUDGE = "تابعنا… الفيلم الجاي أغرب"
 
 CHAPTERS = [
     ("cold", ""),
