@@ -1,0 +1,270 @@
+% notes.tex: written notes of Lecture 13 of analytical mechanics (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/resonance.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، المحاضرة 13}}\fancyhead[L]{\small\textarabic{من الذي أسقط الجسر؟}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries من الذي أسقط الجسر؟}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، المحاضرة 13: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+في السابع من نوفمبر 1940 أخذ طريق جسر تاكوما يلتوي مرّة كلّ خمس ثوانٍ في ريح قويّة ثابتة، ثمّ سقط بعد نحو ساعة. \textbf{السؤال: الريح لا تدفع مرّة كلّ خمس ثوانٍ، فمن أعطى الجسر هذا الإيقاع؟} تقول كتب كثيرة: إنّه \textbf{الرنين} (\en{resonance}). نبني هنا الرنين كاملًا، ونختبره على كأس وعلى جسيم، ثمّ نحاكمه في قضيّة الجسر.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.7cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{4.0cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & متى ندفع؟ & مع السرعة، أي على إيقاع الجسم. والاحتكاك يضع الحدّ & وإذا اختلف الإيقاعان؟\\
+2 & ما جواب الجسم عن أيّ إيقاع؟ & قمّة وتأخّر. عند القمّة يبقى الاحتكاك وحده (المبرهنة \ref{thm:size}) & لماذا القمّة العالية رفيعة؟\\
+3 & ما عرض القمّة؟ & العرض في زمن الذاكرة يساوي اثنين (المبرهنة \ref{thm:width}) & أين يصل هذا؟\\
+4 & كم نوعًا من النيوترينو؟ & ثلاثة، من عرض قمّة بوزون زد & وهل أسقط الرنين الجسر؟\\
+5 & من أعطى الإيقاع؟ & الجسر نفسه: اهتزاز ذاتيّ فوق سرعة حرجة (المبرهنة \ref{thm:vc}) & وإذا هززنا المسمار ولم نلمس البندول؟ (المحاضرة 14)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: الاحتكاك في معادلة لاغرانج (المحاضرة السابعة)، والأنماط الطبيعيّة (الثانية عشرة). نرمز بالحرف $m$ للكتلة، و$k$ لقساوة النابض، و$\gamma$ لمعامل الاحتكاك، و$x$ للإزاحة عن مكان السكون، و$F$ للقوّة، و$t$ للزمن.
+
+\section{الخطوة الأولى: متى ندفع؟}
+\want{الدفعة التي تكبّر الحركة.}
+القوّة $F$ على جسم سرعته $\dot x$ تُدخل في كلّ ثانية طاقة مقدارها
+\begin{equation}P=F\,\dot x .\label{eq:power}\end{equation}
+فالدفعة نفسها تعطي إذا كانت مع الحركة، وتأخذ إذا كانت عكسها. ولهذا لا تنفع اليد الثابتة: إذا كانت $F$ ثابتة فشغلها في دورة كاملة $F\oint\dot x\,\dd t=0$.
+\mean{لكي تدخل الطاقة في كلّ دورة يجب أن تكون للقوّة إشارة السرعة. أي أن ندفع على إيقاع الجسم، لا على إيقاعنا.}
+نجرّب أرجوحة زمن دورتها $3\ \mathrm s$ (الشكل \ref{fig:swing}). إذا دفعنا كلّ $3\ \mathrm s$ أضافت كلّ دفعة إلى ما قبلها. وإذا دفعنا كلّ $3.6\ \mathrm s$ أخذت دفعات ما أعطته أخرى.
+\fig{.5}{swing}{أرجوحة زمن دورتها $3\ \mathrm s$ تأخذ دفعة قصيرة في كلّ مرّة. وحدة الإزاحة $x_1$ ما تصنعه دفعة واحدة بلا احتكاك. (a) بلا احتكاك. (b) مع احتكاك، والخطّ المتقطّع المعادلة \eqref{eq:swingtop}. (c) مع الاحتكاك نفسه وإيقاع خاطئ.}{fig:swing}
+\textbf{ولماذا تقف عند حدّ؟} الاحتكاك قوّة $-\gamma\dot x$، يأخذ في كلّ ثانية $\gamma\dot x^2$. فكلّما كبرت الحركة أخذ أكثر، حتّى يأخذ في الدورة ما نعطي. وللأرجوحة حساب سهل: بعد كلّ دورة يبقى من السعة نصيب $r<1$، ثمّ تضاف دفعة. فأكبر إزاحة هي مجموع هندسيّ:
+\begin{equation}\frac{x_{\max}}{x_1}=1+r+r^2+\dots=\frac1{1-r},\qquad r=\ee^{-\pi/Q}.\label{eq:swingtop}\end{equation}
+العدد $Q$ يقيس قلّة الاحتكاك، وسنعرّفه في \eqref{eq:Q}. في مثالنا $Q=15$، فيخرج $5.3$. والبرنامج يصل إلى $5.1$ بعد تسعين ثانية، لأنّ طول الدفعة ليس صفرًا.
+
+\textbf{والمعادلة العامّة.} ندفع بقوّة لها إيقاع، $F_0\cos\omega t$ (الشكل \ref{fig:setup}):
+\begin{equation}m\ddot x+\gamma\dot x+kx=F_0\cos\omega t .\label{eq:eom}\end{equation}
+الحدّ الأوّل القصور، والثاني ما يأخذه الاحتكاك، والثالث ما يردّ الجسم إلى مكانه. اسم هذه الحركة \textbf{الاهتزاز القسريّ} (\en{forced oscillation}). والعدد $\omega$ إيقاعنا نحن، و$\omega_0=\sqrt{k/m}$ إيقاع الجسم. وهي لا تخصّ نابضًا واحدًا: رأينا في المحاضرة الثانية عشرة أنّ كلّ حركة صغيرة مجموع أنماط، وكلّ نمط نابض وحده. فلكلّ نمط في أيّ جسم هذه المعادلة.
+\fig{.5}{sketch1}{الجسم والنابض والاحتكاك والدفعة.}{fig:setup}
+\nextstep{نعرف الآن متى ندفع. فما الجواب إذا لم يكن $\omega=\omega_0$؟}
+
+\section{الخطوة الثانية: القمّة}
+\want{السعة والتأخّر لأيّ إيقاع.}
+\subsection{ينسى كيف بدأ}
+إذا كان للمعادلة \eqref{eq:eom} حلّان، فالفرق بينهما يحقّقها بلا دفعة، فهو اهتزاز يموت مع الزمن (المعادلة \eqref{eq:green}). فكلّ البدايات تنتهي إلى حركة واحدة، على إيقاعنا:
+\begin{equation}x=A\cos(\omega t-\delta).\label{eq:steady}\end{equation}
+$A$ هي السعة، و$\delta$ تأخّر الحركة عن الدفعة. وفي البداية يعمل الإيقاعان معًا، فتظهر الضربات ثمّ تهدأ.
+\subsection{المثلّث}
+\begin{thm}[السعة والتأخّر]\label{thm:size}
+\begin{equation}A(\omega)=\frac{F_0}{\sqrt{(k-m\omega^2)^2+\gamma^2\omega^2}},\qquad \tan\delta=\frac{\gamma\omega}{k-m\omega^2},\quad 0<\delta<\pi .\label{eq:size}\end{equation}
+\end{thm}
+\begin{proof}
+ضع \eqref{eq:steady} في \eqref{eq:eom}، وسمّ $\varphi=\omega t-\delta$. فالحدود الثلاثة هي
+\[kA\cos\varphi,\qquad \gamma\omega A\cos(\varphi+\tfrac\pi2),\qquad m\omega^2A\cos(\varphi+\pi).\]
+كلّ منها ظلّ سهم يدور بالسرعة $\omega$. سهم الكتلة عكس سهم النابض، وسهم الاحتكاك عموديّ عليهما (الشكل \ref{fig:triangle}). والمجموع سهم الدفعة، وطوله $F_0$ وزاويته $\varphi+\delta$. فمن فيثاغورس $F_0^2=(k-m\omega^2)^2A^2+\gamma^2\omega^2A^2$، ومن المثلّث نفسه ظلّ $\delta$. والضلع $\gamma\omega A$ موجب دائمًا، فالزاوية بين صفر و$\pi$.
+\end{proof}
+\fig{.44}{sketch2}{السهام الثلاثة ومجموعها، والدفعة أبطأ من إيقاع الجسم ($\omega<\omega_0$).}{fig:triangle}
+\mean{في المقام ما يقف أمام الدفعة: النابض والكتلة يتعاكسان، والاحتكاك وحده لا يعاكسه أحد.}
+\textbf{الطرفان.} إذا كان $\omega\to0$ فالسعة $F_0/k$ والتأخّر صفر: النابض وحده يعمل، والجسم يتبع اليد. وإذا كان $\omega\to\infty$ فالسعة $F_0/m\omega^2$ والتأخّر $\pi$: الكتلة وحدها تعمل، والجسم يكاد يقف ويتحرّك عكس اليد. جرّبهما بمفاتيح معلّقة بشريط مطّاط.
+
+\textbf{وعند إيقاع الجسم} $\omega=\omega_0$ يُلغي النابض والكتلة أحدهما الآخر:
+\begin{equation}A(\omega_0)=\frac{F_0}{\gamma\omega_0},\qquad\delta=\frac\pi2 .\label{eq:peak}\end{equation}
+\mean{هذا هو الرنين. يتأخّر الجسم ربع دورة، فتكون الدفعة مع السرعة في كلّ لحظة، ولا تأخذ أبدًا. كلّ الشغل يدخل، ولا يقف أمامه إلّا الاحتكاك.}
+ونقسم على الإزاحة $F_0/k$ التي تصنعها القوّة نفسها وهي ثابتة:
+\begin{equation}Q=\frac{A(\omega_0)}{F_0/k}=\frac{m\omega_0}{\gamma}.\label{eq:Q}\end{equation}
+هذا \textbf{عامل الجودة} (\en{quality factor}). والشكل \ref{fig:curve} يقارن \eqref{eq:size} بالبرنامج الذي يدفع بستّة وثلاثين إيقاعًا ويقيس، والفرق أصغر من اثنين في الألف.
+\fig{.5}{curve}{(a) السعة مقسومة على $F_0/k$. (b) التأخّر. النقاط من البرنامج، والخطوط المعادلة \eqref{eq:size}.}{fig:curve}
+\subsection{راديو، وبحر}
+في دارة الراديو تحلّ شحنة المكثّف مكان الإزاحة، والملفّ $L$ مكان الكتلة، والمقاومة $R$ مكان الاحتكاك، و$1/C$ مكان القساوة. فالمعادلة $L\ddot q+R\dot q+q/C=V_0\cos\omega t$ هي \eqref{eq:eom} نفسها، ومفتاح المحطّات يغيّر $C$ فينقل القمّة.
+
+وفي خليج فندي في كندا يتجاوز الفرق بين المدّ والجزر ستّة عشر مترًا. يدفع القمر الماء كلّ $12.4$ ساعة، والماء في الخليج وما حوله يتأرجح وحده كلّ $13$ ساعة تقريبًا \cite{garrett1972}. الإيقاعان متقاربان، فالخليج قرب القمّة.
+\nextstep{في الشكل \ref{fig:curve} القمّة العالية رفيعة أيضًا. لماذا؟}
+
+\section{الخطوة الثالثة: الذاكرة}
+\want{الصلة بين عرض القمّة وزمن الاهتزاز.}
+\subsection{نقرة واحدة}
+نقرة صغيرة هي قوّة $F$ في زمن قصير $\Delta t'$، فتعطي الجسم زخمًا $F\Delta t'$ وسرعة $F\Delta t'/m$. بعدها يهتزّ الجسم وحده:
+\begin{equation}x=F\Delta t'\,G(t-t'),\qquad G(s)=\frac{\ee^{-s/\tau}\sin\omega_ds}{m\,\omega_d}\ (s>0),\quad G=0\ (s<0),\label{eq:green}\end{equation}
+\begin{equation}\tau=\frac{2m}{\gamma},\qquad\omega_d=\sqrt{\omega_0^2-1/\tau^2}.\label{eq:tau}\end{equation}
+وتتأكّد منها بوضعها في \eqref{eq:eom} بلا دفعة: $G(0)=0$ و$\dot G(0)=1/m$. الدالّة $G$ هي \textbf{دالّة غرين} (\en{Green function})، و$\tau$ \textbf{زمن الذاكرة}: بعده يبقى من السعة $1/\ee$.
+\subsection{كلّ قوّة نقرات}
+المعادلة خطّيّة، فجواب المجموع مجموع الأجوبة:
+\begin{equation}x(t)=\int_{-\infty}^{t}G(t-t')\,F(t')\,\dd t'.\label{eq:conv}\end{equation}
+\mean{الحركة الآن مجموع رنين كلّ نقرة مضت، كلّ منها بما بقي منه. والمستقبل لا يدخل، لأنّ $G$ صفر قبل النقرة. من عرف $G$ عرف الجواب عن أيّ قوّة.}
+يختبرها البرنامج بقوّة عشوائيّة (الشكل \en{\ref{fig:memory}a}): الحركة المباشرة ومجموع النقرات متّفقان إلى $0.3\%$.
+\fig{.5}{memory}{(a) قوّة عشوائيّة على جسم $Q=10$: الحركة المباشرة ومجموع النقرات \eqref{eq:conv}. (b) حافّة كأس ($630\ \mathrm{Hz}$، و$Q=3900$) تحت صوت ثابت القوّة، على النغمة ومع خطأ في التردّد. الخطّ المتقطّع $Q$، والعموديّ $\tau$.}{fig:memory}
+\subsection{العرض في الذاكرة}
+\begin{thm}[العرض]\label{thm:width}
+الطاقة التي يأخذها الجسم من الدفعة في كلّ ثانية هي في المتوسّط
+\begin{equation}\overline P(\omega)=\frac{F_0^2}{2\gamma}\;\frac{\gamma^2\omega^2}{(k-m\omega^2)^2+\gamma^2\omega^2}.\label{eq:Pbar}\end{equation}
+والمسافة بين الإيقاعين اللذين تصير عندهما نصف أعلاها هي $\Delta\omega=\gamma/m$ بالضبط. فيكون
+\begin{equation}\Delta\omega\;\tau=2,\qquad Q=\frac{\omega_0}{\Delta\omega}=\frac{\omega_0\tau}2 .\label{eq:width}\end{equation}
+\end{thm}
+\begin{proof}
+$\overline P=\overline{F\dot x}=\frac12F_0\,\omega A\sin\delta$، ومن المثلّث $\sin\delta=\gamma\omega A/F_0$، فنضع \eqref{eq:size}. والنصف يقع حين $|k-m\omega^2|=\gamma\omega$، أي $\omega^2\pm(\gamma/m)\omega-\omega_0^2=0$. الجذران الموجبان $\omega_\pm=\sqrt{\omega_0^2+\gamma^2/4m^2}\pm\gamma/2m$، والفرق بينهما $\gamma/m$.
+\end{proof}
+\mean{إذا أخطأنا الإيقاع بمقدار $\Delta$ ابتعدنا عن الجسم بزاوية $\Delta\cdot t$. فالنقرات التي مضى عليها أكثر من $1/\Delta$ تعاكس الجديدة. وإذا نسيها الجسم قبل ذلك، أي $\tau<1/\Delta$، لم يضرّه الخطأ. الذاكرة الطويلة هي التي تجعل القمّة رفيعة. ولا يمكن أن يكون الجسم دقيقًا وسريع النسيان معًا.}
+قاس البرنامج العرض من القمّة والذاكرة من اهتزاز حرّ، لأربع قيم من $Q$ بين $5$ و$40$، وحاصل الضرب $2.00$ في كلّ مرّة. ولهذا تُصنع الساعات الدقيقة من أجسام طويلة الذاكرة: رقّاص، ثمّ بلّورة، ثمّ ذرّة.
+\subsection{هل يكسر الصوت كأسًا؟}
+نعم. قاس سكلدون وزميلاه كؤوسًا تهتزّ حافّتها $630$ مرّة في الثانية، و$Q$ بين $3500$ و$4200$ \cite{skeldon1998}. فالعرض $630/3900=0.16\ \mathrm{Hz}$، والذاكرة $2\ \mathrm s$ (الشكل \en{\ref{fig:memory}b}). على النغمة تتضاعف الإزاحة آلاف المرّات. ومع خطأ نصف هرتز فقط يبقى منها السدس. فيحتاج الكسر إلى ثلاثة معًا: النغمة نفسها، وصوت عالٍ جدًّا (وجدوا أنّ الكسر يقع عادة فوق $125\ \mathrm{dB}$)، وصبر ثانيتين أو أكثر.
+\nextstep{القاعدة \eqref{eq:width} لا تعرف ما الذي يهتزّ. فأين تصل؟}
+
+\section{الخطوة الرابعة: قمّة تعدّ ما لا نراه}
+\want{عدد أنواع النيوترينو، وهو لا يترك أثرًا في الكاشف.}
+\subsection{جسيم هو رنين}
+في حلقة طولها $27\ \mathrm{km}$ في سيرن اصطدمت الإلكترونات بالبوزيترونات. نغيّر طاقة الصدم $E$ ونعدّ ما يخرج، فنجد قمّة عند $91.2\ \mathrm{GeV}$. الطاقة في ميكانيكا الكمّ تردّد، $E=\hbar\omega$، والقمّة رنين اسمه \textbf{بوزون زد} (\en{Z boson}). ونعدّ بمساحة الصدم $\sigma$ (المحاضرة الحادية عشرة). الصيغة لخروج الكواركات هي
+\begin{equation}\sigma(E)=\frac{12\pi(\hbar c)^2}{M^2}\,\frac{\Gamma_e\Gamma_h}{\Gamma^2}\;\frac{E^2\Gamma^2}{(E^2-M^2)^2+E^4\Gamma^2/M^2}.\label{eq:bw}\end{equation}
+$M$ كتلة بوزون زد مضروبة في $c^2$، و$\Gamma$ عرض القمّة، و$\Gamma_e$ و$\Gamma_h$ نصيب الإلكترون والكواركات منه. قارنها بالمعادلة \eqref{eq:Pbar}: فرق المربّعين نفسه، والعرض مكان الاحتكاك. اسمها \en{Breit--Wigner formula}.
+\mean{الاحتكاك هنا هو أنّ الجسيم يتحوّل إلى غيره. كلّ طريق للتحوّل باب مفتوح، وكلّ باب يزيد العرض. والعمر $\hbar/\Gamma=2.6\times10^{-25}\ \mathrm s$.}
+(هذا عمر الطاقة، وهي مربّع السعة، فتنسى أسرع مرّتين. لذلك اختفى العدد $2$ الذي في \eqref{eq:width}.)
+\subsection{الأبواب المخفيّة}
+\begin{equation}\Gamma=\Gamma_h+3\,\Gamma_\ell+N_\nu\,\Gamma_\nu .\label{eq:doors}\end{equation}
+من النظريّة: $\Gamma_h=1.74\ \mathrm{GeV}$ للكواركات، و$\Gamma_\ell=0.084\ \mathrm{GeV}$ لكلّ من الإلكترون والميون والتاو، و$\Gamma_\nu=0.167\ \mathrm{GeV}$ لكلّ نوع من النيوترينو. الباب الأخير لا نراه. لكنّه يأخذ من الذاكرة مثل غيره، فيجعل القمّة أعرض وأقصر. وارتفاع القمّة يتناسب مع $1/\Gamma^2$، فنوع رابع يخفضها $12\%$.
+
+\textbf{المقارنة.} قبل الصدم تفقد الإلكترونات ضوءًا، فتصل بطاقة أقلّ. حسبنا ذلك بالطريقة المعروفة، فتنزل القمّة من $41.5$ إلى $30.6$ نانوبارن وتميل إلى اليمين. ثمّ وضعنا قياسات أوبال \cite{opal2001} (الشكل \ref{fig:z}) ولم نغيّر أيّ رقم ليوافقها. مربّع كاي لخمس وعشرين نقطة: $20$ لثلاثة أنواع، ونحو $10^4$ لنوعين أو أربعة. وجواب أوبال نفسه $N_\nu=2.984\pm0.013$.
+\fig{.52}{zpeak}{عدد مرّات خروج الكواركات (مساحة الصدم) مع طاقة الصدم. النقاط قياس أوبال، والخطوط حسابنا لنوعين وثلاثة وأربعة، مع الضوء الضائع. والخطّ المنقّط بلا ضوء ضائع.}{fig:z}
+\textbf{وماذا لا يقول؟} العرض يعدّ الأنواع الخفيفة وحدها، أي التي كتلتها أصغر من نصف كتلة بوزون زد، والتي تشعر بالقوّة الضعيفة. نوع ثقيل جدًّا ليس له باب هنا.
+\nextstep{عندنا الآن الرنين كاملًا. فلنرجع إلى الجسر ونختبر التهمة.}
+
+\section{الخطوة الخامسة: الجسر}
+\want{من أعطى الإيقاع.}
+\subsection{المتّهم بريء}
+خلف كلّ جسم في الريح تخرج \textbf{دوّامات} (\en{vortices}): واحدة من فوق، ثمّ واحدة من تحت. وتردّدها $f=S\,v/h$، حيث $v$ سرعة الريح، و$h$ سمك الجسم، و$S$ عدد يقاس. لطريق تاكوما $S=0.11$ و$h=2.4\ \mathrm m$ \cite{billah1991}، وفي ريح $18\ \mathrm{m/s}$ يخرج $f=0.8$ في الثانية. والجسر التوى مرّة كلّ خمس ثوانٍ. فالإيقاع أسرع أربع مرّات، ومن \eqref{eq:size} الجواب $1/|1-4.1^2|=0.06$ من جواب ريح ثابتة.
+
+\textbf{وللإنصاف:} قبل ذلك اليوم كان الطريق يصعد وينزل بلا التواء، وهذا وافق إيقاع الدوّامات حقًّا، وبقي محدودًا \cite{song2022}. فالرنين هزّ الجسر شهورًا. والذي أسقطه حركة أخرى، هي الالتواء.
+\subsection{دوّامات يصنعها الجسر}
+\fig{.56}{sketch3}{مقطع الطريق. الريح من اليسار. كلّما مرّ الطريق بالوضع الأفقيّ ولدت دوّامة عند الحافّة الأولى، في الجهة التي تتحرّك إليها، ثمّ سارت بربع سرعة الريح. السهام الحمر شدّ الدوّامة.}{fig:deck}
+في حسابات لارسن \cite{larsen2000}، ثمّ غرين وأونرو \cite{green2006}، تولد دوّامة كبيرة عند الحافّة الأولى كلّما مرّ الطريق بالوضع الأفقيّ، ثمّ تسير فوقه بسرعة قريبة من $v/4$ (الشكل \ref{fig:deck}). والضغط في الدوّامة منخفض، فتشدّ الطريق إليها. فنصنع أبسط نموذج: الالتواء $\theta=\theta_0\sin\omega_0t$، والدوّامة تولد عند $t=0$ والحافّة الأولى صاعدة. بعد الزمن $t$ تكون على بعد $y=vt/4$ من الحافّة، فعزمها حول محور الطريق $C(1-2y/D)$، حيث $D$ عرض الطريق و$C$ قوّة الدوّامة.
+\begin{thm}[السرعة الحرجة]\label{thm:vc}
+شغل كلّ دوّامة في الالتواء هو
+\begin{equation}W=C\theta_0\left[\frac{2(1-\cos\phi)}{\phi}-\sin\phi\right],\qquad\phi=\omega_0\,\frac{4D}{v},\label{eq:work}\end{equation}
+وهو موجب لكلّ ريح أسرع من
+\begin{equation}v_c=\frac{4D}{\tau_0},\qquad\tau_0=\frac{2\pi}{\omega_0},\label{eq:vc}\end{equation}
+وسالب تحتها مباشرة.
+\end{thm}
+\begin{proof}
+زمن العبور $t_c=4D/v$، فنكتب $t=ut_c$ و$\phi=\omega_0t_c$:
+\[W=\int_0^{t_c}C\Big(1-\frac{2t}{t_c}\Big)\dot\theta\,\dd t=C\theta_0\,\phi\int_0^1(1-2u)\cos\phi u\,\dd u .\]
+نكامل بالتجزئة فتخرج \eqref{eq:work}. ونكتبها $W=4C\theta_0\,\sin\frac\phi2\left[\frac{\sin(\phi/2)}{\phi}-\frac12\cos\frac\phi2\right]$. بين صفر و$2\pi$ العامل الأوّل موجب. والقوس موجب أيضًا لأنّ $\tan\frac\phi2>\frac\phi2$ حين $\phi<\pi$، وجيب التمام سالب بعدها. وعند $\phi=2\pi$ يصير العامل الأوّل صفرًا ثمّ يصير سالبًا، والقوس ما زال موجبًا.
+\end{proof}
+\mean{$\phi=2\pi$ تعني أنّ الدوّامة تعبر الطريق في دورة واحدة بالضبط. إذا كانت أسرع شدّت الحافّة الأولى وهي تصعد، ثمّ وصلت إلى الثانية حين تصعد هي. فهي تدفع مع الحركة دائمًا، كمن يدفع الأرجوحة، لكنّ الأرجوحة نفسها تناديه. وإذا كانت أبطأ وصلت متأخّرة فشدّت عكس الحركة.}
+ولجسر تاكوما $D=11.9\ \mathrm m$ و$\tau_0=5\ \mathrm s$:
+\begin{equation}v_c=9.5\ \mathrm{m/s}.\label{eq:vcnum}\end{equation}
+قاس فاركوهارسن ذلك على نموذج في نفق الرياح (الشكل \en{\ref{fig:bridge}a}): الالتواء يهدأ في الريح الضعيفة، وينقلب قرب $10\ \mathrm{m/s}$. وكانت ريح ذلك اليوم $19\ \mathrm{m/s}$، أي ضعف الحدّ.
+\fig{.5}{bridge}{(a) نموّ الالتواء مع سرعة الريح (الموجب يكبر). النقاط من نفق الرياح كما رسمها غرين وأونرو \cite{green2006}، والخطّ نموذج الدوّامات، وفيه عدد واحد ضبطناه. والخطّ العموديّ المعادلة \eqref{eq:vc}. (b) الالتواء في البرنامج عند $19\ \mathrm{m/s}$ يبدأ من درجة واحدة.}{fig:bridge}
+\subsection{احتكاك سالب}
+شغل الدوّامات كشغل قوّة تتبع السرعة، $c\,\dot x$. فتدخل في \eqref{eq:eom} مع الاحتكاك، ولا دفعة من الخارج:
+\begin{equation}m\ddot x+(\gamma-c)\,\dot x+kx=0\qquad\Longrightarrow\qquad x\propto\ee^{(c-\gamma)t/2m}.\label{eq:neg}\end{equation}
+إذا كان $c<\gamma$ هدأت الحركة. وإذا كان $c>\gamma$ فالاحتكاك الكلّيّ سالب، وأصغر حركة تكبر وحدها.
+\mean{هذا هو \textbf{الاهتزاز الذاتيّ} (\en{self-excited oscillation})، واسمه في الجسور والطائرات \textbf{الرفرفة} (\en{flutter}). الريح ثابتة وتعطي الطاقة فقط، والجسم يعطي الإيقاع. هذا جواب سؤال البداية.}
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{3.3cm}>{\raggedleft\arraybackslash}p{5.2cm}>{\raggedleft\arraybackslash}p{5.2cm}@{}}\toprule
+& الرنين & الاهتزاز الذاتيّ\\\midrule
+من يعطي الإيقاع؟ & الخارج & الجسم نفسه\\
+في المعادلة & دفعة $F_0\cos\omega t$ & احتكاك سالب $\gamma-c<0$\\
+السعة & تقف عند $F_0/\gamma\omega_0$ & تكبر حتّى يتغيّر شيء أو ينكسر\\
+العلاج & نغيّر النغمة، أو نزيد الاحتكاك & نزيد الاحتكاك، أو نغيّر الشكل\\\bottomrule
+\end{tabular}\end{center}
+ومنه قوس الكمان الذي يتحرّك في اتّجاه واحد، ونفَس العازف في الناي، وشريط ورق مشدود تنفخ على حافّته. ومنه جسر الألفيّة في لندن سنة 2000: كلّ ماشٍ يصحّح خطوته حتّى لا يقع، فينقص الاحتكاك قليلًا، وعند عدد حرج من الناس يبدأ التمايل \cite{belykh2021}. ولا حاجة إلى أن يمشوا بخطوة واحدة.
+\subsection{حدود النموذج}
+\begin{itemize}
+\item قوّة الدوّامة $C$ اخترناها نحن، وهي تحدّد سرعة النموّ. في الشكل \en{\ref{fig:bridge}b} تصير الدرجة $45$ درجة في نحو أربع دقائق، والأرصاد تقول إنّ الالتواء كبر في دقائق. أمّا $v_c$ فلا تدخل فيها $C$.
+\item فوق $19\ \mathrm{m/s}$ يبتعد الخطّ عن القياس، لأنّ قوّة الدوّامة في الحقيقة تتغيّر مع الريح والزاوية.
+\item تعطي \eqref{eq:work} نموًّا ضعيفًا أيضًا في نطاق صغير قرب $v_c/2$ وآخر قرب $v_c/3$، ولا يظهر في القياس. الاحتكاك يمحوه، وتتفكّك الدوّامة قبل أن تبقى دورتين.
+\item تفاصيل الهواء حول الطريق ما زالت تُبحث. المتّفق عليه أنّ الالتواء اهتزاز ذاتيّ \cite{billah1991,song2022}.
+\end{itemize}
+
+\section{الفكرة الأعمق: من يعطي الإيقاع؟}
+سؤال واحد يفرّق بين عالمين. في الرنين يأتي الإيقاع من الخارج، والجسم يختار منه ما يشبهه، وذاكرته تحدّد كم هو دقيق في الاختيار. وفي الاهتزاز الذاتيّ لا إيقاع في الخارج، والجسم يصنعه من تيّار ثابت: ريح، أو قوس، أو نفَس. وفي المحاضرة القادمة باب ثالث: لا ندفع الجسم، بل نغيّر شيئًا في معادلته نفسها، فيقف البندول على رأسه.
+
+\section{مسائل}
+\begin{enumerate}
+\item بيّن من \eqref{eq:size} أنّ أعلى $A$ لا تقع عند $\omega_0$ بالضبط، بل عند $\omega^2=\omega_0^2-\gamma^2/2m^2$. كم يبتعد الموضع إذا كان $Q=10$؟ ولماذا تقع قمّة $\overline P$ عند $\omega_0$ بالضبط؟
+\item من \eqref{eq:conv}: جسم ساكن بلا احتكاك، ندفعه من $t=0$ بالقوّة $F_0\sin\omega_0t$. جد $x(t)$. كيف تكبر السعة؟
+\item محطّتا راديو عند $100.0$ و$100.2$ ميغاهرتز. كم يجب أن يكون $Q$ حتّى يصير عرض القمّة أصغر من المسافة بينهما؟ وكم دورة يتذكّر الجهاز؟
+\item الخليج في المثال: إيقاعه $13$ ساعة والقمر $12.4$ ساعة. كم مرّة يكبّر بلا احتكاك؟ وإذا بنينا سدًّا يقصّر الخليج قليلًا فصار زمنه أقرب إلى $12.4$، ماذا يحدث للمدّ؟
+\item كأس $f_0=630\ \mathrm{Hz}$ و$Q=3900$. كم ثانية يحتاج الصوت حتّى تصل السعة إلى $90\%$ من أعلاها؟
+\item كم تنزل قمّة بوزون زد إذا أُضيف نوع رابع؟ وكم نوعًا نستبعد إذا كان خطأ القياس واحدًا في المئة؟
+\item جسر عرضه $30\ \mathrm m$ وزمن التوائه $4\ \mathrm s$. ما $v_c$ بنموذجنا؟ وما الذي يرفعه؟
+\item على جسر للمشاة احتكاكه $\gamma$، ينقص كلّ ماشٍ الاحتكاك بمقدار $c_1$. كم ماشيًا يبدأ عندهم التمايل؟ وماذا يحدث للعدد إذا ضاعفنا الاحتكاك؟ قارن بما يحدث للسعة عند الرنين.
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}
+\item نأخذ أصغر المقام: مشتقّة $(k-m\omega^2)^2+\gamma^2\omega^2$ بالنسبة إلى $\omega^2$ تساوي $-2m(k-m\omega^2)+\gamma^2=0$. فيكون $\omega^2=\omega_0^2(1-1/2Q^2)$، وعند $Q=10$ يبتعد الموضع ربعًا في المئة. أمّا \eqref{eq:Pbar} فكسر لا يزيد على واحد، ويبلغه حين $k=m\omega^2$.
+\item $x=\frac{F_0}{m\omega_0}\int_0^t\sin\omega_0(t-t')\sin\omega_0t'\,\dd t'=\frac{F_0}{2m\omega_0^2}(\sin\omega_0t-\omega_0t\cos\omega_0t)$. الحدّ الثاني سعته $F_0t/2m\omega_0$، تكبر خطًّا مستقيمًا بلا نهاية، كالشكل \en{\ref{fig:swing}a}.
+\item من \eqref{eq:width}: $Q=\omega_0/\Delta\omega>100/0.2=500$. ويتذكّر $\tau\omega_0/2\pi=Q/\pi\approx160$ دورة.
+\item $1/|1-(13/12.4)^2|\approx10$. والاحتكاك يجعله أقلّ. وإذا اقترب الزمنان كبر المدّ، في الخليج وعلى شواطئ بعيدة. ولهذا يُحسب أثر كلّ سدّ في هذا الخليج قبل بنائه.
+\item على النغمة تكبر السعة كما في $1-\ee^{-t/\tau}$، و$\tau=Q/\pi f_0=2.0\ \mathrm s$. فالزمن $\tau\ln10=4.5\ \mathrm s$.
+\item $(\Gamma_3/\Gamma_4)^2=(2.50/2.66)^2=0.88$، أي $12\%$. وقياس دقّته $1\%$ يستبعد النوع الرابع، لأنّ الفرق اثنا عشر ضعفًا من الخطأ.
+\item $v_c=4\times30/4=30\ \mathrm{m/s}$. يرفعه طريق أعرض، أو زمن أقصر أي قساوة التواء أكبر. ولهذا بُني الجسر الثاني في تاكوما أعرض وأقسى وأكثر انفتاحًا للهواء.
+\item من \eqref{eq:neg}: $c=Nc_1$، فالعدد الحرج $N=\gamma/c_1$، ويتضاعف مع الاحتكاك. الفرق أنّه حدّ: تحته لا شيء، وفوقه تمايل يكبر. أمّا في الرنين فمضاعفة الاحتكاك تنزل السعة إلى النصف، ولا حدّ هناك.
+\end{enumerate}
+
+\section{البرامج}
+ملفّ \en{sim/resonance.py} يحسب كلّ رقم في هذه المحاضرة: الأرجوحة، ومنحنى السعة والتأخّر، ومجموع النقرات، والكأس، وقمّة بوزون زد مع الضوء الضائع، والجسر ودوّاماته. يحلّ معادلة الحركة خطوة خطوة ثمّ يقيس، والصيغ فيه للمقارنة فقط. والقياسات في الملفّ \en{sim/data}. والأمر \en{python run\_all.py out} يعيد كلّ شيء من البداية، والملفّ \en{README.md} يقول أين نغيّر الأرقام.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+شغل & \en{work} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بلّورة & \en{crystal} & دمشق، فيزياء؛ دمشق، موادّ\\
+سعة & \en{amplitude} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+تسارع & \en{acceleration} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+السرعة الحرجة & \en{critical speed} & الخطيب؛ العلم والتكنولوجيا، ج 1\\
+المدّ & \en{tide} & قريب منه: مدّ وجزر (دمشق، فيزياء)\\
+احتكاك & \en{friction} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مخمّد & \en{damper} & الخطيب؛ العلم والتكنولوجيا، ج 1\\
+إلكترون & \en{electron} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ضربات & \en{beats} & ألكسو، فيزياء؛ الخطيب\\
+إزاحة & \en{displacement} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+نيوترينو & \en{neutrino} & الخطيب\\
+بندول & \en{pendulum} & الخطيب؛ العراق، رياضيّات\\
+الرنين & \en{resonance} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+عامل الجودة & \en{quality factor} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+اهتزاز قسري & \en{forced oscillation} & دمشق، فيزياء؛ العلم والتكنولوجيا، ج 2\\
+دالة غرين & \en{Green function} & دمشق، فيزياء\\
+رفرفة & \en{flutter} & الخطيب؛ العلم والتكنولوجيا، ج 2\\
+اهتزاز ذاتي & \en{self-excited oscillation} & من الأبحاث\\
+بوزون زد & \en{Z boson} & من الأبحاث\\
+زمن الذاكرة & \en{memory time} & من الأبحاث\\
+عرض القمة & \en{width of a peak} & من الأبحاث\\
+نفق الرياح & \en{wind tunnel} & من الأبحاث\\
+مكثف & \en{capacitor} & ألكسو، فيزياء؛ الخطيب\\
+ملف & \en{coil} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بوزيترون & \en{positron} & ألكسو، فيزياء؛ المعجم الكهرتقنيّ الدوليّ\\
+ضغط & \en{pressure} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050}). قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{billah1991} K. Y. Billah, R. H. Scanlan, \emph{Resonance, Tacoma Narrows bridge failure, and undergraduate physics textbooks}, \href{https://doi.org/10.1119/1.16590}{Am. J. Phys. 59, 118 (1991)}.
+\bibitem{larsen2000} A. Larsen, \emph{Aerodynamics of the Tacoma Narrows Bridge: 60 years later}, \href{https://doi.org/10.2749/101686600780481356}{Struct. Eng. Int. 10, 243 (2000)}.
+\bibitem{green2006} D. Green, W. G. Unruh, \emph{The failure of the Tacoma Bridge: A physical model}, \href{https://doi.org/10.1119/1.2201854}{Am. J. Phys. 74, 706 (2006)}.
+\bibitem{song2022} Song, Kim, Kwon, Choi, \emph{Vertical and torsional vibrations before the collapse of the Tacoma Narrows Bridge in 1940}, \href{https://doi.org/10.1017/jfm.2022.748}{J. Fluid Mech. 949, A11 (2022)}.
+\bibitem{belykh2021} I. Belykh et al., \emph{Emergence of the London Millennium Bridge instability without synchronisation}, \href{https://doi.org/10.1038/s41467-021-27568-y}{Nat. Commun. 12, 7223 (2021)}.
+\bibitem{opal2001} G. Abbiendi et al. (OPAL), \emph{Precise determination of the Z resonance parameters at LEP: ``Zedometry''}, \href{https://doi.org/10.1007/s100520100627}{Eur. Phys. J. C 19, 587 (2001)}.
+\bibitem{skeldon1998} K. D. Skeldon, V. J. Nadeau, C. Adams, \emph{The resonant excitation of a wineglass using positive feedback with optical sensing}, \href{https://doi.org/10.1119/1.19031}{Am. J. Phys. 66, 851 (1998)}.
+\bibitem{garrett1972} C. Garrett, \emph{Tidal resonance in the Bay of Fundy and Gulf of Maine}, \href{https://doi.org/10.1038/238441a0}{Nature 238, 441 (1972)}.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002), chapter 6.
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976), sections 22 and 26.
+\bibitem{taylor} J. R. Taylor, \emph{Classical Mechanics}, University Science Books (2005), chapter 5.
+\end{thebibliography}\end{english}\endgroup
+\end{document}
