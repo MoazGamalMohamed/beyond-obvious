@@ -23,7 +23,7 @@ BEATS = [
     dict(shot="hook", who="E", mood="shock", arms="up", sticker=("المشتري!", "المشتري"),
          props=[P("jupiter", w=0, x=800, y=520, size=320, anim="pulse")]),
     dict(shot="scene", bg="night", who="P", props=[P("jupiter", w="هيبان", x=560, y=520, size=460, anim="grow"),
-         P("1f590_fe0f", w="كف", x=780, y=860, size=230, anim="pop")], labels=[("كف إيدك!", "كف", 300, 880)]),
+         P("270b", w="كف", x=780, y=860, size=230, anim="pop")], labels=[("كف إيدك!", "كف", 300, 880)]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", sticker=("أحلى من القمر!", "أحلى"),
          props=[P("1f315", w="القمر", x=820, y=560, size=210, anim="pulse")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f30a", w="البحر", x=400, y=760, size=360, anim="grow"),
