@@ -8,7 +8,7 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Wallpaper")
 EP = dict(code="FS-B31", kind="ليه", title="السيراميك أبرد من السجادة؟ متأكد؟ 🦶", hook="مين أبرد؟",
           music=_m, credit=_c, lines=lines(
-    ("E", "السيراميك ساقع أوي… والسجادة دافية!"),
+    ("E", "السيراميك ده ساقع… والسجادة دافية!"),
     ("P", "الاتنين نَفْس الحرارة بالظبط… زي الأوضة."),
     ("E", "طب ليه رجلي بتقول حاجة تانية؟!"),
     ("P", "السيراميك بياخد دفا رجلِك بسرعة… فبتحسي إنها بردت."),
@@ -20,7 +20,7 @@ TAIL = 1.4
 CAPTION = "السيراميك اللي في بيتك أبرد من السجادة… ولا ده إحساس بس؟ 🦶🥶\n#فى_سبيل_العلم #ليه #الشتا #حرارة"
 PIN = "قبل الفيديو… كنت فاكر مين أبرد؟ 🤔👇"
 BEATS = [
-    dict(shot="hook", who="E", mood="panic", arms="up", sticker=("ساقع أوي!", "ساقع"),
+    dict(shot="hook", who="E", mood="panic", arms="up", sticker=("ساقع!", "ساقع"),
          props=[P("1f976", w=0, x=820, y=520, size=230, anim="shake"), P("rug", w="والسجادة", x=250, y=560, size=200, anim="pop")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f321_fe0f", w="الحرارة", x=540, y=720, size=340, anim="pulse")],
          number=("٢٢° = ٢٢°", "بالظبط", 540, 380, 120)),

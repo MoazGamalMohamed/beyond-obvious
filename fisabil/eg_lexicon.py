@@ -1486,3 +1486,6 @@ LEX.update({"بردت": ("بِرْدِت", "it got cold, past of بِرِد (B31
 LEX.update({k: v for k, v in {"غلبه": ("غَلَبُه", "beat him (T017)", "author")}.items() if k not in LEX})
 LEX.update({"وطلّعوا": ("وِطَلَّعُوا", "and they brought out, transitive (T008)", "author"), "وسدت": ("وِسَدِّت", "and it blocked (T008)", "author"), "وسدّت": ("وِسَدِّت", "and it blocked (T008)", "author")})
 LEX.update({k: v for k, v in {"وجاذبيته": ("وِجَاذْبِيِّتُه", "and its gravity (T011)", "author"), "رجّعتهم": ("رَجَّعِتْهُم", "it brought them back (T011)", "author"), "جريت": ("جِرِيت", "you ran (P080)", "author"), "وفتحته": ("وِفَتَحْتُه", "and you opened it (P080)", "author")}.items() if k not in LEX})
+LEX.update({k: v for k, v in {"فهمتها": ("فِهْمِتْهَا", "(people) understood it (F03)", "author"), "بيرو": ("بِيرُو", "Peru (T016)", "author")}.items() if k not in LEX})
+LEX.update({k: v for k, v in {"جامدة": ("جَامْدَة", "strong, fem. (T018)", "author"), "بدماغك": ("بِدِمَاغَك", "with your head (P045)", "author")}.items() if k not in LEX})
+LEX.update({k: v for k, v in {"فوقه": ("فُوقُه", "on it (T018)", "author"), "دماغك": ("دِمَاغَك", "your head (P045)", "author")}.items() if k not in LEX})

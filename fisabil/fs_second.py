@@ -68,7 +68,7 @@ def confirmed(reason, word, per, j, ipa, heard=None):
         k = next((i for i in range(len(per[j]) - 1, 0, -1) if per[j][i] in ("k", "kk")), None)
         mp = align([cls_s(x) for x, _ in flat], [cls_i(x) for x in ipa])
         m = mp[off + k] if k else None
-        return not m or ipa[m - 1][:1] in "aæɐɑɒʌ"
+        return not m or ipa[m - 1][:1] not in "iɪ"            # Jan 2: cadence heard B31 «رجلِك» as riglak in 8 of 8 windows where this listener wrote e: only a clear i clears it
     return True
 
 
