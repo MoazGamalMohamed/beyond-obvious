@@ -11,7 +11,7 @@ EP = dict(code="FS-B45", kind="ليه", title="ليه بتدوخ بعد ما ت�
     ("P", "ودنِك فيها أنابيب صغيرة مليانة مَيَّة."),
     ("P", "لما بتلفي… المَيَّة دي بتلف معاكي، ولما تقفي بتكمل لف!"),
     ("E", "يعني مخي فاكر إني لسه بلف؟"),
-    ("P", "عشان كده اللي بيرقص باليه… بيبص على نقطة ثابتة!"),
+    ("P", "عشان كده في الباليه… بيبصوا على نقطة ثابتة!"),
     ("E", "خلاص… هبص على الحيطة وألف من الأول!"),
 ))
 HEADER = "ليه بتدوخ؟"
@@ -27,7 +27,7 @@ BEATS = [
          labels=[("لسه بتلف!", "بتكمل", 540, 380)], kick="بتكمل"),
     dict(shot="react", who="E", mood="dizzy", bg="burst2", sticker=("مخي فاكر!", "فاكر"),
          props=[P("1f9e0", w="مخي", x=820, y=560, size=220, anim="spin")]),
-    dict(shot="scene", bg="sky", who="P", props=[P("1fa70", w="باليه", x=380, y=720, size=250, anim="spin"),
+    dict(shot="scene", bg="sky", who="P", props=[P("1fa70", w="الباليه", x=380, y=720, size=250, anim="spin"),
          P("1f3af", w="نقطة", x=780, y=720, size=230, anim="pulse")], labels=[("بص على نقطة!", "نقطة", 540, 380)]),
     dict(shot="react", who="E", mood="happy", arms="point", bg="burst3", sticker=("من الأول!", "الأول"),
          props=[P("1f3af", w="الحيطة", x=820, y=560, size=220, anim="pulse"), P("1f300", w="وألف", x=250, y=560, size=200, anim="spin")],
