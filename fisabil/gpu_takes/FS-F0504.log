@@ -8,79 +8,221 @@ CPU: Intel(R) Xeon(R) CPU @ 2.00GHz | cores 4 | threads 2
 /usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
   return self._float_to_str(self.smallest_subnormal)
 VOICE MODEL P: /kaggle/temp_m/r5 | E: /kaggle/temp_m/mergedM3
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   0%|          | 1/313 [00:00<00:42,  7.26it/s]Loading weights:  21%|██▏       | 67/313 [00:00<00:00, 332.81it/s]Loading weights:  41%|████      | 129/313 [00:00<00:00, 450.47it/s]Loading weights:  62%|██████▏   | 194/313 [00:00<00:00, 522.78it/s]Loading weights:  83%|████████▎ | 259/313 [00:00<00:00, 564.13it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 498.32it/s]
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 785.68it/s]
-Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 834.76it/s]
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 788.98it/s]
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 974.29it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 189/527 [00:00<00:00, 1835.31it/s]Loading weights:  71%|███████   | 373/527 [00:00<00:00, 1176.23it/s]Loading weights:  96%|█████████▌| 504/527 [00:00<00:00, 1170.90it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1221.87it/s]
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 899.63it/s]
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:11, 26.92it/s]Loading weights:  19%|█▉        | 59/313 [00:00<00:00, 282.59it/s]Loading weights:  35%|███▌      | 111/313 [00:00<00:00, 373.97it/s]Loading weights:  53%|█████▎    | 166/313 [00:00<00:00, 438.40it/s]Loading weights:  69%|██████▊   | 215/313 [00:00<00:00, 451.70it/s]Loading weights:  84%|████████▍ | 263/313 [00:00<00:00, 459.86it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 419.54it/s]
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 976.46it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 193/527 [00:00<00:00, 1922.32it/s]Loading weights:  73%|███████▎  | 386/527 [00:00<00:00, 1239.27it/s]Loading weights:  99%|█████████▉| 524/527 [00:00<00:00, 1180.16it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1249.87it/s]
-Loading weights:   0%|          | 0/421 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 155/421 [00:00<00:00, 1548.02it/s]Loading weights: 100%|██████████| 421/421 [00:00<00:00, 2816.80it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:08, 34.42it/s]Loading weights:  21%|██▏       | 67/313 [00:00<00:00, 355.69it/s]Loading weights:  41%|████      | 129/313 [00:00<00:00, 467.26it/s]Loading weights:  62%|██████▏   | 194/313 [00:00<00:00, 531.07it/s]Loading weights:  83%|████████▎ | 259/313 [00:00<00:00, 572.71it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 511.16it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 431.53it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 999.54it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 727.96it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1107.51it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 193/527 [00:00<00:00, 1832.96it/s]Loading weights:  72%|███████▏  | 377/527 [00:00<00:00, 1403.02it/s]Loading weights:  99%|█████████▉| 523/527 [00:00<00:00, 1353.97it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1410.85it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1121.73it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:07, 39.31it/s]Loading weights:  20%|██        | 63/313 [00:00<00:00, 352.85it/s]Loading weights:  40%|███▉      | 125/313 [00:00<00:00, 472.61it/s]Loading weights:  58%|█████▊    | 183/313 [00:00<00:00, 512.49it/s]Loading weights:  79%|███████▊  | 246/313 [00:00<00:00, 554.28it/s]Loading weights:  97%|█████████▋| 305/313 [00:00<00:00, 559.18it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 506.30it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1062.39it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 196/527 [00:00<00:00, 1807.63it/s]Loading weights:  72%|███████▏  | 377/527 [00:00<00:00, 1401.94it/s]Loading weights:  99%|█████████▉| 522/527 [00:00<00:00, 1317.53it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1381.30it/s]
+Loading weights:   0%|          | 0/421 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 243/421 [00:00<00:00, 2425.69it/s]Loading weights: 100%|██████████| 421/421 [00:00<00:00, 2355.56it/s]
 [transformers] [1mWav2Vec2Model LOAD REPORT[0m from: IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53
 Key            | Status     |  | 
 ---------------+------------+--+-
-lm_head.bias   | UNEXPECTED |  | 
 lm_head.weight | UNEXPECTED |  | 
+lm_head.bias   | UNEXPECTED |  | 
 
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1099.53it/s]
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 336/423 [00:00<00:00, 3356.55it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 3884.93it/s]
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights:  45%|████▌     | 192/424 [00:00<00:00, 1917.22it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 3168.59it/s]
-Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 834.00it/s]
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 9157.44it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 786.44it/s]
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 5973.52it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights:  49%|████▉     | 207/424 [00:00<00:00, 2068.67it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 3461.86it/s]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 645.39it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 10884.69it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 10615.26it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 6721.48it/s]
 /usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
   key_padding_mask = _canonical_mask(
-   word rule: مستني shadda on ن not heard m i s t a n i
-   time: synth 11 s, trim 25 s, checks 52 s
-[1] take 7: score=6 ear=['مستني'] sound=[('مِسْتَنِّي', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ق not confir']
-   time: synth 9 s, trim 24 s, checks 48 s
-[1] take 7: score=3 ear=[] sound=[('مِسْتَنِّي', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ق not confir']
-   time: synth 9 s, trim 24 s, checks 49 s
-[1] take 7: score=6 ear=[] sound=[('مِسْتَنِّي', 'not_like_moaz'), ('يِدُقّ', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on خ not confir', 'shadda on ق not confir']
-   time: synth 9 s, trim 24 s, checks 49 s
-[1] take 7: score=6 ear=['يدق'] sound=[('يِدُقّ', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ق not confir']
-   time: synth 9 s, trim 23 s, checks 49 s
-[1] take 7: score=16 ear=[] sound=[('يِدُقّ', 'qaf_hard'), ('مِسْتَنِّي', 'not_like_moaz'), ('القَلْب', 'qaf_hard'), ('يِدُقّ', 'qaf_hard')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs', 'shadda on خ not confir', 'shadda on ق not confir']
-   time: synth 9 s, trim 23 s, checks 48 s
-[1] take 7: score=3 ear=[] sound=[('مِسْتَنِّي', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ق not confir']
-   time: synth 9 s, trim 25 s, checks 51 s
-[1] take 7: score=4 ear=[] sound=[('مِسْتَنِّي', 'not_like_moaz'), ('يِدُقّ', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ق not confir']
+   word rule: إزاي إزاي: moaz wants fatha on ز (zz ii) zz ii
+   time: synth 8 s, trim 25 s, checks 52 s
+[2] take 3: score=5 ear=['إزاي'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on غ not confir']
+   word rule: إزاي shadda on ز not heard z a
+   time: synth 5 s, trim 24 s, checks 49 s
+[2] take 3: score=10 ear=['إزاي'] sound=[] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 19 phones/s vs']
+   word rule: إزاي إزاي: moaz wants fatha on ز (< zz ii y) < zz ii y
+   time: synth 5 s, trim 24 s, checks 50 s
+[2] take 3: score=5 ear=['إزاي'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on غ not confir']
+   word rule: إزاي إزاي: moaz wants fatha on ز (zz ii) zz ii
+   time: synth 5 s, trim 24 s, checks 50 s
+[2] take 3: score=5 ear=['إزاي'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on غ not confir']
+   word rule: إزاي إزاي: moaz wants fatha on ز (zz ii y) zz ii y
+   time: synth 5 s, trim 24 s, checks 49 s
+[2] take 3: score=3 ear=['إزاي'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   word rule: إزاي إزاي: moaz wants fatha on ز (< zz ii E ii) < zz ii E ii
+   time: synth 5 s, trim 24 s, checks 50 s
+[2] take 3: score=10 ear=['إزاي'] sound=[] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 25 phones/s vs']
+   word rule: إزاي إزاي: moaz wants fatha on ز (< zz ii) < zz ii
+   time: synth 5 s, trim 24 s, checks 49 s
+[2] take 3: score=3 ear=['إزاي'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   word rule: إزاي إزاي: moaz wants fatha on ز (< zz ii y) < zz ii y
+   time: synth 5 s, trim 24 s, checks 50 s
+[2] take 3: score=5 ear=['إزاي'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on غ not confir']
+   time: synth 5 s, trim 25 s, checks 50 s
+[2] take 3: score=6 ear=[] sound=[('ازَّاي', 'vowel_rare')] pauses=[] voice=DRIFT heavy=[] same=[] hes=[]
+   word rule: إزاي إزاي: moaz wants fatha on ز (< zz ii y) < zz ii y
+   time: synth 5 s, trim 25 s, checks 49 s
+[2] take 3: score=3 ear=['إزاي'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 2: score=3 takes=10 796s unref=['ازَّاي', 'أُمَّال', 'بِيْشَغَّلُه']
+   time: synth 8 s, trim 26 s, checks 51 s
+[3] take 8: score=7 ear=[] sound=[('بِتِطْلَع', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs', 'shadda on ي not confir']
+   time: synth 8 s, trim 24 s, checks 50 s
+[3] take 8: score=4 ear=[] sound=[('بِتِطْلَع', 'unlike_moaz'), ('نَفْسُه', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 8 s, trim 24 s, checks 52 s
+[3] take 8: score=6 ear=[] sound=[('حِتَّة', 'light_heavy'), ('بِتِطْلَع', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 8 s, trim 24 s, checks 50 s
+[3] take 8: score=6 ear=[] sound=[('صُغَيَّرَة', 'unlike_moaz'), ('بِتِطْلَع', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 8 s, trim 24 s, checks 51 s
+[3] take 8: score=6 ear=[] sound=[('حِتَّة', 'light_heavy'), ('بِتِطْلَع', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 8 s, trim 24 s, checks 50 s
+[3] take 8: score=10 ear=[] sound=[('صُغَيَّرَة', 'unlike_moaz'), ('بِتِطْلَع', 'unlike_moaz'), ('نَفْسُه', 'vowel_rare'), ('القَلْب', 'qaf_hard')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 8 s, trim 24 s, checks 50 s
+[3] take 8: score=4 ear=[] sound=[('بِتِطْلَع', 'unlike_moaz'), ('نَفْسُه', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 8 s, trim 24 s, checks 48 s
+[3] take 8: score=5 ear=[] sound=[('بِتِطْلَع', 'unlike_moaz'), ('نَفْسُه', 'vowel_rare'), ('شَرَارِت', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 8 s, trim 24 s, checks 49 s
+[3] take 8: score=14 ear=['نَفْسُه (rushed 45 phones/s)'] sound=[('حِتَّة', 'light_heavy'), ('بِتِطْلَع', 'unlike_moaz')] pauses=[] voice=OK heavy=['بِتِطْلَع'] same=[] hes=['rushed: 45 phones/s vs']
+   time: synth 8 s, trim 23 s, checks 51 s
+[3] take 8: score=7 ear=[] sound=[('حِتَّة', 'light_heavy'), ('بِتِطْلَع', 'unlike_moaz'), ('نَفْسُه', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 3: score=4 takes=10 826s unref=['القَلْب', 'نَفْسُه', 'شَرَارِت', 'كَهْرَبَا']
+   word rule: الدقيقة الدقيقة: ة read as a construct -t (dd a < ii < a t i) dd a < ii < a t i
+   time: synth 9 s, trim 23 s, checks 54 s
+[4] take 8: score=14 ear=['الدقيقة'] sound=[('بِتِطْلَع', 'unlike_moaz')] pauses=[] voice=DRIFT heavy=['بِتِطْلَع'] same=[] hes=[]
+   time: synth 9 s, trim 23 s, checks 52 s
+[4] take 8: score=10 ear=[] sound=[('بِتِطْلَع', 'unlike_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 20 phones/s vs']
+   word rule: لوحدها لوحدها: moaz wants fatha on ه (< u H d a h i) < u H d a h i
+   time: synth 9 s, trim 24 s, checks 52 s
+[4] take 8: score=11 ear=['لوحدها'] sound=[('بِتِطْلَع', 'unlike_moaz'), ('الشَّرَارَة', 'vowel_rare'), ('لُوحْدَهَا', 'vowel_rare'), ('الدِّقِيقَة', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 29 phones/s vs']
+   word rule: الدقيقة الدقيقة: ة read as a construct -t (dd i < ii < a t i) dd i < ii < a t i
+   time: synth 9 s, trim 25 s, checks 52 s
+[4] take 8: score=11 ear=['الدقيقة'] sound=[('دِي', 'light_heavy'), ('بِتِطْلَع', 'unlike_moaz')] pauses=[('لوحدها', 0.33)] voice=OK heavy=[] same=[] hes=[]
+   time: synth 9 s, trim 24 s, checks 52 s
+[4] take 8: score=18 ear=[] sound=[('دِي', 'light_heavy'), ('الدِّقِيقَة', 'qaf_hard'), ('بِتِطْلَع', 'unlike_moaz'), ('الدِّقِيقَة', 'qaf_hard')] pauses=[('لوحدها', 0.4)] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs', 'rushed: 24 phones/s vs']
+   word rule: الدقيقة الدقيقة: ة read as a construct -t (dd a < ii < a t i) dd a < ii < a t i
+   time: synth 9 s, trim 24 s, checks 51 s
+[4] take 8: score=13 ear=['الدقيقة'] sound=[('دِي', 'light_heavy'), ('بِتِطْلَع', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs', 'rushed: 27 phones/s vs']
+   word rule: الدقيقة الدقيقة: ة read as a construct -t (dd i < ii < a t i) dd i < ii < a t i
+   time: synth 8 s, trim 24 s, checks 52 s
+[4] take 8: score=11 ear=['الدقيقة'] sound=[('بِتِطْلَع', 'unlike_moaz'), ('الشَّرَارَة', 'vowel_rare')] pauses=[('لوحدها', 0.43)] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs']
+   word rule: لوحدها لوحدها: moaz wants fatha on ه (l < u H d a h i) l < u H d a h i
+   word rule: الدقيقة الدقيقة: ة read as a construct -t (dd i < ii < a t) dd i < ii < a t
+   time: synth 9 s, trim 24 s, checks 51 s
+[4] take 8: score=16 ear=['لوحدها', 'الدقيقة'] sound=[('دِي', 'light_heavy'), ('بِتِطْلَع', 'unlike_moaz'), ('الشَّرَارَة', 'vowel_rare'), ('لُوحْدَهَا', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs']
+   time: synth 9 s, trim 24 s, checks 51 s
+[4] take 8: score=15 ear=[] sound=[('الدِّقِيقَة', 'qaf_hard'), ('بِتِطْلَع', 'unlike_moaz'), ('الشَّرَارَة', 'vowel_rare'), ('الدِّقِيقَة', 'vowel_rare'), ('الدِّقِيقَة', 'qaf_hard')] pauses=[('لوحدها', 0.47)] voice=OK heavy=[] same=[] hes=['rushed: 22 phones/s vs']
+   word rule: لوحدها لوحدها: moaz wants fatha on ه (l < u H d a h i) l < u H d a h i
+   word rule: الدقيقة الدقيقة: ة read as a construct -t (dd i < ii < a t i) dd i < ii < a t i
    time: synth 9 s, trim 24 s, checks 50 s
-[1] take 7: score=4 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on خ not confir', 'shadda on ق not confir']
-   time: synth 9 s, trim 24 s, checks 49 s
-[1] take 7: score=5 ear=[] sound=[('مِسْتَنِّي', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on خ not confir', 'shadda on ق not confir']
-   time: synth 9 s, trim 22 s, checks 47 s
-[1] take 7: score=6 ear=['يدق'] sound=[('يِدُقّ', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ق not confir']
-   => line 1: score=3 takes=10 824s unref=['القَلْب', 'أَوَامِر', 'يِدُقّ']
-   time: synth 10 s, trim 21 s, checks 49 s
-[11] take 7: score=5 ear=['يسرع'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on خ not confir']
-   word rule: يسرع shadda on ر not heard ii S A r E
-   time: synth 9 s, trim 23 s, checks 51 s
-[11] take 7: score=17 ear=['يسرع'] sound=[('القَلْب', 'qaf_hard'), ('يِسَرَّع', 'vowel_rare'), ('بِيِقْدَر', 'qaf_hard'), ('القَلْب', 'qaf_hard')] pauses=[('يهديه', 0.34)] voice=OK heavy=[] same=[] hes=['shadda on خ not confir']
-   time: synth 11 s, trim 23 s, checks 51 s
-[11] take 7: score=5 ear=[] sound=[('يِسَرَّع', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs', 'shadda on خ not confir']
-   word rule: يهديه shadda on د not heard y a h a d ii
-   time: synth 11 s, trim 23 s, checks 50 s
-[11] take 7: score=6 ear=['يهديه'] sound=[('يِسَرَّع', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on غ not confir']
-   time: synth 11 s, trim 23 s, checks 50 s
-[11] take 7: score=19 ear=['يسرع', 'بس (vowel/h after s: b a ss i)'] sound=[('يِسَرَّع', 'vowel_rare'), ('بِيِقْدَر', 'qaf_hard'), ('القَلْب', 'qaf_hard')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 27 phones/s vs', 'shadda on خ not confir', 'shadda on غ not confir']
-   word rule: يسرع shadda on ر not heard i S A r E
-   time: synth 11 s, trim 23 s, checks 49 s
-[11] take 7: score=13 ear=['يسرع', 'يسرع', 'بس (vowel/h after s: b a ss a)'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 29 phones/s vs', 'shadda on خ not confir']
-   time: synth 11 s, trim 23 s, checks 51 s
-[11] take 7: score=8 ear=['يسرع'] sound=[('يِسَرَّع', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on خ not confir', 'shadda on غ not confir']
-   time: synth 11 s, trim 23 s, checks 51 s
-[11] take 7: score=3 ear=[] sound=[('يِسَرَّع', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on خ not confir']
-   time: synth 11 s, trim 23 s, checks 50 s
-[11] take 7: score=8 ear=['يسرع', 'بس (vowel/h after s: b a ss i)'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on خ not confir']
-   time: synth 11 s, trim 23 s, checks 43 s
-[11] take 7: score=6 ear=['بس (vowel/h after s: b a s a)'] sound=[('يِسَرَّع', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs']
-   => line 11: score=3 takes=10 827s unref=['وِالمُخّ', 'بِيِقْدَر', 'يِسَرَّع', 'القَلْب', 'يْهَدِّيه', 'بَس', 'مَبْيِشَغَّلُوش']
+[4] take 8: score=13 ear=['لوحدها', 'الدقيقة'] sound=[('بِتِطْلَع', 'unlike_moaz'), ('الشَّرَارَة', 'vowel_rare'), ('لُوحْدَهَا', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 27 phones/s vs']
+   => line 4: score=10 takes=10 842s unref=['الشَّرَارَة', 'لُوحْدَهَا', 'سَبْعِين', 'الدِّقِيقَة']
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   time: synth 7 s, trim 22 s, checks 49 s
+[8] take 7: score=13 ear=['وده', 'اللي', 'اللي (sliver/dip after it)'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['«اللي» 0.23s, dip 30 m', 'rushed: 24 phones/s vs']
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   time: synth 7 s, trim 24 s, checks 49 s
+[8] take 7: score=3 ear=[] sound=[('بِيِطْلَع', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 7 s, trim 24 s, checks 49 s
+[8] take 7: score=3 ear=[] sound=[('بِيِطْلَع', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   time: synth 7 s, trim 24 s, checks 49 s
+[8] take 7: score=5 ear=[] sound=[('بِيِطْلَع', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 22 phones/s vs']
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   time: synth 7 s, trim 23 s, checks 49 s
+[8] take 7: score=3 ear=[] sound=[('بِيِطْلَع', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 7 s, trim 23 s, checks 49 s
+[8] take 7: score=8 ear=['اللي (sliver/dip after it)'] sound=[('بِيِطْلَع', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['«اللي» 0.20s, dip 70 m']
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   word rule: القلب القلب: final ب before the pause not heard (i l < aa l) i l < aa l
+   time: synth 7 s, trim 23 s, checks 48 s
+[8] take 7: score=13 ear=['اللي (sliver/dip after it)', 'القلب'] sound=[('بِيِطْلَع', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['«اللي» 0.26s, dip 60 m', 'rushed: 25 phones/s vs']
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   time: synth 7 s, trim 24 s, checks 49 s
+[8] take 7: score=3 ear=[] sound=[('بِيِطْلَع', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   time: synth 7 s, trim 24 s, checks 50 s
+[8] take 7: score=13 ear=['اللي (sliver/dip after it)'] sound=[('بِيِطْلَع', 'unlike_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['«اللي» 0.17s, dip 70 m']
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   time: synth 7 s, trim 24 s, checks 49 s
+[8] take 7: score=6 ear=[] sound=[('بِيِطْلَع', 'unlike_moaz')] pauses=[] voice=OK heavy=['الخَطّ'] same=[] hes=[]
+   => line 8: score=3 takes=10 798s unref=['رَسْم', 'القَلْب', 'الخَطّ', 'وِيِنْزِل']
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   word rule: المسلسلات المسلسلات: final ت before the pause not heard (l m u s a l s a l a y) l m u s a l s a l a y
+   time: synth 6 s, trim 22 s, checks 47 s
+[9] take 4: score=17 ear=['تيييت', 'في (rushed 33 phones/s)', 'المسلسلات'] sound=[('بِيِبْقَى', 'vowel_rare')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 33 phones/s vs']
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   time: synth 5 s, trim 22 s, checks 46 s
+[9] take 4: score=4 ear=['تيييت'] sound=[('بِيِبْقَى', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   time: synth 6 s, trim 23 s, checks 46 s
+[9] take 4: score=9 ear=['تيييت', 'في (rushed 33 phones/s)'] sound=[('بِيِبْقَى', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 33 phones/s vs']
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   time: synth 6 s, trim 23 s, checks 46 s
+[9] take 4: score=4 ear=['تيييت'] sound=[('بِيِبْقَى', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   time: synth 5 s, trim 23 s, checks 47 s
+[9] take 4: score=3 ear=['تيييت'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   word rule: المسلسلات المسلسلات: final ت before the pause not heard (l m u s a l s a l i) l m u s a l s a l i
+   time: synth 5 s, trim 23 s, checks 46 s
+[9] take 4: score=15 ear=['تيييت', 'المسلسلات'] sound=[('بِيِبْقَى', 'vowel_rare'), ('المُسَلْسَلَات', 'vowel_rare')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 21 phones/s vs']
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   time: synth 6 s, trim 23 s, checks 45 s
+[9] take 4: score=4 ear=['تيييت'] sound=[('بِيِبْقَى', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 6 s, trim 23 s, checks 47 s
+[9] take 4: score=8 ear=['تيييت', 'في (rushed 40 phones/s)'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 40 phones/s vs']
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   word rule: المسلسلات المسلسلات: final ت before the pause not heard (l m u s a l s a l i i) l m u s a l s a l i i
+   time: synth 6 s, trim 23 s, checks 47 s
+[9] take 4: score=12 ear=['تيييت', 'في (rushed 33 phones/s)', 'المسلسلات'] sound=[('المُسَلْسَلَات', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 33 phones/s vs']
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   time: synth 6 s, trim 23 s, checks 45 s
+[9] take 4: score=9 ear=['تيييت', 'في (rushed 33 phones/s)'] sound=[('المُسَلْسَلَات', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 33 phones/s vs']
+   => line 9: score=3 takes=10 746s unref=['بِيِبْقَى', 'المُسَلْسَلَات', 'تِيييت']
+   time: synth 10 s, trim 25 s, checks 55 s
+[12] take 13: score=5 ear=[] sound=[('بِيْدُقّ', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir', 'shadda on ق not confir']
+   time: synth 10 s, trim 25 s, checks 55 s
+[12] take 13: score=10 ear=[] sound=[('بِيْدُقّ', 'not_like_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['shadda on ي not confir', 'shadda on ق not confir']
+   word rule: القديمة القديمة: ة read as a construct -t (l q A d ii m a t i) l q A d ii m a t i
+   time: synth 10 s, trim 25 s, checks 56 s
+[12] take 13: score=33 ear=['بيدق', 'القديمة'] sound=[('القَلْب', 'qaf_hard'), ('القَدِيمَة', 'qaf_hard'), ('بِيْدُقّ', 'not_like_moaz'), ('القَلْب', 'qaf_hard'), ('القَلْب', 'qaf_hard'), ('بِيْدُقّ', 'qaf_hard'), ('القَدِيمَة', 'qaf_hard')] pauses=[('القلب', 0.34)] voice=OK heavy=[] same=[] hes=['rushed: 20 phones/s vs', 'shadda on ي not confir', 'shadda on ق not confir']
+   word rule: القديمة القديمة: ة read as a construct -t (u l < a d ii m a t i) u l < a d ii m a t i
+   time: synth 10 s, trim 25 s, checks 54 s
+[12] take 13: score=10 ear=['القديمة'] sound=[('بِيْدُقّ', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 21 phones/s vs', 'shadda on ي not confir', 'shadda on ق not confir']
+   word rule: القديمة القديمة: ة read as a construct -t (l < a d ii m a t i) l < a d ii m a t i
+   time: synth 10 s, trim 25 s, checks 56 s
+[12] take 13: score=11 ear=['بيدق', 'القديمة'] sound=[('بِيْدُقّ', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir', 'shadda on ق not confir']
+   word rule: القديمة القديمة: ة read as a construct -t (u l q A d ii m a t i) u l q A d ii m a t i
+   time: synth 10 s, trim 24 s, checks 56 s
+[12] take 13: score=34 ear=['بيدق', 'القديمة'] sound=[('بِيْدُقّ', 'qaf_hard'), ('القَدِيمَة', 'qaf_hard'), ('بِيْدُقّ', 'unlike_moaz'), ('القَلْب', 'qaf_hard'), ('القَلْب', 'qaf_hard'), ('بِيْدُقّ', 'qaf_hard'), ('القَدِيمَة', 'qaf_hard')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['shadda on ي not confir']
+   time: synth 10 s, trim 25 s, checks 56 s
+[12] take 13: score=26 ear=[] sound=[('القَدِيمَة', 'qaf_hard'), ('القَلْب', 'qaf_hard'), ('القَلْب', 'qaf_hard'), ('بِيْدُقّ', 'qaf_hard'), ('القَدِيمَة', 'qaf_hard')] pauses=[('الجديد', 0.28)] voice=DRIFT heavy=[] same=[] hes=['shadda on ي not confir', 'shadda on ق not confir']
+   time: synth 10 s, trim 25 s, checks 57 s
+[12] take 13: score=28 ear=[] sound=[('القَلْب', 'qaf_hard'), ('القَلْب', 'qaf_hard'), ('أَعْصَابُه', 'vowel_rare'), ('القَلْب', 'qaf_hard'), ('القَلْب', 'qaf_hard'), ('بِيْدُقّ', 'qaf_hard'), ('القَدِيمَة', 'qaf_hard')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['shadda on ي not confir', 'shadda on ق not confir']
+   word rule: القديمة القديمة: ة read as a construct -t (l < a d ii m a t i) l < a d ii m a t i
+   time: synth 10 s, trim 26 s, checks 57 s
+[12] take 13: score=40 ear=['الجديد', 'بيدق', 'القديمة'] sound=[('القَلْب', 'qaf_hard'), ('بِيْدُقّ', 'qaf_hard'), ('بِيْدُقّ', 'unlike_moaz'), ('القَلْب', 'qaf_hard'), ('القَلْب', 'qaf_hard'), ('بِيْدُقّ', 'qaf_hard'), ('القَدِيمَة', 'qaf_hard')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 20 phones/s vs', 'rushed: 20 phones/s vs', 'rushed: 21 phones/s vs', 'shadda on ي not confir', 'shadda on ق not confir']
+   word rule: القديمة القديمة: ة read as a construct -t (u l q A d ii m a t) u l q A d ii m a t
+   time: synth 10 s, trim 25 s, checks 57 s
+[12] take 13: score=25 ear=['بيدق', 'القديمة'] sound=[('القَدِيمَة', 'qaf_hard'), ('القَلْب', 'qaf_hard'), ('القَلْب', 'qaf_hard'), ('بِيْدُقّ', 'qaf_hard'), ('القَدِيمَة', 'qaf_hard')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir', 'shadda on ق not confir']
+   => line 12: score=5 takes=10 906s unref=['عَمَلِيَّات', 'زَرْع', 'القَلْب', 'القَلْب', 'الجِدِيد', 'الجِدِيد', 'أَعْصَابُه', 'القَدِيمَة']
 VOICEDONE
