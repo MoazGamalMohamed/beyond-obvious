@@ -6,7 +6,7 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Sneaky_Snitch")
 EP = dict(code="FS-U03", kind="معلومة", title="الصرصار بيعيش أسبوع من غير راسه؟! 🪳", hook="من غير راسه؟!",
           music=_m, credit=_c, lines=lines(
-    ("P", "ده الصرصار ممكن يعيش سبع أيام… والراس مقطوعة!"),
+    ("P", "ده الصرصار ممكن يعيش سبع أيام من غير راسه!"),
     ("E", "وأنا من غير موبايلي… هموت!"),
 ))
 HEADER = "الصرصار يعيش من غير راس!"
@@ -16,7 +16,7 @@ CAPTION = "الصرصار بيتنفس من فتحات في جسمه كله… �
 PIN = "تفتكر إيه اللي بيموّت الصرصار في الآخر؟ 🪳👇"
 BEATS = [
     dict(shot="scene", bg="burst", who="P", props=[P("1fab3", w=0, x=540, y=740, size=300, anim="shake")],
-         number=("٧ أيام", "سبع", 540, 380, 160), kick="والراس"),
+         number=("٧ أيام", "سبع", 540, 380, 160), kick="راسه"),
     dict(shot="react", who="E", mood="panic", arms="up", bg="burst2", sticker=("من غير موبايل؟!", "موبايلي"),
          props=[P("1f4f1", w="موبايلي", x=820, y=560, size=210, anim="shake")], end_sfx="boing"),
 ]
