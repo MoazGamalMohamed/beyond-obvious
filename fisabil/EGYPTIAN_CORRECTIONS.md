@@ -123,8 +123,10 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | 2026-12-10 | F03 c4 L3 still failed (ورسمها dropped a); c7: «بس…حتة» extra vowel, «عالم قديم… قال» MSA q, Mariam «صاحي؟! ده أنا…» slid into Ramy on the one-word opening | «وبعدين حد فهمها غلط.», «أي حتة صغيرة تتأذي… بتأثر على الكلام، أو الحركة، أو النظر.», «والخرافة دي جت من كلام… محدش فهمه صح.», «ده أنا بخاف من الحقنة!» | `films/FS_F03 (c4, c7)` |
 | 2026-12-10 | F03 c5 L8 dead air after «بكتير…»; c6 L8 «دَوَّر» shadda not held | comma for …; «وأول رائد فضاء صيني… ملقاش السور.» | `films/FS_F03 (c5, c6)` |
 | 2026-12-12 | moaz: «this arabic part is taking forever». Measured: the every-word vowel rule rejects 88% of moaz's OWN reading (28% of his words flagged), a line needed 6.4 takes, 23% of lines failed all 36 takes, 129 rewords in six days; the GPU waves kept both listeners on the CPU (libcublas.so.12 missing on Kaggle's image) | FAST LANE: dropped / extra / unclear short vowels block only on the words moaz corrected and the minimal pairs, and rank the takes elsewhere (stored per line as `soft`); every other check still blocks on every word; the listeners run on the GPU and the CPU hears each kept take again | `fisabil_tts.STRICT_DEFAULT + MOAZ_HEARD + synth_best, kaggle_assets/fs_voice_kernel.py` |
+| 2027-01-02 | 33 Shorts + the 8 finished stories: 81 lines failed take after take. Words the voice keeps breaking: مرات (marroot, 22 of 27), أكسجين (uksi-jiin), زعلانة, والأرض, المطبخ with u, بتطلع, إزاي (27 of 62); stories: years, غلاس, مئات, ذئاب, نجا | said with words it holds (same fact, same picture; picture anchors moved with the words): A21 B23 P042 A23 U05 P047 P049 A28 B31 P052 B32 P056 A32 B33 A34 B34 B35 B38 P070 B41 P072 A39 P075 B42 P088 B45 A44 P022 T008 T009 T011 T016 T017 T018 T020 T023 | `eps/FS_*.py, eg_lexicon (Jan 2 block)` |
+| 2027-01-02 | correct takes refused for ever: (1) word-bank reference written from a mis-hearing of moaz's own clip, (2) «ة said as -t» written by ONE listener from formal grammar (it does so on 61 of 603 of moaz's OWN ة words) | (1) such a word is also compared with its own vowelled spelling, only if the take carries every consonant; (2) the second listener or a transcript must have the t too («شوية بشوية» still refused). Thresholds unchanged | `fs_gate.spelling_ref, fs_second.py; fs_rejudge.py + fs_promote_cands.py re-judge stored takes; fs_ready_check.py = is a code ready` |
 
-## moaz's own corrections (167 words, never overridden)
+## moaz's own corrections (195 words, never overridden)
 
 | Word | Say it | Note |
 |---|---|---|
@@ -138,9 +140,12 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | الأسانسير | الأَصَانْصِير | close to ص (moaz Dec 19) |
 | الأسانسيرات | الأَصَانْصِيرَات | close to ص (moaz Dec 19) |
 | الباليه | البَالِيه |  |
+| الجاية | الجَايَة | next (f.): moaz reads ig-gaaya, long aa, single y (his recording, T010 L9 Dec 25) |
 | الجلد | الجِلْد | the skin: kasra on ج (moaz Dec 21) |
 | الساقعة | السَّاقْعَة | ق = hamza |
 | الشَّمال | الشَّمَال | NORTH = fatha on ش (moaz Dec 20); left hand = شِمال |
+| العرق | العَرَق | the sweat (moaz) |
+| العضلة | العَضَلَة |  |
 | العضم | العَضْم |  |
 | القاهرة | القَاهِرَة | ق said q, never a hamza (moaz Dec 20) |
 | الكوتش | الكَوِتْش | tyre: moaz Dec 12, he says kawitsh with a SHORT a (his Dec 12 recording), never kaawitsh / kuutsh |
@@ -154,10 +159,14 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | انقذوها | أَنْقَزُوهَا |  |
 | اِضَّرَب | اِضَّرَب | moaz Dec 16 19:58Z: was hit (passive) |
 | بالجلد | بِالجِلْد | with the skin |
+| بالعرق | بِالعَرَق | with sweat |
 | بالقاهرة | بِالقَاهِرَة | ق said q (moaz Dec 20) |
 | باليه | بَالِيه |  |
 | بتدمع | بِتْدَمَع | fatha on dal (moaz Dec 14 18:23Z) |
 | بتطلع | بِتِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
+| بتطلّع | بِتْطَلَّع |  |
+| بتغرز | بِتِغْرِز |  |
+| بتكبر | بِتِكْبَر |  |
 | بتنقذ | بِتِنْقِز |  |
 | بس | بَس |  |
 | بيبعت | بِيِبْعَت | sends: sukun on the 2nd ب (moaz Dec 21) |
@@ -173,6 +182,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | بيقطعوها | بِيْقَطَّعُوهَا | shadda on ط (moaz Dec 20, family) |
 | بينقذ | بِيِنْقِز |  |
 | بينقذني | بِيِنْقِزْنِي |  |
+| بيوصل | بِيُوصَل | arrives, moaz biyuuSal |
 | بيوصّل | بِيْوَصَّل |  |
 | بيوصّلها | بِيْوَصَّلْهَا |  |
 | بُعْد | بُعْد | distance, على بعد (moaz Dec17) |
@@ -184,12 +194,14 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | تخنق | تُخْنُق |  |
 | تضلم | تِضْلَم | gets dark |
 | تطلع | تِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
+| تكبر | تِكْبَر |  |
 | تلاتاشر | تَلَاتَاشَر | talataashar, plain ت (moaz Dec 16 + Dec 20: never تلاتشر) |
 | تلت | تِلْت |  |
 | تم | تَمّ |  |
 | تنقذ | تِنْقِز | heavy q (moaz Dec 14) |
 | تَلَت | تَلَت | moaz Dec 16 19:58Z: «تلت أيام» = talat (not tlaat; تلت alone = tilt, a third) |
 | جواه | جُوَّاه | shadda on و (moaz Dec 20) |
+| حط | حُطّ |  |
 | خَد | خَد | took (past; moaz Dec 19 B15 «مين خد») |
 | ربعمية | رُبْعُمِيَّة |  |
 | رسمي | رَسْمِي | official, LIGHT seen not sad (moaz Dec17) |
@@ -200,24 +212,33 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | سايل | سَايِل |  |
 | سبعمية | سُبْعُمِيَّة | damma on sin (moaz Dec 14) |
 | سخن | سُخْن | light س (P017 Dec 20 heard heavy ص) |
+| سنتي | صَانْتِي | moaz Dec 7: with a ص |
 | شحنا | شَحَنَّا | we loaded: shadda on ن (moaz Dec 20) |
 | شحنّا | شَحَنَّا | we loaded: shadda on ن (moaz Dec 20) |
 | شرق | شِرِق |  |
 | شرقت | شِرْقِت |  |
 | شوفتك | شُفْتَك |  |
+| شَبَه | شَبَه | looks like (moaz Dec 24 A19 «شبه فروع الشجر»: fatha on ش and ب) |
 | شَمال | شَمَال | north (moaz Dec 20) |
 | شُوَيِّت | شُوَيِّت | شوية + noun = shuwayyit (taa heard) |
 | صحيت | صِحْيِت | moaz Dec 15: sukun on ح |
 | طرة | طُرَة | damma on ط (moaz Dec 20) |
+| عرق | عَرَق | sweat (moaz) |
+| عرقك | عَرَقَك | your sweat (moaz) |
+| عرقه | عَرَقُه | his sweat |
+| عرقها | عَرَقْهَا | her sweat |
+| عضلة | عَضَلَة |  |
 | عضم | عَضْم |  |
 | عميق | عَمِيق | deep (keep ق) |
 | غَرَّقِت | غَرَّقِت | she flooded/drowned (something): shadda on ر, moaz Dec 17 |
 | فبتطلع | فَبِتِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
 | فبيطلع | فَبِيِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
+| فبيطلّع | فَبِيْطَلَّع |  |
+| فحط | فَحُطّ |  |
 | فراخ | فِرَاخ | kasra on ف (short fi) + light raa (moaz Dec 14) |
 | فقطعوه | فَقَطَّعُوه | shadda on ط (moaz Dec 20, family) |
 | فيطلع | فَيِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
-| فِرَق | فِرَق | teams (plural of فرقة): kasra on ف (moaz Dec 20); فَرْق = difference |
+| فِرَق | فِرَق | teams |
 | قالي | قَالِّي |  |
 | قدام | قُدَّام | ق = hamza |
 | قصاده | قُصَادُه | ق = hamza |
@@ -233,9 +254,11 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | للشَّمال | لِلشَّمَال | north (moaz Dec 20) |
 | للقاهرة | لِلْقَاهِرَة | ق said q (moaz Dec 20) |
 | للقنبلتين | لِلْقُنْبِلْتِين | kasra ب (moaz Dec17) |
+| لوحدها | لُوحْدَهَا | by itself (f.), moaz luHdaha |
 | ماتطلعش | مَاتِطْلَعْش | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
 | ماتفوتش | مَاتْفَوِّتْش | shadda on و |
 | ماراثون | مَارَاثُون | marathon: with ث (θ), moaz Dec 17 |
+| مايل | مَايِل |  |
 | مبيتعورش | مَبْيِتْعَوَّرْش |  |
 | متر | مِتْر | sukun on ت |
 | متفوتش | مَتْفَوِّتْش | shadda on و |
@@ -249,6 +272,7 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | مستقيمين | مُسْتَقِيمِين | keep ق |
 | مسكتها | مِسْكِتْهَا | moaz Dec 16 22:43Z: T002 L7 «مسكتها» replaces «مسكت فيها» |
 | مسلة | مِسَلَّة | kasra on م, shadda on ل (moaz Dec 20) |
+| مليار | مُلْيَار |  |
 | منزلش | مَنْزِلْش |  |
 | موت | مُوت | damma ō, never mawt (moaz Dec 19 T005) |
 | نشف | نَشِّف | kasra on shin (moaz Dec 14) |
@@ -259,10 +283,12 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | هتضلم | هَتِضْلَم | will get dark (kasra on ت) |
 | هتطلع | هَتِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
 | هتعدي | هَتْعَدِّي | will pass through: sukun on ت, shadda on د (moaz Dec 21, P019 «الكهربا هتعدي فيك»); «هتِعْدِي» = will infect |
+| هتغرز | هَتِغْرِز |  |
 | هيبعت | هَيِبْعَت | will send |
 | هيحصلنا | هَيِحْصَلِّنَا |  |
 | هيخبط | هَيِخْبَط |  |
 | هيطلع | هَيِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
+| هيطلّع | هَيْطَلَّع |  |
 | وأربعمية | وِرُبْعُمِيَّة |  |
 | وأصحاب | وِأَصْحَاب |  |
 | واحدة | وَاحْدَة |  |
@@ -272,8 +298,10 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | والعضم | وِالعَضْم |  |
 | والقاهرة | وِالقَاهِرَة | ق said q (moaz Dec 20) |
 | وبتطلع | وِبِتِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
+| وبتكبر | وِبِتِكْبَر |  |
 | وبيبعت | وِبِيِبْعَت | and sends |
 | وبيطلع | وِبِيِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
+| وبيطلّع | وِبِيْطَلَّع |  |
 | وتطلع | وِتِطْلَع | sukun on ط (moaz Dec 20 P017 «فبيطلع», family) |
 | وتلاتاشر | وِتَلَاتَاشَر | moaz Dec 16 18:47Z spelling |
 | وتم | وِتَمّ |  |
@@ -283,6 +311,8 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | وسبعمية | وِسُبْعُمِيَّة | damma on sin (moaz Dec 14) |
 | وسط | وِسْط | moaz Dec 14: kasra on waw |
 | وعدتني | وِعَدِتْنِي |  |
+| وعرقك | وِعَرَقَك | and your sweat (moaz) |
+| وفِرَق | وِفِرَق | and teams |
 | وقعت | وِقْعِت | no doubled ق (moaz Dec17) |
 | وكور | وِكُوَر | plural of كورة: damma on ك (moaz Dec 20) |
 | ووقعت | وِوِقْعِت | ق sukun like وقعت (moaz Dec 17) |
@@ -296,14 +326,13 @@ This file is generated from the rules the gate uses (`python -I fs_corrections_d
 | يِطَلَّعُوا | يِطَلَّعُوا | bring up; يطلعوا alone = yitla3u (go up) |
 | يِعْدِي | يِعْدِي | infects (subj.) |
 
-## Corrected against native Egyptian speech (21 words)
+## Corrected against native Egyptian speech (20 words)
 
 Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging Face `Rabe3/egyptian-arabic-tts-diacritized`).
 
 | Word | Say it | Natives say |
 |---|---|---|
 | ارسم | اِرْسِم | أَرْسِمْ ×7 |
-| الأكسجين | الأُكْسِجِين | الْأُكْسِجِينْ ×34, الْأُكْسِجِينِ ×1 |
 | التلت | التِّلْت | التِّلْتِ ×4, التَّلَتْ ×1 |
 | المريخ | المَرِّيخ | الْمَرِّيخْ ×86, الْمَرِيخْ ×52 |
 | بتصرف | بِتِصْرِف | بِتِصْرِفْ ×14, بِتَصْرِفْ ×6 |
@@ -331,8 +360,8 @@ Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging 
 | آخر | أَاخِر / أاخر | tashkeel |
 | آخرك | ءَاخْرَك / أَاخْرَك | tashkeel |
 | أعطس | أَعْطُس / أعْطَسْ | tashkeel |
-| أكسجين | أُكْسِدْجِين / أكسدجين | tashkeel |
-| الأكسجين | الأُكْسِدْجِين / الأكسدجين | tashkeel |
+| أكسجين | أُكْسُدْجِين / أكسدجين | tashkeel |
+| الأكسجين | الأُكْسُدْجِين / الأكسدجين | tashkeel |
 | الذرات | الزَّرَّات | tashkeel |
 | الساقعة | السَّأْعَة / السَّاءْعَة | alt0 |
 | المَيَّة | الما يَّه / المَيَّا / المية / الميه / المَيْيَة | bare |
@@ -369,7 +398,7 @@ Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging 
 | هو | هُوْوَ | tashkeel |
 | هي | هِيْيَ | tashkeel |
 | وآخر | وِأَاخِر / وأاخر | tashkeel |
-| والأكسجين | وِالأُكْسِدْجِين / والأكسدجين | tashkeel |
+| والأكسجين | وِالأُكْسُدْجِين / والأكسدجين | tashkeel |
 | والحباية | وِالحَبْبَايَة | tashkeel |
 | والدبور | وِالدَّبْبُور | tashkeel |
 | والعضم | وِالعَضْم / والعَضم | tashkeel |
@@ -386,9 +415,9 @@ Source: speech-conditioned tashkeel of ~81k native Egyptian utterances (Hugging 
 
 الزهرة، الصدفة، المية، النفس، بتعدي، بلعت، بيعدي، تعدي، تموتك، حب، شعر، صدفة، علم، غرقت، معدي، ملك، مية، نفس، نفسي، نية، هتعدي، هتموتك، هيعدي، يعدي
 
-## Construct state (iḍāfa): 193 pairs said with -it, 218 pairs kept -a
+## Construct state (iḍāfa): 201 pairs said with -it, 222 pairs kept -a
 
-Said with -it: أسطوانة دهب، أغطية توابيت، أنبوبة إزاز، إبرة الدبور، إبرة النحلة، إزازة حاجة، إزازة شرب، بتاعة المخ، بحاجة خشب، بحيرة فيكتوريا، بحيرة ناصر، بردية إيبرس، برية أمريكا، بسرعة ألف، بسرعة الصاروخ، بسرعة القطر، بسرعة خمسة، بسرعة ستين، بسرعة عربية، بسرعة مية، بطارية عربيتك، بطلة الكسل، بعاصفة تلج، بقوة أضعاف، بقوة مية، بمحطة كهربا، تلتمية كيلو، تلتمية مليون، جارة درب، جايزة نوبل، حالة رعب، حباية رمل، حباية فشار، حتة أمان، حتة إزاز، حتة الموج، حتة حلاوة، حتة خشب، حتة صحرا، حتة ملح، حرارة تلاتاشر، حلة شوربة، حمولة عربية، حياة أجدادنا، حياة ملايين، خريطة اللسان، خوذة حد، خيمة بدو، دودة الودن، رائدة فضا، رحلة استكشاف، رحلة رعب، رحلة شغل، رحلة صيد، رمشة العين، رمشة عيني، ريحة الدم، ريحة الكتاب، ريحة المطر، ريحة حريق، ريحة دخان، ريحة غاز، ساعة جسمك، ساعة حيطة، ساعة سماع، ساعة ضل، ساعة ما، ساعة مشي، ساعة مية، سبعمية مرة، سترة نجاة، سحابة نار، سرعة ألف، سرعة النور، سرعة خمسين، سرعة ضوافرك، سرعة مية، سفينة أولمبيك، سفينة إنقاذ، سفينة استكشاف، سفينة بريتانيك، سفينة شحن، سفينة صيد، سكة الدم، سكة حديد، سنة ألف، سنة ألفين، سنة اتنين، سنة المريخ، سنة تلاتة، سنة واحد، شبكة جواسيس، شرارة كهربا، شعرة الحاجب، شعرة الراس، شوية عدة، شوية غلطات، شوية مية، شوية هوا، صورة مصر، ضلمة كحل، طاقة حركة، طبقة تلج، طبقة رملة، طرمبة عضلات، طريقة شوفك، طيارة إنقاذ، طيارة بحث، طيارة ركاب، طيارة عيلته، عاصفة تلج، عدسة عينك، عربية نقل، عضلة رجلك، عضمة دراعه، علامة الزائد، عملية زرع، عيلة روبرتسون، عيلة ملوك، غابة سيبيريا، غابة شجر، فاتورة الكهربا، فرقة إعدام، فرقة موسيقى، فرقعة البالونة، فقاعة غاز، فلينة إزازة، قبضة إيدك، قلة النوم، قماشة الماتادور، قمة إيفرست، قمة جبل، كبسولة حديد، كلمة بقرة، كلمة جغرافيا، كلمة ملح، كوباية شاي، كوباية لبن، كوباية مية، كورة نار، لدرجة إنها، للحظة الهجمة، ليلة الامتحان، مجموعة جنود، محطة الفضاء، محطة صيد، مدينة ستراسبورج، مدينة نيويورك، مركبة أبولو، مركبة فضا، مزرعة عيلته، مساحة رجلك، مضيفة طيران، معجزة نهر، معرفة الوشوش، معلقة شاي، مقبرة سننموت، منطقة حرب، موجة تسونامي، مية ألف، مية الأرض، مية البحر، مية جسمه، مية جنيه، مية درجة، مية سنة، مية كيلو، مية متر، مية مرة، مية مليون، ناحية الشرق، ناحية الشط، ناحية رجليك، ناحية وشك، نتيجة تلتمية، نتيجة نجوم، نضارة كسوف، نقطة دم، نقطة ضعف، نقطة مية، واحة سيوة، وحدة طول، وحرارة جسمها، وخريطة نجوم، وربعمية كيلو، وردية ليل، وسبعمية مرة، وسنة ألفين، وشوية حساب، وشوية مية، وطبلة ودنه، وكلمة سلطة، ومعادلة أينشتاين
+Said with -it: أسطوانة دهب، أغطية توابيت، أنبوبة إزاز، إبرة الدبور، إبرة النحلة، إزازة حاجة، إزازة شرب، بتاعة المخ، بحاجة خشب، بحيرة فيكتوريا، بحيرة ناصر، بردية إيبرس، برية أمريكا، بسرعة ألف، بسرعة الصاروخ، بسرعة القطر، بسرعة خمسة، بسرعة ستين، بسرعة عربية، بسرعة مية، بطارية عربيتك، بطلة الكسل، بعاصفة تلج، بقوة أضعاف، بقوة مية، بمحطة كهربا، تلتمية كيلو، تلتمية مليون، جارة درب، جايزة نوبل، حالة رعب، حباية رمل، حباية فشار، حبة رمل، حتة أمان، حتة إزاز، حتة الموج، حتة حلاوة، حتة خشب، حتة صحرا، حتة ملح، حرارة تلاتاشر، حلة شوربة، حمولة عربية، حياة أجدادنا، حياة ملايين، خريطة اللسان، خوذة حد، خيمة بدو، دودة الودن، رائدة فضا، رحلة استكشاف، رحلة رعب، رحلة شغل، رحلة صيد، رمشة العين، رمشة عيني، ريحة الدم، ريحة الكتاب، ريحة المطر، ريحة حريق، ريحة دخان، ريحة غاز، ساعة جسمك، ساعة حيطة، ساعة سماع، ساعة ضل، ساعة ما، ساعة مشي، ساعة مية، سبعمية مرة، سترة نجاة، سحابة نار، سرعة ألف، سرعة النور، سرعة خمسين، سرعة ضوافرك، سرعة مية، سفينة أولمبيك، سفينة إنقاذ، سفينة استكشاف، سفينة بريتانيك، سفينة شحن، سفينة صيد، سكة الدم، سكة حديد، سنة ألف، سنة ألفين، سنة اتنين، سنة المريخ، سنة تلاتة، سنة تمنمية، سنة واحد، شبكة جواسيس، شرارة كهربا، شعرة الحاجب، شعرة الراس، شوية عدة، شوية غلطات، شوية مية، شوية هوا، صورة مصر، ضلمة كحل، طاقة حركة، طبقة تلج، طبقة رملة، طرمبة عضلات، طريقة شوفك، طيارة إنقاذ، طيارة بحث، طيارة ركاب، طيارة عيلته، عاصفة تلج، عدسة عينك، عربية نقل، عضلة رجلك، عضمة دراعه، علامة الزائد، عملية زرع، عيلة روبرتسون، عيلة ملوك، غابة سيبيريا، غابة شجر، فاتورة الكهربا، فرقة إعدام، فرقة موسيقى، فرقعة البالونة، فقاعة غاز، فلينة إزازة، قاعدة واحد، قبضة إيدك، قلة النوم، قماشة الماتادور، قمة إيفرست، قمة جبل، كبسولة حديد، كلمة بقرة، كلمة جغرافيا، كلمة ملح، كوباية شاي، كوباية لبن، كوباية مية، كورة نار، لدرجة إنها، للحظة الهجمة، ليلة الامتحان، مجموعة جنود، محطة الفضاء، محطة صيد، مدينة ستراسبورج، مدينة نيويورك، مركبة أبولو، مركبة فضا، مزرعة عيلته، مساحة رجلك، مضيفة طيران، معجزة نهر، معرفة الوشوش، معلقة شاي، مقبرة سننموت، منطقة حرب، موجة تسونامي، مية ألف، مية الأرض، مية البحر، مية بيت، مية جسمه، مية جنيه، مية درجة، مية سنة، مية كيلو، مية متر، مية مرة، مية مليون، ناحية الشرق، ناحية الشط، ناحية بحيرة، ناحية رجليك، ناحية مية، ناحية نار، ناحية وشك، نتيجة تلتمية، نتيجة نجوم، نضارة كسوف، نقطة دم، نقطة ضعف، نقطة مية، واحة سيوة، وحدة طول، وحرارة جسمها، وخريطة نجوم، وربعمية كيلو، وردية ليل، وسبعمية مرة، وسنة ألف، وسنة ألفين، وشوية حساب، وشوية مية، وطبلة ودنه، وكلمة سلطة، ومعادلة أينشتاين
 
 ## Heavy letters
 
@@ -401,7 +430,7 @@ When the check rejects a word, real native speakers saying the same word are run
 | Word | Target | Natives heard | Same as natives (waived) |
 |---|---|---|---|
 
-## Reviewed differences from the native corpus (113 words kept on purpose)
+## Reviewed differences from the native corpus (115 words kept on purpose)
 
 | Word | Why ours stays |
 |---|---|
@@ -424,6 +453,7 @@ When the check rejects a word, real native speakers saying the same word are run
 | بتترسم | Egyptian bititrisim |
 | بتتقطع | form itʔaṭaʕ |
 | بتتكسر | Egyptian bititkisir |
+| بتشرق | the sun rises, A23 (Jan 2): bitišraʔ / bituš-; the take is heard right by all three listeners |
 | بتعلي | transitive bitʕalli = turns up (the corpus's bitiʕla = rises is the intransitive verb) |
 | بتغرق | bitiɣraʔ = sinks |
 | بطنها | baṭnaha |
@@ -500,6 +530,7 @@ When the check rejects a word, real native speakers saying the same word are run
 | هتعملها | Egyptian ti3mil (hatiʕmilha); the corpus tagger writes the MSA taʕmal |
 | هيروحوا | rawwaḥ = go home |
 | هيكمل | intransitive hayikmal (won't be completed), not haykammil |
+| هيموّت | transitive: will KILL someone (A21), not هيموت will die |
 | وأقف | and I stand (not wāʔif) |
 | واتفتحت | Egyptian -it |
 | والجزر | ebb tide (gazr), not islands |
