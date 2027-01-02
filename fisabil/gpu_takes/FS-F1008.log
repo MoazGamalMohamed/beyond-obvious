@@ -8,123 +8,463 @@ CPU: Intel(R) Xeon(R) CPU @ 2.00GHz | cores 4 | threads 2
 /usr/local/lib/python3.13/dist-packages/numpy/_core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
   return self._float_to_str(self.smallest_subnormal)
 VOICE MODEL P: /kaggle/temp_m/r5 | E: /kaggle/temp_m/mergedM3
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   3%|▎         | 8/313 [00:00<00:03, 77.29it/s]Loading weights:  23%|██▎       | 71/313 [00:00<00:00, 393.25it/s]Loading weights:  42%|████▏     | 133/313 [00:00<00:00, 484.46it/s]Loading weights:  62%|██████▏   | 195/313 [00:00<00:00, 536.76it/s]Loading weights:  83%|████████▎ | 259/313 [00:00<00:00, 570.17it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 521.97it/s]
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1060.09it/s]
-Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 834.89it/s]
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 745.34it/s]
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 772.03it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  35%|███▌      | 187/527 [00:00<00:00, 1858.65it/s]Loading weights:  71%|███████   | 373/527 [00:00<00:00, 1169.18it/s]Loading weights:  96%|█████████▌| 505/527 [00:00<00:00, 1132.12it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1188.28it/s]
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 653.50it/s]
-Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:09, 31.22it/s]Loading weights:  17%|█▋        | 53/313 [00:00<00:00, 269.05it/s]Loading weights:  34%|███▍      | 106/313 [00:00<00:00, 375.48it/s]Loading weights:  49%|████▉     | 154/313 [00:00<00:00, 410.38it/s]Loading weights:  69%|██████▉   | 216/313 [00:00<00:00, 481.26it/s]Loading weights:  88%|████████▊ | 276/313 [00:00<00:00, 520.45it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 452.98it/s]
-Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 761.55it/s]
-Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 188/527 [00:00<00:00, 1813.30it/s]Loading weights:  70%|███████   | 370/527 [00:00<00:00, 1177.44it/s]Loading weights:  95%|█████████▍| 500/527 [00:00<00:00, 1189.14it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1225.50it/s]
-Loading weights:   0%|          | 0/421 [00:00<?, ?it/s]Loading weights:  65%|██████▍   | 273/421 [00:00<00:00, 2729.55it/s]Loading weights: 100%|██████████| 421/421 [00:00<00:00, 3724.86it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   0%|          | 1/313 [00:00<00:37,  8.30it/s]Loading weights:  21%|██▏       | 67/313 [00:00<00:00, 361.20it/s]Loading weights:  41%|████      | 128/313 [00:00<00:00, 466.26it/s]Loading weights:  62%|██████▏   | 194/313 [00:00<00:00, 531.68it/s]Loading weights:  82%|████████▏ | 258/313 [00:00<00:00, 566.11it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 508.38it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 861.33it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 854.73it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 617.89it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 835.49it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  40%|███▉      | 210/527 [00:00<00:00, 1924.32it/s]Loading weights:  76%|███████▋  | 403/527 [00:00<00:00, 1732.35it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1677.74it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 747.83it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights:   1%|▏         | 4/313 [00:00<00:13, 23.64it/s]Loading weights:  21%|██▏       | 67/313 [00:00<00:00, 295.45it/s]Loading weights:  43%|████▎     | 134/313 [00:00<00:00, 438.86it/s]Loading weights:  63%|██████▎   | 198/313 [00:00<00:00, 510.27it/s]Loading weights:  83%|████████▎ | 261/313 [00:00<00:00, 542.42it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 476.39it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1182.02it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 195/527 [00:00<00:00, 1605.43it/s]Loading weights:  68%|██████▊   | 356/527 [00:00<00:00, 1248.79it/s]Loading weights:  92%|█████████▏| 484/527 [00:00<00:00, 1232.99it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 1276.40it/s]
+Loading weights:   0%|          | 0/421 [00:00<?, ?it/s]Loading weights: 100%|██████████| 421/421 [00:00<00:00, 5110.36it/s]
 [transformers] [1mWav2Vec2Model LOAD REPORT[0m from: IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53
 Key            | Status     |  | 
 ---------------+------------+--+-
-lm_head.weight | UNEXPECTED |  | 
 lm_head.bias   | UNEXPECTED |  | 
+lm_head.weight | UNEXPECTED |  | 
 
 Notes:
 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 720.04it/s]
-Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights:  54%|█████▍    | 230/423 [00:00<00:00, 2299.02it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 2298.87it/s]
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights:  52%|█████▏    | 221/424 [00:00<00:00, 2209.72it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 2250.79it/s]
-Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 516.97it/s]
-Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 9874.65it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 844.90it/s]
+Loading weights:   0%|          | 0/423 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 161/423 [00:00<00:00, 1591.13it/s]Loading weights: 100%|██████████| 423/423 [00:00<00:00, 2814.80it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 245/424 [00:00<00:00, 2423.80it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 2456.45it/s]
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 690.36it/s]
+Loading weights:   0%|          | 0/424 [00:00<?, ?it/s]Loading weights: 100%|██████████| 424/424 [00:00<00:00, 16155.68it/s]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 11346.22it/s]
+Loading weights:   0%|          | 0/266 [00:00<?, ?it/s]Loading weights: 100%|██████████| 266/266 [00:00<00:00, 9660.36it/s]
 /usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
   key_padding_mask = _canonical_mask(
-   ear note (b before the final stop, bursts 1 ): بالظبط
-   word rule: بيتجمع shadda on م not heard i b i d j a m a E
-   time: synth 10 s, trim 25 s, checks 53 s
-[8] take 5: score=3 ear=['بيتجمع'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   ear note (b before the final stop, bursts 1 ): بالظبط
-   time: synth 8 s, trim 23 s, checks 51 s
-[8] take 5: score=6 ear=[] sound=[('السِّنِين', 'not_like_moaz'), ('بِيِتْجَمَّع', 'geem')] pauses=[('السنين', 0.28)] voice=OK heavy=[] same=[] hes=[]
+   word rule: الأسئلة الأسئلة: ة read as a construct -t (l < a s < ii l a t i) l < a s < ii l a t i
+   time: synth 10 s, trim 25 s, checks 51 s
+[1] take 6: score=5 ear=['الأسئلة'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 30 phones/s vs']
+   time: synth 8 s, trim 24 s, checks 49 s
+[1] take 6: score=12 ear=['الاسءله'] sound=[] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 22 phones/s vs', 'rushed: 25 phones/s vs']
+   word rule: الأسئلة الأسئلة: ة read as a construct -t (l < a s < i l a t i) l < a s < i l a t i
+   time: synth 9 s, trim 23 s, checks 51 s
+[1] take 6: score=8 ear=['من (rushed 38 phones/s)', 'الأسئلة'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 38 phones/s vs']
+   word rule: الأسئلة الأسئلة: ة read as a construct -t (l < a s < i l a t u) l < a s < i l a t u
+   word rule: الأسئلة الأسئلة: final damma on ة (l < a s < i l a t u) l < a s < i l a t u
+   time: synth 8 s, trim 24 s, checks 50 s
+[1] take 6: score=15 ear=['الأسئلة', 'الأسئلة'] sound=[] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 30 phones/s vs', 'rushed: 25 phones/s vs']
+   word rule: الأسئلة الأسئلة: ة read as a construct -t (l < a s < ii l a t) l < a s < ii l a t
+   word rule: الجبال الجبال: final ل before the pause not heard (dd i b aa) dd i b aa
+   time: synth 8 s, trim 24 s, checks 48 s
+[1] take 6: score=10 ear=['الأسئلة', 'الجبال'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs', 'rushed: 21 phones/s vs']
+   word rule: الأسئلة الأسئلة: ة read as a construct -t (l < a s < i l a t) l < a s < i l a t
+   time: synth 8 s, trim 24 s, checks 50 s
+[1] take 6: score=16 ear=['الأسئلة'] sound=[('وِالإِجَابَة', 'geem'), ('الجِبَال', 'geem')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 30 phones/s vs']
+   word rule: الأسئلة الأسئلة: ة read as a construct -t (l < a s < ii l a t u) l < a s < ii l a t u
+   word rule: الأسئلة الأسئلة: final damma on ة (l < a s < ii l a t u) l < a s < ii l a t u
+   time: synth 8 s, trim 24 s, checks 49 s
+[1] take 6: score=16 ear=['من (rushed 38 phones/s)', 'الأسئلة', 'الأسئلة'] sound=[] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 38 phones/s vs']
+   word rule: الأسئلة الأسئلة: ة read as a construct -t (l < a s < i l a t i) l < a s < i l a t i
+   time: synth 8 s, trim 22 s, checks 48 s
+[1] take 6: score=7 ear=['الأسئلة'] sound=[] pauses=[('الأسئلة', 0.32)] voice=OK heavy=[] same=[] hes=['rushed: 21 phones/s vs']
+   word rule: الأسئلة الأسئلة: ة read as a construct -t (l < a s < i l a t u) l < a s < i l a t u
+   word rule: الأسئلة الأسئلة: final damma on ة (l < a s < i l a t u) l < a s < i l a t u
+   time: synth 8 s, trim 22 s, checks 49 s
+[1] take 6: score=13 ear=['الأسئلة', 'الأسئلة'] sound=[] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 30 phones/s vs']
+   word rule: الأسئلة الأسئلة: ة read as a construct -t (l < a s < i l a t) l < a s < i l a t
+   time: synth 8 s, trim 23 s, checks 50 s
+[1] take 6: score=10 ear=['الأسئلة'] sound=[] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 25 phones/s vs']
+   => line 1: score=5 takes=10 815s unref=['أَحْلَى', 'الأَسْئِلَة', 'وِالإِجَابَة', 'الجِبَال']
+   word rule: الصخر الصخر: final ر before the pause not heard (ss a x t I) ss a x t I
+   time: synth 10 s, trim 25 s, checks 50 s
+[4] take 9: score=19 ear=['حتت', 'الصخر'] sound=[('الصَّخْر', 'heavy_light'), ('حِتَت', 'light_heavy'), ('حِتَت', 'light_heavy')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 29 phones/s vs', 'shadda on ي not confir']
+   time: synth 10 s, trim 20 s, checks 51 s
+[4] take 9: score=6 ear=[] sound=[('حِتَت', 'light_heavy'), ('صُغَيَّرَة', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 10 s, trim 23 s, checks 51 s
+[4] take 9: score=15 ear=['على (rushed 33 phones/s)'] sound=[('حِتَت', 'light_heavy'), ('حِتَت', 'light_heavy'), ('خَالِص', 'not_like_moaz'), ('يِدُوب', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 33 phones/s vs', 'shadda on ي not confir']
+   time: synth 10 s, trim 23 s, checks 51 s
+[4] take 9: score=9 ear=[] sound=[] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 25 phones/s vs', 'shadda on ي not confir']
+   time: synth 10 s, trim 24 s, checks 51 s
+[4] take 9: score=11 ear=[] sound=[('حِتَت', 'light_heavy'), ('حِتَت', 'light_heavy'), ('صُغَيَّرَة', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 29 phones/s vs', 'shadda on ي not confir']
+   time: synth 10 s, trim 24 s, checks 50 s
+[4] take 9: score=22 ear=['على (rushed 33 phones/s)'] sound=[('حِتَت', 'light_heavy'), ('حِتَت', 'light_heavy'), ('صُغَيَّرَة', 'unlike_moaz')] pauses=[] voice=DRIFT heavy=['الصَّخْر'] same=[] hes=['rushed: 33 phones/s vs']
+   time: synth 10 s, trim 24 s, checks 51 s
+[4] take 9: score=5 ear=[] sound=[('حِتَت', 'light_heavy')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs']
+   time: synth 10 s, trim 24 s, checks 51 s
+[4] take 9: score=15 ear=[] sound=[('حِتَت', 'light_heavy'), ('حِتَت', 'light_heavy'), ('صُغَيَّرَة', 'unlike_moaz')] pauses=[('الصخر', 0.35)] voice=OK heavy=[] same=[] hes=['rushed: 29 phones/s vs', 'shadda on ي not confir']
+   word rule: صغيرة صغيرة: ة read as a construct -t (S U g A yy a r a t) S U g A yy a r a t
+   time: synth 10 s, trim 23 s, checks 50 s
+[4] take 9: score=8 ear=['صغيرة'] sound=[('حِتَت', 'light_heavy')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 29 phones/s vs']
+   time: synth 10 s, trim 24 s, checks 51 s
+[4] take 9: score=16 ear=[] sound=[('حِتَت', 'light_heavy'), ('حِتَت', 'light_heavy'), ('خَالِص', 'not_like_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 29 phones/s vs', 'shadda on ي not confir']
+   => line 4: score=5 takes=10 842s unref=['وَلَمَّا', 'يِنْزِل', 'الصَّخْر', 'يِدُوب', 'حِتَت', 'مَبْتِتْشَافْش']
+   time: synth 10 s, trim 23 s, checks 52 s
+[6] take 8: score=9 ear=[] sound=[] pauses=[('لوحدها', 0.32)] voice=OK heavy=['تِطْلَع'] same=[] hes=['shadda on ي not confir', 'shadda on ي not confir']
+   time: synth 10 s, trim 25 s, checks 52 s
+[6] take 8: score=2 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir']
+   time: synth 10 s, trim 24 s, checks 53 s
+[6] take 8: score=4 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir', 'shadda on ي not confir']
+   construct t missing: مية m a y k
+   time: synth 10 s, trim 23 s, checks 51 s
+[6] take 8: score=12 ear=['مية'] sound=[] pauses=[('والملح', 0.16)] voice=OK heavy=['المَيَّة'] same=[] hes=['shadda on ي not confir', 'shadda on ي not confir']
+   time: synth 10 s, trim 23 s, checks 52 s
+[6] take 8: score=4 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir', 'shadda on ي not confir']
+   time: synth 10 s, trim 24 s, checks 52 s
+[6] take 8: score=7 ear=[] sound=[] pauses=[] voice=OK heavy=['تِطْلَع'] same=[] hes=['shadda on ي not confir', 'shadda on ي not confir']
+   time: synth 10 s, trim 24 s, checks 52 s
+[6] take 8: score=13 ear=['لوحدها'] sound=[('يِفْضَل', 'vowel_rare')] pauses=[('البحر', 0.29)] voice=OK heavy=['مَيِّت'] same=[] hes=['shadda on ي not confir', 'shadda on ي not confir']
+   word rule: لوحدها لوحدها: moaz wants fatha on ه (l < u H d a h i) l < u H d a h i
+   time: synth 10 s, trim 24 s, checks 52 s
+[6] take 8: score=9 ear=['لوحدها'] sound=[('لُوحْدَهَا', 'vowel_rare')] pauses=[] voice=OK heavy=['مَيِّت'] same=[] hes=['shadda on ي not confir']
+   time: synth 10 s, trim 24 s, checks 51 s
+[6] take 8: score=8 ear=[] sound=[('يِفْضَل', 'vowel_rare')] pauses=[] voice=OK heavy=['مَيِّت'] same=[] hes=['shadda on ي not confir', 'shadda on ي not confir']
+   word rule: تطلع تطلع: moaz wants fatha on ل (t I T l u E a n) t I T l u E a n
+   time: synth 10 s, trim 24 s, checks 52 s
+[6] take 8: score=5 ear=['تطلع'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir']
+   => line 6: score=2 takes=10 857s unref=['تْبَخَّر', 'مَيِّت', 'تِطْلَع', 'لُوحْدَهَا', 'وِالمِلْح', 'يِفْضَل']
+   time: synth 6 s, trim 23 s, checks 47 s
+[7] take 4: score=5 ear=[] sound=[('بِتِمْشِي', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir']
+   word rule: بيقعد بيقعد: final د before the pause not heard (b y uu E uu) b y uu E uu
+   time: synth 6 s, trim 23 s, checks 47 s
+[7] take 4: score=6 ear=['بيقعد'] sound=[('بِتِمْشِي', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir']
+   time: synth 6 s, trim 23 s, checks 46 s
+[7] take 4: score=6 ear=[] sound=[('بِتِمْشِي', 'not_like_moaz')] pauses=[] voice=OK heavy=['المَيَّة'] same=[] hes=['shadda on ي not confir']
+   time: synth 6 s, trim 23 s, checks 47 s
+[7] take 4: score=5 ear=[] sound=[('بِتِمْشِي', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir']
+   time: synth 6 s, trim 22 s, checks 46 s
+[7] take 4: score=6 ear=[] sound=[('بِتِمْشِي', 'not_like_moaz')] pauses=[] voice=OK heavy=['المَيَّة'] same=[] hes=['shadda on ي not confir']
+   time: synth 6 s, trim 22 s, checks 46 s
+[7] take 4: score=6 ear=[] sound=[('بِتِمْشِي', 'unlike_moaz')] pauses=[] voice=OK heavy=['المَيَّة'] same=[] hes=[]
+   time: synth 6 s, trim 22 s, checks 46 s
+[7] take 4: score=10 ear=[] sound=[('بِتِمْشِي', 'unlike_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['shadda on ي not confir']
+   time: synth 6 s, trim 22 s, checks 45 s
+[7] take 4: score=6 ear=[] sound=[('بِتِمْشِي', 'not_like_moaz')] pauses=[] voice=OK heavy=['المَيَّة'] same=[] hes=['shadda on ي not confir']
+   time: synth 6 s, trim 23 s, checks 46 s
+[7] take 4: score=5 ear=[] sound=[('بِتِمْشِي', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir']
+   time: synth 6 s, trim 23 s, checks 46 s
+[7] take 4: score=5 ear=[] sound=[('بِتِمْشِي', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir']
+   => line 7: score=5 takes=10 750s unref=['وِالمِلْح', 'بِيُقْعُد']
    word rule: بالظبط بالظبط: the ب before the final stop not heard (b i zz A T) b i zz A T
    ear note (b before the final stop, bursts 1 ): بالظبط
-   word rule: بيتجمع shadda on م not heard b i d j a n m a E a
-   time: synth 8 s, trim 23 s, checks 52 s
-[8] take 5: score=7 ear=['بالظبط', 'بيتجمع'] sound=[('السِّنِين', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   word rule: بيتجمع shadda on م not heard b i d j a m a E
+   time: synth 8 s, trim 23 s, checks 48 s
+[8] take 5: score=7 ear=['بالظبط', 'بيتجمع'] sound=[('وِمِن', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   word rule: بالظبط بالظبط: final ط before the pause not heard (b a zz a b) b a zz a b
    ear note (b before the final stop, bursts 0 ): بالظبط
-   word rule: بيتجمع shadda on م not heard i b i d j aa n m a E
+   word rule: بيتجمع shadda on م not heard i b ii d j aa n m a E
    time: synth 8 s, trim 23 s, checks 49 s
-[8] take 5: score=9 ear=['بالظبط', 'بيتجمع'] sound=[('السِّنِين', 'not_like_moaz')] pauses=[('ومن', 0.31)] voice=OK heavy=[] same=[] hes=[]
-   word rule: بالظبط بالظبط: the ب before the final stop not heard (b a zz A T) b a zz A T
+[8] take 5: score=12 ear=['بالظبط (rushed 100 phones/s)', 'بالظبط', 'بيتجمع'] sound=[('السِّنِين', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 100 phones/s v']
+   word rule: بيتجمع shadda on م not heard i b i d j a m E
+   time: synth 8 s, trim 23 s, checks 48 s
+[8] take 5: score=4 ear=['بيتجمع'] sound=[('السِّنِين', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   ear note (b before the final stop, bursts 1 ): بالظبط
+   word rule: بيتجمع shadda on م not heard i b d j a m a E
+   time: synth 8 s, trim 23 s, checks 48 s
+[8] take 5: score=8 ear=['بيتجمع'] sound=[('بِالظَّبْط', 'heavy_light'), ('بِالظَّبْط', 'not_like_moaz'), ('السِّنِين', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   word rule: بيتجمع shadda on م not heard b i d j a n m a E
+   time: synth 8 s, trim 23 s, checks 49 s
+[8] take 5: score=8 ear=['بيتجمع'] sound=[('بِالظَّبْط', 'heavy_light'), ('بِالظَّبْط', 'not_like_moaz'), ('السِّنِين', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   ear note (b before the final stop, bursts 1 ): بالظبط
+   word rule: بيتجمع shadda on م not heard i b ii d j a m a E
+   time: synth 8 s, trim 22 s, checks 48 s
+[8] take 5: score=4 ear=['بيتجمع'] sound=[('السِّنِين', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   word rule: بالظبط بالظبط: the ب before the final stop not heard (b i zz A T) b i zz A T
+   ear note (b before the final stop, bursts 1 ): بالظبط
+   word rule: بيتجمع shadda on م not heard b ii d j a n m a E
+   time: synth 8 s, trim 22 s, checks 47 s
+[8] take 5: score=7 ear=['بالظبط', 'بيتجمع'] sound=[('السِّنِين', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   word rule: بالظبط بالظبط: the ب before the final stop not heard (b z T) b z T
+   ear note (b before the final stop, bursts 1 ): بالظبط
+   word rule: بيتجمع shadda on م not heard b ii d j a m a E
+   time: synth 8 s, trim 23 s, checks 47 s
+[8] take 5: score=7 ear=['بالظبط', 'بيتجمع'] sound=[('السِّنِين', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   word rule: بالظبط بالظبط: the ب before the final stop not heard (b i zz A T) b i zz A T
+   ear note (b before the final stop, bursts 1 ): بالظبط
+   word rule: بيتجمع shadda on م not heard i b i dd a m a E
+   time: synth 8 s, trim 23 s, checks 47 s
+[8] take 5: score=9 ear=['بالظبط', 'بيتجمع'] sound=[('السِّنِين', 'not_like_moaz')] pauses=[('بالظبط', 0.28)] voice=OK heavy=[] same=[] hes=[]
+   word rule: بالظبط بالظبط: the ب before the final stop not heard (T) T
    ear note (b before the final stop, bursts 1 ): بالظبط
    word rule: بيتجمع shadda on م not heard i b i d j a n m a E
-   time: synth 8 s, trim 22 s, checks 49 s
-[8] take 5: score=10 ear=['بالظبط', 'بيتجمع'] sound=[('بِالظَّبْط', 'not_like_moaz'), ('السِّنِين', 'not_like_moaz')] pauses=[('السنين', 0.33)] voice=OK heavy=[] same=[] hes=[]
-   ear note (b before the final stop, bursts 1 ): بالظبط
-   word rule: بيتجمع shadda on م not heard i b ii d j a m a
    time: synth 8 s, trim 23 s, checks 47 s
-[8] take 5: score=4 ear=['بيتجمع'] sound=[('السِّنِين', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   word rule: بالظبط بالظبط: the ب before the final stop not heard (b i zz A T) b i zz A T
-   ear note (b before the final stop, bursts 0 ): بالظبط
-   word rule: بيتجمع shadda on م not heard b ii d j a n m a E
-   time: synth 8 s, trim 23 s, checks 48 s
-[8] take 5: score=8 ear=['بالظبط', 'بيتجمع'] sound=[('وِمِن', 'not_like_moaz'), ('السِّنِين', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   word rule: بيتجمع shadda on م not heard b i d j aa n m a E
-   time: synth 8 s, trim 23 s, checks 48 s
-[8] take 5: score=4 ear=['بيتجمع'] sound=[('السِّنِين', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   word rule: بيتجمع shadda on م not heard i b ii j a m a E
-   time: synth 8 s, trim 23 s, checks 48 s
-[8] take 5: score=4 ear=['بيتجمع'] sound=[('السِّنِين', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   word rule: بالظبط بالظبط: the ب before the final stop not heard (b i zz A D t) b i zz A D t
-   ear note (b before the final stop, bursts 1 ): بالظبط
-   word rule: بيتجمع shadda on م not heard i b i d j a m a E a
-   time: synth 8 s, trim 23 s, checks 49 s
-[8] take 5: score=10 ear=['بالظبط', 'بيتجمع'] sound=[('بِالظَّبْط', 'heavy_light'), ('السِّنِين', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
-   => line 8: score=3 takes=10 809s unref=['مَلَايِين', 'وِالمِلْح', 'بِيِتْجَمَّع']
-   word rule: بكميات shadda on م not heard b i k a m ii y A T
-   time: synth 9 s, trim 24 s, checks 50 s
-[11] take 8: score=13 ear=['بس (vowel/h after s: b a ss i)', 'بكميات'] sound=[('بِكَمِّيَّات', 'light_heavy')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 29 phones/s vs', 'shadda on ي not confir']
-   word rule: بكميات shadda on م not heard b i k a m y a t
-   time: synth 10 s, trim 23 s, checks 51 s
-[11] take 8: score=19 ear=['بس (vowel/h after s: b a ss i)', 'بكميات'] sound=[] pauses=[('بيشيله', 0.37)] voice=DRIFT heavy=[] same=[] hes=['rushed: 40 phones/s vs', 'shadda on ي not confir', 'shadda on ي not confir']
-   time: synth 9 s, trim 23 s, checks 51 s
-[11] take 8: score=8 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 29 phones/s vs', 'shadda on ي not confir', 'shadda on ي not confir', 'shadda on ي not confir']
-   time: synth 10 s, trim 22 s, checks 44 s
-[11] take 8: score=9 ear=['بس (vowel/h after s: b a ss a)'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 29 phones/s vs', 'shadda on ي not confir', 'shadda on ي not confir']
-   time: synth 10 s, trim 22 s, checks 51 s
-[11] take 8: score=20 ear=['بيشيله', 'بس', 'بس (vowel/h after s: b a ss i)'] sound=[] pauses=[] voice=OK heavy=['صُغَيَّرَة'] same=[] hes=['rushed: 29 phones/s vs', 'shadda on ي not confir', 'shadda on ي not confir', 'shadda on ي not confir']
+[8] take 5: score=7 ear=['بالظبط', 'بيتجمع'] sound=[('السِّنِين', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 8: score=4 takes=10 789s unref=['مَلَايِين', 'وِالمِلْح', 'بِيِتْجَمَّع']
+   time: synth 10 s, trim 24 s, checks 50 s
+[9] take 11: score=7 ear=[] sound=[('وِكَمَان', 'unlike_moaz'), ('بِتِطْلَع', 'unlike_moaz'), ('جُوَّه', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   final ة long: سخنة s u x n aa
+   time: synth 10 s, trim 24 s, checks 51 s
+[9] take 11: score=9 ear=['سخنة'] sound=[('بِتِطْلَع', 'unlike_moaz'), ('جُوَّه', 'not_like_moaz')] pauses=[('سخنة', 0.29)] voice=OK heavy=[] same=[] hes=[]
    time: synth 10 s, trim 23 s, checks 50 s
-[11] take 8: score=12 ear=['بس (vowel/h after s: b a ss i)'] sound=[('صُغَيَّرَة', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 29 phones/s vs', 'shadda on ي not confir', 'shadda on ي not confir', 'shadda on ي not confir']
-   word rule: بكميات shadda on م not heard b i k a m i y A T
-   time: synth 10 s, trim 23 s, checks 50 s
-[11] take 8: score=12 ear=['بكميات'] sound=[('بِكَمِّيَّات', 'light_heavy')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 33 phones/s vs', 'shadda on ي not confir', 'shadda on ي not confir']
-   word rule: بكميات shadda on م not heard b i k a m y a t
+[9] take 11: score=4 ear=[] sound=[('بِتِطْلَع', 'unlike_moaz'), ('جُوَّه', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 10 s, trim 24 s, checks 51 s
+[9] take 11: score=10 ear=['معادن'] sound=[('بِتِطْلَع', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 30 phones/s vs', 'shadda on و not confir']
+   final ة long: سخنة s u x n aa
+   time: synth 10 s, trim 24 s, checks 51 s
+[9] take 11: score=16 ear=['معادن (rushed 50 phones/s)', 'سخنة'] sound=[('بِتِطْلَع', 'unlike_moaz'), ('جُوَّه', 'not_like_moaz')] pauses=[('فيه', 0.25)] voice=OK heavy=[] same=[] hes=['rushed: 50 phones/s vs', 'rushed: 25 phones/s vs']
    time: synth 10 s, trim 23 s, checks 51 s
-[11] take 8: score=9 ear=['بكميات'] sound=[] pauses=[('أوي', 0.35)] voice=OK heavy=[] same=[] hes=['rushed: 40 phones/s vs', 'shadda on ي not confir']
-   time: synth 9 s, trim 24 s, checks 52 s
-[11] take 8: score=9 ear=[] sound=[('بِكَمِّيَّات', 'light_heavy')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 29 phones/s vs', 'shadda on ي not confir', 'shadda on ي not confir']
-   word rule: بكميات shadda on م not heard b i k a m y a T
-   time: synth 10 s, trim 23 s, checks 51 s
-[11] take 8: score=15 ear=['اوي', 'بكميات'] sound=[('بِكَمِّيَّات', 'light_heavy')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 33 phones/s vs', 'shadda on ي not confir', 'shadda on ي not confir']
-   => line 11: score=8 takes=10 825s unref=['بِيْشِيلُه', 'بَس', 'بِكَمِّيَّات', 'وِمَيِّتُه']
-   word rule: خلي shadda on ل not heard x A l l i
-   time: synth 11 s, trim 25 s, checks 55 s
-[30] take 13: score=33 ear=['تعومي', 'اوي', 'بس (vowel/h after s: b a s t i)', 'خلي'] sound=[('قَاعْدَة', 'qaf_hard'), ('قَاعْدَة', 'not_like_moaz'), ('قَاعْدَة', 'qaf_hard'), ('بِتِحْرَق', 'qaf_hard')] pauses=[('كنبة', 0.38)] voice=DRIFT heavy=[] same=[] hes=['rushed: 25 phones/s vs', 'shadda on ي not confir']
-   time: synth 11 s, trim 24 s, checks 57 s
-[30] take 13: score=15 ear=['تعومي', 'اوي', 'بس (vowel/h after s: b a s t a)'] sound=[] pauses=[('كنبة', 0.38)] voice=OK heavy=[] same=[] hes=['rushed: 29 phones/s vs', 'shadda on ي not confir']
-   time: synth 11 s, trim 25 s, checks 56 s
-[30] take 13: score=12 ear=['اوي', 'بس (vowel/h after s: b a s t a)'] sound=[] pauses=[('كنبة', 0.47), ('عينك', 0.29)] voice=OK heavy=[] same=[] hes=['rushed: 28 phones/s vs']
-   time: synth 11 s, trim 25 s, checks 56 s
-[30] take 13: score=10 ear=['بس (vowel/h after s: b a s t a)'] sound=[] pauses=[('كنبة', 0.49)] voice=OK heavy=['المَيَّة'] same=[] hes=['shadda on ي not confir']
-   time: synth 11 s, trim 25 s, checks 57 s
-[30] take 13: score=18 ear=['بس (vowel/h after s: b a s t a)'] sound=[('المَيَّة', 'not_like_moaz')] pauses=[('عينك', 0.44)] voice=DRIFT heavy=['المَيَّة'] same=[] hes=['rushed: 25 phones/s vs', 'shadda on ي not confir']
-   time: synth 11 s, trim 24 s, checks 56 s
-[30] take 13: score=8 ear=['اوي', 'بس (vowel/h after s: l a s t i)'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir']
-   time: synth 11 s, trim 25 s, checks 56 s
-[30] take 13: score=10 ear=['اوي', 'بس (vowel/h after s: b a s t a)'] sound=[] pauses=[('كنبة', 0.39)] voice=OK heavy=[] same=[] hes=['shadda on ي not confir']
-   time: synth 11 s, trim 25 s, checks 55 s
-[30] take 13: score=13 ear=['بتحرق', 'اوي', 'بس (vowel/h after s: b a s t i)'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 23 phones/s vs', 'rushed: 25 phones/s vs']
-   time: synth 11 s, trim 26 s, checks 56 s
-[30] take 13: score=14 ear=['اوي', 'بس (vowel/h after s: b a s t a)'] sound=[] pauses=[('كنبة', 0.35)] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs', 'rushed: 25 phones/s vs', 'shadda on ي not confir']
-   time: synth 11 s, trim 25 s, checks 55 s
-[30] take 13: score=7 ear=['بس (vowel/h after s: b a s t i)'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs', 'shadda on ي not confir']
-   => line 30: score=7 takes=10 917s unref=['تِعُومِي', 'وِإِنْتِي', 'كَإِنَّك', 'كَنَبَة', 'بَس', 'خَلِّي', 'بَالِك', 'مَتِدْخُلْش', 'بِتِحْرَق']
+[9] take 11: score=5 ear=[] sound=[('بِتِطْلَع', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on و not confir']
+   final ة long: سخنة s u x n aa
+   time: synth 10 s, trim 18 s, checks 30 s
+[9] take 11: score=7 ear=['سخنة'] sound=[('بِتِطْلَع', 'unlike_moaz'), ('جُوَّه', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   final ة long: سخنة s u x n aa
+   time: synth 10 s, trim 14 s, checks 30 s
+[9] take 11: score=9 ear=['سخنة'] sound=[('بِتِطْلَع', 'unlike_moaz'), ('جُوَّه', 'not_like_moaz')] pauses=[('سخنة', 0.37)] voice=OK heavy=[] same=[] hes=[]
+   final ة long: سخنة s u x n aa
+   time: synth 10 s, trim 15 s, checks 30 s
+[9] take 11: score=6 ear=['سخنة'] sound=[('بِتِطْلَع', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 10 s, trim 14 s, checks 31 s
+[9] take 11: score=10 ear=[] sound=[('وِكَمَان', 'unlike_moaz'), ('بِتِطْلَع', 'unlike_moaz')] pauses=[('سخنة', 0.39)] voice=OK heavy=[] same=[] hes=['shadda on و not confir']
+   => line 9: score=4 takes=10 730s unref=['قَاع', 'فَتَحَات', 'سُخْنَة', 'مَعَادِن']
+   time: synth 7 s, trim 14 s, checks 28 s
+[10] take 8: score=2 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on و not confir']
+   time: synth 7 s, trim 13 s, checks 28 s
+[10] take 8: score=9 ear=['النيل'] sound=[('المَلْح', 'unlike_moaz'), ('مَالِح', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on و not confir']
+   time: synth 7 s, trim 14 s, checks 28 s
+[10] take 8: score=5 ear=[] sound=[('المَلْح', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on و not confir']
+   time: synth 6 s, trim 14 s, checks 28 s
+[10] take 8: score=10 ear=['ليه (rushed 40 phones/s)'] sound=[('المَلْح', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 40 phones/s vs', 'shadda on و not confir']
+   time: synth 7 s, trim 14 s, checks 28 s
+[10] take 8: score=9 ear=['النيل'] sound=[('المَلْح', 'unlike_moaz'), ('مَالِح', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on و not confir']
+   time: synth 7 s, trim 13 s, checks 28 s
+[10] take 8: score=8 ear=['النيل'] sound=[('المَلْح', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on و not confir']
+   time: synth 7 s, trim 13 s, checks 28 s
+[10] take 8: score=2 ear=[] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on و not confir']
+   time: synth 6 s, trim 13 s, checks 28 s
+[10] take 8: score=5 ear=[] sound=[('المَلْح', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on و not confir']
+   time: synth 7 s, trim 13 s, checks 28 s
+[10] take 8: score=6 ear=[] sound=[('المَلْح', 'unlike_moaz'), ('مَالِح', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on و not confir']
+   time: synth 6 s, trim 13 s, checks 28 s
+[10] take 8: score=5 ear=[] sound=[('المَلْح', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on و not confir']
+   => line 10: score=2 takes=10 479s unref=['النِّيل', 'مَالِح', 'بِيْشِيل']
+   time: synth 6 s, trim 14 s, checks 28 s
+[13] take 10: score=6 ear=['على (rushed 40 phones/s)'] sound=[('النَّار', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 40 phones/s vs']
+   time: synth 6 s, trim 14 s, checks 28 s
+[13] take 10: score=14 ear=['علي', 'على (rushed 40 phones/s)', 'ما (rushed 40 phones/s)'] sound=[('النَّار', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 40 phones/s vs', 'rushed: 40 phones/s vs']
+   time: synth 6 s, trim 13 s, checks 29 s
+[13] take 10: score=5 ear=['شوربه'] sound=[('النَّار', 'vowel_rare'), ('تِتْقَل', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 6 s, trim 14 s, checks 28 s
+[13] take 10: score=6 ear=['على (rushed 33 phones/s)'] sound=[('النَّار', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 33 phones/s vs']
+   time: synth 6 s, trim 14 s, checks 28 s
+[13] take 10: score=4 ear=['شوربه'] sound=[('النَّار', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 6 s, trim 14 s, checks 28 s
+[13] take 10: score=4 ear=['شوربه'] sound=[('النَّار', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 6 s, trim 13 s, checks 28 s
+[13] take 10: score=4 ear=['شوربه'] sound=[('النَّار', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 6 s, trim 14 s, checks 28 s
+[13] take 10: score=8 ear=['على (rushed 33 phones/s)'] sound=[('النَّار', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 33 phones/s vs', 'shadda on ي not confir']
+   time: synth 6 s, trim 13 s, checks 28 s
+[13] take 10: score=3 ear=[] sound=[('النَّار', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 29 phones/s vs']
+   word rule: حلة shadda on ل not heard H a l i t
+   time: synth 6 s, trim 13 s, checks 28 s
+[13] take 10: score=13 ear=['شوربه', 'ما (rushed 40 phones/s)', 'حلة'] sound=[('شُورْبَة', 'vowel_rare'), ('النَّار', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 40 phones/s vs']
+   => line 13: score=3 takes=10 482s unref=['حَلِّت', 'شُورْبَة', 'النَّار', 'تِغْلِي', 'تِتْقَل']
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   time: synth 11 s, trim 14 s, checks 31 s
+[15] take 12: score=15 ear=['اللي (sliver/dip after it)'] sound=[('المَلْح', 'not_like_moaz')] pauses=[('البحار', 0.37)] voice=OK heavy=['طِلِعْنَا'] same=[] hes=['«اللي» 0.23s, dip 50 m', 'rushed: 29 phones/s vs', 'rushed: 25 phones/s vs']
+   time: synth 10 s, trim 15 s, checks 31 s
+[15] take 12: score=8 ear=['اللي (sliver/dip after it)'] sound=[('المَلْح', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['«اللي» 0.20s, dip 90 m', 'rushed: 29 phones/s vs']
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   time: synth 11 s, trim 14 s, checks 30 s
+[15] take 12: score=16 ear=['اللي (sliver/dip after it)', 'في (rushed 33 phones/s)'] sound=[('طَب', 'heavy_light'), ('المَلْح', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['«اللي» 0.19s, dip 70 m', 'rushed: 33 phones/s vs', 'rushed: 29 phones/s vs']
+   time: synth 10 s, trim 14 s, checks 31 s
+[15] take 12: score=17 ear=['اللي (sliver/dip after it)', 'في (rushed 40 phones/s)'] sound=[('المَلْح', 'unlike_moaz')] pauses=[('البحار', 0.39)] voice=OK heavy=[] same=[] hes=['«اللي» 0.20s, dip 90 m', 'rushed: 40 phones/s vs', 'rushed: 25 phones/s vs']
+   time: synth 11 s, trim 14 s, checks 31 s
+[15] take 12: score=10 ear=['اللي (sliver/dip after it)'] sound=[('المَلْح', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['«اللي» 0.20s, dip 80 m', 'rushed: 25 phones/s vs', 'rushed: 20 phones/s vs']
+   time: synth 10 s, trim 14 s, checks 31 s
+[15] take 12: score=16 ear=['اللي (sliver/dip after it)', 'في (rushed 33 phones/s)'] sound=[('طَب', 'heavy_light'), ('المَلْح', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['«اللي» 0.20s, dip 90 m', 'rushed: 33 phones/s vs', 'rushed: 25 phones/s vs']
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   time: synth 11 s, trim 14 s, checks 30 s
+[15] take 12: score=12 ear=['اللي (sliver/dip after it)'] sound=[('المَلْح', 'not_like_moaz'), ('النَّاشْفَة', 'vowel_rare')] pauses=[] voice=OK heavy=['طِلِعْنَا'] same=[] hes=['«اللي» 0.17s, dip 80 m', 'rushed: 25 phones/s vs']
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   time: synth 10 s, trim 14 s, checks 31 s
+[15] take 12: score=16 ear=['اللي (sliver/dip after it)'] sound=[('طَب', 'heavy_light'), ('المَلْح', 'not_like_moaz')] pauses=[] voice=OK heavy=['طِلِعْنَا'] same=[] hes=['«اللي» 0.17s, dip 80 m', 'rushed: 25 phones/s vs', 'rushed: 25 phones/s vs']
+/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py:6409: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+   time: synth 10 s, trim 14 s, checks 31 s
+[15] take 12: score=13 ear=['اللي (sliver/dip after it)'] sound=[('طَب', 'heavy_light'), ('المَلْح', 'not_like_moaz')] pauses=[('البحار', 0.33)] voice=OK heavy=[] same=[] hes=['«اللي» 0.16s, dip 80 m', 'rushed: 25 phones/s vs']
+   time: synth 10 s, trim 14 s, checks 30 s
+[15] take 12: score=21 ear=['تعرفي', 'اللي (sliver/dip after it)', 'في (rushed 33 phones/s)'] sound=[('طَب', 'heavy_light'), ('المَلْح', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['«اللي» 0.18s, dip 80 m', 'rushed: 33 phones/s vs', 'rushed: 29 phones/s vs']
+   => line 15: score=8 takes=10 557s unref=['تِعْرَفِي', 'طِلِعْنَا', 'البِحَار', 'وِفَرَشْنَاه', 'النَّاشْفَة']
+   time: synth 5 s, trim 13 s, checks 26 s
+[16] take 2: score=3 ear=[] sound=[('هَيِبْقَى', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 6 s, trim 13 s, checks 26 s
+[16] take 2: score=3 ear=[] sound=[('هَيِبْقَى', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 6 s, trim 13 s, checks 26 s
+[16] take 2: score=8 ear=['قد'] sound=[('هَيِبْقَى', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on د not confir']
+   time: synth 6 s, trim 13 s, checks 26 s
+[16] take 2: score=12 ear=[] sound=[('هَيِبْقَى', 'qaf_hard'), ('هَيِبْقَى', 'unlike_moaz'), ('هَيِبْقَى', 'qaf_hard'), ('قَدّ', 'qaf_hard')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 5 s, trim 13 s, checks 26 s
+[16] take 2: score=12 ear=[] sound=[('قَدّ', 'qaf_hard'), ('هَيِبْقَى', 'unlike_moaz'), ('هَيِبْقَى', 'qaf_hard'), ('قَدّ', 'qaf_hard')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 6 s, trim 13 s, checks 26 s
+[16] take 2: score=3 ear=[] sound=[('هَيِبْقَى', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 6 s, trim 13 s, checks 26 s
+[16] take 2: score=3 ear=[] sound=[('هَيِبْقَى', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 6 s, trim 13 s, checks 27 s
+[16] take 2: score=12 ear=[] sound=[('هَيِبْقَى', 'qaf_hard'), ('هَيِبْقَى', 'unlike_moaz'), ('هَيِبْقَى', 'qaf_hard'), ('قَدّ', 'qaf_hard')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 5 s, trim 13 s, checks 26 s
+[16] take 2: score=8 ear=[] sound=[('هَيِبْقَى', 'unlike_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=[]
+   time: synth 6 s, trim 13 s, checks 26 s
+[16] take 2: score=8 ear=['قد (rushed 80 phones/s)'] sound=[('هَيِبْقَى', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 80 phones/s vs']
+   => line 16: score=3 takes=10 446s unref=['قَدّ']
+   word rule: دور دور: final ر before the pause not heard (d a ww a) d a ww a
+   time: synth 6 s, trim 13 s, checks 28 s
+[18] take 7: score=21 ear=['قد', 'ده (rushed 40 phones/s)', 'دور'] sound=[('عِمَارَة', 'unlike_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 40 phones/s vs', 'shadda on ي not confir']
+   time: synth 6 s, trim 14 s, checks 28 s
+[18] take 7: score=10 ear=['قد (rushed 40 phones/s)'] sound=[('عِمَارَة', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 40 phones/s vs', 'shadda on ي not confir']
+   word rule: متر متر: moaz wants sukun on ت (m i tt a t r) m i tt a t r
+   time: synth 7 s, trim 13 s, checks 27 s
+[18] take 7: score=30 ear=['ميه', 'وخمسين', 'قد (rushed 33 phones/s)', 'متر'] sound=[('قَدّ', 'qaf_hard'), ('مِتْر', 'not_like_moaz'), ('عِمَارَة', 'unlike_moaz'), ('قَدّ', 'qaf_hard')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 30 phones/s vs', 'rushed: 33 phones/s vs', 'shadda on ي not confir', 'shadda on د not confir']
+   time: synth 6 s, trim 13 s, checks 28 s
+[18] take 7: score=15 ear=['وخمسين', 'مِيَّة (rushed 43 phones/s)'] sound=[('عِمَارَة', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 43 phones/s vs', 'rushed: 31 phones/s vs', 'shadda on ي not confir']
+   word rule: دور دور: final ر before the pause not heard (d a ww a) d a ww a
+   time: synth 6 s, trim 13 s, checks 27 s
+[18] take 7: score=24 ear=['ميه', 'وخمسين', 'مِيَّة (rushed 60 phones/s)', 'قد (rushed 40 phones/s)', 'دور'] sound=[('عِمَارَة', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 60 phones/s vs', 'rushed: 40 phones/s vs', 'shadda on ي not confir']
+   word rule: دور دور: final ر before the pause not heard (d a ww a) d a ww a
+   time: synth 6 s, trim 13 s, checks 28 s
+[18] take 7: score=19 ear=['مِيَّة (rushed 60 phones/s)', 'قد (rushed 33 phones/s)', 'دور'] sound=[('عِمَارَة', 'unlike_moaz'), ('وِخَمْسِين', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 60 phones/s vs', 'rushed: 33 phones/s vs', 'shadda on ي not confir']
+   word rule: دور دور: final ر before the pause not heard (d a ww a) d a ww a
+   time: synth 7 s, trim 14 s, checks 28 s
+[18] take 7: score=12 ear=['دور'] sound=[('عِمَارَة', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs', 'rushed: 28 phones/s vs', 'shadda on ي not confir']
+   time: synth 7 s, trim 13 s, checks 28 s
+[18] take 7: score=12 ear=[] sound=[('عِمَارَة', 'unlike_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 29 phones/s vs', 'shadda on ي not confir']
+   word rule: متر متر: final ر before the pause not heard (m i t t) m i t t
+   متر sukun missing: متر m i t t
+   time: synth 7 s, trim 13 s, checks 28 s
+[18] take 7: score=21 ear=['مِيَّة (rushed 34 phones/s)', 'متر', 'متر'] sound=[('عِمَارَة', 'unlike_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 34 phones/s vs', 'shadda on ي not confir']
+   word rule: عمارة عمارة: final damma on ة (E u m r u) E u m r u
+   word rule: دور دور: final ر before the pause not heard (d a ww uu) d a ww uu
+   time: synth 7 s, trim 13 s, checks 27 s
+[18] take 7: score=17 ear=['قد (rushed 33 phones/s)', 'عمارة', 'دور'] sound=[('عِمَارَة', 'unlike_moaz'), ('دَوَّر', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 33 phones/s vs', 'shadda on ي not confir']
+   => line 18: score=10 takes=10 476s unref=['وِخَمْسِين', 'قَدّ', 'دَوَّر']
+   time: synth 8 s, trim 14 s, checks 28 s
+[21] take 5: score=5 ear=['بس (vowel/h after s: b a s a)'] sound=[('حِلْوَة', 'not_like_moaz'), ('مَتِقْلَقِيش', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 8 s, trim 13 s, checks 27 s
+[21] take 5: score=3 ear=['حلوه'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 8 s, trim 13 s, checks 27 s
+[21] take 5: score=4 ear=[] sound=[('حِلْوَة', 'not_like_moaz'), ('البَحْر', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   word rule: متقلقيش متقلقيش: final ش before the pause not heard (m a t i < i l aa < ii) m a t i < i l aa < ii
+   time: synth 8 s, trim 13 s, checks 28 s
+[21] take 5: score=12 ear=['حلوة (rushed 100 phones/s)', 'بس (vowel/h after s: b a ss i)', 'متقلقيش'] sound=[('حِلْوَة', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 100 phones/s v']
+   time: synth 8 s, trim 13 s, checks 28 s
+[21] take 5: score=9 ear=['حلوه', 'حلوة (rushed 100 phones/s)'] sound=[('حِلْوَة', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 100 phones/s v']
+   time: synth 8 s, trim 13 s, checks 27 s
+[21] take 5: score=5 ear=['بس (vowel/h after s: b a ss i)'] sound=[('حِلْوَة', 'not_like_moaz'), ('هَيِنْشَف', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 8 s, trim 13 s, checks 27 s
+[21] take 5: score=7 ear=['حلوة (rushed 100 phones/s)'] sound=[('حِلْوَة', 'not_like_moaz'), ('هَيِنْشَف', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 100 phones/s v']
+   time: synth 8 s, trim 13 s, checks 27 s
+[21] take 5: score=16 ear=['حلوه', 'حلوة (rushed 60 phones/s)', 'بس (vowel/h after s: b a ss a)'] sound=[] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 60 phones/s vs']
+   time: synth 8 s, trim 13 s, checks 28 s
+[21] take 5: score=9 ear=['بس (vowel/h after s: b a ss i)'] sound=[('حِلْوَة', 'not_like_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=[]
+   time: synth 8 s, trim 13 s, checks 27 s
+[21] take 5: score=1 ear=[] sound=[('حِلْوَة', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 21: score=1 takes=10 491s unref=['بَس', 'مَتِقْلَقِيش', 'هَيِنْشَف']
+   time: synth 10 s, trim 14 s, checks 30 s
+[25] take 9: score=9 ear=['بتصب'] sound=[('وِمَفِيش', 'unlike_moaz'), ('كِبِيرَة', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 29 phones/s vs']
+   time: synth 10 s, trim 14 s, checks 30 s
+[25] take 9: score=12 ear=['بتصب', 'ومفيش (rushed 35 phones/s)'] sound=[('وِمَفِيش', 'unlike_moaz'), ('كِبِيرَة', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 35 phones/s vs']
+   time: synth 10 s, trim 14 s, checks 30 s
+[25] take 9: score=9 ear=['بتصب'] sound=[('وِمَفِيش', 'unlike_moaz'), ('كِبِيرَة', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 32 phones/s vs']
+   time: synth 10 s, trim 14 s, checks 30 s
+[25] take 9: score=9 ear=['بتصب'] sound=[('وِمَفِيش', 'unlike_moaz'), ('كِبِيرَة', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 32 phones/s vs']
+   time: synth 10 s, trim 14 s, checks 30 s
+[25] take 9: score=10 ear=['بتصب'] sound=[('وِمَفِيش', 'unlike_moaz')] pauses=[('كتير', 0.32)] voice=OK heavy=[] same=[] hes=['rushed: 32 phones/s vs']
+   time: synth 10 s, trim 14 s, checks 29 s
+[25] take 9: score=6 ear=['بتصب'] sound=[('وِمَفِيش', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 10 s, trim 14 s, checks 30 s
+[25] take 9: score=9 ear=['بتصب', 'ومفيش (rushed 33 phones/s)'] sound=[('كِبِيرَة', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 33 phones/s vs']
+   time: synth 10 s, trim 14 s, checks 30 s
+[25] take 9: score=16 ear=['بتصب', 'ومفيش (rushed 35 phones/s)'] sound=[('وِمَفِيش', 'unlike_moaz'), ('كِبِيرَة', 'not_like_moaz')] pauses=[('حامية', 0.37), ('كتير', 0.28)] voice=OK heavy=[] same=[] hes=['rushed: 35 phones/s vs']
+   time: synth 10 s, trim 14 s, checks 30 s
+[25] take 9: score=11 ear=['بتصب', 'ومفيش (rushed 36 phones/s)'] sound=[('وِمَفِيش', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 36 phones/s vs']
+   time: synth 10 s, trim 14 s, checks 30 s
+[25] take 9: score=11 ear=['بتصب'] sound=[('وِمَفِيش', 'unlike_moaz'), ('كِبِيرَة', 'not_like_moaz')] pauses=[('كتير', 0.42)] voice=OK heavy=[] same=[] hes=['rushed: 32 phones/s vs']
+   => line 25: score=6 takes=10 539s unref=['حَامْيَة', 'وِالبُخَار', 'أَنْهَار', 'بِتْصُبّ']
+   time: synth 10 s, trim 14 s, checks 29 s
+[26] take 8: score=3 ear=[] sound=[('مَرَّات', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 10 s, trim 14 s, checks 29 s
+[26] take 8: score=5 ear=[] sound=[('مَرَّات', 'unlike_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs']
+   time: synth 10 s, trim 14 s, checks 29 s
+[26] take 8: score=1 ear=[] sound=[('مَرَّات', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 26: score=1 takes=3 159s unref=['وِالبَحْر', 'المَيِّت', 'أَمْلَح', 'العَادِي']
+   time: synth 10 s, trim 14 s, checks 29 s
+[27] take 7: score=3 ear=[] sound=[('مَفِيهُوش', 'vowel_rare')] pauses=[('سمك', 0.4)] voice=OK heavy=[] same=[] hes=[]
+   time: synth 10 s, trim 14 s, checks 29 s
+[27] take 7: score=1 ear=[] sound=[('مَفِيهُوش', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   => line 27: score=1 takes=2 105s unref=['مَفِيهُوش', 'سَمَك', 'مِيكْرُوبَات', 'بِتِسْتَحْمِل']
+   time: synth 11 s, trim 14 s, checks 31 s
+[30] take 13: score=12 ear=['اوي', 'بس (vowel/h after s: b a s t a)'] sound=[('وِإِنْتِي', 'vowel_rare')] pauses=[] voice=OK heavy=['المَيَّة'] same=[] hes=['shadda on ي not confir']
+   time: synth 11 s, trim 14 s, checks 31 s
+[30] take 13: score=15 ear=['تعومي', 'اوي', 'بس (vowel/h after s: b a s t i)'] sound=[] pauses=[('كنبة', 0.44)] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs', 'rushed: 23 phones/s vs']
+   time: synth 11 s, trim 14 s, checks 32 s
+[30] take 13: score=8 ear=['بس (vowel/h after s: b a s t i)'] sound=[] pauses=[] voice=DRIFT heavy=[] same=[] hes=[]
+   time: synth 11 s, trim 15 s, checks 32 s
+[30] take 13: score=17 ear=['قاعده', 'اوي', 'بس (vowel/h after s: b a s t a)'] sound=[] pauses=[('كنبة', 0.4), ('عينك', 0.3)] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs', 'shadda on ي not confir']
+   time: synth 11 s, trim 14 s, checks 31 s
+[30] take 13: score=19 ear=['اوي', 'بس (vowel/h after s: b a s t i)'] sound=[] pauses=[('كنبة', 0.4)] voice=DRIFT heavy=[] same=[] hes=['rushed: 25 phones/s vs', 'rushed: 26 phones/s vs', 'shadda on ي not confir']
+   time: synth 12 s, trim 15 s, checks 32 s
+[30] take 13: score=10 ear=['اوي', 'بس (vowel/h after s: b a s t i)'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs', 'rushed: 29 phones/s vs']
+   time: synth 11 s, trim 14 s, checks 31 s
+[30] take 13: score=15 ear=['تعومي', 'اوي', 'بس (vowel/h after s: b a s t i)'] sound=[] pauses=[('كنبة', 0.38)] voice=OK heavy=[] same=[] hes=['rushed: 25 phones/s vs', 'shadda on ي not confir']
+   time: synth 12 s, trim 15 s, checks 32 s
+[30] take 13: score=8 ear=['اوي'] sound=[('بِتِحْرَق', 'vowel_rare')] pauses=[('كنبة', 0.44), ('عينك', 0.29)] voice=OK heavy=[] same=[] hes=[]
+   time: synth 11 s, trim 14 s, checks 32 s
+[30] take 13: score=15 ear=['اوي', 'بس (vowel/h after s: b a s t i)'] sound=[] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 22 phones/s vs', 'shadda on ي not confir']
+   time: synth 12 s, trim 15 s, checks 31 s
+[30] take 13: score=12 ear=['اوي', 'بس (vowel/h after s: b a s t i)'] sound=[] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 24 phones/s vs', 'rushed: 25 phones/s vs', 'shadda on ي not confir']
+   => line 30: score=8 takes=10 573s unref=['تِعُومِي', 'وِإِنْتِي', 'كَإِنَّك', 'كَنَبَة', 'بَس', 'خَلِّي', 'بَالِك', 'مَتِدْخُلْش', 'بِتِحْرَق']
+   word rule: مية مية: ة read as a construct -t (m a y t a) m a y t a
+   time: synth 10 s, trim 14 s, checks 31 s
+[31] take 11: score=11 ear=['مية'] sound=[('بِيِطْلَع', 'unlike_moaz'), ('حِلْوَة', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir', 'shadda on ي not confir']
+   word rule: تتجمد shadda on م not heard t i d j a m i d
+   word rule: حلوة حلوة: final damma on ة (H i ll u h u) H i ll u h u
+   time: synth 10 s, trim 14 s, checks 31 s
+[31] take 11: score=21 ear=['تتجمد', 'حلوة'] sound=[('بِيِطْلَع', 'unlike_moaz'), ('حِلْوَة', 'unlike_moaz')] pauses=[('تتجمد', 0.53)] voice=OK heavy=['مَيِّت'] same=[] hes=['shadda on ي not confir', 'shadda on ي not confir']
+   word rule: تتجمد shadda on م not heard t i d j a m i d
+   time: synth 10 s, trim 14 s, checks 31 s
+[31] take 11: score=12 ear=['تتجمد'] sound=[('الشِّمَال', 'not_like_moaz'), ('بِيِطْلَع', 'unlike_moaz'), ('حِلْوَة', 'not_like_moaz')] pauses=[('البعيد', 0.38)] voice=OK heavy=[] same=[] hes=['shadda on ي not confir']
+   word rule: تتجمد shadda on م not heard t i d j a m i d
+   time: synth 10 s, trim 14 s, checks 31 s
+[31] take 11: score=9 ear=['تتجمد'] sound=[('بِيِطْلَع', 'unlike_moaz'), ('حِلْوَة', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir']
+   time: synth 10 s, trim 14 s, checks 31 s
+[31] take 11: score=11 ear=[] sound=[('بِيِطْلَع', 'unlike_moaz'), ('حِلْوَة', 'not_like_moaz')] pauses=[] voice=OK heavy=['مَيِّت'] same=[] hes=['shadda on ي not confir', 'shadda on ي not confir']
+   time: synth 10 s, trim 14 s, checks 30 s
+[31] take 11: score=6 ear=[] sound=[('بِيِطْلَع', 'not_like_moaz'), ('حِلْوَة', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir', 'shadda on ي not confir']
+   word rule: تتجمد shadda on م not heard t i d j a m i ^
+   word rule: تتجمد تتجمد: final د before the pause not heard (t i d j a m i ^) t i d j a m i ^
+   word rule: مية مية: ة read as a construct -t (m aa y a t) m aa y a t
+   time: synth 10 s, trim 14 s, checks 30 s
+[31] take 11: score=22 ear=['تتجمد', 'تتجمد', 'مية'] sound=[('بِيِطْلَع', 'unlike_moaz'), ('حِلْوَة', 'not_like_moaz')] pauses=[('البعيد', 0.35)] voice=OK heavy=['بِيِطْلَع'] same=[] hes=['shadda on ي not confir', 'shadda on ي not confir']
+   construct t missing: مية m a y
+   word rule: تتجمد shadda on م not heard t i l j a m i d
+   time: synth 10 s, trim 14 s, checks 30 s
+[31] take 11: score=14 ear=['مية', 'تتجمد'] sound=[('بِيِطْلَع', 'unlike_moaz'), ('حِلْوَة', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir', 'shadda on ي not confir']
+   word rule: تتجمد shadda on م not heard t i l j a m i d
+   word rule: مية مية: ة read as a construct -t (m a y i t) m a y i t
+   time: synth 10 s, trim 14 s, checks 31 s
+[31] take 11: score=18 ear=['تتجمد', 'مية'] sound=[('بِيِطْلَع', 'unlike_moaz'), ('حِلْوَة', 'not_like_moaz')] pauses=[] voice=OK heavy=['مَيِّت', 'مَيَّة'] same=[] hes=['shadda on ي not confir']
+   time: synth 10 s, trim 14 s, checks 31 s
+[31] take 11: score=9 ear=[] sound=[('الشِّمَال', 'not_like_moaz'), ('بِيِطْلَع', 'unlike_moaz'), ('حِلْوَة', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['shadda on ي not confir', 'shadda on ي not confir']
+   => line 31: score=6 takes=10 549s unref=['البِعِيد', 'مَيِّت', 'تِتْجَمِّد', 'أَغْلَبُه']
+   time: synth 6 s, trim 14 s, checks 28 s
+[35] take 9: score=10 ear=['اللي'] sound=[] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 29 phones/s vs']
+   time: synth 6 s, trim 13 s, checks 28 s
+[35] take 9: score=10 ear=['على (rushed 50 phones/s)'] sound=[] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 50 phones/s vs']
+   time: synth 6 s, trim 13 s, checks 28 s
+[35] take 9: score=10 ear=['على (rushed 40 phones/s)'] sound=[] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 40 phones/s vs']
+   time: synth 6 s, trim 13 s, checks 28 s
+[35] take 9: score=15 ear=['السلطه', 'على (rushed 50 phones/s)'] sound=[('مُمْكِن', 'not_like_moaz'), ('زَمَان', 'not_like_moaz')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 50 phones/s vs']
+   time: synth 6 s, trim 14 s, checks 28 s
+[35] take 9: score=16 ear=['على (rushed 40 phones/s)'] sound=[('السَّلَطَة', 'heavy_light'), ('زَمَان', 'not_like_moaz'), ('السَّلَطَة', 'vowel_rare'), ('السَّلَطَة', 'vowel_rare')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 40 phones/s vs']
+   time: synth 6 s, trim 13 s, checks 28 s
+[35] take 9: score=13 ear=['على (rushed 40 phones/s)'] sound=[('السَّلَطَة', 'heavy_light')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 40 phones/s vs']
+   time: synth 6 s, trim 14 s, checks 28 s
+[35] take 9: score=6 ear=['على (rushed 40 phones/s)'] sound=[('السَّلَطَة', 'vowel_rare')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 40 phones/s vs']
+   time: synth 6 s, trim 13 s, checks 28 s
+[35] take 9: score=6 ear=['على (rushed 33 phones/s)'] sound=[('زَمَان', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=['rushed: 33 phones/s vs']
+   final ة long: الرشة rr a $$ aa
+   time: synth 6 s, trim 13 s, checks 28 s
+[35] take 9: score=10 ear=['علي', 'السلطه', 'الرشة'] sound=[('زَمَان', 'not_like_moaz')] pauses=[] voice=OK heavy=[] same=[] hes=[]
+   time: synth 6 s, trim 13 s, checks 28 s
+[35] take 9: score=8 ear=[] sound=[('السَّلَطَة', 'vowel_rare')] pauses=[] voice=DRIFT heavy=[] same=[] hes=['rushed: 29 phones/s vs']
+   => line 35: score=6 takes=10 476s unref=['الرَّشَّة', 'السَّلَطَة', 'تِكُون']
 VOICEDONE
