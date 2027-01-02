@@ -1,0 +1,116 @@
+1|Two equal pendulums, with a weak spring between them. We push the first one only.
+2|After ten seconds the first one stops completely, and the second one moves with all the motion! Then everything comes back, and the second one stops.
+3|A question: nobody touched them. So why does a pendulum stop, when nothing stops it?
+4|And the answer is larger than two pendulums. With it we know the tones of bridges. And with it a doctor knows an illness of the stomach from the breath.
+5|And with it we learned that the neutrino has mass. The particle with the smallest mass we know does what these two pendulums do.
+6|And this is the way: we look for the simplest motion. We add the simple, and understand the hard. We extend it to any number of bodies. Then we test it: a molecule, and a neutrino.
+101|What do we want now? We want the simplest motion that the two pendulums can make together.
+102|We describe each pendulum by its displacement from the place of rest: x one, and x two. And the displacements are small.
+103|The kinetic energy is easy: half the mass times the square of each speed.
+104|And the potential energy has three terms. Two terms for gravity: each pendulum alone is a small valley. And one term for the spring: half its stiffness times the square of the difference between the two displacements.
+105|For the spring does not see where either of them is. It sees only the difference.
+106|We put them in the equation of Lagrange, and two equations come out. And in each one there is the displacement of the other! We cannot solve one of them alone.
+107|This is coupling: the motion of each body enters the equation of the other.
+9107|Coupled oscillators.
+108|A question: how do we start the motion, so that nobody feels the spring?
+109|We pull them together, by the same amount. The difference is zero, and the spring is asleep. So they swing together like one pendulum, with a period of two seconds.
+110|And now the opposite: one to the right, and the other to the left. The spring works from both sides, so they swing a little faster. But they stay opposite all the time.
+111|Why all the time? It is symmetry. The two pendulums are equal, so there is no reason for one of them to fall behind the other.
+117|And the period here is one second and eight tenths. A small difference from two seconds. But remember it, because everything will come from it.
+112|These are the two simple motions. Every body swings with the same frequency, and all the bodies pass the place of rest at the same moment. Its name is the normal mode.
+9112|A normal mode.
+113|And we read the two frequencies from the two equations. We add them, and the spring disappears. We subtract them, and the spring appears twice.
+114|Omega is the angular frequency: how many radians in a second. Its square in the first mode: gravity over the length of the string. And in the second we add twice the stiffness over the mass.
+120|We test the two ends. A spring with no stiffness: the two frequencies are equal, and every pendulum is alone. And a hard rod in place of the spring: the second frequency is infinite, and the only thing left is that they move together.
+115|So look at what happened. We had two coupled bodies. And now we have a sum and a difference, and each of them swings alone and does not know the other!
+118|And each of them has its own energy. The energy of the sum is constant, and the energy of the difference is constant. So the energy passes between the two pendulums, but between the two modes it never passes.
+116|This is the power of the generalized coordinates of Lecture 3: the physics did not change. What changed is what we look at.
+201|What do we want now? We want to understand why the first one stopped.
+202|We pushed the first one alone. And this is not a normal mode. But it is half of the first, and half of the second. Add them: at the first pendulum they agree, and at the second one they cancel each other.
+203|Then each mode goes on alone. And the second is a little faster, so in every period it gets ahead by a small amount.
+204|And after ten seconds it is ahead by half a period. So everything is reversed: at the first one they cancel each other, and at the second they agree.
+205|This is the answer! The motion was not lost. The first pendulum stands still, because two modes are opposite there.
+206|And we also hear this rise and fall, when we play two strings that are close in tone. Its name is beats.
+9206|Beats.
+215|Listen to two tones together: four hundred and forty vibrations per second, and four hundred and forty two.
+216|The sound rises and falls twice in a second. And this is how a musician tunes the strings: tighten the string until the beats disappear.
+207|So we write the motion of the first one: a fast oscillation, inside a slow envelope. And the frequency of the envelope is half the difference between the two frequencies.
+208|So the time of the exchange is pi over the difference. The weaker the spring, the closer the two frequencies, and the longer the time.
+217|And we calculate the difference here: three tenths of a radian per second. And pi over it is ten seconds.
+209|And we test this with a program that knows only the forces. The envelope is as we expected, and the first stop is at ten seconds.
+210|A question: we make the spring eight times weaker. How much of the energy is handed over?
+211|All of it! But after eighty seconds. A weak link does not reduce the exchange. It delays it.
+212|But this needs a condition: that the two pendulums are equal. We shorten one string by only ten centimetres, and only a fifth of the energy is handed over.
+218|And the formula says why. In the numerator is the coupling. And in the denominator is the coupling, together with the mismatch between the two pendulums. If the mismatch is zero, one comes out, that is, all the energy.
+213|And this is the rule. The spring decides how long we wait. And equality decides how much is handed over. Keep it, because we will need it with the neutrino.
+214|Try it at home: a rope between two chairs, and two small bottles hanging from two equal strings. Push one and wait, and then change the length of one string.
+301|What do we want now? We have two bodies. And a bridge has millions of them! So we want a way for any number.
+302|We start with a simple idea. The bottom of every smooth valley, when we come close to it, is a parabola. So every body that is near its stable rest oscillates like a spring.
+303|And two tables carry everything, that is, two matrices. The table of the masses comes from the kinetic energy. And the table of the stiffness comes from the potential energy, and its numbers are the curvature of the valley in every direction.
+317|And the table of the stiffness is symmetric: what the first feels from the second, the second feels from the first. It is the third law of Newton, in the form of a table.
+304|So all the equations become one line: the masses times the acceleration equal minus the stiffness times the displacement. It is the law of a single spring!
+305|Then we ask the same question: is there a motion in which all the bodies oscillate with one frequency? We give it a fixed shape, in one oscillation.
+306|So time disappears, and what stays is a condition on the shape and on the frequency. And there is no shape, unless the determinant is zero.
+307|It is the eigenvalue problem of linear algebra. The value is the square of the frequency, and the vector is the shape of the oscillation.
+9307|Eigenvalues and eigenvectors.
+308|And we test it on the two pendulums: the same two frequencies come out, and the same two shapes. Together, and opposite.
+309|And the great result: the number of modes equals the number of coordinates. And every small motion, however chaotic it looks, is a sum of these modes.
+320|The modes are letters, and the motion is a word. The letters are few, and the words never end.
+318|And why does energy not pass from one mode to another? Because the shapes are orthogonal: the force that one shape makes never pushes along another shape. And the reason is the symmetry of the table.
+321|And this is the complete recipe. We write the two energies near the rest. We read the two tables. We find the frequencies and the shapes. Then we ask the start: how much of every shape is in it?
+310|A question: three balls with springs between them. We hit them at random. How many tones do we hear?
+311|Three tones only. The program hits them in a new way every time. The height of each tone changes, and the tones do not change.
+312|Because the hit decides how much of every mode there is. But the tones come from the masses and the stiffness. They are the signature of the body.
+319|Look at the three shapes. In the first, all of them move to one side. In the second, the middle one stands still. And in the third, every ball is opposite to its neighbour. The more it zigzags, the higher the tone.
+313|And this is the answer to the question of the bridges. The Golden Gate Bridge has its own tones: the first completes one period in nine and a half seconds.
+314|And researchers heard them with an ordinary phone, in a car that crosses the bridge! And the phone gave the same numbers as the fixed measuring instruments.
+315|And if the stiffness of the bridge changes with the years, its tones change. So we examine it by listening to it, as a seller knocks on a watermelon!
+316|And what if the square of the frequency comes out negative? Then the rest is not stable, like the bead in Lecture 4. And if it comes out zero? This is more beautiful, and we will see it in the molecule.
+322|And there is one limit: small motion. If the motion becomes large we leave the bottom of the valley, and the modes begin to exchange energy. And from there chaos begins, in Lecture 28.
+401|What do we want now? We want to test all this on a real body: the molecule of carbon dioxide in your breath.
+402|Three atoms on one line. Carbon in the middle, and an oxygen on each side. And the two bonds are two equal springs.
+403|Three coordinates along the line, so three modes. And we will find them by symmetry, without a determinant.
+404|The first: all the atoms move together. No spring stretches, so the frequency is zero! This is the beautiful zero: space is symmetric, and momentum is conserved.
+405|The second: the two oxygens move apart and come closer, and the carbon stands still. So the mass of the carbon does not enter this tone.
+406|The third: the two oxygens go one way, and the carbon goes the other way, so that the centre of mass stays in its place.
+407|And the square of its frequency: the stiffness, times one over the mass of oxygen plus two over the mass of carbon. So here the carbon matters!
+408|A question: there is a carbon that is a little heavier: thirteen units of mass, instead of twelve. What happens to the tone?
+409|It goes down. And by how much? We do not know the stiffness of the bond. But it is the same in the two molecules, so it cancels in the ratio!
+410|So we expect a ratio that is smaller than one by about three per cent. And the measurement gives the same number to three digits. Two springs and three balls, and nothing more!
+414|And from the tone we know the stiffness: one thousand four hundred newtons per metre. So light has measured for us a spring between two atoms!
+415|And where does this model end? For the second mode it predicts a tone about a tenth lower than the measured one. The electrons tie the two oxygens as well. But the ratio is not harmed by this.
+411|And this is how the breath test for the germ of the stomach works. The patient drinks a substance with heavy carbon in it. If the germ is there, it breaks the substance, and the heavy carbon comes out in the breath.
+412|Then we send infrared light through it. Every molecule takes the light that agrees with its tone. So we count the heavy and the light ones with light.
+416|And why the third mode and not the second? In the second the charges stay symmetric, so the light finds nothing to push. And in the third the positive moves away from the negative, and the light takes hold of it.
+413|And the molecule also has a bending mode, in which it leaves the line. And these oscillations are a part of the story of climate: they take up the heat of the Earth on its way out to space.
+501|What do we want now? We want to see beats where there is no pendulum and no spring.
+502|From every nuclear reactor comes a flood of neutrinos. It crosses the Earth as if it were glass. And in a mine in Japan, a tank with a thousand tons of liquid sees about one of them in a day.
+503|And the tank sees one kind: the electron kind. And the reactors around it are known, so the expected number is known. But it found fewer than expected!
+504|A question: where did the rest go? Think of the two pendulums.
+505|We write the dictionary. The first pendulum: the electron kind. And the second pendulum: another kind that the tank does not see. And the displacement became the wave of quantum mechanics.
+515|And why are we allowed to do this? Because the two equations have the same form: in what changes in each kind, the other kind enters. It is coupling.
+506|And the two normal modes: a neutrino with a definite mass, and a neutrino with another mass. And every mass has its own frequency.
+507|So what is born in the reactor is not a normal mode! It is like the first pendulum alone: a mixture of the two modes. So one of them gets ahead of the other, and the kind changes on the way.
+508|And it returns to its kind after a certain distance. The name of this is neutrino oscillation.
+9508|Neutrino oscillation.
+509|And this distance grows with the energy, and shrinks as the difference between the squares of the two masses grows. Because this difference is what makes the two frequencies different.
+518|And we write the fraction that is missing from the tank. The first factor is the amount of mixing between the two modes, and it is close to nine tenths. And the second factor is the beats. How much is handed over, and when it is handed over: the same rule!
+516|And in numbers: a neutrino with an energy of four million electron volts returns to its kind after one hundred and thirty kilometres. And most of the reactors around the tank are about one hundred and eighty away.
+510|So if the two masses were equal, or both zero, there would never be beats. And who saw the beats has seen the mass!
+511|And these are the real numbers. The points are what the tank counted. And the line is our program: two modes from twenty stations, each at its real distance.
+512|The number goes down, and then it comes back! If the neutrinos were only lost on the way, it would not return. What comes back was not lost.
+513|And the number does not go down to zero, for two reasons: the two kinds are like two unequal pendulums, and there are many distances, so the beats are mixed.
+514|And for the discovery of neutrino oscillations came the Nobel Prize in Physics, in the year 2015.
+517|And notice what we do not know yet. The beats give the difference between two frequencies, not the frequency itself. So we know the difference between the squares of the two masses, and nobody knows to this day what the mass of the neutrino is!
+601|This is the whole board. And on it there are three ideas.
+602|First: a hard motion is a sum of simple motions. And its physical meaning: we change what we look at, and every mode becomes a spring alone.
+603|Second: beats. And their physical meaning: nothing is lost, but one of two modes gets ahead of the other. The coupling decides the time, and equality decides the amount.
+604|Third: the tones are a signature. And its physical meaning: we hear the frequency, and know the mass and the stiffness from far away.
+605|And in the ledger of debts: three bodies, light and its way, the stationary time of the clock, and the two worlds that agree. And we add a question: what if the three balls became infinitely many? We pay it in Lecture 15.
+606|Answer from your memory. Two equal pendulums with a spring between them. How do we start the motion, so that neither of them ever stops?
+607|In a normal mode: together, or opposite. In a single mode the energy never passes over.
+608|And a second question. Which tone of carbon dioxide does not change, if the carbon becomes heavier?
+609|The one in which the carbon stands still. The mass of what does not move does not enter the tone.
+610|And there are two papers today: the paper of the KamLAND tank about the neutrino, and the paper of the phones on the bridge.
+611|Today we pushed once and let go. And next time we push again and again, on the same tone.
+612|So does sound break a glass? And why does a swing move with small pushes? This is the subject of Lecture 13. Until we meet again.

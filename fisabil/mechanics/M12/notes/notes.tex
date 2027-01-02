@@ -1,0 +1,298 @@
+% notes.tex: written notes of Lecture 12 of analytical mechanics (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/modes.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، المحاضرة 12}}\fancyhead[L]{\small\textarabic{أين ذهبت الحركة؟}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries أين ذهبت الحركة؟}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، المحاضرة 12: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+بندولان متساويان بينهما نابض ضعيف. ندفع الأوّل وحده، فيقف بعد عشر ثوانٍ، ويتحرّك الثاني بكلّ الحركة. ثمّ يعود كلّ شيء. \textbf{السؤال: لماذا يقف بندول لا يوقفه شيء؟} والجواب فكرة واحدة تصل من البندولين إلى الجسور والجزيئات والنيوترينو: كلّ حركة صغيرة مجموع حركات بسيطة، اسم كلّ منها \textbf{النمط الطبيعيّ} (\en{normal mode}).
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.7cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{4.0cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & ما أبسط حركة للبندولين معًا؟ & نمطان: معًا، ومتعاكسان. والمجموع والفرق لا يعرف أحدهما الآخر & لماذا وقف الأوّل؟\\
+2 & أين ذهبت الحركة؟ & الضربات: نمطان يسبق أحدهما الآخر. النابض يحدّد الزمن، والتساوي يحدّد المقدار & وإذا كانت الأجسام كثيرة؟\\
+3 & كيف نعمّم؟ & مسألة قيم ذاتيّة، وعدد الأنماط عدد الإحداثيّات (المبرهنة \ref{thm:modes}) & هل يعرف ذلك جسم حقيقيّ؟\\
+4 & ما نغمات جزيء؟ & نسبة النغمتين في كربونين مختلفين من الكتل وحدها & وهل نجد الضربات بلا نابض؟\\
+5 & لماذا يغيب النيوترينو ثمّ يعود؟ & الضربات نفسها بين كتلتين & ماذا لو دفعنا مرّة بعد مرّة؟ (المحاضرة 13)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: الإحداثيّات المعمّمة ومعادلة لاغرانج (المحاضرة الثالثة)، والاستقرار (الرابعة)، والتناظر والحفظ (السادسة). ومن الجبر الخطّيّ: المصفوفة والمحدّد. نرمز بالحرف $m$ للكتلة، و$\ell$ لطول الخيط، و$g$ لتسارع الجاذبيّة، و$k$ لقساوة النابض، و$x_1$ و$x_2$ للإزاحتين عن مكان السكون، و$T$ لطاقة الحركة، و$U$ لطاقة الوضع، و$L=T-U$ للاغرانجيّ.
+
+\section{الخطوة الأولى: أبسط حركتين}
+\want{أبسط حركة يقدر عليها البندولان معًا.}
+\subsection{الطاقتان والمعادلتان}
+الإزاحات صغيرة (الشكل \ref{fig:setup}). طاقة الحركة $T=\frac12m\dot x_1^2+\frac12m\dot x_2^2$. وكلّ بندول يرتفع $x^2/2\ell$ حين يبتعد عن السكون بمقدار $x$، فطاقة وضعه $mgx^2/2\ell$. والنابض يتمدّد بمقدار الفرق بين الإزاحتين. فيكون
+\begin{equation}L=\tfrac12m(\dot x_1^2+\dot x_2^2)-\frac{mg}{2\ell}(x_1^2+x_2^2)-\tfrac12k(x_1-x_2)^2 .\label{eq:L}\end{equation}
+الحدّ الأوّل طاقة الحركة، والثاني الجاذبيّة التي تردّ كلّ بندول إلى مكانه، والثالث النابض، وهو لا يرى أيّ مكان، بل يرى الفرق وحده.
+\fig{.5}{sketch1}{بندولان متساويان وبينهما نابض قساوته $k$. نقيس كلّ إزاحة من مكان سكون صاحبها.}{fig:setup}
+ومعادلة لاغرانج لكلّ إزاحة تعطي
+\begin{equation}\ddot x_1=-\frac g\ell x_1-\frac km(x_1-x_2),\qquad \ddot x_2=-\frac g\ell x_2+\frac km(x_1-x_2).\label{eq:eom}\end{equation}
+في كلّ معادلة إزاحة الآخر، فلا نستطيع أن نحلّ واحدة وحدها. هذا هو \textbf{الاقتران} (\en{coupling}).
+
+\subsection{المجموع والفرق}
+\begin{thm}[البندولان نمطان]\label{thm:two}
+ضع $q_1=x_1+x_2$ و$q_2=x_1-x_2$. كلّ منهما يهتزّ وحده:
+\begin{equation}\ddot q_1=-\omega_1^2q_1,\quad\omega_1^2=\frac g\ell;\qquad\qquad \ddot q_2=-\omega_2^2q_2,\quad\omega_2^2=\frac g\ell+\frac{2k}{m}.\label{eq:modes}\end{equation}
+\end{thm}
+\begin{proof}
+نجمع معادلتي \eqref{eq:eom} فيُحذف النابض، لأنّ قوّته على الأوّل عكس قوّته على الثاني. ونطرحهما فيظهر مرّتين.
+\end{proof}
+العدد $\omega$ هو \textbf{التردّد الزاويّ} (\en{angular frequency})، أي كم راديان في الثانية، وزمن الدورة $2\pi/\omega$.
+\mean{إذا بدأنا بالفرق صفرًا بقي صفرًا: يهتزّان معًا والنابض نائم. وإذا بدأنا بالمجموع صفرًا بقي صفرًا: يهتزّان متعاكسين، والنابض يعمل من الجهتين، فيسرعان.}
+والحركة التي تهتزّ فيها الأجسام كلّها بتردّد واحد، وتمرّ كلّها بالسكون في اللحظة نفسها، هي \textbf{النمط الطبيعيّ}. ولماذا هذان الشكلان بالذات؟ إنّه التناظر. إذا بدّلنا البندولين لم يتغيّر اللاغرانجيّ. فإذا كان شكل النمط وحيدًا بتردّده، وجب أن يبقى هو نفسه بعد التبديل، إلّا في الإشارة. وليس هناك إلّا شكلان كذلك: متساويان، ومتعاكسان.
+
+\textbf{وبالأرقام.} $\ell=1\ \mathrm m$، و$m=1\ \mathrm{kg}$، و$k=1\ \mathrm{N/m}$: زمنا الدورتين $2.01\ \mathrm s$ و$1.83\ \mathrm s$. والبرنامج الذي يحلّ قانون نيوتن لبندولين حقيقيّين (بالجيب كاملًا، وباتّجاه النابض الحقيقيّ) يعطي الرقمين نفسيهما مع فرق أصغر من واحد في الألف، من السعة ($A=0.1$).
+
+\textbf{حالتان نعرف جوابهما.} إذا كان $k=0$ تساوى التردّدان، وصار كلّ بندول وحده. وإذا كبر $k$ بلا نهاية، كقضيب صلب، صار $\omega_2$ بلا نهاية، فلا يبقى إلّا أن يتحرّكا معًا.
+
+\textbf{والطاقة.} من $x_1=(q_1+q_2)/2$ و$x_2=(q_1-q_2)/2$ يصير
+\begin{equation}L=\tfrac14m(\dot q_1^2-\omega_1^2q_1^2)+\tfrac14m(\dot q_2^2-\omega_2^2q_2^2).\label{eq:Lq}\end{equation}
+لا حدّ فيه الإحداثيّان معًا، فلكلّ نمط طاقة ثابتة وحدها. بين البندولين تنتقل الطاقة، وبين النمطين لا تنتقل أبدًا. لم تتغيّر الفيزياء، تغيّر ما ننظر إليه.
+\nextstep{نعرف الآن الحركتين البسيطتين. لكنّنا دفعنا الأوّل وحده، وهذه ليست واحدة منهما.}
+
+\section{الخطوة الثانية: الضربات}
+\want{لماذا يقف الأوّل، ومتى، وكم ينتقل.}
+\subsection{نصف من هنا ونصف من هناك}
+نسحب الأوّل وحده إلى $A$ ونتركه: $x_1=A$ و$x_2=0$، فيكون $q_1=q_2=A$. كلّ نمط يسير وحده، $q_1=A\cos\omega_1t$ و$q_2=A\cos\omega_2t$. فيكون
+\begin{equation}\begin{aligned}x_1&=\tfrac A2(\cos\omega_1t+\cos\omega_2t)=A\cos\!\Big(\frac{\omega_2-\omega_1}2t\Big)\cos\!\Big(\frac{\omega_1+\omega_2}2t\Big),\\ x_2&=\tfrac A2(\cos\omega_1t-\cos\omega_2t)=A\sin\!\Big(\frac{\omega_2-\omega_1}2t\Big)\sin\!\Big(\frac{\omega_1+\omega_2}2t\Big).\end{aligned}\label{eq:beat}\end{equation}
+\mean{العامل الأوّل غلاف بطيء، والثاني الاهتزاز السريع. يقف الأوّل حين يصير غلافه صفرًا، وعندها غلاف الثاني في أعلاه. الحركة لم تضع: نمطان متعاكسان عند الأوّل ومتّفقان عند الثاني.}
+ويقع ذلك أوّل مرّة حين يسبق النمط الثاني بنصف دورة، $(\omega_2-\omega_1)t=\pi$:
+\begin{equation}\tau_{12}=\frac{\pi}{\omega_2-\omega_1}\approx\frac{\pi\,\omega_1m}{k}\qquad(k\ll mg/\ell).\label{eq:swap}\end{equation}
+في مثالنا $\omega_2-\omega_1=0.30\ \mathrm{rad/s}$ و$\tau_{12}=10.3\ \mathrm s$، والبرنامج يعطي $10.2\ \mathrm s$ (الشكل \ref{fig:beats}). اسم هذا الصعود والهبوط \textbf{الضربات} (\en{beats}). ونسمعه من وترين: $440$ و$442$ اهتزازة في الثانية يعطيان صوتًا يعلو مرّتين في الثانية، لأنّ الأذن تسمع حجم الغلاف لا إشارته. والعازف يشدّ الوتر حتّى تختفي الضربات.
+\fig{.5}{beats}{ندفع الأوّل وحده. (a) إزاحة الأوّل. (b) إزاحة الثاني. الخطوط الملوّنة من البرنامج، والغلاف المتقطّع من المعادلة \eqref{eq:beat}. (c) طاقة كلّ بندول (متوسّطها في دورة) مقسومة على المجموع، والخطّ العموديّ $\tau_{12}$.}{fig:beats}
+
+\subsection{كم ينتقل؟}
+إذا أضعفنا النابض ثماني مرّات انتقلت الطاقة كلّها مع ذلك، لكن بعد ثمانين ثانية (الشكل \ref{fig:rule}). والأمر يختلف إذا اختلف البندولان.
+\begin{thm}[المقدار]\label{thm:share}
+ليكن طولا الخيطين $\ell_1$ و$\ell_2$، و$\Delta=g/\ell_2-g/\ell_1$. إذا كان الاقتران والفرق صغيرين أمام $g/\ell$، فأكبر نصيب يصل إلى الثاني من الطاقة هو
+\begin{equation}\frac{E_2}{E}=\frac{(2k/m)^2}{(2k/m)^2+\Delta^2}.\label{eq:share}\end{equation}
+\end{thm}
+\begin{proof}
+المعادلتان هما $\ddot x_i=-\sum_jW_{ij}x_j$ مع
+\[W=\begin{pmatrix}g/\ell_1+k/m&-k/m\\-k/m&g/\ell_2+k/m\end{pmatrix}.\]
+$W$ متناظرة، فشكلا النمطين متعامدان: $(\cos\theta,\sin\theta)$ و$(-\sin\theta,\cos\theta)$. ونكتب شرط أن يكون الأوّل شكلًا ذاتيًّا، فنجد $\tan2\theta=(2k/m)/\Delta$. والبداية $(1,0)$ هي $\cos\theta$ من الأوّل و$-\sin\theta$ من الثاني. فيكون
+\[\frac{x_2}{A}=\sin\theta\cos\theta\,(\cos\omega_1t-\cos\omega_2t),\]
+وأكبر غلاف له $2\sin\theta\cos\theta=\sin2\theta$. والطاقة مع مربّع الإزاحة، فالنصيب $\sin^22\theta=\tan^22\theta/(1+\tan^22\theta)$.
+\end{proof}
+\mean{في البسط الاقتران، وفي المقام الاقتران ومعه الاختلاف. إذا كان الاختلاف صفرًا خرج واحد مهما ضعف النابض.}
+ونختبرها: $k=0.25\ \mathrm{N/m}$ وخيط أقصر بعشرة سنتيمترات. الصيغة تعطي $0.17$ والبرنامج $0.18$. \textbf{فالقاعدة: النابض يحدّد كم ننتظر، والتساوي يحدّد كم ينتقل.}
+\fig{.52}{rule}{(a) زمن الانتقال مع قساوة النابض لبندولين متساويين، والطاقة كلّها انتقلت في كلّ نقطة. الخطّ المعادلة \eqref{eq:swap}. (b) أكبر نصيب للثاني حين نغيّر طول خيطه، مع $k=0.25\ \mathrm{N/m}$. الخطّ المعادلة \eqref{eq:share}.}{fig:rule}
+\textbf{جرّب في البيت:} حبل بين كرسيّين، وزجاجتان صغيرتان معلّقتان بخيطين متساويين. الحبل هو النابض. ادفع واحدة وانتظر، ثمّ غيّر طول خيط.
+\nextstep{هذا لجسمين. والجسر فيه ملايين. فهل تبقى الفكرة؟}
+
+\section{الخطوة الثالثة: أيّ عدد من الأجسام}
+\want{طريقة واحدة لأيّ عدد من الإحداثيّات.}
+\subsection{قاع كلّ واد قطع مكافئ}
+ليكن للنظام $N$ من الإحداثيّات، نقيسها كلّها من مكان السكون ونجمعها في عمود واحد $\mathbf x$. السكون يعني أنّ ميل $U$ صفر في كلّ اتّجاه. فأوّل ما يبقى من $U$ قرب السكون هو الحدّ التربيعيّ:
+\begin{equation}U\approx\tfrac12\sum_{ij}K_{ij}x_ix_j,\quad K_{ij}=\frac{\partial^2U}{\partial x_i\partial x_j};\qquad T\approx\tfrac12\sum_{ij}M_{ij}\dot x_i\dot x_j .\label{eq:MK}\end{equation}
+$K$ \textbf{مصفوفة القساوة} (\en{stiffness matrix}): انحناء الوادي في كلّ اتّجاه. و$M$ \textbf{مصفوفة الكتل} (\en{mass matrix}). والمصفوفتان متناظرتان، لأنّ ترتيب المشتقّتين لا يغيّر شيئًا. ومعنى ذلك في الفيزياء: ما يشعر به الأوّل من الثاني يشعر به الثاني من الأوّل. ومعادلات لاغرانج كلّها سطر واحد:
+\begin{equation}M\ddot{\mathbf x}=-K\mathbf x .\label{eq:matrix}\end{equation}
+إنّه قانون النابض الواحد، والكتلة والقساوة صارتا جدولين.
+
+\subsection{شكل واحد وتردّد واحد}
+نبحث عن حركة شكلها ثابت $\mathbf a$ وتردّدها واحد، $\mathbf x=\mathbf a\cos\omega t$. نضعها في \eqref{eq:matrix} فيختفي الزمن:
+\begin{equation}(K-\omega^2M)\,\mathbf a=0\qquad\Longrightarrow\qquad\det(K-\omega^2M)=0 .\label{eq:det}\end{equation}
+لا يوجد شكل غير الصفر إلّا إذا كان المحدّد صفرًا. وهذه مسألة \textbf{القيم الذاتيّة} (\en{eigenvalue problem}): القيمة مربّع التردّد، والمتّجه شكل الاهتزاز. ونختبرها على البندولين: $(g/\ell+k/m-\omega^2)^2=(k/m)^2$، فيخرج $g/\ell$ و$g/\ell+2k/m$ كما في \eqref{eq:modes}.
+\begin{thm}[الأنماط تكفي]\label{thm:modes}
+إذا كانت $K$ متناظرة، و$M$ متناظرة وموجبة (أي $T>0$ لكلّ حركة)، فهناك $N$ نمطًا، أشكالها $\mathbf a_1,\dots,\mathbf a_N$ ومربّعات تردّداتها أعداد حقيقيّة، و
+\begin{equation}\mathbf a_r^{\mathsf T}M\,\mathbf a_s=0,\qquad\mathbf a_r^{\mathsf T}K\,\mathbf a_s=0\qquad(r\neq s).\label{eq:orth}\end{equation}
+وكلّ حركة صغيرة مجموع لها. وطاقة كلّ نمط ثابتة وحدها.
+\end{thm}
+\begin{proof}
+$M$ متناظرة وموجبة، فلها جذر متناظر موجب $M^{1/2}$. نضع $\mathbf y=M^{1/2}\mathbf x$، فتصير \eqref{eq:matrix}
+\[\ddot{\mathbf y}=-W\mathbf y,\qquad W=M^{-1/2}KM^{-1/2},\]
+و$W$ متناظرة. ومن الجبر الخطّيّ: لكلّ مصفوفة متناظرة $N$ من المتّجهات الذاتيّة المتعامدة التي تملأ الفضاء، وقيمها حقيقيّة. نسمّيها $\mathbf b_r$ وقيمها $\omega_r^2$، ونضع $\mathbf a_r=M^{-1/2}\mathbf b_r$. فيكون $\mathbf a_r^{\mathsf T}M\mathbf a_s=\mathbf b_r^{\mathsf T}\mathbf b_s=0$، و$\mathbf a_r^{\mathsf T}K\mathbf a_s=\mathbf b_r^{\mathsf T}W\mathbf b_s=\omega_s^2\,\mathbf b_r^{\mathsf T}\mathbf b_s=0$. ولأنّها تملأ الفضاء نكتب كلّ حركة $\mathbf x=\sum_rQ_r(t)\,\mathbf a_r$. نضعها في الطاقتين، فتحذف \eqref{eq:orth} كلّ حدّ فيه نمطان:
+\begin{equation}L=\sum_r\tfrac12\mu_r\left(\dot Q_r^2-\omega_r^2Q_r^2\right),\qquad\mu_r=\mathbf a_r^{\mathsf T}M\mathbf a_r>0 .\label{eq:LQ}\end{equation}
+فلكلّ $Q_r$ معادلة وحدها، $\ddot Q_r=-\omega_r^2Q_r$، وطاقة وحدها ثابتة.
+\end{proof}
+\mean{$\mathbf a_r^{\mathsf T}K\mathbf a_s=0$ تعني أنّ القوّة التي يصنعها شكل لا تشتغل على شكل آخر. ولهذا لا تنتقل الطاقة بين الأنماط. الأنماط حروف، والحركة كلمة.}
+\textbf{والوصفة:} نكتب الطاقتين قرب السكون، ونقرأ $M$ و$K$، ونحلّ \eqref{eq:det}، ثمّ نسأل البداية كم فيها من كلّ شكل. والجواب من التعامد: $Q_r(0)=\mathbf a_r^{\mathsf T}M\,\mathbf x(0)/\mu_r$.
+
+\textbf{وإذا لم يكن $\omega^2$ موجبًا؟} إذا كان سالبًا فالحلّ $\ee^{\pm|\omega|t}$، أي أنّ السكون غير مستقرّ، كالخرزة في المحاضرة الرابعة. وإذا كان صفرًا فلا شيء يردّ الحركة: يسير النظام كلّه بسرعة ثابتة. وسنراه في الجزيء.
+
+\textbf{وحدّ الطريقة.} أهملنا في \eqref{eq:MK} ما بعد التربيع. إذا كبرت الحركة ظهرت حدود تربط الأنماط، فتتبادل الطاقة. ومن هناك تبدأ الفوضى (المحاضرة 28).
+
+\subsection{ثلاث كرات: ثلاث نغمات}
+ثلاث كرات كتلة كلّ منها $m$، بينها وبين جدارين أربعة نوابض قساوة كلّ منها $k$. نرمز $\omega_0^2=k/m$، فتكون
+\begin{equation}\frac{\omega^2}{\omega_0^2}=2-\sqrt2,\ \ 2,\ \ 2+\sqrt2,\label{eq:beads}\end{equation}
+أي $\omega/\omega_0=0.77$ و$1.41$ و$1.85$ (الشكل \ref{fig:shapes} والمسألة 5). والبرنامج يضرب الكرات ضربة عشوائيّة، ثمّ يقرأ التردّدات من الحركة نفسها. في كلّ مرّة حركة جديدة، والتردّدات هي هي (الشكل \ref{fig:beads}). \textbf{الضربة تقرّر كم من كلّ نمط، والكتل والقساوة تقرّر النغمات.}
+\fig{.62}{sketch2}{أشكال الأنماط الثلاثة. نرسم الإزاحة إلى الأعلى لنراها. كلّما زاد التعرّج ارتفعت النغمة، لأنّ النوابض تتمدّد أكثر.}{fig:shapes}
+\fig{.52}{beads}{ثلاث ضربات عشوائيّة، (a) و(b) و(c). فوق كلّ رسم التردّدات التي قرأها البرنامج من حركة طويلة، بوحدة $\omega_0$.}{fig:beads}
+
+\subsection{الاستماع إلى جسر}
+سمع باحثون نغمات جسر البوّابة الذهبيّة من هاتف عاديّ في سيّارة تعبره \cite{matarazzo2022}. النمط الأوّل تردّده نحو $0.106$ اهتزازة في الثانية، أي دورة في تسع ثوانٍ ونصف، وهو قريب ممّا تعطيه أجهزة ثابتة على الجسر. ومن \eqref{eq:det}: إذا نقصت القساوة مع السنين نزلت النغمات. وفي المسألة 4 نحسب أثر تغيّر صغير.
+\nextstep{عندنا الآن طريقة لأيّ عدد. نختبرها على جسم صنعته الطبيعة.}
+
+\section{الخطوة الرابعة: جزيء في النفَس}
+\want{نغمات ثاني أكسيد الكربون، ومقارنتها بالضوء الذي يأخذه.}
+\subsection{ثلاثة أنماط بالتناظر}
+كتلة الأكسجين $m_{\mathrm O}$ وكتلة الكربون $m_{\mathrm C}$، والرابطتان نابضان قساوتهما $k$ (الشكل \ref{fig:mol}). التناظر بين اليمين واليسار يعطي الأشكال من غير محدّد:
+\begin{itemize}
+\item \textbf{كلّها معًا:} لا نابض يتمدّد، $\omega=0$. المكان متناظر، فالزخم محفوظ (مبرهنة نويثر)، ومركز الكتلة يسير بسرعة ثابتة.
+\item \textbf{الأكسجينان متعاكسان:} الكربون واقف، لأنّ الدفعتين عليه متعاكستان. فكلّ أكسجين نابض وحده، $\omega_2^2=k/m_{\mathrm O}$. كتلة الكربون لا تدخل.
+\item \textbf{الأكسجينان معًا والكربون عكسهما:} مركز الكتلة ثابت، فإذا كانت إزاحة الأكسجين $u$ كانت إزاحة الكربون $-2m_{\mathrm O}u/m_{\mathrm C}$. فيتغيّر طول الرابطة بمقدار $u(1+2m_{\mathrm O}/m_{\mathrm C})$، ومن معادلة الأكسجين:
+\begin{equation}\omega_3^2=k\left(\frac1{m_{\mathrm O}}+\frac2{m_{\mathrm C}}\right).\label{eq:co2}\end{equation}
+\end{itemize}
+\fig{.66}{sketch3}{الأنماط الثلاثة على الخطّ. السهم اتّجاه الحركة.}{fig:mol}
+
+\subsection{كربون أثقل بوحدة واحدة}
+لا نعرف $k$. لكنّها من الإلكترونات، فهي نفسها في الجزيئين اللذين فيهما $^{12}\mathrm C$ و$^{13}\mathrm C$، فتُختصر:
+\begin{equation}\frac{\omega_3(13)}{\omega_3(12)}=\sqrt{\frac{1/m_{\mathrm O}+2/13}{1/m_{\mathrm O}+2/12}}=0.972 .\label{eq:iso}\end{equation}
+والقياس من خطوط الضوء في قاعدة \en{HITRAN} \cite{hitran}: $2349.1$ و$2283.5$ موجة في السنتيمتر، ونسبتهما $0.972$. نابضان وثلاث كرات.
+
+وقرأنا كلّ رقم من خطوط الدوران. الجزيء يدور أيضًا، فحول مركز كلّ نغمة خطوط كثيرة. يأخذ البرنامج ثلاثة منها، ويستخرج المركز.
+
+\textbf{ومن النغمة نعرف القساوة.} $\omega_3=2\pi c\times2349\ \mathrm{cm^{-1}}$، حيث $c$ سرعة الضوء، فيخرج من \eqref{eq:co2} $k\approx1.4\times10^3\ \mathrm{N/m}$.
+
+\textbf{وأين ينتهي النموذج؟} بهذه القساوة يتوقّع للنمط الثاني $1227\ \mathrm{cm^{-1}}$، والمقيس نحو $1330\ \mathrm{cm^{-1}}$ (متوسّط خطّين، لأنّ هذا النمط يختلط بضعف نغمة الانثناء، وهو \textbf{رنين فيرمي}، \en{Fermi resonance}). فالأكسجينان يشعر أحدهما بالآخر أيضًا. وإذا أضفنا هذا الربط بقي التناظر كما هو، وتغيّرت $k$ في \eqref{eq:co2} إلى قيمة أخرى، واحدة في الجزيئين. فلا تتغيّر النسبة \eqref{eq:iso}.
+
+\textbf{فحص النفَس} (\en{breath test}). يشرب المريض اليوريا وفيها $^{13}\mathrm C$. جرثومة المعدة تكسرها، فيخرج الكربون الثقيل في ثاني أكسيد الكربون \cite{graham1987}. ثمّ نعدّ الجزيئات الثقيلة والخفيفة بالضوء تحت الأحمر، لأنّ كلًّا منهما يأخذ نغمته. والضوء يمسك بالنمط الثالث لا الثاني: في الثاني تبقى الشحنات متناظرة، وفي الثالث تبتعد الموجبة عن السالبة. وللجزيء نمط انثناء أيضًا، يخرج فيه الكربون عن الخطّ، ونغمته عند $667\ \mathrm{cm^{-1}}$ تأخذ جزءًا من حرارة الأرض الخارجة إلى الفضاء.
+\nextstep{نجحت الأنماط في جزيء. ونبحث الآن عن الضربات حيث لا بندول ولا نابض.}
+
+\section{الخطوة الخامسة: نيوترينو يتذبذب}
+\want{لماذا يغيب بعض النيوترينو، ثمّ يعود.}
+\subsection{بندولان من موجات}
+يخرج النيوترينو من المفاعل من نوع الإلكترون (وهو جسيم مضادّ، والحساب واحد). وخزّان كاملاند في اليابان يرى هذا النوع وحده. في ميكانيكا الكمّ نصف النيوترينو بعددين مركّبين: $\psi_e$ لنوع الإلكترون، و$\psi_x$ للنوع الآخر، واحتمال أن نجد النوع مربّع مقدار عدده. ومعادلة شرودنغر للاثنين:
+\begin{equation}\ii\hbar\,\dot\psi_e=H_{ee}\psi_e+H_{ex}\psi_x,\qquad \ii\hbar\,\dot\psi_x=H_{ex}\psi_e+H_{xx}\psi_x .\label{eq:nu}\end{equation}
+في كلّ معادلة النوع الآخر: إنّه اقتران، و$H_{ex}$ هو النابض. والنمطان الطبيعيّان نيوترينو كتلته $m_1$ ونيوترينو كتلته $m_2$، والذي يولد خليط منهما بزاوية $\theta$، اسمها \textbf{زاوية الخلط} (\en{mixing angle}).
+\begin{thm}[تذبذب النيوترينو]\label{thm:nu}
+نيوترينو من نوع الإلكترون طاقته $E\gg m_1c^2,m_2c^2$. بعد مسافة $L$ يكون احتمال أن نجده من النوع الآخر
+\begin{equation}P=\sin^22\theta\;\sin^2\!\left(\frac{\pi L}{L_0}\right),\qquad L_0=\frac{4\pi\hbar E}{c^3\,(m_2^2-m_1^2)} .\label{eq:P}\end{equation}
+\end{thm}
+\begin{proof}
+كما في المبرهنة \ref{thm:share}: البداية $\cos\theta$ من نمط و$-\sin\theta$ من الآخر، فيكون $\psi_x=\sin\theta\cos\theta\,(\ee^{-\ii\phi_1}-\ee^{-\ii\phi_2})$، حيث $\phi_1$ و$\phi_2$ طورا النمطين. ومربّع مقداره $\sin^22\theta\,\sin^2\frac{\phi_2-\phi_1}2$. ويبقى فرق الطورين. الطور $(Et-pL)/\hbar$، والنيوترينو يسير بسرعة تكاد تكون $c$، فيكون $t\approx L/c$. ومن $p=\sqrt{E^2-m^2c^4}/c\approx E/c-m^2c^3/2E$ يبقى من الطور $m^2c^3L/2\hbar E$. إذن
+\[\phi_2-\phi_1=\frac{(m_2^2-m_1^2)\,c^3L}{2\hbar E},\]
+ونصفه $\pi L/L_0$.
+\end{proof}
+\mean{العامل الأوّل كم ينتقل، والثاني متى ينتقل: القاعدة نفسها. ولو تساوت الكتلتان، أو كانتا صفرًا، لصارت $L_0$ بلا نهاية، فلا ضربات. من رأى الضربات رأى الكتلة.}
+كتب غريبوف وبونتيكورفو هذه الفكرة سنة 1969 \cite{gribov1969}. وبالأرقام: $m_2^2-m_1^2=7.5\times10^{-5}\ \mathrm{eV^2}/c^4$ و$\sin^22\theta=0.88$ \cite{kamland2011}. لطاقة $4\ \mathrm{MeV}$ يكون $L_0\approx130\ \mathrm{km}$.
+
+\subsection{العدّ في كاملاند}
+ما عدّه الخزّان \cite{kamland2011} مع حساب برنامجنا في الشكل \ref{fig:kam}. يحلّ البرنامج \eqref{eq:nu} خطوة بعد خطوة، لعشرين محطّة كهرباء، كلّ منها على بعدها الحقيقيّ وبقدرتها \cite{bemporad2002}، ثمّ يجمع بوزن القدرة على مربّع البعد. نرسم على المحور $L/E$ مع $L=180\ \mathrm{km}$، لأنّ $P$ تعتمد على $L/E$ وحدها.
+
+العدد ينزل ثمّ يعود. لو كان النيوترينو يضيع في الطريق فقط لما رجع. نقيس البعد بين الحساب والنقاط الإحدى عشرة بالعدد $\chi^2$ (مجموع مربّعات الفروق مقسومة على مربّعات الأخطاء): حسابنا $24$، وخطّ ثابت $50$، وبلا تذبذب $880$. وحساب فريق التجربة $13$: هو يعرف تاريخ تشغيل كلّ مفاعل، ونحن أخذنا القدرة كاملة دائمًا ولم نضبط أيّ رقم.
+
+ولا ينزل العدد إلى الصفر لسببين: الخلط أقلّ من واحد، كبندولين غير متساويين، والمسافات كثيرة فتختلط ضرباتها.
+\fig{.56}{kamland}{ما عدّه كاملاند مقسومًا على المتوقّع بلا تذبذب. الأزرق برنامجنا بعشرين محطّة، والأخضر لو كانت كلّها على بعد $180\ \mathrm{km}$.}{fig:kam}
+وعلى اكتشاف تذبذب النيوترينو، في نيوترينو الهواء \cite{superk1998} ونيوترينو الشمس \cite{sno2002}، كانت جائزة نوبل سنة 2015.
+
+\textbf{وما لا نعرفه.} الضربات تعطي الفرق بين تردّدين، لا التردّد نفسه. فنعرف $m_2^2-m_1^2$ ولا نعرف أيّ كتلة وحدها. والقياس المباشر من اضمحلال التريتيوم يعطي حدًّا أعلى، نحو $0.45\ \mathrm{eV}/c^2$ \cite{katrin2025}. وفي الطبيعة ثلاثة أنواع وثلاث كتل، والكتلة الثالثة بعيدة عن هاتين، فيكفي هنا بندولان.
+
+\section{الفكرة الأعمق: غيّر ما تنظر إليه}
+البندولان مقترنان، والنمطان لا. الفيزياء واحدة، والسؤال الجيّد هو: ما الإحداثيّات التي لا يعرف بعضها بعضًا؟ هذا معنى القيم الذاتيّة في كلّ مكان من الفيزياء، وفي ميكانيكا الكمّ أنماط الذرّة هي مستويات طاقتها. وكلّ نظام قريب من سكونه المستقرّ مجموعة نوابض، فمن فهم النابض فهم بداية كلّ شيء.
+
+\textbf{ودين جديد.} ثلاث كرات لها ثلاث نغمات. وماذا لو صارت بلا نهاية؟ تصير السلسلة وترًا، والأنماط موجات. ندفعه في المحاضرة الخامسة عشرة.
+
+\section{مسائل}
+\begin{enumerate}
+\item بندولان متساويان، $\ell=1\ \mathrm m$ و$m=1\ \mathrm{kg}$، وبينهما نابض. وقف الأوّل أوّل مرّة بعد $20\ \mathrm s$. ما قساوة النابض؟
+\item نبدأ من السكون بالإزاحتين $x_1=A$ و$x_2=\frac12A$. هل يقف أحد البندولين؟ ما أصغر سعة لكلّ منهما؟
+\item نربط النابض بالخيطين على بعد $h$ من نقطة التعليق بدل أن نربطه بالكرتين. كيف يتغيّر $\omega_2$ و$\tau_{12}$؟ ماذا يحدث إذا كان $h=\ell/2$؟
+\item جسر يتغيّر فيه $K$ إلى $K+\delta K$ تغيّرًا صغيرًا، والكتل كما هي. برهن أنّ $\delta(\omega_r^2)=\mathbf a_r^{\mathsf T}\delta K\,\mathbf a_r/\mu_r$. وإذا نقصت كلّ القساوات $2\%$، كم تنزل النغمات؟
+\item أوجد \eqref{eq:beads} وأشكال الأنماط الثلاثة بالتناظر بين اليمين واليسار.
+\item \textbf{البندول المزدوج} (\en{double pendulum}): كرة كتلتها $m$ معلّقة بخيط طوله $\ell$، وتحتها كرة ثانية مثلها بخيط مثله. أوجد تردّدي النمطين وشكليهما.
+\item نضع الأكسجين 18 مكان الأكسجين 16 في $\mathrm{CO_2}$، مع $^{12}\mathrm C$. كيف تتغيّر النغمتان $\omega_2$ و$\omega_3$؟
+\item النيوترينو الذي يولد في الهواء طاقته نحو $1\ \mathrm{GeV}$، والفرق بين مربّعي الكتلتين فيه $2.5\times10^{-3}\ \mathrm{eV^2}/c^4$. ما $L_0$؟ لماذا يصل الذي يأتي من فوقنا كاملًا، ويغيب نصف الذي يأتي من تحتنا عبر الأرض؟
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}
+\item من \eqref{eq:swap}: $\omega_2-\omega_1=\pi/20=0.157\ \mathrm{rad/s}$، و$\omega_1=\sqrt{9.81}=3.13$، فيكون $\omega_2=3.29\ \mathrm{rad/s}$. ومن \eqref{eq:modes}: $k=\frac m2(\omega_2^2-\omega_1^2)=0.50\ \mathrm{N/m}$. والبرنامج يعطي لهذه القساوة $20.2\ \mathrm s$.
+\item $q_1=\frac32A$ و$q_2=\frac12A$. غلاف كلّ بندول بين نصف الفرق ونصف المجموع لهاتين السعتين: أصغره $\frac12(\frac32-\frac12)A=\frac12A$، وأكبره $A$. لا يقف أحد. ولا يقف بندول إلّا إذا تساوت سعتا النمطين.
+\item إزاحة نقطة الربط $hx/\ell$، فطاقة النابض $\frac12k(h/\ell)^2(x_1-x_2)^2$. نضع $k(h/\ell)^2$ مكان $k$: $\omega_2^2=g/\ell+2k(h/\ell)^2/m$. وعند $h=\ell/2$ يصير الاقتران ربعه، فيطول $\tau_{12}$ نحو أربع مرّات للنابض الضعيف. وينتقل كلّ شيء مع ذلك.
+\item $(K+\delta K)(\mathbf a+\delta\mathbf a)=(\omega^2+\delta\omega^2)M(\mathbf a+\delta\mathbf a)$. نأخذ ما هو من الرتبة الأولى ونضربه من اليسار في $\mathbf a^{\mathsf T}$. الحدّان اللذان فيهما $\delta\mathbf a$ يُحذفان، لأنّ $\mathbf a^{\mathsf T}(K-\omega^2M)=0$ من تناظر المصفوفتين. فيبقى $\mathbf a^{\mathsf T}\delta K\,\mathbf a=\delta(\omega^2)\,\mu$. وإذا نقصت كلّها $2\%$ نقص $\omega^2$ بمقدار $2\%$ والنغمات $1\%$. ولأنّ الأنماط تختلف في أشكالها، يقول لنا اختلاف نزولها أين الضرر.
+\item الشكل إمّا متناظر $(a,b,a)$ أو معاكس $(a,0,-a)$. المعاكس: الوسطى واقفة، وكلّ كرة بين نابضين، $\omega^2=2\omega_0^2$. والمتناظر: $(2-\lambda)a=b$ و$(2-\lambda)b=2a$ حيث $\lambda=\omega^2/\omega_0^2$. نضربهما فيخرج $(2-\lambda)^2=2$، أي $\lambda=2\mp\sqrt2$ و$b=\pm\sqrt2\,a$.
+\item للزاويتين الصغيرتين $\theta_1$ و$\theta_2$: $T=\frac12m\ell^2[\dot\theta_1^2+(\dot\theta_1+\dot\theta_2)^2]$ و$U=\frac12mg\ell(2\theta_1^2+\theta_2^2)$. فتكون
+\[M=m\ell^2\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad K=mg\ell\begin{pmatrix}2&0\\0&1\end{pmatrix}.\]
+نضع $\lambda=\omega^2\ell/g$: المحدّد $2(1-\lambda)^2-\lambda^2=0$، فيخرج $\omega^2=(2\mp\sqrt2)\,g/\ell$. ومن السطر الأوّل $\theta_2=\pm\sqrt2\,\theta_1$: في البطيء الخيطان إلى جهة واحدة، وفي السريع متعاكسان. هنا الكتل هي التي تربط، والقساوة قطريّة.
+\item $\omega_2\propto m_{\mathrm O}^{-1/2}$، فالنسبة $\sqrt{16/18}=0.943$. ومن \eqref{eq:co2}: $\sqrt{(1/18+1/6)/(1/16+1/6)}=0.985$. النمط الثاني يحمله الأكسجين وحده فيشعر أكثر، والثالث يحمله الكربون في أكثره.
+\item $L_0=4\pi\hbar E/c^3\Delta m^2$. في المثال $130\ \mathrm{km}$ لطاقة $4\ \mathrm{MeV}$ وفرق $7.5\times10^{-5}$. الطاقة أكبر $250$ مرّة، والفرق أكبر $33$ مرّة، فيصير $L_0\approx10^3\ \mathrm{km}$. من فوقنا يقطع نحو $15\ \mathrm{km}$ فقط، فلا وقت للضربات. ومن تحتنا يقطع نحو $1.3\times10^4\ \mathrm{km}$، أي أكثر من عشر دورات، والطاقات كثيرة فتختلط، ومتوسّط $\sin^2$ نصف. هذا ما رآه خزّان سوبر كاميوكاندي سنة 1998 \cite{superk1998}.
+\end{enumerate}
+
+\section{البرامج}
+ملفّ \en{sim/modes.py} يحسب كلّ رقم في هذه المحاضرة: البندولين بحركتهما الكاملة، وزمن الانتقال مع قساوة النابض، والبندولين غير المتساويين، والكرات الثلاث، وجزيء ثاني أكسيد الكربون، والنيوترينو من عشرين محطّة. لا يعرف إلّا القوى، ويقيس الأزمنة والتردّدات من الحركة، والصيغ فيه للمقارنة فقط. والقياسات في الملفّ \en{sim/data}. والأمر \en{python run\_all.py out} يعيد كلّ شيء من البداية، والملفّ \en{README.md} يقول أين نغيّر الأرقام.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+طاقة الحركة & \en{kinetic energy} & الخطيب\\
+طاقة الوضع & \en{potential energy} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+قطع مكافئ & \en{parabola} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+متّجه & \en{vector} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+تسارع & \en{acceleration} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+الإحداثيّات المعمّمة & \en{generalized coordinates} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+الفوضى & \en{chaos} & الخطيب\\
+الأنماط الطبيعيّة & \en{normal modes} & قريب منه: أنماط نظامية (دمشق، فيزياء)\\
+البندول المزدوج & \en{double pendulum} & قريب منه: نواس ثنائي (العلم والتكنولوجيا، ج 1)\\
+تناظر & \en{symmetry} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+حرارة & \en{heat} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مركز الكتلة & \en{centre of mass} & ألكسو، رياضيّات؛ الخطيب\\
+إلكترون & \en{electron} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+اقتران & \en{coupling} & دمشق، فيزياء؛ دمشق، كيمياء\\
+مهتزّات مقترنة & \en{coupled oscillators} & من الأبحاث\\
+التردّد الزاويّ & \en{angular frequency} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ضربات & \en{beats} & ألكسو، فيزياء؛ الخطيب\\
+قساوة & \en{stiffness} & الخطيب\\
+إزاحة & \en{displacement} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+مصفوفة & \en{matrix} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+محدّد & \en{determinant} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+القيم الذاتيّة & \en{eigenvalues} & من الأبحاث\\
+نيوترينو & \en{neutrino} & الخطيب\\
+تذبذب النيوترينو & \en{neutrino oscillation} & من الأبحاث\\
+زاوية الخلط & \en{mixing angle} & من الأبحاث\\
+جزيء & \en{molecule} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+متعامد & \en{orthogonal} & الخطيب؛ دمشق، كيمياء\\
+بندول & \en{pendulum} & الخطيب؛ العراق، رياضيّات\\
+مفاعل نوويّ & \en{nuclear reactor} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+تحت الأحمر & \en{infrared} & العلم والتكنولوجيا، ج 2\\
+فحص النفس & \en{breath test} & من الأبحاث\\
+انحناء & \en{curvature} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+رنين فيرمي & \en{Fermi resonance} & ألكسو، فيزياء\\
+\end{longtable}\endgroup
+المعاجم: «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «دمشق، كيمياء» هو معجم مصطلحات الكيمياء، مجمع اللغة العربيّة بدمشق، 2014؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{matarazzo2022} T. J. Matarazzo et al., \emph{Crowdsourcing bridge dynamic monitoring with smartphone vehicle trips}, \href{https://doi.org/10.1038/s44172-022-00025-4}{Commun. Eng. 1, 29 (2022)}.
+\bibitem{hitran} I. E. Gordon et al., \emph{The HITRAN2020 molecular spectroscopic database}, \href{https://doi.org/10.1016/j.jqsrt.2021.107949}{J. Quant. Spectrosc. Radiat. Transf. 277, 107949 (2022)}.
+\bibitem{graham1987} D. Y. Graham et al., \emph{Campylobacter pylori detected noninvasively by the $^{13}$C-urea breath test}, \href{https://doi.org/10.1016/S0140-6736(87)92145-3}{Lancet 329, 1174 (1987)}.
+\bibitem{gribov1969} V. Gribov, B. Pontecorvo, \emph{Neutrino astronomy and lepton charge}, \href{https://doi.org/10.1016/0370-2693(69)90525-5}{Phys. Lett. B 28, 493 (1969)}.
+\bibitem{kamland2011} A. Gando et al. (KamLAND), \emph{Constraints on $\theta_{13}$ from a three-flavor oscillation analysis of reactor antineutrinos at KamLAND}, \href{https://doi.org/10.1103/PhysRevD.83.052002}{Phys. Rev. D 83, 052002 (2011)}.
+\bibitem{bemporad2002} C. Bemporad, G. Gratta, P. Vogel, \emph{Reactor-based neutrino oscillation experiments}, \href{https://doi.org/10.1103/RevModPhys.74.297}{Rev. Mod. Phys. 74, 297 (2002)}.
+\bibitem{superk1998} Y. Fukuda et al. (Super-Kamiokande), \emph{Evidence for oscillation of atmospheric neutrinos}, \href{https://doi.org/10.1103/PhysRevLett.81.1562}{Phys. Rev. Lett. 81, 1562 (1998)}.
+\bibitem{sno2002} Q. R. Ahmad et al. (SNO), \emph{Direct evidence for neutrino flavor transformation from neutral-current interactions in the Sudbury Neutrino Observatory}, \href{https://doi.org/10.1103/PhysRevLett.89.011301}{Phys. Rev. Lett. 89, 011301 (2002)}.
+\bibitem{katrin2025} M. Aker et al. (KATRIN), \emph{Direct neutrino-mass measurement based on 259 days of KATRIN data}, \href{https://doi.org/10.1126/science.adq9592}{Science 388, 180 (2025)}.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002), chapter 6.
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976), sections 23 and 24.
+\bibitem{taylor} J. R. Taylor, \emph{Classical Mechanics}, University Science Books (2005), chapter 11.
+\end{thebibliography}\end{english}\endgroup
+\end{document}

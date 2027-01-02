@@ -1,0 +1,31 @@
+% sketch.tex: the three drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{R}{HTML}{B3262E}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K},spring/.style={R,decorate,decoration={coil,aspect=.45,segment length=4.2pt,amplitude=3.4pt}}}
+\begin{document}
+% 1 two pendulums and the spring
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=2pt,K!70] (-.9,3.4) -- (5.3,3.4); \draw[K!40,dashed] (0,3.4) -- (0,-.1) (4.4,3.4) -- (4.4,-.1);
+\coordinate (a) at (.95,.18); \coordinate (b) at (4.9,.05); \draw (0,3.4) -- (a) (4.4,3.4) -- (b); \draw[spring] (a) -- (b); \node[R] at (2.9,.55) {$k$};
+\fill[G] (a) circle (6pt); \fill[B] (b) circle (6pt); \node at (.75,1.95) {$\ell$}; \node at (.95,-.28) {$m$}; \node at (4.95,-.4) {$m$};
+\draw[G,->] (0,-.75) -- (.95,-.75) node[midway,below,G] {$x_1$}; \draw[B,->] (4.4,-.75) -- (4.9,-.75) node[midway,below,B] {$x_2$};
+\end{tikzpicture}
+% 2 three shapes of three beads between two walls
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\a/\b/\c/\n in {0/.5/.707/.5/1,-2.1/.707/0/-.707/2,-4.2/.5/-.707/.5/3} {
+\draw[K!35,dashed] (0,\y) -- (6.4,\y); \draw[line width=2pt,K!70] (0,\y-.5) -- (0,\y+.5) (6.4,\y-.5) -- (6.4,\y+.5);
+\draw[R] (0,\y) -- (1.6,{\y+\a}) -- (3.2,{\y+\b}) -- (4.8,{\y+\c}) -- (6.4,\y); \fill[B] (1.6,{\y+\a}) circle (4pt) (3.2,{\y+\b}) circle (4pt) (4.8,{\y+\c}) circle (4pt); }
+\node[right] at (6.7,0) {$\omega=0.77\,\omega_0$}; \node[right] at (6.7,-2.1) {$\omega=1.41\,\omega_0$}; \node[right] at (6.7,-4.2) {$\omega=1.85\,\omega_0$};
+\end{tikzpicture}
+% 3 the three modes of carbon dioxide along the line
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\a/\b/\c in {0/.8/.8/.8,-1.7/-.8/0/.8,-3.4/.6/-1.25/.6} {
+\draw[spring] (.1,\y) -- (2.4,\y); \draw[spring] (2.8,\y) -- (5.1,\y); \fill[O] (0,\y) circle (8pt) (5.2,\y) circle (8pt); \fill[K!75] (2.6,\y) circle (7pt);
+\draw[B,->,line width=1.3pt] (0,\y-.48) -- (\a,\y-.48); \draw[B,->,line width=1.3pt] (5.2,\y-.48) -- (5.2+\c,\y-.48); }
+\draw[B,->,line width=1.3pt] (2.6,-.48) -- (3.4,-.48); \draw[B,->,line width=1.3pt] (2.6,-3.88) -- (1.35,-3.88);
+\node at (0,.55) {$m_{\mathrm O}$}; \node at (2.6,.55) {$m_{\mathrm C}$}; \node at (5.2,.55) {$m_{\mathrm O}$}; \node[R] at (1.25,.45) {$k$}; \node[R] at (3.95,.45) {$k$};
+\node[right] at (6.4,0) {$\omega=0$}; \node[right] at (6.4,-1.7) {$\omega^2=k/m_{\mathrm O}$}; \node[right] at (6.4,-3.4) {$\omega^2=k\left(\tfrac{1}{m_{\mathrm O}}+\tfrac{2}{m_{\mathrm C}}\right)$};
+\end{tikzpicture}
+\end{document}
