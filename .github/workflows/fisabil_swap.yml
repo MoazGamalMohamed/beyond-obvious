@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       shards: ${{ steps.p.outputs.shards }}
+      parallel: ${{ steps.p.outputs.parallel }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,7 +23,10 @@ jobs:
             /fisabil/fs_swap_jobs.py
           sparse-checkout-cone-mode: false
       - id: p
-        run: cd fisabil && echo "shards=$(python3 -I fs_swap_jobs.py --plan)" >> "$GITHUB_OUTPUT"
+        run: |
+          cd fisabil
+          echo "shards=$(python3 -I fs_swap_jobs.py --plan)" >> "$GITHUB_OUTPUT"
+          echo "parallel=$(python3 -I fs_swap_jobs.py --parallel)" >> "$GITHUB_OUTPUT"
   swap:
     needs: plan
     runs-on: ubuntu-latest
@@ -31,7 +35,7 @@ jobs:
       fail-fast: false
       # GitHub's account-wide job cap (~40) is shared with every brand's posting workflows:
       # FS swap + voice together must leave room for them (Dec 17: an IZ Instagram post queued behind 48 FS jobs).
-      max-parallel: 16   # Jan 2 (moaz: "as soon as possible"): courses are done rendering; back to 10 when another line needs the runners
+      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}   # "parallel" in swap_jobs.json, default 10
       matrix:
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     env:

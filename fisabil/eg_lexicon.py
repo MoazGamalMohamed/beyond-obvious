@@ -1372,3 +1372,7 @@ LEX.update({k: v for k, v in {
     "نِجِي": ("نِجِي", "survived", "author"), "شدّته": ("شَدِّتُه", "pulled him", "author"),
     "وبعّدته": ("وِبَعَّدِتُه", "and took him far", "author"),
 }.items() if k not in LEX})
+LEX.update({k: v for k, v in {
+    "النايمين": ("النَّايْمِين", "the sleepers", "author"), "حلوا": ("حَلُّوا", "they solved", "author"), "حلّوا": ("حَلُّوا", "they solved", "author"),
+    "وأحمر": ("وِأَحْمَر", "and red", "author"), "الصاحيين": ("الصَّاحْيِين", "the awake ones", "author"),
+}.items() if k not in LEX})

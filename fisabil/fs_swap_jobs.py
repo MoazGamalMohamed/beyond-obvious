@@ -6,6 +6,7 @@ line stay in one group and run in order. Groups are dealt round-robin to SWAP_SH
   python -I fs_swap_jobs.py            run this shard's jobs (SWAP_SHARD / SWAP_SHARDS env, default 0 / 1)
   python -I fs_swap_jobs.py --bases    print this shard's base dirs
   python -I fs_swap_jobs.py --plan     print the shard list as JSON (for the workflow matrix)
+  python -I fs_swap_jobs.py --parallel print how many shards may run at once ("parallel" in swap_jobs.json, default 10)
 Writes swap_results.txt. Used by .github/workflows/fisabil_swap.yml on a runner that has the merged voices."""
 import json, os, subprocess, sys
 
@@ -15,6 +16,8 @@ groups = list(dict.fromkeys((j["base"], int(j["line"])) for j in jobs))   # job 
 n = max(1, min(len(groups), int(cfg.get("shards", 12))))
 if "--plan" in sys.argv:
     print(json.dumps(list(range(n)))); sys.exit(0)
+if "--parallel" in sys.argv:             # how many shards may run at once: a small film run can go beside a Shorts run
+    print(max(1, min(20, int(cfg.get("parallel", 10))))); sys.exit(0)
 shard, nsh = int(os.environ.get("SWAP_SHARD", "0")), int(os.environ.get("SWAP_SHARDS", "1"))
 mine = set(groups[shard::nsh])
 if "--bases" in sys.argv:
