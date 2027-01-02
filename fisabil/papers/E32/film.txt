@@ -1,0 +1,87 @@
+[head]
+«ورقة واحدة» 32: A. Vaswani et al., Attention is all you need, NeurIPS 30 (2017). id|gap|vowelled text
+Eight authors, a translation machine, 3.5 days on 8 chips. Every word looks at all words at once: question (query), card (key), message (value); places are numbered (positional encoding); six layers. Attention itself is from 2014 (Bahdanau, Cho, Bengio); new: nothing else is kept. T in GPT = Transformer. Example: وضعتُ الكوب على الطاولة فانكسرت / فانكسر, one letter decides
+One letter that changes what broke. One name per thing: الكلمة, السؤال, البطاقة, الرسالة
+[script]
+@S0 من الذي انكسر؟ | What broke?
+1|1.0|اسْمَعُوا هَذِهِ الْجُمْلَةْ: وَضَعْتُ الْكُوبَ عَلَى الطَّاوِلَةْ، فَانْكَسَرْ. مَا الَّذِي انْكَسَرْ؟ الْكُوبْ.
+= Listen to this sentence: I put the cup on the table, and it broke. What broke? The cup.
+2|1.0|وَالْآنْ: وَضَعْتُ الْكُوبَ عَلَى الطَّاوِلَةْ، فَانْكَسَرَتْ! حَرْفٌ وَاحِدْ، فَصَارَتِ الطَّاوِلَةُ+ هِيَ الَّتِي انْكَسَرَتْ.
+= And now the same sentence, with one more letter at the end of the verb! In Arabic that letter makes it the table that broke.
+3|1.1|فَهِمْتَ ذَلِكَ فِي لَحْظَةْ. فَكَيْفَ نُعَلِّمُهُ لِآلَةْ؟
+= You understood it in a moment. So how do we teach it to a machine?
+90|4.3|هَذِهِ هِيَ الْوَرَقَةْ.
+= This is the paper.
+@S1 القراءة من ثقب | Reading through a hole
+101|1.0|قَبْلَ هَذِهِ الْوَرَقَةْ، كَانَتِ الْآلَةُ+ تَقْرَأُ كَأَنَّهَا تَنْظُرُ مِنْ ثُقْبٍ صَغِيرْ. كَلِمَةً+، ثُمَّ كَلِمَةً+، ثُمَّ كَلِمَةْ.
+= Before this paper, the machine read as if it were looking through a small hole. One word, then another, then another.
+102|1.2|وَحِينَ تَطُولُ الْجُمْلَةْ، تَنْسَى أَوَّلَهَا. وَهِيَ بَطِيئَةٌ+ أَيْضًا، لِأَنَّ كُلَّ كَلِمَةٍ+ تَنْتَظِرُ الَّتِي قَبْلَهَا.
+= And when the sentence is long, it forgets the beginning. It is also slow, because each word waits for the one before it.
+@S2 غرفة الكلمات | The room of words
+201|1.1|فَقَالَ ثَمَانِيَةُ+ بَاحِثِينْ: لِنَضَعِ الْكَلِمَاتِ كُلَّهَا فِي غُرْفَةٍ+ وَاحِدَةْ، وَلْتَنْظُرْ كُلُّ كَلِمَةٍ+ إِلَى الْجَمِيعْ، فِي اللَّحْظَةِ+ نَفْسِهَا.
+= So eight researchers said: let us put all the words in one room, and let every word look at all the others, at the same moment.
+202|1.2|كُلُّ كَلِمَةٍ+ تَحْمِلُ ثَلَاثَةَ+ أَشْيَاءْ. سُؤَالًا: عَمَّنْ أَبْحَثْ؟ وَبِطَاقَةً+: مَنْ أَنَا؟ وَرِسَالَةً+: مَاذَا عِنْدِي لَكْ؟
+= Every word carries three things. A question: whom am I looking for? A card: who am I? And a message: what do I have for you?
+203|1.2|كَلِمَةُ+ انْكَسَرَتْ تَسْأَلْ: أَبْحَثُ عَنْ شَيْءٍ مُؤَنَّثْ، يُمْكِنُ أَنْ يَنْكَسِرْ. فَتَرْفَعُ الطَّاوِلَةُ+ بِطَاقَتَهَا: أَنَا!
+= The word "broke" asks: I am looking for something feminine that can break. And the table raises its card: me!
+204|1.3|فَتَأْخُذُ مِنْهَا أَكْبَرَ جُزْءٍ مِنَ الرِّسَالَةْ، وَتَأْخُذُ مِنَ الْبَاقِينَ قَلِيلًا. وَهَذَا هُوَ الِانْتِبَاهْ.
+= So it takes the largest part of the message from it, and takes a little from the rest. And this is attention.
+@S3 لا شيء آخر | Nothing else
+301|1.1|لَمْ تَكُنْ فِكْرَةُ+ الِانْتِبَاهِ جَدِيدَةْ. الْجَدِيدُ أَنَّهُمْ رَمَوْا كُلَّ شَيْءٍ آخَرْ! وَلِهَذَا سَمَّوُا الْوَرَقَةَ: الِانْتِبَاهُ هُوَ كُلُّ مَا تَحْتَاجُهْ.
+= The idea of attention was not new. What was new is that they threw away everything else! And that is why they named the paper: Attention is all you need.
+302|1.1|لَكِنْ فِي الْغُرْفَةْ، ضَاعَ التَّرْتِيبْ! عَضَّ الْكَلْبُ الرَّجُلْ، لَيْسَتْ: عَضَّ الرَّجُلُ الْكَلْبْ. فَأَعْطَوْا كُلَّ كَلِمَةٍ+ رَقْمَ مَقْعَدِهَا.
+= But in the room, the order was lost! "The dog bit the man" is not "the man bit the dog". So they gave every word the number of its seat.
+303|1.2|ثُمَّ كَرَّرُوا الْجَوْلَةَ+ سِتَّ مَرَّاتْ. فِي الْأُولَى تَعْرِفُ الْكَلِمَةُ+ جَارَاتِهَا، وَبَعْدَ جَوْلَاتٍ تَحْمِلُ مَعْنَى الْجُمْلَةِ+ كُلِّهَا.
+= Then they repeated the round six times. In the first, a word gets to know its neighbours, and after some rounds it carries the meaning of the whole sentence.
+@S4 الكلّ معًا | All together
+401|1.1|وَكَانَتِ الْمُفَاجَأَةُ+ فِي السُّرْعَةْ. لَا أَحَدَ يَنْتَظِرُ أَحَدًا! فَيُمْكِنُ أَنْ يَعْمَلَ آلَافُ الْعُمَّالِ مَعًا، وَأَنْ تَقْرَأَ الْآلَةُ+ مَكْتَبَةً+ كَامِلَةْ.
+= And the surprise was in the speed. Nobody waits for anybody! So thousands of workers can work together, and the machine can read a whole library.
+402|1.2|صُنِعَتْ لِلتَّرْجَمَةِ+ فَقَطْ. ثُمَّ سَأَلُوهَا: مَا الْكَلِمَةُ+ التَّالِيَةْ؟ وَمِنْ هَذَا السُّؤَالِ الصَّغِيرْ، خَرَجَتِ الْآلَاتُ الَّتِي تُحَدِّثُكُمُ الْيَوْمْ.
+= It was made for translation only. Then they asked it: what is the next word? And from this small question came the machines that talk to you today.
+403|1.3|وَلَهَا ثَمَنْ. إِذَا كَانَتِ الْكَلِمَاتُ أَلْفًا، فَكُلُّ وَاحِدَةٍ+ تَنْظُرُ إِلَى أَلْفْ. مِلْيُونُ نَظْرَةٍ+ فِي كُلِّ جَوْلَةْ! لِهَذَا تَحْتَاجُ إِلَى كَهْرَبَاءَ كَثِيرَةْ.
+= And it has a price. If there are a thousand words, each one looks at a thousand. A million looks in every round! That is why it needs a lot of electricity.
+@S5 معناك ممّن حولك | Your meaning comes from those around you
+501|1.2|هَلْ تَفْهَمُ الْآلَةُ+ كَمَا نَفْهَمْ؟ لَمْ تَقُلِ الْوَرَقَةُ+ ذَلِكْ. قَالَتْ شَيْئًا أَبْسَطَ وَأَعْمَقْ.
+= Does the machine understand as we do? The paper did not say that. It said something simpler and deeper.
+502|1.5|لَا كَلِمَةَ+ لَهَا مَعْنًى وَحْدَهَا. الْمَعْنَى يَأْتِي مِمَّنْ حَوْلَهَا، وَمِمَّنْ تَخْتَارُ أَنْ تَنْتَبِهَ إِلَيْهْ.
+= No word has a meaning by itself. Meaning comes from those around it, and from whom it chooses to pay attention to.
+503|2.5|هَذِهِ كَانَتْ وَرَقَةً+ وَاحِدَةْ. فَمَا الْوَرَقَةُ+ الَّتِي تُرِيدُونَ أَنْ نَفْهَمَهَا مَعًا فِي الْمَرَّةِ+ الْقَادِمَةْ؟
+= This was one paper. Which paper would you like us to understand together next time?
+[title]
+كيف تفهمك الآلة؟ الورقة التي خرج منها ChatGPT
+How does a machine understand you? The paper behind ChatGPT
+[page]
+غرفة تنظر فيها كلّ كلمة إلى الجميع | A room where every word looks at all the others
+[desc]
+وضعتُ الكوب على الطاولة فانكسر، أم فانكسرت؟ حرف واحد يغيّر المعنى، وأنت تفهمه في لحظة. فكيف نعلّمه لآلة؟ في هذا الفيديو ندخل غرفة الكلمات، ونرى الفكرة التي خرجت منها كلّ الآلات التي تتحدّث معنا اليوم.
+[desc_en]
+"I put the cup on the table and it broke": in Arabic one letter tells you whether the cup or the table broke, and you understand it in a moment. So how do we teach it to a machine? In this video we enter the room of words and see the idea from which all the machines that talk to us today came.
+[paper]
+A. Vaswani et al., "Attention Is All You Need", Advances in Neural Information Processing Systems 30 (2017)
+https://arxiv.org/abs/1706.03762
+[sources]
+الانتباه قبل هذه الورقة | Attention before this paper | D. Bahdanau, K. Cho and Y. Bengio, ICLR (2015), https://arxiv.org/abs/1409.0473
+ماذا تتعلّم الكلمات من النظر؟ | What do the words learn from looking? | E. Voita et al., ACL (2019), https://arxiv.org/abs/1905.09418
+[notes]
+الأسماء في الورقة: السؤال query، والبطاقة key، والرسالة value. والآلة اسمها Transformer، ومنها حرف T في GPT.
+قوّة الخيوط بين الكلمات في الفيديو للتوضيح، وليست قياسًا من آلة حقيقيّة. والكلمات لا تسأل بجمل، بل بقوائم من الأرقام تتعلّمها الآلة من الأمثلة.
+في الورقة ستّ طبقات تقرأ وستّ تكتب. وتنظر كلّ كلمة عدّة نظرات في الوقت نفسه (multi-head attention).
+حين تكتب الآلة، لا تنظر الكلمة إلّا إلى ما قبلها.
+جاءت الآلات التي تتحدّث معنا بعد خطوات كثيرة أخرى، منها أمثلة أكثر وتدريب من الناس.
+[notes_en]
+The names in the paper: the question is the query, the card is the key, and the message is the value. The machine is called the Transformer, which gives the T in GPT. The strength of the threads between words in the video is for illustration and not measured in a real machine; the words do not ask in sentences but with lists of numbers that the machine learns from examples. In the paper, six layers read and six write, and each word takes several looks at the same time (multi-head attention). When the machine writes, a word looks only at what comes before it. The machines that talk to us came after many further steps, among them more examples and training by people.
+[music]
+Wallpaper 1-.9 90:e+4 0
+Almost_in_F 101-.2 102:e+1 0
+Thinking_Music 201-.2 204:e+.9 0
+Scheming_Weasel_slower 301-.2 303:e+.9 0
+Fluidscape 401-.2 403:e+.8 0
+Dreams_Become_Real 501-.3 end 8
+[bells]
+2:w6 201:w12 203:w14 204:w12 401:w6 502:w5
+[hash]
+#ورقة_واحدة #الذكاء_الاصطناعي #ChatGPT #Transformer #AI
+[comment]
+جرّبوا جملة يغيّر معناها حرف واحد. ما هي؟
+[tags]
+ورقة واحدة, الذكاء الاصطناعي, تشات جي بي تي, المحولات, الانتباه, أوراق علمية, بحث علمي, في سبيل العلم, attention is all you need, Transformer, ChatGPT, self attention, query key value, large language models, how AI works, research paper explained

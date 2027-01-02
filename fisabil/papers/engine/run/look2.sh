@@ -1,0 +1,2 @@
+# look2.sh EN "marks" : stills of the marks + the cover under them -> /tmp/q.jpg
+cd /home/user/work/eng; E=$1; python3 mkfilm.py $E >/dev/null; sh /tmp/go.sh $E "$2"; (export NODE_PATH=$(npm root -g) BUILD=$PWD/dist$E TMPD=$PWD/tmp$E; cd tmp$E; node ../fisabil/papers/engine/poster.js /tmp/c$E.jpg 1 2>&1 | grep -i error); ffmpeg -v error -y -i /tmp/t$E.jpg -i /tmp/c$E.jpg -filter_complex "[1]scale=1000:562,pad=1932:562[b];[0][b]vstack" /tmp/q.jpg; date -u +%T; tail -2 q.log
