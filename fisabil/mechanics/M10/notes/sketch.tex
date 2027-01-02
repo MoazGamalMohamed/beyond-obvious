@@ -1,0 +1,32 @@
+% sketch.tex: the three drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{B0307A}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+\begin{document}
+% 1 equal kicks make a regular polygon: velocity plane, radius k = GM mu/l = 2.4 cm, centre e k above the origin, e = .5
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[K!25] (0,1.2) circle (2.4);
+\foreach \i in {0,30,...,330} {\draw[O,line width=1.3pt,->] ($(0,1.2)+(\i+90:2.4)$) -- ($(0,1.2)+(\i+120:2.4)$);}
+\draw[->,B,line width=1.3pt] (0,0) -- ($(0,1.2)+(30:2.4)$) node[pos=.55,below right=-1pt] {$\vec v$};
+\draw[K!60] (0,1.2) -- ($(0,1.2)+(180:2.4)$) node[pos=.48,above] {$GM\mu/\ell$}; \draw[->,P,line width=1.5pt] (0,0) -- (0,1.17) node[pos=.45,left] {$e\,GM\mu/\ell$};
+\fill (0,0) circle (2pt) node[below=2pt] {$0$}; \fill (0,1.2) circle (1.6pt); \node[O] at ($(0,1.2)+(15:2.95)$) {$\Delta\vec v$};
+\end{tikzpicture}
+% 2 the two arrows whose difference is e: r0 = 2, e = .5, planet at phi = 70 degrees; perihelion to the right
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[K!35] plot[domain=-180:180,samples=160,variable=\t] ({\t}:{2/(1+.5*cos(\t))}); \fill[O!70!yellow] (0,0) circle (5pt);
+\coordinate (q) at (70:{2/(1+.5*cos(70))}); \draw[K!45,dashed] (0,0) -- (q); \fill[B] (q) circle (3pt);
+\draw[->,B,line width=1.3pt] (q) -- ++({-1.3*sin(70)},{1.3*(cos(70)+.5)}) node[above] {$\vec v$};
+\coordinate (o) at (4.2,-.4); \draw[->,G,line width=1.4pt] (o) -- ++(70:2.6) coordinate (r) node[pos=.55,left] {$\hat r$}; \draw[->,B,line width=1.4pt] (o) -- ++({2.6*(cos(70)+.5)},{2.6*sin(70)}) coordinate (v) node[pos=.5,below right] {$\frac{\ell}{GM\mu}\,\vec v\times\hat z$}; \draw[->,P,line width=1.8pt] (r) -- (v) node[midway,above] {$\vec e$};
+\draw[->,P,line width=1.8pt] (0,0) -- (1,0) node[midway,below] {$\vec e$};
+\end{tikzpicture}
+% 3 lifting a circle of the velocity to the sphere: cut by the plane that holds the axis of the centre; w = v/v_0, c = e/sqrt(1-e^2) = .6
+\begin{tikzpicture}[x=2.3cm,y=2.3cm]
+\draw[K!40] (-1.5,0) -- (2.35,0) node[right] {$w$}; \draw (0,0) circle (1); \coordinate (n) at (0,1); \fill[O] (n) circle (3pt) node[above=2pt,O] {$N$};
+\pgfmathsetmacro{\c}{.6}\pgfmathsetmacro{\R}{sqrt(1+\c*\c)}\pgfmathsetmacro{\a}{atan(\c)}
+\coordinate (p) at ({\c+\R},0); \coordinate (m) at ({\c-\R},0); \coordinate (P) at (\a:1); \coordinate (M) at ({\a+180}:1);
+\draw[O!80,line width=.7pt] (n) -- (p); \draw[O!80,line width=.7pt] (n) -- (M); \draw[P,line width=1.6pt] (M) -- (P); \draw[B,line width=2pt] (m) -- (p); \fill[B] (p) circle (2.2pt) (m) circle (2.2pt); \fill[P] (P) circle (2.2pt) (M) circle (2.2pt); \fill (0,0) circle (1.4pt);
+\draw[B] (\c,-.05) -- (\c,.05) node[below=5pt,B] {$\vec c$}; \draw[P] (.32,0) arc[start angle=0,end angle=\a,radius=.32] node[midway,right] {$\beta$};
+\end{tikzpicture}
+\end{document}

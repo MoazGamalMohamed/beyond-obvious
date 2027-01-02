@@ -1,0 +1,307 @@
+% notes.tex: written notes of Lecture 10 of analytical mechanics (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/turning.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، المحاضرة 10}}\fancyhead[L]{\small\textarabic{المدار الذي يدور}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries المدار الذي يدور}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، المحاضرة 10: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+أقرب نقطة من الشمس على مدار الكوكب اسمها \textbf{الحضيض} (\en{perihelion}). وحضيض عطارد يتقدّم ببطء، فيدور المدار كلّه. حسب لوفيرييه سنة 1859 أثر الكواكب الأخرى، وبقي جزء لا تفسير له \cite{leverrier1859}. قيمته اليوم $43$ \textbf{ثانية قوسيّة} (\en{arcsecond}) في القرن، أي عرض قطعة نقود قطرها $2$ سنتيمتر على بعد $100$ متر. والثانية القوسيّة جزء من $3600$ من الدرجة، ونكتبها $''$. \textbf{السؤال: هل ينقص حسابَنا جسم لا نراه، أم أنّ القانون نفسه ناقص؟}
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.9cm}>{\raggedleft\arraybackslash}p{6.3cm}>{\raggedleft\arraybackslash}p{4.0cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & لماذا يثبت المدار؟ & السرعة ترسم دائرة، فترجع إلى أوّلها (المبرهنة \ref{thm:circle}) & ما الثابت الذي يمسكه؟\\
+2 & ما الثابت الخفيّ؟ & السهم $\vec e$، ووراءه تناظر على كرة (المبرهنتان \ref{thm:lrl} و\ref{thm:sphere}) & ماذا لو تغيّرت القوّة قليلًا؟\\
+3 & ما الذي يدير المدار؟ & أيّ قوّة زائدة، واتّجاه الدوران يكشفها (المبرهنة \ref{thm:rule}) & كم تفعل الكواكب؟\\
+4 & كم نصيب الكواكب؟ & $532''$ في القرن من $575''$ & من أين تأتي $43''$؟\\
+5 & من أين تأتي $43''$؟ & من حدّ جديد في القانون (المعادلتان \ref{eq:gr} و\ref{eq:einstein}) & لماذا يكون زمن الساعة مستقرًّا؟ (المحاضرة 29)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: مبرهنة نويثر (المحاضرة السادسة)، ومسألة الجسمين (التاسعة). ومن التاسعة نأخذ الرموز: $M$ مجموع الكتلتين، و$\mu$ الكتلة المختزلة، و$r$ المسافة، و$\varphi$ الزاوية، و$\ell=\mu r^2\dot\varphi$ الزخم الزاويّ، و$e$ الاختلاف المركزيّ، و$a$ نصف المحور الأكبر، و$U$ طاقة الوضع، و$E$ الطاقة، و$r_0=\ell^2/GM\mu^2$ بعد قاع الوادي. ومعادلة المدار $r=r_0/(1+e\cos\varphi)$، والحضيض عند $\varphi=0$، و$r_0=a(1-e^2)$. ونرمز باتّجاه الحضيض بالحرف $\varpi$، وبالزاوية التي يدورها في دورة واحدة $\Delta\varpi$. \textbf{و$\tau$ في هذه المحاضرة زمن تعدّه ساعة على الجسم، وليس زمن الدورة.}
+
+\section{الخطوة الأولى: لماذا يثبت المدار؟}
+\want{ما الذي يمسك المدار في مكانه.}
+\subsection{دفعات متساوية}
+ننظر إلى السرعة لا إلى المكان. نضع بدايات أسهم السرعة كلّها في نقطة واحدة، ونتبع رؤوسها. هذا الرسم اسمه \textbf{مخطّط السرعة} (\en{hodograph})، وقد درسه هاملتون سنة 1847 \cite{hamilton1847}. نقسم الدورة إلى زوايا متساوية $\Delta\varphi$. في كلّ زاوية تتغيّر السرعة بمقدار القوّة $F$ في الزمن على الكتلة:
+\begin{equation}\Delta v=\frac{F}{\mu}\,\Delta t,\qquad F=\frac{GM\mu}{r^2},\qquad\Delta t=\frac{\mu r^2}{\ell}\,\Delta\varphi .\label{eq:kick}\end{equation}
+الثانية قانون الجاذبيّة، والثالثة حفظ الزخم الزاويّ. نضرب، فيُحذف $r^2$:
+\begin{equation}\Delta v=\frac{GM\mu}{\ell}\,\Delta\varphi .\label{eq:equal}\end{equation}
+\mean{الشمس تشدّ الكوكب البعيد شدًّا أضعف، لكنّها تشدّه زمنًا أطول، فتصير الدفعة واحدة في كلّ مكان. لا يتغيّر إلّا اتّجاهها.}
+وكلّ دفعة تميل عن التي قبلها بالزاوية $\Delta\varphi$ نفسها. خطوات متساوية بميل متساو ترسم مضلّعًا منتظمًا (الشكل \ref{fig:kicks})، وإذا صغرت $\Delta\varphi$ صار دائرة.
+\fig{.37}{sketch1}{مستوي السرعة. الدفعات $\Delta\vec v$ متساوية، فترسم مضلّعًا منتظمًا. كلّ سهم $\vec v$ يبدأ من النقطة $0$، ومركز المضلّع يبعد عنها $e$ من نصف القطر.}{fig:kicks}
+
+\begin{thm}[دائرة السرعة]\label{thm:circle}
+مع $F=GM\mu/r^2$ يقع رأس سهم السرعة دائمًا على دائرة نصف قطرها $GM\mu/\ell$، ويبعد مركزها عن الصفر $e\,GM\mu/\ell$، في الاتّجاه العموديّ على خطّ الحضيض.
+\end{thm}
+\begin{proof}
+نقسم $\dot{\vec v}=-(GM/r^2)\,\hat r$ على $\dot\varphi=\ell/\mu r^2$:
+\[\frac{\dd\vec v}{\dd\varphi}=-\frac{GM\mu}{\ell}\,\hat r .\]
+ومتّجها الاتّجاه يحقّقان $\dd\hat\varphi/\dd\varphi=-\hat r$. فنجمع: $\vec v=(GM\mu/\ell)(\hat\varphi+\vec c_0)$، حيث $\vec c_0$ سهم ثابت. طول $\hat\varphi$ واحد، فالرأس على دائرة نصف قطرها $GM\mu/\ell$. ونختار $\varphi=0$ حيث تكون السرعة أكبر، أي $\vec c_0=c_0\hat y$. المركّبة على $\hat\varphi$ هي $r\dot\varphi=(GM\mu/\ell)(1+c_0\cos\varphi)$. ونضع $r\dot\varphi=\ell/\mu r$، فنجد
+\[r=\frac{\ell^2/GM\mu^2}{1+c_0\cos\varphi}.\]
+هذه معادلة المدار من المحاضرة التاسعة، فيكون $c_0=e$.
+\end{proof}
+وجدنا القطع مرّة ثانية، من غير حلّ أيّ معادلة تفاضليّة للمسافة. واختبرنا ذلك في برنامج لا يعرف إلّا القوّة (الشكل \ref{fig:circle}): ابتعد الرأس عن الدائرة أقلّ من $10^{-10}$ من نصف قطرها.
+
+\textbf{حالات نعرف جوابها.} إذا كان $e=0$ فالمركز عند الصفر، والسرعة ثابتة المقدار. وإذا كان $e=1$ مرّت الدائرة بالصفر، وهذا هو القطع المكافئ الذي تنتهي سرعته إلى الصفر بعيدًا. وإذا كان $e>1$ كان الصفر خارج الدائرة، فلا يرسم الجسم إلّا قوسًا منها: يأتي ولا يرجع. وللأرض نصف القطر $30\ \mathrm{km/s}$ والمركز يبعد $0.5$، ولهذا تكون في يناير أسرع منها في يوليو بنحو $1\ \mathrm{km/s}$.
+\fig{.5}{circle}{(a) المدار مع قوّتين مختلفتين قليلًا، والنقطة السوداء هي الشمس. (b) سرعتاهما. النقاط من البرنامج، والخطّ الأسود دائرة المبرهنة \ref{thm:circle}، ومركزها $\times$، والصفر $+$. مع $1/r^{2.1}$ لا تنغلق الدائرة.}{fig:circle}
+\nextstep{بعد دورة كاملة ترجع السرعة إلى أوّل الدائرة، فيرجع المكان وينغلق المدار. الذي لا يتغيّر هو مركز الدائرة. فما هو هذا الثابت؟}
+
+\section{الخطوة الثانية: السهم الخفيّ}
+\want{معادلة لمركز الدائرة، والتناظر الذي وراءه.}
+\subsection{متّجه لابلاس ورونغه ولنتس}
+ليكن $\hat z$ السهم الواحديّ العموديّ على المستوي، نحو $\vec\ell$. الضرب في $\times\hat z$ يدير أيّ سهم في المستوي ربع دورة. ندير مركز الدائرة، فنجد سهمًا عند الشمس نحو الحضيض (الشكل \ref{fig:arrow}):
+\begin{equation}\vec e=\frac{\ell}{GM\mu}\,\vec v\times\hat z-\hat r .\label{eq:lrl}\end{equation}
+الحدّ الأوّل هو السرعة بعد ربع دورة، مقسومة على نصف قطر الدائرة. والثاني سهم طوله واحد من الشمس إلى الكوكب. كلّ منهما يتغيّر في كلّ لحظة. واسم هذا السهم \textbf{متّجه لابلاس ورونغه ولنتس} (\en{Laplace-Runge-Lenz vector})، وسبقهم إليه هرمان وبرنولي \cite{goldstein1976}.
+\fig{.62}{sketch2}{السهم $\vec e$ عند الشمس نحو الحضيض، والمثلّث الذي نحسبه منه: الفرق بين السهمين لا يتغيّر.}{fig:arrow}
+\begin{thm}[السهم الثابت]\label{thm:lrl}
+مع $F=GM\mu/r^2$ لا يتغيّر $\vec e$. اتّجاهه إلى الحضيض، وطوله الاختلاف المركزيّ.
+\end{thm}
+\begin{proof}
+$\dot{\vec v}\times\hat z=-(GM/r^2)\,\hat r\times\hat z=(GM/r^2)\,\hat\varphi$. فمشتقّة الحدّ الأوّل $(\ell/\mu r^2)\,\hat\varphi=\dot\varphi\,\hat\varphi$. ومشتقّة $\hat r$ هي $\dot\varphi\,\hat\varphi$ أيضًا. الفرق صفر. ولنعرف السهم نضربه ضربًا نقطيًّا في $\vec r$، مع $\vec r\cdot(\vec v\times\hat z)=\ell/\mu$:
+\[\vec e\cdot\vec r=\frac{\ell^2}{GM\mu^2}-r=r_0-r .\]
+وإذا كانت $\varphi$ الزاوية بين السهمين صار $r=r_0/(1+|\vec e|\cos\varphi)$. فأصغر $r$ في اتّجاه السهم، وطوله $e$.
+\end{proof}
+\mean{الجاذبيّة تدير سهم السرعة بالسرعة نفسها التي يدور بها الكوكب. هذا التوافق لا يحدث إلّا مع مربّع المسافة.}
+\textbf{فائدة عمليّة.} نعرف مكان \textbf{كويكب} (\en{asteroid}) وسرعته في لحظة واحدة، فنحسب \eqref{eq:lrl}، ونعرف اتّجاه مداره وشكله (المسألة 3).
+
+\subsection{كم ثابتًا للمدار؟}
+حالة الكوكب في لحظة ستّة أعداد. والثوابت الآن سبعة: $E$ وثلاثة في $\vec\ell$ وثلاثة في $\vec e$. لكن بينها علاقتان: $\vec e\cdot\vec\ell=0$، و
+\begin{equation}e^2=1+\frac{2E\ell^2}{G^2M^2\mu^3}.\label{eq:energy}\end{equation}
+تبقى خمسة ثوابت مستقلّة، وهي التي تحدّد حجم المدار وشكله ووضعه في الفضاء. والعدد السادس يقول أين الكوكب الآن. ولو لم يكن $\vec e$ ثابتًا لبقيت أربعة، ولملأ المدار حلقة كالوردة في الشكل \ref{fig:circle}.
+
+\subsection{التناظر الخفيّ}
+تقول مبرهنة نويثر إنّ وراء الثابت تناظرًا. فما الذي وراء $\vec e$؟ نأخذ كلّ المدارات التي لها الطاقة $E<0$ نفسها. المحور الأكبر واحد، وزمن الدورة واحد. ونقيس السرعات بوحدة $v_0=\sqrt{-2E/\mu}=\sqrt{GM/a}$، ونكتب $\vec w=\vec v/v_0$. ونضع مستوي $\vec w$ على خطّ استواء كرة نصف قطرها واحد، ومصباحًا عند القطب $N$. الشعاع الذي يمرّ بالنقطة $\vec w$ يقطع الكرة في
+\begin{equation}\vec n=\frac{(2\vec w,\;w^2-1)}{w^2+1}.\label{eq:stereo}\end{equation}
+هذا هو \textbf{الإسقاط المجساميّ} (\en{stereographic projection}).
+\fig{.5}{sketch3}{مقطع في الكرة. دائرة السرعة (الأزرق) ظلّ دائرة عظمى (الأحمر) من المصباح $N$. وجيب ميلها $\beta$ هو الاختلاف المركزيّ.}{fig:sphere}
+\begin{thm}[كرة فوك]\label{thm:sphere}
+كلّ مدار طاقته $E$ يصير على الكرة \textbf{دائرة عظمى} (\en{great circle})، وميلها $\beta$ عن خطّ الاستواء يحقّق $\sin\beta=e$.
+\end{thm}
+\begin{proof}
+من \eqref{eq:energy} يكون $v_0=(GM\mu/\ell)\sqrt{1-e^2}$. فدائرة السرعة في وحدتنا مركزها $\vec c$ بطول $c=e/\sqrt{1-e^2}$، ونصف قطرها $1/\sqrt{1-e^2}=\sqrt{1+c^2}$. ومعادلتها $|\vec w-\vec c|^2=1+c^2$، أي $w^2-1=2\vec w\cdot\vec c$. نقسم على $w^2+1$ ونقرأ \eqref{eq:stereo}: المركّبة العموديّة للسهم $\vec n$ تساوي $\vec c$ مضروبًا في مركّبته الأفقيّة. هذه معادلة مستو يمرّ بمركز الكرة، فالقطع دائرة عظمى. وميل المستوي $\tan\beta=c$، أي $\sin\beta=e$.
+\end{proof}
+\mean{المدار الدائريّ والمدار الطويل دائرة واحدة نراها من جهتين. ندير الكرة، فيتغيّر $e$ ولا تتغيّر الطاقة. هذا تناظر لا نراه في المكان، لأنّه يخلط المكان بالسرعة. لذلك نسمّيه \textbf{التناظر الخفيّ} (\en{hidden symmetry}).}
+وجده فوك سنة 1935 لذرّة الهيدروجين \cite{fock1935}، لأنّ الإلكترون يشدّه القانون نفسه. ولهذا نجد في الذرّة حالات مختلفة الشكل وطاقتها واحدة. وقبله حسب باولي طاقات الهيدروجين بالسهم $\vec e$، في ورقة وصلت إلى المجلّة قبل أن ينشر شرودنغر معادلته \cite{pauli1926}.
+\nextstep{هذا التناظر لمربّع المسافة وحده. فماذا يفعل أصغر تغيير في القوّة؟}
+
+\section{الخطوة الثالثة: ما الذي يدير المدار؟}
+\want{الزاوية بين الحضيض والذي بعده، حين تتغيّر القوّة.}
+\subsection{قوّة أخرى ومدار قريب من الدائرة}
+ليكن الشدّ $F=K/r^p$، حيث $K$ عدد ثابت و$p$ أسّ القوّة. ونكتب $u=1/r$. معادلة بينيه من المحاضرة التاسعة تصير
+\begin{equation}\frac{\dd^2u}{\dd\varphi^2}+u=\frac{\mu K}{\ell^2}\,u^{p-2}.\label{eq:binet}\end{equation}
+عند الدائرة $u=u_{\mathrm c}$ يكون $u_{\mathrm c}=(\mu K/\ell^2)u_{\mathrm c}^{p-2}$. ونضع $u=u_{\mathrm c}+\eta$ مع $\eta$ صغير. مشتقّة الطرف الأيمن عند الدائرة هي $p-2$، فيكون
+\begin{equation}\frac{\dd^2\eta}{\dd\varphi^2}+(3-p)\,\eta=0\quad\Longrightarrow\quad\Delta\varphi=\frac{2\pi}{\sqrt{3-p}} .\label{eq:apsidal}\end{equation}
+هذا نابض صلابته $3-p$، والزاوية $\varphi$ هي زمنه. و$\Delta\varphi$ هي الزاوية بين الحضيض والذي بعده.
+
+\textbf{حالات نعرف جوابها.} $p=2$ يعطي $360^\circ$، فينغلق المدار. والنابض $F\propto r$، أي $p=-1$، يعطي $180^\circ$، فينغلق أيضًا. و$p=3$ يعطي ما لا نهاية: لا وادي، فالجسم يسقط أو يهرب. ولقوّة عامّة $F(r)$ تبقى الصيغة صحيحة مع الأسّ في مكان الدائرة، $p=-\dd\ln F/\dd\ln r$.
+\fig{.5}{power}{الزاوية بين حضيضين لقوى $F\propto1/r^p$. الخطّ هو \eqref{eq:apsidal}، والنقاط من برنامج يعرف القوّة فقط. للمدار الطويل ($e\approx0.5$ عند $p=2$) قيم قريبة، ويلتقي الكلّ عند $p=2$.}{fig:power}
+
+\textbf{مبرهنة برتراند} (\en{Bertrand's theorem}): مربّع المسافة وقوّة النابض هما القوّتان الوحيدتان اللتان تنغلق معهما كلّ المدارات المقيّدة \cite{bertrand1873}. ونصف البرهان عندنا: إذا انغلقت كلّ المدارات القريبة من الدائرة كان $\sqrt{3-p}$ عددًا كسريًّا عند كلّ بعد. وهو يتغيّر باتّصال، فلا بدّ أن يكون ثابتًا، فالقوّة أسّ واحد. والنصف الثاني ينظر إلى المدارات الأبعد من الدائرة، فلا يبقي من الأسس إلّا $2$ و$-1$. برهانه في ملحق كتاب غولدشتاين \cite{goldstein}.
+
+\textbf{وأربعة أبعاد؟} خطوط الجاذبيّة تنتشر على سطح يكبر مع $r^{d-1}$ في مكان أبعاده $d$. فلو كان $d=4$ لكان $p=3$، وما بقي كوكب حول شمسه.
+
+\subsection{القاعدة لكلّ مدار}
+ليس مدار عطارد دائرة. نريد قاعدة صحيحة لكلّ $e$ بين الصفر والواحد، وبرهانها من السهم $\vec e$ نفسه.
+\begin{thm}[قاعدة الاتّجاه]\label{thm:rule}
+نضيف إلى $GM\mu/r^2$ شدًّا صغيرًا $\delta F(r)$ نحو الشمس (ويكون سالبًا إذا كان دفعًا). يدور المدار في كلّ دورة، إلى أوّل رتبة في $\delta F$، بالزاوية
+\begin{equation}\Delta\varpi=\frac{1}{GM\mu\,e}\oint\delta F(r)\,r^2\cos\varphi\;\dd\varphi .\label{eq:rule}\end{equation}
+فإذا كان $r^2\delta F$ ينقص كلّما زاد $r$ دار المدار إلى الأمام، وإذا كان يزيد دار إلى الخلف.
+\end{thm}
+\begin{proof}
+القوّة الزائدة تتّجه إلى الشمس، فلا تغيّر $\ell$. وهي تضيف إلى $\dot{\vec v}$ الحدّ $-(\delta F/\mu)\hat r$. فمن \eqref{eq:lrl}، مع $\hat r\times\hat z=-\hat\varphi$:
+\begin{equation}\dot{\vec e}=\frac{\ell}{GM\mu^2}\,\delta F\,\hat\varphi .\label{eq:edot}\end{equation}
+مركّبة $\hat\varphi$ العموديّة على $\vec e$ هي $\cos\varphi$. والسهم الذي طوله $e$ يدور بالزاوية $\dd\varpi=\dot e_\perp\dd t/e$. ونضع $\dd t=\mu r^2\dd\varphi/\ell$، ونجمع على دورة كاملة من المدار الأصليّ، فنجد \eqref{eq:rule}.
+
+والآن الاتّجاه. نقرن كلّ زاوية $\varphi$ في النصف القريب، حيث $\cos\varphi>0$، بالزاوية $\pi-\varphi$ في النصف البعيد. لهما $\cos\varphi$ نفسه بإشارتين مختلفتين. فإذا كان $r^2\delta F$ أكبر عند الأقرب كان مجموع كلّ زوج موجبًا، والتكامل موجبًا. وإذا كان أصغر كان سالبًا.
+\end{proof}
+وشرط المبرهنة يقول إنّ القوّة الكلّيّة تضعف أسرع من مربّع المسافة أو أبطأ منه، لأنّ $r^2$ في الشدّ الأصليّ ثابت.
+\mean{كوكب ينزل نحو الشمس، فيجد قربها شدًّا أقوى ممّا يكفي. ينعطف أكثر، ويدور زاوية زائدة قبل أن يصعد. فاتّجاه الدوران يكشف ما في القوّة.}
+واستعمل نيوتن هذا بالعكس: ثبات مدارات الكواكب دليل على مربّع المسافة \cite{newton1687}.
+
+\textbf{الأقمار الصناعيّة.} الأرض منتفخة قليلًا عند خطّ الاستواء. وإذا مال مدار القمر الصناعيّ عن خطّ الاستواء بالزاوية $i$ دارت أدنى نقطة في المدار بالزاوية
+\[\Delta\omega=\frac{3\pi}{2}\,J_2\left(\frac{R_{\mathrm E}}{r_0}\right)^2\left(4-5\sin^2i\right)\]
+في كلّ دورة \cite{goldstein}، حيث $R_{\mathrm E}$ نصف قطر الأرض، و$J_2=1.1\times10^{-3}$ عدد يقيس الانتفاخ. فوق خطّ الاستواء تتقدّم، وفوق القطبين ترجع، وتقف عند $\sin^2i=4/5$، أي $i=63.4^\circ$. عند هذا \textbf{الميل الحرج} (\en{critical inclination}) توضع أقمار مولنيا (\en{Molniya})، فيبقى أعلى مدارها فوق الشمال. وحالة خطّ الاستواء نفسه في المسألة 4.
+\nextstep{عندنا الآن آلة: نعطيها القوّة الزائدة، فتعطينا دوران المدار. نعطيها الكواكب.}
+
+\section{الخطوة الرابعة: نصيب الكواكب}
+\want{كم ثانية قوسيّة في القرن تأتي من الكواكب، بقانون نيوتن وحده.}
+\subsection{الكوكب يصير حلقة}
+ليكن $m$ كتلة كوكب خارجيّ، و$a'$ بعده عن الشمس. في قرن واحد يمرّ عطارد والكوكب بكلّ وضع ممكن تقريبًا. فننشر كتلة الكوكب على مداره، كما فعل غاوس سنة 1818. متوسّط مقلوب المسافة إلى حلقة بعيدة، لنقطة في مستويها، هو $\frac1{a'}\big(1+\frac{r^2}{4a'^2}+\dots\big)$. فطاقة الوضع والقوّة
+\begin{equation}\delta U=-\frac{Gm\mu}{a'}\Big(1+\frac{r^2}{4a'^2}\Big),\qquad\delta F=-\frac{Gm\mu}{2a'^3}\,r .\label{eq:ring}\end{equation}
+الإشارة السالبة تعني أنّ الحلقة تشدّ عطارد إلى الخارج. و$r^2\delta F\propto-r^3$ ينقص كلّما زاد $r$، فالمدار يدور إلى الأمام. ونضع $\delta F$ في \eqref{eq:rule}. التكامل المطلوب
+\[\oint\frac{\cos\varphi\,\dd\varphi}{(1+e\cos\varphi)^3}=-\frac{3\pi e}{(1-e^2)^{5/2}},\]
+ومع $r_0=a(1-e^2)$:
+\begin{equation}\Delta\varpi=\frac{3\pi}{2}\,\frac{m}{M}\left(\frac{a}{a'}\right)^3\sqrt{1-e^2}.\label{eq:far}\end{equation}
+\textbf{اختبار.} للمشتري $m/M=9.5\times10^{-4}$ و$a/a'=0.0744$، فنجد $1.8\times10^{-6}$ راديان في الدورة. وعطارد يكمل $415$ دورة في القرن: $155''$. والمحاكاة المستقلّة، التي فيها المشتري نقطة تتحرّك، تعطي $154''$.
+
+وللزهرة تعطي \eqref{eq:far} نصف القيمة فقط، لأنّ الزهرة قريبة والحدود التالية في \eqref{eq:ring} كبيرة. فنحسب الحلقة بالحاسوب من غير تقريب، ونحسب الكوكب نقطة متحرّكة (الشكل \ref{fig:planets}a). وجدول كليمنس القديم \cite{clemence1947}، الذي حُسب بطريقة أخرى تمامًا، يتّفق مع محاكاتنا. والفرق بين الحلقة والنقطة في الزهرة والأرض يأتي من ميل المدارات بعضها على بعض، لأنّ حلقاتنا في مستو واحد.
+
+\subsection{المحاكاة الكاملة}
+وضعنا الشمس والكواكب الثمانية حيث كانت في 1 يناير 1900، من أرقام ناسا \cite{horizons}. وكلّ جسم يشدّ كلّ جسم بقانون نيوتن. وتركنا البرنامج مئتي عام. ثمّ حسبنا اتّجاه السهم $\vec e$ لعطارد كلّ $44$ يومًا، وميل الخطّ المستقيم مع الزمن.
+
+\textbf{كيف نقيس الزاوية؟} مستوي المدار نفسه يتحرّك قليلًا. فنقيس دوران $\vec e$ داخل مستويه: $\dd\omega+\cos i\;\dd\Omega$، حيث $\Omega$ الزاوية إلى خطّ تقاطع المستوي مع مستوي مدار الأرض، و$\omega$ الزاوية من هذا الخطّ إلى الحضيض، و$i$ الميل. الجمع البسيط $\omega+\Omega$ يعطي $572''$ بدل $575''$، وهذا فرق في التعريف لا في الفيزياء.
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{8.2cm}r@{}}\toprule
+دوران الحضيض في القرن & \\\midrule
+مدار عطارد من أرقام ناسا & $575.3''$\\
+الشمس والكواكب مع قانون نيوتن وحده & $532.3''$\\
+الباقي & $43.0''$\\\bottomrule
+\end{tabular}\end{center}
+والقياس المستقلّ من المركبة \en{MESSENGER} هو $575.31''$ \cite{park2017}. وفي الكتب القديمة عدد آخر هو $5600''$. هذا ما يُرى من الأرض، وفيه $5026''$ من دوران محور الأرض نفسه، ولا علاقة لها بعطارد.
+\fig{.5}{planets}{(a) نصيب كلّ كوكب وحده: من محاكاتنا، ومن الحلقة، ومن جدول كليمنس. (b) اتّجاه الحضيض منذ سنة 1900. الخطّ المتقطّع نيوتن وحده، والخطّ الكامل مع الحدّ الجديد \eqref{eq:gr}، والدوائر من أرقام ناسا.}{fig:planets}
+\nextstep{ثلاث وأربعون ثانية. جرّبوا كوكبًا قرب الشمس سمّوه فولكان، وبحثوا عنه في الكسوف حتّى سنة 1908. وجرّبوا حلقة كويكبات، وجرّبوا تغيير الأسّ (المسألة 2). كلّ حلّ أصلح عطارد وأفسد شيئًا آخر. فنعيد الحساب كما يراه أينشتاين.}
+
+\section{الخطوة الخامسة: حدّ واحد من أينشتاين}
+\want{طاقة الوضع الفعّالة في النسبيّة العامّة (\en{general relativity}).}
+في هذا القسم $m$ كتلة الجسم الصغير، وهي أصغر بكثير من $M$، فلا فرق بين $m$ و$\mu$.
+\subsection{زمن الساعة مكان الفعل}
+المبدأ هو الذي بدأنا به المقرّر: لكلّ مسار عدد، والجسم يسير حيث يكون العدد مستقرًّا. والعدد هنا زمن ساعة يحملها الجسم:
+\begin{equation}S=-mc^2\int\dd\tau .\label{eq:S}\end{equation}
+وإذا كانت السرعة صغيرة والجاذبيّة ضعيفة كان $\dd\tau\approx\big(1-\frac{v^2}{2c^2}-\frac{GM}{c^2r}\big)\dd t$. فيصير $S=\int(T-U-mc^2)\,\dd t$. هذا فعل المحاضرة الأولى، مع عدد ثابت لا يغيّر المسار.
+
+حول كتلة كرويّة $M$ وجد شفارتزشيلد سنة 1916 العلاقة بين زمن الساعة والإحداثيّات \cite{schwarzschild1916}:
+\begin{equation}(c\,\dd\tau)^2=\Big(1-\frac{r_s}{r}\Big)(c\,\dd t)^2-\frac{\dd r^2}{1-r_s/r}-r^2\dd\varphi^2,\qquad r_s=\frac{2GM}{c^2}.\label{eq:metric}\end{equation}
+\mean{الحدّ الأوّل: الساعة قرب الشمس تتأخّر. والثاني: المسافة نحو الشمس أطول من الفرق بين قيمتي $r$. والثالث: المسافة حول الشمس كما نعرفها. والطول $r_s$ اسمه \textbf{نصف قطر شفارتزشيلد} (\en{Schwarzschild radius})، وهو للشمس $3.0\ \mathrm{km}$، وللأرض $9\ \mathrm{mm}$.}
+هذه المعادلة هي الشيء الوحيد الذي نأخذه من النسبيّة من غير برهان. والباقي ميكانيكا تحليليّة.
+
+\subsection{إحداثيّان لا يظهران}
+نقسم \eqref{eq:metric} على $\dd\tau^2$، ونسمّي الطرف الأيمن $Q$، والنقطة هنا $\dd/\dd\tau$. على المسار الحقيقيّ $Q=c^2$، عدد ثابت. فيكون $\delta\!\int\!\sqrt Q=\int\delta Q/2\sqrt Q$ صفرًا حين يكون $\delta\!\int\! Q$ صفرًا. لذلك نأخذ $-\tfrac12mQ$ مكان اللاغرانجيّ، وهو بلا جذر. ولا يظهر فيه $t$ ولا $\varphi$، فزخماهما محفوظان:
+\begin{equation}mc^2\Big(1-\frac{r_s}{r}\Big)\dot t=\mathcal E,\qquad mr^2\dot\varphi=\ell .\label{eq:cons}\end{equation}
+الأوّل هو الطاقة الكلّيّة مع $mc^2$، والثاني الزخم الزاويّ. نضعهما في $Q=c^2$، ونضرب في $\tfrac12m(1-r_s/r)$:
+\begin{equation}\tfrac12m\dot r^2+\tfrac12mc^2\Big(1-\frac{r_s}{r}\Big)\Big(1+\frac{\ell^2}{m^2c^2r^2}\Big)=\frac{\mathcal E^2}{2mc^2}.\label{eq:brackets}\end{equation}
+ونفكّ القوسين:
+\begin{equation}\tfrac12m\dot r^2+\Big[-\frac{GMm}{r}+\frac{\ell^2}{2mr^2}-\frac{GM\ell^2}{mc^2r^3}\Big]=\text{عدد ثابت}.\label{eq:gr}\end{equation}
+الحدّان الأوّل والثاني هما $U_{\mathrm{eff}}$ من المحاضرة التاسعة. والثالث جديد. هو الحدّ الثاني مضروبًا في $r_s/r$، وإذا كبرت $c$ بلا نهاية اختفى ورجعنا إلى نيوتن.
+\mean{الجاذبيّة تشدّ حركة الدوران أيضًا. هذا الحدّ يكبر بسرعة قرب الشمس، وعند عطارد قيمته $5$ أجزاء من مئة مليون من حدّ الدوران.}
+\subsection{ثلاث وأربعون}
+القوّة الزائدة هي مشتقّة الحدّ الجديد، $\delta F=3GM\ell^2/mc^2r^4$. و$r^2\delta F\propto1/r^2$ ينقص كلّما زاد $r$: إلى الأمام. ونضع $1/r=(1+e\cos\varphi)/r_0$ في \eqref{eq:rule}:
+\begin{equation}\Delta\varpi=\frac{3\ell^2}{m^2c^2\,e\,r_0^2}\oint(1+e\cos\varphi)^2\cos\varphi\,\dd\varphi=\frac{6\pi\ell^2}{m^2c^2r_0^2}=\frac{6\pi GM}{c^2r_0}=3\pi\,\frac{r_s}{r_0}.\label{eq:einstein}\end{equation}
+استعملنا $\ell^2=GMm^2r_0$. والنتيجة نسبة طولين: طول من الزمكان وطول من المدار. لعطارد $r_s=2.95\ \mathrm{km}$ و$r_0=5.55\times10^{7}\ \mathrm{km}$، فيكون $\Delta\varpi=5.02\times10^{-7}$ راديان في الدورة، و$43.0''$ في القرن. لم نختر أيّ عدد. وعرض أينشتاين هذا الحساب في 18 نوفمبر 1915 \cite{einstein1915}.
+
+\textbf{اختبار الصيغة.} حلّ برنامجنا السقوط الحرّ من \eqref{eq:metric} وحدها، بلا تقريب (الشكل \ref{fig:einstein}). عند $r_s/r_0=10^{-4}$ يتّفق مع \eqref{eq:einstein} إلى جزء من ألف. وعند $0.1$ يكون الدوران أكبر منها بنحو $0.7$ من قيمتها، لأنّ الصيغة أوّل رتبة فقط. وللمدار القريب من الدائرة صيغة كاملة في المسألة 6.
+\fig{.5}{einstein}{(a) دوران المدار في دورة واحدة على قيمته في \eqref{eq:einstein}، حين يكون $e=0.5$. النقاط من السقوط الحرّ في \eqref{eq:metric}. (b) خمس دورات حين يكون $r_s/r_0=0.06$. القرص الأسود نصف قطره $r_s$.}{fig:einstein}
+
+\textbf{واختبار مع السماء.} أضفنا الحدّ الجديد إلى محاكاة الكواكب، في صورته لإحداثيّات ناسا (تقريب ما بعد نيوتن الأوّل). فصار الدوران $575.3''$. وبعد مئتي عام بقي عطارد في برنامجنا على بعد أقلّ من $3\times10^3\ \mathrm{km}$ من عطارد عند ناسا، وقطر الكوكب $4.9\times10^3\ \mathrm{km}$. وبلا الحدّ الجديد يبلغ البعد $5\times10^4\ \mathrm{km}$.
+
+\subsection{نجم قرب ثقب أسود}
+في قلب مجرّتنا \textbf{ثقب أسود} (\en{black hole}) كتلته $4.3\times10^6$ من كتلة الشمس. يدور حوله النجم \en{S2} كلّ $16$ عامًا على مدار طويل، $e=0.885$. من هذه الأعداد نحسب أقرب مسافة، $119$ وحدة فلكيّة، والسرعة عندها، $7.7\times10^3\ \mathrm{km/s}$، والدوران $12.1'$ في الدورة (الدقيقة القوسيّة $'$ ستّون ثانية قوسيّة). وقاس فريق غرافيتي النسبة بين الدوران الحقيقيّ وهذا الدوران \cite{gravity2020}:
+\[f=1.10\pm0.19 .\]
+نسبيّة أينشتاين تعطي $1$، ونيوتن يعطي $0$.
+
+\textbf{ومادّة لا نراها؟} سحابة واسعة حول الثقب تزيد كتلتها داخل المدار كلّما ابتعد النجم. فيها $r^2\delta F$ يزيد مع $r$، فتدير المدار إلى الخلف. ولم يُر ذلك، فهذه المادّة أقلّ من نحو جزء من ألف من كتلة الثقب (المسألة 5).
+
+\textbf{نجمان نابضان.} في النظام \en{PSR J0737-3039} \textbf{نجمان نابضان} (\en{pulsars}) يدور أحدهما حول الآخر في $2.5$ ساعة. والصيغة \eqref{eq:einstein} مع $M$ مجموع الكتلتين تعطي $16.9^\circ$ في العام، وهو ما قيس \cite{kramer2006}. ولأنّ كتلتيهما لا تُعرفان بدقّة إلّا من حركتهما، يستعملون هذا الدوران ليزنوا المجموع، ثمّ يختبرون النسبيّة بآثار أخرى.
+
+\section{الفكرة الأعمق: جسم ناقص أم قانون ناقص؟}
+أخطأ الحساب مرّتين في قرن واحد. خالف أورانوس قانون نيوتن، فافترض لوفيرييه كوكبًا لا يراه أحد، ووُجد نبتون سنة 1846 حيث قال. ثمّ خالف عطارد، فافترض كوكبًا آخر، ولم يكن هناك. \textbf{في الأولى كان القانون صحيحًا والعالم ناقصًا. وفي الثانية كان القانون هو الناقص.} ولم يكن التمييز ممكنًا إلّا لأنّهم حسبوا أوّلًا كلّ ما يعرفونه، بدقّة جزء من ألف من الدوران كلّه.
+
+والسؤال نفسه مفتوح اليوم. نجوم المجرّات أسرع ممّا تعطيه المادّة التي نراها. وأكثر العلماء يقولون: \textbf{مادّة مظلمة} (\en{dark matter}). وبعضهم يسأل عن القانون.
+
+\section{مسائل}
+\begin{enumerate}
+\item \textbf{دائرة الأرض.} للأرض $a=1.496\times10^{8}\ \mathrm{km}$ و$e=0.0167$، والسنة $3.156\times10^7\ \mathrm{s}$. احسب نصف قطر دائرة السرعة وبعد مركزها. ما أكبر سرعة وأصغرها؟
+\item \textbf{هل يكفي تغيير الأسّ؟} اقترح هول سنة 1894 قوّة $1/r^{2.00000016}$ \cite{hall1894}. كم تعطي لعطارد في القرن؟ وكم تعطي للقمر، وهو يكمل $1337$ دورة في القرن؟
+\item \textbf{كويكب من قياس واحد.} نقيس المسافة بالوحدة الفلكيّة ونختار وحدة الزمن بحيث $GM=1$. في لحظة ما $\vec r=(2,0)$ و$\vec v=(0.1,0.8)$. أين الحضيض؟ وما $e$ و$a$ وأقرب مسافة؟
+\item \textbf{قمر فوق خطّ الاستواء.} هناك طاقة وضع الأرض $-\dfrac{GM\mu}{r}\Big(1+\dfrac{J_2R_{\mathrm E}^2}{2r^2}\Big)$. برهن أنّ $\Delta\varpi=3\pi J_2R_{\mathrm E}^2/r_0^2$. كم درجة في اليوم حين يكون $r_0=7000\ \mathrm{km}$؟ ($J_2=1.08\times10^{-3}$، $R_{\mathrm E}=6378\ \mathrm{km}$، $GM_{\mathrm E}=3.99\times10^{14}\ \mathrm{m^3/s^2}$.)
+\item \textbf{سحابة حول الثقب.} كثافة السحابة ثابتة، و$M_{\mathrm d}$ كتلتها داخل كرة نصف قطرها $a$. برهن أنّ $\Delta\varpi=-3\pi\,(M_{\mathrm d}/M)\sqrt{1-e^2}$. أيّ نسبة $M_{\mathrm d}/M$ تلغي دوران أينشتاين للنجم \en{S2}؟
+\item \textbf{آخر مدار.} برهن من \eqref{eq:gr} أنّ المدار القريب من دائرة بعدها $r_{\mathrm c}$ يحقّق $\Delta\varphi=2\pi/\sqrt{1-3r_s/r_{\mathrm c}}$. قارن مع \eqref{eq:einstein} حين يكون $r_{\mathrm c}$ كبيرًا. ماذا يحدث عند $r_{\mathrm c}=3r_s$؟
+\item \textbf{بالحاسوب.} في \en{\texttt{sim/turning.py}} احذف الزهرة من المحاكاة. توقّع الدوران أوّلًا من الشكل \ref{fig:planets}. ثمّ ضاعف كتلة المشتري وتوقّع مرّة أخرى.
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}
+\item من $\ell=\mu\sqrt{GMr_0}$ يكون نصف القطر $GM\mu/\ell=\sqrt{GM/r_0}=\dfrac{2\pi a}{\text{السنة}}\dfrac1{\sqrt{1-e^2}}=29.8\ \mathrm{km/s}$. وبعد المركز $0.0167\times29.8=0.50\ \mathrm{km/s}$. فأكبر سرعة $30.3$ وأصغرها $29.3\ \mathrm{km/s}$.
+\item لـ$p=2+\delta$ يكون $2\pi/\sqrt{1-\delta}-2\pi\approx\pi\delta$. لعطارد $\pi\times1.6\times10^{-7}\times415=2.1\times10^{-4}$ راديان، أي $43''$. وللقمر $\pi\times1.6\times10^{-7}\times1337=6.7\times10^{-4}$، أي نحو $140''$ في القرن. وحركة القمر محسوبة ومقيسة بأدقّ من ذلك بكثير، فسقط الاقتراح.
+\item $\ell/\mu=2\times0.8=1.6$، و$\vec v\times\hat z=(0.8,-0.1)$. فيكون $\vec e=1.6\,(0.8,-0.1)-(1,0)=(0.28,-0.16)$، وطوله $0.32$. الحضيض على زاوية $30^\circ$ خلف الكويكب. ومن الطاقة $1/a=2/r-v^2=0.35$، أي $a=2.9$. وأقرب مسافة $a(1-e)=1.9$. واختبار: $r_0=(\ell/\mu)^2=2.56$، و$a(1-e^2)=2.56$.
+\item الحدّ الزائد $-GM\mu J_2R_{\mathrm E}^2/2r^3$ له شكل حدّ أينشتاين نفسه. فيكون $r^2\delta F=\tfrac32GM\mu J_2R_{\mathrm E}^2/r^2$، و\eqref{eq:rule} تعطي $\dfrac{3J_2R_{\mathrm E}^2}{2e\,r_0^2}\cdot2\pi e=3\pi J_2R_{\mathrm E}^2/r_0^2$. هنا $8.5\times10^{-3}$ راديان، أي $0.48^\circ$ في الدورة. والدورة $5.8\times10^3\ \mathrm{s}$، أي $14.8$ دورة في اليوم: نحو $7^\circ$ في اليوم. رياضيّات عطارد نفسها، لكنّ الأثر أكبر بملايين المرّات.
+\item الشدّ الزائد من الكتلة التي تحت النجم: $\delta F=GM_{\mathrm d}\mu\,r/a^3$. هذا \eqref{eq:ring} بإشارة معاكسة، مع $M_{\mathrm d}$ مكان $ma^3/2a'^3$. فمن \eqref{eq:far} يكون $\Delta\varpi=-3\pi(M_{\mathrm d}/M)\sqrt{1-e^2}$. ودوران أينشتاين $12.1'=3.5\times10^{-3}$ راديان، فالنسبة $3.5\times10^{-3}/(3\pi\times0.466)=8\times10^{-4}$. جزء من ألف يكفي ليوقف المدار، ولهذا القياس حسّاس جدًّا.
+\item $U'_{\mathrm{eff}}=0$ يعطي $GMm\,r_{\mathrm c}^2=\dfrac{\ell^2}{m}\big(r_{\mathrm c}-\tfrac32r_s\big)$. والمشتقّة الثانية بعد التعويض $U''_{\mathrm{eff}}=\dfrac{\ell^2}{m\,r_{\mathrm c}^4}\Big(1-\dfrac{3r_s}{r_{\mathrm c}}\Big)$. ومع $\dot\varphi=\ell/mr_{\mathrm c}^2$ يكون $\omega_r=\sqrt{U''_{\mathrm{eff}}/m}=\dot\varphi\sqrt{1-3r_s/r_{\mathrm c}}$، ومنه $\Delta\varphi$. وحين يكون $r_{\mathrm c}$ كبيرًا $\Delta\varphi-2\pi\approx3\pi r_s/r_{\mathrm c}$، وهي \eqref{eq:einstein}. وعند $3r_s$ يصير الجذر صفرًا، كما كان عند $p=3$: لا وادي، ولا مدار مستقرّ أقرب من ذلك. هذا \textbf{آخر مدار دائريّ مستقرّ} (\en{innermost stable circular orbit}).
+\item من غير الزهرة يبقى نحو $532-277=255''$. ومع ضعف كتلة المشتري يزيد الدوران نحو $154''$. الجمع البسيط جيّد لأنّ كلّ أثر صغير، فآثار الكواكب تتجمّع في أوّل رتبة.
+\end{enumerate}
+
+\section{البرامج}
+أمر واحد يعيد كلّ رقم وكلّ شكل: \en{\texttt{python run\_all.py out}}. في الملفّ \en{\texttt{sim/turning.py}} خمسة أجزاء: دائرة السرعة والسهم، والكرة، وأسس القوّة، والمجموعة الشمسيّة مئتي عام، والسقوط الحرّ قرب كتلة مع النجم \en{S2}. والأعداد التي يمكن تغييرها في جدول الملفّ \en{\texttt{CODE\_README.md}}.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+طاقة الوضع & \en{potential energy} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مسار & \en{path} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+متّجه & \en{vector} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+مبرهنة & \en{theorem} & ألكسو، فيزياء؛ ألكسو، رياضيّات\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+دائرة عظمى & \en{great circle} & القاهرة، رياضيّات؛ دمشق، رياضيّات\\
+قطع ناقص & \en{ellipse} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الزخم الزاويّ & \en{angular momentum} & ألكسو، رياضيّات؛ العراق، رياضيّات\\
+تناظر & \en{symmetry} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+كسوف & \en{eclipse} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+قمر صناعيّ & \en{satellite} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+مدار & \en{orbit} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الاختلاف المركزيّ & \en{eccentricity} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+إلكترون & \en{electron} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الحضيض & \en{perihelion} & قريب منه: حضيض المدار حول الشمس (دمشق، فيزياء)\\
+مخطّط السرعة & \en{hodograph} & قريب منه: هودُوغراف (الخطيب)\\
+متّجه لابلاس ورونغه ولنتس & \en{Laplace-Runge-Lenz vector} & من الأبحاث\\
+التناظر الخفيّ & \en{hidden symmetry} & من الأبحاث\\
+مبرهنة برتراند & \en{Bertrand's theorem} & من الأبحاث\\
+ثانية قوسيّة & \en{arcsecond} & الخطيب\\
+كويكب & \en{asteroid} & ألكسو، رياضيّات؛ العلم والتكنولوجيا، ج 1\\
+الإسقاط المجساميّ & \en{stereographic projection} & الخطيب\\
+النسبيّة العامّة & \en{general relativity} & دمشق، فيزياء؛ العلم والتكنولوجيا، ج 2\\
+نصف قطر شفارتزشيلد & \en{Schwarzschild radius} & من الأبحاث\\
+ثقب أسود & \en{black hole} & دمشق، فيزياء؛ الخطيب\\
+نجم نابض & \en{pulsar} & قريب منه: نبَّاض (دمشق، فيزياء)\\
+الميل الحرج & \en{critical inclination} & من الأبحاث\\
+مادّة مظلمة & \en{dark matter} & قريب منه: المادة الخفية (دمشق، فيزياء)\\
+آخر مدار دائريّ مستقرّ & \en{innermost stable circular orbit} & من الأبحاث\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{leverrier1859} U. Le Verrier, \emph{Théorie du mouvement de Mercure}, Annales de l'Observatoire impérial de Paris 5 (1859).
+\bibitem{hamilton1847} W. R. Hamilton, \emph{The hodograph, or a new method of expressing in symbolical language the Newtonian law of attraction}, Proc. R. Irish Acad. 3, 344 (1847).
+\bibitem{goldstein1976} H. Goldstein, \emph{More on the prehistory of the Laplace or Runge-Lenz vector}, \href{https://doi.org/10.1119/1.10202}{Am. J. Phys. 44, 1123 (1976)}.
+\bibitem{fock1935} V. Fock, \emph{Zur Theorie des Wasserstoffatoms}, \href{https://doi.org/10.1007/BF01336904}{Z. Phys. 98, 145 (1935)}.
+\bibitem{pauli1926} W. Pauli, \emph{Über das Wasserstoffspektrum vom Standpunkt der neuen Quantenmechanik}, \href{https://doi.org/10.1007/BF01450175}{Z. Phys. 36, 336 (1926)}.
+\bibitem{bertrand1873} J. Bertrand, \emph{Théorème relatif au mouvement d'un point attiré vers un centre fixe}, C. R. Acad. Sci. 77, 849 (1873).
+\bibitem{newton1687} I. Newton, \emph{Philosophiae Naturalis Principia Mathematica} (1687), Book I, Proposition 45, and Book III, Proposition 2.
+\bibitem{clemence1947} G. M. Clemence, \emph{The Relativity Effect in Planetary Motions}, \href{https://doi.org/10.1103/RevModPhys.19.361}{Rev. Mod. Phys. 19, 361 (1947)}.
+\bibitem{horizons} NASA/JPL Horizons system, \href{https://ssd.jpl.nasa.gov/horizons/}{ssd.jpl.nasa.gov/horizons}, positions of the Sun and the planets, 1900 to 2100.
+\bibitem{park2017} R. S. Park et al., \emph{Precession of Mercury's Perihelion from Ranging to the MESSENGER Spacecraft}, \href{https://doi.org/10.3847/1538-3881/aa5be2}{Astron. J. 153, 121 (2017)}.
+\bibitem{hall1894} A. Hall, \emph{A suggestion in the theory of Mercury}, \href{https://doi.org/10.1086/102055}{Astron. J. 14, 49 (1894)}.
+\bibitem{schwarzschild1916} K. Schwarzschild, \emph{Über das Gravitationsfeld eines Massenpunktes nach der Einsteinschen Theorie}, Sitzungsber. Preuss. Akad. Wiss. 189 (1916).
+\bibitem{einstein1915} A. Einstein, \emph{Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie}, Sitzungsber. Preuss. Akad. Wiss. 831 (1915).
+\bibitem{gravity2020} GRAVITY Collaboration, \emph{Detection of the Schwarzschild precession in the orbit of the star S2 near the Galactic centre massive black hole}, \href{https://doi.org/10.1051/0004-6361/202037813}{Astron. Astrophys. 636, L5 (2020)}.
+\bibitem{kramer2006} M. Kramer et al., \emph{Tests of General Relativity from Timing the Double Pulsar}, \href{https://doi.org/10.1126/science.1132305}{Science 314, 97 (2006)}.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002), chapters 3 and 12, appendix A.
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976), section 15.
+\end{thebibliography}\end{english}\endgroup
+\end{document}
