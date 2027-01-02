@@ -21,6 +21,7 @@ _IDX = {}
 
 # kept after review (Dec 7). word key -> why our form stays
 REVIEWED = {
+    "كفِّك": "said to Mariam: kaffik (Cairo «-ik» to a woman); the natives in the count speak to men",
     "هيموّت": "transitive: will KILL someone (A21), not هيموت will die",
     "بتشرق": "the sun rises, A23 (Jan 2): bitišraʔ / bituš-; the take is heard right by all three listeners",
     "يتكسرش": "moaz reads it yitkisirsh (Dec 12 recording), not the corpus yitkassarsh",
