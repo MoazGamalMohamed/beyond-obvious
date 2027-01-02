@@ -1,0 +1,107 @@
+001|Nineteen eighty-five, aboard the Salyut 7 station. The cosmonaut Vladimir Dzhanibekov undoes a wing nut. It leaves its bolt and flies off, spinning.
+002|Nothing touches it. It moves in a straight line and spins steadily. One second, two seconds.
+003|Then it flips! Its front now points back. And it goes on spinning as if nothing had happened.
+004|After a while it flips a second time. Then a third. And the time between two flips is always the same!
+005|A question: nobody touches the nut. So who flips it?
+006|The second puzzle is more serious. The Earth too is a body spinning in space, and nobody holds it. Could the Earth flip?
+007|Try this yourselves. Take a book and tie it shut. It has three axes. Throw it up spinning about each one. About two of them, its spin stays as it was. About the third, it flips every time!
+008|The road has six steps: a number for spinning. Then three axes. Then Euler's equations. Then the middle axis. Then one map of every motion. Then the Earth.
+101|What do we want now? A number that says how hard it is to spin a body.
+102|We start with a small ball. Its mass is m, and its distance from the axis is r. The axis turns at the rate omega. So the ball's speed is omega times r.
+103|Its kinetic energy is a half, times m r squared, times omega squared. Now we add up all the masses of the body. The body is rigid, so omega is the same for all, and it comes out of the sum.
+104|The sum that is left we call I: the moment of inertia.
+9104|The moment of inertia.
+105|Its meaning: it is to spinning what mass is to moving along. But it does not only ask how much mass there is; it asks where the mass is. And the distance is squared: a mass twice as far counts four times.
+106|We see it in a race. Two cylinders with the same mass and the same radius. The first is solid, the second is hollow. We let them go on a slope. A question: which one arrives first?
+107|The solid one! The hollow one has all its mass at the rim, so its moment of inertia is twice the first one's. A larger part of its energy goes into spinning, and a smaller part is left for moving along.
+108|A figure skater knows this. She pulls in her arms, and her moment of inertia drops. Her angular momentum is conserved, so she spins faster.
+109|A question: and one book, how many numbers does it have?
+110|The number depends on the axis. About its long axis the mass is close: this is the smallest number. About the line through its cover, all the mass is far: this is the largest number. About the third axis: a number in between.
+111|So a book has three numbers. But it can spin about any line, even a slanted one. Are three enough?
+201|What do we want now? To understand spinning about a slanted line.
+202|Here is a rod with a ball at each end. It is slanted to the axis it turns about. So each ball traces a circle.
+203|We work out the angular momentum of each ball: the mass, times the distance, times the speed. We draw it as an arrow, perpendicular to the distance and to the velocity. Look: the arrow is perpendicular to the rod, and not along the axis!
+204|The spin points one way, and the momentum another! The arrow turns with the rod, so it shakes the axle that holds it. This is why a car's wheel shakes when its mass is not balanced.
+205|How do we write this? Each component of the momentum holds a little of all three components of the spin. So between the two arrows there is a table of nine numbers. This is the inertia tensor.
+9205|The inertia tensor.
+206|The table is symmetric: what is above the diagonal equals what is below it. So only six numbers differ.
+207|A question: we met a symmetric table in the modes of a molecule. What did we do with it?
+208|We looked for the directions it does not mix. And every symmetric table in three dimensions has three such directions, at right angles to one another.
+209|We call them the principal axes. If the body spins about one of them, the two arrows line up: the momentum equals I times omega.
+9209|The principal axes.
+210|This means a lot. Any body, even a crooked stone, spins like a simple box: three axes, and three numbers.
+211|We tested this on the computer. A stone made of four hundred masses in no order. We tried every direction, one after another. The two arrows lined up in only three directions.
+212|We put the numbers in order: I one is the smallest, I two the middle, I three the largest. And we name the axes after them: the smallest axis, the middle one, and the largest.
+301|What do we want now? The equation of motion of a body that nobody touches.
+302|The Lagrangian here is kinetic energy alone. Three terms, one for each axis. There is no potential energy.
+303|Space prefers no direction to another. So by Noether's theorem, angular momentum is conserved. An arrow fixed among the stars, in length and in direction.
+304|But the three numbers are simple only on the axes of the body. And the body's axes are turning. So we ride on the nut, as we stood on the turning disk.
+305|Whoever rides on it sees the fixed arrow turn the other way. So for the rider, the change of the momentum is the momentum cross the spin, a vector product. That is all there is!
+306|We write the first axis. I one, times the change of omega one, equals I two minus I three, times omega two, times omega three. The other two axes are alike. These are Euler's equations.
+9306|Euler's equations.
+307|We read them. What changes the spin about one axis? The spin about the other two, multiplied by the difference between their moments.
+308|In a uniform ball the three numbers are equal. The differences are zero, and nothing changes. The whole story is in the differences.
+309|And if the body spins about exactly one axis, the other two spins are zero. So its spin stays as it is, about any of the three axes.
+310|A question: then why does the nut flip?
+311|Because the word "exactly" does not exist in the world. Whoever undoes a nut gives it a small tilt. So the question is that of the upside-down pendulum: does a small tilt stay small, or does it grow?
+401|What do we want now? To know the fate of a small tilt, about each axis.
+402|We spin the body about the middle axis. Omega two is large. Omega one and omega three are small: they are the tilt. A product of two small things we drop, so omega two does not change.
+403|Two equations are left. The first takes from the third, and the third takes from the first. We differentiate and substitute, and one equation is left.
+404|We look at the sign. The middle is larger than the smallest, and smaller than the largest. So both differences are positive. The tilt accelerates in the direction of the tilt: the larger it is, the faster it grows. Like an upside-down pendulum!
+405|About the smallest or the largest, the sign of one difference turns over. Then the acceleration points to zero, like a spring. The tilt trembles a little and does not grow.
+406|So the spin holds about the smallest axis, holds about the largest, and does not hold about the middle one. This is the intermediate axis theorem.
+9406|The intermediate axis theorem.
+407|We know that the tilt grows. But what pushes it? A number and a sign are not enough for us. We want to see it with our own eyes.
+408|We build the simplest nut in the world: a heavy rod, and across it a light rod. We spin it about the light rod. And this is its middle axis.
+409|The heavy rod turns steadily and hardly feels the light one. So we ride with it. From here, the light rod can only tilt in one plane. So the ball at its end moves on a circle that is turning.
+410|A question: a ball on a turning circle. Where have we seen it?
+411|In Lecture 4: the bead on the hoop! The centrifugal force drives it away from the axis. There, its weight pulled it back. In space there is no weight.
+412|So from any small tilt the ball leaves the axis and speeds up. Then it passes the middle and slows down, because the force pulls it back there. It reaches the other end of the axis and almost stops.
+413|This is the flip! And at the other end a small tilt remains, so the story starts again. This is why the nut flips time after time, at equal intervals.
+414|So who flipped it? Nobody. Every mass in it wants to go on in a straight line. Whoever turns with it sees this as an outward force.
+415|And how long do we wait? The tilt doubles in equal times. So if we start with a tilt ten times smaller, the wait grows only a little. And it grows by the same amount each time.
+416|On the computer we built a nut from six masses joined by stiff springs. The program knows only Newton's law. About the smallest and the largest axes, the tilt stayed below one degree. About the middle one: a flip every four and a half seconds. Just when Euler's equations say!
+417|In Sydney, researchers threw a phone into the air, and a phone has a rotation sensor. Its spin about its middle axis started at plus seventeen. Half a second later, the phone read minus seventeen! And Euler's equations give the same number.
+501|What do we want now? To see all the motions of the nut in one picture.
+502|Two numbers do not change during the motion: the size of the angular momentum, and the energy.
+503|We ride on the nut and watch the momentum arrow. Its length is fixed. So its tip moves on a sphere.
+504|The energy draws another surface. The first momentum squared, over two I one. Likewise the second and the third. And their sum is fixed. This is an ellipsoid with three half-axes.
+505|So the tip of the arrow is on the sphere and on the ellipsoid. Therefore it is on the line where they cross. We know the whole path, and we have not solved a single equation!
+506|And here are all the lines. Around the smallest axis, closed loops. Around the largest, closed loops. At the middle one, two lines that cross.
+507|It is a map of mountains drawn on a sphere. The height is the energy. The smallest axis is a peak, the largest a valley, and the middle one is a saddle between them.
+508|The energy does not change, so the arrow walks at one height. Around the peak or the valley it goes round a small loop. But from the saddle there is no small loop. So it goes to the opposite saddle, and then comes back.
+509|A question: angular momentum is conserved. And the nut flipped. Is that not a contradiction?
+510|No! The arrow is fixed among the stars. It is the nut that flipped around it. Seen from space, the spin kept its direction. Whoever rides on the nut says: it reversed. Two notebooks once again!
+511|Keep this idea: a map that holds every motion, which we read without solving the equation. We will build a whole chapter on it, from Lecture 20.
+601|What do we want now? The answer to the second puzzle: the Earth. And the road to it passes by a satellite.
+602|Explorer 1: the first American satellite, 1958. It looks like a pencil, two metres long. It was spinning about its long axis, seven hundred and fifty turns a minute.
+603|And this is the smallest axis. So its spin should hold. But after a few trips around the Earth, it was tumbling end over end! And its signal grew and faded every eight seconds.
+604|A question: was the theorem wrong?
+605|The theorem is right for a rigid body. But the satellite had four flexible antennas. They bend with every wobble, and they warm up. So the spinning energy drops. The angular momentum does not drop, because nobody touches the satellite.
+606|So what does a body do when it loses energy but keeps its momentum? The energy is the momentum squared, over two I. So the lowest energy is at the largest moment of inertia.
+607|And on the map: friction brings the arrow down from the peak. It circles around it in widening loops, crosses the saddle, then settles in the valley: about the largest axis.
+608|We test the number. The same momentum, and a moment of inertia a hundred times larger. So the spin is a hundred times slower: seven and a half turns a minute. That is one turn every eight seconds. And this is what they heard in the signal!
+609|On the computer we made the springs soft, with friction, and spun the nut about its smallest axis. It tilted little by little, and crossed the saddle. It ended about the largest axis, with less than half its energy.
+610|And now the Earth. Its spin made it bulge at the equator. So the mass is far from its axis. Its axis is therefore the largest: it is at the bottom of the valley. So it does not flip!
+611|And any friction inside it, in the water and in the soft rock, brings it back to the bottom if it strays.
+612|And does it rest completely at the bottom? We start with a plate. In the cafeteria of Cornell University, someone threw a plate into the air. Feynman saw that it spins and wobbles together, and that the wobble is faster.
+613|And we know why. A plate has two equal moments, and the third is twice as large. So Euler's equations give two wobbles for every turn.
+614|Feynman played with this problem because it was fun. He said later that it led him back to the work that won him the Nobel Prize.
+615|The Earth is a plate whose wobble is slow, because its bulge is small. If the axis of spin tilts a little, the pole draws a circle on the ground. And from Euler's equations: one round every three hundred and five days.
+616|Astronomers looked for this wobble for more than a hundred years. Chandler found it: the pole walks a few metres over the ice. But one round takes four hundred and thirty-three days!
+617|And this difference is more beautiful than agreement. The equation is for a perfectly rigid Earth. Our Earth gives way a little as it spins, and this slows the wobble. From the motion of the pole, we learned how soft the rock is under our feet.
+618|Today researchers think about a nut from the quantum world. In 2020 they calculated that a nanorod keeps flipping by quantum tunnelling, when the flips of classical particles should fade away.
+619|And a last question. A cat falls with its back down, and its angular momentum is zero. Yet it lands on its feet! So what turned it?
+620|Its shape! It draws in one half and stretches the other, then it twists, so the small half turns more than the large one. Then it swaps the roles. It returns to its first shape, and it has turned. Like the arrow in Paris! We work it out in the next problems video.
+701|This is the whole board. It holds three ideas.
+702|First: three axes and three numbers. Their physical meaning: any crooked body spins like a box.
+703|Second: Euler's equations. Their physical meaning: the momentum arrow is fixed, and it is the body that turns around it.
+704|Third: the map of spinning. Its physical meaning: a peak, a valley, and a saddle. The flip starts at the saddle, and friction goes down to the valley.
+705|In the book of debts there are four: three bodies, light and its path, the stationary time of the clock, and the two worlds that agree. We paid nothing today, but we drew our first map.
+706|Answer from memory. Why does the Earth not flip?
+707|Because it spins about its largest axis. It is at the bottom of the valley, and any friction brings it back there.
+708|And a second question. What flips the nut, when nobody touches it?
+709|Its own spin. The light mass moves away from the axis, like the bead on the hoop, and crosses to the other end.
+710|Today's papers are two: the paper of Ashbaugh and two colleagues on the tennis racket that flips, and the paper of Wheatland and colleagues on the phone.
+711|The nut was free, and nobody pulled it. What if we put a spinning body on a table, and its weight pulls it down?
+712|This is the spinning top. It leans, its weight pulls it, and it does not fall! Instead it walks sideways. Why? This is the subject of Lecture 18. Until we meet again.
