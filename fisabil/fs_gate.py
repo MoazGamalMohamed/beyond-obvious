@@ -253,6 +253,9 @@ def dist(a, b):
     return float(D[n, m])
 
 
+# words whose every rendering in the bank is a mis-hearing (wrong or missing consonants): judged by spelling and the word
+# listeners only (cadence passed the same spoken word by ear, B31 Jan 2)
+BANK_DROP = {"السيراميك"}
 BANK_MISHEARD = {
     "وِعِشْرِين": [["w", "aa", "E", "$$", "ii", "m"], ["w", "a", "$", "t", "ii", "n"]],
     "مَحَدِّش": [["m", "a", "H", "a", "dd", "a", "t", "u"], ["w", "a", "H", "a", "dd", "i", "l"]],
@@ -353,6 +356,7 @@ class Native:
         # Dec 29: renderings that are the listener's mis-hearings of his recordings, not his reading (wrong or missing
         # consonants): «وعشرين» heard [w aa E $$ ii m] / [w a $ t ii n], «محدش» [.. dd a t u] / [w a H a dd i l],
         # one «تجربة» run on over a whole sentence. They failed every correct take as "unlike_moaz".
+        for w in [w for w in self.bank if HARAKAT.sub("", w) in BANK_DROP]: del self.bank[w]
         for w, bad in BANK_MISHEARD.items():
             if w in self.bank: self.bank[w] = [r for r in self.bank[w] if r not in bad]
         self.tab = {}

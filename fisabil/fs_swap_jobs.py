@@ -36,7 +36,7 @@ def commit(j, line):
     os.makedirs("swap_logs", exist_ok=True); open(log, "a", encoding="utf-8").write(line + "\n")
     msg = line.replace('"', "'").replace("`", "'").replace("$", "S").replace("\\", "/")
     sh = (f'git add --sparse "{j["base"]}" "{log}" && git commit -qm "FS swap: {msg}" && '
-          'for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase --autostash origin "$GITHUB_REF_NAME" && '
+          'for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase -X theirs --autostash origin "$GITHUB_REF_NAME" && '
           'git push -q origin "HEAD:$GITHUB_REF_NAME" && break; git rebase --abort 2>/dev/null; sleep $((i*5+RANDOM%7)); done')
     subprocess.run(["bash", "-c", sh])
 
