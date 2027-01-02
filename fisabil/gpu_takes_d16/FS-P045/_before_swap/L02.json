@@ -1,13 +1,17 @@
 {
  "k": 4,
- "path": "/tmp/takes/FS-P045/L02.c0.wav",
- "score": 1,
+ "score": 2,
  "ear_bad": [],
  "sound": [
   [
    "بِيِنْزِل",
    "not_like_moaz",
-   "said [b i y a n z ii l], he says [b i y a n z i l i] (distance 0.9)"
+   "said [b i n z i l], he says [b ii n z i l] (distance 0.8)"
+  ],
+  [
+   "بَس",
+   "vowel_rare",
+   "a heard i: 2% of his 671"
   ]
  ],
  "pauses": [],
@@ -21,46 +25,50 @@
   "زُورَك"
  ],
  "heard": {
-  "W": "بس بقى بينزل في زورك",
-  "E": "بس بقي بينزل في زورك",
-  "C": "بس بقى بينزل في زورك"
+  "W": "بس بقى بنزل في زورك",
+  "E": "بس بقي بنزل في زورك",
+  "C": "بس بقى بنزل في زورك"
  },
- "phones": "b a s b a < a b i y a n z ii l f ii z uu r a",
- "ipa": "b a s s b ʔ a b i j i n z i a l f iː z uː r a",
+ "phones": "b i s b i E a b i n z i l f ii z uu r a k",
+ "ipa": "m a s b eː b i n z e l f iː z uː r a k",
  "words": [
   [
    "بس",
    0.0,
-   0.26
+   0.22
   ],
   [
    "بقى",
-   0.26,
-   0.62
+   0.22,
+   0.5
   ],
   [
    "بينزل",
-   0.62,
-   1.14
+   0.5,
+   0.84
   ],
   [
    "في",
-   1.14,
-   1.3
+   0.84,
+   0.98
   ],
   [
    "زورك.",
-   1.3,
-   1.72
+   0.98,
+   1.46
   ]
  ],
  "say": "بس بقى بِيِنْزِل فِي زُورَك.",
- "i": 2,
  "text": "بس بقى بينزل في زورك.",
- "takes": 1,
- "sec": 49,
- "all_scores": [
-  1
- ],
- "model": "/tmp/m/merged860"
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-P045_L02_line/L02.c0.wav",
+   "say": "بس بقى بِيِنْزِل فِي زُورَك.",
+   "pace": 0.02
+  }
+ ]
 }
