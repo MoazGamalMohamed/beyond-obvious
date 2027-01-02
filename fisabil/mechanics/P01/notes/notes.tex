@@ -1,0 +1,278 @@
+% notes.tex: written solutions of problem session 1 of analytical mechanics (Lectures 1 to 3) (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، مسائل 1}}\fancyhead[L]{\small\textarabic{يوم في مدينة الملاهي}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\given}[1]{\par\smallskip\textbf{نعرف:} #1\par}\newcommand{\ask}[1]{\par\smallskip{\color{blue!45!black}\textbf{نريد:} #1}\par}\newcommand{\sol}{\par\smallskip\textbf{الحلّ.} }\newcommand{\test}[1]{\par\smallskip\textbf{الاختبار:} #1\par}\newcommand{\try}[1]{\par\smallskip\textbf{جرّبوا:} #1\par}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries يوم في مدينة الملاهي}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، مسائل محلولة 1: عشر مسائل على المحاضرات 1 و2 و3}\end{center}
+
+\section*{خريطة المسائل}
+كلّ مسألة تستعمل فكرة واحدة من المحاضرات الثلاث الأولى. والعمود الأخير يقول ماذا نتعلّم منها.
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.1cm}>{\raggedleft\arraybackslash}p{5.2cm}>{\raggedleft\arraybackslash}p{5.9cm}@{}}\toprule
+& المسألة & الفكرة & ماذا يبقى معنا\\\midrule
+1 & القفزة & مبدأ الفعل مباشرة & التخمين القريب يعطي فعلًا قريبًا جدًّا\\
+2 & ثابت بلانك & زيادة الفعل على مسار قريب & الكتلة تجعل المسار خطًّا رفيعًا\\
+3 & الزحلوقة & الدويريّ & القوّة عند القاع لا تتعلّق بالحجم\\
+4 & الخيمة & أقصر طريق على سطح & نختار إحداثيّات يصير فيها الطريق مستقيمًا\\
+5 & السراب & قانون سنل & المقدار المحفوظ يكفي\\
+6 & العدّ & درجات الحرّيّة & ما نعرفه مسبقًا ليس درجة حرّيّة\\
+7 & القطار & إحداثيّات تتسارع & التسارع مثل جاذبيّة مائلة\\
+8 & القرص & إحداثيّات تدور & حدّ كوريوليس\\
+9 & الأصغر أم لا؟ & متى يكون الفعل هو الأصغر & المسارات التي تلتقي من جديد\\
+10 & الأرجوحة & الزخم المعمّم & التضخيم البارامتريّ\\\bottomrule
+\end{tabular}\end{center}
+
+في الأمثلة كلّها $g=10\ \mathrm{m/s^2}$، ونهمل الاحتكاك والهواء. $T$ طاقة الحركة، و$U$ طاقة الوضع، و$L=T-U$ اللاغرانجيّ، و$S=\int L\,\dd t$ الفعل، والنقطة فوق الرمز مشتقّة بالنسبة إلى الزمن. ومعادلة أويلر ولاغرانج لإحداثيّ $q$:
+\begin{equation}\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q}=\frac{\partial L}{\partial q}.\label{eq:EL}\end{equation}
+بعد كلّ حلّ نذكر الاختبار: برنامج يبدأ من التعريف أو من قانون نيوتن، ولا يعرف القانون الذي يختبره.
+
+\section{قفزة في ثانية}
+\given{طفل كتلته $m=40\ \mathrm{kg}$ يقفز رأسيًّا ويبقى في الهواء $\tau=1\ \mathrm{s}$. ارتفاعه $y(t)$، وهو صفر في البداية والنهاية.}
+\ask{مساره، من الفعل وحده. ثمّ: كم يخطئ الفعل إذا خمّنّا شكلًا غير صحيح؟}
+\sol نختار شكلًا فيه عدد واحد مجهول $a$:
+\begin{equation}y=a\,t\,(\tau-t),\qquad \dot y=a\,(\tau-2t).\end{equation}
+نحسب الجزأين:
+\[\int_0^\tau\tfrac12 m\dot y^2\,\dd t=\tfrac12ma^2\int_0^\tau(\tau-2t)^2\dd t=\frac{m\tau^3}{6}\,a^2,\qquad \int_0^\tau mgy\,\dd t=mga\int_0^\tau t(\tau-t)\,\dd t=\frac{m\tau^3}{6}\,g\,a ,\]
+فيكون
+\begin{equation}S(a)=\frac{m\tau^3}{6}\left(a^2-g\,a\right).\label{eq:Sa}\end{equation}
+المشتقّة صفر عند $a=g/2$. إذن
+\[y=\tfrac12 g\,t(\tau-t),\qquad y_{\max}=\tfrac18 g\tau^2=1.25\ \mathrm{m},\qquad S_{0}=-\tfrac1{24}mg^2\tau^3=-167\ \mathrm{J\,s}.\]
+ومن $\ddot y=-2a=-g$ نرى أنّه السقوط الحرّ. فالشكل الذي اخترناه يحتوي المسار الحقيقيّ.
+
+والآن شكل غير صحيح: $y=b\sin(\pi t/\tau)$. نستعمل $\int_0^\tau\cos^2(\pi t/\tau)\,\dd t=\tau/2$ و$\int_0^\tau\sin(\pi t/\tau)\,\dd t=2\tau/\pi$:
+\begin{equation}S(b)=\frac{\pi^2m}{4\tau}\,b^2-\frac{2mg\tau}{\pi}\,b,\qquad b=\frac{4g\tau^2}{\pi^3}=1.29\ \mathrm{m},\qquad S=-\frac{4}{\pi^4}mg^2\tau^3=-164\ \mathrm{J\,s}.\end{equation}
+القمّة أعلى بثلاثة في المئة، أمّا الفعل فنسبته إلى الحقيقيّ $96/\pi^4=0.986$، أي أنّه أكبر بواحد ونصف في المئة فقط.
+\mean{حول المسار المستقرّ يتغيّر الفعل بقدر مربّع الانحراف، فخطأ صغير في الشكل يعطي خطأ أصغر بكثير في الفعل. هذا أساس طريقة التغيّرات (\en{variational method}): نخمّن شكلًا فيه أعداد قليلة ونختارها لنحصل على أصغر قيمة. وبها تُحسب طاقات الذرّات والجزيئات.}
+\fig{.52}{tramp}{(a) الفعل $S$ بدلالة العدد $a$: الخطّ من المعادلة \eqref{eq:Sa}، والنقاط مجموع على خطوات صغيرة. (b) المسار الحقيقيّ، وأفضل جيب، و39 ارتفاعًا حرًّا تركناها تتحرّك حتّى صار الفعل أصغر ما يمكن.}{fig:tramp}
+\test{برنامج يجمع $(\tfrac12m\dot y^2-mgy)\,\Delta t$ على خطوات، ويبحث عن أصغر قيمة: $a=5.00\ \mathrm{m/s^2}$. وإذا تركنا الارتفاعات حرّة بلا أيّ شكل رسمت القطع المكافئ نفسه (الشكل \ref{fig:tramp}).}
+\try{ضعوا $y=a\,t(\tau-t)\,(1+c\,t)$. ستجدون $a=g/2$ و$c=0$: العدد الزائد لا يحسّن شيئًا، لأنّ الشكل الأوّل صحيح.}
+
+\section{كم ينحرف الطفل؟}
+\given{مسار قريب من الحقيقيّ ينحرف عنه بسرعة ثابتة حتّى يبلغ البعد $d$ عند $\tau/2$، ثمّ يعود. ثابت بلانك $h=6.6\times10^{-34}\ \mathrm{J\,s}$.}
+\ask{قيمة $d$ التي يزيد عندها الفعل بمقدار $h$، أي التي يدور عندها سهم السعة دورة كاملة (المحاضرة 1).}
+\sol في المحاضرة الأولى برهنّا أنّ الزيادة في مجال جاذبيّة منتظم لا تحتوي $g$: إذا كان الانحراف $\eta(t)$ صفرًا عند الطرفين،
+\begin{equation}\Delta S=\int_0^\tau\tfrac12m\,\dot\eta^2\,\dd t .\end{equation}
+وهنا $|\dot\eta|=2d/\tau$ في كلّ لحظة، فيكون
+\begin{equation}\Delta S=\frac{2m\,d^2}{\tau}=h\qquad\Rightarrow\qquad d=\sqrt{\frac{h\,\tau}{2m}} .\label{eq:d}\end{equation}
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule $d$ & $m$ & \\\midrule $2.9\times10^{-18}\ \mathrm{m}$ & $40\ \mathrm{kg}$ & الطفل\\ $4.5\times10^{-4}\ \mathrm{m}$ & $1.7\times10^{-27}\ \mathrm{kg}$ & نيوترون\\ $1.9\times10^{-2}\ \mathrm{m}$ & $9.1\times10^{-31}\ \mathrm{kg}$ & إلكترون\\\bottomrule\end{tabular}\end{center}
+نصف قطر البروتون نحو $8\times10^{-16}\ \mathrm{m}$، فانحراف الطفل أصغر منه بنحو 300 مرّة.
+\mean{كلّ مسار داخل حزمة عرضها من مرتبة $d$ سهمه قريب من سهم المسار المستقرّ، فتتّفق الأسهم. خارجها تتلاشى. للطفل حزمة أرفع من أيّ قياس، فنسمّيها مسارًا. وللنيوترون حزمة نراها بالعين. القانون واحد، والكتلة هي الفرق. والزمن الأطول يجعل الحزمة أعرض، لأنّ $d\propto\sqrt\tau$.}
+\test{حسبنا الفعل بكسور تامّة، لأنّ التغيّر المطلوب أصغر من دقّة الأعداد العاديّة في الحاسوب، ثمّ بحثنا عن $d$ التي يساوي عندها التغيّر $h$.}
+\try{ذرّة صوديوم ($m=3.8\times10^{-26}\ \mathrm{kg}$) تطير عُشر ثانية. الجواب $d\approx3\times10^{-5}\ \mathrm{m}$.}
+
+\section{أسرع زحلوقة}
+\given{زحلوقة على شكل الدويريّ، ارتفاعها $4\ \mathrm{m}$، تبدأ رأسيّة وتنتهي أفقيّة. العمق $y$ نحو الأسفل، و$r$ نصف قطر العجلة التي ترسم المنحنى، و$\varphi$ زاوية دورانها (الشكل \ref{fig:slide}).}
+\ask{امتدادها نحو الجانب، وزمن النزول، والقوّة عند أدنى نقطة.}
+\sol من المحاضرة الثانية
+\begin{equation}x=r(\varphi-\sin\varphi),\qquad y=r(1-\cos\varphi),\qquad \dot\varphi=\sqrt{g/r}.\end{equation}
+أدنى نقطة عند $\varphi=\pi$، وعمقها $2r=4\ \mathrm{m}$. إذن $r=2\ \mathrm{m}$، والامتداد $\pi r=6.3\ \mathrm{m}$، والزمن $\pi\sqrt{r/g}=1.40\ \mathrm{s}$. وعلى مستقيم بين النقطتين نفسيهما طوله $D=7.4\ \mathrm{m}$ التسارع $g\cdot2r/D$، فالزمن $D\sqrt{2/(2rg)}=1.67\ \mathrm{s}$.
+\fig{.42}{sketch1}{الزحلوقة. نقطة على عجلة نصف قطرها $r$ تتدحرج تحت الخطّ العلويّ. في نصف دورة يتقدّم المركز $\pi r$، وتنزل النقطة $2r$.}{fig:slide}
+
+\textbf{القوّة.} قرب القاع نكتب $\varphi=\pi+\varepsilon$، و$\varepsilon$ صغيرة:
+\[x-\pi r=r(\varepsilon+\sin\varepsilon)\approx2r\varepsilon,\qquad 2r-y=r(1-\cos\varepsilon)\approx\tfrac12r\varepsilon^2=\frac{(x-\pi r)^2}{2\,(4r)} .\]
+وهذه دائرة نصف قطرها $4r$. ومن حفظ الطاقة $v^2=2g\cdot2r=4gr$. فالتسارع نحو الأعلى $v^2/4r=g$، والقوّة
+\begin{equation}N=mg+m\frac{v^2}{4r}=2\,mg .\end{equation}
+وعند أيّ نقطة قبل القاع تعطي الطريقة نفسها $N=2mg\sin(\varphi/2)$.
+\fig{.5}{slide}{القوّة $N$ التي تضغط بها الزحلوقة على الطفل، مقسومة على وزنه. النقاط من قانون نيوتن على منحنى من نقاط كثيرة، والخطّ من الصيغة.}{fig:force}
+\mean{$r$ اختفى من القوّة. إذا كبّرنا الزحلوقة كبر مربّع السرعة ونصف قطر الانحناء بالنسبة نفسها. كلّ زحاليق الدويريّ نسخ مكبّرة من واحدة: الطول يكبر مع $r$، والزمن مع $\sqrt r$، والقوّة لا تتغيّر.}
+\test{برنامج يحلّ قانون نيوتن لخرزة على المنحنى: $1.40\ \mathrm{s}$، والقوّة عند القاع $2.00$ وزن، والسرعة $8.9\ \mathrm{m/s}$.}
+\try{برهنوا الصيغة $N=2mg\sin(\varphi/2)$. يساعدكم أنّ نصف قطر الانحناء عند $\varphi$ هو $4r\sin(\varphi/2)$، وأنّ المماسّ يصنع مع الخطّ الرأسيّ زاوية $\varphi/2$.}
+
+\section{حبل على الخيمة}
+\given{خيمة مخروطيّة ملساء. طرفا الحبل على بعد $\ell=4\ \mathrm{m}$ من القمّة على القماش، وفي جهتين متقابلتين، والعرض بينهما $4\ \mathrm{m}$. إذن جيب نصف زاوية المخروط $\sin\beta=2/4=\tfrac12$.}
+\ask{شكل الحبل المشدود وطوله.}
+\sol الحبل المشدود يأخذ أقصر طريق. فوق القمّة $2\ell=8\ \mathrm{m}$. وعلى الدائرة الأفقيّة نصف محيط نصف قطره $\ell\sin\beta$، أي $\pi\ell\sin\beta=6.3\ \mathrm{m}$.
+
+نقصّ القماش ونفرده. الفرد لا يغيّر أيّ طول على السطح، فأقصر طريق على المخروط هو أقصر طريق على القماش المفرود، أي خطّ مستقيم (الشكل \ref{fig:tent}). محيط الدائرة على بعد $\ell$ من القمّة هو $2\pi\ell\sin\beta$، فزاوية القماش كلّه $2\pi\sin\beta$، والزاوية بين الطرفين نصفها:
+\begin{equation}\pi\sin\beta=90^\circ,\qquad D=2\ell\sin\!\left(\tfrac{\pi}{2}\sin\beta\right)=4\sqrt2=5.7\ \mathrm{m}.\label{eq:tent}\end{equation}
+وأقرب نقطة إلى القمّة على بعد $\ell\cos\!\left(\tfrac\pi2\sin\beta\right)=2.8\ \mathrm{m}$.
+\fig{.72}{sketch2}{(a) الحبل على الخيمة. (b) القماش المفرود نصف قرص، والحبل عليه خطّ مستقيم طوله $D$، والزاوية بين الطرفين $\pi\sin\beta$.}{fig:tent}
+
+هل يمرّ الحبل فوق القمّة إذا كانت الخيمة أقلّ انحدارًا؟ لا. ما دام $\sin\beta<1$ بقيت الزاوية $\pi\sin\beta$ أقلّ من $180^\circ$، والوتر لا يمرّ بالمركز. ولا يمرّ به إلّا على أرض مستوية.
+\mean{غيّرنا الإحداثيّات ولم نغيّر الطول. المعادلة نفسها صعبة بإحداثيّات المخروط، وجوابها خطّ مستقيم في الإحداثيّات المناسبة. وأقصر الطرق على سطح اسمها الخطوط الجيوديسيّة (\en{geodesics}).}
+\test{سلسلة من 79 نقطة حرّة على المخروط تتحرّك حتّى يتوقّف الطول عن النقصان: $5.66\ \mathrm{m}$.}
+\try{احسبوا الطريق من معادلة أويلر ولاغرانج. على المخروط $\dd D^2=\dd s^2+s^2\sin^2\!\beta\,\dd\phi^2$، و$s$ البعد عن القمّة و$\phi$ زاوية الدوران حول المحور. الدالّة لا تحتوي $\phi$، فاستعملوا صيغة بلترامي من المحاضرة الثانية. الجواب $s\cos[(\phi-\phi_0)\sin\beta]=s_{\min}$، وهو خطّ مستقيم على القماش.}
+
+\section{الماء الذي يبتعد}
+\given{حرارة الهواء عند الطريق $50\,^\circ\mathrm{C}$، وعند العين $20\,^\circ\mathrm{C}$، وارتفاع العين $1.6\ \mathrm{m}$.}
+\ask{بُعد أوّل الماء الذي نراه.}
+\sol الفرق بين معامل انكسار الهواء والواحد يتناسب مع كثافته، فهو عند الضغط الثابت يتناسب مع $1/T_{\mathrm{air}}$، و$T_{\mathrm{air}}$ حرارة الهواء بالكلفن. عند $20\,^\circ\mathrm{C}$ قيمته $2.7\times10^{-4}$، فيكون فرق السرعة النسبيّ
+\begin{equation}\frac{\Delta v}{v}=2.7\times10^{-4}\left(1-\frac{293}{323}\right)=2.5\times10^{-5}.\end{equation}
+في طبقات أفقيّة يبقى $\sin\theta/v$ ثابتًا على الشعاع (المحاضرة 2)، و$\theta$ من الخطّ الرأسيّ. الشعاع الذي يلمس الطريق بالكاد يصير أفقيًّا عنده، أي $\sin\theta=1$. نسمّي زاويته تحت الأفق عند العين $\alpha$، فيكون $\sin\theta=\cos\alpha$:
+\begin{equation}\frac{\cos\alpha}{v_{20}}=\frac{1}{v_{50}}\qquad\Rightarrow\qquad 1-\tfrac12\alpha^2\approx1-\frac{\Delta v}{v}\qquad\Rightarrow\qquad\alpha=\sqrt{\frac{2\,\Delta v}{v}}=7\times10^{-3}=0.4^\circ .\label{eq:alpha}\end{equation}
+الأشعّة الأكثر انحدارًا تصل إلى الطريق، والأقلّ انحدارًا ترتفع من جديد. فأوّل الماء على بعد $1.6/\alpha\approx225\ \mathrm{m}$.
+\fig{.52}{road}{شعاع يأتي من السماء ويصل إلى العين من جهة الأرض، محسوب من معادلة الشعاع. الطبقة الساخنة سمكها بضعة سنتيمترات، لذلك يسير الشعاع مستقيمًا تقريبًا حتّى يقترب من الطريق. المقياس الرأسيّ مكبّر كثيرًا.}{fig:road}
+\mean{الذي نراه ضوء السماء، واسمه السراب (\en{mirage}). والجذر هو سبب وضوحه: تغيّر من رتبة $10^{-5}$ يعطي زاوية من رتبة $10^{-2}$. و$\alpha$ لا تتعلّق بمكاننا، فالماء يبتعد كلّما اقتربنا ويبقى البعد نفسه.}
+\test{حللنا معادلة الشعاع $\dfrac{\dd}{\dd s}\!\left(n\,\dfrac{\dd\mathbf r}{\dd s}\right)=\nabla n$ خطوة خطوة في هواء تهبط حرارته مع الارتفاع، وبحثنا عن أكبر زاوية يعود معها الشعاع إلى الأعلى: $7.1\times10^{-3}$ راديان و$225\ \mathrm{m}$ (الشكل \ref{fig:road}).}
+\try{من أيّ بعد يرى الماء طفل عينه على ارتفاع $1\ \mathrm{m}$؟ الجواب $140\ \mathrm{m}$.}
+
+\section{كم عددًا يكفي؟}
+\ask{عدد درجات الحرّيّة: (أ) سيّارة تصادم على أرض مستوية. (ب) عجلة كبيرة فيها 8 مقصورات، وكلّ مقصورة تتأرجح من مفصلها. (ج) العجلة نفسها ومحرّكها يديرها بسرعة ثابتة. (د) أرجوحة تقف عليها طفلة وتجلس كما تريد.}
+\sol (أ) عددان لموضع المركز وزاوية للاتّجاه: 3. (ب) زاوية للعجلة، وزاوية لكلّ مقصورة: 9. (ج) 8، لأنّ زاوية العجلة معروفة في كلّ لحظة: $\Omega t$. (د) 1، لأنّ البعد $r(t)$ تحدّده الطفلة، فهو معطى مثل دوران المحرّك.
+\mean{الإحداثيّات المعمّمة هي ما لا نعرفه بعد. أمّا ما يتغيّر بطريقة معروفة فيدخل في اللاغرانجيّ دالّة معطاة في الزمن، مثل $a t$ في القطار و$r(t)$ في الأرجوحة. ولا نكتب له معادلة أويلر ولاغرانج. والنتيجة أنّ الطاقة قد لا تبقى ثابتة، لأنّ المحرّك والعضلات تعطي طاقة وتأخذها.}
+\test{برنامج يضع القيود على نقاط كثيرة ويحسب عدد القيود المستقلّة من رتبة مصفوفة مشتقّاتها: 3 للسيّارة و9 للعجلة.}
+\try{كم درجة حرّيّة لدرّاجة على أرض مستوية، إذا بقي الإطاران عموديّين على الأرض؟ نعود إليها في المحاضرة 5: فيها قيود على السرعة، لا على الموضع.}
+
+\section{قطار ينطلق}
+\given{قطار يبدأ من السكون بتسارع $a=10\ \mathrm{m/s^2}$، ومصباح كتلته $m$ يتدلّى من سقفه بسلك طوله $\ell=0.5\ \mathrm{m}$. الزاوية $\theta$ من الخطّ الرأسيّ، موجبة نحو الأمام.}
+\ask{زاوية الاستقرار، وزمن دورة الاهتزاز الصغير حولها.}
+\sol موضع المصباح بالنسبة إلى الأرض
+\[x=\tfrac12at^2+\ell\sin\theta,\qquad y=-\ell\cos\theta,\qquad\dot x=at+\ell\dot\theta\cos\theta,\qquad\dot y=\ell\dot\theta\sin\theta .\]
+\begin{equation}L=\tfrac12m\left[a^2t^2+2at\,\ell\dot\theta\cos\theta+\ell^2\dot\theta^2\right]+mg\ell\cos\theta .\end{equation}
+الآن معادلة أويلر ولاغرانج:
+\[\frac{\dd}{\dd t}\left(mat\,\ell\cos\theta+m\ell^2\dot\theta\right)=ma\ell\cos\theta-mat\,\ell\dot\theta\sin\theta+m\ell^2\ddot\theta,\qquad\frac{\partial L}{\partial\theta}=-mat\,\ell\dot\theta\sin\theta-mg\ell\sin\theta .\]
+الحدّ الذي فيه $t$ يختفي من الطرفين، ويبقى
+\begin{equation}\ell\,\ddot\theta=-g\sin\theta-a\cos\theta .\label{eq:train}\end{equation}
+عند الاستقرار $\tan\theta_0=-a/g=-1$، أي $\theta_0=-45^\circ$ إلى الخلف. ونكتب الطرف الأيمن حدًّا واحدًا، مع $g'=\sqrt{g^2+a^2}$ و$\cos\theta_0=g/g'$ و$\sin\theta_0=-a/g'$:
+\begin{equation}\ell\,\ddot\theta=-g'\sin(\theta-\theta_0),\qquad g'=14\ \mathrm{m/s^2}.\end{equation}
+هذا بندول عاديّ في جاذبيّة $g'$ مائلة إلى الخلف (الشكل \ref{fig:train}). زمن دورته $2\pi\sqrt{\ell/g'}=1.2\ \mathrm{s}$، وفي القطار الواقف $2\pi\sqrt{\ell/g}=1.4\ \mathrm{s}$.
+\fig{.6}{sketch3}{(a) المصباح في القطار. (b) الجاذبيّة $g$ والحدّ الذي يضيفه تسارع القطار $a$ يجتمعان في جاذبيّة واحدة $g'$.}{fig:train}
+
+\textbf{بالون الهيليوم.} يميل إلى الأمام. البالون يرتفع عكس الجاذبيّة لأنّ الهواء حوله أثقل منه. والجاذبيّة داخل القطار نحو الأسفل والخلف، فعكسها نحو الأعلى والأمام. وبكلام آخر: الهواء يتجمّع قليلًا في الخلف، فيدفع البالون إلى الأمام.
+\mean{من يجلس في قطار مغلق لا يفرّق بين تسارع وجاذبيّة مائلة. رأينا ذلك في المصعد في المحاضرة الثالثة. وهو مبدأ التكافؤ الذي بدأ منه أينشتاين النسبيّة العامّة.}
+\test{قانون نيوتن فوق الأرض مع سلك من نابض قاسٍ: $-45.0^\circ$ و$1.18\ \mathrm{s}$.}
+\try{الطائرة عند الإقلاع تسارعها نحو $2.5\ \mathrm{m/s^2}$. بأيّ زاوية يميل خيط نمسكه بيدنا؟ الجواب $14^\circ$. وهكذا نقيس تسارع الطائرة بخيط ومنقلة.}
+
+\section{قرص يدور}
+\given{قرص نصف قطره $4\ \mathrm{m}$ يدور بسرعة زاويّة $\Omega=1\ \mathrm{rad/s}$ عكس عقارب الساعة. ندحرج من المركز كرة بسرعة $v=4\ \mathrm{m/s}$ نحو صديق يجلس على الحافّة.}
+\ask{أين تصل الكرة؟ وما معادلة حركتها بمحورين $X$ و$Y$ مرسومين على القرص؟}
+\sol لا توجد قوّة أفقيّة، فالكرة تسير فوق الأرض في خطّ مستقيم وتصل إلى الحافّة بعد ثانية. في هذه الثانية دار الصديق راديانًا واحدًا، أي $4\ \mathrm{m}$ على الحافّة. الكرة تخطئه (الشكل \ref{fig:disc}).
+
+نكتب السرعة فوق الأرض على امتداد المحورين الدائرين. سرعة الكرة على القرص $(\dot X,\dot Y)$، وسرعة القرص تحتها $(-\Omega Y,\Omega X)$:
+\begin{equation}L=T=\tfrac12m\left[(\dot X-\Omega Y)^2+(\dot Y+\Omega X)^2\right].\label{eq:disc}\end{equation}
+ثمّ
+\[\frac{\dd}{\dd t}\,m(\dot X-\Omega Y)=m\,\Omega\,(\dot Y+\Omega X),\qquad\frac{\dd}{\dd t}\,m(\dot Y+\Omega X)=-m\,\Omega\,(\dot X-\Omega Y),\]
+فيخرج
+\begin{equation}\ddot X=2\,\Omega\,\dot Y+\Omega^2X,\qquad\ddot Y=-\,2\,\Omega\,\dot X+\Omega^2Y .\label{eq:cor}\end{equation}
+الحدّ $\Omega^2X$ هو الحدّ الطارد المركزيّ. والحدّ $2\Omega\dot Y$ هو حدّ كوريوليس (\en{Coriolis term}): لا يظهر إلّا إذا تحرّكت الكرة على القرص، واتّجاهه عموديّ على سرعتها.
+
+\textbf{لماذا العدد 2؟} واحد يأتي من $\frac{\dd}{\dd t}(-\Omega Y)$: الكرة تنتقل إلى مكان سرعة القرص فيه مختلفة. والثاني من $\partial L/\partial X$: المحوران يدوران، فيتغيّر اتّجاه السرعة بالنسبة إليهما. وفي \eqref{eq:cor} نرى المساهمتين في السطر الذي قبلها: كلّ واحدة منهما $\Omega\dot Y$.
+\fig{.72}{sketch4}{(a) من فوق الأرض: الكرة في خطّ مستقيم، والصديق (الأخضر) يدور. (b) من القرص: الصديق ساكن، ومسار الكرة منحنٍ نحو اليمين. السهم تسارع كوريوليس عند البداية.}{fig:disc}
+\mean{لا توجد قوّة جديدة. الحدّان نتيجة قياس خطّ مستقيم بمحورين يدوران. والأرض نفسها تدور، فالهواء الذي يجري نحو مركز منخفض جوّيّ ينحرف نحو الجانب، فتلفّ رياح الأعاصير حول مركزها. نحسب ذلك في المحاضرة 16.}
+\test{نكتب الخطّ المستقيم كما يُرى من القرص: $X=vt\cos\Omega t$ و$Y=-vt\sin\Omega t$، ونأخذ فروقًا عدديّة. عند البداية يظهر تسارع جانبيّ $8.00\ \mathrm{m/s^2}$، وهو $2\Omega v$.}
+\try{تأكّدوا بالتعويض أنّ $X=vt\cos\Omega t$ و$Y=-vt\sin\Omega t$ يحقّقان \eqref{eq:cor} في كلّ لحظة.}
+
+\section{متى يكون الفعل هو الأصغر؟}
+\given{أرجوحة طولها $\ell=2.5\ \mathrm{m}$ تتأرجح بزاوية صغيرة. نراقبها $\tau=1\ \mathrm{s}$، ثمّ $\tau=3\ \mathrm{s}$.}
+\ask{في أيّ الحالتين يكون الفعل على المسار الحقيقيّ هو الأصغر؟ ولماذا لم يظهر السؤال في القفزة؟}
+\sol عند الزوايا الصغيرة $\cos\theta\approx1-\tfrac12\theta^2$، فاللاغرانجيّ مثل لاغرانجيّ النابض. نضيف إلى المسار الحقيقيّ انحرافًا $\varepsilon\sin(\pi t/\tau)$. الحدود من الدرجة الأولى تختفي لأنّ المسار مستقرّ، ويبقى
+\begin{equation}\Delta S=\tfrac12m\ell^2\varepsilon^2\int_0^\tau\left[\frac{\pi^2}{\tau^2}\cos^2\frac{\pi t}{\tau}-\frac g\ell\sin^2\frac{\pi t}{\tau}\right]\dd t=\tfrac14m\ell^2\tau\left(\frac{\pi^2}{\tau^2}-\frac g\ell\right)\varepsilon^2 .\label{eq:second}\end{equation}
+الإشارة موجبة ما دام
+\begin{equation}\tau<\pi\sqrt{\ell/g}=1.6\ \mathrm{s},\end{equation}
+أي أقلّ من نصف زمن الدورة. فعند $\tau=1\ \mathrm{s}$ كلّ انحراف يزيد الفعل: هو الأصغر. (الانحرافات الأخرى $\sin(k\pi t/\tau)$ تضع $k^2\pi^2$ مكان $\pi^2$، فهي أكثر إيجابيّة.) وعند $\tau=3\ \mathrm{s}$ الانحراف الأوّل ينقص الفعل، والانحراف الثاني يزيده. فالفعل مستقرّ، لكنّه ليس الأصغر ولا الأكبر، مثل سرج الجبل.
+\fig{.52}{least}{تغيّر الفعل مقسومًا على الكتلة، حين نضيف الانحراف $\varepsilon\sin(\pi t/\tau)$. الخطوط من المعادلة \eqref{eq:second}، والنقاط مجموع على خطوات صغيرة حول حركة محسوبة بلا تقريب الزوايا الصغيرة.}{fig:least}
+\mean{اتركوا من القاع أراجيح كثيرة في لحظة واحدة بسرعات مختلفة. بعد نصف دورة تلتقي كلّها في القاع، لأنّ زمن الدورة لا يتعلّق بالسعة ما دامت صغيرة. فبين النقطتين مسارات حقيقيّة كثيرة، ولها الفعل نفسه. وعند هذه النقطة ينتهي امتياز كلّ منها. يسمّيها الرياضيّون النقطة المترافقة (\en{conjugate point}). أمّا الكرات التي تُرمى في لحظة واحدة بسرعات $v_1$ و$v_2$ فالبعد بينها $(v_1-v_2)\,t$، ولا يعود إلى الصفر أبدًا. لذلك فعل القفزة هو الأصغر دائمًا.}
+\test{حركة محسوبة من $\ddot\theta=-(g/\ell)\sin\theta$ والفعل مجموع على خطوات: عند $\varepsilon=0.1$ يتغيّر $S/m$ بمقدار $+0.092$ في الحالة الأولى و$-0.136$ في الثانية، كما تقول \eqref{eq:second}.}
+\try{كرة أرضيّة ونقطتان على خطّ الاستواء. متى يتوقّف خطّ الاستواء عن أن يكون أقصر طريق بينهما؟ الجواب: بعد نصف الدائرة، حيث تلتقي خطوط الطول كلّها. الفكرة نفسها.}
+
+\section{أرجوحة بلا دافع}
+\given{طفلة تقف بسرعة كلّما مرّت الأرجوحة بالقاع، وتجلس عند أعلى نقطة. بُعد مركز كتلتها عن المحور $r_1=2.5\ \mathrm{m}$ وهي جالسة، و$r_2=2.25\ \mathrm{m}$ وهي واقفة. البداية $\theta_0=10^\circ$.}
+\ask{كم تكبر الأرجوحة في كلّ نصف دورة؟ ومن أين الطاقة؟}
+\sol $r(t)$ معطى (المسألة 6)، فالإحداثيّ الوحيد $\theta$:
+\begin{equation}L=\tfrac12m\left(\dot r^2+r^2\dot\theta^2\right)+mgr\cos\theta,\qquad p=\frac{\partial L}{\partial\dot\theta}=mr^2\dot\theta,\qquad\dot p=-mgr\sin\theta .\label{eq:p}\end{equation}
+\textbf{1. عند القاع.} $\theta=0$، فالعزم صفر. والوقوف سريع، فلا يتغيّر الزخم الزاويّ $p$ في أثنائه. وطاقة الحركة $T=p^2/2mr^2$، إذن
+\begin{equation}r_1^2\,\dot\theta_1=r_2^2\,\dot\theta_2,\qquad\frac{T_2}{T_1}=\left(\frac{r_1}{r_2}\right)^2 .\end{equation}
+\textbf{2. بين القاع والقمّة} $r$ ثابت، فالطاقة محفوظة. قبل القاع: $T_1=mgr_1(1-\cos\theta_n)$. وبعده: $T_2=mgr_2(1-\cos\theta_{n+1})$.
+
+\textbf{3. عند أعلى نقطة} السرعة صفر. الجلوس على امتداد الحبل لا يغيّر $\theta$.
+
+من الثلاثة:
+\begin{equation}1-\cos\theta_{n+1}=\left(\frac{r_1}{r_2}\right)^3\left(1-\cos\theta_n\right)=1.37\,\left(1-\cos\theta_n\right).\label{eq:cube}\end{equation}
+مربّع يأتي من طاقة الحركة، والقوّة الثالثة لأنّ الارتفاع نفسه يعطي زاوية أكبر حين يكون الحبل أقصر.
+\fig{.34}{sketch5}{نصف دورة واحد: نزول على بعد $r_1$، ثمّ وقوف عند القاع، ثمّ صعود على بعد $r_2$، ثمّ جلوس عند أعلى نقطة.}{fig:cycle}
+
+\textbf{الطاقة.} القوّة التي ترفع الطفلة عند القاع أكبر من وزنها، لأنّها تحمل الحدّ الطارد المركزيّ أيضًا. فالشغل
+\[W_{\text{\scriptsize\textarabic{القاع}}}=\int_{r_2}^{r_1}\left(mg+\frac{p^2}{mr^3}\right)\dd r=mg(r_1-r_2)+(T_2-T_1).\]
+وعند أعلى نقطة تستعيد $mg\cos\theta_{n+1}(r_1-r_2)$ فقط. والفرق موجب دائمًا:
+\begin{equation}W=(T_2-T_1)+mg(r_1-r_2)(1-\cos\theta_{n+1}).\end{equation}
+وإذا عوّضنا فيه \eqref{eq:cube} وجدناه يساوي زيادة طاقة الأرجوحة $mgr_1(\cos\theta_n-\cos\theta_{n+1})$ بالضبط.
+\fig{.52}{swing}{(a) الزاوية مع الزمن من قانون نيوتن مع حبل يتغيّر طوله. (b) $1-\cos\theta_n$ بعد $n$ نصف دورة على مقياس لوغاريتميّ: النقاط من البرنامج والخطّ من المعادلة \eqref{eq:cube}.}{fig:swing}
+\mean{الطاقة تدخل لأنّ الطفلة تشدّ حين يكون الشدّ أصعب، وتُرخي حين يكون أسهل. وإذا كانت الأرجوحة ساكنة تمامًا لم ينفع شيء، لأنّ أيّ عدد مضروب في صفر يساوي صفرًا. لا بدّ من دفعة أولى. واسم هذه الطريقة التضخيم البارامتريّ (\en{parametric amplification}): نغيّر صفة من صفات النظام، هنا الطول، في الوقت المناسب، ولا ندفعه. وبها تعمل مضخّمات الإشارات الضعيفة التي تقرأ الكيوبتات فائقة التوصيل.}
+
+\textbf{تجربة حقيقيّة.} في كاتدرائيّة سانتياغو دي كومبوستيلا مبخرة كبيرة معلّقة بحبل. يشدّ الرجال الحبل عند القاع ويُرخونه عند القمّة، فتبلغ $82^\circ$ بعد 17 دورة في نحو $80\ \mathrm{s}$ \cite{sanmartin1984}.
+\test{برنامج لا يعرف إلّا قانون نيوتن وحبلًا من نابض قاسٍ يتغيّر طوله في $0.06\ \mathrm{s}$: تكبر الزاوية من $10^\circ$ إلى $70^\circ$ في 12 نصف دورة، أي نحو $19\ \mathrm{s}$. والعامل في كلّ مرّة بين $1.36$ و$1.37$، أقلّ قليلًا من الصيغة لأنّ الوقوف يستغرق وقتًا.}
+\try{ماذا يحدث إذا عكست الطفلة الترتيب، فجلست عند القاع ووقفت عند أعلى نقطة؟ العامل يصير $(r_2/r_1)^3=0.73$، فتهدأ الأرجوحة. وهكذا نوقف أرجوحة بلا أن تلمس أقدامنا الأرض.}
+
+\section*{حسابنا وحساب الحاسوب}
+\begin{center}\small\begin{tabular}{@{}rllll@{}}\toprule & & الصيغة & حسابنا & البرنامج\\\midrule
+1 & قمّة القفزة & $g\tau^2/8$ & $1.25\ \mathrm m$ & $1.25\ \mathrm m$\\
+2 & انحراف الطفل & $\sqrt{h\tau/2m}$ & $2.9\times10^{-18}\ \mathrm m$ & $2.9\times10^{-18}\ \mathrm m$\\
+3 & زمن الزحلوقة & $\pi\sqrt{r/g}$ & $1.40\ \mathrm s$ & $1.40\ \mathrm s$\\
+4 & طول الحبل & $2\ell\sin(\tfrac\pi2\sin\beta)$ & $5.66\ \mathrm m$ & $5.66\ \mathrm m$\\
+5 & بُعد السراب & $1.6/\sqrt{2\Delta v/v}$ & $225\ \mathrm m$ & $225\ \mathrm m$\\
+6 & درجات العجلة & $1+8$ & $9$ & $9$\\
+7 & دورة المصباح & $2\pi\sqrt{\ell/g'}$ & $1.18\ \mathrm s$ & $1.18\ \mathrm s$\\
+8 & خطأ الكرة & $\Omega\,v\,t^2$ & $4.0\ \mathrm m$ & $4.0\ \mathrm m$\\
+9 & زيادة $S/m$ عند $\tau=1\ \mathrm s$ & المعادلة \eqref{eq:second} & $0.092$ & $0.092$\\
+10 & نموّ الأرجوحة & $(r_1/r_2)^3$ & $1.37$ & $1.37$\\\bottomrule
+\end{tabular}\end{center}
+
+\section*{تشغيل البرامج}
+\en{\texttt{python run\_all.py out}} يعيد كلّ الأرقام والأشكال وهذا الملفّ من البداية. والاختبارات العشرة كلّها في الملفّ \en{\texttt{sim/park.py}}، وكلّ اختبار قطعة مستقلّة فيها أعداد المسألة في أوّلها.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+فعل & \en{action} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+طاقة الحركة & \en{kinetic energy} & الخطيب\\
+طاقة الوضع & \en{potential energy} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+شغل & \en{work} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+نيوترون & \en{neutron} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+ثابت بلانك & \en{Planck constant} & المعجم الكهرتقنيّ الدوليّ\\
+مسار & \en{path} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+معادلة أويلر ولاغرانج & \en{Euler-Lagrange equation} & قريب منه: معادلة أويلر-لاغرانج (دمشق، رياضيّات)\\
+مشتقّة & \en{derivative} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+تسارع & \en{acceleration} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+لاغرانجيّ & \en{Lagrangian} & العلم والتكنولوجيا، ج 2\\
+الدويريّ & \en{cycloid} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+درجات الحرّيّة & \en{degrees of freedom} & ألكسو، فيزياء\\
+الزخم المعمّم & \en{generalized momentum} & قريب منه: اندفاع معمَّم (دمشق، فيزياء)\\
+الزخم الزاويّ & \en{angular momentum} & ألكسو، رياضيّات؛ العراق، رياضيّات\\
+الحدّ الطارد المركزيّ & \en{centrifugal term} & قريب منه: قوة طاردة مركزية (دمشق، فيزياء)\\
+حدّ كوريوليس & \en{Coriolis term} & قريب منه: قوة كوريوليس (دمشق، فيزياء)\\
+الترامبولين & \en{trampoline} & من الأبحاث\\
+طريقة التغيّرات & \en{variational method} & دمشق، فيزياء\\
+الخطّ الجيوديسيّ & \en{geodesic} & قريب منه: خط جيوديزي (دمشق، فيزياء)\\
+السراب & \en{mirage} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+التضخيم البارامتريّ & \en{parametric amplification} & قريب منه: مُضخِّم بارامِتري (الخطيب)\\
+النقطة المترافقة & \en{conjugate point} & قريب منه: نقطتان مترافقتان (دمشق، فيزياء)\\
+مخروط & \en{cone} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{sanmartin1984} J. R. Sanmart\'in, \emph{O Botafumeiro: Parametric pumping in the Middle Ages}, \href{https://doi.org/10.1119/1.13798}{Am. J. Phys. 52, 937 (1984)}.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002).
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976).
+\bibitem{taylor} J. R. Taylor, \emph{Classical Mechanics}, University Science Books (2005).
+\end{thebibliography}\end{english}\endgroup
+\end{document}

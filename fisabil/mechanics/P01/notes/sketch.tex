@@ -1,0 +1,37 @@
+% sketch.tex: the drawings of the written solutions (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{7A4FB5}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+\newcommand{\pivot}[1]{\draw ($#1+(-.5,0)$) -- ($#1+(.5,0)$); \foreach \i in {-4,...,4} \draw[line width=.5pt] ($#1+(\i*.11,0)$) -- ($#1+(\i*.11+.1,.13)$);}
+\begin{document}
+% 1 the slide: cycloid, and its arc at the bottom
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[dashed,K!60] (0,0) -- (4.6,0); \draw[line width=1.5pt,B] plot[domain=0:180,samples=90] ({1.25*(\x*pi/180-sin(\x))},{-1.25*(1-cos(\x))});
+\draw[K!60] (1.963,-1.25) circle (1.25); \fill (1.963,-1.25) circle (1.5pt); \draw[G] (1.963,-1.25) -- (.713,-1.25) node[pos=.45,above] {$r$}; \fill[O] (.713,-1.25) circle (3pt); \draw[G] (1.963,-1.25) -- (1.963,0); \node[G] at (1.62,-.72) {$\varphi$};
+\draw[<->] (4.25,0) -- (4.25,-2.5) node[midway,right] {$2r$}; \draw[<->] (0,-2.85) -- (3.927,-2.85) node[midway,below] {$\pi r$}; \fill[O] (3.927,-2.5) circle (3.5pt);
+\end{tikzpicture}
+% 2 the tent and its cloth
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node at (-1.9,.1) {(a)}; \coordinate (S) at (0,0); \draw[line width=1.3pt] (S) -- (-1.5,-2.598) (S) -- (1.5,-2.598); \draw (-1.5,-2.598) arc[start angle=180,end angle=360,x radius=1.5,y radius=.32]; \draw[dashed,K!60] (-1.5,-2.598) arc[start angle=180,end angle=0,x radius=1.5,y radius=.32];
+\draw[O,line width=1.4pt] plot[domain=0:180,samples=60] ({-3*.7071/cos(45-\x/2)*.5*cos(\x)},{-3*.7071/cos(45-\x/2)*.866-.107*3*.7071/cos(45-\x/2)*sin(\x)}); \node[above left=-1pt] at (-.75,-1.2) {$\ell$}; \fill (S) circle (1.6pt); \fill[O] (-1.5,-2.598) circle (3pt) (1.5,-2.598) circle (3pt);
+\begin{scope}[shift={(5.6,0)}] \node at (-2.9,.35) {(b)}; \draw[line width=1.3pt,fill=B!7] (-3,0) arc[start angle=180,end angle=360,radius=3] -- cycle; \coordinate (P) at (-135:3); \coordinate (Q) at (-45:3); \draw (0,0) -- (P) node[midway,above left=-1pt] {$\ell$} (0,0) -- (Q) node[midway,above right=-1pt] {$\ell$}; \draw[O,line width=1.5pt] (P) -- (Q) node[midway,below] {$D$}; \draw[G] (-135:.6) arc[start angle=-135,end angle=-45,radius=.6]; \node[G] at (0,-.92) {$\pi\sin\beta$}; \fill[O] (P) circle (3pt) (Q) circle (3pt); \fill (0,0) circle (1.6pt); \end{scope}
+\end{tikzpicture}
+% 3 the lamp in the train
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node at (-3.1,.3) {(a)}; \coordinate (O) at (0,0); \coordinate (A) at (-135:2.7); \pivot{(O)} \draw[dashed,K!60] (O) -- (0,-2.6); \draw[line width=1.5pt] (O) -- (A) node[midway,above left=-1pt] {$\ell$}; \draw[G] (0,-.9) arc[start angle=-90,end angle=-135,radius=.9]; \node[G] at (-112:1.2) {$\theta$}; \fill[O] (A) circle (4pt); \draw[->,B,line width=1.4pt] (.9,.55) -- (2.3,.55) node[midway,above] {$a$};
+\begin{scope}[shift={(5.2,-.5)}] \node at (-2.4,.8) {(b)}; \coordinate (C) at (0,0); \draw[->,P,line width=1.3pt] (C) -- (0,-1.9) node[midway,right] {$g$}; \draw[->,B,line width=1.3pt] (C) -- (-1.9,0) node[midway,above] {$a$}; \draw[dashed,K!50] (0,-1.9) -- (-1.9,-1.9) -- (-1.9,0); \draw[->,O,line width=1.6pt] (C) -- (-1.9,-1.9) node[pos=.55,below right=-1pt] {$g'$}; \end{scope}
+\end{tikzpicture}
+% 4 the disc: seen from the ground, seen from the disc
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node at (-1.9,1.9) {(a)}; \draw[fill=B!6] (0,0) circle (1.9); \draw[->,O,line width=1.4pt] (0,0) -- (1.9,0) node[midway,below] {$vt$}; \draw[G,line width=1.2pt,->] (2.1,0) arc[start angle=0,end angle=57.3,radius=2.1]; \node[G] at (28:2.45) {$\Omega t$}; \fill[G] (57.3:1.9) circle (3pt); \fill[O] (1.9,0) circle (3pt);
+\begin{scope}[shift={(6,0)}] \node at (-1.9,1.9) {(b)}; \draw[fill=B!6] (0,0) circle (1.9); \draw[->] (0,0) -- (2.5,0) node[right] {$X$}; \draw[->] (0,0) -- (0,2.4) node[above] {$Y$}; \draw[O,line width=1.5pt] plot[domain=0:1,samples=50] ({1.9*\x*cos(\x*57.3)},{-1.9*\x*sin(\x*57.3)}); \fill[O] (-57.3:1.9) circle (3pt); \fill[G] (1.9,0) circle (3pt); \draw[->,P,line width=1.3pt] (0,0) -- (0,-1.2) node[midway,left] {$2\Omega v$}; \end{scope}
+\end{tikzpicture}
+% 5 the swing: one cycle
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (O) at (0,0); \pivot{(O)} \draw[dashed,K!60] (O) -- (0,-4.1); \draw (O) -- (-118:3.6); \draw (O) -- (-50:3.6); \draw[G] (0,-.9) arc[start angle=-90,end angle=-50,radius=.9]; \node[G] at (-70:1.2) {$\theta_{n+1}$}; \draw[G] (0,-1.3) arc[start angle=-90,end angle=-118,radius=1.3]; \node[G] at (-104:1.62) {$\theta_n$};
+\draw[O,line width=1.5pt,->] (-118:3.4) arc[start angle=-118,end angle=-91.5,radius=3.4]; \draw[O,line width=1.5pt,->] (0,-3.4) -- (0,-2.75); \draw[O,line width=1.5pt,->] (0,-2.7) arc[start angle=-90,end angle=-50.5,radius=2.7]; \draw[O,line width=1.5pt,->] (-50:2.75) -- (-50:3.4);
+\node[left] at (-122:2.1) {$r_1$}; \node[right] at (-44:1.7) {$r_2$}; \fill (-118:3.4) circle (2.5pt);
+\end{tikzpicture}
+\end{document}

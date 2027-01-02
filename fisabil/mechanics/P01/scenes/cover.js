@@ -1,0 +1,3 @@
+// cover.js: the cover of problem session 1
+import * as B from 'board'; import { K, A, put } from 'board'; import { shotSwing } from './park3d.js';
+export const poster = () => { const g = B.g; shotSwing(.8, 0, { cam: [.9, 1.2, 5.3], look: [.05, 1.95, 0], fov: 38 }); const d = g.createLinearGradient(0, 0, 1250, 0); d.addColorStop(0, 'rgba(5,14,24,.93)'); d.addColorStop(.62, 'rgba(5,14,24,.72)'); d.addColorStop(1, 'rgba(5,14,24,0)'); g.fillStyle = d; g.fillRect(0, 0, 1920, 1080); g.save(); g.shadowColor = 'rgba(2,8,14,.95)'; g.shadowBlur = 30; put(A`*لا أحد`, 840, 400, 270, { c: K.w }); put(A`*يدفعها!`, 840, 750, 290, { c: K.y }); put(A`مسائل محلولة`, 830, 980, 110, { c: K.c }); g.restore(); };
