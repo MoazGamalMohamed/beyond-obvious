@@ -17,9 +17,14 @@ jobs:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         run: |
-          SLUG=$(head -1 "$SLUG_FILE" | tr -d '[:space:]'); export SLUG
+          read -r SLUG WHAT < "$SLUG_FILE" || true; export SLUG WHAT
           case "$SLUG" in fs-voice-*) ;; *) echo "refusing: not an FS voice kernel"; exit 1;; esac
           pip -q install kaggle kagglesdk
+          # Jan 2: what has the running kernel written so far? ("SLUG peek" only looks, "SLUG" looks and stops it)
+          if [ -n "$KAGGLE_API_TOKEN" ]; then mkdir -p ~/.kaggle && printf %s "$KAGGLE_API_TOKEN" > ~/.kaggle/access_token && chmod 600 ~/.kaggle/access_token; fi
+          mkdir -p /tmp/o && (timeout 300 kaggle kernels output "$KAGGLE_USERNAME/$SLUG" -p /tmp/o 2>&1 | tail -5 || true)
+          ls -la /tmp/o; [ -f /tmp/o/fs_takes.tar.gz ] && tar tzf /tmp/o/fs_takes.tar.gz | grep -c "wav$" || true
+          if [ "$WHAT" = peek ]; then kaggle kernels list --mine --sort-by dateRun --page-size 8 --csv || true; exit 0; fi
           python3 - <<'PY'
           import os
           from kagglesdk import KaggleClient
