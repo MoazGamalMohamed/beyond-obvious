@@ -1,6 +1,6 @@
 """neutron.py OUT.json : two roads from the same start to the same end, for a wave and for a small ball.
 
-Road A climbs first and then runs level. Road B runs level first and then climbs. Same length, same climb, same end.
+Road 1 climbs first and then runs level. Road 2 runs level first and then climbs. Same length, same climb, same end.
 
   part 1  the numbers of the experiment of Colella, Overhauser and Werner (1975): wavelength, Bragg angle and size of the crystal are input, everything else is calculated
   part 2  the WAVE alone: i hbar dpsi/dt = -(hbar^2/2m) psi'' + U psi on both roads (split-step Fourier method). Where the roads meet, a smooth coupling lets half of the wave cross.
@@ -24,8 +24,8 @@ def delta_S(alpha): return m_n * g * H0 * np.sin(alpha) * t_level            # p
 
 # ---- part 2: the wave ----
 N, DX = 8192, .1; X = np.arange(N) * DX; KX = 2 * np.pi * np.fft.fftfreq(N, DX); K0, SIG, XS, DT = 20., 12., 70., .05
-BS, W = (160., 660.), 30.; UP_A, UP_B, RAMP = 210., 610., 24.                 # places of the two meetings; road A climbs at UP_A, road B at UP_B
-RUN = UP_B - UP_A                                                             # length of the level road
+BS, W = (160., 660.), 30.; UP_1, UP_2, RAMP = 210., 610., 24.                 # places of the two meetings; road 1 climbs at UP_1, road 2 at UP_2
+RUN = UP_2 - UP_1                                                             # length of the level road
 step = lambda c: np.where(X < c - RAMP / 2, 0., np.where(X > c + RAMP / 2, 1., .5 - .5 * np.cos(np.pi * (X - c + RAMP / 2) / RAMP)))
 bump = lambda c: np.where(abs(X - c) < W, np.cos(np.pi * (X - c) / (2 * W)) ** 2, 0.)
 COUP = (np.pi / 4) * K0 / W * (bump(BS[0]) + bump(BS[1]))                     # half of the wave crosses in each meeting
@@ -35,9 +35,9 @@ T_END = (760. - XS) / K0
 def wave(u, frames=0):
     """share of the wave on each road at the end. u = potential energy after the climb"""
     psi = np.zeros((2, N), complex); p = np.exp(-(X - XS) ** 2 / (4 * SIG ** 2) + 1j * K0 * X); psi[0] = p / np.linalg.norm(p)
-    Ua, Ub = u * step(UP_A), u * step(UP_B); kin = np.exp(-.5j * KX ** 2 * DT); c, s = np.cos(COUP * DT / 2), -1j * np.sin(COUP * DT / 2); pa, pb = np.exp(-.5j * Ua * DT), np.exp(-.5j * Ub * DT)
-    half = lambda q: np.array([pa * (c * (pa_ := pa ** 0 * q[0]) + s * q[1]), pb * (c * q[1] + s * pa_)])            # half a step with coupling, then with U
-    other = lambda q: np.array([c * (pa * q[0]) + s * (pb * q[1]), c * (pb * q[1]) + s * (pa * q[0])])                # the same half step in the opposite order, so that the whole step is symmetric
+    U1, U2 = u * step(UP_1), u * step(UP_2); kin = np.exp(-.5j * KX ** 2 * DT); c, s = np.cos(COUP * DT / 2), -1j * np.sin(COUP * DT / 2); p1, p2 = np.exp(-.5j * U1 * DT), np.exp(-.5j * U2 * DT)
+    half = lambda q: np.array([p1 * (c * (q0 := p1 ** 0 * q[0]) + s * q[1]), p2 * (c * q[1] + s * q0)])            # half a step with coupling, then with U
+    other = lambda q: np.array([c * (p1 * q[0]) + s * (p2 * q[1]), c * (p2 * q[1]) + s * (p1 * q[0])])                # the same half step in the opposite order, so that the whole step is symmetric
     n = int(round(T_END / DT)); film = []
     for k in range(n):
         if frames and k % max(1, n // frames) == 0: film.append(abs(psi) ** 2)
@@ -49,7 +49,7 @@ def wave(u, frames=0):
 def ball(u, n=40000):
     """both roads: same start, same end, same time; constant speed K0 (mass 1). S = sum (T - U) dt"""
     x = np.linspace(BS[0], BS[1], n + 1); dt = (x[1] - x[0]) / K0; xm = (x[1:] + x[:-1]) / 2; f = lambda c: np.interp(xm, X, u * step(c)); T = .5 * K0 ** 2
-    return float(np.sum(T - f(UP_A)) * dt), float(np.sum(T - f(UP_B)) * dt)
+    return float(np.sum(T - f(UP_1)) * dt), float(np.sum(T - f(UP_2)) * dt)
 
 
 climb = lambda a: delta_S(a) / h * 2 * np.pi * K0 / RUN                        # potential energy of the level road, in the units of parts 2 and 3
@@ -67,5 +67,5 @@ if __name__ == '__main__':
     json.dump(out, open(sys.argv[1], 'w'))
     print('speed %.0f m/s; level road %.2f cm, %.2e s; height at 90 deg %.2f cm, at 30 deg %.2f cm' % (v_n, 100 * LEVEL, t_level, 100 * H0, 50 * H0)); print('speed lost at 30 deg: %.1e of the speed; fall during the whole flight %.1e m' % (out['slow30'], out['fall']))
     print('difference of the actions at 90 deg %.3e J s = %.2f h; at 30 deg %.2f h; in radians at 90 deg %.1f' % (out['dS90'], out['n90'], out['n30'], out['dS90'] / h * 2 * np.pi))
-    print('peaks of the wave at (S_B - S_A)/h =', [round(p, 3) for p in pk]); print('largest distance from cos^2(pi dS/h): %.4f, lost wave: %.1e' % (out['max_err'], out['total_err']))
+    print('peaks of the wave at (S_2 - S_1)/h =', [round(p, 3) for p in pk]); print('largest distance from cos^2(pi dS/h): %.4f, lost wave: %.1e' % (out['max_err'], out['total_err']))
     assert len(pk) == 9 and max(abs(p - round(p)) for p in pk) < .03 and out['max_err'] < .03
