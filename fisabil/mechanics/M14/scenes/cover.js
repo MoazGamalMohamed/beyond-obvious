@@ -1,0 +1,3 @@
+// cover.js: the cover of Lecture 14: the pendulum stands on its head
+import * as B from 'board'; import { K, A, M, put } from 'board'; import { over } from './kit.js'; import { shotPend } from './rig3d.js';
+export const poster = () => { shotPend({ y: .04, th: [-.16] }, { cam: [-1.2, .2, 7.6], look: [1.5, .1, 0], fov: 38, sh: 0 }); const g = B.g, d = g.createLinearGradient(0, 0, 0, 1080); d.addColorStop(0, 'rgba(3,7,11,.05)'); d.addColorStop(.5, 'rgba(3,7,11,0)'); d.addColorStop(1, 'rgba(3,7,11,.93)'); g.fillStyle = d; g.fillRect(0, 0, 1920, 1080); over(() => { put(A`*من يمسكه؟`, 1850, 500, 250, { c: K.y }); put(A`بندول يقف على رأسه`, 1850, 700, 130, { c: K.w }); put(A`الميكانيكا التحليليّة {m|\cdot} {m|14}`, 80, 1020, 72, { al: 'l', c: K.s }); }); };

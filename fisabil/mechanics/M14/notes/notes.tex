@@ -1,0 +1,281 @@
+% notes.tex: written notes of Lecture 14 of analytical mechanics (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/upside.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، المحاضرة 14}}\fancyhead[L]{\small\textarabic{البندول الذي يقف على رأسه}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries البندول الذي يقف على رأسه}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، المحاضرة 14: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+نقلب بندولًا على رأسه فيسقط. نهزّ المسمار الذي يحمله إلى أعلى وأسفل بسرعة كبيرة، فيقف. وإذا دفعناه عاد. \textbf{السؤال: الجاذبيّة تشدّه إلى أسفل، والمسمار لا يدفعه يمينًا ولا يسارًا، فمن الذي يعيده؟} الجواب \textbf{طاقة وضع فعّالة} (\en{effective potential}) يصنعها الهزّ السريع. وبالفكرة نفسها نمسك ذرّة واحدة في الفراغ. رأى ستيفنسون هذا الوقوف سنة 1908 \cite{stephenson1908}، وشرحه كابيتسا سنة 1951 \cite{kapitza1951}.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.7cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{4.0cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & ما معادلة بندول يهتزّ مسماره؟ & معادلة البندول نفسها، والجاذبيّة تتغيّر مع الزمن (المبرهنة \ref{thm:frame}) & المتوسّط لا يتغيّر، فهل للهزّ أثر؟\\
+2 & ماذا يفعل الهزّ البطيء؟ & رنين بارامتريّ عند ضعف التردّد (المبرهنة \ref{thm:para}) & أفسد وضعًا مستقرًّا، فهل يصلح غيره؟\\
+3 & من يعيد البندول؟ & الذراع أطول حين تعيده القوّة (المبرهنة \ref{thm:kap}) & ما الصورة التي تغني عن الحساب؟\\
+4 & أين يقف الجسم؟ & حيث لا يرتجف (المبرهنة \ref{thm:hill})، والقياس يوافق & هل تنفع مع ذرّة؟\\
+5 & كيف نمسك ذرّة؟ & سرج نقلبه بسرعة: مصيدة باول (المبرهنة \ref{thm:paul}) & وإذا صارت الأجسام بلا نهاية؟ (المحاضرة 15)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: معادلة أويلر ولاغرانج (المحاضرة الثالثة)، وطاقة الوضع الفعّالة في مسألة كبلر (التاسعة)، والرنين (الثالثة عشرة). نرمز بالحرف $m$ لكتلة الكرة، و$l$ لطول القضيب، و$g$ لتسارع السقوط، و$t$ للزمن، و$\omega_0=\sqrt{g/l}$ لتردّد البندول المعلّق كالعادة.
+
+\section{الخطوة الأولى: المصعد الذي يهتزّ}
+\want{معادلة بندول يهتزّ مسماره.}
+\fig{.42}{sketch1}{البندول ومسماره. $\varphi$ الزاوية من الوضع الواقف، و$s$ ارتفاع المسمار، و$a$ أكبر ارتفاع له. السهم الأحمر الثقل كما يراه من يركب مع المسمار.}{fig:setup}
+في مصعد ينطلق إلى أعلى نشعر أنّنا أثقل. فنركب مع المسمار: نراه ساكنًا، ونرى الجاذبيّة تثقل وتخفّ.
+\begin{thm}[المسمار المهتزّ]\label{thm:frame}
+إذا كان ارتفاع المسمار $s(t)$، فزاوية البندول من الوضع الواقف تحقّق
+\begin{equation}\ddot\varphi=\frac{g+\ddot s}{l}\,\sin\varphi .\label{eq:frame}\end{equation}
+\end{thm}
+\begin{proof}
+موضع الكرة $x=l\sin\varphi$ و$y=s+l\cos\varphi$ (الشكل \ref{fig:setup}). فدالّة لاغرانج
+\[L=\tfrac12m\left(\dot x^2+\dot y^2\right)-mgy=\tfrac12ml^2\dot\varphi^2-ml\,\dot s\,\dot\varphi\sin\varphi+\tfrac12m\dot s^2-mg\,(s+l\cos\varphi).\]
+ومنها $\partial L/\partial\dot\varphi=ml^2\dot\varphi-ml\,\dot s\sin\varphi$، و$\partial L/\partial\varphi=-ml\,\dot s\,\dot\varphi\cos\varphi+mgl\sin\varphi$. في معادلة أويلر ولاغرانج يختصر الحدّان اللذان فيهما $\dot s\dot\varphi$، ويبقى $ml^2\ddot\varphi-ml\,\ddot s\sin\varphi=mgl\sin\varphi$.
+\end{proof}
+\mean{على اليسار تسارع الزاوية. وعلى اليمين الجاذبيّة التي يشعر بها من يركب مع المسمار، $g+\ddot s$، مقسومة على الطول. والإشارة موجبة: أصغر ميل يكبر، ولهذا يسقط البندول المقلوب. ولا تجربة داخل المصعد تفرّق بين تسارع المصعد وزيادة الجاذبيّة. هذا \textbf{مبدأ التكافؤ} (\en{equivalence principle}).}
+نهزّ المسمار هزّة واحدة النغمة:
+\begin{equation}s=a\cos\omega t,\qquad \ddot s=-a\omega^2\cos\omega t .\label{eq:nail}\end{equation}
+مسمار المحاضرة يعلو سنتيمترًا وينزل سنتيمترًا، خمسين مرّة في الثانية. أي $a=1\ \mathrm{cm}$ و$\omega=2\pi\times50\ \mathrm{s^{-1}}$، فيكون $a\omega^2=990\ \mathrm{m/s^2}$، أي مئة ضعف من $g$. يشعر البندول بها إلى أسفل، ثمّ إلى أعلى. ومتوسّط $\ddot s$ في الهزّة صفر. فيقول الحدس: لا أثر للهزّ. والخطأ في هذه الجملة هو موضوع الخطوة الثالثة.
+\nextstep{قبل الهزّ السريع ننظر إلى هزّ بطيء، قريب من تردّد البندول نفسه.}
+
+\section{الخطوة الثانية: طفل لا يدفعه أحد}
+\want{أثر الهزّ البطيء.}
+طفل على أرجوحة يقف حين يمرّ بالأسفل، ويجلس على قدميه عند الطرف. فيرتفع أكثر فأكثر، ولا يدفعه أحد. ليكن $l_1$ بعد مركز كتلته عن المحور وهو جالس، و$l_2<l_1$ وهو واقف. عند الوقوف في الأسفل يمرّ الشدّ بالمحور، فيبقى الزخم الزاويّ: $ml_1^2\dot\theta_1=ml_2^2\dot\theta_2$. وللأرجحة الصغيرة $\dot\theta^2_{\text{\en{bottom}}}=(g/l)A^2$، حيث $A$ السعة. فيخرج من الأمرين
+\begin{equation}\frac{A_2}{A_1}=\frac{\dot\theta_2}{\dot\theta_1}\sqrt{\frac{l_2}{l_1}}=\left(\frac{l_1}{l_2}\right)^{3/2}\quad\text{\textarabic{في كلّ نصف دورة.}}\label{eq:child}\end{equation}
+\mean{تأتي الطاقة من العضلات. في الأسفل يرفع الطفل جسمه ضدّ الثقل وضدّ الدوران معًا، فالشغل كبير. وعند الطرف ينزل ضدّ جزء من الثقل فقط. والفرق يبقى في الأرجوحة.}
+من $l_1=2.5\ \mathrm m$ و$l_2=2.25\ \mathrm m$ يخرج العامل $1.17$. والبرنامج يبدأ بستّ درجات فيصل إلى نحو أربعين بعد عشرين ثانية (الشكل \en{\ref{fig:pump}a}).
+
+\textbf{ضرب لا جمع.} الدفعة في المحاضرة السابقة كانت تضيف إلى الحركة. أمّا \eqref{eq:child} فتضربها في عدد، والصفر يبقى صفرًا. نحن لا ندفع الجسم، بل نغيّر في معادلته طولًا أو جاذبيّة. ولذلك اسمه \textbf{الرنين البارامتريّ} (\en{parametric resonance}). وإيقاعه مرّتان في كلّ دورة، أي ضعف تردّد الأرجوحة.
+
+ومسمارنا يفعل الشيء نفسه. نعلّق البندول كالعادة، ونكتب $\varphi=\pi+\eta$ مع $\eta$ صغيرة، واحتكاكًا $2\kappa\dot\eta$. فتصير \eqref{eq:frame}
+\begin{equation}\ddot\eta+2\kappa\dot\eta+\omega_0^2\left(1-\frac{a\omega^2}{g}\cos\omega t\right)\eta=0 .\label{eq:mathieu}\end{equation}
+اسمها \textbf{معادلة ماثيو} (\en{Mathieu equation}).
+\begin{thm}[الرنين البارامتريّ]\label{thm:para}
+إذا كان $a\ll l$ و$\omega=2\omega_0+\delta$ مع $|\delta|\ll\omega_0$، كبرت $\eta$ كما في $\ee^{\sigma t}$ حيث
+\begin{equation}\sigma=\sqrt{\left(\frac{a\,\omega_0}{l}\right)^2-\left(\frac{\delta}{2}\right)^2}-\kappa .\label{eq:growth}\end{equation}
+\end{thm}
+\begin{proof}
+عند $\omega\approx2\omega_0$ يكون $h=a\omega^2/g=4a/l$ صغيرًا. نكتب $\eta=p(t)\cos\frac{\omega t}2+q(t)\sin\frac{\omega t}2$، و$p,q$ بطيئتان، فنهمل $\ddot p,\ddot q$ و$\kappa\dot p,\kappa\dot q$. في حاصل الضرب $\cos\omega t\cos\frac{\omega t}2=\frac12\cos\frac{\omega t}2+\frac12\cos\frac{3\omega t}2$ نهمل الحدّ السريع، لأنّه بعيد عن النغمة. ومثله مع الجيب، بإشارة سالبة. ونستعمل $\omega_0^2-\omega^2/4\approx-\omega_0\delta$ و$\omega\approx2\omega_0$، فيخرج
+\[\dot p+\kappa p=-\left(\frac\delta2-\frac{h\omega_0}4\right)q,\qquad \dot q+\kappa q=\left(\frac\delta2+\frac{h\omega_0}4\right)p .\]
+نجرّب $p,q\propto\ee^{\sigma t}$ فنجد $(\sigma+\kappa)^2=(h\omega_0/4)^2-(\delta/2)^2$، و$h\omega_0/4=a\omega_0/l$.
+\end{proof}
+\mean{بلا احتكاك تكبر الحركة في نطاق ضيّق حول $2\omega_0$، نصف عرضه $2a\omega_0/l$. ومع الاحتكاك لا بدّ من هزّة أكبر من حدّ: $a/l>\kappa/\omega_0$. وهذا فرق آخر عن الرنين العاديّ، الذي لا حدّ له.}
+لمسمارنا $a/l=0.05$، فالنطاق بين $1.9$ و$2.1$ من $\omega_0$. والشكل \en{\ref{fig:pump}b} يوافقه.
+\fig{.5}{pump}{(a) أرجوحة الطفل في البرنامج. الخطّ المتقطّع المعادلة \eqref{eq:child}. (b) بندول معلّق كالعادة يبدأ بعُشر درجة، ونهزّ مسماره ثلاثين ثانية مع احتكاك قليل. النقاط أكبر زاوية بلغها، والشريط الملوّن نطاق المبرهنة \ref{thm:para} بلا احتكاك.}{fig:pump}
+ورأى فاراداي سنة 1831 الفكرة نفسها في الماء: هزّ إناءً إلى أعلى وأسفل فظهرت موجات على السطح، تهتزّ بنصف إيقاع الإناء \cite{faraday1831}.
+\nextstep{هنا أفسد الهزّ وضعًا مستقرًّا. فماذا يفعل الهزّ السريع بوضع غير مستقرّ؟}
+
+\section{الخطوة الثالثة: من الذي يعيده؟}
+\want{القوّة التي تعيد البندول.}
+\subsection{ميل ورجفة}
+إذا نظرنا من قرب رأينا حركتين (الشكل \en{\ref{fig:avg}a}). فنكتب
+\begin{equation}\varphi=\theta+\xi .\label{eq:split}\end{equation}
+$\theta$ \textbf{الميل} البطيء، وهو متوسّط $\varphi$ في هزّة واحدة. و$\xi$ \textbf{الرجفة} الصغيرة السريعة، ومتوسّطها صفر. ونرمز للمتوسّط في هزّة واحدة بالقوسين $\langle\;\rangle$.
+
+\textbf{من أين الرجفة؟} يقفز المسمار والكرة ثقيلة فلا تلحق به، فيتغيّر ميل القضيب. في هزّة واحدة $g$ صغيرة أمام $\ddot s$، فتعطي \eqref{eq:frame} $\ddot\xi\approx(\ddot s/l)\sin\theta$، و$\theta$ شبه ثابتة. نجمع مرّتين مع الزمن:
+\begin{equation}\xi=\frac sl\,\sin\theta=\frac al\,\sin\theta\,\cos\omega t .\label{eq:xi}\end{equation}
+إذا صعد المسمار زاد الميل، وإذا نزل نقص. وفي الوضع الواقف تمامًا لا رجفة.
+\subsection{لحظتان}
+\fig{.66}{sketch2}{لحظتان من هزّة واحدة. (a) المسمار في الأسفل: القوّة إلى أسفل وتسقط البندول، والميل أصغر. (b) المسمار في الأعلى: القوّة إلى أعلى وتعيده، والميل أكبر. الخطّ الأزرق ذراع القوّة حول المسمار. الرجفة في الرسم أكبر من الحقيقة.}{fig:two}
+حين يكون المسمار في أعلى نقطة يكون $\ddot s=-a\omega^2$، فالجاذبيّة التي يشعر بها البندول مقلوبة، وتعيده. وحين يكون في أسفل نقطة تسقطه. والشدّتان متساويتان تقريبًا. لكنّ الذراع ليست واحدة (الشكل \ref{fig:two}): هي $l\sin(\theta+\xi)$ حين تعيده، و$l\sin(\theta-\xi)$ حين تسقطه.
+\mean{الهزّ يشدّ ويدفع بالقوّة نفسها، والرجفة تجعل الشدّ يأتي والذراع طويلة، والدفع يأتي والذراع قصيرة. فيبقى في كلّ هزّة فرق صغير يعيد البندول. ولا يد تصحّح: المسمار لا يعرف إلى أين مال البندول.}
+عند $\theta=30^\circ$ تكون $\xi=1.5^\circ$، والنسبة $\sin31.5^\circ/\sin28.5^\circ=1.09$. تسعة في المئة قليل، لكنّه قليل من مئة ضعف للجاذبيّة.
+\subsection{المعادلة البطيئة}
+\begin{thm}[كابيتسا]\label{thm:kap}
+إذا كان $a\ll l$ و$\omega\gg\omega_0$ فالميل البطيء يحقّق
+\begin{equation}\ddot\theta=\frac gl\sin\theta-\frac{a^2\omega^2}{2l^2}\sin\theta\cos\theta .\label{eq:slow}\end{equation}
+والوضع الواقف مستقرّ إذا وفقط إذا كان
+\begin{equation}a^2\omega^2>2gl .\label{eq:stand}\end{equation}
+\end{thm}
+\begin{proof}
+نضع \eqref{eq:split} في \eqref{eq:frame} مع $\sin(\theta+\xi)\approx\sin\theta+\xi\cos\theta$، ونأخذ المتوسّط في هزّة واحدة. $\theta$ شبه ثابتة، و$\langle\xi\rangle=\langle\ddot s\rangle=0$. فيبقى
+\[\ddot\theta=\frac gl\sin\theta+\frac{\cos\theta}l\,\langle\ddot s\,\xi\rangle,\qquad\langle\ddot s\,\xi\rangle=-\frac{a^2\omega^2}{l}\sin\theta\,\langle\cos^2\omega t\rangle=-\frac{a^2\omega^2}{2l}\sin\theta .\]
+وقرب الرأس $\sin\theta\approx\theta$ و$\cos\theta\approx1$، فتصير المعادلة $\ddot\theta=-\Omega^2\theta$ مع
+\begin{equation}\Omega^2=\frac{a^2\omega^2}{2l^2}-\frac gl ,\label{eq:Omega}\end{equation}
+والحركة محدودة إذا كان $\Omega^2>0$. ما أهملناه أصغر بالنسبة $a/l$ أو $\omega_0/\omega$.
+\end{proof}
+أين أخطأ الحدس؟ أخذ متوسّط القوّة وحده. ومتوسّط حاصل الضرب ليس حاصل ضرب المتوسّطين: $\langle\ddot s\,\xi\rangle\ne\langle\ddot s\rangle\langle\xi\rangle$.
+\mean{الحدّ الأوّل في \eqref{eq:slow} يسقط، والثاني يعيد. والشرط \eqref{eq:stand} نكتبه $a\omega>\sqrt{2gl}$. الطرف الأيسر أكبر سرعة للمسمار. والأيمن سرعة حجر سقط من رأس البندول إلى مسماره. \textbf{يقف البندول إذا كان مسماره أسرع من سقوطه.} والكتلة غابت، كما في السقوط.}
+\textbf{الطرفان.} بلا هزّ يبقى حدّ الجاذبيّة وحده فيسقط. ومع هزّ سريع جدًّا يبقى الحدّ الثاني وحده، وله وضعان مستقرّان على خطّ الهزّ: $\theta=0$ و$\theta=\pi$.
+
+لبندول طوله $20\ \mathrm{cm}$ يخرج $a\omega=2.0\ \mathrm{m/s}$، أي $32$ هزّة في الثانية. والبرنامج يحلّ \eqref{eq:frame} بلا متوسّط ويجد $31.5$. وفيه أيضًا كرة على نابض قاسٍ جدًّا بدل القضيب، تعطي الزاوية نفسها. والشكل \en{\ref{fig:avg}b} يقيس متوسّط التسارع عند كلّ زاوية.
+\fig{.5}{average}{(a) الزاوية $\varphi$ في البرنامج عند خمسين هزّة في الثانية، ومتوسّطها $\theta$. (b) متوسّط تسارع الزاوية حين نمسك الميل عند قيمة ثابتة. النقاط من البرنامج، والخطّ المعادلة \eqref{eq:slow}.}{fig:avg}
+\nextstep{في كلّ من القوّتين الزاوية وحدها، فيمكن أن تخرجا من طاقة وضع واحدة.}
+
+\section{الخطوة الرابعة: إلى حيث لا يرتجف}
+\want{صورة واحدة تغني عن الحساب.}
+\subsection{طاقة الوضع الفعّالة}
+\begin{thm}[الرجفة تلّ]\label{thm:hill}
+نكتب \eqref{eq:slow} في الصورة $ml^2\ddot\theta=-\dd U_{\mathrm{eff}}/\dd\theta$ مع
+\begin{equation}U_{\mathrm{eff}}(\theta)=mgl\cos\theta+\tfrac14ma^2\omega^2\sin^2\theta ,\label{eq:Ueff}\end{equation}
+والحدّ الثاني هو متوسّط طاقة حركة الرجفة: $\left\langle\tfrac12ml^2\dot\xi^2\right\rangle$.
+\end{thm}
+\begin{proof}
+مشتقّة \eqref{eq:Ueff} هي $-mgl\sin\theta+\frac12ma^2\omega^2\sin\theta\cos\theta$، وهذا الجزء الأوّل. ومن \eqref{eq:xi} $\dot\xi=-(a\omega/l)\sin\theta\sin\omega t$، فيكون $\frac12ml^2\langle\dot\xi^2\rangle=\frac12ma^2\omega^2\sin^2\theta\cdot\frac12$.
+\end{proof}
+\mean{البندول البطيء يرى طاقة الرجفة تلًّا، فينزل عنه إلى حيث لا يرتجف. والسبب بسيط: كلّما مال كبرت رجفته، والرجفة تأخذ طاقتها من الحركة البطيئة، فيبطئ ثمّ يرجع. رأينا الفكرة في مسألة كبلر: طاقة الدوران صارت تلًّا في $r$. كلّ حركة سريعة نخفيها تظهر في البطيئة طاقة وضع.}
+والقاعدة عامّة. جسم كتلته $m$ في طاقة وضع $U(x)$، وعليه قوّة سريعة $f(x)\cos\omega t$. الرجفة $\xi=-f\cos\omega t/m\omega^2$، وبالخطوات نفسها
+\begin{equation}U_{\mathrm{eff}}(x)=U(x)+\frac{f(x)^2}{4m\omega^2} .\label{eq:general}\end{equation}
+الجسم يذهب إلى حيث القوّة السريعة أضعف، مهما كانت إشارتها.
+
+\fig{.5}{potential}{(a) المعادلة \eqref{eq:Ueff} لأربع سرعات. عند القيمة $1$ يبدأ الوادي في الأعلى. (b) تردّد التمايل البطيء فوق المسمار. الخطّ المعادلة \eqref{eq:Omega}. (c) أكبر ميل يعود منه البندول. الخطّ المعادلة \eqref{eq:max}. النقاط في (b) و(c) من البرنامج، و$a=1\ \mathrm{cm}$ و$l=20\ \mathrm{cm}$.}{fig:pot}
+من أين يعود البندول؟ قمّة التلّ في \eqref{eq:Ueff} عند
+\begin{equation}\cos\theta_{\max}=\frac{2gl}{a^2\omega^2} .\label{eq:max}\end{equation}
+عند خمسين هزّة في الثانية تعطي $67^\circ$، والبرنامج $69^\circ$ (الشكل \en{\ref{fig:pot}c}). والفرق من الحدود التي أهملناها.
+
+\textbf{وإذا هززنا يمينًا ويسارًا؟} تصير الرجفة $(a/l)\cos\theta$، فالحدّ الثاني $\frac14ma^2\omega^2\cos^2\theta$. والوادي الآن قرب $\theta=90^\circ$: يقف البندول ممدودًا في الهواء، وتنزله الجاذبيّة قليلًا، إذ $\cos\theta=-2gl/a^2\omega^2$.
+
+\textbf{وأكثر من قضيب.} أوقف أتشيسون ومولين سنة 1993 قضيبين وثلاثة على رؤوسها \cite{acheson1993}. والبرنامج يوقف ثلاثة، طول كلّ منها $20\ \mathrm{cm}$.
+\subsection{قلم وشريط لاصق}
+سنة 1997 بنى طالب في كلّيّة ووستر بندولًا من برغيّ صغير على جهاز يهزّه. كان يصغّر الهزّة ببطء حتّى يسقط البندول، ويقيس $a$ بقلم يرسم على شريط لاصق \cite{shew1997}. والشرط \eqref{eq:stand} على الخريطة خطّ واحد:
+\begin{equation}\frac al\,\frac\omega{\omega_0}=\sqrt2 .\label{eq:map}\end{equation}
+\fig{.52}{map}{خريطة الوقوف. النقاط قياسات 1997، والخطّ المتقطّع المعادلة \eqref{eq:map}، والخطّان المتّصلان من المعادلة الكاملة \eqref{eq:frame} قرب الرأس.}{fig:map}
+النقاط كلّها تتبع الخطّ، وفوقه في المتوسّط $16\%$ (الشكل \ref{fig:map}). وهذا قريب من خطأ القياس. وكتب الطالب سببًا محتملًا: المحور لم يكن في وسط البرغيّ تمامًا.
+
+وللخريطة حدّ آخر. إذا كبرت $a$ حتّى نحو نصف الطول سقط البندول من جديد. هذا الحدّ لا يعرفه المتوسّط، لأنّ الرجفة لم تعد صغيرة. والبرنامج يجده هكذا: قرب الرأس المعادلة خطّيّة، فنأخذ حلّين لها، ونهزّ هزّة واحدة، ونكتب ما صارا إليه في مصفوفة محدّدتها واحد. إذا كان مجموع قطرها بين $-2$ و$2$ بقيت الحركة محدودة، وإلّا كبرت.
+\mean{نأخذ المتوسّط إذا كان الهزّ أسرع كثيرًا من الحركة، وأصغر كثيرًا من طولها. خارج هذين الشرطين نعود إلى المعادلة الكاملة.}
+\nextstep{\eqref{eq:general} لا تذكر بندولًا. فلنضع فيها ذرّة.}
+
+\section{الخطوة الخامسة: ذرّة في الهواء}
+\want{أن نمسك ذرّة مشحونة واحدة بلا جدار.}
+\subsection{المجال الثابت لا يكفي}
+جهد كهربائيّ $\Phi$ في الفراغ يحقّق معادلة لابلاس:
+\begin{equation}\frac{\partial^2\Phi}{\partial x^2}+\frac{\partial^2\Phi}{\partial y^2}+\frac{\partial^2\Phi}{\partial z^2}=0 .\label{eq:laplace}\end{equation}
+ولكي تستقرّ شحنة في نقطة يجب أن تكون الانحناءات الثلاثة موجبة في طاقتها. ومجموعها صفر، فهذا مستحيل. إذا جمع المجال في اتّجاه طرد في آخر، وشكل الطاقة \textbf{سرج} (\en{saddle}). هذه \textbf{مبرهنة إيرنشو} (\en{Earnshaw's theorem}).
+
+الحلّ أن نقلب السرج قبل أن تهرب الشحنة. عرض باول الفكرة بكرة من الفولاذ على سرج يدور \cite{paul1990}. إذا كانت طاقة السرج $\frac12k(x^2-y^2)$ وسرعة دورانه $\Omega_s$، بقيت الكرة حين يكون $\Omega_s>\sqrt{k/m}$ (المسألة السادسة).
+\subsection{مصيدة باول}
+\begin{thm}[مصيدة باول]\label{thm:paul}
+شحنة $e$ كتلتها $m$ في جهد $V\cos\omega t\;\phi(x,y,z)$، و$z_0$ نقطة مجالها صفر، وانحناء $\phi$ فيها على المحور $c$، وحولها تناظر دورانيّ. إذا كان الهزّ سريعًا فالشحنة تتمايل حول $z_0$ بتردّدين
+\begin{equation}\omega_z=\frac{e\,V\,|c|}{\sqrt2\,m\,\omega},\qquad\omega_r=\tfrac12\,\omega_z .\label{eq:sec}\end{equation}
+\end{thm}
+\begin{proof}
+قرب $z_0$ الانحناء على المحور $c$، ومن \eqref{eq:laplace} والتناظر الانحناءان الآخران $-c/2$. فالقوّة السريعة على المحور $-eVc\,(z-z_0)\cos\omega t$، وجانبًا $+\frac12eVc\,r\cos\omega t$. نضعها في \eqref{eq:general} بلا طاقة وضع أخرى:
+\[U_{\mathrm{eff}}=\frac{e^2V^2c^2}{4m\omega^2}\left[(z-z_0)^2+\tfrac14r^2\right].\]
+وهي $\frac12m\omega_z^2(z-z_0)^2+\frac12m\omega_r^2r^2$.
+\end{proof}
+\mean{المجال صفر في الوسط، فلا رجفة هناك. وكلّما ابتعدت الذرّة كبرت رجفتها. فالتلّ في كلّ اتّجاه، والوسط واديه. ولم نضع في أيّ لحظة واديًا حقيقيًّا.}
+\fig{.6}{sketch3}{مقطع المصيدة في \cite{kim2010}: حلقة من النحاس نصفا قطريها $r_1=0.65\ \mathrm{mm}$ و$r_2=3.24\ \mathrm{mm}$ عليها الجهد السريع، وكلّ ما حولها عند الصفر. النقطة الزرقاء الأيون.}{fig:trap}
+\subsection{أيون واحد}
+نختبر \eqref{eq:sec} على مصيدة حقيقيّة \cite{kim2010} (الشكل \ref{fig:trap}). على محور حلقة مستوية، والجهد عليها واحد وعلى ما حولها صفر،
+\begin{equation}\phi(z)=\frac z{\sqrt{z^2+r_1^2}}-\frac z{\sqrt{z^2+r_2^2}} .\label{eq:ring}\end{equation}
+المجال صفر حيث $\phi'=0$، أي
+\begin{equation}z_0^2=\frac{(r_1r_2)^{4/3}}{r_1^{2/3}+r_2^{2/3}}\qquad\Longrightarrow\qquad z_0=0.96\ \mathrm{mm} .\label{eq:z0}\end{equation}
+والأيون سترونشيوم $88$ فقد إلكترونًا، و$\omega=2\pi\times8.07\ \mathrm{MHz}$. البرنامج يجمع مجال الحلقة قطعة قطعة، ثمّ يحلّ قانون نيوتن بلا متوسّط، ويقرأ النغمة من الحركة. فيخرج الشكل \ref{fig:ion}. ولم نغيّر أيّ رقم ليوافق القياس: المقاس على المحور $0.96$ من المحسوب في المتوسّط، وجانبًا $1.00$.
+\fig{.5}{ion}{(a) حركة الأيون على المحور في البرنامج عند $300\ \mathrm V$: تمايل بطيء وفوقه الرجفة. (b) التردّدان $f_z=\omega_z/2\pi$ و$f_r=\omega_r/2\pi$ مع سعة الجهد $V$. النقاط قياسات لأيون واحد \cite{kim2010}.}{fig:ion}
+ولو ثبّتنا الجهد لحظة لهرب الأيون: يتضاعف بعده $\ee$ مرّة في $\sqrt{m/eV|c|}=0.08\ \mathrm{\mu s}$. فهو واقف على رأسه حقًّا.
+
+\textbf{ميزان الكتلة.} الرجفة أكبر كلّما خفّ الأيون. ونقيسها بالعدد
+\begin{equation}q=\frac{2eV|c|}{m\,\omega^2} ,\label{eq:q}\end{equation}
+وهو يلعب دور $2a/l$ في البندول. فوق $q=0.908$ لا تعود الحركة محدودة. لأيوننا $q=0.13$ عند $300\ \mathrm V$، فيخرج كلّ أيون كتلته أقلّ من $13$ وحدة ذرّيّة. والبرنامج يجد العدد نفسه. بهذا تختار مختبرات الكيمياء جزيئاتها وتزنها.
+
+\textbf{وأين تذهب الفكرة أيضًا؟} نصفّ أيونات كثيرة، فيكون كلّ أيون كيوبتًا، وتمايلها المشترك ينقل المعلومة بينها. وفي المسرعات مغناطيس يجمع الحزمة وبعده مغناطيس يفرّقها، والمجموع يجمع، لأنّ الجسيم يكون أبعد عند الذي يجمع. وهذا \textbf{التركيز القويّ} (\en{strong focusing}) \cite{courant1952}. وفي أبحاث اليوم يهزّ الضوء المادّة نفسها، فتظهر فيها صفات لا تملكها وهي ساكنة \cite{bukov2015}.
+
+\section{الفكرة الأعمق: ما نخفيه لا يضيع}
+حين نأخذ المتوسّط نخفي الحركة السريعة، لكنّ طاقتها تبقى وتظهر طاقة وضع للحركة البطيئة. هكذا ظهر الدوران في مسألة كبلر، وهكذا ظهرت الرجفة هنا. وهكذا أيضًا تصير طاقة الإلكترونات السريعة في الجزيء طاقة وضع لحركة الذرّات البطيئة.
+
+\section{مسائل}
+\begin{enumerate}
+\item قلم طوله $15\ \mathrm{cm}$ كتلته موزّعة بالتساوي، ونهزّه من طرفه. بيّن أنّ المعادلات كلّها تبقى إذا وضعنا مكان $l$ ثلثي الطول. ما أصغر $a\omega$ يقف عندها؟
+\item طفل يرفع مركز كتلته من $2.5\ \mathrm m$ إلى $2.3\ \mathrm m$. كم دورة يحتاج ليصل من خمس درجات إلى أربعين، بلا احتكاك؟
+\item احتكاك بندول يُنقص سعته إلى النصف في عشر دورات. ما أصغر $a/l$ يصنع رنينًا بارامتريًّا؟
+\item أثبت أنّ الوضع $\theta=\pi$ مستقرّ عند كلّ $\omega$ سريع، وأنّ تردّده أكبر من $\omega_0$. ماذا يحدث لساعة بندول على آلة تهتزّ؟
+\item نهزّ المسمار على خطّ يميل بزاوية $\beta$ عن العموديّ، بسرعة كبيرة جدًّا. أين يقف البندول؟
+\item كرة على سرج يدور طاقته $\frac12k(x^2-y^2)$ في المحاور الدائرة. اكتب معادلتي الحركة في هذه المحاور وجد شرط البقاء.
+\item أثبت \eqref{eq:z0} من \eqref{eq:ring}. ماذا يحدث للارتفاع $z_0$ إذا كبّرنا نصفي القطرين مرّتين؟ وللتردّد $\omega_z$؟
+\item عدستان متساويتان، الأولى تجمع والثانية تفرّق، بعدهما البؤريّان $f$ و$-f$ والمسافة بينهما $d<f$. أثبت أنّ الشعاع الموازي للمحور ينحني نحوه بعد الاثنتين، مهما كان ترتيبهما.
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}
+\item للقضيب المنتظم طوله $b$: طاقة الدوران $\frac12\cdot\frac13mb^2\dot\varphi^2$، ومركز كتلته عند $b/2$. فتصير \eqref{eq:frame} $\frac13mb^2\ddot\varphi=\frac12mb\,(g+\ddot s)\sin\varphi$، أي $l=\frac23b=10\ \mathrm{cm}$. ومنها $a\omega=\sqrt{2gl}=1.4\ \mathrm{m/s}$.
+\item العامل $(2.5/2.3)^{3/2}=1.13$ في كلّ نصف دورة. ونحتاج $\ln8/\ln1.13\approx17$ نصف دورة، أي نحو $8$ دورات. عند أربعين درجة تقريب الزوايا الصغيرة خشن، فالعدد تقريبيّ.
+\item $\ee^{-\kappa\cdot10\cdot2\pi/\omega_0}=\frac12$، فيكون $\kappa/\omega_0=\ln2/20\pi=0.011$. ومن \eqref{eq:growth} $a/l>0.011$: لبندول طوله متر، سنتيمتر واحد.
+\item نضع $\theta=\pi+\eta$ في \eqref{eq:slow}: $\ddot\eta=-\left(\omega_0^2+\frac{a^2\omega^2}{2l^2}\right)\eta$. فالهزّ العموديّ السريع يزيد التردّد دائمًا، وتسبق الساعة.
+\item الرجفة $\xi=(a/l)\sin(\theta-\beta)\cos\omega t$، فطاقتها $\frac14ma^2\omega^2\sin^2(\theta-\beta)$. والجاذبيّة مهملة أمامها، فالوقوف عند $\theta=\beta$ أو $\theta=\beta+\pi$، أي على خطّ الهزّ.
+\item في المحاور الدائرة: \[\ddot x-2\Omega_s\dot y-\Omega_s^2x=-\frac kmx,\qquad\ddot y+2\Omega_s\dot x-\Omega_s^2y=+\frac kmy.\] نجرّب $\ee^{\lambda t}$ فنجد $\lambda^4+2\Omega_s^2\lambda^2+\Omega_s^4-k^2/m^2=0$، أي $\lambda^2=-\Omega_s^2\pm k/m$. تبقى الكرة إذا كان $\lambda^2<0$ في الحالتين، أي $\Omega_s^2>k/m$.
+\item $\phi'=\frac{r_1^2}{(z^2+r_1^2)^{3/2}}-\frac{r_2^2}{(z^2+r_2^2)^{3/2}}=0$. نرفع الطرفين إلى القوّة $\frac23$: $r_1^{4/3}(z^2+r_2^2)=r_2^{4/3}(z^2+r_1^2)$. فيكون $z^2=(r_1r_2)^{4/3}\,\frac{r_2^{2/3}-r_1^{2/3}}{r_2^{4/3}-r_1^{4/3}}$، وهو \eqref{eq:z0}. وإذا تضاعف الحجم تضاعف $z_0$، ونزل الانحناء $c$ إلى الربع، فينزل $\omega_z$ إلى الربع.
+\item شعاع على ارتفاع $x$. الجمع ثمّ التفريق: بعد الأولى الميل $-x/f$، والارتفاع عند الثانية $x(1-d/f)$، والميل الأخير $-\frac xf+\frac xf\left(1-\frac df\right)=-\frac{xd}{f^2}$. والتفريق ثمّ الجمع: الميل $+x/f$، والارتفاع $x(1+d/f)$، والميل الأخير $\frac xf-\frac xf\left(1+\frac df\right)=-\frac{xd}{f^2}$. في الحالتين يجمع، لأنّ الشعاع أبعد عند العدسة التي تجمع.
+\end{enumerate}
+
+\section{البرامج}
+ملفّ \en{sim/upside.py} يحسب كلّ رقم في هذه المحاضرة: القضيب القاسي، والطفل على الأرجوحة، والبندول المعلّق عند ضعف تردّده، والوقوف وتردّده البطيء وأكبر ميل، والخريطة، والقضبان الثلاثة، والأيون في مصيدته، والكرة على السرج، والعدسات. يحلّ معادلة الحركة خطوة خطوة بلا متوسّط ثمّ يقيس، والصيغ فيه للمقارنة فقط. والقياسات في \en{sim/data}. والأمر \en{python run\_all.py out} يعيد كلّ شيء من البداية، والملفّ \en{README.md} يقول أين نغيّر الأرقام.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+طاقة الحركة & \en{kinetic energy} & الخطيب\\
+طاقة الوضع & \en{potential energy} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+شغل & \en{work} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بلّورة & \en{crystal} & دمشق، فيزياء؛ دمشق، موادّ\\
+سعة & \en{amplitude} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+معادلة أويلر ولاغرانج & \en{Euler-Lagrange equation} & قريب منه: معادلة أويلر-لاغرانج (دمشق، رياضيّات)\\
+حزمة & \en{beam} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مبرهنة & \en{theorem} & ألكسو، فيزياء؛ ألكسو، رياضيّات\\
+تسارع & \en{acceleration} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+الزخم الزاويّ & \en{angular momentum} & ألكسو، رياضيّات؛ العراق، رياضيّات\\
+مبدأ التكافؤ & \en{equivalence principle} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+احتكاك & \en{friction} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+المجال الكهربائيّ & \en{electric field} & ألكسو، فيزياء؛ الخطيب\\
+رائد فضاء & \en{astronaut} & الخطيب؛ العلم والتكنولوجيا، ج 1\\
+إلكترون & \en{electron} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+أيون & \en{ion} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مسرّع & \en{accelerator} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+جزيء & \en{molecule} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بندول & \en{pendulum} & الخطيب؛ العراق، رياضيّات\\
+انحناء & \en{curvature} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الرنين & \en{resonance} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+الرنين البارامتريّ & \en{parametric resonance} & من الأبحاث\\
+طاقة الوضع الفعّالة & \en{effective potential} & قريب منه: كُمون فعَّال (دمشق)\\
+سرج & \en{saddle} & دمشق، رياضيّات؛ الخطيب\\
+مبرهنة إيرنشو & \en{Earnshaw's theorem} & دمشق، موادّ\\
+مصيدة باول & \en{Paul trap} & من الأبحاث\\
+التركيز القويّ & \en{strong focusing} & من الأبحاث\\
+معادلة ماثيو & \en{Mathieu equation} & قريب منه: مُعادَلةُ ماتْيو التَّفاضُلِيَّة (دمشق)\\
+سترونشيوم & \en{strontium} & قريب منه: سترنتيوم\\
+\end{longtable}\endgroup
+المعاجم: «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{stephenson1908} A. Stephenson, \emph{On induced stability}, \href{https://doi.org/10.1080/14786440809463763}{Philos. Mag. 15, 233 (1908)}.
+\bibitem{kapitza1951} P. L. Kapitza, \emph{Dynamical stability of a pendulum when its point of suspension vibrates} (1951), in \href{https://doi.org/10.1016/B978-0-08-010973-2.50015-X}{Collected Papers of P. L. Kapitza, pp. 714--725}; \emph{Pendulum with a vibrating suspension}, \href{https://doi.org/10.1016/B978-0-08-010973-2.50016-1}{ibid., pp. 726--737}.
+\bibitem{faraday1831} M. Faraday, \emph{On a peculiar class of acoustical figures}, \href{https://doi.org/10.1098/rstl.1831.0018}{Philos. Trans. R. Soc. 121, 299 (1831)}.
+\bibitem{acheson1993} D. J. Acheson, T. Mullin, \emph{Upside-down pendulums}, \href{https://doi.org/10.1038/366215b0}{Nature 366, 215 (1993)}.
+\bibitem{shew1997} W. Shew, \emph{Inverted equilibrium of a vertically driven physical pendulum}, junior independent study, The College of Wooster (1997), figures 12 and 13, \href{https://physics.wooster.edu/wp-content/uploads/2021/08/Junior-IS-Thesis-Web_1997_Shew.pdf}{physics.wooster.edu}.
+\bibitem{paul1990} W. Paul, \emph{Electromagnetic traps for charged and neutral particles} (Nobel lecture), \href{https://doi.org/10.1103/RevModPhys.62.531}{Rev. Mod. Phys. 62, 531 (1990)}.
+\bibitem{kim2010} T. H. Kim, P. F. Herskind, T. Kim, J. Kim, I. L. Chuang, \emph{A surface electrode point Paul trap}, \href{https://arxiv.org/abs/1008.1603}{arXiv:1008.1603 (2010)}.
+\bibitem{courant1952} E. D. Courant, M. S. Livingston, H. S. Snyder, \emph{The strong-focusing synchrotron: A new high energy accelerator}, \href{https://doi.org/10.1103/PhysRev.88.1190}{Phys. Rev. 88, 1190 (1952)}.
+\bibitem{bukov2015} M. Bukov, L. D'Alessio, A. Polkovnikov, \emph{Universal high-frequency behavior of periodically driven systems}, \href{https://doi.org/10.1080/00018732.2015.1055918}{Adv. Phys. 64, 139 (2015)}.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002).
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976), sections 27 and 30.
+\end{thebibliography}\end{english}\endgroup
+\end{document}

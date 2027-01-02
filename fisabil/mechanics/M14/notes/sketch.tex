@@ -1,0 +1,25 @@
+% sketch.tex: the three drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{R}{HTML}{B3262E}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K},spring/.style={G,decorate,decoration={coil,aspect=.45,segment length=5pt,amplitude=4pt}}}
+\begin{document}
+% 1 the pendulum on its nail
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[K!45,dashed] (0,-.9) -- (0,4.6); \draw[K!60] (-1.6,-.9) -- (3,-.9); \draw[B,<->] (-.5,-.9) -- (-.5,0) node[midway,left,B] {$s$}; \draw[B,<->,line width=1.2pt] (-1.5,-.45) -- (-1.5,.45); \node[B] at (-1.85,0) {$a$};
+\draw[K,line width=2pt] (0,0) -- (1.9,3.3) node[midway,right=4pt] {$l$}; \fill[O!80] (1.9,3.3) circle (.26); \node at (2.5,3.35) {$m$}; \fill[R] (0,0) circle (.09); \draw[O] (0,1.5) arc (90:60:1.5); \node[O] at (.5,1.85) {$\varphi$}; \draw[R,->,line width=1.3pt] (1.9,3.02) -- (1.9,2.0) node[right,R] {$m(g+\ddot s)$};
+\end{tikzpicture}
+% 2 two instants: nail above, nail below
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[K!45,dashed] (0,-.5) -- (0,4.3); \draw[K!35] (-.5,0) -- (.5,0); \draw[line width=2pt] (0,-.45) -- (1.45,3.05); \fill[O!80] (1.45,3.05) circle (.22); \fill[R] (0,-.45) circle (.09); \draw[R,->,line width=1.5pt] (1.45,3.05) -- (1.45,1.75) node[right,R] {$m(g+a\omega^2)$}; \draw[B] (0,3.05) -- (1.23,3.05) node[midway,above,B] {$l\sin(\theta-\xi)$}; \node at (.6,-1.1) {(a)};
+\begin{scope}[xshift=5.6cm]
+\draw[K!45,dashed] (0,-.5) -- (0,4.3); \draw[K!35] (-.5,0) -- (.5,0); \draw[line width=2pt] (0,.45) -- (2.05,3.6); \fill[O!80] (2.05,3.6) circle (.22); \fill[R] (0,.45) circle (.09); \draw[G,->,line width=1.5pt] (2.05,3.6) -- (2.05,4.85) node[right,G] {$m(a\omega^2-g)$}; \draw[B] (0,3.6) -- (1.83,3.6) node[midway,above,B] {$l\sin(\theta+\xi)$}; \node at (.6,-1.1) {(b)};
+\end{scope}
+\end{tikzpicture}
+% 3 the trap in cross section
+\begin{tikzpicture}[x=1.15cm,y=1.15cm]
+\draw[fill=O!60] (-3.24,-.12) rectangle (-.65,0) (.65,-.12) rectangle (3.24,0); \draw[fill=K!35] (-.6,-.12) rectangle (.6,0) (-4.2,-.12) rectangle (-3.29,0) (3.29,-.12) rectangle (4.2,0); \draw[K!45,dashed] (0,0) -- (0,2.3); \fill[B] (0,.96) circle (.09); \draw[<->] (-.3,0) -- (-.3,.96) node[midway,left] {$z_0$}; \draw[<->] (0,-.4) -- (.65,-.4) node[midway,below] {$r_1$}; \draw[<->] (0,-1.05) -- (3.24,-1.05) node[midway,below] {$r_2$};
+\node[O] at (2,.35) {$V\cos\omega t$}; \node at (-3.85,.3) {$0$}; \draw[->] (0,1.5) -- (0,2.3) node[right] {$z$}; \draw[->] (.3,.96) -- (1.1,.96) node[right] {$r$};
+\end{tikzpicture}
+\end{document}
