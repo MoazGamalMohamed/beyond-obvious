@@ -41,8 +41,8 @@ export const duo = (ar, en, x, y, px, o = {}) => { txt(ar, x, y, px, { sh: 14, .
 export function rr(x, y, w, h, r, f, st, lw = 2) { g.beginPath(); g.roundRect(x, y, w, h, r); if (f) { g.fillStyle = f; g.fill(); } if (st) { g.strokeStyle = st; g.lineWidth = lw; g.stroke(); } }
 export function pill(s, x, y, px, { c = C.ink, bg = C.gold, a = 1, st } = {}) { if (a <= 0) return; g.save(); g.globalAlpha *= a; g.font = F(px, 800); const w = g.measureText(s).width + px * 1.3, h = px * 1.75; rr(x - w / 2, y - h / 2, w, h, h / 2, bg, st); g.restore(); txt(s, x, y + px * .06, px, { c, a, wt: 800 }); }
 // tag: says what the picture is (real measurement, simulation, drawing)
-export function tag(kind, a = 1) {
-  const T = { real: ['قياس حقيقيّ', 'measured data, 1913', C.gold], sim: ['محاكاة', 'simulation', C.cyan], draw: ['رسم توضيحيّ', 'illustration', '#c9b8ff'] }[kind]; if (a <= 0) return;
+export function tag(kind, a = 1, year = 1913) {
+  const T = { real: ['قياس حقيقيّ', `measured data, ${year}`, C.gold], sim: ['محاكاة', 'simulation', C.cyan], draw: ['رسم توضيحيّ', 'illustration', '#c9b8ff'] }[kind]; if (a <= 0) return;
   g.save(); g.globalAlpha *= a; rr(54, 50, 330, 74, 14, 'rgba(6,14,24,.72)', T[2], 2.5); g.fillStyle = T[2]; g.beginPath(); g.arc(86, 87, 8, 0, TAU); g.fill(); txt(T[0], 112, 76, 27, { al: 'left', c: T[2], wt: 800 }); txt(T[1], 112, 105, 18, { al: 'left', dir: 'ltr', c: C.dim, wt: 600 }); g.restore();
 }
 export function glow(x, y, r, col, a = 1) { if (a <= 0 || r <= 0) return; g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha *= Math.min(1, a); const G = g.createRadialGradient(x, y, 0, x, y, r); G.addColorStop(0, col); G.addColorStop(.25, col + '88'); G.addColorStop(1, col + '00'); g.fillStyle = G; g.fillRect(x - r, y - r, 2 * r, 2 * r); g.restore(); }
