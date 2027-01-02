@@ -283,7 +283,7 @@ VIS = {
     ("c7", 1): dict(kind="number", text="١٩٦٧", on="ألف"),
     ("c7", 2): dict(kind="duo", mood_E="shock", props=[("269b", "بالذرة", 960, 250, 210)]),
     ("c7", 3): dict(kind="photo", photo=ATOMIC, move="in"),
-    ("c7", 4): dict(kind="number", text="٩٬١٩٢٬٦٣١٬٧٧٠", on="مليار"),
+    ("c7", 4): dict(kind="number", text="٩،١٩٢،٦٣١،٧٧٠", on="مليار"),
     ("c7", 5): dict(kind="duo", mood_E="happy", props=[("1f4f1", "تليفون", 960, 250, 200)]),
     ("c7", 7): dict(kind="duo", mood_P="smug", props=[("1f6f0", "الساعات", 960, 250, 210)]),
     ("c7", 9): dict(kind="duo", mood_E="shock", props=[("1f5fa", "أتوه", 960, 250, 210)]),

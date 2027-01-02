@@ -26,7 +26,7 @@ BEATS = [
     dict(shot="react", who="E", mood="angry", bg="burst2", sticker=("ده عدد؟!", "عدد"),
          props=[P("1f92f", w=0, x=820, y=560, size=200, anim="shake")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f9cd", w="واحد", x=360, y=700, size=260, anim="pop"),
-         P("1f41c", w="نملة", x=760, y=700, size=200, anim="bob")], number=("٢٫٥ مليون", "اتنين", 540, 360, 120)),
+         P("1f41c", w="نملة", x=760, y=700, size=200, anim="bob")], number=("٢,٥ مليون", "اتنين", 540, 360, 120)),
     dict(shot="scene", bg="sky", who="P", props=[P("2696_fe0f", w="ووزنهم", x=560, y=700, size=340, anim="squash")],
          number=("٢٠٪", "عشرين", 540, 360, 130)),
     dict(shot="react", who="E", mood="panic", bg="burst3", sticker=("نملة واحدة!", "واحدة"),

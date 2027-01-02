@@ -324,6 +324,8 @@ def _resolve_beat(text, b):
 def build(ep, beats):
     """-> SHOTS, TRANS, SFX(tl), SCREEN_TEXT for the engine (fs_story)."""
     assert len(beats) == len(ep["lines"]), "one beat per spoken line"
+    if any(ch in str(beats) for ch in "\u066b\u066c"):          # Tajawal has no ٫ ٬ : they show as empty boxes (A25, A26, Jan 2)
+        raise ValueError("use , for decimals and ، for thousands: the font has no ٫ ٬")
     beats = [_resolve_beat(text, b) for (_who, text, _o), b in zip(ep["lines"], beats)]
     shots = [_shot(b) for b in beats]
     trans = [None] + [b.get("trans", "wipe" if i % 2 else "flash") for i, b in enumerate(beats[1:], 1)]

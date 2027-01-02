@@ -28,7 +28,7 @@ BEATS = [
     dict(shot="scene", bg="sky", who="P", props=[P("1f573_fe0f", w="حفرة", x=560, y=700, size=320, anim="pulse")],
          number=("١٢ كم", "اتناشر", 540, 360, 120)),
     dict(shot="scene", bg="space", who="P", props=[P("1f30d", w=0, x=560, y=720, size=460, anim="spin")],
-         number=("٠٫٢٪", "واحد", 540, 340, 120), arrow=("السكة", 560, 520, 860, 300)),
+         number=("٠,٢٪", "واحد", 540, 340, 120), arrow=("السكة", 560, 520, 860, 300)),
     dict(shot="react", who="E", mood="smug", bg="burst3", sticker=("جاروف أكبر!", "جاروف"),
          props=[P("26cf_fe0f", w="جاروف", x=820, y=560, size=200, anim="shake")], end_sfx="boing"),
 ]

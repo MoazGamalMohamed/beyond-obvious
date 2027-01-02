@@ -1,16 +1,26 @@
 {
- "shards": 1,
- "parallel": 1,
+ "shards": 2,
+ "parallel": 2,
  "jobs": [
   {
-   "code": "FS-P045",
-   "base": "gpu_takes_d16/FS-P045",
+   "code": "FS-A38",
+   "base": "gpu_takes_d16/FS-A38",
    "line": 0,
    "words": "*",
    "k": 16,
    "min_clean": 1,
    "keep_top": 3,
-   "why": "guide said dimaghik to a man, fixed"
+   "why": "cadence listened, reworded"
+  },
+  {
+   "code": "FS-P072",
+   "base": "gpu_takes_d16/FS-P072",
+   "line": 0,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "cadence listened, reworded"
   }
  ]
 }

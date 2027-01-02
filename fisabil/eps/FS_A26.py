@@ -28,7 +28,7 @@ BEATS = [
     dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("وأنا تيتة؟!", "تيتة"),
          props=[P("1f475", w="تيتة", x=820, y=560, size=240, anim="bob")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f635_200d_1f4ab", w="الكبيرة", x=780, y=700, size=240, anim="spin")],
-         number=("٧٩٩٬٩٩٩٬٩٩٩", "والأعداد", 540, 400, 96), labels=[("طويلة!", "طويلة", 330, 760)]),
+         number=("٧٩٩،٩٩٩،٩٩٩", "والأعداد", 540, 400, 96), labels=[("طويلة!", "طويلة", 330, 760)]),
     dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", sticker=("هحتفل النهارده!", "هحتفل"),
          props=[P("1f973", w="النهارده", x=820, y=560, size=220, anim="bob")], confetti="النهارده", end_sfx="boing"),
 ]

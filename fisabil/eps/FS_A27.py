@@ -24,7 +24,7 @@ BEATS = [
     dict(shot="scene", bg="space", who="P", props=[P("1f30d", w="هنا", x=320, y=700, size=300, anim="spin"),
          P("1f315", w="هناك", x=780, y=700, size=200, anim="bob")], number=("÷ ٦", "أضعف", 540, 380, 140)),
     dict(shot="scene", bg="space", who="P", props=[P("1f9d1_200d_1f680", w="نطة", x=540, y=820, size=230, anim="fly")],
-         labels=[("٠٫٥ م", "نص", 300, 780)], number=("٣ متر!", "تلاتة", 700, 380, 130), kick="تلاتة"),
+         labels=[("٠,٥ م", "نص", 300, 780)], number=("٣ متر!", "تلاتة", 700, 380, 130), kick="تلاتة"),
     dict(shot="react", who="E", mood="angry", bg="burst2", sticker=("بس؟!", "بس"),
          props=[P("1f31f", w="للنجوم", x=820, y=520, size=200, anim="pulse")]),
     dict(shot="scene", bg="space", who="P", props=[P("1f9d1_200d_1f680", w="وهتنزلي", x=540, y=600, size=260, anim="drop")],

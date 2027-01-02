@@ -65,7 +65,8 @@ def confirmed(reason, word, per, j, ipa, heard=None):
         return wrote or t is None or any(cls_i(x) in ("t", "d") for x in t)
     if "said to a man" in reason:                                  # -ak for -ik: the IPA listener must hear an a there too
         flat = [(x, w) for w, p in enumerate(per) for x in p]; off = sum(len(p) for p in per[:j])
-        k = next((i for i in range(len(per[j]) - 1, 0, -1) if per[j][i] in ("k", "kk")), None)
+        k = next((i for i in range(len(per[j]) - 1, max(0, len(per[j]) - 3), -1) if per[j][i] in ("k", "kk")), None)
+        if k is None: return False                                 # the -k itself was not heard in this word (split), so nothing shows a man
         mp = align([cls_s(x) for x, _ in flat], [cls_i(x) for x in ipa])
         m = mp[off + k] if k else None
         return not m or ipa[m - 1][:1] not in "iɪ"            # Jan 2: cadence heard B31 «رجلِك» as riglak in 8 of 8 windows where this listener wrote e: only a clear i clears it

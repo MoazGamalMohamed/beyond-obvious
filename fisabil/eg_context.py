@@ -238,3 +238,4 @@ def as_construct(diac):
     if stem.endswith("ا"):
         return stem + keep + "ت"
     return stem + keep + "ِت"
+PLAIN |= {("عايزة", "أطير")}   # A38: I want to fly

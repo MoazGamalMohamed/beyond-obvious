@@ -240,7 +240,7 @@ VIS = {
     ("c1", 16): dict(kind="duo", set="night", mood_E="dizzy", props=[("1f643", "بالمقلوب", 960, 250, 210)]),
     ("c2", 0): dict(kind="photo", photo=SUN, move="in"),
     ("c2", 1): dict(kind="number", text="≈ ١٥٠ مليون كيلو", on="وخمسين", photo=SUN),
-    ("c2", 3): dict(kind="number", text="≈ ٣٠٠٬٠٠٠ كيلو في الثانية", on="ألف"),
+    ("c2", 3): dict(kind="number", text="≈ ٣٠٠،٠٠٠ كيلو في الثانية", on="ألف"),
     ("c2", 4): dict(kind="duo", mood_P="smug", props=[("1f30d", "الأرض", 960, 250, 210)]),
     ("c2", 5): dict(kind="duo", mood_E="shock", props=[("1f6cb_fe0f", "الكنبة", 960, 250, 200)]),
     ("c2", 6): dict(kind="number", text="≈ ٨ دقايق", on="تمن", photo=SUN),
