@@ -1,6 +1,5 @@
 {
  "k": 4,
- "path": "/tmp/takes/FS-P045/L01.c0.wav",
  "score": 2,
  "ear_bad": [],
  "sound": [],
@@ -10,10 +9,10 @@
  "vowel": [],
  "heavy_bad": [],
  "hes": [
-  "rushed: 25 phones/s vs line 14"
+  "rushed: 25 phones/s vs line 12"
  ],
  "unref": [
-  "بَطَل",
+  "بَطَّل",
   "يِنْزِل",
   "قُدَّام"
  ],
@@ -22,44 +21,46 @@
   "E": "الدم بطل ينزل من قدام",
   "C": "الدم بطل ينزل من قدام"
  },
- "phones": "dd a mm a b A T A l y a n z i l m i n < u dd aa m",
- "ipa": "d a m m a b a t a l iː ɪ n z ɪ m ɪ n ʊ d d ɛ m",
+ "phones": "dd a mm a b A TT A l y a n z i l m i n < u dd aa m",
+ "ipa": "e d a m m a b a t̪ a l j ɪ n z i m i n u d d e m",
  "words": [
   [
    "الدم",
    0.0,
-   0.43
+   0.37
   ],
   [
-   "بطل",
-   0.43,
-   0.79
+   "بطّل",
+   0.37,
+   0.77
   ],
   [
    "ينزل",
-   0.79,
-   1.09
+   0.77,
+   1.07
   ],
   [
    "من",
-   1.09,
-   1.21
+   1.07,
+   1.19
   ],
   [
    "قدام",
-   1.21,
+   1.19,
    1.59
   ]
  ],
- "say": "الدَّمّ بَطَل يِنْزِل مِن أُدَّام،",
- "i": 1,
- "text": "الدم بطل ينزل من قدام…",
- "takes": 3,
- "sec": 146,
- "all_scores": [
-  2,
-  2,
-  3
- ],
- "model": "/tmp/m/merged860"
+ "say": "الدَّمّ بَطَّل يِنْزِل من أُدَّام،",
+ "text": "الدم بطّل ينزل من قدام…",
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-P045_L01_line/L01.c12.wav",
+   "say": "الدَّمّ بَطَّل يِنْزِل من أُدَّام،",
+   "pace": 0.09
+  }
+ ]
 }
