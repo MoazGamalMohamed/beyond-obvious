@@ -1,0 +1,331 @@
+% notes.tex: written notes of Lecture 5 of analytical mechanics (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، المحاضرة 5}}\fancyhead[L]{\small\textarabic{القوّة التي لم نكتبها}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries القوّة التي لم نكتبها}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، المحاضرة 5: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+متزلّج ينزلق من قمّة قبّة من الجليد. ينزل على مهل، ثمّ يسرع، ثمّ يترك السطح ويطير. عند أيّ نقطة؟ الذي يقرّر هو قوّة السطح: حين تصير صفرًا ينتهي التلامس. لكنّنا في المحاضرة الرابعة برهنّا أنّنا نستطيع أن نحذف هذه القوّة، وحذفناها. فكيف نستعيدها من دون أن نعود إلى رسم القوى؟ وهذا سؤال كلّ مهندس: كم يتحمّل الجسر، ومتى ينقطع الحبل، ومتى تنزلق العجلة.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.1cm}>{\raggedleft\arraybackslash}p{5.9cm}>{\raggedleft\arraybackslash}p{4.2cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & كيف نرى قوّة السطح؟ & نسمح للمتزلّج أن يترك السطح في الخيال، ونكتب القيد معادلة منفصلة & كيف ندخل القيد في الحساب؟\\
+2 & ما الذي يعيد القوّة؟ & مضروب لاغرانج $\lambda$ (المبرهنة \ref{thm:mult}) & متى تصير هذه القوّة صفرًا؟\\
+3 & أين يطير المتزلّج؟ & عند $\cos\theta=2/3$، أي $48^\circ$، مهما كانت الكتلة والجاذبيّة والحجم (المعادلة \ref{eq:leave}) & وهل للاحتكاك مضروب أيضًا؟\\
+4 & من يفوز بالسباق؟ & الكرة، والاحتكاك السكونيّ هو المضروب (المعادلة \ref{eq:acc}) & هل كلّ قيد يحذف إحداثيًّا؟\\
+5 & ماذا عن قيد على السرعة؟ & لا يحذف موضعًا، ونضع مضروبه في المعادلات لا في الفعل (المعادلة \ref{eq:nh}) & لماذا لا تتغيّر الطاقة والزخم؟ (المحاضرة 6)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: معادلة أويلر ولاغرانج، ومبدأ دالامبير والإزاحة الافتراضيّة من المحاضرة الرابعة. النقطة فوق الرمز مشتقّة بالنسبة إلى الزمن. وفي الأمثلة $g=10\ \mathrm{m/s^2}$.
+
+\section{الخطوة الأولى: نحرّر المتزلّج}
+\want{أن تظهر قوّة السطح في معادلاتنا.}
+\subsection{الإحداثيّ الذي ينقصنا}
+في المحاضرة الرابعة اخترنا إحداثيًّا واحدًا لكلّ درجة حرّيّة. هنا هو الزاوية $\theta$ من القمّة، وهي تسأل: ماذا يحدث على امتداد السطح؟ وقوّة السطح عموديّة عليه، فلا تظهر. لنراها نحتاج إلى إحداثيّ يتغيّر في اتّجاهها، وهو البعد عن مركز القبّة $r$.
+
+نسمح للمتزلّج في الخيال أن يرتفع عن السطح أو أن يغوص فيه. فله الآن إحداثيّان، $r$ و$\theta$، ومعادلة قيد منفصلة (الشكل \ref{fig:dome}):
+\begin{equation}f(r,\theta)=r-R=0 ,\label{eq:f}\end{equation}
+حيث $R$ نصف قطر القبّة. المقدار $f$ هو ارتفاع المتزلّج فوق السطح.
+\fig{.44}{sketch1}{القبّة من الجانب. الزاوية $\theta$ من القمّة، والبعد عن المركز $r$، ونصف القطر $R$، وقوّة السطح $\vec N$ على امتداد $r$.}{fig:dome}
+
+\subsection{الجليد نابض قاسٍ}
+لا سطح صلبًا تمامًا. الجليد تحت المتزلّج ينضغط قليلًا، فهو نابض قسوته $k$ كبيرة جدًّا. طاقته وقوّته على امتداد $r$
+\begin{equation}U_f=\tfrac12\,k\,f^2,\qquad F_r=-k\,f .\label{eq:spring}\end{equation}
+حين يغوص المتزلّج يكون $f<0$ فتكون القوّة نحو الخارج. والآن نجعل الجليد أقسى عشر مرّات. العمق الذي يلزم لحمل المتزلّج يقلّ عشر مرّات، والقوّة لا تتغيّر. هذه نتائج البرنامج عند الزاوية نفسها، لمتزلّج كتلته $70\ \mathrm{kg}$ على قبّة نصف قطرها $10\ \mathrm{m}$:
+\begin{center}\small\begin{tabular}{@{}lccc@{}}\toprule
+القسوة $k$ (\en{N/m}) & $3\times10^4$ & $3\times10^5$ & $3\times10^6$\\\midrule
+العمق $|f|$ (\en{m}) & $1.5\times10^{-2}$ & $1.5\times10^{-3}$ & $1.5\times10^{-4}$\\
+القوّة مقسومة على الوزن & $0.63$ & $0.63$ & $0.63$\\\bottomrule
+\end{tabular}\end{center}
+\mean{السطح التامّ نهاية: $k\to\infty$ و$f\to0$، وحاصل ضربهما قوّة محدودة. فلا نحتاج إلى قسوة الجليد. نجعل هذه القوّة مجهولًا جديدًا، ونترك المعادلات تجدها.}
+\nextstep{كيف نكتب معادلات فيها هذا المجهول؟}
+
+\section{الخطوة الثانية: المضروب}
+\want{طريقة تعطي الحركة وقوّة القيد معًا.}
+\subsection{أعلى نقطة على الطريق}\label{sec:hill}
+نبدأ بمسألة أبسط. جبل ارتفاعه $h(x,y)$، وعلى سفحه طريق معادلته $f(x,y)=0$. أين أعلى نقطة على الطريق؟ على الخريطة خطوط تساوي الارتفاع (\en{contour lines}). إذا قطع الطريق أحدها فنحن نصعد أو ننزل. فعند أعلى نقطة لا يقطع الطريق الخطّ، بل يلمسه (الشكل \ref{fig:hill}).
+
+التدرّج (\en{gradient}) $\nabla h$ عموديّ على خطّ الارتفاع، و$\nabla f$ عموديّ على الطريق. والخطّان متلامسان، فالتدرّجان على استقامة واحدة:
+\begin{equation}\nabla h=-\lambda\,\nabla f .\label{eq:grad}\end{equation}
+\fig{.5}{sketch2}{خريطة الجبل من فوق. الخطوط الرماديّة خطوط تساوي الارتفاع، والأزرق منها يلمس الطريق $f=0$ عند أعلى نقطة. هناك يكون $\nabla h$ و$\nabla f$ على استقامة واحدة.}{fig:hill}
+العدد $\lambda$ اسمه \textbf{مضروب لاغرانج} (\en{Lagrange multiplier})، وإشارته اختيار. والمعادلة \eqref{eq:grad} تقول شيئًا أجمل: النقطة التي نبحث عنها موضع سكون للدالّة $h+\lambda f$ في المستوي كلّه، لا على الطريق وحده.
+
+\subsection{الشيء نفسه بالفعل}
+نضيف إلى اللاغرانجيّ القيد مضروبًا في $\lambda$:
+\begin{equation}S=\int_{t_1}^{t_2}\left[L(q,\dot q,t)+\lambda(t)\,f(q,t)\right]\dd t .\label{eq:S}\end{equation}
+القيد يعمل في كلّ لحظة، فلكلّ لحظة قيمة $\lambda(t)$. وقد يبدو أنّنا أضفنا صفرًا. على السطح نعم. لكنّ المسارات القريبة التي نجرّبها تخرج عن السطح، وهناك $f\neq0$. والمعادلات تأتي من هذه التجربة.
+
+\begin{thm}[معادلات لاغرانج مع مضروب]\label{thm:mult}
+ليكن القيد $f(q_1,\dots,q_n,t)=0$ مثاليًّا، وليكن أحد المقادير $\partial f/\partial q_k$ على الأقلّ غير صفر على الحركة. عندئذ توجد دالّة واحدة $\lambda(t)$ بحيث
+\begin{equation}\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q_k}-\frac{\partial L}{\partial q_k}=\lambda\,\frac{\partial f}{\partial q_k},\qquad k=1,\dots,n .\label{eq:mult}\end{equation}
+\end{thm}
+\begin{proof}
+نرمز إلى الطرف الأيسر بالرمز $E_k$. من مبدأ دالامبير (المحاضرة الرابعة) قوّة القيد المثاليّ لا تبذل شغلًا افتراضيًّا، فيكون في كلّ لحظة
+\begin{equation}\sum_kE_k\,\delta q_k=0\qquad\text{لكلّ $\delta q_k$ تحقّق}\qquad\sum_k\frac{\partial f}{\partial q_k}\,\delta q_k=0 .\label{eq:both}\end{equation}
+الشرط الثاني يقول إنّ الإزاحة تبقى على السطح. ليس كلّ $\delta q_k$ حرًّا، فلا نستطيع أن نقول إنّ كلّ $E_k$ صفر. نضرب الشرط الثاني في عدد $\lambda$ ونطرحه من الأوّل:
+\[\sum_k\left[E_k-\lambda\,\frac{\partial f}{\partial q_k}\right]\delta q_k=0 .\]
+ليكن $\partial f/\partial q_1\neq0$. نختار $\lambda=E_1\big/(\partial f/\partial q_1)$ فيصير القوس الأوّل صفرًا. والباقية $\delta q_2,\dots,\delta q_n$ حرّة، لأنّ الشرط يحدّد $\delta q_1$ وحده منها. نختار واحدة منها غير صفر والباقي أصفارًا، فيكون قوسها صفرًا أيضًا.
+\end{proof}
+المعادلات \eqref{eq:mult} مع $f=0$ عددها $n+1$، والمجاهيل $n+1$: الإحداثيّات و$\lambda$. وإذا كانت القيود أكثر من واحد، $f_a=0$، فلكلّ منها مضروب، والطرف الأيمن $\sum_a\lambda_a\,\partial f_a/\partial q_k$. والمعادلات نفسها تخرج من جعل الفعل \eqref{eq:S} ساكنًا، حين نغيّر كلّ الإحداثيّات و$\lambda$ أيضًا.
+
+\subsection{ما معنى المضروب؟}\label{sec:meaning}
+\textbf{المعنى الأوّل: القوّة.} الطرف الأيمن من \eqref{eq:mult} يقف مكان قوّة القيد المعمّمة (\en{generalized force of constraint}) $Q_k$ في معادلات نيوتن. مثال: صندوق ارتفاعه $z$ على طاولة ارتفاعها $h$، فالقيد $f=z-h$:
+\[m\ddot z=-mg+\lambda\quad\text{(طريقتنا)},\qquad m\ddot z=-mg+N\quad\text{(نيوتن)}.\]
+إذن $\lambda=N$. وإذا كان $f$ مسافة، كما في هذا المثال وفي القبّة، فالمضروب قوّة بالنيوتن. وهو أيضًا نهاية النابض القاسي: نقارن \eqref{eq:mult} بقوّة النابض \eqref{eq:spring} فنجد $\lambda=-k\,f$.
+
+\textbf{المعنى الثاني: أثر القيد.} في السكون تصير \eqref{eq:mult} $\partial U/\partial q_k=\lambda\,\partial f/\partial q_k$. نحرّك القيد قليلًا فيصير $f=c$. موضع السكون ينتقل بمقدار $\dd q_k$، وتتغيّر الطاقة
+\begin{equation}\dd U=\sum_k\frac{\partial U}{\partial q_k}\,\dd q_k=\lambda\sum_k\frac{\partial f}{\partial q_k}\,\dd q_k=\lambda\,\dd c .\label{eq:price}\end{equation}
+نرفع الطاولة مترًا فتزيد طاقة الصندوق $mg$، وهذا هو $\lambda$.
+\mean{المضروب يجيب عن سؤالين معًا. ما القوّة التي تبقي القيد صحيحًا؟ وكم تتغيّر النتيجة إذا حرّكنا القيد قليلًا؟ والسؤال الثاني سبب استعماله في الاقتصاد والهندسة: القيد الذي له أكبر $\lambda$ هو الذي يستحقّ أن نغيّره أوّلًا.}
+\nextstep{عندنا القوّة. فأين تصير صفرًا؟}
+
+\section{الخطوة الثالثة: أين يطير المتزلّج؟}
+\want{النقطة التي يترك فيها المتزلّج سطح القبّة.}
+\subsection{الحساب}
+للسرعة جزآن متعامدان، $\dot r$ نحو الخارج و$r\dot\theta$ على امتداد السطح. والارتفاع $r\cos\theta$. فاللاغرانجيّ مع القيد
+\begin{equation}L+\lambda f=\tfrac12m\left(\dot r^2+r^2\dot\theta^2\right)-mgr\cos\theta+\lambda\,(r-R).\label{eq:L}\end{equation}
+معادلة $r$:
+\begin{equation}m\ddot r=m\,r\,\dot\theta^2-mg\cos\theta+\lambda .\label{eq:r}\end{equation}
+الحدّ الأوّل في اليمين هو الحدّ الطارد المركزيّ، والثاني جزء الوزن نحو المركز، والثالث القوّة الجديدة. والآن نفرض القيد، وليس قبل ذلك: لو وضعنا $r=R$ في \eqref{eq:L} لاختفت هذه المعادلة كلّها ومعها $\lambda$. مع $r=R$ يكون $\ddot r=0$:
+\begin{equation}\lambda=mg\cos\theta-mR\,\dot\theta^2 .\label{eq:lam}\end{equation}
+\mean{الوزن يدفع المتزلّج نحو المركز بقوّة $mg\cos\theta$. جزء من هذا الدفع، $mR\dot\theta^2$، يلزم ليبقى على القوس. والسطح يحمل ما يزيد على ذلك.}
+
+بقيت السرعة. الطاقة لا تتغيّر. نزل المتزلّج $R(1-\cos\theta)$ من السكون، فيكون
+\begin{equation}R^2\dot\theta^2=2gR\,(1-\cos\theta).\label{eq:en}\end{equation}
+نعوّض في \eqref{eq:lam}:
+\begin{equation}\lambda=mg\,(3\cos\theta-2).\label{eq:N}\end{equation}
+عند القمّة $\lambda=mg$، فالسطح يحمل الوزن كلّه. ثمّ تنقص القوّة، وتصير صفرًا عند
+\begin{equation}\cos\theta=\frac23,\qquad\theta\approx48^\circ .\label{eq:leave}\end{equation}
+وهناك يكون المتزلّج قد نزل $R/3$.
+
+\textbf{أين الكتلة والجاذبيّة وحجم القبّة؟} اختفت كلّها. الجاذبيّة تعمل مرّتين: تضغط المتزلّج على السطح، وتعطيه السرعة التي تبعده عنه. فإذا تضاعفت تضاعف الاثنان معًا وبقيت الزاوية.
+
+\textbf{إذا بدأ بسرعة $v_0$} زاد $v_0^2$ في الطرف الأيمن من \eqref{eq:en}، فتصير نقطة المغادرة
+\begin{equation}\cos\theta=\frac23+\frac{v_0^2}{3gR}.\label{eq:v0}\end{equation}
+الآن تظهر $g$ و$R$، لأنّ في المسألة سرعة نقارن بها. وعند $v_0=\sqrt{gR}$ يطير من القمّة مباشرة. فالسيّارة التي تعبر قمّة جسر محدّب نصف قطره $40\ \mathrm{m}$ بسرعة $20\ \mathrm{m/s}$، أي $72\ \mathrm{km/h}$، تفقد الطريق.
+
+\subsection{قيد يدفع ولا يشدّ}
+بعد نقطة المغادرة تعطي \eqref{eq:N} قوّة سالبة، أي سطحًا يشدّ المتزلّج. والجليد لا يشدّ. فالقيد الصحيح متباينة (\en{unilateral constraint})، والقاعدة
+\begin{equation}f\ge0,\qquad\lambda\ge0,\qquad\lambda\,f=0 .\label{eq:kkt}\end{equation}
+إمّا تلامس، وإمّا قوّة صفر. وحين يريد $\lambda$ أن يغيّر إشارته ينتهي القيد ويبدأ السقوط الحرّ.
+
+القاعدة نفسها أساس البحث عن أفضل قيمة مع متباينات، وتسمّى هناك شروط \en{Karush--Kuhn--Tucker}. مثال من تعلّم الآلة: نريد أن نفصل بين صنفين من النقاط بأوسع طريق. كلّ نقطة قيد: ألّا تدخل الطريق. والنقاط التي على حافّة الطريق وحدها لها $\lambda>0$، ومنها وحدها يُحسب الحدّ. وتسمّى \textbf{متّجهات الدعم} (\en{support vectors}) \cite{cortes1995}. أمّا بقيّة النقاط فنستطيع أن نحذفها ولا يتغيّر شيء.
+
+\subsection{اختبار بقانون نيوتن وحده}
+البرنامج يعرف قانون نيوتن، وجليدًا هو نابض قاسٍ يدفع ولا يشدّ. لا زاوية فيه ولا لاغرانجيّ ولا مضروب. يبدأ المتزلّج من القمّة بسرعة صغيرة، ونسجّل متى تصير قوّة الجليد صفرًا (الشكل \ref{fig:skier}).
+\fig{.62}{skier}{(a) قوّة السطح مقسومة على الوزن: الخطّ من المعادلة \ref{eq:N}، والنقاط من قانون نيوتن وحده. (b) زاوية المغادرة لمتزلّج يبدأ من القمّة بسرعة $v_0$، ونصف القطر $10\ \mathrm{m}$: الخطّ من المعادلة \ref{eq:v0}، والنقاط من البرنامج.}{fig:skier}
+غادر عند $48.2^\circ$، والنقاط على الخطّ.
+\nextstep{وهل للاحتكاك مضروب أيضًا؟}
+
+\section{الخطوة الرابعة: التدحرج}
+\want{أن نعرف من يفوز بالسباق: الكرة أم الأسطوانة أم الحلقة.}
+\subsection{القيد وطاقة الدوران}
+لكلّ جسم عددان: المسافة $x$ على المنحدر، وزاوية الدوران $\varphi$. نصف قطره $b$ وكتلته $m$، وزاوية المنحدر $\alpha$ (الشكل \ref{fig:roll}). والقيد
+\begin{equation}f=x-b\,\varphi=0 .\label{eq:roll}\end{equation}
+اسمه \textbf{التدحرج بلا انزلاق} (\en{rolling without slipping}). معناه أنّ نقطة التلامس ساكنة في كلّ لحظة، كما رأينا في العجلة التي رسمت الدويريّ في المحاضرة الثانية.
+\fig{.5}{sketch3}{جسم يتدحرج على منحدر. الاحتكاك السكونيّ يدفع نحو أعلى المنحدر، وهو المضروب $\lambda$ مع إشارته.}{fig:roll}
+
+طاقة الدوران مجموع طاقات القطع الصغيرة. سرعة القطعة $i$ هي بعدها عن المحور $\rho_i$ في $\dot\varphi$:
+\begin{equation}\sum_i\tfrac12m_i\,\rho_i^2\,\dot\varphi^2=\tfrac12I\dot\varphi^2,\qquad I=\sum_im_i\,\rho_i^2 .\label{eq:I}\end{equation}
+المقدار $I$ اسمه \textbf{عزم القصور الذاتيّ} (\en{moment of inertia}). في الحلقة كلّ الكتلة على البعد $b$، فـ$I=mb^2$. وفي الأسطوانة $I=\tfrac12mb^2$، وفي الكرة $I=\tfrac25mb^2$ (المسألة 1). وطاقة جسم يسير ويدور هي $\tfrac12m\dot x^2+\tfrac12I\dot\varphi^2$، لأنّ مركز كتلته على المحور فيختفي الحدّ المختلط.
+
+\subsection{المضروب هو الاحتكاك}
+\begin{equation}L+\lambda f=\tfrac12m\dot x^2+\tfrac12I\dot\varphi^2+mgx\sin\alpha+\lambda\,(x-b\varphi).\label{eq:Lroll}\end{equation}
+المعادلتان:
+\begin{equation}m\ddot x=mg\sin\alpha+\lambda,\qquad I\ddot\varphi=-\lambda\,b .\label{eq:two}\end{equation}
+المضروب وحده يدير الجسم. فهو \textbf{الاحتكاك السكونيّ} (\en{static friction}) على امتداد المنحدر، وهو القوّة التي تمنع نقطة التلامس من الانزلاق. نضع $\ddot x=b\,\ddot\varphi$ ونحلّ:
+\begin{equation}\ddot x=\frac{g\sin\alpha}{1+I/(mb^2)},\qquad\lambda=-\frac{mg\sin\alpha}{1+mb^2/I}.\label{eq:acc}\end{equation}
+الإشارة السالبة تعني أنّه يدفع نحو أعلى المنحدر، فيبطئ الجسم ويديره.
+\begin{center}\small\begin{tabular}{@{}lccccc@{}}\toprule
+& $I/(mb^2)$ & $\ddot x/(g\sin\alpha)$ & $|\lambda|/(mg\sin\alpha)$ & جزء الطاقة في الدوران & زمن $3\ \mathrm{m}$ عند $20^\circ$\\\midrule
+الكرة & $2/5$ & $5/7$ & $2/7$ & $2/7$ & $1.57\ \mathrm{s}$\\
+الأسطوانة & $1/2$ & $2/3$ & $1/3$ & $1/3$ & $1.62\ \mathrm{s}$\\
+الحلقة & $1$ & $1/2$ & $1/2$ & $1/2$ & $1.87\ \mathrm{s}$\\\bottomrule
+\end{tabular}\end{center}
+\mean{الارتفاع نفسه يعطي كلّ كيلوغرام الطاقة نفسها. والحلقة تضع نصفها في الدوران، فيبقى للسير أقلّ. لا كتلة في الجواب ولا حجم، بل شكل توزيع الكتلة فقط.}
+
+الاحتكاك هنا لا يأخذ طاقة، لأنّ نقطة التلامس لا تتحرّك. ولذلك كان هذا القيد مثاليًّا وصحّت المبرهنة \ref{thm:mult}. أمّا احتكاك الانزلاق فيأخذ الطاقة، وموعدنا معه في المحاضرة السابعة.
+
+\subsection{متى تنزلق العجلة؟}
+الطريق لا يعطي أيّ قوّة نطلبها. أكبر احتكاك سكونيّ هو $\mu$ في قوّة الضغط $mg\cos\alpha$، حيث $\mu$ \textbf{معامل الاحتكاك} (\en{coefficient of friction}). فمن \eqref{eq:acc} يبقى التدحرج ما دام
+\begin{equation}\tan\alpha\le\mu\left(1+\frac{mb^2}{I}\right).\label{eq:slip}\end{equation}
+للكرة $\tan\alpha\le\tfrac72\mu$. وإذا كان $\mu=0.3$ فالحدّ $46^\circ$ (الشكل \ref{fig:slip}).
+\fig{.6}{slip}{الاحتكاك على الكرة مقسومًا على وزنها، ومعامل الاحتكاك $\mu=0.3$. ما يحتاج إليه التدحرج من المعادلة \ref{eq:acc}، وأكبر ما يعطيه السطح $\mu\cos\alpha$. النقاط من برنامج لا يعرف القيد، بل يعرف احتكاك الانزلاق فقط.}{fig:slip}
+برنامج السباق أيضًا لا يعرف القيد \eqref{eq:roll}. فيه جسم يسير ويدور، واحتكاك عكس اتّجاه الانزلاق عند نقطة التلامس. والتدحرج يخرج وحده، بالتسارعات التي في الجدول.
+\mean{انتهى القيد هنا كما انتهى عند المتزلّج: حين يلزم مضروب لا يستطيع السطح أن يعطيه.}
+\nextstep{كلّ قيد حتّى الآن حذف إحداثيًّا. فهل هذا دائم؟}
+
+\section{الخطوة الخامسة: قيد على السرعة}
+\want{أن نفهم قيدًا يمنع سرعة ولا يمنع مكانًا.}
+\subsection{السيّارة بجانب الرصيف}
+موضع السيّارة ثلاثة أعداد: $x$ و$y$ وزاوية اتّجاهها $\theta$. والعجلات لا تنزلق نحو الجانب:
+\begin{equation}\dot x\sin\theta-\dot y\cos\theta=0 .\label{eq:car}\end{equation}
+لو كان هذا القيد مشتقّة معادلة $f(x,y,\theta)=0$ لكان هناك مواضع لا تصل إليها السيّارة. لكنّها تصل إلى كلّ موضع وبأيّ زاوية. ترجع وتدور في اتّجاه، ثمّ ترجع وتدور في الاتّجاه الآخر، ثمّ تتقدّم. فتعود إلى زاويتها وقد انتقلت نحو الجانب (المسألة 6). فلا توجد مثل هذه المعادلة. واسم القيد \textbf{غير هولونوميّ} (\en{non-holonomic constraint}).
+
+\subsection{أين نضع المضروب؟}
+ليكن القيد $\sum_ka_k(q)\,\dot q_k=0$. الإزاحات الافتراضيّة التي يسمح بها تحقّق $\sum_ka_k\,\delta q_k=0$، وقوّة القيد المثاليّ لا تبذل فيها شغلًا. هذا هو \eqref{eq:both} مع $a_k$ مكان $\partial f/\partial q_k$. والبرهان لم يستعمل إلّا هذا. إذن
+\begin{equation}\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q_k}-\frac{\partial L}{\partial q_k}=\lambda\,a_k .\label{eq:nh}\end{equation}
+المضروب في المعادلات، وليس في الفعل. ولو وضعنا $\lambda\sum_ka_k\dot q_k$ في الفعل لخرجت معادلات أخرى فيها $\dot\lambda$ (المعادلة \ref{eq:vak})، وحركة أخرى.
+
+\subsection{نصل زلّاجة على جليد مائل}
+نصل يدور حول نفسه بسرعة ثابتة $\omega$ على جليد ميله $\alpha$. المحور $x$ نحو أسفل المنحدر و$y$ نحو الجانب، والنصل يصنع مع $x$ زاوية $\theta=\omega t$ (الشكل \ref{fig:blade}). لا ينزلق إلّا على امتداده، أي \eqref{eq:car}. من \eqref{eq:nh}:
+\begin{equation}m\ddot x=mg\sin\alpha+\lambda\sin\theta,\qquad m\ddot y=-\lambda\cos\theta .\label{eq:blade}\end{equation}
+السرعة على امتداد النصل $v$، فـ$\dot x=v\cos\theta$ و$\dot y=v\sin\theta$. نضرب الأولى في $\cos\theta$ والثانية في $\sin\theta$ ونجمع، فيختفي $\lambda$:
+\begin{equation}\dot v=g\sin\alpha\,\cos\omega t\quad\Rightarrow\quad v=\frac{g\sin\alpha}{\omega}\,\sin\omega t .\label{eq:v}\end{equation}
+ثمّ نكامل مرّة أخرى:
+\begin{equation}x=\frac{g\sin\alpha}{2\omega^2}\,\sin^2\omega t,\qquad y=\frac{g\sin\alpha}{2\omega^2}\left(\omega t-\tfrac12\sin2\omega t\right).\label{eq:cyc}\end{equation}
+ينزل النصل قليلًا، ثمّ يعود إلى ارتفاعه الأوّل، ويسير نحو الجانب. لا ينزل في النهاية أبدًا. نضع $\psi=2\omega t$ و$\varrho=g\sin\alpha/4\omega^2$ فيكون $x=\varrho(1-\cos\psi)$ و$y=\varrho(\psi-\sin\psi)$. هذا هو الدويريّ الذي عرفناه في المحاضرة الثانية (الشكل \ref{fig:path}).
+\fig{.36}{sketch4}{النصل من فوق. المحور $x$ نحو أسفل المنحدر. السرعة $\vec v$ على امتداد النصل، وقوّة القيد عموديّة عليه.}{fig:blade}
+\fig{.62}{blade}{مسار النصل على جليد ميله $10^\circ$ و$\omega=2\ \mathrm{rad/s}$. الخطّ من المعادلة \ref{eq:cyc}، والنقاط من برنامج يعرف الوزن وقوّة شديدة تمنع الانزلاق نحو الجانب. نصل لا يدور ينزل في الزمن نفسه نحو $34\ \mathrm{m}$.}{fig:path}
+\mean{النصل لا يعطي طاقة، لكنّه يغيّر اتّجاه الحركة دائمًا، فيتحوّل السقوط إلى سير نحو الجانب. والإلكترون في مجال كهربائيّ ومجال مغناطيسيّ متعامدين يرسم الشكل نفسه. نعود إليه في المحاضرة الثامنة.}
+
+\subsection{تجربة تحكم}\label{sec:table}
+كرة من الفولاذ تتدحرج على قرص يدور بسرعة زاويّة $\Omega$. قيدها غير هولونوميّ، وفيها تختلف الطريقتان. لتكن $\vec v$ سرعة مركز الكرة و$\vec u$ سرعة دورانها الزاويّة، و$\hat z$ نحو الأعلى. نقطة التلامس تسير مع القرص:
+\[\vec v-b\,\vec u\times\hat z=\Omega\,\hat z\times\vec r .\]
+وقوّة الاحتكاك $\vec F$ تعطي $m\dot{\vec v}=\vec F$ و$I\dot{\vec u}=-b\,\hat z\times\vec F$. نشتقّ القيد ونعوّض، مع $I=\tfrac25mb^2$:
+\begin{equation}\dot{\vec v}=\tfrac27\,\Omega\;\hat z\times\vec v .\label{eq:table}\end{equation}
+فسرعة الكرة ثابتة المقدار، واتّجاهها يدور بسرعة $\tfrac27\Omega$. تدور الكرة دورة واحدة كلّما دار القرص ثلاث دورات ونصفًا، مهما كانت كتلتها ونصف قطرها.
+
+قاس لويس وموراي ذلك سنة 1995 \cite{lewis1995}. القرص يدور $45$ دورة في الدقيقة، فالمتوقّع من \eqref{eq:table} دورة في $4.67\ \mathrm{s}$، والمقيس $4.38\ \mathrm{s}$. الفرق نحو $6\,\%$، وفي التجربة احتكاك لم نحسبه. أمّا الطريقة الأخرى، التي تضع المضروب في الفعل (\en{vakonomic})، فلم يجدا بها أيّ حركة تشبه ما شاهداه. وبرنامجنا، الذي يعرف احتكاك الانزلاق وحده، يعطي $4.667\ \mathrm{s}$.
+
+للقيد على السرعة تعطي الطريقة الأخرى
+\begin{equation}E_k=-\dot\lambda\,a_k+\lambda\sum_j\left(\frac{\partial a_j}{\partial q_k}-\frac{\partial a_k}{\partial q_j}\right)\dot q_j .\label{eq:vak}\end{equation}
+إذا كان $a_k=\partial f/\partial q_k$ اختفى القوس، وعادت \eqref{eq:mult} مع مضروب جديد هو $-\dot\lambda$. فالطريقتان واحدة للقيود الهولونوميّة، ومختلفتان لغيرها.
+
+\section{ثلاث أفكار، وسجلّ الديون}\label{sec:debts}
+\subsection{ما نريد أن يبقى}
+\begin{enumerate}
+\item لنرى قوّة القيد نحرّر النظام منه، ثمّ نضيف $\lambda f$ إلى اللاغرانجيّ. \textbf{معناها:} $\lambda$ هي القوّة التي تبقي القيد صحيحًا.
+\item حين تصير القوّة صفرًا، أو أكبر ممّا يستطيع السطح، ينتهي القيد. \textbf{معناها:} يطير المتزلّج، وتنزلق العجلة.
+\item بعض القيود تمنع سرعة ولا تمنع موضعًا. \textbf{معناها:} بحركات مسموحة قليلة نصل إلى كلّ مكان.
+\end{enumerate}
+\subsection{أين نجدها اليوم؟}
+الروبوت الذي يمشي يحسب في كلّ خطوة قوّة كلّ قدم تلمس الأرض، مع القاعدة \eqref{eq:kkt}: القدم المرتفعة مضروبها صفر.
+\subsection{سجلّ الديون}
+\begin{center}\small\begin{tabular}{@{}rl@{}}\toprule
+ما استعرناه أو تركناه & متى نسدّده\\\midrule
+كيف نحسب قوّة القيد إذا احتجنا إليها & سدّدناه (المبرهنة \ref{thm:mult})\\
+أين الاحتكاك في معادلتنا & المحاضرة 7\\
+كيف يجد الضوء طريقه & المحاضرة 31\\\bottomrule
+\end{tabular}\end{center}
+\subsection{الأوراق والكتب}
+\cite{lagrange1788}: طريقة المضاريب. \cite{lewis1995}: الكرة على القرص، والطريقتان. \cite{cortes1995}: متّجهات الدعم. ومن الكتب: \cite{goldstein} القسم 2.4، و\cite{taylor} القسم 7.10، و\cite{landau} القسم 38.
+
+\section{المسائل}
+\begin{enumerate}
+\item \textbf{عزم القصور الذاتيّ.} احسب $I$ لأسطوانة مصمتة ولكرة مصمتة، نصف قطر كلّ منهما $b$.
+\item \textbf{حبل على بكرة.} جسمان كتلتاهما $m_1$ و$m_2$ على طرفي حبل طوله ثابت يمرّ على بكرة خفيفة ملساء. اكتب القيد، واستعمل المضروب لتجد التسارع وشدّ الحبل معًا. ماذا يعني $\lambda$ هنا؟
+\item \textbf{حلقة الملاهي.} كرة صغيرة تتدحرج بلا انزلاق من ارتفاع $h$ فوق أسفل مسار دائريّ رأسيّ نصف قطره $R$، وتدور داخله. ما أصغر $h$ كي لا تترك المسار عند أعلاه؟ قارن بجسم ينزلق بلا احتكاك.
+\item \textbf{كرة فوق كرة.} كرة نصف قطرها $b$ تتدحرج بلا انزلاق من السكون من قمّة كرة ثابتة نصف قطرها $R$. عند أيّ زاوية تتركها؟ وهل يمكن أن تبقى متدحرجة حتّى تلك النقطة؟
+\item \textbf{من ينزلق أوّلًا؟} معامل الاحتكاك $0.3$. عند أيّ ميل تبدأ الكرة والأسطوانة والحلقة بالانزلاق؟
+\item \textbf{نحو الجانب.} سيّارة تدور على دائرة نصف قطرها $5\ \mathrm{m}$. ترجع قوسًا زاويته $\beta=39^\circ$ في اتّجاه، ثمّ قوسًا مثله في الاتّجاه الآخر، ثمّ تتقدّم في خطّ مستقيم. كم انتقلت نحو الجانب؟ ولماذا يبرهن هذا أنّ \eqref{eq:car} ليس مشتقّة معادلة بين المواضع؟
+\item \textbf{بالحاسوب.} كرة مجوّفة رقيقة لها $I=\tfrac23mb^2$. استعمل الدالّة \en{\texttt{roll}} من \en{\texttt{sim/force.py}} لتجد تسارعها على منحدر ميله $20^\circ$، وقارن بالمعادلة \eqref{eq:acc}. أين موضعها في السباق؟
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}
+\item الأسطوانة: كثافتها منتظمة، فالكتلة بين $\rho$ و$\rho+\dd\rho$ هي $2m\rho\,\dd\rho/b^2$:
+\[I=\int_0^b\rho^2\,\frac{2m\rho}{b^2}\,\dd\rho=\tfrac12mb^2 .\]
+الكرة: من التناظر مجموع العزوم حول ثلاثة محاور متعامدة $3I=2\sum_im_is_i^2$، حيث $s_i$ البعد عن المركز. والكتلة بين $s$ و$s+\dd s$ هي $3ms^2\,\dd s/b^3$، فيكون $\sum_im_is_i^2=\tfrac35mb^2$ و$I=\tfrac25mb^2$.
+\item نقيس عمقي الجسمين $x_1$ و$x_2$ تحت البكرة، والقيد $f=x_1+x_2-\ell=0$، حيث $\ell$ ثابت. اللاغرانجيّ $\tfrac12m_1\dot x_1^2+\tfrac12m_2\dot x_2^2+m_1gx_1+m_2gx_2$. المعادلتان $m_1\ddot x_1=m_1g+\lambda$ و$m_2\ddot x_2=m_2g+\lambda$، مع $\ddot x_2=-\ddot x_1$:
+\[\ddot x_1=\frac{m_1-m_2}{m_1+m_2}\,g,\qquad\lambda=-\frac{2m_1m_2}{m_1+m_2}\,g .\]
+المضروب هو شدّ الحبل، وإشارته سالبة لأنّ الشدّ نحو الأعلى والعمق يزيد نحو الأسفل. والبكرة تحمل ضعفه.
+\item عند أعلى المسار تكون القوّة صفرًا إذا كان $mv^2/R=mg$. الكرة صغيرة، فطاقة حركتها كلّها $\tfrac12mv^2(1+\tfrac25)=\tfrac7{10}mv^2$. فمن حفظ الطاقة
+\[h=2R+\tfrac7{10}R=2.7\,R .\]
+والجسم الذي ينزلق يحتاج إلى $2.5\,R$ فقط.
+\item المركز على دائرة نصف قطرها $R+b$. السرعة من الطاقة: $\tfrac7{10}v^2=g(R+b)(1-\cos\theta)$. والقوّة صفر حين يكون $v^2=g(R+b)\cos\theta$. إذن
+\[\cos\theta=\frac{10}{17},\qquad\theta\approx54^\circ .\]
+تترك السطح بعد المتزلّج، لأنّ جزءًا من الطاقة في الدوران فسرعتها أقلّ. لكنّ الاحتكاك اللازم للتدحرج $\tfrac27mg\sin\theta$ لا يصير صفرًا، وقوّة الضغط تصير صفرًا. فمهما كان $\mu$ تبدأ الكرة بالانزلاق قبل أن تطير بقليل، والزاوية الحقيقيّة أصغر قليلًا من هذه.
+\item من \eqref{eq:slip}: الكرة $\tan\alpha=3.5\times0.3$ أي $46^\circ$، والأسطوانة $\tan\alpha=3\times0.3$ أي $42^\circ$، والحلقة $\tan\alpha=2\times0.3$ أي $31^\circ$. الحلقة أوّلًا، لأنّها تحتاج إلى أكبر احتكاك.
+\item كلّ قوس ينقلها نحو الجانب $\varrho(1-\cos\beta)$، حيث $\varrho$ نصف قطر الدائرة، وإلى الخلف $\varrho\sin\beta$. المجموع نحو الجانب $2\varrho(1-\cos\beta)\approx2.2\ \mathrm{m}$. ثمّ تتقدّم $2\varrho\sin\beta\approx6.3\ \mathrm{m}$ فتعود إلى $x$ الأولى وإلى زاويتها الأولى. تغيّر $y$ وحده. وتستطيع أن تفعل ذلك بأيّ $\beta$، وأن تغيّر $x$ و$\theta$ أيضًا. ولو كانت هناك معادلة $f(x,y,\theta)=0$ لحدّدت $x$ و$\theta$ قيم $y$ المسموحة، فلا تستطيع $y$ أن تتغيّر وحدها هكذا.
+\item ننسخ الدالّة \en{\texttt{roll}} وما فوقها من أسطر:
+\begin{english}\begin{lstlisting}
+b = .1; al = np.radians(20)
+a, F, slip = roll(2/3 * b*b, al)
+print(a, 10 * np.sin(al) / (1 + 2/3))     # 2.052  2.052
+\end{lstlisting}\end{english}
+تصل بعد الأسطوانة وقبل الحلقة. وهكذا نفرّق بين كرة مصمتة وكرة مجوّفة لهما الكتلة نفسها والحجم نفسه من دون أن نفتحهما.
+\end{enumerate}
+
+\section{البرامج}
+\begin{itemize}
+\item \en{\texttt{sim/force.py}}: خمسة اختبارات: المتزلّج، وقسوة الجليد، والسباق، والنصل، والكرة على القرص. لا لاغرانجيّ فيها ولا مضروب ولا معادلة قيد. والمقارنة بالمعادلات في آخر كلّ اختبار.
+\item \en{\texttt{notes/figs.py}}: الأشكال. الخطوط من المعادلات، والنقاط من المحاكاة.
+\end{itemize}
+قلب برنامج المتزلّج هذه الأسطر. الجليد يدفع ولا يشدّ:
+\begin{english}\begin{lstlisting}
+r = np.hypot(*p); n = p / r; d = R - r           # depth in the ice
+F = max(0., K * d - c * (v @ n))                 # it can only push
+v = v + dt * (F / m * n - np.array([0., G]))
+p = p + dt * v                                   # F = 0: the skier flies
+\end{lstlisting}\end{english}
+والأمر \en{\texttt{python run\_all.py out}} يعيد كلّ الأرقام والأشكال وهذا الملفّ من البداية.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+فعل & \en{action} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+انحراف & \en{variation} & الخطيب\\
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مسار & \en{path} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+متّجه & \en{vector} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+معادلة أويلر ولاغرانج & \en{Euler-Lagrange equation} & قريب منه: معادلة أويلر-لاغرانج (دمشق، رياضيّات)\\
+مشتقّة & \en{derivative} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+تسارع & \en{acceleration} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+لاغرانجيّ & \en{Lagrangian} & العلم والتكنولوجيا، ج 2\\
+الدويريّ & \en{cycloid} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+ميل & \en{slope} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+قيد & \en{constraint} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الحدّ الطارد المركزيّ & \en{centrifugal term} & قريب منه: قوة طاردة مركزية (دمشق، فيزياء)\\
+مبدأ دالامبير & \en{D'Alembert's principle} & قريب منه: مبدأ دالمبير (العلم والتكنولوجيا، ج 1)\\
+مضروب لاغرانج & \en{Lagrange multiplier} & قريب منه: مضاريب لاغرانج (دمشق، رياضيّات)\\
+خطّ تساوي الارتفاع & \en{contour line} & من الأبحاث\\
+التدرّج & \en{gradient} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+التدحرج بلا انزلاق & \en{rolling without slipping} & من الأبحاث\\
+عزم القصور الذاتيّ & \en{moment of inertia} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+الاحتكاك السكونيّ & \en{static friction} & دمشق، فيزياء\\
+معامل الاحتكاك & \en{coefficient of friction} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+قيد غير هولونوميّ & \en{non-holonomic constraint} & قريب منه: قيد هولونومي (دمشق، فيزياء)\\
+متّجهات الدعم & \en{support vectors} & من الأبحاث\\
+قوّة القيد المعمّمة & \en{generalized force of constraint} & من الأبحاث\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{lagrange1788} J.-L. Lagrange, \emph{M\'echanique analitique}, Paris, Desaint (1788).
+\bibitem{lewis1995} A. D. Lewis, R. M. Murray, \emph{Variational principles for constrained systems: theory and experiment}, \href{https://doi.org/10.1016/0020-7462(95)00024-0}{Int. J. Non-Linear Mechanics 30, 793 (1995)}.
+\bibitem{cortes1995} C. Cortes, V. Vapnik, \emph{Support-vector networks}, \href{https://doi.org/10.1007/BF00994018}{Machine Learning 20, 273 (1995)}.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002).
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976).
+\bibitem{taylor} J. R. Taylor, \emph{Classical Mechanics}, University Science Books (2005).
+\end{thebibliography}\end{english}\endgroup
+\end{document}

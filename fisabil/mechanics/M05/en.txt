@@ -1,0 +1,108 @@
+1|A skier on a dome of ice. At first the slide is slow, then it gets faster. And suddenly, the skier leaves the surface and flies!
+2|Question: at which point does the skier leave? And does it depend on the weight, or on the size of the dome?
+3|One force decides: the force of the surface that carries the skier. It gets smaller on the way down. And when it becomes zero, the skier flies.
+4|But we left out this force in Lecture 4! We did not write it in any equation.
+5|And it is not alone. How much does the bridge carry? When does the rope break? When does the wheel slip on the road? All of these are questions about a force of constraint.
+6|And a second puzzle. A ball, a cylinder and a ring: we let them go together at the top of a ramp. Which one arrives first?
+7|And a third puzzle. A car cannot move sideways. So how does it get into a narrow place beside the kerb?
+8|Our way has five steps: we set the skier free from the surface, then we get the force back with one number,
+9|then we calculate the point of the flight, then we look at the race, then we understand the constraints that forbid a velocity and do not forbid a place.
+101|What do we want now? We want to see the force of the surface in our equations, and we do not want to go back to drawing forces.
+102|In Lecture 4 we chose one coordinate, the angle. And it asks: what happens along the surface?
+103|And the force of the surface is perpendicular to it, so it did not appear. If we want to see it, which coordinate is missing?
+104|It is the distance from the centre of the dome, and we call it r. It changes in the direction of the force itself.
+105|We set the skier free in our imagination: we allow the skier to rise above the surface, or to sink into it. So there are two coordinates: r and theta.
+106|And we write the constraint as a separate equation: r minus the radius of the dome equals zero. We call this difference f. It is the height of the skier above the surface.
+107|But the two coordinates are not free. So how do we bring the constraint into the calculation? We ask the ice itself.
+108|The ice under the skier is pressed in a little. It is a spring, but a very stiff one. And we know the energy of a spring: one half k f squared.
+109|And its force is minus k f. When the skier sinks in, f is negative, so the force points outwards.
+110|Question: if the ice is ten times stiffer, what happens to the depth? And what happens to the force?
+111|We tried it with the computer. The depth gets ten times smaller: one and a half centimetres, then one and a half millimetres, then less than that. But the force does not change!
+112|So the perfect surface is a limit: stiffness without bound, depth zero, and their product is a finite force. Let us make this force an unknown, and let the equations find it.
+201|What do we want now? We want a method that gives us the motion and the force of the constraint together.
+202|We begin with a simpler problem. A mountain, and a road on its slope. Where is the highest point that we pass on this road?
+203|On the map of the mountain there are lines, and every line connects points of the same height. If the road crosses one of them, we are going up or down.
+204|So at the highest point the road does not cross the line. It touches it.
+205|We draw two arrows there. The first points to the steepest climb, and it is perpendicular to the contour line. The second is perpendicular to the road. And because the two lines touch, the two arrows lie along one line.
+206|So one of them equals the other times a number. And the name of this number is the Lagrange multiplier. Its symbol is lambda.
+9206|The Lagrange multiplier.
+207|And here is the trick: we do not search on the road alone. We search everywhere. But we add to the height lambda times the constraint.
+208|And we do the same thing with the action. We add to the Lagrangian lambda times f. Here lambda changes with time, because the constraint acts at every moment.
+209|Question: f is zero on the surface. So we have added zero! How can zero change anything?
+210|It is zero only on the surface. But we try nearby paths that leave the surface, and there it is not zero. And the equations come from this trial.
+211|So we write the Euler-Lagrange equation for every coordinate, and a new term appears on the right: lambda times the derivative of f with respect to this coordinate.
+212|The proof is short. Each coordinate has a bracket. And the sum of the brackets, each times its variation, equals zero. But the constraint ties the two variations together, so only one of them is free.
+213|And here we use lambda. We choose it so that the first bracket becomes zero. The second bracket remains, and its variation is free, so it is zero as well.
+214|And what does lambda mean? We compare with Newton's law. The new term stands exactly in the place of the force of the surface. It is the force that we never wrote!
+215|And this is the stiff spring in its limit: lambda is minus k times f.
+216|And it has a second meaning. A box on a table. We raise the table a little, and the energy of the box grows. The increase for every metre is lambda.
+217|So lambda tells us: how much does the result change if we move the constraint a little? That is why economists and engineers use it: the constraint with the largest lambda is the one worth changing.
+301|What do we want now? We want the point where the skier leaves the surface of the dome.
+302|We measure the angle theta from the top of the dome. The velocity has two parts: r dot outwards, and r times theta dot along the surface.
+303|And the height is r times the cosine of theta. So we write the Lagrangian, and add lambda times the constraint.
+304|The equation for r: the mass times the acceleration of r equals the centrifugal term, minus the part of the weight that presses on the surface, plus lambda.
+305|And now we impose the constraint, not before. r is constant, so its acceleration is zero. And lambda comes out alone.
+306|And this is its meaning: the weight pushes the skier towards the centre. A part of this push is needed to stay on the arc, and the surface carries what is left over.
+307|The speed remains. The energy does not change, so the square of the speed is two g times the height that was lost.
+308|We substitute and simplify. The force of the surface is the weight times: three times the cosine of theta, minus two.
+309|At the top we get one: the surface carries the whole weight. Then the force gets smaller, and becomes zero when the cosine is two thirds.
+310|That is at forty-eight degrees. And there the skier has come down by a third of the radius. This is the point of the flight!
+311|Question: where is the mass? Where is gravity? And where is the size of the dome?
+312|They have all disappeared! A child or an elephant, on the Earth or on the Moon, on a small ball or on a mountain: the same angle.
+313|And the reason: gravity works twice. It presses the skier on the surface, and it gives the speed that takes the skier away from it. If it doubles, both double together.
+314|And after this point the equation gives a negative force, that is, a surface that pulls the skier. But ice pushes and does not pull! So here the constraint ends, and the free fall begins.
+315|So the rule is: either the two touch, or the force is zero. A constraint that does not act has lambda equal to zero.
+316|And the same rule works in machine learning. We want to separate two kinds of points by the widest street. Every point is a constraint. And only the points at the edge hold the street. For all the others, lambda is zero.
+317|And we test our answer. A program that knows only Newton, and ice that pushes and does not pull. The skier left the surface at forty-eight degrees, and the points lie on our line.
+318|And a skier who starts with some speed flies earlier. A curved bridge with a radius of forty metres: a car that crosses its top at seventy-two kilometres an hour loses the road!
+401|What do we want now? We want to know who wins the race: the ball, the cylinder or the ring?
+402|Each of them has two numbers: the distance x on the ramp, and the angle of turning phi. And between them there is a constraint: x equals the radius times phi. Its name is rolling without slipping.
+9402|Rolling without slipping.
+403|And it means that the point that touches the ground is at rest at that moment. We saw this in the wheel that drew the cycloid.
+404|And we need the energy of the rotation. Every small piece goes round, and its speed is its distance from the axis times the speed of turning.
+405|We add up their energies, and we find one half I, times phi dot squared. And I is the sum of the masses, each times the square of its distance from the axis. Its name is the moment of inertia.
+9405|The moment of inertia.
+406|In the ring all the mass is far away, so it has the largest moment. The cylinder has half of that, and the ball only two fifths.
+407|We write the Lagrangian, and add to it lambda times the constraint.
+408|Two equations come out. In the first: the weight along the ramp, plus lambda. And in the second: minus lambda times the radius, and nothing else.
+409|Question: so lambda is what turns the ball. What is the name of this force, which we all know?
+410|It is friction! It keeps the point of contact from slipping. And its sign is negative: it pushes up the ramp, so it slows the ball down and turns it. Its name is static friction.
+9410|Static friction.
+411|We solve the two equations. The acceleration: g times the sine of alpha, over one plus I divided by the mass and the square of the radius.
+412|So the ball has five sevenths, the cylinder two thirds, and the ring one half. The ball wins! Always, whatever its mass is, and whatever its size is.
+413|And the meaning: the same height gives every kilogram the same energy. But the ring puts half of it into the rotation, so less remains for moving forward.
+414|And the computer agrees. A program that does not know the constraint, but knows only friction. Over three metres: the ball first, then the cylinder, then the ring, three tenths of a second later.
+415|And the point of contact does not move, so this friction takes no energy. The friction that does take energy waits for us in Lecture 7.
+416|And when does the wheel slip? When it needs a lambda larger than the road can give. On a wet road the constraint ends, as it ended for the skier.
+501|What do we want now? We want to understand a constraint of another kind: it forbids a velocity, and does not forbid a place.
+502|The position of the car is three numbers: x, y, and the angle of its direction. And the constraint: no velocity sideways, because the wheels do not slip.
+503|Question: every constraint up to now has removed a number. Does this constraint remove a number too? Is there a place that the car cannot reach?
+504|Watch. We go back and turn one way, then we go back and turn the other way. The car has returned to its angle. Then it goes forward. It has moved sideways!
+505|So it reaches every place, and at any angle. The constraint forbids a velocity at every moment, and forbids no position.
+506|So there is no equation between the positions that equals this constraint. Its name is a non-holonomic constraint.
+9506|A non-holonomic constraint.
+507|And what do we do with it in the calculation? We go back to D'Alembert's principle: the force of the constraint does no work in the displacements that the constraint allows. So we put lambda directly into the equations.
+508|Here is an example. The blade of a skate on tilted ice. It slides along itself, and does not slide sideways. And we make it spin with a constant speed.
+509|Question: the ice is tilted under it, and nothing keeps it from going down. So where does it go?
+510|We write the equations. The velocity is along the blade only. And its acceleration is g times the sine of alpha, times the cosine of theta, the angle of the turning blade.
+511|With two integrals we find the path. And the result is strange: it goes down a little, then comes back to its first height! And it travels sideways. In the end it never goes down!
+512|And look at the shape of the path. We know it from Lecture 2: it is the cycloid!
+513|And the meaning: the blade gives no energy, but it keeps changing the direction of the motion. So the fall becomes a walk to the side. An electron does something similar, between an electric field and a magnetic field.
+514|One question remains: why do we not put lambda into the action itself, as we did with the dome? Because here the two ways give two different motions. So let the experiment decide.
+515|In nineteen ninety-five, Lewis and Murray published a simple experiment: a steel ball that rolls on a turning table.
+516|D'Alembert's equations say that the ball goes round once, each time the table turns three and a half times. That is four point seven seconds. And they measured four point four seconds.
+517|So the difference is about six per cent. The other way gave no motion that looked like what they saw. So for constraints on velocity, we follow D'Alembert.
+601|This is the whole board. And it holds three ideas.
+602|First: to see the force of a constraint, we set the system free from it, then we add lambda times the constraint. And its physical meaning: lambda is the force that keeps the constraint true.
+603|Second: when the force becomes zero, or larger than the surface can give, the constraint ends. And its physical meaning: the skier flies, and the wheel slips.
+604|Third: some constraints forbid a velocity and do not forbid a position. And its physical meaning: with a few allowed moves, we reach every place.
+605|And these calculations run around us now. A walking robot calculates lambda for every foot that touches the ground, many times a second. And the foot that is lifted has lambda equal to zero.
+606|And in the ledger of debts: today we paid for the force of the constraint. Two remain: light and friction.
+607|Answer from memory. A large heavy ring, and a small light ring, on the same ramp. Which one arrives first?
+608|They arrive together. In the acceleration there is no mass and no size, only the way the mass is spread.
+609|And a skier who started from the top of the dome with some speed. We repeat the experiment on the Moon, with the same speed. Does the skier fly before the first point or after it?
+610|Before it. Gravity is weaker there, so it cannot keep the skier on the arc at this speed.
+611|And today's papers are two: the book of Lagrange, with the method of multipliers, and the paper of Lewis and Murray about the ball on the table.
+612|And now we look at the next lecture. Energy does not change. Momentum does not change. We used that today as well. But why do they not change?
+613|In nineteen eighteen, Emmy Noether found the answer: behind every quantity that does not change, there is something that we change, and the action does not notice it.
+614|This is the subject of Lecture 6. Until we meet again.
