@@ -1,17 +1,46 @@
 {
- "shards": 1,
- "parallel": 1,
+ "shards": 4,
+ "parallel": 4,
  "jobs": [
   {
    "code": "FS-U03",
    "base": "gpu_takes_d16/FS-U03",
-   "line": 1,
+   "line": 0,
    "words": "*",
-   "k": 20,
+   "k": 16,
    "min_clean": 1,
    "keep_top": 3,
-   "pace_tol": 0.25,
-   "why": "shorter; clean takes failed on pace only"
+   "why": "hamza in راس (ra's) is not Egyptian"
+  },
+  {
+   "code": "FS-P045",
+   "base": "gpu_takes_d16/FS-P045",
+   "line": 0,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "hamza in راس (ra's) is not Egyptian"
+  },
+  {
+   "code": "FS-P088",
+   "base": "gpu_takes_d16/FS-P088",
+   "line": 2,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "hamza in راس (ra's) is not Egyptian"
+  },
+  {
+   "code": "FS-P088",
+   "base": "gpu_takes_d16/FS-P088",
+   "line": 3,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "hamza in راس (ra's) is not Egyptian"
   }
  ]
 }

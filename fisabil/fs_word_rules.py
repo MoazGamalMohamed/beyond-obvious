@@ -279,6 +279,9 @@ def check(tok, tg, per, pause=False, after_word=False):
     if b.endswith("ة") and per and (per[-1] in ("u", "U", "uu", "UU") or
                                     (len(per) > 1 and per[-1] in ("t", "T") and per[-2] in ("u", "U", "uu", "UU"))):
         out.append(f"{b}: final damma on ة ({' '.join(per)})")
+    # Jan 2 2027 (cadence listener, P088 «راسه» "ra'su"): Egyptian «راس» has one long aa; a hamza in it is standard Arabic
+    if re.fullmatch(r"[وفبل]{0,2}(?:ال)?راس(?:ي|ك|ه|ها|هم|نا)?", b) and "<" in per[1:]:
+        out.append(f"{b}: hamza in راس (Egyptian raas) ({' '.join(per)})")
     if pause and b.endswith("ت"):
         # moaz Dec 17 23:00Z «حتى لو هي انت make sure the last taa is clear»: P015 L3 ended «ʔ i n», the t of «انت»
         # gone. A word that ends in ت right before a pause (end of line, comma, …) has no next word to hide its t
