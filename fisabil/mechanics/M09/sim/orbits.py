@@ -1,5 +1,5 @@
 """orbits.py OUT.json: every simulation and every table of Lecture 9 (two bodies that pull each other). Needs numpy and scipy; reads the files in the folder data beside it.
- 1 pair     two bodies, a force between them and Newton's law, six coordinates in the plane case four; nobody tells the program about the centre of mass or the reduced mass.
+ 1 pair     two bodies, a force between them and Newton's law, four coordinates because the motion stays in a plane; nobody tells the program about the centre of mass or the reduced mass.
             Beside it a second program: one body of the reduced mass around a fixed point. The two are compared only at the end
  2 earth    the real Earth, day by day (NASA/JPL Horizons): distance, speed, area that the line from the Sun sweeps in one day
  3 valley   the distance alone as a ball in the effective potential, beside the distance from program 1; and the trap: the sign turned round
@@ -47,7 +47,7 @@ print('  pull 1/r^2.1: nearest point to nearest point %.1f degrees; pi/sqrt(0.9)
 EL = [('Mercury', .38709927, 149472.67411175), ('Venus', .72333566, 58517.81538729), ('Earth', 1.00000261, 35999.37244981), ('Mars', 1.52371034, 19140.30268499), ('Jupiter', 5.202887, 3034.74612775), ('Saturn', 9.53667594, 1222.49362201), ('Uranus', 19.18916464, 428.48202785), ('Neptune', 30.06992276, 218.45945325)]      # half the long axis in AU, degrees in a century of 36525 days (Standish, JPL, 1800 to 2050)
 a = np.array([x[1] for x in EL]); ty = np.array([36000 / x[2] for x in EL]); slope = np.polyfit(np.log10(a), np.log10(ty), 1)[0]; R['planets'] = {'name': [x[0] for x in EL], 'a': r3(a, 4), 't': r3(ty, 4)}
 print('5 planets: slope of the line %.5f; a^3/tau^2 from %.5f to %.5f' % (slope, (a ** 3 / ty ** 2).min(), (a ** 3 / ty ** 2).max())); ms = 4 * np.pi ** 2 * AU ** 3 / (G * YEAR ** 2); print('  mass of the Sun from the year and the distance %.3e kg' % ms)
-def period(e): s, _ = orbit((1 - 0 * e) * 0 + np.sqrt((1 + e)), 1.05 * 2 * np.pi * (1 / (1 - e)) ** 1.5, 2.0, 40000); p = np.unwrap(np.arctan2(s[1], s[0])); t = np.linspace(0, 1.05 * 2 * np.pi * (1 / (1 - e)) ** 1.5, 40001); return np.interp(2 * np.pi, p, t) * (1 - e) ** 1.5                                      # nearest distance 1; scaled to one and the same long axis
+def period(e): s, _ = orbit(np.sqrt(1 + e), 1.05 * 2 * np.pi * (1 / (1 - e)) ** 1.5, 2.0, 40000); p = np.unwrap(np.arctan2(s[1], s[0])); t = np.linspace(0, 1.05 * 2 * np.pi * (1 / (1 - e)) ** 1.5, 40001); return np.interp(2 * np.pi, p, t) * (1 - e) ** 1.5                                      # nearest distance 1; scaled to one and the same long axis
 print('  time of one turn for the same long axis, e = 0, 0.5, 0.9, over 2 pi:', r3([period(e) / 2 / np.pi for e in (0, .5, .9)], 6))
 
 # ---------- 6: the star 51 Pegasi ----------

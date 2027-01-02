@@ -1,0 +1,311 @@
+% notes.tex: written notes of Lecture 9 of analytical mechanics (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، المحاضرة 9}}\fancyhead[L]{\small\textarabic{جسمان يصيران جسمًا واحدًا}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries جسمان يصيران جسمًا واحدًا}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، المحاضرة 9: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+في أوّل يناير تكون الأرض أقرب إلى الشمس بخمسة ملايين كيلومتر ممّا هي عليه في أوّل يوليو، وتكون أسرع بكيلومتر في الثانية. من الذي يسرّعها ثمّ يبطئها؟ ولغز ثان: في سنة 1995 رأى مايور وكيلوز نجمًا يتأرجح كلّ أربعة أيّام ولا نرى بجانبه أحدًا \cite{mayor1995}. ومع ذلك عرفا بعد الكوكب الخفيّ وأقلّ كتلة له. اللغزان مسألة واحدة: جسمان يشدّ كلّ منهما الآخر (\en{two-body problem}).
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.2cm}>{\raggedleft\arraybackslash}p{6.0cm}>{\raggedleft\arraybackslash}p{4.0cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & كيف نجعل الجسمين جسمًا واحدًا؟ & مركز الكتلة وحده، وجسم كتلته $\mu$ (المبرهنة \ref{thm:split}) & ما الذي لا يتغيّر في حركته؟\\
+2 & ما الذي لا يتغيّر؟ & الزخم الزاويّ، أي مساحات متساوية (المبرهنة \ref{thm:area}) & كيف تتغيّر المسافة وحدها؟\\
+3 & كيف تتغيّر المسافة؟ & كرة في وادي $U_{\mathrm{eff}}$ (المعادلة \ref{eq:ueff}) & ما شكل المدار؟\\
+4 & ما شكل المدار؟ & قطع بؤرته الشمس (المبرهنة \ref{thm:conic}) & كم زمن الدورة؟\\
+5 & كم زمن الدورة؟ & $\tau^2\propto a^3/M$، وهو ميزان (المبرهنة \ref{thm:third}) & لماذا لا ينغلق مدار عطارد؟ (المحاضرة 10)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: الإحداثيّات المعمّمة (المحاضرة الثالثة)، ومبرهنة نويثر (السادسة)، ودالّة الطاقة (السابعة). $T$ طاقة الحركة و$U$ طاقة الوضع، والنقطة فوق الرمز مشتقّة بالنسبة إلى الزمن. \textbf{في هذه المحاضرة $e$ عدد بلا وحدة، هو الاختلاف المركزيّ، وليس شحنة.} و$\tau$ زمن دورة كاملة.
+
+\section{الخطوة الأولى: من جسمين إلى جسم واحد}
+\want{إحداثيّات لا تختلط فيها الحركتان.}
+\subsection{سهمان مكان سهمين}
+كتلتا الجسمين $m_1$ و$m_2$، وموضعاهما $\vec r_1$ و$\vec r_2$: ستّة إحداثيّات. وطاقة الوضع لا تعرف إلّا المسافة بينهما. فنختار سهمين آخرين (الشكل \ref{fig:arrows}):
+\begin{equation}\vec r=\vec r_1-\vec r_2,\qquad\vec R=\frac{m_1\vec r_1+m_2\vec r_2}{M},\qquad M=m_1+m_2 .\label{eq:new}\end{equation}
+$\vec r$ هو الذي تعرفه طاقة الوضع، وطوله $r$ هو المسافة. و$\vec R$ يدلّ على \textbf{مركز الكتلة} (\en{centre of mass}): نقطة بين الجسمين، أقرب إلى الأثقل. ونرجع بالمعادلتين
+\begin{equation}\vec r_1=\vec R+\frac{m_2}{M}\,\vec r,\qquad\vec r_2=\vec R-\frac{m_1}{M}\,\vec r .\label{eq:back}\end{equation}
+\fig{.52}{sketch1}{الإحداثيّات القديمة $\vec r_1$ و$\vec r_2$، والجديدة $\vec r$ و$\vec R$.}{fig:arrows}
+
+\begin{thm}[انفصال الحركتين]\label{thm:split}
+لكلّ طاقة وضع $U(r)$
+\begin{equation}L=\tfrac12M\dot{\vec R}^{\,2}+\Big[\tfrac12\mu\,\dot{\vec r}^{\,2}-U(r)\Big],\qquad\mu=\frac{m_1m_2}{m_1+m_2}.\label{eq:split}\end{equation}
+\end{thm}
+\begin{proof}
+نضع \eqref{eq:back} في $T=\tfrac12m_1\dot{\vec r}_1^{\,2}+\tfrac12m_2\dot{\vec r}_2^{\,2}$. الحدّ المختلط $\dot{\vec R}\cdot\dot{\vec r}$ معامله $m_1m_2/M-m_2m_1/M=0$. ومعامل $\tfrac12\dot{\vec R}^{\,2}$ هو $m_1+m_2=M$. ومعامل $\tfrac12\dot{\vec r}^{\,2}$ هو
+\[\frac{m_1m_2^2+m_2m_1^2}{M^2}=\frac{m_1m_2}{M}=\mu .\qedhere\]
+\end{proof}
+اختيار $\vec R$ بأوزان الكتل هو الذي يحذف الحدّ المختلط. ولو اخترنا نقطة الوسط مثلًا لبقي.
+
+$\mu$ اسمها \textbf{الكتلة المختزلة} (\en{reduced mass}). إذا كان $m_2\gg m_1$ كانت $\mu\approx m_1$. وإذا تساوت الكتلتان كانت نصف إحداهما. وهي أصغر من كلّ منهما، لأنّ $1/\mu=1/m_1+1/m_2$.
+\mean{المسافة بين الجسمين يغيّرها تسارع الأوّل وتسارع الثاني معًا. القوّة نفسها تعطي المسافة تسارعًا أكبر، كأنّ الكتلة أقلّ. نابض بين عربتين متساويتين حرّتين يهتزّ أسرع $\sqrt2$ مرّة منه حين نثبّت إحداهما.}
+
+لا يظهر $\vec R$ في $L$، فزخم المجموع $M\dot{\vec R}$ محفوظ، ومركز الكتلة يسير في خطّ مستقيم بسرعة ثابتة. ننسى ثلاثة إحداثيّات. ويبقى \textbf{جسم واحد كتلته $\mu$ يتحرّك حول نقطة ثابتة}:
+\begin{equation}L=\tfrac12\mu\,\dot{\vec r}^{\,2}-U(r).\label{eq:one}\end{equation}
+
+\subsection{ثلاثة أمثلة}
+\textbf{الشمس والمشتري.} بعد مركز الكتلة عن مركز الشمس $a\,m_{\mathrm J}/M=7.78\times10^{8}/1048=7.42\times10^{5}\ \mathrm{km}$، ونصف قطر الشمس $6.96\times10^5\ \mathrm{km}$. فالنقطة خارج سطح الشمس بقليل. هذا للمشتري وحده؛ والكواكب الأخرى تدخل النقطة في الشمس أحيانًا وتخرجها أحيانًا.
+
+\textbf{الأرض والقمر.} النقطة على بعد $4.7\times10^3\ \mathrm{km}$ من مركز الأرض، أي في داخلها (المسألة 1).
+
+\textbf{الهيدروجين الثقيل.} ألوان الضوء من الذرّة تتناسب مع $\mu$ للإلكترون والنواة. ونواة الدوتيريوم (\en{deuterium}) أثقل مرّتين من البروتون، فتزيد $\mu$ بنحو $3$ أجزاء من عشرة آلاف، ويتحرّك الخطّ الأحمر من $656.28$ إلى $656.10\ \mathrm{nm}$ (المسألة 2). بهذا وجده يوري وزميلاه \cite{urey1932}.
+
+\textbf{اختبار.} برنامج يعرف القوّة بين الجسمين وقانون نيوتن، ولا يعرف \eqref{eq:split}. خرج مركز الكتلة عن الخطّ المستقيم بأقلّ من $10^{-14}$. وبرنامج ثان حلّ \eqref{eq:one} وحدها، فطابق السهم بين الجسمين إلى حدّ $10^{-9}$ (الشكل \ref{fig:pair}).
+\fig{.56}{pair}{جسمان كتلتاهما $1$ و$2.5$، والوحدات $G=1$. (a) مساراهما ومركز الكتلة. (b) السهم بينهما (خطّ)، ومسار جسم واحد كتلته $\mu$ محسوبًا وحده (نقاط). علامة $+$ هي المركز.}{fig:pair}
+\nextstep{بقيت ثلاثة إحداثيّات. أيّ تناظر يحذف بعضها؟}
+
+\section{الخطوة الثانية: ما لا يتغيّر}
+\want{المقدار الثابت حين تسرع الأرض أو تبطئ.}
+\subsection{الزخم الزاويّ ومستوي الحركة}
+نُدير كلّ شيء حول المركز بأيّ زاوية وحول أيّ محور، فلا يتغيّر $r$ ولا $\dot{\vec r}^{\,2}$. ومن مبرهنة نويثر يُحفظ \textbf{الزخم الزاويّ} (\en{angular momentum}) سهمًا كاملًا:
+\begin{equation}\vec\ell=\mu\,\vec r\times\dot{\vec r}=\text{ثابت}.\label{eq:ell}\end{equation}
+$\vec r$ عموديّ على $\vec\ell$ دائمًا، واتّجاه $\vec\ell$ ثابت، فالحركة في مستو واحد يمرّ بالمركز. نصف الموضع فيه بالمسافة $r$ والزاوية $\varphi$:
+\begin{equation}L=\tfrac12\mu\left(\dot r^2+r^2\dot\varphi^2\right)-U(r),\qquad\ell=\frac{\partial L}{\partial\dot\varphi}=\mu r^2\dot\varphi .\label{eq:polar}\end{equation}
+\mean{هذا جواب اللغز الأوّل. إذا قصرت $r$ زادت $\dot\varphi$. والذي يدفع هو جاذبيّة الشمس نفسها: المدار ليس دائرة، فبين يوليو ويناير يكون جزء صغير من الشدّ مع اتّجاه السير، وبعد يناير يكون عكسه.}
+عند أقرب نقطة وعند أبعد نقطة تكون السرعة عموديّة على $\vec r$، فيكون $\ell=\mu r v$. لذلك مذنّب هالي سرعته $54\ \mathrm{km/s}$ على بعد $0.59$ وحدة فلكيّة، و$0.9\ \mathrm{km/s}$ على بعد $35$. الوحدة الفلكيّة (\en{astronomical unit}) هي بعد الأرض المتوسّط عن الشمس، $1.496\times10^{8}\ \mathrm{km}$.
+
+\subsection{المساحة}
+\begin{thm}[قانون كبلر الثاني]\label{thm:area}
+لكلّ قوّة على الخطّ بين الجسمين، يمسح السهم $\vec r$ مساحات متساوية في أزمنة متساوية:
+\begin{equation}\frac{\dd\mathcal A}{\dd t}=\frac{\ell}{2\mu}.\label{eq:area}\end{equation}
+\end{thm}
+\begin{proof}
+في زمن $\dd t$ يمسح السهم مثلّثًا (الشكل \ref{fig:tri}). قاعدته $r$ وارتفاعه $r\,\dd\varphi$، فمساحته $\dd\mathcal A=\tfrac12r^2\dd\varphi$. وما نهمله، من تغيّر $r$ في هذا الزمن، أصغر بكثير: $\dd r\,\dd\varphi$. نقسم على $\dd t$ ونستعمل \eqref{eq:polar}.
+\end{proof}
+\fig{.48}{sketch2}{المساحة التي يمسحها الخطّ في زمن قصير.}{fig:tri}
+لم نستعمل قانون الجاذبيّة. يكفي أن تكون القوّة \textbf{مركزيّة} (\en{central force}). فقانون كبلر الثاني يخبرنا باتّجاه القوّة، ولا يخبرنا كيف تضعف مع المسافة.
+
+\textbf{الأرض الحقيقيّة.} أخذنا موضع الأرض وسرعتها لكلّ يوم من سنة 2027 من مختبر الدفع النفّاث التابع لناسا \cite{horizons}. المسافة تتغيّر بنحو $3\times10^{-2}$ من متوسّطها، والمساحة في اليوم بنحو $9\times10^{-4}$ (الشكل \ref{fig:earth}). وهذا الباقي يتكرّر نحو اثنتي عشرة مرّة في السنة: القمر يشدّ الأرض فتتمايل حول مركز كتلتهما. ولو أخذنا مركز كتلة الأرض والقمر بدل مركز الأرض لاختفى أكثره.
+\fig{.58}{earth}{الأرض في سنة 2027 يومًا بعد يوم: (a) التغيّر عن المتوسّط للمسافة إلى الشمس والسرعة والمساحة الممسوحة في اليوم. (b) المساحة وحدها مكبّرة.}{fig:earth}
+\nextstep{نعرف كيف تتغيّر الزاوية إذا عرفنا المسافة. فكيف تتغيّر المسافة؟}
+
+\section{الخطوة الثالثة: كرة في وادٍ}
+\want{معادلة فيها المسافة وحدها.}
+\subsection{المعادلة القطريّة}
+من \eqref{eq:polar} معادلة لاغرانج للإحداثيّ $r$:
+\begin{equation}\mu\ddot r=\mu r\dot\varphi^2-\frac{\dd U}{\dd r}=\frac{\ell^2}{\mu r^3}-\frac{\dd U}{\dd r}.\label{eq:radial}\end{equation}
+في المساواة الثانية وضعنا $\dot\varphi=\ell/\mu r^2$. والحدّ $\ell^2/\mu r^3$ يدفع إلى الخارج، وهو منحدر طاقة. فنكتب
+\begin{equation}\mu\ddot r=-\frac{\dd U_{\mathrm{eff}}}{\dd r},\qquad U_{\mathrm{eff}}(r)=U(r)+\frac{\ell^2}{2\mu r^2}.\label{eq:ueff}\end{equation}
+$U_{\mathrm{eff}}$ هي \textbf{طاقة الوضع الفعّالة} (\en{effective potential energy})، والحدّ الثاني فيها يُسمّى \textbf{الحاجز الطارد المركزيّ} (\en{centrifugal barrier}). وهو في الحقيقة طاقة حركة، $\tfrac12\mu r^2\dot\varphi^2$، كتبناها بالمسافة لأنّ $\ell$ ثابت.
+\mean{المسافة تتحرّك ككرة على منحنى $U_{\mathrm{eff}}$. الاقتراب يحتاج إلى دوران أسرع، والدوران الأسرع يحتاج إلى طاقة، فالاقتراب صعود على جدار.}
+
+\subsection{الفخّ}
+لو وضعنا $\dot\varphi=\ell/\mu r^2$ في اللاغرانجيّ نفسه لحصلنا على $\tfrac12\mu\dot r^2+\ell^2/2\mu r^2-U$، أي أنّ الدوران يشدّ إلى الداخل. الإشارة خطأ. السبب أنّ مبدأ الفعل المستقرّ يقارن بين كلّ المسارات القريبة التي لها الطرفان نفساهما، وأكثرها ليس فيه $\ell$ ثابتًا. و$\ell=\text{ثابت}$ نتيجة للمعادلات، لا شرط على المسارات.
+
+\textbf{الطريق الصحيح داخل اللاغرانجيّ} وجده راوث: نطرح $\ell\dot\varphi$ قبل أن نعوّض،
+\begin{equation}\mathcal R=L-\ell\,\dot\varphi=\tfrac12\mu\dot r^2-\frac{\ell^2}{2\mu r^2}-U(r),\label{eq:routh}\end{equation}
+ومعادلة لاغرانج لهذه الدالّة (\en{Routhian}) هي \eqref{eq:radial} بالإشارة الصحيحة. سبب الطرح هو السبب الذي جعلنا نطرح $L$ من $p\dot q$ في دالّة الطاقة، وسنراه كاملًا في المحاضرة العشرين.
+
+\textbf{اختبار.} الكرة في $U_{\mathrm{eff}}$ أعطت المسافة نفسها التي أعطاها برنامج الجسمين، إلى حدّ $10^{-9}$. ومع الإشارة الخطأ يسقط الجسم على المركز (الشكل \ref{fig:valley}).
+\fig{.56}{valley}{الجسمان من الشكل \ref{fig:pair}. (a) طاقة الوضع، والحاجز، ومجموعهما؛ والقطعة السوداء بين الجدارين هي الطاقة $E$. (b) المسافة مع الزمن: كرة في الوادي (خطّ)، وبرنامج الجسمين (نقاط)، والإشارة الخطأ (متقطّع).}{fig:valley}
+
+\subsection{الطاقة وأنواع المدارات}
+$L$ لا يتعلّق بالزمن، فالطاقة ثابتة:
+\begin{equation}E=\tfrac12\mu\dot r^2+U_{\mathrm{eff}}(r).\label{eq:E}\end{equation}
+$\tfrac12\mu\dot r^2\ge0$، فلا يوجد الجسم إلّا حيث $U_{\mathrm{eff}}\le E$. والجاذبيّة $U=-Gm_1m_2/r=-GM\mu/r$. الوادي موجود لأنّ $1/r^2$ يغلب قريبًا و$1/r$ يغلب بعيدًا. قاعه عند
+\begin{equation}r_0=\frac{\ell^2}{GM\mu^2},\qquad U_{\mathrm{eff}}(r_0)=-\frac{GM\mu}{2r_0}.\label{eq:r0}\end{equation}
+\begin{itemize}
+\item في القاع: $r=r_0$ دائمًا، \textbf{دائرة}.
+\item أعلى قليلًا و$E<0$: بين جدارين، \textbf{مدار مقيّد} (\en{bound orbit}). للأرض الجداران في يناير ويوليو.
+\item $E\ge0$: يأتي الجسم من بعيد ويرتدّ عن الجدار ولا يرجع. هكذا مرّ أومواموا \en{('Oumuamua)} سنة 2017.
+\end{itemize}
+\textbf{لماذا لا تسقط الأرض؟} ما دام $\ell\neq0$ يكبر الجدار بلا حدّ. فلكي نرسل مركبة إلى الشمس يجب أن ننزع زخمها الزاويّ، وهذا أصعب من الخروج من المجموعة الشمسيّة (المسألة 3). مسبار باركر (\en{Parker Solar Probe}) نزعه على سبع مرّات بلقاءات مع كوكب الزهرة.
+
+\textbf{الإفلات.} على مدار دائريّ $\tfrac12\mu v^2=-\tfrac12U$. ولكي تصير الطاقة صفرًا يجب أن تتضاعف طاقة الحركة، أي أن تزيد السرعة $\sqrt2\approx1.4$ مرّة.
+\nextstep{نعرف كيف تتغيّر المسافة مع الزمن. ما الشكل الذي يرسمه الجسم؟}
+
+\section{الخطوة الرابعة: شكل المدار}
+\want{المسافة مع الزاوية: $r(\varphi)$.}
+\subsection{مقلوب المسافة}
+نختار $u=1/r$، ونجعل الزاوية مكان الزمن. من $\dot\varphi=\ell u^2/\mu$:
+\begin{equation}\dot r=\dot\varphi\,\frac{\dd r}{\dd\varphi}=-\frac{\ell}{\mu}\,\frac{\dd u}{\dd\varphi},\qquad\ddot r=\dot\varphi\,\frac{\dd\dot r}{\dd\varphi}=-\frac{\ell^2}{\mu^2}\,u^2\,\frac{\dd^2u}{\dd\varphi^2}.\label{eq:chain}\end{equation}
+نضع هذا في \eqref{eq:radial}، حيث $\dd U/\dd r=GM\mu u^2$، ونقسم على $-\ell^2u^2/\mu$:
+\begin{equation}\frac{\dd^2u}{\dd\varphi^2}+u=\frac{GM\mu^2}{\ell^2}=\frac1{r_0}.\label{eq:binet}\end{equation}
+هذه \textbf{معادلة بينيه} (\en{Binet equation}) للجاذبيّة. وهي معادلة كتلة على نابض تدفعها قوّة ثابتة، والزاوية مكان الزمن!
+
+\begin{thm}[قانون كبلر الأوّل]\label{thm:conic}
+\begin{equation}r=\frac{r_0}{1+e\cos\varphi},\qquad e\ge0,\label{eq:conic}\end{equation}
+حيث $\varphi=0$ عند أقرب نقطة. وهو دائرة إذا كان $e=0$، وقطع ناقص (\en{ellipse}) إذا كان $0<e<1$، وقطع مكافئ (\en{parabola}) إذا كان $e=1$، وقطع زائد (\en{hyperbola}) إذا كان $e>1$. والمركز في البؤرة (\en{focus}).
+\end{thm}
+\begin{proof}
+كلّ حلّ للمعادلة \eqref{eq:binet} هو $u=1/r_0+C\cos(\varphi-\varphi_0)$ مع $C\ge0$. نقيس الزاوية من أقرب نقطة، فيكون $\varphi_0=0$، ونسمّي $e=Cr_0$. هذه \eqref{eq:conic}.
+
+ليكن $x=-r\cos\varphi$ و$y=r\sin\varphi$، فتكون أقرب نقطة على اليسار (الشكل \ref{fig:ell}). \eqref{eq:conic} هي $r=r_0+ex$. نربّع: $x^2+y^2=(r_0+ex)^2$. وإذا كان $e<1$ فليكن $a=r_0/(1-e^2)$. نكمل المربّع:
+\begin{equation}\frac{(x-ea)^2}{a^2}+\frac{y^2}{a^2(1-e^2)}=1 .\label{eq:ellipse}\end{equation}
+هذا قطع ناقص نصف محوره الأكبر $a$ ونصف الأصغر $a\sqrt{1-e^2}$، ومركزه يبعد $ea$ عن الأصل، وهذا بعد البؤرة. وإذا كان $e>1$ تغيّرت إشارة $1-e^2$ فكان قطعًا زائدًا، وإذا كان $e=1$ بقي $y^2=r_0^2+2r_0x$.
+\end{proof}
+\fig{.5}{sketch3}{القطع الناقص: البؤرة التي فيها الشمس (إلى اليسار)، والأخرى فارغة. $r_0$ هو البعد عند $\varphi=90^\circ$.}{fig:ell}
+$e$ اسمه \textbf{الاختلاف المركزيّ} (\en{eccentricity}). والمسافة بين $a(1-e)$ و$a(1+e)$. للأرض $e=0.017$: المدار يكاد يكون دائرة، لكنّ الشمس بعيدة عن وسطه $2.5\times10^6\ \mathrm{km}$. ولمذنّب هالي $e=0.97$.
+
+\textbf{الخيط والقلم.} من $r=r_0+ex$ تكون المسافة إلى البؤرة $a(1-e^2)+ex$. ومن التماثل حول الوسط تكون المسافة إلى البؤرة الأخرى $a(1+e^2)-ex$. والمجموع $2a$ دائمًا.
+
+\textbf{الطاقة.} عند أقرب نقطة $\dot r=0$. نضع $r=r_0/(1+e)$ في \eqref{eq:E}:
+\begin{equation}E=-\frac{GM\mu}{2r_0}\,(1-e^2)=-\frac{GM\mu}{2a}.\label{eq:Ea}\end{equation}
+فالطاقة تحدّد المحور الأكبر وحده، و$\ell$ يحدّد الشكل.
+
+\subsection{كبلر والمرّيخ}
+لم يعرف كبلر قانون القوّة. جرّب دائرة للمرّيخ فخالفت أرصاد تيخو براهي في بعض المواضع بثماني دقائق قوسيّة، أي ربع عرض القمر. لم يهمل الخطأ، ونشر القانونين الأوّل والثاني سنة 1609 \cite{kepler1609}.
+
+\subsection{لماذا ينغلق المدار؟}
+$\cos\varphi$ يعود إلى قيمته بعد $2\pi$ بالضبط: النابض يكمل هزّة في دورة واحدة. ليس هذا لازمًا لكلّ قوّة. لتكن القوّة $F=-K/r^n$ ومدار قريب من الدائرة. من \eqref{eq:ueff} ينتج أنّ الزاوية بين أقرب نقطة وأقرب نقطة بعدها
+\begin{equation}\Delta\varphi=\frac{2\pi}{\sqrt{3-n}},\label{eq:apsidal}\end{equation}
+(المسألة 5). عند $n=2$ نجد $360^\circ$. وعند $n=2.1$ نجد $379.5^\circ$، فيدور المدار كلّه ويرسم وردة. وفي البرنامج مدار طويل مع $n=2.1$، فكانت الزاوية $382^\circ$: قريبة من \eqref{eq:apsidal} وليست مساوية لها، لأنّها برهنت للمدارات القريبة من الدائرة وحدها.
+
+وبرهن بيرتران سنة 1873 أنّ قانونين اثنين فقط يغلقان كلّ المدارات المقيّدة: $1/r^2$، والنابض $F=-Kr$ \cite{goldstein}. فمدار ينغلق دليل دقيق على مربّع المسافة.
+
+\textbf{اختبار.} برنامج الجسمين بخمس سرعات أولى. طابقت النقاط \eqref{eq:conic} إلى حدّ $10^{-8}$ (الشكل \ref{fig:shape}).
+\fig{.54}{shape}{(a) مدارات تبدأ كلّها من أقرب نقطة بسرعات مختلفة: الخطوط من برنامج الجسمين، والنقاط من \eqref{eq:conic}. (b) السرعة الأولى نفسها مع $1/r^2$ ومع $1/r^{2.1}$. علامة $+$ هي مركز القوّة.}{fig:shape}
+\nextstep{نعرف الشكل والمساحة التي تُمسح في الثانية. إذن نعرف زمن الدورة.}
+
+\section{الخطوة الخامسة: ميزان النجوم}
+\want{زمن الدورة، ثمّ نزن به ما لا نراه.}
+\begin{thm}[قانون كبلر الثالث]\label{thm:third}
+\begin{equation}\tau^2=\frac{4\pi^2}{G(m_1+m_2)}\,a^3 .\label{eq:third}\end{equation}
+\end{thm}
+\begin{proof}
+مساحة القطع الناقص $\pi a\cdot a\sqrt{1-e^2}$. نقسمها على \eqref{eq:area}: $\tau=2\pi\mu a^2\sqrt{1-e^2}/\ell$. ومن \eqref{eq:r0} و$r_0=a(1-e^2)$ يكون $\ell^2=GM\mu^2a(1-e^2)$. نربّع $\tau$ فيُحذف $1-e^2$ و$\mu$.
+\end{proof}
+\mean{الشكل لا يظهر. دائرة ومدار طويل لهما المحور الأكبر نفسه يكملان الدورة معًا. والكتلة التي تظهر هي المجموع $M$، لا الكتلة المختزلة.}
+\textbf{الكواكب.} الكواكب الثمانية على خطّ واحد ميله $1.500$ (الشكل \ref{fig:planets}). والباقي جزء من ألف. يجب أن يكون للمشتري باقٍ $9.5\times10^{-4}$، لأنّ كتلته تدخل في المجموع، والذي نراه قريب منه. لكنّ أورانوس ونبتون أخفّ بكثير ولهما باقٍ مثله، لأنّ الكواكب يشدّ بعضها بعضًا وهذه الأعداد متوسّطات على زمن محدود. فلا نزن المشتري من هذا الشكل، بل من أقماره.
+\fig{.56}{planets}{(a) زمن الدورة ونصف المحور الأكبر للكواكب الثمانية، من \cite{standish}، والخطّ $\tau^2=a^3$. (b) ما يبقى بعد القانون، بأجزاء من ألف.}{fig:planets}
+
+\textbf{وزن الشمس.} $a=1.496\times10^{11}\ \mathrm{m}$ و$\tau=3.16\times10^7\ \mathrm{s}$، فيكون $M=4\pi^2a^3/G\tau^2=1.99\times10^{30}\ \mathrm{kg}$. وكتلة الأرض ثلاثة أجزاء من مليون منها. وبالطريقة نفسها نزن الأرض بالقمر، والمشتري بأقماره، والثقب الأسود في قلب مجرّتنا بالنجوم التي تدور حوله: نحو أربعة ملايين شمس \cite{ghez2008}.
+
+\textbf{مذنّب هالي.} لاحظ هالي أنّ مذنّبات 1531 و1607 و1682 سارت على مدار واحد تقريبًا، فقال إنّها جسم واحد يعود كلّ نحو $76$ سنة. ومات سنة 1742، وعاد المذنّب في آخر سنة 1758.
+
+\subsection{كوكب لا نراه}
+حين يقترب النجم منّا يميل ضوؤه إلى الأزرق، وحين يبتعد يميل إلى الأحمر. هذا \textbf{تأثير دوبلر} (\en{Doppler effect})، ومنه نقيس سرعة النجم على خطّ نظرنا. أخذنا $153$ قياسًا للنجم \en{51 Pegasi} من المرصد الذي اكتُشف فيه الكوكب \cite{naef2004}. جرّب برنامجنا كلّ الأزمنة بين يوم ونصف وثلاثين يومًا بلا تخمين أوّل، فوجد زمنًا واحدًا يشرح أكثر من $0.9$ من التغيّر (الشكل \ref{fig:star}):
+\[\tau=4.23\ \mathrm{days},\qquad v_{\mathrm s}=57\ \mathrm{m/s}.\]
+كتلة النجم من لونه ولمعانه نحو $m_{\mathrm s}=1.1$ من كتلة الشمس. والباقي ثلاث خطوات:
+\begin{align}a&=\left(\frac{Gm_{\mathrm s}\tau^2}{4\pi^2}\right)^{1/3}=7.9\times10^{9}\ \mathrm{m}\quad(0.053\ \text{وحدة فلكيّة}),\label{eq:s1}\\
+v_{\mathrm p}&=\frac{2\pi a}{\tau}=1.36\times10^{5}\ \mathrm{m/s},\label{eq:s2}\\
+m_{\mathrm p}&=m_{\mathrm s}\,\frac{v_{\mathrm s}}{v_{\mathrm p}}\approx0.5\ \text{من كتلة المشتري}.\label{eq:s3}\end{align}
+الثالثة من مركز الكتلة: الزخمان متساويان ومتعاكسان. وأهملنا $m_{\mathrm p}$ في مجموع الكتلتين، وهذا خطأ أقلّ من جزء من ألف.
+
+\textbf{لماذا «أو أكثر»؟} لا نقيس إلّا السرعة على خطّ النظر. إذا كان العمود على مستوي المدار يصنع مع خطّ النظر الزاوية $i$ كان ما نقيسه $v_{\mathrm s}\sin i$، فالذي حسبناه هو $m_{\mathrm p}\sin i$، وهو أقلّ كتلة ممكنة. والقياسات تتبعثر حول المنحنى $12\ \mathrm{m/s}$، وخطأ الجهاز المكتوب نحو $7$، فجزء من التبعثر من النجم نفسه.
+\fig{.56}{star}{النجم \en{51 Pegasi}. (a) جزء تغيّر السرعة الذي يشرحه مدار دائريّ، لكلّ زمن دورة جرّبناه. (b) القياسات كلّها ملفوفة على $4.23$ أيّام، وأحسن مدار دائريّ.}{fig:star}
+
+\section{الفكرة الأعمق: التناظر يحذف الإحداثيّات}
+\begin{center}\small\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{6.0cm}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedleft\arraybackslash}p{4.0cm}@{}}\toprule
+التناظر & الثابت & الإحداثيّات الباقية\\\midrule
+البداية: جسمان في الفضاء & & 6\\
+المكان متشابه & زخم المجموع $M\dot{\vec R}$ & 3\\
+لا اتّجاه مميّز & اتّجاه $\vec\ell$ & 2\\
+لا اتّجاه مميّز & مقدار $\vec\ell$ & 1\\
+الزمن متشابه & الطاقة $E$ & 0: يبقى جمع واحد\\\bottomrule
+\end{tabular}\end{center}
+السطر الأخير من \eqref{eq:E}: $\dot r=\pm\sqrt{2(E-U_{\mathrm{eff}})/\mu}$، فنجد الزمن بجمع واحد، لكلّ $U(r)$ مهما كان. لم نغلب المسألة بالقوّة بل بالتناظر. ولثلاثة أجسام تسعة إحداثيّات، والثوابت نفسها لا تكفي. لذلك لا توجد صيغة عامّة بسيطة لحركتها، وسنعود إليها في المحاضرة التاسعة عشرة. وللجاذبيّة ثابت خامس لا تعرفه القوى الأخرى، هو الذي يبقي المدار في مكانه. هذا موضوع المحاضرة العاشرة.
+
+\section{أين نستعمل هذا؟}
+\textbf{الأقمار التي تبقى فوق مكانها.} قمر زمن دورته يوم واحد فوق خطّ الاستواء يبقى فوق المكان نفسه (المسألة 4). بها يُبثّ التلفزيون وتُراقب الغيوم.
+
+\textbf{الفصول غير متساوية.} الخطّ بين الاعتدالين يقسم السنة قسمين. من $\dd t=\mu r^2\dd\varphi/\ell$ ومع $e$ صغير يكون
+\[\dd t\approx\frac{\tau}{2\pi}\,(1-2e\cos\varphi)\,\dd\varphi .\]
+نجمع على نصفي الدورة، فيكون الفرق $(4e/\pi)\,\tau\cos\beta$، حيث $\beta\approx13^\circ$ الزاوية بين أقرب نقطة وانقلاب الشتاء. الناتج $7.6$ أيّام: الخريف والشتاء معًا أقصر من الربيع والصيف بأسبوع.
+
+\textbf{الجزيئات.} جزيء من ذرّتين نابض كتلته $\mu$. من لون الضوء الذي يمتصّه نعرف قوّة الرابطة.
+
+\textbf{في كلّ مسألة جديدة لجسمين} نكتب $\mu$ و$\ell$، ونرسم $U_{\mathrm{eff}}$، ونقرأ أنواع الحركة من الرسم قبل أيّ حساب.
+
+\section{مسائل}
+\begin{enumerate}
+\item \textbf{مركز كتلة الأرض والقمر.} كتلة الأرض $81.3$ مرّة كتلة القمر، والمسافة $3.84\times10^5\ \mathrm{km}$. أين مركز الكتلة؟ وما سرعة مركز الأرض حوله في $27.3$ يومًا؟
+\item \textbf{الهيدروجين الثقيل.} طول موجة الضوء $\lambda\propto1/\mu$. كتلة البروتون $1836$ مرّة كتلة الإلكترون، ونواة الدوتيريوم $3670$. احسب حركة الخطّ $656.28\ \mathrm{nm}$.
+\item \textbf{الشمس أبعد من النجوم.} سرعة الأرض $v_{\mathrm E}=29.8\ \mathrm{km/s}$. كم يجب أن نغيّر سرعة مركبة قرب مدار الأرض، بعيدًا عن جاذبيّة الأرض، لكي تسقط على الشمس؟ ولكي تخرج من المجموعة الشمسيّة؟
+\item \textbf{القمر الثابت فوق مكانه.} $GM_{\mathrm E}=3.99\times10^{14}\ \mathrm{m^3/s^2}$، والأرض تكمل دورة حول نفسها في $8.62\times10^4\ \mathrm{s}$. ما بعد القمر عن مركز الأرض؟
+\item \textbf{الزاوية بين أقرب نقطتين.} برهن \eqref{eq:apsidal} للقوّة $F=-K/r^n$. ماذا يحدث إذا كان $n\ge3$؟
+\item \textbf{حدّ صغير زائد.} ليكن $U=-GM\mu/r+\beta/r^2$. برهن أنّ المدار $r=\rho/(1+e\cos\gamma\varphi)$، حيث $\gamma^2=1+2\mu\beta/\ell^2$. في أيّ اتّجاه يدور المدار إذا كان $\beta$ سالبًا وصغيرًا؟
+\item \textbf{بالحاسوب.} في \en{\texttt{sim/orbits.py}} غيّر القوّة إلى $1/r^{1.9}$. توقّع أوّلًا اتّجاه دوران الوردة من \eqref{eq:apsidal}. ثمّ جرّب النابض، \en{\texttt{power=-1}}. أين مركز القوّة في القطع الناقص؟
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}
+\item $3.84\times10^5/82.3=4.67\times10^3\ \mathrm{km}$ من مركز الأرض. ونصف قطر الأرض $6.37\times10^3\ \mathrm{km}$، فالنقطة في داخلها. والسرعة $2\pi\times4.67\times10^{6}/(27.3\times86400)=12\ \mathrm{m/s}$. هذا أقلّ من جزء من ألفين من سرعة الأرض حول الشمس، وهو التموّج في الشكل \ref{fig:earth}.
+\item $1/\mu=1/m_e+1/m_{\text{نواة}}$. فالتغيّر النسبيّ في $\lambda$ نحو $-\left(\dfrac1{1836}-\dfrac1{3670}\right)=-2.7\times10^{-4}$، أي $-0.18\ \mathrm{nm}$. يصير الخطّ عند $656.10\ \mathrm{nm}$.
+\item لكي تسقط يجب أن يصير $\ell=0$، فنلغي السرعة كلّها: $29.8\ \mathrm{km/s}$. وللخروج $(\sqrt2-1)\,v_{\mathrm E}=12.3\ \mathrm{km/s}$. فالنجوم أسهل من الشمس! لهذا احتاج مسبار باركر إلى الزهرة.
+\item $a=(GM_{\mathrm E}\tau^2/4\pi^2)^{1/3}=4.22\times10^7\ \mathrm{m}$، أي $6.6$ من نصف قطر الأرض. ويجب أن يكون فوق خطّ الاستواء، لأنّ مستوي المدار يمرّ بمركز الأرض دائمًا.
+\item $U'_{\mathrm{eff}}=K/r^n-\ell^2/\mu r^3$. عند الدائرة $r_{\mathrm c}$ يكون $\ell^2/\mu=K r_{\mathrm c}^{3-n}$. والمشتقّة الثانية
+\[U''_{\mathrm{eff}}=-\frac{nK}{r_{\mathrm c}^{n+1}}+\frac{3\ell^2}{\mu r_{\mathrm c}^4}=(3-n)\,\frac{\ell^2}{\mu r_{\mathrm c}^4}.\]
+فالتردّد الزاويّ للهزّة حول القاع $\omega_r=\sqrt{U''_{\mathrm{eff}}/\mu}=\sqrt{3-n}\;\dot\varphi$، لأنّ $\dot\varphi=\ell/\mu r_{\mathrm c}^2$. وفي زمن هزّة $2\pi/\omega_r$ تكون الزاوية $2\pi/\sqrt{3-n}$. وإذا كان $n\ge3$ فلا وادي: الدائرة ليست مستقرّة، وأقلّ دفعة تسقط الجسم أو تبعده.
+\item الحدّ $\beta/r^2$ له شكل الحاجز نفسه، فكأنّ $\ell^2$ صار $\ell^2+2\mu\beta=\gamma^2\ell^2$ في المعادلة القطريّة وحدها. فتصير \eqref{eq:binet}: $u''+\gamma^2u=GM\mu^2/\ell^2$، وحلّها $u=\left(1+e\cos\gamma\varphi\right)/\rho$ مع $\rho=\gamma^2\ell^2/GM\mu^2$. والزاوية بين أقرب نقطتين $2\pi/\gamma$. إذا كان $\beta<0$ كان $\gamma<1$، فالزاوية أكبر من $2\pi$: يتقدّم المدار في اتّجاه الحركة. شيء كهذا يحدث لعطارد، وفي المحاضرة العاشرة نسأل من أين يأتي.
+\item عند $n=1.9$ نجد $343^\circ$، أقلّ من دورة، فيدور المدار عكس اتّجاه الحركة. والنابض $n=-1$ يعطي $180^\circ$: أقرب نقطتين متقابلتان، والمدار مغلق، ومركز القوّة في وسط القطع الناقص لا في بؤرته.
+\end{enumerate}
+
+\section{البرامج}
+أمر واحد يعيد كلّ رقم وكلّ شكل: \en{\texttt{python run\_all.py out}}. في الملفّ \en{\texttt{sim/orbits.py}} ستّة أجزاء: جسمان وجسم واحد، والأرض في سنة 2027، والكرة في الوادي والفخّ، وأشكال المدارات، والكواكب، والنجم. والأعداد التي يمكن تغييرها في جدول الملفّ \en{\texttt{CODE\_README.md}}.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+طاقة الحركة & \en{kinetic energy} & الخطيب\\
+طاقة الوضع & \en{potential energy} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+قطع مكافئ & \en{parabola} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مسار & \en{path} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+مشتقّة & \en{derivative} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+لاغرانجيّ & \en{Lagrangian} & العلم والتكنولوجيا، ج 2\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+قطع ناقص & \en{ellipse} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ميل & \en{slope} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+الزخم الزاويّ & \en{angular momentum} & ألكسو، رياضيّات؛ العراق، رياضيّات\\
+طاقة الوضع الفعّالة & \en{effective potential energy} & قريب منه: كُمون فعَّال (دمشق، فيزياء)\\
+تناظر & \en{symmetry} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+قمر صناعيّ & \en{satellite} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+مدار & \en{orbit} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مسألة الجسمين & \en{two-body problem} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مركز الكتلة & \en{centre of mass} & ألكسو، رياضيّات؛ الخطيب\\
+الكتلة المختزلة & \en{reduced mass} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+قوّة مركزيّة & \en{central force} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مدار مقيّد & \en{bound orbit} & من الأبحاث\\
+الاختلاف المركزيّ & \en{eccentricity} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+بؤرة & \en{focus} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+قطع زائد & \en{hyperbola} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+الوحدة الفلكيّة & \en{astronomical unit} & ألكسو، رياضيّات؛ الخطيب\\
+تأثير دوبلر & \en{Doppler effect} & قريب منه: تأثير دوبلر (ألكسو، الاستشعار عن بعد)\\
+الدوتيريوم & \en{deuterium} & دمشق، كيمياء\\
+مذنّب & \en{comet} & ألكسو، رياضيّات؛ العلم والتكنولوجيا، ج 1\\
+معادلة بينيه & \en{Binet equation} & من الأبحاث\\
+الحاجز الطارد المركزيّ & \en{centrifugal barrier} & من الأبحاث\\
+\end{longtable}\endgroup
+المعاجم: «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «دمشق، كيمياء» هو معجم مصطلحات الكيمياء، مجمع اللغة العربيّة بدمشق، 2014؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{mayor1995} M. Mayor, D. Queloz, \emph{A Jupiter-mass companion to a solar-type star}, \href{https://doi.org/10.1038/378355a0}{Nature 378, 355 (1995)}.
+\bibitem{naef2004} D. Naef et al., \emph{The ELODIE survey for northern extra-solar planets. III. Three planetary candidates detected with ELODIE}, \href{https://doi.org/10.1051/0004-6361:20034091}{Astron. Astrophys. 414, 351 (2004)}; data from the NASA Exoplanet Archive.
+\bibitem{urey1932} H. C. Urey, F. G. Brickwedde, G. M. Murphy, \emph{A Hydrogen Isotope of Mass 2}, \href{https://doi.org/10.1103/PhysRev.39.164}{Phys. Rev. 39, 164 (1932)}.
+\bibitem{ghez2008} A. M. Ghez et al., \emph{Measuring Distance and Properties of the Milky Way's Central Supermassive Black Hole with Stellar Orbits}, \href{https://doi.org/10.1086/592738}{Astrophys. J. 689, 1044 (2008)}.
+\bibitem{kepler1609} J. Kepler, \emph{Astronomia Nova} (1609).
+\bibitem{horizons} NASA/JPL Horizons system, \href{https://ssd.jpl.nasa.gov/horizons/}{ssd.jpl.nasa.gov/horizons}, geometric positions of the Earth relative to the Sun, 2027.
+\bibitem{standish} E. M. Standish, \emph{Keplerian elements for approximate positions of the major planets}, \href{https://ssd.jpl.nasa.gov/planets/approx_pos.html}{ssd.jpl.nasa.gov}.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002), chapter 3.
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976), sections 13 to 15.
+\bibitem{taylor} J. R. Taylor, \emph{Classical Mechanics}, University Science Books (2005), chapter 8.
+\end{thebibliography}\end{english}\endgroup
+\end{document}
