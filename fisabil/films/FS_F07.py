@@ -224,7 +224,14 @@ MILKY = "NASA:iss073e0982679"    # the Milky Way over the night side of the Eart
 AIRGLOW = "NASA:iss073e0982823"  # the night sky over the Earth's edge (ISS)
 MED = "NASA:STS057-73-075"       # the Egyptian coast and the Mediterranean from the shuttle
 TENT = "MET:12041"               # "Bedouin Tent" (watercolour, J. S. Sargent)
-CAMEL = "MET:287668"             # a riding camel (19th-century photograph)
+CAMEL = "MET:335371"             # "Camels Reposing, Tangiers" (Mariano Fortuny, 1865)
+CARAVAN = "MET:441358"           # "Halt of Caravans" (1850): a camel train on the dune
+# al-Sufi's "Book of the Images of the Fixed Stars" (manuscripts of the 15th and 18th century): the very pages that name the stars
+TAURUS = "MET:446297#taurus"     # the bull: «الدبران» is written next to its eye
+LYRA = "MET:446297#lyra"         # the lyre: «النسر الواقع» written next to the biggest star
+AQUILA = "MET:446297#aquila"     # the eagle: «النسر الطاير»
+SUFI = "MET:446297#bears"        # a page of text and the Little Bear (the pole star)
+ANDRO = "MET:452744#andromeda"   # Andromeda and the fish: where al-Sufi noted the "little cloud"
 
 TITLE_PHOTO = MILKY
 MUSIC = ["Investigations"]
@@ -316,7 +323,7 @@ VIS = {
     ("end", 4): dict(kind="duo", set="night", mood_E="happy", props=[("1fa73", "والشورت", 960, 250, 200)]),
     ("c8", 0): dict(kind="photo", photo=MILKY, move="in"),
     ("c8", 2): dict(kind="photo", photo=DUNES, move="right"),
-    ("c8", 4): dict(kind="photo", photo=CAMEL, move="in"),
+    ("c8", 4): dict(kind="photo", photo=CARAVAN, move="in"),
     ("c8", 6): dict(kind="duo", set="night", mood_P="smug", props=[("1f42a", "والجمل", 960, 250, 210)]),
     ("c8", 7): dict(kind="duo", set="night", mood_P="smug", props=[("2b50", "نجمة", 960, 200, 220)]),
     ("c8", 8): dict(kind="photo", photo=TRAILS, move="in"),
@@ -328,16 +335,16 @@ VIS = {
     ("c8", 16): dict(kind="duo", set="night", mood_E="happy", props=[("1f5fa", "خريطة", 960, 230, 200)]),
     ("c8", 17): dict(kind="duo", set="night", mood_P="smug", props=[("270b", "بإيديهم", 960, 250, 200)]),
     ("c8", 19): dict(kind="duo", set="night", mood_P="smug", props=[("1f4d6", "الكتب", 960, 250, 200)]),
-    ("c8", 21): dict(kind="number", text="الدبران", on="الدبران", photo=MILKY),
-    ("c8", 22): dict(kind="number", text="النسر الواقع", on="الواقع", photo=MILKY),
-    ("c8", 23): dict(kind="number", text="النسر الطاير", on="الطاير", photo=MILKY),
+    ("c8", 21): dict(kind="number", text="الدبران", on="الدبران", photo=TAURUS),
+    ("c8", 22): dict(kind="number", text="النسر الواقع", on="الواقع", photo=LYRA),
+    ("c8", 23): dict(kind="number", text="النسر الطاير", on="الطاير", photo=AQUILA),
     ("c8", 24): dict(kind="duo", set="night", mood_E="happy", arms_E="cheer", props=[("2728", "النجوم", 960, 210, 220)]),
-    ("c8", 25): dict(kind="duo", set="night", mood_P="smug", props=[("1f4dc", "كتاب", 960, 250, 210)]),
-    ("c8", 26): dict(kind="photo", photo=MILKY, move="in", focus=(0.6, 0.4)),
+    ("c8", 25): dict(kind="photo", photo=SUFI, move="in"),
+    ("c8", 26): dict(kind="photo", photo=ANDRO, move="in", focus=(0.6, 0.4)),
     ("c8", 27): dict(kind="photo", photo=ANDROMEDA, move="in"),
     ("c8", 28): dict(kind="photo", photo=ANDROMEDA, move="out"),
     ("c8", 29): dict(kind="photo", photo=AIRGLOW, move="in"),
     ("c8", 31): dict(kind="duo", set="night", mood_E="happy", arms_E="cheer", props=[("1f6cf", "بطانية", 860, 250, 170), ("2b50", "نجوم", 1060, 220, 170)]),
 }
 
-PHOTO_POOL = [DUNES, REDSAND, MILKY, AIRGLOW, MED, TENT, CAMEL, TRAILS, ANDROMEDA]
+PHOTO_POOL = [DUNES, REDSAND, MILKY, AIRGLOW, MED, TENT, CAMEL, CARAVAN, TAURUS, LYRA, AQUILA, SUFI, ANDRO, TRAILS, ANDROMEDA]

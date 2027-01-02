@@ -204,7 +204,8 @@ SCRIPT = [
 # ---------------------------------------------------------------- pictures (Met Open Access CC0 + NASA public domain)
 CEILING = "MET:549070"     # star-clock ceiling painting, tomb chapel of Senenmut (Thebes)
 SHADOW = "MET:576278"      # ancient Egyptian shadow clock
-WATERCLK = "MET:549190"    # ancient Egyptian water clock (clepsydra) with a baboon
+WATERCLK = "MET:572126"    # ancient Egyptian water clock with a baboon
+WATERHOLE = "MET:572126#hole"   # ... the small hole the water leaves by
 JAZARI = "MET:451402"      # al-Jazari's "Elephant Clock", manuscript page
 JAZARI2 = "MET:451302"     # al-Jazari's "Water Clock of the Peacocks", manuscript page
 TABLET = "MET:321878"      # Babylonian cuneiform school tablet
@@ -246,7 +247,7 @@ VIS = {
     ("c2", 13): dict(kind="duo", mood_P="smug", props=[("1f355", "نص", 960, 250, 210)]),
     ("c3", 0): dict(kind="duo", set="night", mood_E="shock", props=[("2601", "غيمت", 960, 220, 220)]),
     ("c3", 1): dict(kind="photo", photo=WATERCLK, move="in"),
-    ("c3", 2): dict(kind="photo", photo=WATERCLK, move="out"),
+    ("c3", 2): dict(kind="photo", photo=WATERHOLE, move="out"),
     ("c3", 3): dict(kind="duo", mood_P="smug", props=[("1f4a7", "المَيَّة", 960, 250, 200)]),
     ("c3", 5): dict(kind="duo", mood_E="happy", props=[("23f3", "الرملية", 960, 250, 210)]),
     ("c3", 7): dict(kind="duo", mood_P="smug", props=[("1f3fa", "الإناء", 960, 250, 210)]),
@@ -314,4 +315,4 @@ VIS = {
     ("c8", 32): dict(kind="duo", set="bedroom", mood_E="smug", props=[("1f4f1", "الشاشة", 960, 250, 200)]),
 }
 
-PHOTO_POOL = [CEILING, SHADOW, WATERCLK, JAZARI, JAZARI2, TABLET, GEARS, ATOMIC, MOONSET, EARTHRISE]
+PHOTO_POOL = [CEILING, SHADOW, WATERCLK, WATERHOLE, JAZARI, JAZARI2, TABLET, GEARS, ATOMIC, MOONSET, EARTHRISE]

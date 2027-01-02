@@ -217,7 +217,7 @@ LIMB = "NASA:iss067e141214"                  # the thin blue air layer on the Ea
 
 TITLE_PHOTO = EYE
 MUSIC = ["Investigations"]
-OWL = "MET:203559"
+OWL = "NASA:KSC-05pd2449"                       # a real owl face to face (NASA Kennedy, public domain)
 
 VIS = {
     ("cold", 0): dict(kind="photo", photo=EYE, move="in"),

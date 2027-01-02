@@ -97,15 +97,113 @@ def cand(q, out_png, n=8):
         S.save(out_png)
 
 
+# Jan 2 2027 (F04-F11 pictures looked at one by one): a centre crop cut heads off and showed mounts, frames and scan edges.
+# title -> (left, top, right) of the part that is shown, in fractions of the source picture; the height follows from 16:9.
+# ("whole", left, top, right, bottom) = one object or print on a plain ground: all of it stays visible and the ground is
+# carried on to both sides. "MET:123#name" = a second crop of the same source under its own file.
+CROPS = {
+    "MET:557816": (0.238, 0.105, 0.929),          # shaduf in the garden of Ipuy, without the frame
+    "MET:548575": (0.0197, 0.1425, 0.980),        # weavers of Khnumhotep, without the frame
+    "MET:548574": (0.0236, 0.0374, 0.7295),       # harvest of Menna
+    "MET:420448": (0.012, 0.024, 0.950),         # view on the Nile near Cairo, without the mount
+    "MET:261806": (0.0189, 0.0836, 0.9817),       # Abu Simbel, three-quarter view: the face and the crown
+    "MET:382200": (0.0255, 0.0974, 0.9753),       # the temple of Dendur
+    "MET:12074": (0.0228, 0.1128, 0.9785),        # raising water from the Nile
+    "MET:260971": (0.0231, 0.1862, 0.9777),       # banks of the Nile at Cairo
+    "MET:545417": ("whole", 0, 0, 1, 1),          # heart amulet
+    "MET:451400": (0.0208, 0.2103, 0.9491),       # preparing medicine from honey: the painting and its first line
+    "MET:261838": (0.0186, 0.1178, 0.980),        # Mosque of al-Nasir Muhammad
+    "MET:261884": (0.0291, 0.2766, 0.9714),       # the quarry at Aswan
+    "MET:206892": (0.0, 0.18, 1.0),               # the microscope from the eyepiece down
+    "MET:364745": (0.0422, 0.0778, 0.9551),       # the milkmaid, without the sheet's edges
+    "MET:441358": (0.325, 0.1735, 0.925),         # the camel train on the dune
+    "MET:335371": (0.0311, 0.0274, 0.9595),       # camels at rest
+    "MET:338827": (0.0, 0.1505, 1.0),             # Leeuwenhoek
+    "MET:572126": ("whole", 0, 0.29, 1, 0.79),    # water clock with a baboon
+    "MET:572126#hole": (0.35, 0.47, 0.90),        # ... and the small hole the water leaves by
+    "MET:451402": (0.0119, 0.5895, 0.9873),       # al-Jazari, the elephant clock: the elephant and its rider
+    "MET:451302": (0.0537, 0.1391, 0.9527),       # al-Jazari, the peacocks
+    "NASA:KSC-05pd2449": (0.0, 0.05, 1.0),        # the owl
+    "LOC:2019637124": (0.0947, 0.3131, 0.5008),   # left half of the stereo view: the Nile flood and the pyramid
+    "LOC:2019636491": (0.0979, 0.2292, 0.4944),   # left half: the Nilometer on Roda island
+    "LOC:2002718731": ("whole", 0.1632, 0.1222, 0.8351, 0.8854),  # David Roberts, inside the Nilometer
+    # al-Sufi, Book of the Images of the Fixed Stars (manuscripts of the 15th and 18th c.): the page that names the star
+    "MET:446297#taurus": (0.03, 0.400, 0.93), "MET:446297#aquila": (0.03, 0.400, 0.95),
+    "MET:446297#lyra": (0.14, 0.050, 0.92), "MET:446297#bears": (0.03, 0.115, 0.93),
+    "MET:452744#andromeda": (0.30, 0.320, 0.95),
+    "WELL:bp7jeu8a": (0.0, 0.11, 1.0),            # Louis Pasteur in his study (Dornac)
+    "WELL:bp7jeu8a#close": (0.36, 0.285, 0.86),   # ... and closer
+}
+# one picture of a many-page object (the museum's file name); "sepia" = an old black-and-white scan toned like its colour pages
+MET_PAGE = {"MET:446297#taurus": "DP232523.jpg", "MET:446297#aquila": "DP232508.jpg", "MET:446297#lyra": "80414.jpg",
+            "MET:446297#bears": "DP232478.jpg", "MET:452744#andromeda": "DP155762.jpg"}
+SEPIA = {"MET:446297#lyra"}
+# LOC items: the full-size master file (the item page only offers 1024 px)
+LOC_MASTER = {
+    "2019637124": "stereo/1s20000/1s21000/1s21600/1s21664u.tif", "2019636491": "stereo/1s20000/1s21000/1s21100/1s21195u.tif",
+    "2002718731": "cph/3g00000/3g04000/3g04000/3g04040u.tif",
+}
+
+
+def frame(im, title, focus=None):
+    """the 2112x1188 picture a film uses, cut as CROPS says (else a centre crop, or around focus)"""
+    c = CROPS.get(title)
+    if title in SEPIA:
+        from PIL import ImageOps
+        im = ImageOps.colorize(ImageOps.autocontrast(im.convert("L"), cutoff=1), (38, 26, 16), (228, 208, 168), mid=(150, 126, 92))
+    if c and c[0] == "whole":
+        import numpy as np
+        w, h = im.size
+        im = im.crop((int(c[1] * w), int(c[2] * h), int(c[3] * w), int(c[4] * h)))
+        sc = FH / im.height; im = im.resize((int(im.width * sc + 0.5), FH), Image.LANCZOS)
+        a = np.asarray(im).astype(float); W = a.shape[1]; k = np.ones(61) / 61
+        soft = lambda e: np.stack([np.convolve(np.pad(e[:, i], 30, mode="edge"), k, "valid") for i in range(3)], 1)
+        L, R = soft(a[:, :24].mean(1)), soft(a[:, -24:].mean(1))
+        out = np.zeros((FH, FW, 3)); x0 = (FW - W) // 2
+        out[:, :x0] = L[:, None]; out[:, x0 + W:] = R[:, None]; out[:, x0:x0 + W] = a
+        n = max(60, int(W * 0.13))
+        for i in range(n):                                           # no visible join between picture and ground
+            t = i / n; out[:, x0 + i] = (1 - t) * L + t * a[:, i]; out[:, x0 + W - 1 - i] = (1 - t) * R + t * a[:, -1 - i]
+        out += np.random.default_rng(1).normal(0, 1.2, out.shape)    # a little grain, else the ground shows steps
+        return Image.fromarray(out.clip(0, 255).astype("uint8"))
+    if c:
+        x0, x1 = int(c[0] * im.width), int(c[2] * im.width); y0 = int(c[1] * im.height); h = round((x1 - x0) * FH / FW)
+        y0 = max(0, min(y0, im.height - h))
+        return im.crop((x0, y0, x1, y0 + h)).resize((FW, FH), Image.LANCZOS)
+    fx, fy = focus or (0.5, 0.5)
+    sc = max(FW / im.width, FH / im.height)
+    im = im.resize((int(im.width * sc + 0.5), int(im.height * sc + 0.5)), Image.LANCZOS)
+    left = int(min(max(fx * im.width - FW / 2, 0), im.width - FW)); top = int(min(max(fy * im.height - FH / 2, 0), im.height - FH))
+    return im.crop((left, top, left + FW, top + FH))
+
+
 def open_source(title):
     """MET:<objectID> (Met Museum Open Access, must be isPublicDomain = CC0) or NASA:<nasa_id> (NASA images, public
     domain) -> (image url, credit dict). Both APIs are open and unthrottled; licence re-checked here."""
-    kind, oid = title.split(":", 1)
+    kind, oid = title.split("#")[0].split(":", 1)
+    if kind == "LOC":                              # Library of Congress: only items with "No known restrictions"
+        it = SESS.get(f"https://www.loc.gov/item/{oid}/", params={"fo": "json"}, timeout=40).json()["item"]
+        if "no known restrictions" not in json.dumps([it.get("rights_advisory"), it.get("rights_information"), it.get("rights")]).lower():
+            raise SystemExit(f"{title}: rights not clear")
+        return "https://tile.loc.gov/storage-services/master/pnp/" + LOC_MASTER[oid], dict(
+            author=f"Library of Congress, {it.get('title', '')[:80]}", license="No known copyright restrictions",
+            page=f"https://www.loc.gov/item/{oid}/")
+    if kind == "WELL":                             # Wellcome Collection: Public Domain Mark or CC0 only
+        d = SESS.get(f"https://api.wellcomecollection.org/catalogue/v2/images/{oid}", timeout=40).json()
+        loc = d["locations"][0]
+        if loc["license"]["id"] not in ("pdm", "cc-0"):
+            raise SystemExit(f"{title}: licence {loc['license']['id']}")
+        return loc["url"].replace("/info.json", "/full/max/0/default.jpg"), dict(
+            author=f"Wellcome Collection, {d['source'].get('title', '')[:80]}", license="Public domain",
+            page=f"https://wellcomecollection.org/works/{d['source']['id']}")
     if kind == "MET":
         d = SESS.get(f"https://collectionapi.metmuseum.org/public/collection/v1/objects/{oid}", timeout=30).json()
         if not d.get("isPublicDomain") or not d.get("primaryImage"):
             raise SystemExit(f"{title}: not Open Access (CC0) or no image")
-        return d["primaryImage"], dict(author=f"The Metropolitan Museum of Art, {d.get('title', '')[:80]}",
+        url = d["primaryImage"]
+        if title in MET_PAGE:
+            url = next(u for u in [url] + d["additionalImages"] if u.endswith("/" + MET_PAGE[title]))
+        return url, dict(author=f"The Metropolitan Museum of Art, {d.get('title', '')[:80]}",
                                        license="CC0", page=d.get("objectURL"))
     if kind == "NASA":
         items = SESS.get(f"https://images-api.nasa.gov/asset/{oid}", timeout=30).json()["collection"]["items"]
@@ -125,7 +223,7 @@ def get(title, focus=None):
     cr = json.load(open(CREDITS, encoding="utf-8")) if os.path.exists(CREDITS) else {}
     if os.path.exists(path) and title in cr:
         return path
-    if title.startswith(("MET:", "NASA:")):            # Met Open Access (CC0) / NASA (public domain), films F04+
+    if title.startswith(("MET:", "NASA:", "LOC:", "WELL:")):            # Met Open Access (CC0) / NASA (public domain), films F04+
         url, m = open_source(title)
         ii = dict(url=url, descriptionurl=m["page"])
     else:
@@ -145,11 +243,7 @@ def get(title, focus=None):
             time.sleep(15 * (k + 1))
     if im is None:
         raise SystemExit(f"{title}: download kept failing (throttled?)")
-    fx, fy = focus or (0.5, 0.5)
-    sc = max(FW / im.width, FH / im.height)
-    im = im.resize((int(im.width * sc + 0.5), int(im.height * sc + 0.5)), Image.LANCZOS)
-    left = int(min(max(fx * im.width - FW / 2, 0), im.width - FW)); top = int(min(max(fy * im.height - FH / 2, 0), im.height - FH))
-    im.crop((left, top, left + FW, top + FH)).save(path, "JPEG", quality=90)
+    frame(im, title, focus).save(path, "JPEG", quality=90)
     cr[title] = dict(file=os.path.basename(path), author=m["author"], license=m["license"], page=ii.get("descriptionurl"))
     json.dump(cr, open(CREDITS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("saved", path, "|", m["license"], "|", m["author"][:60])

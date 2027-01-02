@@ -248,7 +248,11 @@ WEAVE = "MET:548575"                  # weavers, tomb of Khnumhotep (facsimile)
 NILEVIEW = "MET:420448"               # "View on the Nile near Cairo" (watercolour)
 BOAT = "MET:544260"                   # model boat (Middle Kingdom)
 ABU = "MET:261806"                    # Abu Simbel, the great temple's colossi (1850s photograph)
-ABU2 = "MET:283145"
+DENDUR = "MET:382200"                 # the temple of Dendur, Nubia (David Roberts, 1848): one of the temples the lake would have covered
+INUND = "LOC:2019637124"              # "Inundation of the Nile, Egypt": flood water in front of the pyramid (1901)
+BANKS = "MET:260971"                  # banks of the Nile at Cairo (Francis Frith, about 1857)
+RODA = "LOC:2002718731"               # inside the Nilometer on Roda island (David Roberts, 1846)
+RODAISL = "LOC:2019636491"            # the Nilometer and Roda island (1904)
 TITLE_PHOTO = N_NIGHT
 MUSIC = ["Investigations"]
 CROC = "MET:544910"
@@ -268,7 +272,7 @@ VIS = {
     ("c1", 0): dict(kind="photo", photo=LIMB, move="left"),
     ("c1", 1): dict(kind="number", text="٦٦٥٠ كيلو", on="ستة", photo=SAHARA),
     ("c1", 2): dict(kind="duo", mood_E="cry", props=[("1f3c3", "المشي", 960, 250, 200)]),
-    ("c1", 3): dict(kind="number", text="+٤ شهور مشي", on="أربع", photo=NILEVIEW),
+    ("c1", 3): dict(kind="number", text="+٤ شهور مشي", on="أربع", photo=BANKS),
     ("c1", 5): dict(kind="duo", mood_P="smug", props=[("1f30a", "الأبيض", 860, 250, 170), ("1f30a", "والأزرق", 1060, 250, 170)]),
     ("c1", 6): dict(kind="photo", photo=VICTORIA, move="in"),
     ("c1", 7): dict(kind="photo", photo=SAHARA, move="right", focus=(0.7, 0.7)),
@@ -280,13 +284,13 @@ VIS = {
     ("c1", 15): dict(kind="duo", mood_P="smug", props=[("1f9ed", "الخريطة", 960, 250, 200)]),
     ("c1", 17): dict(kind="photo", photo=NILEVIEW, move="right"),
     ("c1", 18): dict(kind="photo", photo=DELTA, move="in", focus=(0.5, 0.3)),
-    ("c2", 1): dict(kind="photo", photo=SHADUF, move="in"),
+    ("c2", 1): dict(kind="photo", photo=INUND, move="in"),
     ("c2", 2): dict(kind="duo", mood_E="shock", props=[("2602", "مطر", 960, 250, 210)]),
     ("c2", 4): dict(kind="duo", mood_P="smug", props=[("1f327", "مطر", 960, 240, 220)]),
     ("c2", 5): dict(kind="photo", photo=KHARTOUM, move="left"),
     ("c2", 6): dict(kind="photo", photo=LIMB, move="in"),
-    ("c2", 9): dict(kind="number", text="يوليو", on="يوليو", photo=NILEVIEW),
-    ("c2", 10): dict(kind="number", text="سبتمبر", on="سبتمبر", photo=NILEVIEW),
+    ("c2", 9): dict(kind="number", text="يوليو", on="يوليو", photo=INUND),
+    ("c2", 10): dict(kind="number", text="سبتمبر", on="سبتمبر", photo=INUND),
     ("c2", 11): dict(kind="duo", mood_E="cry"),
     ("c2", 15): dict(kind="photo", photo=GARDEN, move="in"),
     ("c2", 16): dict(kind="photo", photo=HARVEST, move="right"),
@@ -299,7 +303,7 @@ VIS = {
     ("c3", 6): dict(kind="number", text="دشرت", on="دشرت", photo=SAHARA),
     ("c3", 8): dict(kind="photo", photo=VALLEY, move="in", focus=(0.5, 0.7)),
     ("c3", 9): dict(kind="duo", mood_P="smug", props=[("1f33f", "الزرع", 860, 250, 180), ("1f3dc", "الرمل", 1060, 250, 180)]),
-    ("c3", 11): dict(kind="photo", photo=NILEVIEW, move="in"),
+    ("c3", 11): dict(kind="photo", photo=SHADUF, move="in"),
     ("c3", 13): dict(kind="photo", photo=N_NIGHT, move="in"),
     ("c3", 14): dict(kind="duo", mood_E="happy", props=[("1f4ff", "عقد", 960, 250, 200)]),
     ("c3", 19): dict(kind="duo", mood_P="smug", props=[("1f4c5", "النتيجة", 960, 250, 220)]),
@@ -318,14 +322,14 @@ VIS = {
     ("c4", 19): dict(kind="number", text="+٥ أيام", on="وخمس"),
     ("c4", 20): dict(kind="duo", mood_E="happy", arms_E="cheer", props=[("1f389", "إجازة", 960, 250, 210)]),
     ("c5", 1): dict(kind="duo", mood_P="smug", props=[("1f4b0", "الضريبة", 960, 250, 200)]),
-    ("c5", 4): dict(kind="number", text="مقياس النيل", on="مقياس", photo=NILEVIEW),
-    ("c5", 5): dict(kind="photo", photo=NILEVIEW, move="in", focus=(0.3, 0.6)),
+    ("c5", 4): dict(kind="number", text="مقياس النيل", on="مقياس", photo=RODA),
+    ("c5", 5): dict(kind="photo", photo=RODA, move="in"),
     ("c5", 7): dict(kind="duo", mood_E="happy", props=[("1f4cf", "المسطرة", 960, 250, 210)]),
     ("c5", 9): dict(kind="duo", mood_P="smug", props=[("1f4aa", "الدراع", 960, 250, 200)]),
     ("c5", 11): dict(kind="number", text="١٦ دراع", on="للعلامة", photo=SHADUF),
-    ("c5", 12): dict(kind="photo", photo=NILEVIEW, move="right"),
-    ("c5", 13): dict(kind="number", text="٨٦١ م", on="تمنمية", photo=NILEVIEW),
-    ("c5", 14): dict(kind="number", text="+١٠٠٠ سنة", on="ألف", photo=NILEVIEW),
+    ("c5", 12): dict(kind="photo", photo=RODAISL, move="right"),
+    ("c5", 13): dict(kind="number", text="٨٦١ م", on="تمنمية", photo=RODAISL),
+    ("c5", 14): dict(kind="number", text="+١٠٠٠ سنة", on="ألف", photo=RODA),
     ("c5", 17): dict(kind="duo", mood_E="happy", arms_E="cheer", props=[("1f389", "بتحتفل", 960, 250, 210)]),
     ("c5", 18): dict(kind="number", text="وفاء النيل", on="وفاء", photo=SHADUF),
     ("c6", 1): dict(kind="duo", mood_E="cry", props=[("1f30a", "بيغرق", 960, 250, 210)]),
@@ -334,7 +338,7 @@ VIS = {
     ("c6", 6): dict(kind="number", text="١٩٧٠", on="ألف", photo=DAM),
     ("c6", 8): dict(kind="photo", photo=NASSER, move="in"),
     ("c6", 9): dict(kind="number", text="٥٠٠ كيلو", on="خمسمية", photo=NASSER),
-    ("c6", 11): dict(kind="photo", photo=ABU2, move="in"),
+    ("c6", 11): dict(kind="photo", photo=DENDUR, move="in"),
     ("c6", 12): dict(kind="photo", photo=ABU, move="out"),
     ("c6", 13): dict(kind="duo", mood_E="shock", props=[("1f3db", "معبد", 960, 250, 210)]),
     ("c6", 10): dict(kind="duo", mood_E="shock", props=[("1f30a", "بحر", 960, 250, 210)]),
@@ -373,4 +377,4 @@ VIS = {
     ("c8", 20): dict(kind="photo", photo=N_NIGHT, move="out"),
 }
 PHOTO_POOL = [N_NIGHT, DELTA_NIGHT, DELTA, LIMB, SAHARA, VALLEY, KHARTOUM, VICTORIA, NASSER, DAM, SHADUF, GARDEN,
-              HARVEST, WEAVE, NILEVIEW, BOAT, ABU, ABU2, CROC, CROC2, SOBEK, CROCMUMMY]
+              HARVEST, WEAVE, NILEVIEW, BOAT, ABU, DENDUR, INUND, BANKS, RODA, RODAISL, CROC, CROC2, SOBEK, CROCMUMMY]

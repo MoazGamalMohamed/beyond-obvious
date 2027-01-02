@@ -206,7 +206,9 @@ SCRIPT = [
 ]
 
 # ---------------------------------------------------------------- pictures (Met Open Access CC0 + NASA public domain)
-PASTEUR = "MET:207767"                       # bronze bust of Louis Pasteur
+PASTEUR = "WELL:bp7jeu8a"                     # Louis Pasteur in his study (photograph by Dornac)
+PASTEUR2 = "WELL:bp7jeu8a#close"              # ... closer
+LEEUW = "MET:338827"                          # Antoni van Leeuwenhoek (drawing by Gaetano Gandolfi)
 MICRO = "MET:206892"                         # an 18th-century brass microscope
 MILKMAID = "MET:364745"                      # "The Milkmaid" (engraving, 1510): milkmaid and cows
 ALEX = "MET:285424"                          # Alexandria in the 19th century (photograph)
@@ -262,8 +264,8 @@ VIS = {
     ("c5", 3): dict(kind="photo", photo=PASTEUR, move="in"),
     ("c5", 4): dict(kind="photo", photo=MICRO, move="in"),
     ("c5", 5): dict(kind="duo", mood_P="smug", props=[("1f95b", "اللبن", 960, 250, 210)]),
-    ("c5", 7): dict(kind="photo", photo=PASTEUR, move="out"),
-    ("c5", 8): dict(kind="photo", photo=MICRO, move="out"),
+    ("c5", 7): dict(kind="photo", photo=PASTEUR2, move="out"),
+    ("c5", 8): dict(kind="photo", photo=LEEUW, move="in"),
     ("c5", 9): dict(kind="duo", mood_E="shock", props=[("1f9a0", "بتتحرك", 960, 250, 200)]),
     ("c5", 12): dict(kind="duo", mood_P="smug", props=[("1f52c", "ميكروب", 960, 250, 210)]),
     ("c5", 13): dict(kind="number", text="١٨٨٣", on="ألف", photo=ALEX),
@@ -308,4 +310,4 @@ VIS = {
     ("c8", 31): dict(kind="duo", mood_P="smug", props=[("1f6e1", "حرب", 960, 250, 210)]),
 }
 
-PHOTO_POOL = [PASTEUR, MICRO, MILKMAID, ALEX, EARTH]
+PHOTO_POOL = [PASTEUR, PASTEUR2, LEEUW, MICRO, MILKMAID, ALEX, EARTH]
