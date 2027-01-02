@@ -20,7 +20,7 @@ CAPTION = "البشر حفروا أعمق حفرة في التاريخ… وصل
 PIN = "خمّن: أعمق حفرة عمقها كام كيلو؟ 👇"
 BEATS = [
     dict(shot="hook", who="E", mood="happy", arms="cheer", sticker=("قلب الأرض!", "لقلب"),
-         props=[P("26cf_fe0f", w=0, x=820, y=540, size=220, anim="shake"), P("1f30d", w="الأرض", x=280, y=560, size=200, anim="spin")]),
+         props=[P("shovel", w=0, x=820, y=540, size=220, anim="shake"), P("1f30d", w="الأرض", x=280, y=560, size=200, anim="spin")]),
     dict(shot="scene", bg="space", who="P", props=[P("1f525", w="سخن", x=380, y=660, size=260, anim="pulse"),
          P("2600_fe0f", w="الشمس", x=780, y=640, size=260, anim="spin")], number=("٥٢٠٠°", "سخن", 540, 360, 120)),
     dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("لفين؟", "لفين"),
@@ -30,6 +30,6 @@ BEATS = [
     dict(shot="scene", bg="space", who="P", props=[P("1f30d", w=0, x=560, y=720, size=460, anim="spin")],
          number=("٠,٢٪", "واحد", 540, 340, 120), arrow=("السكة", 560, 520, 860, 300)),
     dict(shot="react", who="E", mood="smug", bg="burst3", sticker=("جاروف أكبر!", "جاروف"),
-         props=[P("26cf_fe0f", w="جاروف", x=820, y=560, size=200, anim="shake")], end_sfx="boing"),
+         props=[P("shovel", w="جاروف", x=820, y=560, size=200, anim="shake")], end_sfx="boing"),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)
