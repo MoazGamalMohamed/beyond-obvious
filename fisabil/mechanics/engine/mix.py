@@ -35,6 +35,8 @@ for t, fs, g in Q['bells']:
     a = int(at(t) * S); q = np.arange(int(3.2 * S)) / S
     for j, f in enumerate(fs):
         x = sum(h * np.sin(2 * np.pi * f * m * q) * np.minimum(1, q / .006) * np.exp(-q * r) for m, h, r in ((1, 1, 2.2), (2.004, .28, 4), (3.01, .08, 7))); d = int(j * .09 * S); x = x[:max(0, N - a - d)] * V * db(g) * 1.4; p = .5 + (.22 if j % 2 else -.22); wet[a + d:a + d + len(x), 0] += x * (1 - p) * 2; wet[a + d:a + d + len(x), 1] += x * p * 2
+for t, du, fs, g in Q.get('tones', []):      # steady tones that sound together: [time, seconds, [frequencies], level in dB]
+    a = int(at(t) * S); q = np.arange(int(du * S)) / S; x = sum(np.sin(2 * np.pi * f * m * q) * h for f in fs for m, h in ((1, 1), (2, .25), (3, .08))) * np.clip(np.minimum(q / .08, (du - q) / .25), 0, 1); x *= V * db(g) * 1.4; n = len(bus[a:a + len(x)]); bus[a:a + n] += x[:n, None]
 q = np.arange(int(1.6 * S)) / S; ir = np.stack([sosfilt(butter(1, 3500, fs=S, output='sos'), rng.standard_normal(len(q))) * np.exp(-q * 4.2) for _ in range(2)], 1); ir /= np.sqrt((ir ** 2).sum(0)); bus += wet + .35 * np.stack([fftconvolve(wet[:, c], ir[:, c])[:N] for c in (0, 1)], 1)
 mix = voice[:, None] + bus; f = int(1.6 * S); mix[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.5; sf.write(OUT + '.t.wav', mix, S, subtype='FLOAT')
 e = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', OUT + '.t.wav', '-af', 'ebur128=framelog=verbose', '-f', 'null', '-'], capture_output=True, text=True).stderr; g = -14.5 - float(re.findall(r'I:\s+(-[\d.]+)', e)[-1])

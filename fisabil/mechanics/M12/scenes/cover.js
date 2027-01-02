@@ -1,0 +1,3 @@
+// cover.js: the cover of Lecture 12: one pendulum stands still, the other one swings
+import * as B from 'board'; import { K, A, M, put, line } from 'board'; import { over } from './kit.js'; import { shotPend } from './rig3d.js';
+export const poster = () => { shotPend(0, .62, { cam: [-1.6, 1.5, 7.0], look: [.1, .6, 0], fov: 40 }); const g = B.g, d = g.createLinearGradient(0, 0, 0, 1080); d.addColorStop(0, 'rgba(3,7,11,.05)'); d.addColorStop(.5, 'rgba(3,7,11,0)'); d.addColorStop(1, 'rgba(3,7,11,.93)'); g.fillStyle = d; g.fillRect(0, 0, 1920, 1080); over(() => { put(A`*أين ذهبت الحركة؟`, 1850, 740, 210, { c: K.y }); put(A`بندولان، وجسر، ونيوترينو`, 1850, 910, 140, { c: K.w }); put(A`الميكانيكا التحليليّة {m|\cdot} {m|12}`, 80, 1010, 72, { al: 'l', c: K.s }); }); };
