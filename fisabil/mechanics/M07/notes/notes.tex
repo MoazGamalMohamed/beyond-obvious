@@ -1,0 +1,301 @@
+% notes.tex: written notes of Lecture 7 of analytical mechanics (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، المحاضرة 7}}\fancyhead[L]{\small\textarabic{حين لا تُحفظ الطاقة}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries حين لا تُحفظ الطاقة}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، المحاضرة 7: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+في الثالث من فبراير سنة 2022 أُطلق تسعة وأربعون قمرًا صناعيًّا إلى مدار منخفض. ثمّ وصلت عاصفة من الشمس (\mbox{\en{geomagnetic storm}})، فسخن الهواء العالي وصار أكثف حول الأقمار، وسقط منها ثمانية وثلاثون خلال أيّام \cite{fang2022}. وفي السقوط أمر غريب: الهواء يقاوم القمر ويأخذ منه الطاقة، والقمر يزداد سرعة. وهذا لغز ثان: في يوليو سنة 1979 مرّت المركبة فوياجر 2 قرب المشتري، فصارت سرعتها حول الشمس نحو الضعف من دون وقود. أين تذهب الطاقة التي تنقص؟ ومن أين تأتي الطاقة التي تزيد؟
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.1cm}>{\raggedleft\arraybackslash}p{5.9cm}>{\raggedleft\arraybackslash}p{4.2cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & ماذا يعطي تشابه الزمن؟ & دالّة الطاقة $H$ (المبرهنة \ref{thm:H}) & هل $H$ هي الطاقة دائمًا؟\\
+2 & هل تبقى $H$ وتتغيّر الطاقة؟ & نعم: السؤالان مستقلّان (الجدول \ref{tab:two}) & وهل تتغيّر $H$ وهي الطاقة؟\\
+3 & من أين أخذت فوياجر الطاقة؟ & من حركة المشتري: $\Delta E=\vec V\cdot\Delta\vec p$ (المعادلة \ref{eq:assist}) & وإذا لم يكن في الخارج شيء يتحرّك؟\\
+4 & كيف يدخل الاحتكاك؟ & دالّة التبديد $\mathcal R$، و$\dd H/\dd t=-2\mathcal R$ & لماذا يسرع القمر الصناعيّ؟\\
+5 & ماذا يفعل الهواء بالقمر؟ & ما يخسره من $E$ تكسبه $T$ (المعادلة \ref{eq:minus}) & أيّ زخم يُحفظ في المجال المغناطيسيّ؟ (المحاضرة 8)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: معادلة أويلر ولاغرانج، والقوّة المعمّمة (المحاضرة الرابعة)، ومبرهنة نويثر (المحاضرة السادسة). $T$ طاقة الحركة و$U$ طاقة الوضع، و$E=T+U$ الطاقة، والنقطة فوق الرمز مشتقّة بالنسبة إلى الزمن.
+
+\section{الخطوة الأولى: من الزمن إلى دالّة الطاقة}
+\want{المقدار الذي يبقى ثابتًا إذا كانت تجربة اليوم كتجربة الغد.}
+\subsection{الانتقال في الزمن}
+لاغرانجيّ البندول $L=\tfrac12m\ell^2\dot\theta^2+mg\ell\cos\theta$ فيه الزاوية وسرعتها، وليس فيه $t$ وحده. ننقل الحركة كلّها في الزمن بمقدار صغير $\varepsilon$:
+\begin{equation}q_k(t)\ \to\ q_k(t+\varepsilon)=q_k(t)+\varepsilon\,\dot q_k(t).\label{eq:shift}\end{equation}
+فالإزاحة في مبرهنة نويثر هي $K_k=\dot q_k$. وإذا لم يكن $t$ في $L$ وحده، فقيمة اللاغرانجيّ الجديدة هي قيمته بعد قليل:
+\begin{equation}\delta L=L(t+\varepsilon)-L(t)=\varepsilon\,\frac{\dd L}{\dd t}.\label{eq:dL}\end{equation}
+هذا هو التناظر بالمعنى الأوسع، مع $F=L$. والمقدار المحفوظ $C=\sum_kp_kK_k-F$ هو
+\begin{equation}H=\sum_kp_k\,\dot q_k-L,\qquad p_k=\frac{\partial L}{\partial\dot q_k}.\label{eq:H}\end{equation}
+اسمه \textbf{دالّة الطاقة} (\en{energy function}). بعض الكتب، ومنها \cite{goldstein}، تكتبه $h$ حين يُحسب بالسرعات وتترك $H$ لدالّة هاملتون، وهي العدد نفسه مكتوبًا بالزخوم. نكتبه هنا $H$ لأنّ $h$ عندنا ثابت بلانك.
+
+\begin{thm}[حفظ دالّة الطاقة]\label{thm:H}
+على كلّ حركة حقيقيّة
+\begin{equation}\frac{\dd H}{\dd t}=-\frac{\partial L}{\partial t}.\label{eq:dH}\end{equation}
+فإذا لم يظهر الزمن وحده في اللاغرانجيّ كانت $H$ ثابتة.
+\end{thm}
+\begin{proof}
+نشتقّ \eqref{eq:H}، ثمّ نكتب المشتقّة الكلّيّة للاغرانجيّ، ونستعمل $\dot p_k=\partial L/\partial q_k$:
+\[\frac{\dd H}{\dd t}=\sum_k\left(\dot p_k\dot q_k+p_k\ddot q_k\right)-\frac{\dd L}{\dd t},\qquad\frac{\dd L}{\dd t}=\sum_k\left(\dot p_k\dot q_k+p_k\ddot q_k\right)+\frac{\partial L}{\partial t}.\]
+نطرح، فتُمحى المجاميع ولا يبقى إلّا الحدّ الأخير.
+\end{proof}
+\mean{المشتقّة الجزئيّة تثبّت المواضع والسرعات وتغيّر الزمن وحده. فهي تسأل: هل تغيّرت القاعدة نفسها؟ إذا لم تتغيّر بقيت $H$ كما هي. هذا هو معنى حفظ الطاقة: الزمن متشابه كما أنّ المكان متشابه.}
+
+\textbf{رأينا هذا من قبل.} متطابقة بلترامي في المحاضرة الثانية، $F-y'\,\partial F/\partial y'=\text{ثابت}$، هي \eqref{eq:H} نفسها بإشارة معكوسة. هناك لم يظهر الموضع $x$، وهنا لا يظهر الزمن $t$.
+
+\subsection{متى تكون $H$ هي الطاقة؟}
+لكرة كتلتها $m$ في مجال جاذبيّة: $p\,v=mv^2=2T$، فيكون $H=2T-(T-U)=T+U$. الضعف هو السرّ.
+\begin{thm}\label{thm:E}
+ليكن $T=T_2+T_1+T_0$، حيث في كلّ حدّ من $T_2$ سرعتان مضروبتان، وفي $T_1$ سرعة واحدة، وفي $T_0$ لا سرعة. ولتكن $U$ بلا سرعات. عندئذ
+\begin{equation}H=T_2-T_0+U .\label{eq:T210}\end{equation}
+و$H=T+U$ إذا كان $T=T_2$ وحده.
+\end{thm}
+\begin{proof}
+دالّة درجتها $n$ في السرعات، أي \textbf{دالّة متجانسة} (\en{homogeneous function})، تحقّق $\sum_k\dot q_k\,\partial T_n/\partial\dot q_k=n\,T_n$ (نضرب كلّ السرعات في $\lambda$ ثمّ نشتقّ بالنسبة إلى $\lambda$ عند $1$). إذن $\sum_kp_k\dot q_k=2T_2+T_1$. نطرح $L=T_2+T_1+T_0-U$.
+\end{proof}
+تظهر $T_1$ و$T_0$ حين تتعلّق الإحداثيّات المعمّمة بالزمن، كأن يكون القيد نفسه متحرّكًا. فعندنا سؤالان لا سؤال واحد: هل $H$ ثابتة؟ وهل $H$ هي الطاقة؟
+\nextstep{نبحث عن مثال لكلّ جواب.}
+
+\section{الخطوة الثانية: سؤالان مستقلّان}
+\want{حالة تبقى فيها $H$ ثابتة والطاقة تتغيّر.}
+\subsection{الخرزة على الطوق الدوّار}
+خرزة كتلتها $m$ على طوق نصف قطره $R$، ومحرّك يديره حول قطره الرأسيّ بسرعة زاويّة ثابتة $\Omega$ (الشكل \ref{fig:hoop1}). الزاوية $\theta$ من أسفل الطوق، والبعد عن المحور $R\sin\theta$. فمن المحاضرة الرابعة
+\begin{equation}T=\tfrac12mR^2\dot\theta^2+\tfrac12mR^2\Omega^2\sin^2\theta,\qquad U=mgR\,(1-\cos\theta).\label{eq:Thoop}\end{equation}
+\fig{.36}{sketch1}{الخرزة على الطوق الدوّار. البعد عن المحور $R\sin\theta$ يكبر حين تصعد.}{fig:hoop1}
+الحدّ الثاني لا سرعة $\theta$ فيه، فهو $T_0$. والزمن لا يظهر في $L$ لأنّ الطوق يدور بانتظام. إذن
+\begin{equation}H=\tfrac12mR^2\dot\theta^2-\tfrac12mR^2\Omega^2\sin^2\theta+U=\text{ثابت},\qquad E-H=mR^2\Omega^2\sin^2\theta .\label{eq:Hhoop}\end{equation}
+الفرق يتغيّر مع $\theta$، فالطاقة $E$ تتغيّر. والمحرّك هو الذي يدفع. الزخم الزاويّ للخرزة حول المحور $\ell_z=mR^2\Omega\sin^2\theta$، والعزم الذي يعطيها إيّاه السلك $\dot\ell_z$، فقدرة المحرّك
+\begin{equation}\frac{\dd W}{\dd t}=\Omega\,\dot\ell_z\quad\Longrightarrow\quad E-W=\text{ثابت},\qquad H=E-\Omega\,\ell_z .\label{eq:W}\end{equation}
+\mean{حين تبتعد الخرزة عن المحور تدور على دائرة أوسع بسرعة أكبر، فيدفعها السلك إلى الأمام ويدفع المحرّك السلك. وحين تقترب تدفع هي السلك وتعيد ما أخذت.}
+
+\textbf{اختبار.} برنامج فيه قانون نيوتن، وسلك قاسٍ يدور. لا يعرف \eqref{eq:Hhoop}. تكبر $E$ أكثر من عشرة أضعاف ثمّ تعود، وشغل المحرّك يساوي التغيّر، و$H$ خطّ مستقيم (الشكل \ref{fig:hoop}).
+\fig{.6}{hoop}{خرزة كتلتها $10\ \mathrm{g}$ على طوق نصف قطره $10\ \mathrm{cm}$ يدور $2.5$ دورة في الثانية، بقانون نيوتن وحده. الطاقة $E$ تتغيّر بمقدار شغل المحرّك $W$، ودالّة الطاقة $H$ ثابتة.}{fig:hoop}
+
+\subsection{الجدول}
+بندول نشدّ حبله إلى أعلى بأيدينا، فطوله $\ell(t)$ دالّة في الزمن نختارها نحن. فيه $T_0=\tfrac12m\dot\ell^2$، والزمن يظهر في $L$. فلا $H$ ثابتة ولا هي الطاقة.
+\begin{center}\small\refstepcounter{table}\label{tab:two}\textbf{الجدول \number\value{table}}\\[3pt]\begin{tabular}{@{}>{\raggedleft\arraybackslash}p{5cm}cc>{\raggedleft\arraybackslash}p{5cm}@{}}\toprule
+الجسم & $H$ ثابتة؟ & $H=T+U$؟ & السبب\\\midrule
+بندول بسيط & نعم & نعم & لا زمن، و$T=T_2$\\
+خرزة على طوق يدور بانتظام & نعم & لا & لا زمن، و$T_0\neq0$\\
+بندول نشدّ حبله & لا & لا & زمن، و$T_0\neq0$\\
+مركبة قرب كوكب يتحرّك & لا & نعم & زمن في $U$، و$T=T_2$\\\bottomrule
+\end{tabular}\end{center}
+\nextstep{الحالة الأخيرة هي رحلة فوياجر.}
+
+\section{الخطوة الثالثة: فوياجر والمشتري}
+\want{أن نعرف من أين أخذت فوياجر طاقتها.}
+\subsection{كرة وقطار}
+قطار يقترب بسرعة $20\ \mathrm{m/s}$، ونرمي نحوه كرة مرنة بسرعة $10\ \mathrm{m/s}$. من القطار تأتي الكرة بسرعة $30$ وترتدّ بسرعة $30$، لأنّ القطار أثقل منها كثيرًا والتصادم مرن. ثمّ نضيف سرعة القطار، فتعود إلينا بسرعة $50\ \mathrm{m/s}$.
+
+\subsection{من الشمس ومن المشتري}
+$\vec r$ موضع المركبة و$\vec R(t)$ موضع المشتري، و$M$ كتلة المشتري و$m$ كتلة المركبة. خلال أيّام اللقاء نهمل تغيّر جاذبيّة الشمس:
+\begin{equation}L=\tfrac12m\,\vec v^{\,2}+\frac{GMm}{|\vec r-\vec R(t)|}.\label{eq:Lvoy}\end{equation}
+الزمن يظهر مع $\vec R(t)$، فالطاقة لا تُحفظ. لكنّ المشتري في هذه الأيّام يسير في خطّ مستقيم تقريبًا بسرعة ثابتة $\vec V$. فنركبه. السرعة منه $\vec u=\vec v-\vec V$، والقاعدة منه لا تتغيّر، فالطاقة محفوظة، والمركبة تخرج بعيدًا بالسرعة التي دخلت بها: $|\vec u_2|=|\vec u_1|$. والذي تغيّر هو الاتّجاه فقط. إذن
+\begin{equation}\Delta E=\tfrac12m\left(\vec v_2^{\,2}-\vec v_1^{\,2}\right)=\tfrac12m\left[(\vec V+\vec u_2)^2-(\vec V+\vec u_1)^2\right]=\vec V\cdot m(\vec u_2-\vec u_1)=\vec V\cdot\Delta\vec p .\label{eq:assist}\end{equation}
+\mean{الطاقة المكسوبة هي سرعة المشتري في الزخم الذي كسبته المركبة في اتّجاه حركته. فإذا مرّت خلف الكوكب شدّها إلى الأمام وكسبت، وإذا مرّت أمامه شدّها إلى الخلف وخسرت.}
+اسم هذا \textbf{التعزيز الجاذبيّ} (\en{gravity assist}).
+\fig{.74}{sketch2}{السرعات قبل اللقاء بأربعين يومًا وبعده بأربعين، بمقياس واحد، من سجلّ ناسا. السهم $\vec u$ السرعة من المشتري: دار ولم يتغيّر طوله. والسهم $\vec v=\vec V+\vec u$ السرعة من الشمس: صار ضعف ما كان.}{fig:tri}
+
+\subsection{الأرقام الحقيقيّة}
+أخذنا موضع فوياجر 2 والمشتري وسرعتيهما كلّ ستّ ساعات من نظام هورايزنز في مختبر الدفع النفّاث \cite{horizons}. السرعة من المشتري نحو $8\ \mathrm{km/s}$ قبل اللقاء بستّين يومًا وبعده بستّين، ومن الشمس $10$ ثمّ $20\ \mathrm{km/s}$ تقريبًا (الشكل \ref{fig:voy}). وسرعة المشتري $V=13\ \mathrm{km/s}$.
+
+ثمّ كتبنا برنامجًا يعرف جاذبيّة الشمس والمشتري وقانون نيوتن فقط، وبدأنا قبل اللقاء بستّين يومًا. بعد أربعة أشهر كانت سرعته $19.53\ \mathrm{km/s}$، وفي السجلّ $19.50\ \mathrm{km/s}$.
+\fig{.6}{voyager}{سرعة فوياجر 2 حول أقرب نقطة من المشتري. الخطّان من سجلّ ناسا، والنقاط من برنامج فيه قانون نيوتن وجاذبيّة الشمس والمشتري.}{fig:voy}
+
+\textbf{من الذي دفع؟} المشتري. شدّها فشدّته، فتغيّر زخمه بالمقدار نفسه. كتلة المركبة $720\ \mathrm{kg}$ وكتلته $1.9\times10^{27}\ \mathrm{kg}$، فتغيّرت سرعته بمقدار $5\times10^{-21}\ \mathrm{m/s}$.
+
+\mean{الطاقة تتعلّق بمن ينظر. فإذا رأينا طاقة تتغيّر بحثنا عن الذي يتحرّك في الخارج، أو ركبنا معه.}
+\nextstep{في الأرجوحة التي تقف وحدها لا محرّك ولا كوكب. فمن يأخذ طاقتها؟}
+
+\section{الخطوة الرابعة: الاحتكاك}
+\want{أن ندخل الاحتكاك في معادلة لاغرانج، ثمّ أن نعرف أين تذهب الطاقة.}
+\subsection{قوّة معمّمة في الطرف الأيمن}
+الاحتكاك ليس في $L$. فنضيفه كما أضفنا القوى في المحاضرة الرابعة:
+\begin{equation}\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q_k}-\frac{\partial L}{\partial q_k}=Q_k .\label{eq:Q}\end{equation}
+ونعيد برهان المبرهنة \ref{thm:H} مع $\dot p_k=\partial L/\partial q_k+Q_k$ فنجد
+\begin{equation}\frac{\dd H}{\dd t}=-\frac{\partial L}{\partial t}+\sum_kQ_k\,\dot q_k .\label{eq:dHQ}\end{equation}
+
+\subsection{دالّة التبديد}
+أبسط احتكاك قوّة عكس السرعة تكبر معها: $F=-\gamma v$، و$\gamma$ \textbf{معامل الاحتكاك} بوحدة $\mathrm{kg/s}$. وهذا قانون تقريبيّ يصحّ للأجسام البطيئة في مائع لزج. وجد رايلي سنة 1873 أنّ دالّة واحدة تكفي \cite{rayleigh1873}:
+\begin{equation}\mathcal R=\tfrac12\sum_i\gamma_i\,\vec v_i^{\,2},\qquad Q_k=-\frac{\partial\mathcal R}{\partial\dot q_k},\label{eq:R}\end{equation}
+واسمها \textbf{دالّة التبديد} (\en{Rayleigh dissipation function}). البرهان من المحاضرة الثالثة: $\partial\vec v_i/\partial\dot q_k=\partial\vec r_i/\partial q_k$، فيكون
+\[-\frac{\partial\mathcal R}{\partial\dot q_k}=-\sum_i\gamma_i\,\vec v_i\cdot\frac{\partial\vec v_i}{\partial\dot q_k}=\sum_i\vec F_i\cdot\frac{\partial\vec r_i}{\partial q_k}=Q_k .\]
+فالمعادلة تصلح لكلّ إحداثيّات نختارها:
+\begin{equation}\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q_k}-\frac{\partial L}{\partial q_k}=-\frac{\partial\mathcal R}{\partial\dot q_k}.\label{eq:LR}\end{equation}
+وإذا كانت القيود لا تتحرّك فإنّ $\mathcal R$ من الدرجة الثانية في السرعات، و$\sum_k\dot q_k\,\partial\mathcal R/\partial\dot q_k=2\mathcal R$. ومع لاغرانجيّ لا زمن فيه:
+\begin{equation}\frac{\dd H}{\dd t}=-2\,\mathcal R .\label{eq:loss}\end{equation}
+\mean{$2\mathcal R=\gamma v^2$ هي قوّة الاحتكاك في السرعة، أي القدرة التي تخرج من الحركة كلّ ثانية.}
+
+\subsection{التخميد}
+كتلة $m$ على نابض قسوته $k$ في مائع: $m\ddot x=-kx-\gamma\dot x$. نجرّب $x=\ee^{\lambda t}$ فنجد $m\lambda^2+\gamma\lambda+k=0$، أي
+\begin{equation}\lambda=-\frac{\gamma}{2m}\pm\sqrt{\frac{\gamma^2}{4m^2}-\frac km}.\label{eq:lam}\end{equation}
+\begin{itemize}
+\item $\gamma<2\sqrt{km}$: تحت الجذر عدد سالب. الكتلة تهتزّ، والمدى يصغر مثل $\ee^{-\gamma t/2m}$، بالنسبة نفسها في كلّ دورة، والطاقة في المتوسّط مثل $\ee^{-\gamma t/m}$ حين يكون $\gamma$ صغيرًا. هذا هو \textbf{التخميد} (\en{damping}).
+\item $\gamma>2\sqrt{km}$: لا اهتزاز. ومن الجذرين يبقى الأبطأ، وهو $\lambda\approx-k/\gamma$ حين تكبر $\gamma$. فكلّما زاد الاحتكاك تأخّرت العودة.
+\item $\gamma=2\sqrt{km}$: \textbf{التخميد الحرج} (\en{critical damping}). أسرع عودة من دون اهتزاز. يختاره المهندسون لأبواب المباني، ويقتربون منه في السيّارات.
+\end{itemize}
+
+\subsection{أين ذهبت الطاقة؟}
+الهواء والزيت من ذرّات، ولكلّ الذرّات معًا لاغرانجيّ لا احتكاك فيه. نأخذ الكتلة نفسها ($m=1\ \mathrm{kg}$ و$k=1\ \mathrm{N/m}$) بلا احتكاك، ونربطها بعدد $N$ من الكتل الصغيرة $m_j$، كلّ واحدة على نابض $k_j=m_j\omega_j^2$ (الشكل \ref{fig:bath1}):
+\begin{equation}L=\tfrac12m\dot x^2-\tfrac12kx^2+\sum_{j=1}^N\left[\tfrac12m_j\dot y_j^2-\tfrac12m_j\omega_j^2\,(y_j-x)^2\right].\label{eq:bath}\end{equation}
+\fig{.5}{sketch3}{كتلة كبيرة على نابض، ومعها كتل صغيرة كثيرة. لا احتكاك في الرسم كلّه.}{fig:bath1}
+نحلّ معادلة $y_j$ ونضعها في معادلة $x$. إذا بدأت كلّ كتلة صغيرة ساكنة ونابضها غير مشدود، خرج بالضبط
+\begin{equation}m\ddot x=-kx-\int_0^tK(t-s)\,\dot x(s)\,\dd s,\qquad K(t)=\sum_jm_j\omega_j^2\cos\omega_jt .\label{eq:memory}\end{equation}
+الكتل الصغيرة تتذكّر السرعات الماضية. نختار الترددات متقاربة بفرق $\Delta\omega$، ونختار $m_j\omega_j^2=(2\gamma/\pi)\,\Delta\omega$. فيصير $K$ قمّة ضيّقة جدًّا عند $t=0$ مساحتها $\gamma$، وتنسى الكتل بسرعة، ويبقى $m\ddot x=-kx-\gamma\dot x$. خرج الاحتكاك من معادلات لا احتكاك فيها. وهذا النموذج مشهور في فيزياء الكمّ أيضًا \cite{caldeira1983}.
+
+\textbf{اختبار.} $N=400$ والترددات إلى $3\ \mathrm{rad/s}$ و$\gamma=0.1\ \mathrm{kg/s}$. في الشكل \ref{fig:damp} تخمد الكتلة الكبيرة ويكاد منحناها ينطبق على منحنى $-\gamma v$، ومجموع الطاقة لا يتغيّر. الطاقة توزّعت. وحين تكون الكتل ذرّات نسمّي هذا \textbf{حرارة} (\en{heat}).
+\fig{.6}{damp}{(a) موضع الكتلة $x$ مع الاحتكاك $-\gamma v$، ومع $400$ كتلة صغيرة بلا احتكاك. (b) طاقة الكتلة وطاقة الكتل الصغيرة ومجموعهما. (c) مع ستّ كتل فقط تعود الطاقة.}{fig:damp}
+
+\textbf{هل تعود الطاقة؟} مع ستّ كتل تعود: نحو تسعة أعشارها بعد $24\ \mathrm{s}$. والعودة تبدأ حين تلتقي الاهتزازات من جديد، أي بعد نحو $2\pi/\Delta\omega$. مع $400$ كتلة هذا نحو $8\times10^2\ \mathrm{s}$، ومع ذرّات الهواء أطول من عمر الكون كثيرًا.
+\mean{الاحتكاك ليس قانونًا جديدًا. هو ما نراه حين نكتب معادلة جسم واحد ولا نكتب الذرّات التي أخذت طاقته.}
+\nextstep{نعود إلى القمر الذي يسرع وهو يسقط.}
+
+\section{الخطوة الخامسة: القمر الصناعيّ}
+\want{كيف يسرع القمر والهواء يقاومه.}
+\subsection{ناقص طاقة الحركة}
+قمر كتلته $m$ على دائرة نصف قطرها $r$ حول الأرض، وكتلة الأرض $M$. الجاذبيّة تبقيه على الدائرة: $mv^2/r=GMm/r^2$. إذن
+\begin{equation}U=-\frac{GMm}{r},\qquad T=\frac{GMm}{2r},\qquad E=T+U=-T .\label{eq:minus}\end{equation}
+الهواء ينقص $E$ ببطء، فيبقى المدار دائرة تقريبًا في كلّ دورة. و$E=-T$، فكلّ جول يخرج من $E$ يزيد $T$ جولًا.
+
+\textbf{الحساب.} ينزل القمر فيخسر نصيبين من طاقة الوضع: نصيب يصير حرارة، ونصيب يصير سرعة.
+\begin{equation}\Delta U=-2\,\Delta T,\qquad\text{الحرارة}=\Delta T .\label{eq:shares}\end{equation}
+
+\subsection{بالقوى}
+المسار لولب ينزل قليلًا في كلّ لحظة (الشكل \ref{fig:spiral}). فللجاذبيّة جزء صغير $F_\parallel$ على امتداد الحركة إلى الأمام. من $\dd T/\dd t=+F_{\mathrm{air}}v$ ومن قانون نيوتن على امتداد المسار $\dd T/\dd t=(F_\parallel-F_{\mathrm{air}})\,v$ نجد
+\begin{equation}F_\parallel=2\,F_{\mathrm{air}} .\label{eq:twice}\end{equation}
+\fig{.44}{sketch4}{مسار القمر، وميله مكبّر كثيرًا. جزء الجاذبيّة إلى الأمام $F_\parallel$ ضعف مقاومة الهواء $F_{\mathrm{air}}$.}{fig:spiral}
+وكم ينزل؟ مقاومة الهواء $F_{\mathrm{air}}=\tfrac12\rho\,C_DA\,v^2$، حيث $\rho$ كثافة الهواء، و$A$ المساحة، و$C_D$ معامل السحب. من $\dd E/\dd t=-F_{\mathrm{air}}v$ و\eqref{eq:minus} يكون النزول في كلّ دورة
+\begin{equation}\Delta r=-\,2\pi\,\frac{\rho\,C_DA}{m}\,r^2 .\label{eq:drop}\end{equation}
+
+\textbf{اختبار.} قانون نيوتن، وهواء تقلّ كثافته مع الارتفاع، وقمر كتلته $260\ \mathrm{kg}$. من $210$ إلى $120\ \mathrm{km}$ زادت السرعة نحو $50\ \mathrm{m/s}$، وكانت الحرارة $1.1\times10^8\ \mathrm{J}$ وزيادة طاقة الحركة مثلها تقريبًا (الشكل \ref{fig:sat}). كثافة الهواء في البرنامج قيمة نموذجيّة اخترناها، فلا نأخذ منه زمن السقوط الحقيقيّ. لكنّ الأنصبة لا تتعلّق بها.
+\fig{.6}{sat}{قمر صناعيّ ينزل في هواء رقيق، بقانون نيوتن. نقص طاقة الوضع ضعف زيادة طاقة الحركة، والحرارة تساويها تقريبًا.}{fig:sat}
+
+\subsection{العاصفة والمحطّة}
+في عاصفة فبراير 2022 زادت كثافة الهواء بين $200$ و$400\ \mathrm{km}$ بمقدار $50$ إلى $125$ في المئة \cite{fang2022}. ومن \eqref{eq:drop} يزيد النزول في كلّ دورة بالنسبة نفسها، فلم تستطع محرّكات الأقمار الصغيرة أن ترفعها. ومحطّة الفضاء الدوليّة أعلى كثيرًا، وتنزل نحو كيلومترين كلّ شهر، فترفعها المحرّكات من وقت إلى وقت.
+
+\subsection{لتلحق، اكبح}
+مركبتان على دائرة واحدة، والثانية خلف الأولى. إذا دفعت الثانية إلى الأمام كسبت طاقة، فصار مدارها أكبر ودورته أطول، فتأخّرت. عليها أن تكبح، فتنزل إلى مدار أقصر، وتسرع وتلحق. من قانون كبلر (المحاضرة التاسعة) زمن الدورة يتناسب مع $|E|^{-3/2}$. فإذا تغيّرت السرعة بمقدار صغير $\Delta v$ تغيّر زمن الدورة بالنسبة $3\,\Delta v/v$، وتغيّر موضع المركبة بعد دورة واحدة بزاوية
+\begin{equation}\Delta\varphi=-6\pi\,\frac{\Delta v}{v}.\label{eq:chase}\end{equation}
+وقع هذا سنة 1965، حين حاول رائد المركبة جيميني 4 أن يقترب من الصاروخ الذي حملها. دفع نحوه مرّة بعد مرّة، والصاروخ يبتعد \cite{gemini}.
+
+\subsection{النجوم}
+سحابة غاز تشدّها جاذبيّتها. في مدار دائريّ $E=-T$، ولأجسام كثيرة يبقى هذا صحيحًا في المتوسّط (\en{virial theorem}، المسألة 7). فحين تخرج الطاقة ضوءًا تنكمش السحابة وتزداد حركة الذرّات: تخسر الطاقة وتسخن. وهكذا سخن قلب الشمس حتّى بدأ الاندماج النوويّ (\en{nuclear fusion}).
+
+\section{أين نستعمل هذا؟}
+\textbf{السيّارة الكهربائيّة.} السيّارة العاديّة تقف فتصير طاقة حركتها حرارة في المكابح. والكهربائيّة يعمل محرّكها مولّدًا ويعيد أكثر الطاقة إلى البطّاريّة.
+
+\textbf{السفر إلى الكواكب.} بالتعزيز الجاذبيّ وصلت فوياجر إلى زحل وأورانوس ونبتون. وبالمرور أمام الكواكب تخسر المراكب الطاقة وتصل إلى عطارد.
+
+\textbf{في كلّ مسألة جديدة} نسأل سؤالين قبل الحساب: هل في اللاغرانجيّ زمن؟ وهل في طاقة الحركة حدّ بلا سرعة؟
+
+\section{مسائل}
+\begin{enumerate}
+\item \textbf{قضيب يدور.} خرزة كتلتها $m$ تنزلق على قضيب أفقيّ يديره محرّك بسرعة زاويّة ثابتة $\Omega$ حول أحد طرفيه. بعدها عن الطرف $r$. اكتب $H$. هل هي ثابتة؟ هل هي الطاقة؟ كم شغل المحرّك إذا بدأت الخرزة قريبة جدًّا من المحور بلا سرعة على القضيب ووصلت إلى البعد $b$؟
+\item \textbf{حدّ بسرعة واحدة.} أضف إلى اللاغرانجيّ الحدّ $a(x)\,\dot x$، حيث $a$ دالّة ما. برهن أنّ $H$ لا تتغيّر صيغتها، وأنّ الزخم يتغيّر. وماذا يحدث للحركة؟
+\item \textbf{قطرة في الهواء.} قطرة ماء نصف قطرها $10^{-5}\ \mathrm{m}$ تسقط ببطء، واحتكاك الهواء $\gamma=6\pi\eta a$ (قانون ستوكس)، حيث $a$ نصف القطر و$\eta=1.8\times10^{-5}\ \mathrm{Pa\,s}$. استعمل \eqref{eq:loss} لتجد السرعة الثابتة التي تصل إليها.
+\item \textbf{أكبر تعزيز.} تدور السرعة $\vec u$ التي نراها من الكوكب بزاوية $\delta$ في اللقاء. برهن أنّ $|\Delta\vec v|=2u\sin(\delta/2)$. احسبه لفوياجر من الشكل \ref{fig:tri}، حيث $u=8.1\ \mathrm{km/s}$ و$\delta=97^\circ$. وما أكبر زيادة ممكنة في السرعة من كوكب سرعته $V$؟
+\item \textbf{حرارة السقوط.} قمر كتلته $260\ \mathrm{kg}$ ينزل ببطء من ارتفاع $210$ إلى $120\ \mathrm{km}$. احسب الحرارة من \eqref{eq:minus} وقارن بالشكل \ref{fig:sat}. ثمّ احسب النزول في دورة واحدة عند $210\ \mathrm{km}$ إذا كان $\rho=2.5\times10^{-10}\ \mathrm{kg/m^3}$ و$C_DA=10\ \mathrm{m^2}$. $GM=3.99\times10^{14}\ \mathrm{m^3/s^2}$ ونصف قطر الأرض $6.37\times10^6\ \mathrm{m}$.
+\item \textbf{اللحاق.} مركبة على ارتفاع $400\ \mathrm{km}$ خلف هدفها بمسافة $10\ \mathrm{km}$ على المدار نفسه. بأيّ مقدار تكبح لتلحق به بعد دورة واحدة؟
+\item \textbf{مبرهنة الفيريال، وبالحاسوب.} (أ) لتكن $\mathcal G=\sum_i\vec p_i\cdot\vec r_i$ لأجسام تتجاذب بالجاذبيّة وتبقى في حجم محدود. برهن أنّ $\dot{\mathcal G}=2T+U$، ثمّ أنّ المتوسّط على زمن طويل يعطي $2\langle T\rangle=-\langle U\rangle$. (ب) احسب \eqref{eq:bath} لأعداد $N=6$ و$12$ و$24$، وجد متى تبدأ الطاقة بالعودة.
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}
+\item $T=\tfrac12m\dot r^2+\tfrac12m\Omega^2r^2$ و$U=0$، فيكون $H=\tfrac12m\dot r^2-\tfrac12m\Omega^2r^2$. الزمن لا يظهر في $L$ فهي ثابتة، وليست الطاقة لأنّ $T_0\neq0$. من البداية $H\approx0$، فعند $b$ يكون $\dot r=\Omega b$، والطاقة $T=m\Omega^2b^2$. هذا كلّه شغل المحرّك: نصفه للحركة على القضيب ونصفه للدوران.
+\item الزخم يصير $p=m\dot x+a(x)$، فيكون $p\dot x-L=m\dot x^2+a\dot x-\tfrac12m\dot x^2+U-a\dot x=\tfrac12m\dot x^2+U$. الحدّ اختفى من $H$. وفي معادلة أويلر ولاغرانج $\tfrac{\dd}{\dd t}a(x)=a'\dot x$ يمحو $\partial(a\dot x)/\partial x=a'\dot x$، فلا تتغيّر الحركة في بعد واحد. لكن في بعدين وأكثر يبقى شيء، وهو القوّة المغناطيسيّة (المحاضرة الثامنة).
+\item حين تثبت السرعة لا تتغيّر $T$، وينقص $U$ بالمعدّل $mgv$. إذن $mgv=2\mathcal R=\gamma v^2$، أي $v=mg/\gamma$. الكتلة $\tfrac43\pi a^3\rho=4.2\times10^{-12}\ \mathrm{kg}$، و$\gamma=3.4\times10^{-9}\ \mathrm{kg/s}$، فيكون $v\approx1.2\times10^{-2}\ \mathrm{m/s}$. لهذا يبقى الضباب معلّقًا في الهواء ساعات.
+\item السهمان $\vec u_1$ و$\vec u_2$ ضلعان متساويان في مثلّث زاويته $\delta$، فالضلع الثالث $2u\sin(\delta/2)$. لفوياجر \[2\times8.1\ \mathrm{km/s}\times\sin48.5^\circ\approx12\ \mathrm{km/s}.\] وأكبر زيادة حين ترتدّ المركبة كالكرة، $\delta=180^\circ$ و$\vec u_1=-\vec u_2$ على امتداد $\vec V$: تدخل بالسرعة $u-V$ وتخرج بالسرعة $u+V$، فالزيادة $2V$. وهذا ما رأيناه مع القطار: $10\to50$ و$V=20$.
+\item $r_1=6.58\times10^6$ و$r_2=6.49\times10^6\ \mathrm{m}$. الحرارة
+\[\frac{GMm}{2}\left(\frac1{r_2}-\frac1{r_1}\right)\approx1.1\times10^8\ \mathrm{J},\]
+كما في الشكل. والنزول في دورة $2\pi\times\dfrac{2.5\times10^{-10}\times10}{260}\times(6.58\times10^6)^2\approx2.6\times10^3\ \mathrm{m}$. القمر على هذا الارتفاع لا يبقى إلّا أيّامًا قليلة من دون محرّك.
+\item $r=6.77\times10^6\ \mathrm{m}$ و$v=\sqrt{GM/r}=7.7\times10^3\ \mathrm{m/s}$. نريد $r\,\Delta\varphi=10^4\ \mathrm{m}$، فمن \eqref{eq:chase} \[\Delta v=-\frac{10^4\ \mathrm{m}}{6\pi r}\,v\approx-0.6\ \mathrm{m/s}.\] كبح صغير، وينزل المدار في الجهة الأخرى نحو $2\ \mathrm{km}$. وبعد دورة تلتقي المركبتان، فتعيد الثانية السرعة التي أخذتها لتبقى مع هدفها.
+\item (أ) $\dot{\mathcal G}=\sum_i\vec p_i\cdot\dot{\vec r}_i+\sum_i\vec F_i\cdot\vec r_i$. الأوّل $2T$. ولكلّ زوج $\vec F_1\cdot\vec r_1+\vec F_2\cdot\vec r_2=\vec F_1\cdot(\vec r_1-\vec r_2)=-Gm_1m_2/r_{12}$، أي طاقة وضع الزوج، فالمجموع الثاني $U$. و$\mathcal G$ محدودة، فمتوسّط مشتقّتها على زمن طويل يقترب من الصفر. إذن $2\langle T\rangle+\langle U\rangle=0$، و$E=-\langle T\rangle$.\\(ب) الدالّة \en{\texttt{bath}} في \en{\texttt{sim/energy.py}} تأخذ $N$، و$\Delta\omega=3/N$. أقلّ طاقة للكتلة تقع عند
+\begin{center}\small\begin{tabular}{@{}ccc@{}}\toprule $N$ & أقلّ طاقة عند & $2\pi/\Delta\omega$\\\midrule $6$ & $12\ \mathrm{s}$ & $13\ \mathrm{s}$\\ $12$ & $25\ \mathrm{s}$ & $25\ \mathrm{s}$\\ $24$ & $49\ \mathrm{s}$ & $50\ \mathrm{s}$\\\bottomrule\end{tabular}\end{center}
+ثمّ تبدأ بالعودة. فالزمن يتناسب مع $N$.
+\end{enumerate}
+
+\section{البرامج}
+\begin{itemize}
+\item \en{\texttt{sim/energy.py}}: الخرزة على الطوق، وفوياجر والمشتري، والكتلة مع الاحتكاك ومع الكتل الصغيرة، والقمر الصناعيّ. لا أحد يقول للبرنامج أيّ طاقة تُحفظ.
+\item \en{\texttt{sim/voyager.json}}: مواضع فوياجر 2 والمشتري وسرعتاهما من نظام هورايزنز.
+\item \en{\texttt{notes/figs.py}}: الأشكال.
+\end{itemize}
+قلب برنامج الكتل الصغيرة هذه الأسطر. كلّ نابض يشدّ الكتلتين بقوّتين متساويتين ومتعاكستين، ولا احتكاك في أيّ سطر:
+\begin{english}\begin{lstlisting}
+F = kk * (y - x)                                  # every small spring
+return np.concatenate([[v, -K0 * x + F.sum()], u, -F / mk])
+\end{lstlisting}\end{english}
+والأمر \en{\texttt{python run\_all.py out}} يعيد كلّ الأرقام والأشكال وهذا الملفّ من البداية.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+طاقة الحركة & \en{kinetic energy} & الخطيب\\
+طاقة الوضع & \en{potential energy} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+شغل & \en{work} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+مبرهنة & \en{theorem} & ألكسو، فيزياء؛ ألكسو، رياضيّات\\
+مشتقّة & \en{derivative} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+لاغرانجيّ & \en{Lagrangian} & العلم والتكنولوجيا، ج 2\\
+مشتقّة جزئيّة & \en{partial derivative} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+متطابقة بلترامي & \en{Beltrami identity} & من الأبحاث\\
+القوّة المعمّمة & \en{generalized force} & دمشق، فيزياء؛ العلم والتكنولوجيا، ج 2\\
+تناظر & \en{symmetry} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الإزاحة & \en{shift} & دمشق، فيزياء؛ الخطيب\\
+دالّة الطاقة & \en{energy function} & من الأبحاث\\
+حفظ الطاقة & \en{conservation of energy} & ألكسو، فيزياء؛ ألكسو، رياضيّات\\
+دالّة متجانسة & \en{homogeneous function} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+التعزيز الجاذبيّ & \en{gravity assist} & الخطيب\\
+احتكاك & \en{friction} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+التخميد & \en{damping} & الخطيب؛ دمشق، كيمياء\\
+التخميد الحرج & \en{critical damping} & الخطيب؛ العلم والتكنولوجيا، ج 1\\
+دالّة التبديد & \en{Rayleigh dissipation function} & من الأبحاث\\
+حرارة & \en{heat} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+قمر صناعيّ & \en{satellite} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+مدار & \en{orbit} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+عاصفة مغنطيسيّة أرضيّة & \en{geomagnetic storm} & الخطيب؛ العلم والتكنولوجيا، ج 2\\
+مبرهنة الفيريال & \en{virial theorem} & من الأبحاث\\
+الاندماج النوويّ & \en{nuclear fusion} & دمشق، فيزياء؛ الخطيب\\
+\end{longtable}\endgroup
+المعاجم: «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني؛ «دمشق، كيمياء» هو معجم مصطلحات الكيمياء، مجمع اللغة العربيّة بدمشق، 2014؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050}). قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{fang2022} T.-W. Fang et al., \emph{Space Weather Environment During the SpaceX Starlink Satellite Loss in February 2022}, \href{https://doi.org/10.1029/2022SW003193}{Space Weather 20, e2022SW003193 (2022)}.
+\bibitem{horizons} Jet Propulsion Laboratory, \emph{Horizons System}: vectors of Voyager 2 and Jupiter, 1979, \href{https://ssd.jpl.nasa.gov/horizons/}{ssd.jpl.nasa.gov/horizons}.
+\bibitem{rayleigh1873} J. W. Strutt (Lord Rayleigh), \emph{Some General Theorems relating to Vibrations}, \href{https://doi.org/10.1112/plms/s1-4.1.357}{Proc. London Math. Soc. s1-4, 357 (1873)}.
+\bibitem{caldeira1983} A. O. Caldeira, A. J. Leggett, \emph{Quantum tunnelling in a dissipative system}, \href{https://doi.org/10.1016/0003-4916(83)90202-6}{Ann. Phys. 149, 374 (1983)}.
+\bibitem{gemini} \emph{Gemini 4}, \href{https://en.wikipedia.org/wiki/Gemini_4}{Wikipedia}, with the reports of the flight in its references.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002), sections 1.5 and 2.7.
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976), sections 6, 10 and 25.
+\bibitem{taylor} J. R. Taylor, \emph{Classical Mechanics}, University Science Books (2005), sections 5.4 and 7.8.
+\end{thebibliography}\end{english}\endgroup
+\end{document}

@@ -1,0 +1,101 @@
+1|In February of the year 2022, forty-nine satellites were launched into a low orbit. Then a storm arrived from the Sun.
+2|The high air became hot and rose, so it became denser around the satellites. Within days thirty-eight of them fell and burned in the air.
+3|Question: the air resists the satellite. So does its speed fall or grow?
+4|It grows! The lower the satellite comes, the greater its speed. Friction takes energy from it, and it gets faster!
+5|And this is a second puzzle. In 1979 the spacecraft Voyager passed near Jupiter. Its speed around the Sun was about ten kilometres a second. After the meeting it was about twenty! And it burned no fuel for that.
+6|So where does the energy go that is lost? And where does the energy come from that is gained?
+7|In Lecture 6 we left one symmetry: to move in time. And this is the one that answers.
+8|Our road has five steps: we get the energy from the symmetry of time, then we see a motor that changes it, then we explain the journey of Voyager,
+9|then we put friction into the equation of Lagrange, and at the end we go back to the satellite that gets faster while it falls.
+101|What do we want now? We want the quantity that stays constant if the experiment of today is the same as the experiment of tomorrow.
+102|We look at the Lagrangian of the pendulum. It has the angle and its speed. It does not have the letter of time alone. So the rule is the same today and tomorrow.
+103|And we move the whole motion in time by epsilon. Every point arrives at its next place. So the shift here is the velocity itself.
+104|Question: does the Lagrangian stay as it is after this move?
+105|No, its value becomes the value it has a little later. It has changed by epsilon times its derivative. And this is symmetry in the wider sense, which we saw with the falling ball.
+106|So we know what to do: we multiply every momentum by its shift, that is by its velocity, and add. Then we subtract the Lagrangian. The result is called the energy function, and its symbol is capital H.
+107|And we check it in one line. We differentiate H along the real motion. All the terms cancel but one: minus the partial derivative of the Lagrangian with respect to time.
+108|And partial means that we hold the places and the velocities and change only the time. So it asks one question: has the rule itself changed?
+109|So if the rule has not changed, H is constant. This is the meaning of the conservation of energy: time is the same everywhere, as space is the same everywhere.
+110|And we try it on a ball. The momentum times the velocity is twice the kinetic energy. We subtract the Lagrangian, and what remains is T plus U. It is the energy that we know!
+111|And we have seen this quantity before, in Lecture 2! The Beltrami identity is the same thing. There the rule did not change with the place, and here it does not change with time.
+112|Question: is H then always the energy?
+113|No! It is the energy if every term of the kinetic energy has two velocities multiplied. Then the momentum times the velocity gives twice T. But if there is a term with no velocity, the factor of two does not come out.
+114|So we have two questions, not one. Is H constant? And is H the energy? We shall see that each question is independent of the other.
+201|What do we want now? We want to see a case in which H stays constant and the energy changes.
+202|We go back to the bead on the turning hoop of Lecture 4. A motor turns the hoop with a speed that does not change, and the bead slides on the wire.
+203|Its kinetic energy has two parts. The first is from its sliding on the wire, and it has the square of the speed of theta. The second is from its turning with the hoop, and it has no speed of theta at all.
+204|And time does not appear in the Lagrangian, because the hoop turns steadily. So H is constant. Is the energy of the bead constant too?
+205|No. In H the second part enters with a minus sign, and in the energy it enters with a plus sign. So the difference between them is twice this second part, and it changes with theta.
+206|And who gives the difference? The motor! When the bead moves away from the axis, it has to go round a wider circle. So the wire pushes it forward, and the motor pushes the wire.
+207|And when it comes nearer to the axis, it pushes the wire, and gives back to the motor what it took.
+208|And we tested this on the computer. A program with Newton's law and a stiff wire that turns. The energy of the bead grows more than tenfold, then goes back. And the work of the motor equals this change. And H is a straight line.
+209|Let us draw a table. Here we ask: is H constant? And here: is it the energy? The simple pendulum: yes, and yes. The bead on the hoop: yes, and no.
+210|And a pendulum whose string we pull up with our hands: no, and no. The length of the string changes with time as we like, and our hands do work.
+211|And one place is left: H is the energy, but it changes. In this place flies Voyager.
+301|What do we want now? We want to know where Voyager took its energy from.
+302|We begin with a game. A train comes towards us, and its speed is twenty metres a second. We throw an elastic ball at it with a speed of ten. With what speed does it come back to us?
+303|With fifty! Get on the train and look: the ball comes with a speed of thirty, and bounces back with a speed of thirty. Then we add the speed of the train itself, and it becomes fifty.
+304|And Jupiter is the train. It goes around the Sun with a speed of thirteen kilometres a second. And its gravity changes the direction of the spacecraft without touching it.
+305|We write the Lagrangian of the spacecraft as we see it from the Sun. The potential energy depends on its distance from Jupiter, and Jupiter moves. So time appears, and the energy is not conserved.
+306|And now we ride on Jupiter. During the meeting it goes almost in a straight line. So from there we see a rule that does not change, and an energy that is conserved. So the spacecraft must leave with the speed with which it came.
+307|And these are the real data of NASA. From Jupiter: eight kilometres a second before the meeting and after it. And from the Sun: ten, then about twenty!
+308|We draw the velocity as an arrow. Seen from Jupiter the arrow turned, and its length did not change. Then we add the arrow of Jupiter to it. Before the meeting the arrow of the spacecraft leaned backwards. And after it, it leaned forwards.
+309|And the secret is that it passed behind Jupiter. So Jupiter pulled it in the direction of its own motion, as if we hold on to a fast wagon for a moment, and then let go.
+310|And the law is simple: the energy that the spacecraft gained is the velocity of Jupiter times the momentum that the spacecraft gained in its direction.
+311|Question: who paid this energy?
+312|Jupiter. It pulled the spacecraft, and the spacecraft pulled it. So its speed fell, but by an amount that no instrument measures: twenty zeros after the decimal point, and then a five.
+313|And we tested it with a program that knows only the gravity of the Sun and of Jupiter. It started sixty days before the meeting. Four months later, the speed in the program and the speed in NASA's record were the same.
+314|This is the gravity assist.
+315|With it Voyager reached Saturn, then Uranus, then Neptune. Without it, the fuel would not have been enough.
+316|And here is an important lesson: energy depends on who is looking. So if you see an energy that changes, look for the thing outside that is moving. Or ride with it.
+401|What do we want now? We want to pay an old debt, and put friction into our equations.
+402|A swing moves alone, and then stops. There is no motor here, and the rule is the same every day. So why did H not stay constant?
+403|Because friction is not in the Lagrangian. So we add it as we added forces in Lecture 4: a generalized force on the right-hand side.
+404|And we begin with the simplest friction: a force against the velocity that grows with it. Minus gamma times the velocity. And gamma is a number that says how sticky the air or the oil is.
+405|And in 1873 Rayleigh found a more beautiful way. We write one function: half gamma times the square of the velocity. And its derivative with respect to the velocity gives the force. This is the dissipation function.
+406|So the equation becomes: the side of Euler and Lagrange that we know equals minus the derivative of the dissipation function with respect to the velocity. And it works for all the coordinates that we choose.
+407|And how much energy is lost every second? We differentiate H as we did before, and out comes twice the dissipation function. And its physical meaning is simple: the force of friction times the velocity.
+408|And we try it on a mass and a spring. The mass swings, and the range becomes smaller in every turn by the same ratio. This is damping.
+409|And if gamma grows? In heavy oil the mass never swings. It creeps back to its place, and it is very late.
+410|And between the two cases there is one value with which the mass comes back fast and does not swing. Engineers choose it for the doors of buildings, and they come close to it in cars.
+411|A deeper question: air and oil are made of atoms. And all the atoms together have a Lagrangian with no friction in it. So where did the energy go?
+412|Let us look. This is the same mass, with no friction at all. But we have joined it to four hundred small masses, each one on a spring. And the program knows only Newton's law.
+413|Watch. The large mass is damped! And its curve almost falls on the curve of friction. And the total energy has lost nothing!
+414|It has been shared among the small masses. Each one took a little, and it swings in its own way. And when the masses are atoms, we call this motion heat.
+415|And a question: can the energy come back to the large mass?
+416|Yes! If we join it to only six masses, most of its energy comes back after a short time. And with four hundred we wait a much longer time. And with the atoms of the air the age of the universe is not enough.
+417|So friction is not a new law. It is what we see when we write the equation of one body, and do not write the atoms that took its energy.
+501|What do we want now? We want to know how the satellite gets faster while the air resists it.
+502|On a circular orbit, gravity is what keeps the satellite on the circle. So the nearer it is to the Earth, the faster it has to be.
+503|And we write the two energies. The potential energy: minus a number. And the kinetic energy: half of this number. We add, and out comes the total energy: minus the kinetic energy!
+504|Question: the air makes the total energy smaller. So what happens to the kinetic energy?
+505|It grows, and by the same amount! Because the first is minus the second.
+506|And we check the account. The satellite comes down and loses two shares of the potential energy. One share becomes heat. And one share becomes speed.
+507|And how does this happen with forces? The satellite comes down a little at every moment, so a part of gravity pushes it forward. And this part is twice what the air uses to resist its motion.
+508|And we tested it with Newton's law and an air that gets thinner as we go up. The satellite came down ninety kilometres, and its speed grew by about fifty metres a second. And the heat is almost equal to the growth of the kinetic energy.
+509|And the International Space Station comes down about two kilometres every month. So its engines lift it from time to time.
+510|And the storm? The density of the air up there grew to one and a half times, or more. So the resistance grew with it, and the satellites could not rise.
+511|And here is a question that deceives everyone who hears it. Two spacecraft on one orbit, the second behind the first, and it wants to catch up. Does it push itself forward?
+512|No! If it pushes forward it gains energy, so it rises, gets slower, and falls behind. It has to brake! Then it goes down to a lower orbit, gets faster, and catches up.
+513|And this really happened. In 1965 the astronaut of the spacecraft Gemini 4 tried to come near to the rocket. The astronaut pushed towards it again and again, and the rocket moved away!
+514|And a last question, about the stars. A cloud of gas is pulled together by its own gravity, and it loses energy as light. So does it get cold or hot?
+515|It gets hot! Exactly like the satellite. It shrinks, and loses two shares: one share leaves as light, and one share heats the gas. In this way the heart of the Sun became hot, until nuclear fusion began.
+516|So we live in the light of a star because the one that loses energy in the hands of gravity gets faster and not slower.
+601|This is the whole board. And it has three ideas.
+602|First: the sameness of time gives the energy function. And its physical meaning: if the rule does not change from day to day, this number stays as it is.
+603|Second: if the energy has changed, then someone is pushing or taking. And its physical meaning: look for the motor, or for the planet that moves.
+604|Third: friction enters the equation with the dissipation function. And its physical meaning: the energy has been shared among atoms that we did not write.
+605|And we use this every day. The ordinary car stops, and its energy becomes heat. And the electric car stops, and its motor works as a generator, and gives most of the energy back to the battery.
+606|And in the book of debts: we have paid the energy and friction. And only light is left.
+607|Answer from memory. A pendulum hangs from a ceiling that shakes up and down. Does H stay constant?
+608|No. The motion of the ceiling brings time into the Lagrangian. And the one who pays is the motor of the ceiling.
+609|And a spacecraft passes in front of the planet, not behind it. Does it gain energy or lose it?
+610|It loses. The planet pulls it against its motion, so its speed falls. And in this way spacecraft come near to the Sun and to Mercury.
+611|And the papers of today are two: the paper of Rayleigh on the dissipation function, and the paper of the space weather centre on the fall of the satellites.
+612|And in the next lecture an electron in a magnetic field. It goes around a circle, and its momentum changes at every moment. But the space around it is the same everywhere!
+613|So where is the momentum that Noether promised us?
+614|This is the subject of Lecture 8. Until we meet again.
+9106|The energy function.
+9314|A gravity assist.
+9405|The Rayleigh dissipation function.
+9408|Damping.

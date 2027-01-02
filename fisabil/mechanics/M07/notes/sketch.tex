@@ -1,0 +1,27 @@
+% sketch.tex: the four drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{7A4FB5}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+\begin{document}
+% 1 the bead on the turning hoop
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[dashed,K!60] (0,-2.5) -- (0,2.7); \draw[line width=1.6pt,K!70] (0,0) circle (1.9); \draw[->,O,line width=1.2pt] (-.38,2.35) arc[start angle=200,end angle=520,x radius=.4,y radius=.13] node[right=6pt] {$\Omega$}; \draw[K!60] (0,0) -- (-35:1.9) node[midway,above right=-1pt] {$R$}; \draw[G,line width=1.1pt] (0,-.8) arc[start angle=-90,end angle=-35,radius=.8]; \node[G] at (-62:1.08) {$\theta$};
+\draw[<->,B,line width=1pt] (0,{1.9*sin(-35)}) -- ({1.9*cos(35)-.14},{1.9*sin(-35)}); \node[B] at (2.45,-1.45) {$R\sin\theta$}; \fill[O] (-35:1.9) circle (4pt) node[right=5pt,text=K] {$m$};
+\end{tikzpicture}
+% 2 the velocities before and after, one scale, from the record
+\begin{tikzpicture}[x=.3cm,y=.3cm]
+\coordinate (A) at (0,0); \draw[->,O,line width=1.5pt] (A) -- ++(-5.38,-6.09) coordinate (A1) node[midway,left=2pt] {$\vec u_1$}; \draw[->,K!70,line width=1.2pt] (A1) -- ++(12.76,-.72) node[midway,below=2pt] {$\vec V$} coordinate (A2); \draw[->,B,line width=1.8pt] (A) -- (A2) node[midway,right=3pt] {$\vec v_1$}; \node at (1,2) {before};
+\coordinate (C) at (15,0); \draw[->,O,line width=1.5pt] (C) -- ++(6.66,-4.59) coordinate (C1) node[midway,below left=-1pt] {$\vec u_2$}; \draw[->,K!70,line width=1.2pt] (C1) -- ++(12.70,.72) node[midway,below=2pt] {$\vec V$} coordinate (C2); \draw[->,B,line width=1.8pt] (C) -- (C2) node[midway,above=3pt] {$\vec v_2$}; \node at (24,2) {after}; \draw[|-|,K] (26,-9) -- ++(10,0) node[midway,below=2pt] {$10\ \mathrm{km/s}$};
+\end{tikzpicture}
+% 3 a large mass and many small ones
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=1.6pt] (0,-.8) -- (0,.8); \foreach \y in {-.7,-.45,...,.7} \draw[K!60] (-.2,\y-.12) -- (0,\y+.05); \draw[line width=1pt,K!75,decorate,decoration={coil,aspect=0,amplitude=4pt,segment length=6pt}] (0,0) -- (2,0) node[midway,above=6pt] {$k$}; \draw[line width=1.2pt,fill=O!25] (2.45,0) circle (.45) node {$m$};
+\foreach \y/\l in {1.7/1,.85/2,0/3,-1.7/N} {\draw[line width=.8pt,K!65,decorate,decoration={coil,aspect=0,amplitude=2.4pt,segment length=4pt}] (2.45,0) ++({.45*cos(atan2(\y,3))},{.45*sin(atan2(\y,3))}) -- (5.3,\y); \draw[line width=1pt,fill=B!20] (5.45,\y) circle (.17) node[right=5pt] {$m_{\l}$};} \node at (5.45,-.75) {$\vdots$}; \draw[->,G,line width=1.1pt] (2.45,-.85) -- ++(.9,0) node[right] {$x$};
+\end{tikzpicture}
+% 4 the spiral of the satellite
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope} \clip (-3.3,1.1) rectangle (4,5.1); \draw[line width=1.2pt,fill=B!12] (0,0) circle (2); \draw[B,dashed] plot[domain=35:125,samples=60,smooth] ({(4.4-.012*(\x-35))*cos(\x)},{(4.4-.012*(\x-35))*sin(\x)}); \end{scope} \coordinate (S) at ({3.92*cos(75)},{3.92*sin(75)}); \draw[->,P,line width=1.5pt] (S) -- ($(S)!.42!(0,0)$) node[right=2pt] {gravity}; \draw[->,G,line width=1.6pt] (S) -- ++(172:1.9) node[above] {$F_\parallel$}; \draw[->,O,line width=1.6pt] (S) -- ++(-8:.95) node[above right=-2pt] {$F_{\mathrm{air}}$}; \fill (S) circle (3pt); \node at (0,1.5) {$M$};
+\end{tikzpicture}
+\end{document}
