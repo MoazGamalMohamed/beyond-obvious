@@ -12,7 +12,7 @@ EP = dict(code="FS-A37", kind="لو", title="لو نطيت في قطر ماشي�
     ("P", "عشان إنتي كمان ماشية مع القطر… حتى وإنتي في الهوا."),
     ("E", "طب والأرض؟ دي كمان ماشية بسرعة!"),
     ("P", "الأرض بتجري حوالين الشمس… تلاتين كيلو في كل لحظة!"),
-    ("E", "تلاتين كيلو؟! يعني لفيت مصر وأنا قاعدة!"),
+    ("E", "تلاتين كيلو؟! وأنا قاعدة مكاني!"),
 ))
 HEADER = "لو نطيت في القطر؟"
 TAIL = 1.4
@@ -29,7 +29,7 @@ BEATS = [
          props=[P("1f30d", w="ماشية", x=820, y=560, size=230, anim="spin")]),
     dict(shot="scene", bg="space", who="P", props=[P("2600_fe0f", w="الشمس", x=360, y=720, size=260, anim="pulse"),
          P("1f30d", w="بتجري", x=780, y=640, size=220, anim="fly")], number=("٣٠ كم/ث", "تلاتين", 540, 380, 130), kick="لحظة"),
-    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", sticker=("لفيت مصر!", "لفيت"),
+    dict(shot="react", who="E", mood="happy", arms="cheer", bg="burst3", sticker=("وأنا قاعدة؟!", "قاعدة"),
          props=[P("1fa91", w="قاعدة", x=820, y=560, size=220, anim="bob")], end_sfx="boing"),
 ]
 SHOTS, TRANS, SFX, SCREEN_TEXT = build(EP, BEATS)

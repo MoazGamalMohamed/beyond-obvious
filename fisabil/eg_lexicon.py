@@ -1477,3 +1477,4 @@ LEX.update({k: v for k, v in {
 LEX.update({"والنهر": ("وِالنَّهْر", "and the river (T023)", "author"), "وصّلِت": ("وَصَّلِت", "she/it conducted (P044)", "author")})
 LEX.update({"كفِّك": ("كَفِّك", "your palm, to Mariam (A28)", "author")})
 LEX.update({"تسيبني": ("تِسِيبْنِي", "leaves me alone (B34)", "author")})
+LEX.update({"هتموت": ("هَتْمُوت", "you will die (A21)", "author")})

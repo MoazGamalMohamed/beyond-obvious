@@ -18,6 +18,8 @@ if "--plan" in sys.argv:
     print(json.dumps(list(range(n)))); sys.exit(0)
 if "--parallel" in sys.argv:             # how many shards may run at once: a small film run can go beside a Shorts run
     print(max(1, min(20, int(cfg.get("parallel", 10))))); sys.exit(0)
+if sys.argv[1:] and sys.argv[1] != "--bases":   # Jan 2: "--help" once started a real run
+    sys.exit("unknown option, nothing run (flags: --plan --parallel --bases)")
 shard, nsh = int(os.environ.get("SWAP_SHARD", "0")), int(os.environ.get("SWAP_SHARDS", "1"))
 mine = set(groups[shard::nsh])
 if "--bases" in sys.argv:
