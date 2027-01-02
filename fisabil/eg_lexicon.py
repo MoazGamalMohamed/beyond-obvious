@@ -1475,3 +1475,4 @@ LEX.update({k: v for k, v in {
     "بطّل": ("بَطَّل", "stopped / stop!", "author"), "قرّب": ("قَرَّب", "came near / bring near!", "author"),
 }.items() if k not in LEX})
 LEX.update({"والنهر": ("وِالنَّهْر", "and the river (T023)", "author"), "وصّلِت": ("وَصَّلِت", "she/it conducted (P044)", "author")})
+LEX.update({"كفِّك": ("كَفِّك", "your palm, to Mariam (A28)", "author")})
