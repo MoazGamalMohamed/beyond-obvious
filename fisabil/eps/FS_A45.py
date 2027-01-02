@@ -21,7 +21,7 @@ PIN = "لو أمطرت ألماظ عندك… هتعمل إيه بيه؟ 💎�
 BEATS = [
     dict(shot="hook", who="E", mood="happy", arms="cheer", sticker=("مطر ألماظ!", "ألماظ"),
          props=[P("1f48e", w=0, x=820, y=500, size=240, anim="drop"), P("1f4b0", w="شوال", x=250, y=560, size=210, anim="pop")]),
-    dict(shot="scene", bg="space", who="P", props=[P("1fa90", w="نبتون", x=380, y=720, size=280, anim="spin"),
+    dict(shot="scene", bg="space", who="P", props=[P("neptune", w="نبتون", x=380, y=720, size=280, anim="pulse"),
          P("1f48e", w="بيمطر", x=780, y=700, size=220, anim="drop")], labels=[("نبتون", "نبتون", 540, 380)]),
     dict(shot="scene", bg="space", who="P", props=[P("1f48e", w="ألماظ", x=540, y=720, size=320, anim="grow")],
          labels=[("ضغط رهيب!", "رهيب", 540, 380)], kick="رهيب"),
