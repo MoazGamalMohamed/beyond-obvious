@@ -1,0 +1,44 @@
+% sketch.tex: the drawings of the written solutions (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{7A4FB5}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+\begin{document}
+% 1 the capsule
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[B,line width=1.4pt,rounded corners=10pt] (0,0) rectangle (6,2); \draw[B!40,dashed,rounded corners=10pt] (1,0) rectangle (7,2); \draw[O,line width=1.5pt] (5.1,.15) -- (5.1,1.1); \draw[O,fill=O!25] (5.1,1.3) circle (.2); \draw[O!50,fill=O!10] (1.6,1.3) circle (.2); \draw[O!50] (1.6,.15) -- (1.6,1.1);
+\draw[->,O] (1.95,.7) -- (4.8,.7) node[midway,above] {$x$}; \draw[->,B] (.9,-.35) -- (.1,-.35) node[midway,below] {$X$}; \draw[dashed,K!60] (2.3,-.5) -- (2.3,2.4); \node at (2.3,2.65) {centre of mass}; \node[B] at (6.45,1.6) {$M$}; \node[O] at (5.5,1.3) {$m$};
+\end{tikzpicture}
+% 2 the two halves
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\draw[fill=O!15,draw=O] (-.5,.15) rectangle (.5,1.1); \draw[fill=B!15,draw=B] (-.5,-.9) rectangle (.5,.05); \draw[fill=O!15,draw=O] (0,1.45) circle (.28); \draw[B,line width=1.6pt] (-.5,-.8) -- (-1.3,-1.2) (.5,-.8) -- (1.3,-1.2);
+\draw[->,O,line width=1.2pt] (-.95,.75) arc[start angle=200,end angle=340,x radius=1,y radius=.3] node[right] {$\varphi_1=72^\circ$}; \draw[<-,B] (-.95,-.35) arc[start angle=200,end angle=245,x radius=1,y radius=.3]; \node[B] at (-1.95,-.35) {$\varphi_2=-18^\circ$}; \node at (0,-1.75) {$I_1=I,\quad I_2=4I$};
+\end{scope}
+\begin{scope}[shift={(6,0)}]
+\draw[fill=O!15,draw=O] (-.5,.15) rectangle (.5,1.1); \draw[fill=B!15,draw=B] (-.5,-.9) rectangle (.5,.05); \draw[fill=O!15,draw=O] (0,1.45) circle (.28); \draw[O,line width=1.6pt] (-.5,.95) -- (-1.35,1) (.5,.95) -- (1.35,1);
+\draw[->,B,line width=1.2pt] (-.95,-.35) arc[start angle=200,end angle=340,x radius=1,y radius=.3] node[right] {$\varphi_2=72^\circ$}; \draw[<-,O] (-.95,.55) arc[start angle=200,end angle=245,x radius=1,y radius=.3]; \node[O] at (-1.95,.5) {$\varphi_1=-18^\circ$}; \node at (0,-1.75) {$I_1=4I,\quad I_2=I$};
+\end{scope}
+\end{tikzpicture}
+% 3 the turning station
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=2pt,K!70] (0,0) circle (2); \draw[K!50] (0,0) -- (2,0) (0,0) -- (0,2) (0,0) -- (-2,0) (0,0) -- (0,-2); \fill (0,0) circle (.09); \fill[O] (1.25,0) circle (.11); \draw[->,O] (1.2,.25) -- (.45,.25); \draw[<->] (0,-.35) -- (1.25,-.35) node[midway,below] {$r$}; \draw[->,G,line width=1.2pt] (30:2.35) arc[start angle=30,end angle=75,radius=2.35] node[midway,above right] {$\Omega$}; \node at (-1.1,.25) {$R$};
+\end{tikzpicture}
+% 4 the wall
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[B!8] (0,-1.7) rectangle (4.2,2.2); \draw[B,line width=1.4pt] (0,-1.7) -- (0,2.2);
+\foreach \i in {0,1,2,3} {\foreach \j in {0,1,2,3} {\draw[B!60] (.55+\i*1.02,-1.25+\j*1.02) circle (.09); \fill[B!60] (.55+\i*1.02,-1.25+\j*1.02) circle (.025);}}
+\draw[O,line width=1.4pt] (0,0) arc[start angle=180,end angle=0,radius=1.55]; \draw[->,O] (0,-.9) -- (0,0) node[pos=.3,left] {$p_y=+p$}; \draw[->,O] (3.1,0) -- (3.1,-.9) node[pos=.7,right] {$-p$}; \draw[<->] (0,-2) -- (3.1,-2) node[midway,below] {$d=2p/eB$}; \draw[dashed] (3.1,-2.1) -- (3.1,2.2); \node[B] at (4.5,1.9) {$B$}; \draw[->] (-1.9,-1.7) -- (-1.1,-1.7) node[right] {$x$}; \draw[->] (-1.9,-1.7) -- (-1.9,-.9) node[above] {$y$};
+\end{tikzpicture}
+% 5 the plates
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[B!45] (-.25,-.2) rectangle (0,3.3); \fill[O!60] (2,-.2) rectangle (2.25,3.3); \draw[B,line width=1.4pt,domain=0:3.1416,samples=60,smooth,variable=\t] plot ({1-cos(\t r)},{\t-sin(\t r)}); \fill[B] (0,0) circle (.1); \draw[->,G] (2,3.05) -- (2,3.9) node[right] {$v_y$};
+\node at (-.12,-.5) {$0$}; \node at (2.2,-.5) {$V_0$}; \draw[<->] (0,-.85) -- (2,-.85) node[midway,below] {$d$}; \draw[G] (1,2.9) circle (.1); \fill[G] (1,2.9) circle (.03); \node[G] at (.65,2.9) {$B$}; \draw[->] (-1.6,0) -- (-.9,0) node[below] {$x$}; \draw[->] (-1.6,0) -- (-1.6,.7) node[left] {$y$};
+\end{tikzpicture}
+% 6 the wire
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {0,1,2,3,4} {\foreach \j in {0,1,2} {\node[G!80] at (\i-2,\j*1.05+.5) {$\times$};}}
+\draw[line width=2pt,O!80] (.4,0) -- (.4,3.2); \draw[fill=K!10] (.4,3.35) circle (.17); \draw[fill=K!10] (-.1,-.35) rectangle (.9,0); \draw[->,B,line width=1.2pt] (1,-.17) -- (2.2,-.17) node[right] {$v$}; \draw[->,O,line width=1.2pt] (.3,1.9) -- (-1,1.9) node[left] {$F=IlB$}; \draw[->] (.62,1) -- (.62,2.2) node[right] {$I$}; \draw[<->] (3,0) -- (3,3.2) node[midway,right] {$l$}; \node[G] at (-2.5,.5) {$B$};
+\end{tikzpicture}
+\end{document}

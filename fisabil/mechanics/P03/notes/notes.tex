@@ -1,0 +1,282 @@
+% notes.tex: written solutions of problem session 3 of analytical mechanics (Lectures 6, 7 and 8) (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، مسائل 3}}\fancyhead[L]{\small\textarabic{يوم في محطّة فضائيّة}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\given}[1]{\par\smallskip\textbf{نعرف:} #1\par}\newcommand{\ask}[1]{\par\smallskip{\color{blue!45!black}\textbf{نريد:} #1}\par}\newcommand{\sol}{\par\smallskip\textbf{الحلّ.} }\newcommand{\test}[1]{\par\smallskip\textbf{الاختبار:} #1\par}\newcommand{\try}[1]{\par\smallskip\textbf{جرّبوا:} #1\par}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries يوم في محطّة فضائيّة}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، مسائل محلولة 3: عشر مسائل على المحاضرات 6 و7 و8}\end{center}
+
+\section*{خريطة المسائل}
+في كلّ مسألة ثلاثة أسئلة: ما الذي لا يلاحظه النظام؟ فما الذي يبقى ثابتًا؟ ومن الذي يدفع أو يأخذ؟
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.1cm}>{\raggedleft\arraybackslash}p{5.2cm}>{\raggedleft\arraybackslash}p{5.9cm}@{}}\toprule
+& المسألة & ما لا يلاحظه النظام & ماذا يبقى معنا\\\midrule
+1 & الكبسولة & أن ننقل كلّ شيء & قوى الداخل لا تنقل مركز الكتلة\\
+2 & الاستدارة & أن ندير كلّ شيء & قيد على السرع لا على الاتّجاه\\
+3 & المحطّة التي تدور & الزمن، من الداخل & جوابان من مكانين يتّفقان\\
+4 & الكرة & الزمن & زمن الدورة من الطاقة وحدها\\
+5 & الالتحام & لا شيء: الطاقة تخرج & التخميد الحرج حدّ بين سلوكين\\
+6 & الشمس & الزمن، لكنّها تشعّ & حساب الطاقة يكشف مصدرًا\\
+7 & الجدار & أن نسير على امتداده & لا نحتاج إلى حساب المسار\\
+8 & المحرّك & الزمن، والامتداد & مقداران محفوظان يكفيان\\
+9 & السلك & لا شيء: تيّار يمرّ & المجال ينقل الطاقة ولا يعطيها\\
+10 & حلقة الذهب & التحويل المعياريّ & المجموع على حلقة حقيقة\\\bottomrule
+\end{tabular}\end{center}
+
+$g=10\ \mathrm{m/s^2}$. $T$ طاقة الحركة، و$U$ طاقة الوضع، و$L=T-U$ اللاغرانجيّ، و$E=T+U$ الطاقة الكلّيّة، والنقطة فوق الرمز مشتقّة بالنسبة إلى الزمن. ونستعمل ثلاث نتائج من المحاضرات. الأولى: إذا لم يظهر إحداثيّ $q$ في اللاغرانجيّ فزخمه القانونيّ ثابت،
+\begin{equation}\frac{\partial L}{\partial q}=0\quad\Rightarrow\quad P_q=\frac{\partial L}{\partial\dot q}=\text{const}.\label{eq:cyc}\end{equation}
+والثانية: إذا لم يظهر الزمن في اللاغرانجيّ فدالّة الطاقة ثابتة،
+\begin{equation}\frac{\partial L}{\partial t}=0\quad\Rightarrow\quad H=\dot q\,\frac{\partial L}{\partial\dot q}-L=\text{const}.\label{eq:H}\end{equation}
+والثالثة: لجسيم شحنته $q$ في مجال مغناطيسيّ جهده المتّجه $\vec A$، الزخم القانونيّ
+\begin{equation}\vec P=m\vec v+q\vec A .\label{eq:P}\end{equation}
+
+\section{خطوات في الكبسولة}
+\given{كبسولة حرّة كتلتها $M=320\ \mathrm{kg}$ فيها رائد كتلته $m=80\ \mathrm{kg}$، وكلّ شيء ساكن. يسير $s=4\ \mathrm m$ بالنسبة إلى الكبسولة ثمّ يقف (الشكل \ref{fig:cap}).}
+\ask{انتقال الكبسولة.}
+\sol $X$ انتقال الكبسولة و$x$ انتقال الرائد، كلاهما في الفضاء. القوّة بينهما تتعلّق بالفرق $x-X$ وحده، فإذا نقلنا الاثنين معًا بالمقدار نفسه لا يتغيّر اللاغرانجيّ. ومن مبرهنة نويثر المجموع ثابت، وكان صفرًا:
+\begin{equation}M\dot X+m\dot x=0\quad\Rightarrow\quad MX+mx=0 .\label{eq:cm}\end{equation}
+ومعنا $x-X=s$، فيكون
+\begin{equation}X=-\frac{m}{M+m}\,s=-\frac{80}{400}\cdot4\ \mathrm m=-0.8\ \mathrm m,\qquad x=3.2\ \mathrm m .\end{equation}
+\fig{.5}{sketch1}{الكبسولة والرائد قبل المشي (باهت) وبعده. مركز الكتلة لا يتحرّك.}{fig:cap}
+\mean{المعادلة \eqref{eq:cm} تقول إنّ مركز الكتلة ساكن دائمًا، مهما كانت القوى بين الاثنين. لذلك لا تفيد السباحة في الهواء الساكن إلّا بقدر ما ندفع الهواء. ولكي يصل إلى الجدار يجب أن يرمي شيئًا: هذا مبدأ الصاروخ.}
+\test{برنامج فيه قوّة شدّ بين الكتلتين فقط: $0.80\ \mathrm m$.}
+\try{يرمي مفتاحًا كتلته $0.8\ \mathrm{kg}$ بسرعة $10\ \mathrm{m/s}$، وهو ساكن في وسط الكبسولة لا يلمسها. كم تصير سرعته؟ الجواب $0.1\ \mathrm{m/s}$ تقريبًا، عكس المفتاح.}
+
+\section{استدارة بلا دفع}
+\given{نصفا جسم على محور واحد، عزم قصور كلّ منهما $I$ إذا كان مضمومًا و$4I$ إذا كان ممدودًا. الزخم الزاويّ الكلّيّ صفر.}
+\ask{كيف يستدير الجسم كلّه، وكم يدور في دورة واحدة من الحركات؟}
+\sol $\varphi_1$ زاوية النصف الأعلى و$\varphi_2$ زاوية الأسفل. إدارة التجربة كلّها لا تغيّر اللاغرانجيّ، فيكون
+\begin{equation}I_1\dot\varphi_1+I_2\dot\varphi_2=0 .\label{eq:ang}\end{equation}
+\textbf{الخطوة الأولى.} الأعلى مضموم $I_1=I$ والأسفل ممدود $I_2=4I$. يلوي جسمه $\varphi_1-\varphi_2=90^\circ$. والمعادلة \eqref{eq:ang} تعطي $\varphi_1=-4\varphi_2$، فيكون $\varphi_1=72^\circ$ و$\varphi_2=-18^\circ$.
+\textbf{الخطوة الثانية.} يبدّل: $I_1=4I$ و$I_2=I$، ثمّ يفكّ الالتواء. فيدور الأعلى $-18^\circ$ والأسفل $+72^\circ$ (الشكل \ref{fig:two}). والمجموع لكلّ نصف
+\begin{equation}72^\circ-18^\circ=54^\circ .\end{equation}
+عاد الشكل كما كان، ودار الجسم كلّه. وثلاث دورات وثلث تكفي ليرى ما خلفه.
+\fig{.72}{sketch2}{الخطوتان. في كلّ خطوة يدور النصف المضموم كثيرًا، والممدود قليلًا في الاتّجاه الآخر.}{fig:two}
+\mean{لماذا ينجح هذا ولا ينجح مع المكان؟ في المعادلة \eqref{eq:cm} الكتلتان ثابتتان، فنكاملها ونحصل على علاقة بين المكانين: قيد هولونوميّ. وفي المعادلة \eqref{eq:ang} $I_1$ و$I_2$ يتغيّران مع الشكل، فلا يعطي التكامل علاقة بين الزاويتين، بل يتعلّق بترتيب الحركات: قيد غير هولونوميّ، مثل الكرة حول المربّع في الجلسة الثانية. والقطّة التي تسقط تفعل الشيء نفسه.}
+\test{ثماني كتل تربطها نوابض، وأطوال النوابض تتغيّر كما تأمر «العضلات». القوّة على امتداد كلّ نابض فقط، ولا يعرف البرنامج الزخم الزاويّ: $54.0^\circ$.}
+\try{النصف الممدود عزمه $nI$ والالتواء $90^\circ$. الجواب $90^\circ\,(n-1)/(n+1)$: عند $n=1$ لا يدور شيء، وعند $n$ كبير جدًّا يقترب من $90^\circ$.}
+
+\section{سلّم في محطّة تدور}
+\given{محطّة على شكل عجلة نصف قطرها $R=100\ \mathrm m$، تدور بسرعة $\Omega$ يشعر معها الساكن على الحافّة بوزنه المعتاد. رائد كتلته $m=80\ \mathrm{kg}$ يصعد سلّمًا من الحافّة إلى المركز ببطء (الشكل \ref{fig:wheel}).}
+\ask{شغل يديه، وما يحدث لدوران المحطّة.}
+\sol \textbf{من الداخل.} $r$ بعده عن المركز. سرعته في الفضاء مركّبتان متعامدتان، $\dot r$ و$\Omega r$:
+\begin{equation}L=\tfrac12m\dot r^2+\tfrac12m\Omega^2r^2\quad\Rightarrow\quad H=\tfrac12m\dot r^2+U_{\mathrm{eff}},\qquad U_{\mathrm{eff}}=-\tfrac12m\Omega^2r^2 .\label{eq:wheel}\end{equation}
+الزمن لا يظهر، فما يزيد في $H$ هو شغل يديه. وهو يبدأ وينتهي ساكنًا على السلّم، فيكون
+\begin{equation}W=U_{\mathrm{eff}}(0)-U_{\mathrm{eff}}(R)=\tfrac12m\Omega^2R^2=\tfrac12\,m\,g\,R=4\times10^4\ \mathrm J,\end{equation}
+لأنّ $\Omega^2R=g$. وهذا نصف ما يبذله على سلّم مثله في الأرض، $mgR$، لأنّ وزنه $m\Omega^2r$ يصغر بانتظام حتّى يصير صفرًا.
+\fig{.3}{sketch3}{المحطّة التي تدور، والرائد على بعد $r$ من المركز.}{fig:wheel}
+
+\textbf{من الخارج.} إدارة المحطّة والرائد معًا لا تغيّر شيئًا، فالزخم الزاويّ الكلّيّ محفوظ. كان للرائد على الحافّة $m\Omega R^2$، وفي المركز صفر، فأخذته المحطّة. قوّة درجات السلّم في اتّجاه الدوران تعطيها الشغل
+\begin{equation}W_{\text{station}}=\Omega\cdot m\Omega R^2=m\,g\,R=8\times10^4\ \mathrm J .\end{equation}
+نصفه طاقة الحركة التي كانت للرائد، $\tfrac12m\Omega^2R^2$، ونصفه شغل يديه. والحسابان متّفقان. (المحطّة ثقيلة جدًّا، فلا تكاد $\Omega$ تتغيّر.)
+\mean{$H$ من الداخل ليست طاقة الفضاء $E$، لكنّ كلًّا منهما يعطي جوابًا صحيحًا عن سؤاله: $H$ تقول كم يتعب الرائد، و$E$ مع الزخم الزاويّ يقولان ماذا أخذت المحطّة.}
+\test{قانون نيوتن في الفضاء، والسلّم سكّة قاسية تدور: $4.0\times10^4\ \mathrm J$ للرائد و$8.0\times10^4\ \mathrm J$ للمحطّة.}
+\try{يجري رائد على الحافّة بسرعة $u$ عكس الدوران. الجواب: وزنه $m(\Omega R-u)^2/R$. عند $u=10\ \mathrm{m/s}$ يبقى $0.47$ منه، وعند $u=\Omega R=32\ \mathrm{m/s}$ يصير صفرًا ويطفو.}
+
+\section{كرة نحو الأرض}
+\given{محطّة على مدار دائريّ نصف قطره $r_0$ على ارتفاع $400\ \mathrm{km}$، وسرعتها $v=7.7\times10^3\ \mathrm{m/s}$. نرمي كرة نحو مركز الأرض بسرعة $u=1\ \mathrm{m/s}$.}
+\ask{مكانها بعد دورة كاملة.}
+\sol السرعتان متعامدتان، فمربّع سرعة الكرة $v^2+u^2$. والتغيّر النسبيّ $u^2/v^2\approx2\times10^{-8}$، فطاقتها مثل طاقة المحطّة تقريبًا. ومن مسألة في المحاضرة السابعة نعرف أنّ زمن الدورة $\tau$ يتعلّق بالطاقة وحدها. إذن يكمل الاثنان الدورة معًا، والكرة تعود إلى المكان الذي خرجت منه، لأنّ مدارها منحنى مغلق. فتلتقي بالمحطّة.
+
+\textbf{الطريق كما نراه من النافذة.} لحركة صغيرة حول المدار الدائريّ، $x$ إلى الأمام و$z$ إلى الأعلى، نكتب $r=r_0+z$ والزاوية $\theta=nt+x/r_0$، و$n=2\pi/\tau$. الزخم الزاويّ $r^2\dot\theta$ لم يتغيّر بالرمية، لأنّ الدفعة نحو المركز:
+\begin{equation}2r_0n\,z+r_0\,\dot x=0\quad\Rightarrow\quad\dot x=-2nz .\label{eq:cw1}\end{equation}
+والمعادلة في اتّجاه المركز $\ddot r=r\dot\theta^2-GM/r^2$، ومعها $GM=n^2r_0^3$. نفكّ إلى الدرجة الأولى:
+\begin{equation}\ddot z=n^2z+2n\dot x+2n^2z=3n^2z-4n^2z=-n^2z .\end{equation}
+وهي معادلة هزّاز. والبداية $z=0$ و$\dot z=-u$:
+\begin{equation}z=-\frac un\sin nt,\qquad x=\frac{2u}{n}\,(1-\cos nt).\label{eq:cw}\end{equation}
+قطع ناقص يعود إلى $x=z=0$ بعد الزمن $\tau=2\pi/n$. أدنى نقطة $u/n=0.88\ \mathrm{km}$، وأبعد نقطة أمامنا $4u/n=3.5\ \mathrm{km}$ (الشكل \ref{fig:toss}).
+\fig{.5}{toss}{الكرة كما نراها من المحطّة. الخطّ من المعادلة \eqref{eq:cw}، والنقاط من قانون الجاذبيّة بلا تقريب.}{fig:toss}
+\mean{المعادلة \eqref{eq:cw1}: من ينزل يسبق، ومن يصعد يتأخّر. ولنُسقط جسمًا إلى الأرض يجب أن نأخذ من طاقته، فنرميه إلى الخلف. عندها لا يبقى زمن دورته كما كان، وينزل الجانب الآخر من مداره بمقدار $4u/n$.}
+\test{قانون الجاذبيّة للكرة والمحطّة: تعود بعد $92.4$ دقيقة وتمرّ على بعد $1.1\ \mathrm m$. والنزول إلى ارتفاع $100\ \mathrm{km}$ يحتاج إلى $87\ \mathrm{m/s}$ إلى الخلف.}
+\try{كم ينزل الجانب الآخر إذا رمينا الكرة إلى الخلف بسرعة $1\ \mathrm{m/s}$؟ الجواب $4u/n=3.5\ \mathrm{km}$، أربعة أضعاف ما تنزله الرمية نحو الأرض.}
+
+\section{التحام بلا ارتداد}
+\given{مركبة كتلتها $m=10^4\ \mathrm{kg}$ وسرعتها $v=0.1\ \mathrm{m/s}$ تلتحم ببوّابة فيها نابض ثابته $k=10^4\ \mathrm{N/m}$ ومخمّد ثابته $\gamma$.}
+\ask{أصغر $\gamma$ يمنع الارتداد.}
+\sol $x$ انضغاط البوّابة. طاقة الوضع $\tfrac12kx^2$، ودالّة التبديد $\mathcal R=\tfrac12\gamma\dot x^2$ (المحاضرة السابعة):
+\begin{equation}m\ddot x+\gamma\dot x+kx=0 .\label{eq:dock}\end{equation}
+نجرّب $x=\ee^{-st}$:
+\begin{equation}ms^2-\gamma s+k=0\quad\Rightarrow\quad s=\frac{\gamma\pm\sqrt{\gamma^2-4mk}}{2m}.\end{equation}
+إذا كان $\gamma^2<4mk$ ففي $s$ جزء تخيّليّ، و$x$ تهتزّ وتصير سالبة: المركبة ترتدّ. والحدّ
+\begin{equation}\gamma_c=2\sqrt{mk}=2\times10^4\ \mathrm{kg/s}.\label{eq:crit}\end{equation}
+وعنده $s=\sqrt{k/m}=1\ \mathrm{s^{-1}}$، والحلّ $x=vt\,\ee^{-st}$، وأكبر انضغاط عند $t=1/s$: $v/(s\,\ee)=3.7\ \mathrm{cm}$ (الشكل \ref{fig:dock}).
+\fig{.5}{dock}{انضغاط البوّابة مع الزمن عند ثلاثة تخميدات.}{fig:dock}
+\mean{هذا هو التخميد الحرج (\en{critical damping}). وكلّ طاقة الحركة، $\tfrac12mv^2=50\ \mathrm J$، تصير حرارة في المخمّد بالمعدّل $2\mathcal R=\gamma\dot x^2$. وإذا زدنا $\gamma$ كثيرًا صار أحد الجذرين صغيرًا، $s\approx k/\gamma$، فتعود البوّابة زاحفة. وتصير القوّة في أوّل لحظة $\gamma v$ أكبر.}
+\test{بحث عن أصغر $\gamma$ لا ارتداد معه: $2.0\times10^4\ \mathrm{kg/s}$، والحرارة $50\ \mathrm J$.}
+\try{مركبة كتلتها أربعة أضعاف. الجواب: $\gamma_c$ يتضاعف فقط، لأنّه يتناسب مع $\sqrt m$.}
+
+\section{شمس بلا وقود}
+\given{كتلة الشمس $M=2.0\times10^{30}\ \mathrm{kg}$، ونصف قطرها $R=7.0\times10^8\ \mathrm m$، وتشعّ $P=3.8\times10^{26}\ \mathrm W$.}
+\ask{كم سنة يكفيها الانكماش وحده؟}
+\sol من مبرهنة الفيريال في المحاضرة السابعة، لنظام تمسكه الجاذبيّة
+\begin{equation}2T+U=0\quad\Rightarrow\quad E=T+U=\tfrac12U=-T .\label{eq:vir}\end{equation}
+كانت السحابة واسعة جدًّا، فطاقتها قرب الصفر. والآن طاقتها $\tfrac12U$. فالذي خرج ضوءًا $\tfrac12|U|$. ولكرة منتظمة $|U|=\tfrac35GM^2/R$، فيكون الزمن
+\begin{equation}t=\frac{\tfrac12\cdot\tfrac35\,GM^2/R}{P}\approx3\times10^{14}\ \mathrm s\approx10^7\ \text{سنة}.\end{equation}
+\mean{المعادلة \eqref{eq:vir} تقول $E=-T$: كلّما خسرت الشمس طاقة زادت طاقة حركتها، فتسخن. والعدد $10^7$ تقدير: لو كانت المادّة أكثف عند المركز لزاد بضع مرّات. لكنّه يبقى أقلّ بمئات المرّات من عمر أقدم صخور الأرض، نحو $4\times10^9$ سنة. فلا بدّ من مصدر آخر، وهو الاندماج النوويّ.}
+\test{ثلاثمئة نجم تتجاذب، ونأخذ منها الطاقة ببطء: الطاقة نقصت $1.43$ وطاقة الحركة زادت $0.73$، و$2T/|\sum\vec r\cdot\vec F|=1.01$ في المتوسّط (الشكل \ref{fig:star}). والمجموع $\sum\vec r\cdot\vec F$ يساوي $U$ عندما تتناسب القوّة مع $1/r^2$ تمامًا.}
+\fig{.5}{star}{ثلاثمئة نجم تخسر الطاقة. $E$ تنقص و$T$ تزيد وتتبع $-E$ تقريبًا. في النهاية تبتعد $T$ عن $-E$، لأنّ البرنامج يُضعف القوّة بين نجمين قريبين جدًّا حتّى لا تكبر بلا حدّ، فلا تبقى متناسبة مع $1/r^2$ هناك. الوحدات: كتلة المجموعة وثابت الجاذبيّة $1$.}{fig:star}
+\try{لماذا لا يسخن كوب الشاي إذا خسر طاقة؟ جاذبيّته لنفسه لا تكاد توجد، فلا تنطبق عليه المعادلة \eqref{eq:vir}. يمسكه الكوب والأرض، لا وزن أجزائه بعضها لبعض.}
+
+\section{جدار من مجال}
+\given{مجال منتظم $B=1\ \mathrm T$ يملأ طبقة سُمكها $d$ وجهها عند $x=0$. بروتون زخمه $p$ يأتي من أيّ اتّجاه (الشكل \ref{fig:wall}).}
+\ask{أصغر $d$ لا يعبره أحد.}
+\sol نختار $A_y=Bx$، فيكون مجاله $B$ على امتداد $z$. لا يظهر $y$ في اللاغرانجيّ، فمن المعادلتين \eqref{eq:cyc} و\eqref{eq:P}
+\begin{equation}p_y+eBx=\text{const}.\label{eq:wall}\end{equation}
+وعند الوجه $x=0$. فالعمق الذي وصل إليه البروتون هو $x=(p_{y,0}-p_y)/eB$. والمجال لا يشتغل، فمقدار الزخم ثابت ويكون $-p\le p_y\le p$. أكبر فرق $2p$، فيكون
+\begin{equation}x\le d=\frac{2p}{eB}.\label{eq:d}\end{equation}
+ولبروتون زخمه $1\ \mathrm{GeV}/c$، وهو من الأشعّة الكونيّة، $d=6.7\ \mathrm m$.
+\fig{.45}{sketch4}{البروتون الذي يصل إلى أبعد عمق: يدخل على امتداد الجدار، ويدور نصف دائرة قطرها $d$. المجال نحو القارئ.}{fig:wall}
+\mean{$d$ هو قطر الدائرة التي يرسمها البروتون في المجال. لكنّنا لم نحسب أيّ دائرة: مقدار واحد محفوظ قال أين لا يصل أحد. والمهمّ هو الحاصل $Bd$. مجال الأرض أضعف ثلاثين ألف مرّة، لكنّه يمتدّ آلاف الكيلومترات.}
+\test{قوّة لورنتس على بروتونات من كلّ اتّجاه: يعبر بعضها كلّ جدار أقلّ من $6.67\ \mathrm m$، ولا يعبر شيء بعده.}
+\try{المجال غير منتظم، $B(x)$. الجواب: الشرط $e\int_0^d B\,\dd x=2p$. المهمّ هو المساحة تحت منحنى المجال.}
+
+\section{محرّك يمسك الإلكترون}
+\given{لوحان المسافة بينهما $d=2\ \mathrm{cm}$ وفرق الجهد $V_0=300\ \mathrm V$. إلكترون ساكن عند الأوّل. ومجال $B$ على امتداد اللوحين (الشكل \ref{fig:plates}).}
+\ask{أصغر $B$ لا يصل معه إلى اللوح الثاني.}
+\sol شحنة الإلكترون $-e$. الزمن لا يظهر فالطاقة محفوظة، و$y$ لا يظهر فالزخم القانونيّ محفوظ:
+\begin{equation}\tfrac12m(v_x^2+v_y^2)=e\,V(x),\qquad m\,v_y=e\,B\,x .\label{eq:hall}\end{equation}
+عند أبعد نقطة $v_x=0$. نضعها عند اللوح الثاني، $x=d$ و$V=V_0$:
+\begin{equation}\frac{eBd}{m}=\sqrt{\frac{2eV_0}{m}}\quad\Rightarrow\quad B_c=\frac1d\sqrt{\frac{2mV_0}{e}}=2.9\times10^{-3}\ \mathrm T .\label{eq:bc}\end{equation}
+ولا يتعلّق الجواب بشكل $V(x)$ بين اللوحين، لأنّنا استعملنا قيمته عند $d$ فقط.
+\fig{.3}{sketch5}{الإلكترون عند المجال الحرج: يلمس اللوح الثاني وسرعته كلّها على امتداده. المجال نحو القارئ.}{fig:plates}
+\mean{الطاقة تقول كم السرعة، والزخم القانونيّ يقول إلى أين. و$B_c$ يتناسب مع $\sqrt m$. أيون الزينون أثقل من الإلكترون $2.4\times10^5$ مرّة، فيحتاج إلى مجال أكبر نحو $500$ مرّة، أي $1.4\ \mathrm T$. فالمجال الصغير يمسك الإلكترونات ويترك الأيونات تخرج وتدفع المحطّة. هذا هو محرّك هول (\en{Hall thruster})، والإلكترونات المحبوسة فيه تدور وتصدم الغاز فتصنع أيونات جديدة.}
+\test{القوّتان الكهربائيّة والمغناطيسيّة على إلكترون واحد، وبحث عن أصغر مجال: $2.92\times10^{-3}\ \mathrm T$.}
+\try{نضاعف المسافة $d$ وفرق الجهد نفسه. الجواب: $B_c$ ينقص إلى النصف.}
+
+\section{كهرباء من المدار}
+\given{في عام 1996 مدّ مكّوك الفضاء سلكًا طوله $l=19.7\ \mathrm{km}$ إلى الأعلى \cite{stone1999}. السرعة $v=7.7\times10^3\ \mathrm{m/s}$، ونأخذ مركّبة مجال الأرض العموديّة على السلك وعلى السرعة $B=2.3\times10^{-5}\ \mathrm T$ (الشكل \ref{fig:wire}).}
+\ask{الجهد بين الطرفين، ومن يدفع ثمن الكهرباء.}
+\sol الإلكترونات تسير مع السلك، فقوّة لورنتس لكلّ وحدة شحنة $vB$ على امتداده. ونضرب في الطول:
+\begin{equation}V=v\,B\,l=3.5\times10^3\ \mathrm V .\label{eq:emf}\end{equation}
+وإذا مرّ التيّار $I$ فالمجال يدفع السلك عكس الحركة بالقوّة $F=IlB$. والقدرة التي تأخذها من المدار
+\begin{equation}F\,v=(I\,l\,B)\,v=(v\,B\,l)\,I=V\,I .\label{eq:pay}\end{equation}
+عند $I=0.5\ \mathrm A$ تكون $1.75\times10^3\ \mathrm W$. وطاقة المدار الدائريّ $E=-GMm/2r$، فيكون $\dot r=-2r^2VI/(GMm)$. ولمكّوك كتلته $10^5\ \mathrm{kg}$ ينزل نحو $14\ \mathrm m$ كلّ ساعة.
+\fig{.45}{sketch6}{السلك فوق المكّوك. المجال إلى داخل الورقة، والتيّار إلى الأعلى (الإلكترونات إلى الأسفل)، والقوّة عكس السرعة.}{fig:wire}
+\mean{القوّة المغناطيسيّة على كلّ شحنة عموديّة على سرعتها، فمجموع شغلها صفر. جزء منها يدفع الإلكترونات على امتداد السلك، وجزء يكبح السلك، والشغلان متساويان ومتعاكسان: هذا هو معنى المعادلة \eqref{eq:pay}. المجال ينقل الطاقة ولا يعطيها. وإذا دفعنا التيّار في الاتّجاه الآخر بألواح شمسيّة انعكست القوّة وارتفع المدار.}
+
+\textbf{التجربة.} قاس الفريق جهدًا أكبر من $3500\ \mathrm V$ وتيّارًا أكبر من $1\ \mathrm A$، قبل أن ينقطع السلك \cite{stone1999}.
+\test{القوّة على شحنات السلك، والمدار من قانون الجاذبيّة مع قوّة الكبح: $3.5\times10^3\ \mathrm V$، وخسارة المدار تساوي $VI$، والنزول $14\ \mathrm m$ في الساعة.}
+\try{محطّة كتلتها $4\times10^5\ \mathrm{kg}$ تنزل $100\ \mathrm m$ كلّ يوم بسبب الهواء. كم قدرة كهربائيّة ترفعها؟ الجواب من الصيغة نفسها نحو $2\times10^3\ \mathrm W$، إذا أهملنا الضياع.}
+
+\section{حلقة الذهب}
+\given{حلقة من الذهب متوسّط قطرها $0.825\ \mu\mathrm m$ \cite{webb1985}. للإلكترون طريقان من مدخلها إلى مخرجها.}
+\ask{مقدار زيادة المجال التي تعيد المقاومة كما كانت.}
+\sol من المحاضرة الثامنة، فعل كلّ طريق فيه $q\int\vec A\cdot\dd\vec l$. والفرق بين الطريقين تكامل على حلقة مغلقة، أي التدفّق $\Phi$ في داخلها. والذي يهمّ هو مقداره:
+\begin{equation}|S_1-S_2|=e\left|\oint\vec A\cdot\dd\vec l\right|=e\,\Phi .\end{equation}
+وطور الموجة هو الفعل على $\hbar$. فإذا زاد $e\Phi$ بمقدار $h$ زاد الطور $2\pi$ وعادت الموجتان كما كانتا:
+\begin{equation}\Delta\Phi=\frac he=4.1\times10^{-15}\ \mathrm{Wb},\qquad \Delta B=\frac{h/e}{\pi(D/2)^2}=7.7\times10^{-3}\ \mathrm T .\label{eq:ab}\end{equation}
+والمقيس $7.6\times10^{-3}\ \mathrm T$ عند $0.01\ \mathrm K$ \cite{webb1985}. الفرق أقلّ من $2\%$، وعرض السلك ($0.04\ \mu\mathrm m$) يجعل المساحة نفسها غير محدّدة بأكثر من ذلك.
+\fig{.5}{ring}{نصيب الموجة الذي يعبر حلقة مثاليّة مع التدفّق، من حلّ معادلة الموجة على نقاط. الشكل بين خطوتين يتعلّق بطول الحلقة وطول الموجة، لكنّه يعيد نفسه كلّ $h/e$ بالضبط.}{fig:ring}
+\mean{$\vec A$ نختاره نحن، والتحويل المعياريّ يغيّره في كلّ نقطة. لكنّ مجموعه على حلقة مغلقة لا يتغيّر: هو حقيقة نقيسها. والحلقة الأكبر تحسّ بمجال أصغر، لأنّ الخطوة تتناسب مع $1/D^2$. وبالحلقات الفائقة التوصيل نقيس مجال الدماغ، والخطوة فيها $h/2e$ لأنّ الإلكترونات تسير أزواجًا.}
+\test{موجة على حلقة من النقاط: الدور $1.000\,h/e$.}
+\try{قطر الحلقة $8.25\ \mu\mathrm m$. الجواب $\Delta B=7.7\times10^{-5}\ \mathrm T$، نحو ضعفي مجال الأرض.}
+
+\section*{عشرة تمارين قصيرة}
+\begin{enumerate}
+\item رائدان كتلتاهما $60$ و$90\ \mathrm{kg}$ يشدّ كلّ منهما حبلًا بينهما طوله $10\ \mathrm m$. أين يلتقيان؟ \emph{الجواب:} على بعد $6\ \mathrm m$ من الأخفّ.
+\item في المسألة 1، هل يتغيّر الجواب إذا ركض بدل أن يمشي؟ \emph{الجواب:} لا، السرعة لا تظهر في المعادلة \eqref{eq:cm}.
+\item كم دورة من الحركات يحتاج الجسم في المسألة 2 ليدور $180^\circ$ إذا كان الالتواء $180^\circ$؟ \emph{الجواب:} الدورة تعطي $108^\circ$، فنحتاج إلى $1.7$.
+\item ما زمن دورة المحطّة في المسألة 3؟ \emph{الجواب:} $2\pi\sqrt{R/g}=20\ \mathrm s$.
+\item أين يكون الوزن على السلّم نصف الوزن على الحافّة؟ \emph{الجواب:} عند $r=R/2$.
+\item نرمي الكرة إلى الأعلى بعيدًا عن الأرض. أين تكون بعد نصف دورة؟ \emph{الجواب:} وراءنا على بعد $4u/n$، بعكس إشارة $u$ في المعادلة \eqref{eq:cw}.
+\item ما زمن الاهتزاز في المسألة 5 بلا تخميد؟ \emph{الجواب:} $2\pi\sqrt{m/k}=6.3\ \mathrm s$.
+\item نجم خسر طاقة مقدارها $\varepsilon$. كم زادت طاقة حركته، وكم تغيّرت طاقة وضعه؟ \emph{الجواب:} $+\varepsilon$ و$-2\varepsilon$.
+\item ما سُمك الجدار إذا كان المجال $5\ \mathrm T$؟ \emph{الجواب:} $1.3\ \mathrm m$.
+\item ما الجهد على سلك طوله $1\ \mathrm{km}$ في المدار نفسه؟ \emph{الجواب:} نحو $180\ \mathrm V$.
+\end{enumerate}
+
+\section*{حسابنا وحساب الحاسوب}
+\begin{center}\small\begin{tabular}{@{}rllll@{}}\toprule & & الصيغة & حسابنا & البرنامج\\\midrule
+1 & رجوع الكبسولة & $ms/(M+m)$ & $0.80\ \mathrm m$ & $0.80\ \mathrm m$\\
+2 & الاستدارة في دورة & $72^\circ-18^\circ$ & $54^\circ$ & $54.0^\circ$\\
+3 & شغل الصعود & $\tfrac12mgR$ & $4.0\times10^4\ \mathrm J$ & $4.0\times10^4\ \mathrm J$\\
+4 & عودة الكرة & $2\pi/n$ & $92.4\ \mathrm{min}$ & $92.4\ \mathrm{min}$\\
+5 & التخميد الحرج & $2\sqrt{mk}$ & $2.0\times10^4\ \mathrm{kg/s}$ & $2.0\times10^4\ \mathrm{kg/s}$\\
+6 & النجوم & $2T/|\sum\vec r\cdot\vec F|$ & $1$ & $1.01$\\
+7 & سُمك الجدار & $2p/eB$ & $6.67\ \mathrm m$ & $6.67\ \mathrm m$\\
+8 & مجال المحرّك & $\sqrt{2mV_0/e}\,/d$ & $2.9\times10^{-3}\ \mathrm T$ & $2.9\times10^{-3}\ \mathrm T$\\
+9 & قدرة السلك & $VI$ & $1.75\times10^3\ \mathrm W$ & $1.75\times10^3\ \mathrm W$\\
+10 & خطوة التدفّق & $h/e$ & $1$ & $1.000$\\\bottomrule
+\end{tabular}\end{center}
+
+\section*{تشغيل البرامج}
+\en{\texttt{python run\_all.py out}} يعيد كلّ الأرقام والأشكال وهذا الملفّ من البداية. والاختبارات العشرة كلّها في الملفّ \en{\texttt{sim/station.py}}، وكلّ اختبار قطعة مستقلّة فيها أعداد المسألة في أوّلها.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+فعل & \en{action} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+طاقة الحركة & \en{kinetic energy} & الخطيب\\
+طاقة الوضع & \en{potential energy} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+شغل & \en{work} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ثابت بلانك & \en{Planck constant} & المعجم الكهرتقنيّ الدوليّ\\
+مسار & \en{path} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+متّجه & \en{vector} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+تسارع & \en{acceleration} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+قطع ناقص & \en{ellipse} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+قيد & \en{constraint} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الزخم الزاويّ & \en{angular momentum} & ألكسو، رياضيّات؛ العراق، رياضيّات\\
+طاقة الوضع الفعّالة & \en{effective potential energy} & قريب منه: كُمون فعَّال (دمشق، فيزياء)\\
+تناظر & \en{symmetry} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+دالّة الطاقة & \en{energy function} & من الأبحاث\\
+التخميد & \en{damping} & الخطيب؛ دمشق، كيمياء\\
+التخميد الحرج & \en{critical damping} & الخطيب؛ العلم والتكنولوجيا، ج 1\\
+حرارة & \en{heat} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+قمر صناعيّ & \en{satellite} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+مدار & \en{orbit} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الاندماج النوويّ & \en{nuclear fusion} & دمشق، فيزياء؛ الخطيب\\
+قوّة لورنتس & \en{Lorentz force} & من الأبحاث\\
+الجهد المتّجه & \en{vector potential} & قريب منه: جهد متّجهيّ (الخطيب)\\
+المجال المغناطيسيّ & \en{magnetic field} & المعجم الكهرتقنيّ الدوليّ؛ ألكسو، كيمياء\\
+الزخم القانونيّ & \en{canonical momentum} & من الأبحاث\\
+الأشعّة الكونيّة & \en{cosmic rays} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مركز الكتلة & \en{centre of mass} & ألكسو، رياضيّات؛ الخطيب\\
+محطّة فضائيّة & \en{space station} & الخطيب\\
+رائد فضاء & \en{astronaut} & الخطيب؛ العلم والتكنولوجيا، ج 1\\
+مخمّد & \en{damper} & الخطيب؛ العلم والتكنولوجيا، ج 1\\
+بروتون & \en{proton} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+إلكترون & \en{electron} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+أيون & \en{ion} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الزينون & \en{xenon} & دمشق، فيزياء؛ دمشق، موادّ\\
+محرّك هول & \en{Hall thruster} & من الأبحاث\\
+تيّار & \en{current} & دمشق، فيزياء؛ دمشق، موادّ\\
+مكّوك الفضاء & \en{space shuttle} & الخطيب\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979؛ «دمشق، كيمياء» هو معجم مصطلحات الكيمياء، مجمع اللغة العربيّة بدمشق، 2014؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{stone1999} N. H. Stone, W. J. Raitt, K. H. Wright, \emph{The TSS-1R electrodynamic tether experiment: scientific and technological results}, Adv. Space Res. \textbf{24}, 1037 (1999).
+\bibitem{webb1985} R. A. Webb, S. Washburn, C. P. Umbach, R. B. Laibowitz, \emph{Observation of $h/e$ Aharonov-Bohm oscillations in normal-metal rings}, \href{https://doi.org/10.1103/PhysRevLett.54.2696}{Phys. Rev. Lett. \textbf{54}, 2696 (1985)}.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002).
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976).
+\bibitem{taylor} J. R. Taylor, \emph{Classical Mechanics}, University Science Books (2005).
+\end{thebibliography}\end{english}\endgroup
+\end{document}
