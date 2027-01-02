@@ -1,0 +1,315 @@
+% notes.tex: written notes of Lecture 15 of analytical mechanics (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/chain.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، المحاضرة 15}}\fancyhead[L]{\small\textarabic{من النوابض إلى الموجة}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries من النوابض إلى الموجة}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، المحاضرة 15: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+صفّ من الكرات، بين كلّ كرة وجارتها نابض. نهزّ الأولى ثلاث مرّات في الثانية فتصل الموجة إلى آخر الصفّ. ونهزّها ثماني مرّات فلا يصل شيء. \textbf{السؤال: لم ينكسر نابض ولا يوجد احتكاك، فمن الذي أوقف الموجة؟} الجواب \textbf{سقف} للتردّد، تحدّده كتلة الكرة وقساوة النابض. ولكلّ بلّورة سقف مثله. وفي هذه المحاضرة نحسب سقف بلّورة من قياسات على غاز، ثمّ نقارنه بما رأته النيوترونات.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.7cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{4.0cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & كيف تتحرّك كرة بين جارتين؟ & نحو متوسّطهما، وفي الموجة لا ترى إلّا نفسها (المبرهنة \ref{thm:one}) & ما تردّد كلّ موجة؟\\
+2 & أيّ تردّد يمرّ؟ & علاقة التشتّت، ولها سقف (المبرهنتان \ref{thm:disp} و\ref{thm:decay}) & بأيّ سرعة تسير؟\\
+3 & كم سرعة الصوت؟ & سرعتان: للقمم وللنبضة (المبرهنة \ref{thm:group}) & وإذا لم نر الكرات؟\\
+4 & كيف نصف حبلًا أملس؟ & مجال وكثافة لاغرانج (المبرهنة \ref{thm:field}) & هل نرى السقف في الطبيعة؟\\
+5 & ما سقف بلّورة؟ & الأرغون من غازه، والفرق نحو أربعة في المئة (المبرهنة \ref{thm:layer}) & هل نصنع الصمت بأيدينا؟\\
+6 & من أين الفجوة؟ & موجة واحدة لها تردّدان (المبرهنة \ref{thm:gap}) & وإذا كانت الأرض نفسها تدور؟ (المحاضرة 16)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: معادلة أويلر ولاغرانج (المحاضرة الثالثة)، والفعل المستقرّ (الثانية)، والأنماط الطبيعيّة والضربات (الثانية عشرة). في كلّ ما يأتي $m$ كتلة الكرة، و$k$ قساوة النابض، و$a$ المسافة بين كرتين ساكنتين، و$t$ الزمن.
+
+\section{الخطوة الأولى: كرة وجارتاها}
+\want{معادلة كرة واحدة من الصفّ.}
+\fig{.62}{sketch1}{ثلاث كرات من الصفّ. الخطوط المتقطّعة أماكن السكون، والمسافة بينها $a$. والإزاحة $u_n$ بُعد الكرة رقم $n$ عن مكان سكونها.}{fig:row}
+نرقّم الكرات، ونسمّي $u_n(t)$ \textbf{إزاحة} الكرة رقم $n$ عن مكان سكونها (الشكل \ref{fig:row}). هذه إحداثيّات معمّمة، واحدة لكلّ كرة. وطاقة النابض تتبع تمدّده وحده، وهو فرق الإزاحتين. فدالّة لاغرانج
+\begin{equation}L=T-U=\sum_n\tfrac12m\,\dot u_n^2-\sum_n\tfrac12k\,(u_{n+1}-u_n)^2 .\label{eq:L}\end{equation}
+الإزاحة $u_n$ تظهر في نابضين فقط. فمعادلة أويلر ولاغرانج لها
+\begin{equation}m\ddot u_n=k(u_{n+1}-u_n)-k(u_n-u_{n-1})=2k\left(\frac{u_{n+1}+u_{n-1}}2-u_n\right).\label{eq:motion}\end{equation}
+\mean{على اليسار الكتلة في التسارع. وعلى اليمين شدّ الجارة اليمنى ناقص شدّ الجارة اليسرى. والصورة الثانية تقول الشيء نفسه بجملة واحدة: \textbf{كلّ كرة تُشدّ نحو متوسّط جارتيها.} إذا كانت عند المتوسّط فلا قوّة، ولو كانت النوابض ممدودة.}
+\textbf{اختبار.} إذا أزحنا الصفّ كلّه بالمقدار نفسه كان الطرف الأيمن صفرًا: لا نابض يتمدّد. هذا تناظر الإزاحة، ومنه حفظ الزخم (المحاضرة السادسة).
+
+معادلة لكلّ كرة، وهي مرتبطة بجارتيها. لكنّ الصفّ متشابه: كلّ كرة ترى ما تراه غيرها. فنبحث عن حركة تفعل فيها كلّ كرة ما فعلته جارتها، متأخّرة عنها بزاوية ثابتة $\varphi$:
+\begin{equation}u_n(t)=A\cos(\omega t-\varphi n).\label{eq:wave}\end{equation}
+$A$ السعة، و$\omega$ التردّد الزاويّ، و$\varphi$ \textbf{خطوة الطور} (\en{phase step}): فرق الطور بين كرة وجارتها. وعدد الكرات في الموجة الواحدة $2\pi/\varphi$.
+\begin{thm}[كلّ كرة لا ترى إلّا نفسها]\label{thm:one}
+في الحركة \eqref{eq:wave} متوسّط الجارتين هو الكرة نفسها في $\cos\varphi$، عند كلّ لحظة:
+\begin{equation}\frac{u_{n+1}+u_{n-1}}2=u_n\cos\varphi ,\qquad\text{\textarabic{فتصير \eqref{eq:motion}}}\qquad \ddot u_n=-\frac{2k}m(1-\cos\varphi)\,u_n .\label{eq:self}\end{equation}
+\end{thm}
+\begin{proof}
+نضع $\alpha=\omega t-\varphi n$. فمجموع الجارتين $A\cos(\alpha-\varphi)+A\cos(\alpha+\varphi)=2A\cos\alpha\cos\varphi$.
+\end{proof}
+\fig{.42}{sketch2}{برهان بالرسم. ثلاثة عقارب طولها واحد، بين كلّ اثنين زاوية $\varphi$. منتصف الوتر بين الطرفين يقع على العقرب الأوسط، وبُعده عن المركز $A\cos\varphi$. والإزاحة ظلّ كلّ عقرب على محور ثابت.}{fig:hands}
+\mean{مليار معادلة مرتبطة صارت معادلة واحدة: قانون نابض واحد. والسبب هو التناظر: الصفّ لا يتغيّر إذا انتقلنا كرة واحدة، فأنماطه الطبيعيّة تأخذ طورًا ثابتًا مع كلّ انتقال. هذه صورة بسيطة من مبرهنة بلوخ (\en{Bloch's theorem}) في الموادّ الصلبة.}
+\nextstep{قانون النابض الواحد يعطي التردّد مباشرة.}
+
+\section{الخطوة الثانية: السقف}
+\want{تردّد كلّ موجة.}
+نسمّي $\omega_0=\sqrt{k/m}$، وهو تردّد كرة واحدة على نابض واحد.
+\begin{thm}[علاقة التشتّت]\label{thm:disp}
+الموجة \eqref{eq:wave} حلّ للمعادلة \eqref{eq:motion} إذا وفقط إذا كان
+\begin{equation}\omega=2\omega_0\left|\sin\frac\varphi2\right| .\label{eq:disp}\end{equation}
+فأكبر تردّد يمرّ في الصفّ هو $2\omega_0$، وعنده $\varphi=\pi$.
+\end{thm}
+\begin{proof}
+من \eqref{eq:self} $\omega^2=2\omega_0^2(1-\cos\varphi)=4\omega_0^2\sin^2(\varphi/2)$.
+\end{proof}
+هذه \textbf{علاقة التشتّت} (\en{dispersion relation})، وهي في الشكل \en{\ref{fig:disp}a}. ونقرؤها من اليسار إلى اليمين. خطوة صغيرة: الجارات تتحرّك معًا تقريبًا، والنوابض شبه نائمة، فالتردّد منخفض. وعند $\varphi=0$ يتحرّك الصفّ كلّه قطعة واحدة، فالتردّد صفر. خطوة أكبر: النوابض تعمل أكثر. وعند نصف دورة كلّ كرة عكس جارتيها، وكلّ نابض يُشدّ من طرفيه معًا.
+\mean{لا ترتيب يشدّ النوابض أكثر من ترتيب الجارات المتعاكسة، فلا قوّة أكبر لكلّ سنتيمتر من الإزاحة، فلا تردّد أعلى. هذا هو \textbf{السقف}.}
+لكراتنا $m=100\ \mathrm g$ و$k=40\ \mathrm{N/m}$:
+\begin{equation}\frac{2\omega_0}{2\pi}=\frac1\pi\sqrt{\frac km}=6.4\ \mathrm{s^{-1}} .\label{eq:ceil}\end{equation}
+فالثلاث تمرّ، والثمانية لا تمرّ.
+\fig{.5}{dispersion}{(a) علاقة التشتّت. النقاط من البرنامج: نهزّ طرف الصفّ بتردّد معلوم ونقيس $\varphi$. الخطّ المعادلة \eqref{eq:disp}، والمنقّط $\omega=\omega_0\varphi$، والمتقطّع السقف. (b) فوق السقف: حركة كلّ كرة على حركة التي قبلها. الخطّ المعادلة \eqref{eq:kappa}.}{fig:disp}
+\subsection{ماذا يحدث فوق السقف؟}
+\begin{thm}[موجة تموت بلا احتكاك]\label{thm:decay}
+إذا هززنا طرف صفّ طويل بتردّد $\omega>2\omega_0$ كانت الحركة بعد أن تستقرّ
+\begin{equation}u_n=A\,(-1)^n\,\ee^{-\kappa n}\cos\omega t,\qquad \cosh\frac\kappa2=\frac{\omega}{2\omega_0} .\label{eq:kappa}\end{equation}
+ولا تنتقل في الصفّ طاقة في المتوسّط.
+\end{thm}
+\begin{proof}
+متوسّط الجارتين هنا $-u_n\cosh\kappa$. فتعطي \eqref{eq:motion} $\omega^2=2\omega_0^2(1+\cosh\kappa)=4\omega_0^2\cosh^2(\kappa/2)$. والحلّ الآخر يكبر مع $n$ فنتركه. والقدرة التي يعطيها نابض للكرة $n+1$ هي $-k(u_{n+1}-u_n)\,\dot u_{n+1}$، وهي تتناسب مع $\cos\omega t\sin\omega t$، ومتوسّطها صفر.
+\end{proof}
+\mean{الجارات متعاكسة والنوابض في أقصى شدّها. لكنّ اليد تهزّ أسرع من أن تلحق الكتلة، فتتحرّك كلّ كرة أقلّ من التي قبلها. والطاقة لا تضيع: تدخل الصفّ في جزء من الدورة، وترجع إلى اليد في الجزء التالي. هذا انعكاس كامل، وليس احتكاكًا.}
+عند ثماني هزّات في الثانية $\ee^{-\kappa}=0.25$. كلّ كرة ربع ما قبلها، وبعد خمس كرات يبقى جزء من ألف. والبرنامج يعطي $0.249$، والشكل \en{\ref{fig:disp}b} يقارن أربعة تردّدات.
+\subsection{صفّ قصير}
+إذا ثبّتنا الطرفين، $u_0=u_{N+1}=0$، بقيت الموجات الواقفة $u_n=A\sin(\varphi n)\cos\omega t$ التي تنتهي عند الصفر: $\varphi(N+1)=p\pi$. فللصفّ الذي فيه $N$ كرة $N$ نغمة:
+\begin{equation}\omega_p=2\omega_0\sin\frac{p\pi}{2(N+1)},\qquad p=1,2,\dots,N .\label{eq:finite}\end{equation}
+وهذه هي الأنماط الطبيعيّة في المحاضرة الثانية عشرة. لكرتين تعطي $\omega_0$ و$\sqrt3\,\omega_0$، كما وجدنا هناك.
+\subsection{خطوة أكبر من نصف دورة}
+الكرات لا ترى إلّا الفرق بين جارة وجارتها. فخطوة $\varphi+2\pi$ تعطي حركة الكرات نفسها تمامًا. وخطوة ثلاثة أرباع دورة إلى الأمام هي ربع دورة إلى الخلف. لذلك يكفي
+\begin{equation}-\pi<\varphi\le\pi .\label{eq:zone}\end{equation}
+هذا المدى اسمه \textbf{منطقة بريلوان} (\en{Brillouin zone}) \cite{brillouin1946}. والإشارة السالبة موجة تسير إلى اليسار. ونرى الشيء نفسه في الأفلام: تدور العجلة إلى الأمام ونراها ترجع، لأنّ الكاميرا تلتقط صورًا متقطّعة في الزمن، كما أنّ الكرات متقطّعة في المكان.
+\nextstep{عرفنا أيّ تردّد يمرّ. فبأيّ سرعة؟}
+
+\section{الخطوة الثالثة: سرعتان}
+\want{سرعة الصوت في الصفّ.}
+\subsection{الموجات الطويلة}
+إذا كانت الموجة أطول كثيرًا من $a$ كانت $\varphi$ صغيرة، فيصير الجيب خطًّا مستقيمًا: $\omega\approx\omega_0\varphi$. القمّة تقطع كرة واحدة، أي المسافة $a$، في زمن $\varphi/\omega$. فسرعتها
+\begin{equation}c=a\,\omega_0=a\sqrt{\frac km} ,\label{eq:c}\end{equation}
+وهي واحدة لكلّ الموجات الطويلة. ومثلها الهواء: النغمات كلّها تسير بسرعة واحدة، فيصل اللحن مرتّبًا إلى آخر القاعة.
+\subsection{النبضة}
+قرب السقف ينحني المنحنى. فنرسل نبضة قصيرة، وننظر إليها. نرى حركتين: القمم تجري داخل النبضة، والنبضة كلّها أبطأ. فللقمم \textbf{سرعة الطور} (\en{phase velocity}) $v_p=a\,\omega/\varphi$، وللنبضة \textbf{سرعة المجموعة} (\en{group velocity}) $v_g$.
+\begin{thm}[سرعة المجموعة ميل المنحنى]\label{thm:group}
+نبضة خطواتها قريبة من $\varphi$ تسير بالسرعة
+\begin{equation}v_g=a\,\frac{\dd\omega}{\dd\varphi}=c\cos\frac\varphi2 .\label{eq:vg}\end{equation}
+وبهذه السرعة نفسها تسير الطاقة.
+\end{thm}
+\begin{proof}
+نجمع موجات خطواتها $\varphi+\epsilon$ و$\epsilon$ صغيرة: $\sum_\epsilon g(\epsilon)\cos\big((\varphi+\epsilon)n-\omega(\varphi+\epsilon)t\big)$. ونكتب $\omega(\varphi+\epsilon)\approx\omega+\epsilon\,\omega'$ مع $\omega'=\dd\omega/\dd\varphi$. فيخرج $\cos(\varphi n-\omega t)$ في غلاف يتبع $n-\omega't$ وحده. الغلاف يقطع $\omega'$ كرة في الثانية، أي $a\,\omega'$. ومن \eqref{eq:disp} $\omega'=\omega_0\cos(\varphi/2)$.
+
+الطاقة: متوسّط قدرة النابض $\langle-k(u_{n+1}-u_n)\dot u_{n+1}\rangle=\frac12kA^2\omega\sin\varphi$. ومتوسّط طاقة كرة ونابضها $\frac12m\omega^2A^2$. والنسبة بينهما $\omega_0^2\sin\varphi/\omega=\omega_0\cos(\varphi/2)$ كرة في الثانية، وهو $\omega'$.
+\end{proof}
+\mean{إذا جمعنا نغمتين متقاربتين رأينا ضربات. غلاف الضربات يتردّد بفرق التردّدين، وطوله من فرق الخطوتين. فسرعته النسبة بين الفرقين، وهي ميل المنحنى. \textbf{وعند السقف الميل صفر:} الكرات تهتزّ بكلّ قوّتها، ولا تذهب الطاقة إلى مكان.}
+ثلاث نبضات في البرنامج تسير بسرعة $0.98$ و$0.71$ و$0.16$ من $c$. والمعادلة \eqref{eq:vg} تعطي القيم نفسها، إلّا الأولى فتعطي $0.99$: هي نبضة قصيرة فيها خطوات كثيرة (الشكل \en{\ref{fig:speeds}a}).
+\subsection{ضربة مطرقة}
+\fig{.5}{speeds}{(a) سرعة المجموعة $v_g$ وسرعة الطور $v_p$. النقاط والمربّعات من البرنامج، والخطّان من \eqref{eq:disp}. (b) سرعة كلّ كرة بعد خمس ثوانٍ من ضربة على الكرة رقم صفر. الخطّ المتقطّع أين تصل إشارة سرعتها $c$.}{fig:speeds}
+نضرب كرة واحدة. في الضربة كلّ التردّدات معًا. الموجات الطويلة أسرع فتصل أوّلًا، ثمّ الأقصر فالأقصر (الشكل \en{\ref{fig:speeds}b}). الضربة تفرّقت في الطريق، ومن هنا اسم \textbf{التشتّت} (\en{dispersion}). والاسم العربيّ واحد مع تشتّت الجسيمات في المحاضرة الحادية عشرة (\en{scattering})، والمعنى مختلف: هناك تتغيّر الاتّجاهات، وهنا تختلف السرعات. بعد خمس ثوانٍ وصلت المقدّمة إلى الكرة 101، والسرعة $c$ تعطي 100.
+\nextstep{الموجات الطويلة لا ترى الكرات. فلنكتب الميكانيكا بلا كرات.}
+
+\section{الخطوة الرابعة: المجال}
+\want{ميكانيكا حبل لا نرى فيه كرات.}
+\subsection{من الجمع إلى التكامل}
+حبل من المطّاط طوله $\ell$ وكتلته $M$. نقسّمه إلى $N$ كرة، ثمّ نزيد $N$ وكتلته ثابتة وقساوته ثابتة. فكتلة المتر $\rho=m/a$ ثابتة. وكذلك \textbf{المرونة} $Y=ka$، وهي القوّة التي تضاعف الطول: لأنّ نصف النابض أقسى مرّتين. ونستبدل برقم الكرة مكانها: $u_n(t)\to u(x,t)$ حيث $x=na$. هذا \textbf{مجال} (\en{field}): عدد عند كلّ مكان وكلّ لحظة.
+
+\textbf{تنبيه.} $x$ هنا ليست مجهولًا، بل عنوان، مثل رقم البيت. المجهول هو $u$. المجال إحداثيّ معمّم عند كلّ عنوان.
+
+نكتب \eqref{eq:L} بهذه الحروف، ونستعمل $\frac{u_{n+1}-u_n}{a}\to\frac{\partial u}{\partial x}$:
+\begin{equation}L=\sum_na\left[\tfrac12\rho\,\dot u_n^2-\tfrac12Y\left(\frac{u_{n+1}-u_n}a\right)^2\right]\ \longrightarrow\ L=\int_0^\ell\mathcal L\,\dd x,\qquad \mathcal L=\tfrac12\rho\left(\frac{\partial u}{\partial t}\right)^2-\tfrac12Y\left(\frac{\partial u}{\partial x}\right)^2 .\label{eq:density}\end{equation}
+$\mathcal L$ \textbf{كثافة اللاغرانجيّ} (\en{Lagrangian density}): طاقة الحركة ناقص طاقة التمدّد في كلّ متر.
+\begin{thm}[معادلة المجال]\label{thm:field}
+الفعل $S=\int\dd t\int_0^\ell\mathcal L\,\dd x$ مستقرّ عند كلّ تغيير $\eta(x,t)$ ينعدم على الأطراف وعند البداية والنهاية، إذا وفقط إذا كان
+\begin{equation}\frac{\partial}{\partial t}\frac{\partial\mathcal L}{\partial(\partial_tu)}+\frac{\partial}{\partial x}\frac{\partial\mathcal L}{\partial(\partial_xu)}=\frac{\partial\mathcal L}{\partial u} ,\label{eq:ELfield}\end{equation}
+وللكثافة \eqref{eq:density}
+\begin{equation}\frac{\partial^2u}{\partial t^2}=c^2\,\frac{\partial^2u}{\partial x^2},\qquad c=\sqrt{\frac Y\rho} .\label{eq:waveq}\end{equation}
+\end{thm}
+\begin{proof}
+نضع $u+\varepsilon\eta$ ونأخذ الحدّ الأوّل في $\varepsilon$:
+\[\delta S=\varepsilon\int\!\!\int\left[\frac{\partial\mathcal L}{\partial u}\,\eta+\frac{\partial\mathcal L}{\partial(\partial_tu)}\,\partial_t\eta+\frac{\partial\mathcal L}{\partial(\partial_xu)}\,\partial_x\eta\right]\dd x\,\dd t .\]
+نكامل بالتجزئة، الحدّ الثاني في الزمن والثالث في المكان، وحدود الأطراف تنعدم. فيبقى $\eta$ في قوس واحد. وهو صفر لكلّ $\eta$ إذا وفقط إذا كان القوس صفرًا عند كلّ $x$ و$t$، وهي التمهيديّة الأساسيّة من المحاضرة الأولى. ثمّ $\partial\mathcal L/\partial(\partial_tu)=\rho\,\partial_tu$ و$\partial\mathcal L/\partial(\partial_xu)=-Y\,\partial_xu$.
+\end{proof}
+\mean{هذه \textbf{معادلة الموجة} (\en{wave equation}). على اليسار تسارع النقطة. وعلى اليمين \textbf{الانحناء}، وهو بُعد النقطة عن متوسّط ما حولها: $\frac{u(x+b)+u(x-b)}2-u(x)\approx\frac{b^2}2\,\partial_x^2u$. فالمعنى هو \eqref{eq:motion} نفسه: كلّ نقطة تُشدّ نحو المتوسّط. والسرعة جذر المرونة على كتلة المتر: القساوة تسرّع، والكتلة تبطئ.}
+وحلّها العامّ $u=f(x-ct)+g(x+ct)$: أيّ شكل يسير كما هو، يمينًا أو يسارًا. لا تشتّت هنا.
+\subsection{اختبار}
+\fig{.5}{rope}{(a) الحبل بعد أن سار الشكل $0.4\,\ell$. الخطّ العريض حلّ معادلة الموجة. (b) أكبر فرق بين الكرات والحلّ. الخطّ المتقطّع $\propto N^{-2}$.}{fig:rope}
+حبل طوله متر، وكتلته نصف كيلوغرام، ومرونته $200\ \mathrm N$: $c=20\ \mathrm{m/s}$. نبدأ بالشكل نفسه ونحرّك الكرات بقانون نيوتن. عشر كرات لا تشبه الحلّ. وعند $320$ الفرق أربعة في الألف (الشكل \ref{fig:rope}). ولماذا $N^{-2}$؟ من \eqref{eq:disp} لموجة طويلة
+\begin{equation}v_p=c\left(1-\frac{\varphi^2}{24}+\dots\right),\label{eq:corr}\end{equation}
+و$\varphi\propto1/N$ حين يثبت طول الموجة.
+\subsection{ماذا خسرنا؟}
+خسرنا السقف. في \eqref{eq:waveq} $\omega=cq$ لكلّ $q$، حيث $q=\varphi/a$ \textbf{العدد الموجيّ}. الحبل الأملس يقبل كلّ تردّد.
+\mean{السقف علامة: إذا رأيناه في مادّة عرفنا أنّها من حبّات، وعرفنا المسافة بينها. والوصف الأملس صحيح ما دامت الموجة أطول كثيرًا من الحبّة.}
+وهذه الخطوة أكبر من الحبل. كلّ نظريّة للمجال تبدأ هكذا: كثافة $\mathcal L$، ثمّ \eqref{eq:ELfield}. وبها نكتب لاغرانجيّ الضوء في المحاضرة الثلاثين.
+\nextstep{هل نرى هذا السقف في الطبيعة؟}
+
+\section{الخطوة الخامسة: البلّورة}
+\want{سقف بلّورة حقيقيّة.}
+\subsection{طبقة ككرة}
+الأرغون غاز في الهواء حولنا. إذا برد تجمّد، وصفّت ذرّاته نفسها في مكعّبات، ذرّة عند كلّ ركن وذرّة في وسط كلّ وجه. ضلع المكعّب $5.30\times10^{-10}\ \mathrm m$ \cite{peterson1966}. موجة عموديّة على الطبقات تحرّك كلّ طبقة قطعة واحدة، فالبلّورة صفّ من الكرات والنوابض.
+\fig{.5}{sketch3}{طبقات الأرغون من الجانب، في اتّجاه ضلع المكعّب. الأزرق والأخضر طبقتان متتاليتان، والبنفسجيّ روابط إلى أقرب الذرّات. $\theta$ الزاوية بين الرابطة واتّجاه الموجة. $L$ حركة على طول الموجة، و$T$ حركة إلى الجانب.}{fig:fcc}
+\begin{thm}[قساوة بين طبقتين]\label{thm:layer}
+إذا ربطنا كلّ ذرّة بأقرب جاراتها بنوابض قساوتها $k$، فالنابض الواحد يعطي للحركة في اتّجاه $\hat e$ القساوة $k\cos^2\theta_e$، حيث $\theta_e$ الزاوية بين النابض و$\hat e$. فيكون لكلّ ذرّة من طبقة إلى طبقة
+\begin{center}\begin{tabular}{@{}l>{\raggedleft\arraybackslash}p{4.6cm}cccc@{}}\toprule
+& الاتّجاه & \textarabic{روابط} & $K_L$ & $K_T$ & $\omega_L/\omega_T$\\\midrule
+(a) & ضلع المكعّب، $[100]$ & 4 & $2k$ & $k$ & $\sqrt2$\\
+(b) & قطر المكعّب، $[111]$ & 3 & $2k$ & $\frac12k$ & $2$\\\bottomrule
+\end{tabular}\end{center}
+والتردّد الأعلى $2\sqrt{K/m}$.
+\end{thm}
+\begin{proof}
+إزاحة صغيرة $\delta$ في اتّجاه $\hat e$ تمدّ النابض $\delta\cos\theta_e$، والقوّة في اتّجاه $\hat e$ هي $k\,\delta\cos^2\theta_e$. في $[100]$ الروابط الأربع على $(1,\pm1,0)/\sqrt2$ و$(1,0,\pm1)/\sqrt2$: $K_L=4k\cdot\frac12$، وللحركة على $y$ اثنتان فقط: $K_T=2k\cdot\frac12$. في $[111]$ لكلّ رابطة $\cos^2\theta_L=\frac23$، فيبقى للجانبين $\frac13$ بالتساوي: $K_L=3k\cdot\frac23$ و$K_T=3k\cdot\frac16$.
+\end{proof}
+\mean{النوابض نفسها، لكنّ زاويتها تجعلها ألين إلى الجانب. والمبرهنة تتوقّع ثلاثة أشياء قبل أيّ قياس: النسبة $\sqrt2$ في الاتّجاه الأوّل، والنسبة $2$ في الثاني، والسقف الطوليّ واحد في الاتّجاهين. والقياس: $1.40$ و$2.1$، والسقفان $2.0\times10^{12}$ هزّة في الثانية في الحالتين.}
+\subsection{من يسمع هذا التردّد؟}
+كلّ نمط مهتزّ مستقلّ. وفي ميكانيكا الكمّ طاقة المهتزّ حصص، كلّ حصّة $\hbar\omega$. وحصّة اهتزاز البلّورة اسمها \textbf{الفونون} (\en{phonon}). يدخل النيوترون البلّورة فيعطيها فونونًا، ويخرج أبطأ:
+\begin{equation}E-E'=\hbar\omega,\qquad \mathbf p-\mathbf p'=\hbar\mathbf q ,\label{eq:neutron}\end{equation}
+والزخم معلوم إلى مضاعفات $2\pi\hbar/a$ على اتّجاه الموجة، لأنّ $\varphi=qa$ و$\varphi+2\pi$ خطوة واحدة. نقيس ما خسره من طاقته فنعرف $\omega$، وما تغيّر من زخمه فنعرف $\varphi$. فونون السقف في الأرغون طاقته $8\times10^{-3}$ إلكترون فولت، من رتبة طاقة النيوترون الحراريّ، فالخسارة واضحة. بهذه الطريقة نال بروكهاوس جائزة نوبل سنة 1994 \cite{brockhouse1995}.
+\subsection{قساوة من غاز}
+كم $k$ بين ذرّتي أرغون؟ سنة 1949 قاس ميخلز وزملاؤه في أمستردام كيف ينضغط غاز الأرغون \cite{michels1949}. ومن انحرافه عن قانون الغاز المثاليّ نعرف طاقة ذرّتين بينهما مسافة $r$:
+\begin{equation}U(r)=4\varepsilon\left[\left(\frac\sigma r\right)^{12}-\left(\frac\sigma r\right)^6\right],\qquad \frac{\varepsilon}{k_B}=119.8\ \mathrm K,\quad \sigma=3.405\times10^{-10}\ \mathrm m .\label{eq:LJ}\end{equation}
+اسمها طاقة لينارد وجونز (\en{Lennard-Jones}). والنابض هو انحناء المنحنى عند مسافة البلّورة: $k=U''(r)=1.2\ \mathrm{N/m}$. ومن المبرهنة \ref{thm:layer} السقف $\frac1{2\pi}\sqrt{8k/m}=2.0\times10^{12}\ \mathrm{s^{-1}}$.
+
+والبرنامج لا يقف عند أقرب الجارات. يزيح ذرّات البلّورة كموجة، ويجمع قوى \eqref{eq:LJ} من كلّ الذرّات القريبة، ويقرأ التردّد. ولا نعدّل أيّ رقم.
+\fig{.5}{argon}{فروع الأرغون-36. (a) في اتّجاه ضلع المكعّب. (b) في اتّجاه قطره. النقاط قياسات النيوترونات عند عشر درجات كلفن \cite{fujii1974}، الدوائر للحركة على طول الموجة والمربّعات للحركة إلى الجانب. الخطوط الملوّنة من الغاز بلا تعديل، والمنقّطة جيب واحد \eqref{eq:disp} على النقاط.}{fig:argon}
+الفرق بين القياس والحساب من ثلاثة إلى خمسة في المئة في الفروع الأربعة، والقياس أعلى (الشكل \ref{fig:argon}).
+\mean{ضغطنا غازًا في أنبوب، فعرفنا أعلى نغمة في بلّورة لم نلمسها. والفرق الباقي له أسباب معروفة: طاقة ذرّتين ليست \eqref{eq:LJ} تمامًا، والذرّات تهتزّ حتّى عند الصفر المطلق.}
+ومن الميل في أوّل المنحنى سرعة الصوت في الأرغون المتجمّد: $c=\pi a f_{\max}=1.65\times10^3\ \mathrm{m/s}$، حيث $f_{\max}=2.0\times10^{12}\ \mathrm{s^{-1}}$ السقف و$a$ نصف ضلع المكعّب. وأعلى صوت نسمعه $2\times10^4$ هزّة في الثانية، أقلّ من السقف مئة مليون مرّة. لذلك تبدو لنا الأجسام ملساء.
+\nextstep{السقف من صنع الطبيعة. فهل نصنع صمتًا عند تردّد نختاره؟}
+
+\section{الخطوة السادسة: الفجوة}
+\want{مدى من التردّدات لا يمرّ.}
+نبدّل كرة بعد كرة بكرة أثقل. الخفيفة كتلتها $m_1$ وإزاحتها $u_j$، والثقيلة $m_2$ وإزاحتها $w_j$، و$j$ رقم الزوج، والنوابض كما هي. ونسمّي $\Phi$ خطوة الطور من زوج إلى زوج.
+\begin{thm}[الفجوة]\label{thm:gap}
+تردّدات الصفّ تحقّق
+\begin{equation}(2k-m_1\omega^2)(2k-m_2\omega^2)=4k^2\cos^2\frac\Phi2 ,\label{eq:two}\end{equation}
+فتمرّ في نطاقين فقط: من $0$ إلى $\sqrt{2k/m_2}$، ومن $\sqrt{2k/m_1}$ إلى $\sqrt{2k\left(\frac1{m_1}+\frac1{m_2}\right)}$. وبينهما \textbf{فجوة} (\en{band gap})، تموت فيها الموجة بالعامل $\ee^{-\kappa}$ مع كلّ زوج، حيث
+\begin{equation}\cosh\kappa=1-\frac{(2k-m_1\omega^2)(2k-m_2\omega^2)}{2k^2} .\label{eq:gapk}\end{equation}
+\end{thm}
+\begin{proof}
+المعادلتان $m_1\ddot u_j=k(w_j+w_{j-1}-2u_j)$ و$m_2\ddot w_j=k(u_{j+1}+u_j-2w_j)$. نضع $u_j=A\,\ee^{\ii(\Phi j-\omega t)}$ و$w_j=B\,\ee^{\ii(\Phi j-\omega t)}$:
+\[(2k-m_1\omega^2)A=k(1+\ee^{-\ii\Phi})B,\qquad(2k-m_2\omega^2)B=k(1+\ee^{\ii\Phi})A .\]
+نضرب المعادلتين فيخرج \eqref{eq:two}. والطرف الأيمن بين $0$ و$4k^2$. يصير صفرًا عند $\Phi=\pi$، وذلك حين ينعدم أحد القوسين. ويصير $4k^2$ عند $\Phi=0$، وذلك عند $\omega=0$ أو $\omega^2=2k\left(\frac1{m_1}+\frac1{m_2}\right)$. وبين $\sqrt{2k/m_2}$ و$\sqrt{2k/m_1}$ القوسان مختلفا الإشارة فلا $\Phi$ حقيقيّة. نضع $\Phi=\pi+\ii\kappa$، فيكون $2\cos^2\frac\Phi2=1+\cos\Phi=1-\cosh\kappa$.
+\end{proof}
+\mean{عند $\Phi=\pi$ كلّ كرتين من النوع نفسه متعاكستان. فإذا تحرّكت الخفيفتان شدّتا الثقيلة التي بينهما من الجهتين بالتساوي فسكنت، وتردّد الخفيفة وحدها $\sqrt{2k/m_1}$. والعكس ممكن: تتحرّك الثقيلة وتسكن الخفيفة، بتردّد $\sqrt{2k/m_2}$. \textbf{طول الموجة واحد، والنوابض واحدة، والذي يتحرّك كتلة أخرى.} فللموجة الواحدة تردّدان، ولا شيء بينهما.}
+\fig{.5}{gap}{(a) فرعا الصفّ عند $m_2=2m_1$، من \eqref{eq:two}. الشريط الملوّن الفجوة. (b) ما يبقى من الحركة بعد كلّ زوج. النقاط من البرنامج، والخطّ من \eqref{eq:two} و\eqref{eq:gapk}.}{fig:gap}
+لكراتنا، $100$ و$200$ غرام، تمرّ التردّدات إلى $3.2$، ثمّ من $4.5$ إلى $5.5$ هزّة في الثانية. وفي وسط الفجوة، عند $\omega^2=\frac12\left(\frac{2k}{m_1}+\frac{2k}{m_2}\right)$، يكون $\cosh\kappa=\frac54$ أي $\ee^{-\kappa}=\frac12$ تمامًا. عشرة أزواج تترك جزءًا من ألف. \textbf{وإذا تساوت الكتلتان} التقى الفرعان عند $\Phi=\pi$ وأُغلقت الفجوة، وعاد الصفّ الأوّل: $\Phi=2\varphi$.
+\subsection{جدار للصوت}
+صار هذا صناعة. في كاليفورنيا نحت ماكيب وزملاؤه قضيبًا صغيرًا من السيليكون يهتزّ خمسة مليارات مرّة في الثانية، وأحاطوه بنمط متكرّر فجوته عند هذا التردّد \cite{maccabe2020}. ومع كلّ طبقة زائدة يطول عمر الاهتزاز أضعافًا، حتّى يصل إلى حدّ من أسباب أخرى. وبلغ العمر ثانية ونصفًا في درجة قريبة من الصفر المطلق. هذه $7\times10^9$ هزّة. ولو كان أرجوحة دورتها ثلاث ثوانٍ لبقيت تتأرجح سبع مئة سنة.
+\subsection{الإلكترون موجة أيضًا}
+في مقرّر الطوبولوجيا رأينا الصورة نفسها للإلكترونات: نطاق وفجوة ونطاق. المعادلة غير هذه، والسبب واحد: موجة في وسط يتكرّر. إذا ملأت الإلكترونات النطاق إلى الفجوة لم تجد مكانًا تتحرّك إليه، فالمادّة عازلة كالزجاج. وإذا بقي فوقها مكان كانت موصلة كالنحاس.
+
+\section{الفكرة الأعمق: التناظر يحلّ مليار معادلة}
+لم نحلّ معادلات الصفّ واحدة واحدة. استعملنا أنّ الصفّ لا يتغيّر إذا انتقلنا خطوة. في المحاضرة السادسة أعطى تناظر الإزاحة المستمرّ زخمًا محفوظًا. والتناظر المتقطّع هنا أضعف: يعطي مقدارًا محفوظًا إلى مضاعفات $2\pi$، وهو خطوة الطور. ومنه جاءت منطقة بريلوان، وطول الموجة الذي يعرفه النيوترون، والفجوة حين كبرت الخطوة من كرة إلى زوج.
+
+\section{مسائل}
+\begin{enumerate}
+\item كم يجب أن تكون قساوة النوابض حتّى تمرّ ثماني هزّات في الثانية في صفّ كراته $100\ \mathrm g$؟
+\item ثلاث كرات بين حائطين. احسب النغمات من \eqref{eq:finite}، ثمّ تحقّق منها بالكرتين الطرفيّتين المتعاكستين والوسطى ساكنة.
+\item كم كرة في الموجة الواحدة على الأقلّ حتّى تختلف سرعة الطور عن $c$ أقلّ من واحد في المئة؟ وما هذا التردّد في الأرغون؟
+\item نبضة خطوتها ربع دورة في صفّ $a=10\ \mathrm{cm}$ و$\omega_0=20\ \mathrm{s^{-1}}$. متى تصل إلى الكرة رقم مئة؟ ومتى تصل مقدّمة ضربة المطرقة؟
+\item نربط كلّ كرة بمكان سكونها أيضًا بنابض قساوته $k'$. جد علاقة التشتّت. ماذا ظهر في أسفلها؟ اكتب كثافة اللاغرانجيّ للموجات الطويلة.
+\item حبل طرفه الأيمن حرّ. بيّن من الفعل أنّ $\partial_xu=0$ عنده. كيف ترتدّ نبضة عن طرف حرّ، وعن طرف ثابت؟
+\item أيّ نسبة $m_2/m_1$ تجعل أعلى الفجوة ضعف أسفلها؟ وكم زوجًا يكفي حتّى يبقى في وسطها أقلّ من جزء من ألف؟
+\item أثبت من \eqref{eq:waveq} أنّ الطاقة $\int\left(\frac12\rho\,\dot u^2+\frac12Y(\partial_xu)^2\right)\dd x$ محفوظة في حبل طرفاه ثابتان، وجد تيّار الطاقة.
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}
+\item من \eqref{eq:ceil} $k=m(\pi f)^2=0.1\,(\pi\times8)^2=63\ \mathrm{N/m}$.
+\item $\omega_p=2\omega_0\sin\frac{p\pi}8$، أي $\omega_p^2/\omega_0^2=2-\sqrt2,\ 2,\ 2+\sqrt2$. والتحقّق: إذا كانت الوسطى ساكنة بين نابضين فكلّ طرفيّة عليها نابضان، $\omega^2=2k/m$، وهي $p=2$.
+\item من \eqref{eq:corr} $\varphi^2/24<0.01$، أي $\varphi<0.49$، فنحتاج أكثر من $2\pi/\varphi=13$ كرة. وفي الأرغون هذا التردّد نصف مليون مليون هزّة في الثانية: $f=2.0\times10^{12}\sin(0.245)\approx5\times10^{11}\ \mathrm{s^{-1}}$.
+\item $c=a\omega_0=2\ \mathrm{m/s}$ و$v_g=c\cos\frac\pi4=1.4\ \mathrm{m/s}$. المسافة $10\ \mathrm m$: النبضة بعد $7.1$ ثانية، والمقدّمة بعد نحو $5$.
+\item تزيد \eqref{eq:motion} الحدّ $-k'u_n$، فيكون $\omega^2=\frac{k'}m+4\omega_0^2\sin^2\frac\varphi2$. ظهرت أرضيّة: لا يمرّ شيء تحت $\sqrt{k'/m}$. وللموجات الطويلة $\mathcal L=\frac12\rho\,\dot u^2-\frac12Y(\partial_xu)^2-\frac12\frac{k'}a\,u^2$. ولهذه الصورة في فيزياء الجسيمات معنى مشهور: الأرضيّة هي كتلة الجسيم.
+\item لا نطلب من $\eta$ أن تنعدم عند $x=\ell$. فيبقى من التكامل بالتجزئة الحدّ $-\int Y\,\partial_xu\,\eta(\ell,t)\,\dd t$، ولا يكون صفرًا لكلّ $\eta$ إلّا إذا كان $\partial_xu=0$: لا قوّة على طرف حرّ. نضيف إلى $f(x-ct)$ صورة ترجع: $f(2\ell-x-ct)$ للطرف الحرّ، فترتدّ النبضة بالإشارة نفسها. و$-f(2\ell-x-ct)$ للطرف الثابت، فترتدّ مقلوبة.
+\item $\sqrt{m_2/m_1}=2$، أي $m_2=4m_1$. في الوسط $\omega^2=k\left(\frac1{m_1}+\frac1{m_2}\right)$، فيكون $2k-m_1\omega^2=k(1-\frac14)$ و$2k-m_2\omega^2=k(1-4)$. فحاصل الضرب $-\frac94k^2$ و$\cosh\kappa=\frac{17}8$، فيكون $\kappa=1.39$ و$\ee^{-\kappa}=\frac14$. وخمسة أزواج تكفي: $4^{-5}\approx10^{-3}$.
+\item مشتقّة الطاقة $\int\left(\rho\,\dot u\,\ddot u+Y\,\partial_xu\,\partial_x\dot u\right)\dd x$. نضع $\rho\,\ddot u=Y\,\partial_x^2u$ فيصير ما داخل التكامل $\partial_x(Y\,\partial_xu\,\dot u)$، وتكامله فرق الطرفين، وهو صفر لأنّ $\dot u=0$ عندهما. وتيّار الطاقة إلى اليمين $-Y\,\partial_xu\,\dot u$: قوّة في سرعة.
+\end{enumerate}
+
+\section{البرامج}
+ملفّ \en{sim/chain.py} يحسب كلّ رقم في هذه المحاضرة: الصفّ عند ثلاث هزّات وعند ثماني، وخطوة الطور لأربعة عشر تردّدًا، وأربع نبضات وضربة المطرقة، والحبل المقسوم إلى كرات، وفروع الأرغون الأربعة من الغاز، وصفّ الكتلتين. الكرات تتحرّك بقانون نيوتن وحده، والصيغ للمقارنة فقط. وقياسات النيوترونات في \en{sim/data}. والأشكال من \en{notes/figs.py}، والرسوم من \en{notes/sketch.tex}. وأمر واحد يصنع كلّ شيء: \en{python run\_all.py out}.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+فعل & \en{action} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+دالّة لاغرانج & \en{Lagrangian} & دمشق، فيزياء\\
+طاقة الحركة & \en{kinetic energy} & الخطيب\\
+طاقة الوضع & \en{potential energy} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+نيوترون & \en{neutron} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+بلّورة & \en{crystal} & دمشق، فيزياء؛ دمشق، موادّ\\
+طور & \en{phase} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+معادلة أويلر ولاغرانج & \en{Euler-Lagrange equation} & قريب منه: معادلة أويلر-لاغرانج (دمشق، رياضيّات)\\
+طول الموجة & \en{wavelength} & دمشق، فيزياء؛ دمشق، موادّ\\
+مبرهنة & \en{theorem} & ألكسو، فيزياء؛ ألكسو، رياضيّات\\
+تكامل & \en{integral} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+تسارع & \en{acceleration} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+لاغرانجيّ & \en{Lagrangian} & العلم والتكنولوجيا، ج 2\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+معادلة الموجة & \en{wave equation} & دمشق، فيزياء\\
+ميل & \en{slope} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+الإحداثيّات المعمّمة & \en{generalized coordinates} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+الأنماط الطبيعيّة & \en{normal modes} & قريب منه: أنماط نظامية (دمشق، فيزياء)\\
+احتكاك & \en{friction} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+إلكترون & \en{electron} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+تشتّت & \en{scattering} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+السيليكون & \en{silicon} & دمشق، موادّ؛ ألكسو، كيمياء\\
+كثافة & \en{density} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ضربات & \en{beats} & ألكسو، فيزياء؛ الخطيب\\
+قساوة & \en{stiffness} & الخطيب\\
+إزاحة & \en{displacement} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+بندول & \en{pendulum} & الخطيب؛ العراق، رياضيّات\\
+انحناء & \en{curvature} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+تشتّت & \en{dispersion} & ألكسو، فيزياء؛ دمشق، رياضيّات\\
+علاقة التشتّت & \en{dispersion relation} & العلم والتكنولوجيا، ج 1\\
+خطوة الطور & \en{phase step} & من الأبحاث: فرق الطور بين جارين\\
+منطقة بريلوان & \en{Brillouin zone} & دمشق، فيزياء؛ دمشق، موادّ\\
+سرعة الطور & \en{phase velocity} & دمشق، فيزياء؛ الخطيب\\
+سرعة المجموعة & \en{group velocity} & دمشق، فيزياء؛ المعجم الكهرتقنيّ الدوليّ\\
+مجال & \en{field} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+كثافة اللاغرانجيّ & \en{Lagrangian density} & قريب منه: كثافة لاغرانجيّة (العلم والتكنولوجيا، ج 2)\\
+فونون & \en{phonon} & دمشق، فيزياء؛ دمشق، موادّ\\
+الفجوة & \en{band gap} & قريب منه: فجوة الطاقة (دمشق، كهرباء)\\
+مرونة & \en{elasticity} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الأرغون & \en{argon} & دمشق، فيزياء؛ دمشق، موادّ\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{brillouin1946} L. Brillouin, \emph{Wave Propagation in Periodic Structures}, McGraw-Hill (1946); the chain of two masses goes back to M. Born and T. von K\'arm\'an, Phys. Z. 13, 297 (1912).
+\bibitem{fujii1974} Y. Fujii, N. A. Lurie, R. Pynn, G. Shirane, \emph{Inelastic neutron scattering from solid} $^{36}$Ar, \href{https://doi.org/10.1103/PhysRevB.10.3647}{Phys. Rev. B 10, 3647 (1974)}; points read off figure 2 of B. Van Troeye, M. Torrent, X. Gonze, \href{https://arxiv.org/abs/1801.08741}{arXiv:1801.08741}.
+\bibitem{michels1949} A. Michels, Hub. Wijker, Hk. Wijker, \emph{Isotherms of argon between 0\,$^\circ$C and 150\,$^\circ$C and pressures up to 2900 atmospheres}, \href{https://doi.org/10.1016/0031-8914(49)90119-6}{Physica 15, 627 (1949)}.
+\bibitem{peterson1966} O. G. Peterson, D. N. Batchelder, R. O. Simmons, \href{https://doi.org/10.1103/PhysRev.150.703}{Phys. Rev. 150, 703 (1966)}.
+\bibitem{brockhouse1995} B. N. Brockhouse, \emph{Slow neutron spectroscopy and the grand atlas of the physical world} (Nobel lecture), \href{https://doi.org/10.1103/RevModPhys.67.735}{Rev. Mod. Phys. 67, 735 (1995)}.
+\bibitem{maccabe2020} G. S. MacCabe et al., \emph{Nano-acoustic resonator with ultralong phonon lifetime}, \href{https://doi.org/10.1126/science.abc7312}{Science 370, 840 (2020)}, \href{https://arxiv.org/abs/1901.04129}{arXiv:1901.04129}.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002), chapter 13.
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976), section 24.
+\end{thebibliography}\end{english}\endgroup
+\end{document}

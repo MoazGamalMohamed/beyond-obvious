@@ -1,0 +1,118 @@
+001|A row of balls. Between every ball and its neighbour there is a spring. And at the end of the row, a bell.
+002|We shake the first ball three times a second. A wave sets off, and it arrives. And the bell rings.
+003|Now we shake faster: eight times a second. A few balls tremble. And the rest are completely still!
+004|A question: no spring is broken. And there is no friction. So who stopped the wave?
+005|And this is not only about balls. Every crystal is rows of atoms. And it has a certain frequency, above which no sound passes.
+006|Today we calculate this frequency for a crystal of argon. And we start from measurements on a gas! Then we ask the neutrons.
+007|The road has six steps: a ball and its two neighbours. Then the ceiling. Then the pulse. Then the field. Then the crystal. Then the gap.
+101|What do we want now? We want the equation of one ball, with a neighbour on its right and a neighbour on its left.
+102|In Lecture 12 we had two pendulums and a spring. Now we number the balls. And the displacement of each ball from its place of rest is called u.
+103|The kinetic energy: for every ball half the mass times the square of its speed, and then we add.
+104|And the potential energy is in the springs. A spring sees only the difference: the displacement of a ball minus the displacement of its neighbour.
+105|We put the difference in the Euler-Lagrange equation. Every ball appears in two springs only. So two forces come out.
+106|We read the equation term by term. On the left, the mass times the acceleration. On the right, the stiffness of the spring times the difference between the ball and one neighbour, then the other.
+107|And its meaning is simple: every ball is pulled towards the average of its two neighbours. If it is halfway between them, there is no force.
+108|A question: a billion balls mean a billion equations. Do we solve them all?
+109|No! The row is the same everywhere. Every ball sees what the others see. So we look for a motion in which every ball does what its neighbour did, but a little later.
+110|Like the wave in a stadium! Everyone stands up and sits down, a little later than the person beside them. Nobody leaves their place. And the wave goes round the whole stadium.
+111|And we measure this delay as an angle: the phase difference between a ball and its neighbour. We call it the phase step, phi.
+9111|The phase step.
+112|And now the most beautiful line. One neighbour is ahead by phi, and one neighbour is behind by phi. So their average is the ball itself, times the cosine of phi.
+113|So every ball sees only itself! And a billion equations became one: the law of a single spring.
+201|What do we want now? We want the frequency of every wave. And in it we will find the ceiling.
+202|We write the result: omega equals twice omega zero, times the sine of half phi. And omega zero is the root of the stiffness over the mass.
+203|This relation between the frequency and the phase step has a famous name.
+9203|The dispersion relation.
+204|We read it from the left. A small step: neighbours move almost together, and the springs are nearly asleep. So the frequency is low.
+216|And at zero all the balls move together, and no spring stretches. So the frequency is zero. This is the beautiful zero of Lecture 12: momentum is conserved.
+205|The step grows, and the springs work harder. Until we reach half a turn: every ball is exactly opposite to its two neighbours.
+206|Here every spring is pulled from both ends at once. And no arrangement stretches the springs more than this. So there is no higher frequency! This is the ceiling.
+207|For our balls: a hundred grams, and forty newtons per metre. So the ceiling is about six and a third shakes a second. Three is below it, and eight is above it.
+208|A question: what if we force the first ball to make eight shakes? What do the others do?
+209|Every ball opposes its neighbour, and moves less than it. Here every ball moves a quarter of the one before. After five balls, a thousandth is left.
+210|And why does it not pass? Because even at their greatest stretch the springs cannot keep up with this rhythm. The mass is too heavy to obey.
+211|And where does the energy go? Back to the hand! The hand pushes in half of the shake, and is pushed in the other half. This is a complete reflection, not friction.
+212|And we test. In the computer there is only Newton's law for every ball. We shake the end at fourteen frequencies, and measure the phase step. All the points are on the curve.
+213|And above the ceiling we measure the loss from ball to ball. The further we are from the ceiling, the faster the wave dies.
+217|And if the row is short, and we fix its two ends? The wave goes and comes back. And only those stay for which a whole number of half waves fits in. So a hundred balls have a hundred tones.
+218|And try three balls. Out of the formula come the three tones that we heard in Lecture 12.
+214|And what about a step larger than half a turn? Nothing new! Three quarters of a turn forwards is a quarter of a turn backwards.
+215|You know this from films: a wheel turns forwards, and we see it go backwards. The range that holds all the waves is called the Brillouin zone.
+9215|The Brillouin zone.
+301|What do we want now? We want the speed of sound. And we will find two speeds!
+302|We start with the long waves: hundreds of balls in one wave. The step is small, and the sine of a small angle is the angle.
+303|So omega equals omega zero times phi. A straight line. So all the long waves have one speed: the distance between two balls, times omega zero.
+304|And this is our good luck. In air too, the tones travel at one speed. So a melody arrives in order, even if we sit at the back of the hall.
+305|But near the ceiling the curve bends. So we send a short pulse, and look at it closely.
+306|We see two motions: the crests run inside the pulse, and the whole pulse is slower. A crest is born at the back, and dies at the front.
+307|The speed of the crests is called the phase velocity. And the speed of the pulse is called the group velocity.
+9307|Phase velocity, and group velocity.
+308|And where does the group velocity come from? Remember the beats. Two tones that are close, and a slow envelope that carries them.
+309|The frequency of the envelope comes from the difference of the two frequencies, and its length from the difference of the two steps. So the speed of the envelope is the ratio of the two differences, which is the slope of the curve!
+310|A question: look at the curve at the ceiling. What is the speed of the pulse there?
+311|Zero! The curve is flat at the ceiling. The balls shake with all their strength, and the energy goes nowhere.
+312|And we test with three pulses. A small step goes at the speed of sound. A quarter of a turn: seven tenths of it. And near the ceiling it almost stands still.
+313|Now we strike one ball with a hammer. The blow holds all the frequencies together. Who arrives first?
+314|The long waves first, then shorter and shorter ones. The blow came apart on the way! And this is where the name comes from: dispersion.
+401|What do we want now? We want to pay a debt: balls without end.
+402|Take a rubber rope. We see no balls in it. So we divide it into ten balls, then a hundred, then a thousand. And the mass of the rope stays the same, and its stiffness stays the same.
+403|The number of the ball becomes a place, x. And the displacement of the ball becomes u, at every place and every moment. This is called a field.
+9403|A field.
+404|And be careful: x is not an unknown. x is an address, like the number of a house. The unknown is u. A field is a generalized coordinate at every address.
+405|And the difference between two neighbours, over the distance between them, becomes a slope: how much the rope is stretched at this place.
+406|And the sum over the balls becomes an integral over the length. And what is inside the integral is called the Lagrangian density.
+9406|The Lagrangian density.
+407|It has two terms. The kinetic energy in every metre: half the mass of a metre times the square of the speed. And minus the energy of stretching: half the elasticity times the square of the slope.
+408|And we repeat the step of Lecture 2: we change the field a little, and ask that the action stays stationary. Out comes the Euler-Lagrange equation, with a new term for space.
+409|We put our density in it, and out comes the wave equation! The acceleration equals the square of the speed, times the curvature.
+9409|The wave equation.
+410|And its meaning is the meaning of a ball and its two neighbours. Curvature is how far a point is from the average of what is around it. So every point is pulled towards the average.
+411|And the speed is the root of the elasticity over the mass of a metre. Stiffness makes it faster, and mass makes it slower.
+412|And we test. This is the solution of the wave equation. And this is ten balls: nothing like it. Forty: getting closer. Three hundred and twenty: we see no difference.
+413|A question: we gained a simple equation. What did we lose on the way?
+414|We lost the ceiling! A smooth rope accepts every frequency. So the ceiling is a sign: if you see it, the matter is made of grains.
+415|And this step is larger than the rope. In the same way we write the Lagrangian of light, in Lecture 30.
+501|What do we want now? We want to see the ceiling in nature.
+502|We choose the simplest crystal: argon. It is a gas in the air around us. And when it gets very cold it freezes, and its atoms line up in layers.
+503|If a wave goes straight across the layers, every layer moves like one ball. So the crystal is a row of balls and springs!
+504|And what can hear this frequency? The neutron. It enters the crystal, gives it a share of its energy, and leaves more slowly.
+505|For every normal mode is independent. And in quantum mechanics its energy comes in shares: one share is h bar times omega. This share is called a phonon.
+9505|A phonon.
+506|We measure the energy the neutron lost, and we know the frequency. We measure the change in its momentum, and we know the phase step. For this Brockhouse won the Nobel Prize.
+507|And these are the measurements on argon, from 1974. And this is the sine of half phi. All the points are close to it! And the ceiling: two million million shakes a second.
+516|And the highest sound we hear is twenty thousand shakes a second. That is a hundred million times below the ceiling. So bodies seem smooth to us, and we do not notice the grains.
+508|And this is a second branch: the layers slide sideways, instead of moving closer and further apart. The same springs, but their angle makes them twice as soft.
+509|A question: half the stiffness, and the same mass. So what is the ratio of the two ceilings?
+510|The root of two: 1.41. And the measurement: 1.40!
+511|One question is left: how do we know the stiffness of the spring between two atoms? From the gas! When we compress argon gas, we learn how two atoms attract, and how they repel.
+512|And this was measured in Amsterdam, in 1949. We take the curve, and measure how it bends at the distance in the crystal: one and a fifth newtons per metre.
+513|Then we calculate the whole crystal in the computer, and we adjust no number. These are the four lines, in two directions. And the difference from the neutrons is about four per cent.
+514|Think about this! We squeezed a gas in a tube. And we knew the highest tone in a crystal that we never touched.
+515|And from the slope of the curve at its start we read the speed of sound in frozen argon: a little more than one thousand six hundred metres a second.
+601|What do we want now? We want to make silence with our own hands.
+602|We replace every second ball with a ball twice as heavy. Light, heavy, light, heavy. And the springs stay as they are.
+603|We try the frequencies one by one. The low ones pass. Then suddenly, nothing! Then they pass again, up to the last ceiling.
+604|Between the two ranges there are forbidden frequencies. This is called a gap.
+9604|A band gap.
+605|And where did it come from? Take a motion in which every two light balls are opposite, with a heavy one between them. The two light ones pull it equally from both sides, so it stays still.
+606|And the reverse is possible: the heavy ones move, and the light ones stay still. The same wavelength, and the same springs. But what moves is a different mass.
+607|So one wave has two frequencies: one for the heavy, and one for the light. And there is nothing between them. This is the gap!
+608|A question: what if the two masses are equal? What happens to the gap?
+609|It closes! The two frequencies become one. And we are back to the first row.
+610|And in the middle of the gap half is left after every pair of balls. Ten pairs leave one part in a thousand. So the row is a wall for sound, and nothing in it absorbs.
+611|And this wall has been built! In California researchers carved a small rod of silicon, which shakes five billion times a second. They surrounded it with a repeating pattern, whose gap is at this frequency.
+612|With every extra layer the ringing lasts many times longer. Until the sound stayed in the rod for a second and a half!
+613|A second and a half seems little. But it is seven billion shakes. If it were a swing with a period of three seconds, it would keep swinging for seven hundred years!
+614|And if you watched the topology course you know this picture: a band, a gap, and a band. The electron is a wave too. And that is why copper conducts electricity, and glass does not.
+701|This is the whole board. And on it are three ideas.
+702|First: the dispersion relation. Its physical meaning: the more a ball disagrees with its neighbours, the higher the frequency. And the greatest disagreement is the ceiling.
+703|Second: the group velocity. Its physical meaning: the energy travels with the slope of the curve. And where the curve is flat the wave stands still.
+704|Third: the field and the Lagrangian density. Their physical meaning: a coordinate at every place, and every point is pulled towards the average of what is around it.
+705|And in the ledger of debts: we paid the balls without end. Four are left: three bodies, light and its way, the stationary time of the clock, and the two worlds that agree.
+706|Answer from your memory. Why does no frequency above the ceiling pass along the row?
+707|Because the springs are stretched most when the neighbours are opposite. Beyond it the balls cannot keep up with the rhythm, so the energy goes back.
+708|And a second question. In a field, what is the difference between x and u?
+709|x is only an address. And u is what moves, and it is what we look for.
+710|And there are two papers today: the paper of Fujii and colleagues on the argon crystal, and the paper of MacCabe and colleagues on the sound that stayed for a second and a half.
+711|Until today we were standing on solid ground. Or so we thought!
+712|In 1851 a man hung a pendulum in Paris, and people saw the Earth turn. This is the subject of Lecture 16. Until we meet again.
