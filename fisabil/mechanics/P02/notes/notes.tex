@@ -1,0 +1,275 @@
+% notes.tex: written solutions of problem session 2 of analytical mechanics (Lectures 4 and 5) (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، مسائل 2}}\fancyhead[L]{\small\textarabic{في ورشة مدينة الملاهي}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\given}[1]{\par\smallskip\textbf{نعرف:} #1\par}\newcommand{\ask}[1]{\par\smallskip{\color{blue!45!black}\textbf{نريد:} #1}\par}\newcommand{\sol}{\par\smallskip\textbf{الحلّ.} }\newcommand{\test}[1]{\par\smallskip\textbf{الاختبار:} #1\par}\newcommand{\try}[1]{\par\smallskip\textbf{جرّبوا:} #1\par}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries في ورشة مدينة الملاهي}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، مسائل محلولة 2: عشر مسائل على المحاضرتين 4 و5}\end{center}
+
+\section*{خريطة المسائل}
+في كلّ مسألة قيد، ونسأل عنه ثلاثة أسئلة: ما الحركة التي يسمح بها؟ ما قوّته؟ ومتى ينتهي؟
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.1cm}>{\raggedleft\arraybackslash}p{5.2cm}>{\raggedleft\arraybackslash}p{5.9cm}@{}}\toprule
+& المسألة & الفكرة & ماذا يبقى معنا\\\midrule
+1 & رافعة المقصّ & مبدأ الشغل الافتراضيّ & ما نربحه في المسافة ندفعه في القوّة\\
+2 & مرآة من سائل & طاقة الوضع الفعّالة & سطح تتساوى عليه الطاقة\\
+3 & الكراسيّ الطائرة & تفرّع غير تامّ & المفاجأة تحتاج إلى تناظر تامّ\\
+4 & الكيلوغرام & مضروب لاغرانج & الميزان يقيس القوّة لا الكتلة\\
+5 & السلّم & نهاية القيد & نكتب قوّته ونبحث عن الصفر\\
+6 & الحلقة & نهاية القيد مع الدحرجة & الدوران يأخذ نصيبه من الطاقة\\
+7 & اللفّة & القوّة المعمّمة & إشارة الشغل تعطي الاتّجاه\\
+8 & الكرتان & عزم القصور الذاتيّ & أين توجد المادّة؟\\
+9 & الشاحنة & قيد غير هولونوميّ & الثمن مربّع في المكان الضيّق\\
+10 & الكرة والمربّع & ترتيب الدوران & نعود إلى المكان لا إلى الاتّجاه\\\bottomrule
+\end{tabular}\end{center}
+
+في الأمثلة كلّها $g=10\ \mathrm{m/s^2}$، إلّا مرآة التلسكوب. $T$ طاقة الحركة، و$U$ طاقة الوضع، و$L=T-U$ اللاغرانجيّ، والنقطة فوق الرمز مشتقّة بالنسبة إلى الزمن. ونستعمل ثلاث نتائج من المحاضرتين. الأولى مبدأ الشغل الافتراضيّ: في السكون، مجموع شغل القوى المعروفة في كلّ حركة صغيرة $\delta q$ يسمح بها القيد صفر،
+\begin{equation}\sum_i \vec F_i\cdot\delta\vec r_i=Q\,\delta q=0,\label{eq:vw}\end{equation}
+و$Q$ هي القوّة المعمّمة. والثانية طاقة الوضع الفعّالة في شيء يدور بسرعة ثابتة $\Omega$: إذا كان الجسم على بعد $x$ من المحور،
+\begin{equation}U_{\mathrm{eff}}=U-\tfrac12\,m\,\Omega^2x^2,\label{eq:ueff}\end{equation}
+ويسكن الجسم حيث تكون مستقرّة. والثالثة مضروب لاغرانج $\lambda$: إذا كان القيد $f(q_1,q_2)=0$،
+\begin{equation}\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q_j}=\frac{\partial L}{\partial q_j}+\lambda\,\frac{\partial f}{\partial q_j},\label{eq:mult}\end{equation}
+والحدّ الأخير هو قوّة القيد.
+
+\section{رافعة المقصّ}
+\given{ثلاث طبقات من القضبان المتقاطعة، طول القضيب $l$، وزاويته عن الأرض $\alpha$. الحمل $W=1000\ \mathrm N$ على اللوح، والمحرّك يدفع القدم السفلى نحو الداخل بالقوّة $F$ (الشكل \ref{fig:lift}). نهمل وزن القضبان والاحتكاك.}
+\ask{$F$ عند $\alpha=10^\circ$.}
+\sol درجة حرّيّة واحدة هي $\alpha$. ارتفاع اللوح $z$ والمسافة بين القدمين $x$:
+\begin{equation}z=3\,l\sin\alpha,\qquad x=l\cos\alpha .\end{equation}
+نزيد الزاوية بمقدار $\delta\alpha$، فيكون $\delta z=3l\cos\alpha\,\delta\alpha$ و$\delta x=-l\sin\alpha\,\delta\alpha$. شغل الوزن $-W\delta z$، وشغل المحرّك $-F\delta x$ (الدفع عكس اتّجاه زيادة $x$). قوى المفاصل لا تظهر، لأنّ المفاصل مثاليّة ومجموع شغلها صفر. والمعادلة \eqref{eq:vw} تصير
+\begin{equation}-3\,W\,l\cos\alpha\,\delta\alpha+F\,l\sin\alpha\,\delta\alpha=0\qquad\Rightarrow\qquad F=\frac{3\,W}{\tan\alpha}.\label{eq:lift}\end{equation}
+وعند $10^\circ$ نجد $F=17\,W=1.7\times10^4\ \mathrm N$.
+\fig{.5}{sketch1}{رافعة المقصّ: الحمل $W$ على ارتفاع $z$، والمحرّك يدفع القدم بالقوّة $F$، والمسافة بين القدمين $x$.}{fig:lift}
+\mean{$F\,|\delta x|=W\,\delta z$: القوّتان تتناسبان عكسيًّا مع المسافتين. قرب الأرض تسير القدم قليلًا ويرتفع الحمل كثيرًا، فتكبر القوّة بلا حدّ عندما تقترب $\alpha$ من الصفر. لذلك يوضع المكبس مائلًا بين القضبان، فلا تبقى مسافته صغيرة جدًّا عند البداية.}
+\test{برنامج يكتب اتّزان القوى والعزوم لكلّ قضيب في كلّ مفصل ويحلّ المعادلات الخطّيّة كلّها: $F/W=17.0$ عند $10^\circ$.}
+\try{رافعة من $n$ طبقة؟ الجواب $F=nW/\tan\alpha$. عدد الطبقات يزيد الارتفاع ويزيد القوّة بالنسبة نفسها.}
+
+\section{مرآة من سائل}
+\given{سائل يدور كلّه بسرعة زاويّة $\Omega$. قطرة على سطحه على ارتفاع $z$ وبعد $x$ من المحور.}
+\ask{شكل السطح. ثمّ زمن دورة مرآة من الزئبق بُعدها البؤريّ $f=8\ \mathrm m$.}
+\sol القطرة مثل خرزة على سلك يدور، ونريد سلكًا تسكن عليه في كلّ مكان. من المعادلة \eqref{eq:ueff}، $U_{\mathrm{eff}}=mgz-\tfrac12m\Omega^2x^2$. والسكون في كلّ مكان يعني أنّ مشتقّتها على السلك صفر عند كلّ $x$، أي أنّها ثابتة. ونقيس $z$ من أدنى نقطة:
+\begin{equation}z=\frac{\Omega^2}{2g}\,x^2 .\label{eq:parab}\end{equation}
+وهذا قطع مكافئ. معادلته المعروفة $z=x^2/4f$، و$f$ البعد البؤريّ، أي بعد النقطة التي يجتمع فيها الضوء القادم من نجم. فيكون
+\begin{equation}f=\frac{g}{2\,\Omega^2},\qquad \frac{2\pi}{\Omega}=2\pi\sqrt{\frac{2f}{g}}=8.0\ \mathrm s\qquad(f=8\ \mathrm m,\ g=9.8\ \mathrm{m/s^2}).\end{equation}
+\textbf{ماذا يحدث عند سرعة أخرى؟} سلك شكله $z=x^2/2a$ يدور بسرعة $\Omega$:
+\begin{equation}U_{\mathrm{eff}}=\tfrac12\,m\left(\frac ga-\Omega^2\right)x^2 .\end{equation}
+إذا كانت $\Omega^2<g/a$ فالوسط قاع، وإذا كانت أكبر فالوسط قمّة وتبتعد الخرزة. وعند $\Omega=\sqrt{g/a}$ الطاقة مستوية، فتسكن الخرزة حيث نضعها (الشكل \ref{fig:bucket}).
+\fig{.5}{bucket}{ثلاث خرزات على سلك $z=x^2/2a$ يدور، عند ثلاث سرعات. المنحنيات من قانون نيوتن في الفضاء مع نابض قاسٍ مكان السلك. $x$ البعد عن المحور مع إشارته.}{fig:bucket}
+\mean{سطح السائل هو السطح الذي تتساوى عليه طاقة الوضع الفعّالة. لو زادت في مكان لسال السائل منه إلى حيث هي أقلّ. والبعد البؤريّ يتحدّد بالسرعة وحدها، لا بالسائل ولا بكتلته.}
+
+\textbf{تلسكوب حقيقيّ.} التلسكوب الدوليّ ذو المرآة السائلة في شمال الهند: طبقة رقيقة من الزئبق قطرها $4\ \mathrm m$، وبُعدها البؤريّ نحو $8\ \mathrm m$، وتدور نحو ثماني مرّات في الدقيقة \cite{surdej2023}. وحسابنا يعطي $7.5$ دورة في الدقيقة. والمرآة لا يمكن أن تميل، فيرى التلسكوب ما يمرّ فوقه فقط.
+\test{برنامج يعكس أشعّة رأسيّة على السطح بقانون الانعكاس، ويبحث عن السرعة التي تلتقي عندها على بعد $8\ \mathrm m$: دورة في $8.0\ \mathrm s$.}
+\try{كوب ماء نصف قطره $4\ \mathrm{cm}$ يدور دورتين في الثانية. كم ترتفع الحافّة عن الوسط؟ الجواب $\Omega^2x^2/2g\approx1.3\ \mathrm{cm}$.}
+
+\section{الكراسيّ الطائرة}
+\given{ذراع أفقيّة طولها $d=3\ \mathrm m$ تدور بسرعة $\Omega$، وفي طرفها سلسلة طولها $l=4\ \mathrm m$ تحمل كرسيًّا كتلته $m$. $\theta$ زاوية السلسلة عن الخطّ الرأسيّ (الشكل \ref{fig:chair}).}
+\ask{$\theta$ عند كلّ سرعة، والسرعة التي تكون عندها $45^\circ$.}
+\sol بعد الكرسيّ عن المحور $d+l\sin\theta$، فتكون
+\begin{equation}U_{\mathrm{eff}}(\theta)=-m\,g\,l\cos\theta-\tfrac12\,m\,\Omega^2\,(d+l\sin\theta)^2 .\end{equation}
+ومشتقّتها صفر عند
+\begin{equation}\tan\theta=\frac{\Omega^2}{g}\,(d+l\sin\theta).\label{eq:chair}\end{equation}
+عند $45^\circ$ الطرف الأيسر $1$، فيكون $\Omega=\sqrt{g/(d+l/\sqrt2)}=1.31\ \mathrm{rad/s}$، أي دورة في $4.8\ \mathrm s$.
+\fig{.44}{sketch2}{الكرسيّ الطائر: الذراع $d$، والسلسلة $l$، والزاوية $\theta$.}{fig:chair}
+
+\textbf{لماذا لا توجد سرعة حرجة؟} بلا ذراع، $d=0$، تبقى $\theta=0$ حلًّا دائمًا، ويظهر حلّ آخر $\cos\theta=g/(\Omega^2l)$ بعد السرعة الحرجة $\sqrt{g/l}=1.58\ \mathrm{rad/s}$ (المحاضرة 4). ومع الذراع نضع $\theta=0$ في المعادلة \eqref{eq:chair} فيبقى الطرف الأيمن $\Omega^2d/g$، وهو ليس صفرًا. فلا يسكن الكرسيّ في الأسفل أبدًا، ويميل من أوّل لحظة بزاوية صغيرة $\theta\approx\Omega^2d/g$ (الشكل \ref{fig:chairs}).
+\fig{.5}{chairs}{زاوية السلسلة مع السرعة. الخطّان من المعادلة \eqref{eq:chair}، والنقاط من قانون نيوتن بعد أن يهدأ الكرسيّ. الدوائر الفارغة بلا ذراع.}{fig:chairs}
+\mean{التفرّع المفاجئ يحتاج إلى أن يكون اليمين مثل اليسار تمامًا. الذراع تكسر هذا التناظر، فيصير الصعود ناعمًا. واسمه تفرّع غير تامّ (\en{imperfect bifurcation}). وفي الطبيعة لا يوجد تناظر تامّ، فكلّ تفرّع مفاجئ في الكتب يصير في المختبر منحنى ناعمًا قليلًا عند زاويته.}
+
+\textbf{الثقيل والفارغ.} $m$ في الحدّين، فتختفي من المعادلة \eqref{eq:chair}، ويميل الكرسيّان بالزاوية نفسها. لكنّ شدّ السلسلة $mg/\cos\theta$ يكبر مع الكتلة.
+\test{البرنامج يعطي $45^\circ$ عند $1.31\ \mathrm{rad/s}$، والزاوية نفسها لكتلة $1\ \mathrm{kg}$ و$80\ \mathrm{kg}$.}
+\try{ما الشدّ عند $45^\circ$ لشخص وكرسيّ كتلتهما معًا $80\ \mathrm{kg}$؟ الجواب $mg\sqrt2\approx1.1\times10^3\ \mathrm N$.}
+
+\section{أين ذهب الكيلوغرام؟}
+\given{$m_1=3\ \mathrm{kg}$ و$m_2=1\ \mathrm{kg}$ على حبل لا يتمدّد فوق بكرة ملساء خفيفة معلّقة بميزان. عمقاهما تحت البكرة $x_1$ و$x_2$ (الشكل \ref{fig:pulley}).}
+\ask{شدّ الحبل، وما يقرأ الميزان.}
+\sol القيد $x_1+x_2=\text{ثابت}$. والعمق يزيد نحو الأسفل، فطاقة الوضع $-m_1gx_1-m_2gx_2$:
+\begin{equation}L=\tfrac12m_1\dot x_1^2+\tfrac12m_2\dot x_2^2+m_1gx_1+m_2gx_2,\qquad f=x_1+x_2-\text{const}.\end{equation}
+والمعادلة \eqref{eq:mult} لكلّ جسم:
+\begin{equation}m_1\ddot x_1=m_1g+\lambda,\qquad m_2\ddot x_2=m_2g+\lambda,\qquad \ddot x_1=-\ddot x_2 .\end{equation}
+نطرح الأولى من الثانية ونستعمل القيد:
+\begin{equation}\ddot x_1=\frac{m_1-m_2}{m_1+m_2}\,g=\frac g2,\qquad \lambda=-\frac{2m_1m_2}{m_1+m_2}\,g=-15\ \mathrm N.\label{eq:atwood}\end{equation}
+الإشارة سالبة لأنّ الحبل يشدّ نحو الأعلى والعمق يزيد نحو الأسفل. والبكرة خفيفة، فالميزان يحمل الشدّ من الجهتين: $2|\lambda|=30\ \mathrm N$، وهو وزن $3\ \mathrm{kg}$.
+\fig{.3}{sketch3}{الجسمان والبكرة. الميزان يشدّ البكرة إلى الأعلى بالقوّة $2|\lambda|$.}{fig:pulley}
+\mean{مركز الكتلة يتسارع نحو الأسفل بمقدار $(m_1-m_2)\ddot x_1/(m_1+m_2)=g/4$. فمن الوزن كلّه، $40\ \mathrm N$، يذهب الربع لتسريع مركز الكتلة، وتصل ثلاثة أرباعه إلى الميزان. الكتلة لم تنقص. الميزان يقيس القوّة.}
+\test{برنامج فيه نابض قاسٍ مكان الحبل: الشدّ $15.0\ \mathrm N$، والقراءة $3.00\ \mathrm{kg}$.}
+\try{ماذا يقرأ الميزان إذا كان الجسمان $2\ \mathrm{kg}$ و$2\ \mathrm{kg}$؟ الجواب $4m_1m_2/(m_1+m_2)=4\ \mathrm{kg}$: لا تسارع، فلا ينقص شيء.}
+
+\section{السلّم الذي ينزلق}
+\given{سلّم منتظم كتلته $m$ وطوله $l$ على جدار أملس وأرض ملساء. $\theta$ الزاوية بينه وبين الجدار. يبدأ ساكنًا عند $\theta_0$ (الشكل \ref{fig:ladder}).}
+\ask{الارتفاع الذي يترك عنده الجدار.}
+\sol منتصف السلّم على بعد $l/2$ من الزاوية بين الجدار والأرض دائمًا، لأنّ الوتر في مثلّث قائم ضعف المسافة من رأس القائمة إلى منتصفه. فهو يسير على ربع دائرة بسرعة $\tfrac l2\dot\theta$، والسلّم يدور بالسرعة الزاويّة نفسها، وعزم قصوره حول منتصفه $\tfrac1{12}ml^2$:
+\begin{equation}T=\tfrac12m\left(\tfrac l2\right)^2\dot\theta^2+\tfrac12\cdot\tfrac1{12}ml^2\,\dot\theta^2=\tfrac16\,m\,l^2\,\dot\theta^2,\qquad U=\tfrac12\,m\,g\,l\cos\theta .\end{equation}
+ومن حفظ الطاقة
+\begin{equation}\dot\theta^2=\frac{3g}{l}\,(\cos\theta_0-\cos\theta).\label{eq:lad}\end{equation}
+\textbf{قوّة الجدار.} هي القوّة الأفقيّة الوحيدة، فتكون $m\ddot x=\lambda$، و$x=\tfrac l2\sin\theta$ مكان المنتصف. ما دام الجدار يدفع، $\lambda>0$، تزيد $\dot x$. والجدار لا يشدّ، فينتهي القيد عند أكبر قيمة للسرعة $\dot x=\tfrac l2\cos\theta\,\dot\theta$، أي أكبر قيمة للدالّة
+\[\cos^2\theta\,(\cos\theta_0-\cos\theta).\]
+مشتقّتها بالنسبة إلى $\cos\theta$ صفر عند $2\cos\theta_0-3\cos\theta=0$:
+\begin{equation}\cos\theta=\tfrac23\cos\theta_0 .\label{eq:third}\end{equation}
+ارتفاع الطرف العلويّ $l\cos\theta$، فقد نزل ثلث ارتفاعه الأوّل. ونصل إلى القوّة نفسها بالاشتقاق مرّة أخرى:
+\begin{equation}\lambda=\tfrac34\,m\,g\,\sin\theta\,(3\cos\theta-2\cos\theta_0),\end{equation}
+وهي موجبة قبل هذه الزاوية وصفر عندها (الشكل \ref{fig:ladderN}).
+\fig{.34}{sketch4}{السلّم، وقوّة الجدار $\lambda$. المنتصف يسير على ربع دائرة نصف قطرها $l/2$.}{fig:ladder}
+\fig{.5}{ladder}{قوّة الجدار مقسومة على الوزن، والسلّم يبدأ من $\theta_0=20^\circ$. الخطّ من الصيغة، والنقاط من برنامج فيه جدار يدفع ولا يشدّ. الخطّ المتقطّع هو الزاوية من المعادلة \eqref{eq:third}.}{fig:ladderN}
+\mean{المتزلّج على القبّة في المحاضرة الخامسة يترك الجليد أيضًا بعد أن ينزل ثلث $R$. في الحالتين نقطة تسير على دائرة، ومربّع سرعتها يتناسب مع نزولها وحده. لذلك لا يظهر في الجواب $g$ ولا $l$ ولا $m$.}
+\test{لسلّم طوله $5\ \mathrm m$ من $20^\circ$: يترك الجدار عند $51.2^\circ$، والنسبة $0.667$. وكذلك لسلّم طوله $2\ \mathrm m$، وعلى القمر.}
+\try{ما سرعة المنتصف الأفقيّة بعد أن يترك الجدار، إذا بدأ السلّم رأسيًّا تقريبًا؟ الجواب $\dot x=\tfrac13\sqrt{gl}$، ولا تتغيّر بعد ذلك لأنّ كلّ قوّة أفقيّة انتهت.}
+
+\section{كرة في الحلقة}
+\given{مسار فيه حلقة رأسيّة نصف قطرها $R=20\ \mathrm{cm}$. كرة مصمتة صغيرة تتدحرج بلا انزلاق من ارتفاع $h$.}
+\ask{أصغر $h$ لا تسقط معه عند أعلى الحلقة.}
+\sol عند الأعلى القوّتان نحو المركز: الوزن، وقوّة المسار $\lambda\ge0$. إذن
+\begin{equation}m\,g+\lambda=\frac{m\,v^2}{R}\qquad\Rightarrow\qquad \lambda\ge0\ \Leftrightarrow\ v^2\ge g\,R .\end{equation}
+والسرعة من الطاقة. عزم القصور $I=k\,m\,b^2$ لكرة نصف قطرها $b$، والدحرجة تعطي سرعة الدوران $v/b$، فتكون طاقة الحركة $\tfrac12(1+k)\,m\,v^2$:
+\begin{equation}m\,g\,(h-2R)=\tfrac12\,(1+k)\,m\,v^2\qquad\Rightarrow\qquad \frac hR=2+\frac{1+k}{2}.\label{eq:loop}\end{equation}
+\begin{center}\small\begin{tabular}{@{}llll@{}}\toprule $h$ & $h/R$ & $k$ &\\\midrule $50\ \mathrm{cm}$ & $2.5$ & $0$ & جسم ينزلق بلا احتكاك\\ $54\ \mathrm{cm}$ & $2.7$ & $2/5$ & كرة مصمتة تتدحرج\\ $57\ \mathrm{cm}$ & $2.83$ & $2/3$ & كرة مجوّفة\\\bottomrule\end{tabular}\end{center}
+هنا أهملنا نصف قطر الكرة أمام $R$.
+\mean{سؤالان منفصلان. متى ينتهي القيد؟ هذا يعطي السرعة اللازمة. ومن أين تأتي السرعة؟ هذا سؤال الطاقة، والدوران يأخذ منها نصيبه. والجواب $h/R$ عدد بلا وحدات لا يتعلّق بالكتلة ولا بـ$g$ ولا بالحجم. فالنموذج الصغير والمسار الكبير لهما العدد نفسه ما دام الاحتكاك صغيرًا.}
+\test{برنامج فيه مسار يدفع ولا يشدّ، واحتكاك عند نقطة التلامس: $2.50$ لجسم ينزلق، و$2.70$ لكرة تتدحرج.}
+\try{نحسب نصف قطر الكرة $b$ أيضًا. المركز يسير على دائرة نصف قطرها $R-b$، فيصير الارتفاع، مقيسًا لمركز الكرة فوق أدنى مكان له، $2.7\,(R-b)$.}
+
+\section{اللفّة التي تهرب}
+\given{لفّة سلك نصف قطرها $R$ ونصف قطر محورها $r=\tfrac12R$. السلك يخرج من تحت المحور بزاوية $\alpha$ فوق الأرض، ونشدّه بقوّة صغيرة $F$، فتتدحرج ولا تنزلق (الشكل \ref{fig:reel}).}
+\ask{اتّجاه حركتها عند كلّ $\alpha$.}
+\sol درجة حرّيّة واحدة هي $x$ نحو اليد. نتخيّل دحرجة صغيرة $\delta x$. نقطة السلك عند المحور تتحرّك لسببين: المحور تقدّم $\delta x$، فمركّبته على اتّجاه السلك $\cos\alpha\,\delta x$. واللفّة دارت بالزاوية $\delta x/R$، فلفّت من السلك $r\,\delta x/R$. فاليد تتحرّك مع الشدّ بمقدار الفرق، والشغل
+\begin{equation}Q\,\delta x=F\left(\cos\alpha-\frac rR\right)\delta x .\label{eq:reel}\end{equation}
+الوزن ودفع الأرض والاحتكاك لا تشتغل، لأنّ نقطة التلامس ساكنة في الدحرجة. وإشارة $Q$ هي إشارة التسارع:
+\[\alpha=0:\ Q=+\tfrac12F,\qquad \alpha=90^\circ:\ Q=-\tfrac12F,\qquad \cos\alpha=\tfrac rR=\tfrac12:\ Q=0,\ \alpha=60^\circ .\]
+\fig{.42}{sketch5}{اللفّة عند الزاوية التي لا تسير فيها: امتداد السلك يمرّ بنقطة التلامس مع الأرض.}{fig:reel}
+\mean{يمكن أن نرى الجواب بالمسطرة. الاحتكاك ودفع الأرض يمرّان بنقطة التلامس، فلا عزم لهما حولها، والوزن يمرّ فوقها. يبقى عزم الشدّ. إذا مرّ امتداد السلك بنقطة التلامس فعزمه صفر. والمثلّث بين المركز ونقطة خروج السلك ونقطة التلامس قائم، فيه $\cos\alpha=r/R$.}
+\test{برنامج لا يعرف الدحرجة، بل الاحتكاك عند الأرض فقط: التسارع ينقلب عند $60.0^\circ$. وإذا كان عزم القصور $\tfrac12mR^2$ فالتسارع $\tfrac23\,(F/m)\,(\cos\alpha-\tfrac12)$.}
+\try{السلك يخرج الآن من أعلى المحور. إلى أين تسير عند $\alpha=0$؟ الجواب $Q=F(1+r/R)$: تأتي دائمًا، لكنّها أبطأ من اليد، لأنّ السلك ينفكّ في الطريق.}
+
+\section{كرتان متشابهتان}
+\given{كرتان لهما الكتلة $m$ ونصف القطر $b$. واحدة مصمتة، والأخرى مجوّفة رقيقة الجدار.}
+\ask{عزم القصور لكلّ منهما، وكيف نميّزهما.}
+\sol من المحاضرة الخامسة، على منحدر ميله $\alpha$ وعزم القصور $I=k\,m\,b^2$:
+\begin{equation}\ddot x=\frac{g\sin\alpha}{1+k}.\label{eq:roll}\end{equation}
+\textbf{حيلة المحاور الثلاثة.} عزم القصور حول المحور الأوّل مجموع $m_i(y_i^2+z_i^2)$، وهكذا للمحورين الآخرين. فإذا جمعنا الثلاثة ظهر كلّ مربّع مرّتين:
+\begin{equation}I_1+I_2+I_3=2\sum_i m_i\,(x_i^2+y_i^2+z_i^2)=2\sum_i m_i\,r_i^2 .\end{equation}
+والثلاثة متساوية بسبب التناظر. في المجوّفة $r_i=b$ لكلّ قطعة، فيكون $3I=2mb^2$، أي $k=\tfrac23$. وفي المصمتة متوسّط $r^2$ هو $\int_0^b r^4\dd r\big/\int_0^b r^2\dd r=\tfrac35b^2$، فيكون $k=\tfrac23\cdot\tfrac35=\tfrac25$.
+
+على منحدر طوله $2\ \mathrm m$ وميله $20^\circ$: زمن المصمتة $1.28\ \mathrm s$، وزمن المجوّفة $1.40\ \mathrm s$. وعندما تصل الأولى تكون الثانية قد قطعت $2\cdot\tfrac{7/5}{5/3}=1.68\ \mathrm m$، فهي وراءها بـ$0.32\ \mathrm m$.
+\mean{الكتلة تقول كم مادّة في الجسم، وعزم القصور يقول أين هي. الطاقة واحدة، والمجوّفة تضع منها نصيبًا أكبر في الدوران، فيبقى للسير أقلّ.}
+
+\textbf{علبة الماء.} الماء السائل لا يكاد يدور مع العلبة، فيقترب $k$ من الصفر ويصير التسارع قريبًا من $g\sin\alpha$. والماء المتجمّد يدور مع العلبة، $k\approx\tfrac12$. فتصل علبة الماء أوّلًا.
+
+\textbf{قلب الأرض.} من دوران محور الأرض البطيء ومن شكل جاذبيّتها نعرف $k\approx0.33$، أقلّ من $0.4$. فمادّتها أكثف عند المركز.
+\test{البرنامج يحسب العزم من نقاط عشوائيّة داخل الكرة وعلى سطحها: $0.400$ و$0.667$، ثمّ يسابق بينهما باحتكاك حقيقيّ.}
+\try{كرة مجوّفة جدارها سميك: نصف قطرها الداخليّ نصف الخارجيّ. الجواب $k=\tfrac25\,\dfrac{1-(1/2)^5}{1-(1/2)^3}=0.44$.}
+
+\section{الشاحنة في الممرّ}
+\given{شاحنة نصف قطر أضيق دائرة لها $\rho=5\ \mathrm m$، ووراءها مكان طوله $d$. ترجع على قوس زاويته $\beta$ إلى جهة، ثمّ على قوس مثله إلى الجهة الأخرى، ثمّ تتقدّم مستقيمة إلى أوّل المكان (الشكل \ref{fig:arcs}).}
+\ask{كم تنتقل نحو الجانب في كلّ مرّة؟ وكم مرّة نحتاج لننقلها $40\ \mathrm{cm}$؟}
+\sol كلّ قوس يرجع $\rho\sin\beta$ وينتقل نحو الجانب $\rho(1-\cos\beta)$. والقوسان معًا:
+\begin{equation}d=2\rho\sin\beta\approx2\rho\,\beta,\qquad s=2\rho\,(1-\cos\beta)\approx\rho\,\beta^2 .\end{equation}
+نحذف $\beta$:
+\begin{equation}s\approx\frac{d^2}{4\,\rho}.\label{eq:park}\end{equation}
+$d=2\ \mathrm m$ يعطي $20\ \mathrm{cm}$، فتكفي مرّتان. و$d=1\ \mathrm m$ يعطي $5\ \mathrm{cm}$، فنحتاج إلى ثماني مرّات.
+\fig{.5}{sketch6}{القوسان من فوق (الزاوية أكبر من الحقيقيّة). $d$ مسافة الرجوع، و$s$ الانتقال نحو الجانب.}{fig:arcs}
+\fig{.5}{truck}{الانتقال $s$ في مرّة واحدة مع طول المكان $d$. النقاط من برنامج يسير بخطوات صغيرة، والخطّان من الصيغة التامّة والصيغة القريبة \eqref{eq:park}.}{fig:truck}
+\mean{العجلات تمنع السرعة نحو الجانب في كلّ لحظة، ولا تمنع المكان نحو الجانب. هذا قيد غير هولونوميّ: يقلّل السرعات المسموحة ولا يقلّل الأماكن التي نصل إليها. والانتقال يأتي من حاصل ضرب حركتين، السير والدوران، لذلك يتناسب مع المربّع. واسم هذه الحركة الناتجة من ترتيب حركتين في الرياضيّات قوس لي (\en{Lie bracket}).}
+\test{$0.202\ \mathrm m$ لمترين و$0.050\ \mathrm m$ لمتر.}
+\try{كم مكانًا نحتاج لننقلها $40\ \mathrm{cm}$ في مرّة واحدة؟ الجواب $d=\sqrt{4\rho s}=2.8\ \mathrm m$.}
+
+\section{كرة تعود ولا تعود}
+\given{كرة نصف قطرها $b$ في أعلاها نقطة حمراء. ندحرجها بلا انزلاق حول مربّع ضلعه ربع محيطها $\tfrac12\pi b$: نحو اليمين، ثمّ بعيدًا عنّا، ثمّ نحو اليسار، ثمّ نحونا.}
+\ask{مكان النقطة في النهاية، وكم مرّة نكرّر المربّع حتّى تعود الكرة كما كانت.}
+\sol كلّ ضلع يدير الكرة $90^\circ$ حول خطّ أفقيّ عموديّ على السير. نتابع النقطة (الشكل \ref{fig:ball}):
+\begin{center}\small\begin{tabular}{@{}rll@{}}\toprule الضلع & محور الدوران & مكان النقطة بعده\\\midrule
+1 & الخطّ البعيد & من الأعلى إلى اليمين\\
+2 & خطّ اليمين واليسار & تبقى في اليمين، لأنّها على المحور\\
+3 & الخطّ البعيد، بالعكس & إلى الأعلى\\
+4 & خطّ اليمين واليسار، بالعكس & إلى الأمام، نحونا\\\bottomrule\end{tabular}\end{center}
+\fig{.42}{sketch7}{الكرة من أمامنا عند أركان المربّع. الأرقام ترتيب الأضلاع، والنقطة الحمراء بعد كلّ ضلع. الكرة في الأسفل إلى اليسار مرسومة بعد الضلع الرابع.}{fig:ball}
+\textbf{الدوران كلّه.} نأخذ $X$ نحو اليمين و$Y$ بعيدًا عنّا و$Z$ نحو الأعلى. الطريقة نفسها للاتّجاهات الثلاثة تعطي
+\begin{equation}X\to-Z,\qquad Y\to X,\qquad Z\to-Y .\end{equation}
+نطبّقها ثلاث مرّات: $X\to-Z\to Y\to X$، وكذلك الباقيان. فثلاثة مربّعات تعيد كلّ شيء. إذن المربّع الواحد دوران بثلث دورة، $120^\circ$، حول الاتّجاه الذي لا يتغيّر: $X+Y-Z\to-Z+X+Y$.
+\mean{دارت الكرة ربعًا وعكسه، وربعًا آخر وعكسه، ولم تعد إلى اتّجاهها الأوّل. لأنّ ترتيب الدوران مهمّ: ربع حول محور ثمّ ربع حول محور آخر ليس مثل العكس. ولو رجعنا من الطريق نفسه لعادت، لأنّ كلّ دوران يلغيه عكسه مباشرة.}
+
+\textbf{عدّ الأعداد.} مكان الكرة عددان واتّجاهها ثلاثة، والمجموع خمسة. والدحرجة بلا انزلاق وبلا دوران حول الخطّ الرأسيّ تترك سرعتين فقط. ومع ذلك نصل إلى كلّ الأعداد الخمسة بطرق مغلقة مثل هذا المربّع. فالدحرجة على أرض واسعة قيد غير هولونوميّ. أمّا على منحدر في خطّ واحد فالمسافة تحدّد الزاوية، $x=b\,\varphi$، والقيد هولونوميّ.
+\test{برنامج يدير الكرة بخطوات صغيرة حول نقطة التلامس: النقطة في الأمام، وزاوية الدوران كلّه $120.0^\circ$، وبعد ثلاثة مربّعات تعود الكرة كما كانت.}
+\try{مربّع ضلعه نصف المحيط. أين النقطة في النهاية؟ الجواب: في الأعلى، والكرة كما كانت تمامًا، لأنّ نصفي دورة حول محورين متعامدين لا يهمّ ترتيبهما.}
+
+\section*{حسابنا وحساب الحاسوب}
+\begin{center}\small\begin{tabular}{@{}rllll@{}}\toprule & & الصيغة & حسابنا & البرنامج\\\midrule
+1 & قوّة الرافعة عند $10^\circ$ & $3/\tan\alpha$ & $17.0\,W$ & $17.0\,W$\\
+2 & دورة المرآة & $2\pi\sqrt{2f/g}$ & $8.0\ \mathrm s$ & $8.0\ \mathrm s$\\
+3 & الكراسيّ عند $1.31\ \mathrm{rad/s}$ & المعادلة \eqref{eq:chair} & $45^\circ$ & $45^\circ$\\
+4 & قراءة الميزان & $4m_1m_2/(m_1+m_2)$ & $3\ \mathrm{kg}$ & $3.00\ \mathrm{kg}$\\
+5 & ارتفاع الطرف عند الترك & $2/3$ & $0.667$ & $0.667$\\
+6 & ارتفاع البداية للكرة & $27/10$ & $2.70\,R$ & $2.70\,R$\\
+7 & زاوية انقلاب الاتّجاه & $\cos\alpha=r/R$ & $60^\circ$ & $60.0^\circ$\\
+8 & عزم القصور للمجوّفة & $2/3$ & $0.667$ & $0.667$\\
+9 & انتقال الشاحنة في مترين & $d^2/4\rho$ & $0.20\ \mathrm m$ & $0.20\ \mathrm m$\\
+10 & دوران المربّع & ثلث دورة & $120^\circ$ & $120.0^\circ$\\\bottomrule
+\end{tabular}\end{center}
+
+\section*{تشغيل البرامج}
+\en{\texttt{python run\_all.py out}} يعيد كلّ الأرقام والأشكال وهذا الملفّ من البداية. والاختبارات العشرة كلّها في الملفّ \en{\texttt{sim/workshop.py}}، وكلّ اختبار قطعة مستقلّة فيها أعداد المسألة في أوّلها.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+طاقة الوضع & \en{potential energy} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+شغل & \en{work} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+قطع مكافئ & \en{parabola} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مسار & \en{path} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+مشتقّة & \en{derivative} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+تسارع & \en{acceleration} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+لاغرانجيّ & \en{Lagrangian} & العلم والتكنولوجيا، ج 2\\
+ميل & \en{slope} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+قيد & \en{constraint} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+القوّة المعمّمة & \en{generalized force} & دمشق، فيزياء؛ العلم والتكنولوجيا، ج 2\\
+شغل افتراضيّ & \en{virtual work} & الخطيب\\
+السرعة الحرجة & \en{critical speed} & الخطيب؛ العلم والتكنولوجيا، ج 1\\
+طاقة الوضع الفعّالة & \en{effective potential energy} & قريب منه: كُمون فعَّال (دمشق، فيزياء)\\
+التفرّع & \en{bifurcation} & من الأبحاث\\
+عزم القصور الذاتيّ & \en{moment of inertia} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+تناظر & \en{symmetry} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+حفظ الطاقة & \en{conservation of energy} & ألكسو، فيزياء؛ ألكسو، رياضيّات\\
+احتكاك & \en{friction} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مركز الكتلة & \en{centre of mass} & ألكسو، رياضيّات؛ الخطيب\\
+رافعة المقصّ & \en{scissor lift} & من الأبحاث\\
+تفرّع غير تامّ & \en{imperfect bifurcation} & من الأبحاث\\
+بكرة & \en{pulley} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+شدّ الحبل & \en{tension} & من الأبحاث\\
+تلسكوب & \en{telescope} & الخطيب\\
+الزئبق & \en{mercury} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+قوس لي & \en{Lie bracket} & من الأبحاث\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{surdej2023} J. Surdej \emph{et al.}, \emph{The 4m International Liquid Mirror Telescope project}, \href{https://arxiv.org/abs/2311.05615}{arXiv:2311.05615 (2023)}.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002).
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976).
+\bibitem{taylor} J. R. Taylor, \emph{Classical Mechanics}, University Science Books (2005).
+\end{thebibliography}\end{english}\endgroup
+\end{document}

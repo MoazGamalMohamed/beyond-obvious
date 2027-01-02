@@ -1,0 +1,47 @@
+% sketch.tex: the drawings of the written solutions (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{7A4FB5}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+\begin{document}
+% 1 the scissor lift
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i in {0,1,2} {\draw[O,line width=1.8pt] (0,\i*1.1) -- (3.2,\i*1.1+1.1); \draw[B,line width=1.8pt] (3.2,\i*1.1) -- (0,\i*1.1+1.1); \fill (1.6,\i*1.1+.55) circle (1.8pt);}
+\draw[line width=2.2pt] (-.3,3.36) -- (3.5,3.36); \draw[fill=P!15,draw=P] (1.2,3.42) rectangle (2,3.95); \node at (1.6,3.68) {$W$}; \draw[K!60] (-.9,-.14) -- (5.2,-.14);
+\draw[->,line width=1.5pt,O] (4.9,0) -- (3.4,0) node[pos=.3,above] {$F$}; \draw[G] (1.1,0) arc[start angle=0,end angle=19,radius=1.1]; \draw[dashed,K!50] (0,0) -- (1.9,0); \node[G] at (1.42,.2) {$\alpha$}; \node[O] at (2.55,.58) {$l$};
+\draw[<->] (-.7,0) -- (-.7,3.3) node[midway,left] {$z$}; \draw[<->] (0,-.45) -- (3.2,-.45) node[midway,below] {$x$}; \draw[fill=white] (3.2,0) circle (.1); \fill (0,0) circle (.08);
+\end{tikzpicture}
+% 2 the flying chair
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=2.4pt] (0,-3.6) -- (0,.4); \draw[line width=1.8pt,O] (0,0) -- (2,0) node[midway,above] {$d$}; \draw[dashed,K!60] (2,0) -- (2,-3.1); \draw[line width=1.4pt] (2,0) -- (3.9,-2.264) node[midway,above right=-1pt] {$l$}; \fill[B] (3.9,-2.264) circle (.15);
+\draw[G] (2,-1) arc[start angle=-90,end angle=-50,radius=1]; \node[G] at ($(2,0)+(-70:1.28)$) {$\theta$}; \draw[->,G] (-.45,.72) arc[start angle=200,end angle=340,x radius=.48,y radius=.18]; \node[G] at (.75,.8) {$\Omega$}; \draw[<->] (0,-3.0) -- (3.9,-3.0) node[midway,below] {$d+l\sin\theta$}; \draw[dashed,K!50] (3.9,-2.45) -- (3.9,-3.1);
+\end{tikzpicture}
+% 3 the pulley on the balance
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=1.4pt] (0,1.3) -- (0,.55); \draw[fill=B!7] (0,0) circle (.55); \fill (0,0) circle (1.6pt); \draw (-.55,0) -- (-.55,-1.7) (.55,0) -- (.55,-2.5); \draw[fill=O!15,draw=O] (-1,-1.7) rectangle (-.1,-2.5); \node at (-.55,-2.1) {$m_1$}; \draw[fill=B!12,draw=B] (.25,-2.5) rectangle (.85,-3.05); \node at (.55,-2.78) {$m_2$};
+\draw[dashed,K!50] (-1.9,0) -- (1.9,0); \draw[<->,O] (-1.5,0) -- (-1.5,-1.7) node[midway,left] {$x_1$}; \draw[<->,B] (1.4,0) -- (1.4,-2.5) node[midway,right] {$x_2$}; \draw[->,line width=1.3pt] (0,.6) -- (0,1.5) node[right,pos=.85] {$2\,|\lambda|$};
+\end{tikzpicture}
+% 4 the ladder and the circle of its middle
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=2pt,K!70] (0,4.4) -- (0,0) -- (4.6,0); \draw[line width=2pt,O] (0,3.277) -- (2.294,0); \draw[dashed,B] (0,2) arc[start angle=90,end angle=0,radius=2]; \draw[B] (0,0) -- (1.147,1.638) node[pos=.62,right] {$l/2$}; \fill[B] (1.147,1.638) circle (2.6pt);
+\draw[G] (0,2.45) arc[start angle=-90,end angle=-55,radius=.83]; \node[G] at (.3,2.2) {$\theta$}; \draw[->,line width=1.4pt,P] (0,3.277) -- (1.2,3.277) node[above] {$\lambda$}; \draw[->,B,line width=1.2pt] (1.147,1.638) -- (2.3,1.638) node[right] {$\dot x$};
+\end{tikzpicture}
+% 5 the reel: three pulls, and the line through the contact point
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[K!60] (-1.8,0) -- (5,0); \draw[fill=O!8] (0,1.4) circle (1.4); \draw[fill=white] (0,1.4) circle (.7); \fill (0,1.4) circle (1.6pt); \draw (0,1.4) -- (-.7,1.4) node[midway,above] {$r$}; \draw (0,1.4) -- (-.99,2.39) node[pos=.8,above right=-2pt] {$R$};
+\draw[->,line width=1.5pt,O] ($(0,1.4)+(-30:.7)$) -- ++(60:3.1) node[right] {$F$}; \draw[dashed,G] ($(0,1.4)+(-30:.7)$) -- (0,0); \fill[G] (0,0) circle (2.4pt); \draw[G] (.75,0) arc[start angle=0,end angle=60,radius=.75]; \node[G] at (30:1.05) {$\alpha$}; \draw[->,B,line width=1.2pt] (2.6,-.35) -- (4.2,-.35) node[midway,below] {$x$};
+\end{tikzpicture}
+% 6 the two arcs of the truck (angles drawn larger than they are)
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[dashed,K!60] (0,0) -- (0,3) node[pos=.6,right] {$\rho$}; \draw[dashed,K!60] (0,3) -- (-2.152,.91); \draw[G] (0,2.2) arc[start angle=-90,end angle=-134.2,radius=.8]; \node[G] at ($(0,3)+(-112:1.08)$) {$\beta$};
+\draw[B,line width=1.7pt] (0,0) arc[start angle=-90,end angle=-135.84,radius=3]; \draw[B,line width=1.7pt] (-4.304,1.82) arc[start angle=90,end angle=44.16,radius=3]; \fill[O] (0,0) circle (3pt) (-4.304,1.82) circle (3pt);
+\draw[<->] (-4.304,-.45) -- (0,-.45) node[midway,below] {$d$}; \draw[<->] (-4.75,0) -- (-4.75,1.82) node[midway,left] {$s$}; \draw[dashed,K!40] (-4.9,0) -- (0,0);
+\end{tikzpicture}
+% 7 the ball round the square, the places of the red point
+\begin{tikzpicture}[x=1cm,y=1cm]
+\newcommand{\ball}[3]{\draw[fill=B!5] #1 circle (.62); \fill[O] ($#1+#2$) ellipse #3;}
+\draw[K!50,line width=1.2pt] (0,0) rectangle (4,3); \ball{(-.35,-.35)}{(0,0)}{(.17 and .17)} \ball{(4,0)}{(.53,0)}{(.07 and .17)} \ball{(4,3)}{(.53,0)}{(.07 and .17)} \ball{(0,3)}{(0,.53)}{(.17 and .07)}
+\draw[->,line width=1.3pt] (1.2,0) -- (2.6,0) node[midway,below] {1}; \draw[->,line width=1.3pt] (4,1.0) -- (4,2.0) node[midway,right] {2}; \draw[->,line width=1.3pt] (2.7,3) -- (1.3,3) node[midway,above] {3}; \draw[->,line width=1.3pt] (0,2) -- (0,1) node[midway,left] {4};
+\end{tikzpicture}
+\end{document}

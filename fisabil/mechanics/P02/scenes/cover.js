@@ -1,0 +1,3 @@
+// cover.js: the cover of problem session 2: the balance that shows 3 and not 4
+import * as B from 'board'; import { K, A, put } from 'board'; import { shotScale } from './shop3d.js';
+export const poster = () => { const g = B.g; shotScale(.3, 3, 0, { cam: [.9, 2.9, 4.6], look: [-.95, 2.85, 0], fov: 38 }); const d = g.createLinearGradient(0, 0, 1250, 0); d.addColorStop(0, 'rgba(5,14,24,.93)'); d.addColorStop(.62, 'rgba(5,14,24,.72)'); d.addColorStop(1, 'rgba(5,14,24,0)'); g.fillStyle = d; g.fillRect(0, 0, 1920, 1080); g.save(); g.shadowColor = 'rgba(2,8,14,.95)'; g.shadowBlur = 30; put(A`{m|3+1=3}`, 860, 380, 250, { c: K.w }); put(A`*أين ذهب الكيلوغرام؟`, 900, 690, 150, { c: K.y }); put(A`مسائل محلولة`, 880, 960, 110, { c: K.c }); g.restore(); };
