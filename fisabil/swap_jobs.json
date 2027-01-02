@@ -1,16 +1,26 @@
 {
- "shards": 1,
- "parallel": 1,
+ "shards": 2,
+ "parallel": 2,
  "jobs": [
   {
-   "code": "FS-P081",
-   "base": "gpu_takes_d16/FS-P081",
+   "code": "FS-P084",
+   "base": "gpu_takes_d16/FS-P084",
+   "line": 8,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "reworded"
+  },
+  {
+   "code": "FS-B34",
+   "base": "gpu_takes_d16/FS-B34",
    "line": 2,
    "words": "*",
    "k": 16,
    "min_clean": 1,
    "keep_top": 3,
-   "why": "reworded: جري / وقعت fail every take"
+   "why": "reworded"
   }
  ]
 }
