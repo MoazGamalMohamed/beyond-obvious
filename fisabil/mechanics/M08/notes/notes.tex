@@ -1,0 +1,302 @@
+% notes.tex: written notes of Lecture 8 of analytical mechanics (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، المحاضرة 8}}\fancyhead[L]{\small\textarabic{زخم ليس كتلة في سرعة}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries زخم ليس كتلة في سرعة}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، المحاضرة 8: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+في سنة 1986 صنع تونومورا وزملاؤه حلقة مغناطيسيّة عرضها ستّة أجزاء من ألف جزء من المليمتر، وغلّفوها بموصل فائق، فبقي المجال محبوسًا في داخلها \cite{tonomura1986}. ثمّ أرسلوا موجة إلكترونات، جزء منها في ثقب الحلقة وجزء خارجها. لم يلمس المجال أيّ منهما، ومع ذلك تحرّكت خطوط التداخل نصف خطوة. ولغز ثان: إلكترون يدور في مجال منتظم. المكان حوله متشابه، وسرعته تغيّر اتّجاهها دائمًا. فأين الزخم الذي وعدت به مبرهنة نويثر؟
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.3cm}>{\raggedleft\arraybackslash}p{5.9cm}>{\raggedleft\arraybackslash}p{4.0cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & ما لاغرانجيّ الشحنة؟ & حدّ جديد $e\,\vec v\cdot\vec A$ (المبرهنة \ref{thm:lor}) & أيّ زخم يُحفظ؟\\
+2 & أيّ زخم يبقى؟ & $\vec p=m\vec v+e\vec A$، وهو مركز الدائرة (المعادلة \ref{eq:centre}) & هل $\vec A$ حقيقة أم اختيار؟\\
+3 & ماذا نختار وماذا نقيس؟ & عند نقطة اختيار، وعلى حلقة حقيقة (المبرهنة \ref{thm:gauge}) & ما معنى $e\vec A$؟\\
+4 & ما معنى $e\vec A$؟ & زخم مخزون، وعقرب يدور (المعادلتان \ref{eq:store} و\ref{eq:ab}) & أين نرى هذا في الطبيعة؟\\
+5 & ماذا يحمي الأرض؟ & منطقة ممنوعة من زخم محفوظ (المعادلة \ref{eq:cut}) & كيف نحلّ حركة جسمين معًا؟ (المحاضرة 9)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: معادلة أويلر ولاغرانج، ومبرهنة نويثر (المحاضرة السادسة)، ودالّة الطاقة (المحاضرة السابعة). $T$ طاقة الحركة و$U$ طاقة الوضع، والنقطة فوق الرمز مشتقّة بالنسبة إلى الزمن. \textbf{الحرف $e$ هو شحنة الجسيم نفسه:} موجبة للبروتون وسالبة للإلكترون. و$\vec B$ المجال المغناطيسيّ، و$\vec A$ الجهد المتّجه.
+
+\section{الخطوة الأولى: لاغرانجيّ الشحنة}
+\want{لاغرانجيًّا تخرج منه القوّة المغناطيسيّة.}
+\subsection{القوّة التي نعرفها من التجربة}
+شحنة واقفة في مجال مغناطيسيّ لا قوّة عليها. وإذا تحرّكت كانت القوّة عموديّة على السرعة وعلى المجال وتكبر معهما:
+\begin{equation}\vec F=e\,\vec v\times\vec B .\label{eq:lorentz}\end{equation}
+اسمها \textbf{قوّة لورنتس} (\en{Lorentz force}). طاقة وضع مثل $U(\vec r)$ لا تكفي لوصفها، لأنّها تعرف الموضع ولا تعرف السرعة. فنحتاج في $L$ إلى حدّ تدخله السرعة.
+
+\subsection{أبسط حدّ}
+الأبسط أن تظهر السرعة مرّة واحدة. ولها ثلاث مركّبات، فنضرب كلّ واحدة في عدد يتعلّق بالموضع. الأعداد الثلاثة سهم عند كلّ نقطة، هو \textbf{الجهد المتّجه} (\en{vector potential}) $\vec A(\vec r,t)$:
+\begin{equation}L=\tfrac12m\vec v^{\,2}-U(\vec r)+e\,\vec v\cdot\vec A(\vec r,t).\label{eq:L}\end{equation}
+\mean{إذا سارت الشحنة الموجبة مع السهم زاد الفعل، وإذا سارت عكسه نقص. فالفعل صار يميّز بين الذهاب والإياب.}
+
+\begin{thm}[القوّة من اللاغرانجيّ]\label{thm:lor}
+معادلة أويلر ولاغرانج للاغرانجيّ \eqref{eq:L} هي
+\begin{equation}m\dot{\vec v}=-\nabla U-e\,\frac{\partial\vec A}{\partial t}+e\,\vec v\times\vec B,\qquad\vec B=\nabla\times\vec A .\label{eq:eom}\end{equation}
+\end{thm}
+\begin{proof}
+نكتب المركّبة $x$. الزخم $p_x=\partial L/\partial\dot x=m\dot x+eA_x$. الشحنة تتحرّك فترى سهمًا جديدًا في كلّ لحظة:
+\[\dot p_x=m\ddot x+e\left(\frac{\partial A_x}{\partial t}+\dot x\frac{\partial A_x}{\partial x}+\dot y\frac{\partial A_x}{\partial y}+\dot z\frac{\partial A_x}{\partial z}\right).\]
+والطرف الثاني
+\[\frac{\partial L}{\partial x}=-\frac{\partial U}{\partial x}+e\left(\dot x\frac{\partial A_x}{\partial x}+\dot y\frac{\partial A_y}{\partial x}+\dot z\frac{\partial A_z}{\partial x}\right).\]
+نساوي بينهما. الحدّ $\dot x\,\partial A_x/\partial x$ في الطرفين فيُحذف، ويبقى
+\[m\ddot x=-\frac{\partial U}{\partial x}-e\frac{\partial A_x}{\partial t}+e\,\dot y\underbrace{\left(\frac{\partial A_y}{\partial x}-\frac{\partial A_x}{\partial y}\right)}_{B_z}-e\,\dot z\underbrace{\left(\frac{\partial A_x}{\partial z}-\frac{\partial A_z}{\partial x}\right)}_{B_y}.\]
+هذه هي المركّبة $x$ من \eqref{eq:eom}. والمركّبتان الأخريان مثلها.
+\end{proof}
+\textbf{الدوران.} الفرق بين المشتقّتين اسمه \textbf{الدوران} (\en{curl}). نتخيّل الأسهم ماء يجري ونضع فيه عجلة صغيرة (الشكل \ref{fig:wheel}). إذا كان الماء أسرع على جانب منها دارت. وإذا كانت الأسهم كلّها متساوية ومتوازية لم تدر: لا مجال ولا قوّة، مع أنّ $\vec A$ ليس صفرًا.
+\fig{.62}{sketch1}{الأسهم $\vec A$ وعجلة صغيرة. إلى اليسار: السهم يطول كلّما ابتعدنا عن خطّ الوسط، والعجلة تدور، و$\vec B$ ليس صفرًا. إلى اليمين: الأسهم متساوية، فلا دوران.}{fig:wheel}
+
+\textbf{والحدّ $-e\,\partial\vec A/\partial t$} قوّة على الشحنة ولو كانت ساكنة. هذا هو المجال الكهربائيّ الذي يصنعه مجال مغناطيسيّ يتغيّر، أي قانون فاراداي. سنحتاج إليه في الخطوة الرابعة.
+
+\subsection{لا طاقة من المجال المغناطيسيّ}
+دالّة الطاقة من المحاضرة السابعة $H=\vec p\cdot\vec v-L$. والحدّ الجديد فيه سرعة واحدة، فيُحذف:
+\begin{equation}H=m\vec v^{\,2}+e\vec v\cdot\vec A-L=\tfrac12m\vec v^{\,2}+U .\label{eq:H}\end{equation}
+فإذا كان المجال لا يتغيّر مع الزمن ولم يكن هناك $U$ بقي مقدار السرعة ثابتًا. المجال يدير الشحنة ولا يعطيها طاقة.
+
+\textbf{للسرعات العالية} نضع $-mc^2\sqrt{1-v^2/c^2}$ مكان $\tfrac12mv^2$ (المحاضرة التاسعة والعشرون)، فيصير $m\gamma_v\vec v$ مكان $m\vec v$، حيث $\gamma_v=1/\sqrt{1-v^2/c^2}$ عدد ثابت ما دامت السرعة ثابتة. كلّ ما نفعله هنا يبقى صحيحًا بعد هذا التبديل. وسنستعمله للأشعّة الكونيّة.
+
+\textbf{اختبار.} برنامجان لا يعرف أحدهما الآخر. الأوّل يحلّ قوّة لورنتس. والثاني لا يعرف القوّة: يأخذ \eqref{eq:L} ونقطتي البداية والنهاية والزمن، ويبحث عن المسار الذي يستقرّ عنده الفعل. أكبر مسافة بين المسارين $5\times10^{-4}$ من نصف قطر الدائرة.
+\nextstep{في $L$ حدّ جديد فيه السرعة، فالزخم تغيّر. أيّ زخم يُحفظ؟}
+
+\section{الخطوة الثانية: الزخم الذي يبقى}
+\want{الزخم الذي وعدت به مبرهنة نويثر.}
+\subsection{الزخم القانونيّ}
+\begin{equation}\vec p=\frac{\partial L}{\partial\vec v}=m\vec v+e\vec A .\label{eq:p}\end{equation}
+اسمه \textbf{الزخم القانونيّ} (\en{canonical momentum}). له جزآن: الكتلة في السرعة، والشحنة في الجهد.
+
+نجرّبه على مجال منتظم $B$ يخرج من الصفحة. أبسط جهد يعطيه $\vec A=(-By,\,0)$: أسهم أفقيّة تطول كلّما ابتعدنا عن خطّ الوسط، واتّجاهها فوق الخطّ عكس اتّجاهها تحته. لا يظهر $x$ في $L$، إذن
+\begin{equation}p_x=m\dot x-eB\,y=\text{ثابت}.\label{eq:px}\end{equation}
+\mean{الشحنة تدور، فيتغيّر الجزء الأوّل. وهي تصعد وتنزل، فيتغيّر الجزء الثاني بالمقدار نفسه وبعكس الإشارة. والمجموع خطّ مستقيم (الشكل \ref{fig:circle}).}
+\fig{.6}{circle}{إلكترون في مجال منتظم، والوحدات $m=|e|=B=1$. (a) مع $\vec A=(-By,0)$: جزآ الزخم القانونيّ ومجموعهما. (b) المجموع نفسه محسوبًا بثلاثة جهود للمجال نفسه: المسار واحد، و$p_x$ يتغيّر مع اختيارنا.}{fig:circle}
+
+\subsection{العدد الثابت هو مركز الدائرة}
+القوّة المغناطيسيّة عموديّة على السرعة ومقدارها $|e|vB$، فالمسار دائرة:
+\begin{equation}r_{\mathrm c}=\frac{mv}{|e|B},\qquad\omega_{\mathrm c}=\frac{|e|B}{m}.\label{eq:rc}\end{equation}
+زمن الدورة لا يتعلّق بالسرعة: السريع يدور على دائرة أكبر. وليكن مركز الدائرة $(x_{\mathrm c},y_{\mathrm c})$. حين تمرّ الشحنة بارتفاع المركز تكون سرعتها رأسيّة، فيكون $\dot x=0$، ومن \eqref{eq:px}
+\begin{equation}p_x=-eB\,y_{\mathrm c}.\label{eq:centre}\end{equation}
+وإذا اخترنا أسهمًا عموديّة $\vec A=(0,Bx)$ للمجال نفسه، لم يظهر $y$ في $L$، فكان $p_y=m\dot y+eBx=eB\,x_{\mathrm c}$ ثابتًا.
+\mean{المكان متشابه، فيجب أن يبقى شيء. لا تبقى السرعة، بل يبقى مركز الدائرة.}
+
+\subsection{الانجراف}
+ندفع الإلكترون بقوّة ثابتة $F$ إلى أعلى، أي $U=-Fy$. لا يظهر $x$ في $L$، فيبقى \eqref{eq:px} صحيحًا. والإلكترون لا يستطيع أن يصعد كثيرًا، لأنّ الصعود يحتاج إلى $\dot x$ أكبر، والطاقة التي تعطيها القوّة محدودة. وما دام لا يبتعد، فالقوّة المتوسّطة عليه صفر:
+\begin{equation}F+e(\langle\vec v\rangle\times\vec B)_y=0\quad\Longrightarrow\quad\langle\dot x\rangle=\frac{F}{eB}.\label{eq:drift}\end{equation}
+هذا هو \textbf{الانجراف} (\en{drift}): ندفع إلى أعلى فيذهب إلى الجانب. والإلكترون شحنته سالبة، فيذهب في الشكل \ref{fig:drift} إلى اليسار.
+
+\textbf{من السكون.} عند البداية $p_x=0$، فيكون $m\dot x=eBy$. وطاقة الحركة عند أعلى نقطة كلّها أفقيّة، و$\tfrac12m\dot x^2=Fy$، إذن
+\begin{equation}y_{\max}=\frac{2mF}{e^2B^2}.\label{eq:ymax}\end{equation}
+والمسار \textbf{دويريّ} (\en{cycloid}): دائرة نصف قطرها $y_{\max}/2$ يُحمل مركزها بسرعة الانجراف. فلنكتب $\vec v=\langle\vec v\rangle+\vec u$، تُحذف $F$ من المعادلة، ويبقى $m\dot{\vec u}=e\,\vec u\times\vec B$، أي دوران منتظم. والدوران مع السير على خطّ يرسم دويريًّا. وهو منحنى أسرع منحدر في المحاضرة الثانية.
+\fig{.6}{drift}{إلكترون يُدفع إلى أعلى بقوّة $F=0.35$ في مجال منتظم، والوحدات $m=|e|=B=1$. ينجرف إلى اليسار بالسرعة $F/(eB)$ سواء بدأ ساكنًا أو بدأ بسرعة.}{fig:drift}
+
+\textbf{في المطبخ.} في قلب فرن الميكروويف أنبوب اسمه \en{magnetron}: سلك ساخن، ومجال كهربائيّ نحو المحور، ومجال مغناطيسيّ على امتداده. فتنجرف الإلكترونات حول السلك، ومن دورانها تخرج الموجات التي تسخّن الطعام.
+\nextstep{استعملنا جهدين للمجال نفسه. فهل $\vec A$ شيء واحد، أم نحن نختاره؟}
+
+\section{الخطوة الثالثة: ما نختاره وما نقيسه}
+\want{أن نفصل بين ما نختاره نحن وما يقيسه الجهاز.}
+\subsection{ارتفاع التلّ}
+للمجال المنتظم نفسه جهد ثالث يلتفّ حول المركز: $\vec A=\tfrac B2(-y,\,x)$. والفرق بين كلّ جهدين من هذه الجهود أسهم كمنحدرات تلّ. نسمّي ارتفاع التلّ $\chi(\vec r,t)$ (كاي):
+\begin{equation}\vec A'=\vec A+\nabla\chi .\label{eq:gauge}\end{equation}
+منحدر التلّ لا يدير عجلة، أي $\nabla\times\nabla\chi=0$، لأنّ ترتيب المشتقّتين لا يهمّ: $\partial_x\partial_y\chi=\partial_y\partial_x\chi$. فالمجال $\vec B$ هو نفسه. بين الجهدين الأوّل والثاني $\chi=Bxy$.
+
+\begin{thm}[التحويل المعياريّ]\label{thm:gauge}
+ليكن $U'=U-e\,\partial\chi/\partial t$ و$\vec A'=\vec A+\nabla\chi$. عندئذ يتغيّر الفعل بالمقدار نفسه لكلّ المسارات التي لها الطرفان نفساهما:
+\begin{equation}S'=S+e\,\chi(\vec r_2,t_2)-e\,\chi(\vec r_1,t_1).\label{eq:Sg}\end{equation}
+فلا يتغيّر المسار الذي تختاره الطبيعة. أمّا الزخم القانونيّ فيتغيّر: $\vec p\,'=\vec p+e\nabla\chi$.
+\end{thm}
+\begin{proof}
+يزيد اللاغرانجيّ \eqref{eq:L} بالمقدار $e\,\vec v\cdot\nabla\chi+e\,\partial\chi/\partial t=e\,\dd\chi/\dd t$، أي الشحنة في سرعة تغيّر الارتفاع تحتها. ومجموعه مع الزمن هو الفرق بين ارتفاع النهاية وارتفاع البداية. وهذا لا يتعلّق بالطريق بينهما.
+\end{proof}
+اسم هذا \textbf{التحويل المعياريّ} (\en{gauge transformation}).
+\mean{كالارتفاع: نقيس درجات السلّم من أرض الغرفة أو من سطح البحر. يتغيّر كلّ عدد، ولا يتغيّر الفرق بين درجتين. لذلك لا يقيس $\vec p$ جهاز عند نقطة. الذي يقيسه الجهاز هو $m\vec v$.}
+\textbf{اختبار.} الفرق بين الفعلين مع جهدين مختلفين خرج واحدًا لخمسة مسارات اخترناها بلا ترتيب، والفعل نفسه مختلف من مسار إلى مسار.
+
+\subsection{الذي لا يتغيّر: المجموع على حلقة}
+نمشي في حلقة مغلقة ونجمع $\vec A\cdot\dd\vec\ell$. إذا أضفنا $\nabla\chi$ لم يتغيّر المجموع، لأنّنا رجعنا إلى الارتفاع نفسه.
+\begin{thm}[ستوكس]\label{thm:stokes}
+\begin{equation}\oint\vec A\cdot\dd\vec\ell=\iint\vec B\cdot\dd\vec a=\Phi .\label{eq:stokes}\end{equation}
+$\Phi$ هو \textbf{التدفّق المغناطيسيّ} (\en{magnetic flux}) الذي يمرّ في الحلقة.
+\end{thm}
+\begin{proof}
+نملأ الحلقة بمربّعات صغيرة ضلعها $\epsilon$ وندور حول كلّ واحد (الشكل \ref{fig:stokes}). كلّ ضلع في الداخل نمشيه مرّتين في اتّجاهين متعاكسين، فيُحذف، ويبقى المحيط. وحول مربّع واحد
+\[\epsilon\left[A_y(x+\epsilon)-A_y(x)\right]-\epsilon\left[A_x(y+\epsilon)-A_x(y)\right]\to\epsilon^2\left(\frac{\partial A_y}{\partial x}-\frac{\partial A_x}{\partial y}\right)=\epsilon^2B_z .\]
+نجمع المربّعات فنحصل على $\Phi$.
+\end{proof}
+\fig{.4}{sketch2}{الأضلاع في الداخل تُحذف، ويبقى المحيط. والمجال محبوس في القرص الأخضر، والمجموع على المحيط ليس صفرًا.}{fig:stokes}
+\textbf{النتيجة المهمّة.} ليكن المجال محبوسًا في مكان صغير، ونحن نمشي حوله من بعيد. على طريقنا $\vec B=0$، والمجموع $\Phi\neq0$. إذن لا يمكن أن يكون $\vec A$ صفرًا على الطريق كلّه، مهما اخترنا. واختبرنا هذا بجمع $\vec A$ على حلقتين مختلفتين حول المجال: خرج $\Phi$ في المرّتين. وعلى حلقة لا تحيط به خرج صفر.
+\nextstep{ما المعنى الفيزيائيّ للمقدار $e\vec A$؟}
+
+\section{الخطوة الرابعة: زخم مخزون}
+\want{معنى الجزء الثاني من الزخم، ثمّ الجواب عن حلقة تونومورا.}
+\subsection{الملفّ والقرص}
+ملفّ لولبيّ (\en{solenoid}) طويل فيه تيّار، والتدفّق فيه $\Phi$. في الخارج لا مجال، ومن التماثل و\eqref{eq:stokes} على دائرة نصف قطرها $r$
+\begin{equation}A_\varphi=\frac{\Phi}{2\pi r}.\label{eq:Aphi}\end{equation}
+حوله قرص يدور بلا احتكاك، وعلى حافّته كرات مشحونة (الشكل \ref{fig:disk}). كلّ شيء ساكن. نقطع التيّار، فيدور القرص وحده! هذا لغز وضعه فاينمان لطلّابه \cite{feynman}.
+
+\textbf{الجواب.} الملفّ متشابه حول محوره، فلا تظهر الزاوية $\varphi$ في $L$، والزخم القانونيّ حول المحور محفوظ:
+\begin{equation}p_\varphi=r\,(mv_\varphi+eA_\varphi)=\text{ثابت}\quad\Longrightarrow\quad mv_\varphi\Big|_{\text{بعد}}=eA_\varphi\Big|_{\text{قبل}} .\label{eq:store}\end{equation}
+\mean{$e\vec A$ زخم مخزون. لا نراه والشحنة ساكنة. وإذا اختفى المجال ظهر كلّه سرعة.}
+\fig{.5}{sketch3}{ملفّ لولبيّ وحوله قرص عليه كرات مشحونة. حين ينقطع التيّار يدور القرص.}{fig:disk}
+
+\textbf{من الذي دفع؟} قانون فاراداي. حين يتغيّر التدفّق ينشأ حول الملفّ مجال كهربائيّ $E_\varphi=-\dot\Phi/2\pi r$. ومجموع دفعه $\int eE_\varphi\,\dd t=e\Phi/2\pi r=eA_\varphi$. لا يتعلّق بالطريقة التي اختفى بها التيّار. هذا المعنى كان عند ماكسويل نفسه، وهو مشروح في \cite{semon1996}.
+
+\textbf{اختبار.} برنامج يعرف التيّار وقانون بيو وسافار وقانون فاراداي. المجال في داخل الملفّ $6.3\ \mathrm{mT}$، وعلى بعد $10\ \mathrm{cm}$ نحو $2\times10^{-3}\ \mathrm{mT}$ لأنّ طول الملفّ محدود. قطعنا التيّار بسرعة ثمّ ببطء. في المرّتين أخذت الكرة الزخم نفسه، وهو $eA_\varphi$ (الشكل \ref{fig:kick}).
+\fig{.6}{kick}{(a) الزخم الذي تأخذه الكرة، مقسومًا على شحنتها، من قانون فاراداي (نقاط)، والجهد $A_\varphi$ محسوبًا من التيّار (خطّ)، مع البعد $r$. (b) الزخم مع الزمن حين ينقطع التيّار في $10\ \mathrm{ms}$ وفي $80\ \mathrm{ms}$.}{fig:kick}
+
+\subsection{الساعات تفترق}
+في المحاضرة الأولى كان لكلّ مسار عقرب يدور بالزاوية $S/\hbar$، و$\hbar=h/2\pi$. الحدّ الجديد في الفعل
+\begin{equation}\int e\,\vec v\cdot\vec A\,\dd t=e\int\vec A\cdot\dd\vec\ell .\label{eq:Sline}\end{equation}
+لا تظهر فيه السرعة ولا الزمن، بل الطريق وحده. مسار في ثقب الحلقة ومسار خارجها. نذهب على الأوّل ونرجع على الثاني، فهذه حلقة مغلقة. إذن الفرق بين العقربين من هذا الحدّ
+\begin{equation}\Delta=\frac e\hbar\oint\vec A\cdot\dd\vec\ell=\frac{e\,\Phi}{\hbar}=\pm2\pi\,\frac{\Phi}{\Phi_0},\qquad\Phi_0=\frac{h}{|e|}=4.14\times10^{-15}\ \mathrm{Wb}.\label{eq:ab}\end{equation}
+هذا \textbf{تأثير أهارونوف وبوم} (\en{Aharonov--Bohm effect}) \cite{aharonov1959}. إذا كان $\Phi=\Phi_0/2$ افترق العقربان نصف دورة، فصار المضيء مظلمًا. وإذا كان $\Phi=\Phi_0$ أكمل العقرب دورة وعادت الصورة كما كانت.
+\mean{الذي يقيسه الإلكترون ليس $\vec A$ عند نقطة، بل مجموعه على الحلقة. وهذا لا يتغيّر مع اختيارنا.}
+
+\textbf{اختبار.} حللنا معادلة شرودنغر على شبكة. موجة تعبر فتحتين، والتدفّق على نقطة واحدة في داخل الجدار لا تصل إليها الموجة. لا أحد يكتب للبرنامج \eqref{eq:ab}. النتيجة في الشكل \ref{fig:wave}: مع $\Phi_0/2$ يصير الوسط مظلمًا، ومع $\Phi_0$ تعود الصورة الأولى إلى حدّ $10^{-3}$.
+\fig{.6}{wave}{شدّة الموجة على الشاشة، والمسافة بوحدة طول الموجة $\lambda$. التدفّق محبوس في الجدار ولا تلمسه الموجة.}{fig:wave}
+
+\subsection{لماذا نصف خطوة بالضبط؟}
+في الموصل الفائق تسير الإلكترونات أزواجًا، شحنة الزوج $2e$، وموجة الأزواج واحدة في المادّة كلّها. في عمق المادّة لا تيّار، فالزخم القانونيّ للزوج $2e\vec A$. والموجة يجب أن تعود إلى نفسها بعد دورة كاملة في الغلاف حول التدفّق:
+\begin{equation}\frac{2e}{\hbar}\oint\vec A\cdot\dd\vec\ell=2\pi n\quad\Longrightarrow\quad|\Phi|=n\,\frac{h}{2|e|}=n\,\frac{\Phi_0}2,\qquad n=0,1,2,\dots\label{eq:half}\end{equation}
+قيس هذا سنة 1961 \cite{deaver1961}. فالغلاف لا يحبس إلّا أعدادًا صحيحة من نصف الوحدة. والإزاحة عند تونومورا إمّا صفر وإمّا نصف خطوة. وهذا دليل ثان على أنّ المجال لم يخرج من الغلاف.
+\nextstep{نأخذ الفكرة نفسها، زخم محفوظ حول محور، إلى الأرض كلّها.}
+
+\section{الخطوة الخامسة: درع الأرض}
+\want{كيف يحمي الزخم القانونيّ الأرض من الأشعّة الكونيّة.}
+\subsection{جزآن حول المحور}
+الأشعّة الكونيّة بروتونات سريعة جدًّا في أكثرها. في عشرينيّات القرن العشرين حمل كلاي جهازه في سفينة بين جاوة وهولندا، فوجدها قرب خطّ الاستواء أضعف. السبب مجال الأرض، وهو قريب من مجال مغناطيس صغير في المركز متشابه حول محوره. ليكن $r$ البعد عن المركز، و$\lambda$ خطّ العرض المغناطيسيّ، و$r_\perp=r\cos\lambda$ البعد عن المحور، و$R$ نصف قطر الأرض، و$B_0=3.0\times10^{-5}\ \mathrm{T}$ المجال على خطّ الاستواء عند السطح. عندئذ
+\begin{equation}A_\varphi=B_0R^3\,\frac{\cos\lambda}{r^2},\label{eq:dip}\end{equation}
+ونختار اتّجاه $\varphi$ مع السهم $\vec A$. لا تظهر $\varphi$ في $L$. فإذا كان $P=m\gamma_vv$ مقدار الزخم، وهو ثابت لأنّ المجال لا يعطي طاقة، وكان $q$ نصيب الاتّجاه $\varphi$ من السرعة، $-1\le q\le1$، فإنّ
+\begin{equation}\frac{p_\varphi}{P}=q\,r\cos\lambda+\frac{C^2\cos^2\lambda}{r}=\text{ثابت}\equiv b,\qquad C=\sqrt{\frac{eB_0R^3}{P}} .\label{eq:storm}\end{equation}
+الجزء الأوّل له حدّ، $|q|\le1$. والثاني يكبر كلّما اقتربنا. فعند مسافة ما لا يستطيع الأوّل أن يعوّض الثاني. ما بعدها \textbf{منطقة ممنوعة} (\en{Størmer forbidden region}). والطول $C$ طول ستورمر.
+
+\subsection{أقلّ زخم يصل من أعلى}
+على خطّ الاستواء \eqref{eq:storm} تعطي $q=(b\,r-C^2)/r^2$. والشرط $q\le1$ هو $r^2-b\,r+C^2\ge0$. إذا كان $b>2C$ فلهذا جذران، وما بينهما ممنوع، فينقطع الداخل عن الخارج. وهذا الممرّ هو أوسع ممرّ: فخارج خطّ الاستواء تصير المعادلة $r^2\cos\lambda-b\,r+C^2\cos^2\lambda\ge0$، وهي أصعب، لأنّ $b^2>4C^2\cos^3\lambda$ يتحقّق قبلها. إذن لا يصل شيء من بعيد إلّا إذا كان $b\le2C$.
+
+بروتون يصل من أعلى عند خطّ العرض $\lambda$ سرعته نحو المركز، فيكون $q=0$ و$b=C^2\cos^2\lambda/R$. فالشرط اللازم $C\cos^2\lambda\le2R$، أي
+\begin{equation}P\ \ge\ \frac{eB_0R}{4}\cos^4\lambda,\qquad\frac{P_{\min}c}{e}\approx14\cos^4\lambda\ \ \mathrm{GV}.\label{eq:cut}\end{equation}
+\mean{على خطّ الاستواء لا يصل من أعلى إلّا الذي زخمه كبير. وقرب القطبين $\cos\lambda\to0$ فيُفتح الباب: هناك نحن قرب المحور، والجزء الثاني من الزخم صغير.}
+الشرط لازم وليس كافيًا. فقد يكون الزخم أكبر قليلًا من الحدّ ولا يصل البروتون، لأنّ طريقه يلتفّ ويمرّ في الأرض نفسها.
+
+\textbf{اختبار.} برنامج لا يعرف إلّا قوّة لورنتس أرسل بروتونات إلى $24$ خطّ عرض وبعدد $48$ زخمًا. تحت الحدّ \eqref{eq:cut} لم يصل واحد من $701$. وفوقه وصل $436$ من $451$ (الشكل \ref{fig:earth}). والزخم القانونيّ في البرنامج يبقى ثابتًا إلى حدّ $10^{-8}$.
+\fig{.6}{earth}{(a) بروتون زخمه $4\ \mathrm{GV}$ يقترب من الأرض ثمّ يرتدّ: جزآ الزخم القانونيّ في \eqref{eq:storm} ومجموعهما، بوحدة نصف قطر الأرض. (b) بروتونات تصل من أعلى: نقطة ممتلئة لكلّ بروتون وصل، ونقطة صغيرة لكلّ بروتون لم يصل. والخطّ هو \eqref{eq:cut}.}{fig:earth}
+المجال الحقيقيّ للأرض ليس مجال مغناطيس صغير تمامًا، والحسابات الدقيقة تتبع المسارات في المجال المقيس \cite{smart2005}. لكنّ الصورة نفسها تبقى.
+
+\subsection{درع مقلوب: التوكاماك}
+في مفاعل التوكاماك (\en{tokamak}) غاز أسخن من قلب الشمس، لا يجوز أن يلمس الجدار. المجال فيه متشابه حول محور، فالزخم $p_\varphi=r_\perp(mv_\varphi+eA_\varphi)$ محفوظ. والجزء الأوّل له حدّ، فلا يستطيع $r_\perp A_\varphi$ أن يتغيّر كثيرًا. فيبقى الجسيم قرب سطح واحد بعيدًا عن الجدار (المسألة 6). وإذا اختلّ التشابه سقط الوعد وتسرّبت الجسيمات.
+
+\section{أين نستعمل هذا؟}
+\textbf{المحوّل الكهربائيّ.} المجال محبوس تقريبًا في الحديد، والسلك في الخارج. الذي يصل إلى السلك هو $\vec A$ المتغيّر، وقوّته $-e\,\partial\vec A/\partial t$ تدفع الإلكترونات.
+
+\textbf{الطيران.} الإشعاع أكبر على الطرق التي تمرّ قرب القطب، وشركات الطيران في أوروبا تحسبه للعاملين.
+
+\textbf{قياس المجالات الضعيفة جدًّا.} حلقة من موصل فائق تشعر بجزء صغير من $\Phi_0/2$ يمرّ في داخلها. بها يقيس الأطبّاء مجال الدماغ.
+
+\textbf{في كلّ مسألة جديدة} نسأل: حول أيّ محور أو في أيّ اتّجاه يتشابه المجال؟ ثمّ نختار جهدًا له التشابه نفسه، ونكتب الزخم القانونيّ.
+
+\section{مسائل}
+\begin{enumerate}
+\item \textbf{الزخم الزاويّ.} في مجال منتظم مع $\vec A=\tfrac B2(-y,x)$ برهن أنّ $\ell_z=x p_y-y p_x$ ثابت. ثمّ اكتبه ببعد مركز الدائرة عن الأصل $d$ ونصف قطرها $r_{\mathrm c}$.
+\item \textbf{أرقام الإلكترون.} إلكترون سرعته $3\times10^6\ \mathrm{m/s}$ في مجال $1\ \mathrm{mT}$. احسب نصف قطر الدائرة وعدد الدورات في الثانية. ثمّ أضف مجالًا كهربائيًّا عموديًّا $10^4\ \mathrm{V/m}$ واحسب سرعة الانجراف. هل تتعلّق بإشارة الشحنة؟
+\item \textbf{لماذا لا نرى القرص يدور؟} كرة شحنتها $10^{-6}\ \mathrm{C}$ وكتلتها $1\ \mathrm{g}$ على بعد $10\ \mathrm{cm}$ من محور الملفّ، و$A_\varphi=7.9\times10^{-5}\ \mathrm{T\,m}$. ما سرعتها بعد قطع التيّار؟
+\item \textbf{وحدة التدفّق.} (أ) في مجال $1\ \mathrm{T}$، ما مساحة مربّع يمرّ فيه $\Phi_0$؟ (ب) لو كانت الحوامل في الموصل الفائق إلكترونات منفردة، ماذا كان يرى تونومورا؟
+\item \textbf{أقرب نقطة.} بروتون في مستوي خطّ الاستواء جاء من بعيد. برهن أنّه لا يستطيع أن يقترب أكثر من $r=(\sqrt2-1)\,C$. احسب هذا لزخم $4\ \mathrm{GV}$، واحسب الزخم الذي يكون عنده الحدّ سطح الأرض.
+\item \textbf{التوكاماك.} جسيم كتلته $m$ وسرعته $v$ في مجال متشابه حول محور. برهن أنّ $r_\perp A_\varphi$ لا يتغيّر بأكثر من نحو $2mvr_\perp/|e|$، وأنّ الجسيم لا يبتعد عن سطحه بأكثر من نحو $2mv/(|e|B_{\mathrm p})$، حيث $B_{\mathrm p}$ جزء المجال العموديّ على اتّجاه $\varphi$. احسب لبروتون سرعته $1.4\times10^6\ \mathrm{m/s}$ و$B_{\mathrm p}=0.5\ \mathrm{T}$.
+\item \textbf{بالحاسوب.} غيّر التدفّق في برنامج الموجة إلى $\Phi_0/4$. بكم تتحرّك الخطوط؟ توقّع الجواب من \eqref{eq:ab} أوّلًا. ثمّ اجعل التدفّق $-\Phi_0/4$.
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}
+\item الجهد يدور مع المحور، فلا تظهر الزاوية في $L$. وبالحساب $\ell_z=m(x\dot y-y\dot x)+\tfrac12eB\,r^2$. نكتب $\vec r=\vec d+\vec\rho$، حيث $\vec\rho$ من المركز إلى الشحنة. والشحنة تدور بالسرعة الزاويّة $-eB/m$ حول المركز، فيكون $m(x\dot y-y\dot x)=-eB(\rho^2+\vec d\cdot\vec\rho)$، و$r^2=d^2+2\vec d\cdot\vec\rho+\rho^2$. نجمع:
+\[\ell_z=\tfrac12eB\,(d^2-r_{\mathrm c}^2).\]
+تُحذف $\vec d\cdot\vec\rho$ وحدها المتغيّرة، ويبقى عدد ثابت.
+\item $r_{\mathrm c}=\dfrac{9.1\times10^{-31}\times3\times10^6}{1.6\times10^{-19}\times10^{-3}}\approx1.7\times10^{-2}\ \mathrm{m}$، و$\omega_{\mathrm c}/2\pi\approx2.8\times10^7$ دورة في الثانية. والانجراف: $F=eE$، فيكون $F/(eB)=E/B=10^7\ \mathrm{m/s}$. الشحنة اختصرت: الموجب والسالب ينجرفان إلى الجهة نفسها. وهذه السرعة أكبر من سرعة البداية، فالمسار في هذه الحالة دويريّ مفتوح لا حلقات.
+\item $mv=eA_\varphi=10^{-6}\times7.9\times10^{-5}=7.9\times10^{-11}\ \mathrm{kg\,m/s}$، فيكون $v\approx8\times10^{-8}\ \mathrm{m/s}$. أصغر من أن نراه. للإلكترون كتلة صغيرة جدًّا، فالأثر نفسه يعطيه $eA_\varphi/m\approx1.4\times10^7\ \mathrm{m/s}$.
+\item (أ) $4.1\times10^{-15}\ \mathrm{m^2}$، أي مربّع ضلعه نحو $6.4\times10^{-8}\ \mathrm{m}$. (ب) يصير الشرط $|\Phi|=n\Phi_0$، فتكون الإزاحة عددًا صحيحًا من الخطوات دائمًا، ولا يرى شيئًا. رؤية نصف خطوة تعني أنّ الحوامل أزواج.
+\item الذي يأتي من بعيد له $b\le2C$ إذا أراد أن يعبر إلى الداخل. ومن $q\ge-1$ نجد $r^2+b\,r-C^2\ge0$، أي $r\ge-\tfrac b2+\sqrt{\tfrac{b^2}4+C^2}$. يصغر هذا كلّما كبر $b$، وأصغر قيمة عند $b=2C$: $r=(\sqrt2-1)C$. وإذا كان $b>2C$ توقّف عند الجذر الأكبر من $r^2-br+C^2$، وهو أبعد من $C$. في وحدة نصف قطر الأرض $C=\sqrt{56.9/4}\approx3.8$، فأقرب نقطة $1.6$. ويبلغ الحدّ السطح عند $C=(1+\sqrt2)R$، أي $56.9/(3+2\sqrt2)\approx9.8\ \mathrm{GV}$. وهذا للذي يأتي مائلًا من الجهة الأسهل، وهو أقلّ من $14\ \mathrm{GV}$ للذي يأتي من أعلى.
+\item $r_\perp mv_\varphi$ بين $-r_\perp mv$ و$+r_\perp mv$، ومجموعه مع $e\,r_\perp A_\varphi$ ثابت، فلا يتغيّر $r_\perp A_\varphi$ بأكثر من نحو $2mvr_\perp/|e|$ (بعد $r_\perp$ لا يتغيّر كثيرًا). والمجال $B_{\mathrm p}$ هو تغيّر $r_\perp A_\varphi$ مع المسافة مقسومًا على $r_\perp$، فالبعد عن السطح لا يزيد على $2mv/(|e|B_{\mathrm p})$. للبروتون $2\times\dfrac{1.67\times10^{-27}\times1.4\times10^6}{1.6\times10^{-19}\times0.5}\approx6\times10^{-2}\ \mathrm{m}$. ونصف قطر الغاز في المفاعلات الكبيرة متر أو أكثر.
+\item الزاوية $\pi/2$، فتتحرّك الخطوط ربع خطوة، والغلاف الكبير للصورة يبقى في مكانه. ومع الإشارة السالبة تتحرّك ربع خطوة إلى الجهة الأخرى. لذلك لا يميّز $\Phi_0/2$ بين الإشارتين، و$\Phi_0/4$ يميّز.
+\end{enumerate}
+
+\section{البرامج}
+أمر واحد يعيد كلّ رقم وكلّ شكل: \en{\texttt{python run\_all.py out}}. في الملفّ \en{\texttt{sim/magnet.py}} ستّ محاكاات: الدائرة بقوّة لورنتس وبالفعل المستقرّ، والانجراف، والملفّ والقرص، والموجة والتدفّق المحبوس، والمجموع على الحلقات، والأرض والأشعّة الكونيّة. والأعداد التي يمكن تغييرها في جدول الملفّ \en{\texttt{CODE\_README.md}}.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+فعل & \en{action} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+طاقة الحركة & \en{kinetic energy} & الخطيب\\
+طاقة الوضع & \en{potential energy} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+ثابت بلانك & \en{Planck constant} & المعجم الكهرتقنيّ الدوليّ\\
+مسار & \en{path} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+متّجه & \en{vector} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+تداخل & \en{interference} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مبرهنة & \en{theorem} & ألكسو، فيزياء؛ ألكسو، رياضيّات\\
+مشتقّة & \en{derivative} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+تسارع & \en{acceleration} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+لاغرانجيّ & \en{Lagrangian} & العلم والتكنولوجيا، ج 2\\
+الدويريّ & \en{cycloid} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+الزخم الزاويّ & \en{angular momentum} & ألكسو، رياضيّات؛ العراق، رياضيّات\\
+تناظر & \en{symmetry} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الإزاحة & \en{shift} & دمشق، فيزياء؛ الخطيب\\
+دالّة الطاقة & \en{energy function} & من الأبحاث\\
+احتكاك & \en{friction} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+قوّة لورنتس & \en{Lorentz force} & من الأبحاث\\
+الجهد المتّجه & \en{vector potential} & قريب منه: جهد متّجهيّ (الخطيب)\\
+المجال المغناطيسيّ & \en{magnetic field} & المعجم الكهرتقنيّ الدوليّ؛ ألكسو، كيمياء\\
+المجال الكهربائيّ & \en{electric field} & ألكسو، فيزياء؛ الخطيب\\
+الدوران & \en{curl} & دمشق، رياضيّات؛ العلم والتكنولوجيا، ج 1\\
+الزخم القانونيّ & \en{canonical momentum} & من الأبحاث\\
+الانجراف & \en{drift} & الخطيب؛ العلم والتكنولوجيا، ج 1\\
+التحويل المعياريّ & \en{gauge transformation} & قريب منه: تحويل قياسيّ (دمشق)\\
+التدفّق المغناطيسيّ & \en{magnetic flux} & دمشق، كهرباء\\
+مبرهنة ستوكس & \en{Stokes' theorem} & من الأبحاث\\
+ملفّ لولبيّ & \en{solenoid} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+تأثير أهارونوف وبوم & \en{Aharonov-Bohm effect} & من الأبحاث\\
+موصل فائق & \en{superconductor} & ألكسو، فيزياء؛ الخطيب\\
+الأشعّة الكونيّة & \en{cosmic rays} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+منطقة ستورمر الممنوعة & \en{Størmer forbidden region} & من الأبحاث\\
+توكاماك & \en{tokamak} & الخطيب\\
+المحوّل الكهربائيّ & \en{transformer} & من الأبحاث\\
+قانون فاراداي & \en{Faraday's law} & من الأبحاث\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل؛ «دمشق، كهرباء» هو معجم مصطلحات الهندسة الكهربائيّة والإلكترونيّة والاتّصالات، مجمع اللغة العربيّة بدمشق، 2016. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{tonomura1986} A. Tonomura et al., \emph{Evidence for Aharonov-Bohm effect with magnetic field completely shielded from electron wave}, \href{https://doi.org/10.1103/PhysRevLett.56.792}{Phys. Rev. Lett. 56, 792 (1986)}.
+\bibitem{aharonov1959} Y. Aharonov, D. Bohm, \emph{Significance of Electromagnetic Potentials in the Quantum Theory}, \href{https://doi.org/10.1103/PhysRev.115.485}{Phys. Rev. 115, 485 (1959)}.
+\bibitem{semon1996} M. D. Semon, J. R. Taylor, \emph{Thoughts on the magnetic vector potential}, \href{https://doi.org/10.1119/1.18400}{Am. J. Phys. 64, 1361 (1996)}.
+\bibitem{deaver1961} B. S. Deaver, W. M. Fairbank, \emph{Experimental Evidence for Quantized Flux in Superconducting Cylinders}, \href{https://doi.org/10.1103/PhysRevLett.7.43}{Phys. Rev. Lett. 7, 43 (1961)}.
+\bibitem{smart2005} D. F. Smart, M. A. Shea, \emph{A review of geomagnetic cutoff rigidities for earth-orbiting spacecraft}, \href{https://doi.org/10.1016/j.asr.2004.09.015}{Adv. Space Res. 36, 2012 (2005)}.
+\bibitem{feynman} R. P. Feynman, R. B. Leighton, M. Sands, \emph{The Feynman Lectures on Physics}, vol. II, sections 15-4, 17-4 and 27-6.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002), section 1.5.
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{The Classical Theory of Fields}, 4th ed., Butterworth-Heinemann (1975), sections 16 to 22.
+\bibitem{taylor} J. R. Taylor, \emph{Classical Mechanics}, University Science Books (2005), section 7.9.
+\end{thebibliography}\end{english}\endgroup
+\end{document}

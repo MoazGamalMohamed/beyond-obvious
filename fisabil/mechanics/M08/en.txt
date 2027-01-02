@@ -1,0 +1,101 @@
+1|In the year 1986 Tonomura and his colleagues in Japan made a magnet in the shape of a ring. Its width was six thousandths of a millimetre.
+2|They wrapped it in a superconductor. So the magnetic field stayed shut inside the ring, and outside it there was no field.
+3|Then they sent electrons. One part of the wave goes through the hole of the ring, and one part goes outside it. Neither of them touches the field.
+4|Question: do the electrons feel the magnet?
+5|Yes! When the two waves met, the lines of interference had moved by half a step, exactly. A magnet that the electron does not touch, and it changes the electron!
+6|And this is a second puzzle. An electron in a uniform magnetic field goes round in a circle. The space around it is the same everywhere, yet its velocity changes direction at every moment. So where is the momentum that Noether promised us?
+7|The two puzzles have one answer. The electron carries another momentum, which is not its mass times its velocity.
+8|Our road has five steps: we write the Lagrangian of a charge, then we find the momentum that stays, then we see what we choose and what we measure,
+9|then we ask what it means, and go back to the ring of Tonomura. And at the end we see how this momentum protects the Earth.
+101|What do we want now? We want a Lagrangian that gives the magnetic force.
+102|We know this force from experiment. If the charge stands still, there is no force. If it moves, the force is perpendicular to the velocity and grows with it. This is the Lorentz force.
+9102|The Lorentz force.
+103|Question: is a potential energy enough to describe it?
+104|No. A potential energy knows where the charge is, and it does not know how fast it moves. So we need a term that contains the velocity.
+105|And we try the simplest term: the charge, times the velocity, times a number that depends on the place. The velocity has three components, so we need three numbers at every point. That is an arrow. This is the vector potential.
+9105|The vector potential.
+106|So the Lagrangian is now: the kinetic energy, minus the potential energy, plus the charge times the velocity times the vector potential. The meaning: if the charge goes with the arrow the action grows, and if it goes against it the action falls.
+107|Does the Lorentz force come out of it? We take a motion in the plane, and write the equation of x. The momentum in it now has two terms: the mass times the velocity, and the charge times the potential.
+108|We differentiate it with time. And here is a delicate point: the arrow does not change at its place, but the charge moves, so it sees a new arrow at every moment.
+109|On the other side is the derivative of the Lagrangian with respect to x. It also has two terms. One of them appears on both sides, so we cancel it.
+110|What remains: the mass times the acceleration equals the charge, times the velocity of y, times a difference of two derivatives. A force in the direction of x, from a velocity in the direction of y. This is the Lorentz force!
+111|And what does this difference mean? Imagine that the arrows are water that flows, and put a small wheel in it. If the water is faster on one side of the wheel, it turns. The difference measures this turning.
+9111|The curl.
+112|So the magnetic field is the curl of the vector potential. What if all the arrows were equal and parallel?
+113|The wheel does not turn. So there is no field and no force, although the potential is there! Remember this, for we shall need it.
+114|And the energy? In Lecture 7 we saw how to build the energy function. The new term has one velocity in it, so it cancels out. The magnetic field turns the charge and never gives it energy.
+115|And we tested this with two programs. The first knows the Lorentz force. The second does not know it: it takes the Lagrangian and looks for the path at which the action is stationary. They drew one and the same path.
+201|What do we want now? We want the momentum that Noether promised us.
+202|The momentum that comes out of the Lagrangian has two parts: the mass times the velocity, plus the charge times the vector potential. This is the canonical momentum.
+9202|The canonical momentum.
+203|We try it on a uniform field. The simplest potential that gives it is horizontal arrows. They get longer as we move away from the middle line, and above the line they point opposite to the arrows below it.
+204|Question: which coordinate does not appear in this Lagrangian?
+205|x! All the arrows on one line are equal. So the canonical momentum in the direction of x is constant. Noether has kept her promise!
+206|We follow it on the circle. The first part goes up and down. The second part goes down and up. And their sum is a straight line.
+207|But what does this number mean? We divide it by the charge and the field, and something appears that we can see with our eyes: the height of the centre of the circle!
+208|And if we choose vertical arrows for the same field, we find that the horizontal place of the centre is constant too. So this is what the sameness of space promises: the centre does not move.
+209|Now we push the electron with a constant force upwards, and the field stays as it is. Question: where does it go?
+210|To the side! The force does not bring x into the Lagrangian, so the canonical momentum is still constant. The higher the electron goes, the more speed it needs. Beyond a limit the force cannot give it this speed, so it comes down.
+211|And how fast does it go to the side? As long as it does not move away upwards, the two forces balance on average. So its speed is the force, divided by the charge times the field. This is drift.
+9211|Drift.
+212|And if the electron starts from rest, it draws a curve that we know: the cycloid! The curve of the fastest descent, from Lecture 2.
+213|And this works in our kitchens. In the heart of a microwave oven is a hot wire, and electrons drift around it in two fields, an electric one and a magnetic one. From their turning come the waves that heat the food.
+301|What do we want now? We want to know: is the vector potential one thing, or do we choose it?
+302|We used two potentials for the same field: horizontal arrows and vertical arrows. And there is a third that goes around the centre. In all three the wheel turns with the same speed.
+303|So what is the difference between one potential and another? Arrows that are like the slopes of a hill. We call the height of the hill chi. The slope of a hill turns no wheel: whoever goes around a point on the hill and comes back, comes back to the same height.
+304|We add the slope of the hill to the potential. The Lagrangian grows by the charge, times the rate at which the height changes under the charge.
+305|Question: so how does the action change?
+306|We add up the change over time, and what remains is the height at the end minus the height at the start. And this is the same for all paths. So the path that nature chooses does not change. This is the gauge transformation.
+9306|A gauge transformation.
+307|But be careful: the canonical momentum changes with our choice. So no instrument measures it at a point. What the instrument measures is the mass times the velocity.
+308|And we tested this: three potentials, one path, and three curves for the canonical momentum.
+309|And this is like height. We measure the steps of the stairs from the floor of the room, or from the level of the sea. Every number changes, and the difference between two steps does not.
+310|So what does not change in the vector potential? We walk around a closed loop, and add up the arrow at every step. We get one number, whatever we choose. It is the amount of field that passes through the loop: the magnetic flux.
+9310|The magnetic flux.
+311|And why? We fill the loop with small squares, and go around each of them. Every side in the inside is walked twice in opposite directions, so it cancels. Only the edge remains.
+9311|Stokes' theorem.
+312|And a question that opens the first puzzle. The field is shut in a small place, and we walk in a loop far from it. Is the potential zero where we are?
+313|It cannot be! Its sum around the loop is the flux inside the loop. So there are places with no field in them, and with a potential in them.
+401|What do we want now? We want the physical meaning of the second part: the charge times the vector potential.
+402|This is a long solenoid with a current in it. The field is shut inside it. Outside there is no field, but the vector potential goes around it, and gets smaller as we move away.
+403|And around it we put a disk that turns without friction, with charged balls on its edge. Everything is at rest. Question: what happens if we cut the current?
+404|The disk turns by itself! This is a puzzle that Feynman set for his students. Nobody touched it, so where did its momentum come from?
+405|The solenoid is the same all around its axis. So the canonical momentum around the axis is conserved. Before the cut it was all in the second part. After the cut it is all in the first part.
+406|So this is the meaning: the charge times the vector potential is momentum in store. We do not see it while the charge is at rest. And when the field disappears, all of it appears as velocity.
+407|What pushes the balls is Faraday's law. A magnetic field that changes makes an electric field around it.
+408|And we tested it with a program that knows only the current and Faraday's law. We cut the current quickly, then we cut it very slowly. In both cases the ball took the same momentum: the charge times the potential.
+409|Now we go back to the ring of Tonomura. In Lecture 1 every path had a clock hand that turns with the action. The new term turns the hand too: the charge, times the sum of the potential along the way.
+410|Question: two paths, one through the hole and one outside. What is the difference between the two sums?
+411|We go along the first, and come back along the second: this is a closed loop! So the difference is the flux between the two paths, times the charge. The electron did not touch the field, but the two hands moved apart. This is the Aharonov–Bohm effect.
+9411|The Aharonov–Bohm effect.
+412|And this is a simulation. A wave passes two openings, and between them is a shut flux that the wave does not reach. With no flux, there is a bright line in the middle. Then we put in half a unit, and the middle becomes dark!
+413|And if we put in a whole unit? The first picture comes back completely, because the hand has made a full turn. And this unit is Planck's constant divided by the charge of the electron.
+414|And why half a step exactly, for Tonomura? Because the superconductor carries the current with pairs of electrons. So it shuts in only whole numbers of half a unit. The shift is either zero or half a step.
+415|And here is the deepest thing in the lecture. The potential at a point is our choice. But its sum around a loop is a fact that we measure, even if the field is zero on the whole loop.
+501|What do we want now? We want to see how this momentum protects the Earth.
+502|Very fast protons reach us from space: the cosmic rays. In the 1920s the physicist Clay carried his instrument on a ship between Java and Holland. He found them weaker near the equator.
+503|Question: what stops them there?
+504|The field of the Earth. It is nearly the same all around its axis. So the canonical momentum around the axis is conserved. It has two parts: the angular momentum that we know, and a part from the vector potential of the Earth.
+505|The first part has a limit. The field gives no energy, and the speed of the proton is constant. But the second grows a lot as we come nearer to the Earth.
+506|And their sum does not change. So at some distance the first can no longer make up for the second. What lies beyond is forbidden! This is the region that Størmer found.
+9506|The Størmer forbidden region.
+507|And above the poles? There we are near the axis, so the second part is small. That is why the door stays open.
+508|Watch. Protons from the same direction, and the program knows only the Lorentz force. The slow ones turn back before they arrive. The very fast ones bend a little, then reach the Earth.
+509|Then the program sent protons to every latitude, with every momentum. The bright points arrived from above. The curve is calculated from the canonical momentum alone. And there is no bright point under it!
+510|And this is why the radiation is greater on aeroplanes that pass near the pole. Airlines in Europe calculate it for the people who work on board.
+511|And engineers build this shield the other way round. In a tokamak reactor the gas is hotter than the heart of the Sun. Its field is the same all around an axis. So the canonical momentum holds the particles far from the wall.
+512|And if the sameness is spoiled, the promise falls and the particles leak out. So symmetry here is not a beauty in the equation. It is a wall.
+601|This is the whole board. There are three ideas on it.
+602|First: the magnetic field enters the Lagrangian with a term that has one velocity. Its physical meaning: it turns the charge, and gives it no energy.
+603|Second: the momentum that is conserved has two parts. Its physical meaning: momentum in the motion, and momentum in store in the potential. One falls and the other grows.
+604|Third: the potential at a point is a choice, and its sum around a loop is a fact. Its physical meaning: the electron knows what is inside the loop, even if it never touched it.
+605|And we use this every day. In a transformer the field is almost shut in the iron, and the wire is outside. The vector potential changes, and pushes the electrons in the wire.
+606|And in the book of debts: we have paid the promise of Noether to the electron. Only light remains.
+607|Answer from your memory. An electron is at rest near a solenoid, and the field where it stands is zero. Is its canonical momentum zero?
+608|Not necessarily. The mass times the velocity is zero. But the charge times the potential may not be zero.
+609|And a charge moves along the line of the magnetic field itself, without leaning away from it. Does it turn?
+610|No, it goes in a straight line. The force comes only from the velocity perpendicular to the field. And if it leans a little, it goes in a helix.
+611|The papers of today are two: the paper of Aharonov and Bohm on the meaning of the potential, and the paper of Tonomura on the wrapped ring.
+612|In the next lecture we look at the Earth from far away. At the beginning of January the Earth is nearest to the Sun, and it is fastest. At the beginning of July its speed is smaller.
+613|And the Earth pulls the Sun as the Sun pulls the Earth. So how do we solve the motion of two bodies together?
+614|This is the subject of Lecture 9. Until we meet again.
