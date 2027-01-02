@@ -6,7 +6,7 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Investigations")
 EP = dict(code="FS-B33", kind="جرّب", title="البرق ده بعيد عنك قد إيه؟ عدّ معايا ⚡", hook="البرق بعيد قد إيه؟",
           music=_m, credit=_c, lines=lines(
-    ("E", "البرق ضرب! يلا بسرعة… واحد، اتنين، تلاتة…"),
+    ("E", "ده برق! يلا بسرعة… واحد، اتنين…"),
     ("E", "الرعد وصل! طب ده معناه إيه؟"),
     ("P", "اقسم العدد على تلاتة… والناتج يبقى المسافة!"),
     ("E", "طب ليه على تلاتة؟"),
@@ -18,7 +18,7 @@ TAIL = 1.4
 CAPTION = "شفت برق؟ عدّ لحد ما تسمع الرعد… وهتعرف هو بعيد عنك قد إيه ⚡\n#فى_سبيل_العلم #جرّب #البرق #الشتا"
 PIN = "آخر برق شفته عدّيت كام لحد الرعد؟ ⚡👇"
 BEATS = [
-    dict(shot="hook", who="E", mood="shock", arms="up", sticker=("برق!", "البرق"),
+    dict(shot="hook", who="E", mood="shock", arms="up", sticker=("برق!", "برق"),
          props=[P("1f329_fe0f", w=0, x=820, y=500, size=260, anim="shake")], number=("١… ٢… ٣…", "واحد", 540, 380, 120)),
     dict(shot="react", who="E", mood="panic", bg="burst2", sticker=("الرعد!", "الرعد"),
          props=[P("1f50a", w="الرعد", x=820, y=560, size=220, anim="shake")]),
