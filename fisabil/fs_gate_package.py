@@ -9,6 +9,7 @@ while os.path.exists(f"{SRC}/L{n:02d}.json"):
         letters_bad=j["ear_bad"],sound_flags=j["sound"],pauses=j.get("pauses",[]),not_read_by_moaz=j.get("unref",[])))
     unref+=j.get("unref",[])
     mix+=[a,np.zeros(int((0.45 if j["text"].rstrip().endswith(("؟",".","!")) else 0.3)*sr),np.float32)]; n+=1
+if not n: sys.exit(f"REFUSED {CODE}: no takes in {SRC} (folder missing or not checked out)")
 # moaz Dec 20 07:05Z (P017 test): a line the gate FAILED must never reach a video.
 # Refuse to package unless every failed line carries moaz's own ear OK (take JSON "ear_ok").
 def _rushed(j):   # moaz Jan 1 F01 test: a word >=32 phones/s (and >1.6x the line) was swallowed = hard

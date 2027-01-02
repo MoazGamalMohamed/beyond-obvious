@@ -1359,3 +1359,16 @@ LEX.update({"مايل": ("مَايِل", "", "moaz"), "فِرَق": ("فِرَق
 LEX.update({"وفِرَق": ("وِفِرَق", "and teams", "moaz")})
 LEX.update({"نظرية": ("نَظَرِيَّة", "", "author")})
 LEX.update({"وشربها": ("وِشِرِبْهَا", "and drank it", "author")})
+# Jan 2 2027: words of the reworded Shorts and the 8 finished stories
+LEX.update({k: v for k, v in {
+    "امسكيها": ("اِمْسِكِيهَا", "hold it (f.)", "author"), "هطير": ("هَطِير", "I'll fly", "author"),
+    "وقعوا": ("وِقْعُوا", "they fell", "author"), "ناكله": ("نَاكْلُه", "we eat it", "author"),
+    "بتركن": ("بِتِرْكِن", "you park", "author"), "وبترجع": ("وِبِتِرْجَع", "and you go back (not بِتْرَجَّع)", "author"),
+    "للسواق": ("لِلسَّوَّاق", "at the driver", "author"), "بيا": ("بِيَّا", "with me", "author"),
+    "النايم": ("النَّايِم", "the leaning / lying", "author"), "غويط": ("غَوِيط", "deep", "author"),
+    "وكله": ("وِكُلُّه", "and everyone", "author"), "فاكره": ("فَاكْرُه", "thinks him", "author"),
+    "بطوربيد": ("بِطُورْبِيد", "with a torpedo", "author"), "مبقتش": ("مَبَقِتْش", "no longer", "author"),
+    "جلاس": ("جْلَاس", "Glass (name)", "author"), "ديابة": ("دِيَابَة", "wolves", "author"),
+    "نِجِي": ("نِجِي", "survived", "author"), "شدّته": ("شَدِّتُه", "pulled him", "author"),
+    "وبعّدته": ("وِبَعَّدِتُه", "and took him far", "author"),
+}.items() if k not in LEX})

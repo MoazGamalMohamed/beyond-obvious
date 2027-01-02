@@ -1,18 +1,12 @@
 {
  "k": 6,
- "path": "/tmp/takes/FS-A32_r/L05.c0.wav",
- "score": 7,
+ "score": 4,
  "ear_bad": [],
  "sound": [
   [
-   "هَسَافِر",
-   "not_like_moaz",
-   "said [h a s a y f i r], he says [h a s aa f i r] (distance 1.3)"
-  ],
-  [
    "الاِسْتِوَا",
-   "not_like_moaz",
-   "said [A l i s t i w aa], he says [i l i s t i w aa] (distance 0.9)"
+   "light_heavy",
+   "ت heard heavy [T]"
   ],
   [
    "وِأَوْزِن",
@@ -22,76 +16,68 @@
  ],
  "pauses": [],
  "voice_bad": [],
- "same": [
-  [
-   "وأوزن",
-   0.573
-  ]
- ],
+ "same": [],
  "vowel": [],
  "heavy_bad": [],
- "hes": [
-  "rushed: 29 phones/s vs line 18"
- ],
+ "hes": [],
  "unref": [
   "وِأَوْزِن"
  ],
  "heard": {
-  "W": "يبقى هسافر خط الاستوى وأوزن نفسي هناك",
-  "E": "يبقي هسافر خط الاستيوه واوزن نفسي هناك",
-  "C": "يبقى هسافر خط الاستوا وأوزن نفسي هناك"
+  "W": "يبقى هسافر خط الاستوة وأوزن نفسي هناك",
+  "E": "يبقي هسافر خط الاستوه واوزن نفسي هناك",
+  "C": "يبقى هسافر خط الأستوى وأوزن النفسي هناك"
  },
- "phones": "y a b < a h a s a y f i r x A TT A l i s t i w aa w u < a w z i nn a f s i h i n aa k",
- "ipa": "j i b a h a s ɛ f r x a t a l i s t iː w aʊ aʊ z i m n a f s iː h i n eː",
+ "phones": "b < a h a s aa f i r x U TT I l i s T i w aa t i w a < a w z i nn a f s i h i n aa k",
+ "ipa": "i b a h a s ɛ f r x ɔ tː a l i s t i w a w aʊ z i n n a f s i h i n eː",
  "words": [
   [
    "يبقى",
    0.0,
-   0.28
+   0.27
   ],
   [
    "هسافر",
-   0.28,
-   0.56
+   0.27,
+   0.61
   ],
   [
    "خط",
-   0.56,
-   0.86
+   0.61,
+   0.83
   ],
   [
    "الاستوا",
-   0.86,
-   1.24
+   0.83,
+   1.29
   ],
   [
    "وأوزن",
-   1.26,
-   1.66
+   1.32,
+   1.74
   ],
   [
    "نَفْسي",
-   1.66,
-   1.98
+   1.74,
+   2.04
   ],
   [
    "هناك!",
-   1.98,
-   2.28
+   2.04,
+   2.3
   ]
  ],
  "say": "يبقى هَسَافِر خَطّ الاِسْتِوَا، وِأَوْزِن نَفْسِي هِنَاك!",
- "i": 5,
  "text": "يبقى هسافر خط الاستوا… وأوزن نَفْسي هناك!",
- "takes": 6,
- "sec": 304,
- "all_scores": [
-  7,
-  11,
-  11,
-  14,
-  10,
-  13
- ],
- "model": "/tmp/m/mergedM3"
+ "i": 5,
+ "model": "/tmp/m/mergedM3",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "gpu_takes_d16/FS-A32/_cands/L05_c0.json",
+   "why": "near-miss re-judged"
+  }
+ ]
 }

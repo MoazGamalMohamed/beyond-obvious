@@ -6,7 +6,7 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Monkeys_Spinning_Monkeys")
 EP = dict(code="FS-U05", kind="معلومة", title="الفرخة اللي في المطبخ… أصلها ديناصور! 🦖", hook="الفرخة = ديناصور؟",
           music=_m, credit=_c, lines=lines(
-    ("P", "الفرخة اللي في المطبخ… أصلها ديناصور!"),
+    ("P", "الفرخة دي… أصلها ديناصور!"),
     ("E", "يعني الأكل النهارده… ديناصور؟!"),
 ))
 HEADER = "الفرخة أصلها ديناصور!"

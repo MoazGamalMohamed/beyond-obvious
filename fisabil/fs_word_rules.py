@@ -298,7 +298,7 @@ def check(tok, tg, per, pause=False, after_word=False):
 # moaz Dec 21 (B16 «للجلد» came back «lil-jald» after he asked for kasra on ج; the gate passed it because no rule
 # looked at vowel QUALITY): every vowel moaz named on a word is checked on the heard phones. Key = bare word,
 # value = list of (consonant letter, vowel class a/i/u/0) where 0 = sukun (no vowel may follow).
-MV_PH = {"ب": ("b",), "ت": ("t", "T"), "ج": ("g", "j"), "ح": ("H",), "خ": ("x",), "د": ("d", "D"), "ر": ("r", "R"),
+MV_PH = {"ب": ("b",), "ت": ("t", "T", "^"), "ج": ("g", "j"), "ح": ("H",), "خ": ("x",), "د": ("d", "D"), "ر": ("r", "R"),
          "ز": ("z", "Z"), "س": ("s", "S"), "ش": ("$",), "ص": ("S", "s"), "ط": ("T", "t"), "ع": ("E",), "ف": ("f",),
          "ق": ("q", "<"), "ك": ("k",), "ل": ("l", "L"), "م": ("m", "M"), "ن": ("n",), "ه": ("h",), "ء": ("<",), "أ": ("<",), "ض": ("D", "d"), "ظ": ("Z", "z"), "ذ": ("z", "d")}
 MOAZ_VOWELS = {}

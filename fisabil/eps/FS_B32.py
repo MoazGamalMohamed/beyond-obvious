@@ -8,7 +8,7 @@ _m, _c = music("Sneaky_Snitch")
 EP = dict(code="FS-B32", kind="جرّب", title="تعرف البيضة مسلوقة من غير ما تكسرها؟ 🥚", hook="مسلوقة ولا نية؟",
           music=_m, credit=_c, lines=lines(
     ("E", "البيض اتلخبط… مين المسلوق ومين النيّ؟"),
-    ("P", "لفّي البيضة على الترابيزة… وبعدين وقفيها لحظة."),
+    ("P", "لفّي البيضة على الترابيزة… وبعدين امسكيها لحظة."),
     ("P", "وسيبيها على طول… وركزي معاها!"),
     ("E", "شوف! دي بتلف تاني!"),
     ("P", "يبقى دي نَيَّة… السايل اللي فيها لسه بيلف، وبيشدها!"),
@@ -22,7 +22,7 @@ BEATS = [
     dict(shot="hook", who="E", mood="panic", arms="up", sticker=("اتلخبط!", "اتلخبط"),
          props=[P("1f95a", w=0, x=820, y=520, size=220, anim="bob"), P("1f95a", w="ومين", x=250, y=560, size=220, anim="bob")]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f95a", w="لفّي", x=540, y=740, size=300, anim="spin"),
-         P("1f446", w="وقفيها", x=540, y=500, size=200, anim="drop")], labels=[("لف… وقّف", "لفّي", 540, 340)]),
+         P("1f446", w="امسكيها", x=540, y=500, size=200, anim="drop")], labels=[("لف… امسك", "لفّي", 540, 340)]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f95a", w=0, x=540, y=740, size=300, anim="bob")],
          labels=[("سيبها!", "وسيبيها", 540, 380)], kick="وركزي"),
     dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("بتلف تاني!", "بتلف"),

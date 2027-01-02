@@ -372,4 +372,14 @@ ERRORS = [
      "pairs, and rank the takes elsewhere (stored per line as `soft`); every other check still blocks on every "
      "word; the listeners run on the GPU and the CPU hears each kept take again",
      "fisabil_tts.STRICT_DEFAULT + MOAZ_HEARD + synth_best, kaggle_assets/fs_voice_kernel.py"),
+    ("2027-01-02", "33 Shorts + the 8 finished stories: 81 lines failed take after take. Words the voice keeps breaking: مرات "
+     "(marroot, 22 of 27), أكسجين (uksi-jiin), زعلانة, والأرض, المطبخ with u, بتطلع, إزاي (27 of 62); stories: years, غلاس, مئات, ذئاب, نجا",
+     "said with words it holds (same fact, same picture; picture anchors moved with the words): A21 B23 P042 A23 U05 P047 P049 A28 B31 "
+     "P052 B32 P056 A32 B33 A34 B34 B35 B38 P070 B41 P072 A39 P075 B42 P088 B45 A44 P022 T008 T009 T011 T016 T017 T018 T020 T023",
+     "eps/FS_*.py, eg_lexicon (Jan 2 block)"),
+    ("2027-01-02", "correct takes refused for ever: (1) word-bank reference written from a mis-hearing of moaz's own clip, (2) «ة said as "
+     "-t» written by ONE listener from formal grammar (it does so on 61 of 603 of moaz's OWN ة words)",
+     "(1) such a word is also compared with its own vowelled spelling, only if the take carries every consonant; (2) the second listener "
+     "or a transcript must have the t too («شوية بشوية» still refused). Thresholds unchanged",
+     "fs_gate.spelling_ref, fs_second.py; fs_rejudge.py + fs_promote_cands.py re-judge stored takes; fs_ready_check.py = is a code ready"),
 ]

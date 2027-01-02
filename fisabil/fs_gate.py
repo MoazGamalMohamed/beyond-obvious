@@ -247,6 +247,93 @@ BANK_MISHEARD = {
 }
 
 
+# --- Jan 2 2027: the gate must be able to pass a PERFECT take. The word bank was written by a listener too, and for some
+# words every rendering in it is a mis-hearing (a consonant missing or swapped). Each correct take of such a word failed
+# as "unlike_moaz", so the line could never come out clean. Where no rendering is within WORD_MAX of the word's own
+# vowelled spelling (eg_lexicon, the spelling the voice is asked to say), that spelling is a reference too, at the SAME
+# thresholds. Nothing is loosened for a word whose bank entries carry its own consonants.
+_SUN = set("تثدذرزسشصضطظلن")
+_LC = {"ب": "b", "ت": "t", "ث": "t", "ج": "g", "ح": "H", "خ": "x", "د": "d", "ذ": "z", "ر": "r", "ز": "z", "س": "s", "ش": "$",
+       "ص": "s", "ض": "d", "ط": "t", "ظ": "z", "ع": "E", "غ": "G", "ف": "f", "ق": "<", "ك": "k", "ل": "l", "م": "m", "ن": "n",
+       "ه": "h", "و": "w", "ي": "y", "ء": "<", "أ": "<", "إ": "<", "ؤ": "<", "ئ": "<"}
+_LV = {"\u064e": "a", "\u0650": "i", "\u064f": "u"}
+# the listener's own classes: θ for t (its formal-Arabic bias, also on his clips), j for g, heavy letters are judged by
+# fs_sound, doubling by the shadda check, q by the qaf check -> none of them may count twice here
+_LN = {"^": "t", "j": "g", "T": "t", "S": "s", "D": "d", "Z": "z", "*": "z", "q": "<", "**": "G"}
+
+
+def spelled(word):
+    """the phones of a fully vowelled word as its spelling says them (classes as in _LN)"""
+    un = []
+    for ch in word:
+        if "\u064b" <= ch <= "\u0652":
+            if un: un[-1][1] += ch
+        else: un.append([ch, ""])
+    out = []; k = 0
+    while k < len(un):
+        ch, m = un[k]; nx = un[k + 1] if k + 1 < len(un) else None
+        v = next((_LV[x] for x in m if x in _LV), None)
+        if ch == "ا" and not v and nx and nx[0] == "ل" and (k == 0 or (k == 1 and un[0][0] in "وبلف")):
+            if k == 0: out.append("i")
+            z = un[k + 2] if k + 2 < len(un) else None
+            if not (z and "\u0651" in z[1] and z[0] in _SUN): out.append("l")
+            k += 2; continue
+        if ch in "اى":
+            if v: out += ["<", v]
+            elif out and out[-1] == "a": out[-1] = "aa"
+            elif k: out.append("aa")
+        elif ch == "آ": out += ["<", "aa"]
+        elif ch == "ة":
+            if out and out[-1] not in ("a", "aa"): out.append("a")
+        elif ch in "وي" and not v and "\u0651" not in m and out and out[-1] == ("u" if ch == "و" else "i"): out[-1] *= 2
+        elif ch in _LC:
+            out.append(_LC[ch])
+            if v: out.append(v)
+        k += 1
+    return out
+
+
+def spoken(word):
+    """spelled(), plus what every Egyptian speaker does and the listener may write either way: only the stressed long vowel
+    stays long, so a long vowel BEFORE the last one may be short (تلاتين = talatiin, جناحات = ginaHaat) and a word-final one
+    is short; «-iyy-» / «-uww-» come out as ii y / uu w (عربية); the article's own vowel is not judged (il / l / al). The
+    stressed vowel itself must stay long."""
+    sp = spelled(word); lg = [i for i, x in enumerate(sp) if x in ("aa", "ii", "uu")]; outs = []
+    fin = [i for i in lg if i == len(sp) - 1]; core = [i for i in lg if i not in fin]
+    shut = [i for i in core if i + 2 < len(sp) and not _V(sp[i + 1]) and not _V(sp[i + 2])]   # before two consonants:
+    free = sorted(set(core[:-1]) | set(shut))                                                # محافظة = muHafZa, عايزة = Eayza
+    gem = [i for i in range(len(sp) - 1) if (sp[i], sp[i + 1]) in (("i", "y"), ("u", "w"))] if re.search("[\u064a\u0648][\u064e-\u0650]?\u0651", word) else []
+    for m in range(1 << len(free)):
+        for cut in ((False, True) if fin else (False,)):
+            for g in ((False, True) if gem else (False,)):
+                v = list(sp)
+                for b, i in enumerate(free):
+                    if m >> b & 1: v[i] = v[i][0]
+                if cut: v[-1] = v[-1][0]
+                if g:
+                    for i in gem: v[i] *= 2
+                outs.append(v)
+                if v[:2] == ["i", "l"]: outs += [v[1:], ["a"] + v[1:]]
+    return outs
+
+
+def listened(syms):
+    """a listener's phones in the same classes (doubled consonants single, heavy = light, θ = t, j = g)"""
+    out = []
+    for x in vsig(syms):
+        if _V(x): out.append(x); continue
+        x = _LN.get(x, x)
+        if len(x) == 2 and x[0] == x[1]: x = _LN.get(x[0], x[0])
+        out.append(x)
+    return out
+
+
+def same_consonants(r, sp):
+    """does a bank rendering carry exactly the word's own consonants, in order (hamza/w/y free)?"""
+    bare = lambda v: [x for x in v if not _V(x) and x not in ("<", "w", "y")]
+    return bare(listened(r)) == bare(sp)
+
+
 class Native:
     """moaz's reading as the standard: word renderings + vowel outcome statistics (private, never in the repo)"""
     def __init__(self):
@@ -260,6 +347,15 @@ class Native:
         for k, v in json.load(open(os.path.join(PRIV, "conf_moaz.json"))).items():
             self.tab[tuple(json.loads(k))] = {(tuple(json.loads(o)) if o != '"drop"' else "drop"): c for o, c in v.items()}
         self._p = {}
+
+    def spelling_ref(self, w):
+        """the word as its spelling is spoken, a reference only when none of his renderings could accept it (else None)"""
+        if not hasattr(self, "_sp"): self._sp = {}
+        if w not in self._sp:
+            rs = self.bank.get(w, []); sps = [x for x in spoken(w) if x]
+            ok = len(rs) < MIN_REF or not sps or any(dist(x, listened(r)) < WORD_MAX and same_consonants(r, sps[0]) for r in rs for x in sps)
+            self._sp[w] = None if ok else sps
+        return self._sp[w]
 
     def prob(self, ctx, o):
         if (ctx, o) in self._p: return self._p[(ctx, o)]
@@ -307,7 +403,11 @@ def sound_flags(words, syms, native):
     for wi, w in enumerate(words):
         rs = native.bank.get(w, [])
         if len(rs) >= MIN_REF:
-            dmin = min(dist(vsig(per[wi]), r) for r in rs); ref[wi] = dmin
+            dmin = min(dist(vsig(per[wi]), r) for r in rs)
+            sp = native.spelling_ref(w) if dmin >= WORD_MAX else None
+            if sp and not same_consonants(per[wi], sp[0]): sp = None      # a consonant missing or swapped is never excused
+            if sp: dmin = min([dmin] + [dist(listened(per[wi]), x) for x in sp])
+            ref[wi] = dmin
             if dmin >= WORD_MAX:
                 best = min(rs, key=lambda r: dist(vsig(per[wi]), r))
                 fl.append((wi, w, "unlike_moaz" if dmin >= WORD_HARD else "not_like_moaz", f"said [{' '.join(per[wi])}], he says [{' '.join(best)}] (distance {dmin:.1f})"))

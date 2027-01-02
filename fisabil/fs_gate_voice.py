@@ -9,7 +9,7 @@ try:
     print("CPU:", next(l.split(":",1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")), "| cores", os.cpu_count(), "| threads", torch.get_num_threads(), flush=True)
 except Exception: pass
 from fisabil_eps import EPS, VOICE
-import fisabil_tts as FT, fs_ear, fs_sound, fs_gate, fs_words as FW, fs_pause_audit as PA, fs_prosody as P
+import fisabil_tts as FT, fs_ear, fs_sound, fs_gate, fs_second, fs_words as FW, fs_pause_audit as PA, fs_prosody as P
 from voicetut_tts import VoiceTutTTS, GenerationParams
 code=sys.argv[1]; K=int(sys.argv[2]); OUT=sys.argv[3]; os.makedirs(OUT,exist_ok=True)
 EP=EPS[code]; idx=[int(x) for a in sys.argv[4:] for x in a.split(",") if x.strip()] if len(sys.argv)>4 else range(len(EP["lines"]))   # "1,2" or "1 2"
@@ -203,7 +203,7 @@ for i in idx:
         nb,rep,ph=FT.full_check(p,tg,st,FT.hard_set(toks),cons,brk,spk)
         voice_bad=[y for _i,w,y in rep if w=="voice"]
         heavy_bad=[(w,y) for _i,w,y in rep if w!="voice" and any("said light" in r for r in y)]   # moaz Dec 7: water مَيَّة = HEAVY meem
-        syms=fs_gate.hear_t(S,p); sfl,unref=fs_gate.sound_flags(tg,syms,NAT)
+        syms=fs_gate.hear_t(S,p); sfl,unref=fs_gate.sound_flags(tg,fs_second.without_habit_t(toks,tg,syms,ph),NAT)
         hes=fs_gate.run_on_flags(p,wv)
         # FS_RULES §3 ("no sliver/pause after «اللي»", a [GATE] rule) was only a ranking point: hard from Jan 1 (below)
         gfl=fs_gate.geem_flags(tg,ph)+fs_gate.ipa_q_flags(tg,ph); sfl=list(sfl)+[(None,)+g for g in gfl]
@@ -244,6 +244,8 @@ for i in idx:
             # hundreds damma (تسعمية came back after تلتمية was fixed), بدو fatha, موجة fatha on ج, غرّق shadda, ماراثون ث
             if j<len(_per) and j<len(tg):
                 for _wp in _WR.check(t,tg[j],_per[j],j in brk,j>0 and (j-1) not in brk):
+                    if not fs_second.confirmed(_wp,t,_per,j,ph,r.get("heard")):      # Jan 2: one listener's formal-Arabic habit
+                        print("   one listener only, second heard it right:",bt,_wp,flush=True); continue
                     r["bad"]=list(r["bad"])+[bt]; print("   word rule:",bt,_wp," ".join(_per[j]),flush=True)
                 for _c in _WR.shadda_soft(tg[j],_per[j]):       # unreliable letters / word-final: ranking only
                     hes=list(hes)+[(j,t,"shadda on %s not confirmed: %s"%(_c,bt))]

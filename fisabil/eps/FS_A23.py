@@ -11,7 +11,7 @@ EP = dict(code="FS-A23", kind="لو", title="رواد الفضاء بيرجعو�
     ("P", "فعلًا… رواد الفضاء بيطولوا كام سانتي هناك."),
     ("E", "بجد؟!"),
     ("P", "ضهرهم بيطول… عشان مفيش وزن عليه."),
-    ("P", "وبيشوفوا الشمس بتشرق ستاشر مرة كل يوم!"),
+    ("P", "وبيشوفوا الشمس بتشرق كل ساعة ونص!"),
     ("P", "بس على الأرض… طولهم بيرجع زي ما كان في كام يوم."),
     ("E", "يعني الطول ده… سلفة!"),
 ))
@@ -29,7 +29,7 @@ BEATS = [
     dict(shot="scene", bg="space", who="P", props=[P("1f9b4", w="ضهرهم", x=560, y=680, size=320, anim="stretch")],
          labels=[("الضهر بيطول", "بيطول", 540, 330)]),
     dict(shot="scene", bg="space", who="P", props=[P("1f305", w="الشمس", x=560, y=680, size=320, anim="pulse")],
-         number=("١٦ شروق", "ستاشر", 540, 360, 120)),
+         number=("كل ٩٠ دقيقة", "ساعة", 540, 360, 120)),
     dict(shot="scene", bg="sky", who="P", props=[P("1f4cf", w="طولهم", x=560, y=680, size=300, anim="squash")]),
     dict(shot="react", who="E", mood="angry", arms="hips", bg="burst3", sticker=("سلفة!", "سلفة"),
          props=[P("1f4cf", w="الطول", x=820, y=560, size=200, anim="shake")], end_sfx="boing"),

@@ -1,26 +1,23 @@
 {
  "k": 7,
- "path": "/tmp/takes/FS-B38_r3/L02.c6.wav",
- "score": 2,
+ "score": 7,
  "ear_bad": [],
- "sound": [
-  [
-   "الوُشُوش",
-   "not_like_moaz",
-   "said [i l w a $ uu $ u], he says [i l w u $ uu $ u] (distance 1.0)"
-  ],
-  [
-   "أَجْدَادْنَا",
-   "not_like_moaz",
-   "said [< a k d a d n aa], he says [< a dd a d] (distance 0.9)"
-  ]
+ "sound": [],
+ "pauses": [
+  {
+   "after": "بسرعة",
+   "gap": 0.42,
+   "at": 1.6,
+   "kind": "after punctuation"
+  }
  ],
- "pauses": [],
  "voice_bad": [],
  "same": [],
  "vowel": [],
  "heavy_bad": [],
- "hes": [],
+ "hes": [
+  "rushed: 24 phones/s vs line 15"
+ ],
  "unref": [
   "مَعْرِفِت",
   "بِتِنْقِز",
@@ -29,68 +26,67 @@
  "heard": {
   "W": "عشان معرفة الوشوش بسرعة كانت بتنقذ حياة أجدادنا",
   "E": "عشان معرفة الوشوش بسرعه كانت بتنقذ حياة اجدادنا",
-  "C": "عشان معرفة الوشوش بسرعة كانت بتنقذ حياة أجدادنا"
+  "C": "عشان معرفه الوشوش بسرعه كانت بتنقذ حياه اجدادنا"
  },
- "phones": "E a $ a n m a E r i f i t i l w a $ uu $ u b i S u r E a t k a n i d b i t i n q I z H a y aa t < a k d a d n aa",
- "ipa": "a ʃ ə n m aː r i f ɪ t i l uː w a ʃ uː ʃ b y s oː r a k ɛ n ɪ d b ɪ t ə n q ə s h aɪ j e t ɛ ɡ d ɛ d n ə",
+ "phones": "E a $ a n m a E r i f a t i l w u $ uu j u b i S U r E a t k aa n i t b i k a n q I z H a y aa t < a k d a d n",
+ "ipa": "a ʃ ɛ n m aː r i f i t i l uː ʃ uː ʃ b u s oː r a k ɛ n ɪ d b i k y n q ə z h a j ɛ t ɛ ɡ d a d n",
  "words": [
   [
    "عشان",
    0.0,
-   0.35
+   0.34
   ],
   [
    "معرفة",
-   0.35,
-   0.81
+   0.34,
+   0.8
   ],
   [
    "الوشوش",
-   0.81,
-   1.21
+   0.8,
+   1.14
   ],
   [
    "بسرعة",
-   1.21,
-   1.67
+   1.14,
+   1.58
   ],
   [
    "كانت",
-   1.67,
-   2.12
+   1.58,
+   2.32
   ],
   [
    "بتنقذ",
-   2.12,
-   2.64
+   2.32,
+   2.92
   ],
   [
    "حياة",
-   2.64,
-   3.04
+   2.92,
+   3.34
   ],
   [
    "أجدادنا.",
-   3.04,
-   3.58
+   3.34,
+   3.82
   ]
  ],
- "say": "عَشَان مَعْرِفِت الوشوش بِسُرْعَة، كانت بِتِنْقِز حَيَات أجدادنا.",
- "i": 2,
- "text": "عشان معرفة الوشوش بسرعة… كانت بتنقذ حياة أجدادنا.",
- "takes": 10,
- "sec": 610,
- "all_scores": [
-  11,
-  11,
-  13,
-  7,
-  12,
-  5,
-  2,
-  16,
-  10,
-  4
+ "say": "عَشَان مَعْرِفِت الوُشُوش بسرعة، كَانِت بِتِنْقِز حَيَات أجدادنا.",
+ "bank_fixed": [],
+ "second_ok": [
+  "بسرعة"
  ],
- "model": "/tmp/m/merged860"
+ "text": "عشان معرفة الوشوش بسرعة… كانت بتنقذ حياة أجدادنا.",
+ "i": 2,
+ "model": "/tmp/m/merged860",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "gpu_takes_d16/FS-B38/_cands/L02_c1.json",
+   "why": "near-miss re-judged"
+  }
+ ]
 }

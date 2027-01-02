@@ -8,7 +8,7 @@ _m, _c = music("Sneaky_Snitch")
 EP = dict(code="FS-A39", kind="لو", title="لو التلج مكانش بيعوم… هيحصل إيه؟ 🧊", hook="لو التلج بيغرق؟",
           music=_m, credit=_c, lines=lines(
     ("E", "التلج بيعوم على المَيَّة… وإيه الغريب؟"),
-    ("P", "الغريب إن أغلب الحاجات لما بتجمد… بتغرق."),
+    ("P", "الغريب إن أغلب الحاجات لما بتجمد… بتنزل لتحت."),
     ("P", "لكن المَيَّة لما بتجمد… حجمها بيزيد فبتخف!"),
     ("E", "ولو كان التلج بيغرق؟ إيه المشكلة؟"),
     ("P", "البحيرات كانت هتتجمد كلها… والسمك هيتحبس في التلج!"),
@@ -21,8 +21,8 @@ PIN = "كنت تعرف إن أغلب الحاجات لما بتجمد بتغرق
 BEATS = [
     dict(shot="hook", who="E", mood="deadpan", arms="hips", sticker=("وإيه الغريب؟", "الغريب"),
          props=[P("1f9ca", w=0, x=820, y=500, size=230, anim="bob"), P("1f964", w="المَيَّة", x=250, y=560, size=200, anim="pop")]),
-    dict(shot="scene", bg="sky", who="P", props=[P("1faa8", w="بتغرق", x=540, y=760, size=260, anim="drop")],
-         labels=[("بتغرق!", "بتغرق", 540, 380)]),
+    dict(shot="scene", bg="sky", who="P", props=[P("1faa8", w="بتنزل", x=540, y=760, size=260, anim="drop")],
+         labels=[("بتنزل لتحت!", "بتنزل", 540, 380)]),
     dict(shot="scene", bg="sky", who="P", props=[P("1f9ca", w="المَيَّة", x=540, y=640, size=320, anim="grow")],
          labels=[("حجمها بيزيد", "حجمها", 540, 360)], kick="فبتخف"),
     dict(shot="react", who="E", mood="shock", bg="burst2", sticker=("لو بيغرق؟", "بيغرق"),

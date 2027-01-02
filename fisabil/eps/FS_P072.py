@@ -1,6 +1,6 @@
 # Physics of Danger daily short (cine thread script S72_reverse_child.md), voice only: Mohammed
 EP = dict(code='FS-P072', kind="pod", title='فيزياء الخطر — شورت يومي J72: «بترجع بالعربية»', hook="", music="", credit="", lines=[
-    ("P", 'بترجع بالعربية في الجراج.', {}),
+    ("P", 'بتركن العربية، وبترجع لورا.', {}),
     ("P", 'ومش شايف حد في المراية.', {}),
     ("P", 'وابنك كان قاعد ورا العربية.', {}),
     ("P", 'ورا كل عربية، فيه مساحة ما بتبانش في المراية.', {}),

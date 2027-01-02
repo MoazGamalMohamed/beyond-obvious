@@ -83,13 +83,13 @@ def prepare():
 # moaz Dec 19 01:52Z: Modal unlocked, monthly cap $29 -> T4 GPU shards; spend is booked in modal_assets/spend.json
 RATE_PER_H = 1.2          # Jan 1: measured $0.96 per container-hour (modal billing report, runs 53107443687 + 53115647188) + 25% margin; ledger files corrected to the real bill
 CAP = 29.0                # moaz Jan 1 07:34Z: "use 29$ no worries" (January spend $0 by `modal billing report`); worst case pre-booked, rate x1.6
-SHARD_MIN = 100           # Jan 1 (Dec 19 lesson: 15 shards ran 40 min and returned nothing): short shards, ~2-3 lines each
+SHARD_MIN = 41            # Jan 2: a shard stops itself 4 min before this limit and returns the lines it finished (nothing is lost)
 MAX_SHARDS = 6            # Dec 19 lesson: few parallel containers
 
 
 @app.function(image=img, volumes={"/vol": vol}, gpu="T4", cpu=4.0, memory=16384, timeout=SHARD_MIN * 60)
 def shard(i, n):
-    p = _private(); m, e = _models(p)
+    t00 = time.time(); p = _private(); m, e = _models(p)
     env = dict(os.environ, FS_DEVICE="cuda", FS_THREADS="4", FS_VOICE_MODEL=m, FS_VOICE_MODEL_E=e, FS_SSL_REF="0",
                FS_NATIVE_DIR=p + "/native", FS_NATIVE_PRIVATE=p + "/priv/", PYTHONUNBUFFERED="1",
                SWAP_SHARD=str(i), SWAP_SHARDS=str(n), USE_HUB_KERNELS="NO", HF_HUB_DISABLE_PROGRESS_BARS="1")
@@ -100,16 +100,26 @@ def shard(i, n):
     groups = list(dict.fromkeys((j["base"], int(j["line"])) for j in cfg["jobs"]))
     mine = groups[i::n]
     t0 = time.time()
-    r = subprocess.run([sys.executable, "-I", "fs_swap_jobs.py"], env=env, capture_output=True, text=True)
+    # Jan 2: stop in time and bring back every finished line (Dec 19: 15 shards ran into the limit and returned nothing)
+    with open("/tmp/swap.log", "w+", encoding="utf-8", errors="replace") as lf:
+        pr = subprocess.Popen([sys.executable, "-I", "fs_swap_jobs.py"], env=env, stdout=lf, stderr=subprocess.STDOUT, start_new_session=True)
+        try: rc = pr.wait(timeout=(SHARD_MIN - 4) * 60 - (time.time() - t00))
+        except subprocess.TimeoutExpired:
+            rc = -9; os.killpg(pr.pid, 9); pr.wait()
+    log = open("/tmp/swap.log", encoding="utf-8", errors="replace").read()
+    done = [x for x in log.splitlines() if x.startswith("FS-") and ("] OK" in x or "] NO CLEAN DONOR" in x or "] FAIL" in x)]
+    done = list(dict.fromkeys(done)); fin = {(x.split()[0], int(x.split()[1][1:])) for x in done}
+    code_of = {(j["base"], int(j["line"])): j["code"] for j in cfg["jobs"]}
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w:gz") as tf:
         for b, L in mine:
-            for f in (f"L{L:02d}.wav", f"L{L:02d}.json", f"_before_swap/L{L:02d}.wav", f"_before_swap/L{L:02d}.json"):
+            if (code_of[(b, L)], L) not in fin: continue            # cut off in the middle: the old take stays
+            for f in [f"{d}L{L:02d}{x}.{e}" for d, x in (("", ""), ("_before_swap/", ""), *[("_cands/", f"_c{c}") for c in range(6)]) for e in ("wav", "json")]:
                 if os.path.exists(os.path.join(b, f)):
                     tf.add(os.path.join(b, f), arcname=os.path.join(b, f))
-    res = open("swap_results.txt").read() if os.path.exists("swap_results.txt") else ""
-    return {"shard": i, "rc": r.returncode, "min": round((time.time() - t0) / 60, 1), "results": res,
-            "log": (r.stdout + r.stderr)[-20000:], "tar": buf.getvalue()}
+    left = [f"{code_of[g]} L{g[1]}" for g in mine if (code_of[g], g[1]) not in fin]
+    res = "\n".join(done + [f"{x} NOT DONE (time limit)" for x in left])
+    return {"shard": i, "rc": rc, "min": round((time.time() - t0) / 60, 1), "results": res, "log": log[-20000:], "tar": buf.getvalue()}
 
 
 @app.local_entrypoint()
@@ -130,13 +140,13 @@ def main():
         print(f"refusing: {n} shards > MAX_SHARDS {MAX_SHARDS}", flush=True); sys.exit(5)
     # Dec 19 lesson: book the WORST case BEFORE launch (every shard to its timeout + start-up + the merge), then
     # replace it with the measured minutes at the end; a run that would pass the cap does not start at all
-    worst = round((n * (SHARD_MIN + 5) + 30) / 60 * RATE_PER_H, 2)
+    worst = round((n * (SHARD_MIN + 5) + 6) / 60 * RATE_PER_H, 2)
     if spent + worst > CAP:
         print(f"MODAL BUDGET: this run could cost ${worst:.2f}; month ${spent:.2f} + that > ${CAP}: not starting", flush=True); sys.exit(4)
     book[month] = worst; json.dump(book, open(led, "w"), indent=1)
     print(f"pre-booked worst case ${worst:.2f}", flush=True)
     print("voices:", prepare.remote(), flush=True)
-    book[month] = round(30 / 60 * RATE_PER_H, 3)       # the merge/prepare container (upper bound)
+    book[month] = round(6 / 60 * RATE_PER_H, 3)        # the merge/prepare container (voices are cached in the volume: 1-2 min)
     allres = []
     for res in shard.starmap([(i, n) for i in range(n)], return_exceptions=True):
         if isinstance(res, Exception):
