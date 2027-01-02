@@ -1,0 +1,273 @@
+% notes.tex: written notes of Lecture 17 of analytical mechanics (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/nut.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، المحاضرة 17}}\fancyhead[L]{\small\textarabic{الصامولة التي تنقلب في الفضاء}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries الصامولة التي تنقلب في الفضاء}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، المحاضرة 17: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+عام 1985، في محطّة ساليوت سبعة، فكّ رائد الفضاء فلاديمير جانيبيكوف صامولة مجنّحة، فخرجت من مسمارها تطير وتدور. وبعد ثوانٍ انقلبت وحدها، ثمّ انقلبت مرّة بعد مرّة، والزمن بين الانقلابات واحد. \textbf{السؤال الأوّل: لا أحد يلمسها، فمن الذي يقلبها؟} والأرض أيضًا جسم يدور ولا يمسكه أحد. \textbf{السؤال الثاني: هل يمكن أن تنقلب الأرض؟}
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.7cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{4.0cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & كم يصعب أن ندير جسمًا؟ & عزم القصور الذاتيّ: $I=\sum mr^2$ & كم رقمًا للجسم الواحد؟\\
+2 & وإذا كان المحور مائلًا؟ & ثلاثة محاور وثلاثة أرقام (المبرهنة \ref{thm:axes}) & ما معادلة الحركة؟\\
+3 & كيف يتحرّك جسم حرّ؟ & معادلات أويلر (المبرهنة \ref{thm:euler}) & لماذا تنقلب الصامولة؟\\
+4 & ماذا يصير الميل الصغير؟ & لا يثبت حول الأوسط (المبرهنة \ref{thm:mid}) & أين كلّ الحركات الأخرى؟\\
+5 & كيف نراها كلّها معًا؟ & خريطة على كرة: قمّة ووادٍ وسرج & وإذا نقصت الطاقة؟\\
+6 & هل تنقلب الأرض؟ & لا، هي في الوادي (المبرهنة \ref{thm:fric}) & وإذا شدّ الوزن الجسم؟ (المحاضرة 18)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: معادلة أويلر ولاغرانج (المحاضرة الثالثة)، والخرزة على الطوق (الرابعة)، ومبرهنة نويثر (السادسة)، والمحاور التي تدور (السادسة عشرة). في كلّ ما يأتي الجسم \textbf{صلب} (\en{rigid body}): البعد بين أيّ نقطتين فيه لا يتغيّر. ونقيس المواضع $\vec r$ من مركز كتلته، وهو يسير في خطّ مستقيم لأنّ أحدًا لا يلمس الجسم. فيبقى الدوران $\vec\omega$ وحده، والزخم الزاويّ $\vec\ell$.
+
+\section{الخطوة الأولى: رقم للدوران}
+\want{رقمًا يقول كم يصعب أن ندير جسمًا حول محور.}
+كرة صغيرة كتلتها $m$ على بعد $r$ من المحور، والمحور يدور بالسرعة $\omega$. سرعة الكرة $\omega r$. والجسم صلب، فالسرعة $\omega$ واحدة لكلّ كتله، وتخرج من المجموع:
+\begin{equation}T=\sum\tfrac12m(\omega r)^2=\tfrac12\,I\,\omega^2,\qquad I=\sum m\,r^2 .\label{eq:I}\end{equation}
+الرقم $I$ هو \textbf{عزم القصور الذاتيّ} (\en{moment of inertia}).
+\mean{هو للدوران ما هي الكتلة للسير. لكنّه لا يسأل كم الكتلة فقط، بل أين هي، والبعد بالتربيع.}
+\textbf{سباق.} أسطوانتان كتلتهما واحدة ونصف قطرهما $R$ واحد، تتدحرجان على منحدر ميله $\alpha$. نكتب $I=c\,mR^2$: للمصمتة $c=\frac12$، وللمجوّفة $c=1$. والتدحرج بلا انزلاق يعني $v=\omega R$، فالطاقة $\frac12(1+c)mv^2$. كأنّ الكتلة صارت $(1+c)m$، فالتسارع
+\begin{equation}a=\frac{g\sin\alpha}{1+c} .\label{eq:race}\end{equation}
+فالمصمتة تصل أوّلًا، وزمن المجوّفة أطول منه $\sqrt{2/1.5}=1.15$ مرّة. لمترين على ميل $20^\circ$ يعطي البرنامج $1.34\ \mathrm s$ و$1.54\ \mathrm s$.
+
+والرقم يتبع المحور. للكتاب ثلاثة أرقام حول محاوره الثلاثة: أصغرها حول محوره الطويل، لأنّ الكتلة قريبة منه، وأكبرها حول العمود على غلافه.
+\nextstep{يستطيع الكتاب أن يدور حول أيّ خطّ. فهل تكفي ثلاثة أرقام؟}
+
+\section{الخطوة الثانية: ثلاثة محاور}
+\want{أن نفهم الدوران حول خطّ مائل.}
+\fig{.3}{sketch1}{قضيب في طرفيه كتلتان $m$، مائل على المحور الذي يدور حوله. الزخم الزاويّ $\vec\ell$ عموديّ على القضيب، وليس على خطّ $\vec\omega$.}{fig:tilt}
+في الشكل \ref{fig:tilt} قضيب مائل. الزخم الزاويّ لكلّ كرة $m\,\vec r\times\vec v$، وهو عموديّ على القضيب. فالدوران في اتّجاه والزخم في اتّجاه آخر! و$\vec\ell$ يدور مع القضيب، فالمحور يحتاج إلى من يديره في كلّ لحظة. ولهذا يهتزّ إطار السيّارة إذا لم تكن كتلته موزونة.
+
+لأيّ جسم السرعة $\vec v=\vec\omega\times\vec r$، فيكون
+\begin{equation}\vec\ell=\sum m\,\vec r\times(\vec\omega\times\vec r)=\sum m\left[r^2\,\vec\omega-\vec r\,(\vec r\cdot\vec\omega)\right]\equiv\mathbf I\,\vec\omega .\label{eq:tensor}\end{equation}
+الجدول $\mathbf I$ من تسعة أرقام هو \textbf{موتّر القصور الذاتيّ} (\en{inertia tensor})، ومركّباته $\mathbf I_{ij}=\sum m\,(r^2\delta_{ij}-r_ir_j)$، حيث $i,j$ رقما المحورين، و$\delta_{ij}$ واحد إذا كان $i=j$ وصفر إذا اختلفا. وهو متماثل، $\mathbf I_{ij}=\mathbf I_{ji}$، فأرقامه المختلفة ستّة. والطاقة
+\begin{equation}T=\tfrac12\sum m\,(\vec\omega\times\vec r)^2=\tfrac12\,\vec\omega\cdot\mathbf I\,\vec\omega=\tfrac12\,\vec\omega\cdot\vec\ell .\label{eq:T}\end{equation}
+\begin{thm}[المحاور الرئيسيّة]\label{thm:axes}
+لكلّ جسم ثلاثة اتّجاهات متعامدة، إذا دار حول واحد منها كان $\vec\ell=I\vec\omega$، أي على خطّ الدوران نفسه.
+\end{thm}
+\begin{proof}
+نبحث عن السهم $\vec n$ الذي طوله واحد ويجعل $f=\vec n\cdot\mathbf I\,\vec n$ أكبر ما يمكن. هو موجود، لأنّ $f$ دالّة متّصلة على كرة. وبالمضاعِف $I$ للقيد $\vec n\cdot\vec n=1$ (المحاضرة الخامسة) يكون مشتقّ $f-I(\vec n\cdot\vec n-1)$ صفرًا، أي $\mathbf I\,\vec n=I\,\vec n$. هذا اتّجاه أوّل.
+
+إذا كان $\vec p$ عموديًّا على $\vec n$ فإنّ $\vec n\cdot\mathbf I\vec p=(\mathbf I\vec n)\cdot\vec p=I\,\vec n\cdot\vec p=0$، لأنّ الجدول متماثل. فالمستوى العموديّ على $\vec n$ يبقى كما هو تحت $\mathbf I$. نعيد البحث في هذا المستوى فنجد الاتّجاه الثاني. والعموديّ عليهما هو الثالث، للسبب نفسه.
+\end{proof}
+هذه هي \textbf{المحاور الرئيسيّة} (\en{principal axes}). وهي ما فعلناه بجدول القساوة في المحاضرة الثانية عشرة. نرتّب الأرقام $I_1<I_2<I_3$، ونسمّي المحاور: الأصغر، والأوسط، والأكبر. وعليها
+\begin{equation}\ell_1=I_1\omega_1,\quad\ell_2=I_2\omega_2,\quad\ell_3=I_3\omega_3,\qquad T=\tfrac12\left(I_1\omega_1^2+I_2\omega_2^2+I_3\omega_3^2\right) .\label{eq:principal}\end{equation}
+\mean{أيّ جسم، ولو كان حجرًا أعوج، يدور مثل صندوق بسيط: ثلاثة محاور وثلاثة أرقام. لا شيء آخر من شكله يدخل في دورانه.}
+\textbf{اختبار.} في البرنامج حجر من أربع مئة كتلة بلا نظام. حول محور اخترناه بلا قصد بين السهمين $7^\circ$. ثمّ جرّبنا كلّ الاتّجاهات، واحدًا بعد واحد، فانطبق السهمان في ثلاثة فقط.
+\nextstep{نكتب معادلة الحركة على هذه المحاور.}
+
+\section{الخطوة الثالثة: معادلات أويلر}
+\want{معادلة الحركة لجسم لا يلمسه أحد.}
+لا توجد طاقة وضع، فاللاغرانجيّ $L=T$. والفضاء لا يفضّل اتّجاهًا، فمن مبرهنة نويثر $\vec\ell$ محفوظ: سهم ثابت بين النجوم بطوله واتّجاهه. لكنّ الأرقام الثلاثة بسيطة على محاور الجسم وحدها، وهي تدور. فنركب على الجسم كما وقفنا على القرص في المحاضرة السادسة عشرة.
+\begin{thm}[معادلات أويلر]\label{thm:euler}
+على محاور جسم حرّ
+\begin{equation}\dot{\vec\ell}=\vec\ell\times\vec\omega ,\label{eq:vec}\end{equation}
+أي على المحاور الرئيسيّة
+\begin{equation}I_1\dot\omega_1=(I_2-I_3)\,\omega_2\omega_3,\quad I_2\dot\omega_2=(I_3-I_1)\,\omega_3\omega_1,\quad I_3\dot\omega_3=(I_1-I_2)\,\omega_1\omega_2 .\label{eq:euler}\end{equation}
+\end{thm}
+\begin{proof}[البرهان الأوّل، من السهم الثابت]
+تغيّر أيّ سهم كما يراه الفضاء هو تغيّره كما يراه الراكب زائد $\vec\omega\times$ السهم. و$\vec\ell$ لا يتغيّر في الفضاء، فيكون $0=\dot{\vec\ell}+\vec\omega\times\vec\ell$. والمركّبة الأولى $\ell_2\omega_3-\ell_3\omega_2=(I_2-I_3)\omega_2\omega_3$.
+\end{proof}
+\begin{proof}[البرهان الثاني، من الفعل]
+ندير الجسم في كلّ لحظة دورانًا إضافيًّا صغيرًا $\vec\eta(t)$ مكتوبًا على محاوره، وهو صفر في البداية والنهاية. كم يتغيّر $\vec\omega$؟ نكتب الدوران جدولًا $\mathbf R(t)$ ينقل محاور الجسم إلى الفضاء، ولكلّ سهم $\vec a$ جدوله $\hat a$ الذي يضرب ضربًا متّجهيًّا: $\hat a\,\vec b=\vec a\times\vec b$. التعريفان $\dot{\mathbf R}=\mathbf R\hat\omega$ و$\delta\mathbf R=\mathbf R\hat\eta$. ونساوي بين $\delta\dot{\mathbf R}$ و$\frac{\dd}{\dd t}\delta\mathbf R$:
+\[\mathbf R\hat\eta\hat\omega+\mathbf R\,\delta\hat\omega=\mathbf R\hat\omega\hat\eta+\mathbf R\dot{\hat\eta}\quad\Longrightarrow\quad\delta\vec\omega=\dot{\vec\eta}+\vec\omega\times\vec\eta .\]
+ومن \eqref{eq:T} $\delta T=\vec\ell\cdot\delta\vec\omega$، لأنّ $\mathbf I$ ثابت على محاور الجسم. فيكون
+\[\delta S=\int\vec\ell\cdot(\dot{\vec\eta}+\vec\omega\times\vec\eta)\,\dd t=\int\vec\eta\cdot\left(-\dot{\vec\ell}+\vec\ell\times\vec\omega\right)\dd t .\]
+وهذا صفر لكلّ $\vec\eta$ إذا كان ما بين القوسين صفرًا.
+\end{proof}
+هذه \textbf{معادلات أويلر} (\en{Euler's equations}). والبرهان الثاني يسأل الفعل وحده، ولا يستعمل الزخم الزاويّ.
+\mean{الدوران حول محورين يغيّر الدوران حول الثالث، بقدر الفرق بين عزميهما. في كرة متجانسة الفروق صفر، فلا يتغيّر شيء. الحكاية كلّها في الفروق.}
+\textbf{اختبار.} إذا دار الجسم حول محور رئيسيّ واحد تمامًا، فالحدود على اليمين أصفار، ويبقى الدوران كما هو. وهذا صحيح للمحاور الثلاثة.
+\nextstep{فلماذا تنقلب الصامولة؟ لأنّ كلمة «تمامًا» لا توجد في العالم.}
+
+\section{الخطوة الرابعة: المحور الأوسط}
+\want{مصير الميل الصغير حول كلّ محور.}
+\begin{thm}[مبرهنة المحور الأوسط]\label{thm:mid}
+دوران جسم حرّ حول المحور الأصغر يثبت، وحول الأكبر يثبت، وحول الأوسط لا يثبت: الميل الصغير يكبر بالعامل $\ee^{\sigma t}$، حيث
+\begin{equation}\sigma=\Omega\,\sqrt{\frac{(I_2-I_1)(I_3-I_2)}{I_1I_3}} ,\label{eq:sigma}\end{equation}
+و$\Omega$ سرعة الدوران حول الأوسط.
+\end{thm}
+\begin{proof}
+\emph{الأوسط.} $\omega_2=\Omega$ كبيرة، و$\omega_1,\omega_3$ صغيرتان. من \eqref{eq:euler} تغيّر $\omega_2$ حاصل ضرب صغيرين، فنتركه. وتبقى $I_1\dot\omega_1=(I_2-I_3)\Omega\,\omega_3$ و$I_3\dot\omega_3=(I_1-I_2)\Omega\,\omega_1$. نشتقّ الأولى ونعوّض الثانية: $\ddot\omega_1=\sigma^2\omega_1$. والفرقان $I_2-I_1$ و$I_3-I_2$ موجبان، فالتسارع في اتّجاه الميل، كبندول مقلوب.
+
+\emph{الأصغر والأكبر.} بالحساب نفسه تنعكس إشارة فرق واحد، فيصير التسارع نحو الصفر كنابض. وهذا يكفي للميل الصغير جدًّا. والبرهان التامّ من الخريطة في الخطوة الخامسة: الطاقة هناك قمّة أو وادٍ، والطاقة محفوظة، فلا يبتعد السهم.
+\end{proof}
+هذه \textbf{مبرهنة المحور الأوسط} (\en{intermediate axis theorem})، وتُسمّى أيضًا مبرهنة مضرب التنس \cite{ashbaugh1991}.
+\subsection{ما الذي يدفع الميل؟}
+\fig{.36}{sketch2}{أبسط صامولة، كما يراها من يركب على القضيب الثقيل. القضيب الثقيل عموديّ على الورقة عند الوسط. والخفيف يميل بالزاوية $\theta$ عن محور الدوران، في مستوى واحد. والسهم الأحمر القوّة الطاردة المركزيّة على كرة في طرفه.}{fig:hoop}
+رقم وإشارة لا يكفيان. نصنع أبسط صامولة: قضيب ثقيل، وعليه قضيب خفيف عموديّ، ندير الجسم حول الخفيف (الشكل \ref{fig:hoop}). الثقيل لا يكاد يشعر بالخفيف، فيدور بانتظام بالسرعة $\Omega$. نركب معه. من هنا لا يستطيع الخفيف إلّا أن يدور حول الثقيل، فالكرة في طرفه تسير على دائرة تدور: هذه \textbf{الخرزة على الطوق} من المحاضرة الرابعة، بلا وزن:
+\begin{equation}\ddot\theta=\Omega^2\sin\theta\cos\theta .\label{eq:hoop}\end{equation}
+\mean{القوّة الطاردة المركزيّة تبعد الكرة عن المحور فتسرع، ثمّ تعبر الوسط $\theta=90^\circ$ فتردّها القوّة إليه فتبطئ، وتصل إلى الطرف الآخر وتكاد تقف. هذا هو الانقلاب. لم يقلبها أحد: كلّ كتلة تريد أن تكمل في خطّ مستقيم، والراكب يسمّي هذا قوّة.}
+ومن \eqref{eq:sigma} لهذا الجسم $I_1\to0$ و$I_3-I_2=I_1$، فيكون $\sigma=\Omega$، كما في \eqref{eq:hoop} عند $\theta$ صغيرة. والمعادلتان \eqref{eq:euler} و\eqref{eq:hoop} تتّفقان في كلّ الانقلاب (الشكل \en{\ref{fig:rod}a}).
+\fig{.5}{rod}{(a) ميل القضيب الخفيف $\theta$ من معادلات أويلر (النقاط)، والخرزة على الطوق \eqref{eq:hoop} (الخطّ). والدوران دورة في الثانية، والبداية $\theta\approx3^\circ$. (b) هاتف يُرمى إلى أعلى ويدور حول محوره الأوسط: الدورانات الثلاثة من معادلات أويلر، بعزوم هاتف مقيسة وبداية رمية منشورة \cite{wheatland2021}. والدوران $\omega_2$ ينتقل من $+17$ إلى $-17\ \mathrm{rad/s}$.}{fig:rod}
+\subsection{كم ننتظر؟}
+الميل يبدأ من $\varepsilon$ ويكبر بالعامل $\ee^{\sigma t}$ حتّى يصير كبيرًا. ثمّ ينقلب الجسم ويصغر الميل بالعامل نفسه. فالزمن بين انقلابين
+\begin{equation}\tau\approx\frac2\sigma\ln\frac{C}{\varepsilon} ,\label{eq:wait}\end{equation}
+حيث $C$ رقم من رتبة الواحد يتبع الشكل. إذا صغر الميل عشر مرّات زاد الانتظار $2\ln10/\sigma$ فقط، ويزيد القدر نفسه في كلّ مرّة (الشكل \en{\ref{fig:flip}b}). ولا ضياع في الطاقة، فالحركة تعيد نفسها والزمن واحد.
+
+\textbf{اختبار.} صامولة من ستّ كتل بينها نوابض قاسية، والبرنامج لا يعرف إلّا قانون نيوتن لكلّ كتلة. عزومها $1:2:2.9$ وتدور دورة في الثانية. حول الأصغر والأكبر بقي الميل أقلّ من نصف درجة. وحول الأوسط انقلبت كلّ $4.6$ ثانية، في الموعد الذي تعطيه معادلات أويلر (الشكل \en{\ref{fig:flip}a}).
+\fig{.5}{flip}{(a) الزاوية $\theta$ بين المحور الأوسط لصامولة النوابض واتّجاهه في البداية. الخطوط المتقطّعة مواعيد الانقلاب من معادلات أويلر. (b) الزمن بين انقلابين بجانب الميل الأوّل $\varepsilon$ (نسبة الدورانين الصغيرين إلى $\Omega$). النقاط من حلّ معادلات أويلر، وميل الخطّ من \eqref{eq:wait}.}{fig:flip}
+\nextstep{نرى كلّ الحركات في صورة واحدة.}
+
+\section{الخطوة الخامسة: خريطة واحدة}
+\want{كلّ حركات الصامولة في صورة واحدة.}
+\fig{.4}{sketch3}{مقطع في المستوى $\ell_2=0$. السهم $\vec\ell$ طوله ثابت، فرأسه على الدائرة. والطاقة ثابتة، فرأسه على القطع الناقص. فهو عند نقاط التقاطع، وفي الفضاء الثلاثيّ على خطوط التقاطع.}{fig:cut}
+في الحركة رقمان محفوظان: طول الزخم الزاويّ، والطاقة:
+\begin{equation}\ell_1^2+\ell_2^2+\ell_3^2=\ell^2,\qquad\frac{\ell_1^2}{2I_1}+\frac{\ell_2^2}{2I_2}+\frac{\ell_3^2}{2I_3}=T .\label{eq:two}\end{equation}
+الأولى كرة، والثانية سطح بيضويّ (\en{ellipsoid}) أنصاف أقطاره $\sqrt{2TI_1}$ و$\sqrt{2TI_2}$ و$\sqrt{2TI_3}$. ورأس السهم كما يراه الراكب على الاثنين معًا، فهو على خطّ التقاطع بينهما (الشكل \ref{fig:cut}). عرفنا الطريق كلّه ولم نحلّ أيّ معادلة. فكرة هذه الصورة من بوانسو، عام 1834 \cite{goldstein}.
+
+\textbf{خريطة الجبال.} نثبت $\ell$ ونرسم على الكرة ارتفاعًا هو الطاقة. على المحور الأصغر $T=\ell^2/2I_1$ وهي الأكبر: قمّة. وعلى الأكبر $T=\ell^2/2I_3$ وهي الأصغر: وادٍ. وعلى الأوسط سرج: أدنى من القمّة وأعلى من الوادي. والطاقة محفوظة، فالسهم يمشي على ارتفاع واحد:
+\begin{itemize}
+\item حول القمّة أو الوادي الخطوط حلقات مغلقة صغيرة، فالميل الصغير يبقى صغيرًا. وهذا برهان المبرهنة \ref{thm:mid} لأيّ حركة، وليس للصغيرة جدًّا فقط.
+\item عند السرج يتقاطع خطّان. فلا توجد حوله حلقة صغيرة، ويذهب السهم إلى السرج المقابل ثمّ يعود.
+\end{itemize}
+\mean{الانقلاب رحلة من سرج إلى سرج. والخريطة تقول أين يثبت الدوران وأين لا يثبت، بلا حلّ أيّ معادلة. على هذه الفكرة نبني فصلًا كاملًا من المحاضرة العشرين.}
+\textbf{هل انعكس الزخم؟} لا. السهم $\vec\ell$ ثابت بين النجوم، والصامولة هي التي انقلبت حوله. ومن يركب عليها يرى السهم ينعكس. ورقتان وحركة واحدة، كما في المحاضرة الماضية.
+\nextstep{ماذا يحدث إذا لم تبق الطاقة محفوظة؟}
+
+\section{الخطوة السادسة: هل تنقلب الأرض؟}
+\want{مصير جسم حقيقيّ، فيه قليل من الليونة.}
+\subsection{أوّل قمر أمريكيّ}
+إكسبلورر واحد (1958) يشبه القلم: طوله متران وقطره $15\ \mathrm{cm}$. وُضع في مداره يدور حول محوره الطويل $750$ دورة في الدقيقة. هذا محوره الأصغر، فيجب أن يثبت. لكنّه بعد دورات قليلة حول الأرض صار يتقلّب رأسًا على عقب، وإشارته تقوى وتضعف كلّ ثماني ثوانٍ \cite{lundquist1958}.
+
+المبرهنة \ref{thm:mid} لجسم صلب. والقمر كان له أربعة هوائيّات مرنة تنثني مع كلّ رجفة فتسخن \cite{bracewell1958}. فتنقص طاقة الدوران، ولا ينقص $\vec\ell$ لأنّ أحدًا لا يلمس القمر.
+\begin{thm}[الاحتكاك ينزل إلى الوادي]\label{thm:fric}
+جسم حرّ فيه احتكاك داخليّ يفقد الطاقة ما دام دورانه يهزّ أجزاءه. ومع $\ell$ محفوظ، أقلّ طاقة ممكنة
+\begin{equation}T_{\min}=\frac{\ell^2}{2I_3} ,\label{eq:min}\end{equation}
+وهي للدوران حول المحور الأكبر وحده.
+\end{thm}
+\begin{proof}
+من \eqref{eq:two} $2T=\sum\ell_i^2/I_i\ge\sum\ell_i^2/I_3=\ell^2/I_3$، والمساواة إذا كان $\ell_1=\ell_2=0$ فقط. والاحتكاك ينقص $T$ كلّما تحرّك السهم على محاور الجسم، لأنّ القوى الطاردة المركزيّة تتغيّر فينثني الجسم. ولا يتوقّف هذا إلّا إذا توقّف السهم، أي على محور رئيسيّ. والقمّة والسرج لا يثبتان أمام النزول: أيّ ميل صغير هناك ينقص الطاقة ويكبر. فيبقى الوادي.
+\end{proof}
+\mean{الاحتكاك يأخذ الطاقة ولا يأخذ الزخم الزاويّ. وأرخص طريقة لحمل زخم زاويّ معلوم هي الدوران البطيء بكتلة بعيدة.}
+\textbf{الرقم.} $\vec\ell$ نفسه، و$I_3$ أكبر من $I_1$ نحو مئة مرّة، و$\omega=\ell/I$. فالدوران أبطأ مئة مرّة: $7.5$ دورة في الدقيقة، أي دورة كلّ $8$ ثوانٍ. وهذا ما سمعوه. وذهب إلى الحرارة نحو $99$ جزءًا من مئة من طاقة الدوران.
+
+\textbf{اختبار.} جعلنا نوابض الصامولة ليّنة تحتكّ، وأدرناها حول محورها الأصغر. فنزلت من القمّة وعبرت السرج وانتهت حول الأكبر (الشكل \ref{fig:rub}). وبقي من طاقتها $0.47$، والجسم الصلب يعطي $I_1/I_3=0.45$.
+\fig{.5}{rub}{صامولة من نوابض ليّنة تحتكّ، تبدأ حول محورها الأصغر. (a) الطاقة $T$ على قيمتها الأولى. السقوط السريع في البداية تمدّد النوابض، والخطّ المتقطّع $I_1/I_3$. (b) الزاوية بين $\vec\ell$ وكلّ من المحور الأصغر والمحور الأكبر. عند $45\ \mathrm s$ تقريبًا عبر السهم السرج.}{fig:rub}
+\subsection{الأرض}
+دوران الأرض جعلها منتفخة عند خطّ الاستواء، فالكتلة بعيدة عن محورها. فمحورها هو الأكبر: $I_3$ أكبر من $I_1=I_2$ بنحو جزء من $305$. \textbf{الأرض في قاع الوادي، فلا تنقلب.} وكلّ احتكاك في مائها وصخرها يرجعها إلى القاع.
+\subsection{صحن ورجفة}
+\begin{thm}[جسم له عزمان متساويان]\label{thm:sym}
+إذا كان $I_1=I_2$ فالدوران $\omega_3$ حول المحور الثالث ثابت، والمركّبتان $(\omega_1,\omega_2)$ سهم ثابت الطول يدور على محاور الجسم بالسرعة
+\begin{equation}n=\frac{I_3-I_1}{I_1}\,\omega_3 .\label{eq:n}\end{equation}
+\end{thm}
+\begin{proof}
+المعادلة الثالثة من \eqref{eq:euler} تعطي $\dot\omega_3=0$. ونجمع الأوليين في $z=\omega_1+\ii\omega_2$: $\dot z=\ii n z$، وحلّها $z=z_0\,\ee^{\ii nt}$.
+\end{proof}
+\textbf{الصحن.} في مطعم جامعة كورنيل رمى أحدهم صحنًا، ورأى فاينمان أنّه يدور ويترنّح معًا. لأيّ جسم مسطّح $I_3=I_1+I_2$ (المسألة الرابعة)، فللصحن $I_3=2I_1$. محوره يدور في الفضاء حول $\vec\ell$ بالسرعة $\ell/I_1$ (المسألة السادسة)، وهي لميل صغير $I_3\omega_3/I_1=2\omega_3$. هذا هو الترنّح. والدوران كلّه، أي دوران علامة على الصحن، $\omega_3$. \textbf{ترنّحان في كلّ دورة.} وفي البرنامج $1.996$. وقد كتب فاينمان في قصّته النسبة مقلوبة \cite{tuleja2007}. لعب بهذه المسألة لأنّها ممتعة، وقال بعد ذلك إنّها أعادته إلى العمل الذي نال به جائزة نوبل.
+
+\textbf{الأرض.} من \eqref{eq:n}: دورة واحدة كلّ $I_1/(I_3-I_1)\approx305$ أيّام. فإذا مال محور الدوران قليلًا عن المحور الأكبر رسم القطب دائرة على الأرض. بحث عنها الفلكيّون أكثر من مئة عام، ووجدها تشاندلر في 1891: أمتار قليلة على الجليد. لكنّ الدورة $433$ يومًا \cite{chandler2026}!
+\mean{المعادلة لأرض صلبة تمامًا. وأرضنا تلين قليلًا: حين يميل محور الدوران يتبعه جزء من الانتفاخ فورًا، فلا يعمل في الترنّح. والجزء الباقي $305/433=0.70$. فنحو ثلاثة أعشار الانتفاخ تتبع المحور. هذا تقدير بسيط يجمع ليونة الصخر وحركة المحيط وسيولة النواة في رقم واحد. الفرق بين النظريّة والقياس هو الذي أخبرنا كم تلين الأرض.}
+\subsection{صامولة من عالم الكمّ}
+في 2020 حسب ما وزملاؤه انقلاب قضيب نانويّ \cite{ma2020}. مجموعة جسيمات كلاسيكيّة ينقلب كلّ واحد منها في موعد مختلف، فيضيع الانقلاب في المتوسّط. والقضيب الكمّيّ يستمرّ في الانقلاب، بنفق كموميّ بين وجهين من الدوران. هذا حساب، ولم يُقس بعد.
+\subsection{القطّة}
+تسقط قطّة وظهرها إلى أسفل و$\vec\ell=0$، وتصل على أرجلها. ليست جسمًا صلبًا: تضمّ أرجل نصفها الأماميّ وتمدّ الخلفيّ ثمّ تلتوي، فيدور النصف الصغير العزم أكثر. ثمّ تعكس الأدوار \cite{kane1969}. وتعود إلى شكلها الأوّل وقد دارت. هذه زاوية تأتي من الطريق وحده، كسهم باريس. ونحسبها في حلقة المسائل السابعة.
+
+\section{الفكرة الأعمق: نقرأ الحركة ولا نحلّها}
+رقمان محفوظان رسما كلّ الطرق على كرة. وأجابت الخريطة عن ثلاثة أسئلة لم نحلّ لها أيّ معادلة: أين يثبت الدوران (قمّة ووادٍ)، ومن أين يبدأ الانقلاب (السرج)، وأين ينتهي جسم يحتكّ (الوادي). من المحاضرة العشرين تصير هذه الصورة لغة الميكانيكا كلّها.
+
+\section{مسائل}
+\begin{enumerate}
+\item احسب عزم القصور الذاتيّ حول المركز: لقضيب رفيع طوله $d$ حول عمود عليه، ولحلقة ولقرص نصف قطر كلّ منهما $R$ حول محوريهما.
+\item كتاب كتلته $0.5\ \mathrm{kg}$ وأبعاده $20\times13\times3\ \mathrm{cm}$. احسب عزومه الثلاثة. ندير الكتاب حول الأوسط: كم مرّة يكبر الميل في دورة واحدة؟
+\item من \eqref{eq:euler} مباشرة بيّن أنّ $T$ و$\ell_1^2+\ell_2^2+\ell_3^2$ محفوظان.
+\item بيّن أنّ $I_3\le I_1+I_2$ لكلّ جسم. متى تكون المساواة؟
+\item متزلّجة تضمّ ذراعيها فيصير عزم قصورها ثلث ما كان. ماذا يصير دورانها وطاقتها؟ من أين جاءت الزيادة؟
+\item جسم حرّ له $I_1=I_2$. بيّن أنّ محوره الثالث يدور في الفضاء حول $\vec\ell$ بالسرعة $\ell/I_1$.
+\item ندير جسمًا حول الأوسط والطاقة هي طاقة السرج بالضبط، $2TI_2=\ell^2$. تحقّق من أنّ $\omega_2=-\Omega\tanh\sigma t$ مع $\omega_1=a/\cosh\sigma t$ و$\omega_3=b/\cosh\sigma t$ حلّ لمعادلات أويلر، واحسب $a$ و$b$. كم انقلابًا فيه؟
+\item إكسبلورر واحد: كتلته $14\ \mathrm{kg}$. خذه أسطوانة مصمتة طولها $2.0\ \mathrm m$ ونصف قطرها $7.6\ \mathrm{cm}$. احسب نسبة العزمين، وكم جولًا ذهب إلى الحرارة.
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}
+\item القضيب: $\int_{-d/2}^{d/2}x^2\,\frac md\,\dd x=\frac1{12}md^2$. والحلقة: كلّ الكتلة على البعد $R$، فالعزم $mR^2$. والقرص: حلقات كتلة كلّ واحدة $\frac{2m}{R^2}r\,\dd r$، فالعزم $\int_0^R\frac{2m}{R^2}r^3\,\dd r=\frac12mR^2$.
+\item لصندوق $I=\frac m{12}(a^2+b^2)$ حيث $a,b$ البعدان العموديّان على المحور. فيكون $I_1=0.74$ و$I_2=1.70$ و$I_3=2.37$، بوحدة $10^{-3}\ \mathrm{kg\,m^2}$. من \eqref{eq:sigma} $\sigma/\Omega=\sqrt{0.96\times0.67/(0.74\times2.37)}=0.61$. وفي دورة واحدة $\ee^{2\pi\times0.61}\approx45$ مرّة. فميل درجة واحدة يصير انقلابًا في أقلّ من دورتين، مهما كانت اليد ماهرة.
+\item $\dot T=\sum I_i\omega_i\dot\omega_i=\omega_1\omega_2\omega_3\left[(I_2-I_3)+(I_3-I_1)+(I_1-I_2)\right]=0$. ومشتقّ مربّع الزخم
+\[2\sum I_i^2\omega_i\dot\omega_i=2\omega_1\omega_2\omega_3\left[I_1(I_2-I_3)+I_2(I_3-I_1)+I_3(I_1-I_2)\right]=0 .\]
+\item على المحاور الرئيسيّة $I_1+I_2=\sum m(y^2+z^2)+\sum m(z^2+x^2)=I_3+2\sum mz^2\ge I_3$. والمساواة إذا كانت كلّ كتلة عند $z=0$، أي جسم مسطّح. فللصحن $I_3=2I_1$.
+\item $\ell=I\omega$ محفوظ، فيصير الدوران ثلاثة أمثال. والطاقة $\ell^2/2I$ تصير ثلاثة أمثال أيضًا. الزيادة شغل عضلاتها: شدّت ذراعيها نحو المحور عكس القوّة الطاردة المركزيّة.
+\item نسمّي المحور الثالث $\vec e_3$. من \eqref{eq:principal} $\vec\ell=I_1\vec\omega+(I_3-I_1)\omega_3\vec e_3$. وفي الفضاء $\dot{\vec e}_3=\vec\omega\times\vec e_3=\frac1{I_1}\vec\ell\times\vec e_3$، لأنّ $\vec e_3\times\vec e_3=0$. وهذا دوران حول السهم الثابت $\vec\ell$ بالسرعة $\ell/I_1$.
+\item نعوّض في \eqref{eq:euler}. المعادلة الأولى: $-I_1a\sigma\dfrac{\tanh\sigma t}{\cosh\sigma t}=-(I_2-I_3)\Omega b\dfrac{\tanh\sigma t}{\cosh\sigma t}$، أي $I_1a\sigma=-(I_3-I_2)\Omega b$. والثالثة: $I_3b\sigma=-(I_2-I_1)\Omega a$. فالإشارتان متعاكستان، وحاصل الضربين يعطي \eqref{eq:sigma}. والثانية: $-I_2\Omega\sigma=(I_3-I_1)ab$. فيكون
+\[a^2=\Omega^2\frac{I_2(I_3-I_2)}{I_1(I_3-I_1)},\qquad b^2=\Omega^2\frac{I_2(I_2-I_1)}{I_3(I_3-I_1)} .\]
+انقلاب واحد: $\omega_2$ تنتقل من $+\Omega$ إلى $-\Omega$ مرّة ولا تعود، لأنّ السهم يمشي على الخطّ الذي يصل السرجين، ويحتاج إلى زمن لا نهاية له ليصل. وأيّ انحراف عن هذا الخطّ يجعل الانقلابات تتكرّر.
+\item حول المحور الطويل $\frac12mR^2=0.040\ \mathrm{kg\,m^2}$، وحول العمود عليه $\frac1{12}m(3R^2+d^2)=4.7\ \mathrm{kg\,m^2}$، و$d$ الطول. فالنسبة نحو $120$، والرقم المنشور نحو $100$. الطاقة في البداية $\frac12\times0.040\times(78.5)^2\approx1.2\times10^2\ \mathrm J$، وذهبت كلّها تقريبًا إلى الحرارة. رقم صغير، كفى لقلب قمر.
+\end{enumerate}
+
+\section{البرامج}
+ملفّ \en{sim/nut.py} يحسب كلّ رقم في هذه المحاضرة: الحجر الأعوج، وصامولة من ستّ كتل ونوابض، وزمن الانتظار، والقضيبين والخرزة، والنوابض التي تحتكّ، والهاتف، والأرض الصلبة، والصحن، والسباق، وطرق الخريطة. الكتل تتحرّك بقانون نيوتن، ولا تدخل معادلات أويلر إلّا للمقارنة، وفي الهاتف والأرض وزمن الانتظار حيث هي المعادلة التي نحلّها. والأشكال من \en{notes/figs.py}، والرسوم من \en{notes/sketch.tex}. وأمر واحد يصنع كلّ شيء: \en{python run\_all.py out}.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+طاقة الحركة & \en{kinetic energy} & الخطيب\\
+طاقة الوضع & \en{potential energy} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+شغل & \en{work} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+مبرهنة & \en{theorem} & ألكسو، فيزياء؛ ألكسو، رياضيّات\\
+تسارع & \en{acceleration} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+لاغرانجيّ & \en{Lagrangian} & العلم والتكنولوجيا، ج 2\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+ميل & \en{slope} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+الزخم الزاويّ & \en{angular momentum} & ألكسو، رياضيّات؛ العراق، رياضيّات\\
+عزم القصور الذاتيّ & \en{moment of inertia} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+مبرهنة نويثر & \en{Noether's theorem} & من الأبحاث\\
+احتكاك & \en{friction} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+قمر صناعيّ & \en{satellite} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+جزيء & \en{molecule} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بندول & \en{pendulum} & الخطيب؛ العراق، رياضيّات\\
+سرج & \en{saddle} & دمشق، رياضيّات؛ الخطيب\\
+القوّة الطاردة المركزيّة & \en{centrifugal force} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+خطّ الاستواء & \en{equator} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+موتّر القصور الذاتيّ & \en{inertia tensor} & من الأبحاث\\
+جسم صلب & \en{rigid body} & ألكسو، رياضيّات؛ دمشق، موادّ\\
+صامولة مجنّحة & \en{wing nut} & من الأبحاث\\
+هوائيّ & \en{antenna} & دمشق، فيزياء\\
+معادلات أويلر & \en{Euler's equations} & من الأبحاث\\
+مبرهنة المحور الأوسط & \en{intermediate axis theorem} & من الأبحاث\\
+سطح بيضويّ & \en{ellipsoid} & من الأبحاث\\
+أسطوانة & \en{cylinder} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+نفق كموميّ & \en{quantum tunnelling} & من الأبحاث\\
+\end{longtable}\endgroup
+المعاجم: «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{ashbaugh1991} M. S. Ashbaugh, C. C. Chicone, R. H. Cushman, \emph{The twisting tennis racket}, \href{https://doi.org/10.1007/BF01049489}{J. Dyn. Diff. Eq. 3, 67 (1991)}.
+\bibitem{wheatland2021} M. S. Wheatland et al., \emph{The mobile phone as a free-rotation laboratory}, \href{https://doi.org/10.1119/10.0003380}{Am. J. Phys. 89, 342 (2021)}.
+\bibitem{lundquist1958} C. A. Lundquist, \emph{Spatial orientation of Explorer satellites}, Space Journal 1, no. 3, 18 (1958).
+\bibitem{bracewell1958} R. N. Bracewell, O. K. Garriott, \emph{Rotation of artificial Earth satellites}, \href{https://doi.org/10.1038/182760a0}{Nature 182, 760 (1958)}.
+\bibitem{tuleja2007} S. Tuleja, B. Gazovic, A. Tomori, J. Hanc, \emph{Feynman's wobbling plate}, \href{https://doi.org/10.1119/1.2402156}{Am. J. Phys. 75, 240 (2007)}.
+\bibitem{chandler2026} R. Vepa, \emph{Explaining the discrepancy in the Chandler period}, \href{https://arxiv.org/abs/2601.07738}{arXiv:2601.07738}.
+\bibitem{ma2020} Y. Ma, K. E. Khosla, B. A. Stickler, M. S. Kim, \emph{Quantum persistent tennis racket dynamics of nanorotors}, \href{https://doi.org/10.1103/PhysRevLett.125.053604}{Phys. Rev. Lett. 125, 053604 (2020)}.
+\bibitem{kane1969} T. R. Kane, M. P. Scher, \emph{A dynamical explanation of the falling cat phenomenon}, \href{https://doi.org/10.1016/0020-7683(69)90086-9}{Int. J. Solids Struct. 5, 663 (1969)}.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002), chapter 5.
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976), sections 32 to 37.
+\end{thebibliography}\end{english}\endgroup
+\end{document}
