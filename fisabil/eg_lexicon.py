@@ -1358,3 +1358,4 @@ LEX.update({"دروسك": ("دُرُوسِك", "", "author"), "المكفوفي�
 LEX.update({"مايل": ("مَايِل", "", "moaz"), "فِرَق": ("فِرَق", "teams", "moaz")})
 LEX.update({"وفِرَق": ("وِفِرَق", "and teams", "moaz")})
 LEX.update({"نظرية": ("نَظَرِيَّة", "", "author")})
+LEX.update({"وشربها": ("وِشِرِبْهَا", "and drank it", "author")})
