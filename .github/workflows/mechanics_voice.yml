@@ -1,0 +1,59 @@
+# Records the lines of the analytical-mechanics lectures on a free Kaggle GPU. Started by a change of fisabil/mechanics/voice_job.json on this branch.
+# voice_job.json = {"runs": [job or chain, ...]} (job, chain: see engine/voice/kaggle/job.py). The runs go side by side, two at most; the results are in the artifacts voice-0, voice-1.
+name: mechanics_voice
+on:
+  push:
+    branches: ["claude/project-thread-fmd8x2"]
+    paths: ["fisabil/mechanics/voice_job.json"]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.p.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fisabil/mechanics/voice_job.json
+          sparse-checkout-cone-mode: false
+      - id: p
+        run: python3 -c "import json; print('list=' + json.dumps(list(range(len(json.load(open('fisabil/mechanics/voice_job.json'))['runs'])))))" >> "$GITHUB_OUTPUT"
+  record:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        n: ${{ fromJSON(needs.plan.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            fisabil/mechanics/engine
+            fisabil/mechanics/voice_job.json
+            fisabil/mechanics/**/script.txt
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet kaggle six
+      - name: Record, listen, choose
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME || vars.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          PYTHONUNBUFFERED: "1"
+          N: ${{ matrix.n }}
+        run: |
+          python -c "import json, os; json.dump(json.load(open('fisabil/mechanics/voice_job.json'))['runs'][int(os.environ['N'])], open('/tmp/job.json', 'w'))"
+          python fisabil/mechanics/engine/voice/kaggle/job.py /tmp/job.json out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voice-${{ matrix.n }}
+          path: out
+          retention-days: 30
+          compression-level: 0
