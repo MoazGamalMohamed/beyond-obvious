@@ -1478,3 +1478,4 @@ LEX.update({"والنهر": ("وِالنَّهْر", "and the river (T023)", "au
 LEX.update({"كفِّك": ("كَفِّك", "your palm, to Mariam (A28)", "author")})
 LEX.update({"تسيبني": ("تِسِيبْنِي", "leaves me alone (B34)", "author")})
 LEX.update({"هتموت": ("هَتْمُوت", "you will die (A21)", "author")})
+LEX.update({"وخلصت": ("وِخِلْصِت", "and ran out (T009)", "author"), "الهبوط": ("الهُبُوط", "", "author")})

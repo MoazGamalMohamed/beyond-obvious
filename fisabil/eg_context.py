@@ -211,6 +211,7 @@ PLAIN |= {("حاجة", "الإنسان")}
 CONSTRUCT |= {("حبة", "رمل")}   # A35 «لكل حبة رمل»: a grain OF sand
 PLAIN |= {("نقطة", "ثابتة"), ("مرة", "وخلاص"), ("ثابتة", "مكانها")}   # adjective / adverb
 PLAIN |= {("إشارة", "لعضلاتك")}   # B25: a signal TO your muscles (preposition), no iḍāfa
+PLAIN |= {("قاعدة", "مكاني")}   # A37: participle + "in my place", no iḍāfa
 
 def undecided(text):
     """pairs a writer must decide (fs_make check fails on them)."""

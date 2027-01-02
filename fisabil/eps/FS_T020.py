@@ -2,7 +2,7 @@
 # voice only: Mohammed. Spoken wording = Egyptian (numbers as words); captions follow these lines.
 # Voice thread Dec 17: numbers spelled out; Egyptian forms (list sent to the story thread).
 EP = dict(code='FS-T020', kind="story", title='حصل فعلاً — هيو غلاس', hook="", music="", credit="", lines=[
-    ("P", "راجل هاجمه دب ومزّقه، وأصحابه سابوه يموت… فزحف ميّات الكيلومترات لوحده وعاش.", {}),
+    ("P", "دب هاجم صياد ومزّقه، وأصحابه سابوه يموت… فزحف ميّات الكيلومترات لوحده وعاش.", {}),
     ("P", "هيو جلاس كان صياد فرو في برية أمريكا.", {}),
     ("P", "وهو بيمشي، دبة ضخمة هاجمته فجأة عشان تحمي صغارها.", {}),
     ("P", "مزّقت ضهره ورجله، وسابته مليان جروح وبيموت.", {}),
