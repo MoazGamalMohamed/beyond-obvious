@@ -31,8 +31,15 @@ export const jpg = q => cv.toDataURL('image/jpeg', q);
 
 // ---------- text
 export const F = (px, wt = 700) => `${wt} ${px}px Cairo, sans-serif`;
+// numbers like 10²⁴: the font's small raised digits differ in size, so the power is drawn as small normal digits
+const SUP = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/, UPS = '⁰¹²³⁴⁵⁶⁷⁸⁹⁻', DNS = '0123456789−';
+function power(s, x, y, px, o) {
+  const P = s.split(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)/).filter(Boolean).map(p => SUP.test(p) ? { s: [...p].map(c => DNS[UPS.indexOf(c)]).join(''), px: px * .6, dy: -px * .36 } : { s: p, px, dy: 0 });
+  g.save(); for (const p of P) { g.font = o.font ? `${o.wt} ${p.px}px ${o.font}` : F(p.px, o.wt); p.w = g.measureText(p.s).width; } g.restore();
+  const w = P.reduce((q, p) => q + p.w, 0); let u = x - (o.al === 'center' ? w / 2 : o.al === 'right' ? w : 0); for (const p of P) { txt(p.s, u, y + p.dy, p.px, { ...o, al: 'left', dir: 'ltr' }); u += p.w; } return w;
+}
 export function txt(s, x, y, px, { c = C.text, a = 1, wt = 700, al = 'center', font, sh = 0, out = 0, dir = 'rtl', base = 'middle' } = {}) {
-  if (a <= 0) return 0; if (dir === 'rtl') s = String(s).replace(/[\d.,]+[°%]/g, m => '\u2066' + m + '\u2069');          // the sign stays on the right of its number
+  if (a <= 0) return 0; if (SUP.test(s) && !/[\u0600-\u06ff]/.test(s)) return power(String(s).replace(/[\u2066\u2069]/g, ''), x, y, px, { c, a, wt, al, font, sh, out, base }); if (dir === 'rtl') s = String(s).replace(/[\d.,]+[°%]/g, m => '\u2066' + m + '\u2069');          // the sign stays on the right of its number
   g.save(); g.direction = dir; g.globalAlpha *= a; g.font = font ? `${wt} ${px}px ${font}` : F(px, wt); g.textAlign = al; g.textBaseline = base;
   if (sh) { g.shadowColor = 'rgba(0,0,0,.85)'; g.shadowBlur = sh; } if (out) { g.strokeStyle = 'rgba(4,10,18,.9)'; g.lineWidth = out; g.lineJoin = 'round'; g.strokeText(s, x, y); } g.fillStyle = c; g.fillText(s, x, y); const w = g.measureText(s).width; g.restore(); return w;
 }
