@@ -1,16 +1,77 @@
 {
- "shards": 1,
- "parallel": 1,
+ "shards": 7,
+ "parallel": 7,
  "jobs": [
   {
-   "code": "FS-A38",
-   "base": "gpu_takes_d16/FS-A38",
+   "code": "FS-P044",
+   "base": "gpu_takes_d16/FS-P044",
+   "line": 2,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "reworded after listening"
+  },
+  {
+   "code": "FS-P022",
+   "base": "gpu_takes_d16/FS-P022",
    "line": 1,
    "words": "*",
    "k": 16,
    "min_clean": 1,
    "keep_top": 3,
-   "why": "هتطيري / بس fail every take; reworded"
+   "why": "reworded after listening"
+  },
+  {
+   "code": "FS-P022",
+   "base": "gpu_takes_d16/FS-P022",
+   "line": 7,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "reworded after listening"
+  },
+  {
+   "code": "FS-P066",
+   "base": "gpu_takes_d16/FS-P066",
+   "line": 7,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "reworded after listening"
+  },
+  {
+   "code": "FS-A39",
+   "base": "gpu_takes_d16/FS-A39",
+   "line": 3,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "reworded after listening"
+  },
+  {
+   "code": "FS-A39",
+   "base": "gpu_takes_d16/FS-A39",
+   "line": 5,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "reworded after listening"
+  },
+  {
+   "code": "FS-B45",
+   "base": "gpu_takes_d16/FS-B45",
+   "line": 4,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "reworded after listening",
+   "pace_tol": 0.25
   }
  ]
 }
