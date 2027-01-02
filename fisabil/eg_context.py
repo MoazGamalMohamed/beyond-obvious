@@ -209,7 +209,7 @@ PLAIN |= {("حقنة", "تمرين")}   # F0907 L14 «كل حقنة تمرين �
 # Dec 18 20:1xZ A42 L0 «إيه أبعد حاجة الإنسان بعتها»: a relative clause (the thing humans sent), not iḍāfa -> plain «حاجة»
 PLAIN |= {("حاجة", "الإنسان")}
 CONSTRUCT |= {("حبة", "رمل")}   # A35 «لكل حبة رمل»: a grain OF sand
-PLAIN |= {("نقطة", "ثابتة"), ("مرة", "وخلاص")}   # adjective / adverb
+PLAIN |= {("نقطة", "ثابتة"), ("مرة", "وخلاص"), ("ثابتة", "مكانها")}   # adjective / adverb
 PLAIN |= {("إشارة", "لعضلاتك")}   # B25: a signal TO your muscles (preposition), no iḍāfa
 
 def undecided(text):
