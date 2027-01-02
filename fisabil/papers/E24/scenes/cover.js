@@ -1,0 +1,3 @@
+// cover.js: Lorenz's shape, which looks like a butterfly
+import * as B from 'board'; import { A, lab } from 'board'; import { I, wind, shape, A1, cup } from './kit.js';
+export const poster = () => { wind(1); const g = B.g; g.save(); g.globalCompositeOperation = 'lighter'; shape(A1, 0, 40, I.sky, { th: -.12, cx: 1000, cy: 580, s: 21, w: 4, a: .9, step: 3 }); shape(A1, 40, 62, I.ora, { th: -.12, cx: 1000, cy: 580, s: 21, w: 4, a: .9, step: 3 }); g.restore(); cup(270, 700, 1.5); lab(A`ذهب ليشرب القهوة`, 960, 255, 180, { al: 'c', c: I.gold }); lab(A`فاكتشف الفوضى!`, 960, 1000, 195, { al: 'c', c: I.lite }); };

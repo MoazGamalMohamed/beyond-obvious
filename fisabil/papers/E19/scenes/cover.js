@@ -1,0 +1,3 @@
+// cover.js: galaxies run away from us
+import * as B from 'board'; import { A, lab, arrow, TAU } from 'board'; import { I, sky, galaxy, glow, earth0, hubble } from './kit.js';
+export const poster = () => { sky(); for (let i = 0; i < 12; i++) { const a = i * TAU / 12 + .1, x = 960 + 760 * Math.cos(a), y = 560 + 330 * Math.sin(a); if (Math.sin(a) < -.75 || Math.sin(a) > .75) continue; galaxy(x, y, 120, { n: 160, rot: i, tilt: .5 }); arrow(960 + 400 * Math.cos(a), 560 + 190 * Math.sin(a), 960 + 590 * Math.cos(a), 560 + 270 * Math.sin(a), { c: I.rose, w: 20, h: 56 }); } glow(960, 560, 330, 330, I.gold, .7); earth0(960, 560, 190); lab(A`لماذا تهرب منّا؟`, 960, 250, 200, { al: 'c', c: I.gold }); lab(A`خطّ واحد غيّر الكون`, 960, 1000, 160, { al: 'c', c: I.lite }); };
