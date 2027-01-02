@@ -176,6 +176,9 @@ def check(tok, tg, per, pause=False, after_word=False):
             out.append(f"جراج: last ج must be soft j like أكسجين ({' '.join(per)})")
         if "uu" in per or "UU" in per:
             out.append(f"جراج: raaj, not ruuj ({' '.join(per)})")
+    # cadence Jan 2 (T017 «رقمه» heard "ra'amu"): رقم (number, record) keeps its ق in Egyptian, never a hamza
+    if re.fullmatch(r"[وفبلك]?(?:ال|لل)?رقم(?:ه|ها|ك|ي)?", b) and not any(_base(x) in ("q", "g", "k") for x in per):
+        out.append(f"{b}: the ق is kept, not a hamza ({' '.join(per)})")
     # cadence Dec 28 (P061 «الدرج» heard "ddurb"): a final ج must not come out as b
     if g.endswith("ج"):
         cons = [x for x in per if x not in ("a", "aa", "i", "ii", "u", "uu", "A", "AA", "I", "II", "U", "UU", "e", "ee", "o", "oo", "|", "<")]

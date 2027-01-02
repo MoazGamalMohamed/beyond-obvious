@@ -1483,3 +1483,4 @@ LEX.update({"مقطوعة": ("مَقْطُوعَة", "cut off (U03)", "author")}
 LEX.update({"بضهرك": ("بِضَهْرَك", "with your back (P066)", "author")})
 LEX.update({k: v for k, v in {"والصدمة": ("وِالصَّدْمَة", "and the shock (P044)", "author"), "وصلتلك": ("وِصْلِتْلَك", "it reached you (P044)", "author")}.items() if k not in LEX})
 LEX.update({"بردت": ("بِرْدِت", "it got cold, past of بِرِد (B31)", "author")})
+LEX.update({k: v for k, v in {"غلبه": ("غَلَبُه", "beat him (T017)", "author")}.items() if k not in LEX})

@@ -1,26 +1,36 @@
 {
- "shards": 2,
- "parallel": 2,
+ "shards": 3,
+ "parallel": 3,
  "jobs": [
   {
-   "code": "FS-B32",
-   "base": "gpu_takes_d16/FS-B32",
-   "line": 5,
+   "code": "FS-P088",
+   "base": "gpu_takes_d16/FS-P088",
+   "line": 7,
    "words": "*",
    "k": 16,
    "min_clean": 1,
    "keep_top": 3,
-   "why": "off pace, shortened"
+   "why": "cadence listened, reworded"
   },
   {
-   "code": "FS-T018",
-   "base": "gpu_takes_d16/FS-T018",
-   "line": 3,
+   "code": "FS-T017",
+   "base": "gpu_takes_d16/FS-T017",
+   "line": 0,
    "words": "*",
    "k": 16,
    "min_clean": 1,
    "keep_top": 3,
-   "why": "التلج final k, reworded"
+   "why": "cadence listened, reworded"
+  },
+  {
+   "code": "FS-T017",
+   "base": "gpu_takes_d16/FS-T017",
+   "line": 1,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "cadence listened, reworded"
   }
  ]
 }
