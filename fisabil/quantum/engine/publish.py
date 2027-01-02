@@ -7,11 +7,12 @@
    python publish.py check L01                             what YouTube has: state, date, captions, premiere
 FOLDER holds L01_video.mp4, L01_publish.txt, L01_cover.jpg, L01_ar.srt, L01_en.srt. A Premiere cannot be set here: it is one click in YouTube Studio.
 Needs google-api-python-client. Refuses every channel except the Arabic one."""
-import json, os, re, sys
+import hashlib, json, os, re, sys
 from google.auth.exceptions import RefreshError
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
 POST = os.environ.get('AUTOPOST', '/mnt/project-files/studio/autopost'); TOKEN, STATE = os.path.join(POST, 'token_fisabil.json'), os.path.join(POST, 'state_fs_quantum_yt.json'); CHANNEL = 'UC2L4wx8oIv2M_udbBtMGZHQ'
@@ -23,8 +24,13 @@ def youtube():
         c = Credentials.from_authorized_user_file(TOKEN, [AUTH + s for s in scopes])
         try: c.refresh(Request()); break
         except RefreshError as e: print('without', scopes[-1], '(', str(e)[:80], ')')
-    y = build('youtube', 'v3', credentials=c); me = [i['id'] for i in y.channels().list(part='id', mine=True).execute().get('items', [])]
+    y = build('youtube', 'v3', credentials=c); mark = os.path.join(os.path.dirname(os.path.abspath(__file__)), '.key_checked'); key = hashlib.sha256(c.refresh_token.encode()).hexdigest()
+    try: me = [i['id'] for i in y.channels().list(part='id', mine=True).execute().get('items', [])]
+    except HttpError as e:                                       # the daily units are used up: a film upload has its own limit, and this same key was checked before
+        if 'quotaExceeded' in str(e) and os.path.exists(mark) and open(mark).read() == key: return y
+        raise
     if me != [CHANNEL]: sys.exit('stopped: the key belongs to channel %s' % me)
+    open(mark, 'w').write(key)
     return y
 
 

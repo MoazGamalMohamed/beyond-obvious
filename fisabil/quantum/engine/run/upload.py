@@ -14,6 +14,7 @@ def step(s, d):
     if ok or (s == 'up' and c in have()): done.setdefault(c, []).append(s)
     if ok and s == 'up': done[c].append('cover')
     json.dump(done, open(F, 'w'), indent=1); print(c, s, 'ok' if ok else 'STOPPED: ' + (r.stdout + r.stderr).strip()[-400:], flush=True)
+    if s == 'up' and not ok and c in have() and 'quotaExceeded' in r.stderr: return       # the film is up, its cover follows after the reset
     if not ok: sys.exit(1)
 
 
@@ -33,7 +34,8 @@ for d in days:
         if have()[c]['publishAt'] != d['publishAt']:             # the calendar was changed
             r = subprocess.run([sys.executable, os.path.join(E, 'publish.py'), 'date', c, d['publishAt']], capture_output=True, text=True); print(c, 'new date', d['publishAt'], 'ok' if r.returncode == 0 else 'STOPPED: ' + (r.stdout + r.stderr)[-300:], flush=True)
             if r.returncode: sys.exit(1)
-for d in days:                                                # covers left behind
+if caps >= 0:
+  for d in days:                                              # covers left behind (CAPTIONS = -1: films only, when the units are used up)
     if 'up' in done.get(d['video'], []) and 'cover' not in done[d['video']]: step('cover', d)
 for d in [d for d in days if 'up' not in done.get(d['video'], [])][:films]: step('up', d)
-for d in [d for d in days if 'up' in done.get(d['video'], []) and 'captions' not in done[d['video']]][:caps]: step('captions', d)
+for d in [d for d in days if 'up' in done.get(d['video'], []) and 'captions' not in done[d['video']]][:max(caps, 0)]: step('captions', d)
