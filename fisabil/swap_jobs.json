@@ -1,16 +1,36 @@
 {
- "shards": 1,
- "parallel": 1,
+ "shards": 3,
+ "parallel": 3,
  "jobs": [
   {
-   "code": "FS-B45",
-   "base": "gpu_takes_d16/FS-B45",
+   "code": "FS-A35",
+   "base": "gpu_takes_d16/FS-A35",
+   "line": 4,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "حبة رمل is a construct: Habbit raml"
+  },
+  {
+   "code": "FS-A41",
+   "base": "gpu_takes_d16/FS-A41",
    "line": 0,
    "words": "*",
    "k": 16,
    "min_clean": 1,
    "keep_top": 3,
-   "why": "reworded: لفّيت lost its ff"
+   "why": "المتحركة = il-mutaHarrika"
+  },
+  {
+   "code": "FS-P066",
+   "base": "gpu_takes_d16/FS-P066",
+   "line": 3,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "المتحرك = il-mutaHarrik"
   }
  ]
 }
