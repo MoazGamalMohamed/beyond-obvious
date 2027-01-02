@@ -1,0 +1,269 @@
+% notes.tex: written notes of Lecture 11 of analytical mechanics (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/scatter.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، المحاضرة 11}}\fancyhead[L]{\small\textarabic{النواة التي لم يرها أحد}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries النواة التي لم يرها أحد}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، المحاضرة 11: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+سنة 1909 رمى غايغر ومارسدن \textbf{جسيمات ألفا} (\en{alpha particles}) على ورقة ذهب، وعدّا ومضات صغيرة في الظلام. أكثر الجسيمات مرّ، وواحد من كلّ بضعة آلاف ارتدّ إلى الخلف \cite{geiger1909}. من هذا العدد وحده عرف رذرفورد سنة 1911 أنّ للذرّة \textbf{نواة} (\en{nucleus}) \cite{rutherford1911}. \textbf{السؤال: كيف نقيس شيئًا لا يراه أحد، بجسيمات لا يراها أحد؟}
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.7cm}>{\raggedleft\arraybackslash}p{6.5cm}>{\raggedleft\arraybackslash}p{4.0cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & كم تنحرف رمية واحدة؟ & $\tan(\theta/2)=d/2b$، من مماسّين لدائرة السرعة (المبرهنة \ref{thm:angle}) & لا أحد يصوّب على ذرّة\\
+2 & كيف نقيس بلا تصويب؟ & العدّ قياس مساحة: صيغة رذرفورد (المبرهنة \ref{thm:ruth}) & أيّ ذرّة تردّ الجسيمات؟\\
+3 & أيّ الصورتين صحيحة؟ & الشحنة المركّزة وحدها تردّ واحدًا من $6\times10^4$ & هل الصيغة صحيحة؟\\
+4 & هل تنجح الصيغة؟ & الزاوية والسرعة والسمك والشحنة كلّها تتبعها & كم حجم النواة؟\\
+5 & كم حجمها؟ & يظهر حيث تسقط الصيغة: نحو $7\ \mathrm{fm}$ للذهب & لماذا تعطي ميكانيكا الكمّ الصيغة نفسها؟ (المحاضرة 31)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: طاقة الوضع الفعّالة (المحاضرة التاسعة)، ودائرة السرعة (العاشرة). نرمز بالحرف $m$ لكتلة الجسيم المرميّ، و$v$ لسرعته بعيدًا عن الهدف، و$E=\frac12mv^2$ لطاقته، و$r$ لبعده عن النواة، و$\varphi$ لزاوية مكانه، و$\ell$ لزخمه الزاويّ. والنواة ثقيلة فنعدّها ثابتة. وإذا لم تكن ثقيلة وضعنا الكتلة المختزلة مكان $m$، وكانت الزاوية $\theta$ زاوية سهم المسافة بين الجسمين (المحاضرة التاسعة).
+
+\section{الخطوة الأولى: رمية واحدة}
+\want{كم تنحرف رمية واحدة.}
+\subsection{ما الذي يصف الرمية؟}
+النواة شحنتها $Ze$ وجسيم ألفا شحنته $2e$، وهما موجبتان. فالقوّة دفع يضعف مع مربّع المسافة:
+\begin{equation}F=\frac{k}{r^2},\qquad k=\frac{2Ze^2}{4\pi\varepsilon_0},\qquad U=\frac kr .\label{eq:push}\end{equation}
+العدد $k$ هو شدّة القوّة، و$Z$ عدد الشحنات الموجبة في النواة، و$e$ شحنة الإلكترون بلا إشارتها، و$\varepsilon_0$ ثابت الكهرباء. هذا شكل الجاذبيّة بإشارة معاكسة. وطاقة الوضع الفعّالة $k/r+\ell^2/2mr^2$ تنقص دائمًا مع البعد، فلا وادي فيها ولا مدار مقيّد: كلّ جسيم يأتي من بعيد ويرجع إلى البعيد.
+
+الطاقة محفوظة، و$U$ صفر في البعيد، فسرعة الخروج هي سرعة الدخول $v$. لا يتغيّر إلّا الاتّجاه. ونصف الرمية بعددين (الشكل \ref{fig:shot}): السرعة $v$، و\textbf{بارامتر الصدم} (\en{impact parameter}) $b$، وهو البعد الذي كان الجسيم سيمرّ به عن المركز لو لم يدفعه أحد. ومنهما الزخم الزاويّ:
+\begin{equation}\ell=mvb .\label{eq:l}\end{equation}
+والذي نقيسه هو الزاوية $\theta$ بين اتّجاه الدخول واتّجاه الخروج، واسمها \textbf{زاوية التشتّت} (\en{scattering angle}).
+\fig{.52}{sketch1}{رمية واحدة. المسار الأزرق قطع زائد، والنواة في النقطة البرتقاليّة. $b$ بارامتر الصدم، و$\theta$ زاوية التشتّت، و$d$ الطول الذي نقيس به كلّ شيء.}{fig:shot}
+
+\subsection{مماسّان لدائرة}
+\begin{thm}[زاوية التشتّت]\label{thm:angle}
+مع $F=k/r^2$ يكون
+\begin{equation}\tan\frac\theta2=\frac{k/\ell}{v}=\frac{k}{mv^2b} .\label{eq:angle}\end{equation}
+\end{thm}
+\begin{proof}
+نقسم $m\,\dd\vec v/\dd t=(k/r^2)\,\hat r$ على $\dd\varphi/\dd t=\ell/mr^2$ (نحسب $\varphi$ في جهة الدوران)، فيُحذف $r^2$ كما في المحاضرة العاشرة:
+\[\frac{\dd\vec v}{\dd\varphi}=\frac k\ell\,\hat r .\]
+فرأس سهم السرعة يمشي على دائرة نصف قطرها $k/\ell$. والخطوة $\dd\vec v$ في اتّجاه $\hat r$. وفي البداية البعيدة يكون الجسيم على خطّ حركته، فيكون $\hat r$ على خطّ $\vec v$. إذن خطوة الرأس على خطّ السهم نفسه، أي أنّ السهم مماسّ للدائرة. والأمر كذلك في النهاية البعيدة. فسهما الدخول والخروج مماسّان للدائرة من نقطة الصفر (الشكل \ref{fig:tangents})، وطول كلّ منهما $v$، والزاوية بينهما $\theta$. والخطّ من الصفر إلى مركز الدائرة ينصّف هذه الزاوية، ونصف القطر عموديّ على المماسّ، فظلّ $\theta/2$ هو نصف القطر $k/\ell$ على طول المماسّ $v$. ونضع $\ell=mvb$.
+\end{proof}
+\mean{الدفعات كلّها معًا تدير السهم من مماسّ إلى مماسّ. ولا نحتاج إلى معرفة المسار: تكفي شدّة القوّة والزخم الزاويّ والسرعة.}
+\fig{.46}{sketch2}{مستوي السرعة. سهما الدخول والخروج مماسّان للدائرة، والقوس الأزرق هو طريق الرأس. المثلّث القائم يعطي $\tan(\theta/2)=(k/\ell)/v$.}{fig:tangents}
+
+\subsection{طول واحد يكفي}
+نصوّب نحو المركز تمامًا. يقف الجسيم حيث تصير طاقة حركته كلّها طاقة وضع، $\frac12mv^2=k/d$، ثمّ يرجع. فأقرب مسافة في هذه الرمية هي
+\begin{equation}d=\frac{k}{\frac12mv^2}=\frac kE,\qquad\text{والمعادلة \eqref{eq:angle} تصير}\qquad\tan\frac\theta2=\frac{d}{2b}.\label{eq:d}\end{equation}
+\mean{الانحراف نسبة بين طولين: المسافة التي يقف عندها من يأتي مباشرة، وبارامتر الصدم.}
+\textbf{حالات نعرف جوابها.} إذا كبر $b$ بلا نهاية فالزاوية صفر. وإذا كان $b=0$ فهي $180^\circ$. وإذا كان $b=d/2$ فهي $90^\circ$. وإذا كان $b=d$ فهي $53^\circ$. والبرنامج الذي لا يعرف إلّا القوّة يعطي المنحنى نفسه بدقّة $0.02$ من الدرجة (الشكل \ref{fig:one}).
+\fig{.52}{one}{(a) زاوية التشتّت. النقاط من البرنامج، والخطّ المعادلة \eqref{eq:d}. (b) رأس السرعة في رمية $b=0.8\,d$: النقاط من البرنامج، والسهمان هما الدخول والخروج، وكلّ منهما مماسّ للدائرة.}{fig:one}
+
+\textbf{وأقرب مسافة في أيّ رمية.} يكون السهم أقصر ما يكون على الخطّ بين الصفر ومركز الدائرة. فأصغر سرعة هي بعد المركز عن الصفر ناقص نصف القطر: $v/\cos(\theta/2)-v\tan(\theta/2)$. وهناك السرعة عموديّة على $\hat r$، فأقرب مسافة $r_{\min}=vb/v_{\min}$. ونضع $b=\dfrac{d}{2\tan(\theta/2)}$:
+\begin{equation}r_{\min}=\frac d2\left(1+\frac{1}{\sin(\theta/2)}\right).\label{eq:rmin}\end{equation}
+فمن يخرج عند $180^\circ$ اقترب إلى $d$، ومن يخرج عند $60^\circ$ اقترب إلى $\frac32d$.
+
+\textbf{والأرقام.} $e^2/4\pi\varepsilon_0=1.44\ \mathrm{MeV\,fm}$، والفمتومتر ($\mathrm{fm}$) $10^{-15}$ متر. لجسيمات ألفا التي طاقتها $7.7\ \mathrm{MeV}$ على الذهب ($Z=79$): $d=2\times79\times1.44/7.7\approx30\ \mathrm{fm}$. ونصف قطر الذرّة نحو $1.4\times10^5\ \mathrm{fm}$.
+
+\textbf{ومع الشدّ؟} إذا كانت القوّة شدًّا ($-k/r^2$) بقيت الدائرة والمماسّان، وخرج الجسيم من الجهة الأخرى بالزاوية \eqref{eq:angle} نفسها. فهي تصف أيضًا مذنّبًا يمرّ بالشمس مرّة واحدة، ومركبة فوياجر عند المشتري (المحاضرة السابعة).
+\nextstep{نعرف الآن أين تذهب كلّ رمية، إذا عرفنا $b$. لكن لا أحد يعرف $b$ لجسيم واحد. فماذا نقيس؟}
+
+\section{الخطوة الثانية: بلا تصويب}
+\want{مقدار نقيسه بالعدّ، من غير تصويب.}
+\subsection{العدّ قياس مساحة}
+قطرات المطر موزّعة بالتساوي، فعدد ما يقع على صحن يتناسب مع مساحته. وكذلك الشعاع: إذا مرّ $n_0$ جسيمًا في كلّ وحدة مساحة، وخرج $N$ منها في جهة ما، فهذه دخلت كلّها من مساحة $N/n_0$ أمام الهدف. اسم هذه المساحة \textbf{المقطع العرضيّ} (\en{cross section})، ونرمز لها بالحرف $\sigma$. والتي تخرج في مجموعة صغيرة من الاتّجاهات مساحتها $\dd\sigma$. ونقيس مجموعة الاتّجاهات بـ\textbf{الزاوية المجسّمة} (\en{solid angle}) $\dd\Omega$، وهي المساحة التي تملؤها على كرة نصف قطرها واحد. والاتّجاهات بين $\theta$ و$\theta+\dd\theta$ شريط على الكرة: $\dd\Omega=2\pi\sin\theta\,\dd\theta$.
+\begin{thm}[من الرمية إلى العدد]\label{thm:jac}
+إذا كان لكلّ $\theta$ بارامتر صدم واحد $b(\theta)$ فإنّ
+\begin{equation}\frac{\dd\sigma}{\dd\Omega}=\frac{b}{\sin\theta}\left|\frac{\dd b}{\dd\theta}\right| .\label{eq:jac}\end{equation}
+\end{thm}
+\begin{proof}
+من يدخل من الحلقة بين $b$ و$b+\dd b$ يخرج بين $\theta$ و$\theta+\dd\theta$ (الشكل \ref{fig:ring}). مساحة الحلقة محيطها في عرضها، $\dd\sigma=2\pi b\,|\dd b|$. نقسم على $\dd\Omega=2\pi\sin\theta\,|\dd\theta|$.
+\end{proof}
+\mean{$\dd\sigma/\dd\Omega$ جواب سؤال بسيط: كم يبدو الهدف كبيرًا لمن ينحرف بهذه الزاوية؟}
+\fig{.5}{sketch3}{من يدخل من الحلقة يخرج في شريط من الاتّجاهات.}{fig:ring}
+\textbf{مثال نراه: كرة صلبة في صندوق.} تقفز الكرات الصغيرة عن كرة نصف قطرها $R$. عند نقطة الصدم يصنع خطّ الحركة مع نصف القطر زاوية $\alpha$ جيبها $b/R$، والانحراف $\theta=\pi-2\alpha$، أي $b=R\cos(\theta/2)$. ومن \eqref{eq:jac}: $\dd\sigma/\dd\Omega=R^2/4$. العدد نفسه في كلّ اتّجاه، والمجموع $4\pi\times R^2/4=\pi R^2$: مساحة ظلّ الكرة. قسنا نصف قطرها ولم نفتح الصندوق. ولو كان في الصندوق مكعّب حافته نحونا لخرجت الكرات في اتّجاهين فقط. فالعدد يرسم الشكل.
+
+ووحدة المساحة عند علماء النواة \textbf{البارن} (\en{barn}): $10^{-28}\ \mathrm{m^2}$، ومعنى اسمها حظيرة القمح. ومساحة نواة اليورانيوم قريبة من بارنين.
+
+\subsection{صيغة رذرفورد}
+\begin{thm}[صيغة رذرفورد]\label{thm:ruth}
+مع $F=\pm k/r^2$ يكون
+\begin{equation}\frac{\dd\sigma}{\dd\Omega}=\left(\frac d4\right)^2\frac{1}{\sin^4(\theta/2)} .\label{eq:ruth}\end{equation}
+\end{thm}
+\begin{proof}
+من \eqref{eq:d}: $b=\frac d2\cot\frac\theta2$، فيكون $|\dd b/\dd\theta|=\dfrac{d}{4\sin^2(\theta/2)}$. ونضع $\sin\theta=2\sin\frac\theta2\cos\frac\theta2$ في \eqref{eq:jac}:
+\[\frac{\dd\sigma}{\dd\Omega}=\frac{\frac d2\cos\frac\theta2}{\sin\frac\theta2}\cdot\frac{1}{2\sin\frac\theta2\cos\frac\theta2}\cdot\frac{d}{4\sin^2\frac\theta2}=\frac{d^2}{16\sin^4\frac\theta2}.\]
+وإشارة القوّة لا تغيّر $\theta$، فلا تغيّر العدد.
+\end{proof}
+اسمها \textbf{صيغة رذرفورد} (\en{Rutherford formula}). الحدّ $(d/4)^2$ يحمل وحدة المساحة، وفيه السرعة والشحنة. والحدّ الثاني فيه الاتّجاه وحده. ولم يعرف البرنامج إلّا القوّة، ورمى $2\times10^5$ رمية موزّعة بالتساوي ثمّ عدّ. العدد على الصيغة، والفرق من رتبة ما ننتظره من العدّ العشوائيّ (الشكل \ref{fig:count}).
+
+\textbf{من أين جاءت الأربعة؟} للزوايا الصغيرة $\theta\approx d/b$. إذا صغرت $\theta$ إلى النصف تضاعف $b$، فكبرت مساحة الحلقة أربع مرّات، وصغرت رقعة السماء التي تخرج إليها أربع مرّات. أربعة في أربعة ستّ عشرة، أي أسّ أربعة.
+
+\textbf{والعدد يكشف قانون القوّة.} لو كانت $U=\beta/r^s$، حيث $\beta$ و$s$ عددان ثابتان، لكانت الدفعة الجانبيّة لرمية بعيدة من رتبة القوّة $\beta/b^{s+1}$ في الزمن $b/v$، فتصير $\theta\propto b^{-s}$. ومن \eqref{eq:jac}:
+\begin{equation}\frac{\dd\sigma}{\dd\Omega}\propto\theta^{-2-2/s}\qquad(\theta\ll1).\label{eq:power}\end{equation}
+الأسّ أربعة يعني $s=1$، أي مربّع المسافة. ولو ضعفت القوّة مع مكعّب المسافة ($s=2$) لكان الأسّ ثلاثة. هكذا نقرأ قانون القوّة من العدد.
+
+\textbf{والمجموع؟} مجموع \eqref{eq:ruth} على كلّ الاتّجاهات بلا نهاية، لأنّ الدفع لا ينتهي عند أيّ مسافة، فكلّ جسيم ينحرف ولو قليلًا. وفي الذرّة الحقيقيّة تحجب الإلكترونات شحنة النواة في البعيد، فيقف المجموع عند رقم.
+
+\textbf{وما الذي لا يقوله العدد؟} لا يقول إن كانت القوّة شدًّا أو دفعًا، لأنّ \eqref{eq:ruth} فيها $k^2$. ومن المهمّ أن نعرف ما لا تقوله التجربة.
+\nextstep{عندنا الآن صيغة لشحنة في نقطة. فهل شحنة الذرّة في نقطة؟}
+
+\section{الخطوة الثالثة: ذرّتان}
+\want{أيّ صورة للذرّة تردّ الجسيمات إلى الخلف.}
+\subsection{الشحنة في الذرّة كلّها}
+في صورة تومسون سنة 1904 تملأ الشحنة الموجبة الذرّة كلّها، والإلكترونات فيها \cite{thomson1904}. أقوى دفع على جسيم خارج كرة مشحونة نصف قطرها $R_{\mathrm a}$ هو عند سطحها، $k/R_{\mathrm a}^2$. ويبقى الجسيم هناك زمنًا نحو $2R_{\mathrm a}/v$. فالدفعة الجانبيّة على الزخم:
+\begin{equation}\theta_{\max}\approx\frac{k}{R_{\mathrm a}^2}\cdot\frac{2R_{\mathrm a}}{v}\cdot\frac{1}{mv}=\frac{d}{R_{\mathrm a}} .\label{eq:thomson}\end{equation}
+\mean{لا يقترب الجسيم من الشحنة كلّها، فالدفع ضعيف. كأنّه يعبر تلًّا عريضًا منخفضًا.}
+للذهب $d/R_{\mathrm a}\approx2\times10^{-4}$، أي نحو $0.01^\circ$، والبرنامج يعطي $0.013^\circ$. والإلكترونات خفيفة جدًّا، فلا تردّ جسيمًا كتلته أكبر من كتلتها بأكثر من سبعة آلاف مرّة.
+
+وفي ورقة سمكها $t=4\times10^{-7}$ متر يعبر الجسيم نحو $1400$ ذرّة. اتّجاهات الانحرافات عشوائيّة، فلا نجمعها، بل نجمع مربّعاتها (\textbf{المشي العشوائيّ}، \en{random walk}): الانحراف النموذجيّ يكبر مع جذر عدد الخطوات، فيصير نحو $0.4^\circ$. واحتمال أن يزيد الانحراف على $90^\circ$ هو $\ee^{-(90/0.4)^2}$، أي واحد مقسوم على عدد فيه أكثر من عشرين ألف رقم. لو رمينا عمر الكون كلّه ما رجع جسيم واحد.
+
+\subsection{الشحنة في نقطة}
+إذا كانت الشحنة في المركز، فمن له $b<d/2$ يرتدّ بأكثر من $90^\circ$. فلكلّ نواة هدف مساحته $\pi(d/2)^2$. وإذا كان في وحدة الحجم $n$ نواة، فأمام كلّ وحدة مساحة من الشعاع $nt$ نواة، والجزء الذي يرتدّ
+\begin{equation}P(\theta>90^\circ)=nt\,\pi\left(\frac d2\right)^2 .\label{eq:back}\end{equation}
+للذهب $n=5.9\times10^{28}\ \mathrm{m^{-3}}$، فيخرج $P\approx1/(6\times10^4)$. وكان الهدف الأوّل لغايغر ومارسدن بلاتينًا سميكًا وجسيماته أبطأ، فرجع نحو واحد من $8000$ \cite{geiger1909}.
+\mean{الانحراف الكبير ليس مجموع انحرافات صغيرة، بل ضربة واحدة. الحدث النادر يكشف ما يخفيه المتوسّط.}
+\textbf{ومشكلة جديدة.} الإلكترون الذي يدور حول النواة يتسارع، فيشعّ ضوءًا ويفقد طاقته، ويجب أن يسقط عليها في نحو $10^{-11}$ ثانية. لكنّ الذرّات تبقى. هذا السؤال فتح باب ميكانيكا الكمّ.
+\nextstep{الصورة الثانية تردّ الجسيمات. لكنّ الصيغة تقول أكثر من ذلك: أربعة توقّعات يمكن أن تسقط.}
+
+\section{الخطوة الرابعة: اختبار كلّ حرف}
+\want{هل يتبع العدد الزاوية والسرعة والسمك والشحنة كما تقول الصيغة؟}
+شاشة صغيرة بعيدة ترى زاوية مجسّمة ثابتة $\dd\Omega$، فعدد ومضاتها من \eqref{eq:ruth}:
+\begin{equation}N\propto nt\left(\frac d4\right)^2\frac{1}{\sin^4(\theta/2)}\;\propto\;t\,\frac{Z^2}{v^4}\,\frac{1}{\sin^4(\theta/2)} .\label{eq:four}\end{equation}
+ونشر غايغر ومارسدن أعدادهما سنة 1913 \cite{geiger1913}:
+\begin{itemize}
+\item \textbf{الزاوية.} بين $150^\circ$ و$15^\circ$ زاد العدد من $33$ إلى $1.3\times10^5$، أي أربعة آلاف مرّة. والمقدار $N\sin^4(\theta/2)$ بقي في حدود الربع من متوسّطه. وعلى محورين لوغاريتميّين يصير الأسّ ميل خطّ مستقيم (الشكل \ref{fig:count})، والميل الذي نقرؤه $-4.2$.
+\item \textbf{السرعة.} أبطآ الجسيمات بصفائح رقيقة، فكبر $1/v^4$ تسع مرّات وكبر العدد عشر مرّات. نصف السرعة ربع الطاقة، فيصير $d$ أربعة أمثاله، والمساحة ستّة عشر مثلًا.
+\item \textbf{السمك.} ضعف السمك ضعف العدد. ولو كان الانحراف مجموع خطوات صغيرة لما تناسب العدد مع السمك.
+\item \textbf{الشحنة.} العدد مع مربّع $Z$. فصار العدّ ميزانًا للشحنة، وقاس به شادويك سنة 1920 النحاس فوجد $29.3$ \cite{chadwick1920}. والنحاس هو العنصر $29$ في الجدول الدوريّ. اسم هذا العدد \textbf{العدد الذرّيّ} (\en{atomic number}).
+\end{itemize}
+\fig{.52}{count}{(a) $2\times10^5$ رمية موزّعة بالتساوي. النقاط عدّ البرنامج، والخطّ المعادلة \eqref{eq:ruth}. (b) أرقام غايغر ومارسدن للذهب \cite{geiger1913}، والخطّ $\sin^{-4}(\theta/2)$.}{fig:count}
+\nextstep{القوّة هي مربّع المسافة، والشحنة في مكان صغير. كم هو صغير؟}
+
+\section{الخطوة الخامسة: كم حجمها؟}
+\want{نصف قطر النواة، من صيغة كُتبت لنقطة.}
+\subsection{حيث تسقط الصيغة}
+الصيغة صحيحة ما دام الجسيم خارج الشحنة كلّها، لأنّ القوّة خارج كرة مشحونة هي قوّة نقطة في مركزها. وكانت صحيحة عند $d=30\ \mathrm{fm}$. إذن نصف قطر نواة الذهب أصغر من $30\ \mathrm{fm}$. ولكي نقترب أكثر نزيد الطاقة، لأنّ $d=k/E$. فلهذا بنى الناس \textbf{المسرّعات} (\en{accelerators}): لنرى أصغر نرمي أسرع.
+
+وفي ميكانيكا الكمّ سبب أعمق: لكلّ جسيم موجة طولها $h/mv$ (المحاضرة الأولى)، حيث $h$ ثابت بلانك. ولا نرى بموجة ما هو أصغر منها بكثير.
+
+وقيس هذا في الرصاص عند $60^\circ$: تبع العدد الصيغة، ثمّ هبط بعد نحو $27.5\ \mathrm{MeV}$ \cite{farwell1954,eisberg1961}. وعند هذه الطاقة $d=8.6\ \mathrm{fm}$، ومن \eqref{eq:rmin} أقرب مسافة $\frac32d\approx13\ \mathrm{fm}$. هناك تبدأ القوّة النوويّة، وهي شدّ قصير المدى، فيدخل الجسيم النواة ولا يخرج في الشعاع. وصنعنا النموذج نفسه في البرنامج: دفع، وحافة عند $9\ \mathrm{fm}$ (مجموع نصفي قطري الرصاص وألفا)، وشدّ وامتصاص داخلها. فارتفع العدد قليلًا قرب الحافة، ثمّ سقط (الشكل \ref{fig:size}).
+\fig{.54}{size}{برنامج فيه نواة لها حافة: العدد عند $60^\circ$ مقسومًا على صيغة رذرفورد. المحور الأعلى أقرب مسافة من \eqref{eq:rmin}.}{fig:size}
+\mean{الصيغة التي تنجح تقول: لم نصل بعد. وحيث تسقط نجد شيئًا جديدًا.}
+
+\subsection{قطرات سائل واحد}
+من هذه التجارب، ومن رمي الإلكترونات بعدها \cite{hofstadter1956}، خرجت قاعدة واحدة:
+\begin{equation}R\approx1.2\,A^{1/3}\ \mathrm{fm},\label{eq:radius}\end{equation}
+حيث $A$ عدد البروتونات والنيوترونات معًا. للذهب ($A=197$) يكون $R\approx7\ \mathrm{fm}$. الحجم يتناسب مع $A$، أي مع الكتلة، فالكثافة واحدة لكلّ النوى: $2\times10^{17}\ \mathrm{kg/m^3}$. ملعقة صغيرة من هذا السائل، $5\times10^{-6}\ \mathrm{m^3}$، كتلتها $10^{12}$ كيلوغرام، أي مليار طنّ.
+
+\subsection{الفكرة نفسها بعد رذرفورد}
+سنة 1969 رُمي البروتون بإلكترونات سريعة، فخرج بزوايا كبيرة أكثر ممّا ينتظر من شحنة منتشرة \cite{breidenbach1969}. الحجّة هي حجّة رذرفورد: في البروتون حبّات أصغر، هي \textbf{الكواركات} (\en{quarks}). وسنة 2012 وُجد بوزون هيغز من عدّ ما يخرج حين يصدم بروتون بروتونًا \cite{atlas2012}. وسنة 1967 رمت مركبة سيرفيور 5 تراب القمر بجسيمات ألفا، وقاست طاقة ما يرتدّ، فعرفنا أنّ أكثر من نصف ذرّاته أكسجين \cite{turkevich1967} (المسألة 6).
+
+\subsection{قوس قزح: حين يقف التغيّر}
+يقع ضوء الشمس بالتساوي على قطرة ماء نصف قطرها $R$. الشعاع الذي يبعد $b$ عن المركز ينكسر ثمّ ينعكس مرّة ثمّ ينكسر. فتكون الزاوية بين الضوء الراجع وخطّ الشمس
+\begin{equation}\gamma(b)=4\arcsin\frac{b}{nR}-2\arcsin\frac bR,\label{eq:bow}\end{equation}
+حيث $n$ هنا معامل انكسار الماء. ومن \eqref{eq:jac} يتناسب العدد مع $1/|\dd\gamma/\dd b|$، فيشتدّ الضوء حيث \textbf{يقف} تغيّر الزاوية. نضع $\dd\gamma/\dd b=0$، فنجد $b^2/R^2=(4-n^2)/3$. ومع $n=1.333$ يكون $b=0.86R$ و$\gamma=42^\circ$ (الشكل \ref{fig:bow}). ومعامل الانكسار يختلف قليلًا بين الألوان، فلكلّ لون زاويته. عدنا إلى كلمة المقرّر الأولى: \textbf{مستقرّ}.
+\fig{.52}{bow}{(a) الزاوية \eqref{eq:bow}: تكبر ثمّ تقف عند $42^\circ$ ثمّ ترجع. (b) عدد الأشعّة في كلّ زاوية، من $4\times10^5$ شعاع موزّعة بالتساوي: الأحمر خارج البنفسجيّ.}{fig:bow}
+
+\section{الفكرة الأعمق: المسألة المعكوسة}
+في المحاضرات السابقة عرفنا القوّة وحسبنا الحركة. وهنا عكسنا السؤال: عرفنا ما يخرج، وقرأنا منه القوّة والشكل. هذه \textbf{المسألة المعكوسة} (\en{inverse problem})، وهي طريقة العين والرادار والأشعّة السينيّة والمسرّعات. الضوء يأتي من المصباح، ويرتدّ عن الأجسام، ومن اتّجاهه نعرف شكلها.
+
+\textbf{ودين جديد.} الجسيم في ميكانيكا الكمّ موجة، وليس له مسار ولا بارامتر صدم. ومع ذلك تعطي ميكانيكا الكمّ المعادلة \eqref{eq:ruth} نفسها لقوّة مربّع المسافة. هذا الاتّفاق خاصّ بهذه القوّة، وعليه نجح رذرفورد قبل أن تولد ميكانيكا الكمّ. لماذا يتّفق العالمان هنا؟ نعود إليه في المحاضرة 31.
+
+\section{مسائل}
+\begin{enumerate}
+\item جسيمات ألفا طاقتها $7.7\ \mathrm{MeV}$ على الذهب. ما بارامتر الصدم لمن يخرج عند $90^\circ$؟ وعند $60^\circ$؟ وكم اقترب كلّ منهما من النواة؟
+\item من كلّ $6\times10^4$ جسيم ألفا طاقته $7.7\ \mathrm{MeV}$ يرتدّ واحد عن ورقتنا. نضاعف سمك الورقة، ونستعمل جسيمات طاقتها $5\ \mathrm{MeV}$. كم يصير العدد؟
+\item برهن أنّ $\dd\sigma/\dd\Omega=R^2/4$ للكرة الصلبة، واجمعه. ثمّ قل: هل يتغيّر إذا تضاعفت السرعة؟
+\item عند $60^\circ$ هبط العدد في الرصاص ($Z=82$، $A=208$) بعد $27.5\ \mathrm{MeV}$. احسب أقرب مسافة، وقارنها بمجموع نصفي قطري الرصاص وألفا ($A=4$). من أين الفرق؟
+\item مذنّب سرعته البعيدة $v$ وبارامتر صدمه $b$ يمرّ بالشمس. ما زاوية انحرافه؟ وما أقرب مسافة له؟ ولماذا تختلف عن \eqref{eq:rmin}؟
+\item يصدم جسيم كتلته $m$ نواة ساكنة كتلتها $M$ صدمة مباشرة، ويرجع. كم يبقى من طاقته؟ احسب ذلك لجسيم ألفا مع الأكسجين (16) والألومنيوم (27) والسيليكون (28) والحديد (56). كيف عرفت سيرفيور 5 ما في تراب القمر؟
+\item قوّة دفع $F=2\beta/r^3$، أي $U=\beta/r^2$. أوجد $\theta(b)$، ثمّ أسّ $\theta$ في العدد للزوايا الصغيرة. هل تتّفق مع أرقام 1913؟
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}
+\item $d=29.5\ \mathrm{fm}$. من \eqref{eq:d}: $b=d/2=15\ \mathrm{fm}$ عند $90^\circ$، و$b=d/(2\tan30^\circ)=26\ \mathrm{fm}$ عند $60^\circ$. ومن \eqref{eq:rmin}: $1.2\,d=36\ \mathrm{fm}$ و$1.5\,d=44\ \mathrm{fm}$. من ينحرف أكثر اقترب أكثر.
+\item من \eqref{eq:back} يتناسب العدد مع $t\,d^2$، أي مع $t/E^2$. فيكبر $2\times(7.7/5)^2\approx4.7$ مرّة، ويصير واحدًا من نحو $1.3\times10^4$.
+\item $b=R\cos(\theta/2)$، فيكون $|\dd b/\dd\theta|=\frac R2\sin(\theta/2)$. ومن \eqref{eq:jac}:
+\[\frac{\dd\sigma}{\dd\Omega}=\frac{R\cos\frac\theta2\cdot\frac R2\sin\frac\theta2}{2\sin\frac\theta2\cos\frac\theta2}=\frac{R^2}{4},\]
+والمجموع $4\pi\cdot R^2/4=\pi R^2$. لا تظهر السرعة، لأنّ المساحة هندسة فقط. أمّا النواة فمساحتها مع $d^2\propto1/v^4$، فتصغر ستّ عشرة مرّة.
+\item $d=2\times82\times1.44/27.5=8.6\ \mathrm{fm}$، فأقرب مسافة $1.5\,d=12.9\ \mathrm{fm}$. ومن \eqref{eq:radius} يكون مجموع نصفي القطرين $1.2\,(208^{1/3}+4^{1/3})$، أي $9.0\ \mathrm{fm}$. حافة النواة ليست حادّة، والقوّة النوويّة تمتدّ فمتومترات خارجها، فيبدأ الهبوط قبل أن يلمس السطحان.
+\item نضع $k=GMm$، حيث $M$ كتلة الشمس: $\tan(\theta/2)=GM/v^2b$. ومع الشدّ يمشي رأس السهم على القوس الآخر، البعيد عن الصفر. فأكبر سرعة هي بعد مركز الدائرة عن الصفر زائد نصف القطر، وأقرب مسافة $\frac{GM}{v^2}\left(\frac{1}{\sin(\theta/2)}-1\right)$. الشدّ يقرّب الجسم والدفع يبعده، والزاوية واحدة.
+\item نكتب حفظ الزخم والطاقة في خطّ واحد، فتبقى السرعة $v'=-\frac{M-m}{M+m}\,v$، ومن الطاقة يبقى $\left(\frac{M-m}{M+m}\right)^2$. مع $m=4$: الأكسجين $0.36$، والألومنيوم $0.55$، والسيليكون $0.56$، والحديد $0.75$. لكلّ نواة طاقة رجوع خاصّة بها، فطاقات الجسيمات الراجعة قائمة بما في التراب. ونرى أيضًا أنّ الألومنيوم والسيليكون متقاربان جدًّا، فالتمييز بينهما صعب.
+\item القوّة مع مكعّب المسافة تضاف إلى الحدّ الطارد المركزيّ: $\frac{\ell^2}{2mr^2}+\frac{\beta}{r^2}=\frac{\ell'^2}{2mr^2}$، حيث $\ell'^2=\ell^2+2m\beta$. فالحركة في $r$ هي حركة جسم حرّ زخمه $\ell'$، الذي يدور $\pi$. والزاوية الحقيقيّة تدور $\pi\,\ell/\ell'$، فيكون
+\[\theta=\pi\left(1-\frac{b}{\sqrt{b^2+2\beta/mv^2}}\right)\approx\frac{\pi\beta}{mv^2b^2}.\]
+إذن $s=2$ في \eqref{eq:power}، والأسّ ثلاثة. الميل من أرقام 1913 هو $4.2$، فلا تتّفق. القوّة مربّع المسافة.
+\end{enumerate}
+
+\section{البرامج}
+ملفّ \en{sim/scatter.py} يحسب كلّ رقم في هذه المحاضرة: رمية واحدة، ومطر من $2\times10^5$ رمية، وأرقام 1913، والذرّتان، ونواة لها حافة، والكرة الصلبة، وقوس قزح. ولا يعرف إلّا القوى، والصيغ فيه للمقارنة فقط. والأمر \en{python run\_all.py out} يعيد كلّ شيء من البداية، والملفّ \en{README.md} يقول أين نغيّر الأرقام.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+طاقة الحركة & \en{kinetic energy} & الخطيب\\
+طاقة الوضع & \en{potential energy} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+ميل & \en{slope} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+الزخم الزاويّ & \en{angular momentum} & ألكسو، رياضيّات؛ العراق، رياضيّات\\
+طاقة الوضع الفعّالة & \en{effective potential energy} & قريب منه: كُمون فعَّال (دمشق، فيزياء)\\
+مذنّب & \en{comet} & ألكسو، رياضيّات؛ العلم والتكنولوجيا، ج 1\\
+بروتون & \en{proton} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+إلكترون & \en{electron} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بارامتر الصدم & \en{impact parameter} & قريب منه: وسيط الصدم (دمشق، فيزياء)\\
+تشتّت & \en{scattering} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+زاوية التشتّت & \en{scattering angle} & من الأبحاث\\
+المقطع العرضيّ & \en{cross section} & ألكسو، فيزياء؛ ألكسو، رياضيّات\\
+الزاوية المجسّمة & \en{solid angle} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+جسيم ألفا & \en{alpha particle} & دمشق، فيزياء؛ المعجم الكهرتقنيّ الدوليّ\\
+نواة & \en{nucleus} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+المشي العشوائيّ & \en{random walk} & من الأبحاث\\
+العدد الذرّيّ & \en{atomic number} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+قوس قزح & \en{rainbow} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+كوارك & \en{quark} & دمشق، فيزياء؛ الخطيب\\
+مسرّع & \en{accelerator} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+صيغة رذرفورد & \en{Rutherford formula} & من الأبحاث\\
+بارن & \en{barn} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+المسألة المعكوسة & \en{inverse problem} & من الأبحاث\\
+ورقة ذهب & \en{gold leaf} & دمشق، موادّ؛ العلم والتكنولوجيا، ج 2\\
+\end{longtable}\endgroup
+المعاجم: «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{geiger1909} H. Geiger, E. Marsden, \emph{On a diffuse reflection of the $\alpha$-particles}, \href{https://doi.org/10.1098/rspa.1909.0054}{Proc. R. Soc. Lond. A 82, 495 (1909)}.
+\bibitem{rutherford1911} E. Rutherford, \emph{The scattering of $\alpha$ and $\beta$ particles by matter and the structure of the atom}, \href{https://doi.org/10.1080/14786440508637080}{Philos. Mag. 21, 669 (1911)}.
+\bibitem{thomson1904} J. J. Thomson, \emph{On the structure of the atom}, \href{https://doi.org/10.1080/14786440409463107}{Philos. Mag. 7, 237 (1904)}.
+\bibitem{geiger1913} H. Geiger, E. Marsden, \emph{The laws of deflexion of $\alpha$ particles through large angles}, \href{https://doi.org/10.1080/14786440408634197}{Philos. Mag. 25, 604 (1913)}, tables II and VII.
+\bibitem{chadwick1920} J. Chadwick, \emph{The charge on the atomic nucleus and the law of force}, \href{https://doi.org/10.1080/14786441208636183}{Philos. Mag. 40, 734 (1920)}.
+\bibitem{farwell1954} G. W. Farwell, H. E. Wegner, \emph{Elastic scattering of intermediate-energy alpha particles by heavy nuclei}, \href{https://doi.org/10.1103/PhysRev.95.1212}{Phys. Rev. 95, 1212 (1954)}.
+\bibitem{eisberg1961} R. M. Eisberg, C. E. Porter, \emph{Scattering of alpha particles}, \href{https://doi.org/10.1103/RevModPhys.33.190}{Rev. Mod. Phys. 33, 190 (1961)}.
+\bibitem{hofstadter1956} R. Hofstadter, \emph{Electron scattering and nuclear structure}, \href{https://doi.org/10.1103/RevModPhys.28.214}{Rev. Mod. Phys. 28, 214 (1956)}.
+\bibitem{breidenbach1969} M. Breidenbach et al., \emph{Observed behavior of highly inelastic electron-proton scattering}, \href{https://doi.org/10.1103/PhysRevLett.23.935}{Phys. Rev. Lett. 23, 935 (1969)}.
+\bibitem{atlas2012} ATLAS Collaboration, \emph{Observation of a new particle in the search for the Standard Model Higgs boson with the ATLAS detector at the LHC}, \href{https://doi.org/10.1016/j.physletb.2012.08.020}{Phys. Lett. B 716, 1 (2012)}.
+\bibitem{turkevich1967} A. L. Turkevich, E. J. Franzgrote, J. H. Patterson, \emph{Chemical analysis of the Moon at the Surveyor V landing site}, \href{https://doi.org/10.1126/science.158.3801.635}{Science 158, 635 (1967)}.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002), chapter 3.
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976), sections 18 and 19.
+\bibitem{taylor} J. R. Taylor, \emph{Classical Mechanics}, University Science Books (2005), chapter 14.
+\end{thebibliography}\end{english}\endgroup
+\end{document}
