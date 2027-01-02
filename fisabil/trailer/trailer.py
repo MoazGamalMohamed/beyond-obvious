@@ -579,7 +579,7 @@ def build(C):
     clip(s(8) - .12, b, DE % "case25_carrington", 0., (.0, .0, 1.), zoom=(1.0, 1.05))
     clip(b, c, DE % "case14_snow", .1, (.0, .0, .95), zoom=(1.0, 1.05))
     clip(c, d, DE % "case21_albiruni", 52.2, (.0, .0, 1.), zoom=(1.0, 1.06))
-    clip(d, s(9) - .12, DE % "case14_snow", 326.3, (.0, .0, 1.), zoom=(1.0, 1.05))
+    clip(d, s(9) - .12, DE % "case14_snow", 47.95, (.12, .01, .88), zoom=(1.0, 1.05))
     N.append((c, s(9) - .12, "ملفات يقظان", 150))
     # the impossible
     b, c = w(9, 1) - .04, w(9, 3) - .25
