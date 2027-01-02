@@ -163,6 +163,9 @@ def ctx_spell(text):
     def _wala(m):
         rest = text[m.end():]
         q = rest.split("؟")[0] if "؟" in rest else None
+        # Jan 2 2027: «من غير جناحات ولا طيارة؟», «ومن غير ولا إجازة؟» = nor, also in a question
+        if re.search(r"(?:من غير|مفيش|مافيش|مفيهاش|مالوش|ملهاش)\s[^.؟!…]*$", text[:m.start()]):
+            return m.group(1) + "وَلَا"
         if re.match(r"\s*(لأ|لسه)", rest) or (q is not None and "." not in q and "…" not in q
                                               and not re.match(r"\s*(حاجة|حتى)", rest)):
             return m.group(0)
@@ -174,7 +177,7 @@ def ctx_spell(text):
                   r"كمان|اللي|الأول|لكن|زي|إن|إنه|إنها|لو|صغيرين|صغيرة|بنفسجي)(?![\u0621-\u064A]))(?!ه[تنيا][\u0621-\u064A]{2})[\u0621-\u064A])",
                   "شُوَيِّت", text)
     # moaz Dec 19 01:30Z (B15): past «خد» (he took) = «خَد» (FATHA on خ); «خُد» stays only for the imperative (take!)
-    text = re.sub(r"(?<![\u0621-\u064A])((?:مين|هو|اللي|حد|ما|مين اللي)\s+)خد(?![\u0621-\u064A])", lambda m: m.group(1) + "خَد", text)
+    text = re.sub(r"(?<![\u0621-\u064A])((?:مين|هو|اللي|حد|ما|مين اللي)\s+)خد(?![\u0621-\u0652])", lambda m: m.group(1) + "خَد", text)
     # moaz Dec 17 (T003): «على بعد X» = distance, buʕd (damma on ب), not baʕd (after)
     text = re.sub(r"على\s+بعد(?=\s+[\u0621-\u064A])", "على بُعْد", text)
     # moaz Dec 17 15:41Z (T003, replaces his 00:19Z kasra note): «كل اللي» = kull (DAMMA on ك) and the ل of كل

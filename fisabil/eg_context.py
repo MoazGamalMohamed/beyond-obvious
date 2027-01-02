@@ -183,7 +183,7 @@ PARTICIPLE = set("شايفة عايزة محتاجة فاكرة عارفة لا�
                  "داخلة خارجة طالعة نازلة رايحة جاية ماشية قاعدة واقفة نايمة".split())
 
 CONSTRUCT |= {  # Jan 2 2027, read through F01-F11: noun + its genitive, the ة is said as t
-    ("سنة", "تمنمية"), ("وسنة", "ألف"), ("حقنة", "تمرين"), ("مية", "بيت"), ("ناحية", "بحيرة"), ("ناحية", "مية"), ("ناحية", "نار"),
+    ("سنة", "تمنمية"), ("وسنة", "ألف"), ("مية", "بيت"), ("ناحية", "بحيرة"), ("ناحية", "مية"), ("ناحية", "نار"),
 }
 
 
@@ -204,6 +204,7 @@ def construct_set(text):
 
 # Dec 17 23:2xZ P015 L1 «كل حاجة جواك بتقولك»: «جواك» (inside you) is an adverb, not a possessed noun -> plain «حاجة»
 PLAIN |= {("حاجة", "جواك"), ("حاجة", "قدامه"), ("حاجة", "طويلة"), ("إزازة", "مقفولة"), ("معلومة", "ممكن")}   # all plain (adverb / adjective / verb)
+PLAIN |= {("حقنة", "تمرين")}   # F0907 L14 «كل حقنة تمرين لجيش جسمِك»: every shot IS a training (predicate), not "a training shot"
 # Dec 18 20:1xZ A42 L0 «إيه أبعد حاجة الإنسان بعتها»: a relative clause (the thing humans sent), not iḍāfa -> plain «حاجة»
 PLAIN |= {("حاجة", "الإنسان")}
 

@@ -20,7 +20,7 @@ ducked under the voice, -14 LUFS.
   python films/fs_film.py F01 sheet out.png [chunks...]       # 2 frames per line
   python films/fs_film.py F01 qa out.mp4|- [chunks...]        # pauses between/inside lines + loudness (exit 1 on a weird pause)
 """
-import os, sys, json, math, importlib, subprocess
+import os, sys, re, json, math, importlib, subprocess
 import numpy as np, cairo, soundfile as sf
 from PIL import Image, ImageFilter
 
@@ -99,6 +99,10 @@ def build(fid, only=None):
 ANCHOR_KEYS = ("on", "water")
 
 
+def _nomarks(w):
+    return re.sub("[\u064b-\u0652\u0670]", "", w)
+
+
 def anchor_problems(mod):
     """every word a picture waits for must still be in its line: after a reword a lost anchor silently falls back
     to the line start and the picture lands out of sync with the voice."""
@@ -113,7 +117,7 @@ def anchor_problems(mod):
         toks = lines[key].split()
         want = [v for k, v in sp.items() if (k in ANCHOR_KEYS or k.endswith("_on")) and isinstance(v, str)]
         want += [p[1] for p in sp.get("labels", []) + sp.get("props", []) if isinstance(p[1], str)]
-        out += [f"{key} «{lines[key]}»: anchor '{w}' not in the line" for w in want if not any(w in x for x in toks)]
+        out += [f"{key} «{lines[key]}»: anchor '{w}' not in the line" for w in want if not any(_nomarks(w) in _nomarks(x) for x in toks)]
     return out
 
 
@@ -166,6 +170,9 @@ def word_t(s, w):
         return s["words"][min(w, len(s["words"]) - 1)][1]
     for x, a, _b in s["words"]:
         if w in x:
+            return a
+    for x, a, _b in s["words"]:                        # the script may spell a vowel the anchor leaves out (إيدِك / إيدك)
+        if _nomarks(w) in _nomarks(x):
             return a
     return s["start"] + 0.2
 

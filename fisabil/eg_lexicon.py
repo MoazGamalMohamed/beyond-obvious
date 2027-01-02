@@ -1415,3 +1415,47 @@ LEX.update({k: v for k, v in {
     "الشاشات": ("الشَّاشَات", "", "author"),
     "دفي": ("دَفِّي", "", "author"),
 }.items() if k not in LEX})
+# Jan 2 2027, every spoken target of films F01-F11 read word by word: look-alike words the lexicon taught wrongly.
+# The takes are judged against these targets, so a wrong one passes every check.
+LEX.update({   # the bare word had the wrong reading in every line that uses it
+    "ناحية": ("نَاحْيَة", "side", "author"), "ويقفل": ("وِيِقْفِل", "and closes", "author"), "بيغطس": ("بِيِغْطَس", "dives", "author"),
+    "وعمل": ("وِعَمَل", "and made", "author"), "الغرق": ("الغَرَق", "drowning", "author"), "بتمشيها": ("بِتِمْشِيهَا", "walks it", "author"),
+    "تهدي": ("تِهْدِي", "calm down (f.)", "author"), "مبيفرقش": ("مَبْيِفْرِقْش", "does not differ", "author"),
+    "يسخن": ("يِسْخَن", "gets hot", "author"), "يسخنوا": ("يِسْخَنُوا", "they get hot", "author"), "ونجمة": ("وِنِجْمَة", "and a star", "author"),
+    "يفلت": ("يِفْلِت", "slips away", "author"), "بقصد": ("بِقَصْد", "on purpose", "author"), "توطى": ("تِوْطَى", "goes down", "author"),
+    "وتوطى": ("وِتِوْطَى", "and goes down", "author"), "مرض": ("مَرَض", "disease", "author"), "بالملح": ("بِالمَلْح", "with salt", "author"),
+    "والملح": ("وِالمَلْح", "and the salt", "author"), "عملنا": ("عَمَلْنَا", "we made", "author"), "دور": ("دُور", "floor", "author"),
+})
+LEX.update({k: v for k, v in {   # the same letters, another word: the script spells the mark
+    "مِرِض": ("مِرِض", "he fell ill", "author"), "ويوصّل": ("وِيْوَصَّل", "and connects", "author"), "وتغرّق": ("وِتْغَرَّق", "and floods", "author"),
+    "تتزرع": ("تِتْزِرِع", "is planted", "author"), "قرّب": ("قَرَّب", "came near", "author"), "وبَنِت": ("وِبَنِت", "and she built", "author"),
+    "بتتوزّع": ("بِتِتْوَزَّع", "is shared out", "author"), "بيطلّعوا": ("بِيْطَلَّعُوا", "they bring out", "author"),
+    "وتطلّع": ("وِتْطَلَّع", "and gives out", "author"), "بطلّع": ("بَطَلَّع", "I give out", "author"), "طلّعنا": ("طَلَّعْنَا", "we took out", "author"),
+    "فَصْل": ("فَصْل", "season", "author"), "مَشْي": ("مَشْي", "walking", "author"), "الدَّقة": ("الدَّقَّة", "the beat", "author"),
+    "ويرجّعوا": ("وِيْرَجَّعُوا", "and give back", "author"), "عملّنا": ("عَمَلِّنَا", "made for us", "author"), "وقّف": ("وَقَّف", "stood it up", "author"),
+    "عوّضت": ("عَوَّضِت", "made up for", "author"), "بَصّوا": ("بَصُّوا", "they looked", "author"), "خدِتها": ("خَدِتْهَا", "she took it", "author"),
+    "جَوّها": ("جَوَّهَا", "its weather", "author"), "مبيوصّلش": ("مَبِيْوَصَّلْش", "does not conduct", "author"),
+    "مبترجّعش": ("مَبِتْرَجَّعْش", "gives nothing back", "author"), "بيتحول": ("بِيِتْحَوِّل", "turns into", "author"),
+    "بيقضّي": ("بِيْقَضِّي", "spends (time)", "author"), "كَتَب": ("كَتَب", "he wrote", "author"), "كلّمتِك": ("كَلِّمْتِك", "I told you (f.)", "author"),
+    "ولّا": ("وَلَّا", "or", "author"), "اتظبط": ("اِتْظَبَط", "was set", "author"), "معلّيها": ("مِعَلِّيهَا", "has raised it", "author"),
+    "جَري": ("جَرْي", "running", "author"), "ويخلّص": ("وِيْخَلَّص", "and finishes off", "author"), "بيسخّن": ("بِيْسَخَّن", "heats it", "author"),
+    "تعبِت": ("تِعْبِت", "she fell ill", "author"), "بتبوّظ": ("بِتْبَوَّظ", "spoils it", "author"), "سخّنتي": ("سَخَّنْتِي", "you (f.) heated", "author"),
+    "وتنضّف": ("وِتْنَضَّف", "and cleans", "author"), "ودّي": ("وِدِّي", "friendly (match)", "author"), "بيفرّق": ("بِيْفَرَّق", "tells apart", "author"),
+    "بيتبدّل": ("بِيِتْبَدِّل", "is exchanged", "author"), "واتبدّلِت": ("وِاتْبَدِّلِت", "and was exchanged", "author"),
+    "نزّلِت": ("نَزِّلِت", "let out", "author"), "ونشّفِت": ("وِنَشِّفِت", "and dried", "author"), "نِشف": ("نِشِف", "dried up", "author"),
+    "بعدّ": ("بَعِدّ", "I count", "author"), "الرمال": ("الرِّمَال", "the sands", "author"), "المتحركة": ("المِتْحَرَّكَة", "the moving", "author"),
+    "بتسحبني": ("بِتِسْحَبْنِي", "pulls me", "author"), "قلنا": ("قُلْنَا", "we said", "author"),
+}.items() if k not in LEX})
+# the professor talks to Mariam: «إيدِك», never «إيدَك» (F02/F03 already spell it; the other films had the man's form)
+LEX.update({k: v for k, v in {
+    "وزيِّك": ("وِزَيِّك", "and like you (f.)", "author"), "منِك": ("مِنِّك", "than you (f.)", "author"), "إيدِك": ("إِيدِك", "your (f.) hand", "author"),
+    "لإيدِك": ("لِإِيدِك", "to your (f.) hand", "author"), "صدرِك": ("صِدْرِك", "your (f.) chest", "author"), "راسِك": ("رَاسِك", "your (f.) head", "author"),
+    "ورجلِك": ("وِرِجْلِك", "and your (f.) leg", "author"), "صباعِك": ("صُبَاعِك", "your (f.) finger", "author"), "رقبتِك": ("رَقَبْتِك", "your (f.) neck", "author"),
+    "سامعِك": ("سَامْعِك", "hears you (f.)", "author"), "ضلِّك": ("ضِلِّك", "your (f.) shadow", "author"), "شوفِك": ("شُوفِك", "your (f.) seeing", "author"),
+    "قدامِك": ("قُدَّامِك", "in front of you (f.)", "author"), "هتفاجئِك": ("هَتْفَاجْئِك", "will surprise you (f.)", "author"),
+    "حياتِك": ("حَيَاتِك", "your (f.) life", "author"), "وعينِك": ("وِعِينِك", "and your (f.) eye", "author"), "يجيلِك": ("يِجِيلِك", "comes to you (f.)", "author"),
+    "يوصلِك": ("يُوصَلِّك", "reaches you (f.)", "author"), "إنِّك": ("إِنِّك", "that you (f.)", "author"), "فجسمِك": ("فَجِسْمِك", "so your (f.) body", "author"),
+    "وحرارتِك": ("وِحَرَارْتِك", "and your (f.) temperature", "author"), "يقولِك": ("يْقُولِّك", "tells you (f.)", "author"),
+    "أعصابِك": ("أَعْصَابِك", "your (f.) nerves", "author"), "أجدادِك": ("أَجْدَادِك", "your (f.) ancestors", "author"),
+    "موبايلِك": ("مُوبَايْلِك", "your (f.) phone", "author"),
+}.items() if k not in LEX})

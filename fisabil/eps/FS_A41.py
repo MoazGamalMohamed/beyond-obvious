@@ -7,7 +7,7 @@ from fs_auto import P, build, lines, music
 _m, _c = music("Monkeys_Spinning_Monkeys")
 EP = dict(code="FS-A41", kind="لو", title="لو وقعت في رمال متحركة… هتغرق؟ 🏜️", hook="لو وقعت في رمال متحركة؟",
           music=_m, credit=_c, lines=lines(
-    ("E", "إلحقني! أنا في رمال متحركة… هغرق!"),
+    ("E", "إلحقني! الرمال المتحركة بتسحبني!"),
     ("P", "متخافيش… جسمِك أخف من الرمل ده، فهتعومي زي الكورة!"),
     ("P", "بالكتير الرمل هيغطي نص جسمِك… مش أكتر!"),
     ("E", "طب يبقى أشد رجلي وأطلع بسرعة!"),
@@ -19,8 +19,8 @@ TAIL = 1.4
 CAPTION = "رمال متحركة سحبتك… هتغرق فعلًا زي الأفلام؟ 🏜️\n#فى_سبيل_العلم #لو #أفلام #صحرا"
 PIN = "كنت فاكر الرمال المتحركة بتبلع الناس؟ 🎬👇"
 BEATS = [
-    dict(shot="hook", who="E", mood="panic", arms="up", sticker=("هغرق!", "هغرق"),
-         props=[P("1f3dc_fe0f", w=0, x=820, y=500, size=250, anim="shake"), P("1f631", w="رمال", x=250, y=560, size=200, anim="pulse")]),
+    dict(shot="hook", who="E", mood="panic", arms="up", sticker=("إلحقني!", "إلحقني"),
+         props=[P("1f3dc_fe0f", w=0, x=820, y=500, size=250, anim="shake"), P("1f631", w="الرمال", x=250, y=560, size=200, anim="pulse")]),
     dict(shot="scene", bg="desert", who="P", props=[P("1f3ca", w="فهتعومي", x=380, y=720, size=260, anim="bob"),
          P("26bd", w="الكورة", x=780, y=720, size=220, anim="bob")], labels=[("أخف من الرمل!", "أخف", 540, 380)]),
     dict(shot="scene", bg="desert", who="P", props=[P("1f9cd", w="نص", x=540, y=740, size=320, anim="bob")],

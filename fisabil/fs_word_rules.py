@@ -129,6 +129,17 @@ def check(tok, tg, per, pause=False, after_word=False):
     # Jan 1 (cadence listener, P022 L7 / P052 L7: list number «اتنين» swallowed or heard "min"): its t and n must be heard
     if re.fullmatch(r"[وف]?اتنين", b) and not (any(x in ("t", "tt", "T") for x in per) and any(x in ("n", "nn") for x in per)) and not ("^" in per and "n" in per):
         out.append(f"اتنين swallowed (t/n not heard: {' '.join(per)})")
+    # Jan 2 2027: the professor talks to Mariam («إيدِك», «جسمِك»). Spelled -ِك but said -ak = said to a man (28 of 274
+    # takes, both listeners agree; fs_second.confirmed drops the cases where only this listener writes the a)
+    if re.search("\u0650\u0643$", tg):
+        k = next((i for i in range(len(per) - 1, 0, -1) if per[i] in ("k", "kk")), None)
+        if k and per[k - 1] in ("a", "aa", "A", "AA"):
+            out.append(f"{b}: said to a man, -ak for -ik ({' '.join(per)})")
+    # Jan 2 2027 (cadence listener, A30 «قارة» heard "kurra" like كرة): the first vowel is an a
+    if re.fullmatch(r"[وبلف]?(?:ال|لل)?(?:قارة|قارات)", b):
+        k = next((i for i, x in enumerate(per[:-1]) if x in ("q", "qq", "k", "<", "g")), None)
+        if k is not None and per[k + 1] in ("u", "uu", "U", "UU"):
+            out.append(f"{b}: first vowel heard as u ({' '.join(per)})")
     # Jan 1 (cadence listener, P084 L6 «وعينهم» heard like «عنهم»): the long ii of «عين» must be heard
     if re.fullmatch(r"[وبلف]?(?:ال|لل)?عين(?:ي|ك|كم|ه|ها|هم|نا|يه)?", b) and not any(x in ("ii", "II", "ee", "EE") for x in per):
         out.append(f"عين: long ii not heard ({' '.join(per)})")
