@@ -7,7 +7,7 @@ _m, _c = music("Sneaky_Snitch")
 EP = dict(code="FS-U03", kind="معلومة", title="الصرصار بيعيش أسبوع من غير راسه؟! 🪳", hook="من غير راسه؟!",
           music=_m, credit=_c, lines=lines(
     ("P", "ده الصرصار ممكن يعيش سبع أيام من غير راسه!"),
-    ("E", "من غير راسه؟! ده أنا من غير موبايلي هموت!"),
+    ("E", "من غير راسه؟! أنا من غير موبايلي هموت!"),
 ))
 HEADER = "الصرصار يعيش من غير راس!"
 TAIL = 1.6          # room for the 1.5 s follow nudge, then the loop back to frame 0
