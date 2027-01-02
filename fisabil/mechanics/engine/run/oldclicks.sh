@@ -1,5 +1,5 @@
 # oldclicks.sh NAME... : rebuild the clean mix of a delivered film, compare, and where the encoder left a click put the sound in again (picture untouched)
-cd /home/user/qc_fix/repo/fisabil/quantum; D=/mnt/project-files/studio/quantum_course; X=/home/user/work/oldmix; mkdir -p $X
+cd /home/user/beyond-obvious/fisabil/mechanics; D=/mnt/project-files/studio/mechanics_course; X=/home/user/work/oldmix; mkdir -p $X
 LIST="$*"; for L in $LIST; do case $L in L*) Q=Q${L#L};; *) Q=$L;; esac
  rm -rf $X/*; tar xf $D/_work/${L}_build.tar -C $X; B=$X/${L}_build; F=$D/$L/${L}_video.mp4
  for f in $B/lines/*.flac; do ffmpeg -v error -y -i $f -c:a pcm_s16le ${f%.*}.wav; done

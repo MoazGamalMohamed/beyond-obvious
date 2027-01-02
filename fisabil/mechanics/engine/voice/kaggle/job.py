@@ -36,11 +36,11 @@ def good(name, T):
 
 def kernel(J, out):
     """one job: start its kernel when a place is free, wait, bring the results to out/"""
-    J.setdefault('repo', os.environ.get('GITHUB_REPOSITORY', '')); J.setdefault('branch', os.environ.get('GITHUB_REF_NAME', '')); slug = 'quantum-voice-' + re.sub('[^a-z0-9]', '', J['name'].lower()); kid = f'{user}/{slug}'; K = f'/tmp/kernel_{slug}'; os.makedirs(K, exist_ok=True)
+    J.setdefault('repo', os.environ.get('GITHUB_REPOSITORY', '')); J.setdefault('branch', os.environ.get('GITHUB_REF_NAME', '')); slug = 'mechanics-voice-' + re.sub('[^a-z0-9]', '', J['name'].lower()); kid = f'{user}/{slug}'; K = f'/tmp/kernel_{slug}'; os.makedirs(K, exist_ok=True)
     open(K + '/kernel.py', 'w').write(open(H + '/kernel.py').read().replace('__JOB__', json.dumps(J)))
     json.dump({'id': kid, 'title': slug.replace('-', ' '), 'code_file': 'kernel.py', 'language': 'python', 'kernel_type': 'script', 'is_private': True, 'enable_gpu': True, 'enable_internet': True, 'machine_shape': 'NvidiaTeslaT4', 'dataset_sources': []}, open(K + '/kernel-metadata.json', 'w'))
     if J.get('after') and not J.get('attach'):                                                    # one job after the other: only one of the two sessions of the account is used
-        prev = f"{user}/quantum-voice-{J['after']}"; log('waits for', J['after']); t0 = time.time()
+        prev = f"{user}/mechanics-voice-{J['after']}"; log('waits for', J['after']); t0 = time.time()
         while not ended(state(prev)):
             if time.time() > end - 3600: sys.exit('the job before this one has not ended')
             if not state(prev) and time.time() - t0 > 5400: who(); sys.exit('the job before this one was never started')

@@ -12,4 +12,4 @@ ids=[int(l.split('|')[0]) for l in open(Q+'/script.txt',encoding='utf8') if l.sp
 print(len(r),len(ids),'missing',[i for i in ids if str(i) not in r]); json.dump({str(i):r[str(i)] for i in ids},open(T+'/lines/lines.json','w'),ensure_ascii=False)
 E
 python3 engine/tl.py $TMPD/full.json $TMPD/tl.json $TMPD/lines/lines.json | tail -1
-sed "s#Q01/script.txt#$2/script.txt#" engine/voice/pauses.py > /tmp/pauses_$2.py; python3 /tmp/pauses_$2.py $TMPD/lines | tail -20
+sed "s#M01/script.txt#$2/script.txt#" engine/voice/pauses.py > /tmp/pauses_$2.py; python3 /tmp/pauses_$2.py $TMPD/lines | tail -20

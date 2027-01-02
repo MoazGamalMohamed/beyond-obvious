@@ -1,15 +1,15 @@
-"""upload.py FILMS CAPTIONS: the next FILMS quantum videos of the calendar on YouTube (private, dated) with their covers, and captions for the next CAPTIONS videos (800 units each, the dear part).
+"""upload.py FILMS CAPTIONS: the next FILMS mechanics videos of the calendar on YouTube (private, dated) with their covers, and captions for the next CAPTIONS videos (800 units each, the dear part).
 What a limit stopped is finished first. Stops at the first error. moaz approved all 44 on their calendar dates (Jan 1 2027, 02:35Z).
 Every step done is kept in engine/upload_steps.json, so nothing is sent twice."""
 import atexit, json, os, subprocess, sys
 E = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S = '/mnt/project-files/studio/'; F = os.path.join(E, 'upload_steps.json'); films, caps = int(sys.argv[1]), int(sys.argv[2])
 done = json.load(open(F)) if os.path.exists(F) else {}
 have = lambda: json.load(open(os.path.join(E, 'uploaded.json')))['uploaded']
-days = [d for d in json.load(open(S + 'courses_calendar.json'))['days'] if d['course'] == 'quantum']
+days = [d for d in json.load(open(S + 'courses_calendar.json'))['days'] if d['course'] == 'mechanics']
 
 
 def step(s, d):
-    c = d['video']; folder = S + 'quantum_course/' + c
+    c = d['video']; folder = S + 'mechanics_course/' + c
     r = subprocess.run([sys.executable, os.path.join(E, 'publish.py'), s, c] + ([d['publishAt']] if s == 'up' else []) + [folder], capture_output=True, text=True); ok = r.returncode == 0
     if ok or (s == 'up' and c in have()): done.setdefault(c, []).append(s)
     if ok and s == 'up': done[c].append('cover')
@@ -18,7 +18,7 @@ def step(s, d):
 
 
 def page(c):                                                  # the website reads the id and the date from page.json ("video")
-    f = S + 'quantum_course/%s/page.json' % c; h = have()[c]; t = open(f, encoding='utf-8').read(); p = json.loads(t); v = p.setdefault('video', {})
+    f = S + 'mechanics_course/%s/page.json' % c; h = have()[c]; t = open(f, encoding='utf-8').read(); p = json.loads(t); v = p.setdefault('video', {})
     if (v.get('youtube_id'), v.get('premiere')) == (h['id'], h['publishAt']): return
     v.update(youtube_id=h['id'], premiere=h['publishAt'])
     with open(f, 'w', encoding='utf-8') as o: json.dump(p, o, ensure_ascii=False, indent=1)

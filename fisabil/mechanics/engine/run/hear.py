@@ -1,6 +1,6 @@
 # hear.py FILE ... : the sounds that the phoneme listener writes, freely (no text given)
 import sys,torch,librosa,json
-sys.path.insert(0,'/home/user/qc_fix/repo/fisabil/quantum/engine/voice')
+sys.path.insert(0,'/home/user/beyond-obvious/fisabil/mechanics/engine/voice')
 torch.set_num_threads(4)
 from transformers import AutoProcessor, AutoModelForCTC
 R="MostafaMaroof/w2v-bert-2.0-arabic-phoneme-asr"

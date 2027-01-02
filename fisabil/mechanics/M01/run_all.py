@@ -1,5 +1,5 @@
 """run_all.py: the whole computer part of Lecture 1 in one run: simulations, figures, written notes.
-   python run_all.py [OUT]            everything from the beginning, about two minutes
+   python run_all.py [OUT]            everything from the beginning, about half a minute
    python run_all.py [OUT] stored     no simulation: figures and notes from the results kept in the folder results
 Everything lands in OUT (default: out): action.json, neutron.json, ramps.json, the figures as PDF and PNG, notes.pdf.
 To change the physics, change the numbers at the top of sim/action.py (mass, g, duration, potential energy) or sim/neutron.py (wavelength, crystal, area) and run this again.

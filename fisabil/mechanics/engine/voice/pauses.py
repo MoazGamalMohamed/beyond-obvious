@@ -1,6 +1,6 @@
 """pauses.py LINES_DIR : the silence at every punctuation mark inside the lines (from the word times of lines.py), and long silences where the text has none"""
 import json, re, sys
-L=json.load(open(sys.argv[1]+'/lines.json')); T={int(l.split('|')[0]):l.strip().split('|',2)[2] for l in open('Q01/script.txt',encoding='utf-8') if re.match(r'\d+\|',l)}
+L=json.load(open(sys.argv[1]+'/lines.json')); T={int(l.split('|')[0]):l.strip().split('|',2)[2] for l in open('M01/script.txt',encoding='utf-8') if re.match(r'\d+\|',l)}
 full=[];rows=[]
 for i,r in L.items():
     S=T[int(i)]

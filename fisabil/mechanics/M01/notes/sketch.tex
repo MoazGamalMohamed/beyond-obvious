@@ -22,6 +22,6 @@
 \draw[K,line width=1.6pt,domain=0:6,samples=80] plot (\x,{2.1*4*\x/6*(1-\x/6)});
 \draw[B,dashed,line width=1.2pt,domain=0:6,samples=80] plot (\x,{2.1*4*\x/6*(1-\x/6)+.95*sin(30*\x)*(1+.55*sin(60*\x))});
 \draw[->,G] (1.9,{2.1*4*1.9/6*(1-1.9/6)}) -- (1.9,{2.1*4*1.9/6*(1-1.9/6)+.95*sin(57)*(1+.55*sin(114))}) node[midway,right] {$\varepsilon\,\eta(t)$};
-\fill[O] (0,0) circle (2.4pt) (6,0) circle (2.4pt); \node[below] at (6,-.05) {$\tau$}; \node[below left] at (0,0) {$0$}; \node at (4.3,1.55) {$y(t)$}; \node[B] at (4.6,2.75) {$y+\varepsilon\eta$};
+\fill[O] (0,0) circle (2.4pt) (6,0) circle (2.4pt); \node[below] at (6,-.05) {$\tau$}; \node[below left] at (0,0) {$0$}; \node at (3.3,1.62) {$y(t)$}; \node[B] at (4.6,2.75) {$y+\varepsilon\eta$};
 \end{tikzpicture}
 \end{document}

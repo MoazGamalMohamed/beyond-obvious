@@ -7,7 +7,7 @@ import glob, json, os, re, subprocess, sys, time
 
 HOME = 'SHARD' in os.environ; JOB = json.loads(os.environ['JOB'] if HOME else r'''__JOB__''')
 W, OUT, T0 = os.environ.get('WORK', '/tmp/w'), os.environ.get('OUTDIR', '/kaggle/working'), time.time(); os.makedirs(W, exist_ok=True); os.makedirs(OUT, exist_ok=True)
-E = os.path.abspath(__file__).split('/engine/')[0] if HOME else f'{W}/r/fisabil/quantum'; V = f'{E}/engine/voice'; PY = sys.executable
+E = os.path.abspath(__file__).split('/engine/')[0] if HOME else f'{W}/r/fisabil/mechanics'; V = f'{E}/engine/voice'; PY = sys.executable
 
 
 def say(*a):
@@ -27,7 +27,7 @@ def tail(f, n=6): return ' / '.join(open(f, errors='replace').read().replace('\r
 
 
 if not HOME: sh('nvidia-smi -L; df -h /tmp /kaggle/working | tail -2; nproc; free -g | head -2; python --version; pip list 2>/dev/null | grep -iE "^(torch|torchaudio|transformers|numpy|librosa|onnxruntime|soundfile) "')
-if not HOME: sh(f'git clone -q --depth 1 --filter=blob:none --sparse -b {JOB["branch"]} https://github.com/{JOB["repo"]}.git {W}/r && cd {W}/r && git sparse-checkout set fisabil/quantum/engine ' + ' '.join(f'fisabil/quantum/{l}' for l in JOB['lectures']))
+if not HOME: sh(f'git clone -q --depth 1 --filter=blob:none --sparse -b {JOB["branch"]} https://github.com/{JOB["repo"]}.git {W}/r && cd {W}/r && git sparse-checkout set fisabil/mechanics/engine ' + ' '.join(f'fisabil/mechanics/{l}' for l in JOB['lectures']))
 if not HOME: sh('pip install -q --no-deps voxcpm==2.0.3 && pip install -q einops addict simplejson sortedcontainers argbind inflect wetext==0.2.1 modelscope onnxruntime librosa soundfile')
 if sh(f'cd /tmp && {PY} -c "import voxcpm; from voxcpm import VoxCPM; print(\'voice model program ready\')"'): sh('pip install -q voxcpm==2.0.3')
 sh(f'cd /tmp && {PY} -c "from huggingface_hub import snapshot_download as s, hf_hub_download as h; s(\'openbmb/VoxCPM2\'); s(\'MostafaMaroof/w2v-bert-2.0-arabic-phoneme-asr\'); s(\'MostafaMaroof/wav2vec2-arabic-phoneme-asr\'); import shutil; shutil.copy(h(\'Wespeaker/wespeaker-voxceleb-resnet34-LM\', \'voxceleb_resnet34_LM.onnx\'), \'{W}/spk.onnx\')"')
