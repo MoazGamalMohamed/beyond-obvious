@@ -1,16 +1,26 @@
 {
- "shards": 1,
- "parallel": 1,
+ "shards": 2,
+ "parallel": 2,
  "jobs": [
   {
-   "code": "FS-T009",
-   "base": "gpu_takes_d16/FS-T009",
-   "line": 6,
+   "code": "FS-B31",
+   "base": "gpu_takes_d16/FS-B31",
+   "line": 0,
    "words": "*",
    "k": 16,
    "min_clean": 1,
    "keep_top": 3,
-   "why": "عضمة دراعه failed every take, reworded"
+   "why": "cadence listened: final ج as k / -ak to Mariam, reworded"
+  },
+  {
+   "code": "FS-B31",
+   "base": "gpu_takes_d16/FS-B31",
+   "line": 3,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "cadence listened: final ج as k / -ak to Mariam, reworded"
   }
  ]
 }

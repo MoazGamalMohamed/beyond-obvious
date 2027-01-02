@@ -181,6 +181,10 @@ def check(tok, tg, per, pause=False, after_word=False):
         cons = [x for x in per if x not in ("a", "aa", "i", "ii", "u", "uu", "A", "AA", "I", "II", "U", "UU", "e", "ee", "o", "oo", "|", "<")]
         if cons and cons[-1] in ("b", "bb"):
             out.append(f"final ج heard as b ({' '.join(per)})")
+        # cadence Jan 2 (A39 L5, B31 L0 «التلج» heard "et-talk" by both listeners): nor as k. Only the «تلج» family: on
+        # other words (محتاج, هايج, تخرج) the phone listener writes k where all three word listeners hear ج correctly
+        if b.endswith("تلج") and cons and cons[-1] in ("k", "kk"):
+            out.append(f"final ج heard as k ({' '.join(per)})")
     m = HUND.match(b)
     if m:
         out += [f"hundreds: {p}" for p in hundreds(per, m.group(1))]
