@@ -12,8 +12,8 @@ WC = (G / R) ** .5                                             # the critical sp
 
 
 def newton(W, th0, T, dt=2e-6, c=0., every=500, n=None):
-    """many hoops at once: W = array of speeds (rad/s), th0 = angles at the start (at rest on the wire), c = friction along the wire (1/s). Velocity Verlet; phi = W t is the plane of the hoop"""
-    W = np.atleast_1d(np.asarray(W, float)); th0 = np.broadcast_to(np.asarray(th0, float), W.shape); x = np.stack([R * np.sin(th0), 0 * W, -R * np.cos(th0)]); v = np.stack([0 * W, W * R * np.sin(th0), 0 * W]); out = []; work = 0 * W; N = None
+    """many hoops at once: W = array of speeds (rad/s), th0 = angles at the start (at rest on the wire), c = friction along the wire (1/s). Velocity Verlet; phi = W t is the plane of the hoop. The wire is stretched at the start as much as the load needs, otherwise it rings like a bell"""
+    W = np.atleast_1d(np.asarray(W, float)); th0 = np.broadcast_to(np.asarray(th0, float), W.shape); r0 = R + m * (W * W * R * np.sin(th0) ** 2 + G * np.cos(th0)) / K; x = np.stack([r0 * np.sin(th0), 0 * W, -r0 * np.cos(th0)]); v = np.stack([0 * W, W * r0 * np.sin(th0), 0 * W]); out = []; work = 0 * W; N = None
 
     def force(t, x, v):
         cp, sp = np.cos(W * t), np.sin(W * t); a = x[0] * cp + x[1] * sp; b = -x[0] * sp + x[1] * cp; r = np.hypot(a, x[2]); s = K * (1 - R / r)                                       # a: in the plane of the hoop, b: out of it

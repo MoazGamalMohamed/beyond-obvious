@@ -1,0 +1,30 @@
+% sketch.tex: the three drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}\newcommand{\dd}{\mathrm{d}}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{7A4FB5}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+\newcommand{\pivot}[1]{\draw ($#1+(-.5,0)$) -- ($#1+(.5,0)$); \foreach \i in {-4,...,4} \draw[line width=.5pt] ($#1+(\i*.11,0)$) -- ($#1+(\i*.11+.1,.13)$);}
+\begin{document}
+% 1 the hoop from the front, and from above
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node at (-2.5,2.6) {(a)}; \coordinate (O) at (0,0); \coordinate (A) at (-35:2); \draw[dashed,K!60] (0,-2.7) -- (0,2.9); \draw[line width=1.8pt,K!70] (O) circle (2);
+\draw[->,P,line width=1.1pt] (-.42,2.5) arc[start angle=180,end angle=400,x radius=.42,y radius=.13]; \node[P] at (.75,2.62) {$\Omega$};
+\draw (O) -- (A); \draw (O) -- (-2,0) node[midway,above] {$R$}; \draw[G] (0,-.7) arc[start angle=-90,end angle=-35,radius=.7]; \node[G] at (-62:1) {$\theta$};
+\draw[->,O,line width=1.4pt] (A) -- ($(A)+(145:1.15)$) node[above=1pt] {$\vec N$}; \draw[->,G,line width=1.4pt] (A) -- ($(A)+(55:.85)$) node[right] {$\delta\vec r$}; \draw[->,P,line width=1.4pt] (A) -- ($(A)+(0,-1)$) node[right] {$mg$}; \fill[O] (A) circle (4pt);
+\begin{scope}[shift={(6.3,0)}] \node at (-2.1,2.6) {(b)}; \draw[dashed,K!60] (0,0) circle (1.7); \draw[line width=1.8pt,K!70] (-2,0) -- (2,0); \draw[line width=1.8pt,K!30] (28:-2) -- (28:2); \fill (0,0) circle (2pt);
+\coordinate (S) at (1.35,0); \draw[->,B,line width=1.4pt] (S) -- (28:1.7) node[above right=-1pt] {$\dd\vec r$}; \draw[->,G,line width=1.4pt] (S) -- (1.95,0) node[below right=-1pt] {$\delta\vec r$}; \fill[O] (S) circle (4pt); \end{scope}
+\end{tikzpicture}
+% 2 the lever
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[rotate=-7] \draw[line width=3pt,K!35] (-1.8,0) -- (3.9,0); \end{scope} \draw[line width=3pt,K!70] (-1.8,0) -- (3.9,0); \draw[fill=K!15] (0,-.06) -- (-.4,-.95) -- (.4,-.95) -- cycle;
+\draw[->,P,line width=1.4pt] (-1.5,1.15) -- (-1.5,.08) node[pos=.1,left] {$F_1$}; \draw[->,G,line width=1.4pt] (3.5,1.15) -- (3.5,.08) node[pos=.1,right] {$F_2$}; \draw[->,O,line width=1.4pt] (0,0) -- (0,1.2) node[right] {$N$};
+\draw[<->] (-1.5,-1.3) -- (0,-1.3) node[midway,below] {$a$}; \draw[<->] (0,-1.3) -- (3.5,-1.3) node[midway,below] {$b$}; \draw (2.3,0) arc[start angle=0,end angle=-7,radius=2.3]; \node at (2.72,-.17) {$\delta\theta$}; \fill (0,0) circle (2.5pt);
+\end{tikzpicture}
+% 3 the governor
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=2pt,K!70] (0,.1) -- (0,-3.4); \draw[line width=1.4pt] (0,0) -- (-40:2.6) node[midway,above right=-1pt] {$\ell$}; \draw[line width=1.4pt] (0,0) -- (220:2.6); \draw[G] (0,-.9) arc[start angle=-90,end angle=-40,radius=.9]; \node[G] at (-65:1.2) {$\theta$};
+\draw[dashed,K!60] (0,0) -- (-2.9,0); \draw[dashed,K!60] (-2.9,-1.671) -- (-40:2.6); \draw[<->] (-2.7,0) -- (-2.7,-1.671) node[midway,left] {$h$}; \draw[->,P,line width=1.1pt] (-.4,-3.05) arc[start angle=180,end angle=400,x radius=.4,y radius=.13]; \node[P] at (.75,-3.0) {$\Omega$};
+\fill[O] (-40:2.6) circle (6pt); \fill[O] (220:2.6) circle (6pt); \fill (0,0) circle (2pt);
+\end{tikzpicture}
+\end{document}

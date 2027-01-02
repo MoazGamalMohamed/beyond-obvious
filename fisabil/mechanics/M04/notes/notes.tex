@@ -1,0 +1,312 @@
+% notes.tex: written notes of Lecture 4 of analytical mechanics (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، المحاضرة 4}}\fancyhead[L]{\small\textarabic{الخرزة التي تصعد وحدها}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries الخرزة التي تصعد وحدها}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، المحاضرة 4: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+خرزة تنزلق بلا احتكاك على طوق من السلك، والطوق يدور حول محوره الرأسيّ. ندير الطوق على مهل فتبقى الخرزة في القاع. نسرع، فلا يحدث شيء. ثمّ عند سرعة واحدة تغادر القاع وتصعد. هنا لغزان. الأوّل: من رفعها، وقوّة السلك عموديّة عليه دائمًا؟ والثاني: لماذا لم تتحرّك قبل تلك السرعة، مع أنّ الطوق كان يدور منذ البداية؟ وعلينا دين من المحاضرتين السابقتين: حذفنا قوّة المنحدر وقوّة القضيب، ولم نقل لماذا يجوز ذلك.
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.2cm}>{\raggedleft\arraybackslash}p{5.9cm}>{\raggedleft\arraybackslash}p{4.1cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & ماذا تفعل قوّة القيد؟ & قد تبذل شغلًا، لكنّ شغلها الافتراضيّ صفر (المعادلة \ref{eq:ideal}) & هل يكفي ذلك لحذفها؟\\
+2 & لماذا يجوز أن نحذفها؟ & مبدأ دالامبير، ومنه معادلة أويلر ولاغرانج (المبرهنة \ref{thm:dal}) & ماذا تقول عن خرزة على طوق يدور؟\\
+3 & ما معادلة الخرزة؟ & سطر واحد بلا كتلة ولا قوّة قيد (المعادلة \ref{eq:bead}) & أين تسكن الخرزة؟\\
+4 & أين تسكن؟ & في القاع قبل السرعة الحرجة، وعلى أحد فرعين بعدها (المعادلة \ref{eq:crit}) & هل الطبيعة موافقة؟\\
+5 & هل نثق بالجواب؟ & قانون نيوتن وحده يعطي الزوايا نفسها، وتجربة منشورة تعطي السرعة الحرجة بخطأ أقلّ من $5\,\%$ & كيف نحسب قوّة القيد إذا احتجنا إليها؟ (المحاضرة 5)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: معادلة أويلر ولاغرانج والإحداثيّات المعمّمة من المحاضرة الثالثة، وفيها التمهيديّة التي نستعملها في البرهان. النقطة فوق الرمز مشتقّة بالنسبة إلى الزمن، والسهم فوقه متّجه. وفي الأمثلة $g=10\ \mathrm{m/s^2}$.
+
+\section{الخطوة الأولى: ماذا تفعل قوّة القيد؟}
+\want{أن نعرف ماذا تستطيع قوّة القيد أن تفعل، وماذا لا تستطيع.}
+\subsection{قيد ساكن}
+كرة على منحدر أملس. قوّة السطح $\vec N$ عموديّة عليه، والكرة تسير على امتداده. والشغل (\en{work}) هو القوّة في المسافة التي نقطعها في اتّجاه القوّة، أي الضرب القياسيّ $\vec N\cdot\dd\vec r$. فشغل المنحدر صفر. إنّه يغيّر اتّجاه السرعة ولا يعطي طاقة. ومثله قضيب البندول.
+
+\subsection{قيد يتحرّك}
+الطوق أصعب، لأنّ السلك نفسه يتحرّك. الخرزة تدور معه، والسلك يدفعها في اتّجاه الدوران، فيبذل شغلًا حقيقيًّا. والمحرّك الذي يدير الطوق هو الذي يعطي هذه الطاقة. إذن لا نستطيع أن نقول إنّ قوّة القيد لا تبذل شغلًا. فكيف نحذفها؟
+
+\subsection{الإزاحة الافتراضيّة والشغل الافتراضيّ}
+الفكرة أن نوقف الزمن. الطوق ساكن كما في صورة، ونتخيّل أنّ الخرزة انتقلت مسافة صغيرة على امتداد السلك. هذا لا يحدث في الحقيقة، واسمه \textbf{الإزاحة الافتراضيّة} (\en{virtual displacement})، ونكتبها $\delta\vec r$. أمّا الإزاحة الحقيقيّة $\dd\vec r$ ففيها حركة السلك أيضًا (الشكل \ref{fig:hoop}). وإذا كان الموضع دالّة في الإحداثيّات والزمن، $\vec r(q_1,\dots,q_n,t)$، فالفرق بينهما واضح:
+\begin{equation}\dd\vec r=\sum_k\frac{\partial\vec r}{\partial q_k}\,\dd q_k+\frac{\partial\vec r}{\partial t}\,\dd t,\qquad \delta\vec r=\sum_k\frac{\partial\vec r}{\partial q_k}\,\delta q_k .\label{eq:virtual}\end{equation}
+\fig{.62}{sketch1}{(a) الخرزة على الطوق: الزاوية $\theta$ من القاع، ونصف القطر $R$، وسرعة الدوران $\Omega$. قوّة السلك $\vec N$ عموديّة على الإزاحة الافتراضيّة $\delta\vec r$. (b) الطوق من فوق: الإزاحة الحقيقيّة $\dd\vec r$ فيها حركة السلك، والافتراضيّة على امتداده.}{fig:hoop}
+
+السلك الساكن قوّته عموديّة عليه، فشغلها في الإزاحة الافتراضيّة صفر. ونسمّي هذا الشغل \textbf{الشغل الافتراضيّ} (\en{virtual work}). ونسمّي القيد \textbf{مثاليًّا} (\en{ideal constraint}) إذا كان مجموع شغل قواه الافتراضيّ صفرًا لكلّ إزاحة يسمح بها:
+\begin{equation}\sum_i\vec N_i\cdot\delta\vec r_i=0 .\label{eq:ideal}\end{equation}
+\begin{itemize}
+\item السلك والسطح الأملسان: $\vec N\perp\delta\vec r$.
+\item القضيب الصلب بين كرتين: القوّتان $\vec N$ و$-\vec N$ على امتداده، فمجموع الشغلين $\vec N\cdot\delta(\vec r_1-\vec r_2)$. وطول القضيب لا يتغيّر، فالإزاحة النسبيّة عموديّة عليه، والمجموع صفر.
+\item احتكاك الانزلاق: قوّته على امتداد السطح، فشغله الافتراضيّ ليس صفرًا. نعود إليه في المحاضرة السابعة.
+\end{itemize}
+\mean{قوّة القيد المثاليّ تحدّد الطريق، ولا تدفع على امتداده. الشغل الذي تبذله حين يتحرّك السلك يأتي من حركة السلك، لا من الحركة عليه.}
+
+\subsection{ثمرة قديمة: الرافعة}
+رافعة (\en{lever}) متوازنة: حمل وزنه $F_1$ على بعد $a$ من المحور، ويد تدفع بقوّة $F_2$ على بعد $b$ (الشكل \ref{fig:lever}). نتخيّل أنّها مالت زاوية صغيرة $\delta\theta$. المحور لا ينتقل، فشغل قوّته صفر. وكلّ شيء ساكن، فمجموع شغل القوى كلّها صفر، أي $F_2\,b\,\delta\theta-F_1\,a\,\delta\theta=0$:
+\begin{equation}F_1\,a=F_2\,b .\label{eq:lever}\end{equation}
+هذا قانون أرخميدس، ولم نسأل عن قوّة المحور أبدًا.
+\fig{.5}{sketch2}{الرافعة. في الميل الافتراضيّ $\delta\theta$ يرتفع الحمل $a\,\delta\theta$ وتنزل اليد $b\,\delta\theta$، والمحور في مكانه.}{fig:lever}
+\nextstep{نجحت الفكرة في السكون. فلنفعل الشيء نفسه في الحركة.}
+
+\section{الخطوة الثانية: لماذا يجوز أن نحذفها؟}
+\want{برهانًا على أنّ معادلة أويلر ولاغرانج صحيحة وليست فيها قوّة القيد.}
+نبدأ بنيوتن ومعه كلّ القوى. القوّة على الكرة $i$ جزآن: $\vec F_i$ التي نعرفها، وقوّة القيد $\vec N_i$ التي نجهلها. نضع ما نجهله وحده في اليمين:
+\begin{equation}m_i\,\ddot{\vec r}_i-\vec F_i=\vec N_i .\label{eq:newton}\end{equation}
+نضرب الطرفين في $\delta\vec r_i$ ونجمع على كلّ الكرات. الطرف الأيمن صفر بحسب \eqref{eq:ideal}:
+\begin{equation}\sum_i\left(m_i\,\ddot{\vec r}_i-\vec F_i\right)\cdot\delta\vec r_i=0 .\label{eq:dal}\end{equation}
+هذا \textbf{مبدأ دالامبير} (\en{D'Alembert's principle}). الفكرة في كتاب دالامبير سنة 1743 \cite{dalembert1743}، والصورة من كتاب لاغرانج سنة 1788.
+
+كان عندنا معادلة لكلّ كرة في كلّ اتّجاه، والآن مجموع واحد. فهل خسرنا شيئًا؟ خسرنا قوّة القيد فقط. الإزاحة الافتراضيّة حرّة، فنختار أن نغيّر إحداثيًّا واحدًا ونترك الباقي، فتخرج معادلة لكلّ درجة حرّيّة:
+\begin{equation}\sum_i\left(m_i\,\ddot{\vec r}_i-\vec F_i\right)\cdot\frac{\partial\vec r_i}{\partial q_k}=0,\qquad k=1,\dots,n .\label{eq:proj}\end{equation}
+\begin{thm}[من دالامبير إلى لاغرانج]\label{thm:dal}
+لتكن القيود مثاليّة، ولتكن المواضع $\vec r_i(q_1,\dots,q_n,t)$ دوالّ مشتقّاتها الأولى والثانية متّصلة، والإحداثيّات $q_k$ مستقلّة. عندئذ
+\begin{equation}\frac{\dd}{\dd t}\frac{\partial T}{\partial\dot q_k}-\frac{\partial T}{\partial q_k}=Q_k,\qquad Q_k=\sum_i\vec F_i\cdot\frac{\partial\vec r_i}{\partial q_k}.\label{eq:Q}\end{equation}
+وإذا جاءت $\vec F_i$ من طاقة وضع، $\vec F_i=-\partial U/\partial\vec r_i$، صارت هذه معادلة أويلر ولاغرانج مع $L=T-U$.
+\end{thm}
+\begin{proof}
+من المحاضرة الثالثة:
+$\displaystyle\frac{\partial\dot{\vec r}_i}{\partial\dot q_k}=\frac{\partial\vec r_i}{\partial q_k}$ و$\displaystyle\frac{\partial\dot{\vec r}_i}{\partial q_k}=\frac{\dd}{\dd t}\frac{\partial\vec r_i}{\partial q_k}$. فمن قاعدة اشتقاق الضرب
+\[\sum_im_i\ddot{\vec r}_i\cdot\frac{\partial\vec r_i}{\partial q_k}=\frac{\dd}{\dd t}\left(\sum_im_i\dot{\vec r}_i\cdot\frac{\partial\dot{\vec r}_i}{\partial\dot q_k}\right)-\sum_im_i\dot{\vec r}_i\cdot\frac{\partial\dot{\vec r}_i}{\partial q_k}=\frac{\dd}{\dd t}\frac{\partial T}{\partial\dot q_k}-\frac{\partial T}{\partial q_k},\]
+لأنّ $T=\sum_i\tfrac12m_i\dot{\vec r}_i^{\,2}$. نضع هذا في \eqref{eq:proj} فتخرج \eqref{eq:Q}. وإذا كان $\vec F_i=-\partial U/\partial\vec r_i$ فإنّ $Q_k=-\partial U/\partial q_k$، و$U$ لا تحتوي على $\dot q_k$، فنجمع الحدّين في $L=T-U$.
+\end{proof}
+\mean{الإحداثيّ $q_k$ يسأل سؤالًا واحدًا: ماذا يحدث على امتداد السلك؟ وقوّة السلك لا رأي لها في هذا الاتّجاه. المتّجه $\partial\vec r_i/\partial q_k$ هو الذي يحمل السؤال.}
+\textbf{تجربة على البندول.} المتّجه $\partial\vec r/\partial\theta$ طوله $\ell$ واتّجاهه على القوس. نضرب فيه الوزن فيخرج $Q_\theta=-mg\ell\sin\theta$، وهو العزم الذي وجدناه في المحاضرة الثالثة. والشدّ عموديّ على القوس، فلا يظهر.
+
+\textbf{متى يصحّ البرهان؟} شرطان:
+\begin{enumerate}
+\item أن يكون القيد مثاليًّا، أي \eqref{eq:ideal}.
+\item أن يكون القيد معادلة بين المواضع، وقد يدخل فيها الزمن: $f(\vec r_1,\vec r_2,\dots,t)=0$. اسم هذا النوع \textbf{هولونوميّ} (\en{holonomic constraint}). به نستطيع أن نختار إحداثيّات مستقلّة عددها عدد درجات الحرّيّة.
+\end{enumerate}
+والسلك المتحرّك لا يفسد البرهان، لأنّنا أوقفنا الزمن حين أزحنا الخرزة. وفي المحاضرة الخامسة نرى قيدًا من نوع آخر.
+\nextstep{سدّدنا الدين. والآن إلى الخرزة.}
+
+\section{الخطوة الثالثة: معادلة الخرزة}
+\want{معادلة واحدة تصف الخرزة على الطوق الدوّار.}
+\begin{enumerate}
+\item \textbf{الإحداثيّ.} الزاوية $\theta$ من القاع. والطوق يدور أيضًا، لكنّ المحرّك يفرض زاوية دورانه $\varphi=\Omega t$، فنعرفها في كلّ لحظة. هذا قيد يدخل فيه الزمن، فلا نعدّه درجة حرّيّة.
+\item \textbf{الطاقتان.} للسرعة مركّبتان متعامدتان: $R\dot\theta$ على امتداد السلك، و$\Omega R\sin\theta$ من الدوران، لأنّ الخرزة ترسم حول المحور دائرة نصف قطرها $R\sin\theta$:
+\begin{equation}T=\tfrac12m\left(R^2\dot\theta^2+\Omega^2R^2\sin^2\theta\right),\qquad U=-mgR\cos\theta .\label{eq:TU}\end{equation}
+\item \textbf{المعادلة.}
+\begin{equation}mR^2\,\ddot\theta=-mgR\sin\theta+m\Omega^2R^2\sin\theta\cos\theta .\label{eq:raw}\end{equation}
+\end{enumerate}
+الحدّ الأوّل في اليمين عزم الوزن، وهو يعيد الخرزة إلى القاع. والثاني يبعدها عنه، وهو الحدّ الطارد المركزيّ (\en{centrifugal term}). نختصر:
+\begin{equation}\ddot\theta=\sin\theta\left(\Omega^2\cos\theta-\frac gR\right).\label{eq:bead}\end{equation}
+\textbf{تحقّق.} إذا توقّف الطوق، $\Omega=0$، بقيت معادلة البندول. والكتلة غير موجودة: خرزة من خشب وخرزة من رصاص تصعدان عند السرعة نفسها.
+
+\subsection{من رفعها؟}\label{sec:who}
+نكتب قوّة السلك من \eqref{eq:newton} بعد أن نعرف الحركة. مركّبتها نحو مركز الطوق $N_1$، ومركّبتها في اتّجاه الدوران $N_2$:
+\begin{equation}N_1=mR\dot\theta^2+m\Omega^2R\sin^2\theta+mg\cos\theta,\qquad N_2=2m\Omega R\,\dot\theta\cos\theta .\label{eq:N}\end{equation}
+حين تسكن الخرزة بعيدًا عن القاع يكون السلك مائلًا تحتها، فيدفعها نحو المحور ونحو الأعلى معًا. المركّبة الأفقيّة تبقيها على دائرتها، والرأسيّة تحمل وزنها. ومجموعهما حينئذ $N_1=m\Omega^2R$.
+
+وفي أثناء الصعود تدفع $N_2$ الخرزة في اتّجاه الدوران، وقدرتها $N_2\,\Omega R\sin\theta$ هي معدّل تغيّر $m\Omega^2R^2\sin^2\theta$. من هنا تأتي الطاقة. إذا كان $W$ شغل السلك من لحظة البداية، والحرف $\Delta$ يعني التغيّر منذ تلك اللحظة، فإنّ
+\begin{equation}W=\Delta\,(T+U)=\Delta\left(m\Omega^2R^2\sin^2\theta\right).\label{eq:workN}\end{equation}
+\mean{السلك رفعها، والمحرّك دفع الطاقة. ومعادلة الحركة \eqref{eq:bead} لم تحتج إلى حساب أيّ منهما.}
+\nextstep{معادلة واحدة. فأين تسكن الخرزة؟}
+
+\section{الخطوة الرابعة: الشوكة}
+\want{المواضع التي تسكن فيها الخرزة.}
+\subsection{السرعة الحرجة}
+السكون يعني $\ddot\theta=0$. في \eqref{eq:bead} عاملان حاصل ضربهما صفر، فأحدهما صفر:
+\begin{equation}\sin\theta=0\qquad\text{أو}\qquad\cos\theta=\frac{g}{R\,\Omega^2}.\label{eq:rest}\end{equation}
+الأوّل القاع أو القمّة، وهو موجود عند كلّ سرعة. والثاني لا يوجد إلّا إذا كان طرفه الأيمن أصغر من واحد، أي إذا زادت السرعة على
+\begin{equation}\Omega_c=\sqrt{\frac gR}.\label{eq:crit}\end{equation}
+هذه \textbf{السرعة الحرجة} (\en{critical speed}). إذا كان $R=0.1\ \mathrm{m}$ فإنّ $\Omega_c=10\ \mathrm{rad/s}$، أي $1.6$ دورة في الثانية. وإذا كان $\Omega^2=2\Omega_c^2$ فإنّ $\cos\theta=1/2$ والزاوية $60^\circ$. وكلّما زادت السرعة اقتربت الزاوية من $90^\circ$ ولا تبلغها أبدًا، إذ لا بدّ أن يبقى في دفع السلك جزء رأسيّ يحمل الوزن.
+
+\subsection{لماذا يخسر القاع؟}
+في القاع تمامًا لا شيء يدفع الخرزة، فلماذا تغادره؟ نزيحها زاوية صغيرة. عندئذ $\sin\theta\approx\theta$ و$\cos\theta\approx1$:
+\begin{equation}\ddot\theta\approx\left(\Omega^2-\Omega_c^2\right)\theta .\label{eq:small}\end{equation}
+الجاذبيّة تعيدها بمقدار $\Omega_c^2\,\theta$، والحدّ الطارد يبعدها بمقدار $\Omega^2\,\theta$. الاثنان يكبران معًا، فلا تحدّد الزاوية الفائز، بل السرعة وحدها. قبل الحرجة تتذبذب الخرزة حول القاع، وبعدها تبتعد عنه ابتعادًا أسّيًّا. ولهذا كان الصعود فجأة، وهذا جواب اللغز الثاني.
+
+أمّا القمّة فنضع عندها $\theta=\pi+\delta$، فيكون $\ddot\delta\approx(\Omega^2+\Omega_c^2)\,\delta$. المعامل موجب دائمًا، فلا تستقرّ الخرزة هناك عند أيّ سرعة.
+
+\subsection{واد واحد للحدّين}
+الطرف الأيمن من \eqref{eq:raw} يساوي $-\dd U_\mathrm{eff}/\dd\theta$، حيث
+\begin{equation}U_\mathrm{eff}=-mgR\cos\theta-\tfrac12m\Omega^2R^2\sin^2\theta .\label{eq:Ueff}\end{equation}
+اسمها \textbf{طاقة الوضع الفعّالة} (\en{effective potential energy}). الخرزة تتحرّك كأنّها كرة في واد ارتفاعه $U_\mathrm{eff}$ (الشكل \ref{fig:valley}). على مهل للوادي قاع واحد. ثمّ يتسطّح عند السرعة الحرجة. ثمّ يرتفع وسطه ويصير له قاعان.
+\fig{.6}{valley}{طاقة الوضع الفعّالة \eqref{eq:Ueff} مقسومة على $mgR$، لأربع سرعات. النقاط أدنى المواضع.}{fig:valley}
+
+قرب السرعة الحرجة، حيث $\theta$ صغيرة، ننشر \eqref{eq:Ueff} إلى القوّة الرابعة:
+\begin{equation}\frac{U_\mathrm{eff}}{mgR}\approx-1+\frac12\left(1-\frac{\Omega^2}{\Omega_c^2}\right)\theta^2+\frac18\,\theta^4 .\label{eq:landau}\end{equation}
+معامل $\theta^2$ يغيّر إشارته عند $\Omega_c$، ومعامل $\theta^4$ موجب (قيمته عند $\Omega_c$). أدنى موضع بعد الحرجة
+\begin{equation}\theta\approx\pm2\sqrt{\frac{\Omega-\Omega_c}{\Omega_c}} .\label{eq:root}\end{equation}
+زيادة واحد في المئة فوق الحرجة ترفع الخرزة $0.2$ راديان، أي نحو $11^\circ$. لا قفزة هنا، لكنّ الفرع يبدأ رأسيًّا، فالاستجابة شديدة.
+
+\subsection{التفرّع وكسر التناظر}
+نرسم زاوية السكون مع السرعة فنرى خطًّا واحدًا ثمّ شوكة لها فرعان، وبينهما القاع القديم الذي لم يعد مستقرًّا (الشكل \ref{fig:fork}). اسم هذا \textbf{التفرّع} (\en{bifurcation}).
+\fig{.6}{fork}{زاوية السكون والسرعة. الخطّ المتّصل من المعادلتين \ref{eq:rest} و\ref{eq:crit}، والمتقطّع مواضع غير مستقرّة. النقاط من قانون نيوتن وحده، لتسعة عشر طوقًا، مع احتكاك قليل لتهدأ الخرزة.}{fig:fork}
+
+الفرعان متساويان، يمينًا ويسارًا، والمعادلة لا تفضّل أحدهما. أصغر هزّة تقرّر. القانون متناظر، والحالة التي نراها ليست كذلك. اسم هذا \textbf{كسر التناظر التلقائيّ} (\en{spontaneous symmetry breaking}). والحديد يفعل الشيء نفسه: وهو ساخن لا اتّجاه لمغنطته، وإذا برد تحت درجة حرارة معيّنة اختار اتّجاهًا. وأبسط نظريّة له، نظريّة المجال المتوسّط (\en{mean-field theory})، تكتب طاقة شكلها \eqref{eq:landau}، فترسم الشوكة نفسها. وقد دُرس هذا الشبه في أبحاث عن الخرزة \cite{fletcher1997,dutta2011}.
+\nextstep{فهل نثق بشوكتنا؟}
+
+\section{الخطوة الخامسة: الامتحان}
+\want{أن نمتحن الجواب مرّتين: بحاسوب لا يعرف معادلتنا، وبتجربة حقيقيّة.}
+\subsection{قانون نيوتن وحده}
+البرنامج الأوّل لا يعرف إلّا قانون نيوتن في الفضاء. السلك فيه نابض شديد الصلابة، ثابته $4\times10^4\ \mathrm{N/m}$، يعيد الخرزة إلى أقرب نقطة من طوق يدور. لا زوايا فيه ولا حدّ طاردًا ولا لاغرانجيّ. والبرنامج الثاني يحلّ \eqref{eq:bead}. الطوق $R=0.1\ \mathrm{m}$، والخرزة $10\ \mathrm{g}$، والبداية من السكون عند $0.1$ راديان، والسرعة $1.5\,\Omega_c$، بلا احتكاك (الشكل \ref{fig:motion}).
+\fig{.62}{motion}{(a) الزاوية: الخطّ من المعادلة \ref{eq:bead}، والنقاط من قانون نيوتن وحده. (b) قوّة السلك مقسومة على وزن الخرزة: النقاط من البرنامج، والخطّ من المعادلة \ref{eq:N}. (c) تغيّر طاقة الخرزة $T+U$ وشغل السلك.}{fig:motion}
+
+الفرق بين الحسابين في ثلاث ثوان أقلّ من $2\times10^{-3}$ راديان. وبلغت قوّة السلك نحو ثلاثة أضعاف الوزن، والمعادلة لم تحتج إليها. والسلك يبذل شغلًا حقيقيًّا: طاقة الخرزة تزيد وتنقص، وكلّ هذا التغيّر هو شغل السلك. ومع ذلك صحّ الحذف، لأنّ البرهان يحتاج إلى الشغل الافتراضيّ وحده.
+
+ثمّ أضفنا احتكاكًا قليلًا لتهدأ الخرزة، وجرّبنا تسعة عشر طوقًا. زوايا السكون توافق \eqref{eq:rest} إلى جزء من مئة من الدرجة (الشكل \ref{fig:fork}).
+
+\subsection{إنذار مبكّر}
+نهزّ الخرزة حول موضع سكونها. من \eqref{eq:small} قبل الحرجة، ومن مشتقّة الطرف الأيمن من \eqref{eq:bead} عند $\cos\theta=\Omega_c^2/\Omega^2$ بعدها، نجد السرعة الزاويّة للذبذبة $\omega$:
+\begin{equation}\omega=\sqrt{\Omega_c^2-\Omega^2}\quad(\Omega<\Omega_c),\qquad \omega=\Omega\sqrt{1-\frac{\Omega_c^4}{\Omega^4}}\quad(\Omega>\Omega_c).\label{eq:osc}\end{equation}
+\fig{.6}{slow}{السرعة الزاويّة $\omega$ لذبذبة صغيرة حول موضع السكون. الخطّ من المعادلة \ref{eq:osc}، والنقاط من قانون نيوتن وحده.}{fig:slow}
+كلّما اقتربنا من السرعة الحرجة صارت الذبذبة أبطأ (الشكل \ref{fig:slow}). اسم هذا \textbf{التباطؤ الحرج} (\en{critical slowing down}).
+\mean{الوادي يتسطّح، فلا شيء يعيد الخرزة بسرعة. والنظام الذي يعود إلى سكونه ببطء متزايد قد يكون قريبًا من تحوّل كبير، فالتباطؤ إنذار مبكّر.}
+
+\subsection{طوق من الخشب}
+علّق الفيزيائيّ فريديريك موازي طوقًا من الخشب بخيط وأدار الخيط \cite{moisy2003}. قبل سرعة معيّنة يبقى الطوق رأسيًّا، وبعدها يميل ويرتفع وحده. هنا لا توجد خرزة، بل يرتفع الطوق كلّه. والطريقة نفسها تعطي (المسألة 5)
+\begin{equation}\cos\theta=\frac{2g}{R\,\Omega^2},\qquad\Omega_c=\sqrt{\frac{2g}R},\label{eq:moisy}\end{equation}
+حيث $\theta$ ميل مستوى الطوق عن الخطّ الرأسيّ. في التجربة $R=86\ \mathrm{mm}$، فالمتوقّع $2.40$ دورة في الثانية، والمقيس $2.30\pm0.03$. الفرق أقلّ من $5\,\%$.
+
+\subsection{منظّم جيمس واط}
+في عام 1788، وهو العام الذي نشر فيه لاغرانج كتابه، بُنيت لبولتون وواط آلة بخاريّة عليها \textbf{منظّم الطرد المركزيّ} (\en{centrifugal governor}) \cite{smg}. كرتان على ذراعين تدوران مع الآلة (الشكل \ref{fig:gov}). إذا أسرعت الآلة ارتفعتا فضيّقتا طريق البخار، وإذا أبطأت نزلتا فاتّسع الطريق. كلّ ذراع طولها $\ell$ خرزة على طوق نصف قطره $\ell$، فمن \eqref{eq:rest} يكون عمق الكرتين تحت نقطة التعليق
+\begin{equation}h=\ell\cos\theta=\frac{g}{\Omega^2}.\label{eq:gov}\end{equation}
+\fig{.3}{sketch3}{المنظّم. الكرتان تحت نقطة التعليق بمقدار $h$. طوق متحرّك على العمود، لم يُرسم، ينقل حركتهما إلى صمّام البخار.}{fig:gov}
+\mean{لا كتلة في الجواب ولا طول ذراع. العمق يقيس السرعة وحدها. وفي عام 1868 درس ماكسويل متى يكون هذا الضبط مستقرًّا \cite{maxwell1868}، وكان بحثه من أوّل أبحاث علم التحكّم.}
+
+\section{ثلاث أفكار، وسجلّ الديون}\label{sec:debts}
+\subsection{ما نريد أن يبقى}
+\begin{enumerate}
+\item قوّة القيد المثاليّ لا تبذل شغلًا في الإزاحة الافتراضيّة. \textbf{معناها:} السلك يحدّد الطريق، ولا يدفع على امتداده.
+\item إذا اخترنا الإحداثيّات المعمّمة اختفت قوى القيود من المعادلات. \textbf{معناها:} لكلّ درجة حرّيّة معادلة، ولا تدخل فيها إلّا القوى التي تعمل على امتدادها.
+\item عند السرعة الحرجة يفقد القاع استقراره ويولد موضعان جديدان. \textbf{معناها:} زيادة صغيرة في السرعة قد تغيّر سلوك النظام كلّه.
+\end{enumerate}
+\subsection{أين نجدها اليوم؟}
+في كلّ آلة لها مفاصل، وفي أجسامنا. في المفاصل قوى كثيرة، ولا نكتب واحدة منها حين نصف الحركة بالزوايا.
+\subsection{سجلّ الديون}
+\begin{center}\small\begin{tabular}{@{}rl@{}}\toprule
+ما استعرناه أو تركناه & متى نسدّده\\\midrule
+لماذا يجوز أن نحذف قوّة القضيب وقوّة المنحدر & سدّدناه (المبرهنة \ref{thm:dal})\\
+كيف نحسب قوّة القيد إذا احتجنا إليها & المحاضرة 5\\
+أين الاحتكاك في معادلتنا & المحاضرة 7\\
+كيف يجد الضوء طريقه & المحاضرة 31\\\bottomrule
+\end{tabular}\end{center}
+\subsection{الأوراق والكتب}
+\cite{dalembert1743}: المبدأ. \cite{maxwell1868}: استقرار المنظّمات. \cite{moisy2003}: طوق الخشب. \cite{fletcher1997,dutta2011}: الخرزة وتحوّلات الطور. ومن الكتب: \cite{goldstein} القسمان 1.3 و1.4، و\cite{taylor} القسمان 7.4 و7.5، و\cite{landau} القسم 38.
+
+\section{المسائل}
+\begin{enumerate}
+\item \textbf{مثاليّ أم لا؟} أيّ هذه القيود مثاليّ؟ (أ) طاولة ملساء ترتفع بسرعة ثابتة وعليها قرص. (ب) طاولة خشنة ينزلق عليها القرص. (ج) حبل لا يتمدّد يمرّ على بكرة ملساء ويحمل جسمين.
+\item \textbf{مرآة من سائل.} خرزة على سلك شكله $z=x^2/2a$ يدور حول محوره الرأسيّ $z$ بسرعة $\Omega$. اكتب $T$ و$U$، ثمّ أوجد السرعة التي تسكن عندها الخرزة في أيّ موضع نضعها فيه. ماذا تقول النتيجة عن سطح ماء في دلو يدور؟
+\item \textbf{قوّة السلك.} استخرج المعادلتين \eqref{eq:N} من قانون نيوتن، ثمّ برهن \eqref{eq:workN}.
+\item \textbf{أرقام.} طوق نصف قطره $0.25\ \mathrm{m}$. (أ) ما سرعته الحرجة على الأرض؟ (ب) وعلى القمر حيث الجاذبيّة سدس جاذبيّتنا؟ (ج) عند أيّ سرعة تكون الخرزة على الأرض عند $60^\circ$؟
+\item \textbf{طوق موازي.} طوق كتلته $m$ ونصف قطره $R$ معلّق من نقطة على حافّته بخيط طويل، ويدور بسرعة $\Omega$. الخيط طويل، فمركز الطوق يبقى على محور الدوران. ميل مستوى الطوق عن الرأسيّ $\theta$. برهن \eqref{eq:moisy}.
+\item \textbf{منظّم ثقيل.} نضيف إلى المنظّم طوقًا كتلته $M$ ينزلق على العمود، ويصله بكلّ كرة قضيب طوله $\ell$ كطول الذراع. كتلة كلّ كرة $m$. أوجد $h$. لماذا يفيد الطوق الثقيل في الآلات السريعة؟
+\item \textbf{بالحاسوب.} الدالّة \en{\texttt{lagrange}} في \en{\texttt{sim/hoop.py}} تحلّ \eqref{eq:bead}. استعملها لتختبر \eqref{eq:root} عند زيادات $0.01$ و$0.0025$ فوق الحرجة. ماذا يحدث للزاوية حين تقلّ الزيادة إلى الربع؟
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}
+\item (أ) مثاليّ: القوّة عموديّة على السطح، والإزاحة الافتراضيّة على السطح وهو ساكن. والشغل الحقيقيّ للطاولة ليس صفرًا. (ب) ليس مثاليًّا بسبب احتكاك الانزلاق. (ج) مثاليّ: الشدّ واحد على الطرفين، وما يرتفعه جسم ينزله الآخر، فمجموع الشغلين الافتراضيّين صفر.
+\item السرعة على السلك مربّعها $\dot x^2(1+x^2/a^2)$:
+\[L=\tfrac12m\dot x^2\left(1+\frac{x^2}{a^2}\right)+\tfrac12m\Omega^2x^2-\frac{mgx^2}{2a}.\]
+في السكون $\partial L/\partial x=m\,(\Omega^2-g/a)\,x=0$. إذا كان $\Omega^2=g/a$ تحقّق ذلك عند كلّ $x$. فسطح الماء الذي يدور بسرعة $\Omega$ قطع مكافئ $z=\Omega^2x^2/2g$، لأنّ كلّ قطرة منه ساكنة على السطح. هكذا تُصنع مرآة تلسكوب من سائل يدور (\en{liquid mirror}).
+\item نأخذ متّجهات الوحدة: $\hat n$ من المركز إلى الخرزة، و$\hat\varphi$ في اتّجاه الدوران. الخرزة في مستوى يدور، وبعدها عن المحور $R\sin\theta$. مركّبة التسارع على $\hat n$ هي $-R\dot\theta^2-\Omega^2R\sin^2\theta$، وعلى $\hat\varphi$ هي $2\Omega R\,\dot\theta\cos\theta$. ومركّبة الوزن على $\hat n$ هي $mg\cos\theta$. فمن \eqref{eq:newton} تخرج \eqref{eq:N}. والقدرة
+\[N_2\,\Omega R\sin\theta=2m\Omega^2R^2\,\dot\theta\sin\theta\cos\theta=\frac{\dd}{\dd t}\left(m\Omega^2R^2\sin^2\theta\right),\]
+أمّا $N_1$ فعموديّة على السرعة. وبحسب نظريّة الشغل والطاقة يساوي شغل $\vec N$ التغيّر في $T+U$.
+\item (أ) $\Omega_c=\sqrt{10/0.25}\approx6.3\ \mathrm{rad/s}$، أي دورة في الثانية تقريبًا. (ب) تقلّ $\sqrt6$ مرّة: $2.6\ \mathrm{rad/s}$. (ج) $\Omega=\sqrt2\,\Omega_c\approx8.9\ \mathrm{rad/s}$.
+\item عزم القصور الذاتيّ للطوق حول الخطّ الرأسيّ المارّ بمركزه $\tfrac12mR^2$ إذا كان رأسيًّا، و$mR^2$ إذا كان أفقيًّا، وفي الميل $\theta$ هو $\tfrac12mR^2(1+\sin^2\theta)$. والمركز تحت نقطة التعليق بمقدار $R\cos\theta$. فيكون
+\[U_\mathrm{eff}=-mgR\cos\theta-\tfrac14mR^2\Omega^2\left(1+\sin^2\theta\right),\qquad \frac{\dd U_\mathrm{eff}}{\dd\theta}=mR\sin\theta\left(g-\tfrac12R\,\Omega^2\cos\theta\right)=0 .\]
+العامل الثاني يعطي \eqref{eq:moisy}. الطوق يحتاج إلى سرعة أكبر من الخرزة $\sqrt2$ مرّة، لأنّ كتلته موزّعة فلا يبتعد عن المحور إلّا جزء منها.
+\item الطوق تحت نقطة التعليق بمقدار $2\ell\cos\theta$. فيكون $U=-2mg\ell\cos\theta-2Mg\ell\cos\theta$، وطاقة الدوران $m\Omega^2\ell^2\sin^2\theta$. في السكون
+\[h=\ell\cos\theta=\left(1+\frac Mm\right)\frac g{\Omega^2}.\]
+في الآلات السريعة يصير $g/\Omega^2$ صغيرًا جدًّا فلا تتحرّك الكرتان إلّا قليلًا. والطوق الثقيل يكبّر $h$ فيعود المنظّم حسّاسًا. هذه فكرة منظّم بورتر (\en{Porter governor}).
+\item
+\begin{english}\begin{lstlisting}
+from hoop import *
+for e in (.01, .0025):
+    a = lagrange((1 + e) * WC, .02, 120., 2e-3, c=4.)[-1, 0]
+    print(e, a, 2 * e ** .5)      # 0.01    0.199  0.2
+                                  # 0.0025  0.0999 0.1
+\end{lstlisting}\end{english}
+تقلّ الزيادة إلى الربع فتقلّ الزاوية إلى النصف فقط. هذه علامة الجذر التربيعيّ في \eqref{eq:root}.
+\end{enumerate}
+
+\section{البرامج}
+\begin{itemize}
+\item \en{\texttt{sim/hoop.py}}: الخرزة بطريقتين: قانون نيوتن مع سلك من نابض شديد، ومعادلة الزاوية. ثمّ مواضع السكون لتسعة عشر طوقًا، وزمن الذبذبة الصغيرة.
+\item \en{\texttt{notes/figs.py}}: الأشكال. الخطوط من المعادلات، والنقاط من المحاكاة.
+\end{itemize}
+قلب البرنامج الأوّل هذه الأسطر. لا زاوية فيها ولا حدّ طاردًا:
+\begin{english}\begin{lstlisting}
+a =  x*np.cos(W*t) + y*np.sin(W*t)         # place in the plane of the hoop
+b = -x*np.sin(W*t) + y*np.cos(W*t)         # distance from that plane
+r = np.hypot(a, z); s = K * (1 - R/r)      # the wire is a stiff spring
+force = (-s*a, -K*b, -s*z - m*G)           # in the plane, out of it, upwards
+\end{lstlisting}\end{english}
+والأمر \en{\texttt{python run\_all.py out}} يعيد كلّ الأرقام والأشكال وهذا الملفّ من البداية.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+طاقة الحركة & \en{kinetic energy} & الخطيب\\
+طاقة الوضع & \en{potential energy} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+شغل & \en{work} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+معادلة أويلر ولاغرانج & \en{Euler-Lagrange equation} & قريب منه: معادلة أويلر-لاغرانج (دمشق، رياضيّات)\\
+مشتقّة & \en{derivative} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+تسارع & \en{acceleration} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+لاغرانجيّ & \en{Lagrangian} & العلم والتكنولوجيا، ج 2\\
+درجات الحرّيّة & \en{degrees of freedom} & ألكسو، فيزياء\\
+الإحداثيّات المعمّمة & \en{generalized coordinates} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+قيد & \en{constraint} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الحدّ الطارد المركزيّ & \en{centrifugal term} & قريب منه: قوة طاردة مركزية (دمشق، فيزياء)\\
+إزاحة افتراضيّة & \en{virtual displacement} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+شغل افتراضيّ & \en{virtual work} & الخطيب\\
+قيد مثاليّ & \en{ideal constraint} & دمشق، فيزياء\\
+مبدأ دالامبير & \en{D'Alembert's principle} & قريب منه: مبدأ دالمبير (العلم والتكنولوجيا، ج 1)\\
+قيد هولونوميّ & \en{holonomic constraint} & دمشق، فيزياء\\
+السرعة الحرجة & \en{critical speed} & الخطيب؛ العلم والتكنولوجيا، ج 1\\
+طاقة الوضع الفعّالة & \en{effective potential energy} & قريب منه: كُمون فعَّال (دمشق، فيزياء)\\
+التفرّع & \en{bifurcation} & من الأبحاث\\
+كسر التناظر التلقائيّ & \en{spontaneous symmetry breaking} & من الأبحاث\\
+نظريّة المجال المتوسّط & \en{mean-field theory} & من الأبحاث\\
+التباطؤ الحرج & \en{critical slowing down} & من الأبحاث\\
+منظّم الطرد المركزيّ & \en{centrifugal governor} & قريب منه: حاكِم طاردي (الخطيب)\\
+رافعة & \en{lever} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+مرآة من سائل & \en{liquid mirror} & من الأبحاث\\
+منظّم بورتر & \en{Porter governor} & من الأبحاث\\
+\end{longtable}\endgroup
+المعاجم: «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{dalembert1743} J. le Rond d'Alembert, \emph{Trait\'e de dynamique}, Paris, David (1743).
+\bibitem{maxwell1868} J. C. Maxwell, \emph{On governors}, \href{https://doi.org/10.1098/rspl.1867.0055}{Proc. R. Soc. Lond. 16, 270 (1868)}.
+\bibitem{moisy2003} F. Moisy, \emph{Supercritical bifurcation of a spinning hoop}, \href{https://doi.org/10.1119/1.1582191}{Am. J. Phys. 71, 999 (2003)}; \href{https://arxiv.org/abs/physics/0211079}{arXiv:physics/0211079}.
+\bibitem{fletcher1997} G. Fletcher, \emph{A mechanical analog of first- and second-order phase transitions}, Am. J. Phys. 65, 74 (1997).
+\bibitem{dutta2011} S. Dutta, S. Ray, \emph{Bead on a rotating circular hoop: a simple yet feature-rich dynamical system}, \href{https://arxiv.org/abs/1112.4697}{arXiv:1112.4697}.
+\bibitem{smg} Science Museum Group, \emph{Rotative steam engine by Boulton and Watt, 1788}, collection of the Science Museum, London.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002).
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976).
+\bibitem{taylor} J. R. Taylor, \emph{Classical Mechanics}, University Science Books (2005).
+\end{thebibliography}\end{english}\endgroup
+\end{document}

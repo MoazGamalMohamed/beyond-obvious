@@ -1,0 +1,107 @@
+1|A bead on a hoop of wire. We turn the hoop slowly, and the bead stays at the bottom.
+2|We go a little faster, then a little more. Nothing happens. Then, at one single speed, it leaves the bottom, and climbs by itself!
+3|Question: who lifted it? The wire is smooth, so its force is always perpendicular to it. It cannot push the bead along itself.
+4|And there is a second puzzle: the hoop was turning from the beginning. So why did the bead not move before that?
+5|And this is not only a toy. In the year seventeen eighty-eight, the year in which Lagrange published his book, James Watt put two turning balls on his steam engine.
+6|If the engine goes faster, the two balls rise, and they narrow the way of the steam. If it slows down, they sink, and the way widens. So the engine controls its own speed.
+9006|The centrifugal governor.
+7|And we have a debt from the last two lectures. We left out the force of the ramp and the force of the rod, and we did not say why that is allowed. Today it is the turn of the wire.
+8|Our way has five steps: we understand what the force of a constraint does, then we prove that leaving it out is allowed,
+9|then we write the equation of the bead, then we look for the places where it rests, then we test the answer with a computer and with a real experiment.
+101|What do we want now? We want to know what the force of a constraint can do, and what it cannot do.
+102|We begin with a ball on a smooth ramp. The force of the ramp is perpendicular to its surface, and the ball moves along the surface.
+103|And work is the force times the distance that we cover in the direction of the force. So the work of the ramp is zero. It changes the direction, and gives no energy.
+104|The hoop is harder, because the wire itself is moving. Question: does the wire give the bead energy?
+105|Yes! The bead goes round with the hoop, and the wire pushes it in the direction of the rotation. And the motor that turns the hoop is what gives this energy.
+106|So how do we leave out a force that does work? The answer is a clever idea: we stop time!
+107|The hoop is now at rest, as in a photograph. And we imagine that the bead has moved a small distance along the wire. This does not happen in reality, and it is called a virtual displacement.
+9107|A virtual displacement.
+108|The wire is at rest, and its force is perpendicular to it. So its work in this displacement is zero, always. And we call it the virtual work.
+9108|Virtual work.
+109|And this is the difference: the real displacement contains the motion of the wire. The virtual one contains only what the wire allows.
+110|And we call a constraint ideal if its virtual work is zero. The smooth wire is ideal, and the rigid rod is ideal. Friction is not, because it acts along the wire.
+9110|An ideal constraint.
+111|And this idea has an old fruit. A lever in balance: a heavy load close to the pivot, and a hand far from it. We imagine that it has tilted a little.
+112|The pivot does not move, so the work of its force is zero. What remains is the work of the hand and the work of the load, and their sum is zero. So the force times its arm is equal on both sides. This is the law of Archimedes!
+113|And we never asked about the force of the pivot. This is at rest. Let us do the same thing in motion.
+201|What do we want now? We want to prove that the Euler-Lagrange equation is correct, without the force of the constraint in it.
+202|We begin with Newton, and with all the forces. The mass times the acceleration equals the force that comes from the potential energy, plus the force of the constraint.
+203|We move what we know to the left. Then the unknown force of the constraint stays alone on the right.
+204|Then we multiply both sides by the virtual displacement, and add over all the balls. The right side becomes zero, because the constraint is ideal. The unknown has disappeared!
+205|And what is left is called d'Alembert's principle. D'Alembert published his idea in seventeen forty-three, and Lagrange gave it this form.
+9205|D'Alembert's principle.
+206|Question: we had an equation for every ball in every direction, and now we have a single sum. Did we lose anything?
+207|We lost one thing: the force of the constraint. But not the motion, because the virtual displacement is free. So we get one equation for every degree of freedom.
+208|We change the coordinate q a little, while time stands still. The ball moves by the derivative of its place with respect to q, times this change.
+209|We put this into the principle. And we remember what we proved in the third lecture: the equation of q is the equations in metres, multiplied by this same derivative, and then added.
+210|So the left side is the Euler-Lagrange equation for the coordinate q, and the right side is zero. And so we have paid the debt!
+211|And the meaning of this: a generalized coordinate asks one question: what happens along the wire? And the force of the wire has no say in this direction.
+212|We try it on the pendulum. If the angle grows a little, the ball moves along its arc. We multiply the weight by this displacement, and out comes the weight times its arm: it is the torque that we found in the last lecture. And the tension does not appear.
+213|And the proof also works with a moving wire, because we stopped time when we displaced the bead.
+214|And we need two conditions: that the constraint is ideal, and that it is an equation between the places, and time may enter it. This kind of constraint is called holonomic.
+9214|A holonomic constraint.
+215|And in the next lecture we see another kind. And now, to the bead.
+301|What do we want now? We want one equation that describes the bead on the turning hoop.
+302|The radius of the hoop is R. Its speed of turning is Omega, and it is constant, because a motor turns it. And the place of the bead is one angle: theta, which we measure from the bottom. So this is one degree of freedom.
+303|Question: the hoop turns too. So why did we not count the angle of its rotation as a second degree of freedom?
+304|Because the motor dictates it. The angle of rotation is Omega times t, and we know it at every moment. So this is a constraint that contains time, and it is allowed in our proof.
+305|The velocity of the bead has two parts at a right angle. The first is along the wire, as in the pendulum: R times theta dot.
+306|And the second comes from the rotation of the hoop. The bead draws a circle around the axis, whose radius is R times the sine of theta. So its speed is Omega times R times the sine of theta.
+307|So the kinetic energy: half the mass times the sum of the two squares. And the potential energy is as in the pendulum: minus m g R, times the cosine of theta.
+308|We put them into the equation. The first side: the mass times R squared, times the acceleration of theta.
+309|And the second side has two terms. Gravity returns the bead to the bottom. And a term with Omega squared pushes it away. It is the centrifugal term that we saw in the last lecture.
+310|We simplify, and take out the sine of theta as a common factor. So the acceleration of theta equals the sine of theta times a bracket: Omega squared times the cosine of theta, minus g over R.
+311|And we test it at once: we stop the hoop. Omega is zero, and what is left is the equation of the pendulum that we know.
+312|Question: where is the mass of the bead?
+313|It has disappeared. So a bead of wood and a bead of lead climb at the same speed.
+314|And now we answer the first puzzle: who lifted it? When the bead is away from the bottom, the wire below it is inclined. So it pushes the bead towards the axis and upwards at the same time.
+315|The horizontal part keeps it on its circle, and the vertical part carries its weight. So the wire is what lifted it, and the energy comes from the motor. And our equation did not need its force. So where does the bead rest?
+401|What do we want now? We want the places where the bead rests on the hoop.
+402|Rest means that the acceleration of theta is zero. And we have two factors whose product is zero. So one of them is zero.
+403|The first: the sine of theta is zero. This is the bottom, or the top. And this answer exists at every speed.
+404|And the second: the cosine of theta equals g, over R times Omega squared.
+405|But a cosine is never more than one. So this answer does not exist, unless Omega is greater than the square root of g over R. And this is the critical speed.
+9405|The critical speed.
+406|Take a hoop with a radius of ten centimetres. The critical speed is ten radians per second, that is one point six turns every second.
+407|And if we go faster until the square of the speed doubles, the cosine becomes one half, and the angle sixty degrees. The faster we turn, the closer it comes to ninety, and it never reaches it. For a part of the push of the wire must stay vertical, to carry the weight.
+408|Question: exactly at the bottom, nothing pushes the bead. So why does it leave it?
+409|Move it a little. Gravity returns it, by an amount proportional to theta. And the centrifugal term pushes it away, by an amount that is also proportional to theta.
+410|The two grow together! So the winner is not decided by the angle, but by the speed alone. Before the critical speed gravity wins, and after it the push outwards wins. This is why the climb was sudden. And this is the answer to the second puzzle.
+411|And we see this in one picture. We gather the two terms into one valley, in which the bead moves. The height of this valley is called the effective potential energy.
+9411|The effective potential energy.
+412|When the hoop turns slowly, the valley has one bottom. We go faster, and the bottom becomes flat. Faster still, and its middle rises, and now it has two bottoms!
+413|And now we draw the angle of rest against the speed. A single line, then a fork with two branches, and between them the old bottom, which is no longer stable. And this is called a bifurcation.
+9413|A bifurcation.
+414|Look at the beginning of the branch. It rises vertically! If the speed is one per cent above the critical one, the bead rises eleven degrees. There is no jump here, but the response is strong.
+415|Question: the two branches are equal, right and left. So which one does the bead choose?
+416|The equation does not prefer either. The smallest shake decides. So the law is symmetric, and the state that we see is not. And this is called spontaneous symmetry breaking.
+9416|Spontaneous symmetry breaking.
+417|And iron does the same thing. When it is hot, its magnetization has no direction. When it cools below a certain temperature, it chooses a direction. And the simplest theory of it draws the same fork. So do we trust our fork?
+501|What do we want now? We want to test the answer twice: with a computer that does not know our equation, and then with a real experiment.
+502|This program knows only Newton's law in space. The wire in it is a very stiff spring, which returns the bead to it. No angles in it, no centrifugal term, and no Lagrangian.
+503|We begin with the motion itself. We let the bead swing for three seconds, without friction. The difference between the program and our equation is less than two thousandths of a radian.
+504|And we added a little friction, so that the bead settles in its place. Then we tried nineteen hoops, each with its own speed.
+505|The points come from Newton, and the line from our equation. The points lie on the fork! And the force of the wire, which we left out, has left no trace.
+506|And did the wire do work? Yes, and the program has calculated it. The energy of the bead grows and shrinks, and all of this change is the work of the wire.
+507|Then we shook the bead about its place of rest. The closer we come to the critical speed, the slower the oscillation. Because the valley becomes flat, and nothing brings it back quickly.
+508|And this slowing down is an early warning: a system that returns to rest more and more slowly may be close to a great change.
+9508|Critical slowing down.
+509|And now the experiment. The French physicist Frédéric Moisy hung a wooden hoop on a thread, and turned the thread. And at a certain speed, the hoop tilts, and rises by itself.
+510|There is no bead here, but the whole hoop rises. And the same method gives the critical speed: two point four turns per second. And he measured two point three. The difference is less than five per cent!
+511|And the two balls of James Watt follow the same equation. So the angle of the arms measures the speed.
+512|And there is something wonderful in them: the depth of the two balls below the point where they hang equals g over Omega squared. No mass in it, and no length of an arm. So the depth is a measure of the speed alone!
+513|And in the year eighteen sixty-eight, Maxwell studied when this control is stable. And his paper was one of the first in the science of control.
+601|This is the whole board. And on it there are three ideas.
+602|First: the force of an ideal constraint does no work in a virtual displacement. Its physical meaning: the wire fixes the way, and does not push along it.
+603|Second: if we choose generalized coordinates, the forces of the constraints disappear from the equations. Its physical meaning: every degree of freedom has an equation, and only the forces that act along it enter.
+604|Third: at the critical speed the bottom loses its stability, and two new places are born. Its physical meaning: a small increase in the speed can change the behaviour of the whole system.
+605|And this idea works in every machine with joints, and in our bodies too. There are many forces in the joints, and we do not write a single one of them, when we describe the motion with angles.
+606|And in the ledger of debts: today we paid the force of the rod and the force of the ramp. Two are left: light, and friction. And we add a third: how do we calculate the force of a constraint, if we need it?
+607|Answer from memory. We take the hoop to the Moon, where gravity is one sixth of ours. Does the bead climb at a greater speed or at a smaller one?
+608|Smaller. The critical speed contains the square root of g. So it is smaller by a factor of about two and a half.
+609|And we put the bead at the top of the hoop. Is there a speed that makes it stable there?
+610|No. At the top gravity pushes it away, and the push outwards does so too. Nothing brings it back.
+611|The papers of today are three: the book of d'Alembert on dynamics, the paper of Maxwell on governors, and the experiment of Moisy.
+612|And now we look at the next lecture. A skier stands on top of a dome of ice. They slide slowly, then faster. And at a certain point, they leave the surface and fly!
+613|At this point the force of the surface becomes zero. So we have to know it. But we left it out today! So how do we get it back?
+614|This is the subject of the fifth lecture. Until we meet again.
