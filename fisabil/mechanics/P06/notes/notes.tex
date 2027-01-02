@@ -1,0 +1,314 @@
+% notes.tex: written solutions of problem session 6 of analytical mechanics (Lectures 14 and 15) (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، مسائل 6}}\fancyhead[L]{\small\textarabic{يوم في مستشفى}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\given}[1]{\par\smallskip\textbf{نعرف:} #1\par}\newcommand{\ask}[1]{\par\smallskip{\color{blue!45!black}\textbf{نريد:} #1}\par}\newcommand{\sol}{\par\smallskip\textbf{الحلّ.} }\newcommand{\test}[1]{\par\smallskip\textbf{الاختبار:} #1\par}\newcommand{\try}[1]{\par\smallskip\textbf{جرّبوا:} #1\par}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries يوم في مستشفى}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، مسائل محلولة 6: عشر مسائل على المحاضرتين 14 و15}\end{center}
+
+\section*{خريطة المسائل}
+في كلّ مسألة نقسم مقدارين من نوع واحد، فيخرج رقم بلا وحدة. نسمّيه \emph{النسبة}. وعندما تعبر النسبة حدّها يتغيّر سلوك الجسم كلّه.
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{2.9cm}>{\raggedleft\arraybackslash}p{6.1cm}>{\raggedleft\arraybackslash}p{5.2cm}@{}}\toprule
+& المسألة & النسبة التي تقرّر & ماذا يبقى معنا\\\midrule
+1 & كيس الإسعاف & ما يُزاد في الهزّة على ما يضيع فيها & ضرب يتكرّر يغلب الاحتكاك\\
+2 & منشار الجبس & مربّع سرعة السقوط على مربّع سرعة النصل & الجسم يهرب من الرجفة\\
+3 & قطرة الدم & حجم الرجفة على بعد الأيون & الخفيف يخرج أوّلًا\\
+4 & حزمة البروتونات & المسافة على ضعف البعد البؤريّ & نجمع ونفرّق، والحصيلة جمع\\
+5 & النبض & مربّع السرعة على مربّع السرعة & نقيس جدارًا لا نلمسه\\
+6 & صورة الجنين & حجم الشيء على طول الموجة & الموجة لا ترى أصغر منها بكثير\\
+7 & الهلام & معاوقة على معاوقة & الصدى من الاختلاف\\
+8 & طبقة البلّورة & سمك الطبقة على طول الموجة & صدى يُسكت صدى\\
+9 & الجدار الهادئ & التردّد على السقف & القسمة المتكرّرة أقوى من الوزن\\
+10 & الأذن & التردّد على سقف المكان & السقف عنوان لكلّ نغمة\\\bottomrule
+\end{tabular}\end{center}
+
+نحتاج من المحاضرة الرابعة عشرة إلى نتيجتين. الأولى: الاهتزاز السريع يضيف إلى طاقة الوضع $U$ متوسّط طاقة حركة الرجفة. نكتب الرجفة $\xi$، والقوسان $\langle\;\rangle$ متوسّط في هزّة واحدة:
+\begin{equation}U_{\rm eff}=U+\big\langle\tfrac12 m\dot\xi^2\big\rangle .\label{eq:ueff}\end{equation}
+والثانية: الرنين البارامتريّ يحدث حين يتغيّر بارامتر في الحركة بضعف تردّدها. ومن المحاضرة الخامسة عشرة نحتاج إلى صفّ كرات متشابهة، كلّ منها مشدودة إلى جارتيها، و$\omega_0^2$ قساوة النابض على كتلة الكرة، و$u_n$ إزاحة الكرة $n$:
+\begin{equation}\ddot u_n=\omega_0^2\,(u_{n+1}-2u_n+u_{n-1}),\qquad \omega=2\omega_0\left|\sin\frac\varphi2\right| ,\label{eq:chain}\end{equation}
+و$\varphi$ خطوة الطور من كرة إلى جارتها. فالسقف $2\omega_0$: لا تمرّ موجة تردّدها الزاويّ أعلى منه. وتسارع الجاذبيّة $g=9.81\ \mathrm{m/s^2}$، و$\omega$ تردّد زاويّ، و$f=\omega/2\pi$ عدد الهزّات في الثانية.
+
+\section{كيس الإسعاف}
+\given{طول الخيط $l=0.25\ \mathrm m$، فتردّد الكيس وحده $f_0=\frac1{2\pi}\sqrt{g/l}=1.0\ \mathrm{Hz}$. ويفقد عُشر سعته في كلّ هزّة. والسقف يعلو ويهبط كما في $a\cos\omega t$ مع $\omega=2\omega_0$.}
+\ask{أصغر $a$ يكبر معها التأرجح.}
+\sol نركب مع السقف. تسارعه $-a\omega^2\cos\omega t$، فالجاذبيّة التي يشعر بها الكيس $g-a\omega^2\cos\omega t$. لزاوية صغيرة $\theta$ (الشكل \ref{fig:bag})
+\begin{equation}\ddot\theta+\omega_0^2\,(1-h\cos2\omega_0t)\,\theta=0,\qquad h=\frac{a\omega^2}{g}=\frac{4a}{l}.\label{eq:bag}\end{equation}
+لا توجد قوّة جانبيّة: إذا كانت $\theta=0$ بقيت صفرًا. لكنّ ميلًا صغيرًا يتغيّر بضرب. نحسب شغل الحدّ الذي فيه $h$. نأخذ $\theta=A\cos(\omega_0t+\alpha)$، وطاقته لكلّ وحدة من $ml^2$ هي $E=\frac12\omega_0^2A^2$. قدرة هذا الحدّ
+\begin{equation}h\,\omega_0^2\cos(2\omega_0t)\;\theta\dot\theta=-\tfrac12h\,\omega_0^3A^2\cos(2\omega_0t)\,\sin(2\omega_0t+2\alpha),\end{equation}
+ومتوسّطها $-\frac14h\omega_0^3A^2\sin2\alpha$. أفضل طور للنموّ $\alpha=-\pi/4$، وإليه تسير الحركة وحدها. فيكون $\dot E/E=\frac12h\omega_0$، والسعة جذر الطاقة:
+\begin{equation}\frac{\dot A}{A}=\frac{h\,\omega_0}{4}\quad\Rightarrow\quad\frac{\Delta A}{A}=\frac{h\,\omega_0}4\cdot\frac{2\pi}{\omega_0}=\frac{2\pi a}{l}\ \text{\textarabic{في كلّ هزّة}}.\label{eq:gain}\end{equation}
+ويأكل الاحتكاك $0.1$. فالحدّ
+\begin{equation}\frac{2\pi a}{l}=0.1\quad\Rightarrow\quad a=\frac{0.1\,l}{2\pi}=4.0\ \mathrm{mm}.\end{equation}
+\fig{.27}{sketch1}{الكيس على خيط طوله $l$، ميله $\theta$. والسقف يعلو ويهبط بالسعة $a$.}{fig:bag}
+\mean{الدفعة في الرنين العاديّ تضيف إلى السعة مقدارًا ثابتًا، فالاحتكاك يوقفها عند سعة ما. وهنا تُضرب السعة في عدد، والاحتكاك يضربها في عدد. فإمّا أن يغلب الأوّل دائمًا وإمّا الثاني. لذلك يوجد حدّ واضح. وهذا هو الرنين البارامتريّ (\en{parametric resonance}). وللخروج منه يكفي أن يتغيّر طول الخيط، فلا يبقى $\omega$ ضعف $\omega_0$.}
+\test{حلّ الحاسوب معادلة البندول كاملة لتسع وأربعين قيمة للسعة $a$. بدأ التأرجح بين $3.8$ و$4.0\ \mathrm{mm}$.}
+\try{كيس يفقد خُمس سعته في كلّ هزّة. الجواب: $a=8\ \mathrm{mm}$.}
+
+\section{منشار الجبس}
+\given{نصل يهتزّ أفقيًّا $a\cos\omega t$، بتردّد $200\ \mathrm{Hz}$، وأعلى سرعة له $v=a\omega=2\ \mathrm{m/s}$. وبندول طوله $l=10\ \mathrm{cm}$ معلّق به (الشكل \ref{fig:sawsk}).}
+\ask{الزاوية $\theta$ التي يقف عندها.}
+\sol الميل البطيء $\theta$ نقيسه من الأسفل، والرجفة السريعة $\xi$ في الزاوية. الكرة ثقيلة فلا تلحق بالنصل. فإذا تحرّك النصل مسافة $s$ تغيّرت الزاوية بمقدار $\xi=-(s/l)\cos\theta$: المركّبة العموديّة على الخيط وحدها تدير الخيط. وطاقة حركة الرجفة في الزاوية $\frac12ml^2\dot\xi^2$، ومتوسّط $\sin^2\omega t$ نصف. فمن \eqref{eq:ueff}
+\begin{equation}U_{\rm eff}(\theta)=-mgl\cos\theta+\tfrac14m\,v^2\cos^2\theta .\label{eq:saw}\end{equation}
+الحدّ الأوّل يريد الأسفل، والثاني يريد الأفق لأنّه لا رجفة هناك. وعند القاع المشتقّة صفر:
+\begin{equation}mgl\sin\theta-\tfrac12mv^2\sin\theta\cos\theta=0\quad\Rightarrow\quad\cos\theta=\frac{2gl}{v^2}.\label{eq:cos}\end{equation}
+والمشتقّة الثانية هناك $\frac12mv^2\sin^2\theta$ موجبة، فهو قاع حقيقيّ. والحلّ الآخر $\theta=0$ قاع ما دام $v^2<2gl$ فقط. وبأعدادنا $\cos\theta=1.96/4=0.49$، أي نحو $60^\circ$.
+\fig{.24}{sketch2}{النصل يهتزّ يمينًا ويسارًا، والبندول يقف مائلًا بالزاوية $\theta$.}{fig:sawsk}
+\fig{.52}{saw}{الزاوية مع أعلى سرعة للنصل. الخطّ من \eqref{eq:cos}، والنقاط من قانون نيوتن. ويبدأ الميل عند $v=\sqrt{2gl}=1.4\ \mathrm{m/s}$.}{fig:saw}
+\mean{$2gl$ مربّع سرعة حجر سقط من ارتفاع $l$. فالنسبة هي السقوط أمام النصل. وفوق الواحد لا توجد زاوية، فيبقى البندول متدلّيًا. وعند الواحد ينقسم القاع الواحد إلى قاعين، يمينًا ويسارًا. هذا هو التفرّع الذي رأيناه في الخرزة على الطوق في المحاضرة الرابعة.}
+\test{حلّ الحاسوب حركة البندول مع كلّ هزّة من هزّات النصل، لعشر سرعات. عند $2\ \mathrm{m/s}$ وقف عند $61^\circ$ (الشكل \ref{fig:saw}).}
+\try{ما سرعة النصل التي توقف البندول عند $80^\circ$؟ الجواب: $v=\sqrt{2gl/\cos80^\circ}=3.4\ \mathrm{m/s}$.}
+
+\section{قطرة الدم}
+\given{أيون الفينيل ألانين كتلته $166$ وحدة كتل ذرّيّة، وأيون التيروزين $182$. وشحنة كلّ منهما $e=1.60\times10^{-19}\ \mathrm C$. والقضبان على بعد $r_0=5\ \mathrm{mm}$ من الوسط (الشكل \ref{fig:rods})، والجهد بينها $V_0\cos\omega t$ بتردّد مليون هزّة في الثانية.}
+\ask{الجهد الذي يخرج عنده كلّ أيون.}
+\sol قضيبان متقابلان على $+\frac12V_0\cos\omega t$، والآخران على عكسه. فالقوّة في الوسط سرج: تعيد الأيون على محور وتبعده على الآخر، ثمّ تنقلب. على المحور $x$
+\begin{equation}m\ddot x=-\frac{eV_0}{r_0^2}\,x\cos\omega t .\label{eq:ion}\end{equation}
+في هزّة واحدة لا يكاد مكان الأيون البطيء يتغيّر. فالرجفة $\xi=\frac{eV_0}{m\omega^2r_0^2}\,x\cos\omega t$، وحجمها أمام بعد الأيون:
+\begin{equation}\rho=\frac{|\xi|_{\max}}{x}=\frac{eV_0}{m\,\omega^2r_0^2}.\label{eq:rho}\end{equation}
+هذه هي النسبة التي تقرّر. ومن \eqref{eq:ueff} متوسّط طاقة الرجفة $\frac14m\omega^2\rho^2x^2$: وعاء يمسك الأيون، فيتأرجح فيه ببطء بالتردّد الزاويّ $\Omega_s=\rho\,\omega/\sqrt2$. ومع زيادة الجهد يسرع هذا التأرجح. وحين يبلغ نصف تردّد الجهد يصير الجهد على ضعف تردّد الحركة: وهو الرنين البارامتريّ في المسألة الأولى! والفصل بين السريع والبطيء تقريب يضعف هناك. والحلّ الدقيق لمعادلة ماثيو يعطي الحدّ
+\begin{equation}\rho_{\max}=0.454 .\end{equation}
+فالجهد عند الخروج
+\begin{equation}V_0=0.454\,\frac{m\,\omega^2r_0^2}{e}\;\propto\;m .\label{eq:V}\end{equation}
+للفينيل ألانين $771$ فولت، وللتيروزين $845$.
+\fig{.25}{sketch3}{القضبان الأربعة من الأمام في لحظة واحدة. بعد نصف هزّة تنقلب الإشارات. و$r_0$ بعد القضيب عن الوسط.}{fig:rods}
+\fig{.52}{ions}{عدد الأيونات التي تخرج والجهد يرتفع. الخطّ المتقطّع: جهد الخفيف مضروبًا في نسبة الكتلتين.}{fig:ions}
+\mean{الكتلة في المقام لأنّ الثقيل قصوره أكبر، فيرجف أقلّ. والحدّ $0.454$ لا يعرف الكتلة ولا الشحنة، لذلك يصير الجهد ميزانًا. وهذا الجهاز نوع من مطياف الكتلة (\en{mass spectrometer}) \cite{paul1990}. وفي كثير من الأجهزة يضاف جهد ثابت أيضًا، فيمرّ أيون واحد في كلّ مرّة. والفكرة واحدة.}
+\test{أطلقنا $500$ أيون وتركنا الجهد يرتفع. خرجت عند $771$ و$845$ فولت، والنسبة $1.097$ ونسبة الكتلتين $1.096$ (الشكل \ref{fig:ions}). والنسبة $\rho$ عند الخروج $0.453$.}
+\try{نضاعف تردّد الجهد. ماذا يحدث لجهد الخروج؟ الجواب: يصير أربعة أضعاف.}
+
+\section{حزمة البروتونات}
+\given{عدسات مغناطيسيّة تجمع، بعدها البؤريّ $f$، وعدسات تفرّق، بعدها $-f$، بالتناوب. والمسافة بين كلّ عدسة وجارتها $L=2\ \mathrm m$.}
+\ask{أقصر $f$ تبقى معه الحزمة، وأفضل $f$.}
+\sol نكتب $x_n$ لبعد الشعاع عن الوسط عند العدسة الجامعة $n$، و$y_n$ عند المفرّقة بعدها (الشكل \ref{fig:lens}). بين العدستين يسير الشعاع مستقيمًا. والعدسة الرقيقة تغيّر ميله بمقدار $-x/f$ أو $+y/f$:
+\begin{equation}\frac{y_n-x_n}L-\frac{x_n-y_{n-1}}L=-\frac{x_n}f,\qquad\frac{x_{n+1}-y_n}L-\frac{y_n-x_n}L=+\frac{y_n}f .\end{equation}
+أي $y_n+y_{n-1}=(2-\frac Lf)x_n$ و$x_{n+1}+x_n=(2+\frac Lf)y_n$. نجمع الثانية مع أختها السابقة، ونعوّض الأولى:
+\begin{equation}x_{n+1}+2x_n+x_{n-1}=\Big(4-\frac{L^2}{f^2}\Big)x_n\quad\Rightarrow\quad x_{n+1}-2x_n+x_{n-1}=-\frac{L^2}{f^2}\,x_n .\label{eq:lens}\end{equation}
+قارنوا هذا مع \eqref{eq:chain}: هي معادلة الكرات نفسها، و$L/f$ مكان $\omega/\omega_0$. فالحلّ نفسه، $x_n=A\cos(n\mu)$:
+\begin{equation}\sin\frac\mu2=\frac L{2f}\equiv s .\label{eq:mu}\end{equation}
+والسقف $s=1$ يعطي $f_{\min}=L/2=1\ \mathrm m$.
+
+\textbf{أضيق حزمة.} ميل الشعاع في وسط العدسة الجامعة متوسّط ميليه قبلها وبعدها:
+\begin{equation}p_n=\frac{y_n-y_{n-1}}{2L}=\frac{x_{n+1}-x_{n-1}}{2L(2+2s)}=-\frac{A\sin\mu}{2L(1+s)}\,\sin n\mu .\end{equation}
+فسعة البعد على سعة الميل
+\begin{equation}\beta=\frac{2L(1+s)}{\sin\mu}=\frac Ls\sqrt{\frac{1+s}{1-s}} .\label{eq:beta}\end{equation}
+وحاصل ضرب السعتين لا يتغيّر في الطريق: هو مساحة الحزمة في مستوي البعد والميل. فمربّع العرض يتناسب مع $\beta$. ونجعل $\beta$ أصغر ما يمكن:
+\begin{equation}-\frac1s+\frac1{1-s^2}=0\quad\Rightarrow\quad s^2+s=1\quad\Rightarrow\quad s=\frac{\sqrt5-1}2=0.62 ,\label{eq:gold}\end{equation}
+وهو مقلوب النسبة الذهبيّة $1.62$. فأفضل بعد بؤريّ $f=L/2s=1.6\ \mathrm m$.
+\fig{.62}{sketch4}{شعاع واحد بين العدسات. الزرقاء تجمع، والبرتقاليّة تفرّق. والأبعاد العموديّة مكبّرة.}{fig:lens}
+\fig{.5}{beam}{\en{a)} الخطوة $\mu$ من زوج إلى زوج. \en{b)} مربّع عرض الحزمة، بوحدة $L$. الخطوط من \eqref{eq:mu} و\eqref{eq:beta}، والنقاط أشعة تابعناها عدسة عدسة. والخطّ المتقطّع هو الحدّ.}{fig:beam}
+\mean{لماذا تكون حصيلة الجمع والتفريق جمعًا؟ لأنّ الشعاع أبعد عن الوسط عند العدسة الجامعة، فتكسره أكثر ممّا تكسره المفرّقة. وهذا هو التركيز القويّ (\en{strong focusing}) \cite{courant1958}. وفوق السقف تكسره العدسة حتّى يعبر الوسط ويصل أبعد ممّا كان، فيكبر بعده كلّ مرّة. وفي المحور الآخر تتبادل العدستان الدور، والحدّ واحد.}
+\test{تابعنا الأشعة عبر $800$ عدسة. عند $s=0.99$ بقيت الحزمة، وعند $s=1.01$ ضاعت. والخطوة $\mu$ على \eqref{eq:mu} (الشكل \ref{fig:beam}\en{a})، وأضيق حزمة عند $s=0.618$ (الشكل \ref{fig:beam}\en{b}).}
+\try{نضع العدسات على بعد متر واحد. ما أقصر بعد بؤريّ؟ الجواب: نصف متر.}
+
+\section{النبض}
+\given{سرعة موجة النبض $6.2\ \mathrm{m/s}$ عند من هم دون الثلاثين، و$10.9\ \mathrm{m/s}$ بعد السبعين \cite{pwv2010}.}
+\ask{كم مرّة زادت قساوة جدار الشريان؟}
+\sol الشريان أنبوب نصف قطره $R$، وسمك جداره $d$، ومرونته $Y_w$، وفيه دم كثافته $\rho_0$. ليكن $u(z,t)$ إزاحة الدم على طول الشريان. الدم لا ينضغط، فإذا تجمّع اتّسع الشريان. حجم القطعة ثابت: $\pi(R+\Delta R)^2\,(1+\partial u/\partial z)=\pi R^2$. وللتغيّرات الصغيرة
+\begin{equation}\frac{\Delta R}R=-\tfrac12\,\frac{\partial u}{\partial z} .\end{equation}
+طاقة الحركة في المتر $\frac12\rho_0\pi R^2\dot u^2$. وطاقة الوضع في الجدار: نصف المرونة في مربّع التمدّد النسبيّ، في حجم الجدار للمتر $2\pi Rd$. فكثافة اللاغرانجيّ
+\begin{equation}\mathcal L=\tfrac12\,\rho_0\pi R^2\left(\frac{\partial u}{\partial t}\right)^2-\tfrac12\,Y_w\,2\pi Rd\cdot\tfrac14\left(\frac{\partial u}{\partial z}\right)^2 .\end{equation}
+وهي كثافة المحاضرة الخامسة عشرة، فمعادلتها معادلة الموجة، ومربّع السرعة عامل المرونة على كتلة المتر:
+\begin{equation}c^2=\frac{Y_w\,d}{2\rho_0R}\quad\Rightarrow\quad\frac{Y_w'}{Y_w}=\left(\frac{10.9}{6.2}\right)^2=3.1 .\label{eq:mk}\end{equation}
+\fig{.52}{pulse}{الضغط في مكانين من الشريان الأبهر في الحاسوب. في الجدار الأقسى تصل الموجة أبكر.}{fig:pulse}
+\mean{المعادلة \eqref{eq:mk} تسمّى معادلة موينز وكورتيفيغ (\en{Moens--Korteweg equation}). الكتلة للدم والنابض للجدار، كما كانت الكتلة للكرة والنابض لما بين الكرات. والذي يسافر هو الاتّساع، لا الدم: الدم نفسه يسير أبطأ كثيرًا. وافترضنا هنا أنّ $R$ و$d$ لم يتغيّرا. والشريان الحقيقيّ يتّسع قليلًا ويزداد سمكه مع العمر، فالعدد $3$ تقدير للقساوة وحدها.}
+\test{قسمنا الدم إلى $600$ شريحة يحفظ كلّ منها حجمه، في جدار مرن. ضربنا $Y_w$ في $3.1$، فارتفعت السرعة من $6.2$ إلى $11.0\ \mathrm{m/s}$ (الشكل \ref{fig:pulse}).}
+\try{يصل النبض إلى مكانين بينهما نصف متر بفارق $0.06\ \mathrm s$. الجواب: $c=8.3\ \mathrm{m/s}$.}
+
+\section{صورة الجنين}
+\given{سرعة الصوت في الجسم $c=1540\ \mathrm{m/s}$. والصدى يعود بعد $1.3\times10^{-4}\ \mathrm s$.}
+\ask{العمق، وأصغر شيء نراه بتردّد $4\ \mathrm{MHz}$.}
+\sol الصوت يقطع العمق $z$ مرّتين:
+\begin{equation}z=\tfrac12ct=10\ \mathrm{cm},\qquad\lambda=\frac cf=0.4\ \mathrm{mm}.\label{eq:echo}\end{equation}
+سطحان بينهما $D$ يعود صداهما بفارق زمن $2D/c$. والنقرة التي فيها $N$ هزّات طولها $N/f$. فينفصل الصديان إذا كان
+\begin{equation}\frac{2D}c\gtrsim\frac Nf\quad\Rightarrow\quad\frac D\lambda\gtrsim\frac N2 .\end{equation}
+ولأقصر نقرة، نحو هزّة واحدة، يكون الحدّ نصف موجة تقريبًا.
+\mean{النقرة القصيرة تفصل أكثر، والتردّد الأعلى يجعل الهزّة نفسها أقصر. لكنّ الجسم يمتصّ الصوت السريع أكثر. فللجلد نستعمل نحو $20\ \mathrm{MHz}$، وللجنين بضعة ملايين هزّة في الثانية.}
+\test{غشاءان بينهما $0.3\ \mathrm{mm}$. عند $2\ \mathrm{MHz}$، و$\lambda=0.77\ \mathrm{mm}$، عاد صدى واحد. وعند $10\ \mathrm{MHz}$، و$\lambda=0.15\ \mathrm{mm}$، عاد صديان بينهما المسافة الصحيحة.}
+\try{صدى يعود بعد $2.6\times10^{-5}\ \mathrm s$. الجواب: العمق $2\ \mathrm{cm}$.}
+
+\section{الهلام}
+\given{كثافة الهواء $1.2\ \mathrm{kg/m^3}$ وسرعة الصوت فيه $343\ \mathrm{m/s}$. وللجسم نحو $1060\ \mathrm{kg/m^3}$ و$1540\ \mathrm{m/s}$.}
+\ask{حصّة الطاقة التي تعبر من الجسم إلى الهواء.}
+\sol في موجة تسير إلى اليمين، الضغط يتناسب مع سرعة المادّة: $p=Zv$، و
+\begin{equation}Z=\rho_0c\label{eq:Z}\end{equation}
+هي المعاوقة الصوتيّة (\en{acoustic impedance}). وفي موجة تسير إلى اليسار $p=-Zv$. عند الوصلة (الشكل \ref{fig:joint}) موجة قادمة سرعة مادّتها $v_i$، وراجعة $v_r$، وعابرة $v_t$. والشرطان: الجانبان يتحرّكان معًا، والقوّة واحدة:
+\begin{equation}v_i+v_r=v_t,\qquad Z_1(v_i-v_r)=Z_2v_t .\end{equation}
+نحذف $v_t$:
+\begin{equation}\frac{v_r}{v_i}=\frac{Z_1-Z_2}{Z_1+Z_2},\qquad R=\left(\frac{Z_1-Z_2}{Z_1+Z_2}\right)^2,\qquad1-R=\frac{4Z_1Z_2}{(Z_1+Z_2)^2}.\label{eq:R}\end{equation}
+$R$ حصّة الطاقة الراجعة، لأنّ الطاقة $\frac12Z v^2$ في الثانية لكلّ متر مربّع، وهي في المادّة الأولى نفسها. وللجسم والهواء $Z_1/Z_2=4.0\times10^3$، فيعبر $4Z_2/Z_1=10^{-3}$.
+\fig{.46}{sketch5}{وصلة بين مادّتين. الموجة القادمة $v_i$ تصير عابرة $v_t$ وراجعة $v_r$.}{fig:joint}
+\fig{.52}{gel}{حصّة الطاقة الراجعة مع نسبة المعاوقتين. والمنحنى لا يتغيّر إذا تبادلت المادّتان المكان.}{fig:gel}
+\mean{الصدى لا يأتي من الصلابة ولا من الثقل، بل من الاختلاف. وإذا تبادلت المادّتان المكان لم تتغيّر $R$ في \eqref{eq:R}، لأنّها مربّع. لكنّ إشارة $v_r$ تتغيّر: من الخفيف إلى الثقيل ($Z_2>Z_1$) تعود الحركة مقلوبة، كموجة في حبل مربوط بجدار.}
+\test{صفّان من الشرائح متّصلان، وتسع نسب من $1/400$ إلى $400$. الحصّة الراجعة على \eqref{eq:R} إلى أقلّ من $0.01$ (الشكل \ref{fig:gel}).}
+\try{ما $R$ بين الماء $Z=1.5$ والعظم $Z=7.5$ بالوحدة نفسها؟ الجواب: $(6/9)^2=0.44$.}
+
+\section{طبقة البلّورة}
+\given{بالوحدة $10^6\ \mathrm{kg/(m^2s)}$: معاوقة البلّورة $Z_1=30$، ومعاوقة الجسم $Z_2=1.6$. من دون طبقة $R=0.81$.}
+\ask{طبقة بينهما تُلغي الصدى.}
+\sol سمك الطبقة $d$ ومعاوقتها $Z$ (الشكل \ref{fig:layer}). من كلّ سطح صدى. والصديان الأوّلان متساويان إذا تساوت النسبتان:
+\begin{equation}\frac{Z_1}Z=\frac Z{Z_2}\quad\Rightarrow\quad Z=\sqrt{Z_1Z_2}=6.9 .\label{eq:sqrt}\end{equation}
+ويعودان متعاكسين إذا زاد طريق الثاني نصف موجة: $2d=\lambda/2$، أي $d=\lambda/4$، و$\lambda$ طول الموجة في الطبقة. لكنّ الصوت يرتدّ داخل الطبقة مرّات كثيرة، فهل يكفي صديان؟ نحسبها كلّها معًا. في الطبقة موجتان سعتاهما $a$ و$b$. عند السطح الأوّل السرعة $a+b$ والضغط $Z(a-b)$. وبعد ربع موجة يتغيّر طور الأولى بمقدار $-90^\circ$ وطور الثانية $+90^\circ$، فتصير السرعة $-\ii(a-b)$ والضغط $-\ii Z(a+b)$. والجسم يفرض عند السطح الثاني أن يكون الضغط على السرعة $Z_2$:
+\begin{equation}Z\,\frac{a+b}{a-b}=Z_2\quad\Rightarrow\quad\text{\textarabic{الضغط على السرعة عند البلّورة}}=Z\,\frac{a-b}{a+b}=\frac{Z^2}{Z_2}.\label{eq:quarter}\end{equation}
+فالطبقة والجسم معًا يظهران للبلّورة مادّة واحدة معاوقتها $Z^2/Z_2$. وإذا كانت $Z^2=Z_1Z_2$ فهي $Z_1$ نفسها: لا اختلاف، فلا صدى، والحساب دقيق.
+\fig{.46}{sketch6}{الطبقة بين البلّورة والجسم. الصدى $1$ من السطح الأوّل، والصدى $2$ من الثاني، ويتأخّر نصف موجة.}{fig:layer}
+\fig{.52}{coat}{الحصّة الراجعة مع التردّد. و$f_{1/4}$ التردّد الذي يكون عنده سمك الطبقة ربع موجة. والخطّ المنقّط من الحساب الكامل للطبقة.}{fig:coat}
+\mean{الطاقة محفوظة. إذا ألغى الصديان أحدهما الآخر، كبرت الموجة العابرة حتّى تحمل الطاقة كلّها. وهذه طبقة ربع الموجة (\en{quarter-wave layer}). وعلى زجاج النظّارات طبقة مثلها للضوء. ولذلك تمنع الانعكاس تمامًا عند لون واحد، وتضعفه عند الألوان القريبة منه.}
+\test{نبضة قصيرة فيها تردّدات كثيرة. من دون طبقة $R=0.81$. ومعها $R=4\times10^{-4}$ عند $f_{1/4}$. وبمعاوقة أخرى، $Z=3$، لا ينزل الخطّ إلى الصفر (الشكل \ref{fig:coat}).}
+\try{زجاج معامل انكساره $1.5$ في الهواء. المعاوقة للضوء تتناسب مع مقلوب معامل الانكسار. الجواب: معامل الطبقة $\sqrt{1.5}=1.22$.}
+
+\section{الجدار الهادئ}
+\given{ألواح ثقيلة بينها مطّاط. سقف الصفّ $2\omega_0/2\pi=400\ \mathrm{Hz}$، والضجيج عند $500\ \mathrm{Hz}$.}
+\ask{كم لوحًا يجعل الاهتزاز أصغر ألف مرّة؟}
+\sol النسبة $\omega/2\omega_0=5/4$ أكبر من واحد، فلا موجة. نجرّب حلًّا يعاكس فيه كلّ لوح جاره ويضعف بنسبة ثابتة: $u_{n+1}=-s\,u_n$ مع $0<s<1$. نعوّض في \eqref{eq:chain}:
+\begin{equation}-\omega^2=\omega_0^2\Big(-s-2-\frac1s\Big)\quad\Rightarrow\quad s+\frac1s=4\left(\frac\omega{2\omega_0}\right)^2-2=\frac{17}4\quad\Rightarrow\quad s=\frac14 .\label{eq:wall}\end{equation}
+والحلّ الآخر $s=4$ يكبر بلا نهاية، فلا يصلح. وبعد خمسة ألواح $4^{-5}=1/1024$.
+
+\textbf{ولو جمعناها في لوح واحد؟} كتلته $5m$ على مطّاط واحد، أوّله يتحرّك $u_0$: $-\omega^2\,5m\,u=-m\omega_0^2(u-u_0)$، أي
+\begin{equation}\frac u{u_0}=\frac1{1-5\,\omega^2/\omega_0^2}=-\frac1{30}.\label{eq:oneplate}\end{equation}
+\fig{.52}{wall}{اهتزاز الألواح، بمقياس لوغاريتميّ. فوق السقف تنزل النقاط على الخطّ $4^{-n}$. وتحت السقف يعبر الاهتزاز. والمعيّن: الكتلة كلّها في لوح واحد.}{fig:wall}
+\mean{في اللوح الواحد تدخل الكتلة مرّة واحدة في المقام. وفي الصفّ نقسم عند كلّ لوح، فيكون الضعف أسّيًّا. وهذا هو معنى «الفجوة» في المحاضرة الخامسة عشرة. ولا يعمل هذا إلّا فوق السقف: عند $200\ \mathrm{Hz}$ يعبر الاهتزاز. ولإيقافه نُنزل السقف $2\omega_0=2\sqrt{k/m}$ بألواح أثقل أو بمطّاط ألين.}
+\test{صفّ من $60$ لوحًا هززنا أوّله: $0.25$ و$0.063$ و$0.016$ و$3.9\times10^{-3}$ و$9.8\times10^{-4}$ (الشكل \ref{fig:wall}). واللوح الواحد $1/30$. وإذا انتهى الجدار عند اللوح الخامس، تغيّر طرف الصفّ فقط، فيخرج $4^{-5}\times\frac34$: أهدأ قليلًا.}
+\try{الضجيج عند ضعف السقف. الجواب: $s+1/s=14$، فتكون $s=0.072$، ويكفي ثلاثة ألواح لأكثر من ألف.}
+
+\section{الأذن}
+\given{القوقعة (\en{cochlea}) قناة طولها $35\ \mathrm{mm}$ فيها سائل، وعلى طولها شريط مرن. ولكلّ مكان $x$ من الشريط تردّده $f_0(x)=\omega_0(x)/2\pi$. وفي أذن الإنسان \cite{greenwood1990}
+\begin{equation}f_0(x)=165\ \mathrm{Hz}\,\big(10^{\,2.1\,(1-x/35\,\mathrm{mm})}-0.88\big).\label{eq:green}\end{equation}
+فهو نحو $2\times10^4\ \mathrm{Hz}$ عند المدخل و$20$ عند النهاية.}
+\ask{أين تقف النغمة $f$، ولماذا يعود صدى الرفيع أوّلًا؟}
+\sol ضغط السائل $p(x,t)$ يدفع الشريط، والشريط حين يتحرّك يدفع السائل إلى الجانبين. لكلّ متر مربّع من الشريط كتلة $\sigma$، وإزاحته $w$:
+\begin{equation}\sigma\big(\ddot w+\omega_0^2(x)\,w\big)=-p,\qquad\frac{\partial^2p}{\partial x^2}=-\frac{2\rho_0}H\,\ddot w ,\label{eq:coch}\end{equation}
+و$H$ ارتفاع القناة، و$\rho_0$ كثافة السائل. لنغمة $\omega$ نحذف $w$، فنجد موجة عدد طورها في المتر $q$:
+\begin{equation}q^2=\frac{G\,\omega^2}{\omega_0^2(x)-\omega^2},\qquad G=\frac{2\rho_0}{\sigma H}.\label{eq:q}\end{equation}
+ما دام $\omega_0(x)>\omega$ توجد موجة. وكلّما تقدّمت نزل $\omega_0(x)$. وسرعة المجموعة
+\begin{equation}v_g=\frac{\dd\omega}{\dd q}=\frac{(\omega_0^2-\omega^2)^{3/2}}{\sqrt G\,\omega_0^2}\ \longrightarrow\ 0\quad\text{\textarabic{عند}}\quad\omega_0(x)=\omega .\label{eq:vg}\end{equation}
+هناك تقف النبضة، وتتجمّع طاقتها، ويأكلها الاحتكاك. وبعد هذا المكان $q^2<0$، فلا موجة. ومن \eqref{eq:green} مكان $1000\ \mathrm{Hz}$ هو $x=21\ \mathrm{mm}$. وللتردّدات العالية، حيث يُهمل $0.88$، ضعف التردّد يقرّب المكان من المدخل بمقدار
+\begin{equation}\Delta x=35\ \mathrm{mm}\times\frac{\log_{10}2}{2.1}=5\ \mathrm{mm}.\end{equation}
+\fig{.6}{sketch7}{القوقعة ممدودة. الشريط قاس عند المدخل وليّن في النهاية. والموجة تقف حيث $\omega_0(x)=\omega$.}{fig:cochsk}
+\fig{.54}{ear}{سعة الشريط لستّ نغمات في الحاسوب. كلّ نغمة في مكانها، والرفيعة أقرب إلى المدخل.}{fig:ear}
+\mean{السقف هنا ليس واحدًا، بل ينزل على طول الطريق. لذلك تقف كلّ نغمة في مكان، ويصير التردّد عنوانًا يقرأه العصب. وفي الشريط خلايا تتحرّك مع الموجة فتقوّيها، ويرجع جزء منها ويخرج من الأذن: هذا الانبعاث الصوتيّ من الأذن (\en{otoacoustic emission}) \cite{kemp1978}. ومكان النغمة الرفيعة قريب، فتعود أوّلًا: نحو $5$ أجزاء من الألف من الثانية عند $4000\ \mathrm{Hz}$، ونحو $11$ عند $1000$ \cite{shera2002}.}
+\test{قسمنا الشريط إلى $3500$ شريحة. أماكن القمم $28.7$ و$25.1$ و$21.0$ و$16.4$ و$11.6$ و$6.7\ \mathrm{mm}$ للنغمات من $250$ إلى $8000\ \mathrm{Hz}$، وهي أماكن \eqref{eq:green} إلى $0.1\ \mathrm{mm}$ (الشكل \ref{fig:ear}). ويتأخّر الشريط عند $1000\ \mathrm{Hz}$ أربعة أضعاف تأخّره عند $4000$.}
+\textbf{حدود النموذج:} هذا أبسط نموذج للقوقعة: بعد واحد، واحتكاك صغير ثابت، وبلا الخلايا التي تقوّي الموجة. فهو يعطي المكان وترتيب العودة. أمّا شكل القمّة والزمن الدقيق فيحتاجان إلى أكثر من هذا: في القياس ينزل الزمن مع التردّد أبطأ ممّا في النموذج.
+\try{أين تقف نغمة $4000\ \mathrm{Hz}$؟ الجواب: أقرب بخطوتين، نحو $11.7\ \mathrm{mm}$.}
+
+\section*{تمارين قصيرة مع أجوبتها}
+\begin{enumerate}
+\item كيس خيطه نصف متر ويفقد عُشر سعته. ما حدّ السعة $a$؟ \emph{الجواب:} $8\ \mathrm{mm}$.
+\item نصل سرعته $1.5\ \mathrm{m/s}$ وبندول طوله $10\ \mathrm{cm}$. ما الزاوية؟ \emph{الجواب:} $\cos\theta=0.87$، أي $29^\circ$.
+\item أيون كتلته $83$ في جهاز المسألة الثالثة. متى يخرج؟ \emph{الجواب:} عند نصف جهد الفينيل ألانين، $385$ فولت.
+\item $L=3\ \mathrm m$ و$f=3\ \mathrm m$. ما خطوة الطور؟ \emph{الجواب:} $\sin(\mu/2)=\frac12$، فتكون $\mu=60^\circ$.
+\item جدار الشريان صار أسمك مرّتين ولم يتغيّر غيره. \emph{الجواب:} السرعة أكبر $\sqrt2$ مرّة.
+\item ما طول موجة $20\ \mathrm{MHz}$ في الجسم؟ \emph{الجواب:} $0.08\ \mathrm{mm}$.
+\item $Z_2=3Z_1$. ما حصّة الطاقة العابرة؟ \emph{الجواب:} $3/4$.
+\item سمك الطبقة نصف موجة بدل الربع. ماذا يحدث؟ \emph{الجواب:} كأنّها غير موجودة، $R=0.81$.
+\item عند أيّ نسبة $\omega/2\omega_0$ يكون $s=\frac12$؟ \emph{الجواب:} $\sqrt{4.5/4}=1.06$.
+\item نغمتان، الثانية ثمانية أضعاف الأولى. كم بين مكانيهما؟ \emph{الجواب:} ثلاث خطوات، نحو $15\ \mathrm{mm}$.
+\end{enumerate}
+
+\section*{حسابنا وحساب الحاسوب}
+\begin{center}\small\begin{tabular}{@{}rllll@{}}\toprule & & الصيغة & حسابنا & البرنامج\\\midrule
+1 & حدّ حركة السقف & $0.1\,l/2\pi$ & $4.0\ \mathrm{mm}$ & $3.8$ إلى $4.0\ \mathrm{mm}$\\
+2 & زاوية البندول & $\cos\theta=2gl/v^2$ & $60.6^\circ$ & $60.6^\circ$\\
+3 & نسبة الجهدين & $m_2/m_1$ & $1.096$ & $1.097$\\
+4 & أفضل $L/2f$ & $(\sqrt5-1)/2$ & $0.618$ & $0.618$\\
+5 & سرعة النبض في الجدار الأقسى & $\sqrt{Y_wd/2\rho_0R}$ & $10.9\ \mathrm{m/s}$ & $11.0\ \mathrm{m/s}$\\
+6 & المسافة بين الغشاءين & $ct/2$ & $0.30\ \mathrm{mm}$ & $0.30\ \mathrm{mm}$\\
+7 & $R$ عند $Z_2/Z_1=5$ & المعادلة \eqref{eq:R} & $0.44$ & $0.44$\\
+8 & $R$ مع الطبقة & المعادلة \eqref{eq:quarter} & $0$ & $4\times10^{-4}$\\
+9 & بعد خمسة ألواح & $4^{-5}$ & $9.8\times10^{-4}$ & $9.8\times10^{-4}$\\
+10 & مكان $1000\ \mathrm{Hz}$ & المعادلة \eqref{eq:green} & $21.0\ \mathrm{mm}$ & $21.0\ \mathrm{mm}$\\\bottomrule
+\end{tabular}\end{center}
+
+\section*{تشغيل البرامج}
+\en{\texttt{python run\_all.py out}} يعيد كلّ الأرقام والأشكال وهذا الملفّ من البداية. والاختبارات العشرة كلّها في الملفّ \en{\texttt{sim/hospital.py}}، وكلّ اختبار قطعة مستقلّة فيها أعداد المسألة في أوّلها.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+طاقة الحركة & \en{kinetic energy} & الخطيب\\
+طاقة الوضع & \en{potential energy} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+شغل & \en{work} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بلّورة & \en{crystal} & دمشق، فيزياء؛ دمشق، موادّ\\
+سعة & \en{amplitude} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+طور & \en{phase} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+طول الموجة & \en{wavelength} & دمشق، فيزياء؛ دمشق، موادّ\\
+حزمة & \en{beam} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+تسارع & \en{acceleration} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+لاغرانجيّ & \en{Lagrangian} & العلم والتكنولوجيا، ج 2\\
+ميل & \en{slope} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+طاقة الوضع الفعّالة & \en{effective potential energy} & قريب منه: كُمون فعَّال (دمشق، فيزياء)\\
+احتكاك & \en{friction} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+البعد البؤريّ & \en{focal length} & الخطيب\\
+بروتون & \en{proton} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+أيون & \en{ion} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+كثافة & \en{density} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+التردّد الزاويّ & \en{angular frequency} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+قساوة & \en{stiffness} & الخطيب\\
+بندول & \en{pendulum} & الخطيب؛ العراق، رياضيّات\\
+الرنين & \en{resonance} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+ضغط & \en{pressure} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ضجيج & \en{noise} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الرنين البارامتريّ & \en{parametric resonance} & من الأبحاث\\
+طاقة الوضع الفعّالة & \en{effective potential} & قريب منه: كُمون فعَّال (دمشق)\\
+سرج & \en{saddle} & دمشق، رياضيّات؛ الخطيب\\
+مصيدة باول & \en{Paul trap} & من الأبحاث\\
+التركيز القويّ & \en{strong focusing} & من الأبحاث\\
+عدسة & \en{lens} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+خطوة الطور & \en{phase step} & من الأبحاث: فرق الطور بين جارين\\
+كثافة اللاغرانجيّ & \en{Lagrangian density} & قريب منه: كثافة لاغرانجيّة (العلم والتكنولوجيا، ج 2)\\
+مرونة & \en{elasticity} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+المعاوقة الصوتيّة & \en{acoustic impedance} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+القوقعة & \en{cochlea} & الخطيب؛ العلم والتكنولوجيا، ج 1\\
+الصدى & \en{echo} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+شريان & \en{artery} & الخطيب؛ العلم والتكنولوجيا، ج 1\\
+مطياف الكتلة & \en{mass spectrometer} & من الأبحاث\\
+انعكاس & \en{reflection} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الجهد & \en{voltage} & ألكسو، كيمياء\\
+هلام & \en{gel} & الخطيب؛ العلم والتكنولوجيا، ج 2\\
+غشاء & \en{membrane} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+النسبة الذهبيّة & \en{golden ratio} & ألكسو، رياضيّات؛ دمشق، رياضيّات\\
+الفينيل ألانين & \en{phenylalanine} & من الأبحاث\\
+التيروزين & \en{tyrosine} & دمشق، كيمياء\\
+طبقة ربع الموجة & \en{quarter-wave layer} & من الأبحاث\\
+الانبعاث الصوتيّ من الأذن & \en{otoacoustic emission} & من الأبحاث\\
+معادلة موينز وكورتيفيغ & \en{Moens-Korteweg equation} & من الأبحاث\\
+\end{longtable}\endgroup
+المعاجم: «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «دمشق، كيمياء» هو معجم مصطلحات الكيمياء، مجمع اللغة العربيّة بدمشق، 2014. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{paul1990} W. Paul, \emph{Electromagnetic traps for charged and neutral particles} (Nobel lecture), \href{https://doi.org/10.1103/RevModPhys.62.531}{Rev. Mod. Phys. \textbf{62}, 531 (1990)}.
+\bibitem{courant1958} E. D. Courant, H. S. Snyder, \emph{Theory of the alternating-gradient synchrotron}, \href{https://doi.org/10.1016/0003-4916(58)90012-5}{Ann. Phys. \textbf{3}, 1 (1958)}.
+\bibitem{pwv2010} The Reference Values for Arterial Stiffness' Collaboration, \emph{Determinants of pulse wave velocity in healthy people and in the presence of cardiovascular risk factors}, \href{https://doi.org/10.1093/eurheartj/ehq165}{Eur. Heart J. \textbf{31}, 2338 (2010)}.
+\bibitem{greenwood1990} D. D. Greenwood, \emph{A cochlear frequency-position function for several species: 29 years later}, \href{https://doi.org/10.1121/1.399052}{J. Acoust. Soc. Am. \textbf{87}, 2592 (1990)}.
+\bibitem{kemp1978} D. T. Kemp, \emph{Stimulated acoustic emissions from within the human auditory system}, \href{https://doi.org/10.1121/1.382104}{J. Acoust. Soc. Am. \textbf{64}, 1386 (1978)}.
+\bibitem{shera2002} C. A. Shera, J. J. Guinan, A. J. Oxenham, \emph{Revised estimates of human cochlear tuning from otoacoustic and behavioral measurements}, \href{https://doi.org/10.1073/pnas.032675099}{Proc. Natl. Acad. Sci. \textbf{99}, 3318 (2002)}.
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976), sections 27 and 30.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002), chapters 6 and 13.
+\end{thebibliography}\end{english}\endgroup
+\end{document}
