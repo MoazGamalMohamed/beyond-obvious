@@ -1,0 +1,346 @@
+% notes.tex: written notes of Lecture 3 of analytical mechanics (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، المحاضرة 3}}\fancyhead[L]{\small\textarabic{معادلة لا يهمّها كيف نقيس}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}            % plain counters: polyglossia's own ones would print the number of the moment
+\begin{center}{\LARGE\bfseries معادلة لا يهمّها كيف نقيس}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، المحاضرة 3: البراهين والمحاكاة والمسائل}\end{center}
+
+\section*{خريطة المحاضرة}
+بندول يتدلّى من بندول. بطريقة نيوتن نحتاج إلى ستّة مجاهيل: أربعة تسارعات وقوّتي شدّ. ومع ذلك تكفي زاويتان لنعرف موضع كلّ شيء. في عام 1788 نشر لاغرانج كتابًا بلا رسم واحد \cite{lagrange1788}، وفيه طريقة تكتب معادلتين للزاويتين مباشرة. لكنّ الزاوية ليست مسافة، فلماذا تقبلها معادلة أويلر ولاغرانج؟ كلّ خطوة تجيب عن السؤال الذي تركته الخطوة السابقة:
+
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{4.2cm}>{\raggedleft\arraybackslash}p{5.9cm}>{\raggedleft\arraybackslash}p{4.1cm}@{}}\toprule
+& السؤال & النتيجة & السؤال الذي يبقى\\\midrule
+1 & كم عددًا يكفي؟ & عدد درجات الحرّيّة: الأعداد كلّها ناقص القيود (المعادلة \ref{eq:dof}) & هل تصلح المعادلة لأيّ أعداد نختارها؟\\
+2 & هل يهمّها كيف نقيس؟ & لا. شكلها واحد في كلّ الإحداثيّات (المبرهنة \ref{thm:cov}) & ماذا يعني كلّ حدّ حين يكون الإحداثيّ زاوية؟\\
+3 & ماذا تقول عن بندول واحد؟ & قانون الدوران: الزخم الزاويّ وعزم القوّة (المعادلة \ref{eq:pend}) & هل تنجح في مسألة صعبة؟\\
+4 & ما حركة البندول المزدوج؟ & معادلتان بلا أيّ شدّ، واختبار بقانون نيوتن (المعادلتان \ref{eq:one} و\ref{eq:two}) & هل يمكن أن تتحرّك الإحداثيّات نفسها؟\\
+5 & ماذا يرى من في مصعد يتسارع؟ & قوّة القصور الذاتيّ وانعدام الوزن (المعادلة \ref{eq:lift}) & لماذا جاز أن نحذف قوّة القضيب؟ (المحاضرة 4)\\\bottomrule
+\end{tabular}\end{center}
+
+ما نحتاج إليه قبل القراءة: الفعل واللاغرانجيّ $L=T-U$ من المحاضرة الأولى، ومعادلة أويلر ولاغرانج وبرهانها من المحاضرة الثانية. النقطة فوق الرمز تعني المشتقّة بالنسبة إلى الزمن. وفي الأمثلة $g=10\ \mathrm{m/s^2}$.
+
+\section{الخطوة الأولى: كم عددًا يكفي؟}
+\want{أقلّ عدد من الأرقام نعرف به موضع كلّ شيء في النظام.}
+كرة تتحرّك في مستوى رأسيّ تحتاج إلى عددين: $x$ نحو الجانب و$y$ نحو الأعلى. نربطها بقضيب طوله $\ell$ يدور حول محور عند $x=y=0$ (الشكل \ref{fig:pend}). فلا يعود العددان حرّين، بل بينهما شرط:
+\begin{equation}x^2+y^2=\ell^2 .\label{eq:rod}\end{equation}
+هذا الشرط اسمه قيد (\en{constraint}). وكلّ قيد من هذا النوع معادلة بين المواضع، فهو يحذف عددًا واحدًا. يكفي إذن عدد واحد، وأسهله الزاوية $\theta$ من الخطّ الرأسيّ، لأنّ $x=\ell\sin\theta$ و$y=-\ell\cos\theta$ يحقّقان \eqref{eq:rod} مهما كانت $\theta$.
+\fig{.3}{sketch1}{البندول. الزاوية $\theta$ تُقاس من الأسفل. الكرة تحت المحور بمقدار $\ell\cos\theta$، وسرعتها $\ell\dot\theta$ عموديّة على القضيب. الشدّ $F$ على امتداد القضيب، وذراع الوزن $\ell\sin\theta$.}{fig:pend}
+
+إذا كان عندنا $N$ كرة في مستوى، وبين مواضعها $C$ قيدًا مستقلًّا، بقي
+\begin{equation}n=2N-C .\label{eq:dof}\end{equation}
+هذا عدد درجات الحرّيّة (\en{degrees of freedom}). وفي الفضاء يحلّ $3N$ محلّ $2N$. للبندول المزدوج $n=4-2=2$.
+
+نسمّي الأعداد التي نختارها الإحداثيّات المعمّمة (\en{generalized coordinates})، ونكتبها $q_1,\dots,q_n$. يصلح كلّ اختيار تحدّد فيه الأعداد موضع كلّ كرة: طول، أو زاوية، أو مساحة. ونسمّي $\dot q_k$ السرعة المعمّمة (\en{generalized velocity}).
+
+\textbf{فضاء التشكيلات} (\en{configuration space}) هو مجموعة كلّ الأوضاع الممكنة، وكلّ نقطة فيه وضع واحد. زاوية واحدة تدور وتعود إلى بدايتها، ففضاء البندول دائرة. وزاويتان تعطيان دائرة على دائرة، أي سطح الطارة (\en{torus}).
+\mean{الحركة المعقّدة لكرات كثيرة هي حركة نقطة واحدة في فضاء التشكيلات. وللنقطة مسار $q(t)$، وللمسار فعل. وهذا كلّ ما يحتاج إليه مبدأ الفعل.}
+\nextstep{لنا حرّيّة كاملة في اختيار $q$. فهل تبقى معادلة الحركة كما هي؟}
+
+\section{الخطوة الثانية: المعادلة لا يهمّها كيف نقيس}
+\want{برهانًا على أنّ معادلة أويلر ولاغرانج لها الشكل نفسه في كلّ الإحداثيّات.}
+\subsection{الفكرة}
+طاقة الحركة عدد من الجولات، وكذلك طاقة الوضع. نقيس بالأمتار أو بالزوايا فلا يتغيّر العددان. إذن لا يتغيّر اللاغرانجيّ ولا الفعل. وقاع الوادي يبقى في مكانه حين نستبدل بالشبكة المربّعة على الخريطة شبكة منحنية، وإن تغيّرت الأرقام المكتوبة عنده. كذلك المسار المستقرّ.
+
+وبرهان المحاضرة الثانية لم يسأل عن معنى $y$. احتاج إلى دالّة في مقدار ومعدّل تغيّره، وإلى انحراف $\eta$ صفر عند الطرفين. فإذا وضعنا $q$ مكان $y$ بقي كلّ سطر صحيحًا:
+\begin{equation}\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q_k}=\frac{\partial L}{\partial q_k},\qquad k=1,\dots,n .\label{eq:EL}\end{equation}
+ولكي نحصل على $n$ معادلة نغيّر إحداثيًّا واحدًا ونترك الباقي على حاله، ثمّ نعيد ذلك لكلّ إحداثيّ.
+
+\subsection{برهان مباشر}
+البرهان السابق يمرّ بالفعل. وهذا برهان ثانٍ لا يذكره، بل يبدّل المتغيّرات في المعادلة نفسها. نجمع إحداثيّات النظام القديمة في $x_1,\dots,x_n$، والجديدة في $q_1,\dots,q_n$، وبينهما
+\begin{equation}x_i=x_i(q_1,\dots,q_n,t).\label{eq:map}\end{equation}
+يجوز أن يظهر الزمن في هذه العلاقة، أي أن تتحرّك الإحداثيّات الجديدة بالنسبة إلى القديمة. وسرعة $x_i$ على المسار
+\begin{equation}\dot x_i=\sum_j\frac{\partial x_i}{\partial q_j}\,\dot q_j+\frac{\partial x_i}{\partial t}.\label{eq:vel}\end{equation}
+\begin{lem}\label{lem:dots}
+$\displaystyle\frac{\partial\dot x_i}{\partial\dot q_k}=\frac{\partial x_i}{\partial q_k}$\quad و\quad $\displaystyle\frac{\partial\dot x_i}{\partial q_k}=\frac{\dd}{\dd t}\frac{\partial x_i}{\partial q_k}$.
+\end{lem}
+\begin{proof}
+الأولى واضحة من \eqref{eq:vel}، لأنّ $\dot q_k$ تظهر هناك مرّة واحدة ومعاملها $\partial x_i/\partial q_k$. وللثانية نشتقّ \eqref{eq:vel} بالنسبة إلى $q_k$:
+\[\frac{\partial\dot x_i}{\partial q_k}=\sum_j\frac{\partial^2x_i}{\partial q_k\,\partial q_j}\,\dot q_j+\frac{\partial^2x_i}{\partial q_k\,\partial t},\]
+وهذا هو معدّل تغيّر الدالّة $\partial x_i/\partial q_k$ على المسار، لأنّ ترتيب الاشتقاق لا يهمّ.
+\end{proof}
+\begin{thm}[المعادلة لا يتغيّر شكلها]\label{thm:cov}
+لتكن مشتقّات العلاقة \eqref{eq:map} الأولى والثانية متّصلة، ولنكتب اللاغرانجيّ نفسه بالإحداثيّات الجديدة: $\tilde L(q,\dot q,t)=L(x,\dot x,t)$. عندئذ
+\begin{equation}\frac{\dd}{\dd t}\frac{\partial\tilde L}{\partial\dot q_k}-\frac{\partial\tilde L}{\partial q_k}=\sum_i\frac{\partial x_i}{\partial q_k}\left(\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot x_i}-\frac{\partial L}{\partial x_i}\right).\label{eq:cov}\end{equation}
+فإذا تحقّقت معادلات أويلر ولاغرانج في $x$ تحقّقت في $q$. والعكس صحيح عند كلّ نقطة يمكن فيها أن نعود من $q$ إلى $x$، أي حيث محدّدة المصفوفة $\partial x_i/\partial q_k$ ليست صفرًا.
+\end{thm}
+\begin{proof}
+الإحداثيّ $q_k$ يدخل في $L$ من بابين، $x_i$ و$\dot x_i$، والسرعة $\dot q_k$ من باب واحد، $\dot x_i$. فمن التمهيديّة \ref{lem:dots}
+\[\frac{\partial\tilde L}{\partial\dot q_k}=\sum_i\frac{\partial L}{\partial\dot x_i}\frac{\partial x_i}{\partial q_k},\qquad \frac{\partial\tilde L}{\partial q_k}=\sum_i\left(\frac{\partial L}{\partial x_i}\frac{\partial x_i}{\partial q_k}+\frac{\partial L}{\partial\dot x_i}\,\frac{\dd}{\dd t}\frac{\partial x_i}{\partial q_k}\right).\]
+نشتقّ الأولى بالنسبة إلى الزمن، فيظهر فيها الحدّ $\dfrac{\partial L}{\partial\dot x_i}\dfrac{\dd}{\dd t}\dfrac{\partial x_i}{\partial q_k}$ نفسه. نطرح الثانية فيختفي، وتبقى \eqref{eq:cov}. والعكس من الجبر: إذا كانت المصفوفة قابلة للعكس وكان الطرف الأيسر صفرًا لكلّ $k$، كان كلّ قوس في الطرف الأيمن صفرًا.
+\end{proof}
+\mean{نحن لا نبدّل القوّة ولا التسارع، بل نبدّل أسماء النقاط. المعادلات الجديدة خليط من القديمة، فإذا كانت القديمة كلّها أصفارًا فالجديدة كذلك. أمّا معادلة نيوتن $F=m\ddot x$ فليس لها هذه الميزة، كما نرى الآن.}
+
+\subsection{كرة حرّة بإحداثيّات تدور معها}\label{sec:free}
+كرة لا تؤثّر فيها أيّ قوّة تسير في خطّ مستقيم وسرعتها $v$ ثابتة. نراقبها من نقطة ثابتة $O$ بعدها عن الخطّ $b$. نقيس بعد الكرة $r$ وزاويتها $\theta$، وهما الإحداثيّان القطبيّان (\en{polar coordinates}) (الشكل \ref{fig:polar}). سرعتها لها مركّبتان متعامدتان: $\dot r$ على امتداد البعد، و$r\dot\theta$ عموديًّا عليه. ولا توجد طاقة وضع:
+\begin{equation}L=T=\tfrac12m\left(\dot r^2+r^2\dot\theta^2\right).\label{eq:polar}\end{equation}
+\fig{.46}{sketch2}{كرة حرّة تسير في خطّ مستقيم (المتقطّع). السرعة $v$ مجموع $\dot r$ و$r\dot\theta$. أقرب بعد عن $O$ هو $b$.}{fig:polar}
+\begin{equation}m\ddot r=m\,r\,\dot\theta^2,\qquad \frac{\dd}{\dd t}\left(m\,r^2\dot\theta\right)=0 .\label{eq:free}\end{equation}
+\mean{في المعادلة الأولى حدّ يدفع $r$ إلى الزيادة، مع أنّه لا أحد يدفع الكرة. اسمه الحدّ الطارد المركزيّ (\en{centrifugal term}). إنّه يصحّح قياسنا: اتّجاه $r$ يدور مع الكرة، فالخطّ المستقيم لا يكون فيه $\ddot r=0$. والمعادلة الثانية تقول إنّ $mr^2\dot\theta$ لا يتغيّر، وهو الزخم الزاويّ (\en{angular momentum}). وسبب حفظه في المحاضرة 6.}
+\textbf{تحقّق.} نبدأ الزمن من لحظة أقرب بعد، فيكون $r^2=b^2+v^2t^2$ و$\tan\theta=vt/b$. ومنهما $r^2\dot\theta=bv$، وهو ثابت. و$\ddot r=b^2v^2/r^3$، وهو يساوي $r\dot\theta^2$ تمامًا (الشكل \ref{fig:free}).
+\fig{.6}{free}{كرة حرّة، $b=1\ \mathrm{m}$ و$v=2\ \mathrm{m/s}$. (a) البعد $r$ ينقص ثمّ يزيد. (b) تسارعه $\ddot r$. النقاط مأخوذة من مواضع على خطّ مستقيم بفروق عدديّة، والخطوط من المعادلة \ref{eq:free}.}{fig:free}
+
+\subsection{لماذا $T-U$ لكلّ الأنظمة؟}\label{sec:why}
+هذا دين من المحاضرة الأولى. نأخذ أيّ عدد من الكرات تأتي قواها من طاقة وضع $U(x_1,\dots,x_n)$. نكتب المواضع كلّها بالأمتار على محاور ثابتة، فتكون $T=\sum_i\tfrac12m_i\dot x_i^2$، وتقول \eqref{eq:EL}:
+\begin{equation}m_i\,\ddot x_i=-\frac{\partial U}{\partial x_i}.\label{eq:newton}\end{equation}
+هذا قانون نيوتن لكلّ كرة. ثمّ نبدّل الإحداثيّات كما نريد، ولا يتغيّر الشكل بحسب المبرهنة \ref{thm:cov}. فالاختيار $L=T-U$ صحيح في كلّ الإحداثيّات لأنّه صحيح في واحدة.
+
+ويبقى أمر نستعيره. حين نصف البندول بزاوية واحدة نحذف قوّة القضيب، وهي لم تأتِ من $U$. نختبر ذلك بالحاسوب في الخطوة الرابعة، ونبرهنه في المحاضرة الرابعة.
+\nextstep{عندنا معادلة واحدة لكلّ الإحداثيّات. نضع فيها زاوية ونرى ماذا تقول.}
+
+\section{الخطوة الثالثة: البندول}
+\want{أن نجرّب الطريقة على نظام نعرف جوابه.}
+الطريقة ثلاث خطوات: نختار الإحداثيّ، ثمّ نكتب $T$ و$U$، ثمّ نضعهما في المعادلة \eqref{eq:EL}.
+\begin{enumerate}
+\item الإحداثيّ: الزاوية $\theta$ من الأسفل.
+\item الطاقتان: تتحرّك الكرة على دائرة نصف قطرها $\ell$، فسرعتها $\ell\dot\theta$. ونقيس الارتفاع من المحور، فالكرة عند $-\ell\cos\theta$:
+\begin{equation}T=\tfrac12m\ell^2\dot\theta^2,\qquad U=-mg\ell\cos\theta .\label{eq:TU}\end{equation}
+\item المشتقّتان:
+\begin{equation}\frac{\partial L}{\partial\dot\theta}=m\ell^2\dot\theta,\qquad \frac{\partial L}{\partial\theta}=-mg\ell\sin\theta .\label{eq:pf}\end{equation}
+\end{enumerate}
+الأولى هي الزخم الزاويّ. والثانية هي الوزن في ذراعه $\ell\sin\theta$، أي عزم القوّة (\en{torque})، والإشارة السالبة تعيد الكرة إلى الأسفل من الجهتين. فالمعادلة
+\begin{equation}\frac{\dd}{\dd t}\left(m\ell^2\dot\theta\right)=-mg\ell\sin\theta\qquad\text{أي}\qquad \ddot\theta=-\frac g\ell\,\sin\theta .\label{eq:pend}\end{equation}
+\mean{معدّل تغيّر الزخم الزاويّ يساوي عزم القوّة. أعطينا المعادلة زاوية فأعطتنا قانون الدوران من غير أن نطلبه. ولا تظهر الكتلة في الصورة الأخيرة، فالبندول الثقيل والخفيف يتأرجحان معًا.}
+لذلك نعطي الحدّين اسمين عامّين. نسمّي $\partial L/\partial\dot q_k$ الزخم المعمّم (\en{generalized momentum})، ونسمّي $\partial L/\partial q_k$ القوّة المعمّمة (\en{generalized force}). ونكتب للأوّل رمزًا:
+\begin{equation}p_k=\frac{\partial L}{\partial\dot q_k}.\label{eq:names}\end{equation}
+وحدة كلّ منهما تتبع وحدة $q_k$، لكنّ $p_k\dot q_k$ طاقة دائمًا بالجول.
+\begin{center}\small\begin{tabular}{@{}rcc@{}}\toprule
+الإحداثيّ & الزخم المعمّم & القوّة المعمّمة\\\midrule
+موضع $x$ بالأمتار & زخم، $\mathrm{kg\,m/s}$ & قوّة، $\mathrm{N}$\\
+زاوية $\theta$ بالراديان & زخم زاويّ، $\mathrm{kg\,m^2/s}$ & عزم، $\mathrm{N\,m}$\\\bottomrule
+\end{tabular}\end{center}
+
+\textbf{أين قوّة الشدّ؟} هي على امتداد القضيب، والكرة تتحرّك عموديًّا عليه. فالشدّ يغيّر اتّجاه السرعة ولا يبذل شغلًا، ونحن كتبنا الطاقات فقط. ونستطيع أن نحسبه بعد أن نعرف الحركة: $F=m\ell\dot\theta^2+mg\cos\theta$.
+
+\textbf{الزوايا الصغيرة.} إذا كانت $\theta$ صغيرة فإنّ $\sin\theta\approx\theta$، وتصير المعادلة معادلة النابض $\ddot\theta=-(g/\ell)\,\theta$. زمن الدورة
+\begin{equation}2\pi\sqrt{\ell/g}\approx2\ \mathrm{s}\qquad(\ell=1\ \mathrm{m}).\end{equation}
+\nextstep{نجحت الطريقة في امتحان سهل. نعطيها البندول الذي بدأنا به.}
+
+\section{الخطوة الرابعة: البندول المزدوج}
+\want{معادلتين لزاويتين، بلا أيّ قوّة شدّ.}
+\subsection{الطاقتان}
+القضيبان متساويان طول كلّ منهما $\ell$، والكرتان متساويتان كتلة كلّ منهما $m$. نقيس الزاويتين $\theta_1$ و$\theta_2$ من الخطّ الرأسيّ (الشكل \ref{fig:double})، ونكتب $\Delta=\theta_1-\theta_2$.
+\fig{.5}{sketch3}{(a) البندول المزدوج وزاويتاه من الخطّ الرأسيّ. (b) سرعة الكرة السفلى $v_2$ مجموع متّجهين: سرعة العليا $\ell\dot\theta_1$، والسرعة حولها $\ell\dot\theta_2$. الزاوية بينهما $\Delta=\theta_1-\theta_2$.}{fig:double}
+
+سرعة العليا $\ell\dot\theta_1$. والسفلى تحملها العليا وتدور حولها، فسرعتها مجموع متّجهين (\en{vectors}) طولاهما $\ell\dot\theta_1$ و$\ell\dot\theta_2$. كلّ منهما عموديّ على قضيبه، فالزاوية بينهما هي الزاوية بين القضيبين $\Delta$. ومربّع المجموع
+\begin{equation}v_2^2=\ell^2\dot\theta_1^2+\ell^2\dot\theta_2^2+2\ell^2\,\dot\theta_1\dot\theta_2\cos\Delta .\end{equation}
+نجمع طاقتي الحركة وطاقتي الوضع:
+\begin{align}T&=m\ell^2\,\dot\theta_1^2+\tfrac12m\ell^2\,\dot\theta_2^2+m\ell^2\,\dot\theta_1\dot\theta_2\cos\Delta ,\label{eq:T2}\\U&=-2mg\ell\cos\theta_1-mg\ell\cos\theta_2 .\label{eq:U2}\end{align}
+\mean{القضيب الأوّل يحمل كتلتين، فلا يظهر النصف في حدّه الأوّل، ووزنه وزنان. والحدّ الثالث فيه السرعتان معًا، واسمه حدّ الاقتران (\en{coupling term}). يبلغ أكبر قيمة حين يكون القضيبان على استقامة واحدة، ويختفي حين يتعامدان.}
+
+\subsection{المعادلتان، خطوة خطوة}
+للزاوية الأولى:
+\[\frac{\partial L}{\partial\dot\theta_1}=2m\ell^2\dot\theta_1+m\ell^2\dot\theta_2\cos\Delta,\qquad \frac{\partial L}{\partial\theta_1}=-m\ell^2\dot\theta_1\dot\theta_2\sin\Delta-2mg\ell\sin\theta_1 .\]
+عند الاشتقاق بالنسبة إلى الزمن تتغيّر $\Delta$ أيضًا، ومعدّلها $\dot\theta_1-\dot\theta_2$:
+\[\frac{\dd}{\dd t}\left(\dot\theta_2\cos\Delta\right)=\ddot\theta_2\cos\Delta-\dot\theta_2(\dot\theta_1-\dot\theta_2)\sin\Delta=\ddot\theta_2\cos\Delta-\dot\theta_1\dot\theta_2\sin\Delta+\dot\theta_2^2\sin\Delta .\]
+الحدّ $-\dot\theta_1\dot\theta_2\sin\Delta$ يظهر في الطرفين فيختفي. نقسم على $m\ell^2$:
+\begin{equation}2\,\ddot\theta_1+\ddot\theta_2\cos\Delta+\dot\theta_2^2\sin\Delta+\frac{2g}\ell\sin\theta_1=0 .\label{eq:one}\end{equation}
+وللثانية $\partial L/\partial\dot\theta_2=m\ell^2(\dot\theta_2+\dot\theta_1\cos\Delta)$ و$\partial L/\partial\theta_2=m\ell^2\dot\theta_1\dot\theta_2\sin\Delta-mg\ell\sin\theta_2$. والحساب نفسه يعطي
+\begin{equation}\ddot\theta_2+\ddot\theta_1\cos\Delta-\dot\theta_1^2\sin\Delta+\frac g\ell\sin\theta_2=0 .\label{eq:two}\end{equation}
+\mean{نقرأ المعادلة \ref{eq:one} من اليسار: تسارع الزاوية الأولى، ثمّ أثر تسارع الثانية، ثمّ حدّ طارد مركزيّ مثل الذي في \eqref{eq:free}، ثمّ الجاذبيّة. ولا يظهر أيّ شدّ.}
+\textbf{حالات نعرفها.}
+\begin{itemize}
+\item نمسك الكرة العليا: $\dot\theta_1=\ddot\theta_1=0$. يبقى من \eqref{eq:two} معادلة البندول العاديّ \eqref{eq:pend}.
+\item نضع $g=0$: تبقى حركة بلا أيّ قوّة خارجيّة إلّا عند المحور. إذا كان القضيبان على استقامة واحدة ودارا معًا بقيت $\Delta=0$ وبقي الدوران منتظمًا.
+\item المعادلتان خطّيّتان في التسارعين، ومحدّدتهما $2-\cos^2\Delta\ge1$، فلهما دائمًا حلّ واحد للتسارعين. إذن تحدّد الزاويتان والسرعتان في البداية كلّ ما يأتي بعدها.
+\end{itemize}
+
+\subsection{الامتحان: قانون نيوتن وحده}
+البرنامج الأوّل يحلّ \eqref{eq:one} و\eqref{eq:two}. والبرنامج الثاني لا يعرف زوايا ولا لاغرانجيًّا. فيه كرتان بالإحداثيّين $x$ و$y$، والقضيبان نابضان من الفولاذ ثابتهما $4\times10^6\ \mathrm{N/m}$، والقوّة على كلّ كرة تأتي من استطالة النابضين ومن الوزن. فهو يحسب الشدّ في كلّ خطوة. البداية من السكون عند $\theta_1=2.0$ و$\theta_2=1.2$ راديان، و$\ell=1\ \mathrm{m}$ و$m=1\ \mathrm{kg}$ (الشكل \ref{fig:race}).
+\fig{.62}{race}{(a) الزاويتان: الخطوط من المعادلتين \ref{eq:one} و\ref{eq:two}، والنقاط من قانون نيوتن وحده. (b) الشدّ في القضيبين، $F_1$ و$F_2$، من قانون نيوتن، مقسومًا على وزن كرة. (c) أكبر مسافة بين موضعي الكرتين في الحسابين.}{fig:race}
+
+بعد خمس ثوان الفرق بين الحسابين أقلّ من $1\ \mathrm{mm}$. وقد بلغ الشدّ في القضيب الأوّل نحو عشرة أضعاف وزن الكرة، ومعادلتانا لم تحتاجا إليه. الفرق ينمو مع الزمن لأنّ القضيب في البرنامج الثاني ليس صلبًا تمامًا، ولأنّ هذه الحركة تكبّر كلّ فرق صغير، كما يأتي.
+
+\subsection{إحداثيّ آخر للحركة نفسها}
+نقيس الزاوية الثانية من القضيب الأوّل: $\phi=\theta_2-\theta_1$. تصير المعادلتان أطول (المسألة 4). حلّهما برنامج ثالث يأخذ $T-U$ ويشتقّها عدديًّا، فانطبقت الحركة على السابقة إلى أقلّ من $10^{-6}$ راديان. فالاختيار لا يغيّر الحركة، بل يغيّر طول الحساب.
+
+\subsection{نسختان تفترقان}
+نترك نسختين من البندول، بين زاويتيهما الأوليين في البداية $10^{-3}$ راديان. تبقيان معًا زمنًا ثمّ تفترقان (الشكل \ref{fig:chaos}). المسافة بينهما تتضاعف مرّة بعد مرّة، فتنمو نموًّا أسّيًّا في المتوسّط. اسم هذا السلوك الفوضى (\en{chaos}). وفي تجربة نُشرت عام 1992 على بندول مزدوج حقيقيّ كان الفرق يتضاعف كلّ عُشر ثانية أو نحو ذلك \cite{shinbrot1992}. المعادلتان حتميّتان، لكنّ التنبّؤ الطويل يحتاج إلى بداية معروفة بدقّة لا نملكها. ندرس ذلك في المحاضرة 28.
+\fig{.58}{chaos}{المسافة بين الكرتين السفليين في نسختين بدأتا من $(\theta_1,\theta_2)=(2.5,\,2.0)$ و$(2.501,\,2.0)$ راديان. المقياس الرأسيّ لوغاريتميّ.}{fig:chaos}
+\nextstep{بدّلنا الإحداثيّات وهي ساكنة. فماذا لو تحرّكت هي نفسها؟}
+
+\section{الخطوة الخامسة: إحداثيّات تسقط}
+\want{الحركة كما يراها من يقف في مصعد يتسارع.}
+\subsection{المصعد}
+$y$ ارتفاع الكرة فوق الأرض، و$z$ ارتفاعها فوق أرضيّة المصعد، وتسارع المصعد نحو الأعلى $a$ (الشكل \ref{fig:lift}). بدأ المصعد من السكون عند الأرض، فيكون
+\begin{equation}y=z+\tfrac12at^2,\qquad \dot y=\dot z+at .\label{eq:yz}\end{equation}
+\fig{.3}{sketch4}{ارتفاعان للكرة نفسها: $y$ فوق الأرض، و$z$ فوق أرضيّة المصعد. تسارع المصعد $a$ نحو الأعلى.}{fig:lift}
+
+هذه حالة يظهر فيها الزمن في \eqref{eq:map}، والمبرهنة \ref{thm:cov} تشملها. لكن يجب أن نكتب $T$ و$U$ أوّلًا بالإحداثيّ الساكن $y$، لأنّ قانون نيوتن صحيح فيه، ثمّ نبدّل:
+\begin{equation}L=\tfrac12m\dot y^2-mgy=\tfrac12m(\dot z+at)^2-mg\left(z+\tfrac12at^2\right).\label{eq:Lz}\end{equation}
+المشتقّتان $\partial L/\partial\dot z=m(\dot z+at)$ و$\partial L/\partial z=-mg$، والمعادلة
+\begin{equation}m\,\ddot z=-m\,(g+a).\label{eq:lift}\end{equation}
+\mean{من في المصعد يرى جاذبيّة أكبر. والحدّ الجديد $-ma$ لا يأتي من جسم يدفع الكرة، بل من حركة الإحداثيّات. اسمه قوّة القصور الذاتيّ (\en{inertial force})، وهو مثل الحدّ الطارد المركزيّ.}
+
+\textbf{نظرة أعمق.} نفكّ الأقواس في \eqref{eq:Lz} ونستعمل $m\,a\,t\,\dot z=\dfrac{\dd}{\dd t}(m\,a\,t\,z)-m\,a\,z$:
+\begin{equation}L=\tfrac12m\dot z^2-m(g+a)\,z+\frac{\dd}{\dd t}\bigl(m\,a\,t\,z\bigr)+f(t),\label{eq:equiv}\end{equation}
+حيث $f(t)$ لا يظهر فيها $z$. الحدّان الأخيران يضيفان إلى الفعل عددًا تحدّده نقطتا البداية والنهاية والمدّة، فلا يغيّران المسار المستقرّ. وما يبقى هو لاغرانجيّ كرة في جاذبيّة $g+a$. لا تستطيع تجربة ميكانيكيّة داخل المصعد أن تفرّق بين تسارع وجاذبيّة منتظمة. من هذه الفكرة، واسمها مبدأ التكافؤ (\en{equivalence principle})، بدأ أينشتاين طريقه إلى نظريّة الجاذبيّة عام 1907 \cite{einstein1907}.
+
+\subsection{انعدام الوزن}
+ينقطع الحبل فيسقط المصعد سقوطًا حرًّا، $a=-g$. تصير \eqref{eq:lift}
+\begin{equation}\ddot z=0 .\end{equation}
+\mean{الكرة تبقى معلّقة في مكانها. الجاذبيّة لم تختفِ، لكنّ الأرضيّة تسقط مع الكرة. هذا هو انعدام الوزن (\en{weightlessness})، وهو ما يعيشه روّاد الفضاء في المدار.}
+والشكل \ref{fig:lift2} يختبر ذلك. تسقط الكرة في البرنامج بقانون نيوتن فوق الأرض، وتتحرّك الأرضيّة وحدها، ثمّ نقيس الارتفاع بينهما.
+\fig{.58}{lift}{ارتفاع كرة فوق أرضيّة المصعد بعد أن تُترك من $z=1.5\ \mathrm{m}$: النقاط من السقوط فوق الأرض، والخطوط من المعادلة \ref{eq:lift}.}{fig:lift2}
+
+\subsection{برج بريمن}
+في مدينة بريمن في ألمانيا برج ارتفاعه $146\ \mathrm{m}$، تسقط في داخله كبسولة $4.7\ \mathrm{s}$. برّد العلماء في الكبسولة نحو $10^4$ ذرّة روبيديوم حتّى صارت موجة واحدة، أي تكاثف بوز وأينشتاين (\en{Bose--Einstein condensate})، وراقبوها ثانية كاملة وهي تتمدّد \cite{vanzoest2010}. في مختبر ساكن تسقط الذرّات في هذه الثانية $\tfrac12gt^2=5\ \mathrm{m}$ وتخرج من أمام آلة التصوير. وفي الكبسولة تبقى أمامها.
+\nextstep{كتبنا كلّ شيء بالطاقات وحذفنا قوى القضبان. متى يجوز هذا؟ هنا تبدأ المحاضرة الرابعة.}
+
+\section{ثلاث أفكار، وسجلّ الديون}\label{sec:debts}
+\subsection{ما نريد أن يبقى}
+\begin{enumerate}
+\item يكفي من الأعداد بقدر درجات الحرّيّة. \textbf{معناها:} كلّ قيد يحذف عددًا، ولا نحتاج إلى قوّته لنعرف الحركة.
+\item معادلة أويلر ولاغرانج لها شكل واحد في كلّ الإحداثيّات. \textbf{معناها:} الفعل صفة للحركة نفسها، لا لطريقة قياسها.
+\item الإحداثيّ يحدّد معنى الزخم والقوّة. \textbf{معناها:} الزاوية تعطينا عزمًا، والمصعد المتسارع يعطينا قوّة القصور الذاتيّ.
+\end{enumerate}
+\subsection{أين نجدها اليوم؟}
+الذراع الآليّة (\en{robot arm}) في المصنع بندول مزدوج في كلّ مفصل منه محرّك. يكتب المهندسون حركتها بهذه الطريقة: زاوية لكلّ مفصل، ومعادلة لكلّ زاوية، ثمّ يضيفون عزم المحرّك إلى الطرف الأيمن من \eqref{eq:one} و\eqref{eq:two}.
+\subsection{سجلّ الديون}
+\begin{center}\small\begin{tabular}{@{}rl@{}}\toprule
+ما استعرناه أو تركناه & متى نسدّده\\\midrule
+لماذا يصلح $T-U$ لكلّ الأنظمة والإحداثيّات & سدّدناه (القسم \ref{sec:why})\\
+لماذا يجوز أن نحذف قوّة القضيب وقوّة المنحدر & المحاضرة 4\\
+أين الاحتكاك في معادلتنا & المحاضرة 7\\
+كيف يجد الضوء طريقه & المحاضرة 31\\\bottomrule
+\end{tabular}\end{center}
+\subsection{الأوراق والكتب}
+\cite{lagrange1788}: الكتاب الذي وضع هذه الطريقة. \cite{shinbrot1992}: الفوضى في بندول مزدوج حقيقيّ. \cite{vanzoest2010}: الذرّات الباردة في برج بريمن. \cite{einstein1907}: التسارع والجاذبيّة. ومن الكتب: \cite{goldstein} الأقسام 1.3 و1.4 و1.6، و\cite{taylor} الفصل 7، و\cite{landau} الأقسام 1 و2 و5.
+
+\section{المسائل}
+\begin{enumerate}
+\item \textbf{عدّ درجات الحرّيّة.} كم درجة حرّيّة لكلّ نظام؟ (أ) كرتان يصلهما قضيب في مستوى. (ب) الكرتان والقضيب في الفضاء. (ج) ثلاث كرات يصل بين كلّ اثنتين منها قضيب، في الفضاء. (د) بندول من ثلاث كرات وثلاثة قضبان في مستوى.
+\item \textbf{قرص يدور.} كرة حرّة في مستوى، نقيس موضعها $(X,Y)$ على قرص يدور بسرعة زاويّة ثابتة $\Omega$: $x=X\cos\Omega t-Y\sin\Omega t$ و$y=X\sin\Omega t+Y\cos\Omega t$. اكتب $T$ بالإحداثيّين الجديدين، ثمّ أوجد معادلتي الحركة. ما الحدّ الذي فيه السرعة؟
+\item \textbf{قضيب من نابض.} بندول قضيبه نابض طوله الطبيعيّ $\ell$ وثابته $k$. اكتب المعادلتين للإحداثيّين $r$ و$\theta$. ثمّ برهن أنّ قوّة النابض تقترب من الشدّ $m\ell\dot\theta^2+mg\cos\theta$ إذا كان $k$ كبيرًا ولم يكن النابض يهتزّ.
+\item \textbf{الزاوية من القضيب الأوّل.} اكتب لاغرانجيّ البندول المزدوج بالإحداثيّين $\theta_1$ و$\phi=\theta_2-\theta_1$، واستخرج معادلة $\phi$. ثمّ بيّن من \eqref{eq:cov} أنّها المعادلة \eqref{eq:two} نفسها.
+\item \textbf{تأرجح صغير.} خذ $\theta_1$ و$\theta_2$ صغيرتين في \eqref{eq:one} و\eqref{eq:two}. أوجد حركتين تتأرجح فيهما الكرتان بتردّد واحد، وصف شكل كلّ منهما.
+\item \textbf{بندول مسافر.} (أ) ما زمن دورة بندول في مصعد تسارعه $a$ نحو الأعلى؟ (ب) وفي سيّارة تتسارع أفقيًّا بتسارع $a$، عند أيّ زاوية يسكن البندول؟
+\item \textbf{بالحاسوب.} الدالّة \en{\texttt{blind}} في \en{\texttt{sim/double.py}} تأخذ أيّ لاغرانجيّ لإحداثيّين وتعطي التسارعين. أعطها لاغرانجيّ الكرة الحرّة \eqref{eq:polar}، وتحقّق من أنّ المسار خطّ مستقيم.
+\end{enumerate}
+
+\section{الحلول}
+\begin{enumerate}
+\item (أ) $4-1=3$: موضع المركز وزاوية. (ب) $6-1=5$. (ج) $9-3=6$، وهو عدد درجات حرّيّة أيّ جسم صلب: ثلاث للموضع وثلاث للدوران. (د) $6-3=3$، فنحتاج إلى ثلاث معادلات.
+\item نشتقّ ونربّع، فيختفي $\Omega t$:
+\[T=\tfrac12m\left[(\dot X-\Omega Y)^2+(\dot Y+\Omega X)^2\right].\]
+ومنها
+\[\ddot X=\Omega^2X+2\Omega\dot Y,\qquad \ddot Y=\Omega^2Y-2\Omega\dot X .\]
+الحدّ $\Omega^2(X,Y)$ هو الحدّ الطارد المركزيّ. والحدّ الذي فيه السرعة هو حدّ كوريوليس (\en{Coriolis term})، وهو عموديّ على السرعة $(\dot X,\dot Y)$ فلا يغيّر مقدارها وحده. نلتقي به في المحاضرة 16.
+\item $L=\tfrac12m(\dot r^2+r^2\dot\theta^2)+mgr\cos\theta-\tfrac12k(r-\ell)^2$، فيكون
+\[m\ddot r=mr\dot\theta^2+mg\cos\theta-k(r-\ell),\qquad \frac{\dd}{\dd t}(mr^2\dot\theta)=-mgr\sin\theta .\]
+إذا كان $k$ كبيرًا ولم يهتزّ النابض فإنّ $r-\ell$ من رتبة $1/k$ وتسارعه كذلك، فيهمل $m\ddot r$ ويوضع $r=\ell$ في الباقي. تبقى قوّة النابض $k(r-\ell)=m\ell\dot\theta^2+mg\cos\theta$، وتصير الثانية \eqref{eq:pend}. الاستطالة تقترب من الصفر، أمّا القوّة فلا. هكذا يحسب البرنامج الثاني الشدّ.
+\item نضع $\dot\theta_2=\dot\theta_1+\dot\phi$ و$\Delta=-\phi$ في \eqref{eq:T2} و\eqref{eq:U2}:
+\[L=m\ell^2\left[\dot\theta_1^2+\tfrac12(\dot\theta_1+\dot\phi)^2+\dot\theta_1(\dot\theta_1+\dot\phi)\cos\phi\right]+mg\ell\left[2\cos\theta_1+\cos(\theta_1+\phi)\right].\]
+ومعادلة $\phi$:
+\[\ddot\phi+(1+\cos\phi)\,\ddot\theta_1+\dot\theta_1^2\sin\phi+\frac g\ell\sin(\theta_1+\phi)=0 .\]
+وفي \eqref{eq:cov} تكون $\partial\theta_1/\partial\phi=0$ و$\partial\theta_2/\partial\phi=1$، فمعادلة $\phi$ هي معادلة $\theta_2$. ومعادلة $\theta_1$ الجديدة مجموع القديمتين، ولذلك صارت أطول.
+\item نحذف مربّعات السرعات ونضع $\cos\Delta\approx1$ و$\omega_0^2=g/\ell$:
+\[2\ddot\theta_1+\ddot\theta_2+2\omega_0^2\theta_1=0,\qquad \ddot\theta_1+\ddot\theta_2+\omega_0^2\theta_2=0 .\]
+نجرّب $\theta_2=c\,\theta_1$ مع $\ddot\theta_1=-\omega^2\theta_1$. يخرج $c^2=2$:
+\[c=+\sqrt2,\ \ \omega^2=(2-\sqrt2)\,\omega_0^2 ;\qquad c=-\sqrt2,\ \ \omega^2=(2+\sqrt2)\,\omega_0^2 .\]
+في البطيئة تميل الكرتان إلى جهة واحدة، وفي السريعة إلى جهتين. وكلّ حركة صغيرة مجموع هاتين. هذه هي الأنماط الطبيعيّة (\en{normal modes}) في المحاضرة 12.
+\item (أ) المعادلة \eqref{eq:equiv} تقول إنّ المصعد مثل جاذبيّة $g+a$، فزمن الدورة $2\pi\sqrt{\ell/(g+a)}$. وفي السقوط الحرّ لا يتأرجح البندول. (ب) نكتب الموضع فوق الأرض: $x=\tfrac12at^2+\ell\sin\theta$ و$y=-\ell\cos\theta$. تخرج $\ell\ddot\theta=-g\sin\theta-a\cos\theta$، فيسكن البندول عند $\tan\theta=-a/g$، أي مائلًا إلى الخلف. هكذا يعمل مقياس التسارع (\en{accelerometer}).
+\item
+\begin{english}\begin{lstlisting}
+from double import *
+L = lambda q, v: .5 * (v[0]**2 + q[0]**2 * v[1]**2)
+b, v = 1., 2.; t0 = -1.; r = np.hypot(b, v * t0)
+s = np.array([r, np.arctan2(v * t0, b), v*v*t0 / r, b * v / r**2])
+for i in range(200): s = rk4(lambda q: blind(L, q), s, .01)
+print(s[0] * np.cos(s[1]), s[0] * np.sin(s[1]))   # 1.000  2.000
+\end{lstlisting}\end{english}
+بعد ثانيتين تكون الكرة عند $(b,\,v)$ كما يجب: بقي بعدها عن $O$ في الاتّجاه العموديّ على الخطّ ثابتًا، وقطعت $4\ \mathrm{m}$ على الخطّ.
+\end{enumerate}
+
+\section{البرامج}
+\begin{itemize}
+\item \en{\texttt{sim/double.py}}: البندول المزدوج بثلاث طرق: المعادلتان، وقانون نيوتن مع نابضين من الفولاذ، وإحداثيّ آخر بمشتقّات عدديّة. ثمّ النسختان المتقاربتان.
+\item \en{\texttt{sim/lift.py}}: السقوط فوق الأرض مع أرضيّة تتحرّك، وسحابة ذرّات في مختبر وفي كبسولة.
+\item \en{\texttt{notes/figs.py}}: الأشكال، ومعها الكرة الحرّة.
+\end{itemize}
+قلب الطريقة هذه الأسطر، وهي المعادلتان \eqref{eq:one} و\eqref{eq:two}:
+\begin{english}\begin{lstlisting}
+c, z = np.cos(a - b), np.sin(a - b)        # a, b: the two angles; p, q: their rates
+M = np.array([[2, c], [c, 1]])
+f = np.array([-z*q*q - 2*G/l*np.sin(a), z*p*p - G/l*np.sin(b)])
+accelerations = np.linalg.solve(M, f)
+\end{lstlisting}\end{english}
+والأمر \en{\texttt{python run\_all.py out}} يعيد كلّ الأرقام والأشكال وهذا الملفّ من البداية.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+فعل & \en{action} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+طاقة الحركة & \en{kinetic energy} & الخطيب\\
+طاقة الوضع & \en{potential energy} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+انحراف & \en{variation} & الخطيب\\
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مسار & \en{path} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+متّجه & \en{vector} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+معادلة أويلر ولاغرانج & \en{Euler-Lagrange equation} & قريب منه: معادلة أويلر-لاغرانج (دمشق، رياضيّات)\\
+مشتقّة & \en{derivative} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+تسارع & \en{acceleration} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+لاغرانجيّ & \en{Lagrangian} & العلم والتكنولوجيا، ج 2\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+درجات الحرّيّة & \en{degrees of freedom} & ألكسو، فيزياء\\
+الإحداثيّات المعمّمة & \en{generalized coordinates} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+السرعة المعمّمة & \en{generalized velocity} & دمشق، فيزياء؛ العلم والتكنولوجيا، ج 2\\
+قيد & \en{constraint} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+فضاء التشكيلات & \en{configuration space} & من الأبحاث\\
+الطارة & \en{torus} & ألكسو، رياضيّات؛ دمشق، رياضيّات\\
+الإحداثيّات القطبيّة & \en{polar coordinates} & ألكسو، رياضيّات؛ الخطيب\\
+الزخم المعمّم & \en{generalized momentum} & قريب منه: اندفاع معمَّم (دمشق، فيزياء)\\
+القوّة المعمّمة & \en{generalized force} & دمشق، فيزياء؛ العلم والتكنولوجيا، ج 2\\
+عزم القوّة & \en{torque} & ألكسو، فيزياء\\
+الزخم الزاويّ & \en{angular momentum} & ألكسو، رياضيّات؛ العراق، رياضيّات\\
+الحدّ الطارد المركزيّ & \en{centrifugal term} & قريب منه: قوة طاردة مركزية (دمشق، فيزياء)\\
+حدّ الاقتران & \en{coupling term} & قريب منه: اقتران (دمشق، فيزياء)\\
+قوّة القصور الذاتيّ & \en{inertial force} & قريب منه: قوة العَطالة (دمشق، فيزياء)\\
+انعدام الوزن & \en{weightlessness} & دمشق، فيزياء؛ الخطيب\\
+الفوضى & \en{chaos} & الخطيب\\
+مبدأ التكافؤ & \en{equivalence principle} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+حدّ كوريوليس & \en{Coriolis term} & قريب منه: قوة كوريوليس (دمشق، فيزياء)\\
+الأنماط الطبيعيّة & \en{normal modes} & قريب منه: أنماط نظامية (دمشق، فيزياء)\\
+مقياس التسارع & \en{accelerometer} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+البندول المزدوج & \en{double pendulum} & قريب منه: نواس ثنائي (العلم والتكنولوجيا، ج 1)\\
+الذراع الآليّة & \en{robot arm} & من الأبحاث\\
+تكاثف بوز وأينشتاين & \en{Bose-Einstein condensate} & قريب منه: تكاثف بوزِه - أينشتاين (دمشق، فيزياء)\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{lagrange1788} J. L. de la Grange, \emph{M\'echanique analitique}, Paris, Desaint (1788).
+\bibitem{shinbrot1992} T. Shinbrot, C. Grebogi, J. Wisdom, J. A. Yorke, \emph{Chaos in a double pendulum}, \href{https://doi.org/10.1119/1.16860}{Am. J. Phys. 60, 491 (1992)}.
+\bibitem{vanzoest2010} T. van Zoest et al., \emph{Bose-Einstein condensation in microgravity}, \href{https://doi.org/10.1126/science.1189164}{Science 328, 1540 (2010)}.
+\bibitem{einstein1907} A. Einstein, \emph{\"Uber das Relativit\"atsprinzip und die aus demselben gezogenen Folgerungen}, Jahrbuch der Radioaktivit\"at und Elektronik 4, 411 (1907).
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002).
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976).
+\bibitem{taylor} J. R. Taylor, \emph{Classical Mechanics}, University Science Books (2005).
+\end{thebibliography}\end{english}\endgroup
+\end{document}

@@ -1,0 +1,120 @@
+1|Two balls and two rods. A pendulum that hangs from a pendulum. We lift them, and let go. Watch.
+2|How do we calculate this motion? We begin with Newton's way. Every ball has two accelerations: to the side and upwards. And in every rod there is a tension that we do not know.
+3|So these are six unknowns. And the tension changes at every moment, in its size and in its direction.
+4|Question: we have stopped the picture. How many numbers are enough to know where the two balls are?
+5|Only two: the angle of the first rod, and the angle of the second. So why do we calculate six unknowns?
+6|In the year seventeen eighty-eight, Lagrange published his book, Analytical Mechanics. And he wrote in its preface: you will not find a single drawing in this book.
+7|No drawings of forces, but one method for all problems. And this method is our subject today.
+8|But there is a puzzle in it. We tested the Euler-Lagrange equation with a height, which is measured in metres. And an angle is not a distance. So does the equation know the difference?
+9|Our way has five steps: we count the numbers that are enough, then we prove that the equation does not care how we measure,
+10|then we try it on a single pendulum, then on the double pendulum, and then we step into a falling lift, to understand how weight disappears.
+101|What do we want now? We want the smallest set of numbers that tells us where everything in the system is.
+102|We begin with one ball that moves in a vertical plane. We need two numbers: x to the side, and y upwards.
+103|Then we tie it to a rod. Now its distance from the pivot stays fixed, and it is the length of the rod. This condition is called a constraint.
+9103|A constraint.
+104|And the constraint removes one number. If we know x, we know y from Pythagoras. So one number is enough. And the easiest one here is the angle theta.
+105|And the double pendulum: two balls, so four numbers. And two rods, so two constraints. Four minus two leaves two.
+106|And this number is called the number of degrees of freedom.
+9106|Degrees of freedom.
+107|Question: a coin slides on a table, and turns while it lies flat on it. How many degrees of freedom does it have?
+108|Three: two numbers for the place of the centre, and an angle for the rotation. Notice that we have put metres and an angle into one list.
+109|So we give them one name: the generalized coordinates, and their symbol is q.
+9109|Generalized coordinates.
+110|Any numbers that fix the place of the system will do: a length or an angle, or even an area. And the dot above q means its rate of change with time.
+111|And here is a beautiful picture. The angle of the first rod goes round and returns to its beginning, so it is a circle. And the angle of the second is another circle. A circle on a circle: this is the torus!
+112|Every point on the surface of the torus is one position of the double pendulum. And this surface is called the configuration space.
+9112|Configuration space.
+113|So the complicated motion of two balls is one point that moves on a surface. It has a path, and the path has an action. And this is all that we need.
+201|What do we want now? We want to prove that the Euler-Lagrange equation stays as it is, whatever the coordinates.
+202|Imagine a valley between mountains. We draw a square grid on it, then we replace it with a curved grid. The numbers at the bottom change. But the bottom itself does not move!
+203|And the action is like the height of the valley. Kinetic energy is a number of joules, and so is potential energy. We measure in metres or in angles, and the number does not change.
+204|So the Lagrangian does not change. And the time of the trip does not change. So every path has one action, whatever the coordinates we write it with.
+205|And every small variation of the path can be written in metres or in angles. So the path that is stationary in the first is stationary in the second.
+206|And now we remember the proof of the second lecture. We needed only two things: a function of a quantity and its rate of change, and a variation that is zero at both ends.
+207|We never asked: is this quantity in metres? So the same proof works, word for word, if we put q in the place of the height.
+208|So this is the equation of motion for any coordinate: the rate of change with time of the derivative of the Lagrangian with respect to q dot, equals its derivative with respect to q.
+209|And if we have more than one coordinate, we change one and keep the others fixed. So we get one equation for each. The number of equations is the number of degrees of freedom.
+210|And this is an advantage that Newton's law does not have. Take a ball on which no force acts. It moves in a straight line, and its speed is constant. And we watch it from a fixed point.
+211|We measure its distance from us, and call it r, and its angle, theta. These two are the polar coordinates.
+9211|Polar coordinates.
+212|Question: there is no force. So does the distance r change at a constant rate?
+213|No! The ball comes closer, and then goes away. So the distance falls and then grows, and it has a positive acceleration. So if we write the mass times the acceleration of r, it never equals the force.
+214|And we ask our equation. The velocity has two components: r dot along the distance, and r times theta dot perpendicular to it. From Pythagoras we write the kinetic energy.
+215|And the equation of r gives: the mass times the acceleration of r, equals the mass times r times the square of theta dot. The second side is called the centrifugal term.
+9215|The centrifugal term.
+216|It came out of the calculation by itself! Nobody pushed the ball. It is the result of measuring a straight line with coordinates that turn with the ball.
+217|And the equation of theta is simpler. Theta itself is not in the Lagrangian. So the quantity m, r squared, theta dot, does not change.
+218|And this is the angular momentum. In the sixth lecture we will see why it is conserved.
+9218|Angular momentum.
+219|And now we pay a debt: why does the difference of the two energies work for all systems? We write the places of all the balls in metres. Then the equation gives Newton's law for every ball, as long as the forces come from the potential energy.
+220|Then we change the coordinates as we like, and the form of the equation does not change. This is the answer.
+221|And there is one thing that we borrow today: when we keep only the angle, we leave out the force of the rod. We will test that with the computer, and prove it in the fourth lecture. So let us try.
+301|What do we want now? We want to try the method on a system whose answer we know: a single pendulum.
+302|And this is a recipe of three steps. We choose the coordinate, then we write the kinetic energy and the potential energy, then we put them into the equation.
+303|The coordinate is the angle theta, and we measure it from the bottom. The speed of the ball is the length of the rod times theta dot. So the kinetic energy is half of m, l squared, times the square of theta dot.
+304|And we measure the height from the pivot. The ball is below it by l times the cosine of theta. So the potential energy is minus the weight, times this depth.
+305|We subtract, and we get the Lagrangian. Its derivative with respect to theta dot: m, l squared, theta dot. And we know this quantity: it is the angular momentum!
+306|And its derivative with respect to theta: minus the weight, times l, times the sine of theta. That is, the weight times its arm. And this is the torque.
+9306|Torque.
+307|And the minus sign means that the torque brings the ball back to the bottom, from both sides.
+308|So the equation says: the rate of change of the angular momentum equals the torque. We gave it an angle, and it gave us the law of rotation, without being asked!
+309|And so we give the two terms two general names. The derivative of the Lagrangian with respect to q dot is the generalized momentum.
+9309|The generalized momentum.
+310|And its derivative with respect to q is the generalized force.
+9310|The generalized force.
+311|If the coordinate is in metres, they are the momentum and the force. And if it is an angle, they are the angular momentum and the torque. The equation is one, and the meaning follows the coordinate.
+312|We cancel the mass and the length of the rod, and reach the equation of the pendulum: the acceleration of the angle equals minus g over l, times the sine of theta.
+313|Question: where did the tension go? Why did it not appear in any line?
+314|Because the tension is always perpendicular to the motion of the ball. It changes its direction, and gives it no energy. And we wrote nothing but the energies.
+315|And when the angle is small, its sine is nearly equal to it, and the pendulum is like the mass on the spring. And if its length is one metre, the time of one oscillation is about two seconds.
+316|The method has passed a test whose answer we know. So let us give it a hard test.
+401|What do we want now? We want two equations for two angles, without any tension.
+402|The two coordinates: theta one for the first rod, and theta two for the second. And we measure both from the vertical line. The two rods are equal, and the two balls are equal.
+403|The velocity of the upper ball is easy, it is an ordinary pendulum. As for the lower one, its velocity is the sum of two vectors: the velocity of the upper ball that carries it, and its velocity around the upper ball.
+9403|Vectors.
+404|And the angle between the two vectors is the difference of the two angles. So the square of the sum has three terms: two squares, and a third term with both speeds together.
+405|We add up the kinetic energy of the two balls. The first term belongs to the first rod, and it carries both masses. The second term belongs to the second rod, and it carries one mass.
+406|And the third term ties the two motions together. Without it, each pendulum would move on its own. It is called the coupling term.
+9406|The coupling term.
+407|And the potential energy: the first angle lifts both balls, so it has two weights. And the second lifts one ball, so it has one weight.
+408|Then we put the Lagrangian into the equation, once for each angle. Two equations come out. And we see no tension in them.
+409|Read the first one from the left. The acceleration of the first angle, then the acceleration of the second, then a centrifugal term like the one we saw, then gravity. So the two angles are tied together.
+410|And we test the second equation in a case that we know. We hold the upper ball, so its velocity and its acceleration become zero. Two terms are left. It is the equation of the ordinary pendulum!
+411|And now the real test. We write a second program that knows nothing but Newton's law. In it the two rods are springs of steel, and it calculates the tension at every step. There are no angles in it, and no Lagrangian.
+412|We start the two programs from the same position. The two rings are from Newton, and the two balls are from our two equations. Watch.
+413|Five seconds of violent turning, and the gap between them is less than one millimetre! And the tension in the first rod reached about ten times the weight of a ball. And our two equations did not need it.
+414|Question: if we measure the second angle from the first rod, and not from the vertical line, what changes?
+415|The two equations change, and become longer. But the motion does not. We calculated it once more with the new coordinate, and it fell on the first. So choose the coordinates that make the calculation easy.
+416|And this pendulum has another secret. We release two copies, whose angles differ by one thousandth of a radian. After a few seconds, they part.
+417|And in an experiment published in nineteen ninety-two, the difference doubled every tenth of a second or so. And this is chaos.
+9417|Chaos.
+418|We study it in the twenty-eighth lecture. But now a question is left: can the coordinates themselves move?
+501|What do we want now? We want to write the motion as it is seen by somebody standing in an accelerating lift.
+502|Y is the height of the ball above the ground. And z is its height above the floor of the lift. And the lift goes up with an acceleration that we call a. So y equals z, plus half of a, t squared.
+503|The two energies know the ground, so we write them with y, and then we replace it. The velocity of the ball: z dot, plus the velocity of the lift, which is a times t.
+504|The derivative of the Lagrangian with respect to z dot is the mass times this velocity. And its derivative with respect to z is minus the weight.
+505|And the result: the mass times the acceleration of z, equals minus the mass, times g plus a. So whoever is inside the lift sees a stronger gravity.
+506|And the new term, minus m a, did not come from a body that pushes the ball, but from the motion of the coordinates. It is called the inertial force.
+9506|The inertial force.
+507|Question: the cable has snapped, and the lift is in free fall. What does somebody see who lets go of a ball inside it?
+508|The acceleration a has become minus g. We put it into the equation, and the acceleration of z is zero. The ball stays hanging in its place!
+509|And this is weightlessness. Gravity has not disappeared, but the coordinates fall with the ball.
+9509|Weightlessness.
+510|And this is not fantasy. In the city of Bremen in Germany there is a tower, one hundred and forty-six metres high. Inside it a capsule falls for four seconds and seven tenths.
+511|And in the capsule there is a laboratory. In it, scientists cooled about ten thousand atoms, until they became a single wave. And they watched it for a whole second as it spread. And they repeated the experiment more than one hundred and eighty times.
+512|In an ordinary laboratory, the atoms fall five metres in this second. And in the capsule they stay in front of the camera, because the two fall together.
+513|And from this idea Einstein began his way to the theory of gravity. So the choice of coordinates is not only a way to make things easy. It shows us what is real, and what is an effect of the way we measure.
+601|This is the whole board. And on it there are three ideas.
+602|First: as many numbers are enough as there are degrees of freedom. Its physical meaning: every constraint removes one number, and we do not need its force to know the motion.
+603|Second: the Euler-Lagrange equation has one form in all coordinates. Its physical meaning: the action belongs to the motion itself, not to the way we measure it.
+604|Third: the coordinate fixes the meaning of the momentum and the force. Its physical meaning: the angle gives us a torque, and the accelerating lift gives us the inertial force.
+605|And the robot arm in the factory is a double pendulum with a motor in every joint. Engineers write its motion in this same way: an angle for every joint, then an equation for every angle.
+606|And in the ledger of debts: today we paid the one about the difference of the two energies. Two are left: why may we leave out the force of the rod and the force of the ramp? And how does light find its way? And we add a third: where is friction in our equation?
+607|Answer from memory. A pendulum of three balls and three rods. How many equations do we need?
+608|Three. Six numbers minus three constraints. Three angles, so three equations.
+609|And a lift goes up at a constant speed. Does the weight change inside it?
+610|No. The acceleration a is zero, so the equation is the same. Experiments inside cannot reveal a constant speed. And this is Galileo's principle.
+611|The papers of today are three: the book of Lagrange, the experiment with the double pendulum, and the experiment with the atoms in the tower of Bremen.
+612|And now we look at the next lecture. A bead on a hoop of wire, and the hoop turns about itself. We turn it slowly, and the bead stays at the bottom.
+613|We go a little faster, and suddenly the bead climbs by itself! Who lifted it? And why did it stay at rest before that?
+614|This is the subject of the fourth lecture. Until we meet again.

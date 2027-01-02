@@ -1,0 +1,42 @@
+% sketch.tex: the four drawings of the notes (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{7A4FB5}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+\newcommand{\pivot}[1]{\draw ($#1+(-.5,0)$) -- ($#1+(.5,0)$); \foreach \i in {-4,...,4} \draw[line width=.5pt] ($#1+(\i*.11,0)$) -- ($#1+(\i*.11+.1,.13)$);}
+\begin{document}
+% 1 the pendulum
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (O) at (0,0); \coordinate (A) at (-52:3.2); \coordinate (V) at (0,-2.5216);
+\pivot{(O)} \draw[dashed,K!60] (O) -- (0,-3.6); \draw[line width=1.5pt] (O) -- (A) node[pos=.34,above right=-1pt] {$\ell$};
+\draw[G] (0,-.9) arc[start angle=-90,end angle=-52,radius=.9]; \node[G] at (-71:1.2) {$\theta$};
+\draw[dashed,K!60] (V) -- (A) node[pos=.45,below] {$\ell\sin\theta$}; \draw[<->,P] (-.35,0) -- (-.35,-2.5216) node[midway,left] {$\ell\cos\theta$};
+\draw[->,O,line width=1.3pt] (A) -- ($(A)+(128:1.15)$) node[pos=.85,above right=-1pt] {$F$}; \draw[->,P,line width=1.3pt] (A) -- ($(A)+(0,-1.1)$) node[right] {$mg$}; \draw[->,B,line width=1.3pt] (A) -- ($(A)+(38:1.3)$) node[below right=-1pt] {$\ell\dot\theta$};
+\fill[O] (A) circle (4pt);
+\end{tikzpicture}
+% 2 a free ball in polar coordinates
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (O) at (0,0); \coordinate (A) at (3.0,1.8); \draw[dashed,K!60] (-2.6,1.8) -- (6.3,1.8); \draw[K!60,dashed] (O) -- (0,2.3); \draw[<->] (-.3,0) -- (-.3,1.8) node[midway,left] {$b$};
+\draw[line width=1.5pt] (O) -- (A) node[pos=.55,below right=-1pt] {$r$}; \draw[G] (0,.8) arc[start angle=90,end angle=30.96,radius=.8]; \node[G] at (60:1.1) {$\theta$};
+\coordinate (R) at ($(A)+(30.96:1.886)$); \coordinate (S) at ($(A)+(-59.04:1.132)$); \coordinate (W) at ($(A)+(2.2,0)$);
+\draw[->,B,line width=1.3pt] (A) -- (R) node[above] {$\dot r$}; \draw[->,G,line width=1.3pt] (A) -- (S) node[below] {$r\,\dot\theta$}; \draw[->,O,line width=1.5pt] (A) -- (W) node[above right=-1pt] {$v$}; \draw[dashed,K!50] (R) -- (W) -- (S);
+\fill (O) circle (2pt) node[below left] {$O$}; \fill[O] (A) circle (4pt);
+\end{tikzpicture}
+% 3 the double pendulum and the sum of two velocities
+\begin{tikzpicture}[x=1cm,y=1cm]
+\coordinate (O) at (0,0); \coordinate (A) at (-62:2.2); \coordinate (C) at ($(A)+(-28:2.2)$); \node at (-1.3,.25) {(a)};
+\pivot{(O)} \draw[dashed,K!60] (O) -- (0,-1.7); \draw[dashed,K!60] (A) -- ($(A)+(0,-1.7)$); \draw[line width=1.5pt] (O) -- (A) node[pos=.5,above right=-1pt] {$\ell$} -- (C) node[pos=.5,above right=-1pt] {$\ell$};
+\draw[G] (0,-1) arc[start angle=-90,end angle=-62,radius=1]; \node[G] at (-76:1.32) {$\theta_1$}; \draw[B] ($(A)+(0,-.7)$) arc[start angle=-90,end angle=-28,radius=.7]; \node[B] at ($(A)+(-58:1.05)$) {$\theta_2$};
+\fill[O] (A) circle (4pt) node[below left=1pt] {$m$}; \fill[B] (C) circle (4pt) node[below right=1pt] {$m$};
+\begin{scope}[shift={(5.3,-2.7)}] \node at (-.3,2.95) {(b)}; \coordinate (P) at (0,0); \coordinate (Q) at (28:2.1); \coordinate (R) at ($(Q)+(62:1.5)$); \draw[dashed,K!50] (Q) -- ($(Q)+(28:1.1)$);
+\draw[->,G,line width=1.3pt] (P) -- (Q) node[midway,below right=-1pt] {$\ell\,\dot\theta_1$}; \draw[->,B,line width=1.3pt] (Q) -- (R) node[pos=.8,right=2pt] {$\ell\,\dot\theta_2$}; \draw[->,O,line width=1.5pt] (P) -- (R) node[midway,above left=-1pt] {$v_2$};
+\draw ($(Q)+(28:.6)$) arc[start angle=28,end angle=62,radius=.6]; \node at ($(Q)+(45:.9)$) {$\Delta$}; \end{scope}
+\end{tikzpicture}
+% 4 the lift
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=1.4pt] (-1.9,0) -- (3.1,0); \foreach \i in {-9,...,15} \draw[line width=.5pt] (\i*.2,0) -- (\i*.2-.13,-.14);
+\draw[line width=1.3pt,fill=B!8] (-1.1,1.3) rectangle (1.1,4.0); \draw (0,4.0) -- (0,4.8); \draw[K!50] (-1.35,0) -- (-1.35,4.8) (1.35,0) -- (1.35,4.8);
+\draw[<->,G] (-.55,1.3) -- (-.55,2.9) node[midway,left] {$z$}; \draw[dashed,K!60] (-.55,2.9) -- (2.3,2.9); \draw[<->] (2.1,0) -- (2.1,2.9) node[midway,right] {$y$}; \draw[->,O,line width=1.3pt] (1.75,3.4) -- (1.75,4.5) node[right] {$a$}; \fill[O] (.1,2.9) circle (4.5pt);
+\end{tikzpicture}
+\end{document}

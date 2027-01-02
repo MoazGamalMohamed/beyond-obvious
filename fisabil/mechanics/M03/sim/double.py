@@ -8,6 +8,7 @@ import numpy as np
 
 G, l, m = 10., 1., 1.                                          # m/s^2, length of each rod (m), mass of each ball (kg)
 K = 4e6                                                        # stiffness of a rod (N/m): about a steel wire of 5 mm
+PAIR = (2.5, 2.0)                                              # another start, for two copies that differ by one thousandth of a radian
 START, TEND = (2.0, 1.2), 8.                                   # theta_1, theta_2 at the start (rad), at rest; duration (s)
 
 
@@ -28,7 +29,7 @@ def newton(r0, T, dt=2e-5, every=250):
 
     def force(x1, y1, x2, y2): d1 = (x1 * x1 + y1 * y1) ** .5; dx, dy = x2 - x1, y2 - y1; d2 = (dx * dx + dy * dy) ** .5; t1, t2 = K * (d1 - l), K * (d2 - l); a, b, c, e = t1 * x1 / d1, t1 * y1 / d1, t2 * dx / d2, t2 * dy / d2; return (c - a) / m, (e - b) / m - G, -c / m, -e / m - G, t1, t2
     # start with the small stretch that carries the balls at rest, so that the rods do not ring
-    c, s = np.cos, np.sin; a, b = START; cc = c(a - b); t2 = m * G * (c(b) - c(a) * cc + 0) if 0 else None
+    c, s = np.cos, np.sin; a, b = START; cc = c(a - b)
     M = np.array([[1, -cc], [-cc, 2]]); t = np.linalg.solve(M, [m * G * c(a), 0]); d = t / K; x1, y1 = (l + d[0]) * s(a), -(l + d[0]) * c(a); x2, y2 = x1 + (l + d[1]) * s(b), y1 - (l + d[1]) * c(b)
     f = force(x1, y1, x2, y2); h = dt / 2; acc = [f[4], f[5]]; n = round(T / dt); st = [0., 0.]
     for i in range(n + 1):
@@ -61,4 +62,12 @@ if __name__ == '__main__':
     for t in (1, 2, 3, 4, 5, 6, 8): print('first %d s: largest distance between the two calculations %.1e m' % (t, D[:round(t / dt) + 1].max()))
     w = m * G; print('energy drift of A: %.1e J; tension of rod 1 from %.1f to %.1f weights, rod 2 from %.1f to %.1f; other coordinates: %.1e rad; angles between %.1f %.1f and %.1f %.1f' % (np.ptp(E), ten[:, 0].min() / w, ten[:, 0].max() / w, ten[:, 1].min() / w, ten[:, 1].max() / w, gap, A[:, 0].min(), A[:, 1].min(), A[:, 0].max(), A[:, 1].max()))
     assert D[:round(5 / dt)].max() < .01 and gap < 1e-4
-    r = lambda z: np.round(z, 5).tolist(); json.dump(dict(g=G, l=l, dt=dt, start=START, ang=r(A), newton=r(N), ten=r(ten / w), dist=[float('%.3g' % q) for q in D]), open(sys.argv[1], 'w'), separators=(',', ':'))
+    C = []                                                                                 # two copies, started one thousandth of a radian apart
+    for e in (0, 1e-3):
+        s = np.array([PAIR[0] + e, PAIR[1], 0., 0.]); Z = [s]
+        for i in range(n):
+            for _ in range(sub): s = rk4(lagrange, s, dt / sub)
+            Z.append(s)
+        C.append(np.array(Z))
+    PZ = [np.array([places(a, b) for a, b in c[:, :2]]) for c in C]; apart = np.hypot(*(PZ[0] - PZ[1])[:, 2:].T); print('copies: the lower balls are 1 cm, 10 cm, 1 m apart after', [round(float(np.argmax(apart > q) * dt), 2) for q in (.01, .1, 1.)], 's'); k = round(5 / dt); print('first 5 s: tension of rod 1 up to %.1f weights' % (ten[:k, 0].max() / w))
+    r = lambda z: np.round(z, 5).tolist(); json.dump(dict(g=G, l=l, dt=dt, start=START, ang=r(A[:, :2]), copies=[r(c[:, :2]) for c in C], newton=r(N), ten=r(ten / w), dist=[float('%.3g' % q) for q in D]), open(sys.argv[1], 'w'), separators=(',', ':'))
