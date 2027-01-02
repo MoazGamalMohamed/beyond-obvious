@@ -1,0 +1,3 @@
+# join.sh CLIPDIR SOUND OUT [CRF]: clips + sound -> the finished Short, then its loudness, longest silence and size
+cd $1; [ -n "$(ls *.lock 2>/dev/null)" ] && { echo "not finished"; exit 1; }; ls g_*[0-9].mp4 | sed "s/.*/file '&'/" > list2.txt; ffmpeg -v error -y -f concat -safe 0 -i list2.txt -i $2 -map 0:v -map 1:a -c:v libx264 -preset fast -crf ${4:-20} -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -movflags +faststart $3
+ffprobe -v error -show_entries stream=codec_name,width,height,duration,nb_frames -of csv=p=0 $3; ffmpeg -hide_banner -nostats -i $3 -af "ebur128=peak=true:framelog=quiet,silencedetect=n=-45dB:d=0.5" -vn -f null - 2>&1 | grep -E "I:|Peak:|silence_dur"; ls -la $3 | awk '{print $5}'

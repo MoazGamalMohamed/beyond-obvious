@@ -1,0 +1,2 @@
+# copies the sources into the repo folder
+cd /home/user/inv; R=/home/user/beyond-obvious/fisabil/invite; for n in $(seq 106 149); do [ -f src/e$n.js ] && cp src/e$n.js $R/batch/src/; [ -f /home/user/anim/srcv/v$n.js ] && cp /home/user/anim/srcv/v$n.js $R/batch/detective/; done; cp src/k.js $R/batch/src/; cp L/*.py L/*.sh L/*.js L/rw.json $R/batch/scripts/; cp render.js st.sh tlx.py $R/; cp L/PLAN.md $R/PLAN.md; cd $R; git add -A .; git status -s | head -80

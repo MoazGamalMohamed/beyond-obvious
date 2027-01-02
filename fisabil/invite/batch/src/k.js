@@ -1,0 +1,48 @@
+// The common kit of the invitation Shorts from FS-E106 on: clock, big words, arrows, graphs, a lit 3D stage. Every frame is a function of the time alone.
+import * as L from '../film/lib.js'; import { caption, word, pill, fonts, clamp, lerp, ss, lin, back, breaks } from './cap.js'; import TL from 'timeline';
+export { L, caption, word, pill, clamp, lerp, ss, lin, back, breaks, TL }; export const { THREE, V, C, PI, TAU, io, phys, mesh, glow } = L;
+export let g, f, cv; const B0 = Math.floor(+Object.keys(TL.lines)[0] / 100) * 100;
+// at(line, 'w3') = the moment the 3rd word is said; at(line, .5) = half of the line; at(line, 'e') = its end
+export const at = (i, q = 0) => { const l = TL.lines[B0 + i]; if (!l) return TL.dur; if (typeof q === 'string') { if (q === 'e') return l.e; const w = l.w[+q.slice(1) - 1]; if (!w) throw new Error('word ' + i + q); return w[0]; } return lerp(l.s, l.e, q); };
+export const YE = '#ffd83a', RE = '#ff6a55', GR = '#4fe08a', BL = '#6fc8ff', OR = '#ffa23c', WH = '#fff', DIM = '#cfe2f5';
+export const EV = new Set(); globalThis.__ev = EV;
+export const pop = (t, a, d = .32) => { if (t > a && t < a + d && a > .05) EV.add('p' + a.toFixed(2)); return back(lin(a, a + d, t)); };             // 0 -> 1 with a small jump, from the moment a
+export const bgd = (a = '#0d2b40', b = '#071421') => { const q = g.createLinearGradient(0, 0, 0, 1920); q.addColorStop(0, a); q.addColorStop(1, b); g.fillStyle = q; g.fillRect(0, 0, 1080, 1920); };
+export const shade = (y0 = 0, y1 = 620, a = .7) => { const q = g.createLinearGradient(0, y0, 0, y1); q.addColorStop(0, `rgba(4,14,24,${a})`); q.addColorStop(1, 'rgba(4,14,24,0)'); g.fillStyle = q; g.fillRect(0, Math.min(y0, y1), 1080, Math.abs(y1 - y0)); };
+// big words: T(text, y, size, {c, k, x}); a long text is made smaller until it fits
+export const T = (s, y, size, o = {}) => { g.save(); g.font = `${size}px "LZ","BX"`; const w = g.measureText(s).width + size * .2, m = o.max ?? 1000; g.restore(); word(g, s, o.x ?? 540, y, w > m ? size * m / w : size, o); };
+export const lab = (s, x, y, size = 54, o = {}) => word(g, s, x, y, size, { font: '"BB","BL"', w: 800, lw: size * .2, c: DIM, ...o });
+export const num = (s, x, y, size, o = {}) => word(g, String(s), x, y, size, { font: '"BL"', w: 800, ltr: 1, ...o });
+export const en = (s, x, y, size = 62, o = {}) => word(g, s, x, y, size, { font: '"BL"', w: 700, ltr: 1, c: '#bfe6ff', ...o });
+export function arrow(x0, y0, x1, y1, col, w = 24, a = 1) { const l = Math.hypot(x1 - x0, y1 - y0); if (l < 3 || a <= 0) return; const h = Math.min(w * 2.6, l * .6), ux = (x1 - x0) / l, uy = (y1 - y0) / l; g.save(); g.globalAlpha *= a; g.lineCap = 'round'; g.shadowColor = col; g.shadowBlur = 20; g.strokeStyle = g.fillStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1 - ux * h * .8, y1 - uy * h * .8); g.stroke(); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 - ux * h - uy * h * .55, y1 - uy * h + ux * h * .55); g.lineTo(x1 - ux * h + uy * h * .55, y1 - uy * h - ux * h * .55); g.closePath(); g.fill(); g.restore(); }
+// a curve y(x) for x in 0..u (share of the width), glowing
+export const curve = (fn, x0, x1, col, w = 10, o = {}) => { const n = o.n ?? 240, u = o.u ?? 1; if (u <= 0) return; g.save(); g.globalAlpha *= o.a ?? 1; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = w; if (o.glow !== 0) { g.shadowColor = col; g.shadowBlur = o.glow ?? 22; } if (o.dash) g.setLineDash(o.dash); g.beginPath(); for (let i = 0; i <= n; i++) { const q = i / n * u, x = lerp(x0, x1, q), y = fn(q); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.restore(); };
+export const line = (x0, y0, x1, y1, col = DIM, w = 6, o = {}) => { g.save(); g.globalAlpha *= o.a ?? 1; g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; if (o.dash) g.setLineDash(o.dash); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.restore(); };
+export const dot = (x, y, r, col, o = {}) => { const k = o.k ?? 1; if (k <= 0) return; g.save(); g.globalAlpha *= o.a ?? 1; g.translate(x, y); g.scale(k, k); if (o.glow !== 0) { g.shadowColor = col; g.shadowBlur = o.glow ?? r * .8; } g.fillStyle = col; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill(); g.shadowBlur = 0; if (o.ball !== 0) { const q = g.createRadialGradient(-r * .3, -r * .35, 0, 0, 0, r); q.addColorStop(0, 'rgba(255,255,255,.7)'); q.addColorStop(.5, 'rgba(255,255,255,.06)'); q.addColorStop(1, 'rgba(0,0,0,.2)'); g.fillStyle = q; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill(); } if (o.st) { g.strokeStyle = o.st; g.lineWidth = o.lw ?? 6; g.stroke(); } g.restore(); };
+export const box = (x, y, w, h, r, col, o = {}) => { const k = o.k ?? 1; if (k <= 0) return; g.save(); g.globalAlpha *= o.a ?? 1; g.translate(x + w / 2, y + h / 2); g.scale(k, k); g.rotate(o.rot ?? 0); if (o.sh) { g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 40; g.shadowOffsetY = 18; } g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, r); if (col) { g.fillStyle = col; g.fill(); } g.shadowColor = 'transparent'; if (o.st) { g.strokeStyle = o.st; g.lineWidth = o.lw ?? 6; g.stroke(); } g.restore(); };
+export const poly = (p, col, o = {}) => { g.save(); g.globalAlpha *= o.a ?? 1; g.lineJoin = 'round'; g.beginPath(); p.forEach((q, i) => i ? g.lineTo(...q) : g.moveTo(...q)); if (o.open !== 1) g.closePath(); if (col) { g.fillStyle = col; g.fill(); } if (o.st) { g.strokeStyle = o.st; g.lineWidth = o.lw ?? 6; g.stroke(); } g.restore(); };
+export const sect = (x, y, r, a0, a1, col, a = 1) => { g.save(); g.globalAlpha *= a; g.fillStyle = col; g.beginPath(); g.moveTo(x, y); g.arc(x, y, r, a0, a1); g.closePath(); g.fill(); g.restore(); };
+export const alpha = (a, fn) => { if (a <= .003) return; g.save(); g.globalAlpha *= a; fn(); g.restore(); };
+export const put = (x, y, k, rot, fn) => { if (k <= 0) return; g.save(); g.translate(x, y); g.rotate(rot); g.scale(k, k); fn(); g.restore(); };
+export const axes = (x0, y0, w, h, xl, yl) => { arrow(x0, y0, x0 + w, y0, DIM, 7); arrow(x0, y0, x0, y0 - h, DIM, 7); if (xl) lab(xl, x0 + w / 2, y0 + 52, 50); if (yl) lab(yl, x0 - 50, y0 - h / 2, 50, { rot: -PI / 2 }); };
+// 3D: stage() = scene + camera + floor + lights; show() draws it on the page and gives P(x,y,z) -> page point
+export function stage(o = {}) {
+  const s = new THREE.Scene(), c = L.cam(o.fov ?? 40, 200); s.background = C(o.bg ?? 0x0a1c2e); if (o.fog !== 0) s.fog = new THREE.Fog(o.bg ?? 0x0a1c2e, o.near ?? 14, o.far ?? 34); s.environment = f.env(1); s.environmentIntensity = o.env ?? .75; if (o.floor !== 0) { const q = new THREE.Mesh(new THREE.CircleGeometry(50, 80).rotateX(-PI / 2), new THREE.MeshStandardMaterial({ color: o.floor ?? 0x1b3850, roughness: .6, metalness: .1 })); q.receiveShadow = true; q.position.y = o.fy ?? 0; s.add(q); }
+  const sun = L.sun(s, o.sunc ?? 0xfff2dd, o.sun ?? 2.8, o.sp ?? [4, 9, 6], { sh: o.sh ?? 7, ms: 1024 }); L.point(s, 0x4fb8ff, 22, [-6, 4, 3]); L.point(s, 0xffb060, 18, [6, 3, -4]); return { s, c, sun };
+}
+export function show(S, p, to, t, o = {}) { const { s, c } = S; c.fov = o.fov ?? c.fov; L.aim(c, p, to, o.roll ?? 0, o.shake ?? .006, t); f.hasP = false; g.drawImage(f.render(s, c, { bloom: .2, vg: .32, sat: 1.12, con: .1, ex: 1.05, gr: 0, ...o.r }), 0, 0, 1080, 1920); const v = V(); return (x, y, z) => { v.set(x, y, z).project(c); return [(v.x * .5 + .5) * 1080, (.5 - v.y * .5) * 1920]; }; }
+export const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .5, metalness: 0, ...o });
+export const rbox = (w, h, d, r = .05) => new L.RoundedBoxGeometry(w, h, d, 4, r), ball = (r, n = 40) => new THREE.SphereGeometry(r, n, n * .7 | 0), cyl = (a, b, h, n = 48) => new THREE.CylinderGeometry(a, b, h, n);
+export const tex = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return t; };
+export const person = (x, y, s, col, o = {}) => put(x, y, s, 0, () => { dot(0, -150, 46, o.skin ?? '#f0c08c', { glow: 0 }); g.fillStyle = col; g.beginPath(); g.moveTo(-70, 60); g.quadraticCurveTo(-72, -92, 0, -92); g.quadraticCurveTo(72, -92, 70, 60); g.closePath(); g.fill(); });
+// run({build, shots:[[start, draw(t)], ...]}) -> init, frame
+export function run({ build, shots }) {
+  return {
+    init: async (sc = 1, fb) => { await fonts(fb); cv = document.getElementById('c'); cv.width = 1080 * sc; cv.height = 1920 * sc; g = cv.getContext('2d'); g.setTransform(sc, 0, 0, sc, 0, 0); if (build) { f = new L.Film(sc); build(); } return TL.dur; },
+    frame: (t, ql = .93) => { let k = 0; shots.forEach((x, i) => { if (t >= (typeof x[0] === 'function' ? x[0]() : x[0])) k = i; }); EV.add('s' + (typeof shots[k][0] === 'function' ? shots[k][0]() : shots[k][0]).toFixed(2)); g.globalAlpha = 1; g.fillStyle = '#071421'; g.fillRect(0, 0, 1080, 1920); shots[k][1](t); const ls = Object.values(TL.lines), l = ls.find((l, i) => t >= l.s - .08 && t < (ls[i + 1] ? Math.min(ls[i + 1].s - .08, l.e + .5) : TL.dur)); if (l) { const G = g.createLinearGradient(0, 1260, 0, 1920); G.addColorStop(0, 'rgba(5,14,24,0)'); G.addColorStop(.2, 'rgba(5,14,24,.55)'); G.addColorStop(1, 'rgba(5,14,24,.65)'); g.fillStyle = G; g.fillRect(0, 1260, 1080, 660); caption(g, l, t); } return cv.toDataURL('image/jpeg', ql); }
+  };
+}
+// the last page: a question, and the card with the name of the full video
+export const invite = (t, i, q, name, o = {}) => { T(q, o.y ?? 270, o.size ?? 150, { c: YE, k: pop(t, at(i) - .05) }); pill(g, name, 540, (o.y ?? 270) + 205, o.ps ?? 62, { k: pop(t, at(i, o.w ?? 'w3')) }); };
+
+export const rnd = (i, k = 0) => { const q = Math.sin(i * 127.1 + k * 311.7 + 7.3) * 43758.5453; return q - Math.floor(q); };
