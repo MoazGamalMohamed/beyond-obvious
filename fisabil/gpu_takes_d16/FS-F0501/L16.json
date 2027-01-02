@@ -1,7 +1,6 @@
 {
  "k": 7,
- "path": "/tmp/takes/FS-F0501/L16.c0.wav",
- "score": 2,
+ "score": 4,
  "ear_bad": [],
  "sound": [],
  "pauses": [],
@@ -10,7 +9,8 @@
  "vowel": [],
  "heavy_bad": [],
  "hes": [
-  "rushed: 33 phones/s vs line 18"
+  "shadda on و not confirmed: هو",
+  "shadda on ق not confirmed: دقة"
  ],
  "unref": [
   "بِيِعْمِل",
@@ -21,59 +21,61 @@
   "E": "طب هو بيعمل ايه في كل دقه دي",
   "C": "طب هو بيعمل إيه في كل دقة دي"
  },
- "phones": "T A b h u w a b i y a E m i l < ii f i k u ll i d a < a d ii",
- "ipa": "t b h uː w a b i j aː m i a l ʔ i f i k u l l d a ʔ a dʒ iː",
+ "phones": "T A b h u w a b i E m i l < ii f k u ll i d a < a d ii",
+ "ipa": "t a b h uː w a b i ʕ m i l ʔ iː s k u l d a ʔ a d iː",
  "words": [
   [
    "طب",
    0.0,
-   0.16
+   0.18
   ],
   [
    "هو",
-   0.16,
-   0.34
+   0.18,
+   0.36
   ],
   [
    "بيعمل",
-   0.34,
-   0.76
+   0.36,
+   0.78
   ],
   [
    "إيه",
-   0.76,
-   0.92
-  ],
-  [
-   "في",
-   0.92,
+   0.78,
    0.98
   ],
   [
-   "كل",
+   "في",
    0.98,
+   1.02
+  ],
+  [
+   "كل",
+   1.02,
    1.2
   ],
   [
    "دقة",
    1.2,
-   1.42
+   1.44
   ],
   [
    "دي؟",
-   1.42,
-   1.68
+   1.44,
+   1.76
   ]
  ],
- "say": "طَب هُوَّ بِيِعْمِل إِيه فِي كُلّ دقة دِي؟",
- "i": 16,
+ "say": "طَب هُوَّ بِيِعْمِل إِيه في كُلّ دَءَّة دِي؟",
  "text": "طب هو بيعمل إيه في كل دقة دي؟",
- "takes": 3,
- "sec": 226,
- "all_scores": [
-  2,
-  3,
-  2
- ],
- "model": "/tmp/m/mergedM3"
+ "model": "/tmp/m/mergedM3",
+ "swaps": [
+  {
+   "words": [
+    "*"
+   ],
+   "donor": "/tmp/fs_swap/FS-F0501_L16_line/L16.c4.wav",
+   "say": "طَب هُوَّ بِيِعْمِل إِيه في كُلّ دَءَّة دِي؟",
+   "pace": 0.1
+  }
+ ]
 }
