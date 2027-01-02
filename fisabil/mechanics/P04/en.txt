@@ -1,0 +1,127 @@
+1|A ship flies behind the space station, on the same orbit. It wants to catch up, so it speeds up. And after one turn, it is even further behind!
+2|So the commander tries the opposite: he brakes. And after one turn, he reaches the station! How can we brake and get ahead?
+3|And another ship passes near Jupiter, without using its engine. It goes in slow, comes out fast, and never returns to the Sun. Who pushed it?
+4|This is the fourth session of problems. It has ten problems on three lectures: Kepler's laws, the orbit that turns, and scattering. And all of them in one voyage between the planets.
+5|After every question, pause the video and try to solve it on paper.
+6|And we have three questions to ask about every path: is it closed or open? What does the energy say? And what does the angular momentum say?
+101|Problem one. The station is on a circular orbit, with a period of ninety-two minutes. Our ship is fifty kilometres behind it, on the same orbit.
+102|We want to reach it after one turn. In which direction do we push? And by how much do we change the speed? Pause the video now, and try.
+103|Solution. We brake, so the energy goes down. It is the energy that fixes the long axis, so the axis gets smaller. And by Kepler's third law, the period gets shorter.
+104|So we return to the point where we braked ahead of time. That is how we gain distance on the station.
+105|Now the calculation. If the speed drops by a small fraction, the axis drops by twice that fraction. And the time follows the axis to the power three halves. So the time drops by three times the fraction.
+106|We multiply by the orbital speed, and out comes the distance that we gain: three, times the period, times the change of speed.
+107|We want fifty kilometres. So it is enough to brake by three metres per second! On arrival we give the three metres per second back, and we stand beside the station.
+108|A program that knows only gravity braked by three metres per second. After one turn the ship arrived, with less than two hundred metres left to go.
+109|Question: and what happens if we push straight towards the station?
+110|We get closer for a few minutes. Then our orbit rises and its period grows, so we fall behind by another fifty kilometres. In 1965, the pilot of Gemini 4 pushed his craft towards his rocket, and it moved away from it!
+111|The gist of the problem: in orbit, less energy means a shorter turn. Whoever wants to get ahead must brake.
+201|Problem two. The Earth is not exactly a ball. It bulges at the equator, by about twenty-one kilometres.
+202|A satellite moves above the equator on an ellipse, about seven thousand kilometres from the centre. Does the ellipse stay in place, or does it turn? And in which direction?
+203|Solution. We picture the bulge as a ring of mass around the Earth. The satellite is close to one part of it, and far from the other part. And the close part pulls more.
+204|So a small additional pull remains, towards the inside. And it grows quickly as the satellite comes closer to the Earth.
+205|And we know the rule from Lecture 10. If the total force falls faster than the square of the distance, the orbit turns forward.
+206|The angle in every turn is: three pi, times the oblateness coefficient, times the square of the ratio of the Earth's radius to the size of the orbit.
+9206|The oblateness coefficient, J two.
+207|This coefficient is about one part in a thousand. So the ellipse turns by half a degree in every turn, and seven degrees in a day. In fifty days, it points in its first direction again!
+208|We tested this in the computer. We built the bulge from eighteen thousand small masses, and added up their pull. The program does not know the formula. And it also gave half a degree.
+209|Question: this ellipse turns all the way round in fifty days, while the ellipse of Mercury hardly turns. The Sun also bulges a little. So why do we not see this effect for Mercury?
+210|Because the effect gets smaller with the square of the distance. Our satellite is close to the ground. But the distance of Mercury is eighty times the radius of the Sun. And the bulge of the Sun itself is very small.
+211|The gist of the problem: an orbit feels the shape of the body. From the turning of satellite orbits, we measured the bulge of the Earth with precision.
+301|Problem three. In 1965, a smooth metal ball was launched into space. Its radius is fifty-six centimetres, and there is no instrument in it.
+302|We send radar waves to it, and it reflects them like a mirror. In which direction do most of them go? And how large does the ball look to the radar?
+303|Solution. A ray passes at a distance b from the line through the centre. It reaches the surface, and bounces off. The angle of incidence equals the angle of reflection.
+304|From the triangle we find the scattering angle theta: b equals the radius, times the cosine of half theta.
+305|And we count as we counted in Lecture 11. The area of a ring of rays, divided by the part of the sky that it fills.
+306|All of theta cancels! What remains is a quarter of the square of the radius. So the ball sends the waves equally in all directions.
+307|We add up all the directions: four pi, times a quarter of the square of the radius. This is the area of the shadow of the ball. And here it is one square metre! That is why they chose this size.
+308|The computer shot more than one hundred and fifty thousand rays, without aiming. It knows nothing but the law of the mirror. And the count was the same in every direction.
+309|Question: a flat mirror reflects more strongly. So why did they choose a ball?
+310|Because a mirror sends the wave in one direction, and that may not be our direction. But however the ball turns, we see the same area. So it became a standard with which we calibrate radars.
+311|The gist of the problem: counting draws the shape. The nucleus sends most of the particles forward, and the hard ball sends them everywhere.
+401|Problem four. Asteroids come from far away, at five kilometres per second. They are spread evenly, like rain.
+402|Without gravity, only those that head for the disc of the Earth would hit us. By how much does gravity enlarge this disc?
+403|Solution. We look for the last asteroid that hits. Its path just touches the surface of the Earth. And there its velocity is perpendicular to the radius.
+404|The angular momentum is conserved. So the impact parameter times the far speed equals the radius of the Earth times the speed at the touch.
+405|And the energy is conserved. So the square of the speed at the touch is the square of the far speed, plus the square of the escape speed.
+406|So we get the area of the net: the area of the disc, times one plus the square of the ratio of the two speeds, escape over far.
+9406|Gravitational focusing.
+407|The escape speed from the Earth is about eleven kilometres per second, and the far speed is five. So the number is six. Gravity made the Earth a target six times larger!
+408|The computer throws one stone after another, and looks for the last one that touches the Earth. It tried eight speeds, and all its points are on the curve of the formula.
+409|Question: for which asteroids is the net of the Earth wider: the fast ones, or the slow ones?
+410|The slow ones. Gravity pulls them for a longer time, so their path bends more. The fast ones hardly bend, and for them the net is almost only the disc of the Earth.
+411|The gist of the problem: two conservation laws are enough, and we drew no path. This is also how planets grew: the heavier one has a wider net, so it collects more, so it gets heavier.
+501|Problem five. We send the ship to Mars. Its distance from the Sun is one and a half times the distance of the Earth. And we want to use the least fuel.
+502|What is the shape of the path? How many days does it take? And where is Mars on the day of the launch?
+503|Solution. We want an ellipse that touches both orbits. Its nearest point is at the Earth, and its farthest point is at Mars. It is called the Hohmann orbit.
+9503|The Hohmann transfer orbit.
+504|Its long axis is the sum of the two distances. So half of it is about one and a quarter times the distance of the Earth.
+505|And now Kepler. The time in years is this number to the power three halves. And we cover only half a turn. So the result is two hundred and fifty-nine days.
+506|But Mars moves too. In these days it covers one hundred and thirty-six degrees, and we cover one hundred and eighty. So it must be forty-four degrees ahead of the Earth on the day of the launch.
+507|This happens once in about twenty-six months. That is why spacecraft leave for Mars at about the same time.
+508|The computer does not know the ellipse. It knows only the pull of the Sun, and looks for the smallest push that reaches the orbit of Mars. It found three kilometres per second, and two hundred and fifty-nine days.
+509|Question: the astronauts have reached Mars. Can they go back the next day, on a path like this one?
+510|No. The Earth will not be in its place when they arrive. They must wait about fifteen months! So the journey there and back takes more than two and a half years.
+511|The gist of the problem: Kepler's third law is a timetable. The distance fixes the time, and the time fixes the day of the launch.
+601|Problem six. We have landed, and there is a rock in front of us. What atoms is it made of? We have a source of alpha particles, and a detector that measures the energy of those that bounce back.
+602|An alpha particle went out with an energy that we know, and came back with fifty-six per cent of it. What nucleus did it hit?
+603|Solution. The nucleus was at rest, so it took a part of the energy and recoiled. We look from the centre of mass, as we did in Lecture 9.
+604|From there the collision is easy. Each body goes back with its own speed, in the opposite direction.
+605|Then we return to the laboratory. The ratio of the returning speed to the outgoing speed is the difference of the two masses over their sum. And the ratio of the energies is its square.
+606|The mass of the alpha is four. The square root of fifty-six per cent is three quarters. So the mass of the nucleus is twenty-eight. It is silicon!
+607|Oxygen gives back thirty-six per cent, and iron seventy-five. So every element has a number by which it is known, like a fingerprint. The computer knows only the electric repulsion, and it gave the same numbers.
+608|And this really happened. In 1967, the spacecraft Surveyor 5 landed on the Moon. In this way we learned for the first time what its ground is made of: a rock like basalt.
+609|Question: can this instrument detect hydrogen?
+610|No. The nucleus of hydrogen is lighter than the alpha, so it never sends it back. When a heavy ball hits a light ball, it continues on its way forward.
+611|The gist of the problem: the energy that returns measures the mass of the nucleus. This is the same problem of two bodies, from the stars to the atoms.
+701|Problem seven is the puzzle of the beginning. Jupiter moves around the Sun at thirteen kilometres per second. Our ship approaches it at ten, perpendicular to its path.
+702|We want Jupiter to bend its path by ninety degrees, into the direction of its own motion. At what distance do we aim? And what does its speed become, as the Sun sees it?
+703|Solution. This is scattering, like Rutherford scattering, but here the force attracts. The angle is the same: the tangent of half theta is G times the mass of Jupiter, over b times the square of the speed.
+704|The tangent of half of ninety is one. So b is one and a quarter million kilometres. Eighteen times the radius of Jupiter.
+705|Seen from Jupiter, the ship came in with ten and went out with ten. Only the direction changed. So where is the gain?
+706|We look from the Sun, and add the velocity of Jupiter. Before the encounter the two velocities were perpendicular: sixteen and a half. Afterwards they are in the same direction: twenty-three!
+707|Escape from the Sun needs eighteen and a half there. So the ship came in on a closed orbit, and went out on an open path.
+708|The computer let the two bodies move together, with only the pull between them. The path bent by ninety degrees, and the ship went out at twenty-three kilometres per second.
+709|Question: there is no fuel here, and the energy of the ship went up. So who paid?
+710|Jupiter! The ship pulled it as it pulled the ship, so it slowed down a little. But it is very heavy, so we cannot measure what it lost.
+9710|A gravity assist.
+711|The gist of the problem: from the planet we see a scattering that does not change the speed. From the Sun we see a gain, because the planet itself is moving.
+801|Problem eight. We have reached Pluto. It has a large moon, called Charon. They are about twenty thousand kilometres apart, and go round together once in six point four days.
+802|And Pluto itself moves on a small circle, with a radius of two thousand one hundred kilometres. What is the mass of each of them?
+803|Solution. Kepler's third law gives the sum of the two masses: the cube of the distance, over the square of the time. The result is about one and a half times ten to the twenty-two kilograms.
+804|And the centre of mass divides the distance between them, closer to the heavier one. So Pluto's share of the distance is Charon's share of the mass: eleven per cent.
+805|The radius of Pluto is about one thousand two hundred kilometres. So the centre of mass is outside Pluto, in the space between them! Neither goes round the other. Both go round an empty point.
+806|We divide the mass of Pluto by its volume. Its density is less than twice the density of fresh water. So it is a mixture of rock and ice. We saw a motion from far away, and learned what is inside!
+807|We put two masses in the computer, and Newton's law alone. We measured the time and the small circle, as an observer does. Then we calculated, and the two masses came out as we had put them in.
+808|Question: an astronaut on Pluto looks at Charon. And Pluto also turns on its own axis once in six point four days. When does Charon set?
+809|It never sets! The two times are equal, so Charon hangs in the sky in one place. And whoever lives on the other side never sees it.
+810|The gist of the problem: the time gives the sum of the two masses, and the centre of mass gives the share of each of them.
+901|Problem nine. What if the Earth suddenly stopped in its place? Nothing would keep it from falling into the Sun.
+902|How many days does the fall take? And we want the answer from Kepler's law alone, without an integral!
+903|Solution. We start with the orbit of the Earth, and squeeze it from both sides. It becomes a thin ellipse, then a thinner one. In the end it becomes a line: one end at the Earth, and the other at the Sun.
+904|So the fall is half a turn on this thin ellipse. And its whole long axis is the distance of the Earth. So half of the axis is now half of what it was.
+905|And Kepler says: if half of the axis shrinks to one half, the time gets shorter by two to the power three halves, about three times. Then we take half of the turn.
+906|The result is sixty-five days! And we did not calculate any integral.
+907|The computer released the Earth from rest, and counted the days. It arrived after sixty-five days. And most of the way is covered in the last days!
+908|Question: and if the ship stops four times as far away, what does the time become?
+909|Four to the power three halves: eight times. So it becomes one point four years. In this same way one calculates how long a cloud of gas needs to fall onto itself and become a star.
+910|The gist of the problem: the time depends only on the long axis, not on the width of the orbit. The hard case is the end of a case that we know.
+931|Problem ten. In October 2017, an observatory in Hawaii saw a small, fast object. It passed the Sun at a quarter of the distance of the Earth, and its eccentricity is one point two.
+932|Is it from the solar system? And what was its speed before it came near the Sun?
+933|Solution. The eccentricity is larger than one. So the path is a hyperbola, and open. And the energy is positive. So it was never bound to the Sun.
+934|From the energy and the angular momentum we get the square of the far speed: G times the mass of the Sun, over the nearest distance, times the eccentricity minus one.
+935|The result is twenty-six kilometres per second, when it is far from the Sun. It came from another star! It was named Oumuamua, which in the language of Hawaii means: a messenger from afar who arrived first.
+936|And by how much was its path bent? The sine of half the angle is one over the eccentricity. So it turned by one hundred and thirteen degrees.
+937|In the computer we threw a stone from very far away towards the Sun alone, with the speed that was published. It also turned by one hundred and thirteen degrees.
+938|Question: near the Sun its speed became eighty-seven kilometres per second. Did it go out faster than it came in?
+939|With gravity alone, no. What it took on the way in, it gave back on the way out. But precise measurements found a very small additional push, and scientists are still looking for its cause.
+940|The gist of the problem: the sign of the energy tells us where a body came from. Negative: it is one of ours. Positive: it is a visitor, and it will not come back.
+961|We tested all the solutions in the computer. These programs contain Newton's law, the electric repulsion, and the law of the mirror. We did not tell them that an orbit is an ellipse.
+962|In the first column is our calculation, and in the second the result of the computer. They agree in all ten problems.
+963|And we return to the two puzzles of the beginning. The one who braked went down to an orbit with a shorter time, and got ahead. And the ship near Jupiter took from Jupiter's own motion.
+964|And we have three ideas that we can use in other problems.
+965|First: the energy gives the long axis, and the axis gives the time. That is how we caught the station, reached Mars, and fell into the Sun.
+966|Second: if the path is open, we ask about what is far away, before the encounter and after it. That is how we knew the rock, the net of the Earth, and the visitor.
+967|Third: we choose the place from which we look. From the centre of mass the problem becomes easy, and then we go back. This is the secret of Jupiter.
+968|In the notes of the three lectures there are twenty-one problems, each with its solution. Solve what you can, then compare.
+969|Today every body was free in wide space. Next time we tie two pendulums together with a spring, and push one of them. Why does it stop after a while, and the other one start to move?
+970|Until we meet again.

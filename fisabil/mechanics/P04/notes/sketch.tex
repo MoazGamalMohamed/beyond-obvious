@@ -1,0 +1,36 @@
+% sketch.tex: the drawings of the written solutions (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{7A4FB5}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K}}
+\begin{document}
+% 1 the bulge as a ring of masses
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[fill=B!15,draw=B] (0,0) circle (1); \foreach \i in {0,20,...,340} {\fill[O] (\i:1.2) circle (.05);}
+\fill[K] (3.6,0) circle (.09); \draw[->,O,line width=1.4pt] (3.5,.13) -- (2.3,.13) node[midway,above] {near side}; \draw[->,P] (3.5,-.13) -- (3.05,-.13) node[midway,below] {far side}; \node[B] at (0,0) {Earth}; \draw[<->] (0,-1.55) -- (3.6,-1.55) node[midway,below] {$r$};
+\end{tikzpicture}
+% 2 one ray on the mirror ball: R = 2, b = 1.12, normal angle 34.06 deg, theta = 111.9 deg
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[fill=K!6,draw=K!70] (0,0) circle (2); \draw[dashed,K!50] (-4,0) -- (3,0); \coordinate (T) at (145.94:2); \draw[dashed,K!60] (0,0) -- (145.94:3.3); \draw[->,O,line width=1.3pt] (-4,1.12) -- (T); \draw[->,O,line width=1.3pt] (T) -- ++(111.88:2); \draw[dashed,K!50] (T) -- ++(1.5,0);
+\draw[G] (T) ++(.8,0) arc[start angle=0,end angle=111.88,radius=.8]; \node[G] at ($(T)+(50:1.1)$) {$\theta$}; \draw[<->,B] (-3.6,0) -- (-3.6,1.12) node[midway,left] {$b$}; \node at (-.75,.2) {$R$};
+\end{tikzpicture}
+% 3 the road to Mars: circles 1.6 and 2.438, half ellipse a = 2.019, centre at -.419
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[O!80] (0,0) circle (.13); \draw[B] (0,0) circle (1.6); \draw[O] (0,0) circle (2.438); \draw[G,line width=1.5pt] (1.6,0) arc[start angle=0,end angle=180,x radius=2.019,y radius=1.975]; \fill[B] (1.6,0) circle (.1); \fill[O] (44:2.438) circle (.1); \fill[O] (180:2.438) circle (.1);
+\draw[K!60,dashed] (0,0) -- (1.6,0) (0,0) -- (44:2.438); \draw[->,P] (.7,0) arc[start angle=0,end angle=44,radius=.7]; \node[P] at (21:1.08) {$44^\circ$}; \node[right,B] at (1.62,-.28) {Earth}; \node[right] at (44:2.55) {Mars at launch}; \node[left] at (180:2.55) {Mars at arrival}; \draw[<->] (-2.438,-2.75) -- (1.6,-2.75) node[midway,below] {$2a$};
+\end{tikzpicture}
+% 4 the speeds before and after Jupiter
+\begin{tikzpicture}[x=.17cm,y=.17cm]
+\draw[->,B,line width=1.3pt] (0,0) -- (10,0) node[midway,below] {$10$}; \draw[->,O,line width=1.3pt] (10,0) -- (10,13) node[midway,right] {$13$}; \draw[->,G,line width=1.3pt] (0,0) -- (10,13) node[midway,left=3pt] {$16.4$}; \node at (5,-5) {before};
+\draw[->,O,line width=1.3pt] (30,0) -- (30,13) node[midway,left] {$13$}; \draw[->,B,line width=1.3pt] (30,13) -- (30,23) node[midway,left] {$10$}; \draw[->,G,line width=1.3pt] (32,0) -- (32,23) node[midway,right] {$23$}; \node at (31,-5) {after};
+\end{tikzpicture}
+% 5 Pluto, Charon, centre of mass (true proportions)
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[K!60] (0,0) -- (9,0); \draw[fill=O!20,draw=O] (0,0) circle (.546); \draw[fill=K!15,draw=K!70] (9,0) circle (.278); \fill[G] (.9765,0) circle (.08); \node[G] at (.9765,.55) {$C$}; \draw[<->] (0,-.85) -- (.9765,-.85) node[midway,below] {$r_P$}; \draw[<->] (0,-1.5) -- (9,-1.5) node[midway,below] {$d$}; \node at (0,.85) {$M_P$}; \node at (9,.6) {$M_C$};
+\end{tikzpicture}
+% 6 the squeezed orbits: far end at the Earth, the Sun in the focus
+\begin{tikzpicture}[x=2.6cm,y=2.6cm]
+\draw[K!45] (0,0) circle (1); \draw[K!45] (.25926,0) ellipse (.74074 and .69389); \draw[K!45] (.3939,0) ellipse (.60606 and .46057); \draw[B,line width=1.3pt] (.49495,0) ellipse (.50505 and .0712); \fill[O] (0,0) circle (.045); \fill[B] (1,0) circle (.04); \node at (-.16,-.13) {Sun}; \node[right] at (1.04,0) {Earth}; \draw[<->] (0,-.3) -- (1,-.3) node[midway,below] {$2a$};
+\end{tikzpicture}
+\end{document}

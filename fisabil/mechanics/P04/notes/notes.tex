@@ -1,0 +1,271 @@
+% notes.tex: written solutions of problem session 4 of analytical mechanics (Lectures 9, 10 and 11) (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، مسائل 4}}\fancyhead[L]{\small\textarabic{رحلة بين الكواكب}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\given}[1]{\par\smallskip\textbf{نعرف:} #1\par}\newcommand{\ask}[1]{\par\smallskip{\color{blue!45!black}\textbf{نريد:} #1}\par}\newcommand{\sol}{\par\smallskip\textbf{الحلّ.} }\newcommand{\test}[1]{\par\smallskip\textbf{الاختبار:} #1\par}\newcommand{\try}[1]{\par\smallskip\textbf{جرّبوا:} #1\par}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries رحلة بين الكواكب}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، مسائل محلولة 4: عشر مسائل على المحاضرات 9 و10 و11}\end{center}
+
+\section*{خريطة المسائل}
+عن كلّ طريق في الفضاء نسأل ثلاثة أسئلة: هل هو مغلق أم مفتوح؟ ماذا تقول الطاقة؟ وماذا يقول الزخم الزاويّ؟
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.1cm}>{\raggedleft\arraybackslash}p{5.2cm}>{\raggedleft\arraybackslash}p{5.9cm}@{}}\toprule
+& المسألة & الأداة & ماذا يبقى معنا\\\midrule
+1 & اللحاق بالمحطّة & الطاقة وكبلر الثالث & الطاقة الأقلّ دورتها أقصر\\
+2 & القطع الذي يدور & قاعدة المحاضرة 10 & المدار يحسّ بشكل الجسم\\
+3 & كرة للرادار & العدّ بالحلقات & العدّ يرسم الشكل\\
+4 & شبكة الأرض & حفظ الطاقة والزخم الزاويّ & لا نحتاج إلى الطريق\\
+5 & الطريق إلى المرّيخ & كبلر الثالث & قانون كبلر جدول مواعيد\\
+6 & عنصر في الصخرة & مركز الكتلة & الطاقة الراجعة تقيس الكتلة\\
+7 & قرب المشتري & التشتّت من مكانين & الربح من حركة الكوكب\\
+8 & بلوتو وشارون & كبلر ومركز الكتلة & المجموع ثمّ النصيب\\
+9 & السقوط إلى الشمس & القطع الرفيع & الحالة الصعبة طرف حالة نعرفها\\
+10 & زائر من نجم آخر & إشارة الطاقة & الموجبة طريق مفتوح\\\bottomrule
+\end{tabular}\end{center}
+
+نستعمل $G$ ثابت الجاذبيّة، و$M$ كتلة الجسم المركزيّ، و$m$ كتلة الجسم الصغير، و$r$ البعد بين المركزين، و$v$ السرعة، و$\tau$ زمن الدورة، و$a$ نصف المحور الأكبر، و$e$ الاختلاف المركزيّ. والرمز $e$ في هذه المسائل ليس شحنة أبدًا. ومن المحاضرة التاسعة معنا أربع نتائج. الطاقة تحدّد المحور:
+\begin{equation}E=\tfrac12mv^2-\frac{GMm}{r}=-\frac{GMm}{2a}.\label{eq:E}\end{equation}
+وقانون كبلر الثالث:
+\begin{equation}\tau^2=\frac{4\pi^2}{GM}\,a^3 .\label{eq:K}\end{equation}
+وشكل الطريق، و$p$ حجم المدار:
+\begin{equation}r=\frac{p}{1+e\cos\varphi},\qquad p=\frac{\ell^2}{GMm^2}.\label{eq:orb}\end{equation}
+والزخم الزاويّ $\ell=mr^2\dot\varphi$ محفوظ. (إذا لم تكن $m$ صغيرة بالنسبة إلى $M$ نضع الكتلة المختزلة $\mu$ مكان $m$ في الحركة، و$M+m$ مكان $M$ في \eqref{eq:K}.)
+
+\section{اللحاق بالمحطّة}
+\given{محطّة على مدار دائريّ زمن دورته $\tau=92.4$ دقيقة. ومركبتنا على المدار نفسه خلفها بمسافة $D=50\ \mathrm{km}$.}
+\ask{في أيّ اتّجاه ندفع، وكم نغيّر السرعة، كي نصل إليها بعد دورة واحدة؟}
+\sol الدفعة قصيرة، فلا يتغيّر $r$ في أثنائها. نأخذ تفاضل المعادلة \eqref{eq:E}، وعلى الدائرة $r=a$ و$v^2=GM/a$:
+\begin{equation}mv\,\Delta v=\frac{GMm}{2a^2}\,\Delta a\quad\Rightarrow\quad\frac{\Delta a}{a}=2\,\frac{\Delta v}{v}.\label{eq:da}\end{equation}
+ومن \eqref{eq:K} يكون $\Delta\tau/\tau=\tfrac32\,\Delta a/a$، فيكون
+\begin{equation}\frac{\Delta\tau}{\tau}=3\,\frac{\Delta v}{v}\quad\Rightarrow\quad v\,\Delta\tau=3\,\tau\,\Delta v .\label{eq:dt}\end{equation}
+الطرف الأيسر في المعادلة الثانية هو المسافة التي نكسبها في دورة واحدة. نريد أن نصل قبل الموعد، أي $v\,\Delta\tau=-D$، فيكون
+\begin{equation}\Delta v=-\frac{D}{3\tau}=-\frac{5\times10^4}{3\times5.5\times10^3}=-3\ \mathrm{m/s}.\end{equation}
+الإشارة السالبة: نكبح. وعند الوصول نعيد $3\ \mathrm{m/s}$ فنقف بجانب المحطّة.
+\fig{.52}{chase}{الطريق كما نراه من المحطّة. $x$ المسافة على امتداد المدار، و$h$ الارتفاع عن مدار المحطّة. الكبح ينزل بنا ثمّ يوصلنا، والدفع نحو المحطّة يرفعنا ثمّ يؤخّرنا.}{fig:chase}
+\mean{الكبح يأخذ من الطاقة، فيصغر المحور، فيقصر زمن الدورة. نسير على طريق أقصر ونعود إلى نقطة الكبح قبل الموعد. ومن يدفع نحو المحطّة يقترب دقائق قليلة، ثمّ يصعد ويطول زمن دورته. في عام 1965 جرّب رائد جيميناي 4 أن يقترب من صاروخه بالدفع نحوه، فابتعد عنه.}
+\test{قانون الجاذبيّة للمركبة والمحطّة، بلا تقريب: بعد كبح $3\ \mathrm{m/s}$ تبقى $174\ \mathrm m$ بعد دورة. وبعد دفع $3\ \mathrm{m/s}$ نصير على بعد $100\ \mathrm{km}$ (الشكل \ref{fig:chase}).}
+\try{عندنا وقود لدفعة أصغر ونستطيع أن ننتظر خمس دورات. الجواب: $0.6\ \mathrm{m/s}$.}
+
+\section{القطع الذي يدور}
+\given{نصف قطر الأرض عند خطّ الاستواء $R=6378\ \mathrm{km}$، أكبر من نصف القطر إلى القطب بنحو $21\ \mathrm{km}$. قمر صناعيّ على قطع ناقص فوق خطّ الاستواء، $p=7000\ \mathrm{km}$.}
+\ask{هل يدور القطع في مستواه؟ وفي أيّ اتّجاه، وكم؟}
+\sol نتصوّر الانتفاخ حلقة من الكتلة حول الأرض (الشكل \ref{fig:bulge}). الجزء القريب من القمر يشدّ أكثر ممّا ينقص شدّ الجزء البعيد، فيبقى شدّ زائد. والصيغة القياسيّة لطاقة الوضع فوق خطّ الاستواء
+\begin{equation}U=-\frac{GMm}{r}\left(1+\frac{J_2R^2}{2r^2}\right),\qquad J_2=1.1\times10^{-3}.\label{eq:J}\end{equation}
+$J_2$ معامل التفلطح (\en{oblateness coefficient})، عدد بلا وحدة يقيس الانتفاخ. والقوّة نحو المركز
+\begin{equation}F=\frac{GMm}{r^2}+\frac{3}{2}\,\frac{GMm\,J_2R^2}{r^4}.\end{equation}
+الحدّ الثاني يضعف أسرع من مربّع المسافة، فيدور المدار إلى الأمام كما رأينا في المحاضرة العاشرة. ولحساب الزاوية نضع $u=1/r$ في معادلة بينيه:
+\begin{equation}\frac{\dd^2u}{\dd\varphi^2}+u=\frac1p+\beta u^2,\qquad\beta=\frac{3J_2R^2}{2p}.\label{eq:binet}\end{equation}
+وهي معادلة عطارد نفسها، فيها $\beta$ مكان $3GM/c^2$. فالزاوية في كلّ دورة $2\pi\beta/p$:
+\begin{equation}\Delta\varphi=3\pi\,J_2\left(\frac Rp\right)^2=8.5\times10^{-3}\ \mathrm{rad}=0.49^\circ .\label{eq:dphi}\end{equation}
+\fig{.42}{sketch1}{الأرض من فوق القطب. الحلقة تمثّل الانتفاخ: الجزء القريب يشدّ القمر أكثر من البعيد.}{fig:bulge}
+\mean{وزمن الدورة نحو $97$ دقيقة، فيدور القطع $7.2^\circ$ في اليوم ويعود إلى اتّجاهه بعد $50$ يومًا. والشمس منتفخة قليلًا أيضًا، لكنّ عطارد على بعد نحو $80$ نصف قطر منها، و\eqref{eq:dphi} تصغر مع مربّع البعد، و$J_2$ للشمس نحو $2\times10^{-7}$ فقط. لذلك لا يفسّر انتفاخها ما بقي من دوران مدار عطارد.}
+\test{كرة معها $18432$ كتلة صغيرة تعطي الانتفاخ، ونجمع شدّها كتلة كتلة. يدور القطع $0.487^\circ$ في الدورة، والصيغة $0.485^\circ$.}
+\try{قمر على بعد الضعف. كم يصير دورانه في اليوم؟ الجواب: الزاوية في الدورة تقلّ $4$ مرّات، والدورة تطول $2^{3/2}$ مرّة، فيقلّ الدوران في اليوم $11.3$ مرّة.}
+
+\section{كرة للرادار}
+\given{في عام 1965 أُطلقت كرة ملساء من المعدن نصف قطرها $R=0.56\ \mathrm m$، ليس فيها أيّ جهاز. طول موجة الرادار أصغر كثيرًا من $R$، فتنعكس الموجات عنها كما ينعكس الضوء عن المرآة.}
+\ask{توزيع الموجات على الاتّجاهات، والمساحة التي يراها الرادار.}
+\sol شعاع يمرّ على بعد $b$ من الخطّ الذي يمرّ بالمركز (الشكل \ref{fig:ball}). زاويته مع العمود على السطح $\alpha$، و$\sin\alpha=b/R$. زاوية الانعكاس تساوي زاوية السقوط، فينحرف الشعاع $\theta=\pi-2\alpha$، فيكون
+\begin{equation}b=R\sin\alpha=R\cos\frac\theta2 .\label{eq:b}\end{equation}
+ونعدّ كما فعلنا مع رذرفورد: الأشعّة في الحلقة $2\pi b\,\dd b$ تملأ الزاوية المجسّمة $2\pi\sin\theta\,\dd\theta$:
+\begin{equation}\frac{\dd\sigma}{\dd\Omega}=\frac{b}{\sin\theta}\left|\frac{\dd b}{\dd\theta}\right|=\frac{R\cos\frac\theta2}{2\sin\frac\theta2\cos\frac\theta2}\cdot\frac R2\sin\frac\theta2=\frac{R^2}{4}.\label{eq:iso}\end{equation}
+اختفت $\theta$: الكرة ترسل الموجات في كلّ الاتّجاهات بالتساوي. والمساحة الكلّيّة
+\begin{equation}\sigma=4\pi\cdot\frac{R^2}{4}=\pi R^2=1\ \mathrm{m^2}.\end{equation}
+\fig{.42}{sketch2}{شعاع واحد على الكرة. الخطّ المتقطّع من المركز هو العمود على السطح.}{fig:ball}
+\mean{$\pi R^2$ هي مساحة ظلّ الكرة: كلّ شعاع يصيبها ينحرف، وكلّ شعاع لا يصيبها يمرّ. والرادار يعرّف المساحة التي يراها بالعدد $4\pi\,\dd\sigma/\dd\Omega$ في اتّجاه الرجوع، وهي هنا $\pi R^2$ أيضًا. ولأنّ التوزيع واحد في كلّ الاتّجاهات، لا يهمّ كيف تدور الكرة: هي مقياس ثابت نضبط به الرادار. أمّا المرآة المستوية فتعكس أقوى، لكن في اتّجاه واحد يتغيّر مع دورانها.}
+\test{رمينا $2\times10^5$ شعاع بلا تصويب، فأصاب الكرة منها نحو $1.6\times10^5$، ولا يعرف البرنامج إلّا قانون المرآة. العدد في كلّ اتّجاه يساوي $R^2/4$ إلى أقلّ من $2\%$، والمساحة $0.999\ \mathrm{m^2}$.}
+\try{نصف القطر إلى النصف. الجواب: $0.25\ \mathrm{m^2}$.}
+
+\section{شبكة الأرض}
+\given{كويكبات تأتي من بعيد بسرعة $v=5\ \mathrm{km/s}$ بالنسبة إلى الأرض، موزّعة بالتساوي. نصف قطر الأرض $R$، وسرعة الإفلات من سطحها $v_e=\sqrt{2GM/R}=11.2\ \mathrm{km/s}$.}
+\ask{كم مرّة تكبر الجاذبيّة قرص الأرض؟}
+\sol نبحث عن آخر كويكب يصيب: يلمس السطح لمسًا، وسرعته هناك $v_t$ عموديّة على نصف القطر. الزخم الزاويّ محفوظ:
+\begin{equation}m\,b\,v=m\,R\,v_t .\label{eq:L}\end{equation}
+والطاقة محفوظة:
+\begin{equation}\tfrac12mv^2=\tfrac12mv_t^2-\frac{GMm}{R}\quad\Rightarrow\quad v_t^2=v^2+v_e^2 .\label{eq:En}\end{equation}
+نعوّض $v_t=bv/R$:
+\begin{equation}\pi b^2=\pi R^2\left(1+\frac{v_e^2}{v^2}\right).\label{eq:foc}\end{equation}
+وعند $5\ \mathrm{km/s}$: $1+(11.2/5)^2=6$.
+\fig{.5}{net}{مساحة الشبكة إلى مساحة القرص مع السرعة البعيدة. الخطّ من المعادلة \eqref{eq:foc}، والنقاط من رمي أحجار.}{fig:net}
+\mean{هذا هو التركيز بالجاذبيّة (\en{gravitational focusing}). إذا كانت $v$ أكبر كثيرًا من $v_e$ بقي القرص كما هو، وإذا كانت أصغر كثيرًا كبرت الشبكة بلا حدّ، لأنّ البطيء يبقى في الشدّ زمنًا أطول. وهكذا كبرت الكواكب: الأثقل شبكته أوسع، فيجمع أكثر، فيصير أثقل.}
+\test{البرنامج يرمي حجرًا بعد حجر ويبحث عن آخر حجر يلمس، عند ثماني سرع (الشكل \ref{fig:net}). عند $5\ \mathrm{km/s}$: $5.99$.}
+\try{وللقمر، $v_e=2.4\ \mathrm{km/s}$ والسرعة نفسها؟ الجواب: $1.23$.}
+
+\section{الطريق إلى المرّيخ}
+\given{مدار الأرض والمرّيخ دائرتان في مستوى واحد تقريبًا، نصفا قطريهما $1$ و$1.52$ بوحدة بعد الأرض عن الشمس (\en{AU}).}
+\ask{أقلّ الطرق وقودًا، وزمنه، ومكان المرّيخ يوم الإطلاق.}
+\sol قطع ناقص يلمس المدارين، أقرب نقطة عند الأرض وأبعد نقطة عند المرّيخ: مدار هوهمان (\en{Hohmann transfer orbit}) (الشكل \ref{fig:mars}). عند نقطتي اللمس تكون السرعتان في اتّجاه واحد، فلا ندفع شيئًا لتغيير الاتّجاه.
+\begin{equation}2a=1+1.52\quad\Rightarrow\quad a=1.26\ \mathrm{AU}.\end{equation}
+وبالسنين وبوحدة $\mathrm{AU}$ يصير قانون كبلر $\tau=a^{3/2}$. ونحن نقطع نصف الدورة:
+\begin{equation}\frac\tau2=\tfrac12\,(1.26)^{3/2}\ \mathrm{yr}=0.71\ \mathrm{yr}=259\ \mathrm{days}.\end{equation}
+زمن دورة المرّيخ $687$ يومًا، فيقطع في هذا الزمن $360^\circ\times259/687=136^\circ$، ونحن نقطع $180^\circ$. فيجب أن يكون المرّيخ أمام الأرض يوم الإطلاق بزاوية
+\begin{equation}180^\circ-136^\circ=44^\circ .\end{equation}
+\fig{.45}{sketch3}{الطريق إلى المرّيخ. الأخضر نصف قطع ناقص، والشمس في البؤرة.}{fig:mars}
+\mean{الأرض تسبق المرّيخ في كلّ يوم بالزاوية $360^\circ/365-360^\circ/687=0.46^\circ$، فيعود الوضع نفسه بعد $360/0.46=780$ يومًا، نحو $26$ شهرًا: هذه نافذة الإطلاق. ومن يصل يجب أن ينتظر $454$ يومًا، نحو $15$ شهرًا، حتّى تصير الأرض في المكان المناسب للعودة. فالرحلة كلّها $259+454+259=972$ يومًا.}
+\test{شدّ الشمس فقط، والبرنامج يبحث عن أصغر دفعة تصل إلى مدار المرّيخ: $2.95\ \mathrm{km/s}$ على سرعة الأرض، و$259$ يومًا. (لا يدخل هنا ما نحتاج إليه للخروج من جاذبيّة الأرض.)}
+\try{والطريق إلى الزهرة، وبعدها $0.72\ \mathrm{AU}$؟ الجواب: $146$ يومًا.}
+
+\section{عنصر في الصخرة}
+\given{نرمي جسيمات ألفا، كتلتها $4$، على صخرة، ونقيس ما يرتدّ إلى الخلف تمامًا. جسيم رجع ومعه $56\%$ من طاقته.}
+\ask{كتلة النواة التي صدمها، $A$ (بالوحدة نفسها).}
+\sol ننظر من مركز الكتلة. سرعته بالنسبة إلينا $V=4v/(4+A)$. هناك يقترب ألفا بالسرعة $v-V$، وبعد التصادم يرجع بها نفسها في الاتّجاه المعاكس، لأنّ المجموع صفر والطاقة محفوظة. ثمّ نرجع إلى المختبر فنضيف $V$:
+\begin{equation}v'=-(v-V)+V=2V-v=-\frac{A-4}{A+4}\,v\quad\Rightarrow\quad\frac{E'}{E}=\left(\frac{A-4}{A+4}\right)^2 .\label{eq:A}\end{equation}
+والجذر $\sqrt{0.56}=\tfrac34$، فيكون $4(A-4)=3(A+4)$، أي $A=28$: السيليكون.
+\fig{.5}{stone}{نسبة الطاقة التي ترجع مع كتلة النواة. الخطّ من المعادلة \eqref{eq:A}، والنقاط من قانون التنافر الكهربائيّ وحده.}{fig:stone}
+\mean{النواة الثقيلة جدًّا جدار: يرجع ألفا بطاقته كلّها تقريبًا. والنواة الخفيفة تأخذ منه أكثر. وعند $A=4$ تأخذ كلّ شيء، وتحت ذلك لا يرجع ألفا أبدًا، ولهذا لا يكشف الجهاز الهيدروجين. في عام 1967 استعمل سيرفيور 5 هذه الطريقة على القمر \cite{turkevich1967}، وهو أوّل تحليل كيميائيّ لسطح جسم آخر، فوجد تركيبًا مثل البازلت.}
+\test{قوّة التنافر بين ألفا ونواة ساكنة حرّة: $0.25$ للكربون، و$0.36$ للأكسجين، و$0.56$ للسيليكون، و$0.75$ للحديد (الشكل \ref{fig:stone}).}
+\try{رجع جسيم ومعه ربع طاقته. الجواب: $A=12$، الكربون.}
+
+\section{قرب المشتري}
+\given{سرعة المشتري حول الشمس $V=13\ \mathrm{km/s}$. تقترب منه مركبة سرعتها بالنسبة إليه $v=10\ \mathrm{km/s}$، عموديّة على طريقه. كتلته $M_J$، و$GM_J=1.27\times10^{17}\ \mathrm{m^3/s^2}$.}
+\ask{بعد التصويب $b$ الذي يحني طريقها $90^\circ$ إلى اتّجاه حركته، وسرعتها بعد اللقاء كما تراها الشمس.}
+\sol \textbf{من المشتري.} هذا تشتّت، والقوّة $1/r^2$ كما عند رذرفورد، لكنّها تشدّ. والحساب نفسه يعطي
+\begin{equation}\tan\frac\theta2=\frac{GM_J}{b\,v^2}.\label{eq:tan}\end{equation}
+ولزاوية $90^\circ$ يكون $\tan45^\circ=1$:
+\begin{equation}b=\frac{GM_J}{v^2}=1.27\times10^9\ \mathrm m=1.27\times10^6\ \mathrm{km},\end{equation}
+أي $18$ مرّة مثل نصف قطر المشتري. وتخرج المركبة بالسرعة التي دخلت بها، $10\ \mathrm{km/s}$: تغيّر الاتّجاه فقط.
+
+\textbf{من الشمس.} نضيف سرعة المشتري (الشكل \ref{fig:vel}). قبل اللقاء السرعتان متعامدتان، وبعده في اتّجاه واحد:
+\begin{equation}\sqrt{10^2+13^2}=16.4\ \mathrm{km/s}\quad\longrightarrow\quad10+13=23\ \mathrm{km/s}.\label{eq:gain}\end{equation}
+وسرعة الإفلات من الشمس عند المشتري $18.5\ \mathrm{km/s}$. دخلت المركبة على مدار مغلق وخرجت على طريق مفتوح.
+\fig{.42}{sketch4}{سرعة المركبة بالنسبة إلى الشمس، بوحدة $\mathrm{km/s}$: سرعتها من المشتري (أزرق) مع سرعة المشتري (برتقاليّ).}{fig:vel}
+\fig{.46}{swing}{الطريق نفسه من مكانين. من المشتري: تشتّت متماثل. ومن الشمس: المشتري يسير إلى الأعلى. $R_J$ نصف قطر المشتري.}{fig:swing}
+\mean{من الذي دفع؟ المركبة شدّت المشتري كما شدّها، فأبطأ قليلًا. الطاقة التي كسبتها المركبة أخذتها من حركته. لكنّ كتلته نحو $10^{24}$ مرّة مثل كتلتها، فلا نستطيع أن نقيس ما نقص. ويجب أن تمرّ المركبة خلف الكوكب: إذا مرّت أمامه خسرت.}
+\test{جسمان يتحرّكان بشدّ بينهما فقط: الزاوية $90.0^\circ$، والسرعة $16.4$ ثمّ $23.1\ \mathrm{km/s}$، وأقرب بعد $7.3\,R_J$.}
+\try{نريد $60^\circ$ فقط. الجواب: $b=GM_J/(v^2\tan30^\circ)=2.2\times10^6\ \mathrm{km}$.}
+
+\section{بلوتو وشارون}
+\given{البعد بين بلوتو وقمره شارون $d=19600\ \mathrm{km}$، وزمن الدورة $\tau=6.39$ يومًا، وبلوتو نفسه يسير على دائرة نصف قطرها $r_P=2100\ \mathrm{km}$. نصف قطر بلوتو $1190\ \mathrm{km}$.}
+\ask{كتلة كلّ منهما.}
+\sol قانون كبلر الثالث للجسمين يعطي المجموع:
+\begin{equation}M_P+M_C=\frac{4\pi^2}{G}\,\frac{d^3}{\tau^2}=1.46\times10^{22}\ \mathrm{kg}.\end{equation}
+ومركز الكتلة يقسم المسافة بنسبة الكتلتين (الشكل \ref{fig:pluto}): $M_Pr_P=M_C(d-r_P)$، فيكون
+\begin{equation}\frac{M_C}{M_P+M_C}=\frac{r_P}{d}=0.11\quad\Rightarrow\quad M_C=1.6\times10^{21}\ \mathrm{kg},\quad M_P=1.3\times10^{22}\ \mathrm{kg}.\label{eq:share}\end{equation}
+\fig{.68}{sketch5}{بلوتو وشارون بالمقاييس الصحيحة. مركز الكتلة $C$ خارج بلوتو.}{fig:pluto}
+\mean{$r_P$ أكبر من نصف قطر بلوتو، فمركز الكتلة في الفضاء بينهما. لا يدور أحدهما حول الآخر، بل كلاهما حول نقطة فارغة. وكثافة بلوتو $M_P/\tfrac43\pi R^3=1.9\times10^3\ \mathrm{kg/m^3}$، بين الماء والصخر: خليط من الصخر والجليد \cite{nimmo2017}. ويدور بلوتو حول نفسه في $6.39$ يومًا أيضًا، فيبقى شارون معلّقًا في مكان واحد من سمائه.}
+\test{جسمان كتلتاهما من قياس المركبة نيو هورايزنز. نقيس الزمن والدائرة الصغيرة كما يفعل الراصد: $6.39$ يومًا و$2126\ \mathrm{km}$، ثمّ نحسب فتخرج الكتلتان كما وضعناهما.}
+\try{كتلة القمر $1/81$ من كتلة الأرض، والبعد $3.84\times10^5\ \mathrm{km}$. أين مركز الكتلة؟ الجواب: على بعد $4.7\times10^3\ \mathrm{km}$ من مركز الأرض، في داخلها.}
+
+\section{السقوط إلى الشمس}
+\given{تقف الأرض فجأة في مكانها، على بعد $1\ \mathrm{AU}$ من الشمس.}
+\ask{زمن السقوط، من قانون كبلر وحده.}
+\sol نضغط مدار الأرض (الشكل \ref{fig:sq}): قطع ناقص أبعد نقطة فيه عند الأرض والشمس في بؤرته. كلّما اقترب $e$ من $1$ صار أرفع، وفي النهاية يصير خطًّا طرفه عند الأرض وطرفه الآخر عند الشمس. السقوط نصف دورة على هذا الخطّ، ومحوره الأكبر كلّه $2a=1\ \mathrm{AU}$:
+\begin{equation}t=\frac12\left(\frac12\right)^{3/2}\mathrm{yr}=\frac{365\ \mathrm{days}}{2\times2.83}=65\ \mathrm{days}.\label{eq:fall}\end{equation}
+\fig{.36}{sketch6}{نضغط المدار ونُبقي أبعد نقطة عند الأرض. في النهاية تصير الشمس عند طرف الخطّ.}{fig:sq}
+\mean{زمن الدورة يتعلّق بالمحور الأكبر وحده، لا بعرض المدار، فيبقى القانون صحيحًا حتّى النهاية. والصيغة العامّة من بعد $R_0$ حول كتلة $M$: $t=\pi\sqrt{R_0^3/(8GM)}$. وللسحابة المنتظمة من الغاز $M=\tfrac43\pi R_0^3\rho$ و$\rho$ كثافتها، فيصير $t=\sqrt{3\pi/(32G\rho)}$: زمن السقوط الحرّ، ولا يتعلّق إلّا بالكثافة. وبه نقدّر كم تحتاج السحابة حتّى تصير نجمًا.}
+\test{الأرض من السكون وجاذبيّة الشمس فقط: $64.6$ يومًا إلى سطح الشمس. ومن بعد $4$ أضعاف: $517$ يومًا، أي $8$ مرّات.}
+\try{وقف القمر فجأة. متى يصل إلى الأرض؟ زمن دورته $27.3$ يومًا. الجواب: $4.8$ أيّام.}
+
+\section{زائر من نجم آخر}
+\given{في عام 2017 رأى مرصد في هاواي جسمًا مرّ على بعد $q=0.256\ \mathrm{AU}$ من الشمس، واختلافه المركزيّ $e=1.20$ \cite{meech2017}.}
+\ask{هل هو من المجموعة الشمسيّة؟ وما سرعته بعيدًا عن الشمس، وكم انحرف؟}
+\sol $e>1$: قطع زائد، طريق مفتوح وطاقة موجبة. فلم يكن مربوطًا بالشمس. وفي القطع الزائد يكون $a$ سالبًا و$q=a(1-e)$. وبعيدًا عن الشمس $E=\tfrac12mv^2$، فمن المعادلة \eqref{eq:E}
+\begin{equation}v^2=-\frac{GM}{a}=\frac{GM}{q}\,(e-1)\quad\Rightarrow\quad v=26\ \mathrm{km/s}.\label{eq:vinf}\end{equation}
+ومن \eqref{eq:orb} يصير $r$ بلا حدّ عند $\cos\varphi=-1/e$. فزاوية الانحراف
+\begin{equation}\theta=2\varphi-\pi\quad\Rightarrow\quad\sin\frac\theta2=\frac1e\quad\Rightarrow\quad\theta=113^\circ .\label{eq:defl}\end{equation}
+\mean{إشارة الطاقة تقول من أين جاء: السالبة من عندنا، والموجبة من بعيد. وعلى بعد لا تشدّه الشمس فيه كانت سرعته $26\ \mathrm{km/s}$، وهي سرعة عاديّة بين النجوم القريبة. سمّوه أومواموا. وبالجاذبيّة وحدها يخرج بالسرعة التي دخل بها. لكنّ القياس الدقيق وجد دفعة صغيرة زائدة عن الجاذبيّة \cite{micheli2018}، نحو $10^{-3}$ من شدّ الشمس، وما زال سببها موضوع بحث.}
+\test{حجر من بعيد جدًّا نحو الشمس وحدها بسرعة $26.33\ \mathrm{km/s}$: انحرف $113^\circ$، ووصلت سرعته قرب الشمس إلى $87\ \mathrm{km/s}$، وخرج بسرعة $26.33\ \mathrm{km/s}$.}
+\try{الزائر الثاني، 2019، له $e=3.36$. الجواب: $\theta=35^\circ$.}
+
+\section*{عشرة تمارين قصيرة}
+\begin{enumerate}
+\item مركبة أمام المحطّة بمسافة $50\ \mathrm{km}$ وتريد الرجوع إليها في دورة. في أيّ اتّجاه تدفع؟ \emph{الجواب:} إلى الأمام، $3\ \mathrm{m/s}$.
+\item كم يصغر نصف المحور إذا كبحنا $3\ \mathrm{m/s}$ على مدار نصف قطره $6770\ \mathrm{km}$ وسرعته $7.7\ \mathrm{km/s}$؟ \emph{الجواب:} نحو $5.3\ \mathrm{km}$ من \eqref{eq:da}.
+\item في المسألة 3، ما نصيب الأشعّة التي ترجع إلى النصف الذي جاءت منه، $\theta>90^\circ$؟ \emph{الجواب:} النصف.
+\item أيّ $b$ يعطي $\theta=90^\circ$ على الكرة؟ \emph{الجواب:} $b=R/\sqrt2$.
+\item عند أيّ سرعة تصير شبكة الأرض ضعفي قرصها؟ \emph{الجواب:} $v=v_e=11.2\ \mathrm{km/s}$.
+\item كم سنة يستغرق مدار هوهمان إلى المشتري، وبعده $5.2\ \mathrm{AU}$؟ \emph{الجواب:} $2.7$ سنة.
+\item ما نسبة الطاقة التي ترجع من نواة الكبريت، $A=32$؟ \emph{الجواب:} $0.60$.
+\item تقترب المركبة من المشتري بالسرعة نفسها وعلى $b$ ضعف الذي في المسألة 7. كم تنحرف؟ \emph{الجواب:} $2\arctan\tfrac12=53^\circ$.
+\item جسم يقف على بعد $1\ \mathrm{AU}$ من نجم كتلته أربعة أضعاف كتلة الشمس. كم زمن السقوط؟ \emph{الجواب:} النصف، $32$ يومًا.
+\item مذنّب سرعته بعيدًا جدًّا عن الشمس صفر. ما اختلافه المركزيّ؟ \emph{الجواب:} $e=1$ من \eqref{eq:vinf}.
+\end{enumerate}
+
+\section*{حسابنا وحساب الحاسوب}
+\begin{center}\small\begin{tabular}{@{}rllll@{}}\toprule & & الصيغة & حسابنا & البرنامج\\\midrule
+1 & المسافة المكسوبة بكبح $3\ \mathrm{m/s}$ & $3\tau\Delta v$ & $49.9\ \mathrm{km}$ & $49.8\ \mathrm{km}$\\
+2 & دوران القطع في دورة & $3\pi J_2(R/p)^2$ & $0.485^\circ$ & $0.487^\circ$\\
+3 & مساحة الكرة & $\pi R^2$ & $1.00\ \mathrm{m^2}$ & $1.00\ \mathrm{m^2}$\\
+4 & الشبكة إلى القرص & $1+v_e^2/v^2$ & $6.0$ & $6.0$\\
+5 & زمن الطريق إلى المرّيخ & $\tfrac12a^{3/2}$ & $259$ يومًا & $259$ يومًا\\
+6 & طاقة ترجع من السيليكون & $((A-4)/(A+4))^2$ & $0.56$ & $0.56$\\
+7 & السرعة بعد المشتري & $v+V$ & $23.1\ \mathrm{km/s}$ & $23.1\ \mathrm{km/s}$\\
+8 & كتلة شارون & $(r_P/d)(M_P+M_C)$ & $1.59\times10^{21}\ \mathrm{kg}$ & $1.59\times10^{21}\ \mathrm{kg}$\\
+9 & زمن السقوط & $\tau/2^{5/2}$ & $65$ يومًا & $65$ يومًا\\
+10 & انحراف الزائر & $2\arcsin(1/e)$ & $113^\circ$ & $113^\circ$\\\bottomrule
+\end{tabular}\end{center}
+
+\section*{تشغيل البرامج}
+\en{\texttt{python run\_all.py out}} يعيد كلّ الأرقام والأشكال وهذا الملفّ من البداية. والاختبارات العشرة كلّها في الملفّ \en{\texttt{sim/voyage.py}}، وكلّ اختبار قطعة مستقلّة فيها أعداد المسألة في أوّلها.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+كاشف & \en{detector} & المعجم الكهرتقنيّ الدوليّ؛ ألكسو، كيمياء\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+تكامل & \en{integral} & دمشق، فيزياء؛ دمشق، رياضيّات\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+زخم & \en{momentum} & ألكسو، رياضيّات؛ الخطيب\\
+قطع ناقص & \en{ellipse} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الزخم الزاويّ & \en{angular momentum} & ألكسو، رياضيّات؛ العراق، رياضيّات\\
+التعزيز الجاذبيّ & \en{gravity assist} & الخطيب\\
+قمر صناعيّ & \en{satellite} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+مدار & \en{orbit} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مركز الكتلة & \en{centre of mass} & ألكسو، رياضيّات؛ الخطيب\\
+الاختلاف المركزيّ & \en{eccentricity} & القاهرة، رياضيّات؛ ألكسو، رياضيّات\\
+قطع زائد & \en{hyperbola} & دمشق، فيزياء؛ القاهرة، رياضيّات\\
+قوانين كبلر & \en{Kepler's laws} & دمشق، فيزياء؛ العلم والتكنولوجيا، ج 2\\
+محطّة فضائيّة & \en{space station} & الخطيب\\
+كويكب & \en{asteroid} & ألكسو، رياضيّات؛ العلم والتكنولوجيا، ج 1\\
+بارامتر الصدم & \en{impact parameter} & قريب منه: وسيط الصدم (دمشق، فيزياء)\\
+تشتّت & \en{scattering} & الخطيب؛ المعجم الكهرتقنيّ الدوليّ\\
+زاوية التشتّت & \en{scattering angle} & من الأبحاث\\
+جسيم ألفا & \en{alpha particle} & دمشق، فيزياء؛ المعجم الكهرتقنيّ الدوليّ\\
+نواة & \en{nucleus} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+تفلطح & \en{oblateness} & دمشق، رياضيّات\\
+رادار & \en{radar} & دمشق، فيزياء؛ المعجم الكهرتقنيّ الدوليّ\\
+مدار هوهمان & \en{Hohmann orbit} & من الأبحاث\\
+زاوية السقوط & \en{angle of incidence} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+زاوية الانعكاس & \en{angle of reflection} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+السيليكون & \en{silicon} & دمشق، موادّ؛ ألكسو، كيمياء\\
+البازلت & \en{basalt} & الخطيب؛ العلم والتكنولوجيا، ج 1\\
+كثافة & \en{density} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+التركيز بالجاذبيّة & \en{gravitational focusing} & من الأبحاث\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «دمشق، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بدمشق، 2018؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{turkevich1967} A. L. Turkevich, E. J. Franzgrote, J. H. Patterson, \emph{Chemical analysis of the Moon at the Surveyor V landing site}, \href{https://doi.org/10.1126/science.158.3801.635}{Science \textbf{158}, 635 (1967)}.
+\bibitem{nimmo2017} F. Nimmo \emph{et al.}, \emph{Mean radius and shape of Pluto and Charon from New Horizons images}, \href{https://doi.org/10.1016/j.icarus.2016.06.027}{Icarus \textbf{287}, 12 (2017)}.
+\bibitem{meech2017} K. J. Meech \emph{et al.}, \emph{A brief visit from a red and extremely elongated interstellar asteroid}, \href{https://doi.org/10.1038/nature25020}{Nature \textbf{552}, 378 (2017)}.
+\bibitem{micheli2018} M. Micheli \emph{et al.}, \emph{Non-gravitational acceleration in the trajectory of 1I/2017 U1 (`Oumuamua)}, \href{https://doi.org/10.1038/s41586-018-0254-4}{Nature \textbf{559}, 223 (2018)}.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002).
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976).
+\bibitem{taylor} J. R. Taylor, \emph{Classical Mechanics}, University Science Books (2005).
+\end{thebibliography}\end{english}\endgroup
+\end{document}
