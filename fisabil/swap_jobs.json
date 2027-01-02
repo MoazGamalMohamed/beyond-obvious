@@ -1,7 +1,17 @@
 {
- "shards": 8,
- "parallel": 4,
+ "shards": 10,
+ "parallel": 5,
  "jobs": [
+  {
+   "code": "FS-P044",
+   "base": "gpu_takes_d16/FS-P044",
+   "line": 5,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "ماسك said maasak, both listeners"
+  },
   {
    "code": "FS-P050",
    "base": "gpu_takes_d16/FS-P050",
@@ -82,6 +92,16 @@
    "min_clean": 1,
    "keep_top": 3,
    "why": "reworded: سور failed every take"
+  },
+  {
+   "code": "FS-P028",
+   "base": "gpu_takes_d16/FS-P028",
+   "line": 8,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "ناحية نار said without the t"
   }
  ]
 }

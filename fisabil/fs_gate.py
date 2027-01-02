@@ -368,6 +368,15 @@ class Native:
             self._sp[w] = None if ok else sps
         return self._sp[w]
 
+    def refs(self, w):
+        """his renderings of a word. Jan 2 2027 (B45 L1 «ودنِك»): he reads as a man speaking to a man, so the bank has only
+        «wadnak»; the script's «-ِك» is said to Mariam. His own stem with the ending the script asks for is a reference
+        too, else every right «-ik» fails as "unlike_moaz" and every wrong «-ak» passes."""
+        rs = self.bank.get(w, [])
+        if w.endswith("\u0650ك"):
+            rs = rs + [x for x in ([*r[:-2], "i", "k"] for r in rs if list(r[-2:]) == ["a", "k"]) if x not in rs]
+        return rs
+
     def prob(self, ctx, o):
         if (ctx, o) in self._p: return self._p[(ctx, o)]
         r = (1.0, 0)
@@ -412,7 +421,7 @@ def sound_flags(words, syms, native):
         if heard_q: fl.append((wi, w, "qaf_hard", f"hard q heard [{' '.join(per[wi])}]"))
     ref = {}
     for wi, w in enumerate(words):
-        rs = native.bank.get(w, [])
+        rs = native.refs(w)
         if len(rs) >= MIN_REF:
             dmin = min(dist(vsig(per[wi]), r) for r in rs)
             sp = native.spelling_ref(w) if dmin >= WORD_MAX else None
