@@ -1,8 +1,8 @@
 {
   "_comment": "Fi Sabil GPU voicing. route r5 (Dec 13, moaz chose his private Kaggle GPU): retrained voice r1..r5 from the private dataset fisabil-voice-private + fs_gate_batch.py; takes come back to fisabil/gpu_takes/<CODE>/.",
-  "mode": "manage",
+  "mode": "push",
   "route": "r5",
-  "wave": "j01k",
+  "wave": "j02k",
   "episodes": [
     "FS-F0401",
     "FS-F0402",
@@ -89,8 +89,8 @@
   "accelerator": "NvidiaTeslaT4",
   "wait_min": 330,
   "waves": [
-    "j01k"
+    "j02k"
   ],
   "per_gpu": 1,
-  "_note": "Jan 1 05:3xZ (moaz: finish Egyptian films F04-F11, use all resources; courses done so BOTH Kaggle sessions): lines-only wave j01k = every F04-F11 line failing the Jan 1 hard rules (moaz F01 notes, LEX-moaz vowels, rushed, اللي dip) = 470 lines, 6 shards. F01-F03 + PoD on GitHub swaps."
+  "_note": "Jan 2 00:1xZ: Kaggle weekly quota reset; wave j02k = j01k minus lines fixed elsewhere, + moaz Jan 1 20:08Z lines."
 }
