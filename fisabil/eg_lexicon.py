@@ -1497,3 +1497,4 @@ LEX.update({k: v for k, v in {"وحد": ("وِحَدّ", "and someone (P022)", "
 LEX.update({k: v for k, v in {"لجسمك": ("لِجِسْمَك", "to your body (P044)", "author")}.items() if k not in LEX})
 LEX.update({k: v for k, v in {"عينيك": ("عِينِيك", "your eyes, to a man (P049)", "author"), "ودخان": ("وِدُخَّان", "and smoke (P080)", "author"), "للنار": ("لِلنَّار", "to the fire (P080)", "author")}.items() if k not in LEX})
 LEX.update({k: v for k, v in {"والعمال": ("وِالعُمَّال", "and the workers (T008)", "author"), "يلحقه": ("يِلْحَقُه", "catch him in time (T023)", "author")}.items() if k not in LEX})
+LEX.update({k: v for k, v in {"نمو": ("نُمُوّ", "growth (F0202)", "author")}.items() if k not in LEX})

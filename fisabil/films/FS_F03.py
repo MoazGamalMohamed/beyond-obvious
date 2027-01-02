@@ -252,7 +252,7 @@ VIS = {
     ("c5", 9): _s(mood_P="smug", props=[("1f95a", "بيضاوي", 960, 240, 190)]),
     ("c5", 10): dict(kind="photo", photo=CAMEL, move="in", focus=(0.3, 0.3)),
     ("c5", 11): _s(mood_E="shock"),
-    ("c5", 12): _s(mood_E="dizzy", props=[("1f95b", "كوباية", 960, 240, 190)]),
+    ("c5", 12): _s(mood_E="dizzy", props=[("1f95b", "إزازة", 960, 240, 190)]),
     ("c6", 0): dict(kind="photo", photo=WALL, move="in"),
     ("c6", 1): dict(kind="photo", photo=EARTHRISE, move="in"),
     ("c6", 2): dict(kind="photo", photo=MARBLE, move="out"),
