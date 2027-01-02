@@ -100,6 +100,9 @@ for j in jobs:
             why = " | best: " + min(tk)[1].replace("pauses=[] ", "").replace("same=[] ", "").replace("heavy=[] ", "")[:300]
         else:
             why = " | " + " ".join(pr.stdout.strip().splitlines()[-1:])[:300]
+        m_ = _re.search(r"BEST-OF-CLEAN: (.*)", pr.stdout)      # every word passed, but the package test or the pace refused it
+        if m_:
+            why = " | words clean, refused for: " + m_.group(1)[:260]
     res.append(f'{j["code"]} L{j["line"]} [{j["words"]}] ' + ("OK" if rc == 0 else "NO CLEAN DONOR (take kept)" if rc == 3 else f"FAIL rc={rc}") + why)
     print(res[-1], flush=True)
     commit(j, res[-1])

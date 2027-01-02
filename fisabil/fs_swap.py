@@ -322,6 +322,22 @@ def whole_line(base, code, L, K):
         d = [fs_pace.off(v, med) for a, b, v in fs_pace.runs(c["path"]) if b - a >= fs_pace.MIN_RUN]
         return max(map(abs, d)) if d else 0.0
     print("whole-line takes (score, clean, pace dev):", [(c["score"], c in clean, round(pace(c), 2)) for c in cands])
+    # Jan 2 2027 (B32 L1, B34 L2 L5): a take called OK here was refused afterwards by the package gate (word unlike moaz's
+    # at distance 1.0, a word at 32 phones/s, a saved word rule). Same test in both places: only a take that fs_ready_check
+    # accepts may be installed, so "OK" means the line is done.
+    why = {}
+    try:
+        import fs_ready_check as RC
+        from fisabil_eps import EPS as _E
+        for c in clean:
+            j_ = dict(c); j_.setdefault("text", _E[code]["lines"][L][1])
+            why[id(c)] = RC.hard(j_) + RC.rules(code, L, j_)
+    except Exception as e:
+        print("package test n/a:", repr(e)[:200])
+    if clean:
+        b_ = min(clean, key=lambda c: (len(why.get(id(c), [])), pace(c) > fs_pace.TOL, c["score"]))
+        print("BEST-OF-CLEAN:", "; ".join(map(str, why.get(id(b_), []))) or "no flag", f"| pace off {pace(b_):.2f} (limit {fs_pace.TOL:.2f})")
+    clean = [c for c in clean if not why.get(id(c))]
     ok = [c for c in clean if pace(c) <= fs_pace.TOL]
     if not ok:
         print(f"NO CLEAN TAKE: none of {len(cands)} takes of L{L} passed every word check at a natural pace; take kept")
