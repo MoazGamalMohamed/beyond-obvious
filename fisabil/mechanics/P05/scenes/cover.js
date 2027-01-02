@@ -1,0 +1,3 @@
+// cover.js: the cover of problem session 5: the coffee leaves the cup
+import * as B from 'board'; import { K, A, put, PI } from 'board'; import { shotCup } from './city3d.js';
+export const poster = () => { const g = B.g; shotCup({ h: .42, sp: .4, x: -.05, tl: -.1 }, { cam: [-.2, 2.9, 5.3], look: [-1.0, .95, 0], fov: 40 }); const d = g.createLinearGradient(0, 0, 1150, 0); d.addColorStop(0, 'rgba(14,9,10,.9)'); d.addColorStop(.6, 'rgba(14,9,10,.6)'); d.addColorStop(1, 'rgba(14,9,10,0)'); g.fillStyle = d; g.fillRect(0, 0, 1920, 1080); g.save(); g.shadowColor = 'rgba(8,4,4,.95)'; g.shadowBlur = 30; put(A`*لماذا`, 925, 400, 200, { c: K.w }); put(A`*تنسكب؟`, 925, 680, 220, { c: K.y }); put(A`مسائل محلولة`, 905, 950, 110, { c: K.c }); g.restore(); };

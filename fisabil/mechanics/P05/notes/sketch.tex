@@ -1,0 +1,41 @@
+% sketch.tex: the drawings of the written solutions (one per page); labels are the symbols of the notes
+\documentclass[tikz,border=3pt,multi=tikzpicture]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing,patterns}
+\definecolor{B}{HTML}{0B5FA5}\definecolor{O}{HTML}{C4470F}\definecolor{G}{HTML}{17845A}\definecolor{K}{HTML}{222222}\definecolor{P}{HTML}{7A4FB5}
+\tikzset{>={Stealth[length=6pt,width=5pt]},line cap=round,line width=.9pt,every node/.style={text=K},spring/.style={decorate,decoration={zigzag,segment length=5pt,amplitude=3.5pt,pre length=5pt,post length=5pt}}}
+\begin{document}
+% 1 the cup: first wave across it
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[O!18] (-2,-2.6) -- (-2,.55) .. controls (-1.1,.55) and (-.7,.25) .. (0,0) .. controls (.7,-.25) and (1.1,-.55) .. (2,-.55) -- (2,-2.6) -- cycle; \draw[line width=1.5pt] (-2,1) -- (-2,-2.6) -- (2,-2.6) -- (2,1); \draw[dashed,K!50] (-2,0) -- (2,0); \draw[O,line width=1.3pt] (-2,.55) .. controls (-1.1,.55) and (-.7,.25) .. (0,0) .. controls (.7,-.25) and (1.1,-.55) .. (2,-.55);
+\draw[->,G] (-1.75,.45) -- (-1.75,-.45); \draw[->,G] (1.75,-.45) -- (1.75,.35); \draw[<->] (0,-2.95) -- (2,-2.95) node[midway,below] {$R$}; \draw[<->] (2.35,0) -- (2.35,-2.6) node[midway,right] {$H$};
+\end{tikzpicture}
+% 2 the bottle: spring and mass
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[fill=B!10,draw=K,line width=1.3pt] (-.28,2.1) -- (-.28,.6) .. controls (-.28,.1) and (-1.1,.1) .. (-1.1,-.5) -- (-1.1,-2.4) -- (1.1,-2.4) -- (1.1,-.5) .. controls (1.1,.1) and (.28,.1) .. (.28,.6) -- (.28,2.1); \fill[O!45] (-.26,.65) rectangle (.26,2.05); \draw[<->,O] (.55,.9) -- (.55,1.8); \node[B] at (0,-1.4) {$V$}; \node[O,right] at (.65,1.35) {$\ell$}; \node[O] at (0,2.45) {$S$};
+\draw[spring,B,line width=1.1pt] (4.5,-2.3) -- (4.5,.1); \draw[fill=O!45,draw=O] (4.05,.1) rectangle (4.95,.8); \draw (3.8,-2.3) -- (5.2,-2.3); \node[right] at (4.85,-1.1) {$k$}; \node at (4.5,.45) {$m$}; \draw[->,K!60,line width=1.3pt] (1.9,-.7) -- (3.2,-.7);
+\end{tikzpicture}
+% 3 the ball in the tower
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw (-.9,0) -- (4,0); \draw[fill=K!6] (0,0) -- (.45,4.6) -- (2.05,4.6) -- (1.6,0) -- cycle; \draw (1.25,4.6) -- (.85,3.1); \draw[fill=O!60,draw=O] (.85,3.0) circle (.24); \draw[->,B,line width=1.3pt] (-1.5,4.2) -- (-.1,4.2) node[midway,above] {$F_0\cos\omega t$}; \draw[->,G] (1.6,5.1) -- (2.3,5.1) node[right] {$x$}; \draw[->,O] (.55,3.0) -- (-.1,3.0) node[left] {$y$}; \node at (2.5,2.3) {$M$}; \node[O] at (1.35,2.75) {$m$};
+\end{tikzpicture}
+% 4 the rope with lamps, one mode
+\begin{tikzpicture}[x=.95cm,y=1cm]
+\fill (0,0) circle (.06); \fill (11,0) circle (.06); \draw[dashed,K!45] (0,0) -- (11,0);
+\draw[K!70] (0,0.0) -- (1,0.907) -- (2,1.188) -- (3,0.649) -- (4,-0.338) -- (5,-1.092) -- (6,-1.092) -- (7,-0.338) -- (8,0.649) -- (9,1.188) -- (10,0.907) -- (11,0.0);
+\fill[O] (1,0.907) circle (.11);
+\fill[O] (2,1.188) circle (.11);
+\fill[O] (3,0.649) circle (.11);
+\fill[O] (4,-0.338) circle (.11);
+\fill[O] (5,-1.092) circle (.11);
+\fill[O] (6,-1.092) circle (.11);
+\fill[O] (7,-0.338) circle (.11);
+\fill[O] (8,0.649) circle (.11);
+\fill[O] (9,1.188) circle (.11);
+\fill[O] (10,0.907) circle (.11);
+\end{tikzpicture}
+% 5 four pendulums
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[line width=1.3pt] (-1.2,0) -- (1.2,0); \draw[<->,O,line width=1.2pt] (-.7,.3) -- (.7,.3) node[midway,above] {ground}; \draw (0,0) -- (0,-5.2); \foreach \y/\w/\t in {-1.1/.42/20,-2.4/.42/20,-3.7/.58/40,-5.0/.58/40} {\draw[fill=B!18,draw=B] (-\w,\y-.3) rectangle (\w,\y+.3); \node at (0,\y) {$\t$};} \node[right,B] at (.75,-5) {mirror}; \node[right] at (.75,-1.1) {masses in kg};
+\end{tikzpicture}
+\end{document}

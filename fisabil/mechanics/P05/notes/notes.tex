@@ -1,0 +1,284 @@
+% notes.tex: written solutions of problem session 5 of analytical mechanics (Lectures 12 and 13) (XeLaTeX). Figures: figs.py and sketch.tex. Symbols are the same as in the lecture and in sim/*.py
+\documentclass[11.5pt,a4paper]{extarticle}
+\usepackage[a4paper,margin=2.35cm,top=2.3cm,bottom=2.4cm,headheight=15.3pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,xcolor,booktabs,array,enumitem,listings,caption,fancyhdr,longtable,etoolbox}
+\usepackage[colorlinks,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib]{arabic}\setotherlanguage{english}
+\IfFileExists{fonts/Amiri-Regular.ttf}{\newcommand\amiri{fonts/}}{\newcommand\amiri{/usr/share/fonts/opentype/fonts-hosny-amiri/}}   % the font travels with the code in the folder fonts
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.17,BoldFont=Amiri-Bold.ttf,ItalicFont=Amiri-Italic.ttf,Path=\amiri]{Amiri-Regular.ttf}
+\newfontfamily\englishfont[Ligatures=TeX]{Latin Modern Roman}
+\renewcommand{\thesubsection}{\texorpdfstring{\protect\textenglish{\number\value{section}.\number\value{subsection}}}{\number\value{section}.\number\value{subsection}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\ee}{\mathrm{e}}\newcommand{\ii}{\mathrm{i}}\newcommand{\dd}{\mathrm{d}}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle#1|}\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\relpenalty=10000 \binoppenalty=10000
+\linespread{1.18}\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}\setlist{itemsep=2pt,topsep=2pt}\captionsetup{font=small,labelsep=colon,margin=8pt}
+\newtheoremstyle{ar}{9pt}{6pt}{}{}{\bfseries}{:}{.5em}{}
+\theoremstyle{ar}\newtheorem{thm}{مبرهنة}\newtheorem{lem}[thm]{تمهيديّة}
+\renewcommand{\proofname}{البرهان}\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\want}[1]{\par\smallskip\leavevmode{\color{blue!45!black}نريد: #1}\par}\newcommand{\nextstep}[1]{\par\smallskip\leavevmode{\color{blue!45!black}إلى الخطوة التالية: #1}\par}
+\newcommand{\mean}[1]{\par\smallskip\textbf{المعنى الفيزيائيّ:} #1\par}
+\newcommand{\fig}[4]{\begin{figure}[!htb]\centering\includegraphics[width=#1\textwidth]{#2}\caption{#3}\label{#4}\end{figure}}
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,keywordstyle=\color{blue!45!black},commentstyle=\color{black!60},language=Python,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\fancyhead[R]{\small\textarabic{الميكانيكا التحليليّة، مسائل 5}}\fancyhead[L]{\small\textarabic{يوم في مدينة تهتزّ}}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\given}[1]{\par\smallskip\textbf{نعرف:} #1\par}\newcommand{\ask}[1]{\par\smallskip{\color{blue!45!black}\textbf{نريد:} #1}\par}\newcommand{\sol}{\par\smallskip\textbf{الحلّ.} }\newcommand{\test}[1]{\par\smallskip\textbf{الاختبار:} #1\par}\newcommand{\try}[1]{\par\smallskip\textbf{جرّبوا:} #1\par}
+\emergencystretch=1.5em
+\begin{document}
+\renewcommand{\theequation}{\number\value{equation}}\renewcommand{\thefigure}{\number\value{figure}}\renewcommand{\thethm}{\number\value{thm}}
+\begin{center}{\LARGE\bfseries يوم في مدينة تهتزّ}\\[7pt]{\large الميكانيكا التحليليّة (\en{Analytical mechanics})، مسائل محلولة 5: عشر مسائل على المحاضرتين 12 و13}\end{center}
+
+\section*{خريطة المسائل}
+عن كلّ جسم يهتزّ نسأل ثلاثة أسئلة: ما نغمته؟ من يدفعه؟ وأين تذهب الطاقة؟
+\begin{center}\small\begin{tabular}{@{}r>{\raggedleft\arraybackslash}p{3.2cm}>{\raggedleft\arraybackslash}p{5.0cm}>{\raggedleft\arraybackslash}p{6.0cm}@{}}\toprule
+& المسألة & الأداة & ماذا يبقى معنا\\\midrule
+1 & فنجان القهوة & البندول والرنين & دفعة صغيرة في موعدها تكفي\\
+2 & الغسّالة & الاهتزاز القسريّ & الدفع السريع لا يجد استجابة\\
+3 & أذن العازفة & الضربات & فرق لا نسمعه يصير زمنًا نعدّه\\
+4 & القنّينة التي تغنّي & القساوة والكتلة & كلّ ما يرجع الجسم نابض\\
+5 & من اختار المباني؟ & الرنين ونغمة تتغيّر & المبنى وأرضه معًا\\
+6 & الكرة في البرج & جسمان مقترنان & نختار نحن من يرنّ\\
+7 & الجسر والمشاة & تخميد سالب & الكارثة تبدأ حين ينتهي الاحتكاك\\
+8 & مصباح بلا سلك & تبادل الطاقة وضياعها & هل التبادل أسرع من الضياع؟\\
+9 & حبل المصابيح & التناظر والأنماط & التناظر يعطي الأشكال\\
+10 & أهدأ مرآة & أربعة بندولات & النغمة تحت الضجيج حارس\\\bottomrule
+\end{tabular}\end{center}
+
+نسمّي التردّد الذي يهتزّ به الجسم وحده \emph{نغمته}: $f_0$ مرّة في الثانية، وتردّده الزاويّ $\omega_0=2\pi f_0$. ونكتب $x$ للإزاحة، و$m$ للكتلة، و$k$ لقساوة النابض، و$\gamma$ لمعامل الاحتكاك، و$F_0$ للدفعة، و$\omega$ لتردّدها الزاويّ، و$A$ للسعة. ومن المحاضرة الثالثة عشرة معنا معادلة الاهتزاز القسريّ:
+\begin{equation}m\ddot x+\gamma\dot x+kx=F_0\cos\omega t,\qquad \omega_0^2=\frac km.\label{eq:D}\end{equation}
+وسعتها بعد أن تنسى البداية:
+\begin{equation}A=\frac{F_0}{\sqrt{m^2(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}}.\label{eq:A}\end{equation}
+وتسارع الجاذبيّة $g=9.81\ \mathrm{m/s^2}$.
+
+\section{فنجان القهوة}
+\given{فنجان نصف قطره $R=3.5\ \mathrm{cm}$، وعمق القهوة $H=8\ \mathrm{cm}$. نمشي أقلّ بقليل من خطوتين في الثانية.}
+\ask{نغمة القهوة، ولماذا تنسكب.}
+\sol السائل لا ينضغط ولا يدور، فسرعته تدرّج دالّة $\phi$ تحقّق $\nabla^2\phi=0$. نكتبها بالإحداثيّات الأسطوانيّة $(r,\varphi,z)$، و$z=0$ على السطح الساكن. الشكل الذي يرتفع على جانب وينخفض على الآخر (الشكل \ref{fig:cup}):
+\begin{equation}\phi\propto J_1(qr)\,\cos\varphi\,\cosh\big(q(z+H)\big)\,\cos\omega_0t .\end{equation}
+$J_1$ دالّة بسل الأولى، و$q$ عدد يحدّد عرض الموجة. لا يمرّ سائل من الجدار، فمشتقّة $J_1$ تساوي صفرًا عند $r=R$. وأوّل مرّة يحدث هذا عند $qR=1.84$. وعلى السطح ترجع الجاذبيّة السائل: $\partial^2\phi/\partial t^2=-g\,\partial\phi/\partial z$. فيكون
+\begin{equation}\omega_0^2=g\,q\tanh(qH)\approx\frac{g}{R/1.84},\qquad f_0=3.6\ \mathrm{Hz}.\label{eq:cup}\end{equation}
+العمق هنا أكبر من ضعف نصف القطر، فيكون $\tanh(qH)$ واحدًا تقريبًا.
+\fig{.3}{sketch1}{الفنجان من الجانب. $R$ نصف القطر، و$H$ العمق. السطح يرتفع على جانب وينخفض على الآخر.}{fig:cup}
+\mean{المعادلة \eqref{eq:cup} هي معادلة البندول $\omega_0^2=g/L$، وطوله هنا $L=R/1.84=1.9\ \mathrm{cm}$. ونحن نمشي $1.8$ خطوة في الثانية، أي نصف النغمة. ويد الماشي لا تتحرّك جيبًا نقيًّا: مع كلّ خطوة حركتان أو أكثر، وفي حركتها جزء صغير تردّده ضعف الخطوات. هذا الجزء يقع على النغمة تمامًا.}
+\test{قسمنا السائل إلى مربّعات صغيرة وحللنا معادلته. النغمة $3.62\ \mathrm{Hz}$. ثمّ مشينا بالفنجان $14$ خطوة بسرعات مختلفة. فكانت الموجة أكبر ما يمكن للمشي العاديّ عند $1.80$ خطوة في الثانية (الشكل \ref{fig:coffee}). وفي التجربة انسكبت القهوة في أكثر الأحيان بين الخطوة $7$ والخطوة $10$ \cite{mayer2012}.}
+\fig{.52}{coffee}{ارتفاع الموجة مع عدد الخطوات في الثانية. القمّة الأولى عند نصف النغمة $f_0/2$، والثانية عند النغمة $f_0$، أي عند الجري. الحساب للموجات الصغيرة، فالارتفاع الكبير يعني أنّ القهوة انسكبت.}{fig:coffee}
+\try{صحن حساء نصف قطره $7\ \mathrm{cm}$ وعمقه كبير. الجواب: النغمة تقلّ بجذر اثنين، $2.6\ \mathrm{Hz}$.}
+
+\section{الغسّالة}
+\given{كتلة الطبل $M=70\ \mathrm{kg}$، ونغمته $3\ \mathrm{Hz}$. ثياب كتلتها $m=0.5\ \mathrm{kg}$ على بعد $r=0.25\ \mathrm m$ من المحور. والسرعة العالية $f=20$ دورة في الثانية.}
+\ask{سعة الطبل عند السرعة العالية، والقوّة التي تصل إلى الأرض.}
+\sol الثياب تدور، فتشدّ الطبل نحوها بالقوّة $mr\omega^2$، ونصيبها على محور واحد $mr\omega^2\cos\omega t$. فالمعادلة \eqref{eq:D} فيها $F_0=mr\omega^2$، والسعة
+\begin{equation}A=\frac{mr\omega^2}{\sqrt{M^2(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}}\ \xrightarrow{\ \omega\gg\omega_0\ }\ \frac mM\,r=1.8\ \mathrm{mm}.\label{eq:wash}\end{equation}
+الدفعة تكبر مع $\omega^2$، والقصور يكبر مع $\omega^2$ أيضًا، فيُختصران. والأرض لا تشعر إلّا بشدّ النابض والمخمّد. وللشدّ وحده
+\begin{equation}F=kA=M\omega_0^2\,\frac{mr}{M}=mr\,\omega_0^2=F_0\,\frac{\omega_0^2}{\omega^2}.\end{equation}
+فالأرض تأخذ $(3/20)^2=2\%$ من الدفعة: نحو $45$ نيوتن من $2000$. والمخمّد يزيدها قليلًا فتصير $76$.
+\fig{.52}{wash}{سعة الطبل وهي تزيد سرعتها ببطء من الصفر إلى $20$ دورة في الثانية.}{fig:wash}
+\mean{عند السرعة العالية لا يتحرّك مركز الكتلة المشترك: يدور الطبل والثياب حوله كراقصين، $M A=m r$. ولذلك نعلّق الآلة على نوابض ليّنة، نغمتها أخفض كثيرًا من سرعة الدوران. وهذا عزل الاهتزاز (\en{vibration isolation}). والعزل يبدأ حين تكون $\omega>\sqrt2\,\omega_0$، وقبل ذلك يزيد النابض ما يصل إلى الأرض.}
+\test{حلّ الحاسوب \eqref{eq:D} والسرعة تزيد. السعة $9.1\ \mathrm{mm}$ عند الرنين و$1.83\ \mathrm{mm}$ عند $20\ \mathrm{Hz}$ (الشكل \ref{fig:wash}). ويبدأ العزل عند $1.44\,\omega_0$.}
+\try{نضع في قاعدة الطبل قطعة إسمنت كتلتها $30\ \mathrm{kg}$. كم تصير السعة عند السرعة العالية؟ الجواب: $1.25\ \mathrm{mm}$.}
+
+\section{أذن العازفة}
+\given{شوكة رنّانة $f_1=440\ \mathrm{Hz}$، ووتر قريب منها يعطي معها ضربتين في الثانية.}
+\ask{تردّد الوتر $f_2$، وكيف نعرف الاتّجاه.}
+\sol مجموع الصوتين
+\begin{equation}\cos2\pi f_1t+\cos2\pi f_2t=2\cos\big(\pi(f_1-f_2)t\big)\cos\big(\pi(f_1+f_2)t\big).\end{equation}
+العامل الأوّل بطيء، وهو ما نسمعه علوًّا وخفوتًا. والأذن لا تميّز إشارته، فعدد الضربات في الثانية $|f_1-f_2|=2$. فالوتر على $438$ أو على $442$. ونعرف أيّهما بتغيير نعرف اتّجاهه. للوتر طول $L$، وكتلة المتر منه $\mu$، وقوّة شدّه $F$:
+\begin{equation}f_2=\frac1{2L}\sqrt{\frac F\mu}\quad\Rightarrow\quad\frac{\Delta f_2}{f_2}=\frac12\,\frac{\Delta F}{F}.\label{eq:str}\end{equation}
+نشدّ قليلًا فيرتفع $f_2$. إذا أبطأت الضربات فقد كان $f_2=438\ \mathrm{Hz}$. وللوصول إلى الشوكة نزيد الشدّ بنسبة $2\times\tfrac{2}{438}=0.9\%$.
+\mean{الضربات تحوّل فرقًا صغيرًا في التردّد إلى زمن طويل. من يستمع $T$ ثانية يرى فرقًا نحو $1/T$. وهذه هي فكرة قياس فرق كتل النيوترينو في المحاضرة الثانية عشرة: الطريق الطويل مكان الزمن الطويل.}
+\test{وتر من $300$ خرزة، نغمته من معادلات الحركة. معه ضربتان في الثانية. شددناه $0.23\%$ فصارت الضربات $1.5$.}
+\try{نسمع ثلاث ضربات، ثمّ نشدّ الوتر فتصير أربعًا. كم كان تردّده؟ الجواب: $443\ \mathrm{Hz}$.}
+
+\section{القنّينة التي تغنّي}
+\given{حجم الجوف $V=0.75\ \mathrm L$، ونصف قطر الرقبة $0.93\ \mathrm{cm}$ فمساحتها $S=2.7\ \mathrm{cm^2}$، وطولها $8.5\ \mathrm{cm}$، وسرعة الصوت $v_s=343\ \mathrm{m/s}$.}
+\ask{ما الذي يهتزّ، وما نغمته؟}
+\sol هواء الرقبة يتحرّك كلّه معًا، فهو كتلة $m=\rho_0S\ell$، و$\rho_0$ كثافة الهواء، و$\ell$ طول الرقبة (الشكل \ref{fig:bottle}). إذا دخل مسافة $x$ نقص حجم الجوف بمقدار $Sx$، فارتفع الضغط. والهواء ينضغط بلا تبادل حرارة، وزيادة ضغطه $\rho_0v_s^2\,Sx/V$. فتكون القوّة الراجعة
+\begin{equation}F=-\frac{\rho_0v_s^2S^2}{V}\,x\equiv-kx .\end{equation}
+فالنغمة
+\begin{equation}\omega_0^2=\frac km=\frac{v_s^2S}{V\ell},\qquad f_0=\frac{v_s}{2\pi}\sqrt{\frac{S}{V\ell}}.\label{eq:helm}\end{equation}
+اختفت كثافة الهواء من الجواب: تدخل في النابض وفي الكتلة معًا. والهواء خارج الفوّهة يتحرّك قليلًا أيضًا، فنزيد على طول الرقبة $0.6$ من نصف قطرها: $\ell=9.1\ \mathrm{cm}$. فيخرج $f_0=110\ \mathrm{Hz}$.
+\fig{.5}{sketch2}{القنّينة: هواء الرقبة كتلة، وهواء الجوف نابض. $V$ حجم الجوف، و$S$ مساحة الرقبة، و$\ell$ طولها.}{fig:bottle}
+\mean{هذا الجسم يسمّى رنّان هلمهولتز (\en{Helmholtz resonator}). وطول موجة الصوت هنا نحو ثلاثة أمتار، أطول كثيرًا من القنّينة. فلا توجد موجة داخلها، بل نابض وكتلة. والنفخة الثابتة لا إيقاع فيها. لكنّ تيّار النفس يميل إلى الداخل والخارج مع هواء الرقبة، فيعطيه طاقة في كلّ دورة. وهو اهتزاز ذاتيّ كالذي رأيناه في جسر تاكوما.}
+\test{قسمنا الهواء إلى $900$ شريحة على شكل القنّينة، بلا نابض ولا كتلة جاهزين. النغمة $102\ \mathrm{Hz}$. وهي أقلّ من \eqref{eq:helm} بنحو $7\%$، لأنّ الهواء في كتف القنّينة يتحرّك أيضًا فتزيد الكتلة.}
+\try{نصف القنّينة ماء. الجواب: الحجم إلى النصف، فالنغمة أعلى $\sqrt2$ مرّة. وفي البرنامج من $102$ إلى $146\ \mathrm{Hz}$.}
+
+\section{من اختار المباني؟}
+\given{زلزال المكسيك، 19 سبتمبر 1985، مركزه بعيد أكثر من $350\ \mathrm{km}$. طين البحيرة القديمة اهتزّ مرّة كلّ ثانيتين. وزمن المبنى نحو $N/10$ ثانية، و$N$ عدد الطوابق.}
+\ask{أيّ المباني في أكبر خطر؟}
+\sol نأخذ إزاحة رأس المبنى $x$ بالنسبة إلى الأرض. الأرض تتسارع $a_g(t)=a_0\sin\omega t$، فيشعر المبنى بقوّة $-ma_g$:
+\begin{equation}\ddot x+\frac\gamma m\,\dot x+\omega_0^2x=-a_g(t),\qquad\omega_0=\frac{2\pi}{N/10}.\label{eq:quake}\end{equation}
+المبنى القصير: $\omega_0\gg\omega$، فيكون $x\approx-a_g/\omega_0^2$ صغيرًا، ويتحرّك مع الأرض. المبنى العالي جدًّا: $\omega_0\ll\omega$، فيكون $\ddot x\approx-a_g$، ويبقى رأسه ساكنًا والأرض تتحرّك تحته. والرنين عند $N/10=2$، أي عشرون طابقًا.
+
+لكنّ المهندسين وجدوا أكثر الضرر بين $6$ طوابق و$15$ \cite{beck1986}. فأين الخطأ؟ في $\omega_0$ الثابتة. المبنى الذي ينحني كثيرًا يتشقّق فيلين. إذا كانت قوّته الراجعة لا تزيد بعد الانحناء $x_y$، فقساوته بعد انحناء $x_{\max}>x_y$ صارت
+\begin{equation}k'=k\,\frac{x_y}{x_{\max}}\quad\Rightarrow\quad\tau'=\tau\sqrt{\frac{x_{\max}}{x_y}}>\tau .\label{eq:soft}\end{equation}
+فالزمن $\tau$ يطول دائمًا ولا يقصر. من بدأ تحت الثانيتين يسير نحو الرنين، ومن بدأ فوقهما يبتعد عنه.
+\fig{.54}{quake}{أكبر انحناء لمبانٍ من طابقين إلى $40$ طابقًا في الحاسوب. المنطقة الرماديّة: المباني التي تضرّرت أكثر من غيرها عام 1985.}{fig:quake}
+\mean{الخطر ليس في المبنى وحده ولا في الأرض وحدها. وللأمان طريقان: نبعد نغمة المبنى عن نغمة أرضه، إلى جهة لا يرجع منها حين يلين، أو نزيد الاحتكاك ليأكل الطاقة قبل الجدران.}
+\test{هززنا كلّ مبنى عشر مرّات، مرّة كلّ ثانيتين. إذا بقيت النغمة فأكبر انحناء عند $N=20$. وإذا لان المبنى بعد انحناء $0.4\%$ من ارتفاعه انتقلت القمّة إلى $N=13$ (الشكل \ref{fig:quake}). هذا نموذج بسيط: كلّ مبنى كتلة واحدة ونابض واحد. فهو يفسّر اتّجاه التغيّر، ولا يتنبّأ بما يحدث لمبنى معيّن.}
+\try{مبنى زمنه $1.2$ ثانية انحنى ضعف $x_y$. الجواب: $\tau'=1.7$ ثانية، وقد اقترب من الرنين.}
+
+\section{الكرة في البرج}
+\given{برج تايبيه زمن تمايله $\tau\approx7$ ثوان. وقرب قمّته كرة كتلتها $660$ طنًّا معلّقة كالبندول.}
+\ask{طول البندول، وعمل الكرة.}
+\sol طول بندول زمنه $\tau$:
+\begin{equation}L=g\left(\frac{\tau}{2\pi}\right)^2=12\ \mathrm m .\end{equation}
+ونكتب البرج كتلة $M$ على نابض، إزاحتها $x$، والكرة كتلة $m$، إزاحتها $y$ (الشكل \ref{fig:tower}). إذا لم يكن للكرة احتكاك:
+\begin{equation}M\ddot x=-Kx-k(x-y)+F_0\cos\omega t,\qquad m\ddot y=-k(y-x).\label{eq:tmd}\end{equation}
+نبحث عن حلّ على تردّد الريح: $x=X\cos\omega t$ و$y=Y\cos\omega t$. المعادلة الثانية تعطي
+\begin{equation}(k-m\omega^2)\,Y=k\,X .\end{equation}
+ونضبط الكرة على نغمة الريح: $k=m\omega^2$. فيكون $X=0$! والأولى تعطي $kY=-F_0$: شدّ الكرة يساوي دفع الريح ويعاكسه في كلّ لحظة.
+
+الاحتكاك ضروريّ. فالكرة التي بلا احتكاك تنقل الرنين إلى تردّدين قريبين، واحد على كلّ جانب، ولا تأكل طاقة. وبمخمّد احتكاكه $c_b$ بين الكرة والبرج تأكل الكرة في المتوسّط $\tfrac12c_b\,\omega^2Z^2$، و$Z$ سعة حركتها بالنسبة إلى البرج. ويأكل البرج $\tfrac12\gamma\,\omega^2X^2$. فنصيب الكرة
+\begin{equation}\frac{c_bZ^2}{c_bZ^2+\gamma X^2}.\label{eq:share}\end{equation}
+\fig{.34}{sketch3}{البرج كتلة $M$ إزاحتها $x$، والكرة كتلة $m$ إزاحتها $y$، والريح تدفع بالقوّة $F_0\cos\omega t$.}{fig:tower}
+\mean{الكرة المضبوطة مع مخمّدها تسمّى المخمّد المولَّف (\en{tuned mass damper}). كتلتها صغيرة، لكنّ حركتها أكبر عشر مرّات، والطاقة التي تضيع تكبر مع مربّع الحركة. فجسم كتلته $1\%$ يأكل أكثر الطاقة.}
+\test{برج وكرة كتلتها $1\%$ منه، وفي البرج احتكاك قليل. في ريح على النغمة نزلت السعة إلى $0.17$ ممّا كانت. وفي ريح بلا نظام إلى $0.54$. ونصيب الكرة من الطاقة \eqref{eq:share} هو $0.83$. والكرة التي بلا احتكاك توقف البرج تمامًا إذا ثبت تردّد الريح، كما وجدنا.}
+\try{جسر زمنه ثانية واحدة. كم طول البندول الذي يحميه؟ الجواب: $25\ \mathrm{cm}$.}
+
+\section{الجسر والمشاة}
+\given{جسر الألفيّة في لندن، يونيو 2000. كتلة الجزء الذي يهتزّ $M=1.13\times10^5\ \mathrm{kg}$، ونغمته $1.03\ \mathrm{Hz}$، وخسارته $\zeta=\gamma/(2M\omega_0)=0.75\%$. بقي ساكنًا تقريبًا حتّى $166$ ماشيًا.}
+\ask{لماذا تبدأ الهزّة فجأة؟}
+\sol الدفعات الجانبيّة المختلفة في الطور يلغي بعضها بعضًا: مجموع $N$ منها يكبر مع $\sqrt N$ فقط. لكن عندما يتحرّك الجسر يميل الماشي ليحفظ توازنه، فيضع قدمه بحيث يدفع الجسر في اتّجاه سرعته، بقوّة $c\,\dot x$. فتصير المعادلة
+\begin{equation}M\ddot x+(\gamma-Nc)\,\dot x+Kx=\text{\textarabic{دفعات صغيرة بلا نظام}}.\label{eq:br}\end{equation}
+ومن المحاضرة الثالثة عشرة تتغيّر السعة مع الزمن كما في $\ee^{-(\gamma-Nc)t/2M}$. تخمد ما دام القوس موجبًا، وتكبر إذا صار سالبًا. فالعدد الحرج
+\begin{equation}N_c=\frac\gamma c .\label{eq:Nc}\end{equation}
+ومن العدد المقيس نعرف $c$:
+\begin{equation}\gamma=2\zeta M\omega_0=1.1\times10^4\ \mathrm{N\,s/m}\quad\Rightarrow\quad c=\frac{\gamma}{166}=66\ \mathrm{N\,s/m}.\end{equation}
+والجسر يتحرّك بنحو $0.1\ \mathrm{m/s}$، فقوّة كلّ ماش $7$ نيوتن: أقلّ من وزن كيلوغرام واحد.
+\mean{هذا تخميد سالب (\en{negative damping}). كلّ ماش يأكل من احتكاك الجسر مقدارًا ثابتًا. لا نرى شيئًا حتّى ينتهي الاحتكاك، ثمّ تكبر الهزّة وحدها. ولا يحتاج هذا إلى أن يمشي الناس على إيقاع واحد: التزامن، إن حدث، نتيجة للهزّة وليس سببها \cite{belykh2021}. والأبحاث الأولى شرحت الأمر بالتزامن \cite{strogatz2005}.}
+\test{لكلّ ماش في الحاسوب تردّد خطوته وطورها. بعد عشر دقائق: مع $150$ ماشيًا تبقى الهزّة ميليمترات قليلة، ومع $200$ تكبر بلا توقّف. ولو لم يمل المشاة مع الجسر لما كبرت مع $200$ أيضًا. والعدد الذي تبدأ عنده في البرنامج $166.0$.}
+\try{رفعوا الخسارة $\zeta$ إلى $20\%$ بالمخمّدات. كم صار العدد الحرج؟ الجواب: $166\times20/0.75\approx4400$.}
+
+\section{مصباح بلا سلك}
+\given{في عام 2007 أضاء فريق مصباحًا قدرته $60$ واط على بعد مترين بلا سلك، ووصل إليه نحو $40\%$ من الطاقة \cite{kurs2007}.}
+\ask{كفاءة النقل، وشرط النجاح.}
+\sol كلّ ملفّ مع مكثّفه جسم يرنّ، ونغمتهما واحدة. نكتب $a_1$ و$a_2$ لسعتي الملفّين، ونختار وحدتهما بحيث تكون الطاقة $|a|^2$. السعة تضيع بمعدّل $\Gamma$ في كلّ ملفّ، والاقتران ينقلها بمعدّل $\kappa$، والمصباح يأخذ من الملفّ الثاني بمعدّل $\Gamma_L$. وعلى النغمة، بعد حذف الاهتزاز السريع:
+\begin{equation}\dot a_2=-(\Gamma+\Gamma_L)\,a_2+\ii\kappa\,a_1 .\end{equation}
+وفي الحالة الثابتة $\dot a_2=0$، فيكون $|a_2|^2=\kappa^2|a_1|^2/(\Gamma+\Gamma_L)^2$. والكفاءة $\eta$ نصيب المصباح من كلّ ما يُستهلك:
+\begin{equation}\eta=\frac{\Gamma_L|a_2|^2}{\Gamma|a_1|^2+(\Gamma+\Gamma_L)|a_2|^2}=\frac{s\rho^2}{(1+s)^2+\rho^2(1+s)},\qquad\rho=\frac\kappa\Gamma,\quad s=\frac{\Gamma_L}\Gamma .\label{eq:eta0}\end{equation}
+نختار المصباح الأفضل: $\dd\eta/\dd s=0$ يعطي $s=\sqrt{1+\rho^2}$. نعوّض $\rho^2=(s-1)(s+1)$ فيخرج
+\begin{equation}\eta=\frac{s-1}{s+1}=\frac{\sqrt{1+\rho^2}-1}{\sqrt{1+\rho^2}+1}.\label{eq:eta}\end{equation}
+ولكفاءة $40\%$: $s=7/3$، فيكون $\rho=2.1$.
+\fig{.52}{lamp}{الكفاءة $\eta$ مع نسبة التبادل إلى الضياع $\rho$. الخطّ من \eqref{eq:eta}، والنقاط من قانون نيوتن لجسمين ونابض ضعيف بينهما.}{fig:lamp}
+\mean{$\rho>1$ هو الاقتران القويّ (\en{strong coupling}): تعبر الطاقة قبل أن تضيع. وعند $\rho$ صغيرة $\eta\approx\rho^2/4$. والاقتران ضعيف دائمًا على بعد مترين، لكنّ الضياع أضعف منه. والكرسيّ والجدار ليسا على النغمة، فلا يأخذان إلّا القليل.}
+\test{جسمان ونابض، والطاقة معدودة من الشغل. الكفاءة $0.40$ عند $\rho=2.1$ و$0.82$ عند $\rho=10$ (الشكل \ref{fig:lamp}). وإذا ابتعد التردّد الزاويّ للثاني عن الأوّل بمقدار $40\,\Gamma$ نزلت إلى $0.006$.}
+\try{ما $\rho$ اللازمة لكفاءة $90\%$؟ الجواب: $s=19$، فتكون $\rho\approx19$.}
+
+\section{حبل المصابيح}
+\given{$N=10$ مصابيح متشابهة على حبل مشدود بالقوّة $F$، كتلة الواحد $m$ وبينها المسافة $a$. الطرفان ثابتان.}
+\ask{الأنماط الطبيعيّة وتردّداتها.}
+\sol للارتفاعات الصغيرة يشدّ كلّ جار المصباح $j$ بمركّبة $F(y_{j\pm1}-y_j)/a$:
+\begin{equation}\ddot y_j=\omega_0^2\,(y_{j-1}-2y_j+y_{j+1}),\qquad\omega_0^2=\frac{F}{ma},\qquad y_0=y_{N+1}=0 .\label{eq:chain}\end{equation}
+المعادلة نفسها عند كلّ مصباح. لذلك نجرّب $y_j=\sin(j\theta)\cos\omega t$. ونستعمل
+\begin{equation}\sin(j-1)\theta+\sin(j+1)\theta=2\cos\theta\,\sin j\theta,\end{equation}
+فتصير المعادلات العشر معادلة واحدة:
+\begin{equation}\omega^2=2\omega_0^2(1-\cos\theta)\quad\Rightarrow\quad\omega=2\omega_0\sin\frac\theta2 .\label{eq:disp}\end{equation}
+والطرف $y_{N+1}=0$ يعطي $\sin(N+1)\theta=0$:
+\begin{equation}\theta_n=\frac{n\pi}{N+1},\qquad n=1,2,\dots,N .\end{equation}
+\fig{.62}{sketch4}{النمط الثالث: ثلاثة أنصاف موجات بين الطرفين. الزاوية تزيد $\theta_3=3\pi/11$ من مصباح إلى جاره.}{fig:rope}
+\mean{عدد الأنماط هو عدد المصابيح. وأعلى تردّد $2\omega_0$: كلّ مصباح عكس جاره، ولا يستطيع الحبل أسرع من هذا. ولو هززنا طرفه بتردّد $\omega>2\omega_0$ لم نجد زاوية حقيقيّة في \eqref{eq:disp}. والحلّ حينئذ $y_j\propto(-1)^j\ee^{-qj}$، و$\omega=2\omega_0\cosh(q/2)$: يضعف من مصباح إلى مصباح. وهكذا الذرّات في البلّورة. وإذا كبر $N$ كثيرًا صار الحبل موجة، وهذا موضوع المحاضرة الخامسة عشرة.}
+\test{تردّدات المعادلات \eqref{eq:chain} تطابق الصيغة إلى عشرة أرقام، للأعداد $1$ إلى $40$. وتركنا الحبل على النمط الأوّل والثالث والعاشر، فبقي الشكل نفسه ستّين ثانية.}
+\try{مصباحان فقط. الجواب: $\theta=\pi/3$ و$2\pi/3$، فالتردّدان $\omega_0$ و$\sqrt3\,\omega_0$.}
+
+\section{أهدأ مرآة}
+\given{مرآة مرصد لايغو $40\ \mathrm{kg}$. والمطلوب عند $10\ \mathrm{Hz}$ حركة أقلّ من حركة الأرض ملايين المرّات.}
+\ask{كيف نعلّقها؟}
+\sol بندول طوله $L$ ونغمته $\omega_0=\sqrt{g/L}$، ونقطة تعليقه تتحرّك $x_g=X_g\cos\omega t$:
+\begin{equation}\ddot x=-\omega_0^2(x-x_g)\quad\Rightarrow\quad\frac{X}{X_g}=\frac{\omega_0^2}{\omega_0^2-\omega^2}\ \xrightarrow{\ \omega\gg\omega_0\ }\ -\left(\frac{f_0}{f}\right)^2.\label{eq:one}\end{equation}
+ولطول $0.4\ \mathrm m$ تكون $f_0=0.79\ \mathrm{Hz}$، فنقسم على $160$. لا يكفي. فنعلّق أربعة (الشكل \ref{fig:four}). الخيط $i$ يحمل كلّ الكتل التي تحته، فقساوته
+\begin{equation}k_i=\frac{g}{L}\,(m_i+m_{i+1}+\dots+m_4).\end{equation}
+وفوق كلّ النغمات تتحرّك كلّ كتلة أقلّ كثيرًا من التي فوقها، فيكون $m_i\ddot x_i\approx k_ix_{i-1}$، أي $X_i/X_{i-1}\approx-k_i/(m_i\omega^2)$. ونضرب الأربع:
+\begin{equation}\frac{X_4}{X_g}\approx\prod_{i=1}^4\frac{k_i}{m_i\,\omega^2}=\left(\frac{f_0}{f}\right)^8\ \prod_{i=1}^4\frac{m_i+\dots+m_4}{m_i}.\label{eq:four}\end{equation}
+للكتل $20,20,40,40$ يكون حاصل الضرب الأخير $6\times5\times2\times1=60$. فالأربعة معًا تقسم على $161^4/60=1.1\times10^7$. لو نسينا أنّ الخيوط العليا تحمل ما تحتها لخرج $6\times10^8$.
+\fig{.24}{sketch5}{أربع كتل معلّقة واحدة تحت الأخرى، والمرآة في الأسفل.}{fig:four}
+\fig{.54}{mirror}{حركة المرآة إلى حركة الأرض مع تردّد الأرض. القمم عند نغمات البندولات، وبعدها ينزل الخطّ كما في $f^{-8}$. الخطّ العموديّ عند $10\ \mathrm{Hz}$.}{fig:mirror}
+\mean{كلّ بندول يضرب في $1/f^2$، والأربعة في $1/f^8$. لكن عند النغمات الأربع نفسها يكبّر الرنين الضجيج. فيخمّدون الحركة عند الكتلة العليا فقط، لأنّ المخمّد نفسه له ضجيج، ويجب أن يبقى بعيدًا عن المرآة. ولذلك لا يسمع المرصد ما هو أخفض من نحو $10\ \mathrm{Hz}$. وفي المرصد مراحل أخرى قبل هذه الأربع \cite{ligo2015}.}
+\test{معادلات الكتل الأربع كاملة تعطي عند $10\ \mathrm{Hz}$ قسمة على $9.6\times10^6$، والميل $f^{-8.0}$ (الشكل \ref{fig:mirror}). وحللنا الحركة في الزمن أيضًا عند $5\ \mathrm{Hz}$، فخرج العدد نفسه إلى $2\%$.}
+\try{كم بندولًا يكفي لقسمة على $10^4$ عند $10\ \mathrm{Hz}$، إذا كانت الكتل متساوية؟ الجواب: اثنان يقسمان على $161^2/2=1.3\times10^4$، فيكفيان.}
+
+\section*{تمارين قصيرة مع أجوبتها}
+\begin{enumerate}
+\item كأس ماء نغمته $4\ \mathrm{Hz}$. ما نصف قطره؟ \emph{الجواب:} $2.9\ \mathrm{cm}$ من \eqref{eq:cup}.
+\item مروحة تدور $10$ مرّات في الثانية على نوابض نغمتها $2\ \mathrm{Hz}$. أيّ جزء من الدفعة يصل إلى الأرض؟ \emph{الجواب:} من \eqref{eq:A} بلا احتكاك: $1/(5^2-1)=1/24$.
+\item نزيد شدّ وتر $4\%$. كم يرتفع تردّده؟ \emph{الجواب:} $2\%$.
+\item قنّينتان متشابهتان، وجوف الثانية أربعة أضعاف الأولى. \emph{الجواب:} نغمة الثانية نصف نغمة الأولى.
+\item تربة تهتزّ مرّة كلّ نصف ثانية. أيّ المباني في الرنين؟ \emph{الجواب:} نحو خمسة طوابق.
+\item كرة في برج كتلتها $m$، والريح تدفع بالقوّة $F_0$ على النغمة $\omega$. ما سعة الكرة بلا احتكاك؟ \emph{الجواب:} $F_0/(m\omega^2)$.
+\item نضاعف احتكاك جسر. كيف يتغيّر العدد الحرج؟ \emph{الجواب:} يتضاعف.
+\item $\rho=1$. ما أكبر كفاءة؟ \emph{الجواب:} $(\sqrt2-1)/(\sqrt2+1)=0.17$.
+\item ثلاثة مصابيح. ما التردّدات؟ \emph{الجواب:} $0.77$ و$1.41$ و$1.85$ من $\omega_0$.
+\item بندول واحد طوله أربعة أضعاف. كم يتحسّن العزل فوق النغمة؟ \emph{الجواب:} أربع مرّات، لأنّ $\omega_0^2=g/L$.
+\end{enumerate}
+
+\section*{حسابنا وحساب الحاسوب}
+\begin{center}\small\begin{tabular}{@{}rllll@{}}\toprule & & الصيغة & حسابنا & البرنامج\\\midrule
+1 & نغمة الفنجان & $\frac1{2\pi}\sqrt{1.84\,g/R}$ & $3.6\ \mathrm{Hz}$ & $3.6\ \mathrm{Hz}$\\
+2 & سعة الغسّالة السريعة & $mr/M$ & $1.8\ \mathrm{mm}$ & $1.8\ \mathrm{mm}$\\
+3 & الضربات بعد الشدّ & $440-f_2$ & $1.5$ & $1.5$\\
+4 & نغمة القنّينة & $\frac{v_s}{2\pi}\sqrt{S/V\ell}$ & $110\ \mathrm{Hz}$ & $102\ \mathrm{Hz}$\\
+5 & المبنى الذي لا يتشقّق & $N/10=2$ & $20$ طابقًا & $20$ طابقًا\\
+6 & طول بندول البرج & $g(\tau/2\pi)^2$ & $12\ \mathrm m$ & $12\ \mathrm m$\\
+7 & العدد الحرج & $\gamma/c$ & $166$ & $166$\\
+8 & الكفاءة عند $\rho=2.1$ & المعادلة \eqref{eq:eta} & $0.40$ & $0.40$\\
+9 & أعلى تردّد لعشرة مصابيح & $2\omega_0\sin(5\pi/11)$ & $1.98\,\omega_0$ & $1.98\,\omega_0$\\
+10 & قسمة الضجيج عند $10\ \mathrm{Hz}$ & المعادلة \eqref{eq:four} & $1.1\times10^7$ & $9.6\times10^6$\\\bottomrule
+\end{tabular}\end{center}
+العدد $166$ في السطر السابع مقيس، ومنه حسبنا $c$. والبرنامج يختبر أنّ الهزّة تبدأ عنده فعلًا.
+
+\section*{تشغيل البرامج}
+\en{\texttt{python run\_all.py out}} يعيد كلّ الأرقام والأشكال وهذا الملفّ من البداية. والاختبارات العشرة كلّها في الملفّ \en{\texttt{sim/city.py}}، وكلّ اختبار قطعة مستقلّة فيها أعداد المسألة في أوّلها.
+
+% glossary: made by engine/terms.py
+\section*{مسرد المصطلحات}
+هذه أسماء المحاضرة بالعربيّة والإنجليزيّة. وفي العمود الأخير المعجم الذي نجد فيه الاسم نفسه، أو أقرب صيغة إليه. وإذا لم نجده في معجم كتبنا أنّه من الأبحاث.
+\begingroup\small\begin{longtable}{@{}>{\raggedleft\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{5.8cm}@{}}\toprule المصطلح & \en{English} & أين نجده\\\midrule\endhead\bottomrule\endfoot
+نابض & \en{spring} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+بلّورة & \en{crystal} & دمشق، فيزياء؛ دمشق، موادّ\\
+سعة & \en{amplitude} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+طور & \en{phase} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+الميكانيكا التحليليّة & \en{analytical mechanics} & قريب منه: ميكانيك تحليلي (دمشق، فيزياء)\\
+تسارع & \en{acceleration} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+سرعة & \en{velocity} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+الأنماط الطبيعيّة & \en{normal modes} & قريب منه: أنماط نظامية (دمشق، فيزياء)\\
+تناظر & \en{symmetry} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+احتكاك & \en{friction} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+التخميد & \en{damping} & الخطيب؛ دمشق، كيمياء\\
+حرارة & \en{heat} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+المجال المغناطيسيّ & \en{magnetic field} & المعجم الكهرتقنيّ الدوليّ؛ ألكسو، كيمياء\\
+مركز الكتلة & \en{centre of mass} & ألكسو، رياضيّات؛ الخطيب\\
+مخمّد & \en{damper} & الخطيب؛ العلم والتكنولوجيا، ج 1\\
+اقتران & \en{coupling} & دمشق، فيزياء؛ دمشق، كيمياء\\
+التردّد الزاويّ & \en{angular frequency} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+ضربات & \en{beats} & ألكسو، فيزياء؛ الخطيب\\
+قساوة & \en{stiffness} & الخطيب\\
+نيوترينو & \en{neutrino} & الخطيب\\
+بندول & \en{pendulum} & الخطيب؛ العراق، رياضيّات\\
+الرنين & \en{resonance} & ألكسو، فيزياء؛ القاهرة، رياضيّات\\
+ملف & \en{coil} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+عزل الاهتزاز & \en{vibration isolation} & من الأبحاث\\
+رنّان هلمهولتز & \en{Helmholtz resonator} & قريب منه: رَنّان هِلْمهُلْتز (الخطيب)\\
+المخمّد المولَّف & \en{tuned mass damper} & من الأبحاث\\
+تخميد سالب & \en{negative damping} & من الأبحاث\\
+اقتران قويّ & \en{strong coupling} & من الأبحاث\\
+شوكة رنّانة & \en{tuning fork} & ألكسو، فيزياء؛ الخطيب\\
+الكفاءة & \en{efficiency} & دمشق، فيزياء؛ ألكسو، رياضيّات\\
+زلزال & \en{earthquake} & الخطيب؛ العلم والتكنولوجيا، ج 2\\
+ضجيج & \en{noise} & ألكسو، فيزياء؛ دمشق، فيزياء\\
+مرصد & \en{observatory} & ألكسو، رياضيّات؛ الخطيب\\
+\end{longtable}\endgroup
+المعاجم: «ألكسو، فيزياء» هو المعجم الموحّد لمصطلحات الفيزياء العامّة والنوويّة، ألكسو، 1989؛ «دمشق، فيزياء» هو معجم مصطلحات الفيزياء، مجمع اللغة العربيّة بدمشق، 2015؛ «دمشق، موادّ» هو معجم مصطلحات علم الموادّ، مجمع اللغة العربيّة بدمشق، 2025؛ «ألكسو، رياضيّات» هو المعجم الموحّد لمصطلحات الرياضيّات والفلك، ألكسو، 1990؛ «القاهرة، رياضيّات» هو معجم مصطلحات الرياضيّات، مجمع اللغة العربيّة بالقاهرة، 2019؛ «الخطيب» هو معجم المصطلحات العلميّة والفنّيّة والهندسيّة الجديد، أحمد شفيق الخطيب، مكتبة لبنان ناشرون، 2018؛ «دمشق، كيمياء» هو معجم مصطلحات الكيمياء، مجمع اللغة العربيّة بدمشق، 2014؛ «المعجم الكهرتقنيّ الدوليّ» هو المعجم الكهرتقنيّ الدوليّ (\en{IEC 60050})؛ «ألكسو، كيمياء» هو المعجم الموحّد لمصطلحات الكيمياء، ألكسو، 1992؛ «العلم والتكنولوجيا، ج 1» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الأوّل؛ «العراق، رياضيّات» هو معجم مصطلحات الرياضيّات، المجمع العلميّ العراقيّ، 1979؛ «العلم والتكنولوجيا، ج 2» هو معجم مصطلحات العلم والتكنولوجيا، الجزء الثاني. قرأناها في مجموعة البيانات \en{\href{https://huggingface.co/datasets/forzagreen/arabterm}{arabterm}} (\en{CC BY 4.0}).
+% end of the glossary
+
+\section*{المراجع}
+\begingroup\renewcommand{\section}[2]{}\begin{english}\small\begin{thebibliography}{99}
+\bibitem{mayer2012} H. C. Mayer, R. Krechetnikov, \emph{Walking with coffee: Why does it spill?}, \href{https://doi.org/10.1103/PhysRevE.85.046117}{Phys. Rev. E \textbf{85}, 046117 (2012)}.
+\bibitem{beck1986} J. L. Beck, J. F. Hall, \emph{Factors contributing to the catastrophe in Mexico City during the earthquake of September 19, 1985}, \href{https://doi.org/10.1029/GL013i006p00593}{Geophys. Res. Lett. \textbf{13}, 593 (1986)}.
+\bibitem{strogatz2005} S. H. Strogatz \emph{et al.}, \emph{Crowd synchrony on the Millennium Bridge}, \href{https://doi.org/10.1038/438043a}{Nature \textbf{438}, 43 (2005)}.
+\bibitem{belykh2021} I. Belykh \emph{et al.}, \emph{Emergence of the London Millennium Bridge instability without synchronisation}, \href{https://doi.org/10.1038/s41467-021-27568-y}{Nat. Commun. \textbf{12}, 7223 (2021)}.
+\bibitem{kurs2007} A. Kurs \emph{et al.}, \emph{Wireless power transfer via strongly coupled magnetic resonances}, \href{https://doi.org/10.1126/science.1143254}{Science \textbf{317}, 83 (2007)}.
+\bibitem{ligo2015} J. Aasi \emph{et al.} (LIGO Scientific Collaboration), \emph{Advanced LIGO}, \href{https://doi.org/10.1088/0264-9381/32/7/074001}{Class. Quantum Grav. \textbf{32}, 074001 (2015)}.
+\bibitem{goldstein} H. Goldstein, C. Poole, J. Safko, \emph{Classical Mechanics}, 3rd ed., Addison-Wesley (2002), chapter 6.
+\bibitem{landau} L. D. Landau, E. M. Lifshitz, \emph{Mechanics}, 3rd ed., Butterworth-Heinemann (1976), sections 22 to 26.
+\bibitem{taylor} J. R. Taylor, \emph{Classical Mechanics}, University Science Books (2005), chapters 5 and 11.
+\end{thebibliography}\end{english}\endgroup
+\end{document}
