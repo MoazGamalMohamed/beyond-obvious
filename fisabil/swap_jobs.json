@@ -1,36 +1,56 @@
 {
- "shards": 3,
- "parallel": 3,
+ "shards": 5,
+ "parallel": 5,
  "jobs": [
   {
-   "code": "FS-A35",
-   "base": "gpu_takes_d16/FS-A35",
+   "code": "FS-P075",
+   "base": "gpu_takes_d16/FS-P075",
+   "line": 2,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "reworded: سمعتها lost its -ha"
+  },
+  {
+   "code": "FS-B45",
+   "base": "gpu_takes_d16/FS-B45",
    "line": 4,
    "words": "*",
    "k": 16,
    "min_clean": 1,
    "keep_top": 3,
-   "why": "حبة رمل is a construct: Habbit raml"
+   "why": "reworded: راقصين"
   },
   {
-   "code": "FS-A41",
-   "base": "gpu_takes_d16/FS-A41",
-   "line": 0,
+   "code": "FS-T016",
+   "base": "gpu_takes_d16/FS-T016",
+   "line": 4,
    "words": "*",
    "k": 16,
    "min_clean": 1,
    "keep_top": 3,
-   "why": "المتحركة = il-mutaHarrika"
+   "why": "reworded: بس جو"
   },
   {
-   "code": "FS-P066",
-   "base": "gpu_takes_d16/FS-P066",
+   "code": "FS-T016",
+   "base": "gpu_takes_d16/FS-T016",
+   "line": 6,
+   "words": "*",
+   "k": 16,
+   "min_clean": 1,
+   "keep_top": 3,
+   "why": "reworded: شق تلج غويط"
+  },
+  {
+   "code": "FS-T023",
+   "base": "gpu_takes_d16/FS-T023",
    "line": 3,
    "words": "*",
    "k": 16,
    "min_clean": 1,
    "keep_top": 3,
-   "why": "المتحرك = il-mutaHarrik"
+   "why": "reworded: والمية heavy m"
   }
  ]
 }
