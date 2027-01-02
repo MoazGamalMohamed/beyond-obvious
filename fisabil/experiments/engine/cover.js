@@ -1,0 +1,3 @@
+// cover.js DIST OUT.jpg : the cover (FILM.cover), 1920 x 1080
+const { chromium } = require('playwright'), fs = require('fs'), [B, O] = process.argv.slice(2);
+(async () => { const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] }), p = await br.newPage(); p.on('pageerror', e => console.log('[err]', e.message)); await p.goto('file://' + B + '/index.html'); await p.evaluate(async () => { await FILM.ready(); FILM.init(1); }); fs.writeFileSync(O, Buffer.from((await p.evaluate(() => FILM.cover())).split(',')[1], 'base64')); await br.close(); })();
